@@ -11716,33 +11716,33 @@ msgstr "valider"
 msgid "{key:move_up}/{key:move_down}  choose      {key:interact}  %s      Esc  close"
 msgstr "{key:move_up}/{key:move_down}  choisir      {key:interact}  %s      Esc  fermer"
 
-#: scripts/map_screen.gd:47
-msgid "Waypoints"
-msgstr "Relais"
-
-#: scripts/map_screen.gd:62
-msgid "Unstaffed: no one keeps this post yet"
-msgstr "Inoccupé : personne ne tient encore ce poste"
-
-#: scripts/map_screen.gd:70
-msgid "Nothing discovered yet. Waypoints you find on your travels show up here."
-msgstr "Rien de découvert pour l'instant. Les relais trouvés en voyage apparaissent ici."
-
-#: scripts/map_screen.gd:78
-msgid "Waypoint"
-msgstr "Relais"
-
-#: scripts/map_screen.gd:78
+#: scripts/map_screen.gd:190
 msgid "You"
 msgstr "Vous"
 
-#: scripts/map_screen.gd:80
+#: scripts/map_screen.gd:191
+msgid "Waypoint"
+msgstr "Relais"
+
+#: scripts/map_screen.gd:193
 msgid "Lair"
 msgstr "Repaire"
 
-#: scripts/map_screen.gd:82
+#: scripts/map_screen.gd:195
 msgid "Quest"
 msgstr "Quête"
+
+#: scripts/map_screen.gd:62
+msgid "Waypoints"
+msgstr "Relais"
+
+#: scripts/map_screen.gd:78
+msgid "Unstaffed: no one keeps this post yet"
+msgstr "Inoccupé : personne ne tient encore ce poste"
+
+#: scripts/map_screen.gd:90
+msgid "Nothing discovered yet. Waypoints you find on your travels show up here."
+msgstr "Rien de découvert pour l'instant. Les relais trouvés en voyage apparaissent ici."
 
 #: scripts/options_screen.gd:112
 msgid "System (%s)"

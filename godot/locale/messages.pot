@@ -11716,32 +11716,32 @@ msgstr ""
 msgid "{key:move_up}/{key:move_down}  choose      {key:interact}  %s      Esc  close"
 msgstr ""
 
-#: scripts/map_screen.gd:47
-msgid "Waypoints"
-msgstr ""
-
-#: scripts/map_screen.gd:62
-msgid "Unstaffed: no one keeps this post yet"
-msgstr ""
-
-#: scripts/map_screen.gd:70
-msgid "Nothing discovered yet. Waypoints you find on your travels show up here."
-msgstr ""
-
-#: scripts/map_screen.gd:78
-msgid "Waypoint"
-msgstr ""
-
-#: scripts/map_screen.gd:78
+#: scripts/map_screen.gd:190
 msgid "You"
 msgstr ""
 
-#: scripts/map_screen.gd:80
+#: scripts/map_screen.gd:191
+msgid "Waypoint"
+msgstr ""
+
+#: scripts/map_screen.gd:193
 msgid "Lair"
 msgstr ""
 
-#: scripts/map_screen.gd:82
+#: scripts/map_screen.gd:195
 msgid "Quest"
+msgstr ""
+
+#: scripts/map_screen.gd:62
+msgid "Waypoints"
+msgstr ""
+
+#: scripts/map_screen.gd:78
+msgid "Unstaffed: no one keeps this post yet"
+msgstr ""
+
+#: scripts/map_screen.gd:90
+msgid "Nothing discovered yet. Waypoints you find on your travels show up here."
 msgstr ""
 
 #: scripts/options_screen.gd:112
