@@ -10968,60 +10968,76 @@ msgstr ""
 msgid "Move up"
 msgstr ""
 
-#: scripts/create_screen.gd:202
-msgid "Skills: %s"
-msgstr ""
-
-#: scripts/create_screen.gd:226
-msgid "First night: play it"
-msgstr ""
-
-#: scripts/create_screen.gd:226
-msgid "First night: skip it"
-msgstr ""
-
-#: scripts/create_screen.gd:264
-msgid "A hero needs a name."
-msgstr ""
-
-#: scripts/create_screen.gd:268
-msgid "Every slot holds a hero. Clear one in Saves first."
-msgstr ""
-
-#: scripts/create_screen.gd:34
-msgid "The mountain is waiting"
-msgstr ""
-
-#: scripts/create_screen.gd:35
-msgid "Create your hero"
-msgstr ""
-
-#: scripts/create_screen.gd:49
-msgid "Name"
-msgstr ""
-
-#: scripts/create_screen.gd:52
-msgid "Dragonsbane..."
-msgstr ""
-
-#: scripts/create_screen.gd:68
-msgid "Begin the climb"
-msgstr ""
-
-#: scripts/create_screen.gd:74
+#: scripts/create_screen.gd:104
 msgid "begin"
 msgstr ""
 
-#: scripts/create_screen.gd:74
+#: scripts/create_screen.gd:104
 msgid "first night"
 msgstr ""
 
-#: scripts/create_screen.gd:74
+#: scripts/create_screen.gd:104
 msgid "look"
 msgstr ""
 
-#: scripts/create_screen.gd:74
+#: scripts/create_screen.gd:104
 msgid "role"
+msgstr ""
+
+#: scripts/create_screen.gd:123
+msgid "The first night (tutorial):"
+msgstr ""
+
+#: scripts/create_screen.gd:126
+msgid "Play"
+msgstr ""
+
+#: scripts/create_screen.gd:127
+msgid "Skip"
+msgstr ""
+
+#: scripts/create_screen.gd:131
+msgid "Tab"
+msgstr ""
+
+#: scripts/create_screen.gd:136
+msgid "A guided first night in the burning village.\nSkip it to start in town by day."
+msgstr ""
+
+#: scripts/create_screen.gd:274
+msgid "Skills: %s"
+msgstr ""
+
+#: scripts/create_screen.gd:381
+msgid "A hero needs a name."
+msgstr ""
+
+#: scripts/create_screen.gd:385
+msgid "Every slot holds a hero. Clear one in Saves first."
+msgstr ""
+
+#: scripts/create_screen.gd:46
+msgid "Create your hero"
+msgstr ""
+
+#: scripts/create_screen.gd:48
+msgid "The mountain is waiting"
+msgstr ""
+
+#: scripts/create_screen.gd:74
+msgid "Name"
+msgstr ""
+
+#: scripts/create_screen.gd:79
+msgid "Dragonsbane..."
+msgstr ""
+
+#: scripts/create_screen.gd:97
+msgid "Begin the adventure"
+msgstr ""
+
+#: scripts/create_screen.gd:97
+msgid "Enter"
 msgstr ""
 
 #: scripts/cutscene.gd:83
@@ -11681,10 +11697,6 @@ msgid "chapter"
 msgstr ""
 
 #: scripts/keycap.gd:13
-msgid "Enter"
-msgstr ""
-
-#: scripts/keycap.gd:13
 msgid "PgDn"
 msgstr ""
 
@@ -12086,10 +12098,6 @@ msgstr ""
 
 #: scripts/saves_screen.gd:358
 msgid "yesterday"
-msgstr ""
-
-#: scripts/saves_screen.gd:72
-msgid "Play"
 msgstr ""
 
 #: scripts/saves_screen.gd:73
@@ -13360,7 +13368,7 @@ msgstr ""
 msgid "COMMISSIONED"
 msgstr ""
 
-#: scripts/ui_style.gd:530
+#: scripts/ui_style.gd:534
 msgid "Arrows"
 msgstr ""
 
