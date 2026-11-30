@@ -31,7 +31,6 @@ func test_a_gatehouse_in_the_fort_wall() -> void:
 		assert_eq(view.rampart["pieces"][TOWERS[side]], Rampart.TOWER[side])
 		assert_eq(view.rampart["pieces"][TOPS[side]], Rampart.ROOF[side], "a roof on each tower")
 		assert_true(view.data.covered.has(TOPS[side]), "the tower's top blocks where it stands")
-	assert_false(view.rampart["fallback"].has(GATE), "without the pack the gate between the towers is open, not a block of wall")
 	assert_eq(view.rampart["pieces"].size(), 5, "the gatehouse alone: the rest of the wall stays Shade's castle run")
 
 

@@ -66,7 +66,7 @@ func test_a_pickup_lies_half_a_cell() -> void:
 	var glint: ColorRect = item.get_child(0)
 	assert_eq(glint.size * item.scale, Vector2.ONE, "a glint, a pixel of the art")
 	var bare: Node2D = autofree(PatchesLayer.pickup(null, Vector2i(3, 4)))
-	assert_eq(bare.get_child_count(), 1, "without the paid icon, only the glint: no shadow of nothing")
+	assert_eq(bare.get_child_count(), 1, "with no icon, only the glint: no shadow of nothing")
 
 
 ## Camps (PIX-142, PIX-554): every day pack's camp, on every map, is a tent

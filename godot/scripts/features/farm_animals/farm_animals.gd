@@ -15,8 +15,8 @@ extends MapLayer
 ## (Farmland): sheep in the pasture by the north road from the Village,
 ## hens in the farmstead's yard, cows and the bull in the City. Drawn from
 ## ninth-jedi's Farm Animals, a paid pack
-## (scripts/fetch-private-art.sh), at two thirds of its size (Herd.SCALE):
-## without it, none. The plan is pure (`plan_herd`).
+## (scripts/fetch-private-art.sh), at two thirds of its size (Herd.SCALE).
+## The plan is pure (`plan_herd`).
 
 const FOLDER := "res://assets/puny/animals"
 ## Each sheet's kind, as the report counts them.
@@ -91,10 +91,10 @@ static var _frames := {}
 
 ## The town's animals at `age` (GameState.town_tier) on `map`, clear of
 ## `kept` (`kept_on`): {sheet, kind, cell (where it starts), area (the cells
-## it may stand on)}, each on a cell of its own. None without the pack.
-static func plan_herd(map: MapData, age: int, kept: Dictionary, paid: bool) -> Array[Dictionary]:
+## it may stand on)}, each on a cell of its own.
+static func plan_herd(map: MapData, age: int, kept: Dictionary) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	if not paid or not HERDS.has(map.id):
+	if not HERDS.has(map.id):
 		return out
 	var herd: Array = HERDS[map.id]
 	var taken := {}
@@ -152,11 +152,6 @@ static func step(area: Array[Vector2i], cell: Vector2i, taken: Dictionary, dice:
 	return cell if open.is_empty() else open[dice.randi() % open.size()]
 
 
-## Whether the pack is here (and not held back: the harness's `cc0`).
-static func available() -> bool:
-	return not PunyTown.withheld and ResourceLoader.exists("%s/cow_walk1.png" % FOLDER)
-
-
 ## A sheet's walk and sleep, four frames each, made once a session.
 static func frames(sheet: String) -> SpriteFrames:
 	if not _frames.has(sheet):
@@ -172,11 +167,10 @@ static func frames(sheet: String) -> SpriteFrames:
 
 ## The herd, wandering among the actors once the yards are laid.
 func build(view: MapView, slices: Slicer) -> void:
-	# Without the pack, nothing to plan: kept_on's merge isn't free.
-	if not HERDS.has(view.data.id) or not available():
+	if not HERDS.has(view.data.id):
 		return
 	slices.add("decor_animals", func() -> void:
-		var herd := plan_herd(view.data, GameState.town_tier(), kept_on(view.data, view.patch_decks, view.hamlet["pieces"]), true)
+		var herd := plan_herd(view.data, GameState.town_tier(), kept_on(view.data, view.patch_decks, view.hamlet["pieces"]))
 		if herd.is_empty():
 			return
 		var node := Herd.new(herd, view.actors)

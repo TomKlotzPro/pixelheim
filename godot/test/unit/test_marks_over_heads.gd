@@ -322,27 +322,22 @@ func _half_width(frames: SpriteFrames, scale: float) -> float:
 ## side: a villager's body ran 6 px either side, a Mini World farmer's
 ## width, and since PIX-405 everyone who talks is as wide as the hero. Their
 ## body keeps the hero's feet far enough off that the two figures stand
-## clear of each other, whoever they are, with the paid figures and without
-## (at most the two pixels of a thing held out: Loras's lute, the dog's
+## clear of each other, whoever they are (at most the two pixels of a thing held out: Loras's lute, the dog's
 ## tail), and no further than the middle of the next cell, so the column
 ## beside them is still walked.
 func test_the_hero_stops_clear_of_a_villager_from_the_side() -> void:
 	var player := preload("res://scripts/player.gd")
 	var apart: float = Npc.BODY.x / 2.0 + player.BODY.x / 2.0
 	assert_lt(apart, 16.0, "the next column's middle is free")
-	var was := PunyTown.withheld
-	for withheld: bool in [false, true]:
-		PunyTown.withheld = withheld
-		var hero := 0.0
-		for role: String in PunyArt.HEROES:
-			hero = maxf(hero, _half_width(PunyArt.frames(PunyArt.hero(role)), 1.0))
-		for sprite: String in PunyArt.VILLAGERS:
-			var art := PunyArt.villager(sprite)
-			var theirs := _half_width(PunyArt.frames(art), art.get("scale", 1.0))
-			assert_lte(theirs + hero - apart, 2.0, "%s (%s): %s px either side, the hero %s, their feet %s apart" % [sprite, "free" if withheld else "paid", theirs, hero, apart])
-			if sprite == "bram":
-				assert_gt(theirs + hero - 11.0, 2.0, "at the old 11 px Bram and the hero overlapped, as the playtest saw")
-	PunyTown.withheld = was
+	var hero := 0.0
+	for role: String in PunyArt.HEROES:
+		hero = maxf(hero, _half_width(PunyArt.frames(PunyArt.hero(role)), 1.0))
+	for sprite: String in PunyArt.VILLAGERS:
+		var art := PunyArt.villager(sprite)
+		var theirs := _half_width(PunyArt.frames(art), art.get("scale", 1.0))
+		assert_lte(theirs + hero - apart, 2.0, "%s: %s px either side, the hero %s, their feet %s apart" % [sprite, theirs, hero, apart])
+		if sprite == "bram":
+			assert_gt(theirs + hero - 11.0, 2.0, "at the old 11 px Bram and the hero overlapped, as the playtest saw")
 
 
 ## How far under a hero's middle their feet are drawn, standing, whichever
@@ -362,33 +357,29 @@ func _hero_foot() -> float:
 ## they were, and stood half over Maren, Bram and Sela, hidden behind them
 ## and under their "!" (PIX-484 had fixed the sides only). A villager's body
 ## begins as high as their head reaches, so the hero's feet stop over their
-## head, with the paid figures and without, and its foot where it was, so
+## head, and its foot where it was, so
 ## the row under them is still walked. Never further than the middle of the
 ## cell above: a hero walking that row's middle passes them, as the next
 ## column's is passed (PIX-484), so the tallest's head (Old Hessa's, the
 ## Mayor's) reaches a few pixels up the hero's feet.
 func test_the_hero_stops_clear_of_a_villager_from_above() -> void:
 	var feet: float = Player.BODY_AT.y + Player.BODY.y / 2.0
-	var was := PunyTown.withheld
-	for withheld: bool in [false, true]:
-		PunyTown.withheld = withheld
-		var foot := _hero_foot()
-		assert_lte(foot, Npc.FIGURE_FOOT, "the hero's feet as low as Npc takes them")
-		for sprite: String in PunyArt.VILLAGERS:
-			var art := PunyArt.villager(sprite)
-			var size: float = art.get("scale", 1.0)
-			var crown := _crown(PunyArt.frames(art), Vector2(0, PunyArt.lift(art) * size), size)
-			var body := Npc.body_of(crown)
-			# The hero's middle over theirs, stopped on their body.
-			var apart := feet - body.position.y
-			var who := "%s (%s)" % [sprite, "free" if withheld else "paid"]
-			assert_lt(apart, 16.0, "%s: the middle of the row above is free" % who)
-			assert_lte(foot - apart, crown if apart < 15.0 else crown + 5.0, "%s: the hero's feet over their head (%s px apart, their head %s up)" % [who, apart, -crown])
-			assert_eq(body.end.y, Npc.BODY_FOOT, "%s: the row under them as it was" % who)
-			assert_eq(body.size.x, Npc.BODY.x, "%s: and their sides" % who)
-			if sprite == "maren":
-				assert_gt(foot - 10.0 - crown, 2.0, "at the old 10 px the hero stood on Maren's head, as the playtest saw")
-	PunyTown.withheld = was
+	var foot := _hero_foot()
+	assert_lte(foot, Npc.FIGURE_FOOT, "the hero's feet as low as Npc takes them")
+	for sprite: String in PunyArt.VILLAGERS:
+		var art := PunyArt.villager(sprite)
+		var size: float = art.get("scale", 1.0)
+		var crown := _crown(PunyArt.frames(art), Vector2(0, PunyArt.lift(art) * size), size)
+		var body := Npc.body_of(crown)
+		# The hero's middle over theirs, stopped on their body.
+		var apart := feet - body.position.y
+		var who := sprite
+		assert_lt(apart, 16.0, "%s: the middle of the row above is free" % who)
+		assert_lte(foot - apart, crown if apart < 15.0 else crown + 5.0, "%s: the hero's feet over their head (%s px apart, their head %s up)" % [who, apart, -crown])
+		assert_eq(body.end.y, Npc.BODY_FOOT, "%s: the row under them as it was" % who)
+		assert_eq(body.size.x, Npc.BODY.x, "%s: and their sides" % who)
+		if sprite == "maren":
+			assert_gt(foot - 10.0 - crown, 2.0, "at the old 10 px the hero stood on Maren's head, as the playtest saw")
 
 
 ## PIX-515: E's plate stood over a villager's cell, on their head, and with

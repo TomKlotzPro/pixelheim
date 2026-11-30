@@ -18,8 +18,7 @@ class_name ShopSign
 ## its own beat, still with Reduce motion; the door's lantern lights it at
 ## night and rims its edge. Who is inside is told by the nameplate that rises
 ## as the hero walks up (world.gd); the board carries no words. The icons
-## come from the paid Medieval Age atlas (PunyTown.SHEET); without it the
-## doors stand bare.
+## come from the paid Medieval Age atlas (PunyTown.SHEET).
 
 ## Icon per sign label, then per door target for anything unnamed.
 const ICONS := {
@@ -97,10 +96,6 @@ const LIT_ENERGY := 0.5
 static var _boards := {}
 static var _bracket: ImageTexture
 static var _sway := {}
-
-
-static func available() -> bool:
-	return PunyTown.available()
 
 
 ## What the nameplate says about a door: {"name", "about"}. `target` is the

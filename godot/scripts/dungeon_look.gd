@@ -24,11 +24,11 @@ class_name DungeonLook
 ## lies on open floor, walked over, never on a stair, a door, a chest or a
 ## set piece; what hangs on a wall hangs on a face of it beside open floor,
 ## never on a torch; what it swaps is drawn on a cell that already blocks (a
-## barrel drawn as an ore cart). With the Medieval Age pack each look's
-## floor is laid in its own ground (wet rubble, the mine's spoil, cracked
+## barrel drawn as an ore cart). Each look's floor is laid in its own
+## ground from the Medieval Age pack (wet rubble, the mine's spoil, cracked
 ## flags, cold flags, dressed slabs), its carts and ore and the kings' rugs
-## from the pack; without it Shade's CC0 dungeon floor and our own pieces
-## (DungeonArt), the same plan otherwise. Pure.
+## too; the rest is Shade's CC0 dungeon sheet and our own pieces
+## (DungeonArt). Pure.
 
 ## A dungeon's look by its id (Depths).
 const LOOKS := {"seacave": "sea", "shafts": "mine", "cellars": "crypt", "icecave": "ice", "vault": "vault"}
@@ -43,8 +43,7 @@ const FLOORS := {
 	"sea": [18526, 4, 2], "mine": [22030, 4, 4], "crypt": [8830, 4, 8], "ice": [15886, 4, 8], "vault": [9267, 3, 3],
 }
 ## The Medieval Age's ore carts on their rails (full, empty) and its rocks
-## veined with ore; without the pack a pot in the mine is one of Shade's
-## boulders and a barrel stays a barrel.
+## veined with ore.
 const CARTS := [1079, 853]
 const ORE := [1743, 1744, 1745]
 ## The rug family the Vault's are cut from (interiors.json's rugFamilies,
@@ -97,30 +96,28 @@ static func of(map_id: String) -> String:
 ## wall's face), swaps: {cell: piece} (a blocker drawn as something else),
 ## water: {cell: depth 0..1}, counts: {kind: n}}. A piece is {sheet: "art"
 ## (DungeonArt), "props" (the Medieval Age) or "dungeon" (Shade's CC0
-## sheet), tile: its name or number, kind}. `paid`: the Medieval Age pack
-## is here.
-static func plan(map: MapData, paid: bool) -> Dictionary:
+## sheet), tile: its name or number, kind}.
+static func plan(map: MapData) -> Dictionary:
 	var look := of(map.id)
 	var out := {"look": look, "floors": {}, "flats": {}, "faces": {}, "swaps": {}, "water": {}, "counts": {}}
 	if look == "":
 		return out
-	if paid:
-		var block: Array = FLOORS[look]
-		for cell: Vector2i in map.grid:
-			if not PunyDungeon._solid(map.grid, cell):
-				var x := posmod(cell.x, int(block[1]))
-				var y := posmod(cell.y, int(block[2]))
-				out["floors"][cell] = int(block[0]) + x + y * PunyTown.COLUMNS
+	var block: Array = FLOORS[look]
+	for cell: Vector2i in map.grid:
+		if not PunyDungeon._solid(map.grid, cell):
+			var x := posmod(cell.x, int(block[1]))
+			var y := posmod(cell.y, int(block[2]))
+			out["floors"][cell] = int(block[0]) + x + y * PunyTown.COLUMNS
 	var clear := _kept_clear(map)
 	match look:
 		"sea":
 			_sea(map, clear, out)
 		"mine":
-			_mine(map, clear, paid, out)
+			_mine(map, clear, out)
 		"crypt":
 			_crypt(map, clear, out)
 		"vault":
-			_vault(map, paid, out)
+			_vault(map, out)
 	return out
 
 
@@ -225,7 +222,7 @@ static func _by_kept(clear: Dictionary, cell: Vector2i) -> bool:
 
 
 ## The shafts: the rail line, the timbering, and the carts and ore.
-static func _mine(map: MapData, clear: Dictionary, paid: bool, out: Dictionary) -> void:
+static func _mine(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 	var line := rail_line(map, clear)
 	for i in line.size():
 		var ways := 0
@@ -245,15 +242,12 @@ static func _mine(map: MapData, clear: Dictionary, paid: bool, out: Dictionary) 
 	for cell: Vector2i in map.grid:
 		match String(map.grid[cell]):
 			"barrel":
-				# Every other barrel an ore cart, with the pack.
-				if paid and _hash01(cell, 11) < 0.6:
+				# Every other barrel an ore cart.
+				if _hash01(cell, 11) < 0.6:
 					out["swaps"][cell] = _piece("props", CARTS[0] if _hash01(cell, 12) < 0.7 else CARTS[1], "cart")
 					_count(out, "carts")
 			"crate":
-				if paid:
-					out["swaps"][cell] = _piece("props", ORE[absi(hash(cell)) % ORE.size()], "ore")
-				else:
-					out["swaps"][cell] = _piece("dungeon", PunyDungeon.BOULDERS[absi(hash(cell)) % PunyDungeon.BOULDERS.size()], "ore")
+				out["swaps"][cell] = _piece("props", ORE[absi(hash(cell)) % ORE.size()], "ore")
 				_count(out, "ore")
 
 
@@ -387,8 +381,8 @@ static func _corner(map: MapData, cell: Vector2i) -> bool:
 ## The Kings' Vault: a rug over each room (its nine parts by where each cell
 ## stands in it, under where a hero comes in, a chest and the hoard too,
 ## never a way), banners along its walls.
-static func _vault(map: MapData, paid: bool, out: Dictionary) -> void:
-	var family: Array = PunyInterior.interiors()["rugFamilies"][RUG_FAMILY] if paid else []
+static func _vault(map: MapData, out: Dictionary) -> void:
+	var family: Array = PunyInterior.interiors()["rugFamilies"][RUG_FAMILY]
 	for room: Rect2i in rooms(map):
 		var rug := room.grow(-RUG_MARGIN)
 		if rug.size.x < 3 or rug.size.y < 2:
@@ -402,7 +396,7 @@ static func _vault(map: MapData, paid: bool, out: Dictionary) -> void:
 				var column := 0 if x == rug.position.x else (2 if x == rug.end.x - 1 else 1)
 				var row := 0 if y == rug.position.y else (2 if y == rug.end.y - 1 else 1)
 				var part := row * 3 + column
-				out["flats"][cell] = _piece("props", int(family[part]), "rug") if paid else _piece("art", "rug_%d" % part, "rug")
+				out["flats"][cell] = _piece("props", int(family[part]), "rug")
 				laid = true
 		if laid:
 			_count(out, "rugs")

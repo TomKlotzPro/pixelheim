@@ -304,14 +304,12 @@ static func held(map_id: String, quests: Dictionary) -> Array[Dictionary]:
 ## its "top" (TOPS); a standing piece that doesn't fit (`fits`) is left out. `kept`: cells a piece must leave open (where
 ## a villager stands, the hero arrives, a chest...). `grown`: what the
 ## place's hub has grown since (PIX-324, Hubs.dressing), laid after it.
-## Without the paid pack (`paid` false) the pack's own pieces (`tile`) are
-## left out: their sheet isn't there.
-static func plan(map: MapData, kept: Dictionary, grown: Array[Dictionary] = [], paid := true) -> Dictionary:
+static func plan(map: MapData, kept: Dictionary, grown: Array[Dictionary] = []) -> Dictionary:
 	var pieces: Array[Dictionary] = []
 	var blocks: Array[Vector2i] = []
 	var out := {"look": look_of(map.id), "pieces": pieces, "blocks": blocks}
 	for entry: Dictionary in DRESSING.get(map.id, []) + grown:
-		if entry.has("store") or (entry.has("tile") and not paid):
+		if entry.has("store"):
 			continue
 		var piece := entry.duplicate()
 		piece["kind"] = kind_of(entry)

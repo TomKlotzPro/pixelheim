@@ -24,14 +24,14 @@ static func _plan_gates(view: MapView) -> void:
 	for gate: Dictionary in view.gates:
 		for cell: Vector2i in Gates.cells_of(gate):
 			view.data.covered[cell] = true
-		for cell: Vector2i in GateArt.plan(gate, PunyProps.available())["hides"]:
+		for cell: Vector2i in GateArt.plan(gate)["hides"]:
 			view.gate_hides[cell] = true
 	view.ways = Ways.on(view.data)
 	# Each dungeon's way in as an entrance in its setting (PIX-290).
 	view.entrances = []
 	for way: Dictionary in view.ways:
 		var barred := Ways.barred(way["to"], GameState.progression, GameState.settlement)
-		var entrance := EntranceArt.plan(view.data, way, barred, PunyProps.available())
+		var entrance := EntranceArt.plan(view.data, way, barred)
 		if entrance["look"] == "":
 			continue
 		view.entrances.append(entrance)
@@ -49,7 +49,7 @@ static func _plan_gates(view: MapView) -> void:
 ## the heap 1.5, together past Neighbours' budget in one frame).
 func build(view: MapView, slices: Slicer) -> void:
 	for gate: Dictionary in view.gates:
-		for piece: Dictionary in GateArt.plan(gate, PunyProps.available())["pieces"]:
+		for piece: Dictionary in GateArt.plan(gate)["pieces"]:
 			if piece["sheet"] == "gate":
 				var name := String(piece["sprite"])
 				slices.add("decor_gate_art", func() -> void: GateArt.texture(name))
@@ -66,7 +66,7 @@ func build(view: MapView, slices: Slicer) -> void:
 ## A gate still shut (PIX-254): its pieces (GateArt) among the actors or flat
 ## on the ground, and a box on each of its cells, so it blocks like any prop.
 static func _add_gate(view: MapView, gate: Dictionary) -> void:
-	for piece: Dictionary in GateArt.plan(gate, PunyProps.available())["pieces"]:
+	for piece: Dictionary in GateArt.plan(gate)["pieces"]:
 		_add_gate_piece(view, piece)
 	for cell: Vector2i in Gates.cells_of(gate):
 		var body := StaticBody2D.new()

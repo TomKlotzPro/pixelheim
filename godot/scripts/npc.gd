@@ -85,8 +85,8 @@ func _ready() -> void:
 	# Their feet block the street lamps' light (PIX-490).
 	add_child(NightShadowsLayer.occluder_of(NightShadows.FEET, NightShadows.FOLK))
 	# Morvax's bench by the fountain (PIX-253 step 10): Shade's Medieval Age
-	# bench behind him and on to the next cell east, when the pack is here.
-	if data.get("bench", false) and PunyTown.available():
+	# bench behind him and on to the next cell east.
+	if data.get("bench", false):
 		for i in BENCH.size():
 			var seat := Sprite2D.new()
 			seat.texture = PunyProps.texture(BENCH[i])

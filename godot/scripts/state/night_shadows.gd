@@ -156,17 +156,16 @@ static func house_foot(bounds: Rect2i) -> Rect2i:
 ## The cells of `grid` that block a light, each -> true: the tall ones
 ## (`blocks`) but a prop's (`props`, cell -> anything: its body's foot
 ## casts) and, of each house (`houses`, the cells each is drawn over, as
-## PunyTown.houses' rects), all but its foot; none of a house when it isn't
-## `drawn` (without the paid art nothing stands there to cast). Never a
+## PunyTown.houses' rects), all but its foot. Never a
 ## cell the hero can stand on: the lantern is never shut in.
-static func solid(grid: Dictionary, props: Dictionary, houses: Array, drawn: bool) -> Dictionary:
+static func solid(grid: Dictionary, props: Dictionary, houses: Array) -> Dictionary:
 	var roofs := {}
 	for bounds: Rect2i in houses:
 		var foot := house_foot(bounds)
 		for y in range(bounds.position.y, bounds.end.y):
 			for x in range(bounds.position.x, bounds.end.x):
 				var cell := Vector2i(x, y)
-				if (not drawn or not foot.has_point(cell)) and is_house(grid.get(cell, "")):
+				if not foot.has_point(cell) and is_house(grid.get(cell, "")):
 					roofs[cell] = true
 	var out := {}
 	for cell: Vector2i in grid:

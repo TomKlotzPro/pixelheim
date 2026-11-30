@@ -10,7 +10,7 @@ class_name RoomArt
 ## left on the cell it names; what stands on the floor blocks it. And the
 ## ledgers read in the world (PIX-338: Hale's order book was a pair of jugs
 ## on his table): a book lying open, laid over a table with its keeper's
-## touch beside it, and the table itself where the paid pack isn't.
+## touch beside it.
 
 const PIECES := {
 	# A brass telescope on a wooden tripod, its tube up and to the right.
@@ -234,42 +234,6 @@ const PIECES := {
 		"................................",
 		"................................",
 	],
-	# A table without the paid pack (PIX-338), Shade's planks and a candle
-	# at its back, for the ledgers and their touches to lie on.
-	"desk": [
-		"oooooooooooooooooooooooooooooooo",
-		"occcccccccccccccccccccoYoccccccc",
-		"obbbbmbbbbbbbbbbbbbbbbaYabbbbbbo",
-		"obbbbbbbbbbbbbbbbbbbbbbabbbbbbbo",
-		"obbbbbbbbbbmmbbbbbbbbboyyobmbbbo",
-		"obbbbbbbbbbbbbbbbbbbbboyBobbbbbo",
-		"obbbbbbbbbbbbbbbbbbbbboyBobbbbbo",
-		"obbbbbbbbbbbbbbbbbbmboooooobbbbo",
-		"obbbbbbbbbbbbbbbbbbbomeeeemobbbo",
-		"ommmmmmmmmmmmmmmmmmmmommmmommmmo",
-		"occcccccccccccccccccccoooocccccc",
-		"obbbbbbbbbbbbmbbbbbbbbbbbbbbbbbo",
-		"obbbbbbbbbbbbbbbbbbbbbbbbbbbbbbo",
-		"obbbmmbbbbbbbbbbbbbbbmbbbbbbbbbo",
-		"obbbbbbbbbbbbbbbbbbbbbbbbbbbbbbo",
-		"obbbbbbbbbbbbbbbbbbbbbbbbbbbbbbo",
-		"obbbbbbbbmbbbbbbbbbbbbbbbbbmbbbo",
-		"obbbbbbbbbbbbbbbbbbbbbbbbbbbbbbo",
-		"ommmmmmmmmmmmmmmmmmmmmmmmmmmmmmo",
-		"occccccccccccccccccccccccccccccc",
-		"obbbbmbbbbbbbbbbbbbbbbbmbbbbbbbo",
-		"obbbbbbbbbbbbbbbbbbbbbbbbbbbbbbo",
-		"obbbbbbbbbbmmbbbbbbbbbbbbbbmbbbo",
-		"obbbbbbbbbbbbbbbbbbbbbbbbbbbbbbo",
-		"obbbbbbbbbbbbbbbbbbbbbbbbbbbbbbo",
-		"obbbbbbbbbbbbbbbbbbmbbbbbbbbbbbo",
-		"obbbbbbbbbbbbbbbbbbbbbbbbbbbbbbo",
-		"ommmmmmmmmmmmmmmmmmmmmmmmmmmmmmo",
-		"owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwo",
-		"oddddddddddddddddddddddddddddddo",
-		"oowwoooooooooooooooooooooooowwoo",
-		".owwo....................owwo...",
-	],
 	# Mirelle's counting table by the hall (PIX-338), a cell wide and two
 	# long: her ledger open at its head, a candle between two coin stacks,
 	# the strongbox below.
@@ -313,7 +277,7 @@ static var _textures := {}
 
 
 ## Whether `name` is drawn here: a piece, or pieces laid one over the other
-## ("desk+open_book": the ledger on the table, PIX-338).
+## ("open_book+plans": the ledger and the plans by it, PIX-338).
 static func has(name: String) -> bool:
 	return Array(name.split("+")).all(func(part: String) -> bool: return PIECES.has(part))
 
@@ -326,12 +290,12 @@ static func cells(name: String) -> Vector2i:
 
 
 ## A letter's answer lies shut on its table until the letter is delivered
-## (PIX-348): in `pieces` (cell -> name, "r:" before a table drawn here
-## without the pack), each open book over one of `shut`'s cells is shut.
+## (PIX-348): in `pieces` (cell -> name), each open book over one of
+## `shut`'s cells is shut.
 static func shut_books(pieces: Dictionary, shut: Array[Rect2i]) -> void:
 	for cell: Vector2i in pieces:
 		var name: Variant = pieces[cell]
-		if name is String and "open_book" in name and shut.any(func(rect: Rect2i) -> bool: return Rect2i(cell, cells(String(name).trim_prefix("r:"))).intersects(rect)):
+		if name is String and "open_book" in name and shut.any(func(rect: Rect2i) -> bool: return Rect2i(cell, cells(String(name))).intersects(rect)):
 			pieces[cell] = String(name).replace("open_book", "shut_book")
 
 

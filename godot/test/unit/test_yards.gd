@@ -2,7 +2,7 @@ extends GutTest
 ## Pixelheim's yards and square by its age (PIX-382): every piece stands
 ## where it's placed at every age, clear of every villager, path, door and
 ## spot the story uses, never closing a way; each age is richer than the
-## last and keeps what the one before had; nothing without the paid pack.
+## last and keeps what the one before had.
 
 const Hamlets := preload("res://test/unit/test_hamlet.gd")
 
@@ -24,7 +24,7 @@ static func _town(age: int) -> Dictionary:
 				map.covered[cell] = true
 	var kept := Hamlet.kept_on(map)
 	kept.merge(Yards.kept(map))
-	var grown := Yards.plan(map, built["pieces"], age, true)
+	var grown := Yards.plan(map, built["pieces"], age)
 	return {"map": map, "kept": kept, "grown": grown, "built": built, "planned": Hamlet.plan(map, kept, grown)}
 
 
@@ -81,7 +81,7 @@ func test_every_window_is_in_flower_in_the_city() -> void:
 func test_a_piece_by_a_house_waits_for_the_house() -> void:
 	# In the Ashes only the hall stands: nothing by the ruins.
 	var ashes := MapData.load_tiered("town", [], 1)
-	for entry: Dictionary in Yards.plan(ashes, {}, Town.MAX_TIER, true):
+	for entry: Dictionary in Yards.plan(ashes, {}, Town.MAX_TIER):
 		assert_eq(entry.get("by", Yards.HALL), Yards.HALL, "%s waits for its house" % entry["cell"])
 
 
@@ -143,11 +143,6 @@ func test_signs_and_planters_from_the_town() -> void:
 	assert_gt(counts[4]["street"], counts[3]["street"], "and signs")
 	for entry: Dictionary in Yards.GREEN:
 		assert_true(entry.get("pot", false), "%s: in a tub" % entry["cell"])
-
-
-func test_nothing_without_the_pack() -> void:
-	var city := _town(Town.MAX_TIER)
-	assert_eq(Yards.plan(city["map"], city["built"]["pieces"], Town.MAX_TIER, false).size(), 0)
 
 
 func test_every_piece_is_drawn() -> void:

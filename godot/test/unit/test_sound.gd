@@ -573,7 +573,7 @@ func test_no_take_plays_twice_running() -> void:
 	Sound._last.clear()
 
 
-## PIX-411: without the packs' takes (a fork's build, `cc0`), every event
+## PIX-411: without the packs' takes (the web build before they land), every event
 ## plays its own; a list naming takes that aren't here gives none.
 func test_without_the_packs_every_event_plays_its_own() -> void:
 	assert_eq(Sound.paid_takes("user://no_such_takes.json"), {})

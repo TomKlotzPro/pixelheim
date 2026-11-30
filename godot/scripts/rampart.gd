@@ -15,10 +15,8 @@ class_name Rampart
 ## Reach (Skyline) draw the same gatehouse, so the two read as one place.
 ## While the Night of Ash's ruins still stand (the Ashes) the gatehouse is
 ## scorched and the west tower's roof burnt off; the Hamlet mends it.
-## Without the paid pack the wall is Shade's CC0 castle pieces
-## (PunyTerrain.wall_piece), the gatehouse his towers and dark archways.
 ## Pure: MapView draws the pieces; what the gatehouse covers past the wall
-## (its towers' tops) blocks as the art stands, with or without the art.
+## (its towers' tops) blocks as the art stands.
 
 ## The maps whose walls are Pixelheim's rampart (the Reach's ring round the
 ## village far off is Skyline's).
@@ -39,13 +37,12 @@ const WALL := {
 ## The gate: the portcullis raised, banners over the arch.
 const GATE := 1501
 ## How deep the stone over a gate's passage is, from the top of its piece
-## (GATE; Shade's CC0 archway without the pack): that much of it stands
+## (GATE): that much of it stands
 ## among the actors again, sorted on the gate's foot, so whoever walks
 ## through goes under the arch, the passage's dark floor under their feet,
 ## never over the wall (PIX-425, Tom: « on a l'impression de marcher sur le
 ## mur du rempart »).
 const ARCH := 11
-const ARCH_FALLBACK := 13
 ## A gatehouse tower, west and east: its stone in the wall, its face to the
 ## road; its cone roof on the cell above; the roof burnt off.
 const TOWER := [1268, 1270]
@@ -59,13 +56,13 @@ const STEPS := {1: Vector2i.UP, 2: Vector2i.RIGHT, 4: Vector2i.DOWN, 8: Vector2i
 
 ## The rampart on `grid` (its cells of PunyTerrain.RAMPART), as drawn:
 ## {"pieces": {cell: Medieval Age tile}, "scorched": {cell: true} (pieces
-## the fire darkened), "fallback": {cell: Shade's CC0 overworld tile},
+## the fire darkened),
 ## "covers": [cells past the wall the gatehouse stands on], "gates": [{"cells":
 ## the gate's, "towers": [west, east], "tops": [west, east]}]}. `ashen`: the
 ## town still lies in its ruins (Town.ruins). `gatehouses_only`: the gates
 ## and their towers alone, the wall left to the map (GATEHOUSES).
 static func plan(grid: Dictionary, ashen := false, gatehouses_only := false) -> Dictionary:
-	var out := {"pieces": {}, "scorched": {}, "fallback": {}, "covers": [], "gates": []}
+	var out := {"pieces": {}, "scorched": {}, "covers": [], "gates": []}
 	var cells: Array = grid.keys()
 	if gatehouses_only:
 		cells = []
@@ -77,11 +74,6 @@ static func plan(grid: Dictionary, ashen := false, gatehouses_only := false) -> 
 			continue
 		var tile: String = grid[cell]
 		out["pieces"][cell] = GATE if tile.begins_with("door") else WALL[mask(grid, cell)]
-		var piece := PunyTerrain.wall_piece(grid, cell)
-		# A one-wide gate in Shade's castle piece was a block of wall with a
-		# notch at its foot: between the towers it is left open.
-		if piece >= 0 and not gatehouses_only:
-			out["fallback"][cell] = piece
 	for gate: Dictionary in gates(grid):
 		out["gates"].append(gate)
 		for side in 2:
@@ -89,8 +81,6 @@ static func plan(grid: Dictionary, ashen := false, gatehouses_only := false) -> 
 			var top: Vector2i = gate["tops"][side]
 			out["pieces"][tower] = TOWER[side]
 			out["pieces"][top] = ROOF_BURNT if ashen and side == 0 else ROOF[side]
-			out["fallback"][tower] = PunyTerrain.TOWER
-			out["fallback"][top] = PunyTerrain.TOWER
 			out["covers"].append(top)
 			if ashen:
 				out["scorched"][top] = true

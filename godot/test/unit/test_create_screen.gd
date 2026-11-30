@@ -179,7 +179,7 @@ func test_the_hero_shown_is_the_hero_who_starts() -> void:
 	assert_eq(screen.starting_look("ranger")["attack"], "bow", "the role's own weapon")
 
 
-## Six stats, each an icon (or its short name without the paid art), pips
+## Six stats, each an icon (or its short name where it has none), pips
 ## lit against the roster's best, its number, and its name in the tooltip.
 func test_each_stat_has_its_icon_pips_number_and_name() -> void:
 	_open()

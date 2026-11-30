@@ -5,8 +5,8 @@ class_name MireArt
 ## ash), reed beds of cattails, a stilt hut over its pool with a ladder
 ## down, and the will-o'-wisps' glow (its boardwalks are Shade's own bridge
 ## planks: MireDressing, PIX-519). Drawn here in code in Shade's palette
-## (HamletArt.INKS) with his dark outline, so they sit beside his art; our
-## own, so CC0, the same with or without the paid pack.
+## (HamletArt.INKS) with his dark outline, so they sit beside his art: our
+## own, drawn in code on purpose.
 
 const TILE := 16
 ## The fen's mud and moss at a dead tree's foot, for the ash AshArt heaps

@@ -2,7 +2,7 @@ extends GutTest
 ## The town's farm animals (PIX-387): how many of each kind at each age,
 ## none ever standing or stepping where a road, a door, a villager, a stall,
 ## the story or the yards are, nor cattle by the water, the pigs inside their
-## sty, the same plan on every run, none without the pack; a step stays in
+## sty, the same plan on every run; a step stays in
 ## its patch, off its herd-mates; the herd's day (Herd); and their bodies,
 ## which the hero bumps into and which step aside from him (PIX-389).
 
@@ -17,7 +17,7 @@ static func _herd(age: int) -> Dictionary:
 	for cell: Vector2i in town["planned"]["blocks"]:
 		map.covered[cell] = true
 	var kept := FarmAnimals.kept_on(map, null, town["planned"]["pieces"])
-	return {"plan": FarmAnimals.plan_herd(map, age, kept, true), "map": map, "kept": kept}
+	return {"plan": FarmAnimals.plan_herd(map, age, kept), "map": map, "kept": kept}
 
 
 static func _counts(plan: Array[Dictionary]) -> Dictionary:
@@ -81,16 +81,8 @@ func test_the_pigs_keep_to_their_sty() -> void:
 
 func test_the_plan_is_the_same_on_every_run() -> void:
 	var city := _herd(Town.MAX_TIER)
-	assert_eq(FarmAnimals.plan_herd(city["map"], Town.MAX_TIER, city["kept"], true), city["plan"])
+	assert_eq(FarmAnimals.plan_herd(city["map"], Town.MAX_TIER, city["kept"]), city["plan"])
 	assert_eq(_herd(Town.MAX_TIER)["plan"], city["plan"])
-
-
-func test_none_without_the_pack() -> void:
-	var city := _herd(Town.MAX_TIER)
-	assert_eq(FarmAnimals.plan_herd(city["map"], Town.MAX_TIER, city["kept"], false).size(), 0)
-	PunyTown.withheld = true
-	assert_false(FarmAnimals.available(), "the harness's cc0 holds them back")
-	PunyTown.withheld = false
 
 
 func test_a_step_stays_in_the_patch_off_the_others() -> void:

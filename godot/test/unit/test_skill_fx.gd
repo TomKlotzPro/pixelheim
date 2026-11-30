@@ -148,18 +148,15 @@ func test_held_impacts_and_reduced_motion() -> void:
 	assert_eq(fx.drawn, 0)
 
 
-## The bow's arrow and the staff's bolt are seen flying with or without the
-## paid pack (PIX-410: without it, Firebolt's plain shaft and ball); a blade
+## The bow's arrow and the staff's bolt are seen flying (PIX-410); a blade
 ## looses nothing, and with motion reduced nothing flies.
-func test_the_heros_shot_flies_without_the_pack_too() -> void:
+func test_the_heros_shot_flies() -> void:
 	var fx: SkillFx = add_child_autofree(SkillFx.new())
 	var foe: Node2D = add_child_autofree(Node2D.new())
 	foe.position = Vector2(48, 0)
 	for weapon: String in ["bow", "staff"]:
 		assert_true(fx.swing(weapon, Vector2.ZERO, foe, foe.position, 0.1), "%s: its shot flies" % weapon)
 	assert_false(fx.swing("sword", Vector2.ZERO, foe, foe.position, 0.1), "a blade looses nothing")
-	assert_true(autofree(Firebolt.plain("arrow", Vector2.RIGHT)).get_child(0) is Line2D, "a shaft")
-	assert_true(autofree(Firebolt.plain("ball", Vector2.RIGHT)).get_child(0) is ColorRect, "a ball")
 	var was: bool = GameState.settings.reduce_motion
 	GameState.settings.reduce_motion = true
 	assert_false(fx.swing("bow", Vector2.ZERO, foe, foe.position, 0.1), "still: nothing flies")

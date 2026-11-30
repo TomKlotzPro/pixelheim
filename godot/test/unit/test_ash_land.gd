@@ -125,27 +125,24 @@ func test_blackiron_is_worked_and_nothing_it_lays_blocks() -> void:
 	var lines := 0
 	for working: Dictionary in AshLand.WORKINGS["blackiron"]:
 		lines += AshLand.rail_cells(working["rails"]).size()
-	for paid: bool in [true, false]:
-		var before := [data.grid.hash(), data.covered.hash()]
-		var plan := AshLand.workings(data, {}, paid)
-		assert_eq([data.grid.hash(), data.covered.hash()], before, "planning changes nothing on the map")
-		assert_eq(plan["rails"], lines, "every rail laid (paid %s)" % paid)
-		assert_gt(plan["spoil"], 5, "spoil heaped")
-		assert_gt(plan["standing"], 10, "shoring, carts, winches and ore stand at the faces")
-		for piece: Dictionary in plan["pieces"]:
-			var cell: Vector2i = piece["cell"]
-			if piece["flat"]:
-				assert_true(data.is_walkable(cell) and data.tile_at(cell) in ["ash", "grass"], "flat on open ground at %s" % cell)
-				assert_false(data.portals.has(cell), "never on a way on")
-			else:
-				assert_eq(data.tile_at(cell), "mountain", "standing on the rock, which blocks already, at %s" % cell)
-			if not paid:
-				assert_ne(piece["sheet"], "props", "Shade's CC0 sheets and our own without the pack")
+	var before := [data.grid.hash(), data.covered.hash()]
+	var plan := AshLand.workings(data, {})
+	assert_eq([data.grid.hash(), data.covered.hash()], before, "planning changes nothing on the map")
+	assert_eq(plan["rails"], lines, "every rail laid")
+	assert_gt(plan["spoil"], 5, "spoil heaped")
+	assert_gt(plan["standing"], 10, "shoring, carts, winches and ore stand at the faces")
+	for piece: Dictionary in plan["pieces"]:
+		var cell: Vector2i = piece["cell"]
+		if piece["flat"]:
+			assert_true(data.is_walkable(cell) and data.tile_at(cell) in ["ash", "grass"], "flat on open ground at %s" % cell)
+			assert_false(data.portals.has(cell), "never on a way on")
+		else:
+			assert_eq(data.tile_at(cell), "mountain", "standing on the rock, which blocks already, at %s" % cell)
 	# A cell where something stands is left alone.
 	var first: Vector2i = AshLand.rail_cells(AshLand.WORKINGS["blackiron"][0]["rails"])[0]
-	var kept_clear := AshLand.workings(data, {first: true}, true)
+	var kept_clear := AshLand.workings(data, {first: true})
 	assert_false(kept_clear["pieces"].any(func(piece: Dictionary) -> bool: return piece["cell"] == first), "nothing laid where something stands")
-	assert_true(AshLand.workings(MapData.load_by_id("overworld"), {}, true)["pieces"].is_empty(), "only a mining country is worked")
+	assert_true(AshLand.workings(MapData.load_by_id("overworld"), {})["pieces"].is_empty(), "only a mining country is worked")
 
 
 func test_a_drawn_blackiron_lays_its_workings_where_nothing_stands() -> void:

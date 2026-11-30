@@ -11,10 +11,8 @@ const RANGE := 8.0 * TILE
 ## It strikes a hero whose chest it passes this close to (the width of the
 ## way an elite marks for it: elite_brain.gd).
 const REACH := 9.0
-## Drawn without the paid pack's strips: an arrow's shaft, a ball, an ember.
-const SHAFT := Color(0.85, 0.75, 0.55)
+## A gun's ball.
 const BALL := Color(0.95, 0.92, 0.8)
-const EMBER := Color(1.0, 0.55, 0.15)
 ## The dark rim Shade draws round his figures: a shot reads on the pale
 ## path as on the grass (PIX-470: the ball was one cream pixel on the sand).
 const RIM := Color("1a1410")
@@ -43,55 +41,33 @@ func _ready() -> void:
 		"arrow":
 			# Shade draws the arrow pointing up; turned by quarter turns, as
 			# the hero's (SkillFx).
-			var frames := ItemIcons.effect("arrow", 12.0)
-			if frames != null:
-				var arrow := AnimatedSprite2D.new()
-				arrow.sprite_frames = frames
-				arrow.rotation = snappedf(heading.angle() + PI / 2.0, PI / 2.0)
-				arrow.play()
-				add_child(arrow)
-			else:
-				add_child(plain(look, heading))
+			var arrow := AnimatedSprite2D.new()
+			arrow.sprite_frames = ItemIcons.effect("arrow", 12.0)
+			arrow.rotation = snappedf(heading.angle() + PI / 2.0, PI / 2.0)
+			arrow.play()
+			add_child(arrow)
 		"ball":
-			add_child(plain(look, heading))
+			add_child(ball(heading))
 			if flash:
 				_flash()
 		_:
-			var frames := ItemIcons.effect("flame", 14.0)
-			if frames != null:
-				var flame := AnimatedSprite2D.new()
-				flame.sprite_frames = frames
-				flame.scale = Vector2.ONE * 0.75
-				flame.play()
-				add_child(flame)
-			else:
-				add_child(plain(look, heading))
+			var flame := AnimatedSprite2D.new()
+			flame.sprite_frames = ItemIcons.effect("flame", 14.0)
+			flame.scale = Vector2.ONE * 0.75
+			flame.play()
+			add_child(flame)
 
 
-## Its look drawn without the paid pack's strips, flying `along` a way:
-## an arrow's shaft, a ball, an ember. The hero's arrow and bolt fly these
-## too without the pack (SkillFx.swing).
-static func plain(kind: String, along: Vector2) -> CanvasItem:
+## A gun's ball, drawn here (Shade has none), flying `along` a way: in a
+## dark rim with its smoke behind it, a few pixels long, on the grid, so it
+## stays crisp whichever way it flies.
+static func ball(along: Vector2) -> CanvasItem:
 	var shot := Node2D.new()
-	if kind == "arrow":
-		# Its shaft in a dark rim, the head bright.
-		for line: Array in [[RIM, 3.0, -5.0, 4.0], [SHAFT, 1.0, -4.0, 3.0], [BALL, 1.0, 1.0, 3.0]]:
-			var shaft := Line2D.new()
-			shaft.points = PackedVector2Array([along * line[2], along * line[3]])
-			shaft.width = line[1]
-			shaft.default_color = line[0]
-			shot.add_child(shaft)
-		return shot
-	if kind == "ball":
-		# A ball in a dark rim with its smoke behind it, a few pixels long:
-		# on the grid, so it stays crisp whichever way it flies.
-		for puff in 3:
-			shot.add_child(_dot(Color(RIM, 0.55 - 0.15 * puff), Vector2(2, 2), (-along * (4.0 + 2.5 * puff)).round()))
-		shot.add_child(_dot(RIM, Vector2(5, 3), Vector2.ZERO))
-		shot.add_child(_dot(RIM, Vector2(3, 5), Vector2.ZERO))
-		shot.add_child(_dot(BALL, Vector2(3, 3), Vector2.ZERO))
-		return shot
-	shot.add_child(_dot(EMBER, Vector2(4, 4), Vector2.ZERO))
+	for puff in 3:
+		shot.add_child(_dot(Color(RIM, 0.55 - 0.15 * puff), Vector2(2, 2), (-along * (4.0 + 2.5 * puff)).round()))
+	shot.add_child(_dot(RIM, Vector2(5, 3), Vector2.ZERO))
+	shot.add_child(_dot(RIM, Vector2(3, 5), Vector2.ZERO))
+	shot.add_child(_dot(BALL, Vector2(3, 3), Vector2.ZERO))
 	return shot
 
 

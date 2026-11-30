@@ -40,8 +40,7 @@ class_name Yards
 ## A piece by a house (`by`, its door) stands only once the house does.
 ## Ivy climbs the older houses' corners from the Village, more each age
 ## (PIX-525, `ivy`): tiles on the houses' decor layer, no piece of dressing.
-## Only with the paid pack: without it the town's houses aren't drawn, so
-## nothing hangs on them or stands beside them. Pure: MapView draws it.
+## Pure: MapView draws it.
 
 ## The pack's own pieces (Medieval Age tiles): flowering bushes, sacks, a
 ## basket of greens, a scarecrow and a hay bale.
@@ -292,11 +291,9 @@ static func grows(tile: int) -> bool:
 
 ## The town's dressing at `age` (GameState.town_tier) on `map`, its houses
 ## `pieces` as PunyTown drew them (window boxes go under their windows):
-## Hamlet.plan's `grown` entries. None without the pack (`paid`).
-static func plan(map: MapData, pieces: Dictionary, age: int, paid: bool) -> Array[Dictionary]:
+## Hamlet.plan's `grown` entries.
+static func plan(map: MapData, pieces: Dictionary, age: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	if not paid:
-		return out
 	for entry: Dictionary in PIECES + hedges() + sets():
 		if int(entry["age"]) <= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)

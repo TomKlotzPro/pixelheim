@@ -228,10 +228,9 @@ const LYING := [Vector2i(22, 2), Vector2i(23, 2), Vector2i(22, 4), Vector2i(23, 
 ## Villagers by sprite id: everyone who talks wears a look of their own
 ## (PIX-405: thirty-eight people shared sixteen sheets, Odo was the hero's
 ## twin), each sheet drawn at 1x on the world's grid. Most are dyed (DYED:
-## `dye` names a SHADES colour for a part) from one of Shade's CC0 Puny
-## Characters, and with the paid pack from its sample villager or archer
-## (`paid`, the "medieval" family) in the same colours. Npcs.people()
-## lists who talks; test_faces keeps no two alike where they meet.
+## `dye` names a SHADES colour for a part) from the Medieval Age's sample
+## villager or archer (the "medieval" family), the children from one of
+## Shade's CC0 Puny Characters. Npcs.people() lists who talks; test_faces keeps no two alike where they meet.
 const WORKER := "characters/aligned/Human-Worker-Red.png"
 const MAN := "medieval/characters/Male-Villager.png"
 const WOMAN := "medieval/characters/Female-Villager.png"
@@ -254,7 +253,7 @@ const VILLAGERS := {
 	"keeper": {"sheet": "characters/Mage-Silk.png", "family": "puny"},
 	# Morvax, the old man of the cutscenes (they dress him by this id): white
 	# hair, a forge's soot and rust, weathered (PIX-409).
-	"morvax": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"hair": "white", "cloth": "soot", "dress": "rust", "skin": "tan"}},
+	"morvax": {"sheet": MAN, "family": "medieval", "dye": {"hair": "white", "cloth": "soot", "dress": "rust", "skin": "tan"}},
 	# Rook, the smuggler who talks (PIX-165), in the shadow cloak; Greyhold's
 	# old guard at their posts, and its chapel's monk (PIX-168), the bare
 	# template's shaven head over the Greymaw's grey cloak (a head and
@@ -268,39 +267,39 @@ const VILLAGERS := {
 	# Loras the bard in plum, Wren in the ranger's greens, Ulla in Greyhold's
 	# slate (with the pack a villager in it: the Iron Guard's closed helmet
 	# showed no face).
-	"loras": {"sheet": "characters/Archer-Purple.png", "family": "puny", "paid": "medieval/characters/Archer.png", "dye": {"cloth": "plum"}},
-	"wren": {"sheet": "characters/Archer-Ranger.png", "family": "puny", "paid": "medieval/characters/Archer.png"},
-	"ulla": {"sheet": "characters/Guard-Warden.png", "family": "puny", "paid": WOMAN, "dye": {"hair": "grey", "cloth": "slate"}},
+	"loras": {"sheet": "medieval/characters/Archer.png", "family": "medieval", "dye": {"cloth": "plum"}},
+	"wren": {"sheet": "medieval/characters/Archer.png", "family": "medieval"},
+	"ulla": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "grey", "cloth": "slate"}},
 	# The folk, each in their own colours: hair, clothes (a man's trousers
 	# his `dress`) and skin. Pixelheim's own first, then the five regions'.
-	"maren": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"hair": "white", "cloth": "lilac", "skin": "pale"}},
-	"ana": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"hair": "blonde", "cloth": "green"}},
-	"bram": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"hair": "black", "cloth": "blue", "skin": "brown"}},
-	"odo": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"hair": "grey", "cloth": "olive", "dress": "soot"}},
-	"sela": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"hair": "ginger", "cloth": "white"}},
-	"mira": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"hair": "black", "cloth": "purple"}},
-	"tomas": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"hair": "white", "cloth": "brown"}},
-	"serra": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"hair": "auburn", "cloth": "teal", "skin": "tan"}},
-	"fenn": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"hair": "blonde", "cloth": "orange"}},
-	"iva": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"cloth": "sage"}},
-	"mirelle": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"hair": "black", "cloth": "gold", "skin": "brown"}},
-	"jory": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"hair": "ginger", "cloth": "yellow", "dress": "red", "skin": "tan"}},
-	"joss": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"cloth": "lime"}},
-	"dorran": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"hair": "auburn", "cloth": "slate", "skin": "brown"}},
-	"mason_pell": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"hair": "black", "cloth": "grey"}},
-	"ilka": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"hair": "blonde", "cloth": "pink"}},
-	"brin": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"hair": "black", "cloth": "sky", "dress": "navy", "skin": "brown"}},
-	"ola": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"hair": "ginger", "cloth": "forest"}},
-	"marta": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"hair": "auburn", "cloth": "cream"}},
-	"wenna": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"hair": "white", "cloth": "navy"}},
-	"garrick": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"hair": "black", "cloth": "maroon", "skin": "tan"}},
-	"dagny": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"hair": "ginger", "cloth": "rust"}},
-	"brann": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"hair": "auburn", "cloth": "mustard"}},
-	"pell": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"hair": "grey", "cloth": "soot"}},
-	"fenwick": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"cloth": "maroon", "skin": "pale"}},
-	"mabel": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"hair": "black", "cloth": "teal", "skin": "tan"}},
-	"gunnar": {"sheet": WORKER, "family": "puny", "paid": MAN, "dye": {"hair": "blonde", "cloth": "sky", "skin": "pale"}},
-	"linnea": {"sheet": WORKER, "family": "puny", "paid": WOMAN, "dye": {"hair": "blonde", "cloth": "navy"}},
+	"maren": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "white", "cloth": "lilac", "skin": "pale"}},
+	"ana": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "blonde", "cloth": "green"}},
+	"bram": {"sheet": MAN, "family": "medieval", "dye": {"hair": "black", "cloth": "blue", "skin": "brown"}},
+	"odo": {"sheet": MAN, "family": "medieval", "dye": {"hair": "grey", "cloth": "olive", "dress": "soot"}},
+	"sela": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "ginger", "cloth": "white"}},
+	"mira": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "black", "cloth": "purple"}},
+	"tomas": {"sheet": MAN, "family": "medieval", "dye": {"hair": "white", "cloth": "brown"}},
+	"serra": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "auburn", "cloth": "teal", "skin": "tan"}},
+	"fenn": {"sheet": MAN, "family": "medieval", "dye": {"hair": "blonde", "cloth": "orange"}},
+	"iva": {"sheet": WOMAN, "family": "medieval", "dye": {"cloth": "sage"}},
+	"mirelle": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "black", "cloth": "gold", "skin": "brown"}},
+	"jory": {"sheet": MAN, "family": "medieval", "dye": {"hair": "ginger", "cloth": "yellow", "dress": "red", "skin": "tan"}},
+	"joss": {"sheet": MAN, "family": "medieval", "dye": {"cloth": "lime"}},
+	"dorran": {"sheet": MAN, "family": "medieval", "dye": {"hair": "auburn", "cloth": "slate", "skin": "brown"}},
+	"mason_pell": {"sheet": MAN, "family": "medieval", "dye": {"hair": "black", "cloth": "grey"}},
+	"ilka": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "blonde", "cloth": "pink"}},
+	"brin": {"sheet": MAN, "family": "medieval", "dye": {"hair": "black", "cloth": "sky", "dress": "navy", "skin": "brown"}},
+	"ola": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "ginger", "cloth": "forest"}},
+	"marta": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "auburn", "cloth": "cream"}},
+	"wenna": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "white", "cloth": "navy"}},
+	"garrick": {"sheet": MAN, "family": "medieval", "dye": {"hair": "black", "cloth": "maroon", "skin": "tan"}},
+	"dagny": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "ginger", "cloth": "rust"}},
+	"brann": {"sheet": MAN, "family": "medieval", "dye": {"hair": "auburn", "cloth": "mustard"}},
+	"pell": {"sheet": MAN, "family": "medieval", "dye": {"hair": "grey", "cloth": "soot"}},
+	"fenwick": {"sheet": MAN, "family": "medieval", "dye": {"cloth": "maroon", "skin": "pale"}},
+	"mabel": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "black", "cloth": "teal", "skin": "tan"}},
+	"gunnar": {"sheet": MAN, "family": "medieval", "dye": {"hair": "blonde", "cloth": "sky", "skin": "pale"}},
+	"linnea": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "blonde", "cloth": "navy"}},
 }
 
 ## The parts a look's `dye` may colour, by sheet (PIX-405): each part's
@@ -358,8 +357,7 @@ const RESTYLED := {
 	# Its yellow and its brown into its orange; its darkest brown the shade.
 	"beasts/Orange-Cat-32x32.png": {"dca93b": "bd7a2a", "8e5b2a": "bd7a2a"},
 }
-## The farm animals' outline, sampled once from ninth-jedi's frames (the
-## paid art is never read for it: the dog looks the same without the pack).
+## The farm animals' outline, sampled once from ninth-jedi's frames.
 const OUTLINE := Color.BLACK
 
 ## The bestiary by monster id: the closest creature Shade drew, tinted where
@@ -715,13 +713,9 @@ static func _figure(index: int) -> Rect2i:
 	return _figures[index]
 
 
-## A villager's spec: with the paid pack (and not held back), the sample
-## folk it names in their `paid` sheet, in the same colours.
+## A villager's spec (a Mini World farmer for anyone not drawn).
 static func villager(sprite: String) -> Dictionary:
-	var entry: Dictionary = VILLAGERS.get(sprite, VILLAGERS["villager"])
-	if entry.has("paid") and not PunyTown.withheld and ResourceLoader.exists(path(entry["paid"])):
-		return entry.merged({"sheet": entry["paid"], "family": "medieval"}, true)
-	return entry
+	return VILLAGERS.get(sprite, VILLAGERS["villager"])
 
 
 ## What a spec looks like, as one string: its sheet, the dye its sheet

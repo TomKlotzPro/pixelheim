@@ -131,27 +131,20 @@ func test_a_number_is_clear_of_the_tag_from_its_first_frame() -> void:
 	assert_eq(fx.shown().size(), 1)
 
 
-## One cream pixel on the sand could not be seen: every shot drawn without
-## the pack's strips is a few pixels of it, and all but the ember rimmed dark.
-func test_no_shot_is_one_pixel() -> void:
+## One cream pixel on the sand could not be seen: a gun's ball is a few
+## pixels of it, rimmed dark.
+func test_a_ball_is_not_one_pixel() -> void:
 	for along: Vector2 in [Vector2.RIGHT, Vector2.UP, Vector2(-1, -3).normalized()]:
-		for kind: String in ["arrow", "ball", "flame"]:
-			var shot := Firebolt.plain(kind, along)
-			var drawn := Rect2()
-			var rimmed := false
-			for part: Node in shot.get_children():
-				var rect := Rect2()
-				if part is Line2D:
-					var line := part as Line2D
-					rect = Rect2(line.points[0], Vector2.ZERO).expand(line.points[1]).grow(line.width / 2.0)
-					rimmed = rimmed or line.default_color == Firebolt.RIM
-				else:
-					rect = Rect2((part as ColorRect).position, (part as ColorRect).size)
-					rimmed = rimmed or (part as ColorRect).color == Firebolt.RIM
-				drawn = rect if drawn.size == Vector2.ZERO else drawn.merge(rect)
-			assert_gte(maxf(drawn.size.x, drawn.size.y), 4.0, "%s along %s is %s" % [kind, along, drawn.size])
-			assert_eq(rimmed, kind != "flame", "%s in a dark rim" % kind)
-			shot.free()
+		var shot := Firebolt.ball(along)
+		var drawn := Rect2()
+		var rimmed := false
+		for part: ColorRect in shot.get_children():
+			var rect := Rect2(part.position, part.size)
+			rimmed = rimmed or part.color == Firebolt.RIM
+			drawn = rect if drawn.size == Vector2.ZERO else drawn.merge(rect)
+		assert_gte(maxf(drawn.size.x, drawn.size.y), 4.0, "along %s it is %s" % [along, drawn.size])
+		assert_true(rimmed, "in a dark rim")
+		shot.free()
 
 
 ## PIX-515: a blow's number on a foe under the hero stepped up clear of them

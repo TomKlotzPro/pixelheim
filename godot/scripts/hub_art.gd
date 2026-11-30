@@ -5,8 +5,8 @@ class_name HubArt
 ## and then the stall at Blackiron's camp; Mabel's tent at Greyhold and the
 ## market's stalls round it; Gunnar's lodge at the Frostgate, its frame, its
 ## walls and its fire. Drawn in code in Shade's palette (HamletArt.INKS, with
-## the sea glass's two greens), at 1x on his 16 px grid: our own, so CC0, the
-## same with or without the paid pack. HamletArt draws them as it draws its
+## the sea glass's two greens), at 1x on his 16 px grid: our own, drawn in
+## code on purpose. HamletArt draws them as it draws its
 ## own pieces (a piece's foot is its bottom row); a lit one's flame and sea
 ## glass burn at night (HamletArt.shine).
 ## Made with a small drawing script (lines, tapers, an outline round what's

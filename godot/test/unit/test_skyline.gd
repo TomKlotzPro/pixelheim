@@ -69,11 +69,9 @@ func test_one_ring_of_the_towns_rampart_with_its_gatehouse() -> void:
 	var village := _village(1)
 	var rampart: Dictionary = village["rampart"]
 	var pieces: Dictionary = rampart["pieces"]
-	var fallback: Dictionary = rampart["fallback"]
 	assert_eq(village["block"], OUTER)
 	for x in [47, 48, 49]:
 		assert_eq(pieces[Vector2i(x, 42)], Rampart.GATE, "the gate three wide where the road comes in (%d)" % x)
-		assert_eq(fallback[Vector2i(x, 42)], PunyTerrain.GATE)
 	assert_eq(rampart["gates"].size(), 1, "one gate")
 	assert_eq(pieces[Vector2i(46, 42)], Rampart.TOWER[0], "a tower either side")
 	assert_eq(pieces[Vector2i(50, 42)], Rampart.TOWER[1])
@@ -85,9 +83,6 @@ func test_one_ring_of_the_towns_rampart_with_its_gatehouse() -> void:
 	assert_eq(pieces[OUTER.end - Vector2i.ONE], Rampart.WALL[9])
 	assert_eq(pieces[Vector2i(41, 55)], Rampart.WALL[10], "a run across")
 	assert_eq(pieces[Vector2i(36, 48)], Rampart.WALL[5], "a run down")
-	for corner: Vector2i in [OUTER.position, Vector2i(OUTER.end.x - 1, OUTER.position.y), OUTER.end - Vector2i.ONE]:
-		assert_eq(fallback[corner], PunyTerrain.TOWER, "without the pack, Shade's towers on each corner")
-	assert_eq(fallback[Vector2i(40, 42)], PunyTerrain.TOWER_ACROSS, "and every few steps, as in town")
 	for cell: Vector2i in pieces:
 		assert_false(OUTER.grow(-1).has_point(cell), "one ring: no wall inside it (%s)" % cell)
 	assert_eq(village["ground"][GATE + Vector2i.DOWN], "path", "the road goes on in through the gate")

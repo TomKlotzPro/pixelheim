@@ -76,29 +76,19 @@ static func _ground_units(view: MapView, slices: Slicer) -> void:
 ## The stone over each gate's passage (Rampart.ARCH) standing among the
 ## actors on the gate's foot (PIX-425): a hero whose feet are in the gate is
 ## drawn under it, going through the arch rather than over the wall; one
-## before or past it stands in front. Where the gate is open (Greyhold's
-## without the pack), nothing.
+## before or past it stands in front.
 static func _gate_arches(view: MapView) -> void:
-	var paid := PunyTown.available()
 	for gate: Dictionary in view.rampart.get("gates", []):
 		for cell: Vector2i in gate["cells"]:
-			# An open gate has no arch: no sprite made to be left over (PIX-504).
-			if not paid and not view.rampart["fallback"].has(cell):
-				continue
 			var sprite := Sprite2D.new()
 			sprite.centered = false
 			sprite.region_enabled = true
 			sprite.modulate = view.data.tint
-			if paid:
-				var piece: int = view.rampart["pieces"][cell]
-				sprite.texture = load(PunyTown.SHEET)
-				sprite.region_rect = Rect2(piece % PunyTown.COLUMNS * TILE, piece / PunyTown.COLUMNS * TILE, TILE, Rampart.ARCH)
-				if view.rampart["scorched"].has(cell):
-					sprite.modulate *= Rampart.SCORCHED
-			else:
-				sprite.texture = load(PunyTerrain.SHEET)
-				sprite.region_rect = PunyTerrain.region(view.rampart["fallback"][cell])
-				sprite.region_rect.size.y = Rampart.ARCH_FALLBACK
+			var piece: int = view.rampart["pieces"][cell]
+			sprite.texture = load(PunyTown.SHEET)
+			sprite.region_rect = Rect2(piece % PunyTown.COLUMNS * TILE, piece / PunyTown.COLUMNS * TILE, TILE, Rampart.ARCH)
+			if view.rampart["scorched"].has(cell):
+				sprite.modulate *= Rampart.SCORCHED
 			stand_on(view, sprite, cell, Vector2.ZERO)
 
 
@@ -192,7 +182,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# away) with the ground's own patches over the greens (PIX-305); the
 	# floor, a boss's glow too.
 	view.patch_layer = null
-	if not view.kept.patches.is_empty() and PunyTown.available():
+	if not view.kept.patches.is_empty():
 		view.patch_layer = MapView.tile_layer_of(PunyTown.tileset())
 		var patched := _toning(view)
 		patched.set_shader_parameter("ground_life", true)
@@ -204,15 +194,13 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# a region tones all its ground (the Frostgate's snow: its road's stone
 	# greys and the snow drifts in at its edges); then the roads' wear and
 	# the grass at their edges, toned as the ground is.
-	view.paving_layer = null
-	if PunyTown.available():
-		view.paving_layer = MapView.tile_layer_of(PunyTown.tileset())
-		if view.kept.crowns_toned:
-			# Its stones carved in Light relief (PIX-529), the snow by them
-			# plain: a copy, as the wear and the verges wear the ground's.
-			view.paving_layer.material = _toning(view)
-			(view.paving_layer.material as ShaderMaterial).set_shader_parameter("relief_form", Relief.CARVED)
-		root.add_child(view.paving_layer)
+	view.paving_layer = MapView.tile_layer_of(PunyTown.tileset())
+	if view.kept.crowns_toned:
+		# Its stones carved in Light relief (PIX-529), the snow by them
+		# plain: a copy, as the wear and the verges wear the ground's.
+		view.paving_layer.material = _toning(view)
+		(view.paving_layer.material as ShaderMaterial).set_shader_parameter("relief_form", Relief.CARVED)
+	root.add_child(view.paving_layer)
 	view.wear_layer = MapView.tile_layer_of(RoadWear.tileset())
 	view.wear_layer.material = view.ground_tint
 	root.add_child(view.wear_layer)
@@ -281,7 +269,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# Pixelheim's rampart in the Medieval Age's stone, its gatehouse at the
 	# road (PIX-248); what the fire left of it darker, on a layer of its own.
 	view._rampart_layers = []
-	if not view.rampart.is_empty() and PunyTown.available():
+	if not view.rampart.is_empty():
 		for scorched: bool in [false, true]:
 			var stone := MapView.tile_layer_of(PunyTown.tileset())
 			if scorched:
@@ -435,13 +423,8 @@ static func _street_rows(view: MapView, i: int) -> void:
 ## flowers and the houses.
 static func _ground_pieces(view: MapView) -> void:
 	if not view.skyline.is_empty():
-		var drawn: Dictionary = view.skyline["objects"].merged({} if PunyTown.available() else view.skyline["icons"])
-		for cell: Vector2i in drawn:
-			PunyTerrain.place(view._objects_layer, cell, drawn[cell])
-	# Pixelheim's rampart in Shade's CC0 castle pieces, without the paid pack.
-	if not PunyTown.available():
-		for cell: Vector2i in view.rampart.get("fallback", {}):
-			PunyTerrain.place(view._objects_layer, cell, view.rampart["fallback"][cell])
+		for cell: Vector2i in view.skyline["objects"]:
+			PunyTerrain.place(view._objects_layer, cell, view.skyline["objects"][cell])
 	for layer: TileMapLayer in view._rampart_layers:
 		var scorched := layer == view._rampart_layers[-1]
 		for cell: Vector2i in view.rampart["pieces"]:

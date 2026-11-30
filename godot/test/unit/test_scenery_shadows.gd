@@ -147,7 +147,7 @@ func test_the_roads_and_the_fen_cast() -> void:
 	var sparkles := 0
 	var casting: Array[String] = []
 	for gate: Dictionary in reach.gates:
-		for piece: Dictionary in GateArt.plan(gate, PunyProps.available())["pieces"]:
+		for piece: Dictionary in GateArt.plan(gate)["pieces"]:
 			var cell: Vector2i = piece["cell"]
 			if piece.get("cast", false):
 				casting.append(piece["sprite"])

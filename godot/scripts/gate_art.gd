@@ -13,12 +13,9 @@ class_name GateArt
 ## snow in lumps, shaded on its east side, a snowed pine snapped and lying
 ## half buried in its crest, sparkling by day (PIX-556). The heap, its scree
 ## and the bank are drawn here in code in Shade's palette (his Puny World
-## rock, HamletArt's inks), the same with or without the paid pack
-## (PunyProps; Shade draws rocks a tile's size only, and a heap of them
-## read as a wall);
-## the pine is the Medieval Age's with it and ours without, its snapped
-## trunk ours in both; without it the fence and the crates are the
-## dungeon's palisade; the rest is CC0.
+## rock, HamletArt's inks: Shade draws rocks a tile's size only, and a heap
+## of them read as a wall); the pine is the Medieval Age's, its snapped
+## trunk ours; the fence, the posts and the crates are the Medieval Age's.
 ## Pure but for texture(): MapView draws the pieces, and its bodies stop the
 ## hero on the gate's cells.
 
@@ -34,14 +31,12 @@ const TILE := 16
 ## ground, casting the sun's shadow.
 const DRIFTWOOD := 703
 ## Shade's log fence down a run (PunyProps.FENCE by N=1, S=4): its top,
-## middle and bottom posts; his crate; the CC0 dungeon's palisade.
+## middle and bottom posts; his crate.
 const FENCE_TOP := 3643
 const FENCE_RUN := 3863
 const FENCE_END := 4083
 const POST := 4303
 const CRATE := 1024
-const PALISADE := 460
-const DUNGEON_POST := 512
 ## How dark a burnt post is.
 const CHARRED := Color(0.42, 0.34, 0.3)
 
@@ -141,18 +136,17 @@ static var _drawn := {}
 
 ## The pieces of `gate`'s look, and the cells whose own objects (a bridge's
 ## planks) aren't drawn while it's shut: {pieces: [piece], hides: [cell]}.
-## `paid`: the Medieval Age pack is here (PunyProps.available()).
-static func plan(gate: Dictionary, paid: bool) -> Dictionary:
+static func plan(gate: Dictionary) -> Dictionary:
 	var cells := Gates.cells_of(gate)
 	match String(gate["look"]):
 		"rockfall":
 			return {"pieces": _rockfall(cells), "hides": []}
 		"burnt_bridge":
-			return {"pieces": _burnt_bridge(cells, paid), "hides": cells}
+			return {"pieces": _burnt_bridge(cells), "hides": cells}
 		"barricade":
-			return {"pieces": _barricade(cells, paid), "hides": []}
+			return {"pieces": _barricade(cells), "hides": []}
 		"avalanche":
-			return {"pieces": _avalanche(cells, paid), "hides": []}
+			return {"pieces": _avalanche(cells), "hides": []}
 	return {"pieces": [], "hides": []}
 
 
@@ -181,14 +175,12 @@ static func _rockfall(cells: Array[Vector2i]) -> Array[Dictionary]:
 
 ## The middle of the span gone: charred posts where its planks were, a
 ## burnt log in the water.
-static func _burnt_bridge(cells: Array[Vector2i], paid: bool) -> Array[Dictionary]:
+static func _burnt_bridge(cells: Array[Vector2i]) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	var post_sheet := "props" if paid else "dungeon"
-	var post := POST if paid else DUNGEON_POST
 	var west := cells[0].x
 	for cell: Vector2i in cells:
 		var side := -6.0 if cell.x == west else 6.0
-		out.append(_piece(cell, post_sheet, post, Vector2(side, -3 + (absi(hash(cell)) >> 4) % 6), "charred"))
+		out.append(_piece(cell, "props", POST, Vector2(side, -3 + (absi(hash(cell)) >> 4) % 6), "charred"))
 	out.append(_piece(cells[-1], "world", DRIFTWOOD, Vector2(-9, -6), "charred", true))
 	return out
 
@@ -196,14 +188,14 @@ static func _burnt_bridge(cells: Array[Vector2i], paid: bool) -> Array[Dictionar
 ## A log fence down the road's width, crates at its ends, and one of
 ## Ulla's old guard in front of it between them, facing whoever comes up
 ## the road.
-static func _barricade(cells: Array[Vector2i], paid: bool) -> Array[Dictionary]:
+static func _barricade(cells: Array[Vector2i]) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for i in cells.size():
 		var cell := cells[i]
 		var fence := FENCE_RUN if i > 0 and i < cells.size() - 1 else (FENCE_TOP if i == 0 else FENCE_END)
-		out.append(_piece(cell, "props" if paid else "dungeon", fence if paid else PALISADE, Vector2(4, 0)))
+		out.append(_piece(cell, "props", fence, Vector2(4, 0)))
 		if i != cells.size() / 2:
-			out.append(_piece(cell, "props" if paid else "dungeon", CRATE if paid else PALISADE, Vector2(-2, 1)))
+			out.append(_piece(cell, "props", CRATE, Vector2(-2, 1)))
 	var guard := _piece(cells[cells.size() / 2], "villager", -1, Vector2(-1, 0))
 	guard["sprite"] = "guard"
 	out.append(guard)
@@ -212,7 +204,7 @@ static func _barricade(cells: Array[Vector2i], paid: bool) -> Array[Dictionary]:
 
 ## A bank of snow across the road, a snapped pine lying half buried on its
 ## crest (sorted behind it), a few sparkles on it by day (in front of it).
-static func _avalanche(cells: Array[Vector2i], paid: bool) -> Array[Dictionary]:
+static func _avalanche(cells: Array[Vector2i]) -> Array[Dictionary]:
 	var low := cells[0]
 	var high := cells[0]
 	for cell: Vector2i in cells:
@@ -222,13 +214,12 @@ static func _avalanche(cells: Array[Vector2i], paid: bool) -> Array[Dictionary]:
 	var behind := Vector2i(middle.x, low.y - 1)
 	# Ours first, so the Medieval Age's crown lies over its trunk's end; it
 	# lies on the bank, so casts nothing on the road.
-	var out: Array[Dictionary] = [_ours(behind, "snag" if paid else "pine", PINE_AT)]
+	var out: Array[Dictionary] = [_ours(behind, "snag", PINE_AT)]
 	out[0]["cast"] = false
-	if paid:
-		for i in 2:
-			var crown := _piece(behind, "props", PINE_TOP + i * PunyTown.COLUMNS, PINE_AT + Vector2(i * TILE, 0))
-			crown["turn"] = true
-			out.append(crown)
+	for i in 2:
+		var crown := _piece(behind, "props", PINE_TOP + i * PunyTown.COLUMNS, PINE_AT + Vector2(i * TILE, 0))
+		crown["turn"] = true
+		out.append(crown)
 	out.append(_ours(middle, "avalanche", Vector2((TILE - BANK.x) / 2, 0)))
 	for glint: Vector3 in GLINTS:
 		var sparkle := _piece(middle + Vector2i(int(glint.x), 0), "glint", -1, Vector2(glint.y, glint.z))
@@ -237,7 +228,7 @@ static func _avalanche(cells: Array[Vector2i], paid: bool) -> Array[Dictionary]:
 	return out
 
 
-## Our piece `name` ("rockfall", "scree", "avalanche", "pine" or "snag"),
+## Our piece `name` ("rockfall", "scree", "avalanche" or "snag"),
 ## drawn once a session, the same every time.
 static func texture(name: String) -> Texture2D:
 	if not _drawn.has(name):
@@ -249,8 +240,8 @@ static func texture(name: String) -> Texture2D:
 				image = _heap(dice)
 			"scree":
 				image = _scree(dice)
-			"pine", "snag":
-				image = _pine(name == "pine")
+			"snag":
+				image = _pine()
 			_:
 				image = _bank()
 		_drawn[name] = ImageTexture.create_from_image(image)
@@ -368,17 +359,9 @@ static func _trunk(image: Image, from: Vector2i, to: Vector2i) -> void:
 ## to the west, widening from its tip, each drooping back toward the trunk,
 ## snow along their tops; its trunk running east out of them to the break.
 ## `crown` false: the trunk and its break alone (under the Medieval Age's).
-static func _pine(crown: bool) -> Image:
+static func _pine() -> Image:
 	var image := Image.create(PINE.x, PINE.y, false, Image.FORMAT_RGBA8)
 	_trunk(image, PINE_BREAK, Vector2i(PINE_CROWN - PINE_TIER, PINE_BREAK.y))
-	if crown:
-		var inks := HamletArt.INKS
-		var mid := PINE_BREAK.y + 2
-		for x in range(1, PINE_CROWN):
-			var reach := roundi((2.5 + 4.5 * x / PINE_CROWN) * (0.65 + 0.35 * (x % PINE_TIER) / (PINE_TIER - 1.0)))
-			for y in range(mid - reach, mid + reach + 1):
-				var depth := y - (mid - reach)
-				image.set_pixel(x, y, inks["y" if depth == 1 else ("s" if depth == 2 else ("F" if y < mid else ("f" if y < mid + reach - 1 else "t")))])
 	var outline: Color = HamletArt.INKS["o"]
 	_rim(image, outline, outline)
 	return image

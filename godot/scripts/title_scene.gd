@@ -928,10 +928,8 @@ func _hills() -> void:
 ## The far bank's cottages (FAR_HOUSES) on the hills' ground, behind their
 ## front row of pines: Shade's low wing, a window between two walls, shaded
 ## dark, the window's panes and glow alone kept warm (no light of their own:
-## the village's lights reach the village alone). Only with Shade's pack.
+## the village's lights reach the village alone).
 func _far_bank(hills: Node2D) -> void:
-	if not PunyTown.available():
-		return
 	var grid := {}
 	for spec: Array in FAR_HOUSES:
 		for x in range(spec[0], spec[0] + FAR_WIDE):
@@ -995,8 +993,6 @@ func _village() -> void:
 				tile = ROAD[absi(x * 5 + y) % ROAD.size()]
 			PunyTerrain.place(ground, Vector2i(x, y), tile)
 	_lake()
-	if not PunyTown.available():
-		return
 	var grid := {}
 	_house(grid, -2, 10, 0, 8, 4, "roof_thatch")
 	_house(grid, 27, 35, 27, 35, 31, "roof")
@@ -1095,8 +1091,6 @@ func _market(street: Node2D) -> void:
 		halo.position = BUNTING + at
 		lights.add_child(halo)
 		flames.append([halo, at.x])
-	if not FarmAnimals.available():
-		return
 	for spec: Array in HENS:
 		var hen := AnimatedSprite2D.new()
 		hen.sprite_frames = FarmAnimals.frames(spec[0])

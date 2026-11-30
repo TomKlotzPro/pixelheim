@@ -49,7 +49,7 @@ func test_a_built_lodge_leaves_nothing_under_its_roof() -> void:
 	for step: int in [1, 2]:
 		var post := PostState.new()
 		Routes.tally(post, "frostgate", "bram", int(Hubs.marks()[step]))
-		var lodges: Array = Hamlet.plan(map, Hamlet.kept_on(map), Hubs.dressing(map.id, post), true)["pieces"].filter(func(piece: Dictionary) -> bool:
+		var lodges: Array = Hamlet.plan(map, Hamlet.kept_on(map), Hubs.dressing(map.id, post))["pieces"].filter(func(piece: Dictionary) -> bool:
 			return piece.get("art", "") in HubArt.BUILT)
 		assert_eq(lodges.size(), 1, "the lodge stands at step %d" % (step + 1))
 		var foot: Vector2i = lodges[0]["cell"]
@@ -60,8 +60,7 @@ func test_a_built_lodge_leaves_nothing_under_its_roof() -> void:
 				assert_has(lodges[0]["cells"], cell, "and the lodge blocks %s" % cell)
 
 
-## Each is a cabin drawn in HamletArt's inks, the same with or without the
-## pack (PIX-557: Shade's town tiles made a flat block, a roof slab over one
+## Each is a cabin drawn in HamletArt's inks, on purpose (PIX-557: Shade's town tiles made a flat block, a roof slab over one
 ## short wall row): three cells wide; a pitched roof, its rows widening
 ## from its ridge down to its eave; walls two cells tall under it; and a
 ## plank door with its frame, 12 by 18 at least, on the wall's foot: the
@@ -73,9 +72,7 @@ func test_each_is_a_cabin_with_a_pitched_roof_and_a_door_the_hero_fits() -> void
 		"Gunnar's lodge with its walls up": [HamletArt.picture("lodge_walls"), HubArt.LODGE_DOOR, HubArt.LODGE_WALL],
 		"Gunnar's lodge": [HamletArt.picture("lodge"), HubArt.LODGE_DOOR, HubArt.LODGE_WALL],
 	}
-	var hero := 14
-	if PunyTown.available():
-		hero = PunyArt.frames(PunyArt.plain("warrior")).get_frame_texture("idle_down", 0).get_image().get_used_rect().size.y
+	var hero: int = PunyArt.frames(PunyArt.plain("warrior")).get_frame_texture("idle_down", 0).get_image().get_used_rect().size.y
 	for name: String in cabins:
 		var image: Image = cabins[name][0]
 		var door: Rect2i = cabins[name][1]

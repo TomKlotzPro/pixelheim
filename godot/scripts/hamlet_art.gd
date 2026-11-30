@@ -18,8 +18,7 @@ class_name HamletArt
 ## camps, a tent in its region's cloth, a fire's ring, a bedroll and a log
 ## (PIX-554). Drawn here in code in Shade's palette (his
 ## outline, his woods, irons and greys), at 1x on his 16 px grid, so they
-## sit beside his art as his. Our own, so CC0 like the rest of the
-## repository: they draw the same with or without the paid pack. Pictures
+## sit beside his art as his: our own, drawn in code on purpose. Pictures
 ## are rows of characters, one a pixel, keyed in INKS; a piece's foot is its
 ## bottom row.
 

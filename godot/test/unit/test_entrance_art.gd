@@ -4,8 +4,7 @@ extends GutTest
 ## the shafts' mine mouth and the sea cave's arch set into an unbroken cliff
 ## rather than a little mound on a lone block, the Ashen Mountain's
 ## gatehouse from both its sides, the Kings' Vault's black iron door, and
-## the frost round the ice cave's stair in Liane's floor. With or without
-## the paid pack, and never in the way in or on the road up to it.
+## the frost round the ice cave's stair in Liane's floor. Never in the way in or on the road up to it.
 
 ## Each way in from the open air, by map and cell: its look.
 const MOUTHS := {
@@ -14,11 +13,6 @@ const MOUTHS := {
 	"overworld": {Vector2i(48, 6): "mountain_gate"},
 	"mountain_road": {Vector2i(17, 30): "mountain_gate", Vector2i(12, 2): "vault_door"},
 }
-## The sheets free to show anyone (Shade's CC0 overworld and dungeon, and
-## our own drawn in code: HamletArt's pieces, its glint, Shade's CC0 torch).
-const CC0 := ["world", "dungeon", "hamlet", "glint", "torch"]
-
-
 ## The ways in `map_id` draws as entrances, as a visit plans them: cell ->
 ## the plan.
 func _planned(map_id: String) -> Dictionary:
@@ -54,15 +48,14 @@ func test_nothing_it_places_stands_in_the_way_in_or_on_the_road_up_to_it() -> vo
 		var map := MapData.load_by_id(map_id)
 		for cell: Vector2i in MOUTHS[map_id]:
 			var way := _way_at(map, cell)
-			for paid: bool in [true, false]:
-				var plan := EntranceArt.plan(map, way, true, paid)
-				for block: Vector2i in plan["blocks"]:
-					assert_ne(block, way["at"], "%s: nothing stands in the way in" % map_id)
-					assert_ne(block, way["from"], "%s: nor on the road up to it" % map_id)
-					assert_true(WorldTiles.is_walkable(map.tile_at(block)), "%s: a block is open ground the art stands on" % map_id)
-				for piece: Dictionary in plan["pieces"]:
-					if piece["cell"] == way["from"]:
-						assert_true(piece["flat"], "%s: only what lies flat (the rails) is on the road up to it" % map_id)
+			var plan := EntranceArt.plan(map, way, true)
+			for block: Vector2i in plan["blocks"]:
+				assert_ne(block, way["at"], "%s: nothing stands in the way in" % map_id)
+				assert_ne(block, way["from"], "%s: nor on the road up to it" % map_id)
+				assert_true(WorldTiles.is_walkable(map.tile_at(block)), "%s: a block is open ground the art stands on" % map_id)
+			for piece: Dictionary in plan["pieces"]:
+				if piece["cell"] == way["from"]:
+					assert_true(piece["flat"], "%s: only what lies flat (the rails) is on the road up to it" % map_id)
 
 
 func test_a_cave_mouth_sits_in_an_unbroken_cliff() -> void:
@@ -76,24 +69,13 @@ func test_a_cave_mouth_sits_in_an_unbroken_cliff() -> void:
 			assert_true(WorldTiles.is_walkable(map.tile_at(cell + Vector2i.DOWN)), "%s: the road comes up to it" % map_id)
 
 
-func test_without_the_paid_pack_every_look_is_shade_s_cc0_art() -> void:
-	for map_id: String in MOUTHS:
-		var map := MapData.load_by_id(map_id)
-		for cell: Vector2i in MOUTHS[map_id]:
-			for barred: bool in [true, false]:
-				for piece: Dictionary in EntranceArt.plan(map, _way_at(map, cell), barred, false)["pieces"]:
-					assert_has(CC0, piece["sheet"], "%s at %s: %s" % [map_id, cell, piece])
-
-
 func test_the_mine_has_its_timbers_rails_and_winch() -> void:
 	var map := MapData.load_by_id("blackiron")
-	var tiles: Array = EntranceArt.plan(map, _way_at(map, Vector2i(26, 4)), false, true)["pieces"].map(func(piece: Dictionary) -> int: return piece["tile"])
+	var tiles: Array = EntranceArt.plan(map, _way_at(map, Vector2i(26, 4)), false)["pieces"].map(func(piece: Dictionary) -> int: return piece["tile"])
 	assert_has(tiles, EntranceArt.MINE_TOP, "the rock and the timber lintel over the dark")
 	assert_has(tiles, EntranceArt.MINE_MOUTH, "its posts and the cart at its foot")
 	assert_has(tiles, EntranceArt.RAIL, "the rails running out down the road")
 	assert_has(tiles, PunyDungeon.WHEEL, "the pithead's winch")
-	var cc0: Array = EntranceArt.plan(map, _way_at(map, Vector2i(26, 4)), false, false)["pieces"].map(func(piece: Dictionary) -> int: return piece["tile"])
-	assert_has(cc0, EntranceArt.MINE_DOOR, "without the pack, Shade's CC0 mine door in its timber frame")
 
 
 func test_a_barred_gate_shows_its_portcullis_down_and_the_vault_its_iron() -> void:
@@ -116,11 +98,11 @@ func test_a_barred_gate_shows_its_portcullis_down_and_the_vault_its_iron() -> vo
 
 
 func _tiles(map: MapData, way: Dictionary, barred: bool) -> Array:
-	return EntranceArt.plan(map, way, barred, true)["pieces"].map(func(piece: Dictionary) -> int: return piece["tile"])
+	return EntranceArt.plan(map, way, barred)["pieces"].map(func(piece: Dictionary) -> int: return piece["tile"])
 
 
 func _sprites(map: MapData, way: Dictionary, barred: bool) -> Array:
-	return EntranceArt.plan(map, way, barred, true)["pieces"].map(func(piece: Dictionary) -> String: return piece["sprite"])
+	return EntranceArt.plan(map, way, barred)["pieces"].map(func(piece: Dictionary) -> String: return piece["sprite"])
 
 
 func test_only_dungeon_mouths_and_gates_in_the_rock_are_dressed() -> void:

@@ -3,8 +3,7 @@ class_name LampArt
 ## Lamps and lit windows (PIX-311). By day a street lamp was Shade's wall
 ## torch, cold: a dark speck on the road that read as a bug, and at night
 ## every lit window a round orb on the wall. Now a lamp is a post with a
-## lantern on it, drawn here in a few pixels of Shade's palette (so it
-## stands without the paid pack too): its glass cold by day, lit at night
+## lantern on it, drawn here in a few pixels of Shade's palette: its glass cold by day, lit at night
 ## (`glass`, the only part the dark doesn't touch). A lit window is its own
 ## glass lit amber (`panes`), the frame left in the night, and a room's
 ## windows by day are its glass full of the sky (`day_panes`). Pixelheim's
@@ -158,8 +157,6 @@ const PANE_BARS := Color("c9772e")
 const SKY_TOP := Color("e3f1f6")
 const SKY_LOW := Color("b9d6e4")
 const SKY_BARS := Color("8fb3c8")
-## Where the glazing bars cross in a recess's window (PIX-318), in its pixels.
-const RECESS_BARS := Vector2i(7, 6)
 
 
 ## `rows` drawn in PALETTE (a "." is clear), as an image.
@@ -177,7 +174,6 @@ static func picture(rows: Array) -> Image:
 static var _looks := {}
 static var _panes: ImageTexture
 static var _day_panes: ImageTexture
-static var _recess_panes: ImageTexture
 static var _hand: ImageTexture
 static var _hand_glass: ImageTexture
 static var _icon: ImageTexture
@@ -287,28 +283,9 @@ static func day_panes() -> ImageTexture:
 	return _day_panes
 
 
-## A room's window without the paid pack (PIX-318), by day: the sky in the
-## arched recess DungeonArt cuts in a wall's face (its `window`), glazed
-## as the pack's window is, a bar down its middle and one across.
-static func recess_panes() -> ImageTexture:
-	if _recess_panes == null:
-		var recess := DungeonArt.draw("window")
-		var dark: Color = DungeonArt.INKS["n"]
-		var image := Image.create(16, 16, false, Image.FORMAT_RGBA8)
-		for y in 16:
-			for x in 16:
-				if recess.get_pixel(x, y).is_equal_approx(dark):
-					image.set_pixel(x, y, SKY_BARS if x == RECESS_BARS.x or y == RECESS_BARS.y else (SKY_TOP if y < RECESS_BARS.y else SKY_LOW))
-		_recess_panes = ImageTexture.create_from_image(image)
-	return _recess_panes
-
-
 ## The window tile (the paid pack's) with only its glass left, `top` above
 ## the middle bar, `low` below it and `bars` for the glazing's shadows.
-## Null without the pack: no house, no window.
 static func _glazed(top: Color, low: Color, bars: Color) -> ImageTexture:
-	if not PunyProps.available():
-		return null
 	var tile := PunyProps.texture(PunyTown.WINDOW).get_image()
 	tile.convert(Image.FORMAT_RGBA8)
 	var image := Image.create(16, 16, false, Image.FORMAT_RGBA8)

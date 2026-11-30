@@ -278,10 +278,10 @@ func test_a_drawn_map_lays_its_small_things_where_nothing_stands() -> void:
 		for cell: Vector2i in laid:
 			assert_false(view.bare.has(cell), "%s: nothing small where something stands at %s" % [map_id, cell])
 			assert_eq(view.detail_layer.get_cell_atlas_coords(cell), view.kept.details[cell], "%s: as Scatter picked" % map_id)
-		assert_eq(view.patch_layer != null, PunyTown.available() and not view.kept.patches.is_empty(), "%s: the Medieval Age's patches with the paid pack only" % map_id)
+		assert_eq(view.patch_layer != null, not view.kept.patches.is_empty(), "%s: the Medieval Age's patches" % map_id)
 		if map_id == "town":
 			assert_null(view.patch_layer, "none in Pixelheim's yards and gardens")
-		elif PunyTown.available() and map_id != "mirefen":
+		elif map_id != "mirefen":
 			assert_not_null(view.patch_layer, "%s: patches in the open land" % map_id)
 
 
@@ -295,8 +295,6 @@ func test_rooms_and_dungeons_grow_no_small_things() -> void:
 		var view := MapView.new(data, standing)
 		view.plan(data.spawn)
 		view.build(root)
-		# Without the paid pack a room is drawn on Shade's ground (no
-		# PunyInterior), with nothing for small things to grow on.
 		assert_true(view.detail_layer == null or view.detail_layer.get_used_cells().is_empty(), "%s grows none" % map_id)
 
 

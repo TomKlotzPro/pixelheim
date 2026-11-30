@@ -3,16 +3,16 @@ extends GutTest
 ## stead is laid where it's placed; all of them in the Ash, off its roads,
 ## portals, packs, chests and patches, the story's spots and every cell a
 ## waystation or a signpost stands on (built or not), and no way closed;
-## on ground healed round a lamp they mend, nowhere else; without the paid
-## pack only the trees, carts and logs; nothing off the Reach.
+## on ground healed round a lamp they mend, nowhere else; nothing off the
+## Reach.
 
 const Hamlets := preload("res://test/unit/test_hamlet.gd")
 const Farmlands := preload("res://test/unit/test_farmland.gd")
 
 
-static func _laid(healed := {}, paid := true) -> Dictionary:
+static func _laid(healed := {}) -> Dictionary:
 	var map := MapData.load_by_id(AshRuins.MAP)
-	return {"map": map, "kept": Hamlet.kept_on(map, {}), "laid": AshRuins.lay(map, Hamlet.kept_on(map, {}), healed, paid)}
+	return {"map": map, "kept": Hamlet.kept_on(map, {}), "laid": AshRuins.lay(map, Hamlet.kept_on(map, {}), healed)}
 
 
 ## The ground healed round every lamp on the Reach, each ring whole and
@@ -137,15 +137,8 @@ func test_they_mend_on_healed_ground_and_nowhere_else() -> void:
 	assert_eq(laid["pieces"].size(), _laid()["laid"]["pieces"].size(), "the same pieces")
 
 
-func test_without_the_pack_and_off_the_reach() -> void:
-	var laid: Dictionary = _laid({}, false)["laid"]
-	var kinds := {}
-	for piece: Dictionary in laid["pieces"]:
-		kinds[piece["kind"]] = true
-	# No floor either: with no frame round it, a bare grey rectangle.
-	assert_eq_deep(kinds.keys().filter(func(kind: String) -> bool: return kind in ["post", "rubble", "floor"]), [])
-	assert_true(kinds.has("tree") and kinds.has("cart") and kinds.has("log"), "the trees, carts and logs without the pack")
-	assert_eq(AshRuins.lay(MapData.load_by_id("blackiron"), {}, {}, true)["pieces"].size(), 0, "nothing off the Reach")
+func test_nothing_off_the_reach() -> void:
+	assert_eq(AshRuins.lay(MapData.load_by_id("blackiron"), {}, {})["pieces"].size(), 0, "nothing off the Reach")
 
 
 ## Drawn as MapView draws the Reach: every piece, the burnt ones charred,
@@ -161,15 +154,12 @@ func test_drawn_on_the_reach() -> void:
 	view.build(root)
 	assert_true(view.has_meta("ash_ruins"), "the Ash's ruins planned")
 	var laid: Dictionary = view.get_meta("ash_ruins")
-	# Without the pack (CI's checkout) a stead is its orchard, its cart and
-	# its fallen logs.
-	var paid := PunyTown.available()
-	assert_eq(laid["pieces"].size(), _laid({}, paid)["laid"]["pieces"].size(), "five steads, every piece")
+	assert_eq(laid["pieces"].size(), _laid()["laid"]["pieces"].size(), "five steads, every piece")
 	for cell: Vector2i in laid["blocks"]:
 		assert_false(map.is_walkable(cell), "%s blocked" % cell)
-	assert_eq(AshRuins.describe(view), "floors 5 posts %d trees 40 carts 5 rubble 5 logs 14 mended 0" % _posts() if paid else "floors 0 posts 0 trees 40 carts 5 rubble 0 logs 14 mended 0")
+	assert_eq(AshRuins.describe(view), "floors 5 posts %d trees 40 carts 5 rubble 5 logs 14 mended 0" % _posts())
 	var charred := actors.find_children("*", "Sprite2D", true, false).filter(func(sprite: Sprite2D) -> bool: return sprite.modulate == AshRuins.CHARRED)
-	assert_gt(charred.size(), 20 if paid else 4, "the frames and carts charred")
+	assert_gt(charred.size(), 20, "the frames and carts charred")
 
 
 ## How many log walls a stead's frames and paddocks stand: every wall but
@@ -205,6 +195,6 @@ func test_a_stead_stands_whole_whatever_the_day() -> void:
 	var view := MapView.new(map, null)
 	view.plan(map.spawn)
 	GameState.world.steps = steps
-	assert_eq(view.get_meta("ash_ruins")["pieces"].size(), _laid({}, PunyTown.available())["laid"]["pieces"].size(), "every piece laid on day %d" % day)
+	assert_eq(view.get_meta("ash_ruins")["pieces"].size(), _laid()["laid"]["pieces"].size(), "every piece laid on day %d" % day)
 	for cell: Vector2i in view.patches:
 		assert_false(under.has(cell), "no patch under a stead at %s on day %d" % [cell, day])

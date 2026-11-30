@@ -445,6 +445,4 @@ func test_greyhold_fort_lived_in() -> void:
 			if piece.has("top"):
 				assert_does_not_have(planned["blocks"], piece["cell"] + Vector2i.UP, "%s: %s's top over nothing that stands" % [by, piece["cell"]])
 		assert_eq(colours.keys(), ["teal"] if by == "garrison" else ["red"], "%s's colours" % by)
-	var cheap := Hamlet.plan(map, kept, Hamlet.held("greyhold", {}), false)
-	assert_false(cheap["pieces"].any(func(piece: Dictionary) -> bool: return piece.has("tile")), "without the pack none of its pieces")
 	assert_eq(Hamlet.holder("saltmere", done), "", "no one holds a fishing village")

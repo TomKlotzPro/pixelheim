@@ -5,7 +5,7 @@ extends GutTest
 ## never silences a step or a page, and the quiet answers (yes, no, a page,
 ## an ailment) are there to be played.
 ## PIX-383: the game at a normal loudness, a limiter on Master.
-## The game's own takes throughout, the packs' held back as `cc0` holds them.
+## The game's own takes throughout, the packs' held back, as on the web before they land.
 
 
 func before_each() -> void:

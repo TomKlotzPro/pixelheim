@@ -6,8 +6,7 @@ class_name OpenGround
 ## (shaders/open_ground.gdshaderinc) tones the grass in slow patches, these
 ## included, and they stand where it is lush (the pack's third green in the
 ## meadows) or where a drift's blue shadow lies (its snow). Pure: MapView
-## lays what `plan` picks, on the cells, from the paid pack (none without it:
-## the shader's patches alone, PunyTown.available()), on the maps of the
+## lays what `plan` picks, on the cells, from the paid pack, on the maps of the
 ## Reach's plane (KeptGround: in Pixelheim's yards and gardens, a few cells
 ## across, a patch read as a rug laid on the lawn).
 

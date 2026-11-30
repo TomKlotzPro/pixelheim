@@ -33,16 +33,13 @@ func test_the_deepwood_grows_in_clumps_glades_and_thickets() -> void:
 	var counts := {}
 	var looks := {}
 	var sizes := {}
-	for paid: bool in [true, false]:
-		for cell: Vector2i in forest:
-			var pieces := Woods.pieces("forest", cell, Scatter.choice(map.grid, cell), Woods.look_at(map, cell), paid)
-			if paid:
-				counts[pieces.size()] = int(counts.get(pieces.size(), 0)) + 1
-				for piece: Dictionary in pieces:
-					looks[piece["rect"]] = true
-					sizes[(piece["rect"] as Rect2).size] = true
-			for piece: Dictionary in pieces:
-				assert_eq(piece["sheet"], Woods.SHEET if paid else Woods.PUNY, "the Medieval Age's with the paid pack, Shade's free trees without")
+	for cell: Vector2i in forest:
+		var pieces := Woods.pieces("forest", cell, Scatter.choice(map.grid, cell), Woods.look_at(map, cell))
+		counts[pieces.size()] = int(counts.get(pieces.size(), 0)) + 1
+		for piece: Dictionary in pieces:
+			looks[piece["rect"]] = true
+			sizes[(piece["rect"] as Rect2).size] = true
+			assert_eq(piece["sheet"], Woods.SHEET, "the Medieval Age's")
 	assert_gt(int(counts.get(0, 0)), forest.size() / 20, "glades: cells with nothing standing (%s)" % counts)
 	assert_gt(int(counts.get(2, 0)) + int(counts.get(3, 0)), forest.size() / 5, "thickets: two trees to a cell (%s)" % counts)
 	assert_gt(looks.size(), 12, "trees of many kinds")
@@ -54,7 +51,7 @@ func test_each_region_grows_its_own_trees() -> void:
 	var snowy := 0
 	for cell: Vector2i in _forest(frost):
 		assert_eq(Woods.look_at(frost, cell), "snowy", "the Frostgate's woods under snow at %s" % cell)
-		for piece: Dictionary in Woods.pieces("forest", cell, Scatter.choice(frost.grid, cell), "snowy", true):
+		for piece: Dictionary in Woods.pieces("forest", cell, Scatter.choice(frost.grid, cell), "snowy"):
 			if (piece["rect"] as Rect2).position.y >= 9 * 16 and (piece["rect"] as Rect2).position.y < 12 * 16:
 				snowy += 1
 	assert_gt(snowy, 30, "snowy trees in the Frostgate")
@@ -66,7 +63,7 @@ func test_each_region_grows_its_own_trees() -> void:
 		for cell: Vector2i in _forest(map):
 			if Woods.look_at(map, cell) != Woods.SNOWY:
 				continue
-			for piece: Dictionary in Woods.pieces("forest", cell, Scatter.choice(map.grid, cell), Woods.SNOWY, true):
+			for piece: Dictionary in Woods.pieces("forest", cell, Scatter.choice(map.grid, cell), Woods.SNOWY):
 				var top := (piece["rect"] as Rect2).position.y
 				assert_true(top >= 9 * 16 and top < 12 * 16, "%s %s: under snow, not %s" % [map.id, cell, piece["rect"]])
 	var deep := MapData.load_by_id("deepwood")

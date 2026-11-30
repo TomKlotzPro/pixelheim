@@ -78,9 +78,6 @@ func test_every_sign_has_its_own_board() -> void:
 ## pixel of its drawing on the wood (never the outline or past it), in the
 ## board's middle.
 func test_each_icon_is_painted_on_the_wood() -> void:
-	if not ShopSign.available():
-		pass_test("the doors stand bare without the paid pack")
-		return
 	var sheet := (load(PunyTown.SHEET) as Texture2D).get_image()
 	for label: String in ShopSign.ICONS:
 		var look: Dictionary = ShopSign.LOOKS[label]
@@ -114,14 +111,11 @@ func test_the_bracket_reaches_over_the_board() -> void:
 	assert_eq(art.get_used_rect().position.y, 0, "the curl's top: ShopSign.HIGH over the door, the nameplate over it")
 
 
-## With the paid pack each town sign is built whole, hung where the old
+## Each town sign is built whole, hung where the old
 ## board was: the bracket at the eave over the door, its board and icon
 ## under the arm, what hangs wearing the sway, all answering to the signs'
 ## own light.
 func test_each_sign_gets_its_board_bracket_and_icon() -> void:
-	if not ShopSign.available():
-		pass_test("the doors stand bare without the paid pack")
-		return
 	for owned: bool in [false, true]:
 		for sign_def: Dictionary in Interactables.signs_on("town", owned):
 			var label: String = sign_def["label"]
@@ -148,21 +142,6 @@ func test_each_sign_gets_its_board_bracket_and_icon() -> void:
 			var foot := built.position.y + board.offset.y + board.texture.get_height()
 			assert_true(foot < door.y * 16.0 and foot >= door.y * 16.0 - 5, "%s: its foot just over the door, as the old board's" % label)
 			built.free()
-
-
-## Without the paid pack the doors stand bare: no sign and no plate.
-func test_without_the_pack_the_doors_stand_bare() -> void:
-	var map := MapData.load_by_id("town")
-	var actors := Node2D.new()
-	var view := MapView.new(map, actors)
-	var withheld := PunyTown.withheld
-	PunyTown.withheld = true
-	var bare := view._build_props(map)
-	assert_eq(bare.get_child_count(), 0, "no sign over any door")
-	assert_eq(view.door_signs, [], "and none to light or name")
-	bare.free()
-	PunyTown.withheld = withheld
-	actors.free()
 
 
 ## A burnt house has lost its sign with its roof (PIX-146).

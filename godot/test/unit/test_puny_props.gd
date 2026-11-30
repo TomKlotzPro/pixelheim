@@ -1,7 +1,6 @@
 extends GutTest
 ## PunyProps stands Shade's Medieval Age props where the web's were (PIX-137).
-## The plan is pure tile ids and feet, so it is checked here without the paid
-## pack: which prop each web tile becomes, how big ones claim their cells,
+## The plan is pure tile ids and feet: which prop each web tile becomes, how big ones claim their cells,
 ## fences joined to their neighbours, and that every foot keeps the hero's
 ## position out of the cells it blocks, on every town tier.
 

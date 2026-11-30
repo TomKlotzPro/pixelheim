@@ -9,7 +9,7 @@ extends MapLayer
 ## the Reach's plane, so nothing of the Reach is drawn from it: the view is
 ## the map screen's page of the Reach, drawn for the night. The spyglass is
 ## drawn here in code in Shade's palette (HamletArt.INKS), as RouteArt's
-## pieces are: our own, so CC0, the same with or without the paid pack.
+## pieces are: our own, drawn in code on purpose.
 
 const MAP := "mountain_road"
 const CELL := Vector2i(16, 9)
