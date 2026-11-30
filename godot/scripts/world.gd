@@ -170,6 +170,7 @@ func _ready() -> void:
 		# Rebuilt in a language chosen in Options (PIX-428): the pause menu
 		# they were over opens again, and they over it.
 		open_pause()
+		light_now()
 	# The web page's loading screen fades as the first screen rises out of
 	# the same picture (PIX-296, web/shell.html); it waits for this word.
 	if OS.has_feature("web"):
@@ -188,6 +189,17 @@ func _ready() -> void:
 		bridge.name = "play_bridge"
 		bridge.page = JavaScriptBridge.get_interface("pixelheimPlay")
 		get_tree().root.add_child.call_deferred(bridge)
+
+
+## The hour's light, the air and the storm set at once (PIX-564): they are
+## set frame by frame, and a screen that holds the world from its first
+## frame (the pause menu back after a language) left it in plain daylight
+## at night. The light before the storm, whose wet ground reads how dark it
+## is, and again after it, whose clouds dim it.
+func light_now() -> void:
+	for piece: Node in [atmosphere, lights, storm, lights]:
+		if piece != null:
+			piece._process(0.0)
 
 
 ## The title screen over the world (a launch, or back from the saves).

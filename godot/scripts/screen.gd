@@ -31,6 +31,8 @@ static var _shown: Array[Screen] = []
 static var _asides := 0
 static var _hud_layer: CanvasLayer
 static var _hud_showed := true
+## Screens that dimmed the world and so hid what floats over it (PIX-562).
+static var _dims := 0
 
 ## How long E does nothing once a talk ends or the world's E opens a screen
 ## (PIX-486), in seconds, and the physics tick that wait ends on. A hand
@@ -43,6 +45,7 @@ static var _quiet_until := 0
 var closing_actions: Array[StringName] = []
 var _holding := false
 var _aside := false
+var _dimming := false
 ## The hands this screen's keys were last named for (Controls.pad).
 var _pad := false
 
@@ -180,7 +183,24 @@ func dim(alpha := UiStyle.BACKDROP.a) -> ColorRect:
 	# HUD until the world comes back.
 	if alpha > 0.0:
 		_put_hud_aside()
+		_show_floats(false)
 	return backdrop
+
+
+## What floats over the world (WorldFx: the numbers, the words, a win's
+## rows, the coins) hides while a screen dims it (PIX-562: held half-risen
+## by the pause, "Forest Herb x2" stood behind the pack's header and its
+## tabs, a "+1" between the Stats' panels), and rises on as the last such
+## screen goes. Not under a screen that shows the world (a reveal's dust,
+## a cutscene): those never dim it.
+func _show_floats(on: bool) -> void:
+	if _dimming != on:
+		return
+	_dimming = not on
+	_dims = maxi(0, _dims + (-1 if on else 1))
+	var scene := get_tree().current_scene as World
+	if scene != null and is_instance_valid(scene.fx):
+		scene.fx.visible = _dims == 0
 
 
 ## A screen that dims the world has the whole canvas (PIX-346): the HUD - the
@@ -323,6 +343,7 @@ func _let_go() -> void:
 func _exit_tree() -> void:
 	_shown.erase(self)
 	_bring_hud_back()
+	_show_floats(true)
 	_let_go()
 
 
