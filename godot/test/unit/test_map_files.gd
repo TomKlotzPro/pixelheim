@@ -160,14 +160,15 @@ static func _longest_face(map: MapData, from: int, top: int, bottom: int, tile: 
 
 ## PIX-571: the Reach's ridge by Blackiron's road stood on one ruled face,
 ## fourteen rows of it either side of the road, and its river ended on a bank
-## four cells straight against the Deepwood's ridge. Neither runs straight
-## for more than a marsh's edge may. The river still ends on rock on its
+## four cells straight against the Deepwood's ridge. The ridge runs straight
+## for no more than a marsh's edge may, and the river's head narrows on rock
+## row by row, no two rows ending on one column. It still ends on rock on its
 ## whole width: round a head of grass the burnt bridge could be walked past
 ## (test_gates holds that too).
 func test_the_ridge_by_blackiron_and_the_rivers_head_run_no_ruled_line() -> void:
 	var reach := MapData.load_by_id("overworld")
 	assert_between(_longest_face(reach, 0, 12, 28, "mountain"), 1, MARSH_EDGE, "the ridge's face by Blackiron's road")
-	assert_between(_longest_face(reach, 80, 28, 32, "water"), 1, MARSH_EDGE, "the river's head")
+	assert_eq(_longest_face(reach, 80, 28, 32, "water"), 1, "the river's head")
 	for y in range(28, 32):
 		var head := _run_ends(reach, 80, y, "water")
 		assert_eq(reach.tile_at(Vector2i(head, y)), "mountain", "the river ends on rock in row %d" % y)
