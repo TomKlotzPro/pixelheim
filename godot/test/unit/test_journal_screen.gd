@@ -308,3 +308,16 @@ func test_q_closes_it() -> void:
 	_open()
 	_key(KEY_Q)
 	assert_true(screen.is_queued_for_deletion(), "its own key closes it")
+
+
+## PIX-567: one quest done is no "1 quests".
+func test_one_quest_done_is_said_as_one() -> void:
+	GameState.progression.quests["slime_trouble"]["done"] = true
+	_open()
+	var words: Array = screen.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
+	assert_has(words, "Done: 1 quest, Slime Trouble.")
+	GameState.progression.quests["cheese_run"]["done"] = true
+	screen.queue_free()
+	_open()
+	words = screen.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
+	assert_has(words, "Done: 2 quests, the latest Slime Trouble, The Cheese Run.")

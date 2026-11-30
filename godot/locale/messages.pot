@@ -11929,6 +11929,10 @@ msgid "Smith Hilda"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "So {beast} is gone! My mother won't believe it. I barely believe it."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Something worse below, I said. Turns out you were worse. The lads have named a cart after you."
 msgstr ""
 
@@ -12166,10 +12170,6 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "You came up the road as the fire came down the mountain. Who are you?"
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "{beast}, gone! My mother won't believe it. I barely believe it."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -19253,7 +19253,7 @@ msgid "%s is in slot %d now."
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "%s's save code is copied. On the other machine, choose a slot in Saves and press V."
+msgid "%s's save code is copied. On the other machine, choose a slot in Saves and press %s."
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -19397,7 +19397,7 @@ msgid "Sorry, there's no empty slot for a copy of %s. Delete a hero to make room
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "That code is cut short or changed. Copy it again on the other machine (C in Saves), then press V here."
+msgid "That code is cut short or changed. Copy it again on the other machine (%s in Saves), then press %s here."
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -19421,7 +19421,7 @@ msgid "There's no deleted hero in slot %d to bring back."
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "There's no save code to paste. On the other machine, choose the hero in Saves and press C, then press V here."
+msgid "There's no save code to paste. On the other machine, choose the hero in Saves and press %s, then press %s here."
 msgstr ""
 
 #: scripts/saves_screen.gd

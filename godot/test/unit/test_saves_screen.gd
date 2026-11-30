@@ -269,6 +269,18 @@ func test_paste_over_a_hero_asks_first() -> void:
 	assert_string_contains(screen.status.text, "Replace Hrafna in slot 1 with Brann")
 	assert_string_contains(screen.status.text, "Press V again to confirm. Esc: keep.")
 	assert_eq(slots.read(1)["gold"], 10, "asked, not replaced")
+	# PIX-569: with Talk / interact on V, Paste is E's, and the lines say so.
+	var bound: Dictionary = GameState.settings.bindings
+	GameState.settings.bindings = Controls.rebind({}, "interact", KEY_V)
+	Controls.apply(GameState.settings.bindings)
+	screen._keep()
+	screen.paste_text(code)
+	assert_string_contains(screen.status.text, "Press E again to confirm. Esc: keep.")
+	screen._keep()
+	screen.paste_text("")
+	assert_string_contains(screen.status.text, "press C, then press E here")
+	GameState.settings.bindings = bound
+	Controls.apply(bound)
 	# Esc keeps Hrafna; V again after asking anew replaces her.
 	screen._keep()
 	screen.paste_text(code)

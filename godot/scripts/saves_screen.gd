@@ -333,7 +333,7 @@ func _copy() -> void:
 		_no_one()
 		return
 	DisplayServer.clipboard_set(SaveCodec.encode_code(state))
-	_say("code", Text.t("%s's save code is copied. On the other machine, choose a slot in Saves and press V.") % _slots[selected]["name"])
+	_say("code", Text.t("%s's save code is copied. On the other machine, choose a slot in Saves and press %s.") % [_slots[selected]["name"], Controls.shown("{key:paste}")])
 
 
 ## Why there's no one to copy in the chosen slot.
@@ -371,11 +371,11 @@ func paste_text(text: String) -> void:
 			_say("", "That code is from a newer version of Pixelheim. Update the game to bring this hero in.")
 			return
 		SaveCodec.DAMAGED:
-			_say("", "That code is cut short or changed. Copy it again on the other machine (C in Saves), then press V here.")
+			_say("", Text.t("That code is cut short or changed. Copy it again on the other machine (%s in Saves), then press %s here.") % [Controls.shown("{key:copy}"), Controls.shown("{key:paste}")])
 			return
 	var state: Dictionary = read["state"]
 	if state.is_empty():
-		_say("", "There's no save code to paste. On the other machine, choose the hero in Saves and press C, then press V here.")
+		_say("", Text.t("There's no save code to paste. On the other machine, choose the hero in Saves and press %s, then press %s here.") % [Controls.shown("{key:copy}"), Controls.shown("{key:paste}")])
 		return
 	var slot := _slots[selected]
 	if slot["kind"] in [SaveSlots.DAMAGED, SaveSlots.NEWER, SaveSlots.OLDER]:
@@ -385,7 +385,7 @@ func paste_text(text: String) -> void:
 		var question := Text.t("Replace %s in slot %d with %s %s? Their progress here would be lost.") % [
 			slot["name"], _target(), describe(state), Text.t("from the code"),
 		]
-		_confirm("paste", "%s %s" % [question, _again("V")])
+		_confirm("paste", "%s %s" % [question, _again(Controls.shown("{key:paste}"))])
 		_pasting = state
 		return
 	_bring(state)

@@ -170,12 +170,14 @@ func hunted(named_id: String) -> Array[String]:
 	if named_id in owner.progression.hunted:
 		return []
 	var entry := Hunts.named(named_id)
+	# The name as a sentence says it (PIX-567): "you killed the Seam Warden".
+	var said := Text.mid(String(entry["name"]))
 	owner.progression.hunted.append(named_id)
 	# A bounty followed is done with (PIX-239): the story leads again.
 	Journal.let_go(owner.progression)
 	var lines: Array[String] = []
 	if int(entry["bounty"]) > 0:
-		lines.append(Text.t("The bounty on %s is yours: +%d gold.") % [entry["name"], owner.pack.earn(int(entry["bounty"]))])
+		lines.append(Text.t("The bounty on %s is yours: +%d gold.") % [said, owner.pack.earn(int(entry["bounty"]))])
 	# Gear comes as a fresh piece; anything else (a relic) into the pack. A
 	# guardian of the Kings' Vault's is epic and forged as deep as its floor
 	# forges (PIX-219, PIX-257).
@@ -189,7 +191,7 @@ func hunted(named_id: String) -> Array[String]:
 	else:
 		owner.pack.add_item(entry["drop"])
 	lines.append(Text.t("%s leaves you %s!") % [entry["name"], prize_name])
-	owner.last_deed = {"kind": "hunt", "beast": entry["name"]}
+	owner.last_deed = {"kind": "hunt", "beast": said}
 	if entry.has("homecoming"):
 		owner.reveals.append("hunt:%s" % named_id)
 	# A keepsake home brings its family with it (PIX-255: Wenna, with the ladle).

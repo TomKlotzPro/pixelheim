@@ -369,3 +369,13 @@ func test_a_project_is_named_in_a_sentence_with_its_capitals_and_its_article() -
 	assert_eq(said["the_inn"], "the inn and the homes")
 	assert_eq(said["street_lamps"], "the street lamps")
 	assert_eq(said["thatch_cottage"], "the thatched cottage")
+	# Built the same way: the hunt's gossip and the bounty's line said
+	# "you killed The Drowned Knight", "The bounty on The Drowned Knight".
+	var paid: Array[String] = state.spoils.hunted("drowned_knight")
+	assert_eq(state.last_deed, {"kind": "hunt", "beast": "the Drowned Knight"})
+	assert_string_contains(paid[0], "The bounty on the Drowned Knight is yours")
+	var heard := {}
+	for npc: Dictionary in Npcs._data()["npcs"]:
+		heard[Npcs.reaction(npc, state.last_deed).get_slice("!", 0).get_slice(".", 0)] = true
+	assert_has(heard, "They say you killed the Drowned Knight")
+	assert_has(heard, "So the Drowned Knight is gone")
