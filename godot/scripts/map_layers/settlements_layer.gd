@@ -439,6 +439,12 @@ static func _add_shine(view: MapView, root: Node2D, cell: Vector2i, art: String)
 	var light := Lights.make(at + Vector2(0, TILE * 0.5), MapView.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
 	view.props.add_child(light)
 	halo.set_meta("light", light)
+	# The lighthouse throws its beam from its lantern (PIX-521).
+	if art == "lighthouse":
+		var beacon := Beacon.make(at)
+		view.props.add_child(beacon)
+		view.night_glows.append(beacon)
+		view.set_meta("beacon", beacon)
 
 
 ## The fire's light under Morvax's door (PIX-312): the gap under it, its

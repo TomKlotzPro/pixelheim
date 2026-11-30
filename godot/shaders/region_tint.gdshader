@@ -155,6 +155,27 @@ const float POST_PEAK = 0.6;
 const float POST_QUIET = 0.5;
 const float POST_RING = 2.0;
 const float POST_LIFT = 1.5;
+// The lighthouse's beam (PIX-521, Beacon): its lantern in the canvas (xy),
+// the angle it points (z) and its reach (w: 0, none). Where it passes the
+// sea's glints answer: BEACON_GLINTS times as many catch the light, warm.
+global uniform vec4 beacon;
+const float BEACON_HALF = 0.21;
+const float BEACON_GLINTS = 14.0;
+const vec3 BEACON_GLINT = vec3(1.0, 0.95, 0.78);
+// How squarely the beam falls on canvas pixel `at`, 0 (off it) to 1.
+float beacon_on(vec2 at) {
+	if (beacon.w <= 0.0) {
+		return 0.0;
+	}
+	vec2 to = at - beacon.xy;
+	float far = length(to) / beacon.w;
+	if (far >= 1.0) {
+		return 0.0;
+	}
+	float off = abs(mod(atan(to.y, to.x) - beacon.z + PI, TAU) - PI);
+	return (1.0 - smoothstep(0.0, BEACON_HALF, off)) * (1.0 - far);
+}
+
 // Foam under the moon (sun.w, LightRig): a cool lift, as the roofs' (roof_light).
 global uniform vec4 sun;
 const vec3 MOON_FOAM = vec3(0.7, 0.82, 1.0);
@@ -424,9 +445,10 @@ void fragment() {
 		// there, brightest in its middle.
 		vec2 streak = vec2(floor(px.x / 3.0), px.y);
 		float slot = floor(world_time * 1.8 + hash(streak) * 9.0);
-		if (hash(streak + slot * 13.7) > 0.9965) {
+		float beam = beacon_on(px - plane_origin);
+		if (hash(streak + slot * 13.7) > 1.0 - 0.0035 * (1.0 + BEACON_GLINTS * beam)) {
 			float middle = mod(px.x, 3.0) == 1.0 ? 0.7 : 0.4;
-			base.rgb = mix(base.rgb, vec3(0.9, 1.0, 1.0), middle);
+			base.rgb = mix(base.rgb, mix(vec3(0.9, 1.0, 1.0), BEACON_GLINT, step(0.001, beam)), middle);
 		}
 	}
 	if (sway_alone) {

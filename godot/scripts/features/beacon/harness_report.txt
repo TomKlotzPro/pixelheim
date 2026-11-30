@@ -1,0 +1,4 @@
+# The beacon's report field (PIX-521): `field | says`, as the core's
+# (scripts/harness_report.txt), which it joins after its head, by name; its
+# function is `field_beacon(report)` in feature.gd.
+beacon | where a lighthouse is lit (Saltmere's, its road carried through): its beam turning at night as one light, a steady glow with Reduce motion, dark by day: beam 1 lights (PIX-521)

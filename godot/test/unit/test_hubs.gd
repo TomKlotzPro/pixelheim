@@ -276,4 +276,6 @@ func test_a_hub_drawn_burns_its_lit_pieces_at_night() -> void:
 		var raised: int = Hubs.steps(place)[2]["pieces"].filter(func(piece: Dictionary) -> bool: return piece["art"] == "lamp_post").size()
 		assert_eq(posts[7], posts[5] + raised, "%s: each lamp post's glass lit as the town's lamps'" % place)
 		var lit: int = Hubs.steps(place)[2]["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("lit", false)).size()
-		assert_eq(lights[7], lights[5] + lit, "%s: each lit piece with a light of its own" % place)
+		# And the lighthouse its beam besides its lantern's pool (PIX-521, Beacon).
+		var beams: int = Hubs.steps(place)[2]["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("lit", false) and piece["art"] == "lighthouse").size()
+		assert_eq(lights[7], lights[5] + lit + beams, "%s: each lit piece with a light of its own" % place)

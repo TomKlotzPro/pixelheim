@@ -1,0 +1,10 @@
+# The beacon's flows (PIX-361: a feature's flows, read after tools/flows.txt
+# as its own, scripts/features/beacon/), a line each as in flows.txt.
+# Saltmere's lighthouse throws a beam (PIX-521): once its road has carried
+# seven pieces it is lit, and at night one light turns from its lantern;
+# with Reduce motion a steady glow in its place; dark by day; and no beam
+# from a lighthouse still dark.
+beacon-night | --map saltmere --routes saltmere:7 --at 34,24 night | map=saltmere beacon=beam 1 lights | travel field night
+beacon-still | --map saltmere --routes saltmere:7 --at 34,24 night still | map=saltmere beacon=glow | travel field night
+beacon-day | --map saltmere --routes saltmere:7 --at 34,24 | map=saltmere beacon=dark | travel field
+beacon-unlit | --map saltmere --at 34,24 night | map=saltmere beacon= | travel field night
