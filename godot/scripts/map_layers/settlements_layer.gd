@@ -118,6 +118,13 @@ static func _add_smoke_thread(view: MapView, at: Vector2, look := "cottage") -> 
 	})
 
 
+## How far east of its cell's left edge a boat `wide` cells across rides
+## at `cell` (PIX-532; Jetty ties its rope there): off a pier beside it by
+## its foam's pad.
+static func mooring(grid: Dictionary, cell: Vector2i, wide: int) -> int:
+	return HamletArt.AFLOAT_PAD * (int(grid.get(cell + Vector2i.LEFT, "") == "dock") - int(grid.get(cell + Vector2i(wide, 0), "") == "dock"))
+
+
 ## A settlement's set dressing (Hamlet, PIX-313): what stands sorted among
 ## the actors on its foot with a box on each cell it blocks, what lies flat
 ## on the ground, boats afloat on the swell, lanterns on the walls lit at
@@ -173,8 +180,7 @@ static func _decor_hamlet(view: MapView) -> void:
 					boat.play()
 				# Moored off a pier beside it by its foam's pad, so its spray
 				# never lands on the planks (PIX-532).
-				var wide := HamletArt.cells_wide(String(piece["art"]))
-				var off := HamletArt.AFLOAT_PAD * (int(view.data.grid.get(cell + Vector2i.LEFT, "") == "dock") - int(view.data.grid.get(cell + Vector2i(wide, 0), "") == "dock"))
+				var off := mooring(view.data.grid, cell, HamletArt.cells_wide(String(piece["art"])))
 				stand_on(view, boat, cell, Vector2(off - HamletArt.AFLOAT_PAD, TILE - boat.sprite_frames.get_frame_texture("default", 0).get_height() + HamletArt.AFLOAT_SINK))
 			_:
 				if piece.get("lamp", false):

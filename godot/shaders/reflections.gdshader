@@ -18,7 +18,9 @@ shader_type canvas_item;
 // whose marsh passes for its murk by its colour: so inland only what
 // region_tint drew as water mirrors, by the bank's own test
 // (water_bank.gdshaderinc), or the hero's reflection lay on the dry marsh
-// under their feet.
+// under their feet. Out on the sea a pier's piles and the legs under its end
+// (PIX-521, Jetty) stand far from any bank: each is mirrored about its own
+// waterline, in the water under it.
 
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
@@ -51,6 +53,17 @@ const float STILL_STRENGTH = 1.35;
 // stopped dead on the column's edge, a lighter rectangle in the Deepwood's
 // pond).
 const float STEP_FADE = 10.0;
+
+// A pier's piles (Jetty.PILE_AT + PILE_SIZE.y: the first row of water under
+// one, in its cell beside the deck; PILE_SIZE.x wide) and the legs under its
+// end (a "jetty_leg"'s rows), and how far down the water mirrors them.
+const float PILE_FOOT = 12.0;
+const float PILE_WIDE = 4.0;
+const float LEG_FOOT = 5.0;
+const float PILE_REACH = 6.0;
+const float PILE_STRENGTH = 0.5;
+// A pier's own cell in the mask's alpha (PunyTerrain.SPAN_BIT, tone 0).
+const int PIER = 8;
 
 #include "res://shaders/water_bank.gdshaderinc"
 
@@ -87,7 +100,30 @@ void fragment() {
 	int tone = code / 16;
 	bool still = tone > 0 && code % 8 == 0;
 	COLOR = vec4(0.0);
-	if (water.r > 0.5 && looks_like_water(seen, tone)) {
+	bool piled = false;
+	if (water.r > 0.5 && tone == 0 && looks_like_water(seen, tone)) {
+		// The sea under a pier's pile or leg: the deck's cell lies beside this
+		// one (a pile) or above it (a leg), a span in the mask.
+		vec2 own = floor(px / CELL);
+		vec2 into = px - own * CELL;
+		bool beside = into.x < PILE_WIDE || into.x > CELL - PILE_WIDE;
+		float foot = into.y > PILE_FOOT && beside ? PILE_FOOT : LEG_FOOT;
+		float under = into.y - foot;
+		if (under > 0.0 && under < PILE_REACH) {
+			vec2 deck = own + (foot == PILE_FOOT ? vec2(into.x < PILE_WIDE ? -1.0 : 1.0, 0.0) : vec2(0.0, -1.0));
+			vec4 span = texture(water_map, (deck - mirror_origin + 0.5) * CELL / map_pixels);
+			if (span.r > 0.5 && int(round(span.a * 255.0)) == PIER) {
+				float waver = floor(sin(px.y * 0.7 + world_time * 2.2) * 0.7 + 0.5);
+				vec2 mirrored = vec2(px.x + waver, px.y - 2.0 * under);
+				vec3 image = to_display(texture(screen, SCREEN_UV + ((mirrored - view_origin) / view_size - UV) * per_uv).rgb);
+				if (!looks_like_water(image, tone)) {
+					piled = true;
+					COLOR = vec4(to_canvas(mix(seen, image * vec3(0.62, 0.86, 1.0), PILE_STRENGTH * (1.0 - under / PILE_REACH))), 1.0);
+				}
+			}
+		}
+	}
+	if (!piled && water.r > 0.5 && looks_like_water(seen, tone)) {
 		float shore = (cell.y - round(water.g * 255.0)) * CELL - SPILL;
 		float depth = px.y - shore;
 		float deepest = still ? reach * STILL_REACH : reach;

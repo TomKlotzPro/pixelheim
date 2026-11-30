@@ -1,0 +1,4 @@
+# The jetty's report field (PIX-521): `field | says`, as the core's
+# (scripts/harness_report.txt), which it joins after its head, by name; its
+# function is `field_jetty(report)` in feature.gd.
+jetty | on a map with a pier in the sea: the piles standing under its sides and its end, the cells of water its deck shades, the bollards on its head and the ropes its moored boats are tied by: piles 20 shade 9 bollards 2 ropes 3 (PIX-521)
