@@ -295,7 +295,7 @@ func _set_footer() -> void:
 	if _docked_as(cell) != "":
 		acts += "1-6  set key      "
 	footer = UiStyle.refooted(self, footer, Layout.footer_for(reader,
-		"Arrows  choose      " + acts + "F  forget      {key:skills} / Esc  close"))
+		"Arrows  choose      " + acts + "{key:forget}  forget      {key:skills} / Esc  close"))
 
 
 func _hands_changed() -> void:
@@ -347,7 +347,7 @@ func _command(event: InputEvent) -> Callable:
 		command = _move.bind(Vector2i.RIGHT)
 	elif event.is_action_pressed("interact"):
 		command = _act
-	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and (event as InputEventKey).physical_keycode == KEY_F:
+	elif Controls.own_pressed(event, "forget"):
 		command = _forget
 	else:
 		for index in Skills.DOCK_SIZE:

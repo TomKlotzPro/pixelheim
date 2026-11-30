@@ -2417,6 +2417,10 @@ msgid "A keeper stands in their building the day it is rebuilt: Sela in her inn,
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A key bound to Talk that a screen used for itself moves that screen's own action to the freed key, and Options say where"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A lake behind the square swells and glints, the trees and the hill's pines lean in the wind, mist rolls along the valley and embers rise off the torches"
 msgstr ""
 
@@ -2534,6 +2538,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A quest's goods can't be sold, from any screen"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A quest's progress reads \"Slime Trouble: Slimes flattened, 0/3.\""
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4598,6 +4606,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "It grows as you rebuild it, from the Town Hall alone among the ashes to the city's lamps and fountain"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Iva and Wren give their quests in the Ashes: no more \"!\" over someone with nothing to give"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7953,6 +7965,10 @@ msgid "The stat sheet got an identity: your portrait, name and rank up top, jewe
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The storage chest, the bank and the village works keep the row you chose after you take or give something"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The story says what really happened: five of the village climbed to mend the seal and only one came home, the dream counts three torches, and Fafnyr is awake on his hoard"
 msgstr ""
 
@@ -8410,6 +8426,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Villagers keep looking the way they walked a moment before turning back to the street, and the King Slime hops all the way up"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Villagers name the village's works as their names are written: \"Have you seen Hilda's forge?\""
 msgstr ""
 
 #: assets/data/changelog.json
@@ -11565,7 +11585,7 @@ msgid "Harbourmaster Brin"
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Have you seen the {project}? Of course you have - you paid for it."
+msgid "Have you seen {project}? Of course you have - you paid for it."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -11614,6 +11634,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I still sell what keeps soldiers alive. Now there's a queue for it."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I walked past {project} three times this morning."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -11949,6 +11973,10 @@ msgid "Smith Hilda"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "So {beast} is gone! My mother won't believe it. I barely believe it."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Something worse below, I said. Turns out you were worse. The lads have named a cart after you."
 msgstr ""
 
@@ -12105,10 +12133,6 @@ msgid "The yetis took the strongbox and left the furs. Even they know what's wor
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "The {project}! I walked past it three times this morning."
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "Their captain sits on the north-east beach counting what isn't his. Someone ought to send him on his way."
 msgstr ""
 
@@ -12190,10 +12214,6 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "You came up the road as the fire came down the mountain. Who are you?"
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "{beast}, gone! My mother won't believe it. I barely believe it."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -17513,7 +17533,27 @@ msgid "rent rises: every till fills a tenth faster"
 msgstr ""
 
 #: assets/data/town.json
+msgid "the cottage on the bend"
+msgstr ""
+
+#: assets/data/town.json
+msgid "the flower beds"
+msgstr ""
+
+#: assets/data/town.json
 msgid "the inn honors its patron: rest costs half"
+msgstr ""
+
+#: assets/data/town.json
+msgid "the market stalls"
+msgstr ""
+
+#: assets/data/town.json
+msgid "the street lamps"
+msgstr ""
+
+#: assets/data/town.json
+msgid "the thatched cottage"
 msgstr ""
 
 #: assets/maps/interactables.json
@@ -18014,6 +18054,30 @@ msgstr ""
 
 #: scripts/controls.gd
 msgid "Talk / interact"
+msgstr ""
+
+#: scripts/controls.gd
+msgid "The Saves' bring back moves to %s."
+msgstr ""
+
+#: scripts/controls.gd
+msgid "The Saves' copy moves to %s."
+msgstr ""
+
+#: scripts/controls.gd
+msgid "The Saves' duplicate moves to %s."
+msgstr ""
+
+#: scripts/controls.gd
+msgid "The Saves' paste moves to %s."
+msgstr ""
+
+#: scripts/controls.gd
+msgid "The Skills' forget moves to %s."
+msgstr ""
+
+#: scripts/controls.gd
+msgid "The pack's sort moves to %s."
 msgstr ""
 
 #: scripts/controls.gd
@@ -18665,6 +18729,10 @@ msgid "Done: %d quests, the latest %s."
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "Done: 1 quest, %s."
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "FOLLOWING"
 msgstr ""
 
@@ -19253,7 +19321,7 @@ msgid "%s is in slot %d now."
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "%s's save code is copied. On the other machine, choose a slot in Saves and press V."
+msgid "%s's save code is copied. On the other machine, choose a slot in Saves and press %s."
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -19397,7 +19465,7 @@ msgid "Sorry, there's no empty slot for a copy of %s. Delete a hero to make room
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "That code is cut short or changed. Copy it again on the other machine (C in Saves), then press V here."
+msgid "That code is cut short or changed. Copy it again on the other machine (%s in Saves), then press %s here."
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -19421,11 +19489,11 @@ msgid "There's no deleted hero in slot %d to bring back."
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "There's no save code to paste. On the other machine, choose the hero in Saves and press C, then press V here."
+msgid "There's no save code to paste. On the other machine, choose the hero in Saves and press %s, then press %s here."
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "You deleted %s. R brings them back, until another hero takes this slot."
+msgid "You deleted %s. Press %s to bring them back, until another hero takes this slot."
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -20349,7 +20417,7 @@ msgid "%d gold"
 msgstr ""
 
 #: scripts/state/questing.gd
-msgid "%s: %d/%d %s."
+msgid "%s: %s, %d/%d."
 msgstr ""
 
 #: scripts/state/questing.gd

@@ -923,8 +923,8 @@
   ],
   "reactions": {
     "project": [
-      "Have you seen the {project}? Of course you have - you paid for it.",
-      "The {project}! I walked past it three times this morning."
+      "Have you seen {project}? Of course you have - you paid for it.",
+      "I walked past {project} three times this morning."
     ],
     "settler": [
       "{settler} moved in! Pixelheim is filling up again.",
@@ -932,7 +932,7 @@
     ],
     "hunt": [
       "They say you killed {beast}. I'll believe it when I see the head. ...Oh. That's the head.",
-      "{beast}, gone! My mother won't believe it. I barely believe it."
+      "So {beast} is gone! My mother won't believe it. I barely believe it."
     ]
   },
   "festivalBarker": {

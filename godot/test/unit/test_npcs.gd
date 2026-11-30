@@ -136,7 +136,7 @@ func test_every_villager_stands_and_paces_on_dry_ground() -> void:
 		maps[recruit["found"]["mapId"]] = true
 		maps[String(recruit["home"].get("mapId", "town"))] = true
 	for map_id: String in maps:
-		for tier in range(0, Town.MAX_TIER + 1) if map_id == "town" else [1]:
+		for tier in range(0, Town.MAX_TIER + 1) if map_id == "town" else [0, 1]:
 			var done := Town.projects_through(tier)
 			var map := MapData.load_tiered(map_id, done, 1)
 			for npc: Dictionary in Npcs.on_map(map_id, tier, [], done) + Npcs.on_map(map_id, tier, settled, done):
@@ -219,8 +219,8 @@ func test_the_faced_villager_wins_then_any_neighbor() -> void:
 func test_the_town_talks_about_the_last_deed() -> void:
 	var bram := Npcs.by_id("villager_bram", [])
 	assert_eq(Npcs.reaction(bram, {}), "")
-	var line := Npcs.reaction(bram, {"kind": "project", "project": "well"})
-	assert_string_contains(line, "well")
+	var line := Npcs.reaction(bram, {"kind": "project", "project": "the well"})
+	assert_string_contains(line, " the well")
 	assert_eq(Npcs.reaction(Npcs.by_id("elder", []), {"kind": "hunt", "beast": "Old Greymaw"}), "")
 	assert_eq(Npcs.reaction(Npcs.by_id("town_cat", []), {"kind": "hunt", "beast": "Old Greymaw"}), "", "the cat doesn't care")
 

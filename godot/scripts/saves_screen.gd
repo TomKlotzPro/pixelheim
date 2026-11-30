@@ -102,12 +102,12 @@ func _open() -> void:
 	# Flowing onto a second line in a longer language, not past the window.
 	var actions := Layout.flow()
 	planks["continue"] = UiStyle.button(Text.t("Continue"), _continue, "{key:interact}")
-	planks["duplicate"] = UiStyle.button(Text.t("Duplicate"), _duplicate, "D")
+	planks["duplicate"] = UiStyle.button(Text.t("Duplicate"), _duplicate, "{key:duplicate}")
 	planks["delete"] = UiStyle.button(Text.t("Delete"), _delete, "X")
-	planks["copy"] = UiStyle.button(Text.t("Copy"), _copy, "C")
-	planks["paste"] = UiStyle.button(Text.t("Paste"), _paste, "V")
+	planks["copy"] = UiStyle.button(Text.t("Copy"), _copy, "{key:copy}")
+	planks["paste"] = UiStyle.button(Text.t("Paste"), _paste, "{key:paste}")
 	# Only while the chosen slot keeps a deleted hero.
-	planks["restore"] = UiStyle.button(Text.t("Bring back"), _restore, "R")
+	planks["restore"] = UiStyle.button(Text.t("Bring back"), _restore, "{key:restore}")
 	for plank: Button in planks.values():
 		actions.add_child(plank)
 	body.add_child(actions)
@@ -131,11 +131,11 @@ func _set_footer() -> void:
 	var acts := "X  delete      "
 	match _kind():
 		SaveSlots.HERO:
-			acts = "{key:interact}  continue      D  duplicate      X  delete      C  copy      V  paste      "
+			acts = "{key:interact}  continue      {key:duplicate}  duplicate      X  delete      {key:copy}  copy      {key:paste}  paste      "
 		SaveSlots.EMPTY:
-			acts = "V  paste      "
+			acts = "{key:paste}  paste      "
 			if not _slots[selected]["deleted"].is_empty():
-				acts += "R  bring back      "
+				acts += "{key:restore}  bring back      "
 	footer = UiStyle.refooted(self, footer, "{key:move_up}/{key:move_down}  choose      " + acts + "Esc  close")
 
 
@@ -154,19 +154,14 @@ func _command(event: InputEvent) -> Callable:
 	# nothing, it closes.
 	if pending != "" and _closes_on(event):
 		return _keep
-	var key := event as InputEventKey
-	if key != null and key.pressed and not key.echo:
-		match key.physical_keycode:
-			KEY_D:
-				return _duplicate
-			KEY_X:
-				return _delete
-			KEY_R:
-				return _restore
-			KEY_C:
-				return _copy
-			KEY_V:
-				return _paste
+	# X is Drop's on every screen, fixed; the others move when a rebind
+	# takes their key (PIX-569).
+	if event.is_action_pressed("drop"):
+		return _delete
+	var own := {"duplicate": _duplicate, "restore": _restore, "copy": _copy, "paste": _paste}
+	for name: String in own:
+		if Controls.own_pressed(event, name):
+			return own[name]
 	return Callable()
 
 
@@ -296,9 +291,10 @@ func _delete() -> void:
 			_clear_unread(slot["kind"])
 
 
-## "You deleted Hrafna. R brings them back, until another hero takes this slot."
+## "You deleted Hrafna. Press R to bring them back, until another hero takes
+## this slot.", R being wherever Bring back's key stands (PIX-569).
 static func _deleted_line(hero_name: String) -> String:
-	return Text.t("You deleted %s. R brings them back, until another hero takes this slot.") % hero_name
+	return Text.t("You deleted %s. Press %s to bring them back, until another hero takes this slot.") % [hero_name, Controls.shown("{key:restore}")]
 
 
 ## A save this version can't read asks twice before it goes (PIX-303): a
@@ -337,7 +333,7 @@ func _copy() -> void:
 		_no_one()
 		return
 	DisplayServer.clipboard_set(SaveCodec.encode_code(state))
-	_say("code", Text.t("%s's save code is copied. On the other machine, choose a slot in Saves and press V.") % _slots[selected]["name"])
+	_say("code", Text.t("%s's save code is copied. On the other machine, choose a slot in Saves and press %s.") % [_slots[selected]["name"], Controls.shown("{key:paste}")])
 
 
 ## Why there's no one to copy in the chosen slot.
@@ -375,11 +371,11 @@ func paste_text(text: String) -> void:
 			_say("", "That code is from a newer version of Pixelheim. Update the game to bring this hero in.")
 			return
 		SaveCodec.DAMAGED:
-			_say("", "That code is cut short or changed. Copy it again on the other machine (C in Saves), then press V here.")
+			_say("", Text.t("That code is cut short or changed. Copy it again on the other machine (%s in Saves), then press %s here.") % [Controls.shown("{key:copy}"), Controls.shown("{key:paste}")])
 			return
 	var state: Dictionary = read["state"]
 	if state.is_empty():
-		_say("", "There's no save code to paste. On the other machine, choose the hero in Saves and press C, then press V here.")
+		_say("", Text.t("There's no save code to paste. On the other machine, choose the hero in Saves and press %s, then press %s here.") % [Controls.shown("{key:copy}"), Controls.shown("{key:paste}")])
 		return
 	var slot := _slots[selected]
 	if slot["kind"] in [SaveSlots.DAMAGED, SaveSlots.NEWER, SaveSlots.OLDER]:
@@ -389,7 +385,7 @@ func paste_text(text: String) -> void:
 		var question := Text.t("Replace %s in slot %d with %s %s? Their progress here would be lost.") % [
 			slot["name"], _target(), describe(state), Text.t("from the code"),
 		]
-		_confirm("paste", "%s %s" % [question, _again("V")])
+		_confirm("paste", "%s %s" % [question, _again(Controls.shown("{key:paste}"))])
 		_pasting = state
 		return
 	_bring(state)

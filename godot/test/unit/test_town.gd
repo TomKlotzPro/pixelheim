@@ -343,3 +343,39 @@ func test_a_requirement_line_has_no_colon_of_its_own() -> void:
 	for age: int in [2, 3, 4]:
 		for need: Dictionary in Town.age(age)["requires"]:
 			assert_false(String(need["line"]).contains(":"), need["line"])
+
+
+## PIX-567: Bram said "Have you seen the hilda's forge?": the project's name
+## was kept lower-cased with its article cut, and the line put "the" back.
+## A project is named as a sentence says it, capitals kept.
+func test_a_project_is_named_in_a_sentence_with_its_capitals_and_its_article() -> void:
+	state.new_game("Robin", "warrior")
+	state.holdings._raise("hildas_forge")
+	assert_eq(state.last_deed, {"kind": "project", "project": "Hilda's forge"})
+	var lines := {}
+	for npc: Dictionary in Npcs._data()["npcs"]:
+		var line := Npcs.reaction(npc, state.last_deed)
+		if line != "":
+			lines[line.get_slice("?", 0).get_slice(" three", 0)] = true
+	assert_eq(lines.keys().size(), 2, "both lines are somebody's")
+	assert_has(lines, "Have you seen Hilda's forge")
+	assert_has(lines, "I walked past Hilda's forge")
+	var said := {}
+	for age: Dictionary in Town.ages():
+		for entry: Dictionary in age["projects"]:
+			said[entry["id"]] = Town.project_said(entry["id"])
+			var word: String = said[entry["id"]]
+			assert_true(word.begins_with("the ") or "'s " in word.get_slice(" ", 0) + " ", "%s: an article, or somebody's" % word)
+	assert_eq(said["the_inn"], "the inn and the homes")
+	assert_eq(said["street_lamps"], "the street lamps")
+	assert_eq(said["thatch_cottage"], "the thatched cottage")
+	# Built the same way: the hunt's gossip and the bounty's line said
+	# "you killed The Drowned Knight", "The bounty on The Drowned Knight".
+	var paid: Array[String] = state.spoils.hunted("drowned_knight")
+	assert_eq(state.last_deed, {"kind": "hunt", "beast": "the Drowned Knight"})
+	assert_string_contains(paid[0], "The bounty on the Drowned Knight is yours")
+	var heard := {}
+	for npc: Dictionary in Npcs._data()["npcs"]:
+		heard[Npcs.reaction(npc, state.last_deed).get_slice("!", 0).get_slice(".", 0)] = true
+	assert_has(heard, "They say you killed the Drowned Knight")
+	assert_has(heard, "So the Drowned Knight is gone")

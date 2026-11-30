@@ -181,7 +181,7 @@ func _set_footer() -> void:
 				acts = "{key:interact}  craft      "
 		_:
 			acts = "{key:interact}  equip / use      X  drop      Z  drop all      "
-	var sort := "R  sort      " if TABS[tab][0] != "craft" else ""
+	var sort := "{key:sort}  sort      " if TABS[tab][0] != "craft" else ""
 	var head := "{key:move_left}/{key:move_right}  tabs      {key:move_up}/{key:move_down}  choose      " + acts
 	var close := "{key:inventory} / Esc  close"
 	footer = UiStyle.refooted(self, footer, Layout.footer_for(reader, head + sort + close, head + close))
@@ -648,7 +648,7 @@ func _command(event: InputEvent) -> Callable:
 		command = _drop.bind(false)
 	elif event.is_action_pressed("drop_all"):
 		command = _drop.bind(true)
-	elif event is InputEventKey and event.is_pressed() and not event.is_echo() and (event as InputEventKey).physical_keycode == KEY_R:
+	elif Controls.own_pressed(event, "sort"):
 		command = _sort
 	return command
 

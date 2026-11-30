@@ -23,8 +23,9 @@ jobs:
     # a stuck job, never a speed check (the cpu-* flows are that). CI's
     # runners differ about twice in speed, and on the slowest the job
     # took up to 17.9 minutes by 2026-11-09 (PIX-445), growing with the flows:
-    # 20 would have stopped a healthy job soon.
-    timeout-minutes: 30
+    # 20 would have stopped a healthy job soon. Raised to 40 on 2026-11-30:
+    # with 750 flows the flows step alone took 14 to 21 minutes.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -168,9 +169,11 @@ jobs:
       #
       # Stopped short of the job's limit (PIX-445; it took up to 14.8 minutes
       # on the slowest runners), so a stall fails here, its "still running"
-      # lines in the log, and the failed runs' output is kept below.
+      # lines in the log, and the failed runs' output is kept below. 22 was
+      # outgrown by 2026-11-30 (750 flows: 14 to 21 minutes, two healthy runs
+      # stopped at 22), so 30.
       - name: Release flows
-        timeout-minutes: 22
+        timeout-minutes: 30
         env:
           ART: ${{ steps.art.outcome }}
         run: |

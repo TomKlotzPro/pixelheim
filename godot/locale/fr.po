@@ -2417,6 +2417,10 @@ msgid "A keeper stands in their building the day it is rebuilt: Sela in her inn,
 msgstr "Un commerçant s'installe dans son bâtiment le jour où il est reconstruit : Sela dans son auberge, Vex à ses breuvages, quel que soit l'âge du village"
 
 #: assets/data/changelog.json
+msgid "A key bound to Talk that a screen used for itself moves that screen's own action to the freed key, and Options say where"
+msgstr "Une touche attribuée à Parler / interagir qu'un écran utilisait pour lui-même déplace l'action de cet écran sur la touche libérée, et les Options disent où"
+
+#: assets/data/changelog.json
 msgid "A lake behind the square swells and glints, the trees and the hill's pines lean in the wind, mist rolls along the valley and embers rise off the torches"
 msgstr "Un lac derrière la place ondule et scintille, les arbres et les pins de la colline penchent sous le vent, la brume roule dans la vallée et des braises montent des torches"
 
@@ -2535,6 +2539,10 @@ msgstr "Une quête acceptée s'annonce par son nom et toute sa paie, sans son hi
 #: assets/data/changelog.json
 msgid "A quest's goods can't be sold, from any screen"
 msgstr "Les objets de quête ne peuvent être vendus depuis aucun écran"
+
+#: assets/data/changelog.json
+msgid "A quest's progress reads \"Slime Trouble: Slimes flattened, 0/3.\""
+msgstr "La progression d'une quête se lit « Ennuis gluants : Gelées écrasées, 0/3. »"
 
 #: assets/data/changelog.json
 msgid "A question in a conversation is answered with 1 or 2, or a click on the answer; Esc leaves it for later"
@@ -4599,6 +4607,10 @@ msgstr "Elle se brise en blanc sur la pointe, au pied des rochers, autour des pi
 #: assets/data/changelog.json
 msgid "It grows as you rebuild it, from the Town Hall alone among the ashes to the city's lamps and fountain"
 msgstr "Il grandit à mesure que vous le reconstruisez, de la Mairie seule au milieu des cendres aux lanternes et à la fontaine de la cité"
+
+#: assets/data/changelog.json
+msgid "Iva and Wren give their quests in the Ashes: no more \"!\" over someone with nothing to give"
+msgstr "Iva et Wren donnent leurs quêtes dès les Cendres : plus de « ! » au-dessus de quelqu'un qui n'a rien à donner"
 
 #: assets/data/changelog.json
 msgid "Iva the Healer sits in the Mirefen, three marsh reeds from home - settled by the shrine, her hands heal her patron for FREE, forever"
@@ -7953,6 +7965,10 @@ msgid "The stat sheet got an identity: your portrait, name and rank up top, jewe
 msgstr "La fiche de caractéristiques prend une identité : votre portrait, votre nom et votre rang en haut, les bonus des bijoux affichés en « +n porté » à côté de chaque caractéristique"
 
 #: assets/data/changelog.json
+msgid "The storage chest, the bank and the village works keep the row you chose after you take or give something"
+msgstr "Le coffre de rangement, la banque et les ouvrages du village gardent la ligne choisie après avoir pris ou donné quelque chose"
+
+#: assets/data/changelog.json
 msgid "The story says what really happened: five of the village climbed to mend the seal and only one came home, the dream counts three torches, and Fafnyr is awake on his hoard"
 msgstr "L'histoire dit ce qui s'est vraiment passé : cinq villageois sont montés réparer le sceau et une seule est revenue, le rêve compte trois torches, et Fafnyr est éveillé sur son trésor"
 
@@ -8411,6 +8427,10 @@ msgstr "Villageois et monstres respirent sur leur vraie animation d'attente en 2
 #: assets/data/changelog.json
 msgid "Villagers keep looking the way they walked a moment before turning back to the street, and the King Slime hops all the way up"
 msgstr "Les villageois regardent encore un instant là où ils allaient avant de se tourner vers la rue, et la Gelée royale bondit jusqu'en haut"
+
+#: assets/data/changelog.json
+msgid "Villagers name the village's works as their names are written: \"Have you seen Hilda's forge?\""
+msgstr "Les villageois nomment les ouvrages du village comme ils s'écrivent : « Vous avez vu la forge de Hilda ? »"
 
 #: assets/data/changelog.json
 msgid "Villagers, monsters and the wagon step at their own pace too, keep their stride through a turn and settle a moment when they stop"
@@ -11565,8 +11585,8 @@ msgid "Harbourmaster Brin"
 msgstr "Brin le maître de port"
 
 #: assets/data/npcs.json
-msgid "Have you seen the {project}? Of course you have - you paid for it."
-msgstr "Vous avez vu le chantier « {project} » ? Évidemment - c'est vous qui l'avez payé."
+msgid "Have you seen {project}? Of course you have - you paid for it."
+msgstr "Vous avez vu {project} ? Évidemment - c'est vous qui avez payé."
 
 #: assets/data/npcs.json
 msgid "Herbs, reeds, shards - I pay full price for reagents. The wilds are a garden if you survive them."
@@ -11615,6 +11635,10 @@ msgstr "Je vends ce qui garde les soldats en vie."
 #: assets/data/npcs.json
 msgid "I still sell what keeps soldiers alive. Now there's a queue for it."
 msgstr "Je vends toujours ce qui garde les soldats en vie. Maintenant, on fait la queue."
+
+#: assets/data/npcs.json
+msgid "I walked past {project} three times this morning."
+msgstr "Trois fois que je passe devant {project}, ce matin."
 
 #: assets/data/npcs.json
 msgid "I wore the red cloak, once. Then they threw me in the cells for asking where the pay went."
@@ -11949,6 +11973,10 @@ msgid "Smith Hilda"
 msgstr "Hilda la forgeronne"
 
 #: assets/data/npcs.json
+msgid "So {beast} is gone! My mother won't believe it. I barely believe it."
+msgstr "Fini, {beast} ! Ma mère ne va jamais me croire. Moi-même, j'y crois à peine."
+
+#: assets/data/npcs.json
 msgid "Something worse below, I said. Turns out you were worse. The lads have named a cart after you."
 msgstr "Quelque chose de pire en bas, je disais. Finalement, c'était vous. Les gars ont donné votre nom à un wagonnet."
 
@@ -12105,10 +12133,6 @@ msgid "The yetis took the strongbox and left the furs. Even they know what's wor
 msgstr "Les yétis ont pris le coffre et laissé les fourrures. Même eux savent ce qui vaut la peine d'être volé."
 
 #: assets/data/npcs.json
-msgid "The {project}! I walked past it three times this morning."
-msgstr "{project} ! Trois fois que je passe devant, ce matin."
-
-#: assets/data/npcs.json
 msgid "Their captain sits on the north-east beach counting what isn't his. Someone ought to send him on his way."
 msgstr "Leur capitaine trône sur la plage nord-est, à compter ce qui n'est pas à lui. Quelqu'un devrait lui montrer la sortie."
 
@@ -12191,10 +12215,6 @@ msgstr "Relais de Wren : voyager jusqu'à la porte de la ville vous dépose su
 #: assets/data/npcs.json
 msgid "You came up the road as the fire came down the mountain. Who are you?"
 msgstr "Vous montiez par la route quand le feu descendait de la montagne. Qui êtes‑vous ?"
-
-#: assets/data/npcs.json
-msgid "{beast}, gone! My mother won't believe it. I barely believe it."
-msgstr "Fini, {beast} ! Ma mère ne va jamais me croire. Moi-même, j'y crois à peine."
 
 #: assets/data/npcs.json
 msgid "{settler} moved in! Pixelheim is filling up again."
@@ -17513,8 +17533,28 @@ msgid "rent rises: every till fills a tenth faster"
 msgstr "les loyers montent : chaque caisse se remplit un dixième plus vite"
 
 #: assets/data/town.json
+msgid "the cottage on the bend"
+msgstr "la maisonnette dans le méandre"
+
+#: assets/data/town.json
+msgid "the flower beds"
+msgstr "les parterres de fleurs"
+
+#: assets/data/town.json
 msgid "the inn honors its patron: rest costs half"
 msgstr "l'auberge honore son mécène : repos à moitié prix"
+
+#: assets/data/town.json
+msgid "the market stalls"
+msgstr "les étals du marché"
+
+#: assets/data/town.json
+msgid "the street lamps"
+msgstr "les réverbères"
+
+#: assets/data/town.json
+msgid "the thatched cottage"
+msgstr "la chaumière"
 
 #: assets/maps/interactables.json
 msgid "A black-rinded wheel, aged down here in the dark. It hums. Faintly, and slightly off-key."
@@ -18015,6 +18055,30 @@ msgstr "Stats"
 #: scripts/controls.gd
 msgid "Talk / interact"
 msgstr "Parler / interagir"
+
+#: scripts/controls.gd
+msgid "The Saves' bring back moves to %s."
+msgstr "Dans les Sauvegardes, ramener passe sur %s."
+
+#: scripts/controls.gd
+msgid "The Saves' copy moves to %s."
+msgstr "Dans les Sauvegardes, copier passe sur %s."
+
+#: scripts/controls.gd
+msgid "The Saves' duplicate moves to %s."
+msgstr "Dans les Sauvegardes, dupliquer passe sur %s."
+
+#: scripts/controls.gd
+msgid "The Saves' paste moves to %s."
+msgstr "Dans les Sauvegardes, coller passe sur %s."
+
+#: scripts/controls.gd
+msgid "The Skills' forget moves to %s."
+msgstr "Dans les Compétences, oublier passe sur %s."
+
+#: scripts/controls.gd
+msgid "The pack's sort moves to %s."
+msgstr "Dans le sac, trier passe sur %s."
 
 #: scripts/controls.gd
 msgid "World map"
@@ -18665,6 +18729,10 @@ msgid "Done: %d quests, the latest %s."
 msgstr "Terminées : %d quêtes, les dernières : %s."
 
 #: scripts/journal_screen.gd
+msgid "Done: 1 quest, %s."
+msgstr "Terminée : 1 quête, %s."
+
+#: scripts/journal_screen.gd
 msgid "FOLLOWING"
 msgstr "SUIVIE"
 
@@ -19253,8 +19321,8 @@ msgid "%s is in slot %d now."
 msgstr "%s est maintenant dans l'emplacement %d."
 
 #: scripts/saves_screen.gd
-msgid "%s's save code is copied. On the other machine, choose a slot in Saves and press V."
-msgstr "Le code de sauvegarde de %s est copié. Sur l'autre machine, choisissez un emplacement dans Sauvegardes et appuyez sur V."
+msgid "%s's save code is copied. On the other machine, choose a slot in Saves and press %s."
+msgstr "Le code de sauvegarde de %s est copié. Sur l'autre machine, choisissez un emplacement dans Sauvegardes et appuyez sur %s."
 
 #: scripts/saves_screen.gd
 msgid "%s, level %d %s"
@@ -19397,8 +19465,8 @@ msgid "Sorry, there's no empty slot for a copy of %s. Delete a hero to make room
 msgstr "Hélas, aucun emplacement n'est libre pour une copie de %s. Supprimez un héros pour faire de la place."
 
 #: scripts/saves_screen.gd
-msgid "That code is cut short or changed. Copy it again on the other machine (C in Saves), then press V here."
-msgstr "Ce code est incomplet ou a été modifié. Copiez-le de nouveau sur l'autre machine (C dans Sauvegardes), puis appuyez sur V ici."
+msgid "That code is cut short or changed. Copy it again on the other machine (%s in Saves), then press %s here."
+msgstr "Ce code est incomplet ou a été modifié. Copiez-le de nouveau sur l'autre machine (%s dans Sauvegardes), puis appuyez sur %s ici."
 
 #: scripts/saves_screen.gd
 msgid "That code is from a newer version of Pixelheim. Update the game to bring this hero in."
@@ -19421,12 +19489,12 @@ msgid "There's no deleted hero in slot %d to bring back."
 msgstr "L'emplacement %d n'a aucun héros supprimé à ramener."
 
 #: scripts/saves_screen.gd
-msgid "There's no save code to paste. On the other machine, choose the hero in Saves and press C, then press V here."
-msgstr "Il n'y a pas de code de sauvegarde à coller. Sur l'autre machine, choisissez le héros dans Sauvegardes et appuyez sur C, puis appuyez sur V ici."
+msgid "There's no save code to paste. On the other machine, choose the hero in Saves and press %s, then press %s here."
+msgstr "Il n'y a pas de code de sauvegarde à coller. Sur l'autre machine, choisissez le héros dans Sauvegardes et appuyez sur %s, puis appuyez sur %s ici."
 
 #: scripts/saves_screen.gd
-msgid "You deleted %s. R brings them back, until another hero takes this slot."
-msgstr "Vous avez supprimé %s. R annule la suppression, tant qu'aucun autre héros ne prend cet emplacement."
+msgid "You deleted %s. Press %s to bring them back, until another hero takes this slot."
+msgstr "Vous avez supprimé %s. Appuyez sur %s pour annuler la suppression, tant qu'aucun autre héros ne prend cet emplacement."
 
 #: scripts/saves_screen.gd
 msgid "You'll go back to the title."
@@ -20349,8 +20417,8 @@ msgid "%d gold"
 msgstr "%d or"
 
 #: scripts/state/questing.gd
-msgid "%s: %d/%d %s."
-msgstr "%s : %d/%d %s."
+msgid "%s: %s, %d/%d."
+msgstr "%s : %s, %d/%d."
 
 #: scripts/state/questing.gd
 msgid "%s: ready to hand in to %s."

@@ -252,7 +252,8 @@ func play_ending(choice := Homecoming.HOME) -> void:
 		var landmark: Dictionary = built[-1]
 		stops.append({
 			"at": MapView.center(Town.project_center(landmark["id"])),
-			"line": "%s - %s" % [landmark["name"], String(landmark["blurb"]).to_lower()],
+			# The blurb as written: lower-cased, its names lost their capitals (PIX-567).
+			"line": "%s - %s" % [landmark["name"], landmark["blurb"]],
 		})
 	var town_name := String(Town.tier(GameState.town_tier())["name"]).to_lower()
 	stops.append({
