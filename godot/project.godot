@@ -12,11 +12,13 @@ config/custom_user_dir_name="pixelheim"
 ; The gold P on the title's night (tools/favicon.py): the web build's favicon,
 ; its home-screen icon and the desktop window's.
 config/icon="res://assets/icon.png"
-; While the game loads, the title's night (PIX-296): assets/splash.png, drawn
-; in code by tools/splash.py (the sky, the mountain, the village asleep and
-; the logo where the title draws it, no other words: PIX-295), fitted to the
-; window unsmoothed (2x at 1280x720), in black bars on a window of another
-; shape as the game's own canvas is. The web page shows the same picture with life in it
+; While the game loads, assets/splash.png: in a build players get, the
+; title's own first second (PIX-574: the square at the golden hour, drawn by
+; the game with the paid art at deploy, never committed); in the repo, a
+; stand-in drawn in code by tools/splash.py (PIX-296: a night under the
+; mountain, the logo where the title draws it, no other words: PIX-295).
+; Fitted to the window unsmoothed, in black bars on a window of another
+; shape as the game's own canvas is. The web page shows the same picture
 ; (web/shell.html), and the title rises out of it on a launch.
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/image="res://assets/splash.png"

@@ -53,6 +53,11 @@ jobs:
         run: |
           bash scripts/fetch-private-art.sh private-assets
           rm -rf private-assets
+      # For the loading picture, which the game draws (below).
+      - name: Install a virtual display and software rendering
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0 libegl1 mesa-vulkan-drivers libvulkan1 >/dev/null
       - name: Build the Godot web export at the site root
         run: |
           godot --headless --path godot --import
@@ -63,6 +68,18 @@ jobs:
           if [ "$status" -ne 0 ] || grep -qE "Parse Error|Failed to load script" gut.log; then
             echo "::error::unit tests failed"
             exit 1
+          fi
+          # The loading picture (PIX-574): the title's own first second (the
+          # City's square at the golden hour, the name over it), drawn by the
+          # game with the paid art (tools/keyart.sh) in place of the repo's
+          # drawn stand-in. It becomes the web page's picture, the boot
+          # splash and what a launch's title rises out of. It is made here
+          # because it is made of the paid art: never committed. Drawn with
+          # the browser's renderer. After the tests, which hold the stand-in.
+          # Should it fail or hang, the stand-in stays and the deploy goes
+          # on: the title then rises out of the night's colour.
+          if ! bash godot/tools/keyart.sh --install --rendering-method gl_compatibility; then
+            echo "::warning::no key art: the loading screen keeps the repo's drawn picture"
           fi
           mkdir -p godot/export/web
           godot --headless --path godot --export-release Web export/web/index.html

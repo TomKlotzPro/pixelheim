@@ -2825,6 +2825,10 @@ msgid "At dawn Morvax comes down the mountain road, the collar comes off, and th
 msgstr "À l'aube, Morvax descend la route de la montagne, le collier tombe, et le dragon laisse une écaille dans la fontaine avant de rentrer chez lui, libre"
 
 #: assets/data/changelog.json
+msgid "At dusk the street lamps light one by one, as a lamplighter goes round"
+msgstr "Au crépuscule, les réverbères s'allument un par un, comme au passage d'un allumeur"
+
+#: assets/data/changelog.json
 msgid "At full health a potion or a meal is kept and a line says why, as is a mana potion with the pool full or a remedy with nothing to cure"
 msgstr "En pleine santé, une potion ou un repas est gardé et une ligne dit pourquoi ; de même pour une potion de mana quand la réserve est pleine, ou un remède quand rien n'est à soigner"
 
@@ -3667,6 +3671,10 @@ msgstr "Esc met le jeu en pause : copiez votre code de sauvegarde, ouvrez les 
 #: assets/data/changelog.json
 msgid "Even Keel"
 msgstr "À niveau"
+
+#: assets/data/changelog.json
+msgid "Evening Falls"
+msgstr "Le soir tombe"
 
 #: assets/data/changelog.json
 msgid "Every Class Starts Right"
@@ -7697,6 +7705,10 @@ msgid "The line under the title now says what the game is about: The village bur
 msgstr "La ligne sous le titre dit enfin de quoi parle le jeu : Le village a brûlé. Vous restez."
 
 #: assets/data/changelog.json
+msgid "The loading picture is that same scene, drawn from the game, and the title rises out of it"
+msgstr "L'image de chargement est cette même scène, dessinée par le jeu, et le titre en émerge"
+
+#: assets/data/changelog.json
 msgid "The loading screen fades into the starry sky where the title begins"
 msgstr "L'écran de chargement s'efface dans le ciel étoilé où commence le titre"
 
@@ -7739,6 +7751,10 @@ msgstr "La carte montre le monde tel qu'il est : chaque carte trouvée est une
 #: assets/data/changelog.json
 msgid "The menu and the whole world play new music from Leohpaz's RPG music bundle: the title, the town, the Reach, the forest, the marsh, the dungeons, the fights, the bosses, the victory and the story's themes"
 msgstr "Le menu et tout le monde jouent une nouvelle musique, tirée du bundle de musiques RPG de Leohpaz : le titre, le bourg, la Marche, la forêt, le marais, les donjons, les combats, les boss, la victoire et les thèmes de l'histoire"
+
+#: assets/data/changelog.json
+msgid "The menu comes up in about 4 seconds on the web instead of 8"
+msgstr "Le menu apparaît en 4 secondes environ sur le web au lieu de 8"
 
 #: assets/data/changelog.json
 msgid "The menu is drawn over the Next line instead of under it"
@@ -8003,6 +8019,10 @@ msgstr "Le texte est un peu plus grand, et chaque page garde sa place, en grand 
 #: assets/data/changelog.json
 msgid "The three renderers now share one camera, one day/night clock and one interaction-prompt rule - the classic renderer's prompt had quietly drifted; it agrees with the others again"
 msgstr "Les trois moteurs de rendu partagent désormais une caméra, une horloge jour/nuit et une règle d'invite d'interaction - l'invite du rendu classique avait discrètement dérivé ; elle s'accorde de nouveau avec les autres"
+
+#: assets/data/changelog.json
+msgid "The title is Pixelheim itself: the town's square at the golden hour behind the name, evening falling while the menu is up, a slow camera along the street to the river"
+msgstr "Le titre, c'est Pixelheim lui-même : la place de la ville à l'heure dorée derrière le nom, le soir qui tombe pendant que le menu est ouvert, une caméra lente le long de la rue jusqu'à la rivière"
 
 #: assets/data/changelog.json
 msgid "The title menu and the saves screen sit in the middle of the screen, however long your hero's name"
@@ -20900,13 +20920,13 @@ msgstr "dépenser un point (reste %d)"
 msgid "spend a skill point (%d left)"
 msgstr "dépenser un point de compétence (reste %d)"
 
+#: scripts/story_village.gd
+msgid "Figure"
+msgstr "Silhouette"
+
 #: scripts/throne_screen.gd
 msgid "answer"
 msgstr "répondre"
-
-#: scripts/title_scene.gd
-msgid "Figure"
-msgstr "Silhouette"
 
 #: scripts/title_screen.gd
 msgid "Continue  %s, Lv %d"

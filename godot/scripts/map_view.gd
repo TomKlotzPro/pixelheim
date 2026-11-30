@@ -1146,6 +1146,14 @@ func set_night(night: bool) -> void:
 	for pane in panes + hut_glows:
 		if is_instance_valid(pane):
 			_show(pane, not pane.get_meta("dark", false) and (night or DayNight.lit_before_night(GameState.world.steps, pane.get_meta("cell", Vector2i(pane.position / TILE)))))
+	# Then the street lamps, one by one (DayNight.lamp_lit_before_night); a
+	# lamp put out stays out.
+	if not night:
+		for lamp: Dictionary in lamps:
+			if is_instance_valid(lamp["flame"]) and not lamp.get("out", false):
+				var on := DayNight.lamp_lit_before_night(GameState.world.steps, lamp["cell"])
+				lamp["flame"].visible = on
+				_show(lamp["glow"], on)
 
 
 ## `glow` shown or not, and under the sky its pool of light with it

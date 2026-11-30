@@ -129,6 +129,9 @@ var training: Training
 var posting: Posting
 
 var _booted := false
+## The hero in hand as a save holds them, while the title shows its village
+## (PIX-574, `stage_title`); empty otherwise.
+var _own := {}
 var _unsaved_seconds := 0.0
 ## The play time the last save wrote: leaving writes the time since too.
 var _saved_play := 0.0
@@ -367,8 +370,49 @@ func new_game(name := "", role_id := DEFAULT_ROLE, prologue := false) -> void:
 	apply(state)
 
 
+## The title's village in the hero's place (PIX-574): the world behind the
+## title is the real game drawn from a save, and it must be the same village
+## at the same hour for every player, as the loading picture shows it. So
+## while the title is up the sections hold a stand-in in the town at
+## TitleStage.TIER, at the scene's first minute; the hero in hand waits
+## aside as a save holds them (`to_dict` and so every save still write
+## them), and comes back with `unstage`, or goes as another hero is applied.
+func stage_title() -> void:
+	var own := to_dict()
+	new_game()
+	settlement.town_tier = TitleStage.TIER
+	settlement.projects.assign(Town.projects_through(TitleStage.TIER))
+	world.steps = TitleStage.steps_at(0.0)
+	_own = own
+	dirty = false
+
+
+## Whether the title's village stands in the hero's place.
+func staged() -> bool:
+	return not _own.is_empty()
+
+
+## The hero in hand and their pack to read, wherever they wait: the
+## sections', or under the title's village copies of the ones kept aside.
+## Whatever says the hero's level, health or gold asks here.
+func hero_in_hand() -> HeroState:
+	return HeroState.from_dict(_own["hero"]) if staged() else hero
+
+
+func pack_in_hand() -> InventoryState:
+	return InventoryState.from_dict(_own) if staged() else pack
+
+
+## The hero in hand back in their place, as a load puts them.
+func unstage() -> void:
+	if staged():
+		apply(SaveCodec.normalize(_own))
+		dirty = false
+
+
 ## Replaces the whole state with a normalized save.
 func apply(state: Dictionary) -> void:
+	_own = {}
 	hero = HeroState.from_dict(state["hero"])
 	pack = InventoryState.from_dict(state)
 	settlement = SettlementState.from_dict(state)
@@ -408,6 +452,9 @@ func apply(state: Dictionary) -> void:
 
 ## The whole state as a save holds it: what a slot file or a save code carries.
 func to_dict() -> Dictionary:
+	# Under the title's village, the hero waiting aside (stage_title).
+	if staged():
+		return _own.duplicate(true)
 	var state := SaveCodec.initial_state()
 	state["hero"] = hero.to_dict()
 	pack.write_into(state)

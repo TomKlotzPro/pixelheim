@@ -191,7 +191,7 @@ jobs:
   # the log and a small JSON; they fail nothing yet (new, and relative).
   windowed:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -274,7 +274,8 @@ jobs:
       # upload below keeps every run's output.
       - name: Release flows, windowed
         if: matrix.share != 'look'
-        timeout-minutes: 20
+        # 30 since the paid art (v0.417: a share ran 14 to 21 minutes).
+        timeout-minutes: 30
         run: |
           set +e
           GITHUB_ACTIONS= GITHUB_STEP_SUMMARY= xvfb-run -a -s "$SCREEN" bash godot/tools/flows.sh --shard "$SHARE/5" -j "$(nproc)" 2>&1 | tee "windowed-$SHARE.txt"
@@ -290,6 +291,17 @@ jobs:
       - name: Look book
         if: matrix.share == 'look'
         run: xvfb-run -a -s "$SCREEN" bash godot/tools/lookbook.sh
+
+      # The loading picture (PIX-574) is drawn only as a build ships (the
+      # deploy's, with the browser's renderer; the desktop app's, with its
+      # own), where a break is a warning and the drawn stand-in: drawn here
+      # both ways and thrown away, it fails the pull request instead.
+      - name: The loading picture draws
+        if: matrix.share == 'look'
+        timeout-minutes: 12
+        run: |
+          bash godot/tools/keyart.sh --rendering-method gl_compatibility
+          bash godot/tools/keyart.sh
 
       # Every picture, each run's result and output, for the pictures job.
       - name: Upload this share's pictures

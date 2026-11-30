@@ -111,6 +111,14 @@ func _ready() -> void:
 	# before the first map is drawn (HarnessBoot, PIX-357).
 	if harness:
 		HarnessBoot.before_first_map(flags)
+	# A launch's title stands over the game's own village (PIX-574): a
+	# stand-in's, in the City at the title's hour, the hero in hand kept
+	# aside (GameState.stage_title) until the world starts over with them.
+	var titled := not GameState.title_seen and (not harness or flags.has("title"))
+	if titled:
+		GameState.stage_title()
+	else:
+		GameState.unstage()
 	# Resume where the save stands; `--map <id>` (harness) boots at that map's spawn.
 	var override := flags.has("--map")
 	# A save on a floor of a region's dungeon wakes at the top of that
@@ -163,7 +171,7 @@ func _ready() -> void:
 	interaction.build_prompt()
 	go(map, arrival, Passage.CUT)
 	# The title greets a launch (not a slot switch or a reload, and not the harness).
-	if not GameState.title_seen and (not harness or flags.has("title")):
+	if titled:
 		open_title()
 	elif GameState.slot_note != "":
 		# What the title would have said (PIX-303: this hero is the save

@@ -2825,6 +2825,10 @@ msgid "At dawn Morvax comes down the mountain road, the collar comes off, and th
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "At dusk the street lamps light one by one, as a lamplighter goes round"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "At full health a potion or a meal is kept and a line says why, as is a mana potion with the pool full or a remedy with nothing to cure"
 msgstr ""
 
@@ -3666,6 +3670,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Even Keel"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Evening Falls"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7697,6 +7705,10 @@ msgid "The line under the title now says what the game is about: The village bur
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The loading picture is that same scene, drawn from the game, and the title rises out of it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The loading screen fades into the starry sky where the title begins"
 msgstr ""
 
@@ -7738,6 +7750,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The menu and the whole world play new music from Leohpaz's RPG music bundle: the title, the town, the Reach, the forest, the marsh, the dungeons, the fights, the bosses, the victory and the story's themes"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The menu comes up in about 4 seconds on the web instead of 8"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8002,6 +8018,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The three renderers now share one camera, one day/night clock and one interaction-prompt rule - the classic renderer's prompt had quietly drifted; it agrees with the others again"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The title is Pixelheim itself: the town's square at the golden hour behind the name, evening falling while the menu is up, a slow camera along the street to the river"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -20900,12 +20920,12 @@ msgstr ""
 msgid "spend a skill point (%d left)"
 msgstr ""
 
-#: scripts/throne_screen.gd
-msgid "answer"
+#: scripts/story_village.gd
+msgid "Figure"
 msgstr ""
 
-#: scripts/title_scene.gd
-msgid "Figure"
+#: scripts/throne_screen.gd
+msgid "answer"
 msgstr ""
 
 #: scripts/title_screen.gd

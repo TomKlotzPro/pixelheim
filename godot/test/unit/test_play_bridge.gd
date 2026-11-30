@@ -325,6 +325,21 @@ func test_a_fade_is_waited_out_or_said() -> void:
 	assert_false(add_child_autofree(Bridge.new()).fading(), "but nothing to wait for where no world ever stood")
 
 
+## PIX-574: under the title the sections hold its village's stand-in (level
+## 1, gold 30); the state says the hero in hand, as the menu's Continue does.
+func test_the_state_at_the_title_is_the_hero_in_hands() -> void:
+	var kept := [GameState.hero.level, GameState.pack.gold]
+	GameState.hero.level = 7
+	GameState.pack.gold = 777
+	GameState.stage_title()
+	var said: Dictionary = bridge.state()
+	GameState.unstage()
+	GameState.hero.level = kept[0]
+	GameState.pack.gold = kept[1]
+	assert_eq(int(said["level"]), 7, "the hero in hand's level, not the stand-in's")
+	assert_eq(int(said["gold"]), 777, "and their gold")
+
+
 ## PIX-485 (`seconds` moved 2 s with the codex open): `played` counts the
 ## ticks in play, none while a screen pauses the tree.
 func test_played_counts_no_paused_tick() -> void:

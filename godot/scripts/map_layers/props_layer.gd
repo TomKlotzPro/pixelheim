@@ -178,7 +178,7 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 			# top of the first's (over the smoke and embers).
 			one.reparent(halo)
 			one.z_as_relative = false
-	view.lamps.append({"flame": flame, "unlit": post, "glow": halo})
+	view.lamps.append({"flame": flame, "unlit": post, "glow": halo, "cell": cell})
 	if look == "bracket":
 		return
 	var light := Lights.make(Vector2(cell * TILE) + MapView.LAMP_POOL, MapView.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)

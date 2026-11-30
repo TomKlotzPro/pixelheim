@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.417.0",
+      "date": "2026-11-30",
+      "codename": "Evening Falls",
+      "notes": [
+        "The title is Pixelheim itself: the town's square at the golden hour behind the name, evening falling while the menu is up, a slow camera along the street to the river",
+        "The loading picture is that same scene, drawn from the game, and the title rises out of it",
+        "The menu comes up in about 4 seconds on the web instead of 8",
+        "At dusk the street lamps light one by one, as a lamplighter goes round"
+      ]
+    },
+    {
       "version": "0.416.0",
       "date": "2026-11-30",
       "codename": "The Full Palette",
