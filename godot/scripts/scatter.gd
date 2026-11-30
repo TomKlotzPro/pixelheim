@@ -26,6 +26,11 @@ const SWAYS := [197, 224, 251, 206, 233, 260, 705, 729, 732, 783, 810, 756, 757]
 ## A solid one's foot, in pixels from its cell's top-left: it covers the
 ## middle-bottom of the cell, as PunyProps' feet do.
 const FOOT := Rect2(3, 6, 10, 10)
+## The stumps are six pixels wide in the middle of their cell: what stops
+## the hero is their base, no wider than they are drawn (PIX-571: FOOT's ten
+## by ten stopped a hero whose feet passed clear above one, on open grass).
+const STUMPS := [730, 784, 811]
+const STUMP_FOOT := Rect2(5, 11, 6, 3)
 ## The small things in open ground (PIX-305): tufts, clover, flowers and a
 ## few pebbles in the grass, pebbles and twigs in the snow, reeds and sedge
 ## in the mire. Tile -> [density %, [GroundDetail kinds]], picked by a hash
@@ -72,6 +77,11 @@ const DUNES := ["grass", "flowers", "forest", "path"]
 ## covers the rock and nothing stands over it.
 const RIM := 45
 const BEHIND_RIM := 18
+
+
+## The foot of the solid decor `tile`: a stump's own base, else FOOT.
+static func foot(tile: int) -> Rect2:
+	return STUMP_FOOT if tile in STUMPS else FOOT
 
 
 ## The Puny World decor a cell grows, or -1. A forest grows in clumps, glades

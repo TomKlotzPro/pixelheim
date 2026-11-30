@@ -112,6 +112,12 @@ stand-beside | --map town --town-tier 0 --at 36,27 --walk l,l,l | map=town cell=
 # as high as her head stopped them at her shoulder).
 stand-above | --map town --at 8,4 --walk d,d | map=town cell=\(8, 5\) standoff=0,15 prompt=shown | town
 walk-above | --map town --at 6,5 --walk r,r,r | map=town cell=\(9, 5\) | town
+# A stump stops the hero at its base, no wider than it is drawn (PIX-571:
+# its foot was a bush's ten pixels by ten, and a hero whose feet passed clear
+# above the one at 34,36 stopped dead on open grass): walked past with the
+# feet over it, and still in the way of a hero walking straight at it.
+stump-above | --map overworld --at 37,37 --walk u,l,l,l,l | map=overworld cell=\(32, 36\) | field
+stump-stops | --map overworld --at 38,36 --walk l,l,l,l,l,l | map=overworld cell=\(35, 36\) | field
 hero-poisoned | --map town --ail poison | map=town ailing=poison:tint,bar toast=1 box, 1 line, fits hudclash=none | town combat
 log-away-talking | --map town --ail poison talk | open=dialogue_box ailing=poison:tint,bar toast=hidden | town combat story
 log-back-after | --map town --ail poison talk --keys esc | open=none toast=1 box, 1 line, fits | town combat story
@@ -437,6 +443,12 @@ ash-beam-hounds | --prologue 6 --at 62,11 --lang en | night=6 beam=pinned | stor
 ash-beam-off | --prologue 3 --at 62,11 --keys e,e,wait,wait,wait --lang en | open=dialogue_box night=3 beam=gone | story town night
 ash-beam-left | --prologue 3 --at 62,11 --keys e,esc,wait,wait,wait --lang en | night=4 beam=gone | story town night
 ash-beam-east | --prologue 3 --at 65,12 --walk l,l,l,l,l,l,l,l --lang en | cell=\(64, 12\) night=3 beam=pinned | story town night
+# Lying, Bram stops the hero no higher than his beam does (PIX-571: a hero
+# come down onto the road east of him and walking west along the beam's top
+# caught the corner of his standing body at 63,11): past him to the west, and
+# free to walk on after helping him from there, when he stands up under them.
+ash-beam-over | --prologue 3 --at 65,10 --walk d,l,l,l,l,l --lang en | cell=\(59, 11\) night=3 beam=pinned | story town night
+ash-beam-up | --prologue 3 --at 65,10 --walk d,l,l --keys e,e,wait,wait,wait,e,e,e,e,e,e,e,e,wait,wait --then-walk l,l,r,r,r,r --lang en | cell=\(65, 11\) night=4 beam=gone | story town night
 # The line stays up through the embers' fight too (ash-line-embers: the
 # hero strikes first, as ash-mend, the embers slow to start it on the pack),
 # and under a message, which stands over it that night (PIX-537: ash-roll
