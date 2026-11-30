@@ -2417,6 +2417,10 @@ msgid "A keeper stands in their building the day it is rebuilt: Sela in her inn,
 msgstr "Un commerçant s'installe dans son bâtiment le jour où il est reconstruit : Sela dans son auberge, Vex à ses breuvages, quel que soit l'âge du village"
 
 #: assets/data/changelog.json
+msgid "A key bound to Talk that a screen used for itself moves that screen's own action to the freed key, and Options say where"
+msgstr "Une touche attribuée à Parler / interagir qu'un écran utilisait pour lui-même déplace l'action de cet écran sur la touche libérée, et les Options disent où"
+
+#: assets/data/changelog.json
 msgid "A lake behind the square swells and glints, the trees and the hill's pines lean in the wind, mist rolls along the valley and embers rise off the torches"
 msgstr "Un lac derrière la place ondule et scintille, les arbres et les pins de la colline penchent sous le vent, la brume roule dans la vallée et des braises montent des torches"
 
@@ -2535,6 +2539,10 @@ msgstr "Une quête acceptée s'annonce par son nom et toute sa paie, sans son hi
 #: assets/data/changelog.json
 msgid "A quest's goods can't be sold, from any screen"
 msgstr "Les objets de quête ne peuvent être vendus depuis aucun écran"
+
+#: assets/data/changelog.json
+msgid "A quest's progress reads \"Slime Trouble: Slimes flattened, 0/3.\""
+msgstr "La progression d'une quête se lit « Ennuis gluants : Gelées écrasées, 0/3. »"
 
 #: assets/data/changelog.json
 msgid "A question in a conversation is answered with 1 or 2, or a click on the answer; Esc leaves it for later"
@@ -4599,6 +4607,10 @@ msgstr "Elle se brise en blanc sur la pointe, au pied des rochers, autour des pi
 #: assets/data/changelog.json
 msgid "It grows as you rebuild it, from the Town Hall alone among the ashes to the city's lamps and fountain"
 msgstr "Il grandit à mesure que vous le reconstruisez, de la Mairie seule au milieu des cendres aux lanternes et à la fontaine de la cité"
+
+#: assets/data/changelog.json
+msgid "Iva and Wren give their quests in the Ashes: no more \"!\" over someone with nothing to give"
+msgstr "Iva et Wren donnent leurs quêtes dès les Cendres : plus de « ! » au-dessus de quelqu'un qui n'a rien à donner"
 
 #: assets/data/changelog.json
 msgid "Iva the Healer sits in the Mirefen, three marsh reeds from home - settled by the shrine, her hands heal her patron for FREE, forever"
@@ -7953,6 +7965,10 @@ msgid "The stat sheet got an identity: your portrait, name and rank up top, jewe
 msgstr "La fiche de caractéristiques prend une identité : votre portrait, votre nom et votre rang en haut, les bonus des bijoux affichés en « +n porté » à côté de chaque caractéristique"
 
 #: assets/data/changelog.json
+msgid "The storage chest, the bank and the village works keep the row you chose after you take or give something"
+msgstr "Le coffre de rangement, la banque et les ouvrages du village gardent la ligne choisie après avoir pris ou donné quelque chose"
+
+#: assets/data/changelog.json
 msgid "The story says what really happened: five of the village climbed to mend the seal and only one came home, the dream counts three torches, and Fafnyr is awake on his hoard"
 msgstr "L'histoire dit ce qui s'est vraiment passé : cinq villageois sont montés réparer le sceau et une seule est revenue, le rêve compte trois torches, et Fafnyr est éveillé sur son trésor"
 
@@ -8411,6 +8427,10 @@ msgstr "Villageois et monstres respirent sur leur vraie animation d'attente en 2
 #: assets/data/changelog.json
 msgid "Villagers keep looking the way they walked a moment before turning back to the street, and the King Slime hops all the way up"
 msgstr "Les villageois regardent encore un instant là où ils allaient avant de se tourner vers la rue, et la Gelée royale bondit jusqu'en haut"
+
+#: assets/data/changelog.json
+msgid "Villagers name the village's works as their names are written: \"Have you seen Hilda's forge?\""
+msgstr "Les villageois nomment les ouvrages du village comme ils s'écrivent : « Vous avez vu la forge de Hilda ? »"
 
 #: assets/data/changelog.json
 msgid "Villagers, monsters and the wagon step at their own pace too, keep their stride through a turn and settle a moment when they stop"

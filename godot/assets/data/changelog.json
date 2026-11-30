@@ -1,6 +1,18 @@
 {
   "releases": [
     {
+      "version": "0.415.0",
+      "date": "2026-11-30",
+      "codename": "Small Mercies",
+      "notes": [
+        "Villagers name the village's works as their names are written: \"Have you seen Hilda's forge?\"",
+        "Iva and Wren give their quests in the Ashes: no more \"!\" over someone with nothing to give",
+        "A key bound to Talk that a screen used for itself moves that screen's own action to the freed key, and Options say where",
+        "The storage chest, the bank and the village works keep the row you chose after you take or give something",
+        "A quest's progress reads \"Slime Trouble: Slimes flattened, 0/3.\""
+      ]
+    },
+    {
       "version": "0.414.0",
       "date": "2026-11-30",
       "codename": "A Quiet Start",
