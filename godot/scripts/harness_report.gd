@@ -156,7 +156,8 @@ func field_hp() -> String:
 
 
 func field_gold() -> String:
-	return str(GameState.pack.gold)
+	# The hero in hand's, under the title's village too (GameState.stage_title).
+	return str(int(GameState.to_dict()["gold"]))
 
 
 func field_save() -> String:
@@ -1150,6 +1151,17 @@ func field_titleline() -> String:
 		var title := child as TitleScreen
 		if title != null:
 			return title.said
+	return ""
+
+
+func field_titlescene() -> String:
+	for child in world.get_children():
+		var title := child as TitleScreen
+		if title != null and title.live:
+			var hour := DayNight.clock(GameState.world.steps)
+			var over: Vector2 = world.camera_rig.camera.global_position / World.TILE
+			var folk := world.get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool: return not villager.away and villager.data.get("wander", false)).size()
+			return "%02d:%02d over %.1f,%.1f folk %d%s" % [hour.x, hour.y, over.x, over.y, folk, " held" if title.held else ""]
 	return ""
 
 

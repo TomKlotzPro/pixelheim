@@ -264,7 +264,7 @@ func _stage(name: String) -> void:
 	caption.text = ""
 	match name:
 		"village":
-			var village := TitleScene.new()
+			var village := StoryVillage.new()
 			village.dragon_rounds = false
 			stage.add_child(village)
 		"path":
@@ -303,8 +303,8 @@ func _path() -> Control:
 		root.add_child(star)
 	# Fafnyr's fire on the peak the road climbs to.
 	var fire := Sprite2D.new()
-	fire.texture = TitleScene.glow_texture(90, Color("ff5a20"), 0.45, 6)
-	fire.material = TitleScene.additive()
+	fire.texture = StoryVillage.glow_texture(90, Color("ff5a20"), 0.45, 6)
+	fire.material = StoryVillage.additive()
 	fire.position = Vector2(520, 246)
 	root.add_child(fire)
 	var slope := Polygon2D.new()
@@ -354,8 +354,8 @@ func _lair() -> Control:
 	back.size = VIEW
 	root.add_child(back)
 	var glow := Sprite2D.new()
-	glow.texture = TitleScene.glow_texture(220, Color("ff5a20"), 0.35, 6)
-	glow.material = TitleScene.additive()
+	glow.texture = StoryVillage.glow_texture(220, Color("ff5a20"), 0.35, 6)
+	glow.material = StoryVillage.additive()
 	glow.position = Vector2(VIEW.x / 2, VIEW.y - 60)
 	root.add_child(glow)
 	var sparks := CPUParticles2D.new()
@@ -373,7 +373,7 @@ func _lair() -> Control:
 	sparks.scale_amount_min = 2.0
 	sparks.scale_amount_max = 3.0
 	sparks.color = Color("ff9a40")
-	sparks.material = TitleScene.additive()
+	sparks.material = StoryVillage.additive()
 	if still:
 		sparks.speed_scale = 0.0
 	root.add_child(sparks)

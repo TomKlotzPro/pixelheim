@@ -6,8 +6,12 @@
 		<title>$GODOT_PROJECT_NAME</title>
 		<!--
 		The web build's page (PIX-296, PIX-517), Godot's own shell with the
-		game's loading screen in it: the title's night (assets/splash.png,
-		drawn by tools/splash.py, which the export copies beside this page)
+		game's loading screen in it. Its picture is assets/splash.png, which
+		the export copies beside this page: in a build players get, the
+		title's own first frame (PIX-574: the real village at the golden
+		hour, rendered by the game at deploy, never committed), under the
+		courier's road and the page's words; in the repo, the night
+		tools/splash.py draws, which the rest of this describes,
 		over the same night colour from the first instant, alive while the
 		game downloads - stars twinkling, the lake shimmering, windows and
 		torches flickering, smoke from the chimneys, the Ashen Mountain
@@ -278,7 +282,7 @@ function alive() {
 	let lineAt = 0;
 	let lineBefore = '';
 
-	// A small stepped glow, the way the game draws light (TitleScene.glow_texture).
+	// A small stepped glow, the way the game draws light (StoryVillage.glow_texture).
 	function glowSprite(radius, rgb, peak, steps) {
 		const sprite = document.createElement('canvas');
 		sprite.width = sprite.height = radius * 2;
@@ -405,67 +409,82 @@ function alive() {
 
 	function draw() {
 		pen.clearRect(0, 0, W, H);
-		// A third of the stars dim and brighten, each on its own beat.
-		if (!still) {
-			SCENE.stars.forEach(function (star, index) {
-				const beat = 0.5 + 0.5 * Math.sin(clock * (0.7 + (index % 5) * 0.23) + index * 1.7);
-				pen.globalAlpha = 0.85 * (1 - beat);
-				pen.fillStyle = star[2];
-				pen.fillRect(star[0], star[1], 1, 1);
+		// In a build players get the picture is the game's own key art (PIX-574:
+		// the title's first frame, the village at the golden hour, made at
+		// deploy and twice the drawn stand-in's size). The stars, the lake, the
+		// windows and the mountain below are the stand-in's, placed on its
+		// night: over the key art only a band of dusk along the foot is drawn,
+		// the road the courier walks.
+		if (picture.naturalWidth > W) {
+			const foot = pen.createLinearGradient(0, road.y - 44, 0, H);
+			foot.addColorStop(0, 'rgba(4,6,26,0)');
+			foot.addColorStop(0.6, 'rgba(4,6,26,0.78)');
+			foot.addColorStop(1, 'rgba(4,6,26,0.9)');
+			pen.fillStyle = foot;
+			pen.fillRect(0, road.y - 44, W, H - road.y + 44);
+		} else {
+			// A third of the stars dim and brighten, each on its own beat.
+			if (!still) {
+				SCENE.stars.forEach(function (star, index) {
+					const beat = 0.5 + 0.5 * Math.sin(clock * (0.7 + (index % 5) * 0.23) + index * 1.7);
+					pen.globalAlpha = 0.85 * (1 - beat);
+					pen.fillStyle = star[2];
+					pen.fillRect(star[0], star[1], 1, 1);
+				});
+				pen.globalAlpha = 1;
+			}
+			// Fafnyr's fire, far off: the crater flares twice, the sky warms.
+			const since = clock - flashAt;
+			if (since < 1.6) {
+				const flare = Math.max(1 - Math.abs(since - 0.12) / 0.18, 0.65 * (1 - Math.abs(since - 0.6) / 0.5), 0);
+				const level = Math.round(flare * 6) / 6;
+				light(fireGlow, SCENE.summit[0], SCENE.summit[1] + 4, level);
+				pen.globalCompositeOperation = 'lighter';
+				pen.fillStyle = 'rgba(255,90,30,' + (0.05 * level) + ')';
+				pen.fillRect(0, 0, W, 268);
+				pen.globalCompositeOperation = 'source-over';
+			}
+			// The mountain's smoke and the chimneys', embers riding up off the summit.
+			puffs.forEach(function (puff) {
+				const t = puff.age / puff.life;
+				const size = Math.round(puff.size + t * puff.grow);
+				pen.globalAlpha = puff.alpha * Math.max(0, 1 - t);
+				pen.fillStyle = puff.hot && t < 0.25 ? '#963c36' : (puff.hot && t < 0.5 ? '#46345c' : puff.color);
+				pen.fillRect(Math.round(puff.x - size / 2), Math.round(puff.y - size / 2), size, size);
+			});
+			embers.forEach(function (ember) {
+				pen.globalAlpha = Math.max(0, 1 - ember.age / ember.life);
+				pen.fillStyle = ember.age < ember.life * 0.4 ? '#ffd27a' : '#ff8a30';
+				pen.fillRect(Math.round(ember.x), Math.round(ember.y), 1, 1);
+			});
+			// The moon broken on the lake, here and there, a moment each.
+			glints.forEach(function (one) {
+				pen.globalAlpha = Math.round(0.8 * Math.sin(Math.PI * one.age / one.life) * 4) / 4;
+				pen.fillStyle = one.w === 2 ? '#bec8e6' : '#7e98d0';
+				pen.fillRect(one.x, one.y, one.w, 1);
 			});
 			pen.globalAlpha = 1;
-		}
-		// Fafnyr's fire, far off: the crater flares twice, the sky warms.
-		const since = clock - flashAt;
-		if (since < 1.6) {
-			const flare = Math.max(1 - Math.abs(since - 0.12) / 0.18, 0.65 * (1 - Math.abs(since - 0.6) / 0.5), 0);
-			const level = Math.round(flare * 6) / 6;
-			light(fireGlow, SCENE.summit[0], SCENE.summit[1] + 4, level);
-			pen.globalCompositeOperation = 'lighter';
-			pen.fillStyle = 'rgba(255,90,30,' + (0.05 * level) + ')';
-			pen.fillRect(0, 0, W, 268);
-			pen.globalCompositeOperation = 'source-over';
-		}
-		// The mountain's smoke and the chimneys', embers riding up off the summit.
-		puffs.forEach(function (puff) {
-			const t = puff.age / puff.life;
-			const size = Math.round(puff.size + t * puff.grow);
-			pen.globalAlpha = puff.alpha * Math.max(0, 1 - t);
-			pen.fillStyle = puff.hot && t < 0.25 ? '#963c36' : (puff.hot && t < 0.5 ? '#46345c' : puff.color);
-			pen.fillRect(Math.round(puff.x - size / 2), Math.round(puff.y - size / 2), size, size);
-		});
-		embers.forEach(function (ember) {
-			pen.globalAlpha = Math.max(0, 1 - ember.age / ember.life);
-			pen.fillStyle = ember.age < ember.life * 0.4 ? '#ffd27a' : '#ff8a30';
-			pen.fillRect(Math.round(ember.x), Math.round(ember.y), 1, 1);
-		});
-		// The moon broken on the lake, here and there, a moment each.
-		glints.forEach(function (one) {
-			pen.globalAlpha = Math.round(0.8 * Math.sin(Math.PI * one.age / one.life) * 4) / 4;
-			pen.fillStyle = one.w === 2 ? '#bec8e6' : '#7e98d0';
-			pen.fillRect(one.x, one.y, one.w, 1);
-		});
-		pen.globalAlpha = 1;
-		// The windows' candlelight: the glass dips toward the dark a step or
-		// two (the picture's own dark glass, the frame's cross kept), the
-		// glow round it with it.
-		windows.forEach(function (pane, index) {
-			const dip = still ? 0 : Math.max(0, flicker(index, 3.1) - 0.5) * 0.5;
-			if (dip > 0) {
-				pen.globalAlpha = dip;
-				pen.fillStyle = pane[4];
-				pen.fillRect(pane[0], pane[1], pane[2], pane[3]);
-				pen.globalAlpha = 1;
-				pen.fillStyle = pane[5];
-				pen.fillRect(pane[0] + 4, pane[1], 2, pane[3]);
-				pen.fillRect(pane[0], pane[1] + 4, pane[2], 1);
-			}
-			light(windowGlow, pane[0] + pane[2] / 2, pane[1] + pane[3] / 2, 1 - dip * 2);
-		});
-		if (!still) {
-			SCENE.torches.forEach(function (flame, index) {
-				light(torchGlow, flame[0], flame[1], flicker(index + 20, 6.3));
+			// The windows' candlelight: the glass dips toward the dark a step or
+			// two (the picture's own dark glass, the frame's cross kept), the
+			// glow round it with it.
+			windows.forEach(function (pane, index) {
+				const dip = still ? 0 : Math.max(0, flicker(index, 3.1) - 0.5) * 0.5;
+				if (dip > 0) {
+					pen.globalAlpha = dip;
+					pen.fillStyle = pane[4];
+					pen.fillRect(pane[0], pane[1], pane[2], pane[3]);
+					pen.globalAlpha = 1;
+					pen.fillStyle = pane[5];
+					pen.fillRect(pane[0] + 4, pane[1], 2, pane[3]);
+					pen.fillRect(pane[0], pane[1] + 4, pane[2], 1);
+				}
+				light(windowGlow, pane[0] + pane[2] / 2, pane[1] + pane[3] / 2, 1 - dip * 2);
 			});
+			if (!still) {
+				SCENE.torches.forEach(function (flame, index) {
+					light(torchGlow, flame[0], flame[1], flicker(index + 20, 6.3));
+				});
+			}
 		}
 		// The courier, a lantern held out, on the road as far as the game has
 		// arrived; the road's lamps behind them lit, each with a flare.

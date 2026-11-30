@@ -1,5 +1,5 @@
 shader_type canvas_item;
-// The open air of the title's backdrop (PIX-249), the world's (PIX-223,
+// The open air of the story's village (StoryVillage, PIX-249), the world's (PIX-223,
 // PIX-224) brought to the street under the mountain:
 // - `sway` leans the top of what grows in the wind while its foot stays put,
 //   each tree on the beat of where it stands;
@@ -10,8 +10,8 @@ shader_type canvas_item;
 //   fog (atmosphere.gdshader) in moonlit grey, soft, in eight steps, thinning
 //   as the rect's own alpha does toward its edges.
 // What moves is read in the node's own pixels, so it stays on the water and
-// in the valley as the title's camera drifts. The clock and the wind are the
-// world's own (wind.gdshaderinc): TitleScene keeps them while the world waits.
+// in the valley as the scene's camera drifts. The clock and the wind are the
+// world's own (wind.gdshaderinc): StoryVillage keeps them while the world waits.
 
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"

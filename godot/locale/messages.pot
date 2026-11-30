@@ -20900,12 +20900,12 @@ msgstr ""
 msgid "spend a skill point (%d left)"
 msgstr ""
 
-#: scripts/throne_screen.gd
-msgid "answer"
+#: scripts/story_village.gd
+msgid "Figure"
 msgstr ""
 
-#: scripts/title_scene.gd
-msgid "Figure"
+#: scripts/throne_screen.gd
+msgid "answer"
 msgstr ""
 
 #: scripts/title_screen.gd

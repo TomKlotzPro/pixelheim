@@ -204,7 +204,7 @@ static func _torch_motes(cell: Vector2i) -> Sprite2D:
 static func _torch_glow(cell: Vector2i) -> Sprite2D:
 	var key := "%d:%f" % [TORCH_GLOW[0], TORCH_GLOW[1]]
 	if not _glow_textures.has(key):
-		_glow_textures[key] = TitleScene.glow_texture(TORCH_GLOW[0], Color(1.0, 0.72, 0.38), TORCH_GLOW[1], 4)
+		_glow_textures[key] = StoryVillage.glow_texture(TORCH_GLOW[0], Color(1.0, 0.72, 0.38), TORCH_GLOW[1], 4)
 	var glow := Sprite2D.new()
 	glow.texture = _glow_textures[key]
 	glow.material = Lights.glow()

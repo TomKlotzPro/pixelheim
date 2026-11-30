@@ -1,8 +1,12 @@
-class_name TitleScene
+class_name StoryVillage
 extends Node2D
-## areas: title
-## The title's backdrop (PIX-139): Pixelheim's street at night under the
-## Ashen Mountain, in Shade's art, drawn in art pixels at 2x. Far to near: a
+## areas: story
+## The story's village (PIX-139): the backdrop of the scenes told of
+## Pixelheim under its mountain (Cutscene's "village" stage: the opening,
+## the endings), its street at night under the Ashen Mountain, in Shade's
+## art, drawn in art pixels at 2x. It was the title's backdrop until the
+## title became the game itself (PIX-574); the story keeps it, for the
+## mountain no map shows. Far to near: a
 ## dithered sky, stars, the moon behind drifting cloud, the far ranges, the
 ## Ashen Mountain smoking with Fafnyr's fire at its summit, pine hills, then
 ## the village - cottages with lit windows and smoking chimneys, torches, the
@@ -10,7 +14,7 @@ extends Node2D
 ## at the mountain. Now and then the dragon crosses the moon.
 ##
 ## And it lives as the world does (PIX-249, the "Beautiful on Computer"
-## work brought to the title): a camera drifts slowly over it, the near
+## work): a camera drifts slowly over it, the near
 ## layers travelling further than the far; the torches, the lit windows and
 ## the watchman's lantern are real lights pooling warm on the moonlit walls,
 ## the bank and the street (PIX-221), and what's bright blooms (PIX-222);
@@ -28,10 +32,7 @@ extends Node2D
 ## than the street and frame it, and with Shade's pack cottages with a lit
 ## window stand at the hills' foot across the lake and the street keeps
 ## market: two stalls, bunting with its lanterns between the torches, hens
-## asleep by the barrel. A launch's entrance (TitleEntrance) poses it: the
-## camera comes down from the stars (`descent`), the dragon makes its pass
-## close by (`fly_wyrm`), and the mountain wakes and lights the valley
-## (`flare`, `erupt`).
+## asleep by the barrel.
 
 const ART := Vector2(640, 360)
 const PIXEL := 2.0
@@ -67,7 +68,7 @@ const DRAGON_SPEED := 36.0
 ## The camera's slow drift (PIX-249): how far it travels each way, in art
 ## pixels at the village (the nearest layer), and how long one sweep takes
 ## along the street and one rise and fall (s). It starts on the frame the
-## title was composed for.
+## scene was composed for.
 const DRIFT := Vector2(28, 5)
 const DRIFT_S := Vector2(96, 57)
 ## How far each layer travels with the camera, the village's 1: the sky
@@ -76,23 +77,8 @@ const DEPTH := {
 	"stars": 0.04, "moon": 0.07, "clouds": 0.12, "far": 0.2, "ashen": 0.36,
 	"mist": 0.5, "hills": 0.66, "village": 1.0, "near": 1.35,
 }
-## The entrance's descent (PIX-392): at `descent` 1 every layer stands TILT
-## art pixels lower, the camera looking up at the stars, and each CRANE
-## further by its depth, so the mountains rise into view before the hills,
-## the village and, last, what stands nearest.
-const TILT := 200.0
-const CRANE := 160.0
-## The sky reaches this far past the view's sides (art pixels), so the
-## strike's shake (TitleEntrance) never shows the canvas's edge.
-const BLEED := 4.0
-## How much the mountain's fire lights its flanks while it smoulders (its
-## glow's strength; awake, 1).
+## How much the mountain's fire lights its flanks (its glow's strength).
 const SMOULDER := 0.08
-## The dragon's pass close by (PIX-392): its wings beat so many times over
-## the pass, and it breathes fire from its mouth over this share of it.
-const WINGBEATS := 7.0
-const BREATH := Vector2(0.4, 0.62)
-const MOUTH := Vector2(-60, 0)
 ## Moonlight falling from the moon down the valley: [the angle off straight
 ## down toward the west, width at its foot, length, strength], art pixels.
 const SHAFTS := [[0.55, 60.0, 340.0, 0.11], [0.8, 90.0, 380.0, 0.09], [1.05, 44.0, 300.0, 0.1]]
@@ -135,10 +121,10 @@ const BUNTING_CELLS := 15
 ## front of them rather than over them.
 const HENS := [["chicken1", Vector2(170, 326)], ["chick", Vector2(158, 327)], ["chicken2", Vector2(186, 328)]]
 ## The one light-mask bit the village's art answers to: its lights reach
-## nothing else on the canvas (the sky, the title's words, a story's captions).
+## nothing else on the canvas (the sky, a story's captions).
 const LIT_MASK := 1 << 9
 ## Meta on what the lights leave alone in the village (the lake).
-const UNLIT := &"title_unlit"
+const UNLIT := &"story_unlit"
 ## How strongly the bright things bloom: the world's at full night.
 const GLOW := 0.9
 ## How far the wind leans what grows, in art pixels at its top: the trees
@@ -189,15 +175,7 @@ var watch_dir := 1.0
 ## The glow over the backdrop, and the screen copy it reads.
 var bloom: ColorRect
 var _bloom_copy: BackBufferCopy
-## The entrance's pose (PIX-392): how far up the camera still looks (1 at
-## the stars, 0 the title's frame) and how hard the mountain burns (0 its
-## smoulder, 1 awake).
-var descent := 0.0
-var flare := 0.0
 var sky: TextureRect
-var wyrm: Wyrm
-var breath: CPUParticles2D
-var eruption: CPUParticles2D
 var valley_glow: Sprite2D
 ## [node, strength, phase]: the moonlight's shafts.
 var shafts: Array = []
@@ -221,7 +199,6 @@ func _ready() -> void:
 	_fire()
 	_mist()
 	_hills()
-	_wyrm()
 	_village()
 	_answer_lights(village)
 	_near()
@@ -240,7 +217,7 @@ func _layer(depth: float) -> Node2D:
 
 ## Where the camera has drifted at `time` (art pixels, at the village): a
 ## slow sweep along the street and a gentler rise and fall, from the frame
-## the title opens on.
+## the scene opens on.
 static func drift(time: float) -> Vector2:
 	return Vector2(DRIFT.x * sin(time * TAU / DRIFT_S.x), DRIFT.y * sin(time * TAU / DRIFT_S.y))
 
@@ -251,13 +228,12 @@ static func parallax(home: Vector2, depth: float, at: Vector2) -> Vector2:
 	return home - (at * depth * PIXEL).round() / PIXEL
 
 
-## The night's dither, TILT taller than the view: the entrance looks up
-## into its darkest.
+## The night's dither.
 func _sky() -> void:
-	var image := Image.create(4, int(ART.y + TILT), false, Image.FORMAT_RGBA8)
+	var image := Image.create(4, int(ART.y), false, Image.FORMAT_RGBA8)
 	var last := SKY.size() - 1
 	for y in image.get_height():
-		var t := pow(maxf(y - TILT, 0.0) / (ART.y - 1.0), 1.4) * last
+		var t := pow(y / (ART.y - 1.0), 1.4) * last
 		var band := mini(int(t), last - 1)
 		# Solid bands that dither into the next over their last stretch.
 		var into := clampf((t - band - 0.55) / 0.45, 0.0, 1.0)
@@ -267,11 +243,8 @@ func _sky() -> void:
 	sky = TextureRect.new()
 	sky.texture = ImageTexture.create_from_image(image)
 	sky.stretch_mode = TextureRect.STRETCH_TILE
-	sky.size = ART + Vector2(BLEED * 2.0, TILT)
-	sky.position = Vector2(-BLEED, -TILT)
+	sky.size = ART
 	sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# Bigger than the view on purpose, for the entrance: not a layout to fit.
-	sky.set_meta(Layout.DECOR, true)
 	add_child(sky)
 
 
@@ -279,9 +252,11 @@ func _stars() -> void:
 	var field := _layer(DEPTH["stars"])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1984
-	# Up into the sky the entrance starts in, too.
+	# Drawn 200 rows above the view too, as when it was the title's and a
+	# launch's camera came down through them: the stars in view keep their
+	# places.
 	for i in 170:
-		var at := Vector2(rng.randi_range(0, int(ART.x) - 1), rng.randi_range(-int(TILT), 200))
+		var at := Vector2(rng.randi_range(0, int(ART.x) - 1), rng.randi_range(-200, 200))
 		var bright := rng.randf()
 		if at.distance_to(MOON) < 30:
 			continue
@@ -482,33 +457,19 @@ func _fire() -> void:
 	embers.spread = 50.0
 	embers.material = additive()
 	mountain.add_child(embers)
-	# Awake (PIX-392): its fire lights the mountain from its crater down its
-	# flanks, and throws up a fountain of embers (`erupt`).
+	# Its fire lights the mountain from its crater down its flanks (PIX-392).
 	valley_glow = Sprite2D.new()
 	valley_glow.texture = glow_texture(48, Color("ff5a20"), 0.26, 16, true)
 	valley_glow.material = additive()
 	valley_glow.position = SUMMIT + Vector2(0, 24)
 	valley_glow.scale = Vector2(3.0, 2.2)
-	# At its smoulder from the start: a still title (Reduce motion) keeps this.
+	# At its smoulder from the start: Reduce motion keeps this.
 	valley_glow.modulate.a = SMOULDER
 	mountain.add_child(valley_glow)
-	eruption = _particles(at, 48, 2.8, Color("ffc060"), Vector2(-4, 30), 58.0, 1.0, 0.5)
-	eruption.spread = 34.0
-	eruption.one_shot = true
-	eruption.explosiveness = 0.8
-	eruption.preprocess = 0.0
-	eruption.emitting = false
-	eruption.material = additive()
-	mountain.add_child(eruption)
-
-
-## The mountain wakes (PIX-392): its embers thrown up all at once.
-func erupt() -> void:
-	eruption.restart()
 
 
 ## Mist lying along the valley at the mountains' feet, rolling west: the
-## Mire's soft fog (title_life.gdshader) over the world's cloud noise
+## Mire's soft fog (story_village.gdshader) over the world's cloud noise
 ## (LightRig.cloud_noise), in moonlit grey, thinning toward its top and
 ## bottom.
 func _mist() -> void:
@@ -555,121 +516,10 @@ func _shafts() -> void:
 		var none := Color(light, 0.0)
 		beam.vertex_colors = PackedColorArray([none, light, none, none, Color(light, float(spec[3]) * 0.3), none])
 		beam.material = additive()
-		# Their breathing's mean: a still title keeps this.
+		# Their breathing's mean: Reduce motion keeps this.
 		beam.modulate.a = 0.75
 		sky.add_child(beam)
 		shafts.append([beam, spec[3], i * 2.1])
-
-
-## Fafnyr close by, for the entrance's pass (PIX-392): his shape against
-## the night (Wyrm) and the fire he breathes.
-func _wyrm() -> void:
-	wyrm = Wyrm.new()
-	wyrm.visible = false
-	add_child(wyrm)
-	breath = CPUParticles2D.new()
-	breath.amount = 110
-	breath.lifetime = 0.9
-	breath.emitting = false
-	breath.texture = _puff_texture()
-	breath.direction = Vector2(-1.0, 0.45)
-	breath.spread = 14.0
-	breath.initial_velocity_min = 140.0
-	breath.initial_velocity_max = 200.0
-	breath.damping_min = 70.0
-	breath.damping_max = 110.0
-	breath.gravity = Vector2(0, -20)
-	var sizes := Curve.new()
-	sizes.add_point(Vector2(0, 0.25))
-	sizes.add_point(Vector2(1, 1.0))
-	breath.scale_amount_curve = sizes
-	breath.scale_amount_min = 5.0
-	breath.scale_amount_max = 6.0
-	var heat := Gradient.new()
-	heat.offsets = PackedFloat32Array([0.0, 0.2, 0.55, 1.0])
-	heat.colors = PackedColorArray([Color("fffbe0"), Color("fbf236"), Color("df7126"), Color(0.67, 0.2, 0.2, 0.0)])
-	breath.color_ramp = heat
-	breath.material = additive()
-	add_child(breath)
-
-
-## Fafnyr in flight (PIX-392), facing west, his shape against the night:
-## head and horn, neck, body, the tail's spade, legs tucked, the near wing
-## beating (`stroke`: 0 up, 1 down) and the far one a beat behind it; the
-## moon on his upper edges, the mountain's fire under him. Shade drew no
-## dragon on the wing this size: ours, in the title's colours.
-class Wyrm:
-	extends Node2D
-	const HULL := [
-		Vector2(-60, -1), Vector2(-55, -5), Vector2(-49, -7), Vector2(-45, -12), Vector2(-40, -17),
-		Vector2(-41, -9), Vector2(-34, -8), Vector2(-26, -9), Vector2(-18, -10), Vector2(-6, -11),
-		Vector2(6, -10), Vector2(18, -7), Vector2(32, -4), Vector2(46, -2), Vector2(58, -3), Vector2(65, -7),
-		Vector2(70, -11), Vector2(72, -3), Vector2(67, 1), Vector2(56, 2), Vector2(44, 3), Vector2(30, 3),
-		Vector2(18, 5), Vector2(6, 7), Vector2(-8, 7), Vector2(-20, 4), Vector2(-30, 2), Vector2(-40, 1),
-		Vector2(-48, 3), Vector2(-56, 3),
-	]
-	const LEGS := [
-		[Vector2(-12, 6), Vector2(-7, 6), Vector2(-5, 11), Vector2(-10, 12)],
-		[Vector2(10, 5), Vector2(15, 5), Vector2(19, 11), Vector2(14, 12)],
-	]
-	## The wing from the shoulder: wrist, tip and two fingers, up and down.
-	const SHOULDER := Vector2(-12, -9)
-	const ROOT := Vector2(12, -8)
-	const UP := [Vector2(-20, -34), Vector2(4, -54), Vector2(18, -37), Vector2(25, -20)]
-	const DOWN := [Vector2(-22, 12), Vector2(-6, 38), Vector2(10, 29), Vector2(20, 14)]
-	const BODY := Color("0b0711")
-	const FAR := Color("1a1530")
-	const MOONLIT := Color("37336a")
-	const FIRELIT := Color("6e2616")
-	var stroke := 0.0
-
-	func _draw() -> void:
-		_fan(_wing(clampf(stroke + 0.25, 0.0, 1.0), Vector2(9, -3), 1.0), Vector2.ZERO, FAR)
-		var near := _wing(stroke, Vector2.ZERO, 1.25)
-		var body: Array[PackedVector2Array] = [PackedVector2Array(HULL), PackedVector2Array(LEGS[0]), PackedVector2Array(LEGS[1])]
-		for edge: Array in [[Vector2(1, -1), MOONLIT], [Vector2(0, 1), FIRELIT], [Vector2.ZERO, BODY]]:
-			_fan(near, edge[0], edge[1])
-			for shape in body:
-				draw_colored_polygon(Transform2D(0.0, edge[0]) * shape, edge[1])
-
-	## A wing as triangles fanned from its shoulder: edge on, mid-stroke, it
-	## has no area to triangulate, and a fan draws it as the thin line it is.
-	func _fan(wing: PackedVector2Array, shift: Vector2, color: Color) -> void:
-		var colors := PackedColorArray([color, color, color])
-		for i in range(1, wing.size() - 1):
-			draw_primitive(PackedVector2Array([wing[0] + shift, wing[i] + shift, wing[i + 1] + shift]), colors, PackedVector2Array())
-
-	## The wing at `at` of its stroke, its membrane scalloped between the
-	## fingers back to the body.
-	static func _wing(at: float, shift: Vector2, size: float) -> PackedVector2Array:
-		var bones: Array[Vector2] = []
-		for i in UP.size():
-			bones.append(SHOULDER + (UP[i].lerp(DOWN[i], at) - SHOULDER) * size + shift)
-		var wing := PackedVector2Array([SHOULDER + shift, bones[0], bones[1]])
-		var reach: Array[Vector2] = [bones[1], bones[2], bones[3], ROOT + shift]
-		for i in 3:
-			var middle: Vector2 = reach[i].lerp(reach[i + 1], 0.5)
-			wing.append(middle.lerp(Vector2(0, -9) + shift, 0.2))
-			wing.append(reach[i + 1])
-		return wing
-
-
-## Where the dragon is `p` of the way through its pass, in art pixels: in
-## from the east by the moon, down low over the valley, up and away west.
-static func wyrm_at(p: float) -> Vector2:
-	return Vector2(lerpf(ART.x + 60.0, -60.0, p), 60.0 + 96.0 * sin(p * PI) + 4.0 * sin(p * TAU * 3.0))
-
-
-## The dragon `p` of the way through its pass (outside 0..1, gone),
-## breathing fire on the valley over BREATH.
-func fly_wyrm(p: float) -> void:
-	wyrm.visible = p >= 0.0 and p <= 1.0
-	breath.emitting = wyrm.visible and p >= BREATH.x and p <= BREATH.y
-	if wyrm.visible:
-		wyrm.position = wyrm_at(p).round()
-		wyrm.stroke = 0.5 - 0.5 * cos(p * TAU * WINGBEATS)
-		wyrm.queue_redraw()
-		breath.position = wyrm.position + MOUTH
 
 
 ## What stands nearest (PIX-392), dark against the moonlit street and
@@ -1105,7 +955,7 @@ func _market(street: Node2D) -> void:
 
 ## The lake behind the street: Shade's river water on the dual grid (the
 ## world's, PunyTerrain.ground_tiles), from the forest's foot down to the
-## bank, its swell and glints on the world's clock (title_life.gdshader).
+## bank, its swell and glints on the world's clock (story_village.gdshader).
 ## It runs under every house, so the camera never finds its end.
 func _lake() -> void:
 	var size := Vector2i(LAKE_COLUMNS.y - LAKE_COLUMNS.x + 1, LAKE_ROWS.y - LAKE_ROWS.x + 1)
@@ -1149,12 +999,12 @@ func _trees(street: Node) -> void:
 		street.add_child(tree)
 
 
-## The title's open air on what grows or flows (shaders/title_life.gdshader):
+## The scene's open air on what grows or flows (shaders/story_village.gdshader):
 ## leaning `sway` pixels at its top, or the water's life (the mist turns on
 ## its own).
 static func _life(sway: float, water: bool) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
-	material.shader = preload("res://shaders/title_life.gdshader")
+	material.shader = preload("res://shaders/story_village.gdshader")
 	material.set_shader_parameter("sway", sway)
 	material.set_shader_parameter("water", water)
 	return material
@@ -1169,8 +1019,8 @@ func _light(at: Vector2, spec: Array, flicker: bool) -> PointLight2D:
 	light.color = lit(spec[1], DesktopLook.linear)
 	light.energy = float(spec[2])
 	light.range_item_cull_mask = LIT_MASK
-	# A light reaches canvas layer 0 alone unless told: the title draws on its
-	# own layer (7), a story borrowing the scene on another.
+	# A light reaches canvas layer 0 alone unless told: a story draws the
+	# scene on a layer of its own (Cutscene's 9).
 	light.range_layer_min = -512
 	light.range_layer_max = 512
 	light.position = at
@@ -1202,8 +1052,8 @@ static func _answer_lights(node: Node) -> void:
 		_answer_lights(child)
 
 
-## The glow over the backdrop (the world's pass, PIX-222), under the title's
-## words: the moon, the flames, the lit windows and the glints bloom softly.
+## The glow over the backdrop (the world's pass, PIX-222), under the
+## story's words: the moon, the flames, the lit windows and the glints bloom softly.
 ## The player's Glow setting turns it off here too.
 func _glow() -> void:
 	_bloom_copy = BackBufferCopy.new()
@@ -1328,7 +1178,7 @@ func _fireflies() -> void:
 
 
 func _process(delta: float) -> void:
-	# Glow can be turned off in the options, over the title.
+	# Glow can be turned off in the options.
 	_show_glow()
 	if still:
 		return
@@ -1341,11 +1191,9 @@ func _process(delta: float) -> void:
 		var light: PointLight2D = lamp[0]
 		var phase: float = lamp[2]
 		light.energy = float(lamp[1]) * (1.0 + 0.07 * sin(clock * 8.3 + phase) + 0.04 * sin(clock * 21.7 + phase * 1.9))
-	# The fire breathes, and roars up when the mountain wakes (`flare`).
-	summit_glow.modulate.a = minf(1.0, 0.75 + 0.25 * sin(clock * 1.3) + flare)
-	summit_glow.scale = Vector2.ONE * (1.0 + 1.4 * flare)
-	# Awake or not, its fire warms the mountain a little, breathing slowly.
-	valley_glow.modulate.a = maxf(flare, SMOULDER + 0.03 * sin(clock * 0.9))
+	# The fire breathes, and warms the mountain a little, slowly.
+	summit_glow.modulate.a = 0.75 + 0.25 * sin(clock * 1.3)
+	valley_glow.modulate.a = SMOULDER + 0.03 * sin(clock * 0.9)
 	for shaft: Array in shafts:
 		(shaft[0] as CanvasItem).modulate.a = 0.75 + 0.25 * sin(clock * 0.4 + float(shaft[2]))
 	banner.skew = 0.05 * sin(clock * 1.1) + 0.02 * sin(clock * 2.9)
@@ -1366,20 +1214,16 @@ func _process(delta: float) -> void:
 	_fly(delta)
 
 
-## Every layer where the camera puts it: drifting (`camera`), and lifted by
-## the entrance's `descent`, the near layers further (the sky with the
-## stars), on whole screen pixels.
+## Every layer where the drifting camera puts it, the near ones further,
+## on whole screen pixels.
 func place() -> void:
-	var lift := roundf(descent * TILT * PIXEL) / PIXEL
-	var at := camera - Vector2(0, descent * CRANE)
-	sky.position.y = lift - TILT
 	for layer: Array in layers:
 		var node: Node2D = layer[0]
-		node.position = parallax(layer[1], layer[2], at) + Vector2(0, lift)
+		node.position = parallax(layer[1], layer[2], camera)
 
 
 ## The world's clock and wind, for the shaders (wind.gdshaderinc): the world
-## waits under the title, so the title keeps them meanwhile (the world takes
+## waits under the story, so the scene keeps them meanwhile (the world takes
 ## them back as it runs again); with reduced motion the clock stops and the
 ## wind drops.
 func _keep_time() -> void:
