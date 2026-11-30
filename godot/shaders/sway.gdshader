@@ -1,0 +1,78 @@
+shader_type canvas_item;
+// Cloth and reeds in the wind (PIX-521: only crowns, grass, water, smoke and
+// clouds read the world's wind; the Mirefen's reed beds, a washing line, a
+// net on a wall, Greyhold's banners and a camp's tent never moved). A
+// sprite's rows sheared by how far each stands from where it is held, in
+// whole art pixels: a reed bed from its foot (the sprite's origin,
+// MapLayer.see_through), cloth from where it hangs (`hung`: its top, or the
+// top of the `part` of it that moves, the rest held still: a line's wash
+// under its rope, a tent's door flap). Each piece on its own beat, leaning
+// downwind in a gust (wind.gdshaderinc), cloth fluttering down its length.
+// Still with Reduce motion (world_wind is then 0) and while the world's
+// clock is. A reed bed stays see-through round the hero (`see`, PIX-429).
+// Cloth and reeds are plain in Light relief: lit flat, as every cloth.
+
+#include "res://shaders/wind.gdshaderinc"
+#include "res://shaders/linear.gdshaderinc"
+#include "res://shaders/see_through.gdshaderinc"
+#include "res://shaders/relief.gdshaderinc"
+
+uniform bool hung = false;
+uniform bool see = false;
+// How far the far end moves at a lean of 1, in art pixels, and how many rows
+// from where it is held it takes to get there.
+uniform float reach = 2.0;
+uniform float span = 16.0;
+// The rows of cloth already hanging above this sprite (a banner's lower tile).
+uniform float from_row = 0.0;
+// The part of the sprite that moves, in its own pixels (x, y, width,
+// height); all of it when its width is 0.
+uniform vec4 part = vec4(0.0);
+
+// How much of the lean a cloth's flutter adds, and how fast it runs down it.
+const float FLUTTER = 0.35;
+const float FLUTTER_SPEED = 3.1;
+const float FLUTTER_ROWS = 0.7;
+
+varying vec4 tint;
+varying float lean;
+varying float beat;
+varying vec2 canvas_pos;
+varying float foot;
+
+void vertex() {
+	vec2 origin = MODEL_MATRIX[3].xy;
+	// Where it is held: two tiles of one banner lean as one.
+	vec2 held = origin - vec2(0.0, hung ? from_row : 0.0);
+	beat = held.x * 0.37 + held.y * 0.11;
+	lean = wind_lean(held, beat);
+	tint = COLOR;
+	canvas_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+	foot = origin.y;
+}
+
+void fragment() {
+	// This texel in its piece (its region of the sheet, in whole texels).
+	vec2 corner = round(REGION_RECT.xy / TEXTURE_PIXEL_SIZE);
+	vec2 size = round(abs(REGION_RECT.zw) / TEXTURE_PIXEL_SIZE);
+	vec2 at = floor(UV / TEXTURE_PIXEL_SIZE) - corner;
+	vec4 moving = part.z > 0.0 ? part : vec4(0.0, 0.0, size);
+	vec2 from = at;
+	if (world_wind > 0.0 && all(greaterThanEqual(at, moving.xy)) && all(lessThan(at, moving.xy + moving.zw))) {
+		float rows = hung ? at.y - moving.y + from_row : moving.y + moving.w - 1.0 - at.y;
+		float flutter = hung ? FLUTTER * world_wind * sin(world_time * FLUTTER_SPEED + beat - rows * FLUTTER_ROWS) : 0.0;
+		// A flipped piece is mirrored on the screen, never in its UV.
+		from.x -= floor((lean + flutter) * reach * min(rows / span, 1.5) + 0.5) * sign(REGION_RECT.z);
+		// A part keeps to itself, its own edge drawn on; a whole piece is
+		// clear past its sides.
+		if (part.z > 0.0) {
+			from.x = clamp(from.x, moving.x, moving.x + moving.z - 1.0);
+		}
+	}
+	vec4 texel = from.x < 0.0 || from.x > size.x - 1.0 ? vec4(0.0) : texelFetch(TEXTURE, ivec2(corner + from), 0);
+	COLOR = tint * texel;
+	if (see) {
+		COLOR.a *= see_through(canvas_pos, foot);
+	}
+	NORMAL_MAP = RELIEF_FLAT;
+}

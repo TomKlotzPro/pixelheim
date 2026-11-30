@@ -633,6 +633,9 @@ static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) ->
 		sprite.texture = HamletArt.texture(art)
 		if piece["kind"] == "post_house":
 			view.post_house = sprite
+		# A pack's tent: its door flap lifts in the wind (PIX-521).
+		if piece["kind"] == "camp":
+			sway(sprite, SWAY_FLAP)
 	else:
 		sprite.texture = RoomArt.texture(piece["art"]) if piece.has("art") else PunyTerrain.sheet().tile_texture(piece["tile"])
 		# Her ledger read by its candle at night.

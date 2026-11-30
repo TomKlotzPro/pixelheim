@@ -157,8 +157,9 @@ static func _decor_hamlet(view: MapView) -> void:
 					var line := Sprite2D.new()
 					line.texture = HamletArt.washing(int(piece["line"]))
 					line.centered = false
-					# Cloth hangs flat in the relief (PIX-529).
-					line.use_parent_material = true
+					# Cloth hangs flat in the relief (PIX-529), and its wash
+					# lifts in the wind under the rope (PIX-521).
+					sway(line, SWAY_WASH)
 					stand_on(view, line, cell, Vector2.ZERO)
 			"glow":
 				_add_door_glow(view, cell)
@@ -198,6 +199,12 @@ static func _decor_hamlet(view: MapView) -> void:
 				still.texture = PunyProps.texture(PunyProps.TUB if potted else piece["tile"]) if piece.has("tile") else HamletArt.texture(art)
 				var tall := TILE if piece.has("tile") else HamletArt.size(art).y
 				var root := stand_on(view, still, cell, Vector2(0, TILE - tall))
+				# What hangs on a wall moves in the wind (PIX-521): a net, and a
+				# banner's two tiles as one cloth.
+				if art == "wall_net":
+					sway(still, SWAY_NET)
+				elif piece.has("banner"):
+					sway(still, SWAY_BANNER.merged({"from_row": 0.0 if int(piece["tile"]) == Hamlet.BANNERS[piece["banner"]][0] else float(TILE)}))
 				stood[cell] = root
 				if piece.has("top"):
 					# The pack's piece two tiles tall (Hamlet.TOPS): its top a
