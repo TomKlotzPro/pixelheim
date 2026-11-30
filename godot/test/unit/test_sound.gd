@@ -1056,6 +1056,56 @@ func test_the_tracks_here_from_the_start_play_from_the_first_note() -> void:
 	_after_the_packs(before)
 
 
+## PIX-573: every launch of the web build played a flash of the game's own
+## title tune, then the bundle's. With its pack on its way the title starts
+## on nothing, and the bundle's fades in from its start when it lands: the
+## game's own is never played.
+func test_the_webs_title_waits_in_silence_for_its_pack() -> void:
+	var before := _before_the_packs()
+	Sound._title_wait = Sound.TITLE_WAIT_S
+	Sound.play_track("title")
+	await wait_seconds(0.3)
+	assert_eq(Sound.report(), {"track": "title", "music": "", "fading": "", "paidEvents": 0, "paidTracks": 0}, "asked for, and silent")
+	# The takes' pack first changes nothing: the title's track isn't in it.
+	Sound._land({"ui_tick": ["sfx/hurt"]}, {})
+	assert_eq(Sound.report()["music"], "", "still waiting")
+	Sound._land({}, {"title": LANDED})
+	assert_eq(Sound.report(), {"track": "title", "music": "landed.ogg", "fading": "", "paidEvents": 0, "paidTracks": 1}, "the bundle's alone: the game's own never played")
+	assert_lt(Sound._music.get_playback_position(), 0.2, "from its start")
+	assert_lt(Sound._music.volume_db, -40.0, "faded in")
+	assert_true((Sound._music.stream as AudioStreamOggVorbis).loop, "round and round, as a track")
+	assert_false(Sound._waiting, "the wait over")
+	_after_the_packs(before)
+
+
+## PIX-573: the pack not here after the wait (a slow line), the game's own
+## title fades in; landing later still, the bundle's takes over as PIX-552
+## had it. A pack that didn't come at all (offline) ends the wait at once.
+func test_the_title_falls_back_on_its_own_tune_after_the_wait() -> void:
+	var before := _before_the_packs()
+	Sound._title_wait = 0.2
+	Sound.play_track("title")
+	assert_eq(Sound.report()["music"], "", "waiting")
+	await wait_seconds(0.4)
+	assert_eq(Sound.report(), {"track": "title", "music": "title.wav", "fading": "", "paidEvents": 0, "paidTracks": 0}, "the game's own after the wait")
+	assert_lt(Sound._music.volume_db, Sound.level_of("music/title") - 1.0, "faded in")
+	Sound._land({}, {"title": LANDED})
+	assert_eq([Sound.report()["music"], Sound.report()["fading"]], ["landed.ogg", "title.wav"], "the late pack takes over")
+	Sound.stop_music()
+	Sound._land({}, {})
+	Sound._title_wait = Sound.TITLE_WAIT_S
+	Sound.play_track("title")
+	Sound._pack_came(["title.pck", null])
+	assert_eq([Sound.report()["music"], Sound._title_wait], ["title.wav", 0.0], "no pack to wait for: the game's own at once")
+	# Another track asked for meanwhile is never held.
+	Sound.stop_music()
+	Sound._title_wait = Sound.TITLE_WAIT_S
+	Sound.play_track("title")
+	Sound.play_track("town")
+	assert_eq([Sound.report()["music"], Sound._waiting], ["town.wav", false], "a place's track plays at once")
+	_after_the_packs(before)
+
+
 ## A track as a pack lands it: the test's own two seconds of Ogg.
 const LANDED := {"path": "res://test/fixtures/landed.ogg", "loopBegin": 0.0}
 
@@ -1075,4 +1125,5 @@ func _after_the_packs(before: Array) -> void:
 	Sound._paid = before[0]
 	Sound._paid_music = before[1]
 	Sound.withheld = before[2]
+	Sound._title_wait = 0.0
 	Sound._resume_at.clear()
