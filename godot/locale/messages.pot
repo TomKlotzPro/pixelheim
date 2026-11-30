@@ -2529,6 +2529,10 @@ msgid "A phone starts with large text, which now reaches the shops' and ledgers'
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A place's name opens away from the hero and waits for the end of a fight; the dawn's and the tour's hints have a plate to stand on"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A press or a click on a typing caption shows it whole and lets you read it, on every caption"
 msgstr ""
 
@@ -3346,6 +3350,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Damage numbers and the spoils that float up are centred on the foe, on whole pixels"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Damage numbers rise from the foe they hit, the waking pack's marks are smaller, and with Clear warnings the bite's plate lies beside the hero"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4361,6 +4369,10 @@ msgid "Hand a piece over by talking to whoever it's for: a few words, a small ti
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Handing in a quest, the giver says thank you; a camp's chest shows its gold at once; a dungeon's banner goes as you climb out"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Hard Earned"
 msgstr ""
 
@@ -5026,6 +5038,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Merchant Odo and Innkeeper Sela finally have faces"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Messages stand over the Next line for a few seconds, never in its place, and never repeat it"
 msgstr ""
 
 #: assets/data/changelog.json

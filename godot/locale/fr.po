@@ -2529,6 +2529,10 @@ msgid "A phone starts with large text, which now reaches the shops' and ledgers'
 msgstr "Un téléphone démarre avec le grand texte, qui s'applique désormais aussi aux descriptions des boutiques et des registres"
 
 #: assets/data/changelog.json
+msgid "A place's name opens away from the hero and waits for the end of a fight; the dawn's and the tour's hints have a plate to stand on"
+msgstr "Le nom d'un lieu s'ouvre loin du héros et attend la fin d'un combat ; les indications de l'aube et de la visite ont leur plaque"
+
+#: assets/data/changelog.json
 msgid "A press or a click on a typing caption shows it whole and lets you read it, on every caption"
 msgstr "Appuyer ou cliquer sur une légende en train de s'écrire l'affiche en entier et vous laisse la lire, sur toutes les légendes"
 
@@ -3347,6 +3351,10 @@ msgstr "LE CRÉPUSCULE SUR LA PLACE : au coucher du soleil, les habitants se r
 #: assets/data/changelog.json
 msgid "Damage numbers and the spoils that float up are centred on the foe, on whole pixels"
 msgstr "Les dégâts et le butin qui s'élèvent sont centrés sur l'adversaire, au pixel près"
+
+#: assets/data/changelog.json
+msgid "Damage numbers rise from the foe they hit, the waking pack's marks are smaller, and with Clear warnings the bite's plate lies beside the hero"
+msgstr "Les chiffres de dégâts montent du monstre touché, les marques d'une meute qui s'éveille sont plus petites, et avec Avertissements clairs la plaque de la morsure se pose à côté du héros"
 
 #: assets/data/changelog.json
 msgid "Danger, Visibly"
@@ -4361,6 +4369,10 @@ msgid "Hand a piece over by talking to whoever it's for: a few words, a small ti
 msgstr "Remettez un pli en parlant à son destinataire : quelques mots, un petit pourboire, parfois une réponse à rapporter ; votre journal les garde sous Courrier, et la carte marque à qui ils sont destinés"
 
 #: assets/data/changelog.json
+msgid "Handing in a quest, the giver says thank you; a camp's chest shows its gold at once; a dungeon's banner goes as you climb out"
+msgstr "En rendant une quête, on vous dit merci ; le coffre d'un camp montre son or tout de suite ; la bannière d'un donjon part dès la sortie"
+
+#: assets/data/changelog.json
 msgid "Hard Earned"
 msgstr "Durement gagné"
 
@@ -5027,6 +5039,10 @@ msgstr "Réparez le pont de la rivière au tableau d'avis de la place une fois q
 #: assets/data/changelog.json
 msgid "Merchant Odo and Innkeeper Sela finally have faces"
 msgstr "Odo le marchand et Sela l'aubergiste ont enfin un visage"
+
+#: assets/data/changelog.json
+msgid "Messages stand over the Next line for a few seconds, never in its place, and never repeat it"
+msgstr "Les messages s'affichent au-dessus de la ligne « Ensuite » quelques secondes, jamais à sa place, et ne la répètent plus"
 
 #: assets/data/changelog.json
 msgid "Messages wait their turn instead of cutting each other off, and stay long enough to read (longer with large text); a finished quest sounds its victory"

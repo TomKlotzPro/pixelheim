@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.418.0",
+      "date": "2026-11-30",
+      "codename": "Clear Signs",
+      "notes": [
+        "Messages stand over the Next line for a few seconds, never in its place, and never repeat it",
+        "A place's name opens away from the hero and waits for the end of a fight; the dawn's and the tour's hints have a plate to stand on",
+        "Damage numbers rise from the foe they hit, the waking pack's marks are smaller, and with Clear warnings the bite's plate lies beside the hero",
+        "Handing in a quest, the giver says thank you; a camp's chest shows its gold at once; a dungeon's banner goes as you climb out"
+      ]
+    },
+    {
       "version": "0.417.0",
       "date": "2026-11-30",
       "codename": "Evening Falls",
