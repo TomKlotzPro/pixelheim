@@ -351,6 +351,7 @@ func _press() -> void:
 
 ## From a key's row to the row level with it in the other column.
 func _cross() -> void:
+	status.text = ""
 	selected = mini(selected + KEYS_LEFT, rows.size() - 1) if selected < KEYS_LEFT else selected - KEYS_LEFT
 	_refresh()
 
@@ -358,6 +359,9 @@ func _cross() -> void:
 ## Down from the tabs to the first row (up, to the last), along the rows,
 ## and past either end back up to the tabs.
 func _move(step: int) -> void:
+	# What the last rebind said was about the row left (PIX-571: "Codex is
+	# now F." stood by whatever row was chosen next).
+	status.text = ""
 	if on_tabs:
 		on_tabs = false
 		selected = 0 if step > 0 else rows.size() - 1

@@ -70,6 +70,11 @@ const PAD_LET_GO := 0.3
 static var _page_held := 0
 ## Keys named outright in footers, as the pad has them.
 const PAD_FOR_KEYS := {"Esc": "B", "Enter": "A"}
+## The keys with a word for a name, said in the player's language (PIX-571:
+## French read « Shift », « Esc » and « Enter » for Maj, Échap and Entrée).
+## Every name a screen shows comes through `key_label` or `shown`, so here
+## is the one place.
+const NAMED := ["Shift", "Esc", "Enter", "Space"]
 ## Whether the last thing the player touched was a pad (PIX-215): keycaps
 ## then show its buttons.
 static var pad := false
@@ -217,7 +222,12 @@ static func key_label(key: int) -> String:
 	if shown == KEY_NONE:
 		shown = key
 	var name := OS.get_keycode_string(shown)
-	return String(Keycap.SHORT.get(name, name))
+	return named(String(Keycap.SHORT.get(name, name)))
+
+
+## A key's name in the player's language: a named key's word, a letter as it is.
+static func named(name: String) -> String:
+	return Text.t(name) if name in NAMED else name
 
 
 ## A key as the code names it ("{key:interact}", or a QWERTY letter for a
@@ -230,7 +240,7 @@ static func shown(name: String) -> String:
 		return PAD_FOR_KEYS[name]
 	if name.length() == 1 and name.to_upper() != name.to_lower():
 		return key_label(OS.find_keycode_from_string(name.to_upper()))
-	return name
+	return named(name)
 
 
 ## What a key already does for good, in the player's words, "" if nothing

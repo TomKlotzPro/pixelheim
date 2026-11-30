@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.419.0",
+      "date": "2026-11-30",
+      "codename": "Plain Words",
+      "notes": [
+        "In French the keys are named Maj, Échap, Entrée and Espace everywhere, and what you wear is « sur vous »",
+        "A footer names only the keys that do something; the counters' lists wrap round and end on whole rows",
+        "Twin recipes say what they're made from, hero creation names its stats, and the board, Old Hessa, the map and the Sell card speak plainly",
+        "What's new turns a whole line at a time, and its dates stand clear of the scrollbar"
+      ]
+    },
+    {
       "version": "0.418.0",
       "date": "2026-11-30",
       "codename": "Clear Signs",
