@@ -8,7 +8,7 @@
 # every flow. Two branches adding lines keep both on a merge (merge=union in
 # .gitattributes); tools/test_areas.py refuses a glob named twice.
 all: project.godot scenes/* tools/flows.sh tools/flows.py assets/data/catalog.json
-none: README.md .gitignore .gutconfig.json export_presets.cfg addons/* test/unit/* test/hooks/* tools/*.py tools/check.sh tools/areas.txt tools/lookbook.sh assets/puny/LICENSE.txt assets/fonts/*.txt
+none: README.md .gitignore .gutconfig.json export_presets.cfg addons/* test/unit/* test/hooks/* tools/*.py tools/check.sh tools/paid_art.sh tools/areas.txt tools/lookbook.sh assets/puny/LICENSE.txt assets/fonts/*.txt
 all: scripts/harness_flags.txt scripts/harness_report.txt scripts/features/*/*.txt
 none: scripts/lookbook_shots.jsonl scripts/features/*/*.jsonl
 town field: assets/audio/* assets/data/audio.json assets/data/hints.json

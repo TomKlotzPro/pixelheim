@@ -85,6 +85,14 @@ cores=$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)
 # Flows at once: flows.sh's cores less two, and one more for GUT beside them.
 jobs=$((cores > 4 ? cores - 3 : 1))
 
+# The paid packs, which the game requires (PIX-558): never staged or tracked,
+# and linked from the main checkout into a worktree without them (imported
+# below, as a pull's new art is).
+if [[ $plan == 0 ]]; then
+	linked=$(bash tools/paid_art.sh) || exit 1
+	[[ -n $linked ]] && echo "$linked" && rm -f .godot/check-imported
+fi
+
 # The time, and the seconds since one (to a tenth): bash 3.2 has no clock
 # finer than a second.
 now() { perl -MTime::HiRes=time -e 'printf "%.2f", time'; }
