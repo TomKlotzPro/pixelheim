@@ -3137,6 +3137,10 @@ msgid "Captain Hale's order book waits on his table at Greyhold: read it once hi
 msgstr "Le registre du capitaine Hale attend sur sa table à Greyhold : lisez-le une fois sa lettre remise, et apprenez ce que la vieille garde a trouvé sur la montagne"
 
 #: assets/data/changelog.json
+msgid "Caught on a wall's corner a pixel or two off a passage, the hero steps across it and walks on, as in the Sea Cave's first passage"
+msgstr "Accroché au coin d'un mur à un ou deux pixels d'un passage, le héros se décale et passe, comme dans le premier couloir de la Grotte marine"
+
+#: assets/data/changelog.json
 msgid "Cave mouths are framed and lit by torches, the mountain gate stands in the rock, and stairs up name the place above"
 msgstr "Les entrées de grotte sont encadrées et éclairées de torches, la porte de la montagne se dresse dans la roche, et les escaliers indiquent le lieu au-dessus"
 
@@ -6059,6 +6063,10 @@ msgstr "Les pièces d'en haut"
 #: assets/data/changelog.json
 msgid "Rooms are lit by the day slanting through their windows, and at night by the hearth and the candles, their corners left dark"
 msgstr "Les pièces sont éclairées par le jour qui entre en biais par les fenêtres, et la nuit par l'âtre et les bougies, leurs coins laissés dans l'ombre"
+
+#: assets/data/changelog.json
+msgid "Round the Corner"
+msgstr "Au coin du mur"
 
 #: assets/data/changelog.json
 msgid "Run home: the dragon comes back to Pixelheim, and this time the village is ready"

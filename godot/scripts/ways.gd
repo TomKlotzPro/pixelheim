@@ -47,6 +47,32 @@ static func door_by_shoulder(map: MapData, at: Vector2, way: Vector2i, half_body
 	return NOWHERE
 
 
+## The step across that takes a hero at `at`, walking a straight `way`, past
+## the wall's corner that caught their feet (`feet`, from `at`), or ZERO
+## (PIX-568: the cell ahead was open floor and the hero stopped dead before
+## it, a blow having left them two pixels low, their feet's edge on the
+## corner of the wall beside the way). The feet are narrower than a cell, so
+## they straddle two lanes at most: when the way ahead is open in one and
+## wall in the other, and no more than half the feet are over the wall's,
+## they step across into the open one. The feet decide, not the hero's own
+## cell: they hang seven pixels under the position and one above it, and a
+## corner catches from above as it does from below.
+static func past_corner(map: MapData, at: Vector2, way: Vector2i, feet: Rect2) -> Vector2:
+	var across := Vector2(absi(way.y), absi(way.x))
+	var from := (at + feet.position).dot(across)
+	var to := (at + feet.end).dot(across)
+	var edge := floorf(to / MapView.TILE) * MapView.TILE
+	if edge <= from or edge == to:
+		return Vector2.ZERO
+	var ahead := Vector2i((at / MapView.TILE).floor()) + way
+	var low := ahead * Vector2i(absi(way.x), absi(way.y)) + Vector2i(across) * (int(edge / MapView.TILE) - 1)
+	var open_low := map.is_walkable(low)
+	if open_low == map.is_walkable(low + Vector2i(across)):
+		return Vector2.ZERO
+	var over := edge - to if open_low else edge - from
+	return across * over if absf(over) <= (to - from) / 2.0 else Vector2.ZERO
+
+
 ## Every way on from `map`, in the map's own order (its portals list a way's
 ## road cell first): [{"cells": [Vector2i], "at": Vector2i, "kind": "edge" |
 ## "cave" | "gate" | "door" | "stairs" | "down" (a room's stair), "rock":
