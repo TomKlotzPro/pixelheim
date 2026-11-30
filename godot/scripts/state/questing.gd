@@ -46,6 +46,17 @@ func quest_on_offer(giver_id: String) -> Dictionary:
 	return {}
 
 
+## The quest `giver_id` takes back as this talk closes (resolve_quests: the
+## first not done, its goal met), or {}: one that ends in a choice asks it
+## instead (PIX-192).
+func quest_to_hand_in(giver_id: String) -> Dictionary:
+	for quest: Dictionary in Quests.for_giver(giver_id):
+		if owner.progression.quests.get(quest["id"], {}).get("done", false):
+			continue
+		return quest if not quest.has("choice") and Quests.is_ready(quest, owner.progression.quests, owner.pack.items) else {}
+	return {}
+
+
 ## Whether the hero's first skill mends rather than strikes (a cleric's Mend):
 ## the night's lines say so (PIX-205).
 func first_skill_heals() -> bool:
@@ -193,7 +204,12 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			if gold > 0:
 				paid.append("+" + Text.t("%d gold") % gold)
 			paid.append("+" + Text.t("%d XP") % int(reward["xp"]))
-			var done := Text.t("Quest complete: %s. %s. \u201c%s\u201d") % [quest["name"], ", ".join(paid), quest["completed"]]
+			# The giver said their thanks in the talk (PIX-571: the plate alone
+			# had them, under the giver's idle lines); only a talk left before
+			# its end (`take` false) still reads them here.
+			var done := Text.t("Quest complete: %s. %s.") % [quest["name"], ", ".join(paid)]
+			if not take:
+				done = Text.t("Quest complete: %s. %s. \u201c%s\u201d") % [quest["name"], ", ".join(paid), quest["completed"]]
 			return done + ("\n" + level_line if level_line != "" else "")
 		# The label as written (PIX-567), right after the colon where its
 		# capital reads (lower-cased it read "seam warden laid low"; after the

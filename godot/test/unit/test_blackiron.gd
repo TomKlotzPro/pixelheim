@@ -35,7 +35,9 @@ func test_garricks_chain_ends_in_the_black_ingot() -> void:
 	state.questing.resolve_quests("mines_garrick")
 	state.spoils.defeat_monster(Hunts.fighter("seam_warden"), "shafts", "", 7)
 	assert_eq(int(state.pack.items.get("black_ingot", 0)), 1)
-	assert_string_contains(state.questing.resolve_quests("mines_garrick"), "five marks")
+	# Their thanks are the hand-in talk's words (PIX-571), the plate its pay.
+	assert_string_contains(state.questing.quest_to_hand_in("mines_garrick")["completed"], "five marks")
+	assert_string_contains(state.questing.resolve_quests("mines_garrick"), "Quest complete")
 	assert_eq(int(state.pack.items.get("black_ingot", 0)), 1, "the relic stays")
 
 

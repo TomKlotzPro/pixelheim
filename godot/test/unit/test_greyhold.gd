@@ -59,7 +59,9 @@ func test_ullas_chain_ends_in_oskars_shield() -> void:
 	assert_string_contains(state.questing.resolve_quests("greyhold_ulla"), "The Hollow Captain")
 	state.spoils.defeat_monster(Hunts.fighter("hollow_captain"), "cellars", "", 11)
 	assert_eq(int(state.pack.items.get("oskars_shield", 0)), 1, "the relic is the hero's")
-	assert_string_contains(state.questing.resolve_quests("greyhold_ulla"), "Captain Hale")
+	# Their thanks are the hand-in talk's words (PIX-571), the plate its pay.
+	assert_string_contains(state.questing.quest_to_hand_in("greyhold_ulla")["completed"], "Captain Hale")
+	assert_string_contains(state.questing.resolve_quests("greyhold_ulla"), "Quest complete")
 	assert_eq(int(state.pack.items.get("oskars_shield", 0)), 1, "and stays the hero's")
 
 

@@ -329,9 +329,12 @@ tin-left | --map town --town-tier 0 talk --keys e,esc | open=none next=tin | tow
 # A message stands over the Next line, never in its place, and holds a
 # reader's time (PIX-571: the banker's two lines hid where to go next for
 # 7 s): a second after her word both show, and 5.5 s after it the plate
-# has gone.
+# has gone. Sela handed her slimes says her thanks, not her idle lines,
+# and the plate after them is the quest's name and its pay.
 plate-over-line | --map town --town-tier 0 --talk-to settler_mirelle --keys e,e --wait 1 --lang en | open=none plate=Mirelle the Banker: A bank needs.* nextline=shown | town story quest
 plate-short | --map town --town-tier 0 --talk-to settler_mirelle --keys e,e --wait 5.5 --lang en | open=none plate= nextline= | town story quest
+hand-in-thanks | --map town --ready slime_trouble --talk-to innkeeper --lang en | open=dialogue_box said=The stores thank you\. So does my nose\..* | town story quest
+hand-in-plate | --map town --ready slime_trouble --talk-to innkeeper --keys e --wait 0.5 --lang en | open=none plate=Quest complete nextline=shown | town story quest
 talk-left | --map town_alchemist talk --keys esc,wait,e | open=dialogue_box | rooms quest trade screen
 # In the Ashes she digs in front of her house: the tin, its five lines,
 # and four letters in the pack; one handed to Old Wenna in Saltmere.

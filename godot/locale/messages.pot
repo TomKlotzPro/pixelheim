@@ -20469,6 +20469,10 @@ msgid "Pixelheim held: +%d XP."
 msgstr ""
 
 #: scripts/state/questing.gd
+msgid "Quest complete: %s. %s."
+msgstr ""
+
+#: scripts/state/questing.gd
 msgid "Quest complete: %s. %s. “%s”"
 msgstr ""
 
