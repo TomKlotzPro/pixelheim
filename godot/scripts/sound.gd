@@ -283,11 +283,11 @@ func _pack_came(args: Array) -> void:
 		out.store_buffer(JavaScriptBridge.js_buffer_to_packed_byte_array(args[1]))
 		out.close()
 		here = mount(file)
-	# Said in the browser's console: the one place to see why a visit still
-	# hears the game's own sounds.
 	if str(args[0]) == PACKS[0]:
 		_title_wait = 0.0
 		_end_wait()
+	# Said in the browser's console: the one place to see why a visit still
+	# hears the game's own sounds.
 	print("Sound: %s %s (%d events and %d tracks from the packs)" % [args[0], "mounted" if here else "didn't come", _paid.size(), _paid_music.size()])
 
 
