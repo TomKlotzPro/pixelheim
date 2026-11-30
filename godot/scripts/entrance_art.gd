@@ -27,10 +27,6 @@ class_name EntranceArt
 ## No signpost, no name box (PIX-269): the land and what was built in it.
 ## The cliff round each cave mouth runs on unbroken in the map itself
 ## (blackiron, saltmere), so the mouth sits in the rock's face.
-## Without the paid pack (PunyProps.available() false) every look keeps to
-## Shade's CC0 sheets (the overworld's framed mine door, plain mouth and
-## castle towers, the dungeon's winch, posts, barrels, boulders, kings and
-## torches) and our own drawn in code (HamletArt: the Vault's door).
 ## Pure: MapView draws the pieces (GateArt's: a cell, a sheet, a tile, a
 ## pixel offset, a tone, flat on the ground or standing on its cell's foot),
 ## and a piece standing on open ground blocks that cell, as the art stands.
@@ -56,10 +52,7 @@ const ROCKS := [1964, 2622]
 ## towers and their roofs are Rampart's, Pixelheim's gatehouse).
 const GATE_BARRED := 1499
 const GATE_OPEN := 1501
-## CC0 (Shade's overworld sheet): the mine door in its timber frame, the
-## plain dark mouth in a mound, driftwood.
-const MINE_DOOR := 127
-const MOUTH := 128
+## Shade's overworld sheet's driftwood.
 const DRIFTWOOD := 703
 ## How dark the Vault's door was (a grille tile toned): black iron. Its own
 ## door is drawn black now (HamletArt, PIX-312).
@@ -106,8 +99,8 @@ static func look_of(way: Dictionary) -> String:
 ## The pieces of `way`'s look on `map`: {look, pieces: [piece], hides:
 ## [cells whose own object - the plain mouth, the castle gate - isn't
 ## drawn], blocks: [open cells the pieces stand on]}. `barred`: the story
-## keeps the way shut. `paid`: the Medieval Age pack is here.
-static func plan(map: MapData, way: Dictionary, barred: bool, paid: bool) -> Dictionary:
+## keeps the way shut.
+static func plan(map: MapData, way: Dictionary, barred: bool) -> Dictionary:
 	var look := look_of(way)
 	var pieces: Array[Dictionary] = []
 	var hides: Array[Vector2i] = []
@@ -119,11 +112,11 @@ static func plan(map: MapData, way: Dictionary, barred: bool, paid: bool) -> Dic
 	hides.append(at)
 	match look:
 		"mine":
-			_mine(at, paid, pieces)
+			_mine(at, pieces)
 		"sea_cave":
-			_sea_cave(at, paid, pieces)
+			_sea_cave(at, pieces)
 		"mountain_gate":
-			_mountain_gate(at, barred, paid, pieces)
+			_mountain_gate(at, barred, pieces)
 		"vault_door":
 			_vault_door(at, barred, pieces)
 	for piece: Dictionary in pieces:
@@ -148,17 +141,13 @@ static func _art(cell: Vector2i, sheet: String, name: String, at := Vector2.ZERO
 ## The shafts' mouth at `at`, come at from below: the mouth in the cliff (its
 ## rock and lintel on the cell above), the rails out down the road, ore and
 ## a barrel at the rock's foot west, the winch at the pithead east.
-static func _mine(at: Vector2i, paid: bool, pieces: Array[Dictionary]) -> void:
-	if paid:
-		pieces.append(_piece(at + Vector2i.UP, "props", MINE_TOP))
-		pieces.append(_piece(at, "props", MINE_MOUTH))
-		pieces.append(_piece(at + Vector2i.DOWN, "props", RAIL, Vector2.ZERO, "", true))
-		pieces.append(_piece(at + Vector2i.DOWN * 2, "props", RAIL_END, Vector2.ZERO, "", true))
-		pieces.append(_piece(at + Vector2i.LEFT, "props", ORE, Vector2(2, 1)))
-		pieces.append(_piece(at + Vector2i.LEFT * 2, "dungeon", PunyDungeon.BARRELS[0], Vector2(9, 3)))
-	else:
-		pieces.append(_piece(at, "world", MINE_DOOR))
-		pieces.append(_piece(at + Vector2i.LEFT, "dungeon", PunyDungeon.BARRELS[0], Vector2(3, 2)))
+static func _mine(at: Vector2i, pieces: Array[Dictionary]) -> void:
+	pieces.append(_piece(at + Vector2i.UP, "props", MINE_TOP))
+	pieces.append(_piece(at, "props", MINE_MOUTH))
+	pieces.append(_piece(at + Vector2i.DOWN, "props", RAIL, Vector2.ZERO, "", true))
+	pieces.append(_piece(at + Vector2i.DOWN * 2, "props", RAIL_END, Vector2.ZERO, "", true))
+	pieces.append(_piece(at + Vector2i.LEFT, "props", ORE, Vector2(2, 1)))
+	pieces.append(_piece(at + Vector2i.LEFT * 2, "dungeon", PunyDungeon.BARRELS[0], Vector2(9, 3)))
 	# The pithead's winch on its frame: a post either side, the wheel up
 	# between them.
 	pieces.append(_piece(at + Vector2i.RIGHT, "dungeon", PunyDungeon.POST, Vector2(-2, 2)))
@@ -169,12 +158,10 @@ static func _mine(at: Vector2i, paid: bool, pieces: Array[Dictionary]) -> void:
 ## The sea cave's mouth at `at`: the arch in the cliff's foot, rocks heaped
 ## either side, a barrel of the smugglers' rum by it, and driftwood the tide
 ## left on the sand below.
-static func _sea_cave(at: Vector2i, paid: bool, pieces: Array[Dictionary]) -> void:
-	pieces.append(_piece(at, "props" if paid else "world", ARCH if paid else MOUTH))
-	var rock_sheet := "props" if paid else "dungeon"
-	var rocks: Array = ROCKS if paid else PunyDungeon.BOULDERS
-	pieces.append(_piece(at + Vector2i.LEFT, rock_sheet, rocks[0], Vector2(5, 1)))
-	pieces.append(_piece(at + Vector2i.RIGHT, rock_sheet, rocks[1], Vector2(-5, 2)))
+static func _sea_cave(at: Vector2i, pieces: Array[Dictionary]) -> void:
+	pieces.append(_piece(at, "props", ARCH))
+	pieces.append(_piece(at + Vector2i.LEFT, "props", ROCKS[0], Vector2(5, 1)))
+	pieces.append(_piece(at + Vector2i.RIGHT, "props", ROCKS[1], Vector2(-5, 2)))
 	pieces.append(_piece(at + Vector2i.RIGHT, "dungeon", PunyDungeon.BARRELS[0], Vector2(6, 4)))
 	pieces.append(_piece(at + Vector2i(3, 2), "world", DRIFTWOOD, Vector2(0, 3), "", true))
 	pieces.append(_piece(at + Vector2i(1, 3), "world", DRIFTWOOD, Vector2(6, 1), "", true))
@@ -183,18 +170,12 @@ static func _sea_cave(at: Vector2i, paid: bool, pieces: Array[Dictionary]) -> vo
 ## A gatehouse in the rock at `at`: the gate, a tower on the rock either
 ## side, their roofs a cell above, and a torch on each tower's face by the
 ## gate (PIX-312), burning at night.
-static func _mountain_gate(at: Vector2i, barred: bool, paid: bool, pieces: Array[Dictionary]) -> void:
-	if paid:
-		pieces.append(_piece(at, "props", GATE_BARRED if barred else GATE_OPEN))
-	else:
-		pieces.append(_piece(at, "world", Ways.ROCK_GATE_BARRED if barred else Ways.ROCK_GATE))
+static func _mountain_gate(at: Vector2i, barred: bool, pieces: Array[Dictionary]) -> void:
+	pieces.append(_piece(at, "props", GATE_BARRED if barred else GATE_OPEN))
 	for side in 2:
 		var tower := at + (Vector2i.LEFT if side == 0 else Vector2i.RIGHT)
-		if paid:
-			pieces.append(_piece(tower, "props", Rampart.TOWER[side]))
-			pieces.append(_piece(tower + Vector2i.UP, "props", Rampart.ROOF[side]))
-		else:
-			pieces.append(_piece(tower, "world", PunyTerrain.TOWER))
+		pieces.append(_piece(tower, "props", Rampart.TOWER[side]))
+		pieces.append(_piece(tower + Vector2i.UP, "props", Rampart.ROOF[side]))
 		pieces.append(_art(tower, "torch", "torch", GATE_TORCH[side]))
 
 

@@ -46,19 +46,12 @@ func _ready() -> void:
 	name_label = UiStyle.strong("", 16, UiStyle.CREAM)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(name_label)
-	# The kit's wooden frame when it's in (PIX-385), the strips inside it;
-	# else a dark outline round them.
+	# The kit's wooden frame (PIX-385), the strips inside it.
 	var frame := UiStyle.bar_frame()
-	var outline: Control
-	if frame == null:
-		outline = ColorRect.new()
-		(outline as ColorRect).color = UiStyle.NIGHT
-		outline.custom_minimum_size = SIZE
-	else:
-		outline = Panel.new()
-		outline.add_theme_stylebox_override("panel", frame)
-		inset = Vector2(frame.content_margin_left, frame.content_margin_top)
-		outline.custom_minimum_size = SIZE - Vector2(4, 4) + frame.get_minimum_size()
+	var outline := Panel.new()
+	outline.add_theme_stylebox_override("panel", frame)
+	inset = Vector2(frame.content_margin_left, frame.content_margin_top)
+	outline.custom_minimum_size = SIZE - Vector2(4, 4) + frame.get_minimum_size()
 	outline.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(outline)
 	ghost = _strip(GHOST)

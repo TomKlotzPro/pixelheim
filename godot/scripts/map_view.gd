@@ -55,7 +55,7 @@ var rim_layer: TileMapLayer
 var crown_layer: TileMapLayer
 var _objects_layer: TileMapLayer
 var _growth_layer: TileMapLayer
-## The open ground's patches (paid pack only) and small things (PIX-305).
+## The open ground's patches and small things (PIX-305).
 var patch_layer: TileMapLayer
 var detail_layer: TileMapLayer
 ## The Ash's cinders, lit by nothing but themselves (PIX-308).
@@ -363,14 +363,14 @@ func planning(arrival_at: Vector2i, slices: Slicer) -> void:
 ## far off.
 func _plan_houses() -> void:
 	# Where patches may grow is read before anything is drawn over the map
-	# (PIX-250), so it's the same with or without the paid art; worked out
+	# (PIX-250); worked out
 	# on the first visit this session and kept (KeptGround, PIX-269).
 	patch_decks = KeptGround.decks(data)
 	# Far off (the overworld) the town's block of roofs is the village, small.
 	var near := data.id not in PunyTerrain.SKYLINE_MAPS
 	# Beyond Pixelheim each settlement builds in its own grammar (PIX-313).
 	house_style = Hamlet.house_style(data.id) if near else {}
-	buildings = PunyTown.compose(data.grid, house_style) if near else {"pieces": {}, "decor": {}, "freed": []}
+	buildings = PunyTown.plan(data.grid, house_style) if near else {"pieces": {}, "decor": {}, "freed": []}
 	# Ivy up the town's older walls, more each age (PIX-525): over the walls,
 	# under no light of their own.
 	if data.id == "town":
@@ -390,8 +390,7 @@ func _plan_houses() -> void:
 		var done := Town.done_projects(GameState.settlement)
 		var ruins: Array = Town.ruins(done).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"])
 		skyline = KeptGround.skyline(data, done, ruins)
-		if PunyTown.available():
-			buildings = {"pieces": skyline["pieces"], "decor": skyline["decor"], "freed": []}
+		buildings = {"pieces": skyline["pieces"], "decor": skyline["decor"], "freed": []}
 	# One wall round the village, its gatehouse where the road runs through
 	# (PIX-248): the town's, or the ring round it far off.
 	rampart = {}
@@ -419,15 +418,11 @@ func drawn_in(cells: Rect2i) -> Rect2:
 	return Rect2()
 
 
-## How a room is drawn, for the harness (PIX-318): from the paid pack, from
-## the CC0 sheets (free), or not at all (none); its walls, floor and
-## stairs down, counted.
+## How a room is drawn, for the harness (PIX-318): from the paid pack, or
+## not at all (none); its walls, floor and stairs down, counted.
 func room_drawn() -> Dictionary:
-	var art := "none"
-	if buildings.has("floor"):
-		art = "free" if buildings.get("free", false) else "paid"
-	var stairs: Array = buildings.get("pieces", {}).values().filter(func(piece: Variant) -> bool:
-		return (piece is int and piece == PunyInterior.STAIRWELL) or (piece is String and piece == PunyInterior.FREE_STAIRWELL))
+	var art := "paid" if buildings.has("floor") else "none"
+	var stairs: Array = buildings.get("pieces", {}).values().filter(func(piece: int) -> bool: return piece == PunyInterior.STAIRWELL)
 	return {"art": art, "walls": buildings.get("walls", {}).size(), "floor": buildings.get("floor", {}).size(), "stairs": stairs.size()}
 
 
@@ -462,9 +457,9 @@ func _plan_hamlet() -> void:
 	hamlet = {"look": "", "pieces": [], "blocks": []}
 	# Pixelheim's yards and square by its age (PIX-382), laid as a
 	# settlement's dressing is.
-	var yards := Yards.plan(data, buildings["pieces"], GameState.town_tier(), PunyTown.available()) if data.id == "town" else ([] as Array[Dictionary])
+	var yards := Yards.plan(data, buildings["pieces"], GameState.town_tier()) if data.id == "town" else ([] as Array[Dictionary])
 	# The farmland round its walls on the Reach (PIX-397), laid the same way.
-	yards.append_array(Farmland.plan(data, GameState.town_tier(), PunyTown.available()))
+	yards.append_array(Farmland.plan(data, GameState.town_tier()))
 	if Hamlet.look_of(data.id) == "" and yards.is_empty():
 		return
 	var kept := Hamlet.kept_on(data, patch_decks)
@@ -478,7 +473,7 @@ func _plan_hamlet() -> void:
 	grown.append_array(yards)
 	# Whoever holds the place now (PIX-399: Greyhold's colours).
 	grown.append_array(Hamlet.held(data.id, GameState.progression.quests))
-	hamlet = Hamlet.plan(data, kept, grown, PunyTown.available())
+	hamlet = Hamlet.plan(data, kept, grown)
 	for cell: Vector2i in hamlet["blocks"]:
 		data.covered[cell] = true
 
@@ -512,7 +507,7 @@ func _plan_scatter() -> void:
 		data.covered[cell] = true
 	# A mining country's workings (PIX-308), clear of all that, the blocking
 	# scatter too: they block nothing.
-	workings = AshLand.workings(data, bare.merged(solid_scatter), PunyProps.available())
+	workings = AshLand.workings(data, bare.merged(solid_scatter))
 	worked = {}
 	for piece: Dictionary in workings["pieces"]:
 		worked[piece["cell"]] = true
@@ -792,9 +787,6 @@ func _field_rows(i: int) -> void:
 ## Lit windows at night, smoke from every finished house (PIX-149). A
 ## room's windows are in its walls. The village far off has its own.
 func _decor_lights() -> void:
-	if buildings.get("free", false):
-		_free_room_lights()
-		return
 	var built: Dictionary = buildings.get("walls", {}).merged(buildings["pieces"], true)
 	var room := buildings.has("floor")
 	for cell: Vector2i in built:
@@ -833,33 +825,6 @@ func _decor_lights() -> void:
 				_add_candle(Vector2(cell * TILE) + PunyInterior.FLAMES[pieces[cell]] - Vector2(0, 6 if part == "lifted" else 0))
 	if not skyline.is_empty():
 		SettlementsLayer._add_village_life(self)
-
-
-## A CC0 room's light (PIX-318), by the rules a room keeps with the pack
-## (PIX-311): the day through each window, slanting onto the floor below
-## it; a hearth's or a forge's fire, from its mouth; and at night its
-## sconces and lanterns, each warming the floor round it, a lantern's glass
-## lit.
-func _free_room_lights() -> void:
-	for cell: Vector2i in buildings.get("windows", []):
-		var beam := Lights.daylight(Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), SUN_REACH, Lights.SUN, Lights.SUN_ENERGY, Lights.shaft())
-		props.add_child(beam)
-		beams.append(beam)
-	for cell: Vector2i in buildings.get("fires", []):
-		_add_hearth(center(cell) + Vector2(0, 4), Vector2(cell * TILE) + PunyInterior.FREE_FIRES[buildings["pieces"][cell]])
-	for at: Vector2 in buildings.get("flames", []):
-		_add_candle(at)
-	var objects: Dictionary = buildings.get("objects", {})
-	for cell: Vector2i in objects:
-		if objects[cell] == "h:lantern" and not untended():
-			var lit := Sprite2D.new()
-			lit.texture = HamletArt.texture("lantern_lit")
-			lit.centered = false
-			lit.material = Lights.unshaded()
-			lit.position = Vector2(cell * TILE)
-			lit.visible = false
-			props.add_child(lit)
-			night_glows.append(lit)
 
 
 ## Whether nobody tends this room's fires (PIX-535): the hall on the Night
@@ -998,7 +963,7 @@ func _add_field_decor(cell: Vector2i) -> void:
 		# The woods in clumps, and the ridge's rim (Woods, PIX-309), worked
 		# out once a session (PIX-360).
 		if not woods.has(cell):
-			woods[cell] = Woods.pieces(data.grid[cell], cell, choice, Woods.look_at(data, cell), PunyTown.available())
+			woods[cell] = Woods.pieces(data.grid[cell], cell, choice, Woods.look_at(data, cell))
 		for piece: Dictionary in woods[cell]:
 			_add_wood(piece, cell)
 	else:
@@ -1057,7 +1022,7 @@ func _bare_cells() -> Dictionary:
 	var cells: Array = camps.keys() + CampsLayer.stash_cells(camps).keys() + data.portals.keys() + gate_hides.keys()
 	for gate: Dictionary in gates:
 		cells.append_array(Gates.cells_of(gate))
-		for piece: Dictionary in GateArt.plan(gate, PunyProps.available())["pieces"]:
+		for piece: Dictionary in GateArt.plan(gate)["pieces"]:
 			cells.append(piece["cell"])
 	for entrance: Dictionary in entrances:
 		cells.append_array(entrance["blocks"])
@@ -1238,15 +1203,10 @@ func _add_solid_decor(choice: int, cell: Vector2i) -> void:
 
 
 ## A chest or ground treasure as it stands: Shade's chest, pouch or herbs
-## (PunyProps); without the paid pack his CC0 dungeon chest, and nothing for
-## ground treasure. Null when it's gone.
+## (PunyProps). Null when it's gone.
 static func treasure_texture(chest: Dictionary, opened: bool) -> Texture2D:
-	if PunyProps.available():
-		var tile := PunyProps.treasure_tile(chest["look"], opened)
-		return PunyProps.texture(tile) if tile >= 0 else null
-	if chest["look"] != "chest":
-		return null
-	return PunyDungeon.sheet().tile_texture(PunyDungeon.CHEST_OPEN if opened else PunyDungeon.CHEST)
+	var tile := PunyProps.treasure_tile(chest["look"], opened)
+	return PunyProps.texture(tile) if tile >= 0 else null
 
 
 func _add_decor_sprite(texture_path: String, region: Rect2, cell: Vector2i, h: int) -> void:
@@ -1282,8 +1242,6 @@ static func _cut(texture_path: String, region: Rect2) -> AtlasTexture:
 func _build_props(data: MapData) -> Node2D:
 	var root := Node2D.new()
 	door_signs = []
-	if not ShopSign.available():
-		return root
 	var ruins: Array[Dictionary] = []
 	if data.id == "town":
 		ruins = Town.ruins(Town.done_projects(GameState.settlement))

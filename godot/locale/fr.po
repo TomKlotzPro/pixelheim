@@ -5801,6 +5801,10 @@ msgid "Pixelheim is an open-world game now: you live on the map, not in menus"
 msgstr "Pixelheim est désormais un jeu en monde ouvert : vous vivez sur la carte, plus dans les menus"
 
 #: assets/data/changelog.json
+msgid "Pixelheim is drawn with Shade's paid packs alone: the stand-ins drawn for a copy without them are gone, and a build without them says so"
+msgstr "Pixelheim est dessiné uniquement avec les packs payants de Shade : les remplaçants dessinés pour une copie sans eux disparaissent, et une version sans eux le dit"
+
+#: assets/data/changelog.json
 msgid "Pixelheim looks lived in, and more so with each age: woodpiles, kegs and window boxes at the Hamlet; awninged stalls, a flowering hedge, washing lines and kitchen gardens at the Village; benches, carts and lanterns at the Town; flowers at every window and bunting with little lanterns over the square at the City"
 msgstr "Pixelheim a l'air habité, et de plus en plus à chaque époque : bûches, tonneaux et jardinières au Hameau ; étals sous auvent, haie fleurie, cordes à linge et potagers au Village ; bancs, charrettes et lanternes au Bourg ; des fleurs à chaque fenêtre et des guirlandes de petites lanternes au-dessus de la place à la Cité"
 
@@ -7143,6 +7147,10 @@ msgstr "L'avalanche de la route de la Porte-Givre est un banc de neige bosselé,
 #: assets/data/changelog.json
 msgid "The Frostgate's lake is frozen for real now: cracked plates, polish and glints like the ice cave's, a rounded shore instead of square steps, a faint cold light over it at night, and the bushes in the snow are snowy too"
 msgstr "Le lac de la Porte-Givre est vraiment gelé désormais : des plaques fendues, du poli et des reflets comme dans la grotte de glace, une rive arrondie au lieu de marches carrées, une faible lueur froide la nuit, et les buissons dans la neige sont enneigés eux aussi"
+
+#: assets/data/changelog.json
+msgid "The Full Palette"
+msgstr "Toute la palette"
 
 #: assets/data/changelog.json
 msgid "The Gate"

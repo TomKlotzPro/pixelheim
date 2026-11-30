@@ -685,7 +685,7 @@ func _bucket_full() -> bool:
 
 
 ## The cells the well is drawn over (PIX-460: Shade's stands two wide under
-## its roof, and E took only its one cell): its own without the pack.
+## its roof, and E took only its one cell).
 func _well_cells() -> Rect2i:
 	var cell := Prologue.well()
 	var drawn := Rect2i(cell, Vector2i.ONE)
@@ -770,7 +770,6 @@ func _collect_ground_treasure(cell: Vector2i) -> void:
 	if result["opened"]:
 		# Picked up as a gathered find is.
 		Sound.play("pickup")
-		# The CC0 art has no pouch or herb, so it may lie undrawn (PIX-380).
 		if world.view.chest_sprites.has(chest["id"]):
 			world.view.chest_sprites[chest["id"]].queue_free()
 		world.view.chest_sprites.erase(chest["id"])

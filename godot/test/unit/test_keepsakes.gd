@@ -20,7 +20,7 @@ func _deed() -> Dictionary:
 
 func test_each_stead_keeps_one_keepsake_for_someone_of_pixelheim() -> void:
 	var map := MapData.load_by_id(AshRuins.MAP)
-	var laid := AshRuins.lay(map, Hamlet.kept_on(map, {}), {}, true)
+	var laid := AshRuins.lay(map, Hamlet.kept_on(map, {}), {})
 	var doors := AshRuins.STEADS.map(func(stead: Dictionary) -> Vector2i: return stead["door"])
 	var owners := {}
 	assert_eq(Quests.keepsakes().size(), AshRuins.STEADS.size(), "one a stead")

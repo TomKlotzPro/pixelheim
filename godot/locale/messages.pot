@@ -5801,6 +5801,10 @@ msgid "Pixelheim is an open-world game now: you live on the map, not in menus"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Pixelheim is drawn with Shade's paid packs alone: the stand-ins drawn for a copy without them are gone, and a build without them says so"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Pixelheim looks lived in, and more so with each age: woodpiles, kegs and window boxes at the Hamlet; awninged stalls, a flowering hedge, washing lines and kitchen gardens at the Village; benches, carts and lanterns at the Town; flowers at every window and bunting with little lanterns over the square at the City"
 msgstr ""
 
@@ -7142,6 +7146,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The Frostgate's lake is frozen for real now: cracked plates, polish and glints like the ice cave's, a rounded shore instead of square steps, a faint cold light over it at night, and the bushes in the snow are snowy too"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The Full Palette"
 msgstr ""
 
 #: assets/data/changelog.json

@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "0.416.0",
+      "date": "2026-11-30",
+      "codename": "The Full Palette",
+      "notes": [
+        "Pixelheim is drawn with Shade's paid packs alone: the stand-ins drawn for a copy without them are gone, and a build without them says so"
+      ]
+    },
+    {
       "version": "0.415.0",
       "date": "2026-11-30",
       "codename": "Small Mercies",

@@ -55,18 +55,16 @@ jobs:
             rm -rf templates templates.tpz
           fi
 
-      # The paid art (PIX-133, PIX-138), as godot.yml fetches it. Forks have no
-      # key and build on Shade's CC0 art alone.
+      # The paid art (PIX-133, PIX-138), as godot.yml fetches it: the game
+      # requires it (PIX-558).
       - name: Fetch the private art
         id: art
-        continue-on-error: true
         uses: actions/checkout@v4
         with:
           repository: TomKlotzPro/pixelheim-assets
           ssh-key: ${{ secrets.PIXELHEIM_ASSETS_KEY }}
           path: private-assets
       - name: Install the private art
-        if: steps.art.outcome == 'success'
         run: |
           bash scripts/fetch-private-art.sh private-assets
           rm -rf private-assets

@@ -5,8 +5,7 @@ class_name DungeonArt
 ## seaweed, bones and a rug's border, drawn here in code in his dungeon
 ## sheet's own palette (the barrels' woods, the cage's irons, the walls'
 ## greys), at 1x and on its 16 px grid, so they sit beside his art as his.
-## Our own, so CC0 like the rest of the repository: they draw the same with
-## or without the paid pack. One atlas a session, every piece cut up front
+## Our own, drawn in code on purpose. One atlas a session, every piece cut up front
 ## (a tile made later redraws every layer on the tileset).
 
 const TILE := 16
@@ -47,12 +46,7 @@ const PIECES := [
 	"rail_end_e", "rail_end_w", "rail_end_n", "rail_end_s", "rail_x",
 	"timber_beam", "timber_post", "web_l", "web_r", "niche_skull",
 	"niche_urn", "banner_red", "banner_blue", "weed_a", "weed_b", "bones_a", "bones_b",
-	"rug_0", "rug_1", "rug_2", "rug_3", "rug_4", "rug_5", "rug_6", "rug_7", "rug_8",
-	"window",
 ]
-## A room's window without the paid pack (PIX-318): the crypt's niche with
-## nothing on its sill, an arched recess the day fills (LampArt.recess_panes).
-const NICHE_EMPTY := {"b": "n", "B": "n", "k": "n", "x": "n"}
 ## A rail's piece by the ways it runs (N, E, S, W).
 const RAIL_BY_WAYS := {
 	E | W: "rail_h", N | S: "rail_v", N | E: "rail_ne", E | S: "rail_es", S | W: "rail_sw", W | N: "rail_wn",
@@ -228,8 +222,6 @@ static func draw(name: String) -> Image:
 	var image := Image.create(TILE, TILE, false, Image.FORMAT_RGBA8)
 	if name.begins_with("rail_"):
 		_rail(image, name)
-	elif name.begins_with("rug_"):
-		_rug(image, int(name.trim_prefix("rug_")))
 	else:
 		match name:
 			"timber_beam":
@@ -244,8 +236,6 @@ static func draw(name: String) -> Image:
 				_rows(image, NICHE_SKULL)
 			"niche_urn":
 				_rows(image, NICHE_URN)
-			"window":
-				_rows(image, NICHE_SKULL, NICHE_EMPTY)
 			"banner_red":
 				_rows(image, BANNER, BANNER_CLOTH["red"])
 			"banner_blue":
@@ -440,28 +430,3 @@ static func _weed(image: Image, seed: int) -> void:
 		image.set_pixel(x + 1, y, INKS["J"])
 		image.set_pixel(x, y + 1, INKS["I"])
 
-
-## One of a rug's nine parts (0 the top-left corner, 4 its middle, 8 the
-## bottom-right, row by row): the old kings' red, a gold border and a dark
-## line inside it, a lattice of gold lozenges over the field.
-static func _rug(image: Image, part: int) -> void:
-	var column := part % 3
-	var row := part / 3
-	for y in TILE:
-		for x in TILE:
-			# How far in from the rug's edge this pixel is, across and down.
-			var in_x := x if column == 0 else (TILE - 1 - x if column == 2 else 99)
-			var in_y := y if row == 0 else (TILE - 1 - y if row == 2 else 99)
-			var edge := mini(in_x, in_y)
-			var tone := "R"
-			if edge == 0:
-				tone = "q"
-			elif edge <= 2:
-				tone = "y" if (posmod(x + y, 4) != 0) else "z"
-			elif edge == 3:
-				tone = "q"
-			else:
-				# The field: lozenges on a four-pixel lattice.
-				var diamond := absi(posmod(x, 8) - 4) + absi(posmod(y, 8) - 4)
-				tone = "y" if diamond == 3 else ("r" if diamond < 3 else "R")
-			image.set_pixel(x, y, INKS[tone])

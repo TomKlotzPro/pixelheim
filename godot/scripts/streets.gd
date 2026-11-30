@@ -28,8 +28,7 @@ class_name Streets
 ## sheet), and the fill for a cell paved all round. Two looks meet in a
 ## straight join, but a `soft` look's stones end in their own soft edge
 ## wherever they meet another stone, never a ruler line.
-## Paid art: without the pack nothing is drawn paved and the streets keep a
-## road's wear (RoadWear). Pure: MapView lays the tiles this hands it.
+## Pure: MapView lays the tiles this hands it.
 
 const DATA := "res://assets/data/streets.json"
 const COLUMNS := PunyTown.COLUMNS

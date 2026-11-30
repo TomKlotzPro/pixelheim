@@ -40,7 +40,7 @@ func test_the_tin_lantern_is_a_carried_thing_odo_sells() -> void:
 	assert_eq(item.get("category", ""), "misc", "carried, not worn: no fight with the shield")
 	assert_false(item.get("quest", false), "sold, stored or dropped, its light goes with it")
 	assert_eq(Trade.junk_count(Lights.HAND_LANTERN, 1), 0, "\"Sell all junk\" never sells it")
-	assert_eq(ItemIcons.source(Lights.HAND_LANTERN), "drawn@lantern", "drawn as the lantern in hand, with or without the paid art")
+	assert_eq(ItemIcons.source(Lights.HAND_LANTERN), "drawn@lantern", "drawn as the lantern in hand")
 	assert_has(Economy.shop_stock("odo", 1), Lights.HAND_LANTERN, "on Odo's shelf from the first stage")
 
 
@@ -237,7 +237,7 @@ func test_the_glass_lights_only_where_the_glass_is() -> void:
 ## iron round blue glass, a flame in it, most of the cell filled.
 func test_the_shop_icon_is_the_lantern_in_hand_at_icon_size() -> void:
 	var icon := ItemIcons.texture(Lights.HAND_LANTERN)
-	assert_not_null(icon, "there without the paid art")
+	assert_not_null(icon, "drawn in code")
 	assert_eq(icon.get_size(), Vector2(16, 16))
 	var inked := icon.get_image().get_used_rect()
 	assert_gte(inked.size.x, 12, "as wide as its neighbours")

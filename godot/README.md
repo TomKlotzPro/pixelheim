@@ -29,9 +29,11 @@ into `godot/assets/puny/animals/`, and Leohpaz's paid sound packs as the
 game plays them (`retro-rpg/leohpaz/pixelheim/`, PIX-411) and his RPG music
 (`retro-rpg/leohpaz/music/`, PIX-416) into
 `godot/assets/audio/paid/` (all git-ignored) with your GitHub login; the deploy and the Godot CI run the same script on a checkout
-made with a read-only deploy key (secret `PIXELHEIM_ASSETS_KEY`). Without it
-the game runs on Shade's free art alone: the town's houses, props and paid
-icons are missing, collision is the same, and every sound is the game's own.
+made with a read-only deploy key (secret `PIXELHEIM_ASSETS_KEY`). The game
+requires them (PIX-558): without them it stops at boot and names the script
+(`scripts/paid_art.gd`); `tools/paid_art.sh`, which `check.sh` and `flows.sh`
+run first, links them into a worktree from the main checkout and fails when
+any paid art is staged or tracked.
 The web build starts without that audio (PIX-518): its preset leaves it out
 of `index.pck`, `tools/audio_packs.gd` writes it into `export/web/title.pck`,
 `sfx.pck` and `music.pck` after the export, and the game fetches them in that
@@ -250,8 +252,8 @@ headless, and fails on any script error: GUT never loads the world's scripts.
 
 The Godot CI runs both on every pull request, after GUT, headless, with as
 many flows at once as the runner has cores, and puts each result in the
-job's summary. A fork's pull request gets no key to the paid art, so both
-run on Shade's CC0 art alone, which they pass too.
+job's summary. A fork's pull request gets no key to the paid art, which the
+game requires (PIX-558): its jobs stop at the fetch.
 
 A flow is the same run every time (PIX-276). `flows.sh` steps Godot
 (`--fixed-fps 60`): each frame is a sixtieth of a second of the game's time
@@ -277,9 +279,8 @@ flakes.yml --ref <branch> -f runners=10`), it runs every flow five times
 headless with twice as many flows at once as the runner has cores, and once
 in a window, and its summary (`tools/flakes.py`) names every flow that failed
 even once, why and the end of its output, and every flow whose report
-changed between runs (headless with the paid art, or in a window with
-Shade's CC0 art alone: Godot's particles draw from the game's dice, so the
-paid houses' chimney smoke changes what a kill drops between the two), and
+changed between runs (headless, or in a window: Godot's particles draw from
+the game's dice, so a window's can change what a kill drops between the two), and
 it fails on either.
 
 On the laptop, `godot/tools/check.sh quick` runs only what a branch's diff
@@ -309,11 +310,10 @@ seconds as a headless run, so each windowed report must show what its flow
 expects too, the motion flow's steps back among them: that is the motion
 flow `check.sh quick` calls for, run on every pull request. The pictures are
 the run's artifacts, and a comment on the pull request links them (the two
-sheets open in the browser). They are always of Shade's CC0 art alone: the
-repository is public, and so are its artifacts, so the paid art is never
-fetched there.
-The Mac's windowed runs (`flows.sh`, `lookbook.sh`, both muted) stay the
-way to judge the paid art's looks.
+sheets open in the browser). Since PIX-558 they show the paid art, as the
+game and the README's pictures do: the packs' files themselves are never an
+artifact of these jobs (the web build's, which holds them, is the godot
+job's, as before).
 
 The motion check walks the hero's first three quarters of a second at the
 run's pace (`--fps 144`: two or three frames between the physics ticks,
@@ -490,7 +490,7 @@ fr.po, and no msgstr has a plain or no-break space where U+202F belongs.
 
 - `scenes/main.tscn` — entry scene; all other nodes are built in code
 - `assets/fonts/` — Nunito (OFL) for every word read, the words floating over the world too, Pixeloid (OFL) for the keycaps, Press Start 2P (OFL) for the logo (`FONTS.txt`)
-- `assets/puny/` — art by Shade, CC0 (`LICENSE.txt`): characters (hero, villagers, bestiary) from [Puny Characters + PunyMonsters](https://merchant-shade.itch.io/16x16-puny-characters) and [Mini World Sprites](https://merchant-shade.itch.io/16x16-mini-world-sprites), the overworld from [Puny World](https://merchant-shade.itch.io/16x16-puny-world) and stone from [Puny Dungeon](https://merchant-shade.itch.io/16x16-puny-dungeon). `scripts/puny_art.gd` assigns who wears which sheet; `scripts/puny_terrain.gd` lays Puny World over the maps (wang corners on the dual grid, read from Shade's Tiled `.tsx`), raises ramparts and bridges, `scripts/skyline.gd` draws the village small in its block on the overworld, as the town stands (PIX-248), `scripts/rampart.gd` raises Pixelheim's own rampart, one wall in the Medieval Age's stone with its gatehouse where the road runs through (three wide between two towers, scorched until the Hamlet is built; Shade's CC0 castle pieces without the paid pack), in town and on the village far off alike, and `shaders/region_tint.gdshader` tones ash and mire
+- `assets/puny/` — art by Shade, CC0 (`LICENSE.txt`): characters (hero, villagers, bestiary) from [Puny Characters + PunyMonsters](https://merchant-shade.itch.io/16x16-puny-characters) and [Mini World Sprites](https://merchant-shade.itch.io/16x16-mini-world-sprites), the overworld from [Puny World](https://merchant-shade.itch.io/16x16-puny-world) and stone from [Puny Dungeon](https://merchant-shade.itch.io/16x16-puny-dungeon). `scripts/puny_art.gd` assigns who wears which sheet; `scripts/puny_terrain.gd` lays Puny World over the maps (wang corners on the dual grid, read from Shade's Tiled `.tsx`), raises ramparts and bridges, `scripts/skyline.gd` draws the village small in its block on the overworld, as the town stands (PIX-248), `scripts/rampart.gd` raises Pixelheim's own rampart, one wall in the Medieval Age's stone with its gatehouse where the road runs through (three wide between two towers, scorched until the Hamlet is built), in town and on the village far off alike, and `shaders/region_tint.gdshader` tones ash and mire
 - `assets/maps/*.json` — all world maps (grid one row per line, spawn, portals), and `interactables.json` (chests, signs, waypoints); edit them directly
 - `assets/data/catalog.json` — items, roles and skill data
 - `assets/data/npcs.json` — villagers and recruits with their lines
@@ -609,7 +609,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/map_layers/map_layer.gd` — One kind of what MapView draws, in a script of its own (PIX-359)
 - `scripts/map_layers/patches_layer.gd` — What lies on the ground to be picked, and the post boxes as they stand (PIX-143, PIX-250, PIX-286, PIX-320)
 - `scripts/map_layers/props_layer.gd` — Shade's props standing outdoors, the street lamps among them, and the furniture the hero placed in the house (PunyProps, LampArt, PIX-163, PIX-311)
-- `scripts/map_layers/rooms_layer.gd` — Inside, Shade's rooms with the paid pack or from his CC0 sheets (PunyInterior, PIX-133, PIX-163, PIX-318)
+- `scripts/map_layers/rooms_layer.gd` — Inside, Shade's rooms from the Medieval Age pack (PunyInterior, PIX-133, PIX-163)
 - `scripts/map_layers/ruins_layer.gd` — The old stone ruins in the open (Ruins, RuinArt, PIX-381) and the walls still standing there (StoneWalls, PIX-386)
 - `scripts/map_layers/settlements_layer.gd` — Each settlement's set dressing, what the Post's routes put up, chimney smoke and the village seen far off (Hamlet, Routes, PIX-248, PIX-313, PIX-322)
 - `scripts/map_layers/shadows_layer.gd` — The scenery's shadows on the ground (PIX-449)
@@ -621,6 +621,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/npcs.gd` — Villagers (assets/data/npcs.json): the fixed townsfolk, tier-gated settlers included, and the recruits who wait in the wilds until they move to town.
 - `scripts/open_ground.gd` — The Medieval Age's greens and snow laid as patches over Shade's grass (PIX-305), so a meadow's hollows and the snow's drifts have edges of their own, tufted the way the pack's sample maps lay them
 - `scripts/options_screen.gd` — Options (Options.tsx), in tabs (PIX-546): Sound (music, effects and ambience, PIX-411), Display, Access and Controls, the journal's tabs on the page's top edge.
+- `scripts/paid_art.gd` — The paid packs the game requires, and what it says at boot without them (PIX-558).
 - `scripts/passage.gd` — How the hero comes to a place (PIX-500): the five ways `world.go` takes and what each one does where it arrives.
 - `scripts/pause_screen.gd` — The Escape menu (PauseMenu.tsx): resume, the saves (slots and codes), options, or back to the title.
 - `scripts/perf_probe.gd` — The perf guard (PIX-220): how long each stage of a frame takes, from the engine's own signals

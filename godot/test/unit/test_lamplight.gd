@@ -193,9 +193,6 @@ func _view(map: MapData) -> MapView:
 
 
 func test_a_rooms_windows_and_candles() -> void:
-	if not PunyTown.available():
-		pass_test("no rooms without Shade's paid pack (scripts/fetch-private-art.sh)")
-		return
 	GameState.world.steps = 0.2 * DayNight.DAY_CYCLE_STEPS
 	var view := _view(MapData.load_tiered("town_inn", [], 1))
 	var windows: Array = view.buildings["walls"].values().filter(func(tile: int) -> bool: return tile == PunyTown.WINDOW)
@@ -214,9 +211,6 @@ func test_a_rooms_windows_and_candles() -> void:
 
 
 func test_a_lit_window_is_its_glass_not_an_orb() -> void:
-	if not PunyTown.available():
-		pass_test("no houses without Shade's paid pack (scripts/fetch-private-art.sh)")
-		return
 	GameState.world.steps = 0.75 * DayNight.DAY_CYCLE_STEPS
 	GameState.progression.prologue = Prologue.DONE
 	GameState.settlement.town_tier = Town.MAX_TIER
@@ -259,12 +253,11 @@ func test_a_pool_of_light_waits_for_its_glass() -> void:
 	for lamp: Dictionary in pools:
 		var light: Node = (lamp["glow"] as Node).get_meta("light")
 		assert_true(light.get_meta("unlit", false), "no pool under a cold lamp at seven")
-	if PunyTown.available():
-		var lit: Array = view.panes.filter(func(pane: Node2D) -> bool: return pane.visible)
-		assert_between(lit.size(), 1, view.panes.size() - 1, "some windows lit at seven, not all")
-		for pane: Node2D in view.panes:
-			if pane.has_meta("light"):
-				assert_eq((pane.get_meta("light") as Node).get_meta("unlit", false), not pane.visible, "a window's pool with its glass")
+	var lit: Array = view.panes.filter(func(pane: Node2D) -> bool: return pane.visible)
+	assert_between(lit.size(), 1, view.panes.size() - 1, "some windows lit at seven, not all")
+	for pane: Node2D in view.panes:
+		if pane.has_meta("light"):
+			assert_eq((pane.get_meta("light") as Node).get_meta("unlit", false), not pane.visible, "a window's pool with its glass")
 	GameState.world.steps = 0.75 * DayNight.DAY_CYCLE_STEPS
 	view.set_night(true)
 	for pane: Node2D in view.panes:
@@ -320,16 +313,6 @@ func test_the_huts_windows_light_one_by_one_as_the_towns() -> void:
 ## PIX-535: on the Night of Ash the empty hall's hearth and candles still
 ## burnt. Out that night; the next day they burn again.
 func test_the_halls_fires_are_out_on_the_night_of_ash() -> void:
-	if not PunyTown.available():
-		# Without the pack the lantern by the thrones keeps its glass dark.
-		var lit_glass := func(view: MapView) -> int:
-			return view.night_glows.filter(func(glow: Node2D) -> bool: return glow is Sprite2D and (glow as Sprite2D).texture == HamletArt.texture("lantern_lit")).size()
-		GameState.progression.prologue = 6
-		var free := _view(MapData.load_tiered("town_hall", [], 1))
-		assert_eq(lit_glass.call(free) + free.flames.size(), 0, "no lit glass, no candle in the empty hall")
-		GameState.progression.prologue = Prologue.DONE
-		assert_gt(lit_glass.call(_view(MapData.load_tiered("town_hall", [], 1))), 0, "the next day its lantern lights")
-		return
 	var fires := func(view: MapView) -> int:
 		return view.props.find_children("*", "AnimatedSprite2D", true, false).size() + view.flames.size()
 	GameState.progression.prologue = 6

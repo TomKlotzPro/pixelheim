@@ -126,8 +126,8 @@ func test_the_same_gatehouse_in_town_and_from_the_reach() -> void:
 		assert_false(inside.is_empty())
 
 
-## A plan's gatehouse, by cell from the gate's middle: its pieces, with or
-## without the pack, and what the fire left darker.
+## A plan's gatehouse, by cell from the gate's middle: its pieces and what
+## the fire left darker.
 func _gatehouse(plan: Dictionary) -> Dictionary:
 	var out := {}
 	var gate: Dictionary = plan["gates"][0]
@@ -136,7 +136,7 @@ func _gatehouse(plan: Dictionary) -> Dictionary:
 	for part: String in ["cells", "towers", "tops"]:
 		cells.append_array(gate[part])
 	for cell: Vector2i in cells:
-		out[cell - middle] = [plan["pieces"][cell], plan["fallback"][cell], plan["scorched"].has(cell)]
+		out[cell - middle] = [plan["pieces"][cell], plan["scorched"].has(cell)]
 	return out
 
 
@@ -173,26 +173,21 @@ func test_through_the_gate_never_over_the_wall() -> void:
 		assert_true(Rampart.entered(town.grid, cell, Vector2(cell * 16) + Vector2(8, 15.9)), "from the village at once at %s" % cell)
 	assert_true(Rampart.entered(town.grid, Vector2i(30, 10), Vector2(30 * 16 + 8, 160.5)), "a house's door at once")
 	# The arch's stone stands among the actors on the gate's foot, so a hero
-	# whose feet are in the gate is drawn under it: the pack's, or Shade's
-	# CC0 archway without it.
-	var was := PunyTown.withheld
-	for withheld: bool in [false, true]:
-		PunyTown.withheld = withheld
-		var root := Node2D.new()
-		add_child_autofree(root)
-		var actors := Node2D.new()
-		root.add_child(actors)
-		var map := _town()
-		var view := MapView.new(map, actors)
-		view.plan(map.spawn)
-		view.build(root)
-		var arches := {}
-		for sprite: Sprite2D in view.actors.find_children("*", "Sprite2D", true, false):
-			if sprite.region_enabled and int(sprite.region_rect.size.y) in [Rampart.ARCH, Rampart.ARCH_FALLBACK]:
-				arches[Vector2i((sprite.get_parent() as Node2D).position / 16.0) - Vector2i.DOWN] = sprite
-		for cell: Vector2i in GATE:
-			assert_true(arches.has(cell), "the arch over %s, sorted on its foot (withheld: %s)" % [cell, withheld])
-	PunyTown.withheld = was
+	# whose feet are in the gate is drawn under it.
+	var root := Node2D.new()
+	add_child_autofree(root)
+	var actors := Node2D.new()
+	root.add_child(actors)
+	var map := _town()
+	var view := MapView.new(map, actors)
+	view.plan(map.spawn)
+	view.build(root)
+	var arches := {}
+	for sprite: Sprite2D in view.actors.find_children("*", "Sprite2D", true, false):
+		if sprite.region_enabled and int(sprite.region_rect.size.y) == Rampart.ARCH:
+			arches[Vector2i((sprite.get_parent() as Node2D).position / 16.0) - Vector2i.DOWN] = sprite
+	for cell: Vector2i in GATE:
+		assert_true(arches.has(cell), "the arch over %s, sorted on its foot" % cell)
 
 
 func test_the_towers_tops_block_where_they_stand() -> void:
@@ -236,8 +231,6 @@ func test_the_wall_is_one_piece_a_cell() -> void:
 	assert_eq(plan["pieces"][Vector2i(1, 20)], Rampart.WALL[5], "a run down")
 	assert_eq(plan["pieces"][Vector2i(66, 2)], Rampart.WALL[8], "ending at the river")
 	assert_eq(plan["pieces"][Vector2i(71, 2)], Rampart.WALL[2], "and on past it")
-	for cell: Vector2i in plan["fallback"]:
-		assert_true(plan["pieces"].has(cell), "without the pack, the same cells drawn (%s)" % cell)
 
 
 func test_a_save_from_before_wakes_inside_the_walls() -> void:

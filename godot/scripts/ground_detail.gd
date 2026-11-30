@@ -4,8 +4,7 @@ class_name GroundDetail
 ## twigs, and the mire's reeds and sedge, which Scatter.detail picks a cell
 ## at a time. Drawn here a pixel per letter in Shade's own Puny World and
 ## Medieval Age colours, in his manner (blades lit at the tip, shade at the
-## foot, light from the top left), so they look the same with or without the
-## paid pack; laid flat on the ground on a tile layer (MapView), toned with
+## foot, light from the top left); laid flat on the ground on a tile layer (MapView), toned with
 ## the region like the rest of the field's decor, and never in the way.
 
 ## Each kind's drawing, a pixel a letter ("." clear). A tile holds one, at

@@ -178,12 +178,11 @@ func test_a_drawn_town_leaves_no_plain_piece_flat() -> void:
 		assert_eq(stands.get_shader_parameter("relief_tiles"), false, "as sprites")
 	assert_eq(view.canopy.get_shader_parameter("relief_form"), Relief.DOMED, "the forest's crowns domed")
 	assert_true(view.canopy.get_shader_parameter("relief_tiles") in [null, true], "as tiles")
-	if PunyTown.available():
-		assert_eq(view.paving_layer.material, Relief.material(Relief.CARVED, true), "the paving carved")
-		for piece: Node in view.stand.find_children("*", "Sprite2D", true, false):
-			var sprite := piece as Sprite2D
-			if sprite.region_enabled and sprite.region_rect.size.y == HamletArt.AWNING:
-				assert_true(sprite.use_parent_material, "a stall's awning hangs flat")
+	assert_eq(view.paving_layer.material, Relief.material(Relief.CARVED, true), "the paving carved")
+	for piece: Node in view.stand.find_children("*", "Sprite2D", true, false):
+		var sprite := piece as Sprite2D
+		if sprite.region_enabled and sprite.region_rect.size.y == HamletArt.AWNING:
+			assert_true(sprite.use_parent_material, "a stall's awning hangs flat")
 	# Cloth hangs flat wherever a place hangs it, at any age.
 	var hung := FileAccess.get_file_as_string("res://scripts/map_layers/settlements_layer.gd")
 	for cloth: String in ["awning", "line", "day"]:
@@ -232,8 +231,7 @@ func test_the_carved_stones() -> void:
 ## sheet: a TileSet pads each 16 px tile with a copy of its edge.
 func test_the_tile_sheets_are_padded_as_the_relief_reads_them() -> void:
 	var sets: Array[TileSet] = [PunyTerrain.tileset(), RoadWear.tileset(), GroundDetail.tileset(), PunyDungeon.sheet().tileset, RuinArt.tileset(), DungeonArt.tileset()]
-	if PunyTown.available():
-		sets.append(PunyTown.tileset())
+	sets.append(PunyTown.tileset())
 	for tileset: TileSet in sets:
 		for i: int in tileset.get_source_count():
 			var source := tileset.get_source(tileset.get_source_id(i)) as TileSetAtlasSource
@@ -244,8 +242,7 @@ func test_the_tile_sheets_are_padded_as_the_relief_reads_them() -> void:
 
 
 ## Relief's forms and the shader's are the same numbers; a CC0 sheet's tile
-## layer carves
-## only in the dungeons' own shader (a ruin's and a CC0 room's thin bricks
+## layer carves only in the dungeons' own shader (a ruin's thin bricks
 ## turned to a checker).
 func test_the_forms_match_the_shader() -> void:
 	var include := FileAccess.get_file_as_string("res://shaders/relief.gdshaderinc")
@@ -255,44 +252,6 @@ func test_the_forms_match_the_shader() -> void:
 	var asks := dungeon.find("#define RELIEF_OTHER_JOINT RELIEF_JOINT")
 	assert_gt(asks, -1, "the dungeons' stone carves")
 	assert_lt(asks, dungeon.find("#include \"res://shaders/relief.gdshaderinc\""), "set before the include")
-
-
-## A room without the pack (PIX-318) stands its furniture domed as with it,
-## and leaves the rest to dress (its floor, walls and rugs on CC0 sheets,
-## flat in the shader); the forge's fire stays unshaded.
-func test_a_free_room_domes_its_furniture() -> void:
-	var withheld := PunyTown.withheld
-	PunyTown.withheld = true
-	var data := MapData.load_tiered("town_smith", [], 1)
-	var root := Node2D.new()
-	add_child_autofree(root)
-	var standing := Node2D.new()
-	root.add_child(standing)
-	var view := MapView.new(data, standing)
-	view.plan(data.spawn)
-	view.build(root)
-	PunyTown.withheld = withheld
-	assert_true(view.buildings.get("free", false), "drawn from the CC0 sheets")
-	var furniture: Array = (view.buildings["pieces"] as Dictionary).keys() + (view.buildings["objects"] as Dictionary).keys()
-	var is_furniture := func(cell: Vector2i) -> bool: return cell in furniture
-	var layers := 0
-	var sprites := 0
-	for piece: Node in view.ground.find_children("*", "", true, false):
-		var item := piece as CanvasItem
-		if piece is TileMapLayer:
-			var cells := (piece as TileMapLayer).get_used_cells()
-			if item.material == Relief.material(Relief.DOMED, true):
-				layers += 1
-				assert_true(cells.all(is_furniture), "only the furniture domed")
-			else:
-				assert_false(not cells.is_empty() and cells.all(is_furniture), "no furniture left undomed")
-		elif piece is Sprite2D and item.material == Relief.material(Relief.DOMED, false):
-			sprites += 1
-			assert_true(is_furniture.call(Vector2i((piece as Sprite2D).position / 16.0)), "a piece drawn in code is furniture")
-	assert_gt(layers, 0, "the CC0 furniture domed")
-	assert_gt(sprites, 0, "and the pieces drawn in code")
-	var unshaded := view.ground.find_children("*", "Sprite2D", true, false).filter(func(piece: Node) -> bool: return (piece as Sprite2D).material == Lights.unshaded())
-	assert_gt(unshaded.size(), 0, "the forge's mouth still glows unshaded")
 
 
 func test_the_lights_stand_over_the_art() -> void:

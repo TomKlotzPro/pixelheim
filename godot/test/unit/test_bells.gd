@@ -137,7 +137,7 @@ func test_walking_passes_no_time_tonight_and_the_sky_turns_as_the_square_is_held
 ## standing (what blocks), as a door draws it.
 func _town() -> MapData:
 	var map := MapData.load_tiered("town", Town.projects_through(2), 1)
-	for prop: Dictionary in PunyProps.compose(map.grid)["props"]:
+	for prop: Dictionary in PunyProps.plan(map.grid)["props"]:
 		if (prop["foot"] as Rect2).has_area():
 			for cell: Vector2i in prop["covers"]:
 				map.covered[cell] = true

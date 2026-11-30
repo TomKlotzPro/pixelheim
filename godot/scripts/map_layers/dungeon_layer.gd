@@ -41,22 +41,19 @@ static func _build_dungeon(view: MapView, data: MapData) -> Node2D:
 	var root := Node2D.new()
 	root.add_child(MapView._dark_beyond(data))
 	var dungeon := PunyDungeon.sheet()
-	var paid := PunyProps.available()
-	view.dressing = DungeonLook.plan(data, paid)
+	view.dressing = DungeonLook.plan(data)
 	var stone := _stone(view, data)
 	var layer := MapView.tile_layer_of(dungeon.tileset)
 	layer.material = stone
 	# Its floor and walls answer to a boss's glow (Lights.FLOOR, PIX-314);
 	# what stands on them doesn't.
 	layer.light_mask |= Lights.FLOOR
-	# The Medieval Age's floor, and what stands drawn from it (ore carts),
-	# only with the pack: its sheet isn't there without it.
+	# The Medieval Age's floor, and what stands drawn from it (ore carts).
 	var floors: Dictionary = view.dressing["floors"]
-	var laid: TileMapLayer = MapView.tile_layer_of(PunyTown.tileset()) if paid else null
-	var standing: TileMapLayer = MapView.tile_layer_of(PunyTown.tileset()) if paid else null
-	if laid != null:
-		laid.material = stone
-		laid.light_mask |= Lights.FLOOR
+	var laid: TileMapLayer = MapView.tile_layer_of(PunyTown.tileset())
+	var standing: TileMapLayer = MapView.tile_layer_of(PunyTown.tileset())
+	laid.material = stone
+	laid.light_mask |= Lights.FLOOR
 	var swaps: Dictionary = view.dressing["swaps"]
 	view.dungeon_objects = MapView.tile_layer_of(dungeon.tileset)
 	# Its barrels, crates and stairs stand: domed in Light relief (PIX-529).
@@ -150,8 +147,7 @@ static func _stone(view: MapView, data: MapData) -> ShaderMaterial:
 
 
 ## What a dungeon's look lays on its cells (DungeonLook's flats or faces),
-## a tile layer a sheet: Shade's, the Medieval Age's (only with the pack:
-## the plan has none without it), our own.
+## a tile layer a sheet: Shade's, the Medieval Age's, our own.
 static func _dressed(pieces: Dictionary) -> Node2D:
 	var root := Node2D.new()
 	var layers := {}

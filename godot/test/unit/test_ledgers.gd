@@ -2,7 +2,7 @@ extends GutTest
 ## The ledgers read in the world (PIX-338, Tom's playtest: « ça ressemble
 ## pas à un registre »): Captain Hale's order book was a pair of jugs on his
 ## table, under the prompt. Each lies open on a table now, drawn in code
-## (RoomArt) with the paid pack and without it: Hale's beside his map under
+## (RoomArt): Hale's beside his map under
 ## his dagger, the village's in the hall by its rolled plans (E there opens
 ## it), Mirelle's on her counting table by the hall with her coin stacks and
 ## strongbox (E there opens her bank). And the prompt stands over what it's
@@ -12,18 +12,8 @@ extends GutTest
 const HALE := ["keep", "captain_table", "open_book+map_dagger"]
 const HALL := ["town_hall", "ledger_desk", "open_book+plans"]
 
-var _withheld := false
 
-
-func before_each() -> void:
-	_withheld = PunyTown.withheld
-
-
-func after_each() -> void:
-	PunyTown.withheld = _withheld
-
-
-func test_each_ledger_lies_open_on_its_table_with_or_without_the_pack() -> void:
+func test_each_ledger_lies_open_on_its_table() -> void:
 	for ledger: Array in [HALE, HALL]:
 		var map := MapData.load_tiered(ledger[0], [], 1)
 		var table := PunyInterior.placed(ledger[0], ledger[1])
@@ -39,18 +29,15 @@ func test_each_ledger_lies_open_on_its_table_with_or_without_the_pack() -> void:
 		var at: Vector2i = found
 		assert_true(table.has_point(at), "%s: on its table" % ledger[0])
 		assert_has(paid["tops"].values(), 588, "%s: its candle, to read it by at night" % ledger[0])
-		var free := PunyInterior.furnish_free(ledger[0], map.grid, reserved)
-		assert_eq(free["objects"].get(at, ""), "r:desk+" + ledger[2], "%s: the same on a table drawn in code" % ledger[0])
-		assert_has(free["flames"], Vector2(at * MapView.TILE) + PunyInterior.FREE_FLAMES["r:desk"], "%s: and its candle" % ledger[0])
-		assert_true(RoomArt.has("desk+" + ledger[2]))
-		assert_eq(RoomArt.texture("desk+" + ledger[2]).get_size(), Vector2(32, 32))
+		assert_true(RoomArt.has(ledger[2]))
+		assert_eq(RoomArt.texture(ledger[2]).get_size(), Vector2(32, 32))
 	var keep: Dictionary = PunyInterior.interiors()["vignettes"]["captain_table"]
 	assert_false(keep["tops"].any(func(top: Array) -> bool: return int(top[2]) == 2340), "the jugs that stood for the book are gone")
 
 
 ## PIX-348: Hale's order book lay open while its line said « shut on his
-## table »: it's drawn shut until Maren's letter is delivered, with the pack
-## and without it, and the hall's ledger (no letter's) is always open.
+## table »: it's drawn shut until Maren's letter is delivered, and the
+## hall's ledger (no letter's) is always open.
 func test_hales_book_lies_shut_until_the_letter_is_delivered() -> void:
 	var progression := ProgressionState.new()
 	var shut := Letters.shut_on("keep", progression)
@@ -59,12 +46,9 @@ func test_hales_book_lies_shut_until_the_letter_is_delivered() -> void:
 	var map := MapData.load_tiered("keep", [], 1)
 	var reserved := PunyInterior.reserved(map, [])
 	var paid := PunyInterior.furnish("keep", map.grid, reserved)
-	var free := PunyInterior.furnish_free("keep", map.grid, reserved)
 	RoomArt.shut_books(paid["art"], shut)
-	RoomArt.shut_books(free["objects"], shut)
 	assert_has(paid["art"].values(), "shut_book+map_dagger")
-	assert_has(free["objects"].values(), "r:desk+shut_book+map_dagger")
-	assert_true(RoomArt.has("desk+shut_book+map_dagger"))
+	assert_true(RoomArt.has("shut_book+map_dagger"))
 	assert_eq(RoomArt.cells("shut_book"), RoomArt.cells("open_book"), "the same table's top")
 	progression.quests["letter_hale"] = {"progress": 1, "done": true}
 	assert_eq(Letters.shut_on("keep", progression), [] as Array[Rect2i], "delivered: open")
@@ -111,18 +95,12 @@ func test_the_prompt_never_hides_what_its_for() -> void:
 	# Hale's order book: E reads it from any of the table's cells (chair and
 	# stools too), and the prompt stands over the book drawn on it.
 	var hale := Letters.reading_rect(Letters.reading("hale_order_book"))
-	for pack: bool in [false, true]:
-		PunyTown.withheld = not pack
-		if pack and not PunyTown.available():
-			continue
-		var book := _view(HALE[0]).drawn_in(hale)
-		assert_true(book.has_area(), "the book on Hale's table, the pack %s" % pack)
-		var drawn: String = HALE[2] if pack else "desk+" + HALE[2]
-		_assert_clear(_cells(hale), book, _drawn(drawn, Vector2i(book.position) / MapView.TILE), size, drawn)
+	var book := _view(HALE[0]).drawn_in(hale)
+	assert_true(book.has_area(), "the book on Hale's table")
+	_assert_clear(_cells(hale), book, _drawn(HALE[2], Vector2i(book.position) / MapView.TILE), size, HALE[2])
 	# The village's on its table.
 	var desk := PunyInterior.placed(HALL[0], HALL[1])
-	for drawn: String in [HALL[2], "desk+" + HALL[2]]:
-		_assert_clear(_cells(desk), _pixels(desk), _drawn(drawn, desk.position), size, drawn)
+	_assert_clear(_cells(desk), _pixels(desk), _drawn(HALL[2], desk.position), size, HALL[2])
 	# Mirelle's: the prompt over her at its head, as when she's spoken to.
 	var bank := Town.bank_desk()
 	_assert_clear(_cells(bank), _pixels(bank.grow_side(SIDE_TOP, 1)), _drawn("bank_desk", bank.position), size, "bank_desk")

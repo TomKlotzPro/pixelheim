@@ -19,8 +19,8 @@ class_name Farmland
 ## it lies in the open ground round the town that no foe region takes, off
 ## the roads, the gate's fork, the settlers found there and the spawn, and
 ## nothing stands under a fork's signpost or on a lamp's lantern
-## (test_farmland). The pastures' animals are FarmAnimals'. Only with the
-## paid pack, as the town's houses and yards. Pure: MapView draws it.
+## (test_farmland). The pastures' animals are FarmAnimals'. Pure: MapView
+## draws it.
 
 const MAP := "overworld"
 
@@ -108,10 +108,10 @@ const PIECES := [
 
 ## The farmland at `age` (GameState.town_tier) on `map`: Hamlet.plan's
 ## `grown` entries, fields first (they lie under what stands on them). None
-## off the Reach or without the pack (`paid`).
-static func plan(map: MapData, age: int, paid: bool) -> Array[Dictionary]:
+## off the Reach.
+static func plan(map: MapData, age: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	if not paid or map.id != MAP:
+	if map.id != MAP:
 		return out
 	for field: Dictionary in FIELDS:
 		if int(field["age"]) <= age:

@@ -150,7 +150,6 @@ static func made_ahead(puny: PunySheet) -> Dictionary:
 				ids[id] = true
 	var more: Array = OBJECTS + [CAVE_MOUTH, TOWER, TOWER_ACROSS, WALL_ACROSS, WALL_DOWN, GATE, Ways.ROCK_GATE, Ways.ROCK_GATE_BARRED, Skyline.WELL]
 	more.append_array(Skyline.DEBRIS)
-	more.append_array(Skyline.ICONS.values())
 	for tile: String in Scatter.SCATTER:
 		more.append_array(Scatter.SCATTER[tile][1])
 	for id: int in more:

@@ -56,12 +56,12 @@ func test_what_stands_tall_blocks_and_what_lies_flat_or_low_does_not() -> void:
 func test_a_cell_the_hero_can_stand_on_never_blocks() -> void:
 	for tile: String in WorldTiles.TILE_INFO:
 		if WorldTiles.is_walkable(tile):
-			assert_false(NightShadows.solid({Vector2i.ZERO: tile}, {}, [], true).has(Vector2i.ZERO), "%s: the lantern would be shut in" % tile)
+			assert_false(NightShadows.solid({Vector2i.ZERO: tile}, {}, []).has(Vector2i.ZERO), "%s: the lantern would be shut in" % tile)
 
 
 func test_a_prop_blocks_by_its_foot_not_its_cell() -> void:
 	var grid := {Vector2i(0, 0): "wall", Vector2i(1, 0): "wall"}
-	assert_eq(NightShadows.solid(grid, {Vector2i(1, 0): true}, [], true).keys(), [Vector2i(0, 0)])
+	assert_eq(NightShadows.solid(grid, {Vector2i(1, 0): true}, []).keys(), [Vector2i(0, 0)])
 
 
 func test_a_house_blocks_by_the_ground_it_stands_on() -> void:
@@ -72,11 +72,10 @@ func test_a_house_blocks_by_the_ground_it_stands_on() -> void:
 		for x in 3:
 			grid[Vector2i(x, y)] = "door" if Vector2i(x, y) == Vector2i(1, 3) else "roof"
 	var house := Rect2i(0, 0, 3, 4)
-	var solid := NightShadows.solid(grid, {}, [house], true)
+	var solid := NightShadows.solid(grid, {}, [house])
 	assert_false(solid.has(Vector2i(0, 0)), "its roof's rows let the light by")
 	assert_true(solid.has(Vector2i(0, 3)) and solid.has(Vector2i(2, 2)), "its foot blocks it")
 	assert_false(solid.has(Vector2i(1, 3)), "but for its door, which the hero stands in")
-	assert_true(NightShadows.solid(grid, {}, [house], false).is_empty(), "nothing where no house is drawn (without the paid art)")
 
 
 # --- Footprint shapes -----------------------------------------------------------
@@ -104,7 +103,7 @@ func test_blocks_that_touch_at_a_corner_each_close() -> void:
 
 func test_every_edge_of_a_map_is_in_one_outline() -> void:
 	var data := MapData.load_by_id("seacave")
-	var solid := NightShadows.solid(data.grid, {}, [], true)
+	var solid := NightShadows.solid(data.grid, {}, [])
 	var edges := 0
 	for cell: Vector2i in solid:
 		for side: Array in NightShadows.SIDES:
@@ -202,9 +201,6 @@ func test_a_map_lays_its_occluders_from_what_stands() -> void:
 ## PIX-505's review: the well's body grew to its roof and it cast as a solid
 ## block three cells tall, the green east of it dark from the roof's top.
 func test_the_roofed_well_casts_from_its_rim() -> void:
-	if not PunyTown.available():
-		pass_test("the roofed well is the paid pack's")
-		return
 	var well: Node2D = _draw("town").prop_nodes[Vector2i(34, 31)]
 	assert_eq(well.find_children("*", "CollisionShape2D", true, false).size(), 2, "the hero is kept off the rim and the roof")
 	var cast := well.find_children("*", "LightOccluder2D", true, false)

@@ -133,17 +133,17 @@ static func look_at(map: MapData, cell: Vector2i) -> String:
 
 ## What stands on a forest or ridge cell `cell` that grows `choice` (Scatter
 ## .choice), in the woods' `look` (look_at; "" for Shade's free tree as
-## picked), with the paid pack or not: [{"sheet", "rect" (on the sheet), "foot"
+## picked): [{"sheet", "rect" (on the sheet), "foot"
 ## (from the cell's top-left, in pixels), "own" (drawn in its own colours, not
 ## the region's tone), "tall" (a tree or a rock, not undergrowth)}], back to
 ## front.
-static func pieces(tile: String, cell: Vector2i, choice: int, look: String, paid: bool) -> Array[Dictionary]:
+static func pieces(tile: String, cell: Vector2i, choice: int, look: String) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if choice < 0:
 		return out
 	var h := _hash(cell, 2)
 	var foot := FOOT + Vector2((h % (2 * STRAY.x + 1)) - STRAY.x, ((h >> 5) % (2 * STRAY.y + 1)) - STRAY.y)
-	var medieval := paid and look != ""
+	var medieval := look != ""
 	if choice in UNDERGROWTH_FREE:
 		out.append(_undergrowth(cell, foot, medieval, look))
 		return out

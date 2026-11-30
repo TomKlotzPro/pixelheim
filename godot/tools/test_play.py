@@ -73,6 +73,22 @@ class HeardTest(unittest.TestCase):
                                         "error: WebGL2 is not available"], "a real problem stays in errors")
 
 
+class BootTest(unittest.TestCase):
+    def test_a_build_without_the_paid_packs_says_so_instead_of_waiting(self):
+        def never(*_, **__):
+            raise TimeoutError()
+        page = types.SimpleNamespace(on=lambda *_: None, wait_for_function=never, screenshot=lambda **_: None)
+        session = play.Session(page, "")
+        session.heard("error: Pixelheim needs its paid packs, and these aren't installed: GegX's UI kit.")
+        with self.assertRaises(SystemExit) as refused:
+            session.boot(300)
+        self.assertIn("GegX's UI kit", str(refused.exception))
+
+    def test_the_words_are_the_games(self):
+        with open(os.path.join(play.HERE, "..", "scripts", "paid_art.gd")) as source:
+            self.assertIn(play.NO_PACKS, source.read())
+
+
 class StartTest(unittest.TestCase):
     def args(self, *argv):
         return play.game_args(play.parser().parse_args(["start", *argv]))

@@ -5,7 +5,7 @@ extends MapLayer
 ## world audit: « at night the Reach is unlit beyond the town »): a lamp at
 ## each fork the Post's roads part at and at the bridge's north end, where
 ## a traveller after dark wants to see which way to turn. The town's street
-## lamp (LampArt, drawn in code, so the same without the pack), lit with the
+## lamp (LampArt, drawn in code), lit with the
 ## town's at night, a light of its own each, far enough apart to keep
 ## within the night's light budget (test_night_light). Not at the gate's
 ## corner, which the town's lamps and the farmland's (Farmland) light, and

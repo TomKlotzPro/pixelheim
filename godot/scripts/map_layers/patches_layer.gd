@@ -43,8 +43,7 @@ static func pickup(texture: Texture2D, cell: Vector2i) -> Node2D:
 	root.position = MapView.center(cell)
 	root.add_to_group("decor")
 	var beat := absf(sin(cell.x * 12.9 + cell.y * 78.2))
-	# Without the paid icons only the glint shows, as before: no shadow of
-	# nothing.
+	# A find with no icon shows its glint alone: no shadow of nothing.
 	if texture != null:
 		var shadow := Sprite2D.new()
 		shadow.texture = _pickup_shadow()

@@ -194,7 +194,7 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	# cells' shape. shortcut: the paving read at the first age, as every
 	# country street's is; one paved later needs the age in the fingerprint.
 	if data.id not in Rampart.MAPS:
-		var paved := Streets.plan(data.id, data.grid, 0) if PunyTown.available() else {}
+		var paved := Streets.plan(data.id, data.grid, 0)
 		var shaping := RoadShape.new(look, kept._beyond, data.size, paved, RoadShape.WANDERS.has(data.id))
 		slices.add_each("kept_roads", ceili(shaping.read_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
 			shaping.read_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
@@ -210,7 +210,7 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 			sanding.draw_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
 	# The Medieval Age's patches in the open land only: in Pixelheim's yards
 	# and gardens, a few cells across, one read as a rug laid on the lawn.
-	if PunyTown.available() and kept._plane:
+	if kept._plane:
 		var origin := ReachPlane.origin(data.id)
 		var lattice := {}
 		var kind := {}
@@ -415,9 +415,9 @@ const DECK_CELLS := 600
 ## .compose): kept for the maps under the Reach's sky, read only.
 static func props(data: MapData) -> Dictionary:
 	if not ReachPlane.holds(data.id):
-		return PunyProps.compose(data.grid)
-	return _keep(_props, data.id + data.variant, hash([data.grid.hash(), PunyProps.available()]),
-		func() -> Dictionary: return PunyProps.compose(data.grid))
+		return PunyProps.plan(data.grid)
+	return _keep(_props, data.id + data.variant, data.grid.hash(),
+		func() -> Dictionary: return PunyProps.plan(data.grid))
 
 
 ## The village far off on `data` (Skyline.plan) for the town grown through
@@ -440,11 +440,10 @@ static func solid(data: MapData, kept: Dictionary, drawn: Dictionary) -> Diction
 ## What the woods stand on `data` (Woods.pieces in the look Woods.look_at
 ## gives it): cell -> its pieces, empty at first, MapView filling it a cell
 ## at a time as it draws them and reading it back on every drawing after.
-## A cell's pieces follow from the map's ground, its regions and the paid
-## pack alone (hashes, no dice), so it's kept while those don't change: a
+## A cell's pieces follow from the map's ground and its regions alone (hashes, no dice), so it's kept while those don't change: a
 ## village that grows, its ground another, starts its own.
 static func woods(data: MapData) -> Dictionary:
-	return _keep(_woods, data.id + data.variant, hash([data.grid.hash(), data.regions.hash(), PunyTown.available()]),
+	return _keep(_woods, data.id + data.variant, hash([data.grid.hash(), data.regions.hash()]),
 		func() -> Dictionary: return {})
 
 

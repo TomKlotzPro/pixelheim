@@ -244,9 +244,9 @@ func _reentry() -> void:
 
 ## `rooms` (PIX-318): every room entered in turn as a door enters it, the
 ## room the run began in last (its shot), and counted as drawn: a ROOM line
-## each, with what it's drawn from (MapView.room_drawn: paid, free or none)
+## each, with what it's drawn from (MapView.room_drawn: paid or none)
 ## and its walls, floor and stairs down; the report's rooms= sums them up:
-## free walled 9/9 stairs keep,observatory.
+## paid walled 9/9 stairs keep,observatory.
 func _rooms() -> void:
 	var start: String = world.map.id
 	var order: Array = PunyInterior.ROOMS.filter(func(id: String) -> bool: return id != start)

@@ -52,13 +52,6 @@ const DEBRIS := [703, 784, 811, 838]
 ## from the cell's top-left.
 const CHIMNEY := 2093
 const SMOKE_AT := Vector2(8, 5)
-## Without the paid Medieval Age pack, a house is Shade's one-tile house in
-## the colour nearest its roof (his overworld sheet is CC0). He drew teal
-## and red one-tile houses and no blue: a blue roof takes the teal's (PIX-525).
-const ICONS := {
-	"roof": 932, "roof_awning": 932, "roof_thatch": 734, "roof_moss": 923, "roof_slate": 923,
-	"roof_blue": 923, "roof_crimson": 932, "roof_teal": 923,
-}
 
 
 ## The village in the overworld's block (empty without one):
@@ -70,7 +63,6 @@ const ICONS := {
 ## - objects: cell -> Shade's overworld tile (wells, burnt logs);
 ## - growth: cell -> his trees and wheat;
 ## - pieces, decor: cell -> Medieval Age tile (the houses, their chimneys);
-## - icons: cell -> one-tile house, drawn instead without the paid pack;
 ## - roofs: cell -> the roof kind of the house standing on it (the map
 ##   screen colours each house by it, PIX-266);
 ## - smoke: where each roof's smoke rises, in map pixels;
@@ -83,7 +75,7 @@ const ICONS := {
 static func plan(grid: Dictionary, town: MapData, ruins: Array = []) -> Dictionary:
 	var out := {
 		"block": Rect2i(), "ground": {}, "rampart": {}, "objects": {}, "growth": {}, "pieces": {}, "decor": {},
-		"icons": {}, "roofs": {}, "smoke": [], "lamps": [], "ruins": [],
+		"roofs": {}, "smoke": [], "lamps": [], "ruins": [],
 	}
 	var outer := block(grid)
 	var room := outer.grow(-1)
@@ -302,7 +294,6 @@ static func _houses(town: MapData, room: Rect2i, cols: Array[Vector2i], rows: Ar
 		if rect.size.y >= 3:
 			out["decor"][chimney] = CHIMNEY
 			out["smoke"].append(Vector2(chimney * PunyTerrain.TILE) + SMOKE_AT)
-		out["icons"][Vector2i(door_x, rect.end.y - 1)] = ICONS.get(kind, ICONS["roof"])
 		if (town.portals.get(door, {}) as Dictionary).get("mapId", "") == "town_hall":
 			out["hall"] = rect
 	return taken

@@ -12,7 +12,8 @@ export const meta = {
 const RULES = [
   'Load the `pixelheim-godot` skill first and follow it.',
   'Tom is the sole author: no Co-Authored-By trailer and no "Generated with" footer in commits or PR bodies.',
-  'Never commit paid art (godot/assets/puny/shade, medieval, gegx, animals) or any picture made from it; copy it in from /Users/klotztom/playground/pixelheim/godot/assets/puny/ when you need it and delete it after.',
+  'Never commit paid art (godot/assets/puny/shade, medieval, gegx, animals, godot/assets/audio/paid) or any picture made from it. The game requires the paid packs (PIX-558): godot/tools/check.sh and flows.sh link them into your worktree from the main checkout (godot/tools/paid_art.sh), git-ignored, and fail if any is staged.',
+  'Art: Shade\'s pieces first, his paid packs included; draw in code only what he has no piece for. Never "the same with or without the pack": there is no build without it.',
   'Quiet runs (--audio-driver Dummy); never --slot. Do not cut a release, merge or watch CI: the main session does.',
   'Take every picture with godot/tools/play.py, the web build in a headless Chrome (.claude/skills/pixelheim-godot/playtest.md), with your own --port in the 8900s; never use shot.sh, run godot windowed, flows.sh without --quiet, or lookbook.sh.',
   'Do not touch repo settings or secrets; do not delete branches.',

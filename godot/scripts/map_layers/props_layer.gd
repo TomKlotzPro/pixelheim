@@ -228,25 +228,7 @@ static func furnish(view: MapView) -> void:
 	for placed: Dictionary in GameState.household.furniture():
 		var item_id: String = placed["itemId"]
 		var cell := Vector2i(placed["x"], placed["y"])
-		if PunyTown.available():
-			_place_furniture(view, item_id, cell)
-			continue
-		# Without the paid pack the piece isn't drawn, but it still stands
-		# in the way.
-		if not Town.furniture_blocks(item_id):
-			continue
-		view.furniture_cells.append(cell)
-		view.data.covered[cell] = true
-		var body := StaticBody2D.new()
-		var shape := CollisionShape2D.new()
-		var rect := RectangleShape2D.new()
-		rect.size = Vector2(TILE, TILE)
-		shape.shape = rect
-		body.add_child(shape)
-		body.position = MapView.center(cell)
-		body.add_to_group("furniture")
-		body.add_to_group("decor")
-		view.actors.add_child(body)
+		_place_furniture(view, item_id, cell)
 
 
 ## A piece the hero placed, in Shade's furniture (PunyInterior.PLACED): the

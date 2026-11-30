@@ -50,8 +50,7 @@ const WORKINGS := {
 	],
 }
 ## The Medieval Age's ore carts (full, empty) and rocks veined with ore
-## (DungeonLook's); without the pack a barrel stands for the cart and one
-## of Shade's boulders for the ore.
+## (DungeonLook's).
 const CARTS := [1079, 853]
 const ORE := [1743, 1744, 1745]
 
@@ -158,9 +157,8 @@ static func snag(grid: Dictionary, cell: Vector2i) -> int:
 
 ## The workings dressing `map`: {pieces: [piece], rails: n, spoil: n,
 ## standing: n}, every piece on a cell not in `bare`; flat ones on open
-## ground off the roads, standing ones on the rock. `paid`: the Medieval Age
-## pack is here.
-static func workings(map: MapData, bare: Dictionary, paid: bool) -> Dictionary:
+## ground off the roads, standing ones on the rock.
+static func workings(map: MapData, bare: Dictionary) -> Dictionary:
 	var pieces: Array[Dictionary] = []
 	var out := {"pieces": pieces, "rails": 0, "spoil": 0, "standing": 0}
 	var laid := {}
@@ -175,19 +173,14 @@ static func workings(map: MapData, bare: Dictionary, paid: bool) -> Dictionary:
 		var east := face + Vector2i.RIGHT
 		if _rock(map, bare, west):
 			var full := absi(hash(face)) % 3 != 0
-			if paid:
-				_stand(out, _piece(west, "props", CARTS[0] if full else CARTS[1], Vector2(1, 1)))
-			else:
-				_stand(out, _piece(west, "dungeon", PunyDungeon.BARRELS[1], Vector2(2, 2)))
+			_stand(out, _piece(west, "props", CARTS[0] if full else CARTS[1], Vector2(1, 1)))
 		if _rock(map, bare, east):
 			if working["side"] == "winch":
 				_stand(out, _piece(east, "dungeon", PunyDungeon.POST, Vector2(-2, 2)))
 				_stand(out, _piece(east, "dungeon", PunyDungeon.POST, Vector2(10, 2)))
 				_stand(out, _piece(east, "dungeon", PunyDungeon.WHEEL, Vector2(4, -3)))
-			elif paid:
-				_stand(out, _piece(east, "props", ORE[absi(hash(east)) % ORE.size()], Vector2(-1, 1)))
 			else:
-				_stand(out, _piece(east, "dungeon", PunyDungeon.BOULDERS[absi(hash(east)) % PunyDungeon.BOULDERS.size()], Vector2(-1, 1)))
+				_stand(out, _piece(east, "props", ORE[absi(hash(east)) % ORE.size()], Vector2(-1, 1)))
 		# The rails out from its foot.
 		var line := rail_cells(working["rails"])
 		for i in line.size():

@@ -100,7 +100,7 @@ static func _taken(view: MapView) -> Dictionary:
 	for gate: Dictionary in view.gates:
 		for cell: Vector2i in Gates.cells_of(gate):
 			out[cell] = "a shut gate"
-		for piece: Dictionary in GateArt.plan(gate, PunyProps.available())["pieces"]:
+		for piece: Dictionary in GateArt.plan(gate)["pieces"]:
 			out[piece["cell"]] = "a shut gate's piece"
 	for entrance: Dictionary in view.entrances:
 		for piece: Dictionary in entrance["pieces"]:

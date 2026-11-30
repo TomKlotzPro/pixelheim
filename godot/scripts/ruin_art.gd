@@ -6,8 +6,7 @@ class_name RuinArt
 ## foot - the shadow they cast, rubble, a tuft in a crack - and the plinth
 ## the shrine's stone knight stands on. The walls still standing in the open
 ## (StoneWalls, PIX-386) are built of the same stone, whole, a fort's with
-## battlements. His stone and our own pixels in his dungeon palette: the
-## same with or without the paid pack. Every tile is made with the tileset
+## battlements. His stone and our own pixels in his dungeon palette. Every tile is made with the tileset
 ## (a tile made later redraws every layer on it).
 
 const TILE := 16

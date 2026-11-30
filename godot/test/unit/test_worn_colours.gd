@@ -25,7 +25,7 @@ func test_worn_gear_wears_its_icons_colour() -> void:
 			continue
 		var icon := ItemIcons.texture(item_id)
 		if icon == null:
-			continue  # a paid icon, not installed here
+			continue  # no icon mapped
 		var want := _hue(_colours(icon.get_image()))
 		if want["chroma"] < GREY or want["focus"] < MIXED:
 			continue

@@ -20,8 +20,7 @@ extends MapLayer
 ## grass), that water shallow and waded (MapData.shallows, PIX-548: as the
 ## pools' it read as water that should stop the hero, who walked through
 ## it, so the planks looked pointless): Shade's pier planks the way it runs (PunyTerrain.object_at) over
-## the fen's own water, his CC0 sheet; the rest is drawn in code (MireArt),
-## so all the same without the paid pack.
+## the fen's own water, his CC0 sheet; the rest is drawn in code (MireArt).
 
 const MAP := "mirefen"
 ## The boardwalks, each two cells wide as the road or the bridge it runs on

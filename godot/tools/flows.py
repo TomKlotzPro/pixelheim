@@ -48,8 +48,8 @@ REPORT_HEAD = "screenshot saved;"
 # a preset set before the first map, where the hero stands, the camera, the
 # hour or a wait, so nothing is pressed, walked, fought or opened. flows.sh
 # --quiet runs them in batches, several in one Godot (the harness's --batch),
-# each from a boot's state. Anything else runs alone, `cc0` (its art kept
-# for the session), `--lang` and `--fps` among them.
+# each from a boot's state. Anything else runs alone, `--lang` and `--fps`
+# among them.
 LOOK_TAKES = {"--map", "--at", "--zoom", "--wait", "--town-tier", "--built", "--house-tier", "--day",
               "--settlers", "--seen", "--hunted", "--delivered", "--post", "--routes", "--lit", "--relief", "--rim"}
 LOOK_BARE = {"night", "overview"}

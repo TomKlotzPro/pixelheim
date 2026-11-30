@@ -6,7 +6,7 @@ extends GutTest
 ## signpost or on a lamp's lantern, and no way closed; every fork keeps its
 ## signpost beside it; each age keeps the
 ## last's and adds to it; the pastures' animals graze inside their fences;
-## nothing without the paid pack, nor off the Reach.
+## nothing off the Reach.
 
 const Hamlets := preload("res://test/unit/test_hamlet.gd")
 
@@ -15,7 +15,7 @@ const Hamlets := preload("res://test/unit/test_hamlet.gd")
 static func _reach(age: int) -> Dictionary:
 	var map := MapData.load_by_id(Farmland.MAP)
 	var kept := Hamlet.kept_on(map)
-	var grown := Farmland.plan(map, age, true)
+	var grown := Farmland.plan(map, age)
 	return {"map": map, "kept": kept, "grown": grown, "planned": Hamlet.plan(map, kept, grown)}
 
 
@@ -138,7 +138,7 @@ func test_the_animals_graze_inside_their_fences() -> void:
 	for age in Town.MAX_TIER + 1:
 		var reach := _reach(age)
 		var map: MapData = reach["map"]
-		var herd := FarmAnimals.plan_herd(map, age, FarmAnimals.kept_on(map, null, reach["planned"]["pieces"]), true)
+		var herd := FarmAnimals.plan_herd(map, age, FarmAnimals.kept_on(map, null, reach["planned"]["pieces"]))
 		var pens := FarmAnimals.REACH.filter(func(entry: Dictionary) -> bool: return int(entry["age"]) <= age)
 		assert_eq(herd.size(), pens.size(), "age %d: every animal finds a cell" % age)
 		for animal: Dictionary in herd:
@@ -147,13 +147,12 @@ func test_the_animals_graze_inside_their_fences() -> void:
 				assert_eq(map.region_at(cell), "", "age %d: %s in no foe region" % [age, cell])
 
 
-func test_nothing_without_the_pack_nor_off_the_reach() -> void:
-	assert_eq(Farmland.plan(MapData.load_by_id(Farmland.MAP), Town.MAX_TIER, false).size(), 0)
-	assert_eq(Farmland.plan(MapData.load_by_id("saltmere"), Town.MAX_TIER, true).size(), 0)
+func test_nothing_off_the_reach() -> void:
+	assert_eq(Farmland.plan(MapData.load_by_id("saltmere"), Town.MAX_TIER).size(), 0)
 
 
 func test_every_tile_is_the_pack_s() -> void:
-	for piece: Dictionary in Farmland.plan(MapData.load_by_id(Farmland.MAP), Town.MAX_TIER, true):
+	for piece: Dictionary in Farmland.plan(MapData.load_by_id(Farmland.MAP), Town.MAX_TIER):
 		if piece.has("tile"):
 			assert_between(int(piece["tile"]), 0, PunyTown.COLUMNS * PunyTown.ROWS - 1, "%s: a tile of the pack" % piece["cell"])
 		elif piece.has("art"):

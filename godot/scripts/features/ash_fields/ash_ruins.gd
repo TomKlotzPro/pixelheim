@@ -18,8 +18,7 @@ extends MapLayer
 ## (PunyProps.FENCE, joined to the posts beside it) and its kegs and crates
 ## are the pack's, and its young tree; so is the sooty floor, which without
 ## a frame round it read as a bare grey rectangle in the ash. The dead trees
-## and the charred logs are AshArt's and the handcart HamletArt's, so
-## without the pack a stead is its orchard, its cart and its fallen logs.
+## and the charred logs are AshArt's and the handcart HamletArt's.
 ## What stands blocks open ground only, never a road, a portal, a pack's
 ## home, a chest or a way (Hamlet.fits, piece by piece in order: no way
 ## closed), and keeps clear of every waystation's and signpost's cell
@@ -93,8 +92,8 @@ static var _glint: SpriteFrames
 ## `art`), "cart", "tree" (its `variant`), "cell",
 ## "cells" it blocks, "mended" where the ground under it has healed
 ## (`healed`, MapView's)}, and "blocks", every cell blocked. `kept`: cells
-## nothing may stand on (Hamlet.kept_on); `paid`: the pack's pieces laid.
-static func lay(map: MapData, kept: Dictionary, healed: Dictionary, paid: bool) -> Dictionary:
+## nothing may stand on (Hamlet.kept_on).
+static func lay(map: MapData, kept: Dictionary, healed: Dictionary) -> Dictionary:
 	var pieces: Array[Dictionary] = []
 	var blocks: Array[Vector2i] = []
 	var out := {"pieces": pieces, "blocks": blocks}
@@ -110,19 +109,17 @@ static func lay(map: MapData, kept: Dictionary, healed: Dictionary, paid: bool) 
 				var cell := Vector2i(x, y)
 				_stand(map, kept, out, {"kind": "tree", "cell": cell, "variant": absi(hash(cell)) % 3})
 		var frame: Rect2i = stead["frame"]
-		if paid:
-			pieces.append({"kind": "floor", "cell": frame.position, "size": frame.size, "cells": [] as Array[Vector2i], "middle": frame.get_center()})
+		pieces.append({"kind": "floor", "cell": frame.position, "size": frame.size, "cells": [] as Array[Vector2i], "middle": frame.get_center()})
 		var walls := ring(frame, stead["door"])
 		for cell: Vector2i in walls:
 			if cell in stead["fallen"]:
 				_lie(map, kept, out, cell)
-			elif paid:
+			else:
 				_stand(map, kept, out, {"kind": "post", "cell": cell, "set": walls})
 		var cart: Vector2i = stead["cart"]
 		_stand(map, kept, out, {"kind": "cart", "cell": cart, "cells": [cart, cart + Vector2i.RIGHT] as Array[Vector2i]})
 		for i: int in stead["rubble"].size():
-			if paid:
-				_stand(map, kept, out, {"kind": "rubble", "cell": stead["rubble"][i], "art": RUBBLE[i % RUBBLE.size()]})
+			_stand(map, kept, out, {"kind": "rubble", "cell": stead["rubble"][i], "art": RUBBLE[i % RUBBLE.size()]})
 		var paddock: Rect2i = stead["paddock"]
 		var fence: Array[Vector2i] = []
 		for x in range(paddock.position.x, paddock.end.x):
@@ -130,7 +127,7 @@ static func lay(map: MapData, kept: Dictionary, healed: Dictionary, paid: bool) 
 		for cell: Vector2i in fence:
 			if cell in stead["gaps"]:
 				_lie(map, kept, out, cell)
-			elif paid:
+			else:
 				_stand(map, kept, out, {"kind": "post", "cell": cell, "set": fence})
 	# Each post's fence joined to the posts that stand beside it.
 	var standing := {}
@@ -226,7 +223,7 @@ func plan(view: MapView, slices: Slicer) -> void:
 						view.data.covered.erase(cell)
 		var kept := Hamlet.kept_on(view.data, {})
 		kept[view.arrival] = true
-		var laid := lay(view.data, kept, view.healed, PunyTown.available())
+		var laid := lay(view.data, kept, view.healed)
 		for cell: Vector2i in laid["blocks"]:
 			view.data.covered[cell] = true
 		view.set_meta("ash_ruins", laid))
@@ -272,10 +269,9 @@ static func _draw(view: MapView, piece: Dictionary) -> void:
 	var cell: Vector2i = piece["cell"]
 	var mended: bool = piece["mended"]
 	var h := absi(hash(Vector3i(cell.x, cell.y, 397)))
-	# A floor is gone under the healed ground, and without the pack the
-	# healed ground's own saplings stand for a tree: nothing drawn, so no
-	# sprite made (one made first was left over at each, PIX-504).
-	if mended and (piece["kind"] == "floor" or (piece["kind"] == "tree" and not PunyTown.available())):
+	# A floor is gone under the healed ground: nothing drawn, so no sprite
+	# made (one made first was left over at each, PIX-504).
+	if mended and piece["kind"] == "floor":
 		return
 	var sprite := Sprite2D.new()
 	sprite.centered = false

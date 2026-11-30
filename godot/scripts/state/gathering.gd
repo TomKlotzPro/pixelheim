@@ -79,7 +79,7 @@ static func cap_in(region: String) -> int:
 ## walkable, nothing standing or growing there already, so the patch shows
 ## and never blocks a way); and clear of the ways in and out, the villages
 ## and the packs' camps. Read from the map as it loads, before a house or a
-## prop is drawn over it, so it's the same with or without the paid art.
+## prop is drawn over it.
 static func decks(map: MapData) -> Dictionary:
 	var dealing := dealing_decks(map)
 	deal_cells(dealing, 1 << 30)

@@ -306,24 +306,23 @@ func test_the_river_bridge_is_a_work_on_the_board_not_an_age() -> void:
 # ---- How they look -----------------------------------------------------------------
 
 func test_each_gate_is_drawn_across_its_cells_in_art_the_game_has() -> void:
-	for paid: bool in [true, false]:
-		for gate: Dictionary in Gates.all():
-			var art := GateArt.plan(gate, paid)
-			assert_false(art["pieces"].is_empty(), "%s is drawn" % gate["id"])
-			var cells := Gates.cells_of(gate)
-			for piece: Dictionary in art["pieces"]:
-				var near := cells.any(func(cell: Vector2i) -> bool: return maxi(absi(cell.x - piece["cell"].x), absi(cell.y - piece["cell"].y)) <= 1)
-				assert_true(near, "%s's pieces stand on it" % gate["id"])
-				assert_true(String(piece["sheet"]) in ["world", "dungeon", "villager", "gate", "glint"] + (["props"] if paid else []), "%s: art the game has%s" % [gate["id"], "" if paid else ", without the paid pack"])
-	assert_eq(GateArt.plan(Gates.by_id("bridge"), true)["hides"], Gates.cells_of(Gates.by_id("bridge")), "the burnt bridge's planks are gone where it's shut")
-	var guards: Array = GateArt.plan(Gates.by_id("barricade"), false)["pieces"].filter(func(piece: Dictionary) -> bool: return piece["sheet"] == "villager")
+	for gate: Dictionary in Gates.all():
+		var art := GateArt.plan(gate)
+		assert_false(art["pieces"].is_empty(), "%s is drawn" % gate["id"])
+		var cells := Gates.cells_of(gate)
+		for piece: Dictionary in art["pieces"]:
+			var near := cells.any(func(cell: Vector2i) -> bool: return maxi(absi(cell.x - piece["cell"].x), absi(cell.y - piece["cell"].y)) <= 1)
+			assert_true(near, "%s's pieces stand on it" % gate["id"])
+			assert_true(String(piece["sheet"]) in ["world", "dungeon", "villager", "gate", "glint", "props"], "%s: art the game has" % gate["id"])
+	assert_eq(GateArt.plan(Gates.by_id("bridge"))["hides"], Gates.cells_of(Gates.by_id("bridge")), "the burnt bridge's planks are gone where it's shut")
+	var guards: Array = GateArt.plan(Gates.by_id("barricade"))["pieces"].filter(func(piece: Dictionary) -> bool: return piece["sheet"] == "villager")
 	assert_eq(guards.size(), 1, "one of Ulla's guard keeps the barricade")
 	assert_eq(guards[0]["sprite"], "guard")
 
 
 ## PIX-556: the rockfall is a heap that fell (six round stones of a size
 ## before) and the avalanche a bank of snow (a flat white plate), drawn by
-## us the same with the pack or without, but for the pine in it: in whole
+## us, but for the pine's crown in it: in whole
 ## pixels, never cut by their pictures' sides; the heap boulders fallen from
 ## the cliff, not masonry (Tom's look at the ruins' cut stones): tallest in
 ## its middle, in three sizes, big at its foot, each on a row of its own,
@@ -334,14 +333,10 @@ func test_each_gate_is_drawn_across_its_cells_in_art_the_game_has() -> void:
 func test_the_rockfall_and_the_avalanche_look_like_they_fell() -> void:
 	var cliff := Gates.by_id("cliff")
 	var avalanche := Gates.by_id("avalanche")
-	for gate: Dictionary in [cliff, avalanche]:
-		var ours := func(paid: bool) -> Array:
-			return GateArt.plan(gate, paid)["pieces"].filter(func(piece: Dictionary) -> bool: return piece["sheet"] in ["gate", "glint"] and piece["sprite"] not in ["pine", "snag"])
-		assert_eq(ours.call(true), ours.call(false), "%s is drawn the same without the pack" % gate["id"])
-	var rockfall: Array = GateArt.plan(cliff, false)["pieces"]
+	var rockfall: Array = GateArt.plan(cliff)["pieces"]
 	assert_eq(rockfall.map(func(piece: Dictionary) -> Array: return [piece["sprite"], piece["flat"]]), [["scree", true], ["rockfall", false]], "the scree lies flat under the heap")
 	assert_eq(rockfall[0]["cell"], rockfall[1]["cell"], "round its foot")
-	for name: String in ["rockfall", "scree", "avalanche", "pine", "snag"]:
+	for name: String in ["rockfall", "scree", "avalanche", "snag"]:
 		var image := GateArt.texture(name).get_image()
 		var alphas := {}
 		for y in image.get_height():
@@ -429,15 +424,14 @@ func test_the_rockfall_and_the_avalanche_look_like_they_fell() -> void:
 					light[int(x >= bank.get_width() / 2)] += pixel.get_luminance()
 	assert_gte(tones.size(), 4, "the bank is shaded, not a flat white")
 	assert_lt(light[1], light[0], "its east side lies in shade")
-	for paid: bool in [true, false]:
-		var pieces: Array = GateArt.plan(avalanche, paid)["pieces"]
-		var drawn: Dictionary = pieces.filter(func(piece: Dictionary) -> bool: return piece["sprite"] == "avalanche")[0]
-		var standing: Vector2i = drawn["cell"]
-		var pine: Array = pieces.filter(func(piece: Dictionary) -> bool:
-			var cell: Vector2i = piece["cell"]
-			return cell.y < standing.y)
-		assert_eq(pine.map(func(piece: Dictionary) -> Array: return [piece["sheet"], piece["sprite"], piece.get("turn", false)]), [["gate", "snag", false], ["props", "", true], ["props", "", true]] if paid else [["gate", "pine", false]], "the pine lies behind the bank's foot, half buried in it: the Medieval Age's on its side over our snapped trunk, or ours")
-		assert_eq(pieces.filter(func(piece: Dictionary) -> bool: return piece["sheet"] == "glint" and piece["day"]).size(), GateArt.GLINTS.size(), "sparkles on it by day")
+	var pieces: Array = GateArt.plan(avalanche)["pieces"]
+	var drawn: Dictionary = pieces.filter(func(piece: Dictionary) -> bool: return piece["sprite"] == "avalanche")[0]
+	var standing: Vector2i = drawn["cell"]
+	var pine: Array = pieces.filter(func(piece: Dictionary) -> bool:
+		var cell: Vector2i = piece["cell"]
+		return cell.y < standing.y)
+	assert_eq(pine.map(func(piece: Dictionary) -> Array: return [piece["sheet"], piece["sprite"], piece.get("turn", false)]), [["gate", "snag", false], ["props", "", true], ["props", "", true]], "the pine lies behind the bank's foot, half buried in it: the Medieval Age's on its side over our snapped trunk, or ours")
+	assert_eq(pieces.filter(func(piece: Dictionary) -> bool: return piece["sheet"] == "glint" and piece["day"]).size(), GateArt.GLINTS.size(), "sparkles on it by day")
 
 
 ## PIX-556's review: our pictures are drawn once a session, a unit each

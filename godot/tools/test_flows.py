@@ -141,7 +141,7 @@ class FileTest(unittest.TestCase):
             self.assertTrue(flows.look_only(args), args)
         # A step that plays, a flag the batch can't put back, a flag's
         # argument that reads as a flag elsewhere: alone.
-        for args in ("--map town fight kill", "--map town --keys e", "--map town cc0", "--map town --lang fr",
+        for args in ("--map town fight kill", "--map town --keys e", "--map town --lang fr",
                      "--map town --fps 120", "--map town --walk r,r", "--map night fight"):
             self.assertFalse(flows.look_only(args), args)
         self.assertTrue(all(flows.look_only(args) for name, args, expect, tags in flows.boot_flows()))

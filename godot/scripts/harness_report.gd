@@ -759,7 +759,7 @@ func field_lamplight() -> String:
 	var view: MapView = world.view
 	if view == null:
 		return ""
-	# A room always says (without the paid pack it has none of them).
+	# A room always says.
 	var room := PunyInterior.is_room(world.map.id)
 	if not room and view.lamps.is_empty() and view.panes.is_empty() and view.flames.is_empty() and view.beams.is_empty():
 		return ""
@@ -781,7 +781,7 @@ func field_lit() -> String:
 
 
 func field_lived() -> String:
-	if world.map == null or world.map.id != "town" or world.view == null or not PunyTown.available():
+	if world.map == null or world.map.id != "town" or world.view == null:
 		return ""
 	var sets := {"market": 0, "street": 0, "green": 0}
 	for piece: Dictionary in world.view.hamlet["pieces"]:

@@ -30,7 +30,7 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("nightshadows_walls", func() -> void:
 		var near := view.data.id not in PunyTerrain.SKYLINE_MAPS
 		var solid := NightShadows.solid(view.data.grid, view.outdoor_props.get("drawn", {}),
-			PunyTown.houses(view.data.grid).map(func(house: Dictionary) -> Rect2i: return house["rect"]) if near else [], view.layers.has("pieces"))
+			PunyTown.houses(view.data.grid).map(func(house: Dictionary) -> Rect2i: return house["rect"]) if near else [])
 		seen["walls"] = _walls(view, solid)
 		seen["lights"] = _flames(view, solid, seen["flames"]))
 	slices.add_each("nightshadows", UNITS, func(i: int) -> void:

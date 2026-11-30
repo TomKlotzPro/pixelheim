@@ -6,7 +6,7 @@ class_name PunyProps
 ## the stalls, chests, flowers, and log fences joined to their neighbours.
 ## Pure: each prop is its tiles and the box its foot takes, so world.gd can
 ## y-sort it among the actors and stop the hero where the art stands.
-## The pack is paid and private (PunyTown); without it the old props stay.
+## The pack is paid and private (PunyTown): the game requires it (PaidArt).
 ##
 ## A foot always covers the middle of the bottom of each cell it blocks
 ## (x 4..12, y 7..15 of the cell): the hero's feet are a 10x8 box 3 px below
@@ -80,30 +80,11 @@ const CHEST_FOOT := Rect2(1, 3, 14, 13)
 const BLOCKS := ["lamp", "well", "shrine", "barrel", "crate", "counter", "fence"]
 
 
-static func available() -> bool:
-	return PunyTown.available()
-
-
 ## Every prop on an outdoor map, with what it covers:
 ## {"props": [{"kind", "cell", "tiles": [[offset, tile]], "sheet",
 ##   "frames", "foot": Rect2 (no size: walk through), "covers": [cells]}],
 ##  "flat": {cell: tile} (flowers, drawn on the ground under everyone),
 ##  "drawn": {cell: true} (web prop cells these replace)}.
-## Without the pack only the lamps, drawn in code (LampArt, PIX-311), and
-## the shrine's knight, from the CC0 dungeon sheet (PIX-381: a ruin's floor
-## had a hole of bright grass where he stands).
-static func compose(grid: Dictionary) -> Dictionary:
-	if not available():
-		var lamps: Array = plan(grid)["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] in ["lamp", "shrine"])
-		var drawn := {}
-		for lamp: Dictionary in lamps:
-			drawn[lamp["cell"]] = true
-		return {"props": lamps, "flat": {}, "drawn": drawn}
-	return plan(grid)
-
-
-## The props as tile ids, whether or not the pack is here to draw them (what
-## the tests check).
 static func plan(grid: Dictionary) -> Dictionary:
 	var props: Array = []
 	var flat := {}

@@ -76,9 +76,6 @@ func test_a_light_adds_its_own_colour_to_the_moonlight() -> void:
 
 func test_the_lights_reach_the_village_alone() -> void:
 	var scene := _scene(false)
-	if not PunyTown.available():
-		pending("no torches or windows without Shade's paid pack")
-		return
 	var lamps := scene.lights.find_children("*", "PointLight2D", true, false)
 	assert_gte(lamps.size(), 5, "two torches, the lit windows and the lantern")
 	for lamp: PointLight2D in lamps:

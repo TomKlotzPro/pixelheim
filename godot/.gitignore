@@ -3,9 +3,10 @@ screenshot*.png
 screenshot*.png.import
 export/
 flows/
-# Paid art (PIX-133): fetched from the private pixelheim-assets repo, never committed.
+# Paid art (PIX-133): fetched from the private pixelheim-assets repo, never committed
+# (tools/paid_art.sh fails a check on any that is staged or tracked, PIX-558).
 # Without a trailing slash, so an agent's worktree that links to them
-# instead keeps the links out too (check.sh would count them as changed).
+# (paid_art.sh does) keeps the links out too.
 /assets/puny/medieval
 /assets/puny/shade
 /assets/puny/gegx

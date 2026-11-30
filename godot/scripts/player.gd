@@ -40,7 +40,7 @@ const PRESS_KEPT_SECONDS := 0.15
 ## still unable when the wait is up, its slot says so (_not_ready).
 const SKILL_KEPT_SECONDS := 0.5
 ## The hero's sprite while an ailment wears on their health (PIX-484: the
-## paid icon over the head is a few pixels, and the CC0 build has none).
+## icon over the head is a few pixels).
 const AILING_TINTS := {"poison": Color(0.66, 1.0, 0.55), "burn": Color(1.0, 0.7, 0.5)}
 
 var world: World

@@ -50,14 +50,12 @@ jobs:
       # too. Only text leaves this job.
       - name: Fetch the private art
         id: art
-        continue-on-error: true
         uses: actions/checkout@v4
         with:
           repository: TomKlotzPro/pixelheim-assets
           ssh-key: ${{ secrets.PIXELHEIM_ASSETS_KEY }}
           path: private-assets
       - name: Install the private art
-        if: steps.art.outcome == 'success'
         run: |
           bash scripts/fetch-private-art.sh private-assets
           rm -rf private-assets

@@ -3,8 +3,8 @@ extends GutTest
 ## playtest lost the hero under the village well's roof and in the west
 ## garden's grove). Whatever stands over a cell the hero can stand on - a
 ## tree's canopy, the well's roof, the mire's reeds - turns see-through round
-## them (shaders/see_through.gdshaderinc), so on every outdoor map, with the
-## paid pack and without, no walkable cell leaves the hero hidden by
+## them (shaders/see_through.gdshaderinc), so on every outdoor map
+## no walkable cell leaves the hero hidden by
 ## something that doesn't. The arch over a gate's passage is meant to be
 ## walked under (PIX-425): it covers the hero's middle, never their head.
 
@@ -122,25 +122,21 @@ func _view(map_id: String, root: Node2D) -> MapView:
 func test_no_walkable_cell_hides_the_hero() -> void:
 	var figure := _figure()
 	assert_gt(figure.size(), 50, "the hero's figure read from their frame")
-	var was := PunyTown.withheld
-	for withheld: bool in [false, true]:
-		PunyTown.withheld = withheld
-		for map_id: String in MAPS:
-			var root := Node2D.new()
-			add_child_autofree(root)
-			var view := _view(map_id, root)
-			var buckets := _drawn(view)
-			var lost := []
-			for cell: Vector2i in view.data.grid:
-				# A gate or a door takes the hero on before they stand in it.
-				if view.data.is_walkable(cell) and not view.data.portals.has(cell) and _hidden(buckets, figure, cell) >= LOST:
-					lost.append(cell)
-			assert_eq(lost, [], "%s (%s): the hero lost there" % [map_id, "cc0" if withheld else "pack"])
-			if map_id == "town@0" and not withheld and PunyTown.available():
-				# The grove the playtest lost the hero under: there still,
-				# seen through. The well's roof is stood beside (PIX-505).
-				assert_gte(_hidden(buckets, figure, Vector2i(9, 16), false), LOST, "the hero under the grove")
-				for cell: Vector2i in [Vector2i(34, 29), Vector2i(35, 30)]:
-					assert_true(view.data.covered.has(cell), "no hero under the well's roof at %s" % cell)
-			root.free()
-	PunyTown.withheld = was
+	for map_id: String in MAPS:
+		var root := Node2D.new()
+		add_child_autofree(root)
+		var view := _view(map_id, root)
+		var buckets := _drawn(view)
+		var lost := []
+		for cell: Vector2i in view.data.grid:
+			# A gate or a door takes the hero on before they stand in it.
+			if view.data.is_walkable(cell) and not view.data.portals.has(cell) and _hidden(buckets, figure, cell) >= LOST:
+				lost.append(cell)
+		assert_eq(lost, [], "%s: the hero lost there" % map_id)
+		if map_id == "town@0":
+			# The grove the playtest lost the hero under: there still,
+			# seen through. The well's roof is stood beside (PIX-505).
+			assert_gte(_hidden(buckets, figure, Vector2i(9, 16), false), LOST, "the hero under the grove")
+			for cell: Vector2i in [Vector2i(34, 29), Vector2i(35, 30)]:
+				assert_true(view.data.covered.has(cell), "no hero under the well's roof at %s" % cell)
+		root.free()

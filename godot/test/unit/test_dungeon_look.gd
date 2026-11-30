@@ -29,12 +29,11 @@ func _floors() -> Array[MapData]:
 	return out
 
 
-## Everything a dungeon's floors are dressed in, counted, with the pack or
-## without it.
-func _counts(dungeon_id: String, paid: bool) -> Dictionary:
+## Everything a dungeon's floors are dressed in, counted.
+func _counts(dungeon_id: String) -> Dictionary:
 	var out := {}
 	for entry: Dictionary in Depths.floors(dungeon_id):
-		var counts: Dictionary = DungeonLook.plan(MapData.load_by_id(entry["mapId"]), paid)["counts"]
+		var counts: Dictionary = DungeonLook.plan(MapData.load_by_id(entry["mapId"]))["counts"]
 		for kind: String in counts:
 			out[kind] = int(out.get(kind, 0)) + int(counts[kind])
 	return out
@@ -55,28 +54,27 @@ func test_each_dungeon_has_a_look_of_its_own() -> void:
 
 
 func test_each_look_draws_what_its_place_has() -> void:
-	for paid: bool in [true, false]:
-		var sea := _counts("seacave", paid)
-		assert_gt(int(sea.get("water", 0)), 20, "the sea cave has pools of the sea (paid %s)" % paid)
-		assert_gt(int(sea.get("weed", 0)), 20, "and weed at its walls' feet")
-		var mine := _counts("shafts", paid)
-		assert_gt(int(mine.get("rail", 0)), 100, "the shafts have a rail line through every floor (paid %s)" % paid)
-		assert_gt(int(mine.get("props", 0)), 10, "and timber props along their walls")
-		assert_gt(int(mine.get("ore", 0)), 0, "and ore heaped")
-		var crypt := _counts("cellars", paid)
-		assert_gt(int(crypt.get("niches", 0)), 10, "the cellars have niches in their walls (paid %s)" % paid)
-		assert_gt(int(crypt.get("webs", 0)), 5, "and cobwebs in their corners")
-		assert_gt(int(crypt.get("bones", 0)), 5, "and bones by their walls")
-		var vault := _counts("vault", paid)
-		assert_gt(int(vault.get("rugs", 0)), 15, "the Vault has a rug in its rooms (paid %s)" % paid)
-		assert_gt(int(vault.get("banners", 0)), 15, "and the kings' banners on its walls")
-	assert_gt(int(_counts("shafts", true).get("carts", 0)), 2, "with the pack, ore carts")
+	var sea := _counts("seacave")
+	assert_gt(int(sea.get("water", 0)), 20, "the sea cave has pools of the sea")
+	assert_gt(int(sea.get("weed", 0)), 20, "and weed at its walls' feet")
+	var mine := _counts("shafts")
+	assert_gt(int(mine.get("rail", 0)), 100, "the shafts have a rail line through every floor")
+	assert_gt(int(mine.get("props", 0)), 10, "and timber props along their walls")
+	assert_gt(int(mine.get("ore", 0)), 0, "and ore heaped")
+	var crypt := _counts("cellars")
+	assert_gt(int(crypt.get("niches", 0)), 10, "the cellars have niches in their walls")
+	assert_gt(int(crypt.get("webs", 0)), 5, "and cobwebs in their corners")
+	assert_gt(int(crypt.get("bones", 0)), 5, "and bones by their walls")
+	var vault := _counts("vault")
+	assert_gt(int(vault.get("rugs", 0)), 15, "the Vault has a rug in its rooms")
+	assert_gt(int(vault.get("banners", 0)), 15, "and the kings' banners on its walls")
+	assert_gt(int(mine.get("carts", 0)), 2, "and ore carts")
 
 
 func test_every_floor_has_its_rail_line_unbroken_from_the_way_in_to_the_way_on() -> void:
 	for entry: Dictionary in Depths.floors("shafts"):
 		var map := MapData.load_by_id(entry["mapId"])
-		var plan := DungeonLook.plan(map, false)
+		var plan := DungeonLook.plan(map)
 		var line := DungeonLook.rail_line(map, DungeonLook._kept_clear(map))
 		assert_gt(line.size(), 20, "%s has a line" % map.id)
 		assert_eq(line[0], map.spawn, "%s's line starts where a hero comes in" % map.id)
@@ -96,8 +94,7 @@ func test_dressing_a_floor_leaves_its_map_as_it_was() -> void:
 		var grid := map.grid.duplicate()
 		var portals := map.portals.duplicate(true)
 		var covered := map.covered.duplicate()
-		for paid: bool in [true, false]:
-			DungeonLook.plan(map, paid)
+		DungeonLook.plan(map)
 		assert_eq(map.grid, grid, "%s's cells" % map.id)
 		assert_eq(map.portals, portals, "%s's ways" % map.id)
 		assert_eq(map.covered, covered, "%s's blockers" % map.id)
@@ -106,53 +103,42 @@ func test_dressing_a_floor_leaves_its_map_as_it_was() -> void:
 func test_what_lies_flat_lies_on_open_floor_off_the_ways() -> void:
 	for map: MapData in _floors():
 		var chests := Interactables.chests_on(map.id).map(func(chest: Dictionary) -> Vector2i: return Vector2i(int(chest["x"]), int(chest["y"])))
-		for paid: bool in [true, false]:
-			var plan := DungeonLook.plan(map, paid)
-			for kind: String in ["flats", "water"]:
-				for cell: Vector2i in plan[kind]:
-					assert_false(PunyDungeon._solid(map.grid, cell), "%s: %s at %s on the floor, not a wall" % [map.id, kind, cell])
-					assert_false(map.portals.has(cell) or map.grid[cell] in DungeonLook.WAYS_OUT, "%s: nothing on the way at %s" % [map.id, cell])
-					# A rug lies under what stands on it (a chest, the hoard,
-					# a hero coming in); the rails run from the stair's foot.
-					var piece := String(plan[kind][cell].get("kind", "")) if kind == "flats" else ""
-					if piece == "rug":
-						continue
-					assert_eq(map.grid[cell], "floor", "%s: %s at %s on open floor" % [map.id, kind, cell])
-					assert_true(map.is_walkable(cell), "%s: %s at %s walked over" % [map.id, kind, cell])
-					assert_false(map.pieces.has(cell) or map.notes.has(cell), "%s: nor under the set piece at %s" % [map.id, cell])
-					assert_false(cell in chests, "%s: nor under a chest at %s" % [map.id, cell])
-					if piece != "rail":
-						assert_ne(cell, map.spawn, "%s: nor where a hero comes in" % map.id)
+		var plan := DungeonLook.plan(map)
+		for kind: String in ["flats", "water"]:
+			for cell: Vector2i in plan[kind]:
+				assert_false(PunyDungeon._solid(map.grid, cell), "%s: %s at %s on the floor, not a wall" % [map.id, kind, cell])
+				assert_false(map.portals.has(cell) or map.grid[cell] in DungeonLook.WAYS_OUT, "%s: nothing on the way at %s" % [map.id, cell])
+				# A rug lies under what stands on it (a chest, the hoard,
+				# a hero coming in); the rails run from the stair's foot.
+				var piece := String(plan[kind][cell].get("kind", "")) if kind == "flats" else ""
+				if piece == "rug":
+					continue
+				assert_eq(map.grid[cell], "floor", "%s: %s at %s on open floor" % [map.id, kind, cell])
+				assert_true(map.is_walkable(cell), "%s: %s at %s walked over" % [map.id, kind, cell])
+				assert_false(map.pieces.has(cell) or map.notes.has(cell), "%s: nor under the set piece at %s" % [map.id, cell])
+				assert_false(cell in chests, "%s: nor under a chest at %s" % [map.id, cell])
+				if piece != "rail":
+					assert_ne(cell, map.spawn, "%s: nor where a hero comes in" % map.id)
 
 
 func test_what_hangs_hangs_on_a_walls_face_never_a_torch() -> void:
 	for map: MapData in _floors():
-		for cell: Vector2i in DungeonLook.plan(map, true)["faces"]:
+		for cell: Vector2i in DungeonLook.plan(map)["faces"]:
 			assert_eq(map.grid[cell], "wall", "%s: hung on a wall at %s, not a torch" % [map.id, cell])
 			assert_true(PunyDungeon.on_face(map.grid, cell), "%s: on the wall's face at %s" % [map.id, cell])
 
 
 func test_what_is_drawn_as_something_else_already_blocked() -> void:
 	for map: MapData in _floors():
-		for paid: bool in [true, false]:
-			for cell: Vector2i in DungeonLook.plan(map, paid)["swaps"]:
-				assert_has(["barrel", "crate"], map.grid[cell], "%s: a barrel or a pot at %s" % [map.id, cell])
-				assert_false(map.is_walkable(cell), "%s: %s blocked already" % [map.id, cell])
+		for cell: Vector2i in DungeonLook.plan(map)["swaps"]:
+			assert_has(["barrel", "crate"], map.grid[cell], "%s: a barrel or a pot at %s" % [map.id, cell])
+			assert_false(map.is_walkable(cell), "%s: %s blocked already" % [map.id, cell])
 
 
-func test_without_the_pack_it_keeps_to_shades_cc0_sheet_and_our_own() -> void:
-	for map: MapData in _floors():
-		var plan := DungeonLook.plan(map, false)
-		assert_eq(plan["floors"], {}, "%s: Shade's dungeon floor" % map.id)
-		for kind: String in ["flats", "faces", "swaps"]:
-			for cell: Vector2i in plan[kind]:
-				assert_ne(plan[kind][cell]["sheet"], "props", "%s: no Medieval Age %s at %s" % [map.id, kind, cell])
-
-
-func test_with_the_pack_each_look_lays_its_own_ground() -> void:
+func test_each_look_lays_its_own_ground() -> void:
 	for dungeon_id: String in Depths.dungeons():
 		var map := MapData.load_by_id(Depths.floors(dungeon_id)[0]["mapId"])
-		var floors: Dictionary = DungeonLook.plan(map, true)["floors"]
+		var floors: Dictionary = DungeonLook.plan(map)["floors"]
 		for cell: Vector2i in map.grid:
 			assert_eq(floors.has(cell), not PunyDungeon._solid(map.grid, cell), "%s: the floor laid under every open cell, %s" % [map.id, cell])
 	var firsts := DungeonLook.FLOORS.values().map(func(block: Array) -> int: return int(block[0]))
@@ -163,12 +149,12 @@ func test_with_the_pack_each_look_lays_its_own_ground() -> void:
 
 func test_the_dressing_is_the_same_every_visit() -> void:
 	for map_id: String in ["seacave", "shafts_gallery", "cellars_crypt", "icecave", "vault_3"]:
-		assert_eq(DungeonLook.plan(MapData.load_by_id(map_id), true), DungeonLook.plan(MapData.load_by_id(map_id), true), map_id)
+		assert_eq(DungeonLook.plan(MapData.load_by_id(map_id)), DungeonLook.plan(MapData.load_by_id(map_id)), map_id)
 
 
 func test_the_stones_mask_reads_each_cell() -> void:
 	var map := MapData.load_by_id("seacave_galleries")
-	var plan := DungeonLook.plan(map, true)
+	var plan := DungeonLook.plan(map)
 	var mask := DungeonLook.mask(map, plan["water"])
 	for cell: Vector2i in map.grid:
 		var texel := mask.get_pixelv(cell)

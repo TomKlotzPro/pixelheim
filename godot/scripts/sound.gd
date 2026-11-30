@@ -40,8 +40,8 @@ extends Node
 ## PIX-518: the web build starts without the packs' audio, which was nine
 ## tenths of its download: tools/audio_packs.gd puts the takes and the tracks
 ## in packs of their own beside the page (`PACKS`), fetched once the game
-## runs and mounted as each lands (`mount`). Until then, and without them,
-## every sound and track is the game's own.
+## runs and mounted as each lands (`mount`). Until then every sound and
+## track is the game's own.
 ## PIX-552: the title sat on the game's own tune for good, the bundle's
 ## landing after it began and no change of track following. The title's
 ## track now comes first, in a small pack of its own, and a track landing
@@ -170,8 +170,8 @@ var _pack_fetched: JavaScriptObject
 ## asked for and silent.
 var _title_wait := 0.0
 var _waiting := false
-## The packs' takes held back though they're here (the harness's `cc0`, as
-## the paid art is): the run hears what a build without them hears.
+## The packs' takes held back though they're here: a test hears what the
+## web build plays until its packs land (PIX-518), the game's own.
 var withheld := false
 ## The take each event played last, never played twice running.
 var _last := {}

@@ -10,8 +10,6 @@ class_name ItemIcons
 ##   fetch-private-art.sh copies from the private pixelheim-assets repo into
 ##   assets/puny/shade/ (git-ignored), "@c,r" picking a cell of a sheet.
 ## Skills map a skill's name to "<theme>/<n>" in the Puny Skills pack.
-## Without the paid art a paid icon is missing (null): the slot stays empty,
-## the dock shows a skill's initials.
 
 const MAP := "res://assets/puny/icons.json"
 const FREE := "res://assets/puny/icons/"
@@ -48,7 +46,7 @@ static func resolve(src: String) -> Dictionary:
 	return {"path": path, "cell": cell, "tile": -1}
 
 
-## An item's icon, 16x16, or null (no paid art for it here).
+## An item's icon, 16x16, or null (none mapped).
 static func texture(item_id: String) -> Texture2D:
 	return _texture(source(item_id))
 
@@ -59,18 +57,18 @@ static func ailment(kind: String) -> Texture2D:
 
 
 ## A screen's icon in the dock's menu (PIX-388: "inventory", "map"...), or
-## null (no paid art here).
+## null (none mapped).
 static func screen(screen_id: String) -> Texture2D:
 	return _texture(_data().get("screens", {}).get(screen_id, ""))
 
 
 ## A stat's icon on hero creation (PIX-391: maxHp, mana, energy, strength,
-## intelligence, dexterity, defense), or null without the paid art.
+## intelligence, dexterity, defense), or null (none mapped).
 static func stat(name: String) -> Texture2D:
 	return _texture(_data()["stats"].get(name, ""))
 
 
-## A skill's icon by its name, or null (no icon, or no paid art).
+## A skill's icon by its name, or null (no icon).
 static func skill(skill_name: String) -> Texture2D:
 	var code: String = _data()["skills"].get(english_skill(skill_name), "")
 	return _texture(skill_file(code)) if code != "" else null
@@ -138,8 +136,6 @@ static func _texture(src: String) -> Texture2D:
 		_cache[src] = LampArt.icon()
 		return _cache[src]
 	var where := resolve(src)
-	if not ResourceLoader.exists(where["path"]):
-		return null
 	var art: Texture2D = load(where["path"])
 	var icon := art
 	var cell: Vector2i = where["cell"]
@@ -156,16 +152,15 @@ static func _texture(src: String) -> Texture2D:
 
 ## One of Shade's animated effects (icons.json "effects": the flame, the
 ## embers, the smoke; PIX-151) as frames of 16 px cut along its strip, or
-## null when the paid pack isn't installed (callers fall back).
+## null for a name it doesn't map.
 static func effect(name: String, fps := 10.0, loop := true) -> SpriteFrames:
 	var key := "effect:%s" % name
 	if _cache.has(key):
 		return _cache[key]
 	var src: String = _data().get("effects", {}).get(name, "")
-	var path := PRIVATE + src
-	if src == "" or not ResourceLoader.exists(path):
+	if src == "":
 		return null
-	var strip: Texture2D = load(path)
+	var strip: Texture2D = load(PRIVATE + src)
 	var frames := SpriteFrames.new()
 	frames.set_animation_speed("default", fps)
 	frames.set_animation_loop("default", loop)

@@ -4,8 +4,8 @@ class_name RouteArt
 ## a fork, and a waystation's hut, bench and ember lamp (its post box is
 ## HamletArt's, the square's own). Drawn here in code in Shade's palette
 ## (HamletArt.INKS: his outline, his woods, irons and straw), at 1x on his
-## 16 px grid, so they stand beside his art as his; our own, so CC0 like the
-## rest of the repository, the same with or without the paid pack.
+## 16 px grid, so they stand beside his art as his: our own, drawn in code
+## on purpose.
 ## Pictures are rows of characters, one a pixel; a piece's foot is its
 ## bottom row. The ember lamp is a shard of the mountain's warmth in an iron
 ## cage on a post: dull red by day, and at night its shard alight (`ember`,

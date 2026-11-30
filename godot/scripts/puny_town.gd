@@ -13,8 +13,8 @@ class_name PunyTown
 ## - the roof colour from the web's roof kind, as a fixed row shift into the
 ##   pack's colour blocks.
 ## The pack is paid and lives outside the public repository (assets/puny/
-## medieval/, fetched from the private pixelheim-assets repo); without it the
-## town keeps its old buildings.
+## medieval/, fetched from the private pixelheim-assets repo by
+## scripts/fetch-private-art.sh); the game requires it (PaidArt).
 
 const SHEET := "res://assets/puny/medieval/punyworld-atlas.png"
 const COLUMNS := 220
@@ -77,28 +77,12 @@ const EDGE_TOP := 8
 static var _tileset: TileSet
 static var _roof_light: ShaderMaterial
 static var _source: TileSetAtlasSource
-## The pack held back though it's here (the harness's `cc0`, PIX-318): the
-## run draws what a build without the private art draws.
-static var withheld := false
-
-
-static func available() -> bool:
-	return not withheld and ResourceLoader.exists(SHEET)
 
 
 ## Every building on a map: {"pieces": {cell: tile}, "decor": {cell: tile},
 ## "freed": [cells]}. `freed` are roof cells the new houses leave open (above
-## a low lean-to): they become ground. Empty when the pack is missing.
-## `style`: a settlement's own grammar (Hamlet.house_style, PIX-313).
-static func compose(grid: Dictionary, style := {}) -> Dictionary:
-	if not available():
-		return {"pieces": {}, "decor": {}, "freed": []}
-	return plan(grid, style)
-
-
-## The houses as tile ids, whether or not the pack is here to draw them
-## (what the tests check). A `style` (Hamlet.house_style, PIX-313) builds
-## them in a settlement's own grammar: its `walls` (sets of [left end,
+## a low lean-to): they become ground. A `style` (Hamlet.house_style,
+## PIX-313) builds them in a settlement's own grammar: its `walls` (sets of [left end,
 ## middle, right end] for Shade's timber frame's, one per house in turn,
 ## PIX-400; [] keeps his) or its `fronts` (a set by door, PIX-525), a
 ## `chimney` on every roof (but a house with one of the settlement's own
@@ -383,11 +367,10 @@ static func tileset() -> TileSet:
 		_source.texture = load(SHEET)
 		_source.texture_region_size = Vector2i(16, 16)
 		_tileset.add_source(_source, 0)
-		if available():
-			for tile: int in pieces():
-				var coords := Vector2i(tile % COLUMNS, tile / COLUMNS)
-				if not _source.has_tile(coords):
-					_source.create_tile(coords)
+		for tile: int in pieces():
+			var coords := Vector2i(tile % COLUMNS, tile / COLUMNS)
+			if not _source.has_tile(coords):
+				_source.create_tile(coords)
 	return _tileset
 
 

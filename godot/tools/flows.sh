@@ -118,6 +118,15 @@ case $jobs in
 		exit 2
 		;;
 esac
+# The paid packs, which the game requires: never staged, and
+# linked from the main checkout into a worktree without them, then imported.
+if [[ $list == 0 ]]; then
+	linked=$(bash tools/paid_art.sh) || exit 1
+	if [[ -n $linked ]]; then
+		echo "$linked"
+		godot --headless --audio-driver Dummy --path . --import >/dev/null 2>&1
+	fi
+fi
 # A run that never quits is killed after this many seconds (a watchdog;
 # a batch's, as many for each of its flows).
 watchdog=${FLOWS_WATCHDOG:-60}

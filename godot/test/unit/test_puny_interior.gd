@@ -1,6 +1,6 @@
 extends GutTest
 ## PunyInterior furnishes the town's rooms in Shade's Medieval Age style
-## (PIX-133). Pure tile ids, so checked without the paid pack: every room
+## (PIX-133). Pure tile ids: every room
 ## keeps its door, its walls drawn or dark, floor under everything, and
 ## furniture never shuts the way from the entrance to the door.
 
@@ -167,32 +167,16 @@ func test_rooms_have_straight_walls_and_no_lone_counter() -> void:
 
 
 ## Every fire in a built room burns (PIX-402): a FireArt flame for each
-## FIRE_TILES piece with the pack (hearths, ovens, the coal bed's middle),
-## and for each fire without it (forge stacks and, not three cold crates,
-## the coal bed's middle crate).
+## FIRE_TILES piece (hearths, ovens, the coal bed's middle).
 func test_a_built_room_has_a_flame_per_fire() -> void:
-	var withheld := PunyTown.withheld
-	for pack: bool in [true, false]:
-		PunyTown.withheld = not pack
-		if pack and not PunyTown.available():
-			continue
-		for name: String in ["town_smith", "town_inn", "town_hall"]:
-			var view := _view(name)
-			var fires: int = view.buildings.get("fires", []).size()
-			if pack:
-				var built: Dictionary = view.buildings["walls"].merged(view.buildings["pieces"], true)
-				fires = built.values().filter(func(tile: Variant) -> bool: return PunyInterior.FIRE_TILES.has(tile)).size()
-			var flames := view.props.get_children().filter(func(node: Node) -> bool:
-				return node is AnimatedSprite2D and node.sprite_frames == FireArt.frames("lick", 0))
-			assert_gt(fires, 0, "%s has a fire, the pack %s" % [name, pack])
-			assert_eq(flames.size(), fires, "%s: a flame per fire, the pack %s" % [name, pack])
-	PunyTown.withheld = withheld
-	var grid := _room("town_smith").grid
-	var coals: Array = grid.keys().filter(func(cell: Vector2i) -> bool: return grid[cell] == "coals")
-	coals.sort()
-	assert_eq(coals.size(), 3, "the smithy's coal bed")
-	var fires: Array = PunyInterior.plan_free("town_smith", grid)["fires"]
-	assert_eq(fires.filter(func(cell: Vector2i) -> bool: return cell in coals), [coals[1]], "without the pack it burns in its middle")
+	for name: String in ["town_smith", "town_inn", "town_hall"]:
+		var view := _view(name)
+		var built: Dictionary = view.buildings["walls"].merged(view.buildings["pieces"], true)
+		var fires: int = built.values().filter(func(tile: Variant) -> bool: return PunyInterior.FIRE_TILES.has(tile)).size()
+		var flames := view.props.get_children().filter(func(node: Node) -> bool:
+			return node is AnimatedSprite2D and node.sprite_frames == FireArt.frames("lick", 0))
+		assert_gt(fires, 0, "%s has a fire" % name)
+		assert_eq(flames.size(), fires, "%s: a flame per fire" % name)
 
 
 ## `map_id` drawn as a door draws it, in the tree.
