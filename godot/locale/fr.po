@@ -20381,8 +20381,8 @@ msgid "%d gold"
 msgstr "%d or"
 
 #: scripts/state/questing.gd
-msgid "%s: %d/%d %s."
-msgstr "%s : %d/%d %s."
+msgid "%s: %s, %d/%d."
+msgstr "%s : %s, %d/%d."
 
 #: scripts/state/questing.gd
 msgid "%s: ready to hand in to %s."

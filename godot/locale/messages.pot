@@ -20381,7 +20381,7 @@ msgid "%d gold"
 msgstr ""
 
 #: scripts/state/questing.gd
-msgid "%s: %d/%d %s."
+msgid "%s: %s, %d/%d."
 msgstr ""
 
 #: scripts/state/questing.gd

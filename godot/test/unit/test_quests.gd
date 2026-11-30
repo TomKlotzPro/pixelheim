@@ -44,7 +44,7 @@ func test_a_givers_first_word_accepts_their_quest() -> void:
 		"PIX-194: the task; PIX-446: what it pays, and the journal's key while its hint is unseen; PIX-471: not its story"
 	)
 	assert_eq(state.progression.quests["slime_trouble"], {"progress": 0, "done": false})
-	assert_eq(state.questing.resolve_quests("innkeeper"), "Slime Trouble: 0/3 Slimes flattened.")
+	assert_eq(state.questing.resolve_quests("innkeeper"), "Slime Trouble: Slimes flattened, 0/3.")
 	assert_eq(state.questing.resolve_quests("shopkeeper"), "", "no quest to give")
 
 
@@ -92,7 +92,7 @@ func test_turning_in_pays_and_closes_the_quest() -> void:
 func test_deliveries_count_the_pack_and_leave_it_on_turn_in() -> void:
 	state.pack.items.erase("cheese_wheel")  # the starting kit packs one
 	state.questing.resolve_quests("villager_bram")
-	assert_eq(state.questing.resolve_quests("villager_bram"), "The Cheese Run: 0/1 Cheese wheels delivered.")
+	assert_eq(state.questing.resolve_quests("villager_bram"), "The Cheese Run: Cheese wheels delivered, 0/1.")
 	state.pack.add_item("cheese_wheel", 2)
 	assert_true(Quests.is_ready(Quests.by_id("cheese_run"), state.progression.quests, state.pack.items))
 	assert_string_starts_with(state.questing.resolve_quests("villager_bram"), "Quest complete: The Cheese Run. +25 gold, +10 XP.")
