@@ -70,6 +70,9 @@ const WEB_SHARE := 0.75
 ## What the mask says of a cell beside a wall (a wall itself is 1), and the
 ## least depth a pool's cell lies at, so every pool shows water inside its
 ## foam.
+## The least open ground across and down that makes a room, in cells: a
+## passage is narrower one way (the sea cave's are two wide).
+const ROOM := 4
 const NEAR := 0.45
 const SHALLOWEST := 0.72
 ## A rail line turns only where it must: a turn costs this many steps, and
@@ -198,7 +201,7 @@ static func _hash01(cell: Vector2i, salt: int) -> float:
 ## in and out and the cells beside them, and weed at the walls' feet.
 static func _sea(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 	for cell: Vector2i in map.grid:
-		if not is_open(map, clear, cell) or _by_kept(clear, cell):
+		if not is_open(map, clear, cell) or _by_kept(clear, cell) or not pools(map, cell):
 			continue
 		var wet := noise(Vector2(cell) / WATER_SCALE, 31)
 		if wet > WATER_ABOVE:
@@ -210,6 +213,33 @@ static func _sea(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 			if _hash01(cell, 7) < WEED_SHARE:
 				out["faces"][cell] = _piece("art", "weed_a" if _hash01(cell, 8) < 0.5 else "weed_b", "weed")
 				_count(out, "weed")
+
+
+## Whether a pool may lie on `cell` (PIX-571: the pool by the sea cave's way
+## in ran up through the doorway into the passage, across the room's wall,
+## a torch at its rim): a pool keeps to a room, so neither `cell` nor any
+## cell round it (its shore wanders half a cell off its own) is a passage's
+## (open ground under ROOM cells across, or down), and none is a torch.
+static func pools(map: MapData, cell: Vector2i) -> bool:
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			var at := cell + Vector2i(dx, dy)
+			if String(map.grid.get(at, "")) == "lamp":
+				return false
+			if not PunyDungeon._solid(map.grid, at) and mini(_open_run(map, at, Vector2i.RIGHT), _open_run(map, at, Vector2i.DOWN)) < ROOM:
+				return false
+	return true
+
+
+## How many cells of open ground run through `cell` along `step`, both ways.
+static func _open_run(map: MapData, cell: Vector2i, step: Vector2i) -> int:
+	var run := 1
+	for way: Vector2i in [step, -step]:
+		var at := cell + way
+		while not PunyDungeon._solid(map.grid, at):
+			run += 1
+			at += way
+	return run
 
 
 ## Whether a kept-clear cell (a way, a chest) stands beside `cell`.

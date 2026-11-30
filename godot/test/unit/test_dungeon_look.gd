@@ -100,6 +100,22 @@ func test_dressing_a_floor_leaves_its_map_as_it_was() -> void:
 		assert_eq(map.covered, covered, "%s's blockers" % map.id)
 
 
+## PIX-571: the pool by the sea cave's way in ran up through the doorway into
+## the passage, a torch at its rim. A pool keeps to a room, a cell clear of
+## any passage and of every torch.
+func test_the_seas_pools_keep_to_the_rooms_and_off_the_torches() -> void:
+	for map: MapData in _floors():
+		if DungeonLook.of(map.id) != "sea":
+			continue
+		var water: Dictionary = DungeonLook.plan(map)["water"]
+		for cell: Vector2i in water:
+			assert_true(DungeonLook.pools(map, cell), "%s: a pool at %s" % [map.id, cell])
+	var first := MapData.load_by_id("seacave")
+	for cell: Vector2i in [Vector2i(7, 20), Vector2i(8, 21), Vector2i(8, 22), Vector2i(9, 22)]:
+		assert_false(DungeonLook.pools(first, cell), "the passage, its mouth and the torch's foot at %s" % cell)
+	assert_true(DungeonLook.pools(first, Vector2i(6, 24)), "the room's own floor")
+
+
 func test_what_lies_flat_lies_on_open_floor_off_the_ways() -> void:
 	for map: MapData in _floors():
 		var chests := Interactables.chests_on(map.id).map(func(chest: Dictionary) -> Vector2i: return Vector2i(int(chest["x"]), int(chest["y"])))
