@@ -19,6 +19,11 @@ var owner: GameStateScript
 ## whoever listens to `dialogue_closed`: a story left on its first line
 ## isn't told. Not saved.
 var heard_out := true
+## The quest whose thanks are the last line of the talk in hand (PIX-571;
+## Interaction.talk sets it, DialogueBox clears it when that line was never
+## shown), so the plate at its close doesn't say them again; any other
+## hand-in's plate has them. Not saved.
+var thanked := ""
 
 
 ## What each accepted delivery had at the last look (PIX-206), so a pickup
@@ -43,6 +48,17 @@ func quest_on_offer(giver_id: String) -> Dictionary:
 		if entry.get("done", false):
 			continue
 		return quest if entry.is_empty() and quest_open(quest) else {}
+	return {}
+
+
+## The quest `giver_id` takes back as this talk closes (resolve_quests: the
+## first not done, its goal met), or {}: one that ends in a choice asks it
+## instead (PIX-192).
+func quest_to_hand_in(giver_id: String) -> Dictionary:
+	for quest: Dictionary in Quests.for_giver(giver_id):
+		if owner.progression.quests.get(quest["id"], {}).get("done", false):
+			continue
+		return quest if not quest.has("choice") and Quests.is_ready(quest, owner.progression.quests, owner.pack.items) else {}
 	return {}
 
 
@@ -193,7 +209,12 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			if gold > 0:
 				paid.append("+" + Text.t("%d gold") % gold)
 			paid.append("+" + Text.t("%d XP") % int(reward["xp"]))
-			var done := Text.t("Quest complete: %s. %s. \u201c%s\u201d") % [quest["name"], ", ".join(paid), quest["completed"]]
+			# The thanks are the talk's (PIX-571: the plate alone had them, under
+			# the giver's idle lines); the plate keeps them only when the talk
+			# didn't show them (`thanked`: Maren's relic story, a settler's).
+			var done := Text.t("Quest complete: %s. %s.") % [quest["name"], ", ".join(paid)]
+			if thanked != quest["id"]:
+				done = Text.t("Quest complete: %s. %s. \u201c%s\u201d") % [quest["name"], ", ".join(paid), quest["completed"]]
 			return done + ("\n" + level_line if level_line != "" else "")
 		# The label as written (PIX-567), right after the colon where its
 		# capital reads (lower-cased it read "seam warden laid low"; after the

@@ -82,6 +82,77 @@ func test_the_pass_fades_the_tag_and_keeps_numbers_off_the_hero() -> void:
 	assert_eq(foe.level_tag.modulate.a, 1.0, "and back")
 
 
+## A camera that shows what lies left of `edge` and nothing past it.
+class EdgeCamera extends CameraRig:
+	var edge := 0.0
+
+	func in_view(at: Vector2, _margin := 0.0) -> bool:
+		return at.x <= edge
+
+
+## PIX-571: a pack in a file, an orc's 81 came up over the orc behind it and
+## read as that one's; and at the view's edge a fireball's number stepped
+## aside off the screen, so the hit showed none. A blow's number rises by
+## the foe it hit, never over another, and where the camera shows it.
+func test_a_number_keeps_by_its_own_foe_and_on_the_screen() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	world.camera_rig.free()
+	var rig := EdgeCamera.new()
+	rig.camera = autofree(Camera2D.new())
+	rig.edge = 10000.0
+	world.camera_rig = rig
+	world.fx.world = world
+	world.player.global_position = Vector2(100, 400)
+	var hit := Node2D.new()
+	var behind := Node2D.new()
+	for foe: Node2D in [hit, behind]:
+		add_child_autofree(foe)
+		foe.add_to_group("mobs")
+	hit.global_position = Vector2(200, 200)
+	behind.global_position = Vector2(200, 200 - TILE)
+	world.fx.float_number(81, hit.global_position + Vector2(0, -18), Color.WHITE, false, hit)
+	var number: Rect2 = world.fx.shown()[0]
+	var other := Rect2(behind.global_position + Foes.HERO.position, Foes.HERO.size)
+	var path := number.grow_individual(0.0, WorldFx.NUMBER_RISE, 0.0, 0.0)
+	assert_false(path.intersects(other), "%s never rises over the foe behind %s" % [number, other])
+	assert_lt(absf(number.get_center().x - hit.global_position.x), 1.5 * TILE, "by the foe it hit")
+	assert_gt(number.end.y, hit.global_position.y - 2.0 * TILE, "and no higher than its head")
+	# The view ends just right of the foes: the number takes the left.
+	# (In another colour: one of its own would count up where the 81 stands.)
+	behind.global_position = Vector2(400, 200 - TILE)
+	hit.global_position = Vector2(400, 200)
+	rig.edge = 408.0
+	world.fx.float_number(40, hit.global_position + Vector2(0, -18), Color.YELLOW, false, hit)
+	var seen: Rect2 = world.fx.shown()[1]
+	assert_lte(seen.end.x, rig.edge, "%s on the screen" % seen)
+
+
+## PIX-571: with no side free (the hero at one, the view's end at the other)
+## under a pack's marks, the number stood three cells over the foe it hit.
+## It steps up NUMBER_LIFT at most and shows there, by its foe.
+func test_a_number_with_no_room_stays_by_its_foe() -> void:
+	var fx := WorldFx.new()
+	add_child_autofree(fx)
+	var foe := Vector2(200, 200)
+	# Marks and figures everywhere over it and at its sides.
+	fx.keep_clear([] as Array[Rect2], [] as Array[Rect2], [Rect2(140, 100, 120, 100)] as Array[Rect2])
+	fx.float_number(68, foe + Vector2(0, -18), Color.WHITE, false, autofree(Node.new()))
+	var number: Rect2 = fx.shown()[0]
+	assert_gte(number.position.y, foe.y - 18.0 - WorldFx.NUMBER_LIFT - 1.0, "%s by its foe, not cells above it" % number)
+
+
+## PIX-571: a foe falling is no figure a number must keep off.
+func test_a_number_does_not_avoid_a_dying_foe() -> void:
+	var fx := WorldFx.new()
+	add_child_autofree(fx)
+	var foe: Enemy = await _foe(Vector2(200, 200))
+	var hit: Node = autofree(Node.new())
+	assert_eq(fx._others(hit).size(), 1, "a standing foe is kept off")
+	foe.dying = true
+	assert_eq(fx._others(hit), [] as Array[Rect2], "a dying one isn't")
+
+
 ## A foe's tag as Enemy lays it out, over its head: the foe's feet at `at`.
 func _tag(at: Vector2) -> Rect2:
 	return Rect2(at.x - 10.0, at.y - 18.0 - 9.0, 20.0, 9.0)

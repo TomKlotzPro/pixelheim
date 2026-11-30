@@ -78,11 +78,17 @@ func test_turning_in_pays_and_closes_the_quest() -> void:
 		_slay("slime")
 	var gold: int = state.pack.gold
 	var xp: int = state.hero.xp
+	# PIX-571: the giver says their thanks in the hand-in talk, not their
+	# idle lines, and the plate after it (`thanked`) is the quest's name and
+	# its pay.
+	state.questing.thanked = "slime_trouble"
+	assert_eq(state.questing.quest_to_hand_in("innkeeper")["completed"], "The stores thank you. So does my nose. Here\u00a0- you've earned it.")
 	assert_eq(
 		state.questing.resolve_quests("innkeeper"),
-		"Quest complete: Slime Trouble. +60 gold, +20 XP. \u201cThe stores thank you. So does my nose. Here\u00a0- you've earned it.\u201d",
+		"Quest complete: Slime Trouble. +60 gold, +20 XP.",
 		"the reward, said (PIX-294: three slimes and the reward no longer make a level)"
 	)
+	assert_true(state.questing.quest_to_hand_in("innkeeper").is_empty(), "handed in: the next talk is their own lines")
 	assert_eq(state.pack.gold, gold + 60)
 	assert_eq(state.hero.xp, xp + 20, "xp paid")
 	assert_true(state.progression.quests["slime_trouble"]["done"])
@@ -96,7 +102,8 @@ func test_deliveries_count_the_pack_and_leave_it_on_turn_in() -> void:
 	assert_eq(state.questing.resolve_quests("villager_bram"), "The Cheese Run: Cheese wheels delivered, 0/1.")
 	state.pack.add_item("cheese_wheel", 2)
 	assert_true(Quests.is_ready(Quests.by_id("cheese_run"), state.progression.quests, state.pack.items))
-	assert_string_starts_with(state.questing.resolve_quests("villager_bram"), "Quest complete: The Cheese Run. +25 gold, +10 XP.")
+	# No talk said the thanks: they are on the plate.
+	assert_string_starts_with(state.questing.resolve_quests("villager_bram"), "Quest complete: The Cheese Run. +25 gold, +10 XP. \u201c")
 	assert_eq(state.pack.items.get("cheese_wheel", 0), 1, "one wheel handed over")
 
 

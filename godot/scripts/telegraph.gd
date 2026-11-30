@@ -106,6 +106,28 @@ static func band(from: Vector2, toward: Vector2, length: float, width: float) ->
 	return PackedVector2Array([from + across, from + tip + across, from + tip - across, from - across])
 
 
+## A band as `band` gives it, moved sideways until it lies beside `figure`,
+## `air` apart, the shorter way (PIX-571, Tom's call: under clear warnings
+## the bite's striped plate lay over the hero's body; it is drawn beside
+## them, never over them). One already clear of the figure stays.
+static func band_beside(from: Vector2, toward: Vector2, length: float, width: float, figure: Rect2, air := 2.0) -> PackedVector2Array:
+	var shape := band(from, toward, length, width)
+	var across := (shape[0] - shape[3]).normalized()
+	var low := INF
+	var high := -INF
+	for corner: Vector2 in [figure.position, Vector2(figure.end.x, figure.position.y), figure.end, Vector2(figure.position.x, figure.end.y)]:
+		var off := (corner - from).dot(across)
+		low = minf(low, off)
+		high = maxf(high, off)
+	var half := width / 2.0 + air
+	if low >= half or high <= -half:
+		return shape
+	var shift := high + half if high + half <= half - low else low - half
+	for i in shape.size():
+		shape[i] += across * shift
+	return shape
+
+
 ## Whether the hero stands in a struck shape.
 static func catches(world: World, shape: PackedVector2Array) -> bool:
 	var player: Player = world.player

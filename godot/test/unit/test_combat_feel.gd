@@ -57,6 +57,22 @@ func test_a_band_and_a_circle_catch_what_stands_in_them() -> void:
 	assert_false(Geometry2D.is_point_in_polygon(Vector2(90, 50), ring))
 
 
+## PIX-571 (Tom's call): under clear warnings the bite's striped plate lay
+## over the hero's body. It lies beside them, whichever way the bite comes.
+func test_a_bites_band_lies_beside_the_hero_never_over_them() -> void:
+	var hero := Vector2(200, 200)
+	var figure := Rect2(hero + Foes.HERO.position, Foes.HERO.size)
+	for way: Vector2 in [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN, Vector2(1, 1), Vector2(-1, 0.4)]:
+		var foe := hero + way.normalized() * 16.0
+		var plain := Telegraph.band(foe, hero, 27.0, 12.0)
+		var band := Telegraph.band_beside(foe, hero, 27.0, 12.0, figure)
+		assert_false(Geometry2D.intersect_polygons(band, PackedVector2Array([figure.position, Vector2(figure.end.x, figure.position.y), figure.end, Vector2(figure.position.x, figure.end.y)])).size() > 0, "%s: off the hero's figure" % way)
+		assert_lt(band[0].distance_to(plain[0]), 24.0, "%s: beside them, not far off" % way)
+		assert_almost_eq(band[0].distance_to(band[1]), 27.0, 0.01, "%s: as long as the bite reaches" % way)
+	var far := Telegraph.band_beside(hero + Vector2(0, 60), hero + Vector2(100, 60), 27.0, 12.0, figure)
+	assert_eq(far, Telegraph.band(hero + Vector2(0, 60), hero + Vector2(100, 60), 27.0, 12.0), "one clear of them stays where it lands")
+
+
 func test_the_dodge_has_a_key_and_trades_it_when_rebound() -> void:
 	assert_eq(Controls.key_for("dodge", {}), KEY_SHIFT)
 	var swapped := Controls.rebind({}, "dodge", KEY_J)

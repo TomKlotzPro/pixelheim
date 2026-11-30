@@ -709,12 +709,10 @@ func field_hudclash() -> String:
 		return ""
 	if hud.boss_bar.showing():
 		shown.append(["bar", hud.boss_bar.plate.get_global_rect()])
-	# The objective's line gives way to a message where it stands; on the
-	# Night of Ash both show, the message over the line (PIX-537).
-	var plate_up := messages.message_box.modulate.a > 0.0
-	if plate_up:
+	# A message stands over the objective's line, both showing (PIX-571).
+	if messages.message_box.modulate.a > 0.0:
 		shown.append(["plate", messages.message_box.get_global_rect()])
-	if hud.objective_box.modulate.a > 0.0 and (not plate_up or Prologue.line_stays(GameState.progression.prologue)):
+	if hud.objective_box.modulate.a > 0.0:
 		shown.append(["next", hud.objective_box.get_global_rect()])
 	shown.append(["hero", hud.hero_on_screen()])
 	var clashes: PackedStringArray = []
@@ -844,6 +842,13 @@ func field_next() -> String:
 	if GameState.progression.prologue != Prologue.DONE:
 		return ""
 	return String(MainQuest.next_step(GameState.progression, GameState.settlement).get("id", ""))
+
+
+func field_nextline() -> String:
+	if world.messages.message_box.modulate.a <= 0.0:
+		return ""
+	var box: Control = world.hud.objective_box
+	return "shown" if box.visible and box.get_meta("fading_to", 0.0) > 0.0 else "faded"
 
 
 func field_nightline() -> String:

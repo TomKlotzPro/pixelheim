@@ -54,7 +54,9 @@ func test_askes_chain_ends_in_lianes_lantern() -> void:
 	assert_string_contains(state.questing.resolve_quests("frost_aske"), "Liane's Lantern")
 	state.spoils.defeat_monster(Hunts.fighter("rimefang"), "icecave_glass", "", 14)
 	assert_eq(int(state.pack.items.get("lianes_lantern", 0)), 1, "the relic is the hero's")
-	assert_string_contains(state.questing.resolve_quests("frost_aske"), "the way she went")
+	# Their thanks are the hand-in talk's words (PIX-571), the plate its pay.
+	assert_string_contains(state.questing.quest_to_hand_in("frost_aske")["completed"], "the way she went")
+	assert_string_contains(state.questing.resolve_quests("frost_aske"), "Quest complete")
 	assert_eq(int(state.pack.items.get("lianes_lantern", 0)), 1, "and stays the hero's")
 
 

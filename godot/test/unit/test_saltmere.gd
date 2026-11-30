@@ -41,7 +41,9 @@ func test_wennas_chain_ends_in_tams_ladle() -> void:
 	assert_string_contains(state.questing.resolve_quests("saltmere_wenna"), "The Tidecaller")
 	state.spoils.defeat_monster(Hunts.fighter("tidecaller"), "seacave", "", 4)
 	assert_eq(int(state.pack.items.get("tams_ladle", 0)), 1, "the relic is the hero's")
-	assert_string_contains(state.questing.resolve_quests("saltmere_wenna"), "Tam's")
+	# Their thanks are the hand-in talk's words (PIX-571), the plate its pay.
+	assert_string_contains(state.questing.quest_to_hand_in("saltmere_wenna")["completed"], "Tam's")
+	assert_string_contains(state.questing.resolve_quests("saltmere_wenna"), "Quest complete")
 	assert_eq(int(state.pack.items.get("tams_ladle", 0)), 1, "and stays the hero's")
 
 

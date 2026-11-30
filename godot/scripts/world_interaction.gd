@@ -398,6 +398,7 @@ func _open_stall(shop_id: String, greeting := "") -> void:
 
 func talk(npc: Dictionary) -> void:
 	var box := preload("res://scripts/dialogue_box.gd").new()
+	GameState.questing.thanked = ""
 	# On the night of the fire the survivors say only the night's lines, their
 	# scene on their own step (PIX-426), and on the Night of Bells everyone
 	# theirs (PIX-253 step 9).
@@ -491,6 +492,13 @@ func talk(npc: Dictionary) -> void:
 		if not told.is_empty():
 			npc = npc.duplicate()
 			npc["lines"] = told["lines"]
+			# What she takes back as this talk closes (the four relics, after
+			# Liane's story) she thanks the hero for at its end (PIX-571: the
+			# plate had dropped her thanks and this talk never said them).
+			var due := GameState.questing.quest_to_hand_in("elder")
+			if not due.is_empty():
+				npc["lines"] = Array(told["lines"]) + [due["completed"]]
+				GameState.questing.thanked = due["id"]
 			GameState.dialogue_closed.connect(func(_who: String) -> void:
 				if GameState.questing.heard_out:
 					GameState.mark_seen(told["id"]), CONNECT_ONE_SHOT)
@@ -552,6 +560,14 @@ func talk(npc: Dictionary) -> void:
 	if not offer.is_empty() and String(offer.get("accepted", "")) != "":
 		npc = npc.duplicate()
 		npc["lines"] = npc["lines"] + [offer["accepted"]]
+	# One handed their quest says their thanks, and only that (PIX-571: Sela
+	# took the slimes' proof on « Ten gold for a bed... », Bram his cheese on
+	# the wolf's tale, the thanks left to the plate).
+	var handed := GameState.questing.quest_to_hand_in(npc["id"])
+	if not handed.is_empty():
+		npc = npc.duplicate()
+		npc["lines"] = [handed["completed"]]
+		GameState.questing.thanked = handed["id"]
 	box.npc = npc
 	world.add_child(box)
 
@@ -620,7 +636,7 @@ func open_chest(chest: Dictionary) -> void:
 	sprite.texture = MapView.treasure_texture(chest, true)
 	Sound.play("chest_open")
 	# What it held rises out of it (PIX-245).
-	world.fx.show_gains(result["gains"], MapView.center(Vector2i(int(chest["x"]), int(chest["y"]))) + WorldFx.OVER_THING)
+	world.fx.show_gains(result["gains"], MapView.center(Vector2i(int(chest["x"]), int(chest["y"]))) + WorldFx.OVER_THING, true, true)
 
 
 ## The fires beat (PIX-197): the well fills a bucket; a burning home beside
