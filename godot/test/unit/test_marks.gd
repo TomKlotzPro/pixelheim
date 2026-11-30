@@ -94,7 +94,9 @@ func test_the_three_are_told_apart() -> void:
 	assert_lt(drawn.call(talk[-1]), drawn.call(talk[5]), "a pin's tail under the bubble")
 	assert_eq(String(talk[-1]).find("o"), 4, "its tip under the middle")
 	var burst: Array = Marks.BURST
-	assert_eq([String(burst[6])[0], String(burst[0]).find("o"), String(burst[1])[2]], ["o", 6, "o"], "spikes left, up and at the corner")
+	assert_eq([String(burst[4])[0], String(burst[0]).find("o"), String(burst[1])[1]], ["o", 4, "o"], "spikes left, up and at the corner")
+	# PIX-571: a pack's marks hid the foes behind them at fourteen pixels.
+	assert_lte(burst.size(), 10, "smaller than a head")
 	assert_ne(talk.size(), burst.size(), "not the same size either")
 
 

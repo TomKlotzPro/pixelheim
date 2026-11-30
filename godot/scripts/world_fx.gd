@@ -83,6 +83,11 @@ var _figures: Array[Rect2] = []
 ## there (PIX-340, keep_clear), this far apart, at most this far.
 const SLOT_MARGIN := 1.0
 const MOST_LIFT := 36.0
+## A blow's number on a foe steps up this far at most: over its own tag and
+## no further (PIX-571: with no side free, at the view's edge under a pack's
+## marks, it stood three cells over the foe it hit, among the others). Past
+## that it shows where it is, drawn over the tags and the marks.
+const NUMBER_LIFT := 12.0
 ## A big word keeps this much air (PIX-515: a blow's grey number touched
 ## LEVEL UP's underside).
 const BIG_MARGIN := 4.0
@@ -202,7 +207,7 @@ func keep_clear(reserved: Array[Rect2], over: Array[Rect2] = [], figures: Array[
 		var rect := _drawn(word)
 		rect.position.y += lifted
 		var margin := BIG_MARGIN if word.has_meta("big") else SLOT_MARGIN
-		lifted = minf(TextBudget.rise(taken, rect.grow_individual(SIDE_AIR, 0.0, SIDE_AIR, 0.0), margin, lifted, MOST_LIFT), TextBudget.room_under(over, rect, SLOT_MARGIN))
+		lifted = minf(TextBudget.rise(taken, rect.grow_individual(SIDE_AIR, 0.0, SIDE_AIR, 0.0), margin, lifted, float(word.get_meta("most", MOST_LIFT))), TextBudget.room_under(over, rect, SLOT_MARGIN))
 		(stand as Node2D).position.y = -lifted
 		rect.position.y -= lifted
 		# With its air, for the words after it.
@@ -218,12 +223,17 @@ func keep_clear(reserved: Array[Rect2], over: Array[Rect2] = [], figures: Array[
 ## nearest place its whole rise is clear of everything; with none, where it
 ## was (keep_clear steps it up), or the far side at ASIDE_MOST when that
 ## step would end over the hero's head.
-func step_aside(label: Label) -> void:
+## Another foe standing where it would rise sends it to the side too
+## (PIX-571: a pack in a file, an orc's 81 came up over the orc behind and
+## read as that one's), and no side is a place the camera doesn't show (the
+## hero at the view's edge, a fireball's number stepped aside off the
+## screen: every hit shows its number).
+func step_aside(label: Label, who: Object = null) -> void:
 	var ink := _ink(label)
 	var rect := Rect2(label.position + ink.position, ink.size)
-	var floats := shown() + _figures
+	var floats := shown() + _figures + _others(who)
 	# Where it would go: up clear of the tags, then its rise.
-	var lifted := TextBudget.rise(_reserved, rect, SLOT_MARGIN, 0.0, MOST_LIFT)
+	var lifted := TextBudget.rise(_reserved, rect, SLOT_MARGIN, 0.0, NUMBER_LIFT)
 	var path := rect.grow_individual(SIDE_AIR, NUMBER_RISE, SIDE_AIR, 0.0).grow(SLOT_MARGIN)
 	var over := Rect2(path.position - Vector2(0, lifted), path.size)
 	if not floats.any(func(other: Rect2) -> bool: return other.intersects(over)):
@@ -234,7 +244,7 @@ func step_aside(label: Label) -> void:
 	while off <= ASIDE_MOST:
 		for side: float in [away, -away]:
 			var there := Rect2(path.position + Vector2(side * off, ASIDE_DROP), path.size)
-			if not floats.any(func(other: Rect2) -> bool: return other.intersects(there)):
+			if _seen(there) and not floats.any(func(other: Rect2) -> bool: return other.intersects(there)):
 				label.position += Vector2(side * off, ASIDE_DROP)
 				return
 		off += 2.0
@@ -243,6 +253,25 @@ func step_aside(label: Label) -> void:
 	# over their head.
 	if not _figures.is_empty() and _figures[0].intersects(over.grow_individual(0.0, MOST_LIFT, 0.0, 0.0)):
 		label.position += Vector2(away * ASIDE_MOST, ASIDE_DROP)
+
+
+## The figures of the foes about, but `who`'s own (Foes.HERO about their
+## feet, as the hero's): where another's number never comes up.
+func _others(who: Object) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	if who == null or not is_inside_tree():
+		return out
+	for foe: Node in get_tree().get_nodes_in_group("mobs"):
+		if foe != who and foe is Node2D and not foe.is_queued_for_deletion():
+			out.append(Rect2((foe as Node2D).global_position + Foes.HERO.position, Foes.HERO.size))
+	return out
+
+
+## Whether the camera shows all of `rect` (no world, a test's: it does).
+func _seen(rect: Rect2) -> bool:
+	if world == null or world.camera_rig == null or world.camera_rig.camera == null:
+		return true
+	return world.camera_rig.in_view(rect.position) and world.camera_rig.in_view(rect.end)
 
 
 ## What rises over the world now, where it's drawn: each win whole, then
@@ -383,12 +412,15 @@ func float_number(value: int, at: Vector2, color: Color, crit := false, who: Obj
 	label.z_index = Foes.OVER_TAGS + (1 if crit else 0)
 	# Counting up where the number it takes over began (PIX-515: placed
 	# anew, it went from one side of its foe to the other at every blow).
+	# The hero's own (a blow taken, a heal) belongs over their head.
+	var on_foe := world == null or who != world.player
+	if on_foe:
+		label.set_meta("most", NUMBER_LIFT)
 	if joined:
 		var spot: Vector2 = last["spot"]
 		label.position = Vector2(Ink.centred(_ink(label), spot.x), spot.y)
-	# The hero's own (a blow taken, a heal) belongs over their head.
-	elif world == null or who != world.player:
-		step_aside(label)
+	elif on_foe:
+		step_aside(label, who)
 	_stand(label)
 	if key != "":
 		_numbers[key] = {"word": label, "value": value, "crit": crit, "at": now, "spot": Vector2(label.position.x + _ink(label).get_center().x, label.position.y)}
@@ -464,7 +496,10 @@ func level_up_burst() -> void:
 ## fight too (PIX-343: Tom liked seeing the gold come; v0.256 held it to the
 ## fight's end), stepped up clear of the pack's tags (keep_clear). Not
 ## `tallied` when it is a share of a win already counted (burst_gains).
-func show_gains(gains: Dictionary, at: Vector2, tallied := true) -> void:
+## `at_once` for what no blow's number comes before (a chest opened): its
+## rows come in as E is pressed, not GAIN_FIRST later (PIX-571: a camp's
+## chest read as paying its 30 gold with no word, the float a moment late).
+func show_gains(gains: Dictionary, at: Vector2, tallied := true, at_once := false) -> void:
 	if Gains.is_empty(gains):
 		return
 	if tallied:
@@ -488,7 +523,7 @@ func show_gains(gains: Dictionary, at: Vector2, tallied := true) -> void:
 		box.position = (at - Vector2(0, GAIN_STILL_LIFT if GameState.settings.reduce_motion else 0.0)).round()
 		box.z_index = Foes.OVER_TAGS
 		add_child(box)
-		win = {"box": box, "at": at, "joined": now, "gains": Gains.none(), "rows": {}, "fresh": true, "tween": null}
+		win = {"box": box, "at": at, "joined": now, "gains": Gains.none(), "rows": {}, "fresh": not at_once, "tween": null}
 		_rising.append(win)
 	win["joined"] = now
 	Gains.merge(win["gains"], gains)

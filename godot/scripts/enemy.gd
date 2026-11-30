@@ -764,7 +764,8 @@ func _tell_bite(toward: Vector2) -> void:
 	tell.tween_property(sprite, "skew", 0.0, tell_left * 0.4)
 	Sound.play("tell")
 	if GameState.settings.clear_warnings:
-		_tell_mark = Telegraph.mark(world, Telegraph.band(global_position, global_position + toward, bite_lands(toward), 12.0), tell_left, Callable(), false)
+		var hero := Rect2(world.player.global_position + Foes.HERO.position, Foes.HERO.size)
+		_tell_mark = Telegraph.mark(world, Telegraph.band_beside(global_position, global_position + toward, bite_lands(toward), 12.0, hero), tell_left, Callable(), false)
 
 
 ## Whether it takes a place in the ring round the hero (PIX-377,

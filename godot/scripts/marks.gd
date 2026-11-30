@@ -62,22 +62,20 @@ const TALK_TONES := {
 	"waiting": {"o": UiStyle.NIGHT, "L": UiStyle.CREAM, "F": UiStyle.DUSK, "S": UiStyle.RIM, "i": UiStyle.FADED},
 }
 ## The danger mark: R the burst's red, its spikes the four ways and the
-## corners between, the "!" in its middle columns.
+## corners between, the "!" in its middle columns. Ten pixels, smaller than
+## a head (PIX-571: at fourteen a waking pack's were each as big as an orc's
+## head and hid the foes standing behind them).
 const BURST := [
-	"......oo......",
-	"..o..oLLo..o..",
-	".oLooLRRSooSo.",
-	"..oLLRRRRSSo..",
-	"..oLRRiiRRSo..",
-	".ooLRRiiRRSoo.",
-	"oLLRRRiiRRRSSo",
-	"oSLRRRiiRRRSSo",
-	".ooLRRRRRRSoo.",
-	"..oLRRiiRRSo..",
-	"..oSSRRRRSSo..",
-	".oSooSRRSooSo.",
-	"..o..oSSo..o..",
-	"......oo......",
+	"....oo....",
+	".o.oLLo.o.",
+	"..oLRRSo..",
+	".oLRiiRSo.",
+	"oLRRiiRRSo",
+	"oSRRiiRRSo",
+	".oSRRRRSo.",
+	"..oSiiSo..",
+	".o.oSSo.o.",
+	"....oo....",
 ]
 ## The charge's red, or the fright's cold blue (Juice's, with its drop of
 ## sweat beside it).

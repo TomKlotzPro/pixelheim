@@ -24,6 +24,21 @@ func _texts(gains: Dictionary) -> Array:
 	return Gains.rows(gains).map(func(row: Dictionary) -> String: return row["text"])
 
 
+## PIX-571: a camp's chest read as paying its 30 gold with no word: its
+## float waited GAIN_FIRST, a blow's number's time, with no blow before it.
+## What a chest holds comes up as E is pressed.
+func test_a_chests_find_floats_at_once() -> void:
+	var fx := WorldFx.new()
+	add_child_autofree(fx)
+	var gold := Gains.none()
+	gold["gold"] = 30
+	for at_once: bool in [false, true]:
+		fx.show_gains(gold, Vector2(100 + (400 if at_once else 0), 50), true, at_once)
+		var row: Node2D = (fx._rising[-1]["box"] as Node).get_child(0)
+		(row.get_meta("tween") as Tween).custom_step(0.12)
+		assert_eq(row.modulate.a, 1.0 if at_once else 0.0, "at once: %s" % at_once)
+
+
 ## The purse is one line (PIX-340: a kill's gold and XP stood one over the
 ## other among the pack's tags): "+5 gold · +12 XP", then each item.
 func test_a_win_reads_its_purse_on_one_line_then_each_item() -> void:
