@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "0.413.0",
+      "date": "2026-11-30",
+      "codename": "Round the Corner",
+      "notes": [
+        "Caught on a wall's corner a pixel or two off a passage, the hero steps across it and walks on, as in the Sea Cave's first passage"
+      ]
+    },
+    {
       "version": "0.412.0",
       "date": "2026-11-27",
       "codename": "Where It Grows",

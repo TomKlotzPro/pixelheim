@@ -224,6 +224,88 @@ func _way_back(map: MapData, arrival: Vector2i, from_id: String) -> Vector2i:
 	return back
 
 
+## Whether feet at `box` stand on a cell of `map` that blocks.
+func _on_wall(map: MapData, box: Rect2) -> bool:
+	for y in range(floori(box.position.y / 16.0), ceili(box.end.y / 16.0)):
+		for x in range(floori(box.position.x / 16.0), ceili(box.end.x / 16.0)):
+			if not map.is_walkable(Vector2i(x, y)):
+				return true
+	return false
+
+
+## PIX-568: wherever a blow or a walk leaves the hero, pixel by pixel, on a
+## floor of passages a cell wide and walls' corners: stopped against a wall
+## with open floor half their feet or less to the side, they are stepped
+## across to it, from above as from below; and a step across never goes
+## through a wall, and from it the whole cell ahead is clear.
+func test_a_hero_by_a_wall_s_corner_walks_on_every_way_that_is_open() -> void:
+	var cave := _map([
+		"#######",
+		"#__#__#",
+		"#_____#",
+		"##_#_##",
+		"#_____#",
+		"#__#__#",
+		"#######",
+	])
+	var feet := Rect2(Player.BODY_AT - Player.BODY / 2.0, Player.BODY)
+	var caught := 0
+	for y in range(16, 96):
+		for x in range(16, 96):
+			var at := Vector2(x, y)
+			var stood := Rect2(at + feet.position, feet.size)
+			if _on_wall(cave, stood):
+				continue
+			for way: Vector2i in Ways.STEPS:
+				var slip := Ways.past_corner(cave, at, way, feet)
+				var side := Vector2(absi(way.y), absi(way.x))
+				# The lane the feet can reach says what is open, not the
+				# hero's own cell: stuck, and free a few pixels to the side.
+				var reach := 0
+				if _on_wall(cave, Rect2(stood.position + Vector2(way), feet.size)):
+					for by in range(1, int(feet.size.dot(side) / 2.0) + 1):
+						for to: int in [-by, by]:
+							var beside := Rect2(stood.position + side * to, feet.size)
+							if reach == 0 and not _on_wall(cave, stood.merge(beside)) and not _on_wall(cave, Rect2(beside.position + Vector2(way), feet.size)):
+								reach = to
+				if reach != 0:
+					caught += 1
+					assert_eq(slip, side * reach, "%s %s: stuck on a corner beside open floor" % [at, way])
+				if slip == Vector2.ZERO:
+					continue
+				if absf(slip.dot(Vector2(way))) > 0.0 or slip.length() > feet.size.dot(side) / 2.0:
+					fail_test("%s %s: a step of %s is no slip past a corner" % [at, way, slip])
+					return
+				# As far on as the cell ahead goes, whatever lies past it.
+				var cell := Vector2i((at / 16.0).floor())
+				var lane := Rect2(Vector2(cell * 16), Vector2(16, 16)).merge(Rect2(Vector2((cell + way) * 16), Vector2(16, 16))).grow_individual(absi(way.y) * 16, absi(way.x) * 16, absi(way.y) * 16, absi(way.x) * 16)
+				var on := Rect2(stood.position + slip, feet.size).merge(Rect2(stood.position + slip + Vector2(way * 16), feet.size)).intersection(lane)
+				if _on_wall(cave, stood.merge(Rect2(stood.position + slip, feet.size))) or _on_wall(cave, on):
+					fail_test("%s %s: stuck (step %s)" % [at, way, slip])
+					return
+	assert_gt(caught, 100, "and corners did catch feet on this floor")
+
+
+## The ticket's place: the Sea Cave's first passage runs east from (11, 25)
+## with wall under it at (11, 26); a hero in (10, 25) a pixel or two low
+## steps back up by as much, and one who fits it steps nowhere.
+func test_the_sea_cave_s_first_passage_lets_a_hero_two_pixels_low_in() -> void:
+	var cave := MapData.load_by_id("seacave")
+	var feet := Rect2(Player.BODY_AT - Player.BODY / 2.0, Player.BODY)
+	var at := MapView.center(Vector2i(10, 25)) + Vector2(1, 0)
+	assert_eq(Ways.past_corner(cave, at, Vector2i.RIGHT, feet), Vector2.ZERO, "at the row's middle the feet fit")
+	assert_eq(Ways.past_corner(cave, at + Vector2(0, 1), Vector2i.RIGHT, feet), Vector2.ZERO, "and a pixel low, flush with the wall's top")
+	assert_eq(Ways.past_corner(cave, at + Vector2(0, 3), Vector2i.RIGHT, feet), Vector2(0, -2), "two pixels over it: back up by two")
+	assert_eq(Ways.past_corner(cave, at + Vector2(0, 3), Vector2i.LEFT, feet), Vector2.ZERO, "walking away from it, nothing")
+	assert_eq(Ways.past_corner(cave, at + Vector2(0, 3), Vector2i.DOWN, feet), Vector2.ZERO, "nor down the open column")
+	# From above: down column 10 into row 24, turning east early, the feet
+	# over the wall at (11, 23) and the hero's own cell still row 23.
+	assert_eq(Ways.past_corner(cave, Vector2(171, 384), Vector2i.RIGHT, feet), Vector2(0, 1), "a pixel over the wall above: down by one")
+	assert_eq(Ways.past_corner(cave, Vector2(171, 383), Vector2i.RIGHT, feet), Vector2(0, 2), "two over, the hero's own cell the wall's row: down by two")
+	assert_eq(Ways.past_corner(cave, Vector2(171, 381), Vector2i.RIGHT, feet), Vector2(0, 4), "half the feet over: still down")
+	assert_eq(Ways.past_corner(cave, Vector2(171, 380), Vector2i.RIGHT, feet), Vector2.ZERO, "most of the feet before the wall: it is a wall")
+
+
 # ---- the rules on small maps --------------------------------------------------
 
 

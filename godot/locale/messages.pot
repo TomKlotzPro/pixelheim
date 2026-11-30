@@ -3137,6 +3137,10 @@ msgid "Captain Hale's order book waits on his table at Greyhold: read it once hi
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Caught on a wall's corner a pixel or two off a passage, the hero steps across it and walks on, as in the Sea Cave's first passage"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Cave mouths are framed and lit by torches, the mountain gate stands in the rock, and stairs up name the place above"
 msgstr ""
 
@@ -6058,6 +6062,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Rooms are lit by the day slanting through their windows, and at night by the hearth and the candles, their corners left dark"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Round the Corner"
 msgstr ""
 
 #: assets/data/changelog.json
