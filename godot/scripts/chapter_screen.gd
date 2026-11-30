@@ -45,6 +45,8 @@ func _open() -> void:
 	layer = 6
 	_still = GameState.settings.reduce_motion
 	_black = dim(0.0)
+	# The world holds still under its own dark: no float hangs there (PIX-562).
+	_show_floats(false)
 	_number = _line(UiStyle.heading(MainQuest.continued_word() if continued else Text.t("Chapter %d") % number, 27, UiStyle.GOLD))
 	var title := MainQuest.title_of(number)
 	_title = _line(UiStyle.heading(title, 54, UiStyle.CREAM))

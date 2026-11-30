@@ -46,6 +46,10 @@ extends Node
 ## landing after it began and no change of track following. The title's
 ## track now comes first, in a small pack of its own, and a track landing
 ## for the music playing takes over from it (`_take_over`).
+## PIX-573: that takeover was heard at every launch, a flash of the game's
+## own tune and then the bundle's, like a glitch. The web's title now waits
+## in silence for its pack (`TITLE_WAIT_S`) and plays the game's own only
+## when it hasn't come by then.
 ## Autoload `Sound`.
 
 const FADE_S := 0.35
@@ -56,6 +60,11 @@ const CROSSFADE_S := 0.8
 ## JUST_BEGUN_S is replaced in a plain FADE_S: nobody has heard it start.
 const TAKEOVER_S := 1.5
 const JUST_BEGUN_S := 1.5
+## How long the web's title stays silent for its track's pack, from its
+## fetch (PIX-573): it lands within about a second; past this (offline, a
+## slow line) the game's own tune plays, and the bundle's takes over if it
+## lands later still.
+const TITLE_WAIT_S := 3.5
 ## A stinger is never quite the same twice (PIX-212): its pitch a few
 ## percent either way, its level a decibel and a half. The same sound twice
 ## within SAME_GAP_MS sounds once (an area skill's hits, a sale's coin and
@@ -156,6 +165,11 @@ var _paid_music := {}
 ## The page's call when a pack has been fetched (`_fetch_packs`), kept: the
 ## browser can only call one this still holds.
 var _pack_fetched: JavaScriptObject
+## The seconds the title still waits for its pack (`TITLE_WAIT_S`; 0 off the
+## web, and once the pack came or didn't), and whether it is waiting now,
+## asked for and silent.
+var _title_wait := 0.0
+var _waiting := false
 ## The packs' takes held back though they're here (the harness's `cc0`, as
 ## the paid art is): the run hears what a build without them hears.
 var withheld := false
@@ -242,6 +256,7 @@ func _ready() -> void:
 ## chunk of the stream a frame (a 5 MiB pack that had arrived in 2 s was
 ## read in 38). The browser's HTTP cache keeps them for the next visit.
 func _fetch_packs() -> void:
+	_title_wait = TITLE_WAIT_S
 	_pack_fetched = JavaScriptBridge.create_callback(_pack_came)
 	JavaScriptBridge.get_interface("window").pixelheimPack = _pack_fetched
 	JavaScriptBridge.eval("""(async () => {
@@ -268,6 +283,9 @@ func _pack_came(args: Array) -> void:
 		out.store_buffer(JavaScriptBridge.js_buffer_to_packed_byte_array(args[1]))
 		out.close()
 		here = mount(file)
+	if str(args[0]) == PACKS[0]:
+		_title_wait = 0.0
+		_end_wait()
 	# Said in the browser's console: the one place to see why a visit still
 	# hears the game's own sounds.
 	print("Sound: %s %s (%d events and %d tracks from the packs)" % [args[0], "mounted" if here else "didn't come", _paid.size(), _paid_music.size()])
@@ -307,7 +325,7 @@ func _land(takes: Dictionary, music: Dictionary) -> void:
 ## place's (its own slot's, or its fallback's as before) and a story
 ## theme's, once through like the one it replaces.
 func _take_over(had: Dictionary) -> void:
-	if released or track == "" or not _music.playing:
+	if released or track == "" or not (_music.playing or _waiting):
 		return
 	var theme := track.begins_with("theme:")
 	var key := "theme_" + track.trim_prefix("theme:") if theme else heard_as(track)
@@ -315,8 +333,23 @@ func _take_over(had: Dictionary) -> void:
 		return
 	if not theme:
 		_heard = key
+	if _waiting:
+		# In time (PIX-573): it fades in from silence as any first track does.
+		_waiting = false
+		_crossfade(_music_of(key, true), _music_level(key))
+		return
 	var begun := _music.get_playback_position() < JUST_BEGUN_S
 	_crossfade(_music_of(key, not theme), _music_level(key), 0.0, FADE_S if begun else TAKEOVER_S)
+
+
+## The title's wait is over (PIX-573: its pack didn't come, or not in time):
+## the track it was silent for fades in as the game's own.
+func _end_wait() -> void:
+	if not _waiting or released:
+		return
+	_waiting = false
+	_heard = heard_as(track)
+	_crossfade(_music_of(_heard, true), _music_level(_heard))
 
 
 func _exit_tree() -> void:
@@ -784,8 +817,17 @@ func play_track(name: String) -> void:
 		return
 	_keep_place()
 	track = name
+	_waiting = false
 	var heard := heard_as(name)
 	if heard == _heard and _music.playing:
+		return
+	# PIX-573: the web's title, its track's pack on its way, starts on nothing
+	# rather than on a tune replaced a moment later (`_take_over`, `_end_wait`).
+	# shortcut: music already playing would play on under the wait; nothing
+	# plays before the title within TITLE_WAIT_S of the boot.
+	if name == "title" and _title_wait > 0.0:
+		_waiting = true
+		_heard = ""
 		return
 	_heard = heard
 	_crossfade(_music_of(heard, true), _music_level(heard), float(_resume_at.get(heard, 0.0)))
@@ -835,6 +877,7 @@ func play_theme(name: String, then := "") -> void:
 	if not _doc["themes"].has(name):
 		return
 	_keep_place()
+	_waiting = false
 	track = "theme:" + name
 	_heard = track
 	_after_theme = then
@@ -885,6 +928,7 @@ func _crossfade(stream: AudioStream, level: float, from := 0.0, seconds := CROSS
 
 func stop_music() -> void:
 	_keep_place()
+	_waiting = false
 	track = ""
 	_heard = ""
 	_music.stop()
@@ -957,6 +1001,10 @@ func set_ambience(name: String) -> void:
 
 func _process(delta: float) -> void:
 	_ease_hush(delta)
+	if _title_wait > 0.0:
+		_title_wait -= delta
+		if _title_wait <= 0.0:
+			_end_wait()
 	if ambience == "" and extras.is_empty():
 		return
 	_ambience_clock += delta
