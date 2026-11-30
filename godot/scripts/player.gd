@@ -241,6 +241,11 @@ func _physics_process(delta: float) -> void:
 		var door := Ways.door_by_shoulder(world.map, global_position, Vector2i(input.round()), BODY.x / 2.0)
 		if door != Ways.NOWHERE:
 			move_and_collide(((MapView.center(door) - global_position) * Vector2(absf(input.y), absf(input.x))).limit_length(pace * delta))
+		else:
+			# Caught on a wall's corner beside open floor (PIX-568): round
+			# it at a walk, as far as the feet reach over, less the hair
+			# the body keeps off a wall.
+			move_and_collide(Ways.past_corner(world.map, global_position, Vector2i(input.round()), Rect2(BODY_AT - BODY / 2.0, BODY).grow(safe_margin)).limit_length(pace * delta))
 	if input != Vector2.ZERO:
 		# Setting off (PIX-243): the stretch lands with the walk's first
 		# frame, the rise off the back foot.
