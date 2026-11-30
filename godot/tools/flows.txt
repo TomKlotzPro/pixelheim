@@ -1017,10 +1017,12 @@ look-seacave | --map seacave | map=seacave dressed=sea:water\d+,weed\d+ | dungeo
 look-galleries | --map seacave_galleries | map=seacave_galleries dressed=sea:water\d+,weed\d+ | dungeon
 # A pool of the sea keeps to a room (PIX-571: the one by the sea cave's way
 # in ran up through the doorway into the passage, a torch at its rim): the
-# hero walks up the passage dry from its mouth on, and wades the pool in the
-# room below it.
+# hero walks up the passage dry from its mouth on, across the room below it
+# (what the cut left there was a sliver one cell deep: no pool), and wades
+# the pool by the room's east wall.
 pool-passage | --map seacave --at 8,24 --walk u,u,u | map=seacave cell=\(8, 20\) pool=dry | dungeon
-pool-room | --map seacave --at 7,24 --walk u | map=seacave cell=\(7, 23\) pool=wet | dungeon
+pool-sliver | --map seacave --at 7,24 --walk u | map=seacave cell=\(7, 23\) pool=dry | dungeon
+pool-room | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool=wet | dungeon
 look-shafts | --map shafts_gallery | map=shafts_gallery dressed=mine:.*props\d+,rail\d+ | dungeon
 look-cellars | --map cellars_crypt | map=cellars_crypt dressed=crypt:bones\d+,.*niches\d+,webs\d+ | dungeon
 look-icecave | --map icecave | map=icecave dressed=ice | dungeon

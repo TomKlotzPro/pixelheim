@@ -102,7 +102,8 @@ func test_dressing_a_floor_leaves_its_map_as_it_was() -> void:
 
 ## PIX-571: the pool by the sea cave's way in ran up through the doorway into
 ## the passage, a torch at its rim. A pool keeps to a room, a cell clear of
-## any passage and of every torch.
+## any passage and of every torch, and each of its cells lies in a square of
+## four (what the cut left thinner was a sliver or a point).
 func test_the_seas_pools_keep_to_the_rooms_and_off_the_torches() -> void:
 	for map: MapData in _floors():
 		if DungeonLook.of(map.id) != "sea":
@@ -110,6 +111,7 @@ func test_the_seas_pools_keep_to_the_rooms_and_off_the_torches() -> void:
 		var water: Dictionary = DungeonLook.plan(map)["water"]
 		for cell: Vector2i in water:
 			assert_true(DungeonLook.pools(map, cell), "%s: a pool at %s" % [map.id, cell])
+			assert_true(DungeonLook._squared(water, cell), "%s: no sliver at %s" % [map.id, cell])
 	var first := MapData.load_by_id("seacave")
 	for cell: Vector2i in [Vector2i(7, 20), Vector2i(8, 21), Vector2i(8, 22), Vector2i(9, 22)]:
 		assert_false(DungeonLook.pools(first, cell), "the passage, its mouth and the torch's foot at %s" % cell)
