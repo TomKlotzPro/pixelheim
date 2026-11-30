@@ -58,9 +58,11 @@ mist-ash | --map overworld --at 48,10 --hour 05:30 | map=overworld mist= | field
 # with the world, none drawn a map away.
 mist-ash-edge | --map overworld --at 40,27 --hour 05:30 | map=overworld mist=\d\.\d\d over [1-9]\d* | field
 mist-line | --map overworld --at 94,33 --hour 05:30 seamless --walk r,r,r | map=deepwood mist=\d\.\d\d over [1-9]\d* | field travel
-lamps-dusk | --map town --at 40,13 --hour 19:30 | lamplight=posts 0/[1-9]\d* panes \d+ flames 0 beams 0 | town night
+lamps-dusk | --map town --at 40,13 --hour 19:30 | lamplight=posts [1-9]\d*/[1-9]\d* panes \d+ flames 0 beams 0 | town night
 lamps-dark | --map town --at 40,13 --hour 20:30 | lamplight=posts ([1-9]\d*)/\1 panes \d+ flames 0 beams 0 | town night
-pools-dusk | --map town --town-tier 4 --at 40,24 --hour 19:30 | map=town nightshadows=lights 0 of 3 lamps 0 feet [1-9]\d* walls [1-9]\d* | town night
+# At half past seven some street lamps burn already (one by one, PIX-574),
+# their pools with them; the night's shadows wait for the night.
+pools-dusk | --map town --town-tier 4 --at 40,24 --hour 19:30 | map=town nightshadows=lights 0 of 3 lamps [1-9]\d* feet [1-9]\d* walls [1-9]\d* | town night
 # Through the nearest door into one of its rooms (PIX-129).
 portal | --map town portal | map=town_.* | town travel
 # A shoulder over a door (PIX-434): two steps along the wall stop the hero
@@ -1150,10 +1152,10 @@ fit-title-entrance | title --title-at 2.6 overflow --lang fr | open=title_screen
 # the street and the town goes home; with Reduce motion the camera holds
 # still while the evening falls all the same. The world under it is held
 # and no foe is in it.
-title-scene | title | open=title_screen paused=true mobs=0 titlescene=17:46 over 40.5,20.8 folk 10 | title town
-title-keyart | title keyart --wait 2 | open=title_screen titlescene=17:45 over 40.5,20.8 folk 10 held | title town
+title-scene | title | open=title_screen paused=true mobs=0 titlescene=17:46 over 40.5,21\.[23] folk 10 | title town
+title-keyart | title keyart --wait 2 | open=title_screen titlescene=17:45 over 40.5,21\.[23] folk 10 held | title town
 title-night | title --title-clock 60 --wait 2 | open=title_screen titlescene=20:2\d over 5\d\.\d,\d+\.\d folk \d+ lamplight=posts 20/20 panes [1-9]\d* flames 0 beams 0 | title town night
-title-still | title still --title-clock 30 --wait 2 | open=title_screen titlescene=19:\d\d over 40.5,20.8 folk 10 lamplight=posts 0/20 panes [1-9]\d* flames 0 beams 0 | title town
+title-still | title still --title-clock 30 --wait 2 | open=title_screen titlescene=19:\d\d over 40.5,21\.[23] folk 10 lamplight=posts \d+/20 panes [1-9]\d* flames 0 beams 0 | title town
 fit-create | create overflow --lang fr | open=create_screen overflow=0 | screen lang title
 # Its English twin (PIX-228): the setting's card and Begin's row laid out
 # in the other words.

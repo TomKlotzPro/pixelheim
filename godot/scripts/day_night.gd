@@ -59,6 +59,21 @@ static func lit_before_night(steps: float, cell: Vector2i) -> bool:
 	return t >= lerpf(WINDOWS_FIRST, WINDOWS_LAST, float(absi(hash(cell)) % 1000) / 1000.0)
 
 
+## The street lamps after the windows, one by one from seven to ten to eight
+## as a lamplighter goes round (PIX-574: the title's evening lit them all in
+## one frame); each lamp's turn its own, not its cell's window's.
+const LAMPS_FIRST := 13.0 / 24.0
+const LAMPS_LAST := 13.83 / 24.0
+
+
+## Whether the street lamp on `cell` is lit already at `steps`, before night.
+static func lamp_lit_before_night(steps: float, cell: Vector2i) -> bool:
+	if not is_dusk(steps):
+		return false
+	var t := fposmod(steps, float(DAY_CYCLE_STEPS)) / DAY_CYCLE_STEPS
+	return t >= lerpf(LAMPS_FIRST, LAMPS_LAST, float(absi(hash(Vector2(cell) + Vector2(0.5, 0.5))) % 1000) / 1000.0)
+
+
 ## The clock's hour and minute at `steps` (PIX-246): the cycle's start is
 ## six in the morning, dusk about seven in the evening, dawn about five.
 static func clock(steps: float) -> Vector2i:

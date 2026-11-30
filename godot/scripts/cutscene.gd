@@ -265,7 +265,6 @@ func _stage(name: String) -> void:
 	match name:
 		"village":
 			var village := StoryVillage.new()
-			village.dragon_rounds = false
 			stage.add_child(village)
 		"path":
 			stage.add_child(_path())

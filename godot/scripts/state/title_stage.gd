@@ -26,7 +26,9 @@ const DUSK_S := 80.0
 ## market, to the smithy, the river and its bridge, on a curve bent toward
 ## BEND. One way takes PATH_S, then it drifts back: about 3 art pixels a
 ## second.
-const START := Vector2(40.5, 20.75)
+## Half a cell below the square's middle, so the folk gathered at its south
+## edge stand whole in the first frame (no head cut by the bottom).
+const START := Vector2(40.5, 21.25)
 const BEND := Vector2(52.0, 20.75)
 const END := Vector2(62.0, 16.5)
 const PATH_S := 130.0

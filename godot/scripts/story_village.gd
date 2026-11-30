@@ -11,7 +11,7 @@ extends Node2D
 ## Ashen Mountain smoking with Fafnyr's fire at its summit, pine hills, then
 ## the village - cottages with lit windows and smoking chimneys, torches, the
 ## fountain, the watchman on his round, and the hero in the street looking up
-## at the mountain. Now and then the dragon crosses the moon.
+## at the mountain.
 ##
 ## And it lives as the world does (PIX-249, the "Beautiful on Computer"
 ## work): a camera drifts slowly over it, the near
@@ -23,7 +23,7 @@ extends Node2D
 ## off the torches (PIX-225). It keeps the world's clock and wind for its
 ## shaders while the world waits under it.
 ## Reduce motion holds the scene still: no drift, no wind, no flicker; the
-## swell, mist, clouds, smoke, fireflies, watchman and dragon stopped, the
+## swell, mist, clouds, smoke, fireflies and watchman stopped, the
 ## flames, the fountain and the figures on their first frame. (Shade's water
 ## tiles ripple on, as in the world: their frames are the tileset's own.)
 ##
@@ -61,10 +61,6 @@ const WATCH_PACE := 12.0
 ## Where his round starts, and where Reduce motion holds him: clear of the
 ## west stall (STALLS).
 const WATCH_FROM := 60.0
-## The dragon comes this soon, then this often (s).
-const DRAGON_FIRST_S := 4.0
-const DRAGON_EVERY_S := 45.0
-const DRAGON_SPEED := 36.0
 ## The camera's slow drift (PIX-249): how far it travels each way, in art
 ## pixels at the village (the nearest layer), and how long one sweep takes
 ## along the street and one rise and fall (s). It starts on the frame the
@@ -154,10 +150,6 @@ var layers: Array = []
 var camera := Vector2.ZERO
 ## [node, art pixels per second]
 var clouds: Array = []
-var dragon: AnimatedSprite2D
-var dragon_at := DRAGON_FIRST_S
-## False when a story borrows the scene and brings its own dragon (Cutscene).
-var dragon_rounds := true
 var summit_glow: Sprite2D
 ## [node, home, phase]
 var fireflies: Array = []
@@ -190,7 +182,6 @@ func _ready() -> void:
 	_stars()
 	_moon()
 	_clouds()
-	_dragon()
 	_shafts()
 	_ridge(FAR_RANGE, DEPTH["far"], 268, Color("1d1a3f"), Color("2f2b62"), 3.0, 11)
 	_glow_behind()
@@ -356,21 +347,6 @@ func _cloud_texture(width: int, seed_value: int) -> ImageTexture:
 				color = Color(0.08, 0.07, 0.2, 0.92)
 			image.set_pixel(x, y, color)
 	return ImageTexture.create_from_image(image)
-
-
-## Fafnyr, far off, crossing the moon (as far off as the moon, in front of
-## the clouds).
-func _dragon() -> void:
-	var spec := PunyArt.monster("dragon")
-	dragon = AnimatedSprite2D.new()
-	dragon.sprite_frames = PunyArt.frames(spec)
-	dragon.play(PunyArt.pick(dragon.sprite_frames, "walk", "left"))
-	dragon.speed_scale = 1.6
-	if still:
-		dragon.stop()
-	dragon.modulate = Color(0.04, 0.03, 0.09)
-	dragon.visible = false
-	_layer(DEPTH["moon"]).add_child(dragon)
 
 
 ## A mountain range as a silhouette: the profile through its key points,
@@ -1211,7 +1187,6 @@ func _process(delta: float) -> void:
 		node.position = fly[1] + Vector2(sin(clock * 0.5 + phase) * 14, sin(clock * 0.8 + phase * 2.0) * 6)
 		node.modulate.a = clampf(sin(clock * 1.7 + phase * 3.0) * 1.5, 0.0, 1.0)
 	_watch(delta)
-	_fly(delta)
 
 
 ## Every layer where the drifting camera puts it, the near ones further,
@@ -1241,18 +1216,3 @@ func _watch(delta: float) -> void:
 		guard.play(PunyArt.pick(guard.sprite_frames, "walk", "right" if watch_dir > 0 else "left"))
 	lantern.position = watchman.position + Vector2(5 * watch_dir, -4)
 	lantern_light.position = lantern.position
-
-
-func _fly(delta: float) -> void:
-	if not dragon_rounds:
-		return
-	if not dragon.visible:
-		if clock >= dragon_at:
-			dragon.visible = true
-			dragon.position = Vector2(ART.x + 30, MOON.y - 6)
-		return
-	dragon.position.x -= DRAGON_SPEED * delta
-	dragon.position.y = MOON.y - 6 + sin(dragon.position.x * 0.04) * 5
-	if dragon.position.x < -40:
-		dragon.visible = false
-		dragon_at = clock + DRAGON_EVERY_S
