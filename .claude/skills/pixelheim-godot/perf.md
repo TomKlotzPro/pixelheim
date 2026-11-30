@@ -36,7 +36,7 @@ Read before a change that adds work per frame, nodes to a map, lights, or time t
 
 ## The web build (`tools/web_perf.py`, PIX-361)
 
-The export (CC0 art) served as GitHub Pages serves it and opened in headless Chrome, the harness's command line handed over by the page (`window.pixelheimArgs`, read by `web/shell.html`, never from the URL), and the numbers read back off the page: `harness.gd` sets `window.pixelheimPerf` (map, `cpu`, `frames`, `perf`, the report line) on the web only. Chrome's frame rate is uncapped and the run stepped (`--fixed-fps 60`), so the frames run back to back, as headless on the desktop, but drawn. Two runs, the desktop's `cpu-night` with `perf` and `cpu-line` with `crossing`. On 2026-10-27, the laptop (its GPU), Chrome 156, three runs, ms median/95th percentile:
+The export served as GitHub Pages serves it and opened in headless Chrome, the harness's command line handed over by the page (`window.pixelheimArgs`, read by `web/shell.html`, never from the URL), and the numbers read back off the page: `harness.gd` sets `window.pixelheimPerf` (map, `cpu`, `frames`, `perf`, the report line) on the web only. Chrome's frame rate is uncapped and the run stepped (`--fixed-fps 60`), so the frames run back to back, as headless on the desktop, but drawn. Two runs, the desktop's `cpu-night` with `perf` and `cpu-line` with `crossing`. On 2026-10-27, the laptop (its GPU), Chrome 156, three runs, ms median/95th percentile:
 
 | Run | Web `cpu=` | Desktop headless `cpu=` (same day) |
 |---|---|---|

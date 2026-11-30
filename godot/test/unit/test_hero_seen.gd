@@ -3,8 +3,8 @@ extends GutTest
 ## playtest lost the hero under the village well's roof and in the west
 ## garden's grove). Whatever stands over a cell the hero can stand on - a
 ## tree's canopy, the well's roof, the mire's reeds - turns see-through round
-## them (shaders/see_through.gdshaderinc), so on every outdoor map, with the
-## paid pack and without, no walkable cell leaves the hero hidden by
+## them (shaders/see_through.gdshaderinc), so on every outdoor map
+## no walkable cell leaves the hero hidden by
 ## something that doesn't. The arch over a gate's passage is meant to be
 ## walked under (PIX-425): it covers the hero's middle, never their head.
 

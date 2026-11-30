@@ -81,8 +81,7 @@ const float RELIEF_PITCH = 18.0;
 // floors' more): the CC0 dungeons' stone's (dungeon.gdshader).
 const float RELIEF_JOINT = 0.08;
 // The joint step on a sheet with no step map (the CC0 sheets): none, so their
-// tile layers lie flat (a ruin's and a CC0 room's thin bricks turned to a
-// checker), unless the shader defines it before its include
+// tile layers lie flat (a ruin's thin bricks turned to a checker), unless the shader defines it before its include
 // (dungeon.gdshader: the dungeons' stone reads clean).
 #ifndef RELIEF_OTHER_JOINT
 #define RELIEF_OTHER_JOINT 0.0
