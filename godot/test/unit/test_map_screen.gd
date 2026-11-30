@@ -452,3 +452,14 @@ func _mean(paper: Image, cell: Vector2i, px: int) -> Color:
 		for x in px:
 			sum += paper.get_pixelv(cell * px + Vector2i(x, y))
 	return sum / float(px * px)
+
+
+## PIX-571: the legend's mark for Old Hessa names her shrine ("Forgetting"
+## said a verb, with nothing to explain it).
+func test_the_legend_names_hessas_shrine() -> void:
+	var opened := _open("town")
+	await wait_process_frames(2)
+	var screen: MapScreen = opened[0]
+	var words: Array = screen.legend.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
+	assert_has(words, "Hessa's shrine")
+	assert_does_not_have(words, "Forgetting")
