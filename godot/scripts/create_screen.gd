@@ -13,17 +13,20 @@ extends Screen
 
 const ROLES := ["warrior", "mage", "rogue", "cleric", "ranger", "paladin", "necromancer"]
 ## The stats on the sheet, each with its icon (icons.json's "stats"), its
-## name spelled out in its tooltip, and its short name where it has no
-## icon. The second is the role's pool: mana or energy.
+## name spelled out in its tooltip, and its short name beside it, as the
+## Stats sheet says it (PIX-571). The second is the role's pool: mana or energy.
 const STATS := ["maxHp", "maxMp", "strength", "intelligence", "dexterity", "defense"]
 const STAT_NAMES := {
 	"maxHp": "Health", "mana": "Mana", "energy": "Energy", "strength": "Strength",
 	"intelligence": "Intelligence", "dexterity": "Dexterity", "defense": "Defense",
 }
 const STAT_TAGS := {"maxHp": "HP", "strength": "STR", "intelligence": "INT", "dexterity": "DEX", "defense": "DEF"}
+## A short name's room beside its icon: « FOR », « DÉF », "STR".
+const TAG_ROOM := 42.0
 ## Pips a stat fills against the roster's best.
 const PIPS := 10
-const PIP := Vector2(12, 10)
+## Slim (PIX-571), so a bar has room for its name beside its icon.
+const PIP := Vector2(8, 10)
 ## The hero's figure at six times Shade's art, in a slot that holds the
 ## figure rather than its whole 32 px cell.
 const HERO_ZOOM := 6.0
@@ -350,11 +353,13 @@ func _stat(role_id: String, stat: String) -> Control:
 	var icon := ItemIcons.stat(key)
 	if icon != null:
 		cell.add_child(_icon(icon))
-	else:
-		var tag := UiStyle.strong(Skills.resource_label(role_id) if stat == "maxMp" else Text.t(STAT_TAGS[stat]), 12, UiStyle.FADED)
-		tag.custom_minimum_size = Vector2(32, 0)
-		tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		cell.add_child(tag)
+	# The name the Stats sheet uses, beside the icon (PIX-571: six bars
+	# with a picture each and no word; a tooltip needs a mouse).
+	var tag := UiStyle.strong(Skills.resource_label(role_id) if stat == "maxMp" else Text.t(STAT_TAGS[stat]), 12, UiStyle.FADED)
+	tag.custom_minimum_size = Vector2(TAG_ROOM, 0)
+	tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cell.add_child(tag)
 	var pips := HBoxContainer.new()
 	pips.add_theme_constant_override("separation", 2)
 	pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER

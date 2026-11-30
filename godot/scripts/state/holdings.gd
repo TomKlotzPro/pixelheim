@@ -74,7 +74,7 @@ func _raise(project_id: String) -> String:
 	var entry := Town.project(project_id)
 	var tier_number := Town.age_of(project_id)
 	owner.settlement.projects.assign(Town.done_projects(owner.settlement) + [project_id])
-	var line := Text.t("%s: built. Walk outside and see.") % entry["name"]
+	var line := Text.t("%s: built. Go and see.") % entry["name"]
 	owner.reveals.append("project:%s" % project_id)
 	owner.last_deed = {"kind": "project", "project": Town.project_said(project_id)}
 	if Town.age(tier_number)["projects"].all(func(candidate: Dictionary) -> bool: return candidate["id"] in owner.settlement.projects):

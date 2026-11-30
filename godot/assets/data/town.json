@@ -104,7 +104,7 @@
               ]
             }
           ],
-          "perk": "Hilda's +1s cost a tenth less",
+          "perk": "Hilda tempers your gear for a tenth less",
           "perkValues": {
             "forge": 0.1
           }
