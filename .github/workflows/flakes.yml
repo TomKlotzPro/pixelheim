@@ -17,9 +17,8 @@ name: Steady flows
 # flow whose report changed between runs of a kind (godot/tools/flakes.py);
 # the run fails on either: stepped, on the game's clock and with the same
 # dice, a flow gives the same report every run (6500 runs headless and the
-# windowed ones did, on PIX-276's pull request). The windowed runs use
-# Shade's CC0 art alone, as CI's windowed jobs do: this repository's
-# artifacts are public.
+# windowed ones did, on PIX-276's pull request). Only text leaves the
+# windowed runs: their pictures stay on the runner.
 on:
   schedule:
     - cron: "40 2 * * *"
@@ -106,14 +105,12 @@ jobs:
       # job (no pictures headless).
       - name: Fetch the private art
         id: art
-        continue-on-error: true
         uses: actions/checkout@v4
         with:
           repository: TomKlotzPro/pixelheim-assets
           ssh-key: ${{ secrets.PIXELHEIM_ASSETS_KEY }}
           path: private-assets
       - name: Install the private art
-        if: steps.art.outcome == 'success'
         run: |
           bash scripts/fetch-private-art.sh private-assets
           rm -rf private-assets
@@ -198,13 +195,21 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0 libegl1 mesa-vulkan-drivers libvulkan1 >/dev/null
 
-      - name: Import assets (Shade's CC0 art only)
+      # The paid packs, which the game requires (PIX-558): the windowed runs
+      # draw what players see. A fork's pull request has no key and stops here.
+      - name: Fetch the private art
+        uses: actions/checkout@v4
+        with:
+          repository: TomKlotzPro/pixelheim-assets
+          ssh-key: ${{ secrets.PIXELHEIM_ASSETS_KEY }}
+          path: private-assets
+      - name: Install the private art
         run: |
-          if [ -e godot/assets/puny/medieval ] || [ -e godot/assets/puny/shade ] || [ -e godot/assets/puny/gegx ] || [ -e godot/assets/puny/animals ] || [ -e godot/assets/audio/paid ]; then
-            echo "::error::the paid art is here, and this run's artifacts are public"
-            exit 1
-          fi
-          godot --headless --path godot --import
+          bash scripts/fetch-private-art.sh private-assets
+          rm -rf private-assets
+
+      - name: Import assets
+        run: godot --headless --path godot --import
 
       - name: Every flow in a window, round after round
         env:

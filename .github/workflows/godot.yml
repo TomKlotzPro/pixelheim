@@ -74,18 +74,16 @@ jobs:
           fi
 
       # The paid art (PIX-133, PIX-138), as the deploy fetches it: proves the
-      # deploy key works before main does. Forks have no key and build on
-      # Shade's CC0 art alone.
+      # deploy key works before main does. The game requires it (PIX-558): a
+      # fork's pull request has no key and stops here.
       - name: Fetch the private art
         id: art
-        continue-on-error: true
         uses: actions/checkout@v4
         with:
           repository: TomKlotzPro/pixelheim-assets
           ssh-key: ${{ secrets.PIXELHEIM_ASSETS_KEY }}
           path: private-assets
       - name: Install the private art
-        if: steps.art.outcome == 'success'
         run: |
           bash scripts/fetch-private-art.sh private-assets
           rm -rf private-assets
@@ -96,7 +94,7 @@ jobs:
       # back on the newest one there: Godot then imports only the files that
       # changed since (it compares each one's hash). The paid art's and sounds'
       # .import files sit beside them, git-ignored, so they're kept too, or all
-      # would import again. With or without the paid art, apart. The paths
+      # would import again. The paths
       # must stay the same as deploy.yml's: a cache restores only into the
       # paths it was saved from.
       - name: Restore the import
@@ -157,15 +155,12 @@ jobs:
 
       # Every map booted headless, by day and at night (PIX-270): GUT never
       # loads the world's scripts, so a script that breaks only there fails
-      # here. It runs on Shade's CC0 art too, as the game must.
+      # here.
       - name: Boot every map
         run: bash godot/tools/flows.sh --boot -j "$(nproc)"
 
       # The release flows (PIX-271), headless, as many at once as the runner
-      # has cores; each result goes to the job's summary. A fork's pull
-      # request gets no deploy key: its flows run on Shade's CC0 art alone,
-      # which every flow passes too (what blocks the way comes from the
-      # maps, not the art), and the summary says so.
+      # has cores; each result goes to the job's summary.
       #
       # Stopped short of the job's limit (PIX-445; it took up to 14.8 minutes
       # on the slowest runners), so a stall fails here, its "still running"
@@ -174,13 +169,7 @@ jobs:
       # stopped at 22), so 30.
       - name: Release flows
         timeout-minutes: 30
-        env:
-          ART: ${{ steps.art.outcome }}
         run: |
-          if [ "$ART" != success ]; then
-            echo "::notice title=No paid art::This run has no deploy key for the paid art (a fork's pull request): the flows run on Shade's CC0 art alone."
-            echo "_No paid art on this run (a fork's pull request): the flows ran on Shade's CC0 art alone._" >> "$GITHUB_STEP_SUMMARY"
-          fi
           # Which machine (PIX-445): CI's runners differ in speed, and cpu= with them.
           grep -m1 "model name" /proc/cpuinfo
           bash godot/tools/flows.sh --quiet -j "$(nproc)"
@@ -196,8 +185,7 @@ jobs:
           retention-days: 7
 
 
-  # The web build measured (PIX-361): its own export on Shade's CC0 art (the
-  # godot job's carries the paid art, and is the run's slowest), beside the
+  # The web build measured (PIX-361): its own export, beside the
   # other jobs, in headless Chrome (tools/web_perf.py): what a frame costs
   # the browser, the overworld at night and over a line. The numbers are in
   # the log and a small JSON; they fail nothing yet (new, and relative).
@@ -255,13 +243,21 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0 libegl1 mesa-vulkan-drivers libvulkan1 >/dev/null
 
-      - name: Import assets (Shade's CC0 art only)
+      # The paid packs, which the game requires (PIX-558): the windowed runs
+      # draw what players see. A fork's pull request has no key and stops here.
+      - name: Fetch the private art
+        uses: actions/checkout@v4
+        with:
+          repository: TomKlotzPro/pixelheim-assets
+          ssh-key: ${{ secrets.PIXELHEIM_ASSETS_KEY }}
+          path: private-assets
+      - name: Install the private art
         run: |
-          if [ -e godot/assets/puny/medieval ] || [ -e godot/assets/puny/shade ] || [ -e godot/assets/puny/gegx ] || [ -e godot/assets/puny/animals ] || [ -e godot/assets/audio/paid ]; then
-            echo "::error::the paid art is here, and these pictures are public"
-            exit 1
-          fi
-          godot --headless --path godot --import
+          bash scripts/fetch-private-art.sh private-assets
+          rm -rf private-assets
+
+      - name: Import assets
+        run: godot --headless --path godot --import
 
       # This share's release flows in a window, each leaving its picture,
       # the motion flow among them. Stepped as every flow is (PIX-276:
@@ -407,7 +403,7 @@ jobs:
               echo "Every flow showed in a window what it shows headless$walked."
             fi
             echo
-            echo "_Shade's CC0 art only (none of the paid houses, props, rooms or icons), drawn in a virtual display by software: the flows on the desktop renderer, the look book on the browser's._"
+            echo "_Drawn in a virtual display by software: the flows on the desktop renderer, the look book on the browser's._"
           } > comment.md
           cat comment.md >> "$GITHUB_STEP_SUMMARY"
           if [ -z "$PR" ] || [ "$FORK" = true ]; then
