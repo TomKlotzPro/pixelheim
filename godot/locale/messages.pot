@@ -2177,6 +2177,10 @@ msgid "A PROPER BEGINNING: a new hero no longer just appears in town. You are a 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A Quiet Start"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A REAL VILLAGE: the dirt road from the north gate opens into a paved square held by the shrine - market pockets, scalloped corners, the old well off its SW edge - with Main Street up top and a south lane serving every door"
 msgstr ""
 
@@ -3146,6 +3150,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Centered"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Changing the language from the pause menu at night keeps the night: no flash of daylight"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5293,6 +5301,10 @@ msgid "Now and then a shower is a thunderstorm: heavier slanted rain, a darker s
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Numbers and words floating over the world hide behind an open screen and rise on when it closes, never showing through its header"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "OLD GEAR BACK TO THE FORGE: Hilda's new Salvage tab breaks a piece down into half of what it was made of (or ember shards), and from Smithing 8 her Reforge tab rolls a piece's rarity again - never down - with fresh bonus stats"
 msgstr ""
 
@@ -5466,6 +5478,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the web the title plays its orchestral theme within a second or two: its track arrives first, ahead of the rest of the music"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the web the title waits a breath in silence for its orchestral theme, which fades in: no more flash of the old tune at launch"
 msgstr ""
 
 #: assets/data/changelog.json
