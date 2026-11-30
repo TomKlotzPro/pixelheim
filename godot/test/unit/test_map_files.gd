@@ -136,6 +136,43 @@ func test_every_pack_stands_on_open_ground_in_an_encounter_region() -> void:
 	assert_gt(seen.size(), 80, "every pack was looked at")
 
 
+## How far east of `from` the run of `tile` in row `y` of `map` ends.
+static func _run_ends(map: MapData, from: int, y: int, tile: String) -> int:
+	var x := from
+	while map.tile_at(Vector2i(x, y)) == tile:
+		x += 1
+	return x
+
+
+## The longest run of rows in [top, bottom) whose `tile` ends on one column
+## (rows where it doesn't begin at `from` break a run: a road through).
+static func _longest_face(map: MapData, from: int, top: int, bottom: int, tile: String) -> int:
+	var longest := 0
+	var run := 0
+	var last := -1
+	for y in range(top, bottom):
+		var face := _run_ends(map, from, y, tile)
+		run = run + 1 if face == last and face > from else int(face > from)
+		last = face
+		longest = maxi(longest, run)
+	return longest
+
+
+## PIX-571: the Reach's ridge by Blackiron's road stood on one ruled face,
+## fourteen rows of it either side of the road, and its river ended on a bank
+## four cells straight against the Deepwood's ridge. Neither runs straight
+## for more than a marsh's edge may. The river still ends on rock on its
+## whole width: round a head of grass the burnt bridge could be walked past
+## (test_gates holds that too).
+func test_the_ridge_by_blackiron_and_the_rivers_head_run_no_ruled_line() -> void:
+	var reach := MapData.load_by_id("overworld")
+	assert_between(_longest_face(reach, 0, 12, 28, "mountain"), 1, MARSH_EDGE, "the ridge's face by Blackiron's road")
+	assert_between(_longest_face(reach, 80, 28, 32, "water"), 1, MARSH_EDGE, "the river's head")
+	for y in range(28, 32):
+		var head := _run_ends(reach, 80, y, "water")
+		assert_eq(reach.tile_at(Vector2i(head, y)), "mountain", "the river ends on rock in row %d" % y)
+
+
 ## Whether the line between `cell` and the cell a `step` past it is a marsh's
 ## edge: marsh on exactly one side.
 static func _marsh_edge(map: MapData, cell: Vector2i, step: Vector2i) -> bool:
