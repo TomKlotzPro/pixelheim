@@ -142,6 +142,23 @@ static func own_pressed(event: InputEvent, name: String) -> bool:
 	return key != null and key.pressed and not key.echo and key.physical_keycode == own_key(name)
 
 
+## The screens' own keys a rebind moved, each a sentence for Options' swap
+## line (PIX-569, as it names a swap, PIX-434): only that screen's footer
+## said its sort had gone to E.
+static func own_moves(before: Dictionary, after: Dictionary) -> PackedStringArray:
+	var said := {
+		"sort": Text.t("The pack's sort moves to %s."), "forget": Text.t("The Skills' forget moves to %s."),
+		"duplicate": Text.t("The Saves' duplicate moves to %s."), "restore": Text.t("The Saves' bring back moves to %s."),
+		"copy": Text.t("The Saves' copy moves to %s."), "paste": Text.t("The Saves' paste moves to %s."),
+	}
+	var out: PackedStringArray = []
+	for name: String in OWN:
+		var key := own_key(name, after)
+		if key != own_key(name, before):
+			out.append(said[name] % key_label(key))
+	return out
+
+
 ## What the player's own keyboard calls each physical key (PIX-201): an
 ## AZERTY board's "Z" where a QWERTY board has "W". Learned from the keys
 ## pressed (a browser may not say), else asked of the system.

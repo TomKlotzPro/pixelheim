@@ -185,7 +185,13 @@ func _refresh() -> void:
 	intro.text = _intro()
 	# The rows first: the info may speak of the chosen one.
 	rows = _rows()
-	var kept := rows.find_custom(func(row: Dictionary) -> bool: return row["label"] == _kept)
+	# Two rows may wear one label (the workbench's two ways to a Greater
+	# Healing Potion): of those, the one nearest the old place, itself when
+	# it didn't move.
+	var kept := -1
+	for index in rows.size():
+		if rows[index]["label"] == _kept and (kept < 0 or absi(index - selected) < absi(kept - selected)):
+			kept = index
 	selected = kept if kept >= 0 else clampi(selected, 0, maxi(0, rows.size() - 1))
 	if not resting and not rows.is_empty():
 		_kept = rows[selected]["label"]

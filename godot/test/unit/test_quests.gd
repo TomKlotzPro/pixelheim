@@ -15,6 +15,23 @@ func before_each() -> void:
 	state.roll = func() -> float: return 0.99
 
 
+func after_each() -> void:
+	Text.apply("en")
+
+
+## PIX-567: the giver's progress line lower-cased the whole objective, so a
+## named foe and a place lost their capitals ("seam warden laid low",
+## « heaumes de fernoir forgés »). The label stands as written.
+func test_a_progress_line_keeps_the_objectives_capitals() -> void:
+	var done := {"progress": 0, "done": true}
+	state.progression.quests = {"garrick_crew": done, "garrick_seam": {"progress": 0, "done": false}}
+	assert_eq(state.questing.resolve_quests("mines_garrick"), "The Black Seam: 0/1 Seam Warden laid low.")
+	state.progression.quests = {"garrick_crew": done, "garrick_seam": done, "garrick_helm": {"progress": 0, "done": false}}
+	assert_string_ends_with(state.questing.resolve_quests("mines_garrick"), "0/1 Blackiron helms forged.")
+	Text.apply("fr")
+	assert_string_ends_with(state.questing.resolve_quests("mines_garrick"), "0/1 Heaumes de Fernoir forgés.")
+
+
 ## A kill's battle log: a bounty's count is a line to read (PIX-245 left it there).
 func _slay(monster_id: String) -> Array[String]:
 	return state.spoils.defeat_monster(Bestiary.spawn(monster_id), "", "", 1)["lines"]
@@ -27,7 +44,7 @@ func test_a_givers_first_word_accepts_their_quest() -> void:
 		"PIX-194: the task; PIX-446: what it pays, and the journal's key while its hint is unseen; PIX-471: not its story"
 	)
 	assert_eq(state.progression.quests["slime_trouble"], {"progress": 0, "done": false})
-	assert_eq(state.questing.resolve_quests("innkeeper"), "Slime Trouble: 0/3 slimes flattened.")
+	assert_eq(state.questing.resolve_quests("innkeeper"), "Slime Trouble: 0/3 Slimes flattened.")
 	assert_eq(state.questing.resolve_quests("shopkeeper"), "", "no quest to give")
 
 
@@ -75,7 +92,7 @@ func test_turning_in_pays_and_closes_the_quest() -> void:
 func test_deliveries_count_the_pack_and_leave_it_on_turn_in() -> void:
 	state.pack.items.erase("cheese_wheel")  # the starting kit packs one
 	state.questing.resolve_quests("villager_bram")
-	assert_eq(state.questing.resolve_quests("villager_bram"), "The Cheese Run: 0/1 cheese wheels delivered.")
+	assert_eq(state.questing.resolve_quests("villager_bram"), "The Cheese Run: 0/1 Cheese wheels delivered.")
 	state.pack.add_item("cheese_wheel", 2)
 	assert_true(Quests.is_ready(Quests.by_id("cheese_run"), state.progression.quests, state.pack.items))
 	assert_string_starts_with(state.questing.resolve_quests("villager_bram"), "Quest complete: The Cheese Run. +25 gold, +10 XP.")

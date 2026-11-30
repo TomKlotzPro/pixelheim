@@ -18013,6 +18013,30 @@ msgid "Talk / interact"
 msgstr ""
 
 #: scripts/controls.gd
+msgid "The Saves' bring back moves to %s."
+msgstr ""
+
+#: scripts/controls.gd
+msgid "The Saves' copy moves to %s."
+msgstr ""
+
+#: scripts/controls.gd
+msgid "The Saves' duplicate moves to %s."
+msgstr ""
+
+#: scripts/controls.gd
+msgid "The Saves' paste moves to %s."
+msgstr ""
+
+#: scripts/controls.gd
+msgid "The Skills' forget moves to %s."
+msgstr ""
+
+#: scripts/controls.gd
+msgid "The pack's sort moves to %s."
+msgstr ""
+
+#: scripts/controls.gd
 msgid "World map"
 msgstr ""
 

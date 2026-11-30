@@ -302,12 +302,15 @@ func _input(event: InputEvent) -> void:
 		var named := Text.t(Controls.BINDABLE[listening][0])
 		var swapped := Controls.taken_from(settings.bindings, listening, key)
 		var old_key := Controls.key_for(listening, settings.bindings)
+		var before := settings.bindings
 		settings.bindings = Controls.rebind(settings.bindings, listening, key)
 		settings.save_file()
 		Controls.apply(settings.bindings)
 		status.text = Text.t("%s is now %s.") % [named, Controls.key_label(key)]
 		if swapped != "":
 			status.text = Text.t("%s is now %s, and %s takes %s.") % [named, Controls.key_label(key), Text.t(Controls.BINDABLE[swapped][0]), Controls.key_label(old_key)]
+		for moved: String in Controls.own_moves(before, settings.bindings):
+			status.text += " " + moved
 	listening = ""
 	_refresh()
 

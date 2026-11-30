@@ -344,6 +344,26 @@ func test_the_chests_choice_stays_on_the_loaf_taken() -> void:
 	assert_eq(chest.selected, 0, "and W/S choose by place as ever")
 
 
+## PIX-572: the workbench lists two ways to a Greater Healing Potion under
+## one label (brewed, steeped). Kept by its label alone, the choice jumped
+## from the lower row to the upper, and the next E crafted the other recipe.
+func test_the_workbenchs_choice_stays_on_the_second_row_of_a_label() -> void:
+	GameState.pack.items["potion_hp"] = 4
+	GameState.trade.stall_shop = Economy.station_shop("alchemy")
+	var bench := HomeScreen.new()
+	bench.mode = "workbench"
+	_open(bench)
+	var label := "Craft %s" % Catalog.item_name("greater_potion")
+	var at := bench.rows.rfind_custom(func(row: Dictionary) -> bool: return row["label"] == label)
+	assert_ne(at, bench.rows.find_custom(func(row: Dictionary) -> bool: return row["label"] == label), "two rows, one label")
+	bench._select(at)
+	bench._command(_action("interact")).call()
+	assert_eq(bench.selected, at, "the steeping row still chosen")
+	assert_eq(GameState.pack.items.get("potion_hp", 0), 2, "two potions steeped")
+	bench._command(_action("interact")).call()
+	assert_eq(GameState.pack.items.get("potion_hp", 0), 0, "and the next E steeps again")
+
+
 func test_the_packs_craft_tab_offers_what_a_recipe_takes() -> void:
 	var pack := InventoryScreen.new()
 	pack.tab = InventoryScreen.TABS.size() - 1

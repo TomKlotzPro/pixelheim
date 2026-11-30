@@ -195,9 +195,10 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			paid.append("+" + Text.t("%d XP") % int(reward["xp"]))
 			var done := Text.t("Quest complete: %s. %s. \u201c%s\u201d") % [quest["name"], ", ".join(paid), quest["completed"]]
 			return done + ("\n" + level_line if level_line != "" else "")
+		# The label as written (PIX-567): lower-cased, it read "seam warden
+		# laid low", "blackiron ore brought", « heaumes de fernoir forgés ».
 		return Text.t("%s: %d/%d %s.") % [
-			quest["name"], Quests.progress(quest, entries, owner.pack.items), objective["count"],
-			String(objective["label"]).to_lower(),
+			quest["name"], Quests.progress(quest, entries, owner.pack.items), objective["count"], objective["label"],
 		]
 	return ""
 
