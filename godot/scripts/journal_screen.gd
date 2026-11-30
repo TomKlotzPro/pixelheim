@@ -199,18 +199,26 @@ func _show() -> void:
 	_set_footer()
 
 
+## Only the keys that do something now (PIX-571): no choosing among one
+## row or none, no E on the thread already followed (the only quest's) or
+## on a letter delivered, no turning an empty page or a single one.
 func _set_footer() -> void:
 	var line := "{key:move_left}/{key:move_right}  tabs      {key:journal} / Esc  close"
 	match tab:
 		"quests":
-			line = "{key:move_up}/{key:move_down}  choose      {key:interact}  follow      " + line
+			if selected < rows.size() and rows[selected]["follows"] and rows[selected]["id"] != followed:
+				line = "{key:interact}  follow      " + line
+			if rows.size() > 1:
+				line = "{key:move_up}/{key:move_down}  choose      " + line
 			# The chosen quest's words page when they run long (PIX-484).
 			if is_instance_valid(reader):
 				line = Layout.footer_for(reader, line)
 		"letters", "post", "feats":
-			line = "{key:move_up}/{key:move_down}  turn      " + line
+			if pages.size() > 1:
+				line = "{key:move_up}/{key:move_down}  turn      " + line
 		"book":
-			line = "{key:move_up}/{key:move_down}  choose      " + line
+			if places.size() > 1:
+				line = "{key:move_up}/{key:move_down}  choose      " + line
 	footer = UiStyle.refooted(self, footer, line)
 
 
@@ -382,6 +390,7 @@ func _choose(index: int, reveal := true) -> void:
 	var lines := 3 if GameState.settings.large_text else 2
 	Layout.read(reader, rows[index]["detail"], lines, lines)
 	_mark_rows()
+	_set_footer()
 	if reveal:
 		_reveal(true)
 
@@ -419,6 +428,7 @@ func _follow(index: int) -> void:
 	_fill_now()
 	_mark_rows()
 	_tell_hud()
+	_set_footer()
 	Sound.play("ui_open")
 
 

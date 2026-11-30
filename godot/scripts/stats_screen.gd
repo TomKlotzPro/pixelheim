@@ -16,8 +16,9 @@ func _intro() -> String:
 		return Text.t("Your tree is whole: %d skill point%s to spend beyond it, below.") % [GameState.hero.skill_points, Text.s(GameState.hero.skill_points)]
 	if points == 0:
 		return Text.t("Every level brings %d stat points to spend.") % Bestiary.stat_points_per_level()
-	# Only the shrine's keeper takes them back (PIX-331), for a price.
-	return Text.t("%d stat point%s to spend. %s at the shrine can undo it, for a price.") % [points, Text.s(points), Npcs.by_id(Skills.FORGETTER, [])["name"]]
+	# Only the shrine's keeper takes them back (PIX-331): free the first
+	# time, then for gold, as the hint after the dawn says (PIX-571).
+	return Text.t("%d stat point%s to spend. %s at the shrine can undo it: free once, then for gold.") % [points, Text.s(points), Npcs.by_id(Skills.FORGETTER, [])["name"]]
 
 
 func _info() -> String:

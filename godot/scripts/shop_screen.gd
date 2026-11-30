@@ -349,7 +349,9 @@ func switch(index: int) -> void:
 ## sells. While the counter asks (how many, all the junk) it names the
 ## question's keys alone (PIX-484: it went on offering the tabs and the
 ## rows, which do nothing then). The card's page keys come first while its
-## words run past it, in the caps of the hands on the game (PIX-487).
+## words run past it, in the caps of the hands on the game (PIX-487). Only
+## the keys that do something now (PIX-571): no E while no row is lit (the
+## first E only chooses), no W/S or E on a tab with nothing in it.
 func _set_footer() -> void:
 	var line := "{key:interact}  sell      Esc  keep"
 	if amount > 0:
@@ -358,7 +360,7 @@ func _set_footer() -> void:
 		var verb: String = {"Buy": Text.t("buy"), "Sell": Text.t("sell"), "Forge": Text.t("forge"), "Salvage": Text.t("salvage"),
 			"Reforge": Text.t("reforge"), "Quench": Text.t("quench"), "Craft": Text.t("craft")}[tabs[tab]]
 		var stack := not resting and not rows.is_empty() and rows[selected].has("stack")
-		line = "{key:move_left}/{key:move_right}  tab      {key:move_up}/{key:move_down}  choose      {key:interact}  " + verb + "      " + ("Z  sell a stack      " if stack else "") + "Esc  close"
+		line = "{key:move_left}/{key:move_right}  tab      " + ("" if rows.is_empty() else "{key:move_up}/{key:move_down}  choose      ") + ("" if resting or rows.is_empty() else "{key:interact}  " + verb + "      ") + ("Z  sell a stack      " if stack else "") + "Esc  close"
 	footer = UiStyle.refooted(self, footer, Layout.footer_for(about, line))
 
 
@@ -366,10 +368,16 @@ func _hands_changed() -> void:
 	_set_footer()
 
 
+## Past either end is the other (PIX-571), as the pack's Craft tab, Options
+## and Saves turn. What the card said of the row left goes with it ("Still
+## missing: 1 × Marsh Reed." stood under the next recipe).
 func _select(index: int) -> void:
 	if rows.is_empty():
 		return
-	selected = clampi(index, 0, rows.size() - 1)
+	index = wrapi(index, 0, rows.size())
+	if index != selected:
+		status.text = ""
+	selected = index
 	_kept.erase(tabs[tab])
 	resting = false
 	about.scroll_vertical = 0
@@ -491,7 +499,7 @@ func _rows_for(tab_name: String) -> Array[Dictionary]:
 					"key": "stack:" + item_id,
 					"label": Catalog.item_name(item_id), "count": count, "cost": trade.item_pays(item_id), "icon": item_id, "item_id": item_id,
 					"tag": junk_tag(junk, count),
-					"junk": (Text.t("Junk: nothing needs it.") if junk == count else Text.t("Junk: %d past what crafting keeps.") % junk) if junk > 0 else "",
+					"junk": (Text.t("Junk: nothing needs it.") if junk == count else Text.t("Junk: %d more than crafting needs, safe to sell.") % junk) if junk > 0 else "",
 					"words": String(Catalog.item(item_id).get("description", "")), "verb": "Sell", "enabled": true, "stack": item_id,
 					# A stack asks how many (PIX-336); one alone goes.
 					"action": func() -> void:
@@ -591,9 +599,16 @@ func _rows_for(tab_name: String) -> Array[Dictionary]:
 			)
 			for entry: Dictionary in entries:
 				var recipe_id: String = entry["id"]
+				# Two recipes for one thing say what each is made from (PIX-571:
+				# two "Elixir" rows, two "Greater Health Potion", nothing apart):
+				# its first making, on the row's one line; the card has them all.
+				var twin := entries.any(func(other: Dictionary) -> bool: return other["itemId"] == entry["itemId"] and other["id"] != recipe_id)
+				var needs: Array = entry["needs"].keys()
+				var makings := Catalog.item_name(needs[0]) + (", …" if needs.size() > 1 else "")
 				out.append({
 					"key": recipe_id,
 					"label": Catalog.item_name(entry["itemId"]), "icon": entry["itemId"],
+					"tag": Text.t("from %s") % makings if twin else "",
 					"price": "%s %d" % [Economy.job_name(entry["job"]["id"]), entry["job"]["level"]],
 					# Written when the row is chosen, not for every row each move (PIX-207).
 					# The footer's verb, with its capital: the tab's name is a noun in French (PIX-484).
@@ -689,6 +704,17 @@ func _fill(side: int, tab_name: String, list_rows: Array[Dictionary], chosen: in
 		list.add_child(Layout.wrapped(UiStyle.label(_empty_note(tab_name), 14, UiStyle.FADED), list.custom_minimum_size.x))
 	for index in list_rows.size():
 		list.add_child(_row(list_rows[index], index == chosen, tab_name, index))
+	# The window ends on a whole row (PIX-571, as PIX-543 gave the pack): as
+	# many rows as its page has room for, by the height the first one asks
+	# for, so the last isn't cut through its name. Set here, before the
+	# frame lays the list out: the chosen row is then scrolled into a
+	# window of that height. A page that holds every row keeps its room.
+	var room := scrolls[side].custom_minimum_size.y
+	var gap := list.get_theme_constant("separation")
+	var step := (list.get_child(0) as Control).get_combined_minimum_size().y + gap
+	if list.get_combined_minimum_size().y > room:
+		scrolls[side].custom_minimum_size.y = 0
+		scrolls[side].size.y = maxf(1.0, floorf((room + gap) / step)) * step - gap
 
 
 func _row(row: Dictionary, chosen: bool, tab_name: String, index: int) -> Control:
@@ -795,7 +821,7 @@ func _show(row: Dictionary) -> void:
 	# At the other tabs the whole of it in ink; at Buy and Sell what it is, faded under its numbers.
 	detail.add_theme_color_override("font_color", UiStyle.FADED if paired else UiStyle.INK)
 	if not paired:
-		detail.text = row["detail_of"].call() if row.has("detail_of") else row.get("detail", "")
+		detail.text = Layout.hanging(detail, row["detail_of"].call() if row.has("detail_of") else row.get("detail", ""))
 	else:
 		detail.text = row.get("detail", row.get("words", ""))
 		var extra: Array[String] = []
@@ -945,6 +971,9 @@ func _act() -> void:
 		# A recipe says what it lacks (PIX-234); anything else, only no.
 		var why: String = row["why_of"].call() if row.has("why_of") else ""
 		status.text = why if why != "" else "Not possible right now."
+		# Shown now, under the row it is about (PIX-571: unseen until the
+		# next row was chosen, it then stood under that one's card).
+		status.visible = true
 		Sound.play("ui_deny")
 		return
 	row["action"].call()

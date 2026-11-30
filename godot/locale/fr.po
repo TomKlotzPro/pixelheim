@@ -2381,6 +2381,10 @@ msgid "A foe's level plate and health bar fade while your hero stands under them
 msgstr "La plaque de niveau et la barre de vie d'un ennemi s'effacent quand votre héros passe dessous, et les chiffres de vos coups montent par-dessus les plaques"
 
 #: assets/data/changelog.json
+msgid "A footer names only the keys that do something; the counters' lists wrap round and end on whole rows"
+msgstr "Un pied de page ne nomme que les touches qui font quelque chose ; les listes des comptoirs bouclent et finissent sur des lignes entières"
+
+#: assets/data/changelog.json
 msgid "A ghost struck twice fades and comes back beside you; a crab with its claws up takes little from the front, so strike its side or back"
 msgstr "Un fantôme frappé deux fois s'efface et revient à vos côtés ; un crabe aux pinces levées encaisse de face, frappez-le de côté ou de dos"
 
@@ -2550,7 +2554,7 @@ msgstr "La progression d'une quête se lit « Ennuis gluants : Gelées écra
 
 #: assets/data/changelog.json
 msgid "A question in a conversation is answered with 1 or 2, or a click on the answer; Esc leaves it for later"
-msgstr "On répond à une question en conversation avec 1 ou 2, ou d'un clic sur la réponse ; Esc la remet à plus tard"
+msgstr "On répond à une question en conversation avec 1 ou 2, ou d'un clic sur la réponse ; Échap la remet à plus tard"
 
 #: assets/data/changelog.json
 msgid "A question mark or a dash never starts a line on its own any more, in French or in English"
@@ -2874,7 +2878,7 @@ msgstr "Un son qui respire"
 
 #: assets/data/changelog.json
 msgid "Audit phase two, still under the floorboards: ten panels now share one modal frame instead of hand-rolling their own - Escape, the close button and the gold line behave identically everywhere"
-msgstr "Audit, phase deux, toujours sous le plancher : dix panneaux partagent désormais un même cadre modal au lieu de bricoler chacun le leur - Esc, le bouton de fermeture et la ligne dorée se comportent pareil partout"
+msgstr "Audit, phase deux, toujours sous le plancher : dix panneaux partagent désormais un même cadre modal au lieu de bricoler chacun le leur - Échap, le bouton de fermeture et la ligne dorée se comportent pareil partout"
 
 #: assets/data/changelog.json
 msgid "Auto-save in your browser"
@@ -3118,7 +3122,7 @@ msgstr "RETOUR AU BERCAIL : revenez en ville après Fafnyr ou Morvax et Pixelh
 
 #: assets/data/changelog.json
 msgid "CONVERSATIONS LET YOU GO: E on the last line used to start the talk all over again, and Esc opened the pause menu behind it - now E reads on and closes, Esc or a step leaves at any line, and a click turns the page"
-msgstr "DES CONVERSATIONS QUI VOUS LAISSENT PARTIR : E sur la dernière ligne relançait toute la discussion, et Esc ouvrait le menu de pause derrière - désormais E fait avancer puis ferme, Esc ou un pas permet de partir à n'importe quelle ligne, et un clic tourne la page"
+msgstr "DES CONVERSATIONS QUI VOUS LAISSENT PARTIR : E sur la dernière ligne relançait toute la discussion, et Échap ouvrait le menu de pause derrière - désormais E fait avancer puis ferme, Échap ou un pas permet de partir à n'importe quelle ligne, et un clic tourne la page"
 
 #: assets/data/changelog.json
 msgid "CONVERSATIONS WITH FACES: the speaker's portrait, a gold name tab, and the keys that move it on"
@@ -3338,7 +3342,7 @@ msgstr "LA DÉFAITE VOUS BORDE COMME IL FAUT : se réveiller après un combat 
 
 #: assets/data/changelog.json
 msgid "DODGE ROLL: Shift (or L, or the right shoulder button) throws you three tiles in a blink - nothing can touch you mid-roll. Rebind it in Options"
-msgstr "ROULADE : Shift (ou L, ou la gâchette haute droite) vous projette de trois cases en un clin d'œil - rien ne peut vous toucher pendant la roulade. Reconfigurez-la dans Options"
+msgstr "ROULADE : Maj (ou L, ou la gâchette haute droite) vous projette de trois cases en un clin d'œil - rien ne peut vous toucher pendant la roulade. Reconfigurez-la dans Options"
 
 #: assets/data/changelog.json
 msgid "DOORS ARE REAL: doorways are solid building faces now with the door set into them - walking in reads as stepping through, not sliding into a slot. Cave mouths got the same treatment in the mountainside"
@@ -3434,7 +3438,7 @@ msgstr "Tenue assortie"
 
 #: assets/data/changelog.json
 msgid "Dropping a piece of gear or a whole stack asks for the same key again, and a key with a fixed job (drop, a skill, Esc) can't be given to another action"
-msgstr "Jeter une pièce d'équipement ou tout un lot demande la même touche une seconde fois, et une touche qui a déjà un rôle (jeter, une compétence, Esc) ne peut pas être donnée à une autre action"
+msgstr "Jeter une pièce d'équipement ou tout un lot demande la même touche une seconde fois, et une touche qui a déjà un rôle (jeter, une compétence, Échap) ne peut pas être donnée à une autre action"
 
 #: assets/data/changelog.json
 msgid "Dry Feet"
@@ -3470,7 +3474,7 @@ msgstr "La poussière flotte dans la lumière des torches, et deux étages ne s'
 
 #: assets/data/changelog.json
 msgid "E moves the talk on and Esc skips to the morning; with Reduce motion the camera cuts and nothing shakes"
-msgstr "E fait avancer la discussion et Esc passe directement au matin ; avec Réduire les animations, la caméra coupe et rien ne tremble"
+msgstr "E fait avancer la discussion et Échap passe directement au matin ; avec Réduire les animations, la caméra coupe et rien ne tremble"
 
 #: assets/data/changelog.json
 msgid "EARNED, NOT BOUGHT: the Village opens once the Ruined Watchtower is cleared and a settler has come home, the Town once Fafnyr is slain, the City once Morvax is cast down"
@@ -3666,7 +3670,7 @@ msgstr "Commissions"
 
 #: assets/data/changelog.json
 msgid "Esc got manners: it closes the menu you are in, and only pauses when nothing else is open"
-msgstr "Esc a appris la politesse : il ferme le menu où vous êtes, et ne met en pause que si rien d'autre n'est ouvert"
+msgstr "Échap a appris la politesse : il ferme le menu où vous êtes, et ne met en pause que si rien d'autre n'est ouvert"
 
 #: assets/data/changelog.json
 msgid "Esc on Saves, opened from the pause menu, now takes you back to the pause menu, and choosing a language keeps Options open, in the new language, on the Language row"
@@ -3674,7 +3678,7 @@ msgstr "Échap sur Sauvegardes, ouvert depuis le menu pause, vous ramène désor
 
 #: assets/data/changelog.json
 msgid "Escape pauses the game: copy your save code, open options, or quit to the title and resume in place"
-msgstr "Esc met le jeu en pause : copiez votre code de sauvegarde, ouvrez les options, ou revenez à l'écran titre et reprenez là où vous étiez"
+msgstr "Échap met le jeu en pause : copiez votre code de sauvegarde, ouvrez les options, ou revenez à l'écran titre et reprenez là où vous étiez"
 
 #: assets/data/changelog.json
 msgid "Even Keel"
@@ -3790,7 +3794,7 @@ msgstr "Chaque sauvegarde est vérifiée avant de remplacer la précédente, gar
 
 #: assets/data/changelog.json
 msgid "Every screen keeps its title and its keys in the same places, with leaving always last as Esc close, and the keys on buttons stand on keycaps instead of being spelled out"
-msgstr "Chaque écran garde son titre et ses touches aux mêmes endroits, la sortie toujours en dernier avec Esc fermer, et les touches des boutons s'affichent sur des touches de clavier au lieu d'être écrites"
+msgstr "Chaque écran garde son titre et ses touches aux mêmes endroits, la sortie toujours en dernier avec Échap fermer, et les touches des boutons s'affichent sur des touches de clavier au lieu d'être écrites"
 
 #: assets/data/changelog.json
 msgid "Every skill branch grew a tier-3 capstone: 12 nodes per role, from Skullsplitter to Divine Word"
@@ -3890,7 +3894,7 @@ msgstr "CORRECTIF : depuis la v0.90, chaque carte sauf la ville consignait une
 
 #: assets/data/changelog.json
 msgid "FIX: playing an empty save slot dropped a nameless warrior straight into the world, past hero creation and the Night of Ash. An empty slot now opens hero creation for that slot - Esc goes back to your saves, Begin starts the new hero from the very beginning"
-msgstr "CORRECTIF : jouer un emplacement de sauvegarde vide lâchait un guerrier sans nom directement dans le monde, sans passer par la création du héros ni la Nuit des Cendres. Un emplacement vide ouvre désormais la création de héros pour cet emplacement - Esc revient à vos sauvegardes, Commencer lance le nouveau héros depuis le tout début"
+msgstr "CORRECTIF : jouer un emplacement de sauvegarde vide lâchait un guerrier sans nom directement dans le monde, sans passer par la création du héros ni la Nuit des Cendres. Un emplacement vide ouvre désormais la création de héros pour cet emplacement - Échap revient à vos sauvegardes, Commencer lance le nouveau héros depuis le tout début"
 
 #: assets/data/changelog.json
 msgid "FIX: the Wolfstooth Collar, brewed at the cauldron, now teaches alchemy instead of smithing"
@@ -4537,6 +4541,10 @@ msgid "In French a number stays with its unit and a mark with its word, on the w
 msgstr "En français, un nombre reste avec son unité et un signe avec son mot, sur le web aussi"
 
 #: assets/data/changelog.json
+msgid "In French the keys are named Maj, Échap, Entrée and Espace everywhere, and what you wear is « sur vous »"
+msgstr "En français, les touches s'appellent Maj, Échap, Entrée et Espace partout, et ce que vous portez est « sur vous »"
+
+#: assets/data/changelog.json
 msgid "In Hand"
 msgstr "En main"
 
@@ -4554,7 +4562,7 @@ msgstr "De leur propre voix"
 
 #: assets/data/changelog.json
 msgid "In a conversation, Esc now says « quitter » in French"
-msgstr "Dans une conversation, la touche Esc indique désormais « quitter » en français"
+msgstr "Dans une conversation, la touche Échap indique désormais « quitter » en français"
 
 #: assets/data/changelog.json
 msgid "In a fight, a foe's \"!\" stands over that foe, your blows' numbers come up at the foe's side rather than over your head, and a level-up's burst is drawn behind you"
@@ -4654,7 +4662,7 @@ msgstr "Les niveaux de métier et leur progression figurent sur la fiche de cara
 
 #: assets/data/changelog.json
 msgid "KEYS THAT LOOK LIKE KEYS: every key the game shows you - in a screen's footer, under a conversation, in the menu - is drawn as a raised key with a lit edge and a lip, and it dips when you press it. Pairs sit side by side (W S), choices take a slash (I / Esc), and the arrow keys show their arrows"
-msgstr "DES TOUCHES QUI RESSEMBLENT À DES TOUCHES : chaque touche affichée par le jeu - au pied d'un écran, sous une conversation, dans le menu - est dessinée en relief avec un bord éclairé et un rebord, et s'enfonce quand vous appuyez dessus. Les paires sont côte à côte (W S), les choix prennent une barre oblique (I / Esc), et les touches fléchées affichent leurs flèches"
+msgstr "DES TOUCHES QUI RESSEMBLENT À DES TOUCHES : chaque touche affichée par le jeu - au pied d'un écran, sous une conversation, dans le menu - est dessinée en relief avec un bord éclairé et un rebord, et s'enfonce quand vous appuyez dessus. Les paires sont côte à côte (W S), les choix prennent une barre oblique (I / Échap), et les touches fléchées affichent leurs flèches"
 
 #: assets/data/changelog.json
 msgid "KEYS THAT TELL THE TRUTH: every key the game names is the one on your keyboard - an AZERTY board reads Z, Q and W where a QWERTY one reads W, A and Z - and follows you when you rebind"
@@ -4794,7 +4802,7 @@ msgstr "Des feuilles tombent en virevoltant dans les forêts, la poussière flot
 
 #: assets/data/changelog.json
 msgid "Leaving a talk with Esc takes no quest, and the giver asks again next time"
-msgstr "Quitter une conversation avec Esc ne prend aucune quête, et on vous la proposera la prochaine fois"
+msgstr "Quitter une conversation avec Échap ne prend aucune quête, et on vous la proposera la prochaine fois"
 
 #: assets/data/changelog.json
 msgid "Ledgers look like ledgers: Captain Hale's order book is an open book with ruled pages, a ribbon, a quill and inkwell, his map and a dagger beside it; the town hall gets its ledger desk, Mirelle a counting table with coins and a strongbox, and the bounty board a clawed notice (Tom's playtest)"
@@ -4826,7 +4834,7 @@ msgstr "Les niveaux viennent plus lentement, et dès Greyhold les boss demandent
 
 #: assets/data/changelog.json
 msgid "Liane's Lantern lights the way when you carry it, like a Tin Lantern"
-msgstr "La Lanterne de Liane éclaire le chemin quand vous la portez, comme une lanterne en fer-blanc"
+msgstr "La Lanterne de Liane éclaire le chemin quand vous la portez, comme une Lanterne en fer-blanc"
 
 #: assets/data/changelog.json
 msgid "Liane's observatory and Greyhold's keep open into rooms now, not straight into a cave: Liane's room with her desk and books, and Captain Hale's hall with his table, banners and armour"
@@ -5346,7 +5354,7 @@ msgstr "LE VIEIL ÉQUIPEMENT RETOURNE À LA FORGE : le nouvel onglet Démonter
 
 #: assets/data/changelog.json
 msgid "ONCE EACH, YOURS TO SKIP: every moment plays once per hero and E or Esc moves past it"
-msgstr "UNE SEULE FOIS, ET VOUS POUVEZ PASSER : chaque scène se joue une fois par héros, et E ou Esc la passe"
+msgstr "UNE SEULE FOIS, ET VOUS POUVEZ PASSER : chaque scène se joue une fois par héros, et E ou Échap la passe"
 
 #: assets/data/changelog.json
 msgid "ONE ARTIST, ONE WORLD: hero, villagers, monsters, terrain and dungeons are all Shade's Puny art now"
@@ -5786,7 +5794,7 @@ msgstr "Rues pavées"
 
 #: assets/data/changelog.json
 msgid "People live here now - talk to them with E, Enter or Space"
-msgstr "Des gens vivent ici désormais - parlez-leur avec E, Enter ou Space"
+msgstr "Des gens vivent ici désormais - parlez-leur avec E, Entrée ou Espace"
 
 #: assets/data/changelog.json
 msgid "People with something for you wear a speech bubble: \"!\" for a new quest, \"?\" to hand one in, gold when it's the main story"
@@ -5859,6 +5867,10 @@ msgstr "Planches nues"
 #: assets/data/changelog.json
 msgid "Plain Sight"
 msgstr "Sans artifice"
+
+#: assets/data/changelog.json
+msgid "Plain Words"
+msgstr "Mots simples"
 
 #: assets/data/changelog.json
 msgid "Plugged In"
@@ -6142,7 +6154,7 @@ msgstr "LES GENS DE SALTMERE : la vieille Wenna, dont le frère Tam a gravi la
 
 #: assets/data/changelog.json
 msgid "SAVES FROM THE TITLE STAY ON THE TITLE: opening Saves there no longer drops you into the game; Esc comes back to the menu, and Play on the hero in hand is Continue"
-msgstr "LES SAUVEGARDES DE L'ÉCRAN TITRE RESTENT SUR L'ÉCRAN TITRE : y ouvrir les Sauvegardes ne vous lance plus dans la partie ; Esc ramène au menu, et Jouer sur le héros en cours revient à Continuer"
+msgstr "LES SAUVEGARDES DE L'ÉCRAN TITRE RESTENT SUR L'ÉCRAN TITRE : y ouvrir les Sauvegardes ne vous lance plus dans la partie ; Échap ramène au menu, et Jouer sur le héros en cours revient à Continuer"
 
 #: assets/data/changelog.json
 msgid "SAVINGS with teeth: deposit gold and it earns 2% per in-game day, up to ten days - patience pays, parking doesn't"
@@ -6502,7 +6514,7 @@ msgstr "Les sons ne sont jamais tout à fait les mêmes, un peu plus aigus ou pl
 
 #: assets/data/changelog.json
 msgid "Space no longer swings your sword as you close a conversation, and I closes the pack for good"
-msgstr "Space ne fait plus frapper votre épée quand vous fermez une conversation, et I ferme le sac pour de bon"
+msgstr "Espace ne fait plus frapper votre épée quand vous fermez une conversation, et I ferme le sac pour de bon"
 
 #: assets/data/changelog.json
 msgid "Specializations! At your first ascension, every class faces a choice of two paths - Juggernaut or Warlord, Pyromancer or Stormcaller, Plaguelord or Bonelord... fourteen identities across the roster"
@@ -7386,7 +7398,7 @@ msgstr "L'Appelle-Marée porte la marmite de Tam en guise de couronne ; une fo
 
 #: assets/data/changelog.json
 msgid "The Tin Lantern has an icon of its own at Odo's: the iron and glass lantern you carry"
-msgstr "La lanterne en fer-blanc a sa propre icône chez Odo : la lanterne de fer et de verre que vous portez"
+msgstr "La Lanterne en fer-blanc a sa propre icône chez Odo : la lanterne de fer et de verre que vous portez"
 
 #: assets/data/changelog.json
 msgid "The Trees Came Back"
@@ -8369,6 +8381,10 @@ msgid "Twelve Threads"
 msgstr "Douze fils"
 
 #: assets/data/changelog.json
+msgid "Twin recipes say what they're made from, hero creation names its stats, and the board, Old Hessa, the map and the Sell card speak plainly"
+msgstr "Les recettes jumelles disent de quoi elles sont faites, la création du héros nomme ses caractéristiques, et le tableau, la vieille Hessa, la carte et la fiche de vente parlent clairement"
+
+#: assets/data/changelog.json
 msgid "Two new feats, Every Letter Delivered and A Full House, and Grandmother Gulp is posted once Pixelheim is a town"
 msgstr "Deux nouveaux hauts faits, Toutes les lettres remises et Maison pleine, et Grand-mère Glouglou est affichée dès que Pixelheim devient une ville"
 
@@ -8426,7 +8442,7 @@ msgstr "Sous le capot, le modèle de rythme suit les quêtes de chaque villageoi
 
 #: assets/data/changelog.json
 msgid "Underground, the Tin Lantern and Liane's Lantern light about twice as wide and brighter, still under a torch"
-msgstr "Sous terre, la lanterne en fer-blanc et la Lanterne de Liane éclairent environ deux fois plus large et plus fort, toujours moins qu'une torche"
+msgstr "Sous terre, la Lanterne en fer-blanc et la Lanterne de Liane éclairent environ deux fois plus large et plus fort, toujours moins qu'une torche"
 
 #: assets/data/changelog.json
 msgid "Unfrozen"
@@ -8575,6 +8591,10 @@ msgstr "« Quoi de neuf » est désormais dans le menu titre, au clavier com
 #: assets/data/changelog.json
 msgid "What's new turns a page at a time with A and D, and leaves out the behind-the-scenes notes"
 msgstr "« Quoi de neuf » se feuillette désormais page par page avec A et D, et laisse de côté les notes des coulisses"
+
+#: assets/data/changelog.json
+msgid "What's new turns a whole line at a time, and its dates stand clear of the scrollbar"
+msgstr "Quoi de neuf défile ligne par ligne, et ses dates ne touchent plus la barre de défilement"
 
 #: assets/data/changelog.json
 msgid "Whatever the story or a quest asks you to gather, the Next line, the journal, the arrow and the map lead you to where it grows, and say when the day's patches are all picked"
@@ -8798,7 +8818,7 @@ msgstr "VOTRE HÉROS WEB, À LA LETTRE : un héros venu de l'édition classiqu
 
 #: assets/data/changelog.json
 msgid "YOURS TO SKIP: E moves on to the next line and Esc skips straight to making your hero; with Reduce motion the words stay and the movement goes"
-msgstr "LIBRE À VOUS DE PASSER : E passe à la ligne suivante et Esc mène directement à la création de votre héros ; avec Réduire les animations, les mots restent et le mouvement disparaît"
+msgstr "LIBRE À VOUS DE PASSER : E passe à la ligne suivante et Échap mène directement à la création de votre héros ; avec Réduire les animations, les mots restent et le mouvement disparaît"
 
 #: assets/data/changelog.json
 msgid "You Stayed"
@@ -11313,8 +11333,8 @@ msgid "Monsters far below your level run from you."
 msgstr "Les monstres bien en dessous de votre niveau vous fuient."
 
 #: assets/data/hints.json
-msgid "Old Hessa at the shrine gives your points back, free the first time."
-msgstr "Au sanctuaire, Hessa rend vos points : gratuit la première fois."
+msgid "Old Hessa at the shrine gives your points back: free once, then for gold."
+msgstr "Au sanctuaire, Hessa rend vos points : gratuit une fois, puis contre de l'or."
 
 #: assets/data/hints.json
 msgid "Open your journal from the Menu."
@@ -11901,8 +11921,8 @@ msgid "Paved streets! My cart has never rolled so smooth."
 msgstr "Des rues pavées ! Ma charrette n'a jamais roulé aussi bien."
 
 #: assets/data/npcs.json
-msgid "Pell works Hilda's bellows: her +1s cost a tenth less again"
-msgstr "Pell tire le soufflet de Hilda : ses +1 coûtent encore un dixième de moins"
+msgid "Pell works Hilda's bellows: she tempers your gear for a tenth less again"
+msgstr "Pell tire le soufflet de Hilda : elle améliore votre équipement pour encore un dixième de moins"
 
 #: assets/data/npcs.json
 msgid "Pip"
@@ -17277,8 +17297,8 @@ msgid "Hamlet"
 msgstr "Hameau"
 
 #: assets/data/town.json
-msgid "Hilda's +1s cost a tenth less"
-msgstr "Les +1 de Hilda coûtent un dixième de moins"
+msgid "Hilda tempers your gear for a tenth less"
+msgstr "Hilda améliore votre équipement pour un dixième de moins"
 
 #: assets/data/town.json
 msgid "Hilda's Smithy"
@@ -18057,6 +18077,14 @@ msgid "Drop all"
 msgstr "Tout jeter"
 
 #: scripts/controls.gd
+msgid "Enter"
+msgstr "Entrée"
+
+#: scripts/controls.gd
+msgid "Esc"
+msgstr "Échap"
+
+#: scripts/controls.gd
 msgid "Inventory"
 msgstr "Inventaire"
 
@@ -18085,8 +18113,16 @@ msgid "Move up"
 msgstr "Aller en haut"
 
 #: scripts/controls.gd
+msgid "Shift"
+msgstr "Maj"
+
+#: scripts/controls.gd
 msgid "Skills"
 msgstr "Compétences"
+
+#: scripts/controls.gd
+msgid "Space"
+msgstr "Espace"
 
 #: scripts/controls.gd
 msgid "Start"
@@ -18165,10 +18201,6 @@ msgid "Energy"
 msgstr "Énergie"
 
 #: scripts/create_screen.gd
-msgid "Enter"
-msgstr "Enter"
-
-#: scripts/create_screen.gd
 msgid "Every slot holds a hero. Delete one in Saves first."
 msgstr "Chaque emplacement a déjà son héros. Supprimez-en un dans Sauvegardes d'abord."
 
@@ -18231,10 +18263,6 @@ msgstr "classe"
 #: scripts/create_screen.gd
 msgid "start"
 msgstr "départ"
-
-#: scripts/cutscene.gd
-msgid "Esc"
-msgstr "Esc"
 
 #: scripts/cutscene.gd
 msgid "next"
@@ -18542,7 +18570,7 @@ msgstr "E fabrique toute recette ci-dessous dont vous avez les matériaux."
 
 #: scripts/inventory_screen.gd
 msgid "EQUIPPED"
-msgstr "ÉQUIPÉ"
+msgstr "SUR VOUS"
 
 #: scripts/inventory_screen.gd
 msgid "Feet"
@@ -18965,12 +18993,12 @@ msgid "Halfway to %s"
 msgstr "À mi-chemin vers %s"
 
 #: scripts/map_screen.gd
-msgid "Forgetting"
-msgstr "Oubli"
-
-#: scripts/map_screen.gd
 msgid "Goal"
 msgstr "Objectif"
+
+#: scripts/map_screen.gd
+msgid "Hessa's shrine"
+msgstr "Sanctuaire de Hessa"
 
 #: scripts/map_screen.gd
 msgid "Lair"
@@ -19058,7 +19086,7 @@ msgstr "Lignes CRT"
 
 #: scripts/options_screen.gd
 msgid "Choose a key and press {key:interact}, then its new key; Esc keeps the old. A key another action holds swaps with it."
-msgstr "Choisissez une touche et appuyez sur {key:interact}, puis sur la nouvelle ; Esc garde l'ancienne. Une touche déjà prise par une autre action s'échange avec elle."
+msgstr "Choisissez une touche et appuyez sur {key:interact}, puis sur la nouvelle ; Échap garde l'ancienne. Une touche déjà prise par une autre action s'échange avec elle."
 
 #: scripts/options_screen.gd
 msgid "Clear warnings"
@@ -19586,7 +19614,7 @@ msgstr "\nSpécialité de l'atelier depuis que Pixelheim est passé au rang de %
 
 #: scripts/shop_screen.gd
 msgid "  (worn)"
-msgstr "  (porté)"
+msgstr "  (sur vous)"
 
 #: scripts/shop_screen.gd
 msgid "%d junk"
@@ -19673,8 +19701,8 @@ msgid "In stock"
 msgstr "En rayon"
 
 #: scripts/shop_screen.gd
-msgid "Junk: %d past what crafting keeps."
-msgstr "Camelote : %d de plus que ce que garde l'artisanat."
+msgid "Junk: %d more than crafting needs, safe to sell."
+msgstr "Camelote : %d en trop pour l'artisanat, à vendre sans regret."
 
 #: scripts/shop_screen.gd
 msgid "Junk: nothing needs it."
@@ -19855,6 +19883,10 @@ msgstr "acheter"
 #: scripts/shop_screen.gd
 msgid "forge"
 msgstr "forger"
+
+#: scripts/shop_screen.gd
+msgid "from %s"
+msgstr "avec %s"
 
 #: scripts/shop_screen.gd
 msgid "how many"
@@ -20293,8 +20325,8 @@ msgid "%s: built - and Pixelheim is a %s now."
 msgstr "%s : chantier terminé - et Pixelheim passe au rang de %s."
 
 #: scripts/state/holdings.gd
-msgid "%s: built. Walk outside and see."
-msgstr "%s : chantier terminé. Sortez voir."
+msgid "%s: built. Go and see."
+msgstr "%s : chantier terminé. Allez voir."
 
 #: scripts/state/holdings.gd
 msgid "%s: commissioned. %s"
@@ -20881,8 +20913,8 @@ msgid "Your %s is already full."
 msgstr "Vos %s sont déjà au maximum."
 
 #: scripts/stats_screen.gd
-msgid "%d stat point%s to spend. %s at the shrine can undo it, for a price."
-msgstr "%d point%s de caractéristique à dépenser. %s, au sanctuaire, peut tout défaire, contre paiement."
+msgid "%d stat point%s to spend. %s at the shrine can undo it: free once, then for gold."
+msgstr "%d point%s de caractéristique à dépenser. %s, au sanctuaire, peut tout défaire : gratuit une fois, puis contre de l'or."
 
 #: scripts/stats_screen.gd
 msgid "%s %d: %s"
@@ -21005,8 +21037,8 @@ msgid "Every project is built. Pixelheim stands at its full height."
 msgstr "Tous les chantiers sont terminés. Pixelheim se dresse de toute sa hauteur."
 
 #: scripts/town_hall_screen.gd
-msgid "Fund a project and Pixelheim changes the moment you walk outside."
-msgstr "Financez un chantier et Pixelheim change dès que vous sortez."
+msgid "Fund a project and Pixelheim changes at once."
+msgstr "Financez un chantier et Pixelheim change aussitôt."
 
 #: scripts/town_hall_screen.gd
 msgid "Holdings"

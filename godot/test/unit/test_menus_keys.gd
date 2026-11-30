@@ -680,3 +680,174 @@ func test_e_leaves_a_volume_alone_and_flips_a_switch() -> void:
 	assert_eq(settings.large_text, not was, "E flips a switch")
 	options = _options("Reset keys to defaults")
 	assert_has(_says(options.footer), "reset")
+
+
+# ---- PIX-571: the playtest's nits on menus, lists and words ----------------------
+
+## French names the keys in French, at the one place that names them: a
+## key by its action, a key named outright in a footer, a key in a line.
+## A pad still reads its own buttons.
+func test_french_names_the_named_keys() -> void:
+	assert_eq(Controls.key_label(KEY_SHIFT), "Shift")
+	Text.apply("fr")
+	assert_eq(Controls.key_label(KEY_SHIFT), "Maj")
+	assert_eq(Controls.key_label(KEY_ESCAPE), "Échap")
+	assert_eq(Controls.key_label(KEY_SPACE), "Espace")
+	assert_eq(Controls.shown("Esc"), "Échap")
+	assert_eq(Controls.shown("Enter"), "Entrée")
+	assert_eq(Controls.say("{key:dodge}", {}), "Maj", "a hint's key too")
+	assert_eq(Controls.shown("E"), "E", "a letter is a letter")
+	var cap: Keycap = autofree(UiStyle.keycap(Controls.shown("Esc")))
+	var press := InputEventKey.new()
+	press.keycode = KEY_ESCAPE
+	press.pressed = true
+	add_child(cap)
+	cap._input(press)
+	assert_gt(cap._dipped, 0.0, "the cap still dips under its key")
+	Controls.pad = true
+	assert_eq(Controls.shown("Esc"), "B")
+	# What's worn reads the same in the pack and at the forge, and agrees
+	# with any piece: « Épée rouillée » was « ÉQUIPÉ », « (porté) ».
+	assert_eq(Text.t("EQUIPPED").to_lower(), Text.t("  (worn)").strip_edges().trim_prefix("(").trim_suffix(")"))
+	assert_eq(Text.t("EQUIPPED"), "SUR VOUS")
+	Text.apply("en")
+
+
+## A counter's footer names no dead key: no E before a row is lit (the
+## first E only chooses), neither rows' keys nor E on an empty tab.
+func test_the_counters_footer_names_only_live_keys() -> void:
+	var counter := _counter("Buy")
+	assert_true(counter.resting)
+	assert_does_not_have(_says(counter.footer), "buy", "no row lit: E buys nothing yet")
+	assert_has(_says(counter.footer), "choose")
+	counter._command(_action(&"move_down")).call()
+	assert_has(_says(counter.footer), "buy", "a row lit")
+	GameState.trade.stall_shop = Economy.shop_at("town_smith")
+	GameState.pack.gear.assign(GameState.pack.gear.filter(func(piece: Dictionary) -> bool: return GameState.pack.is_equipped(piece["uid"])))
+	var smithy := ShopScreen.new()
+	smithy.start_tab = "Salvage"
+	_open(smithy)
+	assert_eq(smithy.rows.size(), 0, "nothing to break down")
+	var says := _says(smithy.footer)
+	assert_does_not_have(says, "choose")
+	assert_does_not_have(says, "salvage")
+	assert_has(says, "tab")
+	assert_has(says, "close")
+
+
+## W from the first row is the last, as the pack's Craft tab turns; the
+## word about the row left goes with it; a list ends on a whole row.
+func test_a_counters_list_turns_ends_whole_and_forgets_the_row_left() -> void:
+	var counter := _counter("Buy")
+	counter._command(_action(&"move_up")).call()
+	assert_eq(counter.selected, 0, "the first key only chooses")
+	counter.status.text = "Still missing: 1 × Marsh Reed."
+	counter._command(_action(&"move_up")).call()
+	assert_eq(counter.selected, counter.rows.size() - 1, "up from the first is the last")
+	assert_eq(counter.status.text, "", "what was said of the row left is gone")
+	await wait_process_frames(3)
+	var rows_step := (counter.lists[0].get_child(0) as Control).size.y + counter.lists[0].get_theme_constant("separation")
+	assert_gt(counter.scrolls[0].scroll_vertical, 0, "the last row scrolled into sight")
+	assert_almost_eq(fmod(counter.scrolls[0].scroll_vertical, rows_step), 0.0, 0.01, "with a whole row at the top")
+	counter._command(_action(&"move_down")).call()
+	assert_eq(counter.selected, 0, "and down from the last the first")
+	await wait_process_frames(3)
+	for side in 2:
+		var list := counter.lists[side]
+		var step := (list.get_child(0) as Control).size.y + list.get_theme_constant("separation")
+		if side == 0:
+			assert_gt(list.size.y, counter.scrolls[side].size.y, "the goods: more rows than the page shows")
+		if list.size.y > ShopScreen.GOODS.size.y - ShopScreen.HEADED - ShopScreen.INSET:
+			assert_almost_eq(fmod(counter.scrolls[side].size.y + list.get_theme_constant("separation"), step), 0.0, 0.01, "side %d ends on a whole row" % side)
+	# Four of ten herbs are junk, in plain words.
+	counter.switch(1)
+	var herbs: Dictionary = counter.rows[counter.rows.find_custom(func(row: Dictionary) -> bool: return row.get("stack", "") == "forest_herb")]
+	assert_eq(herbs["junk"], "Junk: 4 more than crafting needs, safe to sell.")
+
+
+## Vex's two Elixirs and two Greater Health Potions say what each is made
+## from; a recipe alone for its thing says nothing more.
+func test_two_recipes_for_one_thing_are_told_apart() -> void:
+	GameState.trade.stall_shop = Economy.shop_at("town_alchemist")
+	var counter := ShopScreen.new()
+	counter.start_tab = "Craft"
+	_open(counter)
+	assert_eq(counter.tabs[counter.tab], "Craft")
+	var seen := {}
+	for row: Dictionary in counter.rows:
+		var said := "%s %s" % [row["label"], row["tag"]]
+		assert_false(seen.has(said), "%s twice" % said)
+		seen[said] = true
+	var tags := func(item: String) -> Array: return counter.rows.filter(func(row: Dictionary) -> bool: return row["icon"] == item).map(func(row: Dictionary) -> String: return row["tag"])
+	assert_eq(tags.call("elixir"), ["from Mana Potion", "from Forest Herb, …"])
+	assert_eq(tags.call("antidote"), [""], "one recipe: its name is enough")
+	# What a recipe lacks is said under its own card, at E, and goes with it.
+	var lacking := counter.rows.find_custom(func(row: Dictionary) -> bool: return not row["enabled"])
+	counter._select(lacking)
+	counter._act()
+	assert_true(counter.status.visible and counter.status.text != "", "said at once: %s" % counter.status.text)
+	counter._select(lacking + 1)
+	assert_false(counter.status.visible, "gone from the next card")
+
+
+## A recipe's hint keeps its indent on every line it runs to.
+func test_an_indented_line_keeps_its_indent_when_it_wraps() -> void:
+	var label: Label = autofree(UiStyle.label("", 14, UiStyle.INK))
+	label.custom_minimum_size.x = 304
+	var hint := "    picked from patches and foraged after fights in the Ash Fields"
+	var lines := Layout.hanging(label, "Needs:\n  Ember Shard 0/2\n" + hint).split("\n")
+	assert_gt(lines.size(), 4, "the hint runs to more lines")
+	assert_eq(lines[1], "  Ember Shard 0/2", "a line that fits is left alone")
+	var font := label.get_theme_font("font")
+	for line: String in lines.slice(2):
+		assert_true(line.begins_with("    ") and not line.begins_with("     "), "indented as its first: '%s'" % line)
+		assert_lt(font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x, 304.0, "and within the card")
+	assert_eq(" ".join(Array(lines.slice(2)).map(func(line: String) -> String: return line.strip_edges())), hint.strip_edges(), "no word lost")
+
+
+## Options > Controls: what a rebind said goes when the choice moves on.
+func test_a_rebinds_word_goes_when_the_choice_moves() -> void:
+	for action: StringName in [&"move_down", &"move_right"]:
+		var options := _options("Codex")
+		options.status.text = "Codex is now F."
+		options._command(_action(action)).call()
+		assert_eq(options.status.text, "", "after %s" % action)
+
+
+## The journal names no dead key: no E on the thread already followed (the
+## only quest's), no choosing among one row, no turning an empty page.
+func test_the_journals_footer_names_only_live_keys() -> void:
+	var journal := _open(JournalScreen.new()) as JournalScreen
+	assert_eq(journal.rows.size(), 1, "a new hero's one thread")
+	var says := _says(journal.footer)
+	assert_does_not_have(says, "follow")
+	assert_does_not_have(says, "choose")
+	assert_has(says, "tabs")
+	journal._switch_to("letters")
+	assert_true(journal.pages.is_empty(), "no letter yet")
+	assert_does_not_have(_says(journal.footer), "turn")
+	GameState.progression.quests.merge({"slime_trouble": {"progress": 0, "done": false}, "cheese_run": {"progress": 0, "done": false}})
+	journal = _open(JournalScreen.new()) as JournalScreen
+	assert_has(_says(journal.footer), "choose", "three threads")
+	var other := journal.rows.find_custom(func(row: Dictionary) -> bool: return row["follows"] and row["id"] != journal.followed)
+	journal._choose(other)
+	assert_has(_says(journal.footer), "follow", "on a thread not followed")
+	journal._follow(other)
+	assert_does_not_have(_says(journal.footer), "follow", "once followed")
+
+
+## Old Hessa's price is said one way, the rules' own: the Stats header and
+## the hint after the dawn. The board on the square speaks of no "outside",
+## and no project's perk of "+1s".
+func test_the_words_agree_with_the_rules_and_the_place() -> void:
+	GameState.hero.stat_points = 3
+	var stats: StatsScreen = autofree(StatsScreen.new())
+	var price := "free once, then for gold."
+	assert_string_ends_with(stats._intro(), price)
+	var hints: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/hints.json"))
+	assert_string_ends_with(String(hints["forget"]["text"]), price)
+	var hall: TownHallScreen = autofree(TownHallScreen.new())
+	assert_false("outside" in hall._intro())
+	for tier in range(1, Town.MAX_TIER + 1):
+		for project: Dictionary in Town.age(tier).get("projects", []):
+			assert_false("+1" in String(project.get("perk", "")), "%s: %s" % [project["id"], project.get("perk", "")])
