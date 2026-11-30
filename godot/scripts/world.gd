@@ -169,8 +169,7 @@ func _ready() -> void:
 	elif preload("res://scripts/options_screen.gd").back_at >= 0:
 		# Rebuilt in a language chosen in Options (PIX-428): the pause menu
 		# they were over opens again, and they over it.
-		open_pause()
-		light_now()
+		back_to_options()
 	# The web page's loading screen fades as the first screen rises out of
 	# the same picture (PIX-296, web/shell.html); it waits for this word.
 	if OS.has_feature("web"):
@@ -200,6 +199,13 @@ func light_now() -> void:
 	for piece: Node in [atmosphere, lights, storm, lights]:
 		if piece != null:
 			piece._process(0.0)
+
+
+## The pause menu again over a world rebuilt in a language (PIX-428), lit
+## for its hour before the menu's hold stops its first frame (PIX-564).
+func back_to_options() -> void:
+	open_pause()
+	light_now()
 
 
 ## The title screen over the world (a launch, or back from the saves).

@@ -34,6 +34,7 @@ func after_each() -> void:
 	_world_made.free()
 	get_tree().paused = false
 	GameState.world.steps = _steps
+	OptionsScreen.back_at = -1
 
 
 func _world() -> World:
@@ -75,6 +76,20 @@ func test_no_float_is_drawn_under_a_screen_that_dims_the_world() -> void:
 	await wait_process_frames(2)
 
 
+## The rank-up and the chapter's card bring their own dark, not dim()'s: a
+## kill that crossed a rank left its number and its coins hung under the hush.
+func test_no_float_is_drawn_under_a_screen_with_a_dark_of_its_own() -> void:
+	var world := _world()
+	world.fx.float_number(7, Vector2(60, 40), Color.WHITE)
+	var number := world.fx.get_child(0) as CanvasItem
+	for script: GDScript in [RankupScreen, ChapterScreen]:
+		var screen: Screen = script.new()
+		add_child(screen)
+		assert_false(number.is_visible_in_tree(), "none under %s" % script.get_global_name())
+		screen.free()
+		assert_true(number.is_visible_in_tree(), "back as it goes")
+
+
 ## PIX-564: the pause menu back after a language held the world before the
 ## light's first frame: full daylight behind Options at 23:16.
 func test_a_world_held_from_its_first_frame_is_lit_for_its_hour() -> void:
@@ -88,8 +103,10 @@ func test_a_world_held_from_its_first_frame_is_lit_for_its_hour() -> void:
 	world.lights.give_lantern(hero)
 	GameState.world.steps = Prologue.night_steps()
 	assert_true(DayNight.is_night(GameState.world.steps))
-	get_tree().paused = true
 	assert_eq(world.lights.darkness.color, Color.WHITE, "the light is set frame by frame, and none has run")
-	world.light_now()
+	# As World._ready rebuilds it in a language: the menu holds it at once.
+	OptionsScreen.back_at = 0
+	world.back_to_options()
+	assert_true(get_tree().paused, "held by the pause menu")
 	assert_eq(world.lights.darkness.color, Lights.outdoor(GameState.world.steps), "the night's, before a frame is drawn")
 	assert_gt(world.lights.dark, Lights.LANTERN_DARK, "dark enough for the lamps")

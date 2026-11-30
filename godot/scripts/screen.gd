@@ -191,8 +191,9 @@ func dim(alpha := UiStyle.BACKDROP.a) -> ColorRect:
 ## rows, the coins) hides while a screen dims it (PIX-562: held half-risen
 ## by the pause, "Forest Herb x2" stood behind the pack's header and its
 ## tabs, a "+1" between the Stats' panels), and rises on as the last such
-## screen goes. Not under a screen that shows the world (a reveal's dust,
-## a cutscene): those never dim it.
+## screen goes. A screen with a dark of its own (the rank-up, the chapter's
+## card) calls it itself. Not under a screen that shows the world (a
+## reveal's dust, a cutscene): those never dim it.
 func _show_floats(on: bool) -> void:
 	if _dimming != on:
 		return
