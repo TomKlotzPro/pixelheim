@@ -11313,7 +11313,7 @@ msgid "Monsters far below your level run from you."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Old Hessa at the shrine gives your points back, free the first time."
+msgid "Old Hessa at the shrine gives your points back: free once, then for gold."
 msgstr ""
 
 #: assets/data/hints.json
@@ -11901,7 +11901,7 @@ msgid "Paved streets! My cart has never rolled so smooth."
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Pell works Hilda's bellows: her +1s cost a tenth less again"
+msgid "Pell works Hilda's bellows: she tempers your gear for a tenth less again"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -17277,7 +17277,7 @@ msgid "Hamlet"
 msgstr ""
 
 #: assets/data/town.json
-msgid "Hilda's +1s cost a tenth less"
+msgid "Hilda tempers your gear for a tenth less"
 msgstr ""
 
 #: assets/data/town.json
@@ -18057,6 +18057,14 @@ msgid "Drop all"
 msgstr ""
 
 #: scripts/controls.gd
+msgid "Enter"
+msgstr ""
+
+#: scripts/controls.gd
+msgid "Esc"
+msgstr ""
+
+#: scripts/controls.gd
 msgid "Inventory"
 msgstr ""
 
@@ -18085,7 +18093,15 @@ msgid "Move up"
 msgstr ""
 
 #: scripts/controls.gd
+msgid "Shift"
+msgstr ""
+
+#: scripts/controls.gd
 msgid "Skills"
+msgstr ""
+
+#: scripts/controls.gd
+msgid "Space"
 msgstr ""
 
 #: scripts/controls.gd
@@ -18165,10 +18181,6 @@ msgid "Energy"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "Enter"
-msgstr ""
-
-#: scripts/create_screen.gd
 msgid "Every slot holds a hero. Delete one in Saves first."
 msgstr ""
 
@@ -18230,10 +18242,6 @@ msgstr ""
 
 #: scripts/create_screen.gd
 msgid "start"
-msgstr ""
-
-#: scripts/cutscene.gd
-msgid "Esc"
 msgstr ""
 
 #: scripts/cutscene.gd
@@ -18965,11 +18973,11 @@ msgid "Halfway to %s"
 msgstr ""
 
 #: scripts/map_screen.gd
-msgid "Forgetting"
+msgid "Goal"
 msgstr ""
 
 #: scripts/map_screen.gd
-msgid "Goal"
+msgid "Hessa's shrine"
 msgstr ""
 
 #: scripts/map_screen.gd
@@ -19673,7 +19681,7 @@ msgid "In stock"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Junk: %d past what crafting keeps."
+msgid "Junk: %d more than crafting needs, safe to sell."
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -19854,6 +19862,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "forge"
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "from %s"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -20293,7 +20305,7 @@ msgid "%s: built - and Pixelheim is a %s now."
 msgstr ""
 
 #: scripts/state/holdings.gd
-msgid "%s: built. Walk outside and see."
+msgid "%s: built. Go and see."
 msgstr ""
 
 #: scripts/state/holdings.gd
@@ -20881,7 +20893,7 @@ msgid "Your %s is already full."
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "%d stat point%s to spend. %s at the shrine can undo it, for a price."
+msgid "%d stat point%s to spend. %s at the shrine can undo it: free once, then for gold."
 msgstr ""
 
 #: scripts/stats_screen.gd
@@ -21005,7 +21017,7 @@ msgid "Every project is built. Pixelheim stands at its full height."
 msgstr ""
 
 #: scripts/town_hall_screen.gd
-msgid "Fund a project and Pixelheim changes the moment you walk outside."
+msgid "Fund a project and Pixelheim changes at once."
 msgstr ""
 
 #: scripts/town_hall_screen.gd

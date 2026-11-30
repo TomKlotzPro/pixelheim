@@ -20,7 +20,7 @@ func _title() -> String:
 
 
 func _intro() -> String:
-	return "Fund a project and Pixelheim changes the moment you walk outside."
+	return "Fund a project and Pixelheim changes at once."
 
 
 func _info() -> String:

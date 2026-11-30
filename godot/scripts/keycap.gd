@@ -46,7 +46,9 @@ func _input(event: InputEvent) -> void:
 	if not key.pressed or key.echo:
 		return
 	var name := OS.get_keycode_string(key.keycode)
-	if name in keys or String(SHORT.get(name, "")) in keys:
+	# A named key's cap reads in the player's language (Controls.named).
+	var short := String(SHORT.get(name, name))
+	if name in keys or short in keys or Controls.named(short) in keys:
 		dip()
 
 
