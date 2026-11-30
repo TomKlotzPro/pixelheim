@@ -2381,6 +2381,10 @@ msgid "A foe's level plate and health bar fade while your hero stands under them
 msgstr "La plaque de niveau et la barre de vie d'un ennemi s'effacent quand votre héros passe dessous, et les chiffres de vos coups montent par-dessus les plaques"
 
 #: assets/data/changelog.json
+msgid "A footer names only the keys that do something; the counters' lists wrap round and end on whole rows"
+msgstr "Un pied de page ne nomme que les touches qui font quelque chose ; les listes des comptoirs bouclent et finissent sur des lignes entières"
+
+#: assets/data/changelog.json
 msgid "A ghost struck twice fades and comes back beside you; a crab with its claws up takes little from the front, so strike its side or back"
 msgstr "Un fantôme frappé deux fois s'efface et revient à vos côtés ; un crabe aux pinces levées encaisse de face, frappez-le de côté ou de dos"
 
@@ -4537,6 +4541,10 @@ msgid "In French a number stays with its unit and a mark with its word, on the w
 msgstr "En français, un nombre reste avec son unité et un signe avec son mot, sur le web aussi"
 
 #: assets/data/changelog.json
+msgid "In French the keys are named Maj, Échap, Entrée and Espace everywhere, and what you wear is « sur vous »"
+msgstr "En français, les touches s'appellent Maj, Échap, Entrée et Espace partout, et ce que vous portez est « sur vous »"
+
+#: assets/data/changelog.json
 msgid "In Hand"
 msgstr "En main"
 
@@ -5859,6 +5867,10 @@ msgstr "Planches nues"
 #: assets/data/changelog.json
 msgid "Plain Sight"
 msgstr "Sans artifice"
+
+#: assets/data/changelog.json
+msgid "Plain Words"
+msgstr "Mots simples"
 
 #: assets/data/changelog.json
 msgid "Plugged In"
@@ -8369,6 +8381,10 @@ msgid "Twelve Threads"
 msgstr "Douze fils"
 
 #: assets/data/changelog.json
+msgid "Twin recipes say what they're made from, hero creation names its stats, and the board, Old Hessa, the map and the Sell card speak plainly"
+msgstr "Les recettes jumelles disent de quoi elles sont faites, la création du héros nomme ses caractéristiques, et le tableau, la vieille Hessa, la carte et la fiche de vente parlent clairement"
+
+#: assets/data/changelog.json
 msgid "Two new feats, Every Letter Delivered and A Full House, and Grandmother Gulp is posted once Pixelheim is a town"
 msgstr "Deux nouveaux hauts faits, Toutes les lettres remises et Maison pleine, et Grand-mère Glouglou est affichée dès que Pixelheim devient une ville"
 
@@ -8575,6 +8591,10 @@ msgstr "« Quoi de neuf » est désormais dans le menu titre, au clavier com
 #: assets/data/changelog.json
 msgid "What's new turns a page at a time with A and D, and leaves out the behind-the-scenes notes"
 msgstr "« Quoi de neuf » se feuillette désormais page par page avec A et D, et laisse de côté les notes des coulisses"
+
+#: assets/data/changelog.json
+msgid "What's new turns a whole line at a time, and its dates stand clear of the scrollbar"
+msgstr "Quoi de neuf défile ligne par ligne, et ses dates ne touchent plus la barre de défilement"
 
 #: assets/data/changelog.json
 msgid "Whatever the story or a quest asks you to gather, the Next line, the journal, the arrow and the map lead you to where it grows, and say when the day's patches are all picked"

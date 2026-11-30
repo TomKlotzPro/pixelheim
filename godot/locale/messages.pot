@@ -2381,6 +2381,10 @@ msgid "A foe's level plate and health bar fade while your hero stands under them
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A footer names only the keys that do something; the counters' lists wrap round and end on whole rows"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A ghost struck twice fades and comes back beside you; a crab with its claws up takes little from the front, so strike its side or back"
 msgstr ""
 
@@ -4537,6 +4541,10 @@ msgid "In French a number stays with its unit and a mark with its word, on the w
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In French the keys are named Maj, Échap, Entrée and Espace everywhere, and what you wear is « sur vous »"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In Hand"
 msgstr ""
 
@@ -5858,6 +5866,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Plain Sight"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Plain Words"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8369,6 +8381,10 @@ msgid "Twelve Threads"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Twin recipes say what they're made from, hero creation names its stats, and the board, Old Hessa, the map and the Sell card speak plainly"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Two new feats, Every Letter Delivered and A Full House, and Grandmother Gulp is posted once Pixelheim is a town"
 msgstr ""
 
@@ -8574,6 +8590,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "What's new turns a page at a time with A and D, and leaves out the behind-the-scenes notes"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "What's new turns a whole line at a time, and its dates stand clear of the scrollbar"
 msgstr ""
 
 #: assets/data/changelog.json
