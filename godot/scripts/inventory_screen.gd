@@ -37,7 +37,7 @@ const LIST_TOP := PAGE.position.y + UiStyle.INSET
 ## A row: two lines of type in its frame (the list scrolls by it).
 const ROW_HEIGHT := 56
 const LIST_LEFT := PAGE.position.x + UiStyle.INSET
-## A tab, the kit's or the plank drawn without it.
+## A tab, the kit's.
 const TAB_HEIGHT := 36.0
 ## Between a row's icon, its words and the right-hand column.
 const ROW_GAP := 10
@@ -611,7 +611,7 @@ func _slot(slot: String, label: String) -> Control:
 	if not instance.is_empty():
 		var rarity := String(instance.get("rarity", ""))
 		colourway = rarity if rarity in ["fine", "epic"] else "focus"
-	box.add_theme_stylebox_override("panel", UiStyle.slot(colourway, UiStyle.box(UiStyle.CARD, UiStyle.LAMP if not instance.is_empty() else UiStyle.RIM, 4)))
+	box.add_theme_stylebox_override("panel", UiStyle.slot(colourway))
 	if instance.is_empty():
 		var ghost := _icon(GHOSTS[slot])
 		ghost.modulate = Color(UiStyle.INK, 0.28)

@@ -72,8 +72,6 @@ const FINE := Color("1f5a9a")
 const EPIC := Color("6e2d8c")
 ## A number up on what's worn, inked green (PIX-336); down is LAMP.
 const GAIN := Color("2f6b22")
-## Grain flecks in the parchment.
-const GRAIN := Color("e0c995")
 ## Every screen's pages alike (PIX-388): words and lists stand INSET inside
 ## a page's edge, clear of the kit's frame (its wood and rim run 14 px, its
 ## corners 24) and of the one drawn here; pages side by side stand GAP
@@ -89,13 +87,9 @@ static var _pixel: FontFile
 static var _type: Dictionary[String, Font] = {}
 
 ## GegX's UI kit (PIX-385): its pieces by UiStyle's names, and where the
-## private art installs them (scripts/fetch-private-art.sh). Without them
-## every frame is drawn here, as before.
+## private art installs them (scripts/fetch-private-art.sh).
 const KIT := "res://assets/puny/ui_kit.json"
 const KIT_ART := "res://assets/puny/gegx/"
-## The kit held back though it's here (the harness's `cc0`, as PunyTown is):
-## the run draws what a build without the private art draws.
-static var withheld := false
 static var _kit_pieces := {}
 
 
@@ -364,24 +358,17 @@ static func box(fill: Color, rim: Color, padding := 8) -> StyleBoxTexture:
 ## shaded bottom and right), a dark outline, an inked line inside it, brass
 ## studs at the corners and flecks of grain in the page, which tiles rather
 ## than stretches. A dark `fill` is a plate of wood instead of a page (the
-## dock). With GegX's kit (PIX-385) a page wears its window, a small one
-## (padding up to 12: the nameplate, the hint card, the dock's menu) its
-## panel; the dock's wood stays drawn.
+## dock), drawn here. A page wears GegX's window (PIX-385), a small one
+## (padding up to 12: the nameplate, the hint card, the dock's menu) his
+## panel.
 static func window(padding := 16, fill := WINDOW) -> StyleBoxTexture:
-	var kit := _kit("window" if padding == 0 or padding > 12 else "panel", padding) if fill == WINDOW else null
-	if kit != null:
-		return kit
+	if fill == WINDOW:
+		return _kit("window" if padding == 0 or padding > 12 else "panel", padding)
 	var key := "window %s" % fill.to_html()
 	if not _frames.has(key):
-		var size := 28  # a 6-pixel frame around a 16-pixel tile of page
+		var size := 28  # a 6-pixel frame around a 16-pixel tile of wood
 		var art := Image.create(size, size, false, Image.FORMAT_RGBA8)
 		art.fill(fill)
-		if fill == WINDOW:
-			for fleck: Vector2i in [
-				Vector2i(8, 9), Vector2i(15, 7), Vector2i(19, 13), Vector2i(11, 16),
-				Vector2i(17, 20), Vector2i(7, 21), Vector2i(21, 8), Vector2i(13, 11),
-			]:
-				art.set_pixelv(fleck, GRAIN)
 		_ring(art, 0, NIGHT, true)
 		for i in range(1, size - 1):
 			# The wood: lit along the top and left, shaded along the bottom and right.
@@ -476,19 +463,13 @@ static func _style(texture: Texture2D, border: int, padding: int) -> StyleBoxTex
 ## GegX's `piece` (PIX-385, ui_kit.json) as a nine-slice at scale 1: the kit
 ## is drawn for the canvas's own pixels, so it isn't doubled like the art
 ## drawn here. Its content margins keep words off its frame (`padding`, when
-## roomier, wins). Null when the kit isn't installed or is withheld: the
-## caller draws its own frame, as before.
+## roomier, wins).
 static func _kit(piece: String, padding := 0) -> StyleBoxTexture:
-	if withheld:
-		return null
 	if _kit_pieces.is_empty():
 		_kit_pieces = JSON.parse_string(FileAccess.get_file_as_string(KIT))["pieces"]
 	var entry: Dictionary = _kit_pieces[piece]
-	var path := KIT_ART + String(entry["file"])
-	if not ResourceLoader.exists(path):
-		return null
 	var style := StyleBoxTexture.new()
-	style.texture = load(path)
+	style.texture = load(KIT_ART + String(entry["file"]))
 	for side in 4:
 		style.set_texture_margin(side, entry["margins"][side])
 		style.set_content_margin(side, maxf(entry["content"][side], padding))
@@ -498,28 +479,20 @@ static func _kit(piece: String, padding := 0) -> StyleBoxTexture:
 	return style
 
 
-## Whether GegX's kit dresses the menus (PIX-385): installed, not withheld.
-static func kit_shown() -> bool:
-	return _kit("window") != null
-
-
-## Words on a plank or a tab: cream, gold when lit, on the wood drawn here;
-## on the kit's, whose faces are the page, ink and rubric red (PIX-385).
+## Words on a plank or a tab: the kit's faces are the page, so ink, and
+## rubric red when lit (PIX-385).
 static func plank_ink(lit: bool) -> Color:
-	if kit_shown():
-		return LAMP if lit else INK
-	return GOLD if lit else CREAM
+	return LAMP if lit else INK
 
 
 ## A tab (PIX-385: the journal's, the codex's, the dialogue's name): the
-## kit's, lit brass when `chosen`; without it, a plank lit as before. Its
+## kit's, lit brass when `chosen`. Its
 ## words stand 2 px further in on the left and 3 on the right (PIX-533):
 ## Nunito's last letter has no trailing pixel, and the kit's face has a
 ## shadow on its left that its right lacks. No more: the pack's eight
 ## French tabs must still end INSET clear of the page's corner.
 static func tab(chosen: bool, padding := 6) -> StyleBoxTexture:
-	var kit := _kit("tab_selected" if chosen else "tab", padding)
-	var style := kit if kit != null else plank(chosen, padding)
+	var style := _kit("tab_selected" if chosen else "tab", padding)
 	style.content_margin_left += 2
 	style.content_margin_right += 3
 	return style
@@ -527,7 +500,7 @@ static func tab(chosen: bool, padding := 6) -> StyleBoxTexture:
 
 ## A button that is a tab (the pack's, the counter's): the kit's tab, lit
 ## under the mouse, dimmed when it can't be chosen (PIX-388: it fell back
-## to the button's dark plank); without the kit, the plank focus() lights.
+## to the button's dark plank).
 static func tab_button(button: Button, chosen: bool) -> void:
 	focus(button, chosen)
 	button.add_theme_stylebox_override("normal", tab(chosen))
@@ -586,13 +559,12 @@ static func row_icon(texture: Texture2D, room := 24.0) -> Control:
 
 ## A slot that holds an icon (PIX-385: the dock's skills, what's worn): the
 ## kit's wooden slot in its `colourway` ("" plain, "ready", "spent",
-## "focus", "fine" or "epic"), or, without the kit, the card `drawn`.
-static func slot(colourway: String, drawn: StyleBoxTexture) -> StyleBoxTexture:
-	var kit := _kit("slot_" + colourway if colourway != "" else "slot")
-	return kit if kit != null else drawn
+## "focus", "fine" or "epic").
+static func slot(colourway := "") -> StyleBoxTexture:
+	return _kit("slot_" + colourway if colourway != "" else "slot")
 
 
-## The boss bar's frame, the kit's (PIX-385); null without it.
+## The boss bar's frame, the kit's (PIX-385).
 static func bar_frame() -> StyleBoxTexture:
 	return _kit("bar_frame")
 
@@ -617,11 +589,10 @@ static func button(text: String, action: Callable, key := "") -> Button:
 	node.add_theme_color_override("font_pressed_color", plank_ink(true))
 	node.add_theme_stylebox_override("normal", plank(false, 6))
 	node.add_theme_stylebox_override("hover", plank(true, 6))
-	# The kit's button sinks when pressed (PIX-385); the drawn plank lights.
-	var down := _kit("button_pressed", 6)
-	node.add_theme_stylebox_override("pressed", down if down != null else plank(true, 6))
+	# The kit's button sinks when pressed (PIX-385).
+	node.add_theme_stylebox_override("pressed", _kit("button_pressed", 6))
 	node.add_theme_stylebox_override("disabled", plank(false, 6, true))
-	node.add_theme_color_override("font_disabled_color", Color(FADED if down != null else DUSK, 0.7))
+	node.add_theme_color_override("font_disabled_color", Color(FADED, 0.7))
 	node.pressed.connect(action)
 	if key != "":
 		button_keyed(node, key, text)
@@ -631,11 +602,11 @@ static func button(text: String, action: Callable, key := "") -> Button:
 ## A plank button's key on a keycap and its words beside it (PIX-213);
 ## called again, it changes them. Dimmed with the button when it's off.
 ## PLANK tall like every plank (PIX-388), the cap inside its face rather
-## than growing the plank round it (with the kit a slim one, PIX-395).
+## than growing the plank round it (a slim one, PIX-395).
 static func button_keyed(node: Button, key: String, text: String) -> void:
 	# The kit's frame is thick (PIX-385): the cap and words stand inside it.
 	var frame := _kit("button", 6)
-	var sides := 24.0 if frame == null else frame.content_margin_left + frame.content_margin_right
+	var sides := frame.content_margin_left + frame.content_margin_right
 	var row: HBoxContainer = node.get_node_or_null("keyed")
 	if row == null:
 		row = HBoxContainer.new()
@@ -644,7 +615,7 @@ static func button_keyed(node: Button, key: String, text: String) -> void:
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
 		row.add_theme_constant_override("separation", 8)
 		# The kit's face is 22 px between its trims (PIX-395): a slim cap.
-		var cap := keycap("", true, frame != null)
+		var cap := keycap("", true, true)
 		cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(cap)
 		var words := label("", TEXT, plank_ink(false))
@@ -657,9 +628,8 @@ static func button_keyed(node: Button, key: String, text: String) -> void:
 		row.add_child(words)
 		node.add_child(row)
 		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		if frame != null:
-			row.offset_left = frame.content_margin_left
-			row.offset_right = -frame.content_margin_right
+		row.offset_left = frame.content_margin_left
+		row.offset_right = -frame.content_margin_right
 		node.draw.connect(func() -> void: row.modulate.a = 0.6 if node.disabled else 1.0)
 		# The plank fits its cap and words once they're measured (in the tree).
 		row.minimum_size_changed.connect(func() -> void: node.custom_minimum_size = Vector2(row.get_combined_minimum_size().x + sides, PLANK))
@@ -669,12 +639,11 @@ static func button_keyed(node: Button, key: String, text: String) -> void:
 	node.custom_minimum_size = Vector2(row.get_combined_minimum_size().x + sides, PLANK)
 
 
-## A button with focus (the chosen tab or menu line): the plank lit brass, its
-## words in gold; the kit's chosen button, red, its words in rubric (PIX-385).
+## A button with focus (the chosen tab or menu line): the kit's chosen
+## button, red, its words in rubric (PIX-385).
 static func focus(button: Button, on := true) -> void:
 	button.set_meta("chosen", on)  # what play.py's `focus` reads (PlayBridge.chosen)
-	var chosen := _kit("button_chosen", 6) if on else null
-	button.add_theme_stylebox_override("normal", chosen if chosen != null else plank(on, 6))
+	button.add_theme_stylebox_override("normal", _kit("button_chosen", 6) if on else plank(false, 6))
 	button.add_theme_color_override("font_color", plank_ink(on))
 	# A keyed plank's words are a label of their own (PIX-213): they light too.
 	var row := button.get_node_or_null("keyed")
@@ -682,24 +651,10 @@ static func focus(button: Button, on := true) -> void:
 		(row.get_child(1) as Label).add_theme_color_override("font_color", plank_ink(on))
 
 
-## A wooden plank (buttons, the menu): wood with a lit top edge and a dark
-## outline; `lit` gives it a brass rim (hover, focus), `dim` darkens it (a
-## button that can't be pressed now). With GegX's kit, its button in those
-## states (PIX-385).
+## A wooden plank (buttons, the menu): GegX's button (PIX-385), `lit` under
+## the mouse or with focus, `dim` when it can't be pressed now.
 static func plank(lit: bool, padding := 6, dim := false) -> StyleBoxTexture:
-	var kit := _kit("button_disabled" if dim else "button_hover" if lit else "button", padding)
-	if kit != null:
-		return kit
-	var key := "plank %s %s" % [lit, dim]
-	if not _frames.has(key):
-		var art := Image.create(8, 8, false, Image.FORMAT_RGBA8)
-		art.fill(WOOD_DARK if dim else WOOD)
-		for i in range(1, 7):
-			art.set_pixel(i, 1, WOOD if dim else WOOD_LIGHT)
-			art.set_pixel(i, 6, NIGHT if dim else WOOD_DARK)
-		_ring(art, 0, BRASS if lit else NIGHT, true)
-		_frames[key] = _texture(art)
-	return _style(_frames[key], 2, padding)
+	return _kit("button_disabled" if dim else "button_hover" if lit else "button", padding)
 
 
 ## The logo's arcade capitals, crisp, never smoothed: PIXELHEIM itself and

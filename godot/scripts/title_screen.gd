@@ -341,8 +341,8 @@ func _card() -> void:
 
 
 ## The menu on wooden planks hung one under another (PIX-392), the words
-## in Nunito Bold (PIX-534): GegX's planks with the kit (ink on the page,
-## the chosen one red), the game's own without it. Every plank as wide as
+## in Nunito Bold (PIX-534): GegX's planks (ink on the page, the chosen one
+## red). Every plank as wide as
 ## the widest, so a long first line ("Continue  name, Lv N") widens them all
 ## about the middle. The mouse chooses by pointing.
 func _draw_menu() -> void:
@@ -377,7 +377,7 @@ func _draw_menu() -> void:
 	_follow(1.0)
 
 
-## The chosen plank lit: the kit's red one (brass without it), its words in
+## The chosen plank lit: the kit's red one, its words in
 ## rubric; the rest plain, under the mouse too, so a plank the pointer rests
 ## on goes plain as the keys move the choice away. Planks are restyled, not
 ## rebuilt, so a pointer resting on the menu never takes the choice back

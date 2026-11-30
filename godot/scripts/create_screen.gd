@@ -13,8 +13,8 @@ extends Screen
 
 const ROLES := ["warrior", "mage", "rogue", "cleric", "ranger", "paladin", "necromancer"]
 ## The stats on the sheet, each with its icon (icons.json's "stats"), its
-## name spelled out in its tooltip, and its short name where the icon is
-## missing (the CC0 build). The second is the role's pool: mana or energy.
+## name spelled out in its tooltip, and its short name where it has no
+## icon. The second is the role's pool: mana or energy.
 const STATS := ["maxHp", "maxMp", "strength", "intelligence", "dexterity", "defense"]
 const STAT_NAMES := {
 	"maxHp": "Health", "mana": "Mana", "energy": "Energy", "strength": "Strength",
@@ -233,8 +233,8 @@ func _role_card(index: int) -> Control:
 	return panel
 
 
-## One of Shade's 16 px icons at twice its size; an empty square of the same
-## room without the paid art.
+## One of Shade's 16 px icons at twice its size (an empty square of the same
+## room for none).
 static func _icon(texture: Texture2D) -> TextureRect:
 	var art := TextureRect.new()
 	art.texture = texture
@@ -255,7 +255,7 @@ static func starting_look(role_id: String) -> Dictionary:
 ## The new hero walking toward us, in a slot of their own.
 func _portrait(role_id: String) -> PanelContainer:
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", UiStyle.slot("", UiStyle.box(UiStyle.WINDOW, UiStyle.RIM, 8)))
+	frame.add_theme_stylebox_override("panel", UiStyle.slot())
 	frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var holder := Control.new()
 	holder.custom_minimum_size = FIGURE * HERO_ZOOM

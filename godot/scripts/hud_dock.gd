@@ -15,7 +15,7 @@ const MARGIN := 8  # canvas pixels between the dock and the screen's bottom
 const BAR := Vector2(144, 20)
 const XP_HEIGHT := 10
 ## A skill's icon room in its slot (PIX-388): the slot is this and its
-## frame, the kit's (60 round) or the card drawn without it (48).
+## frame, the kit's (60 round).
 const FACE := 36
 ## A skill's key on a dark tag (UiStyle.tag), standing TAG_RISE above the
 ## slot's outer edge.
@@ -179,8 +179,8 @@ func _hero() -> Control:
 	block.add_theme_constant_override("separation", 10)
 	block.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var slot := PanelContainer.new()
-	# The kit's wooden slot round the face (PIX-388), the paper one drawn here without it.
-	slot.add_theme_stylebox_override("panel", UiStyle.slot("", UiStyle.box(UiStyle.WINDOW, UiStyle.NIGHT, 2)))
+	# The kit's wooden slot round the face (PIX-388).
+	slot.add_theme_stylebox_override("panel", UiStyle.slot())
 	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	block.add_child(slot)
@@ -226,8 +226,6 @@ func _bar(key: String) -> Control:
 	tag.custom_minimum_size = Vector2(28, 0)
 	line.add_child(tag)
 	var style := UiStyle.bar_frame()
-	if style == null:
-		style = UiStyle.box(UiStyle.NIGHT, UiStyle.BRASS, 4)
 	var frame := Panel.new()
 	frame.add_theme_stylebox_override("panel", style)
 	frame.custom_minimum_size = BAR
@@ -259,14 +257,14 @@ func _bar(key: String) -> Control:
 ## the kit's slot, brass when it can be cast, dark while it can't; its key
 ## on a dark tab over its top edge; after a cast a veil over every icon draws
 ## back up as the skills' shared turn runs out (PIX-388). A click casts it
-## too. Without the paid icons a slot shows the skill's initials.
+## too. A skill with no icon shows its initials.
 func _skills() -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 4)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	# How far in the icon sits: the kit's thicker frame, or the card's.
-	var inset := UiStyle.slot("", UiStyle.box(UiStyle.CARD, UiStyle.RIM, 4)).content_margin_left
+	# How far in the icon sits: the kit's frame.
+	var inset := UiStyle.slot().content_margin_left
 	for index in Controls.SKILL_KEYS.size():
 		var slot := PanelContainer.new()
 		slot.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -517,10 +515,7 @@ func _process(delta: float) -> void:
 		var has: bool = index < skills.size() and not skills[index].is_empty()
 		var ready: bool = has and states[index]
 		# Ready to cast: a brass rim; spent, too dear or not yet reached: dim.
-		slot.add_theme_stylebox_override("panel", UiStyle.slot(
-			"ready" if ready else "spent" if has else "",
-			UiStyle.box(UiStyle.WINDOW if has else UiStyle.CARD, UiStyle.BRASS if ready else UiStyle.RIM, 4)
-		))
+		slot.add_theme_stylebox_override("panel", UiStyle.slot("ready" if ready else "spent" if has else ""))
 		# The turn's veil says it while it runs; dimmed, a skill can't be cast for itself.
 		var alpha := 1.0 if ready or not has or _turn_from >= 0.0 else 0.55
 		slot.self_modulate.a = alpha

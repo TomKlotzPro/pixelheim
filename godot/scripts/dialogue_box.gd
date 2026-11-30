@@ -106,8 +106,8 @@ func _portrait(sprite: String) -> Control:
 	var slot := PanelContainer.new()
 	slot.custom_minimum_size = Vector2(PORTRAIT, PORTRAIT)
 	slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	# The kit's wooden slot, as the dock's portrait (PIX-388); the card drawn without it.
-	var frame := UiStyle.slot("", UiStyle.box(UiStyle.CARD, UiStyle.RIM, 4))
+	# The kit's wooden slot, as the dock's portrait (PIX-388).
+	var frame := UiStyle.slot()
 	slot.add_theme_stylebox_override("panel", frame)
 	var inner := PORTRAIT - frame.get_minimum_size().x
 	var stage := Control.new()
