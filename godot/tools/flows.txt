@@ -33,17 +33,17 @@
 spawn | --map town | map=town | town
 # Upper Street's lamps by day and at night (PIX-311): posts with their
 # lanterns cold by day, every lantern lit at night and the windows' glass
-# with them (no glass without the paid pack's houses).
+# with them.
 lamps-day | --map town --at 40,13 | lamplight=posts 0/[1-9]\d* panes 0 flames 0 beams 0 | town
 lamps-night | --map town --at 40,13 night | lamplight=posts ([1-9]\d*)/\1 panes \d+ flames 0 beams 0 | town night
 # The scenery's shadows (PIX-449): the lamps, trees, bushes and houses cast
 # them by day, at full strength at noon, fainter at dusk, none at night; the
 # Deepwood's woods (the Medieval Age's trees: Shade's free ones carry their
-# own, so without the pack it casts none of ours).
+# own).
 shadows-noon | --map town --at 40,13 noon | map=town shadows=standing [1-9]\d* houses \d+ sun 100 | town
 shadows-dusk | --map town --at 40,13 dusk | map=town shadows=standing [1-9]\d* houses \d+ sun [1-9]\d | town
 shadows-night | --map town --at 40,13 night | map=town shadows=standing [1-9]\d* houses \d+ sun 0 | town night
-shadows-wood | --map deepwood noon | map=deepwood shadows=(standing [1-9]\d* houses 0 sun 100)? | field
+shadows-wood | --map deepwood noon | map=deepwood shadows=standing [1-9]\d* houses 0 sun 100 | field
 # The golden hours (PIX-526): dawn's mist over the town's river and the
 # Reach's grass (still with Reduce motion), none by day nor over the Ash;
 # at 19:30 the windows lighting one by one with every street lamp still
@@ -114,23 +114,21 @@ hero-poisoned | --map town --ail poison | map=town ailing=poison:tint,bar toast=
 log-away-talking | --map town --ail poison talk | open=dialogue_box ailing=poison:tint,bar toast=hidden | town combat story
 log-back-after | --map town --ail poison talk --keys esc | open=none toast=1 box, 1 line, fits | town combat story
 # Pixelheim's yards and square by its age (PIX-382): what each household
-# keeps by its house, the square's rims, the City's bunting lit at night;
-# with the paid pack (on Shade's CC0 art alone, none).
-yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=(2:flat8,line3,on4,stand32,wall10)? | town
-yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=(4:flat15,line7,on15,stand89,wall43)? | town night
+# keeps by its house, the square's rims, the City's bunting lit at night.
+yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line3,on4,stand32,wall10 | town
+yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat15,line7,on15,stand89,wall43 | town night
 # The market, the streets and their green by the age (PIX-382 step 4): one
 # bare stall in the Hamlet, the market's wares and the paving its traffic
 # wears growing with each age, the trades' signs and the planters from the
 # Town; in the City the butcher's and the bookseller's stalls, the cart from
-# the coast by the stalls and the square worn only where its folk walk; with
-# the paid pack (on Shade's CC0 art alone, none).
-lived-hamlet | --map town --town-tier 1 --at 49,25 | map=town lived=(1:market1,street0,green0,worn0)? | town
-lived-village | --map town --town-tier 2 --at 49,25 | map=town lived=(2:market6,street0,green0,worn122)? | town
-lived-town | --map town --town-tier 3 --at 49,25 | map=town lived=(3:market12,street2,green5,worn188)? | town
-lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=(4:market23,street3,green11,worn258)? | town night
+# the coast by the stalls and the square worn only where its folk walk.
+lived-hamlet | --map town --town-tier 1 --at 49,25 | map=town lived=1:market1,street0,green0,worn0 | town
+lived-village | --map town --town-tier 2 --at 49,25 | map=town lived=2:market6,street0,green0,worn122 | town
+lived-town | --map town --town-tier 3 --at 49,25 | map=town lived=3:market12,street2,green5,worn188 | town
+lived-city-night | --map town --town-tier 4 --at 49,25 night | map=town lived=4:market23,street3,green11,worn258 | town night
 # Pixelheim grows with each age (PIX-382 step 3): every age stands more
-# houses than the one before, the same with or without the paid art (the
-# Town and the City stood the same 13 before): the Ashes' hall alone, the
+# houses than the one before (the Town and the City stood the same 13
+# before): the Ashes' hall alone, the
 # Hamlet rebuilt, the Village's farmhouse in the orchard (the hero on its
 # lane), the Town's house on the east lawn (at its door), the City's house
 # by the west woods and its farmstead in the south-east woods (in its yard).
@@ -142,11 +140,10 @@ houses-city | --map town --town-tier 4 --at 76,37 | map=town cell=\(76, 37\) hou
 # House fronts of their own (PIX-525): the Ashes' hall alone in the fort's
 # stone, from the Hamlet on no two neighbours alike (timber plain, crossed or
 # in diamonds, planks light and dark, the hall and the forge in stone), ivy
-# up the older walls from the Village, more each age; with the paid pack
-# (on Shade's CC0 art alone, none).
-fronts-ashes | --map town --town-tier 0 | map=town fronts=(0:fronts1,ivy0)? | town
-fronts-village | --map town --town-tier 2 | map=town fronts=(2:fronts7,ivy3)? | town
-fronts-city-night | --map town --town-tier 4 night | map=town fronts=(4:fronts7,ivy16)? | town night
+# up the older walls from the Village, more each age.
+fronts-ashes | --map town --town-tier 0 | map=town fronts=0:fronts1,ivy0 | town
+fronts-village | --map town --town-tier 2 | map=town fronts=2:fronts7,ivy3 | town
+fronts-city-night | --map town --town-tier 4 night | map=town fronts=4:fronts7,ivy16 | town night
 # Out of the village through its gate and back in (PIX-248: one rampart,
 # the gate three wide between its towers): up the gate road, through the
 # middle of the gate and through its side, onto the road just past the gate
@@ -193,14 +190,12 @@ saved-sleep | --map town_inn night sleep | quill=1/[0-9]+ slept | rooms night sa
 pause-saved | --map town pause --wait 3 --lang en | open=pause_screen pauseline=Saved [0-9]+ s ago | screen save
 pause-saved-fr | --map town pause --wait 3 --lang fr | open=pause_screen pauseline=Sauvegardé il y a [0-9]+ s | screen save lang
 # The inn by day and at night (PIX-311): the day through its windows on the
-# floor, gone at night when its candles burn (without the paid pack, its
-# recessed windows and its sconce, PIX-318).
+# floor, gone at night when its candles burn.
 inn-day | --map town_inn | lamplight=posts 0/0 panes 0 flames 0 beams \d+ | rooms
 inn-night | --map town_inn night | lamplight=posts 0/0 panes 0 flames \d+ beams 0 | rooms night
-# Every room entered without the paid pack (PIX-318): each drawn from
-# Shade's CC0 sheets, walls and a floor, the stair down in the keep and the
-# observatory (they stood on grass).
-free-rooms | --map observatory cc0 rooms | map=observatory rooms=free walled 9/9 stairs keep,observatory | rooms
+# Every room entered (PIX-318): each drawn from the Medieval Age, walls and
+# a floor, the stair down in the keep and the observatory.
+rooms | --map observatory rooms | map=observatory rooms=paid walled 9/9 stairs keep,observatory | rooms
 # E at a cauldron or a forge opens its counter on the craft tab (PIX-234).
 station | --map town_alchemist station | open=shop_screen tab=Craft | rooms trade screen
 forge | --map town_smith station | open=shop_screen tab=Craft | rooms trade screen
@@ -263,8 +258,8 @@ wolf-keeps-wounds | --map overworld fight rollaway --foe wolf --foe-distance 4 -
 # Fireball flies a fireball that bursts on the foe, a cleric's Mend rises
 # round her, a necromancer's Grave Chill an ice arrow and crystals, and a
 # ranger's swing looses an arrow and its blow lands an impact. skillfx= is
-# what was asked; drawn counts the sprites (0 without the paid pack, the
-# soft glow in their place, and with Reduce motion).
+# what was asked; drawn counts the sprites (0 with Reduce motion, the soft
+# glow in their place).
 skillfx-fireball | --role mage cast | skillfx=fireball,fire_burst drawn \d+ | combat
 skillfx-mend | --role cleric cast | skillfx=vitality_heal drawn \d+ | combat
 skillfx-chill | --role necromancer --level 10 cast --skill 3 | skillfx=ice_arrow,ice_crystals drawn \d+ | combat
@@ -411,49 +406,39 @@ word-since | --ready letter_pell --map blackiron --at 20,19 --talk-to mines_pell
 # The prologue's road out of the village (PIX-164).
 road | --prologue 1 | map=overworld cell=\(48, 34\) | story travel
 # The Night of Ash's beats as the 2026-11-16 playtest played them (PIX-505
-# to PIX-508), each on Shade's pack and without it. The line that names the
+# to PIX-508). The line that names the
 # key stays up while the hounds are fought (PIX-507). The first roll with
 # the hounds up finishes their beat, both still standing, and the first
 # skill at the embers theirs (PIX-506); a mend counts only once their fight
 # is on. Hurt, I then E drinks the potion, the sword still in hand
 # (PIX-508: E took it off). Walking down at the well stops beside it, never
 # on its roof, E's prompt up; E fills the bucket and the prompt goes
-# (PIX-505: the pack's roofed well stops the hero at (34, 28), the CC0 one
-# at (34, 30); a windowed share runs every flow on CC0, so each takes both:
-# [23][80], a field having no "|", and five steps down from 27 end by 32;
-# so (34, 30), the roof's own cell on the pack, passes here: the body over
-# the roof is test_puny_props', test_hero_seen's and test_night_shadows').
+# (PIX-505: the roofed well stops the hero at (34, 28); the body over the
+# roof is test_puny_props', test_hero_seen's and test_night_shadows').
 # Bram lies pinned under a burning beam until the hero shifts it (PIX-515:
 # he stood in the street with no beam): there through the hounds and on his
 # own step, off as his first line is turned (the talk still open), and off
-# for a hero who leaves at that line; without the paid pack too. Its cell
+# for a hero who leaves at that line. Its cell
 # east of him is blocked while it lies there (from the east the hero stood
 # in its fire).
 ash-beam | --prologue 3 --at 62,11 --lang en | night=3 beam=pinned | story town night
 ash-beam-hounds | --prologue 6 --at 62,11 --lang en | night=6 beam=pinned | story town night
 ash-beam-off | --prologue 3 --at 62,11 --keys e,e,wait,wait,wait --lang en | open=dialogue_box night=3 beam=gone | story town night
 ash-beam-left | --prologue 3 --at 62,11 --keys e,esc,wait,wait,wait --lang en | night=4 beam=gone | story town night
-ash-beam-cc0 | --prologue 3 --at 62,11 --keys e,e,e,e,wait,wait --lang en cc0 | night=4 beam=gone | story town night
 ash-beam-east | --prologue 3 --at 65,12 --walk l,l,l,l,l,l,l,l --lang en | cell=\(64, 12\) night=3 beam=pinned | story town night
 # The line stays up through the embers' fight too (ash-line-embers: the
 # hero strikes first, as ash-mend, the embers slow to start it on the pack),
 # and under a message, which stands over it that night (PIX-537: ash-roll
 # and ash-skill, the plate up and the line shown).
 ash-line | --prologue 6 --at 40,8 --wait 3 --lang en | night=6 mobs=2 nightline=shown fight | story combat night
-ash-line-cc0 | --prologue 6 --at 40,8 --wait 3 --lang en cc0 | night=6 mobs=2 nightline=shown fight | story combat night
 ash-line-embers | --prologue 9 --at 38,23 --keys a,j,wait,wait --lang en | night=9 mobs=3 nightline=shown fight | story combat night
 ash-roll | --prologue 6 --at 40,8 --keys shift --lang en | night=3 mobs=2 nightline=shown plate=A roll like that slips their teeth\. Someone is calling from Upper Street\. | story combat night
-ash-roll-cc0 | --prologue 6 --at 40,8 --keys shift --lang fr cc0 | night=3 mobs=2 plate=Une roulade pareille, et leurs crocs mordent le vide\. Quelqu'un appelle depuis la Grand-Rue\. | story combat night lang
 ash-skill | --prologue 9 --at 38,23 --keys 1 --lang en | night=5 mobs=3 nightline=shown fight plate=Your skill answers the fire\. Maren is waiting at the shrine\. | story combat night
-ash-skill-cc0 | --prologue 9 --at 38,23 --keys 1 --lang fr cc0 | night=5 mobs=3 plate=Votre compétence répond au feu\. Maren attend au sanctuaire\. | story combat night lang
 ash-mend-idle | --prologue 9 --at 38,23 wounded --role cleric --keys 1 --lang en | hp=28 night=9 mobs=3 | story combat night
 ash-mend | --prologue 9 --at 38,23 wounded --role cleric --keys a,j,wait,wait,1 --lang en | night=5 mobs=3 plate=Your skill answers the fire\. Maren is waiting at the shrine\. | story combat night
 ash-potion | --prologue 6 --at 40,8 wounded --role warrior --keys i,e --lang en | hp=35 open=inventory_screen night=6 hero=warrior:.*:rusty_sword | story screen night
-ash-potion-cc0 | --prologue 6 --at 40,8 wounded --role warrior --keys i,e --lang en cc0 | hp=35 open=inventory_screen night=6 hero=warrior:.*:rusty_sword | story screen night
-ash-well | --prologue 8 --at 34,27 --walk d,d,d,d,d --lang en | cell=\(34, [23][80]\) night=8 prompt=shown | story town night
-ash-well-fill | --prologue 8 --at 34,27 --walk d,d,d,d,d --keys e --lang en | cell=\(34, [23][80]\) plate=You fill a bucket at the well\. prompt= | story town night
-ash-well-cc0 | --prologue 8 --at 34,27 --walk d,d,d,d,d --lang en cc0 | cell=\(34, 30\) night=8 prompt=shown | story town night
-ash-well-fill-cc0 | --prologue 8 --at 34,27 --walk d,d,d,d,d --keys e --lang en cc0 | cell=\(34, 30\) plate=You fill a bucket at the well\. prompt= | story town night
+ash-well | --prologue 8 --at 34,27 --walk d,d,d,d,d --lang en | cell=\(34, 28\) night=8 prompt=shown | story town night
+ash-well-fill | --prologue 8 --at 34,27 --walk d,d,d,d,d --keys e --lang en | cell=\(34, 28\) plate=You fill a bucket at the well\. prompt= | story town night
 # A dodge roll with Shift (PIX-129).
 dodge | --map town --keys shift --wait 0.4 | map=town cell=\(40, 33\) | combat
 # A named monster slain, its bounty paid (PIX-156).
@@ -694,9 +679,9 @@ mouth-road | --map mountain_road --at 13,5 | map=mountain_road entrance=mountain
 # Greyhold's beds, Blackiron's ore, coal, cart and lanterns, the forge's
 # stack and the fire under its door.
 hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moored3,on1,stand8,wall6 | travel field
-# The fort keeps clear of its camps' stashes (PIX-554): with the paid pack one
+# The fort keeps clear of its camps' stashes (PIX-554): one
 # of its standing pieces (two once the garrison holds it) finds no room.
-hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,(on1,stand14,wall7)?(stand4,wall3)? | travel field
+hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,on1,stand14,wall7 | travel field
 hamlet-mines | --map blackiron --at 25,18 | map=blackiron hamlet=mine:glow1,roof1,stand7,wall2 | travel field
 hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand5,wall3 | travel field
 hamlet-smithy | --map mountain_road --at 17,7 | map=mountain_road hamlet=smithy:glow1,roof1 | travel field story
@@ -737,12 +722,10 @@ fort-gate | --map greyhold --at 37,28 --walk u,u,u,u,u | map=greyhold cell=\(37,
 # armour, a dummy, a supply cart and a lantern by each new door, the
 # turncoats' red on the keep until Ulla's The Turncoats is handed in and
 # the fort's teal after, the racks and dummies whole (tops), its paths worn
-# into the flags, lamps at its gates and every window lit at night. Without
-# the pack its own pieces and the houses' glass aren't drawn (cc0).
-fort-turncoats | --map greyhold --at 37,19 | map=greyhold fort=turncoats:houses5,(red2,tops4,worn35)?(tops0,worn0)? hamlet=fort:flat3,(on1,stand14,wall7)?(stand4,wall3)? street=flags | travel field
-fort-garrison | --map greyhold --delivered ulla_turncoats --at 37,19 | map=greyhold fort=garrison:houses5,(teal3,tops6,worn35)?(tops0,worn0)? hamlet=fort:flat3,(on1,stand17,wall9)?(stand4,wall3)? | travel field story
+# into the flags, lamps at its gates and every window lit at night.
+fort-turncoats | --map greyhold --at 37,19 | map=greyhold fort=turncoats:houses5,red2,tops4,worn35 hamlet=fort:flat3,on1,stand14,wall7 street=flags | travel field
+fort-garrison | --map greyhold --delivered ulla_turncoats --at 37,19 | map=greyhold fort=garrison:houses5,teal3,tops6,worn35 hamlet=fort:flat3,on1,stand17,wall9 | travel field story
 fort-night | --map greyhold --at 37,14 night | map=greyhold lamplight=posts 10/10 panes [06] flames 0 beams 0 | travel field night
-fort-cc0 | --map greyhold --at 37,19 cc0 | map=greyhold fort=turncoats:houses5,tops0,worn0 hamlet=fort:flat3,stand4,wall3 | travel field
 # The Blackiron shafts in three floors (PIX-255, PIX-253 step 5): down the
 # upper shafts' stair (it asks; going down keeps the dark) to the west
 # gallery, down past Pell's canary to the Black Seam, and back up (it
@@ -1021,8 +1004,7 @@ forage | --map overworld --day 2 --at 75,46 --walk u | cell=\(75, 45\) day=2 pat
 reed-lead | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --lang en | next=rebuild gather=For the board on the square: Marsh Reed.- The Sunken Marsh \(0/3\) @patch | gathering quest hud field
 reed-map | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 worldmap --lang en | next=rebuild gather=For the board on the square: Marsh Reed.- The Sunken Marsh \(0/3\) @patch named | gathering quest screen field
 reed-none | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 picked --lang en | next=rebuild patches=none gather=Marsh Reed: all picked today, more grows tomorrow.- The Sunken Marsh \(0/3\) @none | gathering quest hud field
-# The treasure on the ground is picked as the hero steps on it, though
-# the CC0 art draws no herb and no pouch (PIX-380: a script error).
+# The treasure on the ground is picked as the hero steps on it (PIX-380).
 herb-patch | --map overworld --at 56,59 --walk u --wait 0.5 | cell=\(56, 58\) floats=.+ x3 logged=0 | gathering field
 road-glint | --map overworld --at 40,59 --walk u --wait 0.5 | cell=\(40, 58\) gold=75 floats=\+45 [a-z]+ | gathering field
 # The E prompt keeps clear (PIX-465): a catch's name rises from the water
@@ -1037,10 +1019,9 @@ dawn | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e --wait 1.5 | open=da
 # The dawn's words wait for what they tell (PIX-509, PIX-512): no word, no
 # dock and the night's hour while the camera crosses the burning town; then
 # every fire out, everyone on the square, the clock set once to the dawn's
-# hour, and "one by one the fires gave up". With the paid art and without.
+# hour, and "one by one the fires gave up".
 dawn-pan | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e --wait 3 | open=dawn_screen dawn=fires quiet flames [1-9]\d* fires=houses [1-9].* hour=23:16 moon | story screen night
 dawn-told | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e --wait 10 --lang en | open=dawn_screen dawn=talk told keys fires= hour=04:48 sun | story screen night
-dawn-told-cc0 | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e --wait 10 cc0 | open=dawn_screen dawn=talk told keys fires= hour=04:48 sun | story screen night
 # PIX-543: "Dawn came grey" stood over a lamp-lit night square under the
 # clock's sun. The street lamps burn through the pan and are out with the
 # night once the telling begins (its grey light is test_lights').
@@ -1053,7 +1034,6 @@ dawn-lamps-out | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e --wait 10 
 # offers "next" (keys) only once the talk takes it, not over the pan.
 dawn-after-buckets-pan | --map town --prologue 5 --at 11,8 douse --keys w,e,e,e,e,e --wait 3 | open=dawn_screen dawn=fires quiet flames [1-9]\d* hour=23:16 moon | story screen night
 dawn-after-buckets | --map town --prologue 5 --at 11,8 douse --keys w,e,e,e,e,e --wait 10 | open=dawn_screen dawn=talk told keys fires= hour=04:48 sun | story screen night
-dawn-after-buckets-cc0 | --map town --prologue 5 --at 11,8 douse --keys w,e,e,e,e,e --wait 10 cc0 | open=dawn_screen dawn=talk told keys fires= hour=04:48 sun | story screen night
 # No rebuilding before the dawn decides it (PIX-510): that night the
 # projects board, the hall's ledger and the hero's door say the night's
 # line and open nothing.
@@ -1064,17 +1044,16 @@ ash-ledger-shut | --map town_hall --prologue 9 --at 12,5 --keys w,e --wait 0.5 -
 # outside dark and scorched, inside the council table bare; with the dawn
 # whole again, and any night after lit and laid (in the Ashes, the age the
 # dawn leaves); from the Reach its small self is dark and scorched too.
-# hall= is empty without the paid pack (no lit glass, no feast).
-ash-hall-far | --prologue 1 | map=overworld hall=(scorched panes 0)? | story night travel
-day-hall-far | --map overworld --town-tier 0 night | map=overworld hall=(whole panes [1-9]\d*)? | story travel night
-ash-hall-dark | --map town --prologue 5 --at 40,22 | night=5 hall=(scorched panes 0)? | story night town
-ash-hall-bare | --map town --prologue 9 --at 40,21 --walk u,u,u | map=town_hall night=9 hall=(bare)? | story night rooms
+ash-hall-far | --prologue 1 | map=overworld hall=scorched panes 0 | story night travel
+day-hall-far | --map overworld --town-tier 0 night | map=overworld hall=whole panes [1-9]\d* | story travel night
+ash-hall-dark | --map town --prologue 5 --at 40,22 | night=5 hall=scorched panes 0 | story night town
+ash-hall-bare | --map town --prologue 9 --at 40,21 --walk u,u,u | map=town_hall night=9 hall=bare | story night rooms
 # PIX-535: and its hearth and candles are out that night (they burnt on in
 # the empty hall); any other night they burn.
 ash-hall-fires-out | --map town_hall --prologue 9 | map=town_hall night=9 lamplight=posts 0/0 panes 0 flames 0 beams 0 | story night rooms
-dawn-hall-whole | --map town --prologue 5 --at 11,8 douse --keys w,e,e,e,e,e,wait,esc --wait 2 | map=town open=none night=0 hall=(whole panes 0)? | story screen night town
-day-hall-lit | --map town --town-tier 0 --at 40,22 night | night=0 hall=(whole panes 2)? | story town night
-day-hall-laid | --map town_hall | map=town_hall night=0 hall=(laid)? | story rooms
+dawn-hall-whole | --map town --prologue 5 --at 11,8 douse --keys w,e,e,e,e,e,wait,esc --wait 2 | map=town open=none night=0 hall=whole panes 0 | story screen night town
+day-hall-lit | --map town --town-tier 0 --at 40,22 night | night=0 hall=whole panes 2 | story town night
+day-hall-laid | --map town_hall | map=town_hall night=0 hall=laid | story rooms
 # On the night itself nobody but the survivors is about (PIX-510: E on the
 # banker by the road got her caravans), and a shut gate says the night's
 # line, not the story's after it (PIX-514: the bridge "burned on the Night
@@ -1083,14 +1062,11 @@ ash-road-empty | --prologue 1 --at 51,36 --keys d,e --wait 0.5 | map=overworld n
 ash-bridge-line | --prologue 1 --at 48,33 --walk u,u --wait 0.5 --lang en | night=1 gate=bridge plate=Not tonight\. Pixelheim is burning, and the letter is for someone in it\. | story night field
 # The Night of Ash's own music (PIX-498): its track while the village
 # burns, on the road in and under its fights too, never the town's cheerful
-# tune; the town's once the night is over. With the bundle and on the game's
-# own chiptune (cc0).
+# tune; the town's once the night is over.
 ash-music | --map town --prologue 4 music | map=town night=4 music=ashnight | story night town
-ash-music-cc0 | --map town --prologue 4 music cc0 | map=town night=4 music=ashnight | story night town
 ash-music-road | --prologue 1 music | map=overworld night=1 music=ashnight | story night travel
 ash-music-hounds | --map town --prologue 6 music --zoom play --wait 2 | night=6 mobs=2 music=ashnight | story night combat
 ash-music-over | --map town music | map=town night=0 music=town | story town
-ash-music-over-cc0 | --map town music cc0 | map=town night=0 music=town | story town
 # Walking without the camera shake (PIX-135): needs a window, so --quiet skips it.
 motion | --map town motion --fps 144 | backsteps=[01] | motion
 # Turning in the walk (PIX-293): down then right holding both keys a moment,
@@ -1126,9 +1102,8 @@ ash-crate-west | --map town --prologue 8 --at 35,27 --walk l,l,l | cell=\(34, 27
 ash-crate-east | --map town --prologue 8 --at 31,27 --walk r,r,r | cell=\(32, 27\) | story town night
 ash-crate-gap | --map town --prologue 8 --at 35,26 --walk l,l,l | cell=\(3[01], 26\) | story town night
 # The well and the burning homes take E from beside them (PIX-460: one
-# cell and one facing each): below the well facing away from it (its own
-# cell, so it holds on Shade's CC0 art as on the paid), and facing away
-# from a burning frame.
+# cell and one facing each): below the well facing away from it, and facing
+# away from a burning frame.
 ash-well-beside | --map town --prologue 8 --at 34,32 --keys d,e --wait 0.5 --lang en | night=8 plate=You fill a bucket at the well\. | story town night
 ash-fire-beside | --map town --prologue 8 --at 21,24 --keys s,e --wait 0.5 --lang en | night=8 plate=Your hands are empty: the well is on the green, below the square\. | story town night
 # The waypoint chosen on the map is the one shown, and E goes there (PIX-241).
@@ -1171,10 +1146,9 @@ fit-create | create overflow --lang fr | open=create_screen overflow=0 | screen 
 # in the other words.
 fit-create-en | create overflow --lang en | open=create_screen overflow=0 | screen lang title
 # Hero creation without the looks (PIX-391): the paladin's longest skill
-# name in French, and the card with its frames drawn in code (no UI kit),
-# keep to the canvas; PgDn, past the name field, reads the next skill.
+# name in French keeps to the canvas; PgDn, past the name field, reads the
+# next skill.
 fit-create-paladin | create --role paladin overflow --lang fr | open=create_screen overflow=0 creation=paladin skill 1/3 | screen lang title
-fit-create-cc0 | create cc0 overflow --lang fr | open=create_screen overflow=0 | screen lang title
 create-skill | create --role rogue --keys pgdn,pgdn | open=create_screen creation=rogue skill 3/3 | title
 fit-whatsnew | title whatsnew overflow --lang fr | overflow=0 | screen lang title
 # The town's tour has the canvas, the HUD put aside: its "E next / Esc skip"
@@ -1348,12 +1322,10 @@ fit-hall-ashes-en | --map town_hall --town-tier 0 --seen maren_tin --delivered s
 fit-hall-roads | --map town --routes all hall overflow --lang fr | open=town_hall_screen overflow=0 works=waystation_saltmere,waystation_blackiron,waystation_greyhold,waystation_frostgate | screen lang town
 fit-bounty | --map town --at 43,22 --hunted tidecaller,seam_warden --keys w,e overflow --lang fr | open=bounty_screen overflow=0 | screen lang quest
 # The dock's menu (PIX-388): every screen on a line of its own, an icon, a
-# name and a key each, on the canvas above the dock, with GegX's kit and
-# without it; a pad's Back opens it on its first line and the D-pad steers
+# name and a key each, on the canvas above the dock; a pad's Back opens it on its first line and the D-pad steers
 # it, up from the first round to the last line shown, past the skills' lines
 # a pad has nothing on yet.
 dock-menu | --map town --level 8 dockmenu --lang fr | dockmenu=inventory,map,stats,skills,codex,journal fits | screen lang
-dock-menu-cc0 | --map town --level 8 dockmenu cc0 --lang en | dockmenu=inventory,map,stats,skills,codex,journal fits | screen lang
 dock-menu-steer | --map town --level 8 --keys back,pad_up,pad_up | dockmenu=inventory,map,stats,skills,\[codex\],journal fits | screen
 # A full screen puts the HUD aside, so none of its words stands on the dock,
 # the clock or the quill (PIX-346: overflow counts them too): the screens

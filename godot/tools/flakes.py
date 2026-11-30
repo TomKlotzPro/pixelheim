@@ -87,10 +87,9 @@ def tally(runs, strict=False):
     modes = sorted({run["mode"] for runs_of in flows.values() for run in runs_of})
     failed = {name: [run for run in of if run["status"] == "FAIL"] for name, of in flows.items()}
     failed = {name: of for name, of in failed.items() if of}
-    # Compared within a mode: the headless runs have the paid art and the
-    # windowed ones Shade's CC0 art alone, and the paid houses' chimney
-    # smoke draws from the same dice as the game (Godot's particles do), so
-    # what a kill drops can differ between the two, the same every run.
+    # Compared within a mode: a window draws what a headless run doesn't
+    # (draws=, and particles, which throw the game's dice), so a report can
+    # differ between the two, the same every run.
     changed = {}
     for name, of in flows.items():
         counts = []
