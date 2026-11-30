@@ -641,6 +641,32 @@
           "notes": "A2:4 F2:4 D2:2 G2:2 C3:4"
         }
       ]
+    },
+    "opening": {
+      "bpm": 60,
+      "voices": [
+        {
+          "wave": "triangle",
+          "vol": 0.5,
+          "notes": "D4:2 F4:2 A4:3 D5:2 F5:1 E5:1 D5:2 A4:2 Bb4:2 D5:1 C5:1 A4:2 G4:2 A4:2 F4:3 E4:3 D4:4 -:1 A3:3 Bb3:3 A3:4 -:2 D5:1 F5:1 A5:2 G5:1 F5:1 E5:1 D5:3"
+        },
+        {
+          "wave": "square",
+          "duty": 0.25,
+          "vol": 0.18,
+          "notes": "-:7 D4:1 A4:1 D4:1 A4:1 D4:1 A4:1 D4:1 A4:1 Bb3:1 F4:1 Bb3:1 F4:1 F4:1 C5:1 F4:1 C5:1 A3:1 E4:1 -:23 D4:0.5 A4:0.5 D4:0.5 A4:0.5 Bb3:0.5 F4:0.5 Bb3:0.5 F4:0.5 A3:0.5 E4:0.5 A3:0.5 E4:0.5 A3:0.5 E4:0.5 D4:3"
+        },
+        {
+          "wave": "triangle",
+          "vol": 0.7,
+          "notes": "D2:7 D2:4 Bb1:4 F2:4 A1:6 D2:6 Bb1:6 A1:6 D2:5 D2:2 Bb1:2 A1:3 D2:3"
+        },
+        {
+          "wave": "noise",
+          "vol": 0.4,
+          "notes": "-:48 x:1 x:1 x:0.5 x:0.5 x:1 x:1 x:1 x:1 x:3"
+        }
+      ]
     }
   },
   "levels": {
@@ -680,6 +706,7 @@
     "music/theme_dawn": -0.5,
     "music/theme_ending": -1,
     "music/theme_ending_rest": -0.5,
+    "music/theme_opening": -0.5,
     "ambience/bed_wind": 0,
     "ambience/bed_deepwind": 0,
     "ambience/bed_rain": 0,

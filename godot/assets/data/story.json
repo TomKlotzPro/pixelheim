@@ -3,7 +3,28 @@
     "opening": [
       {
         "kind": "stage",
-        "stage": "village"
+        "stage": "world",
+        "map": "town",
+        "hour": "21:40",
+        "camera": [
+          35.5,
+          25.5
+        ]
+      },
+      {
+        "kind": "theme",
+        "name": "opening",
+        "then": "title"
+      },
+      {
+        "kind": "camera",
+        "to": [
+          40.5,
+          21.5
+        ],
+        "seconds": 7.4,
+        "t": 0.0,
+        "on": "village"
       },
       {
         "kind": "fade",
@@ -13,139 +34,426 @@
       {
         "kind": "caption",
         "text": "Pixelheim. A village under a mountain, and glad of it.",
-        "hold": 3.8
-      },
-      {
-        "kind": "actor",
-        "sheet": "mini/RedDragon.png",
-        "family": "mini",
-        "frame": 32,
-        "anim": "idle",
-        "dir": "left",
-        "scale": 2,
-        "silhouette": true,
-        "at": [
-          236,
-          212
-        ]
-      },
-      {
-        "kind": "caption",
-        "text": "On top of the mountain a dragon sleeps on a chain. Everyone agrees this is the best place for him.",
-        "hold": 8.0
+        "hold": 4.4,
+        "t": 1.5
       },
       {
         "kind": "fade",
         "to": "black",
-        "seconds": 0.7
+        "seconds": 0.6,
+        "t": 6.3
       },
       {
         "kind": "stage",
-        "stage": "path"
+        "stage": "world",
+        "map": "mountain_road",
+        "hour": "21:40",
+        "camera": [
+          21.5,
+          14
+        ],
+        "t": 6.92
+      },
+      {
+        "kind": "glow",
+        "name": "summit",
+        "cell": [
+          21,
+          0.5
+        ],
+        "radius": 210,
+        "color": "#ff5a20",
+        "energy": 0.9
+      },
+      {
+        "kind": "camera",
+        "to": [
+          17.5,
+          7.5
+        ],
+        "seconds": 8.6
+      },
+      {
+        "kind": "fade",
+        "to": "clear",
+        "seconds": 0.7,
+        "t": 7.24,
+        "on": "theme"
+      },
+      {
+        "kind": "caption",
+        "text": "On top of the mountain a dragon sleeps on a chain. Everyone agrees this is the best place for him.",
+        "hold": 7.4,
+        "t": 8.0
+      },
+      {
+        "kind": "fade",
+        "to": "black",
+        "seconds": 0.35,
+        "t": 15.6
+      },
+      {
+        "kind": "stage",
+        "stage": "world",
+        "map": "mountain_road",
+        "hour": "17:50",
+        "camera": [
+          15,
+          24.5
+        ],
+        "t": 15.98,
+        "on": "third"
+      },
+      {
+        "kind": "tint",
+        "color": "#e8b070",
+        "alpha": 0.1,
+        "seconds": 0.3
       },
       {
         "kind": "actor",
         "sheet": "characters/Warrior-Red.png",
         "family": "puny",
         "anim": "walk",
-        "dir": "right",
-        "scale": 4,
-        "from": [
-          100,
-          560
+        "path": [
+          [
+            17,
+            29.6
+          ],
+          [
+            17,
+            23
+          ],
+          [
+            12,
+            23
+          ],
+          [
+            12,
+            17
+          ]
         ],
-        "to": [
-          800,
-          548
-        ],
-        "seconds": 9.0
-      },
-      {
-        "kind": "actor",
-        "sheet": "characters/Soldier-Blue.png",
-        "family": "puny",
-        "anim": "walk",
-        "dir": "right",
-        "scale": 4,
-        "from": [
-          20,
-          560
-        ],
-        "to": [
-          720,
-          548
-        ],
-        "seconds": 9.0
-      },
-      {
-        "kind": "actor",
-        "sheet": "characters/Archer-Green.png",
-        "family": "puny",
-        "anim": "walk",
-        "dir": "right",
-        "scale": 4,
-        "from": [
-          -60,
-          560
-        ],
-        "to": [
-          640,
-          548
-        ],
-        "seconds": 9.0
-      },
-      {
-        "kind": "actor",
-        "sheet": "characters/Mage-Red.png",
-        "family": "puny",
-        "anim": "walk",
-        "dir": "right",
-        "scale": 4,
-        "from": [
-          -140,
-          560
-        ],
-        "to": [
-          560,
-          548
-        ],
-        "seconds": 9.0
+        "seconds": 12.0,
+        "back": -3.0,
+        "lantern": true
       },
       {
         "kind": "actor",
         "sheet": "characters/Soldier-Yellow.png",
         "family": "puny",
         "anim": "walk",
-        "dir": "right",
-        "scale": 4,
-        "from": [
-          -220,
-          560
+        "path": [
+          [
+            17,
+            29.6
+          ],
+          [
+            17,
+            23
+          ],
+          [
+            12,
+            23
+          ],
+          [
+            12,
+            17
+          ]
         ],
+        "seconds": 12.0,
+        "back": -1.6,
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Mage-Red.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            17,
+            29.6
+          ],
+          [
+            17,
+            23
+          ],
+          [
+            12,
+            23
+          ],
+          [
+            12,
+            17
+          ]
+        ],
+        "seconds": 12.0,
+        "back": -0.20000000000000018,
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Archer-Green.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            17,
+            29.6
+          ],
+          [
+            17,
+            23
+          ],
+          [
+            12,
+            23
+          ],
+          [
+            12,
+            17
+          ]
+        ],
+        "seconds": 12.0,
+        "back": 1.1999999999999993,
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Soldier-Blue.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            17,
+            29.6
+          ],
+          [
+            17,
+            23
+          ],
+          [
+            12,
+            23
+          ],
+          [
+            12,
+            17
+          ]
+        ],
+        "seconds": 12.0,
+        "back": 2.5999999999999996,
+        "lantern": true
+      },
+      {
+        "kind": "camera",
         "to": [
-          480,
-          548
+          14,
+          21.5
         ],
-        "seconds": 9.0
+        "seconds": 4.4
+      },
+      {
+        "kind": "clock",
+        "to": "18:50",
+        "seconds": 4.4
       },
       {
         "kind": "fade",
         "to": "clear",
-        "seconds": 0.8
+        "seconds": 0.35
       },
       {
         "kind": "caption",
         "text": "Fifty years ago five of the village climbed up to keep it that way. Only one came home, and she never talked about it.",
-        "hold": 8.2
+        "hold": 8.2,
+        "t": 16.5
       },
       {
         "kind": "fade",
         "to": "black",
-        "seconds": 0.7
+        "seconds": 0.3,
+        "t": 20.0
       },
       {
         "kind": "stage",
-        "stage": "path"
+        "stage": "world",
+        "map": "mountain_road",
+        "hour": "19:50",
+        "camera": [
+          15.5,
+          17
+        ],
+        "t": 20.35,
+        "on": "fourth"
+      },
+      {
+        "kind": "tint",
+        "color": "#e8b070",
+        "alpha": 0.1,
+        "seconds": 0.0
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Warrior-Red.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            9,
+            17
+          ],
+          [
+            25,
+            17
+          ],
+          [
+            25,
+            13
+          ]
+        ],
+        "seconds": 12.6,
+        "back": -7.0,
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Soldier-Yellow.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            9,
+            17
+          ],
+          [
+            25,
+            17
+          ],
+          [
+            25,
+            13
+          ]
+        ],
+        "seconds": 12.6,
+        "back": -5.6,
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Mage-Red.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            9,
+            17
+          ],
+          [
+            25,
+            17
+          ],
+          [
+            25,
+            13
+          ]
+        ],
+        "seconds": 12.6,
+        "back": -4.2,
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Archer-Green.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            9,
+            17
+          ],
+          [
+            25,
+            17
+          ],
+          [
+            25,
+            13
+          ]
+        ],
+        "seconds": 12.6,
+        "back": -2.8000000000000007,
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Soldier-Blue.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            9,
+            17
+          ],
+          [
+            25,
+            17
+          ],
+          [
+            25,
+            13
+          ]
+        ],
+        "seconds": 12.6,
+        "back": -1.4000000000000004,
+        "lantern": true
+      },
+      {
+        "kind": "camera",
+        "to": [
+          19.5,
+          16.5
+        ],
+        "seconds": 5.1
+      },
+      {
+        "kind": "clock",
+        "to": "21:00",
+        "seconds": 5.1
+      },
+      {
+        "kind": "fade",
+        "to": "clear",
+        "seconds": 0.3
+      },
+      {
+        "kind": "fade",
+        "to": "black",
+        "seconds": 0.3,
+        "t": 25.1
+      },
+      {
+        "kind": "stage",
+        "stage": "world",
+        "map": "mountain_road",
+        "hour": "22:10",
+        "camera": [
+          24,
+          15
+        ],
+        "t": 25.44,
+        "on": "loss"
+      },
+      {
+        "kind": "glow",
+        "name": "summit",
+        "cell": [
+          21,
+          0.5
+        ],
+        "radius": 210,
+        "color": "#ff5a20",
+        "energy": 0.9
       },
       {
         "kind": "actor",
@@ -154,11 +462,161 @@
         "anim": "death",
         "dir": "right",
         "last": true,
-        "scale": 4,
-        "at": [
-          430,
-          556
-        ]
+        "cell": [
+          26.4,
+          15.9
+        ],
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Warrior-Red.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            21,
+            17
+          ],
+          [
+            25,
+            17
+          ],
+          [
+            25,
+            9
+          ],
+          [
+            19,
+            9
+          ]
+        ],
+        "seconds": 13.8,
+        "back": -5.5,
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Soldier-Yellow.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            21,
+            17
+          ],
+          [
+            25,
+            17
+          ],
+          [
+            25,
+            9
+          ],
+          [
+            19,
+            9
+          ]
+        ],
+        "seconds": 13.8,
+        "back": -4.0,
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Mage-Red.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            21,
+            17
+          ],
+          [
+            25,
+            17
+          ],
+          [
+            25,
+            9
+          ],
+          [
+            19,
+            9
+          ]
+        ],
+        "seconds": 13.8,
+        "back": -2.5,
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Archer-Green.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            21,
+            17
+          ],
+          [
+            25,
+            17
+          ],
+          [
+            25,
+            9
+          ],
+          [
+            19,
+            9
+          ]
+        ],
+        "seconds": 13.8,
+        "back": -1.0,
+        "lantern": true
+      },
+      {
+        "kind": "camera",
+        "to": [
+          24,
+          11.5
+        ],
+        "seconds": 7.1
+      },
+      {
+        "kind": "fade",
+        "to": "clear",
+        "seconds": 0.5
+      },
+      {
+        "kind": "fade",
+        "to": "black",
+        "seconds": 0.3,
+        "t": 32.2
+      },
+      {
+        "kind": "stage",
+        "stage": "world",
+        "map": "mountain_road",
+        "hour": "22:50",
+        "camera": [
+          22,
+          9
+        ],
+        "t": 32.54,
+        "on": "turn"
+      },
+      {
+        "kind": "glow",
+        "name": "summit",
+        "cell": [
+          21,
+          0.5
+        ],
+        "radius": 210,
+        "color": "#ff5a20",
+        "energy": 0.9
       },
       {
         "kind": "actor",
@@ -167,11 +625,11 @@
         "anim": "death",
         "dir": "left",
         "last": true,
-        "scale": 4,
-        "at": [
-          700,
-          572
-        ]
+        "cell": [
+          24.0,
+          12.5
+        ],
+        "lantern": true
       },
       {
         "kind": "actor",
@@ -180,48 +638,205 @@
         "anim": "death",
         "dir": "right",
         "last": true,
-        "scale": 4,
-        "at": [
-          930,
-          544
-        ]
+        "cell": [
+          21.5,
+          7.8
+        ],
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Warrior-Red.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            25,
+            11
+          ],
+          [
+            25,
+            9
+          ],
+          [
+            17,
+            9
+          ],
+          [
+            17,
+            6.4
+          ]
+        ],
+        "seconds": 11.5,
+        "back": -3.0,
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Soldier-Yellow.png",
+        "family": "puny",
+        "anim": "walk",
+        "path": [
+          [
+            25,
+            11
+          ],
+          [
+            25,
+            9
+          ],
+          [
+            17,
+            9
+          ],
+          [
+            17,
+            6.4
+          ]
+        ],
+        "seconds": 11.5,
+        "back": -1.4,
+        "lantern": true
+      },
+      {
+        "kind": "camera",
+        "to": [
+          19,
+          7.5
+        ],
+        "seconds": 9.8
       },
       {
         "kind": "fade",
         "to": "clear",
-        "seconds": 0.8
-      },
-      {
-        "kind": "wait",
-        "seconds": 2.2
+        "seconds": 0.5
       },
       {
         "kind": "fade",
         "to": "black",
-        "seconds": 0.7
+        "seconds": 0.25,
+        "t": 42.34,
+        "on": "breath"
       },
       {
         "kind": "stage",
-        "stage": "village"
+        "stage": "world",
+        "map": "mountain_road",
+        "hour": "23:10",
+        "camera": [
+          17.5,
+          6.5
+        ],
+        "zoom": 4,
+        "t": 42.94,
+        "on": "after"
+      },
+      {
+        "kind": "glow",
+        "name": "summit",
+        "cell": [
+          21,
+          0.5
+        ],
+        "radius": 210,
+        "color": "#ff5a20",
+        "energy": 0.9
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Warrior-Red.png",
+        "family": "puny",
+        "anim": "idle",
+        "dir": "up",
+        "cell": [
+          17,
+          7.2
+        ],
+        "lantern": true
+      },
+      {
+        "kind": "actor",
+        "sheet": "characters/Soldier-Yellow.png",
+        "family": "puny",
+        "anim": "idle",
+        "dir": "up",
+        "cell": [
+          18.2,
+          7.7
+        ],
+        "lantern": true
+      },
+      {
+        "kind": "fade",
+        "to": "clear",
+        "seconds": 0.4
+      },
+      {
+        "kind": "glow",
+        "name": "summit",
+        "energy": 3.0,
+        "seconds": 2.1,
+        "t": 45.5,
+        "on": "rise"
+      },
+      {
+        "kind": "shake",
+        "strength": 3,
+        "seconds": 2.1
+      },
+      {
+        "kind": "fade",
+        "to": "black",
+        "seconds": 0.22,
+        "t": 47.66
+      },
+      {
+        "kind": "stage",
+        "stage": "world",
+        "map": "town",
+        "hour": "23:10",
+        "camera": [
+          40.5,
+          23
+        ],
+        "t": 47.95
+      },
+      {
+        "kind": "fade",
+        "to": "clear",
+        "seconds": 0.12,
+        "t": 48.2,
+        "on": "wake"
+      },
+      {
+        "kind": "sky",
+        "seconds": 1.2
       },
       {
         "kind": "tint",
         "color": "#ff3a1a",
-        "alpha": 0.34,
-        "seconds": 1.4
+        "alpha": 0.14,
+        "seconds": 1.2
       },
       {
         "kind": "ash"
       },
       {
-        "kind": "fade",
-        "to": "clear",
-        "seconds": 0.6
-      },
-      {
         "kind": "shake",
         "strength": 8,
-        "seconds": 1.3
+        "seconds": 1.5
+      },
+      {
+        "kind": "sound",
+        "event": "alarm_bell"
+      },
+      {
+        "kind": "camera",
+        "to": [
+          40.5,
+          20.5
+        ],
+        "seconds": 6.0
       },
       {
         "kind": "actor",
@@ -232,29 +847,45 @@
         "dir": "left",
         "scale": 3,
         "silhouette": true,
-        "from": [
-          1380,
-          120
+        "alpha": 0.62,
+        "path": [
+          [
+            60,
+            14
+          ],
+          [
+            22,
+            27
+          ]
         ],
-        "to": [
-          -120,
-          170
-        ],
-        "seconds": 5.5
+        "seconds": 6.0
       },
       {
         "kind": "caption",
         "text": "Tonight, the dragon woke up.",
-        "hold": 3.6
+        "hold": 4.2,
+        "t": 48.8
+      },
+      {
+        "kind": "sound",
+        "event": "alarm_bell",
+        "t": 50.4
+      },
+      {
+        "kind": "sound",
+        "event": "alarm_bell",
+        "t": 52.6
       },
       {
         "kind": "fade",
         "to": "black",
-        "seconds": 0.5
+        "seconds": 0.5,
+        "t": 54.0
       },
       {
         "kind": "stage",
-        "stage": "dark"
+        "stage": "dark",
+        "t": 54.6
       },
       {
         "kind": "fade",
@@ -263,7 +894,9 @@
       },
       {
         "kind": "logo",
-        "hold": 2.4
+        "hold": 2.5,
+        "t": 54.8,
+        "on": "logo"
       },
       {
         "kind": "fade",

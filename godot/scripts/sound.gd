@@ -170,6 +170,8 @@ var _pack_fetched: JavaScriptObject
 ## asked for and silent.
 var _title_wait := 0.0
 var _waiting := false
+## The web's packs still on their way, by name, until each came or didn't.
+var _coming: Array[String] = []
 ## The packs' takes held back though they're here: a test hears what the
 ## web build plays until its packs land (PIX-518), the game's own.
 var withheld := false
@@ -257,6 +259,7 @@ func _ready() -> void:
 ## read in 38). The browser's HTTP cache keeps them for the next visit.
 func _fetch_packs() -> void:
 	_title_wait = TITLE_WAIT_S
+	_coming = PACKS.duplicate()
 	_pack_fetched = JavaScriptBridge.create_callback(_pack_came)
 	JavaScriptBridge.get_interface("window").pixelheimPack = _pack_fetched
 	JavaScriptBridge.eval("""(async () => {
@@ -283,6 +286,7 @@ func _pack_came(args: Array) -> void:
 		out.store_buffer(JavaScriptBridge.js_buffer_to_packed_byte_array(args[1]))
 		out.close()
 		here = mount(file)
+	_coming.erase(str(args[0]))
 	if str(args[0]) == PACKS[0]:
 		_title_wait = 0.0
 		_end_wait()
@@ -882,6 +886,33 @@ func play_theme(name: String, then := "") -> void:
 	_heard = track
 	_after_theme = then
 	_crossfade(_music_of("theme_" + name, false), _music_level("theme_" + name))
+
+
+## Whether a story theme would play as it should (PIX-575: the opening
+## holds its first frame for its score rather than play to the game's own
+## tune): the bundle's track is here, or no pack is still on its way that
+## could bring it (off the web none ever is).
+func theme_ready(name: String) -> bool:
+	return _bundled("theme_" + name) or _coming.is_empty()
+
+
+## The story theme playing, taken up `at` seconds in (PIX-575: a line of the
+## opening passed with E, its score goes on from the next line's phrase).
+func seek_theme(at: float) -> void:
+	if not track.begins_with("theme:"):
+		return
+	var key := "theme_" + track.trim_prefix("theme:")
+	var stream := _music_of(key, false)
+	_crossfade(stream, _music_level(key), minf(at, stream.get_length() - 0.1), FADE_S)
+
+
+## How far into the story theme playing the ear is (seconds), -1 when none
+## plays: a scene cut to its score keeps its clock by it (PIX-575), the
+## web's music being mixed on the frames a map's build holds up.
+func theme_seconds() -> float:
+	if not track.begins_with("theme:") or not _music.playing:
+		return -1.0
+	return _music.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
 
 
 func _theme_over(player: AudioStreamPlayer) -> void:

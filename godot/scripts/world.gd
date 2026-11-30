@@ -503,6 +503,22 @@ func go(place: MapData, arrival: Vector2i, how: int, turning := Callable()) -> b
 	return there[0]
 
 
+## A story's place with no hero come to it (PIX-575: the opening's mountain
+## road, and the village again): `place` drawn and its folk stood where the
+## hour has them, and nothing else a coming does (Passage): no foes, no
+## save, no name, no night set out, the hero's own place in the save left
+## as it is. The scene that asks stands under a held world, moves the
+## camera itself, and puts the hero's map back the same way, or by `go`.
+func set_scene(place: MapData) -> void:
+	neighbours.forget()
+	for node: Node in get_tree().get_nodes_in_group("decor") + get_tree().get_nodes_in_group("mobs"):
+		node.queue_free()
+	map = place
+	_draw_map(place, place.spawn)
+	folk.spawn_for(place)
+	folk.keep_hours(true)
+
+
 ## The hero's map drawn for this visit (MapView) at `arrival`; the cell they
 ## arrive on, the map's spawn when that one is built over now.
 func _draw_map(next: MapData, arrival: Vector2i) -> Vector2i:

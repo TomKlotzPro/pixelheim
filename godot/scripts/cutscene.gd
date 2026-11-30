@@ -8,6 +8,14 @@ extends Screen
 ## theme starting) start and run alongside. E, Space or Enter moves on to the next line; Esc skips to
 ## the end. With Reduce motion nothing moves or shakes and fades are cuts,
 ## but every line still holds long enough to read.
+##
+## A scene can be staged in the living world and cut to its score (PIX-575,
+## the opening): a "world" stage naming a `map` draws that place at an
+## `hour` with no hero in it, under a camera the scene glides ("camera"),
+## its actors standing in the world itself, lit and rimmed as its folk are;
+## and a step with `t` runs when the scene's clock, counted from its theme,
+## reaches that second, so each cut lands on the music's phrase however
+## long a frame took. Everything such a stage moves is read off that clock.
 
 const VIEW := Vector2(1280, 720)
 ## The letterbox: black bars top and bottom; the captions read in the lower.
@@ -15,7 +23,16 @@ const BAR := 76
 ## Seconds per letter as a caption types itself out.
 const TYPE_S := 0.035
 ## What a step can be.
-const KINDS := ["stage", "fade", "caption", "card", "tint", "ash", "shake", "actor", "logo", "credits", "wait", "theme"]
+const KINDS := ["stage", "fade", "caption", "card", "tint", "ash", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "sky", "glow", "sound"]
+## The longest a scene holds its frame for its theme's pack (the web's,
+## PIX-518), in seconds: past them it plays to the game's own tune.
+const THEME_WAIT_S := 6.0
+## How far the scene's clock may stand from its score before it is set by
+## it (s): a frame's worth is the mixer's own grain.
+const SCORE_SLACK := 0.05
+## What a place's stage stands in the world is in this group, gone with the
+## stage (and, as the world's own decor, with its map).
+const STAGED := &"staged"
 ## The stages a scene can set: a painted backdrop, or the world itself
 ## (PIX-253 step 9: the square at dawn after the Night of Bells, held still
 ## under the letterbox), where an actor stands on a cell (`cell`) and
@@ -50,6 +67,31 @@ var cast := {}
 var from_kind := ""
 ## The credits' last line while they roll (the harness reports it).
 var roll_end := ""
+## Seconds since the scene's theme began (since the scene did, with none):
+## a step's `t` waits for it, and what a place's stage moves is read off it.
+var clock := 0.0
+## The world a place's stage is set in, and what it was before the scene
+## took it (its map, hour, camera and what ran), to put back at the end.
+var world: World
+var _took := {}
+## Whether the stage now is a place of the world (a "world" stage with a
+## `map`): its actors stand in the world, not on the screen.
+var _placed := false
+## What that stage moves, each read off the clock: {start, seconds, run
+## (the share done, 0 to 1), node (gone with it), eased}.
+var _tracks: Array[Dictionary] = []
+## The second the step now running was due (its `t`, else the clock's).
+var _due := 0.0
+## A line passed with E: the scene goes straight on to its next line, and
+## its score is taken up there.
+var _passing := false
+## A timed line (a caption with `t`) is read over the cuts that follow it:
+## the second it goes, and its letters while they type.
+var _line_until := 0.0
+var _typing: Tween
+var _heard := -1.0
+## The world's camera shaken: seconds left, of how many, how hard (px).
+var _quake := Vector3.ZERO
 
 
 ## Every scene, by id: its steps (see KINDS).
@@ -149,13 +191,94 @@ func _play() -> void:
 			return
 		if from_kind != "":
 			if step["kind"] == "stage":
-				_stage(step["stage"])
+				_stage(step)
 			if step["kind"] != from_kind:
 				continue
 			from_kind = ""
 			black.color.a = 0.0
+		if step.has("t"):
+			await _until(float(step["t"]), step["kind"] in ["caption", "logo"])
+			if finished:
+				return
+		# What follows a timed step untimed is due with it: while a line is
+		# passed the clock still stands at the line left.
+		_due = float(step.get("t", _due if _passing else maxf(_due, clock)))
 		await _run(step)
 	finish()
+
+
+## Waits for the scene's clock to reach `t`. After a line passed with E the
+## scene doesn't wait: it goes on at once to its next line (`line`), where
+## the clock and the score are set to that line's second.
+func _until(t: float, line: bool) -> void:
+	if _passing:
+		if line:
+			_passing = false
+			clock = t
+			Sound.seek_theme(t)
+		return
+	while clock < t and not finished:
+		# E on a line still typing shows it whole; the next one passes it
+		# (PIX-513, the talk's rule).
+		if advance:
+			advance = false
+			if _typing != null and _typing.is_running():
+				_typing.kill()
+				caption.visible_ratio = 1.0
+			else:
+				_passing = true
+				await _until(t, line)
+				return
+		await get_tree().process_frame
+
+
+## Whether the scene's clock is kept by its score (a harness run and a
+## play.py session are stepped, their frames not the machine's seconds:
+## there the clock is the frames' alone).
+static func follows_score() -> bool:
+	return not (HarnessFlags.given().has("--screenshot") or HarnessFlags.given().has("play"))
+
+
+func _process(delta: float) -> void:
+	if finished:
+		return
+	clock += delta
+	# Set by the score where the two part (a map built in one long frame;
+	# on the web that frame holds the music up too): the cut stays on the
+	# phrase. Only while the score moves, so a silent machine still plays.
+	var heard := Sound.theme_seconds()
+	if follows_score() and heard > _heard and absf(heard - clock) > SCORE_SLACK:
+		clock = heard
+	_heard = heard
+	if _line_until > 0.0 and clock >= _line_until:
+		_line_until = 0.0
+		caption.text = ""
+	for track: Dictionary in _tracks.duplicate():
+		if track.has("node") and not is_instance_valid(track["node"]):
+			_tracks.erase(track)
+			continue
+		var share := clampf((clock - float(track["start"])) / maxf(float(track["seconds"]), 0.001), 0.0, 1.0)
+		(track["run"] as Callable).call(smoothstep(0.0, 1.0, share) if track.get("eased", false) else share)
+		if share >= 1.0:
+			_tracks.erase(track)
+	if _quake.x > 0.0 and _placed:
+		_quake.x -= delta
+		var left := maxf(_quake.x, 0.0) / _quake.y
+		world.camera_rig.camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)).round() * _quake.z * left / CameraRig.ZOOM
+
+
+## Something a place's stage moves over `seconds` from the step's second,
+## `run` given the share done; at once with no time, or when `cut` (Reduce
+## motion).
+func _track(seconds: float, run: Callable, node: Node = null, eased := false, cut := false) -> void:
+	if cut or seconds <= 0.0:
+		run.call(1.0)
+		return
+	var track := {"start": _due, "seconds": seconds, "run": run, "eased": eased}
+	if node != null:
+		track["node"] = node
+	_tracks.append(track)
+	run.call(0.0)
 
 
 ## Ends the scene (played out or skipped), then whatever comes next.
@@ -164,6 +287,7 @@ func finish() -> void:
 		return
 	finished = true
 	Sound.end_theme()
+	_give_back()
 	close()
 	if on_done.is_valid():
 		on_done.call()
@@ -172,10 +296,23 @@ func finish() -> void:
 func _run(step: Dictionary) -> void:
 	match String(step["kind"]):
 		"stage":
-			_stage(step["stage"])
+			_stage(step)
+		"camera":
+			_glide(step)
+		"clock":
+			_turn(step)
+		"sky":
+			_redden(step)
+		"glow":
+			_glow(step)
+		"sound":
+			Sound.play(String(step["event"]))
 		"fade":
 			await _fade(1.0 if step["to"] == "black" else 0.0, float(step.get("seconds", 0.6)))
 		"caption":
+			if step.has("t"):
+				_line(String(step["text"]).replace("{hero}", GameState.hero.hero_name), float(step.get("hold", 3.0)))
+				return
 			await _caption(String(step["text"]).replace("{hero}", GameState.hero.hero_name), float(step.get("hold", 3.0)))
 		"card":
 			_card(step["text"], String(step.get("sub", "")))
@@ -196,15 +333,26 @@ func _run(step: Dictionary) -> void:
 			# picture still; the logo's slam shakes in silence (PIX-413).
 			Sound.play("rumble")
 			_shake(float(step.get("strength", 5)), float(step.get("seconds", 1.0)))
+			if _placed and not still:
+				_quake = Vector3(float(step.get("seconds", 1.0)), float(step.get("seconds", 1.0)), float(step.get("strength", 5)))
 		"actor":
 			_actor(step)
 		"logo":
 			await _logo(float(step.get("hold", 2.0)))
 		"wait":
-			await _linger(float(step.get("seconds", 1.0)))
+			if not _passing:
+				await _linger(float(step.get("seconds", 1.0)))
 		"theme":
+			# Never to the wrong tune (PIX-575): on the web a theme's pack may
+			# still be on its way, and the scene holds its frame for it.
+			var waited := 0.0
+			while not Sound.theme_ready(step["name"]) and waited < THEME_WAIT_S and not finished:
+				await get_tree().process_frame
+				waited += get_process_delta_time()
 			# A story theme (PIX-158), once through, then `then` if named.
 			Sound.play_theme(step["name"], String(step.get("then", "")))
+			clock = 0.0
+			_heard = -1.0
 
 
 ## Waits `seconds`, or less when the player moves on (or skips).
@@ -217,7 +365,7 @@ func _linger(seconds: float) -> void:
 
 
 func _fade(alpha: float, seconds: float) -> void:
-	if still or seconds <= 0.0:
+	if still or _passing or seconds <= 0.0:
 		black.color.a = alpha
 		return
 	var fade := create_tween()
@@ -227,16 +375,7 @@ func _fade(alpha: float, seconds: float) -> void:
 
 ## A line typing itself into the lower bar, then held while it's read.
 func _caption(text: String, hold: float) -> void:
-	caption.text = text
-	# A long line (the large type above all, PIX-160) wraps and rises from
-	# the bottom edge.
-	caption.size = Vector2(VIEW.x - 180, 0)
-	caption.position.y = VIEW.y - 14 - caption.get_minimum_size().y
-	# The bar rises with a tall one (PIX-543: two lines of the large type
-	# stood their first line over the picture's edge), its margin kept.
-	lower.size.y = maxf(BAR, caption.get_minimum_size().y + 2 * 14)
-	lower.position.y = VIEW.y - lower.size.y
-	caption.visible_ratio = 1.0 if still else 0.0
+	_set_caption(text)
 	var typing: Tween
 	if not still:
 		typing = create_tween()
@@ -253,15 +392,32 @@ func _caption(text: String, hold: float) -> void:
 		await _linger(hold)
 
 
+## A timed line (PIX-575): typed into the lower bar as a caption is, but the
+## scene goes on under it, cut to its score, and it leaves `hold` seconds
+## after its own second. E shows it whole, then passes it (`_until`).
+func _line(text: String, hold: float) -> void:
+	_set_caption(text)
+	_line_until = _due + hold
+	if _typing != null:
+		_typing.kill()
+	if not still:
+		_typing = create_tween()
+		_typing.tween_property(caption, "visible_ratio", 1.0, text.length() * TYPE_S)
+
+
 ## A new backdrop: what was on stage goes, with its actors, tint and ash.
-func _stage(name: String) -> void:
-	for node: Node in stage.get_children() + actors.get_children():
+func _stage(step: Dictionary) -> void:
+	var name := String(step["stage"])
+	for node: Node in stage.get_children() + actors.get_children() + get_tree().get_nodes_in_group(STAGED):
 		node.queue_free()
+	_tracks.clear()
+	_placed = false
 	cast.clear()
 	tint.color = Color(0, 0, 0, 0)
 	ash.emitting = false
 	ash.visible = false
-	caption.text = ""
+	if _line_until <= 0.0:
+		caption.text = ""
 	match name:
 		"village":
 			var village := StoryVillage.new()
@@ -271,10 +427,261 @@ func _stage(name: String) -> void:
 		"lair":
 			stage.add_child(_lair())
 		"world":
-			# Nothing drawn: the world shows through, held where it stands.
-			pass
+			# Nothing drawn: the world shows through, held where it stands,
+			# or set at a place of its own (`map`).
+			if step.has("map"):
+				_place(step)
 		_:
 			stage.add_child(_sheet(Color("07060c")))
+
+
+## The world set at a place for the scene (PIX-575): the `map` drawn with no
+## hero come to it (World.set_scene), at its `hour` ("21:30") of TitleStage's
+## dry day, the camera at `camera` (a cell), at `zoom` (the game's own unless
+## given). The first one takes the world as it stood, to give back at the
+## end (`_give_back`): the hero out of sight, the camera the scene's, and
+## what lives in a place (its folk, fires, light and air) running under the
+## hold, as under the title.
+func _place(step: Dictionary) -> void:
+	world = get_tree().current_scene as World
+	if world == null or world.camera_rig == null or world.camera_rig.camera == null:
+		world = null
+		return
+	_placed = true
+	var camera := world.camera_rig.camera
+	if _took.is_empty():
+		_took = {
+			"map": world.map.id, "steps": GameState.world.steps, "follows": world.camera_rig.follows, "hero": world.player.visible,
+			"zoom": camera.zoom, "modes": {}, "limits": [camera.limit_left, camera.limit_top, camera.limit_right, camera.limit_bottom],
+		}
+		world.player.visible = false
+		RenderingServer.global_shader_parameter_set("hero_at", Foes.NOBODY)
+		world.camera_rig.follows = false
+		camera.limit_left = -10000000
+		camera.limit_top = -10000000
+		camera.limit_right = 10000000
+		camera.limit_bottom = 10000000
+	if world.map.id != String(step["map"]):
+		world.set_scene(world.load_map(String(step["map"])))
+	_alive()
+	GameState.world.steps = steps_at(String(step.get("hour", "21:30")))
+	world.folk.keep_hours()
+	# Who the dusk gathered on the square goes home through the scene's
+	# night, as under the title.
+	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+		villager.unmarked = true
+		if villager.gather_at != Npc.NOWHERE and DayNight.is_night(GameState.world.steps):
+			villager.gather_at = villager.home
+	camera.zoom = Vector2.ONE * float(step.get("zoom", CameraRig.ZOOM))
+	camera.offset = Vector2.ZERO
+	_look(_cell(step.get("camera", [world.map.spawn.x, world.map.spawn.y])))
+
+
+## What lives in a place runs under the scene's hold, as under the title;
+## each as it ran before, again, at the end.
+func _alive() -> void:
+	var modes: Dictionary = _took["modes"]
+	for node: Node in [world.actors, world.view.props, world.lights, world.atmosphere, world.camera_rig.camera]:
+		if node == null:
+			continue
+		if not modes.has(node.get_instance_id()):
+			modes[node.get_instance_id()] = node.process_mode
+		node.process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+## The world as the scene found it: its map (the title's village drawn
+## again as the scene drew its places; a hero's come to as a story's place
+## is), its hour, its light, its camera and its hero.
+func _give_back() -> void:
+	if _took.is_empty() or world == null or not is_instance_valid(world):
+		return
+	for node: Node in get_tree().get_nodes_in_group(STAGED):
+		node.queue_free()
+	_tracks.clear()
+	var camera := world.camera_rig.camera
+	world.lights.story = 0.0
+	camera.offset = Vector2.ZERO
+	camera.zoom = _took["zoom"]
+	var modes: Dictionary = _took["modes"]
+	for id: int in modes:
+		var node := instance_from_id(id) as Node
+		if node != null:
+			node.process_mode = modes[id]
+	world.camera_rig.follows = _took["follows"]
+	world.player.visible = _took["hero"]
+	var limits: Array = _took["limits"]
+	camera.limit_left = limits[0]
+	camera.limit_top = limits[1]
+	camera.limit_right = limits[2]
+	camera.limit_bottom = limits[3]
+	var home := String(_took["map"])
+	if GameState.staged():
+		if world.map.id != home:
+			world.set_scene(world.load_map(home))
+	else:
+		GameState.world.steps = _took["steps"]
+		if world.map.id != home:
+			world.go(world.load_map(home), GameState.world.cell, Passage.CUT)
+		else:
+			world.folk.keep_hours()
+			world.camera_rig.cut()
+	_took = {}
+
+
+## The world's steps at `hour` ("21:30") of the title's dry day (TitleStage.DAY).
+static func steps_at(hour: String) -> float:
+	var parts := hour.split(":")
+	return TitleStage.DAY * DayNight.DAY_CYCLE_STEPS + int(parts[0]) * 60 + int(parts[1]) - DayNight.MORNING_MINUTE
+
+
+## A cell given in a step, whole or part-way between two ([12.5, 17]).
+static func _cell(at: Array) -> Vector2:
+	return Vector2(float(at[0]), float(at[1]))
+
+
+## The middle of that cell, in the world's pixels.
+static func _px(at: Array) -> Vector2:
+	return (_cell(at) + Vector2(0.5, 0.5)) * World.TILE
+
+
+## The camera on `cell`, on a whole screen pixel, kept inside the map.
+func _look(cell: Vector2) -> void:
+	var camera := world.camera_rig.camera
+	var half := get_viewport().get_visible_rect().size / camera.zoom / 2.0
+	var size := Vector2(world.map.size * World.TILE)
+	var at := (cell + Vector2(0.5, 0.5)) * World.TILE
+	at.x = clampf(at.x, minf(half.x, size.x / 2.0), maxf(size.x - half.x, size.x / 2.0))
+	at.y = clampf(at.y, minf(half.y, size.y / 2.0), maxf(size.y - half.y, size.y / 2.0))
+	camera.global_position = (at * camera.zoom.x).round() / camera.zoom.x
+	camera.reset_smoothing()
+
+
+## The camera glides to `to` (a cell) over `seconds`, easing out and in: a
+## slow, cinematic move. With Reduce motion it stays where the stage put it.
+func _glide(step: Dictionary) -> void:
+	if not _placed or still:
+		return
+	var camera := world.camera_rig.camera
+	var from := camera.global_position / World.TILE - Vector2(0.5, 0.5)
+	var to := _cell(step["to"])
+	_track(float(step.get("seconds", 6.0)), func(share: float) -> void: _look(from.lerp(to, share)), camera, true)
+
+
+## The place's hour turns to `to` ("21:15") over `seconds`: the evening
+## falls as the scene looks on, its windows and lamps lit as it does.
+func _turn(step: Dictionary) -> void:
+	if not _placed:
+		return
+	var from := GameState.world.steps
+	var to := steps_at(String(step["to"]))
+	var night := [DayNight.is_night(from)]
+	_track(float(step.get("seconds", 6.0)), func(share: float) -> void:
+		GameState.world.steps = lerpf(from, to, share)
+		if DayNight.is_night(GameState.world.steps) != night[0]:
+			night[0] = not night[0]
+			world.folk.keep_hours(), world.lights)
+
+
+## The sky goes `color` over the place (LightRig.story), over `seconds`; at
+## once with Reduce motion, a fade being a cut there.
+func _redden(step: Dictionary) -> void:
+	if not _placed:
+		return
+	world.lights.story_light = Color(String(step.get("color", Lights.ASH_NIGHT.to_html())))
+	var from := world.lights.story
+	var to := float(step.get("share", 1.0))
+	_track(float(step.get("seconds", 1.0)), func(share: float) -> void: world.lights.story = lerpf(from, to, share), world.lights, false, still)
+
+
+## A great light in the place at `cell`, reaching `radius` pixels (the
+## summit's glow behind the ridge): `energy` at full dark, breathing unless
+## `steady`. Named, a later step turns it up or down (`energy`, over
+## `seconds`).
+func _glow(step: Dictionary) -> void:
+	if not _placed:
+		return
+	var named := String(step.get("name", ""))
+	var light: PointLight2D = cast.get(named) as PointLight2D
+	if light == null or not is_instance_valid(light):
+		light = Lights.make(_px(step["cell"]), float(step.get("radius", 160.0)), Color(String(step.get("color", "#ff5a20"))), 0.0)
+		light.set_meta("pulse", not step.get("steady", false))
+		light.add_to_group(STAGED)
+		light.add_to_group("decor")
+		# Its haze, on the air itself: seen where it lights nothing.
+		var haze := Sprite2D.new()
+		haze.texture = Lights.soft()
+		haze.scale = Vector2.ONE * light.texture_scale
+		haze.material = StoryVillage.additive()
+		haze.modulate = Color(light.get_meta("tint") as Color, 0.0)
+		light.add_child(haze)
+		world.actors.add_child(light)
+		if named != "":
+			cast[named] = light
+	var from := float(light.get_meta("energy"))
+	var to := float(step.get("energy", 1.0))
+	var haze_of := light.get_child(0) as Sprite2D
+	_track(float(step.get("seconds", 0.0)), func(share: float) -> void:
+		light.set_meta("energy", lerpf(from, to, share))
+		haze_of.modulate.a = clampf(lerpf(from, to, share) * 0.35, 0.0, 0.8), light, true, still)
+
+
+## An actor standing in the place itself (`_place`), on `cell`: one of the
+## world's own, y-sorted among its houses and trees, lit by its lamps and
+## rimmed by them as its folk are, a shadow at its feet; with `lantern`, a
+## lantern's light about it once it is dark. With `path` (cells) it walks
+## them over `seconds`, turning as the road does, `back` cells behind the
+## one who leads the file; with Reduce motion it stands where it would end.
+func _stand(step: Dictionary, spec: Dictionary) -> void:
+	var size := float(step.get("scale", 1.0))
+	var body := Node2D.new()
+	body.add_to_group(STAGED)
+	body.add_to_group("decor")
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = PunyArt.frames(spec)
+	sprite.scale = Vector2.ONE * size
+	sprite.position = Vector2(0, PunyArt.lift(spec) * size)
+	if step.get("silhouette", false):
+		# Its shadow on the roofs, with `alpha`.
+		sprite.modulate = Color(0.04, 0.02, 0.06, float(step.get("alpha", 1.0)))
+		# Over the roofs: it flies.
+		body.z_index = 50
+	else:
+		sprite.material = Npc.rim_material()
+		body.add_child(preload("res://scripts/enemy.gd").ground_shadow(sprite, size, sprite.position.y))
+	if step.has("tint"):
+		sprite.self_modulate = Color(String(step["tint"]))
+	body.add_child(sprite)
+	_animate(sprite, step)
+	if step.get("lantern", false):
+		body.add_child(Lights.make(Vector2(0, -6), 44.0, Lights.LANTERN, Lights.LANTERN_ENERGY * 1.6, true))
+	var path: Array = step.get("path", [step.get("cell", [0, 0])])
+	var points: Array[Vector2] = []
+	for at: Array in path:
+		points.append(_px(at))
+	body.position = points[0]
+	world.actors.add_child(body)
+	var named := String(step.get("name", ""))
+	if named != "":
+		cast[named] = body
+	if points.size() < 2:
+		return
+	var apart := still
+	var lengths: Array[float] = [0.0]
+	for i in range(1, points.size()):
+		lengths.append(lengths[-1] + points[i - 1].distance_to(points[i]))
+	var back := float(step.get("back", 0.0)) * World.TILE
+	var anim := String(step.get("anim", "walk"))
+	_track(float(step.get("seconds", 6.0)), func(share: float) -> void:
+		var along := minf(lengths[-1] * (0.0 if apart else share) - back, lengths[-1])
+		var leg := 1
+		while leg < points.size() - 1 and along > lengths[leg]:
+			leg += 1
+		var way := points[leg] - points[leg - 1]
+		body.position = points[leg - 1] + way.normalized() * (along - lengths[leg - 1])
+		var dir := ("right" if way.x > 0 else "left") if absf(way.x) > absf(way.y) else ("down" if way.y > 0 else "up")
+		var wanted := PunyArt.pick(sprite.sprite_frames, anim if along < lengths[-1] and not apart else "idle", dir)
+		if sprite.animation != wanted:
+			sprite.play(wanted), body, false, still)
 
 
 ## The mountain path at night: a dark slope, the road up it, dead pines.
@@ -460,6 +867,21 @@ func _cast_member(monster_id: String) -> Control:
 	return row
 
 
+## The caption's words set in the lower bar, not yet typed (shown whole
+## with Reduce motion).
+func _set_caption(text: String) -> void:
+	caption.text = text
+	# A long line (the large type above all, PIX-160) wraps and rises from
+	# the bottom edge.
+	caption.size = Vector2(VIEW.x - 180, 0)
+	caption.position.y = VIEW.y - 14 - caption.get_minimum_size().y
+	# The bar rises with a tall one (PIX-543: two lines of the large type
+	# stood their first line over the picture's edge), its margin kept.
+	lower.size.y = maxf(BAR, caption.get_minimum_size().y + 2 * 14)
+	lower.position.y = VIEW.y - lower.size.y
+	caption.visible_ratio = 1.0 if still else 0.0
+
+
 ## One of Shade's sprites on stage: still at `at` (its last frame with
 ## `last`, a fallen hero), or crossing from `from` to `to`. On the world's
 ## stage it stands on a world cell (`cell`) at the world's scale, and may
@@ -480,6 +902,9 @@ func _actor(step: Dictionary) -> void:
 	var spec: Dictionary = PunyArt.villager(step["villager"]) if step.has("villager") else {"sheet": step["sheet"], "family": step["family"]}
 	if step.has("frame"):
 		spec["frame"] = int(step["frame"])
+	if _placed:
+		_stand(step, spec)
+		return
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = PunyArt.frames(spec)
 	sprite.set_meta("spec", spec)

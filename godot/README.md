@@ -726,7 +726,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/stats_screen.gd` — The stat sheet (WorldHud's sheet + statInfo): who the hero is, the pools and defenses, and the five stats with what each point would buy, spent here with E.
 - `scripts/stone_walls.gd` — The walls standing in the open that are neither a ruin nor Pixelheim's rampart (PIX-386, Tom on PIX-381's ruins: the other walls built from the same pale pieces)
 - `scripts/storm.gd` — A thunderstorm over the hero, frame by frame (PIX-491)
-- `scripts/story_village.gd` — The story's village (PIX-139): the backdrop of the scenes told of Pixelheim under its mountain (Cutscene's "village" stage: the opening, the endings), its street at night under the Ashen Mountain, in Shade's art, drawn in art pixels at 2x.
+- `scripts/story_village.gd` — The story's village (PIX-139): the backdrop of the scenes told of Pixelheim under its mountain (Cutscene's "village" stage: the endings), its street at night under the Ashen Mountain, in Shade's art, drawn in art pixels at 2x.
 - `scripts/streets.gd` — Paving in the Medieval Age's stone (PIX-307).
 - `scripts/telegraph.gd` — A danger marked on the ground before it lands (PIX-150, shared by the bosses and, PIX-155, the elites)
 - `scripts/throne_screen.gd` — Morvax's choice (PIX-253 step 10; the old throne's choice, PIX-157, re-aimed): the courier's last word.
