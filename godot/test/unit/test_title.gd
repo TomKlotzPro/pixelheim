@@ -122,9 +122,17 @@ func test_the_village_stands_in_while_the_hero_waits_aside() -> void:
 	state.pack.gold = 777
 	state.settlement.town_tier = 1
 	state.world.steps = 4321.0
+	state.hero.level = 7
 	var held: Dictionary = state.to_dict()
+	assert_same(state.hero_in_hand(), state.hero, "the sections' own, off the title")
+	assert_same(state.pack_in_hand(), state.pack)
 	state.stage_title()
 	assert_true(state.staged())
+	assert_eq(state.hero_in_hand().hero_name, "Hrafna", "whoever says the hero reads the one kept aside")
+	assert_eq(state.hero_in_hand().level, 7)
+	assert_eq(state.hero_in_hand().hp, int(held["hero"]["hp"]))
+	assert_eq(state.pack_in_hand().gold, 777)
+	assert_eq(state.hero.level, 1, "never the stand-in")
 	assert_eq(state.settlement.town_tier, TitleStage.TIER, "the City behind the title")
 	assert_eq(state.settlement.projects.size(), Town.projects_through(TitleStage.TIER).size(), "everything built")
 	assert_eq(state.world.map_id, "town")

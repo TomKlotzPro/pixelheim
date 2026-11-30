@@ -186,12 +186,14 @@ static func mode_of(mob: Node) -> String:
 ## one's, the HUD's words, the quest it leads to, and the foes, folk and
 ## doors near.
 func state() -> Dictionary:
-	var hero := GameState.hero
+	# The hero in hand, not the title's stand-in (GameState.stage_title);
+	# the hour is the scene's, the one on screen.
+	var hero := GameState.hero_in_hand()
 	var steps := GameState.world.steps
 	var hour := DayNight.clock(steps)
 	var said := {
 		"level": hero.level, "hp": hero.hp, "maxHp": int(hero.stats.get("maxHp", 0)),
-		"mana": hero.mp, "maxMana": int(hero.stats.get("maxMp", 0)), "gold": GameState.pack.gold,
+		"mana": hero.mp, "maxMana": int(hero.stats.get("maxMp", 0)), "gold": GameState.pack_in_hand().gold,
 		"hour": "%02d:%02d" % [hour.x, hour.y], "night": DayNight.is_night(steps),
 		"paused": get_tree().paused, "seconds": snappedf(GameClock.seconds(), 0.01),
 		"played": snappedf(_played / float(Engine.physics_ticks_per_second), 0.01), "fading": fading(),

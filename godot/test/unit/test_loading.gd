@@ -103,26 +103,37 @@ func test_a_launch_rises_out_of_the_picture() -> void:
 	TitleScreen._risen = false
 	var title := TitleScreen.new()
 	add_child(title)
-	var veil: Control = null
-	for child in title.get_children():
-		if child is TextureRect and (child as TextureRect).texture != null and (child as TextureRect).texture.resource_path == TitleScreen.SPLASH:
-			veil = child
-	# The launch's entrance (PIX-392) begins under it.
+	# The launch's entrance (PIX-392) begins under its veil: the loading
+	# picture when it is the title's own first frame (a build's key art, at
+	# the canvas's size), which lifts off the scene it shows.
 	assert_not_null(title.entrance, "a launch plays its entrance")
-	if Touch.view_size(title) == Touch.DESIGN:
-		assert_not_null(veil, "the loading picture over the scene")
-		assert_gt(veil.get_index(), title.logo.get_index(), "over everything, the name too: the picture has it in the same place")
+	var veil := title.entrance.veil as Control
+	assert_gt(veil.get_index(), title.logo.get_index(), "over everything, the name too")
+	assert_eq(veil.modulate.a, 1.0, "whole at first")
+	title.entrance.hold(TitleEntrance.VEIL_S / 2.0)
+	assert_between(veil.modulate.a, 0.5, 0.99, "lifting slowly")
+	title.entrance.hold(TitleEntrance.VEIL_S)
+	assert_almost_eq(veil.modulate.a, 0.0, 0.001, "lifted before the name is struck")
+	# The repo's picture is the drawn night, half the canvas: never laid
+	# over the sunlit square (its moon and mountain showed through as it
+	# lifted), so a run from the repo, or a build whose key art failed,
+	# rises out of the night's colour, as a phone's wider canvas does.
+	var loaded: Texture2D = load(TitleScreen.SPLASH)
+	if TitleScreen.key_art(loaded) and Touch.view_size(title) == Touch.DESIGN:
+		assert_eq((veil as TextureRect).texture, loaded, "the loading picture over the scene")
 		assert_eq(veil.size, TitleScreen.VIEW, "the canvas, as the boot splash fills it")
-		assert_eq(veil.modulate.a, 1.0, "the picture at first")
 		assert_eq(veil.modulate, Color.WHITE, "as the loading screen showed it: nothing between the two")
-		title.entrance.hold(TitleEntrance.VEIL_S / 2.0)
-		assert_between(veil.modulate.a, 0.5, 0.99, "lifting slowly off the scene it shows")
-		title.entrance.hold(TitleEntrance.VEIL_S)
-		assert_almost_eq(veil.modulate.a, 0.0, 0.001, "lifted before the name is struck")
 	else:
-		assert_null(veil, "a phone's wider canvas rises out of the night")
+		assert_eq((veil as ColorRect).color, UiStyle.NIGHT, "the night's colour")
 	title.close()
 	await get_tree().process_frame
+
+
+func test_only_the_games_own_picture_is_the_key_art() -> void:
+	assert_true(TitleScreen.key_art(ImageTexture.create_from_image(Image.create(1280, 720, false, Image.FORMAT_RGB8))), "the title's first frame, drawn at the canvas's size")
+	assert_false(TitleScreen.key_art(ImageTexture.create_from_image(Image.create(640, 360, false, Image.FORMAT_RGB8))), "tools/splash.py's stand-in")
+	assert_false(TitleScreen.key_art(null), "no picture")
+	assert_false(TitleScreen.key_art(load(TitleScreen.SPLASH)), "the repo holds the stand-in, never the key art")
 	# Back from the saves: the night's colour, not the loading screen again.
 	var again := TitleScreen.new()
 	add_child(again)

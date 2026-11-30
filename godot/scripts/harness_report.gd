@@ -152,12 +152,13 @@ func field_cell() -> String:
 
 
 func field_hp() -> String:
-	return str(world.player.hp)
+	# Under the title's village the hero in hand's (GameState.stage_title).
+	return str(GameState.hero_in_hand().hp if GameState.staged() else world.player.hp)
 
 
 func field_gold() -> String:
 	# The hero in hand's, under the title's village too (GameState.stage_title).
-	return str(int(GameState.to_dict()["gold"]))
+	return str(GameState.pack_in_hand().gold)
 
 
 func field_save() -> String:
@@ -629,9 +630,9 @@ func field_help() -> String:
 func field_hero() -> String:
 	if not flags.has("--role") and not flags.has("--level"):
 		return ""
-	var hero := GameState.hero
+	var hero := GameState.hero_in_hand()
 	var stats := ["strength", "intelligence", "dexterity", "endurance"].map(func(stat: String) -> String: return str(hero.stats[stat]))
-	return "%s:%d:%d/%d:%s:skills%d:%s" % [hero.role_id, hero.level, int(hero.stats["maxHp"]), int(hero.stats["maxMp"]), ",".join(stats), hero.skill_nodes.size(), GameState.pack.worn_items().get("weapon", "none")]
+	return "%s:%d:%d/%d:%s:skills%d:%s" % [hero.role_id, hero.level, int(hero.stats["maxHp"]), int(hero.stats["maxMp"]), ",".join(stats), hero.skill_nodes.size(), GameState.pack_in_hand().worn_items().get("weapon", "none")]
 
 
 func field_hint() -> String:

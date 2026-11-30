@@ -72,6 +72,22 @@ jobs:
       - name: Import assets
         run: godot --headless --path godot --import
 
+      # The boot splash, and the picture a launch's title lifts off, is the
+      # title's own first second (PIX-574), drawn by the game with the paid
+      # art and this build's renderer, as the deploy draws the web's
+      # (tools/keyart.sh). Never committed. Should it fail or hang, the
+      # repo's drawn stand-in stays and the title rises out of the night's
+      # colour.
+      - name: Install a virtual display and software rendering
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0 libegl1 mesa-vulkan-drivers libvulkan1 >/dev/null
+      - name: Draw the loading picture
+        run: |
+          if ! bash godot/tools/keyart.sh --install; then
+            echo "::warning::no key art: the boot splash keeps the repo's drawn picture"
+          fi
+
       # An export that fails can still exit 0: the files must be there.
       - name: Export the macOS and Windows apps
         run: |

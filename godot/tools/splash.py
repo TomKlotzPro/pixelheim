@@ -2,7 +2,7 @@
 # The loading screen's stand-in (PIX-296): a night under the Ashen Mountain,
 # drawn here pixel by pixel (no pack art, so it can live in this public
 # repo). Builds players get replace it with the title's own first frame,
-# drawn by the game with the paid art at deploy (PIX-574, `title keyart`);
+# drawn by the game with the paid art in CI (PIX-574, tools/keyart.sh);
 # this one is what the repo holds, and what a build without that step
 # shows. It is the story's village (scripts/story_village.gd, the title's
 # backdrop when this was written): the sky deepening

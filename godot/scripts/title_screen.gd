@@ -23,8 +23,9 @@ const SHINE_FIRST_S := 0.7
 const SHINE_EVERY_S := 8.0
 ## The picture the game loaded under (PIX-296: the boot splash and the web
 ## page's), which a launch's title rises out of: in a build players get, the
-## title's own first frame (PIX-574: `keyart`, made at deploy with the paid
-## art and never committed); in the repo, tools/splash.py's drawn stand-in.
+## title's own first frame (PIX-574: `keyart`, made as CI builds with the
+## paid art and never committed); in the repo, tools/splash.py's drawn
+## stand-in, which no title is laid under (`_veil`).
 const SPLASH := "res://assets/splash.png"
 ## The word about the slot in hand (PIX-303): this far under the menu, in
 ## the shade the title lays behind it, two lines at most.
@@ -347,15 +348,19 @@ func beat() -> String:
 	return TitleEntrance.beat_at(entrance.t) if entrance != null else "settled"
 
 
-## What the title rises out of: on a launch the loading screen's picture,
-## at the canvas's size in whole pixels like the boot splash, under the name
-## when it holds still there, else over everything (the picture has the
-## name where the title draws it); not on a launch, or on a phone's wider
-## canvas, the night's colour over everything.
+## What the title rises out of: on a launch the loading screen's picture
+## when it is this scene's own (`key_art`), at the canvas's size in whole
+## pixels like the boot splash, under the name when it holds still there,
+## else over everything (the picture has the name where the title draws
+## it); not on a launch, on a phone's wider canvas, or in a build whose
+## picture is still the repo's drawn night (a run from the repo, a build
+## whose key art failed), the night's colour over everything: that night's
+## moon and mountain would show through the sunlit square as it lifted.
 func _veil(launch: bool, under_name: bool) -> Control:
-	if launch and Touch.view_size(self) == Touch.DESIGN and ResourceLoader.exists(SPLASH):
+	var loaded: Texture2D = load(SPLASH) if launch and Touch.view_size(self) == Touch.DESIGN and ResourceLoader.exists(SPLASH) else null
+	if key_art(loaded):
 		var picture := TextureRect.new()
-		picture.texture = load(SPLASH)
+		picture.texture = loaded
 		picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		picture.stretch_mode = TextureRect.STRETCH_SCALE
@@ -371,6 +376,14 @@ func _veil(launch: bool, under_name: bool) -> Control:
 	night.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(night)
 	return night
+
+
+## Whether the loading picture is the title's own first frame, drawn by
+## the game at the canvas's size (tools/keyart.sh), and not the repo's
+## stand-in at half of it (tools/splash.py): as the web page tells them
+## apart (shell.html).
+static func key_art(picture: Texture2D) -> bool:
+	return picture != null and picture.get_width() >= int(VIEW.x)
 
 
 func _card() -> void:

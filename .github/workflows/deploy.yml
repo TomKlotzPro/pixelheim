@@ -71,20 +71,15 @@ jobs:
           fi
           # The loading picture (PIX-574): the title's own first second (the
           # City's square at the golden hour, the name over it), drawn by the
-          # game with the paid art (`title keyart`) in place of the repo's
+          # game with the paid art (tools/keyart.sh) in place of the repo's
           # drawn stand-in. It becomes the web page's picture, the boot
           # splash and what a launch's title rises out of. It is made here
           # because it is made of the paid art: never committed. Drawn with
-          # the browser's renderer, in software under a virtual display, as
-          # the look book is. After the tests, which hold the stand-in.
-          # Should it fail, the stand-in stays and the deploy goes on.
-          if xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --path godot -- --screenshot title keyart --wait 2 --shot "$PWD/keyart.png" \
-            && python3 -c "import struct, sys; head = open('keyart.png', 'rb').read(24); sys.exit(0 if head[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', head[16:24]) == (1280, 720) else 1)"; then
-            mv keyart.png godot/assets/splash.png
-            godot --headless --path godot --import
-          else
+          # the browser's renderer. After the tests, which hold the stand-in.
+          # Should it fail or hang, the stand-in stays and the deploy goes
+          # on: the title then rises out of the night's colour.
+          if ! bash godot/tools/keyart.sh --install --rendering-method gl_compatibility; then
             echo "::warning::no key art: the loading screen keeps the repo's drawn picture"
-            rm -f keyart.png
           fi
           mkdir -p godot/export/web
           godot --headless --path godot --export-release Web export/web/index.html

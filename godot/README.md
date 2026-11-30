@@ -329,10 +329,11 @@ most of a slow frame).
 While the game loads it shows the title's own first second (PIX-574): the
 City's square at the golden hour, the town gathered round the fountain, and
 PIXELHEIM where the title draws it. The game draws that picture itself, with
-the paid art (`--screenshot title keyart`), in CI's deploy job, which saves
-it over `assets/splash.png` before the export; it is never committed. In the
-repo `assets/splash.png` is a stand-in drawn pixel by pixel by
-`tools/splash.py` (PIX-296: a night under the Ashen Mountain, no pack art).
+the paid art (`tools/keyart.sh`), as CI builds the web page and the desktop
+app, and saves it over `assets/splash.png` before the export; it is never
+committed. In the repo `assets/splash.png` is a stand-in drawn pixel by pixel
+by `tools/splash.py` (PIX-296: a night under the Ashen Mountain, no pack
+art), and a title launched over it rises out of the night's colour instead.
 Either is the desktop app's boot splash (`boot_splash/image`, unsmoothed, in
 black bars on a window of another shape like the game's canvas) and the web
 page's picture: the web export uses the game's own shell, `web/shell.html`,

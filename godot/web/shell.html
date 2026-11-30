@@ -414,8 +414,16 @@ function alive() {
 		// deploy and twice the drawn stand-in's size). The stars, the lake, the
 		// windows and the mountain below are the stand-in's, placed on its
 		// night: over the key art only a band of dusk along the foot is drawn,
-		// the road the courier walks.
+		// the road the courier walks, and a softer one behind the line of the
+		// world (y 92), which crosses the hall's pale roof and the trees there.
 		if (picture.naturalWidth > W) {
+			const behind = pen.createLinearGradient(0, 78, 0, 118);
+			behind.addColorStop(0, 'rgba(4,6,26,0)');
+			behind.addColorStop(0.35, 'rgba(4,6,26,0.68)');
+			behind.addColorStop(0.65, 'rgba(4,6,26,0.68)');
+			behind.addColorStop(1, 'rgba(4,6,26,0)');
+			pen.fillStyle = behind;
+			pen.fillRect(0, 78, W, 40);
 			const foot = pen.createLinearGradient(0, road.y - 44, 0, H);
 			foot.addColorStop(0, 'rgba(4,6,26,0)');
 			foot.addColorStop(0.6, 'rgba(4,6,26,0.78)');

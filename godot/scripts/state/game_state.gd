@@ -392,6 +392,17 @@ func staged() -> bool:
 	return not _own.is_empty()
 
 
+## The hero in hand and their pack to read, wherever they wait: the
+## sections', or under the title's village copies of the ones kept aside.
+## Whatever says the hero's level, health or gold asks here.
+func hero_in_hand() -> HeroState:
+	return HeroState.from_dict(_own["hero"]) if staged() else hero
+
+
+func pack_in_hand() -> InventoryState:
+	return InventoryState.from_dict(_own) if staged() else pack
+
+
 ## The hero in hand back in their place, as a load puts them.
 func unstage() -> void:
 	if staged():
