@@ -28,8 +28,10 @@ class FakeFoes extends Foes:
 	func about() -> bool:
 		return left
 
+	var fighting := false
+
 	func in_fight(_calm := 0.0) -> bool:
-		return false
+		return fighting
 
 
 ## What rises over the world, as far as it may yet go (WorldFx.reach).
@@ -614,26 +616,79 @@ func test_the_lanterns_hint_keeps_off_story_nights_and_out_of_caves() -> void:
 	GameState.world.steps = was[3]
 
 
-## PIX-543: « Quest accepted » and the Next line showed through each other,
-## one fading in over the other fading out. They take the place in turn: the
-## line is gone before a message comes, and back once it has gone. PIX-537:
-## on the Night of Ash the line that names the key (Shift to roll, 1 for
-## your skill) stays, the message standing over it.
-func test_the_line_and_a_message_take_the_place_in_turn() -> void:
-	assert_true(Hud.line_shows("Find Sela's tent", false, false, false))
-	assert_false(Hud.line_shows("Find Sela's tent", false, true, false), "a message has its place")
-	assert_true(Hud.line_shows("Roll through a lunge (Shift to roll)", false, true, true), "the Night of Ash: both, one over the other")
-	assert_false(Hud.line_shows("Find Sela's tent", true, false, false), "a fight fades it")
-	assert_false(Hud.line_shows("", false, false, true), "no words, no line")
+## PIX-571: a message stood in the Next line's place for 6 to 8 s (the
+## banker's, a quest done, a level). It stands over the line, which only a
+## fight fades, holds a reader's time and no more, never says the line's own
+## words, and a level's is answered by opening the page it asks for.
+func test_a_message_stands_over_the_line_and_is_short() -> void:
+	assert_true(Hud.line_shows("Find Sela's tent", false))
+	assert_false(Hud.line_shows("Find Sela's tent", true), "a fight fades it")
+	assert_false(Hud.line_shows("", false), "no words, no line")
+	var banker := "Mirelle the Banker: A bank needs streets and lamps, not a hamlet of tents. Grow Pixelheim into a village and we will talk."
+	assert_lte(Messages.plate_seconds(banker), Messages.PLATE_MOST_S, "two lines, read in a reader's time")
+	assert_eq(Messages.plate_seconds("No."), Messages.PLATE_LEAST_S)
 	var messages := world.messages
 	messages.flash("The gate is barred.")
-	assert_true(messages.up(), "the place is the message's from the first")
-	messages.message_fade.custom_step(Messages.GIVE_WAY_S - 0.01)
-	assert_eq(messages.message_box.modulate.a, 0.0, "not yet shown while the line fades out")
-	messages.message_fade.custom_step(0.1)
-	assert_gt(messages.message_box.modulate.a, 0.0, "then it comes")
+	assert_true(messages.up())
 	messages.message_fade.custom_step(30.0)
-	assert_false(messages.up(), "gone: the line's turn")
+	assert_false(messages.up(), "gone")
+	var was := GameState.progression.prologue
+	GameState.progression.prologue = Prologue.FIRES
+	assert_ne(hud.next_line(), "")
+	messages.flash(hud.next_line())
+	assert_false(messages.up(), "the line's own words are never said twice")
+	GameState.progression.prologue = was
+	messages.flash("Level up: you are now level 2. +3 stat points and +1 skill point to spend.")
+	assert_true(messages.up())
+	# As the stats or the skills opening does (build_log).
+	messages._answered(Text.t("Level up"))
+	assert_false(messages.up(), "the stats opened: the level's plate is answered")
+
+
+## PIX-571: « Pixelheim » stood on the hero at the town's gate (placed as
+## they came in, they walked under it), the forest's card opened mid-fight
+## over the camp, and the cellars' stood on over the keep's hall, the hero
+## back up the stair (a room names nothing, so nothing took it down).
+func test_a_places_card_keeps_off_the_hero_a_fight_and_a_room() -> void:
+	world.player = preload("res://test/bare_hero.gd").new()
+	world.add_child(world.player)
+	world.player.global_position = Vector2(640, 600)
+	var card := hud.title_card("Victory", "")
+	world.player.global_position = hud.to_world(card.get_rect()).get_center() + Vector2(0, 8)
+	assert_true(card.get_rect().intersects(hud.hero_on_screen()), "the hero walked under it")
+	hud.update_card()
+	assert_false(card.get_rect().grow(6.0).intersects(hud.hero_on_screen()), "it stands clear of them again")
+	card.free()
+	world.player.global_position = Vector2(640, 600)
+	var town := MapData.new()
+	town.id = "town"
+	town.grid = {Vector2i.ZERO: "grass"}
+	world.foes.fighting = true
+	hud.name_place(town, Vector2i.ZERO)
+	assert_null(hud.place_card, "no card opens over a fight")
+	world.foes.fighting = false
+	hud.name_place(town, Vector2i.ZERO)
+	assert_not_null(hud.place_card, "the first step after it names the place")
+	var room := MapData.new()
+	room.id = "town_inn"
+	hud.name_place(room, Vector2i.ZERO)
+	assert_true(hud.place_card == null or hud.place_card.is_queued_for_deletion(), "no card stands on over a room")
+
+
+## PIX-571: the dawn's and the town tour's "E next / Esc skip" stood bare
+## on the fire, the river and the yellow flowers. They stand on a plate, its
+## top right corner where it is put, whatever the keys' words.
+func test_a_scenes_keys_stand_on_a_plate() -> void:
+	var keys := UiStyle.plated_footer("{key:interact}  next      Esc  skip", Vector2(1256, 56))
+	hud.root.add_child(keys)
+	await wait_process_frames(2)
+	assert_eq(keys.get_theme_stylebox("panel").get_class(), "StyleBoxTexture", "the HUD's plate")
+	assert_almost_eq(keys.get_rect().end.x, 1256.0, 1.0, "ending where it is put")
+	assert_eq(keys.position.y, 56.0)
+	assert_gt(keys.size.x, 100.0, "round its keys and their words")
+	for screen: String in ["dawn_screen", "reveal_screen"]:
+		var source := FileAccess.get_file_as_string("res://scripts/%s.gd" % screen)
+		assert_false(source.contains("UiStyle.footer("), "%s: no bare footer over the world" % screen)
 
 
 ## PIX-537: « The hounds fall back to ash. Someone is calling from Upper
@@ -668,7 +723,7 @@ func test_a_message_from_before_the_nights_step_gives_way() -> void:
 ## PIX-543: the session's first message, its words not laid out when it was
 ## flashed, stood a screen high as it faded in (the pale band on the Night of
 ## Ash's first frame): the plate was fitted only once it showed. It is fitted
-## while it still waits for the line to leave (GIVE_WAY_S), nothing to see yet.
+## before its first frame shows.
 func test_a_message_is_laid_out_before_it_shows() -> void:
 	var story := GameState.progression
 	var was := story.prologue
@@ -685,7 +740,6 @@ func test_a_message_is_laid_out_before_it_shows() -> void:
 	hud.update_objective()
 	story.prologue = was
 	var plate := messages.message_box
-	assert_eq(plate.modulate.a, 0.0, "still waiting its turn")
 	var line := messages.message_label.get_line_height()
 	var pad := plate.get_theme_stylebox("panel").get_minimum_size()
 	assert_between(plate.size.y, line, 2 * line + pad.y + 4, "a line or two high")

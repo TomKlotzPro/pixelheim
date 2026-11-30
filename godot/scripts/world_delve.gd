@@ -113,5 +113,5 @@ func _opened(cell: Vector2i) -> void:
 func arrive(map: MapData) -> void:
 	var line := Depths.floor_line(map.id)
 	if line != "":
-		world.messages.log_lines([line])
+		world.messages.log_here(line)
 

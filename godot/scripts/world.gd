@@ -295,6 +295,7 @@ func _process(delta: float) -> void:
 		for feature in Features.all():
 			feature.every_second(self)
 	hud.update_objective()
+	hud.update_card()
 	hud.update_arrow()
 	hud.update_clock()
 	stage.watch_chapters(delta)

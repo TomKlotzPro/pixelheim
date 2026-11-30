@@ -45,9 +45,13 @@ const MESSAGE_TAGS := ["Quest accepted", "Quest complete", "Level up", "Mastery"
 ## A plain message gives way to the next after this long; a tagged one
 ## (a quest, a level) is always read to its end (PIX-211).
 const PLAIN_MESSAGE_S := 1.2
-## A message comes up once the line above the dock has had this long to
-## fade out of its place (PIX-543: the two showed through each other).
-const GIVE_WAY_S := 0.15
+## How long a message holds the plate: its reading time at a reader's pace,
+## PLATE_MOST_S at most (PIX-571: at the log's 15 letters a second, 12 s at
+## most, the banker's two lines and a level's stood 7 to 8 s, long after
+## their moment). The plate is two lines at most (PIX-471), read in that.
+const PLATE_PACE := 22.0
+const PLATE_LEAST_S := 2.0
+const PLATE_MOST_S := 4.5
 ## The widest a message's words run before they wrap.
 const MESSAGE_WIDTH := 860.0
 ## Lines the battle log has shown on this visit (the harness reports it: a
@@ -73,7 +77,11 @@ func build_log(hud: CanvasLayer) -> void:
 	if world != null:
 		world.child_entered_tree.connect(func(node: Node) -> void:
 			if node is Screen:
-				log_box.visible = false)
+				log_box.visible = false
+			# The level's plate asks for these pages: opened, it is answered
+			# (PIX-571: it stood on after the points were spent).
+			if node is StatsScreen or node is SkillsScreen:
+				_answered(Text.t("Level up")))
 
 
 ## The message's plate, among the HUD's pieces where it always stood.
@@ -145,6 +153,14 @@ func log_now(line: String, holds := Callable()) -> void:
 	else:
 		_log.waiting.erase(entry)
 		_log.waiting.push_front(entry)
+	update()
+
+
+## A line about the map the hero stands on (a dungeon floor's name): gone
+## with the map, showing or waiting (PIX-571: « The Greyhold Cellars, floor
+## 1 of 3 » read on over the keep's hall, the hero back up the stair).
+func log_here(line: String) -> void:
+	_log.add(line)["map"] = world.map.id
 	update()
 
 
@@ -293,7 +309,7 @@ var _message_since := 0.0
 var _step := Prologue.DONE
 
 
-## Whether a message has the plate, showing or about to (GIVE_WAY_S).
+## Whether a message has the plate.
 func up() -> bool:
 	return _message_now != ""
 
@@ -363,6 +379,28 @@ static func _untagged(text: String, tag: String) -> String:
 	return text.substr(tag.length()).lstrip(" \u202f:")
 
 
+## A tagged message its reader has answered leaves the plate, or never
+## shows if it still waits.
+func _answered(tag: String) -> void:
+	for entry: Dictionary in _plate.waiting.duplicate():
+		if tag_of(entry["text"], [tag]) != "":
+			_plate.waiting.erase(entry)
+	if _message_now != "" and tag_of(_message_now, [tag]) != "":
+		_take_down()
+
+
+## Whether `text` only says what the line above the dock says (PIX-571: on
+## the Night of Ash « Carry water from the well... » stood on the plate right
+## over the same words after "Next").
+func _says_the_line(text: String) -> bool:
+	return world != null and world.hud != null and text == world.hud.next_line()
+
+
+## How long a message holds the plate (PLATE_PACE).
+static func plate_seconds(text: String) -> float:
+	return clampf(text.length() / PLATE_PACE, PLATE_LEAST_S, PLATE_MOST_S) * (1.5 if GameState.settings.large_text else 1.0)
+
+
 ## The plate's message gone at once, its room free.
 func _take_down() -> void:
 	_plate.gone(_shown)
@@ -409,6 +447,12 @@ func update() -> void:
 	if _message_now != "" and not _message_tagged and GameClock.seconds() - _message_since >= PLAIN_MESSAGE_S:
 		# A plain message gives way to whatever comes next.
 		_plate.gone(_shown)
+	# Never the Next line's own words, waiting or showing.
+	for said: Dictionary in _plate.waiting.duplicate():
+		if _says_the_line(said["text"]):
+			_plate.waiting.erase(said)
+	if _message_now != "" and _says_the_line(_message_now):
+		_take_down()
 	var entry := _plate.next(fighting)
 	if not entry.is_empty():
 		_step_aside()
@@ -487,6 +531,8 @@ func _drop_past() -> void:
 		var past := false
 		if entry.has("hint"):
 			past = world != null and world.hud != null and not world.hud.hint_there(entry["hint"])
+		elif entry.has("map"):
+			past = world.map.id != entry["map"]
 		elif entry.has("at"):
 			past = not _holds(entry) \
 				or (not entry.has("chip") and GameClock.seconds() - float(entry["at"]) > float(entry["wait"]))
@@ -544,7 +590,7 @@ func _step_aside(entries := _log.showing.duplicate()) -> void:
 
 ## On the objective's plate (PIX-194): a known tag before its first colon
 ## ("Quest accepted: ...") is set in gold, the rest wraps beside it. It holds
-## long enough to read (UiStyle.reading_seconds).
+## long enough to read (plate_seconds).
 func _show_message(text: String) -> void:
 	_message_now = text
 	_message_since = GameClock.seconds()
@@ -577,10 +623,6 @@ func _show_message(text: String) -> void:
 	if message_fade != null:
 		message_fade.kill()
 	message_fade = create_tween()
-	# A new one waits for the line to leave its place, laid out meanwhile
-	# (Hud.update_objective); one taking over from another has it already.
-	if message_box.modulate.a <= 0.0:
-		message_fade.tween_interval(GIVE_WAY_S)
 	message_fade.tween_property(message_box, "modulate:a", 1.0, 0.15)
-	message_fade.tween_interval(UiStyle.reading_seconds(text))
+	message_fade.tween_interval(plate_seconds(text))
 	_fade_away()

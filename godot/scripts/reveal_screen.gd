@@ -39,7 +39,7 @@ func _open() -> void:
 	caption = _line(UiStyle.strong("", 24, UiStyle.CREAM), 8)
 	# Cream like the name (gold was lost on the town's sandy roads).
 	detail = _line(UiStyle.label("", 18, UiStyle.CREAM), 8)
-	add_child(UiStyle.footer("{key:interact}  next      Esc  skip", Vector2(1010, 40)))
+	add_child(UiStyle.plated_footer("{key:interact}  next      Esc  skip", Vector2(1256, 34)))
 	world.camera_rig.follows = false
 	# The camera answers to the tour while the world is held.
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_ALWAYS

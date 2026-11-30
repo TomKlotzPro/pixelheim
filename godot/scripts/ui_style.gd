@@ -1028,6 +1028,20 @@ static func _fit_footer(id: int, centered: bool) -> void:
 		row.position.x = maxf(16.0, 1280.0 - 16.0 - row.get_combined_minimum_size().x)
 
 
+## A footer on a plate of its own, its top right corner at `corner`: for a
+## scene that shows the world behind its keys (PIX-571: the dawn's and the
+## town tour's "E next / Esc skip" stood bare on the fire, the river and the
+## yellow flowers, and couldn't be read).
+static func plated_footer(line: String, corner: Vector2) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", plate(10))
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(footer(line, Vector2.ZERO))
+	panel.position = corner
+	panel.resized.connect(func() -> void: panel.position.x = corner.x - panel.size.x)
+	return panel
+
+
 ## A row of key hints: keycap, what it does, keycap, what it does... on the
 ## page, or `on_dark` under the windows.
 static func hints(pairs: Array, on_dark := false) -> HBoxContainer:

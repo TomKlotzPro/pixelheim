@@ -311,8 +311,8 @@ func title_card(title: String, line: String) -> PanelContainer:
 	root.add_child(card)
 	_card = card
 	card.reset_size()
-	var at := Rect2(Vector2(roundf((1280 - card.size.x) / 2.0), CARD_TOP), card.size)
-	card.position = Vector2(at.position.x, TextBudget.spot(_card_clear_of(), at, 14.0, _words_top() - 6.0, 6.0))
+	card.position.x = roundf((1280 - card.size.x) / 2.0)
+	_stand_clear(card)
 	card.modulate.a = 0.0
 	var show := card.create_tween().set_ignore_time_scale(true)
 	show.tween_property(card, "modulate:a", 1.0, 0.3)
@@ -320,6 +320,21 @@ func title_card(title: String, line: String) -> PanelContainer:
 	show.tween_property(card, "modulate:a", 0.0, 0.6)
 	show.tween_callback(card.queue_free)
 	return card
+
+
+## A card at CARD_TOP, or as near as it stands clear (_card_clear_of).
+func _stand_clear(card: Control) -> void:
+	var at := Rect2(Vector2(card.position.x, CARD_TOP), card.size)
+	card.position.y = TextBudget.spot(_card_clear_of(), at, 14.0, _words_top() - 6.0, 6.0)
+
+
+## The card up keeps off the hero (PIX-571: « Pixelheim », placed as the
+## town was entered and before the camera had come to the hero, stood on
+## them at the gate): each frame, moved only once the hero's figure meets
+## it, so it never drifts about.
+func update_card() -> void:
+	if card_up() and world.player != null and _card.get_rect().grow(6.0).intersects(hero_on_screen()):
+		_stand_clear(_card)
 
 
 ## What a title card stands clear of, on the screen: the boss bar while it
@@ -395,6 +410,16 @@ func name_place(map: MapData, cell: Vector2i, quiet := false) -> void:
 		_place_map = map
 		_place_regions = Atlas.names_regions(map)
 	var here := PlaceTitle.at(map, cell, _place_regions)
+	# A room names nothing, and no card stands over it (PIX-571: up out of
+	# the cellars, « The Greyhold Cellars » stood on over the keep's hall,
+	# place_was still naming them: PIX-371's rule, kept in a room too).
+	if here.is_empty():
+		_drop_place_card()
+		return
+	# Never opened over a fight (PIX-571: the forest's, mid-fight over the
+	# camp): unnoted, so the first step once it is over names the place.
+	if world.foes != null and world.foes.in_fight():
+		return
 	var card := PlaceTitle.next(here, place_was, place_shown, GameClock.msec(), quiet)
 	if card.is_empty():
 		# A name shown lately stays quiet, but the card still up goes if it
@@ -469,12 +494,11 @@ func on_hp_changed(hp: int, max_hp: int) -> void:
 
 ## The line above the dock (PIX-144): the main quest's next step, faded out
 ## in a fight (never on the Night of Ash, whose line names the fight's key:
-## PIX-507), while a message has its place and once the story is done;
-## hidden while the world is paused (menus, conversations, cutscenes: the
-## world's _notification). The line and a message take the place in turn,
-## one gone before the other comes (PIX-543: they showed through each
-## other); on the Night of Ash the message stands over the line instead
-## (PIX-537: it hid the key the step teaches).
+## PIX-507) and once the story is done; hidden while the world is paused
+## (menus, conversations, cutscenes: the world's _notification). A message
+## stands over the line, never in its place (PIX-571: for 6 to 8 s the
+## banker's words, a quest done or a level hid where to go next; PIX-543 had
+## them take the place in turn, PIX-537 kept both on the Night of Ash only).
 func update_objective() -> void:
 	var messages: Messages = world.messages
 	# Where the hero is headed (PIX-239): the followed quest or the story's
@@ -483,49 +507,53 @@ func update_objective() -> void:
 	if _bearing_left <= 0.0:
 		_bearing_left = BEARING_SECONDS
 		look_again()
-	var text := Bearing.line(bearing)
-	if GameState.progression.prologue != Prologue.DONE:
-		text = Prologue.objective(GameState.progression.prologue, GameState.progression.prologue_doused.size(), GameState.questing.first_skill_heals(), world.interaction.prologue_bucket)
-	elif GameState.progression.bells != Bells.NONE:
-		# The Night of Bells says how far each beat has got (PIX-253 step 9).
-		text = world.night.objective()
+	var text := next_line()
 	if text != objective_label.text:
 		objective_label.text = text
 		objective_box.reset_size()
 	# Where the dock says, so its menu opens clear of it (PIX-388).
 	objective_box.position.y = dock.words_top() if dock != null and dock.top() > 0 else 690.0 - 38
-	# A message stands where the objective line does and grows upward, so a
-	# long one (a barred gate, a quest's words) never runs under the dock.
-	# Fitted from the moment it is up, before it shows (PIX-543: the first
-	# of a session, not laid out yet, stood a screen high as it faded in).
-	var beside := Prologue.line_stays(GameState.progression.prologue)
+	# A message stands over the objective line (in its place when the story
+	# is done and there is none) and grows upward, so a long one (a barred
+	# gate, a quest's words) never runs under the dock. Fitted from the
+	# moment it is up, before it shows (PIX-543: the first of a session, not
+	# laid out yet, stood a screen high as it faded in).
 	if messages.up():
 		messages.fit()
-	messages.message_box.position.y = objective_box.position.y + (-LINE_GAP if beside else objective_box.size.y) - messages.message_box.size.y
-	# The battle log stands on the objective line, or on a taller message
-	# (PIX-211), and grows upward, so a long kill never runs into either.
+	messages.message_box.position.y = objective_box.position.y + (-LINE_GAP if text != "" else objective_box.size.y) - messages.message_box.size.y
+	# The battle log stands on the objective line, or on a message (PIX-211),
+	# and grows upward, so a long kill never runs into either.
 	var under := objective_box.position.y
 	if messages.message_box.modulate.a > 0.0:
 		under = minf(under, messages.message_box.position.y)
 	messages.log_box.reset_size()
 	messages.log_box.position.y = under - 6 - messages.log_box.size.y
 	var fought: bool = world.foes.in_fight() and not Prologue.line_stays(GameState.progression.prologue)
-	var show := line_shows(text, fought, messages.up() or messages.message_box.modulate.a >= 0.05, beside)
-	var target := 1.0 if show else 0.0
+	var target := 1.0 if line_shows(text, fought) else 0.0
 	if objective_box.get_meta("fading_to", -1.0) != target:
 		objective_box.set_meta("fading_to", target)
 		# One fade at a time: two on the line fought over it.
 		if _line_fade != null:
 			_line_fade.kill()
 		_line_fade = objective_box.create_tween()
-		_line_fade.tween_property(objective_box, "modulate:a", target, 0.3 if show else Messages.GIVE_WAY_S)
+		_line_fade.tween_property(objective_box, "modulate:a", target, 0.3 if target > 0.0 else 0.15)
 
 
-## Whether the line above the dock shows: it has words, no fight fades it,
-## and no message has its place (`message`), unless the message stands
-## over it (`beside`: the Night of Ash, PIX-537).
-static func line_shows(text: String, fought: bool, message: bool, beside: bool) -> bool:
-	return text != "" and not fought and (beside or not message)
+## The words after "Next" as they stand now: the Night of Ash's step, the
+## Night of Bells' beat, or where the hero is headed. A message that says
+## the same is never shown (Messages.update).
+func next_line() -> String:
+	if GameState.progression.prologue != Prologue.DONE:
+		return Prologue.objective(GameState.progression.prologue, GameState.progression.prologue_doused.size(), GameState.questing.first_skill_heals(), world.interaction != null and world.interaction.prologue_bucket)
+	if GameState.progression.bells != Bells.NONE and world.night != null:
+		# The Night of Bells says how far each beat has got (PIX-253 step 9).
+		return world.night.objective()
+	return Bearing.line(bearing)
+
+
+## Whether the line above the dock shows: it has words and no fight fades it.
+static func line_shows(text: String, fought: bool) -> bool:
+	return text != "" and not fought
 
 
 ## Where the hero is headed, looked at again now: the active lead, and the

@@ -120,7 +120,6 @@ func equip(uid: String) -> bool:
 	# Sela's cap on (PIX-197): the night moves on to the fires.
 	if owner.progression.prologue == Prologue.CAP and slot == "head":
 		owner.questing.prologue_on()
-		owner.message.emit(Prologue.objective(owner.progression.prologue, 0, owner.questing.first_skill_heals()))
 	return true
 
 
