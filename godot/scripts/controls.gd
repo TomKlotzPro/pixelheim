@@ -105,6 +105,43 @@ static func rebind(bindings: Dictionary, action: String, key: int) -> Dictionary
 	return next
 
 
+## The keys a screen takes for an action of its own, by name (PIX-569):
+## [its key, the bindable actions that screen takes too]. A footer names
+## one as "{key:sort}". Talk / interact bound to R took the pack's sort,
+## which had no other key.
+const PACK_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "interact", "inventory"]
+const SKILLS_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "interact", "skills"]
+const SAVES_ACTIONS := ["move_up", "move_down", "interact"]
+const OWN := {
+	"sort": [KEY_R, PACK_ACTIONS], "forget": [KEY_F, SKILLS_ACTIONS],
+	"duplicate": [KEY_D, SAVES_ACTIONS], "restore": [KEY_R, SAVES_ACTIONS],
+	"copy": [KEY_C, SAVES_ACTIONS], "paste": [KEY_V, SAVES_ACTIONS],
+}
+
+
+## The key a screen's own action answers to: its own, or, once one of the
+## screen's bindable actions has taken that, the key that action left (its
+## default), as a taken key swaps between two actions (`rebind`). Followed
+## on while that one is taken too: it ends on a key the screen has free,
+## since no own key is a default of the actions beside it (test_controls).
+static func own_key(name: String, bindings: Variant = null) -> int:
+	var bound: Dictionary = bindings if bindings is Dictionary else GameState.settings.bindings
+	var key: int = OWN[name][0]
+	var beside: Array = OWN[name][1]
+	for _step in beside.size():
+		var holders := beside.filter(func(action: String) -> bool: return key_for(action, bound) == key)
+		if holders.is_empty():
+			break
+		key = BINDABLE[holders[0]][1]
+	return key
+
+
+## Whether `event` presses a screen's own key (OWN).
+static func own_pressed(event: InputEvent, name: String) -> bool:
+	var key := event as InputEventKey
+	return key != null and key.pressed and not key.echo and key.physical_keycode == own_key(name)
+
+
 ## What the player's own keyboard calls each physical key (PIX-201): an
 ## AZERTY board's "Z" where a QWERTY board has "W". Learned from the keys
 ## pressed (a browser may not say), else asked of the system.
@@ -210,6 +247,8 @@ static func say(text: String, bindings: Variant = null) -> String:
 			out = out.replace(found.get_string(), PAD_NAMES[action])
 		elif BINDABLE.has(action):
 			out = out.replace(found.get_string(), key_label(key_for(action, bound)))
+		elif OWN.has(action):
+			out = out.replace(found.get_string(), key_label(own_key(action, bound)))
 		elif PAGE_KEYS.has(action):
 			out = out.replace(found.get_string(), key_label(PAGE_KEYS[action]))
 		elif action.begins_with("skill_") and int(action.substr(6)) in range(1, SKILL_KEYS.size() + 1):

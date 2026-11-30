@@ -296,6 +296,54 @@ func test_the_chosen_thing_is_kept_across_tabs_and_a_changed_list() -> void:
 	assert_eq(counter.selected, mini(at - 1, counter.rows.size() - 1), "the place, once the thing is gone")
 
 
+## PIX-569: with Talk / interact on R the pack's footer read "R equip / use
+## ... R sort" and R only ever took the sword off. Sort moves to E, the key
+## interact left, and the footer says so.
+func test_talk_bound_to_r_leaves_the_pack_its_sort() -> void:
+	var sorted := GameState.settings.pack_sort
+	GameState.settings.bindings = Controls.rebind({}, "interact", KEY_R)
+	Controls.apply(GameState.settings.bindings)
+	var pack := _open(InventoryScreen.new()) as InventoryScreen
+	await wait_process_frames(3)
+	var says := _says(pack.footer)
+	assert_eq(says[says.find("sort") - 1], "E", "sort under E")
+	assert_eq(says[says.find("equip / use") - 1], "R", "equip / use under R")
+	var press := func(key: Key) -> Callable:
+		var event := InputEventKey.new()
+		event.physical_keycode = key
+		event.pressed = true
+		return pack._command(event)
+	assert_eq(press.call(KEY_R), Callable(pack, "_primary"), "R equips and uses")
+	assert_eq(press.call(KEY_E), Callable(pack, "_sort"), "E sorts")
+	press.call(KEY_E).call()
+	assert_ne(GameState.settings.pack_sort, sorted, "and the pack is in its next order")
+	GameState.settings.pack_sort = sorted
+
+
+## PIX-572: the chest kept its choice by place. With no bread in the pack,
+## taking a loaf brought its "Store" row in over the "Take" rows, the place
+## lit that row, and the next E put the loaf back.
+func test_the_chests_choice_stays_on_the_loaf_taken() -> void:
+	GameState.settlement.house = {"owned": true, "storage": {"bread": 2, "potion_hp": 1}}
+	GameState.pack.items.erase("bread")
+	var chest := HomeScreen.new()
+	chest.mode = "storage"
+	_open(chest)
+	var take := "Take %s" % Catalog.item_name("bread")
+	var at := chest.rows.find_custom(func(row: Dictionary) -> bool: return row["label"] == take)
+	chest._select(at)
+	chest._command(_action("interact")).call()
+	assert_eq(GameState.pack.items.get("bread", 0), 1, "one loaf taken")
+	assert_eq(chest.selected, at + 1, "a row down, under the loaf's new Store row")
+	assert_eq(chest.rows[chest.selected]["label"], take, "Take Bread Loaf still chosen")
+	chest._command(_action("interact")).call()
+	assert_eq(GameState.pack.items.get("bread", 0), 2, "the next E takes the other")
+	assert_eq(GameState.settlement.house["storage"], {"potion_hp": 1})
+	assert_eq(chest.selected, mini(at + 1, chest.rows.size() - 1), "the row gone, the place it stood at")
+	chest._select(0)
+	assert_eq(chest.selected, 0, "and W/S choose by place as ever")
+
+
 func test_the_packs_craft_tab_offers_what_a_recipe_takes() -> void:
 	var pack := InventoryScreen.new()
 	pack.tab = InventoryScreen.TABS.size() - 1

@@ -20,6 +20,11 @@ const NOTE_SHARE := 0.45
 
 var rows: Array[Dictionary] = []
 var selected := 0
+## The chosen row's label (PIX-572, as ShopScreen._kept): a list that changes
+## under the choice keeps the thing chosen, not its place. The chest's "Take
+## Bread Loaf" slid a row down as the loaf's "Store" row came in over it, and
+## the next E put the loaf back. The place serves once the row is gone.
+var _kept := ""
 ## No row chosen yet, as it opens (PIX-486): the first E, or up or down, only
 ## chooses one, as a question's answers wait (PIX-215), so the E that read a
 ## talk at any pace funds, banks and answers nothing.
@@ -156,6 +161,7 @@ func _select(index: int) -> void:
 	if rows.is_empty():
 		return
 	selected = wrapi(index, 0, rows.size())
+	_kept = ""
 	resting = false
 	_refresh()
 
@@ -179,7 +185,10 @@ func _refresh() -> void:
 	intro.text = _intro()
 	# The rows first: the info may speak of the chosen one.
 	rows = _rows()
-	selected = clampi(selected, 0, maxi(0, rows.size() - 1))
+	var kept := rows.find_custom(func(row: Dictionary) -> bool: return row["label"] == _kept)
+	selected = kept if kept >= 0 else clampi(selected, 0, maxi(0, rows.size() - 1))
+	if not resting and not rows.is_empty():
+		_kept = rows[selected]["label"]
 	# Other words start at their top.
 	var words := _info()
 	if words != info.text:

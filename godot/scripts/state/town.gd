@@ -617,10 +617,21 @@ static func venture_outcome(stake: int, at: int) -> Dictionary:
 	return {"won": won, "payout": floori(stake * (1.6 if won else 0.4))}
 
 
+## A project's name inside a sentence (PIX-567), its capitals kept and its
+## article right: "Hilda's forge", "the inn and the homes", and `said` where
+## the name has none of its own ("the street lamps"). Lower-cased with its
+## article cut, Bram's line read "Have you seen the hilda's forge?".
+static func project_said(project_id: String) -> String:
+	var entry := project(project_id)
+	return String(entry.get("said", Text.mid(String(entry["name"]))))
+
+
 ## What still blocks a recruit from taking up their story: "tier" or "".
-## Their price is their quest now (PIX-148).
+## Their price is their quest now (PIX-148). One who names no age waits for
+## none (PIX-561: it was 1, from before the Ashes were an age of their own,
+## so in a new hero's Ashes Iva asked for her reeds and gave no quest).
 static func recruit_blocker(recruit: Dictionary, town_tier: int) -> String:
-	return "tier" if int(recruit.get("minTownTier", 1)) > town_tier else ""
+	return "tier" if int(recruit.get("minTownTier", 0)) > town_tier else ""
 
 
 ## The recruits who live in town now, with the perk each brings (PIX-148),

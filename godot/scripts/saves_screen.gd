@@ -102,12 +102,12 @@ func _open() -> void:
 	# Flowing onto a second line in a longer language, not past the window.
 	var actions := Layout.flow()
 	planks["continue"] = UiStyle.button(Text.t("Continue"), _continue, "{key:interact}")
-	planks["duplicate"] = UiStyle.button(Text.t("Duplicate"), _duplicate, "D")
+	planks["duplicate"] = UiStyle.button(Text.t("Duplicate"), _duplicate, "{key:duplicate}")
 	planks["delete"] = UiStyle.button(Text.t("Delete"), _delete, "X")
-	planks["copy"] = UiStyle.button(Text.t("Copy"), _copy, "C")
-	planks["paste"] = UiStyle.button(Text.t("Paste"), _paste, "V")
+	planks["copy"] = UiStyle.button(Text.t("Copy"), _copy, "{key:copy}")
+	planks["paste"] = UiStyle.button(Text.t("Paste"), _paste, "{key:paste}")
 	# Only while the chosen slot keeps a deleted hero.
-	planks["restore"] = UiStyle.button(Text.t("Bring back"), _restore, "R")
+	planks["restore"] = UiStyle.button(Text.t("Bring back"), _restore, "{key:restore}")
 	for plank: Button in planks.values():
 		actions.add_child(plank)
 	body.add_child(actions)
@@ -131,11 +131,11 @@ func _set_footer() -> void:
 	var acts := "X  delete      "
 	match _kind():
 		SaveSlots.HERO:
-			acts = "{key:interact}  continue      D  duplicate      X  delete      C  copy      V  paste      "
+			acts = "{key:interact}  continue      {key:duplicate}  duplicate      X  delete      {key:copy}  copy      {key:paste}  paste      "
 		SaveSlots.EMPTY:
-			acts = "V  paste      "
+			acts = "{key:paste}  paste      "
 			if not _slots[selected]["deleted"].is_empty():
-				acts += "R  bring back      "
+				acts += "{key:restore}  bring back      "
 	footer = UiStyle.refooted(self, footer, "{key:move_up}/{key:move_down}  choose      " + acts + "Esc  close")
 
 
@@ -154,19 +154,14 @@ func _command(event: InputEvent) -> Callable:
 	# nothing, it closes.
 	if pending != "" and _closes_on(event):
 		return _keep
-	var key := event as InputEventKey
-	if key != null and key.pressed and not key.echo:
-		match key.physical_keycode:
-			KEY_D:
-				return _duplicate
-			KEY_X:
-				return _delete
-			KEY_R:
-				return _restore
-			KEY_C:
-				return _copy
-			KEY_V:
-				return _paste
+	# X is Drop's on every screen, fixed; the others move when a rebind
+	# takes their key (PIX-569).
+	if event.is_action_pressed("drop"):
+		return _delete
+	var own := {"duplicate": _duplicate, "restore": _restore, "copy": _copy, "paste": _paste}
+	for name: String in own:
+		if Controls.own_pressed(event, name):
+			return own[name]
 	return Callable()
 
 
@@ -296,9 +291,10 @@ func _delete() -> void:
 			_clear_unread(slot["kind"])
 
 
-## "You deleted Hrafna. R brings them back, until another hero takes this slot."
+## "You deleted Hrafna. Press R to bring them back, until another hero takes
+## this slot.", R being wherever Bring back's key stands (PIX-569).
 static func _deleted_line(hero_name: String) -> String:
-	return Text.t("You deleted %s. R brings them back, until another hero takes this slot.") % hero_name
+	return Text.t("You deleted %s. Press %s to bring them back, until another hero takes this slot.") % [hero_name, Controls.shown("{key:restore}")]
 
 
 ## A save this version can't read asks twice before it goes (PIX-303): a

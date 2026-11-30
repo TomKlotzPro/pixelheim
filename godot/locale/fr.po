@@ -11541,8 +11541,8 @@ msgid "Harbourmaster Brin"
 msgstr "Brin le maître de port"
 
 #: assets/data/npcs.json
-msgid "Have you seen the {project}? Of course you have - you paid for it."
-msgstr "Vous avez vu le chantier « {project} » ? Évidemment - c'est vous qui l'avez payé."
+msgid "Have you seen {project}? Of course you have - you paid for it."
+msgstr "Vous avez vu {project} ? Évidemment - c'est vous qui avez payé."
 
 #: assets/data/npcs.json
 msgid "Herbs, reeds, shards - I pay full price for reagents. The wilds are a garden if you survive them."
@@ -11591,6 +11591,10 @@ msgstr "Je vends ce qui garde les soldats en vie."
 #: assets/data/npcs.json
 msgid "I still sell what keeps soldiers alive. Now there's a queue for it."
 msgstr "Je vends toujours ce qui garde les soldats en vie. Maintenant, on fait la queue."
+
+#: assets/data/npcs.json
+msgid "I walked past {project} three times this morning."
+msgstr "Trois fois que je passe devant {project}, ce matin."
 
 #: assets/data/npcs.json
 msgid "I wore the red cloak, once. Then they threw me in the cells for asking where the pay went."
@@ -12079,10 +12083,6 @@ msgstr "Les golems de pierre ont élu domicile dans la halle des wagonnets. Les 
 #: assets/data/npcs.json
 msgid "The yetis took the strongbox and left the furs. Even they know what's worth stealing."
 msgstr "Les yétis ont pris le coffre et laissé les fourrures. Même eux savent ce qui vaut la peine d'être volé."
-
-#: assets/data/npcs.json
-msgid "The {project}! I walked past it three times this morning."
-msgstr "{project} ! Trois fois que je passe devant, ce matin."
 
 #: assets/data/npcs.json
 msgid "Their captain sits on the north-east beach counting what isn't his. Someone ought to send him on his way."
@@ -17489,8 +17489,28 @@ msgid "rent rises: every till fills a tenth faster"
 msgstr "les loyers montent : chaque caisse se remplit un dixième plus vite"
 
 #: assets/data/town.json
+msgid "the cottage on the bend"
+msgstr "la maisonnette dans le méandre"
+
+#: assets/data/town.json
+msgid "the flower beds"
+msgstr "les parterres de fleurs"
+
+#: assets/data/town.json
 msgid "the inn honors its patron: rest costs half"
 msgstr "l'auberge honore son mécène : repos à moitié prix"
+
+#: assets/data/town.json
+msgid "the market stalls"
+msgstr "les étals du marché"
+
+#: assets/data/town.json
+msgid "the street lamps"
+msgstr "les réverbères"
+
+#: assets/data/town.json
+msgid "the thatched cottage"
+msgstr "la chaumière"
 
 #: assets/maps/interactables.json
 msgid "A black-rinded wheel, aged down here in the dark. It hums. Faintly, and slightly off-key."
@@ -18641,6 +18661,10 @@ msgid "Done: %d quests, the latest %s."
 msgstr "Terminées : %d quêtes, les dernières : %s."
 
 #: scripts/journal_screen.gd
+msgid "Done: 1 quest, %s."
+msgstr "Terminée : 1 quête, %s."
+
+#: scripts/journal_screen.gd
 msgid "FOLLOWING"
 msgstr "SUIVIE"
 
@@ -19401,8 +19425,8 @@ msgid "There's no save code to paste. On the other machine, choose the hero in S
 msgstr "Il n'y a pas de code de sauvegarde à coller. Sur l'autre machine, choisissez le héros dans Sauvegardes et appuyez sur C, puis appuyez sur V ici."
 
 #: scripts/saves_screen.gd
-msgid "You deleted %s. R brings them back, until another hero takes this slot."
-msgstr "Vous avez supprimé %s. R annule la suppression, tant qu'aucun autre héros ne prend cet emplacement."
+msgid "You deleted %s. Press %s to bring them back, until another hero takes this slot."
+msgstr "Vous avez supprimé %s. Appuyez sur %s pour annuler la suppression, tant qu'aucun autre héros ne prend cet emplacement."
 
 #: scripts/saves_screen.gd
 msgid "You'll go back to the title."

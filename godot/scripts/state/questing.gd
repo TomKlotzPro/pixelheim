@@ -38,10 +38,6 @@ func _init(state: GameStateScript) -> void:
 ## The quest a giver is about to offer (PIX-202): their next one not done,
 ## if it's untaken and open; {} otherwise. Its "accepted" line is their ask.
 func quest_on_offer(giver_id: String) -> Dictionary:
-	# A recruit waiting on a grown town asks nothing yet.
-	var recruit := Town.recruit(giver_id)
-	if not recruit.is_empty() and not owner.holdings.is_settled(giver_id) and Town.recruit_blocker(recruit, owner.town_tier()) == "tier":
-		return {}
 	for quest: Dictionary in Quests.for_giver(giver_id):
 		var entry: Dictionary = owner.progression.quests.get(quest["id"], {})
 		if entry.get("done", false):
@@ -57,8 +53,14 @@ func first_skill_heals() -> bool:
 	return not skills.is_empty() and skills[0]["kind"] == "heal"
 
 
-## Whether a quest may be offered yet (PIX-171): its "opensAfter" is met.
+## Whether a quest may be offered yet (PIX-171): its "opensAfter" is met,
+## and its giver isn't a recruit waiting on a grown town. The mark over a
+## head asks this too, so nobody wears a "!" with nothing to give (PIX-561).
 func quest_open(quest: Dictionary) -> bool:
+	var giver := String(quest.get("giver", ""))
+	var recruit := Town.recruit(giver)
+	if not recruit.is_empty() and not owner.holdings.is_settled(giver) and Town.recruit_blocker(recruit, owner.town_tier()) == "tier":
+		return false
 	return Quests.is_open(quest, owner.progression, owner.settlement)
 
 

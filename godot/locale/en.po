@@ -1018,8 +1018,8 @@ msgid "Fast travel to the gate drops you on the square - my post runs like a dre
 msgstr "Fast travel to the gate drops you on the square - my post runs like a dream."
 
 #: assets/data/npcs.json
-msgid "Have you seen the {project}? Of course you have - you paid for it."
-msgstr "Have you seen the {project}? Of course you have - you paid for it."
+msgid "Have you seen {project}? Of course you have - you paid for it."
+msgstr "Have you seen {project}? Of course you have - you paid for it."
 
 #: assets/data/npcs.json
 msgid "Herbs, reeds, shards - I pay full price for reagents. The wilds are a garden if you survive them."

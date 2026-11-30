@@ -301,6 +301,18 @@ func test_the_screen_offers_its_planks_and_keys() -> void:
 		event.physical_keycode = key
 		event.pressed = true
 		assert_true(screen._command(event).is_valid(), OS.get_keycode_string(key))
+	# PIX-569: with Talk / interact on R, R continues and Bring back is E's.
+	var bound: Dictionary = GameState.settings.bindings
+	GameState.settings.bindings = Controls.rebind({}, "interact", KEY_R)
+	Controls.apply(GameState.settings.bindings)
+	var moved := InputEventKey.new()
+	moved.pressed = true
+	moved.physical_keycode = KEY_R
+	assert_eq(screen._command(moved), Callable(screen, "_continue"))
+	moved.physical_keycode = KEY_E
+	assert_eq(screen._command(moved), Callable(screen, "_restore"))
+	GameState.settings.bindings = bound
+	Controls.apply(bound)
 	# An empty slot's planks for a hero stand dim; Paste still takes a code.
 	screen._select(1)
 	assert_true(screen.planks["continue"].disabled)

@@ -267,7 +267,9 @@ func _quests() -> void:
 		var last: Array[String] = []
 		for quest: Dictionary in kept.slice(maxi(0, kept.size() - 3)):
 			last.append(quest["name"])
-		list.add_child(Layout.wrapped(UiStyle.label(Text.t("Done: %d quests, the latest %s.") % [kept.size(), ", ".join(last)], 14, UiStyle.FADED), ROW_TEXT))
+		# One quest is no "1 quests" (PIX-567).
+		var done := Text.t("Done: 1 quest, %s.") % last[0] if kept.size() == 1 else Text.t("Done: %d quests, the latest %s.") % [kept.size(), ", ".join(last)]
+		list.add_child(Layout.wrapped(UiStyle.label(done, 14, UiStyle.FADED), ROW_TEXT))
 	column.add_child(_rule())
 	# Two lines, always (three of the big type): the list keeps its height
 	# as the choice moves, so the row scrolled into view stays in view.

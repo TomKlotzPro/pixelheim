@@ -219,8 +219,8 @@ func test_the_faced_villager_wins_then_any_neighbor() -> void:
 func test_the_town_talks_about_the_last_deed() -> void:
 	var bram := Npcs.by_id("villager_bram", [])
 	assert_eq(Npcs.reaction(bram, {}), "")
-	var line := Npcs.reaction(bram, {"kind": "project", "project": "well"})
-	assert_string_contains(line, "well")
+	var line := Npcs.reaction(bram, {"kind": "project", "project": "the well"})
+	assert_string_contains(line, " the well")
 	assert_eq(Npcs.reaction(Npcs.by_id("elder", []), {"kind": "hunt", "beast": "Old Greymaw"}), "")
 	assert_eq(Npcs.reaction(Npcs.by_id("town_cat", []), {"kind": "hunt", "beast": "Old Greymaw"}), "", "the cat doesn't care")
 

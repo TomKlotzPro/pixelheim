@@ -238,6 +238,7 @@
         {
           "id": "street_lamps",
           "name": "Street lamps",
+          "said": "the street lamps",
           "blurb": "Torches along Upper Street and by the square, so the night has edges.",
           "cost": {
             "gold": 150,
@@ -281,6 +282,7 @@
         {
           "id": "market_stalls",
           "name": "Market stalls",
+          "said": "the market stalls",
           "blurb": "Two stalls on the square, and somewhere to haggle.",
           "cost": {
             "gold": 250,
@@ -314,6 +316,7 @@
         {
           "id": "thatch_cottage",
           "name": "A thatched cottage",
+          "said": "the thatched cottage",
           "blurb": "A new roof by the river walk, for whoever comes next.",
           "cost": {
             "gold": 400,
@@ -694,6 +697,7 @@
         {
           "id": "moss_cottage",
           "name": "A cottage on the bend",
+          "said": "the cottage on the bend",
           "blurb": "Mossy roofs on the river's bend. Builders whistle now.",
           "cost": {
             "gold": 700,
@@ -902,6 +906,7 @@
         {
           "id": "flower_beds",
           "name": "Flower beds",
+          "said": "the flower beds",
           "blurb": "Flowers around the square. Nobody needed them. Everybody loves them.",
           "cost": {
             "gold": 1200,

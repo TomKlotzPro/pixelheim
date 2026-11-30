@@ -32,6 +32,37 @@ func test_a_swap_names_the_action_it_takes_the_key_from() -> void:
 	assert_eq(Controls.taken_from({}, "move_left", KEY_A), "", "its own key is no swap")
 
 
+## PIX-569: Talk / interact bound to R took the pack's sort, a raw R with no
+## other key (the footer read "R equip / use ... R sort"). A screen's own key
+## moves to the key the action left, as two actions swap, and on again while
+## that one is taken too.
+func test_a_screens_own_key_moves_when_a_rebind_takes_it() -> void:
+	assert_eq(Controls.own_key("sort", {}), KEY_R)
+	var bound := Controls.rebind({}, "interact", KEY_R)
+	assert_eq(Controls.own_key("sort", bound), KEY_E, "sort takes the key interact left")
+	assert_eq(Controls.say("{key:interact} / {key:sort}", bound), "R / E", "and a footer names both")
+	assert_eq(Controls.own_key("restore", bound), KEY_E, "the Saves' R the same")
+	assert_eq(Controls.own_key("sort", Controls.rebind(bound, "move_up", KEY_E)), KEY_W, "on to the next key left")
+	assert_eq(Controls.own_key("sort", Controls.rebind({}, "inventory", KEY_R)), KEY_I, "the pack's own closing key counts")
+	# D and C are Move right's and Stats': the Saves take neither action,
+	# so their D and C stay until one of the Saves' own actions takes them.
+	assert_eq(Controls.own_key("duplicate", {}), KEY_D)
+	assert_eq(Controls.own_key("copy", {}), KEY_C)
+	assert_eq(Controls.own_key("duplicate", Controls.rebind({}, "interact", KEY_D)), KEY_E)
+	assert_eq(Controls.own_key("copy", Controls.rebind({}, "move_down", KEY_C)), KEY_S)
+
+
+## What own_key leans on: it ends on a key the screen has free only if no own
+## key is a default of the actions beside it; and an own key is one a
+## rebind can take (a fixed one, X, needs no moving).
+func test_no_own_key_is_a_default_of_the_actions_beside_it() -> void:
+	for name: String in Controls.OWN:
+		var key: int = Controls.OWN[name][0]
+		assert_eq(Controls.fixed_use(key), "", "%s: a key a rebind can take" % name)
+		for action: String in Controls.OWN[name][1]:
+			assert_ne(int(Controls.BINDABLE[action][1]), key, "%s beside %s" % [name, action])
+
+
 func test_the_input_map_holds_primaries_alternates_and_the_pad() -> void:
 	Controls.apply({"move_up": KEY_Z})
 	var keys := InputMap.action_get_events("move_up").filter(func(e: InputEvent) -> bool: return e is InputEventKey).map(

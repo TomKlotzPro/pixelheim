@@ -923,8 +923,8 @@
   ],
   "reactions": {
     "project": [
-      "Have you seen the {project}? Of course you have - you paid for it.",
-      "The {project}! I walked past it three times this morning."
+      "Have you seen {project}? Of course you have - you paid for it.",
+      "I walked past {project} three times this morning."
     ],
     "settler": [
       "{settler} moved in! Pixelheim is filling up again.",

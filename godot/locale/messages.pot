@@ -11541,7 +11541,7 @@ msgid "Harbourmaster Brin"
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Have you seen the {project}? Of course you have - you paid for it."
+msgid "Have you seen {project}? Of course you have - you paid for it."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -11590,6 +11590,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I still sell what keeps soldiers alive. Now there's a queue for it."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I walked past {project} three times this morning."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12078,10 +12082,6 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "The yetis took the strongbox and left the furs. Even they know what's worth stealing."
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "The {project}! I walked past it three times this morning."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -17489,7 +17489,27 @@ msgid "rent rises: every till fills a tenth faster"
 msgstr ""
 
 #: assets/data/town.json
+msgid "the cottage on the bend"
+msgstr ""
+
+#: assets/data/town.json
+msgid "the flower beds"
+msgstr ""
+
+#: assets/data/town.json
 msgid "the inn honors its patron: rest costs half"
+msgstr ""
+
+#: assets/data/town.json
+msgid "the market stalls"
+msgstr ""
+
+#: assets/data/town.json
+msgid "the street lamps"
+msgstr ""
+
+#: assets/data/town.json
+msgid "the thatched cottage"
 msgstr ""
 
 #: assets/maps/interactables.json
@@ -18641,6 +18661,10 @@ msgid "Done: %d quests, the latest %s."
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "Done: 1 quest, %s."
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "FOLLOWING"
 msgstr ""
 
@@ -19401,7 +19425,7 @@ msgid "There's no save code to paste. On the other machine, choose the hero in S
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "You deleted %s. R brings them back, until another hero takes this slot."
+msgid "You deleted %s. Press %s to bring them back, until another hero takes this slot."
 msgstr ""
 
 #: scripts/saves_screen.gd
