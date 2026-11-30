@@ -44,6 +44,30 @@ func test_the_world_runs_when_the_last_screen_closes() -> void:
 	assert_false(get_tree().paused, "the last one let go")
 
 
+## PIX-571: closed from inside a physics tick (a key play.py presses on a
+## screen a preset opened between two ticks), the world ran again mid-tick
+## and the physics server stepped on queries left from before the pause:
+## « p_elem->_root » (self_list.h:46) in the console. From a tick the world
+## runs again at the frame; a screen that took hold meanwhile keeps it.
+func test_the_world_never_runs_again_inside_a_physics_tick() -> void:
+	var screen := _screen()
+	await get_tree().physics_frame
+	assert_true(Engine.is_in_physics_frame())
+	screen.close()
+	assert_true(get_tree().paused, "not inside the tick")
+	await get_tree().process_frame
+	assert_false(get_tree().paused, "at the frame")
+	var first := _screen()
+	await get_tree().physics_frame
+	first.close()
+	var second := _screen()
+	await get_tree().process_frame
+	assert_true(get_tree().paused, "a screen opened meanwhile still holds the world")
+	second.close()
+	await get_tree().process_frame
+	assert_false(get_tree().paused)
+
+
 func test_closing_twice_lets_go_once() -> void:
 	var before := Screen.holds()
 	var first := _screen()

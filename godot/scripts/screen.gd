@@ -332,12 +332,29 @@ func _let_go() -> void:
 	_holding = false
 	_holds = maxi(0, _holds - 1)
 	if _holds == 0:
-		get_tree().paused = false
+		# Never inside a physics tick (PIX-571): a pause begun between two
+		# ticks leaves the moving bodies on the physics server's list of
+		# queries to answer, which only a running server empties, at a tick's
+		# start; run again mid-tick, it steps on them a second time and the
+		# console says « p_elem->_root » (self_list.h:46). So from a tick (a
+		# key play.py presses on a screen a preset opened) the world runs
+		# again at the frame, before the next tick.
+		if Engine.is_in_physics_frame():
+			if not get_tree().process_frame.is_connected(Screen._run_on):
+				get_tree().process_frame.connect(Screen._run_on, CONNECT_ONE_SHOT)
+		else:
+			get_tree().paused = false
 		# What was done in the screens is kept now (PIX-200), a moment the
 		# quill shows (PIX-302 step 4): saved again even when the autosave
 		# kept it while they were open, so leaving after a change shows it.
 		if GameState.dirty or GameState.changes != _changes_at:
 			GameState.save_now()
+
+
+## The world runs again, unless a screen took hold since (_let_go).
+static func _run_on() -> void:
+	if _holds == 0:
+		(Engine.get_main_loop() as SceneTree).paused = false
 
 
 ## Freed without closing (the scene reloading under it): its hold goes too.
