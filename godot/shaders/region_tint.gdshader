@@ -246,6 +246,31 @@ vec4 region_tone(vec2 at) {
 	return texture(tint_map, texel * CELL / map_pixels);
 }
 
+// A paved road under the snow (PIX-521, `snow_road`: the Frostgate's
+// cobbles): Shade's dirt shows past the stones' cells and whitens to a bank
+// of snow along them, but two dithers crossed it, a checker of noise along
+// both sides of the path: his dirt's own into his grass at its far edge,
+// and by the stones the tone's seam, the road's tone and the snow's read
+// through the Bayer jitter (tone_read). The bank is drawn again to the
+// road's own field (road_shape.gdshaderinc): snow up to the dirt's edge, in
+// its own cell's tone whole, and along the edge small tufts,
+// SNOW_TUFT_WIDE pixels each and up to SNOW_TUFT_DEEP out, as the Medieval
+// Age's snow patches end; past them the open snow.
+uniform bool snow_road = false;
+const float SNOW_TUFT_WIDE = 3.0;
+const float SNOW_TUFT_DEEP = 2.0;
+
+// How far past the bank's edge the art pixel at map pixel `p` lies, in
+// pixels (under 0: on the bank), the edge tufted.
+float snow_bank(vec2 p) {
+	vec3 field = road_field(p);
+	float out_px = (ROAD_GROUND_EDGE - field.x) / max(length(field.yz), 0.002);
+	// A tuft runs along the edge: across the field's slope.
+	float along = abs(field.y) > abs(field.z) ? p.y : p.x;
+	float tuft = floor(hash(vec2(floor((along + dot(map_origin, vec2(1.0))) / SNOW_TUFT_WIDE), 5.21)) * (SNOW_TUFT_DEEP + 1.0));
+	return out_px - tuft + 0.5;
+}
+
 #include "res://shaders/inland_water.gdshaderinc"
 
 // The swell's beat at `px` (plane pixels): one wash a TAU, each stretch of
@@ -379,6 +404,22 @@ void fragment() {
 		base.rgb = ground_patches(base.rgb, level);
 	}
 	bool toned = kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && is_dirt(base.rgb));
+	// A paved road's bank of snow (PIX-521): his dirt on it, his grass past
+	// it, whichever his dither drew there.
+	if (snow_road && toned && !water && (grass || is_dirt(base.rgb))) {
+		vec2 p = floor(world_pos) + 0.5 - map_origin;
+		bool banked = snow_bank(p) < 0.0;
+		if (banked == grass) {
+			grass = !banked;
+			level = grass ? patch_level(floor(world_pos)) : 0;
+			base.rgb = grass ? ground_patches(ROAD_INKS[0], level) : ROAD_INKS[5];
+		}
+		if (banked) {
+			// One dirt, in the tone of the cell it lies on, at its middle.
+			base.rgb = ROAD_INKS[5];
+			tint.rgb = texture(tint_map, (floor((p - mask_origin) / CELL) + 0.5) * CELL / map_pixels).rgb;
+		}
+	}
 	if (toned && !water && !puddle) {
 		float luma = dot(base.rgb, vec3(0.299, 0.587, 0.114));
 		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, strength);
