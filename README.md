@@ -60,7 +60,7 @@ A dragon burned Pixelheim in one night, and you - the courier who came up the ro
 You need [Godot 4.7](https://godotengine.org/download) on your `PATH` (and Python 3 for the art fetch).
 
 ```bash
-scripts/fetch-private-art.sh   # once: the paid art, from the private assets repo (below)
+scripts/fetch-private-art.sh   # first, once: the paid art the game requires, from the private assets repo (below)
 godot --path godot             # play (or open godot/ in the Godot editor)
 ```
 
@@ -76,7 +76,7 @@ python3 godot/tools/vignettes.py <pixelheim-assets checkout>  # re-lift Shade's 
 python3 godot/tools/mapgen.py                                 # maps from their sketches in godot/maps-src/
 ```
 
-**Paid art.** The town's houses, props and rooms use Shade's paid _Puny World Medieval Age_ pack, and the item, skill and ailment icons come from his paid icon packs (with his free CC0 ones); the town's farm animals are ninth-jedi's paid _Farm Animals_ (`retro-rpg/ninth-jedi/farm-animals/`, none drawn without it). None of the paid art may be redistributed, so it lives in the private `TomKlotzPro/pixelheim-assets` repository (`retro-rpg/shade/`). `scripts/fetch-private-art.sh` installs it with your GitHub login, and the deploy fetches it with a read-only deploy key. Without it the game still runs on Shade's free art alone: the town's houses, props and paid icons are missing (its street lamps, drawn in his palette in code, still stand), and the rooms are built from his free dungeon and world sheets, their walls, floors, doors, windows, stairs and the furniture that has a free likeness (a harness run's `cc0` holds the pack back to check it).
+**Paid art.** The town's houses, props and rooms use Shade's paid _Puny World Medieval Age_ pack, and the item, skill and ailment icons come from his paid icon packs (with his free CC0 ones); the town's farm animals are ninth-jedi's paid _Farm Animals_ (`retro-rpg/ninth-jedi/farm-animals/`). None of the paid art may be redistributed, so it lives in the private `TomKlotzPro/pixelheim-assets` repository (`retro-rpg/shade/`). `scripts/fetch-private-art.sh` installs it with your GitHub login, and the deploy fetches it with a read-only deploy key. The game requires it (PIX-558): every build players get has it, so a checkout without it stops at boot and names the script.
 
 More on the Godot project - the save format, the screenshot harness, the release flows, web export - in [`godot/README.md`](godot/README.md).
 

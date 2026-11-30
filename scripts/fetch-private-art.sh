@@ -17,9 +17,9 @@
 #   scripts/fetch-private-art.sh            clones the repo (your GitHub login)
 #   scripts/fetch-private-art.sh <checkout> uses a checkout already made (CI)
 #
-# Without it the game still runs on Shade's free art alone: the town's
-# houses, props and paid icons are missing (collision is the same), and
-# every sound and track is the game's own.
+# The game requires them (PIX-558): without them it stops at boot and names
+# this script (godot/scripts/paid_art.gd). godot/tools/paid_art.sh links
+# them into an agent's worktree from the main checkout.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
