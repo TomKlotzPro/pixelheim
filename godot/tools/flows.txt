@@ -433,7 +433,9 @@ ash-beam-east | --prologue 3 --at 65,12 --walk l,l,l,l,l,l,l,l --lang en | cell=
 ash-line | --prologue 6 --at 40,8 --wait 3 --lang en | night=6 mobs=2 nightline=shown fight | story combat night
 ash-line-embers | --prologue 9 --at 38,23 --keys a,j,wait,wait --lang en | night=9 mobs=3 nightline=shown fight | story combat night
 ash-roll | --prologue 6 --at 40,8 --keys shift --lang en | night=3 mobs=2 nightline=shown plate=A roll like that slips their teeth\. Someone is calling from Upper Street\. | story combat night
+ash-roll-fr | --prologue 6 --at 40,8 --keys shift --lang fr | night=3 mobs=2 plate=Une roulade pareille, et leurs crocs mordent le vide\. Quelqu'un appelle depuis la Grand-Rue\. | story combat night lang
 ash-skill | --prologue 9 --at 38,23 --keys 1 --lang en | night=5 mobs=3 nightline=shown fight plate=Your skill answers the fire\. Maren is waiting at the shrine\. | story combat night
+ash-skill-fr | --prologue 9 --at 38,23 --keys 1 --lang fr | night=5 mobs=3 plate=Votre compétence répond au feu\. Maren attend au sanctuaire\. | story combat night lang
 ash-mend-idle | --prologue 9 --at 38,23 wounded --role cleric --keys 1 --lang en | hp=28 night=9 mobs=3 | story combat night
 ash-mend | --prologue 9 --at 38,23 wounded --role cleric --keys a,j,wait,wait,1 --lang en | night=5 mobs=3 plate=Your skill answers the fire\. Maren is waiting at the shrine\. | story combat night
 ash-potion | --prologue 6 --at 40,8 wounded --role warrior --keys i,e --lang en | hp=35 open=inventory_screen night=6 hero=warrior:.*:rusty_sword | story screen night
@@ -1326,6 +1328,7 @@ fit-bounty | --map town --at 43,22 --hunted tidecaller,seam_warden --keys w,e ov
 # it, up from the first round to the last line shown, past the skills' lines
 # a pad has nothing on yet.
 dock-menu | --map town --level 8 dockmenu --lang fr | dockmenu=inventory,map,stats,skills,codex,journal fits | screen lang
+dock-menu-en | --map town --level 8 dockmenu --lang en | dockmenu=inventory,map,stats,skills,codex,journal fits | screen lang
 dock-menu-steer | --map town --level 8 --keys back,pad_up,pad_up | dockmenu=inventory,map,stats,skills,\[codex\],journal fits | screen
 # A full screen puts the HUD aside, so none of its words stands on the dock,
 # the clock or the quill (PIX-346: overflow counts them too): the screens

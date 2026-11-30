@@ -1362,9 +1362,7 @@ func _process(delta: float) -> void:
 		var phase: float = fly[2]
 		node.position = fly[1] + Vector2(sin(clock * 0.5 + phase) * 14, sin(clock * 0.8 + phase * 2.0) * 6)
 		node.modulate.a = clampf(sin(clock * 1.7 + phase * 3.0) * 1.5, 0.0, 1.0)
-	# No one walks the street without Shade's paid pack.
-	if watchman != null:
-		_watch(delta)
+	_watch(delta)
 	_fly(delta)
 
 

@@ -57,12 +57,16 @@ main=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
 for path in "${PAID[@]}"; do
 	[[ -e $path ]] && continue
 	if [[ $main != "$PWD" && -e $main/$path ]]; then
-		ln -s "$main/$path" "$path"
-		echo "linked $path from $main"
+		# A copy, not a link (PIX-558 review): a worktree's import rewrote the
+		# main checkout's .import files through a link, and parallel agents
+		# raced on them. cp -c clones on APFS, so it costs nothing.
+		mkdir -p "$(dirname "$path")"
+		cp -cR "$main/$path" "$path" 2>/dev/null || cp -R "$main/$path" "$path"
+		echo "copied $path from $main"
 	elif [[ $main == "$PWD" ]]; then
 		echo "no $path: running scripts/fetch-private-art.sh" >&2
 		bash scripts/fetch-private-art.sh
-		echo "linked $path (fetched)"
+		echo "fetched $path"
 	else
 		echo "no $path here or in $main: run scripts/fetch-private-art.sh there (the game needs the paid packs)" >&2
 		exit 1
