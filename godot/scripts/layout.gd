@@ -360,6 +360,34 @@ static func wrapped(label: Label, width: float) -> Label:
 	return label
 
 
+## `text` for `label`, each line that starts with spaces wrapped here to the
+## label's width with those spaces before every line it runs to (PIX-571: a
+## recipe's "picked from..." hint, indented under its making, came back to
+## the card's edge where the label wrapped it, and read as a line of its
+## own). A label has no hanging indent, so the breaks are put in by hand.
+static func hanging(label: Label, text: String) -> String:
+	var font := label.get_theme_font("font")
+	var px := label.get_theme_font_size("font_size")
+	var room := label.custom_minimum_size.x - SLACK
+	var out: PackedStringArray = []
+	for line in text.split("\n"):
+		var words := line.lstrip(" ")
+		var indent := line.substr(0, line.length() - words.length())
+		if indent == "" or room <= 0.0:
+			out.append(line)
+			continue
+		var run := ""
+		for word in words.split(" "):
+			var longer := word if run == "" else run + " " + word
+			if run != "" and font.get_string_size(indent + longer, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > room:
+				out.append(indent + run)
+				run = word
+			else:
+				run = longer
+		out.append(indent + run)
+	return "\n".join(out)
+
+
 ## `label` on one line that gives way (PIX-298): it takes what its row
 ## leaves it, and words that run longer end in an ellipsis instead of
 ## widening the row past its page.

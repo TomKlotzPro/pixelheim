@@ -129,7 +129,7 @@ func test_the_last_project_of_an_age_raises_the_town() -> void:
 	state.settlement.settlers.append("settler_iva")
 	state.pack.gold = 5000
 	state.pack.items.merge({"marsh_reed": 8, "wolf_pelt": 2})
-	assert_eq(state.holdings.fund_project("street_lamps"), "Street lamps: built. Walk outside and see.")
+	assert_eq(state.holdings.fund_project("street_lamps"), "Street lamps: built. Go and see.")
 	assert_eq(state.pack.items["marsh_reed"], 5)
 	assert_eq(state.town_tier(), 1, "one of three")
 	state.holdings.fund_project("market_stalls")

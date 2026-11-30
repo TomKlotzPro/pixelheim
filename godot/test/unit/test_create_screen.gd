@@ -179,8 +179,9 @@ func test_the_hero_shown_is_the_hero_who_starts() -> void:
 	assert_eq(screen.starting_look("ranger")["attack"], "bow", "the role's own weapon")
 
 
-## Six stats, each an icon (or its short name where it has none), pips
-## lit against the roster's best, its number, and its name in the tooltip.
+## Six stats, each an icon, the short name the Stats sheet uses (PIX-571:
+## the bars had a picture each and no word), pips lit against the roster's
+## best, its number, and its name in full in the tooltip.
 func test_each_stat_has_its_icon_pips_number_and_name() -> void:
 	_open()
 	screen._pick_role(screen.ROLES.find("warrior"))
@@ -194,8 +195,10 @@ func test_each_stat_has_its_icon_pips_number_and_name() -> void:
 		assert_true(art is TextureRect or art is Label, "an icon first, or its short name")
 		if art is TextureRect:
 			assert_not_null((art as TextureRect).texture, "icons.json names it and it's here")
-		assert_eq(cell.get_child(1).get_child_count(), screen.PIPS)
-	assert_eq((cells[0].get_child(2) as Label).text, "42", "the number")
+		assert_eq(cell.get_child(-2).get_child_count(), screen.PIPS)
+	var names: Array = cells.map(func(cell: Control) -> String: return (cell.find_children("*", "Label", false, false)[0] as Label).text)
+	assert_eq(names, ["HP", "EN", "STR", "INT", "DEX", "DEF"], "each bar named")
+	assert_eq((cells[0].get_child(-1) as Label).text, "42", "the number")
 	screen._pick_role(screen.ROLES.find("mage"))
 	assert_eq(_stat_cells()[1].tooltip_text, "Mana", "a mage's is mana")
 	# Each pool against its own kind's best: the most energy fills them all, though a mage has more mana.
@@ -204,7 +207,7 @@ func test_each_stat_has_its_icon_pips_number_and_name() -> void:
 		if Catalog.role(role)["resource"] != "mana" and (best == "" or int(Catalog.role(role)["baseStats"]["maxMp"]) > int(Catalog.role(best)["baseStats"]["maxMp"])):
 			best = role
 	screen._pick_role(screen.ROLES.find(best))
-	var lit: Array = _stat_cells()[1].get_child(1).get_children().filter(func(pip: ColorRect) -> bool: return (pip.get_child(0) as ColorRect).color == UiStyle.BRASS)
+	var lit: Array = _stat_cells()[1].get_child(-2).get_children().filter(func(pip: ColorRect) -> bool: return (pip.get_child(0) as ColorRect).color == UiStyle.BRASS)
 	assert_eq(lit.size(), screen.PIPS, "the most energy lights every pip")
 
 

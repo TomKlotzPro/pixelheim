@@ -391,7 +391,7 @@ func _fill_legend(home: bool) -> void:
 	if not painting.post_cells().is_empty():
 		marks.append([Painting.POST, "Post", Swatch.POST])
 	if painting.forgetter_cell() != Bearing.NOWHERE:
-		marks.append([Painting.FORGETTER, "Forgetting"])
+		marks.append([Painting.FORGETTER, "Hessa's shrine"])
 	# The goal and the main story behind it as the page draws them, diamonds
 	# (PIX-253 step 2).
 	if painting.goal_cell() != Bearing.NOWHERE:
