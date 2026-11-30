@@ -2177,6 +2177,10 @@ msgid "A PROPER BEGINNING: a new hero no longer just appears in town. You are a 
 msgstr "UN VRAI COMMENCEMENT : un nouveau héros n'apparaît plus simplement en ville. Vous êtes un messager qui porte une lettre à l'Ancienne Maren, et vous arrivez par la route la nuit où Pixelheim brûle"
 
 #: assets/data/changelog.json
+msgid "A Quiet Start"
+msgstr "Un début tranquille"
+
+#: assets/data/changelog.json
 msgid "A REAL VILLAGE: the dirt road from the north gate opens into a paved square held by the shrine - market pockets, scalloped corners, the old well off its SW edge - with Main Street up top and a south lane serving every door"
 msgstr "UN VRAI VILLAGE : le chemin de terre venu de la porte nord débouche sur une place pavée gardée par le sanctuaire - recoins de marché, angles festonnés, le vieux puits près de son bord sud-ouest - avec la rue principale en haut et une ruelle au sud qui dessert chaque porte"
 
@@ -3147,6 +3151,10 @@ msgstr "Les entrées de grotte sont encadrées et éclairées de torches, la por
 #: assets/data/changelog.json
 msgid "Centered"
 msgstr "Centré"
+
+#: assets/data/changelog.json
+msgid "Changing the language from the pause menu at night keeps the night: no flash of daylight"
+msgstr "Changer de langue depuis le menu pause la nuit garde la nuit : plus d'éclair de plein jour"
 
 #: assets/data/changelog.json
 msgid "Character creation got the mirror-and-ledger treatment: your hero marches in place while stat bars compare every class at a glance"
@@ -5293,6 +5301,10 @@ msgid "Now and then a shower is a thunderstorm: heavier slanted rain, a darker s
 msgstr "De temps en temps, une averse tourne à l'orage : pluie plus drue et oblique, ciel plus sombre, vent plus fort dans les arbres"
 
 #: assets/data/changelog.json
+msgid "Numbers and words floating over the world hide behind an open screen and rise on when it closes, never showing through its header"
+msgstr "Les nombres et les mots qui flottent au-dessus du monde se cachent derrière un écran ouvert et reprennent quand il se ferme, sans jamais transparaître à travers son en-tête"
+
+#: assets/data/changelog.json
 msgid "OLD GEAR BACK TO THE FORGE: Hilda's new Salvage tab breaks a piece down into half of what it was made of (or ember shards), and from Smithing 8 her Reforge tab rolls a piece's rarity again - never down - with fresh bonus stats"
 msgstr "LE VIEIL ÉQUIPEMENT RETOURNE À LA FORGE : le nouvel onglet Démonter de Hilda démonte une pièce en la moitié de ses matériaux (ou en éclats de braise), et dès Forge 8 son onglet Reforger relance la rareté d'une pièce - jamais à la baisse - avec de nouvelles caractéristiques bonus"
 
@@ -5467,6 +5479,10 @@ msgstr "Sur le web, le jeu démarre environ trois fois plus vite : il charge 2
 #: assets/data/changelog.json
 msgid "On the web the title plays its orchestral theme within a second or two: its track arrives first, ahead of the rest of the music"
 msgstr "Sur le web, l'écran titre joue son thème orchestral en une seconde ou deux : sa musique arrive en premier, avant le reste"
+
+#: assets/data/changelog.json
+msgid "On the web the title waits a breath in silence for its orchestral theme, which fades in: no more flash of the old tune at launch"
+msgstr "Sur le web, l'écran titre attend un instant en silence son thème orchestral, qui monte en fondu : plus d'éclat de l'ancien air au lancement"
 
 #: assets/data/changelog.json
 msgid "On the web, the music now also fades out softly when a scene takes you somewhere new (the dawn after the Night of Ash, the morning after the Night of Bells, the ending) and when Lantern Night or a new building redraws the village, instead of stopping dead"

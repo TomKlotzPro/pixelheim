@@ -152,6 +152,9 @@ func _open() -> void:
 	shade.position = -offset
 	shade.size = Touch.view_size(self)
 	add_child(shade)
+	# Its own dark, not dim()'s: what floats over the world goes as it comes
+	# up (PIX-562: the killing blow's number and its coins hung under it).
+	_show_floats(false)
 
 	rays = Node2D.new()
 	rays.position = STAGE_AT + Vector2(0, -12 * SCALE)

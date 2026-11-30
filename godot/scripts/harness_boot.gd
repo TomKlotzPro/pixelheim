@@ -125,6 +125,7 @@ static func _reboot(tree: SceneTree) -> void:
 	Screen._changes_at = 0
 	Screen._shown.clear()
 	Screen._asides = 0
+	Screen._dims = 0
 	Screen._hud_layer = null
 	Screen._hud_showed = true
 	# A launch has no tween running (the scene's went with it).
