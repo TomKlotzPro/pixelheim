@@ -159,6 +159,8 @@ static func _ground_layers(view: MapView) -> Node2D:
 		water.set_shader_parameter("sand_map", view.kept.sand_map)
 		water.set_shader_parameter("sand_origin", Vector2.ONE * -SandShape.RING * TILE)
 		water.set_shader_parameter("sand_texels", Vector2(view.kept.sand_map.get_size()))
+	# The Reach's marsh patches end on a shore of their own (PIX-571).
+	water.set_shader_parameter("mire_patches", view.data.id in PunyTerrain.MIRE_PATCHES)
 	water.set_shader_parameter("water_life", true)
 	# And the open ground has its patches, drifts, murk and puddles (PIX-305).
 	water.set_shader_parameter("ground_life", true)

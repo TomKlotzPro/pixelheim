@@ -539,6 +539,9 @@ ground-ash | --map overworld --at 30,15 | map=overworld cell=\(30, 15\) tone=ton
 ground-road | --map overworld --at 30,11 | map=overworld cell=\(30, 11\) tone=none | field
 ground-fringe | --map overworld --at 69,9 | map=overworld cell=\(69, 9\) tone=fringe | field
 ground-mire | --map mirefen --at 30,20 | map=mirefen detail=2[0-9]{2} tone=mire | field
+# A marsh patch on the Reach (PIX-571): the mire's tone on its cells, and
+# reeds standing thick in it (the Reach's small things, a few more).
+ground-fen | --map overworld --at 8,36 | map=overworld cell=\(8, 36\) detail=3[0-9]{2} tone=mire | field
 ground-snow | --map frostgate --at 14,40 | map=frostgate detail=1[0-9]{2} tone=tone | field
 ground-line | --map overworld --at 93,33 seamless --walk r,r,r fades | map=deepwood change=seamless detail=[4-9][0-9] | field travel
 # Ice drawn frozen wherever it lies (PIX-398, frozen=): the Frostgate's lake

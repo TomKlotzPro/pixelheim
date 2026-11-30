@@ -42,6 +42,10 @@ const DETAIL := {
 	"grass": [10, ["tuft", "tuft", "tuft_small", "tuft_small", "clover", "clover", "flowers_white", "flowers_yellow", "flowers_red", "flowers_blue", "pebbles"]],
 	"snow": [7, ["pebbles", "pebbles", "twig", "tuft_small"]],
 	"marsh": [12, ["reeds", "reeds", "sedge", "sedge", "tuft_small"]],
+	# A marsh patch among the Reach's grass (PIX-571: `fen`, marsh in the
+	# Reach's own marsh region): forty cells must read as marsh with no mire
+	# round them, so reeds and sedge stand thick in it.
+	"fen": [45, ["reeds", "reeds", "reeds", "sedge", "sedge", "tuft_small"]],
 	# The Ash (PIX-308): burnt tufts, charcoal, pale stones of ash, and
 	# cinders that glow (MapView lays them on a layer of their own).
 	"ash": [11, ["burnt_tuft", "burnt_tuft", "charcoal", "ash_stones", "cinders", "cinders"]],
@@ -64,6 +68,8 @@ const DETAIL := {
 }
 
 
+## The Reach's region whose marsh lies in patches (DETAIL's `fen`).
+const FEN_REGION := "marsh"
 ## The land a bank of reeds grows by: grass, and the mire (PIX-401).
 const BANKS := ["grass", "marsh"]
 ## The ground marram creeps onto the sand from (`dune`), on any of the
@@ -131,6 +137,8 @@ static func detail(grid: Dictionary, cell: Vector2i, region := "") -> String:
 		tile = "dune"
 	if not DETAIL.has(tile) or choice(grid, cell) >= 0:
 		return ""
+	if tile == "marsh" and region == FEN_REGION:
+		tile = "fen"
 	if tile == "grass" and PunyTerrain.REGION_GRASS.has(region):
 		tile = PunyTerrain.REGION_GRASS[region]
 	var h := _detail_hash(cell)
