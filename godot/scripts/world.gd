@@ -70,6 +70,16 @@ func _ready() -> void:
 		get_tree().quit()
 		return
 	UiStyle.setup()
+	# The game requires its paid packs (PIX-558): without them it says which
+	# and how to fetch them, and a run nobody watches fails.
+	var packs := PaidArt.missing()
+	if not packs.is_empty():
+		push_error(PaidArt.error(packs))
+		add_child(PaidArt.notice(packs))
+		process_mode = Node.PROCESS_MODE_DISABLED
+		if harness or flags.has("--screenshot") or DisplayServer.get_name() == "headless":
+			get_tree().quit(1)
+		return
 	# Only what physics moves is interpolated between ticks (the actors and
 	# the camera riding the hero); the ground and the UI hold still.
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -80,12 +90,6 @@ func _ready() -> void:
 	# `touch`) the canvas fills the screen's own shape instead of
 	# letterboxing it.
 	Touch.forced = flags.has("touch")
-	# `cc0` (harness): the paid pack held back, as a build without the
-	# private art draws (PIX-318), and GegX's UI kit with it (PIX-385), and
-	# the sound packs' takes (PIX-411).
-	PunyTown.withheld = flags.has("cc0")
-	UiStyle.withheld = PunyTown.withheld
-	Sound.withheld = PunyTown.withheld
 	if Touch.enabled():
 		get_tree().root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 	if harness:
