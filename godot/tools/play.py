@@ -57,6 +57,8 @@ TEXT_CAP = 2000
 # (PIX-435): INVALID_OPERATION on bindBuffer and the like, and the line
 # saying it stops repeating them.
 WEBGL_NOISE = ("INVALID_OPERATION", "GL_INVALID", "WebGL: too many errors")
+# What PaidArt.error says (scripts/paid_art.gd): the game refused to start.
+NO_PACKS = "needs its paid packs"
 # What the harness says of a few keys, as Godot names them.
 ALIASES = {"esc": "Escape", "pgup": "PageUp", "pgdn": "PageDown"}
 # Before the page's own scripts: the game's command line, the first command
@@ -292,6 +294,19 @@ class Session:
         self.page.wait_for_function("window.pixelheimPlay.frozen", polling=100, timeout=timeout_s * 1000)
         return self.state()
 
+    def boot(self, timeout_s):
+        """Until the game is up, or has said it can't start (PaidArt, PIX-558:
+        an export without the paid packs never brings the bridge up)."""
+        for _ in range(timeout_s):
+            try:
+                return self.wait(1)
+            except Exception:  # not yet: what has the page said?
+                refused = [line for line in self.said if NO_PACKS in line]
+                if refused:
+                    self.page.screenshot(path=os.path.join(self.folder, "boot-error.png"))
+                    raise SystemExit(refused[0])
+        return self.wait(1)
+
     def answer(self, request):
         command = request["command"]
         if command == "keys":
@@ -368,7 +383,7 @@ def serve(options):
             page.add_init_script(SHIM % (options.args, json.dumps(boot)))
             page.goto("http://127.0.0.1:%d/index.html" % files.server_address[1])
             try:
-                session.wait(300)
+                session.boot(300)
             except Exception:
                 print("\n".join(session.said[-30:]), flush=True)  # what the page said, into daemon.log
                 raise

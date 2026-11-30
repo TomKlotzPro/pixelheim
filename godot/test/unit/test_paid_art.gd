@@ -13,4 +13,6 @@ func test_the_error_names_the_pack_and_the_script() -> void:
 	assert_string_contains(said, "GegX's UI kit")
 	assert_string_contains(said, PaidArt.FETCH)
 	var shown: CanvasLayer = autofree(PaidArt.notice(["GegX's UI kit"] as Array[String]))
-	assert_eq((shown.get_child(1) as Label).text, said, "on the screen as in the log")
+	var margin := shown.get_child(1) as MarginContainer
+	assert_eq(margin.get_theme_constant("margin_left"), PaidArt.MARGIN, "clear of the screen's edges")
+	assert_eq((margin.get_child(0) as Label).text, said, "on the screen as in the log")

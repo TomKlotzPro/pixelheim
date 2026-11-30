@@ -16,6 +16,8 @@ const NEEDS := {
 	"Leohpaz's sounds and music": "res://assets/audio/paid/takes.json",
 }
 const FETCH := "scripts/fetch-private-art.sh"
+## The notice's words stand this far in from the screen's edges.
+const MARGIN := 80
 
 
 ## The packs that aren't here, by name (none: the game may start).
@@ -47,6 +49,10 @@ static func notice(packs: Array[String]) -> CanvasLayer:
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	words.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 80)
-	layer.add_child(words)
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for side: String in ["left", "top", "right", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, MARGIN)
+	margin.add_child(words)
+	layer.add_child(margin)
 	return layer

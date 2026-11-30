@@ -77,7 +77,7 @@ func _ready() -> void:
 		push_error(PaidArt.error(packs))
 		add_child(PaidArt.notice(packs))
 		process_mode = Node.PROCESS_MODE_DISABLED
-		if harness or flags.has("--screenshot") or DisplayServer.get_name() == "headless":
+		if flags.has("--screenshot") or DisplayServer.get_name() == "headless":
 			get_tree().quit(1)
 		return
 	# Only what physics moves is interpolated between ticks (the actors and

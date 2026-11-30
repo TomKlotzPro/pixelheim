@@ -34,8 +34,6 @@ const POT := 517
 const TORCH := 16
 const TORCH_FRAMES := [16, 17, 18, 19, 20, 21, 22, 23]
 const STAIRS := 514
-const CHEST := 489
-const CHEST_OPEN := 490
 const STATUE := 491
 ## A region dungeon's pieces (PIX-255): the stair down into the dark, the
 ## sea's boulders, a wreck's hull beams (each two cells, left then right),

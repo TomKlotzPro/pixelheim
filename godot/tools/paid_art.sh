@@ -30,7 +30,8 @@ if [[ -n $tracked ]]; then
 	failed=1
 fi
 for path in "${PAID[@]}"; do
-	if ! git check-ignore -q "$path"; then
+	# A folder with tracked files never reads as ignored: the line above said why.
+	if ! grep -q "^$path/" <<<"$tracked" && ! git check-ignore -q "$path"; then
 		echo "$path isn't git-ignored: godot/.gitignore must name it" >&2
 		failed=1
 	fi
