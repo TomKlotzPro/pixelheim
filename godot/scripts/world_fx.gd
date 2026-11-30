@@ -256,12 +256,16 @@ func step_aside(label: Label, who: Object = null) -> void:
 
 
 ## The figures of the foes about, but `who`'s own (Foes.HERO about their
-## feet, as the hero's): where another's number never comes up.
+## feet, as the hero's): where another's number never comes up. One falling
+## or lying as bones is no figure to keep off (PIX-571).
 func _others(who: Object) -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	if who == null or not is_inside_tree():
 		return out
 	for foe: Node in get_tree().get_nodes_in_group("mobs"):
+		var enemy := foe as Enemy
+		if enemy != null and (enemy.dying or enemy.state == EnemyState.PILE):
+			continue
 		if foe != who and foe is Node2D and not foe.is_queued_for_deletion():
 			out.append(Rect2((foe as Node2D).global_position + Foes.HERO.position, Foes.HERO.size))
 	return out

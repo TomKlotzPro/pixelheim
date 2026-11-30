@@ -142,6 +142,17 @@ func test_a_number_with_no_room_stays_by_its_foe() -> void:
 	assert_gte(number.position.y, foe.y - 18.0 - WorldFx.NUMBER_LIFT - 1.0, "%s by its foe, not cells above it" % number)
 
 
+## PIX-571: a foe falling is no figure a number must keep off.
+func test_a_number_does_not_avoid_a_dying_foe() -> void:
+	var fx := WorldFx.new()
+	add_child_autofree(fx)
+	var foe: Enemy = await _foe(Vector2(200, 200))
+	var hit: Node = autofree(Node.new())
+	assert_eq(fx._others(hit).size(), 1, "a standing foe is kept off")
+	foe.dying = true
+	assert_eq(fx._others(hit), [] as Array[Rect2], "a dying one isn't")
+
+
 ## A foe's tag as Enemy lays it out, over its head: the foe's feet at `at`.
 func _tag(at: Vector2) -> Rect2:
 	return Rect2(at.x - 10.0, at.y - 18.0 - 9.0, 20.0, 9.0)

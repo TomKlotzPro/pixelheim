@@ -79,7 +79,9 @@ func test_turning_in_pays_and_closes_the_quest() -> void:
 	var gold: int = state.pack.gold
 	var xp: int = state.hero.xp
 	# PIX-571: the giver says their thanks in the hand-in talk, not their
-	# idle lines, and the plate is the quest's name and its pay.
+	# idle lines, and the plate after it (`thanked`) is the quest's name and
+	# its pay.
+	state.questing.thanked = "slime_trouble"
 	assert_eq(state.questing.quest_to_hand_in("innkeeper")["completed"], "The stores thank you. So does my nose. Here\u00a0- you've earned it.")
 	assert_eq(
 		state.questing.resolve_quests("innkeeper"),
@@ -100,8 +102,8 @@ func test_deliveries_count_the_pack_and_leave_it_on_turn_in() -> void:
 	assert_eq(state.questing.resolve_quests("villager_bram"), "The Cheese Run: Cheese wheels delivered, 0/1.")
 	state.pack.add_item("cheese_wheel", 2)
 	assert_true(Quests.is_ready(Quests.by_id("cheese_run"), state.progression.quests, state.pack.items))
-	# A talk left before its end still hands it in: its thanks on the plate.
-	assert_string_starts_with(state.questing.resolve_quests("villager_bram", false), "Quest complete: The Cheese Run. +25 gold, +10 XP. \u201c")
+	# No talk said the thanks: they are on the plate.
+	assert_string_starts_with(state.questing.resolve_quests("villager_bram"), "Quest complete: The Cheese Run. +25 gold, +10 XP. \u201c")
 	assert_eq(state.pack.items.get("cheese_wheel", 0), 1, "one wheel handed over")
 
 

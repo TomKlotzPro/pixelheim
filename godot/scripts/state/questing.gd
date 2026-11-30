@@ -19,6 +19,11 @@ var owner: GameStateScript
 ## whoever listens to `dialogue_closed`: a story left on its first line
 ## isn't told. Not saved.
 var heard_out := true
+## The quest whose thanks are the last line of the talk in hand (PIX-571;
+## Interaction.talk sets it, DialogueBox clears it when that line was never
+## shown), so the plate at its close doesn't say them again; any other
+## hand-in's plate has them. Not saved.
+var thanked := ""
 
 
 ## What each accepted delivery had at the last look (PIX-206), so a pickup
@@ -204,11 +209,11 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			if gold > 0:
 				paid.append("+" + Text.t("%d gold") % gold)
 			paid.append("+" + Text.t("%d XP") % int(reward["xp"]))
-			# The giver said their thanks in the talk (PIX-571: the plate alone
-			# had them, under the giver's idle lines); only a talk left before
-			# its end (`take` false) still reads them here.
+			# The thanks are the talk's (PIX-571: the plate alone had them, under
+			# the giver's idle lines); the plate keeps them only when the talk
+			# didn't show them (`thanked`: Maren's relic story, a settler's).
 			var done := Text.t("Quest complete: %s. %s.") % [quest["name"], ", ".join(paid)]
-			if not take:
+			if thanked != quest["id"]:
 				done = Text.t("Quest complete: %s. %s. \u201c%s\u201d") % [quest["name"], ", ".join(paid), quest["completed"]]
 			return done + ("\n" + level_line if level_line != "" else "")
 		# The label as written (PIX-567), right after the colon where its

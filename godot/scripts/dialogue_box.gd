@@ -256,6 +256,10 @@ func _show() -> void:
 ## asks (PIX-486: Esc on Vex's first line took hers).
 func _close(heard := false) -> void:
 	close()
+	# Thanks on a last line never shown weren't said: the plate has them
+	# (PIX-571). Shown, they aren't repeated, even left with Esc.
+	if page < npc["lines"].size() - 1:
+		GameState.questing.thanked = ""
 	GameState.questing.finish_dialogue(npc["id"], heard)
 
 

@@ -270,3 +270,56 @@ func test_marens_relic_story_left_early_is_told_again() -> void:
 		box._unhandled_input(_press(&"interact"))
 	assert_true(GameState.has_seen("maren_tam"), "heard out: told, once")
 	GameState.progression = kept
+
+
+## PIX-571: a hand-in talk says the giver's thanks, so the plate at its close
+## doesn't; but the talk that hands Maren the four relics is Liane's story,
+## and her thanks were then said nowhere. They end the story; left before
+## them (Esc), the plate has them. Once, either way.
+func test_marens_thanks_for_the_relics_are_said_after_her_story() -> void:
+	var kept := [GameState.hero, GameState.pack, GameState.progression]
+	var thanks: String = Quests.by_id("maren_relics")["completed"]
+	for heard: bool in [true, false]:
+		var lent: Node = autofree(GameStateScript.new())
+		lent.new_game("Robin", "warrior")
+		GameState.hero = lent.hero
+		GameState.pack = lent.pack
+		GameState.progression = lent.progression
+		GameState.progression.prologue = Prologue.DONE
+		GameState.progression.story_seen.assign([Letters.scene_id()])
+		GameState.progression.hunted.assign(["rimefang"])
+		GameState.progression.quests["maren_relics"] = {"progress": 0, "done": false}
+		for relic: Dictionary in Relics.all():
+			GameState.pack.add_item(relic["itemId"])
+		var said: Array[String] = []
+		var hear := func(text: String) -> void: said.append(text)
+		GameState.message.connect(hear)
+		var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+		var interaction: Interaction = autofree(Interaction.new())
+		interaction.world = world
+		interaction.talk({"id": "elder", "name": "Maren", "lines": ["Hm."]})
+		var box: Node = world.get_child(-1)
+		assert_eq(box.npc["lines"], Array(Story.elder_story([], ["rimefang"])["lines"]) + [thanks], "Liane's story, then her thanks")
+		if heard:
+			for line: String in box.npc["lines"]:
+				box._unhandled_input(_press(&"interact"))
+		else:
+			box._unhandled_input(_press(&"ui_cancel"))
+		GameState.message.disconnect(hear)
+		assert_true(GameState.progression.quests["maren_relics"]["done"], "the relics are handed in")
+		assert_eq("\n".join(said).contains(thanks), not heard, "heard %s: her thanks on the plate only when the talk didn't reach them" % heard)
+	GameState.hero = kept[0]
+	GameState.pack = kept[1]
+	GameState.progression = kept[2]
+
+
+## PIX-571: thanks read in the talk aren't said again on the plate, even when
+## the hero leaves on that one line with Esc (`take` false).
+func test_thanks_read_in_the_talk_are_not_repeated_on_the_plate() -> void:
+	var state: Node = autofree(GameStateScript.new())
+	state.new_game("Robin", "warrior")
+	state.pack.items.erase("cheese_wheel")
+	state.questing.resolve_quests("villager_bram")
+	state.pack.add_item("cheese_wheel")
+	state.questing.thanked = "cheese_run"
+	assert_eq(state.questing.resolve_quests("villager_bram", false), "Quest complete: The Cheese Run. +25 gold, +10 XP.")
