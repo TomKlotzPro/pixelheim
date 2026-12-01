@@ -49,6 +49,9 @@ func test_each_place_has_its_own_dark() -> void:
 	assert_eq(rig.light_for(room), Lights.INDOOR_DAY)
 	GameState.world.steps = _at(0.75)
 	assert_eq(rig.light_for(room), Lights.INDOOR_NIGHT, "a room at night, kinder than outside")
+	GameState.world.steps = _at(0.2)
+	assert_eq(rig.light_for(MapData.load_by_id("morvax_forge")), Lights.INDOOR_NIGHT, "a room in the rock by day: no window lets the day in (PIX-582)")
+	GameState.world.steps = _at(0.75)
 	var town := MapData.load_by_id("town")
 	GameState.progression.prologue = Prologue.SCAVENGER
 	assert_eq(rig.light_for(town), Lights.ASH_NIGHT, "the night the village burns")

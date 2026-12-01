@@ -351,7 +351,9 @@ func light_for(map: MapData) -> Color:
 	if ash_night(map):
 		return Lights.ASH_NIGHT.lerp(Lights.ASH_DAWN, ash_dawn)
 	if PunyInterior.is_room(map.id):
-		return Lights.indoor(GameState.world.steps)
+		# A room cut into the rock lets no day in (PIX-582: Morvax's forge
+		# was lit flat by a day it has no window for): its candles light it.
+		return Lights.INDOOR_NIGHT if map.id in PunyInterior.WINDOWLESS else Lights.indoor(GameState.world.steps)
 	return Lights.outdoor(GameState.world.steps)
 
 
