@@ -145,7 +145,10 @@ func _process(delta: float) -> void:
 	rained = falls if arrived else move_toward(rained, falls, EASE * delta)
 	wet = Weather.wet_at(steps) * rained
 	puddles = Weather.puddles_at(steps) * rained
-	RenderingServer.global_shader_parameter_set("ground_wet", Vector4(wet, puddles, world.atmosphere.rain, world.lights.dark))
+	# The water mirrors the night by the hour's own dark, not the storm's
+	# (PIX-582: a storm's clouds make a day 0.65 dark, and every puddle at
+	# noon showed the night's sky, a hole in the ground).
+	RenderingServer.global_shader_parameter_set("ground_wet", Vector4(wet, puddles, world.atmosphere.rain, world.lights.hour_dark))
 	for layer: CanvasItem in get_tree().get_nodes_in_group(PuddlesLayer.GROUP):
 		layer.visible = wet > 0.004 or puddles > 0.004
 	if storm < STRIKES_FROM or not wild:
