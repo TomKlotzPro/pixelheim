@@ -355,7 +355,8 @@ func _physics_process(delta: float) -> void:
 		if knock_left > 0.0:
 			velocity = _shove(delta)
 			move_and_slide()
-		else:
+		elif collision_mask != 0:
+			# Once: set every tick, it cost a kill's frames a tenth more.
 			collision_mask = 0
 		return
 	for tick in ailments.tick(delta):
