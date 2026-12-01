@@ -118,6 +118,13 @@ static func _add_smoke_thread(view: MapView, at: Vector2, look := "cottage") -> 
 	})
 
 
+## How far east of its cell's left edge a boat `wide` cells across rides
+## at `cell` (PIX-532; Jetty ties its rope there): off a pier beside it by
+## its foam's pad.
+static func mooring(grid: Dictionary, cell: Vector2i, wide: int) -> int:
+	return HamletArt.AFLOAT_PAD * (int(grid.get(cell + Vector2i.LEFT, "") == "dock") - int(grid.get(cell + Vector2i(wide, 0), "") == "dock"))
+
+
 ## A settlement's set dressing (Hamlet, PIX-313): what stands sorted among
 ## the actors on its foot with a box on each cell it blocks, what lies flat
 ## on the ground, boats afloat on the swell, lanterns on the walls lit at
@@ -150,8 +157,9 @@ static func _decor_hamlet(view: MapView) -> void:
 					var line := Sprite2D.new()
 					line.texture = HamletArt.washing(int(piece["line"]))
 					line.centered = false
-					# Cloth hangs flat in the relief (PIX-529).
-					line.use_parent_material = true
+					# Cloth hangs flat in the relief (PIX-529), and its wash
+					# lifts in the wind under the rope (PIX-521).
+					sway(line, SWAY_WASH)
 					stand_on(view, line, cell, Vector2.ZERO)
 			"glow":
 				_add_door_glow(view, cell)
@@ -173,8 +181,7 @@ static func _decor_hamlet(view: MapView) -> void:
 					boat.play()
 				# Moored off a pier beside it by its foam's pad, so its spray
 				# never lands on the planks (PIX-532).
-				var wide := HamletArt.cells_wide(String(piece["art"]))
-				var off := HamletArt.AFLOAT_PAD * (int(view.data.grid.get(cell + Vector2i.LEFT, "") == "dock") - int(view.data.grid.get(cell + Vector2i(wide, 0), "") == "dock"))
+				var off := mooring(view.data.grid, cell, HamletArt.cells_wide(String(piece["art"])))
 				stand_on(view, boat, cell, Vector2(off - HamletArt.AFLOAT_PAD, TILE - boat.sprite_frames.get_frame_texture("default", 0).get_height() + HamletArt.AFLOAT_SINK))
 			_:
 				if piece.get("lamp", false):
@@ -192,6 +199,12 @@ static func _decor_hamlet(view: MapView) -> void:
 				still.texture = PunyProps.texture(PunyProps.TUB if potted else piece["tile"]) if piece.has("tile") else HamletArt.texture(art)
 				var tall := TILE if piece.has("tile") else HamletArt.size(art).y
 				var root := stand_on(view, still, cell, Vector2(0, TILE - tall))
+				# What hangs on a wall moves in the wind (PIX-521): a net, and a
+				# banner's two tiles as one cloth.
+				if art == "wall_net":
+					sway(still, SWAY_NET)
+				elif piece.has("banner"):
+					sway(still, SWAY_BANNER.merged({"from_row": 0.0 if int(piece["tile"]) == Hamlet.BANNERS[piece["banner"]][0] else float(TILE)}))
 				stood[cell] = root
 				if piece.has("top"):
 					# The pack's piece two tiles tall (Hamlet.TOPS): its top a
@@ -426,6 +439,12 @@ static func _add_shine(view: MapView, root: Node2D, cell: Vector2i, art: String)
 	var light := Lights.make(at + Vector2(0, TILE * 0.5), MapView.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
 	view.props.add_child(light)
 	halo.set_meta("light", light)
+	# The lighthouse throws its beam from its lantern (PIX-521).
+	if art == "lighthouse":
+		var beacon := Beacon.make(at)
+		view.props.add_child(beacon)
+		view.night_glows.append(beacon)
+		view.set_meta("beacon", beacon)
 
 
 ## The fire's light under Morvax's door (PIX-312): the gap under it, its

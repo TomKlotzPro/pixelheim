@@ -43,6 +43,11 @@ var overcast := 0.0
 ## the DawnScreen's, "Dawn came grey" stood over the night's red and its
 ## lit lamps); 0 again once the day begins.
 var ash_dawn := 0.0
+## A story's light over the hour's own (PIX-575: the sky going red over the
+## village as the dragon wakes, in the opening): its colour, and how far it
+## has come over (0 none, 1 whole). The scene that sets it puts it back.
+var story_light := Lights.ASH_NIGHT
+var story := 0.0
 ## The water's reflections, the cloud shadows and the region's air (PIX-224,
 ## the Atmosphere node sets it), under the glow on its layer, and the map the
 ## reflections were laid out for; the world's clock and the wind's strength
@@ -351,7 +356,7 @@ func light_for(map: MapData) -> Color:
 
 
 func _process(delta: float) -> void:
-	light = light_for(world.map)
+	light = light_for(world.map).lerp(story_light, story)
 	# The lantern burns up as the hero goes under the ground (PIX-547).
 	if Lights.underground(world.map) != _under:
 		_under = not _under

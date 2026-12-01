@@ -5,9 +5,10 @@
 # Ash whole every day (a day's patch dealt on one gives way), their frames'
 # and paddocks' log walls charred, their orchards dead, a cart scorched by
 # each; by Blackiron's and Greyhold's lit lamps the land heals and the
-# orchards on it mend.
-ash-steads | --map overworld --at 22,14 | map=overworld ashruins=floors 5 posts 67 trees 40 carts 5 rubble 5 logs 14 mended 0 | travel field
-ash-steads-mend | --map overworld --routes blackiron:6,greyhold:6 --built waystation_blackiron,waystation_greyhold --lit blackiron:5,greyhold:5 --at 25,22 | map=overworld healed=earth\d+,grass\d+,meadow\d+,grove\d+ ashruins=floors 5 posts 67 trees 40 carts 5 rubble 5 logs 14 mended [1-9]\d* | travel field
+# orchards on it mend. Each reads as a house that stood (PIX-521): its
+# chimney in the back wall, a doorframe at its door, a beam across its floor.
+ash-steads | --map overworld --at 22,14 | map=overworld ashruins=floors 5 posts 62 chimneys 5 doorframes 5 beams 5 trees 40 carts 5 rubble 5 logs 14 mended 0 | travel field
+ash-steads-mend | --map overworld --routes blackiron:6,greyhold:6 --built waystation_blackiron,waystation_greyhold --lit blackiron:5,greyhold:5 --at 25,22 | map=overworld healed=earth\d+,grass\d+,meadow\d+,grove\d+ ashruins=floors 5 posts 62 chimneys 5 doorframes 5 beams 5 trees 40 carts 5 rubble 5 logs 14 mended [1-9]\d* | travel field
 # The Ash's east edge wanders west of the rock by Greyhold's line (PIX-431):
 # ash on its west side, the green land's own grass on its east.
 ash-edge-ash | --map overworld --at 84,20 | map=overworld tone=tone | field

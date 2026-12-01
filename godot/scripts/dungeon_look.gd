@@ -72,6 +72,9 @@ const WEB_SHARE := 0.75
 ## foam.
 const NEAR := 0.45
 const SHALLOWEST := 0.72
+## The least open ground across and down that makes a room, in cells: a
+## passage is narrower one way (the sea cave's are two wide).
+const ROOM := 4
 ## A rail line turns only where it must: a turn costs this many steps, and
 ## a cell by a wall this many tenths of one more.
 const TURN_COST := 5.0
@@ -195,21 +198,66 @@ static func _hash01(cell: Vector2i, salt: int) -> float:
 
 
 ## The sea cave: pools where the sea seeps in (the noise), kept off the ways
-## in and out and the cells beside them, and weed at the walls' feet.
+## in and out and the cells beside them, and weed at the walls' feet. A pool's
+## cell lies in a square of four: what the passages' cut leaves thinner is a
+## sliver or a point, a shard more than a pool (PIX-571).
 static func _sea(map: MapData, clear: Dictionary, out: Dictionary) -> void:
+	var wet := {}
 	for cell: Vector2i in map.grid:
 		if not is_open(map, clear, cell) or _by_kept(clear, cell):
 			continue
-		var wet := noise(Vector2(cell) / WATER_SCALE, 31)
-		if wet > WATER_ABOVE:
-			var depth := clampf((wet - WATER_ABOVE) / (1.0 - WATER_ABOVE) * 2.0, 0.0, 1.0)
-			out["water"][cell] = lerpf(SHALLOWEST, 1.0, depth)
+		var seep := noise(Vector2(cell) / WATER_SCALE, 31)
+		# pools() walks the room round the cell: asked of the wet cells only.
+		if seep > WATER_ABOVE and pools(map, cell):
+			var depth := clampf((seep - WATER_ABOVE) / (1.0 - WATER_ABOVE) * 2.0, 0.0, 1.0)
+			wet[cell] = lerpf(SHALLOWEST, 1.0, depth)
+	for cell: Vector2i in wet:
+		if _squared(wet, cell):
+			out["water"][cell] = wet[cell]
 			_count(out, "water")
 	for run: Array in face_runs(map):
 		for cell: Vector2i in run:
 			if _hash01(cell, 7) < WEED_SHARE:
 				out["faces"][cell] = _piece("art", "weed_a" if _hash01(cell, 8) < 0.5 else "weed_b", "weed")
 				_count(out, "weed")
+
+
+## Whether `cell` is one of a square of four of `wet`'s cells.
+static func _squared(wet: Dictionary, cell: Vector2i) -> bool:
+	for corner: Vector2i in [Vector2i.ZERO, Vector2i.LEFT, Vector2i.UP, Vector2i(-1, -1)]:
+		var at := cell + corner
+		if wet.has(at) and wet.has(at + Vector2i.RIGHT) and wet.has(at + Vector2i.DOWN) and wet.has(at + Vector2i.ONE):
+			return true
+	return false
+
+
+## Whether a pool may lie on `cell` (PIX-571: the pool by the sea cave's way
+## in ran up through the doorway into the passage, across the room's wall,
+## a torch at its rim): a pool keeps to a room, so neither `cell` nor any
+## cell round it (its shore wanders half a cell off its own) is a passage's
+## (open ground under ROOM cells across, or down), and none is a torch.
+static func pools(map: MapData, cell: Vector2i) -> bool:
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			var at := cell + Vector2i(dx, dy)
+			if String(map.grid.get(at, "")) == "lamp":
+				return false
+			var across := _open_run(map, at, Vector2i.RIGHT)
+			if across > 0 and mini(across, _open_run(map, at, Vector2i.DOWN)) < ROOM:
+				return false
+	return true
+
+
+## How many cells of open ground run through `cell` along `step`, both ways:
+## none when `cell` is rock.
+static func _open_run(map: MapData, cell: Vector2i, step: Vector2i) -> int:
+	var run := -1
+	for way: Vector2i in [step, -step]:
+		var at := cell
+		while not PunyDungeon._solid(map.grid, at):
+			run += 1
+			at += way
+	return maxi(run, 0)
 
 
 ## Whether a kept-clear cell (a way, a chest) stands beside `cell`.

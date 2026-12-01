@@ -1,7 +1,8 @@
 extends SceneTree
 ## The web build's audio packs (PIX-518): the packs' takes (sfx.pck), the
-## title's track (title.pck, PIX-552: small and fetched first, the title
-## being the first thing heard) and the bundle's other tracks (music.pck) as
+## title's track and the opening's score (title.pck, PIX-552, PIX-575:
+## small and fetched first, the title being the first thing heard and New
+## Game a click from it) and the bundle's other tracks (music.pck) as
 ## Godot imported them, each in a pack of its own beside the page. The Web
 ## preset leaves them out of index.pck (its exclude_filter), so the game
 ## starts without waiting on 50 MB of audio;
@@ -17,9 +18,11 @@ extends SceneTree
 const PAID := "res://assets/audio/paid"
 ## Each pack's files by their extension, as `Sound.PACKS` names them.
 const PACKS := {"title.pck": "ogg", "sfx.pck": "wav", "music.pck": "ogg"}
-## The title's pack holds this track alone (tools/music_prep.py's name for
-## the "title" slot's), and music.pck every other.
-const TITLE := "music_title.ogg"
+## The title's pack holds the title's track and the opening's score
+## (tools/music_prep.py's names for the "title" and "theme_opening" slots:
+## New Game is a click away from the title, and its scene is cut to that
+## score, PIX-575), and music.pck every other.
+const TITLE: Array[String] = ["music_title.ogg", "music_theme_opening.ogg"]
 
 
 func _init() -> void:
@@ -33,7 +36,7 @@ func _init() -> void:
 	for pack: String in PACKS:
 		var files: Array[String] = []
 		for file in DirAccess.get_files_at(PAID):
-			if file.get_extension() == PACKS[pack] and (PACKS[pack] != "ogg" or (file == TITLE) == (pack == "title.pck")):
+			if file.get_extension() == PACKS[pack] and (PACKS[pack] != "ogg" or (file in TITLE) == (pack == "title.pck")):
 				files.append(PAID.path_join(file))
 		if files.is_empty():
 			continue

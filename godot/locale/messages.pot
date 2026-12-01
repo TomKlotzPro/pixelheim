@@ -2509,6 +2509,10 @@ msgid "A new dream under Sela's roof, the first night after Pell comes home"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A new game opens on the real Pixelheim at night, the five on the mountain road and the dragon's shadow over the square, cut to an orchestral score"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A new hero starts only from New Game on the title screen; with every slot taken, it says so instead of overwriting anyone"
 msgstr ""
 
@@ -4621,6 +4625,10 @@ msgid "Intelligence finally feeds the mana pool: casters gain +2 max MP per INT 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Into the Night"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Into the Shadows"
 msgstr ""
 
@@ -6265,6 +6273,10 @@ msgid "Saltmere's doors are shut for now: its people, their quests and the sea c
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Saltmere's jetty stands on piles with a head and its boats tied, and the lighthouse sweeps the bay with its beam"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Saltmere's sand, grass and road meet on wandering edges by the fish racks, not on a staircase of tiles"
 msgstr ""
 
@@ -7361,6 +7373,10 @@ msgid "The Quill"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Reach's marshes, the chimney smoke, the inn's sign, the sea cave's pool, Blackiron's cliffs and the river's head look as they should, and two places that stopped the hero for nothing no longer do"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Reach's two marsh patches, by the road to the Mirefen and by the south road to Saltmere, are rounded blobs, no longer dark rectangles"
 msgstr ""
 
@@ -7825,6 +7841,10 @@ msgid "The mountain road's camp keeps off the road: no fire or log lies across t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The mountain's gate is a real gatehouse, the burnt steads keep their chimneys and beams, and the Frostgate's path has a bank of snow"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The music and the sound effects arrive just after, in the background; until then you hear the game's own sounds"
 msgstr ""
 
@@ -8178,6 +8198,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The well stands where it is drawn: you no longer walk onto its roof, and E shows on it from every side"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The wind moves the reeds, the washing, the nets, the banners and the tents' flaps"
 msgstr ""
 
 #: assets/data/changelog.json

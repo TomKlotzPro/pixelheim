@@ -59,6 +59,46 @@ static func see_through(sprite: Sprite2D) -> void:
 	sprite.material = _see_through
 
 
+## How each kind of thing moves in the wind (shaders/sway.gdshader's
+## uniforms, PIX-521): a reed bed from its foot, see-through round the hero
+## as before; a line's wash under its rope (HamletArt.washing: the rows
+## its rope is tied at held, its sag's lowest hardly moved); a net hung on
+## a wall; a banner two tiles tall (its lower tile
+## `from_row` 16); a camp tent's door flap (HamletArt's "camp_tent": its dark
+## doorway and the cloth either side of it).
+const SWAY_REEDS := {"see": true, "reach": 2.0, "span": 20.0}
+const SWAY_WASH := {"hung": true, "reach": 1.5, "span": 5.0, "part": Rect2(0, 5, 256, 11)}
+const SWAY_NET := {"hung": true, "reach": 1.5, "span": 12.0, "part": Rect2(3, 3, 10, 11)}
+const SWAY_BANNER := {"hung": true, "reach": 2.0, "span": 28.0}
+const SWAY_FLAP := {"hung": true, "reach": 1.5, "span": 13.0, "part": Rect2(11, 12, 10, 13)}
+
+static var _sways := {}
+
+## `sprite` moved by the world's wind as `look` says (SWAY_*; PIX-521,
+## shaders/sway.gdshader): its rows sheared in whole pixels from where it is
+## held, still with Reduce motion. One material a look. A reed bed is made
+## see-through first (`see_through`), which puts its origin on its foot.
+static func sway(sprite: Sprite2D, look: Dictionary) -> void:
+	if not _sways.has(look):
+		var made := ShaderMaterial.new()
+		made.shader = preload("res://shaders/sway.gdshader")
+		for uniform: String in look:
+			var value: Variant = look[uniform]
+			if value is Rect2:
+				var rect: Rect2 = value
+				value = Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y)
+			made.set_shader_parameter(uniform, value)
+		_sways[look] = made
+	sprite.material = _sways[look]
+	sprite.use_parent_material = false
+
+
+## Whether `node` moves in the wind (the harness's sway=).
+static func sways(node: Node) -> bool:
+	var item := node as CanvasItem
+	return item != null and item.material in _sways.values()
+
+
 ## A soft shadow on the ground under what stands with the middle of its foot
 ## at `foot` (the drawing's pixels, the bottom of its lowest row), `wide`
 ## pixels across and `tall` high (ShadowsLayer, PIX-449): a tree, a bush, a

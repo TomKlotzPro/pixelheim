@@ -277,3 +277,14 @@ func test_a_fire_put_out_goes_and_its_ruin_smoulders() -> void:
 	assert_lt(after["flames"].size(), before, "its flames gone")
 	assert_eq(after["smoke"].size(), view.fires.size() - 1, "its smoke column gone")
 	assert_true(view.fires[0]["out"], "out")
+
+
+## PIX-571: a spent puff thinned to a chequer, every other pixel, and stood
+## over each chimney as a grey chequered square the size of a cell. The smoke
+## frays by a grain of its own, toward its rim and as it thins, and no chequer
+## is left in it.
+func test_smoke_frays_into_air_with_no_chequer() -> void:
+	var shader := FileAccess.get_file_as_string("res://shaders/fire_smoke.gdshader")
+	assert_false(shader.contains("mod(px.x + px.y, 2.0)"), "no chequer")
+	assert_string_contains(shader, "if (grain >= left * (1.0 - 0.8 * smoothstep(0.6, 1.0, far / rim))) {")
+	assert_string_contains(shader, "float left = clamp(thick / 0.6, 0.0, 1.0);", "gone by the plume's top")

@@ -2,10 +2,11 @@ class_name StoryVillage
 extends Node2D
 ## areas: story
 ## The story's village (PIX-139): the backdrop of the scenes told of
-## Pixelheim under its mountain (Cutscene's "village" stage: the opening,
-## the endings), its street at night under the Ashen Mountain, in Shade's
+## Pixelheim under its mountain (Cutscene's "village" stage: the
+## endings), its street at night under the Ashen Mountain, in Shade's
 ## art, drawn in art pixels at 2x. It was the title's backdrop until the
-## title became the game itself (PIX-574); the story keeps it, for the
+## title became the game itself (PIX-574), and the opening's until that
+## was staged in the world too (PIX-575); the endings keep it, for the
 ## mountain no map shows. Far to near: a
 ## dithered sky, stars, the moon behind drifting cloud, the far ranges, the
 ## Ashen Mountain smoking with Fafnyr's fire at its summit, pine hills, then

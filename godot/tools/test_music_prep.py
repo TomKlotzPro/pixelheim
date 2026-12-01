@@ -33,14 +33,14 @@ class MusicPrepTest(unittest.TestCase):
         self.assertEqual(sorted(slots - set(self.manifest["tracks"])), [], "slots the bundle plays nothing for")
         self.assertEqual(sorted(set(self.manifest["tracks"]) - slots), [], "picks for no slot")
         for slot, entry in self.manifest["tracks"].items():
-            self.assertLessEqual(set(entry), {"from", "intro", "runnerUp", "why"}, slot)
+            self.assertLessEqual(set(entry), {"from", "intro", "cut", "fade", "phrases", "runnerUp", "why"}, slot)
             self.assertTrue(entry["runnerUp"] and entry["why"], "%s: its runner-up and why" % slot)
             if "intro" in entry:
                 self.assertGreater(entry["intro"][2], 0, "%s: the handover, in seconds" % slot)
 
     # The title's theme is orchestral, Tom's pick by ear (2026-11-23): heard
-    # before the pixel world begins.
-    ORCHESTRAL = {"title"}
+    # before the pixel world begins; and the opening's score (PIX-575).
+    ORCHESTRAL = {"title", "theme_opening"}
 
     def test_every_track_is_a_retro_one_from_a_zip(self):
         for slot, (zip_name, member) in self.sources():
@@ -84,6 +84,22 @@ class MusicPrepTest(unittest.TestCase):
         self.assertIn("atrim=end_sample=705600", music_prep.joined(705600, 705600))
         with self.assertRaises(ValueError):
             music_prep.joined(476280, 542430)
+
+    def test_a_score_is_cut_to_its_scene(self):
+        # PIX-575: the opening's, its segments one after another; an edge the
+        # edit made is eased, the file's own start and end join as they loop.
+        graph = music_prep.cut([[1.0, 2.0], [0, 99], [0, 0.5]], 0.25, 3 * music_prep.RATE)
+        self.assertIn("asplit=3[s0][s1][s2]", graph)
+        self.assertIn("[s0]atrim=start_sample=44100:end_sample=88200,asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=0.98000:d=0.02[c0]", graph)
+        self.assertIn("[s1]atrim=start_sample=0:end_sample=132300,asetpts=PTS-STARTPTS[c1]", graph, "the whole track, untouched")
+        self.assertIn("concat=n=3:v=0:a=1,afade=t=out:st=4.25000:d=0.25[out]", graph, "4.5 s, the last quarter second fading")
+        with self.assertRaises(ValueError):
+            music_prep.cut([[2.0, 1.0]], 0.1, 3 * music_prep.RATE)
+        # The opening's phrases lie in its cut, in order.
+        entry = self.manifest["tracks"]["theme_opening"]
+        seconds = list(entry["phrases"].values())
+        self.assertEqual(seconds, sorted(seconds))
+        self.assertAlmostEqual(entry["phrases"]["theme"], entry["cut"][0][1] - entry["cut"][0][0], msg="the theme comes in where the track begins")
 
     def test_a_track_is_levelled_within_its_peak(self):
         manifest = {"loudness": -34.5, "peak": -15.5}

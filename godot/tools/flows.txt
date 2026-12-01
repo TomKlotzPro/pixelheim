@@ -112,6 +112,12 @@ stand-beside | --map town --town-tier 0 --at 36,27 --walk l,l,l | map=town cell=
 # as high as her head stopped them at her shoulder).
 stand-above | --map town --at 8,4 --walk d,d | map=town cell=\(8, 5\) standoff=0,15 prompt=shown | town
 walk-above | --map town --at 6,5 --walk r,r,r | map=town cell=\(9, 5\) | town
+# A stump stops the hero at its base, no wider than it is drawn (PIX-571:
+# its foot was a bush's ten pixels by ten, and a hero whose feet passed clear
+# above the one at 34,36 stopped dead on open grass): walked past with the
+# feet over it, and still in the way of a hero walking straight at it.
+stump-above | --map overworld --at 37,37 --walk u,l,l,l,l | map=overworld cell=\(32, 36\) | field
+stump-stops | --map overworld --at 38,36 --walk l,l,l,l,l,l | map=overworld cell=\(35, 36\) | field
 hero-poisoned | --map town --ail poison | map=town ailing=poison:tint,bar toast=1 box, 1 line, fits hudclash=none | town combat
 log-away-talking | --map town --ail poison talk | open=dialogue_box ailing=poison:tint,bar toast=hidden | town combat story
 log-back-after | --map town --ail poison talk --keys esc | open=none toast=1 box, 1 line, fits | town combat story
@@ -437,6 +443,12 @@ ash-beam-hounds | --prologue 6 --at 62,11 --lang en | night=6 beam=pinned | stor
 ash-beam-off | --prologue 3 --at 62,11 --keys e,e,wait,wait,wait --lang en | open=dialogue_box night=3 beam=gone | story town night
 ash-beam-left | --prologue 3 --at 62,11 --keys e,esc,wait,wait,wait --lang en | night=4 beam=gone | story town night
 ash-beam-east | --prologue 3 --at 65,12 --walk l,l,l,l,l,l,l,l --lang en | cell=\(64, 12\) night=3 beam=pinned | story town night
+# Lying, Bram stops the hero no higher than his beam does (PIX-571: a hero
+# come down onto the road east of him and walking west along the beam's top
+# caught the corner of his standing body at 63,11): past him to the west, and
+# free to walk on after helping him from there, when he stands up under them.
+ash-beam-over | --prologue 3 --at 65,10 --walk d,l,l,l,l,l --lang en | cell=\(59, 11\) night=3 beam=pinned | story town night
+ash-beam-up | --prologue 3 --at 65,10 --walk d,l,l --keys e,e,wait,wait,wait,e,e,e,e,e,e,e,e,wait,wait --then-walk l,l,r,r,r,r --lang en | cell=\(65, 11\) night=4 beam=gone | story town night
 # The line stays up through the embers' fight too (ash-line-embers: the
 # hero strikes first, as ash-mend, the embers slow to start it on the pack),
 # and under a message, which stands over it that night (PIX-537: ash-roll
@@ -527,6 +539,9 @@ ground-ash | --map overworld --at 30,15 | map=overworld cell=\(30, 15\) tone=ton
 ground-road | --map overworld --at 30,11 | map=overworld cell=\(30, 11\) tone=none | field
 ground-fringe | --map overworld --at 69,9 | map=overworld cell=\(69, 9\) tone=fringe | field
 ground-mire | --map mirefen --at 30,20 | map=mirefen detail=2[0-9]{2} tone=mire | field
+# A marsh patch on the Reach (PIX-571): the mire's tone on its cells, and
+# reeds standing thick in it (the Reach's small things, a few more).
+ground-fen | --map overworld --at 8,36 | map=overworld cell=\(8, 36\) detail=3[0-9]{2} tone=mire | field
 ground-snow | --map frostgate --at 14,40 | map=frostgate detail=1[0-9]{2} tone=tone | field
 ground-line | --map overworld --at 93,33 seamless --walk r,r,r fades | map=deepwood change=seamless detail=[4-9][0-9] | field travel
 # Ice drawn frozen wherever it lies (PIX-398, frozen=): the Frostgate's lake
@@ -1000,6 +1015,14 @@ torches-vault | --map vault_1 | map=vault_1 torches=\d+ | dungeon
 # the Kings' Vault's rugs and banners; on the planned floors too.
 look-seacave | --map seacave | map=seacave dressed=sea:water\d+,weed\d+ | dungeon
 look-galleries | --map seacave_galleries | map=seacave_galleries dressed=sea:water\d+,weed\d+ | dungeon
+# A pool of the sea keeps to a room (PIX-571: the one by the sea cave's way
+# in ran up through the doorway into the passage, a torch at its rim): the
+# hero walks up the passage dry from its mouth on, across the room below it
+# (what the cut left there was a sliver one cell deep: no pool), and wades
+# the pool by the room's east wall.
+pool-passage | --map seacave --at 8,24 --walk u,u,u | map=seacave cell=\(8, 20\) pool=dry | dungeon
+pool-sliver | --map seacave --at 7,24 --walk u | map=seacave cell=\(7, 23\) pool=dry | dungeon
+pool-room | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool=wet | dungeon
 look-shafts | --map shafts_gallery | map=shafts_gallery dressed=mine:.*props\d+,rail\d+ | dungeon
 look-cellars | --map cellars_crypt | map=cellars_crypt dressed=crypt:bones\d+,.*niches\d+,webs\d+ | dungeon
 look-icecave | --map icecave | map=icecave dressed=ice | dungeon
@@ -1009,11 +1032,12 @@ look-vault | --map vault_3 | map=vault_3 dressed=vault:banners\d+,rugs\d+ | dung
 # (The roads to the ways on, PIX-269, took some of the ash's and the
 # marsh's ground: patches never grow on a road; the Undermountain's cave
 # filled with rock, PIX-257, dealt the ash's ground again; so did the
-# Ash's wandering east edge, PIX-431; and the marsh's by its patches
-# redrawn as blobs, PIX-555.)
-patches | --map overworld --day 2 | day=2 patches=14,37;21,49;30,48;63,39;66,52;70,26;75,45 | gathering field
-regrown | --map overworld --day 3 | day=3 patches=19,51;22,36;22,60;29,25;45,14;77,44;79,53;86,36 | gathering field
-forage | --map overworld --day 2 --at 75,46 --walk u | cell=\(75, 45\) day=2 patches=14,37;21,49;30,48;63,39;66,52;70,26 | gathering field
+# Ash's wandering east edge, PIX-431; the marsh's by its patches redrawn as
+# blobs, PIX-555; and the ash's again by the ridge's broken face at
+# Blackiron's line, PIX-571.)
+patches | --map overworld --day 2 | day=2 patches=14,37;21,49;30,48;45,26;58,19;63,39;66,52;75,45 | gathering field
+regrown | --map overworld --day 3 | day=3 patches=4,16;19,51;22,36;22,60;77,44;79,53;86,36 | gathering field
+forage | --map overworld --day 2 --at 75,46 --walk u | cell=\(75, 45\) day=2 patches=14,37;21,49;30,48;45,26;58,19;63,39;66,52 | gathering field
 # The inn asks four Marsh Reeds (PIX-560): past the gate the line above the
 # dock names the marsh and the mark stands on a patch of reed ready today;
 # the map's page writes the marsh's name though it was never walked; and

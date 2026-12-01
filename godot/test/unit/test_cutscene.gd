@@ -20,6 +20,7 @@ func test_every_step_is_a_kind_the_player_knows_with_what_it_needs() -> void:
 	var needs := {
 		"stage": ["stage"], "fade": ["to"], "caption": ["text"], "tint": ["color"],
 		"actor": ["sheet", "family"], "card": ["text"], "credits": ["seconds"],
+		"camera": ["to", "seconds"], "clock": ["to", "seconds"], "sound": ["event"], "theme": ["name"],
 	}
 	for scene_id: String in Cutscene.scenes():
 		var steps: Array = Cutscene.scenes()[scene_id]
@@ -47,9 +48,9 @@ func test_every_step_is_a_kind_the_player_knows_with_what_it_needs() -> void:
 			if step["kind"] == "actor":
 				var sheet: String = PunyArt.villager(step["villager"])["sheet"] if dressed else step["sheet"]
 				assert_true(ResourceLoader.exists(PunyArt.path(sheet)), "%s is one of Shade's sheets" % sheet)
-				assert_true(step.has("at") or step.has("cell") or (step.has("from") and step.has("to")), "an actor stands or crosses")
-				# On the world's stage an actor stands on a cell of it.
-				assert_eq(step.has("cell"), on_world, "%s: %s stands where its stage is" % [scene_id, sheet])
+				assert_true(step.has("at") or step.has("cell") or step.has("path") or (step.has("from") and step.has("to")), "an actor stands, crosses or walks a path")
+				# On the world's stage an actor stands on a cell of it, or walks its cells.
+				assert_eq(step.has("cell") or step.has("path"), on_world, "%s: %s stands where its stage is" % [scene_id, sheet])
 				if step.has("name"):
 					cast[String(step["name"])] = true
 

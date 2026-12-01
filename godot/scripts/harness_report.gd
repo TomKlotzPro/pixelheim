@@ -902,6 +902,12 @@ func field_plate() -> String:
 	return messages.message_tag.text if messages.message_tag.visible else messages.message_label.text
 
 
+func field_pool() -> String:
+	if not flags.has("--walk") or world.view == null or String(world.view.dressing.get("look", "")) != "sea":
+		return ""
+	return "wet" if (world.view.dressing["water"] as Dictionary).has(world.player_cell) else "dry"
+
+
 func field_post() -> String:
 	if not GameState.posting.is_open():
 		return ""

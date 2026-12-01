@@ -155,6 +155,27 @@ const float POST_PEAK = 0.6;
 const float POST_QUIET = 0.5;
 const float POST_RING = 2.0;
 const float POST_LIFT = 1.5;
+// The lighthouse's beam (PIX-521, Beacon): its lantern in the canvas (xy),
+// the angle it points (z) and its reach (w: 0, none). Where it passes the
+// sea's glints answer: BEACON_GLINTS times as many catch the light, warm.
+global uniform vec4 beacon;
+const float BEACON_HALF = 0.21;
+const float BEACON_GLINTS = 14.0;
+const vec3 BEACON_GLINT = vec3(1.0, 0.95, 0.78);
+// How squarely the beam falls on canvas pixel `at`, 0 (off it) to 1.
+float beacon_on(vec2 at) {
+	if (beacon.w <= 0.0) {
+		return 0.0;
+	}
+	vec2 to = at - beacon.xy;
+	float far = length(to) / beacon.w;
+	if (far >= 1.0) {
+		return 0.0;
+	}
+	float off = abs(mod(atan(to.y, to.x) - beacon.z + PI, TAU) - PI);
+	return (1.0 - smoothstep(0.0, BEACON_HALF, off)) * (1.0 - far);
+}
+
 // Foam under the moon (sun.w, LightRig): a cool lift, as the roofs' (roof_light).
 global uniform vec4 sun;
 const vec3 MOON_FOAM = vec3(0.7, 0.82, 1.0);
@@ -197,6 +218,58 @@ void vertex() {
 	VERTEX.x += lean;
 }
 
+// A marsh lying in patches among the grass (the Reach's two, PIX-571;
+// `mire_patches`, the ground's layer alone). Toned cell by cell as a
+// region's edge is, a patch of forty cells was a flat dark stain with a
+// stair for an outline. The mask's mire cells are read as one smooth field
+// (the mask's own filter between its cells, four taps round the pixel),
+// bent by a slow noise and frayed by a quick one, so the marsh ends on a
+// round, wandering shore: damp grass first, the murk further in, and pools
+// where it lies deepest (open_ground.gdshaderinc). The grid, and where the
+// hero walks, stay.
+uniform bool mire_patches = false;
+// The mire's hue in the mask and the alpha that marks it (PunyTerrain.TINTS,
+// KIND_MIRE).
+const vec3 MIRE_TINT = vec3(0.30, 0.42, 0.34);
+const float MIRE_ALPHA = 0.75;
+// Where the field's edge falls; how far a slow noise and a quick one move
+// it (of the field: a cell across a straight edge is about 0.6), how far
+// apart their bends are (cells); past FEN_DEEP the damp grass is murk, past
+// FEN_POOL a pool may lie.
+const float FEN_EDGE = 0.5;
+const float FEN_WANDER = 0.2;
+const float FEN_BENDS = 1.9;
+const float FEN_FRAY = 0.07;
+const float FEN_FRAYS = 0.4;
+const float FEN_DEEP = 0.8;
+const float FEN_POOL = 0.93;
+const float FEN_TAP = 0.3;
+
+// How deep in a marsh patch the art pixel at `at` (plane pixels) lies: 0 on
+// the grass, FEN_EDGE on its shore, 1 well inside. -1 where the mask holds
+// another tone beside it (the mix of two hues can't be told apart): the
+// cell's own tone stands there.
+float fen_depth(vec2 at) {
+	vec2 px = floor(at) + 0.5;
+	vec2 read = px - map_origin - mask_origin;
+	float field = 0.0;
+	for (int i = 0; i < 4; i++) {
+		vec2 tap = vec2(float(i % 2), float(i / 2)) * 2.0 - 1.0;
+		vec4 mask = texture(tint_map, (read + tap * FEN_TAP * CELL) / map_pixels);
+		if (mask.a > 0.1 && distance(mask.rgb / mask.a, MIRE_TINT / MIRE_ALPHA) > 0.08) {
+			return -1.0;
+		}
+		field += min(mask.a / MIRE_ALPHA, 1.0) * 0.25;
+	}
+	if (field <= 0.0 || field >= 1.0) {
+		return field;
+	}
+	vec2 cells = px / CELL;
+	field += (value_noise(cells / FEN_BENDS + 41.3) - 0.5) * 2.0 * FEN_WANDER * min(1.0, 4.0 * min(field, 1.0 - field) + 0.3);
+	field += (value_noise(cells / FEN_FRAYS + 7.9) - 0.5) * 2.0 * FEN_FRAY;
+	return clamp(field, 0.001, 0.999);
+}
+
 #include "res://shaders/open_ground.gdshaderinc"
 #include "res://shaders/frozen.gdshaderinc"
 #include "res://shaders/road_shape.gdshaderinc"
@@ -223,6 +296,31 @@ vec4 region_tone(vec2 at) {
 	vec2 read = tone_read(at);
 	vec2 texel = road_toned(floor(read / CELL) + 0.5, read + mask_origin);
 	return texture(tint_map, texel * CELL / map_pixels);
+}
+
+// A paved road under the snow (PIX-521, `snow_road`: the Frostgate's
+// cobbles): Shade's dirt shows past the stones' cells and whitens to a bank
+// of snow along them, but two dithers crossed it, a checker of noise along
+// both sides of the path: his dirt's own into his grass at its far edge,
+// and by the stones the tone's seam, the road's tone and the snow's read
+// through the Bayer jitter (tone_read). The bank is drawn again to the
+// road's own field (road_shape.gdshaderinc): snow up to the dirt's edge, in
+// its own cell's tone whole, and along the edge small tufts,
+// SNOW_TUFT_WIDE pixels each and up to SNOW_TUFT_DEEP out, as the Medieval
+// Age's snow patches end; past them the open snow.
+uniform bool snow_road = false;
+const float SNOW_TUFT_WIDE = 3.0;
+const float SNOW_TUFT_DEEP = 2.0;
+
+// How far past the bank's edge the art pixel at map pixel `p` lies, in
+// pixels (under 0: on the bank), the edge tufted.
+float snow_bank(vec2 p) {
+	vec3 field = road_field(p);
+	float out_px = (ROAD_GROUND_EDGE - field.x) / max(length(field.yz), 0.002);
+	// A tuft runs along the edge: across the field's slope.
+	float along = abs(field.y) > abs(field.z) ? p.y : p.x;
+	float tuft = floor(hash(vec2(floor((along + dot(map_origin, vec2(1.0))) / SNOW_TUFT_WIDE), 5.21)) * (SNOW_TUFT_DEEP + 1.0));
+	return out_px - tuft + 0.5;
 }
 
 #include "res://shaders/inland_water.gdshaderinc"
@@ -345,6 +443,18 @@ void fragment() {
 	if (sand_ground && !water) {
 		base.rgb = sand_ground_at(base.rgb, floor(world_pos) + 0.5 - map_origin);
 	}
+	// A marsh patch's own shore (PIX-571), not its cells' stair.
+	float fen = mire_patches ? fen_depth(world_pos) : -1.0;
+	if (fen >= 0.0) {
+		float rim = (art_dither(floor(world_pos)) - 0.5) * 0.08;
+		if (fen > FEN_EDGE + rim) {
+			tint = vec4(MIRE_TINT, MIRE_ALPHA);
+		} else if (tone_kind(tint.a) == KIND_MIRE) {
+			tint = vec4(0.0);
+		}
+		// Damp grass along the shore, the murk's full tone further in.
+		fen = fen > FEN_DEEP + rim * 2.0 ? 1.0 : 0.55;
+	}
 	int kind = tone_kind(tint.a);
 	// The Ash's ground and burnt rock's grassy top, scorched once toned
 	// (PIX-308).
@@ -358,9 +468,25 @@ void fragment() {
 		base.rgb = ground_patches(base.rgb, level);
 	}
 	bool toned = kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && is_dirt(base.rgb));
+	// A paved road's bank of snow (PIX-521): his dirt on it, his grass past
+	// it, whichever his dither drew there.
+	if (snow_road && toned && !water && (grass || is_dirt(base.rgb))) {
+		vec2 p = floor(world_pos) + 0.5 - map_origin;
+		bool banked = snow_bank(p) < 0.0;
+		if (banked == grass) {
+			grass = !banked;
+			level = grass ? patch_level(floor(world_pos)) : 0;
+			base.rgb = grass ? ground_patches(ROAD_INKS[0], level) : ROAD_INKS[5];
+		}
+		if (banked) {
+			// One dirt, in the tone of the cell it lies on, at its middle.
+			base.rgb = ROAD_INKS[5];
+			tint.rgb = texture(tint_map, (floor((p - mask_origin) / CELL) + 0.5) * CELL / map_pixels).rgb;
+		}
+	}
 	if (toned && !water && !puddle) {
 		float luma = dot(base.rgb, vec3(0.299, 0.587, 0.114));
-		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, strength);
+		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, kind == KIND_MIRE && fen >= 0.0 ? strength * fen : strength);
 	}
 	if (puddle) {
 		base.rgb = puddle_color(floor(world_pos));
@@ -424,9 +550,10 @@ void fragment() {
 		// there, brightest in its middle.
 		vec2 streak = vec2(floor(px.x / 3.0), px.y);
 		float slot = floor(world_time * 1.8 + hash(streak) * 9.0);
-		if (hash(streak + slot * 13.7) > 0.9965) {
+		float beam = beacon_on(px - plane_origin);
+		if (hash(streak + slot * 13.7) > 1.0 - 0.0035 * (1.0 + BEACON_GLINTS * beam)) {
 			float middle = mod(px.x, 3.0) == 1.0 ? 0.7 : 0.4;
-			base.rgb = mix(base.rgb, vec3(0.9, 1.0, 1.0), middle);
+			base.rgb = mix(base.rgb, mix(vec3(0.9, 1.0, 1.0), BEACON_GLINT, step(0.001, beam)), middle);
 		}
 	}
 	if (sway_alone) {

@@ -10,12 +10,13 @@ class_name AshArt
 ## The colours: K his dark outline; the burnt wood, charred to grey where
 ## the light catches it (N X P); ash heaped at a foot (Q U); timber, his
 ## woods (L W M D) and the dark behind boards (O); an ember's or ore's glint
-## (E F).
+## (E F); a hearth's stone under its soot, dark to light (G H J).
 const INKS := {
 	"K": Color("2e2036"), "N": Color("3b3134"), "X": Color("54443f"), "P": Color("8f8780"),
 	"Q": Color("6f6862"), "U": Color("aaa39b"),
 	"L": Color("c18f4f"), "W": Color("966a3a"), "M": Color("79542d"), "D": Color("644227"), "O": Color("1d1a20"),
 	"E": Color("e0743a"), "F": Color("e8b04a"),
+	"G": Color("4b474c"), "H": Color("6b676a"), "J": Color("8d8986"),
 }
 ## Dead trees, their foot on the bottom row: tall and broken, short and
 ## split, forked, and a stump with an ember in its crack.
@@ -150,6 +151,96 @@ const BEAM := [
 	".KDDKNXNXNNNNNNNNNK.",
 	"..KKKKKKKKKKKKKKKK..",
 ]
+## A burnt stead's chimney still standing (AshRuins, PIX-521: a stead read as
+## a log pen): its stack broken at the top, its shoulders, the hearth's
+## mouth dark over a heap of ash. Stone under soot, its foot on the bottom
+## row.
+const CHIMNEY := [
+	"......K..KK.....",
+	".....KJKKHGK....",
+	".....KJHHHGK....",
+	".....KHJHGGK....",
+	".....KGGGGGK....",
+	".....KJHJHGK....",
+	".....KHHHGNK....",
+	".....KGGGGGK....",
+	".....KHJHHGK....",
+	".....KJHHGGK....",
+	".....KGGGGGK....",
+	".....KJHJHNK....",
+	".....KHHHGGK....",
+	"....KKGGGGGKK...",
+	"...KJJHJHHGHGK..",
+	"...KJHHHHGHGGK..",
+	"...KGGGGGGGGGK..",
+	"..KKJHJHHJHGGKK.",
+	"..KJHHHHGHHHGGK.",
+	"..KGGGGGGGGGGGK.",
+	"..KJHJHHHJHGHGK.",
+	"..KJHHHGHHHHGGK.",
+	"..KJHKKKKKKKGGK.",
+	"..KHKOOOOOOOKGK.",
+	"..KJKOOOOOOOKGK.",
+	"..KHKOONNOOOKGK.",
+	"..KJKONXXNOOKGK.",
+	"..KHKNXQQXNOKGK.",
+	".UQKKKKKKKKKKKQ.",
+	"..UQQQQQQQQQQQ..",
+]
+## A corner post of its frame still standing, taller than the log walls:
+## charred through, split at the top, the notch its roof plate sat in, an
+## ember in a crack, ash at its foot.
+const POST := [
+	".......K........",
+	"......KXK.K.....",
+	"......KPKKNK....",
+	"......KPXXNK....",
+	"......KPXNNK....",
+	".....KKPXNNK....",
+	".....KNNNNNK....",
+	".....KKPXNNK....",
+	"......KPXNNK....",
+	"......KPXNNK....",
+	"......KPXKNK....",
+	"......KPXNNK....",
+	"......KPENNK....",
+	"......KPXNNK....",
+	"......KPXNNK....",
+	"......KPKNNK....",
+	"......KPXNNK....",
+	"......KPXNNK....",
+	"......KPXNNK....",
+	"......KPXNNK....",
+	"......KPXNNK....",
+	".....KPPXNNNK...",
+	"....UQKKKKKKQQ..",
+	".....UQQQQQQ....",
+]
+## Its doorframe: two charred posts and the lintel across them, sagged at
+## one end, the way in under it; as tall as the hero and no more, or its
+## lintel hides the floor behind it.
+const DOORFRAME := [
+	".KKKKKKKKKKK....",
+	"KXPXXNXXNXXNKKK.",
+	"KNXNNNENNNXNXXNK",
+	".KKKKNNNNNNXNNNK",
+	".KPNKKKKKKKKKKK.",
+	".KPNK......KPNK.",
+	".KXNK......KXNK.",
+	".KPNK......KPNK.",
+	".KPNK......KXNK.",
+	".KXNK......KPNK.",
+	".KPNK......KPNK.",
+	".KPNK......KXNK.",
+	".KXNK......KPNK.",
+	".KPNK......KPNK.",
+	".KPEK......KXNK.",
+	".KXNK......KPNK.",
+	".KPNK......KPNK.",
+	".KPNK......KXNK.",
+	"KPXNNK....KPXNNK",
+	"UQKKKQ....UQKKQQ",
+]
 const TILE := 16
 ## A dead tree's picture is two cells tall, its foot at the bottom.
 const SNAG_HEIGHT := 32
@@ -157,8 +248,8 @@ const SNAG_HEIGHT := 32
 static var _textures := {}
 
 
-## A piece's picture by name: "shoring", "spoil_a", "spoil_b", "log", "beam", or
-## "snag_<n>" (SNAGS), made once a session.
+## A piece's picture by name: "shoring", "spoil_a", "spoil_b", "log", "beam",
+## "chimney", "post", "doorframe", or "snag_<n>" (SNAGS), made once a session.
 static func texture(name: String) -> Texture2D:
 	if not _textures.has(name):
 		_textures[name] = ImageTexture.create_from_image(draw(name))
@@ -166,7 +257,7 @@ static func texture(name: String) -> Texture2D:
 
 
 ## Piece `name`, drawn: 16 px wide, a cell tall (a dead tree two); the
-## beam its own rows and no more.
+## beam and a stead's standing pieces their own rows and no more.
 static func draw(name: String) -> Image:
 	var rows: Array = []
 	var height := TILE
@@ -181,6 +272,9 @@ static func draw(name: String) -> Image:
 			rows = LOG
 		"beam":
 			rows = BEAM
+			height = rows.size()
+		"chimney", "post", "doorframe":
+			rows = {"chimney": CHIMNEY, "post": POST, "doorframe": DOORFRAME}[name]
 			height = rows.size()
 		_:
 			rows = SNAGS[int(name.trim_prefix("snag_")) % SNAGS.size()]

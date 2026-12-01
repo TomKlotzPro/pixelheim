@@ -73,7 +73,8 @@ class ExportTest(unittest.TestCase):
         fetched = re.search(r"const PACKS: Array\[String\] = \[(.*)\]", open(os.path.join(GODOT, "scripts", "sound.gd")).read()).group(1)
         self.assertEqual(sorted(re.findall(r'"([^"]+)"', fetched)), sorted(packs), "Sound fetches the packs the tool writes")
         self.assertEqual(re.findall(r'"([^"]+)"', fetched)[0], "title.pck", "the title's track is fetched first (PIX-552)")
-        self.assertIn('const TITLE := "music_title.ogg"', tool, "and its pack holds the title slot's track alone")
+        self.assertIn('const TITLE: Array[String] = ["music_title.ogg", "music_theme_opening.ogg"]', tool,
+                      "and its pack holds the title's track and the opening's score alone (PIX-575: New Game is a click away)")
         deploy = open(os.path.join(GODOT, "..", ".github", "workflows", "deploy.yml")).read()
         self.assertIn("tools/audio_packs.gd", deploy, "the deploy builds the packs")
         for pack in packs:

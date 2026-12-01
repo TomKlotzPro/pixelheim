@@ -6,7 +6,9 @@ For each slot godot/assets/audio/paid_music.json names (a track of
 audio.json's "tracks", or a story theme as "theme_<name>"), this pipes the
 file straight out of its zip into ffmpeg, never extracting one, puts its
 intro before it if it has one (cut at the bundle's handover, where the loop
-starts: loopBegin), brings it to the manifest's "loudness" (integrated LUFS)
+starts: loopBegin), edits it to a scene's beats if it has a "cut" (its
+segments one after another, then a "fade" out: the opening's score,
+PIX-575), brings it to the manifest's "loudness" (integrated LUFS)
 never past its "peak" (true peak), and encodes it as stereo Ogg Vorbis at
 the manifest's "quality": music_<slot>.ogg, with music.json, the list the
 game reads them by (each slot's file, loopBegin, length, loudness, peak,
@@ -51,6 +53,8 @@ RATE = 44100
 BLOCK = 64
 # A member bigger than this is no track (the bundle's longest WAV is 60 MiB).
 LARGEST = 128 * 1024 * 1024
+# An edit's own edge is eased over this many seconds (`cut`).
+EDGE = 0.02
 # What a track may come out over the manifest's peak (the encoder's rounding).
 SLACK_DB = 0.2
 
@@ -86,6 +90,30 @@ def joined(handover, intro_frames):
     if intro_frames > handover + RATE // 100:
         raise ValueError("the intro rings %.2f s past its handover: its tail would be cut" % ((intro_frames - handover) / RATE))
     return "[0:a]atrim=end_sample=%d,asetpts=PTS-STARTPTS[intro];[intro][1:a]concat=n=2:v=0:a=1[out]" % handover
+
+
+def cut(segments, fade, frames):
+    """The filter graph that plays `segments` of the source one after another
+    ([from, to] in seconds; a `to` past the file's end is its end), a score
+    edited to a scene's beats (PIX-575: the opening's). An edge the edit made
+    (not the file's own start or end, which join as the track loops) is
+    eased over EDGE; the whole fades out over its last `fade` seconds."""
+    parts, length = [], 0
+    for index, (start, end) in enumerate(segments):
+        a, b = round(start * RATE), min(round(end * RATE), frames)
+        if not 0 <= a < b:
+            raise ValueError("a cut from %s to %s of %.2f s" % (start, end, frames / RATE))
+        part = "[s%d]atrim=start_sample=%d:end_sample=%d,asetpts=PTS-STARTPTS" % (index, a, b)
+        if a > 0:
+            part += ",afade=t=in:d=%s" % EDGE
+        if b < frames:
+            part += ",afade=t=out:st=%.5f:d=%s" % ((b - a) / RATE - EDGE, EDGE)
+        parts.append(part + "[c%d]" % index)
+        length += b - a
+    count = len(segments)
+    return ("[0:a]asplit=%d%s;%s;%sconcat=n=%d:v=0:a=1,afade=t=out:st=%.5f:d=%s[out]" % (
+        count, "".join("[s%d]" % i for i in range(count)), ";".join(parts), "".join("[c%d]" % i for i in range(count)),
+        count, length / RATE - fade, fade))
 
 
 def rounded(frames, loop_begin, looped):
@@ -153,6 +181,11 @@ def prepare(zips, out):
                 sound_prep.ffmpeg("-i", intro, "-i", source, "-filter_complex", joined(loop_begin, frames_of(intro)), "-map", "[out]",
                                   "-c:a", "pcm_f32le", whole)
                 source = whole
+            if "cut" in entry:
+                edited = os.path.join(work, slot + "_cut.wav")
+                sound_prep.ffmpeg("-i", source, "-filter_complex", cut(entry["cut"], float(entry.get("fade", EDGE)), frames_of(source)),
+                                  "-map", "[out]", "-c:a", "pcm_f32le", edited)
+                source = edited
             looped = not slot.startswith("theme_")
             pad, graph = rounded(frames_of(source), loop_begin, looped)
             whole = os.path.join(work, slot + "_whole.wav")

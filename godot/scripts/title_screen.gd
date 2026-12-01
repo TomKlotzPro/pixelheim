@@ -67,6 +67,9 @@ var clock := 0.0
 var live := false
 ## Held on its first second, the menu away: the loading picture (`keyart`).
 var held := false
+## The opening plays over the village (PIX-575): the scene has its hour,
+## its camera and its places, and the title is out of sight until it ends.
+var scened := false
 var _hours_in := 0.0
 var _homeward := false
 var options: Array[Dictionary] = []
@@ -492,7 +495,7 @@ func _process(delta: float) -> void:
 	# (creation's Begin, a slot played) the sections are theirs, and their
 	# clock is never the scene's to move while the world starts over.
 	live = live and GameState.staged()
-	if live and not held:
+	if live and not held and not scened:
 		clock += minf(delta, STEP_S)
 		_pose()
 		_hours_in -= delta
@@ -586,8 +589,22 @@ func _new_game() -> void:
 		return
 	var opening := Cutscene.new()
 	opening.scene_id = "opening"
-	opening.on_done = _create_hero
+	opening.on_done = _after_opening
+	# The scene is staged in the village behind (PIX-575): the name and the
+	# menu step out of it, and the title leaves it its clock and camera.
+	scened = true
+	visible = false
 	add_child(opening)
+
+
+## The opening over (played or skipped): the title's own village again, at
+## its first second, behind hero creation.
+func _after_opening() -> void:
+	scened = false
+	visible = true
+	_homeward = false
+	_stage()
+	_create_hero()
 
 
 func _create_hero() -> void:

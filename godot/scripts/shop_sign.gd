@@ -84,6 +84,10 @@ const BRACKET := [
 	"##..............................",
 	".#..............................",
 ]
+## How wide a sign hangs, bracket and board, about the door's middle, with a
+## pixel or two of air: the nameplate pushed down beside it keeps this clear
+## (Hud.plate_spot, PIX-571).
+const WIDE := 36.0
 ## The rows of the bracket down to the arm's underside.
 const ARM_ROWS := 5
 ## How far over the door's top the sign reaches: its curl's top (the
