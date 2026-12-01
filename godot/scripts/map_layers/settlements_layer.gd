@@ -199,10 +199,11 @@ static func _decor_hamlet(view: MapView) -> void:
 				still.texture = PunyProps.texture(PunyProps.TUB if potted else piece["tile"]) if piece.has("tile") else HamletArt.texture(art)
 				var tall := TILE if piece.has("tile") else HamletArt.size(art).y
 				var root := stand_on(view, still, cell, Vector2(0, TILE - tall))
-				# What hangs on a wall moves in the wind (PIX-521): a net, and a
-				# banner's two tiles as one cloth.
-				if art == "wall_net":
-					sway(still, SWAY_NET)
+				# What hangs moves in the wind (PIX-521, PIX-581): a net on a
+				# wall or a rack, the sutler's tent's flap, and a banner's two
+				# tiles as one cloth.
+				if SWAY_ART.has(art):
+					sway(still, SWAY_ART[art])
 				elif piece.has("banner"):
 					sway(still, SWAY_BANNER.merged({"from_row": 0.0 if int(piece["tile"]) == Hamlet.BANNERS[piece["banner"]][0] else float(TILE)}))
 				stood[cell] = root

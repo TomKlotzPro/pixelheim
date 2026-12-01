@@ -1,4 +1,4 @@
 # The sway's report field (PIX-521): `field | says`, as the core's
 # (scripts/harness_report.txt), which it joins after its head, by name; its
 # function is `field_sway(report)` in feature.gd.
-sway | how many pieces standing on the map move in the world's wind (a reed bed, a line's wash, a net on a wall, a banner's tiles, a camp tent's flap), and the wind the shaders read: 0.00 with Reduce motion, when none moves: 96 wind 1.00 (PIX-521)
+sway | how many pieces standing on the map move in the world's wind (a reed bed, a line's wash, a net on a wall or a rack, a banner's tiles, a tent's flap), and the wind the shaders read: 0.00 with Reduce motion, when none moves: 96 wind 1.00 (PIX-521, PIX-581)
