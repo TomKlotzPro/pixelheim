@@ -630,7 +630,13 @@ static func button_keyed(node: Button, key: String, text: String) -> void:
 		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		row.offset_left = frame.content_margin_left
 		row.offset_right = -frame.content_margin_right
-		node.draw.connect(func() -> void: row.modulate.a = 0.6 if node.disabled else 1.0)
+		node.draw.connect(func() -> void:
+			row.modulate.a = 0.6 if node.disabled else 1.0
+			# Held down, the kit's face drops a row (button_pressed's "drop")
+			# and the cap goes with it, or its outline stood on the trim.
+			var drop := 1.0 if node.get_draw_mode() in [BaseButton.DRAW_PRESSED, BaseButton.DRAW_HOVER_PRESSED] else 0.0
+			row.offset_top = drop
+			row.offset_bottom = drop)
 		# The plank fits its cap and words once they're measured (in the tree).
 		row.minimum_size_changed.connect(func() -> void: node.custom_minimum_size = Vector2(row.get_combined_minimum_size().x + sides, PLANK))
 	node.text = ""

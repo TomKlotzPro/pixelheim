@@ -98,6 +98,19 @@ func test_a_keyed_planks_cap_fits_inside_the_kits_face() -> void:
 		var style := UiStyle.keycap_style(pressed, true, UiStyle.UI_SCALE, cap.slim)
 		var drawn := Rect2(cap.get_parent().position + cap.position, cap.size).grow_individual(style.expand_margin_left, style.expand_margin_top, style.expand_margin_right, style.expand_margin_bottom)
 		assert_true(face.encloses(drawn), "pressed %s: the cap %s inside the face %s" % [pressed, drawn, face])
+	# Held down, the kit's face drops a row and the cap with it (PIX-576):
+	# left where it stood, its outline was on the pressed plank's trim.
+	button.toggle_mode = true
+	button.set_pressed_no_signal(true)
+	await wait_process_frames(2)
+	var held := button.get_theme_stylebox("pressed") as StyleBoxTexture
+	var sunk := Rect2(held.content_margin_left, held.content_margin_top + 1, button.size.x - held.content_margin_left - held.content_margin_right, UiStyle.PLANK - held.content_margin_top - held.content_margin_bottom)
+	assert_eq(sunk.position.y, face.position.y + 1, "the pressed face is a row down")
+	var row: Control = cap.get_parent()
+	for pressed: bool in [false, true]:
+		var style := UiStyle.keycap_style(pressed, true, UiStyle.UI_SCALE, cap.slim)
+		var drawn := Rect2(row.position + cap.position, cap.size).grow_individual(style.expand_margin_left, style.expand_margin_top, style.expand_margin_right, style.expand_margin_bottom)
+		assert_true(sunk.encloses(drawn), "held, cap pressed %s: the cap %s inside the pressed face %s" % [pressed, drawn, sunk])
 
 
 

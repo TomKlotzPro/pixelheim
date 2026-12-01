@@ -234,8 +234,11 @@ func _refresh() -> void:
 		# The chosen row in the window, by the rows' real height: two lines
 		# of type and the frame stand taller than ROW_HEIGHT, so counting by
 		# it let a row far down the list be chosen out of sight.
-		var pitch := int((list.get_child(0) as Control).get_combined_minimum_size().y) + list.get_theme_constant("separation")
-		scroll.scroll_vertical = clampi(scroll.scroll_vertical, (selected + 1) * pitch - int(list_tall), selected * pitch)
+		# The window is whole rows less the gap after the last (PIX-576):
+		# with the gap taken off, it settles on a row's top, never 4 px in.
+		var gap := list.get_theme_constant("separation")
+		var pitch := int((list.get_child(0) as Control).get_combined_minimum_size().y) + gap
+		scroll.scroll_vertical = clampi(scroll.scroll_vertical, (selected + 1) * pitch - gap - int(list_tall), selected * pitch)
 	_set_footer()
 
 

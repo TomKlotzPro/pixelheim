@@ -870,4 +870,13 @@ func test_the_packs_list_ends_on_a_whole_row() -> void:
 		var pitch := (pack.list.get_child(0) as Control).size.y + gap
 		var rows := (pack.scroll.size.y + gap) / pitch
 		assert_eq(rows, roundf(rows), "large %s: %s rows of %s in a window of %s" % [large, rows, pitch, pack.scroll.size.y])
+		# Scrolled mid-list, the window still starts on a row's top (it
+		# settled 4 px into it, the gap after the chosen row counted in).
+		assert_gt(pack.list.get_child_count(), int(rows) + 2, "a middle to scroll to")
+		for step in int(rows) + 1:
+			pack._command(_action(&"move_down")).call()
+		await wait_process_frames(2)
+		assert_gt(pack.scroll.scroll_vertical, 0, "large %s: scrolled" % large)
+		assert_lt(pack.selected, pack.list.get_child_count() - 1, "large %s: not at the list's end" % large)
+		assert_eq(pack.scroll.scroll_vertical % int(pitch), 0, "large %s: scrolled %s, rows of %s" % [large, pack.scroll.scroll_vertical, pitch])
 		pack.close()
