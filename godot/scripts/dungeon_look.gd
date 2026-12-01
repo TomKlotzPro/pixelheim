@@ -242,20 +242,22 @@ static func pools(map: MapData, cell: Vector2i) -> bool:
 			var at := cell + Vector2i(dx, dy)
 			if String(map.grid.get(at, "")) == "lamp":
 				return false
-			if not PunyDungeon._solid(map.grid, at) and mini(_open_run(map, at, Vector2i.RIGHT), _open_run(map, at, Vector2i.DOWN)) < ROOM:
+			var across := _open_run(map, at, Vector2i.RIGHT)
+			if across > 0 and mini(across, _open_run(map, at, Vector2i.DOWN)) < ROOM:
 				return false
 	return true
 
 
-## How many cells of open ground run through `cell` along `step`, both ways.
+## How many cells of open ground run through `cell` along `step`, both ways:
+## none when `cell` is rock.
 static func _open_run(map: MapData, cell: Vector2i, step: Vector2i) -> int:
-	var run := 1
+	var run := -1
 	for way: Vector2i in [step, -step]:
-		var at := cell + way
+		var at := cell
 		while not PunyDungeon._solid(map.grid, at):
 			run += 1
 			at += way
-	return run
+	return maxi(run, 0)
 
 
 ## Whether a kept-clear cell (a way, a chest) stands beside `cell`.
