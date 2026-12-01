@@ -2541,6 +2541,10 @@ msgid "A place's name opens away from the hero and waits for the end of a fight;
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A plank's key cap reads in capitals and holds « ÉCHAP » whole, and the pack's list ends on a whole row"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A press or a click on a typing caption shows it whole and lets you read it, on every caption"
 msgstr ""
 
@@ -5778,6 +5782,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Paladins in soldier's steel, the mayor, Hilda, Odo, Sela and the goblins and orcs no longer step one frame out of time: their swings, stumbles and falls play the frames they were drawn for"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Passing a story's lines no longer rings their sounds all at once, and the hero's own numbers rise no higher than a foe's"
 msgstr ""
 
 #: assets/data/changelog.json

@@ -149,3 +149,24 @@ func test_a_click_moves_the_scene_on_and_reaches_nothing_under_it() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	get_tree().paused = false
+
+
+## PIX-576: a line passed with E played the sounds on the way to the next
+## one all at once (two bells stacked at the name). They are dropped, in
+## every scene; a scene left to play sounds each.
+func test_a_line_passed_drops_the_sounds_on_the_way() -> void:
+	var scene: Cutscene = autofree(Cutscene.new())
+	var sounds := 0
+	for scene_id: String in Cutscene.scenes():
+		for step: Dictionary in Cutscene.scenes()[scene_id]:
+			if step["kind"] != "sound":
+				continue
+			sounds += 1
+			Sound._played_at.clear()
+			scene._passing = true
+			await scene._run(step)
+			assert_true(Sound._played_at.is_empty(), "%s: %s isn't heard in passing" % [scene_id, step["event"]])
+			scene._passing = false
+			await scene._run(step)
+			assert_false(Sound._played_at.is_empty(), "%s: %s is heard when the scene plays" % [scene_id, step["event"]])
+	assert_gt(sounds, 0, "the opening rings its bell")

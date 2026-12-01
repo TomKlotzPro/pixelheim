@@ -316,7 +316,10 @@ func _run(step: Dictionary) -> void:
 		"glow":
 			_glow(step)
 		"sound":
-			Sound.play(String(step["event"]))
+			# A line passed with E drops the sounds on the way to the next
+			# (PIX-576: they all played at once, two bells at the name).
+			if not _passing:
+				Sound.play(String(step["event"]))
 		"fade":
 			await _fade(1.0 if step["to"] == "black" else 0.0, float(step.get("seconds", 0.6)))
 		"caption":
@@ -341,7 +344,8 @@ func _run(step: Dictionary) -> void:
 		"shake":
 			# The story's ground is heard even where reduced motion keeps the
 			# picture still; the logo's slam shakes in silence (PIX-413).
-			Sound.play("rumble")
+			if not _passing:
+				Sound.play("rumble")
 			_shake(float(step.get("strength", 5)), float(step.get("seconds", 1.0)))
 			if _placed and not still:
 				_quake = Vector3(float(step.get("seconds", 1.0)), float(step.get("seconds", 1.0)), float(step.get("strength", 5)))

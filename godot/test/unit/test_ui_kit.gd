@@ -84,17 +84,60 @@ func test_the_boss_bar_fills_inside_its_frame() -> void:
 
 
 ## PIX-395: a keyed plank's cap stands inside the kit's face (22 px between
-## its trims, the content box's top row being trim), a pixel clear of it,
-## not over its frame; the plank stays PLANK tall.
+## its trims, a row under the content box's top, which is trim), not over
+## its frame; the plank stays PLANK tall. The cap is the face's height
+## (PIX-576: an accent over a capital needs its 22).
 func test_a_keyed_planks_cap_fits_inside_the_kits_face() -> void:
 	var button: Button = add_child_autofree(UiStyle.button("Continue", func() -> void: pass, "Esc"))
 	await wait_process_frames(1)
 	assert_eq(button.size.y, float(UiStyle.PLANK))
 	var frame := button.get_theme_stylebox("normal") as StyleBoxTexture
-	var face := Rect2(frame.content_margin_left, frame.content_margin_top + 2, button.size.x - frame.content_margin_left - frame.content_margin_right, UiStyle.PLANK - frame.content_margin_top - frame.content_margin_bottom - 2)
+	var face := Rect2(frame.content_margin_left, frame.content_margin_top + 1, button.size.x - frame.content_margin_left - frame.content_margin_right, UiStyle.PLANK - frame.content_margin_top - frame.content_margin_bottom)
 	var cap: Keycap = button.get_node("keyed").get_child(0)
 	for pressed: bool in [false, true]:
 		var style := UiStyle.keycap_style(pressed, true, UiStyle.UI_SCALE, cap.slim)
 		var drawn := Rect2(cap.get_parent().position + cap.position, cap.size).grow_individual(style.expand_margin_left, style.expand_margin_top, style.expand_margin_right, style.expand_margin_bottom)
 		assert_true(face.encloses(drawn), "pressed %s: the cap %s inside the face %s" % [pressed, drawn, face])
+	# Held down, the kit's face drops a row and the cap with it (PIX-576):
+	# left where it stood, its outline was on the pressed plank's trim.
+	button.toggle_mode = true
+	button.set_pressed_no_signal(true)
+	await wait_process_frames(2)
+	var held := button.get_theme_stylebox("pressed") as StyleBoxTexture
+	var sunk := Rect2(held.content_margin_left, held.content_margin_top + 1, button.size.x - held.content_margin_left - held.content_margin_right, UiStyle.PLANK - held.content_margin_top - held.content_margin_bottom)
+	assert_eq(sunk.position.y, face.position.y + 1, "the pressed face is a row down")
+	var row: Control = cap.get_parent()
+	for pressed: bool in [false, true]:
+		var style := UiStyle.keycap_style(pressed, true, UiStyle.UI_SCALE, cap.slim)
+		var drawn := Rect2(row.position + cap.position, cap.size).grow_individual(style.expand_margin_left, style.expand_margin_top, style.expand_margin_right, style.expand_margin_bottom)
+		assert_true(sunk.encloses(drawn), "held, cap pressed %s: the cap %s inside the pressed face %s" % [pressed, drawn, sunk])
 
+
+
+## PIX-576: « Échap » on a keyed plank's slim cap stood a pixel out of it,
+## the É's accent over its top outline and the p's foot under its bottom
+## one ("Esc" has neither): its 22 px of ink have no room in the kit's 22 px
+## face. A slim cap reads in capitals, so every named key's French is
+## inside the cap's outline, up and pressed, and the plank is no taller.
+func test_a_slim_cap_holds_a_named_keys_french() -> void:
+	Text.apply("fr")
+	for key: String in Controls.NAMED:
+		var button: Button = add_child_autofree(UiStyle.button("Garder", func() -> void: pass, key))
+		await wait_process_frames(1)
+		assert_eq(button.size.y, float(UiStyle.PLANK))
+		var cap: Keycap = button.get_node("keyed").get_child(0)
+		assert_eq(cap.label.text, Controls.named(key).to_upper(), "in capitals: no foot under the line")
+		var font := cap.label.get_theme_font("font")
+		var size := cap.label.get_theme_font_size("font_size")
+		var ink := Ink.of_text(cap.label.text, font, size)
+		for pressed: bool in [false, true]:
+			var style := UiStyle.keycap_style(pressed, true, UiStyle.UI_SCALE, true)
+			# The label's line, centred in the cap's content box.
+			var box := cap.size.y - style.content_margin_top - style.content_margin_bottom
+			var top := style.content_margin_top + (box - cap.label.get_line_height()) / 2.0
+			# Inside the outline the style draws (a pixel, on the kit's grid).
+			# Pressed, its top comes down one.
+			var inside := Vector2(-style.expand_margin_top + (2.0 if pressed else 1.0), cap.size.y + style.expand_margin_bottom - 1.0)
+			assert_gte(top + ink.position.y, inside.x, "%s pressed %s: its top under the cap's outline" % [cap.label.text, pressed])
+			assert_lte(top + ink.end.y, inside.y, "%s pressed %s: its foot over the cap's outline" % [cap.label.text, pressed])
+	Text.apply("en")

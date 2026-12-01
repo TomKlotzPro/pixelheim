@@ -83,7 +83,8 @@ var _figures: Array[Rect2] = []
 ## there (PIX-340, keep_clear), this far apart, at most this far.
 const SLOT_MARGIN := 1.0
 const MOST_LIFT := 36.0
-## A blow's number on a foe steps up this far at most: over its own tag and
+## A number (a blow on a foe, or the hero's own hurt or heal, PIX-576) steps
+## up this far at most: over its own tag and
 ## no further (PIX-571: with no side free, at the view's edge under a pack's
 ## marks, it stood three cells over the foe it hit, among the others). Past
 ## that it shows where it is, drawn over the tags and the marks.
@@ -416,10 +417,10 @@ func float_number(value: int, at: Vector2, color: Color, crit := false, who: Obj
 	label.z_index = Foes.OVER_TAGS + (1 if crit else 0)
 	# Counting up where the number it takes over began (PIX-515: placed
 	# anew, it went from one side of its foe to the other at every blow).
-	# The hero's own (a blow taken, a heal) belongs over their head.
+	# The hero's own (a blow taken, a heal) belongs over their head, and
+	# steps up no further than a foe's (PIX-576: it rose two cells over it).
 	var on_foe := world == null or who != world.player
-	if on_foe:
-		label.set_meta("most", NUMBER_LIFT)
+	label.set_meta("most", NUMBER_LIFT)
 	if joined:
 		var spot: Vector2 = last["spot"]
 		label.position = Vector2(Ink.centred(_ink(label), spot.x), spot.y)

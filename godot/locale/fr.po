@@ -2541,6 +2541,10 @@ msgid "A place's name opens away from the hero and waits for the end of a fight;
 msgstr "Le nom d'un lieu s'ouvre loin du héros et attend la fin d'un combat ; les indications de l'aube et de la visite ont leur plaque"
 
 #: assets/data/changelog.json
+msgid "A plank's key cap reads in capitals and holds « ÉCHAP » whole, and the pack's list ends on a whole row"
+msgstr "La touche d'une planche s'écrit en capitales et contient « ÉCHAP » en entier, et la liste du sac finit sur une ligne entière"
+
+#: assets/data/changelog.json
 msgid "A press or a click on a typing caption shows it whole and lets you read it, on every caption"
 msgstr "Appuyer ou cliquer sur une légende en train de s'écrire l'affiche en entier et vous laisse la lire, sur toutes les légendes"
 
@@ -5779,6 +5783,10 @@ msgstr "Manette en main"
 #: assets/data/changelog.json
 msgid "Paladins in soldier's steel, the mayor, Hilda, Odo, Sela and the goblins and orcs no longer step one frame out of time: their swings, stumbles and falls play the frames they were drawn for"
 msgstr "Les paladins en acier de soldat, le maire, Hilda, Odo, Sela, les gobelins et les orques ne sont plus décalés d'une image : leurs coups, leurs faux pas et leurs chutes jouent enfin les images dessinées pour eux"
+
+#: assets/data/changelog.json
+msgid "Passing a story's lines no longer rings their sounds all at once, and the hero's own numbers rise no higher than a foe's"
+msgstr "Passer les lignes d'une histoire ne fait plus sonner leurs bruits d'un coup, et les chiffres du héros ne montent pas plus haut que ceux d'un monstre"
 
 #: assets/data/changelog.json
 msgid "Past Ten"
