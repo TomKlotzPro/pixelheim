@@ -2509,6 +2509,10 @@ msgid "A new dream under Sela's roof, the first night after Pell comes home"
 msgstr "Un nouveau rêve sous le toit de Sela, la première nuit après le retour de Pell"
 
 #: assets/data/changelog.json
+msgid "A new game opens on the real Pixelheim at night, the five on the mountain road and the dragon's shadow over the square, cut to an orchestral score"
+msgstr "Une nouvelle partie s'ouvre sur le vrai Pixelheim de nuit, les cinq sur la route de la montagne et l'ombre du dragon sur la place, au rythme d'une musique orchestrale"
+
+#: assets/data/changelog.json
 msgid "A new hero starts only from New Game on the title screen; with every slot taken, it says so instead of overwriting anyone"
 msgstr "Un nouveau héros ne commence que depuis Nouvelle partie, sur l'écran titre ; si tous les emplacements sont pris, le jeu le dit au lieu d'écraser qui que ce soit"
 
@@ -4621,6 +4625,10 @@ msgid "Intelligence finally feeds the mana pool: casters gain +2 max MP per INT 
 msgstr "L'Intelligence alimente enfin la réserve de mana : les lanceurs de sorts gagnent +2 PM max par point d'INT"
 
 #: assets/data/changelog.json
+msgid "Into the Night"
+msgstr "Dans la nuit"
+
+#: assets/data/changelog.json
 msgid "Into the Shadows"
 msgstr "Dans l'ombre"
 
@@ -6265,6 +6273,10 @@ msgid "Saltmere's doors are shut for now: its people, their quests and the sea c
 msgstr "Les portes de Saltmere restent closes pour l'instant : ses habitants, leurs quêtes et la grotte marine arriveront avec le chapitre de la côte"
 
 #: assets/data/changelog.json
+msgid "Saltmere's jetty stands on piles with a head and its boats tied, and the lighthouse sweeps the bay with its beam"
+msgstr "La jetée de Saltmere tient sur ses pieux, avec sa tête et ses barques amarrées, et le phare balaie la baie de son faisceau"
+
+#: assets/data/changelog.json
 msgid "Saltmere's sand, grass and road meet on wandering edges by the fish racks, not on a staircase of tiles"
 msgstr "Le sable, l'herbe et la route de Saltmere se rejoignent en bords irréguliers près des séchoirs à poisson, et non plus en escalier de cases"
 
@@ -7361,6 +7373,10 @@ msgid "The Quill"
 msgstr "La plume"
 
 #: assets/data/changelog.json
+msgid "The Reach's marshes, the chimney smoke, the inn's sign, the sea cave's pool, Blackiron's cliffs and the river's head look as they should, and two places that stopped the hero for nothing no longer do"
+msgstr "Les marais de la Marche des Cendres, la fumée des cheminées, l'enseigne de l'auberge, le bassin de la grotte marine, les falaises de Fernoir et la source de la rivière ont l'air qu'il faut, et deux endroits qui arrêtaient le héros pour rien ne l'arrêtent plus"
+
+#: assets/data/changelog.json
 msgid "The Reach's two marsh patches, by the road to the Mirefen and by the south road to Saltmere, are rounded blobs, no longer dark rectangles"
 msgstr "Les deux marécages de la Marche, près de la route des Marais de Fange et de la route du sud vers Saltmere, sont des taches arrondies et non plus des rectangles sombres"
 
@@ -7825,6 +7841,10 @@ msgid "The mountain road's camp keeps off the road: no fire or log lies across t
 msgstr "Le campement de la route de la montagne laisse la route libre : plus de feu ni de bûche en travers du chemin"
 
 #: assets/data/changelog.json
+msgid "The mountain's gate is a real gatehouse, the burnt steads keep their chimneys and beams, and the Frostgate's path has a bank of snow"
+msgstr "La porte de la montagne est un vrai corps de garde, les fermes brûlées gardent leur cheminée et leurs poutres, et le chemin de la Porte-Givre a son talus de neige"
+
+#: assets/data/changelog.json
 msgid "The music and the sound effects arrive just after, in the background; until then you hear the game's own sounds"
 msgstr "La musique et les bruitages arrivent juste après, en arrière-plan ; d'ici là, vous entendez les sons du jeu lui-même"
 
@@ -8179,6 +8199,10 @@ msgstr "L'écran de chargement du web prend vie : un coursier marche sur la ro
 #: assets/data/changelog.json
 msgid "The well stands where it is drawn: you no longer walk onto its roof, and E shows on it from every side"
 msgstr "Le puits se trouve là où il est dessiné : vous ne marchez plus sur son toit, et E s'affiche dessus de tous les côtés"
+
+#: assets/data/changelog.json
+msgid "The wind moves the reeds, the washing, the nets, the banners and the tents' flaps"
+msgstr "Le vent agite les roseaux, le linge, les filets, les bannières et les rabats des tentes"
 
 #: assets/data/changelog.json
 msgid "The wind moves the world: trees, wheat and flowers sway, their tops more than their feet, as gusts roll across the land"

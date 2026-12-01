@@ -1,6 +1,18 @@
 {
   "releases": [
     {
+      "version": "0.420.0",
+      "date": "2026-12-01",
+      "codename": "Into the Night",
+      "notes": [
+        "A new game opens on the real Pixelheim at night, the five on the mountain road and the dragon's shadow over the square, cut to an orchestral score",
+        "Saltmere's jetty stands on piles with a head and its boats tied, and the lighthouse sweeps the bay with its beam",
+        "The wind moves the reeds, the washing, the nets, the banners and the tents' flaps",
+        "The mountain's gate is a real gatehouse, the burnt steads keep their chimneys and beams, and the Frostgate's path has a bank of snow",
+        "The Reach's marshes, the chimney smoke, the inn's sign, the sea cave's pool, Blackiron's cliffs and the river's head look as they should, and two places that stopped the hero for nothing no longer do"
+      ]
+    },
+    {
       "version": "0.419.0",
       "date": "2026-11-30",
       "codename": "Plain Words",
