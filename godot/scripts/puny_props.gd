@@ -17,7 +17,7 @@ class_name PunyProps
 ## in pixels from that cell's top-left corner. A lamp is a post with its
 ## lantern drawn in code (LampArt, PIX-311: Shade's cold torch read as a bug
 ## on the road by day); its tile here marks where it stands. The torch's
-## flames still burn by the story's village (StoryVillage).
+## frames are the tiles a lamp is known by.
 const LAMP_FRAMES := [151, 152, 153, 154, 155, 156, 157]
 const LAMP_FPS := 8.0
 const WELL := [[Vector2i(0, -2), 3007], [Vector2i(1, -2), 3008], [Vector2i(0, -1), 3227], [Vector2i(1, -1), 3228], [Vector2i(0, 0), 3447], [Vector2i(1, 0), 3448]]

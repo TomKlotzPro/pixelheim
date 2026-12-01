@@ -338,7 +338,7 @@ func _weigh(size: int) -> void:
 
 ## A boss's glow `reach` world pixels either side and half that before and
 ## behind: an oval in AURA_STEPS rings of whole pixels, brightest at its
-## middle, as a wall torch's glow is stepped (StoryVillage.glow_texture).
+## middle, as a wall torch's glow is stepped (Lights.glow_texture).
 static func aura_texture(reach: int) -> Texture2D:
 	if _auras.has(reach):
 		return _auras[reach]
