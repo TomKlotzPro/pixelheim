@@ -4221,6 +4221,10 @@ msgid "Frost creeps over the stair down to the ice cave in Liane's room"
 msgstr "Le givre gagne l'escalier qui descend à la grotte de glace, dans la chambre de Liane"
 
 #: assets/data/changelog.json
+msgid "Full Orchestra"
+msgstr "Grand orchestre"
+
+#: assets/data/changelog.json
 msgid "GATHERING TEACHES FORAGING: every patch you pick trains it, and a better forager often picks two"
 msgstr "LA RÉCOLTE ENSEIGNE LA CUEILLETTE : chaque point de récolte cueilli l'entraîne, et un cueilleur aguerri en ramasse souvent deux"
 
@@ -5527,6 +5531,10 @@ msgstr "La première nuit, les maisons en feu éclairent la place en halos doux�
 #: assets/data/changelog.json
 msgid "On the town's tour, a rebuilt building rises at its stop: the ruin gives way in a cloud of dust, the walls go up row by row, and it lands under confetti"
 msgstr "Pendant la visite du bourg, un bâtiment reconstruit s'élève à son arrêt : la ruine cède dans un nuage de poussière, les murs montent rang par rang, et il se pose sous les confettis"
+
+#: assets/data/changelog.json
+msgid "On the web only the chosen soundtrack downloads"
+msgstr "Sur le web, seule la bande-son choisie se télécharge"
 
 #: assets/data/changelog.json
 msgid "On the web the game starts about three times sooner: it loads 20 MB instead of 64 before the title"
@@ -7957,6 +7965,10 @@ msgid "The relics now come in order, one region after another"
 msgstr "Les reliques viennent désormais dans l'ordre, une région après l'autre"
 
 #: assets/data/changelog.json
+msgid "The retro soundtrack stays, one row away in Options, Sound: Soundtrack, Orchestral or Retro"
+msgstr "La bande-son rétro reste, à une ligne dans Options, Son : Bande-son, Orchestrale ou Rétro"
+
+#: assets/data/changelog.json
 msgid "The ridge between regions shows where you've seen it, waypoints and goals stay on the page, and a goal underground shows at its door"
 msgstr "La crête entre les régions apparaît là où vous l'avez vue, les relais et les objectifs restent sur la page, et un objectif sous terre s'affiche à sa porte"
 
@@ -8207,6 +8219,10 @@ msgstr "L'écran de chargement du web prend vie : un coursier marche sur la ro
 #: assets/data/changelog.json
 msgid "The well stands where it is drawn: you no longer walk onto its roof, and E shows on it from every side"
 msgstr "Le puits se trouve là où il est dessiné : vous ne marchez plus sur son toit, et E s'affiche dessus de tous les côtés"
+
+#: assets/data/changelog.json
+msgid "The whole game plays its orchestral soundtrack: every place, fight and festival has its orchestral version"
+msgstr "Tout le jeu joue sa bande-son orchestrale : chaque lieu, combat et fête a sa version pour orchestre"
 
 #: assets/data/changelog.json
 msgid "The wind moves the reeds, the washing, the nets, the banners and the tents' flaps"

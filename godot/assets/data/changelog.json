@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.422.0",
+      "date": "2026-12-01",
+      "codename": "Full Orchestra",
+      "notes": [
+        "The whole game plays its orchestral soundtrack: every place, fight and festival has its orchestral version",
+        "The retro soundtrack stays, one row away in Options, Sound: Soundtrack, Orchestral or Retro",
+        "On the web only the chosen soundtrack downloads"
+      ]
+    },
+    {
       "version": "0.421.0",
       "date": "2026-12-01",
       "codename": "Small Things",

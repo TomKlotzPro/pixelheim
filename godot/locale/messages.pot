@@ -4221,6 +4221,10 @@ msgid "Frost creeps over the stair down to the ice cave in Liane's room"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Full Orchestra"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "GATHERING TEACHES FORAGING: every patch you pick trains it, and a better forager often picks two"
 msgstr ""
 
@@ -5526,6 +5530,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the town's tour, a rebuilt building rises at its stop: the ruin gives way in a cloud of dust, the walls go up row by row, and it lands under confetti"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the web only the chosen soundtrack downloads"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7957,6 +7965,10 @@ msgid "The relics now come in order, one region after another"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The retro soundtrack stays, one row away in Options, Sound: Soundtrack, Orchestral or Retro"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The ridge between regions shows where you've seen it, waypoints and goals stay on the page, and a goal underground shows at its door"
 msgstr ""
 
@@ -8206,6 +8218,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The well stands where it is drawn: you no longer walk onto its roof, and E shows on it from every side"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The whole game plays its orchestral soundtrack: every place, fight and festival has its orchestral version"
 msgstr ""
 
 #: assets/data/changelog.json
