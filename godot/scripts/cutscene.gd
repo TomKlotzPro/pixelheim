@@ -30,6 +30,9 @@ const THEME_WAIT_S := 6.0
 ## How far the scene's clock may stand from its score before it is set by
 ## it (s): a frame's worth is the mixer's own grain.
 const SCORE_SLACK := 0.05
+## Further behind than a long frame holds the music up (s), the score was
+## started over: the scene takes it up where the scene is.
+const SCORE_BEHIND := 1.0
 ## What a place's stage stands in the world is in this group, gone with the
 ## stage (and, as the world's own decor, with its map).
 const STAGED := &"staged"
@@ -139,8 +142,9 @@ func _open() -> void:
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(caption)
 	var skip := UiStyle.hints(["{key:interact}", "next", "Esc", "skip"], true)
-	skip.position = Vector2(VIEW.x - 280, 22)
 	add_child(skip)
+	# From the right edge: French's « Échap passer » ran to the screen's.
+	skip.position = Vector2(VIEW.x - 85 - skip.get_combined_minimum_size().x, 22)
 	front = Control.new()
 	front.size = VIEW
 	front.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -248,7 +252,13 @@ func _process(delta: float) -> void:
 	# phrase. Only while the score moves, so a silent machine still plays.
 	var heard := Sound.theme_seconds()
 	if follows_score() and heard > _heard and absf(heard - clock) > SCORE_SLACK:
-		clock = heard
+		# A score far behind was started over under the scene (its pack
+		# landed past the wait, Sound._take_over): it comes to the scene's
+		# second, never the scene back to its first.
+		if clock - heard > SCORE_BEHIND:
+			Sound.seek_theme(clock)
+		else:
+			clock = heard
 	_heard = heard
 	if _line_until > 0.0 and clock >= _line_until:
 		_line_until = 0.0
@@ -630,7 +640,7 @@ func _glow(step: Dictionary) -> void:
 ## rimmed by them as its folk are, a shadow at its feet; with `lantern`, a
 ## lantern's light about it once it is dark. With `path` (cells) it walks
 ## them over `seconds`, turning as the road does, `back` cells behind the
-## one who leads the file; with Reduce motion it stands where it would end.
+## one who leads the file; with Reduce motion it stands where it sets out.
 func _stand(step: Dictionary, spec: Dictionary) -> void:
 	var size := float(step.get("scale", 1.0))
 	var body := Node2D.new()
