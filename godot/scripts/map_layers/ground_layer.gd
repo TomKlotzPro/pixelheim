@@ -153,6 +153,9 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# The water swells, glints and foams at the shore (PIX-223).
 	var water := _toning(view)
 	water.set_shader_parameter("road_ground", view.kept.road_map != null)
+	# A paved road under the snow keeps a bank of it along its stones, tufted
+	# at its edge (PIX-521: the Frostgate's read as a checker).
+	water.set_shader_parameter("snow_road", view.kept.road_map != null and view.house_style.get("snow", false) and not Streets.areas(view.data.id).is_empty())
 	# Saltmere's sand meets its grass on a wandering edge (PIX-551).
 	if view.kept.sand_map != null:
 		water.set_shader_parameter("sand_ground", true)

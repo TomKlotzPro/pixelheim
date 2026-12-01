@@ -104,10 +104,21 @@ func test_every_dock_runs_out_from_a_bank_the_hero_reaches() -> void:
 			docks += 1
 			var at: Vector2i = span[0]
 			var axis := PunyTerrain.span_axis(map.grid, at)
+			# A pier's head (PIX-521): the cells at its far end whose planks run
+			# across it, the stem's own end and one either side of it.
+			var head := span.filter(func(cell: Vector2i) -> bool: return PunyTerrain.span_axis(map.grid, cell) != axis)
+			var far := 0
 			for cell: Vector2i in span:
-				assert_eq(PunyTerrain.span_axis(map.grid, cell), axis, "%s: the dock at %s runs one way" % [map.id, at])
+				far = maxi(far, cell.x * axis.x + cell.y * axis.y)
+			for cell: Vector2i in span:
+				if cell in head:
+					assert_eq(PunyTerrain.span_axis(map.grid, cell), Vector2i(axis.y, axis.x), "%s: the head at %s runs across the dock at %s" % [map.id, cell, at])
+					assert_eq(cell.x * axis.x + cell.y * axis.y, far, "%s: the head at %s lies at the dock's far end" % [map.id, cell])
+					continue
 				var landed := [-axis, axis].any(func(step: Vector2i) -> bool: return _is_land(map, PunyTerrain.span_end(map.grid, cell, step)))
 				assert_true(landed, "%s: the dock at %s runs out from the bank" % [map.id, cell])
+			assert_true(head.is_empty() or head.size() == 3, "%s: a head is the stem's end and a cell either side (%d)" % [map.id, head.size()])
+			for cell: Vector2i in span:
 				for step: Vector2i in SIDES:
 					assert_ne(map.tile_at(cell + step), "water", "%s: the dock at %s stands in the sea, not part way over a river" % [map.id, cell])
 			assert_true(reach.has(at), "%s: the hero can walk onto the dock at %s" % [map.id, at])

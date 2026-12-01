@@ -164,6 +164,8 @@ static func _add_gate_piece(view: MapView, piece: Dictionary) -> void:
 			sprite.modulate = GateArt.CHARRED
 		"iron":
 			sprite.modulate = EntranceArt.BLACK_IRON
+		"dark":
+			sprite.modulate = EntranceArt.DARK_STONE
 	if piece["flat"]:
 		sprite.position = Vector2(cell * TILE) + at
 		view.ground.add_child(sprite)
@@ -172,8 +174,9 @@ static func _add_gate_piece(view: MapView, piece: Dictionary) -> void:
 	var root := Node2D.new()
 	root.position = Vector2(cell * TILE) + Vector2(0, TILE + at.y)
 	root.add_to_group("decor")
-	# A tile is a cell tall; ours (PIX-556) as tall as drawn.
-	var size := sprite.texture.get_size() if piece["sheet"] == "gate" else Vector2(TILE, TILE)
+	# A tile is a cell tall; ours (PIX-556; the Vault's door, PIX-521) as
+	# tall as drawn.
+	var size := sprite.texture.get_size() if piece["sheet"] in ["gate", "hamlet"] else Vector2(TILE, TILE)
 	sprite.position = Vector2(at.x, -size.y)
 	if piece.get("turn", false):
 		# Laid on its side, its top to the west (the avalanche's pine).

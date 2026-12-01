@@ -1,0 +1,8 @@
+# The jetty's flows (PIX-361: a feature's flows, read after tools/flows.txt
+# as its own, scripts/features/jetty/), a line each as in flows.txt.
+# Saltmere's jetty stands in the sea (PIX-521): a pile under each side of
+# its deck and legs under its head, its shade on the water, a bollard on
+# each end of the head and a rope from each of the three boats; the hero
+# walks out along it to its head, where the bollards stand in the way.
+jetty | --map saltmere --at 31,24 | map=saltmere jetty=piles 2\d shade \d+ bollards 2 ropes 3 | travel field
+jetty-head | --map saltmere --at 31,29 --walk d,d,d,d,l,l | map=saltmere cell=\(31, 31\) | travel field

@@ -5,7 +5,12 @@ extends MapLayer
 ## audit: « a flat grey plain with blobs, in a rectangle »). Five steads
 ## the Night of Ash burnt, each where it stood (STEADS, by hand): the house's
 ## frame charred black, its log walls fallen here and there, a charred keg
-## or crate in what was its floor; a handcart left scorched by the door; a
+## or crate in what was its floor; and what says a house stood there
+## (PIX-521: the frame alone read as a log pen): its stone chimney still
+## standing in the back wall, two corner posts taller than the walls, the
+## doorframe at its door, a roof beam fallen across the floor and one ember
+## still alive under it, on the Ash's ember layer, for the night; a handcart
+## left scorched by the door; a
 ## dead orchard in its rows (AshArt's trees, standing as they died); and a
 ## paddock's fence along its edge, fallen in places, the logs lying in the
 ## ash. Where the land heals round a lit ember lamp (Lamps, the Post's
@@ -31,24 +36,31 @@ const MAP := "overworld"
 ## Each stead: its house's frame (the rect its log walls ring) open at its
 ## `door` and fallen at its `fallen` cells (a log lying there instead);
 ## `rubble` on its floor (never beside a fallen wall: it would cut the
-## ground round it in two, Hamlet.fits); its handcart's left cell; its orchard (a dead tree
+## ground round it in two, Hamlet.fits); its `chimney` in the back wall and
+## the two corner `posts` standing tall (cells of its walls that stand);
+## the floor cell its fallen `beam` lies from, eastward; its handcart's left cell; its orchard (a dead tree
 ## every other cell of the rect, row and column); its paddock's fence (a
 ## rect a cell thick) and the gaps where it fell.
 const STEADS: Array[Dictionary] = [
 	# West, its cart left past its orchard.
 	{"frame": Rect2i(4, 22, 4, 3), "door": Vector2i(5, 24), "fallen": [Vector2i(4, 22)], "rubble": [Vector2i(6, 23)],
+		"chimney": Vector2i(6, 22), "posts": [Vector2i(7, 22), Vector2i(4, 24)], "beam": Vector2i(5, 23),
 		"cart": Vector2i(16, 24), "orchard": Rect2i(10, 21, 5, 5), "paddock": Rect2i(2, 26, 8, 1), "gaps": [Vector2i(5, 26), Vector2i(8, 26)]},
 	# Below Blackiron's waystation: its orchard half in the lamp's ring.
 	{"frame": Rect2i(31, 22, 4, 3), "door": Vector2i(32, 24), "fallen": [Vector2i(31, 22)], "rubble": [Vector2i(33, 23)],
+		"chimney": Vector2i(33, 22), "posts": [Vector2i(34, 22), Vector2i(31, 24)], "beam": Vector2i(32, 23),
 		"cart": Vector2i(35, 23), "orchard": Rect2i(22, 22, 7, 3), "paddock": Rect2i(30, 26, 7, 1), "gaps": [Vector2i(33, 26)]},
 	# Between the roads north of the Ash's middle, its paddock by the road.
 	{"frame": Rect2i(33, 13, 5, 3), "door": Vector2i(35, 15), "fallen": [Vector2i(37, 13), Vector2i(37, 14)], "rubble": [Vector2i(34, 14)],
+		"chimney": Vector2i(35, 13), "posts": [Vector2i(33, 13), Vector2i(37, 15)], "beam": Vector2i(35, 14),
 		"cart": Vector2i(39, 16), "orchard": Rect2i(25, 13, 5, 3), "paddock": Rect2i(38, 12, 6, 1), "gaps": [Vector2i(40, 12), Vector2i(41, 12)]},
 	# Below Greyhold's waystation: its orchard in the lamp's ring.
 	{"frame": Rect2i(53, 17, 4, 3), "door": Vector2i(54, 19), "fallen": [Vector2i(53, 17)], "rubble": [Vector2i(55, 18)],
+		"chimney": Vector2i(55, 17), "posts": [Vector2i(56, 17), Vector2i(53, 19)], "beam": Vector2i(54, 18),
 		"cart": Vector2i(57, 20), "orchard": Rect2i(60, 17, 7, 3), "paddock": Rect2i(52, 22, 5, 1), "gaps": [Vector2i(54, 22)]},
 	# East, toward Greyhold's road out.
 	{"frame": Rect2i(70, 21, 4, 3), "door": Vector2i(71, 23), "fallen": [Vector2i(70, 21)], "rubble": [Vector2i(72, 22)],
+		"chimney": Vector2i(72, 21), "posts": [Vector2i(73, 21), Vector2i(70, 23)], "beam": Vector2i(71, 22),
 		"cart": Vector2i(75, 24), "orchard": Rect2i(76, 19, 5, 5), "paddock": Rect2i(68, 25, 8, 1), "gaps": [Vector2i(71, 25), Vector2i(74, 25)]},
 ]
 ## What burnt is drawn this dark (a shade lighter than the gate's burnt
@@ -66,6 +78,11 @@ const YOUNG := 16
 ## What lay on the floor: a keg or a crate (HamletArt's, at the Puny folk's
 ## scale).
 const RUBBLE := ["keg", "box"]
+## Where a fallen beam lies in its cell (AshArt's "beam", 20 px: on over the
+## next cell), and which of the cinders' spots its ember glows at
+## (GroundDetail.VARIANTS: just under the beam's lower edge).
+const BEAM_AT := Vector2(3, 2)
+const EMBER := 2
 ## A burnt floor's soot under its frame, so a stead reads as a house's
 ## footprint (AshArt's inks: soot, char, heaped ash, by a die out of a
 ## hundred), in blocks of BLOCK pixels, its edge breaking up over EDGE
@@ -88,7 +105,9 @@ static var _glint: SpriteFrames
 
 ## The steads on `map` as they're laid: a list of pieces, each {"kind":
 ## "floor" (flat under a frame, its `size`), "post" (a frame's or a
-## paddock's log wall, its fence `mask`), "log" (flat), "rubble" (its
+## paddock's log wall, its fence `mask`; `tall` a frame's corner post
+## standing over it), "chimney" (in a frame's wall), "doorframe" (over its
+## door, blocking nothing), "beam" (flat), "log" (flat), "rubble" (its
 ## `art`), "cart", "tree" (its `variant`), "cell",
 ## "cells" it blocks, "mended" where the ground under it has healed
 ## (`healed`, MapView's)}, and "blocks", every cell blocked. `kept`: cells
@@ -114,8 +133,12 @@ static func lay(map: MapData, kept: Dictionary, healed: Dictionary) -> Dictionar
 		for cell: Vector2i in walls:
 			if cell in stead["fallen"]:
 				_lie(map, kept, out, cell)
+			elif cell == stead["chimney"]:
+				_stand(map, kept, out, {"kind": "chimney", "cell": cell})
 			else:
-				_stand(map, kept, out, {"kind": "post", "cell": cell, "set": walls})
+				_stand(map, kept, out, {"kind": "post", "cell": cell, "set": walls, "tall": cell in stead["posts"]})
+		pieces.append({"kind": "doorframe", "cell": stead["door"], "cells": [] as Array[Vector2i]})
+		pieces.append({"kind": "beam", "cell": stead["beam"], "cells": [] as Array[Vector2i]})
 		var cart: Vector2i = stead["cart"]
 		_stand(map, kept, out, {"kind": "cart", "cell": cart, "cells": [cart, cart + Vector2i.RIGHT] as Array[Vector2i]})
 		for i: int in stead["rubble"].size():
@@ -132,7 +155,8 @@ static func lay(map: MapData, kept: Dictionary, healed: Dictionary) -> Dictionar
 	# Each post's fence joined to the posts that stand beside it.
 	var standing := {}
 	for piece: Dictionary in pieces:
-		if piece["kind"] == "post":
+		# A wall's logs run on into the chimney beside them.
+		if piece["kind"] in ["post", "chimney"]:
 			standing[piece["cell"]] = true
 	for piece: Dictionary in pieces:
 		piece["mended"] = healed.has(piece.get("middle", piece["cell"]))
@@ -281,6 +305,32 @@ static func _draw(view: MapView, piece: Dictionary) -> void:
 			sprite.position = Vector2(cell * TILE)
 			sprite.add_to_group("decor")
 			view.ground.add_child(sprite)
+			# Under the Ash's ember layer: the ember under the beam glows on
+			# the soot, not through it.
+			view.ground.move_child(sprite, view.ember_layer.get_index())
+			return
+		"beam":
+			sprite.texture = AshArt.texture("beam")
+			sprite.position = Vector2(cell * TILE) + BEAM_AT
+			sprite.add_to_group("decor")
+			view.ground.add_child(sprite)
+			if mended:
+				sprite.modulate = WEATHERED
+			else:
+				GroundDetail.place(view.ember_layer, cell, GroundDetail.coords("cinders", EMBER))
+			return
+		"doorframe":
+			sprite.texture = AshArt.texture("doorframe")
+			stand_on(view, sprite, cell, Vector2(0, TILE - sprite.texture.get_height()))
+			if mended:
+				sprite.modulate = WEATHERED
+			return
+		"chimney":
+			# Stone under its soot, drawn as dark as it is: no char's tone.
+			sprite.texture = AshArt.texture("chimney")
+			stand_on(view, sprite, cell, Vector2(0, TILE - sprite.texture.get_height()))
+			cast(view, Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), TILE - 4.0, sprite.texture.get_height())
+			block(view, cell)
 			return
 		"log":
 			sprite.texture = PunyTerrain.sheet().tile_texture(LOG) if mended else AshArt.texture("log")
@@ -293,7 +343,17 @@ static func _draw(view: MapView, piece: Dictionary) -> void:
 			return
 		"post":
 			sprite.texture = PunyProps.texture(PunyProps.FENCE[piece["mask"]])
-			stand_on(view, sprite, cell, Vector2.ZERO)
+			var root := stand_on(view, sprite, cell, Vector2.ZERO)
+			if piece.get("tall", false):
+				# A corner post over the wall's logs, charred in its own art.
+				var post := Sprite2D.new()
+				post.centered = false
+				post.texture = AshArt.texture("post")
+				post.position = Vector2(0, -post.texture.get_height())
+				if mended:
+					post.modulate = WEATHERED
+				root.add_child(post)
+				cast(view, Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), 6.0, post.texture.get_height())
 		"rubble":
 			sprite.texture = HamletArt.texture(piece["art"])
 			stand_on(view, sprite, cell, Vector2(0, TILE - HamletArt.size(piece["art"]).y))
@@ -359,15 +419,15 @@ static func floor_texture(size: Vector2i) -> Texture2D:
 
 
 ## What the harness reports (ashruins=): the pieces laid by kind, and how
-## many stand mended: floors 5 posts 65 trees 40 carts 5 rubble 5 logs 14
-## mended 0.
+## many stand mended: floors 5 posts 62 chimneys 5 doorframes 5 beams 5
+## trees 40 carts 5 rubble 5 logs 14 mended 0.
 static func describe(view: MapView) -> String:
 	if view == null or not view.has_meta("ash_ruins"):
 		return ""
-	var counts := {"floor": 0, "post": 0, "tree": 0, "cart": 0, "rubble": 0, "log": 0}
+	var counts := {"floor": 0, "post": 0, "chimney": 0, "doorframe": 0, "beam": 0, "tree": 0, "cart": 0, "rubble": 0, "log": 0}
 	var mended := 0
 	for piece: Dictionary in view.get_meta("ash_ruins")["pieces"]:
 		counts[piece["kind"]] += 1
 		mended += 1 if piece["mended"] else 0
-	return "floors %d posts %d trees %d carts %d rubble %d logs %d mended %d" % [
-		counts["floor"], counts["post"], counts["tree"], counts["cart"], counts["rubble"], counts["log"], mended]
+	return "floors %d posts %d chimneys %d doorframes %d beams %d trees %d carts %d rubble %d logs %d mended %d" % [
+		counts["floor"], counts["post"], counts["chimney"], counts["doorframe"], counts["beam"], counts["tree"], counts["cart"], counts["rubble"], counts["log"], mended]

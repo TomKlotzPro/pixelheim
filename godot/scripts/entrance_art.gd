@@ -12,14 +12,18 @@ class_name EntranceArt
 ##   comes up there), ore and a barrel at the rock's foot;
 ## - the sea cave: a dark arch at the sea cliff's foot, rocks heaped either
 ##   side of it, a barrel of the smugglers' rum, driftwood on the sand;
-## - the Ashen Mountain's gate (both its sides): a gatehouse in the rock, a
-##   tower either side with its cone roof and the gate between them, its
+## - the Ashen Mountain's gate (both its sides): a gatehouse in the rock,
+##   three cells tall in the mountain's dark stone (PIX-521: at two, a
+##   tower and its roof, the story's goal stood smaller than Pixelheim's
+##   own gate): Rampart's towers and arch, the pack's shaft under each
+##   tower's cone roof and its gabled gate roof between them, the
 ##   portcullis down while the story bars it, a torch on each tower burning
 ##   at night (PIX-312);
 ## - the Kings' Vault (PIX-312: it was a pale grille tile): a door of black
-##   iron, studded and banded, in an arch cut in the rock under the old
-##   kings' carved crown, a stone king keeping it either side; open, its
-##   leaves swung in on the dark and the hoard's gold glinting in it;
+##   iron two cells tall, studded and banded, in an arch cut in the rock
+##   under the old kings' carved crown, a stone king keeping it either
+##   side; open, its leaves swung in on the dark and the hoard's gold
+##   glinting in it;
 ## - the ice cave's stair down through Liane's floor: frost creeping out
 ##   over the boards and the carpet round it, and the cold's pale light
 ##   coming up it (shaders/stair_frost.gdshader). The Greyhold cellars'
@@ -52,6 +56,14 @@ const ROCKS := [1964, 2622]
 ## towers and their roofs are Rampart's, Pixelheim's gatehouse).
 const GATE_BARRED := 1499
 const GATE_OPEN := 1501
+## The pack's own tall gatehouse (PIX-521): a tower's shaft between its
+## foot (Rampart.TOWER) and its cone roof (Rampart.ROOF), west and east,
+## and the gabled roof over the gate between them, its ridge and its eave.
+const SHAFT := [1048, 1050]
+const GABLE := [826, 1046]
+## The mountain's stone, as a modulate: the pack's pale sandstone under the
+## Ash's soot, dark as the rock it stands in, still stone by daylight.
+const DARK_STONE := Color(0.6, 0.56, 0.6)
 ## Shade's overworld sheet's driftwood.
 const DRIFTWOOD := 703
 ## How dark the Vault's door was (a grille tile toned): black iron. Its own
@@ -116,7 +128,10 @@ static func plan(map: MapData, way: Dictionary, barred: bool) -> Dictionary:
 		"sea_cave":
 			_sea_cave(at, pieces)
 		"mountain_gate":
-			_mountain_gate(at, barred, pieces)
+			# Tall where it stands in the rock's face; from behind (the
+			# mountain road's side, the road coming down to it) as low as it
+			# was, or its gable would stand on the road.
+			_mountain_gate(at, barred, pieces, not WorldTiles.is_walkable(map.tile_at(at + Vector2i.UP)))
 		"vault_door":
 			_vault_door(at, barred, pieces)
 	for piece: Dictionary in pieces:
@@ -167,26 +182,33 @@ static func _sea_cave(at: Vector2i, pieces: Array[Dictionary]) -> void:
 	pieces.append(_piece(at + Vector2i(1, 3), "world", DRIFTWOOD, Vector2(6, 1), "", true))
 
 
-## A gatehouse in the rock at `at`: the gate, a tower on the rock either
-## side, their roofs a cell above, and a torch on each tower's face by the
-## gate (PIX-312), burning at night.
-static func _mountain_gate(at: Vector2i, barred: bool, pieces: Array[Dictionary]) -> void:
-	pieces.append(_piece(at, "props", GATE_BARRED if barred else GATE_OPEN))
+## A gatehouse in the rock at `at`, in the mountain's dark stone: the gate,
+## a tower on the rock either side with its cone roof, and a torch on each
+## tower's face by the gate (PIX-312), burning at night. `tall` (PIX-521),
+## three cells of it: a shaft under each roof and the gabled gate roof
+## between the towers.
+static func _mountain_gate(at: Vector2i, barred: bool, pieces: Array[Dictionary], tall: bool) -> void:
+	pieces.append(_piece(at, "props", GATE_BARRED if barred else GATE_OPEN, Vector2.ZERO, "dark"))
+	if tall:
+		pieces.append(_piece(at + Vector2i.UP, "props", GABLE[1], Vector2.ZERO, "dark"))
+		pieces.append(_piece(at + Vector2i.UP * 2, "props", GABLE[0], Vector2.ZERO, "dark"))
 	for side in 2:
 		var tower := at + (Vector2i.LEFT if side == 0 else Vector2i.RIGHT)
-		pieces.append(_piece(tower, "props", Rampart.TOWER[side]))
-		pieces.append(_piece(tower + Vector2i.UP, "props", Rampart.ROOF[side]))
+		pieces.append(_piece(tower, "props", Rampart.TOWER[side], Vector2.ZERO, "dark"))
+		if tall:
+			pieces.append(_piece(tower + Vector2i.UP, "props", SHAFT[side], Vector2.ZERO, "dark"))
+		pieces.append(_piece(tower + Vector2i.UP * (2 if tall else 1), "props", Rampart.ROOF[side], Vector2.ZERO, "dark"))
 		pieces.append(_art(tower, "torch", "torch", GATE_TORCH[side]))
 
 
 ## The Kings' Vault's door at `at` (PIX-312: it was a pale grille tile): a
-## door of black iron, studded and banded, its two leaves in an arch cut in
-## the rock, the old kings' crown carved over it and a stone king keeping it
-## either side; open, its leaves swung in on the dark, and the hoard's gold
-## glinting in it.
+## door of black iron two cells tall (PIX-521), studded and banded, its two
+## leaves in an arch cut in the rock, the old kings' crown carved over it
+## and a stone king keeping it either side; open, its leaves swung in on
+## the dark, and the hoard's gold glinting in it.
 static func _vault_door(at: Vector2i, barred: bool, pieces: Array[Dictionary]) -> void:
 	pieces.append(_art(at, "hamlet", "vault_door" if barred else "vault_door_open"))
-	pieces.append(_art(at + Vector2i.UP, "hamlet", "vault_lintel"))
+	pieces.append(_art(at + Vector2i.UP * 2, "hamlet", "vault_lintel"))
 	if not barred:
 		pieces.append(_art(at, "glint", "glint"))
 	pieces.append(_piece(at + Vector2i.LEFT, "dungeon", PunyDungeon.STATUE, Vector2(3, 0)))

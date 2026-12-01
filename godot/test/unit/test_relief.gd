@@ -185,8 +185,11 @@ func test_a_drawn_town_leaves_no_plain_piece_flat() -> void:
 			assert_true(sprite.use_parent_material, "a stall's awning hangs flat")
 	# Cloth hangs flat wherever a place hangs it, at any age.
 	var hung := FileAccess.get_file_as_string("res://scripts/map_layers/settlements_layer.gd")
-	for cloth: String in ["awning", "line", "day"]:
+	for cloth: String in ["awning", "day"]:
 		assert_string_contains(hung, "%s.use_parent_material = true" % cloth)
+	# A line's wash moves in the wind (PIX-521): its own shader, as flat.
+	assert_string_contains(hung, "sway(line, SWAY_WASH)")
+	assert_string_contains(FileAccess.get_file_as_string("res://shaders/sway.gdshader"), "NORMAL_MAP = RELIEF_FLAT;")
 	KeptGround.forget()
 
 

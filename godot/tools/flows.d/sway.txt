@@ -1,0 +1,11 @@
+# The sway's flows (PIX-361: a feature's flows, read after tools/flows.txt
+# as its own, scripts/features/sway/), a line each as in flows.txt.
+# The wind in cloth and reeds (PIX-521): the Mirefen's reed beds lean in it
+# from their foot, Saltmere's washing line and the nets on its walls lift,
+# Greyhold's banners hang in it and a pack's tent flap on the Reach; with
+# Reduce motion the wind the shaders read is none, and nothing moves.
+sway-reeds | --map mirefen --at 30,20 | map=mirefen sway=\d{2,3} wind 1\.00 | field
+sway-reeds-still | --map mirefen --at 30,20 still | map=mirefen sway=\d{2,3} wind 0\.00 | field
+sway-cloth | --map saltmere --at 40,16 | map=saltmere sway=\d+ wind 1\.00 | travel field
+sway-banners | --map greyhold | map=greyhold sway=\d+ wind 1\.00 | travel field
+sway-tents | --map overworld --at 48,9 | map=overworld sway=\d+ wind 1\.00 | travel field

@@ -97,6 +97,43 @@ func test_a_barred_gate_shows_its_portcullis_down_and_the_vault_its_iron() -> vo
 	assert_has(_tiles(road, vault, false), PunyDungeon.STATUE, "a stone king keeping it")
 
 
+## The story's goal stands taller than the village's own gate (PIX-521: it
+## was two cells, a tower and its roof): in the rock's face three cells,
+## foot, shaft and roof, the gabled gate roof between the towers, all in
+## the mountain's dark stone; from behind, on the mountain road, as low as
+## it was and nothing of it on the road. The Vault's door is two cells
+## tall, its crown over that.
+func test_the_mountains_gate_stands_three_cells_tall_and_the_vaults_door_two() -> void:
+	var reach := MapData.load_by_id("overworld")
+	var at := Vector2i(48, 6)
+	var plan := EntranceArt.plan(reach, _way_at(reach, at), true)
+	var by_cell := {}
+	for piece: Dictionary in plan["pieces"]:
+		if piece["sheet"] == "props":
+			by_cell[piece["cell"]] = piece["tile"]
+			assert_eq(piece["tone"], "dark", "the mountain's dark stone at %s" % piece["cell"])
+	for side in 2:
+		var tower := at + (Vector2i.LEFT if side == 0 else Vector2i.RIGHT)
+		assert_eq(by_cell.get(tower, -1), Rampart.TOWER[side], "a tower's foot")
+		assert_eq(by_cell.get(tower + Vector2i.UP, -1), EntranceArt.SHAFT[side], "its shaft")
+		assert_eq(by_cell.get(tower + Vector2i.UP * 2, -1), Rampart.ROOF[side], "its roof, three cells up")
+	assert_eq(by_cell.get(at + Vector2i.UP * 2, -1), EntranceArt.GABLE[0], "the gate's gabled roof between them")
+	assert_true(plan["blocks"].is_empty(), "all of it in the rock: nothing new blocked")
+	assert_eq(plan["pieces"].filter(func(piece: Dictionary) -> bool: return piece["sprite"] == "torch").size(), 2, "and its two torches kept")
+	var road := MapData.load_by_id("mountain_road")
+	var behind := Vector2i(17, 30)
+	var low := EntranceArt.plan(road, _way_at(road, behind), false)
+	for piece: Dictionary in low["pieces"]:
+		assert_ne(piece["cell"], behind + Vector2i.UP, "nothing stands on the road down to it")
+		assert_gte((piece["cell"] as Vector2i).y, behind.y - 1, "two cells from behind")
+	var vault := EntranceArt.plan(road, _way_at(road, Vector2i(12, 2)), true)
+	assert_eq(HamletArt.size("vault_door").y, 2 * MapView.TILE, "the Vault's door two cells tall")
+	assert_eq(HamletArt.size("vault_door_open"), HamletArt.size("vault_door"), "open as shut")
+	for piece: Dictionary in vault["pieces"]:
+		if piece["sprite"] == "vault_lintel":
+			assert_eq(piece["cell"], Vector2i(12, 0), "its crown over the two")
+
+
 func _tiles(map: MapData, way: Dictionary, barred: bool) -> Array:
 	return EntranceArt.plan(map, way, barred)["pieces"].map(func(piece: Dictionary) -> int: return piece["tile"])
 

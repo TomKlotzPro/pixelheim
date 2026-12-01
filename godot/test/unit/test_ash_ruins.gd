@@ -29,13 +29,14 @@ static func _healed_whole(map: MapData) -> Dictionary:
 
 
 ## How many pieces a stead lays: its orchard's trees, its frame's walls
-## standing and fallen, its cart, its rubble, its paddock's posts and gaps.
+## standing and fallen (its chimney one of them), its doorframe and its
+## beam, its cart, its rubble, its paddock's posts and gaps.
 static func _expected(stead: Dictionary) -> int:
 	var orchard: Rect2i = stead["orchard"]
 	var trees := ceili(orchard.size.x / 2.0) * ceili(orchard.size.y / 2.0)
 	var frame: Rect2i = stead["frame"]
 	var walls := 2 * (frame.size.x + frame.size.y) - 4 - 1
-	return 1 + trees + walls + 1 + stead["rubble"].size() + (stead["paddock"] as Rect2i).size.x
+	return 1 + trees + walls + 2 + 1 + stead["rubble"].size() + (stead["paddock"] as Rect2i).size.x
 
 
 func test_every_piece_of_every_stead_is_laid() -> void:
@@ -45,6 +46,9 @@ func test_every_piece_of_every_stead_is_laid() -> void:
 	for piece: Dictionary in laid["pieces"]:
 		if piece["kind"] == "floor":
 			floors += 1
+			continue
+		# A doorframe stands over its door and blocks nothing.
+		if piece["kind"] == "doorframe":
 			continue
 		cells[piece["cell"]] = piece["kind"]
 	assert_eq(floors, AshRuins.STEADS.size(), "a floor under every frame")
@@ -56,7 +60,7 @@ func test_every_piece_of_every_stead_is_laid() -> void:
 			for x in range(orchard.position.x, orchard.end.x, 2):
 				assert_eq(cells.get(Vector2i(x, y), ""), "tree", "a tree at %s" % Vector2i(x, y))
 		for cell: Vector2i in AshRuins.ring(stead["frame"], stead["door"]):
-			assert_eq(cells.get(cell, ""), "log" if cell in stead["fallen"] else "post", "the frame's wall at %s" % cell)
+			assert_eq(cells.get(cell, ""), "log" if cell in stead["fallen"] else ("chimney" if cell == stead["chimney"] else "post"), "the frame's wall at %s" % cell)
 		assert_eq(cells.get(stead["cart"], ""), "cart", "the cart at %s" % stead["cart"])
 		for cell: Vector2i in stead["rubble"]:
 			assert_eq(cells.get(cell, ""), "rubble", "rubble at %s" % cell)
@@ -66,6 +70,57 @@ func test_every_piece_of_every_stead_is_laid() -> void:
 			assert_eq(cells.get(cell, ""), "log" if cell in stead["gaps"] else "post", "the paddock's fence at %s" % cell)
 		assert_false(cells.has(stead["door"]), "the door at %s open" % stead["door"])
 	assert_eq(laid["pieces"].size(), expected, "every piece laid")
+
+
+## A stead reads as a house that stood (PIX-521: it read as a log pen): a
+## chimney in its back wall, two corner posts standing tall, a doorframe
+## over its door that blocks nothing, a beam across its floor.
+func test_each_stead_keeps_what_says_a_house_stood() -> void:
+	var laid: Dictionary = _laid()["laid"]
+	for stead: Dictionary in AshRuins.STEADS:
+		var frame: Rect2i = stead["frame"]
+		var mine: Array = laid["pieces"].filter(func(piece: Dictionary) -> bool: return frame.has_point(piece["cell"]) and piece["kind"] != "floor")
+		var of := func(kind: String) -> Array: return mine.filter(func(piece: Dictionary) -> bool: return piece["kind"] == kind)
+		var chimneys: Array = of.call("chimney")
+		assert_eq(chimneys.size(), 1, "one chimney in the stead at %s" % frame.position)
+		assert_eq((chimneys[0]["cell"] as Vector2i).y, frame.position.y, "in its back wall")
+		var tall: Array = of.call("post").filter(func(piece: Dictionary) -> bool: return piece["tall"])
+		assert_eq(tall.size(), 2, "two corner posts standing tall")
+		for piece: Dictionary in tall:
+			var cell: Vector2i = piece["cell"]
+			assert_true(cell.x in [frame.position.x, frame.end.x - 1] and cell.y in [frame.position.y, frame.end.y - 1], "%s is a corner" % cell)
+		var doors: Array = of.call("doorframe")
+		assert_eq(doors.size(), 1, "one doorframe")
+		assert_eq(doors[0]["cell"], stead["door"], "over its door")
+		assert_true(doors[0]["cells"].is_empty(), "and the door stays open")
+		assert_does_not_have(laid["blocks"], stead["door"], "the door's cell unblocked")
+		var beams: Array = of.call("beam")
+		assert_eq(beams.size(), 1, "one fallen beam")
+		assert_true(frame.grow(-1).has_point(beams[0]["cell"]), "on its floor")
+		assert_true(beams[0]["cells"].is_empty(), "walked over")
+		assert_does_not_have(stead["rubble"], beams[0]["cell"], "not under its rubble's own cell")
+
+
+## One ember still alive under each fallen beam, on the Ash's own ember
+## layer (lit by nothing but itself at night), over the floor's soot.
+func test_an_ember_glows_under_each_beam() -> void:
+	var root := Node2D.new()
+	add_child_autofree(root)
+	var actors := Node2D.new()
+	root.add_child(actors)
+	var map := MapData.load_by_id(AshRuins.MAP)
+	var view := MapView.new(map, actors)
+	view.plan(map.spawn)
+	view.build(root)
+	for stead: Dictionary in AshRuins.STEADS:
+		var beam: Vector2i = stead["beam"]
+		var tile := view.ember_layer.get_cell_atlas_coords(beam)
+		assert_true(GroundDetail.glows(tile), "a cinder under the beam at %s" % beam)
+		assert_not_null(view.ember_layer.get_cell_tile_data(beam), "and its tile is in the sheet")
+	var floors := view.ground.get_children().filter(func(node: Node) -> bool: return node is Sprite2D and (node as Sprite2D).texture in AshRuins._floors.values())
+	assert_eq(floors.size(), AshRuins.STEADS.size(), "the steads' floors")
+	for floor_sprite: Node in floors:
+		assert_lt(floor_sprite.get_index(), view.ember_layer.get_index(), "the soot lies under the ember layer")
 
 
 func test_all_in_the_ash_off_every_road_spot_and_station() -> void:
@@ -157,18 +212,18 @@ func test_drawn_on_the_reach() -> void:
 	assert_eq(laid["pieces"].size(), _laid()["laid"]["pieces"].size(), "five steads, every piece")
 	for cell: Vector2i in laid["blocks"]:
 		assert_false(map.is_walkable(cell), "%s blocked" % cell)
-	assert_eq(AshRuins.describe(view), "floors 5 posts %d trees 40 carts 5 rubble 5 logs 14 mended 0" % _posts())
+	assert_eq(AshRuins.describe(view), "floors 5 posts %d chimneys 5 doorframes 5 beams 5 trees 40 carts 5 rubble 5 logs 14 mended 0" % _posts())
 	var charred := actors.find_children("*", "Sprite2D", true, false).filter(func(sprite: Sprite2D) -> bool: return sprite.modulate == AshRuins.CHARRED)
 	assert_gt(charred.size(), 20, "the frames and carts charred")
 
 
 ## How many log walls a stead's frames and paddocks stand: every wall but
-## the door and the fallen, every fence cell but the gaps.
+## the door, the fallen and the chimney's cell, every fence cell but the gaps.
 static func _posts() -> int:
 	var posts := 0
 	for stead: Dictionary in AshRuins.STEADS:
 		var frame: Rect2i = stead["frame"]
-		posts += 2 * (frame.size.x + frame.size.y) - 4 - 1 - stead["fallen"].size()
+		posts += 2 * (frame.size.x + frame.size.y) - 4 - 1 - stead["fallen"].size() - 1
 		posts += (stead["paddock"] as Rect2i).size.x - stead["gaps"].size()
 	return posts
 
