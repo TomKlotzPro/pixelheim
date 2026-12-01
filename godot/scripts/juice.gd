@@ -22,6 +22,10 @@ const SET_OFF := Vector2(0.9, 1.1)
 const SETTLE := Vector2(1.08, 0.92)
 const LAND := Vector2(1.18, 0.84)
 const SWING := Vector2(1.12, 0.9)
+## Tucking into a roll (PIX-583): low and wide for a blink, then the roll.
+const TUCK := Vector2(1.2, 0.8)
+## A foe hitting the ground under the blow that kills it (PIX-583).
+const DROP := Vector2(1.25, 0.75)
 const SPRING_SECONDS := 0.16
 ## How far below a sprite's centre its feet stand (Shade's 32px frames: a
 ## standing hero's feet end at row 23, 7 below the middle; a step reaches a
@@ -38,6 +42,44 @@ const STEEL := Color(0.86, 0.93, 1.0)
 const ARCANE := Color(0.72, 0.56, 1.0)
 
 
+## A blow's weight (PIX-583), one scale for all it sets off: the hit stop
+## (three frames of sixty for a solid blow, four for a crit, six for a kill,
+## none for one turned aside: the stop ends on the first frame past its time,
+## so each stands mid-frame, clear of a frame's edge), the shove
+## (stop_seconds, shove) and what the camera does. A blow the hero takes is
+## heavy from this share of their health: only then does the camera shake,
+## along the blow.
+const STOP := 0.045
+const CRIT_STOP := 0.06
+const KILL_STOP := 0.095
+const HEAVY := 0.15
+const HEAVY_SHAKE := 4.0
+const HEAVY_SHAKE_S := 0.2
+
+
+## How long the world holds its breath for a blow on a foe.
+static func stop_seconds(crit: bool, fell: bool, blocked := false) -> float:
+	if fell:
+		return KILL_STOP
+	if blocked:
+		return 0.0
+	return CRIT_STOP if crit else STOP
+
+
+## The share of a foe's shove a blow gives: half turned aside, half as much
+## again for a crit or the blow that fells it (the body carried as it drops).
+## A crit's 9 px is PIX-377's ceiling: more throws a foe out of its bite.
+static func shove(crit: bool, fell: bool, blocked := false) -> float:
+	if fell or crit:
+		return 1.5
+	return 0.5 if blocked else 1.0
+
+
+## Whether losing `lost` of `max_hp` is a heavy blow to the hero.
+static func heavy(lost: int, max_hp: int) -> bool:
+	return lost >= HEAVY * max_hp
+
+
 ## A fighter's own copy of the flash-and-dissolve material.
 static func fighter_material(keep := 0.0) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
@@ -46,10 +88,11 @@ static func fighter_material(keep := 0.0) -> ShaderMaterial:
 	return material
 
 
-## Flashes `sprite` pure white and back over `seconds`.
+## Flashes `sprite` pure white and back over `seconds`; not with reduced
+## motion (PIX-583: the option promised no flashes, and a blow still flashed).
 static func flash(sprite: CanvasItem, seconds := FLASH_SECONDS) -> void:
 	var material := sprite.material as ShaderMaterial
-	if material == null:
+	if material == null or GameState.settings.reduce_motion:
 		return
 	material.set_shader_parameter("flash", 1.0)
 	sprite.create_tween().tween_method(_setter(material, "flash"), 1.0, 0.0, seconds)
@@ -104,16 +147,18 @@ static var _arc: Texture2D
 
 ## A crescent of pixels sweeping across the way the hero faces (drawn facing
 ## down: the caller turns it by quarter turns, so the pixels stay square).
+## Four pixels thick in the middle of the sweep and tapering to its tips
+## (PIX-583: under three it was a hairline at play zoom, lost on sand).
 static func arc() -> Texture2D:
 	if _arc == null:
-		var size := Vector2i(24, 12)
+		var size := Vector2i(24, 14)
 		var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
 		var middle := Vector2(size.x / 2.0, -4.0)
 		for y in size.y:
 			for x in size.x:
 				var reach := (Vector2(x + 0.5, y + 0.5) - middle).length()
 				# A band between two radii, thickest in the middle of the sweep.
-				var thick := 2.6 - absf(x + 0.5 - size.x / 2.0) / size.x * 3.0
+				var thick := 4.2 - absf(x + 0.5 - size.x / 2.0) / size.x * 7.0
 				if reach > 12.0 and reach < 12.0 + thick:
 					image.set_pixel(x, y, Color(1, 1, 1, 1.0 if reach < 12.0 + thick - 1.0 else 0.55))
 		_arc = ImageTexture.create_from_image(image)

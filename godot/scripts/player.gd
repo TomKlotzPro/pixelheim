@@ -450,6 +450,7 @@ func dodge(pressed_heading := Vector2.ZERO) -> void:
 	blur.tween_interval(float(rules["seconds"]))
 	blur.tween_property(sprite, "modulate:a", 1.0, 0.08)
 	world.fx.dust(global_position)
+	_spring_from(Juice.TUCK)
 	_ghost()
 	get_tree().create_timer(float(rules["seconds"])).timeout.connect(func() -> void:
 		dodging = false
@@ -523,8 +524,12 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 	world.hud.hurt_edge.struck(float(was - hp) / float(GameState.hero.stats["maxHp"]))
 	world.fx.skills.impact(self, SkillFx.HERO_IMPACT_ALPHA)
 	world.fx.float_number(damage, global_position + Vector2(0, -22), Color(1, 0.35, 0.35), false, self)
-	world.camera_rig.shake(3.0, 0.2)
-	world.camera_rig.hit_stop(0.05)
+	world.camera_rig.hit_stop(Juice.STOP)
+	# Only a heavy blow shakes the view, along the way it came (PIX-583):
+	# shaken by every nip, a pack's bites were one long rattle.
+	if Juice.heavy(was - hp, int(GameState.hero.stats["maxHp"])):
+		world.camera_rig.shake(Juice.HEAVY_SHAKE, Juice.HEAVY_SHAKE_S, global_position - from)
+		Sound.play("strike")
 	if hp > 0:
 		afflict(infliction)
 	velocity = (global_position - from).normalized() * 180
