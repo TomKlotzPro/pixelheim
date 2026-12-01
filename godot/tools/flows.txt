@@ -1301,7 +1301,13 @@ fit-options-access | --map town --keys esc,s,s,e,d,d overflow --lang fr | top=op
 fit-options-controls | --map town --keys esc,s,s,e,a overflow --lang fr | top=options_screen tab=controls overflow=0 | screen lang
 fit-options-large | --map town large --keys esc,s,s,e,d,d,s overflow --lang fr | top=options_screen tab=access row Language overflow=0 | screen lang
 fit-options-keys-large | --map town large --keys esc,s,s,e,a,s,d overflow --lang fr | top=options_screen tab=controls row Inventory overflow=0 | screen lang
-options-rows-end | --map town --keys esc,s,s,e,s,s,s,s,s | top=options_screen tab=sound | screen
+options-rows-end | --map town --keys esc,s,s,e,s,s,s,s,s,s | top=options_screen tab=sound | screen
+# The Soundtrack (Options, Sound): Orchestral by default, a place's track
+# the orchestral recording's file; E on its row, the last of the tab, and
+# the same track is the Retro one's at once.
+fit-options-sound | --map town --keys esc,s,s,e,w overflow --lang fr | top=options_screen tab=sound row Soundtrack overflow=0 | screen lang
+soundtrack-orchestral | --map town music | map=town music=town soundtrack=orchestral orch_town\.ogg | screen sound
+soundtrack-retro | --map town music --keys esc,s,s,e,w,e | music=town soundtrack=retro music_town\.ogg tab=sound row Soundtrack top=options_screen | screen sound
 options-title-tabs | title --keys s,s,e,d,d | top=options_screen tab=access | screen title
 options-rim-off | --map town --town-tier 4 --at 40,24 night --keys esc,s,s,e,d,w,e | top=options_screen tab=display row Rim light rim=off 0\.00 moon 0\.00 flash 0\.00 | screen town night
 # PIX-550: under the rows a line says what the chosen row does (Rim light's,

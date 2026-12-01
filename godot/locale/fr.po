@@ -19093,8 +19093,8 @@ msgid "Access"
 msgstr "Accessibilité"
 
 #: scripts/options_screen.gd
-msgid "All the sound at once, then the music, the effects and the ambience, each on its own slider."
-msgstr "Tout le son d'un coup, puis la musique, les effets et l'ambiance, chacun sur son curseur."
+msgid "All the sound at once, the music, the effects and the ambience each on its own slider, and which recording of the music plays."
+msgstr "Tout le son d'un coup, la musique, les effets et l'ambiance chacun sur son curseur, et la version de la musique qui joue."
 
 #: scripts/options_screen.gd
 msgid "Ambience volume"
@@ -19229,6 +19229,10 @@ msgid "Options"
 msgstr "Options"
 
 #: scripts/options_screen.gd
+msgid "Orchestral"
+msgstr "Orchestrale"
+
+#: scripts/options_screen.gd
 msgid "Press a key..."
 msgstr "Appuyez sur une touche…"
 
@@ -19249,6 +19253,10 @@ msgid "Reset keys to defaults"
 msgstr "Rétablir les touches par défaut"
 
 #: scripts/options_screen.gd
+msgid "Retro"
+msgstr "Rétro"
+
+#: scripts/options_screen.gd
 msgid "Rim light"
 msgstr "Liseré des lumières"
 
@@ -19259,6 +19267,10 @@ msgstr "Ombres"
 #: scripts/options_screen.gd
 msgid "Sound"
 msgstr "Son"
+
+#: scripts/options_screen.gd
+msgid "Soundtrack"
+msgstr "Bande-son"
 
 #: scripts/options_screen.gd
 msgid "System (%s)"
@@ -19279,6 +19291,10 @@ msgstr "La langue, un texte plus grand, des mouvements et des lumières plus cal
 #: scripts/options_screen.gd
 msgid "The music alone. At its lowest the world is left to its own sounds."
 msgstr "La musique seule. Au plus bas, le monde n'a plus que ses propres bruits."
+
+#: scripts/options_screen.gd
+msgid "The same tunes in two recordings: a full orchestra, or the chiptune of an old console. The music changes at once."
+msgstr "Les mêmes airs en deux versions : un grand orchestre, ou le chiptune d'une vieille console. La musique change aussitôt."
 
 #: scripts/options_screen.gd
 msgid "The weather, the birds and the fires. Lower it when a long rain wears on you."

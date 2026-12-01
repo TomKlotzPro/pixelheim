@@ -1,12 +1,15 @@
 extends SceneTree
-## The web build's audio packs (PIX-518): the packs' takes (sfx.pck), the
-## title's track and the opening's score (title.pck, PIX-552, PIX-575:
+## The web build's audio packs (PIX-518): the packs' takes (sfx.pck) and,
+## for each soundtrack (Options: Soundtrack), its title's track and the
+## opening's score (title_orchestral.pck, title_retro.pck; PIX-552, PIX-575:
 ## small and fetched first, the title being the first thing heard and New
-## Game a click from it) and the bundle's other tracks (music.pck) as
-## Godot imported them, each in a pack of its own beside the page. The Web
+## Game a click from it) and its other tracks (music_orchestral.pck,
+## music_retro.pck) as Godot imported them, each in a pack of its own beside
+## the page. A soundtrack's packs hold all it plays, the slots that are the
+## same in both too, so a player fetches only the one chosen. The Web
 ## preset leaves them out of index.pck (its exclude_filter), so the game
 ## starts without waiting on 50 MB of audio;
-## Sound fetches these once it runs and mounts them (`Sound.PACKS`, `mount`).
+## Sound fetches these once it runs and mounts them (`Sound.packs_of`, `mount`).
 ## Run after the import, before or after the export; without the paid audio
 ## installed it writes nothing. The packs hold paid audio: they ship in the
 ## built site only, never in this repo (godot/export/ is git-ignored).
@@ -16,13 +19,15 @@ extends SceneTree
 ## <out> is the export's folder (export/web by default).
 
 const PAID := "res://assets/audio/paid"
-## Each pack's files by their extension, as `Sound.PACKS` names them.
-const PACKS := {"title.pck": "ogg", "sfx.pck": "wav", "music.pck": "ogg"}
-## The title's pack holds the title's track and the opening's score
-## (tools/music_prep.py's names for the "title" and "theme_opening" slots:
-## New Game is a click away from the title, and its scene is cut to that
-## score, PIX-575), and music.pck every other.
-const TITLE: Array[String] = ["music_title.ogg", "music_theme_opening.ogg"]
+## The soundtracks, as GameSettings.SOUNDTRACKS names them, and the takes'
+## pack, as `Sound.SFX_PACK`.
+const SOUNDTRACKS: Array[String] = ["orchestral", "retro"]
+const SFX_PACK := "sfx.pck"
+## A soundtrack's title pack holds the title's track and the opening's score
+## (the "title" and "theme_opening" slots: New Game is a click away from the
+## title, and its scene is cut to that score, PIX-575), its music pack every
+## other.
+const TITLE: Array[String] = ["title", "theme_opening"]
 
 
 func _init() -> void:
@@ -33,11 +38,22 @@ func _init() -> void:
 		quit()
 		return
 	DirAccess.make_dir_recursive_absolute(out)
-	for pack: String in PACKS:
-		var files: Array[String] = []
-		for file in DirAccess.get_files_at(PAID):
-			if file.get_extension() == PACKS[pack] and (PACKS[pack] != "ogg" or (file in TITLE) == (pack == "title.pck")):
-				files.append(PAID.path_join(file))
+	var packs := {SFX_PACK: [] as Array[String]}
+	for file in DirAccess.get_files_at(PAID):
+		if file.get_extension() == "wav":
+			packs[SFX_PACK].append(PAID.path_join(file))
+	# music.json (tools/music_prep.py): "tracks" is the retro soundtrack and the
+	# slots both play, "orchestral" each other slot's orchestral twin.
+	var listed: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PAID.path_join("music.json")))
+	for soundtrack in SOUNDTRACKS:
+		for slot: String in listed["tracks"]:
+			var twin: Dictionary = listed.get("orchestral", {}).get(slot, {}) if soundtrack == "orchestral" else {}
+			var pack := "%s_%s.pck" % ["title" if slot in TITLE else "music", soundtrack]
+			if not packs.has(pack):
+				packs[pack] = [] as Array[String]
+			packs[pack].append(PAID.path_join(str(twin.get("file", listed["tracks"][slot]["file"]))))
+	for pack: String in packs:
+		var files: Array[String] = packs[pack]
 		if files.is_empty():
 			continue
 		var packer := PCKPacker.new()

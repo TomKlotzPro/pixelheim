@@ -271,6 +271,58 @@ func test_every_slot_resolves_with_the_bundle_and_without() -> void:
 		assert_true(Sound._paid_music.has(key), "%s: the bundle has a track for it" % key)
 
 
+## Options' Soundtrack: Orchestral unless Retro is chosen, each slot its
+## twin's file, a slot with no twin (the opening's score) the same in both;
+## the place's track crossfades to its twin from its start as it is chosen,
+## and a story theme playing is left to end.
+func test_the_soundtrack_chosen_plays_each_slots_twin() -> void:
+	if not FileAccess.file_exists(Sound.PAID_MUSIC):
+		pending("the bundle isn't installed (scripts/fetch-private-art.sh)")
+		return
+	Sound.stop_music()
+	assert_eq(Sound.soundtrack, "orchestral", "the default")
+	var orchestral := Sound._paid_music
+	Sound.play_track("town")
+	assert_eq(Sound.report()["music"], "orch_town.ogg")
+	Sound._resume_at["town"] = 12.0
+	Sound.set_soundtrack("retro")
+	assert_eq([Sound.report()["music"], Sound.report()["fading"]], ["music_town.ogg", "orch_town.ogg"], "its twin, crossfading")
+	assert_lt(Sound._music.get_playback_position(), 0.2, "from its start")
+	assert_false(Sound._resume_at.has("town"), "where the other recording was left says nothing of this one")
+	for key: String in Sound._paid_music:
+		assert_eq(Sound._path_in(orchestral, key) == Sound._path_in(Sound._paid_music, key), key == "theme_opening", key)
+	Sound.set_soundtrack("a soundtrack to come")
+	assert_eq(Sound.soundtrack, "retro", "an unknown one changes nothing")
+	Sound.play_theme("dawn")
+	Sound._fade.custom_step(Sound.CROSSFADE_S + 0.1)
+	Sound.set_soundtrack("orchestral")
+	assert_eq([Sound.report()["music"], Sound.report()["fading"]], ["music_theme_dawn.ogg", ""], "a theme playing ends as it began")
+	Sound.stop_music()
+	Sound._resume_at.clear()
+
+
+## On the web a soundtrack just chosen has its packs to fetch: until a
+## slot's file is here the other soundtrack's stands in, so the music plays
+## on and swaps as the pack lands (`_take_over`).
+func test_the_other_soundtrack_stands_in_until_the_chosen_ones_pack_lands() -> void:
+	if not FileAccess.file_exists(Sound.PAID_MUSIC):
+		pending("the bundle isn't installed (scripts/fetch-private-art.sh)")
+		return
+	var list := "user://music_list_test.json"
+	var file := FileAccess.open(list, FileAccess.WRITE)
+	file.store_string(JSON.stringify({
+		"tracks": {"town": {"file": "music_town.ogg"}, "world": {"file": "not_landed.ogg"}},
+		"orchestral": {"town": {"file": "not_landed.ogg"}, "world": {"file": "orch_world.ogg"}},
+	}))
+	file.close()
+	for chosen: String in GameSettings.SOUNDTRACKS:
+		Sound.soundtrack = chosen
+		var here := Sound.paid_music(list)
+		assert_eq([Sound._path_in(here, "town").get_file(), Sound._path_in(here, "world").get_file()], ["music_town.ogg", "orch_world.ogg"], chosen)
+	Sound.soundtrack = "orchestral"
+	DirAccess.remove_absolute(list)
+
+
 ## PIX-416: a place sharing the music already playing (its fallback's,
 ## without the bundle) carries on with it, from where it is.
 func test_a_slot_sharing_the_music_playing_carries_on() -> void:
@@ -1052,7 +1104,7 @@ func test_the_tracks_here_from_the_start_play_from_the_first_note() -> void:
 	Sound._land({}, {"title": LANDED})
 	assert_true(Sound._music == playing and Sound.report()["fading"] == "", "the lists read again change nothing")
 	assert_null(Sound._pack_fetched, "no pack is fetched off the web")
-	assert_eq(Sound.PACKS[0], "title.pck", "on the web the title's track comes first")
+	assert_eq(Sound.packs_of("retro"), ["title_retro.pck", "sfx.pck", "music_retro.pck"] as Array[String], "on the web the title's track comes first, and only the chosen soundtrack's")
 	_after_the_packs(before)
 
 
@@ -1095,7 +1147,7 @@ func test_the_title_falls_back_on_its_own_tune_after_the_wait() -> void:
 	Sound._land({}, {})
 	Sound._title_wait = Sound.TITLE_WAIT_S
 	Sound.play_track("title")
-	Sound._pack_came(["title.pck", null])
+	Sound._pack_came(["title_orchestral.pck", null])
 	assert_eq([Sound.report()["music"], Sound._title_wait], ["title.wav", 0.0], "no pack to wait for: the game's own at once")
 	# Another track asked for meanwhile is never held.
 	Sound.stop_music()

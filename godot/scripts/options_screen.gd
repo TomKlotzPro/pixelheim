@@ -24,7 +24,7 @@ const ROW_PAD := 6
 ## What each tab holds, said under its rows while the keys are on the tabs
 ## (PIX-550), in TABS' order.
 const TAB_HELP := [
-	"All the sound at once, then the music, the effects and the ambience, each on its own slider.",
+	"All the sound at once, the music, the effects and the ambience each on its own slider, and which recording of the music plays.",
 	"How the picture is drawn: the window, the glow, and how the lights of the night fall.",
 	"The language, larger text, calmer motion and light, and the help the game gives along the way.",
 	"Every key you can change. The arrows, Enter, Space, Tab and L always work beside them.",
@@ -151,6 +151,7 @@ func _build() -> Array[Dictionary]:
 	out.append({"tab": 0, "label": "Music volume", "value": Text.percent(roundi(settings.music_volume * 100)), "adjust": _volume.bind("music"), "help": "The music alone. At its lowest the world is left to its own sounds."})
 	out.append({"tab": 0, "label": "Effects volume", "value": Text.percent(roundi(settings.sfx_volume * 100)), "adjust": _volume.bind("sfx"), "help": "Fights, spells, the menus and the short jingles. The slider ticks at the level it sets."})
 	out.append({"tab": 0, "label": "Ambience volume", "value": Text.percent(roundi(settings.ambience_volume * 100)), "adjust": _volume.bind("ambience"), "help": "The weather, the birds and the fires. Lower it when a long rain wears on you."})
+	out.append({"tab": 0, "label": "Soundtrack", "value": "Orchestral" if settings.soundtrack == "orchestral" else "Retro", "adjust": _soundtrack, "help": "The same tunes in two recordings: a full orchestra, or the chiptune of an old console. The music changes at once."})
 	out.append(_switch_row(1, "Fullscreen", "fullscreen", "The game takes the whole screen. Off, it stays in a window."))
 	out.append(_switch_row(1, "CRT scanlines", "scanlines", "A dark line every third row and darker corners, like an old television. For the look alone."))
 	out.append(_switch_row(1, "Glow", "glow", "Flames, lamps and other bright things bloom softly. Off, the picture is crisper."))
@@ -393,6 +394,14 @@ func _volume(direction: int, bus: String) -> void:
 	Sound.apply_volumes()
 	if bus == "sfx":
 		Sound.play("ui_volume")
+
+
+## The other soundtrack, heard at once (`Sound.set_soundtrack`).
+func _soundtrack(_direction: int) -> void:
+	var settings := GameState.settings
+	settings.soundtrack = GameSettings.SOUNDTRACKS[1 - GameSettings.SOUNDTRACKS.find(settings.soundtrack)]
+	settings.save_file()
+	Sound.set_soundtrack(settings.soundtrack)
 
 
 func _flip(_direction: int, setting: String) -> void:

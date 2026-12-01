@@ -68,17 +68,24 @@ class ExportTest(unittest.TestCase):
             for path in ["assets/audio/paid/takes.json", "assets/audio/paid/music.json", "assets/audio/sfx/hurt.wav"]:
                 self.assertFalse(matched(path, exclude_filter), f"{name} would leave out {path}")
         tool = open(os.path.join(GODOT, "tools", "audio_packs.gd")).read()
-        packs = dict(re.findall(r'"(\w+\.pck)": "(\w+)"', tool))
-        self.assertEqual(sorted(set(packs.values())), ["ogg", "wav"], "a pack for each kind the Web preset leaves out")
-        fetched = re.search(r"const PACKS: Array\[String\] = \[(.*)\]", open(os.path.join(GODOT, "scripts", "sound.gd")).read()).group(1)
-        self.assertEqual(sorted(re.findall(r'"([^"]+)"', fetched)), sorted(packs), "Sound fetches the packs the tool writes")
-        self.assertEqual(re.findall(r'"([^"]+)"', fetched)[0], "title.pck", "the title's track is fetched first (PIX-552)")
-        self.assertIn('const TITLE: Array[String] = ["music_title.ogg", "music_theme_opening.ogg"]', tool,
-                      "and its pack holds the title's track and the opening's score alone (PIX-575: New Game is a click away)")
+        sound = open(os.path.join(GODOT, "scripts", "sound.gd")).read()
+        for kind in ['file.get_extension() == "wav"', 'PAID.path_join("music.json")']:
+            self.assertIn(kind, tool, "a pack for each kind the Web preset leaves out")
+        # A soundtrack's packs (Options: Soundtrack), the title's first (PIX-552).
+        self.assertIn('return ["title_%s.pck" % of, SFX_PACK, "music_%s.pck" % of]', sound, "Sound fetches the title's track first")
+        self.assertIn('"%s_%s.pck" % ["title" if slot in TITLE else "music", soundtrack]', tool, "the tool writes the packs Sound fetches")
+        self.assertIn('const TITLE: Array[String] = ["title", "theme_opening"]', tool,
+                      "and the title's pack holds the title's track and the opening's score alone (PIX-575: New Game is a click away)")
+        settings = open(os.path.join(GODOT, "scripts", "state", "game_settings.gd")).read()
+        soundtracks = re.search(r"const SOUNDTRACKS: Array\[String\] = (\[.*\])", settings).group(1)
+        self.assertIn("const SOUNDTRACKS: Array[String] = " + soundtracks, tool, "a pack for every soundtrack")
+        sfx = re.search(r'const SFX_PACK := "(\w+)\.pck"', sound).group(1)
+        self.assertIn('const SFX_PACK := "%s.pck"' % sfx, tool)
         deploy = open(os.path.join(GODOT, "..", ".github", "workflows", "deploy.yml")).read()
         self.assertIn("tools/audio_packs.gd", deploy, "the deploy builds the packs")
-        for pack in packs:
-            self.assertIn("export/web/" + pack, deploy, f"the deploy fails without {pack}")
+        checked = re.search(r"for pack in ([\w ]+); do test -s godot/export/web/\$pack\.pck; done", deploy).group(1).split()
+        wanted = [sfx] + ["%s_%s" % (kind, name) for name in re.findall(r'"(\w+)"', soundtracks) for kind in ("title", "music")]
+        self.assertEqual(sorted(checked), sorted(wanted), "the deploy fails without a pack")
 
 
 if __name__ == "__main__":

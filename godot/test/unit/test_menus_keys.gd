@@ -629,7 +629,7 @@ func test_options_open_on_their_tabs_and_the_rows_lead_back_to_them() -> void:
 	options._command(_action(&"move_up")).call()
 	assert_true(options.on_tabs, "up past the first row: the tabs")
 	options._command(_action(&"move_up")).call()
-	assert_eq(String(_chosen(options)["label"]), "Ambience volume", "up from the tabs: the last row")
+	assert_eq(String(_chosen(options)["label"]), "Soundtrack", "up from the tabs: the last row")
 	options._command(_action(&"move_down")).call()
 	assert_true(options.on_tabs, "down past the last: the tabs")
 	var all: Array[String] = []

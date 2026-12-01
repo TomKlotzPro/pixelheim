@@ -35,10 +35,13 @@ requires them (PIX-558): without them it stops at boot and names the script
 run first, links them into a worktree from the main checkout and fails when
 any paid art is staged or tracked.
 The web build starts without that audio (PIX-518): its preset leaves it out
-of `index.pck`, `tools/audio_packs.gd` writes it into `export/web/title.pck`,
-`sfx.pck` and `music.pck` after the export, and the game fetches them in that
-order once it runs, playing its own sounds until they land; a track landing
-for the music playing crossfades in over the game's own (PIX-552).
+of `index.pck`, `tools/audio_packs.gd` writes it into `export/web/sfx.pck`
+and, for each soundtrack, `title_<soundtrack>.pck` and
+`music_<soundtrack>.pck` after the export, and the game fetches the chosen
+soundtrack's title, the takes and its music in that order once it runs
+(the other soundtrack's only when it is chosen), playing its own sounds until
+they land; a track landing for the music playing crossfades in over the
+game's own (PIX-552).
 
 Every sound is a moment's event in `assets/data/audio.json` ("events": its
 family and its own takes, a rendered stinger or a blip `sound.gd` makes).
@@ -55,7 +58,10 @@ python3 -I godot/tools/sound_prep.py ~/playground/leohpaz-sfx <pixelheim-assets>
 The music is a track per place, fight and story theme in `audio.json`'s
 "tracks" and "themes", the game's own chiptune WAVs in `assets/audio/music/`.
 `assets/audio/paid_music.json` names, for each, the retro track it plays from
-Leohpaz's RPG music bundle (with its runner-up and why); `tools/music_prep.py`
+Leohpaz's RPG music bundle ("tracks") and its orchestral twin ("orchestral"),
+each with its runner-up and why: the two soundtracks of Options' Soundtrack,
+Orchestral by default (`GameSettings.soundtrack`, `Sound.set_soundtrack`);
+`tools/music_prep.py`
 reads them out, levels them to the music's loudness and writes them as Ogg
 Vorbis to the private repo, where they stand in for the game's own once
 installed (PIX-416). A place with no WAV of its own (the inn, the coast, the

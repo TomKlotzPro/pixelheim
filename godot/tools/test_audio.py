@@ -180,10 +180,27 @@ class AudioTest(unittest.TestCase):
         # PIX-416: every byte of them is in the web build's download.
         if not PAID_MUSIC:
             self.skipTest("the bundle isn't installed (scripts/fetch-private-art.sh)")
+        # Each soundtrack alone: the web fetches only the one chosen.
         paid = os.path.join(GODOT, "assets", "audio", "paid")
-        total = sum(os.path.getsize(os.path.join(paid, name)) for name in os.listdir(paid) if name.startswith("music_") and name.endswith(".ogg"))
-        self.assertGreater(total, 0)
-        self.assertLessEqual(total, MUSIC["budgetMiB"] * 2 ** 20, "%.1f MiB of music" % (total / 2 ** 20))
+        for name, files in soundtracks().items():
+            total = sum(os.path.getsize(os.path.join(paid, file)) for file in files.values())
+            self.assertGreater(total, 0, name)
+            self.assertLessEqual(total, MUSIC["budgetMiB"] * 2 ** 20, "%.1f MiB of %s music" % (total / 2 ** 20, name))
+
+    def test_both_soundtracks_are_complete(self):
+        # Options' Soundtrack: every track and story theme has a file in the
+        # Orchestral soundtrack and one in the Retro, each its own but for a
+        # slot the manifest plays the same in both.
+        if not PAID_MUSIC:
+            self.skipTest("the bundle isn't installed (scripts/fetch-private-art.sh)")
+        slots = set(DOC["tracks"]) | {"theme_" + theme for theme in DOC["themes"]}
+        sets = soundtracks()
+        for name, files in sets.items():
+            self.assertEqual(sorted(slots - set(files)), [], "slots the %s soundtrack has no track for" % name)
+            for slot in slots:
+                self.assertTrue(os.path.exists(os.path.join(GODOT, "assets", "audio", "paid", files[slot])), files[slot])
+        for slot in slots:
+            self.assertEqual(sets["orchestral"][slot] != sets["retro"][slot], slot in MUSIC["orchestral"], "%s: a twin where the manifest names one" % slot)
 
 
 def const(name):
@@ -216,11 +233,21 @@ def installed_music():
     private repo may run ahead of this branch (a slot pushed before the PR
     naming it merges), and such a slot is no music of this build's."""
     known = set(DOC["tracks"]) | {"theme_" + theme for theme in DOC["themes"]}
-    for slot, track in PAID_MUSIC.get("tracks", {}).items():
-        if slot not in known:
-            print("note: music.json's %s is no slot here yet: skipped" % slot)
-            continue
-        yield slot, track
+    for of in ("tracks", "orchestral"):
+        for slot, track in PAID_MUSIC.get(of, {}).items():
+            if slot not in known:
+                print("note: music.json's %s is no slot here yet: skipped" % slot)
+                continue
+            yield slot, track
+
+
+def soundtracks():
+    """Each soundtrack's file by slot, as Sound.paid_music picks them:
+    music.json's "tracks" for the Retro one, and for the Orchestral one its
+    "orchestral" over the slots only "tracks" has."""
+    retro = {slot: track["file"] for slot, track in PAID_MUSIC["tracks"].items()}
+    twins = {slot: track["file"] for slot, track in PAID_MUSIC.get("orchestral", {}).items()}
+    return {"orchestral": {**retro, **twins}, "retro": retro}
 
 
 if __name__ == "__main__":

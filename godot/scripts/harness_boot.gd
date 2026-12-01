@@ -59,6 +59,8 @@ static func boot(flags: HarnessFlags, state: Node) -> void:
 	else:
 		state.slot = GameState.NO_SLOT
 		state.settings.read_only = true
+		# The default soundtrack, whatever the player's: a flow names its files.
+		state.settings.soundtrack = GameSettings.SOUNDTRACKS[0]
 		# `still`: the run with Reduce motion on, as a player can set it.
 		if flags.has("still"):
 			state.settings.reduce_motion = true

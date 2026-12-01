@@ -19093,7 +19093,7 @@ msgid "Access"
 msgstr ""
 
 #: scripts/options_screen.gd
-msgid "All the sound at once, then the music, the effects and the ambience, each on its own slider."
+msgid "All the sound at once, the music, the effects and the ambience each on its own slider, and which recording of the music plays."
 msgstr ""
 
 #: scripts/options_screen.gd
@@ -19229,6 +19229,10 @@ msgid "Options"
 msgstr ""
 
 #: scripts/options_screen.gd
+msgid "Orchestral"
+msgstr ""
+
+#: scripts/options_screen.gd
 msgid "Press a key..."
 msgstr ""
 
@@ -19249,6 +19253,10 @@ msgid "Reset keys to defaults"
 msgstr ""
 
 #: scripts/options_screen.gd
+msgid "Retro"
+msgstr ""
+
+#: scripts/options_screen.gd
 msgid "Rim light"
 msgstr ""
 
@@ -19258,6 +19266,10 @@ msgstr ""
 
 #: scripts/options_screen.gd
 msgid "Sound"
+msgstr ""
+
+#: scripts/options_screen.gd
+msgid "Soundtrack"
 msgstr ""
 
 #: scripts/options_screen.gd
@@ -19278,6 +19290,10 @@ msgstr ""
 
 #: scripts/options_screen.gd
 msgid "The music alone. At its lowest the world is left to its own sounds."
+msgstr ""
+
+#: scripts/options_screen.gd
+msgid "The same tunes in two recordings: a full orchestra, or the chiptune of an old console. The music changes at once."
 msgstr ""
 
 #: scripts/options_screen.gd

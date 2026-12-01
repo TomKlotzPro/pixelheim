@@ -7,7 +7,7 @@ class_name PaidArt
 ## names the script and stops.
 
 ## A file of each pack, by whose it is. The web build fetches the packs'
-## audio after it starts (Sound.PACKS), but the lists come with the page.
+## audio after it starts (Sound.packs_of), but the lists come with the page.
 const NEEDS := {
 	"Shade's Medieval Age": "res://assets/puny/medieval/punyworld-atlas.png",
 	"Shade's icon packs": "res://assets/puny/shade/puny-skills",

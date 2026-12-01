@@ -1066,6 +1066,10 @@ func field_skillfx() -> String:
 	return "%s drawn %d" % [",".join(fx.asked), fx.drawn] if not fx.asked.is_empty() else ""
 
 
+func field_soundtrack() -> String:
+	return "%s %s" % [Sound.soundtrack, Sound.report()["music"]] if flags.has("music") else ""
+
+
 func field_speaker() -> String:
 	for node in world.get_children():
 		var box := node as DialogueBox

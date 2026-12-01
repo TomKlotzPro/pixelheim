@@ -50,6 +50,13 @@ extends Node
 ## own tune and then the bundle's, like a glitch. The web's title now waits
 ## in silence for its pack (`TITLE_WAIT_S`) and plays the game's own only
 ## when it hasn't come by then.
+## Two soundtracks (Options: Soundtrack): the bundle's orchestral recordings,
+## the default, and its retro ones of the same tunes (`soundtrack`,
+## `set_soundtrack`). music.json lists both ("orchestral", and "tracks" for
+## the retro ones and the slots that play the same in both); a change
+## crossfades the place's track to its twin at once. The web fetches only
+## the chosen one's packs (`packs_of`), the other's when it is chosen, the
+## music playing on until they land.
 ## Autoload `Sound`.
 
 const FADE_S := 0.35
@@ -118,12 +125,8 @@ const PAID := "res://assets/audio/paid/takes.json"
 ## (PIX-416), and the rate it wrote them at.
 const PAID_MUSIC := "res://assets/audio/paid/music.json"
 const PAID_MUSIC_RATE := 44100.0
-## The web's audio packs beside the page (tools/audio_packs.gd), in the order
-## they're fetched, by how soon each is heard: the title's track alone
-## (under 2 MB, PIX-552: the title is the first thing playing), then the
-## takes, a seventh of the tracks' size and heard at every step (PIX-518),
-## then the other tracks.
-const PACKS: Array[String] = ["title.pck", "sfx.pck", "music.pck"]
+## The takes' pack on the web, the same whatever the soundtrack.
+const SFX_PACK := "sfx.pck"
 
 var _doc := {}
 var _streams := {}
@@ -162,6 +165,11 @@ var _paid := {}
 ## The bundle's tracks installed, by slot ("town", "theme_dawn"): each
 ## one's path and loopBegin; {} without them (PIX-416).
 var _paid_music := {}
+## The soundtrack the music plays (GameSettings.SOUNDTRACKS): `set_soundtrack`.
+var soundtrack: String = GameSettings.SOUNDTRACKS[0]
+## The web's packs asked for so far, by name: a soundtrack chosen later
+## fetches only what isn't here.
+var _asked: Array[String] = []
 ## The page's call when a pack has been fetched (`_fetch_packs`), kept: the
 ## browser can only call one this still holds.
 var _pack_fetched: JavaScriptObject
@@ -242,26 +250,60 @@ func _ready() -> void:
 		# review, perf.md). The desktop always streams.
 		player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	_paid = paid_takes(PAID)
+	var web := OS.has_feature("web")
+	if web:
+		# Read ahead of GameState's boot, which comes with the world: only the
+		# chosen soundtrack's packs are fetched.
+		var kept := GameSettings.new()
+		kept.load_file()
+		soundtrack = kept.soundtrack
 	_paid_music = paid_music(PAID_MUSIC)
 	apply_volumes()
 	# The web export carries the packs' lists without their audio (its
 	# preset's exclude_filter): a build made with them has the packs to fetch.
-	if OS.has_feature("web") and FileAccess.file_exists(PAID) and _paid.is_empty():
-		_fetch_packs()
+	if web and FileAccess.file_exists(PAID) and _paid.is_empty():
+		_title_wait = TITLE_WAIT_S
+		_fetch_packs(packs_of(soundtrack))
 
 
-## The web's audio packs fetched one after the other from beside the page
+## The web's audio packs for a soundtrack, beside the page
+## (tools/audio_packs.gd), in the order they're fetched, by how soon each is
+## heard: its title's track and the opening's score (under 3 MB, PIX-552:
+## the title is the first thing playing), then the takes, a seventh of the
+## tracks' size and heard at every step (PIX-518), then its other tracks.
+static func packs_of(of: String) -> Array[String]:
+	return ["title_%s.pck" % of, SFX_PACK, "music_%s.pck" % of]
+
+
+## The soundtrack chosen (Options, and the settings as the game boots): the
+## music playing crossfades to its twin from its start, the two recordings
+## not being of one length. On the web its packs are fetched first, the
+## music playing on as it is until each lands (`_take_over`).
+func set_soundtrack(to: String) -> void:
+	if to == soundtrack or to not in GameSettings.SOUNDTRACKS:
+		return
+	soundtrack = to
+	if not _asked.is_empty():
+		_fetch_packs(packs_of(to).filter(func(pack: String) -> bool: return pack not in _asked))
+	_land(_paid, paid_music(PAID_MUSIC))
+
+
+## Some of the web's audio packs fetched one after the other from beside the page
 ## and mounted as each lands (PIX-518). The browser's own fetch, off the
 ## game's frames: GitHub Pages zips a pack and the browser unzips it, so
 ## HTTPRequest, counting the unzipped bytes against the zipped
 ## Content-Length, never saw the body whole, and Godot's client takes one
 ## chunk of the stream a frame (a 5 MiB pack that had arrived in 2 s was
 ## read in 38). The browser's HTTP cache keeps them for the next visit.
-func _fetch_packs() -> void:
-	_title_wait = TITLE_WAIT_S
-	_coming = PACKS.duplicate()
-	_pack_fetched = JavaScriptBridge.create_callback(_pack_came)
-	JavaScriptBridge.get_interface("window").pixelheimPack = _pack_fetched
+func _fetch_packs(packs: Array[String]) -> void:
+	# shortcut: a soundtrack chosen while another's packs are still on their
+	# way fetches beside them, and the first's are fetched to the end; stop
+	# that fetch (an AbortController) if switching early proves common.
+	_asked.append_array(packs)
+	_coming.append_array(packs)
+	if _pack_fetched == null:
+		_pack_fetched = JavaScriptBridge.create_callback(_pack_came)
+		JavaScriptBridge.get_interface("window").pixelheimPack = _pack_fetched
 	JavaScriptBridge.eval("""(async () => {
 		for (const name of %s) {
 			let bytes = null;
@@ -271,7 +313,7 @@ func _fetch_packs() -> void:
 			} catch (error) {}
 			window.pixelheimPack(name, bytes);
 		}
-	})()""" % JSON.stringify(PACKS), true)
+	})()""" % JSON.stringify(packs), true)
 
 
 ## A pack fetched (`_fetch_packs`: its name and its bytes, null when it
@@ -287,7 +329,10 @@ func _pack_came(args: Array) -> void:
 		out.close()
 		here = mount(file)
 	_coming.erase(str(args[0]))
-	if str(args[0]) == PACKS[0]:
+	if not here:
+		# Asked for again when its soundtrack is next chosen.
+		_asked.erase(str(args[0]))
+	if str(args[0]).begins_with("title_"):
 		_title_wait = 0.0
 		_end_wait()
 	# Said in the browser's console: the one place to see why a visit still
@@ -318,22 +363,30 @@ func _land(takes: Dictionary, music: Dictionary) -> void:
 	var had := _paid_music
 	_paid_music = music
 	for key: String in music:
-		if not had.has(key):
+		if _path_in(had, key) != _path_in(music, key):
 			_resume_at.erase(key)
 	_take_over(had)
+
+
+## The file `tracks` (a `paid_music`) plays for `key`, "" for none.
+static func _path_in(tracks: Dictionary, key: String) -> String:
+	var entry: Dictionary = tracks.get(key, {})
+	return str(entry.get("path", ""))
 
 
 ## The bundle's track for the music playing, newly landed (`had`: the tracks
 ## here before), crossfades in from its start over the game's own
 ## (PIX-552): the title's above all, which no change of track follows, a
 ## place's (its own slot's, or its fallback's as before) and a story
-## theme's, once through like the one it replaces.
+## theme's, once through like the one it replaces. So does a track's twin
+## in the soundtrack just chosen, over the one playing; a story theme's
+## twin doesn't, as starting it over would leave its scene behind.
 func _take_over(had: Dictionary) -> void:
 	if released or track == "" or not (_music.playing or _waiting):
 		return
 	var theme := track.begins_with("theme:")
 	var key := "theme_" + track.trim_prefix("theme:") if theme else heard_as(track)
-	if had.has(key) or not _bundled(key):
+	if not _bundled(key) or _path_in(had, key) == _path_in(_paid_music, key) or (theme and had.has(key)):
 		return
 	if not theme:
 		_heard = key
@@ -633,20 +686,27 @@ static func paid_takes(list: String) -> Dictionary:
 
 
 ## The bundle's tracks a prepared list names (tools/music_prep.py's
-## music.json, {"tracks": {slot: {"file", "loopBegin", ...}}}), by slot: only
+## music.json, {"tracks": {slot: {"file", "loopBegin", ...}}, "orchestral":
+## the same for each slot's orchestral twin}), by slot: only
 ## those whose file is here and whose slot this build has (PIX-416: the
 ## private repo is pushed before the PR naming a new slot merges), {}
-## without the list.
+## without the list. A slot plays the chosen soundtrack's file, "tracks"
+## being the retro one and the slots with no twin; where that file isn't
+## here (the web, its pack on its way) the other soundtrack's stands in.
 func paid_music(list: String) -> Dictionary:
 	if not FileAccess.file_exists(list):
 		return {}
 	var out := {}
-	var tracks: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string(list)).get("tracks", {})
-	for slot: String in tracks:
-		var path := "res://assets/audio/paid/%s" % tracks[slot]["file"]
-		var known: bool = _doc["tracks"].has(slot) or (slot.begins_with("theme_") and _doc["themes"].has(slot.trim_prefix("theme_")))
-		if known and ResourceLoader.exists(path):
-			out[slot] = {"path": path, "loopBegin": float(tracks[slot].get("loopBegin", 0.0))}
+	var doc: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string(list))
+	var sets: Array[Dictionary] = [doc.get("tracks", {}), doc.get("orchestral", {})]
+	if soundtrack == "orchestral":
+		sets.reverse()
+	for tracks in sets:
+		for slot: String in tracks:
+			var path := "res://assets/audio/paid/%s" % tracks[slot]["file"]
+			var known: bool = _doc["tracks"].has(slot) or (slot.begins_with("theme_") and _doc["themes"].has(slot.trim_prefix("theme_")))
+			if known and not out.has(slot) and ResourceLoader.exists(path):
+				out[slot] = {"path": path, "loopBegin": float(tracks[slot].get("loopBegin", 0.0))}
 	return out
 
 
