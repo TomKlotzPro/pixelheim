@@ -83,7 +83,8 @@ var _figures: Array[Rect2] = []
 ## there (PIX-340, keep_clear), this far apart, at most this far.
 const SLOT_MARGIN := 1.0
 const MOST_LIFT := 36.0
-## A blow's number on a foe steps up this far at most: over its own tag and
+## A number (a blow on a foe, or the hero's own hurt or heal, PIX-576) steps
+## up this far at most: over its own tag and
 ## no further (PIX-571: with no side free, at the view's edge under a pack's
 ## marks, it stood three cells over the foe it hit, among the others). Past
 ## that it shows where it is, drawn over the tags and the marks.
