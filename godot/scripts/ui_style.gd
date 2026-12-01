@@ -767,7 +767,7 @@ static func plate_tag(text: String) -> Label:
 
 ## The key a command answers to, as a keycap (PIX-193): "E", "Esc", "↑".
 ## `small` caps sit tighter (the dock's menu, footers); `slim` ones fit
-## inside the kit's plank (PIX-395, keycap_style).
+## inside the kit's plank (PIX-395, keycap_style) and read in capitals.
 static func keycap(key: String, small := false, slim := false) -> PanelContainer:
 	var cap := Keycap.new()
 	cap.small = small
@@ -818,8 +818,8 @@ static func keycap_text(cap: PanelContainer, key: String) -> void:
 ## Pressed, the face drops a pixel onto a thinner lip, so its label dips.
 ## `slim` (PIX-395): a keyed plank's cap with the kit, whose face is 22 px
 ## between its trims, too low for a cap at 2x round 2x letters: drawn on the
-## kit's own grid (1x, as its lines are), a one-row lip, 20 tall, a pixel
-## clear of the face.
+## kit's own grid (1x, as its lines are), a one-row lip, 22 tall, the
+## face's own height.
 static func keycap_style(pressed: bool, small := false, scale := UI_SCALE, slim := false) -> StyleBoxTexture:
 	if slim:
 		scale = 1
@@ -862,13 +862,16 @@ static func keycap_style(pressed: bool, small := false, scale := UI_SCALE, slim 
 	style.texture_margin_top = top_rows * scale
 	style.texture_margin_bottom = bottom_rows * scale
 	if slim:
-		# The label's line (22) is taller than its letters (14, 4 under its
-		# top): the cap holds the line and a pixel either side for the dip
-		# (24, even, so it centres on the plank's whole pixels), its frame
-		# drawn 2 inside that, 3 over the letters and 3 under them.
+		# The label's line is 22: its capitals 14, 4 under its top, an
+		# accent (« ÉCHAP ») the 4 over them, and no foot under them, a
+		# slim cap reading in capitals (Keycap.show_key). The cap holds the
+		# line, 3 over it and 1 under (26, even, so it centres on the
+		# plank's whole pixels), its frame drawn 2 inside that: the kit's
+		# whole face, the accent under its outline, up and pressed
+		# (PIX-576: « Échap » stood a pixel out of it at the top and foot).
 		style.content_margin_left = 6
 		style.content_margin_right = 6
-		style.content_margin_top = 2 if pressed else 1
+		style.content_margin_top = 4 if pressed else 3
 		style.content_margin_bottom = 0 if pressed else 1
 		style.expand_margin_top = -2
 		style.expand_margin_bottom = -2

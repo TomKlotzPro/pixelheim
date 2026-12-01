@@ -851,3 +851,23 @@ func test_the_words_agree_with_the_rules_and_the_place() -> void:
 	for tier in range(1, Town.MAX_TIER + 1):
 		for project: Dictionary in Town.age(tier).get("projects", []):
 			assert_false("+1" in String(project.get("perk", "")), "%s: %s" % [project["id"], project.get("perk", "")])
+
+
+# ---- PIX-576: the pack's list ends on a whole row --------------------------------------
+
+## At normal size the pack's window was six rows and a half: the seventh
+## (« Potion de soin x2 ») was cut through its name. By the rows' real
+## height, at both sizes of reading text.
+func test_the_packs_list_ends_on_a_whole_row() -> void:
+	for id: String in ["potion_hp", "potion_mp", "greater_potion", "elixir", "antidote", "ember_salve", "stamina_draught", "dragon_tonic", "troll_salve"]:
+		GameState.pack.items[id] = 2
+	for large: bool in [false, true]:
+		GameState.settings.large_text = large
+		var pack := _open(InventoryScreen.new()) as InventoryScreen
+		await wait_process_frames(2)
+		assert_gt(pack.list.get_child_count(), 7, "more rows than the window holds")
+		var gap := pack.list.get_theme_constant("separation")
+		var pitch := (pack.list.get_child(0) as Control).size.y + gap
+		var rows := (pack.scroll.size.y + gap) / pitch
+		assert_eq(rows, roundf(rows), "large %s: %s rows of %s in a window of %s" % [large, rows, pitch, pack.scroll.size.y])
+		pack.close()

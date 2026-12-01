@@ -416,10 +416,10 @@ func float_number(value: int, at: Vector2, color: Color, crit := false, who: Obj
 	label.z_index = Foes.OVER_TAGS + (1 if crit else 0)
 	# Counting up where the number it takes over began (PIX-515: placed
 	# anew, it went from one side of its foe to the other at every blow).
-	# The hero's own (a blow taken, a heal) belongs over their head.
+	# The hero's own (a blow taken, a heal) belongs over their head, and
+	# steps up no further than a foe's (PIX-576: it rose two cells over it).
 	var on_foe := world == null or who != world.player
-	if on_foe:
-		label.set_meta("most", NUMBER_LIFT)
+	label.set_meta("most", NUMBER_LIFT)
 	if joined:
 		var spot: Vector2 = last["spot"]
 		label.position = Vector2(Ink.centred(_ink(label), spot.x), spot.y)

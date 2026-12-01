@@ -142,6 +142,20 @@ func test_a_number_with_no_room_stays_by_its_foe() -> void:
 	assert_gte(number.position.y, foe.y - 18.0 - WorldFx.NUMBER_LIFT - 1.0, "%s by its foe, not cells above it" % number)
 
 
+## PIX-576: the hero's own number, with marks and figures all about, rose
+## two cells over their head. It steps up NUMBER_LIFT at most, as a foe's.
+func test_the_heros_own_number_stays_by_their_head() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	autofree(world.camera_rig)
+	world.fx.world = world
+	world.player.global_position = Vector2(200, 200)
+	world.fx.keep_clear([] as Array[Rect2], [] as Array[Rect2], [Rect2(140, 100, 120, 100)] as Array[Rect2])
+	world.fx.float_number(6, world.player.global_position + Vector2(0, -22), Color.RED, false, world.player)
+	var number: Rect2 = world.fx.shown()[0]
+	assert_gte(number.position.y, 200.0 - 22.0 - WorldFx.NUMBER_LIFT - 1.0, "%s by the hero, not cells above them" % number)
+
+
 ## PIX-571: a foe falling is no figure a number must keep off.
 func test_a_number_does_not_avoid_a_dying_foe() -> void:
 	var fx := WorldFx.new()

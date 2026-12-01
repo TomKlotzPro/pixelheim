@@ -24,9 +24,10 @@ const DOLL_RIGHT := [["weapon", "Weapon"], ["offhand", "Off-hand"], ["ring1", "R
 ## apart, each the screen's page, the tabs standing on the page's top edge.
 const DOLL := Rect2(80, 96, 320, 536)
 const PAGE := Rect2(416, 96, 784, 536)
-## The list's window, the page's inset in: six rows and a half, leaving the
-## strip under it room for a whole name, three lines about it and the news.
-const LIST := Vector2(PAGE.size.x - 2 * UiStyle.INSET, 390)
+## The list's window, the page's inset in: six whole rows (PIX-576: 390 cut
+## the seventh through its name), leaving the strip under it room for a
+## whole name, three lines about it and the news.
+const LIST := Vector2(PAGE.size.x - 2 * UiStyle.INSET, 6 * ROW_HEIGHT + 5 * 4)
 ## What the list gives the strip under it with Large reading text (PIX-484):
 ## five whole rows (PIX-543: 294 cut the fifth's foot, which read as a list
 ## stopped mid-row), and three lines of the big type about the chosen one.
