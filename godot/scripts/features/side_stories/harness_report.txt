@@ -1,0 +1,4 @@
+# The side stories' report field (PIX-584): `field | says`, as the core's
+# (scripts/harness_report.txt), which it joins after its head, by name; its
+# function is `field_side(report)` in feature.gd.
+side | the regions' side stories met: offer while the giver on this map has one to give, taken or ready with the journal's line, @ where the lead points, next while it's the line above the dock and a timed one's seconds, done with the answer chosen: ola_mermaid:taken "Proof found - Saltmere" @saltmere:11,27 next (PIX-584)

@@ -1,0 +1,62 @@
+# The side stories' flows (PIX-584: a feature's flows, read after
+# tools/flows.txt as its own, scripts/features/side_stories/), a line each
+# as in flows.txt. Each region's story is played from the offer to the
+# hand-in: the giver's ask taken (its journal line and where it leads),
+# the find or the foes, the twist or the question, and what is said after.
+#
+# The Reach: Odile's letters in the old oak. The letter smells of cheese
+# (only Bram does); she asks who wrote it, and the hero tells or keeps it.
+side-odile-offer | --map overworld --at 40,35 --seen maren_tin --taken maren_relics --talk-to reach_odile --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=odile_letters:taken "Letter fetched.- The Ashenreach" @overworld:76,35 | quest story field
+side-odile-oak | --map overworld --seen maren_tin --taken odile_letters --follow odile_letters --at 77,35 --walk l --wait 0.3 --lang en | cell=\(76, 35\) plate=A letter in the hollow of the oak.*cheese\. side=odile_letters:ready "Hand it in to Odile the Goose-girl.- The Ashenreach" @overworld:40,34 next | quest story field
+side-odile-ask | --map overworld --at 40,35 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e --lang en | open=dialogue_box said=You know who wrote it\..* side=odile_letters:ready.* | quest story field
+side-odile-tell | --map overworld --at 40,35 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e,1 --wait 0.3 --lang en | open=none gold=55 plate=Quest complete side=odile_letters:done:tell | quest story field
+side-odile-keep | --map overworld --at 40,35 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e,s,s,e --wait 0.3 --lang en | open=none gold=90 plate=Quest complete side=odile_letters:done:keep | quest story field
+side-odile-bram | --map town --delivered odile_letters --talk-to villager_bram --lang en | open=dialogue_box said=Somebody's been at the old oak\..* | quest story town
+#
+# Saltmere: Ola's mermaid on the south-west rocks. The proof is a comb, a
+# weed wig and Rook's boots; Rook misses his comb.
+side-ola-offer | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --talk-to saltmere_ola --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=ola_mermaid:taken "Proof found.- Saltmere" @saltmere:11,27 | quest story field
+side-ola-rocks | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --taken ola_mermaid --follow ola_mermaid --at 11,26 --walk d --wait 0.3 --lang en | cell=\(11, 27\) plate=On the rocks: .*ROOK is burnt inside each one\. side=ola_mermaid:ready "Hand it in to Ola the Fisher.- Saltmere" @saltmere:30,19 next | quest story field
+side-ola-thanks | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --ready ola_mermaid --talk-to saltmere_ola --lang en | open=dialogue_box said=A comb, a weed wig and Rook's boots\..* | quest story field
+side-ola-done | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --ready ola_mermaid --talk-to saltmere_ola --keys e --wait 0.3 --lang en | open=none gold=100 plate=Quest complete side=ola_mermaid:done | quest story field
+side-ola-rook | --map saltmere --delivered ola_mermaid --talk-to saltmere_rook --lang en | open=dialogue_box said=Somebody took my comb off the south rocks\..* | quest story field
+#
+# Blackiron: Brann's goblin diggers. One stays, with a sign: WANT JOB. DIG
+# GOOD. Hired or sent off, Brann's counter remembers.
+side-brann-offer | --map blackiron --seen maren_tin --delivered letter_pell --at 24,19 --walk u --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=brann_goblin:taken "Goblin diggers seen off.- The Blackiron Valley" 0/3 @blackiron:9,6 | quest story field
+side-brann-digger | --map blackiron --taken brann_goblin --level 6 fight kill --foe goblin_digger --lang en | side=brann_goblin:taken "Goblin diggers seen off.- The Blackiron Valley" 1/3 @blackiron:9,6 | quest story combat
+side-brann-ask | --map blackiron --seen maren_tin --delivered letter_pell --ready brann_goblin --talk-to mines_brann --keys e --lang en | open=dialogue_box said=It says WANT JOB\. DIG GOOD\..* | quest story field
+side-brann-hire | --map blackiron --seen maren_tin --delivered letter_pell --ready brann_goblin --at 24,19 --walk u --keys e,e,1,wait,e --wait 0.3 --lang en | open=shop_screen gold=70 said=Snikt's the best digger in the valley\..* side=brann_goblin:done:hire | quest story field trade
+side-brann-chase | --map blackiron --seen maren_tin --delivered letter_pell --ready brann_goblin --talk-to mines_brann --keys e,s,s,e --wait 0.3 --lang en | open=none gold=150 plate=Quest complete side=brann_goblin:done:chase | quest story field
+#
+# The Deepwood: Bertil's oak. The trolls moved along, there's a little door
+# in its roots; spared, it answers; felled, it was painted on.
+side-bertil-offer | --map deepwood --seen maren_tin --delivered letter_pell --talk-to deep_bertil --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=bertil_tree:taken "Trolls moved along.- The Deepwood" 0/2 @deepwood:20,8 | quest story field
+side-bertil-troll | --map deepwood --taken bertil_tree --level 9 fight kill --foe troll --lang en | side=bertil_tree:taken "Trolls moved along.- The Deepwood" 1/2 @deepwood:20,8 | quest story combat
+side-bertil-ask | --map deepwood --seen maren_tin --delivered letter_pell --ready bertil_tree --talk-to deep_bertil --keys e --lang en | open=dialogue_box said=Somebody lives in my tree\..* | quest story field
+side-bertil-spare | --map deepwood --seen maren_tin --delivered letter_pell --ready bertil_tree --talk-to deep_bertil --keys e,1 --wait 0.3 --lang en | open=none gold=70 plate=Quest complete side=bertil_tree:done:spare | quest story field
+side-bertil-fell | --map deepwood --seen maren_tin --delivered letter_pell --ready bertil_tree --talk-to deep_bertil --keys e,s,s,e --wait 0.3 --lang en | open=none gold=190 plate=Quest complete side=bertil_tree:done:fell | quest story field
+#
+# Greyhold: Mabel's watchword, in Captain Hale's chest in the keep. It was
+# her gran's pies all along; her counter says what came of it.
+side-mabel-offer | --map greyhold --seen maren_tin --delivered letter_hale --at 16,29 --walk u --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=mabel_watchword:taken "Watchword found.- Captain Hale's Hall" @keep:11,8 | quest story field
+side-mabel-chest | --map keep --seen maren_tin --delivered letter_hale --taken mabel_watchword --follow mabel_watchword --at 11,9 --walk u --keys e --wait 0.3 --lang en | open=none plate=In Hale's chest.*Mabel's pies.* side=mabel_watchword:ready "Hand it in to Mabel the Sutler.- Greyhold" @greyhold:16,28 next | quest story rooms
+side-mabel-thanks | --map greyhold --seen maren_tin --delivered letter_hale --ready mabel_watchword --at 16,29 --walk u --keys e --lang en | open=dialogue_box said=.Mabel's pies\.. The watchword was my gran's pies\..* | quest story field
+side-mabel-done | --map greyhold --seen maren_tin --delivered letter_hale --ready mabel_watchword --at 16,29 --walk u --keys e,e --wait 0.3 --lang en | open=none gold=130 plate=Quest complete side=mabel_watchword:done | quest story field
+side-mabel-pie | --map greyhold --delivered letter_hale,mabel_watchword --at 16,29 --walk u --keys e --lang en | open=shop_screen said=I left a pie on the postern step\..* | quest story field trade
+#
+# The Frostgate: the wail on the pass, after Gunnar's wagon is down. Two
+# wendigos later it's still wailing: it's Bergit, singing at the moon.
+side-gunnar-offer | --map frostgate --seen maren_tin --delivered letter_aske,gunnar_strongbox,gunnar_wagon --at 37,42 --walk u --keys e,e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=gunnar_wail:taken "Wendigos quietened.- The Frostgate Pass" 0/2 @frostgate:48,30 | quest story field
+side-gunnar-wendigo | --map frostgate --taken gunnar_wail --level 11 fight kill --foe wendigo --lang en | side=gunnar_wail:taken "Wendigos quietened.- The Frostgate Pass" 1/2 @frostgate:48,30 | quest story combat
+side-gunnar-thanks | --map frostgate --seen maren_tin --delivered letter_aske,gunnar_strongbox,gunnar_wagon --ready gunnar_wail --talk-to frost_gunnar --lang en | open=dialogue_box said=Two down, and\.\.\. .*That's Bergit\..* | quest story field
+side-gunnar-done | --map frostgate --seen maren_tin --delivered letter_aske,gunnar_strongbox,gunnar_wagon --ready gunnar_wail --talk-to frost_gunnar --keys e --wait 0.3 --lang en | open=none gold=180 plate=Quest complete side=gunnar_wail:done | quest story field
+side-gunnar-bergit | --map frostgate --delivered gunnar_strongbox,gunnar_wagon,gunnar_wail --at 37,42 --walk u --keys e --lang en | open=shop_screen said=Bergit still sings at the moon\..* | quest story field trade
+#
+# The Mirefen: Pike's wisp in a jar, against the clock (45 s once it's in
+# the pack, as Pell's canary). His light is for luring fares off the bridge.
+side-pike-offer | --map mirefen --seen maren_tin --delivered letter_aske --talk-to mire_pike --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=pike_wisp:taken "Wisp brought.- The Mirefen" @mirefen:9,9 | quest story field
+side-pike-wisp | --map mirefen --seen maren_tin --delivered letter_aske --taken pike_wisp --follow pike_wisp --at 9,10 --walk u --wait 1 --lang en | cell=\(9, 9\) plate=The wisp blinks crossly in its jar.* side=pike_wisp:ready "Hand it in to Old Pike the Ferryman.- The Mirefen" @mirefen:27,26 next 4\ds | quest story field
+side-pike-thanks | --map mirefen --seen maren_tin --delivered letter_aske --ready pike_wisp --talk-to mire_pike --lang en | open=dialogue_box said=There she is\..*not to that bridge\. Business! | quest story field
+side-pike-done | --map mirefen --seen maren_tin --delivered letter_aske --ready pike_wisp --talk-to mire_pike --keys e --wait 0.3 --lang en | open=none gold=160 plate=Quest complete side=pike_wisp:done | quest story field
+side-pike-fares | --map mirefen --delivered letter_aske,pike_wisp --talk-to mire_pike --lang en | open=dialogue_box said=Three fares this week!.* | quest story field

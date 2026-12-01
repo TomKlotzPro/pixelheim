@@ -218,9 +218,10 @@ static func before_first_map(flags: HarnessFlags) -> void:
 	# `--delivered letter_hale`: one of Maren's letters handed over and
 	# answered (PIX-255), before the first map is drawn, so Hale's order
 	# book lies open on his table (PIX-348); or any quest handed in
-	# (PIX-399: `--delivered ulla_turncoats`, Greyhold's fort the garrison's).
-	if flags.has("--delivered"):
-		GameState.progression.quests[flags.value("--delivered")] = {"progress": 1, "done": true}
+	# (PIX-399: `--delivered ulla_turncoats`, Greyhold's fort the garrison's),
+	# several with commas (PIX-584: Gunnar's two before his third).
+	for quest_id: String in flags.list("--delivered"):
+		GameState.progression.quests[quest_id] = {"progress": 1, "done": true}
 	# `--post` (PIX-320): the Pixelheim Post open before the first map is
 	# drawn, so its box stands on the square: Maren's tin found, her first
 	# letter in Wenna's hands, and Saltmere walked, where it went, and the

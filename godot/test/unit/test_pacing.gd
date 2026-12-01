@@ -21,25 +21,25 @@ const PACK := 3
 ## guardian (`floor`).
 const STAGES := [
 	{"id": "town", "sweep": ["forest", "marsh"], "hunt": "", "quests": [
-		"slime_trouble", "cheese_run", "herbs_for_vex", "hildas_buckler", "wren_leather", "iva_reeds", "wren_apples", "iva_herbs", "wolf_watch"]},
+		"slime_trouble", "cheese_run", "herbs_for_vex", "hildas_buckler", "wren_leather", "iva_reeds", "wren_apples", "iva_herbs", "wolf_watch", "odile_letters"]},
 	{"id": "coast", "sweep": ["coast", "seacave"], "hunt": "tidecaller", "quests": [
-		"letter_wenna", "wenna_smugglers", "wenna_tidecaller", "brin_crabs", "brin_lens", "brin_oilskin", "ola_catch", "rook_captain", "pip_fish", "vex_glass", "sela_rum"]},
+		"letter_wenna", "wenna_smugglers", "wenna_tidecaller", "brin_crabs", "brin_lens", "brin_oilskin", "ola_catch", "rook_captain", "pip_fish", "vex_glass", "sela_rum", "ola_mermaid"]},
 	# The Ash's packs, and its burnt steads' keepsakes carried home (PIX-448).
 	{"id": "road", "sweep": [], "packs": ["ash_1", "ash_2"], "hunt": "", "quests": [
 		"ash_orcs", "wren_road", "iva_fever", "keepsake_bram", "keepsake_hilda", "keepsake_sela", "keepsake_vex", "keepsake_ana"]},
 	{"id": "mines", "sweep": ["mines", "shafts"], "hunt": "seam_warden", "quests": [
-		"letter_pell", "garrick_crew", "garrick_seam", "garrick_helm", "dagny_ore", "dagny_carts", "pell_canary", "hildas_ore", "bram_shaftcheese"]},
-	{"id": "deepwood", "sweep": ["deepwood"], "hunt": "", "quests": ["loras_lute", "tomas_golems", "mira_moss"]},
+		"letter_pell", "garrick_crew", "garrick_seam", "garrick_helm", "dagny_ore", "dagny_carts", "pell_canary", "hildas_ore", "bram_shaftcheese", "brann_goblin"]},
+	{"id": "deepwood", "sweep": ["deepwood"], "hunt": "", "quests": ["loras_lute", "tomas_golems", "mira_moss", "bertil_tree"]},
 	{"id": "castle", "sweep": ["castle", "cellars"], "hunt": "hollow_captain", "quests": [
-		"letter_hale", "ulla_turncoats", "ulla_captain", "teo_rest", "teo_steel", "fenwick_locket", "ana_badge"]},
+		"letter_hale", "ulla_turncoats", "ulla_captain", "teo_rest", "teo_steel", "fenwick_locket", "ana_badge", "mabel_watchword"]},
 	{"id": "frost", "sweep": ["frost", "icecave"], "hunt": "rimefang", "quests": [
-		"letter_aske", "aske_wolves", "aske_rimefang", "gunnar_strongbox", "gunnar_wagon", "linnea_lilies", "linnea_icefin", "linnea_hood", "mira_fur"]},
+		"letter_aske", "aske_wolves", "aske_rimefang", "gunnar_strongbox", "gunnar_wagon", "linnea_lilies", "linnea_icefin", "linnea_hood", "mira_fur", "gunnar_wail"]},
 	# The four keepsakes home: Maren's turn-in, and Mirelle's asks that wait
 	# on the relics (the vault's gems, the Deepwood's trolls).
 	{"id": "gate", "sweep": [], "hunt": "", "quests": ["maren_relics", "mirelle_vault", "mirelle_ink", "mirelle_caravan"]},
 	# Before the fifth letter, what's left of the Reach: the Ash's wyverns,
 	# the Mirefen (Gulp is posted at the Town), Loras's verse and horn.
-	{"id": "mire", "sweep": ["ash", "mire"], "hunt": "", "quests": ["loras_verse", "loras_horn"]},
+	{"id": "mire", "sweep": ["ash", "mire"], "hunt": "", "quests": ["loras_verse", "loras_horn", "pike_wisp"]},
 	# The fifth letter (PIX-253 step 8): up the mountain road to Morvax, and
 	# Maren's next ask after it, the Deepwood's troll.
 	{"id": "mountain", "sweep": ["road"], "hunt": "", "quests": ["letter_morvax", "troll_toll"]},
