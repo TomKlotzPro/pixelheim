@@ -175,13 +175,16 @@ int patch_level(vec2 px) {
 // radius of 0 for none (no puddle drawn there, or not in the murk).
 vec3 puddle_of(vec2 px) {
 	vec2 block = floor(px / PUDDLE_BLOCK);
-	if (ground_hash(block + 57.0) > PUDDLE_CHANCE) {
+	// A marsh patch (region_tint's `mire_patches`, PIX-571) is small: a
+	// pool in every square whose middle lies deep in it, murk or not, the
+	// larger ones.
+	if (!mire_patches && ground_hash(block + 57.0) > PUDDLE_CHANCE) {
 		return vec3(0.0);
 	}
-	float radius = mix(PUDDLE_RADIUS.x, PUDDLE_RADIUS.y, ground_hash(block + 21.4));
+	float radius = mix(mire_patches ? 6.0 : PUDDLE_RADIUS.x, PUDDLE_RADIUS.y, ground_hash(block + 21.4));
 	vec2 room = vec2(PUDDLE_BLOCK) - 2.0 * vec2(PUDDLE_RADIUS.y + 1.0);
 	vec2 middle = block * PUDDLE_BLOCK + PUDDLE_RADIUS.y + 1.0 + vec2(ground_hash(block + 3.1), ground_hash(block + 9.7)) * room;
-	if (patch_noise(floor(middle)) < LUSH_ABOVE) {
+	if (mire_patches ? fen_depth(middle) < FEN_POOL : patch_noise(floor(middle)) < LUSH_ABOVE) {
 		return vec3(0.0);
 	}
 	return vec3(middle, radius);

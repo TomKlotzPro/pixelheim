@@ -107,8 +107,9 @@ func test_small_things_grow_by_region_where_no_decor_does() -> void:
 		assert_almost_eq(share, float(Scatter.DETAIL[tile][0]), 1.5, "%s grows small things in about %d%% of its open cells" % [tile, Scatter.DETAIL[tile][0]])
 		# The meadow and the grove round a lamp (PIX-323) are a few cells
 		# each, in flower on purpose; the reeds a line along a bank (PIX-390),
-		# the marram a line along a beach's edge (PIX-543).
-		if tile not in ["meadow", "grove", "bank", "dune"]:
+		# the marram a line along a beach's edge (PIX-543), the fen's reeds
+		# a marsh patch's forty cells (PIX-571).
+		if tile not in ["meadow", "grove", "bank", "dune", "fen"]:
 			assert_between(share, 6.0, 14.0, "denser than the field's old 3%%, never a carpet")
 	assert_eq(Scatter.detail({Vector2i.ZERO: "path"}, Vector2i.ZERO), "", "nothing on a road")
 	assert_eq(Scatter.detail({Vector2i.ZERO: "forest"}, Vector2i.ZERO), "", "nor under the trees")
@@ -324,3 +325,31 @@ func test_the_river_grows_reeds_at_the_foot_of_its_banks() -> void:
 	for x in range(2, 64):
 		along += 1 if Scatter.detail(town.grid, Vector2i(x, 36)) == "reeds" else 0
 	assert_between(along, 15, 45, "reeds along the town's bank below the south street")
+
+
+## PIX-571: the Reach's two marsh patches, toned cell by cell, were flat dark
+## stains with a stair for an outline. On a map whose marsh lies in patches
+## the shader reads the mask's mire as one smooth field and ends it on a
+## shore of its own, by the mask's own hue and alpha; and reeds stand thick
+## in a patch, as they do nowhere in the Mirefen.
+func test_a_marsh_patch_on_the_reach_has_a_shore_and_reeds_of_its_own() -> void:
+	var shader := FileAccess.get_file_as_string("res://shaders/region_tint.gdshader")
+	var tint: Color = PunyTerrain.TINTS["marsh"]
+	assert_string_contains(shader, "const vec3 MIRE_TINT = vec3(%.2f, %.2f, %.2f);" % [tint.r, tint.g, tint.b])
+	assert_string_contains(shader, "const float MIRE_ALPHA = %.2f;" % PunyTerrain.KIND_MIRE)
+	assert_string_contains(shader, "float fen = mire_patches ? fen_depth(world_pos) : -1.0;")
+	assert_has(PunyTerrain.MIRE_PATCHES, "overworld")
+	assert_does_not_have(PunyTerrain.MIRE_PATCHES, "mirefen", "the Mirefen is mire from end to end")
+	var reach := MapData.load_by_id("overworld")
+	var marsh := 0
+	var reeds := 0
+	for cell: Vector2i in reach.grid:
+		if reach.grid[cell] != "marsh":
+			continue
+		assert_eq(reach.region_at(cell), Scatter.FEN_REGION, "a patch lies in the Reach's marsh region at %s" % cell)
+		marsh += 1
+		reeds += int(Scatter.detail(reach.grid, cell, reach.region_at(cell)) in ["reeds", "sedge"])
+	assert_gt(reeds * 100 / marsh, 25, "reeds and sedge in a patch's cells")
+	var mire := MapData.load_by_id("mirefen")
+	for cell: Vector2i in mire.grid:
+		assert_ne(mire.region_at(cell), Scatter.FEN_REGION, "no fen in the Mirefen")

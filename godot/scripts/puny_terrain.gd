@@ -66,6 +66,11 @@ const KIND_MIRE := 0.75
 const KIND_FRINGE := 0.375
 ## Tiles whose tone is the mire's.
 const MIRES := ["marsh"]
+## Maps whose marsh lies in patches among the grass, not as the land itself:
+## the shader rounds each patch's shore and lays pools in it
+## (region_tint.gdshader's `mire_patches`, PIX-571), and reeds stand thick
+## in it (Scatter's `fen`, by the Reach's region).
+const MIRE_PATCHES := ["overworld"]
 ## Regions whose grass takes another tone: the Mirefen's is the mire's own
 ## (PIX-305: its tussocks, two cells square, were Shade's bright lawn
 ## dithered into the murk in blobs that read as camouflage; the mire's

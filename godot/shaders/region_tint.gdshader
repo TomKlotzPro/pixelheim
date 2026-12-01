@@ -197,6 +197,58 @@ void vertex() {
 	VERTEX.x += lean;
 }
 
+// A marsh lying in patches among the grass (the Reach's two, PIX-571;
+// `mire_patches`, the ground's layer alone). Toned cell by cell as a
+// region's edge is, a patch of forty cells was a flat dark stain with a
+// stair for an outline. The mask's mire cells are read as one smooth field
+// (the mask's own filter between its cells, four taps round the pixel),
+// bent by a slow noise and frayed by a quick one, so the marsh ends on a
+// round, wandering shore: damp grass first, the murk further in, and pools
+// where it lies deepest (open_ground.gdshaderinc). The grid, and where the
+// hero walks, stay.
+uniform bool mire_patches = false;
+// The mire's hue in the mask and the alpha that marks it (PunyTerrain.TINTS,
+// KIND_MIRE).
+const vec3 MIRE_TINT = vec3(0.30, 0.42, 0.34);
+const float MIRE_ALPHA = 0.75;
+// Where the field's edge falls; how far a slow noise and a quick one move
+// it (of the field: a cell across a straight edge is about 0.6), how far
+// apart their bends are (cells); past FEN_DEEP the damp grass is murk, past
+// FEN_POOL a pool may lie.
+const float FEN_EDGE = 0.5;
+const float FEN_WANDER = 0.2;
+const float FEN_BENDS = 1.9;
+const float FEN_FRAY = 0.07;
+const float FEN_FRAYS = 0.4;
+const float FEN_DEEP = 0.8;
+const float FEN_POOL = 0.93;
+const float FEN_TAP = 0.3;
+
+// How deep in a marsh patch the art pixel at `at` (plane pixels) lies: 0 on
+// the grass, FEN_EDGE on its shore, 1 well inside. -1 where the mask holds
+// another tone beside it (the mix of two hues can't be told apart): the
+// cell's own tone stands there.
+float fen_depth(vec2 at) {
+	vec2 px = floor(at) + 0.5;
+	vec2 read = px - map_origin - mask_origin;
+	float field = 0.0;
+	for (int i = 0; i < 4; i++) {
+		vec2 tap = vec2(float(i % 2), float(i / 2)) * 2.0 - 1.0;
+		vec4 mask = texture(tint_map, (read + tap * FEN_TAP * CELL) / map_pixels);
+		if (mask.a > 0.1 && distance(mask.rgb / mask.a, MIRE_TINT / MIRE_ALPHA) > 0.08) {
+			return -1.0;
+		}
+		field += min(mask.a / MIRE_ALPHA, 1.0) * 0.25;
+	}
+	if (field <= 0.0 || field >= 1.0) {
+		return field;
+	}
+	vec2 cells = px / CELL;
+	field += (value_noise(cells / FEN_BENDS + 41.3) - 0.5) * 2.0 * FEN_WANDER * min(1.0, 4.0 * min(field, 1.0 - field) + 0.3);
+	field += (value_noise(cells / FEN_FRAYS + 7.9) - 0.5) * 2.0 * FEN_FRAY;
+	return clamp(field, 0.001, 0.999);
+}
+
 #include "res://shaders/open_ground.gdshaderinc"
 #include "res://shaders/frozen.gdshaderinc"
 #include "res://shaders/road_shape.gdshaderinc"
@@ -345,6 +397,18 @@ void fragment() {
 	if (sand_ground && !water) {
 		base.rgb = sand_ground_at(base.rgb, floor(world_pos) + 0.5 - map_origin);
 	}
+	// A marsh patch's own shore (PIX-571), not its cells' stair.
+	float fen = mire_patches ? fen_depth(world_pos) : -1.0;
+	if (fen >= 0.0) {
+		float rim = (art_dither(floor(world_pos)) - 0.5) * 0.08;
+		if (fen > FEN_EDGE + rim) {
+			tint = vec4(MIRE_TINT, MIRE_ALPHA);
+		} else if (tone_kind(tint.a) == KIND_MIRE) {
+			tint = vec4(0.0);
+		}
+		// Damp grass along the shore, the murk's full tone further in.
+		fen = fen > FEN_DEEP + rim * 2.0 ? 1.0 : 0.55;
+	}
 	int kind = tone_kind(tint.a);
 	// The Ash's ground and burnt rock's grassy top, scorched once toned
 	// (PIX-308).
@@ -360,7 +424,7 @@ void fragment() {
 	bool toned = kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && is_dirt(base.rgb));
 	if (toned && !water && !puddle) {
 		float luma = dot(base.rgb, vec3(0.299, 0.587, 0.114));
-		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, strength);
+		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, kind == KIND_MIRE && fen >= 0.0 ? strength * fen : strength);
 	}
 	if (puddle) {
 		base.rgb = puddle_color(floor(world_pos));

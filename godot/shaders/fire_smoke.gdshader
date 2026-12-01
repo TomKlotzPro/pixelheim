@@ -1,7 +1,7 @@
 shader_type canvas_item;
 // The smoke off a burning house (PIX-327, FireArt.air): puffs of it rising
 // one after another from the house, swelling as they climb, leaning downwind
-// and wavering, thinning to a dither and gone near the top; each a lumpy
+// and wavering, fraying into air and gone near the top; each a lumpy
 // round in whole art pixels and Shade's greys, pale where it faces up and
 // left, darker under. The youngest puff, nearest the fire, is in front. It
 // moves in steps, as the flames do; lit as the world is (the night darkens
@@ -66,7 +66,11 @@ void fragment() {
 		vec2 from = source + vec2((hash(n * 3.1 + round_no * 7.7) * 2.0 - 1.0) * spread * 0.6, 0.0);
 		float lean = ((6.0 + 28.0 * world_wind) * life * life + sin(life * 4.0 + n) * 3.0) * swell;
 		vec2 middle = from + vec2(lean, -(source.y - head) * 0.92 * life);
-		float radius = (3.0 + 11.0 * life) * girth * swell;
+		// Born out of the flames, gone near the top.
+		float thick = smoothstep(0.0, 0.1, life) * (1.0 - smoothstep(0.5, 1.0, life));
+		float left = clamp(thick / 0.6, 0.0, 1.0);
+		// Thinning, it draws in a little: a last wisp, not a wide patch.
+		float radius = (3.0 + 11.0 * life) * girth * swell * (0.7 + 0.3 * left);
 		vec2 off = px - middle;
 		float far = length(off * vec2(1.0, 1.2));
 		// A lumpy rim, in 3-pixel lumps.
@@ -74,13 +78,13 @@ void fragment() {
 		if (far >= rim) {
 			continue;
 		}
-		// Born out of the flames, gone near the top: thinning to a dither.
-		float thick = smoothstep(0.0, 0.1, life) * (1.0 - smoothstep(0.5, 1.0, life));
-		if (thick < 0.45 && mod(px.x + px.y, 2.0) < 1.0) {
-			continue;
-		}
-		// Its fringe a dither, so it reads as air, not a stone on the ground.
-		if (far > rim * 0.78 && mod(px.x + px.y, 2.0) < 1.0) {
+		// It frays into air (PIX-571): fewer and fewer of its pixels are
+		// left, by a grain that rides with the puff, toward its rim and as
+		// it thins, the older puffs showing through the gaps. A chequer did
+		// both, and a spent puff stood over each chimney as a grey chequered
+		// square the size of a cell until it blinked out.
+		float grain = lump(off + vec2(n * 29.0, round_no * 7.0));
+		if (grain >= left * (1.0 - 0.8 * smoothstep(0.6, 1.0, far / rim))) {
 			continue;
 		}
 		float side = dot(off / max(far, 0.001), vec2(0.6, 0.8)) * far / rim;
@@ -91,7 +95,7 @@ void fragment() {
 			tone = mix(tone, tone * GOLD * 1.35, low * (side < -0.35 ? 0.9 : 0.35));
 			tone = mix(tone, MOONLIT * 0.8 * dot(tone, vec3(1.0)) / dot(BODY, vec3(1.0)), 0.75 * clamp(sun.w, 0.0, 1.0));
 		}
-		smoke = vec4(tone, min(0.6 * max(thick, 0.6) * density, 0.9));
+		smoke = vec4(tone, min(0.6 * mix(0.5, 1.0, left) * max(thick, 0.6) * density, 0.9));
 		youngest = life;
 	}
 	COLOR = vec4(to_canvas(smoke.rgb), smoke.a);

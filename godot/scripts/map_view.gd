@@ -1190,21 +1190,22 @@ func pitch_tent(cell: Vector2i) -> void:
 ## A bush, stump or tree that blocks: on its cell's centre (no jitter, so the
 ## body sits under it), sorted and stopped at its foot.
 func _add_solid_decor(choice: int, cell: Vector2i) -> void:
+	var foot := Scatter.foot(choice)
 	var root := Node2D.new()
-	root.position = Vector2(cell * TILE) + Vector2(0, Scatter.FOOT.end.y)
+	root.position = Vector2(cell * TILE) + Vector2(0, foot.end.y)
 	root.add_to_group("decor")
 	var sprite := Sprite2D.new()
 	sprite.texture = PunyTerrain.sheet().tile_texture(choice)
 	sprite.centered = false
-	sprite.position = Vector2(0, -Scatter.FOOT.end.y)
+	sprite.position = Vector2(0, -foot.end.y)
 	sprite.material = decor_sway if choice in Scatter.SWAYS else decor_still
 	root.add_child(sprite)
 	var body := StaticBody2D.new()
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
-	rect.size = Scatter.FOOT.size
+	rect.size = foot.size
 	shape.shape = rect
-	shape.position = Scatter.FOOT.get_center() - Vector2(0, Scatter.FOOT.end.y)
+	shape.position = foot.get_center() - Vector2(0, foot.end.y)
 	body.add_child(shape)
 	root.add_child(body)
 	actors.add_child(root)

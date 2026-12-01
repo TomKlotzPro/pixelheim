@@ -160,6 +160,9 @@ const SHIFT := 2.0
 const SHIFT_SECONDS := 0.25
 const ROLL := 22.0
 const ROLL_SECONDS := 0.6
+## The middle of a body lying, the beam's and theirs under it: BODY, ending
+## at BODY_FOOT.
+const LYING := BODY_FOOT - BODY.y / 2.0
 ## The beam while they lie under it, else null.
 var beam: Node2D
 ## The beam's cell east of them, blocked while it lies there as a bench's
@@ -167,6 +170,11 @@ var beam: Node2D
 ## their legs.
 var _beam_body: CollisionShape2D
 var _stood := Vector2.ZERO
+## Their standing body, kept while they lie: lying, they stop the hero no
+## higher than the beam over them does (PIX-571: Bram's body still ran up to
+## his standing head, so a hero come along the beam's top from the east
+## caught its corner over him and never reached the open road at his side).
+var _stood_body: Array = []
 
 
 func _pin() -> void:
@@ -197,8 +205,11 @@ func _pin() -> void:
 	var rect := RectangleShape2D.new()
 	rect.size = BODY
 	_beam_body.shape = rect
-	_beam_body.position = Vector2(TILE, 5.5)
+	_beam_body.position = Vector2(TILE, LYING)
 	add_child(_beam_body)
+	_stood_body = [body.shape, body.position]
+	body.shape = rect
+	body.position = Vector2(0, LYING)
 
 
 ## The beam off them (the hero's shoulder to it: Interaction.talk): it
@@ -222,6 +233,8 @@ func _stand() -> void:
 	beam = null
 	_beam_body.queue_free()
 	_beam_body = null
+	body.shape = _stood_body[0]
+	body.position = _stood_body[1]
 	sprite.rotation = 0.0
 	sprite.position = _stood
 	_idle("down")

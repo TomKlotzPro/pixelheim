@@ -48,6 +48,22 @@ func test_a_doors_plate_keeps_to_the_screen() -> void:
 	assert_eq(Hud.plate_spot(Vector2(1270, 300), plate, view).x, 1280 - 190 - Hud.PLATE_EDGE, "and from the right")
 
 
+## PIX-571: pushed down by the top edge, the Inn's plate lay over its sign's
+## bracket and the top of its board. It stands beside the sign then, clear of
+## it, and over it as ever when there is room.
+func test_a_plate_pushed_down_stands_beside_its_sign() -> void:
+	var view := Vector2(1280, 720)
+	var plate := Vector2(190, 72)
+	var board := ShopSign.WIDE / 2.0 * 4.0
+	assert_gte(board, ShopSign.BRACKET[0].length() / 2.0 * 4.0, "the bracket's whole width is kept clear")
+	assert_eq(Hud.plate_spot(Vector2(640, 300), plate, view, board), Vector2(545, 228), "over its sign with room above")
+	var beside := Hud.plate_spot(Vector2(640, 60), plate, view, board)
+	assert_eq(beside, Vector2(640 + board, Hud.PLATE_EDGE), "east of the sign, under the top edge")
+	var west := Hud.plate_spot(Vector2(1200, 60), plate, view, board)
+	assert_eq(west.x + plate.x, 1200 - board, "west of it by the screen's east edge")
+	assert_eq(Hud.plate_spot(Vector2(640, 60), plate, view).x, 545.0, "a way out's plate has no sign under it")
+
+
 ## PIX-553: every sign has a look of its own, a board drawn in its shape
 ## under its two chains, never smaller than the old 22x20 board, and no two
 ## signs hang the same board.

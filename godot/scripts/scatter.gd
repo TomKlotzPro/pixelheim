@@ -26,6 +26,11 @@ const SWAYS := [197, 224, 251, 206, 233, 260, 705, 729, 732, 783, 810, 756, 757]
 ## A solid one's foot, in pixels from its cell's top-left: it covers the
 ## middle-bottom of the cell, as PunyProps' feet do.
 const FOOT := Rect2(3, 6, 10, 10)
+## The stumps are six pixels wide in the middle of their cell: what stops
+## the hero is their base, no wider than they are drawn (PIX-571: FOOT's ten
+## by ten stopped a hero whose feet passed clear above one, on open grass).
+const STUMPS := [730, 784, 811]
+const STUMP_FOOT := Rect2(5, 11, 6, 3)
 ## The small things in open ground (PIX-305): tufts, clover, flowers and a
 ## few pebbles in the grass, pebbles and twigs in the snow, reeds and sedge
 ## in the mire. Tile -> [density %, [GroundDetail kinds]], picked by a hash
@@ -37,6 +42,10 @@ const DETAIL := {
 	"grass": [10, ["tuft", "tuft", "tuft_small", "tuft_small", "clover", "clover", "flowers_white", "flowers_yellow", "flowers_red", "flowers_blue", "pebbles"]],
 	"snow": [7, ["pebbles", "pebbles", "twig", "tuft_small"]],
 	"marsh": [12, ["reeds", "reeds", "sedge", "sedge", "tuft_small"]],
+	# A marsh patch among the Reach's grass (PIX-571: `fen`, marsh in the
+	# Reach's own marsh region): forty cells must read as marsh with no mire
+	# round them, so reeds and sedge stand thick in it.
+	"fen": [45, ["reeds", "reeds", "reeds", "sedge", "sedge", "tuft_small"]],
 	# The Ash (PIX-308): burnt tufts, charcoal, pale stones of ash, and
 	# cinders that glow (MapView lays them on a layer of their own).
 	"ash": [11, ["burnt_tuft", "burnt_tuft", "charcoal", "ash_stones", "cinders", "cinders"]],
@@ -59,6 +68,8 @@ const DETAIL := {
 }
 
 
+## The Reach's region whose marsh lies in patches (DETAIL's `fen`).
+const FEN_REGION := "marsh"
 ## The land a bank of reeds grows by: grass, and the mire (PIX-401).
 const BANKS := ["grass", "marsh"]
 ## The ground marram creeps onto the sand from (`dune`), on any of the
@@ -72,6 +83,11 @@ const DUNES := ["grass", "flowers", "forest", "path"]
 ## covers the rock and nothing stands over it.
 const RIM := 45
 const BEHIND_RIM := 18
+
+
+## The foot of the solid decor `tile`: a stump's own base, else FOOT.
+static func foot(tile: int) -> Rect2:
+	return STUMP_FOOT if tile in STUMPS else FOOT
 
 
 ## The Puny World decor a cell grows, or -1. A forest grows in clumps, glades
@@ -121,6 +137,8 @@ static func detail(grid: Dictionary, cell: Vector2i, region := "") -> String:
 		tile = "dune"
 	if not DETAIL.has(tile) or choice(grid, cell) >= 0:
 		return ""
+	if tile == "marsh" and region == FEN_REGION:
+		tile = "fen"
 	if tile == "grass" and PunyTerrain.REGION_GRASS.has(region):
 		tile = PunyTerrain.REGION_GRASS[region]
 	var h := _detail_hash(cell)

@@ -63,7 +63,16 @@ func test_only_field_decor_blocks_and_never_where_kept() -> void:
 
 
 func test_a_solid_foot_covers_the_middle_of_its_cell() -> void:
-	assert_true(Scatter.FOOT.encloses(Rect2(4, 7, 8, 8)), "the hero's position never enters a blocked cell")
+	assert_true(Scatter.FOOT.encloses(Rect2(4, 7, 8, 8)), "the hero's position never enters a bush's or a tree's cell")
+
+
+## What stops the hero is what is drawn (PIX-571): every solid piece's foot
+## lies inside its art's own pixels, a stump's as any other.
+func test_a_solid_foot_lies_inside_what_is_drawn() -> void:
+	for tile: int in Scatter.SOLID:
+		var drawn := PunyTerrain.sheet().tile_texture(tile).get_image().get_used_rect()
+		var foot := Scatter.foot(tile)
+		assert_true(Rect2(drawn).encloses(foot), "%d: foot %s, drawn %s" % [tile, foot, drawn])
 
 
 ## A town as grown through an age ("town@3"), or any other map by id.

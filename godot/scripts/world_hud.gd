@@ -732,15 +732,27 @@ func update_nameplate() -> void:
 			nameplate.create_tween().tween_property(nameplate, "modulate:a", 1.0, 0.15)
 	# Over the board, wherever the camera has the door on screen.
 	var top := Vector2(nameplate_door.x * TILE + TILE / 2.0, nameplate_door.y * TILE - nameplate_over)
-	var screen := get_viewport().get_canvas_transform() * top
-	nameplate.position = plate_spot(screen, nameplate.size, get_viewport().get_visible_rect().size)
+	var canvas := get_viewport().get_canvas_transform()
+	var screen := canvas * top
+	# A hanging sign's half width on the screen (its bracket's); a signpost,
+	# a hut and a way out have no board to keep clear of.
+	var board := ShopSign.WIDE / 2.0 * canvas.get_scale().x if near.get("node") != null else 0.0
+	nameplate.position = plate_spot(screen, nameplate.size, get_viewport().get_visible_rect().size, board)
 
 
 ## Where a door's plate stands: its foot's middle on `foot`, and the whole of
 ## it `PLATE_EDGE` inside a `view`-sized canvas (PIX-543: under a door near
 ## the top of the screen the plate's first line was cut by the edge).
-static func plate_spot(foot: Vector2, plate: Vector2, view: Vector2) -> Vector2:
+## Pushed down by the top edge it would lie over the sign it names (PIX-571:
+## the Inn's two lines covered its bracket and the top of its board): it
+## stands beside the sign then, `board` (the sign's half width) off the
+## door's middle, to the east unless only the west has room.
+static func plate_spot(foot: Vector2, plate: Vector2, view: Vector2, board := 0.0) -> Vector2:
 	var spot := (foot - Vector2(plate.x / 2.0, plate.y)).round()
+	if spot.y < PLATE_EDGE and board > 0.0:
+		spot.x = roundf(foot.x + board)
+		if spot.x + plate.x + PLATE_EDGE > view.x:
+			spot.x = roundf(foot.x - board - plate.x)
 	return Vector2(clampf(spot.x, PLATE_EDGE, maxf(PLATE_EDGE, view.x - plate.x - PLATE_EDGE)), clampf(spot.y, PLATE_EDGE, maxf(PLATE_EDGE, view.y - plate.y - PLATE_EDGE)))
 
 
