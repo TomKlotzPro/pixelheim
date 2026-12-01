@@ -10,6 +10,13 @@ var _flashes := true
 var _still := false
 
 
+## The puddles' night is the hour's dark, never the LightRig's whole dark
+## (PIX-582): a storm's clouds make noon 0.65 dark, and every puddle then
+## mirrored the night's sky, a hole in the ground.
+func test_the_puddles_night_is_the_hours() -> void:
+	assert_string_contains(FileAccess.get_file_as_string("res://scripts/storm.gd"), "global_shader_parameter_set(\"ground_wet\", Vector4(wet, puddles, world.atmosphere.rain, world.lights.hour_dark))")
+
+
 func before_each() -> void:
 	_flashes = GameState.settings.flashes
 	_still = GameState.settings.reduce_motion
