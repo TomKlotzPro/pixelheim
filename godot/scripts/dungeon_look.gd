@@ -69,9 +69,11 @@ const DRAIN_SHARE := 0.018
 const WEB_SHARE := 0.75
 ## What the mask says of a cell beside a wall (a wall itself is 1), and the
 ## least depth a pool's cell lies at, so every pool shows water inside its
-## foam.
+## foam, and its own deep inside its shallows: past where they dither into
+## each other (dungeon.gdshader's DEEP_TO), as a small pool resting in that
+## dither was one grey checker of the two (PIX-588).
 const NEAR := 0.45
-const SHALLOWEST := 0.72
+const SHALLOWEST := 0.86
 ## The least open ground across and down that makes a room, in cells: a
 ## passage is narrower one way (the sea cave's are two wide).
 const ROOM := 4
