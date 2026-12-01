@@ -32,9 +32,11 @@ func _ready() -> void:
 	set_process(false)
 
 
-## The cap's face: `text` as a key name ("E", "Esc", "↑").
+## The cap's face: `text` as a key name ("E", "Esc", "↑"). A slim cap's
+## in capitals (PIX-576): a foot under the line (« Échap »'s p) has no room
+## in the kit's face, an accent over a capital has.
 func show_key(text: String) -> void:
-	label.text = text
+	label.text = text.to_upper() if slim else text
 	keys.assign([text, _long(text)])
 
 

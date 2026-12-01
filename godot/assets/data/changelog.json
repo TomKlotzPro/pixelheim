@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.421.0",
+      "date": "2026-12-01",
+      "codename": "Small Things",
+      "notes": [
+        "A plank's key cap reads in capitals and holds « ÉCHAP » whole, and the pack's list ends on a whole row",
+        "Passing a story's lines no longer rings their sounds all at once, and the hero's own numbers rise no higher than a foe's"
+      ]
+    },
+    {
       "version": "0.420.0",
       "date": "2026-12-01",
       "codename": "Into the Night",
