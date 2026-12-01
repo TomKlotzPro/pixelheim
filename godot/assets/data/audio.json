@@ -38,6 +38,7 @@
     "step_snow": {"family": "step", "takes": ["sfx/step"]},
     "step_ice": {"family": "step", "takes": ["sfx/step"]},
     "step_mud": {"family": "step", "takes": ["sfx/step"]},
+    "step_planks": {"family": "step", "takes": ["sfx/step"]},
     "hit_blade": {"family": "blow", "takes": ["sfx/hit"]},
     "hit_blunt": {"family": "blow", "takes": ["sfx/hit"]},
     "hit_arrow": {"family": "blow", "takes": ["sfx/hit"]},
@@ -259,6 +260,10 @@
     "amb_ice_cave": {"family": "ambience", "takes": []},
     "amb_smithy": {"family": "ambience", "takes": []},
     "amb_river": {"family": "ambience", "takes": []},
+    "amb_piles": {"family": "ambience", "takes": []},
+    "amb_boats": {"family": "ambience", "takes": []},
+    "amb_cloth": {"family": "ambience", "takes": []},
+    "amb_cinders": {"family": "ambience", "takes": []},
     "cave_drip": {"family": "sprinkle", "takes": []},
     "cave_stones": {"family": "sprinkle", "takes": []}
   },
@@ -365,8 +370,8 @@
     "cave": "step_stone",
     "shrine": "step_stone",
     "stairwell": "step_stone",
-    "bridge": "step_wood",
-    "dock": "step_wood",
+    "bridge": "step_planks",
+    "dock": "step_planks",
     "floor": "step_wood",
     "door": "step_wood",
     "snow": "step_snow",
@@ -571,6 +576,12 @@
       "chance": 0.65,
       "variants": 4
     }
+  },
+  "near": {
+    "piles": {"event": "amb_piles", "reach": 4},
+    "boats": {"event": "amb_boats", "reach": 5},
+    "cloth": {"event": "amb_cloth", "reach": 5},
+    "cinders": {"event": "amb_cinders", "reach": 3}
   },
   "beds": [
     "wind",

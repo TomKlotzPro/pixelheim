@@ -124,6 +124,9 @@ const PAID_MUSIC_RATE := 44100.0
 ## takes, a seventh of the tracks' size and heard at every step (PIX-518),
 ## then the other tracks.
 const PACKS: Array[String] = ["title.pck", "sfx.pck", "music.pck"]
+## The world's players of the pieces heard where they stand (PIX-585,
+## `near`), stopped and let go with Sound's own (`release`).
+const NEAR_GROUP := "near_sounds"
 
 var _doc := {}
 var _streams := {}
@@ -393,6 +396,11 @@ func release() -> void:
 	for player: AudioStreamPlayer in [_music, _fading, _bed] + _voices() + _ambient_voices:
 		player.stop()
 		player.stream = null
+	# And the pieces' loops the world plays where they stand (PIX-585).
+	if is_inside_tree():
+		for player: AudioStreamPlayer2D in get_tree().get_nodes_in_group(NEAR_GROUP):
+			player.stop()
+			player.stream = null
 	_streams.clear()
 
 
@@ -1011,15 +1019,36 @@ func set_bed(name: String, hushed := false) -> void:
 	var take := String(takes_of(name)[0]) if name == own else ""
 	var stream := _take(take) if take != "" else _stream("res://assets/audio/ambience/bed_%s.wav" % name)
 	var level := float(_doc["families"]["ambience"]["db"]) if take != "" else level_of("ambience/bed_" + name)
-	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	stream.loop_begin = 0
-	stream.loop_end = roundi(stream.get_length() * stream.mix_rate)
+	_looped(stream)
 	_bed_fade.tween_callback(func() -> void:
 		_bed.stream = stream
 		_bed.volume_db = -40.0
 		_bed.play()
 	)
 	_bed_fade.tween_property(_bed, "volume_db", level, FADE_S * 3)
+
+
+## `stream` looping whole, end to start, as a bed plays.
+static func _looped(stream: AudioStreamWAV) -> AudioStreamWAV:
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_begin = 0
+	stream.loop_end = roundi(stream.get_length() * stream.mix_rate)
+	return stream
+
+
+## How a piece heard where it stands sounds (PIX-585, audio.json's "near":
+## the jetty's piles, the moored boats, cloth in the wind, the burnt steads'
+## cinders): its event's first take looping, its family's bus and level,
+## and how far it carries, in cells. {} for a kind with no take here (a
+## web build before its packs land) or once the sounds are let go: silence.
+## The world plays it on a positional player of its own, in NEAR_GROUP.
+func near(kind: String) -> Dictionary:
+	var event := String(_doc["near"].get(kind, {}).get("event", ""))
+	var takes := takes_of(event)
+	if takes.is_empty() or released:
+		return {}
+	var family: Dictionary = _doc["families"][_doc["events"][event]["family"]]
+	return {"stream": _looped(_take(String(takes[0]))), "bus": family["bus"], "db": float(family.get("db", 0.0)), "reach": float(_doc["near"][kind]["reach"])}
 
 
 ## Where the hero's ears are (audio.json's "places": "forest_day", "coast",
