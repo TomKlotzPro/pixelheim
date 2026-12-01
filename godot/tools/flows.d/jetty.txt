@@ -6,3 +6,6 @@
 # walks out along it to its head, where the bollards stand in the way.
 jetty | --map saltmere --at 31,24 | map=saltmere jetty=piles 2\d shade \d+ bollards 2 ropes 3 | travel field
 jetty-head | --map saltmere --at 31,29 --walk d,d,d,d,l,l | map=saltmere cell=\(31, 31\) | travel field
+# Its deck two planks abreast, as the Reach's bridges (PIX-581): the hero
+# steps across onto the east one and walks out along it.
+jetty-deck | --map saltmere --at 31,25 --walk r,d,d,d | map=saltmere cell=\(32, 28\) | travel field

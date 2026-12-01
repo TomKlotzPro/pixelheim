@@ -101,7 +101,7 @@ const STORES := {
 const DRESSING := {
 	"saltmere": [
 		{"art": "boat", "cell": Vector2i(29, 26), "moored": true},
-		{"art": "boat", "cell": Vector2i(32, 28), "moored": true},
+		{"art": "boat", "cell": Vector2i(33, 29), "moored": true},
 		{"art": "nets", "cell": Vector2i(35, 20)},
 		{"art": "fish_rack", "cell": Vector2i(37, 21)},
 		{"art": "creels", "cell": Vector2i(44, 18)},
@@ -119,7 +119,7 @@ const DRESSING := {
 		{"art": "lantern", "cell": Vector2i(45, 14), "wall": true},
 		{"art": "handcart", "cell": Vector2i(34, 23)},
 		{"art": "fish_crate", "cell": Vector2i(34, 23), "on": Vector2i(11, -5)},
-		{"art": "keg", "cell": Vector2i(33, 25)},
+		{"art": "keg", "cell": Vector2i(34, 27)},
 		{"art": "fish_rack", "cell": Vector2i(23, 21)},
 		{"art": "fish_rack", "cell": Vector2i(29, 21)},
 		{"art": "boat", "cell": Vector2i(40, 27), "moored": true},
