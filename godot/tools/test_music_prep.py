@@ -39,8 +39,10 @@ class MusicPrepTest(unittest.TestCase):
                 self.assertGreater(entry["intro"][2], 0, "%s: the handover, in seconds" % slot)
 
     # The title's theme is orchestral, Tom's pick by ear (2026-11-23): heard
-    # before the pixel world begins; and the opening's score (PIX-575).
-    ORCHESTRAL = {"title", "theme_opening"}
+    # before the pixel world begins; the opening's score (PIX-575); and every
+    # other story moment's cue (PIX-577: the dreams, the collar, the Vault's
+    # door, both endings).
+    ORCHESTRAL = {"title", "theme_opening", "theme_dream", "theme_dream_deep", "theme_collar", "theme_vault", "theme_ending", "theme_ending_rest"}
 
     def test_every_track_is_a_retro_one_from_a_zip(self):
         for slot, (zip_name, member) in self.sources():
