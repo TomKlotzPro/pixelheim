@@ -65,12 +65,13 @@ func test_a_blow_turned_aside_stops_nothing() -> void:
 
 
 func test_the_shove_is_the_blows() -> void:
-	assert_eq(Juice.shove(false, false), 1.0)
-	assert_lt(Juice.shove(false, false, true), 1.0, "turned aside, a nudge")
-	assert_gt(Juice.shove(true, false), 1.0, "a crit throws it further")
-	assert_gt(Juice.shove(false, true), 1.0, "the blow that fells it carries the body")
+	assert_eq(Juice.shove(false), 1.0)
+	assert_lt(Juice.shove(false, true), 1.0, "turned aside, a nudge")
+	assert_lt(Juice.shove(true, true), 1.0, "a crit turned aside too")
+	assert_gt(Juice.shove(true), 1.0, "a crit throws it further")
+	assert_gt(Juice.FELL, 1.0, "the blow that fells it carries the body further than a blow shoves")
 	# PIX-377: 10 px threw a foe out of its own bite.
-	assert_lt(Enemy.KNOCK_PUSH * Juice.shove(true, false) * Enemy.KNOCK_TIME / 2.0, 10.0)
+	assert_lt(Enemy.KNOCK_PUSH * Juice.shove(true) * Enemy.KNOCK_TIME / 2.0, 10.0)
 
 
 func test_only_a_heavy_blow_is_heavy() -> void:

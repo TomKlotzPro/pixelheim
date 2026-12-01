@@ -350,14 +350,6 @@ func _physics_process(delta: float) -> void:
 		return
 	drawing.tick()
 	if dying:
-		# The blow that felled it carries the body as it drops (PIX-583),
-		# stopped by what stopped it alive; then nothing meets it.
-		if knock_left > 0.0:
-			velocity = _shove(delta)
-			move_and_slide()
-		elif collision_mask != 0:
-			# Once: set every tick, it cost a kill's frames a tenth more.
-			collision_mask = 0
 		return
 	for tick in ailments.tick(delta):
 		_lose(tick["damage"], Color(0.75, 0.5, 1))
@@ -1203,13 +1195,13 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	# Steel on armour throws sparks where the blow lands (PIX-225).
 	if Motes.sparks_off(String(fighter["id"])) and world.get("atmosphere") != null:
 		world.atmosphere.sparks(global_position + (from - global_position).normalized() * 6.0 + SPARK_LIFT)
+	# Shoved by the blow's weight (PIX-583); the one that fells it carries
+	# its body instead (_drop).
+	knock = (global_position - from).normalized() * knock_push(fighter, not named.is_empty()) * Juice.shove(crit, blocked)
+	knock_left = KNOCK_TIME
 	_lose(damage, Color(1, 0.95, 0.85), crit)
 	# The blow that made it stand down (PIX-255) is no killing blow.
 	var fell := dying and not stood_down
-	# Shoved by the blow's weight (PIX-583); one standing down stays put.
-	if not stood_down:
-		knock = (global_position - from).normalized() * knock_push(fighter, not named.is_empty()) * Juice.shove(crit, fell, blocked)
-		knock_left = KNOCK_TIME
 	# A clean white flash (PIX-226), longer on the killing blow (PIX-209: a
 	# longer stop, a thud).
 	Juice.flash(sprite, Juice.KILL_FLASH_SECONDS if fell else Juice.FLASH_SECONDS)
@@ -1446,10 +1438,10 @@ func _die() -> void:
 ## The fall (or, stood down, lying down at last): out of the way, its bars
 ## gone, its death played, then the body dissolves.
 func lie_down() -> void:
-	collision_layer = 0
-	# Its mask goes once the shove of the blow that felled it is spent
-	# (_physics_process: the next tick, for one no blow shoved).
+	# While its mask still says what would stop it.
 	_drop()
+	collision_layer = 0
+	collision_mask = 0
 	drawing.lie_down()
 	gait.halt()
 	var death := "death_" + facing
@@ -1464,8 +1456,12 @@ func lie_down() -> void:
 
 
 ## It hits the ground (PIX-583): what it was telling let go, so the sprite
-## is its own shape, then squashed on its feet for a blink, dust kicked up
-## round them (neither with reduced motion). Not for one standing down.
+## is its own shape; then squashed on its feet for a blink, dust kicked up
+## round them, and carried Juice.FELL times a blow's shove the way the blow
+## that felled it went, unless something stands there. The picture alone
+## moves: the body stays where it fell (moved for real, every kill's frames
+## cost a twentieth more). None of it with reduced motion, nor for one
+## standing down.
 func _drop() -> void:
 	if stood_down:
 		return
@@ -1473,11 +1469,14 @@ func _drop() -> void:
 	drop_tell()
 	if GameState.settings.reduce_motion:
 		return
+	var carried := knock * KNOCK_TIME / 2.0 * Juice.FELL if knock_left > 0.0 else Vector2.ZERO
+	if carried != Vector2.ZERO and test_move(global_transform, carried):
+		carried = Vector2.ZERO
 	sprite.scale = rest_scale * Juice.DROP
 	sprite.position = rest_at + Vector2(0, Juice.FEET * rest_scale.y * (1.0 - Juice.DROP.y))
 	var spring := sprite.create_tween().set_parallel()
 	spring.tween_property(sprite, "scale", rest_scale, Juice.SPRING_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	spring.tween_property(sprite, "position", rest_at, Juice.SPRING_SECONDS)
+	spring.tween_property(sprite, "position", rest_at + carried.round(), Juice.SPRING_SECONDS).set_ease(Tween.EASE_OUT)
 	world.fx.dust(global_position)
 
 
@@ -1486,7 +1485,8 @@ func _drop() -> void:
 func _dissolve() -> void:
 	var color := Juice.remains_color(Bestiary.family_of(fighter["id"]))
 	if world.get("atmosphere") != null:
-		world.atmosphere.remains(global_position + Vector2(0, -8), color)
+		# Where the body lies: carried from where it fell (_drop).
+		world.atmosphere.remains(global_position + sprite.position - rest_at + Vector2(0, -8), color)
 	drawing.dissolve()
 	Juice.dissolve(sprite, color).tween_callback(queue_free)
 

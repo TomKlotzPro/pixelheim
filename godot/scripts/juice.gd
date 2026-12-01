@@ -24,8 +24,10 @@ const LAND := Vector2(1.18, 0.84)
 const SWING := Vector2(1.12, 0.9)
 ## Tucking into a roll (PIX-583): low and wide for a blink, then the roll.
 const TUCK := Vector2(1.2, 0.8)
-## A foe hitting the ground under the blow that kills it (PIX-583).
+## A foe hitting the ground under the blow that kills it (PIX-583), and how
+## many times a blow's shove that blow carries its body.
 const DROP := Vector2(1.25, 0.75)
+const FELL := 1.5
 const SPRING_SECONDS := 0.16
 ## How far below a sprite's centre its feet stand (Shade's 32px frames: a
 ## standing hero's feet end at row 23, 7 below the middle; a step reaches a
@@ -67,12 +69,12 @@ static func stop_seconds(crit: bool, fell: bool, blocked := false) -> float:
 
 
 ## The share of a foe's shove a blow gives: half turned aside, half as much
-## again for a crit or the blow that fells it (the body carried as it drops).
-## A crit's 9 px is PIX-377's ceiling: more throws a foe out of its bite.
-static func shove(crit: bool, fell: bool, blocked := false) -> float:
-	if fell or crit:
-		return 1.5
-	return 0.5 if blocked else 1.0
+## again for a crit. A crit's 9 px is PIX-377's ceiling: more throws a foe
+## out of its bite.
+static func shove(crit: bool, blocked := false) -> float:
+	if blocked:
+		return 0.5
+	return 1.5 if crit else 1.0
 
 
 ## Whether losing `lost` of `max_hp` is a heavy blow to the hero.
