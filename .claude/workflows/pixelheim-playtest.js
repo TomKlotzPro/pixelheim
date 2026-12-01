@@ -1,7 +1,7 @@
 export const meta = {
   name: 'pixelheim-playtest',
   description: 'Agents play Pixelheim unseen (the web build in a headless Chrome) on Fable; an Opus triage replays every bug and files what holds in Linear',
-  whenToUse: 'A playtest after a big release, or when Tom asks for one. args: {run: "2026-11-07", players?: ["newcomer","fighter","explorer","french","menus"], compare?: "explorer", model?: "fable", focus?: string | {all?, newcomer?, fighter?, explorer?, french?, menus?}, looks?: 70, file?: true}. compare is a player id, played on its other model too; there is no comparison by default. model puts every player on one model. focus points the players at one change, written from the code as built: a string goes to every player; an object gives `all` to every player and each player\'s own key to that player only. A Focus step checks it against the code before the players get it. Needs godot/tools/play.py (PIX-423) and the pixelheim-playtest skill on main. The main session applies the lessons it returns.',
+  whenToUse: 'A playtest after a big release, or when Tom asks for one. args: {run: "2026-11-07", players?: ["newcomer","fighter","explorer","french","menus"], compare?: "explorer", model?: "fable", focus?: string | {all?, newcomer?, fighter?, explorer?, french?, menus?}, looks?: 70, file?: true}. compare is a player id, played on its other model too; there is no comparison by default. model puts every player on one model. focus points the players at one change, written from the code as built: a string goes to every player; an object gives `all` to every player and each player\'s own key to that player only. A Focus step checks it against the code before the players get it. Needs godot/tools/play.py (PIX-423) and the pixelheim-playtest skill on main. Run it alone on its model, with no ticket workflow and no `claude -p` on the same model and account; if the model is short, pass fewer `players`. The main session applies the lessons it returns.',
   phases: [
     { title: 'Build', detail: 'one web export of main, with the private art, shared by every player' },
     { title: 'Focus', detail: 'with a focus: each claim checked against the code, a place and a setting for each point' },
@@ -167,8 +167,11 @@ const reports = await parallel(sessions.map((s) => () =>
     (focusFor(s.id) ? `This run's focus: ${focusFor(s.id)}\nOnce it is covered, spend the looks left on your page's route, its unreached items first.\n\n` : '') +
     `Rules:\n- ${SAFETY}`,
     { label: s.label, phase: 'Play', schema: REPORT, model: s.model },
-  ).then((r) => (r ? { ...s, ...r } : { ...s, looks: 0, reached: 'nothing', summary: 'the agent returned nothing', findings: [] })),
+  ).then((r) => (r ? { ...s, ...r, returned: true } : { ...s, looks: 0, reached: 'nothing', summary: 'the agent returned nothing (check its transcript: a usage limit?)', findings: [] })),
 ))
+// 2026-12-01: every player hit the usage limit within minutes, and the run
+// went on to triage and lessons over nothing.
+if (!reports.some((r) => r.returned)) return { run: a.run, error: 'no player returned: check their transcripts for a usage limit', reports }
 const sent = reports.reduce((n, r) => n + r.findings.length, 0)
 log(`${sent} findings from ${reports.length} sessions`)
 
