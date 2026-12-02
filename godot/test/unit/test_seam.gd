@@ -236,6 +236,52 @@ func test_every_maps_masks_are_laid_whole_along_its_lines() -> void:
 	assert_eq(lines, 20, "the Reach beside its six regions both ways, and the regions that lie near one another")
 
 
+## The pines run on over every line (PIX-587): the crowns lean in the wind
+## and the ground under them stands, so the map drawn over the other ended
+## its pines a fraction of a pixel inside its ground's edge, and a thin line
+## of its bare grass ran down the pines where the Reach meets the Mirefen
+## (overworld col 0, rows 27 to 29: `--map overworld --at 8,33`). Each map's
+## pad keeps, on its first corners past the line, the very crowns the other
+## draws there, its ground and cliffs gone; further in, nothing.
+func test_the_pines_run_on_over_every_line() -> void:
+	var grids := {}
+	var kept := {}
+	var burnt := {}
+	for map_id: String in ReachPlane.maps():
+		grids[map_id] = _map(map_id).grid
+		kept[map_id] = KeptGround.of(_map(map_id), _map(map_id).grid, MapView.EDGE_PAD)
+		burnt[map_id] = (kept[map_id] as KeptGround).burnt
+	var lines := {}
+	for map_id: String in ReachPlane.maps():
+		for other: String in ReachPlane.maps():
+			if other != map_id and ReachPlane.rect_of(map_id).grow(MapView.EDGE_PAD + 2).intersects(ReachPlane.rect_of(other)):
+				lines[[map_id, other]] = Seam.stitch(map_id, other, grids, kept[map_id], MapView.EDGE_PAD, burnt)
+	var carried := 0
+	var overs := {}
+	for line: Array in lines:
+		var map_id: String = line[0]
+		var other: String = line[1]
+		var theirs: Dictionary = lines[[other, map_id]]
+		var over := Seam.crowns_over(map_id, other, lines[line], theirs, kept[other])
+		overs[line] = over
+		var first := Rect2i(-Vector2i.ONE, ReachPlane.size_of(map_id) + Vector2i.ONE * 3)
+		var shift := ReachPlane.origin(map_id) - ReachPlane.origin(other)
+		for cell: Vector2i in lines[line]:
+			if lines[line][cell] != [-1, -1, -1]:
+				assert_eq(over[cell], lines[line][cell], "%s past %s at %s: the line's own" % [map_id, other, cell])
+			elif not first.has_point(cell):
+				assert_eq(over[cell], [-1, -1, -1], "%s past %s at %s: its pad goes" % [map_id, other, cell])
+			else:
+				var at := cell + shift
+				var drawn: int = theirs[at][1] if theirs.has(at) else (kept[other] as KeptGround).crown_at(at)
+				assert_eq(over[cell], [-1, drawn, -1], "%s past %s at %s: %s's crown, no ground" % [map_id, other, cell, other])
+				carried += int(drawn >= 0)
+	assert_gt(carried, 0, "pines carried over the lines")
+	for y in range(27, 30):
+		assert_eq(lines[["overworld", "mirefen"]][Vector2i(-1, y)], [-1, -1, -1], "the Reach's own pad goes at row %d" % y)
+		assert_gte(overs[["overworld", "mirefen"]][Vector2i(-1, y)][1], 0, "the Reach's pines run on into the Mirefen's at row %d" % y)
+
+
 ## Burnt rock grows no pines (PIX-308), along a line too (PIX-332: where
 ## Blackiron's road meets the Ash Fields', the line's corners were crowned
 ## with green pines over the burnt rock either side).

@@ -355,7 +355,7 @@ func _lay(view: MapView, views: Array[MapView]) -> void:
 		if other == view or not _touch(view.data.id, other.data.id):
 			continue
 		masks[other.data.id] = [other.kept.tint_image, other.kept.water_image, other.kept.crown_image]
-		var changes := _line(view, other)
+		var changes := Seam.crowns_over(view.data.id, other.data.id, _line(view, other), _line(other, view), other.kept)
 		for cell: Vector2i in changes:
 			# Where two lines meet, a corner gone stays gone.
 			if not target.has(cell) or changes[cell][0] < 0:

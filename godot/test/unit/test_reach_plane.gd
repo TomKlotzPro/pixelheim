@@ -81,6 +81,27 @@ func test_every_edge_meets_its_neighbour_cell_for_cell() -> void:
 	assert_eq(crossings.size(), 12, "every road out meets one coming in")
 
 
+## PIX-587: where the Reach meets the Mirefen, the Mirefen's marsh at the
+## line took the mire's tone whole, cell by cell, and the Reach's grass
+## beside it none: a grey-green block ruled straight along the line. A
+## region's tone fades across a line as inside a map (Seam.masks_beside),
+## but the mire's is read two ways, its patches rounded on the Reach
+## (PunyTerrain.MIRE_PATCHES) and whole in the Mirefen, so open ground at a
+## line takes it on both sides or on neither.
+func test_the_mires_tone_meets_no_line_from_one_side() -> void:
+	for map_id: String in ReachPlane.maps():
+		var map := _map(map_id)
+		for side: Vector2i in SIDES:
+			for cell: Vector2i in _edge(map, side):
+				var across := ReachPlane.beyond(map_id, cell, side)
+				if across.is_empty() or not map.is_walkable(cell):
+					continue
+				var next := _map(across["map"])
+				var there: Vector2i = across["cell"]
+				var here := PunyTerrain.toned_as(map.tile_at(cell), map.region_at(cell)) in PunyTerrain.MIRES
+				assert_eq(here, PunyTerrain.toned_as(next.tile_at(there), next.region_at(there)) in PunyTerrain.MIRES, "%s %s and %s %s" % [map_id, cell, next.id, there])
+
+
 func test_a_door_sets_the_hero_down_just_past_the_line() -> void:
 	var doors := 0
 	for map_id: String in ReachPlane.maps():

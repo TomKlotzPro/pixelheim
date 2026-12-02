@@ -174,6 +174,21 @@ func test_the_ridge_by_blackiron_and_the_rivers_head_run_no_ruled_line() -> void
 		assert_eq(reach.tile_at(Vector2i(head, y)), "mountain", "the river ends on rock in row %d" % y)
 
 
+## PIX-587: the river's west end, by the Mirefen, stopped on one straight
+## bank four rows tall, a cut-off rectangle of water. It narrows on rock row
+## by row as its head does, no two rows starting on one column.
+func test_the_rivers_west_end_narrows_on_rock() -> void:
+	var reach := MapData.load_by_id("overworld")
+	var last := -1
+	for y in range(28, 32):
+		var x := 0
+		while reach.tile_at(Vector2i(x, y)) != "water":
+			x += 1
+		assert_eq(reach.tile_at(Vector2i(x - 1, y)), "mountain", "the river starts on rock in row %d" % y)
+		assert_ne(x, last, "rows %d and %d start on one column" % [y - 1, y])
+		last = x
+
+
 ## Whether the line between `cell` and the cell a `step` past it is a marsh's
 ## edge: marsh on exactly one side.
 static func _marsh_edge(map: MapData, cell: Vector2i, step: Vector2i) -> bool:

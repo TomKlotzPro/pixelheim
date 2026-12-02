@@ -346,18 +346,21 @@ func test_a_bank_can_be_drawn_inside_its_waters_cells() -> void:
 					for x in range(-1, 2):
 						assert_false(dry.call(Vector2i(x, y)), "%s %s is deep and touches land" % [map_id, cell])
 			# Three cells thick at the least (test_water_is_drawn_between_its_banks),
-			# but for the river's head by the Deepwood (PIX-571): it narrows to a
-			# point between rock, two cells thick, pale shallows where it gives
-			# out, and no one can stand beside it.
-			if map_id != "frostgate" and not (map_id == "overworld" and RIVER_HEAD.has_point(cell)):
+			# but for the river's head by the Deepwood (PIX-571) and its west end
+			# by the Mirefen (PIX-587): each narrows to a point between rock, two
+			# cells thick, pale shallows where it gives out, and no one can stand
+			# beside it.
+			if map_id != "frostgate" and not (map_id == "overworld" and (RIVER_HEAD.has_point(cell) or RIVER_END.has_point(cell))):
 				for way: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN]:
 					if dry.call(-way):
 						assert_false(dry.call(way) or dry.call(way * 2), "%s %s is under three cells thick" % [map_id, cell])
 	assert_gt(seen, 30, "every map on disk")
 
 
-## The cells of the Reach's river head that lie two thick (the test above).
+## The cells of the Reach's river head, and of its west end, that lie two
+## thick (the test above).
 const RIVER_HEAD := Rect2i(91, 29, 3, 2)
+const RIVER_END := Rect2i(2, 29, 3, 2)
 
 
 ## The shader's own sums done here on a small mask (`_in_water`, its lines
