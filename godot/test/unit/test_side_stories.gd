@@ -60,7 +60,8 @@ func test_each_is_offered_then_shows_in_the_journal_and_leads() -> void:
 
 ## No side story pays more gold or XP, whatever is answered, than the
 ## quests of its stretch of the story (test_pacing's stages, with the one
-## before and the one after) pay at best.
+## before and the one after) pay at best; a quest that ends in a choice
+## pays one of its answers, never its own reward (Questing.choose).
 func test_each_pays_as_the_story_around_it() -> void:
 	for quest_id: String in SIDE.QUESTS:
 		var at := -1
@@ -73,14 +74,10 @@ func test_each_pays_as_the_story_around_it() -> void:
 			for other: String in PACING.STAGES[i]["quests"]:
 				if other in SIDE.QUESTS:
 					continue
-				var reward: Dictionary = Quests.by_id(other)["reward"]
-				best["gold"] = maxi(int(best["gold"]), int(reward.get("gold", 0)))
-				best["xp"] = maxi(int(best["xp"]), int(reward.get("xp", 0)))
-		var quest := Quests.by_id(quest_id)
-		var rewards: Array = [quest["reward"]]
-		for option: Dictionary in quest.get("choice", {}).get("options", []):
-			rewards.append(option["reward"])
-		for reward: Dictionary in rewards:
+				for reward: Dictionary in PACING.answers(Quests.by_id(other)):
+					best["gold"] = maxi(int(best["gold"]), int(reward.get("gold", 0)))
+					best["xp"] = maxi(int(best["xp"]), int(reward.get("xp", 0)))
+		for reward: Dictionary in PACING.answers(Quests.by_id(quest_id)):
 			assert_between(int(reward.get("gold", 0)), 0, int(best["gold"]), "%s's gold" % quest_id)
 			assert_between(int(reward.get("xp", 0)), 1, int(best["xp"]), "%s's XP" % quest_id)
 

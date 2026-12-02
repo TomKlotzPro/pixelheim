@@ -83,7 +83,7 @@
         "Me? Climb the mountain? I have a perfectly good fence to lean on right here."
       ],
       "linesWhen": [
-        {"when": {"kind": "questDone", "questId": "odile_letters"}, "lines": ["Somebody's been at the old oak. Not that I'd know which oak. Or what's in it. Say nothing.", "Me? Climb the mountain? I have a perfectly good fence to lean on right here."]}
+        {"when": {"kind": "questDone", "questId": "odile_letters"}, "lines": ["I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend.", "Me? Climb the mountain? I have a perfectly good fence to lean on right here."]}
       ],
       "minTownTier": 0,
       "prologue": {
@@ -450,8 +450,8 @@
         "The yetis took the strongbox and left the furs. Even they know what's worth stealing."
       ],
       "linesWhen": [
-        {"when": {"kind": "questDone", "questId": "gunnar_wail"}, "lines": ["Bergit still sings at the moon. The drivers sleep through it now. One of them hums along.", "The yetis took the strongbox and left the furs. Even they know what's worth stealing."]},
         {"when": {"kind": "hub", "place": "frostgate", "step": 3}, "lines": ["A lodge with a fire in it, on the Frostgate! The horses chose well, and I'll hear no more about it."]},
+        {"when": {"kind": "questDone", "questId": "gunnar_wail"}, "lines": ["Bergit still sings at the moon. The drivers sleep through it now. One of them hums along.", "The yetis took the strongbox and left the furs. Even they know what's worth stealing."]},
         {"when": {"kind": "hunted", "named": "rimefang"}, "lines": ["Rimefang's gone and the down wagon's still stuck. I'd really hoped that was Rimefang."]}
       ],
       "shop": "caravan"
@@ -518,8 +518,8 @@
         "I sell what keeps soldiers alive."
       ],
       "linesWhen": [
-        {"when": {"kind": "questDone", "questId": "mabel_watchword"}, "lines": ["I left a pie on the postern step. Gone by morning, plate washed. My cart goes in now."]},
-        {"when": {"kind": "hub", "place": "greyhold", "step": 3}, "lines": ["I still sell what keeps soldiers alive. Now there's a queue for it."]}
+        {"when": {"kind": "hub", "place": "greyhold", "step": 3}, "lines": ["I still sell what keeps soldiers alive. Now there's a queue for it."]},
+        {"when": {"kind": "questDone", "questId": "mabel_watchword"}, "lines": ["I left a pie on the postern step. Gone by morning, plate washed. My cart goes in now."]}
       ]
     },
     {
@@ -547,7 +547,7 @@
       "wander": false,
       "lines": [
         "Bertil. Woodcutter. I've felled every tree in this wood but one, and she's the one Pixelheim needs.",
-        "The old oak by the shrine. Beams in her for ten houses. If the trolls would ever get up off her roots."
+        "The old oak past the pond, by the trolls' camp. Beams in her for ten houses. If the trolls would ever get up off her roots."
       ]
     },
     {

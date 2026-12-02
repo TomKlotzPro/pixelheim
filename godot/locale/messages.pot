@@ -11809,6 +11809,10 @@ msgid "I'm the caravan's herbalist. Up here that mostly means rubbing snow on fr
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Idle gold is lazy gold. Savings, a caravan, an expansion - put it to work."
 msgstr ""
 
@@ -12149,10 +12153,6 @@ msgid "Somebody took my comb off the south rocks. The seals miss me, I'll have y
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Somebody's been at the old oak. Not that I'd know which oak. Or what's in it. Say nothing."
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "Something worse below, I said. Turns out you were worse. The lads have named a cart after you."
 msgstr ""
 
@@ -12293,7 +12293,7 @@ msgid "The mine pays in iron, I sell in iron. I also have an awning now."
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "The old oak by the shrine. Beams in her for ten houses. If the trolls would ever get up off her roots."
+msgid "The old oak past the pond, by the trolls' camp. Beams in her for ten houses. If the trolls would ever get up off her roots."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -14753,7 +14753,7 @@ msgid "Badge found"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Bertil wants the old oak by the Deepwood's shrine for Pixelheim's beams, but trolls nap on its roots."
+msgid "Bertil wants the old oak past the Deepwood's pond for Pixelheim's beams, but trolls nap on its roots."
 msgstr ""
 
 #: assets/data/progression.json

@@ -204,9 +204,10 @@ func interact() -> void:
 		var trader: String = beside["npc"].get("shop", "")
 		if trader != "" and not quest_word:
 			# They never reach talk(), so a beat met is said over the counter (PIX-443),
-			# and a choice made stays with them there too (PIX-584: Brann's goblin).
-			var remembered := Quests.after_choice(beside["npc"]["id"], GameState.progression.quests)
-			_open_stall(trader, remembered if remembered != "" else Npcs.lines_when(beside["npc"].get("linesWhen", []), [""], world.folk.beats())[0])
+			# or else a choice made stays with them there (PIX-584: Brann's goblin,
+			# till his camp's awning, the later news, takes the counter).
+			var said: String = Npcs.lines_when(beside["npc"].get("linesWhen", []), [""], world.folk.beats())[0]
+			_open_stall(trader, said if said != "" else Quests.after_choice(beside["npc"]["id"], GameState.progression.quests))
 		elif at_stall and not quest_word:
 			# A keeper on the burnt square (PIX-146): Sela's tent takes a
 			# guest for the night, the others trade from their stalls.

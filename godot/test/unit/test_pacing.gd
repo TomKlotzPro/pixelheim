@@ -166,8 +166,9 @@ func model() -> Dictionary:
 		if stage.get("night", false):
 			_hold_the_square(hero)
 		for quest_id: String in stage["quests"]:
-			_earn(hero, int(Quests.by_id(quest_id)["reward"]["xp"]))
-			gold += int(Quests.by_id(quest_id)["reward"].get("gold", 0))
+			var reward := paid(Quests.by_id(quest_id))
+			_earn(hero, int(reward["xp"]))
+			gold += int(reward.get("gold", 0))
 		if stage["hunt"] != "":
 			var fighter := Hunts.fighter(stage["hunt"])
 			gold += int(fighter["gold"])
@@ -269,6 +270,25 @@ func _region_of(spawn: Dictionary) -> String:
 	if not maps.has(spawn["mapId"]):
 		maps[spawn["mapId"]] = MapData.load_by_id(spawn["mapId"])
 	return maps[spawn["mapId"]].region_at(Vector2i(spawn["x"], spawn["y"]))
+
+
+## What a quest can pay: its reward, or for one that ends in a choice
+## (PIX-192) each answer's, since the quest's own is then never paid
+## (Questing.choose).
+static func answers(quest: Dictionary) -> Array:
+	if not quest.has("choice"):
+		return [quest["reward"]]
+	return quest["choice"]["options"].map(func(option: Dictionary) -> Dictionary: return option["reward"])
+
+
+## What the model is paid for a quest: the answer that pays the most XP, so
+## its levels are the fastest a player can take.
+static func paid(quest: Dictionary) -> Dictionary:
+	var best: Dictionary = {}
+	for reward: Dictionary in answers(quest):
+		if best.is_empty() or int(reward.get("xp", 0)) > int(best.get("xp", 0)):
+			best = reward
+	return best
 
 
 func _earn(hero: HeroState, xp: int) -> void:

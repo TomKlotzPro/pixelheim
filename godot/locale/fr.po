@@ -11586,7 +11586,7 @@ msgstr "Jory le bonimenteur"
 
 #: assets/data/npcs.json
 msgid "Bergit still sings at the moon. The drivers sleep through it now. One of them hums along."
-msgstr "Bergit chante toujours à la lune. Les conducteurs dorment malgré tout, maintenant. L'un d'eux fredonne avec elle."
+msgstr "Bergit chante toujours à la lune. Les charretiers dorment malgré tout, maintenant. L'un d'eux fredonne avec elle."
 
 #: assets/data/npcs.json
 msgid "Bertil the Woodcutter"
@@ -11786,7 +11786,7 @@ msgstr "Je vends toujours ce qui garde les soldats en vie. Maintenant, on fait l
 
 #: assets/data/npcs.json
 msgid "I still sit up nights. Not for the mermaid. For the singing. Not a word to him."
-msgstr "Je veille encore, la nuit. Pas pour la sirène. Pour le chant. Pas un mot à lui."
+msgstr "Je veille encore, la nuit. Pas pour la sirène. Pour le chant. Ne lui en dites pas un mot."
 
 #: assets/data/npcs.json
 msgid "I walked past {project} three times this morning."
@@ -11807,6 +11807,10 @@ msgstr "Je suis responsable de l'auvent, maintenant. L'eau et l'auvent. C'est pr
 #: assets/data/npcs.json
 msgid "I'm the caravan's herbalist. Up here that mostly means rubbing snow on frostbite."
 msgstr "Je suis l'herboriste de la caravane. Ici, ça consiste surtout à frotter de la neige sur les engelures."
+
+#: assets/data/npcs.json
+msgid "I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend."
+msgstr "Je me suis mis à écrire. Ne demandez pas quoi, ni à qui. ...« Comme une bonne croûte », vous trouvez que c'est un compliment ? C'est pour un ami."
 
 #: assets/data/npcs.json
 msgid "Idle gold is lazy gold. Savings, a caravan, an expansion - put it to work."
@@ -12149,10 +12153,6 @@ msgid "Somebody took my comb off the south rocks. The seals miss me, I'll have y
 msgstr "Quelqu'un a pris mon peigne sur les rochers du sud. Les phoques me regrettent, sachez-le."
 
 #: assets/data/npcs.json
-msgid "Somebody's been at the old oak. Not that I'd know which oak. Or what's in it. Say nothing."
-msgstr "Quelqu'un a fouillé le vieux chêne. Pas que je sache quel chêne. Ni ce qu'il y a dedans. Pas un mot."
-
-#: assets/data/npcs.json
 msgid "Something worse below, I said. Turns out you were worse. The lads have named a cart after you."
 msgstr "Quelque chose de pire en bas, je disais. Finalement, c'était vous. Les gars ont donné votre nom à un wagonnet."
 
@@ -12293,8 +12293,8 @@ msgid "The mine pays in iron, I sell in iron. I also have an awning now."
 msgstr "La mine paie en fer, je vends en fer. J'ai aussi un auvent, maintenant."
 
 #: assets/data/npcs.json
-msgid "The old oak by the shrine. Beams in her for ten houses. If the trolls would ever get up off her roots."
-msgstr "Le vieux chêne près du sanctuaire. Des poutres pour dix maisons. Si seulement les trolls voulaient bien se lever de ses racines."
+msgid "The old oak past the pond, by the trolls' camp. Beams in her for ten houses. If the trolls would ever get up off her roots."
+msgstr "Le vieux chêne après l'étang, près du campement des trolls. Des poutres pour dix maisons. Si seulement les trolls voulaient bien se lever de ses racines."
 
 #: assets/data/npcs.json
 msgid "The post runs like a dream. Fast travel drops you right at the square now - no gate queue."
@@ -14753,8 +14753,8 @@ msgid "Badge found"
 msgstr "Insigne trouvé"
 
 #: assets/data/progression.json
-msgid "Bertil wants the old oak by the Deepwood's shrine for Pixelheim's beams, but trolls nap on its roots."
-msgstr "Bertil veut le vieux chêne près du sanctuaire des Bois-Profonds pour les poutres de Pixelheim, mais des trolls font la sieste sur ses racines."
+msgid "Bertil wants the old oak past the Deepwood's pond for Pixelheim's beams, but trolls nap on its roots."
+msgstr "Bertil veut le vieux chêne après l'étang des Bois-Profonds pour les poutres de Pixelheim, mais des trolls font la sieste sur ses racines."
 
 #: assets/data/progression.json
 msgid "Big, green, smells of moss, wearing my lute as an earring. Bring it back and I'll sing you into legend."
@@ -15138,7 +15138,7 @@ msgstr "Chaque matin, Fafnyr se chauffe le ventre sur la nouvelle forge de Hilda
 
 #: assets/data/progression.json
 msgid "Every night, a wail fit to curdle milk, and the drivers won't sleep. Wendigos, I'd bet. Quiet two of them."
-msgstr "Chaque nuit, une plainte à faire tourner le lait, et les conducteurs ne dorment plus. Des wendigos, je parie. Faites-en taire deux."
+msgstr "Chaque nuit, une plainte à faire tourner le lait, et les charretiers ne dorment plus. Des wendigos, je parie. Faites-en taire deux."
 
 #: assets/data/progression.json
 msgid "Every poker in Pixelheim is hot and pointed at the sky."
@@ -16422,7 +16422,7 @@ msgstr "Quelque chose, sous les Bois-Profonds, fait payer les voyageurs en dents
 
 #: assets/data/progression.json
 msgid "Something wails on the pass every night, and Gunnar's drivers won't sleep. He blames the wendigos."
-msgstr "Quelque chose gémit sur le col chaque nuit, et les conducteurs de Gunnar ne dorment plus. Il accuse les wendigos."
+msgstr "Quelque chose gémit sur le col chaque nuit, et les charretiers de Gunnar ne dorment plus. Il accuse les wendigos."
 
 #: assets/data/progression.json
 msgid "Something white sleeps on Liane's lantern under the observatory."

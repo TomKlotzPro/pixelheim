@@ -853,7 +853,7 @@
             "line": "Ha! Fair's fair. Spend it somewhere loud.",
             "reward": {
               "gold": 240,
-              "xp": 30
+              "xp": 20
             },
             "after": "Business is good. Don't ask which business."
           },
@@ -863,7 +863,7 @@
             "line": "Honest. Me. Brin's buying the drinks, and Ola says you're to have her best pearl.",
             "reward": {
               "gold": 60,
-              "xp": 100,
+              "xp": 25,
               "itemId": "pearl"
             },
             "after": "Honest work's slower. The beer tastes better, though."
@@ -1309,7 +1309,7 @@
             "line": "BRAM? Bram who leans on his fence and judges bread? ...He does have lovely hands. I'm going to go and see him.",
             "reward": {
               "gold": 25,
-              "xp": 35
+              "xp": 10
             },
             "after": "Bram and I walk out on Sundays now. He talks about cheese. I let him."
           },
@@ -1319,7 +1319,7 @@
             "line": "Then I'll write back, and leave it in the oak. Whoever he is, he's hopeless, and I like him.",
             "reward": {
               "gold": 60,
-              "xp": 15
+              "xp": 5
             },
             "after": "Another letter today. My hair is \"like a good crust\". He's getting better at this."
           }
@@ -1374,7 +1374,7 @@
             "line": "Hired. Says his name's Snikt. He's outdug Garrick's crew by lunch, and now he wants a hat.",
             "reward": {
               "gold": 40,
-              "xp": 50
+              "xp": 12
             },
             "after": "Snikt's the best digger in the valley. He's asked for a raise. In biscuits."
           },
@@ -1384,7 +1384,7 @@
             "line": "Off he goes. He's taken a pickaxe with him. And my lunch. Fair's fair, I suppose.",
             "reward": {
               "gold": 120,
-              "xp": 20
+              "xp": 5
             },
             "after": "No goblins in the stores since. I miss the sign, a bit. It was very good spelling."
           }
@@ -1395,7 +1395,7 @@
       "id": "bertil_tree",
       "giver": "deep_bertil",
       "name": "The Tree With a Door",
-      "brief": "Bertil wants the old oak by the Deepwood's shrine for Pixelheim's beams, but trolls nap on its roots.",
+      "brief": "Bertil wants the old oak past the Deepwood's pond for Pixelheim's beams, but trolls nap on its roots.",
       "objective": {
         "kind": "kill",
         "monsterId": "troll",
@@ -1421,7 +1421,7 @@
             "line": "Right. Beams can come from somewhere else. I knocked, you know. A small voice said \"Not today, thank you.\"",
             "reward": {
               "gold": 40,
-              "xp": 70
+              "xp": 15
             },
             "after": "I knock on the little door now and then. Today it said \"Still no.\" Polite, whoever it is."
           },
@@ -1431,7 +1431,7 @@
             "line": "Down she came. The door was only painted on - Loras, on a bet. Good beams, though. Here's your share.",
             "reward": {
               "gold": 160,
-              "xp": 25
+              "xp": 8
             },
             "after": "Loras owes me a tree. He's offered me a song instead. I've told him where he can put his song."
           }
