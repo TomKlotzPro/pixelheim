@@ -310,15 +310,9 @@ func _process(delta: float) -> void:
 	if map.portals.has(cell) and not Rampart.entered(map.grid, cell, player.position):
 		return
 	player_cell = cell
-	# A step by the ground under it and what's laid over it, a street's
-	# paving or a cave's rock (PIX-411), and dust off dry ground, a splash in
-	# a bog (PIX-225).
-	# A stone room's floor is its flags (PunyInterior.STONE_ROOMS), not boards.
-	# The ground as a feature draws it first: the Mirefen's planks are wood,
-	# its shallows water (MapView.drawn_as, PIX-519).
+	# A step (step_at), and dust off dry ground, a splash in a bog (PIX-225).
+	Sound.play(step_at(cell))
 	var under: String = view.drawn_as.get(cell, map.tile_at(cell))
-	var over: String = view.streets.get(cell, "stone" if map.id in PunyInterior.STONE_ROOMS else map.style)
-	Sound.play(Sound.step_for(under, over))
 	atmosphere.footfall(player.global_position + Vector2(0, 2), under)
 	GameState.move_to(map, cell, player.facing)
 	# Into a region of the Reach: its name, once (PIX-269).
@@ -337,6 +331,17 @@ func _process(delta: float) -> void:
 		# A road out to a map drawn beside this one walks on into it (the
 		# hand-over at the line, Neighbours); every other way is a door.
 		use_portal(map.portals[cell])
+
+
+## The step a foot makes on `cell`: by the ground under it and what's laid
+## over it, a street's paving or a cave's rock (PIX-411). A stone room's
+## floor is its flags (PunyInterior.STONE_ROOMS), not boards. The ground as
+## a feature draws it first: the Mirefen's walks are planks, its shallows
+## water (MapView.drawn_as, PIX-519).
+func step_at(cell: Vector2i) -> String:
+	var under: String = view.drawn_as.get(cell, map.tile_at(cell))
+	var over: String = view.streets.get(cell, "stone" if map.id in PunyInterior.STONE_ROOMS else map.style)
+	return Sound.step_for(under, over)
 
 ## Maps as the town has grown: the village and the house redraw per tier.
 func load_map(map_id: String) -> MapData:

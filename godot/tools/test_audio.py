@@ -75,6 +75,8 @@ class AudioTest(unittest.TestCase):
         chosen |= {place["bed"] for place in DOC["places"].values() if "bed" in place}
         # PIX-414: a place's sprinkle of the packs' one-shots (a cave's drips).
         chosen |= {one["event"] for ones in DOC["ambience"].values() for one in ones if "event" in one}
+        # PIX-585: a piece's loop, heard where it stands (Sound.near).
+        chosen |= {one["event"] for one in DOC["near"].values()}
         self.assertEqual(sorted(set(DOC["events"]) - named - chosen), [], "events no moment asks for")
 
     def test_every_theme_a_cutscene_plays_exists(self):
