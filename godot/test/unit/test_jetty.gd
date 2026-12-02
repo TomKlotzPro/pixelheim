@@ -35,13 +35,33 @@ func test_the_head_is_wider_and_carries_two_bollards() -> void:
 	var bollards: Array[Vector2i] = at["laid"]["bollards"]
 	assert_eq(bollards.size(), 2, "a bollard on each end of the head")
 	assert_eq(bollards[0].y, bollards[1].y, "on one row")
-	assert_eq(absi(bollards[0].x - bollards[1].x), 2, "the head three cells wide")
-	var middle := (bollards[0] + bollards[1]) / 2
-	for cell: Vector2i in [bollards[0], middle, bollards[1]]:
+	assert_eq(absi(bollards[0].x - bollards[1].x), 3, "the head four cells wide: the deck's two and one either side")
+	for x in range(mini(bollards[0].x, bollards[1].x), maxi(bollards[0].x, bollards[1].x) + 1):
+		var cell := Vector2i(x, bollards[0].y)
 		assert_eq(map.tile_at(cell), "dock", "the head's planks at %s" % cell)
 		assert_eq(PunyTerrain.span_axis(map.grid, cell), Vector2i.RIGHT, "run across at %s" % cell)
-	assert_eq(PunyTerrain.span_axis(map.grid, middle + Vector2i.UP), Vector2i.DOWN, "the stem runs out to it")
-	assert_true(map.is_walkable(middle), "the hero walks out onto the head")
+		var stem := cell + Vector2i.UP
+		if x != bollards[0].x and x != bollards[1].x:
+			assert_eq(PunyTerrain.span_axis(map.grid, stem), Vector2i.DOWN, "the stem runs out to it at %s" % stem)
+			assert_true(map.is_walkable(cell), "the hero walks out onto the head at %s" % cell)
+
+
+## The deck two cells wide all the way out, as the Reach's bridges are
+## (PIX-581: it was one, the hero as wide as its planks).
+func test_the_deck_is_two_cells_wide() -> void:
+	var map: MapData = _laid()["map"]
+	var rows := 0
+	for y in map.size.y:
+		var row: Array[Vector2i] = []
+		for x in map.size.x:
+			if Jetty.on_sea(map.grid, Vector2i(x, y)) and PunyTerrain.span_axis(map.grid, Vector2i(x, y)) == Vector2i.DOWN:
+				row.append(Vector2i(x, y))
+		if row.is_empty():
+			continue
+		rows += 1
+		assert_eq(row.size(), 2, "the deck two planks abreast on row %d" % y)
+		assert_eq(row[1].x - row[0].x, 1, "side by side on row %d" % y)
+	assert_gt(rows, 5, "a jetty runs out")
 
 
 func test_every_moored_boat_is_tied() -> void:
