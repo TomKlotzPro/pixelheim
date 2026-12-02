@@ -1139,7 +1139,21 @@ func _wander(delta: float) -> void:
 	if wander_time <= 0:
 		wander_time = randf_range(0.8, 2.0)
 		var dirs := [Vector2.ZERO, Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]
-		wander_dir = Packs.wander_dir(home, global_position, dirs.pick_random())
+		# Apart from the foes about and off a camp's fire and tent (PIX-589: a
+		# camp's crabs stood heaped, the lowest one's claws over the fire's
+		# ring; the top one's then over the tent's corner). Resting, it walks
+		# nowhere, so it asks no one: every foe on the map asked every other.
+		var others: Array[Vector2] = []
+		if not resting:
+			for foe: Node in get_tree().get_nodes_in_group("mobs"):
+				var other := foe as Enemy
+				if other != null and other != self and not other.dying:
+					others.append(other.global_position)
+			if world.view != null:
+				for cell: Vector2i in world.view.camps:
+					if world.view.camps[cell]["kind"] in ["fire", "camp", "beside"]:
+						others.append(MapView.center(cell))
+		wander_dir = Packs.wander_dir(home, global_position, dirs.pick_random(), others, wander_time * WANDER_SPEED)
 	# Wandered into a blocker's open strip (PIX-566: a slime stood in a
 	# camp's fire): the rest of this stretch back out of it, the dice
 	# thrown as ever.

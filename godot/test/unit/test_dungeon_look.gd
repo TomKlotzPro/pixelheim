@@ -191,6 +191,22 @@ func test_the_stones_mask_reads_each_cell() -> void:
 		assert_gte(float(plan["water"][cell]), DungeonLook.SHALLOWEST, "a pool's every cell shows water inside its foam")
 
 
+## PIX-588: a sea cave pool four cells square, its cells 0.75 to 0.77 deep,
+## lay whole in the band where the shallows dither into the deep, and the
+## ordered dither drew it one grey checker. Every pool's cell lies past
+## that band: its deep inside its shallows, as every other pool's.
+func test_no_pool_rests_where_its_shallows_dither_into_its_deep() -> void:
+	var code := (load("res://shaders/dungeon.gdshader") as Shader).code
+	var band := RegEx.create_from_string("const float DEEP_TO = ([0-9.]+);").search(code)
+	assert_not_null(band, "the shader names where its deep begins")
+	var deep := band.get_string(1).to_float()
+	assert_string_contains(code, "smoothstep(DEEP_FROM, DEEP_TO, w)")
+	for map_id: String in ["seacave", "seacave_galleries", "seacave_grotto"]:
+		var water: Dictionary = DungeonLook.plan(MapData.load_by_id(map_id))["water"]
+		for cell: Vector2i in water:
+			assert_gte(float(water[cell]), deep, "%s: the pool at %s lies past the dither" % [map_id, cell])
+
+
 # ---- The way in ---------------------------------------------------------------------
 
 func test_no_two_planned_floors_open_in_the_same_room() -> void:
