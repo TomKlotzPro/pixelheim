@@ -6,7 +6,7 @@
 #
 # The Reach: Odile's letters in the old oak. The letter smells of cheese
 # (only Bram does); she asks who wrote it, and the hero tells or keeps it.
-side-odile-offer | --map overworld --at 40,35 --seen maren_tin --taken maren_relics --talk-to reach_odile --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=odile_letters:taken "Letter fetched.- The Ashenreach" @overworld:76,35 | quest story field
+side-odile-offer | --map overworld --at 40,35 --seen maren_tin --taken maren_relics --talk-to reach_odile --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=odile_letters:taken "Letter fetched.- The Ashenreach" 0/1 @overworld:76,35 | quest story field
 side-odile-oak | --map overworld --seen maren_tin --taken odile_letters --follow odile_letters --at 77,35 --walk l --wait 0.3 --lang en | cell=\(76, 35\) plate=A letter in the hollow of the oak.*cheese\. side=odile_letters:ready "Hand it in to Odile the Goose-girl.- The Ashenreach" @overworld:40,34 next | quest story field
 side-odile-ask | --map overworld --at 40,35 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e --lang en | open=dialogue_box said=You know who wrote it\..* side=odile_letters:ready.* | quest story field
 side-odile-tell | --map overworld --at 40,35 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e,1 --wait 0.3 --lang en | open=none gold=55 plate=Quest complete side=odile_letters:done:tell | quest story field
@@ -17,7 +17,7 @@ side-odile-bram | --map town --delivered odile_letters --talk-to villager_bram -
 # weed wig and Rook's boots; Rook misses his comb. Before she asks, the
 # comb isn't there to be found: walked over, nothing is picked up.
 side-ola-unasked | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --at 11,26 --walk d --wait 0.3 --lang en | cell=\(11, 27\) plate= side=ola_mermaid:offer | quest story field
-side-ola-offer | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --talk-to saltmere_ola --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=ola_mermaid:taken "Proof found.- Saltmere" @saltmere:11,27 | quest story field
+side-ola-offer | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --talk-to saltmere_ola --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=ola_mermaid:taken "Proof found.- Saltmere" 0/1 @saltmere:11,27 | quest story field
 side-ola-rocks | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --taken ola_mermaid --follow ola_mermaid --at 11,26 --walk d --wait 0.3 --lang en | cell=\(11, 27\) plate=Where the sand runs out: .*ROOK is burnt inside each one\. side=ola_mermaid:ready "Hand it in to Ola the Fisher.- Saltmere" @saltmere:30,19 next | quest story field
 side-ola-thanks | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --ready ola_mermaid --talk-to saltmere_ola --lang en | open=dialogue_box said=A comb, a weed wig and Rook's boots\..* | quest story field
 side-ola-done | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --ready ola_mermaid --talk-to saltmere_ola --keys e --wait 0.3 --lang en | open=none gold=100 plate=Quest complete side=ola_mermaid:done | quest story field
@@ -42,7 +42,7 @@ side-bertil-fell | --map deepwood --seen maren_tin --delivered letter_pell --rea
 #
 # Greyhold: Mabel's watchword, in Captain Hale's chest in the keep. It was
 # her gran's pies all along; her counter says what came of it.
-side-mabel-offer | --map greyhold --seen maren_tin --delivered letter_hale --at 16,29 --walk u --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=mabel_watchword:taken "Watchword found.- Captain Hale's Hall" @keep:11,8 | quest story field
+side-mabel-offer | --map greyhold --seen maren_tin --delivered letter_hale --at 16,29 --walk u --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=mabel_watchword:taken "Watchword found.- Captain Hale's Hall" 0/1 @keep:11,8 | quest story field
 side-mabel-chest | --map keep --seen maren_tin --delivered letter_hale --taken mabel_watchword --follow mabel_watchword --at 11,9 --walk u --keys e --wait 0.3 --lang en | open=none plate=In Hale's chest.*Mabel's pies.* side=mabel_watchword:ready "Hand it in to Mabel the Sutler.- Greyhold" @greyhold:16,28 next | quest story rooms
 side-mabel-thanks | --map greyhold --seen maren_tin --delivered letter_hale --ready mabel_watchword --at 16,29 --walk u --keys e --lang en | open=dialogue_box said=.Mabel's pies\.. The watchword was my gran's pies\..* | quest story field
 side-mabel-done | --map greyhold --seen maren_tin --delivered letter_hale --ready mabel_watchword --at 16,29 --walk u --keys e,e --wait 0.3 --lang en | open=none gold=130 plate=Quest complete side=mabel_watchword:done | quest story field
@@ -58,9 +58,9 @@ side-gunnar-bergit | --map frostgate --delivered gunnar_strongbox,gunnar_wagon,g
 #
 # The Mirefen: Pike's wisp in a jar, against the clock (20 s once it's in
 # the pack, as Pell's canary; the walk to Pike takes 6). His light is for luring fares off the bridge.
-side-pike-offer | --map mirefen --seen maren_tin --delivered letter_aske --talk-to mire_pike --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=pike_wisp:taken "Wisp brought.- The Mirefen" @mirefen:9,9 | quest story field
+side-pike-offer | --map mirefen --seen maren_tin --delivered letter_aske --talk-to mire_pike --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=pike_wisp:taken "Wisp brought.- The Mirefen" 0/1 @mirefen:9,9 | quest story field
 side-pike-wisp | --map mirefen --seen maren_tin --delivered letter_aske --taken pike_wisp --follow pike_wisp --at 9,10 --walk u --wait 1 --lang en | cell=\(9, 9\) plate=The wisp blinks crossly in its jar.* side=pike_wisp:ready "Hand it in to Old Pike the Ferryman.- The Mirefen" @mirefen:27,26 next [12]\ds | quest story field
-side-pike-lapse | --map mirefen --seen maren_tin --delivered letter_aske --taken pike_wisp --follow pike_wisp --at 9,10 --walk u --wait 21 --lang en | plate=The wisp winks out of the jar.* side=pike_wisp:taken "Wisp brought.- The Mirefen" @mirefen:9,9 next | quest story field
+side-pike-lapse | --map mirefen --seen maren_tin --delivered letter_aske --taken pike_wisp --follow pike_wisp --at 9,10 --walk u --wait 21 --lang en | plate=The wisp winks out of the jar.* side=pike_wisp:taken "Wisp brought.- The Mirefen" 0/1 @mirefen:9,9 next | quest story field
 side-pike-thanks | --map mirefen --seen maren_tin --delivered letter_aske --ready pike_wisp --talk-to mire_pike --lang en | open=dialogue_box said=There she is\..*not to that bridge\. Business! | quest story field
 side-pike-done | --map mirefen --seen maren_tin --delivered letter_aske --ready pike_wisp --talk-to mire_pike --keys e --wait 0.3 --lang en | open=none gold=160 plate=Quest complete side=pike_wisp:done | quest story field
 side-pike-fares | --map mirefen --delivered letter_aske,pike_wisp --talk-to mire_pike --lang en | open=dialogue_box said=Three fares this week!.* | quest story field
