@@ -312,7 +312,8 @@ func test_the_soundtrack_chosen_plays_each_slots_twin() -> void:
 	assert_lt(Sound._music.get_playback_position(), 0.2, "from its start")
 	assert_false(Sound._resume_at.has("town"), "where the other recording was left says nothing of this one")
 	for key: String in Sound._paid_music:
-		assert_eq(Sound._path_in(orchestral, key) == Sound._path_in(Sound._paid_music, key), key == "theme_opening", key)
+		# The story's cues are orchestral in both (PIX-575, PIX-577).
+		assert_eq(Sound._path_in(orchestral, key) == Sound._path_in(Sound._paid_music, key), key in ["theme_opening", "theme_dream", "theme_dream_deep", "theme_collar", "theme_vault", "theme_ending", "theme_ending_rest"], key)
 	Sound.set_soundtrack("a soundtrack to come")
 	assert_eq(Sound.soundtrack, "retro", "an unknown one changes nothing")
 	Sound.play_theme("dawn")

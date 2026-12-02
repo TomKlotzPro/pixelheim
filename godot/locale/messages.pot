@@ -3813,6 +3813,10 @@ msgid "Every price, tag and stat abbreviation on the screens goes through the tr
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every region has a side story told by someone who lives there, with a twist or a choice: Odile's letters, a song off Saltmere's point, a goblin after a job, a door in an oak, Greyhold's watchword, a wail on the pass and a wisp in a jar"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every region still to come brings its own set"
 msgstr ""
 
@@ -4022,6 +4026,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Fighters run on Endurance now: Warrior and Rogue skills cost EN, and it trickles back every combat round - rhythm over potion-chugging"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Fights hit harder: a longer freeze on a crit or a kill, the body thrown on the killing blow, a wider swing, a squash as you roll, and the camera shaking only for the heavy blows"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6189,6 +6197,10 @@ msgid "Rooms are lit by the day slanting through their windows, and at night by 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Rooms by night are lit by their candles and hearths, the Kings' Vault keeps its urns and armour, and a storm's puddles show the grey sky by day"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Round the Corner"
 msgstr ""
 
@@ -6318,6 +6330,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Saltmere's doors are shut for now: its people, their quests and the sea cave come with the coast's own chapter"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Saltmere's jetty is two planks wide, every tent and net moves in the wind, a sea cave pool lies clear, crabs keep off their fire, damage numbers stay by their foe in a crowd, and the Reach meets the Mirefen without a ruled line"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7065,6 +7081,10 @@ msgid "Tailored"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Tales of the Reach"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Talking happens IN the world: the dialogue box sits over the scene like a stage subtitle instead of below the frame"
 msgstr ""
 
@@ -7610,6 +7630,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The decor got real carpentry too: lamp posts with glowing lanterns, a roofed well, rail fences that connect, market stalls under striped awnings, round barrels, plank crates - and real trees in the deep woods"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The dreams, the collar, the Vault's door and both endings play in the real world, each cut to its own orchestral cue"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8910,6 +8934,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "You can own a HOUSE. The shut door in the south of town names its price: the deed costs 1,500g - press E and it's yours"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "You hear planks under your feet on the jetty and the boardwalks, the sea at the piles and the boats creaking by night, cloth in the wind and a burnt stead's embers"
 msgstr ""
 
 #: assets/data/changelog.json

@@ -8,7 +8,7 @@
 step-jetty | --map saltmere --at 31,24 --walk d,d | map=saltmere cell=\(3[12], 2[5-9]\) footstep=step_planks | travel field
 step-boardwalk | --map mirefen --at 12,24 --walk l,l | map=mirefen cell=\([0-9]+, 24\) footstep=step_planks | field
 step-bridge | --map overworld --at 48,27 --walk d | map=overworld cell=\(48, 28\) footstep=step_planks | travel field
-step-sand | --map saltmere --at 33,24 --walk l | map=saltmere cell=\(32, 24\) footstep=step_sand | travel field
+step-sand | --map saltmere --at 34,24 --walk l | map=saltmere cell=\(33, 24\) footstep=step_sand | travel field
 step-boards | --map town_inn --walk d | map=town_inn footstep=step_wood | rooms
 # Saltmere by night (PIX-585): at the jetty the sea against its piles and
 # its moored boats' creak; by day neither, nor by night up in the village;

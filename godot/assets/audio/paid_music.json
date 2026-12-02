@@ -274,16 +274,6 @@
       "from": ["LEOHPAZ_RPG-Music-V02_Orchestral.zip", "LEOHPAZ_RPG-Music-V02_Orchestral/RPG-Music-V02_Orchestral/03_Melancholic_Theme_Orchestra.wav"],
       "runnerUp": "V03 10_BardMelody_2",
       "why": "the retro track's own twin: the dawn after the Night of Ash"
-    },
-    "theme_ending": {
-      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/12a-Credits_Orchestral_One_Shot.wav"],
-      "runnerUp": "V01 12b-Credits_Orchestral_Loop",
-      "why": "the retro track's own twin: \"Come home.\": the credits, once through"
-    },
-    "theme_ending_rest": {
-      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/12b-Credits_Orchestral_Loop.wav"],
-      "runnerUp": "V01 12a-Credits_Orchestral_One_Shot",
-      "why": "the retro track's own twin: the credits' rest, after the ending's theme"
     }
   }
 }

@@ -3813,6 +3813,10 @@ msgid "Every price, tag and stat abbreviation on the screens goes through the tr
 msgstr "Chaque prix, étiquette et abréviation de caractéristique passe par la traduction : plus rien ne traîne en anglais dans les recoins"
 
 #: assets/data/changelog.json
+msgid "Every region has a side story told by someone who lives there, with a twist or a choice: Odile's letters, a song off Saltmere's point, a goblin after a job, a door in an oak, Greyhold's watchword, a wail on the pass and a wisp in a jar"
+msgstr "Chaque région a son histoire, racontée par quelqu'un qui y vit, avec un rebondissement ou un choix : les lettres d'Odile, un chant au large de la pointe de Saltmere, un gobelin qui cherche du travail, une porte dans un chêne, le mot de passe de Greyhold, une plainte sur le col et un feu follet en bocal"
+
+#: assets/data/changelog.json
 msgid "Every region still to come brings its own set"
 msgstr "Chaque région à venir apporte sa propre panoplie"
 
@@ -4023,6 +4027,10 @@ msgstr "Alchimie de campagne"
 #: assets/data/changelog.json
 msgid "Fighters run on Endurance now: Warrior and Rogue skills cost EN, and it trickles back every combat round - rhythm over potion-chugging"
 msgstr "Les combattants carburent désormais à l'Endurance : les compétences du Guerrier et du Voleur coûtent de l'EN, qui revient goutte à goutte à chaque tour de combat - le rythme plutôt que les potions à la chaîne"
+
+#: assets/data/changelog.json
+msgid "Fights hit harder: a longer freeze on a crit or a kill, the body thrown on the killing blow, a wider swing, a squash as you roll, and the camera shaking only for the heavy blows"
+msgstr "Les combats frappent plus fort : un arrêt plus long sur un coup critique ou fatal, le corps projeté au dernier coup, un arc d'épée plus large, un tassement à la roulade, et la caméra ne tremble plus que pour les coups lourds"
 
 #: assets/data/changelog.json
 msgid "Fights take a fight now: foes have far more health and keep their bite instead of being knocked out of reach, a boss lasts long enough to show its tricks, and dodging pays; the first fields stay gentle while you find your feet"
@@ -6189,6 +6197,10 @@ msgid "Rooms are lit by the day slanting through their windows, and at night by 
 msgstr "Les pièces sont éclairées par le jour qui entre en biais par les fenêtres, et la nuit par l'âtre et les bougies, leurs coins laissés dans l'ombre"
 
 #: assets/data/changelog.json
+msgid "Rooms by night are lit by their candles and hearths, the Kings' Vault keeps its urns and armour, and a storm's puddles show the grey sky by day"
+msgstr "La nuit, les pièces sont éclairées par leurs bougies et leurs âtres, le Caveau des rois garde ses urnes et ses armures, et les flaques d'un orage montrent le ciel gris le jour"
+
+#: assets/data/changelog.json
 msgid "Round the Corner"
 msgstr "Au coin du mur"
 
@@ -6319,6 +6331,10 @@ msgstr "Du sel dans le vent"
 #: assets/data/changelog.json
 msgid "Saltmere's doors are shut for now: its people, their quests and the sea cave come with the coast's own chapter"
 msgstr "Les portes de Saltmere restent closes pour l'instant : ses habitants, leurs quêtes et la grotte marine arriveront avec le chapitre de la côte"
+
+#: assets/data/changelog.json
+msgid "Saltmere's jetty is two planks wide, every tent and net moves in the wind, a sea cave pool lies clear, crabs keep off their fire, damage numbers stay by their foe in a crowd, and the Reach meets the Mirefen without a ruled line"
+msgstr "La jetée de Saltmere fait deux planches de large, chaque tente et chaque filet bouge au vent, un bassin de la grotte marine est net, les crabes s'écartent de leur feu, les chiffres de dégâts restent près de leur monstre dans la mêlée, et la Marche des Cendres rejoint les Marais de Fange sans ligne droite"
 
 #: assets/data/changelog.json
 msgid "Saltmere's jetty stands on piles with a head and its boats tied, and the lighthouse sweeps the bay with its beam"
@@ -7065,6 +7081,10 @@ msgid "Tailored"
 msgstr "Sur mesure"
 
 #: assets/data/changelog.json
+msgid "Tales of the Reach"
+msgstr "Contes de la Marche"
+
+#: assets/data/changelog.json
 msgid "Talking happens IN the world: the dialogue box sits over the scene like a stage subtitle instead of below the frame"
 msgstr "On parle DANS le monde : la boîte de dialogue se pose sur la scène comme un surtitre de théâtre au lieu d'être sous l'image"
 
@@ -7611,6 +7631,10 @@ msgstr "Les mots de l'aube arrivent une fois tous les feux éteints et les survi
 #: assets/data/changelog.json
 msgid "The decor got real carpentry too: lamp posts with glowing lanterns, a roofed well, rail fences that connect, market stalls under striped awnings, round barrels, plank crates - and real trees in the deep woods"
 msgstr "Le décor a aussi droit à de la vraie menuiserie : réverbères aux lanternes lumineuses, un puits couvert, des clôtures à lisses qui se raccordent, des étals sous des auvents rayés, des tonneaux ronds, des caisses en planches - et de vrais arbres au fond des bois"
+
+#: assets/data/changelog.json
+msgid "The dreams, the collar, the Vault's door and both endings play in the real world, each cut to its own orchestral cue"
+msgstr "Les rêves, le collier, la porte du Caveau des rois et les deux fins se jouent dans le vrai monde, chacun sur sa musique pour orchestre"
 
 #: assets/data/changelog.json
 msgid "The exclamation mark over a monster that has seen you sits above its level, which no longer hides its dot"
@@ -8911,6 +8935,10 @@ msgstr "Vous pouvez désormais pêcher près du pont de Pixelheim, au bord du la
 #: assets/data/changelog.json
 msgid "You can own a HOUSE. The shut door in the south of town names its price: the deed costs 1,500g - press E and it's yours"
 msgstr "Vous pouvez posséder une MAISON. La porte close au sud du village annonce son prix : le titre de propriété coûte 1 500 or - appuyez sur E et elle est à vous"
+
+#: assets/data/changelog.json
+msgid "You hear planks under your feet on the jetty and the boardwalks, the sea at the piles and the boats creaking by night, cloth in the wind and a burnt stead's embers"
+msgstr "On entend les planches sous ses pieds sur la jetée et les pontons, la mer contre les pieux et les barques qui grincent la nuit, le linge au vent et les braises d'une ferme brûlée"
 
 #: assets/data/changelog.json
 msgid "You step on and off a boardwalk at its ends: the water beside it is deep enough to stop you"
