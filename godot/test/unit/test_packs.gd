@@ -23,6 +23,30 @@ func test_a_monster_wanders_its_leash_and_turns_home_past_it() -> void:
 	assert_eq(Packs.wander_dir(home, home + Vector2(0, -4 * TILE), Vector2.ZERO), Vector2.DOWN)
 
 
+## PIX-589: Saltmere's camp crabs, hemmed in on the sand by their fire and
+## the sea, wandered onto one another, two on one cell, the lowest one's
+## claws over the fire. A foe on another walks away from it, and no walk
+## passes by one ahead (a foe, a fire); the leash still comes first.
+func test_a_foe_wanders_apart_from_the_others_and_the_fire() -> void:
+	var home := Vector2(100, 100)
+	var others: Array[Vector2] = [home + Vector2(0, 4)]
+	assert_eq(Packs.wander_dir(home, home, Vector2.ZERO, others), Vector2.UP, "on one: away from it")
+	assert_eq(Packs.wander_dir(home, home, Vector2.DOWN, others), Vector2.UP, "whatever it picked")
+	others = [home + Vector2(TILE, 0)]
+	assert_eq(Packs.wander_dir(home, home, Vector2.RIGHT, others), Vector2.ZERO, "one ahead: it stays")
+	assert_eq(Packs.wander_dir(home, home, Vector2.LEFT, others, 2 * TILE), Vector2.LEFT, "one behind: on it goes")
+	assert_eq(Packs.wander_dir(home, home, Vector2.UP, others, 2 * TILE), Vector2.UP, "one beside, walking off: on it goes")
+	# The fire two cells off: a walk of a cell and more toward it ends by it.
+	others = [home + Vector2(-2 * TILE, 0)]
+	assert_eq(Packs.wander_dir(home, home, Vector2.LEFT, others, 0.25 * TILE), Vector2.LEFT, "a step short of it")
+	assert_eq(Packs.wander_dir(home, home, Vector2.LEFT, others, 1.5 * TILE), Vector2.ZERO, "not up to it")
+	# Below the fire's cell and beside: walking up passes by it.
+	others = [home + Vector2(-TILE, -TILE)]
+	assert_eq(Packs.wander_dir(home, home, Vector2.UP, others, TILE), Vector2.ZERO, "not past it")
+	others = [home + Vector2(4 * TILE, 4)]
+	assert_eq(Packs.wander_dir(home, home + Vector2(4 * TILE, 0), Vector2.RIGHT, others), Vector2.LEFT, "past its leash: home first")
+
+
 func test_notice_is_close_and_a_chase_has_a_limit() -> void:
 	var home := Vector2(100, 100)
 	assert_true(Packs.within_notice(home, home + Vector2(5 * TILE, 0)))
