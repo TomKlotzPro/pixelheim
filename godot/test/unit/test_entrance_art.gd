@@ -210,3 +210,24 @@ func test_the_stair_reads_as_a_way_down_through_its_frost() -> void:
 	assert_lt(_luma(tones["depths"]) * 4.0, _luma(tones["rime_deep"]), "the dark down the stair under the rime's deepest blue")
 	assert_lt(_luma(tones["steps"]), _luma(tones["rime"]), "its steps under the rime round them")
 	assert_gte(EntranceArt.FROST_GLOW, EntranceArt.FROST_RIM.y * EntranceArt.FROST_REACH * MapView.TILE, "the cold light reaches the frost's rim")
+
+
+## PIX-590: a dead tree on the rock before each tower of the mountain's
+## gatehouse stood across its torch, another by its side across its corner.
+## The cells before the towers and beside them grow nothing, drawn.
+func test_nothing_grows_before_the_mountains_gatehouse() -> void:
+	var reach := MapData.load_by_id("overworld")
+	var at := Vector2i(48, 6)
+	var clear: Array = EntranceArt.plan(reach, _way_at(reach, at), true)["clear"]
+	for cell: Vector2i in [Vector2i(47, 7), Vector2i(49, 7), Vector2i(46, 6), Vector2i(50, 6)]:
+		assert_has(clear, cell)
+	var root := Node2D.new()
+	add_child_autofree(root)
+	var standing := Node2D.new()
+	root.add_child(standing)
+	var view := MapView.new(reach, standing)
+	view.plan(reach.spawn)
+	view.build(root)
+	assert_gt(view.snags.size(), 50, "dead trees on the burnt rock still")
+	for cell: Vector2i in clear:
+		assert_false(view.snags.has(cell) or view.field.has(cell), "the gatehouse's front clear at %s" % cell)

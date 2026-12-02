@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.424.0",
+      "date": "2026-12-02",
+      "codename": "First Steps",
+      "notes": [
+        "The first errand outside the village fits a new hero: the marsh's near edge is kept by skeletons by day, the ghosts gone deeper west",
+        "A wild herb or reed can be picked with E from beside it, its key shown over it, as well as by walking onto it",
+        "The playtest's nits: Wren and the builders say what they ask in plain words, French page keys and Hessa's question read right, the map's list shows whole cards, the meadows have no ruled edge and the mountain's gate stands clear"
+      ]
+    },
+    {
       "version": "0.423.0",
       "date": "2026-12-02",
       "codename": "Tales of the Reach",

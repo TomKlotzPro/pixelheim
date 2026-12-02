@@ -74,7 +74,7 @@ homes | on a settlement beyond Pixelheim: its houses, how many looks (roof and w
 hour | at the Night of Ash's dawn: the HUD's clock as it reads, its dial a sun or a moon: 04:48 sun (PIX-346)
 houses | on the town: its age and the houses standing on it, ruins not counted: 4:17 (PIX-382 step 3)
 hub | on a hub's map: its place, the step it has grown to and what of it stands, drawn: saltmere:3:lighthouse (PIX-324)
-hudclash | while a title card, the battle log (a hint is one of its lines), the arrow, the E prompt or anything rising over the world shows: the words on the screen that overlap, as pairs (card, float, log, arrow, bar, next, plate, and the hero under a card, or within Hud.ARROW_CLEAR of the arrow: PIX-464; prompt against float and the hero alone: PIX-465), or none (PIX-345: the Victory card on a boss's win, a hint pushed over the hero, the arrow on a floor's name; PIX-462: the arrow on the hero at a floor's first step): none
+hudclash | while a title card, the battle log (a hint is one of its lines), the arrow, the E prompt or anything rising over the world shows: the words on the screen that overlap, as pairs (card, float, log, arrow, bar, next, plate, and the hero under a card, or within Hud.ARROW_CLEAR of the arrow: PIX-464; prompt against float, the hero and the Next line alone: PIX-465, PIX-590), or none (PIX-345: the Victory card on a boss's win, a hint pushed over the hero, the arrow on a floor's name; PIX-462: the arrow on the hero at a floor's first step): none
 jobs | on the Night of Bells: the townsfolk's jobs that have acted, by kind: arrows,bell,cheese (PIX-253 step 9)
 jumps | with turning: the hero's drawn way changing more than an eighth of a turn at once, a snap round a corner (PIX-293)
 lamplight | on a map with lamps or lit windows, and in every room: its street lamps lit of all, its windows' lit glass, a room's candles burning and the day through its windows: posts 6/6 panes 12 flames 0 beams 0 (PIX-311)
@@ -88,6 +88,7 @@ mist | at dawn under the sky: the mist's strength and the misty cells its wisps 
 morvax | Morvax on the hero's map: his cell, and bench when he sits on his bench by the fountain (PIX-253 step 10)
 motes | with rankup: the ascension's motes and sparks flying (PIX-244)
 music | with fled or music: the track playing (PIX-251), ashnight while the Night of Ash runs (PIX-498)
+newcomer | with newcomer: how far chapter 1 got (PIX-592) - slimes, the reed's cell with the hero's level and health as it was picked and the highest level of the foes in sight of it, herb, each quest handed in, fell
 next | the main quest's next step, by id, once the Night of Ash is over: shield (PIX-255)
 nextline | while a message's plate is up: the Next line under it, shown or faded: shown (PIX-571: a message took the line's place for 6 to 8 s)
 nightline | on the Night of Ash, in the village: the line above the dock, shown or faded, then fight while one is on: shown fight (PIX-507: it faded in the fights whose key it names)

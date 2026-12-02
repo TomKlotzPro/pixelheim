@@ -4,7 +4,7 @@
 
 **Start:** one session per place, each with a level 10 hero standing there, so the wild doesn't kill you while you look. For example `--role warrior --level 10 --map overworld --at 93,33`, or `--map town --at 40,4` for the village gate. Add `--flags night` for the night, or `--flags "--town-tier 0"` for the village in its ashes. Stop each session before starting the next.
 
-Dungeons by id, at floor 1's way in: `--map cellars --at 4,27` (reached from the Greyhold keep), `--map shafts --at 4,28` (its way in is at blackiron 26,4), `--map seacave --at 5,25`, `--map icecave --at 4,25` (reached from the Frostgate's observatory). A harness hero with no `fight` can be hurt by wild foes, so a level 10 hero is what keeps you standing.
+Dungeons by id, at floor 1's way in: `--map cellars --at 4,27` (reached from the Greyhold keep), `--map shafts --at 4,28` (its way in is at blackiron 26,4), `--map seacave --at 5,25`, `--map icecave --at 4,25` (reached from the Frostgate's observatory). Floor 1's stairs down stand at cellars 40,2, shafts 38,3, icecave 38,2 and seacave 35,3: start one cell below (`--at 40,3`) and walk up. Floors 2 and 3 by map id (depths.json): `cellars_crypt` and `cellars_hall`, `shafts_gallery` and `shafts_blackseam`, `seacave_galleries` and `seacave_grotto`, `icecave_lake` and `icecave_glass`. A drawn floor boots at its own spawn with no `--at`; a planned one (crypt, gallery, galleries) takes `--at 3,9`, where its stair up leaves you (flows `cellars-down`, `shafts-down`, `cave-down`). Use level 20 in the ice cave: its Yetis are Lv 10 and hunt a level-10 hero. A harness hero with no `fight` can be hurt by wild foes, so a level 10 hero is what keeps you standing.
 
 Give `--at` an open cell. On a solid one (overworld 2,2), the harness shoves the hero about and leaves it stuck: start again elsewhere, and don't report it.
 
@@ -12,7 +12,7 @@ Give `--at` an open cell. On a solid one (overworld 2,2), the harness shoves the
 
 ## Route
 
-Begin with what 2026-11-27 left: the ice cave, floors 2 and 3 of a dungeon (the stairs down on floor 1), the hall and shop doors, a whole river bank, the Reach's rim where no map lies beyond, and a flame-barred doorway seen up close. Then the Reach's rim, a map's edges, and any other place the last entry in `lessons.md` says nobody reached. After that, pick until you have five or six places, about 12 looks each, rather than many short visits:
+Begin with what 2026-12-01 left: floors 2 and 3 of a dungeon, by map id; the Reach's rim where no map lies beyond (open ground near it is rare: the jetty's head at saltmere 31,31 is two rows from the edge, and Blackiron's ash reaches column 2 at blackiron 2,11); a flame-barred doorway seen up close (`--map town --at 30,11 --flags "--prologue 8"`: a burning home's door, where a walk up stops below it, flow `ash-home-barred`); Greyhold's banners, come at from the south, where the Next plate doesn't hide them; and the burnt steads whose doors are at overworld 32,24 and 71,23. Then a map's edges, and any other place the last entry in `lessons.md` says nobody reached. After that, pick until you have five or six places, about 12 looks each, rather than many short visits:
 
 - **The village and its gate**: the bridge, the river banks, the walls, the gate out to the overworld.
 - **The lines between maps**, which you walk over with no door:

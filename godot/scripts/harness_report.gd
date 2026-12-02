@@ -701,7 +701,8 @@ func field_hudclash() -> String:
 		shown.append(["log", chip.get_global_rect()])
 	if hud.arrow != null and hud.arrow.visible:
 		shown.append(["arrow", hud.arrow.rect()])
-	# The E prompt counts against what rises and the hero (PIX-465).
+	# The E prompt counts against what rises and the hero (PIX-465), and
+	# the Next line (PIX-590).
 	var prompt: Control = world.interaction.prompt_label
 	if prompt != null and prompt.visible:
 		shown.append(["prompt", hud.to_screen(prompt.get_global_rect())])
@@ -726,7 +727,7 @@ func field_hudclash() -> String:
 			# map's edge.
 			if pair.has("hero") and not (pair.has("card") or pair.has("arrow") or pair.has("prompt")):
 				continue
-			if pair.has("prompt") and not (pair.has("hero") or pair.has("float")):
+			if pair.has("prompt") and not (pair.has("hero") or pair.has("float") or pair.has("next")):
 				continue
 			pair.sort()
 			var said := "%s/%s" % pair
@@ -836,6 +837,10 @@ func field_motes() -> String:
 
 func field_music() -> String:
 	return str(Sound.track) if world.foes.fled > 0 or HarnessFlags.given().has("music") else ""
+
+
+func field_newcomer() -> String:
+	return noted("newcomer")
 
 
 func field_next() -> String:

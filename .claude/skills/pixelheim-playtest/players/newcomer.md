@@ -20,7 +20,7 @@ If one step holds you more than six looks, report it and go past it: `stop`, the
 
 Stop when your looks run out, or when you have handed in two quests outside the village.
 
-On 2026-11-27 the newcomer handed in its first quest outside the gate (Sela's Slime Trouble) and fell at the Sunken Marsh, the first run to reach either. The gap now: a second quest outside the village handed in, then Saltmere, the sea cave and Old Hessa.
+On 2026-12-01 the newcomer reached Old Hessa, Saltmere and Wren's quest, and fell at the Sunken Marsh again. The gap now: a second quest outside the village handed in, the sea cave past its first room, Hilda's forge inside, and Iva. Marsh Reed grows in the Sunken Marsh's patches, and the inn asks for 3: walk onto a patch to pick it, since a patch has no E. The marsh's ghosts are Lv 6, so at a low level go round them, or come back from a preset (`--role warrior --level 5 --map overworld --at 24,36`).
 
 ## Check, all along
 

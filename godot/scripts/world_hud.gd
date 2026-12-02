@@ -381,6 +381,12 @@ func hero_on_screen() -> Rect2:
 	return to_screen(Rect2(world.player.global_position + HERO_BODY.position, HERO_BODY.size))
 
 
+## Where the HUD's words begin (`_words_top`) in the world, for what stands
+## in the world and must stay out of them (the E prompt, PIX-590).
+func words_top_in_world() -> float:
+	return to_world(Rect2(0.0, _words_top(), 0.0, 0.0)).position.y
+
+
 ## The top of the HUD's words over the dock (PIX-345): the objective's
 ## line, a message's plate while it shows, the battle log while it holds a
 ## line (the floor's name on entering it, which the arrow stood on). Only a

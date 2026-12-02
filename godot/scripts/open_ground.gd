@@ -33,6 +33,8 @@ const BARE_REGIONS := ["mire"]
 ## A patch keeps this many cells clear of the map's edge, so it never meets
 ## the line with a map beside it.
 const MARGIN := 2
+## How many cells at most a patch's side runs straight (`_fray`).
+const STRAIGHT := 3
 ## The sheet's columns (PunyTown.COLUMNS).
 const COLUMNS := 220
 ## The pieces of a block, [column, row] from its top-left, by which of the
@@ -77,6 +79,47 @@ static func rows(grid: Dictionary, size: Vector2i, regions: Dictionary, origin: 
 ## pieces for, each with its piece.
 static func shape(kind: Dictionary) -> Dictionary:
 	var cells := kind.duplicate()
+	_trim(cells)
+	# Trimmed again after each fraying: a cell it leaves alone is a strip.
+	while _fray(cells):
+		_trim(cells)
+	var out := {}
+	for cell: Vector2i in cells:
+		out[cell] = piece(cells, cell, PATCHES[cells[cell]]["block"])
+	return out
+
+
+## No side of a patch runs straight for more than STRAIGHT cells (PIX-590:
+## the road's clearance cut the Reach's patches along one row, and one by
+## the river's east head was a rectangle six cells by three): past them,
+## the next two cells of the side are let go, so it steps in and out as a
+## marsh's does (test_map_files' MARSH_EDGE). Each side is walked the other
+## way from the one facing it, so a block loses opposite corners. Whether
+## any cell went.
+static func _fray(cells: Dictionary) -> bool:
+	var went := false
+	for out: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+		var along := Vector2i(absi(out.y), absi(out.x)) * (1 if out in [Vector2i.UP, Vector2i.LEFT] else -1)
+		for cell: Vector2i in cells.keys():
+			# From each run's first cell, the way it is walked.
+			if not _faces(cells, cell, out) or _faces(cells, cell - along, out):
+				continue
+			var run := 1
+			while _faces(cells, cell + along * run, out):
+				if run % (STRAIGHT + 2) >= STRAIGHT:
+					cells.erase(cell + along * run)
+					went = true
+				run += 1
+	return went
+
+
+## Whether `cell` is in the patch with its `out` side on the patch's edge.
+static func _faces(cells: Dictionary, cell: Vector2i, out: Vector2i) -> bool:
+	return cells.has(cell) and not cells.has(cell + out)
+
+
+## `cells` trimmed to shapes the pack has pieces for.
+static func _trim(cells: Dictionary) -> void:
 	# Strips first, until none is left (a strip's end cuts two corners into
 	# the patch it leaves), then any cell still cut at two corners, and the
 	# strips that leaves; each cell trimmed asks again of its neighbours.
@@ -98,10 +141,6 @@ static func shape(kind: Dictionary) -> Dictionary:
 					for dx: int in [-1, 0, 1]:
 						next.append(cell + Vector2i(dx, dy))
 		waiting = next
-	var out := {}
-	for cell: Vector2i in cells:
-		out[cell] = piece(cells, cell, PATCHES[cells[cell]]["block"])
-	return out
 
 
 ## Whether a cell whose `inside` sides are in is a strip a cell wide either

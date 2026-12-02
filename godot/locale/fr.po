@@ -2717,6 +2717,10 @@ msgid "A way out on a map's south edge no longer hides under the dock, and you a
 msgstr "Une sortie au sud d'une carte ne se cache plus sous la barre, et vous arrivez face à la nouvelle carte, sur sa route"
 
 #: assets/data/changelog.json
+msgid "A wild herb or reed can be picked with E from beside it, its key shown over it, as well as by walking onto it"
+msgstr "Une herbe ou un roseau sauvage se cueille avec E depuis la case voisine, la touche affichée au-dessus, ou en marchant dessus"
+
+#: assets/data/changelog.json
 msgid "A wolf's eyes shine as it crouches to dart, the crab throws its claws up with a glint, and a ghost back beside you waits a moment before it bites"
 msgstr "Les yeux d'un loup brillent quand il s'accroupit pour bondir, le crabe lève ses pinces dans un éclat, et un fantôme revenu à vos côtés attend un instant avant de mordre"
 
@@ -4065,6 +4069,10 @@ msgid "First Impressions"
 msgstr "Premières impressions"
 
 #: assets/data/changelog.json
+msgid "First Steps"
+msgstr "Premiers pas"
+
+#: assets/data/changelog.json
 msgid "First look at the open world: walk the Ashenreach from town (beta)"
 msgstr "Premier aperçu du monde ouvert : parcourez la Marche des Cendres depuis la ville (bêta)"
 
@@ -5106,7 +5114,7 @@ msgstr "Odo le marchand et Sela l'aubergiste ont enfin un visage"
 
 #: assets/data/changelog.json
 msgid "Messages stand over the Next line for a few seconds, never in its place, and never repeat it"
-msgstr "Les messages s'affichent au-dessus de la ligne « Ensuite » quelques secondes, jamais à sa place, et ne la répètent plus"
+msgstr "Les messages s'affichent au-dessus de la ligne « À suivre » quelques secondes, jamais à sa place, et ne la répètent plus"
 
 #: assets/data/changelog.json
 msgid "Messages wait their turn instead of cutting each other off, and stay long enough to read (longer with large text); a finished quest sounds its victory"
@@ -5430,7 +5438,7 @@ msgstr "UN SEUL PIXELHEIM : l'ancienne édition web a pris sa retraite - c'es
 
 #: assets/data/changelog.json
 msgid "ONE PLATE FOR WHAT THE GAME TELLS YOU: the next step, a message and every line of the battle log now sit on the same dark plate, readable over grass and snow alike, with a gold word in front where it helps (Next, Quest accepted, Quest complete, Level up, Mastery)"
-msgstr "UN SEUL BANDEAU POUR CE QUE LE JEU VOUS DIT : la prochaine étape, un message et chaque ligne du journal de combat reposent sur le même bandeau sombre, lisible sur l'herbe comme sur la neige, avec un mot doré devant quand c'est utile (Ensuite, Quête acceptée, Quête accomplie, Niveau supérieur, Maîtrise)"
+msgstr "UN SEUL BANDEAU POUR CE QUE LE JEU VOUS DIT : la prochaine étape, un message et chaque ligne du journal de combat reposent sur le même bandeau sombre, lisible sur l'herbe comme sur la neige, avec un mot doré devant quand c'est utile (À suivre, Quête acceptée, Quête accomplie, Niveau supérieur, Maîtrise)"
 
 #: assets/data/changelog.json
 msgid "ONE SCREEN AT A TIME: the keys go only to the screen on top. A rank-up at Morvax's fall no longer hides the throne - and the E meant for the rank-up can't choose his fate behind your back"
@@ -7657,6 +7665,10 @@ msgid "The first dream's voice is Morvax's now"
 msgstr "La voix du premier rêve est désormais celle de Morvax"
 
 #: assets/data/changelog.json
+msgid "The first errand outside the village fits a new hero: the marsh's near edge is kept by skeletons by day, the ghosts gone deeper west"
+msgstr "La première course hors du village convient à un nouveau héros : le bord du marais est tenu par des squelettes le jour, les fantômes repartis plus loin à l'ouest"
+
+#: assets/data/changelog.json
 msgid "The first night under the sky without one, a hint says where to buy it"
 msgstr "La première nuit à la belle étoile sans lanterne, un conseil vous dit où en acheter une"
 
@@ -7983,6 +7995,10 @@ msgstr "Les habitants de la Marche réagissent désormais à ce que vous avez fa
 #: assets/data/changelog.json
 msgid "The places you carry post to grow in three steps as their road fills, each shown with a little tour of its own: Saltmere's lighthouse mended, glazed in sea glass, then lit; a stall at the miners' camp; Mabel's tent at Greyhold become a market; a lodge with its fire lit at Gunnar's camp"
 msgstr "Les lieux où vous portez le courrier grandissent en trois étapes à mesure que leur route se remplit, chacune montrée par une petite visite : le phare de Saltmere réparé, vitré de verre de mer, puis allumé ; un étal au camp des mineurs ; la tente de Mabel à Greyhold devenue un marché ; un refuge au feu allumé au camp de Gunnar"
+
+#: assets/data/changelog.json
+msgid "The playtest's nits: Wren and the builders say what they ask in plain words, French page keys and Hessa's question read right, the map's list shows whole cards, the meadows have no ruled edge and the mountain's gate stands clear"
+msgstr "Les détails du test de jeu : Wren et les bâtisseurs disent clairement ce qu'ils demandent, les touches de page et la question de Hessa se lisent bien en français, la liste de la carte montre des fiches entières, les prés n'ont plus de bord droit et la porte de la montagne est dégagée"
 
 #: assets/data/changelog.json
 msgid "The post box holds three pieces a day from the start, and some parcels leave you something to keep: a recipe, a banner, a candelabra"
@@ -8778,7 +8794,7 @@ msgstr "Le Vent et l'Eau"
 
 #: assets/data/changelog.json
 msgid "With Large reading text, the village works, the bank, the counters and the other cards keep their size, and PgUp / PgDn read the rest"
-msgstr "Avec le texte de lecture agrandi, les chantiers du village, la banque, les comptoirs et les autres fiches gardent leur taille, et PgUp / PgDn font lire la suite"
+msgstr "Avec le texte de lecture agrandi, les chantiers du village, la banque, les comptoirs et les autres fiches gardent leur taille, et Pg préc / Pg suiv font lire la suite"
 
 #: assets/data/changelog.json
 msgid "With Reduce motion on, nothing falls or drifts and the heat haze holds still"
@@ -10246,7 +10262,7 @@ msgstr "Les attaques de base ont 40 % de chances d'empoisonner, et le poison m
 
 #: assets/data/combat.json
 msgid "Plant your feet: a crushing counter-blow."
-msgstr "Ancrez-vous au sol : une riposte écrasante."
+msgstr "Ancrez‑vous au sol : une riposte écrasante."
 
 #: assets/data/combat.json
 msgid "Poison damage over time."
@@ -12422,11 +12438,11 @@ msgstr "Et un vrai repos, après un bol du ragoût de Tam : plus d'XP pour vos
 
 #: assets/data/npcs.json
 msgid "What would you put down, courier?"
-msgstr "Que voulez-vous déposer, messager ?"
+msgstr "Que voulez-vous déposer ?"
 
 #: assets/data/npcs.json
 msgid "What would you put down, courier? The first time is on the shrine."
-msgstr "Que voulez-vous déposer, messager ? La première fois, c'est le sanctuaire qui offre."
+msgstr "Que voulez-vous déposer ? La première fois, c'est le sanctuaire qui offre."
 
 #: assets/data/npcs.json
 msgid "When the bell rings, everyone comes. That's what a bell is for. Remember that, if the mountain ever wakes."
@@ -16957,6 +16973,10 @@ msgid "The wisp winks out of the jar and drifts back to the north-west reeds, su
 msgstr "Le feu follet s'échappe du bocal et retourne bouder dans les roseaux du nord-ouest. Allez le rechercher."
 
 #: assets/data/progression.json
+msgid "The wolves den in the fields east of here - mind their teeth."
+msgstr "Les loups ont leur tanière dans les champs à l'est d'ici : gare à leurs crocs."
+
+#: assets/data/progression.json
 msgid "The yard's quiet. First time in years. Now the keep: its door goes down to the cellars, and something down there won't let anyone near the captain's hall."
 msgstr "La cour est calme. Une première depuis des années. Maintenant, le donjon : sa porte descend vers les caves, et quelque chose, là-dessous, ne laisse personne approcher de la salle du capitaine."
 
@@ -17151,10 +17171,6 @@ msgstr "Deux des trolls qui font la sieste sur les racines de mon chêne. Délog
 #: assets/data/progression.json
 msgid "Two of the walking stones. Hit the joints."
 msgstr "Deux des pierres ambulantes. Frappez aux jointures."
-
-#: assets/data/progression.json
-msgid "Two wolf pelts for saddle leather. The wolves den in the fields east of here - mind their teeth."
-msgstr "Deux peaux de loup pour le cuir des selles. Les loups ont leur tanière dans les champs à l'est d'ici : gare à leurs crocs."
 
 #: assets/data/progression.json
 msgid "Ulla answered, with Captain Hale's order book."
@@ -17617,6 +17633,22 @@ msgid "+2 to every stat while displayed"
 msgstr "+2 à toutes les caractéristiques (en vitrine)"
 
 #: assets/data/town.json
+msgid "400 gold and 5 marsh reeds"
+msgstr "400 pièces d'or et 5 roseaux des marais"
+
+#: assets/data/town.json
+msgid "600 gold and a dragon scale"
+msgstr "600 pièces d'or et une écaille de dragon"
+
+#: assets/data/town.json
+msgid "700 gold and 4 forest herbs"
+msgstr "700 pièces d'or et 4 herbes des bois"
+
+#: assets/data/town.json
+msgid "900 gold and 4 deep roots"
+msgstr "900 pièces d'or et 4 racines profondes"
+
+#: assets/data/town.json
 msgid "A cottage on the bend"
 msgstr "Une maisonnette dans le méandre"
 
@@ -18014,7 +18046,7 @@ msgstr "une nuit à l'auberge vous offre un vrai repos pendant un temps"
 
 #: assets/data/town.json
 msgid "every door open again: the store, the forge, the brewery and the inn"
-msgstr "toutes les portes rouvertes : la boutique, la forge, l'officine et l'auberge"
+msgstr "toutes les portes rouvertes : la boutique, la forge, la distillerie et l'auberge"
 
 #: assets/data/town.json
 msgid "market stalls and street lamps dress the square"
@@ -18258,7 +18290,7 @@ msgstr "Dépôt de %d o."
 
 #: scripts/bank_screen.gd
 msgid "Expand %s"
-msgstr "Agrandir %s"
+msgstr "Agrandir : %s"
 
 #: scripts/bank_screen.gd
 msgid "Expansions (+%d%% daily rent each)"
@@ -18561,6 +18593,14 @@ msgid "Move up"
 msgstr "Aller en haut"
 
 #: scripts/controls.gd
+msgid "PgDn"
+msgstr "Pg suiv"
+
+#: scripts/controls.gd
+msgid "PgUp"
+msgstr "Pg préc"
+
+#: scripts/controls.gd
 msgid "Shift"
 msgstr "Maj"
 
@@ -18738,7 +18778,7 @@ msgstr "%s hurle - la forêt répond !"
 
 #: scripts/enemy.gd
 msgid "%s is afflicted by %s!"
-msgstr "%s est atteint : %s !"
+msgstr "%s : %s !"
 
 #: scripts/enemy.gd
 msgid "Interrupted!"
@@ -19407,14 +19447,6 @@ msgstr "Down"
 #: scripts/keycap.gd
 msgid "Left"
 msgstr "Left"
-
-#: scripts/keycap.gd
-msgid "PgDn"
-msgstr "PgDn"
-
-#: scripts/keycap.gd
-msgid "PgUp"
-msgstr "PgUp"
 
 #: scripts/keycap.gd
 msgid "Right"
@@ -20914,7 +20946,7 @@ msgstr "Le bourg et ses gens"
 
 #: scripts/state/main_quest.gd
 msgid "Next: %s"
-msgstr "Ensuite : %s"
+msgstr "À suivre : %s"
 
 #: scripts/state/posting.gd
 msgid "A reply to carry back: %s."

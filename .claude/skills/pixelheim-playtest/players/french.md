@@ -13,7 +13,7 @@ Quote the words from `look`'s `text` and `hud` when they show them, so the quote
 
 ## Route
 
-Start with what the last runs left: Builder Joss (in the harness's Hamlet he stands at town 11,33 by the thatched cottage's plot: `start --lang fr --role warrior --map town --at 12,33`), a plain level-up (« NIVEAU SUPÉRIEUR » comes from a plain launch's Night of Ash fights; `rankup` plays the ascension instead), Maren and the dawn (session 2), the notice board and Odo's counter (session 3), and a dungeon.
+Start with what 2026-12-01 left: Iva and Wren (`start --lang fr --role warrior --map town --flags "--settlers iva,wren"`), the bounty board, empty until a named monster has fallen (`--map town --at 43,22 --flags "--hunted tidecaller,seam_warden"`, then `keys "w, e"`: flow `bounty`), and a dungeon's floors 2 and 3 by map id (`players/explorer.md`).
 
 1. **The title and its menu**, then the options screen.
 2. **The opening scene**: New Game plays it before hero creation. Read every caption.
@@ -31,6 +31,7 @@ Start with what the last runs left: Builder Joss (in the harness's Hamlet he sta
 - **Mistakes**: spelling, grammar, gender and number agreement, a word missing.
 - **One voice**: the game's own words (menus, hints, items, quests) say « vous » to the player; a « tu » there is a finding. In a conversation a character may say « tu » (a child, an old friend, Bram), but one character should keep to one of the two.
 - **The game's names**: la Marche, Fernoir, la Porte-Givre, les Bois-Profonds. One place written two ways is a finding. A short form in a stats column (« o ») beside the full word in a sentence (« or ») is not a second spelling.
+- **Right as they are.** A title that opens on « La », « Le » or « Les » capitalises the noun after it (« La Course au fromage »). Hero creation's bars read « PV », « PM » or « EN », « FOR », « INT », « DEX », « DEF » (`Skills.resource_label` and create_screen.gd `STAT_TAGS`).
 - **The player is neutral**: « vous avez atteint », not « vous êtes arrivé ».
 - **Typography**, the game's French house style (`.claude/skills/pixelheim-godot/release.md`). Report typography only against these rules: a form they don't name is not a finding.
   - a narrow no-break space before `: ; ! ?` and inside « » (U+202F; on screen it looks like a thin space, and the mark never starts a line);
