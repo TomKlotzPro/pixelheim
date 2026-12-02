@@ -21381,6 +21381,10 @@ msgid "You sleep at the inn and wake at dawn, fully restored. -%d gold."
 msgstr "Vous dormez à l'auberge et vous réveillez à l'aube, en pleine forme. -%d or."
 
 #: scripts/state/upkeep.gd
+msgid "You sleep in Sela's tent and wake at dawn, fully restored. -%d gold."
+msgstr "Vous dormez sous la tente de Sela et vous réveillez à l'aube, en pleine forme. -%d or."
+
+#: scripts/state/upkeep.gd
 msgid "You use %s."
 msgstr "Vous utilisez %s."
 

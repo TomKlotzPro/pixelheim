@@ -192,8 +192,8 @@ func use_item(item_id: String, ailing: Array = []) -> Dictionary:
 	return {"used": true, "text": text, "cures": item.get("cures", "")}
 
 
-## The inn: a bed for coin, half price in a town (restAtInn). Returns the
-## innkeeper's line.
+## The inn, or Sela's tent before it's rebuilt: a bed for coin, half price
+## in a town (restAtInn). Returns the innkeeper's line.
 func rest_at_inn() -> String:
 	var cost := Town.rest_cost_for(owner.town_tier())
 	if owner.pack.gold < cost:
@@ -207,9 +207,11 @@ func rest_at_inn() -> String:
 	# A night in a bed is a night (PIX-246): the hero wakes at dawn, whole or
 	# not when they lay down - skipping the dark is reason enough.
 	sleep_till_morning()
+	# While the inn is ash the bed is Sela's tent, as her offer says (PIX-595).
+	var inn := owner.holdings.project_built("the_inn")
+	var line := (Text.t("You sleep at the inn and wake at dawn, fully restored. -%d gold.") if inn else Text.t("You sleep in Sela's tent and wake at dawn, fully restored. -%d gold.")) % cost
 	# The inn rebuilt (PIX-206): a real bed leaves the hero rested a while.
-	var line := Text.t("You sleep at the inn and wake at dawn, fully restored. -%d gold.") % cost
-	if owner.holdings.project_built("the_inn"):
+	if inn:
 		# Tam's stew back on the menu (PIX-255): longer, with a word for it.
 		var stew := owner.holdings.inn_rested()
 		var fights := int(Town.rested_terms("innFights")) + int(stew["fights"])
