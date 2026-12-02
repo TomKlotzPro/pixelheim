@@ -11810,7 +11810,7 @@ msgstr "Je suis l'herboriste de la caravane. Ici, ça consiste surtout à frotte
 
 #: assets/data/npcs.json
 msgid "I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend."
-msgstr "Je me suis mis à écrire. Ne demandez pas quoi, ni à qui. ...« Comme une bonne croûte », vous trouvez que c'est un compliment ? C'est pour un ami."
+msgstr "Je me suis mis à écrire. Ne demandez pas quoi, ni à qui. … « Comme une bonne croûte », vous trouvez que c'est un compliment ? C'est pour un ami."
 
 #: assets/data/npcs.json
 msgid "Idle gold is lazy gold. Savings, a caravan, an expansion - put it to work."
@@ -11913,10 +11913,6 @@ msgid "Merchant Odo"
 msgstr "Odo le marchand"
 
 #: assets/data/npcs.json
-msgid "Mind the geese. The big one's Duchess. She's bitten a knight."
-msgstr "Attention aux oies. La grosse, c'est Duchesse. Elle a mordu un chevalier."
-
-#: assets/data/npcs.json
 msgid "Mira the Weaver"
 msgstr "Mira la tisserande"
 
@@ -11947,6 +11943,10 @@ msgstr "Mon canari est là-dessous. Il nous prévient quand l'air devient mauvai
 #: assets/data/npcs.json
 msgid "My frost lilies, in the road's lamp, and the ash heals twice as fast. Vex says it was her idea."
 msgstr "Mes lys de givre dans la lanterne de la route, et la cendre guérit deux fois plus vite. Vex dit que c'était son idée."
+
+#: assets/data/npcs.json
+msgid "My geese are down on the river. The big one's Duchess. She's bitten a knight."
+msgstr "Mes oies sont en bas, sur la rivière. La grosse, c'est Duchesse. Elle a mordu un chevalier."
 
 #: assets/data/npcs.json
 msgid "My grandson has a trade AND a house. A house!"
@@ -11998,7 +11998,7 @@ msgstr "Le vieux Pell fait ses bagages pour Pixelheim, canari compris : une fo
 
 #: assets/data/npcs.json
 msgid "Old Pike the Ferryman"
-msgstr "Le vieux Pike, le passeur"
+msgstr "Pike, le vieux passeur"
 
 #: assets/data/npcs.json
 msgid "Old Tomas"
@@ -12149,8 +12149,8 @@ msgid "Somebody leaves me letters in the old oak by the forest. Unsigned. Every 
 msgstr "Quelqu'un me laisse des lettres dans le vieux chêne, près de la forêt. Sans signature. Chaque semaine. Je les ai toutes lues deux fois."
 
 #: assets/data/npcs.json
-msgid "Somebody took my comb off the south rocks. The seals miss me, I'll have you know."
-msgstr "Quelqu'un a pris mon peigne sur les rochers du sud. Les phoques me regrettent, sachez-le."
+msgid "Somebody took my comb off the south-west point. The seals miss me, I'll have you know."
+msgstr "Quelqu'un a pris mon peigne sur la pointe du sud-ouest. Les phoques me regrettent, sachez-le."
 
 #: assets/data/npcs.json
 msgid "Something worse below, I said. Turns out you were worse. The lads have named a cart after you."
@@ -16029,8 +16029,8 @@ msgid "Oilskin coats made"
 msgstr "Manteaux cirés confectionnés"
 
 #: assets/data/progression.json
-msgid "Ola swears a mermaid sings on the south-west rocks at night. Brin says it's seals. She wants proof."
-msgstr "Ola jure qu'une sirène chante la nuit sur les rochers du sud-ouest. Brin dit que ce sont des phoques. Elle veut une preuve."
+msgid "Ola swears a mermaid sings off the south-west point at night. Brin says it's seals. She wants proof."
+msgstr "Ola jure qu'une sirène chante la nuit au large de la pointe du sud-ouest. Brin dit que ce sont des phoques. Elle veut une preuve."
 
 #: assets/data/progression.json
 msgid "Ola wants to see you fish."
@@ -16069,8 +16069,8 @@ msgid "Old steel brought"
 msgstr "Vieil acier apporté"
 
 #: assets/data/progression.json
-msgid "On the rocks where the sand runs out, south-west of the harbour."
-msgstr "Sur les rochers où finit le sable, au sud-ouest du port."
+msgid "On the point where the sand runs out, south-west of the harbour."
+msgstr "Sur la pointe où finit le sable, au sud-ouest du port."
 
 #: assets/data/progression.json
 msgid "On the square, the Night of Bells: every ember is an imp."
@@ -16853,6 +16853,10 @@ msgid "The pass's wolves have gone bold with the cold."
 msgstr "Le froid a enhardi les loups du col."
 
 #: assets/data/progression.json
+msgid "The point south-west, where the sand runs out. Something sings there at night. Bring me proof it isn't seals."
+msgstr "La pointe du sud-ouest, là où finit le sable. Quelque chose y chante la nuit. Rapportez-moi la preuve que ce ne sont pas des phoques."
+
+#: assets/data/progression.json
 msgid "The post horses are thin, and Wren's coin is thinner."
 msgstr "Les chevaux de poste sont maigres, et la bourse de Wren encore plus."
 
@@ -16863,10 +16867,6 @@ msgstr "La route de l'est respire mieux. Le village s'en souviendra."
 #: assets/data/progression.json
 msgid "The road is clear. My riders taught you to travel light: from now on you walk a tenth faster above ground."
 msgstr "La route est dégagée. Mes cavaliers vous ont appris à voyager léger : désormais, vous marchez un dixième plus vite à la surface."
-
-#: assets/data/progression.json
-msgid "The rocks south-west, where the sand runs out. Something sings there at night. Bring me proof it isn't seals."
-msgstr "Les rochers du sud-ouest, là où finit le sable. Quelque chose y chante la nuit. Rapportez-moi la preuve que ce ne sont pas des phoques."
 
 #: assets/data/progression.json
 msgid "The roofs are out."
@@ -16929,8 +16929,8 @@ msgid "Then we rebuild. With what, I couldn't tell you."
 msgstr "Alors on reconstruit. Avec quoi, je ne saurais vous le dire."
 
 #: assets/data/progression.json
-msgid "There she is. (He sets the jar on his ferry's bow.) Now the lost will follow her light to me, not to that bridge. Business!"
-msgstr "La voilà. (Il pose le bocal à la proue de son bac.) Maintenant, les égarés suivront sa lumière jusqu'à moi, pas jusqu'à ce pont. Les affaires reprennent !"
+msgid "There she is. (He holds the jar up to the fog.) Now the lost will follow her light to me, not to that bridge. Business!"
+msgstr "Le voilà. (Il lève le bocal vers le brouillard.) Maintenant, les égarés suivront sa lumière jusqu'à moi, pas jusqu'à ce pont. Les affaires reprennent !"
 
 #: assets/data/progression.json
 msgid "There's a hole cut in the lake ice, out past the middle. Stand at its edge, face the water and be patient. Icefin, three of them."
@@ -18129,10 +18129,6 @@ msgid "Liane's Observatory"
 msgstr "L'observatoire de Liane"
 
 #: assets/maps/interactables.json
-msgid "On the rocks: a shell comb, a wig of green weed, and a pair of very large boots. ROOK is burnt inside each one."
-msgstr "Sur les rochers : un peigne de coquillage, une perruque d'algues vertes et une paire de très grandes bottes. ROOK est gravé au fer dans chacune."
-
-#: assets/maps/interactables.json
 msgid "Pell's canary glares at you through the bars of her cage, and shouts. Three days she's been down here, and somehow it's your fault."
 msgstr "Le canari de Pell vous fusille du regard à travers les barreaux de sa cage, et crie. Trois jours qu'il est coincé là-dessous, et c'est votre faute, allez savoir comment."
 
@@ -18179,6 +18175,10 @@ msgstr "Le seul coffre sur lequel le dragon ne s'est pas assis, et dedans la Lam
 #: assets/maps/interactables.json
 msgid "Under the straw of the end cell: a silver locket on a broken chain. A girl smiles out of it. Fenwick's sister."
 msgstr "Sous la paille de la dernière cellule : un médaillon d'argent à la chaîne cassée. Une jeune fille y sourit. La sœur de Fenwick."
+
+#: assets/maps/interactables.json
+msgid "Where the sand runs out: a shell comb, a wig of green weed, and a pair of very large boots. ROOK is burnt inside each one."
+msgstr "Là où finit le sable : un peigne de coquillage, une perruque d'algues vertes et une paire de très grandes bottes. ROOK est gravé au fer dans chacune."
 
 #: scripts/bank_screen.gd
 msgid "%dg deposited, %dg earned so far (at most %dg)."

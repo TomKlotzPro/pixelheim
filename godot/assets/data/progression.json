@@ -1330,7 +1330,7 @@
       "id": "ola_mermaid",
       "giver": "saltmere_ola",
       "name": "The Saltmere Mermaid",
-      "brief": "Ola swears a mermaid sings on the south-west rocks at night. Brin says it's seals. She wants proof.",
+      "brief": "Ola swears a mermaid sings off the south-west point at night. Brin says it's seals. She wants proof.",
       "objective": {
         "kind": "deliver",
         "itemId": "mermaid_comb",
@@ -1341,8 +1341,8 @@
         "gold": 70,
         "xp": 10
       },
-      "where": "On the rocks where the sand runs out, south-west of the harbour.",
-      "accepted": "The rocks south-west, where the sand runs out. Something sings there at night. Bring me proof it isn't seals.",
+      "where": "On the point where the sand runs out, south-west of the harbour.",
+      "accepted": "The point south-west, where the sand runs out. Something sings there at night. Bring me proof it isn't seals.",
       "completed": "A comb, a weed wig and Rook's boots. Rook is my mermaid. Forty nights I've sat up for that voice. Don't you dare tell him."
     },
     {
@@ -1493,10 +1493,10 @@
       },
       "where": "In a jar in the Mirefen's north-west reeds.",
       "accepted": "I left a jar in the north-west reeds last night. There's a wisp in it now. Bring it quick, before it fades.",
-      "completed": "There she is. (He sets the jar on his ferry's bow.) Now the lost will follow her light to me, not to that bridge. Business!",
+      "completed": "There she is. (He holds the jar up to the fog.) Now the lost will follow her light to me, not to that bridge. Business!",
       "opensAfter": "letter_aske",
       "timed": {
-        "seconds": 45,
+        "seconds": 20,
         "clock": "Pike's wisp",
         "start": "The wisp blinks crossly in its jar, already fading. Get it to Pike in %d seconds.",
         "lapse": "The wisp winks out of the jar and drifts back to the north-west reeds, sulking. Fetch it again."

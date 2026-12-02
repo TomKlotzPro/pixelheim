@@ -296,6 +296,7 @@
     },
     {
       "id": "oak_letter",
+      "quest": "odile_letters",
       "mapId": "overworld",
       "x": 76,
       "y": 35,
@@ -309,6 +310,7 @@
     },
     {
       "id": "rocks_comb",
+      "quest": "ola_mermaid",
       "mapId": "saltmere",
       "x": 11,
       "y": 27,
@@ -318,10 +320,11 @@
         "itemId": "mermaid_comb",
         "qty": 1
       },
-      "said": "On the rocks: a shell comb, a wig of green weed, and a pair of very large boots. ROOK is burnt inside each one."
+      "said": "Where the sand runs out: a shell comb, a wig of green weed, and a pair of very large boots. ROOK is burnt inside each one."
     },
     {
       "id": "keep_watchword",
+      "quest": "mabel_watchword",
       "mapId": "keep",
       "x": 11,
       "y": 8,
@@ -335,6 +338,7 @@
     },
     {
       "id": "reeds_wisp",
+      "quest": "pike_wisp",
       "mapId": "mirefen",
       "x": 9,
       "y": 9,

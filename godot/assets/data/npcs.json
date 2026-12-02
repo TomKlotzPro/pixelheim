@@ -364,8 +364,8 @@
       ],
       "linesWhen": [
         {"when": {"kind": "chosen"}, "lines": ["A dragon flew over with somebody's letter in his teeth. The gulls have never been so polite.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]},
-        {"when": {"kind": "questDone", "questId": "ola_mermaid"}, "lines": ["I still sit up nights. Not for the mermaid. For the singing. Not a word to him.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]},
-        {"when": {"kind": "hunted", "named": "tidecaller"}, "lines": ["The sea's in a better mood since you went down that cave. Three fish this morning, and only the one boot.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]}
+        {"when": {"kind": "hunted", "named": "tidecaller"}, "lines": ["The sea's in a better mood since you went down that cave. Three fish this morning, and only the one boot.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]},
+        {"when": {"kind": "questDone", "questId": "ola_mermaid"}, "lines": ["I still sit up nights. Not for the mermaid. For the singing. Not a word to him.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]}
       ]
     },
     {
@@ -382,8 +382,8 @@
       ],
       "linesWhen": [
         {"when": {"kind": "project", "projectId": "waystation_saltmere"}, "lines": ["That lamp on the road has cost me a good dark night's work. I've written to complain."]},
-        {"when": {"kind": "questDone", "questId": "ola_mermaid"}, "lines": ["Somebody took my comb off the south rocks. The seals miss me, I'll have you know.", "Don't look at me like that. I'm the honest kind of smuggler. I only rob other smugglers."]},
-        {"when": {"kind": "questDone", "questId": "rook_captain"}, "lines": ["The captain's gone, and nobody's counting what isn't his. I've taken that up. Honest work."]}
+        {"when": {"kind": "questDone", "questId": "rook_captain"}, "lines": ["The captain's gone, and nobody's counting what isn't his. I've taken that up. Honest work."]},
+        {"when": {"kind": "questDone", "questId": "ola_mermaid"}, "lines": ["Somebody took my comb off the south-west point. The seals miss me, I'll have you know.", "Don't look at me like that. I'm the honest kind of smuggler. I only rob other smugglers."]}
       ]
     },
     {
@@ -532,7 +532,7 @@
       "name": "Odile the Goose-girl",
       "wander": false,
       "lines": [
-        "Mind the geese. The big one's Duchess. She's bitten a knight.",
+        "My geese are down on the river. The big one's Duchess. She's bitten a knight.",
         "Somebody leaves me letters in the old oak by the forest. Unsigned. Every week. I've read them all twice."
       ]
     },

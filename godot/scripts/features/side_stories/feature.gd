@@ -29,7 +29,8 @@ func before_first_map(flags: HarnessFlags) -> void:
 # --- The report's fields, by name ---------------------------------------------
 
 ## Each side story the hero has met: `offer` while its giver on this map
-## has it to give; `taken` or `ready` with the journal's line for it, where
+## has it to give; `taken` or `ready` (and `unseen` while its find on this
+## map isn't drawn, though it lies out) with the journal's line for it, where
 ## its lead points (@map:x,y, the arrow's and the map's goal), `next` while
 ## it is the line above the dock, and a timed one's seconds left; `done`
 ## with the answer chosen.
@@ -52,7 +53,12 @@ func field_side(report: HarnessReport) -> String:
 		if entry.get("done", false):
 			said.append(":".join([quest_id, "done", String(entry.get("choice", ""))]).trim_suffix(":"))
 			continue
-		var state := "%s:%s" % [quest_id, "ready" if Quests.is_ready(quest, progression.quests, items) else "taken"]
+		var ready := Quests.is_ready(quest, progression.quests, items)
+		var state := "%s:%s" % [quest_id, "ready" if ready else "taken"]
+		# Its find on this map, kept till the ask and still to fetch, not drawn.
+		for chest: Dictionary in Interactables.chests_on(world.map.id if world.map != null else ""):
+			if chest.get("quest", "") == quest_id and not ready and not world.view.chest_sprites.has(chest["id"]):
+				state += " unseen"
 		for row: Dictionary in rows:
 			if row["id"] == quest_id:
 				var lead: Dictionary = row["lead"]

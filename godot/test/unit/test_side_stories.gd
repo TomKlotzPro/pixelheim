@@ -82,15 +82,29 @@ func test_each_pays_as_the_story_around_it() -> void:
 			assert_between(int(reward.get("xp", 0)), 1, int(best["xp"]), "%s's XP" % quest_id)
 
 
-## Pike's wisp fades as Pell's canary does: 45 s from the reeds, then back
-## in its jar there, to fetch again.
+## A find that would give its twist away (the watchword's pies, Rook's name
+## in the comb) or start no clock (the wisp) lies out only once its quest is
+## taken: before, nobody's asked, and it isn't drawn nor can it be opened.
+func test_a_find_lies_out_once_its_quest_is_taken() -> void:
+	for quest_id: String in SIDE.QUESTS:
+		var quest := Quests.by_id(quest_id)
+		if quest["objective"]["kind"] != "deliver":
+			continue
+		var find := _find(quest)
+		assert_false(Interactables.lies_out(find, state.progression.quests), "%s's find waits for its ask" % quest_id)
+		state.progression.quests[quest_id] = {"progress": 0, "done": false}
+		assert_true(Interactables.lies_out(find, state.progression.quests), "%s's find lies out once it's taken" % quest_id)
+
+
+## Pike's wisp fades as Pell's canary does: 20 s from the reeds (about
+## twice the walk to Pike), then back in its jar there, to fetch again.
 func test_the_wisp_fades_back_to_its_reeds() -> void:
 	var quest := Quests.by_id("pike_wisp")
 	state.progression.quests["pike_wisp"] = {"progress": 0, "done": false}
 	assert_true(state.spoils.open_chest(_find(quest))["opened"])
-	assert_string_contains(String(state.questing.tick_runs(0.1)["message"]), "45 seconds")
+	assert_string_contains(String(state.questing.tick_runs(0.1)["message"]), "20 seconds")
 	assert_true(Quests.is_ready(quest, state.progression.quests, state.pack.items))
-	var lapse: Dictionary = state.questing.tick_runs(46.0)
+	var lapse: Dictionary = state.questing.tick_runs(21.0)
 	assert_eq(lapse["message"], quest["timed"]["lapse"])
 	assert_eq(lapse["rearmed"], ["reeds_wisp"], "back in the reeds")
 	assert_eq(int(state.pack.items.get("wisp_jar", 0)), 0)

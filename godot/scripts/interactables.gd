@@ -32,6 +32,12 @@ static func chests_on(map_id: String) -> Array:
 	return _data()["chests"].filter(func(chest: Dictionary) -> bool: return chest["mapId"] == map_id)
 
 
+## Whether a find lies out to be seen and taken: one kept for a quest
+## (`quest`, PIX-584: the watchword says the twist) only once it's taken.
+static func lies_out(chest: Dictionary, quests: Dictionary) -> bool:
+	return not chest.has("quest") or quests.has(chest["quest"])
+
+
 ## Door signs; the house sign reads HOME instead of FOR SALE once it is owned.
 static func signs_on(map_id: String, house_owned := false) -> Array:
 	if house_owned and _data()["signsHouseOwned"].has(map_id):

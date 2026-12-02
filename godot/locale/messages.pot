@@ -11913,10 +11913,6 @@ msgid "Merchant Odo"
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Mind the geese. The big one's Duchess. She's bitten a knight."
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "Mira the Weaver"
 msgstr ""
 
@@ -11946,6 +11942,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "My frost lilies, in the road's lamp, and the ash heals twice as fast. Vex says it was her idea."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "My geese are down on the river. The big one's Duchess. She's bitten a knight."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12149,7 +12149,7 @@ msgid "Somebody leaves me letters in the old oak by the forest. Unsigned. Every 
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Somebody took my comb off the south rocks. The seals miss me, I'll have you know."
+msgid "Somebody took my comb off the south-west point. The seals miss me, I'll have you know."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -16029,7 +16029,7 @@ msgid "Oilskin coats made"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Ola swears a mermaid sings on the south-west rocks at night. Brin says it's seals. She wants proof."
+msgid "Ola swears a mermaid sings off the south-west point at night. Brin says it's seals. She wants proof."
 msgstr ""
 
 #: assets/data/progression.json
@@ -16069,7 +16069,7 @@ msgid "Old steel brought"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "On the rocks where the sand runs out, south-west of the harbour."
+msgid "On the point where the sand runs out, south-west of the harbour."
 msgstr ""
 
 #: assets/data/progression.json
@@ -16853,6 +16853,10 @@ msgid "The pass's wolves have gone bold with the cold."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "The point south-west, where the sand runs out. Something sings there at night. Bring me proof it isn't seals."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "The post horses are thin, and Wren's coin is thinner."
 msgstr ""
 
@@ -16862,10 +16866,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "The road is clear. My riders taught you to travel light: from now on you walk a tenth faster above ground."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "The rocks south-west, where the sand runs out. Something sings there at night. Bring me proof it isn't seals."
 msgstr ""
 
 #: assets/data/progression.json
@@ -16929,7 +16929,7 @@ msgid "Then we rebuild. With what, I couldn't tell you."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "There she is. (He sets the jar on his ferry's bow.) Now the lost will follow her light to me, not to that bridge. Business!"
+msgid "There she is. (He holds the jar up to the fog.) Now the lost will follow her light to me, not to that bridge. Business!"
 msgstr ""
 
 #: assets/data/progression.json
@@ -18129,10 +18129,6 @@ msgid "Liane's Observatory"
 msgstr ""
 
 #: assets/maps/interactables.json
-msgid "On the rocks: a shell comb, a wig of green weed, and a pair of very large boots. ROOK is burnt inside each one."
-msgstr ""
-
-#: assets/maps/interactables.json
 msgid "Pell's canary glares at you through the bars of her cage, and shouts. Three days she's been down here, and somehow it's your fault."
 msgstr ""
 
@@ -18178,6 +18174,10 @@ msgstr ""
 
 #: assets/maps/interactables.json
 msgid "Under the straw of the end cell: a silver locket on a broken chain. A girl smiles out of it. Fenwick's sister."
+msgstr ""
+
+#: assets/maps/interactables.json
+msgid "Where the sand runs out: a shell comb, a wig of green weed, and a pair of very large boots. ROOK is burnt inside each one."
 msgstr ""
 
 #: scripts/bank_screen.gd

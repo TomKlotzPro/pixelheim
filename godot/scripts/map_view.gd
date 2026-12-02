@@ -899,7 +899,16 @@ func _add_lit_window(cell: Vector2i, far: bool) -> void:
 ## The chests and the treasure on the ground, as they stand.
 func _decor_chests() -> void:
 	chest_sprites = {}
+	show_finds()
+
+
+## The finds that lie out and aren't drawn yet, drawn: as the map is, once
+## a quest keeping one is taken (PIX-584), and a picked one back from a
+## lapsed clock.
+func show_finds() -> void:
 	for chest: Dictionary in Interactables.chests_on(data.id):
+		if chest_sprites.has(chest["id"]) or not Interactables.lies_out(chest, GameState.progression.quests):
+			continue
 		var texture := treasure_texture(chest, GameState.spoils.is_opened(chest))
 		if texture == null:
 			continue

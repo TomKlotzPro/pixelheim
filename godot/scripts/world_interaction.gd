@@ -60,7 +60,7 @@ func build_prompt() -> void:
 
 func _chest_at(cell: Vector2i) -> Dictionary:
 	for chest: Dictionary in Interactables.chests_on(world.map.id):
-		if int(chest["x"]) == cell.x and int(chest["y"]) == cell.y:
+		if int(chest["x"]) == cell.x and int(chest["y"]) == cell.y and Interactables.lies_out(chest, GameState.progression.quests):
 			return chest
 	return {}
 
