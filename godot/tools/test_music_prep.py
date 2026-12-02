@@ -22,33 +22,49 @@ class MusicPrepTest(unittest.TestCase):
         self.manifest = music_prep.sound_prep.load(music_prep.MANIFEST)
         self.audio = music_prep.sound_prep.load(music_prep.sound_prep.AUDIO)
 
-    def sources(self):
-        for slot, entry in self.manifest["tracks"].items():
-            yield slot, entry["from"]
-            if "intro" in entry:
-                yield slot, entry["intro"][:2]
+    def sources(self, of=None):
+        """(slot, [zip, member]) for every file a soundtrack's slots read
+        (music_prep.SETS; every soundtrack's without `of`)."""
+        for name in [of] if of else music_prep.SETS:
+            for slot, entry in self.manifest[name].items():
+                yield slot, entry["from"]
+                if "intro" in entry:
+                    yield slot, entry["intro"][:2]
 
     def test_every_slot_has_a_track(self):
         slots = set(self.audio["tracks"]) | {"theme_" + theme for theme in self.audio["themes"]}
         self.assertEqual(sorted(slots - set(self.manifest["tracks"])), [], "slots the bundle plays nothing for")
         self.assertEqual(sorted(set(self.manifest["tracks"]) - slots), [], "picks for no slot")
-        for slot, entry in self.manifest["tracks"].items():
+        for slot, entry in [pair for of in music_prep.SETS for pair in self.manifest[of].items()]:
             self.assertLessEqual(set(entry), {"from", "intro", "cut", "fade", "phrases", "runnerUp", "why"}, slot)
             self.assertTrue(entry["runnerUp"] and entry["why"], "%s: its runner-up and why" % slot)
             if "intro" in entry:
                 self.assertGreater(entry["intro"][2], 0, "%s: the handover, in seconds" % slot)
 
-    # The title's theme is orchestral, Tom's pick by ear (2026-11-23): heard
-    # before the pixel world begins; and the opening's score (PIX-575).
-    ORCHESTRAL = {"title", "theme_opening"}
+    # Orchestral in both soundtracks, with no retro track: the opening's
+    # score (PIX-575).
+    ORCHESTRAL = {"theme_opening"}
 
     def test_every_track_is_a_retro_one_from_a_zip(self):
-        for slot, (zip_name, member) in self.sources():
-            self.assertEqual(os.path.basename(zip_name), zip_name, slot)
-            kind = "Orchestral" if slot in self.ORCHESTRAL else "Retro"
-            self.assertRegex(zip_name, r"^LEOHPAZ_RPG-Music.*_%s\.zip$" % kind, "%s: the %s version, to match the pixel art" % (slot, kind.lower()))
-            self.assertRegex(member.lower(), r"\.(wav|ogg)$", slot)
-            self.assertNotIn("..", member, slot)
+        for of, kind in [("tracks", "Retro"), ("orchestral", "Orchestral")]:
+            for slot, (zip_name, member) in self.sources(of):
+                self.assertEqual(os.path.basename(zip_name), zip_name, slot)
+                kind = "Orchestral" if slot in self.ORCHESTRAL else kind
+                self.assertRegex(zip_name, r"^LEOHPAZ_RPG-Music.*_%s\.zip$" % kind, "%s in \"%s\": the %s version" % (slot, of, kind.lower()))
+                self.assertRegex(member.lower(), r"\.(wav|ogg)$", slot)
+                self.assertNotIn("..", member, slot)
+
+    def test_every_retro_track_has_its_orchestral_twin(self):
+        # The Soundtrack setting: each slot the Retro one plays from a retro
+        # zip has a track in the Orchestral one, an intro where it has one.
+        retro = {slot for slot in self.manifest["tracks"] if slot not in self.ORCHESTRAL}
+        self.assertEqual(sorted(self.manifest["orchestral"]), sorted(retro))
+        for slot in retro:
+            self.assertEqual("intro" in self.manifest["orchestral"][slot], "intro" in self.manifest["tracks"][slot], slot)
+
+    def test_a_soundtrack_weighs_its_own_tracks_and_the_shared_ones(self):
+        listed = {"tracks": {"town": {"bytes": 3}, "theme_opening": {"bytes": 5}}, "orchestral": {"town": {"bytes": 4}}}
+        self.assertEqual(music_prep.sizes(listed), {"tracks": 8, "orchestral": 9})
 
     def test_every_track_is_in_its_zip(self):
         if not os.path.isdir(ZIPS):
@@ -111,6 +127,7 @@ class MusicPrepTest(unittest.TestCase):
         # The private repo may run ahead of a branch: its new slot is skipped.
         manifest = {"tracks": {"town": {}, "theme_dawn": {}, "a_place_to_come": {}}}
         self.assertEqual(music_prep.slots(manifest, self.audio), ["town", "theme_dawn"])
+        self.assertEqual(music_prep.slots(manifest, self.audio, "orchestral"), [], "a manifest from before the soundtracks")
 
     def test_the_tracks_stay_out_of_this_repo(self):
         with self.assertRaises(ValueError):

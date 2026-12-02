@@ -92,6 +92,7 @@ func test_settings_persist_and_clamp() -> void:
 	DirAccess.make_dir_recursive_absolute(DIR)
 	settings.music_volume = 0.25
 	settings.ambience_volume = 0.4
+	settings.soundtrack = "retro"
 	settings.reduce_motion = true
 	settings.last_slot = 3
 	settings.save_file()
@@ -100,6 +101,8 @@ func test_settings_persist_and_clamp() -> void:
 	assert_eq(reread.music_volume, 0.25)
 	assert_eq(reread.sfx_volume, 0.7)
 	assert_eq(reread.ambience_volume, 0.4, "the ambience's own slider (PIX-411)")
+	assert_eq(reread.soundtrack, "retro", "the soundtrack chosen")
+	assert_eq(GameSettings.new("user://no_settings.cfg").soundtrack, "orchestral", "orchestral unless chosen")
 	assert_true(reread.reduce_motion)
 	assert_eq(reread.last_slot, 3)
 

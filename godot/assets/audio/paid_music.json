@@ -1,14 +1,14 @@
 {
-  "about": "Leohpaz's Complete RPG Music Bundle as the game plays it (PIX-416): for each of assets/data/audio.json's tracks and story themes (\"theme_<name>\"), the track it plays as [the bundle's zip, the file's path inside it], the retro versions to match the pixel art, an \"intro\" played once before it as [zip, path, the handover in seconds, from the bundle's V03 _README.txt] (where its loop starts: loopBegin), the runner-up and why. tools/music_prep.py reads them out of the zips, levels each to \"loudness\" (the integrated LUFS the v0.307 tracks are heard at: -37.5 measured off their mono renders, 3 LU more on both channels) never past \"peak\" dBTP (the Music bus plays Sound.LOUDNESS_DB over it at the full slider, and the web has no limiter), encodes it as Ogg Vorbis at \"quality\" (Godot loops it without a seam and takes it up part-way in at once, PIX-416's PR) and writes music_<slot>.ogg and music.json into the private pixelheim-assets repo (retro-rpg/leohpaz/music/); scripts/fetch-private-art.sh installs them, git-ignored, into assets/audio/paid/, where they stand in for the game's own tracks. The bundle may not be redistributed, so no track enters this repo. Picked by name and measured, never heard: the PR's listening list says which to hear first. A \"cut\" edits a track to a scene's beats: [from, to] seconds of it one after another, then a \"fade\" out. A slot audio.json doesn't have is skipped, so the private repo may run ahead.",
+  "about": "Leohpaz's Complete RPG Music Bundle as the game plays it (PIX-416): for each of assets/data/audio.json's tracks and story themes (\"theme_<name>\"), the track it plays as [the bundle's zip, the file's path inside it], the retro versions to match the pixel art, an \"intro\" played once before it as [zip, path, the handover in seconds, from the bundle's V03 _README.txt] (where its loop starts: loopBegin), the runner-up and why. tools/music_prep.py reads them out of the zips, levels each to \"loudness\" (the integrated LUFS the v0.307 tracks are heard at: -37.5 measured off their mono renders, 3 LU more on both channels) never past \"peak\" dBTP (the Music bus plays Sound.LOUDNESS_DB over it at the full slider, and the web has no limiter), encodes it as Ogg Vorbis at \"quality\" (Godot loops it without a seam and takes it up part-way in at once, PIX-416's PR) and writes music_<slot>.ogg and music.json into the private pixelheim-assets repo (retro-rpg/leohpaz/music/); scripts/fetch-private-art.sh installs them, git-ignored, into assets/audio/paid/, where they stand in for the game's own tracks. The bundle may not be redistributed, so no track enters this repo. Picked by name and measured, never heard: the PR's listening list says which to hear first. A \"cut\" edits a track to a scene's beats: [from, to] seconds of it one after another, then a \"fade\" out. A slot audio.json doesn't have is skipped, so the private repo may run ahead. Two soundtracks (Options, Sound: Orchestral by default, or Retro): \"tracks\" is the Retro one, written as music_<slot>.ogg, and \"orchestral\" names each slot's twin in the bundle's Orchestral zips, written as orch_<slot>.ogg and listed under music.json's \"orchestral\". A slot only \"tracks\" has (the opening's score and the story's cues, orchestral already) plays the same in both. \"budgetMiB\" holds each soundtrack alone: the web fetches only the one chosen.",
   "loudness": -34.5,
   "peak": -15.5,
   "quality": 5,
   "budgetMiB": 42,
   "tracks": {
     "title": {
-      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/01-Main_Menu_Orchestral.wav"],
-      "runnerUp": "the retro 01-Main_Menu it replaced (Tom: « la musique du menu est boring »)",
-      "why": "Tom's pick by ear, 2026-11-23, from seven retro and two orchestral title candidates: the bundle's menu theme in its orchestral version, the only orchestral track in the game, heard before the pixel world begins"
+      "from": ["LEOHPAZ_RPG-Music_Retro.zip", "LEOHPAZ_RPG-Music_Retro/RPG-Music-Pack/01-Main_Menu.wav"],
+      "runnerUp": "V02 01_Title_Theme_II_Retro",
+      "why": "the Retro soundtrack's title: the bundle's menu theme as the title played it before Tom's orchestral pick, which the Orchestral soundtrack keeps (\"orchestral\")"
     },
     "town": {
       "from": ["LEOHPAZ_RPG-Music_Retro.zip", "LEOHPAZ_RPG-Music_Retro/RPG-Music-Pack/02-Home_Town.wav"],
@@ -128,6 +128,124 @@
       "phrases": {"village": 0.0, "theme": 7.24, "third": 15.98, "fourth": 20.35, "loss": 25.44, "turn": 32.54, "breath": 42.34, "after": 42.94, "rise": 45.5, "wake": 48.2, "logo": 54.8},
       "runnerUp": "V02 03_Melancholic_Theme_Orchestra from its first bar (a lone harp, the strings in at 15 s, its height at 49 to 64 s: the saddest of them, and the dawn's own tune in its retro version), then V02 04_March_of_Fate_Orchestral (the mountain road's tune) ending on Title Theme II's last bars",
       "why": "the New Game opening (PIX-575), Tom: « une musique de ouf ». Of the three orchestral volumes it is the one with the story's shape, measured, never heard: a theme at a walking 110 BPM under a cymbal every 4.4 s (the five setting out), 23 quiet seconds that stop twice for breath (the three left behind), then the whole orchestra 12 dB louder at once (the dragon), and round to its theme again (the name). Cut for the scene: its quiet strings' first phrase (18.0 to 25.3 s) played before it for the village asleep, the track whole, then its first phrase once more, faded. \"phrases\" are the seconds into that cut the scene's steps land on (story.json's \"on\", held by test_opening_score)"
+    }
+  },
+  "orchestral": {
+    "title": {
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/01-Main_Menu_Orchestral.wav"],
+      "runnerUp": "V02 01_Title_Theme_II_Orchestral (the opening's score: the title would give it away)",
+      "why": "Tom's pick by ear, 2026-11-23, from seven retro and two orchestral title candidates (« la musique du menu est boring »): the bundle's menu theme in its orchestral version"
+    },
+    "town": {
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/02-Home_Town_Orchestral.wav"],
+      "runnerUp": "V01 05-Farm_Orchestral",
+      "why": "the retro track's own twin: the hero's home village, the same tune on strings and woodwind"
+    },
+    "world": {
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/03b-Overworld_Orchestral_No_Chorus.wav"],
+      "runnerUp": "V02 10_Exploration_Theme_Instrumental",
+      "why": "the retro track's own twin: the Reach's overworld theme, again without its chorus, as no track may hold words (it runs 9 s longer than the retro one)"
+    },
+    "deepwood": {
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/04-Forest_Orchestral.wav"],
+      "runnerUp": "V02 13_ElvenKingdom_Orchestral",
+      "why": "the retro track's own twin: the Deepwood's forest"
+    },
+    "mirefen": {
+      "from": ["LEOHPAZ_RPG-Music-V02_Orchestral.zip", "LEOHPAZ_RPG-Music-V02_Orchestral/RPG-Music-V02_Orchestral/12_Swamp_Orchestral.wav"],
+      "runnerUp": "V03 07_ForbiddenSwamp_Orchestral (a WAV here, where the retro one is only an OGG: Tom to hear)",
+      "why": "the retro track's own twin: the Mirefen's marsh"
+    },
+    "interior": {
+      "from": ["LEOHPAZ_RPG-Music-V03_Orchestral.zip", "LEOHPAZ_RPG-Music-V03_Orchestral/RPG-Music-V03_Orchestral/09a_BardMelody_1_Flute.wav"],
+      "runnerUp": "V03 09b_BardMelody_1_Lute, the same melody plucked",
+      "why": "the retro 09a's twin by number and length (the orchestral pack names its two takes of the bard's melody by instrument, not v1 and v2): the flute carries the tune indoors where the lute is closer to the inn's"
+    },
+    "inn": {
+      "from": ["LEOHPAZ_RPG-Music-V02_Orchestral.zip", "LEOHPAZ_RPG-Music-V02_Orchestral/RPG-Music-V02_Orchestral/05_FeastHall_Orchestra.wav"],
+      "runnerUp": "V02 06_Upbeat_Medieval_Orchestral_1 (35 s)",
+      "why": "the retro track's own twin: the feast hall, the same length, so its loop rests in tempo as the retro one's does"
+    },
+    "descent": {
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/10-Ancient_Cave_Orchestral.wav"],
+      "runnerUp": "V03 12_FaeDepths_Orchestral",
+      "why": "the retro track's own twin: the Sea Cave's and the Blackiron Shafts' floors"
+    },
+    "crypt": {
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/08-Catacombs_Orchestral.wav"],
+      "runnerUp": "V03 08 MysticalTheme (the Frostgate's)",
+      "why": "the retro track's own twin: the Greyhold Cellars and the Kings' Vault"
+    },
+    "icecave": {
+      "from": ["LEOHPAZ_RPG-Music-V02_Orchestral.zip", "LEOHPAZ_RPG-Music-V02_Orchestral/RPG-Music-V02_Orchestral/02_Crystal_Caves_Orchestral.wav"],
+      "runnerUp": "V03 12_FaeDepths_Orchestral",
+      "why": "the retro track's own twin: the Ice Cave's glass and ice"
+    },
+    "coast": {
+      "from": ["LEOHPAZ_RPG-Music-V03_Orchestral.zip", "LEOHPAZ_RPG-Music-V03_Orchestral/RPG-Music-V03_Orchestral/13_FrogfolkVillage_Orchestral.wav"],
+      "runnerUp": "V02 10_Exploration_Theme_Instrumental",
+      "why": "the retro track's own twin: Saltmere, a small village by the water"
+    },
+    "frost": {
+      "intro": ["LEOHPAZ_RPG-Music-V03_Orchestral.zip", "LEOHPAZ_RPG-Music-V03_Orchestral/RPG-Music-V03_Orchestral/08a_MysticalTheme_Orch_Intro.wav", 16.0],
+      "from": ["LEOHPAZ_RPG-Music-V03_Orchestral.zip", "LEOHPAZ_RPG-Music-V03_Orchestral/RPG-Music-V03_Orchestral/08b_MysticalTheme_Orch_Loop.wav"],
+      "runnerUp": "V03 03_EmeraldEyes_Orchestral",
+      "why": "the retro track's own twin: the Frostgate's mystical theme, its intro handing over at 16 s as the retro one's does (the two intros are the same length)"
+    },
+    "greyhold": {
+      "from": ["LEOHPAZ_RPG-Music-V02_Orchestral.zip", "LEOHPAZ_RPG-Music-V02_Orchestral/RPG-Music-V02_Orchestral/11_MedievalCity_Orchestral.wav"],
+      "runnerUp": "V03 11_EasternCityNights_Orchestral",
+      "why": "the retro track's own twin: Greyhold, the walled city"
+    },
+    "fernoir": {
+      "from": ["LEOHPAZ_RPG-Music-V03_Orchestral.zip", "LEOHPAZ_RPG-Music-V03_Orchestral/RPG-Music-V03_Orchestral/01_MountainStronghold_Orch.wav"],
+      "runnerUp": "V03 05_OrcKingdom_Orchestral",
+      "why": "the retro track's own twin: Fernoir, the Blackiron hold"
+    },
+    "mountain": {
+      "from": ["LEOHPAZ_RPG-Music-V02_Orchestral.zip", "LEOHPAZ_RPG-Music-V02_Orchestral/RPG-Music-V02_Orchestral/04_March_of_Fate_Orchestral.wav"],
+      "runnerUp": "V03 04_MountaingStrongholdBattle_Orchestral",
+      "why": "the retro track's own twin: the mountain road's march"
+    },
+    "battle": {
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/06-Battle_Orchestral.wav"],
+      "runnerUp": "V03 02 SandDwellersBattle (intro and loop)",
+      "why": "the retro track's own twin: a fight in the open (it runs 5 s longer than the retro one)"
+    },
+    "boss": {
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/07-Boss_Battle_Orchestral.wav"],
+      "runnerUp": "V03 04_MountaingStrongholdBattle_Orchestral",
+      "why": "the retro track's own twin: a boss's fight"
+    },
+    "dragon": {
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/11-Final-Battle_Orchestral.wav"],
+      "runnerUp": "V03 06 NorthSeaBattle (intro and loop)",
+      "why": "the retro track's own twin: the dragon on the square, the last fight"
+    },
+    "victory": {
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/09-Victory_Orchestral.wav"],
+      "runnerUp": "V02 06_Upbeat_Medieval_Orchestral_1",
+      "why": "the retro track's own twin: the ending's festival on the square, looping"
+    },
+    "ashnight": {
+      "from": ["LEOHPAZ_RPG-Music-V02_Orchestral.zip", "LEOHPAZ_RPG-Music-V02_Orchestral/RPG-Music-V02_Orchestral/14_NarrowEscape_Orchestral.wav"],
+      "runnerUp": "V03 04_MountaingStrongholdBattle_Orchestral",
+      "why": "the retro track's own twin: the night the village burns"
+    },
+    "theme_dawn": {
+      "from": ["LEOHPAZ_RPG-Music-V02_Orchestral.zip", "LEOHPAZ_RPG-Music-V02_Orchestral/RPG-Music-V02_Orchestral/03_Melancholic_Theme_Orchestra.wav"],
+      "runnerUp": "V03 10_BardMelody_2",
+      "why": "the retro track's own twin: the dawn after the Night of Ash"
+    },
+    "theme_ending": {
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/12a-Credits_Orchestral_One_Shot.wav"],
+      "runnerUp": "V01 12b-Credits_Orchestral_Loop",
+      "why": "the retro track's own twin: \"Come home.\": the credits, once through"
+    },
+    "theme_ending_rest": {
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/12b-Credits_Orchestral_Loop.wav"],
+      "runnerUp": "V01 12a-Credits_Orchestral_One_Shot",
+      "why": "the retro track's own twin: the credits' rest, after the ending's theme"
     }
   }
 }

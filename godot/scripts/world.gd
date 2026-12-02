@@ -104,6 +104,7 @@ func _ready() -> void:
 		HarnessBoot.boot(flags, GameState)
 	else:
 		GameState.boot(int(flags.value("--slot", "-1")))
+	Sound.set_soundtrack(GameState.settings.soundtrack)
 	Sound.apply_volumes()
 	_setup_input()
 	apply_video.call_deferred()

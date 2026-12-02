@@ -6,10 +6,15 @@ class_name GameSettings
 ## The web's renderer choice did not survive the port.
 
 const SECTION := "settings"
+## The soundtracks, the default first: Leohpaz's orchestral recordings, and
+## his retro ones of the same tunes (Options: Soundtrack).
+const SOUNDTRACKS: Array[String] = ["orchestral", "retro"]
 
 var path := "user://settings.cfg"
 ## 0..1
 var music_volume := 0.7
+## Which of the bundle's two recordings the music plays (SOUNDTRACKS).
+var soundtrack: String = SOUNDTRACKS[0]
 ## 0..1
 var sfx_volume := 0.7
 ## 0..1: the weather, birds and fire, on a slider of its own (PIX-411).
@@ -69,6 +74,8 @@ func load_file() -> void:
 	if config.load(path) != OK:
 		return
 	music_volume = clampf(config.get_value(SECTION, "music_volume", music_volume), 0.0, 1.0)
+	var kept := str(config.get_value(SECTION, "soundtrack", soundtrack))
+	soundtrack = kept if kept in SOUNDTRACKS else soundtrack
 	sfx_volume = clampf(config.get_value(SECTION, "sfx_volume", sfx_volume), 0.0, 1.0)
 	ambience_volume = clampf(config.get_value(SECTION, "ambience_volume", ambience_volume), 0.0, 1.0)
 	reduce_motion = config.get_value(SECTION, "reduce_motion", reduce_motion)
@@ -108,6 +115,7 @@ func save_file() -> void:
 		return
 	var config := ConfigFile.new()
 	config.set_value(SECTION, "music_volume", music_volume)
+	config.set_value(SECTION, "soundtrack", soundtrack)
 	config.set_value(SECTION, "sfx_volume", sfx_volume)
 	config.set_value(SECTION, "ambience_volume", ambience_volume)
 	config.set_value(SECTION, "reduce_motion", reduce_motion)

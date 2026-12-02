@@ -14,6 +14,11 @@ the manifest's "quality": music_<slot>.ogg, with music.json, the list the
 game reads them by (each slot's file, loopBegin, length, loudness, peak,
 size and source).
 
+Two soundtracks (SETS): the manifest's "tracks" is the Retro one, and its
+"orchestral" each slot's twin from the Orchestral zips, written the same
+way as orch_<slot>.ogg and listed under music.json's "orchestral". A slot
+only "tracks" has plays the same in both.
+
 Vorbis, not MP3: both loop in Godot with no gap and no click (decoded
 around the loop point against the source, PIX-416's PR), but Godot starts
 an MP3 part-way in by decoding up to there, on the main thread: a place's
@@ -57,13 +62,16 @@ LARGEST = 128 * 1024 * 1024
 EDGE = 0.02
 # What a track may come out over the manifest's peak (the encoder's rounding).
 SLACK_DB = 0.2
+# The soundtracks: the manifest's (and music.json's) key, and its files' prefix.
+SETS = {"tracks": "music_", "orchestral": "orch_"}
 
 
-def slots(manifest, audio):
-    """The manifest's slots this build plays: a track, or a story theme as
-    theme_<name>; one it doesn't know yet is no slot of this build's."""
+def slots(manifest, audio, of="tracks"):
+    """The slots of one of the manifest's soundtracks this build plays: a
+    track, or a story theme as theme_<name>; one it doesn't know yet is no
+    slot of this build's."""
     known = set(audio["tracks"]) | {"theme_" + name for name in audio["themes"]}
-    return [slot for slot in manifest["tracks"] if slot in known]
+    return [slot for slot in manifest.get(of, {}) if slot in known]
 
 
 def piped(zips, zip_name, member, into):
@@ -164,12 +172,12 @@ def prepare(zips, out):
     sound_prep.refuse_public(out)
     os.makedirs(out, exist_ok=True)
     for old in os.listdir(out):
-        if old.startswith("music_") and old.endswith(".ogg") or old == "music.json":
+        if old.startswith(tuple(SETS.values())) and old.endswith(".ogg") or old == "music.json":
             os.remove(os.path.join(out, old))
-    listed = {"tracks": {}}
+    listed = {of: {} for of in SETS}
     with tempfile.TemporaryDirectory() as work:
-        for slot in slots(manifest, audio):
-            entry = manifest["tracks"][slot]
+        for of, slot in [(of, slot) for of in SETS for slot in slots(manifest, audio, of)]:
+            entry = manifest[of][slot]
             source = os.path.join(work, slot + ".wav")
             piped(zips, entry["from"][0], entry["from"][1], source)
             loop_begin = 0
@@ -195,7 +203,7 @@ def prepare(zips, out):
                 loop_begin += pad
             loudness, peak = measure(whole)
             gain = gain_for(loudness, peak, manifest)
-            made = os.path.join(out, "music_%s.ogg" % slot)
+            made = os.path.join(out, "%s%s.ogg" % (SETS[of], slot))
             for _ in range(3):
                 # Bit-exact: the same file every run, no random stream serial.
                 sound_prep.ffmpeg("-i", whole, "-af", "volume=%.2fdB" % gain, "-c:a", "vorbis", "-strict", "-2",
@@ -209,19 +217,29 @@ def prepare(zips, out):
                 raise ValueError("%s came out at %.1f dBTP, over the music's %s" % (slot, peak, manifest["peak"]))
             if frames_of(made) != frames:
                 raise ValueError("%s: %d samples encoded as %d: its loop would play the pad" % (slot, frames, frames_of(made)))
-            listed["tracks"][slot] = {"file": os.path.basename(made), "loopBegin": loop_begin / RATE, "seconds": frames / RATE,
+            listed[of][slot] = {"file": os.path.basename(made), "loopBegin": loop_begin / RATE, "seconds": frames / RATE,
                                       "loudness": round(loudness, 1), "peak": round(peak, 1), "bytes": os.path.getsize(made),
                                       "from": "%s/%s" % tuple(entry["from"])}
-            print("%-18s %6.1f LUFS %6.1f dBTP %8.3fs %5.2f MiB  %s" % (slot, loudness, peak, frames / RATE, os.path.getsize(made) / 2 ** 20, entry["from"][1]))
+            print("%-10s %-18s %6.1f LUFS %6.1f dBTP %8.3fs %5.2f MiB  %s" % (of, slot, loudness, peak, frames / RATE, os.path.getsize(made) / 2 ** 20, entry["from"][1]))
     with open(os.path.join(out, "music.json"), "w", encoding="utf-8") as file:
         json.dump(listed, file, indent=1)
         file.write("\n")
     return listed
 
 
+def sizes(listed):
+    """What each soundtrack weighs in bytes, by its key: its own tracks, and
+    for "orchestral" the slots only "tracks" has, played in both. It is what
+    the web fetches for it (tools/audio_packs.gd), and what "budgetMiB" holds."""
+    retro, orchestral = listed["tracks"], listed.get("orchestral", {})
+    return {"tracks": sum(track["bytes"] for track in retro.values()),
+            "orchestral": sum(orchestral.get(slot, track)["bytes"] for slot, track in retro.items())}
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit("usage: python3 -I godot/tools/music_prep.py <zips> <out>")
     made = prepare(sys.argv[1], sys.argv[2])
-    total = sum(track["bytes"] for track in made["tracks"].values())
-    print("%d tracks, %.1f MiB, in %s" % (len(made["tracks"]), total / 2 ** 20, sys.argv[2]))
+    for name, size in sizes(made).items():
+        print("%s: %d tracks, %.1f MiB" % (name, len(made["tracks"]), size / 2 ** 20))
+    print("in %s" % sys.argv[2])

@@ -118,6 +118,7 @@ shadows | on a map under the sky with anything casting a shadow: the trees, bush
 shortcut | on a dungeon floor with a shortcut out to its way in: open or shut (PIX-255)
 signposts | the signposts standing at the forks of the Post's roads on this map, by fork: gate,saltmere_fork (PIX-322)
 skillfx | the skills' and weapons' strips asked for on this visit, each once, in order, then how many sprites were drawn (none with motion reduced, the soft glow in their place): fireball,fire_burst drawn 2 (PIX-396)
+soundtrack | with music: the soundtrack chosen (Options: Soundtrack) and the file playing for the track: orchestral orch_town.ogg
 speaker | who the open conversation is with, by id: innkeeper (PIX-283)
 stair | on a dungeon's bottom floor, the way out where its boss fell: waiting (for its fall and its spoils), cracking, sinking, then open (PIX-339)
 stamps | once the courier's book has a page stamped: its places stamped, in the book's order: town,saltmere (PIX-321)
