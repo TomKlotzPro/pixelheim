@@ -1827,6 +1827,42 @@
       "quest": true,
       "description": "A pair of good boots from a burnt stead in the Ash Fields, scorched at the toes and laced very tight."
     },
+    "oak_letter": {
+      "name": "Letter in the Oak",
+      "category": "misc",
+      "sprite": "letter",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "Folded small and sealed with candle wax. It smells strongly of cheese. It isn't addressed to you."
+    },
+    "mermaid_comb": {
+      "name": "Mermaid's Comb",
+      "category": "misc",
+      "sprite": "brooch",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "A comb of polished shell with a long green hair caught in it. Seaweed. Probably."
+    },
+    "watchword": {
+      "name": "The Old Watchword",
+      "category": "misc",
+      "sprite": "letter",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "A scrap of Greyhold's duty roster in Captain Hale's hand: the day's word, underlined twice."
+    },
+    "wisp_jar": {
+      "name": "Wisp in a Jar",
+      "category": "misc",
+      "sprite": "potion_green",
+      "weight": 1,
+      "value": 0,
+      "quest": true,
+      "description": "A pickling jar with a will-o'-the-wisp inside, bumping the glass and glaring. It's fading. Hurry."
+    },
     "kings_signet": {
       "name": "King's Signet",
       "category": "apparel",

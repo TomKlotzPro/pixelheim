@@ -1006,6 +1006,12 @@ func _build_hud() -> void:
 		if size.y > size.x:
 			hud.hint.call_deferred("turn")
 	GameState.settlers_changed.connect(folk.respawn)
+	# A find kept for a quest lies out once its giver's ask is taken (PIX-584).
+	# shortcut: only the hero's own map draws it now, a map drawn beside it on
+	# its next drawing; upgrade when a giver asks for a find over the line.
+	GameState.dialogue_closed.connect(func(_who: String) -> void:
+		if view != null:
+			view.show_finds())
 	# The quill by the clock writes as a moment is saved (PIX-302 step 4).
 	GameState.saved.connect(hud.on_saved)
 

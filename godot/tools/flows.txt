@@ -1035,11 +1035,12 @@ look-vault | --map vault_3 | map=vault_3 dressed=vault:armour\d+,banners\d+,rugs
 # marsh's ground: patches never grow on a road; the Undermountain's cave
 # filled with rock, PIX-257, dealt the ash's ground again; so did the
 # Ash's wandering east edge, PIX-431; the marsh's by its patches redrawn as
-# blobs, PIX-555; and the ash's again by the ridge's broken face at
-# Blackiron's line, PIX-571.)
-patches | --map overworld --day 2 | day=2 patches=14,37;21,49;30,48;45,26;58,19;63,39;66,52;75,45 | gathering field
-regrown | --map overworld --day 3 | day=3 patches=4,16;19,51;22,36;22,60;77,44;79,53;86,36 | gathering field
-forage | --map overworld --day 2 --at 75,46 --walk u | cell=\(75, 45\) day=2 patches=14,37;21,49;30,48;45,26;58,19;63,39;66,52 | gathering field
+# blobs, PIX-555; the ash's again by the ridge's broken face at
+# Blackiron's line, PIX-571; and the forest's by Odile and the oak's letter,
+# PIX-584.)
+patches | --map overworld --day 2 | day=2 patches=14,37;21,49;30,48;45,26;58,19;79,59;80,53;92,36 | gathering field
+regrown | --map overworld --day 3 | day=3 patches=4,16;19,51;22,36;22,60;68,44;83,48;88,55 | gathering field
+forage | --map overworld --day 2 --at 80,54 --walk u | cell=\(80, 53\) day=2 patches=14,37;21,49;30,48;45,26;58,19;79,59;92,36 | gathering field
 # The inn asks four Marsh Reeds (PIX-560): past the gate the line above the
 # dock names the marsh and the mark stands on a patch of reed ready today;
 # the map's page writes the marsh's name though it was never walked; and

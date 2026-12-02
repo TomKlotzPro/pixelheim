@@ -21,25 +21,25 @@ const PACK := 3
 ## guardian (`floor`).
 const STAGES := [
 	{"id": "town", "sweep": ["forest", "marsh"], "hunt": "", "quests": [
-		"slime_trouble", "cheese_run", "herbs_for_vex", "hildas_buckler", "wren_leather", "iva_reeds", "wren_apples", "iva_herbs", "wolf_watch"]},
+		"slime_trouble", "cheese_run", "herbs_for_vex", "hildas_buckler", "wren_leather", "iva_reeds", "wren_apples", "iva_herbs", "wolf_watch", "odile_letters"]},
 	{"id": "coast", "sweep": ["coast", "seacave"], "hunt": "tidecaller", "quests": [
-		"letter_wenna", "wenna_smugglers", "wenna_tidecaller", "brin_crabs", "brin_lens", "brin_oilskin", "ola_catch", "rook_captain", "pip_fish", "vex_glass", "sela_rum"]},
+		"letter_wenna", "wenna_smugglers", "wenna_tidecaller", "brin_crabs", "brin_lens", "brin_oilskin", "ola_catch", "rook_captain", "pip_fish", "vex_glass", "sela_rum", "ola_mermaid"]},
 	# The Ash's packs, and its burnt steads' keepsakes carried home (PIX-448).
 	{"id": "road", "sweep": [], "packs": ["ash_1", "ash_2"], "hunt": "", "quests": [
 		"ash_orcs", "wren_road", "iva_fever", "keepsake_bram", "keepsake_hilda", "keepsake_sela", "keepsake_vex", "keepsake_ana"]},
 	{"id": "mines", "sweep": ["mines", "shafts"], "hunt": "seam_warden", "quests": [
-		"letter_pell", "garrick_crew", "garrick_seam", "garrick_helm", "dagny_ore", "dagny_carts", "pell_canary", "hildas_ore", "bram_shaftcheese"]},
-	{"id": "deepwood", "sweep": ["deepwood"], "hunt": "", "quests": ["loras_lute", "tomas_golems", "mira_moss"]},
+		"letter_pell", "garrick_crew", "garrick_seam", "garrick_helm", "dagny_ore", "dagny_carts", "pell_canary", "hildas_ore", "bram_shaftcheese", "brann_goblin"]},
+	{"id": "deepwood", "sweep": ["deepwood"], "hunt": "", "quests": ["loras_lute", "tomas_golems", "mira_moss", "bertil_tree"]},
 	{"id": "castle", "sweep": ["castle", "cellars"], "hunt": "hollow_captain", "quests": [
-		"letter_hale", "ulla_turncoats", "ulla_captain", "teo_rest", "teo_steel", "fenwick_locket", "ana_badge"]},
+		"letter_hale", "ulla_turncoats", "ulla_captain", "teo_rest", "teo_steel", "fenwick_locket", "ana_badge", "mabel_watchword"]},
 	{"id": "frost", "sweep": ["frost", "icecave"], "hunt": "rimefang", "quests": [
-		"letter_aske", "aske_wolves", "aske_rimefang", "gunnar_strongbox", "gunnar_wagon", "linnea_lilies", "linnea_icefin", "linnea_hood", "mira_fur"]},
+		"letter_aske", "aske_wolves", "aske_rimefang", "gunnar_strongbox", "gunnar_wagon", "linnea_lilies", "linnea_icefin", "linnea_hood", "mira_fur", "gunnar_wail"]},
 	# The four keepsakes home: Maren's turn-in, and Mirelle's asks that wait
 	# on the relics (the vault's gems, the Deepwood's trolls).
 	{"id": "gate", "sweep": [], "hunt": "", "quests": ["maren_relics", "mirelle_vault", "mirelle_ink", "mirelle_caravan"]},
 	# Before the fifth letter, what's left of the Reach: the Ash's wyverns,
 	# the Mirefen (Gulp is posted at the Town), Loras's verse and horn.
-	{"id": "mire", "sweep": ["ash", "mire"], "hunt": "", "quests": ["loras_verse", "loras_horn"]},
+	{"id": "mire", "sweep": ["ash", "mire"], "hunt": "", "quests": ["loras_verse", "loras_horn", "pike_wisp"]},
 	# The fifth letter (PIX-253 step 8): up the mountain road to Morvax, and
 	# Maren's next ask after it, the Deepwood's troll.
 	{"id": "mountain", "sweep": ["road"], "hunt": "", "quests": ["letter_morvax", "troll_toll"]},
@@ -166,8 +166,9 @@ func model() -> Dictionary:
 		if stage.get("night", false):
 			_hold_the_square(hero)
 		for quest_id: String in stage["quests"]:
-			_earn(hero, int(Quests.by_id(quest_id)["reward"]["xp"]))
-			gold += int(Quests.by_id(quest_id)["reward"].get("gold", 0))
+			var reward := paid(Quests.by_id(quest_id))
+			_earn(hero, int(reward["xp"]))
+			gold += int(reward.get("gold", 0))
 		if stage["hunt"] != "":
 			var fighter := Hunts.fighter(stage["hunt"])
 			gold += int(fighter["gold"])
@@ -269,6 +270,25 @@ func _region_of(spawn: Dictionary) -> String:
 	if not maps.has(spawn["mapId"]):
 		maps[spawn["mapId"]] = MapData.load_by_id(spawn["mapId"])
 	return maps[spawn["mapId"]].region_at(Vector2i(spawn["x"], spawn["y"]))
+
+
+## What a quest can pay: its reward, or for one that ends in a choice
+## (PIX-192) each answer's, since the quest's own is then never paid
+## (Questing.choose).
+static func answers(quest: Dictionary) -> Array:
+	if not quest.has("choice"):
+		return [quest["reward"]]
+	return quest["choice"]["options"].map(func(option: Dictionary) -> Dictionary: return option["reward"])
+
+
+## What the model is paid for a quest: the answer that pays the most XP, so
+## its levels are the fastest a player can take.
+static func paid(quest: Dictionary) -> Dictionary:
+	var best: Dictionary = {}
+	for reward: Dictionary in answers(quest):
+		if best.is_empty() or int(reward.get("xp", 0)) > int(best.get("xp", 0)):
+			best = reward
+	return best
 
 
 func _earn(hero: HeroState, xp: int) -> void:

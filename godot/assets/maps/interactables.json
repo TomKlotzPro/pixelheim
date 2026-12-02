@@ -295,6 +295,62 @@
       "said": "A guard's badge on the last slab, the tower on it rubbed smooth by somebody's thumb."
     },
     {
+      "id": "oak_letter",
+      "quest": "odile_letters",
+      "mapId": "overworld",
+      "x": 76,
+      "y": 35,
+      "look": "glint",
+      "loot": {
+        "kind": "item",
+        "itemId": "oak_letter",
+        "qty": 1
+      },
+      "said": "A letter in the hollow of the oak, sealed with wax. It smells strongly of cheese. Only one man in Pixelheim smells of cheese."
+    },
+    {
+      "id": "rocks_comb",
+      "quest": "ola_mermaid",
+      "mapId": "saltmere",
+      "x": 11,
+      "y": 27,
+      "look": "glint",
+      "loot": {
+        "kind": "item",
+        "itemId": "mermaid_comb",
+        "qty": 1
+      },
+      "said": "Where the sand runs out: a shell comb, a wig of green weed, and a pair of very large boots. ROOK is burnt inside each one."
+    },
+    {
+      "id": "keep_watchword",
+      "quest": "mabel_watchword",
+      "mapId": "keep",
+      "x": 11,
+      "y": 8,
+      "look": "chest",
+      "loot": {
+        "kind": "item",
+        "itemId": "watchword",
+        "qty": 1
+      },
+      "said": "In Hale's chest, under the duty rosters: the last watchword, underlined twice. It reads \"Mabel's pies\"."
+    },
+    {
+      "id": "reeds_wisp",
+      "quest": "pike_wisp",
+      "mapId": "mirefen",
+      "x": 9,
+      "y": 9,
+      "look": "glint",
+      "loot": {
+        "kind": "item",
+        "itemId": "wisp_jar",
+        "qty": 1
+      },
+      "said": "A pickling jar in the reeds. Inside, a wisp bumps against the glass and glares at you. It's fading already."
+    },
+    {
       "id": "grotto_hoard",
       "mapId": "seacave_grotto",
       "x": 34,
