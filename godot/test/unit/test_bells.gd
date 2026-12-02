@@ -447,7 +447,7 @@ func test_the_dawn_and_the_collar_are_scenes_with_the_plans_words() -> void:
 	assert_string_contains(said.call(collar), "Corners. All corners.")
 	assert_string_contains(said.call(collar), "Morvax")
 	assert_string_contains(said.call(collar), "fountain")
-	var flown := collar.filter(func(step: Dictionary) -> bool: return step.get("name", "") == "fafnyr" and step.has("to_cell"))
+	var flown := collar.filter(func(step: Dictionary) -> bool: return step.get("name", "") == "fafnyr" and step.get("fly", false) and step.has("path"))
 	assert_eq(flown.size(), 1, "he flies home")
 	assert_true(Cutscene.STAGES.has("world"))
 

@@ -60,7 +60,7 @@ func build_prompt() -> void:
 
 func _chest_at(cell: Vector2i) -> Dictionary:
 	for chest: Dictionary in Interactables.chests_on(world.map.id):
-		if int(chest["x"]) == cell.x and int(chest["y"]) == cell.y:
+		if int(chest["x"]) == cell.x and int(chest["y"]) == cell.y and Interactables.lies_out(chest, GameState.progression.quests):
 			return chest
 	return {}
 
@@ -203,8 +203,11 @@ func interact() -> void:
 		# A trader out in the Reach (PIX-176) sells from their own pack.
 		var trader: String = beside["npc"].get("shop", "")
 		if trader != "" and not quest_word:
-			# They never reach talk(), so a beat met is said over the counter (PIX-443).
-			_open_stall(trader, Npcs.lines_when(beside["npc"].get("linesWhen", []), [""], world.folk.beats())[0])
+			# They never reach talk(), so a beat met is said over the counter (PIX-443),
+			# or else a choice made stays with them there (PIX-584: Brann's goblin,
+			# till his camp's awning, the later news, takes the counter).
+			var said: String = Npcs.lines_when(beside["npc"].get("linesWhen", []), [""], world.folk.beats())[0]
+			_open_stall(trader, said if said != "" else Quests.after_choice(beside["npc"]["id"], GameState.progression.quests))
 		elif at_stall and not quest_word:
 			# A keeper on the burnt square (PIX-146): Sela's tent takes a
 			# guest for the night, the others trade from their stalls.

@@ -786,12 +786,13 @@ static func object_at(grid: Dictionary, cell: Vector2i) -> int:
 ## planks along a river (PIX-235); only a span landing both ways alike
 ## falls back on its longer side, a square one crossing the water.
 static func span_axis(grid: Dictionary, cell: Vector2i) -> Vector2i:
-	# A pier's head (PIX-521): the end of a stem one cell wide, planks either
-	# side of it wider than the stem, so it runs across with them, whatever
-	# lands up the stem (a pier three wide all the way runs out from its bank).
-	if grid.get(cell + Vector2i.LEFT, "") in SPANS and grid.get(cell + Vector2i.RIGHT, "") in SPANS \
-			and grid.get(cell + Vector2i.UP, "") in SPANS and grid.get(cell + Vector2i.DOWN, "") not in SPANS \
-			and grid.get(cell + Vector2i(-1, -1), "") not in SPANS and grid.get(cell + Vector2i(1, -1), "") not in SPANS:
+	# A pier's head (PIX-521): the end of a stem (two cells wide since
+	# PIX-581, as the Reach's bridges), its row of planks wider than the
+	# stem's, so it runs across with them, whatever lands up the stem (a
+	# pier as wide all the way runs out from its bank).
+	var up := cell + Vector2i.UP
+	if grid.get(up, "") in SPANS and grid.get(cell + Vector2i.DOWN, "") not in SPANS \
+			and _run(grid, cell, Vector2i.LEFT, SPANS) + _run(grid, cell, Vector2i.RIGHT, SPANS) > _run(grid, up, Vector2i.LEFT, SPANS) + _run(grid, up, Vector2i.RIGHT, SPANS):
 		return Vector2i.RIGHT
 	var lands_across := _lands(grid, cell, Vector2i.LEFT) + _lands(grid, cell, Vector2i.RIGHT)
 	var lands_down := _lands(grid, cell, Vector2i.UP) + _lands(grid, cell, Vector2i.DOWN)

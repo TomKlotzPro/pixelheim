@@ -44,9 +44,6 @@ const LEAN_BACK := 3.0
 const LEAN_SKEW := 0.22
 ## Where a blow lands on a foe, from its feet: about its chest (the sparks).
 const SPARK_LIFT := Vector2(0, -12)
-## The hit stop on a blow, and the longer one on the blow that kills.
-const HIT_STOP := 0.035
-const KILL_STOP := 0.08
 ## Asleep (PIX-252): its idle played this much slower, a sleeper's breath.
 const SLEEP_BREATH := 0.35
 ## A foe on the hunt. Every foe (PIX-475) gives the chase up once it has
@@ -1139,7 +1136,21 @@ func _wander(delta: float) -> void:
 	if wander_time <= 0:
 		wander_time = randf_range(0.8, 2.0)
 		var dirs := [Vector2.ZERO, Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]
-		wander_dir = Packs.wander_dir(home, global_position, dirs.pick_random())
+		# Apart from the foes about and off a camp's fire and tent (PIX-589: a
+		# camp's crabs stood heaped, the lowest one's claws over the fire's
+		# ring; the top one's then over the tent's corner). Resting, it walks
+		# nowhere, so it asks no one: every foe on the map asked every other.
+		var others: Array[Vector2] = []
+		if not resting:
+			for foe: Node in get_tree().get_nodes_in_group("mobs"):
+				var other := foe as Enemy
+				if other != null and other != self and not other.dying:
+					others.append(other.global_position)
+			if world.view != null:
+				for cell: Vector2i in world.view.camps:
+					if world.view.camps[cell]["kind"] in ["fire", "camp", "beside"]:
+						others.append(MapView.center(cell))
+		wander_dir = Packs.wander_dir(home, global_position, dirs.pick_random(), others, wander_time * WANDER_SPEED)
 	# Wandered into a blocker's open strip (PIX-566: a slime stood in a
 	# camp's fire): the rest of this stretch back out of it, the dice
 	# thrown as ever.
@@ -1192,10 +1203,15 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	if blocked:
 		world.fx.float_text(Text.t("blocked"), global_position + Vector2(0, -26), Color(0.7, 0.85, 1.0))
 	Sound.play("hit_blocked" if blocked else "hit_crit" if crit else blow)
+	# A crit lands with a thud under its ring (PIX-583), as a kill does.
+	if crit and not blocked:
+		Sound.play("strike")
 	# Steel on armour throws sparks where the blow lands (PIX-225).
 	if Motes.sparks_off(String(fighter["id"])) and world.get("atmosphere") != null:
 		world.atmosphere.sparks(global_position + (from - global_position).normalized() * 6.0 + SPARK_LIFT)
-	knock = (global_position - from).normalized() * knock_push(fighter, not named.is_empty())
+	# Shoved by the blow's weight (PIX-583); the one that fells it carries
+	# its body instead (_drop).
+	knock = (global_position - from).normalized() * knock_push(fighter, not named.is_empty()) * Juice.shove(crit, blocked)
 	knock_left = KNOCK_TIME
 	_lose(damage, Color(1, 0.95, 0.85), crit)
 	# The blow that made it stand down (PIX-255) is no killing blow.
@@ -1216,10 +1232,11 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	if fell and Bestiary.fights_like_boss(fighter):
 		world.foes.boss_fell(self)
 	else:
-		world.camera_rig.hit_stop(KILL_STOP if fell else HIT_STOP)
-	world.camera_rig.shake(2.5 if fell or crit else 1.5, 0.1)
-	# The camera answers a crit or a killing blow with a little punch.
+		world.camera_rig.hit_stop(Juice.stop_seconds(crit, fell, blocked))
+	# The camera answers a crit or a killing blow with a little punch and a
+	# rock along the blow; a plain one leaves it be (PIX-583).
 	if fell or crit:
+		world.camera_rig.shake(2.5, 0.1, global_position - from)
 		world.camera_rig.punch(global_position - from)
 	# A blow binds a boss to the fight a while, whatever it was about to give
 	# up for (PIX-288).
@@ -1435,6 +1452,8 @@ func _die() -> void:
 ## The fall (or, stood down, lying down at last): out of the way, its bars
 ## gone, its death played, then the body dissolves.
 func lie_down() -> void:
+	# While its mask still says what would stop it.
+	_drop()
 	collision_layer = 0
 	collision_mask = 0
 	drawing.lie_down()
@@ -1450,12 +1469,38 @@ func lie_down() -> void:
 		_dissolve()
 
 
+## It hits the ground (PIX-583): what it was telling let go, so the sprite
+## is its own shape; then squashed on its feet for a blink, dust kicked up
+## round them, and carried Juice.FELL times a blow's shove the way the blow
+## that felled it went, unless something stands there. The picture alone
+## moves: the body stays where it fell (moved for real, every kill's frames
+## cost a twentieth more). None of it with reduced motion, nor for one
+## standing down.
+func _drop() -> void:
+	if stood_down:
+		return
+	_end_flinch()
+	drop_tell()
+	if GameState.settings.reduce_motion:
+		return
+	var carried := knock * KNOCK_TIME / 2.0 * Juice.FELL if knock_left > 0.0 else Vector2.ZERO
+	if carried != Vector2.ZERO and test_move(global_transform, carried):
+		carried = Vector2.ZERO
+	sprite.scale = rest_scale * Juice.DROP
+	sprite.position = rest_at + Vector2(0, Juice.FEET * rest_scale.y * (1.0 - Juice.DROP.y))
+	var spring := sprite.create_tween().set_parallel()
+	spring.tween_property(sprite, "scale", rest_scale, Juice.SPRING_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	spring.tween_property(sprite, "position", rest_at + carried.round(), Juice.SPRING_SECONDS).set_ease(Tween.EASE_OUT)
+	world.fx.dust(global_position)
+
+
 ## The last of it: the body dissolves pixel by pixel, what it leaves drifts
 ## off, and it's gone.
 func _dissolve() -> void:
 	var color := Juice.remains_color(Bestiary.family_of(fighter["id"]))
 	if world.get("atmosphere") != null:
-		world.atmosphere.remains(global_position + Vector2(0, -8), color)
+		# Where the body lies: carried from where it fell (_drop).
+		world.atmosphere.remains(global_position + sprite.position - rest_at + Vector2(0, -8), color)
 	drawing.dissolve()
 	Juice.dissolve(sprite, color).tween_callback(queue_free)
 

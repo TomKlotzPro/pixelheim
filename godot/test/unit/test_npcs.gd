@@ -20,10 +20,11 @@ func test_town_folk_follow_the_town_tier() -> void:
 
 
 func test_recruits_wait_in_the_wilds_until_they_settle() -> void:
+	# Bertil lives in the Deepwood (PIX-584): he stays when Loras goes.
 	var waiting := Npcs.on_map("deepwood", 1, [])
-	assert_eq(_ids(waiting), ["settler_loras"])
-	assert_eq(Vector2i(waiting[0]["x"], waiting[0]["y"]), Vector2i(6, 24))
-	assert_eq(_ids(Npcs.on_map("deepwood", 1, ["settler_loras"])), [])
+	assert_eq(_ids(waiting), ["deep_bertil", "settler_loras"])
+	assert_eq(Vector2i(waiting[1]["x"], waiting[1]["y"]), Vector2i(6, 24))
+	assert_eq(_ids(Npcs.on_map("deepwood", 1, ["settler_loras"])), ["deep_bertil"])
 	assert_has(_ids(Npcs.on_map("town", 1, ["settler_loras"])), "settler_loras")
 
 

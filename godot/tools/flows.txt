@@ -185,14 +185,17 @@ shop-sell-stack | --map town_shop shop --tab 1 --keys s,s,s,s,e,d,d,e | map=town
 shop-sell-junk | --map town_shop --wear iron_sword shop --tab 1 --keys e,e | map=town_shop open=shop_screen gold=521 | rooms trade screen
 shop-buy-back | --map town_shop shop --tab 1 --keys s,s,s,s,z,e,a,e | map=town_shop open=shop_screen gold=500 | rooms trade screen
 # A night at the inn: paid for, and woken at six (PIX-246).
-sleep | --map town_inn night sleep | map=town_inn gold=20 clock=06:00 | rooms night
+# The night's dream plays on a place of its own (PIX-577): passed, the hero is
+# back by the bed, the inn drawn again round them, the world running.
+sleep | --map town_inn night sleep | map=town_inn cell=\(2, 3\) gold=20 paused=false open=none clock=06:00 | rooms night story
 # The quill by the clock (PIX-302 step 4): it writes as a moment is saved
 # (the nook chest opened), never for the quiet saves (the boot's, the
 # autosave's a few seconds after the hero walks: saves made, no quill),
-# and says "Saved" under it after a night at the inn.
+# and says "Saved" under it after a night at the inn (the night's save, then
+# the one made as the night's dream closes, PIX-577: the flow counts both).
 saved-quill | --map town chest | quill=1/[0-9]+ | town save screen
 saved-quiet | --map town --walk d,d,d --wait 3.5 | quill=0/[3-9] | town save screen
-saved-sleep | --map town_inn night sleep | quill=1/[0-9]+ slept | rooms night save screen
+saved-sleep | --map town_inn night sleep | quill=2/[0-9]+ | rooms night save screen
 # The pause menu says under its title when the game last saved (PIX-302
 # step 4), the seconds running on while it's open, in English and French.
 pause-saved | --map town pause --wait 3 --lang en | open=pause_screen pauseline=Saved [0-9]+ s ago | screen save
@@ -1030,18 +1033,21 @@ pool-room | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool
 look-shafts | --map shafts_gallery | map=shafts_gallery dressed=mine:.*props\d+,rail\d+ | dungeon
 look-cellars | --map cellars_crypt | map=cellars_crypt dressed=crypt:bones\d+,.*niches\d+,webs\d+ | dungeon
 look-icecave | --map icecave | map=icecave dressed=ice | dungeon
-look-vault | --map vault_3 | map=vault_3 dressed=vault:banners\d+,rugs\d+ | dungeon
+# The kings' urns and suits of armour where a cellar's barrels and pots
+# stood (PIX-582).
+look-vault | --map vault_3 | map=vault_3 dressed=vault:armour\d+,banners\d+,rugs\d+,urns\d+ | dungeon
 # What grows on the ground moves with the days (PIX-250): two days, two
 # sets of cells, and one of the first day's picked as the hero steps on it.
 # (The roads to the ways on, PIX-269, took some of the ash's and the
 # marsh's ground: patches never grow on a road; the Undermountain's cave
 # filled with rock, PIX-257, dealt the ash's ground again; so did the
 # Ash's wandering east edge, PIX-431; the marsh's by its patches redrawn as
-# blobs, PIX-555; and the ash's again by the ridge's broken face at
-# Blackiron's line, PIX-571.)
-patches | --map overworld --day 2 | day=2 patches=14,37;21,49;30,48;45,26;58,19;63,39;66,52;75,45 | gathering field
-regrown | --map overworld --day 3 | day=3 patches=4,16;19,51;22,36;22,60;77,44;79,53;86,36 | gathering field
-forage | --map overworld --day 2 --at 75,46 --walk u | cell=\(75, 45\) day=2 patches=14,37;21,49;30,48;45,26;58,19;63,39;66,52 | gathering field
+# blobs, PIX-555; the ash's again by the ridge's broken face at
+# Blackiron's line, PIX-571; and the forest's by Odile and the oak's letter,
+# PIX-584.)
+patches | --map overworld --day 2 | day=2 patches=14,37;21,49;30,48;45,26;58,19;79,59;80,53;92,36 | gathering field
+regrown | --map overworld --day 3 | day=3 patches=4,16;19,51;22,36;22,60;68,44;83,48;88,55 | gathering field
+forage | --map overworld --day 2 --at 80,54 --walk u | cell=\(80, 53\) day=2 patches=14,37;21,49;30,48;45,26;58,19;79,59;92,36 | gathering field
 # The inn asks four Marsh Reeds (PIX-560): past the gate the line above the
 # dock names the marsh and the mark stands on a patch of reed ready today;
 # the map's page writes the marsh's name though it was never walked; and

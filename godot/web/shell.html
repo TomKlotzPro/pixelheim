@@ -282,7 +282,7 @@ function alive() {
 	let lineAt = 0;
 	let lineBefore = '';
 
-	// A small stepped glow, the way the game draws light (StoryVillage.glow_texture).
+	// A small stepped glow, the way the game draws light (Lights.glow_texture).
 	function glowSprite(radius, rgb, peak, steps) {
 		const sprite = document.createElement('canvas');
 		sprite.width = sprite.height = radius * 2;

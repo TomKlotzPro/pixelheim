@@ -1434,6 +1434,10 @@ msgid "Come home, you proud old goat. Nobody's angry. I'm angry, but come home a
 msgstr "Come home, you proud old goat. Nobody's angry. I'm angry, but come home anyway. The stew's on. - M."
 
 #: assets/data/progression.json
+msgid "Down she came. The door was only painted on - Loras, on a bet. Good beams, though. Here's your share."
+msgstr "Down she came. The door was only painted on - Loras, on a bet. Good beams, though. Here's your share."
+
+#: assets/data/progression.json
 msgid "Fafnyr rears up over the square - the air shimmers with heat!"
 msgstr "Fafnyr rears up over the square - the air shimmers with heat!"
 

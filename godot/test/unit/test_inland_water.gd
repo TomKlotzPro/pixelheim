@@ -208,14 +208,15 @@ func test_the_sea_breaks_on_what_juts_into_it() -> void:
 	var mask := _mask(saltmere.grid, saltmere.size, "saltmere")
 	var surf := func(cell: Vector2i) -> float: return mask.get_pixelv(cell).b
 	assert_gte(surf.call(Vector2i(5, 26)), PunyTerrain.ROCK_SURF - 0.01, "the west headland's foot")
-	for cell: Vector2i in [Vector2i(30, 27), Vector2i(32, 27)]:
+	for cell: Vector2i in [Vector2i(30, 27), Vector2i(33, 28)]:
 		assert_gte(surf.call(cell), PunyTerrain.POST_SURF - 0.01, "round the jetty's posts: %s" % cell)
 	assert_gt(surf.call(Vector2i(37, 30)), 0.5, "the point's tip")
 	assert_gt(surf.call(Vector2i(36, 30)), 0.3, "its flank")
 	assert_lt(surf.call(Vector2i(17, 21)), 0.1, "a cove laps")
 	assert_eq(surf.call(Vector2i(20, 31)), 0.0, "the open sea")
-	assert_eq(_code(mask, Vector2i(31, 27)), PunyTerrain.SPAN_BIT, "the jetty spans the sea: its posts")
-	assert_eq(surf.call(Vector2i(31, 27)), 0.0)
+	for cell: Vector2i in [Vector2i(31, 27), Vector2i(32, 28)]:
+		assert_eq(_code(mask, cell), PunyTerrain.SPAN_BIT, "the jetty spans the sea: its posts, at %s" % cell)
+		assert_eq(surf.call(cell), 0.0)
 	assert_eq(PunyTerrain.water_near(mask, Vector2i(33, 30), 8), "", "and the sea is still no inland water")
 	# region_tint reads a sea over BEACH_SURF as a rock's steep foot, its
 	# waterline at the cell's edge: never a beach's, however open.
@@ -346,18 +347,21 @@ func test_a_bank_can_be_drawn_inside_its_waters_cells() -> void:
 					for x in range(-1, 2):
 						assert_false(dry.call(Vector2i(x, y)), "%s %s is deep and touches land" % [map_id, cell])
 			# Three cells thick at the least (test_water_is_drawn_between_its_banks),
-			# but for the river's head by the Deepwood (PIX-571): it narrows to a
-			# point between rock, two cells thick, pale shallows where it gives
-			# out, and no one can stand beside it.
-			if map_id != "frostgate" and not (map_id == "overworld" and RIVER_HEAD.has_point(cell)):
+			# but for the river's head by the Deepwood (PIX-571) and its west end
+			# by the Mirefen (PIX-587): each narrows to a point between rock, two
+			# cells thick, pale shallows where it gives out, and no one can stand
+			# beside it.
+			if map_id != "frostgate" and not (map_id == "overworld" and (RIVER_HEAD.has_point(cell) or RIVER_END.has_point(cell))):
 				for way: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN]:
 					if dry.call(-way):
 						assert_false(dry.call(way) or dry.call(way * 2), "%s %s is under three cells thick" % [map_id, cell])
 	assert_gt(seen, 30, "every map on disk")
 
 
-## The cells of the Reach's river head that lie two thick (the test above).
+## The cells of the Reach's river head, and of its west end, that lie two
+## thick (the test above).
 const RIVER_HEAD := Rect2i(91, 29, 3, 2)
+const RIVER_END := Rect2i(2, 29, 3, 2)
 
 
 ## The shader's own sums done here on a small mask (`_in_water`, its lines

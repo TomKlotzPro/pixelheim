@@ -16,7 +16,8 @@
 # quick looks at the branch's diff against origin/main: its commits since the
 # two parted, what isn't committed yet and new files. It runs
 # - the release, catalogue and README layout checks (python, a second; the
-#   tools' own tests too when godot/tools/*.py or the export presets changed);
+#   tools' own tests too when godot/tools/*.py, the export presets or a
+#   workflow in .claude/workflows/ changed);
 # - the import, only when the diff touches art, sound, fonts, scripts,
 #   shaders, scenes or tests (the data's JSON is read as it is), or a pull
 #   or a rebase changed some since check.sh last imported;
@@ -302,6 +303,8 @@ pick() {
 	# A .uid or .import goes with its file.
 	file=${file%.uid}
 	file=${file%.import}
+	# The playtest workflow's test is a tool's (test_playtest_workflow.py).
+	[[ $file == .claude/workflows/* ]] && python_tests=1
 	if [[ $file != godot/* ]]; then
 		why="outside the game: no flow"
 		return

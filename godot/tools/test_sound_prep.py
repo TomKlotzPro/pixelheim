@@ -63,7 +63,8 @@ class SoundPrepTest(unittest.TestCase):
 
     def test_footsteps_fill_every_ground(self):
         steps = set(self.audio["steps"].values())
-        self.assertEqual(len(steps), 8)
+        # PIX-585: planks over water (a bridge, a jetty) are the ninth.
+        self.assertEqual(len(steps), 9)
         for event in steps:
             sources = self.manifest["events"].get(event, [])
             sources = self.manifest["events"][sources] if isinstance(sources, str) else sources

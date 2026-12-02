@@ -853,7 +853,7 @@
             "line": "Ha! Fair's fair. Spend it somewhere loud.",
             "reward": {
               "gold": 240,
-              "xp": 30
+              "xp": 20
             },
             "after": "Business is good. Don't ask which business."
           },
@@ -863,7 +863,7 @@
             "line": "Honest. Me. Brin's buying the drinks, and Ola says you're to have her best pearl.",
             "reward": {
               "gold": 60,
-              "xp": 100,
+              "xp": 25,
               "itemId": "pearl"
             },
             "after": "Honest work's slower. The beer tastes better, though."
@@ -1276,6 +1276,231 @@
       "accepted": "Yeti fur and a frost lily, woven at a cauldron. A Frostweave hood, for my brother. Please.",
       "completed": "He'll come home with his ears. Thank you. Take a lily - they only bloom up here.",
       "opensAfter": "linnea_icefin"
+    },
+    {
+      "id": "odile_letters",
+      "about": "PIX-584: each region's side story, told by one of its people, with a twist or a choice: the Reach's (Odile's letters), Saltmere's (Ola's mermaid), Blackiron's (Brann's goblin), the Deepwood's (Bertil's oak), Greyhold's (Mabel's watchword), the Frostgate's (Gunnar's wail) and the Mirefen's (Pike's wisp). Built from the kinds every quest has; a chest's `said` or the hand-in tells the twist, `choice` asks it. The side_stories feature reports them (side=) and plays them in its flows.",
+      "giver": "reach_odile",
+      "name": "Letters in the Old Oak",
+      "brief": "Someone leaves Odile unsigned letters in an old oak at the forest's edge. She wants this week's.",
+      "objective": {
+        "kind": "deliver",
+        "itemId": "oak_letter",
+        "count": 1,
+        "label": "Letter fetched"
+      },
+      "reward": {
+        "gold": 45,
+        "xp": 10
+      },
+      "where": "In the hollow of an old oak, at the forest's edge east of the gate.",
+      "accepted": "The old oak at the forest's edge, east of the gate. Bring me this week's letter. And don't read it. Much.",
+      "completed": "He wrote again. I knew he would.",
+      "opensAfter": "relics_taken",
+      "choice": {
+        "prompt": [
+          "(She reads it, and goes pink.) \"Your eyes are like two good cheeses.\" Nobody's ever said that to me.",
+          "You know who wrote it. Your face is doing a thing. Tell me?"
+        ],
+        "options": [
+          {
+            "id": "tell",
+            "label": "Tell her it's Bram",
+            "line": "BRAM? Bram who leans on his fence and judges bread? ...He does have lovely hands. I'm going to go and see him.",
+            "reward": {
+              "gold": 25,
+              "xp": 10
+            },
+            "after": "Bram and I walk out on Sundays now. He talks about cheese. I let him."
+          },
+          {
+            "id": "keep",
+            "label": "Keep his secret",
+            "line": "Then I'll write back, and leave it in the oak. Whoever he is, he's hopeless, and I like him.",
+            "reward": {
+              "gold": 60,
+              "xp": 5
+            },
+            "after": "Another letter today. My hair is \"like a good crust\". He's getting better at this."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ola_mermaid",
+      "giver": "saltmere_ola",
+      "name": "The Saltmere Mermaid",
+      "brief": "Ola swears a mermaid sings off the south-west point at night. Brin says it's seals. She wants proof.",
+      "objective": {
+        "kind": "deliver",
+        "itemId": "mermaid_comb",
+        "count": 1,
+        "label": "Proof found"
+      },
+      "reward": {
+        "gold": 70,
+        "xp": 10
+      },
+      "where": "On the point where the sand runs out, south-west of the harbour.",
+      "accepted": "The point south-west, where the sand runs out. Something sings there at night. Bring me proof it isn't seals.",
+      "completed": "A comb, a weed wig and Rook's boots. Rook is my mermaid. Forty nights I've sat up for that voice. Don't you dare tell him."
+    },
+    {
+      "id": "brann_goblin",
+      "giver": "mines_brann",
+      "name": "Help Wanted",
+      "brief": "Goblin diggers keep raiding Brann's stores. He wants three of them seen off.",
+      "objective": {
+        "kind": "kill",
+        "monsterId": "goblin_digger",
+        "count": 3,
+        "label": "Goblin diggers seen off"
+      },
+      "reward": {
+        "gold": 80,
+        "xp": 15
+      },
+      "accepted": "Three of the goblin diggers on the slopes. They raid my stores by night. They take the biscuits. Nobody takes the biscuits.",
+      "completed": "The stores are safe. Thank you.",
+      "choice": {
+        "prompt": [
+          "The stores are safe. Except one goblin's still here. He's sat on my crates, holding a sign.",
+          "It says WANT JOB. DIG GOOD. He's spelled both right. Do I hire him?"
+        ],
+        "options": [
+          {
+            "id": "hire",
+            "label": "Give him a job",
+            "line": "Hired. Says his name's Snikt. He's outdug Garrick's crew by lunch, and now he wants a hat.",
+            "reward": {
+              "gold": 40,
+              "xp": 12
+            },
+            "after": "Snikt's the best digger in the valley. He's asked for a raise. In biscuits."
+          },
+          {
+            "id": "chase",
+            "label": "Send him packing",
+            "line": "Off he goes. He's taken a pickaxe with him. And my lunch. Fair's fair, I suppose.",
+            "reward": {
+              "gold": 120,
+              "xp": 5
+            },
+            "after": "No goblins in the stores since. I miss the sign, a bit. It was very good spelling."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bertil_tree",
+      "giver": "deep_bertil",
+      "name": "The Tree With a Door",
+      "brief": "Bertil wants the old oak past the Deepwood's pond for Pixelheim's beams, but trolls nap on its roots.",
+      "objective": {
+        "kind": "kill",
+        "monsterId": "troll",
+        "count": 2,
+        "label": "Trolls moved along"
+      },
+      "reward": {
+        "gold": 90,
+        "xp": 20
+      },
+      "accepted": "Two of the trolls that nap on my oak's roots. Move them along, any way you like, and she's mine.",
+      "completed": "Trolls gone. Now for my oak.",
+      "opensAfter": "letter_pell",
+      "choice": {
+        "prompt": [
+          "Trolls gone. I went to fell her this morning, and there's a little door in her roots. With a knocker. And a mat.",
+          "Somebody lives in my tree. Pixelheim needs beams. Do I cut her down?"
+        ],
+        "options": [
+          {
+            "id": "spare",
+            "label": "Leave the tree be",
+            "line": "Right. Beams can come from somewhere else. I knocked, you know. A small voice said \"Not today, thank you.\"",
+            "reward": {
+              "gold": 40,
+              "xp": 15
+            },
+            "after": "I knock on the little door now and then. Today it said \"Still no.\" Polite, whoever it is."
+          },
+          {
+            "id": "fell",
+            "label": "Fell her for Pixelheim",
+            "line": "Down she came. The door was only painted on - Loras, on a bet. Good beams, though. Here's your share.",
+            "reward": {
+              "gold": 160,
+              "xp": 8
+            },
+            "after": "Loras owes me a tree. He's offered me a song instead. I've told him where he can put his song."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mabel_watchword",
+      "giver": "greyhold_mabel",
+      "name": "The Watchword",
+      "brief": "A hollow guard on Greyhold's postern turns Mabel's cart away. He wants the old watchword.",
+      "objective": {
+        "kind": "deliver",
+        "itemId": "watchword",
+        "count": 1,
+        "label": "Watchword found"
+      },
+      "reward": {
+        "gold": 100,
+        "xp": 35
+      },
+      "where": "In Captain Hale's hall, in the keep.",
+      "accepted": "A dead guard on the postern won't let my cart in without the watchword. Hale kept the words in his hall. Find me the last one.",
+      "completed": "\"Mabel's pies.\" The watchword was my gran's pies. He's waited all these years for one. Well. I can bake.",
+      "opensAfter": "letter_hale"
+    },
+    {
+      "id": "gunnar_wail",
+      "giver": "frost_gunnar",
+      "name": "A Wail on the Pass",
+      "brief": "Something wails on the pass every night, and Gunnar's drivers won't sleep. He blames the wendigos.",
+      "objective": {
+        "kind": "kill",
+        "monsterId": "wendigo",
+        "count": 2,
+        "label": "Wendigos quietened"
+      },
+      "reward": {
+        "gold": 150,
+        "xp": 45
+      },
+      "accepted": "Every night, a wail fit to curdle milk, and the drivers won't sleep. Wendigos, I'd bet. Quiet two of them.",
+      "completed": "Two down, and... (A long, sad wail.) Hang on. That's Bergit. She sings at the moon. Twenty years, and I never knew."
+    },
+    {
+      "id": "pike_wisp",
+      "giver": "mire_pike",
+      "name": "A Light for the Ferry",
+      "brief": "Old Pike wants a wisp in a jar to light his ferry through the fog. Caught wisps fade fast.",
+      "objective": {
+        "kind": "deliver",
+        "itemId": "wisp_jar",
+        "count": 1,
+        "label": "Wisp brought"
+      },
+      "reward": {
+        "gold": 130,
+        "xp": 45
+      },
+      "where": "In a jar in the Mirefen's north-west reeds.",
+      "accepted": "I left a jar in the north-west reeds last night. There's a wisp in it now. Bring it quick, before it fades.",
+      "completed": "There she is. (He holds the jar up to the fog.) Now the lost will follow her light to me, not to that bridge. Business!",
+      "opensAfter": "letter_aske",
+      "timed": {
+        "seconds": 20,
+        "clock": "Pike's wisp",
+        "start": "The wisp blinks crossly in its jar, already fading. Get it to Pike in %d seconds.",
+        "lapse": "The wisp winks out of the jar and drifts back to the north-west reeds, sulking. Fetch it again."
+      }
     },
     {
       "id": "keepsake_bram",

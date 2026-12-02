@@ -82,6 +82,9 @@
         "I saw a wolf take a whole cheese wheel off a traveler once. Rolled it away and everything.",
         "Me? Climb the mountain? I have a perfectly good fence to lean on right here."
       ],
+      "linesWhen": [
+        {"when": {"kind": "questDone", "questId": "odile_letters"}, "lines": ["I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend.", "Me? Climb the mountain? I have a perfectly good fence to lean on right here."]}
+      ],
       "minTownTier": 0,
       "prologue": {
         "x": 62,
@@ -361,7 +364,8 @@
       ],
       "linesWhen": [
         {"when": {"kind": "chosen"}, "lines": ["A dragon flew over with somebody's letter in his teeth. The gulls have never been so polite.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]},
-        {"when": {"kind": "hunted", "named": "tidecaller"}, "lines": ["The sea's in a better mood since you went down that cave. Three fish this morning, and only the one boot.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]}
+        {"when": {"kind": "hunted", "named": "tidecaller"}, "lines": ["The sea's in a better mood since you went down that cave. Three fish this morning, and only the one boot.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]},
+        {"when": {"kind": "questDone", "questId": "ola_mermaid"}, "lines": ["I still sit up nights. Not for the mermaid. For the singing. Not a word to him.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]}
       ]
     },
     {
@@ -378,7 +382,8 @@
       ],
       "linesWhen": [
         {"when": {"kind": "project", "projectId": "waystation_saltmere"}, "lines": ["That lamp on the road has cost me a good dark night's work. I've written to complain."]},
-        {"when": {"kind": "questDone", "questId": "rook_captain"}, "lines": ["The captain's gone, and nobody's counting what isn't his. I've taken that up. Honest work."]}
+        {"when": {"kind": "questDone", "questId": "rook_captain"}, "lines": ["The captain's gone, and nobody's counting what isn't his. I've taken that up. Honest work."]},
+        {"when": {"kind": "questDone", "questId": "ola_mermaid"}, "lines": ["Somebody took my comb off the south-west point. The seals miss me, I'll have you know.", "Don't look at me like that. I'm the honest kind of smuggler. I only rob other smugglers."]}
       ]
     },
     {
@@ -446,6 +451,7 @@
       ],
       "linesWhen": [
         {"when": {"kind": "hub", "place": "frostgate", "step": 3}, "lines": ["A lodge with a fire in it, on the Frostgate! The horses chose well, and I'll hear no more about it."]},
+        {"when": {"kind": "questDone", "questId": "gunnar_wail"}, "lines": ["Bergit still sings at the moon. The drivers sleep through it now. One of them hums along.", "The yetis took the strongbox and left the furs. Even they know what's worth stealing."]},
         {"when": {"kind": "hunted", "named": "rimefang"}, "lines": ["Rimefang's gone and the down wagon's still stuck. I'd really hoped that was Rimefang."]}
       ],
       "shop": "caravan"
@@ -512,7 +518,53 @@
         "I sell what keeps soldiers alive."
       ],
       "linesWhen": [
-        {"when": {"kind": "hub", "place": "greyhold", "step": 3}, "lines": ["I still sell what keeps soldiers alive. Now there's a queue for it."]}
+        {"when": {"kind": "hub", "place": "greyhold", "step": 3}, "lines": ["I still sell what keeps soldiers alive. Now there's a queue for it."]},
+        {"when": {"kind": "questDone", "questId": "mabel_watchword"}, "lines": ["I left a pie on the postern step. Gone by morning, plate washed. My cart goes in now."]}
+      ]
+    },
+    {
+      "id": "reach_odile",
+      "about": "PIX-584: the Reach's side story (odile_letters), by the river road above the village's fields (clear of every age's farmland and of the packs' camps).",
+      "mapId": "overworld",
+      "x": 40,
+      "y": 34,
+      "sprite": "odile",
+      "name": "Odile the Goose-girl",
+      "wander": false,
+      "lines": [
+        "My geese are down on the river. The big one's Duchess. She's bitten a knight.",
+        "Somebody leaves me letters in the old oak by the forest. Unsigned. Every week. I've read them all twice."
+      ]
+    },
+    {
+      "id": "deep_bertil",
+      "about": "PIX-584: the Deepwood's side story (bertil_tree), in the clearing by the way in from the Reach, out of the trolls' reach.",
+      "mapId": "deepwood",
+      "x": 9,
+      "y": 5,
+      "sprite": "bertil",
+      "name": "Bertil the Woodcutter",
+      "wander": false,
+      "lines": [
+        "Bertil. Woodcutter. I've felled every tree in this wood but one, and she's the one Pixelheim needs.",
+        "The old oak past the pond, by the trolls' camp. Beams in her for ten houses. If the trolls would ever get up off her roots."
+      ]
+    },
+    {
+      "id": "mire_pike",
+      "about": "PIX-584: the Mirefen's side story (pike_wisp), at the east end of the bridge that took his trade.",
+      "mapId": "mirefen",
+      "x": 27,
+      "y": 26,
+      "sprite": "pike",
+      "name": "Old Pike the Ferryman",
+      "wander": false,
+      "lines": [
+        "Ferry? Ferry across? ...Nobody's taken my ferry since they built that bridge. Forty years.",
+        "The fog's thick tonight. It's thick every night. A man could use a light."
+      ],
+      "linesWhen": [
+        {"when": {"kind": "questDone", "questId": "pike_wisp"}, "lines": ["Three fares this week! They followed the light. Two were going the other way, but a fare's a fare.", "The fog's thick tonight. It's thick every night. Lucky I've got a light."]}
       ]
     },
     {

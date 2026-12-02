@@ -38,15 +38,39 @@ static func tiles(key: String) -> float:
 	return float(rules()[key]) * TILE
 
 
+## How near a wandering foe comes to another, or to a camp's fire (PIX-589:
+## a camp's three crabs, hemmed in on the sand by their fire and the sea,
+## stood on two cells, the lowest one's claws over the fire's ring): nearer
+## than CROWD it walks away from it, and no walk passes within AHEAD of one
+## ahead of it.
+const CROWD := 12.0
+const AHEAD := 1.5 * TILE
+
+
 ## Which way to wander: the pick, unless the monster has strayed past its
-## leash, then straight back toward home.
-static func wander_dir(home: Vector2, at: Vector2, pick: Vector2) -> Vector2:
+## leash, then straight back toward home; or straight away from one of
+## `others` (the foes about, the fires) it stands on, or nowhere if the
+## walk, `reach` long, would pass by one ahead.
+static func wander_dir(home: Vector2, at: Vector2, pick: Vector2, others: Array[Vector2] = [], reach := 0.0) -> Vector2:
 	var back := home - at
-	if back.length() <= tiles("wanderTiles"):
-		return pick
-	if absf(back.x) >= absf(back.y):
-		return Vector2(signf(back.x), 0)
-	return Vector2(0, signf(back.y))
+	if back.length() > tiles("wanderTiles"):
+		return _straight(back)
+	for other in others:
+		var off := other - at
+		if off.length() < CROWD:
+			return pick if off == Vector2.ZERO else -_straight(off)
+		# Ahead, and by the walk: how far it lies from the walk's nearest point.
+		var along := off.dot(pick)
+		if along > 0.0 and (off - pick * minf(along, reach)).length() < AHEAD:
+			return Vector2.ZERO
+	return pick
+
+
+## The straight step (across or down) nearest `along`.
+static func _straight(along: Vector2) -> Vector2:
+	if absf(along.x) >= absf(along.y):
+		return Vector2(signf(along.x), 0)
+	return Vector2(0, signf(along.y))
 
 
 ## Close enough to notice (the line of sight and the screen are the world's).
