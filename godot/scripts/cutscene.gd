@@ -25,6 +25,8 @@ const VIEW := Vector2(1280, 720)
 const BAR := 76
 ## Seconds per letter as a caption types itself out.
 const TYPE_S := 0.035
+## The least a line stands whole once it has typed itself out (s).
+const WHOLE_S := 1.2
 ## What a step can be.
 const KINDS := ["stage", "fade", "caption", "card", "tint", "ash", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "sky", "glow", "sound", "dream"]
 ## The longest a scene holds its frame for its theme's pack (the web's,
@@ -143,11 +145,6 @@ func _open() -> void:
 		add_child(bar)
 		if not top:
 			lower = bar
-	caption = UiStyle.label("", UiStyle.reading(18), UiStyle.CREAM, Vector2(90, VIEW.y - BAR + 26))
-	caption.custom_minimum_size = Vector2(VIEW.x - 180, 0)
-	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(caption)
 	var skip := UiStyle.hints(["{key:interact}", "next", "Esc", "skip"], true)
 	add_child(skip)
 	# From the right edge: French's « Échap passer » ran to the screen's.
@@ -158,6 +155,14 @@ func _open() -> void:
 	add_child(front)
 	black = _sheet(Color.BLACK)
 	add_child(black)
+	# Over the black (PIX-594): a line is read through the cuts after it,
+	# and a dream's waking line through the fade that ends it; under it,
+	# « ...et d' » was all the dark left of Hilda's hammer.
+	caption = UiStyle.label("", UiStyle.reading(18), UiStyle.CREAM, Vector2(90, VIEW.y - BAR + 26))
+	caption.custom_minimum_size = Vector2(VIEW.x - 180, 0)
+	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(caption)
 	# Every control of the scene lets the mouse through, so a click went to
 	# the title's planks under the opening: a second opening, two hero
 	# creations (crash hunt, 2026-11-16). This one takes it, and moves on as
@@ -215,10 +220,15 @@ func _play() -> void:
 			await _until(float(step["t"]), step["kind"] in ["caption", "logo", "credits"])
 			if finished:
 				return
+		if step["kind"] == "caption":
+			await _read_out()
+			if finished:
+				return
 		# What follows a timed step untimed is due with it: while a line is
 		# passed the clock still stands at the line left.
 		_due = float(step.get("t", _due if _passing else maxf(_due, clock)))
 		await _run(step)
+	await _read_out()
 	finish()
 
 
@@ -233,17 +243,35 @@ func _until(t: float, line: bool) -> void:
 			Sound.seek_theme(t)
 		return
 	while clock < t and not finished:
-		# E on a line still typing shows it whole; the next one passes it
-		# (PIX-513, the talk's rule).
-		if advance:
-			advance = false
-			if _typing != null and _typing.is_running():
-				_typing.kill()
-				caption.visible_ratio = 1.0
-			else:
-				_passing = true
-				await _until(t, line)
-				return
+		if _passes():
+			# Passed, the line is gone: the next waits for none of it.
+			_passing = true
+			_line_until = 0.0
+			caption.text = ""
+			await _until(t, line)
+			return
+		await get_tree().process_frame
+
+
+## E taken while a timed line is up: whether it passes the line. On one
+## still typing it only shows it whole; the next press passes it (PIX-513,
+## the talk's rule).
+func _passes() -> bool:
+	if not advance:
+		return false
+	advance = false
+	if _typing != null and _typing.is_running():
+		_typing.kill()
+		caption.visible_ratio = 1.0
+		return false
+	return true
+
+
+## Waits out the timed line still up (PIX-594): what takes its place, the
+## next line or the scene's end, comes once it was typed and read, however
+## long its words are in the player's language. E passes it, as ever.
+func _read_out() -> void:
+	while clock < _line_until and not finished and not _passes():
 		await get_tree().process_frame
 
 
@@ -400,8 +428,16 @@ func _fade(alpha: float, seconds: float) -> void:
 	await fade.finished
 
 
+## How long a line stays: its `hold`, or as long as its words take to type
+## and be read whole (PIX-594). The holds are written for the English: the
+## French keepsakes line types for 5.6 s and was cleared at 5.
+static func line_seconds(text: String, hold: float) -> float:
+	return maxf(hold, text.length() * TYPE_S + WHOLE_S)
+
+
 ## A line typing itself into the lower bar, then held while it's read.
 func _caption(text: String, hold: float) -> void:
+	hold = line_seconds(text, hold)
 	_set_caption(text)
 	var typing: Tween
 	if not still:
@@ -420,11 +456,12 @@ func _caption(text: String, hold: float) -> void:
 
 
 ## A timed line (PIX-575): typed into the lower bar as a caption is, but the
-## scene goes on under it, cut to its score, and it leaves `hold` seconds
-## after its own second. E shows it whole, then passes it (`_until`).
+## scene goes on under it, cut to its score, and it leaves `line_seconds`
+## after it began (later than its own second when the line before it was
+## still being read). E shows it whole, then passes it (`_until`).
 func _line(text: String, hold: float) -> void:
 	_set_caption(text)
-	_line_until = _due + hold
+	_line_until = maxf(_due, clock) + line_seconds(text, hold)
 	if _typing != null:
 		_typing.kill()
 	if not still:

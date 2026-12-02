@@ -6,7 +6,7 @@
 # crosses the sky and lights it, played out or skipped with Esc, and with
 # Reduce motion it is lit as the moment opens, nothing flying.
 lantern-waits | --map overworld --routes saltmere:6 --built waystation_saltmere --lit saltmere:9 --lantern wait --at 19,50 night | map=overworld lamps=saltmere:sea_glass:6:cold lantern=waiting | travel field night story
-lantern-flies | --map overworld --routes saltmere:6 --built waystation_saltmere --lit saltmere:9 --lantern fly --at 19,50 night --wait 9 | lamps=saltmere:sea_glass:6:lit lantern=flown open=none | travel field night story
+lantern-flies | --map overworld --routes saltmere:6 --built waystation_saltmere --lit saltmere:9 --lantern fly --at 19,50 night --wait 10 | lamps=saltmere:sea_glass:6:lit lantern=flown open=none | travel field night story
 lantern-skip | --map overworld --routes saltmere:6 --built waystation_saltmere --lit saltmere:9 --lantern fly --at 19,50 night --keys esc | lamps=saltmere:sea_glass:6:lit lantern=flown open=none | travel field night story
 lantern-still | --map overworld --routes saltmere:6 --built waystation_saltmere --lit saltmere:9 --lantern fly still --at 19,50 night | lamps=saltmere:sea_glass:6:lit lantern=waiting scene=lantern_night | travel field night story
 # Begun with the hero in town (PIX-367): the town drawn again round them,
