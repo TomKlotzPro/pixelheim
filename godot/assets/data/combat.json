@@ -859,15 +859,15 @@
     {
       "id": "marsh_1",
       "mapId": "overworld",
-      "x": 4,
-      "y": 41,
+      "x": 22,
+      "y": 42,
       "species": "skeleton"
     },
     {
       "id": "marsh_2",
       "mapId": "overworld",
-      "x": 22,
-      "y": 42,
+      "x": 4,
+      "y": 41,
       "species": "ghost"
     },
     {

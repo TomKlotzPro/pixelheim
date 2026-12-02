@@ -88,6 +88,7 @@ mist | at dawn under the sky: the mist's strength and the misty cells its wisps 
 morvax | Morvax on the hero's map: his cell, and bench when he sits on his bench by the fountain (PIX-253 step 10)
 motes | with rankup: the ascension's motes and sparks flying (PIX-244)
 music | with fled or music: the track playing (PIX-251), ashnight while the Night of Ash runs (PIX-498)
+newcomer | with newcomer: how far chapter 1 got (PIX-592) - slimes, the reed's cell with the hero's level and health as it was picked and the highest level of the foes in sight of it, herb, each quest handed in, fell
 next | the main quest's next step, by id, once the Night of Ash is over: shield (PIX-255)
 nextline | while a message's plate is up: the Next line under it, shown or faded: shown (PIX-571: a message took the line's place for 6 to 8 s)
 nightline | on the Night of Ash, in the village: the line above the dock, shown or faded, then fight while one is on: shown fight (PIX-507: it faded in the fights whose key it names)

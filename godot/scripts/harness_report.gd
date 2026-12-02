@@ -839,6 +839,10 @@ func field_music() -> String:
 	return str(Sound.track) if world.foes.fled > 0 or HarnessFlags.given().has("music") else ""
 
 
+func field_newcomer() -> String:
+	return noted("newcomer")
+
+
 func field_next() -> String:
 	if GameState.progression.prologue != Prologue.DONE:
 		return ""

@@ -94,6 +94,110 @@ func step_post() -> void:
 	await _post(flags.value("--post"))
 
 
+## `newcomer` (PIX-592): chapter 1 as a new hero plays it, from the dawn to
+## the second quest outside the village handed in, nothing given and every
+## foe free to bite. Maren's tin, Sela's slimes taken, three slimes felled
+## in the fields and handed in, Vex's first brew taken, then the Reach
+## again: the reed the arrow leads to walked up to and picked with E, a
+## herb the same, the potion brewed at her stall and handed in. The report's
+## newcomer= says how far it got, what the hero was at the reed and the
+## highest level of the foes in sight of it there.
+func step_newcomer() -> void:
+	var did: PackedStringArray = []
+	GameState.questing.finish_dialogue("elder")
+	await _word_with(h.villager("innkeeper"))
+	await world.go(world.load_map("overworld"), world.load_map("overworld").spawn, Passage.CUT)
+	if await _fell("slime", "slime_trouble"):
+		did.append("slimes hp%d/%d" % [GameState.hero.hp, int(GameState.hero.stats["maxHp"])])
+		await world.go(world.load_map("town"), world.load_map("town").spawn, Passage.CUT)
+		await _word_with(h.villager("innkeeper"))
+		await _word_with(h.villager("alchemist_vex"))
+		await world.go(world.load_map("overworld"), world.load_map("overworld").spawn, Passage.CUT)
+		world.hud.look_again()
+		# The reed is the one the arrow stands on, today's nearest.
+		var led: Vector2i = world.hud.bearing["cell"] if world.hud.bearing.get("gather", "") == "marsh_reed" else Bearing.NOWHERE
+		if await _pick(led):
+			# What stands in sight of the hero picking it: its highest level.
+			var near := 0
+			for mob: Enemy in h.get_tree().get_nodes_in_group("mobs"):
+				if not mob.dying and mob.position.distance_to(world.player.position) <= Packs.tiles("wanderTiles") + Packs.tiles("noticeTiles"):
+					near = maxi(near, Bestiary.level_of(mob.fighter))
+			did.append("reed %d,%d lv%d hp%d/%d foes lv%d" % [led.x, led.y, GameState.hero.level, GameState.hero.hp, int(GameState.hero.stats["maxHp"]), near])
+			if await _pick(Gathering.nearest_ready(world.view.patches, "forest_herb", GameState.world, world.player_cell)["cell"]):
+				did.append("herb")
+				await world.go(world.load_map("town"), world.load_map("town").spawn, Passage.CUT)
+				GameState.trade.stall_shop = Economy.station_shop("alchemy")
+				GameState.trade.craft("brew_potion_hp")
+				GameState.trade.stall_shop = ""
+				await _word_with(h.villager("alchemist_vex"))
+	for quest_id: String in ["slime_trouble", "herbs_for_vex"]:
+		if GameState.progression.quests.get(quest_id, {}).get("done", false):
+			did.append(quest_id)
+	if world.player.dead:
+		did.append("fell")
+	report.note("newcomer", " ".join(did))
+
+
+## The hero walks cell by cell to `cell` over the map's open ground, as held
+## keys would, whatever hunts them; false when they fell or no way led there.
+func _walk_to(cell: Vector2i) -> bool:
+	var grid := Packs.route_grid(world.map, Rect2i(Vector2i.ZERO, world.map.size))
+	for step: Vector2i in Packs.route(grid, world.player_cell, cell):
+		var since := GameClock.seconds()
+		while world.player.position.distance_to(MapView.center(step)) > 2.0:
+			if world.player.dead or GameClock.seconds() - since > 3.0:
+				world.player.scripted_dir = Vector2.ZERO
+				return false
+			world.player.scripted_dir = world.player.position.direction_to(MapView.center(step))
+			await h.get_tree().physics_frame
+	world.player.scripted_dir = Vector2.ZERO
+	return world.player_cell == cell
+
+
+## The patch on `cell` walked up to from the hero's side, faced and picked
+## with E, never stepped on; whether the pack has more of it for that.
+func _pick(cell: Vector2i) -> bool:
+	var patch: Dictionary = world.view.patches.get(cell, {})
+	if patch.is_empty():
+		return false
+	var sides: Array = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].map(func(side: Vector2i) -> Vector2i: return cell + side)
+	sides.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return (a - world.player_cell).length_squared() < (b - world.player_cell).length_squared())
+	if not await _walk_to(sides[0]):
+		return false
+	var had := Catalog.held(GameState.pack.items, patch["item"])
+	world.player.face(Vector2(cell - world.player_cell))
+	await h.tap(KEY_E)
+	return Catalog.held(GameState.pack.items, patch["item"]) > had
+
+
+## The hero fights the map's `species` as a new player does, walking up to
+## the nearest and swinging, until `quest_id`'s count is met (true) or they
+## fall or two minutes pass.
+func _fell(species: String, quest_id: String) -> bool:
+	var since := GameClock.seconds()
+	var quest := Quests.by_id(quest_id)
+	while not world.player.dead and GameClock.seconds() - since < 120.0:
+		if int(GameState.progression.quests.get(quest_id, {}).get("progress", 0)) >= int(quest["objective"]["count"]):
+			world.player.scripted_dir = Vector2.ZERO
+			return true
+		var hero: Vector2 = world.player.position
+		var foes := h.get_tree().get_nodes_in_group("mobs").filter(func(mob: Enemy) -> bool: return not mob.dying and mob.fighter["id"] == species)
+		if foes.is_empty():
+			break
+		foes.sort_custom(func(a: Enemy, b: Enemy) -> bool: return a.position.distance_to(hero) < b.position.distance_to(hero))
+		var foe: Enemy = foes[0]
+		if foe.position.distance_to(hero) > MapView.TILE * 1.25:
+			world.player.scripted_dir = hero.direction_to(foe.position)
+			await h.get_tree().physics_frame
+			continue
+		world.player.scripted_dir = Vector2.ZERO
+		world.player.face(foe.position - hero)
+		world.player.attack()
+		await h.get_tree().create_timer(0.45).timeout
+	world.player.scripted_dir = Vector2.ZERO
+	return false
+
+
 func step_ready() -> void:
 	# A quest accepted and its goal met (PIX-192): `--ready fenwick_locket`.
 	var quest := Quests.by_id(flags.value("--ready"))

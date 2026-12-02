@@ -1056,6 +1056,18 @@ forage | --map overworld --day 2 --at 80,54 --walk u | cell=\(80, 53\) day=2 pat
 reed-lead | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --lang en | next=rebuild gather=For the board on the square: Marsh Reed.- The Sunken Marsh \(0/3\) @patch | gathering quest hud field
 reed-map | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 worldmap --lang en | next=rebuild gather=For the board on the square: Marsh Reed.- The Sunken Marsh \(0/3\) @patch named | gathering quest screen field
 reed-none | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 picked --lang en | next=rebuild patches=none gather=Marsh Reed: all picked today, more grows tomorrow.- The Sunken Marsh \(0/3\) @none | gathering quest hud field
+# A fair first chapter (PIX-592). A wild patch answers E: beside the reed
+# the arrow leads to and facing it, the E cap stands over it, and E picks
+# it from there as walking onto it does (a newcomer pressed E six times at
+# it and never got the reed). And the newcomer's path holds: chapter 1
+# played from the dawn by a new hero, nothing given and every foe free to
+# bite - Maren's tin, Sela's slimes felled and handed in, Vex's brew taken,
+# the day's first reed (on day 3 six cells from the marsh's near camp, the
+# skeletons' now, level 3; the ghosts', level 6, deep in the west) and a
+# herb picked with E, the potion brewed and handed in.
+reed-cap | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 30,49 --keys w --lang en | cell=\(30, 49\) prompt=shown gather=For the board on the square: Marsh Reed.- The Sunken Marsh \(0/3\) @patch | gathering quest hud field
+reed-e | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 30,49 --keys w,e --lang en | cell=\(30, 49\) prompt= floats=Marsh Reed patches=14,37;21,49;45,26;[0-9,;]+ gather=For the board on the square: Marsh Reed.- The Sunken Marsh \(1/3\) @patch | gathering quest hud field
+newcomer | --map town --town-tier 0 --day 3 newcomer --lang en | map=town newcomer=slimes hp[1-9]\d*/42 reed 22,36 lv[1-3] hp[1-9]\d*/\d+ foes lv3 herb slime_trouble herbs_for_vex | gathering quest story combat field town
 # The treasure on the ground is picked as the hero steps on it (PIX-380).
 herb-patch | --map overworld --at 56,59 --walk u --wait 0.5 | cell=\(56, 58\) floats=.+ x3 logged=0 | gathering field
 road-glint | --map overworld --at 40,59 --walk u --wait 0.5 | cell=\(40, 58\) gold=75 floats=\+45 [a-z]+ | gathering field

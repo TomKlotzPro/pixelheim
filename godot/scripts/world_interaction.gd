@@ -181,6 +181,11 @@ func interact() -> void:
 	if not gate.is_empty():
 		_say_gate(gate)
 		return
+	# A wild patch faced is picked as one walked onto is (PIX-592: a newcomer
+	# pressed E six times at the reed the arrow led to).
+	if _patch_ready(faced):
+		_gather_at(faced, WorldFx.OVER_THING)
+		return
 	# What a feature put on the cell (PIX-369: the lookout's spyglass), before
 	# the folk beside, as the spyglass always took E over a villager by.
 	for feature in Features.all():
@@ -763,9 +768,15 @@ func _gate_at(cell: Vector2i) -> Dictionary:
 	return {}
 
 
+## Whether a patch ready to pick today grows on `cell`.
+func _patch_ready(cell: Vector2i) -> bool:
+	var patch: Dictionary = world.view.patches.get(cell, {})
+	return not patch.is_empty() and Gathering.is_ready(GameState.world, patch["id"])
+
+
 ## A patch underfoot is picked (PIX-143); what it gave rises over the hero
-## standing in it (PIX-245).
-func _gather_at(cell: Vector2i) -> void:
+## standing in it (PIX-245), or `over` the patch E picked from beside it.
+func _gather_at(cell: Vector2i, over := WorldFx.OVER_HERO) -> void:
 	var patch: Dictionary = world.view.patches.get(cell, {})
 	if patch.is_empty():
 		return
@@ -774,7 +785,7 @@ func _gather_at(cell: Vector2i) -> void:
 		return
 	Sound.play(Sound.gather_for(String(patch["item"])))
 	world.messages.log_lines(picked["lines"])
-	world.fx.show_gains(picked["gains"], MapView.center(cell) + WorldFx.OVER_HERO)
+	world.fx.show_gains(picked["gains"], MapView.center(cell) + over)
 	world.view.refresh_patches()
 
 
@@ -802,7 +813,8 @@ func _collect_ground_treasure(cell: Vector2i) -> void:
 ## beside the hero, then a faced unopened chest, a station (PIX-234), the
 ## water from a fishing spot, a bed or the stairs down (PIX-256), a
 ## letter's answer on its table, a ledger on its desk (PIX-338), a
-## waystation's bench or post box (PIX-322), what a feature put there
+## waystation's bench or post box (PIX-322), a wild patch ready to pick
+## (PIX-592), what a feature put there
 ## (Feature.prompt_at, PIX-369); the prompt floats over them.
 func update_prompt() -> void:
 	var water := _water_beside()
@@ -851,7 +863,7 @@ func _prompt_target(cell: Vector2i) -> Rect2:
 	var box := Routes.station_with("box", map.id, cell, GameState.settlement) != ""
 	var bench := Routes.station_with("bench", map.id, cell, GameState.settlement) != ""
 	var show: bool = (not chest.is_empty() and chest["look"] == "chest" and not GameState.spoils.is_opened(chest)) \
-			or _fishing_here() or _station_at(cell) != "" or _bed_at(cell) or Ways.goes_down(map, cell) or map.notes.has(cell) or box or bench
+			or _fishing_here() or _station_at(cell) != "" or _bed_at(cell) or Ways.goes_down(map, cell) or map.notes.has(cell) or box or bench or _patch_ready(cell)
 	if not show:
 		for feature in Features.all():
 			var target: Variant = feature.prompt_at(world, cell)

@@ -1,8 +1,8 @@
 class_name Gathering
 ## areas: gathering
 ## Gathering spots (PIX-143): patches of each wild region's material that
-## the hero picks by walking over. Pure, over combat.json's "gathering";
-## GameState picks, MapView draws.
+## the hero picks by walking over, or with E facing one (PIX-592). Pure,
+## over combat.json's "gathering"; GameState picks, MapView draws.
 ##
 ## What grows moves with the days (PIX-250). Patches used to stand on fixed
 ## cells and come back every 300 steps, several times a day, so the same
