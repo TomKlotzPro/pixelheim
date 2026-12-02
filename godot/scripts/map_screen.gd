@@ -61,6 +61,9 @@ var footer: Control
 ## whether there are pages to turn.
 var _footer_for := -1
 var scroll: ScrollContainer
+## The top of the row the list's window starts on (`_frame_from`).
+var _top := 0.0
+var _framing := false
 ## Every card in the list, in its order: {card, usable, heading (the
 ## place's heading when it's the first under it, else null)}.
 var cards: Array[Dictionary] = []
@@ -124,16 +127,25 @@ func _open() -> void:
 	column.add_theme_constant_override("separation", 8)
 	side.add_child(column)
 	column.add_child(UiStyle.strong("Waypoints", 16, UiStyle.LAMP))
-	# The list scrolls (the wheel, or the choice moving); its window fits.
+	# The list scrolls (the wheel, or the choice moving) a row at a time,
+	# its window inside the list's room: as tall as the whole cards in it.
+	var room := Control.new()
+	room.custom_minimum_size = LIST_BOX
+	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(room)
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	scroll.custom_minimum_size = LIST_BOX
-	column.add_child(scroll)
+	scroll.size = LIST_BOX
+	scroll.get_v_scroll_bar().value_changed.connect(_on_list_scrolled)
+	room.add_child(scroll)
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 8)
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
+	# Its window is framed again whenever its rows are laid out: a card's
+	# words wrap a frame after it is built.
+	list.sort_children.connect(_reveal_now)
 	var group := ""
 	for waypoint: Dictionary in Atlas.listed(Routes.every_waypoint(GameState.settlement)):
 		var place_heading: Label = null
@@ -335,8 +347,7 @@ func _highlight() -> void:
 		entry["card"].add_theme_stylebox_override("panel", UiStyle.box(
 			UiStyle.CARD if entry["usable"] else Color(UiStyle.CARD, 0.4), UiStyle.LAMP if chosen else UiStyle.RIM, 8
 		))
-	if selected >= 0:
-		_reveal()
+	_reveal()
 
 
 ## The chosen card's entry in `cards`, {} while none is chosen.
@@ -352,7 +363,8 @@ func _chosen_card() -> Dictionary:
 
 ## Scrolls the chosen card into the list's window, with its place's heading
 ## when it's the first under it, once the list is laid out: at the frame's
-## end, and again just before the frame is drawn.
+## end, and again just before the frame is drawn. With none chosen the
+## window still ends on a whole card.
 func _reveal() -> void:
 	_reveal_now.call_deferred()
 	if not RenderingServer.frame_pre_draw.is_connected(_reveal_now):
@@ -363,11 +375,61 @@ func _reveal_now() -> void:
 	if not is_instance_valid(scroll) or not scroll.is_inside_tree():
 		return
 	var entry := _chosen_card()
-	if entry.is_empty():
+	var top := _top
+	if not entry.is_empty():
+		var card: Control = entry["card"]
+		var first: Control = entry["heading"] if entry["heading"] != null else card
+		var foot := card.position.y + card.size.y
+		if first.position.y < top:
+			top = first.position.y
+		elif foot > top + scroll.size.y:
+			# The first row the card's foot shows from.
+			for row: Control in scroll.get_child(0).get_children():
+				if foot - row.position.y <= LIST_BOX.y:
+					top = row.position.y
+					break
+	_frame_from(top)
+
+
+## The list's window from the row at `top` (PIX-590: with nothing charted
+## it ended through « Not found yet », the frame's foot across the words).
+## It starts on a row's top and ends at the foot of the last card that fits
+## the room whole, as the counters' lists do (PIX-571); the rows here are
+## as tall as their words, so the window's height follows them. No further
+## down than the row the list's end shows from.
+func _frame_from(top: float) -> void:
+	var list: Control = scroll.get_child(0)
+	for row: Control in list.get_children():
+		if list.size.y - row.position.y <= LIST_BOX.y:
+			top = minf(top, row.position.y)
+			break
+	var height := 0.0
+	for entry: Dictionary in cards:
+		var card: Control = entry["card"]
+		var foot := card.position.y + card.size.y - top
+		if card.position.y >= top and foot <= LIST_BOX.y:
+			height = maxf(height, foot)
+	_framing = true
+	scroll.size.y = height
+	# The bar's page now, not at the next layout: it bounds the value.
+	scroll.get_v_scroll_bar().page = height
+	scroll.scroll_vertical = int(top)
+	_framing = false
+	_top = top
+
+
+## The wheel, or up and down with nothing to choose: a row a step.
+func _on_list_scrolled(value: float) -> void:
+	if _framing or is_equal_approx(value, _top):
 		return
-	if entry["heading"] != null:
-		scroll.ensure_control_visible(entry["heading"])
-	scroll.ensure_control_visible(entry["card"])
+	var top := _top
+	for row: Control in scroll.get_child(0).get_children():
+		if value > _top and row.position.y > _top:
+			top = row.position.y
+			break
+		if value < _top and row.position.y < _top:
+			top = row.position.y
+	_frame_from(top)
 
 
 ## What the marks on this page mean: "You" only where the hero is, the grey

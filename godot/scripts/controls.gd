@@ -73,8 +73,8 @@ const PAD_FOR_KEYS := {"Esc": "B", "Enter": "A"}
 ## The keys with a word for a name, said in the player's language (PIX-571:
 ## French read « Shift », « Esc » and « Enter » for Maj, Échap and Entrée).
 ## Every name a screen shows comes through `key_label` or `shown`, so here
-## is the one place.
-const NAMED := ["Shift", "Esc", "Enter", "Space"]
+## is the one place. The page keys too (PIX-590: « Pg préc », « Pg suiv »).
+const NAMED := ["Shift", "Esc", "Enter", "Space", "PgUp", "PgDn"]
 ## Whether the last thing the player touched was a pad (PIX-215): keycaps
 ## then show its buttons.
 static var pad := false

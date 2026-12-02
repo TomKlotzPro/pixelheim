@@ -284,6 +284,46 @@ func test_waypoints_not_found_yet_are_listed_greyed_where_they_stand() -> void:
 	screen.close()
 
 
+## Whether the list's window starts on a row's top and ends at a card's foot.
+func _whole(screen: MapScreen) -> bool:
+	var top := float(screen.scroll.scroll_vertical)
+	var foot := top + screen.scroll.size.y
+	var starts := false
+	for row: Control in screen.scroll.get_child(0).get_children():
+		starts = starts or is_equal_approx(row.position.y, top)
+	var ends := false
+	for entry: Dictionary in screen.cards:
+		ends = ends or is_equal_approx(entry["card"].position.y + entry["card"].size.y, foot)
+	return starts and ends and screen.scroll.size.y <= MapScreen.LIST_BOX.y
+
+
+## PIX-590: with nothing charted, in French, the list ended through « Pas
+## encore trouvé ». Its window ends on a whole card and starts on a whole
+## row, as it opens and at every step down it and back, the keys' or the
+## chosen card's.
+func test_the_list_starts_and_ends_on_whole_rows() -> void:
+	Text.apply("fr")
+	var all_found: Dictionary = GameState.world.discovered
+	GameState.world.discovered = {}
+	Discovery.discover_around(GameState.world.discovered, MapData.load_by_id("town"), Vector2i(40, 22))
+	for found: Dictionary in [GameState.world.discovered, all_found]:
+		GameState.world.discovered = found
+		var screen: MapScreen = _open("town")[0]
+		await wait_process_frames(3)
+		assert_true(_whole(screen), "as it opens")
+		assert_gt(screen.scroll.size.y, MapScreen.LIST_BOX.y - 120.0, "and the room is used")
+		var seen := {}
+		for key: Key in [KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_W, KEY_W, KEY_W]:
+			_key(screen, key)
+			await wait_process_frames(3)
+			seen[screen.scroll.scroll_vertical] = true
+			assert_true(_whole(screen), "after %s, from %d" % [OS.get_keycode_string(key), screen.scroll.scroll_vertical])
+		assert_gt(seen.size(), 2, "the list moved")
+		screen.close()
+		await wait_process_frames(2)
+	Text.apply("en")
+
+
 func test_the_list_and_the_tag_name_where_you_land_alike() -> void:
 	var opened := _open("overworld")
 	var screen: Node = opened[0]

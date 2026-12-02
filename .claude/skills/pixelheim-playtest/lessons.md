@@ -10,6 +10,152 @@ Each entry holds:
 
 ## Runs
 
+### 2026-12-01-opus, v0.421.0 (the eighth run: a focus on v0.417 to v0.421, three players on Opus)
+
+**Players:** the newcomer, the explorer and the French reader ran on Opus, with 70 looks each and no comparison. The Fable run of all five players, earlier the same evening, was lost to the usage limit in its first minute (the entry below). Opus stood in through the workflow's `model` option. The focus covered v0.417 to v0.421, split by player, and the players also judged v0.409 to v0.416's fixes when they met them on their routes. The Focus step made 33 corrections, each with a file:line. Two points belonged to Tom, not to any player:
+- the key-art loading picture, which play.py's local build doesn't carry (tools/keyart.sh makes it only in CI);
+- v0.421's silent passed lines, a sound change.
+
+Triage and the 6 replays ran on Opus, and filing ran on Sonnet.
+
+**Findings:** 33 sent. They merged into 18 held and 14 dropped. Of the drops, 10 were on judgment, 2 came from replays, and 2 were summary verdicts that triage counted as drops. Triage replayed 6 bugs. 4 were confirmed, none was flaky, and 2 were not seen again: in both, the game worked as built. Filed:
+- S3, confirmed by replay (all four fixed in v0.423, so their file:lines are v0.421's):
+  - PIX-586: in a file of orcs, a damage number stands on the orc above, and the hero's red number lands on a foe's body (newcomer). It came back after PIX-571. world_fx.gd step_aside has no fallback when another foe blocks the spot, and the hero's numbers never go through it.
+  - PIX-587: ruled straight edges where the Reach meets the Mirefen, and the river's west end is cut square (explorer). PIX-571 fixed only the east head, and its test (test_map_files.gd:168) checks from column 80 only.
+  - PIX-588: a small sea-cave pool is filled with a checkerboard (explorer). dungeon.gdshader's Bayer threshold dithers a pool that never gets past the 0.66..0.84 band.
+  - PIX-589: Saltmere's crabs pile up on their camp fire (newcomer). It came back after PIX-566 in a new form, with the foes beside the fire instead of in it. The fire is kept off the pack's cells but not off the cells beside them, and packmates can share a cell.
+- S4: PIX-590 lists 14 nits.
+  - 10 are the French reader's: « PgUp » and « PgDn » left in English, « Ensuite » against « À suivre », two missing articles, « messager », « Ancrez- / vous » split over two lines, the map's list ending on a half row, Vex's shop named two ways, Joss reading out the cost column, and an E cap over the hero after Bram.
+  - The fishing cap hidden behind the Next plate (newcomer, explorer).
+  - Wren's line said twice (newcomer).
+  - A ruled square of dark grass by the river's east head, and dead trees across the mountain gate's torch (explorer).
+
+| session | looks | sent | held | dropped |
+|---|---|---|---|---|
+| newcomer (opus) | 69 | 13 | 4 (586, 589 confirmed; 2 nits) | 10 (8 findings, 2 summary verdicts) |
+| explorer (opus) | 68 | 9 | 5 (587, 588 confirmed; 3 nits) | 3 |
+| french (opus) | 64 | 11 | 10 (10 nits) | 1 |
+
+**False alarms, and the rule that stops each:**
+- Four drops came from focus lines. On 2026-11-27, none did.
+  - "Frostgate's road edge carries a dotted checker row" (explorer). It showed only in a crop. The focus said "no checker: judge it in a crop of the road's edge", which goes against SKILL.md:117. Rule: a focus never asks for a fault to be judged in a crop. A crop can show whether a subtle effect is there, for a verdict. A fault that only a crop shows is Tom's.
+  - "The Mirefen's reed bed doesn't sway" (explorer). The focus said "compare a pair of looks about a second apart". But the wind comes in gusts that roll across the land about every 11 s (wind.gdshaderinc:20: sin(time × 0.55), cubed), and a reed bed moves 2 px at most (SWAY_REEDS). So a pair of looks during a lull shows nothing. Rule: looks at the wind are spread across a gust (four looks 3 s apart), or the wind is left to Tom.
+  - "Foes far below a level-10 hero chase and bite" (explorer). Triage replayed it five times. The focus said "the night's pirates (Lv 4) and skeletons run from a level-10 hero", and SKILL.md:18 says the same. In the code, a fleeing foe that has no step left, or is struck as it runs, turns at bay and chases until it gives up (enemy.gd at_bay, :566 and :841; PIX-251). The player's looks, seconds apart, caught only `chase` and `bite`. Rule: SKILL.md names the at-bay exception, and a player polls `foes[].mode` in short steps before saying a foe never took fright.
+  - "The Enter cap is spelt two ways on hero creation" (newcomer). The newcomer's line said "Begin's key cap reads ENTER in capitals" and stopped there. The Focus step's correction that footer caps keep their case went into the French line only, and the French reader judged the same pair correctly. Rule: a point that changes one of two look-alike things names the one that stays the same, and a correction goes into every player's line that carries the point.
+- Four drops were game rules that no page states (newcomer). Rule: SKILL.md gets all four.
+  - "The Next line drops Maren's dig before it is done." The Next line names the first unmet step after the furthest one met, so a hero who runs ahead is never sent back (main_quest.gd:14). Taking Sela's quest met a later step.
+  - "The Next line is gone while foes are near." It fades out during a fight, except on the Night of Ash (world_hud.gd:531, PIX-507).
+  - "The marsh reed the arrow points at can't be gathered." A wild patch is picked by walking over it, and it has no E cap (gathering.gd:4). The newcomer spent 6 looks pressing E beside one (look-051 to look-056). That cost it the second quest outside the village, for the third run running.
+  - "E does nothing in the pack right after a talk." Triage replayed it three times. After a talk closes, E, Enter and J do nothing for 0.4 s, and each press inside that wait starts it again (screen.gd:40, hushed at :118, PIX-486). play.py's taps come about a tenth of a second apart (play_bridge.gd TAP_TICKS), so `i, e, e, e` never acts.
+- Two drops were judged too weak. Both stretched the focus's name-card line: the chapter card over the hero (a full-screen title, not a place's card), and the forest's card over half a slime's level tag (newcomer). The look-alike rule above covers both: a point says what it doesn't cover.
+- One drop was by design: Sela's tent offering "a bed" in the Ashes is her tent's 10-gold rest (newcomer).
+- One drop was correct French: in « La Course au fromage », a title that opens on a definite article capitalises the noun after it (french). Rule: french.md says so.
+- Two summary lines were counted as drops: the Lv 6 ghosts on Marsh Reed's way (a fairness verdict, below), and the dawn clock with the Shift hint (no picture; the clock has been a tool line since 2026-11-23). So the newcomer's 10 drops are really 8. Rule: triage.md keeps summary verdicts out of the drop count.
+- Three more focus claims were wrong. The players saw through all three and sent none of them:
+  - The bars' short names. The focus said "Mana or Energy" (« Mana ou Énergie »). On screen the bars read MP or EN (« PM », « EN »): create_screen.gd:358 takes them from Skills.resource_label, not from the STAT names in the table beside it. The 2026-11-23 rule (take words from the code's callers) slipped again.
+  - The lighthouse. The focus said that without the routes "it stands dark". Without them there is no lighthouse at all, only sand (explorer s03, look-001).
+  - The stump. The focus said "up:0.2, left:1.2 passes clear above it". In play.py, up:0.2 moved the hero a whole row, onto the stump's own row, and the hero stopped there twice (explorer). A flow's `--walk` counts cells, while a play.py hold counts time. Rule: a focus gives the cells to stand on, not hold times.
+- Greyhold's banners had no cell in the focus. From the north they hang behind the Next plate, so the explorer could not judge them. The existing rule that each point names a cell already covers this.
+
+**Stuck or wasted looks:**
+- Ports. The stopped Fable run's play.py sessions held ports 8710 to 8750 until their 30-minute idle stop at 20:25. The workflow gives ports by player index (`8710 + i * 10`), so the three Opus players got 8710, 8720 and 8730, which the stopped run's newcomer, fighter and explorer still held. Each player waited 4 to 5 minutes without touching them, which was right (newcomer log: start refused at 20:21:17, answered at 20:25:55). Rule: the Build step stops any session left on the run's ports before Play.
+- One `start` never answered (newcomer s5, Saltmere), from 20:57 to 23:51. The same start answered in 12 s on retry. `start` asks for the game's hello up to 300 times, each with `call`'s 600 s timeout (play.py:200-206), so it has no deadline of its own. The machine may have slept.
+- Marsh Reed held the newcomer for 6 looks (above). No other step held it for more than six looks. It read every caption by polling `wait:0.6` and lost none to an E.
+- Unread start pictures: the explorer's starts for cell tests (the stump), and five of the French reader's (s9, s10, s11, s15, s16). The tool line from 2026-11-27 is still open.
+- The explorer saw floor 1 of three dungeons, with no stairs in reach. In the ice cave, Lv 10 Yetis stood on both ways on, and in the cellars a mob closed in. Its page gives no floor ids or stair cells. Its sense that the three floor 1s share one layout doesn't hold in the maps: the cellars and the shafts share 2 of 32 rows. The Mirefen's pools blocked its walk west to the rim. In the maps, open ground near the rim is rare: Saltmere's jetty head (saltmere 31,31, two rows from the edge) and Blackiron's ash at column 2 (blackiron 2,11).
+- The French reader used 64 of its 70 looks while Iva, Wren, the bounty board and a dungeon's lower floors were still unreached. Its walker got stuck on tents and stalls.
+- Good habits:
+  - Every player kept a logging wrapper.
+  - The French reader's show.py checked 705 strings over 855 states, with no console error.
+  - The explorer measured the sway in changed pixels (108, 486 and 270 px in 0.8 s, and 0 with `still`) and the beam's angle at five moments.
+  - The newcomer timed every caption and message.
+
+**Checklist items nobody reached:**
+- newcomer:
+  - a second quest outside the village handed in (the third run running; this time the walk-over rule stopped it);
+  - the sea cave past its first room;
+  - Hilda's forge inside;
+  - Iva;
+  - of the older fixes, floats behind an open screen.
+  - Reached at last: Old Hessa, Saltmere (by preset), Wren's quest in the Ashes, and a fall again.
+- explorer:
+  - floors 2 and 3 of any dungeon (the third run running);
+  - the Reach's rim (the third run running);
+  - a flame-barred doorway (the second run running);
+  - Greyhold's banners;
+  - the steads at 32,24 and 71,23.
+  - Reached at last: the ice cave's floor 1, the hall and shop doors, and a whole river bank (the south bank from column 89 to 0, then over the line into the Mirefen).
+- french:
+  - a dungeon's floors 2 and 3;
+  - the bounty board (empty until a relic comes home);
+  - Iva and Wren.
+  - Reached at last, every item 2026-11-27 left: Joss, « NIVEAU SUPÉRIEUR », « Interrompu ! », « esquivé », Maren and the dawn, and Odo's counter and the works board. It also reached the bank with Large reading text, the Codex and Old Hessa.
+
+**Opus, standing in for Fable (no comparison):**
+
+| player | Fable, 2026-11-27 | Opus, 2026-12-01 |
+|---|---|---|
+| newcomer | 70 looks, 16 sent, 14 held | 69, 13, 4 (586 and 589 confirmed). 8 findings dropped: 4 game rules no page stated, 1 focus line, 2 weak, 1 by design |
+| explorer | 70, 11, 9 | 68, 9, 5 (587 and 588 confirmed). All 3 of its drops came from focus lines |
+| french | 69, 9, 8 | 64, 11, 10. One drop (correct French), and every item the last run left was reached |
+
+- This is not a fair comparison: it was another version, with another focus and other rules.
+- Opus did the focus's measuring well: captions timed to the tenth of a second, the sway in pixels, and the beam's angle over time. Together the two Opus players confirmed all 4 of the run's S3s.
+- Most of the Opus newcomer's drops trace to rules that no page stated. They are added now.
+- **Verdict:** the players stay on Fable, the tested default. Opus is a sound stand-in when Fable is out (`model: "opus"`). Its French run is the best on record: 10 of 11 held and every gap closed. Sonnet's comparisons are settled, so the next comparison worth running is Fable against Opus: the workflow's OTHER should map fable to opus.
+
+**Verdicts for Tom (from the summaries, not findings):**
+- The title: the newcomer called it "lovely". Windows were lit by 29.7 s (19:02), the lamps by 44.7 s, and the folk were home by 52.7 s, as built. For the first 50 s or so, every villager stands on the same cell in the same pose across five looks (newcomer).
+- The opening: every caption came on time (newcomer: 1.5, 8.1, 16.4 and 49.0 s; french: 1.3, 7.5, 16.3 and 48.4 s from New Game's answer), with no dark wait. Questions of taste:
+  - Caption 2 ("a dragon sleeps on a chain") plays over a forest camp with tents and a telescope, with no summit or dragon in view (newcomer).
+  - The summit's flare reads as the gatehouse's warm glow.
+  - The dragon's shadow moves and reads as a dragon, but it is blocky, with coarse stair-steps.
+  - There are about 24 s without words between captions 3 and 4 (french).
+  - The City reads as a prosperous town, not as the village the hero wakes in (newcomer).
+- Hero creation: the French reader asks whether Stats' END, shown beside the same lightning icon as creation's EN bar, reads as the same stat.
+- The first fights are fair: a slime falls in 3 hits, Power Strike lands for 16, and the hounds' bite is told. What isn't fair: Marsh Reed's Next line sends a Lv 2 hero into Lv 6 ghosts. Two of them took 49 HP in about 20 s, with a stun. This is the second run running in which the newcomer falls there.
+- Messages stand on their plate, never in the Next line's place, for 2.3 to 2.9 s. A level's message goes as soon as C opens.
+- A foe at bay can turn 5 to 6 cells from a hero who never moved, then walk over and bite while the hint reads "Monsters far below your level run from you" (triage, Saltmere by night). Tom may want such a foe to fight only when the hero is close, or to stop chasing once it is free to run.
+- The 0.4 s E guard after a talk: a fast player who presses I and then E within 0.4 s loses the E.
+- The explorer's places:
+  - The beam turns once in 14 s and lights the jetty's planks. With `still` it is a steady glow.
+  - The jetty's shade is a faint darker band by day.
+  - The wash, the nets and the tent flap move in the wind, and move 0 px with `still`.
+  - The mountain gate stands among green pines rather than in a rock face.
+  - The steads' night cinder is a dim 2×2 dot with no pool of light, and it is hard to notice.
+  - The street lamps light at their own minutes: the west lamp (34,19) by 19:27 and the east lamp by 20:02. By then the "Dark out? Odo sells lanterns" hint covered the west lamp.
+- French: the hand-in plate's « Quête terminée » stands as a label with no colon, as « À suivre » does.
+
+**Seen but not sent (a look next run):**
+- A narrow no-break space after a colon as well as before it: « Tri : type » and « Une fois bâti : Hilda » (french). The run counted 26 places in fr.po with U+202F after `:` or `;`; on 2026-12-02 (v0.423) six strings have it (for example "Tri\u202f:\u202f%s" and "Rapporte\u202f:\u202f%s"), so the mark sticks to the next word. french.md's rules don't mention the space after a mark, so the French reader didn't send it. It belongs in PIX-590 or an S4 of its own. Whether it joins the rules is Tom's call: release.md's house style names only the space before a mark, and `release.py --check` doesn't look after one, so french.md doesn't carry it yet.
+- In a file of foes one cell apart, each danger mark lands on the helmet of the foe above it, and the top mark floats alone (newcomer; triage's side check, from enemy_drawing.gd mark_foot). It was not filed.
+- Greyhold's banners: come at them from the south, where the Next plate doesn't hide them.
+- The pack's weight went from 9/87 to 17/87 when the Rusty Sword came off (triage). Worn gear seems to weigh nothing.
+- The Shift hint showed again after the roll was learned (newcomer, no picture).
+
+**Tool (lines for one play.py ticket):**
+- When a port is taken, `start` should name the session holding it: its --dir and how many minutes it has been idle.
+- `start` needs a deadline of its own. Its hello loop can wait up to 300 × 600 s (play.py:200-206). One start hung for almost 3 hours.
+- Still open: `start` without its picture (2026-11-27), `keys` carrying `errors`, `keys` typing « é », an unknown id booting anyway, and the dawn's clock against `hour`.
+
+**Rules changed** (each claim checked against v0.423's code first):
+- SKILL.md:
+  - a fleeing foe turns at bay when it has nowhere left to run or is struck as it runs, so a focus names the exception, and a player polls `foes[].mode` in short steps before calling it a foe that never took fright;
+  - the Focus checks: no fault judged in a crop, wind looks spread across a gust, the look-alike that stays named, corrections in every player's line that carries the point, words from the line that draws them, and cells rather than hold times;
+  - after a talk closes, E, Enter and J wait 0.4 s, so send `wait:0.5` first;
+  - in the opening, an E jumps straight to the next caption and skips the scenes between, so the old "an E on an empty card skips the next caption" goes;
+  - a wild patch is picked by walking onto it;
+  - the Next line fades during a fight and never sends a hero back (don't-report);
+  - a crop never makes a finding, even when a focus asks for one;
+  - Opus is the stand-in model.
+- players/newcomer.md: the gap moves to a second outside quest, the sea cave's second room, Hilda's forge and Iva; patches are walked over, and the marsh has a preset. (The opening before hero creation, and the Marsh Reed workaround's end, came with the entry below.)
+- players/explorer.md: floor 1's stairs, floors 2 and 3 by map id, level 20 for the ice cave, the rim's open ground, a burning home's door as the flame-barred doorway, Greyhold's banners from the south, and two steads.
+- players/french.md: title capitals, and « PM » or « EN » at hero creation (the run's « DÉF » was wrong: fr.po has « DEF »); the route starts with Iva and Wren (`--settlers`), the bounty board (`--hunted`) and a dungeon's floors by map id.
+- triage.md: summary verdicts are passed on as verdicts, not counted as drops.
+- Not changed yet:
+  - pixelheim-playtest.js: the Build step frees the run's ports; the Focus step gets the new checks (its prompt still offers "a crop" for a subtle effect); OTHER maps fable to opus;
+  - players/french.md: the space after `: ; ! ?`, until Tom confirms the house rule.
+
 ### 2026-12-01, v0.421.0 (the seventh run, lost to the usage limit)
 
 **Players:** all five on Fable, 70 looks each (wf_38e962a4-cb8), with other work on the same model and account at the same time.
@@ -754,3 +900,10 @@ Each entry holds:
 - The Focus step checks levels, `--at` props, float triggers and a settled camera: folded into `SKILL.md` and `.claude/workflows/pixelheim-playtest.js`.
 - A lesson's claim about the game is checked against the code before it is folded into a page: folded into this page's intro.
 - A run needs its model to itself (no ticket workflow and no `claude -p` on the same model and account; fewer players when the model is short), and stops when no player returned (2026-12-01): folded into `SKILL.md` and `.claude/workflows/pixelheim-playtest.js`.
+- After a talk, wait 0.5 s before E; a wild patch is walked over; the Next line fades in a fight and never sends a hero back; a foe at bay chases (2026-12-01): folded into `SKILL.md`.
+- A focus judges no fault in a crop, spreads wind looks across a gust, names the look-alike that stays, puts each correction in every line that carries the point, takes words from the line that draws them, and gives cells rather than hold times: folded into `SKILL.md`; `.claude/workflows/pixelheim-playtest.js`'s Focus step doesn't carry it yet.
+- E in the opening jumps to the next caption: folded into `SKILL.md`.
+- Summary verdicts are not drops: folded into `triage.md`.
+- Opus stands in for Fable when Fable is out: folded into `SKILL.md`.
+- The explorer and the French reader reach a dungeon's lower floors by map id: folded into `players/explorer.md` and `players/french.md`.
+- The workflow frees its ports before Play, and a comparison sets Fable against Opus: in force, `.claude/workflows/pixelheim-playtest.js` doesn't carry them yet.
