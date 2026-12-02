@@ -1026,7 +1026,7 @@ static func _still(motes: CPUParticles2D) -> CPUParticles2D:
 
 ## The cells that grow no field decor (`bare`): what the props stand on,
 ## the camps and their stashes' cells, each shut gate's cells and pieces,
-## each entrance's pieces and the cells it blocks or hides, the chests and
+## each entrance's pieces and the cells it blocks, hides or keeps clear, the chests and
 ## pickups, the villagers' homes and the ways on; and what the Post's roads
 ## put up, and where a waystation sets the hero down (PIX-322).
 func _bare_cells() -> Dictionary:
@@ -1037,7 +1037,7 @@ func _bare_cells() -> Dictionary:
 		for piece: Dictionary in GateArt.plan(gate)["pieces"]:
 			cells.append(piece["cell"])
 	for entrance: Dictionary in entrances:
-		cells.append_array(entrance["blocks"])
+		cells.append_array(entrance["blocks"] + entrance["clear"])
 		for piece: Dictionary in entrance["pieces"]:
 			cells.append(piece["cell"])
 	for chest: Dictionary in Interactables.chests_on(data.id):

@@ -16957,6 +16957,10 @@ msgid "The wisp winks out of the jar and drifts back to the north-west reeds, su
 msgstr ""
 
 #: assets/data/progression.json
+msgid "The wolves den in the fields east of here - mind their teeth."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "The yard's quiet. First time in years. Now the keep: its door goes down to the cellars, and something down there won't let anyone near the captain's hall."
 msgstr ""
 
@@ -17150,10 +17154,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Two of the walking stones. Hit the joints."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Two wolf pelts for saddle leather. The wolves den in the fields east of here - mind their teeth."
 msgstr ""
 
 #: assets/data/progression.json
@@ -17614,6 +17614,22 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "+2 to every stat while displayed"
+msgstr ""
+
+#: assets/data/town.json
+msgid "400 gold and 5 marsh reeds"
+msgstr ""
+
+#: assets/data/town.json
+msgid "600 gold and a dragon scale"
+msgstr ""
+
+#: assets/data/town.json
+msgid "700 gold and 4 forest herbs"
+msgstr ""
+
+#: assets/data/town.json
+msgid "900 gold and 4 deep roots"
 msgstr ""
 
 #: assets/data/town.json
@@ -18561,6 +18577,14 @@ msgid "Move up"
 msgstr ""
 
 #: scripts/controls.gd
+msgid "PgDn"
+msgstr ""
+
+#: scripts/controls.gd
+msgid "PgUp"
+msgstr ""
+
+#: scripts/controls.gd
 msgid "Shift"
 msgstr ""
 
@@ -19406,14 +19430,6 @@ msgstr ""
 
 #: scripts/keycap.gd
 msgid "Left"
-msgstr ""
-
-#: scripts/keycap.gd
-msgid "PgDn"
-msgstr ""
-
-#: scripts/keycap.gd
-msgid "PgUp"
 msgstr ""
 
 #: scripts/keycap.gd

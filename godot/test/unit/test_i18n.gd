@@ -173,3 +173,19 @@ func test_french_reaches_signs_the_vault_and_the_cutscenes() -> void:
 				titles.append(step["text"])
 	assert_false(titles.is_empty())
 	assert_false(titles.has("Fafnyr the Ashen"), "the title cards speak French")
+
+
+## PIX-590: the 2026-12-01 playtest's French. One word for one thing (the
+## HUD's « À suivre », Vex's « distillerie »); a name the sentence can't
+## give its article stands after a colon; nobody calls the hero « messager »
+## at a counter; a verb keeps its pronoun on its line.
+func test_french_keeps_one_word_and_no_bare_names() -> void:
+	Text.apply("fr")
+	assert_eq(Text.t("Next"), "À suivre")
+	var catalogue := FileAccess.get_file_as_string("res://locale/fr.po")
+	assert_false("Ensuite »" in catalogue or "(Ensuite," in catalogue or "Ensuite : %s" in catalogue, "no note calls the Next line « Ensuite »")
+	assert_false("officine" in catalogue, "Vex's is the distillerie on every line")
+	assert_eq(Text.t("Expand %s") % Text.t("Odo's Emporium"), "Agrandir : Bazar d'Odo")
+	assert_eq(Text.t("%s is afflicted by %s!") % [Text.t("Orc Raider"), Ailments.label("stun")], "Pillard orc : étourdissement !")
+	assert_false("messager" in Text.t("What would you put down, courier?"))
+	assert_true("Ancrez‑vous" in Text.t("Plant your feet: a crushing counter-blow."), "a no-break hyphen")

@@ -405,6 +405,16 @@ func test_a_villagers_plate_stands_by_them_and_never_on_the_hero() -> void:
 		assert_false(plate.intersects(figure), "bobbed %s: off the villager" % bob)
 	assert_eq(side.position.x, figure.end.x + Interaction.PROMPT_CLEAR, "right beside them")
 	assert_eq(side.position.y, figure.position.y, "head high, not under their feet")
+	assert_eq(Interaction.folk_spot(figure, size, true, hero), side.position, "and there with the hero drawn above them")
+	# PIX-590: a step from the cell under the hero's, they are still drawn
+	# beside the hero, and their side is the hero: over their head then.
+	var beside := Rect2(figure.end.x + 1.0, figure.position.y - 2.0, Npc.FIGURE_WIDE, figure.size.y)
+	assert_true(side.intersects(beside), "at their side the plate covered the hero")
+	var moved := Rect2(Interaction.folk_spot(figure, size, true, beside), size)
+	assert_eq(moved.position, over.position, "over their head instead")
+	for bob: float in [-1.0, 0.0, 1.0]:
+		assert_false(Rect2(moved.position + Vector2(0, bob), size).intersects(beside), "bobbed %s: off the hero" % bob)
+	assert_eq(Interaction.folk_spot(figure, size, false, hero), side.position, "and from over their head to their side, the hero drawn there")
 	# Their mark waits while the plate has its place.
 	var villager: Npc = autofree(Npc.new())
 	villager._mark = autofree(Npc.mark_sprite("offer", true))

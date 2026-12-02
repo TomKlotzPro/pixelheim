@@ -695,6 +695,9 @@ func test_french_names_the_named_keys() -> void:
 	assert_eq(Controls.key_label(KEY_SPACE), "Espace")
 	assert_eq(Controls.shown("Esc"), "Échap")
 	assert_eq(Controls.shown("Enter"), "Entrée")
+	# The page keys as a French keyboard prints them (PIX-590).
+	assert_eq(Controls.shown("PgUp"), "Pg préc")
+	assert_eq(Controls.key_label(KEY_PAGEDOWN), "Pg suiv")
 	assert_eq(Controls.say("{key:dodge}", {}), "Maj", "a hint's key too")
 	assert_eq(Controls.shown("E"), "E", "a letter is a letter")
 	var cap: Keycap = autofree(UiStyle.keycap(Controls.shown("Esc")))

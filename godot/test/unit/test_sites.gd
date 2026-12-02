@@ -25,8 +25,21 @@ func test_the_villages_plots_are_staked_with_a_builder_each() -> void:
 	var workers := Town.site_workers(done)
 	assert_eq(workers.size(), 1)
 	assert_eq(workers[0]["name"], "Builder Joss")
-	assert_string_contains(workers[0]["lines"][1], "400g, 5 × Marsh Reed")
+	assert_string_contains(workers[0]["lines"][1], "400 gold and 5 marsh reeds")
 	assert_has(Npcs.on_map("town", 1, [], done).map(func(npc: Dictionary) -> String: return npc["id"]), "worker_thatch_cottage")
+
+
+## A builder says the price as a person would, and it is the board's price
+## still (PIX-590): its gold, and each count above one, stand in the words.
+func test_every_builder_says_the_boards_price_in_words() -> void:
+	for tier in range(1, 5):
+		for worker: Dictionary in Town.site_workers(Town.projects_through(tier)):
+			var said := String(worker["lines"][1])
+			assert_false("×" in said, "%s reads no column out" % worker["name"])
+			var cost: Dictionary = Town.project(String(worker["id"]).trim_prefix("worker_"))["cost"]
+			for amount: int in [int(cost["gold"])] + cost["items"].values().map(func(count: float) -> int: return int(count)):
+				if amount > 1:
+					assert_string_contains(said, str(amount), worker["name"])
 
 
 func test_a_funded_plot_becomes_its_house_and_the_town_shows_it() -> void:

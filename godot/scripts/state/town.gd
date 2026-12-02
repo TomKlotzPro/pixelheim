@@ -356,6 +356,8 @@ static func site_tiles(site: Dictionary) -> Dictionary:
 
 ## A builder by each site, waiting on the ledger: who they are, and what the
 ## project still asks (as villagers for Npcs.on_map).
+## They say the price in their own words, town.json's "asks" (PIX-590: Joss
+## read out the board's column, « 400g, 5 × Marsh Reed »).
 static func site_workers(done: Array) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for site: Dictionary in sites(done):
@@ -367,7 +369,7 @@ static func site_workers(done: Array) -> Array[Dictionary]:
 			"sprite": worker["sprite"],
 			"lines": [
 				String(entry["blurb"]),
-				Text.t("All it wants is %s. The board on the square takes it, and we'll have it up by the time you're back.") % cost_line(entry["id"]),
+				Text.t("All it wants is %s. The board on the square takes it, and we'll have it up by the time you're back.") % worker["asks"],
 			],
 		})
 	return out
