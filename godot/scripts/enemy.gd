@@ -410,7 +410,7 @@ func _physics_process(delta: float) -> void:
 	var shove := _shove(delta)
 	velocity += shove
 	var from := global_position
-	move_and_slide()
+	_move()
 	_hold_off(from)
 	if shove != Vector2.ZERO:
 		# Shoved, it still faces (and walks) the way it meant to.
@@ -632,6 +632,20 @@ func _keep_off(to_player: Vector2, delta: float) -> void:
 	velocity -= toward * closing
 	if velocity.length() <= 1.0:
 		facing = Gait.steer(facing, to_player)
+
+
+## Its move for the tick. A hero rolling through it is no body to it
+## (PIX-596): the hero's slide passes through it (player.gd's _slide), and
+## its own then pushed it out of the hero's body, tick after tick, the way
+## the roll went - an orc standing idle was carried two cells ahead.
+func _move() -> void:
+	var hero: Player = world.player
+	var rolled := hero.dodging
+	if rolled:
+		add_collision_exception_with(hero)
+	move_and_slide()
+	if rolled:
+		remove_collision_exception_with(hero)
 
 
 ## However its move went (PIX-458) - a slide along a wall, or its pack

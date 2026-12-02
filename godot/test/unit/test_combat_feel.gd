@@ -682,6 +682,35 @@ func test_a_roll_goes_through_the_foes_round_the_hero() -> void:
 		ghost.free()
 
 
+## PIX-596: a roll into a foe standing idle carried it ahead, pressed
+## against the hero (an orc two cells east went 42 -> 44 with a rogue's
+## roll): the hero's slide passed through it, and its own move then pushed
+## it out of the hero's body, tick after tick, the way the roll went. It
+## stands where it stood, the hero past it.
+func test_a_roll_into_a_foe_leaves_it_where_it_stood() -> void:
+	var hero := _cornered()
+	# Out on the open floor, clear of the corner's walls.
+	hero.global_position = CORNER + Vector2(0, 40)
+	var at := hero.global_position
+	var foe := _yeti(hero, at + Vector2(32, 0), "orc")
+	await wait_physics_frames(2)
+	hero.dodge(Vector2.RIGHT)
+	# The roll's twelve ticks (0.2 s), whatever the machine's clock says.
+	for i in 12:
+		hero.dodging = true
+		var from := foe.global_position
+		foe.velocity = Vector2.ZERO
+		foe._move()
+		foe._hold_off(from)
+		hero._physics_process(1.0 / 60.0)
+		await wait_physics_frames(1)
+	hero.dodging = false
+	assert_almost_eq(foe.global_position, at + Vector2(32, 0), Vector2(0.5, 0.5), "the foe stands where it stood")
+	assert_gt(hero.global_position.x, foe.global_position.x + 8.0, "and the hero is past it")
+	for ghost: Node in get_children().filter(func(node: Node) -> bool: return node is Sprite2D):
+		ghost.free()
+
+
 ## PIX-484: "1" right after a swing did nothing, with no word why. A skill's
 ## key waits for the hero as a roll's does, through the swing.
 func test_a_skill_pressed_during_a_swing_fires_when_the_hero_is_free() -> void:
