@@ -653,13 +653,21 @@ static func tint_spill(image: Image, grid: Dictionary) -> void:
 ## Maps whose snow whitens the pines a few cells past their edges (PIX-309:
 ## where the Reach's ridge met the Frostgate's at its pass, green pines stood
 ## right up against the white). Past a snowfield's edge the snow reaches
-## SNOW_SURE cells out for certain, and further along a ragged line, as far
-## as SNOW_REACH: how far it comes wanders slowly along the edge (every
-## SNOW_BENDS cells), so the white ends in drifts, not dots.
+## about SNOW_SURE cells out, and further along a ragged line, as far as
+## SNOW_REACH: how far it comes wanders slowly along the edge (every
+## SNOW_BENDS cells), so the white ends in drifts, not dots, and from each
+## cell along the edge to the next it comes a cell less, as far, or a cell
+## more (SNOW_RAGS, PIX-598: where the slow bend lay flat the white stopped
+## on one row for seven columns, a ruled line across the pines at the
+## mountain road's gate).
 const SNOWFIELDS := ["frostgate"]
 const SNOW_SURE := 2
 const SNOW_REACH := 5
 const SNOW_BENDS := 3.0
+## The orders a cell less, as far and a cell more come in along three cells
+## of an edge: each once in every three, so no four cells in a row can end
+## alike on the rags alone.
+const SNOW_RAGS: Array[Array] = [[-1, 0, 1], [-1, 1, 0], [0, -1, 1], [0, 1, -1], [1, -1, 0], [1, 0, -1]]
 
 
 ## Whether the snow off a snowfield whitens the pines on `cell` of `map_id`
@@ -675,14 +683,23 @@ static func snows_on(map_id: String, cell: Vector2i) -> bool:
 			continue
 		# Along the edge it faces: across a snowfield's north or south edge,
 		# down its east or west.
-		var along := float(plane.x if plane.x >= rect.position.x and plane.x < rect.end.x else plane.y) / SNOW_BENDS
+		var across := plane.x if plane.x >= rect.position.x and plane.x < rect.end.x else plane.y
+		var along := float(across) / SNOW_BENDS
 		var at := floori(along)
 		var t := along - at
 		t = t * t * (3.0 - 2.0 * t)
 		var bend := lerpf(_unit(at), _unit(at + 1), t)
-		if away <= SNOW_SURE + floori(bend * (SNOW_REACH - SNOW_SURE + 1)):
+		# The bend leaves a cell for the rags, which never pass SNOW_REACH.
+		if away <= SNOW_SURE + floori(bend * (SNOW_REACH - SNOW_SURE)) + _ragged(across):
 			return true
 	return false
+
+
+## A cell less (-1), as far (0) or a cell more (1) for the cell `across` an
+## edge (SNOW_RAGS), the order in each three cells its own.
+static func _ragged(across: int) -> int:
+	var three := floori(across / 3.0)
+	return SNOW_RAGS[absi(hash(Vector2i(three, 598))) % SNOW_RAGS.size()][across - three * 3]
 
 
 static func _unit(at: int) -> float:

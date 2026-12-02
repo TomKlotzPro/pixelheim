@@ -155,3 +155,36 @@ func test_the_reachs_pines_whiten_toward_the_frostgate() -> void:
 	assert_eq(kept.crown_image.get_pixel(68, 0).a, PunyTerrain.KIND_TONE)
 	assert_eq(kept.crown_image.get_pixel(68, 20).a, 0.0)
 	assert_eq(Woods.look_at(reach, Vector2i(66, 0)), "snowy", "and the pines on its rim there are snowy")
+
+
+## PIX-598: at the mountain road's gate the green pines met the snowy ones
+## on a ruled line: where the snow's slow bend lay flat, it stopped on one
+## row for seven columns. Along every edge it comes off a snowfield by, the
+## white ends on one line for three cells at the most, as a ridge's face
+## does (PIX-571).
+func test_the_snow_ends_on_no_ruled_line() -> void:
+	var field := ReachPlane.rect_of("frostgate")
+	for id: String in ["overworld", "greyhold"]:
+		var own := ReachPlane.rect_of(id)
+		var near := field.grow(PunyTerrain.SNOW_REACH).intersection(own)
+		assert_gt(near.get_area(), 0, "%s lies by the Frostgate" % id)
+		# Down from its south edge, a column at a time; in from its east and
+		# west, a row at a time.
+		for across: bool in [true, false]:
+			var runs := ""
+			var last := -1
+			var run := 0
+			var longest := 0
+			for along in range(near.position.x if across else near.position.y, near.end.x if across else near.end.y):
+				var reach := 0
+				for off in range(near.position.y if across else near.position.x, near.end.y if across else near.end.x):
+					if PunyTerrain.snows_on(id, (Vector2i(along, off) if across else Vector2i(off, along)) - own.position):
+						reach += 1
+				run = run + 1 if reach == last else 1
+				last = reach
+				# Bare of snow is no edge.
+				if reach > 0:
+					longest = maxi(longest, run)
+				runs += str(reach)
+			assert_lte(longest, 3, "%s, %s: the white's edge runs straight %d cells (%s)" % [id, "by column" if across else "by row", longest, runs])
+
