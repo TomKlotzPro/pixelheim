@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.425.0",
+      "date": "2026-12-02",
+      "codename": "Laid Stone",
+      "notes": [
+        "Greyhold's yard is laid like a square, mossy flags inside a border of setts; the inn's middle floor has its tables and rugs; the Vault's rugs lie inside their rooms",
+        "The sounds of the jetty, the boats, the cloth and the embers fade from the hero, not from the middle of the screen, and the sea at the piles falls quiet with Reduce motion",
+        "Saltmere's camps keep clear of each other's tents"
+      ]
+    },
+    {
       "version": "0.424.0",
       "date": "2026-12-02",
       "codename": "First Steps",

@@ -4385,6 +4385,10 @@ msgid "Greyhold's south gate reads as a gate at last: two towers with the gate o
 msgstr "La porte sud de Greyhold ressemble enfin à une porte : deux tours avec la porte ouverte entre elles, la route qui la traverse et remonte la cour jusqu'à la porte du donjon, et les lanternes devant les tours pour éclairer les deux côtés la nuit (playtest de Tom)"
 
 #: assets/data/changelog.json
+msgid "Greyhold's yard is laid like a square, mossy flags inside a border of setts; the inn's middle floor has its tables and rugs; the Vault's rugs lie inside their rooms"
+msgstr "La cour de Greyhold est pavée comme une place, dalles moussues dans une bordure de pavés ; l'étage du milieu de l'auberge a ses tables et ses tapis ; les tapis du Caveau des rois restent dans leurs salles"
+
+#: assets/data/changelog.json
 msgid "Ground Floor"
 msgstr "Rez-de-chaussée"
 
@@ -4799,6 +4803,10 @@ msgstr "UN BUTIN À SA PLACE : un monstre des terres sauvages lâche ce que l�
 #: assets/data/changelog.json
 msgid "LOOT WHERE IT FALLS: wild loot names the regions that drop it (imp horn in the Mirefen, wolf pelts in the forest, marsh and on the coast), not a floor of the mountain"
 msgstr "LE BUTIN LÀ OÙ IL TOMBE : le butin sauvage indique les régions où on le trouve (corne de diablotin dans les Marais de Fange, peaux de loup dans la forêt, les marais et sur la côte), et non un étage de la montagne"
+
+#: assets/data/changelog.json
+msgid "Laid Stone"
+msgstr "Pierres posées"
 
 #: assets/data/changelog.json
 msgid "Laid by a Mason"
@@ -6335,6 +6343,10 @@ msgstr "Routes sûres"
 #: assets/data/changelog.json
 msgid "Salt on the Wind"
 msgstr "Du sel dans le vent"
+
+#: assets/data/changelog.json
+msgid "Saltmere's camps keep clear of each other's tents"
+msgstr "Les camps de Saltmere s'écartent des tentes des autres"
 
 #: assets/data/changelog.json
 msgid "Saltmere's doors are shut for now: its people, their quests and the sea cave come with the coast's own chapter"
@@ -8115,6 +8127,10 @@ msgstr "Le bouton de la forge dit Fabriquer, ses recettes tiennent sur leurs lig
 #: assets/data/changelog.json
 msgid "The sound and settings buttons got proper glyphs, and loading is a big honest LOADING with marching dots"
 msgstr "Les boutons du son et des réglages ont de vrais pictogrammes, et le chargement est un grand CHARGEMENT honnête avec des points qui défilent"
+
+#: assets/data/changelog.json
+msgid "The sounds of the jetty, the boats, the cloth and the embers fade from the hero, not from the middle of the screen, and the sea at the piles falls quiet with Reduce motion"
+msgstr "Les bruits de la jetée, des barques, du linge et des braises s'éloignent depuis le héros et non depuis le milieu de l'écran, et la mer contre les pieux se tait avec Réduire les animations"
 
 #: assets/data/changelog.json
 msgid "The stat sheet explains all of it with live numbers, as always"
