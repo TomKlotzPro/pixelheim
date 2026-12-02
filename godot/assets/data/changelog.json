@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "0.423.0",
+      "date": "2026-12-02",
+      "codename": "Tales of the Reach",
+      "notes": [
+        "Every region has a side story told by someone who lives there, with a twist or a choice: Odile's letters, a song off Saltmere's point, a goblin after a job, a door in an oak, Greyhold's watchword, a wail on the pass and a wisp in a jar",
+        "The dreams, the collar, the Vault's door and both endings play in the real world, each cut to its own orchestral cue",
+        "Fights hit harder: a longer freeze on a crit or a kill, the body thrown on the killing blow, a wider swing, a squash as you roll, and the camera shaking only for the heavy blows",
+        "Rooms by night are lit by their candles and hearths, the Kings' Vault keeps its urns and armour, and a storm's puddles show the grey sky by day",
+        "You hear planks under your feet on the jetty and the boardwalks, the sea at the piles and the boats creaking by night, cloth in the wind and a burnt stead's embers",
+        "Saltmere's jetty is two planks wide, every tent and net moves in the wind, a sea cave pool lies clear, crabs keep off their fire, damage numbers stay by their foe in a crowd, and the Reach meets the Mirefen without a ruled line"
+      ]
+    },
+    {
       "version": "0.422.0",
       "date": "2026-12-01",
       "codename": "Full Orchestra",

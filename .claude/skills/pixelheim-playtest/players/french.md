@@ -3,7 +3,7 @@
 **Goal:** play the game in French and find every word that's wrong. Cut-off or overflowing text, English left untranslated, mistakes, and typography that breaks the game's rules.
 
 **Start:** three sessions, each a fresh profile. Stop each before starting the next.
-1. `start --lang fr`: the title, Options, hero creation and the opening scene, up to the first fight on the road. The captions move on by themselves (`SKILL.md`): read them by polling `wait:0.6`, and press no E in the opening.
+1. `start --lang fr`: the title, Options, the opening scene, then hero creation, up to the first fight on the road. The captions move on by themselves (`SKILL.md`): read them by polling `wait:0.6`, and press no E in the opening.
 2. `start --lang fr --map town --at 11,8 --flags "--prologue 5"`, then `keys "w, e"`: Maren and the dawn's boxes. For the night's earlier steps, `--prologue 2` to `4` start on the square, a long walk away: add an `--at` beside that step's place (the caller on Upper Street, Sela's tent, the well and the burning homes). Then `start --lang fr --role warrior --map town`: the village's people by day.
 3. `start --lang fr --role warrior --map town_shop --flags shop`: a shop's goods.
 
@@ -16,10 +16,11 @@ Quote the words from `look`'s `text` and `hud` when they show them, so the quote
 Start with what the last runs left: Builder Joss (in the harness's Hamlet he stands at town 11,33 by the thatched cottage's plot: `start --lang fr --role warrior --map town --at 12,33`), a plain level-up (« NIVEAU SUPÉRIEUR » comes from a plain launch's Night of Ash fights; `rankup` plays the ascension instead), Maren and the dawn (session 2), the notice board and Odo's counter (session 3), and a dungeon.
 
 1. **The title and its menu**, then the options screen.
-2. **Making a hero**: choose each role in turn and read its description before you type the name. play.py can't type « é »: don't test an accented name.
-3. **The opening scene, the Night of Ash and the dawn**: read every box.
-4. **In the village**: talk to each person you meet, and open each screen at least once (I, M, Q, C, K, B, Esc). A shop's list of goods, the bank and the notice board. Then with « Texte de lecture agrandi » on: the ledger screens (the mayor's works, the bank) and each counter.
-5. **One fight**, for the numbers and words it shows.
+2. **The opening scene**: New Game plays it before hero creation. Read every caption.
+3. **Making a hero**: choose each role in turn and read its description before you type the name. play.py can't type « é »: don't test an accented name.
+4. **The Night of Ash and the dawn**: read every box.
+5. **In the village**: talk to each person you meet, and open each screen at least once (I, M, Q, C, K, B, Esc). A shop's list of goods, the bank and the notice board. Then with « Texte de lecture agrandi » on: the ledger screens (the mayor's works, the bank) and each counter.
+6. **One fight**, for the numbers and words it shows.
 
 ## Check
 

@@ -570,9 +570,11 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/mirefen/feature.gd` — The Mirefen alive in the harness (PIX-401)
 - `scripts/features/mirefen/mire_art.gd` — What the Mirefen stands in that Shade's sheets don't draw (PIX-401)
 - `scripts/features/mirefen/mire_dressing.gd` — The Mirefen alive (PIX-401, the v0.307 world audit: « a uniform fen of puddles and a few shrubs, one ruin and two camps »)
+- `scripts/features/near_sounds/feature.gd` — The pieces heard where they stand (PIX-585: v0.420's jetty at Saltmere, its cloth in the wind and the burnt steads were silent)
 - `scripts/features/night_shadows/feature.gd` — The lamps' shadows in the harness (PIX-490)
 - `scripts/features/night_shadows/night_shadows_layer.gd` — What blocks the lamps' light on a map (PIX-490), once everything stands
 - `scripts/features/relief/feature.gd` — Light relief in the harness (PIX-528): `--relief` and the report's relief=, and the lights' rim's `--rim` and rim= (PIX-531), their rows beside this script and their flows in tools/flows.d/relief.txt.
+- `scripts/features/side_stories/feature.gd` — The regions' side stories in the harness (PIX-584): one quest in each of the seven regions, told by one of its people, with a twist or a choice.
 - `scripts/features/storm/feature.gd` — Thunderstorms in the harness (PIX-491): `storm`, `drying` and `--strike`, the puddles' layer (PuddlesLayer) and the report's storm=, their rows beside this script and their flows in tools/flows.d/storm.txt.
 - `scripts/features/storm/puddles_layer.gd` — What the rain leaves on a map under the sky (PIX-491)
 - `scripts/features/sway/feature.gd` — The wind in cloth and reeds in the harness (PIX-521, MapLayer.sway, shaders/sway.gdshader)
@@ -737,7 +739,6 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/stats_screen.gd` — The stat sheet (WorldHud's sheet + statInfo): who the hero is, the pools and defenses, and the five stats with what each point would buy, spent here with E.
 - `scripts/stone_walls.gd` — The walls standing in the open that are neither a ruin nor Pixelheim's rampart (PIX-386, Tom on PIX-381's ruins: the other walls built from the same pale pieces)
 - `scripts/storm.gd` — A thunderstorm over the hero, frame by frame (PIX-491)
-- `scripts/story_village.gd` — The story's village (PIX-139): the backdrop of the scenes told of Pixelheim under its mountain (Cutscene's "village" stage: the endings), its street at night under the Ashen Mountain, in Shade's art, drawn in art pixels at 2x.
 - `scripts/streets.gd` — Paving in the Medieval Age's stone (PIX-307).
 - `scripts/telegraph.gd` — A danger marked on the ground before it lands (PIX-150, shared by the bosses and, PIX-155, the elites)
 - `scripts/throne_screen.gd` — Morvax's choice (PIX-253 step 10; the old throne's choice, PIX-157, re-aimed): the courier's last word.

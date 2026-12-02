@@ -1,0 +1,5 @@
+# The pieces heard where they stand (PIX-585): `field | says`, as the
+# core's (scripts/harness_report.txt), which it joins after its head, by
+# name; each one's function is `field_<name>(report)` in feature.gd.
+footstep | after a --walk, the step the hero's last cell makes by its ground and what's laid over it (World.step_at): step_planks on a jetty, a bridge or a boardwalk (PIX-585)
+heard | the pieces heard here now, each looping where the nearest of its kind stands within its reach, at its level over its family's: the jetty's piles and its moored boats by night, cloth in the wind (lower in the everyday wind, none with Reduce motion), a burnt stead's cinders by night: piles 0.0 boats 0.0 (PIX-585)

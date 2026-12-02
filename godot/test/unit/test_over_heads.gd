@@ -128,6 +128,68 @@ func test_a_number_keeps_by_its_own_foe_and_on_the_screen() -> void:
 	assert_lte(seen.end.x, rig.edge, "%s on the screen" % seen)
 
 
+## PIX-586: three orcs in a file beside the hero, one swing on all three:
+## the bottom one's 18 had no side free (the hero at one, the middle one's
+## number at the other) and stood on the middle orc's body. Each number
+## rises by its own foe, off every other and off the hero, whatever the
+## order the blows land in.
+func test_a_file_of_foes_each_number_by_its_own() -> void:
+	for order: Array in [[0, 1, 2], [2, 1, 0], [1, 0, 2], [1, 2, 0]]:
+		var world := StubWorld.new()
+		add_child_autofree(world)
+		autofree(world.camera_rig)
+		world.fx.world = world
+		world.player.global_position = Vector2(200, 200)
+		var hero := Rect2(world.player.global_position + Foes.HERO.position, Foes.HERO.size)
+		world.fx.keep_clear([] as Array[Rect2], [] as Array[Rect2], [hero] as Array[Rect2])
+		var file: Array[Node2D] = []
+		for row in 3:
+			var foe := Node2D.new()
+			add_child_autofree(foe)
+			foe.add_to_group("mobs")
+			foe.global_position = Vector2(200 + TILE, 200 + (row - 1) * TILE)
+			file.append(foe)
+		for index: int in order:
+			world.fx.float_number(23 - index, file[index].global_position + Vector2(0, -18), Color.WHITE, false, file[index])
+		for at in order.size():
+			var foe: Node2D = file[order[at]]
+			var number: Rect2 = world.fx.shown()[at]
+			var path := number.grow_individual(0.0, WorldFx.NUMBER_RISE, 0.0, 0.0)
+			assert_false(path.intersects(hero), "order %s: %s off the hero %s" % [order, number, hero])
+			for other: Node2D in file:
+				var body := Rect2(other.global_position + Foes.HERO.position, Foes.HERO.size)
+				assert_true(other == foe or not path.intersects(body), "order %s: %s never over the foe at %s" % [order, number, other.global_position])
+			assert_lte(absf(number.get_center().x - foe.global_position.x), WorldFx.ASIDE_MOST + 4.5, "order %s: %s by its foe %s" % [order, number, foe.global_position])
+			assert_lt(number.position.y, foe.global_position.y, "order %s: %s over its feet" % [order, number])
+		for foe in file:
+			foe.remove_from_group("mobs")
+
+
+## PIX-586: an orc in the cell over the hero, the hero's own red 5 rose on
+## its body and read as a blow dealt to it. It comes up at the hero's
+## head's side then, off the foe.
+func test_the_heros_own_number_keeps_off_a_foe_over_them() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	autofree(world.camera_rig)
+	world.fx.world = world
+	world.player.global_position = Vector2(200, 200)
+	var hero := Rect2(world.player.global_position + Foes.HERO.position, Foes.HERO.size)
+	world.fx.keep_clear([] as Array[Rect2], [] as Array[Rect2], [hero] as Array[Rect2])
+	var foe := Node2D.new()
+	add_child_autofree(foe)
+	foe.add_to_group("mobs")
+	foe.global_position = Vector2(200, 200 - TILE)
+	world.fx.float_number(5, world.player.global_position + Vector2(0, -22), Color.RED, false, world.player)
+	var number: Rect2 = world.fx.shown()[0]
+	var body := Rect2(foe.global_position + Foes.HERO.position, Foes.HERO.size)
+	assert_false(number.grow_individual(0.0, WorldFx.NUMBER_RISE, 0.0, 0.0).intersects(body), "%s and its rise off the foe %s" % [number, body])
+	assert_false(number.intersects(hero), "off the hero's face %s" % hero)
+	assert_lte(absf(number.get_center().x - hero.get_center().x), WorldFx.ASIDE_MOST + 4.5, "by the hero")
+	assert_between(number.get_center().y, hero.position.y - WorldFx.NUMBER_LIFT, hero.get_center().y, "at their head")
+	foe.remove_from_group("mobs")
+
+
 ## PIX-571: with no side free (the hero at one, the view's end at the other)
 ## under a pack's marks, the number stood three cells over the foe it hit.
 ## It steps up NUMBER_LIFT at most and shows there, by its foe.

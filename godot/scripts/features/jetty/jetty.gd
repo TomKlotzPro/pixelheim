@@ -301,7 +301,7 @@ static func rope_texture(span: Vector2i) -> Texture2D:
 	return _ropes[span]
 
 
-## What the harness reports (jetty=): piles 20 shade 9 bollards 2 ropes 3.
+## What the harness reports (jetty=): piles 20 shade 8 bollards 2 ropes 3.
 static func describe(view: MapView) -> String:
 	if view == null or not view.has_meta("jetty"):
 		return ""

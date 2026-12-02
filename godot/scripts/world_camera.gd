@@ -54,9 +54,12 @@ var _hero_px := Vector2.ZERO
 var _shake_left := 0.0
 var _shake_total := 0.0
 var _shake_strength := 0.0
+var _shake_along := Vector2.ZERO
+## How many times a shake along a blow rocks there and back.
+const SHAKE_ROCKS := 1.5
 ## A blow lands: the world holds its breath for a few hundredths of a second
 ## (PIX-155), counted in real time so the stop can end itself.
-var _stopped := false
+var _stop: SceneTreeTimer
 ## What the camera is held in, in world pixels (set_bounds): the map the
 ## hero stands on, and the maps drawn beside it (One Reach, PIX-269, step
 ## 5); the bounds as they're held now, eased toward those as they grow or
@@ -244,7 +247,9 @@ func punch(direction: Vector2) -> void:
 	_punch = direction.normalized() * PUNCH
 
 
-func shake(strength: float, seconds: float) -> void:
+## `along` a blow's way (PIX-583), it rocks back and forth along it, on whole
+## screen pixels and off the dice; without, it rattles every way.
+func shake(strength: float, seconds: float, along := Vector2.ZERO) -> void:
 	if GameState.settings.reduce_motion or camera == null:
 		return
 	if strength * seconds < _shake_strength * _shake_left:
@@ -252,6 +257,7 @@ func shake(strength: float, seconds: float) -> void:
 	_shake_strength = strength
 	_shake_total = seconds
 	_shake_left = seconds
+	_shake_along = along.normalized()
 
 
 func _apply_shake(delta: float) -> void:
@@ -262,28 +268,45 @@ func _apply_shake(delta: float) -> void:
 		if camera.offset != Vector2.ZERO:
 			camera.offset = Vector2.ZERO
 		return
+	# Drawn before it is counted down: its first frame is its whole throw.
+	camera.offset = shake_offset(_shake_strength, _shake_total - _shake_left, _shake_total, _shake_along) / camera.zoom.x
 	_shake_left = maxf(0.0, _shake_left - delta)
-	var power := _shake_strength * _shake_left / _shake_total / camera.zoom.x
-	camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * power
+
+
+## A directional shake's offset in screen pixels, `since` seconds into its
+## `total`: thrown the blow's way at first, rocking back and forth
+## SHAKE_ROCKS times as it eases to nothing. Without a way, the rattle.
+static func shake_offset(strength: float, since: float, total: float, along: Vector2) -> Vector2:
+	var power := strength * maxf(0.0, 1.0 - since / total)
+	if along == Vector2.ZERO:
+		return Vector2(randf_range(-1, 1), randf_range(-1, 1)) * power
+	return (along * power * cos(TAU * SHAKE_ROCKS * since / total)).round()
 
 
 ## The stop's timer goes with the rig (a reload: the title, another slot, a
 ## language), and the engine's clock is everyone's: handed back as the rig
 ## leaves (PIX-503: the title and the next world ran at a quarter speed).
 func _exit_tree() -> void:
-	if _stopped:
+	if _stop != null:
 		Engine.time_scale = 1.0
-		_stopped = false
+		_stop = null
 
 
+## A stop inside a stop never stacks: the longer of the two is what is left
+## (PIX-583: a kill landing inside a hit's stop got only the hit's).
 func hit_stop(seconds: float, scale := 0.08) -> void:
-	if _stopped or GameState.settings.reduce_motion:
+	if seconds <= 0.0 or GameState.settings.reduce_motion:
 		return
-	_stopped = true
+	if _stop != null:
+		if seconds > _stop.time_left:
+			_stop.time_left = seconds
+			Engine.time_scale = scale
+		return
 	Engine.time_scale = scale
-	get_tree().create_timer(seconds, true, false, true).timeout.connect(func() -> void:
+	_stop = get_tree().create_timer(seconds, true, false, true)
+	_stop.timeout.connect(func() -> void:
 		Engine.time_scale = 1.0
-		_stopped = false
+		_stop = null
 	)
 
 

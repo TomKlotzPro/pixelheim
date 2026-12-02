@@ -34,6 +34,7 @@ static func _plan_room(view: MapView) -> void:
 	if view.untended():
 		PunyInterior.bare(dressed, view.data.id + view.data.variant, "council")
 		PunyInterior.snuff(dressed)
+	PunyInterior.unglaze(view.data.id, room["walls"], dressed)
 	view.buildings = {
 		"pieces": room["pieces"], "decor": {}, "freed": [], "floor": room["floor"], "walls": room["walls"], "void": room["void"], "over": room["over"],
 		"rug": dressed["rug"], "objects": dressed["objects"], "tops": dressed["tops"], "lifted": dressed["lifted"], "art": dressed["art"],

@@ -16,6 +16,9 @@ extends Screen
 ## and a step with `t` runs when the scene's clock, counted from its theme,
 ## reaches that second, so each cut lands on the music's phrase however
 ## long a frame took. Everything such a stage moves is read off that clock.
+## Every scene of the story is staged so (PIX-577): no painted board is
+## left, only the world and the dark. A dream keeps a dream's look over
+## the real place ("dream": the corners fallen in, the colours cooled).
 
 const VIEW := Vector2(1280, 720)
 ## The letterbox: black bars top and bottom; the captions read in the lower.
@@ -23,7 +26,7 @@ const BAR := 76
 ## Seconds per letter as a caption types itself out.
 const TYPE_S := 0.035
 ## What a step can be.
-const KINDS := ["stage", "fade", "caption", "card", "tint", "ash", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "sky", "glow", "sound"]
+const KINDS := ["stage", "fade", "caption", "card", "tint", "ash", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "sky", "glow", "sound", "dream"]
 ## The longest a scene holds its frame for its theme's pack (the web's,
 ## PIX-518), in seconds: past them it plays to the game's own tune.
 const THEME_WAIT_S := 6.0
@@ -36,11 +39,15 @@ const SCORE_BEHIND := 1.0
 ## What a place's stage stands in the world is in this group, gone with the
 ## stage (and, as the world's own decor, with its map).
 const STAGED := &"staged"
-## The stages a scene can set: a painted backdrop, or the world itself
-## (PIX-253 step 9: the square at dawn after the Night of Bells, held still
-## under the letterbox), where an actor stands on a cell (`cell`) and
-## crosses to one (`to_cell`) at the world's own scale.
-const STAGES := ["village", "path", "lair", "dark", "world"]
+## The stages a scene can set: the dark, or the world itself (PIX-253 step
+## 9: the square at dawn after the Night of Bells, held still under the
+## letterbox), where an actor stands on a cell (`cell`) and crosses to one
+## (`to_cell`) at the world's own scale. The painted boards (the village,
+## the path, the lair) went with PIX-577.
+const STAGES := ["dark", "world"]
+## A dream's look: what the corners fall into, and how far.
+const DREAM := Color("0b0720")
+const DREAM_EDGE := 0.92
 
 ## Which scene to play, and what to do after (skipped or not).
 var scene_id := "opening"
@@ -200,8 +207,12 @@ func _play() -> void:
 				continue
 			from_kind = ""
 			black.color.a = 0.0
+			# Begun here, the clock is this step's second.
+			clock = float(step.get("t", clock))
 		if step.has("t"):
-			await _until(float(step["t"]), step["kind"] in ["caption", "logo"])
+			# A line passed with E stops at the next thing to read: a line,
+			# the logo, or the roll (PIX-577: never past the credits).
+			await _until(float(step["t"]), step["kind"] in ["caption", "logo", "credits"])
 			if finished:
 				return
 		# What follows a timed step untimed is due with it: while a line is
@@ -320,6 +331,8 @@ func _run(step: Dictionary) -> void:
 			# (PIX-576: they all played at once, two bells at the name).
 			if not _passing:
 				Sound.play(String(step["event"]))
+		"dream":
+			_dream()
 		"fade":
 			await _fade(1.0 if step["to"] == "black" else 0.0, float(step.get("seconds", 0.6)))
 		"caption":
@@ -433,13 +446,6 @@ func _stage(step: Dictionary) -> void:
 	if _line_until <= 0.0:
 		caption.text = ""
 	match name:
-		"village":
-			var village := StoryVillage.new()
-			stage.add_child(village)
-		"path":
-			stage.add_child(_path())
-		"lair":
-			stage.add_child(_lair())
 		"world":
 			# Nothing drawn: the world shows through, held where it stands,
 			# or set at a place of its own (`map`).
@@ -467,8 +473,8 @@ func _place(step: Dictionary) -> void:
 		_took = {
 			"map": world.map.id, "steps": GameState.world.steps, "follows": world.camera_rig.follows, "hero": world.player.visible,
 			"zoom": camera.zoom, "modes": {}, "limits": [camera.limit_left, camera.limit_top, camera.limit_right, camera.limit_bottom],
+			"hidden": [],
 		}
-		world.player.visible = false
 		RenderingServer.global_shader_parameter_set("hero_at", Foes.NOBODY)
 		world.camera_rig.follows = false
 		camera.limit_left = -10000000
@@ -477,14 +483,35 @@ func _place(step: Dictionary) -> void:
 		camera.limit_bottom = 10000000
 	if world.map.id != String(step["map"]):
 		world.set_scene(world.load_map(String(step["map"])))
+	# What a night or an ending set out in the place, set out again in the
+	# place drawn anew (`set`: the Night of Bells' lanterns, an ending's).
+	match String(step.get("set", "")):
+		"bells":
+			world.night.set_out()
+		"lanterns":
+			world.stage.set_lanterns()
+	# The hero stands in the picture only where the story has them (`hero`).
+	world.player.visible = bool(step.get("hero", false)) and bool(_took["hero"])
 	_alive()
-	GameState.world.steps = steps_at(String(step.get("hour", "21:30")))
-	world.folk.keep_hours()
-	# Who the dusk gathered on the square goes home through the scene's
-	# night, as under the title.
+	# The place's own hour unless the scene names one.
+	GameState.world.steps = steps_at(String(step["hour"])) if step.has("hour") else float(_took["steps"])
+	world.folk.keep_hours(bool(step.get("gather", false)))
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
 		villager.unmarked = true
-		if villager.gather_at != Npc.NOWHERE and DayNight.is_night(GameState.world.steps):
+		# A dream's place is empty but for whom it dreams of (`folk`: false).
+		if not step.get("folk", true) and villager.visible:
+			villager.visible = false
+			(_took["hidden"] as Array).append(villager.get_instance_id())
+		# Moved as drawn under the hold, as under the title (a body synced
+		# to physics stands where the pause found it).
+		villager.sync_to_physics = false
+		if step.get("gather", false):
+			# The town on the square (an ending): each on their spot.
+			if villager.gather_at != Npc.NOWHERE and not villager.away:
+				villager.place_at(villager.gather_at)
+		elif villager.gather_at != Npc.NOWHERE and DayNight.is_night(GameState.world.steps):
+			# Who the dusk gathered on the square goes home through the
+			# scene's night, as under the title.
 			villager.gather_at = villager.home
 	camera.zoom = Vector2.ONE * float(step.get("zoom", CameraRig.ZOOM))
 	camera.offset = Vector2.ZERO
@@ -501,6 +528,19 @@ func _alive() -> void:
 		if not modes.has(node.get_instance_id()):
 			modes[node.get_instance_id()] = node.process_mode
 		node.process_mode = Node.PROCESS_MODE_ALWAYS
+	# But not the hero, nor a foe of the hero's own map (PIX-577: a scene on
+	# the map they stand on): held as the pause holds them, the foes unseen.
+	var held: Array[Node] = get_tree().get_nodes_in_group("mobs")
+	held.append(world.player)
+	for node: Node in held:
+		if node.is_queued_for_deletion():
+			continue
+		if not modes.has(node.get_instance_id()):
+			modes[node.get_instance_id()] = node.process_mode
+		node.process_mode = Node.PROCESS_MODE_PAUSABLE
+		if node != world.player and (node as CanvasItem).visible:
+			(node as CanvasItem).visible = false
+			(_took["hidden"] as Array).append(node.get_instance_id())
 
 
 ## The world as the scene found it: its map (the title's village drawn
@@ -521,6 +561,12 @@ func _give_back() -> void:
 		var node := instance_from_id(id) as Node
 		if node != null:
 			node.process_mode = modes[id]
+	for id: int in _took["hidden"]:
+		var foe := instance_from_id(id) as CanvasItem
+		if foe != null:
+			foe.visible = true
+	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+		villager.sync_to_physics = true
 	world.camera_rig.follows = _took["follows"]
 	world.player.visible = _took["hero"]
 	var limits: Array = _took["limits"]
@@ -535,7 +581,16 @@ func _give_back() -> void:
 	else:
 		GameState.world.steps = _took["steps"]
 		if world.map.id != home:
-			world.go(world.load_map(home), GameState.world.cell, Passage.CUT)
+			# The hero never left: their map is drawn again round them where
+			# they stand, not come to (PIX-577: waking from a dream rang the
+			# door, said the inn's name and saved as a coming does), its foes
+			# back as the scene's place had none. A night comes to it still.
+			var place := world.load_map(home)
+			world.map = place
+			world.go(place, GameState.world.cell, Passage.REDRAW)
+			if get_tree().get_nodes_in_group("mobs").all(func(foe: Node) -> bool: return foe.is_queued_for_deletion()):
+				world.foes.spawn_for(place)
+			world.camera_rig.cut()
 		else:
 			world.folk.keep_hours()
 			world.camera_rig.cut()
@@ -625,7 +680,7 @@ func _glow(step: Dictionary) -> void:
 		var haze := Sprite2D.new()
 		haze.texture = Lights.soft()
 		haze.scale = Vector2.ONE * light.texture_scale
-		haze.material = StoryVillage.additive()
+		haze.material = Lights.additive()
 		haze.modulate = Color(light.get_meta("tint") as Color, 0.0)
 		light.add_child(haze)
 		world.actors.add_child(light)
@@ -648,6 +703,8 @@ func _glow(step: Dictionary) -> void:
 func _stand(step: Dictionary, spec: Dictionary) -> void:
 	var size := float(step.get("scale", 1.0))
 	var body := Node2D.new()
+	body.set_meta("step", step)
+	body.set_meta("spec", spec)
 	body.add_to_group(STAGED)
 	body.add_to_group("decor")
 	var sprite := AnimatedSprite2D.new()
@@ -664,6 +721,9 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 		body.add_child(preload("res://scripts/enemy.gd").ground_shadow(sprite, size, sprite.position.y))
 	if step.has("tint"):
 		sprite.self_modulate = Color(String(step["tint"]))
+	# Over the roofs (`fly`): Fafnyr going home.
+	if step.get("fly", false):
+		body.z_index = 50
 	body.add_child(sprite)
 	_animate(sprite, step)
 	if step.get("lantern", false):
@@ -698,106 +758,23 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 			sprite.play(wanted), body, false, still)
 
 
-## The mountain path at night: a dark slope, the road up it, dead pines.
-func _path() -> Control:
-	var root := Control.new()
-	root.size = VIEW
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sky := Gradient.new()
-	sky.set_color(0, Color("07060f"))
-	sky.set_color(1, Color("2a1a32"))
-	var fill := GradientTexture2D.new()
-	fill.gradient = sky
-	fill.fill_to = Vector2(0, 1)
-	var back := TextureRect.new()
-	back.texture = fill
-	back.size = VIEW
-	root.add_child(back)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7
-	for i in 50:
-		var star := ColorRect.new()
-		star.size = Vector2.ONE * (2 if rng.randf() < 0.8 else 4)
-		star.position = Vector2(rng.randf_range(0, VIEW.x), rng.randf_range(BAR, 300))
-		star.color = Color(1, 0.95, 0.85, rng.randf_range(0.25, 0.8))
-		root.add_child(star)
-	# Fafnyr's fire on the peak the road climbs to.
-	var fire := Sprite2D.new()
-	fire.texture = StoryVillage.glow_texture(90, Color("ff5a20"), 0.45, 6)
-	fire.material = StoryVillage.additive()
-	fire.position = Vector2(520, 246)
-	root.add_child(fire)
-	var slope := Polygon2D.new()
-	slope.polygon = PackedVector2Array([Vector2(0, 470), Vector2(380, 300), Vector2(520, 240), Vector2(760, 330), Vector2(1280, 420), Vector2(1280, 720), Vector2(0, 720)])
-	slope.color = Color("0d0a18")
-	root.add_child(slope)
-	var ground := TileMapLayer.new()
-	ground.tile_set = PunyTerrain.tileset()
-	ground.scale = Vector2(3, 3)
-	ground.position = Vector2(0, 480)
-	ground.modulate = Color(0.32, 0.3, 0.5)
-	for x in 28:
-		for y in 5:
-			var tile: int = [1, 2, 28, 29][absi(x * 7 + y * 3) % 4]
-			if y == 1:
-				tile = 5
-			elif y in [2, 3]:
-				tile = [13, 14][absi(x + y) % 2]
-			PunyTerrain.place(ground, Vector2i(x, y), tile)
-	root.add_child(ground)
-	for x: int in [60, 240, 1080, 1210]:
-		var pine := Sprite2D.new()
-		var region := AtlasTexture.new()
-		region.atlas = load(PunyTerrain.SHEET)
-		region.region = PunyTerrain.region(197)
-		pine.texture = region
-		pine.scale = Vector2(3, 3)
-		pine.position = Vector2(x, 470)
-		pine.modulate = Color(0.12, 0.1, 0.2)
-		root.add_child(pine)
-	return root
-
-
-## A boss's lair: black going to embers at the floor, sparks rising.
-func _lair() -> Control:
-	var root := Control.new()
-	root.size = VIEW
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var heat := Gradient.new()
-	heat.set_color(0, Color("050204"))
-	heat.set_color(1, Color("4a1206"))
-	var fill := GradientTexture2D.new()
-	fill.gradient = heat
-	fill.fill_to = Vector2(0, 1)
-	var back := TextureRect.new()
-	back.texture = fill
-	back.size = VIEW
-	root.add_child(back)
-	var glow := Sprite2D.new()
-	glow.texture = StoryVillage.glow_texture(220, Color("ff5a20"), 0.35, 6)
-	glow.material = StoryVillage.additive()
-	glow.position = Vector2(VIEW.x / 2, VIEW.y - 60)
-	root.add_child(glow)
-	var sparks := CPUParticles2D.new()
-	sparks.position = Vector2(VIEW.x / 2, VIEW.y - BAR)
-	sparks.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	sparks.emission_rect_extents = Vector2(VIEW.x / 2, 4)
-	sparks.amount = 40
-	sparks.lifetime = 4.0
-	sparks.preprocess = 4.0
-	sparks.direction = Vector2.UP
-	sparks.spread = 25.0
-	sparks.gravity = Vector2(0, -12)
-	sparks.initial_velocity_min = 30.0
-	sparks.initial_velocity_max = 70.0
-	sparks.scale_amount_min = 2.0
-	sparks.scale_amount_max = 3.0
-	sparks.color = Color("ff9a40")
-	sparks.material = StoryVillage.additive()
-	if still:
-		sparks.speed_scale = 0.0
-	root.add_child(sparks)
-	return root
+## A dream's look over the real place (PIX-577): the corners fall into the
+## dark, so the eye keeps to the middle of the picture, as in sleep. It goes
+## with its stage.
+func _dream() -> void:
+	var shade := Gradient.new()
+	shade.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	shade.colors = PackedColorArray([Color(DREAM, 0.0), Color(DREAM, 0.2), Color(DREAM, DREAM_EDGE)])
+	var texture := GradientTexture2D.new()
+	texture.gradient = shade
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(1.08, 0.5)
+	var veil := TextureRect.new()
+	veil.texture = texture
+	veil.size = VIEW
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(veil)
 
 
 ## A name to remember, in a title card's capitals over the scene, a line beneath.
@@ -827,29 +804,39 @@ func _card(text: String, sub: String) -> void:
 
 
 ## The roll: lines, then the cast (every creature of the bestiary in its
-## own sprite and name), then more lines, rising over `seconds`.
+## own sprite and name), then more lines, rising over `seconds`, over a
+## place of the world darkened by a "tint" so it reads.
 func _credits(step: Dictionary) -> void:
 	var roll := VBoxContainer.new()
 	roll.custom_minimum_size = Vector2(VIEW.x, 0)
 	roll.add_theme_constant_override("separation", 18)
-	roll.position = Vector2(0, VIEW.y - BAR)
+	# Between the bars, which the world behind it shows now (PIX-577).
+	var band := Control.new()
+	band.position = Vector2(0, BAR)
+	band.size = Vector2(VIEW.x, VIEW.y - 2 * BAR)
+	band.clip_contents = true
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	roll.position = Vector2(0, band.size.y)
 	for line: String in step.get("before", []):
 		roll.add_child(_credit_line(line))
 	for monster_id: String in Bestiary.monster_ids():
 		roll.add_child(_cast_member(monster_id))
 	for line: String in step.get("after", []):
 		roll.add_child(_credit_line(line))
-	front.add_child(roll)
+	band.add_child(roll)
+	front.add_child(band)
 	var after: Array = step.get("after", [])
 	roll_end = String(after[-1]) if not after.is_empty() else ""
 	var seconds := float(step.get("seconds", 30.0))
 	if still:
 		# Page by page instead of a crawl.
-		roll.position.y = BAR + 20
+		roll.position.y = 20
 	else:
 		var crawl := roll.create_tween()
-		crawl.tween_property(roll, "position:y", float(BAR) - roll.get_combined_minimum_size().y, seconds)
-	await _linger(seconds)
+		crawl.tween_property(roll, "position:y", -roll.get_combined_minimum_size().y, seconds)
+	# Timed, the roll runs under the cuts after it, as a line does (PIX-577).
+	if not step.has("t"):
+		await _linger(seconds)
 
 
 func _credit_line(text: String) -> Label:
@@ -906,6 +893,14 @@ func _set_caption(text: String) -> void:
 func _actor(step: Dictionary) -> void:
 	var named := String(step.get("name", ""))
 	if named != "" and cast.has(named) and is_instance_valid(cast[named]):
+		if _placed:
+			# In a place the actor is stood anew as this step says, what it
+			# was kept: Fafnyr, lying on the square, takes off.
+			var was: Node = cast[named]
+			var again: Dictionary = (was.get_meta("step") as Dictionary).merged(step, true)
+			was.queue_free()
+			_stand(again, was.get_meta("spec"))
+			return
 		_direct(cast[named], step)
 		return
 	var on_cell := step.has("cell")

@@ -1,0 +1,5 @@
+# The side stories' harness flags (PIX-584): `flag | takes | does`, as the
+# core's (scripts/harness_flags.txt), in its table after feature.gd's
+# flags_after().
+--taken | <quest> | that quest taken before the first map, its goal not met yet: its giver's ask heard, the find or the foes still ahead (PIX-584)
+--follow | <quest> | that quest followed, as E on its row in the journal follows it: the line above the dock, the arrow and the map's goal lead to it (PIX-239, PIX-584)

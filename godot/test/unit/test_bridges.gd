@@ -117,7 +117,8 @@ func test_every_dock_runs_out_from_a_bank_the_hero_reaches() -> void:
 					continue
 				var landed := [-axis, axis].any(func(step: Vector2i) -> bool: return _is_land(map, PunyTerrain.span_end(map.grid, cell, step)))
 				assert_true(landed, "%s: the dock at %s runs out from the bank" % [map.id, cell])
-			assert_true(head.is_empty() or head.size() == 3, "%s: a head is the stem's end and a cell either side (%d)" % [map.id, head.size()])
+			var stem_end := span.filter(func(cell: Vector2i) -> bool: return cell.x * axis.x + cell.y * axis.y == far - 1)
+			assert_true(head.is_empty() or head.size() == stem_end.size() + 2, "%s: a head is the stem's end and a cell either side (%d)" % [map.id, head.size()])
 			for cell: Vector2i in span:
 				for step: Vector2i in SIDES:
 					assert_ne(map.tile_at(cell + step), "water", "%s: the dock at %s stands in the sea, not part way over a river" % [map.id, cell])

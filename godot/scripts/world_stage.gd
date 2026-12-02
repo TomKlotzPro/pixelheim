@@ -236,7 +236,7 @@ func play_ending(choice := Homecoming.HOME) -> void:
 	world.go(world.load_map("town"), square, Passage.CUT)
 	var lanterns := choice == Homecoming.STAY
 	if lanterns:
-		_lanterns()
+		set_lanterns()
 	else:
 		festival()
 	Sound.play_track("victory")
@@ -300,7 +300,7 @@ func _dragon_on_forge() -> void:
 
 ## Five lanterns in a row on the square (PIX-157), for Maren, Oskar,
 ## Liane, Tam and Morvax: Shade's flame on a post, or a warm square.
-func _lanterns() -> void:
+func set_lanterns() -> void:
 	var spots := Town.lanterns()
 	for i in spots.size():
 		var lantern := Node2D.new()
@@ -326,6 +326,8 @@ func _lanterns() -> void:
 			glow.size = Vector2(4, 4)
 			glow.position = Vector2(-2, -12)
 			lantern.add_child(glow)
+		# Each lights the square about it once it is dark (PIX-577).
+		lantern.add_child(Lights.make(Vector2(0, -10), 40.0, Lights.LANTERN, Lights.LANTERN_ENERGY, true))
 		world.actors.add_child(lantern)
 
 
@@ -357,6 +359,8 @@ func festival() -> void:
 		confetti.color = color
 		confetti.z_index = 7
 		confetti.add_to_group("decor")
+		# Falling on under the ending's scene, which holds the world (PIX-577).
+		confetti.process_mode = Node.PROCESS_MODE_ALWAYS
 		world.add_child(confetti)
 
 
@@ -506,6 +510,9 @@ func run_clocks(delta: float) -> void:
 			for chest: Dictionary in Interactables._data()["chests"]:
 				if chest["id"] == chest_id:
 					world.view.chest_sprites[chest_id].texture = MapView.treasure_texture(chest, false)
+	# A find picked off the ground here (Pike's wisp, PIX-584) lies there again.
+	if not ticked["rearmed"].is_empty():
+		world.view.show_finds()
 	var running := GameState.questing.timed_run()
 	if running.is_empty() or world.hud.root == null:
 		if run_clock != null:

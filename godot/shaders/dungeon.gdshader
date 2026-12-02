@@ -52,6 +52,10 @@ const float SHORE_WANDER = 6.0;
 const float SHORE_BENDS = 1.2;
 const float SHORE = 0.42;
 const float FOAM_TO = 0.48;
+// Where its shallows dither into its deeps (DungeonLook.SHALLOWEST lies past
+// it: a pool resting in it was one checker of the two, PIX-588).
+const float DEEP_FROM = 0.66;
+const float DEEP_TO = 0.84;
 // Ore in the mine's rock: copper and black iron.
 const vec3 COPPER = vec3(0.8, 0.5, 0.26);
 const vec3 IRON = vec3(0.44, 0.5, 0.62);
@@ -157,7 +161,7 @@ vec3 sea(vec3 c, vec2 px, float w, float th) {
 		float lap = hash(floor(px) + floor(world_time * 1.4 + hash(floor(px / 3.0)) * 5.0) * 3.1);
 		return lap > 0.22 ? FOAM : mix(c, SHALLOW, 0.55);
 	}
-	bool deep = smoothstep(0.66, 0.84, w) > th;
+	bool deep = smoothstep(DEEP_FROM, DEEP_TO, w) > th;
 	vec3 water = deep ? mix(c * 0.45, DEEP, 0.8) : mix(c * 0.75, SHALLOW, 0.72);
 	water *= 0.92 + 0.2 * luma;
 	// The lip just inside the foam, lighter: the shallows.

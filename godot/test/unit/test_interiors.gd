@@ -88,3 +88,24 @@ func test_the_heros_own_furniture_comes_first() -> void:
 	var dressed := PunyInterior.furnish("town_house", map.grid, PunyInterior.reserved(map, [{"x": bench.x, "y": bench.y}]))
 	assert_has(dressed["skipped"], "pie_table")
 	assert_false(dressed["blocked"].has(bench))
+
+
+## No window behind what hangs on a wall (PIX-582): the keep's and the
+## smithy's weapons hung across their glass, the sun in through the swords.
+## Every room that has windows keeps some.
+func test_nothing_hangs_over_a_window() -> void:
+	var covered := 0
+	for key: String in ROOMS:
+		var room: Array = ROOMS[key]
+		var map := MapData.load_tiered(room[0], [], int(room[1]))
+		var walls: Dictionary = PunyInterior.plan(map.id, map.grid)["walls"]
+		var dressed := PunyInterior.furnish(map.id + map.variant, map.grid, PunyInterior.reserved(map, []))
+		for cell: Vector2i in dressed["objects"].merged(dressed["tops"]):
+			covered += int(PunyInterior.is_window(int(walls.get(cell, -1))))
+		PunyInterior.unglaze(map.id, walls, dressed)
+		for kind: String in ["objects", "tops", "lifted"]:
+			for cell: Vector2i in dressed[kind]:
+				assert_false(PunyInterior.is_window(int(walls.get(cell, -1))), "%s: its %s at %s hangs over a window" % [key, kind, cell])
+		if not map.id in PunyInterior.WINDOWLESS:
+			assert_true(walls.values().any(func(tile: int) -> bool: return PunyInterior.is_window(tile)), "%s keeps its windows" % key)
+	assert_gt(covered, 0, "the layouts hang something where a window would be: the test sees it")

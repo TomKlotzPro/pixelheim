@@ -127,6 +127,11 @@ func step_sleep() -> void:
 	world.player.face(Vector2(bed - stand))
 	world.interaction.interact()
 	await h.get_tree().create_timer(0.3).timeout
+	# The dream the night brought plays on a place and an hour of its own
+	# (PIX-577): passed, the hero is back by the bed at the hour they woke.
+	for node in world.get_children():
+		if node is Cutscene:
+			(node as Cutscene).finish()
 	var woke := DayNight.clock(GameState.world.steps)
 	report.note("clock", "%02d:%02d" % [woke.x, woke.y])
 

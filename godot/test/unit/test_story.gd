@@ -64,8 +64,9 @@ func test_the_first_dream_is_morvaxs_voice() -> void:
 	assert_false(steps.any(func(step: Dictionary) -> bool: return step["kind"] == "eyes"), "no purple eyes")
 	var actors := steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "actor")
 	var lamps := (Cutscene.scenes()["dream_lamps"] as Array).filter(func(step: Dictionary) -> bool: return step["kind"] == "actor")
-	assert_eq(actors.size(), 1)
-	assert_eq([actors[0].get("villager"), lamps[0].get("villager")], ["morvax", "morvax"], "the old man at the forge, in his own look")
+	# Lying by his lamp, sitting up, then seen close (PIX-577): always him.
+	assert_true(actors.size() > 0 and actors.all(func(step: Dictionary) -> bool: return step.get("villager") == "morvax"))
+	assert_eq(lamps[0].get("villager"), "morvax", "the old man at the forge, in his own look")
 	assert_true(steps.any(func(step: Dictionary) -> bool: return String(step.get("text", "")).contains("You're late, courier. Fifty years late.")))
 	assert_false(JSON.stringify(steps).contains("down and down"), "no stair going down")
 

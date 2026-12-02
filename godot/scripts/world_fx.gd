@@ -102,6 +102,9 @@ const SIDE_AIR := 3.0
 const ASIDE_NEAR := 14.0
 const ASIDE_MOST := 22.0
 const ASIDE_DROP := 6.0
+## With no side free there, it comes this much lower (PIX-586): its foot
+## by its foe's feet, its rise ending beside its head.
+const ASIDE_LOW := 10.0
 ## How far a number rises.
 const NUMBER_RISE := 12.0
 ## The most anything over the world goes up from where it is: a big word's
@@ -228,31 +231,41 @@ func keep_clear(reserved: Array[Rect2], over: Array[Rect2] = [], figures: Array[
 ## (PIX-571: a pack in a file, an orc's 81 came up over the orc behind and
 ## read as that one's), and no side is a place the camera doesn't show (the
 ## hero at the view's edge, a fireball's number stepped aside off the
-## screen: every hit shows its number).
+## screen: every hit shows its number). With no side free at ASIDE_DROP, a
+## little lower, to ASIDE_LOW (PIX-586: in a file of three the bottom one's
+## number, the hero at one side and the middle one's number at the other,
+## stood on the middle orc). The hero's own number (`who` the hero) rises
+## off their head, so their figure is only what it keeps beside, and it
+## comes up at their head's side when a foe stands over them (PIX-586: on
+## the orc above, it read as a blow dealt to it).
 func step_aside(label: Label, who: Object = null) -> void:
 	var ink := _ink(label)
 	var rect := Rect2(label.position + ink.position, ink.size)
-	var floats := shown() + _figures + _others(who)
-	# Where it would go: up clear of the tags, then its rise.
-	var lifted := TextBudget.rise(_reserved, rect, SLOT_MARGIN, 0.0, NUMBER_LIFT)
+	# The hero's own: their figure, _figures' first, kept apart.
+	var own := world != null and who != null and who == world.player
+	var floats := shown() + _figures.slice(int(own)) + _others(who)
+	# Where it would go: up clear of the tags (and the hero's figure, for
+	# their own), then its rise.
+	var lifted := TextBudget.rise(_reserved + _figures.slice(0, int(own)), rect, SLOT_MARGIN, 0.0, NUMBER_LIFT)
 	var path := rect.grow_individual(SIDE_AIR, NUMBER_RISE, SIDE_AIR, 0.0).grow(SLOT_MARGIN)
 	var over := Rect2(path.position - Vector2(0, lifted), path.size)
 	if not floats.any(func(other: Rect2) -> bool: return other.intersects(over)):
 		return
-	floats.append_array(_reserved)
+	floats.append_array(_reserved + _figures.slice(0, int(own)))
 	var away := 1.0 if _figures.is_empty() or rect.get_center().x >= _figures[0].get_center().x else -1.0
-	var off := ASIDE_NEAR
-	while off <= ASIDE_MOST:
-		for side: float in [away, -away]:
-			var there := Rect2(path.position + Vector2(side * off, ASIDE_DROP), path.size)
-			if _seen(there) and not floats.any(func(other: Rect2) -> bool: return other.intersects(there)):
-				label.position += Vector2(side * off, ASIDE_DROP)
-				return
-		off += 2.0
+	for drop: float in ([0.0] if own else [ASIDE_DROP, ASIDE_LOW]):
+		var off := ASIDE_NEAR
+		while off <= ASIDE_MOST:
+			for side: float in [away, -away]:
+				var there := Rect2(path.position + Vector2(side * off, drop), path.size)
+				if _seen(there) and not floats.any(func(other: Rect2) -> bool: return other.intersects(there)):
+					label.position += Vector2(side * off, drop)
+					return
+			off += 2.0
 	# Both sides taken (a pack's busiest fight) and the hero over it: the far
 	# side all the same, where keep_clear's step up is beside the hero, not
 	# over their head.
-	if not _figures.is_empty() and _figures[0].intersects(over.grow_individual(0.0, MOST_LIFT, 0.0, 0.0)):
+	if not own and not _figures.is_empty() and _figures[0].intersects(over.grow_individual(0.0, MOST_LIFT, 0.0, 0.0)):
 		label.position += Vector2(away * ASIDE_MOST, ASIDE_DROP)
 
 
@@ -418,13 +431,13 @@ func float_number(value: int, at: Vector2, color: Color, crit := false, who: Obj
 	# Counting up where the number it takes over began (PIX-515: placed
 	# anew, it went from one side of its foe to the other at every blow).
 	# The hero's own (a blow taken, a heal) belongs over their head, and
-	# steps up no further than a foe's (PIX-576: it rose two cells over it).
-	var on_foe := world == null or who != world.player
+	# steps up no further than a foe's (PIX-576: it rose two cells over it),
+	# at its side with a foe over them (PIX-586, step_aside).
 	label.set_meta("most", NUMBER_LIFT)
 	if joined:
 		var spot: Vector2 = last["spot"]
 		label.position = Vector2(Ink.centred(_ink(label), spot.x), spot.y)
-	elif on_foe:
+	else:
 		step_aside(label, who)
 	_stand(label)
 	if key != "":

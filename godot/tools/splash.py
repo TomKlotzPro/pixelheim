@@ -4,8 +4,8 @@
 # repo). Builds players get replace it with the title's own first frame,
 # drawn by the game with the paid art in CI (PIX-574, tools/keyart.sh);
 # this one is what the repo holds, and what a build without that step
-# shows. It is the story's village (scripts/story_village.gd, the title's
-# backdrop when this was written): the sky deepening
+# shows. It is the story's village as the title's backdrop drew it when this
+# was written (StoryVillage, gone with PIX-577): the sky deepening
 # upward in its dithered bands, its stars, the moon in its halo, the
 # far ranges and the Ashen Mountain smoking with Fafnyr's fire, the pine
 # hills, the lake, the village asleep in silhouette with its windows lit,
@@ -14,7 +14,7 @@
 # No other words: nothing to translate.
 #
 # It writes two files:
-# - godot/assets/splash.png, 640x360 art pixels (StoryVillage.ART): the
+# - godot/assets/splash.png, 640x360 art pixels: the
 #   desktop app's boot splash, shown 2x (project.godot's boot_splash), and the
 #   web page's picture (the web export copies it beside index.html), which the
 #   title rises out of on a launch;
@@ -50,7 +50,7 @@ def hexc(code):
     return tuple(int(code[i:i + 2], 16) for i in (0, 2, 4))
 
 
-# The scene's numbers (scripts/story_village.gd) and the title's logo
+# The scene's numbers (the old StoryVillage's) and the title's logo
 # (scripts/title_screen.gd).
 SKY = [hexc(c) for c in ("04061a", "080c28", "0f1238", "1a1847", "2a1f55", "3d275c", "54305c")]
 BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
@@ -212,7 +212,7 @@ class Canvas:
 
 
 def glow(canvas, center, radius, color, peak, steps, additive):
-    """A light in stepped rings (StoryVillage.glow_texture)."""
+    """A light in stepped rings (Lights.glow_texture)."""
     cx, cy = center
     for y in range(int(cy - radius), int(cy + radius) + 1):
         for x in range(int(cx - radius), int(cx + radius) + 1):
@@ -280,7 +280,7 @@ def moon(canvas):
 
 
 def clouds(canvas):
-    """Long low clouds, moonlit along their tops (StoryVillage._cloud_texture)."""
+    """Long low clouds, moonlit along their tops."""
     for width, (left, top), seed in ((150, (486, 66), 5), (110, (90, 34), 9), (190, (250, 128), 13)):
         dice = Dice(seed * 101)
         height = 20

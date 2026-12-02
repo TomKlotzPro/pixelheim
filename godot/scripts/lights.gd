@@ -29,9 +29,10 @@ const ASH_DAWN := Color(0.8, 0.79, 0.84)
 ## Indoors: a little dim and warm by day, so the day through the windows
 ## pools on the floor below them; at night dark but where the hearth and the
 ## candles burn, the corners left in shadow (PIX-311: rooms were lit flat by
-## day and only a little darker at night).
+## day and only a little darker at night; PIX-582: at 0.4 the night still
+## lit every corner as the candles did, and they seemed to light nothing).
 const INDOOR_DAY := Color(0.86, 0.82, 0.77)
-const INDOOR_NIGHT := Color(0.4, 0.35, 0.4)
+const INDOOR_NIGHT := Color(0.3, 0.26, 0.32)
 ## [position in the day's wheel 0..1 (DayNight: hours after six over 24),
 ## the world's light then]. The night's end stays at 0.86 and the dawn at
 ## 0.93, where the Night of Bells' dawn reads them (Bells.sky_at: 0.91).
@@ -62,6 +63,9 @@ const WAY_OUT := Color(1.0, 0.93, 0.74)
 ## out: these keep a lamp's pool warm, not white.
 const LAMP_ENERGY := 0.42
 const FIRE_ENERGY := 0.55
+## A room's hearth or forge (PIX-582): what lights a room at night, so it
+## burns up as a candle does there.
+const HEARTH_ENERGY := 0.8
 ## A burning house's pools (PIX-285): fewer lights over it than it had
 ## flames, so each a little stronger.
 const BLAZE_ENERGY := 0.8
@@ -83,7 +87,7 @@ const LANTERNS: Array[String] = [HAND_LANTERN, "lianes_lantern"]
 ## light together, and the hint that Odo sells one waits for the same dark.
 const LANTERN_DARK := 0.5
 const EMBER_ENERGY := 0.5
-const CANDLE_ENERGY := 0.55
+const CANDLE_ENERGY := 0.75
 ## The sun through a window at noon: added to a room a little dim by day.
 const SUN_ENERGY := 0.85
 const ICE_ENERGY := 0.22
@@ -309,6 +313,37 @@ static func glow() -> CanvasItemMaterial:
 		_glow.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		_glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	return _glow
+
+
+## Added onto what's under it, but darkened as the world is (a spark, a
+## flash, a haze on the air).
+static func additive() -> CanvasItemMaterial:
+	var material := CanvasItemMaterial.new()
+	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	return material
+
+
+## The 4x4 order a stepped glow's rings dither by.
+const BAYER := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+
+
+## A light in stepped rings, the way pixel games draw glow; `dithered`, each
+## ring dithers into the next, so a wide one shows no hard edges.
+static func glow_texture(radius: int, color: Color, peak: float, steps: int, dithered := false) -> ImageTexture:
+	var size := radius * 2
+	var image := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	for y in size:
+		for x in size:
+			var d := Vector2(x + 0.5 - radius, y + 0.5 - radius).length() / radius
+			if d >= 1.0:
+				continue
+			var level := ceilf((1.0 - d) * steps) / steps
+			if dithered:
+				var ring := (1.0 - d) * steps
+				var threshold: float = (BAYER[(y % 4) * 4 + x % 4] + 0.5) / 16.0
+				level = (floorf(ring) + (1.0 if ring - floorf(ring) > threshold else 0.0)) / steps
+			image.set_pixel(x, y, Color(color, peak * level * level))
+	return ImageTexture.create_from_image(image)
 
 
 ## `node` and everything under it stay bright at night.

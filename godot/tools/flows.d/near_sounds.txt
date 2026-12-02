@@ -1,0 +1,35 @@
+# The pieces heard where they stand (PIX-361: a feature's flows, read after
+# tools/flows.txt as its own, scripts/features/near_sounds/), a line each as
+# in flows.txt.
+# Steps on planks (PIX-585): Saltmere's jetty, the Mirefen's boardwalk and
+# the Reach's bridge (on the Ash) step as planks, keyed on the ground, not
+# the cell; the sand beside the jetty steps as sand, the inn's floor as a
+# house's boards.
+step-jetty | --map saltmere --at 31,24 --walk d,d | map=saltmere cell=\(3[12], 2[5-9]\) footstep=step_planks | travel field
+step-boardwalk | --map mirefen --at 12,24 --walk l,l | map=mirefen cell=\([0-9]+, 24\) footstep=step_planks | field
+step-bridge | --map overworld --at 48,27 --walk d | map=overworld cell=\(48, 28\) footstep=step_planks | travel field
+step-sand | --map saltmere --at 34,24 --walk l | map=saltmere cell=\(33, 24\) footstep=step_sand | travel field
+step-boards | --map town_inn --walk d | map=town_inn footstep=step_wood | rooms
+# Saltmere by night (PIX-585): at the jetty the sea against its piles and
+# its moored boats' creak; by day neither, nor by night up in the village;
+# with Reduce motion the boats lie still on a still sea and keep quiet,
+# the sea is still heard.
+hear-jetty | --map saltmere --at 31,24 night | map=saltmere heard=piles 0\.0 boats 0\.0 | travel field night
+hear-jetty-day | --map saltmere --at 31,24 | map=saltmere heard= | travel field
+hear-jetty-still | --map saltmere --at 31,24 night still | map=saltmere heard=piles 0\.0 | travel field night
+hear-jetty-far | --map saltmere --at 40,16 night | map=saltmere heard=cloth -8\.0 | travel field night
+# Cloth in the wind (PIX-585): Saltmere's washing, Greyhold's banners and
+# a pack's tent flap on the Reach flutter in the everyday wind, under a
+# gale's level, which a thunderstorm brings; with Reduce motion the wind
+# is none and so is the cloth's sound; away from any cloth, none.
+hear-cloth | --map saltmere --at 40,16 | map=saltmere heard=cloth -8\.0 | travel field
+hear-cloth-storm | --map saltmere --at 40,16 storm | map=saltmere heard=cloth 0\.0 | travel field
+hear-cloth-still | --map saltmere --at 40,16 still | map=saltmere heard= | travel field
+hear-banners | --map greyhold --at 36,13 | map=greyhold heard=cloth -8\.0 | travel field
+hear-tent | --map overworld --at 40,9 | map=overworld heard=cloth -8\.0 | travel field
+hear-tent-far | --map overworld --at 48,9 | map=overworld heard= | travel field
+# A burnt stead's cinders (PIX-585): at its door by night the ember under
+# its beam crackles; by day it's quiet, and a few cells off it too.
+hear-cinders | --map overworld --at 5,24 night | map=overworld heard=cinders 0\.0 | travel field night
+hear-cinders-day | --map overworld --at 5,24 | map=overworld heard= | travel field
+hear-cinders-far | --map overworld --at 20,30 night | map=overworld heard= | travel field night
