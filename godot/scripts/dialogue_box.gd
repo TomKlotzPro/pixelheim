@@ -19,6 +19,10 @@ var npc: Dictionary
 ## A question at the end (PIX-192): the answers' labels, and what picks one.
 var choices: Array = []
 var on_choice := Callable()
+## What the speaker says back to each answer, if anything (PIX-600): their
+## last line, in this same box, closed with E. It stood only in the "Quest
+## complete" plate, three to five lines of it over the field.
+var replies: Array = []
 var page := 0
 ## A page turned to the next (PIX-515: Bram's beam comes off as the line
 ## that shifts it is read).
@@ -222,9 +226,23 @@ func _asking() -> bool:
 
 
 func _pick(index: int) -> void:
-	close()
+	var reply := String(replies[index]) if index < replies.size() else ""
+	if reply == "":
+		close()
+		on_choice.call(index)
+		GameState.questing.finish_dialogue(npc["id"])
+		return
+	# Answered: the question's buttons go and the reply is the talk's one
+	# line left, ended as any talk is.
 	on_choice.call(index)
-	GameState.questing.finish_dialogue(npc["id"])
+	choices = []
+	choice_buttons.clear()
+	Layout.clear(answers)
+	npc = npc.duplicate()
+	npc["lines"] = [reply]
+	page = 0
+	Sound.play("ui_page")
+	_show()
 
 
 func _show() -> void:

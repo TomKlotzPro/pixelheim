@@ -524,8 +524,11 @@ func talk(npc: Dictionary) -> void:
 		npc = npc.duplicate()
 		npc["lines"] = asking["choice"]["prompt"]
 		box.choices = asking["choice"]["options"].map(func(option: Dictionary) -> String: return option["label"])
+		box.replies = asking["choice"]["options"].map(func(option: Dictionary) -> String: return option["line"])
 		box.on_choice = func(index: int) -> void:
-			world.messages.flash(GameState.questing.choose(asking["id"], asking["choice"]["options"][index]["id"]))
+			# The plate comes as their reply closes (PIX-600), not over it.
+			var plate := GameState.questing.choose(asking["id"], asking["choice"]["options"][index]["id"])
+			GameState.dialogue_closed.connect(func(_who: String) -> void: world.messages.flash(plate), CONNECT_ONE_SHOT)
 		box.npc = npc
 		world.add_child(box)
 		return
