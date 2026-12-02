@@ -2717,6 +2717,10 @@ msgid "A way out on a map's south edge no longer hides under the dock, and you a
 msgstr "Une sortie au sud d'une carte ne se cache plus sous la barre, et vous arrivez face à la nouvelle carte, sur sa route"
 
 #: assets/data/changelog.json
+msgid "A wild herb or reed can be picked with E from beside it, its key shown over it, as well as by walking onto it"
+msgstr "Une herbe ou un roseau sauvage se cueille avec E depuis la case voisine, la touche affichée au-dessus, ou en marchant dessus"
+
+#: assets/data/changelog.json
 msgid "A wolf's eyes shine as it crouches to dart, the crab throws its claws up with a glint, and a ghost back beside you waits a moment before it bites"
 msgstr "Les yeux d'un loup brillent quand il s'accroupit pour bondir, le crabe lève ses pinces dans un éclat, et un fantôme revenu à vos côtés attend un instant avant de mordre"
 
@@ -4063,6 +4067,10 @@ msgstr "Premier breuvage"
 #: assets/data/changelog.json
 msgid "First Impressions"
 msgstr "Premières impressions"
+
+#: assets/data/changelog.json
+msgid "First Steps"
+msgstr "Premiers pas"
 
 #: assets/data/changelog.json
 msgid "First look at the open world: walk the Ashenreach from town (beta)"
@@ -7657,6 +7665,10 @@ msgid "The first dream's voice is Morvax's now"
 msgstr "La voix du premier rêve est désormais celle de Morvax"
 
 #: assets/data/changelog.json
+msgid "The first errand outside the village fits a new hero: the marsh's near edge is kept by skeletons by day, the ghosts gone deeper west"
+msgstr "La première course hors du village convient à un nouveau héros : le bord du marais est tenu par des squelettes le jour, les fantômes repartis plus loin à l'ouest"
+
+#: assets/data/changelog.json
 msgid "The first night under the sky without one, a hint says where to buy it"
 msgstr "La première nuit à la belle étoile sans lanterne, un conseil vous dit où en acheter une"
 
@@ -7983,6 +7995,10 @@ msgstr "Les habitants de la Marche réagissent désormais à ce que vous avez fa
 #: assets/data/changelog.json
 msgid "The places you carry post to grow in three steps as their road fills, each shown with a little tour of its own: Saltmere's lighthouse mended, glazed in sea glass, then lit; a stall at the miners' camp; Mabel's tent at Greyhold become a market; a lodge with its fire lit at Gunnar's camp"
 msgstr "Les lieux où vous portez le courrier grandissent en trois étapes à mesure que leur route se remplit, chacune montrée par une petite visite : le phare de Saltmere réparé, vitré de verre de mer, puis allumé ; un étal au camp des mineurs ; la tente de Mabel à Greyhold devenue un marché ; un refuge au feu allumé au camp de Gunnar"
+
+#: assets/data/changelog.json
+msgid "The playtest's nits: Wren and the builders say what they ask in plain words, French page keys and Hessa's question read right, the map's list shows whole cards, the meadows have no ruled edge and the mountain's gate stands clear"
+msgstr "Les détails du test de jeu : Wren et les bâtisseurs disent clairement ce qu'ils demandent, les touches de page et la question de Hessa se lisent bien en français, la liste de la carte montre des fiches entières, les prés n'ont plus de bord droit et la porte de la montagne est dégagée"
 
 #: assets/data/changelog.json
 msgid "The post box holds three pieces a day from the start, and some parcels leave you something to keep: a recipe, a banner, a candelabra"

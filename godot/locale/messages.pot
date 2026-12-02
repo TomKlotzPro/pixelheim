@@ -2717,6 +2717,10 @@ msgid "A way out on a map's south edge no longer hides under the dock, and you a
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A wild herb or reed can be picked with E from beside it, its key shown over it, as well as by walking onto it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A wolf's eyes shine as it crouches to dart, the crab throws its claws up with a glint, and a ghost back beside you waits a moment before it bites"
 msgstr ""
 
@@ -4062,6 +4066,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "First Impressions"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "First Steps"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7657,6 +7665,10 @@ msgid "The first dream's voice is Morvax's now"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The first errand outside the village fits a new hero: the marsh's near edge is kept by skeletons by day, the ghosts gone deeper west"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The first night under the sky without one, a hint says where to buy it"
 msgstr ""
 
@@ -7982,6 +7994,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The places you carry post to grow in three steps as their road fills, each shown with a little tour of its own: Saltmere's lighthouse mended, glazed in sea glass, then lit; a stall at the miners' camp; Mabel's tent at Greyhold become a market; a lodge with its fire lit at Gunnar's camp"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The playtest's nits: Wren and the builders say what they ask in plain words, French page keys and Hessa's question read right, the map's list shows whole cards, the meadows have no ruled edge and the mountain's gate stands clear"
 msgstr ""
 
 #: assets/data/changelog.json
