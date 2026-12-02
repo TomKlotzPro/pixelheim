@@ -87,8 +87,9 @@ const ROOM := 4
 ## a cell by a wall this many tenths of one more.
 const TURN_COST := 5.0
 const HUG := 3
-## Cells a rug leaves bare round a room's edge.
-const RUG_MARGIN := 1
+## Cells a rug leaves bare round a room's edge: two, a margin of floor all
+## round it (PIX-593: at one it read as a carpet fitted wall to wall).
+const RUG_MARGIN := 2
 
 const NOWHERE := Vector2i(-1, -1)
 const WAYS := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]

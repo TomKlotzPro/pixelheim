@@ -109,3 +109,19 @@ func test_nothing_hangs_over_a_window() -> void:
 		if not map.id in PunyInterior.WINDOWLESS:
 			assert_true(walls.values().any(func(tile: int) -> bool: return PunyInterior.is_window(tile)), "%s keeps its windows" % key)
 	assert_gt(covered, 0, "the layouts hang something where a window would be: the test sees it")
+
+
+## PIX-593: the inn's floor is furnished across. Its middle stood empty, the
+## common room's three tables on their rug at one end: a second rug with a
+## table and a pie table left of the door's way, and a hearth rug with two
+## stools; the way from the door to the bar stays open.
+func test_the_inns_middle_floor_is_furnished() -> void:
+	var map := MapData.load_by_id("town_inn")
+	var dressed := PunyInterior.furnish("town_inn", map.grid, PunyInterior.reserved(map, []))
+	for cell: Vector2i in [Vector2i(6, 6), Vector2i(9, 7), Vector2i(18, 3), Vector2i(21, 3)]:
+		assert_true(dressed["objects"].has(cell), "a table or a seat at %s" % cell)
+	for cell: Vector2i in [Vector2i(5, 5), Vector2i(10, 8), Vector2i(18, 3), Vector2i(21, 4), Vector2i(12, 6)]:
+		assert_true(dressed["rug"].has(cell), "a rug's corner at %s" % cell)
+	for y in range(4, 10):
+		assert_false(Vector2i(8, y) in dressed["blocked"], "the way from the door to the bar open at (8, %d)" % y)
+	assert_false(Vector2i(20, 3) in dressed["blocked"], "the hearth's front open")

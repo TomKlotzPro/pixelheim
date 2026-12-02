@@ -130,6 +130,14 @@ func _ready() -> void:
 	# (PIX-490).
 	add_child(NightShadowsLayer.occluder_of(NightShadows.FEET, NightShadows.FOLK))
 	GameState.inventory_changed.connect(dress)
+	# The world is heard from where the hero stands (PIX-593): with no
+	# listener a positional sound fades from the screen's centre, and at a
+	# map's edge, where the camera stops, the pieces heard where they stand
+	# (features/near_sounds) played up to 5 dB under their reach.
+	var ears := AudioListener2D.new()
+	ears.name = "ears"
+	add_child(ears)
+	ears.make_current()
 
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()

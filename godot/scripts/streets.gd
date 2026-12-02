@@ -15,9 +15,12 @@ class_name Streets
 ## inside it with grass in their joints off the ways its folk walk
 ## (RoadWear), and in the City sandstone with a rosette of basket weave
 ## round the fountain and a line of it from the hall's door and in from the
-## west street. Greyhold's courtyard is flagged, its
-## paths in sandstone, the road from its gate to the keep (PIX-337: cobbles
-## on its grey flags didn't show, by night least); the Frostgate's
+## west street. Greyhold's courtyard is laid as the Town's square is
+## (PIX-593: it was one grey flag all over, its paths ruts ruled across it
+## in a cross): the border course of setts inside its walls, mossy flags
+## with grass in their joints, and its ways, from the gate to the keep and
+## from wall to wall, in the grey flags, scuffed (PIX-337: cobbles on grey
+## flags didn't show, by night least; PIX-399: no sand cross); the Frostgate's
 ## observatory stands in a flagged yard at the end of a cobbled road.
 ## Which cells take which look is data (assets/data/streets.json: a map's
 ## areas, each a rectangle of the grounds it paves and its look by the

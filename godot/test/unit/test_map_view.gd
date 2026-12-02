@@ -160,6 +160,15 @@ func test_packs_camp_beside_their_homes() -> void:
 			for cell: Vector2i in [tent, tent + Vector2i.RIGHT, fire, seat, camp.get("stash", tent)]:
 				for near: Vector2i in theirs:
 					assert_false(_apart(near, cell) <= 1 and near not in mine, "%s at %s: %s's piece at %s a cell off" % [who, cell, theirs[near], near])
+			# PIX-593: nor another camp's fire or log within a cell of the row its
+			# tent stands up into (Saltmere's first camp's lay at the fourth's
+			# tent's peak, and read as the fourth's).
+			for at: Vector2i in view.camps:
+				var piece: Dictionary = view.camps[at]
+				if piece["kind"] == "camp" and at != tent:
+					for low: Vector2i in [piece["fire"], piece["log"]]:
+						for peak: Vector2i in [tent + Vector2i.UP, tent + Vector2i.UP + Vector2i.RIGHT]:
+							assert_gt(_apart(low, peak), 1, "%s: %s's fire or log at %s clear of its tent's peak" % [who, piece["spawn"], low])
 			assert_true(_apart(bed, tent) <= 1 or _apart(bed, tent + Vector2i.RIGHT) <= 1, "%s: its bedroll by its tent" % who)
 			assert_eq(_apart(seat, fire), 1, "%s: its log by its fire" % who)
 			# PIX-563: off the road, its stash too.
