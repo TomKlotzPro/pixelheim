@@ -55,6 +55,20 @@ func test_a_settled_recruit_speaks_their_town_lines() -> void:
 	assert_eq(Npcs.by_id("nobody", []), {})
 
 
+## A quest's giver says its accepted line after their own (PIX-202), so it
+## never opens as one of those does (PIX-590: Wren said « Two wolf pelts for
+## saddle leather » twice running).
+func test_no_giver_opens_two_lines_running_with_the_same_words() -> void:
+	for quest: Dictionary in Quests.all():
+		var accepted := String(quest.get("accepted", ""))
+		var giver := Npcs.by_id(String(quest.get("giver", "")), [])
+		if accepted == "" or giver.is_empty():
+			continue
+		var opening := " ".join(accepted.split(" ").slice(0, 4))
+		for line: String in giver["lines"]:
+			assert_false(line.begins_with(opening), "%s's « %s » and the quest's line after it open alike" % [giver["id"], line])
+
+
 func test_wanderers_pace_exactly_like_the_web() -> void:
 	var town := MapData.load_by_id("town")
 	var ana := Npcs.by_id("villager_ana", [])

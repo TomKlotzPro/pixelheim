@@ -1606,6 +1606,10 @@ msgid "The stores thank you. So does my nose. Here - you've earned it."
 msgstr "The stores thank you. So does my nose. Here - you've earned it."
 
 #: assets/data/progression.json
+msgid "The wolves den in the fields east of here - mind their teeth."
+msgstr "The wolves den in the fields east of here - mind their teeth."
+
+#: assets/data/progression.json
 msgid "There's my girl! Cross as ever. Thank you - the air's safe to breathe as long as she's singing."
 msgstr "There's my girl! Cross as ever. Thank you - the air's safe to breathe as long as she's singing."
 
@@ -1632,10 +1636,6 @@ msgstr "Through her door and down the stair, three floors down to the glass hall
 #: assets/data/progression.json
 msgid "Two fish - your own, mind. The end of the jetty is the easy spot."
 msgstr "Two fish - your own, mind. The end of the jetty is the easy spot."
-
-#: assets/data/progression.json
-msgid "Two wolf pelts for saddle leather. The wolves den in the fields east of here - mind their teeth."
-msgstr "Two wolf pelts for saddle leather. The wolves den in the fields east of here - mind their teeth."
 
 #: assets/data/progression.json
 msgid "Vex will show you the cauldron - at her stall on the square, or behind the BREWS door once it stands again. Potions you brew cost you a herb, not a fortune."
