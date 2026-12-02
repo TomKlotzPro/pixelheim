@@ -110,14 +110,15 @@ static func look_of(way: Dictionary) -> String:
 
 ## The pieces of `way`'s look on `map`: {look, pieces: [piece], hides:
 ## [cells whose own object - the plain mouth, the castle gate - isn't
-## drawn], blocks: [open cells the pieces stand on]}. `barred`: the story
-## keeps the way shut.
+## drawn], blocks: [open cells the pieces stand on], clear: [cells before
+## it where nothing grows]}. `barred`: the story keeps the way shut.
 static func plan(map: MapData, way: Dictionary, barred: bool) -> Dictionary:
 	var look := look_of(way)
 	var pieces: Array[Dictionary] = []
 	var hides: Array[Vector2i] = []
 	var blocks: Array[Vector2i] = []
-	var out := {"look": look, "pieces": pieces, "hides": hides, "blocks": blocks}
+	var clear: Array[Vector2i] = []
+	var out := {"look": look, "pieces": pieces, "hides": hides, "blocks": blocks, "clear": clear}
 	if look == "":
 		return out
 	var at: Vector2i = way["at"]
@@ -132,6 +133,11 @@ static func plan(map: MapData, way: Dictionary, barred: bool) -> Dictionary:
 			# mountain road's side, the road coming down to it) as low as it
 			# was, or its gable would stand on the road.
 			_mountain_gate(at, barred, pieces, not WorldTiles.is_walkable(map.tile_at(at + Vector2i.UP)))
+			# The gatehouse's front and its torches stand clear (PIX-590: a
+			# dead tree on the rock before each tower stood across its torch,
+			# another by its side across its corner).
+			for side: int in [-1, 1]:
+				clear.append_array([at + Vector2i(side, 1), at + Vector2i(2 * side, 0)])
 		"vault_door":
 			_vault_door(at, barred, pieces)
 	for piece: Dictionary in pieces:
