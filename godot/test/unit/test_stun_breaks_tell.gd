@@ -44,7 +44,7 @@ class StubFx extends WorldFx:
 
 
 class StubCamera extends CameraRig:
-	func shake(_strength: float, _seconds: float) -> void:
+	func shake(_strength: float, _seconds: float, _along := Vector2.ZERO) -> void:
 		pass
 
 	func hit_stop(_seconds: float, _scale := 0.08) -> void:

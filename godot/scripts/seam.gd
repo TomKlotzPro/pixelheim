@@ -13,7 +13,8 @@ class_name Seam
 ## sea. Each map draws the ground on past its edges (its pad, MapView
 ## .EDGE_PAD) as it lies there (KeptGround), the map beside it or the ridge
 ## (ReachPlane.RIDGE: rock, crowned, its cliffs standing in the sea where
-## the sea meets it); where the other map is drawn its pad goes, and the
+## the sea meets it); where the other map is drawn its pad goes (but for
+## its first corners' crowns, the other's own: crowns_over), and the
 ## forest that crowns a ridge stops where the rock under it meets something
 ## else across the line, so a cliff's rim faces open ground or the sea as it
 ## does inside a map.
@@ -96,7 +97,8 @@ static func tile_at(cell: Vector2i, grids: Dictionary) -> String:
 ## standing in the water or a road, PunyTerrain.rimmed). A corner on the line both
 ## maps share is worked out from the cells on both sides, its variant picked
 ## by where it lies in the plane so both draw the same; the pad's corners
-## inside the other map go; a corner inside the map near the line keeps its
+## inside the other map go (crowns_over puts the first's crowns back); a
+## corner inside the map near the line keeps its
 ## ground and has its crown worked out across the line. `grids`: map id ->
 ## its grid, for every map the line's corners touch (the ridge elsewhere);
 ## `kept`: `map_id`'s KeptGround; `burnt`: map id -> its burnt rock
@@ -163,6 +165,26 @@ static func stitch(map_id: String, other_id: String, grids: Dictionary, kept: Ke
 				continue
 			if corner_tiles != [kept.ground_at(cell), kept.crown_at(cell), kept.rim_at(cell)]:
 				out[cell] = corner_tiles
+	return out
+
+
+## `changes` (stitch, `map_id` beside `other_id`) with the crowns on the
+## pad's first corners past the line as `other_id` draws them there
+## (`theirs`, its stitch beside `map_id`, else `other_kept`), its ground and
+## cliffs still gone. The crowns lean in the wind (region_tint's `canopy`)
+## and the ground under them stands: the map drawn over the other ended its
+## pines a fraction of a pixel inside its own ground's edge, and a thin line
+## of its bare grass ran down the pines along the line, through their
+## shadows too (PIX-587: the Reach's beside the Mirefen's). One corner on,
+## over the other's very own, they cover it.
+static func crowns_over(map_id: String, other_id: String, changes: Dictionary, theirs: Dictionary, other_kept: KeptGround) -> Dictionary:
+	var out := changes.duplicate()
+	var first := Rect2i(-Vector2i.ONE, ReachPlane.size_of(map_id) + Vector2i.ONE * 3)
+	var shift := ReachPlane.origin(map_id) - ReachPlane.origin(other_id)
+	for cell: Vector2i in changes:
+		if first.has_point(cell) and changes[cell] == [-1, -1, -1]:
+			var at := cell + shift
+			out[cell] = [-1, theirs[at][1] if theirs.has(at) else other_kept.crown_at(at), -1]
 	return out
 
 

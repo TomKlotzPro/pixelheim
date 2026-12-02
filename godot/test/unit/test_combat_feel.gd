@@ -476,7 +476,7 @@ func test_a_roll_past_the_strike_clears_the_swing() -> void:
 	assert_false(hero.casting, "a cast too")
 	assert_false(hero.striking, "it can't bite")
 	assert_eq(hero.hit_this_swing.size(), 0, "nothing held from it")
-	assert_eq(hero.squash, Vector2.ONE, "not its squash either")
+	assert_eq(hero.squash, Juice.TUCK, "not its squash either: the roll's own tuck (PIX-583)")
 	assert_eq(hero.dodge_dir, Vector2.LEFT, "the way it was pressed, the key since let go")
 	hero.sprite.frame = 1
 	assert_false(hero.striking, "a blow never lands after the roll has started")

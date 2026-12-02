@@ -241,7 +241,7 @@ func _logo() -> void:
 	ember = _logo_word(font, Color(1.0, 0.5, 0.15, 0.0))
 	ember.add_theme_color_override("font_outline_color", Color(1.0, 0.42, 0.1, 0.55))
 	ember.add_theme_constant_override("outline_size", 26)
-	ember.material = StoryVillage.additive()
+	ember.material = Lights.additive()
 	ember.modulate.a = 0.0
 	logo.add_child(ember)
 	var face := _logo_word(font, UiStyle.GOLD)
@@ -452,8 +452,8 @@ func _draw_menu() -> void:
 	chosen_fire = Node2D.new()
 	menu.add_child(chosen_fire)
 	warmth = Sprite2D.new()
-	warmth.texture = StoryVillage.glow_texture(32, Color("ff9a40"), 0.3, 5)
-	warmth.material = StoryVillage.additive()
+	warmth.texture = Lights.glow_texture(32, Color("ff9a40"), 0.3, 5)
+	warmth.material = Lights.additive()
 	chosen_fire.add_child(warmth)
 	var width := PLANK_WIDTH
 	for index in options.size():

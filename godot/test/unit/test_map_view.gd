@@ -70,14 +70,13 @@ func test_a_pickup_lies_half_a_cell() -> void:
 
 
 ## Camps (PIX-142, PIX-554): every day pack's camp, on every map, is a tent
-## two cells wide in its region's cloth, a fire a cell clear of it (so its
-## light casts the tent's shadow), a bedroll by the
-## tent and a log by the fire: each on open ground of the pack's region,
-## off its own square, the doors and a mine's rails, near its home,
-## blocking like the art it is.
+## two cells wide in its region's cloth, a fire a cell or two clear of it (so
+## its light casts the tent's shadow) before it, off its door and a cell
+## clear of the bedroll by it (PIX-589's review), and a log by the fire: each
+## on open ground of the pack's region, off its own square, the doors and a
+## mine's rails, near its home, blocking like the art it is.
 func test_packs_camp_beside_their_homes() -> void:
 	var camps := 0
-	var casting := 0
 	var maps := {}
 	for spawn: Dictionary in Bestiary._data()["spawns"]:
 		maps[spawn["mapId"]] = true
@@ -96,8 +95,13 @@ func test_packs_camp_beside_their_homes() -> void:
 				stands.append(home + offset)
 			for cell: Vector2i in stands:
 				assert_false(view.camps.has(cell), "%s's square stays open at %s" % [spawn["id"], cell])
-				assert_ne(view.camps.get(cell + Vector2i.UP, {}).get("kind", ""), "fire", "no fire straight behind %s's foe at %s" % [spawn["id"], cell])
+				# PIX-589: nor a fire or a log beside, behind or before one (a
+				# crab's claws lay over the ring; a hound's head over the log).
+				for side: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+					var kind: String = view.camps.get(cell + side, {}).get("kind", "")
+					assert_false(kind in ["fire", "log"], "no %s by %s's foe at %s" % [kind, spawn["id"], cell])
 		var fires := 0
+		var houses := PunyTown.houses(map.grid)
 		var rails: Array[Vector2i] = []
 		for working: Dictionary in AshLand.WORKINGS.get(map_id, []):
 			rails.append_array(AshLand.rail_cells(working["rails"] as Array))
@@ -129,8 +133,33 @@ func test_packs_camp_beside_their_homes() -> void:
 			assert_eq(view.camps[bed]["kind"], "bedroll", who)
 			assert_eq(view.camps[seat]["kind"], "log", who)
 			var apart := mini(_apart(fire, tent), _apart(fire, tent + Vector2i.RIGHT))
-			assert_lte(apart, 2, "%s: its fire by its tent" % who)
-			casting += int(apart == 2)
+			assert_true(apart in [2, 3], "%s: its fire a cell or two clear of its tent" % who)
+			# Its smoke over neither the tent's door nor the bedroll; before
+			# the tent but on the mountain road's third, where the second
+			# camp's tent stands below it (its fire burns behind its own).
+			if spawn["id"] != "road_3":
+				assert_gt(fire.y, tent.y, "%s: its fire before its tent" % who)
+			assert_false(fire.x in [tent.x, tent.x + 1], "%s: its fire off its tent's door" % who)
+			assert_gte(_apart(fire, bed), 2, "%s: its fire a cell clear of its bedroll" % who)
+			# Nor by a house (PIX-589's review: Saltmere's captain's fire stood
+			# on the row over one, on its roof, the log across its chimney).
+			for house: Dictionary in houses:
+				for cell: Vector2i in [fire, seat]:
+					assert_false((house["rect"] as Rect2i).grow(1).has_point(cell), "%s at %s: a cell off the house at %s" % [who, cell, house["rect"]])
+			# Its tent, fire, log and stash a cell off every other camp's
+			# pieces and the map's chests (PIX-589's review).
+			var mine: Array[Vector2i] = [tent, tent + Vector2i.RIGHT, fire, bed, seat, camp.get("stash", tent)]
+			var theirs := {}
+			for chest: Dictionary in Interactables.chests_on(map_id):
+				theirs[Vector2i(int(chest["x"]), int(chest["y"]))] = "a chest"
+			for at: Vector2i in view.camps:
+				var piece: Dictionary = view.camps[at]
+				if piece["kind"] == "camp" and at != tent:
+					for cell: Vector2i in [at, at + Vector2i.RIGHT, piece["fire"], piece["bed"], piece["log"], piece.get("stash", at)]:
+						theirs[cell] = piece["spawn"]
+			for cell: Vector2i in [tent, tent + Vector2i.RIGHT, fire, seat, camp.get("stash", tent)]:
+				for near: Vector2i in theirs:
+					assert_false(_apart(near, cell) <= 1 and near not in mine, "%s at %s: %s's piece at %s a cell off" % [who, cell, theirs[near], near])
 			assert_true(_apart(bed, tent) <= 1 or _apart(bed, tent + Vector2i.RIGHT) <= 1, "%s: its bedroll by its tent" % who)
 			assert_eq(_apart(seat, fire), 1, "%s: its log by its fire" % who)
 			# PIX-563: off the road, its stash too.
@@ -146,7 +175,6 @@ func test_packs_camp_beside_their_homes() -> void:
 			assert_true(map.covered.has(cell), "a camp at %s blocks" % cell)
 			assert_false(map.portals.has(cell))
 	assert_eq(camps, 38, "38 camps under the sky")
-	assert_eq(casting, camps, "every fire a cell clear of its tent")
 
 
 static func _apart(a: Vector2i, b: Vector2i) -> int:

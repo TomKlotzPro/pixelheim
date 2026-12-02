@@ -38,6 +38,7 @@
     "step_snow": {"family": "step", "takes": ["sfx/step"]},
     "step_ice": {"family": "step", "takes": ["sfx/step"]},
     "step_mud": {"family": "step", "takes": ["sfx/step"]},
+    "step_planks": {"family": "step", "takes": ["sfx/step"]},
     "hit_blade": {"family": "blow", "takes": ["sfx/hit"]},
     "hit_blunt": {"family": "blow", "takes": ["sfx/hit"]},
     "hit_arrow": {"family": "blow", "takes": ["sfx/hit"]},
@@ -259,6 +260,10 @@
     "amb_ice_cave": {"family": "ambience", "takes": []},
     "amb_smithy": {"family": "ambience", "takes": []},
     "amb_river": {"family": "ambience", "takes": []},
+    "amb_piles": {"family": "ambience", "takes": []},
+    "amb_boats": {"family": "ambience", "takes": []},
+    "amb_cloth": {"family": "ambience", "takes": []},
+    "amb_cinders": {"family": "ambience", "takes": []},
     "cave_drip": {"family": "sprinkle", "takes": []},
     "cave_stones": {"family": "sprinkle", "takes": []}
   },
@@ -365,8 +370,8 @@
     "cave": "step_stone",
     "shrine": "step_stone",
     "stairwell": "step_stone",
-    "bridge": "step_wood",
-    "dock": "step_wood",
+    "bridge": "step_planks",
+    "dock": "step_planks",
     "floor": "step_wood",
     "door": "step_wood",
     "snow": "step_snow",
@@ -572,6 +577,12 @@
       "variants": 4
     }
   },
+  "near": {
+    "piles": {"event": "amb_piles", "reach": 4},
+    "boats": {"event": "amb_boats", "reach": 5},
+    "cloth": {"event": "amb_cloth", "reach": 5},
+    "cinders": {"event": "amb_cinders", "reach": 3}
+  },
   "beds": [
     "wind",
     "deepwind",
@@ -667,6 +678,67 @@
           "notes": "-:48 x:1 x:1 x:0.5 x:0.5 x:1 x:1 x:1 x:1 x:3"
         }
       ]
+    },
+    "dream": {
+      "bpm": 60,
+      "voices": [
+        {
+          "wave": "triangle",
+          "vol": 0.45,
+          "notes": "A3:2 E4:2 A4:4 G4:2 E4:2 C4:4"
+        },
+        {
+          "wave": "triangle",
+          "vol": 0.6,
+          "notes": "A2:8 F2:8"
+        }
+      ]
+    },
+    "dream_deep": {
+      "bpm": 90,
+      "voices": [
+        {
+          "wave": "triangle",
+          "vol": 0.4,
+          "notes": "-:1.5 E5:2.5 B4:1.5 -:2.5 D5:2.5 A4:1.5 -:4 E4:4 G4:4"
+        },
+        {
+          "wave": "triangle",
+          "vol": 0.6,
+          "notes": "-:16 E2:8"
+        }
+      ]
+    },
+    "collar": {
+      "bpm": 55,
+      "voices": [
+        {
+          "wave": "triangle",
+          "vol": 0.5,
+          "notes": "G4:1 C5:1 E5:2 D5:1 C5:1 G4:2 A4:1 C5:1 E5:2 D5:4 G4:1 C5:1 E5:2 G5:2 E5:2 C5:4"
+        },
+        {
+          "wave": "triangle",
+          "vol": 0.7,
+          "notes": "-:12 C3:4 A2:4 F2:4 C3:4"
+        }
+      ]
+    },
+    "vault": {
+      "bpm": 60,
+      "voices": [
+        {
+          "wave": "triangle",
+          "vol": 0.7,
+          "notes": "D2:12"
+        },
+        {
+          "wave": "square",
+          "duty": 0.125,
+          "vol": 0.12,
+          "notes": "-:2 A3:4 D4:4 F4:2"
+        }
+      ]
     }
   },
   "levels": {
@@ -707,6 +779,10 @@
     "music/theme_ending": -1,
     "music/theme_ending_rest": -0.5,
     "music/theme_opening": -0.5,
+    "music/theme_dream": -0.5,
+    "music/theme_dream_deep": -0.5,
+    "music/theme_collar": -0.5,
+    "music/theme_vault": -0.5,
     "ambience/bed_wind": 0,
     "ambience/bed_deepwind": 0,
     "ambience/bed_rain": 0,

@@ -300,6 +300,11 @@ const VILLAGERS := {
 	"mabel": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "black", "cloth": "teal", "skin": "tan"}},
 	"gunnar": {"sheet": MAN, "family": "medieval", "dye": {"hair": "blonde", "cloth": "sky", "skin": "pale"}},
 	"linnea": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "blonde", "cloth": "navy"}},
+	# The side stories' tellers (PIX-584): the Reach's goose-girl, the
+	# Deepwood's woodcutter, the Mirefen's ferryman.
+	"odile": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "auburn", "cloth": "sky", "skin": "tan"}},
+	"bertil": {"sheet": MAN, "family": "medieval", "dye": {"hair": "ginger", "cloth": "forest", "dress": "brown"}},
+	"pike": {"sheet": MAN, "family": "medieval", "dye": {"hair": "white", "cloth": "olive", "dress": "navy", "skin": "pale"}},
 }
 
 ## The parts a look's `dye` may colour, by sheet (PIX-405): each part's

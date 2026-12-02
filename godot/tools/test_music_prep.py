@@ -41,9 +41,11 @@ class MusicPrepTest(unittest.TestCase):
             if "intro" in entry:
                 self.assertGreater(entry["intro"][2], 0, "%s: the handover, in seconds" % slot)
 
-    # Orchestral in both soundtracks, with no retro track: the opening's
-    # score (PIX-575).
-    ORCHESTRAL = {"theme_opening"}
+    # Orchestral in both soundtracks, with no retro track of their own: the
+    # opening's score (PIX-575) and every other story moment's cue (PIX-577:
+    # the dreams, the collar, the Vault's door, both endings). The title has
+    # its retro theme in the Retro soundtrack (PIX-580).
+    ORCHESTRAL = {"theme_opening", "theme_dream", "theme_dream_deep", "theme_collar", "theme_vault", "theme_ending", "theme_ending_rest"}
 
     def test_every_track_is_a_retro_one_from_a_zip(self):
         for of, kind in [("tracks", "Retro"), ("orchestral", "Orchestral")]:

@@ -10,6 +10,25 @@ Each entry holds:
 
 ## Runs
 
+### 2026-12-01, v0.421.0 (the seventh run, lost to the usage limit)
+
+**Players:** all five on Fable, 70 looks each (wf_38e962a4-cb8), with other work on the same model and account at the same time.
+
+**What happened:**
+- Every player stopped within a minute of its start, at 19:55, with four pictures each, `start`'s among them (the fighter's over two sessions). None returned a report.
+- The workflow gave each its fallback ("the agent returned nothing") and went on to triage and lessons over no findings. Nothing was filed, and nothing in the run says why it was empty: that took reading the players' transcripts.
+- The pages were behind the new title (PIX-574, PIX-575): the menu tester's said the intro runs about 8 s (it is 3.4 s, and a key during it only skips it), and the newcomer's and the French reader's had hero creation before the opening (New Game plays the opening first). The newcomer spent its first three looks waiting on the title.
+
+**Rules changed:**
+- pixelheim-playtest.js:
+  - right after the Play phase, a run where no player returned stops with an error ("no player returned: check their transcripts for a usage limit"), before triage and lessons (`godot/tools/test_playtest_workflow.py`);
+  - the fallback's summary says to check the transcript for a usage limit;
+  - `whenToUse`: run it alone on its model, with no ticket workflow and no `claude -p` on the same model and account; if the model is short, pass fewer `players`.
+- SKILL.md: a run needs its model to itself, and a player that dies early leaves its pictures unread.
+- players/menus.md: the entrance runs 3.4 s, so `wait:4` before the first look.
+- players/newcomer.md: the opening before hero creation, and no key during the entrance; the way past Marsh Reed goes with PIX-560.
+- players/french.md: the title, Options, the opening scene, then hero creation.
+
 ### 2026-11-27, v0.408.0 (the sixth run: a focus on v0.399 to v0.408)
 
 **Players:** all five on Fable, 70 looks each, with no comparison. The focus covered v0.399 to v0.408, with each point given to the one or two players whose page it fits. The Focus step checked it against the code first and made 20 corrections, each with a file:line. Two of its points were Tom's and were not findings: the title's orchestral theme, and whether the lantern hitches as it lights. Triage and the 7 replays ran on Opus, and filing ran on Sonnet.
@@ -734,3 +753,4 @@ Each entry holds:
 - What a focus states as built is a verdict, not a finding: folded into `SKILL.md`.
 - The Focus step checks levels, `--at` props, float triggers and a settled camera: folded into `SKILL.md` and `.claude/workflows/pixelheim-playtest.js`.
 - A lesson's claim about the game is checked against the code before it is folded into a page: folded into this page's intro.
+- A run needs its model to itself (no ticket workflow and no `claude -p` on the same model and account; fewer players when the model is short), and stops when no player returned (2026-12-01): folded into `SKILL.md` and `.claude/workflows/pixelheim-playtest.js`.

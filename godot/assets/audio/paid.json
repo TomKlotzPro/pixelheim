@@ -335,6 +335,11 @@
       ["90_Player_Movement_SFX.zip", "14_Step_water_02.wav", {"keep": 0.15}],
       ["90_Player_Movement_SFX.zip", "15_Step_water_03.wav", {"keep": 0.15}]
     ],
+    "step_planks": [
+      ["Leohpaz_MedievalCarnival_SFX_Pack.zip", "Leohpaz_MedievalCarnival_SFX_Pack/Characters/step_wooden_bridge_1.wav", {"keep": 0.2}],
+      ["Leohpaz_MedievalCarnival_SFX_Pack.zip", "Leohpaz_MedievalCarnival_SFX_Pack/Characters/step_wooden_bridge_2.wav", {"keep": 0.23}],
+      ["Leohpaz_MedievalCarnival_SFX_Pack.zip", "Leohpaz_MedievalCarnival_SFX_Pack/Characters/step_wooden_bridge_3.wav", {"keep": 0.205}]
+    ],
     "foe_noticed_beasts": [
       ["Minifantasy_Creatures_SFX_v3.0.zip", "Minifantasy_Creatures_SFX_v3.0/Beasts/Wolf/05_Wolf_growl_1.wav", {"keep": 0.755}],
       ["Minifantasy_Creatures_SFX_v3.0.zip", "Minifantasy_Creatures_SFX_v3.0/Beasts/Wolf/06_Wolf_growl_2.wav", {"keep": 0.905}],
@@ -893,6 +898,18 @@
     ],
     "amb_river": [
       ["Ambiences_Perspectives_SFX_Pack.zip", "Ambiences_SFX_Pack/River/1_river_outside.wav", {"loop": 43.5}]
+    ],
+    "amb_piles": [
+      ["Ambiences_Perspectives_SFX_Pack.zip", "Ambiences_SFX_Pack/Sea/1_sea_outside_close.wav", {"loop": 16.0, "db": -4}]
+    ],
+    "amb_boats": [
+      ["Ambiences_Perspectives_SFX_Pack.zip", "Ambiences_SFX_Pack/Ship/2_ship_inside.wav", {"loop": 16.0, "db": -6}]
+    ],
+    "amb_cloth": [
+      ["Leohpaz_MedievalCarnival_SFX_Pack.zip", "Leohpaz_MedievalCarnival_SFX_Pack/Ambience/Ambience_Flags.wav", {"loop": 17.5}]
+    ],
+    "amb_cinders": [
+      ["Retro_Fire_SFX_1_WAV.zip", "03_Burn_2_Loop.wav", {"loop": 2.4, "lowpass": 3500, "db": -10}]
     ],
     "cave_drip": [
       ["LEOHPAZ_MiningCave_SFX.zip", "LEOHPAZ_MiningCave_SFX/Water_Drops/Single_Drops_2.ogg", {"keep": 0.6}],

@@ -142,6 +142,28 @@ func test_a_place_has_its_own_bed_where_the_packs_are() -> void:
 	Sound._paid = saved
 
 
+## PIX-585: a piece heard where it stands loops its take from the packs on
+## its family's bus, carrying as far as its reach; the game has none of its
+## own, so until the packs land it is silence, as is a kind it doesn't know.
+func test_a_piece_heard_where_it_stands_loops_its_take() -> void:
+	var saved: Dictionary = Sound._paid
+	Sound._paid = {"amb_piles": ["ambience/bed_wind"]}
+	var near := Sound.near("piles")
+	assert_eq(near["bus"], "Ambience")
+	assert_eq(near["reach"], 4.0, "the jetty's piles from a few cells off")
+	assert_eq((near["stream"] as AudioStreamWAV).loop_mode, AudioStreamWAV.LOOP_FORWARD, "a loop, as a bed is")
+	assert_eq(Sound.near("thunder"), {}, "a kind it doesn't know")
+	Sound.withheld = true
+	assert_eq(Sound.near("piles"), {}, "held back, as on the web before its packs land: silence")
+	Sound.withheld = false
+	Sound._paid = saved
+	# Each kind is an event of its own, a bed's family, with its reach.
+	for kind: String in Sound._doc["near"]:
+		var entry: Dictionary = Sound._doc["near"][kind]
+		assert_eq(Sound._doc["events"][entry["event"]]["family"], "ambience", kind)
+		assert_between(float(entry["reach"]), 2.0, 6.0, "close by: %s" % kind)
+
+
 ## PIX-413's review: Sound outlives the world it leaves, so back at the
 ## title the last place's bed and birds go quiet.
 func test_the_title_hushes_the_last_place() -> void:
@@ -290,7 +312,8 @@ func test_the_soundtrack_chosen_plays_each_slots_twin() -> void:
 	assert_lt(Sound._music.get_playback_position(), 0.2, "from its start")
 	assert_false(Sound._resume_at.has("town"), "where the other recording was left says nothing of this one")
 	for key: String in Sound._paid_music:
-		assert_eq(Sound._path_in(orchestral, key) == Sound._path_in(Sound._paid_music, key), key == "theme_opening", key)
+		# The story's cues are orchestral in both (PIX-575, PIX-577).
+		assert_eq(Sound._path_in(orchestral, key) == Sound._path_in(Sound._paid_music, key), key in ["theme_opening", "theme_dream", "theme_dream_deep", "theme_collar", "theme_vault", "theme_ending", "theme_ending_rest"], key)
 	Sound.set_soundtrack("a soundtrack to come")
 	assert_eq(Sound.soundtrack, "retro", "an unknown one changes nothing")
 	Sound.play_theme("dawn")
@@ -651,7 +674,8 @@ func test_without_the_packs_every_event_plays_its_own() -> void:
 
 
 ## PIX-411: every ground the hero can walk on has its step, one of the
-## eight surfaces.
+## nine surfaces (PIX-585: planks over water, a bridge's or a jetty's, are
+## not a house's boards).
 func test_every_ground_has_its_step() -> void:
 	var surfaces := {}
 	for tile: String in WorldTiles.TILE_INFO:
@@ -660,11 +684,16 @@ func test_every_ground_has_its_step() -> void:
 			assert_true(Sound._doc["steps"].has(tile), "%s has its own step" % tile)
 			assert_eq(Sound._doc["events"][event]["family"], "step", tile)
 			surfaces[event] = true
-	assert_eq(surfaces.keys().size(), 8, "grass, dirt, sand, stone, wood, snow, ice and the marsh's mud and water")
+	assert_eq(surfaces.keys().size(), 9, "grass, dirt, sand, stone, wood, planks, snow, ice and the marsh's mud and water")
 	assert_eq(Sound.step_for("grass"), "step_grass")
 	assert_eq(Sound.step_for("marsh"), "step_mud", "squelch and splash (PIX-413)")
 	assert_eq(Sound.step_for("water"), "step_mud", "the Mirefen's shallows, waded (PIX-519)")
-	assert_eq(Sound.step_for("bridge"), "step_wood", "and its walks' planks")
+	assert_eq(Sound.step_for("bridge"), "step_planks", "and its walks' planks")
+	assert_eq(Sound.step_for("dock"), "step_planks", "a jetty's deck (PIX-585)")
+	# Paved over, a bridge's deck is still planks: the street's paving
+	# stops at its ends.
+	for look: String in Streets.LOOKS:
+		assert_eq(Sound.step_for("bridge", look), "step_planks", look)
 	assert_eq(Sound.step_for("floor"), "step_wood", "a house's boards")
 	# A cave's "floor" is its rock: every dungeon's floors, drawn by hand or
 	# laid from a seed, walked on wood before the review.

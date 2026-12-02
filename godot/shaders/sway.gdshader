@@ -28,6 +28,9 @@ uniform float from_row = 0.0;
 // The part of the sprite that moves, in its own pixels (x, y, width,
 // height); all of it when its width is 0.
 uniform vec4 part = vec4(0.0);
+// A second part moving on its own beside the first, the same way (a rack's
+// two nets, the post between them held: PIX-581); none when its width is 0.
+uniform vec4 part_too = vec4(0.0);
 
 // How much of the lean a cloth's flutter adds, and how fast it runs down it.
 const float FLUTTER = 0.35;
@@ -39,6 +42,10 @@ varying float lean;
 varying float beat;
 varying vec2 canvas_pos;
 varying float foot;
+
+bool inside(vec2 at, vec4 rect) {
+	return all(greaterThanEqual(at, rect.xy)) && all(lessThan(at, rect.xy + rect.zw));
+}
 
 void vertex() {
 	vec2 origin = MODEL_MATRIX[3].xy;
@@ -57,8 +64,11 @@ void fragment() {
 	vec2 size = round(abs(REGION_RECT.zw) / TEXTURE_PIXEL_SIZE);
 	vec2 at = floor(UV / TEXTURE_PIXEL_SIZE) - corner;
 	vec4 moving = part.z > 0.0 ? part : vec4(0.0, 0.0, size);
+	if (part_too.z > 0.0 && inside(at, part_too)) {
+		moving = part_too;
+	}
 	vec2 from = at;
-	if (world_wind > 0.0 && all(greaterThanEqual(at, moving.xy)) && all(lessThan(at, moving.xy + moving.zw))) {
+	if (world_wind > 0.0 && inside(at, moving)) {
 		float rows = hung ? at.y - moving.y + from_row : moving.y + moving.w - 1.0 - at.y;
 		float flutter = hung ? FLUTTER * world_wind * sin(world_time * FLUTTER_SPEED + beat - rows * FLUTTER_ROWS) : 0.0;
 		// A flipped piece is mirrored on the screen, never in its UV.

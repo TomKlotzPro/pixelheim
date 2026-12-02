@@ -269,9 +269,12 @@ const HAMLET_FOOT := Rect2(2, 5, 12, 11)
 const WINDOW_SPILL := 48.0
 const SUN_REACH := 64.0
 ## A candle's or a sconce's light in a room at night, and its halo.
-const CANDLE_REACH := 46.0
+const CANDLE_REACH := 60.0
 const CANDLE_HALO := 6
 const CANDLE_HALO_PEAK := 0.45
+## A room's hearth's or forge's warmth, how far it reaches (PIX-582: a
+## pool round the oven, the room's far side left to its candles).
+const HEARTH_REACH := 128.0
 ## How many cells of ground are drawn on past the map's edges (PIX-269):
 ## more than the dock covers, so the camera looking past the south edge
 ## never shows the void.
@@ -841,7 +844,7 @@ func untended() -> bool:
 func _add_hearth(at: Vector2, embers_at: Vector2) -> void:
 	if untended():
 		return
-	props.add_child(Lights.make(at, 96.0, Lights.FIRE, Lights.FIRE_ENERGY, true))
+	props.add_child(Lights.make(at, HEARTH_REACH, Lights.FIRE, Lights.HEARTH_ENERGY, true))
 	var embers := _still(Motes.make_embers())
 	embers.position = embers_at
 	embers.z_index = 6
@@ -899,7 +902,16 @@ func _add_lit_window(cell: Vector2i, far: bool) -> void:
 ## The chests and the treasure on the ground, as they stand.
 func _decor_chests() -> void:
 	chest_sprites = {}
+	show_finds()
+
+
+## The finds that lie out and aren't drawn yet, drawn: as the map is, once
+## a quest keeping one is taken (PIX-584), and a picked one back from a
+## lapsed clock.
+func show_finds() -> void:
 	for chest: Dictionary in Interactables.chests_on(data.id):
+		if chest_sprites.has(chest["id"]) or not Interactables.lies_out(chest, GameState.progression.quests):
+			continue
 		var texture := treasure_texture(chest, GameState.spoils.is_opened(chest))
 		if texture == null:
 			continue
