@@ -283,6 +283,25 @@ static func cold(tile: int) -> ImageTexture:
 	return _cold[tile]
 
 
+## No window behind what hangs on a wall (PIX-582): plan lays the windows
+## before furnish hangs the vignettes, and the keep's and the smithy's
+## weapons hung across their glass, the sun coming in through the swords.
+## A window a dressed piece covers (`dressed`, furnish's) is the wall's
+## straight run again in `walls` (plan's).
+static func unglaze(map_id: String, walls: Dictionary, dressed: Dictionary) -> void:
+	var hung := {}
+	for kind: String in ["objects", "tops", "lifted"]:
+		hung.merge(dressed[kind])
+	for cell: Vector2i in dressed["art"]:
+		var big := RoomArt.cells(String(dressed["art"][cell]))
+		for dy in big.y:
+			for dx in big.x:
+				hung[cell + Vector2i(dx, dy)] = true
+	for cell: Vector2i in hung:
+		if is_window(int(walls.get(cell, -1))):
+			walls[cell] = int(WALLS[10]) + int(WALL_SETS.get(map_id, 0))
+
+
 ## The cells the layout of `room_key` gives the vignette `name` (PIX-338:
 ## the village's ledger on its table in the hall, E reads it there);
 ## empty when the room has none.

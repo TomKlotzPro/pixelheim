@@ -115,7 +115,10 @@ func beside() -> Dictionary:
 ## On arriving, everyone is simply where the hour puts them.
 func keep_hours(arriving := false) -> void:
 	var night := DayNight.is_night(GameState.world.steps)
-	world.view.set_night(night)
+	# A room with no window keeps the night's glows at every hour, as its
+	# light does (LightRig, PIX-582: Morvax's candle pools burned by day
+	# with no halo on their flames).
+	world.view.set_night(night or world.map.id in PunyInterior.WINDOWLESS)
 	var map: MapData = world.map
 	var rig: CameraRig = world.camera_rig
 	var tile: float = world.TILE

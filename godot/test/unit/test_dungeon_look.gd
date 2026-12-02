@@ -68,6 +68,8 @@ func test_each_look_draws_what_its_place_has() -> void:
 	var vault := _counts("vault")
 	assert_gt(int(vault.get("rugs", 0)), 15, "the Vault has a rug in its rooms")
 	assert_gt(int(vault.get("banners", 0)), 15, "and the kings' banners on its walls")
+	assert_gt(int(vault.get("urns", 0)), 10, "and their urns in its rooms (PIX-582)")
+	assert_gt(int(vault.get("armour", 0)), 3, "and their suits of armour")
 	assert_gt(int(mine.get("carts", 0)), 2, "and ore carts")
 
 

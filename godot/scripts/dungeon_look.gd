@@ -17,7 +17,8 @@ class_name DungeonLook
 ##   as it does from the frozen lake, rime on the walls' tops and icicles
 ##   off their faces;
 ## - the Kings' Vault (`vault`): the old kings' red rugs down every hall
-##   and room, their banners on the walls, the walls trimmed in gold.
+##   and room, their banners on the walls, the walls trimmed in gold, their
+##   urns and suits of armour standing in the rooms (PIX-582).
 ## Every floor's stone has its own wear and cracks (shaders/dungeon.gdshader,
 ## which draws the look's light, water, frost and glints from `mask`).
 ## Nothing here changes the map: the plan only reads it. What it lays flat
@@ -46,6 +47,11 @@ const FLOORS := {
 ## veined with ore.
 const CARTS := [1079, 853]
 const ORE := [1743, 1744, 1745]
+## What the kings laid down in their Vault (PIX-582: its rooms stood bare
+## but for a cellar's barrels and pots): the Medieval Age's stone urns
+## over its barrels and its suits of armour over its crates.
+const URNS := [2115, 2116, 2117]
+const ARMOUR := [1907, 1908, 1909]
 ## The rug family the Vault's are cut from (interiors.json's rugFamilies,
 ## PunyInterior's rooms'), its nine parts row by row.
 const RUG_FAMILY := "red"
@@ -456,6 +462,14 @@ static func _vault(map: MapData, out: Dictionary) -> void:
 				var blue := _hash01(run[i], 41) < 0.4
 				out["faces"][run[i]] = _piece("art", "banner_blue" if blue else "banner_red", "banner")
 				_count(out, "banners")
+	for cell: Vector2i in map.grid:
+		match String(map.grid[cell]):
+			"barrel":
+				out["swaps"][cell] = _piece("props", URNS[absi(hash(cell)) % URNS.size()], "urn")
+				_count(out, "urns")
+			"crate":
+				out["swaps"][cell] = _piece("props", ARMOUR[absi(hash(cell)) % ARMOUR.size()], "armour")
+				_count(out, "armour")
 
 
 ## A planned floor's rooms (DungeonFloor's), [] for a handcrafted one.

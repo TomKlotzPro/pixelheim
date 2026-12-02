@@ -33,15 +33,25 @@ varying float mirror;
 const vec3 WET = vec3(0.03, 0.05, 0.11);
 const float WET_DEPTH = 0.32;
 // A puddle: the sky in still water, the bank's shadow, the sky's line.
-const vec3 WATER = vec3(0.4, 0.48, 0.58);
+// By day the storm's sky is the palest thing there is, so the water is
+// paler than the ground round it (PIX-582: it mirrored the night under a
+// storm's clouds at noon, Storm, and at 0.4-0.58 it was no paler than the
+// wet ground: every puddle read as a hole or a tar stain).
+const vec3 WATER = vec3(0.5, 0.58, 0.7);
 const vec3 BANK = vec3(0.09, 0.1, 0.13);
-const vec3 SKYLINE = vec3(0.68, 0.76, 0.84);
+const vec3 SKYLINE = vec3(0.76, 0.82, 0.9);
 const float WATER_DEPTH = 0.84;
 // At night the sky in the water is dark: the water and its sky's line
 // keep this share of their day's colour, so a puddle is a darker patch
-// than the wet ground round it, for a flame to show in.
-const float NIGHT_WATER = 0.3;
-const float NIGHT_SKYLINE = 0.42;
+// than the wet ground round it, for a flame to show in (the night's
+// colours as they were before PIX-582's paler day).
+const float NIGHT_WATER = 0.24;
+const float NIGHT_SKYLINE = 0.38;
+// By day the sky's light lies on the water in broken dashes, every other
+// row, this share of its cells, drifting this many art pixels a second:
+// still water, not a flat grey stain.
+const float DAY_GLINT = 0.18;
+const float GLINT_DRIFT = 0.8;
 // A flame mirrored: its own colour, deepened (to the power 2.5: a lamp's pale
 // amber comes back as amber through the storm's grey), this bright at most (never white), at full
 // strength from a light of 1 / MIRROR energy up, only this near it (its
@@ -123,6 +133,9 @@ void fragment() {
 			c = skyline;
 		} else {
 			mirror = 1.0;
+			float shift = floor(world_time * GLINT_DRIFT + hash(px.yy) * 4.0);
+			float dash = step(0.5, fract(px.y * 0.5)) * step(1.0 - DAY_GLINT, hash(vec2(floor((px.x + shift) / 3.0), px.y)));
+			c = mix(c, skyline, dash * (1.0 - ground_wet.w));
 			if (ground_wet.z > 0.05) {
 				vec2 cell = floor(px / RING_CELL);
 				float beat = world_time * RING_BEAT + hash(cell) * 5.0;

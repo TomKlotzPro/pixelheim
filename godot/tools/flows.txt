@@ -1026,7 +1026,9 @@ pool-room | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool
 look-shafts | --map shafts_gallery | map=shafts_gallery dressed=mine:.*props\d+,rail\d+ | dungeon
 look-cellars | --map cellars_crypt | map=cellars_crypt dressed=crypt:bones\d+,.*niches\d+,webs\d+ | dungeon
 look-icecave | --map icecave | map=icecave dressed=ice | dungeon
-look-vault | --map vault_3 | map=vault_3 dressed=vault:banners\d+,rugs\d+ | dungeon
+# The kings' urns and suits of armour where a cellar's barrels and pots
+# stood (PIX-582).
+look-vault | --map vault_3 | map=vault_3 dressed=vault:armour\d+,banners\d+,rugs\d+,urns\d+ | dungeon
 # What grows on the ground moves with the days (PIX-250): two days, two
 # sets of cells, and one of the first day's picked as the hero steps on it.
 # (The roads to the ways on, PIX-269, took some of the ash's and the
