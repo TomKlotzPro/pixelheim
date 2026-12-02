@@ -658,6 +658,10 @@ tidecaller-stair-still | --map seacave_grotto --at 23,12 still fight kill --foe 
 # Victory card has gone.
 tidecaller-hint | --map seacave_grotto --at 23,12 hints fight --foe tidecaller --foe-left 0.55 --wait 1 | map=seacave_grotto bossbar=[0-9]+% hint=held:dodge | dungeon combat
 tidecaller-hint-after | --map seacave_grotto --at 23,12 hints fight kill --foe tidecaller --foe-left 0.05 --wait 4 | map=seacave_grotto fell=1 hint=dodge | dungeon combat
+# PIX-590: at Saltmere's jetty head the camera is held at the map's south
+# edge, and the fishing spot's cap, under the water faced, stood behind the
+# Next line. It stands at the water's side, clear of the line and the hero.
+jetty-head-cap | --map saltmere --at 31,30 --walk d --wait 0.6 --zoom play | map=saltmere cell=\(31, 31\) prompt=shown hudclash=none | field travel
 # A boss's fall leaves no words on one another (PIX-345: the Victory card
 # stood on the gold, the drops and LEVEL UP rising, LEVEL UP rose under the
 # boss bar, and the dodge, up as Saltmere's name came, was pushed down over
@@ -669,10 +673,6 @@ tidecaller-hint-after | --map seacave_grotto --at 23,12 hints fight kill --foe t
 boss-fall-words | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 0.6 --zoom play | map=seacave_grotto fell=1 bossbar=none hudclash=none | dungeon combat
 warden-fall-words | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.05 --wait 0.6 --zoom play | map=shafts_blackseam fell=1 bossbar=none hudclash=none | dungeon combat
 place-holds-hint | --map seacave_grotto --at 23,12 hints fight kill --foe tidecaller --foe-left 0.007 --then-walk r,r --wait 0.6 --zoom play | map=saltmere card=Saltmere hint=dodge toast= hudclash=none | dungeon travel combat
-# PIX-590: at Saltmere's jetty head the camera is held at the map's south
-# edge, and the fishing spot's cap, under the water faced, stood behind the
-# Next line. It stands at the water's side, clear of the line and the hero.
-jetty-head-cap | --map saltmere --at 31,30 --walk d --wait 0.6 --zoom play | map=saltmere cell=\(31, 31\) prompt=shown hudclash=none | field travel
 floor-name-arrow | --map saltmere --at 6,24 --walk u fades --wait 0.6 --zoom play | map=seacave toast=1 box, 1 line, fits hudclash=none | dungeon travel
 # The arrow keeps off the hero at the Blackiron Shafts' and the Ice Cave's
 # first steps too (PIX-464: hudclash counts it within ARROW_CLEAR).
