@@ -711,6 +711,41 @@ func test_a_roll_into_a_foe_leaves_it_where_it_stood() -> void:
 		ghost.free()
 
 
+## PIX-597: a Lv 4 smuggler running from a Lv 10 hero came to a pocket
+## between Saltmere's nets and its fish rack, six cells from them, found no
+## step away, turned at bay and hunted them down the jetty, for good. With
+## nowhere to run it cowers from a hero far off, turns only on one come
+## close, and runs again once they have backed off; one struck as it ran
+## still fights on.
+func test_a_cornered_foe_turns_only_on_a_hero_come_close_and_lets_go() -> void:
+	var hero := _cornered()
+	var at := CORNER + Vector2(0, 40)
+	hero.global_position = at
+	hero.world.foes.world = hero.world
+	# The bare world's map has no open ground: nowhere to run.
+	var foe: Enemy = _yeti(hero, at + Vector2(6 * 16, 0), "slime")
+	var far := at - foe.global_position
+	foe.run_off()
+	foe.velocity = Vector2(40, 0)
+	foe._flee(far)
+	assert_eq(foe.state, EnemyState.FLEE, "the hero six cells off: it stays frightened")
+	assert_false(foe.at_bay, "and doesn't turn on them")
+	assert_eq(foe.velocity, Vector2.ZERO, "it cowers where it is")
+	var near := Vector2(-2 * 16, 0)
+	foe._flee(near)
+	assert_eq(foe.state, EnemyState.ALERT, "the hero two cells off: it turns")
+	assert_true(foe.at_bay)
+	foe.enter(EnemyState.CHASE)
+	assert_false(foe._runs_again(near), "and fights while they stay close")
+	assert_true(foe._runs_again(far), "they back off: it runs again")
+	assert_eq(foe.state, EnemyState.FLEE)
+	assert_false(foe.at_bay, "no longer at bay")
+	assert_false(foe.hunting, "nor hunting them")
+	foe.enter(EnemyState.CHASE)
+	assert_true(foe.at_bay, "struck as it ran, it turns")
+	assert_false(foe._runs_again(far), "and fights on, however far they stand")
+
+
 ## PIX-484: "1" right after a swing did nothing, with no word why. A skill's
 ## key waits for the hero as a roll's does, through the swing.
 func test_a_skill_pressed_during_a_swing_fires_when_the_hero_is_free() -> void:

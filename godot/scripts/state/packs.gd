@@ -108,6 +108,14 @@ static func calmed(at: Vector2, hero: Vector2) -> bool:
 	return at.distance_to(hero) > tiles("calmTiles")
 
 
+## Whether a frightened monster at `at` with nowhere left to run is cornered
+## by a hero at `hero` (PIX-597): only one within bayTiles of it. A smuggler
+## that ran into a pocket six cells from the hero turned and hunted them
+## down the jetty; from a hero that far off it cowers where it is.
+static func cornered_by(at: Vector2, hero: Vector2) -> bool:
+	return at.distance_to(hero) <= tiles("bayTiles")
+
+
 ## A boss or a named monster never gives a chase up for a few steps
 ## (PIX-232: walking off used to send it home whole), but it isn't bound to
 ## one forever either (PIX-288: Old Greymaw hunted a hero gone far away, his
