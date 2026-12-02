@@ -76,12 +76,12 @@ func _ready() -> void:
 	burst.position = Vector2(640, logo.position.y + 36)
 	screen.add_child(burst)
 	flash = Sprite2D.new()
-	flash.texture = StoryVillage.glow_texture(64, FLASH, 1.0, 12, true)
+	flash.texture = Lights.glow_texture(64, FLASH, 1.0, 12, true)
 	flash.scale = FLASH_SIZE / 128.0
 	flash.position = burst.position
 	flash.modulate.a = 0.0
 	# A flash of light: it brightens what's there rather than paling it.
-	flash.material = StoryVillage.additive()
+	flash.material = Lights.additive()
 	screen.add_child(flash)
 	catcher = Control.new()
 	catcher.size = TitleScreen.VIEW
@@ -116,7 +116,7 @@ func _sparks(amount: int, life: float, extents: Vector2) -> CPUParticles2D:
 	ramp.offsets = PackedFloat32Array([0.0, 0.25, 0.6, 1.0])
 	ramp.colors = PackedColorArray(HEAT)
 	node.color_ramp = ramp
-	node.material = StoryVillage.additive()
+	node.material = Lights.additive()
 	return node
 
 

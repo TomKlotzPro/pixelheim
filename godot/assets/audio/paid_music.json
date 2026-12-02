@@ -112,14 +112,20 @@
       "why": "the dawn after the Night of Ash, the village burned"
     },
     "theme_ending": {
-      "from": ["LEOHPAZ_RPG-Music_Retro.zip", "LEOHPAZ_RPG-Music_Retro/RPG-Music-Pack/12a-Credits_One_Shot.wav"],
-      "runnerUp": "V01 12b-Credits_Loop",
-      "why": "\"Come home.\": the credits, once through"
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/12a-Credits_Orchestral_One_Shot.wav"],
+      "cut": [[0, 50.67]],
+      "fade": 2.5,
+      "phrases": {"intro": 0.0, "second": 8.0, "theme": 26.75, "soft": 32.0},
+      "runnerUp": "V02 03_Melancholic_Theme_Orchestra's height (48 to 65 s: the collar's cue, so no longer free), then V01 09-Victory_Orchestral (39 s, a fanfare: too short for the roll, and the festival's own tune in its retro version plays right after)",
+      "why": "\"Come home.\" (PIX-577): the bundle's credits in their orchestral version, in place of the retro one, from the first bar. Measured, never heard: 16 quiet seconds stated twice (0 and 8.0 s) for Morvax on his bench and the town on the square, 10 s gathering under the roll's first names, the whole orchestra 6 dB up at 26.75 s (night falls on the square and every lamp is lit), down again at 32.0 s. The scene is over at 46.8 s, before the track's next height at 48 s, which the festival's tune comes in under; the cut ends on a bar (50.67 s), faded. \"phrases\" are the seconds into the cut the scene's steps land on (story.json's \"on\", held by test_story_scores)"
     },
     "theme_ending_rest": {
-      "from": ["LEOHPAZ_RPG-Music_Retro.zip", "LEOHPAZ_RPG-Music_Retro/RPG-Music-Pack/12b-Credits_Loop.wav"],
-      "runnerUp": "V02 03_Melancholic_Theme_Retro (the dawn's)",
-      "why": "\"Stay with them.\": the credits' other cut"
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/12b-Credits_Orchestral_Loop.wav"],
+      "cut": [[107.25, 153.6]],
+      "fade": 3.0,
+      "phrases": {"break": 0.05, "build": 9.69, "full": 15.75, "bells": 30.56},
+      "runnerUp": "the same track from its first bar, as \"Come home.\" has it (the two endings would then sound alike), then V03 10_BardMelody_2 (a lute alone, 52 s: no ending of its own)",
+      "why": "\"Stay with them.\" (PIX-577): the credits' loop file, the same recording as the one-shot to 153 s, taken from its last 46 seconds, so the two endings never share a bar. Measured, never heard: the orchestra stops and a few plucked notes are left (107.3 s: Morvax going back up the road with a lantern), the strings gather again from 116.9 s (night falls on the square's five lanterns), whole at 123.0 s (the roll), then everything stops for half a second and a music box plays the tune alone from 137.8 s to its last note at 153 s, where the roll ends. The cut begins a twentieth of a second before the first pluck"
     },
     "theme_opening": {
       "from": ["LEOHPAZ_RPG-Music-V02_Orchestral.zip", "LEOHPAZ_RPG-Music-V02_Orchestral/RPG-Music-V02_Orchestral/01_Title_Theme_II_Orchestral.wav"],
@@ -128,6 +134,38 @@
       "phrases": {"village": 0.0, "theme": 7.24, "third": 15.98, "fourth": 20.35, "loss": 25.44, "turn": 32.54, "breath": 42.34, "after": 42.94, "rise": 45.5, "wake": 48.2, "logo": 54.8},
       "runnerUp": "V02 03_Melancholic_Theme_Orchestra from its first bar (a lone harp, the strings in at 15 s, its height at 49 to 64 s: the saddest of them, and the dawn's own tune in its retro version), then V02 04_March_of_Fate_Orchestral (the mountain road's tune) ending on Title Theme II's last bars",
       "why": "the New Game opening (PIX-575), Tom: « une musique de ouf ». Of the three orchestral volumes it is the one with the story's shape, measured, never heard: a theme at a walking 110 BPM under a cymbal every 4.4 s (the five setting out), 23 quiet seconds that stop twice for breath (the three left behind), then the whole orchestra 12 dB louder at once (the dragon), and round to its theme again (the name). Cut for the scene: its quiet strings' first phrase (18.0 to 25.3 s) played before it for the village asleep, the track whole, then its first phrase once more, faded. \"phrases\" are the seconds into that cut the scene's steps land on (story.json's \"on\", held by test_opening_score)"
+    },
+    "theme_dream": {
+      "from": ["LEOHPAZ_RPG-Music-V03_Orchestral.zip", "LEOHPAZ_RPG-Music-V03_Orchestral/RPG-Music-V03_Orchestral/08a_MysticalTheme_Orch_Intro.wav"],
+      "cut": [[0, 16.0]],
+      "fade": 2.0,
+      "phrases": {"first": 0.0, "second": 1.97, "turn": 7.96, "fifth": 11.96},
+      "runnerUp": "V03 08b_MysticalTheme_Orch_Loop from 48 s (the same chords with a line over them, 3 dB quieter: a second cue for the second dream, were the two to differ), then V03 03_EmeraldEyes_Orchestral's first 16 s",
+      "why": "Morvax's two dreams, the lamp on the mountain and the lamps counted from the forge (PIX-577): the Mystical Theme's orchestral intro, whole. It is 16.0 s long and the dreams are 15.4 and 16.0 s. Measured, never heard: a low held chord that changes five times (0, 2.0, 8.0, 10.0 and 12.0 s), each dying away over its bar, no beat and no tune, so a dream's lines are read over it; the second half (8.0 s) answers the first, where each dream turns (the old man speaks; the valley's lamps). One cue for both, as a voice has one tune; the Frostgate plays the same theme's retro version, the high cold place the dreams are of"
+    },
+    "theme_dream_deep": {
+      "from": ["LEOHPAZ_RPG-Music-V03_Orchestral.zip", "LEOHPAZ_RPG-Music-V03_Orchestral/RPG-Music-V03_Orchestral/12_FaeDepths_Orchestral.wav"],
+      "cut": [[0, 17.3]],
+      "fade": 2.5,
+      "phrases": {"third": 5.29, "fourth": 7.96, "pad": 10.63, "swell": 14.3},
+      "runnerUp": "the same track from 56.5 s, where its low strings come in (heavier, but at a walking pulse: a dream has none), then V02 02_Crystal_Caves_Orchestral",
+      "why": "the dragon's dream, very large and very old on the kings' gold (PIX-577): Fae Depths' first 17 seconds. Measured, never heard: single struck notes with silence between them, seven in ten seconds (the hoard's gleams, a line on the third and the camera on the fourth), then a held chord comes in under them at 10.6 s (the gold lights up) and swells at 14.3 s, where the dream goes dark. Another instrument than Morvax's dreams have: it is another sleeper"
+    },
+    "theme_collar": {
+      "from": ["LEOHPAZ_RPG-Music-V02_Orchestral.zip", "LEOHPAZ_RPG-Music-V02_Orchestral/RPG-Music-V02_Orchestral/03_Melancholic_Theme_Orchestra.wav"],
+      "cut": [[0, 26.15], [48.02, 55.6]],
+      "fade": 2.5,
+      "phrases": {"harp": 0.51, "third": 8.68, "strings": 15.23, "bar": 17.41, "height": 26.17},
+      "runnerUp": "the same track uncut (its strings stay 5 dB under the height for the whole scene: the dragon would fly off to no more than the collar opened to), then V02 10_Exploration_Theme_Instrumental",
+      "why": "the collar, at dawn after the Night of Bells (PIX-577): the Melancholic Theme in its orchestral version. The dawn scene just before it plays the same tune in its retro version, so the tune the night ended on comes back with an orchestra as Morvax comes down. Measured, never heard: a harp alone for 15 s in four phrases (0.5, 4.3, 8.7 and 13.1 s: one old man on the road, then the square on the third), the strings in at 15.2 s (Maren and Morvax open the collar together, and it gives on the next bar, 17.4 s). The track is cut on a bar line (bars of 4.36 s from 13.05 s) from 26.15 s to its height at 48.02 s, the whole orchestra 6 dB up, as Fafnyr takes off; faded as the scene ends"
+    },
+    "theme_vault": {
+      "from": ["LEOHPAZ_RPG-Music-V01_Orchestral.zip", "LEOHPAZ_RPG-Music_Orchestral/RPG-Music_Orchestral/08-Catacombs_Orchestral.wav"],
+      "cut": [[4.1, 19.0]],
+      "fade": 3.0,
+      "phrases": {"voices": 1.4, "hit": 9.26, "door": 10.17},
+      "runnerUp": "V03 03_EmeraldEyes_Orchestral (the dragon's eye by its name, but 18 s of one level: nothing for the door to open on), then V02 04_March_of_Fate_Orchestral (the mountain road's tune)",
+      "why": "the Kings' Vault's door (PIX-577): Catacombs in its orchestral version, the tune the Vault's floors play in their retro one, heard at the door before the hero goes in. Measured, never heard: a low drone, high voices coming in over it (5.5 s of the track: the camera goes to Fafnyr), swelling for eight seconds to two struck hits 0.9 s apart (13.35 and 14.28 s), then dying away. Cut so the first hit is the Vault's name and the second the door: the scene ends on it and the swell's tail fades under the first floor"
     }
   },
   "orchestral": {

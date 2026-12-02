@@ -315,6 +315,37 @@ static func glow() -> CanvasItemMaterial:
 	return _glow
 
 
+## Added onto what's under it, but darkened as the world is (a spark, a
+## flash, a haze on the air).
+static func additive() -> CanvasItemMaterial:
+	var material := CanvasItemMaterial.new()
+	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	return material
+
+
+## The 4x4 order a stepped glow's rings dither by.
+const BAYER := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+
+
+## A light in stepped rings, the way pixel games draw glow; `dithered`, each
+## ring dithers into the next, so a wide one shows no hard edges.
+static func glow_texture(radius: int, color: Color, peak: float, steps: int, dithered := false) -> ImageTexture:
+	var size := radius * 2
+	var image := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	for y in size:
+		for x in size:
+			var d := Vector2(x + 0.5 - radius, y + 0.5 - radius).length() / radius
+			if d >= 1.0:
+				continue
+			var level := ceilf((1.0 - d) * steps) / steps
+			if dithered:
+				var ring := (1.0 - d) * steps
+				var threshold: float = (BAYER[(y % 4) * 4 + x % 4] + 0.5) / 16.0
+				level = (floorf(ring) + (1.0 if ring - floorf(ring) > threshold else 0.0)) / steps
+			image.set_pixel(x, y, Color(color, peak * level * level))
+	return ImageTexture.create_from_image(image)
+
+
 ## `node` and everything under it stay bright at night.
 static func unshade(node: CanvasItem) -> void:
 	node.material = unshaded()

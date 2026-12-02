@@ -21408,10 +21408,6 @@ msgstr "dépenser un point (reste %d)"
 msgid "spend a skill point (%d left)"
 msgstr "dépenser un point de compétence (reste %d)"
 
-#: scripts/story_village.gd
-msgid "Figure"
-msgstr "Silhouette"
-
 #: scripts/throne_screen.gd
 msgid "answer"
 msgstr "répondre"

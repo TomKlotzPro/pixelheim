@@ -185,14 +185,17 @@ shop-sell-stack | --map town_shop shop --tab 1 --keys s,s,s,s,e,d,d,e | map=town
 shop-sell-junk | --map town_shop --wear iron_sword shop --tab 1 --keys e,e | map=town_shop open=shop_screen gold=521 | rooms trade screen
 shop-buy-back | --map town_shop shop --tab 1 --keys s,s,s,s,z,e,a,e | map=town_shop open=shop_screen gold=500 | rooms trade screen
 # A night at the inn: paid for, and woken at six (PIX-246).
-sleep | --map town_inn night sleep | map=town_inn gold=20 clock=06:00 | rooms night
+# The night's dream plays on a place of its own (PIX-577): passed, the hero is
+# back by the bed, the inn drawn again round them, the world running.
+sleep | --map town_inn night sleep | map=town_inn cell=\(2, 3\) gold=20 paused=false open=none clock=06:00 | rooms night story
 # The quill by the clock (PIX-302 step 4): it writes as a moment is saved
 # (the nook chest opened), never for the quiet saves (the boot's, the
 # autosave's a few seconds after the hero walks: saves made, no quill),
-# and says "Saved" under it after a night at the inn.
+# and says "Saved" under it after a night at the inn (the night's save, then
+# the one made as the night's dream closes, PIX-577: the flow counts both).
 saved-quill | --map town chest | quill=1/[0-9]+ | town save screen
 saved-quiet | --map town --walk d,d,d --wait 3.5 | quill=0/[3-9] | town save screen
-saved-sleep | --map town_inn night sleep | quill=1/[0-9]+ slept | rooms night save screen
+saved-sleep | --map town_inn night sleep | quill=2/[0-9]+ | rooms night save screen
 # The pause menu says under its title when the game last saved (PIX-302
 # step 4), the seconds running on while it's open, in English and French.
 pause-saved | --map town pause --wait 3 --lang en | open=pause_screen pauseline=Saved [0-9]+ s ago | screen save

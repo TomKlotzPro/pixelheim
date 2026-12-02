@@ -87,7 +87,7 @@ func arrive(next: MapData) -> void:
 	if Bells.due(GameState.progression, GameState.settlement):
 		begin.call_deferred()
 	elif running() and beat() != Bells.DAWN:
-		_stage.call_deferred()
+		set_out.call_deferred()
 
 
 ## The bell: the night begins, everyone at their places.
@@ -101,7 +101,7 @@ func begin() -> void:
 	GameState.questing.bells_begin()
 	world.folk.respawn()
 	world.folk.keep_hours(true)
-	_stage()
+	set_out()
 	var settlers := GameState.settlement.settlers
 	if not Bells.job("bell", settlers, GameState.town_tier()).is_empty():
 		Sound.play("alarm_bell", false)
@@ -111,7 +111,7 @@ func begin() -> void:
 
 ## The night as it stands, set out on the town map: the lanterns, the lamps
 ## out once they're lit, the embers and burning roofs, Fafnyr on the square.
-func _stage() -> void:
+func set_out() -> void:
 	if not running() or world.map == null or world.map.id != "town":
 		return
 	_draw_lanterns()
