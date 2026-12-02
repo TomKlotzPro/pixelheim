@@ -260,3 +260,27 @@ func test_a_day_that_grew_none_here_is_not_all_picked() -> void:
 		today = Gathering.nearest_ready(patches, "frost_lily", world, Vector2i.ZERO)
 		assert_eq(today["cell"], Bearing.NOWHERE, "day %d: picked, none leads" % day)
 	assert_eq(seen.size(), 2, "one of two days grows none on the pass")
+
+
+## The first errand outside the village is fair (PIX-592: the Next line sent
+## a level-2 hero for Marsh Reed while the ghosts' camp, level 6, stood at
+## the marsh's near edge, and on more than half the days the nearest reed
+## grew in its sight). Whatever the day, the reed the arrow leads to from
+## the gate grows out of sight (where a pack wanders and notices from) of
+## every day camp above level FAIR. The marsh stays dangerous deeper in.
+func test_the_first_reed_grows_clear_of_what_a_new_hero_cannot_face() -> void:
+	const FAIR := 4
+	var map := MapData.load_by_id("overworld")
+	var decks := Gathering.decks(map)
+	var sight := int(Packs.rules()["wanderTiles"]) + int(Packs.rules()["noticeTiles"])
+	var deeper := 0
+	for spawn: Dictionary in Bestiary.spawns_on(map.id):
+		var home := Vector2i(int(spawn["x"]), int(spawn["y"]))
+		var level := int(Bestiary.monster(Bestiary.species_of(spawn, map.region_at(home)))["level"])
+		if Packs.of_the_night(spawn) or level <= FAIR:
+			continue
+		deeper += int(map.region_at(home) == "marsh")
+		for day in 200:
+			var led: Vector2i = Gathering.nearest_ready(Gathering.patches_on(decks, day), "marsh_reed", WorldState.new(), map.spawn)["cell"]
+			assert_gt(maxi(absi(led.x - home.x), absi(led.y - home.y)), sight, "day %d's first reed, %s, by %s's camp" % [day, led, spawn["id"]])
+	assert_gt(deeper, 0, "the marsh keeps a camp a new hero should fear")
