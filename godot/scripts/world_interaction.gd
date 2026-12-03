@@ -47,10 +47,16 @@ func build_prompt() -> void:
 	else:
 		prompt_label = UiStyle.world_keycap(_interact_key())
 	prompt_label.visible = false
-	prompt_label.z_index = 50
-	# Words in the world stay readable at night (PIX-221).
-	Lights.unshade(prompt_label)
-	world.add_child(prompt_label)
+	# Over the world, past the light's passes, under the HUD: the water's
+	# reflections read the world drawn under them, and mirrored the key cap
+	# (PIX-601: Bertil's E in the Deepwood's pond). Its layer follows the
+	# camera, so it stands where it did, and the dark never reaches it.
+	var over := CanvasLayer.new()
+	over.name = "prompt_layer"
+	over.layer = LightRig.GLOW_LAYER
+	over.follow_viewport_enabled = true
+	world.add_child(over)
+	over.add_child(prompt_label)
 	# Gone while a conversation or screen holds the world (PIX-348: it hung
 	# over the speaker all through the talk); the world shows it again after.
 	world.child_entered_tree.connect(func(node: Node) -> void:

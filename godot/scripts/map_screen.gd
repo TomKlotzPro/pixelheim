@@ -606,9 +606,12 @@ class Painting extends Control:
 	var _shown := Transform2D()
 
 	## The villagers here with a word for the hero (PIX-171): a quest to
-	## offer, or one ready to turn in.
+	## offer, or one ready to turn in; none with the quest marks off in
+	## Options, as over their heads (PIX-601: the map still marked Wren).
 	static func givers(on: Node2D) -> Array[Npc]:
 		var out: Array[Npc] = []
+		if not GameState.settings.quest_marks:
+			return out
 		for villager: Npc in on.get_tree().get_nodes_in_group("npcs"):
 			if not villager.away and Quests.awaits_word(villager.data["id"], GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open):
 				out.append(villager)
@@ -723,6 +726,13 @@ class Painting extends Control:
 	func _center(cell: Vector2i) -> Vector2:
 		return Waypoints.mark_at(cell, tile_px)
 
+	## Where a diamond `size` px across stands for `cell`: on it, kept whole
+	## inside the page, dark rim and all (PIX-601: the goal's way off the
+	## page's foot stood half under the frame).
+	func _diamond_at(cell: Vector2i, size: float) -> Vector2:
+		var half := Vector2.ONE * (floorf(size / 2.0) + 3.0)
+		return _center(cell).clamp(half, (custom_minimum_size - half).max(half))
+
 	## Whether a waypoint on this page isn't open yet (the legend's grey).
 	func shows_closed() -> bool:
 		return _waypoints().any(func(entry: Dictionary) -> bool: return not _open(entry["waypoint"]))
@@ -754,14 +764,21 @@ class Painting extends Control:
 			boxes.append(Rect2(_center(cell), Vector2.ZERO).grow(floorf(mark / 2.0) + 2.0))
 		var goal := goal_cell()
 		if goal != Bearing.NOWHERE:
-			boxes.append(Rect2(_center(goal), Vector2.ZERO).grow(floorf((mark + 6.0) / 2.0) + 3.0))
+			boxes.append(Rect2(_diamond_at(goal, mark + 6.0), Vector2.ZERO).grow(floorf((mark + 6.0) / 2.0) + 3.0))
 		var story := story_cell()
 		if story != Bearing.NOWHERE:
-			boxes.append(Rect2(_center(story), Vector2.ZERO).grow(floorf((mark + STORY_GROW) / 2.0) + 3.0))
+			boxes.append(Rect2(_diamond_at(story, mark + STORY_GROW), Vector2.ZERO).grow(floorf((mark + STORY_GROW) / 2.0) + 3.0))
 		if tag != null:
 			boxes.append(Rect2(_center(destination_cell()), Vector2.ZERO).grow(Waypoints.ring_half(mark, Waypoints.PULSE_PX) + 2.0))
 			boxes.append(Rect2(tag.position, tag.get_combined_minimum_size()))
 		return boxes
+
+	## The village's block (Atlas.village) as the box it's drawn in, px.
+	func village_box() -> Rect2:
+		var box := Rect2i()
+		for cell: Vector2i in village:
+			box = Rect2i(cell, Vector2i.ONE) if box.size == Vector2i.ZERO else box.expand(cell).expand(cell + Vector2i.ONE)
+		return Rect2(box.position * tile_px, box.size * tile_px)
 
 	## Each name's plate as drawn: its letters and the shade past them.
 	func label_boxes() -> Array[Rect2]:
@@ -783,6 +800,10 @@ class Painting extends Control:
 		var font := UiStyle.body_font()
 		var bounds := Vector2(cells * tile_px)
 		var taken := mark_boxes()
+		# Off the village's block too, its own drawing (PIX-601: from
+		# Saltmere, « The Whispering Forest » lay across it).
+		if not village.is_empty():
+			taken.append(village_box())
 		# A shut gate's name first (PIX-254): it says why the way past it is shut.
 		var named: Array[Dictionary] = []
 		for gate: Dictionary in _gates:
@@ -930,10 +951,10 @@ class Painting extends Control:
 		# diamond; both under the hero's mark.
 		var story := story_cell()
 		if story != Bearing.NOWHERE:
-			_diamond(_center(story), mark + STORY_GROW, true)
+			_diamond(_diamond_at(story, mark + STORY_GROW), mark + STORY_GROW, true)
 		var goal := goal_cell()
 		if goal != Bearing.NOWHERE:
-			_diamond(_center(goal), mark + 6.0)
+			_diamond(_diamond_at(goal, mark + 6.0), mark + 6.0)
 		if home:
 			_marker(_center(hero_cell()), mark, Color.WHITE)
 

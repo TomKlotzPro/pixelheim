@@ -275,8 +275,16 @@ func _quests() -> void:
 		var last: Array[String] = []
 		for quest: Dictionary in kept.slice(maxi(0, kept.size() - 3)):
 			last.append(quest["name"])
-		# One quest is no "1 quests" (PIX-567).
-		var done := Text.t("Done: 1 quest, %s.") % last[0] if kept.size() == 1 else Text.t("Done: %d quests, the latest %s.") % [kept.size(), ", ".join(last)]
+		# One quest is no "1 quests" (PIX-567); a plain list, in the book's
+		# order, and past three only some, said so (PIX-601: "the latest First
+		# Catch, The Saltmere Mermaid" named the book's first as the latest).
+		var done := Text.t("Done: 1 quest: %s.") % last[0] if kept.size() == 1 \
+				else (Text.t("Done: %d quests: %s.") if kept.size() <= 3 else Text.t("Done: %d quests, among them %s.")) % [kept.size(), ", ".join(last)]
+		# Set apart from the last group, whose rows or note it isn't (PIX-601:
+		# it sat under the Bounties' note as if a bounty).
+		var gap := Control.new()
+		gap.custom_minimum_size.y = 10
+		list.add_child(gap)
 		list.add_child(Layout.wrapped(UiStyle.label(done, 14, UiStyle.FADED), ROW_TEXT))
 	column.add_child(_rule())
 	# Two lines, always (three of the big type): the list keeps its height
@@ -474,7 +482,10 @@ func _fill_now() -> void:
 	# A thread that carries the story (a letter in the satchel, Maren's
 	# relics) is the main story's too, as the arrow's gold says (PIX-253).
 	var kind := "main" if Bearing.tells_story(lead) else ("bounty" if String(lead["named"]) != "" else "quest")
-	var step := String(lead["step"])
+	# A step that's a sentence loses its full stop, as on the line above the
+	# dock, for what follows it on the row (PIX-601: "Hand it in to Ola the
+	# Fisher." alone kept one).
+	var step := String(lead["step"]).trim_suffix(".")
 	var place := String(lead["place"])
 	var progress := String(lead["progress"])
 	# On the night of the fire the line above the dock is the night's.

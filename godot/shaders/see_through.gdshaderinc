@@ -4,16 +4,20 @@
 // mire's reeds are y-sorted on their foot, so a hero north of a foot is
 // drawn under all of it: there, and only there, an oval about the hero's
 // body lets them show through, the art pixel a step, and the same about the
-// nearest foe hunting them so a fight under the trees can be read. `foot` is
+// four nearest foes hunting them or showing their level (PIX-601: of two
+// trolls at the hero's side only the nearest's was opened, and the other
+// was a red bar over the crowns), so a fight under the trees can be read. `foot` is
 // the y the piece is sorted on, in the canvas: its sprite's own origin
 // (MapLayer.see_through puts it there). A swaying bush's sprite stands at its
 // cell's top, 16 px over the root it sorts on, so beside one the hero can
 // lose a few pixels to it: never the hero whole (test_hero_seen).
-// world.gd sets `hero_at` each frame, world_foes.gd `foe_at` (their feet, as
-// they are sorted); both lie far off when there is no one to see.
+// world.gd sets `hero_at` each frame, world_foes.gd `foes_at` (the nearest
+// two, xy and zw) and `foes_after` (the next two): their feet, as they are
+// sorted; far off when there is no one to see.
 
 global uniform vec2 hero_at;
-global uniform vec2 foe_at;
+global uniform vec4 foes_at;
+global uniform vec4 foes_after;
 
 // What is left of the piece in the middle of the oval: little, as in a
 // thicket two or three crowns stand over the hero at once.
@@ -34,6 +38,7 @@ float see_through_round(vec2 pixel, float foot, vec2 who) {
 
 // The share of the piece's pixel at `pixel` (canvas pixels) left drawn.
 float see_through(vec2 pixel, float foot) {
-	float open = max(see_through_round(pixel, foot, hero_at), see_through_round(pixel, foot, foe_at));
+	float open = max(see_through_round(pixel, foot, hero_at), max(see_through_round(pixel, foot, foes_at.xy), see_through_round(pixel, foot, foes_at.zw)));
+	open = max(open, max(see_through_round(pixel, foot, foes_after.xy), see_through_round(pixel, foot, foes_after.zw)));
 	return 1.0 - open * (1.0 - SEE_THROUGH_LEFT);
 }

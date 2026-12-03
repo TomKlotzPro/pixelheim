@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.427.0",
+      "date": "2026-12-03",
+      "codename": "Clear View",
+      "notes": [
+        "Trees turn see-through round the foes hunting you, a place's card steps aside when a fight starts, and a heal at full health costs nothing",
+        "The journal's Next line and its list of quests done read cleanly, and the map hides quest givers when Quest markers are off",
+        "Camp fires keep off the water, two-cell tents block where they stand, the pond no longer mirrors the E key, and the river's west end loses its straight line",
+        "Odo's card says 100 gold a day, and Brann's and Bertil's asks are whole sentences"
+      ]
+    },
+    {
       "version": "0.426.0",
       "date": "2026-12-03",
       "codename": "Whole Lines",

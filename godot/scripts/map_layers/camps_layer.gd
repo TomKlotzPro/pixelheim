@@ -15,7 +15,7 @@ const DESK_FOOT := Rect2(1, 2, 14, 30)
 const DESK_FLAME := Vector2(7.5, 14)
 ## A pack's tent by region (PIX-554: HamletArt's, in its cloth): green in
 ## the woods, straw in the wetlands and anywhere else, red on the ash. It
-## blocks its two cells as the post house does (POST_HOUSE_FOOT).
+## blocks its two cells whole (TENT_BLOCK).
 const TENTS := {"forest": "camp_tent_green", "deepwood": "camp_tent_green", "marsh": "camp_tent_straw", "mire": "camp_tent_straw", "ash": "camp_tent_red"}
 const TENT := "camp_tent_straw"
 ## Shade's straw tent, Iva's on the square on the Night of Bells (pitch_tent).
@@ -48,6 +48,11 @@ const LOW := ["fire", "bedroll", "log"]
 ## The post house's foot (PIX-325): across its two cells, each blocked over
 ## x 4..12, y 7..15 as every blocker must be.
 const POST_HOUSE_FOOT := Rect2(2, 5, 28, 11)
+## A two-cell tent's (a pack's, Sela's): its cells whole, top to bottom, so
+## the hero stops above its slopes, not behind its peak (PIX-601: from the
+## north the hero stood with their legs behind Sela's peak, and read as
+## standing on it). Its foot still sorts it at its cells' bottom.
+const TENT_BLOCK := Rect2(2, 0, 28, 16)
 ## Where a camp's pieces may stand around its home, best first: behind it,
 ## then beside, then in front (the pack itself takes the home and its sides).
 const CAMP_RING := [
@@ -251,12 +256,15 @@ static func plan_camps(map: MapData) -> Dictionary:
 				var one: Array[Vector2i] = [cell]
 				return takes.call(one, stash_cells)
 			# Nowhere a foe stands beside, behind or before (PIX-589: a crab is
-			# wider than its cell, and its claws lay over the fire's ring).
+			# wider than its cell, and its claws lay over the fire's ring), nor
+			# by the water, whose edge and foam spill over a cell's side
+			# (PIX-601: the crabs' log lay half over the sea, their fire on the
+			# foam line).
 			var spare := func(cell: Vector2i) -> bool:
 				for step: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
 					if stood.has(cell + step):
 						return false
-				return clear.call(cell)
+				return not by_water(map, cell) and clear.call(cell)
 			var beds: Array[Vector2i] = []
 			for offset: Vector2i in BEDROLL_AT:
 				beds.append(tent + offset)
@@ -365,6 +373,16 @@ static func plan_camps(map: MapData) -> Dictionary:
 		peaks[tent + Vector2i.UP] = true
 		peaks[tent + Vector2i.UP + Vector2i.RIGHT] = true
 	return out
+
+
+## Whether water (PunyTerrain.is_wet) lies beside or below `cell` on `map`:
+## its edge and foam spill over those sides of the cell, where what lies low
+## is drawn (a bank above stops short of a fire's ring and a log).
+static func by_water(map: MapData, cell: Vector2i) -> bool:
+	for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN]:
+		if PunyTerrain.is_wet(map.tile_at(cell + step)):
+			return true
+	return false
 
 
 ## The cells `camps` (plan_camps) keep for their stashes, {cell: true}: what
@@ -742,7 +760,7 @@ static func pitch_tent(view: MapView, cell: Vector2i) -> void:
 static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) -> void:
 	if piece["kind"] == "beside":
 		return
-	var foot: Rect2 = {"tent": TENT_FOOT, "board": BOARD_FOOT, "post_house": POST_HOUSE_FOOT, "pavilion": POST_HOUSE_FOOT, "camp": POST_HOUSE_FOOT, "desk": DESK_FOOT}.get(piece["kind"], MapView.HAMLET_FOOT)
+	var foot: Rect2 = {"tent": TENT_FOOT, "board": BOARD_FOOT, "post_house": POST_HOUSE_FOOT, "pavilion": TENT_BLOCK, "camp": TENT_BLOCK, "desk": DESK_FOOT}.get(piece["kind"], MapView.HAMLET_FOOT)
 	var art: String = piece["art"] if piece["kind"] == "camp" else DRAWN.get(piece["kind"], "")
 	var root := Node2D.new()
 	root.position = Vector2(cell * TILE) + Vector2(0, foot.end.y)

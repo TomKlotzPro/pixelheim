@@ -1360,7 +1360,7 @@
         "gold": 80,
         "xp": 15
       },
-      "accepted": "Three of the goblin diggers on the slopes. They raid my stores by night. They take the biscuits. Nobody takes the biscuits.",
+      "accepted": "Three goblin diggers up on the slopes raid my stores by night. They take the biscuits. Nobody takes the biscuits.",
       "completed": "The stores are safe. Thank you.",
       "choice": {
         "prompt": [
@@ -1406,7 +1406,7 @@
         "gold": 90,
         "xp": 20
       },
-      "accepted": "Two of the trolls that nap on my oak's roots. Move them along, any way you like, and she's mine.",
+      "accepted": "Two trolls nap on my oak's roots. Move them along, any way you like, and she's mine.",
       "completed": "Trolls gone. Now for my oak.",
       "opensAfter": "letter_pell",
       "choice": {

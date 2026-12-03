@@ -3205,6 +3205,10 @@ msgid "Cabins"
 msgstr "Cabanes"
 
 #: assets/data/changelog.json
+msgid "Camp fires keep off the water, two-cell tents block where they stand, the pond no longer mirrors the E key, and the river's west end loses its straight line"
+msgstr "Les feux de camp s'écartent de l'eau, les tentes de deux cases bloquent là où elles sont, l'étang ne reflète plus la touche E, et le bout ouest de la rivière perd sa ligne droite"
+
+#: assets/data/changelog.json
 msgid "Campfires"
 msgstr "Feux de camp"
 
@@ -3303,6 +3307,10 @@ msgstr "Bien en vue"
 #: assets/data/changelog.json
 msgid "Clear Signs"
 msgstr "Signes clairs"
+
+#: assets/data/changelog.json
+msgid "Clear View"
+msgstr "Vue dégagée"
 
 #: assets/data/changelog.json
 msgid "Clear Waters"
@@ -5483,6 +5491,10 @@ msgstr "Odo passe au bazar : nourriture, articles divers, et il achète toujou
 #: assets/data/changelog.json
 msgid "Odo sells a Tin Lantern for 40 gold: carried in the hand away from the shield, its glass cold by day and lit at night, it brings your own pool of light back"
 msgstr "Odo vend une Lanterne en fer-blanc pour 40 pièces d'or : portée à la main, du côté opposé au bouclier, sa vitre froide le jour et allumée la nuit, elle vous rend votre propre halo de lumière"
+
+#: assets/data/changelog.json
+msgid "Odo's card says 100 gold a day, and Brann's and Bertil's asks are whole sentences"
+msgstr "La fiche d'Odo dit 100 pièces d'or par jour, et les demandes de Brann et de Bertil sont des phrases entières"
 
 #: assets/data/changelog.json
 msgid "Oilskin"
@@ -7813,6 +7825,10 @@ msgid "The journal's Feats count the five things carried home"
 msgstr "Les Hauts faits du journal comptent les cinq objets rapportés"
 
 #: assets/data/changelog.json
+msgid "The journal's Next line and its list of quests done read cleanly, and the map hides quest givers when Quest markers are off"
+msgstr "La ligne À suivre du journal et sa liste de quêtes accomplies se lisent bien, et la carte cache les donneurs de quêtes quand les marqueurs de quête sont désactivés"
+
+#: assets/data/changelog.json
 msgid "The journal's Next line now takes a single line, so the quest list shows about five quests instead of three, with a scroll bar when there are more"
 msgstr "La ligne « À suivre » du journal tient désormais sur une seule ligne : la liste montre environ cinq quêtes au lieu de trois, avec une barre de défilement quand il y en a davantage"
 
@@ -8483,6 +8499,10 @@ msgstr "Les habitants dessinés d'après le même modèle portent désormais leu
 #: assets/data/changelog.json
 msgid "Tracks crossfade instead of cutting, and the whole score plays through a touch of echo"
 msgstr "Les morceaux se fondent l'un dans l'autre au lieu de couper net, et toute la bande-son passe par une pointe d'écho"
+
+#: assets/data/changelog.json
+msgid "Trees turn see-through round the foes hunting you, a place's card steps aside when a fight starts, and a heal at full health costs nothing"
+msgstr "Les arbres deviennent transparents autour des monstres qui vous traquent, la carte d'un lieu s'efface quand un combat commence, et un soin à pleine santé ne coûte rien"
 
 #: assets/data/changelog.json
 msgid "Trees, houses and lamp posts now cast a soft shadow on the ground: short and dark at noon, long and faint at dawn and dusk, gone at night"
@@ -17081,6 +17101,10 @@ msgid "Three fresh fish, please! Saltmere's down the cliffs, south of the marsh 
 msgstr "Trois poissons frais, s'il te plaît ! Saltmere est en bas des falaises, au sud du marais : suis le chemin qui sort des roseaux. Attention aux crabes."
 
 #: assets/data/progression.json
+msgid "Three goblin diggers up on the slopes raid my stores by night. They take the biscuits. Nobody takes the biscuits."
+msgstr "Trois gobelins terrassiers, là-haut sur les pentes, pillent mes réserves la nuit. Ils prennent les biscuits. Personne ne prend les biscuits."
+
+#: assets/data/progression.json
 msgid "Three lumps of ore and a pelt for the lining. Forge me a Blackiron helm and the seam's yours to work."
 msgstr "Trois blocs de minerai et une peau pour la doublure. Forgez-moi un heaume de Fernoir, et le filon est à vous."
 
@@ -17091,10 +17115,6 @@ msgstr "Trois roseaux des marais, et ma tente part pour Pixelheim. Le marais à 
 #: assets/data/progression.json
 msgid "Three marsh reeds, woven tight, at my forge. Make me a buckler and keep it - it's yours."
 msgstr "Trois roseaux des marais, bien tressés, à ma forge. Fabriquez-moi une targe et gardez-la : elle est à vous."
-
-#: assets/data/progression.json
-msgid "Three of the goblin diggers on the slopes. They raid my stores by night. They take the biscuits. Nobody takes the biscuits."
-msgstr "Trois des gobelins terrassiers, sur les pentes. Ils pillent mes réserves la nuit. Ils prennent les biscuits. Personne ne prend les biscuits."
 
 #: assets/data/progression.json
 msgid "Three of the old guard, still at their posts in the cellars. Give them the order they never got."
@@ -17201,12 +17221,12 @@ msgid "Two of the big ones, gone. Then I'll walk where I please."
 msgstr "Deux des gros, éliminés. Après ça, j'irai où bon me semble."
 
 #: assets/data/progression.json
-msgid "Two of the trolls that nap on my oak's roots. Move them along, any way you like, and she's mine."
-msgstr "Deux des trolls qui font la sieste sur les racines de mon chêne. Délogez-les comme vous voudrez, et il est à moi."
-
-#: assets/data/progression.json
 msgid "Two of the walking stones. Hit the joints."
 msgstr "Deux des pierres ambulantes. Frappez aux jointures."
+
+#: assets/data/progression.json
+msgid "Two trolls nap on my oak's roots. Move them along, any way you like, and she's mine."
+msgstr "Deux trolls font la sieste sur les racines de mon chêne. Délogez-les comme vous voudrez, et il est à moi."
 
 #: assets/data/progression.json
 msgid "Ulla answered, with Captain Hale's order book."
@@ -19321,12 +19341,16 @@ msgid "Done"
 msgstr "Accompli"
 
 #: scripts/journal_screen.gd
-msgid "Done: %d quests, the latest %s."
-msgstr "Terminées : %d quêtes, les dernières : %s."
+msgid "Done: %d quests, among them %s."
+msgstr "Terminées : %d quêtes, dont %s."
 
 #: scripts/journal_screen.gd
-msgid "Done: 1 quest, %s."
-msgstr "Terminée : 1 quête, %s."
+msgid "Done: %d quests: %s."
+msgstr "Terminées : %d quêtes : %s."
+
+#: scripts/journal_screen.gd
+msgid "Done: 1 quest: %s."
+msgstr "Terminée : 1 quête : %s."
 
 #: scripts/journal_screen.gd
 msgid "FOLLOWING"
@@ -19849,6 +19873,10 @@ msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr "Aucune compétence sur cette touche. Apprenez-en d'autres, ou réglez les touches, dans Compétences."
 
 #: scripts/player.gd
+msgid "You're already at full health."
+msgstr "Vous êtes déjà en pleine santé."
+
+#: scripts/player.gd
 msgid "dodged"
 msgstr "esquivé"
 
@@ -20157,8 +20185,8 @@ msgid "%s\nA bigger house: its new rooms wait the next time you walk in."
 msgstr "%s\nUne maison plus grande : ses nouvelles pièces vous attendent à votre prochaine visite."
 
 #: scripts/shop_screen.gd
-msgid "%s\nOwn this business: its till fills with %dg a day, and you pay a tenth less here."
-msgstr "%s\nPossédez ce commerce : sa caisse se remplit de %d o par jour, et vous payez un dixième de moins ici."
+msgid "%s\nOwn this business: its till fills with %d gold a day, and you pay a tenth less here."
+msgstr "%s\nPossédez ce commerce : sa caisse se remplit de %d pièces d'or par jour, et vous payez un dixième de moins ici."
 
 #: scripts/shop_screen.gd
 msgid "%s hands you the till: +%d gold."
@@ -21439,10 +21467,6 @@ msgstr "Vous vous réveillez près de la tente de Sela, avec %d or en moins. Ce 
 #: scripts/state/upkeep.gd
 msgid "You wake beside Sela's tent, your cuts bound. She has patched up worse."
 msgstr "Vous vous réveillez près de la tente de Sela, vos plaies pansées. Elle a soigné bien pire."
-
-#: scripts/state/upkeep.gd
-msgid "You're already at full health."
-msgstr "Vous êtes déjà en pleine santé."
 
 #: scripts/state/upkeep.gd
 msgid "Your %s is already full."

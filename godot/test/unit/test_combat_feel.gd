@@ -816,6 +816,35 @@ func test_a_skill_that_cant_go_flashes_its_slot_once() -> void:
 	assert_eq(dock.refused.size(), 2, "a fallen hero's keys say nothing")
 
 
+## PIX-601: Mend at full health spent 5 MP and floated a green "0". A heal
+## with nothing to mend is refused at no cost, its slot flashing, as a
+## potion is (PIX-472); one that purges still goes while an ailment wears.
+func test_a_heal_at_full_health_is_refused_at_no_cost() -> void:
+	var lent: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	lent.new_game("Mira", "cleric")
+	lent.hero.skill_nodes.append("cleric_mend")
+	lent.hero.skill_dock.assign(["cleric_mend"])
+	lent.hero.mp = 50
+	_kept = {"hero": GameState.hero, "pack": GameState.pack}
+	GameState.hero = lent.hero
+	GameState.pack = lent.pack
+	var hero := _hero()
+	var dock: FakeDock = hero.world.hud.dock
+	GameState.hero.hp = int(GameState.hero.stats["maxHp"])
+	hero.cast(0)
+	assert_eq(hero.refused, "You're already at full health.")
+	assert_eq(GameState.hero.mp, 50, "no mana spent")
+	assert_eq(dock.refused, [0] as Array[int], "its slot flashes")
+	assert_true(hero.skill_ready, "and the turn is not taken")
+	# Sanctuary purges: poisoned, at full health, it goes.
+	GameState.hero.skill_nodes.append("cleric_sanctuary")
+	GameState.hero.skill_dock.assign(["cleric_sanctuary"])
+	hero.afflict({"kind": "poison", "chance": 1.0, "turns": 3, "power": 1})
+	hero.cast(0)
+	assert_lt(GameState.hero.mp, 50, "a purge with an ailment to purge is paid for")
+	assert_true(hero.ailments.kinds().is_empty(), "and purges it")
+
+
 ## PIX-484: a goblin's poison drained the hero with no word. It is told as
 ## it takes hold, not again when renewed, and the hero wears its colour
 ## until it is gone; a stun has no colour.

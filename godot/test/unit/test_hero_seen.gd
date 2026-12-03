@@ -140,3 +140,20 @@ func test_no_walkable_cell_hides_the_hero() -> void:
 			for cell: Vector2i in [Vector2i(34, 29), Vector2i(35, 30)]:
 				assert_true(view.data.covered.has(cell), "no hero under the well's roof at %s" % cell)
 		root.free()
+
+
+## PIX-601: two trolls at the hero's side in the Deepwood, and only the
+## nearest one's crowns opened: the other was a red bar over the trees, and
+## a golem's level over them with no body. The trees open round four foes,
+## those hunting the hero first, then the nearest showing their level.
+func test_the_trees_open_round_every_foe_in_the_fight() -> void:
+	var hero := Vector2(100, 100)
+	var biting := Vector2(116, 100)
+	var chasing := Vector2(84, 116)
+	var golem := Vector2(132, 212)
+	var far := Vector2(400, 100)
+	assert_eq(Foes.seen_feet([[golem, false], [chasing, true], [biting, true]], hero), [biting, chasing, golem, Foes.NOBODY] as Array[Vector2], "both trolls, then the golem")
+	var many := [[far, false], [golem, false], [chasing, true], [biting, true], [hero + Vector2(0, 40), true]]
+	assert_eq(Foes.seen_feet(many, hero).size(), Foes.SEEN)
+	assert_false(far in Foes.seen_feet(many, hero), "the furthest one idle left out")
+	assert_eq(Foes.seen_feet([], hero), [Foes.NOBODY, Foes.NOBODY, Foes.NOBODY, Foes.NOBODY] as Array[Vector2])
