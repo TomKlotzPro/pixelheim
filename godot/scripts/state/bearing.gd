@@ -159,14 +159,17 @@ static func of_quest(quest: Dictionary, progression: ProgressionState, settlemen
 	lead["quest_id"] = quest["id"]
 	var count := int(objective.get("count", 1))
 	var have := Quests.progress(quest, progression.quests, items)
-	if count > 1:
-		lead["progress"] = "%d/%d" % [have, count]
 	# Carried to someone else (PIX-253): to them, whatever the pack holds.
 	if objective["kind"] == "deliverTo":
 		lead["step"] = String(quest["brief"])
 		_at_npc(lead, objective["to"], settlement)
 		return lead
-	if Quests.is_ready(quest, progression.quests, items):
+	var ready := Quests.is_ready(quest, progression.quests, items)
+	# A goal of one is counted too until it's met (PIX-599): its label is a
+	# tally's ("Letter fetched"), and alone it read as already done.
+	if count > 1 or not ready:
+		lead["progress"] = "%d/%d" % [have, count]
+	if ready:
 		var giver := Npcs.by_id(quest["giver"], settlement.settlers)
 		lead["step"] = Text.t("Hand it in to %s.") % String(giver.get("name", quest["giver"]))
 		_at_giver(lead, quest, settlement)

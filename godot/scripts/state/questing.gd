@@ -336,8 +336,9 @@ func deliver(npc_id: String) -> String:
 
 
 ## The hero's answer to a quest that ends in a choice (PIX-192): the
-## option's reward instead of the quest's, its words, and the choice kept
-## (the giver remembers it). Returns the line to show, "" if not ready.
+## option's reward instead of the quest's, and the choice kept (the giver
+## remembers it). Returns the plate's line, the quest's name and that pay
+## ("" if not ready): the option's words are the talk's (PIX-600).
 func choose(quest_id: String, option_id: String) -> String:
 	var quest := Quests.by_id(quest_id)
 	var entry: Dictionary = owner.progression.quests.get(quest_id, {})
@@ -368,7 +369,7 @@ func choose(quest_id: String, option_id: String) -> String:
 	paid.append("+" + Text.t("%d XP") % int(reward.get("xp", 0)))
 	if reward.has("itemId"):
 		paid.append(Catalog.item_name(reward["itemId"]))
-	var done := Text.t("Quest complete: %s. %s. \u201c%s\u201d") % [quest["name"], ", ".join(paid), option["line"]]
+	var done := Text.t("Quest complete: %s. %s.") % [quest["name"], ", ".join(paid)]
 	return done + ("\n" + level_line if level_line != "" else "")
 
 

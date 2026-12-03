@@ -259,6 +259,30 @@ func test_a_click_beside_a_question_answers_nothing() -> void:
 	assert_false(box.is_queued_for_deletion(), "and the question waits")
 
 
+## PIX-600: the reply to an answer (Bertil's "Right. Beams can come from
+## somewhere else...") stood only in the Quest complete plate, the box shut.
+func test_an_answers_reply_is_the_talks_last_line() -> void:
+	var picked := []
+	var closed := []
+	var box := DialogueBox.new()
+	box.npc = {"id": "nobody", "name": "Nobody", "lines": ["Well?"]}
+	box.choices = ["Yes", "No"]
+	box.replies = ["Good.", "A pity."]
+	box.on_choice = func(index: int) -> void: picked.append(index)
+	add_child_autofree(box)
+	await get_tree().process_frame
+	var heard := func(who: String) -> void: closed.append(who)
+	GameState.dialogue_closed.connect(heard)
+	box._pick(1)
+	assert_eq([picked, closed], [[1], []], "answered, and the talk goes on")
+	assert_eq([box.text.text, box.choices, box.answers.get_child_count()], ["A pity.", [], 0], "their reply, the answers gone")
+	assert_false(box.is_queued_for_deletion())
+	box._advance()
+	assert_eq(closed, ["nobody"], "E closes it as any talk")
+	assert_true(box.is_queued_for_deletion())
+	GameState.dialogue_closed.disconnect(heard)
+
+
 ## PIX-504: Maren's story of a relic, left on its first line (Esc, a step
 ## away), was marked told and never offered again.
 func test_marens_relic_story_left_early_is_told_again() -> void:

@@ -153,6 +153,24 @@ func test_another_quest_done_leaves_the_one_followed() -> void:
 	assert_eq(state.progression.tracked, "slime_trouble")
 
 
+## PIX-599: "Letter fetched - The Ashenreach" right after Odile asked read
+## as a thing done; a goal of one is a tally too, counted until it's met.
+func test_a_goal_of_one_is_counted_until_it_is_met() -> void:
+	state.progression.quests["odile_letters"] = {"progress": 0, "done": false}
+	var quest := Quests.by_id("odile_letters")
+	var lead := Bearing.of_quest(quest, state.progression, state.settlement, state.pack.items)
+	assert_eq([lead["step"], lead["progress"]], ["Letter fetched", "0/1"])
+	assert_string_ends_with(Bearing.line(lead), " (0/1)", "on the Next line and the journal's row")
+	state.pack.items["oak_letter"] = 1
+	lead = Bearing.of_quest(quest, state.progression, state.settlement, state.pack.items)
+	assert_eq(lead["progress"], "", "met, the line is the hand-in's and needs no 1/1")
+	assert_string_starts_with(String(lead["step"]), "Hand it in to")
+	# A letter carried to someone is a sentence, not a tally.
+	state.progression.quests["letter_wenna"] = {"progress": 0, "done": false}
+	lead = Bearing.of_quest(Quests.by_id("letter_wenna"), state.progression, state.settlement, state.pack.items)
+	assert_eq(lead["progress"], "")
+
+
 func test_a_step_that_is_a_sentence_drops_its_stop_before_the_place() -> void:
 	var lead := {"step": "Hand it in to Bram.", "place": "Pixelheim", "progress": ""}
 	assert_eq(Bearing.line(lead), "Hand it in to Bram\u00a0- Pixelheim")

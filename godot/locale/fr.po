@@ -2621,6 +2621,10 @@ msgid "A roll leaves a short trail of fading ghosts along its path"
 msgstr "Une roulade laisse derrière elle une courte traînée de silhouettes qui s'effacent"
 
 #: assets/data/changelog.json
+msgid "A roll passes through a foe instead of carrying it ahead, a foe far weaker than the hero gives up the chase, and the Reach's north rim turns from green pines to snowy ones without a ruled line"
+msgstr "Une roulade traverse un monstre au lieu de le pousser devant soi, un monstre bien plus faible que le héros abandonne la poursuite, et la crête nord de la Marche des Cendres passe des pins verts aux pins enneigés sans ligne droite"
+
+#: assets/data/changelog.json
 msgid "A save file edited by hand with a wrong value reads as damaged instead of loading half a hero"
 msgstr "Un fichier de sauvegarde modifié à la main avec une valeur fausse est lu comme abîmé au lieu de charger un héros à moitié"
 
@@ -2649,6 +2653,10 @@ msgid "A shadow is never pitch black, and what stands keeps its light on the sid
 msgstr "Une ombre n'est jamais d'un noir complet, et ce qui se dresse reste éclairé du côté de la flamme"
 
 #: assets/data/changelog.json
+msgid "A side story's answer is said in its teller's own words before the Quest complete plate, and a one-item goal counts 0/1 until it is met"
+msgstr "La réponse d'une histoire est dite par celui qui la raconte avant la plaque Quête accomplie, et un objectif d'une seule chose compte 0/1 jusqu'à ce qu'il soit rempli"
+
+#: assets/data/changelog.json
 msgid "A skeleton falls to a pile of bones and rises once, unless you strike the pile"
 msgstr "Un squelette tombe en un tas d'os et se relève une fois, à moins de frapper le tas"
 
@@ -2675,6 +2683,10 @@ msgstr "Un passage pour les petits écrans : les panneaux tiennent, l'interfac
 #: assets/data/changelog.json
 msgid "A stairwell in each room goes down to the cave, and going into the dark is a choice: the stair asks first"
 msgstr "Un escalier dans chaque pièce descend vers la grotte, et descendre dans le noir est un choix : l'escalier vous le demande d'abord"
+
+#: assets/data/changelog.json
+msgid "A story's captions stay until they have typed out and stood whole, in every language"
+msgstr "Les sous-titres d'une histoire restent jusqu'à être écrits en entier et lus, dans toutes les langues"
 
 #: assets/data/changelog.json
 msgid "A stun in the middle of a swing no longer freezes the hero: when it wears off you can attack, dodge, cast and walk again (Tom's playtest: with many foes around, the hero sometimes could do nothing at all)"
@@ -6157,6 +6169,10 @@ msgid "Rent and the bank's interest still come by the day, so with longer days t
 msgstr "Les loyers et les intérêts de la banque viennent toujours par jour : avec des journées plus longues, ils tombent moins souvent"
 
 #: assets/data/changelog.json
+msgid "Resting in Sela's tent says so, until the inn is rebuilt"
+msgstr "Dormir dans la tente de Sela le dit, jusqu'à ce que l'auberge soit rebâtie"
+
+#: assets/data/changelog.json
 msgid "Ridges no longer look like straight planters: their crowns are ragged, with pines and rocks stepping out along the rim"
 msgstr "Les crêtes ne ressemblent plus à des jardinières bien droites : leurs sommets sont déchiquetés, avec des pins et des rochers qui débordent le long du bord"
 
@@ -8799,6 +8815,10 @@ msgstr "Tant que Pixelheim est encore en cendres, les habitants des autres villa
 #: assets/data/changelog.json
 msgid "Who Has Work"
 msgstr "Qui a du travail"
+
+#: assets/data/changelog.json
+msgid "Whole Lines"
+msgstr "Lignes entières"
 
 #: assets/data/changelog.json
 msgid "Win wild battles to forage: herbs in the forest, reeds in the marsh, ember shards in the ash"
@@ -21403,6 +21423,10 @@ msgstr "Vous vous asseyez un moment sur le banc près de la lampe de braise. Sa 
 #: scripts/state/upkeep.gd
 msgid "You sleep at the inn and wake at dawn, fully restored. -%d gold."
 msgstr "Vous dormez à l'auberge et vous réveillez à l'aube, en pleine forme. -%d or."
+
+#: scripts/state/upkeep.gd
+msgid "You sleep in Sela's tent and wake at dawn, fully restored. -%d gold."
+msgstr "Vous dormez sous la tente de Sela et vous réveillez à l'aube, en pleine forme. -%d or."
 
 #: scripts/state/upkeep.gd
 msgid "You use %s."
