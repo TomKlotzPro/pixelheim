@@ -272,10 +272,14 @@ wolf-keeps-wounds | --map overworld fight rollaway --foe wolf --foe-distance 4 -
 # what was asked; drawn counts the sprites (0 with Reduce motion, the soft
 # glow in their place).
 skillfx-fireball | --role mage cast | skillfx=fireball,fire_burst drawn \d+ | combat
-skillfx-mend | --role cleric cast | skillfx=vitality_heal drawn \d+ | combat
+skillfx-mend | --role cleric wounded cast | skillfx=vitality_heal drawn \d+ | combat
 skillfx-chill | --role necromancer --level 10 cast --skill 3 | skillfx=ice_arrow,ice_crystals drawn \d+ | combat
 skillfx-arrow | --role ranger fight --wait 0.12 | skillfx=arrow,impact drawn \d+ | combat
 skillfx-still | --role ranger fight --wait 0.12 still | skillfx=arrow,impact drawn 0 | combat
+# A heal with nothing to mend is refused at no cost, as a potion is (PIX-601:
+# Mend at full health spent 5 MP on a green "0"): the plate says why and
+# no strips rise.
+mend-whole | --role cleric --keys 1 --wait 0.3 --lang en | plate=You're already at full health\. skillfx= | combat
 # A rogue's Shadowstep (PIX-455) crosses the gap to the orc two cells off,
 # from (40, 30) to its far side past (42, 30), and strikes it there.
 shadowstep | --role rogue --level 10 cast --skill 3 --wait 0.5 | cell=\(43, \d+\) skillfx=smoke_vanish drawn \d+ | combat
@@ -676,6 +680,11 @@ jetty-head-cap | --map saltmere --at 31,30 --walk d --wait 0.6 --zoom play | map
 boss-fall-words | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 0.6 --zoom play | map=seacave_grotto fell=1 bossbar=none hudclash=none | dungeon combat
 warden-fall-words | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.05 --wait 0.6 --zoom play | map=shafts_blackseam fell=1 bossbar=none hudclash=none | dungeon combat
 place-holds-hint | --map seacave_grotto --at 23,12 hints fight kill --foe tidecaller --foe-left 0.007 --then-walk r,r --wait 0.6 --zoom play | map=saltmere card=Saltmere hint=dodge toast= hudclash=none | dungeon travel combat
+# A fight begun under a place's card takes it down (PIX-601: « The Whispering
+# Forest » opened a step before Old Greymaw rose, and his name showed
+# through it): the step into the forest names it, the fireball wakes him,
+# and no card stands over the fight.
+card-fight | --role mage --level 20 --map overworld --at 70,40 fight --foe greymaw --foe-distance 3 --walk r --keys 1 --wait 1 --lang en | map=overworld boss=greymaw:chase:.* card= | travel combat
 floor-name-arrow | --map saltmere --at 6,24 --walk u fades --wait 0.6 --zoom play | map=seacave toast=1 box, 1 line, fits hudclash=none | dungeon travel
 # The arrow keeps off the hero at the Blackiron Shafts' and the Ice Cave's
 # first steps too (PIX-464: hudclash counts it within ARROW_CLEAR).

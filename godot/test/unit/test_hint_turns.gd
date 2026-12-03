@@ -675,6 +675,34 @@ func test_a_places_card_keeps_off_the_hero_a_fight_and_a_room() -> void:
 	assert_true(hud.place_card == null or hud.place_card.is_queued_for_deletion(), "no card stands on over a room")
 
 
+## PIX-601: the Whispering Forest's card opened a step before Old Greymaw
+## rose and stayed over his name (« The Ashenreachymaw »). A fight begun
+## under a place's card takes it down, unnoted: the first step once the
+## fight is over shows it again, the region over the place as before.
+func test_a_fight_begun_under_a_places_card_takes_it_down_till_after() -> void:
+	var reach := MapData.new()
+	reach.id = "overworld"
+	reach.grid = {Vector2i.ZERO: "grass"}
+	hud._place_regions = false
+	hud._place_map = reach
+	hud.name_place(reach, Vector2i.ZERO, true)
+	var town := MapData.new()
+	town.id = "town"
+	town.grid = {Vector2i.ZERO: "grass"}
+	hud.name_place(town, Vector2i.ZERO)
+	var card := hud.place_card
+	assert_not_null(card, "the place named")
+	world.foes.fighting = true
+	hud.update_card()
+	assert_true(hud.place_card == null and card.is_queued_for_deletion(), "a fight takes it down")
+	hud.name_place(town, Vector2i.ZERO)
+	assert_null(hud.place_card, "none over the fight")
+	world.foes.fighting = false
+	hud.name_place(town, Vector2i.ZERO)
+	assert_not_null(hud.place_card, "the first step after it names the place again")
+	assert_eq(hud._place_named, Catalog.place_name("town"))
+
+
 ## PIX-571: the dawn's and the town tour's "E next / Esc skip" stood bare
 ## on the fire, the river and the yellow flowers. They stand on a plate, its
 ## top right corner where it is put, whatever the keys' words.

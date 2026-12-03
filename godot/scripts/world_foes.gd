@@ -22,8 +22,11 @@ const COMBAT_LINGER_S := 3.0
 ## not the music's three seconds.
 const CALM_S := 0.6
 ## Where nobody stands, for the see-through's globals (PIX-429,
-## shaders/see_through.gdshaderinc): the hero's and the hunter's.
+## shaders/see_through.gdshaderinc): the hero's and the foes'.
 const NOBODY := Vector2(-100000, -100000)
+## How many foes the trees open round (see_through.gdshaderinc's foes_at and
+## foes_after, two apiece).
+const SEEN := 4
 ## A foe's level tag (and its ailments) stands over every actor, and what
 ## rises or flies over the world over the tags (PIX-469: a blow's number
 ## began half hidden behind the plate, and a gunner's ball flew under it).
@@ -262,6 +265,21 @@ func come_in() -> void:
 ## each foe's tag reads its own level again.
 ## And the packs of a map walked into over a line come, a pack a frame; and
 ## each foe rests or wakes by the screen (Enemy.rest, PIX-360).
+## The feet the trees open round (see_through.gdshaderinc), SEEN of them:
+## of `seen` ([feet, hunting] for each foe hunting the hero or showing its
+## level), those hunting first, then the nearest `hero`; NOBODY for the rest.
+static func seen_feet(seen: Array, hero: Vector2) -> Array[Vector2]:
+	var by := seen.duplicate()
+	by.sort_custom(func(a: Array, b: Array) -> bool:
+		if a[1] != b[1]:
+			return a[1]
+		return (a[0] as Vector2).distance_squared_to(hero) < (b[0] as Vector2).distance_squared_to(hero))
+	var out: Array[Vector2] = []
+	for slot in SEEN:
+		out.append(by[slot][0] if slot < by.size() else NOBODY)
+	return out
+
+
 func _process(_delta: float) -> void:
 	if world == null or world.player == null:
 		return
@@ -273,9 +291,12 @@ func _process(_delta: float) -> void:
 	var rig: CameraRig = world.camera_rig
 	var view := Rect2() if rig.camera == null else rig.view_rect().grow_side(SIDE_BOTTOM, (720.0 - rig.dock_top()) / rig.camera.zoom.y)
 	var hero: Vector2 = world.player.global_position
-	# The nearest foe hunting the hero: what stands over it turns see-through
-	# round it too (PIX-429), so a fight under the trees can be read.
-	var hunter := NOBODY
+	# The foes hunting the hero, then those showing their level, nearest
+	# first: what stands over the first SEEN turns see-through round them too
+	# (PIX-429; PIX-601: of two trolls at the hero's side only the nearest
+	# showed, the other a red bar over the crowns), so a fight under the
+	# trees can be read.
+	var seen: Array = []
 	# What nothing rises on, and a blow's number comes up beside (PIX-515):
 	# the hero's figure first, then each foe's "!".
 	var figures: Array[Rect2] = [Rect2(hero + HERO.position, HERO.size)]
@@ -285,11 +306,14 @@ func _process(_delta: float) -> void:
 		var mark: Rect2 = enemy.drawing.mark_rect()
 		if mark.has_area():
 			figures.append(mark)
-		if enemy.level_tag != null and enemy.level_tag.visible and not enemy.dying:
+		var tagged: bool = enemy.level_tag != null and enemy.level_tag.visible and not enemy.dying
+		if tagged:
 			shown.append(enemy)
-		if enemy.hunting and not enemy.dying and enemy.global_position.distance_squared_to(hero) < hunter.distance_squared_to(hero):
-			hunter = enemy.global_position
-	RenderingServer.global_shader_parameter_set("foe_at", hunter)
+		if not enemy.dying and (enemy.hunting or tagged):
+			seen.append([enemy.global_position, enemy.hunting])
+	var at := seen_feet(seen, hero)
+	RenderingServer.global_shader_parameter_set("foes_at", Vector4(at[0].x, at[0].y, at[1].x, at[1].y))
+	RenderingServer.global_shader_parameter_set("foes_after", Vector4(at[2].x, at[2].y, at[3].x, at[3].y))
 	shown.sort_custom(func(a: Node2D, b: Node2D) -> bool:
 		return a.global_position.distance_squared_to(hero) < b.global_position.distance_squared_to(hero))
 	var fighting := in_fight()

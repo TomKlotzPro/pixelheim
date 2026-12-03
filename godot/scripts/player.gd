@@ -620,6 +620,12 @@ func cast(index: int) -> void:
 	if block != "":
 		_refuse(block, index)
 		return
+	# A heal with nothing to mend or purge is refused at no cost, as a potion
+	# is (PIX-601: Mend at full health spent 5 MP on a green "0").
+	if skill["kind"] == "heal" and GameState.hero.hp >= int(GameState.hero.stats["maxHp"]) \
+			and not (skill.get("cleanse", false) and not ailments.kinds().is_empty()):
+		_refuse(Text.t("You're already at full health."), index)
+		return
 	var targets: Array = []
 	var landing := global_position
 	var open := Callable()

@@ -57,6 +57,9 @@ var place_shown := {}
 var place_card: PanelContainer
 ## The name the card up shows (its title).
 var _place_named := ""
+## What was noted before the card up was shown, [place_was, place_shown]:
+## a fight that begins under it takes it down and puts them back (PIX-601).
+var _place_before: Array = []
 var _place_map: MapData
 var _place_regions := false
 ## The boss slayer's edge while it lasts (PIX-232): a small plate at the top
@@ -333,6 +336,13 @@ func _stand_clear(card: Control) -> void:
 ## them at the gate): each frame, moved only once the hero's figure meets
 ## it, so it never drifts about.
 func update_card() -> void:
+	# A fight begun under a place's card takes it down, unnoted, so the first
+	# step once it is over names the place (PIX-601: « The Whispering Forest »
+	# opened as Old Greymaw rose, and his name showed through it).
+	if is_instance_valid(place_card) and not place_card.is_queued_for_deletion() and not _place_before.is_empty() and world.foes != null and world.foes.in_fight():
+		place_was = _place_before[0]
+		place_shown = _place_before[1]
+		_drop_place_card()
 	if card_up() and world.player != null and _card.get_rect().grow(6.0).intersects(hero_on_screen()):
 		_stand_clear(_card)
 
@@ -426,6 +436,7 @@ func name_place(map: MapData, cell: Vector2i, quiet := false) -> void:
 	# camp): unnoted, so the first step once it is over names the place.
 	if world.foes != null and world.foes.in_fight():
 		return
+	var before := [place_was.duplicate(), place_shown.duplicate()]
 	var card := PlaceTitle.next(here, place_was, place_shown, GameClock.msec(), quiet)
 	if card.is_empty():
 		# A name shown lately stays quiet, but the card still up goes if it
@@ -434,6 +445,7 @@ func name_place(map: MapData, cell: Vector2i, quiet := false) -> void:
 			_drop_place_card()
 		return
 	_drop_place_card()
+	_place_before = before
 	place_card = title_card(card[0], card[1])
 	# Silent until a take fits (PIX-414: no short clean one in the packs).
 	Sound.play("place_card")
@@ -452,6 +464,7 @@ func _drop_place_card() -> void:
 	if is_instance_valid(place_card):
 		place_card.queue_free()
 	place_card = null
+	_place_before = []
 
 
 ## The boss slayer's edge (PIX-232) at the top left while it lasts, its
