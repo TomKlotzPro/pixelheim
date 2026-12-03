@@ -312,7 +312,7 @@ func test_q_closes_it() -> void:
 
 
 ## PIX-567: one quest done is no "1 quests". PIX-601: a plain list in the
-## order done ("the latest First Catch, The Saltmere Mermaid" named the
+## book's order ("the latest First Catch, The Saltmere Mermaid" named the
 ## first as the latest), set apart from the last group's rows.
 func test_one_quest_done_is_said_as_one() -> void:
 	GameState.progression.quests["slime_trouble"]["done"] = true

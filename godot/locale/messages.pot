@@ -3205,6 +3205,10 @@ msgid "Cabins"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Camp fires keep off the water, two-cell tents block where they stand, the pond no longer mirrors the E key, and the river's west end loses its straight line"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Campfires"
 msgstr ""
 
@@ -3302,6 +3306,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Clear Signs"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Clear View"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5482,6 +5490,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Odo sells a Tin Lantern for 40 gold: carried in the hand away from the shield, its glass cold by day and lit at night, it brings your own pool of light back"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Odo's card says 100 gold a day, and Brann's and Bertil's asks are whole sentences"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7813,6 +7825,10 @@ msgid "The journal's Feats count the five things carried home"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The journal's Next line and its list of quests done read cleanly, and the map hides quest givers when Quest markers are off"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The journal's Next line now takes a single line, so the quest list shows about five quests instead of three, with a scroll bar when there are more"
 msgstr ""
 
@@ -8482,6 +8498,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Tracks crossfade instead of cutting, and the whole score plays through a touch of echo"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Trees turn see-through round the foes hunting you, a place's card steps aside when a fight starts, and a heal at full health costs nothing"
 msgstr ""
 
 #: assets/data/changelog.json

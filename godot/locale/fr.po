@@ -3205,6 +3205,10 @@ msgid "Cabins"
 msgstr "Cabanes"
 
 #: assets/data/changelog.json
+msgid "Camp fires keep off the water, two-cell tents block where they stand, the pond no longer mirrors the E key, and the river's west end loses its straight line"
+msgstr "Les feux de camp s'écartent de l'eau, les tentes de deux cases bloquent là où elles sont, l'étang ne reflète plus la touche E, et le bout ouest de la rivière perd sa ligne droite"
+
+#: assets/data/changelog.json
 msgid "Campfires"
 msgstr "Feux de camp"
 
@@ -3303,6 +3307,10 @@ msgstr "Bien en vue"
 #: assets/data/changelog.json
 msgid "Clear Signs"
 msgstr "Signes clairs"
+
+#: assets/data/changelog.json
+msgid "Clear View"
+msgstr "Vue dégagée"
 
 #: assets/data/changelog.json
 msgid "Clear Waters"
@@ -5483,6 +5491,10 @@ msgstr "Odo passe au bazar : nourriture, articles divers, et il achète toujou
 #: assets/data/changelog.json
 msgid "Odo sells a Tin Lantern for 40 gold: carried in the hand away from the shield, its glass cold by day and lit at night, it brings your own pool of light back"
 msgstr "Odo vend une Lanterne en fer-blanc pour 40 pièces d'or : portée à la main, du côté opposé au bouclier, sa vitre froide le jour et allumée la nuit, elle vous rend votre propre halo de lumière"
+
+#: assets/data/changelog.json
+msgid "Odo's card says 100 gold a day, and Brann's and Bertil's asks are whole sentences"
+msgstr "La fiche d'Odo dit 100 pièces d'or par jour, et les demandes de Brann et de Bertil sont des phrases entières"
 
 #: assets/data/changelog.json
 msgid "Oilskin"
@@ -7813,6 +7825,10 @@ msgid "The journal's Feats count the five things carried home"
 msgstr "Les Hauts faits du journal comptent les cinq objets rapportés"
 
 #: assets/data/changelog.json
+msgid "The journal's Next line and its list of quests done read cleanly, and the map hides quest givers when Quest markers are off"
+msgstr "La ligne À suivre du journal et sa liste de quêtes accomplies se lisent bien, et la carte cache les donneurs de quêtes quand les marqueurs de quête sont désactivés"
+
+#: assets/data/changelog.json
 msgid "The journal's Next line now takes a single line, so the quest list shows about five quests instead of three, with a scroll bar when there are more"
 msgstr "La ligne « À suivre » du journal tient désormais sur une seule ligne : la liste montre environ cinq quêtes au lieu de trois, avec une barre de défilement quand il y en a davantage"
 
@@ -8483,6 +8499,10 @@ msgstr "Les habitants dessinés d'après le même modèle portent désormais leu
 #: assets/data/changelog.json
 msgid "Tracks crossfade instead of cutting, and the whole score plays through a touch of echo"
 msgstr "Les morceaux se fondent l'un dans l'autre au lieu de couper net, et toute la bande-son passe par une pointe d'écho"
+
+#: assets/data/changelog.json
+msgid "Trees turn see-through round the foes hunting you, a place's card steps aside when a fight starts, and a heal at full health costs nothing"
+msgstr "Les arbres deviennent transparents autour des monstres qui vous traquent, la carte d'un lieu s'efface quand un combat commence, et un soin à pleine santé ne coûte rien"
 
 #: assets/data/changelog.json
 msgid "Trees, houses and lamp posts now cast a soft shadow on the ground: short and dark at noon, long and faint at dawn and dusk, gone at night"
