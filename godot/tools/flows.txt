@@ -742,12 +742,14 @@ hub-lodge | --map frostgate --routes frostgate:7 --at 37,40 night | map=frostgat
 hub-delivered | --map saltmere --post club_ola --routes saltmere:2 --keys e,e --wait 0.6 | map=saltmere post=box:3,bag:1,sent:1 hub=saltmere:1:keg\+box\+lighthouse_dark | travel story quest
 mouth-ice | --map observatory --at 12,8 | map=observatory entrance=ice_stair | rooms
 # The roads beyond the village (PIX-307): the Reach's road south of the
-# river rutted, Greyhold's courtyard flagged and its paths in sandstone
-# (PIX-337), and the Frostgate's road cobbled up to the observatory's
-# flagged yard.
+# river rutted, Greyhold's courtyard laid as the Town's square is (PIX-593:
+# mossy flags inside a border course of setts, its ways in the grey flags;
+# it was one grey flag all over, PIX-337, PIX-399), and the Frostgate's
+# road cobbled up to the observatory's flagged yard.
 road-worn | --map overworld --at 48,36 | map=overworld street=worn | travel
-courtyard | --map greyhold --at 33,20 | map=greyhold street=flags | travel
+courtyard | --map greyhold --at 33,20 | map=greyhold street=mossy | travel
 courtyard-path | --map greyhold --at 37,20 | map=greyhold street=flags | travel
+courtyard-border | --map greyhold --at 25,11 | map=greyhold street=setts | travel
 frost-road | --map frostgate --at 27,14 | map=frostgate street=cobbles | travel
 frost-yard | --map frostgate --at 25,9 | map=frostgate street=flags | travel
 # Greyhold's way in (PIX-337): up the road from the south, through the

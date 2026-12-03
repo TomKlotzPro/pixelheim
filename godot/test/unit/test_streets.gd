@@ -84,6 +84,8 @@ func test_the_traffic_wears_the_busiest_streets_by_age() -> void:
 		var fort_worn := Streets.worn("greyhold", fort, Streets.plan("greyhold", fort, tier), tier)
 		assert_true(fort_worn.has(Vector2i(37, 20)) and fort_worn.has(Vector2i(30, 18)), "Greyhold's paths worn at age %d" % tier)
 		assert_false(fort_worn.has(Vector2i(33, 20)), "its yard's flags off the paths lie as laid")
+		# PIX-593: scuffed as a square's ways are, never rutted (a ruled cross).
+		assert_true(fort_worn[Vector2i(37, 20)] and fort_worn[Vector2i(30, 18)], "and worn as a square's ways at age %d" % tier)
 
 
 ## The square laid by a mason (PIX-522): from the Town a border course of
@@ -171,8 +173,13 @@ func test_greyhold_and_the_frostgate_are_paved_at_any_age() -> void:
 	var pass_ := MapData.load_by_id("frostgate").grid
 	for tier in [0, Town.MAX_TIER]:
 		var yard := Streets.plan("greyhold", fort, tier)
-		assert_eq(yard.get(Vector2i(33, 20)), "flags", "the courtyard flagged")
-		assert_eq(yard.get(Vector2i(37, 20)), "flags", "its paths flagged too, worn where they're walked (PIX-399: no sand cross)")
+		# PIX-593: laid as the Town's square is, at any age.
+		assert_eq(yard.get(Vector2i(33, 20)), "mossy", "the courtyard in mossy flags")
+		assert_eq(yard.get(Vector2i(37, 20)), "flags", "its ways in the grey flags, worn where they're walked (PIX-399: no sand cross)")
+		assert_eq(yard.get(Vector2i(25, 10)), "setts", "a border course inside its walls")
+		assert_eq(yard.get(Vector2i(37, 25)), "flags", "the way from the gate runs through the border")
+		assert_eq(yard.get(Vector2i(24, 15)), "flags", "its gates' sills flagged")
+		assert_false(Streets.trodden("greyhold").has(Vector2i(33, 20)), "grass in the joints off its ways")
 		assert_false(yard.has(Vector2i(12, 26)), "the road outside the walls stays dirt")
 		var frost := Streets.plan("frostgate", pass_, tier)
 		assert_eq(frost.get(Vector2i(27, 14)), "cobbles", "the road to the observatory cobbled")

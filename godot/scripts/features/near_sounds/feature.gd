@@ -7,9 +7,10 @@ extends Feature
 ## stead's ember close by. Each is its event's loop from the packs
 ## (Sound.near: audio.json's "near", its reach in cells) on a positional
 ## player at the nearest such piece within reach, panned and fading with
-## the distance, in Sound.NEAR_GROUP; quiet with Reduce motion where the
-## motion is gone (a boat still on the swell, cloth hanging in no wind).
-## And the report's heard= and footstep= (the planks of a jetty, a bridge
+## the distance from the hero (the Player's AudioListener2D, PIX-593), in
+## Sound.NEAR_GROUP; quiet with Reduce motion where the motion is gone (a
+## sea lying still at the piles, a boat still on it, cloth hanging in no
+## wind). And the report's heard=, ears= and footstep= (the planks of a jetty, a bridge
 ## or a boardwalk: Sound.step_for), its rows beside this script and its
 ## flows in tools/flows.d/near_sounds.txt.
 
@@ -62,18 +63,19 @@ static func listen(world: World) -> void:
 
 
 ## How loud `kind` is heard now over its family's level, or null where it
-## isn't: the sea and the boats by night, the boats still with Reduce
-## motion (SettlementsLayer: still as the sea is), cloth in the wind the
-## shaders read (none with Reduce motion), rising to a gale's, the
-## cinders by night. Never before the title has been left.
+## isn't: the sea and the boats by night, both quiet with Reduce motion
+## (the water lies still then, and the boats on it, SettlementsLayer:
+## PIX-593, the sea was still heard lapping at the piles), cloth in the
+## wind the shaders read (none with Reduce motion), rising to a gale's,
+## the cinders by night. Never before the title has been left.
 static func level_of(world: World, kind: String) -> Variant:
 	if not GameState.title_seen and not HarnessFlags.given().has("--screenshot"):
 		return null
 	var night := DayNight.is_night(GameState.world.steps)
 	match kind:
-		"piles", "cinders":
+		"cinders":
 			return 0.0 if night else null
-		"boats":
+		"piles", "boats":
 			return 0.0 if night and not GameState.settings.reduce_motion else null
 		"cloth":
 			var wind := world.lights.wind if world.lights != null else 0.0
@@ -154,6 +156,15 @@ static func _turn(player: AudioStreamPlayer2D, on: bool, level: float) -> void:
 
 
 # --- The report's fields, by name ---------------------------------------------
+
+## Where what is heard fades from: the hero, whose AudioListener2D is the
+## one listening (PIX-593), else the screen's centre.
+func field_ears(report: HarnessReport) -> String:
+	if field_heard(report) == "":
+		return ""
+	var ears := report.world.player.get_node_or_null(^"ears") as AudioListener2D
+	return "hero" if ears != null and ears.is_current() else "screen"
+
 
 ## After a walk, the step the hero's last cell makes (World.step_at).
 func field_footstep(report: HarnessReport) -> String:

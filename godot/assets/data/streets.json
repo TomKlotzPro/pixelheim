@@ -12,8 +12,11 @@
                  [40, 20, 2, 3], [39, 23, 4, 4], [40, 27, 2, 2], [32, 26, 3, 2], [35, 26, 4, 1], [32, 22, 1, 4], [33, 24, 2, 1], [45, 24, 2, 1], [48, 22, 1, 6]]}
   ],
   "greyhold": [
-    {"name": "the courtyard", "rect": [24, 4, 27, 23], "ground": ["stone", "shrine", "well", "lamp"], "from": {"0": "flags"}},
-    {"name": "the courtyard's paths", "rect": [24, 4, 27, 23], "ground": ["path"], "from": {"0": "flags"}, "worn": 0}
+    {"name": "the fort's gates", "rect": [24, 4, 27, 23], "ground": ["stone", "path"], "from": {"0": "flags"}},
+    {"name": "the courtyard", "rect": [25, 5, 25, 21], "ground": ["stone", "shrine", "well", "lamp", "path"], "from": {"0": "mossy"}, "worn": 0,
+     "border": {"from": {"0": "setts"}},
+     "inlay": {"from": {"0": "flags"}, "rects": [[37, 13, 1, 13], [26, 18, 23, 1]]},
+     "trodden": [[37, 13, 1, 13], [26, 18, 23, 1]]}
   ],
   "frostgate": [
     {"name": "the road to the observatory", "ground": ["path"], "from": {"0": "cobbles"}},

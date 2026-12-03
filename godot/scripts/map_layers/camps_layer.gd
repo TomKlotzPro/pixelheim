@@ -123,7 +123,9 @@ static func plan_in(view: MapView) -> void:
 ## Where each wild pack's camp stands (PIX-554): its tent across two cells
 ## of its region, its left on the first of CAMP_RING (then of any cell
 ## near enough) with room for both and for the rest of the camp round it,
-## a cell off any other camp's pieces where it can; its bedroll by the tent;
+## a cell off any other camp's pieces where it can, and no other camp's
+## fire or log within a cell of the row its tent stands up into (PIX-593: a
+## fire at a tent's peak reads as that tent's); its bedroll by the tent;
 ## its fire where it lies best (FIRE_*: a cell or two clear of the tent, so
 ## the fire's light casts the tent's shadow, NightShadows.AGAINST), and its
 ## log by the fire. The tent's
@@ -161,6 +163,11 @@ static func plan_camps(map: MapData) -> Dictionary:
 			stood[cell] = true
 	# What the camps cover, their stashes' cells with them.
 	var shut := {}
+	# The row a camp's tent stands up into, over its two cells, and the
+	# camps' fires and logs (PIX-593: Saltmere's first camp's fire and log lay
+	# two rows over the fourth's tent, at its peak, and read as the fourth's).
+	var peaks := {}
+	var lows := {}
 	var chests := {}
 	for chest: Dictionary in Interactables.chests_on(map.id):
 		chests[Vector2i(int(chest["x"]), int(chest["y"]))] = true
@@ -188,7 +195,15 @@ static func plan_camps(map: MapData) -> Dictionary:
 			for y in range(-1, 2):
 				for x in range(-1, 2):
 					var near := cell + Vector2i(x, y)
-					if chests.has(near) or (low and (dressing.has(near) or NightShadows.is_house(map.tile_at(near)))) or (shut.has(near) and near not in mine):
+					if chests.has(near) or (low and (peaks.has(near) or dressing.has(near) or NightShadows.is_house(map.tile_at(near)))) or (shut.has(near) and near not in mine):
+						return false
+			return true
+		# No other camp's fire or log within a cell of where a tent at `left`
+		# stands up to.
+		var peak_clear := func(left: Vector2i) -> bool:
+			for y in range(-2, 1):
+				for x in range(-1, 3):
+					if lows.has(left + Vector2i(x, y)):
 						return false
 			return true
 		# The first of the stash's cells (`by`, stash_ring) open and closing
@@ -309,8 +324,9 @@ static func plan_camps(map: MapData) -> Dictionary:
 				continue
 			var round: Dictionary = lay.call(left)
 			var whole: int = round["rank"] if round.has("fire") and round.has("bed") and round.has("log") else 0
-			# A tent by another camp's pieces only when no other tent is whole.
-			if whole > 0 and not (alone.call(left, [], false) and alone.call(left + Vector2i.RIGHT, [], false)):
+			# A tent by another camp's pieces, or standing up into its fire,
+			# only when no other tent is whole.
+			if whole > 0 and not (alone.call(left, [], false) and alone.call(left + Vector2i.RIGHT, [], false) and peak_clear.call(left)):
 				whole = FIRE_BY
 			if whole > best:
 				best = whole
@@ -331,6 +347,8 @@ static func plan_camps(map: MapData) -> Dictionary:
 				out[laid[part[0]]] = {"kind": part[1]}
 				camp[part[0]] = laid[part[0]]
 				shut[laid[part[0]]] = true
+				if part[0] != "bed":
+					lows[laid[part[0]]] = true
 		# Its stash's cell kept from the camps after, and from what the plan
 		# lays after them (stash_cells); a cell off another camp's where it can.
 		var own: Array = [tent, tent + Vector2i.RIGHT]
@@ -343,6 +361,9 @@ static func plan_camps(map: MapData) -> Dictionary:
 		if stash.x >= 0:
 			camp["stash"] = stash
 			shut[stash] = true
+		# After its own stash, which may lie by its own tent.
+		peaks[tent + Vector2i.UP] = true
+		peaks[tent + Vector2i.UP + Vector2i.RIGHT] = true
 	return out
 
 

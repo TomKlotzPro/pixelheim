@@ -4385,6 +4385,10 @@ msgid "Greyhold's south gate reads as a gate at last: two towers with the gate o
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Greyhold's yard is laid like a square, mossy flags inside a border of setts; the inn's middle floor has its tables and rugs; the Vault's rugs lie inside their rooms"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Ground Floor"
 msgstr ""
 
@@ -4798,6 +4802,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "LOOT WHERE IT FALLS: wild loot names the regions that drop it (imp horn in the Mirefen, wolf pelts in the forest, marsh and on the coast), not a floor of the mountain"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Laid Stone"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6334,6 +6342,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Salt on the Wind"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Saltmere's camps keep clear of each other's tents"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8114,6 +8126,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The sound and settings buttons got proper glyphs, and loading is a big honest LOADING with marching dots"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The sounds of the jetty, the boats, the cloth and the embers fade from the hero, not from the middle of the screen, and the sea at the piles falls quiet with Reduce motion"
 msgstr ""
 
 #: assets/data/changelog.json

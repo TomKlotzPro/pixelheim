@@ -12,11 +12,13 @@ step-sand | --map saltmere --at 34,24 --walk l | map=saltmere cell=\(33, 24\) fo
 step-boards | --map town_inn --walk d | map=town_inn footstep=step_wood | rooms
 # Saltmere by night (PIX-585): at the jetty the sea against its piles and
 # its moored boats' creak; by day neither, nor by night up in the village;
-# with Reduce motion the boats lie still on a still sea and keep quiet,
-# the sea is still heard.
-hear-jetty | --map saltmere --at 31,24 night | map=saltmere heard=piles 0\.0 boats 0\.0 | travel field night
+# with Reduce motion the boats lie still on a still sea and both keep
+# quiet (PIX-593: the sea was still heard at the piles); and they fade
+# from the hero, at the map's south edge where the camera has stopped
+# (PIX-593: no listener, they faded from the screen's centre).
+hear-jetty | --map saltmere --at 31,24 night | map=saltmere heard=piles 0\.0 boats 0\.0 ears=hero | travel field night
 hear-jetty-day | --map saltmere --at 31,24 | map=saltmere heard= | travel field
-hear-jetty-still | --map saltmere --at 31,24 night still | map=saltmere heard=piles 0\.0 | travel field night
+hear-jetty-still | --map saltmere --at 31,24 night still | map=saltmere heard= ears= | travel field night
 hear-jetty-far | --map saltmere --at 40,16 night | map=saltmere heard=cloth -8\.0 | travel field night
 # Cloth in the wind (PIX-585): Saltmere's washing, Greyhold's banners and
 # a pack's tent flap on the Reach flutter in the everyday wind, under a

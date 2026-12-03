@@ -120,6 +120,26 @@ func test_the_seas_pools_keep_to_the_rooms_and_off_the_torches() -> void:
 	assert_true(DungeonLook.pools(first, Vector2i(6, 24)), "the room's own floor")
 
 
+## PIX-593: the Kings' Vault's rugs lie as rugs, smaller than their rooms
+## (they ran a cell off the walls, a carpet fitted wall to wall): two cells
+## of floor round each, and never a rug against a wall.
+func test_the_vaults_rugs_leave_a_margin_of_floor() -> void:
+	var rugs := 0
+	for map: MapData in _floors():
+		if DungeonLook.of(map.id) != "vault":
+			continue
+		var flats: Dictionary = DungeonLook.plan(map)["flats"]
+		for cell: Vector2i in flats:
+			if String(flats[cell].get("kind", "")) != "rug":
+				continue
+			rugs += 1
+			assert_true(DungeonLook.rooms(map).any(func(room: Rect2i) -> bool: return room.grow(-2).has_point(cell)), "%s: the rug at %s two cells inside its room" % [map.id, cell])
+			for y in range(-1, 2):
+				for x in range(-1, 2):
+					assert_false(PunyDungeon._solid(map.grid, cell + Vector2i(x, y)), "%s: the rug at %s off the wall" % [map.id, cell])
+	assert_gt(rugs, 100, "the Vault's rugs were looked at")
+
+
 func test_what_lies_flat_lies_on_open_floor_off_the_ways() -> void:
 	for map: MapData in _floors():
 		var chests := Interactables.chests_on(map.id).map(func(chest: Dictionary) -> Vector2i: return Vector2i(int(chest["x"]), int(chest["y"])))
