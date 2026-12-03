@@ -2569,6 +2569,10 @@ msgid "A phone starts with large text, which now reaches the shops' and ledgers'
 msgstr "Un téléphone démarre avec le grand texte, qui s'applique désormais aussi aux descriptions des boutiques et des registres"
 
 #: assets/data/changelog.json
+msgid "A place's name card opens clear of foes' names and levels, and a tent's door shows over the hero pressed against it from below"
+msgstr "La carte d'un lieu s'ouvre à l'écart des noms et niveaux des monstres, et la porte d'une tente se voit au-dessus du héros collé à elle par en dessous"
+
+#: assets/data/changelog.json
 msgid "A place's name opens away from the hero and waits for the end of a fight; the dawn's and the tour's hints have a plate to stand on"
 msgstr "Le nom d'un lieu s'ouvre loin du héros et attend la fin d'un combat ; les indications de l'aube et de la visite ont leur plaque"
 
@@ -5789,6 +5793,10 @@ msgid "Over the Bog"
 msgstr "Au-dessus de la tourbière"
 
 #: assets/data/changelog.json
+msgid "Over the Line"
+msgstr "Par-delà la ligne"
+
+#: assets/data/changelog.json
 msgid "Overture"
 msgstr "Ouverture"
 
@@ -7591,6 +7599,10 @@ msgstr "La flèche vers votre but ne passe plus sur la ligne au-dessus de la bar
 #: assets/data/changelog.json
 msgid "The ash fields look burnt: pale ash and char, cracks, and cinders that glow and flare now and then, brightest at night"
 msgstr "Les champs de cendre ont l'air brûlés : cendre pâle et charbon, fissures, et braises qui rougeoient et se ravivent de temps en temps, plus vives la nuit"
+
+#: assets/data/changelog.json
+msgid "The ash's burn runs on across a map's line, so the Reach meets the Mirefen without a ruled edge"
+msgstr "La brûlure des cendres continue par-delà la limite d'une carte, et la Marche des Cendres rejoint les Marais de Fange sans bord droit"
 
 #: assets/data/changelog.json
 msgid "The balance sim now walks every legal path chain through the whole game, so no identity is a trap"

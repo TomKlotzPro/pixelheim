@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.428.0",
+      "date": "2026-12-03",
+      "codename": "Over the Line",
+      "notes": [
+        "The ash's burn runs on across a map's line, so the Reach meets the Mirefen without a ruled edge",
+        "A place's name card opens clear of foes' names and levels, and a tent's door shows over the hero pressed against it from below"
+      ]
+    },
+    {
       "version": "0.427.0",
       "date": "2026-12-03",
       "codename": "Clear View",
