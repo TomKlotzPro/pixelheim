@@ -10,6 +10,203 @@ Each entry holds:
 
 ## Runs
 
+### 2026-12-02-opus, v0.423.0 (the ninth run: a focus on v0.422 and v0.423, all five on Opus)
+
+**Players:** all five ran on Opus (`model: "opus"`), with 70 looks each and no comparison. It was the first Opus run for the fighter and the menu tester. The focus covered:
+- v0.422's Soundtrack option;
+- v0.423's side stories, the scenes staged in the world, the heavier blows, rooms lit by night, storm puddles, the jetty, the camps and the line between the Reach and the Mirefen.
+
+The Focus step made 26 corrections, each with a file:line. It moved every point out of `all` to one or two players. It left the music, the new sounds and the feel of the hit-stop and the shake to Tom. Triage and the 5 replays ran on Opus, and filing ran on Sonnet. v0.424.0 shipped at 14:11, after the build (PIX-592: the first errand, and E on a wild patch).
+
+**Findings:** 36 sent. They merged into 21 held and 11 dropped. Triage also counted 2 summary lines as drops. It replayed 5 bugs, and all 5 were confirmed. Filed:
+- S2, confirmed by replay: PIX-594. French story captions clear before they finish typing (french).
+  - story.json's holds are fixed seconds written for the English lines. Nothing sizes a hold from the line being shown (cutscene.gd `_line`, `_line_until`).
+  - Four French captions never finish. One English caption doesn't finish either: dream_corners' waking line.
+- S3, confirmed by replay:
+  - PIX-595: resting in Sela's tent says "You sleep at the inn" (newcomer). The wording is in upkeep.gd rest_at_inn.
+  - PIX-596: a roll into a foe carries it ahead instead of passing through (fighter). It depends on the setup, not on the role. The push comes from the foe's side: its move_and_slide, or enemy.gd _hold_off.
+  - PIX-597: a Lv 4 smuggler on the jetty keeps chasing and biting a Lv 10 hero, though it has an open way off (explorer). `at_bay` never lets go once Packs.flight_step finds no step. 2026-12-01's verdict about a foe at bay asked the same question.
+  - PIX-598: green pines meet snowy pines on a ruled line at the Reach's north rim (explorer; puny_terrain.gd snows_on). It shows plainly from the road at the mountain gate's foot (overworld 48,7).
+- S3, judged:
+  - PIX-599: a one-item goal reads as done as soon as the quest is taken: "Proof found", "Letter fetched", "Wisp brought" (explorer, menus). It covers every one-item deliver goal.
+  - PIX-600: a side story's answer shows only in a Quest complete plate of three to five lines (french, explorer). It came back after PIX-571 and PIX-471.
+- S4: PIX-601 lists 14 nits. Four came back after done tickets:
+  - the place card over a boss's label (PIX-571);
+  - the empty board's footer (PIX-571);
+  - region names written over the Ashenreach's drawn maps (PIX-403);
+  - the edges between the Reach and the Mirefen (PIX-587, v0.423).
+
+| session | looks | sent | held | dropped |
+|---|---|---|---|---|
+| newcomer (opus) | 65 | 6 | 3 (595 confirmed; 2 nits) | 3, plus 1 summary line |
+| fighter (opus) | 64 | 5 | 3 (596 confirmed; 2 nits) | 2 |
+| explorer (opus) | 67 | 10 | 8 (597, 598 confirmed; 599, 600; 4 nits from 5 findings) | 1, plus 1 summary line |
+| french (opus) | 65 | 6 | 4 (594 confirmed; 600; 2 nits) | 2 |
+| menus (opus) | 64 | 9 | 5 (599; 4 nits from 5 findings) | 3 |
+
+**False alarms, and the rule that stops each:**
+- Four drops came from three focus lines, all three written by the Focus step itself. On 2026-12-01, four drops came from four lines.
+  - "Odile offers her side story right after the dawn" (newcomer).
+    - The newcomer's focus said she opens "only from the talk in which you take Maren's relics quest". It also listed "Ask Maren about the barred mountain gate" among the optional steps.
+    - The Focus step checked the gate that reads the flag (progression.json:1299, opensAfter relics_taken). It did not check where the flag is set. Maren's tin hands over the relics quest together with the letters (questing.gd:245-247, since PIX-253).
+    - Rule: a focus that says when something opens traces the flag to every line that sets it, not only to the line that reads it.
+  - "Story cues and the opening play the Retro file under Orchestral" (french, menus).
+    - The menus line said "orch_<slot>.ogg for Orchestral and music_<slot>.ogg for Retro", taken from tools/music_prep.py:66.
+    - The opening's score and the story's cues are one file for both soundtracks. paid_music.json's `about` says so: a slot with only `tracks` plays the same in both, and each theme_* is written as music_theme_*.ogg.
+    - Rule: a naming rule that a focus states is checked against every entry of the data it covers, and its exceptions are named.
+  - "Ola's READY mermaid can't be handed in while First Catch is open" (menus).
+    - The menus preset `--taken odile_letters --ready ola_mermaid` had no `--delivered ola_catch`.
+    - The Focus step's own correction (a giver offers their first quest not done, quests.gd:31) went into the explorer's and the French reader's Ola presets, but not into the menu tester's. SKILL.md:18 already says a correction goes into every line that carries the point. The Focus step broke that rule itself.
+    - Rule: a preset for a quest state flags every quest that state needs before it, so that play can reach the state.
+- Three drops came from lines in the players' own pages:
+  - "A killing blow's number shows more damage than the foe had left" (fighter). fighter.md:37 asks "Does the damage that floats up match the foe's health in the state?". The float shows the blow's strength (enemy.gd:1405-1407).
+  - "The Turncoat Bowman stays in melee once you're close" (fighter). fighter.md:29 asks "Does it keep its distance?". A shooter closes in and bites once it is within reach (enemy.gd:695), and no foe backs off (enemy.gd:621, PIX-451).
+  - "A talk's choice starts with nothing chosen, and E does nothing" (menus). menus.md:34 says "Something is always chosen". Two kinds of screen open with nothing chosen:
+    - a talk's answers, where E waits until W or S has chosen one (dialogue_box.gd:181, PIX-215);
+    - a ledger screen's rows, where the first E, W or S only chooses a row (ledger_screen.gd:28-31 and :147-151, PIX-486). The bounty board is the exception: its first notice is chosen as it opens (bounty_screen.gd:15).
+- Two drops were game rules that no page states (newcomer):
+  - Forest ground is walkable (world_tiles.gd:11). The hero walks under a canopy that clears round them (PIX-429).
+  - Village projects opens with no row chosen. That is the ledger rule above.
+- One drop was judged: a cell blocked by Rook standing on it (explorer). The newcomer's and the menu tester's summaries say the same: villagers wander between commands, so a blocked step beside one is often that villager. Rule: read `npcs` before calling a step blocked by nothing.
+- One drop was already ticketed (PIX-590, the stun line's missing article). Players don't check Linear, so no rule changes.
+- Two summary lines were counted as drops again: the newcomer's E lost after I, and the explorer's Next line fading in fights. triage.md:9 keeps verdicts out of the drops, but these two are observations that cost nothing, and the rule doesn't name those. Rule: triage.md names them too.
+- The players caught these themselves and sent nothing:
+  - the newcomer's two dead E's (it stood one cell short; see below);
+  - the `--foe-left` preset's damage stacking into the first float (fighter);
+  - the Next line fading in a fight (explorer, SKILL.md:136).
+
+**Stuck or wasted looks:**
+- The machine slept from 12:45 to 14:08. Every player's log stops at 12:45 and starts again at 14:08:
+  - fighter s23's daemon.log shows `ERR_NETWORK_IO_SUSPENDED`;
+  - the explorer's `keys` on the ice cave's stairs took 83 minutes to return.
+  - 2026-12-01's three-hour `start` was likely the same thing.
+  - Rule: the workflow keeps the Mac awake for the whole run.
+- The newcomer lost four E's on the Rusty Sword (s2).
+  - It sent them in four separate `keys` calls, right after Odile's talk. The game stands still between commands, so each E landed inside the talk's 0.4 s wait and started it again (screen.gd:118-123), as SKILL.md:43 describes.
+  - I starts no wait of its own: world.gd:259-263 starts one only after an E that opens a screen.
+  - 2026-11-27's drop "the first E on the Leather Cap didn't equip it" was likely the same.
+  - Rule: SKILL.md:43 says the wait counts play time, not commands.
+- The newcomer blamed two dead E's on short taps that didn't turn the hero, and proposed "hold 0.3 into a thing before E". The code doesn't support that, so the hold rule is not folded:
+  - The code turns the hero on the first tick of input (player.gd:265).
+  - In s7 the hero started at town 43,23, one cell short of the cell that faces the board (flows.txt:579 uses 43,22). `up:0.3` walked it there.
+  - The hero walks about six cells a second (player.gd SPEED 95 px; cells are 16 px). From a cell's middle, 0.1 s crosses one cell line, and 0.2 s can cross two.
+  - Rule: SKILL.md:47 gives the pace, and E waits until `cell` is the one beside the thing.
+- The explorer's two north-rim `--at` cells (overworld 50,2 and 57,4) were ridge cells, and the harness shoved the hero off them. The replay found that the road at the mountain gate's foot (overworld 48,7) shows the rim. The Mirefen's blocked cells cost the explorer about 8 blind `keys` calls.
+- At the jetty by night, `start` handed over at `played` 10.63, and a smuggler had already struck the hero (explorer, triage). Wild foes act while `start` waits for the maps beside to be stitched.
+- The menu tester left 6 looks unused while the skills preset, Vex, Salvage and Craft were still unreached, against SKILL.md:45. About 8 of its looks went on `start`'s first pictures, and talking to wandering villagers needed a chase helper.
+- The newcomer's caption filter hid the dream's first caption. The French reader's 0.15 s polls caught every cut caption.
+- Good habits:
+  - The fighter's scripts (fight.py, dmg.py, until.py, crop.py) read `keys`' state, so timings and hp cost no looks. It gave the hp before and after every blow that cost 15% or more.
+  - The French reader timed each caption with 0.15 s polls (detect.py), which found the run's S2. Its typography check ran over 512 strings and flagged none.
+  - The menu tester measured Reduce motion in changed pixels: 558 px with it off, 0 with it on.
+  - The explorer measured luminance (lum.py), and timed Pike's jar: 9.2 s of its 20.
+  - Every player kept a logging wrapper and stopped every session.
+
+**Checklist items nobody reached:**
+- newcomer:
+  - not reached: the sea cave past its first room, Hilda's forge inside, Iva, Old Hessa, Wenna's letter hand-in, and a fall;
+  - the third optional step can never show (see Tom's verdicts below);
+  - reached at last, on the fourth run: two quests outside the village handed in (Slime Trouble, and Letters in the Old Oak).
+- fighter:
+  - not reached: the crab's guard, the skeleton's bone pile, the slime's split, and the sea cave's pool at 15,25;
+  - reached: all seven roles, the ghost's fade with a skill on it, the wolves' and the goblin's tricks at level 5, the paladin against the bowman, a level 20 mage's keys 5 and 6, a pack escape, and the fall.
+- explorer:
+  - not reached: a flame-barred doorway (the third run running), Greyhold's banners from the south and the steads at 32,24 and 71,23 (both the second run running), a dungeon's floor 3, and a whole river bank;
+  - reached at last: a dungeon's floor 2 (the ice cave's Frozen Lake) and the Reach's north rim.
+- french:
+  - not reached: Iva and Wren (the second run running), a dungeon's floors 2 and 3, hero creation, and a plain « NIVEAU SUPÉRIEUR »;
+  - reached: the bounty board, the sea cave's floor card, « Interrompu ! », the Soundtrack row, all seven side stories (with both branches of the three choices) and all seven story moments.
+- menus:
+  - not reached: the skills preset, Vex, Salvage and Craft;
+  - reached: Reduce motion judged in play (its page's first item), the Soundtrack kept across a Language reload, and a rebind used in play.
+
+**Opus on every page (no comparison):**
+
+| player | Fable, 2026-11-27 (v0.408) | Opus, 2026-12-02 (v0.423) |
+|---|---|---|
+| newcomer | 70 looks, 16 sent, 14 held | 65, 6, 3 (595 confirmed). Drops: 1 from a focus line, 2 from rules no page stated |
+| fighter | 68, 10, 5 | 64, 5, 3 (596 confirmed). Both drops came from fighter.md lines |
+| explorer | 70, 11, 9 | 67, 10, 8 (597 and 598 confirmed). Its best held share on record |
+| french | 69, 9, 8 | 65, 6, 4 (594, the run's S2, confirmed). One drop from a focus line, one already ticketed |
+| menus | 70, 16, 15 | 64, 9, 5. Two drops from focus lines and one from menus.md; 6 looks unused |
+
+- This is not a fair comparison: it was another version, with a heavier focus and other rules.
+- Opus sends fewer findings than Fable (36 against 62) and fewer nits, and a smaller share of them holds (64% against 71%).
+- What Opus sends is solid. All 5 replays were confirmed, and 9 of its 11 drops trace to a focus line, a page line or a rule no page stated, not to its own judgment.
+- Opus measures well: hp per blow, caption timings, changed pixels, luminance.
+- The menu tester fits least. It sent the fewest findings against what was Fable's best page, and left looks unused.
+- **Verdict:** the players stay on Fable, the tested default, and Opus can stand in on any page. The comparison worth running next is the menu tester on Fable against Opus, where the gap is widest. That needs the workflow's OTHER to map fable to opus.
+
+**Verdicts for Tom (from the summaries, not findings):**
+- The first chapter:
+  - The relics quest comes with Maren's tin (questing.gd:245-247). So the optional step "Ask Maren about the barred mountain gate" (relics_taken, PIX-170) is always met: it never shows, and its elderHint is never said.
+  - Odile opens right after the dawn.
+- Odile is fair, short and charming (newcomer, menus).
+  - The cheese clue doesn't point to Bram from anything the players saw, but the answer button names him.
+  - The oak's glint can't be seen from one cell away at the picture's size (newcomer s1 look-029). The newcomer found the oak from her line and the journal's.
+- The opening has about 23 to 25 s without words between "Fifty years ago..." and "Tonight, the dragon woke up." (newcomer, menus; it was 24 s on 2026-12-01). "E next" shows during that stretch, and the menu tester's E there skipped the dragon line.
+- Morvax's first dream runs about 14 s with three captions, and reads well (newcomer). Every new scene's captions stay whole only 0.15 to 1.2 s, against the opening's 1.8 to 3.6 s (french). PIX-594 covers the cut ones.
+- The first errand:
+  - The inn takes all 3 reeds, then Vex at once asks for a 4th from the same marsh.
+  - The arrow led a level 2 hero past the Lv 6 ghosts' camp twice (newcomer, the third run running).
+  - v0.424 (PIX-592) moved the ghosts deep into the marsh's west after this build. The next newcomer judges the errand afresh.
+- Combat (fighter):
+  - Numbers in a crowd stand beside their own foe, and the hero's own numbers beside the hero (PIX-586 holds).
+  - The shove didn't show on a chasing orc at +0.15 s: 1 to 2 px, against 18 expected. The shove adds to the foe's own walk (enemy.gd:410-411), so its feel is Tom's.
+  - The killing blow reads well, with the body about 38 px along the blow. With Reduce motion it falls where it stood.
+  - The swing arc is visible but close to the body. With a staff under Reduce motion it is only a faint curve on sand.
+  - The shake for a blow taken fired only for a level 5 mage bitten by a Lv 6 ghost (16 to 20% of max HP a bite). Every other blow cost under 9%. Tom may want a lower bar.
+  - Greymaw's fall shows the white flash, the card, "+40 XP", gold going 30 to 160, and "Boss slayer +10%".
+  - Every tell read at a glance: the cleave's band, the bowman's glow and arrow, the wolf's crouch, Greymaw's howl and the goblin's coin sack.
+- Side stories:
+  - Ola is short and funny, and her twist lands (explorer, menus).
+  - Bertil is long for a side errand. Two Lv 8 trolls took about 30 swings and 97 of 180 HP at level 12. Neither answer says what it pays ("Pays as you choose"), and "the old oak" can't be told from the other trees.
+  - Pike's 20 s is fair: the explorer used 9.2 s.
+  - In French all seven keep one voice (« vous »), with three questions and four twists. Ola's and Gunnar's asks come after two lines of unrelated small talk.
+  - Rewards per answer:
+    - Odile: 25 g and 10 XP, or 60 g and 5 XP;
+    - Brann: 40 g and 12 XP, or 120 g and 5 XP;
+    - Bertil: 160 g and 8 XP, or 40 g and 15 XP.
+- The Soundtrack works from the title and from the pause menu, and is kept across a Language reload and Quit to title. In play, the first switch took 1 to 4 s of play before `music` changed (menus), as built.
+- Night and weather (explorer):
+  - The jetty reads as two planks, with piles on both sides and three boats. It has no lamp.
+  - The inn by night is warm, with three candlesticks and darker corners. In the keep, the desk candle's pool is small.
+  - Storm puddles are pale slate on dark wet ground. Their dashes' drift can't be seen in two looks a second apart: they move 0.8 art px a second (puddles.gdshader:54). Drying puddles read a bit like grey chips on sand.
+  - The Vault's suits of armour look much like the Bone Knights.
+- Regressions checked by the menu tester: Hilda's tab strip is one row (PIX-565), and the Stats header counts down as points are spent (PIX-542).
+
+**Seen but not sent (a look next run):**
+- Sela's first-night line ("You're paying now... Half.") showed again on a second paid night (triage, in a preset session; not checked in the code).
+- A white dashed horizontal line across the Frostgate's snow above the rim (triage, in PIX-598's second try).
+- The Next line was gone in the explorer's s3 with no fight on screen. A foe alerted off screen may explain it.
+
+**Tool (lines for one play.py ticket):**
+- Keep the Mac awake for the run with `caffeinate` (a workflow change).
+- `start` lets play run while the maps beside are stitched (`played` read 10.63 at the jetty), and wild foes act in that time. Hold them until the handover, as `fight` does (PIX-435), or say in the first state how much play passed.
+- With `--foe-distance`, the fighter's hero faced up at the first look, though harness_steps/combat.gd:122 faces it right. Find what turns it.
+- In a `--story` session, Quit to title lands in town with no title screen, and the scene doesn't play again (french).
+- `keys` carries no `errors` (the fighter's first script crashed on that).
+- Still open from earlier runs: `start` without its picture, `keys` typing « é », an unknown id booting anyway, `start` naming the port's holder, and a deadline for `start`.
+
+**Rules changed** (each claim checked against the code at bdece7ce, v0.424.0, and again at v0.425 as it was folded in):
+- SKILL.md:
+  - a `fight` foe stands at its kind's level, not its region's;
+  - a wild patch also answers E since v0.424;
+  - the 0.4 s E wait counts play time, not commands;
+  - the hero walks about six cells a second, and E waits until `cell` is beside the thing;
+  - a caption that clears while still typing is a bug;
+  - the don't-report list gains forest ground, screens that open with nothing chosen (the bounty board is not one: the lesson as written listed it), the killing blow's float, and villagers in the way;
+  - the Focus checks gain flag setters, naming rules checked against the data, reachable quest presets, and motions finer than a look's grain;
+  - the models line records Opus on all five pages.
+- players/fighter.md: the foe's level, the shooter's line, the killing blow's float, and a route starting with the crab, the skeleton and the slime.
+- players/menus.md: screens that open with nothing chosen, and a route starting with the skills preset, Vex, Salvage and Craft.
+- players/newcomer.md: the gap after two outside quests, patches picked with E, and the marsh's camps since v0.424.
+- players/explorer.md: the route's leftovers and a rim cell that works, forest ground, and reading `hp` and `foes` at the first look.
+- players/french.md: the route's leftovers, and captions timed with 0.15 s polls.
+- triage.md: a summary observation that costs nothing is neither held nor dropped.
+- Not changed yet:
+  - pixelheim-playtest.js: the Build step keeps the Mac awake (`caffeinate`) and frees the run's ports (carried over from 2026-12-01); the Focus step gets the new checks, and loses "a crop" at line 105 (carried over from 2026-12-01); OTHER maps fable to opus.
+
 ### 2026-12-01-opus, v0.421.0 (the eighth run: a focus on v0.417 to v0.421, three players on Opus)
 
 **Players:** the newcomer, the explorer and the French reader ran on Opus, with 70 looks each and no comparison. The Fable run of all five players, earlier the same evening, was lost to the usage limit in its first minute (the entry below). Opus stood in through the workflow's `model` option. The focus covered v0.417 to v0.421, split by player, and the players also judged v0.409 to v0.416's fixes when they met them on their routes. The Focus step made 33 corrections, each with a file:line. Two points belonged to Tom, not to any player:
@@ -900,10 +1097,17 @@ Triage and the 6 replays ran on Opus, and filing ran on Sonnet.
 - The Focus step checks levels, `--at` props, float triggers and a settled camera: folded into `SKILL.md` and `.claude/workflows/pixelheim-playtest.js`.
 - A lesson's claim about the game is checked against the code before it is folded into a page: folded into this page's intro.
 - A run needs its model to itself (no ticket workflow and no `claude -p` on the same model and account; fewer players when the model is short), and stops when no player returned (2026-12-01): folded into `SKILL.md` and `.claude/workflows/pixelheim-playtest.js`.
-- After a talk, wait 0.5 s before E; a wild patch is walked over; the Next line fades in a fight and never sends a hero back; a foe at bay chases (2026-12-01): folded into `SKILL.md`.
+- After a talk, wait 0.5 s before E; a wild patch is walked over or picked with E (v0.424); the Next line fades in a fight and never sends a hero back; a foe at bay chases (2026-12-01): folded into `SKILL.md`.
 - A focus judges no fault in a crop, spreads wind looks across a gust, names the look-alike that stays, puts each correction in every line that carries the point, takes words from the line that draws them, and gives cells rather than hold times: folded into `SKILL.md`; `.claude/workflows/pixelheim-playtest.js`'s Focus step doesn't carry it yet.
 - E in the opening jumps to the next caption: folded into `SKILL.md`.
 - Summary verdicts are not drops: folded into `triage.md`.
 - Opus stands in for Fable when Fable is out: folded into `SKILL.md`.
 - The explorer and the French reader reach a dungeon's lower floors by map id: folded into `players/explorer.md` and `players/french.md`.
 - The workflow frees its ports before Play, and a comparison sets Fable against Opus: in force, `.claude/workflows/pixelheim-playtest.js` doesn't carry them yet.
+- The `fight` foe stands at its kind's level; a killing blow's float shows the blow's strength; a shooter closes in and bites (2026-12-02): folded into `SKILL.md` and `players/fighter.md`.
+- The E wait counts play time, not commands; the hero walks six cells a second, so E waits until `cell` is beside the thing: folded into `SKILL.md`.
+- Forest ground is walked; a talk's answers and a ledger's rows open with nothing chosen (the bounty board opens on its first notice); a blocked step beside a villager is the villager: folded into `SKILL.md` and `players/menus.md`.
+- A caption that clears while still typing is cut (PIX-594): folded into `SKILL.md` and `players/french.md`.
+- A focus traces a flag to its setters, checks a naming rule against its data, gives quest presets that play can reach, and leaves a motion finer than a look's grain to Tom: folded into `SKILL.md`; `.claude/workflows/pixelheim-playtest.js`'s Focus step doesn't carry it yet.
+- A summary observation that costs nothing is neither held nor dropped: folded into `triage.md`.
+- The workflow keeps the Mac awake for the run: in force, `.claude/workflows/pixelheim-playtest.js` doesn't carry it yet.

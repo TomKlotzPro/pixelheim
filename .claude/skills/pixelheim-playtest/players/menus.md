@@ -14,7 +14,7 @@ Then one session per preset, for what the plain launch doesn't reach. Stop each 
 
 ## Route
 
-Every item the last runs left was reached on 2026-11-27. Start with Reduce motion judged in play: by day at town 30,12, `wait:1`, then two looks a second apart at the GOODS sign, with Reduce motion off and then on (it sways, then hangs still).
+On 2026-12-02 Reduce motion was judged in play (the GOODS sign at town 30,12: 558 px changed with it off, 0 with it on). Start with what that run left: the skills preset (`--role mage --level 10 --flags skills`), Vex (`--map town_alchemist --flags shop`), and a counter's Salvage and Craft tabs. Spend every look.
 
 1. **The title's menu**: every entry. Go in and come back out with Esc.
 2. **Options**: change every setting and change it back, Language too (it reloads the game). Skip Fullscreen, since the headless browser shows nothing of it. Rebind one key, use the new key in the game, then set it back. Try Reduce motion on, then off.
@@ -31,7 +31,7 @@ The dock (its Menu button and how it is drawn) is out of your route. Each of its
 
 - **Every screen opens with its key and closes** with that key and with Esc.
 - **One key, one screen.** Esc closing a screen must not also open the pause menu behind it. E closing a conversation must not open it again.
-- **The focus.** Something is always chosen and you can see what. W/S and the arrows reach every entry, with no entry you can't reach and no dead end. A list whose focus doesn't wrap while the others do is a finding.
+- **The focus.** Something is always chosen and you can see what, except on the screens that open with nothing chosen, so that a stray E acts on nothing: a talk's answers, where E waits until W or S has chosen one (PIX-215), and the ledger screens (Village projects, the bank, a home, Stats), where the first E, W or S only chooses a row (PIX-486). The bounty board opens on its first notice. W/S and the arrows reach every entry, with no entry you can't reach and no dead end. A list whose focus doesn't wrap while the others do is a finding.
 - **The footer tells the truth.** Each key it shows does what it says.
 - **Nothing overlaps or spills** out of its page: tabs, lists, buttons, footers.
 - **Settings take effect** and are still set after you leave the screen.
