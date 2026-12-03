@@ -146,4 +146,4 @@ static func _asked(quest: Dictionary, progression: ProgressionState, settlement:
 	if objective["kind"] == "deliverTo":
 		return asked
 	var where := Quests.where(quest, Town.done_projects(settlement))
-	return asked + ("  " + where if where != "" else "")
+	return asked + (" " + where if where != "" else "")

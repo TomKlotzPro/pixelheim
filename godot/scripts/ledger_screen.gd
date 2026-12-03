@@ -128,8 +128,12 @@ func _verb() -> String:
 	return Text.t("do it")
 
 
-## The keys along the bottom: E only while it does something.
+## The keys along the bottom: E only while it does something, and nothing
+## to choose or do on an empty list (PIX-601: the empty bounty board offered
+## "W S choose" and "E where").
 func _footer() -> String:
+	if rows.is_empty():
+		return "Esc  close"
 	var verb := _verb()
 	return "{key:move_up}/{key:move_down}  choose      " + ("{key:interact}  " + verb + "      " if verb != "" else "") + "Esc  close"
 

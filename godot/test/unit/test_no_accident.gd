@@ -121,6 +121,19 @@ func test_a_ledger_opens_with_no_row_chosen() -> void:
 	GameState.pack.gold = kept
 
 
+## PIX-601: the empty bounty board's footer offered "W S choose" and
+## "E where" over "No notices yet"; with no row there is only Esc.
+func test_an_empty_ledger_offers_only_esc() -> void:
+	var empty: LedgerScreen = LedgerScreen.new()
+	add_child_autofree(empty)
+	assert_true(empty.rows.is_empty())
+	assert_eq(empty._footer(), "Esc  close")
+	var bank: LedgerScreen = BankScreen.new()
+	add_child_autofree(bank)
+	assert_false(bank.rows.is_empty())
+	assert_string_contains(bank._footer(), "choose", "a list to choose from says so")
+
+
 func test_morvaxs_question_waits_for_an_arrow() -> void:
 	var ask: Screen = ThroneScreen.new()
 	add_child_autofree(ask)

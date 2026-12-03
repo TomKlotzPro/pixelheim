@@ -161,3 +161,13 @@ func test_a_step_that_is_a_sentence_drops_its_stop_before_the_place() -> void:
 	lead["place"] = ""
 	lead["progress"] = ""
 	assert_eq(Bearing.line(lead), "Hand it in to Bram.", "alone, it keeps it")
+
+
+## PIX-601: "(Odile the Goose-girl, The Ashenreach)  In the hollow..." -
+## who asked and where to look are one space apart, in every quest's word.
+func test_a_quests_word_has_no_double_space() -> void:
+	for quest: Dictionary in Quests.all():
+		if Letters.is_letter(quest):
+			continue
+		var asked := Journal._asked(quest, state.progression, state.settlement)
+		assert_false("  " in asked, "%s: %s" % [quest["id"], asked])

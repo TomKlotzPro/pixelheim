@@ -503,3 +503,73 @@ func test_the_legend_names_hessas_shrine() -> void:
 	var words: Array = screen.legend.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
 	assert_has(words, "Hessa's shrine")
 	assert_does_not_have(words, "Forgetting")
+
+
+## PIX-601: the goal's way off the Ashenreach's page, on its last row,
+## stood half under the frame. A diamond stands whole on the page, its dark
+## rim too, wherever its cell.
+func test_a_diamond_at_the_pages_edge_stands_whole_on_it() -> void:
+	var opened := _open("overworld")
+	var painting: MapScreen.Painting = (opened[0] as MapScreen).painting
+	var page := Rect2(Vector2.ZERO, painting.custom_minimum_size)
+	for size: float in [painting._mark() + 6.0, painting._mark() + MapScreen.Painting.STORY_GROW]:
+		for cell: Vector2i in [Vector2i.ZERO, painting.cells - Vector2i.ONE, Vector2i(0, painting.cells.y - 1)]:
+			var box := Rect2(painting._diamond_at(cell, size), Vector2.ZERO).grow(floorf(size / 2.0) + 3.0)
+			assert_true(page.encloses(box), "%s px at %s: %s inside %s" % [size, cell, box, page])
+	assert_eq(painting._diamond_at(painting.cells / 2, 10.0), painting._center(painting.cells / 2), "in the middle, on its cell")
+	(opened[0] as MapScreen).close()
+
+
+## PIX-601: the Ashenreach's page opened from Saltmere wrote « The
+## Whispering Forest » across the village's block. No name lies on it, from
+## any map, in English and in French.
+func test_no_name_lies_on_the_villages_block() -> void:
+	for lang: String in ["en", "fr"]:
+		Text.apply(lang)
+		for from: String in ["saltmere", "overworld", "mirefen"]:
+			var opened := _open(from)
+			var screen: MapScreen = opened[0]
+			for turn in 3:
+				var painting: MapScreen.Painting = screen.painting
+				if not painting.village.is_empty():
+					var block := painting.village_box()
+					assert_true(block.has_area())
+					for plate: Rect2 in painting.label_boxes():
+						assert_false(plate.intersects(block), "%s, from %s: a name over the village at %s" % [lang, from, plate])
+				_key(screen, KEY_D)
+			screen.close()
+			await wait_process_frames(1)
+	Text.apply("en")
+
+
+## A villager as the map reads one: who, where, and in the group.
+class Giver extends Npc:
+	func _ready() -> void:
+		add_to_group("npcs")
+		process_mode = Node.PROCESS_MODE_DISABLED
+
+
+## PIX-601: with Quest markers off in Options, the map still marked Wren's
+## ask in green and its legend still said "Quest". Off, neither shows, as
+## over their heads; on, both.
+func test_quest_marks_off_leave_the_givers_off_the_map() -> void:
+	var marks := GameState.settings.quest_marks
+	var opened := _open("town")
+	var world: Node = opened[1]
+	(opened[0] as MapScreen).close()
+	var bram := Giver.new()
+	bram.data = {"id": "villager_bram"}
+	bram.position = Vector2(20, 30) * 16.0
+	world.add_child(bram)
+	for on: bool in [true, false]:
+		GameState.settings.quest_marks = on
+		var screen: MapScreen = MapScreen.new()
+		screen.world = world
+		world.add_child(screen)
+		await wait_process_frames(2)
+		var words: Array = screen.legend.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
+		assert_eq(MapScreen.Painting.givers(world).is_empty(), not on, "Bram's ask marked: %s" % on)
+		assert_eq("Quest" in words, on, "the legend's Quest: %s" % on)
+		screen.close()
+		await wait_process_frames(1)
+	GameState.settings.quest_marks = marks

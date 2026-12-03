@@ -176,6 +176,7 @@ func test_ready_says_so_at_the_top_and_on_its_row() -> void:
 	var labels: Array = screen.now_box.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
 	assert_true(Text.t("READY") in labels, "READY at the top")
 	assert_string_starts_with(screen.now_step.text, "Hand it in to", "and to whom")
+	assert_false(screen.now_step.text.ends_with("."), "no full stop before the place (PIX-601)")
 	var row: Control = screen.cards[_row_of("cheese_run")]["card"]
 	var on_row: Array = row.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
 	assert_true(Text.t("READY") in on_row, "and on its row")
@@ -310,14 +311,22 @@ func test_q_closes_it() -> void:
 	assert_true(screen.is_queued_for_deletion(), "its own key closes it")
 
 
-## PIX-567: one quest done is no "1 quests".
+## PIX-567: one quest done is no "1 quests". PIX-601: a plain list in the
+## order done ("the latest First Catch, The Saltmere Mermaid" named the
+## first as the latest), set apart from the last group's rows.
 func test_one_quest_done_is_said_as_one() -> void:
 	GameState.progression.quests["slime_trouble"]["done"] = true
 	_open()
 	var words: Array = screen.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
-	assert_has(words, "Done: 1 quest, Slime Trouble.")
+	assert_has(words, "Done: 1 quest: Slime Trouble.")
 	GameState.progression.quests["cheese_run"]["done"] = true
 	screen.queue_free()
 	_open()
 	words = screen.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
-	assert_has(words, "Done: 2 quests, the latest Slime Trouble, The Cheese Run.")
+	assert_has(words, "Done: 2 quests: Slime Trouble, The Cheese Run.")
+	var done: Label = screen.find_children("*", "Label", true, false).filter(func(label: Label) -> bool: return label.text.begins_with("Done:"))[0]
+	var row := done as Control
+	while not row.get_parent() is VBoxContainer:
+		row = row.get_parent()
+	var before := row.get_parent().get_child(row.get_index() - 1) as Control
+	assert_false(before is Label or before is Container, "a gap above it, not the last group's row or note")
