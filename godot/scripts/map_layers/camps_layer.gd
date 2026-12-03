@@ -51,8 +51,14 @@ const POST_HOUSE_FOOT := Rect2(2, 5, 28, 11)
 ## A two-cell tent's (a pack's, Sela's): its cells whole, top to bottom, so
 ## the hero stops above its slopes, not behind its peak (PIX-601: from the
 ## north the hero stood with their legs behind Sela's peak, and read as
-## standing on it). Its foot still sorts it at its cells' bottom.
-const TENT_BLOCK := Rect2(2, 0, 28, 16)
+## standing on it), and TENT_STEP px on into the row below (PIX-602: pressed
+## against it from the south the hero's head covered its doorway, 11 of its
+## 13 rows; they now stop a step off its hem and half of it shows over
+## them). No further: a body standing on a cell's middle, as the pack's foes
+## start in that row, keeps its feet (10x8 about y 8) clear of the step, and
+## one walking along the row slides under it. It sorts at the step's foot.
+const TENT_STEP := 4
+const TENT_BLOCK := Rect2(2, 0, 28, 16 + TENT_STEP)
 ## Where a camp's pieces may stand around its home, best first: behind it,
 ## then beside, then in front (the pack itself takes the home and its sides).
 const CAMP_RING := [

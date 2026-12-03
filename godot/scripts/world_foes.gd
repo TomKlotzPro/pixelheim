@@ -595,6 +595,16 @@ func about() -> bool:
 	return false
 
 
+## Every label over a foe's head that shows now, in the world
+## (EnemyDrawing.labels): the HUD's card stands clear of them.
+func labels() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for enemy: Enemy in get_tree().get_nodes_in_group("mobs"):
+		if not enemy.dying and not enemy.is_queued_for_deletion():
+			out.append_array(enemy.drawing.labels())
+	return out
+
+
 ## The boss or named monster hunting the hero now, or null: while one is,
 ## there's no leaving the place (PIX-232).
 func boss_hunting() -> Node:

@@ -2569,6 +2569,10 @@ msgid "A phone starts with large text, which now reaches the shops' and ledgers'
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A place's name card opens clear of foes' names and levels, and a tent's door shows over the hero pressed against it from below"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A place's name opens away from the hero and waits for the end of a fight; the dawn's and the tour's hints have a plate to stand on"
 msgstr ""
 
@@ -5789,6 +5793,10 @@ msgid "Over the Bog"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Over the Line"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Overture"
 msgstr ""
 
@@ -7590,6 +7598,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The ash fields look burnt: pale ash and char, cracks, and cinders that glow and flare now and then, brightest at night"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The ash's burn runs on across a map's line, so the Reach meets the Mirefen without a ruled edge"
 msgstr ""
 
 #: assets/data/changelog.json

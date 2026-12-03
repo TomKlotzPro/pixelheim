@@ -334,7 +334,7 @@ func _stand_clear(card: Control) -> void:
 ## The card up keeps off the hero (PIX-571: « Pixelheim », placed as the
 ## town was entered and before the camera had come to the hero, stood on
 ## them at the gate): each frame, moved only once the hero's figure meets
-## it, so it never drifts about.
+## it, or a foe's label does, so it never drifts about.
 func update_card() -> void:
 	# A fight begun under a place's card takes it down, unnoted, so the first
 	# step once it is over names the place (PIX-601: « The Whispering Forest »
@@ -343,13 +343,21 @@ func update_card() -> void:
 		place_was = _place_before[0]
 		place_shown = _place_before[1]
 		_drop_place_card()
-	if card_up() and world.player != null and _card.get_rect().grow(6.0).intersects(hero_on_screen()):
+	if not card_up():
+		return
+	var plate := _card.get_rect().grow(6.0)
+	# Off a foe's label too (PIX-602), but only out of a fight: in one the
+	# foes run about, and the card would be moved about by them.
+	var on_label := world.foes != null and not world.foes.in_fight() and _foe_labels().any(func(label: Rect2) -> bool: return plate.intersects(label))
+	if on_label or (world.player != null and plate.intersects(hero_on_screen())):
 		_stand_clear(_card)
 
 
 ## What a title card stands clear of, on the screen: the boss bar while it
-## shows, how far what rises over the world may yet go (WorldFx.reach) and
-## the hero.
+## shows, how far what rises over the world may yet go (WorldFx.reach), the
+## hero, and the foes' level tags and names (PIX-602: « The Whispering
+## Forest » stood on Old Greymaw's name, idle in his lair, for its three
+## seconds, and on a pack's tags by its camp).
 func _card_clear_of() -> Array[Rect2]:
 	var taken: Array[Rect2] = []
 	if boss_bar.following():
@@ -359,7 +367,17 @@ func _card_clear_of() -> Array[Rect2]:
 			taken.append(to_screen(rect))
 	if world.player != null:
 		taken.append(hero_on_screen())
+	taken.append_array(_foe_labels())
 	return taken
+
+
+## The foes' labels showing (Foes.labels), on the screen.
+func _foe_labels() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	if world.foes != null:
+		for label: Rect2 in world.foes.labels():
+			out.append(to_screen(label))
+	return out
 
 
 ## The HUD's plates at the top where they stand over the world, for what
