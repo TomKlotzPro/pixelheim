@@ -245,6 +245,45 @@ func test_a_line_passed_with_e_stops_at_the_roll() -> void:
 	get_tree().paused = false
 
 
+## PIX-594: the holds are written for the English lines, and a longer one
+## (French's, mostly) was cleared while it typed, or lost with the scene.
+func test_a_line_longer_than_its_hold_is_typed_and_read_before_what_follows() -> void:
+	var long := "The ladle, the ingot, the shield, the lantern and the promise. ".repeat(3)
+	var needs := long.length() * Cutscene.TYPE_S + Cutscene.WHOLE_S
+	assert_gt(needs, 7.0, "a line that types for longer than its hold")
+	assert_eq(Cutscene.line_seconds(long, 3.0), needs, "it stays until it is typed and read")
+	assert_eq(Cutscene.line_seconds("Short.", 3.0), 3.0, "a short one keeps its hold")
+	var scene := Cutscene.new()
+	scene.scene_id = "none"
+	get_tree().root.add_child(scene)
+	var ended: Array[bool] = []
+	scene.on_done = func() -> void: ended.append(true)
+	scene.steps = [
+		{"kind": "caption", "text": long, "hold": 3.0, "t": 0.0},
+		{"kind": "caption", "text": "Two.", "hold": 3.0, "t": 4.0},
+		{"kind": "wait", "seconds": 0.0, "t": 5.0},
+	]
+	for frame in 3:
+		await get_tree().process_frame
+	scene.clock = 5.5
+	for frame in 3:
+		await get_tree().process_frame
+	assert_eq(scene.caption.text, long, "still up past its hold, and past the next line's second")
+	scene.clock = needs + 0.1
+	for frame in 3:
+		await get_tree().process_frame
+	assert_eq(scene.caption.text, "Two.", "the next line comes when it was read")
+	scene.clock = needs + 2.0
+	for frame in 3:
+		await get_tree().process_frame
+	assert_eq([scene.caption.text, ended], ["Two.", []], "and the scene doesn't end on a line come late")
+	scene.clock = needs + 3.2
+	for frame in 3:
+		await get_tree().process_frame
+	assert_eq(ended, [true], "it ends once that line had its time")
+	get_tree().paused = false
+
+
 func test_the_cues_are_here_as_themes_of_their_own() -> void:
 	for theme: String in ["dream", "dream_deep", "collar", "vault", "ending", "ending_rest"]:
 		assert_true(Sound._doc["themes"].has(theme), "%s: the game's own stand-in, should the pack never come" % theme)

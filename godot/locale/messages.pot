@@ -2621,6 +2621,10 @@ msgid "A roll leaves a short trail of fading ghosts along its path"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A roll passes through a foe instead of carrying it ahead, a foe far weaker than the hero gives up the chase, and the Reach's north rim turns from green pines to snowy ones without a ruled line"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A save file edited by hand with a wrong value reads as damaged instead of loading half a hero"
 msgstr ""
 
@@ -2649,6 +2653,10 @@ msgid "A shadow is never pitch black, and what stands keeps its light on the sid
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A side story's answer is said in its teller's own words before the Quest complete plate, and a one-item goal counts 0/1 until it is met"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A skeleton falls to a pile of bones and rises once, unless you strike the pile"
 msgstr ""
 
@@ -2674,6 +2682,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A stairwell in each room goes down to the cave, and going into the dark is a choice: the stair asks first"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A story's captions stay until they have typed out and stood whole, in every language"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6157,6 +6169,10 @@ msgid "Rent and the bank's interest still come by the day, so with longer days t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Resting in Sela's tent says so, until the inn is rebuilt"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Ridges no longer look like straight planters: their crowns are ragged, with pines and rocks stepping out along the rim"
 msgstr ""
 
@@ -8798,6 +8814,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Who Has Work"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Whole Lines"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -21394,6 +21414,10 @@ msgstr ""
 
 #: scripts/state/upkeep.gd
 msgid "You sleep at the inn and wake at dawn, fully restored. -%d gold."
+msgstr ""
+
+#: scripts/state/upkeep.gd
+msgid "You sleep in Sela's tent and wake at dawn, fully restored. -%d gold."
 msgstr ""
 
 #: scripts/state/upkeep.gd

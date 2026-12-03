@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.426.0",
+      "date": "2026-12-03",
+      "codename": "Whole Lines",
+      "notes": [
+        "A story's captions stay until they have typed out and stood whole, in every language",
+        "A side story's answer is said in its teller's own words before the Quest complete plate, and a one-item goal counts 0/1 until it is met",
+        "Resting in Sela's tent says so, until the inn is rebuilt",
+        "A roll passes through a foe instead of carrying it ahead, a foe far weaker than the hero gives up the chase, and the Reach's north rim turns from green pines to snowy ones without a ruled line"
+      ]
+    },
+    {
       "version": "0.425.0",
       "date": "2026-12-02",
       "codename": "Laid Stone",

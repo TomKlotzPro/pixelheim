@@ -34,7 +34,7 @@ func test_each_answer_pays_its_own_way_and_is_remembered() -> void:
 	var gold: int = state.pack.gold
 	var line: String = state.questing.choose("fenwick_locket", "spare")
 	assert_string_contains(line, "Quest complete")
-	assert_string_contains(line, "north stair")
+	assert_false("north stair" in line, "his reply is the talk's last line, not the plate's (PIX-600)")
 	assert_eq(state.pack.gold, gold + 50)
 	assert_eq(int(state.pack.items.get("fenwicks_locket", 0)), 0, "the locket goes back to Fenwick")
 	assert_eq(state.progression.quests["fenwick_locket"]["choice"], "spare")

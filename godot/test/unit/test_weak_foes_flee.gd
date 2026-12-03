@@ -140,6 +140,15 @@ func test_cornered_it_turns() -> void:
 	assert_eq(Packs.flight_step(map, "forest", _center(5, 3), _center(3, 3)), Vector2i.ZERO, "nowhere left to run")
 
 
+## PIX-597: nowhere left to run is a corner only with the hero close.
+func test_it_turns_only_on_a_hero_within_three_cells() -> void:
+	assert_eq(int(Packs.rules()["bayTiles"]), 3)
+	assert_lt(float(Packs.rules()["bayTiles"]), float(Packs.rules()["noticeTiles"]), "nearer than it takes fright from")
+	var at := Vector2(100, 100)
+	assert_true(Packs.cornered_by(at, at + Vector2(3 * TILE, 0)))
+	assert_false(Packs.cornered_by(at, at + Vector2(3 * TILE + 1, 0)), "a pocket six cells from the hero is no corner")
+
+
 func test_far_enough_it_calms_down() -> void:
 	assert_eq(int(Packs.rules()["calmTiles"]), 8)
 	var at := Vector2(100, 100)

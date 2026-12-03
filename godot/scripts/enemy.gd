@@ -182,6 +182,9 @@ var knock_left := 0.0
 ## Turned on the hero from flight, cornered or struck (PIX-251): it fights
 ## where it stands, so the leash to its home lets go until the fight is over.
 var at_bay := false
+## At bay because it was cornered, not struck (PIX-597): it runs again once
+## the hero backs off (_runs_again).
+var cornered := false
 ## A mimic just burst from its chest (PIX-251): it bites what woke it and
 ## never runs, until it is home again.
 var woken := false
@@ -378,7 +381,7 @@ func _physics_process(delta: float) -> void:
 				enter(EnemyState.HOMEWARD)
 			elif _lets_go(delta):
 				enter(EnemyState.HOMEWARD)
-			else:
+			elif not _runs_again(to_player):
 				_chase(aim, delta)
 		EnemyState.CAST, EnemyState.PILE:
 			velocity = Vector2.ZERO
@@ -410,7 +413,7 @@ func _physics_process(delta: float) -> void:
 	var shove := _shove(delta)
 	velocity += shove
 	var from := global_position
-	move_and_slide()
+	_move()
 	_hold_off(from)
 	if shove != Vector2.ZERO:
 		# Shoved, it still faces (and walks) the way it meant to.
@@ -548,7 +551,8 @@ func _end_flinch() -> void:
 
 ## Away from the hero a cell at a time over open ground (Packs.flight_step);
 ## a body in the way (a packmate, the hero) shuts that cell and it tries
-## another; with nowhere left to run, it turns and fights.
+## another; with nowhere left to run, it turns and fights a hero come close
+## (Packs.cornered_by).
 func _flee(to_player: Vector2) -> void:
 	var here := Vector2i((global_position / Packs.TILE).floor())
 	if here != _fled_from:
@@ -563,10 +567,30 @@ func _flee(to_player: Vector2) -> void:
 		stuck_for = 0.0
 	_step = Packs.flight_step(world.map, region, global_position, global_position + to_player, _taken)
 	if _step == Vector2i.ZERO:
-		at_bay = true
-		notice()
+		# Only a hero come close corners it (PIX-597): from one far off it
+		# cowers where it is, and looks again as they move.
+		if Packs.cornered_by(global_position, global_position + to_player):
+			at_bay = true
+			cornered = true
+			notice()
+		else:
+			velocity = Vector2.ZERO
+			facing = Gait.dir_of(to_player)
 		return
 	velocity = (Packs.middle(here + _step) - global_position).normalized() * FLEE_SPEED
+
+
+## At bay in a corner, it runs again once the hero has backed off (PIX-597:
+## it hunted them for good, its leash its own place), never out of a bite it
+## has told, and as one frightened does, hunting no more. One struck as it
+## ran fights on.
+func _runs_again(to_player: Vector2) -> bool:
+	if not cornered or tell_left >= 0 or Packs.cornered_by(global_position, global_position + to_player):
+		return false
+	at_bay = false
+	hunting = false
+	run_off()
+	return true
 
 
 ## Whether `fighter` runs from a hero of `hero_level` instead of fighting
@@ -632,6 +656,20 @@ func _keep_off(to_player: Vector2, delta: float) -> void:
 	velocity -= toward * closing
 	if velocity.length() <= 1.0:
 		facing = Gait.steer(facing, to_player)
+
+
+## Its move for the tick. A hero rolling through it is no body to it
+## (PIX-596): the hero's slide passes through it (player.gd's _slide), and
+## its own then pushed it out of the hero's body, tick after tick, the way
+## the roll went - an orc standing idle was carried two cells ahead.
+func _move() -> void:
+	var hero: Player = world.player
+	var rolled := hero.dodging
+	if rolled:
+		add_collision_exception_with(hero)
+	move_and_slide()
+	if rolled:
+		remove_collision_exception_with(hero)
 
 
 ## However its move went (PIX-458) - a slide along a wall, or its pack
@@ -839,6 +877,7 @@ func enter(to: int) -> bool:
 			# is (PIX-251), the fright's cue and its start back cut short.
 			if to == EnemyState.CHASE:
 				at_bay = true
+				cornered = false
 				drawing.hide_fright()
 				_end_flinch()
 	_state = to
@@ -872,6 +911,7 @@ func enter(to: int) -> bool:
 			aim_left = -1.0
 			hunting = false
 			at_bay = false
+			cornered = false
 			tell_left = -1.0
 			_fresh_hunt()
 		EnemyState.FLEE:
