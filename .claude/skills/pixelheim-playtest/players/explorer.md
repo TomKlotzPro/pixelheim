@@ -2,7 +2,7 @@
 
 **Goal:** walk where few players look closely and find what's broken in the world itself. Seams, holes, wrong layering, places the hero walks through or gets stuck on. The bridge-foot glitch in front of the village (fixed in v0.319) is the kind of thing to find.
 
-**Start:** one session per place, each with a level 10 hero standing there, so the wild doesn't kill you while you look. For example `--role warrior --level 10 --map overworld --at 93,33`, or `--map town --at 40,4` for the village gate. Add `--flags night` for the night, or `--flags "--town-tier 0"` for the village in its ashes. Stop each session before starting the next.
+**Start:** one session per place, each with a level 10 hero standing there, so the wild doesn't kill you while you look. For example `--role warrior --level 10 --map overworld --at 93,33`, or `--map town --at 40,4` for the village gate. Add `--flags night` for the night, or `--flags "--town-tier 0"` for the village in its ashes. Stop each session before starting the next. Read `hp` and `foes` in `start`'s state: play runs while the maps beside are stitched (10.6 s at the jetty by night), and a foe may already have struck you.
 
 Dungeons by id, at floor 1's way in: `--map cellars --at 4,27` (reached from the Greyhold keep), `--map shafts --at 4,28` (its way in is at blackiron 26,4), `--map seacave --at 5,25`, `--map icecave --at 4,25` (reached from the Frostgate's observatory). Floor 1's stairs down stand at cellars 40,2, shafts 38,3, icecave 38,2 and seacave 35,3: start one cell below (`--at 40,3`) and walk up. Floors 2 and 3 by map id (depths.json): `cellars_crypt` and `cellars_hall`, `shafts_gallery` and `shafts_blackseam`, `seacave_galleries` and `seacave_grotto`, `icecave_lake` and `icecave_glass`. A drawn floor boots at its own spawn with no `--at`; a planned one (crypt, gallery, galleries) takes `--at 3,9`, where its stair up leaves you (flows `cellars-down`, `shafts-down`, `cave-down`). Use level 20 in the ice cave: its Yetis are Lv 10 and hunt a level-10 hero. A harness hero with no `fight` can be hurt by wild foes, so a level 10 hero is what keeps you standing.
 
@@ -12,7 +12,7 @@ Give `--at` an open cell. On a solid one (overworld 2,2), the harness shoves the
 
 ## Route
 
-Begin with what 2026-12-01 left: floors 2 and 3 of a dungeon, by map id; the Reach's rim where no map lies beyond (open ground near it is rare: the jetty's head at saltmere 31,31 is two rows from the edge, and Blackiron's ash reaches column 2 at blackiron 2,11); a flame-barred doorway seen up close (`--map town --at 30,11 --flags "--prologue 8"`: a burning home's door, where a walk up stops below it, flow `ash-home-barred`); Greyhold's banners, come at from the south, where the Next plate doesn't hide them; and the burnt steads whose doors are at overworld 32,24 and 71,23. Then a map's edges, and any other place the last entry in `lessons.md` says nobody reached. After that, pick until you have five or six places, about 12 looks each, rather than many short visits:
+Begin with what 2026-12-02 left: a flame-barred doorway seen up close (`--map town --at 30,11 --flags "--prologue 8"`: a burning home's door, where a walk up stops below it, flow `ash-home-barred`; the third run running); Greyhold's banners, come at from the south, where the Next plate doesn't hide them; the burnt steads whose doors are at overworld 32,24 and 71,23; a dungeon's floor 3, by map id; and a whole river bank. The Reach's north rim shows from the road at the mountain gate's foot, overworld 48,7: cells 50,2 and 57,4 are ridge cells, and the harness shoves the hero off them. Then a map's edges, and any other place the last entry in `lessons.md` says nobody reached. After that, pick until you have five or six places, about 12 looks each, rather than many short visits:
 
 - **The village and its gate**: the bridge, the river banks, the walls, the gate out to the overworld.
 - **The lines between maps**, which you walk over with no door:
@@ -30,7 +30,7 @@ Begin with what 2026-12-01 left: floors 2 and 3 of a dungeon, by map id; the Rea
 
 ## Check
 
-- **Walking.** Does the hero walk through a wall, a house, a tree, a fence or water? Get stuck on nothing? Can they reach a place that looks open, and are they stopped where it looks closed?
+- **Walking.** Does the hero walk through a wall, a house, a tree, a fence or water? (The woods' ground is walked under its canopy: world_tiles.gd:11.) Get stuck on nothing? Can they reach a place that looks open, and are they stopped where it looks closed?
 - **Layering.** Is the hero drawn in front of something they should stand behind, such as a roof, a treetop or an arch? Or behind something they should be in front of?
 - **Seams.** At a line between maps, or where a road, a river or a bank meets grass: a hard line, a jump in colour, a gap, a black band, a tile that repeats in a grid.
 - **Doors.** You should arrive facing out, on open ground, not inside a wall. The room should fit the house you went into.

@@ -13,7 +13,7 @@ Quote the words from `look`'s `text` and `hud` when they show them, so the quote
 
 ## Route
 
-Start with what 2026-12-01 left: Iva and Wren (`start --lang fr --role warrior --map town --flags "--settlers iva,wren"`), the bounty board, empty until a named monster has fallen (`--map town --at 43,22 --flags "--hunted tidecaller,seam_warden"`, then `keys "w, e"`: flow `bounty`), and a dungeon's floors 2 and 3 by map id (`players/explorer.md`).
+Start with what 2026-12-02 left: Iva and Wren (`start --lang fr --role warrior --map town --flags "--settlers iva,wren"`, the second run running), a dungeon's floors 2 and 3 by map id (`players/explorer.md`), hero creation, and a plain « NIVEAU SUPÉRIEUR ».
 
 1. **The title and its menu**, then the options screen.
 2. **The opening scene**: New Game plays it before hero creation. Read every caption.
@@ -25,6 +25,7 @@ Start with what 2026-12-01 left: Iva and Wren (`start --lang fr --role warrior -
 ## Check
 
 - **Floats and ranks.** « esquivé » floats only when a blow lands during the roll: roll into the foe or against a wall, since a roll away on open ground leaves the blow's reach and shows nothing. « Interrompu ! » floats when a stun takes hold during a foe's tell: `--role warrior --level 5 --flags "fight --foe orc"`, then « Coup de bouclier » (key 2) while `foes[].mode` reads `bite`; it stuns about one time in two. Each role's second rank bears the role's own name (« Guerrier », « Mage »), as in English. Villagers wander: walk to one with a loop that reads `npcs` and taps toward them before E.
+- **Captions.** Time each one with 0.15 s polls (as french-opus/detect.py did on 2026-12-02). A caption that clears while `text` still ends in `[still typing]` is cut (PIX-594).
 - **Words only.** Colours, greyed rows and the way through a map belong to the other players.
 - **Text that doesn't fit**: cut off, running out of its frame or button, overlapping other text. French runs about a third longer than English.
 - **English left over**: any English word on a French screen, apart from names.

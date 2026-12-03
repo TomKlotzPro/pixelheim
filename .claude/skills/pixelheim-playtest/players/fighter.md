@@ -11,7 +11,7 @@
 
 The trick foes' ids are their kinds' names: `--foe slime`, `wolf`, `goblin`, `skeleton`, `ghost`, `crab` (combat.json `tricks`), beside `orc`, `pirate_gunner` and `turncoat_bowman`. A foe six or more levels below the hero runs from it (combat.json `packs.fleeLevels` 6; an elite counts two levels more) and fights only when cornered or struck. Read its "Lv N" at the first look. The wolves (Lv 4), the slimes, the crab (Lv 3) and the sea cave's skeletons run from a level-10 hero, so fight them at level 5.
 
-The `fight` preset hands the fight over before its first swing (PIX-435): at the first look the foe is whole and where the flags put it, `--foe-distance 3` three cells off. Read `foes` at the first look: the first blow is yours. The `fight` foe takes its region's level (its plate's "Lv N"), so a foe above your level is meant to be hard.
+The `fight` preset hands the fight over before its first swing (PIX-435): at the first look the foe is whole and where the flags put it, `--foe-distance 3` three cells off. Read `foes` at the first look: the first blow is yours. The `fight` foe stands at its kind's level wherever it stands (the orc 5, Old Greymaw 5; an elite orc counts as 7 when it weighs running, and Greymaw never runs): read its plate's "Lv N". A foe above your level is meant to be hard.
 
 play.py makes every such fight real: the foe can hurt you. Never pass `kill` or `slay`.
 
@@ -19,14 +19,14 @@ play.py makes every such fight real: the foe can hurt you. Never pass `kill` or 
 
 ## Route
 
-The 2026-11-27 run played the paladin and the necromancer (a first on record), the mage and the rogue against a pack and a shooter, the ranger against an elite, crits, the rim and the fall at night. Start with what it left: a ghost that fades (`--foe ghost`) and a skill on it, the wolves' and goblins' tricks at level 5, the paladin against a shooter, and one role at level 20 (keys 5 and 6).
+The 2026-12-02 run played all seven roles, the ghost's fade with a skill on it, the wolves' and the goblin's tricks, the paladin against a shooter, a level 20 mage, two elite cleaves and the fall. Start with what it left, at level 5: the crab's guard (`--foe crab`), the skeleton's bone pile (`--foe skeleton`), the slime's split (`--foe slime`), then the sea cave's pool at 15,25.
 
 Play four roles, about 15 looks each: **warrior**, **ranger**, **mage**, **rogue**. If looks are left, add the cleric, paladin or necromancer. Use level 5 or 10 for each, so you have skills, and play one role at level 20: keys 5 and 6 hold the skills of levels 11 and 14, so a level 10 hero has nothing there. A melee role and the ranger each fight an elite: watch its cleave and roll through it once.
 
 For each role:
 1. **One plain foe**, such as an orc or a goblin: fight it close, then from as far as your weapon should reach.
 2. **A pack** (`fight pack --foe goblin`): do the foes spread round you, and can you get out?
-3. **A foe that shoots**: the Smuggler Gunner (`--foe pirate_gunner`) or the Turncoat Bowman (`--foe turncoat_bowman`). Does it keep its distance? Does it glow before it fires? Can you see its shot fly, and dodge it?
+3. **A foe that shoots**: the Smuggler Gunner (`--foe pirate_gunner`) or the Turncoat Bowman (`--foe turncoat_bowman`). It shoots from range, and once you are within its bite it closes in and bites: no foe backs off (enemy.gd:695, :621, PIX-451). Does it glow before it fires? Can you see its shot fly, and dodge it?
 4. **Your skills**: each one by its number key, at least once. Does it reach where it should, and cost what it says? And one skill against a trick: a faded ghost, a guarding crab's front, a bone pile.
 
 A small script that sends `keys` and prints the state (as fighter-fable's brawl.py, until.py and mode.py did on 2026-11-15) measures timings without spending looks.
@@ -34,7 +34,7 @@ A small script that sends `keys` and prints the state (as fighter-fable's brawl.
 ## Check
 
 - **Reach.** A sword, axe, hammer, dagger or fist lands on the cell in front and its two front corners (combat.json `reach`, a 90° arc), never two cells off. One swing striking two foes, or a foe on a front diagonal, is by design. A bow or a staff reaches three cells, with its arrow or bolt flying. A hit from further than that, or a miss at the right distance, is a bug. Try a ranged basic attack at four cells: `--role ranger --level 5 --flags "fight --foe orc --foe-distance 4"`, then shoot at the first look, before the orc closes.
-- **Numbers.** Does the damage that floats up match the foe's health in the state? Does your health bar match your health in the state?
+- **Numbers.** Does the damage that floats up match the foe's health in the state? A killing blow's float shows the blow's whole strength, which can be more than the hp the foe had left (enemy.gd:1405): compare the other blows' floats with the state. Does your health bar match your health in the state?
 - **Reading a foe.** Is every big attack told before it lands (a glow, a band or a circle on the ground)? An elite's cleave should reach about one cell and a quarter. Measure it: stand still one cell off once, and step back to two cells once when the band shows; `hp` says which it reached. `foes[].mode` names the wind-up (PIX-485): `bite`, a shooter's `aim` (the bowman fires about every 3.15 s, the gunner about every 3.6 s), an elite's move by its name (`cleave`, `stamp`...). Send short `wait`s until the mode shows, then look for its picture.
 - **Tricks (PIX-489).** The slime splits. The Dire Wolf bites and runs, and a pack takes turns. The goblin snatches gold. The skeleton rises once from its bone pile unless struck. The ghost fades when struck twice. The crab guards its front. Each trick rests between uses: a ghost fades at most every 5 s, and a crab lifts its claws every 4 s for about 1.6 s. The Bestiary (B) lists a foe from its first kill, with its trick's line once seen. `foes[].mode` names a trick at work (PIX-485): the wolf's `crouch`, `dart`, `back` and `away`, the goblin's `run`, the ghost's `shimmer` and `faded`, the crab's `raise` and `guard`, the skeleton's `pile`. Time with the mode and `played` (`seconds` runs on under a menu), and judge with the pictures. The state lists `ailments` on you and on each foe.
 - **Dodging.** Roll (Shift) when the warning shows: being hit through a roll started then is a finding. How long the warning lasts is not.
