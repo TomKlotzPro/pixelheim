@@ -172,9 +172,13 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	# its edge a few rows a slice, then spread through the rock a few
 	# hundred cells a slice (each held back at most HELD_BACK turns, so at most
 	# that many times every cell of the map's, often far fewer).
-	var burning := AshLand.Burning.new(look, data.size, data.regions)
-	slices.add_each("kept_burnt", cell_slices, func(i: int) -> void: burning.rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
-	slices.add_each("kept_burnt_spread", ceili(data.size.x * data.size.y * AshLand.HELD_BACK / float(AshLand.SPREAD_A_SLICE)), func(_i: int) -> void:
+	# On the plane it is read a few cells across the map's lines too
+	# (AshLand.ACROSS, PIX-602), so those rows and cells are worked out as well.
+	var burning := AshLand.Burning.new(look, data.size, data.regions, data.id)
+	var burn_size := data.size + Vector2i.ONE * 2 * burning.across
+	slices.add_each("kept_burnt", ceili(burn_size.y / float(ROWS_A_SLICE)), func(i: int) -> void:
+		burning.rows(i * ROWS_A_SLICE - burning.across, (i + 1) * ROWS_A_SLICE - burning.across))
+	slices.add_each("kept_burnt_spread", ceili(burn_size.x * burn_size.y * AshLand.HELD_BACK / float(AshLand.SPREAD_A_SLICE)), func(_i: int) -> void:
 		burning.spread(AshLand.SPREAD_A_SLICE)
 		kept.burnt = burning.out)
 	slices.add_each("kept_terrain", cell_slices, func(i: int) -> void: kept._terrain_rows(i * ROWS_A_SLICE))

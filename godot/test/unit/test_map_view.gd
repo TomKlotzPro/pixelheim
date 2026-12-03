@@ -231,6 +231,14 @@ func test_a_camp_drawn_burns_one_light_and_its_tent_casts() -> void:
 			var rect := Rect2(shape.global_position - actors.global_position - box / 2.0, box)
 			return rect.position.y <= cells.position.y and rect.end.y >= cells.end.y and rect.position.x <= cells.position.x + 4 and rect.end.x >= cells.end.x - 4)
 		assert_eq(blocked.size(), 1, "%s's tent blocks its cells whole" % camp["spawn"])
+		# PIX-602: and a step into the row below, so a hero pressed against
+		# it from the south stands off its doorway; never as far as the feet
+		# of a body on a cell's middle, where its pack starts.
+		if blocked.size() == 1:
+			var shape: CollisionShape2D = blocked[0]
+			var step := shape.global_position.y - actors.global_position.y + (shape.shape as RectangleShape2D).size.y / 2.0 - cells.end.y
+			assert_eq(step, float(CampsLayer.TENT_STEP), "%s's tent blocks a step south of its hem" % camp["spawn"])
+			assert_lte(step, MapView.TILE / 2.0 - Enemy.FEET.y / 2.0, "the step leaves a foe on the next row's middle its feet")
 	var low := 0
 	for body: Node in actors.find_children("*", "StaticBody2D", true, false):
 		if body.get_meta("low", false):

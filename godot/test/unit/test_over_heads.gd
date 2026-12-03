@@ -51,6 +51,11 @@ func test_a_foes_tag_and_bar_make_way_for_the_hero_above_it() -> void:
 		foe.make_way(foe.global_position + Vector2(0, TILE), 0.2)
 	for words: CanvasItem in over:
 		assert_eq(words.modulate.a, 1.0, "back with the hero below")
+	# PIX-602: its labels as the HUD's card keeps off them, only while shown.
+	foe.level_tag.visible = true
+	assert_eq(foe.drawing.labels(), [foe.level_tag.get_global_rect()] as Array[Rect2], "its tag, shown")
+	foe.level_tag.visible = false
+	assert_true(foe.drawing.labels().is_empty(), "none hidden")
 
 
 ## Foes' pass asks each foe to make way, and holds the hero's figure in the

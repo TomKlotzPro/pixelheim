@@ -33,6 +33,12 @@ class FakeFoes extends Foes:
 	func in_fight(_calm := 0.0) -> bool:
 		return fighting
 
+	## The foes' labels showing, in the world (Foes.labels).
+	var tags: Array[Rect2] = []
+
+	func labels() -> Array[Rect2]:
+		return tags
+
 
 ## What rises over the world, as far as it may yet go (WorldFx.reach).
 class FakeFx extends WorldFx:
@@ -701,6 +707,34 @@ func test_a_fight_begun_under_a_places_card_takes_it_down_till_after() -> void:
 	hud.name_place(town, Vector2i.ZERO)
 	assert_not_null(hud.place_card, "the first step after it names the place again")
 	assert_eq(hud._place_named, Catalog.place_name("town"))
+
+
+## PIX-602: the forest's card stood over Old Greymaw's level and name, idle
+## in his lair, for its three seconds (« The Ashenreachymaw »), and over a
+## pack's tags by its camp. A card opens clear of the foes' labels, and one
+## a foe walks its label under stands clear again; not in a fight, where the
+## foes run about (a place's card is down then, a title's stays put).
+func test_a_card_stands_clear_of_the_foes_labels() -> void:
+	var first := hud.title_card("The Whispering Forest", "The Ashenreach")
+	var at := first.get_rect()
+	first.free()
+	var tag := hud.to_world(Rect2(at.position + Vector2(40, 10), Vector2(36, 16)))
+	world.foes.tags = [tag] as Array[Rect2]
+	var card := hud.title_card("The Whispering Forest", "The Ashenreach")
+	assert_false(card.get_rect().grow(6.0).intersects(hud.to_screen(tag)), "it opens clear of a foe's label")
+	var walked := hud.to_world(Rect2(card.get_rect().position + Vector2(40, 10), Vector2(36, 16)))
+	world.foes.tags = [walked] as Array[Rect2]
+	world.foes.fighting = true
+	var held := card.position.y
+	hud.update_card()
+	assert_eq(card.position.y, held, "in a fight it stays put")
+	world.foes.fighting = false
+	hud.update_card()
+	assert_false(card.get_rect().grow(6.0).intersects(hud.to_screen(walked)), "a label come under it: it stands clear again")
+	world.foes.tags = [] as Array[Rect2]
+	held = card.position.y
+	hud.update_card()
+	assert_eq(card.position.y, held, "and stays where it stands: no drifting back")
 
 
 ## PIX-571: the dawn's and the town tour's "E next / Esc skip" stood bare

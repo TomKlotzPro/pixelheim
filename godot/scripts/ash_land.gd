@@ -10,6 +10,8 @@ class_name AshLand
 ## - the rock beside the ash is burnt (`burnt`): each rock cell takes the
 ##   burn of the open ground nearest it, through the rock, so an outcrop in
 ##   the ash and the ridge along it burn and a ridge by green land doesn't.
+##   On the Reach's plane the burn is read ACROSS cells past the map's lines
+##   too (PIX-602), so it crosses a line as it crosses the rock inside a map.
 ##   Burnt rock is toned as burnt rock (PunyTerrain.TINTS), no pines crown
 ##   it (KeptGround) and dead trees stand on it in place of the pines the
 ##   field grew there (`snag`, AshArt's drawings);
@@ -36,6 +38,15 @@ const SPREAD_A_SLICE := 400
 ## A rock cell is held back up to one less than this many turns as the burn
 ## spreads.
 const HELD_BACK := 4
+## How far past a map's lines on the Reach's plane its burn is worked out, in
+## cells (PIX-602: the Reach's rock burnt grey to its west line and the
+## Mirefen's stood green from the line on, ruler straight, each map's burn
+## stopping at its own edge). The ground a few cells across a line cools or
+## burns the rock on this side of it, as the ground inside the map does, so
+## two maps tell nearly the same burn along the line they share. Each cell
+## past the edge is looked up in the plane (5-6 us): at 6 cells a map's
+## burn takes some 10 ms more, in its slices (the Reach's 16 ms for 5).
+const ACROSS := 6
 
 ## Each map's workings: the rock face (an outcrop's bottom row, open ground
 ## below it) and the rails laid from its foot, as the corners of a line;
@@ -64,10 +75,11 @@ static func scorched(tile: String, region: String) -> bool:
 
 
 ## The rock cells of a map that burn: cell -> true. All at once (`burning`
-## a slice at a time).
-static func burnt(grid: Dictionary, size: Vector2i, regions: Dictionary) -> Dictionary:
-	var burning := Burning.new(grid, size, regions)
-	burning.rows(0, size.y)
+## a slice at a time). `map_id`: the map `grid` draws, read past its lines
+## where it lies on the plane (Burning); "" for a grid on its own.
+static func burnt(grid: Dictionary, size: Vector2i, regions: Dictionary, map_id := "") -> Dictionary:
+	var burning := Burning.new(grid, size, regions, map_id)
+	burning.rows(-burning.across, size.y + burning.across)
 	while not burning.spread(SPREAD_A_SLICE):
 		pass
 	return burning.out
@@ -87,29 +99,75 @@ class Burning:
 	var _burn := {}
 	var _at := 0
 	var _held := {}
+	## How far past the map's edges the burn is worked out (ACROSS on the
+	## plane, 0 off it), and where the map's cell (0, 0) lies in the plane.
+	var across := 0
+	var _origin := Vector2i.ZERO
+	## The cells past the edges looked up so far: cell -> [tile, region].
+	var _across := {}
 
-	func _init(grid: Dictionary, size: Vector2i, regions: Dictionary) -> void:
+	## `map_id`: the map `grid` draws, read past its edges where it lies on
+	## the Reach's plane; "" for a grid on its own.
+	func _init(grid: Dictionary, size: Vector2i, regions: Dictionary, map_id := "") -> void:
 		_grid = grid
 		_size = size
 		_regions = regions
+		if ReachPlane.holds(map_id):
+			across = AshLand.ACROSS
+			_origin = ReachPlane.origin(map_id)
 
-	## Rows [from, to): each rock cell beside open ground takes its burn,
-	## burnt when at least as many of the open cells beside it burn as don't.
+	func _own(cell: Vector2i) -> bool:
+		return cell.x >= 0 and cell.y >= 0 and cell.x < _size.x and cell.y < _size.y
+
+	## Whether `cell` and the four beside it are the map's own.
+	func _inside(cell: Vector2i) -> bool:
+		return cell.x > 0 and cell.y > 0 and cell.x < _size.x - 1 and cell.y < _size.y - 1
+
+	## The tile and region at `cell`: the map's own; within `across` of it
+	## what lies there in the plane (the map beside it as its file has it,
+	## the ridge's rock, no region), looked up once a cell; "" further out.
+	func _tile(cell: Vector2i) -> String:
+		if _own(cell):
+			return _grid.get(cell, "")
+		if cell.x < -across or cell.y < -across or cell.x >= _size.x + across or cell.y >= _size.y + across:
+			return ""
+		return _past(cell)[0]
+
+	func _region(cell: Vector2i) -> String:
+		return _regions.get(cell, "") if across == 0 or _own(cell) else _past(cell)[1]
+
+	func _past(cell: Vector2i) -> Array:
+		if not _across.has(cell):
+			var there := ReachPlane.at(_origin + cell)
+			if there.is_empty():
+				# The ridge, or the sea running on.
+				_across[cell] = [ReachPlane.tile(_origin + cell), ""]
+			else:
+				_across[cell] = [MapData.tile_by_id(there["map"], there["cell"]), MapData.region_by_id(there["map"], there["cell"])]
+		return _across[cell]
+
+	## Rows [from, to) (the first -across, the last _size.y + across - 1):
+	## each rock cell beside open ground takes its burn, burnt when at least
+	## as many of the open cells beside it burn as don't.
 	func rows(from: int, to: int) -> void:
-		for y in range(from, mini(to, _size.y)):
-			for x in _size.x:
+		for y in range(maxi(from, -across), mini(to, _size.y + across)):
+			for x in range(-across, _size.x + across):
 				var cell := Vector2i(x, y)
-				if _grid.get(cell, "") != "mountain" or PunyTerrain.REGION_TINTS.has(_regions.get(cell, "")):
+				# Inside the map (it and the cells beside it the map's own)
+				# read straight from the grid: most cells, and a call apiece
+				# tripled what a map's burn took.
+				var inside := _inside(cell)
+				if (_grid.get(cell, "") if inside else _tile(cell)) != "mountain" or PunyTerrain.REGION_TINTS.has(_regions.get(cell, "") if inside else _region(cell)):
 					continue
 				var hot := 0
 				var cold := 0
 				for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
 					var next := cell + side
-					var tile: String = _grid.get(next, "mountain")
+					var tile: String = _grid.get(next, "") if inside else _tile(next)
 					# Water burns or not as the land across it does.
-					if tile == "mountain" or tile in PunyTerrain.WATERS:
+					if tile == "" or tile == "mountain" or tile in PunyTerrain.WATERS:
 						continue
-					if AshLand.scorched(tile, _regions.get(next, "")):
+					if AshLand.scorched(tile, _regions.get(next, "") if inside else _region(next)):
 						hot += 1
 					else:
 						cold += 1
@@ -127,17 +185,20 @@ class Burning:
 			# Held back a few turns on its own hash, so the line between burnt
 			# and green rock wanders (PIX-431): spreading in step, it ran
 			# ruler straight into the rock from where the ground beside it
-			# changed.
-			if _held.get(cell, 0) < absi(hash(Vector3i(cell.x, cell.y, 431))) % HELD_BACK:
+			# changed. By its cell in the plane, so two maps hold the same
+			# cell back alike.
+			var plane := _origin + cell
+			if _held.get(cell, 0) < absi(hash(Vector3i(plane.x, plane.y, 431))) % HELD_BACK:
 				_held[cell] = _held.get(cell, 0) + 1
 				_queue.append(cell)
 				continue
 			var hot: bool = _burn[cell]
-			if hot:
+			var inside := _inside(cell)
+			if hot and (inside or _own(cell)):
 				out[cell] = true
 			for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
 				var next := cell + side
-				if _burn.has(next) or _grid.get(next, "") != "mountain" or PunyTerrain.REGION_TINTS.has(_regions.get(next, "")):
+				if _burn.has(next) or (_grid.get(next, "") if inside else _tile(next)) != "mountain" or PunyTerrain.REGION_TINTS.has(_regions.get(next, "") if inside else _region(next)):
 					continue
 				_burn[next] = hot
 				_queue.append(next)

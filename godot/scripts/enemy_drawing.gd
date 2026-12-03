@@ -193,6 +193,17 @@ func mark_rect() -> Rect2:
 	return Rect2()
 
 
+## Its level tag and, a named foe's, its name, where they show in the world
+## now (PIX-602: a place's card stood on Old Greymaw's for its three
+## seconds, « The Ashenreachymaw »): what the HUD's card keeps off.
+func labels() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for words: Control in [level_tag, name_plate]:
+		if words != null and words.is_visible_in_tree() and words.modulate.a > 0.0:
+			out.append(words.get_global_rect())
+	return out
+
+
 ## What stands over its head (its level tag, the ailments beside it, a named
 ## foe's name, its health bar) makes way while the hero, feet at `hero`,
 ## stands under the words (PIX-469: over every actor, the plate hid a hero

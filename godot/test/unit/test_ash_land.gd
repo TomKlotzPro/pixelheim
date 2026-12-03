@@ -78,7 +78,14 @@ func test_burnt_rock_is_toned_and_crowned_by_no_pines() -> void:
 		assert_lt(Vector3(tone.r - burnt_rock.r, tone.g - burnt_rock.g, tone.b - burnt_rock.b).length(), 0.01, "burnt rock's tone at %s" % cell)
 		assert_eq(PunyTerrain.tone_at(kept.tint_image, cell), "tone")
 		for corner: Vector2i in [cell, cell + Vector2i(1, 0), cell + Vector2i(0, 1), cell + Vector2i(1, 1)]:
-			assert_eq(kept.crown_at(corner), -1, "no pine over burnt rock at %s" % corner)
+			# A corner shared with green rock wears that rock's quarter of a
+			# crown (PIX-602: by its south line a few of Blackiron's cells
+			# stay green, cooled by the Mirefen's wet ground across it).
+			var all_burnt := [Vector2i(-1, -1), Vector2i(0, -1), Vector2i.ZERO, Vector2i(-1, 0)].all(func(step: Vector2i) -> bool:
+				var beside := (corner + step).clamp(Vector2i.ZERO, data.size - Vector2i.ONE)
+				return data.grid[beside] != "mountain" or kept.burnt.has(beside))
+			if all_burnt:
+				assert_eq(kept.crown_at(corner), -1, "no pine over burnt rock at %s" % corner)
 	var reach := MapData.load_by_id("overworld")
 	var green := KeptGround.of(reach, reach.grid, MapView.EDGE_PAD)
 	assert_true(range(green.crowns.size()).any(func(i: int) -> bool: return green.crowns[i] >= 0), "the green ridges keep their pines")
@@ -179,7 +186,7 @@ func _plane_ground() -> Dictionary:
 	var kinds := {}
 	for map_id: String in ReachPlane.maps():
 		var map := MapData.load_by_id(map_id)
-		var burnt := AshLand.burnt(map.grid, map.size, map.regions)
+		var burnt := AshLand.burnt(map.grid, map.size, map.regions, map_id)
 		for cell: Vector2i in map.grid:
 			var tile: String = map.grid[cell]
 			var tone := PunyTerrain.toned_as(tile, map.regions.get(cell, ""))
@@ -218,6 +225,40 @@ func test_the_ash_meets_the_green_land_on_no_straight_line() -> void:
 	var kinds := _plane_ground()
 	assert_lte(_longest_run(kinds, "ash", "green"), LONGEST_EDGE, "the ash's edge wanders")
 	assert_lte(_longest_run(kinds, "burnt", "rock"), LONGEST_EDGE, "and burnt rock's edge with green rock, across a map's line too")
+
+
+## PIX-602: each map's burn stopped at its own edge. The Reach's rock burnt
+## grey to its west line (the ash beside it) and the Mirefen's stood green
+## from the line on, ruler straight down the line; Blackiron's burnt to its
+## south line over the Mirefen's green. A map on the plane reads the ground
+## across its lines, so the burn crosses them as it crosses rock anywhere.
+func test_the_burn_crosses_a_line_of_the_plane() -> void:
+	var mire := MapData.load_by_id("mirefen")
+	assert_true(AshLand.burnt(mire.grid, mire.size, mire.regions).is_empty(), "on its own the Mirefen has nothing that burns")
+	var burnt := AshLand.burnt(mire.grid, mire.size, mire.regions, "mirefen")
+	assert_false(burnt.is_empty(), "on the plane the ash across its lines burns some of its rock")
+	for cell: Vector2i in burnt:
+		assert_eq(mire.grid.get(cell, ""), "mountain", "only its own rock, at %s" % cell)
+		assert_true(cell.y < AshLand.ACROSS or cell.x >= mire.size.x - AshLand.ACROSS, "and only by Blackiron's line and the Reach's, at %s" % cell)
+	# Along the Reach's west line, where the Mirefen lies beside it, rock to
+	# rock: the grey no longer stops on the line all the way down it.
+	var reach := MapData.load_by_id("overworld")
+	var east := AshLand.burnt(reach.grid, reach.size, reach.regions, "overworld")
+	var down: int = ReachPlane.origin("mirefen").y
+	var ruled := 0
+	var crossed := 0
+	for y in mire.size.y:
+		var theirs := Vector2i(mire.size.x - 1, y)
+		var ours := Vector2i(0, y + down)
+		if mire.grid[theirs] == "mountain" and reach.grid.get(ours, "") == "mountain" and east.has(ours):
+			ruled += int(not burnt.has(theirs))
+			crossed += int(burnt.has(theirs))
+	assert_gt(crossed, 0, "the Reach's burn crosses into the Mirefen's rock")
+	assert_lte(ruled, 1, "and stops on the line itself for a cell at most (it was two, the whole of it)")
+	assert_ne(east.size(), AshLand.burnt(reach.grid, reach.size, reach.regions).size(), "the ground across its lines cools some of the Reach's rock too")
+	# A plain map off the plane burns as before.
+	var road := MapData.load_by_id("mountain_road")
+	assert_eq(AshLand.Burning.new(road.grid, road.size, road.regions, "mountain_road").across, 0)
 
 
 ## Every radius a ring has as it grows or with Aske's third (a sea-glass lamp's

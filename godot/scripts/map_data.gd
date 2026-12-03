@@ -119,6 +119,16 @@ static func tile_by_id(map_id: String, cell: Vector2i) -> String:
 	return tiles[cell.y][cell.x]
 
 
+## The region at `cell` of map `map_id` as its file has it, the same way:
+## what the burn reads across a line of the Reach (AshLand, PIX-602). ""
+## where none is named, and off the map.
+static func region_by_id(map_id: String, cell: Vector2i) -> String:
+	var rows: Array = _doc("res://assets/maps/%s.json" % map_id).get("regions", [])
+	if cell.y < 0 or cell.y >= rows.size() or cell.x < 0 or cell.x >= (rows[cell.y] as Array).size() or rows[cell.y][cell.x] == null:
+		return ""
+	return rows[cell.y][cell.x]
+
+
 ## Whether `cells` already run row by row, west to east (a map's grid and
 ## regions are read from its file that way): sorting them through a script
 ## comparison was most of what planning the Reach's props and patches cost,
