@@ -459,7 +459,7 @@ func _rows_for(tab_name: String) -> Array[Dictionary]:
 				var row := {
 					"key": "deed:" + map_id,
 					"label": Text.t("Deed: %s") % deed["name"], "icon": "deed",
-					"detail": Text.t("%s\nOwn this business: its till fills with %dg a day, and you pay a tenth less here.") % [deed["name"], Town.daily_rent(map_id, false, GameState.town_tier())],
+					"detail": Text.t("%s\nOwn this business: its till fills with %d gold a day, and you pay a tenth less here.") % [deed["name"], Town.daily_rent(map_id, false, GameState.town_tier())],
 					"verb": "Buy the deed", "enabled": not owned and pack.gold >= int(deed["cost"]),
 					"action": func() -> void: _after(GameState.holdings.buy_property(map_id), "The deed is yours.", "Not enough gold."),
 				}

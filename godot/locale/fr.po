@@ -17061,6 +17061,10 @@ msgid "Three fresh fish, please! Saltmere's down the cliffs, south of the marsh 
 msgstr "Trois poissons frais, s'il te plaît ! Saltmere est en bas des falaises, au sud du marais : suis le chemin qui sort des roseaux. Attention aux crabes."
 
 #: assets/data/progression.json
+msgid "Three goblin diggers up on the slopes raid my stores by night. They take the biscuits. Nobody takes the biscuits."
+msgstr "Trois gobelins terrassiers, là-haut sur les pentes, pillent mes réserves la nuit. Ils prennent les biscuits. Personne ne prend les biscuits."
+
+#: assets/data/progression.json
 msgid "Three lumps of ore and a pelt for the lining. Forge me a Blackiron helm and the seam's yours to work."
 msgstr "Trois blocs de minerai et une peau pour la doublure. Forgez-moi un heaume de Fernoir, et le filon est à vous."
 
@@ -17071,10 +17075,6 @@ msgstr "Trois roseaux des marais, et ma tente part pour Pixelheim. Le marais à 
 #: assets/data/progression.json
 msgid "Three marsh reeds, woven tight, at my forge. Make me a buckler and keep it - it's yours."
 msgstr "Trois roseaux des marais, bien tressés, à ma forge. Fabriquez-moi une targe et gardez-la : elle est à vous."
-
-#: assets/data/progression.json
-msgid "Three of the goblin diggers on the slopes. They raid my stores by night. They take the biscuits. Nobody takes the biscuits."
-msgstr "Trois des gobelins terrassiers, sur les pentes. Ils pillent mes réserves la nuit. Ils prennent les biscuits. Personne ne prend les biscuits."
 
 #: assets/data/progression.json
 msgid "Three of the old guard, still at their posts in the cellars. Give them the order they never got."
@@ -17181,12 +17181,12 @@ msgid "Two of the big ones, gone. Then I'll walk where I please."
 msgstr "Deux des gros, éliminés. Après ça, j'irai où bon me semble."
 
 #: assets/data/progression.json
-msgid "Two of the trolls that nap on my oak's roots. Move them along, any way you like, and she's mine."
-msgstr "Deux des trolls qui font la sieste sur les racines de mon chêne. Délogez-les comme vous voudrez, et il est à moi."
-
-#: assets/data/progression.json
 msgid "Two of the walking stones. Hit the joints."
 msgstr "Deux des pierres ambulantes. Frappez aux jointures."
+
+#: assets/data/progression.json
+msgid "Two trolls nap on my oak's roots. Move them along, any way you like, and she's mine."
+msgstr "Deux trolls font la sieste sur les racines de mon chêne. Délogez-les comme vous voudrez, et il est à moi."
 
 #: assets/data/progression.json
 msgid "Ulla answered, with Captain Hale's order book."
@@ -19301,12 +19301,16 @@ msgid "Done"
 msgstr "Accompli"
 
 #: scripts/journal_screen.gd
-msgid "Done: %d quests, the latest %s."
-msgstr "Terminées : %d quêtes, les dernières : %s."
+msgid "Done: %d quests, among them %s."
+msgstr "Terminées : %d quêtes, dont %s."
 
 #: scripts/journal_screen.gd
-msgid "Done: 1 quest, %s."
-msgstr "Terminée : 1 quête, %s."
+msgid "Done: %d quests: %s."
+msgstr "Terminées : %d quêtes : %s."
+
+#: scripts/journal_screen.gd
+msgid "Done: 1 quest: %s."
+msgstr "Terminée : 1 quête : %s."
 
 #: scripts/journal_screen.gd
 msgid "FOLLOWING"
@@ -19829,6 +19833,10 @@ msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr "Aucune compétence sur cette touche. Apprenez-en d'autres, ou réglez les touches, dans Compétences."
 
 #: scripts/player.gd
+msgid "You're already at full health."
+msgstr "Vous êtes déjà en pleine santé."
+
+#: scripts/player.gd
 msgid "dodged"
 msgstr "esquivé"
 
@@ -20137,8 +20145,8 @@ msgid "%s\nA bigger house: its new rooms wait the next time you walk in."
 msgstr "%s\nUne maison plus grande : ses nouvelles pièces vous attendent à votre prochaine visite."
 
 #: scripts/shop_screen.gd
-msgid "%s\nOwn this business: its till fills with %dg a day, and you pay a tenth less here."
-msgstr "%s\nPossédez ce commerce : sa caisse se remplit de %d o par jour, et vous payez un dixième de moins ici."
+msgid "%s\nOwn this business: its till fills with %d gold a day, and you pay a tenth less here."
+msgstr "%s\nPossédez ce commerce : sa caisse se remplit de %d pièces d'or par jour, et vous payez un dixième de moins ici."
 
 #: scripts/shop_screen.gd
 msgid "%s hands you the till: +%d gold."
@@ -21415,10 +21423,6 @@ msgstr "Vous vous réveillez près de la tente de Sela, avec %d or en moins. Ce 
 #: scripts/state/upkeep.gd
 msgid "You wake beside Sela's tent, your cuts bound. She has patched up worse."
 msgstr "Vous vous réveillez près de la tente de Sela, vos plaies pansées. Elle a soigné bien pire."
-
-#: scripts/state/upkeep.gd
-msgid "You're already at full health."
-msgstr "Vous êtes déjà en pleine santé."
 
 #: scripts/state/upkeep.gd
 msgid "Your %s is already full."
