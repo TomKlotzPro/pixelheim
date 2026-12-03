@@ -136,11 +136,18 @@ func test_packs_camp_beside_their_homes() -> void:
 			assert_true(apart in [2, 3], "%s: its fire a cell or two clear of its tent" % who)
 			# Its smoke over neither the tent's door nor the bedroll; before
 			# the tent but on the mountain road's third, where the second
-			# camp's tent stands below it (its fire burns behind its own).
-			if spawn["id"] != "road_3":
+			# camp's tent stands below it (its fire burns behind its own), and
+			# Saltmere's captain's, whose point runs into the sea before his
+			# tent (PIX-601: his fire lay at the water's edge; it burns beside).
+			if spawn["id"] not in ["road_3", "coast_captain"]:
 				assert_gt(fire.y, tent.y, "%s: its fire before its tent" % who)
 			assert_false(fire.x in [tent.x, tent.x + 1], "%s: its fire off its tent's door" % who)
 			assert_gte(_apart(fire, bed), 2, "%s: its fire a cell clear of its bedroll" % who)
+			# PIX-601: on dry ground, a cell off the water, whose edge and foam
+			# spill over a cell's side (Saltmere's crabs' log lay half over the
+			# sea, their fire on the foam line).
+			for cell: Vector2i in [fire, seat]:
+				assert_false(CampsLayer.by_water(map, cell), "%s at %s: off the water" % [who, cell])
 			# Nor by a house (PIX-589's review: Saltmere's captain's fire stood
 			# on the row over one, on its roof, the log across its chimney).
 			for house: Dictionary in houses:
@@ -216,6 +223,14 @@ func test_a_camp_drawn_burns_one_light_and_its_tent_casts() -> void:
 			assert_almost_eq((burning[0] as PointLight2D).texture_scale, CampsLayer.CAMP_LIGHT * 2.0 / Lights.TEXTURE_PX, 0.001, "as far as the torch's")
 		var foot := Vector2(tent * MapView.TILE) + Vector2(MapView.TILE, MapView.TILE)
 		assert_true(view.casters.any(func(caster: Vector4) -> bool: return Vector2(caster.x, caster.y) == foot), "%s's tent casts by day" % camp["spawn"])
+		# PIX-601: its two cells blocked top to bottom, so a hero from the
+		# north stops above its slopes, not with their legs behind its peak.
+		var cells := Rect2(Vector2(tent * MapView.TILE), Vector2(2, 1) * MapView.TILE)
+		var blocked := actors.find_children("*", "CollisionShape2D", true, false).filter(func(shape: CollisionShape2D) -> bool:
+			var box := (shape.shape as RectangleShape2D).size if shape.shape is RectangleShape2D else Vector2.ZERO
+			var rect := Rect2(shape.global_position - actors.global_position - box / 2.0, box)
+			return rect.position.y <= cells.position.y and rect.end.y >= cells.end.y and rect.position.x <= cells.position.x + 4 and rect.end.x >= cells.end.x - 4)
+		assert_eq(blocked.size(), 1, "%s's tent blocks its cells whole" % camp["spawn"])
 	var low := 0
 	for body: Node in actors.find_children("*", "StaticBody2D", true, false):
 		if body.get_meta("low", false):

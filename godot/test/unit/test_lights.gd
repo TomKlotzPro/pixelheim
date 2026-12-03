@@ -158,6 +158,29 @@ func test_the_worlds_words_stay_bright() -> void:
 	assert_eq(Lights.glow().light_mode, CanvasItemMaterial.LIGHT_MODE_UNSHADED, "a glow is added to the night, not darkened by it")
 
 
+## PIX-601: the Deepwood's pond mirrored Bertil's E. The E prompt stands
+## on a layer of its own over the light's passes (the reflections, the
+## clouds, the glow read the world drawn under them), under the HUD's, and
+## following the camera so it stands where it did in the world.
+func test_the_e_prompt_stands_over_the_reflections() -> void:
+	var world: World = preload("res://test/bare_world.gd").new()
+	add_child_autofree(world)
+	var rig: LightRig = LightRig.new()
+	rig.world = world
+	world.add_child(rig)
+	var interaction: Interaction = Interaction.new()
+	interaction.world = world
+	world.add_child(interaction)
+	interaction.build_prompt()
+	var layer := interaction.prompt_label.get_parent() as CanvasLayer
+	assert_not_null(layer, "not in the world's canvas")
+	assert_eq(layer.layer, LightRig.GLOW_LAYER, "the passes' layer, under the HUD's")
+	assert_true(layer.follow_viewport_enabled, "moving with the camera")
+	for passes: Node in world.get_children():
+		if passes is CanvasLayer and passes != layer and (passes as CanvasLayer).layer == layer.layer:
+			assert_gt(layer.get_index(), passes.get_index(), "drawn after the passes")
+
+
 ## PIX-222: the glow sits between the world and the HUD, and can be turned off.
 func test_the_glow_sits_under_the_hud_and_can_be_turned_off() -> void:
 	assert_lt(LightRig.GLOW_LAYER, 2, "under the HUD's layer, so the HUD never blooms")

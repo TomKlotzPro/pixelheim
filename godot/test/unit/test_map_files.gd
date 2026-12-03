@@ -189,6 +189,27 @@ func test_the_rivers_west_end_narrows_on_rock() -> void:
 		last = x
 
 
+## PIX-601: where the west end's channel, two cells thick, meets the river,
+## a white line ran straight down both its rows: rows 28 and 31 began on one
+## column, so the deep water (no dry ground round it, where the pale
+## shallows' foam stops) began on one column in both. It steps instead.
+func test_the_rivers_west_end_deepens_on_no_one_column() -> void:
+	var reach := MapData.load_by_id("overworld")
+	var deep := func(cell: Vector2i) -> bool:
+		for y in range(-1, 2):
+			for x in range(-1, 2):
+				if not PunyTerrain.is_wet(reach.tile_at(cell + Vector2i(x, y))):
+					return false
+		return true
+	var starts: Array[int] = []
+	for y: int in [29, 30]:
+		var x := 0
+		while not deep.call(Vector2i(x, y)):
+			x += 1
+		starts.append(x)
+	assert_ne(starts[0], starts[1], "the deep water begins on one column in rows 29 and 30")
+
+
 ## Whether the line between `cell` and the cell a `step` past it is a marsh's
 ## edge: marsh on exactly one side.
 static func _marsh_edge(map: MapData, cell: Vector2i, step: Vector2i) -> bool:
