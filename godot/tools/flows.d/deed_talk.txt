@@ -14,6 +14,8 @@ deed-lantern-fr | --lantern wait --seen maren_tin --map town --at 12,7 --deed la
 # A fall in the marsh: Hessa has no word for the marsh, only for a fall,
 # said before her question.
 deed-fall | --map town --at 8,7 --deed fall:marsh --keys w,e --lang en | open=dialogue_box said=Fell, did you\?.* | town story
-deed-fall-fr | --map town --at 8,7 --deed fall:marsh --keys w,e --lang fr | open=dialogue_box said=Tombé, hein.* | town story lang
+deed-fall-fr | --map town --at 8,7 --deed fall:marsh --keys w,e --lang fr | open=dialogue_box said=Une chute, hein.* | town story lang
+# Said once: her question put by, asked again she is back to her own.
+deed-fall-once | --map town --at 8,7 --deed fall:marsh --keys w,e,e,e,e,esc,wait,e --lang en | open=dialogue_box said=I keep the shrine\..* | town story
 # The Tidecaller down, heard on Saltmere's quay.
 deed-tidecaller | --map saltmere --at 33,20 --deed hunt:tidecaller --keys w,e --lang en | open=dialogue_box said=The Tidecaller's down!.* | story

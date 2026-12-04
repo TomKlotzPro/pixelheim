@@ -11794,7 +11794,7 @@ msgstr "Aske l'ermite"
 
 #: assets/data/npcs.json
 msgid "Back from the marsh and smelling of it. I did say stay on the roads. I say it to everyone."
-msgstr "Revenu du marais, et ça se sent. Je l'avais dit, restez sur les routes. Je le dis à tout le monde."
+msgstr "De retour du marais, et ça se sent. Je l'avais dit, restez sur les routes. Je le dis à tout le monde."
 
 #: assets/data/npcs.json
 msgid "Banners on every street. Guess who wove them."
@@ -11866,7 +11866,7 @@ msgstr "Prudence dans le marais. Je soigne ce qu'il mord, mais je manque de rose
 
 #: assets/data/npcs.json
 msgid "Champion of the ring toss! Verse twelve. Nothing rhymes with toss. ...Moss. I'm so sorry."
-msgstr "Champion du lancer d'anneaux ! Couplet douze. Rien ne rime avec anneaux. …Chameaux. Pardon, vraiment."
+msgstr "Victoire au lancer d'anneaux ! Couplet douze. Rien ne rime avec anneaux. …Chameaux. Pardon, vraiment."
 
 #: assets/data/npcs.json
 msgid "City prices, city deposits. Pixelheim's gold finally comes back to Pixelheim."
@@ -11918,7 +11918,7 @@ msgstr "Le voyage rapide vers la porte vous dépose sur la place - mon relais t
 
 #: assets/data/npcs.json
 msgid "Fell, did you? Sit. Put it down here with the rest. The quiet's had worse."
-msgstr "Tombé, hein ? Asseyez-vous. Déposez ça ici, avec le reste. Le silence en a vu d'autres."
+msgstr "Une chute, hein ? Asseyez-vous. Déposez ça ici, avec le reste. Le silence en a vu d'autres."
 
 #: assets/data/npcs.json
 msgid "Fenn"

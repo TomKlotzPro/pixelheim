@@ -123,6 +123,8 @@ func test_the_pass_lights_every_lamp_on_the_reach_west_to_east() -> void:
 	assert_eq(_lit(moment).size(), order.size(), "every lamp lit")
 	moment.finish()
 	assert_true(LanternNight.flown(town, DAY))
+	assert_eq(GameState.last_deed, {"kind": "lantern"}, "and the village talks of it (PIX-618)")
+	GameState.last_deed = {}
 
 
 func test_his_scene_crosses_the_sky_west_to_east_and_is_short() -> void:
