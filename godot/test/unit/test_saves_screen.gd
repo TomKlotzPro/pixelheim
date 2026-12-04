@@ -116,7 +116,7 @@ func test_the_card_reads_in_french() -> void:
 	Text.apply("fr")
 	assert_eq(SlotCard.who(_card(3, 0)), "Rôdeur, niveau 13")
 	assert_eq(SlotCard.chapter(0), "La Nuit des Cendres")
-	assert_eq(SlotCard.chapter(3), "Chapitre 3 : La lettre pour Fernoir")
+	assert_eq(SlotCard.chapter(3), "Chapitre 3 : La Lettre pour Fernoir")
 	assert_eq(SlotCard.chapter(MainQuest.chapters().size() + 1), "Après l'histoire")
 	assert_eq(SlotCard.when(_card(3, 4 * 3600 + 12 * 60, NOW - 30), NOW), "4 h 12 min de jeu · sauvegardé à l'instant")
 	assert_eq(SlotCard.played(5), "Tout juste commencé")

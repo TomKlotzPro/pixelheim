@@ -15010,7 +15010,7 @@ msgstr "Capitaines mis à la retraite"
 
 #: assets/data/progression.json
 msgid "Caravan Guard"
-msgstr "La garde des caravanes"
+msgstr "La Garde des caravanes"
 
 #: assets/data/progression.json
 msgid "Carry Ana's good boots home to her in Pixelheim."
@@ -15306,7 +15306,7 @@ msgstr "Fafnyr : « Des cloches. Pourquoi faut-il toujours des cloches. »
 
 #: assets/data/progression.json
 msgid "Father's Badge"
-msgstr "L'insigne du père"
+msgstr "L'Insigne du père"
 
 #: assets/data/progression.json
 msgid "Feed for the Post"
@@ -16570,7 +16570,7 @@ msgstr "Écuyer"
 
 #: assets/data/progression.json
 msgid "Stand Down"
-msgstr "La relève"
+msgstr "La Relève"
 
 #: assets/data/progression.json
 msgid "Starcaller"
@@ -16594,7 +16594,7 @@ msgstr "Des golems de pierre ont pris la halle des wagonnets."
 
 #: assets/data/progression.json
 msgid "Stones That Walk"
-msgstr "Les pierres qui marchent"
+msgstr "Les Pierres qui marchent"
 
 #: assets/data/progression.json
 msgid "Strongbox recovered"
@@ -16722,7 +16722,7 @@ msgstr "La Fièvre des marais"
 
 #: assets/data/progression.json
 msgid "The Fifth Letter"
-msgstr "La cinquième lettre"
+msgstr "La Cinquième Lettre"
 
 #: assets/data/progression.json
 msgid "The First Deposit"
@@ -16746,19 +16746,19 @@ msgstr "Le Dernier Chariot"
 
 #: assets/data/progression.json
 msgid "The Letter to Blackiron"
-msgstr "La lettre pour Fernoir"
+msgstr "La Lettre pour Fernoir"
 
 #: assets/data/progression.json
 msgid "The Letter to Greyhold"
-msgstr "La lettre pour Greyhold"
+msgstr "La Lettre pour Greyhold"
 
 #: assets/data/progression.json
 msgid "The Letter to Saltmere"
-msgstr "La lettre pour Saltmere"
+msgstr "La Lettre pour Saltmere"
 
 #: assets/data/progression.json
 msgid "The Letter to the Frostgate"
-msgstr "La lettre pour la Porte-Givre"
+msgstr "La Lettre pour la Porte-Givre"
 
 #: assets/data/progression.json
 msgid "The Lighthouse Lens"
@@ -16798,7 +16798,7 @@ msgstr "La Marche éclairée"
 
 #: assets/data/progression.json
 msgid "The Saltmere Mermaid"
-msgstr "La sirène de Saltmere"
+msgstr "La Sirène de Saltmere"
 
 #: assets/data/progression.json
 msgid "The Smugglers' Story"
@@ -16810,7 +16810,7 @@ msgstr "L'Appelle-Marée"
 
 #: assets/data/progression.json
 msgid "The Tree With a Door"
-msgstr "L'arbre à la porte"
+msgstr "L'Arbre à la porte"
 
 #: assets/data/progression.json
 msgid "The Troll Toll"
@@ -16822,7 +16822,7 @@ msgstr "Les Renégats"
 
 #: assets/data/progression.json
 msgid "The Watchword"
-msgstr "Le mot de passe"
+msgstr "Le Mot de passe"
 
 #: assets/data/progression.json
 msgid "The board on the square lists what Pixelheim needs next. Lamps first: some coin and three marsh reeds."
@@ -18590,7 +18590,7 @@ msgstr "Chaque mise à mort enseigne. Les familles, pas les visages."
 
 #: scripts/codex_screen.gd
 msgid "Found in %s."
-msgstr "Se trouve : %s."
+msgstr "Où les trouver : %s."
 
 #: scripts/codex_screen.gd
 msgid "Lv %d  HP %d  ATK %d  DEF %d  %d xp"
