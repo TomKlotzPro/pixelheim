@@ -1174,13 +1174,24 @@
       }
     ],
     "barker": {
-      "x": 43,
-      "y": 26
+      "x": 40,
+      "y": 27
     }
   },
   "square": {
     "x": 40,
     "y": 24
+  },
+  "gathering": {
+    "about": "PIX-627 (PIX-159's ring was twelve cells round the fountain, some a corner apart, two under Morvax and Jory): where the town stands about on the square at dusk and all a festival day, small groups over the whole square, each taking the next free spot in this order and facing its group's middle (Town.gathering_face). No spot within a cell of another, of the fountain, of the barker or of Morvax; one under a market stall or by a keeper waits for another day (Town.gathering_spots), and enough are left for every wanderer at every age on every day (test_square).",
+    "groups": [
+      [[46, 25], [48, 25], [45, 27], [47, 27]],
+      [[33, 24], [35, 24], [34, 26]],
+      [[42, 22], [44, 22]],
+      [[36, 20], [38, 20], [35, 22], [37, 22]],
+      [[38, 28], [42, 28]],
+      [[32, 28], [34, 28]]
+    ]
   },
   "lanterns": [
     {

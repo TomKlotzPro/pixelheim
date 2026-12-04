@@ -333,7 +333,7 @@
     {
       "id": "town_dog",
       "mapId": "town",
-      "x": 44,
+      "x": 43,
       "y": 31,
       "sprite": "dog",
       "name": "The dog",
@@ -676,7 +676,7 @@
         "wander": false
       },
       "home": {
-        "x": 13,
+        "x": 14,
         "y": 7,
         "wander": false
       },
@@ -874,7 +874,7 @@
       },
       "homeRuined": {
         "project": "the_inn",
-        "x": 47,
+        "x": 48,
         "y": 27,
         "wander": false
       },
@@ -922,7 +922,7 @@
       },
       "homeRuined": {
         "project": "hildas_forge",
-        "x": 47,
+        "x": 48,
         "y": 24,
         "wander": false
       },

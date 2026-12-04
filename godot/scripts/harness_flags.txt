@@ -18,7 +18,7 @@ touch |  | the phone's canvas: the screen's own shape, not letterboxed (PIX-162)
 --lang | <xx> | the game in that language for the run (PIX-195)
 --pseudo |  | every string a third longer and accented: where a longer language would overflow (PIX-195)
 --slot | <n> | play save slot n, not a throwaway hero (it WRITES the slot)
---load | <file> | play that save (a PXH2 code or a v5 file, res://test/fixtures) as a slot would load it, nothing written: where a save wakes (PIX-302)
+--load | <file> | play that save (a PXH2 code or a v5 file, res://test/fixtures; or the PXH2. code itself, as play.py passes a player's, PIX-627) as a slot would load it, nothing written: where a save wakes (PIX-302)
 still |  | Reduce motion on, as a player can set it
 large |  | Large reading text on, as a player can set it (PIX-477: a card's words then run past it and page by a key)
 hints |  | the first-time hints on and none seen yet, as a new player has them (PIX-341)

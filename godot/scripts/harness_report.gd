@@ -334,6 +334,25 @@ func field_credits() -> String:
 	return ""
 
 
+func field_crowd() -> String:
+	if world.map == null or world.map.id != "town":
+		return ""
+	var folk: Array[Npc] = []
+	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
+		if not villager.away and not villager.is_queued_for_deletion():
+			folk.append(villager)
+	var said: Array[String] = ["%d folk" % folk.size()]
+	for i in folk.size():
+		var at := folk[i].cell
+		if not world.map.is_walkable(at) or world.map.covered.has(at):
+			said.append("%s@%d,%d" % [folk[i].data["id"], at.x, at.y])
+		for other: Npc in folk.slice(i + 1):
+			if Npcs.near(other.cell, {at: true}):
+				said.append("%s+%s" % [folk[i].data["id"], other.data["id"]])
+	said.append("%d marks" % folk.filter(func(villager: Npc) -> bool: return villager.may_mark and villager.mark_rank >= 0).size())
+	return " ".join(said)
+
+
 func field_dark() -> String:
 	if not flags.has("fades"):
 		return ""

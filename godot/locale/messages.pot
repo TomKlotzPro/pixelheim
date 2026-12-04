@@ -15133,7 +15133,7 @@ msgid "(He knows the hand before he breaks the seal, and reads it aloud, slowly,
 msgstr ""
 
 #: assets/data/progression.json
-msgid "(He shifts along the bench to make room.) Sit, courier. The fountain's too loud, but the company's improving."
+msgid "(He makes room beside him by the fountain.) Stay a while, courier. The fountain's too loud, but the company's improving."
 msgstr ""
 
 #: assets/data/progression.json

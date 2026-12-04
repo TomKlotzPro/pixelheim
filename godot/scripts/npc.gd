@@ -14,12 +14,6 @@ const STEP_SECONDS := 0.35
 ## to face the street (PIX-243: they used to snap round the moment they
 ## stopped).
 const LOOK_SECONDS := 0.5
-## Morvax's bench by the fountain (PIX-253 step 10): Shade's long bench in
-## the Medieval Age atlas, its two ends, a little below his middle so he
-## sits on the left of it with the right kept free (for Maren, if she ever
-## sits down).
-const BENCH: Array[int] = [1659, 1661]
-const BENCH_AT := Vector2(0, 3)
 
 ## The body the hero bumps into (_ready says why this shape), at its
 ## shortest; body_of is each villager's own.
@@ -52,6 +46,15 @@ var _step_dir := "down"
 var _was := Vector2.ZERO
 var _facing := "down"
 var _look_left := 0.0
+## The way they face standing still (PIX-627): their data's `face`, else
+## the street; a spot on the square turns them to its group's middle
+## (Town.gathering_face), so a fête stands in rings that talk, not in rows
+## facing the camera.
+var rest_face := "down"
+## Where those who stand put on their map that day stand (Folk), each a
+## cell their pacing keeps clear of (Npcs.offsets_for, PIX-627: Aske paced
+## into the fishwife's elbow on market day).
+var keep_off := {}
 ## The villagers' one material (PIX-531): the fighters' shader, so the lights
 ## rim them as they rim the hero and the foes. A villager is never flashed
 ## nor dissolved, so all share it, and they still draw together.
@@ -66,7 +69,8 @@ static func rim_material() -> ShaderMaterial:
 
 func _ready() -> void:
 	home = Vector2i(data["x"], data["y"])
-	offsets = Npcs.offsets_for(data, world.map)
+	offsets = Npcs.offsets_for(data, world.map, keep_off)
+	rest_face = String(data.get("face", rest_face))
 	cell = home + Npcs.pace_offset(data, offsets, _beat())
 	position = _center(cell)
 	reset_physics_interpolation()
@@ -78,20 +82,13 @@ func _ready() -> void:
 	sprite.scale = Vector2.ONE * size
 	sprite.position = Vector2(0, PunyArt.lift(art) * size)
 	sprite.material = rim_material()
-	sprite.play(PunyArt.pick(sprite.sprite_frames, "idle", "down"))
+	_facing = rest_face
+	sprite.play(PunyArt.pick(sprite.sprite_frames, "idle", rest_face))
 	# Offset the idle phase per villager so the square doesn't breathe in unison.
 	sprite.frame = Npcs.id_hash(data["id"]) % 2
 	add_child(preload("res://scripts/enemy.gd").ground_shadow(sprite, size, sprite.position.y))
 	# Their feet block the street lamps' light (PIX-490).
 	add_child(NightShadowsLayer.occluder_of(NightShadows.FEET, NightShadows.FOLK))
-	# Morvax's bench by the fountain (PIX-253 step 10): Shade's Medieval Age
-	# bench behind him and on to the next cell east.
-	if data.get("bench", false):
-		for i in BENCH.size():
-			var seat := Sprite2D.new()
-			seat.texture = PunyProps.texture(BENCH[i])
-			seat.position = BENCH_AT + Vector2(TILE * i, 0)
-			add_child(seat)
 	add_child(sprite)
 	# Their mark keeps over their head as they turn (PIX-268).
 	sprite.animation_changed.connect(_place_mark)
@@ -122,16 +119,11 @@ func _ready() -> void:
 	shape.position = box.get_center()
 	add_child(shape)
 	body = shape
-	# The bench's free end blocks its cell as he does his, with the art or
-	# without it.
-	if data.get("bench", false):
-		var end := CollisionShape2D.new()
-		end.shape = rect
-		end.position = shape.position + Vector2(TILE, 0)
-		add_child(end)
 	# Laid down after the body is sized from their standing head (body_of).
 	if Prologue.pinned(data, GameState.progression.prologue):
 		_pin()
+	# Their mark's rank from the start, for Folk to let it show (few_marks).
+	_refresh_mark()
 
 
 ## Lying pinned under a burning beam on the Night of Ash (PIX-515: Bram
@@ -165,9 +157,8 @@ const ROLL_SECONDS := 0.6
 const LYING := BODY_FOOT - BODY.y / 2.0
 ## The beam while they lie under it, else null.
 var beam: Node2D
-## The beam's cell east of them, blocked while it lies there as a bench's
-## free end is: from the east the hero stood in its fire, the flames over
-## their legs.
+## The beam's cell east of them, blocked while it lies there: from the
+## east the hero stood in its fire, the flames over their legs.
 var _beam_body: CollisionShape2D
 var _stood := Vector2.ZERO
 ## Their standing body, kept while they lie: lying, they stop the hero no
@@ -321,6 +312,7 @@ func set_away(gone: bool) -> void:
 	body.set_deferred("disabled", gone)
 	if not gone:
 		gather_at = NOWHERE
+		rest_face = String(data.get("face", "down"))
 		place_at(home + Npcs.pace_offset(data, offsets, _beat()))
 
 
@@ -330,6 +322,8 @@ func place_at(at: Vector2i) -> void:
 	position = _center(cell)
 	_was = position
 	reset_physics_interpolation()
+	if sprite != null:
+		_idle(rest_face)
 
 
 func _process(delta: float) -> void:
@@ -359,6 +353,17 @@ var unmarked := false:
 	set(value):
 		unmarked = value
 		_refresh_mark()
+## Whether their mark may show: Folk lets only a few show at once in sight,
+## the most important first (Folk.MARKS_AT_ONCE, PIX-627: five "!" over the
+## festival's square read as noise).
+var may_mark := false:
+	set(value):
+		if may_mark != value:
+			may_mark = value
+			_refresh_mark()
+## How much the mark they have matters, as Folk ranks it: 0 the main
+## story's, 1 a quest to hand in, 2 one to take, 3 one under way; -1 none.
+var mark_rank := -1
 
 
 ## Their quest mark as things stand: the right one, or none with the marks
@@ -382,6 +387,9 @@ func _refresh_mark() -> void:
 		# the arrow and the map's goal point.
 		if GameState.progression.prologue != Prologue.DONE and id == Prologue.goal(GameState.progression.prologue)["who"]:
 			kind = "letter"
+	mark_rank = -1 if kind == "" else (0 if mark_tone(kind, story) == "gold" else ["ready", "offer", "waiting"].find(kind) + 1)
+	if not may_mark:
+		kind = ""
 	var shown := "" if kind == "" else "%s %s" % [kind, mark_tone(kind, story)]
 	if shown == _mark_shown:
 		return
@@ -485,11 +493,11 @@ func _physics_process(delta: float) -> void:
 	if gait.rest(delta):
 		_idle(_step_dir)
 		_look_left = LOOK_SECONDS
-	elif not gait.walking and _facing != "down":
+	elif not gait.walking and _facing != rest_face:
 		_look_left -= delta
 		if _look_left <= 0.0:
-			var via := Gait.through(_facing, "down")
-			_idle(via if via != "" else "down")
+			var via := Gait.through(_facing, rest_face)
+			_idle(via if via != "" else rest_face)
 			_look_left = Gait.TURN_SECONDS
 
 

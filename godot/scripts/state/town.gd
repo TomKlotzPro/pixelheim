@@ -231,18 +231,43 @@ static func market(key: String) -> Variant:
 	return _data()["market"][key]
 
 
-## Where the town stands about at dusk (PIX-159): a loose ring around the
-## square's heart, open ground only.
-static func gathering_spots(map: MapData) -> Array[Vector2i]:
-	var square := square()
+## Where the town stands about at dusk and all a festival day (PIX-159,
+## PIX-627): town.json's `gathering`, group by group in the order they fill,
+## each spot on open ground with nothing set out on it and no way out, and
+## a cell clear of everyone `standing` there that day (cell -> anything:
+## the keepers, the barker, Morvax). Without `standing`, every spot the
+## ground leaves open: the cells the town's dressing keeps clear (Yards).
+static func gathering_spots(map: MapData, standing := {}) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	for offset: Vector2i in [
-		Vector2i(-2, -1), Vector2i(2, -1), Vector2i(-3, 1), Vector2i(3, 1), Vector2i(-1, 2), Vector2i(1, 2),
-		Vector2i(-2, 3), Vector2i(2, 3), Vector2i(0, -2), Vector2i(-4, -1), Vector2i(4, -1), Vector2i(0, 4),
-	]:
-		var cell := square + offset
-		if map.is_walkable(cell) and not map.covered.has(cell) and not map.portals.has(cell):
-			out.append(cell)
+	for group: Array in _gathering():
+		for cell: Vector2i in group:
+			if map.is_walkable(cell) and not map.covered.has(cell) and not map.portals.has(cell) and not Npcs.near(cell, standing):
+				out.append(cell)
+	return out
+
+
+## The way someone on the square's spot `spot` faces (PIX-627): their
+## group's middle, along the longer way to it, so each group talks among
+## itself; down, to the street, for a cell that is no spot.
+static func gathering_face(spot: Vector2i) -> String:
+	for group: Array in _gathering():
+		if spot not in group:
+			continue
+		var middle := Vector2.ZERO
+		for cell: Vector2i in group:
+			middle += Vector2(cell) / group.size()
+		var to := middle - Vector2(spot)
+		if absf(to.x) >= absf(to.y):
+			return "right" if to.x > 0.0 else "left"
+		return "down" if to.y > 0.0 else "up"
+	return "down"
+
+
+## town.json's `gathering` groups, as cells.
+static func _gathering() -> Array:
+	var out := []
+	for group: Array in _data()["gathering"]["groups"]:
+		out.append(group.map(func(at: Array) -> Vector2i: return Vector2i(int(at[0]), int(at[1]))))
 	return out
 
 

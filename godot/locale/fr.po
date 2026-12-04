@@ -15133,8 +15133,8 @@ msgid "(He knows the hand before he breaks the seal, and reads it aloud, slowly,
 msgstr "(Il reconnaît l'écriture avant d'avoir brisé le sceau, et lit à voix haute, lentement, comme si les mots pouvaient changer.) « Rentrez, vieille tête de mule. Personne n'est fâché. Moi, si, mais rentrez quand même. La soupe est sur le feu. - M. »"
 
 #: assets/data/progression.json
-msgid "(He shifts along the bench to make room.) Sit, courier. The fountain's too loud, but the company's improving."
-msgstr "(Il se pousse sur le banc pour vous faire de la place.) Asseyez-vous, messager. La fontaine fait trop de bruit, mais la compagnie s'améliore."
+msgid "(He makes room beside him by the fountain.) Stay a while, courier. The fountain's too loud, but the company's improving."
+msgstr "(Il vous fait de la place à côté de lui, près de la fontaine.) Restez un peu, messager. La fontaine fait trop de bruit, mais la compagnie s'améliore."
 
 #: assets/data/progression.json
 msgid "(He touches the last of the tally marks.) Forty lamps, last night. She built herself a town after all."

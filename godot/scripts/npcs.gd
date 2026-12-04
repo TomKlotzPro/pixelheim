@@ -262,17 +262,31 @@ static func by_id(id: String, settlers: Array, done: Variant = null) -> Dictiona
 	return {}
 
 
-## Pacing offsets that are walkable and portal-free on the villager's map,
-## computed on demand because homes move as the town grows (offsetsFor).
-static func offsets_for(npc: Dictionary, map: MapData) -> Array[Vector2i]:
+## Pacing offsets that are walkable, portal-free and clear of anything set
+## out on the villager's map, computed on demand because homes move as the
+## town grows (offsetsFor); and a cell clear of anyone standing put there
+## (`keep_off`, cell -> anything: PIX-627, Aske paced into the fishwife's
+## elbow on market day).
+static func offsets_for(npc: Dictionary, map: MapData, keep_off := {}) -> Array[Vector2i]:
 	var home := Vector2i(npc["x"], npc["y"])
 	var out: Array[Vector2i] = []
 	for offset in LOOP:
-		if map.is_walkable(home + offset) and not map.portals.has(home + offset):
+		var at := home + offset
+		if map.is_walkable(at) and not map.portals.has(at) and not map.covered.has(at) and not near(at, keep_off):
 			out.append(offset)
 	if out.is_empty():
 		out.append(Vector2i.ZERO)
 	return out
+
+
+## Whether anyone in `standing` (cell -> anything) stands on `cell` or a
+## cell beside it, corners too (PIX-627: no two folk within a cell).
+static func near(cell: Vector2i, standing: Dictionary) -> bool:
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			if standing.has(cell + Vector2i(x, y)):
+				return true
+	return false
 
 
 static func id_hash(id: String) -> int:
