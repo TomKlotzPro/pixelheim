@@ -55,7 +55,7 @@ func test_each_rank_opens_one_step_of_the_path() -> void:
 	assert_eq(_ids(Ranks.path_choices(hero)), ["unbroken"], "only its own capstone follows")
 	assert_true(state.training.choose_path("unbroken"))
 	assert_eq(Ranks.path_choices(hero), [], "the walk is complete")
-	assert_eq(HeroRules.passives(state.hero)["defense"], HeroRules.path_node("unbroken")["passive"].get("defense", 0))
+	assert_eq(HeroRules.passives(state.hero, state.pack)["defense"], HeroRules.path_node("unbroken")["passive"].get("defense", 0))
 
 
 func test_older_saves_walk_from_their_spec() -> void:

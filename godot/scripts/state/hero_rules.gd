@@ -2,19 +2,25 @@ class_name HeroRules
 ## areas: rank combat
 ## What the hero's numbers add up to, ported from src/game/hero/{character,
 ## skillTree,paths,ranks}.ts: stats with gear, armor, the passives of owned
-## skills and the walked path, level-ups. Pure functions over HeroState +
-## InventoryState and the exported skill/path tables (combat.json).
+## skills, the walked path and the quirks worn (PIX-621), level-ups. Pure
+## functions over HeroState + InventoryState and the exported skill/path
+## tables (combat.json).
 
 const ARMOR_SLOTS := ["body", "offhand", "head", "hands", "feet", "neck", "ring1", "ring2"]
 ## What every passive can grant. The web's flee chance did nothing in a
 ## real-time fight; PIX-190 made those nodes move speed, a quicker dodge and
 ## a sure crit after one ("dodgeCrit"), and the later tiers add a share of
 ## damage dealt back as health ("lifeSteal"), stronger skills and heals.
+## Gear's quirks (PIX-621) feed the same table and add three of their own: a
+## blow that doesn't shove the hero ("noStagger"), a fight's first blow
+## taken whole ("blocksFirstBlow", the Aegis's rule) and wolves that stand
+## and fight a hero they would run from ("wolvesStand").
 const NO_PASSIVES := {
 	"defense": 0, "carryBonus": 0, "critChance": 0.0, "killRefundMp": 0,
 	"goldBonus": 0.0, "lowHpBonus": 0.0, "stunResist": false, "poisonResist": false,
 	"attackInflict": null, "moveSpeed": 0.0, "dodgeCooldown": 0.0, "dodgeCrit": false,
 	"lifeSteal": 0.0, "skillPower": 0.0, "healBonus": 0.0,
+	"noStagger": false, "blocksFirstBlow": false, "wolvesStand": false,
 }
 ## However many nodes stack them: a hero no more than 40% quicker, a dodge
 ## no more than 60% sooner.
@@ -56,7 +62,7 @@ static func total_armor(pack: InventoryState) -> int:
 
 ## Innate defense plus armor plus passives (totalDefense).
 static func total_defense(hero: HeroState, pack: InventoryState) -> int:
-	return int(hero.stats.get("defense", 0)) + total_armor(pack) + int(passives(hero)["defense"])
+	return int(hero.stats.get("defense", 0)) + total_armor(pack) + int(passives(hero, pack)["defense"])
 
 
 static func weapon(pack: InventoryState) -> Dictionary:
@@ -83,8 +89,10 @@ static func path_node(id: String) -> Dictionary:
 	return {}
 
 
-## Owned passive skills plus the deepest path step (getPassives + activeNode).
-static func passives(hero: HeroState) -> Dictionary:
+## Owned passive skills plus the deepest path step (getPassives + activeNode),
+## then the quirks `pack` wears (PIX-621): last, so a worn bite (Frostweave's
+## chill) is the one that lands over the tree's.
+static func passives(hero: HeroState, pack: InventoryState) -> Dictionary:
 	var merged := NO_PASSIVES.duplicate()
 	var sources: Array = []
 	var path := walked(hero)
@@ -93,6 +101,8 @@ static func passives(hero: HeroState) -> Dictionary:
 	for node: Dictionary in Skills.tree(hero.role_id):
 		if node["kind"] == "passive" and node["id"] in hero.skill_nodes and node.has("passive"):
 			sources.append(node["passive"])
+	for quirk_id: String in pack.worn_quirks():
+		sources.append(Economy.quirks()["all"][quirk_id]["passive"])
 	for effects: Dictionary in sources:
 		for key: String in effects:
 			if key == "attackInflict":

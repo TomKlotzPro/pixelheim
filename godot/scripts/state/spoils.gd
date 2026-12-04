@@ -87,7 +87,7 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 			var grown := Town.garden_count()
 			owner.pack.add_item(crop, grown)
 			log.append(Text.t("Your garden ripens: %s.") % Text.count(grown, Catalog.item_name(crop)))
-	var passives := HeroRules.passives(owner.hero)
+	var passives := HeroRules.passives(owner.hero, owner.pack)
 	# The King's Signet's tenth (PIX-376) is the pack's worn bonus.
 	var gold := roundi(fighter["gold"] * (1 + passives["goldBonus"] + owner.holdings.commission_buff("gold") + owner.household.home_buff("gold") + owner.pack.worn_gold_bonus()))
 	# A night in your own bed (PIX-179): more XP for a while.
