@@ -1031,8 +1031,8 @@ class Painting extends Control:
 
 	## Where `lead` points on this page, in its cells: the person it's about
 	## where they stand now, its spot when it's on a map drawn here, or the
-	## door on the page where the way to its map leaves it (from where the
-	## hero stands, on their page); NOWHERE for nowhere.
+	## door on the page where the hero's way to its map leaves it (on
+	## another page, only one that way crosses); NOWHERE for nowhere.
 	func _cell_of(lead: Dictionary) -> Vector2i:
 		if lead.is_empty():
 			return Bearing.NOWHERE
@@ -1045,7 +1045,8 @@ class Painting extends Control:
 			var cell: Vector2i = lead["cell"]
 			return cell + at_of(to) if cell != Bearing.NOWHERE else cell
 		var ids: Array = _on_page().map(func(sheet: Dictionary) -> String: return sheet["id"])
-		var exit := Atlas.way_off(ids, world.map.id if home else map.id, to)
+		# Another page: where the hero's way crosses it, if it does.
+		var exit := Atlas.way_off(ids, Atlas.way_in(ids, world.map.id, to), to)
 		if exit.is_empty():
 			return Bearing.NOWHERE
 		return exit["cell"] + at_of(exit["map"])

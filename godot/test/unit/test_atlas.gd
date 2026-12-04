@@ -138,6 +138,17 @@ func test_a_way_off_the_page_leaves_from_its_last_map() -> void:
 	assert_eq(Atlas.way_off(reach, "overworld", "nowhere"), {}, "no way there")
 
 
+## PIX-614: the hero in Saltmere, headed for the village, the Captain's
+## Hall's page showed a Goal on the crypt's door, its way up.
+func test_another_page_shows_the_way_only_where_the_heros_way_crosses_it() -> void:
+	var reach: Array = ReachPlane.maps()
+	assert_eq(Atlas.way_in(["cellars_hall"], "saltmere", "town"), "", "the cellars are off the hero's way")
+	assert_eq(Atlas.way_in(["cellars_crypt"], "cellars_hall", "town"), "cellars_crypt", "up from the hall, the crypt is on it")
+	assert_eq(Atlas.way_in(reach, "cellars_hall", "town"), "greyhold", "and the Ashenreach's page from Greyhold")
+	assert_eq(Atlas.way_in(["town"], "town", "saltmere"), "town", "the hero's own page")
+	assert_eq(Atlas.way_in(["cellars_hall"], "saltmere", "nowhere"), "", "no way there")
+
+
 func test_the_pages_turn_round() -> void:
 	var pages: Array[String] = ["overworld", "town", "greyhold"]
 	assert_eq(Atlas.turn(pages, "town", 1), "greyhold")

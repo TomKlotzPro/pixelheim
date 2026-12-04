@@ -200,6 +200,8 @@ func test_the_map_keeps_the_main_story_as_a_hollow_diamond() -> void:
 	painting.world = world
 	painting.map = MapData.load_by_id("town")
 	painting.home = false
+	# The hero in the village: their way off the page starts here.
+	world.map = painting.map
 	var lead := {"who": "", "map_id": "town", "cell": Vector2i(10, 10), "main": false}
 	world.hud.bearing = lead
 	assert_eq(painting.goal_cell(), Vector2i(10, 10))
