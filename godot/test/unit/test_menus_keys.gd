@@ -296,6 +296,32 @@ func test_the_chosen_thing_is_kept_across_tabs_and_a_changed_list() -> void:
 	assert_eq(counter.selected, mini(at - 1, counter.rows.size() - 1), "the place, once the thing is gone")
 
 
+## PIX-612: X asked "Press X again" and Z dropped the sword; so did X once
+## a step off the row and back had cleared the question. A drop for good
+## answers only its own key's question, and only while it is shown.
+func test_a_drop_for_good_answers_only_the_question_shown() -> void:
+	var piece := InventoryState.create_gear("iron_sword")
+	GameState.pack.gear.append(piece)
+	var pack := _open(InventoryScreen.new()) as InventoryScreen
+	var here := func() -> bool: return not GameState.pack.gear_by_uid(piece["uid"]).is_empty()
+	pack._select(pack.rows.find_custom(func(row: Dictionary) -> bool: return row["kind"] == "gear" and row["piece"]["uid"] == piece["uid"]))
+	assert_gt(pack.rows.size(), 1, "a row to step to")
+	pack._command(_action("drop")).call()
+	assert_string_contains(pack.status.text, "Press X again")
+	pack._command(_action("drop_all")).call()
+	assert_true(here.call(), "Z doesn't answer X's question")
+	assert_string_contains(pack.status.text, "Press Z again", "it asks its own")
+	pack._command(_action("drop")).call()
+	assert_true(here.call(), "nor X Z's")
+	pack._command(_action("move_down")).call()
+	pack._command(_action("move_up")).call()
+	assert_eq(pack.status.text, "", "a step off the row and back clears the question")
+	pack._command(_action("drop")).call()
+	assert_true(here.call(), "and a question no longer shown confirms nothing")
+	pack._command(_action("drop")).call()
+	assert_false(here.call(), "X twice, the question shown: the sword goes")
+
+
 ## PIX-569: with Talk / interact on R the pack's footer read "R equip / use
 ## ... R sort" and R only ever took the sword off. Sort moves to E, the key
 ## interact left, and the footer says so.
