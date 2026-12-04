@@ -566,6 +566,11 @@ frozen-cave | --map icecave_lake --at 30,14 | map=icecave_lake frozen=floor 265 
 # road's grey ridges left their own and its flats scorched, and Blackiron
 # worked - every rail of its lines laid (no camp across them since
 # PIX-554), spoil, and shoring, carts, winches and ore standing at its faces.
+# PIX-611: the Frostgate's snow lies on the Reach's ground a few cells past
+# its line (it stopped dead on the line, ruled across the screen): the road
+# at the pass is trodden grey, the Reach's dirt further down untoned.
+snow-line | --map overworld --at 68,1 | map=overworld cell=\(68, 1\) tone=tone | field travel
+snow-line-past | --map overworld --at 68,9 | map=overworld cell=\(68, 9\) tone=none | field travel
 # PIX-602: the burn reads across a map's lines, so six of Blackiron's 563 rock
 # cells, by its south line, stay green as the Mirefen's rock across it does.
 ground-scorched | --map overworld --at 18,22 | map=overworld scorch=burnt8[0-9]{2},snags[2-4][0-9]{2},cinders[1-9][0-9]+,rails0,spoil0,standing0 | field
