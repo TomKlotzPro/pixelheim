@@ -1612,7 +1612,7 @@
     "yeti": {"trick": "charge", "every": 5.0, "tell": 0.8, "range": [0, 5.0], "length": 6.0, "past": 1.5, "width": 1.4, "rush": 0.22, "power": 1.0, "winded": 1.0, "says": "Stamps, then charges. Step aside."},
     "frost_mammoth": {"trick": "charge", "every": 5.5, "tell": 0.9, "range": [0, 5.0], "length": 6.0, "past": 1.5, "width": 1.8, "rush": 0.26, "power": 1.0, "winded": 1.2, "says": "Stamps, then charges. Step aside."},
     "wyvern": {"trick": "swoop", "every": 6.0, "lift": 0.35, "tell": 0.8, "range": [0, 6.0], "radius": 1.3, "power": 0.8, "landed": 0.8, "says": "Swoops onto its shadow. Move!"},
-    "imp": {"trick": "swoop", "every": 6.0, "lift": 0.3, "tell": 0.75, "range": [0, 6.0], "radius": 1.2, "power": 0.8, "landed": 0.7, "says": "Swoops onto its shadow. Move!"},
+    "imp": {"trick": "swoop", "every": 9.0, "lift": 0.3, "tell": 0.75, "range": [0, 6.0], "radius": 1.2, "power": 0.6, "landed": 0.7, "says": "Swoops onto its shadow. Move!"},
     "troll": {"trick": "regrow", "below": 0.6, "wait": 1.5, "seconds": 2.0, "share": 0.25, "every": 6.0, "says": "Mends when left alone. Keep at it."}
   },
   "eliteMoves": {
