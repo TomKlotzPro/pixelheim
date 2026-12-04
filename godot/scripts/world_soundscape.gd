@@ -92,9 +92,7 @@ func refresh() -> void:
 		Sound.play_track(Sound.track_for(world.map.id, fight, GameState.progression.prologue != Prologue.DONE))
 	# By the ground underfoot, the Reach's ash or its marsh (PIX-413); a
 	# shower heard, running water near (PIX-414).
-	var cell: Vector2i = world.player_cell
-	var here := Sound.ambience_for(world.map.id, world.map.region_at(cell), DayNight.is_night(GameState.world.steps), raining() or rain_on_roof(), Sound.near_river(world.map, cell))
-	Sound.set_ambience(here)
+	Sound.set_ambience(place_at(world.map, world.player_cell))
 	# The soundscape changes slowly: twice a second is plenty.
 	soundscape_left -= get_process_delta_time()
 	if soundscape_left <= 0.0:
@@ -135,10 +133,17 @@ func raining() -> bool:
 	return world.atmosphere != null and world.atmosphere.rain > RAIN_HEARD
 
 
+## Where the hero's ears are on `map` at `cell` now (audio.json's "places"):
+## the hero's own, or the map past a line, its sounds made ready ahead
+## (Sound.warm_place, PIX-615).
+func place_at(map: MapData, cell: Vector2i) -> String:
+	return Sound.ambience_for(map.id, map.region_at(cell), DayNight.is_night(GameState.world.steps), raining() or rain_on_roof(map), Sound.near_river(map, cell))
+
+
 ## A shower on the roof of a village house (PIX-414): the inn on a rainy
 ## night hears what falls on the village outside.
-func rain_on_roof() -> bool:
-	return Weather.under_roof(world.map) and Weather.rain_at(GameState.world.steps) > RAIN_HEARD
+func rain_on_roof(map: MapData) -> bool:
+	return Weather.under_roof(map) and Weather.rain_at(GameState.world.steps) > RAIN_HEARD
 
 
 ## A camp's fire within a few tiles of the hero.

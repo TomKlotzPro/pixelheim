@@ -66,9 +66,11 @@ func test_the_letters_are_rows_by_their_address_to_deliver() -> void:
 		var lead: Dictionary = _row(quest_id)["lead"]
 		assert_ne(String(Quests.by_id(quest_id)["addressed"]), "")
 		if lead.has("gate"):
-			# Past a gate still shut (PIX-254): to what opens it, in its words.
-			var said := Gates.line(Gates.by_id(lead["gate"]), state.progression, state.settlement).trim_suffix(".")
-			assert_true(String(_row(quest_id)["line"]).begins_with(said), "%s waits on a gate" % quest_id)
+			# Past a gate still shut (PIX-254): to what opens it, the gate's
+			# words over the envelope; the row keeps its own (PIX-614).
+			var said := Gates.line(Gates.by_id(lead["gate"]), state.progression, state.settlement)
+			assert_true(String(_row(quest_id)["detail"]).begins_with(said), "%s waits on a gate" % quest_id)
+			assert_eq(_row(quest_id)["line"], Bearing.line(Bearing.of_quest(Quests.by_id(quest_id), state.progression, state.settlement, state.pack.items)), "%s says its own step" % quest_id)
 			continue
 		assert_eq(lead["who"], RECIPIENTS[quest_id], "%s leads to its recipient" % quest_id)
 	assert_false(_row("letter_wenna")["lead"].has("gate"), "the cliff road is clear once the letters are out")
@@ -198,6 +200,8 @@ func test_the_map_keeps_the_main_story_as_a_hollow_diamond() -> void:
 	painting.world = world
 	painting.map = MapData.load_by_id("town")
 	painting.home = false
+	# The hero in the village: their way off the page starts here.
+	world.map = painting.map
 	var lead := {"who": "", "map_id": "town", "cell": Vector2i(10, 10), "main": false}
 	world.hud.bearing = lead
 	assert_eq(painting.goal_cell(), Vector2i(10, 10))

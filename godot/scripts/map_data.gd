@@ -18,8 +18,10 @@ var covered := {}
 ## Cells a feature draws as shallow water over open ground (PIX-548: the
 ## strips beside the Mirefen's boardwalks): walked as before, their water
 ## drawn ankle-deep (PunyTerrain.WATER_SHALLOWS), and whoever crosses them
-## wades (Wading).
+## wades (Wading). The sea cave's pools are its shallows too (PIX-614),
+## its waterline in their foam (`shallows_lip`).
 var shallows := {}
+var shallows_lip := Wading.LIP
 ## Which drawing of the map this is: "@2", "@3" for the bigger houses.
 var variant := ""
 ## How a map is drawn when it isn't the open air: "cave" draws it in dungeon

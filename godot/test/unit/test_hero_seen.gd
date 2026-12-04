@@ -142,6 +142,37 @@ func test_no_walkable_cell_hides_the_hero() -> void:
 		root.free()
 
 
+## One of see_through.gdshaderinc's numbers, read from its source.
+func _shader_numbers(named: String) -> Array[float]:
+	var found := RegEx.create_from_string("const \\w+ %s = (?:vec2\\()?([0-9.]+)(?:, ([0-9.]+)\\))?;" % named).search(FileAccess.get_file_as_string("res://shaders/see_through.gdshaderinc"))
+	assert_not_null(found, named)
+	var out: Array[float] = []
+	for index in range(1, found.get_group_count() + 1):
+		if found.get_string(index) != "":
+			out.append(float(found.get_string(index)))
+	return out
+
+
+## PIX-605: a fight under the Deepwood's crowns was two faint shapes in a
+## small hole. Each crown kept a tenth of itself in the oval's middle and
+## more toward its edge, and six and more stand over one figure there. Now
+## every pixel of a figure stands where the oval leaves nothing of a piece,
+## so it shows whole through any number of them (see_through_round's sums,
+## from the shader's own numbers; the foes' ovals are the hero's).
+func test_a_figure_shows_whole_through_any_number_of_crowns() -> void:
+	var reach := _shader_numbers("SEE_THROUGH_REACH")
+	var rise := _shader_numbers("SEE_THROUGH_RISE")[0]
+	var whole := _shader_numbers("SEE_THROUGH_WHOLE")[0]
+	assert_eq(_shader_numbers("SEE_THROUGH_LEFT")[0], 0.0, "nothing of a piece left in the oval's middle")
+	var furthest := 0.0
+	for pixel: Vector2 in _figure():
+		furthest = maxf(furthest, ((pixel.floor() + Vector2(0.5, 0.5 + rise)) / Vector2(reach[0], reach[1])).length())
+	assert_lt(furthest, whole, "the whole figure in the oval's clear middle")
+	# Still an oval about a figure, not a clearing: under a cell and a
+	# quarter either side.
+	assert_lte(reach[0], MapView.TILE * 1.25, "no wider than a figure and a hand")
+
+
 ## PIX-601: two trolls at the hero's side in the Deepwood, and only the
 ## nearest one's crowns opened: the other was a red bar over the trees, and
 ## a golem's level over them with no body. The trees open round four foes,

@@ -31,7 +31,7 @@ const SCENES := {
 		"on": {"harp": "caption", "third": "fade", "strings": "caption", "bar": "shake", "height": "actor"},
 	},
 	"vault_door": {
-		"theme": "vault", "seconds": 10.3, "holds": [3.2, 3.4, 2.8],
+		"theme": "vault", "seconds": 10.3, "holds": [3.2, 3.4, 2.1],
 		"on": {"voices": "camera", "hit": "card", "door": "wait"},
 	},
 	"ending_home": {
@@ -281,6 +281,46 @@ func test_a_line_longer_than_its_hold_is_typed_and_read_before_what_follows() ->
 	for frame in 3:
 		await get_tree().process_frame
 	assert_eq(ended, [true], "it ends once that line had its time")
+	get_tree().paused = false
+
+
+## PIX-607: the Vault's card came up 0.3 s into Fafnyr's French punchline,
+## bare across him, and the dark took it half a second later.
+func test_a_card_comes_after_the_line_before_it_and_is_read_before_the_end() -> void:
+	var line := "\"Take it. It's all corners.\" ".repeat(4)
+	var read := line.length() * Cutscene.TYPE_S + Cutscene.WHOLE_S
+	var scene := Cutscene.new()
+	scene.scene_id = "none"
+	get_tree().root.add_child(scene)
+	var ended: Array[bool] = []
+	scene.on_done = func() -> void: ended.append(true)
+	scene.steps = [
+		{"kind": "caption", "text": line, "hold": 2.0, "t": 0.0},
+		{"kind": "card", "text": "The Kings' Vault", "sub": "Under the summit, the old kings' hoard.", "t": 2.2},
+		{"kind": "fade", "to": "black", "seconds": 0.1, "t": 2.5},
+	]
+	var cards := func() -> Array: return scene.get_children().filter(func(node: Node) -> bool: return node is PanelContainer)
+	for frame in 3:
+		await get_tree().process_frame
+	scene.clock = 2.6
+	for frame in 3:
+		await get_tree().process_frame
+	assert_eq([scene.caption.text, cards.call().size()], [line, 0], "no card while the line before it is still read")
+	scene.clock = read + 0.1
+	for frame in 3:
+		await get_tree().process_frame
+	assert_eq([scene.caption.text, cards.call().size()], ["", 1], "the card alone, on its plate")
+	var card: PanelContainer = cards.call()[0]
+	assert_gt(card.get_index(), scene.black.get_index(), "over the black: the fade after it doesn't take it")
+	assert_almost_eq(card.get_rect().get_center().x, Cutscene.VIEW.x / 2.0, 1.0, "in the middle")
+	scene.clock = read + 1.4
+	for frame in 12:
+		await get_tree().process_frame
+	assert_eq(ended, [], "the scene doesn't end under a card just come up")
+	scene.clock = read + 0.1 + Cutscene.line_seconds("The Kings' VaultUnder the summit, the old kings' hoard.", 0.0) + 0.2
+	for frame in 3:
+		await get_tree().process_frame
+	assert_eq(ended, [true], "it ends once the card was read")
 	get_tree().paused = false
 
 

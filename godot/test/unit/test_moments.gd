@@ -136,3 +136,56 @@ func test_a_refusal_proved_wrong_leaves_the_plate() -> void:
 	messages.withdraw(refused)
 	messages.message_fade.custom_step(30.0)
 	assert_eq(messages._message_now, "", "withdrawn while it waited: never said")
+
+
+## The log's lines up, whichever wait.
+func _chips(messages: Messages) -> Array:
+	return messages.log_box.get_children().filter(func(chip: Node) -> bool: return not chip.is_queued_for_deletion()).map(
+		func(chip: Node) -> String: return (chip.get_child(0) as Label).text)
+
+
+## PIX-608: « A First Brew: ready to hand in to Alchemist Vex. » stepped
+## aside for « Quest complete » and came back after it, the brew handed in.
+## A quest done takes what the log says of its count with it, no other's.
+func test_a_quest_done_takes_its_hand_in_line_with_it() -> void:
+	var world: FellWorld = add_child_autofree(FellWorld.new())
+	world.hud.card = false
+	var hud: CanvasLayer = add_child_autofree(CanvasLayer.new())
+	var messages: Messages = add_child_autofree(Messages.new())
+	messages.world = world
+	messages.build_log(hud)
+	messages.build_plate(hud)
+	var ready := "A First Brew: ready to hand in to Alchemist Vex."
+	messages.log_lines([ready, "Slime Trouble: 2/3."], true)
+	assert_eq(_chips(messages), [ready], "said as the brew was made")
+	messages.flash("Quest complete: A First Brew. +30 XP, +20 gold.")
+	assert_eq(_chips(messages), [], "the plate's turn")
+	messages.message_fade.custom_step(30.0)
+	assert_eq(_chips(messages), ["Slime Trouble: 2/3."], "handed in: its hint never comes back, another quest's count does")
+
+
+## PIX-608: a kill's « Mastery: Beasts Slayer I » waited out a fall and
+## showed 41 s on, outside the town's wall. What a kill won is said on the
+## map it fell on (Foes.on_enemy_died), or not at all.
+func test_a_kills_line_is_not_said_on_another_map() -> void:
+	var world: FellWorld = add_child_autofree(FellWorld.new())
+	world.map = MapData.new()
+	world.map.id = "seacave_grotto"
+	var hud: CanvasLayer = add_child_autofree(CanvasLayer.new())
+	var messages: Messages = add_child_autofree(Messages.new())
+	messages.world = world
+	messages.build_log(hud)
+	messages.build_plate(hud)
+	var mastery := "Mastery: Beasts Slayer I. +5% damage against beasts."
+	messages.log_lines([mastery], true, true)
+	assert_eq(_chips(messages), [], "it waits out the card")
+	world.hud.card = false
+	messages.update()
+	assert_eq(_chips(messages), [mastery], "and is said where the beast fell")
+	messages.clear()
+	world.hud.card = true
+	messages.log_lines([mastery], true, true)
+	world.map.id = "town"
+	world.hud.card = false
+	messages.update()
+	assert_eq(_chips(messages), [], "the hero gone from there: never said late")

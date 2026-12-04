@@ -72,6 +72,29 @@ func test_a_ring_spreads_as_it_moves() -> void:
 	assert_eq(_rings(figure), 1, "none out of the water")
 
 
+## PIX-614: heroes, bosses and slimes stood in the sea cave's pools as on
+## the floor. Its pools are its shallows, waded in their own foam.
+func test_the_sea_caves_pools_are_waded_in_its_foam() -> void:
+	var map := MapData.load_by_id("seacave")
+	var root := Node2D.new()
+	add_child_autofree(root)
+	var actors := Node2D.new()
+	root.add_child(actors)
+	var view := MapView.new(map, actors)
+	view.plan(map.spawn)
+	view.build(root)
+	assert_gt(map.shallows.size(), 10, "its pools")
+	assert_eq(map.shallows.keys(), (view.dressing["water"] as Dictionary).keys(), "every cell of them, and no other")
+	assert_eq(map.shallows_lip, Wading.SEA_LIP)
+	var figure := _figure()
+	var sprite: AnimatedSprite2D = figure.get_child(0)
+	Wading.tread(figure, sprite, true, map.shallows_lip)
+	assert_eq((sprite.material as ShaderMaterial).get_shader_parameter("wade_lip"), Wading.SEA_LIP, "its waterline in the sea's foam")
+	figure.position.x += Wading.STRIDE
+	Wading.tread(figure, sprite, true, map.shallows_lip)
+	assert_eq((figure.get_parent().get_child(1) as Sprite2D).self_modulate, Wading.SEA_LIP, "and its rings")
+
+
 func test_no_ring_with_reduce_motion() -> void:
 	GameState.settings.reduce_motion = true
 	var figure := _figure()
@@ -83,8 +106,9 @@ func test_no_ring_with_reduce_motion() -> void:
 	assert_eq(Wading.sunk(sprite), Wading.SINK, "but the feet still sink")
 
 
-## Whole pixels of the art, never half-transparent: each of a ring's is the
-## lip's colour whole or nothing, and a ring thins as it spreads.
+## Whole pixels of the art, never half-transparent: each of a ring's is
+## white whole or nothing (tinted the lip as it's laid), and a ring thins as
+## it spreads.
 func test_the_rings_are_whole_pixels() -> void:
 	var image := Wading.draw_rings()
 	assert_eq(image.get_size(), Vector2i(Wading.RING_SIZE.x * Wading.RINGS.size(), Wading.RING_SIZE.y))
@@ -97,7 +121,7 @@ func test_the_rings_are_whole_pixels() -> void:
 				if pixel.a > 0.0:
 					count += 1
 					assert_eq(pixel.a, 1.0, "ring %d's pixel at %d,%d whole" % [n, x, y])
-					assert_almost_eq(pixel.g, Wading.LIP.g, 0.01, "and the lip's colour")
+					assert_eq(pixel, Color.WHITE, "white, for the lip's tint")
 		drawn.append(count)
 	assert_gt(drawn[0], 6, "the first ring drawn")
 	assert_lt(drawn[-1], drawn[-2], "the last thinner than the one before")
