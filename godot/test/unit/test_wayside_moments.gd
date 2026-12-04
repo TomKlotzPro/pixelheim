@@ -175,8 +175,9 @@ func test_whoever_waits_by_the_road_is_away_from_home() -> void:
 	assert_true(town.any(func(npc: Dictionary) -> bool: return npc["id"] == "kid_pip"), "Pip lives in town")
 	var placed := WaysideMoments.placed(town, "town", moment)
 	assert_false(placed.any(func(npc: Dictionary) -> bool: return npc["id"] == "kid_pip"), "and is out after the frog")
-	var reach := WaysideMoments.placed([], Routes.MAP, moment)
-	assert_eq(reach.size(), 1, "on the Reach, by the road")
+	var visitor := {"id": "lamp_visitor_saltmere", "mapId": Routes.MAP, "x": 60, "y": 30, "name": "Pip", "sprite": "child"}
+	var reach := WaysideMoments.placed([visitor], Routes.MAP, moment)
+	assert_eq(reach.size(), 1, "on the Reach, by the road, not at a lamp too")
 	assert_eq(reach[0]["wayside"], "pip_frog")
 	assert_eq(Vector2i(int(reach[0]["x"]), int(reach[0]["y"])), Vector2i(32, 34))
 	assert_eq(reach[0]["name"], "Pip")

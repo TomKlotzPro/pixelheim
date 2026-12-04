@@ -153,6 +153,7 @@ func test_an_answers_thread_is_only_for_the_hero_who_gave_it() -> void:
 func test_each_answers_row_says_what_it_pays() -> void:
 	assert_eq(Choices.pay({"gold": 40, "xp": 12}), "40 gold, 12 XP")
 	assert_eq(Choices.pay({"gold": 60, "xp": 25, "itemId": "pearl"}), "60 gold, 25 XP, Pearl")
+	assert_eq(Choices.pay({"xp": 5, "stamp": true}), "5 XP, a postmark", "a wayside answer's stamp (PIX-625)")
 	for quest_id: String in ASKED:
 		for option: Dictionary in Quests.by_id(quest_id)["choice"]["options"]:
 			assert_ne(Choices.pay(option["reward"]), "", "%s:%s pays something, and says so" % [quest_id, option["id"]])

@@ -20300,6 +20300,10 @@ msgstr "Faites le tour des étals sur la place"
 msgid "Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day."
 msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce qu'on ne trouve nulle part ailleurs. Ils remballent à l'aube et reviennent tous les sept jours."
 
+#: scripts/features/wayside_moments/feature.gd
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
 #: scripts/home_screen.gd
 msgid "%s: %s"
 msgstr "%s : %s"
@@ -22212,6 +22216,10 @@ msgstr "%d XP"
 msgid "%d gold"
 msgstr "%d or"
 
+#: scripts/state/choices.gd
+msgid "a postmark"
+msgstr "un cachet"
+
 #: scripts/state/depths.gd
 msgid "%s, floor %d of %d"
 msgstr "%s, étage %d sur %d"
@@ -23159,10 +23167,6 @@ msgstr "%d points"
 #: scripts/world_interaction.gd
 msgid "%d skills"
 msgstr "%d compétences"
-
-#: scripts/world_interaction.gd
-msgid "%s (%s)"
-msgstr "%s (%s)"
 
 #: scripts/world_interaction.gd
 msgid "1 point"

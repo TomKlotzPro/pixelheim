@@ -114,7 +114,9 @@ static func placed(folk: Array, map_id: String, moment: Dictionary) -> Array:
 	if moment.is_empty():
 		return folk
 	var away := String(moment.get("npc", ""))
-	var out := folk.filter(func(npc: Dictionary) -> bool: return npc["id"] != away)
+	# By name too: a healed lamp's visitor is a villager under another id.
+	var name := String(Npcs.by_id(away, []).get("name", "")) if away != "" else ""
+	var out := folk.filter(func(npc: Dictionary) -> bool: return npc["id"] != away and (name == "" or npc.get("name", "") != name))
 	if moment["map"] == map_id:
 		out.append(figure(moment))
 	return out
@@ -160,7 +162,8 @@ static func spots_on(map_id: String) -> Array[Vector2i]:
 	return out
 
 
-## Whether the prop blocks its cells: a frog is stepped round, not on.
+## Whether the prop blocks its cells: the frog doesn't, the hero may step
+## over it.
 static func blocks(moment: Dictionary) -> bool:
 	return moment.has("prop") and (moment["prop"] as Dictionary).get("art", "") != "frog"
 

@@ -41,7 +41,12 @@ func interact(world: World, _cell: Vector2i) -> bool:
 	var options: Array = moment["options"]
 	var box := DialogueBox.new()
 	box.npc = npc.merged({"lines": moment["lines"]}, true)
-	box.choices = options.map(func(option: Dictionary) -> String: return option["label"])
+	# Each row says what it pays, as a side story's (PIX-623); a postmark
+	# only where the book has none yet, as Questing.wayside stamps.
+	var stamped := GameState.post.stamps.has(Post.place_of(String(npc["mapId"])))
+	box.choices = options.map(func(option: Dictionary) -> String:
+		var reward: Dictionary = option["reward"]
+		return Text.t("%s (%s)") % [option["label"], Choices.pay(reward.merged({"stamp": false}, true) if stamped else reward)])
 	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
 	box.on_choice = func(index: int) -> void:
 		var plate := GameState.questing.wayside(id, String(options[index]["id"]), String(npc["mapId"]))

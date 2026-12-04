@@ -20300,6 +20300,10 @@ msgstr ""
 msgid "Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day."
 msgstr ""
 
+#: scripts/features/wayside_moments/feature.gd
+msgid "%s (%s)"
+msgstr ""
+
 #: scripts/home_screen.gd
 msgid "%s: %s"
 msgstr ""
@@ -22212,6 +22216,10 @@ msgstr ""
 msgid "%d gold"
 msgstr ""
 
+#: scripts/state/choices.gd
+msgid "a postmark"
+msgstr ""
+
 #: scripts/state/depths.gd
 msgid "%s, floor %d of %d"
 msgstr ""
@@ -23158,10 +23166,6 @@ msgstr ""
 
 #: scripts/world_interaction.gd
 msgid "%d skills"
-msgstr ""
-
-#: scripts/world_interaction.gd
-msgid "%s (%s)"
 msgstr ""
 
 #: scripts/world_interaction.gd

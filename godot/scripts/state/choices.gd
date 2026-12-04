@@ -101,4 +101,7 @@ static func pay(reward: Dictionary) -> String:
 		paid.append(Text.t("%d XP") % int(reward["xp"]))
 	if reward.has("itemId"):
 		paid.append(Catalog.item_name(reward["itemId"]))
+	# A wayside answer's stamp in the courier's book (PIX-625).
+	if reward.get("stamp", false):
+		paid.append(Text.t("a postmark"))
 	return ", ".join(paid)
