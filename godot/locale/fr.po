@@ -3533,6 +3533,10 @@ msgid "Doors, cave mouths and shop signs now press flush against the walls behin
 msgstr "Les portes, les entrées de grottes et les enseignes sont désormais plaquées contre les murs derrière elles, comme si elles y avaient été bâties"
 
 #: assets/data/changelog.json
+msgid "Doors, gates and stairs no longer freeze the picture: the next place is built during the fade while the world stays alive, and a small lantern swings at the foot of the screen on a longer wait"
+msgstr "Les portes, les portails et les escaliers ne figent plus l'image : le lieu suivant se construit pendant le fondu pendant que le monde reste vivant, et une petite lanterne se balance en bas de l'écran pour une attente plus longue"
+
+#: assets/data/changelog.json
 msgid "Dragon Post"
 msgstr "Poste-Dragon"
 
@@ -5801,6 +5805,10 @@ msgid "Open Country"
 msgstr "Rase campagne"
 
 #: assets/data/changelog.json
+msgid "Open Doors"
+msgstr "Portes ouvertes"
+
+#: assets/data/changelog.json
 msgid "Open Gate"
 msgstr "Porte ouverte"
 
@@ -7803,6 +7811,10 @@ msgstr "La première quête acceptée montre où se trouve le journal, et chaque
 #: assets/data/changelog.json
 msgid "The first stone of Your Town: property, the city hall and the settlers come next"
 msgstr "La première pierre de Votre ville : la propriété, la mairie et les nouveaux habitants suivront"
+
+#: assets/data/changelog.json
+msgid "The first walk out of the village and the start after making a hero went from half a second frozen to a breath"
+msgstr "La première sortie du village et le départ après la création du héros passent d'une demi-seconde figée à un souffle"
 
 #: assets/data/changelog.json
 msgid "The forge, the town hall, the bank, the bounties, the workbench, storage and the trophies scroll inside their page instead of running off it"

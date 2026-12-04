@@ -3533,6 +3533,10 @@ msgid "Doors, cave mouths and shop signs now press flush against the walls behin
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Doors, gates and stairs no longer freeze the picture: the next place is built during the fade while the world stays alive, and a small lantern swings at the foot of the screen on a longer wait"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Dragon Post"
 msgstr ""
 
@@ -5801,6 +5805,10 @@ msgid "Open Country"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Open Doors"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Open Gate"
 msgstr ""
 
@@ -7802,6 +7810,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The first stone of Your Town: property, the city hall and the settlers come next"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The first walk out of the village and the start after making a hero went from half a second frozen to a breath"
 msgstr ""
 
 #: assets/data/changelog.json
