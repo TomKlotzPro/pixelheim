@@ -695,8 +695,8 @@ tidecaller-hint-after | --map seacave_grotto --at 23,12 hints fight kill --foe t
 # Next line. It stands at the water's side, clear of the line and the hero.
 jetty-head-cap | --map saltmere --at 31,30 --walk d --wait 0.6 --zoom play | map=saltmere cell=\(31, 31\) prompt=shown hudclash=none | field travel
 # PIX-614: the head is two planks wide since v0.423, and E on its east one
-# did nothing: both fish.
-jetty-head-east | --map saltmere --at 32,30 --walk d --keys e | map=saltmere cell=\(32, 31\) floats=.+ | field travel
+# did nothing: both fish (PIX-620: a cast landed on the float's dip).
+jetty-head-east | --map saltmere --at 32,30 --walk d --fish land | map=saltmere cell=\(32, 31\) floats=.+ fishing=landed saltmere_jetty:.+ | field travel
 # A boss's fall leaves no words on one another (PIX-345: the Victory card
 # stood on the gold, the drops and LEVEL UP rising, LEVEL UP rose under the
 # boss bar, and the dodge, up as Saltmere's name came, was pushed down over
@@ -1116,9 +1116,9 @@ road-glint | --map overworld --at 40,59 --walk u --wait 0.5 | cell=\(40, 58\) go
 # The E prompt keeps clear (PIX-465): a catch's name rises from the water
 # and the prompt over it waits (it read "Sm[E] Pike"); faced from above,
 # the prompt stands under the spot, not on the hero.
-catch-prompt-clear | --map deepwood --at 7,7 --keys d,e --wait 0.3 --zoom play | map=deepwood floats=.+ hudclash=none | gathering field
+catch-prompt-clear | --map deepwood --at 7,7 --walk r --fish land --wait 0.3 --zoom play | map=deepwood floats=.+ hudclash=none | gathering field
 # ...and back once the name has gone.
-catch-prompt-back | --map deepwood --at 7,7 --keys d,e --wait 2.5 --zoom play | map=deepwood prompt=shown hudclash=none | gathering field
+catch-prompt-back | --map deepwood --at 7,7 --walk r --fish land --wait 2.5 --zoom play | map=deepwood prompt=shown hudclash=none | gathering field
 prompt-under-spot | --map deepwood --at 7,7 --zoom play | map=deepwood hudclash=none | gathering field
 # The Night of Ash's dawn (PIX-197).
 dawn | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e --wait 1.5 | open=dawn_screen | story screen

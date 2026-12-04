@@ -23,9 +23,9 @@ func test_a_whole_trees_spare_points_buy_ranks_beyond_it() -> void:
 		if entry["id"] not in hero.skill_nodes:
 			hero.skill_nodes.append(entry["id"])
 	assert_true(Skills.beyond_open(hero))
-	var before := float(HeroRules.passives(hero)["skillPower"])
+	var before := float(HeroRules.passives(hero, state.pack)["skillPower"])
 	assert_true(state.training.buy_beyond("power"))
-	assert_almost_eq(float(HeroRules.passives(hero)["skillPower"]), before + float(power["skillPower"]), 0.0001)
+	assert_almost_eq(float(HeroRules.passives(hero, state.pack)["skillPower"]), before + float(power["skillPower"]), 0.0001)
 	var hp: int = hero.stats["maxHp"]
 	assert_true(state.training.buy_beyond("vigor"))
 	assert_eq(int(hero.stats["maxHp"]), hp + 8)

@@ -12,7 +12,7 @@ Give `--at` an open cell. On a solid one (overworld 2,2), the harness shoves the
 
 ## Route
 
-Begin with what 2026-12-02 left: a flame-barred doorway seen up close (`--map town --at 30,11 --flags "--prologue 8"`: a burning home's door, where a walk up stops below it, flow `ash-home-barred`; the third run running); Greyhold's banners, come at from the south, where the Next plate doesn't hide them; the burnt steads whose doors are at overworld 32,24 and 71,23; a dungeon's floor 3, by map id; and a whole river bank. The Reach's north rim shows from the road at the mountain gate's foot, overworld 48,7: cells 50,2 and 57,4 are ridge cells, and the harness shoves the hero off them. Then a map's edges, and any other place the last entry in `lessons.md` says nobody reached. After that, pick until you have five or six places, about 12 looks each, rather than many short visits:
+Begin with what 2026-12-04 left: the inn's, the smithy's and the alchemist's doors (in and back out), a dungeon's stairs down and back up, the village in its ashes (`--map town --flags "--town-tier 0"`), and the lines into Saltmere (overworld 16,58) and the Deepwood (overworld 93,33). Also send the pine wood behind the mountain gate (seen from the road at the gate's foot, overworld 48,7), a straight-sided block in the ash, as a finding: cells 50,2 and 57,4 are ridge cells, and the harness shoves the hero off them. The 2026-12-04 run reached at last the flame-barred doorway, Greyhold's banners from the south, both steads, floor 3 of three dungeons and the river's north bank. Then a map's edges, and any other place the last entry in `lessons.md` says nobody reached. After that, pick until you have five or six places, about 12 looks each, rather than many short visits:
 
 - **The village and its gate**: the bridge, the river banks, the walls, the gate out to the overworld.
 - **The lines between maps**, which you walk over with no door:
@@ -31,8 +31,8 @@ Begin with what 2026-12-02 left: a flame-barred doorway seen up close (`--map to
 ## Check
 
 - **Walking.** Does the hero walk through a wall, a house, a tree, a fence or water? (The woods' ground is walked under its canopy: world_tiles.gd:11.) Get stuck on nothing? Can they reach a place that looks open, and are they stopped where it looks closed?
-- **Layering.** Is the hero drawn in front of something they should stand behind, such as a roof, a treetop or an arch? Or behind something they should be in front of?
-- **Seams.** At a line between maps, or where a road, a river or a bank meets grass: a hard line, a jump in colour, a gap, a black band, a tile that repeats in a grid.
+- **Layering.** Is the hero drawn in front of something they should stand behind, such as a roof, a treetop or an arch? Or behind something they should be in front of? A foe or villager a cell north of the hero rises behind the hero's head, the two overlapping by its height, with the hero drawn in front: that is the right order.
+- **Seams.** At a line between maps, or where a road, a river or a bank meets grass: a hard line, a jump in colour, a gap, a black band, a tile that repeats in a grid. A straight-sided block of one ground or wood inside another is a seam too.
 - **Doors.** You should arrive facing out, on open ground, not inside a wall. The room should fit the house you went into.
 - **The camera.** Does it ever show the void past a map's edge?
 - **Decor.** Anything floating, cut in half, popping in late, or standing on a road or in water.

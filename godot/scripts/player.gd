@@ -233,7 +233,7 @@ func _physics_process(delta: float) -> void:
 				)
 				# A slain boss's edge (PIX-232) sharpens every blow a while.
 				var dealt := roundi(swing["damage"] * GameState.spoils.damage_scale())
-				body.take_hit(dealt, global_position, HeroRules.passives(GameState.hero)["attackInflict"], swing["crit"], Sound.blow_for(GameState.pack.worn_items().get("weapon", "")))
+				body.take_hit(dealt, global_position, HeroRules.passives(GameState.hero, GameState.pack)["attackInflict"], swing["crit"], Sound.blow_for(GameState.pack.worn_items().get("weapon", "")))
 				_steal_life(dealt)
 		return
 	var input := scripted_dir
@@ -244,7 +244,7 @@ func _physics_process(delta: float) -> void:
 			input = Vector2.ZERO
 	# Wren's riders taught the hero to travel light (PIX-157).
 	var pace := SPEED * (1.0 + GameState.holdings.walk_bonus())
-	pace *= 1.0 + float(HeroRules.passives(GameState.hero)["moveSpeed"])
+	pace *= 1.0 + float(HeroRules.passives(GameState.hero, GameState.pack)["moveSpeed"])
 	velocity = input * pace
 	var from := global_position
 	_slide(_inside(input.normalized()))
@@ -492,7 +492,7 @@ func dodge(pressed_heading := Vector2.ZERO) -> void:
 	_dodge_iframes = true
 	get_tree().create_timer(float(rules["iframes"])).timeout.connect(func() -> void: _dodge_iframes = false)
 	# Passives ready the next roll sooner, and some make it the setup for a crit (PIX-190).
-	var passives := HeroRules.passives(GameState.hero)
+	var passives := HeroRules.passives(GameState.hero, GameState.pack)
 	if passives["dodgeCrit"]:
 		crit_primed_until = GameClock.seconds() + PRIMED_SECONDS
 	var cooldown := float(rules["cooldown"]) * (1.0 - float(passives["dodgeCooldown"]))
@@ -521,7 +521,7 @@ var _nipped_until := 0.0
 ## renewed, and the hero and their HP bar in its colour while it lasts.
 func afflict(infliction: Variant) -> bool:
 	var had := ailments.kinds()
-	if not ailments.inflict(infliction, GameState.roll, HeroRules.passives(GameState.hero)):
+	if not ailments.inflict(infliction, GameState.roll, HeroRules.passives(GameState.hero, GameState.pack)):
 		return false
 	Sound.play("afflicted")
 	_show_ailment()
@@ -565,8 +565,10 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 		Sound.play("strike")
 	if hp > 0:
 		afflict(infliction)
-	velocity = (global_position - from).normalized() * 180
-	move_and_slide()
+	# Blackiron's whole set stands its ground (PIX-621): no shove.
+	if not HeroRules.passives(GameState.hero, GameState.pack)["noStagger"]:
+		velocity = (global_position - from).normalized() * 180
+		move_and_slide()
 	if hp == 0:
 		_die()
 		return
@@ -801,7 +803,7 @@ func _refuse(text: String, index: int) -> void:
 
 ## Some passives heal the hero a share of the damage they deal (PIX-190).
 func _steal_life(damage: int) -> void:
-	var share := float(HeroRules.passives(GameState.hero)["lifeSteal"])
+	var share := float(HeroRules.passives(GameState.hero, GameState.pack)["lifeSteal"])
 	if share <= 0 or damage <= 0:
 		return
 	var restored := GameState.upkeep.heal_hero(maxi(1, roundi(damage * share)))

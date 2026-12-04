@@ -240,6 +240,57 @@ func test_the_town_talks_about_the_last_deed() -> void:
 	assert_eq(Npcs.reaction(Npcs.by_id("town_cat", []), {"kind": "hunt", "beast": "Old Greymaw"}), "", "the cat doesn't care")
 
 
+## PIX-618: the village talks about what the hero did, each in their own
+## voice: their line for that one deed, else for its kind, wherever they
+## stand; the town's gossip only for those with none.
+func test_a_villager_says_their_own_line_for_the_deed() -> void:
+	var bram := Npcs.by_id("villager_bram", [])
+	var own: Dictionary = bram["deedLines"]
+	assert_eq(Npcs.reaction(bram, {"kind": "choice", "of": "odile_letters:tell"}), own["choice:odile_letters:tell"])
+	assert_eq(Npcs.reaction(bram, {"kind": "choice", "of": "odile_letters:keep"}), own["choice:odile_letters:keep"], "the other answer, the other line")
+	assert_eq(Npcs.reaction(bram, {"kind": "choice", "of": "rook_captain:split"}), "", "Saltmere's business isn't his")
+	var hessa := Npcs.by_id("shrine_keeper", [])
+	assert_eq(Npcs.reaction(hessa, {"kind": "fall", "of": "marsh"}), hessa["deedLines"]["fall"], "no line for the marsh: her line for a fall")
+	var brin := Npcs.by_id("saltmere_brin", [])
+	assert_string_contains(Npcs.reaction(brin, {"kind": "hunt", "of": "tidecaller", "beast": "the Tidecaller"}), "Tidecaller", "out of town too")
+	assert_eq(Npcs.reaction(brin, {"kind": "hunt", "of": "greymaw", "beast": "Old Greymaw"}), "", "out of town, only their own lines")
+	assert_string_contains(Npcs.reaction(Npcs.by_id("settler_iva", ["settler_iva"]), {"kind": "fall", "of": "mire"}), "Mirefen", "a settler's own")
+
+
+## PIX-618: every deed line names a deed the game records and only the name
+## that deed carries, and stays short; thirty and more across the village.
+func test_every_deed_line_is_a_real_deed() -> void:
+	var count := 0
+	for npc: Dictionary in Npcs.townsfolk() + Npcs.recruits():
+		var own: Dictionary = npc.get("deedLines", {})
+		for key: String in own:
+			count += 1
+			var kind := key.get_slice(":", 0)
+			var of := key.substr(kind.length() + 1)
+			var where := "%s: %s" % [npc["id"], key]
+			match kind:
+				"hunt":
+					assert_true(of == "" or not Hunts.named(of).is_empty(), where)
+				"project":
+					assert_true(of == "" or not Town.project(of).is_empty(), where)
+				"choice":
+					var options: Array = Quests.by_id(of.get_slice(":", 0)).get("choice", {}).get("options", [])
+					assert_true(options.any(func(option: Dictionary) -> bool: return option["id"] == of.get_slice(":", 1)), where)
+				"lamp":
+					assert_true(of == "" or not Routes.lamp_of(of).is_empty(), where)
+				"fall":
+					assert_true(of == "" or of in Bestiary.region_ids(), where)
+				"lantern", "festival":
+					assert_eq(of, "", where)
+				_:
+					fail_test("%s: a deed of no kind we know" % where)
+			var line: String = own[key]
+			var named: String = {"hunt": "{beast}", "project": "{project}"}.get(kind, "")
+			assert_false((line.replace(named, "") if named != "" else line).contains("{"), "%s names only what its deed carries" % where)
+			assert_lte(line.length(), 125, "short: %s" % line)
+	assert_gte(count, 30, "the village has something to say")
+
+
 func test_the_hours_turn_from_day_to_night() -> void:
 	assert_false(DayNight.is_night(0.0), "the day starts bright")
 	assert_true(DayNight.is_night(0.7 * DayNight.DAY_CYCLE_STEPS))

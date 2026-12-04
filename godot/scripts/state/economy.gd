@@ -33,6 +33,12 @@ static func affix_table() -> Dictionary:
 	return _data()["affixes"]
 
 
+## The quirks (PIX-621): `epic`, the ids an epic piece rolls from, and
+## `all`, each one's line on the card and the passive it adds while worn.
+static func quirks() -> Dictionary:
+	return _data()["quirks"]
+
+
 ## The deep tiers (PIX-191): their names and the bonus a tier adds.
 static func deep_tiers() -> Dictionary:
 	return _data()["deepTiers"]

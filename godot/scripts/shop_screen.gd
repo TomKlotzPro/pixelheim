@@ -915,6 +915,8 @@ func _numbers(item_id: String, piece: Dictionary) -> String:
 		lines.append(Catalog.set_line(item["set"], int(GameState.pack.set_counts().get(item["set"], 0))))
 	if item.has("perk"):
 		lines.append(String(item["perk"]))
+	if InventoryState.quirk_line(item_id) != "":
+		lines.append(InventoryState.quirk_line(item_id))
 	return "\n".join(lines)
 
 
@@ -1085,6 +1087,9 @@ static func _lines(item_id: String, instance := {}) -> Array[String]:
 	# A City showpiece's rule of its own (PIX-376).
 	if item.has("perk"):
 		lines.append(String(item["perk"]))
+	# What it changes in play (PIX-621): its quirk, in a line.
+	if InventoryState.quirk_line(item_id, instance) != "":
+		lines.append(InventoryState.quirk_line(item_id, instance))
 	if item.has("restoreHp"):
 		lines.append(Text.t("Restores %d HP") % GameState.upkeep.hp_restore(item))
 	if item.has("restoreMp"):

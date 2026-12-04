@@ -300,11 +300,11 @@ static func skill_power(hero: HeroState, pack: InventoryState, skill: Dictionary
 
 ## What a healing skill restores, with the passives that bless heals (PIX-190).
 static func heal_power(hero: HeroState, pack: InventoryState, skill: Dictionary) -> int:
-	return roundi(skill_power(hero, pack, skill) * (1.0 + float(HeroRules.passives(hero)["healBonus"])))
+	return roundi(skill_power(hero, pack, skill) * (1.0 + float(HeroRules.passives(hero, pack)["healBonus"])))
 
 
 static func carry_capacity(hero: HeroState, pack: InventoryState) -> int:
-	return 60 + HeroRules.effective_stat(hero, pack, "strength") * 3 + int(HeroRules.passives(hero)["carryBonus"])
+	return 60 + HeroRules.effective_stat(hero, pack, "strength") * 3 + int(HeroRules.passives(hero, pack)["carryBonus"])
 
 
 ## The numbers a stat drives right now (statInfo's readout).

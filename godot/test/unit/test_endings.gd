@@ -89,7 +89,7 @@ func test_the_grown_perks_pay_more() -> void:
 	assert_gt(Town.savings_value({"principal": 1000, "at": 0}, 4800, true), plain, "Mirelle's savings grow faster")
 	# Loras's horn: a song-inspired crit is likelier (the roll that missed at 12% lands at 20%).
 	var hero: HeroState = state.hero
-	var crit_roll: float = HeroRules.passives(hero)["critChance"] + 0.15
+	var crit_roll: float = HeroRules.passives(hero, state.pack)["critChance"] + 0.15
 	var dice := func(values: Array) -> Callable:
 		var at := [0]
 		return func() -> float:

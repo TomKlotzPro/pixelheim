@@ -71,7 +71,7 @@ func test_an_inspired_crit_matches_the_web() -> void:
 	pack.gear.assign([bow])
 	pack.equipped = {"weapon": bow["uid"]}
 	assert_eq(Bestiary.hero_attack_damage(ranger, pack, Bestiary.spawn("wolf"), true, _dice([0.05, 0.5])), 21)
-	var passives := HeroRules.passives(ranger)
+	var passives := HeroRules.passives(ranger, pack)
 	assert_eq(passives["carryBonus"], 20)
 	assert_almost_eq(passives["critChance"], 0.1, 0.0001)
 	assert_true(passives["poisonResist"])

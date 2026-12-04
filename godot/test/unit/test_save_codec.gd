@@ -108,6 +108,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.progression.bells_embers = 3
 	game.world.slain_at = {"ash_1": 12}
 	game.world.gathered_at = {"herb_1": 13}
+	game.world.fish_records = {"town_bridge": {"item": "bridge_trout", "size": 41}}
 	game.play_seconds = 4321.7
 	var state: Dictionary = game.to_dict()
 	var doc := SaveCodec.to_file(state)

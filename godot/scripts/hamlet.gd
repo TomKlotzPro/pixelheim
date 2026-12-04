@@ -322,7 +322,7 @@ static func plan(map: MapData, kept: Dictionary, grown: Array[Dictionary] = []) 
 		if TOPS.has(entry.get("tile", -1)):
 			piece["top"] = TOPS[entry["tile"]]
 		if piece["kind"] == "stand":
-			if not fits(map, piece["cells"], kept, blocks):
+			if not fits(map, piece["cells"], kept, blocks, entry.get("paved", false)):
 				continue
 			blocks.append_array(piece["cells"])
 		elif not sits(map, piece, blocks):
@@ -380,13 +380,13 @@ static func sits(map: MapData, piece: Dictionary, blocks: Array[Vector2i] = []) 
 ## blocking them all leaves the open ground round them one, so no way is
 ## ever closed. `cells` may be several rows: a house's rows behind its wall
 ## too (PIX-557), the ring going round their bounds.
-static func fits(map: MapData, cells: Array[Vector2i], kept: Dictionary, blocks: Array[Vector2i]) -> bool:
+static func fits(map: MapData, cells: Array[Vector2i], kept: Dictionary, blocks: Array[Vector2i], paved := false) -> bool:
 	var taken := {}
 	for cell: Vector2i in cells:
 		taken[cell] = true
 	for cell: Vector2i in cells:
 		var tile := map.tile_at(cell)
-		if not map.is_walkable(cell) or is_way(map.id, tile) or map.portals.has(cell) or kept.has(cell) or cell in blocks:
+		if not map.is_walkable(cell) or (is_way(map.id, tile) and not paved) or map.portals.has(cell) or kept.has(cell) or cell in blocks:
 			return false
 		if map.tile_at(cell + Vector2i.UP).begins_with("door"):
 			return false

@@ -129,7 +129,7 @@ func test_the_kill_pays_the_bounty_and_the_drop_and_the_town_hears() -> void:
 	assert_true(lines.any(func(line: String) -> bool: return line.contains("bounty on Old Greymaw")))
 	assert_eq(state.progression.hunted, ["greymaw"] as Array[String])
 	assert_has(state.reveals, "hunt:greymaw")
-	assert_eq(state.last_deed, {"kind": "hunt", "beast": "Old Greymaw"})
+	assert_eq(state.last_deed, {"kind": "hunt", "of": "greymaw", "beast": "Old Greymaw"})
 	var bram := {"id": "villager_bram", "mapId": "town"}
 	assert_string_contains(Npcs.reaction(bram, state.last_deed), "Old Greymaw")
 	# Never paid twice.

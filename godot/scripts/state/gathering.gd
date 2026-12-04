@@ -305,15 +305,69 @@ static func fish_ready(world: WorldState, spot_id: String) -> bool:
 
 
 ## What comes up on the line: a weighted pick of combat.json "fishing", or
-## of the spot's own "catches" (the ice hole's icefin, PIX-169).
-static func catch(roll: Callable, spot := {}) -> String:
-	var catches: Array = spot.get("catches", Bestiary.fishing_rules()["catches"])
-	var total := 0
+## of the spot's own "catches" (the ice hole's icefin, PIX-169). `rare`
+## weighs the rare ones up (PIX-620, rare_boost): every catch but the
+## spot's commonest and the junk.
+static func catch(roll: Callable, spot := {}, rare := 1.0) -> String:
+	var rules := Bestiary.fishing_rules()
+	var catches: Array = spot.get("catches", rules["catches"])
+	var most := 0
 	for entry: Array in catches:
-		total += int(entry[1])
+		most = maxi(most, int(entry[1]))
+	var weights: Array[float] = []
+	var total := 0.0
+	for entry: Array in catches:
+		var common: bool = int(entry[1]) == most or entry[0] in rules["junk"]
+		weights.append(float(entry[1]) * (1.0 if common else rare))
+		total += weights[-1]
 	var pick: float = roll.call() * total
-	for entry: Array in catches:
-		pick -= int(entry[1])
+	for i in catches.size():
+		pick -= weights[i]
 		if pick < 0:
-			return entry[0]
+			return catches[i][0]
 	return catches[0][0]
+
+
+## A bite on the line (PIX-620): how long the float sits before it dips
+## (`wait`, by `roll`) and how long the dip lasts (`window`), in seconds. A
+## calm night's fish take their time; a storm's snatch, sooner and shorter.
+static func bite(roll: float, night: bool, storm: bool) -> Dictionary:
+	var rules := Bestiary.fishing_rules()
+	var wait: float = lerpf(rules["wait"][0], rules["wait"][1], roll)
+	var window: float = rules["window"]
+	for hour: String in _hours(night, storm):
+		wait *= float(rules[hour]["wait"])
+		window *= float(rules[hour]["window"])
+	return {"wait": wait, "window": window}
+
+
+## How much likelier the rare catches are by night, in a storm, or both.
+static func rare_boost(night: bool, storm: bool) -> float:
+	var boost := 1.0
+	for hour: String in _hours(night, storm):
+		boost *= float(Bestiary.fishing_rules()[hour]["rare"])
+	return boost
+
+
+static func _hours(night: bool, storm: bool) -> Array[String]:
+	var out: Array[String] = []
+	if night:
+		out.append("night")
+	if storm:
+		out.append("storm")
+	return out
+
+
+## A catch's size in centimetres, by `roll` (PIX-620): most are small, a big
+## one is a story (the roll squared), within its kind's own range.
+static func size(item_id: String, roll: float) -> int:
+	var span: Array = Bestiary.fishing_rules()["sizes"][item_id]
+	return roundi(lerpf(span[0], span[1], roll * roll))
+
+
+## Whether a catch that size is one the village talks about: in the top of
+## its kind's range, and not junk (nobody brags about a boot).
+static func is_big(item_id: String, cm: int) -> bool:
+	var rules := Bestiary.fishing_rules()
+	var span: Array = rules["sizes"][item_id]
+	return item_id not in rules["junk"] and cm >= lerpf(span[0], span[1], float(rules["big"]))

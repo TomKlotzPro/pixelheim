@@ -104,7 +104,7 @@ func test_overloaded_pack_leaves_the_chest_closed() -> void:
 
 func test_carry_passives_count_skills_and_only_the_deepest_path_step() -> void:
 	var hero := HeroState.create("Robin", "ranger")
-	var carry := func() -> int: return HeroRules.passives(hero)["carryBonus"]
+	var carry := func() -> int: return HeroRules.passives(hero, InventoryState.new())["carryBonus"]
 	assert_eq(carry.call(), 0)
 	hero.skill_nodes.append("ranger_fieldcraft")
 	assert_eq(carry.call(), 15)

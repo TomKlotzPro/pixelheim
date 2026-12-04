@@ -18,14 +18,14 @@
 
 If one step holds you more than six looks, report it and go past it: `stop`, then `start --map town --at 11,8 --flags "--prologue 5"` and `keys "w, e"` (Maren, the night's last step) to play on from the dawn.
 
-Stop when your looks run out, or when you have handed in two quests outside the village.
+Play until your looks run out.
 
-On 2026-12-02 the newcomer handed in two quests outside the village at last (Slime Trouble, and Odile's Letters in the Old Oak). The gap now: the sea cave past its first room, Hilda's forge inside, Iva, Old Hessa and Wenna's letter hand-in. Maren's tin gives her relics quest with the letters, so Odile opens right after the dawn. Marsh Reed grows in the Sunken Marsh's patches, and the inn asks for 3: since v0.424 a patch is picked by walking onto it or by E facing it. The marsh's near camp is the skeletons' (Lv 3, at overworld 22,42), with the ghosts (Lv 6) deep in the west at 4,41.
+On 2026-12-04 the newcomer played all of chapter 1 and into chapter 2: Wenna's letter handed in at Saltmere, the sea cave's second room, a fall, Old Hessa. The gap now: the Night of Ash (it chose Skip on hero creation's first-night row; play the night unless the focus says otherwise), Iva (in the Mirefen at 52,24 until she settles), Hilda's forge inside (built for 120 g and 2 Wolf Pelts) and the sea cave past its second room. Maren's tin gives her relics quest with the letters, so Odile opens right after the dawn. The first errand asks for 4 Marsh Reed: the inn 3 and Vex's first brew 1. The marsh grows 3 patches a day, and new ones the morning after a night's rest (gathering.gd:13-22); a patch is picked by walking onto it or by E facing it. Its camps: skeletons (Lv 3) at overworld 22,42, wolves (Lv 4) at 12,52, ghosts (Lv 6) at 4,41, and a second ghost pack at 12,35 by night. An inn bed sleeps on one E at any hour and takes its price (world_interaction.gd:125-128, PIX-246). Only Sela's tent asks first, since that E may be the one that closed her talk (:229-242).
 
 ## Check, all along
 
 - **At every moment, do I know what to do next?** Count the looks you spend unsure. More than three in a row is a confusing finding: say what you looked at and what would have told you.
-- **Is each box short enough to read?** A box you had to scroll, or one of more than about four lines, is a polish finding. Quote it.
+- **Is each box short enough to read?** A talk's box or a message plate over the world that you had to scroll, or that runs past about four lines, is a polish finding: quote it. A screen's card or list that fits its frame (Village projects, the journal, a counter) is not.
 - **Do the hints help, or get in the way?**
 - **Can I find the quest's place?** Do the arrow and the journal agree with where the quest really is?
 - **Is the first fight fair?** Can I see the foe's attack coming? Do my hits land when I think they should?

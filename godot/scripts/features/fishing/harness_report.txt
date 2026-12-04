@@ -1,0 +1,4 @@
+# Fishing's report field (PIX-620): `field | says`, as the core's
+# (scripts/harness_report.txt), which it joins after its head, by name; its
+# function is `field_fishing(report)` in feature.gd.
+fishing | with --fish: how the cast went (none; sitting or dipped, held for a shot, then bobbing or, with reduce motion, still; landed, early, late), then each spot's record as spot:catch:cm, then deed when the hero's latest deed is a catch, then book:spot for each record the courier's book shows on its open page: landed town_bridge:bridge_trout:21 book:town_bridge (PIX-620)

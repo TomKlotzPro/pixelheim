@@ -61,12 +61,12 @@ func test_no_passive_does_nothing() -> void:
 
 func test_quick_feet_and_a_dodge_that_sets_up_a_crit() -> void:
 	var rogue := _hero("rogue", 17, ["rogue_fleet_foot", "rogue_pickpocket", "rogue_ghostwalk", "rogue_smoke_and_mirrors", "rogue_nightrunner"])
-	var passives := HeroRules.passives(rogue)
+	var passives := HeroRules.passives(rogue, InventoryState.new())
 	assert_almost_eq(float(passives["moveSpeed"]), 0.2, 0.001)
 	assert_almost_eq(float(passives["dodgeCooldown"]), 0.33, 0.001)
 	assert_true(passives["dodgeCrit"])
 	rogue.path = ["trickster", "phantom_jester", "unseen"]
-	passives = HeroRules.passives(rogue)
+	passives = HeroRules.passives(rogue, InventoryState.new())
 	assert_almost_eq(float(passives["moveSpeed"]), 0.35, 0.001, "the deepest path step adds its own")
 	assert_almost_eq(float(passives["dodgeCooldown"]), 0.58, 0.001)
 	assert_lte(float(passives["dodgeCooldown"]), HeroRules.MAX_DODGE_CUT, "a dodge only so much sooner")
