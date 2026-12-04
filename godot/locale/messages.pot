@@ -9629,6 +9629,10 @@ msgid "Crusader of Dawn"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Cuts purses. Slay it for more."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Cutthroat"
 msgstr ""
 
@@ -9690,6 +9694,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Devotion"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Digs for gold. Yours. Slay it for more."
 msgstr ""
 
 #: assets/data/combat.json
@@ -10157,6 +10165,10 @@ msgid "Mend restores far more."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Mends when left alone. Keep at it."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Mercy"
 msgstr ""
 
@@ -10605,6 +10617,10 @@ msgid "Stampede"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Stamps, then charges. Step aside."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Steady Hand"
 msgstr ""
 
@@ -10646,6 +10662,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Supernova"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Swoops onto its shadow. Move!"
 msgstr ""
 
 #: assets/data/combat.json
