@@ -133,17 +133,6 @@ func interact() -> void:
 	if Ways.goes_down(map, faced):
 		ask_down(faced)
 		return
-	# A fishing spot facing the water: cast (PIX-165). The catch rises out of
-	# the water faced (PIX-245).
-	if _fishing_here():
-		Sound.play("fish_cast")
-		var cast := GameState.spoils.fish(Gathering.fishing_spot_at(world.map.id, world.player_cell)["id"])
-		world.messages.flash(cast["message"])
-		world.messages.log_lines(cast["lines"])
-		world.fx.show_gains(cast["gains"], MapView.center(faced) + WorldFx.OVER_THING)
-		var caught := not Gains.is_empty(cast["gains"])
-		Sound.play("fish_catch" if caught else "fish_nothing")
-		return
 	# The projects board on the square opens the village's ledger (PIX-145);
 	# what it built, the town shows off as it closes (PIX-147).
 	if world.map.id == "town" and faced == Town.project_board():
@@ -393,8 +382,9 @@ func _station_at(cell: Vector2i) -> String:
 	return Economy.station_job(world.map.id, tile)
 
 
-## On a fishing spot, facing the water (PIX-165).
-func _fishing_here() -> bool:
+## On a fishing spot, facing the water (PIX-165): E casts there, and pulls
+## the line once it's out (PIX-620, features/fishing/).
+func fishing_here() -> bool:
 	if Gathering.fishing_spot_at(world.map.id, world.player_cell).is_empty():
 		return false
 	return world.map.tile_at(facing_cell()) in PunyTerrain.WATERS
@@ -525,8 +515,14 @@ func talk(npc: Dictionary) -> void:
 			box.npc = npc
 			world.add_child(box)
 			return
-	# The shrine's keeper (PIX-331): what to forget, asked as a question.
+	# The shrine's keeper (PIX-331): what to forget, asked as a question,
+	# after her word on the hero's latest deed (PIX-618: a fall, put down).
 	if npc["id"] == Skills.FORGETTER:
+		var heard := "" if npc["id"] in GameState.deed_told else Npcs.reaction(npc, GameState.last_deed)
+		if heard != "":
+			GameState.deed_told.append(String(npc["id"]))
+			npc = npc.duplicate()
+			npc["lines"] = [heard] + npc["lines"]
 		_ask_forgetting(npc, box)
 		return
 	# A quest that ends in a choice asks it now (PIX-192): its question, an
@@ -554,8 +550,9 @@ func talk(npc: Dictionary) -> void:
 	if remembered != "":
 		npc = npc.duplicate()
 		npc["lines"] = [remembered] + npc["lines"]
-	# Townsfolk talk about the hero's latest deed first (PIX-149).
-	var reaction := Npcs.reaction(npc, GameState.last_deed)
+	# Folk talk about the hero's latest deed first (PIX-149), each once
+	# (PIX-618): then their own lines again.
+	var reaction := "" if npc["id"] in GameState.deed_told else Npcs.reaction(npc, GameState.last_deed)
 	if reaction != "":
 		npc = npc.duplicate()
 		npc["lines"] = [reaction] + npc["lines"]
@@ -574,6 +571,11 @@ func talk(npc: Dictionary) -> void:
 	if npc["id"] == "festival_barker":
 		GameState.dialogue_closed.connect(func(_who: String) -> void:
 			world.add_child(preload("res://scripts/ring_toss_screen.gd").new()), CONNECT_ONE_SHOT)
+	# The mayor says when market day is coming, and when it has (PIX-619).
+	var market := MarketDay.mayor_word(GameState.progression, GameState.settlement, Gathering.day_of(GameState.world.steps)) if npc["id"] == "mayor" else ""
+	if market != "":
+		npc = npc.duplicate()
+		npc["lines"] = [market] + npc["lines"]
 	# The mayor has his say, then opens the projects ledger (PIX-145).
 	if npc["id"] == "mayor":
 		GameState.dialogue_closed.connect(func(_who: String) -> void:
@@ -591,6 +593,8 @@ func talk(npc: Dictionary) -> void:
 		npc = npc.duplicate()
 		npc["lines"] = [handed["completed"]]
 		GameState.questing.thanked = handed["id"]
+	elif reaction != "":
+		GameState.deed_told.append(String(npc["id"]))
 	box.npc = npc
 	world.add_child(box)
 
@@ -879,7 +883,7 @@ func _prompt_target(cell: Vector2i) -> Rect2:
 	var box := Routes.station_with("box", map.id, cell, GameState.settlement) != ""
 	var bench := Routes.station_with("bench", map.id, cell, GameState.settlement) != ""
 	var show: bool = (not chest.is_empty() and not GameState.spoils.is_opened(chest)) \
-			or _fishing_here() or _station_at(cell) != "" or _bed_at(cell) or Ways.goes_down(map, cell) or map.notes.has(cell) or box or bench or _patch_ready(cell)
+			or fishing_here() or _station_at(cell) != "" or _bed_at(cell) or Ways.goes_down(map, cell) or map.notes.has(cell) or box or bench or _patch_ready(cell)
 	if not show:
 		for feature in Features.all():
 			var target: Variant = feature.prompt_at(world, cell)

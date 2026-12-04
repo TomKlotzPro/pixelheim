@@ -87,7 +87,7 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 			var grown := Town.garden_count()
 			owner.pack.add_item(crop, grown)
 			log.append(Text.t("Your garden ripens: %s.") % Text.count(grown, Catalog.item_name(crop)))
-	var passives := HeroRules.passives(owner.hero)
+	var passives := HeroRules.passives(owner.hero, owner.pack)
 	# The King's Signet's tenth (PIX-376) is the pack's worn bonus.
 	var gold := roundi(fighter["gold"] * (1 + passives["goldBonus"] + owner.holdings.commission_buff("gold") + owner.household.home_buff("gold") + owner.pack.worn_gold_bonus()))
 	# A night in your own bed (PIX-179): more XP for a while.
@@ -191,11 +191,12 @@ func hunted(named_id: String) -> Array[String]:
 	else:
 		owner.pack.add_item(entry["drop"])
 	lines.append(Text.t("%s leaves you %s!") % [entry["name"], prize_name])
-	owner.last_deed = {"kind": "hunt", "beast": said}
 	if entry.has("homecoming"):
 		owner.reveals.append("hunt:%s" % named_id)
 	# A keepsake home brings its family with it (PIX-255: Wenna, with the ladle).
 	lines.append_array(owner.holdings.come_home())
+	# The fall is the news, the family moving with it (PIX-618).
+	owner.last_deed = {"kind": "hunt", "of": named_id, "beast": said}
 	return lines
 
 
@@ -325,23 +326,36 @@ func gather(spot_id: String, item_id: String) -> Dictionary:
 	return {"lines": lines, "gains": gains}
 
 
-## A cast from a fishing spot (PIX-165): a catch if they're biting there,
-## foraging's job xp with it. Returns {message, lines, gains}: the catch
-## floats up from the water (PIX-245, the old boot too), a trade's level goes
-## in the log, and the message is only for a resting spot.
-func fish(spot_id: String) -> Dictionary:
+## A catch landed at a fishing spot (PIX-165; PIX-620: E pressed on the
+## float's dip): what was biting there, its size, foraging's job xp with it.
+## Returns {message, lines, gains, item, size, record}: the catch floats up
+## from the water (PIX-245, the old boot too), a trade's level goes in the
+## log, and the message is only for a resting spot. The spot's biggest is
+## kept (WorldState.fish_records, the courier's book shows it), and a big
+## one that beats it is the hero's latest deed, for the village to talk
+## about: {kind: "catch", catch, size, spot, place}, each as it's said
+## inside a sentence ("the bridge", "Pixelheim").
+func fish(spot_id: String, night := false, storm := false) -> Dictionary:
 	var lines: Array[String] = []
 	var gains := Gains.none()
 	if not Gathering.fish_ready(owner.world, spot_id):
 		return {"message": Text.t("Nothing's biting here yet. Try again in a while, or somewhere else."), "lines": lines, "gains": gains}
-	var caught := Gathering.catch(owner.roll, Gathering.fishing_spot(spot_id))
+	var spot := Gathering.fishing_spot(spot_id)
+	var caught := Gathering.catch(owner.roll, spot, Gathering.rare_boost(night, storm))
+	var cm := Gathering.size(caught, owner.roll.call())
+	var record: bool = cm > int(owner.world.fish_records.get(spot_id, {}).get("size", 0))
+	if record:
+		owner.world.fish_records[spot_id] = {"item": caught, "size": cm}
+		if Gathering.is_big(caught, cm):
+			owner.last_deed = {"kind": "catch", "catch": Text.t(Catalog.item_name(caught)), "size": Text.t("%d cm") % cm,
+				"spot": Text.mid(Text.t(spot["name"])), "place": Text.mid(Text.t(Catalog.place_name(spot["mapId"])))}
 	owner.pack.add_item(caught)
 	owner.world.gathered_at[spot_id] = int(owner.world.steps)
 	Gains.add_item(gains, caught)
 	if Economy.grant_job_xp(owner.hero.jobs, "foraging", int(Gathering.rules()["jobXp"])) > 0:
 		lines.append(Text.t("Foraging reached %d!") % owner.hero.jobs["foraging"]["level"])
 	owner.pack_changed()
-	return {"message": "", "lines": lines, "gains": gains}
+	return {"message": "", "lines": lines, "gains": gains, "item": caught, "size": cm, "record": record}
 
 
 ## A foe of `level` snatches gold (PIX-489, Tricks.snatched): what it took,

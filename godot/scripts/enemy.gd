@@ -608,7 +608,12 @@ static func flees_from(fighter: Dictionary, hero_level: int, held := false) -> b
 ## wagon, one of the Night of Ash's foes (the scavenger at its meal, the
 ## waves in the village), or a mimic just burst from its chest.
 func held_to_fight() -> bool:
-	return _hunts_wagon() or has_meta("prologue") or has_meta("prologue_wave") or has_meta("bells_wave") or woken
+	return _hunts_wagon() or has_meta("prologue") or has_meta("prologue_wave") or has_meta("bells_wave") or woken or _stands_for_the_hood()
+
+
+## A wolf before a hero in Greymaw's Hood (PIX-621): it doesn't run.
+func _stands_for_the_hood() -> bool:
+	return String(fighter["id"]).ends_with("wolf") and bool(HeroRules.passives(GameState.hero, GameState.pack)["wolvesStand"])
 
 
 ## At the hero, or its place in the ring round them, by its way round what

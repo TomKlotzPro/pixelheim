@@ -548,6 +548,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/beacon/feature.gd` — The lighthouse's beam in the harness (PIX-521, Beacon): the report's beacon=, its row beside this script and its flows in tools/flows.d/beacon.txt.
 - `scripts/features/camp_stashes/camp_stashes.gd` — A stash by a camp's tent once its pack is cleared (PIX-453).
 - `scripts/features/camp_stashes/feature.gd` — The camps' stashes in the harness (PIX-453)
+- `scripts/features/deed_talk/feature.gd` — The village's talk about the hero's deeds in the harness (PIX-618)
 - `scripts/features/farm_animals/farm_animals.gd` — Pixelheim's farm animals by its age (PIX-387, the village's step 2)
 - `scripts/features/farm_animals/feature.gd` — The town's farm animals in the harness (PIX-387)
 - `scripts/features/farm_animals/herd.gd` — The town's farm animals as they live (PIX-387)
@@ -555,6 +556,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/farmland/feature.gd` — The farmland round the town on the Reach in the harness (PIX-397)
 - `scripts/features/feature.gd` — A feature that plugs itself in from a folder of its own (PIX-361): its harness flags, presets, report fields, look book shots and map layers, beside the core's.
 - `scripts/features/features.gd` — Every feature under scripts/features/ (PIX-361), found once: each folder there is one, its feature.gd a Feature, in the folders' name order.
+- `scripts/features/fishing/feature.gd` — A bite on the line (PIX-620): E on a fishing spot casts a FishingLine and E again pulls it, on the float's dip or not
+- `scripts/features/fishing/fishing_line.gd` — A line out on the water (PIX-620): the float sits, then dips, and E on the dip lands the catch.
 - `scripts/features/hand_lantern/feature.gd` — The hero's hand lantern in the harness (PIX-530)
 - `scripts/features/jetty/feature.gd` — A pier standing in the sea in the harness (PIX-521)
 - `scripts/features/jetty/jetty.gd` — A pier standing in the sea (PIX-521, the audit of the world's small art: Saltmere's jetty was Shade's bridge planks laid flat on open sea, « no piles, no shadow on the water, no head at the end and no mooring posts, and the moored boats tied to nothing »).
@@ -567,6 +570,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/lookout/lookout.gd` — The lookout on the mountain road (PIX-363, the Post's step 6b): a brass spyglass on a tripod beside the road where it turns under Morvax's forge, over the drop.
 - `scripts/features/lookout/lookout_screen.gd` — The view from the lookout on the mountain road at night (PIX-363)
 - `scripts/features/loot_pop/feature.gd` — Loot that pops, in the harness (PIX-492): `--loot` and the report's loot=, their rows beside this script and their flows in tools/flows.d/loot_pop.txt.
+- `scripts/features/market_day/feature.gd` — Market day in the world (PIX-619): the square drawn again when the day that brings the stalls or takes them begins with the hero in town, Barker Jory's cries over his head, E at a stall's counter, and the report's market=.
+- `scripts/features/market_day/market_day.gd` — Market day's rules (PIX-619): every seventh day, from the Hamlet age on, visiting keepers set their stalls out on Pixelheim's square.
 - `scripts/features/mirefen/feature.gd` — The Mirefen alive in the harness (PIX-401)
 - `scripts/features/mirefen/mire_art.gd` — What the Mirefen stands in that Shade's sheets don't draw (PIX-401)
 - `scripts/features/mirefen/mire_dressing.gd` — The Mirefen alive (PIX-401, the v0.307 world audit: « a uniform fen of puddles and a few shrubs, one ruin and two camps »)

@@ -1,0 +1,4 @@
+# Market day's report fields (PIX-619): `field | says`, as the core's
+# (scripts/harness_report.txt), which they join after its head, by name;
+# each field's function is `field_<name>(report)` in feature.gd.
+market | on the town: the visiting stalls drawn and the market's folk by them (its keepers and the barker) on market day, stalls2,folk3; `tomorrow` the day before (PIX-619)

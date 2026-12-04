@@ -5753,6 +5753,7 @@
   "fishingSpots": [
     {
       "id": "saltmere_jetty",
+      "name": "The jetty's end",
       "mapId": "saltmere",
       "x": 31,
       "y": 31,
@@ -5778,18 +5779,21 @@
     },
     {
       "id": "saltmere_lagoon",
+      "name": "The lagoon",
       "mapId": "saltmere",
       "x": 16,
       "y": 21
     },
     {
       "id": "saltmere_point",
+      "name": "The point",
       "mapId": "saltmere",
       "x": 41,
       "y": 24
     },
     {
       "id": "frostgate_hole",
+      "name": "The ice hole",
       "mapId": "frostgate",
       "x": 39,
       "y": 24,
@@ -5810,6 +5814,7 @@
     },
     {
       "id": "town_bridge",
+      "name": "The bridge",
       "mapId": "town",
       "x": 66,
       "y": 21,
@@ -5830,6 +5835,7 @@
     },
     {
       "id": "deepwood_lake",
+      "name": "The lake shore",
       "mapId": "deepwood",
       "x": 7,
       "y": 7,
@@ -5850,6 +5856,7 @@
     },
     {
       "id": "mirefen_pool",
+      "name": "The pool",
       "mapId": "mirefen",
       "x": 17,
       "y": 13,
@@ -5871,6 +5878,24 @@
   ],
   "fishing": {
     "regrowSteps": 120,
+    "wait": [1.6, 4.0],
+    "window": 0.7,
+    "night": {"wait": 1.3, "window": 1.0, "rare": 1.5},
+    "storm": {"wait": 0.6, "window": 0.8, "rare": 2.0},
+    "junk": ["old_boot"],
+    "big": 0.75,
+    "sizes": {
+      "fresh_fish": [18, 62],
+      "icefin": [22, 70],
+      "bridge_trout": [16, 58],
+      "smug_pike": [35, 110],
+      "moss_eel": [30, 95],
+      "pearl": [1, 3],
+      "sea_glass": [2, 9],
+      "grave_moss": [6, 20],
+      "lost_hat": [24, 38],
+      "old_boot": [22, 34]
+    },
     "catches": [
       [
         "fresh_fish",

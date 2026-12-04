@@ -13,7 +13,11 @@ Quote the words from `look`'s `text` and `hud` when they show them, so the quote
 
 ## Route
 
-Start with what 2026-12-02 left: Iva and Wren (`start --lang fr --role warrior --map town --flags "--settlers iva,wren"`, the second run running), a dungeon's floors 2 and 3 by map id (`players/explorer.md`), hero creation, and a plain « NIVEAU SUPÉRIEUR ».
+Start with what 2026-12-04 left:
+- Iva and Wren in the world (the third run running). Their ids are settler_iva and settler_wren. `--settlers iva,wren` puts them at their homes: town 13,7 (Iva, standing still) and 38,4 (Wren, wandering). Before they settle they stand at mirefen 52,24 and overworld 54,40 (npcs.json `recruits`). Start with an `--at` beside them.
+- A plain « NIVEAU SUPÉRIEUR ». A level-1 hero needs 46 XP (hero_state.gd:40-41), and a wild slime pays about 2 (8 XP times combat.json `wildXpMult` 0.25), so take it from a hand-in: `start --lang fr --role warrior --map town --at 13,8 --flags "--settlers iva --delivered iva_reeds,iva_herbs --ready iva_fever --talk-to settler_iva"`, then read the talk with E. Iva's fever quest pays 65 XP (progression.json), enough for level 2.
+- Odile's letter. It lies on one cell at overworld 76,35, and is taken by walking onto it or, since v0.430, by E facing it (PIX-604; flows `side-odile-oak` and `side-odile-oak-e`): `start --lang fr --role warrior --map overworld --at 77,35 --flags "--seen maren_tin --taken odile_letters --follow odile_letters"`, then walk left.
+- A dungeon's floor 2 by map id (`players/explorer.md`), and the ledgers with « Texte de lecture agrandi ».
 
 1. **The title and its menu**, then the options screen.
 2. **The opening scene**: New Game plays it before hero creation. Read every caption.

@@ -38,7 +38,33 @@ static func create_gear(item_id: String, rarity := "common", roll: Callable = Ca
 	var count: int = {"fine": 1, "epic": 2}.get(rarity, 0)
 	for i in count:
 		_add_affix(piece, rarity, roll)
+	# An epic piece rolls a quirk (PIX-621), unless its item or its set
+	# brings one: a card says one quirk.
+	var item := Catalog.item(item_id)
+	if rarity == "epic" and not item.has("quirk") and not item.has("set"):
+		var pool: Array = Economy.quirks()["epic"]
+		piece["quirk"] = pool[mini(floori((roll.call() if roll.is_valid() else randf()) * pool.size()), pool.size() - 1)]
 	return piece
+
+
+## A piece's own quirk (PIX-621), "" for none: its item's (a named
+## monster's drop, the Aegis), else the one it rolled.
+static func quirk_of(instance: Dictionary) -> String:
+	return String(Catalog.item(instance["itemId"]).get("quirk", instance.get("quirk", "")))
+
+
+## The card's line for a piece's quirk (PIX-621), "" for none: its own, or
+## what wearing its whole set gives ("Whole set: Roll ready 20% sooner").
+static func quirk_line(item_id: String, instance := {}) -> String:
+	var lines: Dictionary = Economy.quirks()["all"]
+	var own := quirk_of(instance if not instance.is_empty() else {"itemId": item_id})
+	if own != "":
+		return String(lines[own]["line"])
+	var bonuses: Dictionary = Catalog.armour_set(String(Catalog.item(item_id).get("set", ""))).get("bonuses", {})
+	for at: String in bonuses:
+		if bonuses[at].has("quirk"):
+			return Text.t("Whole set: %s") % lines[bonuses[at]["quirk"]]["line"]
+	return ""
 
 
 ## One more stat on a piece, its amount from the rarity's range.
@@ -267,10 +293,23 @@ func earn(amount: int) -> int:
 	return paid
 
 
-## Whether a worn piece has `rule` in its catalog entry (PIX-376: the
-## Aegis's blocksFirstBlow).
-func wears_rule(rule: String) -> bool:
-	return worn_items().values().any(func(item_id: String) -> bool: return Catalog.item(item_id).get(rule, false))
+## The quirks worn now (PIX-621), each once however many pieces carry it:
+## every worn piece's own, and a set's once enough of it is worn.
+func worn_quirks() -> Array[String]:
+	var out: Array[String] = []
+	for uid: String in equipped.values():
+		var instance := gear_by_uid(uid)
+		var own := quirk_of(instance) if not instance.is_empty() else ""
+		if own != "" and own not in out:
+			out.append(own)
+	var counts := set_counts()
+	for set_id: String in counts:
+		var bonuses: Dictionary = Catalog.armour_set(set_id).get("bonuses", {})
+		for at: String in bonuses:
+			var quirk := String(bonuses[at].get("quirk", ""))
+			if quirk != "" and int(counts[set_id]) >= int(at) and quirk not in out:
+				out.append(quirk)
+	return out
 
 
 ## Stackables plus unequipped gear; what you wear does not weigh you down.

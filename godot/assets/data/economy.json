@@ -253,6 +253,94 @@
         "ember_salve": 1
       },
       "ageStock": {}
+    },
+    "market_fish": {
+      "id": "market_fish",
+      "keeper": "Brenna's Catch",
+      "sprite": "brenna",
+      "greeting": "Fish from three seas! Two of them I've seen myself.",
+      "sells": [
+        "food"
+      ],
+      "buyRates": {},
+      "stock": {
+        "fresh_fish": 1,
+        "smug_pike": 1,
+        "icefin": 1,
+        "sunfin": 1
+      },
+      "ageStock": {}
+    },
+    "market_caravan": {
+      "id": "market_caravan",
+      "keeper": "The Caravan's Stall",
+      "sprite": "tove",
+      "greeting": "Gunnar sends his wagons down once a week. What didn't fall off is for sale.",
+      "sells": [
+        "potions",
+        "misc"
+      ],
+      "buyRates": {},
+      "stock": {
+        "tin_lantern": 1,
+        "ember_salve": 1,
+        "elixir": 1,
+        "greater_potion": 1,
+        "caravan_cordial": 1
+      },
+      "ageStock": {}
+    },
+    "market_baker": {
+      "id": "market_baker",
+      "keeper": "Odette's Oven",
+      "sprite": "odette",
+      "greeting": "Loaves, cheese and stew. I was up before the rooster, so mind your manners.",
+      "sells": [
+        "food"
+      ],
+      "buyRates": {},
+      "stock": {
+        "bread": 1,
+        "apple": 1,
+        "cheese_wheel": 1,
+        "hunters_stew": 1,
+        "honey_loaf": 1
+      },
+      "ageStock": {}
+    },
+    "market_curios": {
+      "id": "market_curios",
+      "keeper": "Ferrol's Curios",
+      "sprite": "ferrol",
+      "greeting": "Curios from the far end of every road. No, I don't know what that one does either.",
+      "sells": [
+        "potions",
+        "apparel"
+      ],
+      "buyRates": {},
+      "stock": {
+        "antidote": 1,
+        "stamina_draught": 1,
+        "lodestone_charm": 1
+      },
+      "ageStock": {}
+    },
+    "market_spice": {
+      "id": "market_spice",
+      "keeper": "Sabra's Spices",
+      "sprite": "sabra",
+      "greeting": "Pepper, smoke and salt. One sniff is free. The sneeze is extra.",
+      "sells": [
+        "food",
+        "potions"
+      ],
+      "buyRates": {},
+      "stock": {
+        "dried_meat": 1,
+        "spiced_sausage": 1,
+        "troll_salve": 1
+      },
+      "ageStock": {}
     }
   },
   "shopMaps": {
@@ -909,6 +997,136 @@
       2,
       4
     ]
+  },
+  "quirks": {
+    "about": "PIX-621: gear that changes how you play. A quirk is one line on the card and a passive HeroRules adds while it is worn (the same quirk worn twice counts once). A set's five pieces carry one (catalog.json sets, bonuses.5.quirk), each named monster's drop and the Aegis theirs (an item's quirk), and an epic piece rolls one from `epic` unless its item or its set has its own.",
+    "epic": [
+      "keen",
+      "fleet",
+      "leech",
+      "packmule",
+      "finisher"
+    ],
+    "all": {
+      "quick_roll": {
+        "line": "Roll ready 20% sooner",
+        "passive": {
+          "dodgeCooldown": 0.2
+        }
+      },
+      "steadfast": {
+        "line": "No blow knocks you back",
+        "passive": {
+          "noStagger": true
+        }
+      },
+      "first_block": {
+        "line": "Blocks the first blow of every fight",
+        "passive": {
+          "blocksFirstBlow": true
+        }
+      },
+      "chill": {
+        "line": "Blows may freeze a foe for a moment",
+        "passive": {
+          "attackInflict": {
+            "kind": "stun",
+            "chance": 0.1,
+            "turns": 1,
+            "power": 0
+          }
+        }
+      },
+      "wolf_kin": {
+        "line": "Wolves don't run from you",
+        "passive": {
+          "wolvesStand": true
+        }
+      },
+      "poison_proof": {
+        "line": "Poison never takes",
+        "passive": {
+          "poisonResist": true
+        }
+      },
+      "ember": {
+        "line": "Blows may set a foe alight",
+        "passive": {
+          "attackInflict": {
+            "kind": "burn",
+            "chance": 0.2,
+            "turns": 2,
+            "power": 4
+          }
+        }
+      },
+      "mossblood": {
+        "line": "4% of damage dealt heals you",
+        "passive": {
+          "lifeSteal": 0.04
+        }
+      },
+      "gilded": {
+        "line": "+10% gold from kills",
+        "passive": {
+          "goldBonus": 0.1
+        }
+      },
+      "shadowstep": {
+        "line": "After a roll, your next blow crits",
+        "passive": {
+          "dodgeCrit": true
+        }
+      },
+      "grave_tithe": {
+        "line": "A kill gives back 2 EN",
+        "passive": {
+          "killRefundMp": 2
+        }
+      },
+      "moonlit": {
+        "line": "+15% to your heals",
+        "passive": {
+          "healBonus": 0.15
+        }
+      },
+      "runed": {
+        "line": "+8% skill power",
+        "passive": {
+          "skillPower": 0.08
+        }
+      },
+      "keen": {
+        "line": "+5% crit chance",
+        "passive": {
+          "critChance": 0.05
+        }
+      },
+      "fleet": {
+        "line": "+5% move speed",
+        "passive": {
+          "moveSpeed": 0.05
+        }
+      },
+      "leech": {
+        "line": "3% of damage dealt heals you",
+        "passive": {
+          "lifeSteal": 0.03
+        }
+      },
+      "packmule": {
+        "line": "+15 carry weight",
+        "passive": {
+          "carryBonus": 15
+        }
+      },
+      "finisher": {
+        "line": "+15% damage to a foe nearly down",
+        "passive": {
+          "lowHpBonus": 0.15
+        }
+      }
+    }
   },
   "deepTiers": {
     "about": "PIX-191: gear from the Deep Hunt is forged deeper every `every` depths: the tier's name before it, `bonus` more damage or armour and a point more on each affix per tier, worth `valuePerTier` more. PIX-218: the deep bonus is kept apart from the forge's (deepBonus), so a deep piece still takes the forge and masterwork; past the last name, tiers count on in numerals; each tier adds a quarter of the worth, not a whole.",

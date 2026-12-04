@@ -291,10 +291,11 @@ static func grows(tile: int) -> bool:
 
 ## The town's dressing at `age` (GameState.town_tier) on `map`, its houses
 ## `pieces` as PunyTown drew them (window boxes go under their windows):
-## Hamlet.plan's `grown` entries.
-static func plan(map: MapData, pieces: Dictionary, age: int) -> Array[Dictionary]:
+## Hamlet.plan's `grown` entries. On market day (`market`, PIX-619) the
+## visitors' stalls stand on the square too (MarketDay.pieces).
+static func plan(map: MapData, pieces: Dictionary, age: int, market := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for entry: Dictionary in PIECES + hedges() + sets():
+	for entry: Dictionary in PIECES + hedges() + sets() + (MarketDay.pieces(age) if market else ([] as Array[Dictionary])):
 		if int(entry["age"]) <= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)
 	out.append_array(window_boxes(pieces, age))
@@ -393,6 +394,9 @@ static func _standing() -> Dictionary:
 	spots.append_array([Town.project_board(), Town.bounty_board(), Post.box_cell(), Bells.landing(), Homecoming.bench(), Town.ashes_tent([]), Town.ashes_tent([]) + Vector2i.RIGHT])
 	for at: Dictionary in Town.festival("stalls") + [Town.festival("barker"), Town.ashes_wake()]:
 		spots.append(Vector2i(int(at["x"]), int(at["y"])))
+	# Market day's keepers by their stalls (PIX-619).
+	for stall: Dictionary in MarketDay.STALLS:
+		spots.append(stall["keeper"])
 	for cell: Vector2i in spots:
 		_stood[cell] = true
 	return _stood
