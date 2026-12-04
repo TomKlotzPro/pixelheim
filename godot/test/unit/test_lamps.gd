@@ -113,6 +113,7 @@ func test_the_day_a_lamp_is_lit_is_kept_and_the_rest_follows_from_it() -> void:
 	state.pack.add_item("ember_shard", 1)
 	assert_ne(state.holdings.fund_work("waystation_saltmere"), "", "built at the board")
 	assert_eq(state.post.lit, {"saltmere": 3}, "its lamp lit today")
+	assert_eq(state.last_deed, {"kind": "lamp", "of": "saltmere"}, "and the village hears of it (PIX-618)")
 	var lamp := Routes.spot("saltmere", "lamp")
 	assert_eq(Lamps.rings(Routes.MAP, state.settlement, state.post, 3), [{"place": "saltmere", "cell": lamp, "kind": "sea_glass", "reach": Lamps.REACH + 1, "mornings": 0}] as Array[Dictionary], "no ring yet")
 	assert_eq(Lamps.rings(Routes.MAP, state.settlement, state.post, 5)[0]["mornings"], 2, "two mornings on")

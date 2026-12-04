@@ -76,7 +76,7 @@ func _raise(project_id: String) -> String:
 	owner.settlement.projects.assign(Town.done_projects(owner.settlement) + [project_id])
 	var line := Text.t("%s: built. Go and see.") % entry["name"]
 	owner.reveals.append("project:%s" % project_id)
-	owner.last_deed = {"kind": "project", "project": Town.project_said(project_id)}
+	owner.last_deed = {"kind": "project", "of": project_id, "project": Town.project_said(project_id)}
 	if Town.age(tier_number)["projects"].all(func(candidate: Dictionary) -> bool: return candidate["id"] in owner.settlement.projects):
 		owner.settlement.town_tier = tier_number
 		owner.reveals.append("age:%d" % tier_number)
@@ -109,6 +109,7 @@ func fund_work(work_id: String) -> String:
 	var place := Routes.route_of_work(work_id)
 	if place != "":
 		owner.post.lit[place] = Gathering.day_of(owner.world.steps)
+		owner.last_deed = {"kind": "lamp", "of": place}
 	owner.pack_changed()
 	owner.settlers_changed.emit()
 	owner.save_now()
@@ -401,6 +402,7 @@ func win_ring_toss() -> String:
 	if not festival_on() or owner.settlement.festival.get("won", false):
 		return ""
 	owner.settlement.festival["won"] = true
+	owner.last_deed = {"kind": "festival"}
 	var gold := int(Town.festival("prizeGold")) * int(owner.settlement.festival["age"])
 	var pies := int(Town.festival("prizeCount"))
 	owner.pack.gold += gold

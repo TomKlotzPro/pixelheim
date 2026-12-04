@@ -108,9 +108,19 @@ var standing_in := false
 ## from the save before, or the slot a launch opened couldn't be read.
 ## Not saved.
 var slot_note := ""
-## The hero's latest deed, for the town's gossip (PIX-149): {kind: cleared |
-## boss | project | settler, and the name to say}. Not saved.
-var last_deed := {}
+## Who has said their line about last_deed (PIX-618): each says it once,
+## then their own lines again. Not saved, as the deed isn't.
+var deed_told: Array[String] = []
+## The hero's latest deed, for the village's talk (PIX-149, PIX-618): {kind:
+## hunt | project | settler | choice | lamp | fall | lantern | festival,
+## `of` which one (a named foe's id, a project's, a choice's
+## "quest:option", a lamp's road, the region fallen in), and the name to
+## say}. Not saved: a reload lets the village move on. A new deed is news
+## to everyone again.
+var last_deed := {}:
+	set(deed):
+		last_deed = deed
+		deed_told.clear()
 ## What the town has to show the hero next time they're in it (PIX-147):
 ## "project:<id>" built, "age:<tier>" reached, "home:<floor>" a boss's floor
 ## cleared. Not saved: a reload simply skips the tour.
@@ -413,6 +423,8 @@ func unstage() -> void:
 ## Replaces the whole state with a normalized save.
 func apply(state: Dictionary) -> void:
 	_own = {}
+	# Another hero's deed is no news to this one (PIX-618).
+	last_deed = {}
 	hero = HeroState.from_dict(state["hero"])
 	pack = InventoryState.from_dict(state)
 	settlement = SettlementState.from_dict(state)

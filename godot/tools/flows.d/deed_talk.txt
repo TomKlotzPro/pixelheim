@@ -1,0 +1,19 @@
+# The village talks about what you did (PIX-618): a feature's flows, read
+# after tools/flows.txt as its own (scripts/features/deed_talk/), a line
+# each as in flows.txt. A villager says their line about the hero's newest
+# deed once, then their own lines again.
+#
+# Brann's goblin hired at his counter, for real: Garrick, beside the hero,
+# has heard; asked again, he is back to his own.
+deed-hire | --map blackiron --seen maren_tin --delivered letter_pell --ready brann_goblin --at 20,19 --talk-to mines_brann --keys e,1,wait,e,wait,w,e --lang en | open=dialogue_box said=A goblin on my crew.* side=brann_goblin:done:hire | story quest
+deed-hire-once | --map blackiron --seen maren_tin --delivered letter_pell --ready brann_goblin --at 20,19 --talk-to mines_brann --keys e,1,wait,e,wait,w,e,e,e,e,wait,e --lang en | open=dialogue_box said=Since your letter.* | story quest
+deed-hire-fr | --map blackiron --seen maren_tin --delivered letter_pell --ready brann_goblin --at 20,19 --talk-to mines_brann --keys e,1,wait,e,wait,w,e --lang fr | open=dialogue_box said=Un gobelin dans mon équipe.* | story quest lang
+# Lantern Night as Maren saw it.
+deed-lantern | --lantern wait --seen maren_tin --map town --at 12,7 --deed lantern --keys w,e --lang en | open=dialogue_box said=Every lamp on the Reach.* | town story
+deed-lantern-fr | --lantern wait --seen maren_tin --map town --at 12,7 --deed lantern --keys w,e --lang fr | open=dialogue_box said=Toutes les lampes de la Marche.* | town story lang
+# A fall in the marsh: Hessa has no word for the marsh, only for a fall,
+# said before her question.
+deed-fall | --map town --at 8,7 --deed fall:marsh --keys w,e --lang en | open=dialogue_box said=Fell, did you\?.* | town story
+deed-fall-fr | --map town --at 8,7 --deed fall:marsh --keys w,e --lang fr | open=dialogue_box said=Tombé, hein.* | town story lang
+# The Tidecaller down, heard on Saltmere's quay.
+deed-tidecaller | --map saltmere --at 33,20 --deed hunt:tidecaller --keys w,e --lang en | open=dialogue_box said=The Tidecaller's down!.* | story

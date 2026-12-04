@@ -12,6 +12,10 @@
         "The gate's open. The old road goes up to his forge, and nowhere else now: the deep ways are shut, and good riddance.",
         "Pixelheim stands again. Fifty years I kept a village and a secret, and only one of them was worth keeping."
       ],
+      "deedLines": {
+        "project": "I go and look at {project} at dusk, when nobody's watching. Fifty years of ash. I've earned a look.",
+        "lantern": "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it."
+      },
       "minTownTier": 0,
       "ashesLines": [
         "Fafnyr came down off the mountain and the village burned in one night. We are what's left.",
@@ -52,6 +56,10 @@
         "I keep the shrine. Or it keeps me. I sweep, it hums, and folk come up here to put things down.",
         "Grudges, debts, the wrong way to hold a sword. The quiet takes them off you. I'd tell you where it keeps them, but I've forgotten."
       ],
+      "deedLines": {
+        "hunt": "Folk came up the hill to put down their fear of {beast}. Quite a pile. I'll sweep it out later.",
+        "fall": "Fell, did you? Sit. Put it down here with the rest. The quiet's had worse."
+      },
       "forgetting": {
         "ask": "What would you put down, courier?",
         "askFree": "What would you put down, courier? The first time is on the shrine."
@@ -68,7 +76,15 @@
       "lines": [
         "The merchant waters down his elixirs, I swear it. Buy the cheese instead.",
         "Stay on the roads if you value your ankles. The packs in the fields don't wait for introductions."
-      ]
+      ],
+      "deedLines": {
+        "choice:odile_letters:tell": "Bram's walking out with the goose-girl. Bram! He's ironed a shirt. I didn't know he owned an iron.",
+        "choice:odile_letters:keep": "Bram walks out to the old oak every morning now. For the shade, he says. It was raining.",
+        "hunt": "So {beast} is gone. One less thing on the roads. I'll still stay on the roads.",
+        "lamp": "A lamp on the post road. Now you can see the wolves coming. I'd rather not, but it's a start.",
+        "fall:marsh": "Back from the marsh and smelling of it. I did say stay on the roads. I say it to everyone.",
+        "festival": "You won the ring toss? Good. The barker owes me three throws from last year. And a pie."
+      }
     },
     {
       "id": "villager_bram",
@@ -82,6 +98,15 @@
         "I saw a wolf take a whole cheese wheel off a traveler once. Rolled it away and everything.",
         "Me? Climb the mountain? I have a perfectly good fence to lean on right here."
       ],
+      "deedLines": {
+        "choice:odile_letters:tell": "She knows. You TOLD her. ...She says I have lovely hands. I need to lean on something. Harder than usual.",
+        "choice:odile_letters:keep": "There was an answer in the oak. Whoever he is, she says, he's hopeless, and she likes him. ...Him. Whoever he is.",
+        "choice:brann_goblin:hire": "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on this fence, and nobody's offered me a hat.",
+        "hunt": "They say you felled {beast}. I'd have come along, but somebody has to mind the fence.",
+        "fall:marsh": "They say the marsh had you face down in the reeds. I went to the marsh once. I sat down. Never again.",
+        "festival": "You won the ring toss! I've thrown at those pegs for years. I'm fairly sure they're glued.",
+        "project": "Have you seen {project}? I supervised. From the fence, mostly. It's a very good angle."
+      },
       "linesWhen": [
         {"when": {"kind": "questDone", "questId": "odile_letters"}, "lines": ["I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend.", "Me? Climb the mountain? I have a perfectly good fence to lean on right here."]}
       ],
@@ -222,6 +247,10 @@
         "I came for the market stalls. Stayed for the lamplight. This place is going somewhere.",
         "A village that pays its own way - the mayor talks about you, you know."
       ],
+      "deedLines": {
+        "hunt": "They say you felled {beast}. I'm weaving it into a banner. It's mostly teeth so far.",
+        "project": "A banner for {project}, then. I weave a banner for everything. Ask the mayor."
+      },
       "linesByTier": {
         "3": [
           "The fountain brought buyers from the valley. My looms can't keep up.",
@@ -246,6 +275,9 @@
         "A fountain! I hauled water forty years and now it leaps out of the ground on its own.",
         "New roofs going up everywhere. My grandson has a TRADE now. A trade!"
       ],
+      "deedLines": {
+        "lantern": "A dragon lighting the lamps! In my day it was a boy with a stick. I WAS the boy with a stick."
+      },
       "linesByTier": {
         "4": [
           "Lamps to the mountain gate! I walked it last night just to see. Twice.",
@@ -292,7 +324,11 @@
       "minTownTier": 1,
       "lines": [
         "The cat looks at you, then at your boots, then away. You have been judged."
-      ]
+      ],
+      "deedLines": {
+        "project": "The cat has already slept on {project}. It is the cat's now. You may visit.",
+        "fall:marsh": "The cat sniffs your boots, smells the marsh, and walks off. Some things cannot be forgiven."
+      }
     },
     {
       "id": "town_dog",
@@ -305,7 +341,11 @@
       "minTownTier": 1,
       "lines": [
         "The dog leans its whole weight on your leg and sighs, very content."
-      ]
+      ],
+      "deedLines": {
+        "project": "The dog has been to see {project}, sniffed every corner and approved it in the usual way.",
+        "fall": "The dog checks you over, nose first, then leans on you harder than usual. Just in case."
+      }
     },
     {
       "id": "kid_pip",
@@ -318,7 +358,14 @@
       "minTownTier": 2,
       "lines": [
         "Are you the one who fights the monsters? I fight monsters too. Mostly the goose."
-      ]
+      ],
+      "deedLines": {
+        "choice:odile_letters:tell": "Bram's sweetheart has a goose called Duchess. I've fought Duchess. Bram is very, very brave.",
+        "choice:bertil_tree:spare": "There's a tree in the Deepwood with a door, and someone inside said \"Not today\". I'll knock every day till it's today.",
+        "hunt": "Did you really fight {beast}? Was it bigger than the goose? Nothing's bigger than the goose.",
+        "fall:marsh": "Did the marsh get you? It got my boot once. It's still got it. Did you see my boot?",
+        "lantern": "I saw the dragon! He waved at me! ...Nell says he was only turning. He WAVED."
+      }
     },
     {
       "id": "kid_nell",
@@ -331,7 +378,13 @@
       "minTownTier": 2,
       "lines": [
         "Tag! You're it! ...You're not going to chase me, are you. Grown-ups never chase."
-      ]
+      ],
+      "deedLines": {
+        "choice:bertil_tree:fell": "The tree's little door was only painted on. I KNEW it. Pip owes me a button.",
+        "hunt": "I played you and Pip played {beast}. He wouldn't fall down, so I sat on him.",
+        "lantern": "Pip says the dragon waved at him. He didn't. He waved at me.",
+        "festival": "You won the ring toss! I hit the barker once. He said that doesn't count."
+      }
     },
     {
       "id": "saltmere_brin",
@@ -345,6 +398,11 @@
         "Saltmere's small, but she's honest. Mostly. The crabs aren't, and neither are the smugglers.",
         "The lighthouse on the point went dark years ago. A town that can't see the sea shouldn't live by it."
       ],
+      "deedLines": {
+        "hunt:tidecaller": "The Tidecaller's down! I've stood the harbour a round. Just the one round. It's a small harbour.",
+        "choice:rook_captain:return": "The captain's gold came home to Saltmere, and Rook came with it, honest as a gull. I'm buying. Don't tell Marta.",
+        "lamp:saltmere": "A light on the Saltmere road, glazed in our own sea glass. I've told everyone. Twice. It's a small town."
+      },
       "linesWhen": [
         {"when": {"kind": "hub", "place": "saltmere", "step": 3}, "lines": ["She's lit. Every boat in the bay came home last night, and two that aren't ours. We kept those."]},
         {"when": {"kind": "hub", "place": "saltmere", "step": 1}, "lines": ["It's only a tower until it's lit. I say so every morning, in case it's listening."]}
@@ -362,6 +420,9 @@
         "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while.",
         "The lagoon's good, and the rocks out east. Every so often the sea gives you a pearl. Or a boot."
       ],
+      "deedLines": {
+        "choice:rook_captain:split": "Rook's buying rounds. Rook never buys rounds. Whatever you two did, I don't want to know. ...Was it fun?"
+      },
       "linesWhen": [
         {"when": {"kind": "chosen"}, "lines": ["A dragon flew over with somebody's letter in his teeth. The gulls have never been so polite.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]},
         {"when": {"kind": "hunted", "named": "tidecaller"}, "lines": ["The sea's in a better mood since you went down that cave. Three fish this morning, and only the one boot.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]},
@@ -398,6 +459,11 @@
         "Blackiron's the best iron in the Reach and the worst place to dig it. Goblins in the upper shafts, something worse below.",
         "Fifty years back five strangers came up this road for a cartload of black iron. Said it was for a seal. Paid in gold, too."
       ],
+      "deedLines": {
+        "choice:brann_goblin:hire": "A goblin on my crew, and he's outdug the lot of them. I've told the lads it's a lesson. They've asked for hats.",
+        "choice:brann_goblin:chase": "The goblin's gone, and a pickaxe with him. Brann minds his lunch. I mind my pickaxe.",
+        "lamp:blackiron": "A lamp on the west road. The lads walk home after dark now, singing. I preferred the dark."
+      },
       "linesWhen": [
         {"when": {"kind": "hunted", "named": "seam_warden"}, "lines": ["Something worse below, I said. Turns out you were worse. The lads have named a cart after you."]},
         {"when": {"kind": "delivered", "questId": "letter_pell"}, "lines": ["Since your letter Old Pell tells the one about the flat cage to anyone with ears. It gets flatter."]}
@@ -415,6 +481,10 @@
         "Hilda in Pixelheim would kill for this ore. Bring her some and see her smile. Once a year, she smiles.",
         "The stone golems have taken to the cart hall. Rails don't run themselves."
       ],
+      "deedLines": {
+        "choice:brann_goblin:hire": "Snikt borrowed my good pick and brought it back sharper. I don't know how I feel about that.",
+        "hunt:seam_warden": "The Seam Warden's down and the shafts are quiet. Hilda gets the first cart from the deep seam. She might smile."
+      },
       "linesWhen": [
         {"when": {"kind": "seen", "sceneId": "bells_collar"}, "lines": ["A dragon on her chimney and Hilda's smiled twice this year. Twice! I've sent ore to celebrate."]},
         {"when": {"kind": "hub", "place": "blackiron", "step": 2}, "lines": ["Brann's shop is a table. I've told him. He's put a price on the table."]}
@@ -432,6 +502,9 @@
         "I wore the red cloak, once. Then they threw me in the cells for asking where the pay went.",
         "Ulla let me stay. I fetch the water. It's a living."
       ],
+      "deedLines": {
+        "lamp:greyhold": "A lamp on the Greyhold road. I fetch the water by its light now. Same water. Better light."
+      },
       "linesWhen": [
         {"when": {"kind": "hunted", "named": "hollow_captain"}, "lines": ["The captain's finally lying down, they say. He still owes me four months' pay."]},
         {"when": {"kind": "hub", "place": "greyhold", "step": 2}, "lines": ["I'm in charge of the awning now. Water and awning. It's practically a rank."]}
@@ -468,6 +541,9 @@
         "I'm the caravan's herbalist. Up here that mostly means rubbing snow on frostbite.",
         "Frost lilies only open in the snow. Vex in Pixelheim swears by them."
       ],
+      "deedLines": {
+        "hunt:rimefang": "Rimefang's gone and nobody's bitten. I've nothing to rub snow on but Gunnar's nose. He isn't grateful."
+      },
       "linesWhen": [
         {"when": {"kind": "project", "projectId": "waystation_frostgate"}, "lines": ["My frost lilies, in the road's lamp, and the ash heals twice as fast. Vex says it was her idea."]},
         {"when": {"kind": "delivered", "questId": "letter_aske"}, "lines": ["Aske opened Liane's door for your letter. Fifty years shut, and he's complaining about the draught."]}
@@ -563,6 +639,10 @@
         "Ferry? Ferry across? ...Nobody's taken my ferry since they built that bridge. Forty years.",
         "The fog's thick tonight. It's thick every night. A man could use a light."
       ],
+      "deedLines": {
+        "fall:mire": "The fog had you, did it? Should've taken the ferry. Nobody ever takes the ferry.",
+        "lamp:mirefen": "A lamp on the pass, and the fog's thinner round it. I'd got used to the fog. I'll miss complaining about it."
+      },
       "linesWhen": [
         {"when": {"kind": "questDone", "questId": "pike_wisp"}, "lines": ["Three fares this week! They followed the light. Two were going the other way, but a fare's a fare.", "The fog's thick tonight. It's thick every night. Lucky I've got a light."]}
       ]
@@ -615,6 +695,11 @@
         "Sit. Breathe. There - whole again. My door is always open to the town's patron.",
         "The shrine hums some nights. Good company for a healer."
       ],
+      "deedLines": {
+        "lamp": "Grass round the new lamp already, they say. Where grass comes back, herbs follow. I'll take a basket.",
+        "fall:marsh": "Marsh water in a cut is the worst kind. Sit. ...You'll live. You'll smell, but you'll live.",
+        "fall:mire": "The Mirefen had you? I patched up its bites for years. Sit still. It always looks worse than it is. Mostly."
+      },
       "perk": "Iva heals you whole, free, whenever you're in town",
       "townLinesByTier": {
         "2": [
@@ -664,6 +749,12 @@
         "A song before you march! There - carry that fire into the fight, it sharpens the blade's edge.",
         "I am composing 'The Ballad of the Ashen Patron'. It needs a triumphant ending. No pressure."
       ],
+      "deedLines": {
+        "choice:bertil_tree:spare": "You spared the old oak with the little door? Good. Lovely tree. Lovely door. Very... convincing door.",
+        "choice:bertil_tree:fell": "Bertil found out about the door. One bet, one pot of paint, and now I owe a woodcutter a tree.",
+        "hunt": "You felled {beast}! Verse eleven writes itself. Well, verse eleven is mostly me pacing. But it's begun.",
+        "festival": "Champion of the ring toss! Verse twelve. Nothing rhymes with toss. ...Moss. I'm so sorry."
+      },
       "perk": "Loras plays a marching song before a hunt: +12% crit until it ends",
       "townLinesByTier": {
         "3": [
@@ -707,6 +798,9 @@
         "The post runs like a dream. Fast travel drops you right at the square now - no gate queue.",
         "Horses hate the ash fields. Smart animals."
       ],
+      "deedLines": {
+        "lamp": "A lamp on the post road! The horses have stopped shying at the dark stretch. I haven't, but the horses have."
+      },
       "perk": "Wren's post: travel to the town gate lands you on the square",
       "townLinesByTier": {
         "3": [
@@ -886,6 +980,10 @@
         "Pixelheim's gate is kept now. The old guard walks your walls, and my wardens are up the Frostgate road with shovels.",
         "Fifty years he waited for somebody to give the order. You gave it, and he took it. ...Mind how you go, courier."
       ],
+      "deedLines": {
+        "choice:fenwick_locket:turn_in": "Five red cloaks in my cells, thanks to you. They complain about the soup. Everyone complains about the soup.",
+        "choice:fenwick_locket:spare": "Five red cloaks went home by the north stair, I hear. I'd have liked a word. Only a word. A long one."
+      },
       "perk": "Ulla's old guard keeps Pixelheim's gate, and her wardens have dug out the Frostgate road",
       "homecoming": {
         "x": 40,
@@ -961,6 +1059,10 @@
         "One lamp, fifty years. Forty lamps can't be harder.",
         "Dusk, I light them. Dawn, I put them out. In between, Maren and I sit on the square and talk about Liane. Fifty years nobody said her name to me."
       ],
+      "deedLines": {
+        "lamp": "Another lamp on the roads. I walked out to look at it. It's a good lamp. I told it so.",
+        "lantern": "Forty lamps in one night, by a dragon. I took fifty years over one. I'm not jealous. I'm a bit jealous."
+      },
       "perk": "Aske keeps your lantern and the Reach's ember lamps trimmed: they light the dark a third further",
       "perkValues": {
         "lantern": 0.33

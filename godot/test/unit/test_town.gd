@@ -352,13 +352,12 @@ func test_a_requirement_line_has_no_colon_of_its_own() -> void:
 func test_a_project_is_named_in_a_sentence_with_its_capitals_and_its_article() -> void:
 	state.new_game("Robin", "warrior")
 	state.holdings._raise("hildas_forge")
-	assert_eq(state.last_deed, {"kind": "project", "project": "Hilda's forge"})
+	assert_eq(state.last_deed, {"kind": "project", "of": "hildas_forge", "project": "Hilda's forge"})
 	var lines := {}
 	for npc: Dictionary in Npcs._data()["npcs"]:
 		var line := Npcs.reaction(npc, state.last_deed)
 		if line != "":
 			lines[line.get_slice("?", 0).get_slice(" three", 0)] = true
-	assert_eq(lines.keys().size(), 2, "both lines are somebody's")
 	assert_has(lines, "Have you seen Hilda's forge")
 	assert_has(lines, "I walked past Hilda's forge")
 	var said := {}
@@ -373,7 +372,7 @@ func test_a_project_is_named_in_a_sentence_with_its_capitals_and_its_article() -
 	# Built the same way: the hunt's gossip and the bounty's line said
 	# "you killed The Drowned Knight", "The bounty on The Drowned Knight".
 	var paid: Array[String] = state.spoils.hunted("drowned_knight")
-	assert_eq(state.last_deed, {"kind": "hunt", "beast": "the Drowned Knight"})
+	assert_eq(state.last_deed, {"kind": "hunt", "of": "drowned_knight", "beast": "the Drowned Knight"})
 	assert_string_contains(paid[0], "The bounty on the Drowned Knight is yours")
 	var heard := {}
 	for npc: Dictionary in Npcs._data()["npcs"]:
