@@ -1,6 +1,6 @@
 class_name WaysideMoments
 extends MapLayer
-## areas: field travel story +overworld* +saltmere* +blackiron* +greyhold* +deepwood* +frostgate*
+## areas: field travel story +overworld* +saltmere* +greyhold* +deepwood* +frostgate*
 ## Someone by the road (PIX-625, After an hour's proposal 11): at most one
 ## small scene a day, so a road walked ten times can still say "what's
 ## this?". The Reach's surprises were all placed (its packs, the camps'

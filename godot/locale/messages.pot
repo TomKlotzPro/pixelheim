@@ -19241,6 +19241,10 @@ msgid "Daisy says hello. She says it by standing on my foot."
 msgstr ""
 
 #: assets/data/wayside.json
+msgid "Dunstan the Carter"
+msgstr ""
+
+#: assets/data/wayside.json
 msgid "Fenna the Bard"
 msgstr ""
 
@@ -19274,10 +19278,6 @@ msgstr ""
 
 #: assets/data/wayside.json
 msgid "Help him catch the frog"
-msgstr ""
-
-#: assets/data/wayside.json
-msgid "Hob the Carter"
 msgstr ""
 
 #: assets/data/wayside.json

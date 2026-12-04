@@ -19241,6 +19241,10 @@ msgid "Daisy says hello. She says it by standing on my foot."
 msgstr "Marguerite vous dit bonjour. Elle le dit en me marchant sur le pied."
 
 #: assets/data/wayside.json
+msgid "Dunstan the Carter"
+msgstr "Dunstan le charretier"
+
+#: assets/data/wayside.json
 msgid "Fenna the Bard"
 msgstr "Fenna la barde"
 
@@ -19275,10 +19279,6 @@ msgstr "Halte, bête immonde ! …Non. Halte, bête IMMONDE. Hum. « Immonde
 #: assets/data/wayside.json
 msgid "Help him catch the frog"
 msgstr "L'aider à attraper la grenouille"
-
-#: assets/data/wayside.json
-msgid "Hob the Carter"
-msgstr "Hob le charretier"
 
 #: assets/data/wayside.json
 msgid "I'll sit a while. If a wolf comes, I'll give it a talking-to."

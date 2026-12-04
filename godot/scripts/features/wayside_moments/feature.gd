@@ -1,5 +1,5 @@
 extends Feature
-## areas: field travel story +overworld* +saltmere* +blackiron* +greyhold* +deepwood* +frostgate*
+## areas: field travel story +overworld* +saltmere* +greyhold* +deepwood* +frostgate*
 ## Wayside moments in the world and the harness (PIX-625). E on the someone
 ## by the road asks the moment's question (a conversation with an answer for each key,
 ## as a side story's choice asks it), the answer paid by Questing.wayside;

@@ -326,7 +326,7 @@ const VILLAGERS := {
 	# the bard, the old woman and the farmer; a goblin with maps in the
 	# goblins' own coat, and a young knight in Shade's knight's mail.
 	"gil": {"sheet": MAN, "family": "medieval", "dye": {"hair": "grey", "cloth": "teal", "dress": "brown", "skin": "tan"}},
-	"hob": {"sheet": MAN, "family": "medieval", "dye": {"hair": "auburn", "cloth": "olive", "dress": "brown"}},
+	"dunstan": {"sheet": MAN, "family": "medieval", "dye": {"hair": "auburn", "cloth": "olive", "dress": "brown"}},
 	"ivo": {"sheet": MAN, "family": "medieval", "dye": {"hair": "black", "cloth": "sky", "dress": "navy", "skin": "pale"}},
 	"fenna": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "ginger", "cloth": "yellow", "skin": "pale"}},
 	"hennie": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "white", "cloth": "plum", "skin": "tan"}},

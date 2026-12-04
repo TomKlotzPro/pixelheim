@@ -35,8 +35,8 @@
     },
     {
       "id": "cart_ditch",
-      "name": "Hob the Carter",
-      "look": "hob",
+      "name": "Dunstan the Carter",
+      "look": "dunstan",
       "prop": {"art": "handcart"},
       "at": [["overworld", 7, 21, 8, 21], ["overworld", 56, 16, 57, 16], ["overworld", 32, 34, 33, 34]],
       "lines": [
@@ -55,7 +55,7 @@
       "look": "goblin_pedlar",
       "prop": {"art": "box"},
       "news": true,
-      "at": [["overworld", 26, 10, 27, 10], ["overworld", 89, 14, 90, 14], ["blackiron", 29, 18, 30, 18]],
+      "at": [["overworld", 26, 10, 27, 10], ["overworld", 89, 14, 90, 14], ["frostgate", 31, 42, 32, 42]],
       "lines": [
         "Maps! Genuine maps! Every one drawn by a real goblin with a real stick.",
         "This one's treasure. This one's a duck. This one's upside down, which costs extra."
