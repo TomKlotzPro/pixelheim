@@ -9109,6 +9109,18 @@ msgid "Your title lives on the HUD and the stat sheet - you are not 'Lv 12 Warri
 msgstr ""
 
 #: assets/data/combat.json
+msgid "%s calls - the tide pools answer!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "%s howls - the forest answers!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "%s raises its hand - the floor answers!"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "(A breath fifty years long.) ...Then my watch is over. (He holds out Oskar's shield.) Take it to her. Tell her I kept it."
 msgstr ""
 
@@ -18850,10 +18862,6 @@ msgstr ""
 
 #: scripts/dialogue_box.gd
 msgid "not yet"
-msgstr ""
-
-#: scripts/elite_brain.gd
-msgid "%s howls - the forest answers!"
 msgstr ""
 
 #: scripts/enemy.gd

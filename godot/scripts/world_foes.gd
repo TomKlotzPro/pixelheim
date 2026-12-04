@@ -649,7 +649,8 @@ func on_enemy_died(enemy: Node) -> void:
 	var won := GameState.spoils.defeat_monster(enemy.fighter, enemy.region, cleared, floor_level, Depths.forged(world.map.id))
 	world.soundscape.quiet_gold = false
 	# Its count, a level, a bounty: they wait out the fight (PIX-334).
-	world.messages.log_lines(won["lines"], true)
+	# What the kill won is said where it fell, or not at all (PIX-608).
+	world.messages.log_lines(won["lines"], true, true)
 	# They burst out of it and fly to the hero, the float counting up as
 	# they land (PIX-492); all of it is paid already.
 	world.fx.burst_gains(won["gains"], enemy.global_position, fights_like_boss(enemy))

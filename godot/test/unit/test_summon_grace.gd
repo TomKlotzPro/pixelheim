@@ -62,8 +62,10 @@ class StubMessages extends Messages:
 	func log_line(_line: String) -> void:
 		pass
 
-	func log_now(_line: String, _holds := Callable()) -> void:
-		pass
+	var said: Array[String] = []
+
+	func log_now(line: String, _holds := Callable()) -> void:
+		said.append(line)
 
 
 class StubMap extends MapData:
@@ -207,8 +209,9 @@ func test_a_howl_calls_its_wolves_and_lets_them_go_when_it_falls() -> void:
 	var brain: Node = autofree(EliteBrainScript.new())
 	brain.enemy = caller
 	brain.world = _world
-	brain._howl({"monsterId": "wolf", "count": 2, "max": 2})
+	brain._howl({"monsterId": "wolf", "count": 2, "max": 2, "says": "%s howls - the forest answers!"})
 	assert_eq(brain.called.size(), 2, "the forest answers")
+	assert_eq((_world.messages as StubMessages).said, [Text.t("%s howls - the forest answers!") % caller.fighter["name"]], "in the words its move gives it (PIX-609)")
 	for wolf: Node in brain.called:
 		assert_true(wolf.called, "each one called")
 	caller.dying = true

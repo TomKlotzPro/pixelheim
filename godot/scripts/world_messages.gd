@@ -196,14 +196,18 @@ func hint_up() -> String:
 ## boss slayer's edge, a pack scattered; what's won floats up where it was
 ## won (WorldFx.show_gains). One at a time, the rest in their turn, the
 ## same line again folded into one (PIX-334: TextBudget); `later` lines (a
-## kill's count, the Post) wait out a fight.
-func log_lines(lines: Array, later := false) -> void:
+## kill's count, the Post) wait out a fight; `here` lines are about the map
+## the hero stands on, as log_here's (PIX-608: a kill's « Mastery: Beasts
+## Slayer I » waited out a fall and showed 41 s on, outside the town's wall).
+func log_lines(lines: Array, later := false, here := false) -> void:
 	for line: String in lines:
 		# A level gained goes on the plate, not among the kills (PIX-211).
 		if tag_of(line, [Text.t("Level up")]) != "":
 			flash(line)
 			continue
 		var entry := _log.add(line, later)
+		if here:
+			entry["map"] = world.map.id
 		if not later:
 			_roll_hint_after(entry)
 		# Folded into one already up: its new words, and its time again.
@@ -361,7 +365,8 @@ func _tags() -> Array:
 ## shows if it still waits (PIX-476: The Cheese Run's stayed 8 s after the
 ## cheese was handed over, « Quest complete » waiting behind it). Both
 ## start with the quest's name after their tag, the taken one's maybe with
-## the journal's key after it (Quests.accepted).
+## the journal's key after it (Quests.accepted). Its count's lines in the
+## log start with its name too (Questing.progress_line), and go with it.
 func _quest_done(done: String) -> void:
 	var taken := Text.t("Quest accepted")
 	var quest := _untagged(done, tag_of(done, _tags())).get_slice(".", 0)
@@ -372,6 +377,12 @@ func _quest_done(done: String) -> void:
 			_plate.waiting.erase(entry)
 			if is_same(entry, _shown):
 				_take_down()
+	# And what the log still says of its count (PIX-608: « A First Brew:
+	# ready to hand in to Alchemist Vex. », stepped aside for this plate,
+	# came back after it, the brew handed in).
+	for line: Dictionary in _log.showing + _log.waiting:
+		if tag_of(line["text"], [quest]) != "":
+			_drop(line)
 
 
 ## A message's words without its tag and the colon after it.

@@ -9109,6 +9109,18 @@ msgid "Your title lives on the HUD and the stat sheet - you are not 'Lv 12 Warri
 msgstr "Votre titre s'affiche dans l'interface et sur la fiche de caractéristiques - vous n'êtes pas « Niv. 12 Guerrier », vous êtes Champion"
 
 #: assets/data/combat.json
+msgid "%s calls - the tide pools answer!"
+msgstr "%s lance son appel - les flaques de marée répondent !"
+
+#: assets/data/combat.json
+msgid "%s howls - the forest answers!"
+msgstr "%s hurle - la forêt répond !"
+
+#: assets/data/combat.json
+msgid "%s raises its hand - the floor answers!"
+msgstr "%s lève la main - le sol répond !"
+
+#: assets/data/combat.json
 msgid "(A breath fifty years long.) ...Then my watch is over. (He holds out Oskar's shield.) Take it to her. Tell her I kept it."
 msgstr "(Un soupir long de cinquante ans.) …Alors ma garde est finie. (Il vous tend le bouclier d'Oskar.) Portez-le-lui. Dites-lui que je l'ai gardé."
 
@@ -18851,10 +18863,6 @@ msgstr "quitter"
 #: scripts/dialogue_box.gd
 msgid "not yet"
 msgstr "plus tard"
-
-#: scripts/elite_brain.gd
-msgid "%s howls - the forest answers!"
-msgstr "%s hurle - la forêt répond !"
 
 #: scripts/enemy.gd
 msgid "%s is afflicted by %s!"

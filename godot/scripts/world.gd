@@ -879,6 +879,10 @@ func hushed_build(must := false) -> bool:
 ## folk where the morning puts them - fading in. With no fades (reduced
 ## motion, a harness run) it simply happens.
 func sleep_through(then: Callable) -> void:
+	# What was said before the night is yesterday's (PIX-608: « Quest
+	# accepted », set back to wait by the tent's question, stood on the plate
+	# again on waking, ahead of the night's own line).
+	messages.clear()
 	_through_dark(func() -> void:
 		then.call()
 		folk.keep_hours(true)
