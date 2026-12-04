@@ -272,6 +272,18 @@ func test_a_click_beside_a_question_answers_nothing() -> void:
 	assert_false(box.is_queued_for_deletion(), "and the question waits")
 
 
+## PIX-614: a question's footer said only "Esc not yet".
+func test_a_questions_footer_names_the_keys_that_answer() -> void:
+	var box := DialogueBox.new()
+	box.npc = {"id": "nobody", "name": "Nobody", "lines": ["Well?"]}
+	box.choices = ["Yes", "No"]
+	add_child_autofree(box)
+	var words := PackedStringArray()
+	PlayBridge.words(box.hints, words)
+	for word: String in ["choose", "answer", "not yet"]:
+		assert_has(words, word)
+
+
 ## PIX-600: the reply to an answer (Bertil's "Right. Beams can come from
 ## somewhere else...") stood only in the Quest complete plate, the box shut.
 func test_an_answers_reply_is_the_talks_last_line() -> void:

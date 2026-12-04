@@ -18841,6 +18841,14 @@ msgid "%d  %s"
 msgstr ""
 
 #: scripts/dialogue_box.gd
+msgid "answer"
+msgstr ""
+
+#: scripts/dialogue_box.gd
+msgid "choose"
+msgstr ""
+
+#: scripts/dialogue_box.gd
 msgid "leave"
 msgstr ""
 
@@ -19254,10 +19262,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "You'd better hold on to that."
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "choose"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -21558,10 +21562,6 @@ msgstr ""
 
 #: scripts/stats_screen.gd
 msgid "spend a skill point (%d left)"
-msgstr ""
-
-#: scripts/throne_screen.gd
-msgid "answer"
 msgstr ""
 
 #: scripts/title_screen.gd
