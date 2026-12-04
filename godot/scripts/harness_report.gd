@@ -188,6 +188,14 @@ func field_mobs() -> String:
 
 # --- The rest, by name -------------------------------------------------------
 
+func field_act() -> String:
+	var out: PackedStringArray = []
+	for mob in world.get_tree().get_nodes_in_group("mobs"):
+		if not mob.dying and mob.brain is EliteBrain and mob.brain.acted:
+			out.append("%s:%s" % [mob.fighter["named"], mob.named["act"]["move"]["move"]])
+	return ",".join(out)
+
+
 func field_ahead() -> String:
 	return str(world.ahead_frames) if flags.has("ahead") else ""
 

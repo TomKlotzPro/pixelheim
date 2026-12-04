@@ -15,6 +15,7 @@ paused | whether the world is held still
 open | the screens and conversations open over the world, by script name, or none
 night | the Night of Ash's step
 mobs | monsters standing (not dying)
+act | the named monsters standing in their second act, each as id:the move it added (PIX-624)
 ahead | with ahead: how many frames the last door's map took to draw ahead (PIX-616)
 ailing | while an ailment wears on the hero: its kind, then what shows it: tint (the hero's sprite in its colour) and bar (the HP bar's fill in its colour): poison:tint,bar (PIX-484)
 ascension | with rankup: the ascension's beat, closed once it's gone (PIX-244)
