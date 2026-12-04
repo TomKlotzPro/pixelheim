@@ -606,9 +606,10 @@ static func flees_from(fighter: Dictionary, hero_level: int, held := false) -> b
 
 ## Bound to its fight whatever the levels (PIX-251): sent at the escort's
 ## wagon, one of the Night of Ash's foes (the scavenger at its meal, the
-## waves in the village), or a mimic just burst from its chest.
+## waves in the village), a mimic just burst from its chest, or the one
+## that keeps the hero's gold (PIX-622: it never runs off).
 func held_to_fight() -> bool:
-	return _hunts_wagon() or has_meta("prologue") or has_meta("prologue_wave") or has_meta("bells_wave") or woken or _stands_for_the_hood()
+	return _hunts_wagon() or has_meta("prologue") or has_meta("prologue_wave") or has_meta("bells_wave") or woken or _stands_for_the_hood() or fighter.has("grudge")
 
 
 ## A wolf before a hero in Greymaw's Hood (PIX-621): it doesn't run.
@@ -1255,9 +1256,10 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	if Motes.sparks_off(String(fighter["id"])) and world.get("atmosphere") != null:
 		world.atmosphere.sparks(global_position + (from - global_position).normalized() * 6.0 + SPARK_LIFT)
 	# Shoved by the blow's weight (PIX-583); the one that fells it carries
-	# its body instead (_drop).
+	# its body instead (_drop). Not while its trick plants it (PIX-617: a
+	# charge's winded moment, a swoop's landing, a mend).
 	knock = (global_position - from).normalized() * knock_push(fighter, not named.is_empty()) * Juice.shove(crit, blocked)
-	knock_left = KNOCK_TIME
+	knock_left = 0.0 if trick != null and trick.planted() else KNOCK_TIME
 	_lose(damage, Color(1, 0.95, 0.85), crit)
 	# The blow that made it stand down (PIX-255) is no killing blow.
 	var fell := dying and not stood_down
