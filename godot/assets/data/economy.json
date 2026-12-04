@@ -1181,6 +1181,18 @@
     "gem": "gem"
   },
   "deathGoldShare": 0.1,
+  "grudge": {
+    "about": "PIX-622: the foe that fells the hero keeps the fall's gold (deathGoldShare), with a name off `names`, `lift` levels above its kind (one of them, by its name) and a notice on the bounty board ending on one of `notices`; slain, it gives `back` times the gold it holds.",
+    "back": 1.5,
+    "lift": [1, 2],
+    "names": ["Gerald", "Brenda", "Nigel", "Mildred", "Clive", "Doris", "Barnaby", "Agnes", "Percival", "Winifred", "Reginald", "Maud"],
+    "notices": [
+      "Has your gold. Very pleased about it.",
+      "Has your gold. Has been telling everyone.",
+      "Has your gold. Counts it where you can see.",
+      "Has your gold. Thinks you won't be back."
+    ]
+  },
   "quench": {
     "about": "PIX-218: Hilda quenches a deep piece for gold and a gem: +1 to its strongest stat a time, each time growth times the last, priced by the piece's tier. A sink for the Deep Hunt's gold.",
     "gold": 300,

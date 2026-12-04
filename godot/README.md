@@ -558,6 +558,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/features.gd` — Every feature under scripts/features/ (PIX-361), found once: each folder there is one, its feature.gd a Feature, in the folders' name order.
 - `scripts/features/fishing/feature.gd` — A bite on the line (PIX-620): E on a fishing spot casts a FishingLine and E again pulls it, on the float's dip or not
 - `scripts/features/fishing/fishing_line.gd` — A line out on the water (PIX-620): the float sits, then dips, and E on the dip lands the catch.
+- `scripts/features/grudge/feature.gd` — The one that got away in the harness (PIX-622)
 - `scripts/features/hand_lantern/feature.gd` — The hero's hand lantern in the harness (PIX-530)
 - `scripts/features/jetty/feature.gd` — A pier standing in the sea in the harness (PIX-521)
 - `scripts/features/jetty/jetty.gd` — A pier standing in the sea (PIX-521, the audit of the world's small art: Saltmere's jetty was Shade's bridge planks laid flat on open sea, « no piles, no shadow on the water, no head at the end and no mooring posts, and the moored boats tied to nothing »).
@@ -701,6 +702,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/game_state.gd` — The one game state (autoload `GameState`): typed sections for the hero, the pack, the settlement, progression and the explored world.
 - `scripts/state/gates.gd` — The gates (PIX-254, the main story v2's step 3; Tom: « bloquer des passages dans une autre zone tant qu'on n'a pas fait certaines choses »).
 - `scripts/state/gathering.gd` — Gathering spots (PIX-143): patches of each wild region's material that the hero picks by walking over, or with E facing one (PIX-592).
+- `scripts/state/grudge.gd` — The one that got away (PIX-622): the foe that fells the hero keeps the gold the fall costs, and becomes somebody.
 - `scripts/state/hero_rules.gd` — What the hero's numbers add up to, ported from src/game/hero/{character, skillTree,paths,ranks}.ts
 - `scripts/state/hero_state.gd` — The hero record, field for field the web `Hero` (src/game/types.ts).
 - `scripts/state/holdings.gd` — The hero's stake in Pixelheim (PIX-261, out of game_state.gd)

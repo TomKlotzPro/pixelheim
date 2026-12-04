@@ -11525,6 +11525,14 @@ msgid "After a roll, your next blow crits"
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Agnes"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Barnaby"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Blocks the first blow of every fight"
 msgstr ""
 
@@ -11537,11 +11545,19 @@ msgid "Blows may set a foe alight"
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Brenda"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Brenna's Catch"
 msgstr ""
 
 #: assets/data/economy.json
 msgid "Brews, cures, reagents. I pay full price for raw materials."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Clive"
 msgstr ""
 
 #: assets/data/economy.json
@@ -11569,6 +11585,10 @@ msgid "Deep-forged"
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Doris"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Eldritch"
 msgstr ""
 
@@ -11593,6 +11613,10 @@ msgid "General goods! Food, sundries, and I will buy nearly anything."
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Gerald"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Gunnar sends his wagons down once a week. What didn't fall off is for sale."
 msgstr ""
 
@@ -11601,11 +11625,39 @@ msgid "Gunnar's Caravan"
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Has your gold. Counts it where you can see."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Has your gold. Has been telling everyone."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Has your gold. Thinks you won't be back."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Has your gold. Very pleased about it."
+msgstr ""
+
+#: assets/data/economy.json
 msgid "I've followed armies since before you were born. I sell what keeps soldiers alive."
 msgstr ""
 
 #: assets/data/economy.json
 msgid "Loaves, cheese and stew. I was up before the rooster, so mind your manners."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Maud"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Mildred"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Nigel"
 msgstr ""
 
 #: assets/data/economy.json
@@ -11621,6 +11673,10 @@ msgid "Pepper, smoke and salt. One sniff is free. The sneeze is extra."
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Percival"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Pick, plate or pickled egg. The mine pays in iron, I sell in iron."
 msgstr ""
 
@@ -11630,6 +11686,10 @@ msgstr ""
 
 #: assets/data/economy.json
 msgid "Primordial"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Reginald"
 msgstr ""
 
 #: assets/data/economy.json
@@ -11654,6 +11714,10 @@ msgstr ""
 
 #: assets/data/economy.json
 msgid "Three wagons up the pass, one wagon down. What's left is for sale - furs, glass and good steel."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Winifred"
 msgstr ""
 
 #: assets/data/economy.json
@@ -12669,6 +12733,10 @@ msgid "So {beast} is gone. One less thing on the roads. I'll still stay on the r
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "So {name} gave it back. Grudges I can take off you. That one you settled yourself, with interest."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Somebody leaves me letters in the old oak by the forest. Unsigned. Every week. I've read them all twice."
 msgstr ""
 
@@ -13001,6 +13069,10 @@ msgid "You felled {beast}! Verse eleven writes itself. Well, verse eleven is mos
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "You got your gold back off {name}? With half again? I got a cheese back off a wolf once. No interest. You did better."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "You spared the old oak with the little door? Good. Lovely tree. Lovely door. Very... convincing door."
 msgstr ""
 
@@ -13014,6 +13086,14 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "You won the ring toss? Good. The barker owes me three throws from last year. And a pie."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "{name} had a notice on the board and everything. Wanted, for your own purse! I'd frame it."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "{name} had your gold and looked pleased about it, is that true? I'd have cried. Did {name} cry? Say {name} cried."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -19017,6 +19097,10 @@ msgid "Kill a named monster and the bounty is yours where it falls."
 msgstr ""
 
 #: scripts/bounty_screen.gd
+msgid "Last seen: %s."
+msgstr ""
+
+#: scripts/bounty_screen.gd
 msgid "No notices yet. The board waits for word from the wilds."
 msgstr ""
 
@@ -19038,6 +19122,14 @@ msgstr ""
 
 #: scripts/bounty_screen.gd
 msgid "Slain: %s"
+msgstr ""
+
+#: scripts/bounty_screen.gd
+msgid "Slay %s for %s: your gold, and half again."
+msgstr ""
+
+#: scripts/bounty_screen.gd
+msgid "WANTED: %s"
 msgstr ""
 
 #: scripts/bounty_screen.gd
@@ -22061,11 +22153,19 @@ msgid "You use %s."
 msgstr ""
 
 #: scripts/state/upkeep.gd
+msgid "You wake at the inn, %d gold lighter. %s has it: see the bounty board."
+msgstr ""
+
+#: scripts/state/upkeep.gd
 msgid "You wake at the inn, %d gold lighter. What isn't banked is a fallen hero's to lose."
 msgstr ""
 
 #: scripts/state/upkeep.gd
 msgid "You wake at the inn. The innkeeper says nothing. Kind of her."
+msgstr ""
+
+#: scripts/state/upkeep.gd
+msgid "You wake beside Sela's tent, %d gold lighter. %s has it: see the bounty board."
 msgstr ""
 
 #: scripts/state/upkeep.gd
@@ -22270,6 +22370,10 @@ msgstr ""
 
 #: scripts/world_bells.gd
 msgid "Dong!"
+msgstr ""
+
+#: scripts/world_foes.gd
+msgid "%s had your gold. It's yours again, and half as much besides."
 msgstr ""
 
 #: scripts/world_foes.gd

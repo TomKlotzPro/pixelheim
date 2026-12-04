@@ -141,11 +141,14 @@ func raise_bars() -> void:
 	health_bar_back.material = Lights.unshaded()
 	health_bar.material = Lights.unshaded()
 	var plate: Label = null
-	if not foe.named.is_empty():
+	# The one that keeps the hero's gold has a name too, and the coin (PIX-622).
+	if not foe.named.is_empty() or fighter.has("grudge"):
 		plate = _name_plate(bar_at - 1)
 		name_plate = plate
 		Lights.unshade(plate)
 		foe.add_child(plate)
+	if fighter.has("grudge"):
+		_glint()
 	# Its level by the health bar (PIX-188), coloured by the gap to the
 	# hero's: seen once the hero is near enough to be noticed, before the charge.
 	var level := Bestiary.level_of(fighter)
@@ -445,6 +448,25 @@ func _wear_crown() -> float:
 	sprite.add_child(crown)
 	var ink := crown.texture.get_image().get_used_rect()
 	return foe.rest_at.y + top * foe.rest_scale.y + CROWN_SINK - crown.texture.get_height() / 2.0 + ink.position.y
+
+
+## The hero's coin on the one that keeps their gold (PIX-622): the purse's
+## coin where a goblin holds the one it snatched, catching the light now and
+## then (held still with Reduce motion).
+func _glint() -> void:
+	var coin := Sprite2D.new()
+	coin.texture = UiStyle.coin()
+	coin.scale = Vector2.ONE * WorldFx.GAIN_ICON
+	coin.position = TrickBrain.COIN_AT
+	coin.z_index = 10
+	Lights.unshade(coin)
+	foe.add_child(coin)
+	if GameState.settings.reduce_motion:
+		return
+	var shine := coin.create_tween().set_loops()
+	shine.tween_interval(1.6)
+	shine.tween_property(coin, "modulate", Color(2.2, 2.0, 1.4), 0.12)
+	shine.tween_property(coin, "modulate", Color.WHITE, 0.3)
 
 
 ## A named monster's name over its head in the boss's red: the UI's type at
