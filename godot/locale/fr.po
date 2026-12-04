@@ -2713,6 +2713,10 @@ msgid "A side story's answer is said in its teller's own words before the Quest 
 msgstr "La réponse d'une histoire est dite par celui qui la raconte avant la plaque Quête accomplie, et un objectif d'une seule chose compte 0/1 jusqu'à ce qu'il soit rempli"
 
 #: assets/data/changelog.json
+msgid "A side story's answer leaves its mark in the world: Snikt digs at Blackiron in a hat, Odile and Bram share a bench on market day, an oak answers when you knock, and the questions say what each answer pays"
+msgstr "La réponse d'une histoire laisse sa trace dans le monde : Snikt creuse à Fernoir avec un chapeau, Odile et Bram partagent un banc le jour de marché, un chêne répond quand on frappe, et les questions disent ce que rapporte chaque réponse"
+
+#: assets/data/changelog.json
 msgid "A side story's find stands where it is told and shines, and E picks it up; messages come at their moment; the Vault's card keeps off the dragon; the Tidecaller calls the sea, not the forest"
 msgstr "L'objet d'une histoire se trouve là où on le dit et brille, et E le ramasse ; les messages arrivent à leur moment ; la carte du Caveau s'écarte du dragon ; l'Appelle-Marée appelle la mer, pas la forêt"
 
@@ -3913,6 +3917,10 @@ msgid "Every region still to come brings its own set"
 msgstr "Chaque région à venir apporte sa propre panoplie"
 
 #: assets/data/changelog.json
+msgid "Every region's foes have a trick now: yetis and mammoths charge down a marked lane, wyverns and imps swoop onto a marked ring, trolls mend unless you keep hitting, and frost wolves, diggers, cutthroats, guards and shades bring tricks of their kind"
+msgstr "Les monstres de chaque région ont désormais une ruse : les yétis et les mammouths chargent dans un couloir marqué, les wyvernes et les diablotins piquent sur un cercle marqué, les trolls se soignent si l'on cesse de frapper, et loups des glaces, terrassiers, coupe-jarrets, gardes et ombres apportent les ruses de leur espèce"
+
+#: assets/data/changelog.json
 msgid "Every role learns three skills, unlocked at levels 1, 3 and 6"
 msgstr "Chaque rôle apprend trois compétences, débloquées aux niveaux 1, 3 et 6"
 
@@ -4499,6 +4507,10 @@ msgstr "Les trésors au sol se ramassent en passant : marchez sur un éclat ou
 #: assets/data/changelog.json
 msgid "Growth pays: Village rent +1g per property per victory, Town halves the inn's price for its patron, City merchants pay 20% more for everything you sell"
 msgstr "La croissance paie : au stade Village, loyer +1 o par propriété et par victoire, au stade Bourg, l'auberge coûte moitié moins à son mécène, au stade Cité, les marchands paient 20 % plus cher tout ce que vous vendez"
+
+#: assets/data/changelog.json
+msgid "Grudges and Tricks"
+msgstr "Rancunes et ruses"
 
 #: assets/data/changelog.json
 msgid "HEROES FROM BEFORE: your existing heroes skip the night and carry on where they were"
@@ -7825,6 +7837,10 @@ msgid "The first walk out of the village and the start after making a hero went 
 msgstr "La première sortie du village et le départ après la création du héros passent d'une demi-seconde figée à un souffle"
 
 #: assets/data/changelog.json
+msgid "The foe that fells you keeps your gold, gets a name and a WANTED notice on the board, and pays it back with half again when you settle it"
+msgstr "Le monstre qui vous terrasse garde votre or, reçoit un nom et un AVIS DE RECHERCHE au tableau, et le rend avec moitié en plus quand vous réglez vos comptes"
+
+#: assets/data/changelog.json
 msgid "The forge, the town hall, the bank, the bounties, the workbench, storage and the trophies scroll inside their page instead of running off it"
 msgstr "La forge, la mairie, la banque, les primes, l'établi, le rangement et les trophées défilent dans leur page au lieu d'en déborder"
 
@@ -8403,6 +8419,10 @@ msgstr "Le village vu de l'extérieur est celui où vous marchez : ses propres
 #: assets/data/changelog.json
 msgid "The village stopped being rectangles: shingled roof courses, rounded building corners, and chimneys with smoke wisps - form, not squares"
 msgstr "Le village n'est plus fait de rectangles : rangs de bardeaux sur les toits, angles de bâtiments arrondis et cheminées aux volutes de fumée - des formes, pas des carrés"
+
+#: assets/data/changelog.json
+msgid "The village talks about a record catch, a whole set worn, your house and your rank's title"
+msgstr "Le village parle d'une prise record, d'un ensemble complet porté, de votre maison et du titre de votre rang"
 
 #: assets/data/changelog.json
 msgid "The village talks about what you did: a boss felled, a side story's answer, a project built, a lamp lit, a fall in the marsh, Lantern Night, a ring toss won"

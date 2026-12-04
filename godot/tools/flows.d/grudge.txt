@@ -5,7 +5,7 @@
 #
 # Felled beside the forest's slimes: the hero wakes at the inn, the fall's
 # toll with one of them, named off the list by the run's dice.
-grudge-fall | --map overworld --at 60,34 felled --lang en | map=town_inn gold=20 grudge=Doris:slime:10@forest_1 plate=You wake at the inn, 10 gold lighter\. Doris has it: see the bounty board\. | combat quest
+grudge-fall | --map overworld --at 60,34 felled --lang en | map=town_inn gold=20 grudge=[A-Z][a-z]+:slime:10@forest_1 plate=You wake at the inn, 10 gold lighter\. [A-Z][a-z]+ has it: see the bounty board\. | combat quest
 # Its notice heads the bounty board, with what it pays; in French too.
 grudge-notice | --map town --at 43,22 --grudge forest_1:slime:20 --keys w,e --lang en | open=bounty_screen grudge=Nigel:slime:20@forest_1 notice:WANTED: Nigel / Slime\. Has your gold\. .* / Last seen: the Whispering Forest\. / Slay Nigel for 30g: your gold, and half again\. | town quest screen
 grudge-notice-fr | --map town --at 43,22 --grudge forest_1:slime:20 --keys w,e --lang fr | open=bounty_screen grudge=Nigel:slime:20@forest_1 notice:AVIS DE RECHERCHE.: Nigel / Gelée\. A votre or\. .* / Abattez Nigel pour 30.o.: votre or, et la moitié en plus\. | town quest screen lang
