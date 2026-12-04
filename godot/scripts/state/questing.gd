@@ -209,6 +209,9 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			if gold > 0:
 				paid.append("+" + Text.t("%d gold") % gold)
 			paid.append("+" + Text.t("%d XP") % int(reward["xp"]))
+			# The item the accept line promised (PIX-614: A First Brew's potion).
+			if reward.has("itemId"):
+				paid.append(Catalog.item_name(reward["itemId"]))
 			# The thanks are the talk's (PIX-571: the plate alone had them, under
 			# the giver's idle lines); the plate keeps them only when the talk
 			# didn't show them (`thanked`: Maren's relic story, a settler's).

@@ -93,17 +93,26 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 		"questDone":
 			var quest := Quests.by_id(when["questId"])
 			if progression.quests.has(quest["id"]):
-				_follow(lead, of_quest(quest, progression, settlement, items))
+				var way := of_quest(quest, progression, settlement, items)
+				_follow(lead, way)
+				# Done and only to hand in, the way's words (PIX-614: "Brew a
+				# first potion" stayed up over the potion brewed).
+				if Quests.is_ready(quest, progression.quests, items):
+					lead["step"] = way["step"]
 			else:
 				_at_giver(lead, quest, settlement)
 		"project", "townTier":
 			_at(lead, "town", Town.project_board())
 			# What the board asks that the pack lacks, where it grows
 			# (PIX-560: the inn's reeds, and no word of the marsh).
-			var asked: Dictionary = Town.project(String(when.get("projectId", ""))).get("cost", {}).get("items", {})
+			var project := Town.project(String(when.get("projectId", "")))
+			var asked: Dictionary = project.get("cost", {}).get("items", {})
 			var lacking := _at_growth(lead, asked, items)
 			if lacking != "":
-				lead["step"] = Text.t("For the board on the square: %s") % Catalog.item_name(lacking)
+				# Which board, which project and its price (PIX-614: the bounty
+				# board beside it was tried first, and the 150 gold never said).
+				lead["step"] = Text.t("%s, on the projects board: %s and %s") % [
+					project["name"], Text.coins(int(project["cost"]["gold"])), Catalog.item_name(lacking)]
 		"hunted":
 			_at_lair(lead, Hunts.named(when["named"]))
 		"seen":
@@ -226,11 +235,14 @@ static func _blank(title: String, step: String) -> Dictionary:
 	return {"title": title, "step": step, "place": "", "map_id": "", "cell": NOWHERE, "who": "", "progress": "", "quest_id": "", "named": "", "main": false, "gather": "", "region": ""}
 
 
-## At `cell` of `map_id` (NOWHERE: somewhere on that map), named by its place.
+## At `cell` of `map_id` (NOWHERE: somewhere on that map), named by its place:
+## a dungeon's floor as the plate on arriving names it (PIX-614: "in the sea
+## cave - The Tidecaller's Grotto" named one cave two ways).
 static func _at(lead: Dictionary, map_id: String, cell: Vector2i) -> void:
 	lead["map_id"] = map_id
 	lead["cell"] = cell
-	lead["place"] = Catalog.place_name(map_id)
+	var floor_named := Depths.floor_line(map_id)
+	lead["place"] = floor_named if floor_named != "" else Catalog.place_name(map_id)
 
 
 ## At where the first of `needs` (item -> how many) the pack is short of

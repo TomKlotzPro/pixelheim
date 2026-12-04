@@ -14941,7 +14941,7 @@ msgid "Bring Liane's lantern up from the glass hall"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Bring Tam's ladle up from the wreck in the sea cave"
+msgid "Bring Tam's ladle up from the wreck"
 msgstr ""
 
 #: assets/data/progression.json
@@ -20737,7 +20737,7 @@ msgid "stun"
 msgstr ""
 
 #: scripts/state/bearing.gd
-msgid "For the board on the square: %s"
+msgid "%s, on the projects board: %s and %s"
 msgstr ""
 
 #: scripts/state/bearing.gd

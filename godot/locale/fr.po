@@ -14941,8 +14941,8 @@ msgid "Bring Liane's lantern up from the glass hall"
 msgstr "Remonter la lanterne de Liane de la salle de verre"
 
 #: assets/data/progression.json
-msgid "Bring Tam's ladle up from the wreck in the sea cave"
-msgstr "Remonter la louche de Tam de l'épave, dans la Grotte marine"
+msgid "Bring Tam's ladle up from the wreck"
+msgstr "Remonter la louche de Tam de l'épave"
 
 #: assets/data/progression.json
 msgid "Bring a settler home to Pixelheim"
@@ -20737,8 +20737,8 @@ msgid "stun"
 msgstr "étourdissement"
 
 #: scripts/state/bearing.gd
-msgid "For the board on the square: %s"
-msgstr "Pour le tableau d'avis : %s"
+msgid "%s, on the projects board: %s and %s"
+msgstr "%s, au tableau d'avis : %s et %s"
 
 #: scripts/state/bearing.gd
 msgid "Hand it in to %s."
