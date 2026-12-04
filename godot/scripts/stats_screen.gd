@@ -3,7 +3,11 @@ extends LedgerScreen
 ## areas: screen
 ## The stat sheet (WorldHud's sheet + statInfo): who the hero is, the pools
 ## and defenses, and the five stats with what each point would buy, spent
-## here with E. C or Esc closes it.
+## here with E. C or Esc closes it. Over the sheet's words stand the pack's
+## doll's attack, defence and weight, in its look (StatBlock, PIX-626).
+
+## The headline and the weight, built again as a point is spent.
+var numbers: VBoxContainer
 
 
 func _title() -> String:
@@ -32,7 +36,6 @@ func _info() -> String:
 		Text.t("Lv %d %s") % [hero.level, Ranks.title(hero.role_id, hero.level)],
 		"",
 		Text.t("HP %d/%d    %s %d/%d") % [hero.hp, hero.stats["maxHp"], resource, hero.mp, hero.stats["maxMp"]],
-		Text.t("DEF %d    Weight %d/%d") % [HeroRules.total_defense(hero, pack), pack.carried_weight(), Skills.carry_capacity(hero, pack)],
 	]
 	# Armour sets worn (PIX-166): what each gives at the pieces worn.
 	var sets := pack.set_counts()
@@ -118,3 +121,26 @@ func _open() -> void:
 	# Opened by its own key, never by a talk's E: its row is chosen (PIX-486).
 	resting = false
 	super()
+	# The numbers over the words, in the card's window with them.
+	numbers = VBoxContainer.new()
+	numbers.add_theme_constant_override("separation", StatBlock.GAP)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", UiStyle.GAP)
+	info.get_parent().add_child(column)
+	info.reparent(column)
+	column.add_child(numbers)
+	column.move_child(numbers, 0)
+	_numbers()
+
+
+func _refresh() -> void:
+	super()
+	_numbers()
+
+
+func _numbers() -> void:
+	if numbers == null:
+		return
+	Layout.clear(numbers)
+	numbers.add_child(StatBlock.headline(GameState.hero, GameState.pack))
+	numbers.add_child(StatBlock.weight(GameState.hero, GameState.pack))

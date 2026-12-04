@@ -687,6 +687,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/slicer.gd` — Work cut into slices a frame (One Reach, PIX-269, step 5)
 - `scripts/sound.gd` — The game's ears (PIX-128).
 - `scripts/stair_rise.gd` — A way out opening where a dungeon's boss fell (PIX-339, Tom: « ça fait bizarre de tuer un boss et qu'un escalier pop »).
+- `scripts/stat_block.gd` — The hero's numbers in the kit's look (PIX-626: a bare list of lines read as cheap under the framed slots).
 - `scripts/state/ailments.gd` — Status effects on one combatant (combat.ts), in real time: a web turn lasts TURN_SECONDS.
 - `scripts/state/bearing.gd` — Where the hero is headed, their bearing (PIX-239, PIX-240)
 - `scripts/state/bells.gd` — The Night of Bells (PIX-253 step 9, chapter 7): the dragon comes back to the square, and this time the village is ready.

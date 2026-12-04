@@ -19677,10 +19677,6 @@ msgid "ARMOR %d%s"
 msgstr "ARMURE %d%s"
 
 #: scripts/inventory_screen.gd
-msgid "ATK %d"
-msgstr "ATQ %d"
-
-#: scripts/inventory_screen.gd
 msgid "All"
 msgstr "Tout"
 
@@ -19699,10 +19695,6 @@ msgstr "Corps"
 #: scripts/inventory_screen.gd
 msgid "Craft"
 msgstr "Artisanat"
-
-#: scripts/inventory_screen.gd
-msgid "DEF %d"
-msgstr "DEF %d"
 
 #: scripts/inventory_screen.gd
 msgid "DMG %d%s %s"
@@ -19803,10 +19795,6 @@ msgstr "Arme"
 #: scripts/inventory_screen.gd
 msgid "Weapons"
 msgstr "Armes"
-
-#: scripts/inventory_screen.gd
-msgid "Weight %d/%d"
-msgstr "Poids %d/%d"
 
 #: scripts/inventory_screen.gd
 msgid "You craft %s%s. %s"
@@ -21296,6 +21284,18 @@ msgstr "Général"
 msgid "Music"
 msgstr "Musique"
 
+#: scripts/stat_block.gd
+msgid "Overloaded: chests stay shut"
+msgstr "Surchargé : coffres fermés"
+
+#: scripts/stat_block.gd
+msgid "Too heavy: a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
+msgstr "Trop lourd : un coffre qui contient quelque chose ne s'ouvrira pas tant que le sac n'est pas allégé. Chaque point de force permet de porter 3 de plus."
+
+#: scripts/stat_block.gd
+msgid "What the pack weighs, and what you can carry: each point of strength carries 3 more."
+msgstr "Ce que pèse le sac, et ce que vous pouvez porter : chaque point de force permet de porter 3 de plus."
+
 #: scripts/state/ailments.gd
 msgid "Poison"
 msgstr "Le poison"
@@ -21757,8 +21757,16 @@ msgid "%s needs level %d."
 msgstr "%s requiert le niveau %d."
 
 #: scripts/state/skills.gd
+msgid "ATK %d"
+msgstr "ATQ %d"
+
+#: scripts/state/skills.gd
 msgid "Attack with bows, daggers and DEX skills (Aimed Shot, Backstab)."
 msgstr "Attaque avec les arcs, les dagues et les compétences de DEX (Tir ajusté, Coup dans le dos)."
+
+#: scripts/state/skills.gd
+msgid "DEF %d"
+msgstr "DEF %d"
 
 #: scripts/state/skills.gd
 msgid "EN"
@@ -22095,10 +22103,6 @@ msgstr "%s : %s. %d/%d."
 #: scripts/stats_screen.gd
 msgid "Beyond the tree: %s"
 msgstr "Au-delà de l'arbre : %s"
-
-#: scripts/stats_screen.gd
-msgid "DEF %d    Weight %d/%d"
-msgstr "DEF %d    Poids %d/%d"
 
 #: scripts/stats_screen.gd
 msgid "Every level brings %d stat points to spend."

@@ -188,6 +188,27 @@ func test_stats_and_skills_fit_in_large_text() -> void:
 	assert_eq(out.size(), 0, "\n".join(out))
 
 
+## PIX-626: the doll's numbers in the kit's look keep to its page's inset,
+## overloaded (a line more under the bar) and with three-figure stats, in
+## either language: 172 px under the slots is all the page has.
+func test_the_dolls_numbers_keep_to_its_page() -> void:
+	for stat: String in StatBlock.ROW:
+		GameState.hero.stats[stat] = 188
+	GameState.pack.add_item("wolf_pelt", 300)
+	var page := InventoryScreen.DOLL.grow(-UiStyle.INSET)
+	for language in LANGUAGES:
+		Text.apply(language)
+		var pack := InventoryScreen.new()
+		add_child(pack)
+		await wait_process_frames(3)
+		var numbers := pack.doll.find_child("carry", true, false).get_parent() as Control
+		assert_string_ends_with(String(numbers.find_child("carry", true, false).get_meta("said")), " over", language)
+		assert_true(page.encloses(numbers.get_global_rect()), "%s: %s in %s" % [language, numbers.get_global_rect(), page])
+		assert_eq(numbers.size.x, numbers.custom_minimum_size.x, "%s: no wider than laid out" % language)
+		pack.close()
+		await get_tree().process_frame
+
+
 ## PIX-298: Tom's level-15 mage in Frostweave, with the longest names a
 ## piece can carry (deep-forged, two affixes: "Grande hache d'acier cendré
 ## des forges profondes de perspicacité") worn: no row is wider than its

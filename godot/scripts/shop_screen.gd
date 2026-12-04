@@ -899,6 +899,10 @@ func _numbers(item_id: String, piece: Dictionary) -> String:
 	for key: String in steps:
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override("separation", 6)
+		# Each number its stat's icon, as the pack's doll shows them (PIX-626).
+		var art := StatBlock.icon({"damage": "attack", "armor": "defense"}.get(key, key))
+		art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		line.add_child(art)
 		var value := int(mine.get(key, 0))
 		var said := Text.t("Damage %d") % value if key == "damage" else (Text.t("Armor %d") % value if key == "armor" else "+%d %s" % [value, Text.t(Skills.ABBR.get(key, key))])
 		line.add_child(UiStyle.label(said, UiStyle.reading(14), UiStyle.INK))

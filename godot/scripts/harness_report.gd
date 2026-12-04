@@ -293,6 +293,15 @@ func field_cards() -> String:
 	return ",".join(kinds)
 
 
+func field_carry() -> String:
+	# What the doll's weight bar says, as drawn (PIX-626).
+	for node in world.get_children():
+		if node is InventoryScreen:
+			var bar := (node as InventoryScreen).doll.find_child("carry", true, false)
+			return String(bar.get_meta("said")) if bar != null else ""
+	return ""
+
+
 func field_change() -> String:
 	if not flags.has("fades"):
 		return ""
