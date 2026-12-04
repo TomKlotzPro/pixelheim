@@ -5302,7 +5302,7 @@
         "roar": "Cinderjaw beats its wings - the hollow rains fire!",
         "move": {
           "move": "rain",
-          "every": 9.0,
+          "every": 10.0,
           "tell": 1.1,
           "range": [
             0,
@@ -5311,7 +5311,8 @@
           "count": 4,
           "radius": 1.2,
           "spread": 3.0,
-          "power": 0.4,
+          "power": 0.25,
+          "inflicts": null,
           "sound": "dragon_embers"
         }
       },
@@ -5790,7 +5791,7 @@
           ],
           "monsterId": "skeleton",
           "says": "%s raises its hand - the floor answers!",
-          "count": 2,
+          "count": 1,
           "max": 2,
           "sound": "skeleton_attack"
         }

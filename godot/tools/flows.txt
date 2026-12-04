@@ -504,7 +504,8 @@ aegis-ward | --wear aegis_of_the_ash die | map=town hp=42 | combat
 # A named monster's second act (PIX-624): struck to just over half its
 # health it fights as it did; at half it roars and adds a move - Greymaw
 # springs, the Seam Warden brings the roof down, the Hollow King rains his
-# hoard - and the roar shakes nothing under Reduce motion.
+# hoard - and under Reduce motion it comes all the same, unshaken
+# (test_boss_acts holds the camera still).
 act-not-yet | --map overworld --at 88,59 fight --foe greymaw --foe-left 0.55 --wait 1 | map=overworld act= boss=greymaw:.* | combat field
 act-greymaw | --map overworld --at 88,59 fight --foe greymaw --foe-left 0.45 --wait 1 | map=overworld act=greymaw:leap | combat field
 act-warden | --map shafts_blackseam --at 24,11 fight --foe seam_warden --foe-left 0.45 --wait 1 | map=shafts_blackseam act=seam_warden:rain | combat dungeon
