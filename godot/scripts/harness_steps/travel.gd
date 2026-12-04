@@ -41,6 +41,14 @@ func step_seamless() -> void:
 
 
 func step_walk() -> void:
+	# A timed walk waits for the web's audio packs (PIX-603): mounting one is
+	# a frame of 13-17 ms wherever its download ends (perf.md, PIX-518), and
+	# on a page a few seconds old that was in the walk, read as the line's.
+	# Frames run back to back there, some 3 ms each: a minute of them at most.
+	for frame in 20000:
+		if not (flags.has("crossing") and Sound.packs_coming()):
+			break
+		await h.get_tree().process_frame
 	var clock := _frame_clock() if flags.has("crossing") else {}
 	await _walk(flags.list("--walk"))
 	if not clock.is_empty():
@@ -145,20 +153,23 @@ func _settled() -> void:
 
 ## `crossing` (PIX-269): each frame timed while the hero walks, its work
 ## (from its first physics tick to the drawing, as PerfProbe reads it) and
-## its length (from one drawing to the next), and what the maps beside the
-## hero were doing; stopped by _read_clock.
+## its length (from one drawing to the next), how much of the work its
+## physics ticks took (PIX-603), and what the maps beside the hero were
+## doing; stopped by _read_clock.
 func _frame_clock() -> Dictionary:
-	var clock := {"phys": 0, "last": 0, "work": [], "length": [], "streaming": [], "doing": [], "was": ""}
+	var clock := {"phys": 0, "proc": 0, "last": 0, "work": [], "physics": [], "length": [], "streaming": [], "doing": [], "was": ""}
 	clock["on_phys"] = func() -> void:
 		if int(clock["phys"]) == 0:
 			clock["phys"] = Time.get_ticks_usec()
 	clock["on_proc"] = func() -> void:
+		clock["proc"] = Time.get_ticks_usec()
 		if int(clock["phys"]) == 0:
-			clock["phys"] = Time.get_ticks_usec()
+			clock["phys"] = clock["proc"]
 	clock["on_pre"] = func() -> void:
 		var now := Time.get_ticks_usec()
 		if int(clock["phys"]) > 0:
 			(clock["work"] as Array).append((now - int(clock["phys"])) / 1000.0)
+			(clock["physics"] as Array).append((int(clock["proc"]) - int(clock["phys"])) / 1000.0)
 		clock["phys"] = 0
 		if int(clock["last"]) > 0:
 			(clock["length"] as Array).append((now - int(clock["last"])) / 1000.0)
@@ -182,6 +193,10 @@ func _read_clock(clock: Dictionary) -> String:
 	h.get_tree().physics_frame.disconnect(clock["on_phys"])
 	h.get_tree().process_frame.disconnect(clock["on_proc"])
 	RenderingServer.frame_pre_draw.disconnect(clock["on_pre"])
+	# The lambdas hold the clock that holds them: let go, or the run leaks
+	# them at its quit.
+	for held: String in ["on_phys", "on_proc", "on_pre"]:
+		clock.erase(held)
 	var said := {}
 	for part: String in ["work", "length", "streaming"]:
 		var times: Array = (clock[part] as Array).duplicate()
@@ -198,6 +213,19 @@ func _read_clock(clock: Dictionary) -> String:
 	order.sort_custom(func(a: int, b: int) -> bool: return lengths[a] > lengths[b])
 	for i: int in order.slice(0, 3):
 		print("CROSSING long frame %d: %.1f ms long" % [i + 1, lengths[i]])
+	# The frames with the most work, and how much of it the physics ticks
+	# took (a hand-over is one's) and the maps drawn beside (Neighbours).
+	var work: Array = clock["work"]
+	var busiest := range(work.size())
+	busiest.sort_custom(func(a: int, b: int) -> bool: return work[a] > work[b])
+	for i: int in busiest.slice(0, 3):
+		print("CROSSING busy frame %d: %.1f ms of work, %.1f of it physics, %.1f the maps beside" % [i, work[i], clock["physics"][i], clock["streaming"][i]])
+	# The kinds of unit that have taken more than a frame's share of the
+	# streaming (PIX-603): each runs alone in its frame, and is that long.
+	var learned: Dictionary = world.neighbours.learned
+	for kind: String in learned:
+		if float(learned[kind]) > Neighbours.BUDGET_MS:
+			print("CROSSING unit %s: %.1f ms at most" % [kind, learned[kind]])
 	var doing: Array = clock["doing"]
 	for i in doing.size():
 		if doing[i] != "":

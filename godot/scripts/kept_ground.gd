@@ -104,10 +104,12 @@ static var _kept := {}
 ## what that was worked out from.
 static var _decks := {}
 ## The same drawing -> its props, its village far off, its blocking
-## scatter: {"fingerprint", "value"} each (props, skyline, solid).
+## scatter and the packs' camps: {"fingerprint", "value"} each (props,
+## skyline, solid, camps).
 static var _props := {}
 static var _skylines := {}
 static var _solids := {}
+static var _camps := {}
 ## The same drawing -> its woods: {"fingerprint", "value"} (woods).
 static var _woods := {}
 
@@ -424,6 +426,30 @@ static func props(data: MapData) -> Dictionary:
 		func() -> Dictionary: return PunyProps.plan(data.grid))
 
 
+## The camps round `data`'s packs (CampsLayer.plan_camps), which reads only
+## the map, as {"kept": camps} if they are kept, {} if not: kept for the
+## maps under the Reach's sky while the map doesn't change, read only
+## (PIX-603: planned anew each time a map was drawn beside the hero and once
+## more working it out ahead, Saltmere's 12 ms of a frame on the desktop).
+static func camps_kept(data: MapData) -> Dictionary:
+	var kept: Dictionary = _camps.get(data.id + data.variant, {})
+	if kept.is_empty() or int(kept["fingerprint"]) != _camps_print(data):
+		return {}
+	return {"kept": kept["value"]}
+
+
+## `camps` kept as `data`'s (camps_kept), and handed back.
+static func keep_camps(data: MapData, camps: Dictionary) -> Dictionary:
+	if ReachPlane.holds(data.id):
+		_camps[data.id + data.variant] = {"fingerprint": _camps_print(data), "value": camps}
+	return camps
+
+
+## What the camps' plan reads of `data`.
+static func _camps_print(data: MapData) -> int:
+	return hash([data.grid.hash(), data.regions.hash(), data.covered.hash(), data.portals.hash(), data.spawn])
+
+
 ## The village far off on `data` (Skyline.plan) for the town grown through
 ## `done`, with `ruins` still burnt: kept while the town doesn't change.
 static func skyline(data: MapData, done: Array, ruins: Array) -> Dictionary:
@@ -559,4 +585,5 @@ static func forget() -> void:
 	_props.clear()
 	_skylines.clear()
 	_solids.clear()
+	_camps.clear()
 	_woods.clear()

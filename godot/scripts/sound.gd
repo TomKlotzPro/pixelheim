@@ -956,6 +956,11 @@ func play_theme(name: String, then := "") -> void:
 	_crossfade(_music_of("theme_" + name, false), _music_level("theme_" + name))
 
 
+## Whether a pack asked for is still on its way (the web's, `_fetch_packs`).
+func packs_coming() -> bool:
+	return not _coming.is_empty()
+
+
 ## Whether a story theme would play as it should (PIX-575: the opening
 ## holds its first frame for its score rather than play to the game's own
 ## tune): the bundle's track is here, or no pack is still on its way that
