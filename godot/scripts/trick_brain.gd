@@ -715,11 +715,14 @@ func _swoop(delta: float) -> void:
 			Sound.play("dodge")
 			world.fx.dust(enemy.global_position)
 			var high: Vector2 = enemy.rest_at + Vector2(0, -ALOFT)
+			# Its bars and tag fly with it (or they lie across it up there).
 			if GameState.settings.reduce_motion:
 				enemy.sprite.position = high
+				enemy.drawing.lift(ALOFT)
 			else:
-				_pose = enemy.sprite.create_tween()
-				_pose.tween_property(enemy.sprite, "position", high, left).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+				_pose = enemy.sprite.create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+				_pose.tween_property(enemy.sprite, "position", high, left)
+				_pose.tween_method(enemy.drawing.lift, 0.0, ALOFT, left)
 		"lift":
 			left -= delta
 			if left > 0.0:
@@ -811,12 +814,14 @@ func _settle() -> void:
 
 
 ## The sprite back on its feet, its own size and colour, and a swooping one
-## within reach again.
+## within reach again, its bars and tag back over its head.
 func _rest_pose() -> void:
 	if _pose != null:
 		_pose.kill()
 	enemy.sprite.position = enemy.rest_at
 	enemy.sprite.scale = enemy.rest_scale
 	enemy.sprite.modulate = Color.WHITE
-	if kind == "swoop" and enemy.faded:
-		enemy.appear()
+	if kind == "swoop":
+		enemy.drawing.lift(0.0)
+		if enemy.faded:
+			enemy.appear()

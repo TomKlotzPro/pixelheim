@@ -703,6 +703,7 @@ func test_reduced_motion_keeps_the_band_and_drops_the_stamp() -> void:
 func test_a_wyvern_lifts_off_out_of_reach_and_drops_onto_a_ring() -> void:
 	var wyvern := _foe("wyvern", false, HERO_AT + Vector2(48, 0))
 	var trick: Dictionary = Bestiary.trick("wyvern")
+	var bar_y: float = wyvern.drawing.health_bar.position.y
 	_run(wyvern, 0.8 + TICK)
 	assert_eq(wyvern.trick.state, "lift", "it lifts off")
 	assert_true(wyvern.faded, "out of a blade's reach up there")
@@ -711,6 +712,7 @@ func test_a_wyvern_lifts_off_out_of_reach_and_drops_onto_a_ring() -> void:
 	assert_eq(int(wyvern.fighter["hp"]), hp, "a blow passes under it")
 	await wait_seconds(float(trick["lift"]) + 0.05)
 	assert_almost_eq(wyvern.sprite.position.y, wyvern.rest_at.y - TrickBrainScript.ALOFT, 0.5, "high over its shadow")
+	assert_almost_eq(wyvern.drawing.health_bar.position.y, bar_y - TrickBrainScript.ALOFT, 0.5, "its bar and tag fly with it, off its body")
 	_run(wyvern, float(trick["lift"]) + TICK)
 	assert_eq(wyvern.trick.state, "aloft")
 	var marks := _marks()
@@ -723,6 +725,7 @@ func test_a_wyvern_lifts_off_out_of_reach_and_drops_onto_a_ring() -> void:
 	assert_eq(wyvern.trick.state, "landed")
 	assert_false(wyvern.faded, "down again, and open")
 	assert_eq(wyvern.sprite.position, wyvern.rest_at)
+	assert_eq(wyvern.drawing.health_bar.position.y, bar_y, "its bar back over its head")
 	assert_eq(GameState.hero.hp, hero_hp - 1, "a hero still in the ring is struck")
 	assert_almost_eq(wyvern.global_position.distance_to(HERO_AT), wyvern.stop(HERO_AT - wyvern.global_position), 1.0, "it lands off the ring's middle, as a leap does")
 	wyvern.take_hit(5, HERO_AT)
@@ -751,6 +754,7 @@ func test_reduced_motion_lifts_a_wyvern_at_once() -> void:
 	var wyvern := _foe("wyvern", false, HERO_AT + Vector2(48, 0))
 	_run(wyvern, 0.8 + TICK)
 	assert_eq(wyvern.sprite.position.y, wyvern.rest_at.y - TrickBrainScript.ALOFT, "up at once, no rise to watch")
+	assert_eq(wyvern.drawing.lifted, TrickBrainScript.ALOFT, "its bar and tag with it")
 	_run(wyvern, float(Bestiary.trick("wyvern")["lift"]) + TICK)
 	assert_eq(_marks().size(), 1, "and its ring still marked")
 	GameState.settings.reduce_motion = still
@@ -764,6 +768,7 @@ func test_a_wyvern_felled_aloft_falls_from_where_it_flew() -> void:
 	await wait_physics_frames(2)
 	assert_eq(_marks().size(), 0, "its ring taken back")
 	assert_eq(wyvern.sprite.position, wyvern.rest_at, "on its feet to fall")
+	assert_eq(wyvern.drawing.lifted, 0.0)
 	assert_false(wyvern.faded)
 
 
