@@ -60,7 +60,7 @@ const SHAPE := {
 		"forgot": TEXTS, "jobs": {"*": {"level": NUMBER, "xp": NUMBER}}, "path": TEXTS, "spec": TYPE_STRING, "mastery": COUNTS,
 	},
 	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING},
-	"gear": [{"+uid": TYPE_STRING, "+itemId": TYPE_STRING, "bonus": NUMBER, "deep": NUMBER, "deepBonus": NUMBER}],
+	"gear": [{"+uid": TYPE_STRING, "+itemId": TYPE_STRING, "bonus": NUMBER, "deep": NUMBER, "deepBonus": NUMBER, "quirk": TYPE_STRING}],
 	"house": {"owned": TYPE_BOOL, "storage": TYPE_DICTIONARY}, "properties": TEXTS, "townTier": NUMBER, "settlers": TEXTS, "projects": TEXTS,
 	"festival": TYPE_DICTIONARY, "storySeen": TEXTS, "prologue": NUMBER, "prologueDoused": [NUMBER],
 	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER},
@@ -70,6 +70,7 @@ const SHAPE := {
 	"world": {
 		"position": {"mapId": TYPE_STRING, "x": NUMBER, "y": NUMBER, "facing": TYPE_STRING},
 		"discovered": {"*": {"x": NUMBER, "y": NUMBER, "w": NUMBER, "h": NUMBER}}, "openedChests": TEXTS, "slain": TEXTS, "slainAt": COUNTS, "gatheredAt": COUNTS,
+		"fishRecords": {"*": {"item": TYPE_STRING, "size": NUMBER}},
 	},
 	"post": {
 		"bag": TEXTS, "threads": COUNTS, "delivered": TEXTS, "taken": NUMBER, "stamps": COUNTS, "places": {"*": TYPE_STRING},
@@ -192,6 +193,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	}
 	_put(world_out, "slainAt", world.get("slainAt"))
 	_put(world_out, "gatheredAt", world.get("gatheredAt"))
+	_put(world_out, "fishRecords", world.get("fishRecords"))
 
 	var doc := {
 		"pixelheim": VERSION,
@@ -316,6 +318,7 @@ static func from_file(raw: Variant) -> Dictionary:
 		}
 		_put(state["world"], "slainAt", world.get("slainAt"))
 		_put(state["world"], "gatheredAt", world.get("gatheredAt"))
+		_put(state["world"], "fishRecords", world.get("fishRecords"))
 	# The Post (PIX-320): a file without the section has none yet.
 	_put(state, "post", doc.get("post") if doc.get("post") is Dictionary else null)
 	# A field of another type (a file edited by hand: the game's own writes

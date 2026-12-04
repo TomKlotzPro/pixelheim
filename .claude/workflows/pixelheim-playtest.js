@@ -14,7 +14,8 @@ export const meta = {
 
 // Who plays, and on which model (Tom, 2026-11-13: Fable as much as useful;
 // Opus orchestrates and triages). All five on Fable since 2026-11-23 (newcomer
-// compared: Fable held 14 of 17, Sonnet 2 of 6). lessons.md may move a player.
+// compared: Fable held 14 of 17, Sonnet 2 of 6). Opus is the stand-in and the
+// other model of a comparison (2026-12-04). lessons.md may move a player.
 const PLAYERS = {
   newcomer: 'fable',
   fighter: 'fable',
@@ -22,7 +23,7 @@ const PLAYERS = {
   french: 'fable',
   menus: 'fable',
 }
-const OTHER = { fable: 'sonnet', sonnet: 'fable', haiku: 'sonnet' }
+const OTHER = { fable: 'opus', opus: 'fable', sonnet: 'fable', haiku: 'sonnet' }
 
 const REPO = '/Users/klotztom/playground/pixelheim'
 const SKILL = `${REPO}/.claude/skills/pixelheim-playtest`
@@ -71,8 +72,11 @@ const build = await agent(
   `\`godot --headless --audio-driver Dummy --path godot --export-release Web export/web/index.html\`, then \`godot --headless --audio-driver Dummy --path godot -s tools/audio_packs.gd\` for the paid audio packs, PIX-518). The private art is installed in this checkout; ` +
   `check the export has it (the paid packs under godot/assets/puny/ are present before exporting). Afterwards run \`git checkout -- godot/default_bus_layout.tres\` ` +
   `(the import rewrites its header) and check \`git status --porcelain\` is empty again.\n\n` +
-  `Create the run folder ${RUN_DIR}, and in it the Playwright venv every player will use: \`python3 -m venv ${RUN_DIR}/pw && ${RUN_DIR}/pw/bin/pip install playwright==1.56.0\` ` +
-  `(the version playtest.md names, if it names another). Then smoke-test it: \`${RUN_DIR}/pw/bin/python godot/tools/play.py start --port 8790 --dir ${RUN_DIR}/smoke\`, one look, stop.\n\nRules:\n- ${SAFETY}`,
+  `Create the run folder ${RUN_DIR}, and in it the Playwright venv every player will use: \`python3 -m venv ${RUN_DIR}/pw && ${RUN_DIR}/pw/bin/pip install playwright==1.56.0 pillow\` ` +
+  `(the Playwright version playtest.md names, if it names another; Pillow for the players' crop and pixel scripts). ` +
+  `Keep the Mac awake for the run: \`nohup caffeinate -ims -t 21600 >/dev/null 2>&1 &\` (six hours at most), and give its pid in \`note\`. ` +
+  `Stop any play.py session left on the run's ports (a stopped run's held them for 30 minutes, 2026-12-01): \`${RUN_DIR}/pw/bin/python godot/tools/play.py stop --port N\` ` +
+  `for N in 8710 to 8790 by 10 and 8800 to 8895 by 5 (an error on a free port is fine). Then smoke-test it: \`${RUN_DIR}/pw/bin/python godot/tools/play.py start --port 8790 --dir ${RUN_DIR}/smoke\`, one look, stop.\n\nRules:\n- ${SAFETY}`,
   { label: 'build the web export', phase: 'Build', schema: BUILD, model: 'sonnet' },
 )
 if (!build || !build.ok) return { run: a.run, error: 'build failed', build }
@@ -102,8 +106,12 @@ if (focus) {
     `- Check every claim against the code, file:line, and correct the ones it contradicts: what blocks and what doesn't, the exact moment a change shows ` +
     `(never "the next day"), each trick's rest, and any list of exceptions, taken from the code's callers rather than the notes.\n` +
     `- Give each point a place to see it (map and cell, or a play.py preset from playtest.md) and the setting it needs, if any. ` +
-    `For a subtle effect, say how to see it (a crop, or a pair of looks with and without it), or leave it to Tom.\n` +
+    `For a subtle effect, say how to see it (a pair of looks with and without it), or leave it to Tom; never ask for a fault to be judged in a crop.\n` +
     `- Check each fight preset against combat.json packs.fleeLevels (a foe six or more levels below the hero runs; an elite counts fleeEliteLevels more), each --at against the map's props as well as its tiles (carts, camp pieces), give a way to trigger each float or effect named, and say to let the camera settle (wait:1) before a pair of looks at a motion.\n` +
+    `- Apply every check SKILL.md's "A focus run" lists, among them: trace a flag to every line that sets it; check a naming rule against every entry of its data; ` +
+    `give quest presets that play can reach (\`--delivered\` for the giver's earlier quests); leave a motion finer than a look's grain to Tom unless its speed is given and the looks spaced; ` +
+    `say where a \`fight\` foe's home is (the cell it was put on, beside the hero) when a point follows a foe home; give a preset that crosses each threshold a point asks about; ` +
+    `name every id in every line that uses it, with an \`--at\` facing the teller for \`--talk-to\`; and say where a quoted line shows (a talk, a question plate, the wake message).\n` +
     `- Questions of taste (fair, fun, too long) stay summary verdicts, not findings.\n` +
     `- Keep each point where it was given. A point in \`all\` that fits only one or two players' pages moves to theirs (this run's players: ${chosen.join(', ')}).\n\n` +
     `The focus, as given (JSON):\n${JSON.stringify(focus, null, 1)}`,
@@ -214,11 +222,13 @@ const merged = all.length === 0 ? { kept: [], dropped: [] } : await agent(
   `- A finding whose proof is the console's \`errors\` is kept with replay=true whatever its severity.\n` +
   `- Confusing and polish findings, and S4 bugs: judge each from its screenshots (Read them) and keep only what most players would agree with, replay=false.\n` +
   `- Read the players' summaries below too (triage.md, step 1). An observation left there that can cost the player gold, progress or a choice ` +
-  `is kept as a bug with replay=true: \`players\` is that session's label, its steps are what the summary gives, and it has no screenshots yet.\n\n` +
+  `is kept as a bug with replay=true: \`players\` is that session's label, its steps are what the summary gives, and it has no screenshots yet. ` +
+  `A summary line that names a fault of SKILL.md's kinds (a seam, a ruled edge, words the picture doesn't show) and cites a look the player read is judged from that look ` +
+  `(under the session's folder), as an S4 finding with replay=false.\n\n` +
   (focus ? `This run's focus, as the players got it (each line's key: all, or the one player it went to). The code, not the focus, decides what is by design, ` +
     `and a drop the focus caused names its line (triage.md):\n${focusText()}\n\n` : '') +
   `The findings (JSON):\n${JSON.stringify(all, null, 1)}\n\n` +
-  `Players' summaries:\n${reports.map((r) => `- ${r.label}: ${r.summary}`).join('\n')}`,
+  `Players' summaries (each with its session's folder):\n${reports.map((r) => `- ${r.label} (${r.dir}): ${r.summary}`).join('\n')}`,
   { label: 'merge and judge', phase: 'Triage', schema: MERGED },
 )
 if (!merged) return { run: a.run, error: 'triage returned nothing', reports }

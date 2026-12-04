@@ -226,6 +226,11 @@ static func festival(key: String) -> Variant:
 	return _data()["festival"][key]
 
 
+## Market day's numbers, words and keepers (town.json "market", PIX-619).
+static func market(key: String) -> Variant:
+	return _data()["market"][key]
+
+
 ## Where the town stands about at dusk (PIX-159): a loose ring around the
 ## square's heart, open ground only.
 static func gathering_spots(map: MapData) -> Array[Vector2i]:

@@ -21,6 +21,9 @@ var slain_at := {}
 ## Gathering spot id -> the step it was picked on (saved as gatheredAt, only
 ## when kept; PIX-143).
 var gathered_at := {}
+## The biggest catch landed at each fishing spot (PIX-620), by the spot's id:
+## {item, size} in centimetres. Saved only once there is one.
+var fish_records := {}
 ## Tiles walked: turns the day/night wheel. Fractional in play, whole in saves.
 var steps := 0.0
 ## Per map, its fog as last packed for a save (`packed_fog`): {seen, count, fog}.
@@ -121,6 +124,9 @@ static func from_dict(data: Dictionary) -> WorldState:
 	var picked: Dictionary = world_data.get("gatheredAt", {})
 	for spot_id: String in picked:
 		world.gathered_at[spot_id] = int(picked[spot_id])
+	var records: Dictionary = world_data.get("fishRecords", {})
+	for spot_id: String in records:
+		world.fish_records[spot_id] = {"item": String(records[spot_id]["item"]), "size": int(records[spot_id]["size"])}
 	world.steps = data.get("worldSteps", 0)
 	return world
 
@@ -136,4 +142,6 @@ func write_into(state: Dictionary) -> void:
 		state["world"]["slainAt"] = slain_at.duplicate()
 	if not gathered_at.is_empty():
 		state["world"]["gatheredAt"] = gathered_at.duplicate()
+	if not fish_records.is_empty():
+		state["world"]["fishRecords"] = fish_records.duplicate(true)
 	state["worldSteps"] = int(steps)

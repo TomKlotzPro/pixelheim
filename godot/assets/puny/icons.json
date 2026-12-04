@@ -191,7 +191,12 @@
     "medal_threads": "jewelry-rpg-icons/Brooches/Brooch-20.png",
     "medal_postmaster": "jewelry-rpg-icons/Brooches/Brooch-600.png",
     "medal_reach_lit": "jewelry-rpg-icons/Brooches/Brooch-65.png",
-    "medal_keepsakes": "jewelry-rpg-icons/Brooches/Brooch-30.png"
+    "medal_keepsakes": "jewelry-rpg-icons/Brooches/Brooch-30.png",
+    "sunfin": "survival-rpg-icons/Food/Fish-07.png",
+    "honey_loaf": "medieval@1020",
+    "spiced_sausage": "survival-rpg-icons/Food/Sausage-02.png",
+    "caravan_cordial": "survival-rpg-icons/Liquid/Large-Potion-14.png",
+    "lodestone_charm": "jewelry-rpg-icons/Necklaces/Necklace-33.png"
   },
   "ailments": {
     "poison": "puny-skills/Indicators/Symbol Indicator/Poisoned-Indicator.png",

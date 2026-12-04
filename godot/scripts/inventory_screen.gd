@@ -498,9 +498,12 @@ func _about(row: Dictionary) -> String:
 				return about + " " + String(Catalog.item(row["item_id"]).get("description", ""))
 			return about + " " + Text.listed(missing) + "."
 	var item := Catalog.item(row["item_id"])
+	var said := String(item.get("description", ""))
 	if item.has("set"):
-		return "%s %s." % [item.get("description", ""), Catalog.set_line(item["set"], int(GameState.pack.set_counts().get(item["set"], 0)))]
-	return String(item.get("description", ""))
+		said = "%s %s." % [said, Catalog.set_line(item["set"], int(GameState.pack.set_counts().get(item["set"], 0)))]
+	# A piece's quirk (PIX-621), in a line after what it is.
+	var quirk := InventoryState.quirk_line(row["item_id"], row.get("piece", {}))
+	return said if quirk == "" else "%s %s." % [said, quirk]
 
 
 ## Fine and epic pieces wear their rarity in the name's colour.

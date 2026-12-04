@@ -101,4 +101,5 @@ func finish() -> void:
 	while lit < places.size():
 		step(false)
 	LanternNight.fly(settlement, day, GameState.town_tier())
+	GameState.last_deed = {"kind": "lantern"}
 	GameState.save_now()

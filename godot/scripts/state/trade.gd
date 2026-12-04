@@ -357,6 +357,10 @@ func reforge_gear(uid: String) -> String:
 	instance.erase("affixes")
 	if fresh.has("affixes"):
 		instance["affixes"] = fresh["affixes"]
+	# Its quirk with them (PIX-621): a piece made epic gains one, an epic's is rolled again.
+	instance.erase("quirk")
+	if fresh.has("quirk"):
+		instance["quirk"] = fresh["quirk"]
 	if int(instance.get("deep", 0)) > 0:
 		InventoryState.deep_affixes(instance, int(instance["deep"]), owner.roll)
 	Economy.grant_job_xp(owner.hero.jobs, "smithing", 10)

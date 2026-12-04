@@ -357,6 +357,7 @@ func choose(quest_id: String, option_id: String) -> String:
 		owner.pack.spend(quest["objective"]["itemId"], int(quest["objective"]["count"]))
 	entry["done"] = true
 	entry["choice"] = option_id
+	owner.last_deed = {"kind": "choice", "of": "%s:%s" % [quest_id, option_id]}
 	Journal.let_go(owner.progression)
 	var reward: Dictionary = option["reward"]
 	var gold := owner.pack.earn(int(reward.get("gold", 0)))

@@ -250,7 +250,7 @@ func _hands_changed() -> void:
 ## grouped, and the chosen one's longer word under them.
 func _quests() -> void:
 	var progression := GameState.progression
-	rows = Journal.rows(progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.questing.first_skill_heals())
+	rows = Journal.rows(progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.questing.first_skill_heals(), Gathering.day_of(GameState.world.steps))
 	followed = Journal.followed(progression, GameState.settlement, GameState.pack.items)
 	var column := _sheet()
 	# The top: a line over the list, as the chosen row's word is under it.
@@ -800,6 +800,14 @@ func _open_place(at: int) -> void:
 	titles.add_child(Layout.wrapped(UiStyle.heading(Catalog.place_name(place), 18, UiStyle.INK), width - 280))
 	var dated := Text.t("First stamped on day %d.") % (int(post.stamps[place]) + 1) if stamped else Text.t("Not stamped yet: no post delivered here.")
 	titles.add_child(Layout.wrapped(UiStyle.label(dated, 14, UiStyle.FADED), width - 280))
+	# The biggest catch at each of the place's fishing spots (PIX-620).
+	for spot: Dictionary in Bestiary.fishing_spots():
+		var best: Dictionary = GameState.world.fish_records.get(spot["id"], {})
+		if spot["mapId"] == place and not best.is_empty():
+			var record := Text.t("Biggest catch, %s: %s, %d cm.") % [Text.mid(Text.t(spot["name"])), Text.t(Catalog.item_name(best["item"])), best["size"]]
+			var line := Layout.wrapped(UiStyle.label(record, 14, UiStyle.INK), width)
+			line.set_meta("fish_record", spot["id"])
+			leaf.add_child(line)
 	var ids := Post.delivered_at(post, place)
 	if ids.is_empty():
 		return

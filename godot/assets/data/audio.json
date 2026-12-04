@@ -219,6 +219,7 @@
     "forge_ring": {"family": "world", "takes": ["sfx/bell"]},
     "bucket_fill": {"family": "world", "takes": ["sfx/drop"]},
     "fish_cast": {"family": "world", "takes": ["sfx/drop"]},
+    "fish_bite": {"family": "world", "takes": ["sfx/drop"]},
     "douse": {"family": "world", "takes": ["sfx/heal"]},
     "rebuild": {"family": "world", "takes": ["sfx/craft"]},
     "ruin_falls": {"family": "world", "takes": ["sfx/craft"]},

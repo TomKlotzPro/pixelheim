@@ -458,7 +458,7 @@ func _plan_hamlet() -> void:
 	hamlet = {"look": "", "pieces": [], "blocks": []}
 	# Pixelheim's yards and square by its age (PIX-382), laid as a
 	# settlement's dressing is.
-	var yards := Yards.plan(data, buildings["pieces"], GameState.town_tier()) if data.id == "town" else ([] as Array[Dictionary])
+	var yards := Yards.plan(data, buildings["pieces"], GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, Gathering.day_of(GameState.world.steps))) if data.id == "town" else ([] as Array[Dictionary])
 	# The farmland round its walls on the Reach (PIX-397), laid the same way.
 	yards.append_array(Farmland.plan(data, GameState.town_tier()))
 	if Hamlet.look_of(data.id) == "" and yards.is_empty():

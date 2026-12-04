@@ -309,6 +309,13 @@ const VILLAGERS := {
 	"odile": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "auburn", "cloth": "sky", "skin": "tan"}},
 	"bertil": {"sheet": MAN, "family": "medieval", "dye": {"hair": "ginger", "cloth": "forest", "dress": "brown"}},
 	"pike": {"sheet": MAN, "family": "medieval", "dye": {"hair": "white", "cloth": "olive", "dress": "navy", "skin": "pale"}},
+	# Market day's visitors (PIX-619): the fishwife, the caravan's hand, the
+	# baker, the curio man and the spicer.
+	"brenna": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "grey", "cloth": "sky", "skin": "tan"}},
+	"tove": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "blonde", "cloth": "rust", "skin": "pale"}},
+	"odette": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "auburn", "cloth": "pink"}},
+	"ferrol": {"sheet": MAN, "family": "medieval", "dye": {"hair": "white", "cloth": "plum", "dress": "soot"}},
+	"sabra": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "black", "cloth": "orange", "skin": "brown"}},
 }
 
 ## The parts a look's `dye` may colour, by sheet (PIX-405): each part's
