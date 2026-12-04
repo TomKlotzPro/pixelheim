@@ -73,11 +73,15 @@ func build_log(hud: CanvasLayer) -> void:
 	hud.add_child(log_box)
 	# Gone while a conversation or screen holds the world (PIX-484: the
 	# journal's hint stayed half hidden behind Vex's words, only "Press Q"
-	# sticking out); update() shows it again once the world runs.
+	# sticking out); update() shows it again once the world runs. The
+	# plate too (PIX-614: with Large reading text « Quest accepted » stood
+	# out over Bram's talk, cut by it).
 	if world != null:
 		world.child_entered_tree.connect(func(node: Node) -> void:
 			if node is Screen:
 				log_box.visible = false
+				if message_box != null:
+					message_box.visible = false
 			# The level's plate asks for these pages: opened, it is answered
 			# (PIX-571: it stood on after the points were spent).
 			if node is StatsScreen or node is SkillsScreen:
@@ -440,6 +444,7 @@ static func tag_of(text: String, tags: Array) -> String:
 func update() -> void:
 	# Back only once no conversation or screen holds the world (PIX-484).
 	log_box.visible = Screen.holds() == 0
+	message_box.visible = log_box.visible
 	_drop_past()
 	_hold_hint_for_card()
 	_old_news()

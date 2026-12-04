@@ -314,7 +314,11 @@ func _process(_delta: float) -> void:
 	var at := seen_feet(seen, hero)
 	RenderingServer.global_shader_parameter_set("foes_at", Vector4(at[0].x, at[0].y, at[1].x, at[1].y))
 	RenderingServer.global_shader_parameter_set("foes_after", Vector4(at[2].x, at[2].y, at[3].x, at[3].y))
+	# A boss first, then the nearest (PIX-614: a slime the Tidecaller called
+	# kept its "Lv 1" over the boss's name, and the boss's "Lv 6" went).
 	shown.sort_custom(func(a: Node2D, b: Node2D) -> bool:
+		if fights_like_boss(a) != fights_like_boss(b):
+			return fights_like_boss(a)
 		return a.global_position.distance_squared_to(hero) < b.global_position.distance_squared_to(hero))
 	var fighting := in_fight()
 	var points: Array[Vector2] = []
@@ -333,7 +337,13 @@ func _process(_delta: float) -> void:
 			continue
 		shown[index].show_level(top[index])
 		kept.append(shown[index])
-		rects.append((shown[index].level_tag as Control).get_global_rect())
+		var rect := (shown[index].level_tag as Control).get_global_rect()
+		# A named one's name under its tag is theirs too, what another's tag
+		# and a number keep off (PIX-614: the hero's 15 on the Seam Warden's).
+		var plate: Label = shown[index].drawing.name_plate
+		if plate != null and plate.visible:
+			rect = rect.merge(plate.get_global_rect())
+		rects.append(rect)
 	var keep := Foes.apart(rects, TAG_MARGIN)
 	var reserved: Array[Rect2] = []
 	for index in kept.size():
