@@ -119,7 +119,8 @@ static func _reboot(tree: SceneTree) -> void:
 	Lamps._counted = {}
 	InventoryState._uid_counter = 0
 	Dissolve.held_at = -1.0
-	# A launch warms its shaders over its first frames: each flow's too.
+	# The shader warm-up's list, fresh for each flow (a harness world doesn't
+	# warm, World._spawn_player; a test that makes a ShaderWarm does).
 	ShaderWarm.done = false
 	preload("res://scripts/title_screen.gd")._risen = false
 	preload("res://scripts/options_screen.gd").back_at = -1

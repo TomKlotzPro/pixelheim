@@ -962,8 +962,12 @@ func _spawn_player() -> void:
 	lights.world = self
 	add_child(lights)
 	lights.give_lantern(player)
-	# The shaders compiled a frame each from the start, not as each is first seen.
-	add_child(ShaderWarm.new())
+	# The shaders compiled a frame each from the start, not as each is first
+	# seen; not under the harness, whose flows end before a player would meet
+	# the stutter and whose software renderer compiles every shader slowly
+	# (CI's windowed shares ran past their 30 minutes with it).
+	if not harness:
+		add_child(ShaderWarm.new())
 	atmosphere = preload("res://scripts/atmosphere.gd").new()
 	atmosphere.world = self
 	add_child(atmosphere)
