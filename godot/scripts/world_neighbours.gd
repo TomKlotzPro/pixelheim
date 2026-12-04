@@ -179,6 +179,9 @@ func _draw(id: String, road: Dictionary) -> void:
 		var arrival := Vector2i(int(road["way"]["to"]["x"]), int(road["way"]["to"]["y"]))
 		KeptGround.decks_working(data, slices)
 		view.planning(arrival, slices)
+		# What the place past the line plays, made ready ahead: no take is
+		# decoded in the crossing's frame (PIX-615).
+		Sound.warm_place(world.soundscape.place_at(data, arrival), slices)
 		slices.add("plan_kept", func() -> void:
 			view.kept = KeptGround.working(data, view.look(), MapView.EDGE_PAD, slices)
 			slices.add("plan_draw", func() -> void: view.building(world, slices))))

@@ -1154,6 +1154,98 @@ static func _looped(stream: AudioStreamWAV) -> AudioStreamWAV:
 	return stream
 
 
+## Makes the packs' takes place `at` plays ready, a unit at a time on
+## `slices` (PIX-615). The web plays the ambience as the browser's samples,
+## and the engine decodes a take whole in the frame it first plays: the
+## coast's bed of 44 s was 16 ms of the walk into Saltmere's hand-over.
+## Called as the map past a line is drawn beside the hero, so its bed and
+## its sprinkle's takes are decoded here into plain sound (`plain`), handed
+## to the browser in a unit of their own (the coast's bed some 11 ms, alone
+## in its frame: a plain take costs the browser two thirds of a QOA one)
+## and played from then on. Nothing on the desktop, which streams them.
+func warm_place(at: String, slices: Slicer, web := OS.has_feature("web")) -> void:
+	if not web:
+		return
+	var place_of: Dictionary = _doc["places"].get(at, {})
+	# take -> whether it loops, as set_bed plays a bed.
+	var takes := {}
+	for take: String in takes_of(String(place_of.get("bed", ""))).slice(0, 1):
+		takes[take] = true
+	for event: Dictionary in _doc["ambience"].get(String(place_of.get("sprinkle", "")), []):
+		for take: String in takes_of(String(event.get("event", ""))):
+			takes[take] = false
+	for take: String in takes:
+		var path := "res://assets/audio/%s.wav" % take
+		var stream := _stream(path)
+		if AudioServer.is_stream_registered_as_sample(stream):
+			continue
+		if takes[take]:
+			_looped(stream)
+		plain(stream, slices, func(made: AudioStreamWAV) -> void:
+			# Played meanwhile, or made ready by another drawing: that one stays.
+			if _streams[path] == stream and not AudioServer.is_stream_registered_as_sample(stream):
+				AudioServer.register_stream_as_sample(made)
+				_streams[path] = made)
+
+
+## How much of a take a unit decodes (`plain`): 2 s of the packs' 16 kHz,
+## under 3 ms of a frame in the browser.
+const PLAIN_FRAMES := 32768
+
+
+## `stream` decoded into plain 16-bit sound (Godot imports the takes as
+## QOA), the same rate, channels and loop: PLAIN_FRAMES a unit of
+## `slices`' ("warm_sound"), put together in one more, then handed to
+## `done` in a unit of its own ("warm_sample"), the browser's.
+static func plain(stream: AudioStreamWAV, slices: Slicer, done: Callable) -> void:
+	var playback := stream.instantiate_playback()
+	playback.start(0.0)
+	var total := roundi(stream.get_length() * stream.mix_rate)
+	# Mixed at the take's own rate, one of its frames a frame.
+	var rate := AudioServer.get_mix_rate() / stream.mix_rate
+	var parts: Array[PackedByteArray] = []
+	slices.add_each("warm_sound", ceili(total / float(PLAIN_FRAMES)), func(i: int) -> void:
+		var frames := playback.mix_audio(rate, mini(PLAIN_FRAMES, total - i * PLAIN_FRAMES))
+		# The engine's WAV reader makes the mix's floats 16-bit, as no
+		# GDScript loop could in a frame's time.
+		parts.append(AudioStreamWAV.load_from_buffer(_float_wav(frames, stream.mix_rate), {"force/mono": not stream.stereo}).data))
+	var made := AudioStreamWAV.new()
+	made.format = AudioStreamWAV.FORMAT_16_BITS
+	made.mix_rate = stream.mix_rate
+	made.stereo = stream.stereo
+	made.loop_mode = stream.loop_mode
+	made.loop_begin = stream.loop_begin
+	made.loop_end = stream.loop_end
+	slices.add("warm_sound", func() -> void:
+		var data := PackedByteArray()
+		for part in parts:
+			data.append_array(part)
+		made.data = data)
+	slices.add("warm_sample", done.bind(made))
+
+
+## `frames` (a mix's, two channels) as a WAV file of 32-bit floats.
+static func _float_wav(frames: PackedVector2Array, rate: int) -> PackedByteArray:
+	var body := frames.to_byte_array()
+	var head := PackedByteArray()
+	head.resize(44)
+	head.encode_u32(0, 0x46464952)  # RIFF
+	head.encode_u32(4, 36 + body.size())
+	head.encode_u32(8, 0x45564157)  # WAVE
+	head.encode_u32(12, 0x20746d66)  # fmt
+	head.encode_u32(16, 16)
+	head.encode_u16(20, 3)  # IEEE float
+	head.encode_u16(22, 2)
+	head.encode_u32(24, rate)
+	head.encode_u32(28, rate * 8)
+	head.encode_u16(32, 8)
+	head.encode_u16(34, 32)
+	head.encode_u32(36, 0x61746164)  # data
+	head.encode_u32(40, body.size())
+	head.append_array(body)
+	return head
+
+
 ## How a piece heard where it stands sounds (PIX-585, audio.json's "near":
 ## the jetty's piles, the moored boats, cloth in the wind, the burnt steads'
 ## cinders): its event's first take looping, its family's bus and level,

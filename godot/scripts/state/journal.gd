@@ -37,8 +37,9 @@ static func is_main_line(quest: Dictionary) -> bool:
 ## delivered)}. The main story is its chapter, then the courier's satchel
 ## (PIX-253 step 2: Maren's letters, those delivered with their answer),
 ## then the other quests that carry it. A thread whose place lies past a
-## gate still shut says the gate's line and leads to what opens it
-## (PIX-254, Gates.detour; `discovered`: the save's fog of war). `heals_first`:
+## gate still shut leads to what opens it (PIX-254, Gates.detour;
+## `discovered`: the save's fog of war): the chapter's row says the gate's
+## line, a quest's or a letter's its own step over the gate's (_own). `heals_first`:
 ## the night's row as a healer's line says it (Bearing.of_night).
 static func rows(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, heals_first := false) -> Array[Dictionary]:
 	var by_group := {"story": [], "people": [], "bounties": []}
@@ -58,7 +59,8 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 		if entry.is_empty() or entry.get("done", false) or Letters.is_letter(quest):
 			continue
 		var group := "story" if is_main_line(quest) else "people"
-		var row := _row(group, quest["id"], quest["name"], past_gates.call(Bearing.of_quest(quest, progression, settlement, items)), _asked(quest, progression, settlement))
+		var own := Bearing.of_quest(quest, progression, settlement, items)
+		var row := _own(_row(group, quest["id"], quest["name"], past_gates.call(own), _asked(quest, progression, settlement)), own)
 		row["ready"] = Quests.is_ready(quest, progression.quests, items)
 		row["pay"] = Quests.pay(quest)
 		by_group[group].append(row)
@@ -121,14 +123,30 @@ static func _row(group: String, id: String, title: String, lead: Dictionary, det
 	}
 
 
+## A thread's row whose lead was sent round a shut gate (Gates.detour) keeps
+## its own step on its line, and the gate's line opens its detail (PIX-614:
+## three letters and the Watchword, READY, all read the burnt bridge's
+## sentence); the lead, followed, still goes to what opens the gate.
+static func _own(row: Dictionary, own: Dictionary) -> Dictionary:
+	if not row["lead"].has("gate"):
+		return row
+	var bare := own.duplicate()
+	bare["progress"] = ""
+	row["line"] = Bearing.line(bare)
+	row["progress"] = String(own["progress"])
+	row["detail"] = ("%s %s" % [row["lead"]["step"], row["detail"]]).strip_edges()
+	return row
+
+
 ## One of Maren's letters in the satchel (PIX-253 step 2), by its address
 ## ("Letter to Old Wenna, Saltmere"): to deliver, it leads to its recipient
 ## and says what the envelope says; delivered, it's answered - who answered
 ## and with what, and under the list the answer's heart - and there's
 ## nothing left to follow.
 static func _letter(quest: Dictionary, delivered: bool, progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}) -> Dictionary:
-	var lead := Gates.detour(Bearing.of_quest(quest, progression, settlement, items), progression, settlement, items, discovered)
-	var row := _row("story", quest["id"], String(quest["addressed"]), lead, Catalog.item(quest["objective"]["itemId"]).get("description", ""))
+	var own := Bearing.of_quest(quest, progression, settlement, items)
+	var lead := Gates.detour(own, progression, settlement, items, discovered)
+	var row := _own(_row("story", quest["id"], String(quest["addressed"]), lead, Catalog.item(quest["objective"]["itemId"]).get("description", "")), own)
 	row["letter"] = true
 	row["pay"] = Quests.pay(quest)
 	if delivered:

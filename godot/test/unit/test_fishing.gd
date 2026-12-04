@@ -25,10 +25,12 @@ func test_every_spot_stands_on_reachable_ground_by_the_water() -> void:
 			MapView.new(map, null).plan(map.spawn)
 			maps[map_id] = [map, _reach(map)]
 		var map: MapData = maps[map_id][0]
-		var at := Vector2i(int(spot["x"]), int(spot["y"]))
-		assert_true(maps[map_id][1].has(at), "%s at %s can be walked to" % [spot["id"], at])
-		var sides: Array = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
-		assert_true(sides.any(func(side: Vector2i) -> bool: return map.tile_at(at + side) in PunyTerrain.WATERS), "%s faces water" % spot["id"])
+		# Each of its cells, a wide one's too (PIX-614).
+		for east in int(spot.get("w", 1)):
+			var at := Vector2i(int(spot["x"]) + east, int(spot["y"]))
+			assert_true(maps[map_id][1].has(at), "%s at %s can be walked to" % [spot["id"], at])
+			var sides: Array = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
+			assert_true(sides.any(func(side: Vector2i) -> bool: return map.tile_at(at + side) in PunyTerrain.WATERS), "%s faces water at %s" % [spot["id"], at])
 
 
 func test_each_new_spot_has_catches_of_its_own_worth_no_more_than_the_sea() -> void:

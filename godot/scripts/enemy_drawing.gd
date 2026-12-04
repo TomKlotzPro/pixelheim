@@ -50,6 +50,8 @@ const AURA_PAST := 12
 const AURA_STEPS := 4
 const AURA_ENERGY := 0.5
 const AURA_WHITE := 0.15
+## How brightly a boss's own light falls on its body when it's darkest.
+const LIMELIGHT_ENERGY := 0.8
 ## What a named monster may wear on its head (PIX-255), by the name the data
 ## gives it: the dungeon sheet's piece, its middle this many world pixels
 ## under the top of the head.
@@ -81,6 +83,7 @@ var bar_at := BAR_Y
 ## Its shadow on the ground (ground_shadow, PIX-441) and a boss's glow.
 var shadow: Sprite2D
 var aura: PointLight2D
+var limelight: PointLight2D
 static var _shadows := {}
 static var _auras := {}
 
@@ -345,6 +348,15 @@ func _weigh(size: int) -> void:
 	aura.range_item_cull_mask = Lights.FLOOR
 	aura.set_meta("pulse", true)
 	foe.add_child(aura)
+	# And a light of that colour on its own body alone (Lights.OWN), in the
+	# dark (PIX-606: side on in the Blackseam's dark the Seam Warden's black
+	# armour was a smear beside a hero who showed plainly; standing in its
+	# own glow it reads from every side). Steady, its whole body in its
+	# middle: the breath is the floor's.
+	limelight = Lights.make(foe.rest_at, foe.sprite.sprite_frames.get_frame_texture(foe.sprite.animation, 0).get_width() * size * 2.0, aura_color(foe.fighter), LIMELIGHT_ENERGY)
+	limelight.range_item_cull_mask = Lights.OWN
+	foe.sprite.light_mask |= Lights.OWN
+	foe.add_child(limelight)
 
 
 ## A boss's glow `reach` world pixels either side and half that before and
@@ -626,3 +638,4 @@ func dissolve() -> void:
 	if aura != null:
 		var light := aura
 		light.create_tween().tween_method(func(energy: float) -> void: light.set_meta("energy", energy), AURA_ENERGY, 0.0, Juice.DISSOLVE_SECONDS)
+		limelight.set_meta("unlit", true)

@@ -119,6 +119,11 @@ const FLOOR := 1 << 10
 ## the shadows' bits (NightShadows.FOLK, WALLS), or a lamp's shadows would
 ## fall on the signs.
 const SIGN := 1 << 13
+## A boss's own light bit (PIX-606): its body alone answers to it, so the
+## light of its own colour that shows it in a cave's dark (EnemyDrawing's
+## limelight) lights neither the hero beside it nor the floor. Clear of the
+## shadows' bits, as the signs'.
+const OWN := 1 << 14
 
 
 ## The open air's light at `steps` on the day's wheel.

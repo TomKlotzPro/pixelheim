@@ -962,6 +962,18 @@ msgid "Your title lives on the HUD and the stat sheet - you are not 'Lv 12 Warri
 msgstr "Your title lives on the HUD and the stat sheet - you are not 'Lv 12 Warrior', you are a Champion"
 
 #: assets/data/combat.json
+msgid "%s calls - the tide pools answer!"
+msgstr "%s calls - the tide pools answer!"
+
+#: assets/data/combat.json
+msgid "%s howls - the forest answers!"
+msgstr "%s howls - the forest answers!"
+
+#: assets/data/combat.json
+msgid "%s raises its hand - the floor answers!"
+msgstr "%s raises its hand - the floor answers!"
+
+#: assets/data/combat.json
 msgid "Fafnyr rears up - the air shimmers with heat!"
 msgstr "Fafnyr rears up - the air shimmers with heat!"
 
@@ -1672,10 +1684,6 @@ msgstr "The dragon comes back - hold the square till dawn and set him free"
 #: assets/data/town.json
 msgid "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"
 msgstr "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"
-
-#: scripts/elite_brain.gd
-msgid "%s howls - the forest answers!"
-msgstr "%s howls - the forest answers!"
 
 #: scripts/inventory_screen.gd
 msgid "%s - click to take off"

@@ -570,14 +570,20 @@ static func tint_map(grid: Dictionary, size: Vector2i, regions := {}) -> ImageTe
 ## Rows [from, to) of the tint mask into `image`, a few rows a frame beside
 ## the hero (PIX-269); then the fringe's rows once every row is in, then two
 ## rings of tint_spill. The rock that burns (`burnt`, AshLand.burnt) is
-## burnt rock (PIX-308).
-static func tint_rows(image: Image, grid: Dictionary, regions: Dictionary, from: int, to: int, burnt := {}) -> void:
+## burnt rock (PIX-308). On `map_id`, a map of the Reach's plane, the ground
+## a few cells off a snowfield lies under its snow as its pines do
+## (snows_on, PIX-611: the Frostgate's white stopped on its south line, ruled
+## across the screen, on the Reach's ash and a green verge), its road
+## trodden grey as the pass's.
+static func tint_rows(image: Image, grid: Dictionary, regions: Dictionary, from: int, to: int, burnt := {}, map_id := "") -> void:
 	for y in range(from, to):
 		for x in image.get_width():
 			var cell := Vector2i(x, y)
 			if not grid.has(cell):
 				continue
 			var tile := "burnt_rock" if burnt.has(cell) else toned_as(grid[cell], regions.get(cell, ""))
+			if map_id != "" and grid[cell] not in WATERS and snows_on(map_id, cell):
+				tile = "stone" if grid[cell] == "path" else "snow"
 			if TINTS.has(tile):
 				image.set_pixelv(cell, Color(TINTS[tile], KIND_MIRE if tile in MIRES else KIND_TONE))
 

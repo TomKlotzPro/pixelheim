@@ -189,3 +189,18 @@ func test_french_keeps_one_word_and_no_bare_names() -> void:
 	assert_eq(Text.t("%s is afflicted by %s!") % [Text.t("Orc Raider"), Ailments.label("stun")], "Pillard orc : étourdissement !")
 	assert_false("messager" in Text.t("What would you put down, courier?"))
 	assert_true("Ancrez‑vous" in Text.t("Plant your feet: a crushing counter-blow."), "a no-break hyphen")
+
+
+## A French quest's title that opens on La, Le, Les or L' capitalises the
+## noun after it (PIX-614: « Le Coffre perdu » beside « Le mot de passe »),
+## as the French reader's brief says.
+func test_french_titles_capitalise_their_noun() -> void:
+	Text.apply("fr")
+	var lower: Array[String] = []
+	for quest: Dictionary in Quests.all():
+		var title := Text.t(String(quest["name"]))
+		for article: String in ["La ", "Le ", "Les ", "L'"]:
+			var first := title.substr(article.length(), 1)
+			if title.begins_with(article) and first != first.to_upper():
+				lower.append(title)
+	assert_eq(lower, [] as Array[String], "titles with a lower-case noun")

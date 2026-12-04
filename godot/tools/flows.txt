@@ -339,6 +339,15 @@ counter-buy | --map town_shop --at 8,3 --keys w,e,wait,e,wait,e | open=shop_scre
 tent-asks | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,wait,e --lang en | open=none gold=30 next=slimes plate=A night in the tent.* | town trade quest
 tent-sleeps | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,wait,e,wait,e --lang en | open=none gold=20 quill=[0-9]/[0-9]+ slept plate=(?!A night in the tent).* | town trade quest
 tin-left | --map town --town-tier 0 talk --keys e,esc | open=none next=tin | town story
+# PIX-610: pressed against Sela's tent from the south, the hero walks east
+# along its hem and on under her: its step left their body two pixels over
+# her body's foot, and they stopped dead in the corner the two make.
+tent-hem | --map town --town-tier 0 --at 45,29 --walk u,u,r,r,r | map=town cell=\(4[7-9], 28\) | town
+# Messages show at their moment or not at all (PIX-608). A night's sleep
+# clears what was said before it: Sela's « Quest accepted », set back to
+# wait by the tent's question, stood on the plate again on waking, ahead of
+# the night's own line (the dream passed with Esc).
+tent-wakes | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,wait,e,wait,e,wait,esc,wait --lang en | map=town open=none gold=20 plate=Sela takes your coin\..*You sleep in Sela's tent.* | town trade quest story
 # A message stands over the Next line, never in its place, and holds a
 # reader's time (PIX-571: the banker's two lines hid where to go next for
 # 7 s): a second after her word both show, and 5.5 s after it the plate
@@ -571,6 +580,11 @@ frozen-cave | --map icecave_lake --at 30,14 | map=icecave_lake frozen=floor 265 
 # road's grey ridges left their own and its flats scorched, and Blackiron
 # worked - every rail of its lines laid (no camp across them since
 # PIX-554), spoil, and shoring, carts, winches and ore standing at its faces.
+# PIX-611: the Frostgate's snow lies on the Reach's ground a few cells past
+# its line (it stopped dead on the line, ruled across the screen): the road
+# at the pass is trodden grey, the Reach's dirt further down untoned.
+snow-line | --map overworld --at 68,1 | map=overworld cell=\(68, 1\) tone=tone | field travel
+snow-line-past | --map overworld --at 68,9 | map=overworld cell=\(68, 9\) tone=none | field travel
 # PIX-602: the burn reads across a map's lines, so six of Blackiron's 563 rock
 # cells, by its south line, stay green as the Mirefen's rock across it does.
 ground-scorched | --map overworld --at 18,22 | map=overworld scorch=burnt8[0-9]{2},snags[2-4][0-9]{2},cinders[1-9][0-9]+,rails0,spoil0,standing0 | field
@@ -680,6 +694,9 @@ tidecaller-hint-after | --map seacave_grotto --at 23,12 hints fight kill --foe t
 # edge, and the fishing spot's cap, under the water faced, stood behind the
 # Next line. It stands at the water's side, clear of the line and the hero.
 jetty-head-cap | --map saltmere --at 31,30 --walk d --wait 0.6 --zoom play | map=saltmere cell=\(31, 31\) prompt=shown hudclash=none | field travel
+# PIX-614: the head is two planks wide since v0.423, and E on its east one
+# did nothing: both fish.
+jetty-head-east | --map saltmere --at 32,30 --walk d --keys e | map=saltmere cell=\(32, 31\) floats=.+ | field travel
 # A boss's fall leaves no words on one another (PIX-345: the Victory card
 # stood on the gold, the drops and LEVEL UP rising, LEVEL UP rose under the
 # boss bar, and the dodge, up as Saltmere's name came, was pushed down over
@@ -1052,6 +1069,9 @@ look-galleries | --map seacave_galleries | map=seacave_galleries dressed=sea:wat
 pool-passage | --map seacave --at 8,24 --walk u,u,u | map=seacave cell=\(8, 20\) pool=dry | dungeon
 pool-sliver | --map seacave --at 7,24 --walk u | map=seacave cell=\(7, 23\) pool=dry | dungeon
 pool-room | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool=wet | dungeon
+# PIX-614: heroes, bosses and slimes stood in the pools as on the floor:
+# they wade them, as the Mirefen's shallows.
+pool-wade | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool=wet wade=1 | dungeon
 look-shafts | --map shafts_gallery | map=shafts_gallery dressed=mine:.*props\d+,rail\d+ | dungeon
 look-cellars | --map cellars_crypt | map=cellars_crypt dressed=crypt:bones\d+,.*niches\d+,webs\d+ | dungeon
 look-icecave | --map icecave | map=icecave dressed=ice | dungeon
@@ -1075,8 +1095,8 @@ forage | --map overworld --day 2 --at 80,54 --walk u | cell=\(80, 53\) day=2 pat
 # the map's page writes the marsh's name though it was never walked; and
 # with the day's patches picked the line says so, and that more grows
 # tomorrow, and no mark leads to an empty spot.
-reed-lead | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --lang en | next=rebuild gather=For the board on the square: Marsh Reed.- The Sunken Marsh \(0/3\) @patch | gathering quest hud field
-reed-map | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 worldmap --lang en | next=rebuild gather=For the board on the square: Marsh Reed.- The Sunken Marsh \(0/3\) @patch named | gathering quest screen field
+reed-lead | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --lang en | next=rebuild gather=The inn and the homes, on the projects board: 150g and Marsh Reed.- The Sunken Marsh \(0/3\) @patch | gathering quest hud field
+reed-map | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 worldmap --lang en | next=rebuild gather=The inn and the homes, on the projects board: 150g and Marsh Reed.- The Sunken Marsh \(0/3\) @patch named | gathering quest screen field
 reed-none | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 picked --lang en | next=rebuild patches=none gather=Marsh Reed: all picked today, more grows tomorrow.- The Sunken Marsh \(0/3\) @none | gathering quest hud field
 # A fair first chapter (PIX-592). A wild patch answers E: beside the reed
 # the arrow leads to and facing it, the E cap stands over it, and E picks
@@ -1087,8 +1107,8 @@ reed-none | --map overworld --town-tier 0 --seen maren_tin --delivered slime_tro
 # the day's first reed (on day 3 six cells from the marsh's near camp, the
 # skeletons' now, level 3; the ghosts', level 6, deep in the west) and a
 # herb picked with E, the potion brewed and handed in.
-reed-cap | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 30,49 --keys w --lang en | cell=\(30, 49\) prompt=shown gather=For the board on the square: Marsh Reed.- The Sunken Marsh \(0/3\) @patch | gathering quest hud field
-reed-e | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 30,49 --keys w,e --lang en | cell=\(30, 49\) prompt= floats=Marsh Reed patches=14,37;21,49;45,26;[0-9,;]+ gather=For the board on the square: Marsh Reed.- The Sunken Marsh \(1/3\) @patch | gathering quest hud field
+reed-cap | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 30,49 --keys w --lang en | cell=\(30, 49\) prompt=shown gather=The inn and the homes, on the projects board: 150g and Marsh Reed.- The Sunken Marsh \(0/3\) @patch | gathering quest hud field
+reed-e | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 30,49 --keys w,e --lang en | cell=\(30, 49\) prompt= floats=Marsh Reed patches=14,37;21,49;45,26;[0-9,;]+ gather=The inn and the homes, on the projects board: 150g and Marsh Reed.- The Sunken Marsh \(1/3\) @patch | gathering quest hud field
 newcomer | --map town --town-tier 0 --day 3 newcomer --lang en | map=town newcomer=slimes hp[1-9]\d*/42 reed 22,36 lv[1-3] hp[1-9]\d*/\d+ foes lv3 herb slime_trouble herbs_for_vex | gathering quest story combat field town
 # The treasure on the ground is picked as the hero steps on it (PIX-380).
 herb-patch | --map overworld --at 56,59 --walk u --wait 0.5 | cell=\(56, 58\) floats=.+ x3 logged=0 | gathering field
@@ -1523,3 +1543,6 @@ fit-salvage-long | --load res://test/fixtures/frostweave_mage.json --map town_sm
 fit-hall-holdings | --load res://test/fixtures/frostweave_mage.json --map town_hall hall --own town_shop,town_smith overflow --lang fr | open=town_hall_screen overflow=0 | screen lang town save
 fit-workbench | --map town_house home --mode workbench overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
 fit-trophies | --map town_house home --mode trophies overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
+# PIX-614: Furnish's page stood empty and its footer offered "PgUp PgDn
+# read": the piece and the house on its page, and no read keys.
+fit-furnish | --map town_house home --mode furniture overflow --lang fr | open=home_screen overflow=0 reading= | screen lang rooms

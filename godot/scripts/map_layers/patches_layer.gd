@@ -38,7 +38,8 @@ static func _add_patch_sprite(view: MapView, cell: Vector2i) -> void:
 ## and down again, with a glint that comes and goes, so it reads as
 ## something to pick by more than its size. In the middle of `cell`, its
 ## pixels on the art's grid; still with Reduce motion but for the glint.
-static func pickup(texture: Texture2D, cell: Vector2i) -> Node2D:
+## `scale`: a quest's find lies at its icon's full size (PIX-604).
+static func pickup(texture: Texture2D, cell: Vector2i, scale := PICKUP_SCALE) -> Node2D:
 	var root := Node2D.new()
 	root.position = MapView.center(cell)
 	root.add_to_group("decor")
@@ -47,14 +48,15 @@ static func pickup(texture: Texture2D, cell: Vector2i) -> Node2D:
 	if texture != null:
 		var shadow := Sprite2D.new()
 		shadow.texture = _pickup_shadow()
-		shadow.position = Vector2(0, PICKUP_SHADOW)
+		shadow.position = Vector2(0, PICKUP_SHADOW) * scale / PICKUP_SCALE
+		shadow.scale = Vector2.ONE * scale / PICKUP_SCALE
 		shadow.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		root.add_child(shadow)
 	var sprite := Sprite2D.new()
 	sprite.name = "item"
 	sprite.texture = texture
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.scale = Vector2.ONE * PICKUP_SCALE
+	sprite.scale = Vector2.ONE * scale
 	root.add_child(sprite)
 	if not GameState.settings.reduce_motion:
 		# A whole pixel of the art up, a while, and down: its own tween,

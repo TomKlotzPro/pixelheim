@@ -112,6 +112,10 @@ const LAYOUTS := {
 	"mini/BowmanRed.png": {"attack_rows": _CASTER_ATTACKS},
 	# Two takes of each swing: down 4-5, up 6-7, right 8-9, left 10-11.
 	"mini/AssasinRed.png": {"attack_rows": {"down": 4, "up": 6, "right": 8, "left": 10}},
+	# From behind, its three-quarter back (PIX-606): Shade's straight back
+	# view is a plain grey hide with no leg, tail or eye, and Old Greymaw at
+	# twice the size, biting a hero north of it, was a featureless slab.
+	"beasts/Gray-Wolf-32x32.png": {"rows": {"down": 0, "right": 2, "up": 3, "left": 6}},
 }
 
 ## Hero sheets and attack by role: blades swing, casters strike with the

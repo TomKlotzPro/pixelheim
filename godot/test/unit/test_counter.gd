@@ -196,6 +196,27 @@ func test_leaving_the_counter_empties_the_shelf() -> void:
 	get_tree().paused = false
 
 
+## PIX-614: a deed's card said the business's name twice, its title and its
+## first line (a large line of it with Large reading text).
+func test_a_deeds_card_names_the_business_once() -> void:
+	var kept := [GameState.trade.stall_shop, GameState.world.map_id]
+	GameState.trade.stall_shop = Economy.shop_at("town_alchemist")
+	var counter: ShopScreen = ShopScreen.new()
+	add_child(counter)
+	await wait_process_frames(2)
+	# In her shop (after it opens: no world here to hint at deeds).
+	GameState.world.map_id = "town_alchemist"
+	var deeds := counter._rows_for("Buy").filter(func(row: Dictionary) -> bool: return String(row["key"]).begins_with("deed:"))
+	assert_eq(deeds.size(), 1, "Vex's deed for sale")
+	assert_eq(deeds[0]["label"], "Deed: Vex's Workshop", "the title names it")
+	assert_false("Vex's Workshop" in String(deeds[0]["detail"]), "and the card no more")
+	counter.close()
+	await wait_process_frames(2)
+	GameState.trade.stall_shop = kept[0]
+	GameState.world.map_id = kept[1]
+	get_tree().paused = false
+
+
 # ---- what's worn, compared ---------------------------------------------------------
 
 func test_the_numbers_go_up_and_down_against_whats_worn() -> void:

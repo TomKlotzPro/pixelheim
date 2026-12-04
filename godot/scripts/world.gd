@@ -311,7 +311,7 @@ func _process(delta: float) -> void:
 	var cell := Vector2i((player.position / TILE).floor())
 	# In a feature's shallows the hero wades (PIX-548): by where they stand
 	# now, an arrival in them too.
-	Wading.tread(player, player.sprite, view.data.shallows.has(cell))
+	Wading.tread(player, player.sprite, view.data.shallows.has(cell), view.data.shallows_lip)
 	if cell == player_cell:
 		return
 	# A gatehouse's door opens once the hero is in under its arch (PIX-425).
@@ -1056,6 +1056,10 @@ func hushed_build(must := false) -> bool:
 ## folk where the morning puts them - fading in. With no fades (reduced
 ## motion, a harness run) it simply happens.
 func sleep_through(then: Callable) -> void:
+	# What was said before the night is yesterday's (PIX-608: « Quest
+	# accepted », set back to wait by the tent's question, stood on the plate
+	# again on waking, ahead of the night's own line).
+	messages.clear()
 	_through_dark(func() -> void:
 		then.call()
 		folk.keep_hours(true)
