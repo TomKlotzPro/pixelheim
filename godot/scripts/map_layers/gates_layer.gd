@@ -15,6 +15,11 @@ const GATE_TORCH := [16, 17, 18, 19, 20, 21, 22, 23]
 ## blocks its cells, and a burnt bridge has no planks there. Then the ways
 ## on, and today's patches (PIX-250): a few dealt from each region's ground.
 func plan(view: MapView, slices: Slicer) -> void:
+	# What lies past each gate first, a gate a unit (PIX-616): worked out
+	# once a session from the maps (Gates.beyond), all the Reach's five in
+	# `plan_gates` were one unit of 140 ms in a browser, a new hero's first.
+	for gate: Dictionary in Gates.on(view.data.id):
+		slices.add("plan_gate_past", Gates.beyond.bind(gate))
 	slices.add("plan_gates", func() -> void: _plan_gates(view))
 
 

@@ -549,13 +549,7 @@ func _warm(left: float, fresh: bool) -> void:
 		_warming = {"id": next, "slices": _slicer()}
 		var slices: Slicer = _warming["slices"]
 		if next == PLANE:
-			# First the plane itself: where each map lies and how big, and the
-			# ridge between them.
-			for id: String in ReachPlane.maps():
-				slices.add("plan_size", ReachPlane.size_of.bind(id))
-			slices.add("plan_ridge", Seam.ridge_texture)
-			# And the ruins' stone (PIX-603), before a map that has some is drawn.
-			slices.add_each("plan_ruin_art", RuinArt.LOOKS.size(), RuinArt.draw_look)
+			plane_units(slices)
 		slices.add("plan_load", func() -> void:
 			if next == PLANE:
 				return
@@ -572,6 +566,18 @@ func _warm(left: float, fresh: bool) -> void:
 	if warmed:
 		_warmed[_warming["id"]] = true
 		_warming = {}
+
+
+## The plane itself worked out, as units on `slices`: where each map lies
+## and how big, the ridge between them, and the ruins' stone (PIX-603),
+## before a map that has some is drawn. Each is kept once worked out, so a
+## second asking costs nothing (a map of the Reach drawn ahead of a door
+## asks too, MapAhead: a hero begun on the road has walked none of it).
+static func plane_units(slices: Slicer) -> void:
+	for id: String in ReachPlane.maps():
+		slices.add("plan_size", ReachPlane.size_of.bind(id))
+	slices.add("plan_ridge", Seam.ridge_texture)
+	slices.add_each("plan_ruin_art", RuinArt.LOOKS.size(), RuinArt.draw_look)
 
 
 ## The next map of the Reach to work out ahead: those beside the hero's

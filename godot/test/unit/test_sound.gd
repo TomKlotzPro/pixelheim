@@ -125,6 +125,16 @@ func test_the_loops_readied_ahead_are_the_beds_and_the_near_sounds() -> void:
 	assert_eq(Sound.warm(), 0, "streamed, a take needs no readying")
 	Sound.samples = true
 	assert_eq(Sound.warm(), loops.size(), "as samples, every loop not yet ready")
+	# PIX-616: asked once a map is shown, they are readied one a frame, never
+	# all under a map's build (110 ms in the first door's frame). (The quiet
+	# run's driver keeps none, so here every loop is always still to ready.)
+	assert_eq(Sound.warm(1), 1, "one when one is asked")
+	Sound.warm_soon()
+	Sound._process(0.0)
+	assert_true(Sound.warming, "one a frame while any is left")
+	Sound.samples = false
+	Sound._process(0.0)
+	assert_false(Sound.warming, "and over once none is")
 	Sound.samples = were
 
 
