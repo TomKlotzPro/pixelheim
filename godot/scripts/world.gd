@@ -711,8 +711,9 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 		if _left != null:
 			_left.clear()
 		_left = view
-		view.under.visible = false
-		view.stand.visible = false
+		for root: Node2D in [view.under, view.stand]:
+			if root != null:
+				root.visible = false
 		view = null
 	arrival = _draw_map(next, arrival)
 	if staged:
