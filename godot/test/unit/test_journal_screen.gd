@@ -311,6 +311,33 @@ func test_q_closes_it() -> void:
 	assert_true(screen.is_queued_for_deletion(), "its own key closes it")
 
 
+## PIX-613: with Large reading text the list ran past its window, and the
+## Done line under the last group was out of reach of every key: the list
+## only scrolled to the chosen row. The last row takes it to its end.
+func test_the_last_row_brings_the_done_line_into_view() -> void:
+	var large: bool = GameState.settings.large_text
+	GameState.settings.large_text = true
+	# The playtest's journal: the Watchword ready, the ferry's wisp taken, four done.
+	GameState.progression.quests.clear()
+	for id: String in ["ola_catch", "ola_mermaid", "brann_goblin", "odile_letters"]:
+		GameState.progression.quests[id] = {"progress": 0, "done": true}
+	GameState.progression.quests["pike_wisp"] = {"progress": 0, "done": false}
+	GameState.progression.quests["mabel_watchword"] = {"progress": int(Quests.by_id("mabel_watchword")["objective"]["count"]), "done": false}
+	_open()
+	await wait_process_frames(3)
+	var scroll: ScrollContainer = screen.scroll
+	var done: Label = screen.find_children("*", "Label", true, false).filter(func(label: Label) -> bool: return label.text.begins_with("Done:"))[0]
+	assert_gt(scroll.get_v_scroll_bar().max_value, scroll.size.y, "the list runs past its window")
+	for i in screen.rows.size() - 1 - screen.selected:
+		_key(KEY_S)
+	await wait_process_frames(3)
+	assert_eq(screen.selected, screen.rows.size() - 1, "the last row chosen")
+	var window := scroll.get_global_rect()
+	assert_true(window.encloses(done.get_global_rect()), "the Done line in view: %s in %s" % [done.get_global_rect(), window])
+	assert_true(window.encloses(screen.cards[screen.selected]["card"].get_global_rect()), "and the row chosen")
+	GameState.settings.large_text = large
+
+
 ## PIX-567: one quest done is no "1 quests". PIX-601: a plain list in the
 ## book's order ("the latest First Catch, The Saltmere Mermaid" named the
 ## first as the latest), set apart from the last group's rows.

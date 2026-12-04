@@ -417,6 +417,10 @@ func _reveal(heading: bool) -> void:
 func _reveal_now() -> void:
 	if not is_instance_valid(scroll) or not scroll.is_inside_tree() or selected >= cards.size():
 		return
+	# The last row takes the list to its end: the notes and the Done line
+	# under it have no row of their own for a key to reach (PIX-613).
+	if selected == cards.size() - 1:
+		scroll.scroll_vertical = int(scroll.get_v_scroll_bar().max_value)
 	if _reveal_heading and cards[selected]["heading"] != null:
 		scroll.ensure_control_visible(cards[selected]["heading"])
 	scroll.ensure_control_visible(cards[selected]["card"])

@@ -193,6 +193,54 @@ func test_a_piece_heard_where_it_stands_loops_its_take() -> void:
 		assert_between(float(entry["reach"]), 2.0, 6.0, "close by: %s" % kind)
 
 
+## PIX-615: on the web a take is decoded whole in the frame it first plays
+## (the coast's bed was 16 ms of the walk into Saltmere's hand-over), so the
+## place past a line has its takes made ready as its map is drawn: decoded
+## a few seconds a unit into plain sound that is the same sound, the bed's
+## loop with it, then played from then on. The desktop streams: nothing.
+func test_a_place_past_the_line_is_made_ready_a_unit_at_a_time() -> void:
+	var take := "ambience/bed_wind"
+	var path := "res://assets/audio/%s.wav" % take
+	var saved: Dictionary = Sound._paid
+	var kept: Variant = Sound._streams.get(path)
+	Sound._paid = {"amb_coast": [take]}
+	var slices := Slicer.new()
+	Sound.warm_place("coast", slices, false)
+	assert_true(slices.done(), "the desktop streams its ambience: nothing to do")
+	Sound.warm_place("forest_day", slices, true)
+	assert_true(slices.done(), "a place without the packs' takes: nothing either")
+	Sound.warm_place("coast", slices, true)
+	var source := Sound._stream(path)
+	var total := roundi(source.get_length() * source.mix_rate)
+	assert_eq(slices.left(), ceili(total / float(Sound.PLAIN_FRAMES)) + 2, "a few seconds a unit, put together, then handed over")
+	assert_eq(Sound._take(take), source, "the take as it was until it's ready")
+	slices.finish()
+	var made := Sound._take(take)
+	assert_ne(made, source, "the plain take plays from then on")
+	assert_eq(made.format, AudioStreamWAV.FORMAT_16_BITS)
+	assert_eq(made.mix_rate, source.mix_rate)
+	assert_eq(made.loop_mode, AudioStreamWAV.LOOP_FORWARD, "a bed loops, as set_bed plays it")
+	assert_eq(made.loop_end, total)
+	assert_eq(made.data.size(), total * 2, "every frame, mono 16-bit")
+	# The same sound, across the units' joins too.
+	var playback := source.instantiate_playback()
+	playback.start(0.0)
+	var frames := playback.mix_audio(AudioServer.get_mix_rate() / source.mix_rate, total)
+	var off := 0
+	var loudest := 0.0
+	for i in range(0, total, 37):
+		loudest = maxf(loudest, absf(frames[i].x))
+		if absf(made.data.decode_s16(i * 2) / 32767.0 - frames[i].x) > 0.001:
+			off += 1
+	assert_eq(off, 0, "frames that differ from the take's own")
+	assert_gt(loudest, 0.01, "and a sound, not silence")
+	Sound._paid = saved
+	if kept == null:
+		Sound._streams.erase(path)
+	else:
+		Sound._streams[path] = kept
+
+
 ## PIX-413's review: Sound outlives the world it leaves, so back at the
 ## title the last place's bed and birds go quiet.
 func test_the_title_hushes_the_last_place() -> void:
