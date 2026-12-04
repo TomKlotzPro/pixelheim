@@ -85,6 +85,8 @@ static var _logo_font: FontFile
 static var _pixel: FontFile
 ## Nunito's cuts by weight and size ("bold big"), each with its trim.
 static var _type: Dictionary[String, Font] = {}
+## Nunito's two weights as set to draw (_smooth_font), bold or not.
+static var _faces: Dictionary[bool, FontFile] = {}
 
 ## GegX's UI kit (PIX-385): its pieces by UiStyle's names, and where the
 ## private art installs them (scripts/fetch-private-art.sh).
@@ -319,14 +321,20 @@ static func _cut(bold: bool, big: bool) -> Font:
 
 ## A Nunito file set to draw smooth on the pixel grid: grey, light hinting,
 ## whole pixels; the arrows it lacks drawn by the pixel face of its weight.
+## Set once a weight (PIX-603): its fallbacks given again, each cut's first
+## use (the big bold of a place's card, at a line between two maps) had every
+## label in the face shaped and laid out anew in that frame, 7.5 ms of the
+## web's hand-over and most of the frame after.
 static func _smooth_font(bold: bool) -> FontFile:
-	var font: FontFile = load("res://assets/fonts/Nunito-Bold.ttf" if bold else "res://assets/fonts/Nunito-Regular.ttf")
-	font.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
-	font.hinting = TextServer.HINTING_LIGHT
-	font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-	var pixel := pixel_font() if bold else _pixel_font(load("res://assets/fonts/PixeloidSans.ttf"), BODY_PX)
-	font.fallbacks = [pixel] as Array[Font]
-	return font
+	if not _faces.has(bold):
+		var font: FontFile = load("res://assets/fonts/Nunito-Bold.ttf" if bold else "res://assets/fonts/Nunito-Regular.ttf")
+		font.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
+		font.hinting = TextServer.HINTING_LIGHT
+		font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+		var pixel := pixel_font() if bold else _pixel_font(load("res://assets/fonts/PixeloidSans.ttf"), BODY_PX)
+		font.fallbacks = [pixel] as Array[Font]
+		_faces[bold] = font
+	return _faces[bold]
 
 
 ## Pixeloid Sans Bold at its own 9 px, scaled whole (PIX-533): the

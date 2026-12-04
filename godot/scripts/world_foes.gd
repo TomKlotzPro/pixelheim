@@ -245,12 +245,16 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 
 ## The packs of a map walked into over a line (One Reach, PIX-269): they
 ## come where the hero can't see them, as they would on the hour's look,
-## but one a frame, so the frame the hero crossed in doesn't make them all.
-var _coming := false
+## but one a frame, so the frame the hero crossed in doesn't make them all:
+## from COME_AFTER frames on (PIX-603: the first pack, made in the crossing's
+## own frame, was 5.7 ms of the web's 16), the frame after the folk's first
+## come (Folk.come_in). `_coming` counts down to 1, the packs coming.
+const COME_AFTER := 3
+var _coming := 0
 
 
 func come_in() -> void:
-	_coming = true
+	_coming = COME_AFTER
 
 
 ## The words over the foes, one pass a frame (Tom's playtest: two foes side
@@ -283,8 +287,10 @@ static func seen_feet(seen: Array, hero: Vector2) -> Array[Vector2]:
 func _process(_delta: float) -> void:
 	if world == null or world.player == null:
 		return
-	if _coming:
-		_coming = world.map != null and keep_hours(false, 1) > 0
+	if _coming > 1:
+		_coming -= 1
+	elif _coming == 1 and (world.map == null or keep_hours(false, 1) == 0):
+		_coming = 0
 	var shown: Array = []
 	# Foes well off the screen rest, and wake as its edge nears (PIX-360):
 	# the whole screen, the world showing beside the dock too.

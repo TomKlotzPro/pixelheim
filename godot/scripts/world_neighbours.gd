@@ -554,6 +554,8 @@ func _warm(left: float, fresh: bool) -> void:
 			for id: String in ReachPlane.maps():
 				slices.add("plan_size", ReachPlane.size_of.bind(id))
 			slices.add("plan_ridge", Seam.ridge_texture)
+			# And the ruins' stone (PIX-603), before a map that has some is drawn.
+			slices.add_each("plan_ruin_art", RuinArt.LOOKS.size(), RuinArt.draw_look)
 		slices.add("plan_load", func() -> void:
 			if next == PLANE:
 				return

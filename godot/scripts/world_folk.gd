@@ -9,8 +9,15 @@ extends Node
 var world: World
 
 
-## Villagers who live on this map now: tier-gated townsfolk and recruits.
+## Villagers who live on this map now, each made and stood there.
 func spawn_for(data: MapData) -> void:
+	_arriving.clear()
+	for npc: Dictionary in folk_of(data):
+		_stand(npc)
+
+
+## Who lives on this map now: tier-gated townsfolk and recruits.
+func folk_of(data: MapData) -> Array:
 	var settlers := GameState.settlement.settlers
 	var folk := Npcs.on_map(data.id, GameState.settlement.town_tier, settlers, Town.done_projects(GameState.settlement), Relics.gate_open(GameState.progression), Letters.tin_waits(GameState.progression), beats())
 	# Morvax where the story has him (PIX-253 step 10): by the fountain
@@ -33,19 +40,24 @@ func spawn_for(data: MapData) -> void:
 		folk.append(barker)
 	# Someone out from the village to see a healed lamp (PIX-324).
 	folk.append_array(Lamps.visitors(Lamps.now(data.id), Gathering.day_of(GameState.world.steps)))
-	for npc: Dictionary in folk:
-		var villager := preload("res://scripts/npc.gd").new()
-		villager.world = world
-		villager.data = npc
-		# Home before they enter the world (PIX-253 step 10): a villager is
-		# a body synced to physics, which takes its first place as it enters
-		# the tree and holds it until physics runs - and the ending's tour
-		# holds the world the moment the town is drawn, so everyone stood at
-		# the map's corner through it (Morvax's bench empty).
-		villager.position = MapView.center(Vector2i(int(npc["x"]), int(npc["y"])))
-		villager.add_to_group("decor")
-		villager.add_to_group("npcs")
-		world.actors.add_child(villager)
+	return folk
+
+
+## The villager `npc` (folk_of) made and stood at home.
+func _stand(npc: Dictionary) -> Npc:
+	var villager: Npc = preload("res://scripts/npc.gd").new()
+	villager.world = world
+	villager.data = npc
+	# Home before they enter the world (PIX-253 step 10): a villager is
+	# a body synced to physics, which takes its first place as it enters
+	# the tree and holds it until physics runs - and the ending's tour
+	# holds the world the moment the town is drawn, so everyone stood at
+	# the map's corner through it (Morvax's bench empty).
+	villager.position = MapView.center(Vector2i(int(npc["x"]), int(npc["y"])))
+	villager.add_to_group("decor")
+	villager.add_to_group("npcs")
+	world.actors.add_child(villager)
+	return villager
 
 
 ## Whether a villager's `linesWhen` condition holds for this hero (PIX-443).
@@ -56,25 +68,35 @@ func beats() -> Callable:
 ## The folk of a map walked into over a line (One Reach, PIX-269): where
 ## the hour puts them, each in sight `coming` into it (fading in) - two
 ## frames on, as making them is a few milliseconds the crossing's own frame
-## can do without.
+## can do without, and COME_A_FRAME of them a frame (PIX-603: Saltmere's all
+## at once were some 12 ms of a browser's frame, each new face dyed as it is
+## made), each lot where the hour puts it before it is drawn.
+const COME_A_FRAME := 3
 var _coming := 0
 var _come: Callable
+## Those of the map walked into still to be made (folk_of).
+var _arriving: Array = []
 
 
 func come_in(coming: Callable) -> void:
 	_come = coming
 	_coming = 2
+	_arriving.clear()
 
 
 func _process(_delta: float) -> void:
-	if _coming <= 0:
+	if _coming > 0:
+		_coming -= 1
+		if _coming > 0 or world.map == null:
+			return
+		_arriving = folk_of(world.map)
+	elif _arriving.is_empty():
 		return
-	_coming -= 1
-	if _coming > 0 or world.map == null:
-		return
-	spawn_for(world.map)
+	var came: Array[Npc] = []
+	for i in mini(COME_A_FRAME, _arriving.size()):
+		came.append(_stand(_arriving.pop_front()))
 	keep_hours(true)
-	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+	for villager: Npc in came:
 		_come.call(villager)
 
 
