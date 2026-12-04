@@ -119,6 +119,8 @@ static func _reboot(tree: SceneTree) -> void:
 	Lamps._counted = {}
 	InventoryState._uid_counter = 0
 	Dissolve.held_at = -1.0
+	# A launch warms its shaders over its first frames: each flow's too.
+	ShaderWarm.done = false
 	preload("res://scripts/title_screen.gd")._risen = false
 	preload("res://scripts/options_screen.gd").back_at = -1
 	Controls.pad = false

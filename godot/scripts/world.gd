@@ -618,6 +618,8 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 		hud.hint("dodge")
 	respawn_check = 0.0
 	soundscape.refresh()
+	# The long loops made ready under this build, not as each is first heard.
+	Sound.warm()
 	# Through a door that dissolves, the old picture is already fading out
 	# over this one; otherwise (a dungeon's floors, waking at the inn, the
 	# story's moments, a map drawn again) the new map comes in from the dark.
@@ -960,6 +962,8 @@ func _spawn_player() -> void:
 	lights.world = self
 	add_child(lights)
 	lights.give_lantern(player)
+	# The shaders compiled a frame each from the start, not as each is first seen.
+	add_child(ShaderWarm.new())
 	atmosphere = preload("res://scripts/atmosphere.gd").new()
 	atmosphere.world = self
 	add_child(atmosphere)

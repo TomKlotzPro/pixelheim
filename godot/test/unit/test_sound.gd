@@ -99,6 +99,35 @@ func test_extras_and_beds_take_only_what_exists() -> void:
 	assert_eq(Sound.extras, [] as Array[String])
 
 
+## The stutters a player feels (2026-12-04): the long loops are readied
+## under a build, not at their first play: every place's bed and every sound
+## heard near, as it plays (looping whole), each once; nothing where sounds
+## stream (the desktop).
+func test_the_loops_readied_ahead_are_the_beds_and_the_near_sounds() -> void:
+	var doc: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string(DOC))
+	var loops := Sound.loops()
+	var paths := loops.map(func(stream: AudioStreamWAV) -> String: return stream.resource_path)
+	var events: Array = doc["near"].values().map(func(near: Dictionary) -> String: return near["event"])
+	for place: String in doc["places"]:
+		events.append(String(doc["places"][place].get("bed", "")))
+	for event: String in events:
+		var takes := Sound.takes_of(event)
+		if not takes.is_empty():
+			assert_has(paths, "res://assets/audio/%s.wav" % takes[0], event)
+	for bed: String in doc["beds"]:
+		assert_has(paths, "res://assets/audio/ambience/bed_%s.wav" % bed)
+	for stream in loops:
+		assert_eq(stream.loop_mode, AudioStreamWAV.LOOP_FORWARD, stream.resource_path)
+		assert_gt(stream.loop_end, 0, stream.resource_path)
+		assert_eq(paths.count(stream.resource_path), 1, stream.resource_path)
+	var were := Sound.samples
+	Sound.samples = false
+	assert_eq(Sound.warm(), 0, "streamed, a take needs no readying")
+	Sound.samples = true
+	assert_eq(Sound.warm(), loops.size(), "as samples, every loop not yet ready")
+	Sound.samples = were
+
+
 ## PIX-413: a place's own bed from the packs stands in for the game's wind
 ## or silence under it; never for the rain, never while it's hushed, and
 ## without the packs the game's own as before.

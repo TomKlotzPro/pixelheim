@@ -198,6 +198,9 @@ var ducked := 0.0
 var _duck: Tween
 ## Whether a change of place hushes the music first (`hush`): the web's.
 var hushes_builds := OS.has_feature("web")
+## Whether a sound plays as a sample, made ready whole at its first play
+## (the web's default), not streamed: then `warm` readies the long ones ahead.
+var samples := int(ProjectSettings.get_setting_with_override("audio/general/default_playback_type")) == 1
 ## The dB the music is hushed by now, and how long it stays hushed.
 var hushed := 0.0
 var _hush_left := 0.0
@@ -1091,6 +1094,43 @@ func set_bed(name: String, hushed := false) -> void:
 		_bed.play()
 	)
 	_bed_fade.tween_property(_bed, "volume_db", level, FADE_S * 3)
+
+
+## The long loops made ready before they are first heard: played as a sample
+## (the web), a take is decoded whole in the frame of its first play, about
+## 0.25 ms a second of it there (the river's 43.5 s bed some 10 ms: a frame
+## of 21-25 ms on the walk, once a take a session; perf.md). World calls it
+## under each map it builds, behind the door's held picture or the loading
+## one: 110 ms the first time the takes are there, then nothing is left to
+## do. How many it readied.
+func warm() -> int:
+	if not samples or released:
+		return 0
+	var readied := 0
+	for stream in loops():
+		if not AudioServer.is_stream_registered_as_sample(stream):
+			AudioServer.register_stream_as_sample(stream)
+			readied += 1
+	return readied
+
+
+## Every loop a place can play, as it plays it: the places' beds and the
+## sounds heard near (the packs' takes, where they have landed) and the
+## game's own beds.
+func loops() -> Array[AudioStreamWAV]:
+	var events := {}
+	for id: String in _doc["places"]:
+		events[String(_doc["places"][id].get("bed", ""))] = true
+	for kind: String in _doc["near"]:
+		events[String(_doc["near"][kind]["event"])] = true
+	var found: Array[AudioStreamWAV] = []
+	for event: String in events:
+		var takes := takes_of(event)
+		if not takes.is_empty():
+			found.append(_looped(_take(String(takes[0]))))
+	for own: String in _doc["beds"]:
+		found.append(_looped(_stream("res://assets/audio/ambience/bed_%s.wav" % own)))
+	return found
 
 
 ## `stream` looping whole, end to start, as a bed plays.
