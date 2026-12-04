@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.431.0",
+      "date": "2026-12-04",
+      "codename": "Market Day",
+      "notes": [
+        "Every seventh day is market day in Pixelheim: visiting stalls fill the square, each with something sold nowhere else, and Barker Jory cries it; the mayor and the journal say so the day before",
+        "The village talks about what you did: a boss felled, a side story's answer, a project built, a lamp lit, a fall in the marsh, Lantern Night, a ring toss won",
+        "Fishing has a bite: the float sits, then dips, and E on the dip lands the catch; every catch has a size and every spot keeps its record in the courier's book",
+        "Gear with a quirk: a whole set changes how you fight, an epic piece rolls a quirk of its own, and every named piece carries one"
+      ]
+    },
+    {
       "version": "0.430.0",
       "date": "2026-12-04",
       "codename": "No More Catches",

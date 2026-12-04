@@ -3921,6 +3921,10 @@ msgid "Every screen keeps its title and its keys in the same places, with leavin
 msgstr "Chaque écran garde son titre et ses touches aux mêmes endroits, la sortie toujours en dernier avec Échap fermer, et les touches des boutons s'affichent sur des touches de clavier au lieu d'être écrites"
 
 #: assets/data/changelog.json
+msgid "Every seventh day is market day in Pixelheim: visiting stalls fill the square, each with something sold nowhere else, and Barker Jory cries it; the mayor and the journal say so the day before"
+msgstr "Tous les sept jours, c'est jour de marché à Pixelheim : des étals de passage remplissent la place, chacun avec quelque chose qu'on ne trouve nulle part ailleurs, et Jory le bonimenteur l'annonce ; le maire et le journal le disent la veille"
+
+#: assets/data/changelog.json
 msgid "Every skill branch grew a tier-3 capstone: 12 nodes per role, from Skullsplitter to Divine Word"
 msgstr "Chaque branche de compétences a gagné un aboutissement de palier 3 : 12 nœuds par rôle, de Fend-crâne à Parole divine"
 
@@ -4157,6 +4161,10 @@ msgid "First-time tips are now one short line at the bottom left, where the batt
 msgstr "Les astuces de découverte tiennent désormais en une courte ligne en bas à gauche, à la place du journal de combat, au lieu d'une grande boîte par-dessus la vue, et elles attendent derrière les autres messages pour ne jamais s'afficher à deux"
 
 #: assets/data/changelog.json
+msgid "Fishing has a bite: the float sits, then dips, and E on the dip lands the catch; every catch has a size and every spot keeps its record in the courier's book"
+msgstr "La pêche a sa touche : le flotteur attend, puis plonge, et E au bon moment ramène la prise ; chaque prise a sa taille et chaque coin garde son record dans le carnet du coursier"
+
+#: assets/data/changelog.json
 msgid "Five Halls"
 msgstr "Cinq demeures"
 
@@ -4367,6 +4375,10 @@ msgstr "DE L'OR QUI SERT : dès Forge 8, Hilda forge au-delà du plafond, jusq
 #: assets/data/changelog.json
 msgid "GREYHOLD: a new road leaves the east edge of the Ash Fields for Oskar's old fort on its hill - breached walls, a stone yard, his statue, and the keep where turncoats in red cloaks have made themselves at home"
 msgstr "GREYHOLD : une nouvelle route part de la lisière est des Champs de Cendres vers le vieux fort d'Oskar sur sa colline - murailles éventrées, une cour de pierre, sa statue, et le donjon où des renégats en capes rouges ont pris leurs aises"
+
+#: assets/data/changelog.json
+msgid "Gear with a quirk: a whole set changes how you fight, an epic piece rolls a quirk of its own, and every named piece carries one"
+msgstr "Des équipements avec un trait : un ensemble complet change votre façon de combattre, une pièce épique tire son propre trait, et chaque pièce nommée en porte un"
 
 #: assets/data/changelog.json
 msgid "Glow"
@@ -8373,6 +8385,10 @@ msgid "The village stopped being rectangles: shingled roof courses, rounded buil
 msgstr "Le village n'est plus fait de rectangles : rangs de bardeaux sur les toits, angles de bâtiments arrondis et cheminées aux volutes de fumée - des formes, pas des carrés"
 
 #: assets/data/changelog.json
+msgid "The village talks about what you did: a boss felled, a side story's answer, a project built, a lamp lit, a fall in the marsh, Lantern Night, a ring toss won"
+msgstr "Le village parle de ce que vous avez fait : un boss vaincu, la réponse d'une histoire, un chantier bâti, une lanterne allumée, une chute dans le marais, la Nuit des Lanternes, un lancer d'anneaux gagné"
+
+#: assets/data/changelog.json
 msgid "The village works describe the chosen work first"
 msgstr "Les chantiers du village décrivent d'abord le chantier choisi"
 
@@ -12054,7 +12070,7 @@ msgstr "Dagny"
 
 #: assets/data/npcs.json
 msgid "Did the marsh get you? It got my boot once. It's still got it. Did you see my boot?"
-msgstr "Le marais t'a eu ? Il m'a pris une botte, une fois. Il l'a toujours. T'as vu ma botte ?"
+msgstr "Le marais a eu ta peau ? Il m'a pris une botte, une fois. Il l'a toujours. T'as vu ma botte ?"
 
 #: assets/data/npcs.json
 msgid "Did you hear? {settler} is one of us now."
@@ -12678,7 +12694,7 @@ msgstr "Cette lanterne sur la route m'a coûté une bonne nuit noire de travail.
 
 #: assets/data/npcs.json
 msgid "The Mirefen had you? I patched up its bites for years. Sit still. It always looks worse than it is. Mostly."
-msgstr "Les Marais de Fange vous ont eu ? J'ai soigné leurs morsures pendant des années. Ne bougez pas. C'est toujours moins grave que ça en a l'air. En général."
+msgstr "Les Marais de Fange ont eu raison de vous ? J'ai soigné leurs morsures pendant des années. Ne bougez pas. C'est toujours moins grave que ça en a l'air. En général."
 
 #: assets/data/npcs.json
 msgid "The Seam Warden's down and the shafts are quiet. Hilda gets the first cart from the deep seam. She might smile."
@@ -12758,7 +12774,7 @@ msgstr "La recette de l'élixir ? Un de chaque, mon enfant. La nature aime les
 
 #: assets/data/npcs.json
 msgid "The fog had you, did it? Should've taken the ferry. Nobody ever takes the ferry."
-msgstr "Le brouillard vous a eu, hein ? Fallait prendre le bac. Personne ne prend jamais le bac."
+msgstr "Le brouillard a eu raison de vous, hein ? Fallait prendre le bac. Personne ne prend jamais le bac."
 
 #: assets/data/npcs.json
 msgid "The fog's thick tonight. It's thick every night. A man could use a light."
@@ -12866,7 +12882,7 @@ msgstr "Leur capitaine trône sur la plage nord-est, à compter ce qui n'est pas
 
 #: assets/data/npcs.json
 msgid "There was an answer in the oak. Whoever he is, she says, he's hopeless, and she likes him. ...Him. Whoever he is."
-msgstr "Il y avait une réponse dans le chêne. Qui qu'il soit, il est sans espoir, et elle l'aime bien. …Lui. Qui qu'il soit."
+msgstr "Il y avait une réponse dans le chêne. Qui qu'il soit, dit-elle, il est sans espoir, et elle l'aime bien. …Lui. Qui qu'il soit."
 
 #: assets/data/npcs.json
 msgid "There's a tree in the Deepwood with a door, and someone inside said \"Not today\". I'll knock every day till it's today."

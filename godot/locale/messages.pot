@@ -3921,6 +3921,10 @@ msgid "Every screen keeps its title and its keys in the same places, with leavin
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every seventh day is market day in Pixelheim: visiting stalls fill the square, each with something sold nowhere else, and Barker Jory cries it; the mayor and the journal say so the day before"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every skill branch grew a tier-3 capstone: 12 nodes per role, from Skullsplitter to Divine Word"
 msgstr ""
 
@@ -4157,6 +4161,10 @@ msgid "First-time tips are now one short line at the bottom left, where the batt
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Fishing has a bite: the float sits, then dips, and E on the dip lands the catch; every catch has a size and every spot keeps its record in the courier's book"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Five Halls"
 msgstr ""
 
@@ -4366,6 +4374,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "GREYHOLD: a new road leaves the east edge of the Ash Fields for Oskar's old fort on its hill - breached walls, a stone yard, his statue, and the keep where turncoats in red cloaks have made themselves at home"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Gear with a quirk: a whole set changes how you fight, an epic piece rolls a quirk of its own, and every named piece carries one"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8370,6 +8382,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The village stopped being rectangles: shingled roof courses, rounded building corners, and chimneys with smoke wisps - form, not squares"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The village talks about what you did: a boss felled, a side story's answer, a project built, a lamp lit, a fall in the marsh, Lantern Night, a ring toss won"
 msgstr ""
 
 #: assets/data/changelog.json
