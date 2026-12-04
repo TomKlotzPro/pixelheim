@@ -1,0 +1,4 @@
+# The wayside moments' report field (PIX-625): `field | says`, as the
+# core's (scripts/harness_report.txt), which it joins after its head, by
+# name; its function is `field_wayside(report)` in feature.gd.
+wayside | today's wayside moment and where it stands (today:pip_frog@overworld:32,34, or today:none), its someone on this map waiting or done (here:pip_frog:waits), the prop drawn beside them (prop:frog, with clash when the map's own dressing stood there), and the moments done by day (done:pip_frog@5) (PIX-625)

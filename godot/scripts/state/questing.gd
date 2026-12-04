@@ -377,6 +377,42 @@ func choose(quest_id: String, option_id: String) -> String:
 	return done + ("\n" + level_line if level_line != "" else "")
 
 
+## The hero's answer to a wayside moment (PIX-625, WaysideMoments) on
+## `map_id`: what the option pays (gold, XP, a thing, the courier's book
+## stamped on that place's page if it wasn't), the moment kept as done today,
+## and news for the village when it is some. Returns the plate's line, ""
+## when it was done already.
+func wayside(moment_id: String, option_id: String, map_id: String) -> String:
+	var moment := WaysideMoments.moment(moment_id)
+	var option := WaysideMoments.option(moment, option_id)
+	if option.is_empty() or owner.world.wayside.has(moment_id):
+		return ""
+	owner.world.wayside[moment_id] = Gathering.day_of(owner.world.steps)
+	if moment.get("news", false):
+		owner.last_deed = {"kind": "wayside", "of": moment_id}
+	var reward: Dictionary = option["reward"]
+	var paid: Array[String] = []
+	var gold := owner.pack.earn(int(reward.get("gold", 0)))
+	if gold > 0:
+		paid.append("+" + Text.t("%d gold") % gold)
+	var level_line := owner.spoils.earn_xp(int(reward.get("xp", 0)))
+	if int(reward.get("xp", 0)) > 0:
+		paid.append("+" + Text.t("%d XP") % int(reward["xp"]))
+	if reward.has("itemId"):
+		owner.pack.add_item(reward["itemId"])
+		paid.append(Catalog.item_name(reward["itemId"]))
+	var place := Post.place_of(map_id) if reward.get("stamp", false) else ""
+	var stamped := ""
+	if place != "" and not owner.post.stamps.has(place):
+		owner.post.stamps[place] = Gathering.day_of(owner.world.steps)
+		stamped = Text.t("New postmark: %s.") % Text.mid(Catalog.place_name(place))
+	owner.pack_changed()
+	owner.save_now()
+	var said := Text.t("By the wayside: %s.") % ", ".join(paid) if not paid.is_empty() else ""
+	said = (said + " " + stamped).strip_edges()
+	return said + ("\n" + level_line if level_line != "" else "")
+
+
 ## An escort under way (PIX-192): {quest, def} for a taken escort quest
 ## whose wagon hasn't come down yet, {} otherwise.
 func escort_due() -> Dictionary:
