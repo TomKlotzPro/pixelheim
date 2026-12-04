@@ -51,6 +51,9 @@ static func cover(tree: SceneTree, rise: float) -> Loading:
 	var flags := HarnessFlags.given()
 	if flags.has("--screenshot") and not flags.has("play"):
 		return null
+	# One at a time: a second, never found, would never lift.
+	if over(tree) != null:
+		return over(tree)
 	var layer := CanvasLayer.new()
 	layer.name = COVER
 	layer.layer = LAYER

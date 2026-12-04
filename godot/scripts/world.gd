@@ -177,7 +177,6 @@ func _ready() -> void:
 		await _draw_first(arrival)
 	await go(map, arrival, Passage.CUT)
 	if cover != null:
-		_covered = false
 		_passing = false
 		cover.lift()
 	# The title greets a launch (not a slot switch or a reload, and not the harness).
@@ -578,7 +577,7 @@ func _ahead_whole() -> void:
 
 ## The first map of a world started over, drawn ahead under Loading's dark
 ## with the world held still: it has no map to live on yet. Held and
-## covered still as it returns: the arrival ends both (_enter_map, _ready).
+## covered still as it returns: the arrival ends both (_enter_map).
 func _draw_first(arrival: Vector2i) -> void:
 	_draw_ahead(map, arrival)
 	_passing = true
@@ -593,9 +592,9 @@ func _draw_first(arrival: Vector2i) -> void:
 var _left: MapView
 
 
-## Whether something covers the whole screen while the hero arrives (a
-## dissolve's held picture, a door's dark, Loading's): then the arrival
-## takes its three frames (_enter_map).
+## Whether something covers the whole screen for the arrival about to come
+## (a dissolve's held picture, a door's dark, Loading's): that arrival takes
+## it and its three frames (_enter_map).
 var _covered := false
 
 
@@ -637,12 +636,7 @@ func set_scene(place: MapData) -> void:
 ## The hero's map drawn for this visit (MapView) at `arrival`; the cell they
 ## arrive on, the map's spawn when that one is built over now.
 func _draw_map(next: MapData, arrival: Vector2i) -> Vector2i:
-	if view != null and _covered:
-		# Hidden under the new one, and taken down a frame on (_enter_map).
-		_left = view
-		view.under.visible = false
-		view.stand.visible = false
-	elif view != null:
+	if view != null:
 		view.clear()
 	if _ahead != null and _ahead.view.data == next:
 		# Drawn ahead of the door (PIX-616): shown in the old one's place.
@@ -681,6 +675,9 @@ func _drop_ahead() -> void:
 ## arrival sets off (the save, the name, the story), the story's part in
 ## one frame with the foes' as it always was.
 func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
+	# The cover is this arrival's alone, whatever is asked while it waits.
+	var staged := _covered
+	_covered = false
 	var changing := view != null
 	var leaving := Passage.does(how, Passage.FOES)
 	if changing and Passage.does(how, Passage.SOUND):
@@ -709,8 +706,16 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 		if leaving or node != stage.escort:
 			node.queue_free()
 	var asked := arrival
+	if staged and view != null:
+		# Hidden under the new one, and taken down a frame on.
+		if _left != null:
+			_left.clear()
+		_left = view
+		view.under.visible = false
+		view.stand.visible = false
+		view = null
 	arrival = _draw_map(next, arrival)
-	if _covered:
+	if staged:
 		await _held_frame()
 	folk.spawn_for(next)
 	# Stood on the arrival and the camera cut there; a map drawn again
@@ -724,7 +729,7 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 	last_player_position = player.position
 	player_cell = arrival
 	GameState.move_to(next, arrival, player.facing)
-	if _covered:
+	if staged:
 		if _left != null:
 			_left.clear()
 			_left = null
@@ -773,7 +778,7 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 	# story's moments, a map drawn again) the new map comes in from the dark.
 	if changing and Passage.does(how, Passage.FADE):
 		_fade_in()
-	if _covered:
+	if staged:
 		process_mode = Node.PROCESS_MODE_INHERIT
 
 
