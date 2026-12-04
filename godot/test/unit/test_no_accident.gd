@@ -134,6 +134,19 @@ func test_an_empty_ledger_offers_only_esc() -> void:
 	assert_string_contains(bank._footer(), "choose", "a list to choose from says so")
 
 
+## PIX-614: a cost the hero can pay stood in red, the colour of "Short by".
+func test_a_payable_cost_is_in_ink() -> void:
+	var kept := GameState.pack.gold
+	GameState.pack.gold = 20000
+	var bank: LedgerScreen = BankScreen.new()
+	add_child_autofree(bank)
+	var costs := bank.list.find_children("*", "Label", true, false).filter(func(label: Label) -> bool: return label.text.ends_with("g"))
+	assert_false(costs.is_empty(), "the bank's costs")
+	for cost: Label in costs:
+		assert_eq(cost.get_theme_color("font_color"), UiStyle.INK, "%s in ink" % cost.text)
+	GameState.pack.gold = kept
+
+
 func test_morvaxs_question_waits_for_an_arrow() -> void:
 	var ask: Screen = ThroneScreen.new()
 	add_child_autofree(ask)

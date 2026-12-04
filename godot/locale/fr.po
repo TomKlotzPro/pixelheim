@@ -18329,6 +18329,14 @@ msgid "%dg deposited, %dg earned so far (at most %dg)."
 msgstr "Dépôt : %d o, gains : %d o jusqu'ici (%d o au plus)."
 
 #: scripts/bank_screen.gd
+msgid "%s: expanded"
+msgstr "%s : agrandi"
+
+#: scripts/bank_screen.gd
+msgid "%s: not yet"
+msgstr "%s : pas encore"
+
+#: scripts/bank_screen.gd
 msgid "Already expanded."
 msgstr "Déjà agrandi."
 
@@ -18397,8 +18405,8 @@ msgid "Nothing to withdraw."
 msgstr "Rien à retirer."
 
 #: scripts/bank_screen.gd
-msgid "On the road: %dg staked, back in %d steps."
-msgstr "En route : mise de %d o, retour dans %d pas."
+msgid "On the road: %dg staked, back by %s."
+msgstr "En route : mise de %d o, de retour à %s."
 
 #: scripts/bank_screen.gd
 msgid "Own a business first: buy its deed from the keeper."
@@ -18917,6 +18925,10 @@ msgid "Furnish"
 msgstr "Meubler"
 
 #: scripts/home_screen.gd
+msgid "In your house: %s."
+msgstr "Dans votre maison : %s."
+
+#: scripts/home_screen.gd
 msgid "It takes two."
 msgstr "Il en faut deux."
 
@@ -18931,6 +18943,10 @@ msgstr "Il manque des matériaux ou du savoir-faire."
 #: scripts/home_screen.gd
 msgid "Not possible right now."
 msgstr "Impossible pour l'instant."
+
+#: scripts/home_screen.gd
+msgid "Nothing placed in your house yet."
+msgstr "Rien n'est encore placé dans votre maison."
 
 #: scripts/home_screen.gd
 msgid "Nothing to do here yet."
@@ -20193,14 +20209,6 @@ msgid "%d junk"
 msgstr "%d en camelote"
 
 #: scripts/shop_screen.gd
-msgid "%s\nA bigger house: its new rooms wait the next time you walk in."
-msgstr "%s\nUne maison plus grande : ses nouvelles pièces vous attendent à votre prochaine visite."
-
-#: scripts/shop_screen.gd
-msgid "%s\nOwn this business: its till fills with %d gold a day, and you pay a tenth less here."
-msgstr "%s\nPossédez ce commerce : sa caisse se remplit de %d pièces d'or par jour, et vous payez un dixième de moins ici."
-
-#: scripts/shop_screen.gd
 msgid "%s hands you the till: +%d gold."
 msgstr "%s vous remet la caisse : +%d or."
 
@@ -20211,6 +20219,10 @@ msgstr "%s niveau %d"
 #: scripts/shop_screen.gd
 msgid "+ gem"
 msgstr "+ gemme"
+
+#: scripts/shop_screen.gd
+msgid "A bigger house: its new rooms wait the next time you walk in."
+msgstr "Une maison plus grande : ses nouvelles pièces vous attendent à votre prochaine visite."
 
 #: scripts/shop_screen.gd
 msgid "A lucky brew: 2x %s! %s"
@@ -20315,6 +20327,10 @@ msgstr "Rien à démonter. L'équipement porté reste sur votre dos."
 #: scripts/shop_screen.gd
 msgid "Nothing to sell. Worn gear stays on your back."
 msgstr "Rien à vendre. L'équipement porté reste sur votre dos."
+
+#: scripts/shop_screen.gd
+msgid "Own this business: its till fills with %d gold a day, and you pay a tenth less here."
+msgstr "Possédez ce commerce : sa caisse se remplit de %d pièces d'or par jour, et vous payez un dixième de moins ici."
 
 #: scripts/shop_screen.gd
 msgid "Owner's pick"

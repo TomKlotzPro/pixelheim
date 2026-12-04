@@ -18329,6 +18329,14 @@ msgid "%dg deposited, %dg earned so far (at most %dg)."
 msgstr ""
 
 #: scripts/bank_screen.gd
+msgid "%s: expanded"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "%s: not yet"
+msgstr ""
+
+#: scripts/bank_screen.gd
 msgid "Already expanded."
 msgstr ""
 
@@ -18397,7 +18405,7 @@ msgid "Nothing to withdraw."
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "On the road: %dg staked, back in %d steps."
+msgid "On the road: %dg staked, back by %s."
 msgstr ""
 
 #: scripts/bank_screen.gd
@@ -18917,6 +18925,10 @@ msgid "Furnish"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "In your house: %s."
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "It takes two."
 msgstr ""
 
@@ -18930,6 +18942,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Not possible right now."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Nothing placed in your house yet."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -20193,14 +20209,6 @@ msgid "%d junk"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "%s\nA bigger house: its new rooms wait the next time you walk in."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "%s\nOwn this business: its till fills with %d gold a day, and you pay a tenth less here."
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "%s hands you the till: +%d gold."
 msgstr ""
 
@@ -20210,6 +20218,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "+ gem"
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "A bigger house: its new rooms wait the next time you walk in."
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -20314,6 +20326,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "Nothing to sell. Worn gear stays on your back."
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "Own this business: its till fills with %d gold a day, and you pay a tenth less here."
 msgstr ""
 
 #: scripts/shop_screen.gd

@@ -46,6 +46,16 @@ func _info() -> String:
 			return "\n".join(lines)
 		"workbench":
 			return Text.t("Smithing %d, Alchemy %d") % [GameState.hero.jobs["smithing"]["level"], GameState.hero.jobs["alchemy"]["level"]]
+		"furniture":
+			# A page beside the list, as every ledger has (PIX-614: the left
+			# half stood empty): the piece chosen, and what the house holds.
+			var lines: Array[String] = []
+			var chosen := String(rows[selected].get("item", "")) if not resting and selected < rows.size() else ""
+			if chosen != "":
+				lines.append_array([Catalog.item_name(chosen), String(Catalog.item(chosen).get("description", "")), ""])
+			var placed: Array = GameState.household.furniture().map(func(piece: Dictionary) -> String: return Catalog.item_name(String(piece["itemId"])))
+			lines.append(Text.t("In your house: %s.") % Text.listed(placed) if not placed.is_empty() else Text.t("Nothing placed in your house yet."))
+			return "\n".join(lines)
 	return ""
 
 
@@ -96,13 +106,15 @@ func _rows() -> Array[Dictionary]:
 			for id: String in pack.items.keys():
 				if Catalog.item(id).get("category", "") != "furniture":
 					continue
-				out.append(_row_for(Text.t("Place %s here") % Catalog.item_name(id), "x%d" % pack.items[id], true,
+				var row := _row_for(Text.t("Place %s here") % Catalog.item_name(id), "x%d" % pack.items[id], true,
 					func() -> String:
 						var text := GameState.household.place_furniture(id, cell, "floor")
 						if on_placed.is_valid():
 							on_placed.call()
 						close.call_deferred()
-						return text))
+						return text)
+				row["item"] = id
+				out.append(row)
 	if out.is_empty():
 		out.append(_row_for("Nothing to do here yet.", "", false, func() -> String: return "", "Nothing to do here yet."))
 	return out
