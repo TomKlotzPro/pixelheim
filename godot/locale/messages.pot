@@ -2365,6 +2365,10 @@ msgid "A fall now costs at least a night at the inn, and no longer wakes the wil
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A fight under the Deepwood's trees reads clearly, Old Greymaw and the Seam Warden look like themselves from behind, the Frostgate meets the Reach without a ruled line, and you can step along Sela's tent"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A fine or epic drop's name rises over the fallen foe in its colour"
 msgstr ""
 
@@ -2665,6 +2669,10 @@ msgid "A side story's answer is said in its teller's own words before the Quest 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A side story's find stands where it is told and shines, and E picks it up; messages come at their moment; the Vault's card keeps off the dragon; the Tidecaller calls the sea, not the forest"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A skeleton falls to a pile of bones and rises once, unless you strike the pile"
 msgstr ""
 
@@ -2710,6 +2718,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A swing, roll or skill pressed while your hero is busy is now kept for a moment and fires as soon as they can act, instead of being lost"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A sword asks before it drops, the journal's Done line is in reach with large text, and two dozen small things from the playtest are set right"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5357,6 +5369,10 @@ msgid "Nine places that shared a track now have their own: Saltmere, the Frostga
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "No More Catches"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "No Sale by Accident"
 msgstr ""
 
@@ -7758,6 +7774,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The game is live on the web, with auto-deploys on every change"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The game no longer catches as you play: every shader is ready from the first second, and every ambience is ready before you hear it, so a first step on the Reach, a first spell or the river's first murmur run smooth"
 msgstr ""
 
 #: assets/data/changelog.json
