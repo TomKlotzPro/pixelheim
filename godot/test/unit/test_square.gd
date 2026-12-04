@@ -76,7 +76,9 @@ func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void
 		var face := Town.gathering_face(spot)
 		var group := spots.filter(func(other: Vector2i) -> bool: return other != spot and (other - spot).length() <= 4.5)
 		assert_true(group.any(func(other: Vector2i) -> bool: return _faces(spot, face, other)), "%s faces someone of its group" % spot)
-	assert_almost_eq(float(west) / spots.size(), 0.5, 0.15, "as many east of the fountain as west")
+	var groups: Array = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/town.json"))["gathering"]["groups"]
+	assert_eq(spots.size(), groups.reduce(func(count: int, group: Array) -> int: return count + group.size(), 0), "every spot open on a festival day")
+	assert_between(float(west) / spots.size(), 1.0 / 3.0, 2.0 / 3.0, "a third of them on either side of the fountain at least")
 	assert_eq(Town.gathering_face(Vector2i.ZERO), "down", "no spot: to the street")
 
 
@@ -103,8 +105,7 @@ func _state(age: int) -> GameStateScript:
 func _town(age: int, market: bool, festival: bool) -> MapData:
 	var town: Dictionary = TownYards._town(age)
 	var map: MapData = town["map"]
-	for cell: Vector2i in Hamlet.plan(map, town["kept"], Yards.plan(map, town["built"]["pieces"], age, market))["blocks"]:
-		map.covered[cell] = true
+	# The camps first, as CampsLayer plans them before the yards are laid.
 	var camps: Array[Vector2i] = [Town.project_board(), Town.bounty_board(), Post.box_cell(), Town.bank_desk().position, Town.bank_desk().end - Vector2i.ONE]
 	camps.append_array(Post.house_cells())
 	var tent := Town.ashes_tent(Town.projects_through(age))
@@ -113,6 +114,14 @@ func _town(age: int, market: bool, festival: bool) -> MapData:
 	for stall: Dictionary in Town.festival("stalls") if festival else []:
 		camps.append(Vector2i(int(stall["x"]), int(stall["y"])))
 	for cell in camps:
+		map.covered[cell] = true
+	var laid: Dictionary = Hamlet.plan(map, town["kept"], Yards.plan(map, town["built"]["pieces"], age, market))
+	# Every visitor's stall stands, a festival's tents up or not: a keeper by
+	# no stall stood about on the square (PIX-627, the festival's tents in
+	# the way of two of the City's).
+	var stalls: Array = laid["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("market", false))
+	assert_eq(stalls.size(), MarketDay.stalls(age).size() if market else 0, "age %d%s: every stall of the market's stands" % [age, ", a festival" if festival else ""])
+	for cell: Vector2i in laid["blocks"]:
 		map.covered[cell] = true
 	return map
 
