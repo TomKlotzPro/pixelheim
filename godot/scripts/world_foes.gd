@@ -105,11 +105,16 @@ func spawn_for(data: MapData) -> void:
 
 ## One monster of `species` at `cell`, at home there unless `home` says where
 ## its pack lives; wild ones pay the reduced wild rewards.
-func spawn_enemy(species: String, cell: Vector2i, region := "", spawn_id := "", elite := false, wild := true, home := Vector2i(-1, -1), lift := 0) -> Node:
+## One that keeps a fall's gold (PIX-622: `held`, its Grudge entry) goes by
+## its own name.
+func spawn_enemy(species: String, cell: Vector2i, region := "", spawn_id := "", elite := false, wild := true, home := Vector2i(-1, -1), lift := 0, held := {}) -> Node:
 	var enemy := preload("res://scripts/enemy.gd").new()
 	enemy.world = world
 	var fighter := Bestiary.spawn(species, elite, lift)
 	enemy.fighter = Bestiary.wild(fighter, region) if wild else fighter
+	if not held.is_empty():
+		enemy.fighter["name"] = held["name"]
+		enemy.fighter["grudge"] = held["spawn"]
 	enemy.region = region
 	enemy.spawn_id = spawn_id
 	enemy.position = MapView.center(cell)
@@ -126,6 +131,8 @@ func spawn_of(parent: Node, fighter: Dictionary, at: Vector2) -> Node:
 	var enemy := preload("res://scripts/enemy.gd").new()
 	enemy.world = world
 	enemy.fighter = fighter
+	# A slime's halves hold none of the gold their whole kept (PIX-622).
+	enemy.fighter.erase("grudge")
 	enemy.region = parent.region
 	enemy.spawn_id = parent.spawn_id
 	enemy.position = at
@@ -218,7 +225,10 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 		var home := MapView.center(Vector2i(spawn["x"], spawn["y"]))
 		var members: Array = standing.get(id, [])
 		var hidden := arriving or _unseen(home, members)
-		if not Packs.is_out(spawn, night) or Lamps.keeps_off(spawn, rings):
+		# One that keeps the hero's gold never runs off (PIX-622): its pack is
+		# out whatever the hour, a lamp's ring or not.
+		var owed := not GameState.spoils.grudge_at(id).is_empty()
+		if not owed and (not Packs.is_out(spawn, night) or Lamps.keeps_off(spawn, rings)):
 			if not members.is_empty() and hidden:
 				for member: Node in members:
 					member.queue_free()
@@ -467,15 +477,27 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 	for i in cells.size():
 		# The pack's leader is the spawn's kind; the rest the region's mix (PIX-191).
 		var kind := Bestiary.pack_species(spawn, region, i, cells[i])
+		# The pack's first is the one that keeps the hero's gold (PIX-622,
+		# Grudge): the kind that felled them, a level or two above it, never
+		# an elite, under its own name.
+		var held := GameState.spoils.grudge_at(spawn["id"]) if i == 0 else {}
+		if not held.is_empty():
+			kind = String(held["kind"])
 		# A spawn may stand at a level of its own, above its kinds' (PIX-253
 		# step 8: the mountain road's, at the end of the Reach).
 		var lifted := lift
 		if spawn.has("level"):
 			lifted = maxi(0, int(spawn["level"]) - int(Bestiary.monster(kind)["level"]))
-		var enemy := spawn_enemy(kind, cells[i], region, spawn["id"], GameState.roll.call() < elite_chance, true, home, lifted)
+		# The dice are thrown for it all the same, so the rest of the pack is
+		# who it would have been.
+		var elite: bool = GameState.roll.call() < elite_chance
+		if not held.is_empty():
+			lifted += Grudge.lift(held["name"])
+			elite = false
+		var enemy := spawn_enemy(kind, cells[i], region, spawn["id"], elite, true, home, lifted, held)
 		# What a region calls a kind (the mountain road's wolves are ash hounds).
 		var called := String(Bestiary.region(region).get("called", {}).get(kind, ""))
-		if called != "":
+		if called != "" and held.is_empty():
 			enemy.fighter["name"] = Text.t("Elite %s") % called if enemy.fighter.get("elite", false) else called
 		if Packs.of_the_night(spawn):
 			enemy.fighter = Packs.by_night(enemy.fighter)
@@ -596,6 +618,22 @@ func ring_spot(enemy: Node) -> Vector2:
 	return _ring.get(enemy, Vector2.INF)
 
 
+## The foe that fells the hero now (PIX-622): the nearest one hunting them,
+## as {spawn, kind}; {} when that is no pack's (a boss, a named monster, a
+## mimic), whose gold a fall still loses.
+func feller() -> Dictionary:
+	var nearest: Enemy = null
+	var hero: Vector2 = world.player.global_position
+	for enemy: Enemy in get_tree().get_nodes_in_group("mobs"):
+		if not enemy.hunting or enemy.dying or enemy.is_queued_for_deletion():
+			continue
+		if nearest == null or enemy.global_position.distance_squared_to(hero) < nearest.global_position.distance_squared_to(hero):
+			nearest = enemy
+	if nearest == null or nearest.spawn_id == "" or fights_like_boss(nearest):
+		return {}
+	return {"spawn": nearest.spawn_id, "kind": String(nearest.fighter["id"])}
+
+
 ## A boss or a named monster (PIX-156): the boss's music plays.
 func fights_like_boss(enemy: Node) -> bool:
 	return Bestiary.fights_like_boss(enemy.fighter)
@@ -647,6 +685,13 @@ func on_enemy_died(enemy: Node) -> void:
 		pack_alive[enemy.spawn_id] = pack_alive.get(enemy.spawn_id, 1) - 1
 		if pack_alive[enemy.spawn_id] <= 0:
 			cleared = enemy.spawn_id
+	# The one that kept a fall's gold gives it back and half again (PIX-622),
+	# in its own gold as a goblin's snatch, so it flies to the hero.
+	var owed := GameState.spoils.settle_grudge(String(enemy.fighter.get("grudge", "")))
+	if owed > 0:
+		enemy.add_gold(owed)
+		Sound.play("bounty_slain")
+		world.messages.log_lines([Text.t("%s had your gold. It's yours again, and half as much besides.") % enemy.fighter["name"]], true)
 	var floor_level := Bestiary.wild_drop_floor(enemy.region, enemy.fighter) if enemy.region != "" else 1
 	var gear_before := GameState.pack.gear.size()
 	# Its XP, gold and drops float up from where it fell (PIX-245); the log

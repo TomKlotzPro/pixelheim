@@ -371,6 +371,39 @@ func snatch(level: int, trick: Dictionary) -> int:
 	return taken
 
 
+## The grudge (PIX-622, Grudge): the last foe to keep a fall's gold, {} for
+## none; and the one pack `spawn_id` keeps, the grudge or an older one.
+func grudge() -> Dictionary:
+	return {} if owner.world.grudges.is_empty() else owner.world.grudges[-1]
+
+
+func grudge_at(spawn_id: String) -> Dictionary:
+	return Grudge.at(owner.world.grudges, spawn_id)
+
+
+## A fall to `kind` of pack `spawn_id` cost `gold`: its one keeps it, and
+## is the grudge from now on. The one it is, {} when nothing was lost.
+func hold_grudge(spawn_id: String, kind: String, gold: int) -> Dictionary:
+	if gold <= 0 or spawn_id == "":
+		return {}
+	owner.world.grudges = Grudge.after_fall(owner.world.grudges, spawn_id, kind, gold, owner.roll)
+	owner.mark_dirty()
+	return grudge()
+
+
+## The one pack `spawn_id` keeps is slain: what it gives (Grudge.paid, for
+## the foe's own gold, so it floats up as any kill's), and the village's
+## news; 0 for a pack that keeps none.
+func settle_grudge(spawn_id: String) -> int:
+	var held := grudge_at(spawn_id)
+	if held.is_empty():
+		return 0
+	owner.world.grudges.erase(held)
+	owner.last_deed = {"kind": "grudge", "of": held["kind"], "name": held["name"]}
+	owner.mark_dirty()
+	return Grudge.paid(int(held["gold"]))
+
+
 ## A kind's trick seen for the first time (PIX-489): the Bestiary says it
 ## from now on.
 func saw_trick(monster_id: String) -> void:

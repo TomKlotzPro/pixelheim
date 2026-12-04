@@ -282,10 +282,12 @@ func test_every_deed_line_is_a_real_deed() -> void:
 					assert_true(of == "" or of in Bestiary.region_ids(), where)
 				"lantern", "festival":
 					assert_eq(of, "", where)
+				"grudge":
+					assert_true(of == "" or of in Bestiary.monster_ids(), where)
 				_:
 					fail_test("%s: a deed of no kind we know" % where)
 			var line: String = own[key]
-			var named: String = {"hunt": "{beast}", "project": "{project}"}.get(kind, "")
+			var named: String = {"hunt": "{beast}", "project": "{project}", "grudge": "{name}"}.get(kind, "")
 			assert_false((line.replace(named, "") if named != "" else line).contains("{"), "%s names only what its deed carries" % where)
 			assert_lte(line.length(), 125, "short: %s" % line)
 	assert_gte(count, 30, "the village has something to say")

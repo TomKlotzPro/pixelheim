@@ -354,6 +354,8 @@ func is_walkable(cell: Vector2i) -> bool:
 	return map.is_walkable(cell)
 
 func on_player_died() -> void:
+	# Who did it, while it still stands there (PIX-622: it keeps the toll).
+	var by := foes.feller()
 	# The web's music hushed under the inn's build (PIX-417, Sound.hush).
 	# Both wait out a screen (PIX-503): running through a pause, they built
 	# the inn under the Night of Bells' dawn or a foe's last words and freed
@@ -373,7 +375,7 @@ func on_player_died() -> void:
 		night.hero_fell()
 		return
 	# Defeat is forgiving: wake at the inn, healed, purse intact.
-	var inn: Dictionary = GameState.upkeep.wake_at_inn(map.region_at(player_cell))
+	var inn: Dictionary = GameState.upkeep.wake_at_inn(map.region_at(player_cell), by)
 	var bed := Vector2i(inn["x"], inn["y"])
 	go(load_map(inn["mapId"]), bed, Passage.CUT)
 	player.respawn(MapView.center(bed))
