@@ -118,6 +118,9 @@ func _open() -> void:
 			tabs.append("Quench")
 	if _craft_job() != "":
 		tabs.append("Craft")
+	# Odo's bigger deeds and home improvements (PIX-628), for a house owned.
+	if shop_id == "odo" and GameState.household.owns_house():
+		tabs.append("Home")
 	tab = maxi(0, tabs.find(start_tab))
 	# The buyback shelf is this visit's: leaving the counter empties it.
 	tree_exiting.connect(func() -> void: GameState.trade.sold_here.clear())
@@ -358,7 +361,7 @@ func _set_footer() -> void:
 		line = "{key:move_left}/{key:move_right}  how many      Z  all      " + line
 	elif not asking_junk:
 		var verb: String = {"Buy": Text.t("buy"), "Sell": Text.t("sell"), "Forge": Text.t("forge"), "Salvage": Text.t("salvage"),
-			"Reforge": Text.t("reforge"), "Quench": Text.t("quench"), "Craft": Text.t("craft")}[tabs[tab]]
+			"Reforge": Text.t("reforge"), "Quench": Text.t("quench"), "Craft": Text.t("craft"), "Home": Text.t("buy")}[tabs[tab]]
 		var stack := not resting and not rows.is_empty() and rows[selected].has("stack")
 		line = "{key:move_left}/{key:move_right}  tab      " + ("" if rows.is_empty() else "{key:move_up}/{key:move_down}  choose      ") + ("" if resting or rows.is_empty() else "{key:interact}  " + verb + "      ") + ("Z  sell a stack      " if stack else "") + "Esc  close"
 	footer = UiStyle.refooted(self, footer, Layout.footer_for(about, line))
@@ -470,18 +473,6 @@ func _rows_for(tab_name: String) -> Array[Dictionary]:
 				else:
 					row["cost"] = int(deed["cost"])
 				out.append(row)
-			# Odo also sells the bigger house deeds (BUY_HOUSE_UPGRADE).
-			var bigger := Town.next_house_tier(GameState.household.owns_house(), int(GameState.settlement.house.get("tier", 1)))
-			if shop_id == "odo" and not bigger.is_empty():
-				out.append({
-					"key": "house",
-					"label": Text.t("Deed: %s") % bigger["name"], "icon": "deed", "cost": int(bigger["cost"]),
-					"detail": Text.t("A bigger house: its new rooms wait the next time you walk in."),
-					"verb": "Sign the deed", "enabled": pack.gold >= int(bigger["cost"]),
-					"action": func() -> void:
-						var text := GameState.household.buy_house_upgrade()
-						status.text = text if text != "" else "Not enough gold.",
-				})
 		"Sell":
 			# All the junk at once (PIX-336), asked once with its sum.
 			var lot := trade.junk()
@@ -591,6 +582,48 @@ func _rows_for(tab_name: String) -> Array[Dictionary]:
 						var line := trade.reforge_gear(uid)
 						status.text = line if line != "" else "Not enough gold.",
 				})
+		"Home":
+			# Odo's for the hero's house (PIX-628): the bigger deed first
+			# (BUY_HOUSE_UPGRADE), then each improvement's next step, those
+			# a bigger house must hold saying which, those whole at the end.
+			var bigger := Town.next_house_tier(GameState.household.owns_house(), int(GameState.settlement.house.get("tier", 1)))
+			if not bigger.is_empty():
+				out.append({
+					"key": "house",
+					"label": Text.t("Deed: %s") % bigger["name"], "icon": "deed", "cost": int(bigger["cost"]),
+					"detail": Text.t("A bigger house: its new rooms wait the next time you walk in, your improvements in them."),
+					"verb": "Sign the deed", "enabled": pack.gold >= int(bigger["cost"]),
+					"why_of": func() -> String: return Text.t("Not enough gold."),
+					"action": func() -> void:
+						var text := GameState.household.buy_house_upgrade()
+						status.text = text if text != "" else "Not enough gold.",
+				})
+			var whole: Array[Dictionary] = []
+			for entry: Dictionary in Town.improvements():
+				var id: String = entry["id"]
+				var step := GameState.household.next_step(id)
+				if step.is_empty():
+					whole.append({
+						"key": "home:" + id, "label": String(Town.improvement_step(id, GameState.household.improved(id))["name"]),
+						"icon": "home_" + id, "price": Text.t("done"), "detail_of": _describe_improvement.bind(id), "verb": "Buy",
+						"enabled": false, "why_of": GameState.household.refusal.bind(id),
+					})
+					continue
+				var short := GameState.household.refusal(id) != ""
+				out.append({
+					"key": "home:" + id, "label": String(step["name"]), "icon": "home_" + id, "cost": int(step["cost"]),
+					"tag": Text.t("%s first") % Town.house_tier_name(int(step["tier"])) if short else "",
+					"detail_of": _describe_improvement.bind(id), "verb": "Buy",
+					"enabled": not short and pack.gold >= int(step["cost"]),
+					"why_of": func() -> String:
+						var why := GameState.household.refusal(id)
+						return why if why != "" else Text.t("Not enough gold."),
+					"action": func() -> void:
+						var text := GameState.household.buy_improvement(id)
+						Sound.play("buy" if text != "" else "ui_deny")
+						status.text = text if text != "" else "Not enough gold.",
+				})
+			out.append_array(whole)
 		"Craft":
 			# This station's recipes, easiest first.
 			var entries := Economy.recipes().filter(func(entry: Dictionary) -> bool: return entry["job"]["id"] == _craft_job())
@@ -1038,6 +1071,32 @@ func _empty_note(tab_name: String) -> String:
 static func _gear_label(instance: Dictionary) -> String:
 	var bonus: int = instance["bonus"]
 	return InventoryState.gear_name(instance) + (" +%d" % bonus if bonus > 0 else "")
+
+
+## An improvement's card at the Home tab (PIX-628): its step and name, the
+## house it needs, what it changes in the house and what it gives; once
+## whole, the last step's.
+static func _describe_improvement(id: String) -> String:
+	var house := GameState.household
+	var step := house.next_step(id)
+	var whole := step.is_empty()
+	if whole:
+		step = Town.improvement_step(id, house.improved(id))
+	var entry: Dictionary = Town.improvements().filter(func(each: Dictionary) -> bool: return each["id"] == id)[0]
+	var lines: Array[String] = [
+		Text.t("%s, step %d of %d") % [String(entry["name"]), int(step["step"]), entry["steps"].size()],
+		Text.t("House: %s or bigger") % Town.house_tier_name(int(step["tier"])),
+		Text.t("In the house: %s") % _lowered(String(step["changes"])),
+		Text.t("Gives: %s") % _lowered(String(step["gives"])),
+	]
+	if whole:
+		lines.append(Text.t("Done: there's nothing more to add there."))
+	return "\n\n".join(lines)
+
+
+## A sentence carried on after a label's colon: its first letter small.
+static func _lowered(sentence: String) -> String:
+	return sentence.left(1).to_lower() + sentence.substr(1)
 
 
 ## Name, flavor and the numbers that matter, for the card at the other tabs.

@@ -13,7 +13,7 @@ extends Screen
 
 const TABS := [
 	["all", "All"], ["weapons", "Weapons"], ["apparel", "Apparel"], ["potions", "Potions"],
-	["furniture", "Home"], ["food", "Food"], ["misc", "Misc"], ["craft", "Craft"],
+	["food", "Food"], ["misc", "Misc"], ["craft", "Craft"],
 ]
 ## Who keeps each trade's station, for the Craft tab.
 const STATIONS := {"smithing": "Hilda's forge", "alchemy": "Vex's cauldron"}
@@ -49,7 +49,7 @@ const GHOSTS := {
 	"ring2": "band_of_grit",
 }
 
-## The world: for curing live ailments and placing furniture.
+## The world: for curing live ailments.
 var world: World
 var tab := 0
 var selected := 0
@@ -555,8 +555,7 @@ static func stat_line(item: Dictionary, bonus: int, value: int, affixes := {}) -
 	return "  ".join(parts)
 
 
-## What E does to a row: equip or take off gear, use a drinkable or edible,
-## place furniture at home.
+## What E does to a row: equip or take off gear, use a drinkable or edible.
 func _primary_label(row: Dictionary) -> String:
 	if row["kind"] == "guide":
 		return UiStyle.keyed("{key:interact}", Text.t("travel")) if not _town_gate().is_empty() else ""
@@ -569,8 +568,6 @@ func _primary_label(row: Dictionary) -> String:
 	var item := Catalog.item(row["item_id"])
 	if item.has("restoreHp") or item.has("restoreMp") or item.has("cures"):
 		return UiStyle.keyed("{key:interact}", Text.t("use"))
-	if item["category"] == "furniture" and GameState.world.map_id == "town_house":
-		return UiStyle.keyed("{key:interact}", Text.t("place"))
 	return ""
 
 
@@ -709,11 +706,6 @@ func _primary() -> void:
 			status.text = "That can't be worn."
 	else:
 		var item_id: String = row["item_id"]
-		var item := Catalog.item(item_id)
-		if item["category"] == "furniture" and GameState.world.map_id == "town_house" and world != null:
-			close()
-			world.interaction.place_from_pack(item_id)
-			return
 		var used := GameState.upkeep.use_item(item_id, world.player.ailments.kinds() if world != null else [])
 		if not used["used"]:
 			# Kept, and why (PIX-472), when it would have done nothing.

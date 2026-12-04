@@ -103,7 +103,7 @@ def main():
         if source["map"] not in maps:
             maps[source["map"]] = json.load(open(os.path.join(tiled, source["map"] + ".tmj")))
     data["vignettes"] = {name: extract(maps, source) for name, source in data["sources"].items()}
-    # Pieces made by hand from single tiles (the furniture the hero places).
+    # Pieces made by hand from single tiles (the house's improvements among them, PIX-628).
     data["vignettes"].update(data.get("custom", {}))
     open(DATA, "w").write(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     print("wrote %d vignettes" % len(data["vignettes"]))

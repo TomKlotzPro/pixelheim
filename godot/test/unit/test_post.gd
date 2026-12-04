@@ -135,20 +135,18 @@ func test_every_place_is_in_two_threads_at_least() -> void:
 		assert_true(Postmark.INKS.has(entry["ink"]), "%s's postmark is in one of the page's inks" % entry["place"])
 
 
-func test_some_pieces_leave_a_recipe_a_piece_of_furniture_or_a_trophy_to_keep() -> void:
-	var furniture := 0
+func test_some_pieces_leave_a_recipe_or_a_trophy_to_keep() -> void:
 	var trophies := 0
 	var recipes := 0
 	for thread: Dictionary in Post.threads():
 		for entry: Dictionary in thread["pieces"]:
 			var kept := Post.kept(entry)
-			if kept["gift"] != "" and String(Catalog.item(kept["gift"]).get("category", "")) == "furniture":
-				furniture += 1
+			if kept["gift"] != "":
+				assert_false(Catalog.item(kept["gift"]).is_empty(), "%s: a gift there is" % kept["gift"])
 			if kept["gift"] != "" and Town.trophy_buffs().has(kept["gift"]):
 				trophies += 1
 			if kept["recipe"] != "":
 				recipes += 1
-	assert_gt(furniture, 0, "a piece of furniture for the house")
 	assert_gt(trophies, 0, "a trophy for the shelf")
 	assert_gt(recipes, 0, "a recipe written into the book")
 

@@ -60,7 +60,7 @@ func before_each() -> void:
 		"cheese_run": {"progress": 0, "done": false},
 		"maren_relics": {"progress": 0, "done": false},
 	})
-	GameState.pack.items.merge({"potion_hp": 4, "gem": 1, "furn_plant": 1})
+	GameState.pack.items.merge({"potion_hp": 4, "gem": 1})
 	GameState.slots = SaveSlots.new(FULL_SLOTS, true)
 	# Laid out where they settle, not 10 px down mid-entrance.
 	GameState.settings.reduce_motion = true
@@ -216,8 +216,15 @@ func test_long_names_keep_to_their_lists() -> void:
 			var counter: Screen = ShopScreen.new()
 			counter.start_tab = tab
 			return counter])
+	# Odo's home improvements (PIX-628), their tags and names in French too.
+	screens.append(["odo Home", func() -> Screen:
+		GameState.trade.stall_shop = Economy.shop_at("town_shop")
+		GameState.settlement.house["owned"] = true
+		var counter: Screen = ShopScreen.new()
+		counter.start_tab = "Home"
+		return counter])
 	screens.append(["town hall", func() -> Screen: return TownHallScreen.new()])
-	for mode: String in ["storage", "workbench", "trophies", "nook", "furniture"]:
+	for mode: String in ["storage", "workbench", "trophies", "nook"]:
 		screens.append(["house " + mode, func() -> Screen:
 			var fixture: Screen = HomeScreen.new()
 			fixture.mode = mode

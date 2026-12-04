@@ -2,9 +2,9 @@ class_name RoomsLayer
 extends MapLayer
 ## areas: town rooms travel +town-age*
 ## Inside, Shade's rooms from the Medieval Age pack (PunyInterior, PIX-133,
-## PIX-163): the room planned, then drawn
-## with its windows and the ice cave's stair frost; MapView's `plan_room`
-## and `ground_room` units (PIX-359).
+## PIX-163): the room planned, the hero's house as its improvements have it
+## (PIX-628), then drawn with its windows and the ice cave's stair frost;
+## MapView's `plan_room` and `ground_room` units (PIX-359).
 
 
 ## The room planned.
@@ -23,11 +23,15 @@ func build(view: MapView, slices: Slicer) -> void:
 static func _plan_room(view: MapView) -> void:
 	if not PunyInterior.is_room(view.data.id):
 		return
-	var room: Dictionary = PunyInterior.plan(view.data.id, view.data.grid)
-	# Then Shade's furnished corners (PIX-163), clear of the way in, the
-	# keepers and the hero's own furniture.
-	var placed: Array = GameState.household.furniture() if view.data.id == "town_house" else []
-	var dressed := PunyInterior.furnish(view.data.id + view.data.variant, view.data.grid, PunyInterior.reserved(view.data, placed))
+	# The hero's house as its improvements have it (PIX-628): a fixture not
+	# yet bought is open floor, the bed as good as it got.
+	var steps: Dictionary = GameState.household.improvements() if view.data.id == PunyInterior.HOME else {}
+	if view.data.id == PunyInterior.HOME:
+		PunyInterior.unbuilt(view.data.grid, steps)
+	var room: Dictionary = PunyInterior.plan(view.data.id, view.data.grid, steps)
+	# Then Shade's furnished corners (PIX-163), the house's improved ones
+	# first, clear of the way in and the keepers.
+	var dressed := PunyInterior.furnish(view.data.id + view.data.variant, view.data.grid, PunyInterior.reserved(view.data), steps)
 	# Nobody is in the hall on the Night of Ash and nothing is laid there
 	# (PIX-516); the morning's hall is drawn anew, as every room come to is.
 	# Its candles are out too (PIX-535), flames and all.
@@ -35,9 +39,16 @@ static func _plan_room(view: MapView) -> void:
 		PunyInterior.bare(dressed, view.data.id + view.data.variant, "council")
 		PunyInterior.snuff(dressed)
 	PunyInterior.unglaze(view.data.id, room["walls"], dressed)
+	# Each improvement's corner, for its first showing (World.show_new_corners):
+	# a bed redone has its bed.
+	var corners: Dictionary = dressed["corners"]
+	for cell: Vector2i in view.data.grid:
+		if steps.has(view.data.grid[cell]) and PunyInterior.HOME_LOOKS.has(view.data.grid[cell]):
+			corners[view.data.grid[cell]] = [cell]
 	view.buildings = {
 		"pieces": room["pieces"], "decor": {}, "freed": [], "floor": room["floor"], "walls": room["walls"], "void": room["void"], "over": room["over"],
-		"rug": dressed["rug"], "objects": dressed["objects"], "tops": dressed["tops"], "lifted": dressed["lifted"], "art": dressed["art"],
+		"rug": dressed["rug"], "objects": dressed["objects"], "tops": dressed["tops"], "lifted": dressed["lifted"], "art": dressed["art"].merged(room["art"]),
+		"shows": dressed["shows"], "corners": corners,
 	}
 	RoomArt.shut_books(view.buildings["art"], Letters.shut_on(view.data.id, GameState.progression))
 	for cell: Vector2i in room["blocked"] + dressed["blocked"]:
@@ -77,7 +88,26 @@ static func _build_room(view: MapView, data: MapData) -> Node2D:
 				piece.centered = false
 				piece.position = Vector2(cell * TILE)
 				root.add_child(piece)
+			_hang_weapons(root, view.buildings.get("shows", []))
 	return root
+
+
+## Shade's weapons hung on a rail where the hero has none to hang (PIX-628).
+const RACK_SPARES := [1465, 1464, 1469]
+
+
+## The weapon rack (PIX-628): the hero's best weapons on its rail, each its
+## own icon (Shade's), best first from the left; Shade's own on the pegs
+## left over, so the rack never stands bare.
+static func _hang_weapons(root: Node2D, pegs: Array) -> void:
+	var best := GameState.household.best_weapons(pegs.size())
+	for index in pegs.size():
+		var peg: Vector2i = pegs[index]
+		var hung := Sprite2D.new()
+		hung.texture = ItemIcons.texture(best[index]) if index < best.size() else PunyProps.texture(int(RACK_SPARES[index % RACK_SPARES.size()]))
+		hung.centered = false
+		hung.position = Vector2(peg * TILE)
+		root.add_child(hung)
 
 
 ## A room's windows by day (PIX-311): the sky in their glass, bright whatever

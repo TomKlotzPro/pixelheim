@@ -193,7 +193,7 @@ godot --path godot -- --screenshot shop --map town_smith --tab 2   # a keeper's 
 godot --path godot -- --screenshot station --map town_alchemist   # E at the room's first cauldron or forge (report: tab=Craft)
 godot --path godot -- --screenshot hall --map town_hall   # the town ledger (20000g); `bank` for Mirelle's
 godot --path godot -- --screenshot --map town --town-tier 4  # preview the village at another age
-godot --path godot -- --screenshot home --map town_house --house-tier 3 --mode nook  # a house fixture (storage|workbench|trophies|nook|furniture)
+godot --path godot -- --screenshot home --map town_house --house-tier 3 --mode nook  # a house fixture (storage|workbench|trophies|nook)
 godot --path godot -- --screenshot lineup             # every hero role, villager and monster sheet, walking down and right
 godot --path godot -- --screenshot saves              # the saves screen
 godot --path godot -- --screenshot saves --slots res://test/fixtures/slots
@@ -559,6 +559,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/fishing/feature.gd` — A bite on the line (PIX-620): E on a fishing spot casts a FishingLine and E again pulls it, on the float's dip or not
 - `scripts/features/fishing/fishing_line.gd` — A line out on the water (PIX-620): the float sits, then dips, and E on the dip lands the catch.
 - `scripts/features/hand_lantern/feature.gd` — The hero's hand lantern in the harness (PIX-530)
+- `scripts/features/home_improvements/feature.gd` — The house's improvements in the harness (PIX-628)
 - `scripts/features/jetty/feature.gd` — A pier standing in the sea in the harness (PIX-521)
 - `scripts/features/jetty/jetty.gd` — A pier standing in the sea (PIX-521, the audit of the world's small art: Saltmere's jetty was Shade's bridge planks laid flat on open sea, « no piles, no shadow on the water, no head at the end and no mooring posts, and the moored boats tied to nothing »).
 - `scripts/features/lamps/feature.gd` — The lamps in the harness (PIX-323, PIX-324; PIX-361's first feature)
@@ -603,7 +604,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/harness_steps/story.gd` — The harness's story steps (PIX-357): story scenes, the Night of Bells, quests, the Post, conversations, the town's tours, the ending.
 - `scripts/harness_steps/travel.gd` — The harness's steps that move the hero or the camera (PIX-357)
 - `scripts/harness_steps/world.gd` — The harness's steps in the world itself (PIX-357): the hour, the festival, the cast's lineup, a chest, a station or a bed used, and the shot held.
-- `scripts/home_screen.gd` — The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook and the pack's Craft/Place in the web game)
+- `scripts/home_screen.gd` — The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook and the pack's Craft in the web game)
 - `scripts/hub_art.gd` — What the hubs grow as their post roads fill (PIX-324, Hubs)
 - `scripts/hud_dock.gd` — The hero's dock along the bottom of the screen (PIX-138): one wooden plate in the windows' carved frame, centred, so the rest of the screen is world.
 - `scripts/hurt_edge.gd` — The faint red at the screen's edges when the hero is hurt (PIX-447)
@@ -632,13 +633,13 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/map_layers/ground_layer.gd` — The open air's ground (PunyTerrain, KeptGround, PIX-269, PIX-305, PIX-307)
 - `scripts/map_layers/map_layer.gd` — One kind of what MapView draws, in a script of its own (PIX-359)
 - `scripts/map_layers/patches_layer.gd` — What lies on the ground to be picked, and the post boxes as they stand (PIX-143, PIX-250, PIX-286, PIX-320)
-- `scripts/map_layers/props_layer.gd` — Shade's props standing outdoors, the street lamps among them, and the furniture the hero placed in the house (PunyProps, LampArt, PIX-163, PIX-311)
+- `scripts/map_layers/props_layer.gd` — Shade's props standing outdoors, the street lamps among them (PunyProps, LampArt, PIX-163, PIX-311)
 - `scripts/map_layers/rooms_layer.gd` — Inside, Shade's rooms from the Medieval Age pack (PunyInterior, PIX-133, PIX-163)
 - `scripts/map_layers/ruins_layer.gd` — The old stone ruins in the open (Ruins, RuinArt, PIX-381) and the walls still standing there (StoneWalls, PIX-386)
 - `scripts/map_layers/settlements_layer.gd` — Each settlement's set dressing, what the Post's routes put up, chimney smoke and the village seen far off (Hamlet, Routes, PIX-248, PIX-313, PIX-322)
 - `scripts/map_layers/shadows_layer.gd` — The scenery's shadows on the ground (PIX-449)
 - `scripts/map_screen.gd` — The map screen (M/Tab): a map in a window, painted with the tiles' map colours where the hero has been and night where they haven't (mapColors.ts port), the hero, the waypoints and the lairs the bounty board has posted (PIX-156) marked
-- `scripts/map_view.gd` — One visit to a map, as drawn (PIX-136): Shade's ground, houses, rooms and dungeons, the props, field scatter, chests and door signs, the house's placed furniture, and the invisible boxes on what the hero can't walk into.
+- `scripts/map_view.gd` — One visit to a map, as drawn (PIX-136): Shade's ground, houses, rooms and dungeons, the props, field scatter, chests and door signs, and the invisible boxes on what the hero can't walk into.
 - `scripts/marks.gd` — The marks over the world (PIX-284, PIX-289), one family in the UI's palette
 - `scripts/motes.gd` — The small life of the world (PIX-225): fireflies at dusk and night over the grass and in the woods, dawn's mist over the river and the grass (PIX-526), leaves falling in the forests, dust floating in a room's light, embers off forges, hearths and camp fires, dust and splashes under the hero's feet, sparks where steel meets armour.
 - `scripts/npc.gd` — A villager: their Puny sheet (PunyArt, PIX-130), a body the hero bumps into, and — for wanderers — an amble around the pacing loop, walking the way they step.

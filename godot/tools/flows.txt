@@ -1545,4 +1545,3 @@ fit-workbench | --map town_house home --mode workbench overflow --lang fr | open
 fit-trophies | --map town_house home --mode trophies overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
 # PIX-614: Furnish's page stood empty and its footer offered "PgUp PgDn
 # read": the piece and the house on its page, and no read keys.
-fit-furnish | --map town_house home --mode furniture overflow --lang fr | open=home_screen overflow=0 reading= | screen lang rooms

@@ -2,22 +2,16 @@ class_name HomeScreen
 extends LedgerScreen
 ## areas: rooms +town_house*
 ## The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook
-## and the pack's Craft/Place in the web game): the storage barrel, the
-## fitted workbench (both trades), the trophy shelf, the manor's alchemy
-## nook, and placing furniture on the faced floor tile (`cell`).
+## and the pack's Craft in the web game): the storage barrel, the fitted
+## workbench (both trades), the trophy shelf and the manor's alchemy nook.
 
-## "storage" | "workbench" | "trophies" | "nook" | "furniture"
+## "storage" | "workbench" | "trophies" | "nook"
 var mode := "storage"
-## The faced floor tile furniture goes on.
-var cell := Vector2i.ZERO
-## Called after a placement so the world can draw the new piece.
-var on_placed: Callable
 
 
 func _title() -> String:
 	return {
-		"storage": "Storage barrel", "workbench": "Workbench", "trophies": "Trophy shelf",
-		"nook": "Alchemy nook", "furniture": "Furnish",
+		"storage": "Storage barrel", "workbench": "Workbench", "trophies": "Trophy shelf", "nook": "Alchemy nook",
 	}[mode]
 
 
@@ -27,7 +21,6 @@ func _intro() -> String:
 		"workbench": "Both trades, at home: forge and brew without walking to town.",
 		"trophies": "Shelve a trophy for power; take it back down any time.",
 		"nook": "Two of a brew distill into one better one.",
-		"furniture": Controls.say(Text.t("Pick a piece for this spot. Press {key:interact} on it later to take it back.")),
 	}[mode]
 
 
@@ -46,16 +39,6 @@ func _info() -> String:
 			return "\n".join(lines)
 		"workbench":
 			return Text.t("Smithing %d, Alchemy %d") % [GameState.hero.jobs["smithing"]["level"], GameState.hero.jobs["alchemy"]["level"]]
-		"furniture":
-			# A page beside the list, as every ledger has (PIX-614: the left
-			# half stood empty): the piece chosen, and what the house holds.
-			var lines: Array[String] = []
-			var chosen := String(rows[selected].get("item", "")) if not resting and selected < rows.size() else ""
-			if chosen != "":
-				lines.append_array([Catalog.item_name(chosen), String(Catalog.item(chosen).get("description", "")), ""])
-			var placed: Array = GameState.household.furniture().map(func(piece: Dictionary) -> String: return Catalog.item_name(String(piece["itemId"])))
-			lines.append(Text.t("In your house: %s.") % Text.listed(placed) if not placed.is_empty() else Text.t("Nothing placed in your house yet."))
-			return "\n".join(lines)
 	return ""
 
 
@@ -102,19 +85,6 @@ func _rows() -> Array[Dictionary]:
 					Text.t("have %d") % pack.items.get(from, 0), pack.items.get(from, 0) >= 2,
 					func() -> String: return GameState.household.combine_potions(from), "It takes two.",
 				))
-		"furniture":
-			for id: String in pack.items.keys():
-				if Catalog.item(id).get("category", "") != "furniture":
-					continue
-				var row := _row_for(Text.t("Place %s here") % Catalog.item_name(id), "x%d" % pack.items[id], true,
-					func() -> String:
-						var text := GameState.household.place_furniture(id, cell, "floor")
-						if on_placed.is_valid():
-							on_placed.call()
-						close.call_deferred()
-						return text)
-				row["item"] = id
-				out.append(row)
 	if out.is_empty():
 		out.append(_row_for("Nothing to do here yet.", "", false, func() -> String: return "", "Nothing to do here yet."))
 	return out

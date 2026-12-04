@@ -18,7 +18,7 @@ func test_each_ledger_lies_open_on_its_table() -> void:
 		var map := MapData.load_tiered(ledger[0], [], 1)
 		var table := PunyInterior.placed(ledger[0], ledger[1])
 		assert_true(table.has_area(), "%s has its %s" % ledger.slice(0, 2))
-		var reserved := PunyInterior.reserved(map, [])
+		var reserved := PunyInterior.reserved(map)
 		var paid := PunyInterior.furnish(ledger[0], map.grid, reserved)
 		assert_does_not_have(paid["skipped"], ledger[1], "%s: its table fits" % ledger[0])
 		# Laid over the table's top, a cell under the candle's row in the keep.
@@ -44,7 +44,7 @@ func test_hales_book_lies_shut_until_the_letter_is_delivered() -> void:
 	assert_eq(shut.size(), 1, "his table")
 	assert_eq(Letters.shut_on("town_hall", progression), [] as Array[Rect2i], "the village's ledger is open to read")
 	var map := MapData.load_tiered("keep", [], 1)
-	var reserved := PunyInterior.reserved(map, [])
+	var reserved := PunyInterior.reserved(map)
 	var paid := PunyInterior.furnish("keep", map.grid, reserved)
 	RoomArt.shut_books(paid["art"], shut)
 	assert_has(paid["art"].values(), "shut_book+map_dagger")
