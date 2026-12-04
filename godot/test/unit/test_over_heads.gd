@@ -87,6 +87,81 @@ func test_the_pass_fades_the_tag_and_keeps_numbers_off_the_hero() -> void:
 	assert_eq(foe.level_tag.modulate.a, 1.0, "and back")
 
 
+## Foes whose hours are only counted: two packs to come, one each asking.
+class CountingFoes extends Foes:
+	var asked := 0
+
+	func keep_hours(_arriving := false, _at_most := -1) -> int:
+		asked += 1
+		return 1 if asked <= 2 else 0
+
+
+## PIX-603: over a line the packs come a frame each, the first not in the
+## crossing's own frame nor the folk's after it (it was 5.7 ms of the web's 16).
+func test_over_a_line_the_packs_come_after_the_crossings_frames() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	autofree(world.camera_rig)
+	world.map = MapData.load_by_id("deepwood")
+	var foes := CountingFoes.new()
+	foes.world = world
+	foes.set_process(false)
+	world.add_child(foes)
+	foes.come_in()
+	for frame in Foes.COME_AFTER - 1:
+		foes._process(0.016)
+	assert_eq(foes.asked, 0, "none in the crossing's frame or the next")
+	for frame in 5:
+		foes._process(0.016)
+	assert_eq(foes.asked, 3, "then a pack a frame, until none is left to come")
+
+
+## Folk who are only counted: seven live on the map walked into.
+class CountingFolk extends Folk:
+	var stood := 0
+	var hours := 0
+
+	func folk_of(_data: MapData) -> Array:
+		return [{}, {}, {}, {}, {}, {}, {}]
+
+	func _stand(_npc: Dictionary) -> Npc:
+		stood += 1
+		return null
+
+	func keep_hours(_arriving := false) -> void:
+		hours += 1
+
+
+## PIX-603: and its folk a few a frame from the frame after the crossing's,
+## each lot put where the hour has it (Saltmere's at once were 12 ms).
+func test_over_a_line_the_folk_come_a_few_a_frame() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	autofree(world.camera_rig)
+	world.map = MapData.load_by_id("saltmere")
+	var folk := CountingFolk.new()
+	folk.world = world
+	folk.set_process(false)
+	world.add_child(folk)
+	var came := [0]
+	folk.come_in(func(_villager: Npc) -> void: came[0] += 1)
+	folk._process(0.016)
+	assert_eq(folk.stood, 0, "none in the crossing's frame")
+	var by_frame: Array[int] = []
+	for frame in 5:
+		folk._process(0.016)
+		by_frame.append(folk.stood)
+	assert_eq(by_frame, [3, 6, 7, 7, 7] as Array[int])
+	assert_eq(folk.hours, 3, "each lot where the hour puts it")
+	assert_eq(came[0], 7, "and each coming into sight")
+	folk.come_in(func(_villager: Npc) -> void: pass)
+	folk._process(0.016)
+	folk._process(0.016)
+	folk.spawn_for(world.map)
+	folk._process(0.016)
+	assert_eq(folk.stood, 7 + 3 + 7, "a door taken meanwhile makes its own folk, and none of the line's after")
+
+
 ## A camera that shows what lies left of `edge` and nothing past it.
 class EdgeCamera extends CameraRig:
 	var edge := 0.0

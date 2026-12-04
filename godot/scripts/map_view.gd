@@ -348,10 +348,8 @@ func planning(arrival_at: Vector2i, slices: Slicer) -> void:
 	arrival = arrival_at
 	slices.add("plan_houses", _plan_houses)
 	_layers["rooms"].plan(self, slices)
-	# The props' plan and the camps' share one unit, as they always did.
-	slices.add("plan_props", func() -> void:
-		_plan_props()
-		CampsLayer.plan_in(self))
+	slices.add("plan_props", _plan_props)
+	CampsLayer.planning(self, slices)
 	_layers["ruins"].plan(self, slices)
 	_layers["gates"].plan(self, slices)
 	slices.add("plan_hamlet", _plan_hamlet)

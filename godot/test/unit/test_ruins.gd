@@ -83,6 +83,18 @@ func test_the_same_map_draws_the_same_ruin() -> void:
 	assert_eq(Ruins.plan(grid), Ruins.plan(grid))
 
 
+## PIX-603: a look drawn ahead of the rest (Neighbours, a look a unit) and
+## out of order leaves the same atlas, pixel for pixel.
+func test_the_atlas_drawn_a_look_at_a_time_is_the_same() -> void:
+	var whole := RuinArt.atlas().get_data()
+	RuinArt._atlas = null
+	RuinArt._looks.clear()
+	RuinArt.draw_look(2)
+	RuinArt.draw_look(0)
+	RuinArt.draw_look(2)
+	assert_eq(RuinArt.atlas().get_data(), whole)
+
+
 func test_the_atlas_holds_every_piece() -> void:
 	assert_eq(RuinArt.WALLS, RuinArt.LOOKS.size() * RuinArt.BASES.size() * RuinArt.VARIANTS)
 	assert_eq(RuinArt.atlas().get_height(), ceili(RuinArt.COUNT / float(RuinArt.COLUMNS)) * RuinArt.TILE)

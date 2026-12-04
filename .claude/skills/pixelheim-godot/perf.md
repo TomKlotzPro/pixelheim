@@ -6,8 +6,8 @@ Read before a change that adds work per frame, nodes to a map, lights, or time t
 
 | Tool | Measures | Window? |
 |---|---|---|
-| `--screenshot perf` (`PerfProbe`, the perf guard) | physics, process, render per frame | **yes**: headless it prints `-`, the dummy renderer never emits `frame_pre_draw`/`frame_post_draw` |
-| `--screenshot crossing` | a walk's frames over a line between maps | **yes**: headless it reports `frames 0` |
+| `--screenshot perf` (`PerfProbe`, the perf guard) | the whole frame (mean, 95th, worst: PIX-603), physics, process, render per frame | **yes**: headless it prints `-`, the dummy renderer never emits `frame_pre_draw`/`frame_post_draw` |
+| `--screenshot crossing` | a walk's frames over a line between maps, its busiest ones split (physics, the maps beside) and the units over 3 ms named | **yes**: headless it reports `frames 0` |
 | `motion`, `line-motion` | steps back in the hero's walk, by pixels | **yes** (CI's windowed jobs walk them) |
 | `lookbook.sh --perf`, `lookbook`, `film` | the GPU side: draws, shaders, lights | **yes** |
 | `cpu=`, `paced=` (PIX-355, PIX-445) | each frame timed to the next once the Reach is worked out ahead, ms median/95th percentile; `paced=` the median in rounds of `PerfProbe.Pace` timed between the frames, which the `cpu-*` flows hold to budgets (below), headless only and each alone after the rest (`flows.sh`: beside other runs, or a window's software drawing, a CI frame read 4-7x its cost) | no, and never beside other runs |
@@ -93,6 +93,44 @@ The music's own level is about -23 to -34 dBFS. A hushed door or gate begins 0.1
 
 What is left before the title is the engine (wasm, 10.1 MB gzipped) and the pck's 9.4, most of it the game's own WAVs. Mounting a pack takes one frame (13.4-13.8 ms the takes, 16.5-17.0 the tracks, timed in a scratch export: the bytes copied out of the browser's buffer, written to `/tmp`, the pack's index read, the lists read again), under the music's 43 ms ring. `web_perf.py`, two rounds turn about with main's export, the same within the machine's noise: the City at night 2.20-2.30/2.70-2.90 -> 2.20-2.80/2.80-3.30, the Reach at night 2.70-2.90/3.20-3.30 -> 2.90-3.50/3.30-3.90, the line's slowest frame 12.9-15.1 -> 14.6-17.0 ms (the first round of the branch's ran high throughout, its second as main's). The music stays at Vorbis quality 5 (about 84 kbit/s): it no longer delays the start, and this machine's only Vorbis encoder (ffmpeg's own, which `music_prep.py` uses) fails an assertion at quality 2 and 3; a smaller bundle needs libvorbis and Tom's ear. Since PIX-552 the title's track comes first in `title.pck` (1.8 MB, some 3 s at 0.6 MB/s, under 1 s at 2 MB/s) and `music.pck` is 40.7 MB without it; the packs are still fetched after the game runs, so the columns before the title stand.
 
+**The frame budget after v0.420-v0.428 (PIX-603, 2026-12-04, with the packs and the paid audio, the laptop under another account's playtest at a load of 4-10, Chrome 156, `web_perf.py`, three rounds turn about of main's export (v0.428, with this ticket's measuring) and the branch's; ms).** `PerfProbe.sample` now leads with `frame`, the whole frame from one `process_frame` to the next, mean/95th/worst, and `web_perf.py` has the busiest places as runs: `reach` (the line into the Deepwood walked at night, then the frames standing past it), `shore` (the line into Saltmere), `reeds` (the Mirefen's beds in the wind), `hunt` (a pack of wolves hunting the hero under the Deepwood's crowns), `square` (the City's square at 19:30), `fight` and `fight-still` (cpu-fight's pack of goblins, with the blows' juice and with Reduce motion) and `title`; `coast` stands at 23:00 with its foes felled, as `night`'s packs felled the hero within the run and it had been measuring the inn he woke in (PIX-532's and PIX-551's coast numbers above may be the inn's).
+
+| Place | `cpu=` median / 95th | Frame: mean | 95th | worst | Render | Draws |
+|---|---|---|---|---|---|---|
+| the Reach at night, past the line (`reach`) | 3.20-4.00 / 4.10-5.10 | 3.51-4.23 | 4.30-4.80 | 4.80-5.50 | 1.84-2.16 | 123-125 |
+| Saltmere by night, the beam turning (`coast`) | 2.20-2.80 / 2.60-3.50 | 2.42-3.16 | 2.90-3.80 | 3.40-4.30 | 1.07-1.29 | 98 |
+| the Mirefen's reeds in the wind (`reeds`) | 2.50-3.80 / 3.30-4.60 | 2.82-4.32 | 3.50-5.00 | 4.10-6.60 | 1.36-1.89 | 147 |
+| the Deepwood, a pack hunting (`hunt`) | 3.40-4.80 / 4.20-5.50 | 3.67-5.09 | 4.40-5.80 | 5.60-9.10 | 1.77-2.36 | 184 |
+| the City's square at dusk (`square`) | 3.00-3.60 / 3.80-4.30 | 3.35-3.88 | 4.00-4.60 | 4.80-5.20 | 1.68-1.91 | 170 |
+| the Reach at night (`night`) | 3.10-3.70 / 4.20-4.30 | 3.25-4.05 | 3.70-4.60 | 8.90-9.60 | 1.25-1.49 | 121 |
+| the City at night (`town`) | 2.30-2.90 / 3.00-3.40 | 2.58-3.18 | 3.30-3.70 | 3.90-4.50 | 1.33-1.51 | 132 |
+| a pack fought (`fight` / `fight-still`) | 2.60-3.50 / 3.60-4.80, still 2.20-2.80 / 3.40-3.60 | 2.68-3.48, still 2.32-3.02 | 3.40-4.10 | 3.90-5.00 | 1.23-1.54 | 99 |
+| the title (`title`) | 1.90-2.50 / 2.40-3.10 | 2.21-2.90 | 2.70-3.50 | 3.00-3.80 | 1.32-1.67 | 106 |
+
+That is main; the branch read the same within the noise in every row (the Reach past the line 3.48-4.71 mean, the coast 1.90-3.15, the reeds 2.41-3.68, the hunt 3.62-4.05, the square 2.89-3.46, the title 2.21-2.55): nothing here changes a steady frame. Against the last numbers above (the Reach at night 2.70-3.50 median, the City 2.00-2.80, 2026-11-23/26) a frame reads 0.3-0.5 ms dearer, on a busier machine: **a steady frame is still 3-5 ms of 16.7 everywhere, its worst under 10.**
+
+**What each new thing costs a frame**, read by taking it out of a scratch export, three rounds turn about with the branch's (frame mean): the trees opened round four foes (`foes_at`, `foes_after`: four more ovals a pixel of what stands) on the hunt 3.62-4.05 with them, 3.73-3.96 with two, 3.81-4.28 with the hero's alone (render 1.75-1.88, 1.78-1.86, 1.79-2.01); the sway on the reeds 2.41-3.68 with it, 2.47-2.88 without (render 1.21-1.62 against 1.21-1.36), on the coast 1.90-3.15 against 1.83-1.93; the beam 1.90-2.19 without it (render 0.97-1.05 against 0.93-1.30); the near sounds' players 1.80-2.10 without them on the coast, 2.47-2.73 on the reeds; the blows' juice about 0.4 ms of a fight's frame (`fight` against `fight-still`, which stops the wind too). None reads over the machine's noise (0.3-1.0 ms from one round to the next), so no shader was touched: skipping the ovals where no foe hunts, or packing the sway's work, would win nothing that can be measured. The ash's burn read six cells past a map's lines (`AshLand.ACROSS`; headless, `reentry`, two rounds each with 6 and with 0) is 9-27 ms of a map's first working out against 1-6, once a session a map (KeptGround keeps it), in units of 1.8-4.9 ms at most on the loaded desktop (0.3-0.6 without): already kept and sliced, and the browser's units of it stayed under Neighbours' 3 ms.
+
+**The long frames were at the lines, and none of them a shader's.** The slowest frame of the walk (`crossing`'s `frames=`, which now waits for the web's audio packs: one mounted mid-walk, 13-17 ms, had read as the line's):
+
+| Walk | Slowest frame, main | the branch |
+|---|---|---|
+| into the Deepwood by day (`line`) | 21.3-22.0 | 9.6-10.3 |
+| into the Deepwood at night (`reach`) | 23.0-24.3 | 9.7-10.8 |
+| into Saltmere (`shore`), the audio packs left out | 21.6-21.7 | 9.3-11.3 |
+| into Saltmere, with them | 35.2-38.4, the frame after 17.1-19.7 | 16.4-26.7 (see below), the frame after 9.3-12.4 |
+
+`CROSSING busy frame` lines now say how much of a frame's work its physics ticks took (the hand-over is one's) and the maps beside; `CROSSING unit` lines name each kind of unit that has taken over 3 ms. What the hand-over's frame held, and where it went:
+
+- **A font set up again** (7.5 ms, and most of the frame after): `UiStyle._smooth_font` gave Nunito its fallbacks anew at each cut's first use, the big bold's being the place's card at the line; every label in the face was shaped and laid out again. Set once a weight now (`_faces`).
+- **The first pack** (5.7 ms): made in the crossing's own frame. Now from `Foes.COME_AFTER` (3) frames on, a pack a frame as before.
+- **The folk all at once** (the frame after: Saltmere's 12 ms, each new face dyed as it is made): `Folk.COME_A_FRAME` (3) a frame, each lot put where the hour has it before it is drawn.
+- What is left of the hand-over's frame, some 9 ms: the world moved under the hero, the track changed (3 ms), the place named (1.7).
+
+**Units over Neighbours' 3 ms in the browser** (each runs alone in its frame, which is that long and the frame's own 3): the camps' plan was 15.1-15.7 ms (`plan_props`; Saltmere's 12 ms on the desktop where 2026-12-02 read 4.5-4.9, its captain's cove 7.4 of them), planned anew each time a map was drawn beside the hero and once more working it out ahead; the ruins' atlas 16.2-16.9 (`ruins`, once a session). Now the camps are planned a pack a unit (`plan_camps`: 9.1-9.5 at most, the captain's) and kept for the session (`KeptGround.camps_kept`: nothing on a second drawing), and the atlas is drawn a look a unit with the plane, ahead (`plan_ruin_art`, 5.2-6.5). Still over 3 ms, as on main: `decor_props` 4.5-5.3, `plan_load` 3.8-4.4, `plan_mire` 3.6-4.1, `stitch_line` 3.2-3.4, `nightshadows_walls` 3.1-3.2, each a frame of 7-9 ms.
+
+**Not fixed: a paid ambience take first played is decoded whole in its frame** (some 16 ms, once a take a session; the walk to Saltmere meets one, at whichever frame the sprinkle's dice play it: `shore`'s 16.4-26.7 is that frame alone or on the hand-over's). The music had the same until it was streamed (PIX-416). With the three ambience voices and the bed streamed too in a scratch export, `shore` read 9.1-9.7 in three runs; but a stream is held by a long task where a sample plays on (a door's build), so it is a choice for the ear, not made here.
+
 ## Entering a map (`reentry`, ms)
 
 | Map | First visit | Again | Drawn beside (BESIDE total) | Nodes | of which decor |
@@ -108,7 +146,7 @@ What is left before the title is the engine (wasm, 10.1 MB gzipped) and the pck'
 
 Decor (one node a piece) is the largest part of drawing a map. A first visit costs 2-4 times a return (`KeptGround` keeps the worked-out ground); the town gains nothing on return. Memory kept after both rounds: +9 MB, kept ground 1.34 MB.
 
-The camps laid round their packs (PIX-589, 2026-12-02, headless, the laptop under other agents' load, `CampsLayer.plan_camps` alone, the median of 15 calls, three rounds turn about with main's): the overworld 2.4-2.6 -> 3.4-3.6 ms, Saltmere 0.9-1.0 -> 4.5-4.9, the mountain road 0.7 -> 3.1-3.5, the Mirefen 1.3-1.4 -> 3.2-3.5, the Deepwood 1.3-1.5 -> 3.2-3.5, Greyhold 1.3-1.4 -> 1.7-1.9. Once a map, in `plan_props`: each fire the search offers (`FIRE_*`) asks `Ways.kept_open` for itself, its stash and each log beside it, after the cheap tests (`alone`, how far off the tent and the bedroll). A house is asked cell by cell round each piece (`NightShadows.is_house`): `PunyTown.houses` over the whole grid cost the Reach 1.6 ms more.
+The camps laid round their packs (PIX-589, 2026-12-02, headless, the laptop under other agents' load, `CampsLayer.plan_camps` alone, the median of 15 calls, three rounds turn about with main's): the overworld 2.4-2.6 -> 3.4-3.6 ms, Saltmere 0.9-1.0 -> 4.5-4.9, the mountain road 0.7 -> 3.1-3.5, the Mirefen 1.3-1.4 -> 3.2-3.5, the Deepwood 1.3-1.5 -> 3.2-3.5, Greyhold 1.3-1.4 -> 1.7-1.9. Once a map, in `plan_props`: each fire the search offers (`FIRE_*`) asks `Ways.kept_open` for itself, its stash and each log beside it, after the cheap tests (`alone`, how far off the tent and the bedroll). A house is asked cell by cell round each piece (`NightShadows.is_house`): `PunyTown.houses` over the whole grid cost the Reach 1.6 ms more. Since PIX-603 the camps are their own units after `plan_props`, a pack each (`plan_camps`), and kept for the session on the Reach's plane (above).
 
 Most of the Deepwood's decor was not its 2142 tree sprites (about 10 ms) but working out its clumps (`Woods.look_at` and `.pieces`, about 25 ms). Since PIX-360 a map's woods are kept for the session (`KeptGround.woods`, cell by cell as they are first drawn). On 2026-10-22, nodes the same, "again" went deepwood 56 -> 26 ms, town 36 -> 26, greyhold 23 -> 17 and frostgate 21 -> 15. BESIDE went deepwood 52.7 -> 23.1 ms, town 34.9 -> 25.0, greyhold 20.1 -> 13.4 and frostgate 17.4 -> 11.6. The cost is +2.7 MB of memory kept after both rounds (+12.7 MB in all).
 

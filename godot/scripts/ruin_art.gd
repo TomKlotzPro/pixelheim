@@ -127,6 +127,8 @@ const PLINTH := [
 const PLINTH_RISE := 5
 
 static var _atlas: Image
+## The looks drawn into it so far (draw_look).
+static var _looks := {}
 static var _tileset: TileSet
 static var _plinth: Texture2D
 
@@ -185,45 +187,54 @@ static func plinth() -> Texture2D:
 ## Every piece, drawn once a session, each from its own seed (the same
 ## pixels every time).
 static func atlas() -> Image:
-	if _atlas != null:
-		return _atlas
-	_atlas = Image.create(COLUMNS * TILE, ceili(COUNT / float(COLUMNS)) * TILE, false, Image.FORMAT_RGBA8)
+	for look in LOOKS.size():
+		draw_look(look)
+	return _atlas
+
+
+## One look's pieces drawn into the atlas, once (PIX-603: all four at once
+## were 17 ms of one frame in the browser, in the first map with ruins drawn
+## beside the hero; Neighbours draws them ahead, a look a unit).
+static func draw_look(look: int) -> void:
+	if _looks.has(look):
+		return
+	_looks[look] = true
+	if _atlas == null:
+		_atlas = Image.create(COLUMNS * TILE, ceili(COUNT / float(COLUMNS)) * TILE, false, Image.FORMAT_RGBA8)
 	var sheet: Image = (load(PunyDungeon.SHEET) as Texture2D).get_image()
 	sheet.convert(Image.FORMAT_RGBA8)
-	for look in LOOKS.size():
-		var name: String = LOOKS[look]
-		for base in BASES.size():
-			var stone := _tinted(sheet, BASES[base], STONE[name])
-			if base < TOPS:
-				_run_bricks(stone)
-			for variant in VARIANTS:
-				var piece := stone.duplicate() as Image
-				var dice := RandomNumberGenerator.new()
-				dice.seed = hash([name, base, variant])
-				if variant != PLAIN:
-					_crack(piece, dice, STONE[name])
-				if variant == GROWN:
-					_grow(piece, dice, GROWTH[name], CLUMPS[name])
-				elif variant != PLAIN:
-					_chip(piece, dice, variant, STONE[name])
-					_grow(piece, dice, GROWTH[name], 1)
-				_atlas.blit_rect(piece, Rect2i(0, 0, TILE, TILE), coords(wall(look, base, variant)) * TILE)
-				# The same stone standing with its battlements.
-				for shape in SHAPES.size():
-					if variant < STANDING_VARIANTS and SHAPES[shape].x == base:
-						var battled := piece.duplicate() as Image
-						_battle(battled, SHAPES[shape].y, STONE[name])
-						_atlas.blit_rect(battled, Rect2i(0, 0, TILE, TILE), coords(standing(look, shape, variant)) * TILE)
-		for shadow in SHADOWS:
-			for litter in LITTER:
-				var dice := RandomNumberGenerator.new()
-				dice.seed = hash([name, shadow, litter, "ground"])
-				_atlas.blit_rect(_ground_piece(name, shadow, litter, dice), Rect2i(0, 0, TILE, TILE), coords(ground(look, shadow, litter)) * TILE)
-		for variant in MOUNDS:
+	var name: String = LOOKS[look]
+	for base in BASES.size():
+		var stone := _tinted(sheet, BASES[base], STONE[name])
+		if base < TOPS:
+			_run_bricks(stone)
+		for variant in VARIANTS:
+			var piece := stone.duplicate() as Image
 			var dice := RandomNumberGenerator.new()
-			dice.seed = hash([name, variant, "mound"])
-			_atlas.blit_rect(_mound(name, variant, dice), Rect2i(0, 0, TILE, TILE), coords(mound(look, variant)) * TILE)
-	return _atlas
+			dice.seed = hash([name, base, variant])
+			if variant != PLAIN:
+				_crack(piece, dice, STONE[name])
+			if variant == GROWN:
+				_grow(piece, dice, GROWTH[name], CLUMPS[name])
+			elif variant != PLAIN:
+				_chip(piece, dice, variant, STONE[name])
+				_grow(piece, dice, GROWTH[name], 1)
+			_atlas.blit_rect(piece, Rect2i(0, 0, TILE, TILE), coords(wall(look, base, variant)) * TILE)
+			# The same stone standing with its battlements.
+			for shape in SHAPES.size():
+				if variant < STANDING_VARIANTS and SHAPES[shape].x == base:
+					var battled := piece.duplicate() as Image
+					_battle(battled, SHAPES[shape].y, STONE[name])
+					_atlas.blit_rect(battled, Rect2i(0, 0, TILE, TILE), coords(standing(look, shape, variant)) * TILE)
+	for shadow in SHADOWS:
+		for litter in LITTER:
+			var dice := RandomNumberGenerator.new()
+			dice.seed = hash([name, shadow, litter, "ground"])
+			_atlas.blit_rect(_ground_piece(name, shadow, litter, dice), Rect2i(0, 0, TILE, TILE), coords(ground(look, shadow, litter)) * TILE)
+	for variant in MOUNDS:
+		var dice := RandomNumberGenerator.new()
+		dice.seed = hash([name, variant, "mound"])
+		_atlas.blit_rect(_mound(name, variant, dice), Rect2i(0, 0, TILE, TILE), coords(mound(look, variant)) * TILE)
 
 
 ## Merlons along the `battled` sides of a wall's top: crenels cut out (the

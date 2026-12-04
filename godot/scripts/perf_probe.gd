@@ -8,20 +8,26 @@ class_name PerfProbe
 ## objects and nodes at the end. Beauty is spent against this budget.
 
 
-## One line: "physics 0.74/1.57 | process 0.41/0.91 | render ... | draws 43
-## objects 879 nodes 1460 particles 420" (ms average/95th percentile;
-## particles: how many the emitting systems hold, PIX-225).
+## One line: "frame 2.91/3.52/7.10 | physics 0.74/1.57 | process 0.41/0.91 |
+## render ... | draws 43 objects 879 nodes 1460 particles 420" (ms
+## average/95th percentile; particles: how many the emitting systems hold,
+## PIX-225). `frame` is the whole of it, from one process_frame to the next,
+## with its worst after (PIX-603): what the browser takes to show a frame is
+## in it, and in a window the wait for vsync.
 static func sample(node: Node, frames := 300, warmup := 30) -> String:
 	var tree := node.get_tree()
 	for i in warmup:
 		await tree.process_frame
 	var marks := {"phys": 0, "proc": 0, "pre": 0}
-	var spans := {"physics": [], "process": [], "render": []}
+	var spans := {"frame": [], "physics": [], "process": [], "render": []}
 	var on_phys := func() -> void:
 		if int(marks["phys"]) == 0:
 			marks["phys"] = Time.get_ticks_usec()
 	var on_proc := func() -> void:
-		marks["proc"] = Time.get_ticks_usec()
+		var now := Time.get_ticks_usec()
+		if int(marks["proc"]) > 0:
+			spans["frame"].append((now - int(marks["proc"])) / 1000.0)
+		marks["proc"] = now
 	var on_pre := func() -> void:
 		marks["pre"] = Time.get_ticks_usec()
 	var on_post := func() -> void:
@@ -45,6 +51,8 @@ static func sample(node: Node, frames := 300, warmup := 30) -> String:
 	var parts: Array[String] = []
 	for key: String in spans:
 		parts.append("%s %s" % [key, summary(spans[key])])
+	if not spans["frame"].is_empty():
+		parts[0] += "/%.2f" % float(spans["frame"].max())
 	# Developer output, not the player's: no words for the translators.
 	parts.append("%s %d %s %d %s %d %s %d" % [
 		"draws", Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),

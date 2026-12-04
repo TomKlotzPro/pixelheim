@@ -86,6 +86,40 @@ func test_coming_back_takes_it_from_what_was_kept() -> void:
 	assert_eq(KeptGround.decks(again), Gathering.decks(MapData.load_by_id("deepwood")), "the decks as dealt")
 
 
+## `map_id` planned as Neighbours plans it, unit by unit: its view.
+func _planned(map_id: String) -> MapView:
+	var view := MapView.new(MapData.load_by_id(map_id), null)
+	var slices := Slicer.new()
+	view.planning(view.data.spawn, slices)
+	slices.finish()
+	return view
+
+
+## PIX-603: the camps round a map's packs are planned a pack a unit, the
+## same camps as planned at once, and once a session (each drawing of
+## Saltmere beside the hero planned them anew, 12 ms of one frame).
+func test_the_camps_are_planned_a_pack_at_a_time_and_once() -> void:
+	KeptGround.forget()
+	var bare := MapView.new(MapData.load_by_id("saltmere"), null)
+	# What the plan has done to the map by the time it comes to the camps.
+	bare._plan_houses()
+	bare._plan_props()
+	assert_true(KeptGround.camps_kept(bare.data).is_empty(), "none kept yet")
+	var whole := CampsLayer.plan_camps(bare.data)
+	assert_gt(whole.size(), 10)
+	var first := _planned("saltmere")
+	assert_eq(first.camps, whole, "a pack a unit, the camps as planned at once")
+	var kept: Dictionary = KeptGround.camps_kept(bare.data)["kept"]
+	assert_eq(kept, whole, "kept as the map had them")
+	assert_eq(_planned("saltmere").camps, whole, "and taken from there")
+	assert_same(KeptGround.camps_kept(bare.data)["kept"], kept, "not planned again")
+	bare.data.covered[bare.data.spawn + Vector2i.RIGHT] = true
+	assert_true(KeptGround.camps_kept(bare.data).is_empty(), "a cell covered since: planned again")
+	var room := MapData.load_by_id("town_inn")
+	KeptGround.keep_camps(room, {})
+	assert_true(KeptGround.camps_kept(room).is_empty(), "off the Reach's plane nothing is kept")
+
+
 func test_a_map_drawn_differently_is_worked_out_again() -> void:
 	var hamlet := MapData.load_tiered("town", Town.projects_through(1), 1)
 	var kept := KeptGround.of(hamlet, hamlet.grid, MapView.EDGE_PAD)
