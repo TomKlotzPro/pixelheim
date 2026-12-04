@@ -201,7 +201,8 @@ func keep_hours(arriving := false) -> void:
 				standing[villager.cell] = true
 		elif villager.gather_at != villager.NOWHERE:
 			taken[villager.gather_at] = true
-	var spots := Town.gathering_spots(map, standing) if gathering else ([] as Array[Vector2i])
+	# Nor within a cell of the hero, as they come (Pip was stood on Chloe).
+	var spots := Town.gathering_spots(map, standing.merged({world.player_cell: true})) if gathering else ([] as Array[Vector2i])
 	for villager: Npc in folk:
 		var id := String(villager.data["id"])
 		if not villager.data.get("wander", false) and not id.begins_with("worker_"):
