@@ -1,0 +1,19 @@
+# Fishing's flows (PIX-361: a feature's flows, read after tools/flows.txt
+# as its own, scripts/features/fishing/), a line each as in flows.txt.
+# A bite on the line (PIX-620): E at the bridge's spot casts, the float
+# sits, then dips; E on the dip lands the catch and its size is the spot's
+# record; E before the dip, or none through it, and it slips off, nothing
+# caught and nothing kept. Held for a shot the float bobs and sinks, and
+# with reduce motion stands still (the dip is its colour).
+bite-landed | --map town --at 66,21 --walk r --fish land | cell=\(66, 21\) fishing=landed town_bridge:[a-z_]+:\d+ floats=.+ | gathering field town
+bite-early | --map town --at 66,21 --walk r --fish early | cell=\(66, 21\) fishing=early floats= prompt=shown | gathering field town
+bite-late | --map town --at 66,21 --walk r --fish late | cell=\(66, 21\) fishing=late floats= prompt=shown | gathering field town
+bite-sitting | --map town --at 66,21 --walk r --fish sit --zoom play | fishing=sitting bobbing hudclash=none | gathering field town
+bite-dipped | --map town --at 66,21 --walk r --fish dip --zoom play | fishing=dipped bobbing hudclash=none | gathering field town
+bite-still | --map town --at 66,21 --walk r still --fish dip | fishing=dipped still | gathering field town
+# By night and in a storm the bites differ and the rare catches come up
+# more (the rules are test_fishing's); a cast still lands on its dip.
+bite-night | --map town --at 66,21 --walk r night --fish land | fishing=landed town_bridge:[a-z_]+:\d+ | gathering field town night
+bite-storm | --map town --at 66,21 --walk r storm --fish land | fishing=landed town_bridge:[a-z_]+:\d+ storm=.+ | gathering field town
+# The record is in the courier's book, on the place's page.
+bite-book | --map town --at 66,21 --walk r --post book --fish land journal --tab book | open=journal_screen fishing=landed town_bridge:[a-z_]+:\d+ book:town_bridge | gathering screen town
