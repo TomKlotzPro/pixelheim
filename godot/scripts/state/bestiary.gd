@@ -481,7 +481,7 @@ static func matched_attack(level: int) -> float:
 ## the foe's armour.
 static func hero_skill_damage(hero: HeroState, pack: InventoryState, skill: Dictionary, fighter: Dictionary, roll: Callable) -> int:
 	# Skill-power passives (PIX-190) and the hero's mastery of the kind.
-	var raw := Skills.skill_power(hero, pack, skill) * (1.0 + float(HeroRules.passives(hero)["skillPower"])) * (1.0 + mastery_bonus(hero.mastery, fighter["id"]))
+	var raw := Skills.skill_power(hero, pack, skill) * (1.0 + float(HeroRules.passives(hero, pack)["skillPower"])) * (1.0 + mastery_bonus(hero.mastery, fighter["id"]))
 	return through_armor(variance(raw, roll), int(fighter["defense"]) / 2.0)
 
 
@@ -497,7 +497,7 @@ static func hero_attack_damage(hero: HeroState, pack: InventoryState, fighter: D
 static func hero_attack(hero: HeroState, pack: InventoryState, fighter: Dictionary, inspired: bool, roll: Callable, song_crit := 0.12, extra_crit := 0.0) -> Dictionary:
 	var held := HeroRules.weapon(pack)
 	var raw := float(HeroRules.effective_stat(hero, pack, HeroRules.weapon_stat(pack)) + (HeroRules.gear_damage(held) if not held.is_empty() else 2))
-	var passives := HeroRules.passives(hero)
+	var passives := HeroRules.passives(hero, pack)
 	var chance: float = passives["critChance"] + (song_crit if inspired else 0.0) + extra_crit
 	var crit: bool = chance > 0 and roll.call() < chance
 	if crit:

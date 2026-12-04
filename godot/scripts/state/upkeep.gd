@@ -33,12 +33,13 @@ func hurt(amount: int) -> bool:
 	return owner.hero.hp == 0
 
 
-## A blow comes at the hero at `now`: true when the Aegis of the Ash takes
-## it whole (PIX-376), the first of a fight, after CALM_SECONDS without one.
+## A blow comes at the hero at `now`: true when the Aegis of the Ash (or
+## the Warden's whole set, PIX-621) takes it whole (PIX-376), the first of
+## a fight, after CALM_SECONDS without one.
 func wards(now: float) -> bool:
 	var first := now - _last_blow_at >= CALM_SECONDS
 	_last_blow_at = now
-	return first and owner.pack.wears_rule("blocksFirstBlow")
+	return first and bool(HeroRules.passives(owner.hero, owner.pack)["blocksFirstBlow"])
 
 
 ## A heal that lands, up to the cap; returns how much took.
@@ -94,7 +95,7 @@ func hp_restore(item: Dictionary) -> int:
 ## 60 + 3 per point of strength (worn grants included) + carry passives.
 func carry_capacity() -> int:
 	var strength: int = owner.hero.stats.get("strength", 0) + owner.pack.granted_stat("strength")
-	return 60 + strength * 3 + int(HeroRules.passives(owner.hero)["carryBonus"])
+	return 60 + strength * 3 + int(HeroRules.passives(owner.hero, owner.pack)["carryBonus"])
 
 
 ## The hero as drawn: plain clothes under whatever is worn (PunyArt.dressed),

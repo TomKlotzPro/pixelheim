@@ -509,10 +509,6 @@ msgid "Blight"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Blocks the first blow of every fight"
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "Blown off the bridge on a windy day. Half of Pixelheim says it's theirs. The other half says keep it, it's yours now."
 msgstr ""
 
@@ -11385,7 +11381,63 @@ msgid "Where the Tidecaller fell, a stair shows in the rock, salt wind blowing d
 msgstr ""
 
 #: assets/data/economy.json
+msgid "+10% gold from kills"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "+15 carry weight"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "+15% damage to a foe nearly down"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "+15% to your heals"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "+5% crit chance"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "+5% move speed"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "+8% skill power"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "3% of damage dealt heals you"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "4% of damage dealt heals you"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "A kill gives back 2 EN"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Abyssal"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "After a roll, your next blow crits"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Blocks the first blow of every fight"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Blows may freeze a foe for a moment"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Blows may set a foe alight"
 msgstr ""
 
 #: assets/data/economy.json
@@ -11437,11 +11489,23 @@ msgid "I've followed armies since before you were born. I sell what keeps soldie
 msgstr ""
 
 #: assets/data/economy.json
+msgid "No blow knocks you back"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Pick, plate or pickled egg. The mine pays in iron, I sell in iron."
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Poison never takes"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Primordial"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Roll ready 20% sooner"
 msgstr ""
 
 #: assets/data/economy.json
@@ -11454,6 +11518,10 @@ msgstr ""
 
 #: assets/data/economy.json
 msgid "Three wagons up the pass, one wagon down. What's left is for sale - furs, glass and good steel."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Wolves don't run from you"
 msgstr ""
 
 #: assets/data/economy.json
@@ -21058,6 +21126,10 @@ msgstr ""
 
 #: scripts/state/inventory_state.gd
 msgid "Fine {item}"
+msgstr ""
+
+#: scripts/state/inventory_state.gd
+msgid "Whole set: %s"
 msgstr ""
 
 #: scripts/state/inventory_state.gd

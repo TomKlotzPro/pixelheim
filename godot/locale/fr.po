@@ -509,10 +509,6 @@ msgid "Blight"
 msgstr "Flétrissure"
 
 #: assets/data/catalog.json
-msgid "Blocks the first blow of every fight"
-msgstr "Pare le premier coup de chaque combat"
-
-#: assets/data/catalog.json
 msgid "Blown off the bridge on a windy day. Half of Pixelheim says it's theirs. The other half says keep it, it's yours now."
 msgstr "Envolé du pont un jour de grand vent. La moitié de Pixelheim dit qu'il est à elle. L'autre moitié dit de le garder, il est à vous maintenant."
 
@@ -11385,8 +11381,64 @@ msgid "Where the Tidecaller fell, a stair shows in the rock, salt wind blowing d
 msgstr "Là où l'Appelle-Marée est tombé, un escalier apparaît dans la roche, le vent salé s'y engouffre : tout droit jusqu'à la plage."
 
 #: assets/data/economy.json
+msgid "+10% gold from kills"
+msgstr "+10 % d'or sur les ennemis vaincus"
+
+#: assets/data/economy.json
+msgid "+15 carry weight"
+msgstr "+15 de poids porté"
+
+#: assets/data/economy.json
+msgid "+15% damage to a foe nearly down"
+msgstr "+15 % de dégâts sur un ennemi presque à terre"
+
+#: assets/data/economy.json
+msgid "+15% to your heals"
+msgstr "+15 % à vos soins"
+
+#: assets/data/economy.json
+msgid "+5% crit chance"
+msgstr "+5 % de critique"
+
+#: assets/data/economy.json
+msgid "+5% move speed"
+msgstr "+5 % de vitesse"
+
+#: assets/data/economy.json
+msgid "+8% skill power"
+msgstr "+8 % de puissance des compétences"
+
+#: assets/data/economy.json
+msgid "3% of damage dealt heals you"
+msgstr "3 % des dégâts infligés vous soignent"
+
+#: assets/data/economy.json
+msgid "4% of damage dealt heals you"
+msgstr "4 % des dégâts infligés vous soignent"
+
+#: assets/data/economy.json
+msgid "A kill gives back 2 EN"
+msgstr "Chaque ennemi tué rend 2 EN"
+
+#: assets/data/economy.json
 msgid "Abyssal"
 msgstr "des abysses"
+
+#: assets/data/economy.json
+msgid "After a roll, your next blow crits"
+msgstr "Après une roulade, coup critique assuré"
+
+#: assets/data/economy.json
+msgid "Blocks the first blow of every fight"
+msgstr "Pare le premier coup de chaque combat"
+
+#: assets/data/economy.json
+msgid "Blows may freeze a foe for a moment"
+msgstr "Vos coups peuvent figer un ennemi un instant"
+
+#: assets/data/economy.json
+msgid "Blows may set a foe alight"
+msgstr "Vos coups peuvent enflammer un ennemi"
 
 #: assets/data/economy.json
 msgid "Brews, cures, reagents. I pay full price for raw materials."
@@ -11437,12 +11489,24 @@ msgid "I've followed armies since before you were born. I sell what keeps soldie
 msgstr "Je suis les armées depuis avant votre naissance. Je vends ce qui garde les soldats en vie."
 
 #: assets/data/economy.json
+msgid "No blow knocks you back"
+msgstr "Aucun coup ne vous fait reculer"
+
+#: assets/data/economy.json
 msgid "Pick, plate or pickled egg. The mine pays in iron, I sell in iron."
 msgstr "Pioche, plastron ou œuf au vinaigre. La mine paie en fer, je vends en fer."
 
 #: assets/data/economy.json
+msgid "Poison never takes"
+msgstr "Le poison ne prend jamais"
+
+#: assets/data/economy.json
 msgid "Primordial"
 msgstr "des origines"
+
+#: assets/data/economy.json
+msgid "Roll ready 20% sooner"
+msgstr "Roulade prête 20 % plus tôt"
 
 #: assets/data/economy.json
 msgid "Rope, tar, lamp oil and whatever the tide brings. Mostly fish."
@@ -11455,6 +11519,10 @@ msgstr "Acier vendu, acier aiguisé. La forge prend de l'or, pas des promesses."
 #: assets/data/economy.json
 msgid "Three wagons up the pass, one wagon down. What's left is for sale - furs, glass and good steel."
 msgstr "Trois chariots ont monté le col, un seul l'a redescendu. Ce qui reste est à vendre - fourrures, verre et bon acier."
+
+#: assets/data/economy.json
+msgid "Wolves don't run from you"
+msgstr "Les loups ne vous fuient plus"
 
 #: assets/data/economy.json
 msgid "of Grit"
@@ -21059,6 +21127,10 @@ msgstr "{item} épique"
 #: scripts/state/inventory_state.gd
 msgid "Fine {item}"
 msgstr "Superbe {lower}"
+
+#: scripts/state/inventory_state.gd
+msgid "Whole set: %s"
+msgstr "Panoplie complète : %s"
 
 #: scripts/state/inventory_state.gd
 msgid "{item} {affix}"
