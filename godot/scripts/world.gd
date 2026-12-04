@@ -170,7 +170,15 @@ func _ready() -> void:
 	add_child(neighbours)
 	_build_hud()
 	interaction.build_prompt()
-	go(map, arrival, Passage.CUT)
+	# A world started over is built under Loading's dark (Screen.reload_world),
+	# its first map a few units a frame, and the dark lifts off it (PIX-616).
+	var cover := Loading.over(get_tree())
+	if cover != null:
+		await _draw_first(arrival)
+	await go(map, arrival, Passage.CUT)
+	if cover != null:
+		_passing = false
+		cover.lift()
 	# The title greets a launch (not a slot switch or a reload, and not the harness).
 	if titled:
 		open_title()
@@ -359,6 +367,12 @@ func on_player_died() -> void:
 	# the inn under the Night of Bells' dawn or a foe's last words and freed
 	# the foe those were about.
 	get_tree().create_timer(1.2 - Sound.HUSH_S, false).timeout.connect(Sound.hush)
+	# Where they will wake is drawn ahead while they lie there (PIX-616),
+	# not in the frame they wake in; the Night of Bells sets its own scene.
+	var ahead: Dictionary = {} if night.running() else Upkeep.waking(GameState.progression.prologue, Town.done_projects(GameState.settlement))
+	var place: MapData = null if ahead.is_empty() else load_map(ahead["mapId"])
+	if place != null:
+		_draw_ahead(place, Vector2i(ahead["x"], ahead["y"]))
 	await get_tree().create_timer(1.2, false).timeout
 	# A named foe standing down is heard out and paid before the hero wakes
 	# elsewhere (Foes.stood_down).
@@ -366,6 +380,7 @@ func on_player_died() -> void:
 		await get_tree().process_frame
 	# Raised meanwhile (the Night of Bells' dawn, Night._raise): no waking.
 	if not player.dead:
+		_drop_ahead()
 		return
 	# A fall on the Night of Bells wakes in the inn's doorway, the beat set
 	# out again (PIX-253 step 9).
@@ -375,7 +390,10 @@ func on_player_died() -> void:
 	# Defeat is forgiving: wake at the inn, healed, purse intact.
 	var inn: Dictionary = GameState.upkeep.wake_at_inn(map.region_at(player_cell))
 	var bed := Vector2i(inn["x"], inn["y"])
-	go(load_map(inn["mapId"]), bed, Passage.CUT)
+	# Elsewhere than was drawn ahead (the story moved on meanwhile): built now.
+	if place == null or inn["mapId"] != ahead["mapId"] or bed != Vector2i(ahead["x"], ahead["y"]):
+		place = load_map(inn["mapId"])
+	go(place, bed, Passage.CUT)
 	player.respawn(MapView.center(bed))
 	last_player_position = player.position  # a respawn is not a walk
 
@@ -497,16 +515,114 @@ func go(place: MapData, arrival: Vector2i, how: int, turning := Callable()) -> b
 		if turning.is_valid():
 			turning.call()
 		map = place
-		_enter_map(place, arrival, how)
+		await _enter_map(place, arrival, how)
 		there[0] = true
 	match how:
-		Passage.DOOR:
-			await _through_door(arrive)
-		Passage.DARK:
-			await _through_door(arrive, true)
+		Passage.DOOR, Passage.DARK:
+			# Drawn ahead while the door's fade runs (PIX-616): the fade
+			# waits on it (_ahead_whole), and `arrive` shows it.
+			_draw_ahead(place, arrival)
+			await _through_door(arrive, how == Passage.DARK)
 		_:
-			arrive.call()
+			# At once, but for a world started over under Loading's dark.
+			await arrive.call()
 	return there[0]
+
+
+## The map a door leads to, being drawn ahead (MapAhead), until the world
+## shows it (_draw_map) or goes elsewhere; and how many frames the last one
+## shown took to draw (the harness reports it: `ahead`).
+var _ahead: MapAhead
+var ahead_frames := 0
+
+
+## Starts drawing `place` ahead for a hero arriving at `arrival`: hidden, a
+## few units a frame while the fade runs and the place left lives on. Not
+## while a change of place is under way (this one will be dropped). A
+## harness run nobody plays draws it whole at once: stepped, it lives the
+## same frames on any machine, a door's map built in the frame it is asked;
+## or, with `ahead`, so many units a frame.
+func _draw_ahead(place: MapData, arrival: Vector2i) -> void:
+	if _passing or _ahead != null:
+		return
+	_ahead = MapAhead.new()
+	_ahead.draw(self, place, arrival)
+	# Who will stand there has their frames cut ahead too, one a unit
+	# (PunyArt.frames keeps each kind's): cut as they came, a kind's sheet
+	# was read back off the graphics card in the frame its first villager
+	# or foe arrived in, 9-13 ms a sheet in a browser.
+	for npc: Dictionary in folk.folk_of(place):
+		_ahead.also("art_folk", func() -> void: PunyArt.frames(PunyArt.villager(npc["sprite"])))
+	for spawn: Dictionary in Bestiary.spawns_on(place.id):
+		var kind := Bestiary.species_of(spawn, place.region_at(Vector2i(spawn["x"], spawn["y"])))
+		_ahead.also("art_foes", func() -> void: PunyArt.frames(PunyArt.monster(kind)))
+	add_child(_ahead)
+	if not _sliced():
+		_ahead.finish()
+	elif harness and HarnessFlags.given().has("ahead"):
+		_ahead.counted = MapAhead.UNITS_A_FRAME
+
+
+## Whether a change of place is spread over frames (a map drawn ahead, an
+## arrival under cover): for a player, for tools/play.py's session and for
+## a harness run that asks (`ahead`); any other harness run does it all in
+## the frame it is asked, as it always did.
+func _sliced() -> bool:
+	var flags := HarnessFlags.given()
+	return not harness or flags.has("play") or flags.has("ahead")
+
+
+## Waits for the map being drawn ahead, the loading touch up meanwhile (it
+## shows only on a long wait: Loading.AFTER_S).
+func _ahead_whole() -> void:
+	if _ahead == null or _ahead.whole():
+		return
+	var touch := Loading.touch(self) if hud != null and hud.root != null else null
+	while _ahead != null and not _ahead.whole():
+		await get_tree().process_frame
+	if touch != null:
+		touch.queue_free()
+
+
+## The first map of a world started over, drawn ahead under Loading's dark
+## with the world held still: it has no map to live on yet. Held and
+## covered still as it returns: the arrival ends both (_enter_map).
+func _draw_first(arrival: Vector2i) -> void:
+	_draw_ahead(map, arrival)
+	_passing = true
+	_covered = true
+	process_mode = Node.PROCESS_MODE_DISABLED
+	while not _ahead.whole():
+		await get_tree().process_frame
+
+
+## The drawing of the place left, hidden, for a frame of an arrival under
+## cover.
+var _left: MapView
+
+
+## Whether something covers the whole screen for the arrival about to come
+## (a dissolve's held picture, a door's dark, Loading's): that arrival takes
+## it and its four frames (_enter_map).
+var _covered := false
+
+
+## `then` (an arrival) run under what covers the screen, a change of place
+## under way till it is done.
+func _under_cover(then: Callable) -> void:
+	_passing = true
+	_covered = _sliced()
+	await then.call()
+	_covered = false
+	_passing = false
+
+
+## The next frame, the world held still till then (and till the arrival
+## under way ends): between an arrival's frames the place left is gone and
+## the new one half come, which nothing should live through.
+func _held_frame() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED
+	await get_tree().process_frame
 
 
 ## A story's place with no hero come to it (PIX-575: the opening's mountain
@@ -517,6 +633,7 @@ func go(place: MapData, arrival: Vector2i, how: int, turning := Callable()) -> b
 ## camera itself, and puts the hero's map back the same way, or by `go`.
 func set_scene(place: MapData) -> void:
 	neighbours.forget()
+	_drop_ahead()
 	for node: Node in get_tree().get_nodes_in_group("decor") + get_tree().get_nodes_in_group("mobs"):
 		node.queue_free()
 	map = place
@@ -530,9 +647,17 @@ func set_scene(place: MapData) -> void:
 func _draw_map(next: MapData, arrival: Vector2i) -> Vector2i:
 	if view != null:
 		view.clear()
-	view = MapView.new(next, actors)
-	arrival = view.plan(arrival)
-	view.build(self)
+	if _ahead != null and _ahead.view.data == next:
+		# Drawn ahead of the door (PIX-616): shown in the old one's place.
+		ahead_frames = _ahead.frames
+		view = _ahead.take()
+		arrival = view.arrival
+	else:
+		_drop_ahead()
+		view = MapView.new(next, actors)
+		arrival = view.plan(arrival)
+		view.build(self)
+	_ahead = null
 	_set_plane()
 	# Its lit shaders compiled now, under the build, not as a light first
 	# reaches them (PIX-559).
@@ -540,11 +665,27 @@ func _draw_map(next: MapData, arrival: Vector2i) -> Vector2i:
 	return arrival
 
 
+## The map being drawn ahead given up: the world goes elsewhere (a story's
+## cut under a door's fade); the door then builds its own at once.
+func _drop_ahead() -> void:
+	if _ahead != null:
+		_ahead.drop()
+		_ahead = null
+
+
 ## `next` built and the hero in it at `arrival`, come the way `how` says:
 ## each thing a door does only where that way does it (Passage.does). Only
 ## `go` calls it. The first map of a session (no view yet) is come to
 ## quietly: no sound, no card, a quiet save, no fade.
+## Under cover (`_covered`, PIX-616) it takes four frames, the world held
+## still between them, where it was one long one: the new place is shown,
+## the place left hidden under it; then its folk come, the hero is stood in
+## it and the place left is taken down; then the save, the name and the
+## story's arrivals; then its foes, and what the hero's back brings.
 func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
+	# The cover is this arrival's alone, whatever is asked while it waits.
+	var staged := _covered
+	_covered = false
 	var changing := view != null
 	var leaving := Passage.does(how, Passage.FOES)
 	if changing and Passage.does(how, Passage.SOUND):
@@ -553,7 +694,11 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 	# drawn again, the hero's map has to be stitched to them anew.
 	neighbours.forget()
 	soundscape.listen_again()
-	var stale: Array = get_tree().get_nodes_in_group("decor")
+	if _ahead != null and _ahead.view.data != next:
+		_drop_ahead()
+	# What goes with the place left; never the new one's, drawn ahead.
+	var stale: Array = get_tree().get_nodes_in_group("decor").filter(func(node: Node) -> bool:
+		return _ahead == null or not _ahead.holds(node))
 	if leaving:
 		foes.hunted_at = -100.0
 		foes.arrived_at = GameClock.seconds()
@@ -569,7 +714,18 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 		if leaving or node != stage.escort:
 			node.queue_free()
 	var asked := arrival
+	if staged and view != null:
+		# Hidden under the new one, and taken down a frame on.
+		if _left != null:
+			_left.clear()
+		_left = view
+		for root: Node2D in [view.under, view.stand]:
+			if root != null:
+				root.visible = false
+		view = null
 	arrival = _draw_map(next, arrival)
+	if staged:
+		await _held_frame()
 	folk.spawn_for(next)
 	# Stood on the arrival and the camera cut there; a map drawn again
 	# leaves the hero where they stand, but for one whose cell was built
@@ -582,6 +738,11 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 	last_player_position = player.position
 	player_cell = arrival
 	GameState.move_to(next, arrival, player.facing)
+	if staged:
+		if _left != null:
+			_left.clear()
+			_left = null
+		await _held_frame()
 	# Crossing into a map is a moment worth keeping: save at once, and the
 	# quill says so (PIX-302 step 4); the map the game opens on is saved
 	# quietly, nothing having happened yet.
@@ -600,15 +761,21 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 	# A festival day: confetti over the square (PIX-159).
 	if next.id == "town" and GameState.holdings.festival_on():
 		stage.festival()
-	if Passage.does(how, Passage.NEWS):
-		stage.play_reveals.call_deferred()
-		# A hub grown since the hero was last there has its tour (PIX-324).
-		stage.play_hub_tour.call_deferred()
 	folk.keep_hours(true)
 	# Held to the map at once, or eased back to it where nothing cuts (the
 	# maps beside a map drawn again come back in a moment).
 	camera_rig.set_bounds(Rect2(Vector2.ZERO, Vector2(next.size * TILE)), Passage.does(how, Passage.PLACED))
-	if leaving:
+	if staged:
+		await _held_frame()
+	# What the hero's back brings (a frame's end from now: an arrival under
+	# cover is still on its way before this, and they would be dropped).
+	if Passage.does(how, Passage.NEWS):
+		stage.play_reveals.call_deferred()
+		# A hub grown since the hero was last there has its tour (PIX-324).
+		stage.play_hub_tour.call_deferred()
+	# Not where a story's arrival has already set another place (staged, it
+	# had a frame to): the scene's end brings the foes back (Cutscene).
+	if leaving and map == next:
 		foes.spawn_for(next)
 	# The dodge taught on the way out to where packs roam, after the first
 	# night, so no boss is the first to charge (PIX-341: L'Appelle-Marée
@@ -618,13 +785,16 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 		hud.hint("dodge")
 	respawn_check = 0.0
 	soundscape.refresh()
-	# The long loops made ready under this build, not as each is first heard.
-	Sound.warm()
+	# The long loops made ready once this map is shown, one a frame, never
+	# under its build (PIX-616), and before each is first heard.
+	Sound.warm_soon()
 	# Through a door that dissolves, the old picture is already fading out
 	# over this one; otherwise (a dungeon's floors, waking at the inn, the
 	# story's moments, a map drawn again) the new map comes in from the dark.
 	if changing and Passage.does(how, Passage.FADE):
 		_fade_in()
+	if staged:
+		process_mode = Node.PROCESS_MODE_INHERIT
 
 
 ## The hand-over at a line (One Reach, PIX-269, step 6): the hero has
@@ -782,8 +952,13 @@ func _through_door(then: Callable, down := false) -> void:
 	if not await _hushed(true):
 		return
 	scene_change = "dissolve"
-	Dissolve.hold(self)
-	then.call()
+	# The picture held whole until the hero is there, then it eases out.
+	var picture := Dissolve.hold(self)
+	if picture != null:
+		picture.set_process(false)
+	await _under_cover(then)
+	if picture != null:
+		picture.set_process(true)
 	if player != null:
 		player.modulate.a = 1.0
 
@@ -820,12 +995,11 @@ func _through_dark(then: Callable) -> void:
 	var dark := _fade_rect(Color(UiStyle.NIGHT, 0.0))
 	var fade := dark.create_tween()
 	fade.tween_property(dark, "color:a", 1.0, DOOR_FADE).set_ease(Tween.EASE_OUT)
-	fade.tween_callback(func() -> void:
-		then.call()
-		dark.queue_free()
-		_passing = false
-	)
 	await fade.finished
+	# The dark holds until the map drawn ahead is whole (PIX-616).
+	await _ahead_whole()
+	await _under_cover(then)
+	dark.queue_free()
 
 
 ## On the web the music hushed before a map is built under a dissolve or a
@@ -833,7 +1007,8 @@ func _through_dark(then: Callable) -> void:
 ## of place already waits on it. `draw_first`: a dissolve's picture wants a
 ## frame drawn first, off the web too.
 func _hushed(draw_first := false) -> bool:
-	if not Sound.hushes_builds and not draw_first:
+	var drawn := _ahead == null or _ahead.whole()
+	if not Sound.hushes_builds and not draw_first and drawn:
 		return true
 	if _passing:
 		return false
@@ -849,6 +1024,8 @@ func _hushed(draw_first := false) -> bool:
 	if draw_first and not Sound.hushes_builds and DisplayServer.get_name() != "headless":
 		await get_tree().process_frame
 		await get_tree().process_frame
+	# And the map drawn ahead whole (PIX-616), the place left alive till then.
+	await _ahead_whole()
 	if player != null:
 		player.set_physics_process(true)
 	_passing = false
@@ -969,8 +1146,10 @@ func _spawn_player() -> void:
 	# The shaders compiled a frame each from the start, not as each is first
 	# seen; not under the harness, whose flows end before a player would meet
 	# the stutter and whose software renderer compiles every shader slowly
-	# (CI's windowed shares ran past their 30 minutes with it).
-	if not harness:
+	# (CI's windowed shares ran past their 30 minutes with it). A session
+	# played (tools/play.py) warms as a player's does: its frames are read
+	# as theirs.
+	if not harness or HarnessFlags.given().has("play"):
 		add_child(ShaderWarm.new())
 	atmosphere = preload("res://scripts/atmosphere.gd").new()
 	atmosphere.world = self

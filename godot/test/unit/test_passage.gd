@@ -197,6 +197,9 @@ class ModeWorld extends "res://scripts/world.gd":
 	func _unhandled_input(_event: InputEvent) -> void:
 		pass
 
+	func _draw_ahead(_place: MapData, _arrival: Vector2i) -> void:
+		pass
+
 	func _draw_map(next: MapData, arrival: Vector2i) -> Vector2i:
 		log.append("draw")
 		view = MapView.new(next, actors)
@@ -431,6 +434,47 @@ func test_a_redraw_under_a_night_or_of_another_map_is_a_cut() -> void:
 			# rest of an arrival is told.
 			assert_eq(world.hud.hints, [])
 		assert_eq(_did(world, went), row, case)
+		world.free()
+
+
+## A map being drawn ahead that a test finishes when it likes.
+class HeldAhead extends MapAhead:
+	var drawn := false
+
+	func whole() -> bool:
+		return drawn
+
+	func drop() -> void:
+		pass
+
+
+## PIX-616: a door's map is drawn ahead a few units a frame while its fade
+## runs, and the door waits on it: until then the map was built whole in
+## the frame the hero arrived in, the picture standing still for it. The
+## hero isn't there before the map is whole, a second door asked meanwhile
+## is dropped, and the arrival under the door's cover holds the world still
+## and gives it back.
+func test_a_door_waits_on_its_map_drawn_ahead() -> void:
+	for how: int in [Passage.DOOR, Passage.DARK]:
+		var world := _world()
+		var place := _map("deepwood")
+		var ahead: HeldAhead = autofree(HeldAhead.new())
+		ahead.view = MapView.new(place, world.actors)
+		world._ahead = ahead
+		var over: Array = []
+		var run := func() -> void: over.append(await world.go(place, THERE, how))
+		run.call()
+		await wait_seconds(0.4)
+		assert_eq(over, [], "%d: not there before its map is whole" % how)
+		assert_eq(world.log, [], "%d: nor anything drawn" % how)
+		assert_false(await world.go(_map("town"), THERE, Passage.DOOR), "%d: a second door meanwhile is dropped" % how)
+		ahead.drawn = true
+		await wait_until(func() -> bool: return not over.is_empty(), 2.0)
+		assert_eq(over, [true], "%d: there once it is" % how)
+		assert_eq(world.map.id, "deepwood")
+		assert_eq(world.process_mode, Node.PROCESS_MODE_INHERIT, "%d: the world held through the arrival is let go" % how)
+		assert_false(world._passing, "%d: and the change of place is over" % how)
+		world._ahead = null
 		world.free()
 
 

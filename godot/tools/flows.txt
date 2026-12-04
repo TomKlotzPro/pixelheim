@@ -524,6 +524,15 @@ dissolve | --map town portal fades | map=town_hall change=dissolve dark=0 | trav
 underground | --map saltmere --at 6,24 --walk u fades --wait 0.4 | map=seacave change=dark dark=0 | travel
 upstairs | --map seacave --at 4,26 --walk l fades --wait 0.4 | map=saltmere change=dissolve dark=0 | travel
 door-still | --map town portal fades still | map=town_hall change=cut dark=0 | travel rooms
+# The hold at a door (PIX-616): the next map is drawn ahead a few units a
+# frame while the fade runs over a world still alive, then shown; a door, a
+# gate onto the Reach, the dark of a cave's mouth and back up, and with
+# Reduce motion (no fade to hide under, the same frames).
+ahead-door | --map town portal fades ahead | map=town_hall change=dissolve dark=0 ahead=[1-9][0-9]* | travel rooms
+ahead-gate | --map town --at 40,4 --walk u,u fades ahead --wait 1.5 | map=overworld cell=\(48, 4[01]\) change=dissolve dark=0 ahead=[1-9][0-9]+ | town travel
+ahead-dark | --map saltmere --at 6,24 --walk u fades ahead --wait 0.8 | map=seacave change=dark dark=0 ahead=[1-9][0-9]* | travel
+ahead-up | --map seacave --at 4,26 --walk l fades ahead --wait 1.5 | map=saltmere change=dissolve dark=0 ahead=[1-9][0-9]* | travel
+ahead-still | --map town portal fades still ahead | map=town_hall change=cut dark=0 ahead=[1-9][0-9]* | travel rooms
 # A named boss falls as a boss does, and holds the way out while it hunts (PIX-232).
 bossfell | --map icecave_glass fight slay --foe rimefang --wait 0.3 | map=icecave_glass fell=1 | combat dungeon
 noescape | --map icecave_glass fight --foe rimefang flee | map=icecave_glass | combat dungeon

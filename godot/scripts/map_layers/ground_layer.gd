@@ -17,8 +17,14 @@ const CANOPY_SWAY := 0.4
 ## The open air's ground in the ground's slot: neither a dungeon's nor a
 ## room's.
 func build(view: MapView, slices: Slicer) -> void:
-	if view.data.style != "cave" and not view.buildings.has("floor"):
+	if open_air(view):
 		_ground_units(view, slices)
+
+
+## Whether `view`'s map, planned, lies under the open air: its ground is
+## this layer's, worked out and kept (KeptGround).
+static func open_air(view: MapView) -> bool:
+	return view.data.style != "cave" and not view.buildings.has("floor")
 
 
 ## The ground in Shade's Puny World tiles (PunyTerrain): grass, roads, sand,

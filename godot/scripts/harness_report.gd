@@ -188,6 +188,10 @@ func field_mobs() -> String:
 
 # --- The rest, by name -------------------------------------------------------
 
+func field_ahead() -> String:
+	return str(world.ahead_frames) if flags.has("ahead") else ""
+
+
 func field_ailing() -> String:
 	var kind: String = world.player.ailments.wearing()
 	if kind == "":

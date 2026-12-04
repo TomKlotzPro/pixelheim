@@ -39,6 +39,7 @@ title |  | the title over its own village (PIX-574: the City at the golden hour,
 keyart |  | with title: the loading picture (PIX-574), the title's first second held with the name over it and no menu; tools/keyart.sh saves it over assets/splash.png as CI builds (never committed: it is made of the paid art)
 --look | <name> | the desktop renderer in another of the app's looks (DesktopLook.LOOKS, PIX-227)
 fades |  | doors dissolve and the screen fades through the dark (harness runs cut at once); the report adds change= (dissolve, dark or cut: PIX-269) and dark= (PIX-238)
+ahead |  | a door's map is drawn ahead a few units a frame under its fade, as a player's is (PIX-616; harness runs draw it at once); the report adds ahead= (the frames it took)
 --dissolve-at | <s> | with fades: a door's dissolve held s seconds in (of its 0.25), for the shot (PIX-269)
 reentry |  | every outdoor map entered twice, first visit then back again: REENTRY lines with what each took (ms) and the memory kept, then BESIDE lines: each drawn beside the hero's map, its plan and build part by part (PIX-269) | reentry | 10
 --story | <id> | a story scene from assets/data/story.json over the world | story | 20

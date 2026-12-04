@@ -35,6 +35,10 @@ var clock: Callable = func() -> float: return Time.get_ticks_usec() / 1000.0
 var spent := 0.0
 var ran := 0
 var counted := false
+## A kind not yet timed runs wherever its turn comes (a map drawn ahead of
+## a door, MapAhead: the frame is its own and the door waits on it, so
+## it can't take a frame a kind to learn them); a kind timed must still fit.
+var eager := false
 
 
 ## Shares `known` (kind -> longest ms) with other slicers.
@@ -90,7 +94,7 @@ func run(budget: float, fresh := true) -> bool:
 		var kind: String = _units[_next]["kind"]
 		var known := _longest.has(kind)
 		var first := ran == 0 and fresh
-		if not first and (not known or spent + float(_longest[kind]) > budget):
+		if not first and ((not known and not eager) or (known and spent + float(_longest[kind]) > budget)):
 			break
 		_run_next()
 		ran += 1

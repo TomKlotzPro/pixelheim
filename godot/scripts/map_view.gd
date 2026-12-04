@@ -603,9 +603,11 @@ func _ground_root(node: Node2D) -> void:
 ## Takes the drawing down at once (Neighbours takes a map beside the hero
 ## down a few hundred nodes a frame instead).
 func clear() -> void:
-	for node: Node in [under, stand]:
-		if node != null and is_instance_valid(node):
-			node.queue_free()
+	# Untyped: a root already freed can't be bound to a typed loop (a
+	# release build stops there), and asked twice it does nothing.
+	for node: Variant in [under, stand]:
+		if is_instance_valid(node):
+			(node as Node).queue_free()
 
 
 ## A tile layer of `tile_set`, drawn in rendering quadrants of LIGHT_BLOCK

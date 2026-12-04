@@ -620,8 +620,10 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/ledger_screen.gd` — Shared frame for the town's ledgers (town hall, bank)
 - `scripts/light_rig.gd` — The world's light, frame by frame (PIX-221)
 - `scripts/lights.gd` — Light and darkness (PIX-221).
+- `scripts/loading.gd` — The loading touch (PIX-616): the Tin Lantern swinging at the foot of the screen while a map is drawn ahead and takes longer than a door's fade (the Reach's first visit: `touch`), and the dark a world started over is built under, the lantern in it (a hero begun, a slot played, a language chosen: `cover`).
 - `scripts/lookbook.gd` — The look book (PIX-220): the same scenes, staged the same way every time
 - `scripts/loot_pop.gd` — A kill's win on its way to the hero (PIX-492)
+- `scripts/map_ahead.gd` — The next map drawn ahead of a door (PIX-616)
 - `scripts/map_data.gd` — A world map loaded from its JSON (assets/maps/<id>.json, edited by hand or drawn as a sketch in maps-src and run through tools/mapgen.py)
 - `scripts/map_ground.gd` — The map screen's ground (PIX-403): each cell painted from the terrain the world draws it with, Shade's CC0 overworld tiles (PunyTerrain) shrunk to the page's pixels a cell, so the woods, the water, the snow, the Ash and the village read on the page as they do underfoot.
 - `scripts/map_layers/camps_layer.gd` — The packs' camps, the town's boards, stalls, tents and post box, and the houses on fire (PIX-142, PIX-145, PIX-197, PIX-327)
