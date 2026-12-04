@@ -79,7 +79,8 @@ var yielding: Node = null
 var fled := 0
 var frightened_at := -100.0
 ## The tricks foes showed on this visit (PIX-489), each counted by what it
-## did (split, dart, snatch, pile, rose, fade, shell); the harness reports it.
+## did (split, dart, snatch, pile, rose, fade, shell; PIX-617: charge, swoop,
+## mend); the harness reports it.
 var tricks_shown := {}
 ## Whose turn it is to dart in (a pack of wolves takes turns, PIX-489), and
 ## when the next may start.
@@ -155,9 +156,10 @@ func showed(foe: Node, what: String) -> void:
 
 
 ## Whether `foe` may dart in now (PIX-489: a pack of wolves takes turns, so
-## never two bites at once): its turn from then until end_turn.
+## never two bites at once; PIX-617: nor two charges or swoops, told as a
+## cast): its turn from then until end_turn.
 func take_turn(foe: Node) -> bool:
-	var taken: bool = is_instance_valid(_turn) and _turn != foe and not _turn.dying and _turn.mode == "chase"
+	var taken: bool = is_instance_valid(_turn) and _turn != foe and not _turn.dying and EnemyState.fighting(_turn.state)
 	if _turn != foe and not Tricks.may_dart(taken, GameClock.seconds(), _turn_free_at):
 		return false
 	_turn = foe

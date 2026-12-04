@@ -1256,9 +1256,10 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	if Motes.sparks_off(String(fighter["id"])) and world.get("atmosphere") != null:
 		world.atmosphere.sparks(global_position + (from - global_position).normalized() * 6.0 + SPARK_LIFT)
 	# Shoved by the blow's weight (PIX-583); the one that fells it carries
-	# its body instead (_drop).
+	# its body instead (_drop). Not while its trick plants it (PIX-617: a
+	# charge's winded moment, a swoop's landing, a mend).
 	knock = (global_position - from).normalized() * knock_push(fighter, not named.is_empty()) * Juice.shove(crit, blocked)
-	knock_left = KNOCK_TIME
+	knock_left = 0.0 if trick != null and trick.planted() else KNOCK_TIME
 	_lose(damage, Color(1, 0.95, 0.85), crit)
 	# The blow that made it stand down (PIX-255) is no killing blow.
 	var fell := dying and not stood_down

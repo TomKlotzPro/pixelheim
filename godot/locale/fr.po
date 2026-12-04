@@ -9733,6 +9733,10 @@ msgid "Crusader of Dawn"
 msgstr "Croisé de l'aube"
 
 #: assets/data/combat.json
+msgid "Cuts purses. Slay it for more."
+msgstr "Coupe les bourses. Tuez-le, il rend plus."
+
+#: assets/data/combat.json
 msgid "Cutthroat"
 msgstr "Coupe-jarret"
 
@@ -9795,6 +9799,10 @@ msgstr "Embuscade dévastatrice."
 #: assets/data/combat.json
 msgid "Devotion"
 msgstr "Dévotion"
+
+#: assets/data/combat.json
+msgid "Digs for gold. Yours. Slay it for more."
+msgstr "Déterre de l'or : le vôtre. Tuez-le, il rend plus."
 
 #: assets/data/combat.json
 msgid "Dire Wolf"
@@ -10261,6 +10269,10 @@ msgid "Mend restores far more."
 msgstr "Soin rend bien plus."
 
 #: assets/data/combat.json
+msgid "Mends when left alone. Keep at it."
+msgstr "Laissé en paix, il guérit. Insistez."
+
+#: assets/data/combat.json
 msgid "Mercy"
 msgstr "Miséricorde"
 
@@ -10709,6 +10721,10 @@ msgid "Stampede"
 msgstr "Ruée"
 
 #: assets/data/combat.json
+msgid "Stamps, then charges. Step aside."
+msgstr "Piétine, puis charge. Écartez-vous."
+
+#: assets/data/combat.json
 msgid "Steady Hand"
 msgstr "Main sûre"
 
@@ -10751,6 +10767,10 @@ msgstr "Feu solaire"
 #: assets/data/combat.json
 msgid "Supernova"
 msgstr "Supernova"
+
+#: assets/data/combat.json
+msgid "Swoops onto its shadow. Move!"
+msgstr "Fond sur son ombre. Bougez !"
 
 #: assets/data/combat.json
 msgid "Tears the seam between body and soul: enormous INT damage."

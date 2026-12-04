@@ -80,6 +80,8 @@ var _drop: Sprite2D
 var _sleep_mark: Label
 ## Where its bar stands, from its feet (over_head, PIX-314).
 var bar_at := BAR_Y
+## How high its bars and tag are raised with a swooping foe's sprite (lift).
+var lifted := 0.0
 ## Its shadow on the ground (ground_shadow, PIX-441) and a boss's glow.
 var shadow: Sprite2D
 var aura: PointLight2D
@@ -162,15 +164,32 @@ func raise_bars() -> void:
 	level_tag.z_index = Foes.TAG_Z
 	level_tag.visible = false
 	level_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# A named foe's tag stands above its name, not over it.
-	var place_tag := func() -> void:
-		var above := bar_at - 0.5 - (plate.size.y * CameraRig.LABEL_SCALE if plate != null else 0.0)
-		level_tag.position = Vector2(-level_tag.size.x * CameraRig.LABEL_SCALE / 2.0, above - level_tag.size.y * CameraRig.LABEL_SCALE)
-	level_tag.resized.connect(place_tag)
+	level_tag.resized.connect(_place_tag)
 	if plate != null:
-		plate.resized.connect(place_tag)
+		plate.resized.connect(_place_tag)
 	Lights.unshade(level_tag)
 	foe.add_child(level_tag)
+
+
+## Its bars and level tag `height` pixels over their place (0: back on it),
+## as a swooping foe's sprite flies (PIX-617: left on the ground, the tag lay
+## across the wyvern in the air). A trick never comes to a named foe, so its
+## name stays put.
+func lift(height: float) -> void:
+	lifted = height
+	health_bar_back.position.y = bar_at - height
+	health_bar.position.y = bar_at - height
+	_place_tag()
+	# Its ailments too: the row is placed only as they change, and a wyvern
+	# burning as it lifted off left them on the ground, across its body.
+	if ailment_row != null:
+		ailment_row.position = _beside_tag()
+
+
+## Its level tag over its bar; a named foe's above its name, not over it.
+func _place_tag() -> void:
+	var above := bar_at - 0.5 - lifted - (name_plate.size.y * CameraRig.LABEL_SCALE if name_plate != null else 0.0)
+	level_tag.position = Vector2(-level_tag.size.x * CameraRig.LABEL_SCALE / 2.0, above - level_tag.size.y * CameraRig.LABEL_SCALE)
 
 
 ## Each tick: its tag shows once the hero is near enough to be noticed, in a
