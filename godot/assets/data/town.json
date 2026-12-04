@@ -1000,6 +1000,65 @@
       "cost": 12000
     }
   ],
+  "homeImprovements": [
+    {
+      "id": "bed",
+      "name": "The bed",
+      "steps": [
+        {"name": "Wooden Bed", "cost": 250, "tier": 1, "changes": "A wooden bed and a wool blanket, off the floor at last.", "gives": "Well rested for 5 fights more.", "buff": {"rested": 5}},
+        {"name": "Feather Bed", "cost": 900, "tier": 2, "changes": "A feather mattress, and a nightstand with a candle on it.", "gives": "Well rested for 10 fights more.", "buff": {"rested": 10}},
+        {"name": "Canopy Bed", "cost": 2400, "tier": 3, "changes": "A great red bed under a canopy, a dresser beside it.", "gives": "Well rested for 15 fights more.", "buff": {"rested": 15}}
+      ]
+    },
+    {
+      "id": "hearth",
+      "name": "The hearth",
+      "steps": [
+        {"name": "Cooking Pot", "cost": 300, "tier": 1, "changes": "A pot of stew on the coals beside the fire.", "gives": "Mana or stamina back a point faster.", "buff": {"regen": 1}},
+        {"name": "Hearth Kitchen", "cost": 1200, "tier": 2, "changes": "A shelf of bread by the fire, and the pot always on.", "gives": "Mana or stamina back a point faster, and a warm meal at dawn: Hunter's Stew when you wake at home without one.", "buff": {"regen": 1}, "meal": "hunters_stew"}
+      ]
+    },
+    {
+      "id": "study",
+      "name": "The study",
+      "steps": [
+        {"name": "Bookshelf", "cost": 400, "tier": 1, "changes": "A bookshelf. Mostly adventure stories, a few of them true.", "gives": "+3% XP from every fight.", "buff": {"xp": 0.03}},
+        {"name": "Writing Desk", "cost": 1500, "tier": 2, "changes": "A writing desk with a candle, to write it all down before you forget.", "gives": "+6% XP from every fight.", "buff": {"xp": 0.06}}
+      ]
+    },
+    {
+      "id": "rack",
+      "name": "The weapon rack",
+      "steps": [
+        {"name": "Weapon Wall", "cost": 450, "tier": 1, "changes": "A rail on the wall where your best weapons hang.", "gives": "+2% chance to strike a critical blow.", "buff": {"crit": 0.02}},
+        {"name": "Armoury", "cost": 1800, "tier": 3, "changes": "Your best weapons between two suits of armour.", "gives": "+4% chance to strike a critical blow.", "buff": {"crit": 0.04}}
+      ]
+    },
+    {
+      "id": "herbs",
+      "name": "The herb rack",
+      "steps": [
+        {"name": "Drying Rack", "cost": 250, "tier": 1, "changes": "Herbs hung to dry along the wall.", "gives": "Potions heal 5% more.", "buff": {"potion": 0.05}},
+        {"name": "Herb Planters", "cost": 900, "tier": 2, "changes": "Planters of herbs under the drying rack.", "gives": "Potions heal 10% more.", "buff": {"potion": 0.1}},
+        {"name": "Alchemy Nook", "cost": 2500, "tier": 3, "changes": "A cauldron among the herbs and the jars, where two brews become one better.", "gives": "Potions heal 15% more, and the nook's cauldron.", "buff": {"potion": 0.15}}
+      ]
+    },
+    {
+      "id": "strongbox",
+      "name": "The strongbox",
+      "steps": [
+        {"name": "Strongbox", "cost": 600, "tier": 1, "changes": "An iron-banded chest by the barrel.", "gives": "+3% gold from every fight.", "buff": {"gold": 0.03}},
+        {"name": "Iron Coffer", "cost": 1500, "tier": 2, "changes": "A heavy iron coffer, and a chest that glints when it's opened.", "gives": "+5% gold from every fight.", "buff": {"gold": 0.05}}
+      ]
+    },
+    {
+      "id": "barrel",
+      "name": "The storage barrel",
+      "steps": [
+        {"name": "Cellar Barrels", "cost": 150, "tier": 1, "changes": "Barrels stacked round the old one: the store fills its corner.", "gives": "Nothing more: the barrel already kept everything. It looks the part now.", "buff": {}}
+      ]
+    }
+  ],
   "houseDoor": {
     "mapId": "town",
     "x": 15,

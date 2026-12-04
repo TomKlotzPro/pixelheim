@@ -691,6 +691,59 @@ static func next_house_tier(owned: bool, tier: int) -> Dictionary:
 	return {}
 
 
+## A house tier's name ("Cottage"), "" for none.
+static func house_tier_name(tier: int) -> String:
+	for entry: Dictionary in _data()["houseTiers"]:
+		if int(entry["tier"]) == tier:
+			return String(entry["name"])
+	return ""
+
+
+## The home improvements Odo sells (PIX-628, town.json homeImprovements):
+## {id, name, steps}, each step {name, cost, tier (the house it needs),
+## changes, gives, buff ({kind: amount}, the step's whole bonus), meal}.
+static func improvements() -> Array:
+	return _data()["homeImprovements"]
+
+
+## Step `step` (1 the first) of improvement `id`, with its `step`; {} past
+## the last or for no such improvement.
+static func improvement_step(id: String, step: int) -> Dictionary:
+	for entry: Dictionary in improvements():
+		if entry["id"] == id and step >= 1 and step <= entry["steps"].size():
+			var out: Dictionary = entry["steps"][step - 1].duplicate()
+			out["step"] = step
+			return out
+	return {}
+
+
+## What the hero's house can have next at Odo's (PIX-628, the journal's
+## row): the cheapest improvement step the house takes now, else the
+## bigger deed (houseTiers' entry); {} without a house or with nothing left.
+static func next_for_home(house: Dictionary) -> Dictionary:
+	if not house.get("owned", false):
+		return {}
+	var tier := house_tier(true, int(house.get("tier", 1)))
+	var done: Dictionary = house.get("improvements", {})
+	var best := {}
+	for entry: Dictionary in improvements():
+		var step := improvement_step(entry["id"], int(done.get(entry["id"], 0)) + 1)
+		if not step.is_empty() and int(step["tier"]) <= tier and (best.is_empty() or int(step["cost"]) < int(best["cost"])):
+			best = step
+	return best if not best.is_empty() else next_house_tier(true, tier)
+
+
+## Every improvement as far as a house of `tier` takes it: {id: step}
+## (the harness's `--improved all`, the tests' fully improved house).
+static func improvements_for(tier: int) -> Dictionary:
+	var out := {}
+	for entry: Dictionary in improvements():
+		for index in entry["steps"].size():
+			if int(entry["steps"][index]["tier"]) <= tier:
+				out[entry["id"]] = index + 1
+	return out
+
+
 ## Stats a trophy lends while it stands on the shelf (trophyStatDelta).
 static func trophy_stat_delta(item_id: String) -> Dictionary:
 	match item_id:
@@ -707,11 +760,6 @@ static func trophy_buffs() -> Dictionary:
 
 static func nook_combines() -> Array:
 	return _data()["nookCombines"]
-
-
-## Rugs lie flat underfoot; everything else takes the tile.
-static func furniture_blocks(item_id: String) -> bool:
-	return item_id != "furn_rug"
 
 
 ## Herbs and reeds for the cauldron, turn and turn about (PIX-179: the

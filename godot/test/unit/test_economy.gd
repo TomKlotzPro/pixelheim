@@ -21,8 +21,8 @@ func _stand_in(map_id: String) -> void:
 
 func test_stock_matches_the_web() -> void:
 	var expected := {
-		"odo@1": "bread,cheese_wheel,apple,dried_meat,tin_lantern,furn_candles,furn_plant",
-		"odo@3": "bread,cheese_wheel,apple,dried_meat,tin_lantern,furn_candles,furn_plant,furn_rug,furn_bench",
+		"odo@1": "bread,cheese_wheel,apple,dried_meat,tin_lantern",
+		"odo@3": "bread,cheese_wheel,apple,dried_meat,tin_lantern",
 		"smith@1": "rusty_sword,hunting_bow,traveler_cloak,wool_gloves,worn_boots",
 		# Each class finds its first tier at the third stage (PIX-294): a
 		# weapon for its stat and a charm for its neck.
@@ -136,7 +136,7 @@ func test_buying_needs_the_shop_the_stock_and_the_gold() -> void:
 	assert_false(state.trade.buy_item("bread"), "no shop on the street")
 	_stand_in("town_shop")
 	assert_false(state.trade.buy_item("iron_sword"), "Odo doesn't sell steel")
-	assert_false(state.trade.buy_item("furn_banner"), "stock for later in the story (PIX-176)")
+	assert_false(state.trade.buy_item("city_banquet"), "stock for later in the story (PIX-176)")
 	assert_true(state.trade.buy_item("bread"))
 	assert_eq(state.pack.gold, 30 - Economy.buy_price("bread"))
 	assert_eq(state.pack.items["bread"], 3)

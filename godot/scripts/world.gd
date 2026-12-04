@@ -1122,6 +1122,29 @@ func travel_to(waypoint: Dictionary) -> void:
 func enter_house() -> void:
 	if await go(load_map("town_house"), Vector2i(8, 8), Passage.DOOR):
 		hud.hint("house")
+		show_new_corners()
+
+
+## What the hero bought at Odo's since they were last home (PIX-628), shown
+## once as they walk in: a gold bloom over each corner redone, the sound of
+## a thing built, and their names on the plate.
+func show_new_corners() -> void:
+	var fresh := GameState.household.unseen()
+	if fresh.is_empty() or map.id != PunyInterior.HOME:
+		return
+	var corners: Dictionary = view.buildings.get("corners", {})
+	var names: Array[String] = []
+	for id: String in fresh:
+		names.append(String(Town.improvement_step(id, GameState.household.improved(id)).get("name", "")))
+		var cells: Array = corners.get(id, [])
+		if not cells.is_empty():
+			var middle := Vector2.ZERO
+			for cell: Vector2i in cells:
+				middle += MapView.center(cell)
+			fx.skill_flash(middle / cells.size() + view.offset, UiStyle.GOLD)
+	Sound.play("rebuild")
+	messages.flash(Text.t("New at home: %s.") % Text.listed(names))
+	GameState.household.seen_all()
 
 
 ## The objective line hides while the world is paused (menus,

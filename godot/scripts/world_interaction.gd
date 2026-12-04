@@ -259,15 +259,6 @@ func _tile_in_hand(cell: Vector2i) -> String:
 	return world.view.buildings.get("over", {}).get(cell, world.map.tile_at(cell))
 
 
-## Furniture from the pack onto the floor tile the hero faces (PLACE_FURNITURE).
-func place_from_pack(item_id: String) -> void:
-	var cell := facing_cell()
-	var text := GameState.household.place_furniture(item_id, cell, _tile_in_hand(cell))
-	if text != "":
-		world.messages.flash(text)
-	world.view.furnish()
-
-
 func _asked_twice(key: String) -> bool:
 	var now := GameClock.seconds()
 	if _asked.has(key) and now - float(_asked[key]) < 6.0:
@@ -277,16 +268,16 @@ func _asked_twice(key: String) -> bool:
 	return false
 
 
-## The house's fixtures and furniture; true when E meant one of them.
+## The house's fixtures; true when E meant one of them.
 func _house_interact(cell: Vector2i) -> bool:
 	# Your own bed: a night's sleep, till morning (PIX-246).
-	if _tile_in_hand(cell) == "bed" and GameState.household.furniture_at(cell).is_empty():
+	if _tile_in_hand(cell) == "bed":
 		world.sleep_through(func() -> void:
 			world.messages.flash(GameState.household.house_interact(cell, "bed")["text"]))
 		return true
 	# The workbench is a big buy: it asks first (PIX-179).
 	var cost := Town.workbench_cost()
-	if _tile_in_hand(cell) == "shelf" and GameState.household.furniture_at(cell).is_empty() and not GameState.settlement.house.get("workbench", false) \
+	if _tile_in_hand(cell) == "shelf" and not GameState.settlement.house.get("workbench", false) \
 			and GameState.pack.gold >= cost and not _asked_twice("workbench"):
 		world.messages.flash(Controls.say(Text.t("A workbench for this shelf: %d gold. It counts as a trade level more when you craft at home. Press {key:interact} again to buy it.") % cost))
 		return true
@@ -298,10 +289,7 @@ func _house_interact(cell: Vector2i) -> bool:
 	if result.has("panel"):
 		var screen := preload("res://scripts/home_screen.gd").new()
 		screen.mode = result["panel"]
-		screen.cell = cell
-		screen.on_placed = world.view.furnish
 		world.add_child(screen)
-	world.view.furnish()
 	return true
 
 

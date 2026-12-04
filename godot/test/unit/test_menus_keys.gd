@@ -767,6 +767,9 @@ func test_the_counters_footer_names_only_live_keys() -> void:
 ## W from the first row is the last, as the pack's Craft tab turns; the
 ## word about the row left goes with it; a list ends on a whole row.
 func test_a_counters_list_turns_ends_whole_and_forgets_the_row_left() -> void:
+	# The City's Odo, his goods more than his page holds (PIX-628: the
+	# furniture that filled it went).
+	GameState.settlement.town_tier = Town.MAX_TIER
 	var counter := _counter("Buy")
 	counter._command(_action(&"move_up")).call()
 	assert_eq(counter.selected, 0, "the first key only chooses")

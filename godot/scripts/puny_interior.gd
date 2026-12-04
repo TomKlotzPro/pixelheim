@@ -81,17 +81,23 @@ const FURNITURE := {
 	"trophy_shelf": [[Vector2i(0, 0), 1904]],
 	"garden": [[Vector2i(0, 0), 1242]],
 }
-## The furniture the hero buys and places at home, by item: [[offset from
-## its cell, tile]]. A bookshelf rises a cell above its own; the banner
-## hangs from a post.
-const PLACED := {
-	"furn_rug": [[Vector2i(0, 0), 10248]],
-	"furn_plant": [[Vector2i(0, 0), 1235]],
-	"furn_bookshelf": [[Vector2i(0, -1), 3215], [Vector2i(0, 0), 3435]],
-	"furn_banner": [[Vector2i(0, -1), 9373], [Vector2i(0, 0), 3199]],
-	"furn_candles": [[Vector2i(0, 0), 808]],
-	"furn_bench": [[Vector2i(0, 0), 1659]],
+## The house's fixtures by the improvement bought (PIX-628), as FURNITURE
+## by its step, 0 the bare house: a part's tile, or the name of a piece
+## drawn in code (RoomArt) standing over its cell. The bed: a straw pallet
+## on the floor, then Shade's beds, the last under a canopy he has none of.
+const HOME_LOOKS := {
+	"bed": [
+		[[Vector2i(0, 0), 592], [Vector2i(0, 1), 812]],
+		[[Vector2i(0, 0), 1252], [Vector2i(0, 1), 1472]],
+		[[Vector2i(0, 0), 1262], [Vector2i(0, 1), 1482]],
+		[[Vector2i(0, 0), 1257], [Vector2i(0, 1), 1477], [Vector2i(0, -1), "canopy"]],
+	],
 }
+## Fixtures an improvement brings (PIX-628): the manor's cauldron is the
+## herb rack's last step, its cell open floor until then.
+const HOME_FIXTURES := {"cauldron": ["herbs", 3]}
+## The house's room: the improvements are laid in it.
+const HOME := "town_house"
 ## Runs of these draw as one piece with ends: [left end, middle, right end].
 ## A run of coals is the smithy's forge, a bed of them glowing in a stone
 ## kerb (PIX-402, his blacksmith sample's).
@@ -128,9 +134,8 @@ static func interiors() -> Dictionary:
 
 
 ## Where a room's dressing may not go: the keepers and the cells about
-## them, the way in from each door and the spawn, and the furniture the
-## hero has placed ([{x, y}]).
-static func reserved(data: MapData, placed: Array) -> Dictionary:
+## them, the way in from each door and the spawn.
+static func reserved(data: MapData) -> Dictionary:
 	var out := {data.spawn: true}
 	for cell: Vector2i in data.portals:
 		for step: Vector2i in [Vector2i.ZERO, Vector2i.UP, Vector2i.UP * 2]:
@@ -147,24 +152,63 @@ static func reserved(data: MapData, placed: Array) -> Dictionary:
 			for dy: int in [-1, 0, 1, 2]:
 				for dx: int in [-1, 0, 1]:
 					out[cell + Vector2i(dx, dy)] = true
-	for piece: Dictionary in placed:
-		out[Vector2i(int(piece["x"]), int(piece["y"]))] = true
+	return out
+
+
+## The house's cells for a fixture no improvement has brought yet
+## (HOME_FIXTURES) left as open floor in `grid`; `steps` the improvements'
+## ({id: step}).
+static func unbuilt(grid: Dictionary, steps: Dictionary) -> void:
+	for cell: Vector2i in grid:
+		var needs: Array = HOME_FIXTURES.get(grid[cell], [])
+		if not needs.is_empty() and int(steps.get(needs[0], 0)) < int(needs[1]):
+			grid[cell] = "floor"
+
+
+## The corner each improvement bought dresses in `room_key` (PIX-628):
+## [{id, pieces, rugs, shows}], its step's own (interiors.json's room
+## `improved`, "<id>:<step>"), or the last step's before it that the room
+## lays (the hut lays a bed's first step by the bed's look alone). `shows`:
+## the wall cells the weapon rack hangs the hero's best weapons on.
+static func improved(room_key: String, steps: Dictionary) -> Array[Dictionary]:
+	var laid: Dictionary = interiors()["rooms"].get(room_key, {}).get("improved", {})
+	var out: Array[Dictionary] = []
+	var ids := steps.keys()
+	ids.sort()
+	for id: String in ids:
+		for step in range(int(steps[id]), 0, -1):
+			var corner: Dictionary = laid.get("%s:%d" % [id, step], {})
+			if not corner.is_empty():
+				out.append({"id": id, "pieces": corner.get("pieces", []), "rugs": corner.get("rugs", []), "shows": corner.get("shows", [])})
+				break
 	return out
 
 
 ## A room dressed (PIX-163): each vignette of its layout ([name, x, y], x/y
 ## where its floor rows begin; rows above hang on the back wall) and each
-## rug ([family, x, y, w, h], bordered). A vignette goes in whole or not at
-## all: never off the floor, onto a wall that isn't the back wall's, onto
-## `reserved` cells (keepers, the way in, the hero's own furniture) or onto
-## another piece. A vignette's `art` ([x, y, name]) is a piece drawn in code
-## (RoomArt, PIX-315), taking as many cells as it is big, named at its top
-## left; on the floor it blocks. {"rug", "objects", "tops", "lifted":
-## {cell: tile}, "art": {cell: name}, "blocked": [cells], "skipped": [names]}.
-static func furnish(room_key: String, grid: Dictionary, reserved: Dictionary) -> Dictionary:
-	var out := {"rug": {}, "objects": {}, "tops": {}, "lifted": {}, "art": {}, "blocked": [], "skipped": []}
+## rug ([family, x, y, w, h], bordered), the house's improved corners first
+## (`steps`, PIX-628: improved). A vignette goes in whole or not at all:
+## never off the floor, onto a wall that isn't the back wall's, onto
+## `reserved` cells (keepers, the way in) or onto another piece. A
+## vignette's `art` ([x, y, name]) is a piece drawn in code (RoomArt,
+## PIX-315), taking as many cells as it is big, named at its top left; on
+## the floor it blocks. {"rug", "objects", "tops", "lifted": {cell: tile},
+## "art": {cell: name}, "blocked": [cells], "skipped": [names], "corners":
+## {improvement id: [cells it took]}, "shows": [the rack's wall cells]}.
+static func furnish(room_key: String, grid: Dictionary, reserved: Dictionary, steps := {}) -> Dictionary:
+	var out := {"rug": {}, "objects": {}, "tops": {}, "lifted": {}, "art": {}, "blocked": [], "skipped": [], "corners": {}, "shows": []}
 	var layout: Dictionary = interiors()["rooms"].get(room_key, {})
-	for rug: Array in layout.get("rugs", []):
+	# Each placement and rug with the improvement it is for ("" the room's own).
+	var placements: Array = []
+	var rugs: Array = []
+	for corner: Dictionary in improved(room_key, steps):
+		placements.append_array(corner["pieces"].map(func(piece: Array) -> Array: return [piece, corner["id"]]))
+		rugs.append_array(corner["rugs"])
+		for cell: Array in corner["shows"]:
+			out["shows"].append(Vector2i(int(cell[0]), int(cell[1])))
+		out["corners"][corner["id"]] = []
+	placements.append_array(layout.get("pieces", []).map(func(piece: Array) -> Array: return [piece, ""]))
+	for rug: Array in rugs + layout.get("rugs", []):
 		var tiles: Array = interiors()["rugFamilies"][rug[0]]
 		var w := int(rug[3])
 		var h := int(rug[4])
@@ -179,7 +223,8 @@ static func furnish(room_key: String, grid: Dictionary, reserved: Dictionary) ->
 	var taken := {}
 	# The floor the pieces drawn in code stand on.
 	var art_floor := {}
-	for placement: Array in layout.get("pieces", []):
+	for placed_for: Array in placements:
+		var placement: Array = placed_for[0]
 		var piece: Dictionary = interiors()["vignettes"][placement[0]]
 		var origin := Vector2i(int(placement[1]), int(placement[2]) - int(piece["floorRow"]))
 		var cells := {}
@@ -222,6 +267,8 @@ static func furnish(room_key: String, grid: Dictionary, reserved: Dictionary) ->
 				art_floor[cell] = true
 		for cell: Vector2i in cells:
 			taken[cell] = true
+		if placed_for[1] != "":
+			out["corners"][placed_for[1]].append_array(cells.keys())
 	for cell: Vector2i in taken:
 		if out["objects"].has(cell) or out["tops"].has(cell) or art_floor.has(cell):
 			out["blocked"].append(cell)
@@ -317,20 +364,23 @@ static func placed(room_key: String, name: String) -> Rect2i:
 ## windows), "pieces": {cell: tile} (door, furniture), "void": [cells] (wall
 ## beyond the room), "blocked": [cells] (floor the furniture now covers),
 ## "over": {cell: web tile} (the furniture drawn over a cell beyond its own,
-## a bed's foot included)}. Walls are drawn under the pieces (PIX-237):
+## a bed's foot included), "art": {cell: RoomArt name} (the canopy over the
+## house's bed)}. The house's fixtures look as its improvements have them
+## (`steps`, HOME_LOOKS, PIX-628). Walls are drawn under the pieces (PIX-237):
 ## Shade's forges and hearths are ovens two tiles tall that reach into the
 ## wall line, and where their tops replaced the wall, the room's dark
 ## backdrop showed through their open pixels. A part above its cell leans
 ## on a plain wall (a window would show through it); a part on the ground
 ## that reaches into the wall line stands on floor, and the wall wraps
 ## round it.
-static func plan(map_id: String, grid: Dictionary) -> Dictionary:
+static func plan(map_id: String, grid: Dictionary, steps := {}) -> Dictionary:
 	var floor := {}
 	var walls := {}
 	var pieces := {}
 	var beyond: Array[Vector2i] = []
 	var blocked: Array[Vector2i] = []
 	var over := {}
+	var art := {}
 	var choices: Array = STONE if map_id in STONE_ROOMS else PLANKS
 	# Wall cells furniture leans on, and wall cells it stands on.
 	var leaning := {}
@@ -348,8 +398,13 @@ static func plan(map_id: String, grid: Dictionary) -> Dictionary:
 			var right: bool = grid.get(cell + Vector2i.RIGHT, "") == tile
 			pieces[cell] = run[1] if left == right else (run[2] if left else run[0])
 		elif FURNITURE.has(tile):
-			for part: Array in FURNITURE[tile]:
+			var parts: Array = HOME_LOOKS[tile][int(steps.get(tile, 0))] if map_id == HOME and HOME_LOOKS.has(tile) else FURNITURE[tile]
+			for part: Array in parts:
 				var at: Vector2i = cell + part[0]
+				if part[1] is String:
+					art[at] = part[1]
+					leaning[at] = true
+					continue
 				pieces[at] = part[1]
 				if at != cell:
 					over[at] = tile
@@ -421,6 +476,6 @@ static func plan(map_id: String, grid: Dictionary) -> Dictionary:
 		if cell.y == top and mask == 10 and cell.x % 4 == 1 and not leaning.has(cell) and not map_id in WINDOWLESS:
 			tile = SET_WINDOWS.get(map_id, WINDOW)
 		walls[cell] = tile
-	return {"floor": floor, "walls": walls, "pieces": pieces, "void": beyond, "blocked": blocked, "over": over}
+	return {"floor": floor, "walls": walls, "pieces": pieces, "void": beyond, "blocked": blocked, "over": over, "art": art}
 
 

@@ -2892,6 +2892,195 @@
           "open_book+plans"
         ]
       ]
+    },
+    "stew_pot": {
+      "size": [
+        1,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          3001
+        ]
+      ],
+      "tops": [],
+      "lifted": [
+        [
+          0,
+          0,
+          139
+        ]
+      ]
+    },
+    "strongbox": {
+      "size": [
+        1,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          7835
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "iron_chest": {
+      "size": [
+        1,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          8060
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "gold_chest": {
+      "size": [
+        1,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          357
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "coffer": {
+      "size": [
+        2,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          8060
+        ],
+        [
+          1,
+          0,
+          357
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "arms_rail": {
+      "size": [
+        2,
+        1
+      ],
+      "floorRow": 1,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          1686
+        ],
+        [
+          1,
+          0,
+          1686
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "arms_wall": {
+      "size": [
+        3,
+        1
+      ],
+      "floorRow": 1,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          1686
+        ],
+        [
+          1,
+          0,
+          1686
+        ],
+        [
+          2,
+          0,
+          1686
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "armour": {
+      "size": [
+        1,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          1908
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "planters": {
+      "size": [
+        3,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          1236
+        ],
+        [
+          1,
+          0,
+          1456
+        ],
+        [
+          2,
+          0,
+          1676
+        ]
+      ],
+      "tops": [],
+      "lifted": []
     }
   },
   "rooms": {
@@ -3303,23 +3492,8 @@
           2
         ],
         [
-          "herb_shelf",
-          6,
-          2
-        ],
-        [
-          "nightstand",
-          5,
-          2
-        ],
-        [
           "pots",
           11,
-          8
-        ],
-        [
-          "chest",
-          3,
           8
         ],
         [
@@ -3332,7 +3506,73 @@
           12,
           3
         ]
-      ]
+      ],
+      "improved": {
+        "hearth:1": {
+          "pieces": [
+            [
+              "stew_pot",
+              12,
+              2
+            ]
+          ]
+        },
+        "study:1": {
+          "pieces": [
+            [
+              "bookshelf",
+              4,
+              2
+            ]
+          ]
+        },
+        "rack:1": {
+          "pieces": [
+            [
+              "arms_rail",
+              2,
+              2
+            ]
+          ],
+          "shows": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "herbs:1": {
+          "pieces": [
+            [
+              "herb_shelf",
+              6,
+              2
+            ]
+          ]
+        },
+        "strongbox:1": {
+          "pieces": [
+            [
+              "strongbox",
+              3,
+              8
+            ]
+          ]
+        },
+        "barrel:1": {
+          "pieces": [
+            [
+              "barrels",
+              2,
+              6
+            ]
+          ]
+        }
+      }
     },
     "town_house@2": {
       "rugs": [
@@ -3351,26 +3591,6 @@
           2
         ],
         [
-          "herb_shelf",
-          15,
-          2
-        ],
-        [
-          "nightstand",
-          5,
-          2
-        ],
-        [
-          "kitchen_counter",
-          18,
-          2
-        ],
-        [
-          "barrels",
-          3,
-          8
-        ],
-        [
           "dining",
           20,
           5
@@ -3380,7 +3600,137 @@
           12,
           9
         ]
-      ]
+      ],
+      "improved": {
+        "bed:2": {
+          "pieces": [
+            [
+              "nightstand",
+              3,
+              2
+            ]
+          ]
+        },
+        "hearth:1": {
+          "pieces": [
+            [
+              "stew_pot",
+              4,
+              6
+            ]
+          ]
+        },
+        "hearth:2": {
+          "pieces": [
+            [
+              "stew_pot",
+              4,
+              6
+            ],
+            [
+              "bread_shelf",
+              4,
+              5
+            ]
+          ]
+        },
+        "study:1": {
+          "pieces": [
+            [
+              "bookshelf",
+              18,
+              2
+            ]
+          ]
+        },
+        "study:2": {
+          "pieces": [
+            [
+              "bookshelf",
+              18,
+              2
+            ],
+            [
+              "reading_desk",
+              18,
+              2
+            ]
+          ]
+        },
+        "rack:1": {
+          "pieces": [
+            [
+              "arms_wall",
+              10,
+              2
+            ]
+          ],
+          "shows": [
+            [
+              10,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              12,
+              1
+            ]
+          ]
+        },
+        "herbs:1": {
+          "pieces": [
+            [
+              "herb_shelf",
+              14,
+              2
+            ]
+          ]
+        },
+        "herbs:2": {
+          "pieces": [
+            [
+              "herb_shelf",
+              14,
+              2
+            ],
+            [
+              "planters",
+              14,
+              2
+            ]
+          ]
+        },
+        "strongbox:1": {
+          "pieces": [
+            [
+              "strongbox",
+              3,
+              8
+            ]
+          ]
+        },
+        "strongbox:2": {
+          "pieces": [
+            [
+              "coffer",
+              3,
+              8
+            ]
+          ]
+        },
+        "barrel:1": {
+          "pieces": [
+            [
+              "barrels",
+              2,
+              8
+            ]
+          ]
+        }
+      }
     },
     "town_house@3": {
       "rugs": [
@@ -3406,46 +3756,222 @@
           2
         ],
         [
-          "herb_shelf",
-          15,
-          2
-        ],
-        [
-          "nightstand",
-          5,
-          2
-        ],
-        [
           "dining",
           23,
           6
         ],
         [
-          "kitchen_counter",
-          17,
-          2
-        ],
-        [
           "pots",
           20,
           9
-        ],
-        [
-          "barrels",
-          3,
-          8
-        ],
-        [
-          "bookshelf",
-          22,
-          2
-        ],
-        [
-          "reading_desk",
-          15,
-          8
         ]
-      ]
+      ],
+      "improved": {
+        "bed:2": {
+          "pieces": [
+            [
+              "nightstand",
+              3,
+              2
+            ]
+          ]
+        },
+        "bed:3": {
+          "pieces": [
+            [
+              "nightstand",
+              3,
+              2
+            ],
+            [
+              "dresser",
+              4,
+              2
+            ]
+          ]
+        },
+        "hearth:1": {
+          "pieces": [
+            [
+              "stew_pot",
+              4,
+              6
+            ]
+          ]
+        },
+        "hearth:2": {
+          "pieces": [
+            [
+              "stew_pot",
+              4,
+              6
+            ],
+            [
+              "bread_shelf",
+              4,
+              5
+            ]
+          ]
+        },
+        "study:1": {
+          "pieces": [
+            [
+              "bookshelf",
+              23,
+              2
+            ]
+          ]
+        },
+        "study:2": {
+          "pieces": [
+            [
+              "bookshelf",
+              23,
+              2
+            ],
+            [
+              "bookshelf",
+              24,
+              2
+            ],
+            [
+              "reading_desk",
+              22,
+              3
+            ]
+          ]
+        },
+        "rack:1": {
+          "pieces": [
+            [
+              "arms_wall",
+              10,
+              2
+            ]
+          ],
+          "shows": [
+            [
+              10,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              12,
+              1
+            ]
+          ]
+        },
+        "rack:2": {
+          "pieces": [
+            [
+              "arms_wall",
+              10,
+              2
+            ],
+            [
+              "armour",
+              10,
+              2
+            ],
+            [
+              "armour",
+              14,
+              2
+            ]
+          ],
+          "shows": [
+            [
+              10,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              12,
+              1
+            ]
+          ]
+        },
+        "herbs:1": {
+          "pieces": [
+            [
+              "herb_shelf",
+              18,
+              2
+            ]
+          ]
+        },
+        "herbs:2": {
+          "pieces": [
+            [
+              "herb_shelf",
+              18,
+              2
+            ],
+            [
+              "planters",
+              18,
+              2
+            ]
+          ]
+        },
+        "herbs:3": {
+          "pieces": [
+            [
+              "herb_shelf",
+              18,
+              2
+            ],
+            [
+              "planters",
+              15,
+              2
+            ],
+            [
+              "jar_shelf",
+              20,
+              2
+            ]
+          ]
+        },
+        "strongbox:1": {
+          "pieces": [
+            [
+              "strongbox",
+              2,
+              9
+            ]
+          ]
+        },
+        "strongbox:2": {
+          "pieces": [
+            [
+              "iron_chest",
+              2,
+              9
+            ],
+            [
+              "gold_chest",
+              4,
+              8
+            ]
+          ]
+        },
+        "barrel:1": {
+          "pieces": [
+            [
+              "barrels",
+              3,
+              8
+            ]
+          ]
+        }
+      }
     },
     "observatory": {
       "rugs": [
@@ -4009,6 +4535,195 @@
           "open_book+plans"
         ]
       ]
+    },
+    "stew_pot": {
+      "size": [
+        1,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          3001
+        ]
+      ],
+      "tops": [],
+      "lifted": [
+        [
+          0,
+          0,
+          139
+        ]
+      ]
+    },
+    "strongbox": {
+      "size": [
+        1,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          7835
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "iron_chest": {
+      "size": [
+        1,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          8060
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "gold_chest": {
+      "size": [
+        1,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          357
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "coffer": {
+      "size": [
+        2,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          8060
+        ],
+        [
+          1,
+          0,
+          357
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "arms_rail": {
+      "size": [
+        2,
+        1
+      ],
+      "floorRow": 1,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          1686
+        ],
+        [
+          1,
+          0,
+          1686
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "arms_wall": {
+      "size": [
+        3,
+        1
+      ],
+      "floorRow": 1,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          1686
+        ],
+        [
+          1,
+          0,
+          1686
+        ],
+        [
+          2,
+          0,
+          1686
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "armour": {
+      "size": [
+        1,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          1908
+        ]
+      ],
+      "tops": [],
+      "lifted": []
+    },
+    "planters": {
+      "size": [
+        3,
+        1
+      ],
+      "floorRow": 0,
+      "rug": [],
+      "objects": [
+        [
+          0,
+          0,
+          1236
+        ],
+        [
+          1,
+          0,
+          1456
+        ],
+        [
+          2,
+          0,
+          1676
+        ]
+      ],
+      "tops": [],
+      "lifted": []
     }
   }
 }

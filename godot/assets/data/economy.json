@@ -7,8 +7,7 @@
       "greeting": "General goods! Food, sundries, and I will buy nearly anything.",
       "sells": [
         "food",
-        "misc",
-        "furniture"
+        "misc"
       ],
       "buyRates": {},
       "stock": {
@@ -16,18 +15,10 @@
         "cheese_wheel": 1,
         "apple": 1,
         "dried_meat": 1,
-        "tin_lantern": 1,
-        "furn_candles": 1,
-        "furn_plant": 1,
-        "furn_rug": 2,
-        "furn_bench": 2,
-        "furn_banner": 4,
-        "furn_bookshelf": 4
+        "tin_lantern": 1
       },
       "ageStock": {
-        "furn_banner": 2,
         "lamplighters_supper": 2,
-        "furn_bookshelf": 3,
         "fountain_roast": 3,
         "city_banquet": 4,
         "kings_signet": 4

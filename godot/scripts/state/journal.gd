@@ -17,6 +17,8 @@ const GROUP_NAMES := {"story": "Main story", "people": "Town and people", "bount
 const STORY := ""
 ## Market day's row (PIX-619): no quest's, and nothing to follow.
 const MARKET := "market_day"
+## The house's row (PIX-628): what Odo can do for it next, nothing to follow.
+const HOME := "home"
 
 
 ## The quests that carry the story (PIX-171): Maren's relics, her letters
@@ -50,6 +52,15 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 	var market := MarketDay.notice(progression, settlement, day)
 	if not market.is_empty():
 		var row := _row("people", MARKET, market["title"], Bearing.at_place(market["title"], market["step"], "town", Town.square()), market["detail"])
+		row["follows"] = false
+		by_group["people"].append(row)
+	# What the hero's house can have next at Odo's (PIX-628), nothing to follow.
+	var home := Town.next_for_home(settlement.house)
+	if not home.is_empty():
+		var named := String(home["name"]) if home.has("step") else Text.t("a bigger house (%s)") % home["name"]
+		var said := Text.t("Next at Odo's: %s, %d gold") % [named, int(home["cost"])]
+		var row := _row("people", HOME, Text.t("Your house"), Bearing.at_place(Text.t("Your house"), said, "town_shop", Bearing.NOWHERE),
+			Text.t("Odo sells home improvements, each a corner of the house redone. %s") % String(home.get("gives", Text.t("A bigger house, with room for more."))))
 		row["follows"] = false
 		by_group["people"].append(row)
 	var past_gates := func(lead: Dictionary) -> Dictionary: return Gates.detour(lead, progression, settlement, items, discovered)

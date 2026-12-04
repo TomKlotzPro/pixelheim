@@ -98,7 +98,7 @@ dockmenu |  | the dock's menu of screens, open | dockmenu | 420
 lineup |  | every hero role, everyone who talks (by name) and every monster sheet, walking down then right, the HUD put away | lineup | 430
 shop |  | the keeper's counter, 500g in hand and a pack to sell: 3 pelts, 10 herbs and 2 old boots (with --map town_shop, town_smith or town_alchemist; PIX-336) | shop | 440
 home |  | the house's fixtures (with --map town_house) | home | 450
---mode | <mode> | with home: storage, workbench, trophies, nook or furniture
+--mode | <mode> | with home: storage, workbench, trophies or nook
 hall |  | the town ledger, 20000g in hand | hall | 460
 bank |  | Mirelle's bank, 20000g in hand | bank | 470
 --own | <map ids> | with hall or bank: deeds held, four days of rent waiting (PIX-178)

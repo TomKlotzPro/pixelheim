@@ -15,6 +15,7 @@
       "deedLines": {
         "house": "A door of your own in Pixelheim. That house stood empty for years. Put a light in the window, would you?",
         "rank": "{title}, is it? A fine word. I'll go on calling you \"courier\". I'm old. One name each, that's all I've room for.",
+        "house:improved": "{improvement} in that old house! It's starting to look lived in. Houses get lonely, you know.",
         "project": "I go and look at {project} at dusk, when nobody's watching. Fifty years of ash. I've earned a look.",
         "lantern": "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it."
       },
@@ -85,6 +86,7 @@
         "grudge": "{name} had a notice on the board and everything. Wanted, for your own purse! I'd frame it.",
         "outfit": "The whole {set}? You look like a painting of somebody important. Stay on the roads in it.",
         "house": "A house of your own! I'll bring bread round. It's what you do. It'll be Sela's bread. I don't bake.",
+        "house:improved": "Odo told me about your {improvement}. I'll come round and admire it. With Sela's bread, again.",
         "choice:odile_letters:tell": "Bram's walking out with the goose-girl. Bram! He's ironed a shirt. I didn't know he owned an iron.",
         "choice:odile_letters:keep": "Bram walks out to the old oak every morning now. For the shade, he says. It was raining.",
         "hunt": "So {beast} is gone. One less thing on the roads. I'll still stay on the roads.",
@@ -110,6 +112,7 @@
         "catch": "{catch}, {size}! I caught a boot once, off the bridge. It was a good boot. I've still got it.",
         "house": "You bought the house! We're neighbours. I'll lean on your fence now and then, to wear it in.",
         "rank": "{title}! I nearly had a title once. \"Bram of the Fence.\" It didn't take.",
+        "house:improved": "{improvement}, is it? I've a fence. It does everything. Well, it leans. I lean on it.",
         "choice:odile_letters:tell": "She knows. You TOLD her. ...She says I have lovely hands. I need to lean on something. Harder than usual.",
         "choice:odile_letters:keep": "There was an answer in the oak. Whoever he is, she says, he's hopeless, and she likes him. ...Him. Whoever he is.",
         "choice:brann_goblin:hire": "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on this fence, and nobody's offered me a hat.",
@@ -289,6 +292,7 @@
       ],
       "deedLines": {
         "house": "Bought the old house, did you? The roof leaked over the bed in my day. Move the bed.",
+        "house:improved": "{improvement}! In my day a house was four walls and a draught, and we said thank you. We didn't mean it.",
         "lantern": "A dragon lighting the lamps! In my day it was a boy with a stick. I WAS the boy with a stick."
       },
       "linesByTier": {
@@ -358,6 +362,7 @@
       ],
       "deedLines": {
         "house": "The dog walks you to your new door, sniffs the step, and sits on it. The house has a dog now. Sometimes.",
+        "house:improved": "The dog has been round to see your {improvement}. It approves, and has left a hair on it as a seal.",
         "project": "The dog has been to see {project}, sniffed every corner and approved it in the usual way.",
         "fall": "The dog checks you over, nose first, then leans on you harder than usual. Just in case."
       }
@@ -379,6 +384,7 @@
         "catch": "{catch}, {size}! Is it bigger than the goose? Could it FIGHT the goose? ...Can I see it?",
         "house": "You've got a HOUSE? Is there a secret room? There's always a secret room. I'll find it.",
         "rank": "They call you {title} now! I'm going to be {title} too. Tomorrow, probably.",
+        "house:improved": "{improvement}, at your house? Can I come and see? I'll wipe my feet. Mostly.",
         "choice:odile_letters:tell": "Bram's sweetheart has a goose called Duchess. I've fought Duchess. Bram is very, very brave.",
         "choice:bertil_tree:spare": "There's a tree in the Deepwood with a door, and someone inside said \"Not today\". I'll knock every day till it's today.",
         "hunt": "Did you really fight {beast}? Was it bigger than the goose? Nothing's bigger than the goose.",

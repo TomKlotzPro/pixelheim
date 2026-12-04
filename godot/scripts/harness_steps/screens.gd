@@ -180,9 +180,9 @@ func step_shop() -> void:
 
 
 func step_home() -> void:
-	# Pair with `--map town_house`; `--mode storage|workbench|trophies|nook|furniture`.
+	# Pair with `--map town_house`; `--mode storage|workbench|trophies|nook`.
 	GameState.settlement.house["owned"] = true
-	GameState.pack.items.merge({"furn_plant": 1, "furn_rug": 1, "potion_hp": 4, "gem": 1})
+	GameState.pack.items.merge({"potion_hp": 4, "gem": 1})
 	var screen := preload("res://scripts/home_screen.gd").new()
 	screen.mode = flags.value("--mode", "storage")
 	world.add_child(screen)

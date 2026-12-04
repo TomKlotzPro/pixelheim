@@ -1088,13 +1088,13 @@
           "from": "bram",
           "to": "mabel",
           "tip": 9,
-          "gift": "furn_banner",
+          "gift": "old_steel",
           "addressed": "Letter for Mabel the Sutler",
           "note": "From Bram. A song sheet is folded inside, and there's cheese on it.",
           "words": ["Dear Mabel and the lads. The club has a song. Verse one is enclosed. There are nine more. Loras is working on the tenth. - Bram"],
           "said": [
             "Ten verses. About cheese.",
-            "The lads had it by heart by supper. Here, courier: they stitched you a banner for carrying it. Your colours, more or less."
+            "The lads had it by heart by supper. Here, courier: old steel from the armoury, for carrying it. Good steel, under the rust."
           ]
         }
       ]
@@ -1168,13 +1168,13 @@
           "from": "morvax",
           "to": "maren",
           "tip": 6,
-          "gift": "furn_candles",
+          "gift": "tin_lantern",
           "addressed": "Letter for Elder Maren",
           "note": "From Morvax. The ink is fresh, and so is the number.",
           "words": ["Forty-two, with the moon. Bring the cards. - M."],
           "said": [
             "(She folds it very small and keeps it.) Fifty years of letters I never sent, and he writes me numbers.",
-            "...I'll take the numbers. Here, courier: three more lights, for your own count."
+            "...I'll take the numbers. Here, courier: a lantern, for your own count."
           ]
         }
       ]

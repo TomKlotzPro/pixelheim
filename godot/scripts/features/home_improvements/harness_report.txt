@@ -1,0 +1,6 @@
+# The house's improvements, their report fields (PIX-628): `field | says`,
+# as the core's (scripts/harness_report.txt), which they join after its
+# head, by name; each field's function is `field_<name>(report)` in
+# feature.gd.
+improved | in the house: the improvements' steps, the corners laid (each its cells), the canopy and the nook when there, the weapons on the rack, how many are still to show and the bonuses: bed:3,hearth:2 laid hearth3 canopy rack iron_sword unseen 0 buff rested15,regen1 (PIX-628)
+odo | Odo's counter on its Home tab: the chosen row and what the counter said of it, or its first rows while none is chosen (PIX-628)
