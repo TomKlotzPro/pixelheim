@@ -177,6 +177,10 @@ func lift(height: float) -> void:
 	health_bar_back.position.y = bar_at - height
 	health_bar.position.y = bar_at - height
 	_place_tag()
+	# Its ailments too: the row is placed only as they change, and a wyvern
+	# burning as it lifted off left them on the ground, across its body.
+	if ailment_row != null:
+		ailment_row.position = _beside_tag()
 
 
 ## Its level tag over its bar; a named foe's above its name, not over it.

@@ -47,9 +47,12 @@ const AWAY_SECONDS := 1.0
 const STAMP := Vector2(1.15, 0.85)
 ## How high a swooping wyvern flies over its shadow, in pixels.
 const ALOFT := 22.0
-## A mending troll's green, how often its wounds close a little, and the
-## green its numbers rise in (a hero's heal's).
-const MEND_TINT := Color(0.7, 1.5, 0.75)
+## A mending troll's glow, how often its wounds close a little, and the
+## green its numbers rise in (a hero's heal's). The glow is near white and a
+## pale ring spreads on the ground under it, never darkened: the first tell,
+## a green pulse on a troll already yellow-green, was lost in the Deepwood.
+const MEND_TINT := Color(1.5, 1.9, 1.5)
+const MEND_RING := Color(0.88, 1.0, 0.9)
 const MEND_TICK := 0.5
 const MEND_FLOAT := Color(0.5, 1, 0.6)
 
@@ -94,8 +97,11 @@ var _land := Vector2.ZERO
 ## When a troll was last struck, and its mend's next tick.
 var _struck_last := -100.0
 var _tick_left := 0.0
+## The ring under a mending troll.
+var _aura: Node2D
 static var _eye_masks := {}
 static var _star: ImageTexture
+static var _plus: ImageTexture
 
 
 func _ready() -> void:
@@ -330,6 +336,10 @@ func interrupt() -> bool:
 		Telegraph.cancel(_mark)
 		_settle()
 		return true
+	# Winded or landed, nothing is told, but the trick is over now: left to
+	# its timer, it ended the cast again later, an elite's own move with it.
+	if state in ["winded", "landed"]:
+		_settle()
 	return false
 
 
@@ -761,9 +771,9 @@ func _drop_on(shape: PackedVector2Array) -> void:
 
 
 ## The troll, hurt and left alone a moment, stands and mends (the tell: a
-## green glow, pulsing unless motion is reduced, and its wounds closing in
-## green numbers): a blow stops it (hurt), and nothing closes while it
-## burns or is poisoned.
+## pale glow and a ring under it, pulsing unless motion is reduced, and its
+## wounds closing in green numbers): a blow stops it (hurt), and nothing
+## closes while it burns or is poisoned.
 func _regrow(delta: float) -> void:
 	if state == "":
 		ready_in -= delta
@@ -777,12 +787,16 @@ func _regrow(delta: float) -> void:
 		enemy.begin_cast()
 		world.foes.showed(enemy, "mend")
 		Sound.play("cast_nature")
+		_ring()
 		if GameState.settings.reduce_motion:
 			enemy.sprite.modulate = MEND_TINT
 		else:
 			_pose = enemy.sprite.create_tween().set_loops(ceili(left / MEND_TICK))
 			_pose.tween_property(enemy.sprite, "modulate", MEND_TINT, MEND_TICK / 2.0)
 			_pose.tween_property(enemy.sprite, "modulate", Color.WHITE, MEND_TICK / 2.0)
+			# The ring spreads out from its feet at each tick.
+			var spread := _aura.create_tween().set_loops()
+			spread.tween_property(_aura, "scale", Vector2.ONE, MEND_TICK).from(Vector2.ONE * 0.6).set_ease(Tween.EASE_OUT)
 		return
 	if state != "mend":
 		return
@@ -803,6 +817,47 @@ func _regrow(delta: float) -> void:
 		_settle()
 
 
+## The ring on the ground under a mending troll, round its feet and never
+## darkened. Under clear warnings it wears a dark outline and a "+" at each
+## side, as a mark wears its stripes: read by shape, not by its colour.
+func _ring() -> void:
+	_aura = Node2D.new()
+	_aura.show_behind_parent = true
+	var reach: float = enemy.edge + 6.0
+	var oval := Telegraph.circle(Vector2.ZERO, reach)
+	for i in oval.size():
+		oval[i].y *= 0.5
+	var clear := GameState.settings.clear_warnings
+	for width: float in [5.0, 2.0] if clear else [2.0]:
+		var drawn := Line2D.new()
+		drawn.points = oval
+		drawn.closed = true
+		drawn.width = width
+		drawn.default_color = UiStyle.NIGHT if width > 2.0 else MEND_RING
+		Lights.unshade(drawn)
+		_aura.add_child(drawn)
+	if clear:
+		for side: float in [-1.0, 1.0]:
+			var plus := Sprite2D.new()
+			plus.texture = plus_texture()
+			plus.position = Vector2(side * reach, 0)
+			Lights.unshade(plus)
+			_aura.add_child(plus)
+	enemy.add_child(_aura)
+
+
+## The mend's "+": a white cross on a dark one, a pixel wider all round.
+static func plus_texture() -> ImageTexture:
+	if _plus == null:
+		var image := Image.create(9, 9, false, Image.FORMAT_RGBA8)
+		image.fill_rect(Rect2i(0, 2, 9, 5), UiStyle.NIGHT)
+		image.fill_rect(Rect2i(2, 0, 5, 9), UiStyle.NIGHT)
+		image.fill_rect(Rect2i(1, 3, 7, 3), Color.WHITE)
+		image.fill_rect(Rect2i(3, 1, 3, 7), Color.WHITE)
+		_plus = ImageTexture.create_from_image(image)
+	return _plus
+
+
 ## A move over: its pose let go, on with the chase, the next a breath away,
 ## its pack's next another breath.
 func _settle() -> void:
@@ -821,6 +876,9 @@ func _rest_pose() -> void:
 	enemy.sprite.position = enemy.rest_at
 	enemy.sprite.scale = enemy.rest_scale
 	enemy.sprite.modulate = Color.WHITE
+	if _aura != null:
+		_aura.queue_free()
+		_aura = null
 	if kind == "swoop":
 		enemy.drawing.lift(0.0)
 		if enemy.faded:
