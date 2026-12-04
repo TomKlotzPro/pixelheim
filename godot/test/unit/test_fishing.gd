@@ -79,6 +79,66 @@ func test_the_icefin_does_for_a_fresh_fish_but_a_fresh_fish_goes_first() -> void
 	assert_eq([int(state.pack.items.get("fresh_fish", 0)), int(state.pack.items.get("icefin", 0))], [0, 1])
 
 
+# ---- a bite on the line (PIX-620) ---------------------------------------------
+
+## Every spot has a name for the book, and everything a line brings up
+## there a size.
+func test_every_spot_is_named_and_every_catch_has_a_size() -> void:
+	var rules := Bestiary.fishing_rules()
+	assert_eq(Bestiary.fishing_spots().size(), 7)
+	for spot: Dictionary in Bestiary.fishing_spots():
+		assert_ne(String(spot.get("name", "")), "", spot["id"])
+		for entry: Array in spot.get("catches", rules["catches"]):
+			var span: Array = rules["sizes"].get(entry[0], [])
+			assert_eq(span.size(), 2, "%s has a size" % entry[0])
+			assert_lt(int(span[0]), int(span[1]), entry[0])
+			assert_eq([Gathering.size(entry[0], 0.0), Gathering.size(entry[0], 1.0)], [int(span[0]), int(span[1])])
+
+
+## Night and storms bite differently: a calm night's float sits longer, a
+## storm's dips sooner and for less, and both bring more of the rare ones.
+func test_night_and_storms_bite_differently() -> void:
+	var day := Gathering.bite(0.5, false, false)
+	assert_gt(float(day["window"]), 0.5, "a dip a calm hand can meet")
+	assert_gt(float(Gathering.bite(0.5, true, false)["wait"]), float(day["wait"]))
+	var storm := Gathering.bite(0.5, false, true)
+	assert_lt(float(storm["wait"]), float(day["wait"]))
+	assert_lt(float(storm["window"]), float(day["window"]))
+	assert_eq(Gathering.rare_boost(false, false), 1.0)
+	assert_gt(Gathering.rare_boost(true, false), 1.0)
+	assert_gt(Gathering.rare_boost(true, true), Gathering.rare_boost(false, true))
+	# The sea by day: fish to 70, glass to 85, a pearl to 90, then the boot.
+	var sea := {}
+	assert_eq(Gathering.catch(func() -> float: return 0.69, sea), "fresh_fish")
+	assert_eq(Gathering.catch(func() -> float: return 0.69, sea, 2.0), "sea_glass", "the rare ones weigh more")
+	assert_eq(Gathering.catch(func() -> float: return 0.0, sea, 2.0), "fresh_fish")
+	assert_eq(Gathering.catch(func() -> float: return 0.99, sea, 2.0), "old_boot", "the boot is no rarer and no likelier a catch for it")
+
+
+## Each spot keeps its biggest; a big one that beats it is the hero's latest
+## deed, a boot never; and the records are saved.
+func test_a_spot_keeps_its_record_and_a_big_one_is_a_deed() -> void:
+	var rolls: Array[float] = [0.0, 0.5]
+	state.roll = func() -> float: return rolls.pop_front()
+	var first: Dictionary = state.spoils.fish("town_bridge")
+	assert_eq([first["item"], first["size"], first["record"]], ["bridge_trout", 27, true])
+	assert_eq(state.world.fish_records, {"town_bridge": {"item": "bridge_trout", "size": 27}})
+	assert_true(state.last_deed.is_empty(), "a small one is no news")
+	# A smaller one leaves the record; a big one takes it and is talked about.
+	state.world.steps += 500
+	rolls.assign([0.0, 0.1])
+	assert_false(state.spoils.fish("town_bridge")["record"])
+	assert_eq(int(state.world.fish_records["town_bridge"]["size"]), 27)
+	state.world.steps += 500
+	rolls.assign([0.0, 0.95])
+	assert_true(state.spoils.fish("town_bridge", true, true)["record"])
+	assert_eq(state.last_deed, {"kind": "catch", "catch": "Bridge Trout", "size": "54 cm", "spot": "the bridge", "place": "Pixelheim"})
+	assert_false(Gathering.is_big("old_boot", 34), "nobody brags about a boot")
+	var saved: Dictionary = state.to_dict()
+	assert_eq(WorldState.from_dict(SaveCodec.reread(saved)).fish_records, {"town_bridge": {"item": "bridge_trout", "size": 54}})
+	assert_false(autofree(GameStateScript.new()).to_dict()["world"].has("fishRecords"), "nothing saved before a first catch")
+
+
 ## Gold a cast pays on average, by what each catch is worth.
 func _worth(spot: Dictionary) -> float:
 	var catches: Array = spot.get("catches", Bestiary.fishing_rules()["catches"])

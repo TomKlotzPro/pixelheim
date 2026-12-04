@@ -10769,6 +10769,10 @@ msgid "The book listens back. Kills refund 8 MP, poison-proof, +2 DEF."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The bridge"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The caravans are back over the ridge. Hilda says the first one brought iron enough for a year."
 msgstr ""
 
@@ -10817,6 +10821,14 @@ msgid "The horizon catches."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The ice hole"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The jetty's end"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The joke lands; you don't. a sure crit after a dodge, +10% speed, +20% gold, +8% crit."
 msgstr ""
 
@@ -10826,6 +10838,14 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "The knife you never see: extreme DEX damage."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The lagoon"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The lake shore"
 msgstr ""
 
 #: assets/data/combat.json
@@ -10854,6 +10874,14 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "The pack answers before the echo."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The point"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The pool"
 msgstr ""
 
 #: assets/data/combat.json
@@ -18988,6 +19016,22 @@ msgstr ""
 msgid "In the ash: %s. Carry it home to %s."
 msgstr ""
 
+#: scripts/features/fishing/fishing_line.gd
+msgid "%d cm"
+msgstr ""
+
+#: scripts/features/fishing/fishing_line.gd
+msgid "Record: %d cm"
+msgstr ""
+
+#: scripts/features/fishing/fishing_line.gd
+msgid "Too late"
+msgstr ""
+
+#: scripts/features/fishing/fishing_line.gd
+msgid "Too soon"
+msgstr ""
+
 #: scripts/features/lookout/lookout.gd
 msgid "By day the Reach is only ash and roads from up here. Come back after dark, when the lamps are lit."
 msgstr ""
@@ -19458,6 +19502,10 @@ msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "As it was handed over:"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Biggest catch, %s: %s, %d cm."
 msgstr ""
 
 #: scripts/journal_screen.gd

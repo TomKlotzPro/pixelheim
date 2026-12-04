@@ -1,0 +1,4 @@
+# Fishing's harness flag (PIX-620): `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's
+# flags_after().
+--fish | <land|early|late|sit|dip> | a cast from the fishing spot the hero stands on, facing its water, by E (PIX-620): then E on the float's dip (land), E at once (early) or none (late), played to its end; sit and dip hold the float sitting and dipped; the report adds fishing= | fish | 405

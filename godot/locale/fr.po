@@ -10769,6 +10769,10 @@ msgid "The book listens back. Kills refund 8 MP, poison-proof, +2 DEF."
 msgstr "Le livre vous écoute aussi. Chaque ennemi tué rend 8 PM, immunité au poison, +2 DEF."
 
 #: assets/data/combat.json
+msgid "The bridge"
+msgstr "Le pont"
+
+#: assets/data/combat.json
 msgid "The caravans are back over the ridge. Hilda says the first one brought iron enough for a year."
 msgstr "Les caravanes repassent la crête. Hilda dit que la première a apporté assez de fer pour un an."
 
@@ -10817,6 +10821,14 @@ msgid "The horizon catches."
 msgstr "L'horizon prend feu."
 
 #: assets/data/combat.json
+msgid "The ice hole"
+msgstr "Le trou dans la glace"
+
+#: assets/data/combat.json
+msgid "The jetty's end"
+msgstr "Le bout de la jetée"
+
+#: assets/data/combat.json
 msgid "The joke lands; you don't. a sure crit after a dodge, +10% speed, +20% gold, +8% crit."
 msgstr "La blague fait mouche, les coups jamais. Critique assuré après une roulade, +10 % de vitesse, +20 % d'or, +8 % de critique."
 
@@ -10827,6 +10839,14 @@ msgstr "Le couteau qu'on ne voit pas venir."
 #: assets/data/combat.json
 msgid "The knife you never see: extreme DEX damage."
 msgstr "Le couteau qu'on ne voit pas venir : dégâts de DEX extrêmes."
+
+#: assets/data/combat.json
+msgid "The lagoon"
+msgstr "La lagune"
+
+#: assets/data/combat.json
+msgid "The lake shore"
+msgstr "La rive du lac"
 
 #: assets/data/combat.json
 msgid "The last case anyone tries."
@@ -10855,6 +10875,14 @@ msgstr "La mère de toutes les mimiques du marais trône sur la rive ouest, dég
 #: assets/data/combat.json
 msgid "The pack answers before the echo."
 msgstr "La meute répond avant l'écho."
+
+#: assets/data/combat.json
+msgid "The point"
+msgstr "La pointe"
+
+#: assets/data/combat.json
+msgid "The pool"
+msgstr "La mare"
 
 #: assets/data/combat.json
 msgid "The room becomes a furnace."
@@ -18988,6 +19016,22 @@ msgstr "Niv. %d"
 msgid "In the ash: %s. Carry it home to %s."
 msgstr "Dans la cendre : %s. À rapporter à %s."
 
+#: scripts/features/fishing/fishing_line.gd
+msgid "%d cm"
+msgstr "%d cm"
+
+#: scripts/features/fishing/fishing_line.gd
+msgid "Record: %d cm"
+msgstr "Record : %d cm"
+
+#: scripts/features/fishing/fishing_line.gd
+msgid "Too late"
+msgstr "Trop tard"
+
+#: scripts/features/fishing/fishing_line.gd
+msgid "Too soon"
+msgstr "Trop tôt"
+
 #: scripts/features/lookout/lookout.gd
 msgid "By day the Reach is only ash and roads from up here. Come back after dark, when the lamps are lit."
 msgstr "De jour, d'ici, la Marche n'est que cendre et chemins. Revenez à la nuit tombée, quand les lampes sont allumées."
@@ -19459,6 +19503,10 @@ msgstr "Une page par lieu, tamponnée le jour où y arrive son premier pli. Tamp
 #: scripts/journal_screen.gd
 msgid "As it was handed over:"
 msgstr "À la remise :"
+
+#: scripts/journal_screen.gd
+msgid "Biggest catch, %s: %s, %d cm."
+msgstr "Plus grosse prise, %s : %s, %d cm."
 
 #: scripts/journal_screen.gd
 msgid "Bounty you follow"

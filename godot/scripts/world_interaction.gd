@@ -133,17 +133,6 @@ func interact() -> void:
 	if Ways.goes_down(map, faced):
 		ask_down(faced)
 		return
-	# A fishing spot facing the water: cast (PIX-165). The catch rises out of
-	# the water faced (PIX-245).
-	if _fishing_here():
-		Sound.play("fish_cast")
-		var cast := GameState.spoils.fish(Gathering.fishing_spot_at(world.map.id, world.player_cell)["id"])
-		world.messages.flash(cast["message"])
-		world.messages.log_lines(cast["lines"])
-		world.fx.show_gains(cast["gains"], MapView.center(faced) + WorldFx.OVER_THING)
-		var caught := not Gains.is_empty(cast["gains"])
-		Sound.play("fish_catch" if caught else "fish_nothing")
-		return
 	# The projects board on the square opens the village's ledger (PIX-145);
 	# what it built, the town shows off as it closes (PIX-147).
 	if world.map.id == "town" and faced == Town.project_board():
@@ -393,8 +382,9 @@ func _station_at(cell: Vector2i) -> String:
 	return Economy.station_job(world.map.id, tile)
 
 
-## On a fishing spot, facing the water (PIX-165).
-func _fishing_here() -> bool:
+## On a fishing spot, facing the water (PIX-165): E casts there, and pulls
+## the line once it's out (PIX-620, features/fishing/).
+func fishing_here() -> bool:
 	if Gathering.fishing_spot_at(world.map.id, world.player_cell).is_empty():
 		return false
 	return world.map.tile_at(facing_cell()) in PunyTerrain.WATERS
@@ -879,7 +869,7 @@ func _prompt_target(cell: Vector2i) -> Rect2:
 	var box := Routes.station_with("box", map.id, cell, GameState.settlement) != ""
 	var bench := Routes.station_with("bench", map.id, cell, GameState.settlement) != ""
 	var show: bool = (not chest.is_empty() and not GameState.spoils.is_opened(chest)) \
-			or _fishing_here() or _station_at(cell) != "" or _bed_at(cell) or Ways.goes_down(map, cell) or map.notes.has(cell) or box or bench or _patch_ready(cell)
+			or fishing_here() or _station_at(cell) != "" or _bed_at(cell) or Ways.goes_down(map, cell) or map.notes.has(cell) or box or bench or _patch_ready(cell)
 	if not show:
 		for feature in Features.all():
 			var target: Variant = feature.prompt_at(world, cell)
