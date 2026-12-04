@@ -580,6 +580,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/night_shadows/feature.gd` — The lamps' shadows in the harness (PIX-490)
 - `scripts/features/night_shadows/night_shadows_layer.gd` — What blocks the lamps' light on a map (PIX-490), once everything stands
 - `scripts/features/relief/feature.gd` — Light relief in the harness (PIX-528): `--relief` and the report's relief=, and the lights' rim's `--rim` and rim= (PIX-531), their rows beside this script and their flows in tools/flows.d/relief.txt.
+- `scripts/features/side_stories/choice_marks.gd` — What a side story's answer left standing in the world, drawn (PIX-623)
 - `scripts/features/side_stories/feature.gd` — The regions' side stories in the harness (PIX-584): one quest in each of the seven regions, told by one of its people, with a twist or a choice.
 - `scripts/features/storm/feature.gd` — Thunderstorms in the harness (PIX-491): `storm`, `drying` and `--strike`, the puddles' layer (PuddlesLayer) and the report's storm=, their rows beside this script and their flows in tools/flows.d/storm.txt.
 - `scripts/features/storm/puddles_layer.gd` — What the rain leaves on a map under the sky (PIX-491)
@@ -693,6 +694,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/bells.gd` — The Night of Bells (PIX-253 step 9, chapter 7): the dragon comes back to the square, and this time the village is ready.
 - `scripts/state/bestiary.gd` — The monsters and what fighting them pays, ported from src/game/combat (monsters, encounters, drops, combat formulas) and hero/mastery.ts.
 - `scripts/state/catalog.gd` — Game data (assets/data/catalog.json, edited by hand)
+- `scripts/state/choices.gd` — What a side story's answer puts in the world (PIX-623).
 - `scripts/state/deeds.gd` — Deeds (PIX-219): long goals for a hero who has done the rest, read off what the save already knows
 - `scripts/state/depths.gd` — A region's dungeon in floors (PIX-255, after Tom: « Les donjons, ça serait bien sur plusieurs étages, c'est un peu simple »).
 - `scripts/state/economy.gd` — The town economy's rules, ported from src/game/economy/{shop,jobs,recipes, rarity}.ts

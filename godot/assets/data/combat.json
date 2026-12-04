@@ -1075,7 +1075,8 @@
       "x": 38,
       "y": 12,
       "species": "goblin_digger",
-      "sleeps": "night"
+      "sleeps": "night",
+      "guest": {"when": {"kind": "choice", "questId": "brann_goblin", "option": "chase"}, "name": "Snikt", "carries": "branns_lunch"}
     },
     {
       "id": "mines_3",

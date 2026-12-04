@@ -69,3 +69,48 @@ side-pike-lapse | --map mirefen --seen maren_tin --delivered letter_aske --taken
 side-pike-thanks | --map mirefen --seen maren_tin --delivered letter_aske --ready pike_wisp --talk-to mire_pike --lang en | open=dialogue_box said=There she is\..*not to that bridge\. Business! | quest story field
 side-pike-done | --map mirefen --seen maren_tin --delivered letter_aske --ready pike_wisp --talk-to mire_pike --keys e --wait 0.3 --lang en | open=none gold=160 plate=Quest complete side=pike_wisp:done | quest story field
 side-pike-fares | --map mirefen --delivered letter_aske,pike_wisp --talk-to mire_pike --lang en | open=dialogue_box said=Three fares this week!.* | quest story field
+#
+# Choices that show (PIX-623): each answer leaves one thing in the world,
+# worked out from the answer kept (`--chose quest:option`).
+# The question's rows say what each answer pays.
+choice-pay | --map deepwood --seen maren_tin --delivered letter_pell --ready bertil_tree --talk-to deep_bertil --keys e --lang en | open=dialogue_box answers=Leave the tree be \(40 gold, 15 XP\) / Fell her for Pixelheim \(160 gold, 8 XP\) | quest story field
+choice-pay-item | --map saltmere --seen maren_tin --delivered letter_wenna,wenna_smugglers --ready rook_captain --talk-to saltmere_rook --keys e --lang fr | open=dialogue_box answers=.*\(240.or, 20.XP\) / .*\(60.or, 25.XP, Perle\) | quest story field lang
+# Snikt, hired: he digs by the rock at Blackiron in a hat; nobody there
+# before. Chased off: he leads the east slope's diggers, with Brann's lunch.
+choice-snikt-hired | --map blackiron --chose brann_goblin:hire --at 23,20 --keys w,e --lang en | open=dialogue_box said=SNIKT DIG GOOD\..* speaker=mines_snikt | quest story field
+choice-snikt-nobody | --map blackiron --at 23,20 --keys w,e --lang en | open=none guests= | quest story field
+choice-snikt-chased | --map blackiron --chose brann_goblin:chase --at 23,20 --keys w,e --lang en | open=none guests=Snikt:branns_lunch | quest story field combat
+# Odile told: she and Bram sit on the square's bench on market day (day 6),
+# with the bench's words; another day he leans on his fence and she is by
+# the river; on market day she isn't.
+choice-bench-bram | --map town --day 6 --chose odile_letters:tell --at 36,29 --keys w,e --lang en | open=dialogue_box market=stalls2,folk3 said=Market day\. We sit\..* speaker=villager_bram | quest story town
+choice-bench-odile | --map town --day 6 --chose odile_letters:tell --at 37,29 --keys w,e,e --lang en | open=dialogue_box said=He bought me a ribbon at the market.* speaker=reach_odile | quest story town
+choice-bench-fr | --map town --day 6 --chose odile_letters:tell --at 36,29 --keys w,e --lang fr | open=dialogue_box said=Jour de marché\. On s'assoit\..* | quest story town lang
+choice-bench-other-day | --map town --day 3 --chose odile_letters:tell --at 37,29 --keys w,e --lang en | open=none market= | quest story town
+choice-bench-kept | --map town --day 6 --chose odile_letters:keep --at 37,29 --keys w,e --lang en | open=none market=stalls2,folk3 | quest story town
+choice-bench-reach | --map overworld --day 6 --seen maren_tin --chose odile_letters:tell --at 40,35 --keys w,e --lang en | open=none | quest story field
+# His secret kept: a letter lies in the hollow of the oak, a new one each week.
+choice-oak-letter | --map overworld --seen maren_tin --chose odile_letters:keep --at 76,36 --keys w,e --wait 0.3 --lang en | marks=odile_letters:keep:letter@76,35 plate=This week's letter in the hollow.* | quest story field
+choice-oak-next-week | --map overworld --seen maren_tin --chose odile_letters:keep --day 7 --at 76,36 --keys w,e --wait 0.3 --lang en | plate=A new letter in the oak: .I think of you whenever I see a goose\..* | quest story field
+choice-oak-fr | --map overworld --seen maren_tin --chose odile_letters:keep --at 76,36 --keys w,e --wait 0.3 --lang fr | plate=La lettre de la semaine, dans le creux.* | quest story field lang
+choice-oak-told | --map overworld --seen maren_tin --chose odile_letters:tell --at 76,36 --keys w,e --wait 0.3 --lang en | marks= plate= | quest story field
+# Bertil's oak stands past the pond with its little door before the answer
+# (it says nothing yet); spared, the door answers a knock, a new line each
+# week; felled, its stump.
+choice-door-before | --map deepwood --level 20 --at 21,9 clear --keys w,w,e --wait 0.3 --lang en | cell=\(21, 8\) marks=bertil_tree:spare:oak@21,7 plate= | quest story field
+choice-door | --map deepwood --chose bertil_tree:spare --level 20 --at 21,9 clear --keys w,w,e --wait 0.3 --lang en | cell=\(21, 8\) marks=bertil_tree:spare:oak@21,7 plate=You knock on the little door\. A small voice says: .Not today, thank you\.. | quest story field
+choice-door-next-week | --map deepwood --chose bertil_tree:spare --day 7 --level 20 --at 21,9 clear --keys w,w,e --wait 0.3 --lang en | plate=You knock on the little door\. A small voice says: .We gave at the last knock\.. | quest story field
+choice-door-fr | --map deepwood --chose bertil_tree:spare --level 20 --at 21,9 clear --keys w,w,e --wait 0.3 --lang fr | plate=Vous frappez à la petite porte\. Une petite voix répond.*Pas aujourd'hui, merci\..* | quest story field lang
+choice-stump | --map deepwood --chose bertil_tree:fell --level 20 --at 21,9 clear --keys w,w,e --wait 0.3 --lang en | cell=\(21, 8\) marks=bertil_tree:fell:stump@21,7 plate=The stump of Bertil's oak, wide as a table.* | quest story field
+# Saltmere: Rook's strongbox by him once the take is split, the captain's
+# chest open on the quay once it's given back; Greyhold's notice once Ulla
+# is told, a red cloak home once she isn't.
+choice-rook-strongbox | --map saltmere --chose rook_captain:split --at 12,20 --keys w,e --wait 0.3 --lang en | marks=rook_captain:split:chest@12,19 plate=Rook's new strongbox\. Chalked on the lid: ROOK & PARTNER\..* | quest story field
+choice-rook-take | --map saltmere --chose rook_captain:return --at 32,20 --keys w,e --wait 0.3 --lang en | marks=rook_captain:return:chest_open@32,19 plate=The captain's chest, open on the quay for all to see\..* | quest story field
+choice-fenwick-notice | --map saltmere --chose fenwick_locket:turn_in --at 28,20 --keys w,e --wait 0.3 --lang en | marks=fenwick_locket:turn_in:notice@28,19 plate=A notice from Greyhold, nailed up for the coast to read: FIVE RED CLOAKS, FOUND\..* | quest story field
+choice-fenwick-hob | --map saltmere --chose fenwick_locket:spare --at 35,19 --keys d,e --lang en | open=dialogue_box marks= said=I wore the red cloak, and I ran\..* speaker=saltmere_hob | quest story field
+choice-saltmere-before | --map saltmere --at 36,20 --keys w,e --lang en | open=none marks= | quest story field
+# The threads an answer starts in the Post: Snikt's letter to Sela about
+# biscuits, and Fenwick's reply to the red cloaks home on the coast.
+choice-post-biscuits | --map town_inn --post biscuits_ask --chose brann_goblin:hire --keys e,e,e --lang en | open=none plate=Delivered: Letter for Innkeeper Sela\..* stamps=town | quest story rooms
+choice-post-stair | --map saltmere --post stair_reply --chose fenwick_locket:spare --keys e,e --lang en | open=none plate=Delivered: Reply for Hob\..* stamps=.*saltmere.* | quest story field

@@ -116,6 +116,11 @@ func equip(uid: String) -> bool:
 	if slot == "ring":
 		slot = "ring1" if not owner.pack.equipped.has("ring1") else ("ring2" if not owner.pack.equipped.has("ring2") else "ring1")
 	owner.pack.equipped[slot] = uid
+	# The last piece of a set on (PIX-623): the village has something to say.
+	var set_id := String(Catalog.item(instance["itemId"]).get("set", ""))
+	var whole: Dictionary = Catalog.armour_set(set_id)
+	if set_id != "" and int(owner.pack.set_counts().get(set_id, 0)) == (whole["pieces"] as Array).size():
+		owner.last_deed = {"kind": "outfit", "of": set_id, "set": Text.mid(String(whole["name"]))}
 	owner.pack_changed()
 	owner.hp_changed.emit(owner.hero.hp, int(owner.hero.stats["maxHp"]))
 	# Sela's cap on (PIX-197): the night moves on to the fires.
