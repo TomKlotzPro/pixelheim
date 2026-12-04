@@ -903,7 +903,7 @@ class BoardWorld extends "res://test/bare_world.gd":
 class Said extends Messages:
 	var lines: Array = []
 
-	func log_lines(more: Array, _later := false) -> void:
+	func log_lines(more: Array, _later := false, _here := false) -> void:
 		lines.append_array(more)
 
 

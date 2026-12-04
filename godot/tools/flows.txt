@@ -339,6 +339,11 @@ counter-buy | --map town_shop --at 8,3 --keys w,e,wait,e,wait,e | open=shop_scre
 tent-asks | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,wait,e --lang en | open=none gold=30 next=slimes plate=A night in the tent.* | town trade quest
 tent-sleeps | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,wait,e,wait,e --lang en | open=none gold=20 quill=[0-9]/[0-9]+ slept plate=(?!A night in the tent).* | town trade quest
 tin-left | --map town --town-tier 0 talk --keys e,esc | open=none next=tin | town story
+# Messages show at their moment or not at all (PIX-608). A night's sleep
+# clears what was said before it: Sela's « Quest accepted », set back to
+# wait by the tent's question, stood on the plate again on waking, ahead of
+# the night's own line (the dream passed with Esc).
+tent-wakes | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,wait,e,wait,e,wait,esc,wait --lang en | map=town open=none gold=20 plate=Sela takes your coin\..*You sleep in Sela's tent.* | town trade quest story
 # A message stands over the Next line, never in its place, and holds a
 # reader's time (PIX-571: the banker's two lines hid where to go next for
 # 7 s): a second after her word both show, and 5.5 s after it the plate
