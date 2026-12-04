@@ -119,6 +119,10 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 				owner.progression.firsts.append(once)
 			owner.pack.add_item(carried["itemId"])
 			Gains.add_item(gains, carried["itemId"])
+	# What an answer's guest in a pack had on them (PIX-623, Choices.guest).
+	if fighter.has("carries"):
+		owner.pack.add_item(fighter["carries"])
+		Gains.add_item(gains, fighter["carries"])
 	if fighter.has("named"):
 		log.append_array(hunted(fighter["named"]))
 	var kind := "boss" if Bestiary.is_boss(fighter["id"]) else ("elite" if fighter["elite"] else "normal")
@@ -230,7 +234,9 @@ func grant_levels() -> int:
 		owner.leveled_up.emit(owner.hero.level, ranked)
 		owner.healed.emit()
 		if ranked:
-			owner.ranked_up.emit(Ranks.title(owner.hero.role_id, owner.hero.level))
+			var title := Ranks.title(owner.hero.role_id, owner.hero.level)
+			owner.last_deed = {"kind": "rank", "title": title}
+			owner.ranked_up.emit(title)
 	return gained
 
 
@@ -369,6 +375,39 @@ func snatch(level: int, trick: Dictionary) -> int:
 		owner.gold_changed.emit(owner.pack.gold)
 		owner.mark_dirty()
 	return taken
+
+
+## The grudge (PIX-622, Grudge): the last foe to keep a fall's gold, {} for
+## none; and the one pack `spawn_id` keeps, the grudge or an older one.
+func grudge() -> Dictionary:
+	return {} if owner.world.grudges.is_empty() else owner.world.grudges[-1]
+
+
+func grudge_at(spawn_id: String) -> Dictionary:
+	return Grudge.at(owner.world.grudges, spawn_id)
+
+
+## A fall to `kind` of pack `spawn_id` cost `gold`: its one keeps it, and
+## is the grudge from now on. The one it is, {} when nothing was lost.
+func hold_grudge(spawn_id: String, kind: String, gold: int) -> Dictionary:
+	if gold <= 0 or spawn_id == "":
+		return {}
+	owner.world.grudges = Grudge.after_fall(owner.world.grudges, spawn_id, kind, gold, owner.roll)
+	owner.mark_dirty()
+	return grudge()
+
+
+## The one pack `spawn_id` keeps is slain: what it gives (Grudge.paid, for
+## the foe's own gold, so it floats up as any kill's), and the village's
+## news; 0 for a pack that keeps none.
+func settle_grudge(spawn_id: String) -> int:
+	var held := grudge_at(spawn_id)
+	if held.is_empty():
+		return 0
+	owner.world.grudges.erase(held)
+	owner.last_deed = {"kind": "grudge", "of": held["kind"], "name": held["name"]}
+	owner.mark_dirty()
+	return Grudge.paid(int(held["gold"]))
 
 
 ## A kind's trick seen for the first time (PIX-489): the Bestiary says it

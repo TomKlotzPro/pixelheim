@@ -260,6 +260,16 @@ trick-bones | fight kill --foe skeleton --wait 0.5 | mobs=0 tricks=pile:1 | comb
 trick-ghost | fight kill --foe ghost --wait 0.5 | mobs=0 tricks=fade:[0-9]+ | combat
 trick-crab | fight kill --foe crab --wait 0.5 | mobs=0 tricks=shell:[0-9]+ | combat
 trick-elite | fight kill elite --foe crab --wait 0.5 | mobs=0 tricks=shell:[0-9]+ | combat
+# Every region has a foe with a trick (PIX-617). The later cousins do what
+# their kin do: a frost wolf darts in from its circle, a hollow guard
+# felled and left alone rises from its bones. A yeti stamps and charges
+# down its band, a wyvern swoops onto a ring marked where the hero stands,
+# and a troll struck to half its health and left alone stands and mends.
+trick-frost-wolf | fight kill --foe frost_wolf --wait 0.5 | mobs=0 tricks=dart:[0-9]+ | combat
+trick-hollow-guard | fight slay --foe hollow_guard --foe-distance 3 --wait 4 | mobs=1 tricks=pile:1,rose:1 | combat
+trick-charge | fight --foe yeti --wait 1.5 | tricks=charge:1 | combat
+trick-swoop | fight --foe wyvern --wait 2 | tricks=swoop:1 | combat
+trick-mend | fight --foe troll --foe-left 0.5 --wait 3 | tricks=mend:1 | combat
 # A wolf keeps its wounds (PIX-493): struck to half its health from four
 # cells off, the hero rolls twice away from it, past its leash; ten seconds
 # on, hunting still or gone home, it is as hurt as the blow left it (it

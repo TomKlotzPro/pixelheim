@@ -85,11 +85,16 @@ func _home_of(entry: Dictionary) -> String:
 # ---- The data ---------------------------------------------------------------------
 
 func test_the_threads_run_four_to_six_pieces_each_name_who_writes_and_who_reads() -> void:
-	assert_eq(Post.threads().size(), 18, "eighteen threads: the three of step 1 and nine more, Pip's loft once the post house stands (PIX-325), and five after the story (PIX-326)")
+	assert_eq(Post.threads().size(), 20, "twenty threads: the three of step 1 and nine more, Pip's loft once the post house stands (PIX-325), five after the story (PIX-326), and two a side story's answer starts (PIX-623)")
 	var ids := {}
 	for thread: Dictionary in Post.threads():
 		var pieces: Array = thread["pieces"]
-		assert_between(pieces.size(), 4, 6, "%s runs four to six pieces" % thread["id"])
+		# One an answer starts is short (PIX-623): its first piece waits on a `choice`.
+		var answered: bool = (pieces[0].get("when", []) as Array).any(func(when: Dictionary) -> bool: return when["kind"] == "choice")
+		if answered:
+			assert_between(pieces.size(), 2, 3, "%s, an answer's thread, runs two or three pieces" % thread["id"])
+		else:
+			assert_between(pieces.size(), 4, 6, "%s runs four to six pieces" % thread["id"])
 		assert_false(pieces[0].get("reply", false), "%s starts with a piece posted, not a reply" % thread["id"])
 		assert_ne(String(thread.get("title", "")), "", "%s has a title" % thread["id"])
 		for entry: Dictionary in pieces:

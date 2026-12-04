@@ -1,0 +1,4 @@
+# The one that got away's report field (PIX-622): `field | says`, as the
+# core's (scripts/harness_report.txt), which it joins after its head, by
+# name; its function is `field_grudge(report)` in feature.gd.
+grudge | with --grudge, felled or settle: each foe keeping the hero's gold as name:kind:gold@spawn, the last the grudge, or none; then stands:name:lvN:named for one standing on the map under its name, deed:name when the hero's latest deed is one settled, notice:... the bounty board's card while its notice is chosen, and marked when the open map marks its home: Gerald:slime:10@forest_1 stands:Gerald:lv2:named (PIX-622)

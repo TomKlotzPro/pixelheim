@@ -3,10 +3,14 @@ class_name Tricks
 ## A common foe's one trick (PIX-489), by its kind, so every fight reads
 ## differently: the slime splits, the dire wolf bites and runs, the goblin
 ## snatches gold, the skeleton rises once from its bones, the ghost fades,
-## the crab guards with its shell. Pure, over combat.json's "tricks"
-## numbers; trick_brain.gd, riding on the enemy, does the moving and the
-## drawing. An elite has its kind's trick besides its family's move; a boss
-## or a named monster never, nor a slime's small halves.
+## the crab guards with its shell. Since PIX-617 every region has one: their
+## cousins later on do the same (the frost wolf, the digger and the
+## cutthroat, the hollow guard and the bone knight, the wendigo and the
+## shade), the yeti and the mammoth charge, the wyvern and the imp swoop and
+## the troll mends. Pure, over combat.json's "tricks" numbers;
+## trick_brain.gd, riding on the enemy, does the moving and the drawing. An
+## elite has its kind's trick besides its family's move; a boss or a named
+## monster never, nor a slime's small halves.
 
 const TILE := 16.0
 ## How far round the hero a circling wolf's next step leads, in radians.
@@ -118,3 +122,30 @@ static func beside(hero: Vector2, from: Vector2, reach: float) -> Array[Vector2]
 	for turn: float in [0.0, PI / 2.0, -PI / 2.0, PI]:
 		spots.append(hero + away.rotated(turn) * reach)
 	return spots
+
+
+## How far a charge from `at` toward the `hero` runs, in pixels: `past`
+## cells beyond them, `length` at most, a cell shorter at a time where
+## running straight that far would meet a wall or water, a cell at least.
+## It stops just past them rather than running off: winded at their side,
+## it still holds its pack's place pressing in (Packs.ring), so the rest
+## wait as they did.
+static func rush_length(map: MapData, at: Vector2, hero: Vector2, trick: Dictionary) -> float:
+	var way := (hero - at).normalized() if hero != at else Vector2.DOWN
+	var cells := minf(float(trick["length"]), at.distance_to(hero) / TILE + float(trick["past"]))
+	while cells > 1.0 and not Packs.walks_straight(map, at, at + way * cells * TILE):
+		cells -= 1.0
+	return maxf(cells, 1.0) * TILE
+
+
+## Whether a troll mends now (regrow): below its `below` share of health,
+## unstruck for `wait` seconds (`unstruck`), its last mend behind it
+## (`ready_in` run out) and nothing burning or festering in it (`ailing`).
+static func mends(hp: int, max_hp: int, unstruck: float, ready_in: float, ailing: bool, trick: Dictionary) -> bool:
+	return hp < max_hp * float(trick["below"]) and unstruck >= float(trick["wait"]) and ready_in <= 0.0 and not ailing
+
+
+## The health a mending troll gets back each `tick` seconds: its `share`
+## spread over the mend's `seconds`, a point at least.
+static func mended(max_hp: int, tick: float, trick: Dictionary) -> int:
+	return maxi(1, roundi(max_hp * float(trick["share"]) * tick / float(trick["seconds"])))
