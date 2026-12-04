@@ -18330,7 +18330,7 @@ msgstr "Dépôt : %d o, gains : %d o jusqu'ici (%d o au plus)."
 
 #: scripts/bank_screen.gd
 msgid "%s: expanded"
-msgstr "%s : agrandi"
+msgstr "%s : agrandissement fait"
 
 #: scripts/bank_screen.gd
 msgid "%s: not yet"
