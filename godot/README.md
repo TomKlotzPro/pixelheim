@@ -569,6 +569,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/lookout/lookout.gd` — The lookout on the mountain road (PIX-363, the Post's step 6b): a brass spyglass on a tripod beside the road where it turns under Morvax's forge, over the drop.
 - `scripts/features/lookout/lookout_screen.gd` — The view from the lookout on the mountain road at night (PIX-363)
 - `scripts/features/loot_pop/feature.gd` — Loot that pops, in the harness (PIX-492): `--loot` and the report's loot=, their rows beside this script and their flows in tools/flows.d/loot_pop.txt.
+- `scripts/features/market_day/feature.gd` — Market day in the world (PIX-619): the square drawn again when the day that brings the stalls or takes them begins with the hero in town, Barker Jory's cries over his head, E at a stall's counter, and the report's market=.
+- `scripts/features/market_day/market_day.gd` — Market day's rules (PIX-619): every seventh day, from the Hamlet age on, visiting keepers set their stalls out on Pixelheim's square.
 - `scripts/features/mirefen/feature.gd` — The Mirefen alive in the harness (PIX-401)
 - `scripts/features/mirefen/mire_art.gd` — What the Mirefen stands in that Shade's sheets don't draw (PIX-401)
 - `scripts/features/mirefen/mire_dressing.gd` — The Mirefen alive (PIX-401, the v0.307 world audit: « a uniform fen of puddles and a few shrubs, one ruin and two camps »)

@@ -1103,6 +1103,57 @@
     "wrenWalk": 0.1,
     "mirelleRate": 0.0075
   },
+  "market": {
+    "about": "PIX-619: every `every` days from age `fromAge` Pixelheim holds its market day (MarketDay): visiting keepers by their stalls on the square, each opening a counter of economy.json's, Barker Jory calling, the mayor's word the day before.",
+    "every": 7,
+    "fromAge": 1,
+    "eve": "Market day tomorrow! The caravan's wagons are a morning off, and half the valley behind them. Bring your purse.",
+    "today": "Market day! Out you go to the square, before the fishwife sells the good ones.",
+    "barker": {
+      "lines": [
+        "Market day in Pixelheim! Fish from the far sea, curios off the caravan, and every seventh day we do it all again.",
+        "The stalls pack up at dawn. What you see today you won't find tomorrow, friend."
+      ],
+      "cries": [
+        "Market day!",
+        "Fresh from the far sea!",
+        "Off the caravan this morning!",
+        "Come and look!"
+      ]
+    },
+    "keepers": [
+      {
+        "id": "market_brenna",
+        "sprite": "brenna",
+        "name": "Fishwife Brenna",
+        "shop": "market_fish"
+      },
+      {
+        "id": "market_tove",
+        "sprite": "tove",
+        "name": "Tove of the Caravan",
+        "shop": "market_caravan"
+      },
+      {
+        "id": "market_odette",
+        "sprite": "odette",
+        "name": "Odette the Baker",
+        "shop": "market_baker"
+      },
+      {
+        "id": "market_ferrol",
+        "sprite": "ferrol",
+        "name": "Old Ferrol",
+        "shop": "market_curios"
+      },
+      {
+        "id": "market_sabra",
+        "sprite": "sabra",
+        "name": "Sabra the Spicer",
+        "shop": "market_spice"
+      }
+    ]
+  },
   "festival": {
     "days": 1,
     "throws": 3,

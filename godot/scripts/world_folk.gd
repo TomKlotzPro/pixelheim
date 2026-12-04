@@ -38,6 +38,12 @@ func folk_of(data: MapData) -> Array:
 		var barker: Dictionary = Npcs.festival_barker().duplicate()
 		barker.merge({"x": int(Town.festival("barker")["x"]), "y": int(Town.festival("barker")["y"])})
 		folk.append(barker)
+	# Market day's keepers by their stalls, and Jory calling it unless the
+	# festival has him (PIX-619).
+	if data.id == "town" and MarketDay.open(GameState.progression, GameState.settlement, Gathering.day_of(GameState.world.steps)):
+		folk.append_array(MarketDay.keepers(GameState.town_tier()))
+		if not GameState.holdings.festival_on():
+			folk.append(MarketDay.barker())
 	# Someone out from the village to see a healed lamp (PIX-324).
 	folk.append_array(Lamps.visitors(Lamps.now(data.id), Gathering.day_of(GameState.world.steps)))
 	return folk

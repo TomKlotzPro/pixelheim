@@ -1,0 +1,131 @@
+class_name MarketDay
+## areas: town trade +town-age*
+## Market day's rules (PIX-619): every seventh day, from the Hamlet age on,
+## visiting keepers set their stalls out on Pixelheim's square. The festival
+## comes only when an age finishes, four times a whole game; a day is some
+## six minutes of walking, so the market comes round every forty and is the
+## small thing to look forward to between them. It counts days as Lantern
+## Night does (Gathering.day_of) and saves nothing: the day says whether the
+## stalls are out. Each stall is one of the town's own (HamletArt.STALLS)
+## laid as Yards lays the market's, on the square's paving (`paved`), its
+## keeper beside it opening a counter of economy.json's with a thing or two
+## sold nowhere else; a stall more with each age. Barker Jory calls it, the
+## mayor says it is coming the day before, and the journal names it both
+## days. The words and the keepers are town.json's `market`. Pure: Yards
+## lays the stalls, Folk stands the keepers, the feature plays the rest.
+
+## The stalls, each with the age it first comes at: its awning, its left
+## cell (two cells wide), where its keeper stands beside it, who (town.json's
+## `market.keepers`), and what lies on its counter (Yards' `on`).
+const STALLS := [
+	{"art": "stall_teal", "cell": Vector2i(35, 26), "keeper": Vector2i(37, 26), "who": "market_brenna", "age": 1, "wares": [
+		{"art": "fish_crate", "on": Vector2i(2, -6)}, {"art": "fish_crate", "on": Vector2i(13, -5)}]},
+	{"art": "stall_gold", "cell": Vector2i(44, 24), "keeper": Vector2i(46, 24), "who": "market_tove", "age": 1, "wares": [
+		{"tile": Yards.JUG, "on": Vector2i(1, -9)}, {"tile": Yards.CLOTH[1], "on": Vector2i(10, -7)}, {"tile": Yards.CLOTH[2], "on": Vector2i(17, -9)}]},
+	{"art": "stall_green", "cell": Vector2i(45, 26), "keeper": Vector2i(44, 26), "who": "market_odette", "age": 2, "wares": [
+		{"tile": Yards.CHEESE, "on": Vector2i(8, -7)}, {"tile": Yards.LOAF, "on": Vector2i(1, -4)}, {"tile": Yards.SMALL_LOAF, "on": Vector2i(16, -3)}]},
+	{"art": "stall_blue", "cell": Vector2i(33, 22), "keeper": Vector2i(35, 22), "who": "market_ferrol", "age": 3, "wares": [
+		{"tile": Yards.BOOKS[1], "on": Vector2i(4, -8)}, {"tile": Yards.BOOKS[0], "on": Vector2i(0, -6)}, {"tile": Yards.OPEN_BOOK, "on": Vector2i(16, -3)}]},
+	{"art": "stall_red", "cell": Vector2i(45, 22), "keeper": Vector2i(47, 22), "who": "market_sabra", "age": 4, "wares": [
+		{"tile": Yards.HAM, "on": Vector2i(0, -4)}, {"tile": Yards.ROAST, "on": Vector2i(16, -5)}]},
+]
+## What the visitors set down beside their stalls: the handcart they came
+## with and their sacks.
+const GOODS := [
+	{"art": "handcart", "cell": Vector2i(32, 26), "age": 1},
+	{"tile": Yards.SACKS, "cell": Vector2i(47, 25), "age": 1},
+	{"tile": Yards.SACKS, "cell": Vector2i(38, 26), "age": 3},
+]
+## The barker's cry: one every so many seconds, heard within so many cells.
+const CRY_EVERY := 9
+const CRY_REACH := 9.0
+
+
+## Whether day `day` is market day at the town's `age`.
+static func on_day(age: int, day: int) -> bool:
+	return age >= int(Town.market("fromAge")) and posmod(day, int(Town.market("every"))) == int(Town.market("every")) - 1
+
+
+## Whether the stalls are out on day `day`: market day, and no night of
+## the story's (the Night of Ash, the Night of Bells) on the square.
+static func open(progression: ProgressionState, settlement: SettlementState, day: int) -> bool:
+	return on_day(settlement.town_tier, day) and progression.prologue == Prologue.DONE and progression.bells == Bells.NONE
+
+
+## The stalls out at `age`.
+static func stalls(age: int) -> Array:
+	return STALLS.filter(func(stall: Dictionary) -> bool: return int(stall["age"]) <= age)
+
+
+## The market's dressing at `age`, as Yards' pieces (Hamlet.plan's `grown`):
+## each stall, then its wares, then what stands about; all on the paving,
+## and marked `market`.
+static func pieces(age: int) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for stall: Dictionary in stalls(age):
+		out.append({"art": stall["art"], "cell": stall["cell"], "age": stall["age"], "paved": true, "market": true})
+		for ware: Dictionary in stall["wares"]:
+			out.append(ware.merged({"cell": stall["cell"], "age": stall["age"]}))
+	for entry: Dictionary in GOODS:
+		if int(entry["age"]) <= age:
+			out.append(entry.merged({"paved": true}))
+	return out
+
+
+## The keepers by their stalls at `age`, as villagers (Folk): each stands
+## still and opens their counter (`shop`) to E.
+static func keepers(age: int) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for stall: Dictionary in stalls(age):
+		var keeper := _keeper(String(stall["who"]))
+		var at: Vector2i = stall["keeper"]
+		keeper.merge({"mapId": "town", "x": at.x, "y": at.y, "wander": false, "lines": [Economy.shop(String(keeper["shop"]))["greeting"]]})
+		out.append(keeper)
+	return out
+
+
+## Barker Jory on market day: the festival's man on his spot, with the
+## market's words and no ring toss.
+static func barker() -> Dictionary:
+	var spot: Dictionary = Town.festival("barker")
+	return Npcs.festival_barker().merged({"id": "market_barker", "x": int(spot["x"]), "y": int(spot["y"]), "lines": Town.market("barker")["lines"]}, true)
+
+
+## His cry at second `second`, "" between two.
+static func cry(second: int) -> String:
+	var cries: Array = Town.market("barker")["cries"]
+	return String(cries[(second / CRY_EVERY) % cries.size()]) if second % CRY_EVERY == 0 else ""
+
+
+## The shop of the stall standing on `cell` at `age`, "" for none.
+static func shop_on(cell: Vector2i, age: int) -> String:
+	for stall: Dictionary in stalls(age):
+		var left: Vector2i = stall["cell"]
+		if cell == left or cell == left + Vector2i.RIGHT:
+			return String(_keeper(String(stall["who"]))["shop"])
+	return ""
+
+
+## The mayor's word about the market on day `day`: that it comes tomorrow,
+## or that it is today; "" any other day, and on the story's nights.
+static func mayor_word(progression: ProgressionState, settlement: SettlementState, day: int) -> String:
+	if open(progression, settlement, day):
+		return Town.market("today")
+	return String(Town.market("eve")) if open(progression, settlement, day + 1) else ""
+
+
+## The journal's row on market day and the day before: {title, step,
+## detail}, {} any other day.
+static func notice(progression: ProgressionState, settlement: SettlementState, day: int) -> Dictionary:
+	if open(progression, settlement, day):
+		return {"title": Text.t("Market day"), "step": Text.t("Visit the stalls on the square"), "detail": Text.t("Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day.")}
+	if open(progression, settlement, day + 1):
+		return {"title": Text.t("Market day tomorrow"), "step": Text.t("Come back to the square tomorrow"), "detail": Text.t("The caravan's wagons reach Pixelheim in the morning: stalls on the square for one day, with things sold nowhere else.")}
+	return {}
+
+
+static func _keeper(id: String) -> Dictionary:
+	for keeper: Dictionary in Town.market("keepers"):
+		if keeper["id"] == id:
+			return keeper.duplicate()
+	return {}

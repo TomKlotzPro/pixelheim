@@ -250,7 +250,7 @@ func _hands_changed() -> void:
 ## grouped, and the chosen one's longer word under them.
 func _quests() -> void:
 	var progression := GameState.progression
-	rows = Journal.rows(progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.questing.first_skill_heals())
+	rows = Journal.rows(progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.questing.first_skill_heals(), Gathering.day_of(GameState.world.steps))
 	followed = Journal.followed(progression, GameState.settlement, GameState.pack.items)
 	var column := _sheet()
 	# The top: a line over the list, as the chosen row's word is under it.
