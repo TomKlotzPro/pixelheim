@@ -184,3 +184,16 @@ func test_the_hud_arrow_points_without_turning() -> void:
 	assert_eq(arrow.ink(), UiStyle.CREAM, "cream for a side quest")
 	arrow.main = true
 	assert_eq(arrow.ink(), UiStyle.GOLD, "gold for the story")
+
+
+## PIX-614: at the view's top right the arrow stood on the clock's plate.
+func test_the_hud_arrow_slides_off_the_clock() -> void:
+	var clock := Rect2(1160, 12, 100, 34)
+	var right_edge := Rect2(1241, 20, 26, 26)
+	var off: Vector2 = Hud.Arrow.clear_of(right_edge, clock)
+	assert_eq(off, Vector2(0, 26), "on the right edge: down past it")
+	assert_false(Rect2(right_edge.position + off, right_edge.size).intersects(clock), "clear")
+	var top_edge := Rect2(1150, 13, 26, 26)
+	off = Hud.Arrow.clear_of(top_edge, clock)
+	assert_false(Rect2(top_edge.position + off, top_edge.size).intersects(clock), "on the top edge: clear too")
+	assert_eq(Hud.Arrow.clear_of(Rect2(600, 13, 26, 26), clock), Vector2.ZERO, "elsewhere it stays")

@@ -14965,7 +14965,7 @@ msgid "Bring Liane's lantern up from the glass hall"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Bring Tam's ladle up from the wreck in the sea cave"
+msgid "Bring Tam's ladle up from the wreck"
 msgstr ""
 
 #: assets/data/progression.json
@@ -18353,6 +18353,14 @@ msgid "%dg deposited, %dg earned so far (at most %dg)."
 msgstr ""
 
 #: scripts/bank_screen.gd
+msgid "%s: expanded"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "%s: not yet"
+msgstr ""
+
+#: scripts/bank_screen.gd
 msgid "Already expanded."
 msgstr ""
 
@@ -18421,7 +18429,7 @@ msgid "Nothing to withdraw."
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "On the road: %dg staked, back in %d steps."
+msgid "On the road: %dg staked, back by %s."
 msgstr ""
 
 #: scripts/bank_screen.gd
@@ -18857,6 +18865,14 @@ msgid "%d  %s"
 msgstr ""
 
 #: scripts/dialogue_box.gd
+msgid "answer"
+msgstr ""
+
+#: scripts/dialogue_box.gd
+msgid "choose"
+msgstr ""
+
+#: scripts/dialogue_box.gd
 msgid "leave"
 msgstr ""
 
@@ -18937,6 +18953,10 @@ msgid "Furnish"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "In your house: %s."
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "It takes two."
 msgstr ""
 
@@ -18950,6 +18970,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Not possible right now."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Nothing placed in your house yet."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -19261,10 +19285,6 @@ msgid "You'd better hold on to that."
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "choose"
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "craft"
 msgstr ""
 
@@ -19437,7 +19457,7 @@ msgid "No pages yet. Deliver a piece of post and its place gets a page."
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "No quests taken yet. Someone with a ! over their head has one for you."
+msgid "No quests open now. Someone with a ! over their head has one for you."
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -20213,14 +20233,6 @@ msgid "%d junk"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "%s\nA bigger house: its new rooms wait the next time you walk in."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "%s\nOwn this business: its till fills with %d gold a day, and you pay a tenth less here."
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "%s hands you the till: +%d gold."
 msgstr ""
 
@@ -20230,6 +20242,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "+ gem"
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "A bigger house: its new rooms wait the next time you walk in."
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -20334,6 +20350,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "Nothing to sell. Worn gear stays on your back."
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "Own this business: its till fills with %d gold a day, and you pay a tenth less here."
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -20757,7 +20777,7 @@ msgid "stun"
 msgstr ""
 
 #: scripts/state/bearing.gd
-msgid "For the board on the square: %s"
+msgid "%s, on the projects board: %s and %s"
 msgstr ""
 
 #: scripts/state/bearing.gd
@@ -21562,10 +21582,6 @@ msgstr ""
 
 #: scripts/stats_screen.gd
 msgid "spend a skill point (%d left)"
-msgstr ""
-
-#: scripts/throne_screen.gd
-msgid "answer"
 msgstr ""
 
 #: scripts/title_screen.gd

@@ -224,6 +224,32 @@ func test_expansions_cost_once_on_owned_businesses() -> void:
 	assert_eq(state.pack.gold, 4000)
 
 
+## The bank's page says when the caravan is back by the clock the HUD shows,
+## and lists each business under its Expansions heading (PIX-614: "back in
+## 720 steps", and the heading stood over nothing).
+func test_the_banks_page_reads_by_the_clock_and_lists_what_it_expands() -> void:
+	var kept := [GameState.settlement, GameState.pack, GameState.world]
+	state.new_game("Robin", "warrior")
+	GameState.settlement = state.settlement
+	GameState.pack = state.pack
+	GameState.world = state.world
+	state.pack.gold = 5000
+	state.world.steps = 60.0
+	state.settlement.properties.assign(["town_alchemist", "town_shop"])
+	assert_true(state.holdings.fund_venture())
+	assert_true(state.holdings.expand_property("town_alchemist"))
+	var bank := BankScreen.new()
+	var info := bank._info()
+	bank.free()
+	GameState.settlement = kept[0]
+	GameState.pack = kept[1]
+	GameState.world = kept[2]
+	assert_string_contains(info, "back by 19:00.", "an hour past six, and twelve on the road")
+	assert_false("steps" in info)
+	assert_string_contains(info, "Vex's Workshop: expanded")
+	assert_string_contains(info, "Odo's Emporium: not yet")
+
+
 func test_investments_round_trip_in_the_web_shape() -> void:
 	state.pack.gold = 2000
 	state.holdings.bank_deposit(100)

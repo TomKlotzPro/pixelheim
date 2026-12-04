@@ -25,10 +25,11 @@ class StubWorld extends "res://test/bare_world.gd":
 			add_child(part)
 
 
-## A real foe, its feet at `at` (as test_foes_rest's), its tag laid out.
-func _foe(at: Vector2) -> Node:
+## A real foe, a slime unless `fighter` says, its feet at `at` (as
+## test_foes_rest's), its tag laid out.
+func _foe(at: Vector2, fighter := {}) -> Node:
 	var foe: Node = Enemy.new()
-	foe.fighter = Bestiary.spawn("slime")
+	foe.fighter = Bestiary.spawn("slime") if fighter.is_empty() else fighter
 	add_child_autofree(foe)
 	foe.set_physics_process(false)
 	foe.global_position = at
@@ -160,6 +161,78 @@ func test_over_a_line_the_folk_come_a_few_a_frame() -> void:
 	folk.spawn_for(world.map)
 	folk._process(0.016)
 	assert_eq(folk.stood, 7 + 3 + 7, "a door taken meanwhile makes its own folk, and none of the line's after")
+## PIX-614: a slime the Tidecaller called kept its "Lv 1" over « The
+## Tidecaller », and the boss's "Lv 6" went. In a fight a boss's tag comes
+## first, nearest or not, and its name under it is its own too: a slime's
+## tag on the name hides, and the name is held as the tag is, what the
+## words rising over the world keep off.
+func test_a_bosss_tag_and_name_come_before_a_slimes() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	autofree(world.camera_rig)
+	var foes := Foes.new()
+	foes.world = world
+	foes.set_process(false)
+	world.add_child(foes)
+	var boss: Node = await _foe(Vector2(200, 200), Hunts.fighter("tidecaller"))
+	var slime: Node = await _foe(Vector2(200, 200))
+	var plate: Label = boss.drawing.name_plate
+	assert_not_null(plate, "a named boss shows its name")
+	# The slime's tag on the middle of the boss's name, its tag's left of it;
+	# the hero beside the slime, nearer it than the boss, under neither.
+	slime.global_position += plate.get_global_rect().get_center() - slime.level_tag.get_global_rect().get_center()
+	slime.global_position.x -= 8.0
+	world.player.global_position = slime.global_position + Vector2(-3.0 * TILE, 0)
+	assert_lt(world.player.global_position.distance_to(slime.global_position), world.player.global_position.distance_to(boss.global_position), "the slime nearer")
+	foes.hunted_at = GameClock.seconds()
+	for foe: Node in [boss, slime]:
+		foe.level_tag.visible = true
+	foes._process(0.0)
+	assert_true(boss.level_tag.visible, "the boss's tag kept")
+	assert_true(plate.visible, "and its name")
+	assert_false(slime.level_tag.visible, "the slime's on the name hidden")
+	var name_rect := plate.get_global_rect()
+	assert_true(world.fx._reserved.any(func(held: Rect2) -> bool: return held.encloses(name_rect) and held.encloses(boss.level_tag.get_global_rect())), "the name held with the tag: %s in %s" % [name_rect, world.fx._reserved])
+
+
+## PIX-614: beside the Seam Warden the hero's red 15 had no room over its
+## tag and name within NUMBER_LIFT, was lifted that far all the same and
+## stood on « The Seam Warden ». A number that can't clear the words over
+## it stays under them, its whole rise, and no lower than it came up.
+func test_a_number_stays_under_a_name_it_cannot_clear() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	autofree(world.camera_rig)
+	world.fx.world = world
+	world.player.global_position = Vector2(200, 200)
+	var hero := Rect2(world.player.global_position + Foes.HERO.position, Foes.HERO.size)
+	# A boss's tag and name over the hero's head, too tall to step over.
+	var words := Rect2(160, hero.position.y - 32.0, 80, 22)
+	world.fx.keep_clear([words] as Array[Rect2], [] as Array[Rect2], [hero] as Array[Rect2])
+	world.fx.float_number(15, world.player.global_position + Vector2(0, -22), Color.RED, false, world.player)
+	var label: Label = world.fx.get_children().filter(func(stand: Node) -> bool: return stand.has_meta("word"))[0].get_meta("word")
+	var born := world.fx.shown()[0]
+	assert_false(born.intersects(words), "%s under the words %s" % [born, words])
+	assert_false(born.intersects(hero), "and off the hero's face %s" % hero)
+	# Its rise, a step at a time, as its tween takes it up.
+	for step in 4:
+		label.position.y -= WorldFx.NUMBER_RISE / 4.0
+		world.fx.keep_clear([words] as Array[Rect2], [] as Array[Rect2], [hero] as Array[Rect2])
+		var number: Rect2 = world.fx.shown()[0]
+		assert_false(number.intersects(words), "step %s: %s under the words %s, not on them" % [step + 1, number, words])
+		assert_gte(number.position.y, born.position.y - WorldFx.NUMBER_RISE, "risen no further than its rise")
+	# Words whose foot is just over the hero's head: under them still, the
+	# rise all gone, though the tween has taken it past their foot.
+	var came := float(label.get_meta("born")) + WorldFx.ink_of("15").position.y
+	var close := Rect2(160, hero.position.y - 25.0, 80, 22)
+	world.fx.keep_clear([close] as Array[Rect2], [] as Array[Rect2], [hero] as Array[Rect2])
+	var under: Rect2 = world.fx.shown()[0]
+	assert_false(under.intersects(close), "%s under the words %s" % [under, close])
+	assert_lte(under.position.y, came, "no lower than it came up")
+	# Words down over where it came up: there, no lower.
+	var low := Rect2(160, came - 18.0, 80, 20)
+	world.fx.keep_clear([low] as Array[Rect2], [] as Array[Rect2], [hero] as Array[Rect2])
+	assert_almost_eq(world.fx.shown()[0].position.y, came, 0.5, "never under where it came up")
 
 
 ## A camera that shows what lies left of `edge` and nothing past it.

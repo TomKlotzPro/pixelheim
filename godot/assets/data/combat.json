@@ -5744,6 +5744,7 @@
       "mapId": "saltmere",
       "x": 31,
       "y": 31,
+      "w": 2,
       "catches": [
         [
           "fresh_fish",

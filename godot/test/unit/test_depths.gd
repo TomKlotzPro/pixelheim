@@ -195,7 +195,7 @@ func test_the_next_line_leads_down_the_floors_through_chapter_two() -> void:
 	state.progression.quests["herbs_for_vex"] = {"progress": 1, "done": true}
 	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Deliver Maren's letter to Old Wenna in Saltmere")
 	state.questing.deliver("saltmere_wenna")
-	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Bring Tam's ladle up from the wreck in the sea cave")
+	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Bring Tam's ladle up from the wreck")
 	var lead := Bearing.main(state.progression, state.settlement, state.pack.items)
 	assert_eq([lead["map_id"], lead["cell"]], ["seacave_grotto", Hunts.lair(Hunts.named("tidecaller"))], "to the Tidecaller, three floors down")
 	# The arrow on each floor points at the way on down.
