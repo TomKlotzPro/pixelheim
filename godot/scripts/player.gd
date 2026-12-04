@@ -14,6 +14,9 @@ const SPEED := 95.0
 const BODY := Vector2(10, 8)
 ## Where that body sits, from the hero's feet.
 const BODY_AT := Vector2(0, 3)
+## How far a body's corner may catch the hero's and still be stepped round
+## (_past_body): a hair's catch, never a way round what stands before them.
+const CATCH := 3
 ## How faint the hero is while Shadowstep carries them (PIX-455).
 const STEP_FADE := 0.25
 const ATTACK_COOLDOWN := 0.45
@@ -253,7 +256,10 @@ func _physics_process(delta: float) -> void:
 			# Caught on a wall's corner beside open floor (PIX-568): round
 			# it at a walk, as far as the feet reach over, less the hair
 			# the body keeps off a wall.
-			move_and_collide(Ways.past_corner(world.map, global_position, Vector2i(input.round()), Rect2(BODY_AT - BODY / 2.0, BODY).grow(safe_margin)).limit_length(pace * delta))
+			var across := Ways.past_corner(world.map, global_position, Vector2i(input.round()), Rect2(BODY_AT - BODY / 2.0, BODY).grow(safe_margin))
+			if across == Vector2.ZERO:
+				across = _past_body(input.round())
+			move_and_collide(across.limit_length(pace * delta))
 	if input != Vector2.ZERO:
 		# Setting off (PIX-243): the stretch lands with the walk's first
 		# frame, the rise off the back foot.
@@ -272,6 +278,23 @@ func _physics_process(delta: float) -> void:
 		_play("idle")
 	elif not gait.walking:
 		_play("idle")
+
+
+## The step across that takes the hero, stopped walking a straight `way`,
+## past the corner of a body that caught theirs by CATCH px or less, or ZERO
+## (PIX-610: pressed against Sela's tent from the south, its step leaves
+## their body's top two pixels over her body's foot, and they stopped dead
+## against her in the corner the two make, the ground east of them open).
+## The nearest step either side that frees the way, as Ways.past_corner
+## rounds a wall's.
+func _past_body(way: Vector2) -> Vector2:
+	var across := Vector2(absf(way.y), absf(way.x))
+	for over: int in range(1, CATCH + 1):
+		for side: float in [1.0, -1.0]:
+			var step := across * side * over
+			if not test_move(global_transform, step) and not test_move(global_transform.translated(step), way):
+				return step
+	return Vector2.ZERO
 
 
 ## move_and_slide, passing through `foes` (PIX-458).
