@@ -301,6 +301,7 @@
       "x": 76,
       "y": 35,
       "look": "glint",
+      "mark": "oak",
       "loot": {
         "kind": "item",
         "itemId": "oak_letter",
@@ -343,6 +344,7 @@
       "x": 9,
       "y": 9,
       "look": "glint",
+      "mark": "wisp",
       "loot": {
         "kind": "item",
         "itemId": "wisp_jar",

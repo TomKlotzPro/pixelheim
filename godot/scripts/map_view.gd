@@ -899,9 +899,16 @@ func _add_lit_window(cell: Vector2i, far: bool) -> void:
 	pane.set_meta("light", light)
 
 
-## The chests and the treasure on the ground, as they stand.
+## The chests and the treasure on the ground, as they stand; and the old
+## oak a find lies in the hollow of (its `mark`, PIX-604: no tree at the
+## wood's edge read as Odile's), there before the find and after it: the
+## woods' big round tree, its foot at the top of the find's cell, so the
+## find lies at its roots.
 func _decor_chests() -> void:
 	chest_sprites = {}
+	for chest: Dictionary in Interactables.chests_on(data.id):
+		if chest.get("mark", "") == "oak":
+			_add_wood({"sheet": Woods.SHEET, "rect": Rect2(Woods.BIG[0] * TILE, Vector2(2 * TILE, 2 * TILE)), "foot": Vector2(TILE / 2.0, 1), "own": true, "tall": true}, Vector2i(int(chest["x"]), int(chest["y"])))
 	show_finds()
 
 
@@ -919,7 +926,7 @@ func show_finds() -> void:
 		if chest["look"] != "chest":
 			# A pouch on the road, herbs in the grass: picked up, the size
 			# of what lies about (PIX-286).
-			var lying := PatchesLayer.pickup(texture, cell)
+			var lying := _quest_find(chest, cell) if chest.has("quest") else PatchesLayer.pickup(texture, cell)
 			actors.add_child(lying)
 			chest_sprites[chest["id"]] = lying
 			continue
@@ -1042,6 +1049,9 @@ func _bare_cells() -> Dictionary:
 			cells.append(piece["cell"])
 	for chest: Dictionary in Interactables.chests_on(data.id):
 		cells.append(Vector2i(int(chest["x"]), int(chest["y"])))
+		# And under an old oak's crown (_decor_chests), the cell behind.
+		if chest.get("mark", "") == "oak":
+			cells.append(Vector2i(int(chest["x"]), int(chest["y"]) - 1))
 	for piece: Dictionary in hamlet["pieces"]:
 		cells.append_array(piece["cells"])
 	cells.append_array(routes["blocks"] + routes["open"])
@@ -1221,6 +1231,29 @@ func _add_solid_decor(choice: int, cell: Vector2i) -> void:
 	body.add_child(shape)
 	root.add_child(body)
 	actors.add_child(root)
+
+
+## A find a quest sends the hero to (PIX-604: Odile's letter, Ola's comb
+## and Pike's jar each lay as the road's small brown pouch, among the stumps
+## and pebbles): the thing itself, its icon at full size, under the burnt
+## steads' glint (AshRuins, PIX-457: lit day and night), and a jarred wisp
+## (its `mark`) in the fen's wisps' halo and light.
+func _quest_find(chest: Dictionary, cell: Vector2i) -> Node2D:
+	var lying := PatchesLayer.pickup(ItemIcons.texture(String(chest["loot"]["itemId"])), cell, 1.0)
+	var glint := AnimatedSprite2D.new()
+	glint.sprite_frames = AshRuins.glint_frames()
+	glint.centered = false
+	glint.material = Lights.unshaded()
+	glint.position = Vector2(-TILE / 2.0, -TILE)
+	glint.play()
+	lying.add_child(glint)
+	if chest.get("mark", "") == "wisp":
+		var halo := Sprite2D.new()
+		halo.texture = MireArt.halo()
+		halo.material = Lights.glow()
+		lying.add_child(halo)
+		lying.add_child(Lights.make(Vector2.ZERO, MireDressing.WISP_REACH, MireArt.WISP, MireDressing.WISP_ENERGY))
+	return lying
 
 
 ## A chest or ground treasure as it stands: Shade's chest, pouch or herbs
