@@ -10,8 +10,8 @@ extends Node
 ## Neighbours runs them for a map beside the hero's, but with the frame to
 ## itself: `BUDGET_MS` of it by the clock, and a kind of unit not yet timed
 ## run wherever its turn comes (Slicer.eager), so a door opens within its
-## fade. World takes the drawing once it is
-## whole (`World._draw_map`) and shows it in the old one's place.
+## fade. World takes the drawing once it is whole (`World._draw_map`) and
+## shows it in the old one's place.
 ## It works while the tree is paused, and under a world held still (the
 ## first map of a world started over, built under Loading's dark).
 
@@ -25,11 +25,10 @@ const UNITS_A_FRAME := 12
 
 ## How long a unit of each kind has taken at most, for the session, shared
 ## by every map drawn ahead: a kind known not to fit what is left of a frame
-## waits for the next. A room's and a dungeon's floor are each one unit that
-## reads tile sheets back off the graphics card (PunySheet.tile_texture,
-## 10-13 ms a sheet in a browser), 35-45 ms the first time: known as long
-## from the start, so each has a frame to itself.
-static var _learned := {"ground_room": 40.0, "ground_dungeon": 40.0}
+## waits for the next. A room's and a dungeon's floor are each one unit (17
+## and 27 ms in a browser): known as long from the start, so each has a
+## frame to itself the first time too.
+static var _learned := {"ground_room": 20.0, "ground_dungeon": 30.0}
 
 var view: MapView
 ## How many units a frame (the harness's `ahead`); 0: by the clock.
