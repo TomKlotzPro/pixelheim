@@ -175,6 +175,24 @@ func test_a_boss_stands_on_its_shadow() -> void:
 
 
 
+## PIX-606: in a cave's dark a boss's own light falls on its body alone, so
+## the Seam Warden side on is no dark smear, and the hero beside it and the
+## floor look as without it.
+func test_a_boss_stands_in_a_light_of_its_own() -> void:
+	assert_eq(Lights.OWN & (1 | Lights.FLOOR | Lights.SIGN | NightShadows.LAMP), 0, "its bit is no one else's")
+	for fighter in _bosses():
+		var foe := _foe(fighter)
+		var who := String(fighter["name"])
+		var light: PointLight2D = foe.drawing.limelight
+		assert_not_null(light, "%s: a light of its own" % who)
+		assert_eq(light.range_item_cull_mask, Lights.OWN, "%s: it lights its body alone" % who)
+		assert_eq(foe.sprite.light_mask & Lights.OWN, Lights.OWN, "%s: its body answers to it" % who)
+		assert_true(light.is_in_group("lights") and not light.has_meta("casts"), "%s: lit in the dark, casting nothing" % who)
+		assert_eq(light.position, foe.rest_at, "%s: on its body's middle" % who)
+		assert_eq(light.get_meta("tint"), EnemyDrawing.aura_color(fighter), "%s: its glow's colour" % who)
+	assert_null(_foe(Bestiary.spawn("wolf")).drawing.limelight, "a common foe has none")
+
+
 ## The glow round a boss's feet is a light on the floor alone: drawn with
 ## the ground, under every actor and pickup, so nothing standing in it is
 ## tinted or faded (the first glow, a sprite added over the boss, washed

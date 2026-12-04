@@ -261,7 +261,9 @@ func _show() -> void:
 			UiStyle.focus(answer, index == choice_focus)
 			choice_buttons.append(answer)
 			answers.add_child(answer)
-		hints.add_child(UiStyle.hints(["Esc", "not yet"]))
+		# The keys that answer too, as a ledger names its own (PIX-614:
+		# "Esc not yet" alone).
+		hints.add_child(UiStyle.hints(["{key:move_up}/{key:move_down}", "choose", "{key:interact}", "answer", "Esc", "not yet"]))
 	else:
 		# Each list in its own call, so the catalogue finds every word (the
 		# second list's "leave" went untranslated).

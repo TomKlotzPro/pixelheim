@@ -39,12 +39,17 @@ func _info() -> String:
 	elif Town.venture_ready(venture["at"], steps):
 		lines.append(Text.t("The caravan is back. Collect what it brought."))
 	else:
-		lines.append(Text.t("On the road: %dg staked, back in %d steps.") % [
-			venture["stake"], int(Town.bank("ventureSteps")) - (steps - int(venture["at"])),
-		])
+		# By the clock the HUD shows (PIX-614: "back in 720 steps", and steps
+		# are shown nowhere else).
+		var back := DayNight.clock(int(venture["at"]) + int(Town.bank("ventureSteps")))
+		lines.append(Text.t("On the road: %dg staked, back by %s.") % [venture["stake"], "%02d:%02d" % [back.x, back.y]])
 	lines.append_array(["", Text.t("Expansions (+%d%% daily rent each)") % roundi(float(Town.rent_terms("expansionBoost")) * 100)])
 	if GameState.settlement.properties.is_empty():
 		lines.append(Text.t("Own a business first: buy its deed from the keeper."))
+	# What the heading is over: each business owned, expanded or not (PIX-614).
+	for map_id: String in GameState.settlement.properties:
+		var named := String(Town.deeds()[map_id]["name"])
+		lines.append(Text.t("%s: expanded") % named if map_id in inv["expansions"] else Text.t("%s: not yet") % named)
 	return "\n".join(lines)
 
 

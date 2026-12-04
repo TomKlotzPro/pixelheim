@@ -1,0 +1,129 @@
+class_name ShaderWarm
+extends Node2D
+## areas: field night
+## Every shader compiled before it is first seen: the web's WebGL compiles
+## one in the frame that first draws with it, 5 to 18 ms each, and the frame
+## waits (a first blow's flash, a roll's dust, the reeds past a line each
+## made a frame of 21 to 30 ms mid-walk). From a session's first frames on,
+## one a frame: each way the engine draws (a sprite, a nine-patch, a
+## polygon, particles) in each of Lights' materials, and each of the game's
+## own shaders, once with no light on it and once under a light of no
+## energy that reaches nothing else. Each is drawn too small to cover a
+## pixel, in the middle of the screen. World adds it; it frees itself when
+## the list is done, and a world made again mid-way (Continue pressed in the
+## title's first second) takes the list up where it was.
+
+## The light's own layer: nothing else in the game is lit by it.
+const LIGHT_LAYER := 1 << 19
+const SHADERS := "res://shaders"
+## An entry of the list that is one of the game's shaders, by its file.
+const SHADER := &"shader"
+## The game's shaders, kept for the session: one let go is compiled again.
+static var kept: Array[Shader] = []
+## Listed once a session: a world made again finds them compiled, or the
+## rest still on the list.
+static var done := false
+## What is still to draw: a way to draw (a static of this class, by name)
+## and the material it wears, or SHADER and its file.
+static var left: Array[Array] = []
+var _probe: CanvasItem
+var _light: DirectionalLight2D
+var _lit := false
+
+
+## The game's own shader files.
+static func files() -> PackedStringArray:
+	var found := PackedStringArray()
+	for file in ResourceLoader.list_directory(SHADERS):
+		if file.ends_with(".gdshader"):
+			found.append(SHADERS.path_join(file))
+	return found
+
+
+func _ready() -> void:
+	if not done:
+		done = true
+		left.clear()
+		for material: CanvasItemMaterial in [null, Lights.unshaded(), Lights.glow(), Lights.additive()]:
+			for kind: StringName in [&"_sprite", &"_patch", &"_polygon", &"_particles"]:
+				left.append([kind, material])
+		for file in files():
+			left.append([SHADER, file])
+	if left.is_empty():
+		queue_free()
+		return
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	scale = Vector2(0.001, 0.001)
+	_light = DirectionalLight2D.new()
+	_light.energy = 0.0
+	_light.color = Color.BLACK
+	_light.range_item_cull_mask = LIGHT_LAYER
+	_light.visible = false
+	add_child(_light)
+
+
+func _process(_delta: float) -> void:
+	# Kept in the middle of the screen whatever the camera does.
+	var view := get_viewport()
+	global_position = view.get_canvas_transform().affine_inverse() * (view.get_visible_rect().size / 2.0)
+	# Each probe a frame unlit, then a frame under the light.
+	if _probe != null and not _lit:
+		_lit = true
+		_light.visible = true
+		return
+	if _probe != null:
+		_probe.queue_free()
+		_probe = null
+	_lit = false
+	_light.visible = false
+	if left.is_empty():
+		queue_free()
+		return
+	_probe = _made(left.pop_front())
+	_probe.light_mask = LIGHT_LAYER
+	add_child(_probe)
+
+
+static func _made(entry: Array) -> CanvasItem:
+	if entry[0] != SHADER:
+		var dressed: CanvasItem = Callable(ShaderWarm, entry[0]).call()
+		dressed.material = entry[1]
+		return dressed
+	var shader: Shader = load(entry[1])
+	if shader not in kept:
+		kept.append(shader)
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	var probe := _sprite()
+	probe.material = material
+	return probe
+
+
+static func _sprite() -> CanvasItem:
+	var probe := Sprite2D.new()
+	probe.texture = PlaceholderTexture2D.new()
+	return probe
+
+
+static func _patch() -> CanvasItem:
+	var probe := NinePatchRect.new()
+	probe.texture = PlaceholderTexture2D.new()
+	probe.size = Vector2.ONE
+	return probe
+
+
+static func _polygon() -> CanvasItem:
+	var probe := Polygon2D.new()
+	probe.polygon = PackedVector2Array([Vector2.ZERO, Vector2.RIGHT, Vector2.DOWN])
+	return probe
+
+
+## One mote, as the game's dust, sparks and embers are drawn.
+static func _particles() -> CanvasItem:
+	var probe := CPUParticles2D.new()
+	probe.amount = 1
+	probe.texture = PlaceholderTexture2D.new()
+	probe.gravity = Vector2.ZERO
+	# Out from its first frame: a mote not yet born draws nothing.
+	probe.preprocess = 0.5
+	return probe

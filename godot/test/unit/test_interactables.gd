@@ -59,6 +59,21 @@ func test_every_treasure_look_has_shades_art() -> void:
 	assert_gt(PunyProps.treasure_tile("chest", true), -1, "an opened chest stays")
 
 
+## PIX-604: Odile's letter, Ola's comb and Pike's jar each lay as the
+## road's small pouch. A quest's find on the ground is drawn as the thing
+## itself (MapView._quest_find), and what marks its place is known.
+func test_a_quests_find_on_the_ground_is_drawn_as_itself() -> void:
+	var marks := {}
+	for chest: Dictionary in Interactables._data()["chests"]:
+		if not chest.has("quest") or chest["look"] == "chest":
+			assert_false(chest.has("mark"), "%s: only a quest's find on the ground is marked" % chest["id"])
+			continue
+		assert_eq(chest["loot"]["kind"], "item", "%s is a thing" % chest["id"])
+		assert_ne(ItemIcons.source(String(chest["loot"]["itemId"])), "", "%s has its icon" % chest["id"])
+		marks[chest["id"]] = chest.get("mark", "")
+	assert_eq(marks, {"oak_letter": "oak", "rocks_comb": "", "reeds_wisp": "wisp"}, "the old oak, the bare point, the wisp's glow")
+
+
 func test_town_signs_include_the_house_for_sale() -> void:
 	var labels := []
 	for sign_def: Dictionary in Interactables.signs_on("town"):

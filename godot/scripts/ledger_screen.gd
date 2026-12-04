@@ -250,7 +250,8 @@ func _row(index: int) -> Control:
 	# (PIX-484: a dark chip here read as a selection, its last letter cut).
 	if row.get("tag", "") != "":
 		line.add_child(UiStyle.label(row["tag"], 16, UiStyle.FADED))
-	var note := Layout.narrowed(UiStyle.label(row.get("note", ""), 16, UiStyle.LAMP if row["enabled"] else UiStyle.FADED), NOTE_SHARE * LIST.size.x)
+	# Payable in ink, never the red of "Short by" (PIX-614).
+	var note := Layout.narrowed(UiStyle.label(row.get("note", ""), 16, UiStyle.INK if row["enabled"] else UiStyle.FADED), NOTE_SHARE * LIST.size.x)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	line.add_child(note)
 	return panel

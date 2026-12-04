@@ -1,8 +1,8 @@
 """The real game played unseen, one move at a time (PIX-423): an agent's
 hands on the web build in headless Chrome, for playtests.
 
-    play.py start [--port N] [--dir D] [--lang xx] [--role r --level n] [--map id --at x,y]
-    play.py keys "right:1.2, e, esc"      # held 1.2 s, tapped, tapped
+    play.py start [--port N] [--dir D] [--lang xx] [--role r --level n] [--map id --at x,y] [--export D] [--kbps N]
+    play.py keys "right:1.2, e, esc"      # held 1.2 s, tapped, tapped; its answer lists the stutters
     play.py look [--out D]                # a screenshot and what the game knows, as JSON
     play.py stop
 
@@ -22,6 +22,15 @@ command is done), so thinking costs it nothing, and stepped at 60 a frame
 is a sixtieth of a second however slowly Chrome draws it. A key is a Godot
 key name (e, esc, enter, space, up, right, shift, 1, R...); `a+b` holds keys
 together, `name:s` holds for s seconds (else a tap), `wait:s` waits.
+`keys` also says how the frames went (the stutters a player feels,
+2026-12-04): `frames`, the `worst` one's ms, and `long`, each frame over
+LONG_MS with what the browser did for the game in it (`did`: calls and the
+ms inside them by kind - `shader` with the shaders compiled, `programs`
+linked, `audio` buffers made and their seconds, `audioCopy`, `texture`
+uploads, `readPixels`, `save`, `fetched` files, `memoryGrown`); `between`
+is the page's own work since the frame before (a pack landing). `--export`
+plays another build's export (main's beside a branch's), `--kbps` holds the
+page's downloads back so the audio packs land mid-play.
 Needs the export (with the private art copied in) and Playwright for Python
 in a venv, run with the venv's python:
 
@@ -61,22 +70,95 @@ WEBGL_NOISE = ("INVALID_OPERATION", "GL_INVALID", "WebGL: too many errors")
 NO_PACKS = "needs its paid packs"
 # What the harness says of a few keys, as Godot names them.
 ALIASES = {"esc": "Escape", "pgup": "PageUp", "pgdn": "PageDown"}
+# A frame this long is a stutter a player feels (a 60 Hz frame is 16.7): `keys` lists each.
+LONG_MS = 20
 # Before the page's own scripts: the game's command line, the first command
-# (a plain launch's second to boot into) and the frames held back while a command isn't running.
+# (a plain launch's second to boot into), the frames held back while a
+# command isn't running, and each frame timed with what the browser did in it.
 SHIM = """
 window.pixelheimArgs = %s;
 (() => {
   const raf = window.requestAnimationFrame.bind(window);
   let held = [];
-  const play = window.pixelheimPlay = {command: %s, state: null, frozen: false, thaw() {
+  const play = window.pixelheimPlay = {command: %s, state: null, frozen: false, long: [], frames: 0, worst: 0, did: {}, thaw() {
     play.frozen = false;
+    thawed = true;
     const ready = held;
     held = [];
     ready.forEach((callback) => raf(callback));
   }};
+  // What the browser did for the game since the last frame ended, by kind:
+  // calls and the ms inside them (a call that only starts work counts 0 ms).
+  let did = {}, ended = 0, thawed = true, number = 0;
+  const note = (kind, ms, what) => {
+    for (const into of [did, play.did]) {
+      const entry = into[kind] = into[kind] || {n: 0, ms: 0};
+      entry.n += 1;
+      entry.ms += ms;
+      if (what) (entry.what = entry.what || []).push(what);
+    }
+  };
+  const timed = (owner, name, kind, what) => {
+    const real = owner && owner[name];
+    if (!real) return;
+    owner[name] = function (...args) {
+      const began = performance.now();
+      try {
+        return real.apply(this, args);
+      } finally {
+        note(kind, performance.now() - began, what && what.apply(this, args));
+      }
+    };
+  };
+  const gl = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype;
+  // A shader's compile and link land in the call that first asks how it went;
+  // which shader: its own uniforms (the game's are m_<name>) and the variant's defines.
+  const sources = new WeakMap();
+  const source = gl && gl.shaderSource;
+  if (source) gl.shaderSource = function (shader, text) {
+    sources.set(shader, text);
+    return source.call(this, shader, text);
+  };
+  const named = (shader) => {
+    const text = sources.get(shader) || "";
+    const own = [...new Set((text.match(/uniform [^;]*? m_\\w+/g) || []).map((line) => line.split(" m_").pop()))].slice(-5);
+    const defines = (text.match(/#define [A-Z_]+/g) || []).map((line) => line.slice(8)).slice(0, 5);
+    return (own.join("+") || "engine") + ":" + defines.join("+");
+  };
+  timed(gl, "compileShader", "shader", named);
+  for (const name of ["linkProgram", "getShaderParameter", "getProgramParameter", "getUniformLocation", "getProgramInfoLog"]) timed(gl, name, "shader");
+  timed(gl, "linkProgram", "programs");
+  for (const name of ["texImage2D", "texSubImage2D", "texStorage2D", "compressedTexImage2D"]) timed(gl, name, "texture");
+  timed(gl, "readPixels", "readPixels");
+  const audio = window.BaseAudioContext && BaseAudioContext.prototype;
+  timed(audio, "createBuffer", "audio", (channels, length, rate) => Math.round(length / rate * 10) / 10 + " s");
+  timed(audio, "decodeAudioData", "audioDecode");
+  // The engine copies a sound's whole buffer each time it plays: read out, then written to the new one.
+  timed(window.AudioBuffer && AudioBuffer.prototype, "getChannelData", "audioCopy");
+  timed(window.AudioBuffer && AudioBuffer.prototype, "copyToChannel", "audioCopy");
+  timed(window.IDBObjectStore && IDBObjectStore.prototype, "put", "save");
+  timed(WebAssembly.Memory.prototype, "grow", "memoryGrown");
+  const fetched = window.fetch.bind(window);
+  window.fetch = (...args) => fetched(...args).then((answer) => {
+    note("fetched", 0, String(args[0] && args[0].url || args[0]).split("/").pop());
+    return answer;
+  });
   window.requestAnimationFrame = (callback) => {
-    if (!play.frozen) return raf(callback);
-    held.push(callback);
+    const frame = (time) => {
+      const began = performance.now();
+      const gap = thawed ? 0 : began - ended;
+      thawed = false;
+      number += 1;
+      callback(time);
+      ended = performance.now();
+      play.frames += 1;
+      play.worst = Math.max(play.worst, ended - began);
+      // `between`: the page's own work since the frame before (a pack landing, a decode's callback).
+      if (ended - began > %d || gap > %d) play.long.push({ms: Math.round((ended - began) * 10) / 10, between: Math.round(gap * 10) / 10, frame: number, did});
+      did = {};
+    };
+    if (!play.frozen) return raf(frame);
+    held.push(frame);
     return 0;
   };
 })();
@@ -157,6 +239,8 @@ def parser():
     start.add_argument("--map", help="start on that map's spawn (a harness preset)")
     start.add_argument("--at", help="x,y: stand the hero on that cell (a harness preset)")
     start.add_argument("--flags", help='more harness flags, as "fight --foe orc --foe-distance 3" (scripts/harness_flags.txt)')
+    start.add_argument("--export", default=EXPORT, help="the web export's folder (default: godot/export/web)")
+    start.add_argument("--kbps", type=int, help="the page's downloads held to this many kilobits a second (the audio packs then land mid-play)")
     look = commands.add_parser("look", help="a screenshot and the game's state, as JSON")
     look.add_argument("--out", help="the folder the screenshot goes to (default: the session's)")
     keys = commands.add_parser("keys", help="press and hold keys, the game running only meanwhile")
@@ -166,6 +250,8 @@ def parser():
     serve.add_argument("--dir", required=True)
     serve.add_argument("--lang")
     serve.add_argument("--args", required=True)
+    serve.add_argument("--export", default=EXPORT)
+    serve.add_argument("--kbps", type=int)
     for command in (look, keys, commands.choices["stop"], serve):
         command.add_argument("--port", type=int, default=FIRST_PORT, help="the session's port (default: %d)" % FIRST_PORT)
     return top
@@ -183,8 +269,8 @@ def call(port, request, timeout=600):
 
 def start(options):
     args = game_args(options)
-    if not os.path.exists(os.path.join(EXPORT, "index.html")):
-        raise SystemExit("no web export in %s: mkdir -p godot/export/web && godot --headless --path godot --export-release Web export/web/index.html, then (paid audio installed) godot --headless --audio-driver Dummy --path godot -s tools/audio_packs.gd" % EXPORT)
+    if not os.path.exists(os.path.join(options.export, "index.html")):
+        raise SystemExit("no web export in %s: mkdir -p godot/export/web && godot --headless --path godot --export-release Web export/web/index.html, then (paid audio installed) godot --headless --audio-driver Dummy --path godot -s tools/audio_packs.gd" % options.export)
     port = options.port or free_port()
     if options.port and free_port(port) != port:
         raise SystemExit("port %d is taken" % port)
@@ -194,7 +280,8 @@ def start(options):
     with open(log, "w") as out:
         daemon = subprocess.Popen(
             [sys.executable, os.path.abspath(__file__), "serve", "--port", str(port), "--dir", folder,
-             "--lang", options.lang or "", "--args", json.dumps(args)],
+             "--lang", options.lang or "", "--args", json.dumps(args), "--export", os.path.abspath(options.export)]
+            + (["--kbps", str(options.kbps)] if options.kbps else []),
             stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
     # The daemon binds its port at once and answers once the game has booted: is it this one?
     for _ in range(300):
@@ -313,7 +400,11 @@ class Session:
             seconds = sum(step["seconds"] or 0.1 for step in request["steps"])
             self.page.evaluate("(command) => { window.pixelheimPlay.command = command; window.pixelheimPlay.thaw(); }",
                                json.dumps(request["steps"]))
-            return self.wait(60 + 20 * seconds)
+            state = self.wait(60 + 20 * seconds)
+            # The command's frames, and each over LONG_MS with what the browser did in it.
+            return {**state, **self.page.evaluate(
+                "(() => { const p = window.pixelheimPlay, out = {frames: p.frames, worst: Math.round(p.worst * 10) / 10, did: p.did, long: p.long};"
+                " p.frames = 0; p.worst = 0; p.did = {}; p.long = []; return out; })()")}
         if command == "look":
             self.looks += 1
             folder = request.get("out") or self.folder
@@ -364,7 +455,7 @@ def serve(options):
             pass
 
     control = http.server.HTTPServer(("127.0.0.1", options.port), Control)
-    files = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=EXPORT))
+    files = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=options.export))
     threading.Thread(target=files.serve_forever, daemon=True).start()
     profile = os.path.join(options.dir, "chrome-profile")
     shutil.rmtree(profile, ignore_errors=True)
@@ -380,7 +471,10 @@ def serve(options):
             # A plain launch boots a second; a harness run's first look is its
             # hand-over itself (PIX-435: a second more and a fight's foe had closed in).
             boot = json.dumps([] if "--screenshot" in json.loads(options.args) else [{"keys": [], "seconds": 1}])
-            page.add_init_script(SHIM % (options.args, json.dumps(boot)))
+            if options.kbps:
+                context.new_cdp_session(page).send("Network.emulateNetworkConditions", {
+                    "offline": False, "latency": 40, "downloadThroughput": options.kbps * 125, "uploadThroughput": -1})
+            page.add_init_script(SHIM % (options.args, json.dumps(boot), LONG_MS, LONG_MS))
             page.goto("http://127.0.0.1:%d/index.html" % files.server_address[1])
             try:
                 session.boot(300)

@@ -278,10 +278,13 @@ static func _shuffle(cells: Array, key: String) -> void:
 
 # ---- fishing (PIX-165) -------------------------------------------------------
 
-## The places to fish from: stand there facing the water and press E.
+## The places to fish from: stand there facing the water and press E. A
+## spot `w` cells wide runs east from its cell (PIX-614: Saltmere's jetty
+## head, two planks wide, fished from its west plank alone).
 static func fishing_spot_at(map_id: String, cell: Vector2i) -> Dictionary:
 	for spot: Dictionary in Bestiary.fishing_spots():
-		if spot["mapId"] == map_id and Vector2i(int(spot["x"]), int(spot["y"])) == cell:
+		var east := cell.x - int(spot["x"])
+		if spot["mapId"] == map_id and cell.y == int(spot["y"]) and east >= 0 and east < int(spot.get("w", 1)):
 			return spot
 	return {}
 

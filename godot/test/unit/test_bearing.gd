@@ -33,6 +33,15 @@ func test_a_new_hero_is_sent_to_maren_then_sela() -> void:
 	assert_ne(lead["place"], "", "and the place is named")
 
 
+## A dungeon's floor is named as the plate on arriving names it, once
+## (PIX-614: "in the sea cave - The Tidecaller's Grotto").
+func test_a_floor_is_named_as_its_plate_names_it() -> void:
+	var lead := Bearing.of_step(MainQuest.step("ladle"), state.progression, state.settlement, state.pack.items)
+	assert_eq(lead["map_id"], "seacave_grotto")
+	assert_eq(Bearing.line(lead), "Bring Tam's ladle up from the wreck - The Sea Cave, floor 3 of 3")
+	assert_eq(Bearing.of_step(MainQuest.step("ingot"), state.progression, state.settlement, state.pack.items)["place"], Depths.floor_line("shafts_blackseam"))
+
+
 func test_the_slimes_lead_to_their_fields_and_count() -> void:
 	state.questing.resolve_quests("innkeeper")
 	var lead := _lead()

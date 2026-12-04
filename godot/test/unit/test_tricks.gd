@@ -208,7 +208,7 @@ func test_the_foes_a_boss_calls_fight_plain() -> void:
 	# Its fight was tuned on plain adds, and it counts each to its end (a
 	# slime's halves would be nobody's).
 	var caller := _foe("crab", true)
-	caller.brain._howl({"count": 2, "max": 2, "monsterId": "slime"})
+	caller.brain._howl({"count": 2, "max": 2, "monsterId": "slime", "says": "%s calls."})
 	assert_eq(caller.brain.called.size(), 2, "it called them")
 	for add: Node in caller.brain.called:
 		assert_null(add.trick, "a called slime doesn't split")

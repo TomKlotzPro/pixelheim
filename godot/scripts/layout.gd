@@ -177,8 +177,10 @@ static func spills(control: Control) -> String:
 ## than shows (PIX-477, PIX-483: large reading text on a card that keeps
 ## its size).
 static func runs_long(scroll: ScrollContainer) -> bool:
+	# A window not shown has nothing to read (PIX-614: Furnish's hidden card
+	# offered "PgUp PgDn read").
 	var bar := scroll.get_v_scroll_bar()
-	return bar.max_value - bar.page > SLACK
+	return scroll.is_visible_in_tree() and bar.max_value - bar.page > SLACK
 
 
 ## What Page Up or Page Down, or a pad's right stick pushed up or down

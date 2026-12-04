@@ -157,7 +157,8 @@ func test_the_reeds_lead_to_the_marsh_until_the_pack_has_them() -> void:
 	state.new_game("Robin", "warrior")
 	var inn := MainQuest.step("rebuild")
 	var lead := Bearing.of_step(inn, state.progression, state.settlement, {"marsh_reed": 1})
-	assert_eq(Bearing.line(lead), "For the board on the square: Marsh Reed - The Sunken Marsh (1/3)")
+	# The board, the project and its price (PIX-614).
+	assert_eq(Bearing.line(lead), "The inn and the homes, on the projects board: 150g and Marsh Reed - The Sunken Marsh (1/3)")
 	assert_eq(lead["map_id"], "overworld", "the marsh west of the gate")
 	lead = Bearing.of_step(inn, state.progression, state.settlement, {"marsh_reed": 3})
 	assert_eq([lead["map_id"], lead["cell"], lead["gather"]], ["town", Town.project_board(), ""], "with the reeds, to the board")
@@ -179,6 +180,10 @@ func test_the_first_brew_says_what_to_gather_before_it_says_to_brew() -> void:
 	assert_eq([lead["gather"], lead["region"], lead["main"]], ["marsh_reed", "marsh", true], "the HUD and the map are told")
 	lead = Bearing.of_step(brew, state.progression, state.settlement, {"forest_herb": 1, "marsh_reed": 1})
 	assert_eq([lead["step"], lead["gather"], lead["map_id"]], [brew["text"], "", "town"], "with both, to Vex")
+	# Brewed, the line says to hand it in, no more to brew (PIX-614).
+	state.progression.quests["herbs_for_vex"]["progress"] = 1
+	lead = Bearing.of_step(brew, state.progression, state.settlement, {})
+	assert_eq(lead["step"], "Hand it in to Alchemist Vex.", "brewed: to hand in")
 
 
 ## The ash healed round a lamp is the Greening on the map (PIX-325): the
