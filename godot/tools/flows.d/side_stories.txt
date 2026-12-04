@@ -8,6 +8,9 @@
 # (only Bram does); she asks who wrote it, and the hero tells or keeps it.
 side-odile-offer | --map overworld --at 40,35 --seen maren_tin --taken maren_relics --talk-to reach_odile --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=odile_letters:taken "Letter fetched.- The Ashenreach" 0/1 @overworld:76,35 | quest story field
 side-odile-oak | --map overworld --seen maren_tin --taken odile_letters --follow odile_letters --at 77,35 --walk l --wait 0.3 --lang en | cell=\(76, 35\) plate=A letter in the hollow of the oak.*cheese\. side=odile_letters:ready "Hand it in to Odile the Goose-girl.- The Ashenreach" @overworld:40,34 next | quest story field
+# PIX-604: the letter is taken by E too, faced from the cell south of it
+# (it was only taken by stepping on its one cell), and so is Pike's jar.
+side-odile-oak-e | --map overworld --seen maren_tin --taken odile_letters --follow odile_letters --at 76,36 --keys w,e --wait 0.3 --lang en | cell=\(76, 36\) plate=A letter in the hollow of the oak.*cheese\. side=odile_letters:ready "Hand it in to Odile the Goose-girl.- The Ashenreach" @overworld:40,34 next | quest story field
 side-odile-ask | --map overworld --at 40,35 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e --lang en | open=dialogue_box said=You know who wrote it\..* side=odile_letters:ready.* | quest story field
 side-odile-tell | --map overworld --at 40,35 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e,1,wait,e --wait 0.3 --lang en | open=none gold=55 plate=Quest complete side=odile_letters:done:tell | quest story field
 side-odile-keep | --map overworld --at 40,35 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e,s,s,e,wait,e --wait 0.3 --lang en | open=none gold=90 plate=Quest complete side=odile_letters:done:keep | quest story field

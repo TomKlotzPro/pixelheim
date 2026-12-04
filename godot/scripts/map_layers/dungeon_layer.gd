@@ -42,6 +42,13 @@ static func _build_dungeon(view: MapView, data: MapData) -> Node2D:
 	root.add_child(MapView._dark_beyond(data))
 	var dungeon := PunyDungeon.sheet()
 	view.dressing = DungeonLook.plan(data)
+	# The sea cave's pools are waded, as the Mirefen's shallows (PIX-614:
+	# heroes, the Tidecaller and slimes stood in them as on the floor).
+	if view.dressing["look"] == "sea":
+		data.shallows = {}
+		for cell: Vector2i in view.dressing["water"]:
+			data.shallows[cell] = true
+		data.shallows_lip = Wading.SEA_LIP
 	var stone := _stone(view, data)
 	var layer := MapView.tile_layer_of(dungeon.tileset)
 	layer.material = stone

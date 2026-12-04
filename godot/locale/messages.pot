@@ -2405,6 +2405,10 @@ msgid "A fall now costs at least a night at the inn, and no longer wakes the wil
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A fight under the Deepwood's trees reads clearly, Old Greymaw and the Seam Warden look like themselves from behind, the Frostgate meets the Reach without a ruled line, and you can step along Sela's tent"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A fine or epic drop's name rises over the fallen foe in its colour"
 msgstr ""
 
@@ -2705,6 +2709,10 @@ msgid "A side story's answer is said in its teller's own words before the Quest 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A side story's find stands where it is told and shines, and E picks it up; messages come at their moment; the Vault's card keeps off the dragon; the Tidecaller calls the sea, not the forest"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A skeleton falls to a pile of bones and rises once, unless you strike the pile"
 msgstr ""
 
@@ -2750,6 +2758,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A swing, roll or skill pressed while your hero is busy is now kept for a moment and fires as soon as they can act, instead of being lost"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A sword asks before it drops, the journal's Done line is in reach with large text, and two dozen small things from the playtest are set right"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5397,6 +5409,10 @@ msgid "Nine places that shared a track now have their own: Saltmere, the Frostga
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "No More Catches"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "No Sale by Accident"
 msgstr ""
 
@@ -7801,6 +7817,10 @@ msgid "The game is live on the web, with auto-deploys on every change"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The game no longer catches as you play: every shader is ready from the first second, and every ambience is ready before you hear it, so a first step on the Reach, a first spell or the river's first murmur run smooth"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The game plays at a normal loudness now, about 14 dB louder, the mix's balance kept and a limiter guarding against clipping; the steps are heard under the music, a blow dodged in a roll whooshes past, and hero creation, the codex, the map and the pause menu answer with their own small sounds"
 msgstr ""
 
@@ -9146,6 +9166,18 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Your title lives on the HUD and the stat sheet - you are not 'Lv 12 Warrior', you are a Champion"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "%s calls - the tide pools answer!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "%s howls - the forest answers!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "%s raises its hand - the floor answers!"
 msgstr ""
 
 #: assets/data/combat.json
@@ -15033,7 +15065,7 @@ msgid "Bring Liane's lantern up from the glass hall"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Bring Tam's ladle up from the wreck in the sea cave"
+msgid "Bring Tam's ladle up from the wreck"
 msgstr ""
 
 #: assets/data/progression.json
@@ -18473,6 +18505,14 @@ msgid "%dg deposited, %dg earned so far (at most %dg)."
 msgstr ""
 
 #: scripts/bank_screen.gd
+msgid "%s: expanded"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "%s: not yet"
+msgstr ""
+
+#: scripts/bank_screen.gd
 msgid "Already expanded."
 msgstr ""
 
@@ -18541,7 +18581,7 @@ msgid "Nothing to withdraw."
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "On the road: %dg staked, back in %d steps."
+msgid "On the road: %dg staked, back by %s."
 msgstr ""
 
 #: scripts/bank_screen.gd
@@ -18977,15 +19017,19 @@ msgid "%d  %s"
 msgstr ""
 
 #: scripts/dialogue_box.gd
+msgid "answer"
+msgstr ""
+
+#: scripts/dialogue_box.gd
+msgid "choose"
+msgstr ""
+
+#: scripts/dialogue_box.gd
 msgid "leave"
 msgstr ""
 
 #: scripts/dialogue_box.gd
 msgid "not yet"
-msgstr ""
-
-#: scripts/elite_brain.gd
-msgid "%s howls - the forest answers!"
 msgstr ""
 
 #: scripts/enemy.gd
@@ -19085,6 +19129,10 @@ msgid "Furnish"
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "In your house: %s."
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "It takes two."
 msgstr ""
 
@@ -19098,6 +19146,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Not possible right now."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Nothing placed in your house yet."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -19409,10 +19461,6 @@ msgid "You'd better hold on to that."
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "choose"
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "craft"
 msgstr ""
 
@@ -19585,7 +19633,7 @@ msgid "No pages yet. Deliver a piece of post and its place gets a page."
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "No quests taken yet. Someone with a ! over their head has one for you."
+msgid "No quests open now. Someone with a ! over their head has one for you."
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -20361,14 +20409,6 @@ msgid "%d junk"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "%s\nA bigger house: its new rooms wait the next time you walk in."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "%s\nOwn this business: its till fills with %d gold a day, and you pay a tenth less here."
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "%s hands you the till: +%d gold."
 msgstr ""
 
@@ -20378,6 +20418,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "+ gem"
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "A bigger house: its new rooms wait the next time you walk in."
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -20482,6 +20526,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "Nothing to sell. Worn gear stays on your back."
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "Own this business: its till fills with %d gold a day, and you pay a tenth less here."
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -20905,7 +20953,7 @@ msgid "stun"
 msgstr ""
 
 #: scripts/state/bearing.gd
-msgid "For the board on the square: %s"
+msgid "%s, on the projects board: %s and %s"
 msgstr ""
 
 #: scripts/state/bearing.gd
@@ -21710,10 +21758,6 @@ msgstr ""
 
 #: scripts/stats_screen.gd
 msgid "spend a skill point (%d left)"
-msgstr ""
-
-#: scripts/throne_screen.gd
-msgid "answer"
 msgstr ""
 
 #: scripts/title_screen.gd

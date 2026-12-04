@@ -175,6 +175,17 @@ func test_beasts_face_the_way_they_walk() -> void:
 	assert_lt(_white_side(frames.get_frame_texture("attack_left", 0).get_image()), 0.0, "fangs to the left")
 
 
+## PIX-606: Shade's wolf from straight behind is a plain grey hide, and Old
+## Greymaw at twice the size a featureless slab: every wolf walking, standing
+## or biting north is drawn from its three-quarter back row, legs and tail
+## in sight.
+func test_a_wolf_from_behind_shows_its_legs_and_tail() -> void:
+	for id in ["wolf", "frost_wolf"]:
+		var frames := PunyArt.frames(PunyArt.monster(id))
+		for anim in ["idle_up", "walk_up", "attack_up", "hurt_up"]:
+			assert_eq((frames.get_frame_texture(anim, 0) as AtlasTexture).region.position.y, 3.0 * 32.0, "%s %s: the three-quarter back row" % [id, anim])
+
+
 ## PIX-243: Mini World draws a side row's swing on the side it faces, and its
 ## walk the same way round: walking right is drawn like swinging right.
 func test_mini_world_fighters_face_the_way_they_walk() -> void:

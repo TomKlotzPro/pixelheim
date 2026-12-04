@@ -268,6 +268,27 @@ func test_a_followed_thread_past_a_shut_gate_leads_there_too() -> void:
 	assert_eq(Bearing.active(state.progression, state.settlement, state.pack.items, everywhere)["who"], "greyhold_ulla")
 
 
+## The journal's rows past a shut gate each say their own step (PIX-614: three
+## letters and the Watchword, ready, all read the burnt bridge's sentence),
+## the gate's line over their detail; followed, they still go round it.
+func test_a_row_past_a_shut_gate_says_its_own_step() -> void:
+	state.questing.finish_dialogue("elder")
+	state.progression.quests["mabel_watchword"] = {"progress": 0, "done": false}
+	state.pack.add_item("watchword")
+	var rows := Journal.rows(state.progression, state.settlement, state.pack.items)
+	var row_of := func(id: String) -> Dictionary: return rows.filter(func(row: Dictionary) -> bool: return row["id"] == id)[0]
+	var bridge := Gates.line(Gates.by_id("bridge"), state.progression, state.settlement)
+	var watchword: Dictionary = row_of.call("mabel_watchword")
+	assert_true(watchword["ready"])
+	assert_eq(watchword["line"], "Hand it in to Mabel the Sutler - Greyhold")
+	assert_string_starts_with(watchword["detail"], bridge + " ")
+	assert_eq(watchword["lead"]["gate"], "bridge", "followed, round the gate")
+	var lines: Array = ["letter_pell", "letter_hale", "letter_aske"].map(func(id: String) -> String: return row_of.call(id)["line"])
+	assert_false(bridge in lines, "no letter says the bridge's line: %s" % [lines])
+	assert_ne(lines[0], lines[1], "each its own")
+	assert_ne(lines[1], lines[2], "each its own")
+
+
 func test_wenna_sends_the_rope_home_with_her_answer() -> void:
 	state.questing.finish_dialogue("elder")
 	var logged: Array = []

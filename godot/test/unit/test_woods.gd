@@ -137,6 +137,42 @@ func test_saltmeres_sea_runs_on_past_its_edges() -> void:
 	assert_eq(ReachPlane.tile(Vector2i(-200, -200)), ReachPlane.RIDGE, "far off, the ridge")
 
 
+## PIX-611: the Frostgate's snow stopped dead on its south line, ruled
+## across the screen on the Reach's ash and a green verge, and its road
+## turned to yellow dirt at once. The ground a few cells past the line lies
+## under the snow as the pines there do, ending as raggedly, and the road
+## under it is the pass's trodden grey before it is the Reach's dirt.
+func test_the_frostgates_snow_lies_on_the_reachs_ground_past_its_line() -> void:
+	var map := MapData.load_by_id("overworld")
+	var image := Image.create(map.size.x, map.size.y, false, Image.FORMAT_RGBA8)
+	image.fill(Color(0, 0, 0, 0))
+	PunyTerrain.tint_rows(image, map.grid, map.regions, 0, 12, {}, map.id)
+	# As the mask's eight bits hold them.
+	image.set_pixel(0, 11, Color(PunyTerrain.TINTS["snow"], PunyTerrain.KIND_TONE))
+	image.set_pixel(1, 11, Color(PunyTerrain.TINTS["stone"], PunyTerrain.KIND_TONE))
+	var snow := image.get_pixel(0, 11).to_html()
+	var trodden := image.get_pixel(1, 11).to_html()
+	assert_eq(image.get_pixel(67, 0).to_html(), snow, "the verge at the pass under snow")
+	assert_eq(image.get_pixel(68, 0).to_html(), trodden, "the road at the pass trodden grey")
+	assert_eq(image.get_pixel(68, 9).a, 0.0, "the Reach's own dirt down the road")
+	assert_ne(image.get_pixel(67, 9).to_html(), snow, "and its own verge")
+	var ends := {}
+	for x in range(40, 96):
+		var last := -1
+		for y in 12:
+			var toned := image.get_pixel(x, y).to_html() in [snow, trodden]
+			assert_eq(toned, PunyTerrain.snows_on(map.id, Vector2i(x, y)) and map.grid[Vector2i(x, y)] not in PunyTerrain.WATERS, "the ground at %d,%d as its pines" % [x, y])
+			if toned:
+				last = y
+		ends[last] = true
+	assert_gt(ends.size(), 2, "the snow ends on no one row")
+	# Nothing of it on a map with no snowfield near, nor when no map is named.
+	var plain := Image.create(map.size.x, map.size.y, false, Image.FORMAT_RGBA8)
+	plain.fill(Color(0, 0, 0, 0))
+	PunyTerrain.tint_rows(plain, map.grid, map.regions, 0, 1, {})
+	assert_eq(plain.get_pixel(67, 0).a, 0.0, "a mask asked without its map keeps the ground's own tone")
+
+
 func test_the_reachs_pines_whiten_toward_the_frostgate() -> void:
 	assert_true(PunyTerrain.snows_on("overworld", Vector2i(68, 0)), "at the pass")
 	assert_true(PunyTerrain.snows_on("overworld", Vector2i(80, 1)))

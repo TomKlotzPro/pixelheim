@@ -7,6 +7,7 @@ state's text kept short and only Chrome's WebGL noise kept out of
 """
 import contextlib
 import io
+import json
 import os
 import sys
 import types
@@ -120,6 +121,18 @@ class StartTest(unittest.TestCase):
     def test_keys_are_required(self):
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
             play.parser().parse_args(["keys"])
+
+    def test_another_build_and_a_slow_line(self):
+        options = play.parser().parse_args(["start", "--export", "/tmp/main-web", "--kbps", "8000"])
+        self.assertEqual((options.export, options.kbps), ("/tmp/main-web", 8000))
+        self.assertEqual(play.parser().parse_args(["start"]).export, play.EXPORT)
+
+    def test_the_page_times_its_frames(self):
+        # The shim is the page's script as it is handed over: its four blanks filled, its frames counted.
+        shim = play.SHIM % (json.dumps(["play"]), json.dumps("[]"), play.LONG_MS, play.LONG_MS)
+        self.assertIn('window.pixelheimArgs = ["play"];', shim)
+        self.assertIn("ended - began > %d || gap > %d" % (play.LONG_MS, play.LONG_MS), shim)
+        self.assertIn("uniform [^;]*? m_\\w+/g", shim, "the regex that reads a shader's uniforms comes through whole")
 
 
 if __name__ == "__main__":

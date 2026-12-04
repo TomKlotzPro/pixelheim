@@ -64,6 +64,9 @@ func test_a_plain_crab_is_no_tidecaller() -> void:
 func test_the_jetty_bites_then_rests() -> void:
 	var spot := Gathering.fishing_spot_at("saltmere", Vector2i(31, 31))
 	assert_eq(spot.get("id", ""), "saltmere_jetty")
+	# The head's two planks both fish (PIX-614), and no further.
+	assert_eq(Gathering.fishing_spot_at("saltmere", Vector2i(32, 31)), spot)
+	assert_true(Gathering.fishing_spot_at("saltmere", Vector2i(33, 31)).is_empty())
 	# Where every spot stands: test_fishing.
 	var before: int = state.pack.items.values().reduce(func(sum: int, n: int) -> int: return sum + n, 0)
 	# A catch floats up from the water without a word (PIX-245); a resting

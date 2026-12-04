@@ -238,6 +238,19 @@ func test_the_letters_turn() -> void:
 	assert_eq(screen.from, 0, "W turns back")
 
 
+## Every turn of the Feats brings a whole entry to the top, the last one
+## too (PIX-614: the last turn stopped on "Brings home: ..." of half an entry).
+func test_the_feats_turn_onto_whole_entries() -> void:
+	_open("feats")
+	await wait_process_frames(3)
+	assert_gt(screen.pages[-1].get_parent().size.y, screen.scroll.size.y, "the feats run over the page")
+	for turn in range(screen.pages.size() + 2):
+		_key(KEY_S)
+		await wait_process_frames(1)
+		assert_eq(screen.scroll.scroll_vertical, int(screen.pages[screen.from].position.y), "turn %d starts on entry %d's top" % [turn, screen.from])
+	assert_eq(screen.from, screen.pages.size() - 1, "as far as the last")
+
+
 ## Every Label's words on the page shown.
 func _words() -> Array:
 	return screen.content.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
@@ -290,7 +303,7 @@ func test_the_letters_tab_reads_a_letter_only_once_it_is_delivered() -> void:
 	GameState.questing.open_tin()
 	GameState.questing.deliver("saltmere_wenna")
 	_open("letters")
-	assert_true(_says("Maren's letters\u00a0- 1 of 4 delivered"))
+	assert_true(_says("Maren's letters\u00a0- 1 of 5 delivered"), "the fifth she keeps counted, as it's listed (PIX-614)")
 	assert_eq(screen.pages.size(), 5, "four letters and the fifth")
 	var wenna: Dictionary = Quests.by_id("letter_wenna")
 	for line: String in wenna["letter"]:
@@ -309,6 +322,33 @@ func test_q_closes_it() -> void:
 	_open()
 	_key(KEY_Q)
 	assert_true(screen.is_queued_for_deletion(), "its own key closes it")
+
+
+## PIX-613: with Large reading text the list ran past its window, and the
+## Done line under the last group was out of reach of every key: the list
+## only scrolled to the chosen row. The last row takes it to its end.
+func test_the_last_row_brings_the_done_line_into_view() -> void:
+	var large: bool = GameState.settings.large_text
+	GameState.settings.large_text = true
+	# The playtest's journal: the Watchword ready, the ferry's wisp taken, four done.
+	GameState.progression.quests.clear()
+	for id: String in ["ola_catch", "ola_mermaid", "brann_goblin", "odile_letters"]:
+		GameState.progression.quests[id] = {"progress": 0, "done": true}
+	GameState.progression.quests["pike_wisp"] = {"progress": 0, "done": false}
+	GameState.progression.quests["mabel_watchword"] = {"progress": int(Quests.by_id("mabel_watchword")["objective"]["count"]), "done": false}
+	_open()
+	await wait_process_frames(3)
+	var scroll: ScrollContainer = screen.scroll
+	var done: Label = screen.find_children("*", "Label", true, false).filter(func(label: Label) -> bool: return label.text.begins_with("Done:"))[0]
+	assert_gt(scroll.get_v_scroll_bar().max_value, scroll.size.y, "the list runs past its window")
+	for i in screen.rows.size() - 1 - screen.selected:
+		_key(KEY_S)
+	await wait_process_frames(3)
+	assert_eq(screen.selected, screen.rows.size() - 1, "the last row chosen")
+	var window := scroll.get_global_rect()
+	assert_true(window.encloses(done.get_global_rect()), "the Done line in view: %s in %s" % [done.get_global_rect(), window])
+	assert_true(window.encloses(screen.cards[screen.selected]["card"].get_global_rect()), "and the row chosen")
+	GameState.settings.large_text = large
 
 
 ## PIX-567: one quest done is no "1 quests". PIX-601: a plain list in the
@@ -330,3 +370,14 @@ func test_one_quest_done_is_said_as_one() -> void:
 		row = row.get_parent()
 	var before := row.get_parent().get_child(row.get_index() - 1) as Control
 	assert_false(before is Label or before is Container, "a gap above it, not the last group's row or note")
+
+
+## With every quest of the town's handed in, the empty group says none is
+## open now, not "none taken yet" over the Done line (PIX-614).
+func test_no_quest_open_is_not_none_taken() -> void:
+	for id: String in ["slime_trouble", "cheese_run", "sela_rum"]:
+		GameState.progression.quests[id]["done"] = true
+	_open()
+	assert_true(_says("No quests open now."))
+	assert_false(_says("No quests taken yet"))
+	assert_true(_says("Done: "))

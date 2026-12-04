@@ -87,7 +87,8 @@ const MOST_LIFT := 36.0
 ## up this far at most: over its own tag and
 ## no further (PIX-571: with no side free, at the view's edge under a pack's
 ## marks, it stood three cells over the foe it hit, among the others). Past
-## that it shows where it is, drawn over the tags and the marks.
+## that it shows where it is, drawn over the marks, and stays under the tags
+## and names over it rather than on them (keep_clear, PIX-614).
 const NUMBER_LIFT := 12.0
 ## A big word keeps this much air (PIX-515: a blow's grey number touched
 ## LEVEL UP's underside).
@@ -211,7 +212,17 @@ func keep_clear(reserved: Array[Rect2], over: Array[Rect2] = [], figures: Array[
 		var rect := _drawn(word)
 		rect.position.y += lifted
 		var margin := BIG_MARGIN if word.has_meta("big") else SLOT_MARGIN
-		lifted = minf(TextBudget.rise(taken, rect.grow_individual(SIDE_AIR, 0.0, SIDE_AIR, 0.0), margin, lifted, float(word.get_meta("most", MOST_LIFT))), TextBudget.room_under(over, rect, SLOT_MARGIN))
+		var wide := rect.grow_individual(SIDE_AIR, 0.0, SIDE_AIR, 0.0)
+		var up := TextBudget.rise(taken, wide, margin, lifted, float(word.get_meta("most", MOST_LIFT)))
+		# A number with no clear height within its most stays under the tags
+		# and names over where it came up, and no lower than there (PIX-614:
+		# lifted its most, the hero's 15 stood on « The Seam Warden », a name
+		# too tall with its tag to clear). `risen`: its own rise so far.
+		if word.has_meta("born") and taken.any(func(other: Rect2) -> bool: return other.intersects(Rect2(wide.position - Vector2(0, up), wide.size).grow(margin))):
+			var risen := float(word.get_meta("born")) - word.position.y
+			var came := Rect2(wide.position + Vector2(0, risen), wide.size)
+			up = maxf(minf(up, TextBudget.room_under(reserved, came, margin) - risen), -risen)
+		lifted = minf(up, TextBudget.room_under(over, rect, SLOT_MARGIN))
 		(stand as Node2D).position.y = -lifted
 		rect.position.y -= lifted
 		# With its air, for the words after it.
@@ -439,6 +450,8 @@ func float_number(value: int, at: Vector2, color: Color, crit := false, who: Obj
 		label.position = Vector2(Ink.centred(_ink(label), spot.x), spot.y)
 	else:
 		step_aside(label, who)
+	# Where it came up: under a tag it can't clear, it goes no lower (keep_clear).
+	label.set_meta("born", label.position.y)
 	_stand(label)
 	if key != "":
 		_numbers[key] = {"word": label, "value": value, "crit": crit, "at": now, "spot": Vector2(label.position.x + _ink(label).get_center().x, label.position.y)}

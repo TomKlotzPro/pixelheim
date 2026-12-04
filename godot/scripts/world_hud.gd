@@ -702,6 +702,10 @@ func update_arrow() -> void:
 	# Drawn for the nearest of eight ways, never turned (PIX-284): its pixels
 	# stay square, and where it stands on the edge says the rest.
 	arrow.way = Marks.way_of(heading)
+	# Never on the clock or its quill (PIX-614: it stood on the clock's plate).
+	for piece: Control in [clock_plate, quill]:
+		if piece != null and piece.is_visible_in_tree():
+			arrow.position += Arrow.clear_of(arrow.rect(), piece.get_rect().grow(4.0))
 	# Never on the hero (PIX-462: at a floor's first step the words over the
 	# dock brought the edge down to them, the way out just past): standing
 	# there, the goal is a step or two off and the arrow has nothing to say.
@@ -824,6 +828,15 @@ class Arrow extends Control:
 
 	func _draw() -> void:
 		draw_texture(Marks.arrow(way, main), -Marks.arrow_middle())
+
+	## The least slide, down or left, that takes the arrow at `at` off
+	## `corner` (the clock's, PIX-614), nothing when it is clear of it.
+	static func clear_of(at: Rect2, corner: Rect2) -> Vector2:
+		if not at.intersects(corner):
+			return Vector2.ZERO
+		var down := corner.end.y - at.position.y
+		var left := at.end.x - corner.position.x
+		return Vector2(0.0, down) if down <= left else Vector2(-left, 0.0)
 
 	## Where a ray from `from` (inside `area`) along `heading` leaves it.
 	static func edge_point(area: Rect2, from: Vector2, heading: Vector2) -> Vector2:

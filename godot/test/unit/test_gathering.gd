@@ -240,4 +240,5 @@ func test_a_first_brew_for_vex_and_a_buckler_for_hilda() -> void:
 	state.roll = func() -> float: return 0.99
 	assert_true(state.trade.craft("brew_potion_hp")["made"])
 	assert_true(Quests.is_ready(Quests.by_id("herbs_for_vex"), state.progression.quests, state.pack.items), "one brewed")
-	assert_string_starts_with(state.questing.resolve_quests("alchemist_vex"), "Quest complete: A First Brew.")
+	# The plate names the potion the accept line promised (PIX-614).
+	assert_string_starts_with(state.questing.resolve_quests("alchemist_vex"), "Quest complete: A First Brew. +70 gold, +25 XP, Greater Health Potion.")

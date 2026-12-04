@@ -196,7 +196,27 @@ func _show() -> void:
 			_book()
 		"feats":
 			_feats()
+	if not pages.is_empty():
+		_room_under(pages[0].get_parent() as VBoxContainer)
 	_set_footer()
+
+
+## Room under the last page of a list that runs over, so each turn brings a
+## page to the top whole (PIX-614: the Feats' last turn stopped where the
+## list ran out, on half an entry). Kept to fit as the page lays out.
+func _room_under(list: VBoxContainer) -> void:
+	var room := Control.new()
+	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	list.add_child(room)
+	var last: Control = pages[-1]
+	var view := scroll
+	var fit := func() -> void:
+		var gap := list.get_theme_constant("separation")
+		var runs := list.get_combined_minimum_size().y - room.custom_minimum_size.y - gap
+		var under := view.size.y - last.get_combined_minimum_size().y - gap
+		room.custom_minimum_size.y = maxf(0.0, under) if runs > view.size.y else 0.0
+	view.resized.connect(fit)
+	list.resized.connect(fit)
 
 
 ## Only the keys that do something now (PIX-571): no choosing among one
@@ -306,8 +326,10 @@ func _notes(group: String, empty: bool) -> Array[String]:
 			if empty:
 				out.append(Text.t("The story is told"))
 		"people":
+			# None open now, though some may be done (PIX-614: "No quests taken
+			# yet" stood two lines over "Done: 1 quest").
 			if empty:
-				out.append(Text.t("No quests taken yet. Someone with a ! over their head has one for you."))
+				out.append(Text.t("No quests open now. Someone with a ! over their head has one for you."))
 		"bounties":
 			var floors := Bearing.board_floors(GameState.progression, GameState.settlement)
 			var next := Hunts.next_notice(floors)
@@ -417,6 +439,10 @@ func _reveal(heading: bool) -> void:
 func _reveal_now() -> void:
 	if not is_instance_valid(scroll) or not scroll.is_inside_tree() or selected >= cards.size():
 		return
+	# The last row takes the list to its end: the notes and the Done line
+	# under it have no row of their own for a key to reach (PIX-613).
+	if selected == cards.size() - 1:
+		scroll.scroll_vertical = int(scroll.get_v_scroll_bar().max_value)
 	if _reveal_heading and cards[selected]["heading"] != null:
 		scroll.ensure_control_visible(cards[selected]["heading"])
 	scroll.ensure_control_visible(cards[selected]["card"])
@@ -552,7 +578,10 @@ func _letters() -> void:
 		list.add_child(Layout.wrapped(UiStyle.label(empty, 16, UiStyle.FADED), TEXT_WIDTH))
 	else:
 		var delivered := satchel.filter(func(carried: Dictionary) -> bool: return carried["delivered"]).size()
-		list.add_child(UiStyle.strong(Text.t("Maren's letters - %d of %d delivered") % [delivered, satchel.size()], 18, UiStyle.LAMP))
+		# The fifth Maren keeps is listed, so it's counted (PIX-614: "2 of 4"
+		# over five cards, and the feat asks for all five).
+		var kept := 1 if Letters.fifth_kept(GameState.progression) else 0
+		list.add_child(UiStyle.strong(Text.t("Maren's letters - %d of %d delivered") % [delivered, satchel.size() + kept], 18, UiStyle.LAMP))
 		for carried: Dictionary in satchel:
 			_letter_card(list, carried["quest"], carried["delivered"])
 		# The fifth, while Maren keeps it (PIX-253 step 8: she gives it at

@@ -100,6 +100,9 @@ var _passing := false
 ## A timed line (a caption with `t`) is read over the cuts that follow it:
 ## the second it goes, and its letters while they type.
 var _line_until := 0.0
+## And a card's (PIX-607): what follows it to read, and the scene's end,
+## wait until it has been read too.
+var _card_until := 0.0
 var _typing: Tween
 var _heard := -1.0
 ## The world's camera shaken: seconds left, of how many, how hard (px).
@@ -220,10 +223,14 @@ func _play() -> void:
 			await _until(float(step["t"]), step["kind"] in ["caption", "logo", "credits"])
 			if finished:
 				return
-		if step["kind"] == "caption":
+		if step["kind"] in ["caption", "card"]:
 			await _read_out()
 			if finished:
 				return
+		if step["kind"] == "card":
+			# Read on its own (PIX-607): the line before it has been read.
+			_line_until = 0.0
+			caption.text = ""
 		# What follows a timed step untimed is due with it: while a line is
 		# passed the clock still stands at the line left.
 		_due = float(step.get("t", _due if _passing else maxf(_due, clock)))
@@ -271,7 +278,7 @@ func _passes() -> bool:
 ## next line or the scene's end, comes once it was typed and read, however
 ## long its words are in the player's language. E passes it, as ever.
 func _read_out() -> void:
-	while clock < _line_until and not finished and not _passes():
+	while clock < maxf(_line_until, _card_until) and not finished and not _passes():
 		await get_tree().process_frame
 
 
@@ -814,14 +821,26 @@ func _dream() -> void:
 	stage.add_child(veil)
 
 
-## A name to remember, in a title card's capitals over the scene, a line beneath.
+## A name to remember, in a title card's capitals, a line beneath: on a
+## plate in the middle of the picture and over the black, so it reads
+## whatever the scene shows behind it and through the fade after it, for
+## as long as its words take (PIX-607: the Vault's stood bare across
+## Fafnyr, its line lost on his red, for half a second before the dark).
 func _card(text: String, sub: String) -> void:
 	Sound.play("cutscene_card")
+	_card_until = maxf(_due, clock) + line_seconds(text + sub, 0.0)
+	var plate := PanelContainer.new()
+	var style := UiStyle.plate(28)
+	# A title's room, more than a line of the HUD's.
+	style.content_margin_top = 10
+	style.content_margin_bottom = 12
+	plate.add_theme_stylebox_override("panel", style)
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.resized.connect(func() -> void: plate.position = ((VIEW - plate.size) / 2.0).round())
 	var card := VBoxContainer.new()
-	card.position = Vector2(0, BAR + 40)
-	card.custom_minimum_size = Vector2(VIEW.x, 0)
-	card.add_theme_constant_override("separation", 14)
+	card.add_theme_constant_override("separation", 6)
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.add_child(card)
 	var name := Label.new()
 	name.text = text.to_upper()
 	UiStyle.titled(name, true)
@@ -834,10 +853,12 @@ func _card(text: String, sub: String) -> void:
 		var line := UiStyle.label(sub, 18, UiStyle.CREAM)
 		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		card.add_child(line)
-	actors.add_child(card)
+	# Gone with its stage, as the actors are.
+	plate.add_to_group(STAGED)
+	add_child(plate)
 	if not still:
-		card.modulate.a = 0.0
-		card.create_tween().tween_property(card, "modulate:a", 1.0, 0.5)
+		plate.modulate.a = 0.0
+		plate.create_tween().tween_property(plate, "modulate:a", 1.0, 0.5)
 
 
 ## The roll: lines, then the cast (every creature of the bestiary in its

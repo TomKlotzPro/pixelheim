@@ -91,6 +91,12 @@ func interact() -> void:
 	if not chest.is_empty() and chest["look"] == "chest" and not GameState.spoils.is_opened(chest):
 		open_chest(chest)
 		return
+	# A find on the ground is taken by E too, faced (PIX-604: Odile's letter
+	# was only taken by stepping on its one cell; sixty E's along the wood's
+	# edge never found it).
+	if not chest.is_empty() and not GameState.spoils.is_opened(chest):
+		_collect_ground_treasure(faced)
+		return
 	# A letter's answer that waits where it was written (PIX-255: Captain
 	# Hale's order book, on his table).
 	var reading := Letters.reading_at(world.map.id, faced)
@@ -824,7 +830,8 @@ func _collect_ground_treasure(cell: Vector2i) -> void:
 ## Ash's fires, the well or a burning home beside the hero, over all of the
 ## well or the burning cell (PIX-460: there was none; the Night of Bells'
 ## embers likewise, PIX-464); then a villager
-## beside the hero, then a faced unopened chest, a station (PIX-234), the
+## beside the hero, then a faced unopened chest or a find lying there
+## (PIX-604), a station (PIX-234), the
 ## water from a fishing spot, a bed or the stairs down (PIX-256), a
 ## letter's answer on its table, a ledger on its desk (PIX-338), a
 ## waystation's bench or post box (PIX-322), a wild patch ready to pick
@@ -876,7 +883,7 @@ func _prompt_target(cell: Vector2i) -> Rect2:
 	var chest := _chest_at(cell)
 	var box := Routes.station_with("box", map.id, cell, GameState.settlement) != ""
 	var bench := Routes.station_with("bench", map.id, cell, GameState.settlement) != ""
-	var show: bool = (not chest.is_empty() and chest["look"] == "chest" and not GameState.spoils.is_opened(chest)) \
+	var show: bool = (not chest.is_empty() and not GameState.spoils.is_opened(chest)) \
 			or _fishing_here() or _station_at(cell) != "" or _bed_at(cell) or Ways.goes_down(map, cell) or map.notes.has(cell) or box or bench or _patch_ready(cell)
 	if not show:
 		for feature in Features.all():

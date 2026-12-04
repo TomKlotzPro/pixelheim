@@ -99,6 +99,35 @@ func test_extras_and_beds_take_only_what_exists() -> void:
 	assert_eq(Sound.extras, [] as Array[String])
 
 
+## The stutters a player feels (2026-12-04): the long loops are readied
+## under a build, not at their first play: every place's bed and every sound
+## heard near, as it plays (looping whole), each once; nothing where sounds
+## stream (the desktop).
+func test_the_loops_readied_ahead_are_the_beds_and_the_near_sounds() -> void:
+	var doc: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string(DOC))
+	var loops := Sound.loops()
+	var paths := loops.map(func(stream: AudioStreamWAV) -> String: return stream.resource_path)
+	var events: Array = doc["near"].values().map(func(near: Dictionary) -> String: return near["event"])
+	for place: String in doc["places"]:
+		events.append(String(doc["places"][place].get("bed", "")))
+	for event: String in events:
+		var takes := Sound.takes_of(event)
+		if not takes.is_empty():
+			assert_has(paths, "res://assets/audio/%s.wav" % takes[0], event)
+	for bed: String in doc["beds"]:
+		assert_has(paths, "res://assets/audio/ambience/bed_%s.wav" % bed)
+	for stream in loops:
+		assert_eq(stream.loop_mode, AudioStreamWAV.LOOP_FORWARD, stream.resource_path)
+		assert_gt(stream.loop_end, 0, stream.resource_path)
+		assert_eq(paths.count(stream.resource_path), 1, stream.resource_path)
+	var were := Sound.samples
+	Sound.samples = false
+	assert_eq(Sound.warm(), 0, "streamed, a take needs no readying")
+	Sound.samples = true
+	assert_eq(Sound.warm(), loops.size(), "as samples, every loop not yet ready")
+	Sound.samples = were
+
+
 ## PIX-413: a place's own bed from the packs stands in for the game's wind
 ## or silence under it; never for the rain, never while it's hushed, and
 ## without the packs the game's own as before.
@@ -162,6 +191,54 @@ func test_a_piece_heard_where_it_stands_loops_its_take() -> void:
 		var entry: Dictionary = Sound._doc["near"][kind]
 		assert_eq(Sound._doc["events"][entry["event"]]["family"], "ambience", kind)
 		assert_between(float(entry["reach"]), 2.0, 6.0, "close by: %s" % kind)
+
+
+## PIX-615: on the web a take is decoded whole in the frame it first plays
+## (the coast's bed was 16 ms of the walk into Saltmere's hand-over), so the
+## place past a line has its takes made ready as its map is drawn: decoded
+## a few seconds a unit into plain sound that is the same sound, the bed's
+## loop with it, then played from then on. The desktop streams: nothing.
+func test_a_place_past_the_line_is_made_ready_a_unit_at_a_time() -> void:
+	var take := "ambience/bed_wind"
+	var path := "res://assets/audio/%s.wav" % take
+	var saved: Dictionary = Sound._paid
+	var kept: Variant = Sound._streams.get(path)
+	Sound._paid = {"amb_coast": [take]}
+	var slices := Slicer.new()
+	Sound.warm_place("coast", slices, false)
+	assert_true(slices.done(), "the desktop streams its ambience: nothing to do")
+	Sound.warm_place("forest_day", slices, true)
+	assert_true(slices.done(), "a place without the packs' takes: nothing either")
+	Sound.warm_place("coast", slices, true)
+	var source := Sound._stream(path)
+	var total := roundi(source.get_length() * source.mix_rate)
+	assert_eq(slices.left(), ceili(total / float(Sound.PLAIN_FRAMES)) + 2, "a few seconds a unit, put together, then handed over")
+	assert_eq(Sound._take(take), source, "the take as it was until it's ready")
+	slices.finish()
+	var made := Sound._take(take)
+	assert_ne(made, source, "the plain take plays from then on")
+	assert_eq(made.format, AudioStreamWAV.FORMAT_16_BITS)
+	assert_eq(made.mix_rate, source.mix_rate)
+	assert_eq(made.loop_mode, AudioStreamWAV.LOOP_FORWARD, "a bed loops, as set_bed plays it")
+	assert_eq(made.loop_end, total)
+	assert_eq(made.data.size(), total * 2, "every frame, mono 16-bit")
+	# The same sound, across the units' joins too.
+	var playback := source.instantiate_playback()
+	playback.start(0.0)
+	var frames := playback.mix_audio(AudioServer.get_mix_rate() / source.mix_rate, total)
+	var off := 0
+	var loudest := 0.0
+	for i in range(0, total, 37):
+		loudest = maxf(loudest, absf(frames[i].x))
+		if absf(made.data.decode_s16(i * 2) / 32767.0 - frames[i].x) > 0.001:
+			off += 1
+	assert_eq(off, 0, "frames that differ from the take's own")
+	assert_gt(loudest, 0.01, "and a sound, not silence")
+	Sound._paid = saved
+	if kept == null:
+		Sound._streams.erase(path)
+	else:
+		Sound._streams[path] = kept
 
 
 ## PIX-413's review: Sound outlives the world it leaves, so back at the
@@ -903,7 +980,7 @@ class BoardWorld extends "res://test/bare_world.gd":
 class Said extends Messages:
 	var lines: Array = []
 
-	func log_lines(more: Array, _later := false) -> void:
+	func log_lines(more: Array, _later := false, _here := false) -> void:
 		lines.append_array(more)
 
 

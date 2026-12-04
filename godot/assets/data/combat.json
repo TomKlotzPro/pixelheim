@@ -5162,6 +5162,7 @@
           7.0
         ],
         "monsterId": "wolf",
+        "says": "%s howls - the forest answers!",
         "count": 2,
         "max": 2
       },
@@ -5373,6 +5374,7 @@
           7.0
         ],
         "monsterId": "slime",
+        "says": "%s calls - the tide pools answer!",
         "count": 2,
         "max": 3
       },
@@ -5596,6 +5598,7 @@
           7.0
         ],
         "monsterId": "skeleton",
+        "says": "%s raises its hand - the floor answers!",
         "count": 2,
         "max": 3
       },
@@ -5741,6 +5744,7 @@
       "mapId": "saltmere",
       "x": 31,
       "y": 31,
+      "w": 2,
       "catches": [
         [
           "fresh_fish",
