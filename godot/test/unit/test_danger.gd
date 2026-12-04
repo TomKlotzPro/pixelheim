@@ -45,7 +45,7 @@ func test_the_boss_bar_follows_a_boss_and_lets_go_when_it_falls() -> void:
 	var foe: Foe = autofree(Foe.new())
 	bar.follow(foe)
 	assert_eq(bar.name_label.text, "Fafnyr")
-	assert_true(bar.notches.all(func(notch: ColorRect) -> bool: return notch.visible), "a boss's phases are notched")
+	assert_true(bar.notches.slice(0, BossBrain.PHASES.size()).all(func(notch: ColorRect) -> bool: return notch.visible), "a boss's phases are notched")
 	foe.fighter["hp"] = 150
 	bar._process(0.1)
 	assert_eq(bar.share, 0.5)

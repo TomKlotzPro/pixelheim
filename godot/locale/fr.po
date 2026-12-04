@@ -9661,6 +9661,10 @@ msgid "Cinderjaw"
 msgstr "Mâchebraise"
 
 #: assets/data/combat.json
+msgid "Cinderjaw beats its wings - the hollow rains fire!"
+msgstr "Mâchebraise bat des ailes - le feu pleut sur le vallon !"
+
+#: assets/data/combat.json
 msgid "Cinderjaw screams and the air fills with fire!"
 msgstr "Mâchebraise hurle et l'air s'emplit de feu !"
 
@@ -9957,6 +9961,10 @@ msgid "Grandmother Gulp springs open - she has seen you!"
 msgstr "Grand-mère Glouglou s'ouvre d'un coup - elle vous voit !"
 
 #: assets/data/combat.json
+msgid "Grandmother Gulp yawns - and her tongue keeps coming!"
+msgstr "Grand-mère Glouglou bâille - et sa langue n'en finit pas de sortir !"
+
+#: assets/data/combat.json
 msgid "Grave Touch"
 msgstr "Toucher du tombeau"
 
@@ -9979,6 +9987,10 @@ msgstr "Sombrombre a quitté la chambre forte des rois. Odo jure que les ombres 
 #: assets/data/combat.json
 msgid "Grimshade peels itself off the wall!"
 msgstr "Sombrombre se décolle du mur !"
+
+#: assets/data/combat.json
+msgid "Grimshade swells to fill the room - the shadows reach for you!"
+msgstr "Sombrombre enfle jusqu'à remplir la salle - les ombres vous cherchent !"
 
 #: assets/data/combat.json
 msgid "Guardian"
@@ -10043,6 +10055,10 @@ msgstr "Garde creux"
 #: assets/data/combat.json
 msgid "Hollowmother"
 msgstr "Mère-Creuse"
+
+#: assets/data/combat.json
+msgid "Hollowmother drops to all fours - she'll run you down!"
+msgstr "Mère-Creuse se met à quatre pattes - elle va vous rattraper !"
 
 #: assets/data/combat.json
 msgid "Hollowmother is slain, down in the kings' vault. The children have stopped daring each other to look down the well."
@@ -10111,6 +10127,10 @@ msgstr "Constitution de fer"
 #: assets/data/combat.json
 msgid "Ironheart"
 msgstr "Cœur-de-Fer"
+
+#: assets/data/combat.json
+msgid "Ironheart's furnace glows white - it spits fire!"
+msgstr "Le fourneau de Cœur-de-Fer chauffe à blanc - il crache le feu !"
 
 #: assets/data/combat.json
 msgid "Ironheart's furnace is cold. Hilda has hung its grips over her anvil and won't let anyone touch them."
@@ -10265,6 +10285,10 @@ msgid "Mossback"
 msgstr "Dos-de-Mousse"
 
 #: assets/data/combat.json
+msgid "Mossback stands up straight - the whole glade shakes!"
+msgstr "Dos-de-Mousse se redresse de toute sa hauteur - toute la clairière tremble !"
+
+#: assets/data/combat.json
 msgid "Mossback wakes and tears a stone from the wall!"
 msgstr "Dos-de-Mousse s'éveille et arrache une pierre au mur !"
 
@@ -10307,6 +10331,10 @@ msgstr "Officiellement, vous n'avez jamais été là. Critique assuré après un
 #: assets/data/combat.json
 msgid "Old Greymaw"
 msgstr "Vieille-Gueule-Grise"
+
+#: assets/data/combat.json
+msgid "Old Greymaw bristles from nose to tail - now it springs!"
+msgstr "Vieille-Gueule-Grise se hérisse de la truffe à la queue - elle bondit !"
 
 #: assets/data/combat.json
 msgid "Old Greymaw lifts its head and howls!"
@@ -10523,6 +10551,10 @@ msgstr "Réécrire le destin"
 #: assets/data/combat.json
 msgid "Rimefang"
 msgstr "Crocgivre"
+
+#: assets/data/combat.json
+msgid "Rimefang rears up - the glass hall frosts over!"
+msgstr "Crocgivre se cabre - la salle de verre se couvre de givre !"
 
 #: assets/data/combat.json
 msgid "Rimefang uncoils from a brass lantern, the only warm thing down here, and the air turns to needles. It was never guarding it. It was only ever cold."
@@ -10753,6 +10785,10 @@ msgid "The Bone Abbot"
 msgstr "L'Abbé des Os"
 
 #: assets/data/combat.json
+msgid "The Bone Abbot lifts its staff - the tombs give up their dead!"
+msgstr "L'Abbé des Os lève son bâton - les tombeaux rendent leurs morts !"
+
+#: assets/data/combat.json
 msgid "The Bone Abbot raises its hand, and the floor answers."
 msgstr "L'Abbé des Os lève la main, et le sol répond."
 
@@ -10765,8 +10801,16 @@ msgid "The Drowned Knight"
 msgstr "Le Chevalier noyé"
 
 #: assets/data/combat.json
+msgid "The Drowned Knight draws his rusted sword - the bog rises with him!"
+msgstr "Le Chevalier noyé tire son épée rouillée - le marais se lève avec lui !"
+
+#: assets/data/combat.json
 msgid "The Drowned Knight points, and the bog reaches for you!"
 msgstr "Le Chevalier noyé tend le doigt, et la tourbière se tend vers vous !"
+
+#: assets/data/combat.json
+msgid "The Hollow Captain raises Oskar's shield - \"Hold the line!\""
+msgstr "Le Capitaine creux lève le bouclier d'Oskar - « Tenez bon ! »"
 
 #: assets/data/combat.json
 msgid "The Hollow Captain rises from his chair. \"None pass. Not till Oskar comes home.\""
@@ -10775,6 +10819,10 @@ msgstr "Le Capitaine creux se lève de son siège. « Nul ne passe. Pas avant 
 #: assets/data/combat.json
 msgid "The Hollow King"
 msgstr "Le Roi Creux"
+
+#: assets/data/combat.json
+msgid "The Hollow King flings his hoard - it's raining gold!"
+msgstr "Le Roi Creux jette son trésor à la volée - il pleut de l'or !"
 
 #: assets/data/combat.json
 msgid "The Hollow King is dust, and the old kings' hoard is open to anyone with a sack. Odo has bought three sacks."
@@ -10793,8 +10841,16 @@ msgid "The Seam Warden heaves itself up off a black ingot stamped with five mark
 msgstr "Le Gardien du Filon se soulève d'un lingot noir frappé de cinq marques. Il le tient au chaud depuis le printemps."
 
 #: assets/data/combat.json
+msgid "The Seam Warden strikes the pillars - the roof is coming down!"
+msgstr "Le Gardien du Filon frappe les piliers - le plafond s'effondre !"
+
+#: assets/data/combat.json
 msgid "The Tidecaller heaves itself up off a ladle, a dented stewpot on its head for a crown. That's Tam's pot!"
 msgstr "L'Appelle-Marée se soulève de la louche sur laquelle il trônait, une marmite cabossée sur la tête en guise de couronne. C'est la marmite de Tam !"
+
+#: assets/data/combat.json
+msgid "The Tidecaller swells - the tide floods the grotto!"
+msgstr "L'Appelle-Marée enfle - la marée envahit la grotte !"
 
 #: assets/data/combat.json
 msgid "The Unbroken"

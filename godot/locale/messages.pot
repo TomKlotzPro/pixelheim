@@ -9661,6 +9661,10 @@ msgid "Cinderjaw"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Cinderjaw beats its wings - the hollow rains fire!"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Cinderjaw screams and the air fills with fire!"
 msgstr ""
 
@@ -9957,6 +9961,10 @@ msgid "Grandmother Gulp springs open - she has seen you!"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Grandmother Gulp yawns - and her tongue keeps coming!"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Grave Touch"
 msgstr ""
 
@@ -9978,6 +9986,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Grimshade peels itself off the wall!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Grimshade swells to fill the room - the shadows reach for you!"
 msgstr ""
 
 #: assets/data/combat.json
@@ -10042,6 +10054,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Hollowmother"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Hollowmother drops to all fours - she'll run you down!"
 msgstr ""
 
 #: assets/data/combat.json
@@ -10110,6 +10126,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Ironheart"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Ironheart's furnace glows white - it spits fire!"
 msgstr ""
 
 #: assets/data/combat.json
@@ -10265,6 +10285,10 @@ msgid "Mossback"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Mossback stands up straight - the whole glade shakes!"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Mossback wakes and tears a stone from the wall!"
 msgstr ""
 
@@ -10306,6 +10330,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Old Greymaw"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Old Greymaw bristles from nose to tail - now it springs!"
 msgstr ""
 
 #: assets/data/combat.json
@@ -10522,6 +10550,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Rimefang"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Rimefang rears up - the glass hall frosts over!"
 msgstr ""
 
 #: assets/data/combat.json
@@ -10753,6 +10785,10 @@ msgid "The Bone Abbot"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The Bone Abbot lifts its staff - the tombs give up their dead!"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The Bone Abbot raises its hand, and the floor answers."
 msgstr ""
 
@@ -10765,7 +10801,15 @@ msgid "The Drowned Knight"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The Drowned Knight draws his rusted sword - the bog rises with him!"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The Drowned Knight points, and the bog reaches for you!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The Hollow Captain raises Oskar's shield - \"Hold the line!\""
 msgstr ""
 
 #: assets/data/combat.json
@@ -10774,6 +10818,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "The Hollow King"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The Hollow King flings his hoard - it's raining gold!"
 msgstr ""
 
 #: assets/data/combat.json
@@ -10793,7 +10841,15 @@ msgid "The Seam Warden heaves itself up off a black ingot stamped with five mark
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The Seam Warden strikes the pillars - the roof is coming down!"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The Tidecaller heaves itself up off a ladle, a dented stewpot on its head for a crown. That's Tam's pot!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The Tidecaller swells - the tide floods the grotto!"
 msgstr ""
 
 #: assets/data/combat.json

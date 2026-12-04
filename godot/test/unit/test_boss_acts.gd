@@ -1,0 +1,402 @@
+extends GutTest
+## Bosses with a second act (PIX-624): at half its health every named
+## monster roars, where the boss bar is notched, and adds a move that fits
+## it; the Kings' Vault's five fight with moves no other has. Every one is
+## told (its marks on the ground, or its glow), has an answer (a step out of
+## its marks, a stun) and a sound of the game's own takes, and under Reduce
+## motion the roar shakes nothing.
+
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+const BossBarScript := preload("res://scripts/boss_bar.gd")
+const STUN := {"kind": "stun", "chance": 2.0, "turns": 2, "power": 0}
+const TILE := 16.0
+## Tells short enough to wait out here (a trail's last mark, a bolt's
+## flight on top).
+const TELL := 0.05
+const STRUCK_BY := 0.45
+const HERO := Vector2(12.5, 12.5) * TILE
+const VAULT := ["hollowmother", "grimshade", "bone_abbot", "ironheart", "hollow_king"]
+
+var _lent: Node
+var _kept := {}
+var _world: StubWorld
+
+
+class StubSkills extends SkillFx:
+	func impact(_on: Node2D, _alpha := 0.0) -> void:
+		pass
+
+
+class StubFx extends WorldFx:
+	## The health a drain gave back, each as it rose.
+	var healed: Array[int] = []
+
+	func _init() -> void:
+		skills = StubSkills.new()
+		add_child(skills)
+
+	func float_number(value: int, _at: Vector2, tone: Color, _crit := false, _on: Object = null) -> void:
+		if tone == EliteBrain.DRAINED:
+			healed.append(value)
+
+	func float_text(_text: String, _at: Vector2, _tone: Color, _big := false) -> void:
+		pass
+
+	func dust(_at: Vector2, _held := false) -> void:
+		pass
+
+	func appear(_enemy: Node) -> void:
+		pass
+
+
+## The rig's own shake, on a camera of its own that stands nowhere.
+class StubCamera extends CameraRig:
+	func _init() -> void:
+		camera = Camera2D.new()
+		add_child(camera)
+
+	func hit_stop(_seconds: float, _scale := 0.08) -> void:
+		pass
+
+
+class StubMessages extends Messages:
+	var lines: Array[String] = []
+
+	func log_line(line: String) -> void:
+		lines.append(line)
+
+	func log_now(line: String, _holds := Callable()) -> void:
+		lines.append(line)
+
+
+## Struck, the hero loses what the blow carried, as the save counts it.
+class StubHero extends "res://test/bare_hero.gd":
+	var hits := 0
+
+	func take_hit(damage: int, _from: Vector2, _inflicts: Variant = null, _grace := true) -> void:
+		hits += 1
+		GameState.hero.hp = maxi(1, GameState.hero.hp - damage)
+
+
+## What a call brings: counted, and nothing more.
+class Called extends Node:
+	var dying := false
+
+	func set_called(_on: bool) -> void:
+		pass
+
+	func plain() -> void:
+		pass
+
+	func notice() -> void:
+		pass
+
+
+class StubFoes extends Foes:
+	var called := 0
+
+	func fights_like_boss(_foe: Node) -> bool:
+		return false
+
+	func on_enemy_noticed(_foe: Node) -> void:
+		pass
+
+	func spawn_enemy(_species: String, _cell: Vector2i, _region := "", _spawn_id := "", _elite := false, _wild := true, _home := Vector2i(-1, -1), _lift := 0) -> Node:
+		called += 1
+		var one := Called.new()
+		add_child(one)
+		return one
+
+
+class StubWorld extends "res://test/bare_world.gd":
+	func _init() -> void:
+		fx = StubFx.new()
+		camera_rig = StubCamera.new()
+		messages = StubMessages.new()
+		foes = StubFoes.new()
+		# Telegraph lays its marks at this depth among the world's children.
+		for i in 4:
+			add_child(Node.new())
+		player = StubHero.new()
+		player.position = HERO
+		add_child(player)
+		map = MapData.new()
+		for x in 26:
+			for y in 26:
+				map.grid[Vector2i(x, y)] = "grass"
+
+
+func before_each() -> void:
+	_kept = {"hero": GameState.hero, "pack": GameState.pack, "motion": GameState.settings.reduce_motion}
+	_lent = GameStateScript.new()
+	_lent.new_game("Robin", "warrior")
+	GameState.hero = _lent.hero
+	GameState.pack = _lent.pack
+	GameState.settings.reduce_motion = false
+	_world = add_child_autofree(StubWorld.new())
+
+
+func after_each() -> void:
+	GameState.hero = _kept["hero"]
+	GameState.pack = _kept["pack"]
+	GameState.settings.reduce_motion = _kept["motion"]
+	_lent.free()
+
+
+## A named monster on the hunt, four cells off the hero, in `world` (the
+## test's own by default): the test steps its brain.
+func _named(named_id: String, world: StubWorld = null) -> Enemy:
+	world = _world if world == null else world
+	var foe := Enemy.new()
+	foe.world = world
+	foe.fighter = Hunts.fighter(named_id)
+	foe.position = HERO + Vector2(-4, 0) * TILE
+	world.add_child(foe)
+	foe.set_physics_process(false)
+	foe.brain.set_physics_process(false)
+	foe.enter(EnemyState.CHASE)
+	return foe
+
+
+func _brain(foe: Enemy) -> EliteBrain:
+	return foe.brain as EliteBrain
+
+
+func _share(foe: Enemy, share: float) -> void:
+	foe.fighter["hp"] = floori(int(foe.fighter["maxHp"]) * share)
+
+
+## `move` told quickly enough to wait out.
+func _quick(move: Dictionary) -> Dictionary:
+	var quick := move.duplicate(true)
+	quick["tell"] = TELL
+	if quick.has("step"):
+		quick["step"] = TELL
+	return quick
+
+
+## The moves a named monster makes new (PIX-624): its act's, and a Vault
+## guardian's own.
+func _new_moves(named_id: String) -> Array[Dictionary]:
+	var entry := Hunts.named(named_id)
+	var out: Array[Dictionary] = [entry["act"]["move"]]
+	if named_id in VAULT:
+		out.append(entry["move"])
+	return out
+
+
+## Tells `move` from the nearest the foe stands off the hero that it
+## reaches, from a cell up to six and a half; true if it did.
+func _tell(foe: Enemy, move: Dictionary) -> bool:
+	for steps in 12:
+		foe.position = HERO + Vector2(-(1.0 + steps * 0.5), 0) * TILE
+		if _brain(foe)._try(move):
+			return true
+	return false
+
+
+## The nearest spot a step or a roll off (three cells at most) that no mark
+## of `foe`'s covers, or INF: those on the ground, and those of a floor's
+## second colour still to come.
+func _clear_of(foe: Enemy, move: Dictionary) -> Vector2:
+	var shapes: Array[PackedVector2Array] = []
+	for mark: Node2D in _brain(foe).marks:
+		shapes.append((mark as Polygon2D).polygon)
+	if move["move"] == "tiles":
+		for each: Array in EliteBrain.marks_of(move, foe.position, HERO):
+			shapes.append(each[0])
+	for cells: float in [1.0, 1.5, 2.0, 2.5, 3.0]:
+		for i in 16:
+			var spot := HERO + Vector2.RIGHT.rotated(TAU * i / 16.0) * cells * TILE
+			if shapes.all(func(shape: PackedVector2Array) -> bool: return not Geometry2D.is_point_in_polygon(spot, shape)):
+				return spot
+	return Vector2.INF
+
+
+func _heard(event: String) -> bool:
+	var own: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/audio.json"))["events"]
+	var paid: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/audio/paid.json"))["events"]
+	return own.has(event) and (not (own[event]["takes"] as Array).is_empty() or paid.has(event))
+
+
+func test_every_named_monster_has_an_act_that_fits_it() -> void:
+	var vault_moves: Array[String] = []
+	for named_id: String in VAULT:
+		vault_moves.append(String(Hunts.named(named_id)["move"]["move"]))
+	for entry in Hunts.all():
+		var act: Dictionary = entry.get("act", {})
+		assert_false(act.is_empty(), "%s has a second act" % entry["id"])
+		assert_string_contains(String(act["roar"]), String(entry["name"]), "%s roars its own name" % entry["id"])
+		assert_gt(EliteBrain.ACT_AT, float(entry.get("yieldsAt", 0.0)), "%s acts before it would stand down" % entry["id"])
+		var move: Dictionary = act["move"]
+		assert_true(_heard(String(move["sound"])), "%s's act is heard: %s" % [entry["id"], move["sound"]])
+		if move.has("tell"):
+			assert_gte(float(move["tell"]), 0.55, "%s's act gives time to step away" % entry["id"])
+		# The Vault's own are no one else's (PIX-624: Grimshade grasped as the
+		# Drowned Knight did, the Bone Abbot called as Greymaw).
+		if entry["id"] not in VAULT:
+			assert_false(String(entry["move"]["move"]) in vault_moves, "%s's move is not a guardian's" % entry["id"])
+			assert_false(String(move["move"]) in vault_moves, "%s's act is not a guardian's move" % entry["id"])
+	for named_id: String in VAULT:
+		var own: Dictionary = Hunts.named(named_id)["move"]
+		assert_eq(vault_moves.count(String(own["move"])), 1, "%s's %s is its own" % [named_id, own["move"]])
+		assert_true(_heard(String(own["sound"])), "%s's own move is heard" % named_id)
+
+
+func test_at_half_its_health_each_roars_once_and_adds_its_move() -> void:
+	for entry in Hunts.all():
+		var foe := _named(entry["id"])
+		var brain := _brain(foe)
+		var before := brain.moves.size()
+		_share(foe, EliteBrain.ACT_AT + 0.02)
+		brain._check_act()
+		assert_false(brain.acted, "%s: not above half" % entry["id"])
+		_share(foe, EliteBrain.ACT_AT)
+		brain._check_act()
+		brain._check_act()
+		assert_true(brain.acted, "%s: at half" % entry["id"])
+		assert_eq(brain.moves.size(), before + 1, "%s: one move more, once" % entry["id"])
+		assert_eq(brain.moves[-1]["move"], entry["act"]["move"], "%s: its act's" % entry["id"])
+		assert_eq((_world.messages as StubMessages).lines.count(String(entry["act"]["roar"])), 1, "%s: roared once" % entry["id"])
+		assert_gt((_world.camera_rig as CameraRig)._shake_left, 0.0, "%s: the roar shakes the view" % entry["id"])
+		(_world.camera_rig as CameraRig)._shake_left = 0.0
+		foe.free()
+
+
+func test_under_reduce_motion_the_act_comes_with_no_shake() -> void:
+	GameState.settings.reduce_motion = true
+	for entry in Hunts.all():
+		var foe := _named(entry["id"])
+		_share(foe, EliteBrain.ACT_AT - 0.1)
+		_brain(foe)._check_act()
+		assert_true(_brain(foe).acted, "%s: its act still comes" % entry["id"])
+		assert_true(String(entry["act"]["roar"]) in (_world.messages as StubMessages).lines, "%s: and is roared" % entry["id"])
+		assert_eq((_world.camera_rig as CameraRig)._shake_left, 0.0, "%s: the view holds still" % entry["id"])
+		foe.free()
+	# Nor do the marks that land shake it.
+	var foe := _named("seam_warden")
+	assert_true(_tell(foe, _quick(Hunts.named("seam_warden")["act"]["move"])))
+	await wait_seconds(STRUCK_BY)
+	assert_gt((_world.player as StubHero).hits, 0, "the roof came down")
+	assert_eq((_world.camera_rig as CameraRig)._shake_left, 0.0, "and the view held still")
+
+
+## Each new move told where the hero stands: a hero who stays is struck, one
+## who steps to the nearest spot it leaves clear is not, and a stun breaks
+## it. A call has its glow for a tell, and a stun for its answer. Each each
+## in a world of its own, all waited out together.
+func test_each_new_move_is_told_and_answered() -> void:
+	var stood: Array[Array] = []
+	var stepped: Array[Array] = []
+	var stunned: Array[Array] = []
+	for entry in Hunts.all():
+		for move in _new_moves(entry["id"]):
+			var who := "%s's %s" % [entry["id"], move["move"]]
+			var quick := _quick(move)
+			var calls: bool = move["move"] == "howl"
+			var world: StubWorld = add_child_autofree(StubWorld.new())
+			var foe := _named(entry["id"], world)
+			assert_true(_tell(foe, quick), who + ": told within its reach")
+			assert_eq(foe.state, EnemyState.CAST, who + ": it stands to tell it")
+			assert_eq(_brain(foe).telling, String(move["move"]), who + ": named as it is told")
+			assert_true(calls or not _brain(foe).marks.is_empty(), who + ": its marks on the ground")
+			stood.append([who, world, foe, int(move.get("count", 0)) if calls else 0])
+			if not calls:
+				world = add_child_autofree(StubWorld.new())
+				foe = _named(entry["id"], world)
+				assert_true(_tell(foe, quick))
+				var clear := _clear_of(foe, quick)
+				assert_ne(clear, Vector2.INF, who + ": a step or a roll leaves it")
+				world.player.position = clear
+				stepped.append([who, world])
+			world = add_child_autofree(StubWorld.new())
+			foe = _named(entry["id"], world)
+			assert_true(_tell(foe, quick))
+			foe.take_hit(1, foe.position + Vector2.LEFT, STUN)
+			assert_ne(foe.state, EnemyState.CAST, who + ": a stun breaks it")
+			stunned.append([who, world])
+	await wait_seconds(STRUCK_BY)
+	for each in stood:
+		var world: StubWorld = each[1]
+		if int(each[3]) > 0:
+			assert_eq((world.foes as StubFoes).called, int(each[3]), "%s: the floor answers" % each[0])
+		else:
+			assert_gt((world.player as StubHero).hits, 0, "%s: a hero who stays is struck" % each[0])
+		assert_ne((each[2] as Enemy).state, EnemyState.CAST, "%s: then it moves again" % each[0])
+	for each in stepped:
+		assert_eq(((each[1] as StubWorld).player as StubHero).hits, 0, "%s: a hero who steps clear is spared" % each[0])
+	for each in stunned:
+		var world: StubWorld = each[1]
+		assert_eq((world.player as StubHero).hits, 0, "%s: nothing lands" % each[0])
+		assert_eq((world.foes as StubFoes).called, 0, "%s: nothing comes" % each[0])
+
+
+## The Hollow King's floor (tiles): the hero's square strikes first, the
+## others a beat later. Stepping off and back onto the square that just
+## struck spares them; staying on the second one does not.
+func test_the_kings_floor_is_answered_by_stepping_back() -> void:
+	var tiles: Dictionary = Hunts.named("hollow_king")["move"].duplicate()
+	tiles["tell"] = 0.1
+	tiles["step"] = 0.3
+	var hero := _world.player as StubHero
+	var foe := _named("hollow_king")
+	assert_true(_tell(foe, tiles))
+	assert_eq(_brain(foe).marks.size(), 13, "the hero's colour marked first, alone")
+	hero.position = HERO + Vector2(TILE, 0)
+	await wait_seconds(0.2)
+	assert_eq(_brain(foe).marks.size(), 25, "the other marked as it struck")
+	assert_eq(hero.hits, 0, "off the first square as it struck")
+	hero.position = HERO
+	await wait_seconds(0.4)
+	assert_eq(hero.hits, 0, "and back on it as the others struck")
+	foe.free()
+	foe = _named("hollow_king")
+	assert_true(_tell(foe, tiles))
+	hero.position = HERO + Vector2(TILE, 0)
+	await wait_seconds(0.6)
+	assert_eq(hero.hits, 1, "one who stays on the second square is struck")
+
+
+## Hollowmother's drain: what it takes from the hero, she gets back.
+func test_hollowmothers_drain_heals_her_by_what_it_took() -> void:
+	var foe := _named("hollowmother")
+	_share(foe, 0.4)
+	var was := int(foe.fighter["hp"])
+	var hero_was: int = GameState.hero.hp
+	assert_true(_tell(foe, _quick(Hunts.named("hollowmother")["move"])))
+	await wait_seconds(STRUCK_BY)
+	var took: int = hero_was - GameState.hero.hp
+	assert_gt(took, 0, "the hero was struck")
+	assert_eq(int(foe.fighter["hp"]), was + took, "she drank what she took")
+	assert_eq((_world.fx as StubFx).healed, [took] as Array[int], "and it rose over her in green")
+
+
+## Overlapping marks strike once: a hero in two of a rain's circles is
+## struck once.
+func test_overlapping_marks_strike_once() -> void:
+	var rain: Dictionary = _quick(Hunts.named("hollow_king")["act"]["move"])
+	rain["spread"] = 0.0
+	var foe := _named("hollow_king")
+	assert_true(_tell(foe, rain))
+	await wait_seconds(STRUCK_BY)
+	assert_eq((_world.player as StubHero).hits, 1)
+
+
+## The boss bar's notch at half shows the act coming; a boss's phases keep
+## theirs.
+func test_the_boss_bar_is_notched_where_the_act_begins() -> void:
+	var bar: BossBar = BossBarScript.new()
+	add_child_autofree(bar)
+	var foe := _named("greymaw")
+	bar.follow(foe)
+	var shown := bar.notches.filter(func(notch: ColorRect) -> bool: return notch.visible)
+	assert_eq(shown.size(), 1, "one notch")
+	assert_eq((shown[0] as ColorRect).position.x, bar.inset.x + BossBar._width(EliteBrain.ACT_AT), "at half")
+	foe.free()
+	var dragon := Enemy.new()
+	dragon.world = _world
+	dragon.fighter = Bestiary.spawn("dragon")
+	bar.follow(dragon)
+	var phases := bar.notches.filter(func(notch: ColorRect) -> bool: return notch.visible)
+	assert_eq(phases.size(), BossBrain.PHASES.size(), "a boss's phases, not an act")
+	dragon.free()

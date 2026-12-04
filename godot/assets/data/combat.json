@@ -5166,6 +5166,21 @@
         "count": 2,
         "max": 2
       },
+      "act": {
+        "roar": "Old Greymaw bristles from nose to tail - now it springs!",
+        "move": {
+          "move": "leap",
+          "every": 7.0,
+          "tell": 0.8,
+          "range": [
+            2.0,
+            6.5
+          ],
+          "radius": 1.5,
+          "power": 0.9,
+          "sound": "wolf_attack"
+        }
+      },
       "where": "the south-east corner of the Whispering Forest",
       "notice": "A grey wolf as big as a pony has taken three sheep from the forest farms, and a shepherd's boot with the shepherd still in it. The old ones call it Greymaw. It howls and the forest answers.",
       "seen": "Old Greymaw lifts its head and howls!",
@@ -5212,6 +5227,22 @@
           "power": 0
         }
       },
+      "act": {
+        "roar": "The Drowned Knight draws his rusted sword - the bog rises with him!",
+        "move": {
+          "move": "cleave",
+          "every": 7.0,
+          "tell": 0.8,
+          "range": [
+            0,
+            1.6
+          ],
+          "length": 1.75,
+          "width": 3.4,
+          "power": 0.8,
+          "sound": "knight_attack"
+        }
+      },
       "where": "the drowned road at the south of the Sunken Marsh",
       "notice": "A knight in rusted mail walks the drowned road at the bottom of the marsh. He was buried in the bog a hundred years ago and has not noticed. The hands of the bog come up where he points.",
       "seen": "The Drowned Knight points, and the bog reaches for you!",
@@ -5254,6 +5285,23 @@
         "speed": 120,
         "power": 0.9
       },
+      "act": {
+        "roar": "Cinderjaw beats its wings - the hollow rains fire!",
+        "move": {
+          "move": "rain",
+          "every": 9.0,
+          "tell": 1.1,
+          "range": [
+            0,
+            7.0
+          ],
+          "count": 4,
+          "radius": 1.2,
+          "spread": 3.0,
+          "power": 0.4,
+          "sound": "dragon_embers"
+        }
+      },
       "where": "the scorched hollow in the Ash Fields' south-east",
       "notice": "Fafnyr's last brood-wyrm still nests on the high ash. It spits fire three ways at once and the caravans have stopped coming over the ridge.",
       "seen": "Cinderjaw screams and the air fills with fire!",
@@ -5294,6 +5342,21 @@
         "radius": 1.7,
         "power": 1.6
       },
+      "act": {
+        "roar": "Mossback stands up straight - the whole glade shakes!",
+        "move": {
+          "move": "stamp",
+          "every": 7.5,
+          "tell": 0.9,
+          "range": [
+            0,
+            2.5
+          ],
+          "radius": 2.6,
+          "power": 0.9,
+          "sound": "troll_attack"
+        }
+      },
       "where": "the walled glade at the heart of the Deepwood",
       "notice": "A troll so old that moss grows on its back sleeps in the walled glade of the Deepwood. When it wakes it throws the glade's stones at whoever woke it.",
       "seen": "Mossback wakes and tears a stone from the wall!",
@@ -5333,6 +5396,22 @@
         ],
         "radius": 1.6,
         "power": 1.4
+      },
+      "act": {
+        "roar": "Grandmother Gulp yawns - and her tongue keeps coming!",
+        "move": {
+          "move": "cleave",
+          "every": 6.0,
+          "tell": 0.75,
+          "range": [
+            1.5,
+            5.5
+          ],
+          "length": 6.0,
+          "width": 1.2,
+          "power": 1.1,
+          "sound": "mimic_attack"
+        }
       },
       "where": "the west bank of the Mirefen",
       "notice": "The mother of every mimic in the fen sits on the west bank looking like a treasure chest the size of a cart. She leaps. Bring a friend you don't like.",
@@ -5378,6 +5457,23 @@
         "count": 2,
         "max": 3
       },
+      "act": {
+        "roar": "The Tidecaller swells - the tide floods the grotto!",
+        "move": {
+          "move": "rain",
+          "every": 7.0,
+          "tell": 1.0,
+          "range": [
+            0,
+            7.0
+          ],
+          "count": 5,
+          "radius": 1.0,
+          "spread": 3.0,
+          "power": 0.6,
+          "sound": "slime_attack"
+        }
+      },
       "where": "the grotto three floors down the sea cave",
       "notice": "",
       "seen": "The Tidecaller heaves itself up off a ladle, a dented stewpot on its head for a crown. That's Tam's pot!"
@@ -5417,6 +5513,23 @@
         "radius": 1.6,
         "power": 1.5
       },
+      "act": {
+        "roar": "The Seam Warden strikes the pillars - the roof is coming down!",
+        "move": {
+          "move": "rain",
+          "every": 6.5,
+          "tell": 1.1,
+          "range": [
+            0,
+            7.0
+          ],
+          "count": 3,
+          "radius": 1.5,
+          "spread": 2.5,
+          "power": 1.1,
+          "sound": "rumble"
+        }
+      },
       "where": "the Black Seam, three floors down the Blackiron shafts",
       "notice": "",
       "seen": "The Seam Warden heaves itself up off a black ingot stamped with five marks. It has been keeping it warm since spring."
@@ -5455,6 +5568,22 @@
         ],
         "radius": 1.5,
         "power": 1.3
+      },
+      "act": {
+        "roar": "The Hollow Captain raises Oskar's shield - \"Hold the line!\"",
+        "move": {
+          "move": "lunge",
+          "every": 6.0,
+          "tell": 0.6,
+          "range": [
+            1.5,
+            4.5
+          ],
+          "length": 6.0,
+          "width": 1.6,
+          "power": 0.8,
+          "sound": "knight_attack"
+        }
       },
       "where": "the Captain's Hall, three floors down the Greyhold cellars",
       "notice": "",
@@ -5513,6 +5642,22 @@
           1.6
         ]
       },
+      "act": {
+        "roar": "Rimefang rears up - the glass hall frosts over!",
+        "move": {
+          "move": "cleave",
+          "every": 7.5,
+          "tell": 0.9,
+          "range": [
+            0,
+            6.0
+          ],
+          "length": 7.0,
+          "width": 2.2,
+          "power": 0.9,
+          "sound": "cast_ice"
+        }
+      },
       "where": "the glass hall, three floors down the ice cave",
       "notice": "",
       "seen": "Rimefang uncoils from a brass lantern, the only warm thing down here, and the air turns to needles. It was never guarding it. It was only ever cold."
@@ -5543,20 +5688,39 @@
         1.2
       ],
       "move": {
-        "move": "grasp",
+        "move": "trail",
         "every": 6.0,
-        "tell": 0.85,
+        "tell": 0.7,
+        "step": 0.12,
         "range": [
-          0,
-          6.0
+          1.5,
+          7.0
         ],
-        "radius": 1.4,
-        "power": 0.9,
-        "inflicts": {
-          "kind": "stun",
-          "chance": 1.0,
-          "turns": 1,
-          "power": 0
+        "count": 5,
+        "gap": 1.6,
+        "radius": 0.8,
+        "power": 1.0,
+        "sound": "cast_dark"
+      },
+      "act": {
+        "roar": "Grimshade swells to fill the room - the shadows reach for you!",
+        "move": {
+          "move": "grasp",
+          "every": 6.0,
+          "tell": 0.85,
+          "range": [
+            0,
+            6.0
+          ],
+          "radius": 1.4,
+          "power": 0.9,
+          "inflicts": {
+            "kind": "stun",
+            "chance": 1.0,
+            "turns": 1,
+            "power": 0
+          },
+          "sound": "ghost_attack"
         }
       },
       "where": "the old kings' strongroom, two floors down the Kings' Vault",
@@ -5590,17 +5754,33 @@
         1.0
       ],
       "move": {
-        "move": "howl",
-        "every": 8.0,
-        "tell": 0.6,
+        "move": "ring",
+        "every": 7.0,
+        "tell": 1.0,
         "range": [
-          0,
-          7.0
+          2.0,
+          5.0
         ],
-        "monsterId": "skeleton",
-        "says": "%s raises its hand - the floor answers!",
-        "count": 2,
-        "max": 3
+        "radius": 1.0,
+        "power": 1.1,
+        "sound": "bell_ring"
+      },
+      "act": {
+        "roar": "The Bone Abbot lifts its staff - the tombs give up their dead!",
+        "move": {
+          "move": "howl",
+          "every": 10.0,
+          "tell": 0.6,
+          "range": [
+            0,
+            7.0
+          ],
+          "monsterId": "skeleton",
+          "says": "%s raises its hand - the floor answers!",
+          "count": 2,
+          "max": 2,
+          "sound": "skeleton_attack"
+        }
       },
       "where": "the tombs of the kings, three floors down the Kings' Vault",
       "notice": "",
@@ -5633,15 +5813,31 @@
         1.15
       ],
       "move": {
-        "move": "leap",
-        "every": 5.0,
-        "tell": 0.8,
+        "move": "drain",
+        "every": 6.5,
+        "tell": 0.85,
         "range": [
-          2.0,
+          0,
           6.5
         ],
-        "radius": 1.7,
-        "power": 1.5
+        "radius": 1.5,
+        "power": 0.8,
+        "sound": "cast_vampiric"
+      },
+      "act": {
+        "roar": "Hollowmother drops to all fours - she'll run you down!",
+        "move": {
+          "move": "leap",
+          "every": 5.0,
+          "tell": 0.8,
+          "range": [
+            2.0,
+            6.5
+          ],
+          "radius": 1.7,
+          "power": 1.5,
+          "sound": "wendigo_attack"
+        }
       },
       "where": "the foot of the Kings' Vault's stair, one floor under the summit",
       "notice": "",
@@ -5674,17 +5870,35 @@
         0.7
       ],
       "move": {
-        "move": "firefan",
-        "every": 5.0,
-        "tell": 0.55,
+        "move": "cross",
+        "every": 7.5,
+        "tell": 0.8,
         "range": [
-          0.0,
-          7.0
+          0,
+          5.5
         ],
         "count": 4,
-        "spread": 0.3,
-        "speed": 130,
-        "power": 1.0
+        "length": 7.0,
+        "width": 1.4,
+        "power": 0.6,
+        "sound": "cast_fire"
+      },
+      "act": {
+        "roar": "Ironheart's furnace glows white - it spits fire!",
+        "move": {
+          "move": "firefan",
+          "every": 7.0,
+          "tell": 0.55,
+          "range": [
+            0.0,
+            7.0
+          ],
+          "count": 4,
+          "spread": 0.3,
+          "speed": 130,
+          "power": 0.6,
+          "sound": "demon_attack"
+        }
       },
       "where": "the kings' armoury, four floors down the Kings' Vault",
       "notice": "",
@@ -5716,20 +5930,33 @@
         0.62
       ],
       "move": {
-        "move": "grasp",
-        "every": 5.5,
-        "tell": 0.8,
+        "move": "tiles",
+        "every": 7.0,
+        "tell": 1.0,
+        "step": 0.8,
         "range": [
           0,
-          6.5
+          7.0
         ],
-        "radius": 1.5,
-        "power": 1.0,
-        "inflicts": {
-          "kind": "stun",
-          "chance": 1.0,
-          "turns": 1,
-          "power": 0
+        "size": 5,
+        "power": 0.8,
+        "sound": "strike"
+      },
+      "act": {
+        "roar": "The Hollow King flings his hoard - it's raining gold!",
+        "move": {
+          "move": "rain",
+          "every": 7.0,
+          "tell": 1.0,
+          "range": [
+            0,
+            7.0
+          ],
+          "count": 6,
+          "radius": 0.9,
+          "spread": 3.0,
+          "power": 0.5,
+          "sound": "coin_gain"
         }
       },
       "where": "the hoard at the bottom of the Kings' Vault",

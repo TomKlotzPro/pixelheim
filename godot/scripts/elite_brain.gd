@@ -8,12 +8,20 @@ extends Node
 ## has its family's trick and one of its own besides: Greymaw howls up
 ## wolves, the Drowned Knight's bog grasps and holds, Cinderjaw spits fire
 ## three ways, Mossback throws a stone, Grandmother Gulp leaps at you.
+## At half its health a named monster has a second act (PIX-624): it roars,
+## as a boss's new phase is (BossBrain), and adds its act's move; the Kings'
+## Vault's five fight with moves no other has (marks_of).
 ## combat.json's "eliteMoves" and "named" hold the numbers; the enemy it
 ## rides on (its parent) does the walking and biting in between.
 
 const TILE := 16.0
 ## After any move, the others wait at least this long: never two at once.
 const BREATHER := 1.0
+## The share of its health where a named monster's second act begins: the
+## boss bar's notch (PIX-624).
+const ACT_AT := 0.5
+## A drained hero's health rising over the foe that took it: a heal's green.
+const DRAINED := Color(0.5, 1, 0.6)
 
 var enemy: Enemy
 var world: Node2D
@@ -29,6 +37,14 @@ var _glow: Tween
 ## cast (PlayBridge.mode_of, PIX-485).
 var telling := ""
 var _shine: Tween
+## Marks of the move told now still to strike; at none the foe moves again.
+var pending := 0
+## Whether its second act has begun (the report's `act`).
+var acted := false
+## When one of its marks last struck the hero (GameClock seconds).
+var _struck_at := -1.0
+## Marks of the cast told now still to be laid (a floor's second colour).
+var _later: Array[Tween] = []
 
 
 func _ready() -> void:
@@ -52,6 +68,7 @@ func _physics_process(delta: float) -> void:
 	# Stunned, it tries no trick (PIX-186).
 	if enemy.dying or enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned():
 		return
+	_check_act()
 	for slot in moves:
 		slot["cooldown"] -= delta
 	for slot in moves:
@@ -60,6 +77,27 @@ func _physics_process(delta: float) -> void:
 			for other in moves:
 				other["cooldown"] = maxf(other["cooldown"], BREATHER)
 			return
+
+
+## Half its health gone (PIX-624): a roar in the log, a roar heard, the
+## camera shaken (never under Reduce motion: CameraRig.shake) and its act's
+## move added.
+func _check_act() -> void:
+	if acted or not act_due(enemy.named, float(enemy.fighter["hp"]) / maxf(1.0, float(enemy.fighter["maxHp"]))):
+		return
+	acted = true
+	var act: Dictionary = enemy.named["act"]
+	# Its words wait their turn, always read (BossBrain's, PIX-476).
+	world.messages.log_line(String(act["roar"]))
+	Sound.play("boss_phase")
+	world.camera_rig.shake(6.0, 0.5)
+	moves.append({"move": act["move"], "cooldown": BREATHER})
+
+
+## Whether a named monster (`named`, Hunts.named) at `share` of its health
+## is in its second act.
+static func act_due(named: Dictionary, share: float) -> bool:
+	return named.has("act") and share <= ACT_AT
 
 
 ## Uses `move` if the hero is in its reach; true when it did.
@@ -73,6 +111,9 @@ func _try(move: Dictionary) -> bool:
 		return false
 	if world.harness:
 		print("[elite] %s %s at %.1f tiles" % [enemy.fighter["id"], move["move"], tiles])
+	# An act's or a Vault guardian's move is heard as it is told (PIX-624).
+	if move.has("sound"):
+		Sound.play(String(move["sound"]))
 	match String(move["move"]):
 		"lunge":
 			var length := minf(float(move["length"]), tiles + 1.0) * TILE
@@ -103,6 +144,8 @@ func _try(move: Dictionary) -> bool:
 			_tell(move, Telegraph.circle(hero, float(move["radius"]) * TILE), "leap")
 		"howl":
 			_flash(move, func() -> void: _howl(move))
+		"rain", "trail", "ring", "cross", "drain", "tiles":
+			_tell_all(move, marks_of(move, at, hero), "")
 	return true
 
 
@@ -126,17 +169,85 @@ static func cleave_band(move: Dictionary, at: Vector2, hero: Vector2, beyond := 
 	return Telegraph.band(at, hero, float(move["length"]) * TILE + beyond, float(move["width"]) * TILE)
 
 
+## The marks of a move told by several (PIX-624) for a foe at `at` and a
+## hero at `hero`, each [shape, seconds it is told, seconds before it is
+## marked], and the answer:
+## rain - circles round the hero, the first on them: step into a gap;
+## trail - circles from the foe out past the hero, each a beat after the
+##   last: step aside;
+## ring - circles round the foe through the hero: step in close, or stand off;
+## cross - bands out of the foe, the first at the hero: stand between them;
+## drain - a circle on the hero, and what it takes heals the foe: step out;
+## tiles - the cells round the hero in a checker, the hero's colour first and
+##   the other a beat later: step onto one that has just struck.
+static func marks_of(move: Dictionary, at: Vector2, hero: Vector2) -> Array:
+	var tell := float(move["tell"])
+	var ahead := (hero - at).normalized() if hero != at else Vector2.DOWN
+	var out := []
+	match String(move["move"]):
+		"rain":
+			for i in int(move["count"]):
+				var spot := hero if i == 0 else hero + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * float(move["spread"]) * TILE
+				out.append([Telegraph.circle(spot, float(move["radius"]) * TILE), tell, 0.0])
+		"trail":
+			for i in int(move["count"]):
+				out.append([Telegraph.circle(at + ahead * float(move["gap"]) * TILE * (i + 1), float(move["radius"]) * TILE), tell + float(move["step"]) * i, 0.0])
+		"ring":
+			# Round through where the hero stands, the circles close enough
+			# to leave no gap.
+			var radius := float(move["radius"]) * TILE
+			var count := ceili(TAU * at.distance_to(hero) / (radius * 1.8))
+			for i in count:
+				out.append([Telegraph.circle(at + ahead.rotated(TAU * i / count) * at.distance_to(hero), radius), tell, 0.0])
+		"cross":
+			for i in int(move["count"]):
+				out.append([Telegraph.band(at, at + ahead.rotated(TAU * i / float(move["count"])), float(move["length"]) * TILE, float(move["width"]) * TILE), tell, 0.0])
+		"drain":
+			out.append([Telegraph.circle(hero, float(move["radius"]) * TILE), tell, 0.0])
+		"tiles":
+			var middle := Vector2i((hero / TILE).floor())
+			var half := int(move["size"]) / 2
+			for x in range(-half, half + 1):
+				for y in range(-half, half + 1):
+					# A pixel in from the cell's edges, so each square reads apart.
+					var corner := Vector2(middle + Vector2i(x, y)) * TILE
+					var square := PackedVector2Array([corner + Vector2(1, 1), corner + Vector2(TILE - 1, 1), corner + Vector2(TILE - 1, TILE - 1), corner + Vector2(1, TILE - 1)])
+					# The other colour is marked only as the first strikes: all
+					# at once, the order didn't read.
+					var first := posmod(x + y, 2) == 0
+					out.append([square, tell if first else float(move["step"]), 0.0 if first else tell])
+	return out
+
+
 ## Stands still while its mark pulses, then strikes it; a lunge first leaps
 ## to the mark's far end, a leap to beside its middle.
 func _tell(move: Dictionary, shape: PackedVector2Array, jump: String) -> void:
+	_tell_all(move, [[shape, float(move["tell"]), 0.0]], jump)
+
+
+## Stands still while its marks ([shape, seconds it pulses, seconds before it
+## is marked], marks_of) pulse, each striking in its time; it moves again
+## once the last has.
+func _tell_all(move: Dictionary, told: Array, jump: String) -> void:
 	enemy.begin_cast()
 	telling = String(move.get("move", ""))
-	_keep(Telegraph.mark(world, shape, float(move["tell"]), _strike.bind(move, jump)))
+	pending = told.size()
+	_later.clear()
+	for each: Array in told:
+		if float(each[2]) <= 0.0:
+			_keep(Telegraph.mark(world, each[0], float(each[1]), _strike.bind(move, jump)))
+			continue
+		# Bound to the brain: gone with it, and a stun kills it (interrupt).
+		var later := create_tween()
+		later.tween_interval(float(each[2]))
+		later.tween_callback(func() -> void: _keep(Telegraph.mark(world, each[0], float(each[1]), _strike.bind(move, jump))))
+		_later.append(later)
 
 
 func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 	if not is_instance_valid(enemy) or enemy.dying:
 		return
+	pending -= 1
 	if jump != "":
 		var mid := Vector2.ZERO
 		for point in shape:
@@ -151,16 +262,27 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 		if world.map.is_walkable(cell) and Packs.can_see(world.map, from, cell):
 			var hop := enemy.create_tween()
 			hop.tween_property(enemy, "global_position", land, 0.14 if jump == "lunge" else 0.22).set_trans(Tween.TRANS_QUAD)
-	if String(move["move"]) in ["boulder", "leap", "grasp"]:
+	if String(move["move"]) in ["boulder", "leap", "grasp", "rain", "trail", "ring"]:
 		var mid := Vector2.ZERO
 		for point in shape:
 			mid += point
 		world.fx.dust(mid / shape.size())
 		world.camera_rig.shake(2.5, 0.15)
-	if Telegraph.catches(world, shape):
+	# One blow a moment however many of its marks overlap where the hero
+	# stands (a rain's circles, a ring's).
+	if Telegraph.catches(world, shape) and GameClock.seconds() != _struck_at:
+		_struck_at = GameClock.seconds()
 		var damage := roundi(Bestiary.monster_attack_damage(enemy.fighter, GameState.hero, GameState.pack, GameState.roll) * float(move["power"]))
+		var was: int = GameState.hero.hp
 		world.player.take_hit(damage, enemy.global_position, move.get("inflicts", enemy.fighter.get("inflicts")))
-	enemy.end_cast()
+		# A drain heals the foe by what it took (PIX-624): nothing when a roll
+		# or a ward took the blow.
+		var took: int = was - GameState.hero.hp
+		if String(move["move"]) == "drain" and took > 0:
+			enemy.fighter["hp"] = mini(int(enemy.fighter["maxHp"]), int(enemy.fighter["hp"]) + took)
+			world.fx.float_number(took, enemy.global_position + Vector2(0, -18), DRAINED, false, enemy)
+	if pending <= 0:
+		enemy.end_cast()
 
 
 ## A guard raised for a moment: blows mostly glance off (enemy.take_hit).
@@ -202,6 +324,12 @@ func interrupt() -> bool:
 	var broke := false
 	for shown: Variant in marks:
 		broke = Telegraph.cancel(shown) or broke
+	for later in _later:
+		if later.is_running():
+			later.kill()
+			broke = true
+	_later.clear()
+	pending = 0
 	if _glow != null and _glow.is_running():
 		_glow.kill()
 		enemy.sprite.modulate = Color.WHITE

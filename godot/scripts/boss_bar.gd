@@ -5,7 +5,9 @@ extends Control
 ## named monster - hunts the hero. Its name over a long health bar; what a
 ## blow takes stays a moment as a pale ghost before it drains, so a big hit
 ## reads as one. A boss's bar is notched where its next phase begins (the
-## shares BossBrain roars at). It fades once the foe falls or gives up.
+## shares BossBrain roars at), a named monster's at half, where its second
+## act does (EliteBrain.ACT_AT, PIX-624). It fades once the foe falls or
+## gives up.
 
 const SIZE := Vector2(420, 12)
 ## How long a blow's ghost holds before it drains, and how fast it drains
@@ -62,7 +64,8 @@ func _ready() -> void:
 	shine.color = SHINE
 	shine.size = Vector2(fill.size.x, 2)
 	fill.add_child(shine)
-	for at: float in BossBrain.PHASES:
+	# A boss's phases, then a named monster's act.
+	for at: float in BossBrain.PHASES + [EliteBrain.ACT_AT]:
 		var notch := ColorRect.new()
 		notch.color = UiStyle.NIGHT
 		# Through the drawn outline; inside the kit's frame.
@@ -119,8 +122,9 @@ func follow(enemy: Node) -> void:
 	target = enemy
 	name_label.text = enemy.fighter["name"]
 	var phased: bool = not Bestiary.boss_pattern(enemy.fighter["id"]).is_empty()
-	for notch in notches:
-		notch.visible = phased
+	var acts: bool = Hunts.named(String(enemy.fighter.get("named", ""))).has("act")
+	for i in notches.size():
+		notches[i].visible = phased if i < BossBrain.PHASES.size() else acts
 	share = _health()
 	ghost_share = share
 	hold = 0.0

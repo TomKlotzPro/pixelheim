@@ -5,8 +5,8 @@ extends GutTest
 ## named monster killed stays dead in the save.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
-## The moves elite_brain.gd knows.
-const MOVES := ["lunge", "cleave", "stamp", "guard", "firebolt", "howl", "grasp", "boulder", "leap", "firefan"]
+## The moves elite_brain.gd knows (PIX-624: and those told by many marks).
+const MOVES := ["lunge", "cleave", "stamp", "guard", "firebolt", "howl", "grasp", "boulder", "leap", "firefan", "rain", "trail", "ring", "cross", "drain", "tiles"]
 
 
 ## The bounty board's own out in the Reach: a chapter's boss (the
@@ -60,6 +60,7 @@ func test_each_is_its_kind_grown_with_a_move_and_a_drop_of_its_own() -> void:
 		assert_gt(int(entry["maxHp"]), int(kind["maxHp"]) * 3, "%s outlasts three of its kind" % entry["id"])
 		assert_gt(int(entry["attack"]), int(kind["attack"]), "%s hits harder" % entry["id"])
 		assert_has(MOVES, String(entry["move"]["move"]), "%s's move is known" % entry["id"])
+		assert_has(MOVES, String(entry["act"]["move"]["move"]), "%s's act's is too" % entry["id"])
 		var drop := Catalog.item(entry["drop"])
 		assert_true(drop.has("slot"), "%s drops gear" % entry["id"])
 		assert_string_contains(String(drop["description"]), "Hunted, never sold")
@@ -71,18 +72,19 @@ func test_each_is_its_kind_grown_with_a_move_and_a_drop_of_its_own() -> void:
 
 
 ## PIX-609: every caller said Greymaw's line, so the Tidecaller's slimes in
-## the sea cave came as « the forest answers! ».
+## the sea cave came as « the forest answers! ». A call in a second act
+## (PIX-624: the Bone Abbot's) counts too.
 func test_each_caller_calls_in_words_of_its_own() -> void:
 	var said := {}
 	for entry in Hunts.all():
-		var move: Dictionary = entry["move"]
-		if move["move"] != "howl":
-			continue
-		var line := String(move.get("says", ""))
-		assert_eq(line.count("%s"), 1, "%s's call names it, once" % entry["id"])
-		assert_false(said.has(line), "%s's call is its own" % entry["id"])
-		said[line] = entry["id"]
-		assert_eq(line.contains("forest"), move["monsterId"] == "wolf", "%s: only wolves are the forest's" % entry["id"])
+		for move: Dictionary in [entry["move"], entry["act"]["move"]]:
+			if move["move"] != "howl":
+				continue
+			var line := String(move.get("says", ""))
+			assert_eq(line.count("%s"), 1, "%s's call names it, once" % entry["id"])
+			assert_false(said.has(line), "%s's call is its own" % entry["id"])
+			said[line] = entry["id"]
+			assert_eq(line.contains("forest"), move["monsterId"] == "wolf", "%s: only wolves are the forest's" % entry["id"])
 	assert_eq(said.size(), 3, "Greymaw, the Tidecaller and the Bone Abbot")
 
 
