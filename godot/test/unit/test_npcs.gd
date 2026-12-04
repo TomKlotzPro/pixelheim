@@ -280,15 +280,22 @@ func test_every_deed_line_is_a_real_deed() -> void:
 					assert_true(of == "" or not Routes.lamp_of(of).is_empty(), where)
 				"fall":
 					assert_true(of == "" or of in Bestiary.region_ids(), where)
-				"lantern", "festival":
+				"lantern", "festival", "catch", "house", "rank":
 					assert_eq(of, "", where)
+				"grudge":
+					assert_true(of == "" or of in Bestiary.monster_ids(), where)
+				"outfit":
+					# A whole set worn (PIX-623): any, or one by its id.
+					assert_true(of == "" or not Catalog.armour_set(of).is_empty(), where)
 				"wayside":
 					assert_true(WaysideMoments.moment(of).get("news", false), "%s: a moment that is news" % where)
 				_:
 					fail_test("%s: a deed of no kind we know" % where)
 			var line: String = own[key]
-			var named: String = {"hunt": "{beast}", "project": "{project}"}.get(kind, "")
-			assert_false((line.replace(named, "") if named != "" else line).contains("{"), "%s names only what its deed carries" % where)
+			var carried: Array = {"hunt": ["{beast}"], "project": ["{project}"], "catch": ["{catch}", "{size}", "{spot}", "{place}"], "outfit": ["{set}"], "rank": ["{title}"], "grudge": ["{name}"]}.get(kind, [])
+			for named: String in carried:
+				line = line.replace(named, "")
+			assert_false(line.contains("{"), "%s names only what its deed carries" % where)
 			assert_lte(line.length(), 125, "short: %s" % line)
 	assert_gte(count, 30, "the village has something to say")
 

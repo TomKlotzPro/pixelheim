@@ -24,6 +24,9 @@ var gathered_at := {}
 ## The biggest catch landed at each fishing spot (PIX-620), by the spot's id:
 ## {item, size} in centimetres. Saved only once there is one.
 var fish_records := {}
+## The foes holding gold a fall cost (PIX-622, Grudge): {spawn, kind, name,
+## gold} each, the last the grudge. Saved only while one holds any.
+var grudges: Array = []
 ## The wayside moments the hero has taken part in (PIX-625), by the moment's
 ## id: the day it was done (Gathering.day_of). The rest is dealt from the day.
 var wayside := {}
@@ -130,6 +133,8 @@ static func from_dict(data: Dictionary) -> WorldState:
 	var records: Dictionary = world_data.get("fishRecords", {})
 	for spot_id: String in records:
 		world.fish_records[spot_id] = {"item": String(records[spot_id]["item"]), "size": int(records[spot_id]["size"])}
+	for held: Dictionary in world_data.get("grudges", []):
+		world.grudges.append({"spawn": String(held["spawn"]), "kind": String(held["kind"]), "name": String(held["name"]), "gold": int(held["gold"])})
 	var done: Dictionary = world_data.get("wayside", {})
 	for moment_id: String in done:
 		world.wayside[moment_id] = int(done[moment_id])
@@ -150,6 +155,8 @@ func write_into(state: Dictionary) -> void:
 		state["world"]["gatheredAt"] = gathered_at.duplicate()
 	if not fish_records.is_empty():
 		state["world"]["fishRecords"] = fish_records.duplicate(true)
+	if not grudges.is_empty():
+		state["world"]["grudges"] = grudges.duplicate(true)
 	if not wayside.is_empty():
 		state["world"]["wayside"] = wayside.duplicate()
 	state["worldSteps"] = int(steps)

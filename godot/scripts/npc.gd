@@ -20,6 +20,31 @@ const LOOK_SECONDS := 0.5
 ## sits down).
 const BENCH: Array[int] = [1659, 1661]
 const BENCH_AT := Vector2(0, 3)
+## A villager's hat (`hat` in their data, PIX-623: Snikt's): a brown felt
+## hat with a red band, a row a line, our own, drawn in code in Shade's
+## palette (HamletArt.INKS) as the lookout's spyglass is.
+const HAT := [
+	"...ooo...",
+	"..o444o..",
+	"..o343o..",
+	".oRRRRRo.",
+	"o4444444o",
+	".ooooooo.",
+]
+static var _hat: Texture2D
+
+## The hat in HamletArt's inks, drawn once a session.
+static func hat_texture() -> Texture2D:
+	if _hat == null:
+		var image := Image.create(String(HAT[0]).length(), HAT.size(), false, Image.FORMAT_RGBA8)
+		for y in HAT.size():
+			var row := String(HAT[y])
+			for x in row.length():
+				if row[x] != ".":
+					image.set_pixel(x, y, HamletArt.INKS[row[x]])
+		_hat = ImageTexture.create_from_image(image)
+	return _hat
+
 
 ## The body the hero bumps into (_ready says why this shape), at its
 ## shortest; body_of is each villager's own.
@@ -114,6 +139,13 @@ func _ready() -> void:
 	# hero came 10 px off from above, whoever they were, and stood half
 	# over Maren, Bram and Sela, behind them and under their "!".
 	_crown = Ink.crown(sprite.sprite_frames, _poses(sprite.sprite_frames), sprite.position, sprite.scale)
+	# A hat of their own (PIX-623: Snikt's, the day he was hired), its brim
+	# on the top of the head.
+	if data.get("hat", false):
+		var hat := Sprite2D.new()
+		hat.texture = hat_texture()
+		hat.position = Vector2(0, _crown + 1)
+		add_child(hat)
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
 	var box := body_of(_crown)

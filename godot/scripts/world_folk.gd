@@ -40,10 +40,14 @@ func folk_of(data: MapData) -> Array:
 		folk.append(barker)
 	# Market day's keepers by their stalls, and Jory calling it unless the
 	# festival has him (PIX-619).
-	if data.id == "town" and MarketDay.open(GameState.progression, GameState.settlement, Gathering.day_of(GameState.world.steps)):
+	var market := MarketDay.open(GameState.progression, GameState.settlement, Gathering.day_of(GameState.world.steps))
+	if data.id == "town" and market:
 		folk.append_array(MarketDay.keepers(GameState.town_tier()))
 		if not GameState.holdings.festival_on():
 			folk.append(MarketDay.barker())
+	# And those an answer sat on the square's bench for the day (PIX-623:
+	# Odile and Bram, once she's been told), away from home meanwhile.
+	folk = Choices.seated(folk, data.id, GameState.progression, market)
 	# Someone out from the village to see a healed lamp (PIX-324).
 	folk.append_array(Lamps.visitors(Lamps.now(data.id), Gathering.day_of(GameState.world.steps)))
 	# Someone by the road today (PIX-625), away from home while they wait.
