@@ -5,7 +5,7 @@
 **Start:** a plain launch: `start` with no option, in English. A fresh profile. The title's entrance runs 3.4 s, and a key during it only skips it: send `wait:4` before the first look. The state's `focus` says which row is chosen: read it before each E on a setting rather than counting presses. In a preset session, a language reload or Quit to title runs the presets again (a counter reopens, the gold back to 500): try title flows and Language from a plain launch only.
 
 Then one session per preset, for what the plain launch doesn't reach. Stop each before starting the next:
-* `start --role mage --level 10 --flags skills` and `start --role warrior --flags stats`: 3 skill points and 5 stat points to spend ("E do it" and the path chooser). A `--level` hero alone arrives with none;
+* `start --role mage --flags skills` and `start --role warrior --flags stats`: 3 skill points and 5 stat points to spend ("E do it" and the path chooser). A `--level` hero alone arrives with none. Keep the mage at level 1: it holds one of its first tier's three skills (hero_state.gd:61), so the 3 points have two to buy, where a `--level 10` mage has bought its tree up to tier IV (harness_boot.gd:309-313) and the next tier opens at level 11 (combat.json `skillTierLevels`);
 * `start --role warrior --map town_shop --flags shop`: a counter's Sell and Craft tabs (500 g and a pack to sell);
 * `start --role warrior --map town_smith --flags shop`: Hilda's Forge and Craft tabs;
 * `start --role warrior --map town_alchemist --flags shop`: Vex, who stands inside at 8,2.
@@ -14,7 +14,7 @@ Then one session per preset, for what the plain launch doesn't reach. Stop each 
 
 ## Route
 
-On 2026-12-02 Reduce motion was judged in play (the GOODS sign at town 30,12: 558 px changed with it off, 0 with it on). Start with what that run left: the skills preset (`--role mage --level 10 --flags skills`), Vex (`--map town_alchemist --flags shop`), and a counter's Salvage and Craft tabs. Spend every look.
+On 2026-12-04 the menu tester reached Vex, Salvage, Craft and its whole route. Start with what it left: the skills preset (above); the home's workbench, trophies and nook (`--role warrior --map town_house --flags "home --mode workbench"`, then `--mode trophies` and `--mode nook`); a talk with answers to choose (Odile's, at the letter's hand-in: `--role warrior --map overworld --at 40,35 --flags "--seen maren_tin --ready odile_letters --talk-to reach_odile"`, one E, flow `side-odile-ask`); a bounty board with a notice (`--role warrior --map town --at 43,22 --flags "--hunted tidecaller,seam_warden"`, then `keys "w, e"`, flow `bounty`); Hilda's Forge tab by picture; and the hints, flashes and Clear warnings judged in play. Spend every look.
 
 1. **The title's menu**: every entry. Go in and come back out with Esc.
 2. **Options**: change every setting and change it back, Language too (it reloads the game). Skip Fullscreen, since the headless browser shows nothing of it. Rebind one key, use the new key in the game, then set it back. Try Reduce motion on, then off.
@@ -31,7 +31,7 @@ The dock (its Menu button and how it is drawn) is out of your route. Each of its
 
 - **Every screen opens with its key and closes** with that key and with Esc.
 - **One key, one screen.** Esc closing a screen must not also open the pause menu behind it. E closing a conversation must not open it again.
-- **The focus.** Something is always chosen and you can see what, except on the screens that open with nothing chosen, so that a stray E acts on nothing: a talk's answers, where E waits until W or S has chosen one (PIX-215), and the ledger screens (Village projects, the bank, a home, Stats), where the first E, W or S only chooses a row (PIX-486). The bounty board opens on its first notice. W/S and the arrows reach every entry, with no entry you can't reach and no dead end. A list whose focus doesn't wrap while the others do is a finding.
+- **The focus.** Something is always chosen and you can see what, except on the screens that open with nothing chosen, so that a stray E acts on nothing: a talk's answers, where E waits until W or S has chosen one (PIX-215), and the ledger screens (Village projects, the bank, a home, Stats), where the first E, W or S only chooses a row (PIX-486). The bounty board opens on its first notice. W/S and the arrows reach every entry, with no entry you can't reach and no dead end. A list whose focus doesn't wrap while the others do is a finding. A list that changes under the choice keeps the thing chosen, and falls to the row in its place once that row is gone (PIX-572, ledger_screen.gd:23-27). R in the pack sorts and chooses the first row (inventory_screen.gd:467-473). Read `focus` before the next E or X: neither is a lost focus.
 - **The footer tells the truth.** Each key it shows does what it says.
 - **Nothing overlaps or spills** out of its page: tabs, lists, buttons, footers.
 - **Settings take effect** and are still set after you leave the screen.
