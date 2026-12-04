@@ -2569,6 +2569,10 @@ msgid "A phone starts with large text, which now reaches the shops' and ledgers'
 msgstr "Un téléphone démarre avec le grand texte, qui s'applique désormais aussi aux descriptions des boutiques et des registres"
 
 #: assets/data/changelog.json
+msgid "A place's name card no longer reshapes every label as it opens, and the folk, the packs and the camps of the next map arrive a little at a time"
+msgstr "La carte d'un lieu ne redessine plus toutes les étiquettes en s'ouvrant, et les habitants, les meutes et les camps de la carte suivante arrivent peu à peu"
+
+#: assets/data/changelog.json
 msgid "A place's name card opens clear of foes' names and levels, and a tent's door shows over the hero pressed against it from below"
 msgstr "La carte d'un lieu s'ouvre à l'écart des noms et niveaux des monstres, et la porte d'une tente se voit au-dessus du héros collé à elle par en dessous"
 
@@ -6605,6 +6609,10 @@ msgid "Smoke rises only from a chimney now, in town and in the village seen from
 msgstr "La fumée ne monte plus que d'une cheminée, en ville comme dans le village vu de la Reach"
 
 #: assets/data/changelog.json
+msgid "Smooth Crossing"
+msgstr "Passage en douceur"
+
+#: assets/data/changelog.json
 msgid "Snow lies in drifts with blue shadows, and the Mirefen is murk, sedge and puddles instead of camouflage dots"
 msgstr "La neige s'amoncelle en congères aux ombres bleues, et les Marais de Fange sont faits de vase, de laîches et de flaques au lieu de points de camouflage"
 
@@ -8723,6 +8731,10 @@ msgstr "Marchez en armure : les calques suivent le balancement de la marche, e
 #: assets/data/changelog.json
 msgid "Walk up to a closed road and it tells you what opens it; the journal, the arrow and the map then lead you there"
 msgstr "Approchez d'une route coupée et elle vous dit ce qui l'ouvrira ; le journal, la flèche et la carte vous y mènent ensuite"
+
+#: assets/data/changelog.json
+msgid "Walking from one region into the next no longer hitches: the worst frame into the Deepwood falls from about 22 ms to 10"
+msgstr "Passer d'une région à la suivante ne saccade plus : la pire image en entrant dans les Bois-Profonds passe d'environ 22 ms à 10"
 
 #: assets/data/changelog.json
 msgid "Walking into a wall with a shoulder over a door now eases you across to it, so a door no longer turns you away by a few pixels"

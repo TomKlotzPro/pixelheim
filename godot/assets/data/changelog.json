@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.429.0",
+      "date": "2026-12-04",
+      "codename": "Smooth Crossing",
+      "notes": [
+        "Walking from one region into the next no longer hitches: the worst frame into the Deepwood falls from about 22 ms to 10",
+        "A place's name card no longer reshapes every label as it opens, and the folk, the packs and the camps of the next map arrive a little at a time"
+      ]
+    },
+    {
       "version": "0.428.0",
       "date": "2026-12-03",
       "codename": "Over the Line",
