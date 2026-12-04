@@ -238,6 +238,19 @@ func test_the_letters_turn() -> void:
 	assert_eq(screen.from, 0, "W turns back")
 
 
+## Every turn of the Feats brings a whole entry to the top, the last one
+## too (PIX-614: the last turn stopped on "Brings home: ..." of half an entry).
+func test_the_feats_turn_onto_whole_entries() -> void:
+	_open("feats")
+	await wait_process_frames(3)
+	assert_gt(screen.pages[-1].get_parent().size.y, screen.scroll.size.y, "the feats run over the page")
+	for turn in range(screen.pages.size() + 2):
+		_key(KEY_S)
+		await wait_process_frames(1)
+		assert_eq(screen.scroll.scroll_vertical, int(screen.pages[screen.from].position.y), "turn %d starts on entry %d's top" % [turn, screen.from])
+	assert_eq(screen.from, screen.pages.size() - 1, "as far as the last")
+
+
 ## Every Label's words on the page shown.
 func _words() -> Array:
 	return screen.content.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
@@ -290,7 +303,7 @@ func test_the_letters_tab_reads_a_letter_only_once_it_is_delivered() -> void:
 	GameState.questing.open_tin()
 	GameState.questing.deliver("saltmere_wenna")
 	_open("letters")
-	assert_true(_says("Maren's letters\u00a0- 1 of 4 delivered"))
+	assert_true(_says("Maren's letters\u00a0- 1 of 5 delivered"), "the fifth she keeps counted, as it's listed (PIX-614)")
 	assert_eq(screen.pages.size(), 5, "four letters and the fifth")
 	var wenna: Dictionary = Quests.by_id("letter_wenna")
 	for line: String in wenna["letter"]:
@@ -330,3 +343,14 @@ func test_one_quest_done_is_said_as_one() -> void:
 		row = row.get_parent()
 	var before := row.get_parent().get_child(row.get_index() - 1) as Control
 	assert_false(before is Label or before is Container, "a gap above it, not the last group's row or note")
+
+
+## With every quest of the town's handed in, the empty group says none is
+## open now, not "none taken yet" over the Done line (PIX-614).
+func test_no_quest_open_is_not_none_taken() -> void:
+	for id: String in ["slime_trouble", "cheese_run", "sela_rum"]:
+		GameState.progression.quests[id]["done"] = true
+	_open()
+	assert_true(_says("No quests open now."))
+	assert_false(_says("No quests taken yet"))
+	assert_true(_says("Done: "))

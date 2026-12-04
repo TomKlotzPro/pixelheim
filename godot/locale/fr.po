@@ -19417,7 +19417,7 @@ msgid "No pages yet. Deliver a piece of post and its place gets a page."
 msgstr "Pas encore de page. Remettez un pli, et son lieu aura sa page."
 
 #: scripts/journal_screen.gd
-msgid "No quests taken yet. Someone with a ! over their head has one for you."
+msgid "No quests open now. Someone with a ! over their head has one for you."
 msgstr "Aucune quête en cours. Ceux qui ont un « ! » au-dessus de la tête en ont une pour vous."
 
 #: scripts/journal_screen.gd
