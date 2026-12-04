@@ -1182,6 +1182,14 @@ msgid "Cheese man. The wheel Hilda gives me is good. It is not great. A great ch
 msgstr "Cheese man. The wheel Hilda gives me is good. It is not great. A great cheese has a crust you can hear. - F."
 
 #: assets/data/post.json
+msgid "DEAR INN LADY. SNIKT HAS JOB NOW. HAS HAT. NEEDS BISCUITS. WILL PAY IN ROCKS. GOOD ROCKS. - SNIKT (DIGGER)"
+msgstr "DEAR INN LADY. SNIKT HAS JOB NOW. HAS HAT. NEEDS BISCUITS. WILL PAY IN ROCKS. GOOD ROCKS. - SNIKT (DIGGER)"
+
+#: assets/data/post.json
+msgid "DEAR SELA. IS BEST ROCK. NOT PAY. PRESENT. P.S. MORE BISCUITS PLEASE. WILL PAY COPPERS. SNIKT HAS WAGES NOW. - SNIKT"
+msgstr "DEAR SELA. IS BEST ROCK. NOT PAY. PRESENT. P.S. MORE BISCUITS PLEASE. WILL PAY COPPERS. SNIKT HAS WAGES NOW. - SNIKT"
+
+#: assets/data/post.json
 msgid "Dagny. I've a new man on the bellows, an old one: your Pell. The canary sends her regards, loudly. Come and see the forge. - H."
 msgstr "Dagny. I've a new man on the bellows, an old one: your Pell. The canary sends her regards, loudly. Come and see the forge. - H."
 
@@ -1226,8 +1234,16 @@ msgid "Dear Mister Morvax. I hear Tam liked cheese. The club sends a wheel, for 
 msgstr "Dear Mister Morvax. I hear Tam liked cheese. The club sends a wheel, for him and for you. Membership is free. No refunds. - Bram"
 
 #: assets/data/post.json
+msgid "Dear Mr Snikt. Keep your rocks. The first tin is on the house. After that it's a copper a dozen, same as anyone. - Sela"
+msgstr "Dear Mr Snikt. Keep your rocks. The first tin is on the house. After that it's a copper a dozen, same as anyone. - Sela"
+
+#: assets/data/post.json
 msgid "Dear Pip. Every post house needs someone in charge of the doves. Teach them to carry the letters, not to eat them. - Elder Maren"
 msgstr "Dear Pip. Every post house needs someone in charge of the doves. Teach them to carry the letters, not to eat them. - Elder Maren"
+
+#: assets/data/post.json
+msgid "Fen. All five home. Dunn's on the boats, the twins mend nets with me, and Pim married a crab-catcher the week he got back. We owe you, and whoever kept quiet. - Hob"
+msgstr "Fen. All five home. Dunn's on the boats, the twins mend nets with me, and Pim married a crab-catcher the week he got back. We owe you, and whoever kept quiet. - Hob"
 
 #: assets/data/post.json
 msgid "Fenwick. Greyhold is yours to keep now. Don't let it go to your head. - Sergeant Ulla"
@@ -1308,6 +1324,10 @@ msgstr "Hello, Pip. Everything likes fish, except other fish. Ask your cat. - O
 #: assets/data/post.json
 msgid "Herbalist. Your frost lilies keep a spell cold. Mine wilt before they reach the gate. How? Why? What am I doing wrong? - Vex"
 msgstr "Herbalist. Your frost lilies keep a spell cold. Mine wilt before they reach the gate. How? Why? What am I doing wrong? - Vex"
+
+#: assets/data/post.json
+msgid "Hob. I'm staying. Somebody has to fetch the water. Tell Pim he still owes me four coppers, and now a slice of wedding cake. - Fen"
+msgstr "Hob. I'm staying. Somebody has to fetch the water. Tell Pim he still owes me four coppers, and now a slice of wedding cake. - Fen"
 
 #: assets/data/post.json
 msgid "Lamp man. The kings took the first lamp off Pixelheim's gate. It has a house on it. It was the only light in the hoard. I looked at it a great deal. It is yours. Light it. - F."
@@ -1490,6 +1510,10 @@ msgid "(He knows the hand before he breaks the seal, and reads it aloud, slowly,
 msgstr "(He knows the hand before he breaks the seal, and reads it aloud, slowly, as if it might change.) \"Come home, you proud old goat. Nobody's angry. I'm angry, but come home anyway. The stew's on. - M.\""
 
 #: assets/data/progression.json
+msgid "A notice from Greyhold, nailed up for the coast to read: FIVE RED CLOAKS, FOUND. FAMILIES MAY VISIT ON SUNDAYS. BRING SOUP. - SGT. ULLA"
+msgstr "A notice from Greyhold, nailed up for the coast to read: FIVE RED CLOAKS, FOUND. FAMILIES MAY VISIT ON SUNDAYS. BRING SOUP. - SGT. ULLA"
+
+#: assets/data/progression.json
 msgid "A vault with something in it is a bank. Find my ledger by the hall - bring your idle gold."
 msgstr "A vault with something in it is a bank. Find my ledger by the hall - bring your idle gold."
 
@@ -1532,6 +1556,10 @@ msgstr "Give his shield to whoever brings you this, and stand down. Your watch i
 #: assets/data/progression.json
 msgid "Good. Now - you didn't climb up here for wolves. You want Liane's observatory. The way down to the ice cave is through her door, and something has moved in."
 msgstr "Good. Now - you didn't climb up here for wolves. You want Liane's observatory. The way down to the ice cave is through her door, and something has moved in."
+
+#: assets/data/progression.json
+msgid "Greyhold's notice, gone soft in the sea air. A new line at the bottom: THE FAMILIES' SOUP IS BETTER THAN OURS. KEEP IT COMING. - SGT. ULLA"
+msgstr "Greyhold's notice, gone soft in the sea air. A new line at the bottom: THE FAMILIES' SOUP IS BETTER THAN OURS. KEEP IT COMING. - SGT. ULLA"
 
 #: assets/data/progression.json
 msgid "Gunnar's last wagon waits at the cave mouth. Walk it down the pass to his camp - the wolves know a wagon when they smell one."

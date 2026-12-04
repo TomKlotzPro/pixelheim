@@ -112,7 +112,7 @@ var slot_note := ""
 ## then their own lines again. Not saved, as the deed isn't.
 var deed_told: Array[String] = []
 ## The hero's latest deed, for the village's talk (PIX-149, PIX-618): {kind:
-## hunt | project | settler | choice | lamp | fall | lantern | festival,
+## hunt | project | settler | choice | lamp | fall | lantern | festival | grudge,
 ## `of` which one (a named foe's id, a project's, a choice's
 ## "quest:option", a lamp's road, the region fallen in), and the name to
 ## say}. Not saved: a reload lets the village move on. A new deed is news

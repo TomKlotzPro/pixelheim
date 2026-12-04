@@ -196,6 +196,10 @@ func field_act() -> String:
 	return ",".join(out)
 
 
+func field_ahead() -> String:
+	return str(world.ahead_frames) if flags.has("ahead") else ""
+
+
 func field_ailing() -> String:
 	var kind: String = world.player.ailments.wearing()
 	if kind == "":

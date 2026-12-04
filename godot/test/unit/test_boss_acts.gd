@@ -101,7 +101,7 @@ class StubFoes extends Foes:
 	func on_enemy_noticed(_foe: Node) -> void:
 		pass
 
-	func spawn_enemy(_species: String, _cell: Vector2i, _region := "", _spawn_id := "", _elite := false, _wild := true, _home := Vector2i(-1, -1), _lift := 0) -> Node:
+	func spawn_enemy(_species: String, _cell: Vector2i, _region := "", _spawn_id := "", _elite := false, _wild := true, _home := Vector2i(-1, -1), _lift := 0, _held := {}) -> Node:
 		called += 1
 		var one := Called.new()
 		add_child(one)

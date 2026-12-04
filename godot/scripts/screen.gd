@@ -159,14 +159,21 @@ func close() -> void:
 
 
 ## The world started over (the scene reloaded: another slot, a language, the
-## title, a new hero), the whole world built in the reload's one long frame.
+## title, a new hero), under Loading's dark: its first map is built a few
+## units a frame there (PIX-616; until then the whole world was built in
+## the reload's one long frame, over half a second of a still picture).
 ## Sound outlives it (an autoload), so on the web the music is hushed first,
-## as a door's build hushes it (PIX-420, Sound.hush_first); at once
-## elsewhere. The screen takes nothing more meanwhile: a second press would
-## act twice.
+## as a door's build hushes it (PIX-420, Sound.hush_first). The screen
+## takes nothing more meanwhile: a second press would act twice.
 func reload_world() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
+	# The dark the next world is built under, risen over the hush (PIX-616:
+	# World._ready finds it, builds its first map a few units a frame and
+	# lifts it).
+	var cover := Loading.cover(get_tree(), Sound.HUSH_S)
 	await Sound.hush_first()
+	if cover != null and not Sound.hushes_builds and not GameState.settings.reduce_motion:
+		await get_tree().create_timer(Sound.HUSH_S).timeout
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 

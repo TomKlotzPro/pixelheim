@@ -1099,19 +1099,32 @@ func set_bed(name: String, hushed := false) -> void:
 ## The long loops made ready before they are first heard: played as a sample
 ## (the web), a take is decoded whole in the frame of its first play, about
 ## 0.25 ms a second of it there (the river's 43.5 s bed some 10 ms: a frame
-## of 21-25 ms on the walk, once a take a session; perf.md). World calls it
-## under each map it builds, behind the door's held picture or the loading
-## one: 110 ms the first time the takes are there, then nothing is left to
-## do. How many it readied.
-func warm() -> int:
+## of 21-25 ms on the walk, once a take a session; perf.md). At most `most`
+## of them (all by default: 110 ms the first time the takes are there, then
+## nothing is left to do). How many it readied.
+func warm(most := -1) -> int:
 	if not samples or released:
 		return 0
 	var readied := 0
 	for stream in loops():
+		if readied == most:
+			break
 		if not AudioServer.is_stream_registered_as_sample(stream):
 			AudioServer.register_stream_as_sample(stream)
 			readied += 1
 	return readied
+
+
+## Whether loops are still being readied, one a frame (warm_soon).
+var warming := false
+
+
+## The loops readied from the next frame on, one a frame (PIX-616): World
+## asks once a map is shown. Readied whole under a map's build they held the
+## first door's picture 110 ms longer; one a frame is 4-12 ms of each, a
+## second or so after the first map, and nothing after.
+func warm_soon() -> void:
+	warming = true
 
 
 ## Every loop a place can play, as it plays it: the places' beds and the
@@ -1258,6 +1271,8 @@ func set_ambience(name: String) -> void:
 
 func _process(delta: float) -> void:
 	_ease_hush(delta)
+	if warming:
+		warming = warm(1) > 0
 	if _title_wait > 0.0:
 		_title_wait -= delta
 		if _title_wait <= 0.0:
