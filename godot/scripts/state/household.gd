@@ -32,6 +32,7 @@ func buy_house() -> String:
 		return Text.t("For sale: this house. The deed costs %d gold.") % cost
 	owner.pack.gold -= cost
 	owner.settlement.house["owned"] = true
+	owner.last_deed = {"kind": "house"}
 	owner.pack_changed()
 	owner.save_now()
 	return Text.t("The deed is yours. Welcome home.")

@@ -3,3 +3,4 @@
 # flags_after().
 --taken | <quest> | that quest taken before the first map, its goal not met yet: its giver's ask heard, the find or the foes still ahead (PIX-584)
 --follow | <quest> | that quest followed, as E on its row in the journal follows it: the line above the dock, the arrow and the map's goal lead to it (PIX-239, PIX-584)
+--chose | <quest:option,...> | each quest done with that answer before the first map, as its teller's question answered leaves it (PIX-623): what the answer put in the world stands there

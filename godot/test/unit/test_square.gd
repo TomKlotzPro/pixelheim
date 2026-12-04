@@ -31,6 +31,7 @@ func test_nobody_stands_on_another_or_on_what_is_set_out() -> void:
 			assert_eq(MarketDay.open(state.progression, state.settlement, day), market, "age %d %s: the market's day" % [age, kind])
 			var map := _town(age, market, festival)
 			var folk := Folk.on("town", state.progression, state.settlement, state.post, festival, day)
+			assert_eq(folk.any(func(npc: Dictionary) -> bool: return npc["id"] == "reach_odile"), market, "age %d %s: Odile in town on market day" % [age, kind])
 			var still := Folk.still(folk)
 			var wanderers := folk.filter(func(npc: Dictionary) -> bool: return npc.get("wander", false))
 			var said := "age %d, %s day" % [age, kind]
@@ -80,8 +81,9 @@ func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void
 
 
 ## A hero at the town's `age` with everyone the story can bring home:
-## every recruit settled, and Morvax home on his place by the fountain
-## every day.
+## every recruit settled, Morvax home on his place by the fountain every
+## day, and Odile told, so she and Bram keep company there on market day
+## (Choices.seated).
 func _state(age: int) -> GameStateScript:
 	var state: GameStateScript = autofree(GameStateScript.new())
 	state.settlement.town_tier = age
@@ -89,6 +91,7 @@ func _state(age: int) -> GameStateScript:
 	state.settlement.settlers.assign(Npcs.recruits().map(func(recruit: Dictionary) -> String: return recruit["id"]))
 	state.progression.prologue = Prologue.DONE
 	state.progression.story_seen.append("ending_home")
+	state.progression.quests["odile_letters"] = {"progress": 1, "done": true, "choice": "tell"}
 	assert_eq(Homecoming.chosen(state.progression), Homecoming.HOME)
 	return state
 

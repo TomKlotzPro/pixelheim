@@ -6,11 +6,19 @@ extends GutTest
 ## the ghost struck twice fades and comes back beside the hero, the crab's
 ## raised claws turn blows from the front only. Modest, told, and never a
 ## boss's or a named monster's; an elite keeps its family's move besides.
+## PIX-617: every region has a foe with one - the later cousins do what
+## their kin do, the yeti and the mammoth stamp and charge down a marked
+## band, the wyvern and the imp swoop onto a ring marked where the hero
+## stood, and the troll left alone mends until a blow lands.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const EliteBrainScript := preload("res://scripts/elite_brain.gd")
 const TrickBrainScript := preload("res://scripts/trick_brain.gd")
-const KINDS := {"slime": "split", "wolf": "hitrun", "goblin": "snatch", "skeleton": "rise", "ghost": "fade", "crab": "shell"}
+const KINDS := {
+	"slime": "split", "wolf": "hitrun", "goblin": "snatch", "skeleton": "rise", "ghost": "fade", "crab": "shell",
+	"frost_wolf": "hitrun", "goblin_digger": "snatch", "cutthroat": "snatch", "hollow_guard": "rise", "boneknight": "rise",
+	"wendigo": "fade", "shade": "fade", "yeti": "charge", "frost_mammoth": "charge", "wyvern": "swoop", "imp": "swoop", "troll": "regrow",
+}
 const HERO_AT := Vector2(128, 128)
 const TICK := 1.0 / 60.0
 
@@ -74,6 +82,8 @@ class StubHero extends "res://test/bare_hero.gd":
 ## the world left out: who fell, and what they were worth.
 class StubFoes extends Foes:
 	var fallen: Array[Dictionary] = []
+	## Each foe's place in the ring round the hero, none by default.
+	var spots := {}
 
 	func on_enemy_noticed(_foe: Node) -> void:
 		pass
@@ -81,8 +91,8 @@ class StubFoes extends Foes:
 	func on_enemy_died(foe: Node) -> void:
 		fallen.append(foe.fighter.duplicate())
 
-	func ring_spot(_foe: Node) -> Vector2:
-		return Vector2.INF
+	func ring_spot(foe: Node) -> Vector2:
+		return spots.get(foe, Vector2.INF)
 
 
 ## The pieces stand nowhere in the tree: the bare world frees them with
@@ -156,19 +166,28 @@ func _standing() -> Array:
 
 # --- The table ---------------------------------------------------------------
 
-func test_six_kinds_have_a_trick_and_a_line_for_the_bestiary() -> void:
+func test_the_kinds_with_a_trick_and_a_line_for_the_bestiary() -> void:
 	var table: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/combat.json"))["tricks"]
 	var kinds := table.keys().filter(func(key: String) -> bool: return key != "about")
 	kinds.sort()
 	var expected := KINDS.keys()
 	expected.sort()
-	assert_eq(kinds, expected, "the six, by monster id")
+	assert_eq(kinds, expected, "by monster id")
 	for kind: String in KINDS:
 		assert_false(Bestiary.monster(kind).is_empty(), "%s is a monster" % kind)
 		assert_eq(String(Bestiary.trick(kind)["trick"]), KINDS[kind])
 		assert_between(Tricks.says(kind).length(), 12, 42, "%s: one short line" % kind)
 	assert_eq(Bestiary.trick("orc"), {}, "a kind without one")
 	assert_eq(Tricks.says("orc"), "")
+
+
+## PIX-617: after an hour every fight was the same fight with bigger
+## numbers. Every region fields a foe that fights its own way.
+func test_every_region_fields_a_foe_with_a_trick() -> void:
+	var regions: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/combat.json"))["regions"]
+	for region_id: String in regions:
+		var kinds: Array = regions[region_id]["monsters"].map(func(entry: Dictionary) -> String: return String(entry["monsterId"]))
+		assert_true(kinds.any(func(kind: String) -> bool: return not Bestiary.trick(kind).is_empty()), "%s: %s" % [region_id, kinds])
 
 
 func test_a_boss_or_a_named_monster_has_none_and_an_elite_has_it_besides_its_move() -> void:
@@ -314,6 +333,18 @@ func test_a_crouching_wolfs_eyes_shine() -> void:
 	_run(wolf, float(Bestiary.trick("wolf")["crouch"]) + TICK)
 	assert_eq(wolf.trick.state, "in")
 	assert_false(eyes.visible, "gone as it darts")
+
+
+## The frost wolf wears the dire wolf's sheet in a cold tint (PIX-617): its
+## eyes are the same pixels, and shine as gold over the tint.
+func test_a_frost_wolfs_eyes_shine_too() -> void:
+	var wolf := _foe("frost_wolf")
+	_run(wolf, 0.5)
+	assert_eq(wolf.trick.state, "crouch")
+	var eyes: Sprite2D = wolf.trick._eyes
+	assert_true(eyes.visible)
+	assert_gt(eyes.texture.get_image().get_used_rect().size.x, 0, "its eyes found on its sheet")
+	assert_eq(eyes.modulate, TrickBrainScript.EYE_SHINE, "their own gold, not the tint")
 
 
 func test_a_wolf_slain_mid_crouch_falls_with_no_eyes() -> void:
@@ -559,6 +590,297 @@ func test_a_stun_brings_the_claws_down() -> void:
 	crab.take_hit(1, crab.global_position + Vector2(16, 0), {"kind": "stun", "chance": 2.0, "turns": 2, "power": 0})
 	assert_eq(crab.trick.state, "", "a stun breaks the guard")
 	assert_has(_world.fx.words, Text.t("Interrupted!"))
+
+
+# --- The yeti charges (PIX-617) -------------------------------------------------
+
+## The marks on the ground now (Telegraph's), not yet gone.
+func _marks() -> Array:
+	return _world.get_children().filter(func(node: Node) -> bool: return node is Polygon2D and not node.is_queued_for_deletion())
+
+
+func test_a_charge_runs_its_length_short_of_a_wall() -> void:
+	var trick: Dictionary = Bestiary.trick("yeti")
+	assert_eq(Tricks.rush_length(_world.map, Vector2(24, 24), Vector2(72, 24), trick), 4.5 * 16.0, "a cell and a half past the hero")
+	assert_eq(Tricks.rush_length(_world.map, Vector2(24, 24), Vector2(152, 24), trick), 6.0 * 16.0, "six cells at most")
+	_world.map.grid[Vector2i(5, 1)] = "wall"
+	assert_eq(Tricks.rush_length(_world.map, Vector2(24, 24), Vector2(72, 24), trick), 2.5 * 16.0, "stopped short of the wall")
+
+
+func test_a_yeti_stamps_a_band_then_charges_whoever_stays_in_it() -> void:
+	var yeti := _foe("yeti", false, HERO_AT + Vector2(48, 0))
+	var trick: Dictionary = Bestiary.trick("yeti")
+	_run(yeti, 0.7)
+	assert_eq(yeti.trick.state, "", "a little into the fight first")
+	_run(yeti, 0.1 + TICK)
+	assert_eq(yeti.trick.state, "stamp", "the tell")
+	assert_eq(yeti.mode, "cast", "it stands to stamp")
+	var marks := _marks()
+	assert_eq(marks.size(), 1, "its band on the ground")
+	assert_true(Geometry2D.is_point_in_polygon(HERO_AT, (marks[0] as Polygon2D).polygon), "through where the hero stands")
+	await wait_physics_frames(2)
+	assert_ne(yeti.sprite.scale, yeti.rest_scale, "squashed onto its feet as it stamps")
+	var hp := GameState.hero.hp
+	await wait_seconds(float(trick["tell"]) + float(trick["rush"]) + 0.1)
+	assert_eq(yeti.trick.state, "winded")
+	assert_eq(GameState.hero.hp, hp - 1, "a hero who stayed in it is struck")
+	assert_lt(yeti.global_position.x, HERO_AT.x - 16.0, "it ran on past them")
+	assert_eq(yeti.sprite.scale, yeti.rest_scale)
+	_run(yeti, float(trick["winded"]) - 0.2)
+	assert_eq(yeti.mode, "cast", "winded a moment: the hero's turn")
+	_run(yeti, float(trick["rush"]) + 0.2 + TICK)
+	assert_eq(yeti.trick.state, "")
+	assert_eq(yeti.mode, "chase")
+	assert_eq(_world.foes.tricks_shown, {"charge": 1})
+
+
+func test_a_hero_who_steps_aside_or_rolls_is_not_charged() -> void:
+	var trick: Dictionary = Bestiary.trick("yeti")
+	var yeti := _foe("yeti", false, HERO_AT + Vector2(48, 0))
+	_run(yeti, 0.8 + TICK)
+	assert_eq(yeti.trick.state, "stamp")
+	var hp := GameState.hero.hp
+	_world.player.position = HERO_AT + Vector2(0, 32)
+	await wait_seconds(float(trick["tell"]) + float(trick["rush"]) + 0.1)
+	assert_eq(GameState.hero.hp, hp, "stepped aside: the charge goes by")
+	_world.player.position = HERO_AT
+	_run(yeti, float(trick["rush"]) + float(trick["winded"]) + TICK)
+	assert_eq(yeti.trick.state, "", "over")
+	# Its pack's next turn a breath on (Foes.end_turn), on the game's clock.
+	var origin := GameClock.origin
+	GameClock.origin -= ceili(EliteBrainScript.BREATHER * 60.0) + 1
+	_run(yeti, float(trick["every"]) + TICK)
+	assert_eq(yeti.trick.state, "stamp", "and it stamps again")
+	(_world.player as StubHero).rolls = true
+	await wait_seconds(float(trick["tell"]) + 0.1)
+	assert_eq(GameState.hero.hp, hp, "rolled through it: nothing")
+	assert_eq(_world.foes.tricks_shown, {"charge": 2})
+	GameClock.origin = origin
+
+
+## Only the one pressing in charges, and a pack takes turns: a pack's
+## waiting foes charging besides the bites felled a hero who stood.
+func test_a_pack_charges_one_at_a_time_and_only_from_close_in() -> void:
+	var ring: Dictionary = Packs.rules()["ring"]
+	var waiting := _foe("yeti", false, HERO_AT + Vector2(0, 32))
+	(_world.foes as StubFoes).spots[waiting] = HERO_AT + Vector2(0, float(ring["far"]))
+	var pressing := _foe("yeti", false, HERO_AT + Vector2(32, 0))
+	(_world.foes as StubFoes).spots[pressing] = HERO_AT + Vector2(float(ring["near"]), 0)
+	_run(pressing, 0.8 + TICK)
+	_run(waiting, 0.8 + TICK)
+	assert_eq(pressing.trick.state, "stamp", "the one pressing in charges")
+	assert_eq(waiting.trick.state, "", "the one waiting its turn doesn't")
+	(_world.foes as StubFoes).spots[waiting] = HERO_AT + Vector2(0, float(ring["near"]))
+	_run(waiting, TICK)
+	assert_eq(waiting.trick.state, "", "nor, pressing in too, while another charges")
+
+
+func test_a_stun_breaks_a_stamp_and_its_band_never_strikes() -> void:
+	var yeti := _foe("yeti", false, HERO_AT + Vector2(48, 0))
+	_run(yeti, 0.8 + TICK)
+	assert_eq(yeti.trick.state, "stamp")
+	yeti.take_hit(1, HERO_AT, {"kind": "stun", "chance": 2.0, "turns": 2, "power": 0})
+	assert_eq(yeti.trick.state, "", "the stamp broken")
+	assert_has(_world.fx.words, Text.t("Interrupted!"))
+	await wait_physics_frames(2)
+	assert_eq(_marks().size(), 0, "its band taken back")
+
+
+func test_a_stun_on_a_winded_yeti_ends_its_charge_for_good() -> void:
+	var yeti := _foe("yeti", true, HERO_AT + Vector2(48, 0))
+	var trick: Dictionary = Bestiary.trick("yeti")
+	_run(yeti, 0.8 + TICK)
+	await wait_seconds(float(trick["tell"]) + 0.1)
+	assert_eq(yeti.trick.state, "winded")
+	_world.fx.words.clear()
+	yeti.take_hit(1, HERO_AT, {"kind": "stun", "chance": 2.0, "turns": 2, "power": 0})
+	assert_eq(yeti.trick.state, "", "the trick over with the stun")
+	assert_does_not_have(_world.fx.words, Text.t("Interrupted!"), "nothing was told: nothing broken")
+	# Its own move told later is its brain's to end, never the old charge's.
+	yeti.begin_cast()
+	_run(yeti, float(trick["rush"]) + float(trick["winded"]) + TICK)
+	assert_eq(yeti.mode, "cast", "an elite's move told after it is left alone")
+
+
+func test_a_stun_on_a_landed_wyvern_ends_its_swoop_for_good() -> void:
+	var wyvern := _foe("wyvern", true, HERO_AT + Vector2(48, 0))
+	var trick: Dictionary = Bestiary.trick("wyvern")
+	_run(wyvern, 0.8 + float(trick["lift"]) + 2.0 * TICK)
+	await wait_seconds(float(trick["tell"]) + 0.1)
+	assert_eq(wyvern.trick.state, "landed")
+	wyvern.take_hit(1, HERO_AT, {"kind": "stun", "chance": 2.0, "turns": 2, "power": 0})
+	assert_eq(wyvern.trick.state, "")
+	wyvern.begin_cast()
+	_run(wyvern, float(trick["landed"]) + TICK)
+	assert_eq(wyvern.mode, "cast", "its firebolt's cast is not ended by the old swoop")
+
+
+func test_reduced_motion_keeps_the_band_and_drops_the_stamp() -> void:
+	var still := GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	var yeti := _foe("yeti", false, HERO_AT + Vector2(48, 0))
+	_run(yeti, 0.8 + TICK)
+	await wait_physics_frames(2)
+	assert_eq(yeti.trick.state, "stamp")
+	assert_eq(_marks().size(), 1, "the band still tells it")
+	assert_eq(yeti.sprite.scale, yeti.rest_scale, "no squash")
+	GameState.settings.reduce_motion = still
+
+
+# --- The wyvern swoops (PIX-617) --------------------------------------------------
+
+func test_a_wyvern_lifts_off_out_of_reach_and_drops_onto_a_ring() -> void:
+	var wyvern := _foe("wyvern", false, HERO_AT + Vector2(48, 0))
+	var trick: Dictionary = Bestiary.trick("wyvern")
+	var bar_y: float = wyvern.drawing.health_bar.position.y
+	_run(wyvern, 0.8 + TICK)
+	assert_eq(wyvern.trick.state, "lift", "it lifts off")
+	assert_true(wyvern.faded, "out of a blade's reach up there")
+	var hp := int(wyvern.fighter["hp"])
+	wyvern.take_hit(5, HERO_AT)
+	assert_eq(int(wyvern.fighter["hp"]), hp, "a blow passes under it")
+	await wait_seconds(float(trick["lift"]) + 0.05)
+	assert_almost_eq(wyvern.sprite.position.y, wyvern.rest_at.y - TrickBrainScript.ALOFT, 0.5, "high over its shadow")
+	assert_almost_eq(wyvern.drawing.health_bar.position.y, bar_y - TrickBrainScript.ALOFT, 0.5, "its bar and tag fly with it, off its body")
+	_run(wyvern, float(trick["lift"]) + TICK)
+	assert_eq(wyvern.trick.state, "aloft")
+	var marks := _marks()
+	assert_eq(marks.size(), 1, "a ring where the hero stands")
+	assert_true(Geometry2D.is_point_in_polygon(HERO_AT, (marks[0] as Polygon2D).polygon))
+	_run(wyvern, float(trick["tell"]) / 2.0)
+	assert_lt(wyvern.global_position.x, HERO_AT.x + 48.0, "its shadow glides over")
+	var hero_hp := GameState.hero.hp
+	await wait_seconds(float(trick["tell"]) + 0.1)
+	assert_eq(wyvern.trick.state, "landed")
+	assert_false(wyvern.faded, "down again, and open")
+	assert_eq(wyvern.sprite.position, wyvern.rest_at)
+	assert_eq(wyvern.drawing.health_bar.position.y, bar_y, "its bar back over its head")
+	assert_eq(GameState.hero.hp, hero_hp - 1, "a hero still in the ring is struck")
+	assert_almost_eq(wyvern.global_position.distance_to(HERO_AT), wyvern.stop(HERO_AT - wyvern.global_position), 1.0, "it lands off the ring's middle, as a leap does")
+	wyvern.take_hit(5, HERO_AT)
+	assert_eq(int(wyvern.fighter["hp"]), hp - 5, "landed, a blow finds it")
+	assert_eq(wyvern.knock_left, 0.0, "and it stands its ground: no shove out of reach")
+	_run(wyvern, float(trick["landed"]) + TICK)
+	assert_eq(wyvern.mode, "chase")
+	assert_eq(_world.foes.tricks_shown, {"swoop": 1})
+
+
+func test_a_hero_who_moves_off_the_ring_is_not_struck() -> void:
+	var wyvern := _foe("wyvern", false, HERO_AT + Vector2(48, 0))
+	var trick: Dictionary = Bestiary.trick("wyvern")
+	_run(wyvern, 0.8 + float(trick["lift"]) + 2.0 * TICK)
+	assert_eq(wyvern.trick.state, "aloft")
+	var hp := GameState.hero.hp
+	_world.player.position = HERO_AT + Vector2(-40, 0)
+	await wait_seconds(float(trick["tell"]) + 0.1)
+	assert_eq(wyvern.trick.state, "landed")
+	assert_eq(GameState.hero.hp, hp, "out of the ring: it lands on nothing")
+
+
+func test_reduced_motion_lifts_a_wyvern_at_once() -> void:
+	var still := GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	var wyvern := _foe("wyvern", false, HERO_AT + Vector2(48, 0))
+	_run(wyvern, 0.8 + TICK)
+	assert_eq(wyvern.sprite.position.y, wyvern.rest_at.y - TrickBrainScript.ALOFT, "up at once, no rise to watch")
+	assert_eq(wyvern.drawing.lifted, TrickBrainScript.ALOFT, "its bar and tag with it")
+	_run(wyvern, float(Bestiary.trick("wyvern")["lift"]) + TICK)
+	assert_eq(_marks().size(), 1, "and its ring still marked")
+	GameState.settings.reduce_motion = still
+
+
+func test_a_burning_wyverns_ailments_fly_with_its_tag() -> void:
+	var wyvern := _foe("wyvern", false, HERO_AT + Vector2(48, 0))
+	wyvern.take_hit(1, HERO_AT, {"kind": "burn", "chance": 2.0, "turns": 9, "power": 1})
+	wyvern.drawing.tick()
+	var row: Node2D = wyvern.drawing.ailment_row
+	assert_not_null(row, "its burn shown beside its tag")
+	var on_ground := row.position.y
+	wyvern.drawing.lift(TrickBrainScript.ALOFT)
+	assert_eq(row.position.y, on_ground - TrickBrainScript.ALOFT, "the row rises with the tag, off its body")
+	wyvern.drawing.lift(0.0)
+	assert_eq(row.position.y, on_ground, "and comes down with it")
+
+
+func test_a_wyvern_felled_aloft_falls_from_where_it_flew() -> void:
+	var wyvern := _foe("wyvern", false, HERO_AT + Vector2(48, 0))
+	_run(wyvern, 0.8 + float(Bestiary.trick("wyvern")["lift"]) + 2.0 * TICK)
+	assert_eq(wyvern.trick.state, "aloft")
+	wyvern.trick.died()
+	await wait_physics_frames(2)
+	assert_eq(_marks().size(), 0, "its ring taken back")
+	assert_eq(wyvern.sprite.position, wyvern.rest_at, "on its feet to fall")
+	assert_eq(wyvern.drawing.lifted, 0.0)
+	assert_false(wyvern.faded)
+
+
+# --- The troll mends (PIX-617) -----------------------------------------------------
+
+func test_a_troll_mends_only_hurt_left_alone_and_not_ailing() -> void:
+	var trick: Dictionary = Bestiary.trick("troll")
+	assert_true(Tricks.mends(40, 100, 2.0, 0.0, false, trick))
+	assert_false(Tricks.mends(70, 100, 2.0, 0.0, false, trick), "hardly hurt")
+	assert_false(Tricks.mends(40, 100, 1.0, 0.0, false, trick), "struck a moment ago")
+	assert_false(Tricks.mends(40, 100, 2.0, 1.0, false, trick), "too soon after the last")
+	assert_false(Tricks.mends(40, 100, 2.0, 0.0, true, trick), "burning or poisoned")
+	assert_eq(Tricks.mended(100, TrickBrainScript.MEND_TICK, trick) * 4, 24, "about a quarter over its two seconds")
+
+
+func test_a_troll_left_alone_mends_and_a_blow_stops_it() -> void:
+	var troll := _foe("troll")
+	var trick: Dictionary = Bestiary.trick("troll")
+	troll.take_hit(roundi(int(troll.fighter["maxHp"]) * 0.5), HERO_AT)
+	_run(troll, 2.0)
+	assert_eq(troll.trick.state, "", "struck just now: it fights on")
+	var origin := GameClock.origin
+	GameClock.origin -= ceili(float(trick["wait"]) * 60.0) + 1
+	var hp := int(troll.fighter["hp"])
+	_run(troll, TICK)
+	assert_eq(troll.trick.state, "mend", "left alone, it mends")
+	assert_eq(troll.mode, "cast", "standing still: the hero's turn")
+	assert_not_null(troll.trick._aura, "a pale ring under it, off its own green")
+	assert_eq(troll.trick._aura.get_child_count(), 1, "the ring alone without clear warnings")
+	_run(troll, 1.0 + 2.0 * TICK)
+	assert_eq(int(troll.fighter["hp"]), hp + 2 * Tricks.mended(int(troll.fighter["maxHp"]), TrickBrainScript.MEND_TICK, trick), "its wounds closing")
+	troll.take_hit(1, HERO_AT)
+	assert_eq(troll.trick.state, "", "a blow stops it")
+	assert_eq(troll.mode, "chase")
+	assert_has(_world.fx.words, Text.t("Interrupted!"))
+	assert_eq(troll.sprite.modulate, Color.WHITE, "its glow gone")
+	assert_null(troll.trick._aura, "and its ring")
+	assert_eq(_world.foes.tricks_shown, {"mend": 1})
+	GameClock.origin = origin
+
+
+func test_reduced_motion_holds_a_mending_trolls_glow() -> void:
+	var still := GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	var troll := _foe("troll")
+	troll.take_hit(roundi(int(troll.fighter["maxHp"]) * 0.5), HERO_AT)
+	var origin := GameClock.origin
+	GameClock.origin -= 200
+	_run(troll, 1.2 + TICK)
+	assert_eq(troll.trick.state, "mend")
+	assert_eq(troll.sprite.modulate, TrickBrainScript.MEND_TINT, "its glow, held, no pulse")
+	assert_eq(troll.trick._aura.scale, Vector2.ONE, "its ring whole and still")
+	GameClock.origin = origin
+	GameState.settings.reduce_motion = still
+
+
+func test_clear_warnings_outline_the_mends_ring_and_mark_it() -> void:
+	var plain := GameState.settings.clear_warnings
+	GameState.settings.clear_warnings = true
+	var troll := _foe("troll")
+	troll.take_hit(roundi(int(troll.fighter["maxHp"]) * 0.5), HERO_AT)
+	var origin := GameClock.origin
+	GameClock.origin -= 200
+	_run(troll, 1.2 + TICK)
+	assert_eq(troll.trick.state, "mend")
+	var drawn: Array = troll.trick._aura.get_children()
+	assert_eq(drawn.filter(func(node: Node) -> bool: return node is Line2D).size(), 2, "a dark outline under the ring")
+	assert_eq(drawn.filter(func(node: Node) -> bool: return node is Sprite2D).size(), 2, "a + at each side: a shape, not a colour")
+	GameClock.origin = origin
+	GameState.settings.clear_warnings = plain
 
 
 # --- The Bestiary --------------------------------------------------------------

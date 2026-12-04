@@ -1,0 +1,6 @@
+# The one that got away's harness flags (PIX-622): `flag | takes | does`, as
+# the core's (scripts/harness_flags.txt), in its table after feature.gd's
+# flags_after().
+--grudge | <spawn:kind:gold,...> | a pack's foe of that kind keeping that much of the hero's gold before the first map, as after a fall to it (PIX-622): forest_1:slime:20; the last is the grudge; the report adds grudge=
+felled |  | the pack foe nearest the hero sees them and a blow no hero survives lands: the fall, waking at the inn, the toll kept by the foe (PIX-622); the report adds grudge= | felled | 652
+settle |  | the foe that keeps the hero's gold felled outright where it stands, for what it pays back (PIX-622); the report adds grudge= | settle | 654

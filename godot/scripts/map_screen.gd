@@ -690,9 +690,13 @@ class Painting extends Control:
 	## page's maps, each on the page.
 	func lairs() -> Array[Vector2i]:
 		var out: Array[Vector2i] = []
+		# And where the one that keeps the hero's gold lives (PIX-622).
+		var home := Grudge.home(GameState.spoils.grudge())
 		for sheet: Dictionary in _on_page():
 			for entry in Hunts.living_on(sheet["id"], GameState.questing.board_floors(), GameState.progression.hunted):
 				out.append(Hunts.lair(entry) + sheet["at"])
+			if home.get("mapId", "") == sheet["id"]:
+				out.append(Vector2i(home["x"], home["y"]) + sheet["at"])
 		return out
 
 	## The gates the story keeps shut on this page (PIX-254), once the

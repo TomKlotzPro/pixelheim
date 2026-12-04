@@ -64,10 +64,14 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 		folk.append(barker)
 	# Market day's keepers by their stalls, and Jory calling it unless the
 	# festival has him (PIX-619).
-	if map_id == "town" and MarketDay.open(progression, settlement, day):
+	var market := MarketDay.open(progression, settlement, day)
+	if map_id == "town" and market:
 		folk.append_array(MarketDay.keepers(clampi(settlement.town_tier, 0, Town.MAX_TIER)))
 		if not festival:
 			folk.append(MarketDay.barker())
+	# And those an answer brought to the square for the day (PIX-623:
+	# Odile and Bram, once she's been told), away from home meanwhile.
+	folk = Choices.seated(folk, map_id, progression, market)
 	return folk
 
 

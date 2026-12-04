@@ -411,6 +411,15 @@
       "description": "Rolls beautifully downhill.",
       "restoreHp": 15
     },
+    "branns_lunch": {
+      "name": "Brann's Lunch",
+      "category": "food",
+      "sprite": "bread",
+      "weight": 1,
+      "value": 6,
+      "description": "A cheese sandwich, a pickle and one biscuit, in a cloth. Snikt has had the other biscuit.",
+      "restoreHp": 20
+    },
     "apple": {
       "name": "Apple",
       "category": "food",

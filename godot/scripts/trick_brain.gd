@@ -7,11 +7,16 @@ extends Node
 ## turns), the goblin snatches gold with a bite and runs, the skeleton falls
 ## to a pile of bones that rattles and rises once, the ghost struck twice
 ## fades and comes back beside the hero, the crab lifts its claws and turns
-## blows from the front. Tricks holds the rules and combat.json's "tricks"
-## the numbers; the enemy asks where it stands (stand), whether it may bite
-## (may_bite), what a blow does (takes, hurt) and what its fall is (falls,
-## died). Every trick that hurts or costs is told: the wolf crouches before
-## its dart and its bite has the bite's own tell, as the goblin's has.
+## blows from the front. PIX-617: the yeti stamps and charges down a marked
+## band, the wyvern lifts off and drops onto a ring marked where the hero
+## stood, the troll left alone a moment stands and mends. Tricks holds the
+## rules and combat.json's "tricks" the numbers; the enemy asks where it
+## stands (stand), whether it may bite (may_bite), what a blow does (takes,
+## hurt) and what its fall is (falls, died). Every trick that hurts or costs
+## is told: the wolf crouches before its dart and its bite has the bite's
+## own tell, as the goblin's has; a charge's band and a swoop's ring are
+## marked on the ground as an elite's moves are (Telegraph: clear warnings'
+## stripes, read by night).
 
 const TILE := 16.0
 ## A faded ghost, see-through.
@@ -38,6 +43,18 @@ const BURST_SECONDS := 0.35
 ## this long.
 const BACK_OUT := 4.0
 const AWAY_SECONDS := 1.0
+## A charging beast's stamp: squashed onto its feet, twice in the tell.
+const STAMP := Vector2(1.15, 0.85)
+## How high a swooping wyvern flies over its shadow, in pixels.
+const ALOFT := 22.0
+## A mending troll's glow, how often its wounds close a little, and the
+## green its numbers rise in (a hero's heal's). The glow is near white and a
+## pale ring spreads on the ground under it, never darkened: the first tell,
+## a green pulse on a troll already yellow-green, was lost in the Deepwood.
+const MEND_TINT := Color(1.5, 1.9, 1.5)
+const MEND_RING := Color(0.88, 1.0, 0.9)
+const MEND_TICK := 0.5
+const MEND_FLOAT := Color(0.5, 1, 0.6)
 
 var enemy: Enemy
 var world: Node2D
@@ -72,8 +89,19 @@ var _front := Vector2.ZERO
 var _pose: Tween
 ## A crouching wolf's eyes, shining over its sprite.
 var _eyes: Sprite2D
+## A charge's band or a swoop's ring while it is told, for a stun or a fall
+## to take back; where a swooping one took off and where it will land.
+var _mark: Node2D
+var _took_off := Vector2.ZERO
+var _land := Vector2.ZERO
+## When a troll was last struck, and its mend's next tick.
+var _struck_last := -100.0
+var _tick_left := 0.0
+## The ring under a mending troll.
+var _aura: Node2D
 static var _eye_masks := {}
 static var _star: ImageTexture
+static var _plus: ImageTexture
 
 
 func _ready() -> void:
@@ -81,8 +109,9 @@ func _ready() -> void:
 	world = enemy.world
 	trick = Tricks.of(enemy.fighter)
 	kind = String(trick["trick"])
-	# The first one a little into the fight, never as it opens.
-	ready_in = 0.4 if kind == "hitrun" else 1.2
+	# The first one a little into the fight, never as it opens; a charge or a
+	# swoop before the beast has walked up and settled into biting.
+	ready_in = 0.4 if kind == "hitrun" else 0.8 if kind in ["charge", "swoop"] else 1.2
 
 
 func _physics_process(delta: float) -> void:
@@ -99,6 +128,12 @@ func _physics_process(delta: float) -> void:
 			_fade(delta)
 		"shell":
 			_shell(delta)
+		"charge":
+			_charge(delta)
+		"swoop":
+			_swoop(delta)
+		"regrow":
+			_regrow(delta)
 
 
 ## Where the foe stands rather than at `spot`, its place in the ring round
@@ -150,6 +185,14 @@ func posed() -> bool:
 	return kind == "shell" and state != ""
 
 
+## Whether it stands its ground under a blow (no shove): winded after a
+## charge, landed from a swoop, mending - its moment open to the hero's
+## blows, which a shove two cells off would end (PIX-617: a landed imp was
+## knocked out of a blade's reach and kept there, shooting).
+func planted() -> bool:
+	return state in ["stamp", "winded", "landed", "mend"]
+
+
 ## Its bite came (`landed`: it drew blood): a wolf stays a moment, then runs
 ## back out; a goblin that drew blood snatches gold, once, and runs with it.
 func bit(landed: bool) -> void:
@@ -187,8 +230,15 @@ func takes(damage: int, from: Vector2) -> int:
 
 
 ## A blow landed and it still stands: a ghost struck twice in a moment
-## shimmers, the tell that it is about to fade.
+## shimmers, the tell that it is about to fade; a mending troll's wounds
+## stop closing.
 func hurt() -> void:
+	if kind == "regrow":
+		_struck_last = GameClock.seconds()
+		if state == "mend":
+			_settle()
+			world.fx.float_text(Text.t("Interrupted!"), enemy.global_position + Vector2(0, minf(-26.0, enemy.drawing.bar_at)), Color(0.75, 0.9, 1.0), true)
+		return
 	if kind != "fade" or state != "":
 		return
 	_struck.append(GameClock.seconds())
@@ -263,6 +313,12 @@ func died() -> void:
 			if _pose != null:
 				_pose.kill()
 			enemy.sprite.scale = enemy.rest_scale
+		# Felled mid-move (a burn's last tick aloft): no mark left to strike,
+		# the sprite back on its feet to fall.
+		"charge", "swoop", "regrow":
+			Telegraph.cancel(_mark)
+			_rest_pose()
+			world.foes.end_turn(enemy, EliteBrain.BREATHER)
 
 
 ## A stun breaks what it was telling: a wolf's crouch, a crab's claws. True
@@ -275,6 +331,15 @@ func interrupt() -> bool:
 	if kind == "shell" and state != "":
 		_lower()
 		return true
+	# A charge's stamp, before it runs (aloft, a swoop is out of reach).
+	if kind == "charge" and state == "stamp":
+		Telegraph.cancel(_mark)
+		_settle()
+		return true
+	# Winded or landed, nothing is told, but the trick is over now: left to
+	# its timer, it ended the cast again later, an elite's own move with it.
+	if state in ["winded", "landed"]:
+		_settle()
 	return false
 
 
@@ -567,3 +632,254 @@ func _lower() -> void:
 	_pose.tween_property(enemy.sprite, "modulate", Color.WHITE, 0.12)
 	enemy.end_cast()
 	enemy.play("idle")
+
+
+## Whether a move of its trick (a charge, a swoop) may start now: hunting
+## and not dazed, no bite or shot told, its breath since the last over, the
+## hero within its `range` (in cells, reached as an elite's move is), never
+## from a waiting place in the ring (Packs.ring: the one pressing in has the
+## pack's bites, and its trick is one of them) and its pack's turn its own
+## (Foes.take_turn, as wolves take theirs). Without either, a pack's waiting
+## foes charged and swooped besides the bites, and a hero who stood fell to
+## them.
+func _may_start(delta: float) -> bool:
+	if enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned():
+		return false
+	ready_in -= delta
+	if ready_in > 0.0 or enemy.tell_left >= 0.0 or enemy.aim_left >= 0.0:
+		return false
+	var hero: Vector2 = world.player.global_position
+	var spot: Vector2 = world.foes.ring_spot(enemy)
+	var ring: Dictionary = Packs.rules()["ring"]
+	if spot != Vector2.INF and spot.distance_to(hero) > (float(ring["near"]) + float(ring["far"])) / 2.0:
+		return false
+	return EliteBrain.in_reach(trick, enemy.global_position, hero, enemy.past(hero - enemy.global_position)) and world.foes.take_turn(enemy)
+
+
+## Its bite's damage times the trick's `power`, on the hero if they still
+## stand in `shape` (a roll's grace and a ward are the hero's to say).
+func _strike(shape: PackedVector2Array) -> void:
+	if Telegraph.catches(world, shape):
+		var damage := roundi(Bestiary.monster_attack_damage(enemy.fighter, GameState.hero, GameState.pack, GameState.roll) * float(trick["power"]))
+		world.player.take_hit(damage, enemy.global_position, enemy.fighter.get("inflicts"))
+
+
+## The yeti stamps (the tell: a band marked down the way it will run, its
+## roar, and with motion a squash onto its feet at each stamp), then rushes
+## the band's length: a hero still in it is struck, one who stepped aside
+## or rolled is not, and it stands winded a moment after (the hero's turn).
+func _charge(delta: float) -> void:
+	if state == "":
+		if not _may_start(delta):
+			return
+		var at := enemy.global_position
+		var hero: Vector2 = world.player.global_position
+		state = "stamp"
+		enemy.begin_cast()
+		enemy.face(hero - at)
+		world.foes.showed(enemy, "charge")
+		Sound.play(Sound.voice_for(String(enemy.fighter["id"]), "attack", "foe_bite"))
+		world.fx.dust(at)
+		var tell := float(trick["tell"])
+		_mark = Telegraph.mark(world, Telegraph.band(at, hero, Tricks.rush_length(world.map, at, hero, trick), float(trick["width"]) * TILE), tell, _rush)
+		if not GameState.settings.reduce_motion:
+			_pose = enemy.sprite.create_tween().set_loops(2)
+			_pose.tween_property(enemy.sprite, "scale", enemy.rest_scale * STAMP, tell * 0.15).set_ease(Tween.EASE_OUT)
+			_pose.tween_property(enemy.sprite, "scale", enemy.rest_scale, tell * 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		return
+	if state != "winded":
+		return
+	left -= delta
+	if left <= 0.0:
+		_settle()
+
+
+## The band struck: it runs to its far end, fast, biting whoever is in it.
+func _rush(shape: PackedVector2Array) -> void:
+	if enemy.dying or state != "stamp":
+		return
+	state = "winded"
+	left = float(trick["rush"]) + float(trick["winded"])
+	_rest_pose()
+	var run := enemy.create_tween()
+	run.tween_property(enemy, "global_position", (shape[1] + shape[2]) / 2.0, float(trick["rush"])).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	world.camera_rig.shake(2.5, 0.15)
+	Sound.play("rumble")
+	_strike(shape)
+
+
+## The wyvern lifts off (no blow reaches it up there: its sprite risen, its
+## shadow left on the ground), a ring is marked where the hero stands and its
+## shadow glides over to it; it drops at the tell's end, biting whoever is
+## still in the ring, and stays down a moment after (the hero's turn).
+func _swoop(delta: float) -> void:
+	match state:
+		"":
+			if not _may_start(delta):
+				return
+			state = "lift"
+			left = float(trick["lift"])
+			enemy.begin_cast()
+			enemy.vanish()
+			world.foes.showed(enemy, "swoop")
+			Sound.play("dodge")
+			world.fx.dust(enemy.global_position)
+			var high: Vector2 = enemy.rest_at + Vector2(0, -ALOFT)
+			# Its bars and tag fly with it (or they lie across it up there).
+			if GameState.settings.reduce_motion:
+				enemy.sprite.position = high
+				enemy.drawing.lift(ALOFT)
+			else:
+				_pose = enemy.sprite.create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+				_pose.tween_property(enemy.sprite, "position", high, left)
+				_pose.tween_method(enemy.drawing.lift, 0.0, ALOFT, left)
+		"lift":
+			left -= delta
+			if left > 0.0:
+				return
+			state = "aloft"
+			left = float(trick["tell"])
+			var hero: Vector2 = world.player.global_position
+			_took_off = enemy.global_position
+			# Where it stops off the ring's middle, as a leap lands (EliteBrain);
+			# where it couldn't stand or can't see, where it took off.
+			_land = hero + (_took_off - hero).limit_length(enemy.stop(hero - _took_off))
+			if not world.map.is_walkable(Packs.cell_of(_land)) or not Packs.can_see(world.map, Packs.cell_of(_took_off), Packs.cell_of(_land)):
+				_land = _took_off
+			_mark = Telegraph.mark(world, Telegraph.circle(hero, float(trick["radius"]) * TILE), left, _drop_on)
+		"aloft":
+			left -= delta
+			enemy.global_position = _took_off.lerp(_land, clampf(1.0 - left / float(trick["tell"]), 0.0, 1.0))
+		"landed":
+			left -= delta
+			if left <= 0.0:
+				_settle()
+
+
+## The ring struck: down on it, with dust and a thud.
+func _drop_on(shape: PackedVector2Array) -> void:
+	if enemy.dying or state != "aloft":
+		return
+	state = "landed"
+	left = float(trick["landed"])
+	enemy.global_position = _land
+	_rest_pose()
+	world.fx.dust(_land)
+	world.camera_rig.shake(2.5, 0.15)
+	Sound.play(Sound.voice_for(String(enemy.fighter["id"]), "attack", "foe_bite"))
+	_strike(shape)
+
+
+## The troll, hurt and left alone a moment, stands and mends (the tell: a
+## pale glow and a ring under it, pulsing unless motion is reduced, and its
+## wounds closing in green numbers): a blow stops it (hurt), and nothing
+## closes while it burns or is poisoned.
+func _regrow(delta: float) -> void:
+	if state == "":
+		ready_in -= delta
+		if enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned() or enemy.tell_left >= 0.0:
+			return
+		if not Tricks.mends(int(enemy.fighter["hp"]), int(enemy.fighter["maxHp"]), GameClock.seconds() - _struck_last, ready_in, enemy.ailments.wearing() != "", trick):
+			return
+		state = "mend"
+		left = float(trick["seconds"])
+		_tick_left = MEND_TICK
+		enemy.begin_cast()
+		world.foes.showed(enemy, "mend")
+		Sound.play("cast_nature")
+		_ring()
+		if GameState.settings.reduce_motion:
+			enemy.sprite.modulate = MEND_TINT
+		else:
+			_pose = enemy.sprite.create_tween().set_loops(ceili(left / MEND_TICK))
+			_pose.tween_property(enemy.sprite, "modulate", MEND_TINT, MEND_TICK / 2.0)
+			_pose.tween_property(enemy.sprite, "modulate", Color.WHITE, MEND_TICK / 2.0)
+			# The ring spreads out from its feet at each tick.
+			var spread := _aura.create_tween().set_loops()
+			spread.tween_property(_aura, "scale", Vector2.ONE, MEND_TICK).from(Vector2.ONE * 0.6).set_ease(Tween.EASE_OUT)
+		return
+	if state != "mend":
+		return
+	if enemy.ailments.wearing() != "":
+		_settle()
+		return
+	left -= delta
+	_tick_left -= delta
+	if _tick_left <= 0.0:
+		_tick_left += MEND_TICK
+		var whole := int(enemy.fighter["maxHp"])
+		var back := mini(Tricks.mended(whole, MEND_TICK, trick), whole - int(enemy.fighter["hp"]))
+		if back > 0:
+			enemy.fighter["hp"] = int(enemy.fighter["hp"]) + back
+			enemy.drawing.show_health(true)
+			world.fx.float_number(back, enemy.global_position + Vector2(0, -18), MEND_FLOAT, false, enemy)
+	if left <= 0.0:
+		_settle()
+
+
+## The ring on the ground under a mending troll, round its feet and never
+## darkened. Under clear warnings it wears a dark outline and a "+" at each
+## side, as a mark wears its stripes: read by shape, not by its colour.
+func _ring() -> void:
+	_aura = Node2D.new()
+	_aura.show_behind_parent = true
+	var reach: float = enemy.edge + 6.0
+	var oval := Telegraph.circle(Vector2.ZERO, reach)
+	for i in oval.size():
+		oval[i].y *= 0.5
+	var clear := GameState.settings.clear_warnings
+	for width: float in [5.0, 2.0] if clear else [2.0]:
+		var drawn := Line2D.new()
+		drawn.points = oval
+		drawn.closed = true
+		drawn.width = width
+		drawn.default_color = UiStyle.NIGHT if width > 2.0 else MEND_RING
+		Lights.unshade(drawn)
+		_aura.add_child(drawn)
+	if clear:
+		for side: float in [-1.0, 1.0]:
+			var plus := Sprite2D.new()
+			plus.texture = plus_texture()
+			plus.position = Vector2(side * reach, 0)
+			Lights.unshade(plus)
+			_aura.add_child(plus)
+	enemy.add_child(_aura)
+
+
+## The mend's "+": a white cross on a dark one, a pixel wider all round.
+static func plus_texture() -> ImageTexture:
+	if _plus == null:
+		var image := Image.create(9, 9, false, Image.FORMAT_RGBA8)
+		image.fill_rect(Rect2i(0, 2, 9, 5), UiStyle.NIGHT)
+		image.fill_rect(Rect2i(2, 0, 5, 9), UiStyle.NIGHT)
+		image.fill_rect(Rect2i(1, 3, 7, 3), Color.WHITE)
+		image.fill_rect(Rect2i(3, 1, 3, 7), Color.WHITE)
+		_plus = ImageTexture.create_from_image(image)
+	return _plus
+
+
+## A move over: its pose let go, on with the chase, the next a breath away,
+## its pack's next another breath.
+func _settle() -> void:
+	state = ""
+	ready_in = float(trick["every"])
+	_rest_pose()
+	enemy.end_cast()
+	world.foes.end_turn(enemy, EliteBrain.BREATHER)
+
+
+## The sprite back on its feet, its own size and colour, and a swooping one
+## within reach again, its bars and tag back over its head.
+func _rest_pose() -> void:
+	if _pose != null:
+		_pose.kill()
+	enemy.sprite.position = enemy.rest_at
+	enemy.sprite.scale = enemy.rest_scale
+	enemy.sprite.modulate = Color.WHITE
+	if _aura != null:
+		_aura.queue_free()
+		_aura = null
+	if kind == "swoop":
+		enemy.drawing.lift(0.0)
+		if enemy.faded:
+			enemy.appear()

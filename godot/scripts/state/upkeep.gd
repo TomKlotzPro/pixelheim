@@ -116,6 +116,11 @@ func equip(uid: String) -> bool:
 	if slot == "ring":
 		slot = "ring1" if not owner.pack.equipped.has("ring1") else ("ring2" if not owner.pack.equipped.has("ring2") else "ring1")
 	owner.pack.equipped[slot] = uid
+	# The last piece of a set on (PIX-623): the village has something to say.
+	var set_id := String(Catalog.item(instance["itemId"]).get("set", ""))
+	var whole: Dictionary = Catalog.armour_set(set_id)
+	if set_id != "" and int(owner.pack.set_counts().get(set_id, 0)) == (whole["pieces"] as Array).size():
+		owner.last_deed = {"kind": "outfit", "of": set_id, "set": Text.mid(String(whole["name"]))}
 	owner.pack_changed()
 	owner.hp_changed.emit(owner.hero.hp, int(owner.hero.stats["maxHp"]))
 	# Sela's cap on (PIX-197): the night moves on to the fires.
@@ -252,11 +257,14 @@ func sleep_till_morning() -> void:
 ## Defeat is forgiving (RETURN_TO_WORLD after a loss): wake healed, purse
 ## intact but for the toll. Returns where to wake (`waking`). The fall is
 ## the village's news (PIX-618), by the `region` it was in (MapData's).
-func wake_at_inn(region := "") -> Dictionary:
+## The foe that did it keeps the toll (PIX-622: `by`, Foes.feller's {spawn,
+## kind}), and the waking line names it.
+func wake_at_inn(region := "", by := {}) -> Dictionary:
 	owner.last_deed = {"kind": "fall", "of": region}
 	var inn := fall()
+	var keeper := owner.spoils.hold_grudge(String(by.get("spawn", "")), String(by.get("kind", "")), int(inn["lost"]))
 	owner.save_now()
-	owner.message.emit(wake_line(inn["woke"], inn["lost"]))
+	owner.message.emit(wake_line(inn["woke"], inn["lost"], String(keeper.get("name", ""))))
 	return inn
 
 
@@ -289,14 +297,18 @@ static func waking(prologue: int, done: Array) -> Dictionary:
 
 
 ## What waking says, by where (`waking`) and the gold the fall cost.
-static func wake_line(woke: String, lost: int) -> String:
+static func wake_line(woke: String, lost: int, keeper := "") -> String:
 	match woke:
 		"road":
 			return Text.t("You come to on the road. Pixelheim is still burning ahead.")
 		"tent":
+			if keeper != "":
+				return Text.t("You wake beside Sela's tent, %d gold lighter. %s has it: see the bounty board.") % [lost, keeper]
 			if lost > 0:
 				return Text.t("You wake beside Sela's tent, %d gold lighter. What isn't banked is a fallen hero's to lose.") % lost
 			return Text.t("You wake beside Sela's tent, your cuts bound. She has patched up worse.")
+	if keeper != "":
+		return Text.t("You wake at the inn, %d gold lighter. %s has it: see the bounty board.") % [lost, keeper]
 	if lost > 0:
 		return Text.t("You wake at the inn, %d gold lighter. What isn't banked is a fallen hero's to lose.") % lost
 	return Text.t("You wake at the inn. The innkeeper says nothing. Kind of her.")

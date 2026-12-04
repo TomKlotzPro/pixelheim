@@ -558,6 +558,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/features.gd` — Every feature under scripts/features/ (PIX-361), found once: each folder there is one, its feature.gd a Feature, in the folders' name order.
 - `scripts/features/fishing/feature.gd` — A bite on the line (PIX-620): E on a fishing spot casts a FishingLine and E again pulls it, on the float's dip or not
 - `scripts/features/fishing/fishing_line.gd` — A line out on the water (PIX-620): the float sits, then dips, and E on the dip lands the catch.
+- `scripts/features/grudge/feature.gd` — The one that got away in the harness (PIX-622)
 - `scripts/features/hand_lantern/feature.gd` — The hero's hand lantern in the harness (PIX-530)
 - `scripts/features/jetty/feature.gd` — A pier standing in the sea in the harness (PIX-521)
 - `scripts/features/jetty/jetty.gd` — A pier standing in the sea (PIX-521, the audit of the world's small art: Saltmere's jetty was Shade's bridge planks laid flat on open sea, « no piles, no shadow on the water, no head at the end and no mooring posts, and the moored boats tied to nothing »).
@@ -579,6 +580,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/night_shadows/feature.gd` — The lamps' shadows in the harness (PIX-490)
 - `scripts/features/night_shadows/night_shadows_layer.gd` — What blocks the lamps' light on a map (PIX-490), once everything stands
 - `scripts/features/relief/feature.gd` — Light relief in the harness (PIX-528): `--relief` and the report's relief=, and the lights' rim's `--rim` and rim= (PIX-531), their rows beside this script and their flows in tools/flows.d/relief.txt.
+- `scripts/features/side_stories/choice_marks.gd` — What a side story's answer left standing in the world, drawn (PIX-623)
 - `scripts/features/side_stories/feature.gd` — The regions' side stories in the harness (PIX-584): one quest in each of the seven regions, told by one of its people, with a twist or a choice.
 - `scripts/features/storm/feature.gd` — Thunderstorms in the harness (PIX-491): `storm`, `drying` and `--strike`, the puddles' layer (PuddlesLayer) and the report's storm=, their rows beside this script and their flows in tools/flows.d/storm.txt.
 - `scripts/features/storm/puddles_layer.gd` — What the rain leaves on a map under the sky (PIX-491)
@@ -692,6 +694,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/bells.gd` — The Night of Bells (PIX-253 step 9, chapter 7): the dragon comes back to the square, and this time the village is ready.
 - `scripts/state/bestiary.gd` — The monsters and what fighting them pays, ported from src/game/combat (monsters, encounters, drops, combat formulas) and hero/mastery.ts.
 - `scripts/state/catalog.gd` — Game data (assets/data/catalog.json, edited by hand)
+- `scripts/state/choices.gd` — What a side story's answer puts in the world (PIX-623).
 - `scripts/state/deeds.gd` — Deeds (PIX-219): long goals for a hero who has done the rest, read off what the save already knows
 - `scripts/state/depths.gd` — A region's dungeon in floors (PIX-255, after Tom: « Les donjons, ça serait bien sur plusieurs étages, c'est un peu simple »).
 - `scripts/state/economy.gd` — The town economy's rules, ported from src/game/economy/{shop,jobs,recipes, rarity}.ts
@@ -701,6 +704,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/game_state.gd` — The one game state (autoload `GameState`): typed sections for the hero, the pack, the settlement, progression and the explored world.
 - `scripts/state/gates.gd` — The gates (PIX-254, the main story v2's step 3; Tom: « bloquer des passages dans une autre zone tant qu'on n'a pas fait certaines choses »).
 - `scripts/state/gathering.gd` — Gathering spots (PIX-143): patches of each wild region's material that the hero picks by walking over, or with E facing one (PIX-592).
+- `scripts/state/grudge.gd` — The one that got away (PIX-622): the foe that fells the hero keeps the gold the fall costs, and becomes somebody.
 - `scripts/state/hero_rules.gd` — What the hero's numbers add up to, ported from src/game/hero/{character, skillTree,paths,ranks}.ts
 - `scripts/state/hero_state.gd` — The hero record, field for field the web `Hero` (src/game/types.ts).
 - `scripts/state/holdings.gd` — The hero's stake in Pixelheim (PIX-261, out of game_state.gd)

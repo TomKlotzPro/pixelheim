@@ -40,7 +40,9 @@
     "wren": {"npc": "settler_wren", "name": "Wren"},
     "mirelle": {"npc": "settler_mirelle", "name": "Mirelle"},
     "morvax": {"npc": "mountain_morvax", "name": "Morvax"},
-    "aske": {"npc": "frost_aske", "name": "Aske"}
+    "aske": {"npc": "frost_aske", "name": "Aske"},
+    "snikt": {"npc": "mines_snikt", "name": "Snikt"},
+    "hob": {"npc": "saltmere_hob", "name": "Hob"}
   },
   "book": [
     {"place": "town", "ink": "lamp", "emblem": "house"},
@@ -1630,6 +1632,114 @@
           "said": [
             "Pixelheim's first lamp. Fifty years I kept one door and one lamp, and this one was the first of all.",
             "(He polishes the shade with his sleeve, very slowly.) It goes back on the gate tonight. Where it belongs."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biscuits",
+      "title": "Biscuits, please",
+      "pieces": [
+        {
+          "id": "biscuits_ask",
+          "kind": "letter",
+          "from": "snikt",
+          "to": "sela",
+          "tip": 5,
+          "when": [
+            {
+              "kind": "choice",
+              "questId": "brann_goblin",
+              "option": "hire"
+            }
+          ],
+          "addressed": "Letter for Innkeeper Sela",
+          "note": "From Blackiron, in huge careful capitals. Every word is spelled right.",
+          "words": [
+            "DEAR INN LADY. SNIKT HAS JOB NOW. HAS HAT. NEEDS BISCUITS. WILL PAY IN ROCKS. GOOD ROCKS. - SNIKT (DIGGER)"
+          ],
+          "said": [
+            "Rocks. He's offering to pay me in rocks. ...Mind you, he's spelled it all right. That's more than Bram manages.",
+            "Wait there, courier. Nobody who asks that nicely goes without."
+          ]
+        },
+        {
+          "id": "biscuits_tin",
+          "kind": "parcel",
+          "reply": true,
+          "from": "sela",
+          "to": "snikt",
+          "tip": 4,
+          "addressed": "Sela's parcel for Snikt",
+          "note": "A tin of biscuits, still warm. There's a note tied to the lid.",
+          "words": [
+            "Dear Mr Snikt. Keep your rocks. The first tin is on the house. After that it's a copper a dozen, same as anyone. - Sela"
+          ],
+          "said": [
+            "(He reads it twice, lips moving.) SAME AS ANYONE.",
+            "(He puts the note in his hat, very carefully. The biscuits are already gone.)"
+          ]
+        },
+        {
+          "id": "biscuits_rock",
+          "kind": "parcel",
+          "from": "snikt",
+          "to": "sela",
+          "tip": 6,
+          "addressed": "Parcel for Innkeeper Sela",
+          "note": "A rock, wrapped in a page of very neat capitals. It has a sparkly bit.",
+          "words": [
+            "DEAR SELA. IS BEST ROCK. NOT PAY. PRESENT. P.S. MORE BISCUITS PLEASE. WILL PAY COPPERS. SNIKT HAS WAGES NOW. - SNIKT"
+          ],
+          "said": [
+            "It's... actually a nice rock. Look at that sparkly bit.",
+            "It's going on the shelf behind the bar, next to the good mugs. Don't tell him. He'll send more."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "north_stair",
+      "title": "Home by the north stair",
+      "pieces": [
+        {
+          "id": "stair_home",
+          "kind": "letter",
+          "from": "hob",
+          "to": "fenwick",
+          "tip": 6,
+          "when": [
+            {
+              "kind": "choice",
+              "questId": "fenwick_locket",
+              "option": "spare"
+            }
+          ],
+          "addressed": "Letter for Fenwick",
+          "note": "From Saltmere, in a soldier's square hand. A fish scale is stuck in the seal.",
+          "words": [
+            "Fen. All five home. Dunn's on the boats, the twins mend nets with me, and Pim married a crab-catcher the week he got back. We owe you, and whoever kept quiet. - Hob"
+          ],
+          "said": [
+            "All five. (He reads it again, to be sure of the number.) All five.",
+            "Pim's married? He's been home a week. ...Hold on, courier. I'm writing back, and it needs to be rude."
+          ]
+        },
+        {
+          "id": "stair_reply",
+          "kind": "letter",
+          "reply": true,
+          "from": "fenwick",
+          "to": "hob",
+          "tip": 4,
+          "addressed": "Reply for Hob",
+          "note": "From Fenwick, at Greyhold. The ink has run where a bucket slopped on it.",
+          "words": [
+            "Hob. I'm staying. Somebody has to fetch the water. Tell Pim he still owes me four coppers, and now a slice of wedding cake. - Fen"
+          ],
+          "said": [
+            "He's staying to fetch water. That's Fen. Give him a bucket and he'll make a career of it.",
+            "We'll send the cake. Pim's wife catches crabs barehanded. Nobody's going to argue with her about cake."
           ]
         }
       ]

@@ -118,11 +118,12 @@ func step_inventory() -> void:
 
 
 func step_codex() -> void:
-	# A record to read: twelve beasts (Slayer I), a few undead and a goblin
-	# (PIX-489: its trick's line is among the longest).
-	GameState.hero.mastery = {"beasts": 12, "undead": 3, "greenskins": 1}
-	# Their tricks seen (PIX-489): the bestiary's longest rows.
-	GameState.progression.tricks.assign(["slime", "wolf", "goblin", "skeleton", "ghost", "crab"])
+	# A record to read: twelve beasts (Slayer I), a few undead, a goblin, an
+	# imp and an outlaw (PIX-489, PIX-617: their tricks' lines are among the
+	# longest).
+	GameState.hero.mastery = {"beasts": 12, "undead": 3, "greenskins": 1, "fireborn": 1, "outlaws": 1}
+	# Their tricks seen (PIX-489, PIX-617): the bestiary's longest rows.
+	GameState.progression.tricks.assign(["slime", "wolf", "goblin", "skeleton", "ghost", "crab", "frost_wolf", "goblin_digger", "cutthroat", "hollow_guard", "boneknight", "wendigo", "shade", "yeti", "frost_mammoth", "wyvern", "imp", "troll"])
 	var codex := preload("res://scripts/codex_screen.gd").new()
 	codex.tab = 1 if flags.has("bestiary") else 0
 	world.add_child(codex)

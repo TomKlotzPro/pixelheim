@@ -60,6 +60,11 @@ static func death_gold_share() -> float:
 	return float(_data()["deathGoldShare"])
 
 
+## The one that got away's numbers and words (PIX-622, Grudge).
+static func grudge_rules() -> Dictionary:
+	return _data()["grudge"]
+
+
 ## Item ids a shop stocks at a stage (`stock_stage`: the relics won), catalog
 ## order; then what the town's age has brought (PIX-159): stock the shop
 ## carries early once Pixelheim has grown, and each age's signature item.

@@ -32,6 +32,11 @@ static func chests_on(map_id: String) -> Array:
 	return _data()["chests"].filter(func(chest: Dictionary) -> bool: return chest["mapId"] == map_id)
 
 
+## The finds kept for a quest (`quest`), wherever they lie.
+static func kept_for(quest_id: String) -> Array:
+	return _data()["chests"].filter(func(chest: Dictionary) -> bool: return chest.get("quest", "") == quest_id)
+
+
 ## Whether a find lies out to be seen and taken: one kept for a quest
 ## (`quest`, PIX-584: the watchword says the twist) only once it's taken.
 static func lies_out(chest: Dictionary, quests: Dictionary) -> bool:

@@ -46,7 +46,8 @@ static func festival_barker() -> Dictionary:
 ## Ashes the elder and the mayor say their Ashes lines. While her tin waits
 ## (`tin_waits`, PIX-253) and her house is still ash, Maren stands digging
 ## in front of it rather than at the shrine. `met` (Folk.beats) says which of
-## a villager's `linesWhen` hold now (PIX-443); without it, their `lines`.
+## a villager's `linesWhen` hold now (PIX-443); without it, their `lines`;
+## and whether one with a `when` of their own is there at all (PIX-623).
 static func on_map(map_id: String, town_tier: int, settlers: Array, done: Variant = null, gate_open := true, tin_waits := false, met := Callable()) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for npc: Dictionary in _data()["npcs"]:
@@ -55,6 +56,11 @@ static func on_map(map_id: String, town_tier: int, settlers: Array, done: Varian
 				out.append(standing(npc, done))
 			continue
 		if npc["mapId"] == map_id and _age_needed(npc, done) <= town_tier:
+			# Someone an answer brought (PIX-623: Snikt hired, a red cloak
+			# home) is there once it's given; a caller that asks no `met`
+			# (where they'd stand, who can be written to) gets them anyway.
+			if npc.has("when") and met.is_valid() and not met.call(npc["when"]):
+				continue
 			if town_tier == 0 and npc.has("ashesLines"):
 				npc = npc.duplicate()
 				npc["lines"] = npc["ashesLines"]

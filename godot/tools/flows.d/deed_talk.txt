@@ -19,3 +19,22 @@ deed-fall-fr | --map town --at 8,7 --deed fall:marsh --keys w,e --lang fr | open
 deed-fall-once | --map town --at 8,7 --deed fall:marsh --keys w,e,e,e,e,esc,wait,e --lang en | open=dialogue_box said=I keep the shrine\..* | town story
 # The Tidecaller down, heard on Saltmere's quay.
 deed-tidecaller | --map saltmere --at 33,20 --deed hunt:tidecaller --keys w,e --lang en | open=dialogue_box said=The Tidecaller's down!.* | story
+# More deeds the village talks about (PIX-623): the house bought, a rank's
+# title, a whole set worn and a record catch, each in a villager's own
+# words, said once.
+deed-house | --map town --at 36,29 --deed house --keys w,e --lang en | open=dialogue_box said=You bought the house! We're neighbours\..* | town story
+deed-house-fr | --map town --at 36,29 --deed house --keys w,e --lang fr | open=dialogue_box said=Vous avez acheté la maison.* | town story lang
+# The warrior the harness plays is a Footman.
+deed-rank | --map town --at 36,29 --deed rank --keys w,e --lang en | open=dialogue_box said=Footman! I nearly had a title once\..* | town story rank
+deed-rank-hessa | --map town --at 8,7 --deed rank --keys w,e --lang en | open=dialogue_box said=Footman\. Hm\. Titles are heavy\..* | town story rank
+deed-rank-fr | --map town --at 36,29 --deed rank --keys w,e --lang fr | open=dialogue_box said=Fantassin.*J'ai failli avoir un titre.* | town story rank lang
+# A set's own line where it was made, anyone's elsewhere.
+deed-outfit-brin | --map saltmere --at 33,20 --deed outfit:oilskin --keys w,e --lang en | open=dialogue_box said=The full Saltmere Oilskin!.* | story
+deed-outfit-once | --map saltmere --at 33,20 --deed outfit:oilskin --keys w,e,e,e,esc,wait,e --lang en | open=dialogue_box said=Saltmere's small, but she's honest\..* | story
+deed-outfit-ana | --map town --at 16,13 --deed outfit:oilskin --keys w,e --lang en | open=dialogue_box said=The whole Saltmere Oilskin\? You look like a painting.* | town story
+deed-outfit-fr | --map town --at 16,13 --deed outfit:oilskin --keys w,e --lang fr | open=dialogue_box said=Ciré de Saltmere, au complet.* | town story lang
+# A record catch at the town's bridge: in French its spot is « le pont »,
+# with no « à » or « de » before it.
+deed-catch | --map town --at 36,29 --deed catch:town_bridge --keys w,e --lang en | open=dialogue_box said=Bridge Trout, 54 cm! I caught a boot once.* | town story gathering
+deed-catch-brin | --map saltmere --at 33,20 --deed catch:town_bridge --keys w,e --lang en | open=dialogue_box said=Bridge Trout, 54 cm, at the bridge\. It's in the harbour book.* | story gathering
+deed-catch-brin-fr | --map saltmere --at 33,20 --deed catch:town_bridge --keys w,e --lang fr | open=dialogue_box said=.*, 54.cm.: le pont\. C'est dans le registre du port.* | story gathering lang

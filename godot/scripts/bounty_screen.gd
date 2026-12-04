@@ -6,7 +6,8 @@ extends LedgerScreen
 ## where its lair is and what it pays; the lairs of the wanted are marked on
 ## the map too. A new notice goes up as the relics come home, or as the
 ## town grows (Grandmother Gulp, once Pixelheim is a Town: PIX-257); the old
-## mountain's floors posted some too, before they left play.
+## mountain's floors posted some too, before they left play. The foe that
+## keeps a fall's gold has its notice first (PIX-622, Grudge), until slain.
 
 
 ## E here only says where a lair is: the first notice is chosen as it
@@ -25,6 +26,13 @@ func _intro() -> String:
 
 
 func _info() -> String:
+	if selected < rows.size() and rows[selected].has("grudge"):
+		var held := GameState.spoils.grudge()
+		return "\n".join([
+			Text.t("WANTED: %s") % held["name"], "", Grudge.notice(held), "",
+			Text.t("Last seen: %s.") % Grudge.where(held),
+			Text.t("Slay %s for %s: your gold, and half again.") % [held["name"], Text.coins(Grudge.paid(int(held["gold"])))],
+		])
 	var chosen := _chosen()
 	if chosen.is_empty():
 		var first := goes_up_when(Hunts.next_notice(GameState.questing.board_floors()))
@@ -49,6 +57,16 @@ func _verb() -> String:
 
 func _rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	var held := GameState.spoils.grudge()
+	if not held.is_empty():
+		out.append({
+			"named": "",
+			"grudge": true,
+			"enabled": true,
+			"label": held["name"],
+			"note": Text.coins(Grudge.paid(int(held["gold"]))),
+			"action": func() -> String: return Text.t("%s keeps to %s. Its lair is marked on your map.") % [held["name"], Grudge.where(held)],
+		})
 	for entry in Hunts.notices(GameState.questing.board_floors(), GameState.progression.hunted):
 		var slain: bool = entry["id"] in GameState.progression.hunted
 		out.append({

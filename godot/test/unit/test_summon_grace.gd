@@ -91,7 +91,7 @@ class StubFoes extends Foes:
 	func _process(_delta: float) -> void:
 		pass
 
-	func spawn_enemy(_species: String, _cell: Vector2i, _region := "", _spawn_id := "", _elite := false, _wild := true, _home := Vector2i(-1, -1), _lift := 0) -> Node:
+	func spawn_enemy(_species: String, _cell: Vector2i, _region := "", _spawn_id := "", _elite := false, _wild := true, _home := Vector2i(-1, -1), _lift := 0, _held := {}) -> Node:
 		var summon := StubSummon.new()
 		add_child(summon)
 		return summon

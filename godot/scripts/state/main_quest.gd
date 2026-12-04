@@ -97,6 +97,10 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 			# A beat of the Night of Bells (PIX-253 step 9): met while the
 			# night runs past it, or once the collar is off.
 			return Bells.step_met(when, progression)
+		"choice":
+			# A side story's answer given (PIX-623): what it put in the
+			# world, a villager's lines, a thread of the Post.
+			return String(progression.quests.get(when["questId"], {}).get("choice", "")) == String(when["option"])
 		"chosen":
 			# Morvax's choice made (PIX-253 step 10): one of his two
 			# endings in the story ledger.

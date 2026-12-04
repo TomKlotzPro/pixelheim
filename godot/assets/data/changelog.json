@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.433.0",
+      "date": "2026-12-04",
+      "codename": "Grudges and Tricks",
+      "notes": [
+        "Every region's foes have a trick now: yetis and mammoths charge down a marked lane, wyverns and imps swoop onto a marked ring, trolls mend unless you keep hitting, and frost wolves, diggers, cutthroats, guards and shades bring tricks of their kind",
+        "The foe that fells you keeps your gold, gets a name and a WANTED notice on the board, and pays it back with half again when you settle it",
+        "A side story's answer leaves its mark in the world: Snikt digs at Blackiron in a hat, Odile and Bram share a bench on market day, an oak answers when you knock, and the questions say what each answer pays",
+        "The village talks about a record catch, a whole set worn, your house and your rank's title"
+      ]
+    },
+    {
       "version": "0.432.0",
       "date": "2026-12-04",
       "codename": "Open Doors",
