@@ -763,11 +763,14 @@ func _drop(whole_stack: bool) -> void:
 	if lasting:
 		var which := "%s|%s|%s" % [row["kind"], row.get("item_id", ""), String(row.get("piece", {}).get("uid", ""))]
 		var now := GameClock.seconds()
-		if _drop_armed != which or now - _drop_armed_at > DROP_CONFIRM_SECONDS:
+		var what: String = InventoryState.gear_name(row["piece"]) if row["kind"] == "gear" else Text.count(int(row["count"]), Catalog.item_name(row["item_id"]))
+		var question := Text.t("Drop %s for good? Press %s again.") % [what, Controls.shown("Z" if whole_stack else "X")]
+		# Only the key it named answers, and only while it still shows (PIX-612:
+		# Z took X's question, and so did a question cleared by a step off the row).
+		if _drop_armed != which or status.text != question or now - _drop_armed_at > DROP_CONFIRM_SECONDS:
 			_drop_armed = which
 			_drop_armed_at = now
-			var what: String = InventoryState.gear_name(row["piece"]) if row["kind"] == "gear" else Text.count(int(row["count"]), Catalog.item_name(row["item_id"]))
-			status.text = Text.t("Drop %s for good? Press %s again.") % [what, Controls.shown("Z" if whole_stack else "X")]
+			status.text = question
 			return
 		_drop_armed = ""
 	if row["kind"] == "gear":

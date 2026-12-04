@@ -134,6 +134,19 @@ func test_an_empty_ledger_offers_only_esc() -> void:
 	assert_string_contains(bank._footer(), "choose", "a list to choose from says so")
 
 
+## PIX-614: a cost the hero can pay stood in red, the colour of "Short by".
+func test_a_payable_cost_is_in_ink() -> void:
+	var kept := GameState.pack.gold
+	GameState.pack.gold = 20000
+	var bank: LedgerScreen = BankScreen.new()
+	add_child_autofree(bank)
+	var costs := bank.list.find_children("*", "Label", true, false).filter(func(label: Label) -> bool: return label.text.ends_with("g"))
+	assert_false(costs.is_empty(), "the bank's costs")
+	for cost: Label in costs:
+		assert_eq(cost.get_theme_color("font_color"), UiStyle.INK, "%s in ink" % cost.text)
+	GameState.pack.gold = kept
+
+
 func test_morvaxs_question_waits_for_an_arrow() -> void:
 	var ask: Screen = ThroneScreen.new()
 	add_child_autofree(ask)
@@ -257,6 +270,18 @@ func test_a_click_beside_a_question_answers_nothing() -> void:
 	_click(box.panel.get_global_rect().get_center())
 	assert_eq(picked, [], "only a click on an answer gives it")
 	assert_false(box.is_queued_for_deletion(), "and the question waits")
+
+
+## PIX-614: a question's footer said only "Esc not yet".
+func test_a_questions_footer_names_the_keys_that_answer() -> void:
+	var box := DialogueBox.new()
+	box.npc = {"id": "nobody", "name": "Nobody", "lines": ["Well?"]}
+	box.choices = ["Yes", "No"]
+	add_child_autofree(box)
+	var words := PackedStringArray()
+	PlayBridge.words(box.hints, words)
+	for word: String in ["choose", "answer", "not yet"]:
+		assert_has(words, word)
 
 
 ## PIX-600: the reply to an answer (Bertil's "Right. Beams can come from

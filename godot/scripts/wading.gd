@@ -11,6 +11,8 @@ extends RefCounted
 ## thin out, never fade; none with Reduce motion. It costs nothing: the
 ## shallows are walked as any open ground. The hero (World) and the foes
 ## (Enemy) wade; the villagers share one material and keep to their roads.
+## The sea cave's pools are waded too (PIX-614: heroes, bosses and slimes
+## stood in them as on the floor), their line and rings in its foam.
 
 ## How far a wader's feet sink, in pixels of its art: the hero stands 14
 ## tall on legs of 3, so two rows of leg still show over the waterline,
@@ -25,18 +27,21 @@ const RIPPLE_SECONDS := 0.6
 ## spreads.
 const RINGS: Array[Vector2] = [Vector2(3, 1.0), Vector2(4, 1.0), Vector2(5, 0.8), Vector2(6, 0.55), Vector2(7, 0.3)]
 const RING_SIZE := Vector2i(16, 8)
-## The mire's foam (inland_water.gdshaderinc's water_foam).
+## The mire's foam (inland_water.gdshaderinc's water_foam), and the sea
+## cave's (dungeon.gdshader's FOAM): the waterline's and the rings' colour.
 const LIP := Color(0.66, 0.7, 0.5)
+const SEA_LIP := Color(0.86, 0.95, 0.94)
 
 static var _rings: ImageTexture
 
 
 ## `figure` (its `sprite` wearing the fighters' material) as it stands this
 ## tick, in the shallows (`deep`) or out of them: sunk or not, and a ring
-## from under it where it has waded STRIDE since its last.
-static func tread(figure: Node2D, sprite: AnimatedSprite2D, deep: bool) -> void:
+## from under it where it has waded STRIDE since its last; in `lip`, the
+## water's foam.
+static func tread(figure: Node2D, sprite: AnimatedSprite2D, deep: bool, lip := LIP) -> void:
 	if deep != figure.has_meta(&"waded"):
-		sink(sprite, deep)
+		sink(sprite, deep, lip)
 		if deep:
 			figure.set_meta(&"waded", figure.global_position)
 		else:
@@ -46,15 +51,17 @@ static func tread(figure: Node2D, sprite: AnimatedSprite2D, deep: bool) -> void:
 	var last: Vector2 = figure.get_meta(&"waded")
 	if figure.global_position.distance_to(last) >= STRIDE:
 		figure.set_meta(&"waded", figure.global_position)
-		ripple(figure, sprite)
+		ripple(figure, sprite, lip)
 
 
-## Sinks `sprite` into the water to its waterline, or stands it back out.
-static func sink(sprite: AnimatedSprite2D, deep: bool) -> void:
+## Sinks `sprite` into the water to its waterline (drawn in `lip`), or
+## stands it back out.
+static func sink(sprite: AnimatedSprite2D, deep: bool, lip := LIP) -> void:
 	var material := sprite.material as ShaderMaterial
 	if material == null:
 		return
 	material.set_shader_parameter("wade", float(SINK) if deep else 0.0)
+	material.set_shader_parameter("wade_lip", lip)
 	material.set_shader_parameter("wade_foot", foot(sprite))
 
 
@@ -75,14 +82,16 @@ static func foot(sprite: AnimatedSprite2D) -> float:
 
 
 ## A ring on the water under `figure`, at its waterline: beside it in its
-## parent, under every figure as the shadows are, gone when it has spread.
-static func ripple(figure: Node2D, sprite: AnimatedSprite2D) -> void:
+## parent, under every figure as the shadows are, gone when it has spread;
+## in `lip`.
+static func ripple(figure: Node2D, sprite: AnimatedSprite2D, lip := LIP) -> void:
 	var parent := figure.get_parent()
 	if parent == null:
 		return
 	var ring := Sprite2D.new()
 	ring.texture = rings()
 	ring.hframes = RINGS.size()
+	ring.self_modulate = lip
 	ring.z_as_relative = false
 	# Its node a pixel above the figure's, so the y-sort draws it first (PIX-548
 	# review: added after, its back arc crossed the legs), its rings drawn
@@ -95,8 +104,9 @@ static func ripple(figure: Node2D, sprite: AnimatedSprite2D) -> void:
 	spread.tween_callback(ring.queue_free)
 
 
-## The rings' frames side by side: each an ellipse a pixel thick in the
-## lip's colour, whole pixels, the later ones with pixels left out.
+## The rings' frames side by side: each an ellipse a pixel thick in white,
+## tinted the water's lip as it's laid (ripple), whole pixels, the later
+## ones with pixels left out.
 static func rings() -> ImageTexture:
 	if _rings == null:
 		_rings = ImageTexture.create_from_image(draw_rings())
@@ -111,5 +121,5 @@ static func draw_rings() -> Image:
 			for x in RING_SIZE.x:
 				var d := Vector2(x + 0.5 - RING_SIZE.x / 2.0, (y + 0.5 - RING_SIZE.y / 2.0) * 2.0).length()
 				if absf(d - reach) < 0.75 and (absi(hash(Vector3i(x, y, n))) % 100) / 100.0 < RINGS[n].y:
-					image.set_pixel(n * RING_SIZE.x + x, y, LIP)
+					image.set_pixel(n * RING_SIZE.x + x, y, Color.WHITE)
 	return image

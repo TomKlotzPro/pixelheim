@@ -303,7 +303,7 @@ func _process(delta: float) -> void:
 	var cell := Vector2i((player.position / TILE).floor())
 	# In a feature's shallows the hero wades (PIX-548): by where they stand
 	# now, an arrival in them too.
-	Wading.tread(player, player.sprite, view.data.shallows.has(cell))
+	Wading.tread(player, player.sprite, view.data.shallows.has(cell), view.data.shallows_lip)
 	if cell == player_cell:
 		return
 	# A gatehouse's door opens once the hero is in under its arch (PIX-425).
@@ -618,6 +618,8 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 		hud.hint("dodge")
 	respawn_check = 0.0
 	soundscape.refresh()
+	# The long loops made ready under this build, not as each is first heard.
+	Sound.warm()
 	# Through a door that dissolves, the old picture is already fading out
 	# over this one; otherwise (a dungeon's floors, waking at the inn, the
 	# story's moments, a map drawn again) the new map comes in from the dark.
@@ -877,6 +879,10 @@ func hushed_build(must := false) -> bool:
 ## folk where the morning puts them - fading in. With no fades (reduced
 ## motion, a harness run) it simply happens.
 func sleep_through(then: Callable) -> void:
+	# What was said before the night is yesterday's (PIX-608: « Quest
+	# accepted », set back to wait by the tent's question, stood on the plate
+	# again on waking, ahead of the night's own line).
+	messages.clear()
 	_through_dark(func() -> void:
 		then.call()
 		folk.keep_hours(true)
@@ -960,6 +966,12 @@ func _spawn_player() -> void:
 	lights.world = self
 	add_child(lights)
 	lights.give_lantern(player)
+	# The shaders compiled a frame each from the start, not as each is first
+	# seen; not under the harness, whose flows end before a player would meet
+	# the stutter and whose software renderer compiles every shader slowly
+	# (CI's windowed shares ran past their 30 minutes with it).
+	if not harness:
+		add_child(ShaderWarm.new())
 	atmosphere = preload("res://scripts/atmosphere.gd").new()
 	atmosphere.world = self
 	add_child(atmosphere)

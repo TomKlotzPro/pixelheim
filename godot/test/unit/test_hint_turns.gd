@@ -560,6 +560,18 @@ func test_the_log_is_put_away_while_a_conversation_is_open() -> void:
 	assert_true(world.messages.log_box.visible, "anything else joining the world leaves it")
 
 
+## PIX-614: with Large reading text, « Quest accepted » stood out over the
+## next talk's box, cut by it. The plate is put away with the log.
+func test_the_plate_is_put_away_while_a_conversation_is_open() -> void:
+	world.messages.flash("Quest accepted")
+	world.messages.update()
+	assert_true(world.messages.message_box.visible, "up")
+	world.child_entered_tree.emit(autofree(Screen.new()))
+	assert_false(world.messages.message_box.visible, "a conversation opens: put away")
+	world.messages.update()
+	assert_true(world.messages.message_box.visible, "the world runs again: back")
+
+
 ## PIX-484: the journal's hint came up after the journal had been opened.
 ## Opening it is the lesson learnt: the hint goes, showing or held back, and
 ## never comes.

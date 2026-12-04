@@ -2365,6 +2365,10 @@ msgid "A fall now costs at least a night at the inn, and no longer wakes the wil
 msgstr "Une chute coûte désormais au moins une nuit à l'auberge, et ne réveille plus les terres sauvages : ce que vous avez nettoyé le reste, et ce qui vous a battu vous attend toujours"
 
 #: assets/data/changelog.json
+msgid "A fight under the Deepwood's trees reads clearly, Old Greymaw and the Seam Warden look like themselves from behind, the Frostgate meets the Reach without a ruled line, and you can step along Sela's tent"
+msgstr "Un combat sous les arbres des Bois-Profonds se lit bien, Vieille-Gueule-Grise et le Gardien du Filon se reconnaissent de dos, la Porte-Givre rejoint la Marche des Cendres sans ligne droite, et l'on peut longer la tente de Sela"
+
+#: assets/data/changelog.json
 msgid "A fine or epic drop's name rises over the fallen foe in its colour"
 msgstr "Le nom d'un butin raffiné ou épique s'élève au-dessus de l'ennemi tombé, dans sa couleur"
 
@@ -2665,6 +2669,10 @@ msgid "A side story's answer is said in its teller's own words before the Quest 
 msgstr "La réponse d'une histoire est dite par celui qui la raconte avant la plaque Quête accomplie, et un objectif d'une seule chose compte 0/1 jusqu'à ce qu'il soit rempli"
 
 #: assets/data/changelog.json
+msgid "A side story's find stands where it is told and shines, and E picks it up; messages come at their moment; the Vault's card keeps off the dragon; the Tidecaller calls the sea, not the forest"
+msgstr "L'objet d'une histoire se trouve là où on le dit et brille, et E le ramasse ; les messages arrivent à leur moment ; la carte du Caveau s'écarte du dragon ; l'Appelle-Marée appelle la mer, pas la forêt"
+
+#: assets/data/changelog.json
 msgid "A skeleton falls to a pile of bones and rises once, unless you strike the pile"
 msgstr "Un squelette tombe en un tas d'os et se relève une fois, à moins de frapper le tas"
 
@@ -2711,6 +2719,10 @@ msgstr "La morsure d'un loup, d'une gelée ou d'un squelette invoqué ne vous pr
 #: assets/data/changelog.json
 msgid "A swing, roll or skill pressed while your hero is busy is now kept for a moment and fires as soon as they can act, instead of being lost"
 msgstr "Un coup, une roulade ou une compétence pressés pendant que votre héros est occupé sont désormais gardés un instant et partent dès qu'il peut agir, au lieu d'être perdus"
+
+#: assets/data/changelog.json
+msgid "A sword asks before it drops, the journal's Done line is in reach with large text, and two dozen small things from the playtest are set right"
+msgstr "Une épée demande avant de tomber, la ligne des quêtes accomplies du journal reste accessible en grand texte, et deux douzaines de petits détails du test de jeu sont corrigés"
 
 #: assets/data/changelog.json
 msgid "A third dream under Sela's roof, the first night after Aske comes home"
@@ -5357,6 +5369,10 @@ msgid "Nine places that shared a track now have their own: Saltmere, the Frostga
 msgstr "Neuf lieux qui partageaient une musique ont désormais la leur : Saltmere, la Porte-Givre, Greyhold, Fernoir, la route de la montagne, l'auberge, les cryptes, la grotte de glace et le combat contre le dragon sur la place"
 
 #: assets/data/changelog.json
+msgid "No More Catches"
+msgstr "Plus d'accrocs"
+
+#: assets/data/changelog.json
 msgid "No Sale by Accident"
 msgstr "Rien sans le vouloir"
 
@@ -7761,6 +7777,10 @@ msgid "The game is live on the web, with auto-deploys on every change"
 msgstr "Le jeu est en ligne, avec un déploiement automatique à chaque changement"
 
 #: assets/data/changelog.json
+msgid "The game no longer catches as you play: every shader is ready from the first second, and every ambience is ready before you hear it, so a first step on the Reach, a first spell or the river's first murmur run smooth"
+msgstr "Le jeu n'accroche plus en jouant : chaque shader est prêt dès la première seconde et chaque ambiance avant qu'on l'entende, alors un premier pas dans la Marche des Cendres, un premier sort ou le premier murmure de la rivière restent fluides"
+
+#: assets/data/changelog.json
 msgid "The game plays at a normal loudness now, about 14 dB louder, the mix's balance kept and a limiter guarding against clipping; the steps are heard under the music, a blow dodged in a roll whooshes past, and hero creation, the codex, the map and the pause menu answer with their own small sounds"
 msgstr "Le jeu joue désormais à un volume normal, environ 14 dB plus fort, l'équilibre du mixage conservé et un limiteur contre la saturation ; on entend les pas sous la musique, un coup esquivé en roulade passe en sifflant, et la création du héros, le codex, la carte et le menu de pause répondent par leurs propres petits sons"
 
@@ -9107,6 +9127,18 @@ msgstr "Votre ombre a cessé de vous suivre comme une malédiction : les perso
 #: assets/data/changelog.json
 msgid "Your title lives on the HUD and the stat sheet - you are not 'Lv 12 Warrior', you are a Champion"
 msgstr "Votre titre s'affiche dans l'interface et sur la fiche de caractéristiques - vous n'êtes pas « Niv. 12 Guerrier », vous êtes Champion"
+
+#: assets/data/combat.json
+msgid "%s calls - the tide pools answer!"
+msgstr "%s lance son appel - les flaques de marée répondent !"
+
+#: assets/data/combat.json
+msgid "%s howls - the forest answers!"
+msgstr "%s hurle - la forêt répond !"
+
+#: assets/data/combat.json
+msgid "%s raises its hand - the floor answers!"
+msgstr "%s lève la main - le sol répond !"
 
 #: assets/data/combat.json
 msgid "(A breath fifty years long.) ...Then my watch is over. (He holds out Oskar's shield.) Take it to her. Tell her I kept it."
@@ -14953,8 +14985,8 @@ msgid "Bring Liane's lantern up from the glass hall"
 msgstr "Remonter la lanterne de Liane de la salle de verre"
 
 #: assets/data/progression.json
-msgid "Bring Tam's ladle up from the wreck in the sea cave"
-msgstr "Remonter la louche de Tam de l'épave, dans la Grotte marine"
+msgid "Bring Tam's ladle up from the wreck"
+msgstr "Remonter la louche de Tam de l'épave"
 
 #: assets/data/progression.json
 msgid "Bring a settler home to Pixelheim"
@@ -15022,7 +15054,7 @@ msgstr "Capitaines mis à la retraite"
 
 #: assets/data/progression.json
 msgid "Caravan Guard"
-msgstr "La garde des caravanes"
+msgstr "La Garde des caravanes"
 
 #: assets/data/progression.json
 msgid "Carry Ana's good boots home to her in Pixelheim."
@@ -15318,7 +15350,7 @@ msgstr "Fafnyr : « Des cloches. Pourquoi faut-il toujours des cloches. »
 
 #: assets/data/progression.json
 msgid "Father's Badge"
-msgstr "L'insigne du père"
+msgstr "L'Insigne du père"
 
 #: assets/data/progression.json
 msgid "Feed for the Post"
@@ -16582,7 +16614,7 @@ msgstr "Écuyer"
 
 #: assets/data/progression.json
 msgid "Stand Down"
-msgstr "La relève"
+msgstr "La Relève"
 
 #: assets/data/progression.json
 msgid "Starcaller"
@@ -16606,7 +16638,7 @@ msgstr "Des golems de pierre ont pris la halle des wagonnets."
 
 #: assets/data/progression.json
 msgid "Stones That Walk"
-msgstr "Les pierres qui marchent"
+msgstr "Les Pierres qui marchent"
 
 #: assets/data/progression.json
 msgid "Strongbox recovered"
@@ -16734,7 +16766,7 @@ msgstr "La Fièvre des marais"
 
 #: assets/data/progression.json
 msgid "The Fifth Letter"
-msgstr "La cinquième lettre"
+msgstr "La Cinquième Lettre"
 
 #: assets/data/progression.json
 msgid "The First Deposit"
@@ -16758,19 +16790,19 @@ msgstr "Le Dernier Chariot"
 
 #: assets/data/progression.json
 msgid "The Letter to Blackiron"
-msgstr "La lettre pour Fernoir"
+msgstr "La Lettre pour Fernoir"
 
 #: assets/data/progression.json
 msgid "The Letter to Greyhold"
-msgstr "La lettre pour Greyhold"
+msgstr "La Lettre pour Greyhold"
 
 #: assets/data/progression.json
 msgid "The Letter to Saltmere"
-msgstr "La lettre pour Saltmere"
+msgstr "La Lettre pour Saltmere"
 
 #: assets/data/progression.json
 msgid "The Letter to the Frostgate"
-msgstr "La lettre pour la Porte-Givre"
+msgstr "La Lettre pour la Porte-Givre"
 
 #: assets/data/progression.json
 msgid "The Lighthouse Lens"
@@ -16810,7 +16842,7 @@ msgstr "La Marche éclairée"
 
 #: assets/data/progression.json
 msgid "The Saltmere Mermaid"
-msgstr "La sirène de Saltmere"
+msgstr "La Sirène de Saltmere"
 
 #: assets/data/progression.json
 msgid "The Smugglers' Story"
@@ -16822,7 +16854,7 @@ msgstr "L'Appelle-Marée"
 
 #: assets/data/progression.json
 msgid "The Tree With a Door"
-msgstr "L'arbre à la porte"
+msgstr "L'Arbre à la porte"
 
 #: assets/data/progression.json
 msgid "The Troll Toll"
@@ -16834,7 +16866,7 @@ msgstr "Les Renégats"
 
 #: assets/data/progression.json
 msgid "The Watchword"
-msgstr "Le mot de passe"
+msgstr "Le Mot de passe"
 
 #: assets/data/progression.json
 msgid "The board on the square lists what Pixelheim needs next. Lamps first: some coin and three marsh reeds."
@@ -18341,6 +18373,14 @@ msgid "%dg deposited, %dg earned so far (at most %dg)."
 msgstr "Dépôt : %d o, gains : %d o jusqu'ici (%d o au plus)."
 
 #: scripts/bank_screen.gd
+msgid "%s: expanded"
+msgstr "%s : agrandissement fait"
+
+#: scripts/bank_screen.gd
+msgid "%s: not yet"
+msgstr "%s : pas encore"
+
+#: scripts/bank_screen.gd
 msgid "Already expanded."
 msgstr "Déjà agrandi."
 
@@ -18409,8 +18449,8 @@ msgid "Nothing to withdraw."
 msgstr "Rien à retirer."
 
 #: scripts/bank_screen.gd
-msgid "On the road: %dg staked, back in %d steps."
-msgstr "En route : mise de %d o, retour dans %d pas."
+msgid "On the road: %dg staked, back by %s."
+msgstr "En route : mise de %d o, de retour à %s."
 
 #: scripts/bank_screen.gd
 msgid "Own a business first: buy its deed from the keeper."
@@ -18594,7 +18634,7 @@ msgstr "Chaque mise à mort enseigne. Les familles, pas les visages."
 
 #: scripts/codex_screen.gd
 msgid "Found in %s."
-msgstr "Se trouve : %s."
+msgstr "Où les trouver : %s."
 
 #: scripts/codex_screen.gd
 msgid "Lv %d  HP %d  ATK %d  DEF %d  %d xp"
@@ -18845,16 +18885,20 @@ msgid "%d  %s"
 msgstr "%d  %s"
 
 #: scripts/dialogue_box.gd
+msgid "answer"
+msgstr "répondre"
+
+#: scripts/dialogue_box.gd
+msgid "choose"
+msgstr "choisir"
+
+#: scripts/dialogue_box.gd
 msgid "leave"
 msgstr "quitter"
 
 #: scripts/dialogue_box.gd
 msgid "not yet"
 msgstr "plus tard"
-
-#: scripts/elite_brain.gd
-msgid "%s howls - the forest answers!"
-msgstr "%s hurle - la forêt répond !"
 
 #: scripts/enemy.gd
 msgid "%s is afflicted by %s!"
@@ -18929,6 +18973,10 @@ msgid "Furnish"
 msgstr "Meubler"
 
 #: scripts/home_screen.gd
+msgid "In your house: %s."
+msgstr "Dans votre maison : %s."
+
+#: scripts/home_screen.gd
 msgid "It takes two."
 msgstr "Il en faut deux."
 
@@ -18943,6 +18991,10 @@ msgstr "Il manque des matériaux ou du savoir-faire."
 #: scripts/home_screen.gd
 msgid "Not possible right now."
 msgstr "Impossible pour l'instant."
+
+#: scripts/home_screen.gd
+msgid "Nothing placed in your house yet."
+msgstr "Rien n'est encore placé dans votre maison."
 
 #: scripts/home_screen.gd
 msgid "Nothing to do here yet."
@@ -19253,10 +19305,6 @@ msgid "You'd better hold on to that."
 msgstr "Mieux vaut garder ça."
 
 #: scripts/inventory_screen.gd
-msgid "choose"
-msgstr "choisir"
-
-#: scripts/inventory_screen.gd
 msgid "craft"
 msgstr "fabriquer"
 
@@ -19429,7 +19477,7 @@ msgid "No pages yet. Deliver a piece of post and its place gets a page."
 msgstr "Pas encore de page. Remettez un pli, et son lieu aura sa page."
 
 #: scripts/journal_screen.gd
-msgid "No quests taken yet. Someone with a ! over their head has one for you."
+msgid "No quests open now. Someone with a ! over their head has one for you."
 msgstr "Aucune quête en cours. Ceux qui ont un « ! » au-dessus de la tête en ont une pour vous."
 
 #: scripts/journal_screen.gd
@@ -20205,14 +20253,6 @@ msgid "%d junk"
 msgstr "%d en camelote"
 
 #: scripts/shop_screen.gd
-msgid "%s\nA bigger house: its new rooms wait the next time you walk in."
-msgstr "%s\nUne maison plus grande : ses nouvelles pièces vous attendent à votre prochaine visite."
-
-#: scripts/shop_screen.gd
-msgid "%s\nOwn this business: its till fills with %d gold a day, and you pay a tenth less here."
-msgstr "%s\nPossédez ce commerce : sa caisse se remplit de %d pièces d'or par jour, et vous payez un dixième de moins ici."
-
-#: scripts/shop_screen.gd
 msgid "%s hands you the till: +%d gold."
 msgstr "%s vous remet la caisse : +%d or."
 
@@ -20223,6 +20263,10 @@ msgstr "%s niveau %d"
 #: scripts/shop_screen.gd
 msgid "+ gem"
 msgstr "+ gemme"
+
+#: scripts/shop_screen.gd
+msgid "A bigger house: its new rooms wait the next time you walk in."
+msgstr "Une maison plus grande : ses nouvelles pièces vous attendent à votre prochaine visite."
 
 #: scripts/shop_screen.gd
 msgid "A lucky brew: 2x %s! %s"
@@ -20327,6 +20371,10 @@ msgstr "Rien à démonter. L'équipement porté reste sur votre dos."
 #: scripts/shop_screen.gd
 msgid "Nothing to sell. Worn gear stays on your back."
 msgstr "Rien à vendre. L'équipement porté reste sur votre dos."
+
+#: scripts/shop_screen.gd
+msgid "Own this business: its till fills with %d gold a day, and you pay a tenth less here."
+msgstr "Possédez ce commerce : sa caisse se remplit de %d pièces d'or par jour, et vous payez un dixième de moins ici."
 
 #: scripts/shop_screen.gd
 msgid "Owner's pick"
@@ -20749,8 +20797,8 @@ msgid "stun"
 msgstr "étourdissement"
 
 #: scripts/state/bearing.gd
-msgid "For the board on the square: %s"
-msgstr "Pour le tableau d'avis : %s"
+msgid "%s, on the projects board: %s and %s"
+msgstr "%s, au tableau d'avis : %s et %s"
 
 #: scripts/state/bearing.gd
 msgid "Hand it in to %s."
@@ -21555,10 +21603,6 @@ msgstr "dépenser un point (reste %d)"
 #: scripts/stats_screen.gd
 msgid "spend a skill point (%d left)"
 msgstr "dépenser un point de compétence (reste %d)"
-
-#: scripts/throne_screen.gd
-msgid "answer"
-msgstr "répondre"
 
 #: scripts/title_screen.gd
 msgid "Continue  %s, Lv %d"

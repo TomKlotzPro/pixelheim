@@ -170,6 +170,21 @@ static func way_off(on_page: Array, from: String, to: String) -> Dictionary:
 	return {}
 
 
+## The first of the maps on a page (`on_page`: their ids) the way from map
+## `from` to map `to` crosses, "" when it crosses none (PIX-614: the hero in
+## Saltmere, headed for the village, the Captain's Hall's page showed a Goal
+## on its way up, a way the hero's never went by).
+static func way_in(on_page: Array, from: String, to: String) -> String:
+	var here := from
+	for hop in 64:
+		if here in on_page:
+			return here
+		if here == "" or here == to:
+			return ""
+		here = Bearing.through(here, Bearing.way_out(here, to))
+	return ""
+
+
 ## The page `delta` pages on from `at`, wrapping round.
 static func turn(pages: Array[String], at: String, delta: int) -> String:
 	if pages.is_empty():

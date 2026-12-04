@@ -459,7 +459,9 @@ func _rows_for(tab_name: String) -> Array[Dictionary]:
 				var row := {
 					"key": "deed:" + map_id,
 					"label": Text.t("Deed: %s") % deed["name"], "icon": "deed",
-					"detail": Text.t("%s\nOwn this business: its till fills with %d gold a day, and you pay a tenth less here.") % [deed["name"], Town.daily_rent(map_id, false, GameState.town_tier())],
+					# The card's title names it already (PIX-614: the name twice, a
+					# large line of it with Large text).
+					"detail": Text.t("Own this business: its till fills with %d gold a day, and you pay a tenth less here.") % Town.daily_rent(map_id, false, GameState.town_tier()),
 					"verb": "Buy the deed", "enabled": not owned and pack.gold >= int(deed["cost"]),
 					"action": func() -> void: _after(GameState.holdings.buy_property(map_id), "The deed is yours.", "Not enough gold."),
 				}
@@ -474,7 +476,7 @@ func _rows_for(tab_name: String) -> Array[Dictionary]:
 				out.append({
 					"key": "house",
 					"label": Text.t("Deed: %s") % bigger["name"], "icon": "deed", "cost": int(bigger["cost"]),
-					"detail": Text.t("%s\nA bigger house: its new rooms wait the next time you walk in.") % bigger["name"],
+					"detail": Text.t("A bigger house: its new rooms wait the next time you walk in."),
 					"verb": "Sign the deed", "enabled": pack.gold >= int(bigger["cost"]),
 					"action": func() -> void:
 						var text := GameState.household.buy_house_upgrade()
@@ -749,7 +751,8 @@ func _row(row: Dictionary, chosen: bool, tab_name: String, index: int) -> Contro
 		coins.modulate.a = 1.0 if row["enabled"] else 0.55
 		money.append(coins)
 	if row.get("price", "") != "":
-		money.append(UiStyle.label(row["price"], 16, UiStyle.LAMP if row["enabled"] else UiStyle.FADED))
+		# Payable in ink, never the red of "Short by" (PIX-614).
+		money.append(UiStyle.label(row["price"], 16, UiStyle.INK if row["enabled"] else UiStyle.FADED))
 	var marks: Array[Control] = []
 	if int(row.get("count", 1)) > 1:
 		marks.append(UiStyle.label("x%d" % row["count"], 16, UiStyle.INK))
