@@ -855,7 +855,8 @@
               "gold": 240,
               "xp": 20
             },
-            "after": "Business is good. Don't ask which business."
+            "after": "Business is good. Don't ask which business.",
+            "mark": {"mapId": "saltmere", "x": 12, "y": 19, "look": "chest", "lines": ["Rook's new strongbox. Chalked on the lid: ROOK & PARTNER. FINE GOODS. NO QUESTIONS. It has two padlocks.", "Rook's strongbox. This week the lid says: BACK SOON. DON'T. There's a third padlock, and a small bell.", "Rook's strongbox. The lid says: PARTNER'S HALF INSIDE. And under it, smaller: IN SPIRIT."]}
           },
           {
             "id": "return",
@@ -866,7 +867,8 @@
               "xp": 25,
               "itemId": "pearl"
             },
-            "after": "Honest work's slower. The beer tastes better, though."
+            "after": "Honest work's slower. The beer tastes better, though.",
+            "mark": {"mapId": "saltmere", "x": 32, "y": 19, "look": "chest_open", "lines": ["The captain's chest, open on the quay for all to see. Brin has chalked on it: SALTMERE'S. HANDS OFF. THAT MEANS YOU, ROOK.", "The captain's chest. A slate inside keeps count: NETS MENDED. BELL ROPE BOUGHT. ONE ROUND FOR THE HARBOUR. Rook has signed as witness.", "The captain's chest, a little emptier. The slate says: NEW ROOF FOR MARTA'S SHED. Under it: ROOK HELD THE LADDER. HONESTLY."]}
           }
         ]
       }
@@ -1102,7 +1104,8 @@
               "gold": 180,
               "xp": 20
             },
-            "after": "I fetch the water. It's a living. It's what's left of one."
+            "after": "I fetch the water. It's a living. It's what's left of one.",
+            "mark": {"mapId": "saltmere", "x": 28, "y": 19, "look": "notice", "lines": ["A notice from Greyhold, nailed up for the coast to read: FIVE RED CLOAKS, FOUND. FAMILIES MAY VISIT ON SUNDAYS. BRING SOUP. - SGT. ULLA", "Greyhold's notice. Someone has added in pencil: THEY ONLY RAN. And under that, in another hand: SO WOULD YOU.", "Greyhold's notice, gone soft in the sea air. A new line at the bottom: THE FAMILIES' SOUP IS BETTER THAN OURS. KEEP IT COMING. - SGT. ULLA"]}
           }
         ]
       }
@@ -1311,7 +1314,8 @@
               "gold": 25,
               "xp": 10
             },
-            "after": "Bram and I walk out on Sundays now. He talks about cheese. I let him."
+            "after": "Bram and I walk out on Sundays now. He talks about cheese. I let him.",
+            "bench": {"x": 36, "y": 28, "sit": [{"id": "villager_bram", "lines": ["Market day. We sit. She watches the stalls, I watch her watch the stalls. I've never been this happy sitting down.", "I gave the fence the day off. It'll manage. I've left it a note."]}, {"id": "reach_odile", "lines": ["He bought me a ribbon at the market, then told me which cheese it reminded him of. Nobody's ever courted me so thoroughly.", "Duchess is minding the flock. She's bitten nobody today. She's saving it for Bram."]}]}
           },
           {
             "id": "keep",
@@ -1321,7 +1325,8 @@
               "gold": 60,
               "xp": 5
             },
-            "after": "Another letter today. My hair is \"like a good crust\". He's getting better at this."
+            "after": "Another letter today. My hair is \"like a good crust\". He's getting better at this.",
+            "mark": {"mapId": "overworld", "x": 76, "y": 35, "look": "letter", "lines": ["This week's letter in the hollow, sealed with wax: \"Your laugh is like a door with good hinges.\" You put it back for Odile.", "A new letter in the oak: \"I think of you whenever I see a goose. I see a lot of geese.\" You put it back for Odile.", "Another letter, smelling of cheese: \"You are finer than a fence on a sunny day.\" From him, that's everything. You put it back.", "Two letters this week: his, and her answer. \"Dear Whoever. Sign the next one, you great lump.\" You leave them be."]}
           }
         ]
       }
@@ -1423,7 +1428,8 @@
               "gold": 40,
               "xp": 15
             },
-            "after": "I knock on the little door now and then. Today it said \"Still no.\" Polite, whoever it is."
+            "after": "I knock on the little door now and then. Today it said \"Still no.\" Polite, whoever it is.",
+            "mark": {"mapId": "deepwood", "x": 21, "y": 7, "look": "oak", "before": true, "lines": ["You knock on the little door. A small voice says: \"Not today, thank you.\"", "You knock on the little door. A small voice says: \"We gave at the last knock.\"", "You knock on the little door. A small voice says: \"Wipe your feet. ...No, you still can't come in.\"", "You knock on the little door. A small voice says: \"Nobody's home. This is the door speaking.\"", "You knock on the little door. A small voice says: \"Is that Bertil? Tell him it's a lovely axe, and still no.\"", "You knock on the little door. A note slides out under it: \"Thank you for the tree. Please stop knocking.\""]}
           },
           {
             "id": "fell",
@@ -1433,7 +1439,8 @@
               "gold": 160,
               "xp": 8
             },
-            "after": "Loras owes me a tree. He's offered me a song instead. I've told him where he can put his song."
+            "after": "Loras owes me a tree. He's offered me a song instead. I've told him where he can put his song.",
+            "mark": {"mapId": "deepwood", "x": 21, "y": 7, "look": "stump", "lines": ["The stump of Bertil's oak, wide as a table, his axe left in it. The little mat is still there. Somebody has straightened it.", "Bertil's stump. Loras has chalked on it: SORRY ABOUT THE DOOR. Under it, in Bertil's hand: SORRY ABOUT THE TREE.", "Bertil's stump. Someone has planted an acorn beside it, with a stick to mark the spot. The stick has a very small door painted on it."]}
           }
         ]
       }

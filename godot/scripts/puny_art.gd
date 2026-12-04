@@ -309,6 +309,12 @@ const VILLAGERS := {
 	"odile": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "auburn", "cloth": "sky", "skin": "tan"}},
 	"bertil": {"sheet": MAN, "family": "medieval", "dye": {"hair": "ginger", "cloth": "forest", "dress": "brown"}},
 	"pike": {"sheet": MAN, "family": "medieval", "dye": {"hair": "white", "cloth": "olive", "dress": "navy", "skin": "pale"}},
+	# Who a side story's answer brings (PIX-623): Snikt, Brann's goblin with
+	# a job (Shade's goblin at the hero's size, as everyone who talks is; his
+	# hat is the villager's `hat`), and Hob, one of Fenwick's red cloaks home
+	# in Saltmere.
+	"snikt": {"sheet": "characters/aligned/Orc-Peon-Red.png", "family": "puny"},
+	"hob": {"sheet": MAN, "family": "medieval", "dye": {"hair": "blonde", "cloth": "red", "skin": "tan"}},
 	# Market day's visitors (PIX-619): the fishwife, the caravan's hand, the
 	# baker, the curio man and the spicer.
 	"brenna": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "grey", "cloth": "sky", "skin": "tan"}},

@@ -119,6 +119,10 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 				owner.progression.firsts.append(once)
 			owner.pack.add_item(carried["itemId"])
 			Gains.add_item(gains, carried["itemId"])
+	# What an answer's guest in a pack had on them (PIX-623, Choices.guest).
+	if fighter.has("carries"):
+		owner.pack.add_item(fighter["carries"])
+		Gains.add_item(gains, fighter["carries"])
 	if fighter.has("named"):
 		log.append_array(hunted(fighter["named"]))
 	var kind := "boss" if Bestiary.is_boss(fighter["id"]) else ("elite" if fighter["elite"] else "normal")
@@ -230,7 +234,9 @@ func grant_levels() -> int:
 		owner.leveled_up.emit(owner.hero.level, ranked)
 		owner.healed.emit()
 		if ranked:
-			owner.ranked_up.emit(Ranks.title(owner.hero.role_id, owner.hero.level))
+			var title := Ranks.title(owner.hero.role_id, owner.hero.level)
+			owner.last_deed = {"kind": "rank", "title": title}
+			owner.ranked_up.emit(title)
 	return gained
 
 

@@ -479,6 +479,11 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 			enemy.fighter["name"] = Text.t("Elite %s") % called if enemy.fighter.get("elite", false) else called
 		if Packs.of_the_night(spawn):
 			enemy.fighter = Packs.by_night(enemy.fighter)
+		# Someone an answer sent here leads the pack (PIX-623: Snikt, chased
+		# off Brann's stores, with Brann's lunch).
+		var guest := Choices.guest(spawn, GameState.progression) if i == 0 else {}
+		if not guest.is_empty():
+			enemy.fighter.merge({"name": guest["name"], "carries": guest["carries"]}, true)
 		if asleep:
 			enemy.set_asleep(true)
 	pack_alive[spawn["id"]] = cells.size()
