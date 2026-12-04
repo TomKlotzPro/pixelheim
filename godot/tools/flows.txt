@@ -671,6 +671,9 @@ tidecaller-hint-after | --map seacave_grotto --at 23,12 hints fight kill --foe t
 # edge, and the fishing spot's cap, under the water faced, stood behind the
 # Next line. It stands at the water's side, clear of the line and the hero.
 jetty-head-cap | --map saltmere --at 31,30 --walk d --wait 0.6 --zoom play | map=saltmere cell=\(31, 31\) prompt=shown hudclash=none | field travel
+# PIX-614: the head is two planks wide since v0.423, and E on its east one
+# did nothing: both fish.
+jetty-head-east | --map saltmere --at 32,30 --walk d --keys e | map=saltmere cell=\(32, 31\) floats=.+ | field travel
 # A boss's fall leaves no words on one another (PIX-345: the Victory card
 # stood on the gold, the drops and LEVEL UP rising, LEVEL UP rose under the
 # boss bar, and the dodge, up as Saltmere's name came, was pushed down over
@@ -1043,6 +1046,9 @@ look-galleries | --map seacave_galleries | map=seacave_galleries dressed=sea:wat
 pool-passage | --map seacave --at 8,24 --walk u,u,u | map=seacave cell=\(8, 20\) pool=dry | dungeon
 pool-sliver | --map seacave --at 7,24 --walk u | map=seacave cell=\(7, 23\) pool=dry | dungeon
 pool-room | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool=wet | dungeon
+# PIX-614: heroes, bosses and slimes stood in the pools as on the floor:
+# they wade them, as the Mirefen's shallows.
+pool-wade | --map seacave --at 15,24 --walk d | map=seacave cell=\(15, 25\) pool=wet wade=1 | dungeon
 look-shafts | --map shafts_gallery | map=shafts_gallery dressed=mine:.*props\d+,rail\d+ | dungeon
 look-cellars | --map cellars_crypt | map=cellars_crypt dressed=crypt:bones\d+,.*niches\d+,webs\d+ | dungeon
 look-icecave | --map icecave | map=icecave dressed=ice | dungeon

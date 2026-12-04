@@ -215,6 +215,11 @@ func test_drawn_on_the_reach() -> void:
 	assert_eq(AshRuins.describe(view), "floors 5 posts %d chimneys 5 doorframes 5 beams 5 trees 40 carts 5 rubble 5 logs 14 mended 0" % _posts())
 	var charred := actors.find_children("*", "Sprite2D", true, false).filter(func(sprite: Sprite2D) -> bool: return sprite.modulate == AshRuins.CHARRED)
 	assert_gt(charred.size(), 20, "the frames and carts charred")
+	# PIX-614: a hero in a doorway stood under its posts and lintel.
+	var doors := actors.find_children("*", "Sprite2D", true, false).filter(func(sprite: Sprite2D) -> bool: return sprite.texture == AshArt.texture("doorframe"))
+	assert_eq(doors.size(), 5)
+	for door: Sprite2D in doors:
+		assert_eq((door.material as ShaderMaterial).shader, preload("res://shaders/see_through.gdshader"), "see-through round the hero")
 
 
 ## How many log walls a stead's frames and paddocks stand: every wall but

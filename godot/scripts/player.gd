@@ -40,8 +40,10 @@ const PRESS_KEPT_SECONDS := 0.15
 ## still unable when the wait is up, its slot says so (_not_ready).
 const SKILL_KEPT_SECONDS := 0.5
 ## The hero's sprite while an ailment wears on their health (PIX-484: the
-## icon over the head is a few pixels).
-const AILING_TINTS := {"poison": Color(0.66, 1.0, 0.55), "burn": Color(1.0, 0.7, 0.5)}
+## icon over the head is a few pixels). Poison's a pale green that leaves
+## the robe its colour (PIX-614: at 0.66, 1, 0.55 a mage blinking from a
+## hit was a flat olive shape among the goblins, face and robe lost).
+const AILING_TINTS := {"poison": Color(0.85, 1.0, 0.8), "burn": Color(1.0, 0.7, 0.5)}
 
 var world: World
 ## Mirrors GameState.hero.hp, the web hero's real health (PIX-126).

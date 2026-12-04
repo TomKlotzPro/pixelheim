@@ -855,6 +855,9 @@ func test_the_hero_is_told_of_poison_once_and_wears_its_colour() -> void:
 	assert_true(hero.afflict(poison))
 	assert_eq(hero.world.messages.said, ["You are poisoned!"] as Array[String])
 	assert_eq(hero.sprite.modulate, hero.AILING_TINTS["poison"], "the hero in poison's green")
+	# PIX-614: a pale green, the robe still its own red and blue, not an
+	# olive shape among the goblins.
+	assert_gte(minf(hero.AILING_TINTS["poison"].r, hero.AILING_TINTS["poison"].b), 0.8, "a pale green")
 	assert_true(hero.afflict(poison))
 	assert_eq(hero.world.messages.said.size(), 1, "renewed: not said again")
 	hero.sprite.modulate.a = 0.45

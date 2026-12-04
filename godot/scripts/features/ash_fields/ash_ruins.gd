@@ -322,6 +322,9 @@ static func _draw(view: MapView, piece: Dictionary) -> void:
 		"doorframe":
 			sprite.texture = AshArt.texture("doorframe")
 			stand_on(view, sprite, cell, Vector2(0, TILE - sprite.texture.get_height()))
+			# See-through round a hero in the doorway, as the well's roof is
+			# (PIX-614: its posts and lintel hid them).
+			see_through(sprite)
 			if mended:
 				sprite.modulate = WEATHERED
 			return
