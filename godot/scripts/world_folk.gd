@@ -46,7 +46,8 @@ func folk_of(data: MapData) -> Array:
 			folk.append(MarketDay.barker())
 	# Someone out from the village to see a healed lamp (PIX-324).
 	folk.append_array(Lamps.visitors(Lamps.now(data.id), Gathering.day_of(GameState.world.steps)))
-	return folk
+	# Someone by the road today (PIX-625), away from home while they wait.
+	return WaysideMoments.placed(folk, data.id, WaysideMoments.today())
 
 
 ## The villager `npc` (folk_of) made and stood at home.

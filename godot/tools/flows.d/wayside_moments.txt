@@ -1,0 +1,28 @@
+# Wayside moments (PIX-625): a feature's flows, read after tools/flows.txt
+# as its own (scripts/features/wayside_moments/), a line each as in
+# flows.txt. At most one small scene a day by a road, dealt from the day
+# once the Post has opened: someone with a "!" and a small question.
+#
+# Day 9 deals Gil the pedlar on the Reach's south road, his handcart beside
+# him; before the Post opens, nobody waits by the road.
+wayside-dealt | --map overworld --post open --day 9 --at 28,35 | wayside=today:pedlar_hat@overworld:28,34 here:pedlar_hat:waits prop:handcart | field story
+wayside-before-post | --map overworld --day 9 --at 28,35 | wayside=today:none | field story
+# E on him: his lines, then his question; swapped for a story, he says so
+# and the plate says what it paid. Done for the day: only the day is kept.
+wayside-ask | --map overworld --post open --day 9 --at 28,35 --keys w,e,e --lang en | open=dialogue_box said=This hat\..* wayside=.* here:pedlar_hat:waits.* | field story
+wayside-swap | --map overworld --post open --day 9 --at 28,35 --keys w,e,e,1,wait,e --wait 0.3 --lang en | open=none plate=By the wayside: \+5 XP, Somebody's Hat\. wayside=today:none here:pedlar_hat:done prop:handcart done:pedlar_hat@9 | field story
+wayside-keep | --map overworld --post open --day 9 --at 28,35 --keys w,e,e,s,s,e,wait,e --wait 0.3 --lang en | open=none plate=By the wayside: \+8 XP\. wayside=today:none here:pedlar_hat:done.* | field story
+# Asked again, he has no more questions: his word for the road.
+wayside-after | --map overworld --post open --day 9 --at 28,35 --keys w,e,e,1,wait,e,wait,e --lang en | open=dialogue_box said=Safe roads, courier\..* | field story
+wayside-swap-fr | --map overworld --post open --day 9 --at 28,35 --keys w,e,e,1,wait,e --wait 0.3 --lang fr | open=none plate=Au bord du chemin.* wayside=today:none here:pedlar_hat:done.* | field story lang
+# The morning after one is done is quiet; the next, another comes, never
+# the one done.
+wayside-next-day | --map overworld --post open --day 10 --wayside pedlar_hat:9 --at 28,35 | wayside=today:none done:pedlar_hat@9 | field story
+wayside-day-after | --map overworld --post open --day 12 --wayside pedlar_hat:9 --at 28,35 | wayside=today:bard_rhyme@overworld:32,34 here:bard_rhyme:waits done:pedlar_hat@9 | field story
+# Pip after his frog by the marsh road, from the Village: not on the square
+# while he waits; once home, the village has heard.
+wayside-pip | --map overworld --town-tier 2 --post open --day 1 --at 32,35 | wayside=today:pip_frog@overworld:32,34 here:pip_frog:waits prop:frog | field story
+wayside-pip-away | --map town --town-tier 2 --post open --day 1 | wayside=today:pip_frog@overworld:32,34 away:kid_pip | town story
+wayside-pip-home | --map overworld --town-tier 2 --post open --day 1 --at 32,35 --keys w,e,e,1,wait,e --wait 0.3 --lang en | open=none plate=By the wayside: \+10 XP\. wayside=today:none here:pip_frog:done prop:frog done:pip_frog@1 | field story
+wayside-pip-news | --map town --town-tier 2 --deed wayside:pip_frog --talk-to villager_ana --lang en | open=dialogue_box said=You found Pip!.* | town story
+wayside-pip-news-fr | --map town --town-tier 2 --deed wayside:pip_frog --talk-to villager_ana --lang fr | open=dialogue_box said=Vous avez retrouvé Pip.* | town story lang

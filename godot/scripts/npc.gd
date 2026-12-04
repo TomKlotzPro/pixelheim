@@ -378,6 +378,9 @@ func _refresh_mark() -> void:
 		# Morvax with his question (PIX-253 step 10): the same.
 		if id == Homecoming.MORVAX and Homecoming.choice_due(GameState.progression, GameState.settlement):
 			kind = "letter"
+		# Someone by the road with a question (PIX-625), till it's answered.
+		if data.has("wayside") and not GameState.world.wayside.has(data["wayside"]):
+			kind = "offer"
 		# On the Night of Ash, the survivor its step waits on (PIX-426): where
 		# the arrow and the map's goal point.
 		if GameState.progression.prologue != Prologue.DONE and id == Prologue.goal(GameState.progression.prologue)["who"]:

@@ -282,6 +282,8 @@ func test_every_deed_line_is_a_real_deed() -> void:
 					assert_true(of == "" or of in Bestiary.region_ids(), where)
 				"lantern", "festival":
 					assert_eq(of, "", where)
+				"wayside":
+					assert_true(WaysideMoments.moment(of).get("news", false), "%s: a moment that is news" % where)
 				_:
 					fail_test("%s: a deed of no kind we know" % where)
 			var line: String = own[key]

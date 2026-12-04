@@ -1,0 +1,168 @@
+{
+  "about": "PIX-625, wayside moments (After an hour, proposal 11): at most one small scene a day by a road, dealt from the day as the patches are (WaysideMoments, scripts/features/wayside_moments/). Each moment is someone by the road with a \"!\": `name` and `look` (PunyArt.VILLAGERS), or `npc`, a villager of npcs.json who is away from home that day; `prop`, what stands beside them (HamletArt's piece `art`, a farm animal `animal`, or the frog), on the spot's last cell; `at`, the spots it may stand at, each [map, x, y, prop x, prop y], beside a road (test_wayside_moments); its `lines`, a question with two `options` (a `label`, the `line` said back, a `reward` of gold, xp, an itemId or `stamp`: the courier's book stamped where it happened), and `after`, said once it is done. `news`: the village talks about it (npcs.json deedLines, wayside:<id>). Nothing expires: a moment passed by comes again another day. Saved: only the day each was done (WorldState.wayside).",
+  "moments": [
+    {
+      "id": "pedlar_hat",
+      "name": "Gil the Pedlar",
+      "look": "gil",
+      "prop": {"art": "handcart"},
+      "at": [["overworld", 28, 34, 29, 34], ["overworld", 35, 34, 36, 34], ["overworld", 87, 34, 88, 34]],
+      "lines": [
+        "Gil, pedlar, at your service. I've sold the lot this trip. All but one odd thing.",
+        "This hat. Nobody knows whose it is. It was on my cart one morning, looking pleased with itself."
+      ],
+      "options": [
+        {"id": "swap", "label": "Swap it for a story", "line": "A courier who argues with a dragon? Ha! That's worth a hat. Mind, it sulks in the rain.", "reward": {"itemId": "lost_hat", "xp": 5}},
+        {"id": "keep", "label": "Tell him to keep it", "line": "You're right. We've been through a lot, the hat and me. I'll call it Humphrey.", "reward": {"xp": 8}}
+      ],
+      "after": "Safe roads, courier. Mind the ditches. They move about."
+    },
+    {
+      "id": "pip_frog",
+      "npc": "kid_pip",
+      "prop": {"art": "frog"},
+      "news": true,
+      "at": [["overworld", 32, 34, 33, 34], ["overworld", 28, 34, 29, 34]],
+      "lines": [
+        "Shh! I'm following a frog. He's the king of all the frogs. He told me. Well, he croaked.",
+        "...I don't know where I am. The frog knows. Probably."
+      ],
+      "options": [
+        {"id": "home", "label": "Walk Pip home", "line": "Fine. But if the frog becomes king of everything, it's your fault.", "reward": {"xp": 10}},
+        {"id": "frog", "label": "Help him catch the frog", "line": "Got him! He's in my pocket. ...He's out of my pocket. Have an apple. It was in my pocket too.", "reward": {"itemId": "apple", "xp": 5}}
+      ],
+      "after": "The frog went that way. I'm not following him. I'm only walking the same way."
+    },
+    {
+      "id": "cart_ditch",
+      "name": "Hob the Carter",
+      "look": "hob",
+      "prop": {"art": "handcart"},
+      "at": [["overworld", 7, 21, 8, 21], ["overworld", 56, 16, 57, 16], ["overworld", 32, 34, 33, 34]],
+      "lines": [
+        "Wheel's in the ditch. The ditch wasn't there yesterday. I'm nearly sure.",
+        "Give us a shove? On three. Or on two, if you're keen."
+      ],
+      "options": [
+        {"id": "shove", "label": "Shove on three", "line": "One, two- you went on two. It's out! Here, for the shove. And for the surprise.", "reward": {"gold": 12}},
+        {"id": "unload", "label": "Say to unload it first", "line": "Unload it... Forty years on the road and nobody said. It's out! Have a cheese. Lighter cart.", "reward": {"itemId": "cheese_wheel"}}
+      ],
+      "after": "Me and the ditch have agreed to keep to our own sides of the road."
+    },
+    {
+      "id": "goblin_maps",
+      "name": "Grizzle",
+      "look": "goblin_pedlar",
+      "prop": {"art": "box"},
+      "news": true,
+      "at": [["overworld", 26, 10, 27, 10], ["overworld", 89, 14, 90, 14], ["blackiron", 29, 18, 30, 18]],
+      "lines": [
+        "Maps! Genuine maps! Every one drawn by a real goblin with a real stick.",
+        "This one's treasure. This one's a duck. This one's upside down, which costs extra."
+      ],
+      "options": [
+        {"id": "treasure", "label": "Take the treasure map", "line": "Take it! Here's three gold for carrying it off. Clutters the box, treasure does.", "reward": {"gold": 3}},
+        {"id": "duck", "label": "Ask about the duck", "line": "That's Doris. Doris isn't for sale. Doris is family. ...Doris is a drawing. Have a look. Free.", "reward": {"xp": 6}}
+      ],
+      "after": "No refunds. No returns. No ducks."
+    },
+    {
+      "id": "sheep_loose",
+      "npc": "kid_nell",
+      "prop": {"animal": "sheep"},
+      "news": true,
+      "at": [["overworld", 35, 34, 36, 34], ["overworld", 90, 34, 91, 34]],
+      "lines": [
+        "That's Clover. She got out of the pasture. She's been out of the pasture since breakfast.",
+        "She won't come for me. She thinks I'm a fence."
+      ],
+      "options": [
+        {"id": "lead", "label": "Lead Clover home", "line": "She's following you! She never follows anyone. She must think you're a bigger fence.", "reward": {"xp": 8}},
+        {"id": "sing", "label": "Sing to her", "line": "...She's asleep. Standing up. That's worse. I'll sit with her till she wakes. Thank you!", "reward": {"xp": 5}}
+      ],
+      "after": "Clover says thank you. She says it by chewing your sleeve."
+    },
+    {
+      "id": "lost_courier",
+      "name": "Ivo the Courier",
+      "look": "ivo",
+      "news": true,
+      "at": [["overworld", 16, 21, 17, 21], ["overworld", 90, 34, 91, 34], ["saltmere", 38, 15, 39, 15]],
+      "lines": [
+        "Another courier! I'm Ivo, from over the hills. I've been walking in circles since Tuesday.",
+        "I've a letter for \"the big house by the well\". Every house here has a well!"
+      ],
+      "options": [
+        {"id": "mayor", "label": "Send him to the mayor", "line": "The mayor! A big house for a big chair. Here, let me stamp your book. Couriers' honour.", "reward": {"stamp": true, "xp": 5}},
+        {"id": "back", "label": "Read the back of the letter", "line": "\"If lost, to the mayor.\" It was on the back all along. Take a coin for the reading.", "reward": {"gold": 8}}
+      ],
+      "after": "Left at the well, right at the mayor. I've written it on my hand. Both hands."
+    },
+    {
+      "id": "bard_rhyme",
+      "name": "Fenna the Bard",
+      "look": "fenna",
+      "news": true,
+      "at": [["overworld", 32, 34, 33, 34], ["overworld", 5, 21, 6, 21]],
+      "lines": [
+        "I'm writing a ballad about you! It's going well. What rhymes with \"courier\"?",
+        "I've got \"furrier\". And \"worrier\". Neither is flattering."
+      ],
+      "options": [
+        {"id": "hurrier", "label": "Try \"hurrier\"", "line": "\"The courier, ever the hurrier.\" It's dreadful. I love it. Here, the ballad's first coin.", "reward": {"gold": 10}},
+        {"id": "postie", "label": "Call me the postie", "line": "\"The postie\"... \"toasty\"... \"ghostly\"! A ghost story! Even better. Thank you!", "reward": {"xp": 8}}
+      ],
+      "after": "Verse eleven is the boring bit. I'll sing it fast."
+    },
+    {
+      "id": "knight_shadow",
+      "name": "Sir Rowan",
+      "look": "rowan",
+      "news": true,
+      "at": [["overworld", 26, 12, 27, 12], ["overworld", 6, 19, 7, 19], ["greyhold", 13, 29, 14, 29]],
+      "lines": [
+        "Halt, foul beast! ...No. Halt, FOUL beast. Hm. The \"foul\" is doing a lot of work there.",
+        "They sent me to slay something. They didn't say what. I've been practising on my shadow. It's very quick."
+      ],
+      "options": [
+        {"id": "yields", "label": "Tell him his shadow yields", "line": "It yields? It YIELDS! Then my work here is done. ...What now? I'll find another shadow.", "reward": {"xp": 6}},
+        {"id": "spar", "label": "Offer to spar", "line": "Ow. Ow! I yield! Here, have my lunch. I'm not hungry. I'm mostly embarrassed.", "reward": {"itemId": "bread", "xp": 6}}
+      ],
+      "after": "If you see something foul, send it this way. Not too foul. Medium."
+    },
+    {
+      "id": "granny_wolves",
+      "name": "Old Hennie",
+      "look": "hennie",
+      "prop": {"art": "camp_log"},
+      "news": true,
+      "at": [["overworld", 87, 34, 88, 34], ["deepwood", 23, 23, 24, 23]],
+      "lines": [
+        "Wolves? Pah. I've seen off worse. I was married forty years.",
+        "Mind you, if one comes, you'll stand in front. I've had a long day."
+      ],
+      "options": [
+        {"id": "walk", "label": "Walk her past the woods", "line": "Lovely. Not that I needed it. Have a honey loaf. Have it all, you're thin.", "reward": {"itemId": "honey_loaf"}},
+        {"id": "road", "label": "Tell her to keep to the road", "line": "Keep to the road! Ana tells me that. Everyone tells me that. I AM on the road. A coin for your worry.", "reward": {"gold": 6}}
+      ],
+      "after": "I'll sit a while. If a wolf comes, I'll give it a talking-to."
+    },
+    {
+      "id": "stuck_cow",
+      "name": "Wat the Farmer",
+      "look": "wat",
+      "prop": {"animal": "cow"},
+      "news": true,
+      "at": [["overworld", 15, 21, 16, 21], ["overworld", 35, 34, 36, 34], ["frostgate", 11, 39, 12, 39]],
+      "lines": [
+        "She won't move. I've asked nicely. I've asked rudely. I've asked in verse.",
+        "She's called Buttercup. She was called Daisy until this morning. She's not happy about it."
+      ],
+      "options": [
+        {"id": "pull", "label": "Pull on her rope", "line": "She moved! She moved me. Into the ditch. Here, take a coin. One of us should come out ahead.", "reward": {"gold": 10}},
+        {"id": "wait", "label": "Wait with them", "line": "...And she's off! She only wanted company. Daisy, then. Daisy it is. Thank you!", "reward": {"xp": 8}}
+      ],
+      "after": "Daisy says hello. She says it by standing on my foot."
+    }
+  ]
+}

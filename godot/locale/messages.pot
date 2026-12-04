@@ -11877,6 +11877,14 @@ msgid "A city under the Ashen Mountain. My mother would not believe the streetli
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "A courier came over the hills for the mayor. Aldric hid in the hall. Some things the ash never changed."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "A cow stopped the road, they say. In my day that was the news for a week. It still is."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "A dragon flew over with somebody's letter in his teeth. The gulls have never been so polite."
 msgstr ""
 
@@ -11902,6 +11910,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on this fence, and nobody's offered me a hat."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "A knight duelling his own shadow on the Reach, they say. I've fought mine. It leans on fences too."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12029,6 +12041,10 @@ msgid "Blackiron's the best iron in the Reach and the worst place to dig it. Gob
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Bought a goblin's map, did you? I've three. Every one of them leads to my fence."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Bram"
 msgstr ""
 
@@ -12074,6 +12090,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "City prices, city deposits. Pixelheim's gold finally comes back to Pixelheim."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Clover's back in the pasture. She ate the gate again. I'm not telling anyone. I'm telling you."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12777,6 +12797,10 @@ msgid "The dog has been to see {project}, sniffed every corner and approved it i
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The dog has heard about the sheep. He would like you to know he could have done it. He could not."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The dog leans its whole weight on your leg and sighs, very content."
 msgstr ""
 
@@ -12806,6 +12830,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "The fountain spooks the young horses. They'll learn. So did I."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The frog king lives in the reeds now. I visit. He pretends he doesn't know me. That's how kings are."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12894,6 +12922,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "There was an answer in the oak. Whoever he is, she says, he's hopeless, and she likes him. ...Him. Whoever he is."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "There's a ballad about you going round. I'm weaving it into a banner. It doesn't rhyme in wool either."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13001,7 +13033,15 @@ msgid "You felled {beast}! Verse eleven writes itself. Well, verse eleven is mos
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "You found Pip! He'd followed a frog halfway to the marsh. His mother's hidden his boots."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "You spared the old oak with the little door? Good. Lovely tree. Lovely door. Very... convincing door."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "You walked old Hennie past the woods? She's told the whole square she walked YOU."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -18684,6 +18724,318 @@ msgstr ""
 msgid "the thatched cottage"
 msgstr ""
 
+#: assets/data/wayside.json
+msgid "\"If lost, to the mayor.\" It was on the back all along. Take a coin for the reading."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "\"The courier, ever the hurrier.\" It's dreadful. I love it. Here, the ballad's first coin."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "\"The postie\"... \"toasty\"... \"ghostly\"! A ghost story! Even better. Thank you!"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "...And she's off! She only wanted company. Daisy, then. Daisy it is. Thank you!"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "...I don't know where I am. The frog knows. Probably."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "...She's asleep. Standing up. That's worse. I'll sit with her till she wakes. Thank you!"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "A courier who argues with a dragon? Ha! That's worth a hat. Mind, it sulks in the rain."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Another courier! I'm Ivo, from over the hills. I've been walking in circles since Tuesday."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Ask about the duck"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Call me the postie"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Clover says thank you. She says it by chewing your sleeve."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Daisy says hello. She says it by standing on my foot."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Fenna the Bard"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Fine. But if the frog becomes king of everything, it's your fault."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Gil the Pedlar"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Gil, pedlar, at your service. I've sold the lot this trip. All but one odd thing."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Give us a shove? On three. Or on two, if you're keen."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Got him! He's in my pocket. ...He's out of my pocket. Have an apple. It was in my pocket too."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Grizzle"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Halt, foul beast! ...No. Halt, FOUL beast. Hm. The \"foul\" is doing a lot of work there."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Help him catch the frog"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Hob the Carter"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "I'll sit a while. If a wolf comes, I'll give it a talking-to."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "I'm writing a ballad about you! It's going well. What rhymes with \"courier\"?"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "I've a letter for \"the big house by the well\". Every house here has a well!"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "I've got \"furrier\". And \"worrier\". Neither is flattering."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "If you see something foul, send it this way. Not too foul. Medium."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "It yields? It YIELDS! Then my work here is done. ...What now? I'll find another shadow."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Ivo the Courier"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Keep to the road! Ana tells me that. Everyone tells me that. I AM on the road. A coin for your worry."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Lead Clover home"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Left at the well, right at the mayor. I've written it on my hand. Both hands."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Lovely. Not that I needed it. Have a honey loaf. Have it all, you're thin."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Maps! Genuine maps! Every one drawn by a real goblin with a real stick."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Me and the ditch have agreed to keep to our own sides of the road."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Mind you, if one comes, you'll stand in front. I've had a long day."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "No refunds. No returns. No ducks."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Offer to spar"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Old Hennie"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "One, two- you went on two. It's out! Here, for the shove. And for the surprise."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Ow. Ow! I yield! Here, have my lunch. I'm not hungry. I'm mostly embarrassed."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Pull on her rope"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Read the back of the letter"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Safe roads, courier. Mind the ditches. They move about."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Say to unload it first"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Send him to the mayor"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "She moved! She moved me. Into the ditch. Here, take a coin. One of us should come out ahead."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "She won't come for me. She thinks I'm a fence."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "She won't move. I've asked nicely. I've asked rudely. I've asked in verse."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "She's called Buttercup. She was called Daisy until this morning. She's not happy about it."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "She's following you! She never follows anyone. She must think you're a bigger fence."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Shh! I'm following a frog. He's the king of all the frogs. He told me. Well, he croaked."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Shove on three"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Sing to her"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Sir Rowan"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Swap it for a story"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Take it! Here's three gold for carrying it off. Clutters the box, treasure does."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Take the treasure map"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Tell her to keep to the road"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Tell him his shadow yields"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Tell him to keep it"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "That's Clover. She got out of the pasture. She's been out of the pasture since breakfast."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "That's Doris. Doris isn't for sale. Doris is family. ...Doris is a drawing. Have a look. Free."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "The frog went that way. I'm not following him. I'm only walking the same way."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "The mayor! A big house for a big chair. Here, let me stamp your book. Couriers' honour."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "They sent me to slay something. They didn't say what. I've been practising on my shadow. It's very quick."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "This hat. Nobody knows whose it is. It was on my cart one morning, looking pleased with itself."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "This one's treasure. This one's a duck. This one's upside down, which costs extra."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Try \"hurrier\""
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Unload it... Forty years on the road and nobody said. It's out! Have a cheese. Lighter cart."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Verse eleven is the boring bit. I'll sing it fast."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Wait with them"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Walk Pip home"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Walk her past the woods"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Wat the Farmer"
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Wheel's in the ditch. The ditch wasn't there yesterday. I'm nearly sure."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "Wolves? Pah. I've seen off worse. I was married forty years."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "You're right. We've been through a lot, the hat and me. I'll call it Humphrey."
+msgstr ""
+
 #: assets/maps/interactables.json
 msgid "A black-rinded wheel, aged down here in the dark. It hums. Faintly, and slightly off-key."
 msgstr ""
@@ -21670,6 +22022,10 @@ msgstr ""
 
 #: scripts/state/questing.gd
 msgid "%s: they wait on your answer."
+msgstr ""
+
+#: scripts/state/questing.gd
+msgid "By the wayside: %s."
 msgstr ""
 
 #: scripts/state/questing.gd

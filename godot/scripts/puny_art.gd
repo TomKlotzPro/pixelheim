@@ -316,6 +316,17 @@ const VILLAGERS := {
 	"odette": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "auburn", "cloth": "pink"}},
 	"ferrol": {"sheet": MAN, "family": "medieval", "dye": {"hair": "white", "cloth": "plum", "dress": "soot"}},
 	"sabra": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "black", "cloth": "orange", "skin": "brown"}},
+	# The wayside's folk (PIX-625): the pedlar, the carter, the lost courier,
+	# the bard, the old woman and the farmer; a goblin with maps in the
+	# goblins' own coat, and a young knight in Shade's knight's mail.
+	"gil": {"sheet": MAN, "family": "medieval", "dye": {"hair": "grey", "cloth": "teal", "dress": "brown", "skin": "tan"}},
+	"hob": {"sheet": MAN, "family": "medieval", "dye": {"hair": "auburn", "cloth": "olive", "dress": "brown"}},
+	"ivo": {"sheet": MAN, "family": "medieval", "dye": {"hair": "black", "cloth": "sky", "dress": "navy", "skin": "pale"}},
+	"fenna": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "ginger", "cloth": "yellow", "skin": "pale"}},
+	"hennie": {"sheet": WOMAN, "family": "medieval", "dye": {"hair": "white", "cloth": "plum", "skin": "tan"}},
+	"wat": {"sheet": MAN, "family": "medieval", "dye": {"hair": "blonde", "cloth": "green", "dress": "brown", "skin": "brown"}},
+	"goblin_pedlar": {"sheet": "characters/aligned/Orc-Peon-Red.png", "family": "puny"},
+	"rowan": {"sheet": "characters/Guard-Knight.png", "family": "puny"},
 }
 
 ## The parts a look's `dye` may colour, by sheet (PIX-405): each part's

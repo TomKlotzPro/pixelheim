@@ -11877,6 +11877,14 @@ msgid "A city under the Ashen Mountain. My mother would not believe the streetli
 msgstr "Une cité au pied de la Montagne des Cendres. Ma mère n'en croirait pas ses yeux, avec ces réverbères."
 
 #: assets/data/npcs.json
+msgid "A courier came over the hills for the mayor. Aldric hid in the hall. Some things the ash never changed."
+msgstr "Un messager a passé les collines pour voir le maire. Aldric s'est caché. Il y a des choses que la cendre n'a pas changées."
+
+#: assets/data/npcs.json
+msgid "A cow stopped the road, they say. In my day that was the news for a week. It still is."
+msgstr "Une vache a bloqué la route, paraît-il. De mon temps, ça faisait parler pendant une semaine. Ça fait encore parler."
+
+#: assets/data/npcs.json
 msgid "A dragon flew over with somebody's letter in his teeth. The gulls have never been so polite."
 msgstr "Un dragon est passé avec la lettre de quelqu'un entre les dents. Les mouettes n'ont jamais été aussi polies."
 
@@ -11903,6 +11911,10 @@ msgstr "Un gobelin dans mon équipe, et il a creusé plus vite que tous les autr
 #: assets/data/npcs.json
 msgid "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on this fence, and nobody's offered me a hat."
 msgstr "Un gobelin a trouvé du travail à Fernoir, paraît-il. Avec un chapeau. Des années que je m'accoude ici, et personne ne m'a offert de chapeau."
+
+#: assets/data/npcs.json
+msgid "A knight duelling his own shadow on the Reach, they say. I've fought mine. It leans on fences too."
+msgstr "Un chevalier en duel contre sa propre ombre, sur la Marche, paraît-il. Je me suis battu contre la mienne. Elle s'appuie aux clôtures, elle aussi."
 
 #: assets/data/npcs.json
 msgid "A lamp on the Greyhold road. I fetch the water by its light now. Same water. Better light."
@@ -12029,6 +12041,10 @@ msgid "Blackiron's the best iron in the Reach and the worst place to dig it. Gob
 msgstr "Le fer de Fernoir est le meilleur de la Marche, et c'est le pire endroit pour le creuser. Des gobelins dans les puits du haut, et pire encore plus bas."
 
 #: assets/data/npcs.json
+msgid "Bought a goblin's map, did you? I've three. Every one of them leads to my fence."
+msgstr "Vous avez acheté une carte à un gobelin ? J'en ai trois. Elles mènent toutes à ma clôture."
+
+#: assets/data/npcs.json
 msgid "Bram"
 msgstr "Bram"
 
@@ -12075,6 +12091,10 @@ msgstr "Victoire au lancer d'anneaux ! Couplet douze. Rien ne rime avec anneau
 #: assets/data/npcs.json
 msgid "City prices, city deposits. Pixelheim's gold finally comes back to Pixelheim."
 msgstr "Des prix de grande ville, des dépôts de grande ville. L'or de Pixelheim revient enfin à Pixelheim."
+
+#: assets/data/npcs.json
+msgid "Clover's back in the pasture. She ate the gate again. I'm not telling anyone. I'm telling you."
+msgstr "Trèfle est revenue au pré. Elle a encore mangé la barrière. Je le dis à personne. Je te le dis à toi."
 
 #: assets/data/npcs.json
 msgid "Dagny"
@@ -12777,6 +12797,10 @@ msgid "The dog has been to see {project}, sniffed every corner and approved it i
 msgstr "Le chien est allé voir {project}, en a reniflé chaque coin et l'a approuvé à sa manière habituelle."
 
 #: assets/data/npcs.json
+msgid "The dog has heard about the sheep. He would like you to know he could have done it. He could not."
+msgstr "Le chien a entendu parler du mouton. Il voudrait que vous sachiez qu'il aurait pu le faire. Il n'aurait pas pu."
+
+#: assets/data/npcs.json
 msgid "The dog leans its whole weight on your leg and sighs, very content."
 msgstr "Le chien s'appuie de tout son poids contre votre jambe et soupire d'aise."
 
@@ -12807,6 +12831,10 @@ msgstr "La fontaine a attiré des acheteurs de la vallée. Mes métiers à tisse
 #: assets/data/npcs.json
 msgid "The fountain spooks the young horses. They'll learn. So did I."
 msgstr "La fontaine affole les jeunes chevaux. Ils apprendront. J'ai bien appris, moi."
+
+#: assets/data/npcs.json
+msgid "The frog king lives in the reeds now. I visit. He pretends he doesn't know me. That's how kings are."
+msgstr "Le roi des grenouilles habite dans les roseaux, maintenant. Je vais le voir. Il fait semblant de pas me connaître. Les rois, c'est comme ça."
 
 #: assets/data/npcs.json
 msgid "The gate's open. The old road goes up to his forge, and nowhere else now: the deep ways are shut, and good riddance."
@@ -12895,6 +12923,10 @@ msgstr "Leur capitaine trône sur la plage nord-est, à compter ce qui n'est pas
 #: assets/data/npcs.json
 msgid "There was an answer in the oak. Whoever he is, she says, he's hopeless, and she likes him. ...Him. Whoever he is."
 msgstr "Il y avait une réponse dans le chêne. Qui qu'il soit, dit-elle, il est sans espoir, et elle l'aime bien. …Lui. Qui qu'il soit."
+
+#: assets/data/npcs.json
+msgid "There's a ballad about you going round. I'm weaving it into a banner. It doesn't rhyme in wool either."
+msgstr "Il court une ballade sur vous. Je la tisse sur une bannière. Ça ne rime pas non plus en laine."
 
 #: assets/data/npcs.json
 msgid "There's a tree in the Deepwood with a door, and someone inside said \"Not today\". I'll knock every day till it's today."
@@ -13001,8 +13033,16 @@ msgid "You felled {beast}! Verse eleven writes itself. Well, verse eleven is mos
 msgstr "Vous avez abattu {beast} ! Le couplet onze s'écrit tout seul. Enfin, le couplet onze, c'est surtout moi qui fais les cent pas. Mais c'est parti."
 
 #: assets/data/npcs.json
+msgid "You found Pip! He'd followed a frog halfway to the marsh. His mother's hidden his boots."
+msgstr "Vous avez retrouvé Pip ! Il avait suivi une grenouille jusqu'à mi-chemin du marais. Sa mère a caché ses bottes."
+
+#: assets/data/npcs.json
 msgid "You spared the old oak with the little door? Good. Lovely tree. Lovely door. Very... convincing door."
 msgstr "Vous avez épargné le vieux chêne à la petite porte ? Bien. Bel arbre. Belle porte. Une porte très… convaincante."
+
+#: assets/data/npcs.json
+msgid "You walked old Hennie past the woods? She's told the whole square she walked YOU."
+msgstr "Vous avez escorté la vieille Hennie le long des bois ? Elle raconte à toute la place que c'est ELLE qui a fait le chemin avec vous."
 
 #: assets/data/npcs.json
 msgid "You won the ring toss! I hit the barker once. He said that doesn't count."
@@ -18684,6 +18724,318 @@ msgstr "les réverbères"
 msgid "the thatched cottage"
 msgstr "la chaumière"
 
+#: assets/data/wayside.json
+msgid "\"If lost, to the mayor.\" It was on the back all along. Take a coin for the reading."
+msgstr "« Si perdue, chez le maire. » C'était au dos depuis le début. Prenez une pièce pour la lecture."
+
+#: assets/data/wayside.json
+msgid "\"The courier, ever the hurrier.\" It's dreadful. I love it. Here, the ballad's first coin."
+msgstr "« Le courrier par tous les sentiers. » C'est affreux. J'adore. Tenez, la première pièce de la ballade."
+
+#: assets/data/wayside.json
+msgid "\"The postie\"... \"toasty\"... \"ghostly\"! A ghost story! Even better. Thank you!"
+msgstr "« La Poste »… « riposte »… « imposteur » ! Une histoire d'imposteur ! Encore mieux. Merci !"
+
+#: assets/data/wayside.json
+msgid "...And she's off! She only wanted company. Daisy, then. Daisy it is. Thank you!"
+msgstr "…Et la voilà partie ! Elle voulait juste de la compagnie. Marguerite, alors. Va pour Marguerite. Merci !"
+
+#: assets/data/wayside.json
+msgid "...I don't know where I am. The frog knows. Probably."
+msgstr "…Je sais pas où je suis. La grenouille, elle sait. Sûrement."
+
+#: assets/data/wayside.json
+msgid "...She's asleep. Standing up. That's worse. I'll sit with her till she wakes. Thank you!"
+msgstr "…Elle dort. Debout. C'est pire. Je reste avec elle jusqu'à ce qu'elle se réveille. Merci !"
+
+#: assets/data/wayside.json
+msgid "A courier who argues with a dragon? Ha! That's worth a hat. Mind, it sulks in the rain."
+msgstr "Quelqu'un qui porte le courrier et qui se dispute avec un dragon ? Ha ! Ça vaut bien un chapeau. Attention, il boude sous la pluie."
+
+#: assets/data/wayside.json
+msgid "Another courier! I'm Ivo, from over the hills. I've been walking in circles since Tuesday."
+msgstr "Vous portez le courrier, vous aussi ! Moi, c'est Ivo, de l'autre côté des collines. Je tourne en rond depuis mardi."
+
+#: assets/data/wayside.json
+msgid "Ask about the duck"
+msgstr "Demander pour le canard"
+
+#: assets/data/wayside.json
+msgid "Call me the postie"
+msgstr "Proposer « la Poste »"
+
+#: assets/data/wayside.json
+msgid "Clover says thank you. She says it by chewing your sleeve."
+msgstr "Trèfle te dit merci. Elle le dit en mâchouillant ta manche."
+
+#: assets/data/wayside.json
+msgid "Daisy says hello. She says it by standing on my foot."
+msgstr "Marguerite vous dit bonjour. Elle le dit en me marchant sur le pied."
+
+#: assets/data/wayside.json
+msgid "Fenna the Bard"
+msgstr "Fenna la barde"
+
+#: assets/data/wayside.json
+msgid "Fine. But if the frog becomes king of everything, it's your fault."
+msgstr "D'accord. Mais si la grenouille devient roi de tout, ce sera ta faute."
+
+#: assets/data/wayside.json
+msgid "Gil the Pedlar"
+msgstr "Gil le colporteur"
+
+#: assets/data/wayside.json
+msgid "Gil, pedlar, at your service. I've sold the lot this trip. All but one odd thing."
+msgstr "Gil, colporteur, pour vous servir. J'ai tout vendu, cette tournée. Tout sauf une chose bizarre."
+
+#: assets/data/wayside.json
+msgid "Give us a shove? On three. Or on two, if you're keen."
+msgstr "Un coup de main pour pousser ? À trois. Ou à deux, si ça vous presse."
+
+#: assets/data/wayside.json
+msgid "Got him! He's in my pocket. ...He's out of my pocket. Have an apple. It was in my pocket too."
+msgstr "Je l'ai ! Il est dans ma poche. …Il est sorti de ma poche. Tiens, une pomme. Elle était dans ma poche aussi."
+
+#: assets/data/wayside.json
+msgid "Grizzle"
+msgstr "Grizzle"
+
+#: assets/data/wayside.json
+msgid "Halt, foul beast! ...No. Halt, FOUL beast. Hm. The \"foul\" is doing a lot of work there."
+msgstr "Halte, bête immonde ! …Non. Halte, bête IMMONDE. Hum. « Immonde » en fait beaucoup, là."
+
+#: assets/data/wayside.json
+msgid "Help him catch the frog"
+msgstr "L'aider à attraper la grenouille"
+
+#: assets/data/wayside.json
+msgid "Hob the Carter"
+msgstr "Hob le charretier"
+
+#: assets/data/wayside.json
+msgid "I'll sit a while. If a wolf comes, I'll give it a talking-to."
+msgstr "Je vais m'asseoir un moment. Si un loup vient, je lui dirai deux mots."
+
+#: assets/data/wayside.json
+msgid "I'm writing a ballad about you! It's going well. What rhymes with \"courier\"?"
+msgstr "J'écris une ballade sur vous ! Ça avance bien. Qu'est-ce qui rime avec « courrier » ?"
+
+#: assets/data/wayside.json
+msgid "I've a letter for \"the big house by the well\". Every house here has a well!"
+msgstr "J'ai une lettre pour « la grande maison près du puits ». Ici, toutes les maisons ont un puits !"
+
+#: assets/data/wayside.json
+msgid "I've got \"furrier\". And \"worrier\". Neither is flattering."
+msgstr "J'ai « encrier ». Et « poulailler ». Ni l'un ni l'autre n'est flatteur."
+
+#: assets/data/wayside.json
+msgid "If you see something foul, send it this way. Not too foul. Medium."
+msgstr "Si vous voyez quelque chose d'immonde, envoyez-le par ici. Pas trop immonde. Moyen."
+
+#: assets/data/wayside.json
+msgid "It yields? It YIELDS! Then my work here is done. ...What now? I'll find another shadow."
+msgstr "Elle se rend ? Elle se REND ! Alors ma tâche est accomplie. …Et maintenant ? Je vais trouver une autre ombre."
+
+#: assets/data/wayside.json
+msgid "Ivo the Courier"
+msgstr "Ivo le messager"
+
+#: assets/data/wayside.json
+msgid "Keep to the road! Ana tells me that. Everyone tells me that. I AM on the road. A coin for your worry."
+msgstr "Rester sur la route ! Ana me le dit. Tout le monde me le dit. Je SUIS sur la route. Une pièce pour la peine."
+
+#: assets/data/wayside.json
+msgid "Lead Clover home"
+msgstr "Ramener Trèfle au pré"
+
+#: assets/data/wayside.json
+msgid "Left at the well, right at the mayor. I've written it on my hand. Both hands."
+msgstr "À gauche au puits, à droite chez le maire. Je l'ai écrit sur ma main. Sur les deux mains."
+
+#: assets/data/wayside.json
+msgid "Lovely. Not that I needed it. Have a honey loaf. Have it all, you're thin."
+msgstr "Comme c'est gentil. Non que j'en aie eu besoin. Prenez un pain au miel. Tout entier, vous n'avez que la peau sur les os."
+
+#: assets/data/wayside.json
+msgid "Maps! Genuine maps! Every one drawn by a real goblin with a real stick."
+msgstr "Des cartes ! Des vraies cartes ! Chacune dessinée par un vrai gobelin avec un vrai bâton."
+
+#: assets/data/wayside.json
+msgid "Me and the ditch have agreed to keep to our own sides of the road."
+msgstr "Le fossé et moi, on s'est mis d'accord : chacun son côté de la route."
+
+#: assets/data/wayside.json
+msgid "Mind you, if one comes, you'll stand in front. I've had a long day."
+msgstr "Remarquez, s'il en vient un, c'est vous qui passez devant. J'ai eu une longue journée."
+
+#: assets/data/wayside.json
+msgid "No refunds. No returns. No ducks."
+msgstr "Ni remboursé, ni repris. Ni canard."
+
+#: assets/data/wayside.json
+msgid "Offer to spar"
+msgstr "Proposer un assaut"
+
+#: assets/data/wayside.json
+msgid "Old Hennie"
+msgstr "La vieille Hennie"
+
+#: assets/data/wayside.json
+msgid "One, two- you went on two. It's out! Here, for the shove. And for the surprise."
+msgstr "Un, deux… vous avez poussé à deux. Elle est sortie ! Tenez, pour le coup de main. Et pour la surprise."
+
+#: assets/data/wayside.json
+msgid "Ow. Ow! I yield! Here, have my lunch. I'm not hungry. I'm mostly embarrassed."
+msgstr "Aïe. Aïe ! Je me rends ! Tenez, prenez mon déjeuner. Je n'ai pas faim. J'ai surtout honte."
+
+#: assets/data/wayside.json
+msgid "Pull on her rope"
+msgstr "Tirer sur sa longe"
+
+#: assets/data/wayside.json
+msgid "Read the back of the letter"
+msgstr "Lire le dos de la lettre"
+
+#: assets/data/wayside.json
+msgid "Safe roads, courier. Mind the ditches. They move about."
+msgstr "Bonne route. Attention aux fossés. Ils se déplacent."
+
+#: assets/data/wayside.json
+msgid "Say to unload it first"
+msgstr "Proposer de la décharger d'abord"
+
+#: assets/data/wayside.json
+msgid "Send him to the mayor"
+msgstr "L'envoyer chez le maire"
+
+#: assets/data/wayside.json
+msgid "She moved! She moved me. Into the ditch. Here, take a coin. One of us should come out ahead."
+msgstr "Elle a bougé ! Elle m'a bougé. Dans le fossé. Tenez, prenez une pièce. Il faut bien que quelqu'un y gagne."
+
+#: assets/data/wayside.json
+msgid "She won't come for me. She thinks I'm a fence."
+msgstr "Elle veut pas venir quand je l'appelle. Elle croit que je suis une clôture."
+
+#: assets/data/wayside.json
+msgid "She won't move. I've asked nicely. I've asked rudely. I've asked in verse."
+msgstr "Elle ne veut pas bouger. J'ai demandé gentiment. J'ai demandé méchamment. J'ai demandé en vers."
+
+#: assets/data/wayside.json
+msgid "She's called Buttercup. She was called Daisy until this morning. She's not happy about it."
+msgstr "Elle s'appelle Bouton-d'or. Elle s'appelait Marguerite jusqu'à ce matin. Elle n'est pas contente."
+
+#: assets/data/wayside.json
+msgid "She's following you! She never follows anyone. She must think you're a bigger fence."
+msgstr "Elle te suit ! Elle suit jamais personne. Elle doit croire que t'es une plus grande clôture."
+
+#: assets/data/wayside.json
+msgid "Shh! I'm following a frog. He's the king of all the frogs. He told me. Well, he croaked."
+msgstr "Chut ! Je piste une grenouille. C'est le roi de toutes les grenouilles. Il me l'a dit. Enfin, il l'a coassé."
+
+#: assets/data/wayside.json
+msgid "Shove on three"
+msgstr "Pousser à trois"
+
+#: assets/data/wayside.json
+msgid "Sing to her"
+msgstr "Lui chanter quelque chose"
+
+#: assets/data/wayside.json
+msgid "Sir Rowan"
+msgstr "Messire Rowan"
+
+#: assets/data/wayside.json
+msgid "Swap it for a story"
+msgstr "L'échanger contre une histoire"
+
+#: assets/data/wayside.json
+msgid "Take it! Here's three gold for carrying it off. Clutters the box, treasure does."
+msgstr "Prenez‑la ! Voilà trois pièces d'or pour l'emporter. Ça encombre la caisse, un trésor."
+
+#: assets/data/wayside.json
+msgid "Take the treasure map"
+msgstr "Prendre la carte au trésor"
+
+#: assets/data/wayside.json
+msgid "Tell her to keep to the road"
+msgstr "Lui dire de rester sur la route"
+
+#: assets/data/wayside.json
+msgid "Tell him his shadow yields"
+msgstr "Lui dire que son ombre se rend"
+
+#: assets/data/wayside.json
+msgid "Tell him to keep it"
+msgstr "Lui dire de le garder"
+
+#: assets/data/wayside.json
+msgid "That's Clover. She got out of the pasture. She's been out of the pasture since breakfast."
+msgstr "C'est Trèfle. Elle est sortie du pré. Elle est sortie du pré depuis le petit-déjeuner."
+
+#: assets/data/wayside.json
+msgid "That's Doris. Doris isn't for sale. Doris is family. ...Doris is a drawing. Have a look. Free."
+msgstr "C'est Doris. Doris n'est pas à vendre. Doris, c'est la famille. …Doris est un dessin. Regardez. C'est gratuit."
+
+#: assets/data/wayside.json
+msgid "The frog went that way. I'm not following him. I'm only walking the same way."
+msgstr "La grenouille est partie par là. Je la suis pas. Je vais juste dans la même direction."
+
+#: assets/data/wayside.json
+msgid "The mayor! A big house for a big chair. Here, let me stamp your book. Couriers' honour."
+msgstr "Le maire ! Une grande maison pour un grand fauteuil. Tenez, je tamponne votre carnet. Parole de messager."
+
+#: assets/data/wayside.json
+msgid "They sent me to slay something. They didn't say what. I've been practising on my shadow. It's very quick."
+msgstr "On m'a envoyé occire quelque chose. On ne m'a pas dit quoi. Je m'entraîne sur mon ombre. Elle est très rapide."
+
+#: assets/data/wayside.json
+msgid "This hat. Nobody knows whose it is. It was on my cart one morning, looking pleased with itself."
+msgstr "Ce chapeau. Personne ne sait à qui il est. Il était sur ma carriole un matin, l'air très content de lui."
+
+#: assets/data/wayside.json
+msgid "This one's treasure. This one's a duck. This one's upside down, which costs extra."
+msgstr "Celle-ci, c'est un trésor. Celle-là, un canard. Celle-ci est à l'envers, c'est plus cher."
+
+#: assets/data/wayside.json
+msgid "Try \"hurrier\""
+msgstr "Proposer « sentier »"
+
+#: assets/data/wayside.json
+msgid "Unload it... Forty years on the road and nobody said. It's out! Have a cheese. Lighter cart."
+msgstr "La décharger… Quarante ans sur la route et personne ne me l'a dit. Elle est sortie ! Prenez un fromage. Ça allège."
+
+#: assets/data/wayside.json
+msgid "Verse eleven is the boring bit. I'll sing it fast."
+msgstr "Le onzième couplet, c'est le passage ennuyeux. Je le chanterai vite."
+
+#: assets/data/wayside.json
+msgid "Wait with them"
+msgstr "Attendre avec eux"
+
+#: assets/data/wayside.json
+msgid "Walk Pip home"
+msgstr "Raccompagner Pip"
+
+#: assets/data/wayside.json
+msgid "Walk her past the woods"
+msgstr "L'escorter le long des bois"
+
+#: assets/data/wayside.json
+msgid "Wat the Farmer"
+msgstr "Wat le fermier"
+
+#: assets/data/wayside.json
+msgid "Wheel's in the ditch. The ditch wasn't there yesterday. I'm nearly sure."
+msgstr "La roue est dans le fossé. Le fossé n'était pas là hier. J'en suis presque sûr."
+
+#: assets/data/wayside.json
+msgid "Wolves? Pah. I've seen off worse. I was married forty years."
+msgstr "Des loups ? Peuh. J'ai vu pire. J'ai été mariée quarante ans."
+
+#: assets/data/wayside.json
+msgid "You're right. We've been through a lot, the hat and me. I'll call it Humphrey."
+msgstr "Vous avez raison. On en a vécu, des choses, le chapeau et moi. Je l'appellerai Humphrey."
+
 #: assets/maps/interactables.json
 msgid "A black-rinded wheel, aged down here in the dark. It hums. Faintly, and slightly off-key."
 msgstr "Une meule à croûte noire, affinée ici dans le noir. Elle fredonne. Faiblement, et un peu faux."
@@ -21671,6 +22023,10 @@ msgstr "%s : prêt à remettre à %s."
 #: scripts/state/questing.gd
 msgid "%s: they wait on your answer."
 msgstr "%s : on attend votre réponse."
+
+#: scripts/state/questing.gd
+msgid "By the wayside: %s."
+msgstr "Au bord du chemin : %s."
 
 #: scripts/state/questing.gd
 msgid "Feat: %s"
