@@ -2263,6 +2263,56 @@
       "weight": 0,
       "value": 10,
       "description": "Five things the fire missed in the Ash's steads, every one home. Bram has polished his pail twice."
+    },
+    "sunfin": {
+      "name": "Sunfin",
+      "category": "food",
+      "sprite": "fish",
+      "weight": 1,
+      "value": 26,
+      "restoreHp": 45,
+      "restoreMp": 10,
+      "description": "A gold fish from the far southern sea, salted for the road. It tastes of somewhere warm. Sold on market day only."
+    },
+    "honey_loaf": {
+      "name": "Honey Loaf",
+      "category": "food",
+      "sprite": "bread",
+      "weight": 1,
+      "value": 16,
+      "restoreHp": 38,
+      "description": "Baked two valleys away and carried over the pass still warm, or so she says. Sold on market day only."
+    },
+    "spiced_sausage": {
+      "name": "Spiced Sausage",
+      "category": "food",
+      "sprite": "meat",
+      "weight": 1,
+      "value": 34,
+      "restoreHp": 60,
+      "description": "Pepper from across the sea, pork from across the road. Sold on market day only."
+    },
+    "caravan_cordial": {
+      "name": "Caravan Cordial",
+      "category": "potions",
+      "sprite": "elixir",
+      "weight": 1,
+      "value": 45,
+      "restoreHp": 15,
+      "restoreMp": 35,
+      "description": "Brewed on the back of a moving wagon. Most of it stayed in the bottle. Sold on market day only."
+    },
+    "lodestone_charm": {
+      "name": "Lodestone Charm",
+      "category": "apparel",
+      "sprite": "amulet",
+      "weight": 0,
+      "value": 60,
+      "description": "A curio from the far end of the road: a grey stone on a cord that always turns north. Wearing it, so do you. Sold on market day only.",
+      "slot": "neck",
+      "grants": {
+        "endurance": 1
+      }
     }
   },
   "roles": {

@@ -568,6 +568,11 @@ func talk(npc: Dictionary) -> void:
 	if npc["id"] == "festival_barker":
 		GameState.dialogue_closed.connect(func(_who: String) -> void:
 			world.add_child(preload("res://scripts/ring_toss_screen.gd").new()), CONNECT_ONE_SHOT)
+	# The mayor says when market day is coming, and when it has (PIX-619).
+	var market := MarketDay.mayor_word(GameState.progression, GameState.settlement, Gathering.day_of(GameState.world.steps)) if npc["id"] == "mayor" else ""
+	if market != "":
+		npc = npc.duplicate()
+		npc["lines"] = [market] + npc["lines"]
 	# The mayor has his say, then opens the projects ledger (PIX-145).
 	if npc["id"] == "mayor":
 		GameState.dialogue_closed.connect(func(_who: String) -> void:

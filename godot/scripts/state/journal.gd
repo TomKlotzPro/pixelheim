@@ -15,6 +15,8 @@ const GROUPS := ["story", "people", "bounties"]
 const GROUP_NAMES := {"story": "Main story", "people": "Town and people", "bounties": "Bounties"}
 ## The main story's row: following it follows nothing else.
 const STORY := ""
+## Market day's row (PIX-619): no quest's, and nothing to follow.
+const MARKET := "market_day"
 
 
 ## The quests that carry the story (PIX-171): Maren's relics, her letters
@@ -40,8 +42,15 @@ static func is_main_line(quest: Dictionary) -> bool:
 ## gate still shut says the gate's line and leads to what opens it
 ## (PIX-254, Gates.detour; `discovered`: the save's fog of war). `heals_first`:
 ## the night's row as a healer's line says it (Bearing.of_night).
-static func rows(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, heals_first := false) -> Array[Dictionary]:
+static func rows(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, heals_first := false, day := 0) -> Array[Dictionary]:
 	var by_group := {"story": [], "people": [], "bounties": []}
+	# Market day and the day before it (PIX-619, `day`: the world's): named
+	# at the head of the people's threads, with nothing to follow.
+	var market := MarketDay.notice(progression, settlement, day)
+	if not market.is_empty():
+		var row := _row("people", MARKET, market["title"], Bearing.at_place(market["title"], market["step"], "town", Town.square()), market["detail"])
+		row["follows"] = false
+		by_group["people"].append(row)
 	var past_gates := func(lead: Dictionary) -> Dictionary: return Gates.detour(lead, progression, settlement, items, discovered)
 	var step := MainQuest.next_step(progression, settlement)
 	if progression.prologue != Prologue.DONE:

@@ -222,6 +222,14 @@ static func board_floors(progression: ProgressionState, settlement: SettlementSt
 	return Hunts.board_floors(Relics.found(progression), settlement.town_tier)
 
 
+## A lead to a place and no quest: `step` at `cell` of `map_id` (PIX-619:
+## market day on the square).
+static func at_place(title: String, step: String, map_id: String, cell: Vector2i) -> Dictionary:
+	var lead := _blank(title, step)
+	_at(lead, map_id, cell)
+	return lead
+
+
 static func _blank(title: String, step: String) -> Dictionary:
 	return {"title": title, "step": step, "place": "", "map_id": "", "cell": NOWHERE, "who": "", "progress": "", "quest_id": "", "named": "", "main": false, "gather": "", "region": ""}
 

@@ -1,0 +1,27 @@
+# Market day's flows (PIX-619: a feature's flows, read after tools/flows.txt
+# as its own, scripts/features/market_day/), a line each as in flows.txt.
+# Market day (PIX-619): every seventh day from the Hamlet age the visitors'
+# stalls stand on the square, their keepers beside them and Barker Jory
+# calling; a stall more with each age, the town's folk among them at dusk;
+# none on another day or in the Ashes, and the day before says `tomorrow`.
+market-day | --map town --day 6 | map=town market=stalls2,folk3 | town trade
+market-village | --map town --town-tier 2 --day 13 | market=stalls3,folk4 | town trade
+market-town | --map town --town-tier 3 --day 20 | market=stalls4,folk5 | town trade
+market-city | --map town --town-tier 4 --day 6 | market=stalls5,folk6 | town trade
+market-dusk | --map town --town-tier 4 --day 6 dusk | market=stalls5,folk6 | town trade
+market-other-day | --map town --day 3 | map=town market= | town trade
+market-eve | --map town --day 5 | map=town market=tomorrow | town trade
+market-ashes | --map town --town-tier 0 --day 6 | map=town market= | town trade
+# A purchase at a visiting stall: E on the fishwife beside her stall opens
+# her counter on her greeting and a fresh fish is bought (30 gold, less 10);
+# E at the stall's own counter opens it too.
+market-buy | --map town --day 6 --at 37,27 --keys w,e,wait,e,wait,e --lang en | open=shop_screen said=Fish from three seas.* gold=20 | town trade screen
+market-counter | --map town --day 6 --at 35,27 --keys w,e | open=shop_screen gold=30 | town trade screen
+# The day before, the mayor says it is coming, in English and French; on
+# the day, that it is here.
+market-mayor-eve | --map town_hall --day 5 talk --lang en | said=Market day tomorrow!.* speaker=mayor | town rooms story
+market-mayor-eve-fr | --map town_hall --day 5 talk --lang fr | said=Demain, jour de marché.* speaker=mayor | town rooms story lang
+market-mayor | --map town_hall --day 6 talk --lang en | said=Market day! Out you go.* speaker=mayor | town rooms story
+# Lantern Night falls on a market day (day 27): the festival keeps Jory and
+# his ring toss, the visitors' stalls stand beside its tents.
+market-lantern | --map town --lantern fly --at 43,27 --keys w,e,e,e | open=ring_toss_screen market=stalls2,folk2 | town screen story

@@ -253,6 +253,94 @@
         "ember_salve": 1
       },
       "ageStock": {}
+    },
+    "market_fish": {
+      "id": "market_fish",
+      "keeper": "Brenna's Catch",
+      "sprite": "brenna",
+      "greeting": "Fish from three seas! Two of them I've seen myself.",
+      "sells": [
+        "food"
+      ],
+      "buyRates": {},
+      "stock": {
+        "fresh_fish": 1,
+        "smug_pike": 1,
+        "icefin": 1,
+        "sunfin": 1
+      },
+      "ageStock": {}
+    },
+    "market_caravan": {
+      "id": "market_caravan",
+      "keeper": "The Caravan's Stall",
+      "sprite": "tove",
+      "greeting": "Gunnar sends his wagons down once a week. What didn't fall off is for sale.",
+      "sells": [
+        "potions",
+        "misc"
+      ],
+      "buyRates": {},
+      "stock": {
+        "tin_lantern": 1,
+        "ember_salve": 1,
+        "elixir": 1,
+        "greater_potion": 1,
+        "caravan_cordial": 1
+      },
+      "ageStock": {}
+    },
+    "market_baker": {
+      "id": "market_baker",
+      "keeper": "Odette's Oven",
+      "sprite": "odette",
+      "greeting": "Loaves, cheese and stew. I was up before the rooster, so mind your manners.",
+      "sells": [
+        "food"
+      ],
+      "buyRates": {},
+      "stock": {
+        "bread": 1,
+        "apple": 1,
+        "cheese_wheel": 1,
+        "hunters_stew": 1,
+        "honey_loaf": 1
+      },
+      "ageStock": {}
+    },
+    "market_curios": {
+      "id": "market_curios",
+      "keeper": "Ferrol's Curios",
+      "sprite": "ferrol",
+      "greeting": "Curios from the far end of every road. No, I don't know what that one does either.",
+      "sells": [
+        "potions",
+        "apparel"
+      ],
+      "buyRates": {},
+      "stock": {
+        "antidote": 1,
+        "stamina_draught": 1,
+        "lodestone_charm": 1
+      },
+      "ageStock": {}
+    },
+    "market_spice": {
+      "id": "market_spice",
+      "keeper": "Sabra's Spices",
+      "sprite": "sabra",
+      "greeting": "Pepper, smoke and salt. One sniff is free. The sneeze is extra.",
+      "sells": [
+        "food",
+        "potions"
+      ],
+      "buyRates": {},
+      "stock": {
+        "dried_meat": 1,
+        "spiced_sausage": 1,
+        "troll_salve": 1
+      },
+      "ageStock": {}
     }
   },
   "shopMaps": {

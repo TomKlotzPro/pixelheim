@@ -229,6 +229,10 @@ msgid "A crushing blow dealing heavy physical damage."
 msgstr "Un coup écrasant qui inflige de lourds dégâts physiques."
 
 #: assets/data/catalog.json
+msgid "A curio from the far end of the road: a grey stone on a cord that always turns north. Wearing it, so do you. Sold on market day only."
+msgstr "Une curiosité venue du bout de la route : une pierre grise au bout d'un cordon, qui se tourne toujours vers le nord. Portez-la, et vous aussi. En vente le jour du marché seulement."
+
+#: assets/data/catalog.json
 msgid "A cutthroat's string of wolf fangs. It rattles when you're quick, so be quicker."
 msgstr "Un collier de crocs de loup, pris à un coupe-jarret. Il cliquette quand vous êtes vif, alors soyez plus vif encore."
 
@@ -255,6 +259,10 @@ msgstr "Une grosse perle blanche des hauts-fonds de Saltmere. Odo la voudra ; 
 #: assets/data/catalog.json
 msgid "A fisher's long coat, oiled until the sea gives up on it. Crafted, never sold."
 msgstr "Un long manteau de pêcheur, huilé jusqu'à ce que la mer abandonne la partie. Fait main, jamais en vente."
+
+#: assets/data/catalog.json
+msgid "A gold fish from the far southern sea, salted for the road. It tastes of somewhere warm. Sold on market day only."
+msgstr "Un poisson doré de la lointaine mer du sud, salé pour la route. Il a le goût d'un pays chaud. En vente le jour du marché seulement."
 
 #: assets/data/catalog.json
 msgid "A gold lion, mouth open. Pin it on and you stand up straighter."
@@ -445,6 +453,10 @@ msgid "Baked for the festival, won at the ring toss, eaten far too fast."
 msgstr "Cuite pour la fête, gagnée au lancer d'anneaux, mangée bien trop vite."
 
 #: assets/data/catalog.json
+msgid "Baked two valleys away and carried over the pass still warm, or so she says. Sold on market day only."
+msgstr "Cuit à deux vallées d'ici et porté par le col encore chaud, à ce qu'elle dit. En vente le jour du marché seulement."
+
+#: assets/data/catalog.json
 msgid "Band of Grit"
 msgstr "Anneau de cran"
 
@@ -545,6 +557,10 @@ msgid "Bread Loaf"
 msgstr "Miche de pain"
 
 #: assets/data/catalog.json
+msgid "Brewed on the back of a moving wagon. Most of it stayed in the bottle. Sold on market day only."
+msgstr "Brassé à l'arrière d'un chariot en marche. Presque tout est resté dans la bouteille. En vente le jour du marché seulement."
+
+#: assets/data/catalog.json
 msgid "Brewed round a dragon's scale. One swallow and every wound and every spent breath comes back."
 msgstr "Infusé autour d'une écaille de dragon. Une gorgée, et chaque blessure se referme, chaque souffle perdu revient."
 
@@ -575,6 +591,10 @@ msgstr "Candélabre"
 #: assets/data/catalog.json
 msgid "Captain Hale's Hall"
 msgstr "La salle du capitaine Hale"
+
+#: assets/data/catalog.json
+msgid "Caravan Cordial"
+msgstr "Cordial de la caravane"
 
 #: assets/data/catalog.json
 msgid "Caught off Saltmere this morning, or near enough."
@@ -1033,6 +1053,10 @@ msgid "Holy support. Sturdy enough, and Mend keeps you in the fight."
 msgstr "Soutien sacré. Assez robuste, et Soin vous garde dans le combat."
 
 #: assets/data/catalog.json
+msgid "Honey Loaf"
+msgstr "Pain au miel"
+
+#: assets/data/catalog.json
 msgid "Hums a little tune when the moon is out."
 msgstr "Fredonne un petit air quand la lune est levée."
 
@@ -1191,6 +1215,10 @@ msgstr "Légère comme un murmure, tranchante comme une rancune."
 #: assets/data/catalog.json
 msgid "Lion Brooch"
 msgstr "Broche du lion"
+
+#: assets/data/catalog.json
+msgid "Lodestone Charm"
+msgstr "Charme de magnétite"
 
 #: assets/data/catalog.json
 msgid "Long enough to kneel behind. Greyhold's tower is still painted on it, faintly. Crafted, never sold."
@@ -1429,6 +1457,10 @@ msgid "Pelts and horn make a savage edge. Crafted, never sold."
 msgstr "Peaux et corne font un tranchant sauvage. Fait main, jamais en vente."
 
 #: assets/data/catalog.json
+msgid "Pepper from across the sea, pork from across the road. Sold on market day only."
+msgstr "Du poivre d'au-delà des mers, du porc d'en face. En vente le jour du marché seulement."
+
+#: assets/data/catalog.json
 msgid "Phoenix Draught"
 msgstr "Breuvage du phénix"
 
@@ -1653,6 +1685,10 @@ msgid "Soul Bolt"
 msgstr "Trait d'âme"
 
 #: assets/data/catalog.json
+msgid "Spiced Sausage"
+msgstr "Saucisse épicée"
+
+#: assets/data/catalog.json
 msgid "Stalker's Knife"
 msgstr "Couteau de traqueur"
 
@@ -1707,6 +1743,10 @@ msgstr "Tendu d'une corde qui n'est pas du boyau. Les flèches arrivent avant le
 #: assets/data/catalog.json
 msgid "Subtle as a landslide, twice as convincing."
 msgstr "Subtil comme un glissement de terrain, et deux fois plus convaincant."
+
+#: assets/data/catalog.json
+msgid "Sunfin"
+msgstr "Dorade du sud"
 
 #: assets/data/catalog.json
 msgid "Taller than most of its owners."
@@ -11357,6 +11397,10 @@ msgid "Abyssal"
 msgstr "des abysses"
 
 #: assets/data/economy.json
+msgid "Brenna's Catch"
+msgstr "La pêche de Brenna"
+
+#: assets/data/economy.json
 msgid "Brews, cures, reagents. I pay full price for raw materials."
 msgstr "Potions, remèdes, réactifs. Je rachète les matières premières au prix fort."
 
@@ -11377,6 +11421,10 @@ msgid "Craft at Vex's stall on the square"
 msgstr "Fabriquer à l'étal de Vex, sur la place"
 
 #: assets/data/economy.json
+msgid "Curios from the far end of every road. No, I don't know what that one does either."
+msgstr "Des curiosités du bout de toutes les routes. Non, celle-là, je ne sais pas non plus à quoi elle sert."
+
+#: assets/data/economy.json
 msgid "Deep-forged"
 msgstr "des forges profondes"
 
@@ -11389,12 +11437,24 @@ msgid "Epic"
 msgstr "épique"
 
 #: assets/data/economy.json
+msgid "Ferrol's Curios"
+msgstr "Les curiosités de Ferrol"
+
+#: assets/data/economy.json
 msgid "Fine"
 msgstr "de qualité"
 
 #: assets/data/economy.json
+msgid "Fish from three seas! Two of them I've seen myself."
+msgstr "Du poisson de trois mers ! J'en ai vu deux de mes yeux."
+
+#: assets/data/economy.json
 msgid "General goods! Food, sundries, and I will buy nearly anything."
 msgstr "Marchandises en tout genre ! Vivres, babioles, et je rachète à peu près tout."
+
+#: assets/data/economy.json
+msgid "Gunnar sends his wagons down once a week. What didn't fall off is for sale."
+msgstr "Gunnar envoie ses chariots une fois par semaine. Ce qui n'est pas tombé en route est à vendre."
 
 #: assets/data/economy.json
 msgid "Gunnar's Caravan"
@@ -11403,6 +11463,18 @@ msgstr "La caravane de Gunnar"
 #: assets/data/economy.json
 msgid "I've followed armies since before you were born. I sell what keeps soldiers alive."
 msgstr "Je suis les armées depuis avant votre naissance. Je vends ce qui garde les soldats en vie."
+
+#: assets/data/economy.json
+msgid "Loaves, cheese and stew. I was up before the rooster, so mind your manners."
+msgstr "Pains, fromage et ragoût. J'étais debout avant le coq, alors soyez aimable."
+
+#: assets/data/economy.json
+msgid "Odette's Oven"
+msgstr "Le four d'Odette"
+
+#: assets/data/economy.json
+msgid "Pepper, smoke and salt. One sniff is free. The sneeze is extra."
+msgstr "Poivre, fumée et sel. Sentir, c'est gratuit. L'éternuement est en supplément."
 
 #: assets/data/economy.json
 msgid "Pick, plate or pickled egg. The mine pays in iron, I sell in iron."
@@ -11417,8 +11489,16 @@ msgid "Rope, tar, lamp oil and whatever the tide brings. Mostly fish."
 msgstr "Cordage, goudron, huile à lampe et tout ce que la marée apporte. Surtout du poisson."
 
 #: assets/data/economy.json
+msgid "Sabra's Spices"
+msgstr "Les épices de Sabra"
+
+#: assets/data/economy.json
 msgid "Steel sold, steel sharpened. The forge takes gold, not promises."
 msgstr "Acier vendu, acier aiguisé. La forge prend de l'or, pas des promesses."
+
+#: assets/data/economy.json
+msgid "The Caravan's Stall"
+msgstr "L'étal de la caravane"
 
 #: assets/data/economy.json
 msgid "Three wagons up the pass, one wagon down. What's left is for sale - furs, glass and good steel."
@@ -17805,12 +17885,20 @@ msgid "City"
 msgstr "Cité"
 
 #: assets/data/town.json
+msgid "Come and look!"
+msgstr "Venez voir !"
+
+#: assets/data/town.json
 msgid "Cottage"
 msgstr "Maisonnette"
 
 #: assets/data/town.json
 msgid "Cozy Hut"
 msgstr "Cabane douillette"
+
+#: assets/data/town.json
+msgid "Fishwife Brenna"
+msgstr "Brenna la poissonnière"
 
 #: assets/data/town.json
 msgid "Flower beds"
@@ -17823,6 +17911,10 @@ msgstr "Des fleurs autour de la place. Personne n'en avait besoin. Tout le monde
 #: assets/data/town.json
 msgid "Four walls around the cauldron, and the smell kept mostly inside."
 msgstr "Quatre murs autour du chaudron, et l'odeur gardée à l'intérieur, ou presque."
+
+#: assets/data/town.json
+msgid "Fresh from the far sea!"
+msgstr "Tout frais de la mer lointaine !"
 
 #: assets/data/town.json
 msgid "Halfway along the east road to the old fort: a hut, a bench that mends you, a post box and an ember lamp. A stage to travel to."
@@ -17889,6 +17981,22 @@ msgid "Manor"
 msgstr "Manoir"
 
 #: assets/data/town.json
+msgid "Market day in Pixelheim! Fish from the far sea, curios off the caravan, and every seventh day we do it all again."
+msgstr "Jour de marché à Pixelheim ! Du poisson de la mer lointaine, des curiosités de la caravane, et tous les sept jours on recommence."
+
+#: assets/data/town.json
+msgid "Market day tomorrow! The caravan's wagons are a morning off, and half the valley behind them. Bring your purse."
+msgstr "Demain, jour de marché ! Les chariots de la caravane sont à une matinée d'ici, et la moitié de la vallée derrière eux. Apportez votre bourse."
+
+#: assets/data/town.json
+msgid "Market day!"
+msgstr "Jour de marché !"
+
+#: assets/data/town.json
+msgid "Market day! Out you go to the square, before the fishwife sells the good ones."
+msgstr "Jour de marché ! Filez sur la place, avant que la poissonnière ait vendu les plus beaux."
+
+#: assets/data/town.json
 msgid "Market stalls"
 msgstr "Étals du marché"
 
@@ -17913,6 +18021,10 @@ msgid "New planks on the burnt bridge north of town, lashed with Brin's best rop
 msgstr "Des planches neuves sur le pont brûlé au nord du village, liées avec la meilleure corde de Brin. La route de Fernoir, de Greyhold et de la Porte-Givre."
 
 #: assets/data/town.json
+msgid "Odette the Baker"
+msgstr "Odette la boulangère"
+
+#: assets/data/town.json
 msgid "Odo pays a tenth more for what you sell him"
 msgstr "Odo paie un dixième de plus ce que vous lui vendez"
 
@@ -17933,6 +18045,14 @@ msgid "Odo's store"
 msgstr "La boutique d'Odo"
 
 #: assets/data/town.json
+msgid "Off the caravan this morning!"
+msgstr "Descendu de la caravane ce matin !"
+
+#: assets/data/town.json
+msgid "Old Ferrol"
+msgstr "Le vieux Ferrol"
+
+#: assets/data/town.json
 msgid "Raise the Blackiron waystation"
 msgstr "Bâtir la halte de Fernoir"
 
@@ -17951,6 +18071,10 @@ msgstr "Bâtir la halte de Saltmere"
 #: assets/data/town.json
 msgid "Rebuilt from the ashes, roof by stubborn roof. Now it can grow."
 msgstr "Rebâti sur les cendres, un toit obstiné après l'autre. Désormais, il peut grandir."
+
+#: assets/data/town.json
+msgid "Sabra the Spicer"
+msgstr "Sabra l'épicière"
 
 #: assets/data/town.json
 msgid "Sela's inn with real beds, and roofs over Upper Street's and Hearth Lane's families."
@@ -18073,8 +18197,16 @@ msgid "The square is full and nobody is working. Tonight Pixelheim drinks to the
 msgstr "La place est pleine et personne ne travaille. Ce soir, Pixelheim boit à la santé du héros qui est descendu jusqu'au bout."
 
 #: assets/data/town.json
+msgid "The stalls pack up at dawn. What you see today you won't find tomorrow, friend."
+msgstr "Les étals remballent à l'aube. Ce que vous voyez aujourd'hui, vous ne le trouverez pas demain."
+
+#: assets/data/town.json
 msgid "Torches along Upper Street and by the square, so the night has edges."
 msgstr "Des torches sur la Grand-Rue et la place, pour que la nuit ait des contours."
+
+#: assets/data/town.json
+msgid "Tove of the Caravan"
+msgstr "Tove de la caravane"
 
 #: assets/data/town.json
 msgid "Town"
@@ -18895,6 +19027,30 @@ msgstr "Une lampe brûle sur la Marche."
 #: scripts/features/lookout/lookout_screen.gd
 msgid "The Reach by night"
 msgstr "La Marche de nuit"
+
+#: scripts/features/market_day/market_day.gd
+msgid "Come back to the square tomorrow"
+msgstr "Revenez sur la place demain"
+
+#: scripts/features/market_day/market_day.gd
+msgid "Market day"
+msgstr "Jour de marché"
+
+#: scripts/features/market_day/market_day.gd
+msgid "Market day tomorrow"
+msgstr "Jour de marché demain"
+
+#: scripts/features/market_day/market_day.gd
+msgid "The caravan's wagons reach Pixelheim in the morning: stalls on the square for one day, with things sold nowhere else."
+msgstr "Les chariots de la caravane arrivent à Pixelheim au matin : des étals sur la place pour une journée, avec ce qu'on ne trouve nulle part ailleurs."
+
+#: scripts/features/market_day/market_day.gd
+msgid "Visit the stalls on the square"
+msgstr "Faites le tour des étals sur la place"
+
+#: scripts/features/market_day/market_day.gd
+msgid "Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day."
+msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce qu'on ne trouve nulle part ailleurs. Ils remballent à l'aube et reviennent tous les sept jours."
 
 #: scripts/home_screen.gd
 msgid "%s: %s"
