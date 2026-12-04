@@ -70,6 +70,12 @@ func _process(_delta: float) -> void:
 	_slices.run(counted if counted > 0 else BUDGET_MS)
 
 
+## One more unit of work to do ahead with the drawing (the art of who will
+## stand in it, World._draw_ahead).
+func also(kind: String, run: Callable) -> void:
+	_slices.add(kind, run)
+
+
 ## Whether the drawing is whole: every unit run.
 func whole() -> bool:
 	return _slices.done()

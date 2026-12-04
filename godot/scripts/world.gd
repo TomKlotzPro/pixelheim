@@ -547,6 +547,15 @@ func _draw_ahead(place: MapData, arrival: Vector2i) -> void:
 		return
 	_ahead = MapAhead.new()
 	_ahead.draw(self, place, arrival)
+	# Who will stand there has their frames cut ahead too, one a unit
+	# (PunyArt.frames keeps each kind's): cut as they came, a kind's sheet
+	# was read back off the graphics card in the frame its first villager
+	# or foe arrived in, 9-13 ms a sheet in a browser.
+	for npc: Dictionary in folk.folk_of(place):
+		_ahead.also("art_folk", func() -> void: PunyArt.frames(PunyArt.villager(npc["sprite"])))
+	for spawn: Dictionary in Bestiary.spawns_on(place.id):
+		var kind := Bestiary.species_of(spawn, place.region_at(Vector2i(spawn["x"], spawn["y"])))
+		_ahead.also("art_foes", func() -> void: PunyArt.frames(PunyArt.monster(kind)))
 	add_child(_ahead)
 	if not _sliced():
 		_ahead.finish()
@@ -594,7 +603,7 @@ var _left: MapView
 
 ## Whether something covers the whole screen for the arrival about to come
 ## (a dissolve's held picture, a door's dark, Loading's): that arrival takes
-## it and its three frames (_enter_map).
+## it and its four frames (_enter_map).
 var _covered := false
 
 
@@ -668,12 +677,11 @@ func _drop_ahead() -> void:
 ## each thing a door does only where that way does it (Passage.does). Only
 ## `go` calls it. The first map of a session (no view yet) is come to
 ## quietly: no sound, no card, a quiet save, no fade.
-## Under cover (`_covered`, PIX-616) it takes three frames, the world held
+## Under cover (`_covered`, PIX-616) it takes four frames, the world held
 ## still between them, where it was one long one: the new place is shown,
 ## the place left hidden under it; then its folk come, the hero is stood in
-## it and the place left is taken down; then the foes come with all an
-## arrival sets off (the save, the name, the story), the story's part in
-## one frame with the foes' as it always was.
+## it and the place left is taken down; then the save, the name and the
+## story's arrivals; then its foes, and what the hero's back brings.
 func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 	# The cover is this arrival's alone, whatever is asked while it waits.
 	var staged := _covered
@@ -753,15 +761,21 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 	# A festival day: confetti over the square (PIX-159).
 	if next.id == "town" and GameState.holdings.festival_on():
 		stage.festival()
-	if Passage.does(how, Passage.NEWS):
-		stage.play_reveals.call_deferred()
-		# A hub grown since the hero was last there has its tour (PIX-324).
-		stage.play_hub_tour.call_deferred()
 	folk.keep_hours(true)
 	# Held to the map at once, or eased back to it where nothing cuts (the
 	# maps beside a map drawn again come back in a moment).
 	camera_rig.set_bounds(Rect2(Vector2.ZERO, Vector2(next.size * TILE)), Passage.does(how, Passage.PLACED))
-	if leaving:
+	if staged:
+		await _held_frame()
+	# What the hero's back brings (a frame's end from now: an arrival under
+	# cover is still on its way before this, and they would be dropped).
+	if Passage.does(how, Passage.NEWS):
+		stage.play_reveals.call_deferred()
+		# A hub grown since the hero was last there has its tour (PIX-324).
+		stage.play_hub_tour.call_deferred()
+	# Not where a story's arrival has already set another place (staged, it
+	# had a frame to): the scene's end brings the foes back (Cutscene).
+	if leaving and map == next:
 		foes.spawn_for(next)
 	# The dodge taught on the way out to where packs roam, after the first
 	# night, so no boss is the first to charge (PIX-341: L'Appelle-Marée
