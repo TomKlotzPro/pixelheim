@@ -519,7 +519,8 @@ func talk(npc: Dictionary) -> void:
 	if not asking.is_empty():
 		npc = npc.duplicate()
 		npc["lines"] = asking["choice"]["prompt"]
-		box.choices = asking["choice"]["options"].map(func(option: Dictionary) -> String: return option["label"])
+		# Each answer's row says what it pays (PIX-623: the playtests chose blind).
+		box.choices = asking["choice"]["options"].map(func(option: Dictionary) -> String: return Text.t("%s (%s)") % [option["label"], Choices.pay(option["reward"])])
 		box.replies = asking["choice"]["options"].map(func(option: Dictionary) -> String: return option["line"])
 		box.on_choice = func(index: int) -> void:
 			# The plate comes as their reply closes (PIX-600), not over it.
@@ -530,7 +531,9 @@ func talk(npc: Dictionary) -> void:
 		return
 	# Word gets round while you stand there (PIX-443): a beat met since they
 	# came out on this map, Pell's letter just read with Garrick standing by.
-	if npc.has("linesWhen"):
+	# (Not while an answer has them on the square's bench, PIX-623: there
+	# they say the bench's lines.)
+	if npc.has("linesWhen") and not npc.get("seated", false):
 		npc = npc.duplicate()
 		npc["lines"] = Npcs.lines_when(npc["linesWhen"], npc["lines"], world.folk.beats())
 	# A choice made stays with the one who asked it (PIX-192).

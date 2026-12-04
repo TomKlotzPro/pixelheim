@@ -113,7 +113,8 @@ func test_the_bestiary_counts_what_can_be_met() -> void:
 ## hero's story has (Morvax writes from one place, his bench or his forge).
 func test_every_thread_tied() -> void:
 	var deed := _deed("every_thread")
-	var untied := Post.threads().filter(func(thread: Dictionary) -> bool: return not thread.has("ending")).size()
+	# Not the threads an ending or a side story's answer starts (PIX-623).
+	var untied := Post.threads().filter(func(thread: Dictionary) -> bool: return not thread.has("ending") and Post.for_hero(thread, state.progression)).size()
 	assert_eq(Deeds.count(deed, state.hero, state.pack, state.progression, state.settlement, state.post), [0, untied], "before Morvax's answer, the threads without one")
 	state.mark_seen(Story.ending_scene(Homecoming.HOME))
 	assert_eq(Deeds.count(deed, state.hero, state.pack, state.progression, state.settlement, state.post), [0, untied + 1], "home: his bench's letters, not his forge's")

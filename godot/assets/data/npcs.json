@@ -13,6 +13,8 @@
         "Pixelheim stands again. Fifty years I kept a village and a secret, and only one of them was worth keeping."
       ],
       "deedLines": {
+        "house": "A door of your own in Pixelheim. That house stood empty for years. Put a light in the window, would you?",
+        "rank": "{title}, is it? A fine word. I'll go on calling you \"courier\". I'm old. One name each, that's all I've room for.",
         "house:improved": "{improvement} in that old house! It's starting to look lived in. Houses get lonely, you know.",
         "project": "I go and look at {project} at dusk, when nobody's watching. Fifty years of ash. I've earned a look.",
         "lantern": "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it."
@@ -58,6 +60,8 @@
         "Grudges, debts, the wrong way to hold a sword. The quiet takes them off you. I'd tell you where it keeps them, but I've forgotten."
       ],
       "deedLines": {
+        "grudge": "So {name} gave it back. Grudges I can take off you. That one you settled yourself, with interest.",
+        "rank": "{title}. Hm. Titles are heavy. Come and sit when you want to put it down for a while.",
         "hunt": "Folk came up the hill to put down their fear of {beast}. Quite a pile. I'll sweep it out later.",
         "fall": "Fell, did you? Sit. Put it down here with the rest. The quiet's had worse."
       },
@@ -79,6 +83,9 @@
         "Stay on the roads if you value your ankles. The packs in the fields don't wait for introductions."
       ],
       "deedLines": {
+        "grudge": "{name} had a notice on the board and everything. Wanted, for your own purse! I'd frame it.",
+        "outfit": "The whole {set}? You look like a painting of somebody important. Stay on the roads in it.",
+        "house": "A house of your own! I'll bring bread round. It's what you do. It'll be Sela's bread. I don't bake.",
         "house:improved": "Odo told me about your {improvement}. I'll come round and admire it. With Sela's bread, again.",
         "choice:odile_letters:tell": "Bram's walking out with the goose-girl. Bram! He's ironed a shirt. I didn't know he owned an iron.",
         "choice:odile_letters:keep": "Bram walks out to the old oak every morning now. For the shade, he says. It was raining.",
@@ -101,6 +108,10 @@
         "Me? Climb the mountain? I have a perfectly good fence to lean on right here."
       ],
       "deedLines": {
+        "grudge": "You got your gold back off {name}? With half again? I got a cheese back off a wolf once. No interest. You did better.",
+        "catch": "{catch}, {size}! I caught a boot once, off the bridge. It was a good boot. I've still got it.",
+        "house": "You bought the house! We're neighbours. I'll lean on your fence now and then, to wear it in.",
+        "rank": "{title}! I nearly had a title once. \"Bram of the Fence.\" It didn't take.",
         "house:improved": "{improvement}, is it? I've a fence. It does everything. Well, it leans. I lean on it.",
         "choice:odile_letters:tell": "She knows. You TOLD her. ...She says I have lovely hands. I need to lean on something. Harder than usual.",
         "choice:odile_letters:keep": "There was an answer in the oak. Whoever he is, she says, he's hopeless, and she likes him. ...Him. Whoever he is.",
@@ -251,6 +262,7 @@
         "A village that pays its own way - the mayor talks about you, you know."
       ],
       "deedLines": {
+        "outfit": "The whole {set}, every piece, and it fits! I'd take the hem up a finger. Don't tell whoever made it.",
         "hunt": "They say you felled {beast}. I'm weaving it into a banner. It's mostly teeth so far.",
         "project": "A banner for {project}, then. I weave a banner for everything. Ask the mayor."
       },
@@ -279,7 +291,8 @@
         "New roofs going up everywhere. My grandson has a TRADE now. A trade!"
       ],
       "deedLines": {
-        "house:improved": "{improvement}! In my day we had a hole in the roof and we said thank you. We didn't mean it.",
+        "house": "Bought the old house, did you? The roof leaked over the bed in my day. Move the bed.",
+        "house:improved": "{improvement}! In my day a house was four walls and a draught, and we said thank you. We didn't mean it.",
         "lantern": "A dragon lighting the lamps! In my day it was a boy with a stick. I WAS the boy with a stick."
       },
       "linesByTier": {
@@ -330,6 +343,7 @@
         "The cat looks at you, then at your boots, then away. You have been judged."
       ],
       "deedLines": {
+        "catch": "The cat has heard about the fish. The cat sits by your pack, very politely, and does not blink.",
         "project": "The cat has already slept on {project}. It is the cat's now. You may visit.",
         "fall:marsh": "The cat sniffs your boots, smells the marsh, and walks off. Some things cannot be forgiven."
       }
@@ -347,6 +361,7 @@
         "The dog leans its whole weight on your leg and sighs, very content."
       ],
       "deedLines": {
+        "house": "The dog walks you to your new door, sniffs the step, and sits on it. The house has a dog now. Sometimes.",
         "house:improved": "The dog has been round to see your {improvement}. It approves, and has left a hair on it as a seal.",
         "project": "The dog has been to see {project}, sniffed every corner and approved it in the usual way.",
         "fall": "The dog checks you over, nose first, then leans on you harder than usual. Just in case."
@@ -365,7 +380,11 @@
         "Are you the one who fights the monsters? I fight monsters too. Mostly the goose."
       ],
       "deedLines": {
-        "house:improved": "{improvement}, at your house? Is it a secret room? It's not, is it. Can I see it anyway?",
+        "grudge": "{name} had your gold and looked pleased about it, is that true? I'd have cried. Did {name} cry? Say {name} cried.",
+        "catch": "{catch}, {size}! Is it bigger than the goose? Could it FIGHT the goose? ...Can I see it?",
+        "house": "You've got a HOUSE? Is there a secret room? There's always a secret room. I'll find it.",
+        "rank": "They call you {title} now! I'm going to be {title} too. Tomorrow, probably.",
+        "house:improved": "{improvement}, at your house? Can I come and see? I'll wipe my feet. Mostly.",
         "choice:odile_letters:tell": "Bram's sweetheart has a goose called Duchess. I've fought Duchess. Bram is very, very brave.",
         "choice:bertil_tree:spare": "There's a tree in the Deepwood with a door, and someone inside said \"Not today\". I'll knock every day till it's today.",
         "hunt": "Did you really fight {beast}? Was it bigger than the goose? Nothing's bigger than the goose.",
@@ -386,6 +405,8 @@
         "Tag! You're it! ...You're not going to chase me, are you. Grown-ups never chase."
       ],
       "deedLines": {
+        "outfit": "You match! All of it matches! Pip's socks don't even match each other.",
+        "rank": "Pip says he's {title} too. He isn't. I checked. You have to do things first.",
         "choice:bertil_tree:fell": "The tree's little door was only painted on. I KNEW it. Pip owes me a button.",
         "hunt": "I played you and Pip played {beast}. He wouldn't fall down, so I sat on him.",
         "lantern": "Pip says the dragon waved at him. He didn't. He waved at me.",
@@ -405,6 +426,8 @@
         "The lighthouse on the point went dark years ago. A town that can't see the sea shouldn't live by it."
       ],
       "deedLines": {
+        "catch": "{catch}, {size}, at {spot}. It's in the harbour book, in ink. The last record in ink was a boot.",
+        "outfit:oilskin": "The full Saltmere Oilskin! You look like a proper harbour hand. You'll never be dry again, mind.",
         "hunt:tidecaller": "The Tidecaller's down! I've stood the harbour a round. Just the one round. It's a small harbour.",
         "choice:rook_captain:return": "The captain's gold came home to Saltmere, and Rook came with it, honest as a gull. I'm buying. Don't tell Marta.",
         "lamp:saltmere": "A light on the Saltmere road, glazed in our own sea glass. I've told everyone. Twice. It's a small town."
@@ -427,6 +450,7 @@
         "The lagoon's good, and the rocks out east. Every so often the sea gives you a pearl. Or a boot."
       ],
       "deedLines": {
+        "catch": "{catch}, {size}, at {spot}? Thirty years I've fished this coast. I'm not jealous. I'm furious.",
         "choice:rook_captain:split": "Rook's buying rounds. Rook never buys rounds. Whatever you two did, I don't want to know. ...Was it fun?"
       },
       "linesWhen": [
@@ -466,6 +490,8 @@
         "Fifty years back five strangers came up this road for a cartload of black iron. Said it was for a seal. Paid in gold, too."
       ],
       "deedLines": {
+        "outfit:blackiron": "Blackiron Plate, head to toe. That's our iron. Don't dent it. ...Dent it a bit. Shows it works.",
+        "rank": "{title}, the lads say. Down here it's still \"courier\". That's a compliment. Mostly.",
         "choice:brann_goblin:hire": "A goblin on my crew, and he's outdug the lot of them. I've told the lads it's a lesson. They've asked for hats.",
         "choice:brann_goblin:chase": "The goblin's gone, and a pickaxe with him. Brann minds his lunch. I mind my pickaxe.",
         "lamp:blackiron": "A lamp on the west road. The lads walk home after dark now, singing. I preferred the dark."
@@ -548,6 +574,7 @@
         "Frost lilies only open in the snow. Vex in Pixelheim swears by them."
       ],
       "deedLines": {
+        "outfit:frostweave": "All five pieces of Frostweave! I knitted for a whole winter once and got one mitten.",
         "hunt:rimefang": "Rimefang's gone and nobody's bitten. I've nothing to rub snow on but Gunnar's nose. He isn't grateful."
       },
       "linesWhen": [
@@ -646,6 +673,7 @@
         "The fog's thick tonight. It's thick every night. A man could use a light."
       ],
       "deedLines": {
+        "catch": "{catch}, {size}? The fen's had bigger. I've never caught one, mind. But it's had them.",
         "fall:mire": "The fog had you, did it? Should've taken the ferry. Nobody ever takes the ferry.",
         "lamp:mirefen": "A lamp on the pass, and the fog's thinner round it. I'd got used to the fog. I'll miss complaining about it."
       },
@@ -667,6 +695,46 @@
       "lines": [
         "You're late, courier. Fifty years late.",
         "(He doesn't look up from the cold anvil.) If Maren wants something, Maren can climb. ...She won't. Neither will I."
+      ]
+    },
+    {
+      "id": "mines_snikt",
+      "about": "PIX-623: Brann's goblin, hired (brann_goblin's `hire`): he digs by the rock at Blackiron in a hat, and writes to Sela for biscuits (post.json's `biscuits`). There only once that answer is given (`when`, Npcs.on_map).",
+      "when": {
+        "kind": "choice",
+        "questId": "brann_goblin",
+        "option": "hire"
+      },
+      "mapId": "blackiron",
+      "x": 23,
+      "y": 19,
+      "sprite": "snikt",
+      "hat": true,
+      "name": "Snikt",
+      "wander": false,
+      "lines": [
+        "SNIKT DIG GOOD. Snikt has job. Snikt has hat. (He taps the hat.) Is good hat.",
+        "Brann pays in biscuits. Garrick's lads only get coin. (He looks sorry for Garrick's lads.)",
+        "Snikt writes letters now. To the inn lady. About biscuits. Spelling is important."
+      ]
+    },
+    {
+      "id": "saltmere_hob",
+      "about": "PIX-623: one of Fenwick's five red cloaks, home on the coast once his secret is kept (fenwick_locket's `spare`); he writes to Fenwick (post.json's `north_stair`).",
+      "when": {
+        "kind": "choice",
+        "questId": "fenwick_locket",
+        "option": "spare"
+      },
+      "mapId": "saltmere",
+      "x": 36,
+      "y": 19,
+      "sprite": "hob",
+      "name": "Hob",
+      "wander": false,
+      "lines": [
+        "I wore the red cloak, and I ran. Fenwick says somebody kept quiet for us. I mend nets now. Nets don't ask where the pay went.",
+        "Five of us came home by the north stair. My mother hit me with a ladle, then fed me. In that order."
       ]
     }
   ],
@@ -987,6 +1055,8 @@
         "Fifty years he waited for somebody to give the order. You gave it, and he took it. ...Mind how you go, courier."
       ],
       "deedLines": {
+        "outfit:warden": "The whole Greyhold Warden kit. Stand up straight in it. ...You'll do. The old guard would open the gate.",
+        "rank": "{title}. Good. A rank means somebody's counting on you. Don't salute. You'd do it wrong.",
         "choice:fenwick_locket:turn_in": "Five red cloaks in my cells, thanks to you. They complain about the soup. Everyone complains about the soup.",
         "choice:fenwick_locket:spare": "Five red cloaks went home by the north stair, I hear. I'd have liked a word. Only a word. A long one."
       },
