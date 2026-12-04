@@ -81,6 +81,7 @@ func test_the_ring_toss_pays_once_a_festival() -> void:
 	assert_string_contains(state.holdings.win_ring_toss(), "prize")
 	assert_eq(state.pack.gold, gold + 90, "30g an age")
 	assert_eq(int(state.pack.items.get("festival_pie", 0)), 3)
+	assert_eq(state.last_deed, {"kind": "festival"}, "the town talks of the win (PIX-618)")
 	assert_eq(state.holdings.win_ring_toss(), "", "once")
 
 

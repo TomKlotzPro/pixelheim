@@ -515,8 +515,14 @@ func talk(npc: Dictionary) -> void:
 			box.npc = npc
 			world.add_child(box)
 			return
-	# The shrine's keeper (PIX-331): what to forget, asked as a question.
+	# The shrine's keeper (PIX-331): what to forget, asked as a question,
+	# after her word on the hero's latest deed (PIX-618: a fall, put down).
 	if npc["id"] == Skills.FORGETTER:
+		var heard := "" if npc["id"] in GameState.deed_told else Npcs.reaction(npc, GameState.last_deed)
+		if heard != "":
+			GameState.deed_told.append(String(npc["id"]))
+			npc = npc.duplicate()
+			npc["lines"] = [heard] + npc["lines"]
 		_ask_forgetting(npc, box)
 		return
 	# A quest that ends in a choice asks it now (PIX-192): its question, an
@@ -544,8 +550,9 @@ func talk(npc: Dictionary) -> void:
 	if remembered != "":
 		npc = npc.duplicate()
 		npc["lines"] = [remembered] + npc["lines"]
-	# Townsfolk talk about the hero's latest deed first (PIX-149).
-	var reaction := Npcs.reaction(npc, GameState.last_deed)
+	# Folk talk about the hero's latest deed first (PIX-149), each once
+	# (PIX-618): then their own lines again.
+	var reaction := "" if npc["id"] in GameState.deed_told else Npcs.reaction(npc, GameState.last_deed)
 	if reaction != "":
 		npc = npc.duplicate()
 		npc["lines"] = [reaction] + npc["lines"]
@@ -586,6 +593,8 @@ func talk(npc: Dictionary) -> void:
 		npc = npc.duplicate()
 		npc["lines"] = [handed["completed"]]
 		GameState.questing.thanked = handed["id"]
+	elif reaction != "":
+		GameState.deed_told.append(String(npc["id"]))
 	box.npc = npc
 	world.add_child(box)
 

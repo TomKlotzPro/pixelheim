@@ -11829,6 +11829,10 @@ msgid "A bank needs streets and lamps, not a hamlet of tents. Grow Pixelheim int
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "A banner for {project}, then. I weave a banner for everything. Ask the mayor."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "A bard in a forest sings to trees. Trees, friend, do not tip."
 msgstr ""
 
@@ -11849,6 +11853,10 @@ msgid "A dragon flew over with somebody's letter in his teeth. The gulls have ne
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "A dragon lighting the lamps! In my day it was a boy with a stick. I WAS the boy with a stick."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "A dragon on her chimney and Hilda's smiled twice this year. Twice! I've sent ore to celebrate."
 msgstr ""
 
@@ -11858,6 +11866,38 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "A fountain! I hauled water forty years and now it leaps out of the ground on its own."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "A goblin on my crew, and he's outdug the lot of them. I've told the lads it's a lesson. They've asked for hats."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on this fence, and nobody's offered me a hat."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "A lamp on the Greyhold road. I fetch the water by its light now. Same water. Better light."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "A lamp on the pass, and the fog's thinner round it. I'd got used to the fog. I'll miss complaining about it."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "A lamp on the post road! The horses have stopped shying at the dark stretch. I haven't, but the horses have."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "A lamp on the post road. Now you can see the wolves coming. I'd rather not, but it's a start."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "A lamp on the west road. The lads walk home after dark now, singing. I preferred the dark."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "A light on the Saltmere road, glazed in our own sea glass. I've told everyone. Twice. It's a small town."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -11901,6 +11941,10 @@ msgid "Ana"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Another lamp on the roads. I walked out to look at it. It's a good lamp. I told it so."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Are you the one who fights the monsters? I fight monsters too. Mostly the goose."
 msgstr ""
 
@@ -11925,6 +11969,10 @@ msgid "Aske the Hermit"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Back from the marsh and smelling of it. I did say stay on the roads. I say it to everyone."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Banners on every street. Guess who wove them."
 msgstr ""
 
@@ -11934,6 +11982,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Bergit still sings at the moon. The drivers sleep through it now. One of them hums along."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Bertil found out about the door. One bet, one pot of paint, and now I owe a woodcutter a tree."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -11950,6 +12002,18 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Bram"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Bram walks out to the old oak every morning now. For the shade, he says. It was raining."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Bram's sweetheart has a goose called Duchess. I've fought Duchess. Bram is very, very brave."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Bram's walking out with the goose-girl. Bram! He's ironed a shirt. I didn't know he owned an iron."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -11977,6 +12041,10 @@ msgid "Careful in the fen. I patch up what it bites, but I am running out of ree
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Champion of the ring toss! Verse twelve. Nothing rhymes with toss. ...Moss. I'm so sorry."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "City prices, city deposits. Pixelheim's gold finally comes back to Pixelheim."
 msgstr ""
 
@@ -11985,7 +12053,15 @@ msgid "Dagny"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Did the marsh get you? It got my boot once. It's still got it. Did you see my boot?"
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Did you hear? {settler} is one of us now."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Did you really fight {beast}? Was it bigger than the goose? Nothing's bigger than the goose."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12005,11 +12081,19 @@ msgid "Every coin you invest, the town wears. Come back and see."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Fafnyr came down off the mountain and the village burned in one night. We are what's left."
 msgstr ""
 
 #: assets/data/npcs.json
 msgid "Fast travel to the gate drops you on the square - my post runs like a dream."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Fell, did you? Sit. Put it down here with the rest. The quiet's had worse."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12037,7 +12121,23 @@ msgid "Fishing? Stand at the end of the jetty, face the water, press E. The fish
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Five red cloaks in my cells, thanks to you. They complain about the soup. Everyone complains about the soup."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Five red cloaks went home by the north stair, I hear. I'd have liked a word. Only a word. A long one."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Folk came up the hill to put down their fear of {beast}. Quite a pile. I'll sweep it out later."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Foreman Garrick"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Forty lamps in one night, by a dragon. I took fifty years over one. I'm not jealous. I'm a bit jealous."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12050,6 +12150,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Go on, go on. I'll follow when my legs remember how. They're thinking about it."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Grass round the new lamp already, they say. Where grass comes back, herbs follow. I'll take a basket."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12074,6 +12178,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Harbourmaster Brin"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Have you seen {project}? I supervised. From the fence, mostly. It's a very good angle."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12109,6 +12217,10 @@ msgid "I count coins for caravans that never stop anywhere worth banking in."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I go and look at {project} at dusk, when nobody's watching. Fifty years of ash. I've earned a look."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I keep the shrine. Or it keeps me. I sweep, it hums, and folk come up here to put things down."
 msgstr ""
 
@@ -12117,7 +12229,15 @@ msgid "I left a pie on the postern step. Gone by morning, plate washed. My cart 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I played you and Pip played {beast}. He wouldn't fall down, so I sat on him."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I saw a wolf take a whole cheese wheel off a traveler once. Rolled it away and everything."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I saw the dragon! He waved at me! ...Nell says he was only turning. He WAVED."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12242,6 +12362,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Maren comes in most nights for a bowl. We don't talk about the mountain. We talk about everything else."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Marsh water in a cut is the worst kind. Sit. ...You'll live. You'll smell, but you'll live."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12381,6 +12505,10 @@ msgid "Pip"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Pip says the dragon waved at him. He didn't. He waved at me."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Pixelheim runs on two things: stubbornness and gold. The first we have. Bring the second to my ledger."
 msgstr ""
 
@@ -12409,6 +12537,10 @@ msgid "Rebuild us, bring the relics home, and then we talk about the mountain. I
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Rimefang's gone and nobody's bitten. I've nothing to rub snow on but Gunnar's nose. He isn't grateful."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Rimefang's gone and the down wagon's still stuck. I'd really hoped that was Rimefang."
 msgstr ""
 
@@ -12418,6 +12550,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Rook"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Rook's buying rounds. Rook never buys rounds. Whatever you two did, I don't want to know. ...Was it fun?"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12461,6 +12597,10 @@ msgid "She built the observatory over the old ice cave. Said the cold kept her g
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "She knows. You TOLD her. ...She says I have lovely hands. I need to lean on something. Harder than usual."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "She's lit. Every boat in the bay came home last night, and two that aren't ours. We kept those."
 msgstr ""
 
@@ -12489,7 +12629,15 @@ msgid "Smith Hilda"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Snikt borrowed my good pick and brought it back sharper. I don't know how I feel about that."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "So {beast} is gone! My mother won't believe it. I barely believe it."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "So {beast} is gone. One less thing on the roads. I'll still stay on the roads."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12529,6 +12677,18 @@ msgid "That lamp on the road has cost me a good dark night's work. I've written 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The Mirefen had you? I patched up its bites for years. Sit still. It always looks worse than it is. Mostly."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The Seam Warden's down and the shafts are quiet. Hilda gets the first cart from the deep seam. She might smile."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The Tidecaller's down! I've stood the harbour a round. Just the one round. It's a small harbour."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The beam - you got it off - thank you. Thank you. I'm Bram. I'll live, I think. Probably."
 msgstr ""
 
@@ -12545,11 +12705,19 @@ msgid "The captain's finally lying down, they say. He still owes me four months'
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The captain's gold came home to Saltmere, and Rook came with it, honest as a gull. I'm buying. Don't tell Marta."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The captain's gone, and nobody's counting what isn't his. I've taken that up. Honest work."
 msgstr ""
 
 #: assets/data/npcs.json
 msgid "The cat"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The cat has already slept on {project}. It is the cat's now. You may visit."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12561,6 +12729,10 @@ msgid "The cat sits on the anvil to watch the canary. The canary sits on Hilda's
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The cat sniffs your boots, smells the marsh, and walks off. Some things cannot be forgiven."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The dead below don't rest. They were good men. Nobody ever gave them the order to stand down."
 msgstr ""
 
@@ -12569,11 +12741,23 @@ msgid "The dog"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The dog checks you over, nose first, then leans on you harder than usual. Just in case."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The dog has been to see {project}, sniffed every corner and approved it in the usual way."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The dog leans its whole weight on your leg and sighs, very content."
 msgstr ""
 
 #: assets/data/npcs.json
 msgid "The elixir recipe? One of each, child. Nature likes a balanced potion."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The fog had you, did it? Should've taken the ferry. Nobody ever takes the ferry."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12598,6 +12782,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "The gate's open. The old road goes up to his forge, and nowhere else now: the deep ways are shut, and good riddance."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The goblin's gone, and a pickaxe with him. Brann minds his lunch. I mind my pickaxe."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12665,6 +12853,10 @@ msgid "The stone golems have taken to the cart hall. Rails don't run themselves.
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The tree's little door was only painted on. I KNEW it. Pip owes me a button."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The yetis took the strongbox and left the furs. Even they know what's worth stealing."
 msgstr ""
 
@@ -12673,7 +12865,27 @@ msgid "Their captain sits on the north-east beach counting what isn't his. Someo
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "There was an answer in the oak. Whoever he is, she says, he's hopeless, and she likes him. ...Him. Whoever he is."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "There's a tree in the Deepwood with a door, and someone inside said \"Not today\". I'll knock every day till it's today."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "They say the marsh had you face down in the reeds. I went to the marsh once. I sat down. Never again."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "They say the one who paid for all this walks around in plain armor. Imagine that."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "They say you felled {beast}. I'd have come along, but somebody has to mind the fence."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "They say you felled {beast}. I'm weaving it into a banner. It's mostly teeth so far."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12754,6 +12966,26 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "You came up the road as the fire came down the mountain. Who are you?"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "You felled {beast}! Verse eleven writes itself. Well, verse eleven is mostly me pacing. But it's begun."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "You spared the old oak with the little door? Good. Lovely tree. Lovely door. Very... convincing door."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "You won the ring toss! I hit the barker once. He said that doesn't count."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "You won the ring toss! I've thrown at those pegs for years. I'm fairly sure they're glued."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "You won the ring toss? Good. The barker owes me three throws from last year. And a pie."
 msgstr ""
 
 #: assets/data/npcs.json

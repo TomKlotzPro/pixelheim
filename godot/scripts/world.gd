@@ -373,7 +373,7 @@ func on_player_died() -> void:
 		night.hero_fell()
 		return
 	# Defeat is forgiving: wake at the inn, healed, purse intact.
-	var inn: Dictionary = GameState.upkeep.wake_at_inn()
+	var inn: Dictionary = GameState.upkeep.wake_at_inn(map.region_at(player_cell))
 	var bed := Vector2i(inn["x"], inn["y"])
 	go(load_map(inn["mapId"]), bed, Passage.CUT)
 	player.respawn(MapView.center(bed))

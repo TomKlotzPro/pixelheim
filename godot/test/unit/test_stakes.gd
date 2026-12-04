@@ -43,6 +43,21 @@ func test_each_answer_pays_its_own_way_and_is_remembered() -> void:
 	assert_true(Quests.pending_choice("greyhold_fenwick", state.progression.quests, state.pack.items).is_empty())
 
 
+## PIX-618: an answer and a fall are the village's news, each new deed news
+## to everyone again, and another hero's deed none of this one's.
+func test_an_answer_and_a_fall_are_news() -> void:
+	_ready_locket()
+	state.questing.choose("fenwick_locket", "turn_in")
+	assert_eq(state.last_deed, {"kind": "choice", "of": "fenwick_locket:turn_in"})
+	state.deed_told.append("greyhold_ulla")
+	state.upkeep.hurt(9999)
+	state.upkeep.wake_at_inn("marsh")
+	assert_eq(state.last_deed, {"kind": "fall", "of": "marsh"})
+	assert_eq(state.deed_told, [] as Array[String], "a new deed: everyone has it to say again")
+	state.new_game("Wren", "mage")
+	assert_eq(state.last_deed, {}, "a new hero has done nothing yet")
+
+
 func test_rooks_take_can_go_back_to_saltmere() -> void:
 	state.progression.quests["rook_captain"] = {"progress": 1, "done": false}
 	assert_eq(state.questing.choose("rook_captain", "nobody"), "", "only an answer on offer")

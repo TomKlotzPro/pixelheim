@@ -191,11 +191,12 @@ func hunted(named_id: String) -> Array[String]:
 	else:
 		owner.pack.add_item(entry["drop"])
 	lines.append(Text.t("%s leaves you %s!") % [entry["name"], prize_name])
-	owner.last_deed = {"kind": "hunt", "beast": said}
 	if entry.has("homecoming"):
 		owner.reveals.append("hunt:%s" % named_id)
 	# A keepsake home brings its family with it (PIX-255: Wenna, with the ladle).
 	lines.append_array(owner.holdings.come_home())
+	# The fall is the news, the family moving with it (PIX-618).
+	owner.last_deed = {"kind": "hunt", "of": named_id, "beast": said}
 	return lines
 
 

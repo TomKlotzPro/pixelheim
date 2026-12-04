@@ -135,11 +135,25 @@ static func newcomers(town_tier: int) -> Array[String]:
 	return out
 
 
-## What a villager says about the hero's latest deed (PIX-149), or "": only
-## the town's own folk (not keepers, builders or animals) gossip, each
-## picking one of the deed's lines by who they are.
+## What a villager says about the hero's latest deed (PIX-149), or "".
+## Their own line for it first, wherever they stand (PIX-618: `deedLines`,
+## by "kind:of" - "choice:odile_letters:tell", "fall:marsh" - else by kind);
+## else only the town's own folk (not keepers, builders or animals) gossip,
+## each picking one of the deed's lines by who they are.
 static func reaction(npc: Dictionary, deed: Dictionary) -> String:
-	if deed.is_empty() or npc.get("mapId", "") != "town" or npc.has("stall"):
+	if deed.is_empty():
+		return ""
+	var own: Dictionary = npc.get("deedLines", {})
+	var line: String = own.get("%s:%s" % [deed["kind"], deed.get("of", "")], own.get(deed["kind"], ""))
+	if line == "":
+		line = _gossip(npc, deed)
+	for key: String in deed:
+		line = line.replace("{%s}" % key, str(deed[key]))
+	return line
+
+
+static func _gossip(npc: Dictionary, deed: Dictionary) -> String:
+	if npc.get("mapId", "") != "town" or npc.has("stall"):
 		return ""
 	var id: String = npc["id"]
 	if id.begins_with("worker_") or id.begins_with("town_") or id in ["elder", "mayor"]:
@@ -147,10 +161,7 @@ static func reaction(npc: Dictionary, deed: Dictionary) -> String:
 	var lines: Array = _data()["reactions"].get(deed["kind"], [])
 	if lines.is_empty():
 		return ""
-	var line: String = lines[id_hash(id) % lines.size()]
-	for key: String in deed:
-		line = line.replace("{%s}" % key, str(deed[key]))
-	return line
+	return lines[id_hash(id) % lines.size()]
 
 
 ## The lines for the town's age (PIX-148): the latest age's at or below it,
@@ -232,6 +243,7 @@ static func as_npc(recruit: Dictionary, settled: bool, town_tier := 1, done: Var
 		"name": recruit["name"],
 		"lines": lines_for_tier(recruit.get("townLinesByTier", {}), town_tier, recruit["townLines"]) if settled else recruit["meetLines"],
 		"wander": spot["wander"],
+		"deedLines": recruit.get("deedLines", {}),
 	}
 
 

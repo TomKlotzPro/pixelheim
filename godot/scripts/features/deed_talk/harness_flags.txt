@@ -1,0 +1,4 @@
+# The village's talk about the hero's deeds, its harness flags (PIX-618):
+# `flag | takes | does`, as the core's (scripts/harness_flags.txt), in its
+# table after feature.gd's flags_after().
+--deed | <kind[:which]> | the hero's latest deed before the first map, as the game records it (PIX-618): choice:odile_letters:tell, fall:marsh, lamp:saltmere, hunt:tidecaller, lantern, festival; each villager with a line for it says it once, then their own lines

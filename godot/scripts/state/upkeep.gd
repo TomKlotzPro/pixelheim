@@ -250,8 +250,10 @@ func sleep_till_morning() -> void:
 
 
 ## Defeat is forgiving (RETURN_TO_WORLD after a loss): wake healed, purse
-## intact but for the toll. Returns where to wake (`waking`).
-func wake_at_inn() -> Dictionary:
+## intact but for the toll. Returns where to wake (`waking`). The fall is
+## the village's news (PIX-618), by the `region` it was in (MapData's).
+func wake_at_inn(region := "") -> Dictionary:
+	owner.last_deed = {"kind": "fall", "of": region}
 	var inn := fall()
 	owner.save_now()
 	owner.message.emit(wake_line(inn["woke"], inn["lost"]))
