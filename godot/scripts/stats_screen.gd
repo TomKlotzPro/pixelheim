@@ -6,7 +6,7 @@ extends LedgerScreen
 ## here with E. C or Esc closes it. Over the sheet's words stand the pack's
 ## doll's attack, defence and weight, in its look (StatBlock, PIX-626).
 
-## The headline and the weight, built again as a point is spent.
+## Attack, defence and the weight, built again as a point is spent.
 var numbers: VBoxContainer
 
 
@@ -48,10 +48,12 @@ func _info() -> String:
 			"%s %d" % [Text.t(Skills.ABBR[stat]), hero.stats[stat]], String(info["blurb"]),
 			Text.t("Now: %s") % info["now"], Text.t("With a point: %s") % info["next"],
 		]
-		# Large text keeps one line of who the hero is over the chosen stat's
-		# words (PIX-442): with the whole sheet they ran under the keys.
+		# Large text keeps who the hero is over the chosen stat's words
+		# (PIX-442): with the whole sheet they ran under the keys. On the
+		# stat's own line, as the numbers stand over them (PIX-626).
 		if GameState.settings.large_text:
-			return "\n".join(["%s, %s" % [hero.hero_name, Text.t("Lv %d") % hero.level]] + about)
+			about[0] = "%s, %s · %s" % [hero.hero_name, Text.t("Lv %d") % hero.level, about[0]]
+			return "\n".join(about)
 		lines.append("")
 		lines.append_array(about)
 	return "\n".join(lines)
@@ -121,13 +123,17 @@ func _open() -> void:
 	# Opened by its own key, never by a talk's E: its row is chosen (PIX-486).
 	resting = false
 	super()
-	# The numbers over the words, in the card's window with them.
+	# The numbers over the words, in the card but out of what scrolls, as
+	# the counter keeps its Price and Gold (in the window, Large reading
+	# text paged a mage's words).
 	numbers = VBoxContainer.new()
 	numbers.add_theme_constant_override("separation", StatBlock.GAP)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", UiStyle.GAP)
-	info.get_parent().add_child(column)
-	info.reparent(column)
+	info_card.add_child(column)
+	var window := info_scroll.get_parent() as Control
+	window.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	window.reparent(column)
 	column.add_child(numbers)
 	column.move_child(numbers, 0)
 	_numbers()
@@ -142,5 +148,4 @@ func _numbers() -> void:
 	if numbers == null:
 		return
 	Layout.clear(numbers)
-	numbers.add_child(StatBlock.headline(GameState.hero, GameState.pack))
-	numbers.add_child(StatBlock.weight(GameState.hero, GameState.pack))
+	numbers.add_child(StatBlock.sheet(GameState.hero, GameState.pack))

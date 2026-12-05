@@ -4,15 +4,16 @@ class_name StatBlock
 ## as cheap under the framed slots). Attack and defence are the headline,
 ## each its icon in the kit's slot and its value in the big type; strength,
 ## intelligence and dexterity a row under them, the gear's share a gold tag
-## on each icon; the weight a framed bar, calm under what the hero can carry,
-## red and marked overloaded past it with what that costs. The pack's paper
-## doll wears it whole, the Stats sheet its headline and its weight, and the
-## counter's card the same icons on its numbers.
+## after each value; the weight a framed bar, calm under what the hero can
+## carry, red and marked overloaded past it with what that costs. The pack's
+## paper doll wears it whole, the Stats sheet its headline and weight on one
+## line (`sheet`), and the counter's card the same icons on its numbers.
 
 ## The stats in the row under the headline, as the doll always showed them.
 const ROW := ["strength", "intelligence", "dexterity"]
-## Between the block's rows and cards: the doll has 172 px under its slots.
-const GAP := 6
+## Between the block's rows and cards: the doll has 178 px under its slots,
+## and overloaded the block takes them all.
+const GAP := 4
 
 
 ## What a swing hits for, as the doll always said it: the weapon's stat
@@ -38,7 +39,9 @@ static func headline(hero: HeroState, pack: InventoryState) -> HBoxContainer:
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_theme_constant_override("separation", UiStyle.GAP)
 	line.add_child(_headline("attack", "ATK", attack(hero, pack)))
-	line.add_child(_headline("defense", "DEF", HeroRules.total_defense(hero, pack)))
+	# Armour's own icon: the defence stat's shield is one share of it (the
+	# Stats sheet showed the two numbers under one shield).
+	line.add_child(_headline("armor", "DEF", HeroRules.total_defense(hero, pack)))
 	return line
 
 
@@ -63,8 +66,11 @@ static func _headline(icon_name: String, short: String, value: int) -> HBoxConta
 
 
 ## Strength, intelligence and dexterity, a third of the width each, on a
-## card inked on the page as the pack's rows are: the stat's icon, its short
-## name over its value, the gear's share a gold tag on the icon's corner.
+## card inked on the page as the pack's rows are: the stat's icon and its
+## short name, faded, over its value in ink, the gear's share a gold tag
+## after it (PIX-626's review: on the icon's corner it hid a third of the
+## fist and stood over the card's rim). A third of the doll is 88 px: the
+## icon beside a value and its tag is 105, so they stand a line apart.
 static func row(hero: HeroState, pack: InventoryState) -> HBoxContainer:
 	var line := HBoxContainer.new()
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -85,38 +91,47 @@ static func row(hero: HeroState, pack: InventoryState) -> HBoxContainer:
 		card.mouse_filter = Control.MOUSE_FILTER_PASS
 		card.tooltip_text = Text.t(CreateScreen.STAT_NAMES[stat]) + "\n" + Text.t(Skills.BLURBS[stat])
 		card.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		var cell := HBoxContainer.new()
-		cell.alignment = BoxContainer.ALIGNMENT_CENTER
-		cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		cell.add_theme_constant_override("separation", 6)
-		card.add_child(cell)
-		var art := icon(stat)
-		art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var lines := _column(0)
+		card.add_child(lines)
+		var named := _centred(lines)
+		named.add_child(icon(stat))
+		var short := UiStyle.label(Text.t(Skills.ABBR[stat]), UiStyle.TEXT, UiStyle.FADED)
+		short.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		named.add_child(short)
+		var valued := _centred(lines)
+		valued.add_child(UiStyle.strong(str(hero.stats[stat]), UiStyle.TEXT, UiStyle.INK))
 		var granted := pack.granted_stat(stat)
 		if granted > 0:
-			art.add_child(bonus(granted))
-		cell.add_child(art)
-		var words := _column(0)
-		words.add_child(UiStyle.strong(Text.t(Skills.ABBR[stat]), UiStyle.TEXT, UiStyle.FADED))
-		words.add_child(UiStyle.strong(str(hero.stats[stat]), UiStyle.TEXT, UiStyle.INK))
-		cell.add_child(words)
+			valued.add_child(bonus(granted))
 		line.add_child(card)
 	return line
 
 
 ## The gear's share of a stat: "+1" in gold on the kit's dark tag (the tabs'
-## counts'), over the top right corner of the icon it is put on, clear of the
-## words beside it.
+## counts'), after the value it adds to, on its line.
 static func bonus(amount: int) -> Panel:
 	var tag := UiStyle.tag("+%d" % amount)
 	(tag.get_node("words") as Label).add_theme_color_override("font_color", UiStyle.GOLD)
-	tag.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	tag.offset_right = 4
-	tag.offset_left = tag.offset_right - tag.custom_minimum_size.x
-	# Up to its card's top edge, so it hides as little of the icon as it can.
-	tag.offset_top = -12
-	tag.offset_bottom = tag.offset_top + tag.custom_minimum_size.y
+	tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return tag
+
+
+## The Stats card's numbers: attack, defence and the weight on one line
+## (PIX-626's review: on two, a mage's words in Large reading text paged),
+## the overloaded words under it.
+static func sheet(hero: HeroState, pack: InventoryState) -> VBoxContainer:
+	var block := weight(hero, pack)
+	block.add_theme_constant_override("separation", GAP)
+	var line := headline(hero, pack)
+	var carried := block.get_child(0) as Control
+	# The headline's halves keep what they need; the bar takes the rest.
+	carried.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	carried.size_flags_stretch_ratio = 4
+	block.remove_child(carried)
+	line.add_child(carried)
+	block.add_child(line)
+	block.move_child(line, 0)
+	return block
 
 
 ## What the pack weighs against what the hero can carry: the pack's icon, the
@@ -195,6 +210,16 @@ static func icon(stat: String) -> TextureRect:
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return art
+
+
+## A line of `lines`, its pieces side by side in its middle.
+static func _centred(lines: VBoxContainer) -> HBoxContainer:
+	var line := HBoxContainer.new()
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_theme_constant_override("separation", 4)
+	lines.add_child(line)
+	return line
 
 
 static func _column(separation: int) -> VBoxContainer:

@@ -900,7 +900,7 @@ func _numbers(item_id: String, piece: Dictionary) -> String:
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override("separation", 6)
 		# Each number its stat's icon, as the pack's doll shows them (PIX-626).
-		var art := StatBlock.icon({"damage": "attack", "armor": "defense"}.get(key, key))
+		var art := StatBlock.icon({"damage": "attack"}.get(key, key))
 		art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		line.add_child(art)
 		var value := int(mine.get(key, 0))

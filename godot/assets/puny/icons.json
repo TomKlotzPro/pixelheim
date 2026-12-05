@@ -590,6 +590,7 @@
     "intelligence": "medieval@2778",
     "dexterity": "survival-rpg-icons/Armour/Leather-Boots-03.png",
     "defense": "survival-rpg-icons/Armour/Metal-Shield-07.png",
+    "armor": "survival-rpg-icons/Armour/Metal-Chestplate-03.png",
     "attack": "survival-rpg-icons/Tools/Sword-14.png",
     "weight": "survival-rpg-icons/Tools/Backpack-05.png"
   }

@@ -23,10 +23,10 @@ const DOLL_RIGHT := [["weapon", "Weapon"], ["offhand", "Off-hand"], ["ring1", "R
 ## The paperdoll's card and the pack's page beside it (PIX-388): a gap
 ## apart, each the screen's page, the tabs standing on the page's top edge.
 const DOLL := Rect2(80, 96, 320, 536)
-## Where the doll's numbers start (StatBlock, PIX-626): a gap under the left
-## column's last slot (five at 62 apart from the inset, 56 tall), so that
-## overloaded they end the page's inset over its foot.
-const STATS_TOP := UiStyle.INSET + 4 * 62 + 56 + 10
+## Where the doll's numbers start (StatBlock, PIX-626): the slots' own gap
+## under the left column's last slot (five at 62 apart from the inset, 56
+## tall), so that overloaded they end the page's inset over its foot.
+const STATS_TOP := UiStyle.INSET + 4 * 62 + 56 + 6
 const PAGE := Rect2(416, 96, 784, 536)
 ## The list's window, the page's inset in: six whole rows (PIX-576: 390 cut
 ## the seventh through its name), leaving the strip under it room for a
