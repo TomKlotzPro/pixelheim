@@ -110,6 +110,10 @@ func step_inventory() -> void:
 	GameState.upkeep.equip(armor["uid"])
 	GameState.upkeep.equip(ring["uid"])
 	GameState.pack.items.merge({"potion_hp": 3, "antidote": 1, "wolf_pelt": 2})
+	# Over the limit (PIX-626): pelts, 3 each, until it is a good third over.
+	if flags.has("heavy"):
+		var over := ceili(Skills.carry_capacity(GameState.hero, GameState.pack) * 1.4) - GameState.pack.carried_weight()
+		GameState.pack.add_item("wolf_pelt", ceili(over / 3.0))
 	world.open_inventory()
 	# `--tab N` opens another tab (7 is Craft).
 	if flags.has("--tab"):

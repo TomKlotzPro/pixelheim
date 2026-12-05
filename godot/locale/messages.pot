@@ -20157,10 +20157,6 @@ msgid "ARMOR %d%s"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "ATK %d"
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "All"
 msgstr ""
 
@@ -20178,10 +20174,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Craft"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "DEF %d"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -20282,10 +20274,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Weapons"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "Weight %d/%d"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -21776,6 +21764,18 @@ msgstr ""
 msgid "Music"
 msgstr ""
 
+#: scripts/stat_block.gd
+msgid "Overloaded: chests stay shut"
+msgstr ""
+
+#: scripts/stat_block.gd
+msgid "Too heavy: a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
+msgstr ""
+
+#: scripts/stat_block.gd
+msgid "What the pack weighs, and what you can carry: each point of strength carries 3 more."
+msgstr ""
+
 #: scripts/state/ailments.gd
 msgid "Poison"
 msgstr ""
@@ -22237,7 +22237,15 @@ msgid "%s needs level %d."
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "ATK %d"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "Attack with bows, daggers and DEX skills (Aimed Shot, Backstab)."
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "DEF %d"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -22582,10 +22590,6 @@ msgstr ""
 
 #: scripts/stats_screen.gd
 msgid "Beyond the tree: %s"
-msgstr ""
-
-#: scripts/stats_screen.gd
-msgid "DEF %d    Weight %d/%d"
 msgstr ""
 
 #: scripts/stats_screen.gd

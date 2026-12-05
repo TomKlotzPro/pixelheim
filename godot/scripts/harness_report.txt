@@ -30,6 +30,7 @@ bossbar | the boss bar across the top: its foe's share of health while it shows,
 burning | on the Night of Bells' embers: the roofs still burning (PIX-253 step 9)
 card | the card naming the place the hero has come to, while it's up (PIX-269)
 cards | with --slots: what each slot's card on the saves screen shows: hero, backup (the save before, its last unreadable), damaged, newer or empty (PIX-303)
+carry | while the pack is open: what the doll's weight bar says, carried/what the hero can carry, over (the bar red, overloaded) past it: 219/156 over (PIX-626)
 change | with fades: how the last change of scene looked: dissolve, dark or cut, or seamless for a line walked over (PIX-269)
 chapter | a chapter card's chapter, while it's up (PIX-253)
 clock | with sleep: the clock the hero woke at (PIX-246)
