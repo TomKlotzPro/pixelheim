@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.434.0",
+      "date": "2026-12-14",
+      "codename": "At a Glance",
+      "notes": [
+        "The hero's numbers have the game's look: attack and defence lead in framed slots, strength, intelligence and dexterity sit on small cards with the gear's bonus in gold, and the weight is a bar that turns red when you carry too much",
+        "Overloaded, the pack says what it costs: chests holding an item stay shut",
+        "Total defence has its own armour icon, apart from the defence stat's shield",
+        "The Stats card no longer scrolls with Large reading text"
+      ]
+    },
+    {
       "version": "0.433.0",
       "date": "2026-12-04",
       "codename": "Grudges and Tricks",

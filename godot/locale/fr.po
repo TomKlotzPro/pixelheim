@@ -2946,7 +2946,7 @@ msgstr "Aske attend près de la porte de Liane, à l'observatoire ; remettez-l
 
 #: assets/data/changelog.json
 msgid "At a Glance"
-msgstr "En un coup d'œil"
+msgstr "D'un coup d'œil"
 
 #: assets/data/changelog.json
 msgid "At a counter, E always buys or sells the row you see chosen: after a sale the choice stays on its item"
@@ -5893,6 +5893,10 @@ msgid "Over the Line"
 msgstr "Par-delà la ligne"
 
 #: assets/data/changelog.json
+msgid "Overloaded, the pack says what it costs: chests holding an item stay shut"
+msgstr "Surchargé, le sac dit ce que cela coûte : les coffres qui contiennent un objet restent fermés"
+
+#: assets/data/changelog.json
 msgid "Overture"
 msgstr "Ouverture"
 
@@ -7629,6 +7633,10 @@ msgid "The Smuggler Gunner, the Turncoat Bowman and the Fire Imp keep their dist
 msgstr "Le canonnier contrebandier, l'archer renégat et le diablotin de feu gardent leurs distances et tirent : ils brillent avant de tirer, leur tir vole sous vos yeux, et si de l'eau ou des rochers les séparent de vous, ils se rapprochent plutôt"
 
 #: assets/data/changelog.json
+msgid "The Stats card no longer scrolls with Large reading text"
+msgstr "La carte des caractéristiques ne défile plus avec le texte agrandi"
+
+#: assets/data/changelog.json
 msgid "The Third Dimension"
 msgstr "La Troisième Dimension"
 
@@ -7903,6 +7911,10 @@ msgstr "La chute du héros a désormais son propre son, et les escaliers et les 
 #: assets/data/changelog.json
 msgid "The hero's fall plays at its full quality again"
 msgstr "La chute du héros retrouve sa pleine qualité"
+
+#: assets/data/changelog.json
+msgid "The hero's numbers have the game's look: attack and defence lead in framed slots, strength, intelligence and dexterity sit on small cards with the gear's bonus in gold, and the weight is a bar that turns red when you carry too much"
+msgstr "Les chiffres du héros ont l'allure du jeu : l'attaque et la défense en tête dans des cadres, la force, l'intelligence et la dextérité sur de petites cartes avec le bonus de l'équipement en or, et le poids devient une barre qui rougit quand vous portez trop"
 
 #: assets/data/changelog.json
 msgid "The hero, villagers, foes and the props that stand (crates, stall wares, a room's furniture) catch it; the ground, houses and trees don't"
@@ -8619,6 +8631,10 @@ msgstr "Dit à temps"
 #: assets/data/changelog.json
 msgid "Tooltips and scrollbars now wear the game's parchment and brass, and the mouse is a little brass pointer that turns into a hand over buttons"
 msgstr "Les infobulles et les barres de défilement portent désormais le parchemin et le laiton du jeu, et la souris est un petit pointeur de laiton qui devient une main au-dessus des boutons"
+
+#: assets/data/changelog.json
+msgid "Total defence has its own armour icon, apart from the defence stat's shield"
+msgstr "La défense totale a sa propre icône d'armure, distincte du bouclier de la caractéristique de défense"
 
 #: assets/data/changelog.json
 msgid "Town tours clear the screen like cutscenes, so their keys no longer sit on the clock, and walking back and forth over a line no longer leaves the last place's name hanging"

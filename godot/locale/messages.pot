@@ -5893,6 +5893,10 @@ msgid "Over the Line"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Overloaded, the pack says what it costs: chests holding an item stay shut"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Overture"
 msgstr ""
 
@@ -7629,6 +7633,10 @@ msgid "The Smuggler Gunner, the Turncoat Bowman and the Fire Imp keep their dist
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Stats card no longer scrolls with Large reading text"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Third Dimension"
 msgstr ""
 
@@ -7902,6 +7910,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The hero's fall plays at its full quality again"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The hero's numbers have the game's look: attack and defence lead in framed slots, strength, intelligence and dexterity sit on small cards with the gear's bonus in gold, and the weight is a bar that turns red when you carry too much"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8618,6 +8630,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Tooltips and scrollbars now wear the game's parchment and brass, and the mouse is a little brass pointer that turns into a hand over buttons"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Total defence has its own armour icon, apart from the defence stat's shield"
 msgstr ""
 
 #: assets/data/changelog.json
