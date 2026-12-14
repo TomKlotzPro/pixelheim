@@ -2821,6 +2821,10 @@ msgid "After the Night of Bells, a door of black iron opens under the summit: th
 msgstr "Après la Nuit des Cloches, une porte de fer noir s'ouvre sous le sommet : le Caveau des rois, cinq étages du trésor que Fafnyr détestait"
 
 #: assets/data/changelog.json
+msgid "After the bounty board's « where », the map opens on the lair's page, only from where you asked"
+msgstr "Après « situer » au tableau des primes, la carte s'ouvre sur la page du repaire, seulement depuis l'endroit où vous l'avez demandé"
+
+#: assets/data/changelog.json
 msgid "After the fire the gatehouse is scorched and a tower has lost its roof; the Hamlet mends it"
 msgstr "Après l'incendie, la porterie est noircie et une tour a perdu son toit ; le hameau la répare"
 
@@ -4609,6 +4613,10 @@ msgid "Hilda quenches deep pieces: gold and a gem for +1 to their strongest stat
 msgstr "Hilda trempe les pièces des profondeurs : de l'or et une gemme pour +1 à leur meilleure caractéristique, moitié plus cher à chaque fois"
 
 #: assets/data/changelog.json
+msgid "Hilda's and the mayor's portraits show their faces again, and every speaker's portrait reaches above the head"
+msgstr "Les portraits de Hilda et du maire montrent de nouveau leur visage, et celui de chaque personnage remonte au-dessus de la tête"
+
+#: assets/data/changelog.json
 msgid "Hilda's tabs stand in one strip in the same place on every tab"
 msgstr "Les onglets de Hilda forment une seule bande, à la même place sur chaque onglet"
 
@@ -5094,7 +5102,7 @@ msgstr "Des jours plus longs"
 
 #: assets/data/changelog.json
 msgid "Loose Ends"
-msgstr "Bouts de ficelle"
+msgstr "Fils tirés"
 
 #: assets/data/changelog.json
 msgid "Loot That Fits"
@@ -5571,6 +5579,10 @@ msgstr "UNE SEULE POLICE POUR TOUT : titres d'écran, lignes, touches et barre
 #: assets/data/changelog.json
 msgid "OPTIONS FROM THE TITLE: set sound and keys before you make a hero"
 msgstr "OPTIONS DEPUIS L'ÉCRAN TITRE : réglez le son et les touches avant de créer un héros"
+
+#: assets/data/changelog.json
+msgid "Odile's letter is a sealed envelope, Greyhold's notice a notice board, a boss's marked floor lies under the fighters, and no tree grows over a camp fire or the fish cart"
+msgstr "La lettre d'Odile est une enveloppe scellée, l'avis de Greyhold un tableau d'affichage, le sol marqué d'un boss passe sous les combattants, et aucun arbre ne pousse sur un feu de camp ni sur la charrette du poissonnier"
 
 #: assets/data/changelog.json
 msgid "Odo goes general goods: food, sundries, and he still buys anything"
@@ -6685,6 +6697,10 @@ msgid "Small things put right: hero creation answers its keys again (role, look,
 msgstr "Petites choses réparées : la création du héros répond de nouveau à ses touches (classe, apparence, première nuit), le héros frappe avec l'arme qu'il tient, la liste d'artisanat de Hilda défile sans à-coups, et chaque caractéristique de la Couronne de la liche inclut l'endurance"
 
 #: assets/data/changelog.json
+msgid "Smaller fixes: the new corner's glow at home, a giver's line the next day, the satchel rows, the E cap and place cards clear of people, the sea cave's floor numbers, a counter's red line with Large text, French on Odo's Home tab, a finished quest no longer pointing at its item, Ivo's postmark once, and « Market day! » beside the barker"
+msgstr "Petites corrections : la lueur du nouveau coin à la maison, la réplique d'un donneur le lendemain, les lignes de la sacoche, la touche E et les cartes de lieu à l'écart des gens, les numéros d'étage de la grotte marine, la ligne rouge d'un comptoir en texte agrandi, le français de l'onglet Maison d'Odo, une quête finie qui ne désigne plus son objet, le cachet d'Ivo une seule fois, et « Jour de marché ! » à côté du crieur"
+
+#: assets/data/changelog.json
 msgid "Smithing shaves the Forge's prices and, at level 5, unlocks the +8 masterwork cap"
 msgstr "Le métier de Forge fait baisser les prix de la forge et, au niveau 5, débloque le plafond de chef-d'œuvre à +8"
 
@@ -6779,6 +6795,10 @@ msgstr "Les étoiles scintillent, les braises montent et les cheminées fument p
 #: assets/data/changelog.json
 msgid "Stats says how many points you have left to spend; in Options, left and right move between a key row's columns and only E rebinds"
 msgstr "Les stats disent combien de points il vous reste ; dans les options, gauche et droite passent d'une colonne à l'autre d'une touche et seul E la change"
+
+#: assets/data/changelog.json
+msgid "Stats shows the gear's bonus in gold beside each stat, says when a point would change nothing yet, and counts stat points apart from skill points"
+msgstr "Les caractéristiques montrent le bonus de l'équipement en or à côté de chacune, disent quand un point ne changerait encore rien, et comptent les points de caractéristique à part des points de compétence"
 
 #: assets/data/changelog.json
 msgid "Status effects: poison and burn tick every turn, stun steals turns"
@@ -7693,6 +7713,10 @@ msgid "The Wilds Bite"
 msgstr "Les Terres sauvages mordent"
 
 #: assets/data/changelog.json
+msgid "The alchemy nook lists the potions in your pack, and the Journal's Letters, Post and Feats stop at their end with a scroll bar"
+msgstr "Le coin d'alchimie liste les potions de votre sac, et les Lettres, la Poste et les Exploits du journal s'arrêtent à leur fin avec une barre de défilement"
+
+#: assets/data/changelog.json
 msgid "The app shell slimmed from four hundred lines to a router: the soundscape, the ascension scene and the keyboard each live in their own room now"
 msgstr "La coquille de l'appli passe de quatre cents lignes à un simple routeur : l'ambiance sonore, la scène d'ascension et le clavier ont désormais chacun leur pièce"
 
@@ -8191,6 +8215,10 @@ msgstr "Le bois de pins derrière la porte de la montagne a un bord irrégulier 
 #: assets/data/changelog.json
 msgid "The places you carry post to grow in three steps as their road fills, each shown with a little tour of its own: Saltmere's lighthouse mended, glazed in sea glass, then lit; a stall at the miners' camp; Mabel's tent at Greyhold become a market; a lodge with its fire lit at Gunnar's camp"
 msgstr "Les lieux où vous portez le courrier grandissent en trois étapes à mesure que leur route se remplit, chacune montrée par une petite visite : le phare de Saltmere réparé, vitré de verre de mer, puis allumé ; un étal au camp des mineurs ; la tente de Mabel à Greyhold devenue un marché ; un refuge au feu allumé au camp de Gunnar"
+
+#: assets/data/changelog.json
+msgid "The playtest's lessons, and its shop, ledger and workbench presets fixed"
+msgstr "Les leçons du test de jeu, et ses préréglages de boutique, de registre et d'établi corrigés"
 
 #: assets/data/changelog.json
 msgid "The playtest's nits: Wren and the builders say what they ask in plain words, French page keys and Hessa's question read right, the map's list shows whole cards, the meadows have no ruled edge and the mountain's gate stands clear"
