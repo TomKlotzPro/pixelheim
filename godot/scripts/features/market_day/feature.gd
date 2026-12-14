@@ -29,7 +29,9 @@ func every_second(world: World) -> void:
 	var cry := MarketDay.cry(int(GameClock.seconds())) if open and not DayNight.is_night(GameState.world.steps) else ""
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs") if cry != "" else []:
 		if villager.data["id"] == "market_barker" and villager.cell.distance_to(world.player_cell) <= MarketDay.CRY_REACH:
-			world.fx.float_text(cry, villager.position - Vector2(0, MapView.TILE * 1.5), UiStyle.GOLD, true)
+			# In cream, not a gain's gold (PIX-639: gold on the sand square,
+			# and on the City's fountain over his head, hardly read).
+			world.fx.float_text(cry, villager.position - Vector2(0, MapView.TILE * 1.5), UiStyle.CREAM, true)
 
 
 ## The prompt over a stall's counter.
