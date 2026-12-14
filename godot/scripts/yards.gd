@@ -245,8 +245,9 @@ const MARKET := [
 	{"tile": CLOTH[2], "cell": Vector2i(30, 24), "on": Vector2i(17, -9), "age": 3},
 	{"tile": JUG, "cell": Vector2i(51, 27), "age": 4},
 	# On cells of its own beside the blue stall, its shafts out east (PIX-639:
-	# parked under the red stall, it stood over its counter).
-	{"art": "handcart", "cell": Vector2i(52, 27), "age": 4},
+	# parked under the red stall, it stood over its counter), in a clearing
+	# (`clearing`, MapView's bare cells: a pine's crown on 54,28 hid its end).
+	{"art": "handcart", "cell": Vector2i(52, 27), "age": 4, "clearing": true},
 	{"tile": FLOUR, "cell": Vector2i(52, 27), "on": Vector2i(2, -6), "age": 4},
 	{"art": "fish_crate", "cell": Vector2i(52, 27), "on": Vector2i(11, -5), "age": 4},
 	{"art": "stall_gold", "cell": Vector2i(37, 30), "age": 4},
