@@ -99,8 +99,8 @@ func test_odile_and_bram_sit_on_the_bench_on_market_day_once_she_is_told() -> vo
 	var sat := seated.filter(func(npc: Dictionary) -> bool: return npc.get("seated", false))
 	assert_eq(_ids(sat), ["villager_bram", "reach_odile"])
 	assert_eq(_ids(seated).count("villager_bram"), 1, "Bram once, on the bench")
-	assert_true(sat[0]["bench"] and not sat[1]["bench"], "one bench, drawn by its left end")
-	assert_eq(int(sat[1]["x"]), int(sat[0]["x"]) + 1, "side by side")
+	assert_eq([sat[0]["face"], sat[1]["face"]], ["right", "left"], "facing each other")
+	assert_eq(int(sat[1]["x"]), int(sat[0]["x"]) + 2, "a cell clear of each other, no bench between (PIX-627)")
 	assert_eq(int(sat[1]["y"]), int(sat[0]["y"]))
 	var map := MapData.load_by_id("town")
 	for npc: Dictionary in sat:

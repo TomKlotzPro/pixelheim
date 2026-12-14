@@ -54,7 +54,7 @@ func test_none_ever_stands_where_it_must_not() -> void:
 				assert_false(tile.begins_with("door") or map.portals.has(cell), why)
 				assert_false(map.tile_at(cell + Vector2i.UP).begins_with("door"), why)
 				assert_false(herd["kept"].has(cell), why)
-				assert_false(Yards.kept(map).has(cell), why)
+				assert_false(Yards.kept().has(cell), why)
 				# Cattle are wider than a cell: beside the river a tail stood in it.
 				if animal["kind"] in ["cow", "bull"]:
 					assert_false(map.tile_at(cell + Vector2i.LEFT) == "water" or map.tile_at(cell + Vector2i.RIGHT) == "water", why + ": by the water")

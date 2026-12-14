@@ -15629,7 +15629,7 @@ msgid "(He knows the hand before he breaks the seal, and reads it aloud, slowly,
 msgstr ""
 
 #: assets/data/progression.json
-msgid "(He shifts along the bench to make room.) Sit, courier. The fountain's too loud, but the company's improving."
+msgid "(He makes room beside him by the fountain.) Stay a while, courier. The fountain's too loud, but the company's improving."
 msgstr ""
 
 #: assets/data/progression.json
@@ -17025,7 +17025,7 @@ msgid "Maren: \"And you, courier... no. You're one of ours now.\""
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Market day. We sit. She watches the stalls, I watch her watch the stalls. I've never been this happy sitting down."
+msgid "Market day. We stand about. She watches the stalls, I watch her watch the stalls. I've never been this happy standing still."
 msgstr ""
 
 #: assets/data/progression.json

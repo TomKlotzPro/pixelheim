@@ -543,7 +543,7 @@ func talk(npc: Dictionary) -> void:
 		return
 	# Word gets round while you stand there (PIX-443): a beat met since they
 	# came out on this map, Pell's letter just read with Garrick standing by.
-	# (Not while an answer has them on the square's bench, PIX-623: there
+	# (Not while an answer has them on the square for the day, PIX-623: there
 	# they say the bench's lines.)
 	if npc.has("linesWhen") and not npc.get("seated", false):
 		npc = npc.duplicate()

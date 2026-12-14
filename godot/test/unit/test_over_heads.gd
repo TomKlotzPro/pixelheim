@@ -117,13 +117,16 @@ func test_over_a_line_the_packs_come_after_the_crossings_frames() -> void:
 	assert_eq(foes.asked, 3, "then a pack a frame, until none is left to come")
 
 
-## Folk who are only counted: seven live on the map walked into.
+## Folk who are only counted: seven wanderers live on the map walked into.
 class CountingFolk extends Folk:
 	var stood := 0
 	var hours := 0
 
 	func folk_of(_data: MapData) -> Array:
-		return [{}, {}, {}, {}, {}, {}, {}]
+		var seven := []
+		for i in 7:
+			seven.append({"wander": true})
+		return seven
 
 	func _stand(_npc: Dictionary) -> Npc:
 		stood += 1

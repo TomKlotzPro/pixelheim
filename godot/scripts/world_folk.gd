@@ -12,46 +12,68 @@ var world: World
 ## Villagers who live on this map now, each made and stood there.
 func spawn_for(data: MapData) -> void:
 	_arriving.clear()
-	for npc: Dictionary in folk_of(data):
+	var folk := folk_of(data)
+	_keep_off = still(folk)
+	for npc: Dictionary in folk:
 		_stand(npc)
+
+
+## Where those of `folk` (folk_of) who stand put all day stand, cell ->
+## true: what the wanderers' pacing and the square's spots keep a cell
+## clear of (PIX-627).
+static func still(folk: Array) -> Dictionary:
+	var out := {}
+	for npc: Dictionary in folk:
+		if not npc.get("wander", false):
+			out[Vector2i(int(npc["x"]), int(npc["y"]))] = true
+	return out
 
 
 ## Who lives on this map now: tier-gated townsfolk and recruits.
 func folk_of(data: MapData) -> Array:
-	var settlers := GameState.settlement.settlers
-	var folk := Npcs.on_map(data.id, GameState.settlement.town_tier, settlers, Town.done_projects(GameState.settlement), Relics.gate_open(GameState.progression), Letters.tin_waits(GameState.progression), beats())
+	var day := Gathering.day_of(GameState.world.steps)
+	var folk := on(data.id, GameState.progression, GameState.settlement, GameState.post, GameState.holdings.festival_on(), day)
+	# Someone out from the village to see a healed lamp (PIX-324).
+	folk.append_array(Lamps.visitors(Lamps.now(data.id), day))
+	# Someone by the road today (PIX-625), away from home while they wait.
+	return WaysideMoments.placed(folk, data.id, WaysideMoments.today())
+
+
+## Who lives on map `map_id` on day `day`, a `festival` or not, for the
+## hero whose story, town and post these are: folk_of's, given its state,
+## so a test can stand the square on every kind of day (PIX-627).
+static func on(map_id: String, progression: ProgressionState, settlement: SettlementState, post: PostState, festival: bool, day: int) -> Array:
+	var settlers := settlement.settlers
+	var folk := Npcs.on_map(map_id, settlement.town_tier, settlers, Town.done_projects(settlement), Relics.gate_open(progression), Letters.tin_waits(progression), Npcs.beat_met.bind(progression, settlement, post))
 	# Morvax where the story has him (PIX-253 step 10): by the fountain
-	# once the collar is off, on his bench there once he's home, and up at
-	# his forge staying but for festival days.
-	folk = Homecoming.placed(folk, data.id, GameState.progression, GameState.settlement, GameState.holdings.festival_on(), Gathering.day_of(GameState.world.steps))
+	# once the collar is off and once he's home, and up at his forge
+	# staying but for festival days.
+	folk = Homecoming.placed(folk, map_id, progression, settlement, festival, day)
 	# On the night of the fire only the survivors are about (PIX-152), and
 	# nobody anywhere else (PIX-510: the banker by the road talked of
 	# caravans, the mayor in his hall of rebuilding).
-	if GameState.progression.prologue != Prologue.DONE:
-		folk = Prologue.folk(data.id)
+	if progression.prologue != Prologue.DONE:
+		folk = Prologue.folk(map_id)
 	# On the Night of Bells everyone is out at their job (PIX-253 step 9).
-	var bells: bool = GameState.progression.bells != Bells.NONE and data.id == "town"
+	var bells: bool = progression.bells != Bells.NONE and map_id == "town"
 	if bells:
-		folk = Bells.folk(settlers, GameState.settlement.town_tier)
+		folk = Bells.folk(settlers, settlement.town_tier)
 	# A festival day's barker runs the ring toss on the square (PIX-159).
-	if data.id == "town" and GameState.holdings.festival_on() and GameState.progression.prologue == Prologue.DONE and not bells:
+	if map_id == "town" and festival and progression.prologue == Prologue.DONE and not bells:
 		var barker: Dictionary = Npcs.festival_barker().duplicate()
 		barker.merge({"x": int(Town.festival("barker")["x"]), "y": int(Town.festival("barker")["y"])})
 		folk.append(barker)
 	# Market day's keepers by their stalls, and Jory calling it unless the
 	# festival has him (PIX-619).
-	var market := MarketDay.open(GameState.progression, GameState.settlement, Gathering.day_of(GameState.world.steps))
-	if data.id == "town" and market:
-		folk.append_array(MarketDay.keepers(GameState.town_tier()))
-		if not GameState.holdings.festival_on():
+	var market := MarketDay.open(progression, settlement, day)
+	if map_id == "town" and market:
+		folk.append_array(MarketDay.keepers(clampi(settlement.town_tier, 0, Town.MAX_TIER)))
+		if not festival:
 			folk.append(MarketDay.barker())
-	# And those an answer sat on the square's bench for the day (PIX-623:
+	# And those an answer brought to the square for the day (PIX-623:
 	# Odile and Bram, once she's been told), away from home meanwhile.
-	folk = Choices.seated(folk, data.id, GameState.progression, market)
-	# Someone out from the village to see a healed lamp (PIX-324).
-	folk.append_array(Lamps.visitors(Lamps.now(data.id), Gathering.day_of(GameState.world.steps)))
-	# Someone by the road today (PIX-625), away from home while they wait.
-	return WaysideMoments.placed(folk, data.id, WaysideMoments.today())
+	folk = Choices.seated(folk, map_id, progression, market)
+	return folk
 
 
 ## The villager `npc` (folk_of) made and stood at home.
@@ -59,6 +81,7 @@ func _stand(npc: Dictionary) -> Npc:
 	var villager: Npc = preload("res://scripts/npc.gd").new()
 	villager.world = world
 	villager.data = npc
+	villager.keep_off = _keep_off
 	# Home before they enter the world (PIX-253 step 10): a villager is
 	# a body synced to physics, which takes its first place as it enters
 	# the tree and holds it until physics runs - and the ending's tour
@@ -87,6 +110,8 @@ var _coming := 0
 var _come: Callable
 ## Those of the map walked into still to be made (folk_of).
 var _arriving: Array = []
+## Where the map's folk who stand put stand (still), for those made next.
+var _keep_off := {}
 
 
 func come_in(coming: Callable) -> void:
@@ -95,12 +120,17 @@ func come_in(coming: Callable) -> void:
 	_arriving.clear()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_marks_in -= delta
+	if _marks_in <= 0.0:
+		_marks_in = Npc.MARK_SECONDS
+		few_marks()
 	if _coming > 0:
 		_coming -= 1
 		if _coming > 0 or world.map == null:
 			return
 		_arriving = folk_of(world.map)
+		_keep_off = still(_arriving)
 	elif _arriving.is_empty():
 		return
 	var came: Array[Npc] = []
@@ -156,14 +186,25 @@ func keep_hours(arriving := false) -> void:
 	var rig: CameraRig = world.camera_rig
 	var tile: float = world.TILE
 	# At dusk, and all day on a festival, the town's folk walk to the square
-	# (PIX-159); each takes a spot of its own.
+	# (PIX-159); each takes the next spot of its own, a cell clear of those
+	# who stand put there (PIX-627: one stood between Morvax and the barker).
 	var gathering: bool = map.id == "town" and not night and GameState.progression.prologue == Prologue.DONE \
 		and (DayNight.is_dusk(GameState.world.steps) or GameState.holdings.festival_on())
-	var spots := Town.gathering_spots(map) if gathering else ([] as Array[Vector2i])
+	var folk: Array[Npc] = []
+	var standing := {}
 	var taken := {}
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
 		if villager.is_queued_for_deletion():
 			continue
+		folk.append(villager)
+		if not villager.data.get("wander", false) or String(villager.data["id"]).begins_with("worker_"):
+			if not villager.away:
+				standing[villager.cell] = true
+		elif villager.gather_at != villager.NOWHERE:
+			taken[villager.gather_at] = true
+	# Nor within a cell of the hero, as they come (Pip was stood on Chloe).
+	var spots := Town.gathering_spots(map, standing.merged({world.player_cell: true})) if gathering else ([] as Array[Vector2i])
+	for villager: Npc in folk:
 		var id := String(villager.data["id"])
 		if not villager.data.get("wander", false) and not id.begins_with("worker_"):
 			continue
@@ -172,16 +213,41 @@ func keep_hours(arriving := false) -> void:
 			villager.set_away(night)
 		if villager.away or id.begins_with("worker_") or not villager.data.get("wander", false):
 			continue
-		if gathering and villager.gather_at == villager.NOWHERE and taken.size() < spots.size():
-			var index := Npcs.id_hash(id) % spots.size()
-			while taken.has(index):
-				index = (index + 1) % spots.size()
-			taken[index] = true
-			villager.gather_at = spots[index]
-			if arriving or (not rig.in_view(villager.position, tile) and not rig.in_view(MapView.center(spots[index]), tile)):
-				villager.place_at(spots[index])
-		elif gathering and villager.gather_at != villager.NOWHERE:
-			taken[spots.find(villager.gather_at)] = true
+		var free := spots.filter(func(spot: Vector2i) -> bool: return not taken.has(spot))
+		if gathering and villager.gather_at == villager.NOWHERE and not free.is_empty():
+			var spot: Vector2i = free[0]
+			taken[spot] = true
+			villager.gather_at = spot
+			villager.rest_face = Town.gathering_face(spot)
+			if arriving or (not rig.in_view(villager.position, tile) and not rig.in_view(MapView.center(spot), tile)):
+				villager.place_at(spot)
 		elif not gathering and villager.gather_at != villager.NOWHERE and not rig.in_view(villager.position, tile) and not home_seen:
 			# The gathering's over by day (a night skipped at the inn): home.
 			villager.set_away(false)
+
+
+## At most so many talk marks in sight at once (PIX-627: five "!" over the
+## festival's square read as noise, and the one that mattered was lost in
+## them): the main story's first, then a quest to hand in, one to take, one
+## under way; between two alike, the one showing already, then the nearer.
+## The rest wait out of sight or for one of these to be taken.
+const MARKS_AT_ONCE := 3
+var _marks_in := 0.0
+
+
+func few_marks() -> void:
+	var seen: Array[Npc] = []
+	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+		if not villager.away and villager.mark_rank >= 0 and world.camera_rig.in_view(villager.position, world.TILE):
+			seen.append(villager)
+		else:
+			villager.may_mark = false
+	var hero := world.player.position if world.player != null else Vector2.ZERO
+	seen.sort_custom(func(a: Npc, b: Npc) -> bool:
+		if a.mark_rank != b.mark_rank:
+			return a.mark_rank < b.mark_rank
+		if a.may_mark != b.may_mark:
+			return a.may_mark
+		return a.position.distance_squared_to(hero) < b.position.distance_squared_to(hero))
+	for i in seen.size():
+		seen[i].may_mark = i < MARKS_AT_ONCE

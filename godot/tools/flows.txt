@@ -647,7 +647,19 @@ morvax-bench | --map town --seen ending_home --wait 0.3 | map=town ending=home m
 morvax-forge | --map morvax_forge --seen ending_stay --wait 0.3 | map=morvax_forge ending=stay morvax=\(8, 4\) | story rooms
 morvax-festival | --map town --seen ending_stay festival --wait 0.3 | map=town ending=stay morvax=\(43, 24\) bench | story town
 # A festival's ring toss (PIX-159).
-festival | --map town --town-tier 2 --at 43,27 festival --keys w,e,e,e | open=ring_toss_screen | town screen
+festival | --map town --town-tier 2 --at 40,28 festival --keys w,e,e,e | open=ring_toss_screen | town screen
+# The square on a fête (PIX-627: Tom's had three in one column, a stray
+# bench and five "!"): every recruit home and Morvax by the fountain, at
+# the festival of each age, on market day and on both, and at dusk; nobody
+# within a cell of anybody nor on what is set out, three marks in sight at
+# most.
+square-festival-1 | --map town --town-tier 1 --settlers iva,wren,loras,mirelle --seen ending_stay festival --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story
+square-festival-2 | --map town --town-tier 2 --settlers iva,wren,loras,mirelle,mira --seen ending_stay festival --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story
+square-festival-3 | --map town --town-tier 3 --settlers iva,wren,loras,mirelle,mira,tomas --seen ending_stay festival --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story
+square-festival-4 | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,tomas,serra,fenn --seen ending_stay festival --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story
+square-market | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,tomas,serra,fenn --seen ending_home --day 6 --at 40,28 --wait 0.6 | map=town market=stalls5,folk6 crowd=\d+ folk [0-3] marks | town story trade
+square-both | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,tomas,serra,fenn --seen ending_stay --day 6 festival --at 40,28 --wait 0.6 | map=town market=stalls5,folk5 crowd=\d+ folk [0-3] marks | town story trade
+square-dusk | --map town --town-tier 3 --settlers iva,wren,loras,mirelle,mira,tomas --seen ending_home --day 6 dusk --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story trade
 # The gates (PIX-254): each region's way in shut, the hero stopped before
 # it and told what opens it; then open once the story has opened it (the
 # cliff road once Maren's letters are out, the bridge, Ulla's barricade

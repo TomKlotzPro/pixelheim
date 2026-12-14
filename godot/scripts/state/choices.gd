@@ -11,14 +11,16 @@ class_name Choices
 ##   to E, a new one each week from its `lines`. A mark that says `before`
 ##   stands while the question is still open too, saying nothing (Bertil's
 ##   oak, till it is spared or felled);
-## - a `bench` on the answer: who sits on a bench on Pixelheim's square on
-##   market day, and what they say there (Odile and Bram, once she's told);
+## - a `bench` on the answer: who keeps company on Pixelheim's square on
+##   market day, and what they say there (Odile and Bram, once she's told:
+##   standing, PIX-627, Shade's folk having no sitting pose to set a bench
+##   out for);
 ## - a villager with a `when` of that answer in npcs.json (Snikt at
 ##   Blackiron, a red cloak home in Saltmere: Npcs.on_map), and a Post
 ##   thread whose first piece waits on it (MainQuest's `choice` condition);
 ## - a `guest` on a pack's spawn in combat.json: its leader's name and what
 ##   it carries (Snikt, chased off, with Brann's lunch).
-## Pure: Folk seats the bench, Foes names the guest, the feature draws.
+## Pure: Folk stands the pair, Foes names the guest, the feature draws.
 
 ## A week of the Reach's days: a mark says its next line every so many.
 const WEEK := 7
@@ -61,10 +63,12 @@ static func line(mark: Dictionary, day: int) -> String:
 	return String(lines[posmod(floori(float(day) / WEEK), lines.size())])
 
 
-## `folk` (a map's, as Folk has them) with those an answer seats on the
-## square's bench on market day (`market`): in town they sit side by side
-## from the bench's cell, the first on its left end, saying the bench's
-## lines; they are away from wherever else they live that day.
+## `folk` (a map's, as Folk has them) with those an answer brings to the
+## square on market day (`market`): in town they stand from the bench's
+## cell eastward, a cell clear of each other and facing each other (PIX-627:
+## side by side on a bench no one could sit on, they stood on one another),
+## saying the bench's lines; they are away from wherever else they live
+## that day.
 static func seated(folk: Array, map_id: String, progression: ProgressionState, market: bool) -> Array:
 	if not market:
 		return folk
@@ -79,7 +83,8 @@ static func seated(folk: Array, map_id: String, progression: ProgressionState, m
 			folk = folk.filter(func(npc: Dictionary) -> bool: return npc["id"] not in ids)
 			for i in sitters.size() if map_id == "town" else 0:
 				var npc := Npcs.by_id(String(sitters[i]["id"]), []).duplicate()
-				npc.merge({"mapId": "town", "x": int(bench["x"]) + i, "y": int(bench["y"]), "wander": false, "lines": sitters[i]["lines"], "bench": i == 0, "seated": true}, true)
+				var face := "right" if 2 * i < sitters.size() - 1 else "left"
+				npc.merge({"mapId": "town", "x": int(bench["x"]) + 2 * i, "y": int(bench["y"]), "wander": false, "lines": sitters[i]["lines"], "face": face, "seated": true}, true)
 				folk.append(npc)
 	return folk
 

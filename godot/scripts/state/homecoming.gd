@@ -67,10 +67,12 @@ static func bench() -> Vector2i:
 	return Vector2i(int(at[0]), int(at[1]))
 
 
-## Where Morvax stands now: {mapId, x, y, bench (sitting on it)}. At his
-## forge as step 8 left him; by the fountain once the collar is off,
-## waiting with his question; home, on his bench there; staying, at his
-## forge, and on his bench on festival days.
+## Where Morvax stands now: {mapId, x, y, bench (his place by the
+## fountain for good)}. At his forge as step 8 left him; by the fountain
+## once the collar is off, waiting with his question; home, by the
+## fountain; staying, at his forge, and by the fountain on festival days.
+## No bench is drawn under him (PIX-627): Shade's folk have no sitting pose,
+## and an empty bench jutting from beside a man standing read as dropped.
 static func place(progression: ProgressionState, festival := false) -> Dictionary:
 	var forge := Npcs.by_id(MORVAX, [])
 	var at_forge := {"mapId": String(forge["mapId"]), "x": int(forge["x"]), "y": int(forge["y"]), "bench": false}

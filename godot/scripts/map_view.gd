@@ -465,7 +465,7 @@ func _plan_hamlet() -> void:
 		return
 	var kept := Hamlet.kept_on(data, patch_decks)
 	if data.id == "town" and not yards.is_empty():
-		kept.merge(Yards.kept(data))
+		kept.merge(Yards.kept())
 	kept[arrival] = true
 	# Clear of the camps' stashes (PIX-554).
 	kept.merge(CampsLayer.stash_cells(camps))

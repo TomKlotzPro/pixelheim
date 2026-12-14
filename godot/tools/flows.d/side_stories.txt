@@ -80,14 +80,14 @@ choice-pay-item | --map saltmere --seen maren_tin --delivered letter_wenna,wenna
 choice-snikt-hired | --map blackiron --chose brann_goblin:hire --at 23,20 --keys w,e --lang en | open=dialogue_box said=SNIKT DIG GOOD\..* speaker=mines_snikt | quest story field
 choice-snikt-nobody | --map blackiron --at 23,20 --keys w,e --lang en | open=none guests= | quest story field
 choice-snikt-chased | --map blackiron --chose brann_goblin:chase --at 23,20 --keys w,e --lang en | open=none guests=Snikt:branns_lunch | quest story field combat
-# Odile told: she and Bram sit on the square's bench on market day (day 6),
+# Odile told: she and Bram stand together on the square on market day (day 6),
 # with the bench's words; another day he leans on his fence and she is by
 # the river; on market day she isn't.
-choice-bench-bram | --map town --day 6 --chose odile_letters:tell --at 36,29 --keys w,e --lang en | open=dialogue_box market=stalls2,folk3 said=Market day\. We sit\..* speaker=villager_bram | quest story town
-choice-bench-odile | --map town --day 6 --chose odile_letters:tell --at 37,29 --keys w,e,e --lang en | open=dialogue_box said=He bought me a ribbon at the market.* speaker=reach_odile | quest story town
-choice-bench-fr | --map town --day 6 --chose odile_letters:tell --at 36,29 --keys w,e --lang fr | open=dialogue_box said=Jour de marché\. On s'assoit\..* | quest story town lang
-choice-bench-other-day | --map town --day 3 --chose odile_letters:tell --at 37,29 --keys w,e --lang en | open=none market= | quest story town
-choice-bench-kept | --map town --day 6 --chose odile_letters:keep --at 37,29 --keys w,e --lang en | open=none market=stalls2,folk3 | quest story town
+choice-bench-bram | --map town --day 6 --chose odile_letters:tell --at 36,29 --keys w,e --lang en | open=dialogue_box market=stalls2,folk3 said=Market day\. We stand about\..* speaker=villager_bram | quest story town
+choice-bench-odile | --map town --day 6 --chose odile_letters:tell --at 38,29 --keys w,e,e --lang en | open=dialogue_box said=He bought me a ribbon at the market.* speaker=reach_odile | quest story town
+choice-bench-fr | --map town --day 6 --chose odile_letters:tell --at 36,29 --keys w,e --lang fr | open=dialogue_box said=Jour de marché\. On flâne\..* | quest story town lang
+choice-bench-other-day | --map town --day 3 --chose odile_letters:tell --at 38,29 --keys w,e --lang en | open=none market= | quest story town
+choice-bench-kept | --map town --day 6 --chose odile_letters:keep --at 38,29 --keys w,e --lang en | open=none market=stalls2,folk3 | quest story town
 choice-bench-reach | --map overworld --day 6 --seen maren_tin --chose odile_letters:tell --at 40,35 --keys w,e --lang en | open=none | quest story field
 # His secret kept: a letter lies in the hollow of the oak, a new one each week.
 choice-oak-letter | --map overworld --seen maren_tin --chose odile_letters:keep --at 76,36 --keys w,e --wait 0.3 --lang en | marks=odile_letters:keep:letter@76,35 plate=This week's letter in the hollow.* | quest story field
