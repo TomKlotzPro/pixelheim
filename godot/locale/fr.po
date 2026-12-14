@@ -18693,10 +18693,6 @@ msgid "A fountain sings in the plaza. Builders raise new roofs. Word spreads."
 msgstr "Une fontaine chante sur la place. Les bâtisseurs montent de nouveaux toits. La nouvelle se répand."
 
 #: assets/data/town.json
-msgid "A great red bed under a canopy, a dresser beside it."
-msgstr "Un grand lit rouge sous un baldaquin, une commode à côté."
-
-#: assets/data/town.json
 msgid "A heavy iron coffer, and a chest that glints when it's opened."
 msgstr "Un lourd coffre de fer, et un coffre qui scintille quand on l'ouvre."
 
@@ -18723,6 +18719,10 @@ msgstr "Une marmite de ragoût sur les braises, près du feu."
 #: assets/data/town.json
 msgid "A rail on the wall where your best weapons hang."
 msgstr "Un râtelier au mur, où pendent vos meilleures armes."
+
+#: assets/data/town.json
+msgid "A red bed under a canopy, a dresser beside it."
+msgstr "Un lit rouge sous un baldaquin, une commode à côté."
 
 #: assets/data/town.json
 msgid "A roof over the anvil again. Hilda says the steel sings better indoors."

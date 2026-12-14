@@ -468,7 +468,7 @@ static func pages(post: PostState, discovered: Dictionary) -> Array[String]:
 
 
 ## What a delivered piece left the courier: the item to keep (`gift`: a
-## trophy for the shelf, a piece of furniture, a wheel of cheese) and the
-## recipe it wrote into the book (`recipe`, economy.json's), "" for none.
+## trophy for the shelf, a wheel of cheese) and the recipe it wrote into
+## the book (`recipe`, economy.json's), "" for none.
 static func kept(entry: Dictionary) -> Dictionary:
 	return {"gift": String(entry.get("gift", "")), "recipe": String(entry.get("recipe", ""))}

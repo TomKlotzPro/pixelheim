@@ -94,6 +94,9 @@ static func _build_room(view: MapView, data: MapData) -> Node2D:
 
 ## Shade's weapons hung on a rail where the hero has none to hang (PIX-628).
 const RACK_SPARES := [1465, 1464, 1469]
+## How far below its cell's top a hero's weapon hangs: an icon fills its
+## cell, and at 0 its pommel touched the wall's top edge, above Shade's pegs.
+const RACK_DROP := Vector2(0, 2)
 
 
 ## The weapon rack (PIX-628): the hero's best weapons on its rail, each its
@@ -106,7 +109,7 @@ static func _hang_weapons(root: Node2D, pegs: Array) -> void:
 		var hung := Sprite2D.new()
 		hung.texture = ItemIcons.texture(best[index]) if index < best.size() else PunyProps.texture(int(RACK_SPARES[index % RACK_SPARES.size()]))
 		hung.centered = false
-		hung.position = Vector2(peg * TILE)
+		hung.position = Vector2(peg * TILE) + (RACK_DROP if index < best.size() else Vector2.ZERO)
 		root.add_child(hung)
 
 

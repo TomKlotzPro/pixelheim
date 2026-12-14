@@ -18693,10 +18693,6 @@ msgid "A fountain sings in the plaza. Builders raise new roofs. Word spreads."
 msgstr ""
 
 #: assets/data/town.json
-msgid "A great red bed under a canopy, a dresser beside it."
-msgstr ""
-
-#: assets/data/town.json
 msgid "A heavy iron coffer, and a chest that glints when it's opened."
 msgstr ""
 
@@ -18722,6 +18718,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "A rail on the wall where your best weapons hang."
+msgstr ""
+
+#: assets/data/town.json
+msgid "A red bed under a canopy, a dresser beside it."
 msgstr ""
 
 #: assets/data/town.json

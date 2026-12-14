@@ -111,9 +111,14 @@ func step_inventory() -> void:
 	GameState.upkeep.equip(ring["uid"])
 	GameState.pack.items.merge({"potion_hp": 3, "antidote": 1, "wolf_pelt": 2})
 	world.open_inventory()
-	# `--tab N` opens another tab (7 is Craft).
+	# `--tab <name>` opens another tab by its key (craft, potions...): by name,
+	# so a tab removed later fails the flow instead of wrapping it to All.
 	if flags.has("--tab"):
-		(world.get_children().filter(func(node: Node) -> bool: return node is InventoryScreen)[-1] as InventoryScreen)._switch(int(flags.value("--tab")))
+		var index := InventoryScreen.TABS.map(func(tab: Array) -> Variant: return tab[0]).find(flags.value("--tab"))
+		if index < 0:
+			push_error("--tab: the pack has no tab %s (InventoryScreen.TABS)" % flags.value("--tab"))
+		else:
+			(world.get_children().filter(func(node: Node) -> bool: return node is InventoryScreen)[-1] as InventoryScreen)._switch(index)
 	await h.get_tree().create_timer(0.3).timeout
 
 

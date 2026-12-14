@@ -1007,7 +1007,7 @@
       "steps": [
         {"name": "Wooden Bed", "cost": 250, "tier": 1, "changes": "A wooden bed and a wool blanket, off the floor at last.", "gives": "Well rested for 5 fights more.", "buff": {"rested": 5}},
         {"name": "Feather Bed", "cost": 900, "tier": 2, "changes": "A feather mattress, and a nightstand with a candle on it.", "gives": "Well rested for 10 fights more.", "buff": {"rested": 10}},
-        {"name": "Canopy Bed", "cost": 2400, "tier": 3, "changes": "A great red bed under a canopy, a dresser beside it.", "gives": "Well rested for 15 fights more.", "buff": {"rested": 15}}
+        {"name": "Canopy Bed", "cost": 2400, "tier": 3, "changes": "A red bed under a canopy, a dresser beside it.", "gives": "Well rested for 15 fights more.", "buff": {"rested": 15}}
       ]
     },
     {
