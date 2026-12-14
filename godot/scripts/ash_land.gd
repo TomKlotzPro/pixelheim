@@ -232,11 +232,10 @@ class Burning:
 	## Once the spread is done, bends the line between green and burnt rock
 	## (PIX-636): where the slow noise rises the green lets a cell or two of
 	## it go, where it falls a cell of the burnt beside it grows green, never
-	## one beside open ground (the rock beside the ash burns) nor within two
-	## cells of the map's edge (the map beside works the line out for itself,
-	## and a cell grown on one side alone stood ruled on it: PIX-602).
-	## Decided on the line as the spread left it, so the order cells are met
-	## in is no matter.
+	## one beside open ground (`_walled`: the rock beside the ash burns and a
+	## ridge by green land doesn't). A cell grows green only where a pine may
+	## stand (`_grows`). Decided on the line as the spread left it, so the
+	## order cells are met in is no matter.
 	func bend() -> void:
 		var bays: Array[Vector2i] = []
 		var spurs: Array[Vector2i] = []
@@ -245,26 +244,45 @@ class Burning:
 			for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
 				if not _faces(cell, [side]):
 					continue
-				if slow > BAY:
+				if slow > BAY and _walled(cell):
 					bays.append(cell)
-					if slow > DEEP_BAY and _burn.has(cell - side) and not _burn[cell - side]:
+					if slow > DEEP_BAY and _burn.has(cell - side) and not _burn[cell - side] and _walled(cell - side):
 						bays.append(cell - side)
-				elif slow < SPUR and _walled(cell + side):
+				elif slow < SPUR and _grows(cell + side):
 					spurs.append(cell + side)
 		for cell: Vector2i in bays:
 			_mark(cell, true)
 		for cell: Vector2i in spurs:
 			_mark(cell, false)
 
-	## Whether burnt `cell` may grow green: rock that burns on all four
-	## sides, two cells or more inside the map's edges.
+	## Whether `cell` may be bent or frayed: rock on all four sides, burnt or
+	## green (none beside open ground, where the spread's call stands), two
+	## cells or more inside the map's edges (the map beside works the line out
+	## for itself, and a cell bent on one side alone stood ruled on it:
+	## PIX-602).
 	func _walled(cell: Vector2i) -> bool:
 		if cell.x < 2 or cell.y < 2 or cell.x >= _size.x - 2 or cell.y >= _size.y - 2:
 			return false
+		return _rock_round(cell)
+
+	## Whether rock the spread reached lies on all four sides of `cell`.
+	func _rock_round(cell: Vector2i) -> bool:
 		for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
 			if not _burn.has(cell + side):
 				return false
 		return true
+
+	## Whether burnt `cell` may grow green: walled, and a pine stands on it
+	## once green (KeptGround's crown: rock walled in by rock, kept by
+	## PunyTerrain.crown_kept). Green rock with no pine is a flat lime lawn:
+	## the gatehouse's door left two by the mountain's path.
+	func _grows(cell: Vector2i) -> bool:
+		if not _walled(cell):
+			return false
+		var deep := true
+		for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
+			deep = deep and _rock_round(cell + side)
+		return PunyTerrain.crown_kept(_origin + cell, deep)
 
 	## Burns `cell` or keeps it green, keeping `out` and the line with it.
 	func _mark(cell: Vector2i, hot: bool) -> void:
@@ -284,10 +302,11 @@ class Burning:
 	## the burnt straight past STRAIGHT cells (PIX-636), as OpenGround frays
 	## a meadow patch: along each such run, two cells in every STRAIGHT + 2,
 	## counted by their place in the plane from the line's own offset, so
-	## the maps either side of a line let the same cells go. A staircase of
-	## single steps is a straight line too, down its diagonal. The rock
-	## behind a cell let go may line up anew, so again until nothing goes.
-	## Only the line is walked (`_edge`, which the rock behind joins).
+	## the maps either side of a line let the same cells go; walled rock only
+	## (`_walled`), as bend. A staircase of single steps is a straight line
+	## too, down its diagonal. The rock behind a cell let go may line up anew,
+	## so again until nothing goes. Only the line is walked (`_edge`, which
+	## the rock behind joins).
 	func fray() -> void:
 		while true:
 			var going: Array[Vector2i] = []
@@ -304,7 +323,7 @@ class Burning:
 	## Whether green `cell`, burnt rock on its `sides` (LINES), is let go: at
 	## its place along a run of more than STRAIGHT such cells.
 	func _lets_go(cell: Vector2i, sides: Array) -> bool:
-		if not _faces(cell, sides):
+		if not _faces(cell, sides) or not _walled(cell):
 			return false
 		var along := AshLand.along(sides)
 		var plane := _origin + cell
