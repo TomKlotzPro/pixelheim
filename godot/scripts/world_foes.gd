@@ -106,16 +106,15 @@ func spawn_for(data: MapData) -> void:
 
 ## One monster of `species` at `cell`, at home there unless `home` says where
 ## its pack lives; wild ones pay the reduced wild rewards.
-## One that keeps a fall's gold (PIX-622: `held`, its Grudge entry) goes by
+## One that is somebody (`who`, on its record before it is drawn: the one
+## that keeps a fall's gold, PIX-622, or the week's legend, PIX-641) goes by
 ## its own name.
-func spawn_enemy(species: String, cell: Vector2i, region := "", spawn_id := "", elite := false, wild := true, home := Vector2i(-1, -1), lift := 0, held := {}) -> Node:
+func spawn_enemy(species: String, cell: Vector2i, region := "", spawn_id := "", elite := false, wild := true, home := Vector2i(-1, -1), lift := 0, who := {}) -> Node:
 	var enemy := preload("res://scripts/enemy.gd").new()
 	enemy.world = world
 	var fighter := Bestiary.spawn(species, elite, lift)
 	enemy.fighter = Bestiary.wild(fighter, region) if wild else fighter
-	if not held.is_empty():
-		enemy.fighter["name"] = held["name"]
-		enemy.fighter["grudge"] = held["spawn"]
+	enemy.fighter.merge(who, true)
 	enemy.region = region
 	enemy.spawn_id = spawn_id
 	enemy.position = MapView.center(cell)
@@ -227,9 +226,10 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 		var home := MapView.center(Vector2i(spawn["x"], spawn["y"]))
 		var members: Array = standing.get(id, [])
 		var hidden := arriving or _unseen(home, members)
-		# One that keeps the hero's gold never runs off (PIX-622): its pack is
-		# out whatever the hour, a lamp's ring or not.
-		var owed := not GameState.spoils.grudge_at(id).is_empty()
+		# One that keeps the hero's gold never runs off (PIX-622), nor the
+		# week's legend (PIX-641): its pack is out whatever the hour, a lamp's
+		# ring or not, and never long down.
+		var owed := not GameState.spoils.grudge_at(id).is_empty() or not GameState.spoils.legend_at(id).is_empty()
 		if not owed and (not Packs.is_out(spawn, night) or Lamps.keeps_off(spawn, rings)):
 			if not members.is_empty() and hidden:
 				for member: Node in members:
@@ -239,7 +239,7 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 		var asleep := Packs.asleep(spawn, minute)
 		if members.is_empty():
 			if id in GameState.world.slain:
-				if Packs.is_down(GameState.world, id) or world.camera_rig.in_view(home, 2 * MapView.TILE):
+				if (Packs.is_down(GameState.world, id) and not owed) or world.camera_rig.in_view(home, 2 * MapView.TILE):
 					continue
 				GameState.spoils.revive_pack(id)
 			elif not hidden:
@@ -476,6 +476,9 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 	var cells := Packs.stands(data, spawn)
 	# Each floor of a region's dungeon a little harder than the one above (PIX-255).
 	var lift := Depths.lift(data.id)
+	# The week's legend leads its pack (PIX-641, Legends), second to the one
+	# that keeps the hero's gold if that is this pack too.
+	var legend_at := 0 if GameState.spoils.grudge_at(spawn["id"]).is_empty() else 1
 	for i in cells.size():
 		# The pack's leader is the spawn's kind; the rest the region's mix (PIX-191).
 		var kind := Bestiary.pack_species(spawn, region, i, cells[i])
@@ -485,6 +488,9 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 		var held := GameState.spoils.grudge_at(spawn["id"]) if i == 0 else {}
 		if not held.is_empty():
 			kind = String(held["kind"])
+		var legend := GameState.spoils.legend_at(spawn["id"]) if i == legend_at else {}
+		if not legend.is_empty():
+			kind = Legends.kind(legend)
 		# A spawn may stand at a level of its own, above its kinds' (PIX-253
 		# step 8: the mountain road's, at the end of the Reach).
 		var lifted := lift
@@ -493,13 +499,20 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 		# The dice are thrown for it all the same, so the rest of the pack is
 		# who it would have been.
 		var elite: bool = GameState.roll.call() < elite_chance
+		var who := {}
 		if not held.is_empty():
 			lifted += Grudge.lift(held["name"])
 			elite = false
-		var enemy := spawn_enemy(kind, cells[i], region, spawn["id"], elite, true, home, lifted, held)
+			who = {"name": held["name"], "grudge": held["spawn"]}
+		# A legend is an elite at the hero's level, beaten ground or not.
+		if not legend.is_empty():
+			lifted = Legends.lift(legend, GameState.hero.level)
+			elite = true
+			who = {"name": legend["name"], "legend": legend["id"]}
+		var enemy := spawn_enemy(kind, cells[i], region, spawn["id"], elite, true, home, lifted, who)
 		# What a region calls a kind (the mountain road's wolves are ash hounds).
 		var called := String(Bestiary.region(region).get("called", {}).get(kind, ""))
-		if called != "" and held.is_empty():
+		if called != "" and who.is_empty():
 			enemy.fighter["name"] = Text.t("Elite %s") % called if enemy.fighter.get("elite", false) else called
 		if Packs.of_the_night(spawn):
 			enemy.fighter = Packs.by_night(enemy.fighter)
@@ -713,6 +726,13 @@ func on_enemy_died(enemy: Node) -> void:
 	world.soundscape.quiet_gold = true
 	var won := GameState.spoils.defeat_monster(enemy.fighter, enemy.region, cleared, floor_level, Depths.forged(world.map.id))
 	world.soundscape.quiet_gold = false
+	# The week's legend pays its prize where it falls, with the kill, and is
+	# the news after it (PIX-641).
+	var prize := GameState.spoils.slay_legend(String(enemy.fighter.get("legend", "")), Bestiary.level_of(enemy.fighter))
+	if not prize.is_empty():
+		Gains.merge(won["gains"], prize)
+		Sound.play("bounty_slain")
+		world.messages.log_fight(Text.t("%s is a legend no more. The village will want to hear it all.") % enemy.fighter["name"])
 	# Its count, a level, a bounty: they wait out the fight (PIX-334).
 	# What the kill won is said where it fell, or not at all (PIX-608).
 	world.messages.log_lines(won["lines"], true, true)

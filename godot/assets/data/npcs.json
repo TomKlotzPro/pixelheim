@@ -87,6 +87,7 @@
         "wayside:pip_frog": "You found Pip! He'd followed a frog halfway to the marsh. His mother's hidden his boots.",
         "wayside:granny_wolves": "You walked old Hennie past the woods? She's told the whole square she walked YOU.",
         "grudge": "{name} had a notice on the board and everything. Wanted, for your own purse! I'd frame it.",
+        "legend": "No more {name}. I'll need something new to be scared of on the way to the well.",
         "outfit": "The whole {set}? You look like a painting of somebody important. Stay on the roads in it.",
         "house": "A house of your own! I'll bring bread round. It's what you do. It'll be Sela's bread. I don't bake.",
         "house:improved": "Odo told me about your {improvement}. I'll come round and admire it. With Sela's bread, again.",
@@ -114,6 +115,8 @@
         "wayside:goblin_maps": "Bought a goblin's map, did you? I've three. Every one of them leads to my fence.",
         "wayside:knight_shadow": "A knight duelling his own shadow on the Reach, they say. I've fought mine. It leans on fences too.",
         "grudge": "You got your gold back off {name}? With half again? I got a cheese back off a wolf once. No interest. You did better.",
+        "legend:old_biscuit": "Old Biscuit's down? Did you get my lunch back? ...No. Don't tell me what state it's in.",
+        "legend": "{name}, gone? I'd have leant on a fence and watched. That's how I help.",
         "catch": "{catch}, {size}! I caught a boot once, off the bridge. It was a good boot. I've still got it.",
         "house": "You bought the house! We're neighbours. I'll lean on your fence now and then, to wear it in.",
         "rank": "{title}! I nearly had a title once. \"Bram of the Fence.\" It didn't take.",
@@ -372,6 +375,7 @@
         "house": "The dog walks you to your new door, sniffs the step, and sits on it. The house has a dog now. Sometimes.",
         "house:improved": "The dog has been round to see your {improvement}. It approves, and has left a hair on it as a seal.",
         "project": "The dog has been to see {project}, sniffed every corner and approved it in the usual way.",
+        "legend": "The dog sniffs you all over for {name}. He can tell. He is very proud. Of himself, mostly.",
         "fall": "The dog checks you over, nose first, then leans on you harder than usual. Just in case."
       }
     },
@@ -390,6 +394,7 @@
       "deedLines": {
         "wayside:pip_frog": "The frog king lives in the reeds now. I visit. He pretends he doesn't know me. That's how kings are.",
         "grudge": "{name} had your gold and looked pleased about it, is that true? I'd have cried. Did {name} cry? Say {name} cried.",
+        "legend": "You got {name}! Was {name} as big as the notice said? BIGGER? I knew it!",
         "catch": "{catch}, {size}! Is it bigger than the goose? Could it FIGHT the goose? ...Can I see it?",
         "house": "You've got a HOUSE? Is there a secret room? There's always a secret room. I'll find it.",
         "rank": "They call you {title} now! I'm going to be {title} too. Tomorrow, probably.",
@@ -419,6 +424,7 @@
         "rank": "Pip says he's {title} too. He isn't. I checked. You have to do things first.",
         "choice:bertil_tree:fell": "The tree's little door was only painted on. I KNEW it. Pip owes me a button.",
         "hunt": "I played you and Pip played {beast}. He wouldn't fall down, so I sat on him.",
+        "legend": "Pip says he helped you with {name}. He was in bed. I checked.",
         "lantern": "Pip says the dragon waved at him. He didn't. He waved at me.",
         "festival": "You won the ring toss! I hit the barker once. He said that doesn't count."
       }

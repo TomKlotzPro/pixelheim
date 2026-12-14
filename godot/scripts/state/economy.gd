@@ -65,6 +65,11 @@ static func grudge_rules() -> Dictionary:
 	return _data()["grudge"]
 
 
+## The bounty board's local legends (PIX-641, Legends).
+static func legend_rules() -> Dictionary:
+	return _data()["legends"]
+
+
 ## Item ids a shop stocks at a stage (`stock_stage`: the relics won), catalog
 ## order; then what the town's age has brought (PIX-159): stock the shop
 ## carries early once Pixelheim has grown, and each age's signature item.

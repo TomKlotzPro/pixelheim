@@ -2215,6 +2215,46 @@
       "value": 10,
       "description": "Five things the fire missed in the Ash's steads, every one home. Bram has polished his pail twice."
     },
+    "last_biscuit": {
+      "name": "The Last Biscuit",
+      "category": "misc",
+      "sprite": "bread",
+      "weight": 0,
+      "value": 15,
+      "description": "Old Biscuit's. Half eaten, and not by you. Bram says it was his to begin with."
+    },
+    "rattles_jawbone": {
+      "name": "Sir Rattles' Jawbone",
+      "category": "misc",
+      "sprite": "gem",
+      "weight": 0,
+      "value": 15,
+      "description": "Now and then it still asks for the password. Nobody knows it."
+    },
+    "smugs_bribes": {
+      "name": "Sergeant Smug's Bribes",
+      "category": "misc",
+      "sprite": "gold",
+      "weight": 0,
+      "value": 15,
+      "description": "Two purses for one gate. The buyer never asked for his money back. He was too embarrassed."
+    },
+    "snowball_tuft": {
+      "name": "A Tuft of Snowball",
+      "category": "misc",
+      "sprite": "pelt",
+      "weight": 0,
+      "value": 15,
+      "description": "Warm. Snowball never missed it, being so warm."
+    },
+    "pebbles_pebble": {
+      "name": "Pebble's Pebble",
+      "category": "misc",
+      "sprite": "ore",
+      "weight": 0,
+      "value": 15,
+      "description": "A pet pebble called Troll. It doesn't do much. It never did."
+    },
     "sunfin": {
       "name": "Sunfin",
       "category": "food",

@@ -1184,6 +1184,22 @@
       "Has your gold. Thinks you won't be back."
     ]
   },
+  "legends": {
+    "about": "PIX-641: the bounty board's local legend, one a week. Each is an elite of its home `spawn` (the pack's own kind, which it leads), lifted to the hero's level, posted once its ground is beaten (`when`, a main quest condition) with its `name` and `line`; slain, it pays its `prize`: a trophy for the shelf (an item in town.json's trophyBuffs) or \"piece\", a piece with a quirk at its level. Listed in the order the story beats their ground: the first beaten is the first posted. Each after is dealt at a fall from the next week and `seed`.",
+    "seed": 641,
+    "list": [
+      {"id": "old_biscuit", "name": "Old Biscuit", "line": "The goblin who ate Bram's lunch. Then came back for the plate.", "spawn": "forest_2", "when": {"kind": "questTaken", "questId": "maren_relics"}, "prize": "last_biscuit"},
+      {"id": "duchess", "name": "Duchess", "line": "The wolf who steals the washing off Pixelheim's lines. She has the mayor's best socks.", "spawn": "forest_3", "when": {"kind": "questTaken", "questId": "maren_relics"}, "prize": "piece"},
+      {"id": "sir_rattles", "name": "Sir Rattles", "line": "The skeleton who asks everyone for the password. Nobody has ever known it.", "spawn": "marsh_1", "when": {"kind": "hunted", "named": "tidecaller"}, "prize": "rattles_jawbone"},
+      {"id": "big_clacky", "name": "Big Clacky", "line": "The crab who sank three rowing boats and one bath.", "spawn": "coast_3", "when": {"kind": "hunted", "named": "tidecaller"}, "prize": "piece"},
+      {"id": "mole_mother", "name": "Mole Mother", "line": "The digger who tunnelled under the canteen and came up in the pudding.", "spawn": "mines_1", "when": {"kind": "hunted", "named": "seam_warden"}, "prize": "piece"},
+      {"id": "sergeant_smug", "name": "Sergeant Smug", "line": "The turncoat who sold Greyhold's gate twice, to the same buyer.", "spawn": "greyhold_1", "when": {"kind": "hunted", "named": "hollow_captain"}, "prize": "smugs_bribes"},
+      {"id": "snowball", "name": "Snowball", "line": "The yeti who has never once been cold, and tells everyone.", "spawn": "frost_3", "when": {"kind": "hunted", "named": "rimefang"}, "prize": "snowball_tuft"},
+      {"id": "grumbletooth", "name": "Grumbletooth", "line": "The orc who wants a word with whoever is in charge of the weather.", "spawn": "ash_1", "when": {"kind": "hunted", "named": "cinderjaw"}, "prize": "piece"},
+      {"id": "pebble", "name": "Pebble", "line": "The troll who is not small, and keeps a pet pebble called Troll.", "spawn": "deep_1", "when": {"kind": "hunted", "named": "mossback"}, "prize": "pebbles_pebble"},
+      {"id": "lady_moan", "name": "Lady Moan", "line": "The ghost who haunts the fen to complain about the fog.", "spawn": "mire_1", "when": {"kind": "hunted", "named": "gulp"}, "prize": "piece"}
+    ]
+  },
   "quench": {
     "about": "PIX-218: Hilda quenches a deep piece for gold and a gem: +1 to its strongest stat a time, each time growth times the last, priced by the piece's tier. A sink for the Deep Hunt's gold.",
     "gold": 300,

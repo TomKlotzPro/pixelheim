@@ -1,0 +1,32 @@
+# Local legends on the board (PIX-641): a feature's flows, read after
+# tools/flows.txt as its own (scripts/features/legends/), a line each as in
+# flows.txt. Each week the board posts one legend of beaten ground, lifted
+# to the hero's level; it waits until slain, the next the week after.
+#
+# No ground beaten yet: no legend on the board.
+legend-none | --map town --at 43,22 --legend none --keys w,e --lang en | open=bounty_screen legend=wanted:none week:0 notice:No notices yet\..* | town quest screen
+# Maren's relics asked for, the forest is beaten: in week 1 the board's
+# first notice is its first legend, Old Biscuit, what it pays and where it
+# keeps; in French too.
+legend-dealt | --map town --at 43,22 --delivered maren_relics --legend none --day 7 --keys w,e --lang en | open=bounty_screen legend=wanted:old_biscuit week:1 notice:LEGEND: Old Biscuit / The goblin who ate Bram's lunch\. Then came back for the plate\. / Last seen: the Whispering Forest\. / Slay Old Biscuit for the Last Biscuit, a trophy for your shelf\. / A legend waits for you, however long\. The next goes up the week after it falls\. | town quest screen
+legend-dealt-fr | --map town --at 43,22 --delivered maren_relics --legend none --day 7 --keys w,e --lang fr | open=bounty_screen legend=wanted:old_biscuit week:1 notice:LÉGENDE.: Vieux Biscuit / Le gobelin qui a mangé le déjeuner de Bram\. .* / Aux dernières nouvelles.: la Forêt murmurante\. / Abattez Vieux Biscuit pour le Dernier Biscuit, un trophée pour votre étagère\. / .* | town quest screen lang
+# Its home is marked on the map as a hunt's lair.
+legend-mark | --map overworld --delivered maren_relics --legend none worldmap --lang en | open=map_screen legend=wanted:old_biscuit week:0 .*marked | quest travel screen
+# It leads its pack at home, an elite at the hero's level under its name.
+legend-field | --map overworld --at 80,42 --delivered maren_relics --legend none --level 6 --lang en | legend=wanted:old_biscuit week:0 stands:Old Biscuit:lv6:elite:named | combat field
+# Slain, it pays its trophy and the village hears of it; its fall is saved
+# with the next one dealt, and the board says so for the rest of the week.
+legend-slain | --map overworld --at 80,42 --delivered maren_relics --legend none --level 6 topple --lang en | legend=wanted:none week:0 fell:0:old_biscuit:duchess got:last_biscuit:1 deed:Old Biscuit log=Old Biscuit is a legend no more\. The village will want to hear it all\.( / .+)? | combat quest
+legend-slain-board | --map town --at 43,22 --delivered maren_relics --legend 0:old_biscuit:duchess --keys w,e --lang en | open=bounty_screen legend=wanted:none week:0 fell:0:old_biscuit:duchess got:last_biscuit:0 notice:Slain: Old Biscuit / The goblin who ate Bram's lunch\. Then came back for the plate\. / The next legend goes up next week\. | town quest screen
+# The next week's legend goes up, and waits however many weeks go by.
+legend-next-week | --map town --at 43,22 --delivered maren_relics --legend 0:old_biscuit:duchess --day 7 --keys w,e --lang en | open=bounty_screen legend=wanted:duchess week:1 fell:0:old_biscuit:duchess got:last_biscuit:0 notice:LEGEND: Duchess / .* / Last seen: the Whispering Forest\. / Slay Duchess for a piece with a quirk\. / .* | town quest screen
+legend-waits | --map town --at 43,22 --delivered maren_relics --legend 0:old_biscuit:duchess --day 70 --keys w,e --lang en | open=bounty_screen legend=wanted:duchess week:10 .* notice:LEGEND: Duchess / .* | town quest screen
+# The longest notice fits the board in French, with Large reading text.
+fit-legend | --map town --at 43,22 --delivered maren_relics --legend 0:old_biscuit:duchess --day 7 large --keys w,e overflow --lang fr | open=bounty_screen overflow=0 | screen lang quest
+# Slain, Duchess pays an epic piece of the hero's level with a quirk.
+legend-piece | --map overworld --at 72,50 --delivered maren_relics --legend 0:old_biscuit:duchess --day 7 --level 6 topple --lang en | legend=wanted:none week:1 fell:1:duchess:old_biscuit got:\w+:epic:\w+ deed:Duchess | combat quest
+# The one that got away still heads the board, the legend under it.
+legend-grudge | --map town --at 43,22 --delivered maren_relics --legend none --grudge forest_1:slime:20 --keys w,e --lang en | open=bounty_screen grudge=\w+:slime:20@forest_1 notice:WANTED: .* legend=wanted:old_biscuit week:0 notice:WANTED: .* | town quest screen
+legend-under-grudge | --map town --at 43,22 --delivered maren_relics --legend none --grudge forest_1:slime:20 --keys w,e,s --lang en | open=bounty_screen legend=wanted:old_biscuit week:0 notice:LEGEND: Old Biscuit / .* | town quest screen
+# Bram hears of it.
+legend-deed | --map town --deed legend:old_biscuit --talk-to villager_bram --lang en | open=dialogue_box said=Old Biscuit's down\? Did you get my lunch back\? .* | town story
