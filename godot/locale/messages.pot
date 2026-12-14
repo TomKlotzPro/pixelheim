@@ -3149,6 +3149,10 @@ msgid "Bright things now glow in the dark: lamps, fires, torches, lit windows an
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Broken Lines"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Bucket Brigade"
 msgstr ""
 
@@ -7753,6 +7757,10 @@ msgid "The chosen waypoint's ring and its marker share one centre at any window 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The cliff above the wood on the Saltmere road is notched instead of ruled across the whole screen"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The cliff road's rockfall is a heap of boulders fallen from the cliff, tallest in the middle, a broken trunk across it and scree spilled on the road"
 msgstr ""
 
@@ -8174,6 +8182,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The people of the Reach now answer what you've done: a letter delivered, a lamp lit, a hunt finished, the dragon home"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The pine wood behind the mountain gate has a wandering edge in the ash instead of straight sides, with no lawn left by the gatehouse"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8874,6 +8886,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Walk up to a closed road and it tells you what opens it; the journal, the arrow and the map then lead you there"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Walking along a row past someone standing a row up or down, the hero slides by instead of stopping dead"
 msgstr ""
 
 #: assets/data/changelog.json

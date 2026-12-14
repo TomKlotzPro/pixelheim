@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.438.0",
+      "date": "2026-12-14",
+      "codename": "Broken Lines",
+      "notes": [
+        "Walking along a row past someone standing a row up or down, the hero slides by instead of stopping dead",
+        "The pine wood behind the mountain gate has a wandering edge in the ash instead of straight sides, with no lawn left by the gatehouse",
+        "The cliff above the wood on the Saltmere road is notched instead of ruled across the whole screen"
+      ]
+    },
+    {
       "version": "0.437.0",
       "date": "2026-12-14",
       "codename": "In Their Moment",

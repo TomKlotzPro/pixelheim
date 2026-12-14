@@ -3149,6 +3149,10 @@ msgid "Bright things now glow in the dark: lamps, fires, torches, lit windows an
 msgstr "Ce qui brille rayonne désormais dans le noir : lampes, feux, torches, fenêtres éclairées et sorts s'auréolent doucement la nuit et sous terre, tandis que les pixels restent nets et le jour reste clair"
 
 #: assets/data/changelog.json
+msgid "Broken Lines"
+msgstr "Lignes brisées"
+
+#: assets/data/changelog.json
 msgid "Bucket Brigade"
 msgstr "La chaîne des seaux"
 
@@ -7753,6 +7757,10 @@ msgid "The chosen waypoint's ring and its marker share one centre at any window 
 msgstr "L'anneau du relais choisi et son repère partagent le même centre, quelle que soit la taille de la fenêtre"
 
 #: assets/data/changelog.json
+msgid "The cliff above the wood on the Saltmere road is notched instead of ruled across the whole screen"
+msgstr "La falaise au-dessus du bois sur la route de Saltmere est échancrée au lieu de tirer un trait sur tout l'écran"
+
+#: assets/data/changelog.json
 msgid "The cliff road's rockfall is a heap of boulders fallen from the cliff, tallest in the middle, a broken trunk across it and scree spilled on the road"
 msgstr "L'éboulement de la route de la falaise est un tas de rochers tombés de la falaise, plus haut au milieu, un tronc brisé en travers et des éboulis répandus sur la route"
 
@@ -8175,6 +8183,10 @@ msgstr "Les cols deviennent des relais de voyage rapide dès que vous les aperce
 #: assets/data/changelog.json
 msgid "The people of the Reach now answer what you've done: a letter delivered, a lamp lit, a hunt finished, the dragon home"
 msgstr "Les habitants de la Marche réagissent désormais à ce que vous avez fait : une lettre remise, une lanterne allumée, une chasse achevée, le dragon rentré chez lui"
+
+#: assets/data/changelog.json
+msgid "The pine wood behind the mountain gate has a wandering edge in the ash instead of straight sides, with no lawn left by the gatehouse"
+msgstr "Le bois de pins derrière la porte de la montagne a un bord irrégulier dans la cendre au lieu de côtés droits, sans pelouse au pied du corps de garde"
 
 #: assets/data/changelog.json
 msgid "The places you carry post to grow in three steps as their road fills, each shown with a little tour of its own: Saltmere's lighthouse mended, glazed in sea glass, then lit; a stall at the miners' camp; Mabel's tent at Greyhold become a market; a lodge with its fire lit at Gunnar's camp"
@@ -8875,6 +8887,10 @@ msgstr "Marchez en armure : les calques suivent le balancement de la marche, e
 #: assets/data/changelog.json
 msgid "Walk up to a closed road and it tells you what opens it; the journal, the arrow and the map then lead you there"
 msgstr "Approchez d'une route coupée et elle vous dit ce qui l'ouvrira ; le journal, la flèche et la carte vous y mènent ensuite"
+
+#: assets/data/changelog.json
+msgid "Walking along a row past someone standing a row up or down, the hero slides by instead of stopping dead"
+msgstr "En longeant une rangée à côté de quelqu'un qui se tient une rangée plus haut ou plus bas, le héros passe au lieu de s'arrêter net"
 
 #: assets/data/changelog.json
 msgid "Walking from one region into the next no longer hitches: the worst frame into the Deepwood falls from about 22 ms to 10"
