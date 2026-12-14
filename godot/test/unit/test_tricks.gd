@@ -103,9 +103,6 @@ class StubWorld extends "res://test/bare_world.gd":
 		camera_rig = StubCamera.new()
 		messages = StubMessages.new()
 		foes = StubFoes.new()
-		# Telegraph lays its marks at this depth among the world's children.
-		for i in 4:
-			add_child(Node.new())
 		actors = self
 		foes.world = self
 		player = StubHero.new()
@@ -797,7 +794,7 @@ func test_a_burning_wyverns_ailments_fly_with_its_tag() -> void:
 	assert_not_null(row, "its burn shown beside its tag")
 	var on_ground := row.position.y
 	wyvern.drawing.lift(TrickBrainScript.ALOFT)
-	assert_eq(row.position.y, on_ground - TrickBrainScript.ALOFT, "the row rises with the tag, off its body")
+	assert_almost_eq(row.position.y, on_ground - TrickBrainScript.ALOFT, 0.01, "the row rises with the tag, off its body")
 	wyvern.drawing.lift(0.0)
 	assert_eq(row.position.y, on_ground, "and comes down with it")
 

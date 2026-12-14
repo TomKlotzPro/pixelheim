@@ -114,9 +114,6 @@ class StubWorld extends "res://test/bare_world.gd":
 		camera_rig = StubCamera.new()
 		messages = StubMessages.new()
 		foes = StubFoes.new()
-		# Telegraph lays its marks at this depth among the world's children.
-		for i in 4:
-			add_child(Node.new())
 		player = StubHero.new()
 		player.position = HERO
 		add_child(player)
@@ -219,6 +216,20 @@ func _heard(event: String) -> bool:
 	var own: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/audio.json"))["events"]
 	var paid: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/audio/paid.json"))["events"]
 	return own.has(event) and (not (own[event]["takes"] as Array).is_empty() or paid.has(event))
+
+
+## PIX-639: a mark lay at a fixed depth among the world's children, which
+## had come to be over the layer the hero and the foes stand in: the Hollow
+## King's checker hid the hero. It lies under that layer.
+func test_a_mark_lies_under_everyone_standing_on_it() -> void:
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	for i in 5:
+		world.add_child(Node2D.new())
+	world.actors = Node2D.new()
+	world.add_child(world.actors)
+	world.add_child(Node2D.new())
+	var shown := Telegraph.mark(world, Telegraph.circle(Vector2.ZERO, 16.0), 1.0, Callable(), false)
+	assert_eq(shown.get_index() + 1, world.actors.get_index(), "just under the actors")
 
 
 func test_every_named_monster_has_an_act_that_fits_it() -> void:
