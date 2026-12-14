@@ -148,6 +148,12 @@ func test_packs_camp_beside_their_homes() -> void:
 			# sea, their fire on the foam line).
 			for cell: Vector2i in [fire, seat]:
 				assert_false(CampsLayer.by_water(map, cell), "%s at %s: off the water" % [who, cell])
+			# PIX-639: its fire off a ridge's or a plateau's rim (Blackiron's
+			# diggers' lay on its lip), and no tree's crown over it (a pine's
+			# hid half the Deepwood trolls').
+			assert_false(CampsLayer.by_rim(map, fire), "%s's fire at %s: off the rim" % [who, fire])
+			for side: Vector2i in CampsLayer.FIRE_CLEARING:
+				assert_true(view.bare.has(fire + side), "%s: no tree at %s over its fire" % [who, fire + side])
 			# Nor by a house (PIX-589's review: Saltmere's captain's fire stood
 			# on the row over one, on its roof, the log across its chimney).
 			for house: Dictionary in houses:

@@ -1036,6 +1036,12 @@ static func _still(motes: CPUParticles2D) -> CPUParticles2D:
 func _bare_cells() -> Dictionary:
 	var out: Dictionary = (outdoor_props["drawn"] as Dictionary).duplicate()
 	var cells: Array = camps.keys() + CampsLayer.stash_cells(camps).keys() + data.portals.keys() + gate_hides.keys()
+	# Round a camp's fire, no tree whose crown would stand over it (PIX-639:
+	# a pine's hid half the Deepwood trolls' fire).
+	for at: Vector2i in camps:
+		if camps[at]["kind"] == "fire":
+			for side: Vector2i in CampsLayer.FIRE_CLEARING:
+				cells.append(at + side)
 	for gate: Dictionary in gates:
 		cells.append_array(Gates.cells_of(gate))
 		for piece: Dictionary in GateArt.plan(gate)["pieces"]:
