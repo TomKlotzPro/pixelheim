@@ -749,6 +749,20 @@ func test_a_card_stands_clear_of_the_foes_labels() -> void:
 	assert_eq(card.position.y, held, "and stays where it stands: no drifting back")
 
 
+## PIX-639: down the sea cave's stair within moments of arriving, the plate
+## read « The Sea Cave, floor 1 of 3 » on floor 2: the second floor's line,
+## of the same shape, folded into the first's, still showing, which kept its
+## words. The map left's line goes, and the new floor's shows.
+func test_a_floors_line_is_its_own_floors() -> void:
+	world.map.id = "seacave"
+	world.messages.log_here("The Sea Cave, floor 1 of 3")
+	var words := func() -> Array: return world.messages.log_box.get_children().filter(func(chip: Node) -> bool: return not chip.is_queued_for_deletion()).map(func(chip: Node) -> String: return (chip.get_child(0) as Label).text)
+	assert_eq(words.call(), ["The Sea Cave, floor 1 of 3"])
+	world.map.id = "seacave_galleries"
+	world.messages.log_here("The Sea Cave, floor 2 of 3")
+	assert_eq(words.call(), ["The Sea Cave, floor 2 of 3"], "the floor come to, the one left gone")
+
+
 ## PIX-639: « The Ash Fields » stood over Grizzle by the road and half his
 ## « ! ». A card opens clear of a villager wearing a mark.
 func test_a_card_stands_clear_of_a_villager_with_a_mark() -> void:
