@@ -13,6 +13,7 @@
         "Pixelheim stands again. Fifty years I kept a village and a secret, and only one of them was worth keeping."
       ],
       "deedLines": {
+        "wayside:lost_courier": "A courier came over the hills for the mayor. Aldric hid in the hall. Some things the ash never changed.",
         "house": "A door of your own in Pixelheim. That house stood empty for years. Put a light in the window, would you?",
         "rank": "{title}, is it? A fine word. I'll go on calling you \"courier\". I'm old. One name each, that's all I've room for.",
         "project": "I go and look at {project} at dusk, when nobody's watching. Fifty years of ash. I've earned a look.",
@@ -82,6 +83,8 @@
         "Stay on the roads if you value your ankles. The packs in the fields don't wait for introductions."
       ],
       "deedLines": {
+        "wayside:pip_frog": "You found Pip! He'd followed a frog halfway to the marsh. His mother's hidden his boots.",
+        "wayside:granny_wolves": "You walked old Hennie past the woods? She's told the whole square she walked YOU.",
         "grudge": "{name} had a notice on the board and everything. Wanted, for your own purse! I'd frame it.",
         "outfit": "The whole {set}? You look like a painting of somebody important. Stay on the roads in it.",
         "house": "A house of your own! I'll bring bread round. It's what you do. It'll be Sela's bread. I don't bake.",
@@ -106,6 +109,8 @@
         "Me? Climb the mountain? I have a perfectly good fence to lean on right here."
       ],
       "deedLines": {
+        "wayside:goblin_maps": "Bought a goblin's map, did you? I've three. Every one of them leads to my fence.",
+        "wayside:knight_shadow": "A knight duelling his own shadow on the Reach, they say. I've fought mine. It leans on fences too.",
         "grudge": "You got your gold back off {name}? With half again? I got a cheese back off a wolf once. No interest. You did better.",
         "catch": "{catch}, {size}! I caught a boot once, off the bridge. It was a good boot. I've still got it.",
         "house": "You bought the house! We're neighbours. I'll lean on your fence now and then, to wear it in.",
@@ -259,6 +264,7 @@
         "A village that pays its own way - the mayor talks about you, you know."
       ],
       "deedLines": {
+        "wayside:bard_rhyme": "There's a ballad about you going round. I'm weaving it into a banner. It doesn't rhyme in wool either.",
         "outfit": "The whole {set}, every piece, and it fits! I'd take the hem up a finger. Don't tell whoever made it.",
         "hunt": "They say you felled {beast}. I'm weaving it into a banner. It's mostly teeth so far.",
         "project": "A banner for {project}, then. I weave a banner for everything. Ask the mayor."
@@ -288,6 +294,7 @@
         "New roofs going up everywhere. My grandson has a TRADE now. A trade!"
       ],
       "deedLines": {
+        "wayside:stuck_cow": "A cow stopped the road, they say. In my day that was the news for a week. It still is.",
         "house": "Bought the old house, did you? The roof leaked over the bed in my day. Move the bed.",
         "lantern": "A dragon lighting the lamps! In my day it was a boy with a stick. I WAS the boy with a stick."
       },
@@ -357,6 +364,7 @@
         "The dog leans its whole weight on your leg and sighs, very content."
       ],
       "deedLines": {
+        "wayside:sheep_loose": "The dog has heard about the sheep. He would like you to know he could have done it. He could not.",
         "house": "The dog walks you to your new door, sniffs the step, and sits on it. The house has a dog now. Sometimes.",
         "project": "The dog has been to see {project}, sniffed every corner and approved it in the usual way.",
         "fall": "The dog checks you over, nose first, then leans on you harder than usual. Just in case."
@@ -375,6 +383,7 @@
         "Are you the one who fights the monsters? I fight monsters too. Mostly the goose."
       ],
       "deedLines": {
+        "wayside:pip_frog": "The frog king lives in the reeds now. I visit. He pretends he doesn't know me. That's how kings are.",
         "grudge": "{name} had your gold and looked pleased about it, is that true? I'd have cried. Did {name} cry? Say {name} cried.",
         "catch": "{catch}, {size}! Is it bigger than the goose? Could it FIGHT the goose? ...Can I see it?",
         "house": "You've got a HOUSE? Is there a secret room? There's always a secret room. I'll find it.",
@@ -399,6 +408,7 @@
         "Tag! You're it! ...You're not going to chase me, are you. Grown-ups never chase."
       ],
       "deedLines": {
+        "wayside:sheep_loose": "Clover's back in the pasture. She ate the gate again. I'm not telling anyone. I'm telling you.",
         "outfit": "You match! All of it matches! Pip's socks don't even match each other.",
         "rank": "Pip says he's {title} too. He isn't. I checked. You have to do things first.",
         "choice:bertil_tree:fell": "The tree's little door was only painted on. I KNEW it. Pip owes me a button.",

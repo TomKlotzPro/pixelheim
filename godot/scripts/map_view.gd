@@ -1055,6 +1055,8 @@ func _bare_cells() -> Dictionary:
 	for piece: Dictionary in hamlet["pieces"]:
 		cells.append_array(piece["cells"])
 	cells.append_array(routes["blocks"] + routes["open"])
+	# Wherever a wayside moment may stand, any day (PIX-625).
+	cells.append_array(WaysideMoments.spots_on(data.id))
 	for npc: Dictionary in Npcs.on_map(data.id, GameState.settlement.town_tier, GameState.settlement.settlers, Town.done_projects(GameState.settlement), Relics.gate_open(GameState.progression), Letters.tin_waits(GameState.progression)):
 		cells.append(Vector2i(int(npc["x"]), int(npc["y"])))
 	for cell: Vector2i in cells:

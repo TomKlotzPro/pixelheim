@@ -287,6 +287,8 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				"outfit":
 					# A whole set worn (PIX-623): any, or one by its id.
 					assert_true(of == "" or not Catalog.armour_set(of).is_empty(), where)
+				"wayside":
+					assert_true(WaysideMoments.moment(of).get("news", false), "%s: a moment that is news" % where)
 				_:
 					fail_test("%s: a deed of no kind we know" % where)
 			var line: String = own[key]
