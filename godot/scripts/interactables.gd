@@ -29,7 +29,27 @@ static func _data() -> Dictionary:
 
 
 static func chests_on(map_id: String) -> Array:
+	if Depths.below(map_id) > 0:
+		return _deep_find(Depths.floor_of(map_id))
 	return _data()["chests"].filter(func(chest: Dictionary) -> bool: return chest["mapId"] == map_id)
+
+
+## A deep floor's find (PIX-643): the chest of the floor it takes after,
+## where its own plan puts it, its gear forged at its tier and its id the
+## floor's, so each day's opens once; [] for none.
+static func _deep_find(deep: Dictionary) -> Array:
+	var at := Depths.find_cell(deep["mapId"])
+	for chest: Dictionary in _data()["chests"]:
+		if chest["id"] != deep["find"]:
+			continue
+		var find: Dictionary = chest.duplicate(true)
+		find.merge({"id": deep["mapId"], "mapId": deep["mapId"], "x": at.x, "y": at.y}, true)
+		# Its words are the Vault's floor's own: Fafnyr's speak for the deep.
+		find.erase("said")
+		if find["loot"]["kind"] == "gear":
+			find["loot"]["forged"] = int(deep["forged"])
+		return [find]
+	return []
 
 
 ## The finds kept for a quest (`quest`), wherever they lie.

@@ -1089,6 +1089,19 @@ vault-hoard | --map vault_5 clear --wait 0.6 | map=vault_5 floor=5/5 fell=1 shor
 # `kill` swings until a big boss falls, not twelve swings (PIX-379): the
 # Hollow King down to a level-20 hero's blows.
 vault-king-kill | --map vault_5 --level 20 fight kill --foe hollow_king --wait 1 | map=vault_5 fell=1 bossbar=none stair=waiting | dungeon combat
+# The Vault's lower stair (PIX-643, after the credits): none while the
+# Hollow King keeps the hoard; it opens under his throne as he falls, and
+# stands open once he is down, to the day's first floor of the Kings' Deep;
+# down it, the day's floor with Fafnyr's word on its corners, the same
+# floor later that day, a new one the next; five floors down, a tier
+# deeper.
+deep-shut | --map vault_5 --day 40 | map=vault_5 lower=shut | dungeon
+deep-king | --map vault_5 --day 40 clear --wait 0.6 --lang en | map=vault_5 fell=1 lower=vault_deep_40_1 log=.*Fafnyr: "Oh no\. There's more\.".* | dungeon combat
+deep-open | --map vault_5 --day 40 --hunted hollow_king | map=vault_5 lower=vault_deep_40_1 | dungeon
+deep-down | --map vault_5 --day 40 --hunted hollow_king --at 46,8 --walk d --keys s,e --wait 0.4 --lang en | map=vault_deep_40_1 cell=\(3, 9\) floor=deep 1 lower=1 tier 4 strongroom octagon shade,shade,mimic,shade log=The Kings' Deep, floor 1: Eldritch finds.*Strongboxes\..* | dungeon travel
+deep-later | --map vault_5 --day 40 --hour 23:30 --hunted hollow_king --at 46,8 --walk d --keys s,e --wait 0.4 | map=vault_deep_40_1 floor=deep 1 lower=1 tier 4 strongroom octagon shade,shade,mimic,shade | dungeon travel
+deep-next | --map vault_5 --day 41 --hunted hollow_king --at 46,8 --walk d --keys s,e --wait 0.4 | map=vault_deep_41_1 floor=deep 1 lower=1 tier 4 tombs octagon boneknight,mimic,mimic,mimic | dungeon travel
+deep-tier | --map vault_deep_40_5 --day 40 --at 66,16 --walk r --keys s,e --wait 0.4 | map=vault_deep_40_6 cell=\(3, 9\) floor=deep 6 lower=6 tier 5 hoard east_arm imp,shade,boneknight,shade | dungeon travel
 # Torches hang on the walls' faces, the wall running on through them, on
 # the handcrafted floors and the planned ones, the Kings' Vault's too
 # (PIX-291).

@@ -636,7 +636,9 @@ func feller() -> Dictionary:
 			continue
 		if nearest == null or enemy.global_position.distance_squared_to(hero) < nearest.global_position.distance_squared_to(hero):
 			nearest = enemy
-	if nearest == null or nearest.spawn_id == "" or fights_like_boss(nearest):
+	# Nobody on a deep floor keeps a grudge (PIX-643): the floor is gone by
+	# morning, and the gold with it.
+	if nearest == null or nearest.spawn_id == "" or fights_like_boss(nearest) or Depths.below(world.map.id) > 0:
 		return {}
 	return {"spawn": nearest.spawn_id, "kind": String(nearest.fighter["id"])}
 

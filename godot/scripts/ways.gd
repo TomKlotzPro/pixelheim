@@ -220,7 +220,11 @@ static func below(map_id: String) -> String:
 ## question on it with its answers: the stairs under a place the story knows
 ## say what's below before they ask.
 static func going_down(map: MapData, cell: Vector2i) -> Dictionary:
-	var place := place_of(map.portals.get(cell, {}))
+	var target: Dictionary = map.portals.get(cell, {})
+	var to := String(target.get("mapId", ""))
+	# A deep floor (PIX-643) says which, and what it forges: the lower stair
+	# leads to the deepest tier reached.
+	var place := Depths.floor_line(to) if Depths.below(to) > 0 else place_of(target)
 	var line := Text.t("Go down into %s?") % Text.mid(place)
 	match map.id:
 		"observatory":

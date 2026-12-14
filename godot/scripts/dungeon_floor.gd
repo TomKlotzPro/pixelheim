@@ -117,7 +117,8 @@ const NOWHERE := Vector2i(-1, -1)
 
 ## A region's floor (PIX-255): a cave of the region (`region`, its ground
 ## for packs, patches and loot), each foe now a pack at home where it stood
-## (`size` of them, spawns with ids of the map's, none within `clear` cells
+## (`size` of them, spawns with ids of the map's or of `spawnsAs`, a deep
+## floor's depth, PIX-643, none within `clear` cells
 ## of where a hero comes in), a stair down in the middle of the last room's
 ## east side when `down`, and the `setPiece` ({rows}: see depths.json) in
 ## the last room's lower half with a free ring round it, so it never closes
@@ -151,7 +152,7 @@ static func _regional(laid: Dictionary, spec: Dictionary) -> void:
 		var home := _open_near(map, foe["cell"], rooms[i + 1], keep_off, arrivals, int(spec.get("clear", 0)))
 		foe["cell"] = home
 		spawns.append({
-			"id": "%s_%d" % [map.id, i + 1], "mapId": map.id, "x": home.x, "y": home.y,
+			"id": "%s_%d" % [spec.get("spawnsAs", map.id), i + 1], "mapId": map.id, "x": home.x, "y": home.y,
 			"species": foe["id"], "size": int(encounters[i].get("size", 3)),
 		})
 	laid["spawns"] = spawns
