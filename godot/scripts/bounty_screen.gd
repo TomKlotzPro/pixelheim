@@ -2,8 +2,9 @@ class_name BountyScreen
 extends LedgerScreen
 ## areas: quest
 ## The bounty board on the square (PIX-156): the named monsters posted so far,
-## the wanted first, then the slain. The card tells the chosen one's tale,
-## where its lair is and what it pays; the lairs of the wanted are marked on
+## the wanted first, then the slain. The card tells the chosen one's tale
+## (a wanted one's ending on what its second act brings, PIX-624), where its
+## lair is and what it pays; the lairs of the wanted are marked on
 ## the map too. A new notice goes up as the relics come home, or as the
 ## town grows (Grandmother Gulp, once Pixelheim is a Town: PIX-257); the old
 ## mountain's floors posted some too, before they left play. The foe that
@@ -40,7 +41,12 @@ func _info() -> String:
 			return Text.t("No notices yet. The board waits for word from the wilds.")
 		return Text.t("No notices yet. The board waits for word from the wilds.\n\nThe first one goes up when %s.") % first
 	var slain: bool = chosen["id"] in GameState.progression.hunted
-	var lines: Array[String] = [(Text.t("Slain: %s") if slain else Text.t("Wanted: %s")) % chosen["name"], "", String(chosen["notice"]), ""]
+	var notice := String(chosen["notice"])
+	# What changes at half its health (PIX-624), while it is wanted.
+	var act: Dictionary = chosen.get("act", {})
+	if not slain and act.has("hint"):
+		notice += " " + String(act["hint"])
+	var lines: Array[String] = [(Text.t("Slain: %s") if slain else Text.t("Wanted: %s")) % chosen["name"], "", notice, ""]
 	lines.append(Text.t("Its lair: %s.") % chosen["where"])
 	lines.append("%s." % Hunts.reward_line(chosen))
 	if slain:
