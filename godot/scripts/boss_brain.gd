@@ -60,8 +60,9 @@ func _check_phase() -> void:
 	cooldown = minf(cooldown, 1.0)
 	# A boss may roar its own words where it fights (PIX-253 step 9: the
 	# Night of Bells' Fafnyr, over the square rather than his cave).
-	# Its words wait their turn (log_line, not log_now): always read (PIX-476).
-	world.messages.log_line(enemy.fighter.get("roars", pattern["roars"])[phase - 1])
+	# Its words show as it roars, ahead of what was said before, and are
+	# read: nothing of the moment cuts them (log_fight, PIX-476, PIX-633).
+	world.messages.log_fight(enemy.fighter.get("roars", pattern["roars"])[phase - 1])
 	# A new phase is roared (PIX-210), not bumped.
 	Sound.play("boss_phase")
 	world.camera_rig.shake(6.0, 0.5)

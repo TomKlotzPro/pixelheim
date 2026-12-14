@@ -36,10 +36,12 @@ func step_felled(h: Harness) -> void:
 	await h.get_tree().create_timer(1.8).timeout
 
 
-## The foe that keeps the hero's gold, felled outright where it stands.
+## The foe that keeps the hero's gold sees them and is felled outright
+## where it stands, a fight on (PIX-634: its gold-back line is said then).
 func step_settle(h: Harness) -> void:
 	for mob: Enemy in h.get_tree().get_nodes_in_group("mobs"):
 		if mob.fighter.has("grudge") and not mob.dying:
+			mob.notice()
 			mob.take_hit(99999, h.world.player.global_position)
 			break
 	await h.get_tree().create_timer(0.5).timeout

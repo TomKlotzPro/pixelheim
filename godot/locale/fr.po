@@ -2077,6 +2077,10 @@ msgid "A BOARD ON THE SQUARE: a notice board by the square lists what Pixelheim 
 msgstr "UN TABLEAU SUR LA PLACE : un tableau d'avis près de la place liste ce dont Pixelheim a besoin ; le maire Aldric parle désormais avant d'ouvrir ses registres"
 
 #: assets/data/changelog.json
+msgid "A Beyond the tree rank says what it does before you spend a point, and a row's answer goes when you choose another"
+msgstr "Un rang d'Au-delà de l'arbre dit ce qu'il fait avant que vous y mettiez un point, et la réponse d'une ligne disparaît quand vous en choisissez une autre"
+
+#: assets/data/changelog.json
 msgid "A CAT, A DOG AND TWO CHILDREN: Pixelheim has a cat that judges you, a dog that leans on you, and - once it's a village - Pip and Nell running about the square"
 msgstr "UN CHAT, UN CHIEN ET DEUX ENFANTS : Pixelheim a un chat qui vous juge, un chien qui s'appuie contre vous et - une fois devenu village - Pip et Nell qui courent sur la place"
 
@@ -2287,6 +2291,10 @@ msgstr "La chute d'un boss fait jaillir deux fois plus de pièces"
 #: assets/data/changelog.json
 msgid "A boss's health bar now goes away when it falls, however it falls"
 msgstr "La barre de vie d'un boss disparaît désormais quand il tombe, quelle que soit la façon dont il tombe"
+
+#: assets/data/changelog.json
+msgid "A boss's roar shows the moment its second act begins, and a fight's lines never follow you after a fall or onto another map"
+msgstr "Le rugissement d'un boss s'affiche dès que commence son second acte, et les lignes d'un combat ne vous suivent plus après une chute ni sur une autre carte"
 
 #: assets/data/changelog.json
 msgid "A brass spyglass stands by the bend on the mountain road: at night it shows the Reach below, every lit lamp glowing in its own colour with its healed land around it; by day there is only ash and roads to see"
@@ -2679,6 +2687,10 @@ msgstr "Un squelette tombe en un tas d'os et se relève une fois, à moins de fr
 #: assets/data/changelog.json
 msgid "A skill pressed just after a swing or another skill is kept and goes as soon as you can; if it can't, its slot flashes"
 msgstr "Une compétence pressée juste après un coup ou une autre compétence est gardée et part dès que possible ; sinon, sa case clignote"
+
+#: assets/data/changelog.json
+msgid "A skill's hint names the key it sits on now, even after you move it"
+msgstr "L'astuce d'une compétence nomme la touche où elle se trouve maintenant, même après l'avoir déplacée"
 
 #: assets/data/changelog.json
 msgid "A slain slime bursts into two small slimes; the Dire Wolf darts in to bite and runs back out, one of the pack at a time"
@@ -4703,6 +4715,10 @@ msgstr "Bien en vue de tous"
 #: assets/data/changelog.json
 msgid "In Saves from the title, E plays the hero at once, and the last one played is tagged as such"
 msgstr "Dans les sauvegardes depuis le titre, E lance le héros aussitôt, et le dernier joué est indiqué comme tel"
+
+#: assets/data/changelog.json
+msgid "In Their Moment"
+msgstr "À point nommé"
 
 #: assets/data/changelog.json
 msgid "In Their Own Words"
@@ -8497,6 +8513,10 @@ msgid "The woods are worked out once a session: going back into the Deepwood, or
 msgstr "Les bois ne sont plus calculés qu'une fois par session : retourner dans les Bois-Profonds, ou les voir apparaître à vos côtés, prend désormais deux fois moins de temps, et les villes comme le nord enneigé vont plus vite eux aussi"
 
 #: assets/data/changelog.json
+msgid "The workbench shows what each recipe needs and what is missing, sorted by trade, and says why when it can't craft"
+msgstr "L'établi montre ce qu'il faut pour chaque recette et ce qui manque, trié par métier, et dit pourquoi quand il ne peut pas fabriquer"
+
+#: assets/data/changelog.json
 msgid "The world got redrawn: mottled grass, real cobblestone roads, rippled sand, sunlit tree canopies, and water with depth, crests and foam where it meets the land"
 msgstr "Le monde a été redessiné : herbe mouchetée, vraies routes pavées, sable ridé, frondaisons ensoleillées, et une eau qui a de la profondeur, des crêtes et de l'écume là où elle rencontre la terre"
 
@@ -8627,6 +8647,10 @@ msgstr "Les infobulles et les barres de défilement portent désormais le parche
 #: assets/data/changelog.json
 msgid "Total defence has its own armour icon, apart from the defence stat's shield"
 msgstr "La défense totale a sa propre icône d'armure, distincte du bouclier de la caractéristique de défense"
+
+#: assets/data/changelog.json
+msgid "Total defence is called Armor, so it can't be mistaken for the DEF stat, and the attack shown is the same everywhere, rings included"
+msgstr "La défense totale s'appelle Armure, pour ne plus la confondre avec la caractéristique DEF, et l'attaque affichée est la même partout, bagues comprises"
 
 #: assets/data/changelog.json
 msgid "Town tours clear the screen like cutscenes, so their keys no longer sit on the clock, and walking back and forth over a line no longer leaves the last place's name hanging"
@@ -20665,10 +20689,6 @@ msgid "Made %s."
 msgstr "Fabriqué : %s."
 
 #: scripts/home_screen.gd
-msgid "Missing materials or skill."
-msgstr "Il manque des matériaux ou du savoir-faire."
-
-#: scripts/home_screen.gd
 msgid "Not possible right now."
 msgstr "Impossible pour l'instant."
 
@@ -22201,10 +22221,6 @@ msgid "forge"
 msgstr "forger"
 
 #: scripts/shop_screen.gd
-msgid "from %s"
-msgstr "avec %s"
-
-#: scripts/shop_screen.gd
 msgid "how many"
 msgstr "combien"
 
@@ -22449,6 +22465,10 @@ msgid "Music"
 msgstr "Musique"
 
 #: scripts/stat_block.gd
+msgid "Armor"
+msgstr "Armure"
+
+#: scripts/stat_block.gd
 msgid "Overloaded: chests stay shut"
 msgstr "Surchargé : coffres fermés"
 
@@ -22595,6 +22615,10 @@ msgstr "à la pêche (%s)"
 #: scripts/state/economy.gd
 msgid "every time"
 msgstr "à chaque fois"
+
+#: scripts/state/economy.gd
+msgid "from %s"
+msgstr "avec %s"
 
 #: scripts/state/economy.gd
 msgid "in a chest in %s"
@@ -22943,10 +22967,6 @@ msgstr "ATQ %d"
 #: scripts/state/skills.gd
 msgid "Attack with bows, daggers and DEX skills (Aimed Shot, Backstab)."
 msgstr "Attaque avec les arcs, les dagues et les compétences de DEX (Tir ajusté, Coup dans le dos)."
-
-#: scripts/state/skills.gd
-msgid "DEF %d"
-msgstr "DEF %d"
 
 #: scripts/state/skills.gd
 msgid "EN"

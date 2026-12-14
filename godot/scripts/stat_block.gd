@@ -16,13 +16,6 @@ const ROW := ["strength", "intelligence", "dexterity"]
 const GAP := 4
 
 
-## What a swing hits for, as the doll always said it: the weapon's stat
-## (worn grants in) and the weapon's damage, bare hands 2.
-static func attack(hero: HeroState, pack: InventoryState) -> int:
-	var weapon := HeroRules.weapon(pack)
-	return HeroRules.effective_stat(hero, pack, HeroRules.weapon_stat(pack)) + (HeroRules.gear_damage(weapon) if not weapon.is_empty() else 2)
-
-
 ## The whole block, `width` wide: the headline, the row, the weight.
 static func whole(hero: HeroState, pack: InventoryState, width: float) -> VBoxContainer:
 	var block := _column(GAP)
@@ -38,10 +31,11 @@ static func headline(hero: HeroState, pack: InventoryState) -> HBoxContainer:
 	var line := HBoxContainer.new()
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_theme_constant_override("separation", UiStyle.GAP)
-	line.add_child(_headline("attack", "ATK", attack(hero, pack)))
-	# Armour's own icon: the defence stat's shield is one share of it (the
-	# Stats sheet showed the two numbers under one shield).
-	line.add_child(_headline("armor", "DEF", HeroRules.total_defense(hero, pack)))
+	line.add_child(_headline("attack", "ATK", HeroRules.attack(hero, pack)))
+	# Armour's own icon and word: the defence stat's shield and DEF are one
+	# share of it (the Stats sheet showed the two numbers under one shield,
+	# then under one name, PIX-629).
+	line.add_child(_headline("armor", "Armor", HeroRules.total_defense(hero, pack)))
 	return line
 
 

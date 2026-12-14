@@ -59,7 +59,7 @@ class StubHud extends Hud:
 ## What a howl asks of the world besides: its line, the ground and the
 ## wolves it calls.
 class StubMessages extends Messages:
-	func log_line(_line: String) -> void:
+	func log_fight(_line: String) -> void:
 		pass
 
 	var said: Array[String] = []
