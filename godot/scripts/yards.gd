@@ -244,9 +244,11 @@ const MARKET := [
 	{"tile": CLOTH[1], "cell": Vector2i(30, 24), "on": Vector2i(10, -7), "age": 3},
 	{"tile": CLOTH[2], "cell": Vector2i(30, 24), "on": Vector2i(17, -9), "age": 3},
 	{"tile": JUG, "cell": Vector2i(51, 27), "age": 4},
-	{"art": "handcart", "cell": Vector2i(50, 24), "age": 4},
-	{"tile": FLOUR, "cell": Vector2i(50, 24), "on": Vector2i(2, -6), "age": 4},
-	{"art": "fish_crate", "cell": Vector2i(50, 24), "on": Vector2i(11, -5), "age": 4},
+	# On cells of its own beside the blue stall, its shafts out east (PIX-639:
+	# parked under the red stall, it stood over its counter).
+	{"art": "handcart", "cell": Vector2i(52, 27), "age": 4},
+	{"tile": FLOUR, "cell": Vector2i(52, 27), "on": Vector2i(2, -6), "age": 4},
+	{"art": "fish_crate", "cell": Vector2i(52, 27), "on": Vector2i(11, -5), "age": 4},
 	{"art": "stall_gold", "cell": Vector2i(37, 30), "age": 4},
 	{"tile": HAM, "cell": Vector2i(37, 30), "on": Vector2i(0, -4), "age": 4},
 	{"tile": ROAST, "cell": Vector2i(37, 30), "on": Vector2i(16, -5), "age": 4},

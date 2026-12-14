@@ -121,7 +121,16 @@ func test_the_market_fills_with_each_age() -> void:
 	for trade: Variant in [Yards.BASKET, Yards.LOAF, Yards.CLOTH[0], Yards.HAM, Yards.OPEN_BOOK, Yards.JUG, "fish_crate"]:
 		assert_has(city, trade, "the City sells %s" % trade)
 	var cart: Vector2i = Yards.MARKET.filter(func(entry: Dictionary) -> bool: return entry.get("art", "") == "handcart")[0]["cell"]
-	assert_true(Yards.MARKET.any(func(entry: Dictionary) -> bool: return String(entry.get("art", "")).begins_with("stall_") and (entry["cell"] - cart).length() <= 1.0), "the cart stands by the stalls")
+	var standing := Yards.MARKET.filter(func(entry: Dictionary) -> bool: return String(entry.get("art", "")).begins_with("stall_"))
+	assert_true(standing.any(func(entry: Dictionary) -> bool:
+		var off: Vector2i = entry["cell"] + Vector2i.RIGHT - cart
+		return maxi(absi(off.x), absi(off.y)) <= 1), "the cart stands by the stalls")
+	# On cells of its own, never before a stall's counter (PIX-639: parked
+	# under the red stall, it stood over its front).
+	for entry: Dictionary in standing:
+		for x in 2:
+			for y in range(0, 2):
+				assert_false(entry["cell"] + Vector2i(x, y) in [cart, cart + Vector2i.RIGHT], "the cart clear of the stall at %s" % entry["cell"])
 
 
 ## The trades' signs stand by their doors and the planters along Upper
