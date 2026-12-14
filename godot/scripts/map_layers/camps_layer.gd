@@ -29,8 +29,8 @@ const CAMP_LIGHT := 72.0
 ## How many of a camp's fire's coals breathe (shaders/fire_coals.gdshader):
 ## its bed is a few pixels, a burning house's floor a few cells.
 const CAMP_COALS := 0.6
-## The cells round a camp's fire that grow no tree (MapView.bare): those
-## whose crown would rise over it, beside and below.
+## The cells round a camp's fire that grow no field decor (by_fire): those
+## whose tree's crown would rise over it, beside and below.
 const FIRE_CLEARING := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i(-1, 1), Vector2i.DOWN, Vector2i(1, 1)]
 ## The pack's own square (its home and the cells beside it), and how far
 ## from its home a camp's pieces lie (Gathering.CAMP_REACH keeps the wild
@@ -450,6 +450,16 @@ static func by_water(map: MapData, cell: Vector2i) -> bool:
 static func by_rim(map: MapData, cell: Vector2i) -> bool:
 	for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN, Vector2i(-1, 1), Vector2i(1, 1)]:
 		if map.tile_at(cell + step) == "mountain":
+			return true
+	return false
+
+
+## Whether `cell` is in the clearing round one of `camps`' fires
+## (FIRE_CLEARING; PIX-639: a pine's crown hid half the Deepwood trolls'
+## fire). Only the field's decor keeps off it: the mines' rails may run there.
+static func by_fire(camps: Dictionary, cell: Vector2i) -> bool:
+	for side: Vector2i in FIRE_CLEARING:
+		if String(camps.get(cell - side, {}).get("kind", "")) == "fire":
 			return true
 	return false
 

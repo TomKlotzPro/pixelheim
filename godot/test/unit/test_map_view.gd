@@ -153,7 +153,7 @@ func test_packs_camp_beside_their_homes() -> void:
 			# hid half the Deepwood trolls').
 			assert_false(CampsLayer.by_rim(map, fire), "%s's fire at %s: off the rim" % [who, fire])
 			for side: Vector2i in CampsLayer.FIRE_CLEARING:
-				assert_true(view.bare.has(fire + side), "%s: no tree at %s over its fire" % [who, fire + side])
+				assert_true(CampsLayer.by_fire(view.camps, fire + side), "%s: no tree at %s over its fire (test_field_decor)" % [who, fire + side])
 			# Nor by a house (PIX-589's review: Saltmere's captain's fire stood
 			# on the row over one, on its roof, the log across its chimney).
 			for house: Dictionary in houses:

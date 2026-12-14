@@ -593,7 +593,7 @@ func _letters() -> void:
 		# The Chancellor's letter rides in the pack till Maren has it (PIX-434):
 		# "nothing" was untrue with it listed there.
 		var empty := Text.t("Only the Chancellor's letter so far, and it isn't yours to read.") if GameState.pack.items.has("chancellors_letter") else Text.t("Nothing in your satchel yet but the dust of the road.")
-		list.add_child(Layout.wrapped(UiStyle.label(empty, 16, UiStyle.FADED), TEXT_WIDTH))
+		list.add_child(Layout.wrapped(UiStyle.label(empty, 16, UiStyle.FADED), TEXT_WIDTH - BAR))
 	else:
 		var delivered := satchel.filter(func(carried: Dictionary) -> bool: return carried["delivered"]).size()
 		# The fifth Maren keeps is listed, so it's counted (PIX-614: "2 of 4"
@@ -670,10 +670,10 @@ func _post() -> void:
 	elif post.taken >= GameState.posting.today():
 		box_line = Text.t("You've taken today's post. The box fills again in the morning.")
 	list.add_child(UiStyle.strong("The Pixelheim Post", 18, UiStyle.LAMP))
-	list.add_child(Layout.wrapped(UiStyle.label(box_line, 14, UiStyle.FADED), TEXT_WIDTH))
+	list.add_child(Layout.wrapped(UiStyle.label(box_line, 14, UiStyle.FADED), TEXT_WIDTH - BAR))
 	list.add_child(UiStyle.strong("In your satchel", 18, UiStyle.LAMP))
 	if post.bag.is_empty():
-		list.add_child(Layout.wrapped(UiStyle.label("Nothing to deliver just now.", 14, UiStyle.FADED), TEXT_WIDTH))
+		list.add_child(Layout.wrapped(UiStyle.label("Nothing to deliver just now.", 14, UiStyle.FADED), TEXT_WIDTH - BAR))
 	for id: String in post.bag:
 		_post_card(list, Post.piece(id), false)
 	if post.delivered.is_empty():
