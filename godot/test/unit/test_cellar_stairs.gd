@@ -26,7 +26,7 @@ func _as_entered(map_id: String) -> MapData:
 	var map := MapData.load_by_id(map_id)
 	if PunyInterior.is_room(map_id):
 		var plan := PunyInterior.plan(map.id, map.grid)
-		var dressed := PunyInterior.furnish(map.id, map.grid, PunyInterior.reserved(map, []))
+		var dressed := PunyInterior.furnish(map.id, map.grid, PunyInterior.reserved(map))
 		for cell: Vector2i in plan["blocked"] + dressed["blocked"]:
 			map.grid[cell] = "wall"
 	return map
@@ -143,7 +143,7 @@ func test_the_stairwell_is_drawn_and_the_way_to_it_kept_clear() -> void:
 		for step: Vector2i in PunyInterior.STAIRWELL_RING:
 			assert_eq(plan["floor"].get(down + step), PunyInterior.STAIRWELL_RING[step], "%s: the carpet round the stairwell at %s" % [room.id, down + step])
 		assert_false(plan["blocked"].has(down))
-		var dressed := PunyInterior.furnish(room.id, room.grid, PunyInterior.reserved(room, []))
+		var dressed := PunyInterior.furnish(room.id, room.grid, PunyInterior.reserved(room))
 		assert_eq(dressed["skipped"], [], "%s: every piece fits" % room.id)
 		for dy in [-1, 0, 1, 2]:
 			for dx in [-1, 0, 1]:
@@ -159,7 +159,7 @@ func test_the_captains_table_and_lianes_desk_keep_a_spot_clear() -> void:
 		var room := MapData.load_by_id(room_id)
 		var layout: Dictionary = PunyInterior.interiors()["rooms"][room_id]
 		var spot := Vector2i(int(layout["spot"][0]), int(layout["spot"][1]))
-		var dressed := PunyInterior.furnish(room_id, room.grid, PunyInterior.reserved(room, []))
+		var dressed := PunyInterior.furnish(room_id, room.grid, PunyInterior.reserved(room))
 		assert_true(dressed["objects"].has(spot), "%s: the spot at %s is on the table" % [room_id, spot])
 		assert_false(dressed["tops"].has(spot), "%s: nothing on it" % room_id)
 		assert_false(dressed["lifted"].has(spot), "%s: nothing over it" % room_id)

@@ -1536,6 +1536,8 @@ fit-pack-heavy-en | --map town --level 12 inventory heavy overflow --lang en | o
 fit-pack-heavy-large | --map town --level 12 large inventory heavy overflow --lang fr | open=inventory_screen overflow=0 carry=\d+/\d+ over | screen lang
 fit-pack-heavy-large-en | --map town --level 12 large inventory heavy overflow --lang en | open=inventory_screen overflow=0 carry=\d+/\d+ over | screen lang
 pack-carry | --map town inventory | open=inventory_screen carry=25/90 | screen
+fit-pack-craft-large | --map town large inventory --tab craft --keys s,s overflow --lang fr | open=inventory_screen overflow=0 | screen lang
+fit-pack-craft-large-en | --map town large inventory --tab craft --keys s,s overflow --lang en | open=inventory_screen overflow=0 | screen lang
 # A pack whose first row's description runs past three lines of the big
 # type (the frostweave boots, in French: its page keys join the footer,
 # which must still fit; English says it in three, so nothing pages there);
@@ -1586,6 +1588,3 @@ fit-salvage-long | --load res://test/fixtures/frostweave_mage.json --map town_sm
 fit-hall-holdings | --load res://test/fixtures/frostweave_mage.json --map town_hall hall --own town_shop,town_smith overflow --lang fr | open=town_hall_screen overflow=0 | screen lang town save
 fit-workbench | --map town_house home --mode workbench overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
 fit-trophies | --map town_house home --mode trophies overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
-# PIX-614: Furnish's page stood empty and its footer offered "PgUp PgDn
-# read": the piece and the house on its page, and no read keys.
-fit-furnish | --map town_house home --mode furniture overflow --lang fr | open=home_screen overflow=0 reading= | screen lang rooms

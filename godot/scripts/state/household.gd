@@ -2,10 +2,11 @@ class_name Household
 extends RefCounted
 ## areas: town rooms +town-age* +town_house*
 ## The hero's house (PIX-261, out of game_state.gd): the deed and its
-## upgrades, the storage barrel, the trophy shelf, the furniture and what it
-## adds, the manor's nook, and what E does to each fixture. It holds nothing
-## of its own: the house lives in GameState's settlement, reached through
-## `owner`.
+## upgrades, the storage barrel, the trophy shelf, the improvements Odo sells
+## and what they add (PIX-628: a corner of the house redone, in place of the
+## furniture once placed piece by piece), the manor's nook, and what E does
+## to each fixture. It holds nothing of its own: the house lives in
+## GameState's settlement, reached through `owner`.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 
@@ -39,32 +40,15 @@ func buy_house() -> String:
 
 
 ## BUY_HOUSE_UPGRADE at Odo's counter: Cottage, then Manor. The new interior
-## is served the next time the hero walks in.
+## is served the next time the hero walks in, its improvements laid in it.
 func buy_house_upgrade() -> String:
 	var next := Town.next_house_tier(owns_house(), int(owner.settlement.house.get("tier", 1)))
 	if next.is_empty() or owner.trade.active_shop() != "odo" or owner.pack.gold < int(next["cost"]):
 		return ""
 	owner.pack.gold -= int(next["cost"])
 	owner.settlement.house["tier"] = next["tier"]
-	# What stood where the new house puts a fixture (or the doorway) comes
-	# back to the pack (PIX-179), and so does what stood where a fixture
-	# reaches beyond its own tile: the hearth's top, a bed's foot (PIX-237).
-	var rooms := MapData.load_by_id("town_house" if int(next["tier"]) <= 1 else "town_house@%d" % int(next["tier"]))
-	var reach: Dictionary = PunyInterior.plan(rooms.id, rooms.grid)["over"]
-	var stays := func(piece: Dictionary) -> bool:
-		var cell := Vector2i(int(piece["x"]), int(piece["y"]))
-		return rooms.tile_at(cell) == "floor" and not reach.has(cell) and cell != Vector2i(8, 8)
-	var moved := 0
-	for piece: Dictionary in furniture():
-		if not stays.call(piece):
-			owner.pack.add_item(piece["itemId"])
-			moved += 1
-	owner.settlement.house["furniture"] = furniture().filter(stays)
 	owner.pack_changed()
-	var line := Text.t("The %s deed is signed. Your house grew while you were out.") % String(next["name"])
-	if moved > 0:
-		line += Text.t(" %d piece%s of furniture had to move: it's back in your pack.") % [moved, Text.s(moved)]
-	return line
+	return Text.t("The %s deed is signed. Your house grew while you were out.") % String(next["name"])
 
 
 ## The storage barrel (STORE_ITEM / TAKE_ITEM): stacks move between pack and home.
@@ -135,74 +119,118 @@ func combine_potions(item_id: String) -> String:
 	return ""
 
 
-func furniture() -> Array:
-	return owner.settlement.house.get("furniture", [])
+## The improvements bought (PIX-628): {id: the step reached}.
+func improvements() -> Dictionary:
+	return owner.settlement.house.get("improvements", {})
 
 
-## What the furniture placed at home adds to `kind` (PIX-179): each kind of
-## piece counts once, wherever it stands.
+## The step improvement `id` has reached, 0 for none.
+func improved(id: String) -> int:
+	return int(improvements().get(id, 0))
+
+
+## What Odo sells next of improvement `id`, {} once it is whole.
+func next_step(id: String) -> Dictionary:
+	return Town.improvement_step(id, improved(id) + 1)
+
+
+## Why Odo can't sell the next step of `id`, "" when he can: no house, the
+## corner whole, or a bigger house needed first. Gold is the counter's to say.
+func refusal(id: String) -> String:
+	var step := next_step(id)
+	if not owns_house():
+		return Text.t("You need a house to improve first.")
+	if step.is_empty():
+		return Text.t("Done: there's nothing more to add there.")
+	if int(step["tier"]) > Town.house_tier(true, int(owner.settlement.house.get("tier", 1))):
+		return Text.t("That needs a bigger house first: %s. Odo sells that deed too.") % Town.house_tier_name(int(step["tier"]))
+	return ""
+
+
+## Bought at Odo's counter (PIX-628): the next step of `id`, laid in the
+## house the next time the hero walks in, where it shows itself once
+## (`unseen`). The village hears of it: the deed `house`, of `improved`.
+func buy_improvement(id: String) -> String:
+	var step := next_step(id)
+	if owner.trade.active_shop() != "odo" or refusal(id) != "" or owner.pack.gold < int(step["cost"]):
+		return ""
+	owner.pack.gold -= int(step["cost"])
+	var done := improvements().duplicate()
+	done[id] = int(step["step"])
+	owner.settlement.house["improvements"] = done
+	var unseen_ids := unseen().duplicate()
+	if id not in unseen_ids:
+		unseen_ids.append(id)
+	owner.settlement.house["unseen"] = unseen_ids
+	owner.last_deed = {"kind": "house", "of": "improved", "improvement": String(step["name"])}
+	owner.pack_changed()
+	owner.save_now()
+	return Text.t("%s, bought. It's in place the next time you walk in.") % String(step["name"])
+
+
+## The improvements bought since the hero was last home, shown once as they
+## walk in (World.enter_house), then forgotten (`seen_all`).
+func unseen() -> Array:
+	return owner.settlement.house.get("unseen", [])
+
+
+func seen_all() -> void:
+	if owner.settlement.house.has("unseen"):
+		owner.settlement.house.erase("unseen")
+		owner.mark_dirty()
+
+
+## What the improvements add to `kind` (PIX-179, PIX-628): each its step's
+## whole bonus (Town.improvement_step's `buff`).
 func home_buff(kind: String) -> float:
 	if not owns_house():
 		return 0.0
-	var seen := {}
 	var total := 0.0
-	for piece: Dictionary in furniture():
-		if seen.has(piece["itemId"]):
-			continue
-		seen[piece["itemId"]] = true
-		total += float(Catalog.item(piece["itemId"]).get("homeBuff", {}).get(kind, 0.0))
+	for id: String in improvements():
+		total += float(Town.improvement_step(id, improved(id)).get("buff", {}).get(kind, 0.0))
 	return total
 
 
-func furniture_at(cell: Vector2i) -> Dictionary:
-	for piece: Dictionary in furniture():
-		if piece["x"] == cell.x and piece["y"] == cell.y:
-			return piece
-	return {}
+## The weapons the hero owns, best first by damage, each kind once (the
+## weapon rack shows them, PIX-628): item ids, `count` at most.
+func best_weapons(count: int) -> Array[String]:
+	var pieces: Array = owner.pack.gear.filter(func(piece: Dictionary) -> bool:
+		return String(Catalog.item(String(piece["itemId"])).get("slot", "")) == "weapon")
+	pieces.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _hits(a) > _hits(b))
+	var out: Array[String] = []
+	for piece: Dictionary in pieces:
+		var id := String(piece["itemId"])
+		if id not in out and out.size() < count:
+			out.append(id)
+	return out
 
 
-## PLACE_FURNITURE on open floor in the house, one piece per tile.
-func place_furniture(item_id: String, cell: Vector2i, tile: String) -> String:
-	if owner.world.map_id != "town_house" or owner.pack.items.get(item_id, 0) <= 0:
-		return ""
-	if Catalog.item(item_id).get("category", "") != "furniture":
-		return ""
-	if tile != "floor":
-		return Text.t("It needs open floor. Face a free tile and try again.")
-	if not furniture_at(cell).is_empty():
-		return Text.t("Something already stands there.")
-	if cell == Vector2i(8, 8):
-		return Text.t("Not in the doorway: you'd trip over it coming home.")
-	owner.pack.remove_item(item_id)
-	owner.settlement.house["furniture"] = furniture() + [{"itemId": item_id, "x": cell.x, "y": cell.y}]
-	owner.pack_changed()
-	return Controls.say(Text.t("%s placed. Press {key:interact} to take it back.") % Catalog.item_name(item_id))
+static func _hits(piece: Dictionary) -> int:
+	return int(Catalog.item(String(piece["itemId"])).get("damage", 0)) + int(piece.get("bonus", 0))
 
 
 ## What E does to a home tile (handleHouseInteract): returns {text, panel}.
-## Placed furniture comes back with a touch; every fixture answers.
-func house_interact(cell: Vector2i, tile: String) -> Dictionary:
+## Every fixture answers.
+func house_interact(_cell: Vector2i, tile: String) -> Dictionary:
 	if owner.world.map_id != "town_house":
 		return {}
-	var placed := furniture_at(cell)
-	if not placed.is_empty():
-		owner.settlement.house["furniture"] = furniture().filter(func(piece: Dictionary) -> bool: return piece != placed)
-		owner.pack.add_item(placed["itemId"])
-		owner.pack_changed()
-		return {"text": Text.t("%s back in the pack.") % Catalog.item_name(placed["itemId"])}
 	match tile:
 		"bed":
 			owner.make_whole()
-			# Well rested (PIX-179): more XP for the next fights, longer with the bench.
+			# Well rested (PIX-179): more XP for the next fights, longer in a better bed.
 			var fights := int(Town.rested_terms("fights")) + roundi(home_buff("rested"))
 			owner.settlement.house["rested"] = fights
 			owner.pack_changed()
 			# A night in your own bed, till morning (PIX-246), saved as the
 			# hero wakes (PIX-302 step 4).
 			owner.upkeep.sleep_till_morning()
+			var meal := _warm_meal()
 			owner.save_now(owner.SLEPT)
-			return {"text": Text.t("You sleep in your own bed till dawn. Fully restored, and well rested: +%d%% XP for your next %d fights.") % [
-				roundi(float(Town.rested_terms("xp")) * 100), fights], "slept": true}
+			var text := Text.t("You sleep in your own bed till dawn. Fully restored, and well rested: +%d%% XP for your next %d fights.") % [
+				roundi(float(Town.rested_terms("xp")) * 100), fights]
+			if meal != "":
+				text += " " + Text.t("A warm %s waits on the hearth, for the road.") % Catalog.item_name(meal)
+			return {"text": text, "slept": true}
 		"barrel":
 			return {"panel": "storage"}
 		"shelf":
@@ -230,8 +258,16 @@ func house_interact(cell: Vector2i, tile: String) -> Dictionary:
 			]}
 		"cauldron":
 			return {"panel": "nook"}
-		"floor":
-			for item_id: String in owner.pack.items:
-				if Catalog.item(item_id).get("category", "") == "furniture":
-					return {"panel": "furniture"}
 	return {}
+
+
+## A warm meal at dawn (PIX-628): the hearth's kitchen leaves its `meal` in
+## the pack of a hero waking at home without one, so a night's sleep is no
+## stew to sell; its id, else "".
+func _warm_meal() -> String:
+	var meal := String(Town.improvement_step("hearth", improved("hearth")).get("meal", ""))
+	if meal == "" or int(owner.pack.items.get(meal, 0)) > 0:
+		return ""
+	owner.pack.add_item(meal)
+	owner.pack_changed()
+	return meal

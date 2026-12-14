@@ -115,9 +115,14 @@ func step_inventory() -> void:
 		var over := ceili(Skills.carry_capacity(GameState.hero, GameState.pack) * 1.4) - GameState.pack.carried_weight()
 		GameState.pack.add_item("wolf_pelt", ceili(over / 3.0))
 	world.open_inventory()
-	# `--tab N` opens another tab (7 is Craft).
+	# `--tab <name>` opens another tab by its key (craft, potions...): by name,
+	# so a tab removed later fails the flow instead of wrapping it to All.
 	if flags.has("--tab"):
-		(world.get_children().filter(func(node: Node) -> bool: return node is InventoryScreen)[-1] as InventoryScreen)._switch(int(flags.value("--tab")))
+		var index := InventoryScreen.TABS.map(func(tab: Array) -> Variant: return tab[0]).find(flags.value("--tab"))
+		if index < 0:
+			push_error("--tab: the pack has no tab %s (InventoryScreen.TABS)" % flags.value("--tab"))
+		else:
+			(world.get_children().filter(func(node: Node) -> bool: return node is InventoryScreen)[-1] as InventoryScreen)._switch(index)
 	await h.get_tree().create_timer(0.3).timeout
 
 
@@ -184,9 +189,9 @@ func step_shop() -> void:
 
 
 func step_home() -> void:
-	# Pair with `--map town_house`; `--mode storage|workbench|trophies|nook|furniture`.
+	# Pair with `--map town_house`; `--mode storage|workbench|trophies|nook`.
 	GameState.settlement.house["owned"] = true
-	GameState.pack.items.merge({"furn_plant": 1, "furn_rug": 1, "potion_hp": 4, "gem": 1})
+	GameState.pack.items.merge({"potion_hp": 4, "gem": 1})
 	var screen := preload("res://scripts/home_screen.gd").new()
 	screen.mode = flags.value("--mode", "storage")
 	world.add_child(screen)

@@ -87,6 +87,7 @@ scanlines |  | with pause or options: the scanlines on
 inventory |  | the pack, worth reading: a fine sword, armour and a ring worn, potions | inventory | 360
 heavy |  | with inventory: wolf pelts piled in until the pack weighs a good third over what the hero can carry (PIX-626: the doll's weight bar red, overloaded)
 --tab | <n|name> | the tab the opened screen shows: inventory and shop by number, journal by name (quests, letters, post, book, feats)
+--tab | <n|name> | the tab the opened screen shows: shop by number; inventory by name (all, weapons, apparel, potions, food, misc, craft) and journal by name (quests, letters, post, book, feats)
 codex |  | the codex, a record to read | codex | 370
 bestiary |  | with codex: its bestiary
 quest |  | the elder's conversation closes: Maren's tin opened, its letters and her quest taken (PIX-253) | quest | 380
@@ -99,7 +100,7 @@ dockmenu |  | the dock's menu of screens, open | dockmenu | 420
 lineup |  | every hero role, everyone who talks (by name) and every monster sheet, walking down then right, the HUD put away | lineup | 430
 shop |  | the keeper's counter, 500g in hand and a pack to sell: 3 pelts, 10 herbs and 2 old boots (with --map town_shop, town_smith or town_alchemist; PIX-336) | shop | 440
 home |  | the house's fixtures (with --map town_house) | home | 450
---mode | <mode> | with home: storage, workbench, trophies, nook or furniture
+--mode | <mode> | with home: storage, workbench, trophies or nook
 hall |  | the town ledger, 20000g in hand | hall | 460
 bank |  | Mirelle's bank, 20000g in hand | bank | 470
 --own | <map ids> | with hall or bank: deeds held, four days of rent waiting (PIX-178)
