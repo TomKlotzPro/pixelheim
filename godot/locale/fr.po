@@ -7293,6 +7293,10 @@ msgid "The Cartographer"
 msgstr "Le Cartographe"
 
 #: assets/data/changelog.json
+msgid "The City's inlaid line from the hall's door now reaches the door instead of stopping as a dark arch in the sandstone"
+msgstr "La ligne incrustée qui part de la porte de l'hôtel de ville atteint désormais la porte, au lieu de s'arrêter en arche sombre dans le grès"
+
+#: assets/data/changelog.json
 msgid "The City's showpieces earn their price: the Aegis of the Ash turns the first blow of every fight, the Everflask fills itself again while you sleep, and the King's Signet adds a tenth to the gold you earn"
 msgstr "Les trésors de la cité valent leur prix : l'Égide des Cendres pare le premier coup de chaque combat, la Flasque éternelle se remplit pendant votre sommeil, et la Chevalière du roi ajoute un dixième à l'or que vous gagnez"
 
@@ -7791,6 +7795,10 @@ msgstr "Les vaincus gisent d'un seul tenant : un héros portant le casque d'un
 #: assets/data/changelog.json
 msgid "The farm animals have bodies now: the hero bumps into them instead of walking through, they never wander into him, and one he stands facing steps out of his way, even asleep, so none can ever shut him in"
 msgstr "Les animaux ont désormais un corps : le héros s'y heurte au lieu de passer au travers, ils ne viennent jamais se jeter dans ses jambes, et celui qu'il regarde en face s'écarte de son chemin, même endormi ; aucun ne peut donc l'enfermer"
+
+#: assets/data/changelog.json
+msgid "The festival's two tents stand whole at the square's top corners, a teal one and a red one, instead of roof gables cut off by the paving"
+msgstr "Les deux tentes de la fête se dressent entières aux coins du haut de la place, une bleu-vert et une rouge, au lieu de pignons de toit coupés par le pavage"
 
 #: assets/data/changelog.json
 msgid "The fights last longer but are no deadlier, and each wanted monster's notice says what it does at half health"
@@ -8979,6 +8987,10 @@ msgstr "Qui a du travail"
 #: assets/data/changelog.json
 msgid "Whole Lines"
 msgstr "Lignes entières"
+
+#: assets/data/changelog.json
+msgid "Whole Tents"
+msgstr "Tentes entières"
 
 #: assets/data/changelog.json
 msgid "Win wild battles to forage: herbs in the forest, reeds in the marsh, ember shards in the ash"

@@ -91,14 +91,17 @@ func test_the_traffic_wears_the_busiest_streets_by_age() -> void:
 ## The square laid by a mason (PIX-522): from the Town a border course of
 ## setts on its outer ring and nowhere else, the flags inside; in the City a
 ## rosette of basket weave round the fountain and a line of it one cell wide
-## from each way in that meets the square square-on: the hall's door and the
-## west street (the review: the lines from the sides led nowhere, the east
-## one at grass and stalls), the sandstone between. No brick mat: nothing on
-## the square but its flags, its border and its inlay.
+## from the hall's door, through the border course from the door's step
+## (Tom, 2026-12-14: a cell long between the border and the rosette, it was
+## an arch in the sandstone; the review: the lines from the sides led
+## nowhere, the east one at grass and stalls, the west one lopsided), the
+## sandstone between. No brick mat: nothing on the square but its flags, its
+## border and its inlay.
 func test_the_square_has_a_border_and_an_inlay() -> void:
 	var grid := _town()
 	var square := Rect2i(32, 20, 17, 9)
 	var ring := func(cell: Vector2i) -> bool: return not square.grow(-1).has_point(cell)
+	var step := Vector2i(40, 20)
 	for tier in range(Town.MAX_TIER + 1):
 		var paved := Streets.plan("town", grid, tier)
 		for y in range(square.position.y, square.end.y):
@@ -108,12 +111,12 @@ func test_the_square_has_a_border_and_an_inlay() -> void:
 					continue
 				var look: String = paved[cell]
 				if ring.call(cell):
-					assert_eq(look, "setts", "age %d: the border course at %s" % [tier, cell])
+					assert_eq(look, "basket" if tier == 4 and cell == step else "setts", "age %d: the border course at %s" % [tier, cell])
 				else:
 					assert_has(["mossy", "sandstone", "basket"] if tier == 4 else ["mossy"], look, "age %d: inside the border at %s" % [tier, cell])
 		assert_false(paved.values().has("basket") and tier < 4, "age %d lays no inlay before the City" % tier)
 	var city := Streets.plan("town", grid, Town.MAX_TIER)
-	for cell: Vector2i in [Vector2i(40, 21), Vector2i(38, 22), Vector2i(43, 27)]:
+	for cell: Vector2i in [step, Vector2i(40, 21), Vector2i(38, 22), Vector2i(43, 27)]:
 		assert_eq(city.get(cell), "basket", "the inlay at %s" % cell)
 	for cell: Vector2i in [Vector2i(39, 21), Vector2i(33, 25), Vector2i(33, 27), Vector2i(37, 25)]:
 		assert_eq(city.get(cell), "sandstone", "sandstone beside the inlay at %s" % cell)
@@ -125,7 +128,8 @@ func test_the_square_has_a_border_and_an_inlay() -> void:
 	assert_eq(Streets.mask(city, mouth) & 64, 64, "the setts run on into the west street's cobbles")
 	assert_eq(Streets.mask(city, mouth) & 4, 0, "and round off against the line in from it")
 	assert_eq(Streets.mask(city, Vector2i(33, 22)), Streets.FULL, "the sandstone whole up to the border")
-	assert_eq(Streets.mask(city, Vector2i(40, 21)), 16, "the line from the hall's door joins the rosette below, rounded off against the setts and the sandstone")
+	assert_eq(Streets.mask(city, step), 16, "the line from the hall's door starts at its step, rounded off under the door and against the setts")
+	assert_eq(Streets.mask(city, Vector2i(40, 21)), 1 | 16, "and runs on into the rosette below")
 
 
 ## The fountain stands on its paving, centred (PIX-364). The grid marks one

@@ -70,7 +70,7 @@ static func see_through(sprite: Sprite2D) -> void:
 ## on the burnt square and Mabel's at Greyhold) down to the wares in its
 ## doorway, they and the stitches either side held still (an edge pixel of
 ## a part is drawn again as it moves); Shade's one-tile tent (Iva's on the
-## Night of Bells, a festival's stalls) round its door; the rack's two nets
+## Night of Bells) round its door; the rack's two nets
 ## under its rail, each on its own, its posts held.
 const SWAY_REEDS := {"see": true, "reach": 2.0, "span": 20.0}
 const SWAY_WASH := {"hung": true, "reach": 1.5, "span": 5.0, "part": Rect2(0, 5, 256, 11)}

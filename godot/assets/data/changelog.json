@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.436.0",
+      "date": "2026-12-14",
+      "codename": "Whole Tents",
+      "notes": [
+        "The festival's two tents stand whole at the square's top corners, a teal one and a red one, instead of roof gables cut off by the paving",
+        "The City's inlaid line from the hall's door now reaches the door instead of stopping as a dark arch in the sandstone"
+      ]
+    },
+    {
       "version": "0.435.0",
       "date": "2026-12-14",
       "codename": "Second Wind",
