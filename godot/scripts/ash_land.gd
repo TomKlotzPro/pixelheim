@@ -12,7 +12,8 @@ class_name AshLand
 ##   the ash and the ridge along it burn and a ridge by green land doesn't.
 ##   On the Reach's plane the burn is read ACROSS cells past the map's lines
 ##   too (PIX-602), so it crosses a line as it crosses the rock inside a map.
-##   Burnt rock is toned as burnt rock (PunyTerrain.TINTS), no pines crown
+##   Its line with the green rock bends and runs straight for STRAIGHT cells
+##   at the most (`Burning.bend`, `fray`, PIX-636). Burnt rock is toned as burnt rock (PunyTerrain.TINTS), no pines crown
 ##   it (KeptGround) and dead trees stand on it in place of the pines the
 ##   field grew there (`snag`, AshArt's drawings);
 ## - Blackiron's outcrops are worked (`workings`): timber shoring at their
@@ -47,6 +48,21 @@ const HELD_BACK := 4
 ## past the edge is looked up in the plane (5-6 us): at 6 cells a map's
 ## burn takes some 10 ms more, in its slices (the Reach's 16 ms for 5).
 const ACROSS := 6
+## How many cells the line between green and burnt rock runs straight at
+## the most, as a meadow patch's side (OpenGround.STRAIGHT; PIX-636: the
+## pines behind the mountain's gate stood on a block, its west side ruled
+## down six rows against the ash; the hold-back wanders the line where two
+## fronts meet, not round the gate's lone door, which cools the rock about
+## it).
+const STRAIGHT := 3
+## Before that the line bends, as the snow's edge does (PunyTerrain.SNOW_BENDS,
+## PIX-598): a slow noise over the plane, a bend every BEND_CELLS cells, lets
+## the green go a cell where it rises past BAY (two past DEEP_BAY) and grows
+## it a cell into the burnt where it falls under SPUR.
+const BEND_CELLS := 3.0
+const BAY := 0.58
+const DEEP_BAY := 0.7
+const SPUR := 0.4
 
 ## Each map's workings: the rock face (an outcrop's bottom row, open ground
 ## below it) and the rails laid from its foot, as the corners of a line;
@@ -82,6 +98,8 @@ static func burnt(grid: Dictionary, size: Vector2i, regions: Dictionary, map_id 
 	burning.rows(-burning.across, size.y + burning.across)
 	while not burning.spread(SPREAD_A_SLICE):
 		pass
+	burning.bend()
+	burning.fray()
 	return burning.out
 
 
@@ -99,6 +117,9 @@ class Burning:
 	var _burn := {}
 	var _at := 0
 	var _held := {}
+	## The green rock with burnt rock beside it, as the spread meets it: the
+	## line fray walks.
+	var _edge := {}
 	## How far past the map's edges the burn is worked out (ACROSS on the
 	## plane, 0 off it), and where the map's cell (0, 0) lies in the plane.
 	var across := 0
@@ -198,11 +219,154 @@ class Burning:
 				out[cell] = true
 			for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
 				var next := cell + side
-				if _burn.has(next) or (_grid.get(next, "") if inside else _tile(next)) != "mountain" or PunyTerrain.REGION_TINTS.has(_regions.get(next, "") if inside else _region(next)):
+				if _burn.has(next):
+					if _burn[next] != hot:
+						_edge[next if hot else cell] = true
+					continue
+				if (_grid.get(next, "") if inside else _tile(next)) != "mountain" or PunyTerrain.REGION_TINTS.has(_regions.get(next, "") if inside else _region(next)):
 					continue
 				_burn[next] = hot
 				_queue.append(next)
 		return _at >= _queue.size()
+
+	## Once the spread is done, bends the line between green and burnt rock
+	## (PIX-636): where the slow noise rises the green lets a cell or two of
+	## it go, where it falls a cell of the burnt beside it grows green, never
+	## one beside open ground (the rock beside the ash burns) nor within two
+	## cells of the map's edge (the map beside works the line out for itself,
+	## and a cell grown on one side alone stood ruled on it: PIX-602).
+	## Decided on the line as the spread left it, so the order cells are met
+	## in is no matter.
+	func bend() -> void:
+		var bays: Array[Vector2i] = []
+		var spurs: Array[Vector2i] = []
+		for cell: Vector2i in _edge:
+			var slow := AshLand._slow(_origin + cell)
+			for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
+				if not _faces(cell, [side]):
+					continue
+				if slow > BAY:
+					bays.append(cell)
+					if slow > DEEP_BAY and _burn.has(cell - side) and not _burn[cell - side]:
+						bays.append(cell - side)
+				elif slow < SPUR and _walled(cell + side):
+					spurs.append(cell + side)
+		for cell: Vector2i in bays:
+			_mark(cell, true)
+		for cell: Vector2i in spurs:
+			_mark(cell, false)
+
+	## Whether burnt `cell` may grow green: rock that burns on all four
+	## sides, two cells or more inside the map's edges.
+	func _walled(cell: Vector2i) -> bool:
+		if cell.x < 2 or cell.y < 2 or cell.x >= _size.x - 2 or cell.y >= _size.y - 2:
+			return false
+		for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
+			if not _burn.has(cell + side):
+				return false
+		return true
+
+	## Burns `cell` or keeps it green, keeping `out` and the line with it.
+	func _mark(cell: Vector2i, hot: bool) -> void:
+		_burn[cell] = hot
+		if not hot:
+			_edge[cell] = true
+			out.erase(cell)
+			return
+		_edge.erase(cell)
+		if _own(cell):
+			out[cell] = true
+		for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
+			if not _burn.get(cell + side, true):
+				_edge[cell + side] = true
+
+	## Once the spread is done, burns the green rock that keeps its line with
+	## the burnt straight past STRAIGHT cells (PIX-636), as OpenGround frays
+	## a meadow patch: along each such run, two cells in every STRAIGHT + 2,
+	## counted by their place in the plane from the line's own offset, so
+	## the maps either side of a line let the same cells go. A staircase of
+	## single steps is a straight line too, down its diagonal. The rock
+	## behind a cell let go may line up anew, so again until nothing goes.
+	## Only the line is walked (`_edge`, which the rock behind joins).
+	func fray() -> void:
+		while true:
+			var going: Array[Vector2i] = []
+			for cell: Vector2i in _edge:
+				for sides: Array in LINES:
+					if _lets_go(cell, sides):
+						going.append(cell)
+						break
+			if going.is_empty():
+				return
+			for cell: Vector2i in going:
+				_mark(cell, true)
+
+	## Whether green `cell`, burnt rock on its `sides` (LINES), is let go: at
+	## its place along a run of more than STRAIGHT such cells.
+	func _lets_go(cell: Vector2i, sides: Array) -> bool:
+		if not _faces(cell, sides):
+			return false
+		var along := AshLand.along(sides)
+		var plane := _origin + cell
+		var line := plane.x * along.y - plane.y * along.x
+		var turn := Vector2i.ZERO
+		for side: Vector2i in sides:
+			turn += side
+		var at := (plane.x if along.x != 0 else plane.y) + absi(hash(Vector4i(line, turn.x, turn.y, 636)))
+		if posmod(at, STRAIGHT + 2) < STRAIGHT:
+			return false
+		var run := 1
+		for way: int in [1, -1]:
+			var next := cell + along * way
+			while run <= STRAIGHT and _faces(next, sides):
+				run += 1
+				next += along * way
+		return run > STRAIGHT
+
+	## Whether `cell` is green rock with burnt rock on all its `sides`.
+	func _faces(cell: Vector2i, sides: Array) -> bool:
+		if not _burn.has(cell) or _burn[cell]:
+			return false
+		for side: Vector2i in sides:
+			if not _burn.get(cell + side, false):
+				return false
+		return true
+
+
+## The lines `Burning.fray` walks, by the sides the burnt lies on: one side
+## (a straight run across it), or a corner's two (a staircase of single
+## steps down a diagonal).
+const LINES: Array[Array] = [
+	[Vector2i(0, -1)], [Vector2i(1, 0)], [Vector2i(0, 1)], [Vector2i(-1, 0)],
+	[Vector2i(1, 0), Vector2i(0, -1)], [Vector2i(1, 0), Vector2i(0, 1)],
+	[Vector2i(-1, 0), Vector2i(0, -1)], [Vector2i(-1, 0), Vector2i(0, 1)],
+]
+
+
+## The way a line with the burnt on `sides` (LINES) runs: across its one
+## side, or down its staircase's diagonal, rightward.
+static func along(sides: Array) -> Vector2i:
+	var first: Vector2i = sides[0]
+	if sides.size() == 1:
+		return Vector2i(absi(first.y), absi(first.x))
+	var second: Vector2i = sides[1]
+	var way := Vector2i(first.x, -second.y)
+	return way if way.x > 0 else -way
+
+
+## A slow noise over the plane, 0 to 1, a bend every BEND_CELLS cells (bend).
+static func _slow(plane: Vector2i) -> float:
+	var at := Vector2(plane) / BEND_CELLS
+	var base := Vector2i(at.floor())
+	var t := at - Vector2(base)
+	t = t * t * (Vector2(3.0, 3.0) - 2.0 * t)
+	var top := lerpf(_lattice(base), _lattice(base + Vector2i.RIGHT), t.x)
+	var low := lerpf(_lattice(base + Vector2i.DOWN), _lattice(base + Vector2i.ONE), t.x)
+	return lerpf(top, low, t.y)
+
+
+static func _lattice(at: Vector2i) -> float:
+	return float(absi(hash(Vector3i(at.x, at.y, 636))) % 1000) / 1000.0
 
 
 ## The dead tree a burnt rock cell grows (one of AshArt.SNAGS), or -1: on

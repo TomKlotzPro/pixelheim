@@ -221,10 +221,37 @@ func _longest_run(kinds: Dictionary, a: String, b: String) -> int:
 	return longest
 
 
+## PIX-636: behind the mountain's gate the pines stood on a block in the
+## burnt rock, its west side ruled down six rows: the gate's door cools the
+## rock round it, and the hold-back wanders a line where two fronts meet,
+## not round one door. Burnt and green rock meet on three cells straight at
+## the most, as a meadow patch's side (AshLand.fray).
 func test_the_ash_meets_the_green_land_on_no_straight_line() -> void:
 	var kinds := _plane_ground()
 	assert_lte(_longest_run(kinds, "ash", "green"), LONGEST_EDGE, "the ash's edge wanders")
-	assert_lte(_longest_run(kinds, "burnt", "rock"), LONGEST_EDGE, "and burnt rock's edge with green rock, across a map's line too")
+	assert_lte(_longest_run(kinds, "burnt", "rock"), AshLand.STRAIGHT, "and burnt rock's edge with green rock, across a map's line too")
+
+
+## PIX-636: a lone door in a ridge over the ash cools a block of rock round
+## it; frayed, no side of it runs straight past three cells, and only green
+## rock is let go.
+func test_the_green_round_a_door_in_burnt_rock_is_frayed() -> void:
+	var rows: Array = []
+	for y in 9:
+		rows.append("MMMMMMMMMM" + ("=" if y >= 6 else "M") + "MMMMMMMMMM")
+	rows.append("aaaaaaaaaa=aaaaaaaaaa")
+	var grid := _grid(rows)
+	var size := Vector2i(21, 10)
+	var regions := {}
+	for x in size.x:
+		regions[Vector2i(x, 9)] = "ash"
+	var burnt := AshLand.burnt(grid, size, regions)
+	var kinds := {}
+	for cell: Vector2i in grid:
+		if grid[cell] == "mountain":
+			kinds[cell] = "burnt" if burnt.has(cell) else "rock"
+	assert_true(kinds.values().has("rock"), "the door keeps some rock green")
+	assert_lte(_longest_run(kinds, "burnt", "rock"), AshLand.STRAIGHT, "and its sides wander")
 
 
 ## PIX-602: each map's burn stopped at its own edge. The Reach's rock burnt
