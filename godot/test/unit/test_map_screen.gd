@@ -109,6 +109,25 @@ func test_in_town_the_map_opens_on_the_town_and_choosing_turns_the_page() -> voi
 	screen.close()
 
 
+## PIX-639: the board said « Its lair is marked on your map », and M opened
+## on the village, the lair a page away: its « where » opens the map on it.
+func test_the_boards_where_opens_the_map_on_the_lairs_page() -> void:
+	# The City's board: its notices up without the relics.
+	var tier := GameState.settlement.town_tier
+	GameState.settlement.town_tier = 4
+	var board: BountyScreen = add_child_autofree(BountyScreen.new())
+	GameState.settlement.town_tier = tier
+	assert_false(board.rows.is_empty(), "a notice up")
+	var entry := Hunts.named(String(board.rows[0]["named"]))
+	(board.rows[0]["action"] as Callable).call()
+	var screen: Node = _open("town")[0]
+	assert_eq(screen.painting.map.id, Atlas.page_of(entry["mapId"]), "%s's page" % entry["name"])
+	screen.close()
+	screen = _open("town")[0]
+	assert_eq(screen.painting.map.id, "town", "once: then where the hero stands")
+	screen.close()
+
+
 func test_e_shows_the_first_before_it_travels() -> void:
 	var opened := _open("town")
 	var screen: Node = opened[0]

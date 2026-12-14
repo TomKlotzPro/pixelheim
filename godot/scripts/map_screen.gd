@@ -47,6 +47,10 @@ var selected := -1
 ## the Ashenreach's).
 var pages: Array[String] = []
 var page := ""
+## The page the bounty board's « where » asked for (PIX-639: « Its lair is
+## marked on your map », and M opened on the village, the lair a page away):
+## the next opening shows it, once.
+static var asked := ""
 var painting: Painting
 ## The map's frame over its legend.
 var page_column: VBoxContainer
@@ -185,6 +189,10 @@ func _open() -> void:
 	pages = Atlas.pages(GameState.world.discovered, world.map.id)
 	page = Atlas.page_of(world.map.id)
 	selected = Waypoints.first_on(usable, world.map.id)
+	if asked in pages and asked != page:
+		page = asked
+		selected = Waypoints.first_on_page(usable, page)
+	asked = ""
 	_show()
 
 

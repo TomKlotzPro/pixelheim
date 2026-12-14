@@ -71,7 +71,9 @@ func _rows() -> Array[Dictionary]:
 			"enabled": true,
 			"label": held["name"],
 			"note": Text.coins(Grudge.paid(int(held["gold"]))),
-			"action": func() -> String: return Text.t("%s keeps to %s. Its lair is marked on your map.") % [held["name"], Grudge.where(held)],
+			"action": func() -> String:
+				MapScreen.asked = Atlas.page_of(String(Grudge.home(held).get("mapId", "")))
+				return Text.t("%s keeps to %s. Its lair is marked on your map.") % [held["name"], Grudge.where(held)],
 		})
 	for entry in Hunts.notices(GameState.questing.board_floors(), GameState.progression.hunted):
 		var slain: bool = entry["id"] in GameState.progression.hunted
@@ -81,7 +83,10 @@ func _rows() -> Array[Dictionary]:
 			"note": Text.t("SLAIN") if slain else Text.coins(int(entry["bounty"])),
 			"enabled": not slain,
 			"why": "Slain. Pixelheim still talks about it.",
-			"action": func() -> String: return Text.t("%s keeps to %s. Its lair is marked on your map.") % [entry["name"], entry["where"]],
+			"action": func() -> String:
+				# M opens on the page it is marked on.
+				MapScreen.asked = Atlas.page_of(String(entry["mapId"]))
+				return Text.t("%s keeps to %s. Its lair is marked on your map.") % [entry["name"], entry["where"]],
 		})
 	return out
 
