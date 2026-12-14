@@ -370,6 +370,18 @@ func test_the_chests_choice_stays_on_the_loaf_taken() -> void:
 	assert_eq(chest.selected, 0, "and W/S choose by place as ever")
 
 
+## PIX-614 gave Furnish a page beside its list, and the nook, whose page
+## said nothing, kept its list alone on the right (PIX-639). Every fixture
+## of the house has its page.
+func test_every_fixture_has_a_page_beside_its_list() -> void:
+	GameState.settlement.house = {"owned": true, "storage": {}}
+	for mode: String in ["storage", "workbench", "trophies", "nook"]:
+		var fixture := HomeScreen.new()
+		fixture.mode = mode
+		_open(fixture)
+		assert_true(fixture.info_card.visible, "the %s's page beside its list" % mode)
+
+
 ## PIX-572: the workbench lists two ways to a Greater Healing Potion under
 ## one label (brewed, steeped). Kept by its label alone, the choice jumped
 ## from the lower row to the upper, and the next E crafted the other recipe.

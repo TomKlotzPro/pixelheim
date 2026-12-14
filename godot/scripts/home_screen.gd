@@ -39,6 +39,16 @@ func _info() -> String:
 			return "\n".join(lines)
 		"workbench":
 			return Text.t("Smithing %d, Alchemy %d") % [GameState.hero.jobs["smithing"]["level"], GameState.hero.jobs["alchemy"]["level"]]
+		"nook":
+			# A page beside the list, as every fixture has (PIX-639: the
+			# list stood alone, the left half empty): the brews in the pack.
+			var lines: Array[String] = [Text.t("In your pack:")]
+			for combine: Dictionary in Town.nook_combines():
+				for id: String in [combine["from"], combine["to"]]:
+					var line := "%s x%d" % [Catalog.item_name(id), GameState.pack.items.get(id, 0)]
+					if line not in lines:
+						lines.append(line)
+			return "\n".join(lines)
 	return ""
 
 
