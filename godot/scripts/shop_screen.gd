@@ -240,8 +240,9 @@ func _open() -> void:
 	picker.add_child(UiStyle.button("All", func() -> void: _pick(_stack_count()), "Z"))
 	inside.add_child(picker)
 	# Two lines on the card when a recipe lacks a lot (PIX-234), not one
-	# running off it.
-	status = UiStyle.label("", 14, UiStyle.LAMP)
+	# running off it; as big as the card's words with Large reading text
+	# (PIX-639: it stayed small under them).
+	status = UiStyle.label("", UiStyle.reading(14), UiStyle.LAMP)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	inside.add_child(status)
 	var actions := Layout.flow(10)
