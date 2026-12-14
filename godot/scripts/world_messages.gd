@@ -174,8 +174,11 @@ func log_here(line: String) -> void:
 ## _drop_past). Seen once it shows, not before. It holds no line of the
 ## fight back (PIX-476: log_now, log_lines), and stays HINT_SECONDS at
 ## least, but the roll's, which reads as long as any line.
-func hint_line(id: String, text: String) -> void:
-	_log.add(text)["hint"] = id
+## Its `words` are asked again each time it is said (PIX-638, _say).
+func hint_line(id: String, words: Callable) -> void:
+	var entry := _log.add(words.call())
+	entry["hint"] = id
+	entry["words"] = words
 	update()
 
 
@@ -239,6 +242,12 @@ func _roll_hint_after(line: Dictionary) -> void:
 ## up as long as it takes to read; said again (folded), its words and its
 ## time anew.
 func _say(entry: Dictionary) -> void:
+	# A hint's words as they are now (PIX-638); none: what it named is gone.
+	if entry.has("words"):
+		entry["text"] = (entry["words"] as Callable).call()
+		if entry["text"] == "":
+			_drop(entry)
+			return
 	var chip: PanelContainer = entry.get("chip")
 	if chip == null:
 		# Counted once, though it may show again after the plate (_step_aside);
@@ -454,8 +463,16 @@ static func tag_of(text: String, tags: Array) -> String:
 ## aside for it, and the log's next waits until the plate has faded.
 func update() -> void:
 	# Back only once no conversation or screen holds the world (PIX-484).
+	var back := not log_box.visible and Screen.holds() == 0
 	log_box.visible = Screen.holds() == 0
 	message_box.visible = log_box.visible
+	# A hint up behind the screen says its words again, as they are now
+	# (PIX-638: Ignite moved to key 1 on the Skills page, its hint still
+	# said 2).
+	if back:
+		for entry: Dictionary in _log.showing.duplicate():
+			if entry.has("words"):
+				_say(entry)
 	_drop_past()
 	_hold_hint_for_card()
 	_old_news()

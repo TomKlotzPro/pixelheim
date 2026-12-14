@@ -195,6 +195,24 @@ func test_bare_hands_open_on_strength_with_no_tag() -> void:
 	assert_false(screen.rows.any(func(row: Dictionary) -> bool: return row.get("tag", "") != ""), "no weapon to name")
 
 
+## PIX-631: « Beyond the tree: Blood price » chosen, the card said only who
+## the hero is, and what a rank buys came after the point was spent. Each
+## row beyond the tree says it before, as a stat's does.
+func test_a_rank_beyond_the_tree_says_what_it_buys_before_it_is_bought() -> void:
+	_lend("mage")
+	var hero := GameState.hero
+	for entry: Dictionary in Skills.tree(hero.role_id):
+		if entry["id"] not in hero.skill_nodes:
+			hero.skill_nodes.append(entry["id"])
+	hero.skill_points = 3
+	var screen: Screen = await _sheet()
+	for index in Skills.beyond_tracks().size():
+		var track: Dictionary = Skills.beyond_tracks()[index]
+		screen._select(Skills.STATS.size() + index)
+		assert_string_contains(screen.info.text, Text.t(track["line"]), track["id"])
+		assert_string_contains(screen.info.text, "0/%d" % int(track["cap"]), track["id"])
+
+
 ## Large text keeps who the hero is above the chosen stat's words, the
 ## longest name a hero can have, every role and stat, and still fits.
 func test_large_text_keeps_the_heros_line_and_fits() -> void:

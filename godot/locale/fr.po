@@ -20665,10 +20665,6 @@ msgid "Made %s."
 msgstr "Fabriqué : %s."
 
 #: scripts/home_screen.gd
-msgid "Missing materials or skill."
-msgstr "Il manque des matériaux ou du savoir-faire."
-
-#: scripts/home_screen.gd
 msgid "Not possible right now."
 msgstr "Impossible pour l'instant."
 
@@ -22201,10 +22197,6 @@ msgid "forge"
 msgstr "forger"
 
 #: scripts/shop_screen.gd
-msgid "from %s"
-msgstr "avec %s"
-
-#: scripts/shop_screen.gd
 msgid "how many"
 msgstr "combien"
 
@@ -22449,6 +22441,10 @@ msgid "Music"
 msgstr "Musique"
 
 #: scripts/stat_block.gd
+msgid "Armor"
+msgstr "Armure"
+
+#: scripts/stat_block.gd
 msgid "Overloaded: chests stay shut"
 msgstr "Surchargé : coffres fermés"
 
@@ -22595,6 +22591,10 @@ msgstr "à la pêche (%s)"
 #: scripts/state/economy.gd
 msgid "every time"
 msgstr "à chaque fois"
+
+#: scripts/state/economy.gd
+msgid "from %s"
+msgstr "avec %s"
 
 #: scripts/state/economy.gd
 msgid "in a chest in %s"
@@ -22943,10 +22943,6 @@ msgstr "ATQ %d"
 #: scripts/state/skills.gd
 msgid "Attack with bows, daggers and DEX skills (Aimed Shot, Backstab)."
 msgstr "Attaque avec les arcs, les dagues et les compétences de DEX (Tir ajusté, Coup dans le dos)."
-
-#: scripts/state/skills.gd
-msgid "DEF %d"
-msgstr "DEF %d"
 
 #: scripts/state/skills.gd
 msgid "EN"

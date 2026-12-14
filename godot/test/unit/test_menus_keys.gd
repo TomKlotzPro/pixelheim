@@ -374,7 +374,9 @@ func test_the_chests_choice_stays_on_the_loaf_taken() -> void:
 ## one label (brewed, steeped). Kept by its label alone, the choice jumped
 ## from the lower row to the upper, and the next E crafted the other recipe.
 func test_the_workbenchs_choice_stays_on_the_second_row_of_a_label() -> void:
-	GameState.pack.items["potion_hp"] = 4
+	GameState.hero.jobs["alchemy"]["level"] = 5
+	GameState.pack.items["forest_herb"] = 4
+	GameState.pack.items["ember_shard"] = 4
 	GameState.trade.stall_shop = Economy.station_shop("alchemy")
 	var bench := HomeScreen.new()
 	bench.mode = "workbench"
@@ -384,10 +386,36 @@ func test_the_workbenchs_choice_stays_on_the_second_row_of_a_label() -> void:
 	assert_ne(at, bench.rows.find_custom(func(row: Dictionary) -> bool: return row["label"] == label), "two rows, one label")
 	bench._select(at)
 	bench._command(_action("interact")).call()
-	assert_eq(bench.selected, at, "the steeping row still chosen")
-	assert_eq(GameState.pack.items.get("potion_hp", 0), 2, "two potions steeped")
+	assert_eq(bench.selected, at, "the brewing row still chosen")
+	assert_eq(GameState.pack.items.get("forest_herb", 0), 2, "one brewed")
 	bench._command(_action("interact")).call()
-	assert_eq(GameState.pack.items.get("potion_hp", 0), 0, "and the next E steeps again")
+	assert_eq(GameState.pack.items.get("forest_herb", 0), 0, "and the next E brews again")
+
+
+## PIX-630: the workbench's card said « Smithing 1, Alchemy 1 » whatever the
+## row, a refusal « Missing materials or skill. », and its two Greater Health
+## Potions and two Elixirs stood in the data's order with nothing apart. Its
+## rows run by trade and level, a twin says what it is made from, the card
+## says what the chosen one needs and E what is missing, as at the counter.
+func test_the_workbench_says_what_each_recipe_needs() -> void:
+	GameState.pack.items.erase("potion_hp")
+	var bench := HomeScreen.new()
+	bench.mode = "workbench"
+	_open(bench)
+	var order: Array = bench.rows.map(func(row: Dictionary) -> Array: return [row["recipe"]["job"]["id"], int(row["recipe"]["job"]["level"])])
+	var sorted := order.duplicate()
+	sorted.sort()
+	assert_eq(order, sorted, "by trade, then level")
+	var steeped := bench.rows.find_custom(func(row: Dictionary) -> bool: return row["recipe"]["id"] == "steep_potion_hp")
+	assert_eq(bench.rows[steeped]["tag"], "from %s" % Catalog.item_name("potion_hp"), "a twin says what it is made from")
+	assert_eq(bench.rows.find_custom(func(row: Dictionary) -> bool: return row["recipe"]["id"] == "brew_greater" and row["tag"] == ""), -1, "both twins")
+	bench._select(steeped)
+	assert_string_contains(bench.info.text, "Needs:")
+	assert_string_contains(bench.info.text, Catalog.item_name("potion_hp") + " 0/2")
+	bench._command(_action("interact")).call()
+	assert_eq(bench.status.text, "Still missing: %s." % Text.count(2, Catalog.item_name("potion_hp")), "E says what is missing")
+	bench._select(steeped + 1)
+	assert_eq(bench.status.text, "", "and it goes with the row")
 
 
 func test_the_packs_craft_tab_offers_what_a_recipe_takes() -> void:
