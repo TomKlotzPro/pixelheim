@@ -6,6 +6,10 @@ extends Feature
 ## report's market=. The rules are MarketDay's; Yards lays its stalls and
 ## Folk stands its keepers.
 
+## How far west of the barker's middle his cry's words end: his head's
+## half and a pixel, clear of the City's fountain's west rim (6 px).
+const CRY_BESIDE := 8.0
+
 ## The day the square was last drawn again for (every_second).
 var _redrawn := -1
 
@@ -30,8 +34,11 @@ func every_second(world: World) -> void:
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs") if cry != "" else []:
 		if villager.data["id"] == "market_barker" and villager.cell.distance_to(world.player_cell) <= MarketDay.CRY_REACH:
 			# In cream, not a gain's gold (PIX-639: gold on the sand square,
-			# and on the City's fountain over his head, hardly read).
-			world.fx.float_text(cry, villager.position - Vector2(0, MapView.TILE * 1.5), UiStyle.CREAM, true)
+			# hardly read), and beside his head, ending at its west side: from
+			# over it, it rose across the City's fountain, which stands over
+			# him from that side east.
+			var ink := WorldFx.ink_of(cry)
+			world.fx.float_text(cry, villager.position + Vector2(-CRY_BESIDE - ink.size.x / 2.0, -MapView.TILE), UiStyle.CREAM, true)
 
 
 ## The prompt over a stall's counter.
