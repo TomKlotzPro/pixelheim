@@ -82,8 +82,13 @@ func test_packs_camp_beside_their_homes() -> void:
 		maps[spawn["mapId"]] = true
 	for map_id: String in maps:
 		var map := MapData.load_by_id(map_id)
-		var view := MapView.new(map, null)
+		# Drawn, so its field's decor has grown (round a fire, none).
+		var root: Node2D = add_child_autofree(Node2D.new())
+		var standing := Node2D.new()
+		root.add_child(standing)
+		var view := MapView.new(map, standing)
 		view.plan(map.spawn)
+		view.build(root)
 		for spawn: Dictionary in Bestiary.spawns_on(map_id):
 			var home := Vector2i(spawn["x"], spawn["y"])
 			assert_true(map.is_walkable(home))
@@ -153,7 +158,7 @@ func test_packs_camp_beside_their_homes() -> void:
 			# hid half the Deepwood trolls').
 			assert_false(CampsLayer.by_rim(map, fire), "%s's fire at %s: off the rim" % [who, fire])
 			for side: Vector2i in CampsLayer.FIRE_CLEARING:
-				assert_true(CampsLayer.by_fire(view.camps, fire + side), "%s: no tree at %s over its fire (test_field_decor)" % [who, fire + side])
+				assert_false(view.field.has(fire + side), "%s: no tree at %s over its fire" % [who, fire + side])
 			# Nor by a house (PIX-589's review: Saltmere's captain's fire stood
 			# on the row over one, on its roof, the log across its chimney).
 			for house: Dictionary in houses:
