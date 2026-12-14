@@ -213,7 +213,7 @@ func interact() -> void:
 			# or else a choice made stays with them there (PIX-584: Brann's goblin,
 			# till his camp's awning, the later news, takes the counter).
 			var said: String = Npcs.lines_when(beside["npc"].get("linesWhen", []), [""], world.folk.beats())[0]
-			_open_stall(trader, said if said != "" else Quests.after_choice(beside["npc"]["id"], GameState.progression.quests))
+			_open_stall(trader, said if said != "" else Quests.after_choice(beside["npc"]["id"], GameState.progression.quests, Gathering.day_of(GameState.world.steps)))
 		elif at_stall and not quest_word:
 			# A keeper on the burnt square (PIX-146): Sela's tent takes a
 			# guest for the night, the others trade from their stalls.
@@ -537,7 +537,7 @@ func talk(npc: Dictionary) -> void:
 		npc = npc.duplicate()
 		npc["lines"] = Npcs.lines_when(npc["linesWhen"], npc["lines"], world.folk.beats())
 	# A choice made stays with the one who asked it (PIX-192).
-	var remembered := Quests.after_choice(npc["id"], GameState.progression.quests)
+	var remembered := Quests.after_choice(npc["id"], GameState.progression.quests, Gathering.day_of(GameState.world.steps))
 	if remembered != "":
 		npc = npc.duplicate()
 		npc["lines"] = [remembered] + npc["lines"]
