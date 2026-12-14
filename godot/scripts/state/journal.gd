@@ -80,8 +80,9 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 			continue
 		var group := "story" if is_main_line(quest) else "people"
 		var own := Bearing.of_quest(quest, progression, settlement, items)
-		var row := _own(_row(group, quest["id"], quest["name"], past_gates.call(own), _asked(quest, progression, settlement)), own)
-		row["ready"] = Quests.is_ready(quest, progression.quests, items)
+		var ready := Quests.is_ready(quest, progression.quests, items)
+		var row := _own(_row(group, quest["id"], quest["name"], past_gates.call(own), _asked(quest, progression, settlement, ready)), own)
+		row["ready"] = ready
 		row["pay"] = Quests.pay(quest)
 		by_group[group].append(row)
 	for notice: Dictionary in Hunts.notices(Bearing.board_floors(progression, settlement), progression.hunted):
@@ -178,14 +179,15 @@ static func _letter(quest: Dictionary, delivered: bool, progression: Progression
 	return row
 
 
-## What a giver asked, who and where they are, and where to look (PIX-171);
-## for a letter, who it goes to (PIX-253).
-static func _asked(quest: Dictionary, progression: ProgressionState, settlement: SettlementState) -> String:
+## What a giver asked, who and where they are, and where to look (PIX-171),
+## until it's `ready` (PIX-639: Odile's letter in hand, the journal still
+## said where the oak was); for a letter, who it goes to (PIX-253).
+static func _asked(quest: Dictionary, progression: ProgressionState, settlement: SettlementState, ready := false) -> String:
 	var objective: Dictionary = quest["objective"]
 	var who: String = objective["to"] if objective["kind"] == "deliverTo" else quest["giver"]
 	var npc: Dictionary = Npcs.by_id(who, settlement.settlers)
 	var asked := "%s (%s, %s)" % [quest["brief"], npc.get("name", ""), Catalog.place_name(npc.get("mapId", ""))]
-	if objective["kind"] == "deliverTo":
+	if objective["kind"] == "deliverTo" or ready:
 		return asked
 	var where := Quests.where(quest, Town.done_projects(settlement))
 	return asked + (" " + where if where != "" else "")
