@@ -19777,6 +19777,10 @@ msgid "The mayor! A big house for a big chair. Here, let me stamp your book. Cou
 msgstr "Le maire ! Une grande maison pour un grand fauteuil. Tenez, je tamponne votre carnet. Parole de messager."
 
 #: assets/data/wayside.json
+msgid "The mayor! A big house for a big chair. Your book has our mark already, I see. Couriers' honour."
+msgstr "Le maire ! Une grande maison pour un grand fauteuil. Votre carnet a déjà notre tampon, à ce que je vois. Parole de messager."
+
+#: assets/data/wayside.json
 msgid "They sent me to slay something. They didn't say what. I've been practising on my shadow. It's very quick."
 msgstr "On m'a envoyé occire quelque chose. On ne m'a pas dit quoi. Je m'entraîne sur mon ombre. Elle est très rapide."
 
