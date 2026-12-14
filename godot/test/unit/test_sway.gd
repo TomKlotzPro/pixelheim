@@ -2,8 +2,8 @@ extends GutTest
 ## Every tent and the drying rack's nets move in the wind (PIX-581, after
 ## PIX-521's camp tents, nets on walls and washing): Saltmere's rack, the
 ## sutler's tent wherever it stands (Sela's on the burnt square, Mabel's at
-## Greyhold) and Shade's one-tile tent (Iva's on the Night of Bells, a
-## festival's stalls), each from where it hangs, what stands with it held.
+## Greyhold) and Shade's one-tile tent (Iva's on the Night of Bells), each
+## from where it hangs, what stands with it held.
 
 
 func test_every_tent_and_the_racks_nets_sway() -> void:

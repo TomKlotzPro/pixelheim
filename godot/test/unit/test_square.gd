@@ -86,6 +86,41 @@ func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void
 	assert_eq(Town.gathering_face(Vector2i.ZERO), "down", "no spot: to the street")
 
 
+## The festival's tents stand whole in the square's top corners (Tom,
+## 2026-12-14: the teal one's lower half cut off by a paved rectangle).
+## Shade's one-tile "tents" were his houses' gables, open at the foot where
+## the wall goes on below, and PIX-627 stood them on the border course with
+## the flags' edge right under them. Each is a camp's tent drawn whole
+## (HamletArt's, its hem on its bottom row) across two cells, at every age,
+## on a festival and on one that falls on market day: both cells open when
+## the camps are laid and on one paving (never half on the border and half
+## on the flags), nothing standing in the row its peak rises into, a cell
+## clear of the post box, and one at each top corner of the square.
+func test_the_festivals_tents_stand_whole_in_the_squares_top_corners() -> void:
+	var square := Rect2i(32, 20, 17, 9)
+	var corners: Array[Vector2i] = []
+	for stall: Dictionary in Town.festival("stalls"):
+		var art := String(stall.get("art", ""))
+		assert_false(stall.has("tile"), "a tent drawn whole, not a tile of a sheet")
+		assert_eq(HamletArt.TINTS.get(art, [""])[0], "camp_tent", "%s: a camp's tent" % art)
+		assert_eq(HamletArt.size(art).x, 2 * MapView.TILE, "%s: across its two cells" % art)
+		corners.append_array(_tent(stall).filter(func(cell: Vector2i) -> bool: return cell in [square.position, Vector2i(square.end.x - 1, square.position.y)]))
+	assert_eq(corners.size(), 2, "a tent at each of the square's top corners")
+	for age in range(1, Town.MAX_TIER + 1):
+		var paved := Streets.plan("town", TownYards._town(age)["map"].grid, age)
+		for market: bool in [false, true]:
+			var said := "age %d, a festival%s" % [age, " on market day" if market else ""]
+			var bare: MapData = TownYards._town(age)["map"]
+			var map := _town(age, market, true)
+			for stall: Dictionary in Town.festival("stalls"):
+				var cells := _tent(stall)
+				for cell in cells:
+					assert_true(bare.is_walkable(cell) and not bare.covered.has(cell), "%s: %s open for the tent" % [said, cell])
+					assert_true(map.is_walkable(cell + Vector2i.UP) and not map.covered.has(cell + Vector2i.UP), "%s: nothing stands where the tent rises, %s" % [said, cell + Vector2i.UP])
+					assert_false(_near(cell, Post.box_cell()), "%s: %s a cell clear of the post box" % [said, cell])
+				assert_eq(paved.get(cells[0], ""), paved.get(cells[1], ""), "%s: the tent at %s on one paving" % [said, cells[0]])
+
+
 ## A hero at the town's `age` with everyone the story can bring home:
 ## every recruit settled, Morvax home on his place by the fountain every
 ## day, and Odile told, so she and Bram keep company there on market day
@@ -116,7 +151,7 @@ func _town(age: int, market: bool, festival: bool) -> MapData:
 	if tent.x >= 0:
 		camps.append_array([tent, tent + Vector2i.RIGHT])
 	for stall: Dictionary in Town.festival("stalls") if festival else []:
-		camps.append(Vector2i(int(stall["x"]), int(stall["y"])))
+		camps.append_array(_tent(stall))
 	for cell in camps:
 		map.covered[cell] = true
 	var laid: Dictionary = Hamlet.plan(map, town["kept"], Yards.plan(map, town["built"]["pieces"], age, market))
@@ -143,6 +178,12 @@ func _apart(stood: Array[Dictionary], map: MapData, when: String) -> Dictionary:
 			if _near(at, other["at"]):
 				wrong["%s: %s and %s" % [when, stood[i]["id"], other["id"]]] = true
 	return wrong
+
+
+## The two cells a festival's tent stands across, from its left.
+static func _tent(stall: Dictionary) -> Array[Vector2i]:
+	var at := Vector2i(int(stall["x"]), int(stall["y"]))
+	return [at, at + Vector2i.RIGHT]
 
 
 static func _near(a: Vector2i, b: Vector2i) -> bool:

@@ -1222,14 +1222,14 @@
     "prizeCount": 3,
     "stalls": [
       {
-        "x": 33,
+        "x": 32,
         "y": 20,
-        "tile": 895
+        "art": "camp_tent_teal"
       },
       {
         "x": 47,
         "y": 20,
-        "tile": 905
+        "art": "camp_tent_red"
       }
     ],
     "barker": {

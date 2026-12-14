@@ -967,7 +967,8 @@ static var _door_glow: SpriteFrames
 ## A piece in other colours: [whose, inks swapped]. The window box's
 ## flowers in the town's other colours (PIX-382): its reds swapped,
 ## blossom, shade and highlight; a camp's tent in its region's cloth
-## (PIX-554, CampsLayer.TENTS), cloth, shade and seam: green, straw, red.
+## (PIX-554, CampsLayer.TENTS), cloth, shade and seam: green, straw, red,
+## and teal for a festival's (town.json's festival stalls, with the red).
 const TINTS := {
 	"window_box_gold": ["window_box", {"R": "Y", "e": "a", "r": "q"}],
 	"window_box_white": ["window_box", {"R": "B", "e": "b", "r": "y"}],
@@ -975,6 +976,7 @@ const TINTS := {
 	"camp_tent_green": ["camp_tent", {"B": "v", "b": "F", "R": "f"}],
 	"camp_tent_straw": ["camp_tent", {"B": "6", "b": "5", "R": "3"}],
 	"camp_tent_red": ["camp_tent", {"B": "R", "b": "e", "R": "p"}],
+	"camp_tent_teal": ["camp_tent", {"B": "m", "b": "T", "R": "M"}],
 }
 ## The bunting strung across the City's square (PIX-382): its pennants'
 ## [ink, shade] in turn, a lantern in place of every LANTERN_EVERY-th, and

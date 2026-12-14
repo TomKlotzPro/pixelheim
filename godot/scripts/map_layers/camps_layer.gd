@@ -119,12 +119,17 @@ static func plan_in(view: MapView, camps: Dictionary) -> void:
 		view.camps[Town.project_board()] = {"kind": "board", "tile": PROJECT_BOARD}
 		# Its neighbour wears a wanted poster: the bounties (PIX-156).
 		view.camps[Town.bounty_board()] = {"kind": "board", "tile": PROJECT_BOARD, "wanted": true}
-		# A festival day's stalls (PIX-159), wherever the ground is open.
+		# A festival day's tents (PIX-159), wherever the ground is open: a
+		# camp's tent in the festival's cloth across two cells. Shade's
+		# one-tile ones were his houses' gables, open where the wall goes on
+		# below, and on the square's border its flags' edge ran right under
+		# them: Tom saw their lower half cut off (test_square).
 		if GameState.holdings.festival_on():
 			for stall: Dictionary in Town.festival("stalls"):
 				var at := Vector2i(int(stall["x"]), int(stall["y"]))
-				if view.data.is_walkable(at) and not view.data.covered.has(at) and not view.camps.has(at):
-					view.camps[at] = {"kind": "tent", "tile": int(stall["tile"])}
+				if [at, at + Vector2i.RIGHT].all(func(cell: Vector2i) -> bool: return view.data.is_walkable(cell) and not view.data.covered.has(cell) and not view.camps.has(cell)):
+					view.camps[at] = {"kind": "camp", "art": String(stall["art"])}
+					view.camps[at + Vector2i.RIGHT] = {"kind": "beside"}
 		# Sela's tent on the square while the inn is rubble (PIX-146).
 		var tent := Town.ashes_tent(Town.done_projects(GameState.settlement))
 		if tent.x >= 0:
@@ -833,7 +838,7 @@ static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) ->
 			sway(sprite, SWAY_ART[art])
 	else:
 		sprite.texture = RoomArt.texture(piece["art"]) if piece.has("art") else PunyTerrain.sheet().tile_texture(piece["tile"])
-		# Shade's one-tile tent's too (PIX-581): Iva's, a festival's stalls.
+		# Shade's one-tile tent's too (PIX-581): Iva's.
 		if piece["kind"] == "tent":
 			sway(sprite, SWAY_TENT)
 		# Her ledger read by its candle at night.
