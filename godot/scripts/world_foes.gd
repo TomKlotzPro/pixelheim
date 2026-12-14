@@ -576,7 +576,7 @@ func on_enemy_noticed(enemy: Node) -> void:
 	hunted_at = now
 	hunted_by_boss = hunted_by_boss or fights_like_boss(enemy)
 	if enemy.fighter.has("named"):
-		world.messages.log_lines([Hunts.named(enemy.fighter["named"])["seen"]])
+		world.messages.log_fight(Hunts.named(enemy.fighter["named"])["seen"])
 
 
 ## A monster far below the hero has seen them and runs (PIX-251): a yelp,
@@ -698,7 +698,10 @@ func on_enemy_died(enemy: Node) -> void:
 	if owed > 0:
 		enemy.add_gold(owed)
 		Sound.play("bounty_slain")
-		world.messages.log_lines([Text.t("%s had your gold. It's yours again, and half as much besides.") % enemy.fighter["name"]], true)
+		# Said as its gold flies, before a fall can come (PIX-634: waiting out
+		# the fight, it showed under the waking line, as if the fall's toll
+		# came back).
+		world.messages.log_fight(Text.t("%s had your gold. It's yours again, and half as much besides.") % enemy.fighter["name"])
 	var floor_level := Bestiary.wild_drop_floor(enemy.region, enemy.fighter) if enemy.region != "" else 1
 	var gear_before := GameState.pack.gear.size()
 	# Its XP, gold and drops float up from where it fell (PIX-245); the log
@@ -740,7 +743,8 @@ func on_enemy_died(enemy: Node) -> void:
 		if rarity != "common":
 			Sound.play("rare_drop" if epic else "loot_drop")
 	if cleared != "":
-		world.messages.log_lines([Text.t("Pack scattered: another comes after a long walk or a night's rest.")], true)
+		# About this map's pack: never said after a fall in the inn (PIX-634).
+		world.messages.log_lines([Text.t("Pack scattered: another comes after a long walk or a night's rest.")], true, true)
 
 
 ## A named foe stands down rather than falls (PIX-255: the Hollow Captain,

@@ -266,7 +266,7 @@ class FakeMessages extends Messages:
 	func flash(_text: String) -> void:
 		pass
 
-	func log_line(_text: String) -> void:
+	func log_fight(_text: String) -> void:
 		pass
 
 

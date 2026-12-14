@@ -831,6 +831,13 @@ func field_lived() -> String:
 	return "%d:market%d,street%d,green%d,worn%d" % [GameState.town_tier(), sets["market"], sets["street"], sets["green"], world.view.worn_paving.size()]
 
 
+func field_log() -> String:
+	var queue: TextBudget = world.messages._log
+	var lines: Array = queue.showing.map(func(entry: Dictionary) -> String: return entry["text"])
+	lines.append_array(queue.waiting.map(func(entry: Dictionary) -> String: return "waiting: " + entry["text"]))
+	return " / ".join(lines)
+
+
 func field_logged() -> String:
 	return str(world.messages.logged) if not Gains.is_empty(world.fx.floated) else ""
 

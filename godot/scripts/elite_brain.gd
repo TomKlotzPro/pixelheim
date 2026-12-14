@@ -87,8 +87,9 @@ func _check_act() -> void:
 		return
 	acted = true
 	var act: Dictionary = enemy.named["act"]
-	# Its words wait their turn, always read (BossBrain's, PIX-476).
-	world.messages.log_line(String(act["roar"]))
+	# Said as it roars, before its act's first move (PIX-633: it waited 10 s
+	# behind the floor's line and its « seen » line).
+	world.messages.log_fight(String(act["roar"]))
 	Sound.play("boss_phase")
 	world.camera_rig.shake(6.0, 0.5)
 	moves.append({"move": act["move"], "cooldown": BREATHER})

@@ -121,8 +121,34 @@ func clear() -> void:
 	message_box.modulate.a = 0.0
 
 
-func log_line(line: String) -> void:
-	log_lines([line])
+## A line of the fight (PIX-633, PIX-634): a named foe's « seen » line, a
+## boss's roar, the gold a grudge paid back. It shows as it is said, never
+## behind what was said before: an older line of the fight or of the moment
+## gives it the place, a hint or any other line steps aside to come back
+## after it (the Seam Warden's roar waited 10 s behind the floor's line and
+## its « seen » line, its roof long fallen). A line of the moment landing
+## after it waits it out (log_now). It is about the fight on this map: gone
+## with the map, and once the hero falls (the Hollow King's words read on
+## the village square, a grudge's gold-back line under the waking one).
+func log_fight(line: String) -> void:
+	var entry := _log.add(line)
+	entry["map"] = world.map.id
+	entry["fight"] = true
+	_roll_hint_after(entry)
+	for other: Dictionary in _log.showing + _log.waiting:
+		if is_same(other, entry):
+			continue
+		if other.has("fight") or other.has("at"):
+			_drop(other)
+		elif other.has("chip"):
+			_step_aside([other])
+	if entry.has("chip"):
+		_say(entry)
+	else:
+		_log.waiting.erase(entry)
+		_log.waiting.push_front(entry)
+	update()
+
 
 ## A line of the moment (PIX-476: « Orc Raider is afflicted by burn! » first
 ## showed behind the roll's hint, its orc dead, and came back 10 s later):
@@ -155,8 +181,12 @@ func log_now(line: String, holds := Callable()) -> void:
 	if entry.has("chip"):
 		_say(entry)
 	else:
+		# Never ahead of a line of the fight waiting out the plate (log_fight).
 		_log.waiting.erase(entry)
-		_log.waiting.push_front(entry)
+		var at := 0
+		while at < _log.waiting.size() and _log.waiting[at].has("fight"):
+			at += 1
+		_log.waiting.insert(at, entry)
 	update()
 
 
@@ -539,16 +569,19 @@ func withdraw(text: String) -> void:
 ## shown late. A first-time hint (PIX-462: the roll's came up after the
 ## hounds were dead, the board's in the town hall, back after its card): one
 ## never shown stays unseen, for the next time (Hud.hint_there); no world (a
-## test's): kept. A line of the moment (PIX-476, log_now): once what it is
-## about is gone (its foe dead), or still waiting past its wait (NOW_S, or
-## the line it landed behind: log_now) after it landed.
+## test's): kept. A line about a map (log_here, `here`): once the hero is
+## elsewhere; a line of the fight (log_fight) once they fall too, as the
+## Night of Bells wakes them on the square it was fought on. A line of the
+## moment (PIX-476, log_now): once what it is about is gone (its foe dead),
+## or still waiting past its wait (NOW_S, or the line it landed behind:
+## log_now) after it landed.
 func _drop_past() -> void:
 	for entry: Dictionary in _log.showing + _log.waiting:
 		var past := false
 		if entry.has("hint"):
 			past = world != null and world.hud != null and not world.hud.hint_there(entry["hint"])
 		elif entry.has("map"):
-			past = world.map.id != entry["map"]
+			past = world.map.id != entry["map"] or (entry.has("fight") and world.player != null and world.player.dead)
 		elif entry.has("at"):
 			past = not _holds(entry) \
 				or (not entry.has("chip") and GameClock.seconds() - float(entry["at"]) > float(entry["wait"]))
