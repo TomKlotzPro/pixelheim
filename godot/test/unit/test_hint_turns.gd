@@ -344,7 +344,7 @@ func test_a_hint_but_the_rolls_comes_back_after_a_line_of_the_moment() -> void:
 func test_an_ailment_waits_out_the_line_in_front() -> void:
 	var alive := [true]
 	var messages := world.messages
-	messages.log_line("Greymaw has seen you.")
+	messages.log_fight("Greymaw has seen you.")
 	var front: Dictionary = messages._log.showing[0]
 	messages.log_now("Greymaw is afflicted by burn!", func() -> bool: return alive[0])
 	assert_eq(_lines(), ["Greymaw has seen you."], "the line in front is read out")
@@ -359,14 +359,14 @@ func test_an_ailment_waits_out_the_line_in_front() -> void:
 	assert_eq(_lines(), ["Greymaw is afflicted by burn!"], "its turn, still news")
 	# Later than that (the plate up meanwhile): dropped.
 	messages.clear()
-	messages.log_line("Greymaw has seen you.")
+	messages.log_fight("Greymaw has seen you.")
 	messages.log_now("Greymaw is afflicted by burn!")
 	messages._log.waiting[0]["at"] -= read + Messages.NOW_MARGIN_S + 0.1
 	messages.update()
 	assert_eq(messages._log.waiting.size(), 0, "never shown late")
 	# Its foe dead while it waited: dropped.
 	messages.clear()
-	messages.log_line("Greymaw has seen you.")
+	messages.log_fight("Greymaw has seen you.")
 	messages.log_now("Greymaw is afflicted by burn!", func() -> bool: return alive[0])
 	alive[0] = false
 	messages.update()
@@ -378,13 +378,13 @@ func test_an_ailment_waits_out_the_line_in_front() -> void:
 ## after it; a hint already read goes.
 func test_the_rolls_hint_holds_no_line_of_the_fight_back() -> void:
 	hud.hint("dodge")
-	world.messages.log_line("Greymaw has seen you.")
+	world.messages.log_fight("Greymaw has seen you.")
 	assert_eq([_lines(), _up()], [["Greymaw has seen you."], "dodge"])
 	world.messages.clear()
 	GameState.settings.hints_seen.erase("dodge")
 	hud.hint("dodge")
 	world.messages._log.showing[0]["since"] -= Messages.HINT_READ_S
-	world.messages.log_line("Greymaw has seen you.")
+	world.messages.log_fight("Greymaw has seen you.")
 	assert_eq([_lines(), _up()], [["Greymaw has seen you."], ""])
 
 
@@ -394,11 +394,11 @@ func test_the_rolls_hint_holds_no_line_of_the_fight_back() -> void:
 func test_a_line_of_the_moment_is_never_shown_late() -> void:
 	world.messages.flash("Not enough MP for Absolution.")
 	world.messages.log_now("Orc Raider is afflicted by burn!")
-	world.messages.log_line("Greymaw has seen you.")
+	world.messages.log_lines(["Slime Trouble: 2/3."])
 	assert_eq(_lines(), [], "one box at a time: the plate")
 	world.messages._log.waiting[0]["at"] -= Messages.NOW_S + 0.1
 	world.messages.message_fade.custom_step(30.0)
-	assert_eq(_lines(), ["Greymaw has seen you."], "the burn's moment went; what a player needs is kept")
+	assert_eq(_lines(), ["Slime Trouble: 2/3."], "the burn's moment went; what a player needs is kept")
 	# Up when the plate came: it steps aside, and is not back after it.
 	world.messages.clear()
 	world.messages.log_now("Orc Raider is afflicted by stun!")
@@ -406,6 +406,71 @@ func test_a_line_of_the_moment_is_never_shown_late() -> void:
 	world.messages._log.waiting[0]["at"] -= Messages.NOW_S + 0.1
 	world.messages.message_fade.custom_step(30.0)
 	assert_eq(_lines(), [], "not back 10 s on")
+
+
+# ---- A line of the fight at its moment (PIX-633, PIX-634) ------------------
+
+## The log's lines waiting their turn, in order.
+func _waiting() -> Array:
+	return world.messages._log.waiting.map(func(entry: Dictionary) -> String: return entry["text"])
+
+
+## The Seam Warden's roar showed 10 s after its act began, its roof long
+## fallen, behind the floor's line and its « seen » line. A line of the fight
+## shows as it is said: an older one, or a line of the moment, gives it the
+## place; the floor's line steps aside and comes back after it; a line of the
+## moment said after it waits it out.
+func test_a_roar_shows_as_its_act_begins() -> void:
+	var messages := world.messages
+	messages.log_here("The Blackiron Shafts, floor 3 of 3")
+	messages.log_fight("The Seam Warden heaves itself up.")
+	assert_eq(_lines(), ["The Seam Warden heaves itself up."], "seen, ahead of the floor's line")
+	messages.log_now("The Seam Warden is afflicted by burn!")
+	messages.log_fight("The Seam Warden strikes the pillars!")
+	assert_eq(_lines(), ["The Seam Warden strikes the pillars!"], "the roar at once")
+	assert_eq(_waiting(), ["The Blackiron Shafts, floor 3 of 3"], "the « seen » line and the burn gone, the floor's line back after it")
+	messages.log_now("The Seam Warden is afflicted by poison!")
+	assert_eq(_lines(), ["The Seam Warden strikes the pillars!"], "read out before what comes after it")
+
+
+## The plate up, a roar waits it out; an ailment said meanwhile never goes
+## ahead of it (log_now puts its own first).
+func test_a_roar_behind_the_plate_still_goes_first() -> void:
+	var messages := world.messages
+	messages.flash("Not enough MP for Absolution.")
+	messages.log_fight("Greymaw rears up - now it springs!")
+	messages.log_now("Greymaw is afflicted by burn!")
+	assert_eq(_waiting(), ["Greymaw rears up - now it springs!", "Greymaw is afflicted by burn!"])
+	messages.message_fade.custom_step(30.0)
+	assert_eq(_lines(), ["Greymaw rears up - now it springs!"])
+
+
+## The Hollow King's words read on the village square after the hero fell to
+## him, and a grudge's gold-back line under the waking one. A line of the
+## fight goes as the hero falls (the Night of Bells wakes them on the square
+## it was fought on), waiting or showing, and with its map; any other line
+## still has its turn.
+func test_a_fights_lines_go_with_a_fall_or_the_map() -> void:
+	var messages := world.messages
+	world.player = preload("res://test/bare_hero.gd").new()
+	messages.flash("Not enough MP for Absolution.")
+	messages.log_fight("The Hollow King rises off the hoard.")
+	messages.log_lines(["Slime Trouble: 2/3."])
+	world.player.dead = true
+	messages.message_fade.custom_step(30.0)
+	assert_eq(_lines(), ["Slime Trouble: 2/3."], "fallen while it waited: never said")
+	messages.clear()
+	world.player.dead = false
+	messages.log_fight("Gerald had your gold. It's yours again.")
+	assert_eq(_lines(), ["Gerald had your gold. It's yours again."], "said as it is slain")
+	world.player.dead = true
+	messages.update()
+	assert_eq(_lines(), [], "the pack fells the hero: gone")
+	world.player.dead = false
+	messages.log_fight("The Hollow King rises off the hoard.")
+	world.map.id = "town_inn"
+	messages.update()
+	assert_eq(_lines(), [], "the hero elsewhere: gone")
 
 
 ## The Cheese Run handed in 2.4 s after it was taken: the plate kept « Quest
@@ -558,6 +623,32 @@ func test_the_log_is_put_away_while_a_conversation_is_open() -> void:
 	assert_eq(_up(), "journal", "the same line")
 	world.child_entered_tree.emit(autofree(Node.new()))
 	assert_true(world.messages.log_box.visible, "anything else joining the world leaves it")
+
+
+## PIX-638: Ignite learned onto key 2 on the Skills page, Fireball moved to
+## 2 before it closed, and the hint still said « press 2 ». It names the key
+## the skill is on as its line is said, again as the world runs once more,
+## and nothing once the skill is off the bar.
+func test_a_skills_hint_names_the_key_it_is_on_now() -> void:
+	var hero := GameState.hero
+	var dock := hero.skill_dock.duplicate()
+	hero.skill_dock.assign(["fireball", "ignite", "", "", "", ""])
+	# The Skills page holds the world while the skill is learned and moved.
+	Screen._holds += 1
+	world.child_entered_tree.emit(autofree(Screen.new()))
+	hud.skill_learned({"id": "ignite", "name": "Ignite"}, 2)
+	assert_eq(_up(), "skill:ignite")
+	hero.skill_dock.assign(["ignite", "fireball", "", "", "", ""])
+	Screen._holds -= 1
+	world.messages.update()
+	assert_eq(_lines(), [Controls.say("Ignite: press {key:skill_1} to use it.")], "the key it moved to")
+	Screen._holds += 1
+	world.child_entered_tree.emit(autofree(Screen.new()))
+	hero.skill_dock.assign(["frost_nova", "fireball", "", "", "", ""])
+	Screen._holds -= 1
+	world.messages.update()
+	assert_eq([_up(), _lines()], ["", []], "off the bar: no key to name")
+	hero.skill_dock.assign(dock)
 
 
 ## PIX-614: with Large reading text, « Quest accepted » stood out over the

@@ -197,14 +197,40 @@ func hint(id: String, values := {}, key := "") -> void:
 	# Its moment gone (held past it): no hint, still unseen (PIX-462).
 	if not hint_there(seen_id):
 		return
+	world.messages.hint_line(seen_id, _hint_words.bind(id, values))
+
+
+## A hint's words, put together each time its line is said (PIX-638: a
+## skill's key, written as it was learned, was the old one once the skill
+## moved on the Skills page before it closed): the player's keys as they
+## are, and a value that is a Callable asked then. One that says "" (what it
+## named is gone) leaves the hint with no words, and unsaid.
+func _hint_words(id: String, values: Dictionary) -> String:
 	if _hint_doc.is_empty() or _hint_generation != Text.generation:
 		_hint_doc = Text.localize(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/hints.json")))
 		_hint_generation = Text.generation
 	# A phone has no keys to name (PIX-436): the line for what it has on screen.
 	var text := Controls.say(String(_hint_doc[id].get("touch", _hint_doc[id]["text"]) if Touch.enabled() else _hint_doc[id]["text"]))
 	for name: String in values:
-		text = text.replace("{%s}" % name, str(values[name]))
-	world.messages.hint_line(seen_id, text)
+		if not "{%s}" % name in text:
+			continue
+		var value: Variant = values[name]
+		var said := str((value as Callable).call() if value is Callable else value)
+		if said == "":
+			return ""
+		text = text.replace("{%s}" % name, said)
+	return text
+
+
+## A skill learned (GameState.skill_learned): the key it is on when its hint
+## shows, not when it was learned (PIX-638), or the Skills page's way to put
+## it on one when every key was taken.
+func skill_learned(entry: Dictionary, key: int) -> void:
+	var id := String(entry["id"])
+	var slot := func() -> String:
+		var at := GameState.hero.skill_dock.find(id)
+		return Controls.say("{key:skill_%d}" % (at + 1)) if at >= 0 else ""
+	hint("skill" if key > 0 else "skill_full", {"skill": entry["name"], "slot": slot}, "skill:" + id)
 
 
 ## What a hint teaches, done before it was said (PIX-484: the journal's

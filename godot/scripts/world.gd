@@ -1222,10 +1222,7 @@ func _build_hud() -> void:
 	GameState.healed.connect(func() -> void: player.heal())
 	GameState.ranked_up.connect(stage.ascend)
 	GameState.prologue_dawn.connect(stage.play_dawn)
-	GameState.skill_learned.connect(func(entry: Dictionary, key: int) -> void:
-		var values := {"skill": entry["name"], "slot": Controls.say("{key:skill_%d}" % key)}
-		hud.hint("skill" if key > 0 else "skill_full", values, "skill:" + String(entry["id"]))
-	)
+	GameState.skill_learned.connect(hud.skill_learned)
 	# Thumbs instead of keys on a phone (PIX-162), and a word for whoever
 	# holds it upright: the game reads best sideways.
 	if Touch.enabled():

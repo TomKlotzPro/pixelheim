@@ -167,6 +167,8 @@ func _select(index: int) -> void:
 	selected = wrapi(index, 0, rows.size())
 	_kept = ""
 	resting = false
+	# The last row's answer goes with it (PIX-631, as the counter's, PIX-571).
+	status.text = ""
 	_refresh()
 
 

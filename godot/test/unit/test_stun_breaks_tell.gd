@@ -52,7 +52,7 @@ class StubCamera extends CameraRig:
 
 
 class StubMessages extends Messages:
-	func log_line(_line: String) -> void:
+	func log_fight(_line: String) -> void:
 		pass
 
 	func log_now(_line: String, _holds := Callable()) -> void:

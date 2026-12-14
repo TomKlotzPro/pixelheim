@@ -38,6 +38,10 @@ func _info() -> String:
 				lines.append(Text.t("Nothing yet. Trophies come from the toughest foes."))
 			return "\n".join(lines)
 		"workbench":
+			# The chosen recipe's card, as the counter's Craft tab says it
+			# (PIX-630: whatever the row, it said only the two trades).
+			if not resting and selected < rows.size() and rows[selected].has("recipe"):
+				return Layout.hanging(info, ShopScreen.describe_recipe(rows[selected]["recipe"]))
 			return Text.t("Smithing %d, Alchemy %d") % [GameState.hero.jobs["smithing"]["level"], GameState.hero.jobs["alchemy"]["level"]]
 		"nook":
 			# A page beside the list, as every fixture has (PIX-639: the
@@ -64,9 +68,12 @@ func _rows() -> Array[Dictionary]:
 				out.append(_row_for(Text.t("Take %s") % Catalog.item_name(id), "x%d" % GameState.settlement.house["storage"][id], true,
 					func() -> String: return "Taken." if GameState.household.take_item(id) else ""))
 		"workbench":
-			for entry: Dictionary in Economy.recipes():
+			# By trade and level, a twin tagged with what it is made from,
+			# and a refusal saying what is missing, as at the counter (PIX-630).
+			var entries := Economy.recipes_in_order()
+			for entry: Dictionary in entries:
 				var recipe_id: String = entry["id"]
-				out.append(_row_for(
+				var row := _row_for(
 					Text.t("Craft %s") % Catalog.item_name(entry["itemId"]),
 					"%s %d" % [Economy.job_name(entry["job"]["id"]), entry["job"]["level"]],
 					Economy.can_craft(entry, pack.items, GameState.hero.jobs),
@@ -77,8 +84,11 @@ func _rows() -> Array[Dictionary]:
 							return ask
 						var result := GameState.trade.craft(recipe_id)
 						return "" if not result["made"] else Text.t("Made %s.") % Text.count(int(result["count"]), Catalog.item_name(entry["itemId"])),
-					"Missing materials or skill.",
-				))
+					Economy.craft_refusal(entry, pack.items, GameState.hero.jobs),
+				)
+				row["tag"] = Economy.twin_tag(entry, entries)
+				row["recipe"] = entry
+				out.append(row)
 		"trophies":
 			for id: String in Town.trophy_buffs():
 				if id in GameState.household.trophies():
@@ -98,6 +108,14 @@ func _rows() -> Array[Dictionary]:
 	if out.is_empty():
 		out.append(_row_for("Nothing to do here yet.", "", false, func() -> String: return "", "Nothing to do here yet."))
 	return out
+
+
+func _open() -> void:
+	super()
+	# A recipe's "picked from…" hangs under its making where it wraps, as on
+	# the counter's card: the words' room with the scrollbar, as it keeps.
+	if mode == "workbench":
+		info.custom_minimum_size.x = CARD.size.x - 2 * UiStyle.INSET - ShopScreen.BAR - Layout.BAR_GAP
 
 
 func _row_for(label: String, note: String, enabled: bool, action: Callable, why := "Not possible right now.") -> Dictionary:

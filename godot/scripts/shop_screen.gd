@@ -627,28 +627,17 @@ func _rows_for(tab_name: String) -> Array[Dictionary]:
 			out.append_array(whole)
 		"Craft":
 			# This station's recipes, easiest first.
-			var entries := Economy.recipes().filter(func(entry: Dictionary) -> bool: return entry["job"]["id"] == _craft_job())
-			entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-				return int(a["job"]["level"]) < int(b["job"]["level"]) or (
-					a["job"]["level"] == b["job"]["level"] and Catalog.item_name(a["itemId"]) < Catalog.item_name(b["itemId"])
-				)
-			)
+			var entries := Economy.recipes_in_order().filter(func(entry: Dictionary) -> bool: return entry["job"]["id"] == _craft_job())
 			for entry: Dictionary in entries:
 				var recipe_id: String = entry["id"]
-				# Two recipes for one thing say what each is made from (PIX-571:
-				# two "Elixir" rows, two "Greater Health Potion", nothing apart):
-				# its first making, on the row's one line; the card has them all.
-				var twin := entries.any(func(other: Dictionary) -> bool: return other["itemId"] == entry["itemId"] and other["id"] != recipe_id)
-				var needs: Array = entry["needs"].keys()
-				var makings := Catalog.item_name(needs[0]) + (", …" if needs.size() > 1 else "")
 				out.append({
 					"key": recipe_id,
 					"label": Catalog.item_name(entry["itemId"]), "icon": entry["itemId"],
-					"tag": Text.t("from %s") % makings if twin else "",
+					"tag": Economy.twin_tag(entry, entries),
 					"price": "%s %d" % [Economy.job_name(entry["job"]["id"]), entry["job"]["level"]],
 					# Written when the row is chosen, not for every row each move (PIX-207).
 					# The footer's verb, with its capital: the tab's name is a noun in French (PIX-484).
-					"detail_of": _describe_recipe.bind(entry), "verb": Text.t("craft").capitalize(),
+					"detail_of": describe_recipe.bind(entry), "verb": Text.t("craft").capitalize(),
 					"enabled": Economy.can_craft(entry, pack.items, GameState.hero.jobs),
 					# What it still lacks, said when E is pressed on it (PIX-234).
 					"why_of": func() -> String: return Economy.craft_refusal(entry, GameState.pack.items, GameState.hero.jobs),
@@ -1162,7 +1151,10 @@ static func _lines(item_id: String, instance := {}) -> Array[String]:
 	return lines
 
 
-static func _describe_recipe(entry: Dictionary) -> String:
+## A recipe's card: what it makes, what it needs against what the pack
+## holds, where a missing one comes from, the trade level it takes and the
+## hero's. The counter's Craft tab and the workbench's (PIX-630) say it.
+static func describe_recipe(entry: Dictionary) -> String:
 	var lines: Array[String] = [_describe(entry["itemId"]), "", Text.t("Needs:")]
 	for need: String in entry["needs"]:
 		var have := Catalog.held(GameState.pack.items, need)
