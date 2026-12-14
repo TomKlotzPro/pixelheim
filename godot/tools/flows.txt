@@ -1425,7 +1425,7 @@ fit-journal-book | --map town --post book journal --tab book overflow --lang fr 
 fit-skills | --map town --keys k overflow --lang fr | open=skills_screen overflow=0 | screen lang rank
 fit-stats | --map town --keys c overflow --lang fr | open=stats_screen overflow=0 | screen lang
 # The sheet with its icons, opened on the weapon's stat, and the tree's icons (PIX-442).
-fit-stats-mage | --map town stats --role mage --level 20 overflow --lang fr | open=stats_screen overflow=0 | screen lang
+fit-stats-mage | --map town stats --role mage --level 20 overflow --lang fr | open=stats_screen overflow=0 reading= | screen lang
 fit-stats-pseudo | --map town stats --role mage --level 20 overflow --pseudo | open=stats_screen overflow=0 | screen lang
 fit-skills-pseudo | --map town skills --level 20 overflow --pseudo | open=skills_screen overflow=0 | screen lang rank
 fit-codex | --map town --keys b overflow --lang fr | open=codex_screen overflow=0 | screen lang
@@ -1484,7 +1484,11 @@ fit-talk-large | --map town_hall large talk overflow --lang fr | open=dialogue_b
 fit-talk-large-vex | --map town_alchemist large talk overflow --lang fr | open=dialogue_box overflow=0 | screen lang town story
 fit-hall-large | --map town_hall large talk --keys e,e,e,pgdn overflow --lang fr | open=town_hall_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang town
 fit-hall-large-en | --map town_hall large talk --keys e,e,e,pgdn overflow --lang en | open=town_hall_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang town
-fit-stats-large | --map town large stats --role mage --level 20 overflow --lang fr | open=stats_screen overflow=0 | screen lang
+# A mage's Stats card holds its words whole under its numbers, with Large
+# reading text too, in either tongue (PIX-626's review: in its window they
+# paged it 72 px in French, 36 in English).
+fit-stats-large | --map town large stats --role mage --level 20 overflow --lang fr | open=stats_screen overflow=0 reading= | screen lang
+fit-stats-large-en | --map town large stats --role mage --level 20 overflow --lang en | open=stats_screen overflow=0 reading= | screen lang
 fit-craft-large | --map town_alchemist large shop --tab 2 --keys pgdn overflow --lang fr | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
 fit-craft-large-en | --map town_alchemist large shop --tab 2 --keys pgdn overflow --lang en | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
 fit-smith-large | --map town_smith large shop --tab 4 --keys pgdn overflow --lang fr | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
@@ -1503,6 +1507,14 @@ fit-pack-large | --map town large inventory overflow --lang fr | open=inventory_
 fit-pack-large-en | --map town large inventory overflow --lang en | open=inventory_screen overflow=0 | screen lang
 fit-pack-craft-large | --map town large inventory --tab 7 --keys s,s overflow --lang fr | open=inventory_screen overflow=0 | screen lang
 fit-pack-craft-large-en | --map town large inventory --tab 7 --keys s,s overflow --lang en | open=inventory_screen overflow=0 | screen lang
+# The doll's numbers in the kit's look (PIX-626): a pack a good third past
+# what the hero can carry says so on its weight bar and under it, in either
+# tongue and with Large reading text; a pack under it says no more.
+fit-pack-heavy | --map town --level 12 inventory heavy overflow --lang fr | open=inventory_screen overflow=0 carry=\d+/\d+ over | screen lang
+fit-pack-heavy-en | --map town --level 12 inventory heavy overflow --lang en | open=inventory_screen overflow=0 carry=\d+/\d+ over | screen lang
+fit-pack-heavy-large | --map town --level 12 large inventory heavy overflow --lang fr | open=inventory_screen overflow=0 carry=\d+/\d+ over | screen lang
+fit-pack-heavy-large-en | --map town --level 12 large inventory heavy overflow --lang en | open=inventory_screen overflow=0 carry=\d+/\d+ over | screen lang
+pack-carry | --map town inventory | open=inventory_screen carry=25/90 | screen
 # A pack whose first row's description runs past three lines of the big
 # type (the frostweave boots, in French: its page keys join the footer,
 # which must still fit; English says it in three, so nothing pages there);

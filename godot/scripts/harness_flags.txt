@@ -85,6 +85,7 @@ options |  | the options: over the title with title, else from the pause menu | 
 pause |  | the pause menu | pause | 340
 scanlines |  | with pause or options: the scanlines on
 inventory |  | the pack, worth reading: a fine sword, armour and a ring worn, potions | inventory | 360
+heavy |  | with inventory: wolf pelts piled in until the pack weighs a good third over what the hero can carry (PIX-626: the doll's weight bar red, overloaded)
 --tab | <n|name> | the tab the opened screen shows: inventory and shop by number, journal by name (quests, letters, post, book, feats)
 codex |  | the codex, a record to read | codex | 370
 bestiary |  | with codex: its bestiary

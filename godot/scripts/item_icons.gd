@@ -63,7 +63,8 @@ static func screen(screen_id: String) -> Texture2D:
 
 
 ## A stat's icon on hero creation (PIX-391: maxHp, mana, energy, strength,
-## intelligence, dexterity, defense), or null (none mapped).
+## intelligence, dexterity, defense) and StatBlock's (PIX-626: attack,
+## armor, which is total defence, and weight too), or null (none mapped).
 static func stat(name: String) -> Texture2D:
 	return _texture(_data()["stats"].get(name, ""))
 

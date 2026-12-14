@@ -23,6 +23,10 @@ const DOLL_RIGHT := [["weapon", "Weapon"], ["offhand", "Off-hand"], ["ring1", "R
 ## The paperdoll's card and the pack's page beside it (PIX-388): a gap
 ## apart, each the screen's page, the tabs standing on the page's top edge.
 const DOLL := Rect2(80, 96, 320, 536)
+## Where the doll's numbers start (StatBlock, PIX-626): the slots' own gap
+## under the left column's last slot (five at 62 apart from the inset, 56
+## tall), so that overloaded they end the page's inset over its foot.
+const STATS_TOP := UiStyle.INSET + 4 * 62 + 56 + 6
 const PAGE := Rect2(416, 96, 784, 536)
 ## The list's window, the page's inset in: six whole rows (PIX-576: 390 cut
 ## the seventh through its name), leaving the strip under it room for a
@@ -58,7 +62,6 @@ var doll: Control
 var tab_row: HBoxContainer
 var list: VBoxContainer
 var scroll: ScrollContainer
-var header: Label
 var sort_label: Label
 var purse: HBoxContainer
 ## The chosen row in full: an item's description, a recipe's station; in
@@ -72,8 +75,6 @@ var footer: HBoxContainer
 var about_name: Label
 ## Which rows shortened their names to fit (PIX-298), by index.
 var cut: Array[bool] = []
-## How full the pack is, beside the weight (red near capacity).
-var weight_fill: ColorRect
 var status: Label
 
 
@@ -84,20 +85,8 @@ func _open() -> void:
 	# The pack's ledger: a page under the tabs and the list.
 	add_child(UiStyle.page(PAGE))
 	add_child(UiStyle.title("Inventory"))
-	var weight := HBoxContainer.new()
-	weight.position = Vector2(LIST_LEFT, 22)
-	weight.add_theme_constant_override("separation", 10)
-	add_child(weight)
-	header = UiStyle.label("", 16, UiStyle.CREAM)
-	weight.add_child(header)
-	var track := ColorRect.new()
-	track.color = UiStyle.NIGHT
-	track.custom_minimum_size = Vector2(124, 12)
-	track.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	weight.add_child(track)
-	weight_fill = ColorRect.new()
-	weight_fill.position = Vector2(2, 2)
-	track.add_child(weight_fill)
+	# The weight is the doll's, with its numbers (PIX-626: a second, plain
+	# one stood up here).
 	sort_label = UiStyle.label("", 16, UiStyle.DUSK, Vector2(740, 22))
 	sort_label.custom_minimum_size = Vector2(300, 0)
 	sort_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -193,15 +182,7 @@ func _hands_changed() -> void:
 
 
 func _refresh() -> void:
-	var hero := GameState.hero
 	var pack := GameState.pack
-	var weight := pack.carried_weight()
-	var capacity := Skills.carry_capacity(hero, pack)
-	header.text = Text.t("Weight %d/%d") % [weight, capacity]
-	header.add_theme_color_override("font_color", Color(1, 0.45, 0.4) if weight > capacity else UiStyle.CREAM)
-	var share := clampf(float(weight) / maxi(1, capacity), 0.0, 1.0)
-	weight_fill.size = Vector2(120 * share, 8)
-	weight_fill.color = UiStyle.LAMP if share >= 0.9 else UiStyle.GOLD
 	sort_label.text = Text.t("Sorted by %s") % sort_name(GameState.settings.pack_sort)
 	UiStyle.purse_set(purse, pack.gold)
 	_build_doll()
@@ -593,15 +574,10 @@ func _build_doll() -> void:
 			box.position = Vector2(column[1], y)
 			doll.add_child(box)
 			y += 62.0
-	var pack := GameState.pack
-	var weapon := HeroRules.weapon(pack)
-	var attack := HeroRules.effective_stat(hero, pack, HeroRules.weapon_stat(pack)) + (HeroRules.gear_damage(weapon) if not weapon.is_empty() else 2)
-	var lines: Array[String] = [Text.t("ATK %d") % attack, Text.t("DEF %d") % HeroRules.total_defense(hero, pack)]
-	for stat: String in ["strength", "intelligence", "dexterity"]:
-		var granted := pack.granted_stat(stat)
-		lines.append("%s %d%s" % [Text.t(Skills.ABBR[stat]), hero.stats[stat], "  +%d" % granted if granted > 0 else ""])
-	lines.append(Text.t("Weight %d/%d") % [pack.carried_weight(), Skills.carry_capacity(hero, pack)])
-	var numbers := UiStyle.label("\n".join(lines), 15, UiStyle.INK, Vector2(UiStyle.INSET, 350))
+	# The numbers in the kit's look under the slots (PIX-626), the page's
+	# inset in, clear of the last slot's frame.
+	var numbers := StatBlock.whole(hero, GameState.pack, DOLL.size.x - 2 * UiStyle.INSET)
+	numbers.position = Vector2(UiStyle.INSET, STATS_TOP)
 	doll.add_child(numbers)
 
 
