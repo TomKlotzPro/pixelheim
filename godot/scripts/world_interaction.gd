@@ -841,7 +841,9 @@ func update_prompt() -> void:
 		_fresh_key()
 		# The hero as drawn, a villager's width (their figure's).
 		var hero := Rect2(world.player.global_position + Vector2(-Npc.FIGURE_WIDE / 2.0, Hud.HERO_BODY.position.y), Vector2(Npc.FIGURE_WIDE, Hud.HERO_BODY.size.y))
-		_show_at(folk_spot((beside["who"] as Npc).figure(), prompt_label.size, beside["side"] == Vector2i.DOWN, hero))
+		var npc := beside["who"] as Npc
+		var west := world.map.covered.has(npc.cell + Vector2i.RIGHT) and not world.map.covered.has(npc.cell + Vector2i.LEFT)
+		_show_at(folk_spot(npc.figure(), prompt_label.size, beside["side"] == Vector2i.DOWN, hero, west))
 		# Their mark back while a word rising there hides the plate.
 		(beside["who"] as Npc).prompted = prompt_label.visible
 		return
@@ -912,9 +914,11 @@ static func prompt_spot(target: Rect2, cell: Vector2i, size: Vector2, below := f
 ## it stands at their side, head high. Never on the `hero` drawn there
 ## (PIX-590: Bram, a step from the cell under the hero's and still drawn
 ## beside them, had the plate at his side, over the hero whole): the other
-## of the two places then.
-static func folk_spot(figure: Rect2, size: Vector2, above: bool, hero := Rect2()) -> Vector2:
-	var side := Vector2(figure.end.x + PROMPT_CLEAR, figure.position.y).round()
+## of the two places then. Their side is the west one when something stands
+## east of them (PIX-639: by a wayside pedlar's handcart, it read as « press
+## E on the cart »).
+static func folk_spot(figure: Rect2, size: Vector2, above: bool, hero := Rect2(), west := false) -> Vector2:
+	var side := Vector2(figure.position.x - PROMPT_CLEAR - size.x if west else figure.end.x + PROMPT_CLEAR, figure.position.y).round()
 	var over := Vector2(figure.get_center().x - size.x / 2.0, figure.position.y - PROMPT_CLEAR - size.y).round()
 	var first := side if above else over
 	# A pixel round it for its bob.
