@@ -1595,3 +1595,7 @@ fit-salvage-long | --load res://test/fixtures/frostweave_mage.json --map town_sm
 fit-hall-holdings | --load res://test/fixtures/frostweave_mage.json --map town_hall hall --own town_shop,town_smith overflow --lang fr | open=town_hall_screen overflow=0 | screen lang town save
 fit-workbench | --map town_house home --mode workbench overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
 fit-trophies | --map town_house home --mode trophies overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
+# A recipe's card at the workbench (PIX-630): what it needs, a missing making's "picked from…"
+# hanging under it where it wraps; in French with Large reading text it pages in its card.
+fit-workbench-recipe | --map town_house home --mode workbench large --keys s,s,s,s,s,s,s,s,s,s,s,s overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
+fit-workbench-recipe-en | --map town_house home --mode workbench --keys s,s,s,s,s,s,s,s,s,s,s,s overflow --lang en | open=home_screen overflow=0 | screen lang rooms

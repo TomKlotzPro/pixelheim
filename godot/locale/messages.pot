@@ -20665,10 +20665,6 @@ msgid "Made %s."
 msgstr ""
 
 #: scripts/home_screen.gd
-msgid "Missing materials or skill."
-msgstr ""
-
-#: scripts/home_screen.gd
 msgid "Not possible right now."
 msgstr ""
 
@@ -22201,10 +22197,6 @@ msgid "forge"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "from %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "how many"
 msgstr ""
 
@@ -22449,6 +22441,10 @@ msgid "Music"
 msgstr ""
 
 #: scripts/stat_block.gd
+msgid "Armor"
+msgstr ""
+
+#: scripts/stat_block.gd
 msgid "Overloaded: chests stay shut"
 msgstr ""
 
@@ -22594,6 +22590,10 @@ msgstr ""
 
 #: scripts/state/economy.gd
 msgid "every time"
+msgstr ""
+
+#: scripts/state/economy.gd
+msgid "from %s"
 msgstr ""
 
 #: scripts/state/economy.gd
@@ -22942,10 +22942,6 @@ msgstr ""
 
 #: scripts/state/skills.gd
 msgid "Attack with bows, daggers and DEX skills (Aimed Shot, Backstab)."
-msgstr ""
-
-#: scripts/state/skills.gd
-msgid "DEF %d"
 msgstr ""
 
 #: scripts/state/skills.gd

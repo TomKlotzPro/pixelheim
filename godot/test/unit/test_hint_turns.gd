@@ -625,6 +625,32 @@ func test_the_log_is_put_away_while_a_conversation_is_open() -> void:
 	assert_true(world.messages.log_box.visible, "anything else joining the world leaves it")
 
 
+## PIX-638: Ignite learned onto key 2 on the Skills page, Fireball moved to
+## 2 before it closed, and the hint still said « press 2 ». It names the key
+## the skill is on as its line is said, again as the world runs once more,
+## and nothing once the skill is off the bar.
+func test_a_skills_hint_names_the_key_it_is_on_now() -> void:
+	var hero := GameState.hero
+	var dock := hero.skill_dock.duplicate()
+	hero.skill_dock.assign(["fireball", "ignite", "", "", "", ""])
+	# The Skills page holds the world while the skill is learned and moved.
+	Screen._holds += 1
+	world.child_entered_tree.emit(autofree(Screen.new()))
+	hud.skill_learned({"id": "ignite", "name": "Ignite"}, 2)
+	assert_eq(_up(), "skill:ignite")
+	hero.skill_dock.assign(["ignite", "fireball", "", "", "", ""])
+	Screen._holds -= 1
+	world.messages.update()
+	assert_eq(_lines(), [Controls.say("Ignite: press {key:skill_1} to use it.")], "the key it moved to")
+	Screen._holds += 1
+	world.child_entered_tree.emit(autofree(Screen.new()))
+	hero.skill_dock.assign(["frost_nova", "fireball", "", "", "", ""])
+	Screen._holds -= 1
+	world.messages.update()
+	assert_eq([_up(), _lines()], ["", []], "off the bar: no key to name")
+	hero.skill_dock.assign(dock)
+
+
 ## PIX-614: with Large reading text, « Quest accepted » stood out over the
 ## next talk's box, cut by it. The plate is put away with the log.
 func test_the_plate_is_put_away_while_a_conversation_is_open() -> void:

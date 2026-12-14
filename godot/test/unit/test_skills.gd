@@ -31,14 +31,14 @@ func test_the_stat_sheet_reads_like_the_webs() -> void:
 			["strength", "ATK 13 · carry 87", "ATK 14 · carry 90"],
 			["intelligence", "powers INT skills", "powers INT skills"],
 			["dexterity", "powers bows, daggers and DEX skills", "powers bows, daggers and DEX skills"],
-			["defense", "DEF 8 · turns aside 71% of a level-1 hit", "DEF 9 · turns aside 74% of a level-1 hit"],
+			["defense", "Armor 8 · turns aside 71% of a level-1 hit", "Armor 9 · turns aside 74% of a level-1 hit"],
 			["endurance", "HP 42 · EN 8 · regen 2/s", "HP 43 · EN 10 · regen 2/s"],
 		],
 		"mage": [
 			["strength", "carry 69", "carry 72"],
 			["intelligence", "ATK 17 · skill power 22 · MP 24", "ATK 18 · skill power 24 · MP 26"],
 			["dexterity", "powers bows, daggers and DEX skills", "powers bows, daggers and DEX skills"],
-			["defense", "DEF 5 · turns aside 61% of a level-1 hit", "DEF 6 · turns aside 65% of a level-1 hit"],
+			["defense", "Armor 5 · turns aside 61% of a level-1 hit", "Armor 6 · turns aside 65% of a level-1 hit"],
 			["endurance", "HP 28", "HP 29"],
 		],
 	}
@@ -49,6 +49,21 @@ func test_the_stat_sheet_reads_like_the_webs() -> void:
 			var info := Skills.info(row[0], kit[0], kit[1])
 			assert_eq([info["now"], info["next"]], [row[1], row[2]], "%s %s" % [role, row[0]])
 			assert_eq(info["blurb"], Text.t(Skills.BLURBS[row[0]]))
+
+
+## PIX-632: with a ring of strength on, the Stats card's « Now: ATK 13 »
+## stood under the doll's ATK 14. The card counts what is worn, as the doll
+## and a real blow do, now and with a point.
+func test_the_cards_attack_is_the_dolls_with_gear_worn() -> void:
+	var kit := _equipped("warrior", "rusty_sword")
+	var hero: HeroState = kit[0]
+	var pack: InventoryState = kit[1]
+	var ring := InventoryState.create_gear("band_of_grit")
+	pack.gear.append(ring)
+	pack.equipped["ring1"] = ring["uid"]
+	var info := Skills.info("strength", hero, pack)
+	assert_eq(HeroRules.attack(hero, pack), 14, "the doll's: STR 9 and the ring's 1, the sword's 4")
+	assert_eq([info["now"], info["next"]], ["ATK 14 · carry 90", "ATK 15 · carry 93"])
 
 
 func test_stat_points_buy_their_stat_and_its_pools() -> void:
