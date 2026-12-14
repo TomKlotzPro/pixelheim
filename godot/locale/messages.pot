@@ -2077,6 +2077,10 @@ msgid "A BOARD ON THE SQUARE: a notice board by the square lists what Pixelheim 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A Beyond the tree rank says what it does before you spend a point, and a row's answer goes when you choose another"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A CAT, A DOG AND TWO CHILDREN: Pixelheim has a cat that judges you, a dog that leans on you, and - once it's a village - Pip and Nell running about the square"
 msgstr ""
 
@@ -2286,6 +2290,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A boss's health bar now goes away when it falls, however it falls"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A boss's roar shows the moment its second act begins, and a fight's lines never follow you after a fall or onto another map"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -2678,6 +2686,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A skill pressed just after a swing or another skill is kept and goes as soon as you can; if it can't, its slot flashes"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A skill's hint names the key it sits on now, even after you move it"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4702,6 +4714,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In Saves from the title, E plays the hero at once, and the last one played is tagged as such"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In Their Moment"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8497,6 +8513,10 @@ msgid "The woods are worked out once a session: going back into the Deepwood, or
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The workbench shows what each recipe needs and what is missing, sorted by trade, and says why when it can't craft"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The world got redrawn: mottled grass, real cobblestone roads, rippled sand, sunlit tree canopies, and water with depth, crests and foam where it meets the land"
 msgstr ""
 
@@ -8626,6 +8646,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Total defence has its own armour icon, apart from the defence stat's shield"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Total defence is called Armor, so it can't be mistaken for the DEF stat, and the attack shown is the same everywhere, rings included"
 msgstr ""
 
 #: assets/data/changelog.json

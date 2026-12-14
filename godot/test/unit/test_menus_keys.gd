@@ -940,3 +940,12 @@ func test_the_packs_list_ends_on_a_whole_row() -> void:
 		assert_lt(pack.selected, pack.list.get_child_count() - 1, "large %s: not at the list's end" % large)
 		assert_eq(pack.scroll.scroll_vertical % int(pitch), 0, "large %s: scrolled %s, rows of %s" % [large, pack.scroll.scroll_vertical, pitch])
 		pack.close()
+
+
+## On Stats too, what was said of a row goes when another is chosen
+## (PIX-631: « Deeper power: … 1/10. » stood under Blood price's card).
+func test_stats_says_nothing_of_the_row_left() -> void:
+	var stats := _open(StatsScreen.new()) as StatsScreen
+	stats.status.text = "Deeper power: +3% skill power a rank. 1/10."
+	stats._select(stats.selected + 1)
+	assert_eq(stats.status.text, "", "the line goes with the row")

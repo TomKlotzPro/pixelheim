@@ -1,6 +1,18 @@
 {
   "releases": [
     {
+      "version": "0.437.0",
+      "date": "2026-12-14",
+      "codename": "In Their Moment",
+      "notes": [
+        "A boss's roar shows the moment its second act begins, and a fight's lines never follow you after a fall or onto another map",
+        "Total defence is called Armor, so it can't be mistaken for the DEF stat, and the attack shown is the same everywhere, rings included",
+        "A Beyond the tree rank says what it does before you spend a point, and a row's answer goes when you choose another",
+        "A skill's hint names the key it sits on now, even after you move it",
+        "The workbench shows what each recipe needs and what is missing, sorted by trade, and says why when it can't craft"
+      ]
+    },
+    {
       "version": "0.436.0",
       "date": "2026-12-14",
       "codename": "Whole Tents",

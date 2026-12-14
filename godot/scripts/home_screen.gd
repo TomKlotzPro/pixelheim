@@ -108,13 +108,5 @@ func _open() -> void:
 		info.custom_minimum_size.x = CARD.size.x - 2 * UiStyle.INSET - ShopScreen.BAR - Layout.BAR_GAP
 
 
-## What was said of a row goes when another is chosen, as at the counter
-## (PIX-571): « Still missing: Health Potion » stood under the next
-## recipe's card (PIX-630).
-func _select(index: int) -> void:
-	status.text = ""
-	super(index)
-
-
 func _row_for(label: String, note: String, enabled: bool, action: Callable, why := "Not possible right now.") -> Dictionary:
 	return {"label": label, "note": note, "enabled": enabled, "action": action, "why": why}
