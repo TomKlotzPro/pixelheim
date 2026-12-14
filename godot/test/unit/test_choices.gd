@@ -99,8 +99,8 @@ func test_odile_and_bram_sit_on_the_bench_on_market_day_once_she_is_told() -> vo
 	var sat := seated.filter(func(npc: Dictionary) -> bool: return npc.get("seated", false))
 	assert_eq(_ids(sat), ["villager_bram", "reach_odile"])
 	assert_eq(_ids(seated).count("villager_bram"), 1, "Bram once, on the bench")
-	assert_true(sat[0]["bench"] and not sat[1]["bench"], "one bench, drawn by its left end")
-	assert_eq(int(sat[1]["x"]), int(sat[0]["x"]) + 1, "side by side")
+	assert_eq([sat[0]["face"], sat[1]["face"]], ["right", "left"], "facing each other")
+	assert_eq(int(sat[1]["x"]), int(sat[0]["x"]) + 2, "a cell clear of each other, no bench between (PIX-627)")
 	assert_eq(int(sat[1]["y"]), int(sat[0]["y"]))
 	var map := MapData.load_by_id("town")
 	for npc: Dictionary in sat:
@@ -153,6 +153,7 @@ func test_an_answers_thread_is_only_for_the_hero_who_gave_it() -> void:
 func test_each_answers_row_says_what_it_pays() -> void:
 	assert_eq(Choices.pay({"gold": 40, "xp": 12}), "40 gold, 12 XP")
 	assert_eq(Choices.pay({"gold": 60, "xp": 25, "itemId": "pearl"}), "60 gold, 25 XP, Pearl")
+	assert_eq(Choices.pay({"xp": 5, "stamp": true}), "5 XP, a postmark", "a wayside answer's stamp (PIX-625)")
 	for quest_id: String in ASKED:
 		for option: Dictionary in Quests.by_id(quest_id)["choice"]["options"]:
 			assert_ne(Choices.pay(option["reward"]), "", "%s:%s pays something, and says so" % [quest_id, option["id"]])

@@ -87,9 +87,11 @@ static func boot(flags: HarnessFlags, state: Node) -> void:
 			state.slots.read_only = true
 		# `--load <file>`: a save played as it loads from a slot (a code or
 		# a v5 file: the fixtures in test/fixtures), nothing written back
-		# (PIX-302: where a save wakes).
+		# (PIX-302: where a save wakes). A code itself is taken as given: the
+		# web build has no file of a player's to read (PIX-627, play.py).
 		if state.slot == GameState.NO_SLOT and flags.has("--load"):
-			loaded = SaveCodec.parse_any(FileAccess.get_file_as_string(flags.value("--load")))
+			var given := flags.value("--load")
+			loaded = SaveCodec.parse_any(given if given.begins_with("PXH2.") else FileAccess.get_file_as_string(given))
 	state.wake(flags.has("--slot"), loaded)
 
 

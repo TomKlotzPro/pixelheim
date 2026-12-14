@@ -134,7 +134,7 @@ static func grazes(map: MapData, kept: Dictionary, cell: Vector2i) -> bool:
 static func kept_on(map: MapData, decks: Variant, pieces: Array) -> Dictionary:
 	var out := Hamlet.kept_on(map, decks)
 	if map.id == "town":
-		out.merge(Yards.kept(map))
+		out.merge(Yards.kept())
 	for piece: Dictionary in pieces:
 		for cell: Vector2i in piece["cells"]:
 			out[cell] = true

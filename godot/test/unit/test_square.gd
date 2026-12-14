@@ -1,0 +1,162 @@
+extends GutTest
+## The town on every kind of day (PIX-627): Tom's festival square had an
+## old man, a straw hat and the barker in one column, their figures over
+## one another. On an ordinary day, on market day, on a festival day and on
+## a festival that falls on market day, at every age, with everyone the
+## story can bring home: nobody stands within a cell of anybody else, nor
+## on anything set out, whether pacing by their door by day or gathered on
+## the square at dusk and all a festival day; and the square's spots stand
+## in small groups over the whole of it, clear of the fountain.
+
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+const TownYards := preload("res://test/unit/test_yards.gd")
+const KINDS := ["ordinary", "market", "festival", "both"]
+## Market day (MarketDay.on_day: every seventh, the seventh) and another.
+const MARKET_DAY := 6
+const OTHER_DAY := 3
+## The paces of a whole round of every wanderer's loop: four beats a pace,
+## loops of one to four cells (Npcs.pace_offset).
+const BEATS := 48
+
+
+func test_nobody_stands_on_another_or_on_what_is_set_out() -> void:
+	for age in Town.MAX_TIER + 1:
+		for kind: String in KINDS:
+			var market: bool = kind in ["market", "both"]
+			var festival: bool = kind in ["festival", "both"]
+			if age == 0 and (market or festival):
+				continue
+			var state := _state(age)
+			var day := MARKET_DAY if market else OTHER_DAY
+			assert_eq(MarketDay.open(state.progression, state.settlement, day), market, "age %d %s: the market's day" % [age, kind])
+			var map := _town(age, market, festival)
+			var folk := Folk.on("town", state.progression, state.settlement, state.post, festival, day)
+			assert_eq(folk.any(func(npc: Dictionary) -> bool: return npc["id"] == "reach_odile"), market, "age %d %s: Odile in town on market day" % [age, kind])
+			var still := Folk.still(folk)
+			var wanderers := folk.filter(func(npc: Dictionary) -> bool: return npc.get("wander", false))
+			var said := "age %d, %s day" % [age, kind]
+			var wrong := {}
+			# By day the wanderers pace their loops (not on a festival).
+			for beat in BEATS if not festival else 0:
+				var stood: Array[Dictionary] = []
+				for npc: Dictionary in folk:
+					var at := Vector2i(int(npc["x"]), int(npc["y"]))
+					if npc.get("wander", false):
+						at += Npcs.pace_offset(npc, Npcs.offsets_for(npc, map, still), beat)
+					stood.append({"id": npc["id"], "at": at})
+				wrong.merge(_apart(stood, map, "pacing"))
+			# At dusk, and all a festival day, they gather on the square.
+			var spots := Town.gathering_spots(map, still)
+			assert_gte(spots.size(), wanderers.size(), "%s: a spot on the square for each of the %d wanderers" % [said, wanderers.size()])
+			var gathered: Array[Dictionary] = []
+			for npc: Dictionary in folk:
+				var at := Vector2i(int(npc["x"]), int(npc["y"]))
+				if npc.get("wander", false):
+					at = spots[wanderers.find(npc)] if wanderers.find(npc) < spots.size() else at
+					# A figure's head rises into the cell above: there, over a
+					# crate or a stall, they read as standing in it.
+					if map.covered.has(at + Vector2i.UP):
+						wrong["gathered: %s's head over what is set out at %s" % [npc["id"], at + Vector2i.UP]] = true
+				gathered.append({"id": npc["id"], "at": at})
+			wrong.merge(_apart(gathered, map, "gathered"))
+			assert_eq(wrong.keys(), [], said)
+
+
+func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void:
+	var map := _town(Town.MAX_TIER, false, true)
+	var square := Rect2i(32, 20, 17, 9)
+	var fountain: Array[Vector2i] = []
+	for cell: Vector2i in map.grid:
+		if map.grid[cell] == "well" and square.has_point(cell):
+			fountain.append_array([cell, cell + Vector2i.RIGHT, cell + Vector2i.DOWN, cell + Vector2i.ONE])
+	assert_eq(fountain.size(), 4, "the fountain found")
+	var spots := Town.gathering_spots(map)
+	var west := 0
+	for spot in spots:
+		assert_true(square.has_point(spot), "%s on the square" % spot)
+		assert_false(fountain.any(func(cell: Vector2i) -> bool: return _near(spot, cell)), "%s clear of the fountain's rim" % spot)
+		assert_eq(spots.filter(func(other: Vector2i) -> bool: return _near(spot, other)).size(), 1, "%s a cell clear of the others" % spot)
+		west += 1 if spot.x < Town.square().x else 0
+		var face := Town.gathering_face(spot)
+		var group := spots.filter(func(other: Vector2i) -> bool: return other != spot and (other - spot).length() <= 4.5)
+		assert_true(group.any(func(other: Vector2i) -> bool: return _faces(spot, face, other)), "%s faces someone of its group" % spot)
+	var groups: Array = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/town.json"))["gathering"]["groups"]
+	assert_eq(spots.size(), groups.reduce(func(count: int, group: Array) -> int: return count + group.size(), 0), "every spot open on a festival day")
+	assert_between(float(west) / spots.size(), 1.0 / 3.0, 2.0 / 3.0, "a third of them on either side of the fountain at least")
+	assert_eq(Town.gathering_face(Vector2i.ZERO), "down", "no spot: to the street")
+
+
+## A hero at the town's `age` with everyone the story can bring home:
+## every recruit settled, Morvax home on his place by the fountain every
+## day, and Odile told, so she and Bram keep company there on market day
+## (Choices.seated).
+func _state(age: int) -> GameStateScript:
+	var state: GameStateScript = autofree(GameStateScript.new())
+	state.settlement.town_tier = age
+	state.settlement.projects.assign(Town.projects_through(age))
+	state.settlement.settlers.assign(Npcs.recruits().map(func(recruit: Dictionary) -> String: return recruit["id"]))
+	state.progression.prologue = Prologue.DONE
+	state.progression.story_seen.append("ending_home")
+	state.progression.quests["odile_letters"] = {"progress": 1, "done": true, "choice": "tell"}
+	assert_eq(Homecoming.chosen(state.progression), Homecoming.HOME)
+	return state
+
+
+## The town at `age` as MapView covers it: its props, its yards (the
+## market's stalls on market day) and its camps: the boards, the post box
+## and its house, a festival's stalls, Mirelle's table, Sela's tent in the
+## Ashes.
+func _town(age: int, market: bool, festival: bool) -> MapData:
+	var town: Dictionary = TownYards._town(age)
+	var map: MapData = town["map"]
+	# The camps first, as CampsLayer plans them before the yards are laid.
+	var camps: Array[Vector2i] = [Town.project_board(), Town.bounty_board(), Post.box_cell(), Town.bank_desk().position, Town.bank_desk().end - Vector2i.ONE]
+	camps.append_array(Post.house_cells())
+	var tent := Town.ashes_tent(Town.projects_through(age))
+	if tent.x >= 0:
+		camps.append_array([tent, tent + Vector2i.RIGHT])
+	for stall: Dictionary in Town.festival("stalls") if festival else []:
+		camps.append(Vector2i(int(stall["x"]), int(stall["y"])))
+	for cell in camps:
+		map.covered[cell] = true
+	var laid: Dictionary = Hamlet.plan(map, town["kept"], Yards.plan(map, town["built"]["pieces"], age, market))
+	# Every visitor's stall stands, a festival's tents up or not: a keeper by
+	# no stall stood about on the square (PIX-627, the festival's tents in
+	# the way of two of the City's).
+	var stalls: Array = laid["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("market", false))
+	assert_eq(stalls.size(), MarketDay.stalls(age).size() if market else 0, "age %d%s: every stall of the market's stands" % [age, ", a festival" if festival else ""])
+	for cell: Vector2i in laid["blocks"]:
+		map.covered[cell] = true
+	return map
+
+
+## What is wrong with where `stood` ({id, at}) stand, `when` (pacing or
+## gathered), as keys: one on what is set out or off open ground, two
+## within a cell of each other.
+func _apart(stood: Array[Dictionary], map: MapData, when: String) -> Dictionary:
+	var wrong := {}
+	for i in stood.size():
+		var at: Vector2i = stood[i]["at"]
+		if not map.is_walkable(at) or map.covered.has(at):
+			wrong["%s: %s on %s" % [when, stood[i]["id"], at]] = true
+		for other: Dictionary in stood.slice(i + 1):
+			if _near(at, other["at"]):
+				wrong["%s: %s and %s" % [when, stood[i]["id"], other["id"]]] = true
+	return wrong
+
+
+static func _near(a: Vector2i, b: Vector2i) -> bool:
+	return absi(a.x - b.x) <= 1 and absi(a.y - b.y) <= 1
+
+
+## Whether one at `at` facing `face` looks toward `other`.
+static func _faces(at: Vector2i, face: String, other: Vector2i) -> bool:
+	var to := other - at
+	match face:
+		"left":
+			return to.x < 0
+		"right":
+			return to.x > 0
+		"up":
+			return to.y < 0
+	return to.y > 0

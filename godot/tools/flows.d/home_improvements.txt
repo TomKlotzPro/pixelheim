@@ -1,0 +1,33 @@
+# The house's improvements (PIX-628): a feature's flows, read after
+# tools/flows.txt as its own (scripts/features/home_improvements/), a line
+# each as in flows.txt. Odo sells each improvement a step at a time on his
+# Home tab, a step a bigger house must hold refused until it stands; the
+# house lays each corner the next time the hero walks in, with a gold
+# bloom and its name the first time; and the bonus works.
+#
+# The bare hut, then each house with every step it takes: its corners, the
+# canopy over the manor's bed, the nook's cauldron with the herb rack's
+# last step, the hero's sword on the rack.
+home-bare | --map town_house --improved none | map=town_house improved=none laid none rack none unseen 0 buff none | rooms
+home-hut | --map town_house --improved all | map=town_house improved=bed:1,hearth:1,study:1,rack:1,herbs:1,strongbox:1,barrel:1 laid barrel3,bed1,hearth1,herbs3,rack2,strongbox1,study2 rack rusty_sword unseen 7 buff rested5,regen1,xp0.03,crit0.02,gold0.03,potion0.05 | rooms
+home-cottage | --map town_house --house-tier 2 --improved all | map=town_house improved=bed:2,hearth:2,study:2,rack:1,herbs:2,strongbox:2,barrel:1 laid barrel3,bed1,hearth3,herbs6,rack3,strongbox2,study6 rack rusty_sword unseen 7 buff rested10,regen1,xp0.06,crit0.02,gold0.05,potion0.1 | rooms
+home-manor | --map town_house --house-tier 3 --improved all | map=town_house improved=bed:3,hearth:2,study:2,rack:2,herbs:3,strongbox:2,barrel:1 laid barrel3,bed1,hearth3,herbs8,rack5,strongbox2,study8 canopy nook rack rusty_sword unseen 7 buff rested15,regen1,xp0.06,crit0.04,gold0.05,potion0.15 | rooms
+# Bought at Odo's: the Home tab's first row is the bigger deed, the second
+# the bed's next step. The wooden bed paid for; the feather bed refused in
+# the hut, the Cottage named; the same refused at the Cottage for no gold.
+home-buy | --map town_shop --improved none shop --tab 2 --keys s,e --lang en | open=shop_screen gold=250 odo=Feather Bed: Wooden Bed, bought\. It's in place the next time you walk in\. | rooms trade screen
+home-refused | --map town_shop --improved bed:1 shop --tab 2 --keys s,e --lang en | open=shop_screen gold=500 odo=Feather Bed: That needs a bigger house first: Cottage\. Odo sells that deed too\. | rooms trade screen
+home-refused-fr | --map town_shop --improved bed:1 shop --tab 2 --keys s,e --lang fr | open=shop_screen gold=500 odo=Lit de plumes.* | rooms trade screen lang
+# Walking in: the corners bought since show once, a bloom over each and
+# their names on the plate, then nothing more to show.
+home-walk-in | --map town --at 15,27 --improved bed:1,study:1 --walk u --wait 0.6 --lang en | map=town_house plate=New at home: Wooden Bed; Bookshelf\. improved=bed:1,study:1 laid bed1,study2 rack none unseen 0 buff rested5,xp0.03 | rooms town
+# The bonus working: a night in the feather bed rests for ten fights more;
+# the hearth's kitchen leaves a warm stew on the hearth for the road.
+home-rested | --map town_house --house-tier 2 --improved bed:2 --at 2,4 --keys w,e --wait 2 --lang en | map=town_house plate=.*well rested: \+10% XP for your next 40 fights\. | rooms
+home-meal | --map town_house --house-tier 2 --improved hearth:2 --at 2,4 --keys w,e --wait 2 --lang en | map=town_house plate=.*A warm Hunter's Stew waits on the hearth, for the road\. | rooms
+# The village notices (deedLines house:improved).
+home-news | --map town --improved hearth:2 --talk-to villager_bram --lang en | open=dialogue_box said=Hearth Kitchen, is it\? I've a fence\..* | town story
+home-news-fr | --map town --improved hearth:2 --talk-to villager_bram --lang fr | open=dialogue_box said=.*clôture.* | town story lang
+# Odo's Home tab in both languages, a row chosen so its card speaks.
+fit-home | --map town_shop --improved bed:1 shop --tab 2 --keys s overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
+fit-home-en | --map town_shop --improved bed:1 shop --tab 2 --keys s overflow --lang en | open=shop_screen overflow=0 | screen lang trade

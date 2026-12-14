@@ -14,14 +14,18 @@ const ROOMS := {
 const FIXTURES := ["bed", "hearth", "forge", "anvil", "cauldron", "shelf", "trophy_shelf", "counter", "garden", "crate", "barrel"]
 
 
-## The room as it was (`dress` false) or dressed.
+## The room as it was (`dress` false) or dressed: the hero's house with
+## every improvement its tier takes (PIX-628).
 func _room(key: String, dress: bool) -> MapData:
 	var room: Array = ROOMS[key]
 	var map := MapData.load_tiered(room[0], [], int(room[1]))
-	var plan := PunyInterior.plan(map.id, map.grid)
+	var steps := Town.improvements_for(int(room[1])) if dress and map.id == PunyInterior.HOME else {}
+	if dress and map.id == PunyInterior.HOME:
+		PunyInterior.unbuilt(map.grid, steps)
+	var plan := PunyInterior.plan(map.id, map.grid, steps)
 	var blocked: Array = plan["blocked"]
 	if dress:
-		var dressed := PunyInterior.furnish(map.id + map.variant, map.grid, PunyInterior.reserved(map, []))
+		var dressed := PunyInterior.furnish(map.id + map.variant, map.grid, PunyInterior.reserved(map), steps)
 		assert_eq(dressed["skipped"], [], "%s: every piece fits" % key)
 		assert_gt(dressed["objects"].size() + dressed["tops"].size(), 8, "%s is furnished" % key)
 		blocked = blocked + dressed["blocked"]
@@ -80,14 +84,33 @@ func test_pieces_are_furniture_never_villagers() -> void:
 				assert_lt(int(part[1]), int(piece["size"][1]), name)
 
 
-func test_the_heros_own_furniture_comes_first() -> void:
-	var map := MapData.load_tiered("town_house", [], 1)
-	# A pie table where the hero set a bench: the table yields.
-	var table: Array = PunyInterior.interiors()["rooms"]["town_house"]["pieces"].filter(func(p: Array) -> bool: return p[0] == "pie_table")[0]
-	var bench := Vector2i(int(table[1]), int(table[2]) + 1)
-	var dressed := PunyInterior.furnish("town_house", map.grid, PunyInterior.reserved(map, [{"x": bench.x, "y": bench.y}]))
-	assert_has(dressed["skipped"], "pie_table")
-	assert_false(dressed["blocked"].has(bench))
+## PIX-628: each step of each improvement a house takes dresses its corner
+## there whole, laid by hand in interiors.json (the bed's look alone where
+## the room lays nothing for it); the bare house lays none of them; the
+## manor's cauldron comes with the herb rack's last step.
+func test_every_improvement_dresses_its_corner_in_every_house_that_takes_it() -> void:
+	for tier in [1, 2, 3]:
+		var key := "town_house" if tier == 1 else "town_house@%d" % tier
+		var bare := MapData.load_tiered("town_house", [], tier)
+		PunyInterior.unbuilt(bare.grid, {})
+		assert_true(PunyInterior.furnish(key, bare.grid, PunyInterior.reserved(bare))["corners"].is_empty(), "%s bare" % key)
+		for entry: Dictionary in Town.improvements():
+			var id: String = entry["id"]
+			for step in range(1, entry["steps"].size() + 1):
+				if int(Town.improvement_step(id, step)["tier"]) > tier:
+					continue
+				var map := MapData.load_tiered("town_house", [], tier)
+				PunyInterior.unbuilt(map.grid, {id: step})
+				var dressed := PunyInterior.furnish(key, map.grid, PunyInterior.reserved(map), {id: step})
+				assert_eq(dressed["skipped"], [], "%s: %s step %d fits" % [key, id, step])
+				var laid: Array = dressed["corners"].get(id, [])
+				assert_true(not laid.is_empty() or PunyInterior.HOME_LOOKS.has(id), "%s: %s step %d shows" % [key, id, step])
+	var manor := MapData.load_tiered("town_house", [], 3)
+	PunyInterior.unbuilt(manor.grid, {"herbs": 2})
+	assert_false(manor.grid.values().has("cauldron"), "no nook before its step")
+	manor = MapData.load_tiered("town_house", [], 3)
+	PunyInterior.unbuilt(manor.grid, {"herbs": 3})
+	assert_true(manor.grid.values().has("cauldron"), "the alchemy nook's cauldron")
 
 
 ## No window behind what hangs on a wall (PIX-582): the keep's and the
@@ -99,7 +122,7 @@ func test_nothing_hangs_over_a_window() -> void:
 		var room: Array = ROOMS[key]
 		var map := MapData.load_tiered(room[0], [], int(room[1]))
 		var walls: Dictionary = PunyInterior.plan(map.id, map.grid)["walls"]
-		var dressed := PunyInterior.furnish(map.id + map.variant, map.grid, PunyInterior.reserved(map, []))
+		var dressed := PunyInterior.furnish(map.id + map.variant, map.grid, PunyInterior.reserved(map))
 		for cell: Vector2i in dressed["objects"].merged(dressed["tops"]):
 			covered += int(PunyInterior.is_window(int(walls.get(cell, -1))))
 		PunyInterior.unglaze(map.id, walls, dressed)
@@ -117,7 +140,7 @@ func test_nothing_hangs_over_a_window() -> void:
 ## stools; the way from the door to the bar stays open.
 func test_the_inns_middle_floor_is_furnished() -> void:
 	var map := MapData.load_by_id("town_inn")
-	var dressed := PunyInterior.furnish("town_inn", map.grid, PunyInterior.reserved(map, []))
+	var dressed := PunyInterior.furnish("town_inn", map.grid, PunyInterior.reserved(map))
 	for cell: Vector2i in [Vector2i(6, 6), Vector2i(9, 7), Vector2i(18, 3), Vector2i(21, 3)]:
 		assert_true(dressed["objects"].has(cell), "a table or a seat at %s" % cell)
 	for cell: Vector2i in [Vector2i(5, 5), Vector2i(10, 8), Vector2i(18, 3), Vector2i(21, 4), Vector2i(12, 6)]:

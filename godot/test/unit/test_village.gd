@@ -169,7 +169,7 @@ func test_the_houses_the_ages_raise_stand_clear_of_everything_in_use() -> void:
 		var done := Town.projects_through(tier)
 		var map := MapData.load_tiered("town", done, 1)
 		var kept := Hamlet.kept_on(map)
-		kept.merge(Yards.kept(map))
+		kept.merge(Yards.kept())
 		for house: Dictionary in entry.get("houses", []):
 			raised += 1
 			var corners: Array = house["rect"]

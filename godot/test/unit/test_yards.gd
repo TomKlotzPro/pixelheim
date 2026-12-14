@@ -23,7 +23,7 @@ static func _town(age: int) -> Dictionary:
 			for cell: Vector2i in prop["covers"]:
 				map.covered[cell] = true
 	var kept := Hamlet.kept_on(map)
-	kept.merge(Yards.kept(map))
+	kept.merge(Yards.kept())
 	var grown := Yards.plan(map, built["pieces"], age)
 	return {"map": map, "kept": kept, "grown": grown, "built": built, "planned": Hamlet.plan(map, kept, grown)}
 

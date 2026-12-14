@@ -10,7 +10,7 @@ class_name RoomArt
 ## left on the cell it names; what stands on the floor blocks it. And the
 ## ledgers read in the world (PIX-338: Hale's order book was a pair of jugs
 ## on his table): a book lying open, laid over a table with its keeper's
-## touch beside it.
+## touch beside it. And the canopy over the hero's best bed (PIX-628).
 
 const PIECES := {
 	# A brass telescope on a wooden tripod, its tube up and to the right.
@@ -270,6 +270,45 @@ const PIECES := {
 		"oddddddddddddddo",
 		"oowoooooooooowoo",
 		".owo........owo.",
+	],
+	# The canopy over the house's best bed (PIX-628: Shade draws no
+	# four-poster): his red bed's corner posts carried up to a rail, a red
+	# valance hemmed in gold, and curtains tied back to the posts. Laid on
+	# the wall cell over the bed (PunyInterior.HOME_LOOKS), so its posts
+	# meet the headboard's.
+	"canopy": [
+		"................",
+		".oo..........oo.",
+		"oebo........oebo",
+		"oooooooooooooooo",
+		"oeeeeceeeeceeeeo",
+		"obbbbbbbbbbbbbbo",
+		"oooooooooooooooo",
+		"offfFfffFfffFffo",
+		"offfFfffFfffFffo",
+		"offfFfffFfffFffo",
+		"oaPaPaPaPaPaPaPo",
+		"oFffoffooffoffFo",
+		"oFffooo..oooffFo",
+		"oFfo........ofFo",
+		"oFfo........ofFo",
+		"ofoo........oofo",
+		"oaoo........ooao",
+		"oaoo........ooao",
+		"ofoo........oofo",
+		"oFfo........ofFo",
+		"oFfo........ofFo",
+		"oFffo......offFo",
+		"oFffo......offFo",
+		"ooooo......ooooo",
+		"ocmo........ocmo",
+		"ocmo........ocmo",
+		"................",
+		"................",
+		"................",
+		"................",
+		"................",
+		"................",
 	],
 }
 

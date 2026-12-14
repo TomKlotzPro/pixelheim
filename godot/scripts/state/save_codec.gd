@@ -61,7 +61,7 @@ const SHAPE := {
 	},
 	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING},
 	"gear": [{"+uid": TYPE_STRING, "+itemId": TYPE_STRING, "bonus": NUMBER, "deep": NUMBER, "deepBonus": NUMBER, "quirk": TYPE_STRING}],
-	"house": {"owned": TYPE_BOOL, "storage": TYPE_DICTIONARY}, "properties": TEXTS, "townTier": NUMBER, "settlers": TEXTS, "projects": TEXTS,
+	"house": {"owned": TYPE_BOOL, "storage": TYPE_DICTIONARY, "improvements": COUNTS, "unseen": TEXTS}, "properties": TEXTS, "townTier": NUMBER, "settlers": TEXTS, "projects": TEXTS,
 	"festival": TYPE_DICTIONARY, "storySeen": TEXTS, "prologue": NUMBER, "prologueDoused": [NUMBER],
 	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER},
 	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
@@ -71,7 +71,7 @@ const SHAPE := {
 		"position": {"mapId": TYPE_STRING, "x": NUMBER, "y": NUMBER, "facing": TYPE_STRING},
 		"discovered": {"*": {"x": NUMBER, "y": NUMBER, "w": NUMBER, "h": NUMBER}}, "openedChests": TEXTS, "slain": TEXTS, "slainAt": COUNTS, "gatheredAt": COUNTS,
 		"fishRecords": {"*": {"item": TYPE_STRING, "size": NUMBER}},
-		"grudges": [{"+spawn": TYPE_STRING, "+kind": TYPE_STRING, "+name": TYPE_STRING, "+gold": NUMBER}],
+		"grudges": [{"+spawn": TYPE_STRING, "+kind": TYPE_STRING, "+name": TYPE_STRING, "+gold": NUMBER}], "wayside": COUNTS,
 	},
 	"post": {
 		"bag": TEXTS, "threads": COUNTS, "delivered": TEXTS, "taken": NUMBER, "stamps": COUNTS, "places": {"*": TYPE_STRING},
@@ -196,6 +196,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	_put(world_out, "gatheredAt", world.get("gatheredAt"))
 	_put(world_out, "fishRecords", world.get("fishRecords"))
 	_put(world_out, "grudges", world.get("grudges"))
+	_put(world_out, "wayside", world.get("wayside"))
 
 	var doc := {
 		"pixelheim": VERSION,
@@ -322,6 +323,7 @@ static func from_file(raw: Variant) -> Dictionary:
 		_put(state["world"], "gatheredAt", world.get("gatheredAt"))
 		_put(state["world"], "fishRecords", world.get("fishRecords"))
 		_put(state["world"], "grudges", world.get("grudges"))
+		_put(state["world"], "wayside", world.get("wayside"))
 	# The Post (PIX-320): a file without the section has none yet.
 	_put(state, "post", doc.get("post") if doc.get("post") is Dictionary else null)
 	# A field of another type (a file edited by hand: the game's own writes

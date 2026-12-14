@@ -364,14 +364,13 @@ static func _door_of(pieces: Dictionary, window: Vector2i) -> Vector2i:
 ## The cells the town's dressing leaves open, beyond what a settlement's
 ## does (Hamlet.kept_on): every villager's place, a wanderer's whole pacing
 ## square, at every age and with every settler home, and on the Night of
-## Bells; the square's gathering spots, boards, festival stalls and barker,
-## the ending's lanterns, the post box and its house, where Fafnyr lands,
-## Morvax's bench, the Ashes' tent and where a fall wakes by it.
-static func kept(map: MapData) -> Dictionary:
-	var out := _standing().duplicate()
-	for cell: Vector2i in Town.gathering_spots(map):
-		out[cell] = true
-	return out
+## Bells; the square's boards, festival stalls and barker, the ending's
+## lanterns, the post box and its house, where Fafnyr lands, Morvax's
+## place, the Ashes' tent and where a fall wakes by it. Not the square's
+## gathering spots (PIX-627): one a market stall stands on waits for
+## another day (Town.gathering_spots).
+static func kept() -> Dictionary:
+	return _standing().duplicate()
 
 
 ## Where the data stands anyone or anything on the town, worked out once a

@@ -139,7 +139,7 @@ func test_every_room_has_a_patterned_rug() -> void:
 
 func test_lianes_observatory_keeps_the_stars() -> void:
 	var map := MapData.load_tiered("observatory", [], 1)
-	var dressed := PunyInterior.furnish("observatory", map.grid, PunyInterior.reserved(map, []))
+	var dressed := PunyInterior.furnish("observatory", map.grid, PunyInterior.reserved(map))
 	assert_eq(dressed["skipped"], [], "every piece fits")
 	var art: Dictionary = dressed["art"]
 	for piece: String in ["telescope", "star_chart", "star_globe"]:

@@ -501,6 +501,15 @@ hunt | --map overworld --at 70,40 fight slay --foe greymaw --wait 0.3 | map=over
 signet-bare | --map frostgate fight slay --foe frost_wolf --wait 0.3 | map=frostgate gold=56 | combat field trade
 signet-gold | --map frostgate fight slay --foe frost_wolf --wear kings_signet --wait 0.3 | map=frostgate gold=59 | combat field trade
 aegis-ward | --wear aegis_of_the_ash die | map=town hp=42 | combat
+# A named monster's second act (PIX-624): struck to just over half its
+# health it fights as it did; at half it roars and adds a move - Greymaw
+# springs, the Seam Warden brings the roof down, the Hollow King rains his
+# hoard - and under Reduce motion it comes all the same, unshaken
+# (test_boss_acts holds the camera still).
+act-not-yet | --map overworld --at 88,59 fight --foe greymaw --foe-left 0.55 --wait 1 | map=overworld act= boss=greymaw:.* | combat field
+act-greymaw | --map overworld --at 88,59 fight --foe greymaw --foe-left 0.45 --wait 1 | map=overworld act=greymaw:leap | combat field
+act-warden | --map shafts_blackseam --at 24,11 fight --foe seam_warden --foe-left 0.45 --wait 1 | map=shafts_blackseam act=seam_warden:rain | combat dungeon
+act-king-still | --map vault_5 --at 44,9 --level 20 still fight --foe hollow_king --foe-left 0.45 --wait 1 | map=vault_5 act=hollow_king:rain | combat dungeon
 # A named monster's bar goes once it falls, worn down first so the last
 # blow lands while a blow's ghost still eases (PIX-288).
 hunt-bar | --map overworld --at 70,40 fight kill --foe greymaw --foe-left 0.05 --wait 2.5 | map=overworld fell=1 bossbar=none | combat field
@@ -638,7 +647,19 @@ morvax-bench | --map town --seen ending_home --wait 0.3 | map=town ending=home m
 morvax-forge | --map morvax_forge --seen ending_stay --wait 0.3 | map=morvax_forge ending=stay morvax=\(8, 4\) | story rooms
 morvax-festival | --map town --seen ending_stay festival --wait 0.3 | map=town ending=stay morvax=\(43, 24\) bench | story town
 # A festival's ring toss (PIX-159).
-festival | --map town --town-tier 2 --at 43,27 festival --keys w,e,e,e | open=ring_toss_screen | town screen
+festival | --map town --town-tier 2 --at 40,28 festival --keys w,e,e,e | open=ring_toss_screen | town screen
+# The square on a fête (PIX-627: Tom's had three in one column, a stray
+# bench and five "!"): every recruit home and Morvax by the fountain, at
+# the festival of each age, on market day and on both, and at dusk; nobody
+# within a cell of anybody nor on what is set out, three marks in sight at
+# most.
+square-festival-1 | --map town --town-tier 1 --settlers iva,wren,loras,mirelle --seen ending_stay festival --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story
+square-festival-2 | --map town --town-tier 2 --settlers iva,wren,loras,mirelle,mira --seen ending_stay festival --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story
+square-festival-3 | --map town --town-tier 3 --settlers iva,wren,loras,mirelle,mira,tomas --seen ending_stay festival --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story
+square-festival-4 | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,tomas,serra,fenn --seen ending_stay festival --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story
+square-market | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,tomas,serra,fenn --seen ending_home --day 6 --at 40,28 --wait 0.6 | map=town market=stalls5,folk6 crowd=\d+ folk [0-3] marks | town story trade
+square-both | --map town --town-tier 4 --settlers iva,wren,loras,mirelle,mira,tomas,serra,fenn --seen ending_stay --day 6 festival --at 40,28 --wait 0.6 | map=town market=stalls5,folk5 crowd=\d+ folk [0-3] marks | town story trade
+square-dusk | --map town --town-tier 3 --settlers iva,wren,loras,mirelle,mira,tomas --seen ending_home --day 6 dusk --at 40,28 --wait 0.6 | map=town crowd=\d+ folk [0-3] marks | town story trade
 # The gates (PIX-254): each region's way in shut, the hero stopped before
 # it and told what opens it; then open once the story has opened it (the
 # cliff road once Maren's letters are out, the bridge, Ulla's barricade
@@ -1505,8 +1526,6 @@ pad-hall-large | --map town_hall large talk --keys e,e,e,pad_pgdn overflow --lan
 pad-hall-large-en | --map town_hall large talk --keys e,e,e,pad_pgdn overflow --lang en | open=town_hall_screen overflow=0 reading=[1-9]\d*/\d+ keyed pad | screen lang town
 fit-pack-large | --map town large inventory overflow --lang fr | open=inventory_screen overflow=0 | screen lang
 fit-pack-large-en | --map town large inventory overflow --lang en | open=inventory_screen overflow=0 | screen lang
-fit-pack-craft-large | --map town large inventory --tab 7 --keys s,s overflow --lang fr | open=inventory_screen overflow=0 | screen lang
-fit-pack-craft-large-en | --map town large inventory --tab 7 --keys s,s overflow --lang en | open=inventory_screen overflow=0 | screen lang
 # The doll's numbers in the kit's look (PIX-626): a pack a good third past
 # what the hero can carry says so on its weight bar and under it, in either
 # tongue and with Large reading text; a pack under it says no more.
@@ -1515,6 +1534,8 @@ fit-pack-heavy-en | --map town --level 12 inventory heavy overflow --lang en | o
 fit-pack-heavy-large | --map town --level 12 large inventory heavy overflow --lang fr | open=inventory_screen overflow=0 carry=\d+/\d+ over | screen lang
 fit-pack-heavy-large-en | --map town --level 12 large inventory heavy overflow --lang en | open=inventory_screen overflow=0 carry=\d+/\d+ over | screen lang
 pack-carry | --map town inventory | open=inventory_screen carry=25/90 | screen
+fit-pack-craft-large | --map town large inventory --tab craft --keys s,s overflow --lang fr | open=inventory_screen overflow=0 | screen lang
+fit-pack-craft-large-en | --map town large inventory --tab craft --keys s,s overflow --lang en | open=inventory_screen overflow=0 | screen lang
 # A pack whose first row's description runs past three lines of the big
 # type (the frostweave boots, in French: its page keys join the footer,
 # which must still fit; English says it in three, so nothing pages there);
@@ -1565,6 +1586,3 @@ fit-salvage-long | --load res://test/fixtures/frostweave_mage.json --map town_sm
 fit-hall-holdings | --load res://test/fixtures/frostweave_mage.json --map town_hall hall --own town_shop,town_smith overflow --lang fr | open=town_hall_screen overflow=0 | screen lang town save
 fit-workbench | --map town_house home --mode workbench overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
 fit-trophies | --map town_house home --mode trophies overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
-# PIX-614: Furnish's page stood empty and its footer offered "PgUp PgDn
-# read": the piece and the house on its page, and no read keys.
-fit-furnish | --map town_house home --mode furniture overflow --lang fr | open=home_screen overflow=0 reading= | screen lang rooms

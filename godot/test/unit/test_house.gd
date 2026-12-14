@@ -1,7 +1,7 @@
 extends GutTest
 ## The growing house, ported from src/game/economy/house.ts, its tests and the
 ## web's house interactions (BUY_HOUSE, storage, workbench, trophies, nook,
-## furniture, bed).
+## bed), and the improvements Odo sells in place of the furniture (PIX-628).
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 
@@ -45,6 +45,8 @@ func test_each_tier_has_its_own_interior() -> void:
 	assert_eq(sizes[1], Vector2i(26, 12))
 	assert_eq(sizes[2], Vector2i(30, 12))
 	assert_true(MapData.load_tiered("town_house", [], 3).grid.values().has("cauldron"))
+	for tier in [1, 2, 3]:
+		assert_eq(MapData.load_tiered("town_house", [], tier).grid.values().count("bed"), 1, "one bed, one hero (PIX-628)")
 
 
 func test_storage_moves_stacks_between_pack_and_home() -> void:
@@ -82,25 +84,6 @@ func test_the_nook_distills_two_brews_into_a_better_one() -> void:
 	assert_eq(state.household.combine_potions("potion_hp"), "", "it takes two")
 
 
-func test_furniture_places_on_floor_and_comes_back_with_a_touch() -> void:
-	_own_house()
-	state.world.map_id = "town_house"
-	state.pack.items["furn_plant"] = 1
-	var spot := Vector2i(5, 5)
-	assert_eq(state.household.place_furniture("furn_plant", spot, "wall"), "It needs open floor. Face a free tile and try again.")
-	assert_eq(state.household.place_furniture("furn_plant", spot, "floor"), "Potted Fern placed. Press E to take it back.")
-	assert_eq(state.household.furniture(), [{"itemId": "furn_plant", "x": 5, "y": 5}])
-	assert_false(state.pack.items.has("furn_plant"))
-	state.pack.items["furn_plant"] = 1
-	assert_eq(state.household.place_furniture("furn_plant", spot, "floor"), "Something already stands there.")
-	var back: Dictionary = state.household.house_interact(spot, "floor")
-	assert_eq(back["text"], "Potted Fern back in the pack.")
-	assert_eq(state.pack.items["furn_plant"], 2)
-	assert_true(state.household.furniture().is_empty())
-	assert_true(Town.furniture_blocks("furn_plant"))
-	assert_false(Town.furniture_blocks("furn_rug"))
-
-
 func test_fixtures_answer_to_e() -> void:
 	_own_house(1000)
 	state.world.map_id = "town_house"
@@ -116,7 +99,7 @@ func test_fixtures_answer_to_e() -> void:
 	assert_eq(state.household.house_interact(Vector2i.ZERO, "cauldron"), {"panel": "nook"})
 	assert_string_contains(state.household.house_interact(Vector2i.ZERO, "garden")["text"], "0/6")
 	assert_eq(state.household.house_interact(Vector2i.ZERO, "wall"), {})
-	assert_eq(state.household.house_interact(Vector2i.ZERO, "floor"), {}, "no furniture to place")
+	assert_eq(state.household.house_interact(Vector2i.ZERO, "floor"), {}, "the floor is only floor: nothing to place (PIX-628)")
 
 
 func test_the_shelf_sells_then_hosts_the_workbench() -> void:
@@ -136,32 +119,81 @@ func test_the_garden_alternates_bread_and_cheese() -> void:
 
 func test_house_records_round_trip_in_the_web_shape() -> void:
 	_own_house(20000)
-	state.world.map_id = "town_house"
-	state.pack.items.merge({"furn_rug": 1, "gem": 1})
-	state.household.place_furniture("furn_rug", Vector2i(3, 3), "floor")
+	state.world.map_id = "town_shop"
+	state.pack.items.merge({"gem": 1})
+	state.household.buy_improvement("study")
 	state.household.display_trophy("gem")
-	var house: Dictionary = state.to_dict()["house"]
-	assert_eq(house["furniture"], [{"itemId": "furn_rug", "x": 3, "y": 3}])
+	var house: Dictionary = SaveCodec.reread(state.to_dict())["house"]
+	assert_eq(house["improvements"], {"study": 1})
+	assert_eq(house["unseen"], ["study"])
 	assert_eq(house["trophies"], ["gem"])
+	assert_false(house.has("furniture"), "no furniture any more (PIX-628)")
 	assert_eq(state.trade.trophy_sell_multiplier(), 1.1)
 
 
-## PIX-179: a home worth having.
-func test_furniture_at_home_helps_each_kind_once() -> void:
+## PIX-628: Odo sells each improvement a step at a time, a step a bigger
+## house must hold only once it stands, and the village hears of it.
+func test_odo_sells_each_step_in_order_a_bigger_house_first() -> void:
+	_own_house(100000)
+	state.world.map_id = "town_smith"
+	assert_eq(state.household.buy_improvement("bed"), "", "only Odo sells them")
+	state.world.map_id = "town_shop"
+	assert_eq(state.household.buy_improvement("bed"), "Wooden Bed, bought. It's in place the next time you walk in.")
+	assert_eq(state.household.improved("bed"), 1)
+	assert_eq(state.pack.gold, 100000 - 250)
+	assert_eq(state.last_deed, {"kind": "house", "of": "improved", "improvement": "Wooden Bed"})
+	assert_eq(state.household.refusal("bed"), "That needs a bigger house first: Cottage. Odo sells that deed too.")
+	assert_eq(state.household.buy_improvement("bed"), "", "the feather bed needs the Cottage")
+	assert_eq(state.household.improved("bed"), 1)
+	assert_eq(state.pack.gold, 100000 - 250, "nothing paid for a refusal")
+	state.household.buy_house_upgrade()
+	assert_string_contains(state.household.buy_improvement("bed"), "Feather Bed")
+	assert_eq(state.household.next_step("bed")["tier"], 3)
+	state.household.buy_house_upgrade()
+	assert_string_contains(state.household.buy_improvement("bed"), "Canopy Bed")
+	assert_eq(state.household.next_step("bed"), {}, "the bed is whole")
+	assert_eq(state.household.refusal("bed"), "Done: there's nothing more to add there.")
+	assert_eq(state.household.buy_improvement("bed"), "")
+	assert_eq(state.household.unseen(), ["bed"], "shown once, as the hero walks in")
+	state.household.seen_all()
+	assert_eq(state.household.unseen(), [])
+	state.pack.gold = 10
+	assert_eq(state.household.buy_improvement("study"), "", "gold first")
+
+
+## Each improvement's steps go up the houses, and Odo's list names, for each,
+## what it changes and what it gives (PIX-628).
+func test_every_improvement_says_what_it_changes_and_gives() -> void:
+	for entry: Dictionary in Town.improvements():
+		var tier := 1
+		for step: Dictionary in entry["steps"]:
+			assert_gte(int(step["tier"]), tier, "%s: a step never needs a smaller house than the one before" % entry["id"])
+			tier = int(step["tier"])
+			assert_true(String(step["changes"]) != "" and String(step["gives"]) != "" and int(step["cost"]) > 0, "%s: %s" % [entry["id"], step["name"]])
+		assert_eq(int(entry["steps"][0]["tier"]), 1, "%s: its first step fits the hut" % entry["id"])
+		assert_not_null(ItemIcons.texture("home_" + String(entry["id"])), "%s has its icon at the counter" % entry["id"])
+	assert_eq(Town.improvements_for(1), {"bed": 1, "hearth": 1, "study": 1, "rack": 1, "herbs": 1, "strongbox": 1, "barrel": 1})
+	assert_eq(Town.improvements_for(3), {"bed": 3, "hearth": 2, "study": 2, "rack": 2, "herbs": 3, "strongbox": 2, "barrel": 1})
+
+
+## PIX-179, PIX-628: a home worth having, each improvement its step's bonus,
+## about the furniture's sizes.
+func test_improvements_add_their_steps_bonus() -> void:
 	state.new_game("Robin", "warrior")
+	state.settlement.house["improvements"] = {"study": 2, "rack": 1, "strongbox": 2}
+	assert_eq(state.household.home_buff("xp"), 0.0, "no house, no bonus")
 	_own_house()
-	assert_eq(state.household.home_buff("xp"), 0.0)
-	state.settlement.house["furniture"] = [
-		{"itemId": "furn_bookshelf", "x": 3, "y": 3}, {"itemId": "furn_bookshelf", "x": 4, "y": 3},
-		{"itemId": "furn_banner", "x": 5, "y": 3}, {"itemId": "furn_rug", "x": 6, "y": 3},
-	]
-	assert_almost_eq(state.household.home_buff("xp"), 0.05, 0.0001, "two bookshelves count once")
-	assert_almost_eq(state.household.home_buff("crit"), 0.03, 0.0001)
+	assert_almost_eq(state.household.home_buff("xp"), 0.06, 0.0001)
+	assert_almost_eq(state.household.home_buff("crit"), 0.02, 0.0001)
 	assert_almost_eq(state.household.home_buff("gold"), 0.05, 0.0001)
+	assert_almost_eq(state.household.home_buff("potion"), 0.0, 0.0001)
 	state.roll = func() -> float: return 0.99
 	var before: int = state.pack.gold
 	state.spoils.defeat_monster(Bestiary.wild(Bestiary.spawn("wolf")), "forest", "", 1)
-	assert_eq(state.pack.gold - before, roundi(int(Bestiary.wild(Bestiary.spawn("wolf"))["gold"]) * 1.05), "the rug: +5% gold")
+	assert_eq(state.pack.gold - before, roundi(int(Bestiary.wild(Bestiary.spawn("wolf"))["gold"]) * 1.05), "the iron coffer: +5% gold")
+	state.settlement.house["improvements"] = Town.improvements_for(3)
+	for kind: String in ["xp", "crit", "gold", "potion"]:
+		assert_lte(state.household.home_buff(kind), 0.15, "%s stays a small help" % kind)
 
 
 func test_your_own_bed_leaves_you_well_rested() -> void:
@@ -176,58 +208,55 @@ func test_your_own_bed_leaves_you_well_rested() -> void:
 	state.spoils.defeat_monster(Bestiary.wild(Bestiary.spawn("wolf")), "forest", "", 1)
 	assert_eq(state.hero.xp - xp_before, roundi(plain * 1.1), "+10% XP while rested")
 	assert_eq(state.settlement.house["rested"], 29, "a fight used")
-	state.settlement.house["furniture"] = [{"itemId": "furn_bench", "x": 3, "y": 3}]
+	state.settlement.house["improvements"] = {"bed": 2}
 	state.household.house_interact(Vector2i.ZERO, "bed")
-	assert_eq(state.settlement.house["rested"], 40, "the bench rests you for ten more")
+	assert_eq(state.settlement.house["rested"], 40, "the feather bed rests you for ten more")
 
 
-func test_no_furniture_in_the_doorway_and_an_upgrade_moves_whats_in_the_way() -> void:
+## The hearth's kitchen: a warm meal at dawn for the road, never a second
+## while the first is carried (PIX-628).
+func test_the_hearth_kitchen_leaves_a_warm_meal_at_dawn() -> void:
 	state.new_game("Robin", "warrior")
 	_own_house()
 	state.world.map_id = "town_house"
-	state.pack.items["furn_plant"] = 1
-	assert_string_contains(state.household.place_furniture("furn_plant", Vector2i(8, 8), "floor"), "doorway")
-	assert_eq(state.pack.items.get("furn_plant", 0), 1, "still in the pack")
-	# A piece where the cottage puts a wall comes home to the pack.
-	var cottage := MapData.load_by_id("town_house@2")
-	var blocked := Vector2i(-1, -1)
-	for y in cottage.size.y:
-		for x in cottage.size.x:
-			if blocked.x < 0 and cottage.tile_at(Vector2i(x, y)) != "floor" and MapData.load_by_id("town_house").tile_at(Vector2i(x, y)) == "floor":
-				blocked = Vector2i(x, y)
-	if blocked.x < 0:
-		pass_test("the cottage keeps every floor tile of the hut")
-		return
-	state.settlement.house["furniture"] = [{"itemId": "furn_rug", "x": blocked.x, "y": blocked.y}]
-	state.world.map_id = "town_shop"
-	state.pack.gold = 100000
-	var line: String = state.household.buy_house_upgrade()
-	assert_string_contains(line, "back in your pack")
-	assert_true(state.household.furniture().is_empty())
-	assert_eq(state.pack.items.get("furn_rug", 0), 1)
+	state.settlement.house["improvements"] = {"hearth": 1}
+	state.household.house_interact(Vector2i.ZERO, "bed")
+	assert_false(state.pack.items.has("hunters_stew"), "the cooking pot only warms")
+	state.settlement.house["improvements"] = {"hearth": 2}
+	var woke: String = state.household.house_interact(Vector2i.ZERO, "bed")["text"]
+	assert_string_contains(woke, "A warm Hunter's Stew waits on the hearth, for the road.")
+	assert_eq(state.pack.items.get("hunters_stew", 0), 1)
+	state.household.house_interact(Vector2i.ZERO, "bed")
+	assert_eq(state.pack.items.get("hunters_stew", 0), 1, "one in the pack is enough")
 
 
-func test_an_upgrade_moves_whats_where_a_fixture_reaches() -> void:
-	# The cottage's hearth stands two tiles tall on the hut's open floor
-	# (PIX-237): a piece there would be drawn over it.
-	state.new_game("Robin", "warrior")
+## The weapon rack shows the hero's best weapons, best first, each kind once.
+func test_the_rack_shows_the_best_weapons() -> void:
+	state.pack.gear.assign([
+		{"uid": "a", "itemId": "rusty_sword", "bonus": 0}, {"uid": "b", "itemId": "steel_axe", "bonus": 0},
+		{"uid": "c", "itemId": "iron_sword", "bonus": 7}, {"uid": "d", "itemId": "steel_axe", "bonus": 1},
+		{"uid": "e", "itemId": "leather_cap", "bonus": 0},
+	])
+	assert_eq(state.household.best_weapons(3), ["iron_sword", "steel_axe", "rusty_sword"])
+	assert_eq(state.household.best_weapons(1), ["iron_sword"])
+
+
+## The journal names what Odo can do for the house next: the cheapest step
+## it takes, then the bigger deed once nothing more fits (PIX-628).
+func test_the_journal_names_what_odo_sells_next() -> void:
+	var home := func() -> Array:
+		return Journal.rows(state.progression, state.settlement, {}).filter(func(row: Dictionary) -> bool: return row["id"] == Journal.HOME)
+	assert_eq(home.call(), [], "no house, nothing to buy for it")
 	_own_house()
-	var hut := MapData.load_by_id("town_house")
-	var cottage := MapData.load_by_id("town_house@2")
-	var under := Vector2i(-1, -1)
-	var over: Dictionary = PunyInterior.plan(cottage.id, cottage.grid)["over"]
-	for cell: Vector2i in over:
-		if over[cell] == "hearth" and cottage.tile_at(cell) == "floor" and hut.tile_at(cell) == "floor":
-			under = cell
-	assert_gt(under.x, -1, "the hearth reaches onto the hut's floor")
-	state.settlement.house["furniture"] = [
-		{"itemId": "furn_plant", "x": under.x, "y": under.y}, {"itemId": "furn_rug", "x": 10, "y": 8},
-	]
-	state.world.map_id = "town_shop"
-	state.pack.gold = 100000
-	assert_string_contains(state.household.buy_house_upgrade(), "1 piece of furniture had to move")
-	assert_eq(state.household.furniture(), [{"itemId": "furn_rug", "x": 10, "y": 8}], "the rug in the open stays")
-	assert_eq(state.pack.items.get("furn_plant", 0), 1, "the plant by the hearth comes home")
+	var row: Dictionary = home.call()[0]
+	assert_eq(row["title"], "Your house")
+	assert_string_contains(row["line"], "Next at Odo's: Cellar Barrels, 150 gold")
+	assert_false(row["follows"])
+	state.settlement.house["improvements"] = Town.improvements_for(1)
+	assert_string_contains(home.call()[0]["line"], "Next at Odo's: a bigger house (Cottage), 5000 gold")
+	state.settlement.house["tier"] = 3
+	state.settlement.house["improvements"] = Town.improvements_for(3)
+	assert_eq(home.call(), [], "a whole manor")
 
 
 func test_the_manor_garden_grows_for_the_cauldron() -> void:

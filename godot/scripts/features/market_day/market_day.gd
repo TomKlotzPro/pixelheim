@@ -26,7 +26,7 @@ const STALLS := [
 		{"tile": Yards.CHEESE, "on": Vector2i(8, -7)}, {"tile": Yards.LOAF, "on": Vector2i(1, -4)}, {"tile": Yards.SMALL_LOAF, "on": Vector2i(16, -3)}]},
 	{"art": "stall_blue", "cell": Vector2i(33, 22), "keeper": Vector2i(35, 22), "who": "market_ferrol", "age": 3, "wares": [
 		{"tile": Yards.BOOKS[1], "on": Vector2i(4, -8)}, {"tile": Yards.BOOKS[0], "on": Vector2i(0, -6)}, {"tile": Yards.OPEN_BOOK, "on": Vector2i(16, -3)}]},
-	{"art": "stall_red", "cell": Vector2i(45, 22), "keeper": Vector2i(47, 22), "who": "market_sabra", "age": 4, "wares": [
+	{"art": "stall_red", "cell": Vector2i(42, 28), "keeper": Vector2i(44, 28), "who": "market_sabra", "age": 4, "wares": [
 		{"tile": Yards.HAM, "on": Vector2i(0, -4)}, {"tile": Yards.ROAST, "on": Vector2i(16, -5)}]},
 ]
 ## What the visitors set down beside their stalls: the handcart they came

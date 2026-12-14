@@ -1000,6 +1000,65 @@
       "cost": 12000
     }
   ],
+  "homeImprovements": [
+    {
+      "id": "bed",
+      "name": "The bed",
+      "steps": [
+        {"name": "Wooden Bed", "cost": 250, "tier": 1, "changes": "A wooden bed and a wool blanket, off the floor at last.", "gives": "Well rested for 5 fights more.", "buff": {"rested": 5}},
+        {"name": "Feather Bed", "cost": 900, "tier": 2, "changes": "A feather mattress, and a nightstand with a candle on it.", "gives": "Well rested for 10 fights more.", "buff": {"rested": 10}},
+        {"name": "Canopy Bed", "cost": 2400, "tier": 3, "changes": "A red bed under a canopy, a dresser beside it.", "gives": "Well rested for 15 fights more.", "buff": {"rested": 15}}
+      ]
+    },
+    {
+      "id": "hearth",
+      "name": "The hearth",
+      "steps": [
+        {"name": "Cooking Pot", "cost": 300, "tier": 1, "changes": "A pot of stew on the coals beside the fire.", "gives": "Mana or stamina back a point faster.", "buff": {"regen": 1}},
+        {"name": "Hearth Kitchen", "cost": 1200, "tier": 2, "changes": "A shelf of bread by the fire, and the pot always on.", "gives": "Mana or stamina back a point faster, and a warm meal at dawn: Hunter's Stew when you wake at home without one.", "buff": {"regen": 1}, "meal": "hunters_stew"}
+      ]
+    },
+    {
+      "id": "study",
+      "name": "The study",
+      "steps": [
+        {"name": "Bookshelf", "cost": 400, "tier": 1, "changes": "A bookshelf. Mostly adventure stories, a few of them true.", "gives": "+3% XP from every fight.", "buff": {"xp": 0.03}},
+        {"name": "Writing Desk", "cost": 1500, "tier": 2, "changes": "A writing desk with a candle, to write it all down before you forget.", "gives": "+6% XP from every fight.", "buff": {"xp": 0.06}}
+      ]
+    },
+    {
+      "id": "rack",
+      "name": "The weapon rack",
+      "steps": [
+        {"name": "Weapon Wall", "cost": 450, "tier": 1, "changes": "A rail on the wall where your best weapons hang.", "gives": "+2% chance to strike a critical blow.", "buff": {"crit": 0.02}},
+        {"name": "Armoury", "cost": 1800, "tier": 3, "changes": "Your best weapons between two suits of armour.", "gives": "+4% chance to strike a critical blow.", "buff": {"crit": 0.04}}
+      ]
+    },
+    {
+      "id": "herbs",
+      "name": "The herb rack",
+      "steps": [
+        {"name": "Drying Rack", "cost": 250, "tier": 1, "changes": "Herbs hung to dry along the wall.", "gives": "Potions heal 5% more.", "buff": {"potion": 0.05}},
+        {"name": "Herb Planters", "cost": 900, "tier": 2, "changes": "Planters of herbs under the drying rack.", "gives": "Potions heal 10% more.", "buff": {"potion": 0.1}},
+        {"name": "Alchemy Nook", "cost": 2500, "tier": 3, "changes": "A cauldron among the herbs and the jars, where two brews become one better.", "gives": "Potions heal 15% more, and the nook's cauldron.", "buff": {"potion": 0.15}}
+      ]
+    },
+    {
+      "id": "strongbox",
+      "name": "The strongbox",
+      "steps": [
+        {"name": "Strongbox", "cost": 600, "tier": 1, "changes": "An iron-banded chest by the barrel.", "gives": "+3% gold from every fight.", "buff": {"gold": 0.03}},
+        {"name": "Iron Coffer", "cost": 1500, "tier": 2, "changes": "A heavy iron coffer, and a chest that glints when it's opened.", "gives": "+5% gold from every fight.", "buff": {"gold": 0.05}}
+      ]
+    },
+    {
+      "id": "barrel",
+      "name": "The storage barrel",
+      "steps": [
+        {"name": "Cellar Barrels", "cost": 150, "tier": 1, "changes": "Barrels stacked round the old one: the store fills its corner.", "gives": "Nothing more: the barrel already kept everything. It looks the part now.", "buff": {}}
+      ]
+    }
+  ],
   "houseDoor": {
     "mapId": "town",
     "x": 15,
@@ -1163,24 +1222,36 @@
     "prizeCount": 3,
     "stalls": [
       {
-        "x": 34,
-        "y": 21,
+        "x": 33,
+        "y": 20,
         "tile": 895
       },
       {
-        "x": 46,
-        "y": 21,
+        "x": 47,
+        "y": 20,
         "tile": 905
       }
     ],
     "barker": {
-      "x": 43,
-      "y": 26
+      "x": 40,
+      "y": 27
     }
   },
   "square": {
     "x": 40,
     "y": 24
+  },
+  "gathering": {
+    "about": "PIX-627 (PIX-159's ring was twelve cells round the fountain, some a corner apart, two under Morvax and Jory): where the town stands about on the square at dusk and all a festival day, small groups over the whole square, each taking the next free spot in this order and facing its group's middle (Town.gathering_face). No spot within a cell of another, of the fountain, of the barker or of Morvax, nor right below a thing set out (a head over the west crate or the handcart read as standing in it); one under a market stall or by a keeper waits for another day (Town.gathering_spots: the dressing doesn't keep them), and enough are left for every wanderer at every age on every day (test_square). The festival's tents stand in the square's top corners, clear of the market's stalls.",
+    "groups": [
+      [[46, 25], [48, 25], [47, 27]],
+      [[36, 20], [38, 20], [35, 22], [38, 22]],
+      [[42, 22], [45, 22]],
+      [[32, 24], [35, 24], [34, 26]],
+      [[42, 28], [44, 28]],
+      [[36, 28], [38, 28]],
+      [[32, 28], [34, 28]]
+    ]
   },
   "lanterns": [
     {

@@ -24,6 +24,8 @@ const PALETTE := {
 	"y": "ffffff", "Y": "fbf014", "a": "f8ac34", "r": "d5773b",
 	# A ledger's page, its ruled lines and its red ribbon (PIX-338).
 	"B": "e8e2cc", "D": "b3aa8f", "R": "c0463b",
+	# Shade's red bedding and its fold, for the canopy over the house's bed (PIX-628).
+	"f": "8d2c39", "F": "602929",
 }
 ## The street lamp, foot on the bottom row: a stone foot, a wooden post, an
 ## iron collar, and the lantern under its little roof, its glass cold (a

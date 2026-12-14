@@ -1,10 +1,9 @@
 class_name PropsLayer
 extends MapLayer
 ## areas: town rooms travel +town-age*
-## Shade's props standing outdoors, the street lamps among them, and the
-## furniture the hero placed in the house (PunyProps, LampArt, PIX-163,
-## PIX-311): MapView's `decor_props` units, `furnish`, and the lamps lit at
-## night (PIX-359).
+## Shade's props standing outdoors, the street lamps among them (PunyProps,
+## LampArt, PIX-163, PIX-311): MapView's `decor_props` units, and the lamps
+## lit at night (PIX-359).
 
 ## The props drawn a unit (Slicer): a handful.
 const PROPS_A_UNIT := 16
@@ -214,41 +213,3 @@ const LAMP_SHADOW_WIDE := 6.0
 ## post's, long and thin, the lantern at its end.
 static func lamp_shadow(view: MapView, cell: Vector2i, size: Vector2i, clear := 1) -> void:
 	cast(view, Vector2(cell * TILE) + Vector2(size.x / 2.0, TILE - clear), LAMP_SHADOW_WIDE, size.y - 4)
-
-
-## Placed furniture in the house: y-sorted sprites that block (rugs lie flat).
-static func furnish(view: MapView) -> void:
-	for piece in view.actors.get_tree().get_nodes_in_group("furniture"):
-		piece.queue_free()
-	for cell: Vector2i in view.furniture_cells:
-		view.data.covered.erase(cell)
-	view.furniture_cells = []
-	if view.data.id != "town_house":
-		return
-	for placed: Dictionary in GameState.household.furniture():
-		var item_id: String = placed["itemId"]
-		var cell := Vector2i(placed["x"], placed["y"])
-		_place_furniture(view, item_id, cell)
-
-
-## A piece the hero placed, in Shade's furniture (PunyInterior.PLACED): the
-## rug on the floor under everyone, the rest standing on their cell like any
-## prop, a whole cell their foot.
-static func _place_furniture(view: MapView, item_id: String, cell: Vector2i) -> void:
-	var tiles: Array = PunyInterior.PLACED[item_id]
-	if not Town.furniture_blocks(item_id):
-		for piece: Array in tiles:
-			var rug := Sprite2D.new()
-			rug.texture = PunyProps.texture(piece[1])
-			rug.centered = false
-			rug.position = Vector2((cell + piece[0]) * TILE)
-			rug.add_to_group("furniture")
-			view.ground.add_child(rug)
-		return
-	var root := add_puny_prop(view, {
-		"kind": item_id, "cell": cell, "tiles": tiles, "sheet": "medieval", "frames": [],
-		"foot": Rect2(0, 0, TILE, TILE), "covers": [cell],
-	})
-	root.add_to_group("furniture")
-	view.furniture_cells.append(cell)
-	view.data.covered[cell] = true

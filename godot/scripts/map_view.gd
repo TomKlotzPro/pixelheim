@@ -2,9 +2,9 @@ class_name MapView
 extends RefCounted
 ## areas: town rooms travel +town-age*
 ## One visit to a map, as drawn (PIX-136): Shade's ground, houses, rooms and
-## dungeons, the props, field scatter, chests and door signs, the house's
-## placed furniture, and the invisible boxes on what the hero can't walk
-## into. Planning it also tells the map what all that covers (house corners,
+## dungeons, the props, field scatter, chests and door signs, and the
+## invisible boxes on what the hero can't walk into. Planning it also tells
+## the map what all that covers (house corners,
 ## prop feet, blocking scatter, chests), so the grid, the villagers and the
 ## monsters agree with the art. world.gd keeps the play: the actors,
 ## interaction, combat and music; standing things go into its y-sorted
@@ -160,7 +160,6 @@ var wall_torches: Array[Vector2i] = []
 ## How a dungeon floor is dressed as its place (DungeonLook.plan, PIX-310);
 ## empty on any other map.
 var dressing := {}
-var furniture_cells: Array[Vector2i] = []
 ## Night (PIX-149): each lamp's flame and its cold torch for the day, and
 ## the warm glows of lamps and windows; set_night shows one or the other.
 var lamps: Array[Dictionary] = []
@@ -465,7 +464,7 @@ func _plan_hamlet() -> void:
 		return
 	var kept := Hamlet.kept_on(data, patch_decks)
 	if data.id == "town" and not yards.is_empty():
-		kept.merge(Yards.kept(data))
+		kept.merge(Yards.kept())
 	kept[arrival] = true
 	# Clear of the camps' stashes (PIX-554).
 	kept.merge(CampsLayer.stash_cells(camps))
@@ -515,8 +514,7 @@ func _plan_scatter() -> void:
 
 
 ## Draws the map at once: its ground, the blockers and door signs under the
-## actors (as the first child of `root`), then what stands among the actors,
-## then the house's furniture.
+## actors (as the first child of `root`), then what stands among the actors.
 func build(root: Node) -> void:
 	var slices := Slicer.new()
 	building(root, slices)
@@ -564,7 +562,6 @@ func building(root: Node, slices: Slicer) -> void:
 	_layers["shadows"].build(self, slices)
 	slices.add("set_pieces", _add_set_pieces.bind(data))
 	slices.add("rest", func() -> void:
-		furnish()
 		# Light relief on every plain piece drawn (PIX-528): the tile layers
 		# carved, what stands domed, what lies under the actors flat (PIX-529).
 		Relief.dress(under, false)
@@ -1055,6 +1052,8 @@ func _bare_cells() -> Dictionary:
 	for piece: Dictionary in hamlet["pieces"]:
 		cells.append_array(piece["cells"])
 	cells.append_array(routes["blocks"] + routes["open"])
+	# Wherever a wayside moment may stand, any day (PIX-625).
+	cells.append_array(WaysideMoments.spots_on(data.id))
 	for npc: Dictionary in Npcs.on_map(data.id, GameState.settlement.town_tier, GameState.settlement.settlers, Town.done_projects(GameState.settlement), Relics.gate_open(GameState.progression), Letters.tin_waits(GameState.progression)):
 		cells.append(Vector2i(int(npc["x"]), int(npc["y"])))
 	for cell: Vector2i in cells:
@@ -1307,11 +1306,6 @@ func _build_props(data: MapData) -> Node2D:
 		var told := ShopSign.about(sign_def["label"], String(target.get("mapId", "")), GameState.household.owns_house())
 		door_signs.append({"door": door, "name": told["name"], "about": told["about"], "node": board})
 	return root
-
-
-## Placed furniture in the house (PropsLayer).
-func furnish() -> void:
-	PropsLayer.furnish(self)
 
 
 ## What the cells add to Shade's layers (ground, houses, rooms, props,

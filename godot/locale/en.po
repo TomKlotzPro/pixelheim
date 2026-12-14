@@ -974,6 +974,10 @@ msgid "%s raises its hand - the floor answers!"
 msgstr "%s raises its hand - the floor answers!"
 
 #: assets/data/combat.json
+msgid "Cinderjaw beats its wings - the hollow rains fire!"
+msgstr "Cinderjaw beats its wings - the hollow rains fire!"
+
+#: assets/data/combat.json
 msgid "Fafnyr rears up - the air shimmers with heat!"
 msgstr "Fafnyr rears up - the air shimmers with heat!"
 
@@ -984,6 +988,58 @@ msgstr "Fafnyr's scales split with fire - the cave is burning!"
 #: assets/data/combat.json
 msgid "Grandmother Gulp springs open - she has seen you!"
 msgstr "Grandmother Gulp springs open - she has seen you!"
+
+#: assets/data/combat.json
+msgid "Grandmother Gulp yawns - and her tongue keeps coming!"
+msgstr "Grandmother Gulp yawns - and her tongue keeps coming!"
+
+#: assets/data/combat.json
+msgid "Grimshade swells to fill the room - the shadows reach for you!"
+msgstr "Grimshade swells to fill the room - the shadows reach for you!"
+
+#: assets/data/combat.json
+msgid "Hollowmother drops to all fours - she'll run you down!"
+msgstr "Hollowmother drops to all fours - she'll run you down!"
+
+#: assets/data/combat.json
+msgid "Ironheart's furnace glows white - it spits fire!"
+msgstr "Ironheart's furnace glows white - it spits fire!"
+
+#: assets/data/combat.json
+msgid "Mossback stands up straight - the whole glade shakes!"
+msgstr "Mossback stands up straight - the whole glade shakes!"
+
+#: assets/data/combat.json
+msgid "Old Greymaw bristles from nose to tail - now it springs!"
+msgstr "Old Greymaw bristles from nose to tail - now it springs!"
+
+#: assets/data/combat.json
+msgid "Rimefang rears up - the glass hall frosts over!"
+msgstr "Rimefang rears up - the glass hall frosts over!"
+
+#: assets/data/combat.json
+msgid "The Bone Abbot lifts its staff - the tombs give up their dead!"
+msgstr "The Bone Abbot lifts its staff - the tombs give up their dead!"
+
+#: assets/data/combat.json
+msgid "The Drowned Knight draws his rusted sword - the bog rises with him!"
+msgstr "The Drowned Knight draws his rusted sword - the bog rises with him!"
+
+#: assets/data/combat.json
+msgid "The Hollow Captain raises Oskar's shield - \"Hold the line!\""
+msgstr "The Hollow Captain raises Oskar's shield - \"Hold the line!\""
+
+#: assets/data/combat.json
+msgid "The Hollow King flings his hoard - it's raining gold!"
+msgstr "The Hollow King flings his hoard - it's raining gold!"
+
+#: assets/data/combat.json
+msgid "The Seam Warden strikes the pillars - the roof is coming down!"
+msgstr "The Seam Warden strikes the pillars - the roof is coming down!"
+
+#: assets/data/combat.json
+msgid "The Tidecaller swells - the tide floods the grotto!"
+msgstr "The Tidecaller swells - the tide floods the grotto!"
 
 #: assets/data/combat.json
 msgid "Wolves out of the trees - they've smelled the wagon!"

@@ -1315,7 +1315,7 @@
               "xp": 10
             },
             "after": "Bram and I walk out on Sundays now. He talks about cheese. I let him.",
-            "bench": {"x": 36, "y": 28, "sit": [{"id": "villager_bram", "lines": ["Market day. We sit. She watches the stalls, I watch her watch the stalls. I've never been this happy sitting down.", "I gave the fence the day off. It'll manage. I've left it a note."]}, {"id": "reach_odile", "lines": ["He bought me a ribbon at the market, then told me which cheese it reminded him of. Nobody's ever courted me so thoroughly.", "Duchess is minding the flock. She's bitten nobody today. She's saving it for Bram."]}]}
+            "bench": {"x": 36, "y": 28, "sit": [{"id": "villager_bram", "lines": ["Market day. We stand about. She watches the stalls, I watch her watch the stalls. I've never been this happy standing still.", "I gave the fence the day off. It'll manage. I've left it a note."]}, {"id": "reach_odile", "lines": ["He bought me a ribbon at the market, then told me which cheese it reminded him of. Nobody's ever courted me so thoroughly.", "Duchess is minding the flock. She's bitten nobody today. She's saving it for Bram."]}]}
           },
           {
             "id": "keep",
@@ -2345,7 +2345,7 @@
     },
     "maren": "Maren: \"And you, courier... no. You're one of ours now.\"",
     "bench": [
-      "(He shifts along the bench to make room.) Sit, courier. The fountain's too loud, but the company's improving."
+      "(He makes room beside him by the fountain.) Stay a while, courier. The fountain's too loud, but the company's improving."
     ],
     "argument": [
       [

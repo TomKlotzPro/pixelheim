@@ -1,0 +1,4 @@
+# The house's improvements, their harness flags (PIX-628): `flag | takes |
+# does`, as the core's (scripts/harness_flags.txt), in its table after
+# feature.gd's flags_after().
+--improved | <id:step,...|all|none> | the hero's house owned and improved so before the first map (PIX-628: bed:2,hearth:1; all, every step its --house-tier takes), each just bought: shown once as the hero walks in, the village's news

@@ -47,8 +47,6 @@ func test_a_stall_more_with_each_age_and_each_one_stands() -> void:
 		for keeper: Dictionary in MarketDay.keepers(age) + [MarketDay.barker()]:
 			var cell := Vector2i(int(keeper["x"]), int(keeper["y"]))
 			assert_true(map.is_walkable(cell) and not blocked.has(cell), "age %d: %s stands on open ground" % [age, keeper["id"]])
-		for spot: Vector2i in Town.gathering_spots(map):
-			assert_false(blocked.has(spot), "age %d: the square's spot %s is left open" % [age, spot])
 
 
 func test_no_stall_on_another_day() -> void:

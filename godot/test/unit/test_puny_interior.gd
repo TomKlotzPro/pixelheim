@@ -61,7 +61,9 @@ func test_furniture_in_the_wall_line_stands_on_wall_or_floor() -> void:
 			var tile: String = data.grid[cell]
 			if PunyInterior.RUNS.has(tile) or not PunyInterior.FURNITURE.has(tile):
 				continue
-			for part: Array in PunyInterior.FURNITURE[tile]:
+			# The bare house's bed is its straw pallet (PIX-628).
+			var bare: bool = data.id == PunyInterior.HOME and PunyInterior.HOME_LOOKS.has(tile)
+			for part: Array in PunyInterior.HOME_LOOKS[tile][0] if bare else PunyInterior.FURNITURE[tile]:
 				var at: Vector2i = cell + part[0]
 				assert_false(drawn.has(at), "%s: the %s at %s is drawn over the %s" % [name, tile, cell, drawn.get(at, "")])
 				drawn[at] = "%s at %s" % [tile, cell]
@@ -96,7 +98,8 @@ func test_every_bed_can_be_slept_in() -> void:
 			if data.grid[cell] != "bed":
 				continue
 			var foot := cell + Vector2i.DOWN
-			assert_eq(plan["pieces"].get(foot), 1482, "%s: the bed at %s has its foot" % [name, cell])
+			# Shade's foot, or the bare house's straw pallet's (PIX-628).
+			assert_true(plan["pieces"].get(foot) in [1482, 812], "%s: the bed at %s has its foot" % [name, cell])
 			assert_eq(plan["over"].get(foot), "bed", "%s: E at the foot of %s rests" % [name, cell])
 			assert_true(seen.has(foot), "%s: the bed at %s can be reached" % [name, cell])
 
@@ -218,7 +221,19 @@ func test_the_inn_wakes_its_guests_in_an_open_bed() -> void:
 	assert_eq(plan["pieces"].get(bed_foot), 1482, "and it is the bed's foot")
 
 
-func test_every_piece_of_furniture_has_shades_art() -> void:
-	for id: String in Catalog._data()["items"]:
-		if Catalog.item(id).get("category", "") == "furniture":
-			assert_true(PunyInterior.PLACED.has(id), "%s needs a PunyInterior.PLACED entry" % id)
+## PIX-628: the house's bed has a look for the bare house and each of its
+## steps, the last under the canopy drawn in code; the inn's beds keep
+## Shade's own, whatever the house has.
+func test_the_house_bed_looks_as_good_as_its_step() -> void:
+	var steps: Array = Town.improvements().filter(func(entry: Dictionary) -> bool: return entry["id"] == "bed")[0]["steps"]
+	assert_eq(PunyInterior.HOME_LOOKS["bed"].size(), steps.size() + 1, "the straw, then each step")
+	var house := MapData.load_tiered("town_house", [], 3)
+	var bed: Vector2i = house.grid.keys().filter(func(cell: Vector2i) -> bool: return house.grid[cell] == "bed")[0]
+	assert_eq(PunyInterior.plan(house.id, house.grid)["pieces"][bed], 592, "a straw pallet in the bare house")
+	var best := PunyInterior.plan(house.id, house.grid, {"bed": steps.size()})
+	assert_eq(best["pieces"][bed], 1257, "Shade's red bed")
+	assert_eq(best["art"], {bed + Vector2i.UP: "canopy"}, "under its canopy")
+	assert_true(RoomArt.has("canopy"))
+	var inn := MapData.load_by_id("town_inn")
+	var inn_plan := PunyInterior.plan(inn.id, inn.grid, {"bed": steps.size()})
+	assert_true(inn_plan["art"].is_empty() and inn_plan["pieces"].values().has(1262), "the inn's beds are Shade's own")
