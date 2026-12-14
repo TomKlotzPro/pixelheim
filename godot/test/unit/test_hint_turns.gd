@@ -749,6 +749,28 @@ func test_a_card_stands_clear_of_the_foes_labels() -> void:
 	assert_eq(card.position.y, held, "and stays where it stands: no drifting back")
 
 
+## PIX-639: « The Ash Fields » stood over Grizzle by the road and half his
+## « ! ». A card opens clear of a villager wearing a mark.
+func test_a_card_stands_clear_of_a_villager_with_a_mark() -> void:
+	var first := hud.title_card("The Ash Fields", "The Ashenreach")
+	var at := first.get_rect()
+	first.free()
+	var villager: Npc = add_child_autofree(StandingFolk.new())
+	villager.add_to_group("npcs")
+	villager.position = hud.to_world(Rect2(at.get_center(), Vector2.ONE)).position
+	villager._mark = Npc.mark_sprite("offer", false)
+	villager.add_child(villager._mark)
+	assert_true(villager.marked().has_area(), "him and his mark")
+	var card := hud.title_card("The Ash Fields", "The Ashenreach")
+	assert_false(card.get_rect().grow(6.0).intersects(hud.to_screen(villager.marked())), "it opens clear of him")
+
+
+## A villager standing where a test puts them: nothing of the world read.
+class StandingFolk extends Npc:
+	func _ready() -> void:
+		pass
+
+
 ## PIX-571: the dawn's and the town tour's "E next / Esc skip" stood bare
 ## on the fire, the river and the yellow flowers. They stand on a plate, its
 ## top right corner where it is put, whatever the keys' words.
