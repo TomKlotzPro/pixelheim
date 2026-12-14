@@ -13390,7 +13390,7 @@ msgstr "{catch}, {size} ? Le marais en a eu de plus gros. J'en ai jamais pris,
 
 #: assets/data/npcs.json
 msgid "{improvement} in that old house! It's starting to look lived in. Houses get lonely, you know."
-msgstr "{improvement} dans cette vieille maison ! Elle commence à avoir l'air habitée. Les maisons s'ennuient, vous savez."
+msgstr "Du nouveau dans cette vieille maison : {improvement} ! Elle commence à avoir l'air habitée. Les maisons s'ennuient, vous savez."
 
 #: assets/data/npcs.json
 msgid "{improvement}! In my day a house was four walls and a draught, and we said thank you. We didn't mean it."
@@ -18957,8 +18957,8 @@ msgid "Ashes"
 msgstr "Cendres"
 
 #: assets/data/town.json
-msgid "Barrels stacked round the old one: the store fills its corner."
-msgstr "Des tonneaux empilés autour de l'ancien : la réserve remplit son coin."
+msgid "Barrels stacked round the old one, and the store fills its corner."
+msgstr "Des tonneaux empilés autour de l'ancien, et la réserve remplit son coin."
 
 #: assets/data/town.json
 msgid "Bookshelf"
@@ -19109,8 +19109,8 @@ msgid "Light a lamp at the Mirefen Pass"
 msgstr "Allumer une lampe au passage des Marais de Fange"
 
 #: assets/data/town.json
-msgid "Mana or stamina back a point faster, and a warm meal at dawn: Hunter's Stew when you wake at home without one."
-msgstr "Votre mana ou votre endurance revient un point plus vite, et un repas chaud à l'aube : un Ragoût du chasseur au réveil chez vous, si vous n'en avez pas."
+msgid "Mana or stamina back a point faster, and a warm meal at dawn, a Hunter's Stew, when you wake at home without one."
+msgstr "Votre mana ou votre endurance revient un point plus vite, et un repas chaud à l'aube, un Ragoût du chasseur, au réveil chez vous si vous n'en avez pas."
 
 #: assets/data/town.json
 msgid "Mana or stamina back a point faster."
@@ -19161,8 +19161,8 @@ msgid "New planks on the burnt bridge north of town, lashed with Brin's best rop
 msgstr "Des planches neuves sur le pont brûlé au nord du village, liées avec la meilleure corde de Brin. La route de Fernoir, de Greyhold et de la Porte-Givre."
 
 #: assets/data/town.json
-msgid "Nothing more: the barrel already kept everything. It looks the part now."
-msgstr "Rien de plus : le tonneau gardait déjà tout. Mais maintenant, ça en a l'air."
+msgid "Nothing more, since the barrel already kept everything. It looks the part now."
+msgstr "Rien de plus, car le tonneau gardait déjà tout. Mais maintenant, ça en a l'air."
 
 #: assets/data/town.json
 msgid "Odette the Baker"
@@ -20657,6 +20657,10 @@ msgid "Display %s"
 msgstr "Exposer %s"
 
 #: scripts/home_screen.gd
+msgid "In your pack:"
+msgstr "Dans votre sac :"
+
+#: scripts/home_screen.gd
 msgid "It takes two."
 msgstr "Il en faut deux."
 
@@ -22130,7 +22134,7 @@ msgstr "Il manque"
 
 #: scripts/shop_screen.gd
 msgid "Sign the deed"
-msgstr "Signer l'acte"
+msgstr "Signer le titre"
 
 #: scripts/shop_screen.gd
 msgid "Sold %s for %dg."
@@ -22194,7 +22198,7 @@ msgstr "acheter"
 
 #: scripts/shop_screen.gd
 msgid "done"
-msgstr "fini"
+msgstr "terminé"
 
 #: scripts/shop_screen.gd
 msgid "forge"

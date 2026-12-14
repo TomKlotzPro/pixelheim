@@ -1015,7 +1015,7 @@
       "name": "The hearth",
       "steps": [
         {"name": "Cooking Pot", "cost": 300, "tier": 1, "changes": "A pot of stew on the coals beside the fire.", "gives": "Mana or stamina back a point faster.", "buff": {"regen": 1}},
-        {"name": "Hearth Kitchen", "cost": 1200, "tier": 2, "changes": "A shelf of bread by the fire, and the pot always on.", "gives": "Mana or stamina back a point faster, and a warm meal at dawn: Hunter's Stew when you wake at home without one.", "buff": {"regen": 1}, "meal": "hunters_stew"}
+        {"name": "Hearth Kitchen", "cost": 1200, "tier": 2, "changes": "A shelf of bread by the fire, and the pot always on.", "gives": "Mana or stamina back a point faster, and a warm meal at dawn, a Hunter's Stew, when you wake at home without one.", "buff": {"regen": 1}, "meal": "hunters_stew"}
       ]
     },
     {
@@ -1055,7 +1055,7 @@
       "id": "barrel",
       "name": "The storage barrel",
       "steps": [
-        {"name": "Cellar Barrels", "cost": 150, "tier": 1, "changes": "Barrels stacked round the old one: the store fills its corner.", "gives": "Nothing more: the barrel already kept everything. It looks the part now.", "buff": {}}
+        {"name": "Cellar Barrels", "cost": 150, "tier": 1, "changes": "Barrels stacked round the old one, and the store fills its corner.", "gives": "Nothing more, since the barrel already kept everything. It looks the part now.", "buff": {}}
       ]
     }
   ],
