@@ -23345,7 +23345,15 @@ msgid "Now: %s"
 msgstr ""
 
 #: scripts/stats_screen.gd
+msgid "Raise"
+msgstr ""
+
+#: scripts/stats_screen.gd
 msgid "With a point: %s"
+msgstr ""
+
+#: scripts/stats_screen.gd
+msgid "With a point: nothing for your weapon or skills yet"
 msgstr ""
 
 #: scripts/stats_screen.gd
@@ -23353,11 +23361,11 @@ msgid "Your tree is whole: %d skill point%s to spend beyond it, below."
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "spend a point (%d left)"
+msgid "spend a skill point (%d left)"
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "spend a skill point (%d left)"
+msgid "spend a stat point (%d left)"
 msgstr ""
 
 #: scripts/title_screen.gd

@@ -23345,20 +23345,28 @@ msgid "Now: %s"
 msgstr "Maintenant : %s"
 
 #: scripts/stats_screen.gd
+msgid "Raise"
+msgstr "Augmenter"
+
+#: scripts/stats_screen.gd
 msgid "With a point: %s"
 msgstr "Avec un point : %s"
+
+#: scripts/stats_screen.gd
+msgid "With a point: nothing for your weapon or skills yet"
+msgstr "Avec un point : rien pour votre arme ni vos compétences, pour l'instant"
 
 #: scripts/stats_screen.gd
 msgid "Your tree is whole: %d skill point%s to spend beyond it, below."
 msgstr "Votre arbre est complet : %d point%s de compétence à dépenser au-delà, ci-dessous."
 
 #: scripts/stats_screen.gd
-msgid "spend a point (%d left)"
-msgstr "dépenser un point (reste %d)"
-
-#: scripts/stats_screen.gd
 msgid "spend a skill point (%d left)"
 msgstr "dépenser un point de compétence (reste %d)"
+
+#: scripts/stats_screen.gd
+msgid "spend a stat point (%d left)"
+msgstr "augmenter une caractéristique (reste %d)"
 
 #: scripts/title_screen.gd
 msgid "Continue  %s, Lv %d"
