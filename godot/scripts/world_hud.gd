@@ -781,6 +781,12 @@ func update_nameplate() -> void:
 	nameplate.position = plate_spot(screen, nameplate.size, get_viewport().get_visible_rect().size, board)
 
 
+## The nameplate gone at once, with the place its door was in.
+func drop_nameplate() -> void:
+	nameplate_door = Vector2i(-1, -1)
+	nameplate.hide()
+
+
 ## Where a door's plate stands: its foot's middle on `foot`, and the whole of
 ## it `PLATE_EDGE` inside a `view`-sized canvas (PIX-543: under a door near
 ## the top of the screen the plate's first line was cut by the edge).

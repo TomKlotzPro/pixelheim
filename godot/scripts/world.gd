@@ -709,6 +709,9 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 		# felled mid-fight wakes at the inn, not under it).
 		if hud.boss_bar != null:
 			hud.boss_bar.let_go()
+		# And a door's nameplate with its door (PIX-639: Home's stood over
+		# the house's back wall on the way in).
+		hud.drop_nameplate()
 	for node: Node in stale:
 		# Drawn again, a map keeps who walks it: its foes (not among these),
 		# and the wagon the hero is seeing home (Stage.tend_escort), which
@@ -1125,6 +1128,10 @@ func enter_house() -> void:
 		show_new_corners()
 
 
+## How long a new corner's bloom holds before it fades (PIX-639).
+const NEW_CORNER_S := 1.5
+
+
 ## What the hero bought at Odo's since they were last home (PIX-628), shown
 ## once as they walk in: a gold bloom over each corner redone, the sound of
 ## a thing built, and their names on the plate.
@@ -1141,7 +1148,7 @@ func show_new_corners() -> void:
 			var middle := Vector2.ZERO
 			for cell: Vector2i in cells:
 				middle += MapView.center(cell)
-			fx.skill_flash(middle / cells.size() + view.offset, UiStyle.GOLD)
+			fx.skill_flash(middle / cells.size() + view.offset, UiStyle.GOLD, true, null, NEW_CORNER_S)
 	Sound.play("rebuild")
 	messages.flash(Text.t("New at home: %s.") % Text.listed(names))
 	GameState.household.seen_all()
