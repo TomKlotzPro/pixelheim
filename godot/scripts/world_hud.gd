@@ -795,7 +795,8 @@ func update_nameplate() -> void:
 ## The nameplate gone at once, with the place its door was in.
 func drop_nameplate() -> void:
 	nameplate_door = Vector2i(-1, -1)
-	nameplate.hide()
+	if nameplate != null:
+		nameplate.hide()
 
 
 ## Where a door's plate stands: its foot's middle on `foot`, and the whole of
