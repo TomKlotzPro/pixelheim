@@ -229,8 +229,8 @@ func test_the_letters_turn() -> void:
 	GameState.questing.deliver("mines_pell")
 	_open("letters")
 	assert_eq(screen.pages.size(), 5, "four letters and the fifth, in the satchel's order")
-	# Laid out, so the page knows how far it runs.
-	await wait_process_frames(2)
+	# Laid out, its room under fitted, so the page knows how far it runs.
+	await wait_process_frames(3)
 	var runs_over: bool = screen.pages[-1].get_parent().size.y > screen.scroll.size.y
 	_key(KEY_S)
 	assert_eq(screen.from, 1 if runs_over else 0, "S turns to the next while there's more below")
@@ -239,16 +239,26 @@ func test_the_letters_turn() -> void:
 
 
 ## Every turn of the Feats brings a whole entry to the top, the last one
-## too (PIX-614: the last turn stopped on "Brings home: ..." of half an entry).
+## too (PIX-614: the last turn stopped on "Brings home: ..." of half an
+## entry), and the turns stop once the last entry shows (PIX-639: PIX-614's
+## room let the last entry alone reach the top, half the sheet empty under
+## it, and this test asked for that). Its bar says the list goes on.
 func test_the_feats_turn_onto_whole_entries() -> void:
 	_open("feats")
 	await wait_process_frames(3)
-	assert_gt(screen.pages[-1].get_parent().size.y, screen.scroll.size.y, "the feats run over the page")
+	var list: Control = screen.pages[-1].get_parent()
+	assert_gt(list.size.y, screen.scroll.size.y, "the feats run over the page")
+	assert_true(screen.scroll.get_v_scroll_bar().visible, "a bar beside a list that runs over")
 	for turn in range(screen.pages.size() + 2):
 		_key(KEY_S)
 		await wait_process_frames(1)
 		assert_eq(screen.scroll.scroll_vertical, int(screen.pages[screen.from].position.y), "turn %d starts on entry %d's top" % [turn, screen.from])
-	assert_eq(screen.from, screen.pages.size() - 1, "as far as the last")
+	var last: Control = screen.pages[-1]
+	var shown_to: float = screen.scroll.scroll_vertical + screen.scroll.size.y
+	assert_gte(shown_to, last.position.y + last.size.y, "the last turn shows the last entry whole")
+	var before: Control = screen.pages[screen.from - 1]
+	assert_lt(shown_to - (last.position.y + last.size.y), before.size.y, "with less than an entry's room under it")
+	assert_lt(screen.from, screen.pages.size() - 1, "so the last entry is never alone at the top")
 
 
 ## Every Label's words on the page shown.

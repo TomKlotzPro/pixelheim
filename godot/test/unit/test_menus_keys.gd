@@ -370,6 +370,18 @@ func test_the_chests_choice_stays_on_the_loaf_taken() -> void:
 	assert_eq(chest.selected, 0, "and W/S choose by place as ever")
 
 
+## PIX-614 gave Furnish a page beside its list, and the nook, whose page
+## said nothing, kept its list alone on the right (PIX-639). Every fixture
+## of the house has its page.
+func test_every_fixture_has_a_page_beside_its_list() -> void:
+	GameState.settlement.house = {"owned": true, "storage": {}}
+	for mode: String in ["storage", "workbench", "trophies", "nook"]:
+		var fixture := HomeScreen.new()
+		fixture.mode = mode
+		_open(fixture)
+		assert_true(fixture.info_card.visible, "the %s's page beside its list" % mode)
+
+
 ## PIX-572: the workbench lists two ways to a Greater Healing Potion under
 ## one label (brewed, steeped). Kept by its label alone, the choice jumped
 ## from the lower row to the upper, and the next E crafted the other recipe.
@@ -505,11 +517,11 @@ func test_the_skills_footer_names_the_keys_the_card_takes() -> void:
 func test_the_stats_footer_counts_the_points_and_drops_e_with_none() -> void:
 	GameState.hero.stat_points = 3
 	var stats := _open(StatsScreen.new()) as StatsScreen
-	assert_has(_says(stats.keys), "spend a point (3 left)")
+	assert_has(_says(stats.keys), "spend a stat point (3 left)")
 	assert_does_not_have(_says(stats.keys), "do it")
 	assert_string_contains(stats.intro.text, "3 stat points to spend")
 	stats._act()
-	assert_has(_says(stats.keys), "spend a point (2 left)", "counted down as they go")
+	assert_has(_says(stats.keys), "spend a stat point (2 left)", "counted down as they go")
 	# PIX-542: the header under the title counts down with them.
 	assert_string_contains(stats.intro.text, "2 stat points to spend")
 	GameState.hero.stat_points = 0

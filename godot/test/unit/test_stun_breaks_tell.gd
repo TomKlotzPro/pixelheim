@@ -83,9 +83,6 @@ class StubWorld extends "res://test/bare_world.gd":
 		camera_rig = StubCamera.new()
 		messages = StubMessages.new()
 		foes = StubFoes.new()
-		# Telegraph lays its marks at this depth among the world's children.
-		for i in 4:
-			add_child(Node.new())
 		player = StubHero.new()
 		add_child(player)
 		# Open grass, for a leap to land on.

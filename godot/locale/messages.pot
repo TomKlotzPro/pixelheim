@@ -18997,7 +18997,7 @@ msgid "Ashes"
 msgstr ""
 
 #: assets/data/town.json
-msgid "Barrels stacked round the old one: the store fills its corner."
+msgid "Barrels stacked round the old one, and the store fills its corner."
 msgstr ""
 
 #: assets/data/town.json
@@ -19149,7 +19149,7 @@ msgid "Light a lamp at the Mirefen Pass"
 msgstr ""
 
 #: assets/data/town.json
-msgid "Mana or stamina back a point faster, and a warm meal at dawn: Hunter's Stew when you wake at home without one."
+msgid "Mana or stamina back a point faster, and a warm meal at dawn, a Hunter's Stew, when you wake at home without one."
 msgstr ""
 
 #: assets/data/town.json
@@ -19201,7 +19201,7 @@ msgid "New planks on the burnt bridge north of town, lashed with Brin's best rop
 msgstr ""
 
 #: assets/data/town.json
-msgid "Nothing more: the barrel already kept everything. It looks the part now."
+msgid "Nothing more, since the barrel already kept everything. It looks the part now."
 msgstr ""
 
 #: assets/data/town.json
@@ -19814,6 +19814,10 @@ msgstr ""
 
 #: assets/data/wayside.json
 msgid "The mayor! A big house for a big chair. Here, let me stamp your book. Couriers' honour."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "The mayor! A big house for a big chair. Your book has our mark already, I see. Couriers' honour."
 msgstr ""
 
 #: assets/data/wayside.json
@@ -20694,6 +20698,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Display %s"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "In your pack:"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -23353,7 +23361,15 @@ msgid "Now: %s"
 msgstr ""
 
 #: scripts/stats_screen.gd
+msgid "Raise"
+msgstr ""
+
+#: scripts/stats_screen.gd
 msgid "With a point: %s"
+msgstr ""
+
+#: scripts/stats_screen.gd
+msgid "With a point: nothing for your weapon or skills yet"
 msgstr ""
 
 #: scripts/stats_screen.gd
@@ -23361,11 +23377,11 @@ msgid "Your tree is whole: %d skill point%s to spend beyond it, below."
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "spend a point (%d left)"
+msgid "spend a skill point (%d left)"
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "spend a skill point (%d left)"
+msgid "spend a stat point (%d left)"
 msgstr ""
 
 #: scripts/title_screen.gd

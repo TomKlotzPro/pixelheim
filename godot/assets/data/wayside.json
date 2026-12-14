@@ -1,5 +1,5 @@
 {
-  "about": "PIX-625, wayside moments (After an hour, proposal 11): at most one small scene a day by a road, dealt from the day as the patches are (WaysideMoments, scripts/features/wayside_moments/). Each moment is someone by the road with a \"!\": `name` and `look` (PunyArt.VILLAGERS), or `npc`, a villager of npcs.json who is away from home that day; `prop`, what stands beside them (HamletArt's piece `art`, a farm animal `animal`, or the frog), on the spot's last cell; `at`, the spots it may stand at, each [map, x, y, prop x, prop y], beside a road (test_wayside_moments); its `lines`, a question with two `options` (a `label`, the `line` said back, a `reward` of gold, xp, an itemId or `stamp`: the courier's book stamped where it happened), and `after`, said once it is done. `news`: the village talks about it (npcs.json deedLines, wayside:<id>). Nothing expires: a moment passed by comes again another day. Saved: only the day each was done (WorldState.wayside).",
+  "about": "PIX-625, wayside moments (After an hour, proposal 11): at most one small scene a day by a road, dealt from the day as the patches are (WaysideMoments, scripts/features/wayside_moments/). Each moment is someone by the road with a \"!\": `name` and `look` (PunyArt.VILLAGERS), or `npc`, a villager of npcs.json who is away from home that day; `prop`, what stands beside them (HamletArt's piece `art`, a farm animal `animal`, or the frog), on the spot's last cell; `at`, the spots it may stand at, each [map, x, y, prop x, prop y], beside a road (test_wayside_moments); its `lines`, a question with two `options` (a `label`, the `line` said back, a `reward` of gold, xp, an itemId or `stamp`: the courier's book stamped where it happened, and `stamped`, the line said back when the book holds that postmark already), and `after`, said once it is done. `news`: the village talks about it (npcs.json deedLines, wayside:<id>). Nothing expires: a moment passed by comes again another day. Saved: only the day each was done (WorldState.wayside).",
   "moments": [
     {
       "id": "pedlar_hat",
@@ -93,7 +93,7 @@
         "I've a letter for \"the big house by the well\". Every house here has a well!"
       ],
       "options": [
-        {"id": "mayor", "label": "Send him to the mayor", "line": "The mayor! A big house for a big chair. Here, let me stamp your book. Couriers' honour.", "reward": {"stamp": true, "xp": 5}},
+        {"id": "mayor", "label": "Send him to the mayor", "line": "The mayor! A big house for a big chair. Here, let me stamp your book. Couriers' honour.", "stamped": "The mayor! A big house for a big chair. Your book has our mark already, I see. Couriers' honour.", "reward": {"stamp": true, "xp": 5}},
         {"id": "back", "label": "Read the back of the letter", "line": "\"If lost, to the mayor.\" It was on the back all along. Take a coin for the reading.", "reward": {"gold": 8}}
       ],
       "after": "Left at the well, right at the mayor. I've written it on my hand. Both hands."
