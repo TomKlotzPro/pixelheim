@@ -168,6 +168,10 @@ static func _letter(quest: Dictionary, delivered: bool, progression: Progression
 	var lead := Gates.detour(own, progression, settlement, items, discovered)
 	var row := _own(_row("story", quest["id"], String(quest["addressed"]), lead, Catalog.item(quest["objective"]["itemId"]).get("description", "")), own)
 	row["letter"] = true
+	# Its address names the place: its line is the envelope's step alone, one
+	# form for all four (PIX-639: the two whose brief didn't hold the
+	# region's name had it after a dash, and lost their full stop).
+	row["line"] = String(own["step"])
 	row["pay"] = Quests.pay(quest)
 	if delivered:
 		row.merge({"line": Homecoming.answered(quest, progression), "detail": String(quest["gist"]), "pay": "", "delivered": true, "follows": false}, true)

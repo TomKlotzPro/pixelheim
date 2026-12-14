@@ -544,8 +544,8 @@ func _fill_now() -> void:
 	var tags := HBoxContainer.new()
 	tags.add_theme_constant_override("separation", 12)
 	# "Next", as the line above the dock is tagged, and whose thread it is.
+	# (No dash between them, PIX-639: it stood alone.)
 	tags.add_child(UiStyle.strong("Next", 18, UiStyle.LAMP))
-	tags.add_child(UiStyle.label("-", 18, UiStyle.FADED))
 	tags.add_child(UiStyle.label(KINDS[kind], 18, UiStyle.FADED))
 	now_box.add_child(tags)
 	now_step = Layout.ellipsis(UiStyle.label(step, 18, UiStyle.INK))
