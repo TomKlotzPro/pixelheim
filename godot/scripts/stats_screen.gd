@@ -41,21 +41,30 @@ func _info() -> String:
 	var sets := pack.set_counts()
 	for set_id: String in sets:
 		lines.append(Catalog.set_line(set_id, int(sets[set_id])))
+	var about: Array[String] = []
 	if selected < Skills.STATS.size():
 		var stat: String = Skills.STATS[selected]
 		var info := Skills.info(stat, hero, pack)
-		var about: Array[String] = [
+		about = [
 			"%s %d" % [Text.t(Skills.ABBR[stat]), hero.stats[stat]], String(info["blurb"]),
 			Text.t("Now: %s") % info["now"], Text.t("With a point: %s") % info["next"],
 		]
-		# Large text keeps who the hero is over the chosen stat's words
-		# (PIX-442): with the whole sheet they ran under the keys. On the
-		# stat's own line, as the numbers stand over them (PIX-626).
-		if GameState.settings.large_text:
-			about[0] = "%s, %s · %s" % [hero.hero_name, Text.t("Lv %d") % hero.level, about[0]]
-			return "\n".join(about)
-		lines.append("")
-		lines.append_array(about)
+	elif selected < rows.size():
+		# A rank beyond the tree says what it buys before a point goes in
+		# (PIX-631: Blood price said nothing until it was bought), in the
+		# words its purchase says.
+		var track: Dictionary = Skills.beyond_tracks()[selected - Skills.STATS.size()]
+		about = [Text.t("%s: %s. %d/%d.") % [Text.t(track["name"]), Text.t(track["line"]), int(hero.beyond.get(track["id"], 0)), int(track["cap"])]]
+	if about.is_empty():
+		return "\n".join(lines)
+	# Large text keeps who the hero is over the chosen row's words (PIX-442):
+	# with the whole sheet they ran under the keys. On the row's own line,
+	# as the numbers stand over them (PIX-626).
+	if GameState.settings.large_text:
+		about[0] = "%s, %s · %s" % [hero.hero_name, Text.t("Lv %d") % hero.level, about[0]]
+		return "\n".join(about)
+	lines.append("")
+	lines.append_array(about)
 	return "\n".join(lines)
 
 

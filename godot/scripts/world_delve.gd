@@ -46,7 +46,8 @@ func open_shortcut(fell := Depths.NOWHERE, boss: Node = null) -> void:
 	world.view.reopen(door["cell"])
 	_opened(door["cell"])
 	Sound.play("shortcut_open")
-	world.messages.log_lines([String(door["opened"])])
+	# About this floor: not said on the next (PIX-634).
+	world.messages.log_lines([String(door["opened"])], false, true)
 	if Depths.way_out_cell(map, fell, world.player_cell) != Depths.NOWHERE:
 		_rise(fell, door, boss)
 	var visit: MapView = world.view
@@ -84,7 +85,7 @@ func _rise(fell: Vector2i, door: Dictionary, boss: Node) -> void:
 				world.fx.dust(MapView.center(cell) + Vector2(across, 4)))
 	rise.risen.connect(func() -> void:
 		world.view.sign_way_out(cell)
-		world.messages.log_lines([String(door["fell"])]))
+		world.messages.log_lines([String(door["fell"])], false, true))
 	# Under the actors, over the floor and what stands on it.
 	world.view.dungeon_objects.add_child(rise)
 	# A rumble, stone giving, then a gust of air down the stair: timed to it.

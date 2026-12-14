@@ -65,6 +65,15 @@ static func total_defense(hero: HeroState, pack: InventoryState) -> int:
 	return int(hero.stats.get("defense", 0)) + total_armor(pack) + int(passives(hero, pack)["defense"])
 
 
+## What a swing hits for before the dice: the weapon's stat, worn grants in,
+## and the weapon's damage, bare hands 2. The doll, the Stats card and a
+## real blow all read it (PIX-632: the card added the bare stat, one under
+## the doll's ATK with a ring of strength on).
+static func attack(hero: HeroState, pack: InventoryState) -> int:
+	var held := weapon(pack)
+	return effective_stat(hero, pack, weapon_stat(pack)) + (gear_damage(held) if not held.is_empty() else 2)
+
+
 static func weapon(pack: InventoryState) -> Dictionary:
 	return pack.gear_by_uid(pack.equipped.get("weapon", ""))
 

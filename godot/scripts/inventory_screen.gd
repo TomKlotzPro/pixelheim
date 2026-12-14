@@ -234,21 +234,13 @@ func _rows() -> Array[Dictionary]:
 ## The Craft tab: where to craft, then every recipe by trade and level.
 func _craft_rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = [{"kind": "guide", "item_id": ""}]
-	var entries := Economy.recipes().duplicate()
 	var here := _jobs_here()
+	var entries := Economy.recipes_in_order()
 	# What can be made here first, then each trade by level and name.
-	entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		var a_here: bool = a["job"]["id"] in here
-		if a_here != (b["job"]["id"] in here):
-			return a_here
-		if a["job"]["id"] != b["job"]["id"]:
-			return a["job"]["id"] < b["job"]["id"]
-		return int(a["job"]["level"]) < int(b["job"]["level"]) or (
-			a["job"]["level"] == b["job"]["level"] and Catalog.item_name(a["itemId"]) < Catalog.item_name(b["itemId"])
-		)
-	)
-	for entry: Dictionary in entries:
-		out.append({"kind": "recipe", "item_id": entry["itemId"], "entry": entry})
+	for made_here: bool in [true, false]:
+		for entry: Dictionary in entries:
+			if (entry["job"]["id"] in here) == made_here:
+				out.append({"kind": "recipe", "item_id": entry["itemId"], "entry": entry})
 	return out
 
 

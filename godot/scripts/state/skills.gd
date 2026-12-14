@@ -309,17 +309,15 @@ static func carry_capacity(hero: HeroState, pack: InventoryState) -> int:
 
 ## The numbers a stat drives right now (statInfo's readout).
 static func readout(stat: String, hero: HeroState, pack: InventoryState) -> String:
-	var weapon := HeroRules.weapon(pack)
-	var scaling := HeroRules.weapon_stat(pack)
 	var parts: Array[String] = []
+	# The swing of the weapon this stat drives, as the doll counts it, worn
+	# grants in (PIX-632: the bare stat said one under its ATK).
+	if stat == HeroRules.weapon_stat(pack):
+		parts.append(Text.t("ATK %d") % HeroRules.attack(hero, pack))
 	match stat:
 		"strength":
-			if scaling == "strength":
-				parts.append(Text.t("ATK %d") % (int(hero.stats["strength"]) + (HeroRules.gear_damage(weapon) if not weapon.is_empty() else 2)))
 			parts.append(Text.t("carry %d") % carry_capacity(hero, pack))
 		"intelligence":
-			if scaling == "intelligence":
-				parts.append(Text.t("ATK %d") % (int(hero.stats["intelligence"]) + HeroRules.gear_damage(weapon)))
 			var strongest := -1
 			for skill: Dictionary in hero_skills(hero):
 				if skill.get("stat") == "intelligence":
@@ -331,9 +329,6 @@ static func readout(stat: String, hero: HeroState, pack: InventoryState) -> Stri
 			if parts.is_empty():
 				parts.append(Text.t("powers INT skills"))
 		"dexterity":
-			# A DEX weapon's swing, as STR's and INT's show theirs (PIX-188).
-			if scaling == "dexterity":
-				parts.append(Text.t("ATK %d") % (int(hero.stats["dexterity"]) + HeroRules.gear_damage(weapon)))
 			var strongest := -1
 			for skill: Dictionary in hero_skills(hero):
 				if skill.get("stat") == "dexterity":
@@ -344,8 +339,10 @@ static func readout(stat: String, hero: HeroState, pack: InventoryState) -> Stri
 				parts.append(Text.t("powers bows, daggers and DEX skills"))
 		"defense":
 			# Measured against a foe of the hero's own level (PIX-185).
+			# Under armour's name, as the doll shows it (PIX-629: « DEF 11 »
+			# beside the stat's own « DEF 5 » read as one number).
 			var defense := HeroRules.total_defense(hero, pack)
-			parts.append(Text.t("DEF %d") % defense)
+			parts.append(Text.t("Armor %d") % defense)
 			parts.append(Text.t("turns aside %d%% of a level-%d hit") % [roundi(Bestiary.turned_aside(Bestiary.matched_attack(hero.level), defense) * 100), hero.level])
 		"endurance":
 			parts.append(Text.t("HP %d") % hero.stats["maxHp"])

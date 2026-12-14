@@ -515,6 +515,15 @@ act-not-yet | --map overworld --at 88,59 fight --foe greymaw --foe-left 0.55 --w
 act-greymaw | --map overworld --at 88,59 fight --foe greymaw --foe-left 0.45 --wait 1 | map=overworld act=greymaw:leap | combat field
 act-warden | --map shafts_blackseam --at 24,11 fight --foe seam_warden --foe-left 0.45 --wait 1 | map=shafts_blackseam act=seam_warden:rain | combat dungeon
 act-king-still | --map vault_5 --at 44,9 --level 20 still fight --foe hollow_king --foe-left 0.45 --wait 1 | map=vault_5 act=hollow_king:rain | combat dungeon
+# A fight's lines at their moment (PIX-633, PIX-634). The roar shows as the
+# act begins, ahead of the floor's line and the « seen » line it waited 10 s
+# behind, the floor's line after it; in French too. The Hollow King's words
+# show in his fight, and none of it once the hero has fallen and woken at
+# the inn (they read on the village square).
+roar-now | --map shafts_blackseam --at 24,11 fight --foe seam_warden --foe-left 0.45 --wait 1 --lang en | act=seam_warden:rain log=The Seam Warden strikes the pillars.- the roof is coming down! / waiting: The Blackiron Shafts, floor 3 of 3 | combat dungeon
+roar-now-fr | --map seacave_grotto --at 23,12 fight --foe tidecaller --foe-left 0.45 --wait 1 --lang fr | act=tidecaller:rain log=L'Appelle-Marée enfle.- la marée envahit la grotte.! / waiting: La Grotte marine, étage 3 sur 3 | combat dungeon lang
+king-words | --map vault_5 --at 44,9 --level 20 fight --foe hollow_king --wait 0.5 --lang en | map=vault_5 log=The Hollow King rises off the hoard.* | combat dungeon
+king-words-fall | --map vault_5 --at 44,9 --level 20 fight hurt --foe hollow_king die --wait 1 | map=town_inn log= | combat dungeon
 # A named monster's bar goes once it falls, worn down first so the last
 # blow lands while a blow's ghost still eases (PIX-288).
 hunt-bar | --map overworld --at 70,40 fight kill --foe greymaw --foe-left 0.05 --wait 2.5 | map=overworld fell=1 bossbar=none | combat field
@@ -1591,3 +1600,7 @@ fit-salvage-long | --load res://test/fixtures/frostweave_mage.json --map town_sm
 fit-hall-holdings | --load res://test/fixtures/frostweave_mage.json --map town_hall hall --own town_shop,town_smith overflow --lang fr | open=town_hall_screen overflow=0 | screen lang town save
 fit-workbench | --map town_house home --mode workbench overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
 fit-trophies | --map town_house home --mode trophies overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
+# A recipe's card at the workbench (PIX-630): what it needs, a missing making's "picked from…"
+# hanging under it where it wraps; in French with Large reading text it pages in its card.
+fit-workbench-recipe | --map town_house home --mode workbench large --keys s,s,s,s,s,s,s,s,s,s,s,s overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
+fit-workbench-recipe-en | --map town_house home --mode workbench --keys s,s,s,s,s,s,s,s,s,s,s,s overflow --lang en | open=home_screen overflow=0 | screen lang rooms

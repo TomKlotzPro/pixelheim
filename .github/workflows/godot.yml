@@ -195,7 +195,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        share: [1, 2, 3, 4, 5, look]
+        share: [1, 2, 3, 4, 5, 6, look]
     env:
       SCREEN: "-screen 0 2560x1440x24"
       # Software rendering on a slow runner: the watchdog, a backstop for a
@@ -274,14 +274,14 @@ jobs:
       # upload below keeps every run's output.
       - name: Release flows, windowed
         if: matrix.share != 'look'
-        # 30 since the paid art (v0.417: a share ran 14 to 21 minutes).
+        # 30 since the paid art (v0.417: a share ran 14 to 21 minutes); six shares since v0.437 (a fifth of 984 flows ran 25 to 30).
         timeout-minutes: 30
         run: |
           set +e
-          GITHUB_ACTIONS= GITHUB_STEP_SUMMARY= xvfb-run -a -s "$SCREEN" bash godot/tools/flows.sh --shard "$SHARE/5" -j "$(nproc)" 2>&1 | tee "windowed-$SHARE.txt"
+          GITHUB_ACTIONS= GITHUB_STEP_SUMMARY= xvfb-run -a -s "$SCREEN" bash godot/tools/flows.sh --shard "$SHARE/6" -j "$(nproc)" 2>&1 | tee "windowed-$SHARE.txt"
           status=${PIPESTATUS[0]}
           ran=$(grep -E "^Release flows:" "windowed-$SHARE.txt" | sed -E 's/^Release flows: //')
-          echo "**Release flows, windowed, share $SHARE of 5:** ${ran:-no result}" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Release flows, windowed, share $SHARE of 6:** ${ran:-no result}" >> "$GITHUB_STEP_SUMMARY"
           grep -E "^FAIL " "windowed-$SHARE.txt" | while read -r _ name _ why; do
             echo "::error title=flow $name failed in a window::$why"
             echo "- **$name** failed: $why" >> "$GITHUB_STEP_SUMMARY"
