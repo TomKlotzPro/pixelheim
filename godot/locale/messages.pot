@@ -7293,6 +7293,10 @@ msgid "The Cartographer"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The City's inlaid line from the hall's door now reaches the door instead of stopping as a dark arch in the sandstone"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The City's showpieces earn their price: the Aegis of the Ash turns the first blow of every fight, the Everflask fills itself again while you sleep, and the King's Signet adds a tenth to the gold you earn"
 msgstr ""
 
@@ -7790,6 +7794,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The farm animals have bodies now: the hero bumps into them instead of walking through, they never wander into him, and one he stands facing steps out of his way, even asleep, so none can ever shut him in"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The festival's two tents stand whole at the square's top corners, a teal one and a red one, instead of roof gables cut off by the paving"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8978,6 +8986,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Whole Lines"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Whole Tents"
 msgstr ""
 
 #: assets/data/changelog.json
