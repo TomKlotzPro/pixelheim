@@ -97,5 +97,13 @@ func test_the_portrait_holds_the_face() -> void:
 				assert_true(bust.encloses(drawn), "%s drawn %s in the portrait %s" % [person["id"], drawn, bust])
 			continue
 		var head := Ink.head(frames, "idle_down")
-		assert_true(bust.encloses(head), "%s's head %s in the portrait %s" % [person["id"], head, bust])
+		# Ink.head is the top seven rows: under a plumed helmet that is all
+		# helmet, and this test passed while Hilda's face fell below her
+		# bust (PIX-639). So the bust reaches as near the feet as a bare
+		# head's does, whatever is worn on top, and only a tall hat's top
+		# may go to keep the face.
+		var frame := frames.get_frame_texture("idle_down", 0)
+		var feet := Ink.used(frame).end.y - frame.get_size().y / 2.0
+		assert_gte(bust.end.y, feet - DialogueBoxScript.SHOULDERS, "%s's face and shoulders in the portrait %s, feet at %d" % [person["id"], bust, feet])
+		assert_true(bust.encloses(head) or bust.end.y == feet - DialogueBoxScript.SHOULDERS, "%s's head %s in the portrait %s" % [person["id"], head, bust])
 		assert_gt(bust.end.y, head.end.y + 2, "%s: and their shoulders" % person["id"])

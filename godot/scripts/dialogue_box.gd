@@ -136,6 +136,11 @@ func _portrait(sprite: String) -> Control:
 ## pixels: a square BUST rows deep from a pixel over the head, centred on it.
 const BUST := 14
 
+## The most rows a bust stops above the feet: a bare head's ends there, and
+## a taller one (a plumed helmet, a hat) lowers it to here rather than cut
+## the face off (PIX-639: Hilda's and the mayor's were all helmet).
+const SHOULDERS := 4
+
 
 ## What of `art`'s idle the portrait shows: a person's head and shoulders
 ## (BUST), a beast whole and square round its middle. A pet is 16-18 rows
@@ -146,7 +151,9 @@ static func bust(art: Dictionary) -> Rect2:
 	var idle := PunyArt.pick(frames, "idle", "down")
 	if art["family"] != "beast":
 		var head := Ink.head(frames, idle)
-		return Rect2(floorf(head.get_center().x - BUST / 2.0), head.position.y - 1, BUST, BUST)
+		var frame := frames.get_frame_texture(idle, 0)
+		var feet := Ink.used(frame).end.y - frame.get_size().y / 2.0
+		return Rect2(floorf(head.get_center().x - BUST / 2.0), maxf(head.position.y - 1, feet - SHOULDERS - BUST), BUST, BUST)
 	var drawn := Rect2()
 	for index in frames.get_frame_count(idle):
 		var used := Rect2(frames.get_frame_texture(idle, index).get_image().get_used_rect())
