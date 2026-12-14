@@ -145,7 +145,7 @@ func _try(move: Dictionary) -> bool:
 		"howl":
 			_flash(move, func() -> void: _howl(move))
 		"rain", "trail", "ring", "cross", "drain", "tiles":
-			_tell_all(move, marks_of(move, at, hero), "")
+			_tell_all(move, marks_of(move, at, hero, world.map), "")
 	return true
 
 
@@ -171,7 +171,8 @@ static func cleave_band(move: Dictionary, at: Vector2, hero: Vector2, beyond := 
 
 ## The marks of a move told by several (PIX-624) for a foe at `at` and a
 ## hero at `hero`, each [shape, seconds it is told, seconds before it is
-## marked], and the answer:
+## marked], and the answer (`map`, when given, keeps a rain's circles and a
+## floor's squares on ground a hero can stand on):
 ## rain - circles round the hero, the first on them: step into a gap;
 ## trail - circles from the foe out past the hero, each a beat after the
 ##   last: step aside;
@@ -180,15 +181,21 @@ static func cleave_band(move: Dictionary, at: Vector2, hero: Vector2, beyond := 
 ## drain - a circle on the hero, and what it takes heals the foe: step out;
 ## tiles - the cells round the hero in a checker, the hero's colour first and
 ##   the other a beat later: step onto one that has just struck.
-static func marks_of(move: Dictionary, at: Vector2, hero: Vector2) -> Array:
+static func marks_of(move: Dictionary, at: Vector2, hero: Vector2, map: MapData = null) -> Array:
 	var tell := float(move["tell"])
 	var ahead := (hero - at).normalized() if hero != at else Vector2.DOWN
 	var out := []
 	match String(move["move"]):
 		"rain":
-			for i in int(move["count"]):
-				var spot := hero if i == 0 else hero + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * float(move["spread"]) * TILE
-				out.append([Telegraph.circle(spot, float(move["radius"]) * TILE), tell, 0.0])
+			out.append([Telegraph.circle(hero, float(move["radius"]) * TILE), tell, 0.0])
+			for i in int(move["count"]) - 1:
+				# Never on a wall or the void (one fell on the King's back
+				# wall): drawn again a few times, else left out.
+				for tries in 4:
+					var spot := hero + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * float(move["spread"]) * TILE
+					if map == null or map.is_walkable(Vector2i((spot / TILE).floor())):
+						out.append([Telegraph.circle(spot, float(move["radius"]) * TILE), tell, 0.0])
+						break
 		"trail":
 			for i in int(move["count"]):
 				out.append([Telegraph.circle(at + ahead * float(move["gap"]) * TILE * (i + 1), float(move["radius"]) * TILE), tell + float(move["step"]) * i, 0.0])
@@ -209,7 +216,12 @@ static func marks_of(move: Dictionary, at: Vector2, hero: Vector2) -> Array:
 			var half := int(move["size"]) / 2
 			for x in range(-half, half + 1):
 				for y in range(-half, half + 1):
-					# A pixel in from the cell's edges, so each square reads apart.
+					# None on a wall or the void, as a rain's; the hero's own
+					# always, so there is one to strike.
+					if map != null and (x != 0 or y != 0) and not map.is_walkable(middle + Vector2i(x, y)):
+						continue
+					# Drawn a pixel in from the cell's edges, so each square
+					# reads apart; it strikes the whole cell (struck_ground).
 					var corner := Vector2(middle + Vector2i(x, y)) * TILE
 					var square := PackedVector2Array([corner + Vector2(1, 1), corner + Vector2(TILE - 1, 1), corner + Vector2(TILE - 1, TILE - 1), corner + Vector2(1, TILE - 1)])
 					# The other colour is marked only as the first strikes: all
@@ -217,6 +229,16 @@ static func marks_of(move: Dictionary, at: Vector2, hero: Vector2) -> Array:
 					var first := posmod(x + y, 2) == 0
 					out.append([square, tell if first else float(move["step"]), 0.0 if first else tell])
 	return out
+
+
+## The ground a struck mark of `move` hurts: its shape, but a floor's
+## square (tiles) strikes its whole cell, not only the square drawn a pixel
+## in (a hero by a cell's edge stood in neither colour).
+static func struck_ground(move: Dictionary, shape: PackedVector2Array) -> PackedVector2Array:
+	if String(move["move"]) != "tiles":
+		return shape
+	var corner := (shape[0] / TILE).floor() * TILE
+	return PackedVector2Array([corner, corner + Vector2(TILE, 0), corner + Vector2(TILE, TILE), corner + Vector2(0, TILE)])
 
 
 ## Stands still while its mark pulses, then strikes it; a lunge first leaps
@@ -268,9 +290,13 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 			mid += point
 		world.fx.dust(mid / shape.size())
 		world.camera_rig.shake(2.5, 0.15)
+	# What falls heard as it lands (the King's coins), the tell's own sound
+	# a warning.
+	if move.has("lands"):
+		Sound.play(String(move["lands"]))
 	# One blow a moment however many of its marks overlap where the hero
 	# stands (a rain's circles, a ring's).
-	if Telegraph.catches(world, shape) and GameClock.seconds() != _struck_at:
+	if Telegraph.catches(world, struck_ground(move, shape)) and GameClock.seconds() != _struck_at:
 		_struck_at = GameClock.seconds()
 		var damage := roundi(Bestiary.monster_attack_damage(enemy.fighter, GameState.hero, GameState.pack, GameState.roll) * float(move["power"]))
 		var was: int = GameState.hero.hp

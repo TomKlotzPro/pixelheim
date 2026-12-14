@@ -5181,6 +5181,7 @@
       },
       "act": {
         "roar": "Old Greymaw bristles from nose to tail - now it springs!",
+        "hint": "At half health it springs at you from afar.",
         "move": {
           "move": "leap",
           "every": 7.0,
@@ -5242,6 +5243,7 @@
       },
       "act": {
         "roar": "The Drowned Knight draws his rusted sword - the bog rises with him!",
+        "hint": "At half health he draws his sword and sweeps it wide.",
         "move": {
           "move": "cleave",
           "every": 7.0,
@@ -5300,9 +5302,10 @@
       },
       "act": {
         "roar": "Cinderjaw beats its wings - the hollow rains fire!",
+        "hint": "At half health it rains embers on the hollow.",
         "move": {
           "move": "rain",
-          "every": 10.0,
+          "every": 12.0,
           "tell": 1.1,
           "range": [
             0,
@@ -5311,7 +5314,7 @@
           "count": 4,
           "radius": 1.2,
           "spread": 3.0,
-          "power": 0.25,
+          "power": 0.2,
           "inflicts": null,
           "sound": "dragon_embers"
         }
@@ -5358,6 +5361,7 @@
       },
       "act": {
         "roar": "Mossback stands up straight - the whole glade shakes!",
+        "hint": "At half health it stamps till the whole glade shakes.",
         "move": {
           "move": "stamp",
           "every": 7.5,
@@ -5413,6 +5417,7 @@
       },
       "act": {
         "roar": "Grandmother Gulp yawns - and her tongue keeps coming!",
+        "hint": "At half health her tongue comes out, and keeps coming.",
         "move": {
           "move": "cleave",
           "every": 6.0,
@@ -5970,7 +5975,8 @@
           "radius": 0.9,
           "spread": 3.0,
           "power": 0.5,
-          "sound": "coin_gain"
+          "sound": "rumble",
+          "lands": "coin_gain"
         }
       },
       "where": "the hoard at the bottom of the Kings' Vault",

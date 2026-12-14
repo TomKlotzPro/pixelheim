@@ -9593,6 +9593,26 @@ msgid "Assassin"
 msgstr "Assassin"
 
 #: assets/data/combat.json
+msgid "At half health he draws his sword and sweeps it wide."
+msgstr "À mi-vie, il tire son épée et balaie large."
+
+#: assets/data/combat.json
+msgid "At half health her tongue comes out, and keeps coming."
+msgstr "À mi-vie, sa langue sort, et n'en finit plus de sortir."
+
+#: assets/data/combat.json
+msgid "At half health it rains embers on the hollow."
+msgstr "À mi-vie, il fait pleuvoir des braises sur le creux."
+
+#: assets/data/combat.json
+msgid "At half health it springs at you from afar."
+msgstr "À mi-vie, il bondit sur vous de loin."
+
+#: assets/data/combat.json
+msgid "At half health it stamps till the whole glade shakes."
+msgstr "À mi-vie, il frappe du pied à faire trembler la clairière."
+
+#: assets/data/combat.json
 msgid "Avatar of Light"
 msgstr "Avatar de lumière"
 
@@ -9702,7 +9722,7 @@ msgstr "Mâchebraise"
 
 #: assets/data/combat.json
 msgid "Cinderjaw beats its wings - the hollow rains fire!"
-msgstr "Mâchebraise bat des ailes - le feu pleut sur le vallon !"
+msgstr "Mâchebraise bat des ailes - le feu pleut sur le creux !"
 
 #: assets/data/combat.json
 msgid "Cinderjaw screams and the air fills with fire!"
@@ -10338,7 +10358,7 @@ msgstr "Dos-de-Mousse"
 
 #: assets/data/combat.json
 msgid "Mossback stands up straight - the whole glade shakes!"
-msgstr "Dos-de-Mousse se redresse de toute sa hauteur - toute la clairière tremble !"
+msgstr "Dos-de-Mousse se redresse de toute sa hauteur - la clairière entière tremble !"
 
 #: assets/data/combat.json
 msgid "Mossback wakes and tears a stone from the wall!"
@@ -10386,7 +10406,7 @@ msgstr "Vieille-Gueule-Grise"
 
 #: assets/data/combat.json
 msgid "Old Greymaw bristles from nose to tail - now it springs!"
-msgstr "Vieille-Gueule-Grise se hérisse de la truffe à la queue - elle bondit !"
+msgstr "Vieille-Gueule-Grise se hérisse de la truffe à la queue - le voilà qui bondit !"
 
 #: assets/data/combat.json
 msgid "Old Greymaw lifts its head and howls!"
@@ -10862,7 +10882,7 @@ msgstr "Le Chevalier noyé"
 
 #: assets/data/combat.json
 msgid "The Drowned Knight draws his rusted sword - the bog rises with him!"
-msgstr "Le Chevalier noyé tire son épée rouillée - le marais se lève avec lui !"
+msgstr "Le Chevalier noyé tire son épée rouillée - la tourbière se lève avec lui !"
 
 #: assets/data/combat.json
 msgid "The Drowned Knight points, and the bog reaches for you!"

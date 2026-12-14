@@ -9593,6 +9593,26 @@ msgid "Assassin"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "At half health he draws his sword and sweeps it wide."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "At half health her tongue comes out, and keeps coming."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "At half health it rains embers on the hollow."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "At half health it springs at you from afar."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "At half health it stamps till the whole glade shakes."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Avatar of Light"
 msgstr ""
 

@@ -205,6 +205,8 @@ func _clear_of(foe: Enemy, move: Dictionary) -> Vector2:
 	if move["move"] == "tiles":
 		for each: Array in EliteBrain.marks_of(move, foe.position, HERO):
 			shapes.append(each[0])
+	# What a mark strikes, not only what is drawn (a floor's whole cells).
+	shapes.assign(shapes.map(func(shape: PackedVector2Array) -> PackedVector2Array: return EliteBrain.struck_ground(move, shape)))
 	for cells: float in [1.0, 1.5, 2.0, 2.5, 3.0]:
 		for i in 16:
 			var spot := HERO + Vector2.RIGHT.rotated(TAU * i / 16.0) * cells * TILE
@@ -230,6 +232,8 @@ func test_every_named_monster_has_an_act_that_fits_it() -> void:
 		assert_gt(EliteBrain.ACT_AT, float(entry.get("yieldsAt", 0.0)), "%s acts before it would stand down" % entry["id"])
 		var move: Dictionary = act["move"]
 		assert_true(_heard(String(move["sound"])), "%s's act is heard: %s" % [entry["id"], move["sound"]])
+		if move.has("lands"):
+			assert_true(_heard(String(move["lands"])), "%s's act is heard landing: %s" % [entry["id"], move["lands"]])
 		if move.has("tell"):
 			assert_gte(float(move["tell"]), 0.55, "%s's act gives time to step away" % entry["id"])
 		# The Vault's own are no one else's (PIX-624: Grimshade grasped as the
@@ -357,6 +361,57 @@ func test_the_kings_floor_is_answered_by_stepping_back() -> void:
 	assert_eq(hero.hits, 1, "one who stays on the second square is struck")
 
 
+## The King's squares are drawn a pixel in from their cells' edges, but each
+## strikes its whole cell: a hero half a pixel from their cell's edge is
+## struck by their own square, and half a pixel over it, by the other
+## colour's (a hero by an edge stood in neither).
+func test_the_kings_floor_strikes_up_to_each_cells_edge() -> void:
+	var tiles: Dictionary = Hunts.named("hollow_king")["move"].duplicate()
+	tiles["tell"] = 0.1
+	tiles["step"] = 0.3
+	var hero := _world.player as StubHero
+	# The right edge of the hero's cell, halfway down it.
+	var edge := ((HERO / TILE).floor() + Vector2(1, 0.5)) * TILE
+	for side: float in [-1.0, 1.0]:
+		hero.hits = 0
+		hero.position = edge + Vector2(0.5 * side, 0)
+		var foe := _named("hollow_king")
+		assert_true(_tell(foe, tiles))
+		await wait_seconds(0.2)
+		assert_eq(hero.hits, 1, "%s the edge: struck by the first colour" % ("before" if side < 0 else "past"))
+		hero.position = edge - Vector2(0.5 * side, 0)
+		await wait_seconds(0.4)
+		assert_eq(hero.hits, 2, "%s the edge: and by the second, a step over it" % ("before" if side < 0 else "past"))
+		foe.free()
+
+
+## A rain's circles and a floor's squares land on ground a hero can stand
+## on: none on a wall or the void, the first always on the hero.
+func test_a_rain_and_a_floor_fall_only_where_one_can_stand() -> void:
+	var rain: Dictionary = Hunts.named("hollow_king")["act"]["move"]
+	var map := MapData.new()
+	for x in 26:
+		for y in 26:
+			map.grid[Vector2i(x, y)] = "grass" if x >= 12 else "wall"
+	var placed := 0
+	for i in 50:
+		var marks := EliteBrain.marks_of(rain, HERO + Vector2(-4, 0) * TILE, HERO, map)
+		var first: PackedVector2Array = marks[0][0]
+		assert_true(Geometry2D.is_point_in_polygon(HERO, first), "the first on the hero")
+		placed += marks.size()
+		for each: Array in marks:
+			var circle: PackedVector2Array = each[0]
+			# A circle's middle: halfway across it.
+			var middle := (circle[0] + circle[circle.size() / 2]) / 2.0
+			assert_true(map.is_walkable(Vector2i((middle / TILE).floor())), "on the ground, not the wall")
+	assert_gt(placed, 50 * 3, "most still fall, drawn again off the wall")
+	var squares := EliteBrain.marks_of(Hunts.named("hollow_king")["move"], HERO + Vector2(4, 0) * TILE, HERO, map)
+	assert_eq(squares.size(), 15, "the floor's three columns on the ground, not the two on the wall")
+	for each: Array in squares:
+		var square: PackedVector2Array = each[0]
+		assert_true(map.is_walkable(Vector2i((square[0] / TILE).floor())), "a square on the ground")
+
+
 ## Hollowmother's drain: what it takes from the hero, she gets back.
 func test_hollowmothers_drain_heals_her_by_what_it_took() -> void:
 	var foe := _named("hollowmother")
@@ -400,3 +455,23 @@ func test_the_boss_bar_is_notched_where_the_act_begins() -> void:
 	var phases := bar.notches.filter(func(notch: ColorRect) -> bool: return notch.visible)
 	assert_eq(phases.size(), BossBrain.PHASES.size(), "a boss's phases, not an act")
 	dragon.free()
+
+
+## A board's notice says what changes at half the monster's health while it
+## is wanted (PIX-624), and no more once it is slain.
+func test_a_wanted_notice_says_what_comes_at_half() -> void:
+	var board: BountyScreen = add_child_autofree(BountyScreen.new())
+	var hunted := GameState.progression.hunted.duplicate()
+	for entry in Hunts.all():
+		if not Hunts.on_board(entry):
+			continue
+		var act: Dictionary = entry["act"]
+		var hint := String(act.get("hint", ""))
+		assert_ne(hint, "", "%s's notice has a hint" % entry["id"])
+		board.rows.assign([{"named": entry["id"]}])
+		board.selected = 0
+		GameState.progression.hunted.assign(hunted.filter(func(named: String) -> bool: return named != entry["id"]))
+		assert_string_contains(board._info(), hint, "%s wanted: its notice says it" % entry["id"])
+		GameState.progression.hunted.append(entry["id"])
+		assert_false(board._info().contains(hint), "%s slain: no more" % entry["id"])
+	GameState.progression.hunted.assign(hunted)
