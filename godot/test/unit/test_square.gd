@@ -53,6 +53,10 @@ func test_nobody_stands_on_another_or_on_what_is_set_out() -> void:
 				var at := Vector2i(int(npc["x"]), int(npc["y"]))
 				if npc.get("wander", false):
 					at = spots[wanderers.find(npc)] if wanderers.find(npc) < spots.size() else at
+					# A figure's head rises into the cell above: there, over a
+					# crate or a stall, they read as standing in it.
+					if map.covered.has(at + Vector2i.UP):
+						wrong["gathered: %s's head over what is set out at %s" % [npc["id"], at + Vector2i.UP]] = true
 				gathered.append({"id": npc["id"], "at": at})
 			wrong.merge(_apart(gathered, map, "gathered"))
 			assert_eq(wrong.keys(), [], said)
