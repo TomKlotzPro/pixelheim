@@ -1,6 +1,22 @@
 {
   "releases": [
     {
+      "version": "0.435.0",
+      "date": "2026-12-14",
+      "codename": "Second Wind",
+      "notes": [
+        "At half health every named monster roars and gains a move that fits it: Greymaw leaps, the Tidecaller floods the floor, the Seam Warden brings rocks down, Cinderjaw rains embers, and the others their own",
+        "The Vault's five each fight in a way of their own, down to the Hollow King's floor striking in two waves and a rain of gold",
+        "Every new move is marked on the ground first: step out of the marks to dodge it, or stun the monster to break it; the boss bar shows a notch at half",
+        "The fights last longer but are no deadlier, and each wanted monster's notice says what it does at half health",
+        "Wayside moments: on most days someone waits by a road with a \"!\": a pedlar with an odd hat, Pip following the frog king, a cart in a ditch, a goblin selling \"genuine\" maps, a sheep loose from the pasture, and five more",
+        "Each has two answers that say what they pay, a little gold, XP, food or a postmark; walk past and nothing is lost, and the village talks about what you did",
+        "The square at a festival or on market day: every villager has a place of their own in small groups across the whole square, nobody stands on another or under a stall, the stray bench is gone, and at most three \"!\" show at once",
+        "Home improvements instead of furniture: at Odo's, buy a better bed, a hearth, a study, a weapon rack showing your best weapons, an herb rack that grows into the manor's alchemy nook, a strongbox and cellar barrels; each one redoes a corner of the house by design, nothing to place, with a small glow the first time you walk in",
+        "Each improvement keeps the old furniture's bonus, and the village and the journal talk about your house; furniture from older saves is gone"
+      ]
+    },
+    {
       "version": "0.434.0",
       "date": "2026-12-14",
       "codename": "At a Glance",

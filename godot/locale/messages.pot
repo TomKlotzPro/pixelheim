@@ -2917,6 +2917,10 @@ msgid "At full health a potion or a meal is kept and a line says why, as is a ma
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "At half health every named monster roars and gains a move that fits it: Greymaw leaps, the Tidecaller floods the floor, the Seam Warden brings rocks down, Cinderjaw rains embers, and the others their own"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "At level 5 the rank-up opens with no LEVEL UP left frozen behind you"
 msgstr ""
 
@@ -3641,6 +3645,14 @@ msgid "Each floor down is a little harder, with something to find on each"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Each has two answers that say what they pay, a little gold, XP, food or a postmark; walk past and nothing is lost, and the village talks about what you did"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Each improvement keeps the old furniture's bonus, and the village and the journal talk about your house; furniture from older saves is gone"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Each kill's gold, XP and loot rise where the foe fell again, mid-fight too, and LEVEL UP rises over the hero once more (Tom's playtest: it was fun to see)"
 msgstr ""
 
@@ -3834,6 +3846,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Every living thing wears a 1px outline now - heroes, villagers and monsters pop off the terrain instead of melting into it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Every new move is marked on the ground first: step out of the marks to dodge it, or stun the monster to break it; the boss bar shows a notch at half"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4610,6 +4626,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Home Industry"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Home improvements instead of furniture: at Odo's, buy a better bed, a hearth, a study, a weapon rack showing your best weapons, an herb rack that grows into the manor's alchemy nook, a strongbox and cellar barrels; each one redoes a corner of the house by design, nothing to place, with a small glow the first time you walk in"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7617,6 +7637,10 @@ msgid "The Undermountain's cave and its floors leave the world; heroes saved the
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Vault's five each fight in a way of their own, down to the Hollow King's floor striking in two waves and a rain of gold"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Village Ledger"
 msgstr ""
 
@@ -7766,6 +7790,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The farm animals have bodies now: the hero bumps into them instead of walking through, they never wander into him, and one he stands facing steps out of his way, even asleep, so none can ever shut him in"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The fights last longer but are no deadlier, and each wanted monster's notice says what it does at half health"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8250,6 +8278,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The sounds of the jetty, the boats, the cloth and the embers fade from the hero, not from the middle of the screen, and the sea at the piles falls quiet with Reduce motion"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The square at a festival or on market day: every villager has a place of their own in small groups across the whole square, nobody stands on another or under a stall, the stray bench is gone, and at most three \"!\" show at once"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8842,6 +8874,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Ways On"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Wayside moments: on most days someone waits by a road with a \"!\": a pedlar with an odd hat, Pip following the frog king, a cart in a ditch, a goblin selling \"genuine\" maps, a sheep loose from the pasture, and five more"
 msgstr ""
 
 #: assets/data/changelog.json

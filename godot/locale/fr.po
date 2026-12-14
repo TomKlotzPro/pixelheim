@@ -2917,6 +2917,10 @@ msgid "At full health a potion or a meal is kept and a line says why, as is a ma
 msgstr "En pleine santé, une potion ou un repas est gardé et une ligne dit pourquoi ; de même pour une potion de mana quand la réserve est pleine, ou un remède quand rien n'est à soigner"
 
 #: assets/data/changelog.json
+msgid "At half health every named monster roars and gains a move that fits it: Greymaw leaps, the Tidecaller floods the floor, the Seam Warden brings rocks down, Cinderjaw rains embers, and the others their own"
+msgstr "À mi-vie, chaque monstre nommé rugit et gagne un coup à sa mesure : Vieille-Gueule-Grise bondit, l'Appelle-Marée inonde le sol, le Gardien du Filon fait tomber la roche, Mâchebraise fait pleuvoir des braises, et chacun des autres le sien"
+
+#: assets/data/changelog.json
 msgid "At level 5 the rank-up opens with no LEVEL UP left frozen behind you"
 msgstr "Au niveau 5, l'ascension s'ouvre sans laisser de NIVEAU SUPÉRIEUR figé derrière vous"
 
@@ -3641,6 +3645,14 @@ msgid "Each floor down is a little harder, with something to find on each"
 msgstr "Chaque étage plus bas est un peu plus rude, avec quelque chose à trouver sur chacun"
 
 #: assets/data/changelog.json
+msgid "Each has two answers that say what they pay, a little gold, XP, food or a postmark; walk past and nothing is lost, and the village talks about what you did"
+msgstr "Chacune propose deux réponses qui disent ce qu'elles rapportent, un peu d'or, d'XP, de quoi manger ou un cachet ; passez votre chemin sans rien perdre, et le village parle de ce que vous avez fait"
+
+#: assets/data/changelog.json
+msgid "Each improvement keeps the old furniture's bonus, and the village and the journal talk about your house; furniture from older saves is gone"
+msgstr "Chaque amélioration garde le bonus des anciens meubles, et le village comme le journal parlent de votre maison ; les meubles des anciennes sauvegardes disparaissent"
+
+#: assets/data/changelog.json
 msgid "Each kill's gold, XP and loot rise where the foe fell again, mid-fight too, and LEVEL UP rises over the hero once more (Tom's playtest: it was fun to see)"
 msgstr "L'or, l'XP et le butin de chaque ennemi vaincu remontent de nouveau là où il est tombé, même en plein combat, et NIVEAU SUPÉRIEUR s'élève à nouveau au-dessus du héros (playtest de Tom : c'était chouette à voir)"
 
@@ -3835,6 +3847,10 @@ msgstr "Chaque intérieur a doublé : votre maison est un vrai foyer désormai
 #: assets/data/changelog.json
 msgid "Every living thing wears a 1px outline now - heroes, villagers and monsters pop off the terrain instead of melting into it"
 msgstr "Chaque être vivant porte désormais un contour de 1 px - héros, villageois et monstres se détachent du terrain au lieu de s'y fondre"
+
+#: assets/data/changelog.json
+msgid "Every new move is marked on the ground first: step out of the marks to dodge it, or stun the monster to break it; the boss bar shows a notch at half"
+msgstr "Chaque nouveau coup est d'abord marqué au sol : sortez des marques pour l'esquiver, ou étourdissez le monstre pour l'interrompre ; la barre du boss montre une encoche à mi-vie"
 
 #: assets/data/changelog.json
 msgid "Every new sound is made in code (godot/tools/synth.py) in the same chiptune voice as the rest"
@@ -4611,6 +4627,10 @@ msgstr "Déjà chez eux"
 #: assets/data/changelog.json
 msgid "Home Industry"
 msgstr "Fait maison"
+
+#: assets/data/changelog.json
+msgid "Home improvements instead of furniture: at Odo's, buy a better bed, a hearth, a study, a weapon rack showing your best weapons, an herb rack that grows into the manor's alchemy nook, a strongbox and cellar barrels; each one redoes a corner of the house by design, nothing to place, with a small glow the first time you walk in"
+msgstr "Des améliorations de maison au lieu des meubles : chez Odo, achetez un meilleur lit, un âtre, un bureau, un râtelier qui montre vos meilleures armes, un séchoir à herbes qui devient le coin d'alchimie du manoir, un coffre-fort et des tonneaux de cave ; chacune refait un coin de la maison, sans rien à placer, avec une petite lueur la première fois que vous entrez"
 
 #: assets/data/changelog.json
 msgid "Home in Sight"
@@ -7617,6 +7637,10 @@ msgid "The Undermountain's cave and its floors leave the world; heroes saved the
 msgstr "La grotte du Sous-Mont et ses étages quittent le monde ; les héros sauvegardés là-bas se réveillent près de la porte de la montagne ou au village, avec leur équipement et leurs niveaux"
 
 #: assets/data/changelog.json
+msgid "The Vault's five each fight in a way of their own, down to the Hollow King's floor striking in two waves and a rain of gold"
+msgstr "Les cinq du Caveau ont chacun leur manière de se battre, jusqu'au sol du Roi Creux qui frappe en deux vagues et à sa pluie d'or"
+
+#: assets/data/changelog.json
 msgid "The Village Ledger"
 msgstr "Le Registre du village"
 
@@ -7767,6 +7791,10 @@ msgstr "Les vaincus gisent d'un seul tenant : un héros portant le casque d'un
 #: assets/data/changelog.json
 msgid "The farm animals have bodies now: the hero bumps into them instead of walking through, they never wander into him, and one he stands facing steps out of his way, even asleep, so none can ever shut him in"
 msgstr "Les animaux ont désormais un corps : le héros s'y heurte au lieu de passer au travers, ils ne viennent jamais se jeter dans ses jambes, et celui qu'il regarde en face s'écarte de son chemin, même endormi ; aucun ne peut donc l'enfermer"
+
+#: assets/data/changelog.json
+msgid "The fights last longer but are no deadlier, and each wanted monster's notice says what it does at half health"
+msgstr "Les combats durent plus longtemps sans être plus meurtriers, et l'avis de chaque monstre recherché dit ce qu'il fait à mi-vie"
 
 #: assets/data/changelog.json
 msgid "The first brew works at every stage: at Vex's stall while her house is ash, at her cauldron once it stands"
@@ -8251,6 +8279,10 @@ msgstr "Les boutons du son et des réglages ont de vrais pictogrammes, et le cha
 #: assets/data/changelog.json
 msgid "The sounds of the jetty, the boats, the cloth and the embers fade from the hero, not from the middle of the screen, and the sea at the piles falls quiet with Reduce motion"
 msgstr "Les bruits de la jetée, des barques, du linge et des braises s'éloignent depuis le héros et non depuis le milieu de l'écran, et la mer contre les pieux se tait avec Réduire les animations"
+
+#: assets/data/changelog.json
+msgid "The square at a festival or on market day: every villager has a place of their own in small groups across the whole square, nobody stands on another or under a stall, the stray bench is gone, and at most three \"!\" show at once"
+msgstr "La place un jour de fête ou de marché : chaque villageois a sa place, en petits groupes sur toute la place, personne ne se tient sur un autre ni sous un étal, le banc égaré a disparu, et trois « ! » au plus s'affichent à la fois"
 
 #: assets/data/changelog.json
 msgid "The stat sheet explains all of it with live numbers, as always"
@@ -8843,6 +8875,10 @@ msgstr "Les entrées"
 #: assets/data/changelog.json
 msgid "Ways On"
 msgstr "Par ici"
+
+#: assets/data/changelog.json
+msgid "Wayside moments: on most days someone waits by a road with a \"!\": a pedlar with an odd hat, Pip following the frog king, a cart in a ditch, a goblin selling \"genuine\" maps, a sheep loose from the pasture, and five more"
+msgstr "Rencontres en chemin : la plupart des jours, quelqu'un attend au bord d'une route avec un « ! » : un colporteur et son drôle de chapeau, Pip qui suit le roi des grenouilles, une charrette dans le fossé, un gobelin qui vend des cartes « authentiques », une brebis échappée du pré, et cinq autres"
 
 #: assets/data/changelog.json
 msgid "Weather"
