@@ -1070,12 +1070,20 @@ msgid "A city deserves an anthem. I have the tune. I need the ending - Morvax's,
 msgstr "A city deserves an anthem. I have the tune. I need the ending - Morvax's, ideally."
 
 #: assets/data/npcs.json
+msgid "A fence! A real one! Feel that rail - leaning height, that is. Years I've waited. I'll be here all morning."
+msgstr "A fence! A real one! Feel that rail - leaning height, that is. Years I've waited. I'll be here all morning."
+
+#: assets/data/npcs.json
 msgid "A song before you march! There - carry that fire into the fight, it sharpens the blade's edge."
 msgstr "A song before you march! There - carry that fire into the fight, it sharpens the blade's edge."
 
 #: assets/data/npcs.json
 msgid "A village that pays its own way - the mayor talks about you, you know."
 msgstr "A village that pays its own way - the mayor talks about you, you know."
+
+#: assets/data/npcs.json
+msgid "Blue to the elbows, and one red ear - don't ask. By winter the whole town will be wearing colours."
+msgstr "Blue to the elbows, and one red ear - don't ask. By winter the whole town will be wearing colours."
 
 #: assets/data/npcs.json
 msgid "Capital received. Find my ledger by the city hall - bring your idle gold."

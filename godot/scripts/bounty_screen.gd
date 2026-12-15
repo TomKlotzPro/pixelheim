@@ -8,7 +8,9 @@ extends LedgerScreen
 ## the map too. A new notice goes up as the relics come home, or as the
 ## town grows (Grandmother Gulp, once Pixelheim is a Town: PIX-257); the old
 ## mountain's floors posted some too, before they left play. The foe that
-## keeps a fall's gold has its notice first (PIX-622, Grudge), until slain.
+## keeps a fall's gold has its notice first (PIX-622, Grudge), until slain;
+## then the week's local legend (PIX-641, Legends), and slain it heads the
+## slain for the rest of its week.
 
 
 ## E here only says where a lair is: the first notice is chosen as it
@@ -34,6 +36,17 @@ func _info() -> String:
 			Text.t("Last seen: %s.") % Grudge.where(held),
 			Text.t("Slay %s for %s: your gold, and half again.") % [held["name"], Text.coins(Grudge.paid(int(held["gold"])))],
 		])
+	if selected < rows.size() and rows[selected].has("legend"):
+		var legend := Legends.by_id(rows[selected]["legend"])
+		var said: Array[String] = [Text.t("LEGEND: %s") % legend["name"], "", String(legend["line"]), ""]
+		if not rows[selected]["enabled"]:
+			said[0] = Text.t("Legend slain: %s") % legend["name"]
+			said.append(Text.t("The next legend goes up next week."))
+			return "\n".join(said)
+		said.append(Text.t("Last seen: %s.") % Grudge.where(legend))
+		said.append(Text.t("Slay %s for %s.") % [legend["name"], Legends.prize_line(GameState.spoils.legend_prize(legend))])
+		said.append_array(["", Text.t("A legend waits for you, however long. The next goes up the week after it falls.")])
+		return "\n".join(said)
 	var chosen := _chosen()
 	if chosen.is_empty():
 		var first := goes_up_when(Hunts.next_notice(GameState.questing.board_floors()))
@@ -75,6 +88,22 @@ func _rows() -> Array[Dictionary]:
 				_mark(String(Grudge.home(held).get("mapId", "")))
 				return Text.t("%s keeps to %s. Its lair is marked on your map.") % [held["name"], Grudge.where(held)],
 		})
+	# The week's legend, or the one slain this week until the next goes up.
+	var wanted := GameState.spoils.legend()
+	var legend := wanted if not wanted.is_empty() else Legends.just_slain(GameState.world.legend, Legends.week_of(GameState.world.steps))
+	var legend_row := {} if legend.is_empty() else {
+		"named": "",
+		"legend": legend["id"],
+		"label": legend["name"],
+		"note": Text.t("LEGEND") if legend == wanted else Text.t("LEGEND SLAIN"),
+		"enabled": legend == wanted,
+		"why": "Slain. The next legend goes up next week.",
+		"action": func() -> String:
+			_mark(String(Grudge.home(legend).get("mapId", "")))
+			return Text.t("%s keeps to %s. Its lair is marked on your map.") % [legend["name"], Grudge.where(legend)],
+	}
+	if legend_row.get("enabled", false):
+		out.append(legend_row)
 	for entry in Hunts.notices(GameState.questing.board_floors(), GameState.progression.hunted):
 		var slain: bool = entry["id"] in GameState.progression.hunted
 		out.append({
@@ -87,6 +116,10 @@ func _rows() -> Array[Dictionary]:
 				_mark(String(entry["mapId"]))
 				return Text.t("%s keeps to %s. Its lair is marked on your map.") % [entry["name"], entry["where"]],
 		})
+	# Slain, it heads the slain.
+	if not legend_row.is_empty() and not legend_row["enabled"]:
+		var at := out.find_custom(func(row: Dictionary) -> bool: return not row["enabled"])
+		out.insert(out.size() if at == -1 else at, legend_row)
 	return out
 
 

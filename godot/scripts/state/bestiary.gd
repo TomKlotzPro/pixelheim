@@ -271,8 +271,11 @@ static func region(region_id: String) -> Dictionary:
 	return _data()["regions"].get(region_id, {})
 
 
-## Visible spawn points on a map (SPAWNS).
+## Visible spawn points on a map (SPAWNS). A deep floor's (PIX-643) are in
+## its plan alone: a floor a day would never end the list.
 static func spawns_on(map_id: String) -> Array:
+	if Depths.below(map_id) > 0:
+		return Depths.plan(map_id)["spawns"]
 	return _data()["spawns"].filter(func(spawn: Dictionary) -> bool: return spawn["mapId"] == map_id)
 
 
@@ -507,9 +510,11 @@ static func hero_attack(hero: HeroState, pack: InventoryState, fighter: Dictiona
 	return {"damage": through_armor(variance(raw, roll), int(fighter["defense"])), "crit": crit}
 
 
-## A monster's hit on the hero (monsterAttackDamage), through the hero's armour.
+## A monster's hit on the hero (monsterAttackDamage), through the hero's
+## armour; a rallied foe's (PIX-644, TrickBrain's rally) harder by its pack's
+## roar.
 static func monster_attack_damage(fighter: Dictionary, hero: HeroState, pack: InventoryState, roll: Callable) -> int:
-	return through_armor(variance(fighter["attack"], roll), HeroRules.total_defense(hero, pack))
+	return through_armor(variance(float(fighter["attack"]) * float(fighter.get("rallied", 1.0)), roll), HeroRules.total_defense(hero, pack))
 
 
 ## A kill's drop, or {} (rollDrop): chance by kind, then gear (gearShare by

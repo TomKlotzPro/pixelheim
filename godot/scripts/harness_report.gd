@@ -529,6 +529,8 @@ func field_floor() -> String:
 	if Depths.number(world.map.id) <= 0:
 		return ""
 	var entry := Depths.floor_of(world.map.id)
+	if entry.has("depth"):
+		return "deep %d" % entry["depth"]
 	return "%d/%d" % [int(entry["number"]), Depths.count(entry["dungeon"])]
 
 
@@ -834,12 +836,30 @@ func field_lived() -> String:
 func field_log() -> String:
 	var queue: TextBudget = world.messages._log
 	var lines: Array = queue.showing.map(func(entry: Dictionary) -> String: return entry["text"])
-	lines.append_array(queue.waiting.map(func(entry: Dictionary) -> String: return "waiting: " + entry["text"]))
+	# A hint waiting is left out: it comes on real seconds, so CI's slower
+	# runners queued the dodge hint behind a line local runs never saw
+	# (grudge-back-now, deep-again). `hint=` reports the hints.
+	for entry: Dictionary in queue.waiting:
+		if not entry.has("hint"):
+			lines.append("waiting: " + entry["text"])
 	return " / ".join(lines)
 
 
 func field_logged() -> String:
 	return str(world.messages.logged) if not Gains.is_empty(world.fx.floated) else ""
+
+
+func field_lower() -> String:
+	var entry := Depths.floor_of(world.map.id)
+	if entry.has("depth"):
+		var spawns: Array = Depths.plan(world.map.id)["spawns"]
+		var kinds := spawns.map(func(spawn: Dictionary) -> String: return spawn["species"])
+		return "%d tier %d %s %s %s" % [entry["depth"], entry["forged"], entry["plan"]["setPiece"], DungeonFloor.entrance_of(int(entry["plan"]["seed"])), ",".join(kinds)]
+	var lower := Depths.lower_of(world.map.id)
+	if lower.is_empty():
+		return ""
+	var under := Vector2i(int(lower["under"]["x"]), int(lower["under"]["y"]))
+	return String(world.map.portals[under]["mapId"]) if world.map.portals.has(under) else "shut"
 
 
 func field_mapped() -> String:
@@ -1355,7 +1375,9 @@ func field_works() -> String:
 		if hall != null:
 			var offered: PackedStringArray = []
 			for row: Dictionary in hall.rows:
-				if not Town.work(String(row.get("project", ""))).is_empty():
+				# The townsfolk's wishes are wishes= (PIX-642).
+				var work := Town.work(String(row.get("project", "")))
+				if not work.is_empty() and not work.has("wish"):
 					offered.append(String(row["project"]))
 			return ",".join(offered) if not offered.is_empty() else "none"
 	return ""

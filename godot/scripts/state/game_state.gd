@@ -112,12 +112,11 @@ var slot_note := ""
 ## then their own lines again. Not saved, as the deed isn't.
 var deed_told: Array[String] = []
 ## The hero's latest deed, for the village's talk (PIX-149, PIX-618): {kind:
-## hunt | project | settler | choice | lamp | fall | lantern | festival | grudge | wayside,
-## `of` which one (a named foe's id, a project's, a choice's
+## hunt | project | settler | choice | lamp | fall | lantern | festival | grudge | wayside
+## | legend, `of` which one (a named foe's id, a project's, a choice's
 ## "quest:option", a lamp's road, the region fallen in, a wayside moment's
-## id), and the name to
-## say}. Not saved: a reload lets the village move on. A new deed is news
-## to everyone again.
+## or a legend's id), and the name to say}. Not saved: a reload lets the
+## village move on. A new deed is news to everyone again.
 var last_deed := {}:
 	set(deed):
 		last_deed = deed
@@ -538,12 +537,14 @@ func _notification(what: int) -> void:
 		save_now(QUIET)
 
 
-## The hero stands on a new cell: remember it, see around it. The slain
-## ledger outlives the door (PIX-142): packs come back on their own time.
+## The hero stands on a new cell: remember it, see around it, and how deep
+## under the hoard it lies (PIX-643). The slain ledger outlives the door
+## (PIX-142): packs come back on their own time.
 func move_to(map: MapData, cell: Vector2i, facing: Vector2) -> void:
 	world.map_id = map.id
 	world.cell = cell
 	world.facing = WorldState.facing_name(facing)
+	world.deepest = maxi(world.deepest, Depths.below(map.id))
 	Discovery.discover_around(world.discovered, map, cell)
 	mark_dirty()
 

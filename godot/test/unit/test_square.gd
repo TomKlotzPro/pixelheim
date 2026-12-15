@@ -138,7 +138,8 @@ func _state(age: int) -> GameStateScript:
 
 
 ## The town at `age` as MapView covers it: its props, its yards (the
-## market's stalls on market day) and its camps: the boards, the post box
+## market's stalls on market day, every townsfolk's wish of its ages
+## standing: PIX-642) and its camps: the boards, the post box
 ## and its house, a festival's stalls, Mirelle's table, Sela's tent in the
 ## Ashes.
 func _town(age: int, market: bool, festival: bool) -> MapData:
@@ -154,7 +155,7 @@ func _town(age: int, market: bool, festival: bool) -> MapData:
 		camps.append_array(_tent(stall))
 	for cell in camps:
 		map.covered[cell] = true
-	var laid: Dictionary = Hamlet.plan(map, town["kept"], Yards.plan(map, town["built"]["pieces"], age, market))
+	var laid: Dictionary = Hamlet.plan(map, town["kept"], Yards.plan(map, town["built"]["pieces"], age, market, TownYards.wishes_through(age)))
 	# Every visitor's stall stands, a festival's tents up or not: a keeper by
 	# no stall stood about on the square (PIX-627, the festival's tents in
 	# the way of two of the City's).

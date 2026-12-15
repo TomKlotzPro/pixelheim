@@ -292,6 +292,21 @@
         "opened": "Behind the Hollow King's throne the bars on the old kings' own stair swing open: a straight way up, out of the door under the summit and into the mountain air.",
         "fell": "Where the Hollow King fell, the gold slides off an old stair: straight up to the door under the summit.",
         "sign": "Up to the mountain road"
+      },
+      "lower": {
+        "about": "PIX-643, after the story's Vault: under the Hollow King's throne (`under`, its `arrive` the cell a hero coming up lands on), once he is down, a stair to the Kings' Deep, a floor laid from the day's seed (Depths.deep_id: vault_deep_<day>_<depth>, the same all that day, new the next) and another under it, on and on. Each is the Vault's own, dealt by its day's dice: one of its floors' set pieces with that floor's stone, dark and find, `packs` packs of the Vault's kinds. Every economy.json deepTiers `every` floors down its foes stand `liftPerTier` levels higher and its finds come forged a tier deeper, past the last name in numerals. Fafnyr has an opinion about each set piece's corners (`said`, as the hero arrives) and about the stair (`opened`, as it opens). Saved: only the deepest floor reached (the world's `deepest`); the stair leads to the first floor of the deepest tier reached, and a tier's first floor leads back up to it.",
+        "name": "The Kings' Deep",
+        "under": {"x": 46, "y": 9, "arrive": {"x": 46, "y": 8}},
+        "packs": 4,
+        "liftPerTier": 2,
+        "opened": "Under the Hollow King's throne the gold slides off a stair going down. Far above, Fafnyr: \"Oh no. There's more.\"",
+        "said": {
+          "stair_kings": "Fafnyr, far above: \"More stone kings. I rested my chin on kings for a hundred years. Pointy, kings.\"",
+          "strongroom": "Fafnyr, far above: \"Strongboxes. A strongbox is a corner with a lid on.\"",
+          "tombs": "Fafnyr, far above: \"Tombs. Crowns have corners. Noses have corners. Kings are mostly corners.\"",
+          "armoury": "Fafnyr, far above: \"The armoury. A hundred years on swords, point up. We don't talk about the armoury.\"",
+          "hoard": "Fafnyr, far above: \"More hoard under the hoard. That's the thing about hoards. They go all the way down.\""
+        }
       }
     }
   },

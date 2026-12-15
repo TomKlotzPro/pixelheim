@@ -568,6 +568,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/lantern_night/lantern_layer.gd` — The Reach's lamps on Lantern Night (PIX-362)
 - `scripts/features/lantern_night/lantern_night.gd` — Lantern Night's rules (PIX-362, the Post's step 7b)
 - `scripts/features/lantern_night/lantern_pass.gd` — Fafnyr's pass on Lantern Night (PIX-362)
+- `scripts/features/legends/feature.gd` — The bounty board's local legends in the harness (PIX-641)
 - `scripts/features/lookout/feature.gd` — The lookout on the mountain road in the harness (PIX-363)
 - `scripts/features/lookout/lookout.gd` — The lookout on the mountain road (PIX-363, the Post's step 6b): a brass spyglass on a tripod beside the road where it turns under Morvax's forge, over the drop.
 - `scripts/features/lookout/lookout_screen.gd` — The view from the lookout on the mountain road at night (PIX-363)
@@ -586,6 +587,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/storm/feature.gd` — Thunderstorms in the harness (PIX-491): `storm`, `drying` and `--strike`, the puddles' layer (PuddlesLayer) and the report's storm=, their rows beside this script and their flows in tools/flows.d/storm.txt.
 - `scripts/features/storm/puddles_layer.gd` — What the rain leaves on a map under the sky (PIX-491)
 - `scripts/features/sway/feature.gd` — The wind in cloth and reeds in the harness (PIX-521, MapLayer.sway, shaders/sway.gdshader)
+- `scripts/features/town_wishes/feature.gd` — The townsfolk's small wishes in the world (PIX-642)
 - `scripts/features/wayside_moments/feature.gd` — Wayside moments in the world and the harness (PIX-625).
 - `scripts/features/wayside_moments/wayside_moments.gd` — Someone by the road (PIX-625, After an hour's proposal 11): at most one small scene a day, so a road walked ten times can still say "what's this?".
 - `scripts/features/waysides/feature.gd` — The Reach's wayside lanterns in the harness (PIX-397, step 4)
@@ -719,6 +721,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/inventory_state.gd` — Gold and everything carried (web GameState: gold, inventory, gear, equipped).
 - `scripts/state/journal.gd` — The journal's quest page as rows (PIX-239, after Tom's playtest: "le journal c'est pas clair")
 - `scripts/state/lamps.gd` — The land heals round the lamps (PIX-323, Something to Come Back To's step 4)
+- `scripts/state/legends.gd` — Local legends on the bounty board (PIX-641).
 - `scripts/state/letters.gd` — Maren's five letters (PIX-253, the main story's new beginning).
 - `scripts/state/loot_burst.gd` — What a kill's win looks like on its way to the hero (PIX-492)
 - `scripts/state/main_quest.gd` — The main quest (PIX-144): chapters of steps read from the save, so the game can always say what comes next

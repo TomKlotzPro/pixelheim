@@ -14,6 +14,10 @@ var settlers: Array[String] = []
 ## Village projects funded (PIX-145; saved as "projects" once there is one).
 ## Empty on a save from before them: Town.done_projects reads the tier.
 var projects: Array[String] = []
+## The townsfolk's wishes funded (PIX-642), each by the day it was funded
+## on: built overnight, it stands from the next (Town.wishes_standing).
+## Saved as "wishes" once there is one.
+var wishes := {}
 ## The festival day an age's completion brings (PIX-159): {until (steps),
 ## age, won}; saved only while there is one.
 var festival := {}
@@ -32,6 +36,7 @@ static func from_dict(data: Dictionary) -> SettlementState:
 	town.bard_song = data.get("bardSong")
 	town.investments = data.get("investments")
 	town.festival = data.get("festival", {}).duplicate()
+	town.wishes = data.get("wishes", {}).duplicate()
 	return town
 
 
@@ -48,3 +53,5 @@ func write_into(state: Dictionary) -> void:
 		state["investments"] = investments.duplicate(true)
 	if not festival.is_empty():
 		state["festival"] = festival.duplicate()
+	if not wishes.is_empty():
+		state["wishes"] = wishes.duplicate()

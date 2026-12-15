@@ -1,6 +1,26 @@
 {
   "releases": [
     {
+      "version": "0.441.0",
+      "date": "2026-12-15",
+      "codename": "Local Legends",
+      "notes": [
+        "Local legends: each week the bounty board posts one named elite of ground you have beaten, lifted to your level, from Old Biscuit who ate Sela's pie to Duchess; its home is marked on the map, it never expires, and it pays a trophy or a piece with a quirk",
+        "Orcs and turncoats rally: one roars and its pack bites harder until you strike the loud one",
+        "Goblin diggers burrow under the ground and burst up in a ring marked behind you, and spearmen charge, golems rise from their rubble, mimics and smugglers snatch your gold"
+      ]
+    },
+    {
+      "version": "0.440.0",
+      "date": "2026-12-15",
+      "codename": "Small Wishes",
+      "notes": [
+        "Small builds between the ages: each age, three wishes from the townsfolk go up on the projects board, from Bram's fence to Pip's swing and a kennel the dog ignores, each built overnight with its owner's line and the village's gossip",
+        "The Kings' Deep: once the Hollow King is down, a stair under his throne leads to a new floor every day, a tier deeper every five floors, with Fafnyr's opinions about its corners",
+        "Only the deepest floor reached is kept, a day skipped costs nothing, and quench and masterwork have something to pay for again"
+      ]
+    },
+    {
       "version": "0.439.0",
       "date": "2026-12-14",
       "codename": "Loose Ends",

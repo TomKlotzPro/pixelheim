@@ -91,6 +91,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.settlement.bard_song = true
 	game.settlement.projects.assign(["street_lamps"])
 	game.settlement.festival = {"until": 900, "age": 2, "won": false}
+	game.settlement.wishes = {"wish_bram_fence": 3}
 	game.settlement.investments = {"expansions": ["town_shop"], "savings": {"principal": 5, "earned": 1, "at": 2}, "tills": {"town_shop": {"gold": 1, "earned": 2, "at": 3}}, "venture": {"x": 1}, "keepsake": 9}
 	game.progression.story_seen.assign(["chapter_1", "ending_home"])
 	game.progression.prologue = 3
@@ -110,6 +111,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.world.gathered_at = {"herb_1": 13}
 	game.world.fish_records = {"town_bridge": {"item": "bridge_trout", "size": 41}}
 	game.world.wayside = {"pip_frog": 12}
+	game.world.deepest = 7
 	game.play_seconds = 4321.7
 	var state: Dictionary = game.to_dict()
 	var doc := SaveCodec.to_file(state)
@@ -123,6 +125,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	assert_eq(doc["quests"]["named"], ["cinderjaw"])
 	assert_eq(doc["quests"]["deeds"], ["full_set"])
 	assert_eq(doc["playSeconds"], 4321)
+	assert_eq(doc["world"]["deepest"], 7, "the deepest floor of the Kings' Deep, all it leaves (PIX-643)")
 	assert_eq(doc["hero"]["skills"]["forgot"], ["skills", "training"], "what the shrine's keeper made the hero forget (PIX-331)")
 	assert_eq_deep(SaveCodec.from_file(SaveCodec.parse_json(SaveCodec.serialize(doc))), state)
 

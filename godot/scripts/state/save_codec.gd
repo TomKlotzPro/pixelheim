@@ -62,7 +62,7 @@ const SHAPE := {
 	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING},
 	"gear": [{"+uid": TYPE_STRING, "+itemId": TYPE_STRING, "bonus": NUMBER, "deep": NUMBER, "deepBonus": NUMBER, "quirk": TYPE_STRING}],
 	"house": {"owned": TYPE_BOOL, "storage": TYPE_DICTIONARY, "improvements": COUNTS, "unseen": TEXTS}, "properties": TEXTS, "townTier": NUMBER, "settlers": TEXTS, "projects": TEXTS,
-	"festival": TYPE_DICTIONARY, "storySeen": TEXTS, "prologue": NUMBER, "prologueDoused": [NUMBER],
+	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "storySeen": TEXTS, "prologue": NUMBER, "prologueDoused": [NUMBER],
 	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER},
 	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER, "chosenOn": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
 	"met": TYPE_DICTIONARY, "tricks": TEXTS, "worldSteps": NUMBER,
@@ -71,7 +71,8 @@ const SHAPE := {
 		"position": {"mapId": TYPE_STRING, "x": NUMBER, "y": NUMBER, "facing": TYPE_STRING},
 		"discovered": {"*": {"x": NUMBER, "y": NUMBER, "w": NUMBER, "h": NUMBER}}, "openedChests": TEXTS, "slain": TEXTS, "slainAt": COUNTS, "gatheredAt": COUNTS,
 		"fishRecords": {"*": {"item": TYPE_STRING, "size": NUMBER}},
-		"grudges": [{"+spawn": TYPE_STRING, "+kind": TYPE_STRING, "+name": TYPE_STRING, "+gold": NUMBER}], "wayside": COUNTS,
+		"grudges": [{"+spawn": TYPE_STRING, "+kind": TYPE_STRING, "+name": TYPE_STRING, "+gold": NUMBER}], "wayside": COUNTS, "deepest": NUMBER,
+		"legend": {"+fell": NUMBER, "+slain": TYPE_STRING, "+next": TYPE_STRING},
 	},
 	"post": {
 		"bag": TEXTS, "threads": COUNTS, "delivered": TEXTS, "taken": NUMBER, "stamps": COUNTS, "places": {"*": TYPE_STRING},
@@ -160,6 +161,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	var town := {"age": state["townTier"], "settlers": state["settlers"], "properties": state["properties"]}
 	_put(town, "projects", state.get("projects"))
 	_put(town, "festival", state.get("festival"))
+	_put(town, "wishes", state.get("wishes"))
 	var invested: Variant = state.get("investments")
 	if invested is Dictionary:
 		var rest: Dictionary = invested.duplicate()
@@ -197,6 +199,8 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	_put(world_out, "fishRecords", world.get("fishRecords"))
 	_put(world_out, "grudges", world.get("grudges"))
 	_put(world_out, "wayside", world.get("wayside"))
+	_put(world_out, "deepest", world.get("deepest"))
+	_put(world_out, "legend", world.get("legend"))
 
 	var doc := {
 		"pixelheim": VERSION,
@@ -286,6 +290,7 @@ static func from_file(raw: Variant) -> Dictionary:
 	state["properties"] = town.get("properties", [])
 	_put(state, "projects", town.get("projects"))
 	_put(state, "festival", town.get("festival"))
+	_put(state, "wishes", town.get("wishes"))
 	if town.has("invested") or INVESTED.values().any(func(key: String) -> bool: return town.has(key)):
 		var held: Variant = town.get("invested", {})
 		# A hand-edited file's other type is well_typed's to call damaged, not a crash here.
@@ -324,6 +329,8 @@ static func from_file(raw: Variant) -> Dictionary:
 		_put(state["world"], "fishRecords", world.get("fishRecords"))
 		_put(state["world"], "grudges", world.get("grudges"))
 		_put(state["world"], "wayside", world.get("wayside"))
+		_put(state["world"], "deepest", world.get("deepest"))
+		_put(state["world"], "legend", world.get("legend"))
 	# The Post (PIX-320): a file without the section has none yet.
 	_put(state, "post", doc.get("post") if doc.get("post") is Dictionary else null)
 	# A field of another type (a file edited by hand: the game's own writes

@@ -9,15 +9,20 @@ extends GutTest
 ## PIX-617: every region has a foe with one - the later cousins do what
 ## their kin do, the yeti and the mammoth stamp and charge down a marked
 ## band, the wyvern and the imp swoop onto a ring marked where the hero
-## stood, and the troll left alone mends until a blow lands.
+## stood, and the troll left alone mends until a blow lands. PIX-644: one
+## orc or turncoat at the back of its pack roars and the pack hits harder
+## until the hero strikes the loud one, the goblin digger burrows and comes
+## up behind the hero, and the spearman, the golem, the mimic and the
+## smuggler take tricks the game had.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const EliteBrainScript := preload("res://scripts/elite_brain.gd")
 const TrickBrainScript := preload("res://scripts/trick_brain.gd")
 const KINDS := {
 	"slime": "split", "wolf": "hitrun", "goblin": "snatch", "skeleton": "rise", "ghost": "fade", "crab": "shell",
-	"frost_wolf": "hitrun", "goblin_digger": "snatch", "cutthroat": "snatch", "hollow_guard": "rise", "boneknight": "rise",
+	"frost_wolf": "hitrun", "goblin_digger": "burrow", "cutthroat": "snatch", "hollow_guard": "rise", "boneknight": "rise",
 	"wendigo": "fade", "shade": "fade", "yeti": "charge", "frost_mammoth": "charge", "wyvern": "swoop", "imp": "swoop", "troll": "regrow",
+	"orc": "rally", "turncoat": "rally", "turncoat_bowman": "rally", "goblin_spear": "charge", "golem": "rise", "mimic": "snatch", "pirate": "snatch",
 }
 const HERO_AT := Vector2(128, 128)
 const TICK := 1.0 / 60.0
@@ -174,8 +179,8 @@ func test_the_kinds_with_a_trick_and_a_line_for_the_bestiary() -> void:
 		assert_false(Bestiary.monster(kind).is_empty(), "%s is a monster" % kind)
 		assert_eq(String(Bestiary.trick(kind)["trick"]), KINDS[kind])
 		assert_between(Tricks.says(kind).length(), 12, 42, "%s: one short line" % kind)
-	assert_eq(Bestiary.trick("orc"), {}, "a kind without one")
-	assert_eq(Tricks.says("orc"), "")
+	assert_eq(Bestiary.trick("pirate_gunner"), {}, "a kind without one")
+	assert_eq(Tricks.says("pirate_gunner"), "")
 
 
 ## PIX-617: after an hour every fight was the same fight with bigger
@@ -194,8 +199,8 @@ func test_a_boss_or_a_named_monster_has_none_and_an_elite_has_it_besides_its_mov
 	var elite := _foe("crab", true)
 	assert_true(elite.trick != null and elite.trick.get_script() == TrickBrainScript, "an elite crab guards with its shell")
 	assert_true(elite.brain != null and elite.brain.get_script() == EliteBrainScript, "and still lunges, as its family does")
-	var orc := _foe("orc")
-	assert_null(orc.trick, "an orc has no trick")
+	var gunner := _foe("pirate_gunner")
+	assert_null(gunner.trick, "a gunner has no trick")
 	var staged := _foe("slime")
 	staged.plain()
 	assert_null(staged.trick, "the story's own foes fight plain")
@@ -794,6 +799,7 @@ func test_a_burning_wyverns_ailments_fly_with_its_tag() -> void:
 	assert_not_null(row, "its burn shown beside its tag")
 	var on_ground := row.position.y
 	wyvern.drawing.lift(TrickBrainScript.ALOFT)
+	# Almost: the tag's place is worked out in doubles and kept in floats (alone, it missed by 2e-6).
 	assert_almost_eq(row.position.y, on_ground - TrickBrainScript.ALOFT, 0.01, "the row rises with the tag, off its body")
 	wyvern.drawing.lift(0.0)
 	assert_eq(row.position.y, on_ground, "and comes down with it")
@@ -878,6 +884,300 @@ func test_clear_warnings_outline_the_mends_ring_and_mark_it() -> void:
 	assert_eq(drawn.filter(func(node: Node) -> bool: return node is Sprite2D).size(), 2, "a + at each side: a shape, not a colour")
 	GameClock.origin = origin
 	GameState.settings.clear_warnings = plain
+
+
+# --- The orcs rally (PIX-644) -------------------------------------------------------
+
+## A pack of two orcs round the hero: one pressing in at the ring's near,
+## one waiting at its far, to their left.
+func _orcs() -> Array[Node]:
+	var ring: Dictionary = Packs.rules()["ring"]
+	var pressing := _foe("orc")
+	(_world.foes as StubFoes).spots[pressing] = HERO_AT + Vector2(float(ring["near"]), 0)
+	var waiting := _foe("orc", false, HERO_AT + Vector2(-28, 0))
+	(_world.foes as StubFoes).spots[waiting] = HERO_AT + Vector2(-float(ring["far"]), 0)
+	return [pressing, waiting]
+
+
+## A rallied bite, and a plain one, with the dice in the middle.
+func _bite(fighter: Dictionary) -> int:
+	return Bestiary.monster_attack_damage(fighter, GameState.hero, GameState.pack, func() -> float: return 0.5)
+
+
+func test_one_at_the_back_roars_and_its_pack_hits_harder() -> void:
+	var orcs := _orcs()
+	var pressing: Node = orcs[0]
+	var loud: Node = orcs[1]
+	var trick: Dictionary = Bestiary.trick("orc")
+	var plain := _bite(pressing.fighter)
+	_run(pressing, 1.2 + TICK)
+	assert_eq(pressing.trick.state, "", "the one pressing in bites; it never roars")
+	_run(loud, 1.2 + TICK)
+	assert_eq(loud.trick.state, "roar", "the one waiting its turn roars")
+	assert_eq(loud.mode, "cast", "and stands to")
+	assert_not_null(loud.trick._flex, "a mark over its head: Shade's flexing arm")
+	assert_true(loud.trick._flex.is_playing(), "flexing")
+	assert_eq(loud.trick._flex.position.y + 16.0, loud.drawing.mark_foot(), "just over its head, where the ! stands")
+	loud.drawing.tick()
+	assert_false(loud.drawing.level_tag.visible, "its tag waits under it")
+	assert_eq(_bite(pressing.fighter), plain, "nothing yet: the roar is the tell")
+	# Drawn frames, which a tween steps on: under load two physics ticks
+	# fell in one, and the digger's squash had not begun.
+	await wait_process_frames(3)
+	assert_ne(loud.sprite.scale, loud.rest_scale, "it rears up as it roars")
+	_run(loud, float(trick["tell"]) + TICK)
+	assert_eq(loud.trick.state, "loud")
+	assert_eq(loud.mode, "chase", "back to the fight")
+	assert_eq(loud.sprite.scale, loud.rest_scale)
+	assert_eq(_bite(pressing.fighter), Bestiary.through_armor(roundi(int(pressing.fighter["attack"]) * float(trick["power"])), HeroRules.total_defense(GameState.hero, GameState.pack)), "its pack hits harder")
+	assert_gt(_bite(pressing.fighter), plain)
+	assert_eq(float(loud.fighter.get("rallied", 1.0)), float(trick["power"]), "the loud one too")
+	assert_not_null(loud.trick._flex, "the mark stays while the rally lasts")
+	assert_eq(_world.foes.tricks_shown, {"rally": 1})
+	_world.player.position = loud.trick._flex.global_position + Vector2(8, 20)
+	_run(loud, TICK)
+	assert_eq(loud.trick._flex.self_modulate.a, 0.0, "it makes way for a hero standing under it")
+	_world.player.position = HERO_AT + Vector2(-48, 0)
+	_run(loud, TICK)
+	assert_eq(loud.trick._flex.self_modulate.a, 1.0, "and shows again once they step out")
+	_world.player.position = HERO_AT
+
+
+func test_struck_the_loud_one_goes_quiet_and_its_pack_with_it() -> void:
+	var orcs := _orcs()
+	var pressing: Node = orcs[0]
+	var loud: Node = orcs[1]
+	var plain := _bite(pressing.fighter)
+	_run(loud, 1.2 + float(Bestiary.trick("orc")["tell"]) + 2.0 * TICK)
+	assert_eq(loud.trick.state, "loud")
+	pressing.take_hit(1, HERO_AT)
+	assert_eq(loud.trick.state, "loud", "a blow on another doesn't hush it")
+	loud.take_hit(1, HERO_AT)
+	assert_eq(loud.trick.state, "", "struck, the loud one goes quiet")
+	assert_has(_world.fx.words, Text.t("Interrupted!"))
+	assert_null(loud.trick._flex, "its mark gone")
+	assert_eq(_bite(pressing.fighter), plain, "its pack hits as before")
+	assert_false(loud.fighter.has("rallied"))
+	assert_eq(_world.foes.tricks_shown, {"rally": 1, "hushed": 1})
+
+
+func test_a_rally_runs_out_or_falls_with_the_loud_one() -> void:
+	var orcs := _orcs()
+	var pressing: Node = orcs[0]
+	var loud: Node = orcs[1]
+	var trick: Dictionary = Bestiary.trick("orc")
+	_run(loud, 1.2 + float(trick["tell"]) + 2.0 * TICK)
+	_run(loud, float(trick["seconds"]) - 0.1)
+	assert_eq(loud.trick.state, "loud", "it lasts its seconds")
+	_run(loud, 0.1 + TICK)
+	assert_eq(loud.trick.state, "", "and runs out")
+	assert_false(pressing.fighter.has("rallied"))
+	assert_null(loud.trick._flex)
+	# Its next roar a while off, then it falls loud: the rally goes with it.
+	var origin := GameClock.origin
+	GameClock.origin -= ceili(EliteBrainScript.BREATHER * 60.0) + 1
+	_run(loud, float(trick["every"]) + float(trick["tell"]) + 2.0 * TICK)
+	assert_eq(loud.trick.state, "loud", "and roars again")
+	loud.take_hit(99999, HERO_AT)
+	assert_false(pressing.fighter.has("rallied"), "felled, it rallies nobody")
+	GameClock.origin = origin
+
+
+func test_a_lone_orc_never_roars_and_a_pack_has_one_loud_one() -> void:
+	var lone := _foe("orc")
+	_run(lone, 3.0)
+	assert_eq(lone.trick.state, "", "no pack to rally")
+	assert_eq(_world.foes.tricks_shown, {})
+	lone.free()
+	var orcs := _orcs()
+	var second := _foe("orc", false, HERO_AT + Vector2(0, 28))
+	(_world.foes as StubFoes).spots[second] = HERO_AT + Vector2(0, float(Packs.rules()["ring"]["far"]))
+	_run(orcs[1], 1.2 + float(Bestiary.trick("orc")["tell"]) + 2.0 * TICK)
+	assert_eq(orcs[1].trick.state, "loud")
+	# Its pack's turn free again (Foes.end_turn), on the game's clock.
+	var origin := GameClock.origin
+	GameClock.origin -= ceili(EliteBrainScript.BREATHER * 60.0) + 1
+	_run(second, 3.0)
+	assert_eq(second.trick.state, "", "one loud one at a time")
+	GameClock.origin = origin
+
+
+## Its pack stops to hear it out: the bites the roar costs are what the
+## rally gives back. A shooter neither stops nor shoots harder (a pack of
+## bowmen felled a hero who stood sooner).
+func test_the_pack_hears_the_roar_out_and_a_shooter_shoots_on() -> void:
+	var orcs := _orcs()
+	var pressing: Node = orcs[0]
+	var loud: Node = orcs[1]
+	var bowman := _foe("turncoat_bowman", false, HERO_AT + Vector2(0, -40))
+	pressing.tell_left = 0.2
+	_run(loud, 1.2 + TICK)
+	assert_eq(loud.trick.state, "roar")
+	assert_eq(pressing.mode, "cast", "the one pressing in stops to hear it")
+	assert_lt(pressing.tell_left, 0.0, "its bite let go")
+	assert_eq(bowman.mode, "chase", "a bowman shoots on")
+	_run(loud, float(Bestiary.trick("orc")["tell"]) + TICK)
+	assert_eq(pressing.mode, "chase", "and all at it again after")
+	assert_true(pressing.fighter.has("rallied"))
+	assert_false(bowman.fighter.has("rallied"), "its arrows no harder")
+
+
+## A bowman at the back shouts the blades round it on, its own arrows no
+## harder; bowmen alone have nobody to rally.
+func test_a_bowman_rallies_the_blades_and_never_its_own_arrows() -> void:
+	var trick: Dictionary = Bestiary.trick("turncoat_bowman")
+	var loud := _foe("turncoat_bowman", false, HERO_AT + Vector2(-56, 0))
+	var other := _foe("turncoat_bowman", false, HERO_AT + Vector2(0, -56))
+	_run(loud, 3.0)
+	assert_eq(loud.trick.state, "", "bowmen alone: nobody to rally")
+	var blade := _foe("turncoat")
+	(_world.foes as StubFoes).spots[blade] = HERO_AT + Vector2(float(Packs.rules()["ring"]["near"]), 0)
+	_run(loud, TICK)
+	assert_eq(loud.trick.state, "roar", "with a blade near, it shouts")
+	_run(loud, float(trick["tell"]) + TICK)
+	assert_eq(loud.trick.state, "loud")
+	assert_eq(float(blade.fighter.get("rallied", 1.0)), float(trick["power"]), "the blade hits harder")
+	assert_false(loud.fighter.has("rallied"), "its own arrows no harder")
+	assert_false(other.fighter.has("rallied"), "nor the other's")
+
+
+func test_a_stun_breaks_a_roar_and_the_pack_never_rallies() -> void:
+	var orcs := _orcs()
+	var loud: Node = orcs[1]
+	_run(loud, 1.2 + TICK)
+	assert_eq(loud.trick.state, "roar")
+	loud.take_hit(1, HERO_AT, {"kind": "stun", "chance": 2.0, "turns": 2, "power": 0})
+	assert_eq(loud.trick.state, "", "the roar broken")
+	assert_has(_world.fx.words, Text.t("Interrupted!"))
+	assert_null(loud.trick._flex)
+	assert_eq(orcs[0].mode, "chase", "its pack let go at once")
+	_run(loud, float(Bestiary.trick("orc")["tell"]) + TICK)
+	assert_false(orcs[0].fighter.has("rallied"), "nobody rallied")
+
+
+func test_reduced_motion_holds_the_flex_and_drops_the_rear() -> void:
+	var still := GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	var loud: Node = _orcs()[1]
+	_run(loud, 1.2 + TICK)
+	await wait_process_frames(3)
+	assert_eq(loud.trick.state, "roar")
+	assert_false(loud.trick._flex.is_playing(), "the arm held still")
+	assert_eq(loud.trick._flex.frame, TrickBrainScript.FLEX_HELD, "on its flex")
+	assert_eq(loud.sprite.scale, loud.rest_scale, "no rearing")
+	GameState.settings.reduce_motion = still
+
+
+# --- The digger burrows (PIX-644) --------------------------------------------------
+
+func test_a_digger_digs_in_and_comes_up_behind_the_hero() -> void:
+	var digger := _foe("goblin_digger", false, HERO_AT + Vector2(48, 0))
+	var trick: Dictionary = Bestiary.trick("goblin_digger")
+	_run(digger, 0.8 + TICK)
+	assert_eq(digger.trick.state, "dig", "the tell: it digs in")
+	assert_eq(digger.mode, "cast")
+	await wait_process_frames(3)
+	assert_lt(digger.sprite.scale.y, digger.rest_scale.y, "squashed into the ground")
+	var hp := int(digger.fighter["hp"])
+	digger.take_hit(1, HERO_AT)
+	assert_eq(int(digger.fighter["hp"]), hp - 1, "still within reach as it digs")
+	assert_eq(digger.knock_left, 0.0, "and it stands its ground")
+	_run(digger, float(trick["dig"]) + TICK)
+	assert_eq(digger.trick.state, "under")
+	assert_true(digger.faded, "under the ground")
+	assert_false(digger.sprite.visible, "its body gone")
+	assert_false(digger.drawing.health_bar.visible, "its bar too")
+	digger.drawing.tick()
+	assert_false(digger.drawing.level_tag.visible, "and its tag")
+	assert_not_null(digger.trick._mound, "a mound in its place")
+	digger.take_hit(5, HERO_AT)
+	assert_eq(int(digger.fighter["hp"]), hp - 1, "no blow reaches it down there")
+	var marks := _marks()
+	assert_eq(marks.size(), 1, "a ring where it will come up")
+	var ring: PackedVector2Array = (marks[0] as Polygon2D).polygon
+	assert_true(Geometry2D.is_point_in_polygon(HERO_AT, ring), "the hero in it")
+	var middle := Vector2.ZERO
+	for point in ring:
+		middle += point / ring.size()
+	assert_lt(middle.x, HERO_AT.x - 8.0, "behind them, the far side from where it dug")
+	_run(digger, float(trick["tell"]) / 2.0)
+	assert_lt(digger.global_position.x, HERO_AT.x + 40.0, "its mound runs under them")
+	var hero_hp := GameState.hero.hp
+	await wait_seconds(float(trick["tell"]) + 0.1)
+	assert_eq(digger.trick.state, "landed", "up")
+	assert_eq(GameState.hero.hp, hero_hp - 1, "a hero still in the ring is bitten")
+	assert_lt(digger.global_position.x, HERO_AT.x, "behind them")
+	assert_false(digger.faded)
+	assert_true(digger.sprite.visible)
+	assert_null(digger.trick._mound, "its mound gone")
+	digger.take_hit(1, HERO_AT)
+	assert_eq(int(digger.fighter["hp"]), hp - 2, "up, a blow finds it")
+	assert_eq(digger.knock_left, 0.0, "and it stands its ground: the hero's turn, once they turn")
+	_run(digger, float(trick["landed"]) + TICK)
+	assert_eq(digger.mode, "chase")
+	assert_eq(_world.foes.tricks_shown, {"burrow": 1})
+
+
+func test_a_hero_who_rolls_or_steps_off_the_ring_is_not_bitten() -> void:
+	var digger := _foe("goblin_digger", false, HERO_AT + Vector2(48, 0))
+	var trick: Dictionary = Bestiary.trick("goblin_digger")
+	_run(digger, 0.8 + float(trick["dig"]) + 2.0 * TICK)
+	assert_eq(digger.trick.state, "under")
+	var hp := GameState.hero.hp
+	_world.player.position = HERO_AT + Vector2(40, 0)
+	await wait_seconds(float(trick["tell"]) + 0.1)
+	assert_eq(digger.trick.state, "landed")
+	assert_eq(GameState.hero.hp, hp, "stepped off: it comes up biting nothing")
+	_world.player.position = HERO_AT
+	_run(digger, float(trick["landed"]) + TICK)
+	assert_eq(digger.trick.state, "", "over")
+	# Its pack's next turn a breath on (Foes.end_turn), on the game's clock.
+	var origin := GameClock.origin
+	GameClock.origin -= ceili(EliteBrainScript.BREATHER * 60.0) + 1
+	_run(digger, float(trick["every"]) + float(trick["dig"]) + 3.0 * TICK)
+	assert_eq(digger.trick.state, "under", "and digs in again")
+	(_world.player as StubHero).rolls = true
+	await wait_seconds(float(trick["tell"]) + 0.1)
+	assert_eq(GameState.hero.hp, hp, "rolled through it: nothing")
+	GameClock.origin = origin
+
+
+func test_a_stun_breaks_a_dig_and_it_never_goes_under() -> void:
+	var digger := _foe("goblin_digger", false, HERO_AT + Vector2(48, 0))
+	_run(digger, 0.8 + TICK)
+	assert_eq(digger.trick.state, "dig")
+	digger.take_hit(1, HERO_AT, {"kind": "stun", "chance": 2.0, "turns": 2, "power": 0})
+	assert_eq(digger.trick.state, "", "the dig broken")
+	assert_has(_world.fx.words, Text.t("Interrupted!"))
+	_run(digger, float(Bestiary.trick("goblin_digger")["dig"]) + TICK)
+	assert_false(digger.faded, "it never went under")
+	assert_eq(_marks().size(), 0)
+
+
+func test_reduced_motion_keeps_the_ring_and_the_mound_still() -> void:
+	var still := GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	var digger := _foe("goblin_digger", false, HERO_AT + Vector2(48, 0))
+	_run(digger, 0.8 + TICK)
+	await wait_process_frames(3)
+	assert_eq(digger.sprite.scale, digger.rest_scale, "no squash as it digs in")
+	_run(digger, float(Bestiary.trick("goblin_digger")["dig"]) + 0.3)
+	assert_eq(digger.trick.state, "under")
+	assert_eq(_marks().size(), 1, "the ring still tells it")
+	assert_eq(digger.trick._mound.position, Vector2.ZERO, "its mound runs, not bobbing")
+	GameState.settings.reduce_motion = still
+
+
+func test_a_digger_felled_under_the_ground_falls_where_it_is() -> void:
+	var digger := _foe("goblin_digger", false, HERO_AT + Vector2(48, 0))
+	_run(digger, 0.8 + float(Bestiary.trick("goblin_digger")["dig"]) + 2.0 * TICK)
+	assert_eq(digger.trick.state, "under")
+	digger.trick.died()
+	await wait_physics_frames(2)
+	assert_eq(_marks().size(), 0, "its ring taken back")
+	assert_true(digger.sprite.visible, "its body back to fall")
+	assert_null(digger.trick._mound)
+	assert_false(digger.faded)
 
 
 # --- The Bestiary --------------------------------------------------------------

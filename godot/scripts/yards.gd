@@ -40,6 +40,8 @@ class_name Yards
 ## A piece by a house (`by`, its door) stands only once the house does.
 ## Ivy climbs the older houses' corners from the Village, more each age
 ## (PIX-525, `ivy`): tiles on the houses' decor layer, no piece of dressing.
+## The townsfolk's wishes built (PIX-642, `WISHES`) stand among them, each
+## where it was placed, never where the player chose.
 ## Pure: MapView draws it.
 
 ## The pack's own pieces (Medieval Age tiles): flowering bushes, sacks, a
@@ -281,6 +283,32 @@ const GREEN := [
 	{"tile": TREES[1], "cell": Vector2i(38, 7), "pot": true, "age": 4},
 	{"tile": TREES[1], "cell": Vector2i(42, 7), "pot": true, "age": 4},
 ]
+## The townsfolk's wishes (PIX-642, town.json's works with a `wish`), each
+## laid by hand by its owner's haunt, from the morning after it is funded
+## (Town.wishes_standing): Bram's fence on the river's bank below his spot
+## on the square's rim (Shade's log fence, its two ends and a rail between,
+## three long so it reads as a fence, not a log; the City's stalls stand
+## either side of the avenue between), the dog's kennel on the green
+## by his spot, Pip's swing west of the well, Nell's bell by her spot,
+## the cat's window box under the window over its spot by the inn (its
+## flowered box makes way), Mira's dye tubs by her corner, Old Tomas's
+## sundial by Upper Street, a column off his beat (the "!" over his head
+## stood on its foot), Old Hessa's bird table at the shrine's gate
+## and the mayor's flagpole in the hall's west corner, its flag over the
+## grass, not the roof.
+const WISHES := [
+	{"tile": 4304, "cell": Vector2i(35, 35), "wish": "wish_bram_fence"},
+	{"tile": 4305, "cell": Vector2i(36, 35), "wish": "wish_bram_fence"},
+	{"tile": 4306, "cell": Vector2i(37, 35), "wish": "wish_bram_fence"},
+	{"art": "kennel", "cell": Vector2i(45, 30), "wish": "wish_ana_kennel"},
+	{"art": "window_box_cat", "cell": Vector2i(59, 10), "wall": true, "wish": "wish_cat_box"},
+	{"art": "swing", "cell": Vector2i(32, 31), "wish": "wish_pip_swing"},
+	{"art": "tag_bell", "cell": Vector2i(48, 31), "wish": "wish_nell_bell"},
+	{"art": "dye_tubs", "cell": Vector2i(8, 19), "wish": "wish_mira_dye"},
+	{"art": "sundial", "cell": Vector2i(38, 10), "wish": "wish_tomas_sundial"},
+	{"art": "bird_table", "cell": Vector2i(11, 10), "wish": "wish_hessa_birds"},
+	{"art": "flagpole", "cell": Vector2i(35, 15), "wish": "wish_aldric_flag"},
+]
 ## The sets by name, as the report counts them (`lived=`).
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 
@@ -295,13 +323,17 @@ static func grows(tile: int) -> bool:
 ## The town's dressing at `age` (GameState.town_tier) on `map`, its houses
 ## `pieces` as PunyTown drew them (window boxes go under their windows):
 ## Hamlet.plan's `grown` entries. On market day (`market`, PIX-619) the
-## visitors' stalls stand on the square too (MarketDay.pieces).
-static func plan(map: MapData, pieces: Dictionary, age: int, market := false) -> Array[Dictionary]:
+## visitors' stalls stand on the square too (MarketDay.pieces), and the
+## `wishes` standing (PIX-642) are laid last, so they never take a yard's
+## place.
+static func plan(map: MapData, pieces: Dictionary, age: int, market := false, wishes: Array[String] = []) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for entry: Dictionary in PIECES + hedges() + sets() + (MarketDay.pieces(age) if market else ([] as Array[Dictionary])):
 		if int(entry["age"]) <= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)
-	out.append_array(window_boxes(pieces, age))
+	var wished := WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes)
+	out.append_array(window_boxes(pieces, age).filter(func(box: Dictionary) -> bool: return not wished.any(func(entry: Dictionary) -> bool: return entry["cell"] == box["cell"])))
+	out.append_array(wished)
 	return out
 
 

@@ -1,0 +1,29 @@
+# Small builds between the ages (PIX-642): a feature's flows, read after
+# tools/flows.txt as its own (scripts/features/town_wishes/), a line each
+# as in flows.txt. Each age the town stands at offers three wishes of the
+# townsfolk's, last on the projects board and gold alone; none in the
+# Ashes.
+wish-board | --map town hall | open=town_hall_screen wishes=wish_bram_fence,wish_ana_kennel,wish_cat_box works=none | town quest screen
+wish-board-ashes | --map town --town-tier 0 hall | open=town_hall_screen wishes=none | town quest screen
+wish-board-town | --map town --town-tier 3 hall | open=town_hall_screen wishes=wish_bram_fence,wish_ana_kennel,wish_cat_box,wish_pip_swing,wish_nell_bell,wish_mira_dye,wish_tomas_sundial,wish_hessa_birds,wish_aldric_flag | town quest screen
+# One funded leaves the board for its gold and is built overnight: not up
+# tonight, up the next morning, by a night's sleep or a walk past six with
+# the hero in town (the town drawn again round them), and its standing is
+# the village's news.
+wish-funded | --map town hall --keys s,s,s,s,e --lang en | open=town_hall_screen wishes=wish_ana_kennel,wish_cat_box gold=19970 status=Bram.s fence goes up tonight.* | town quest screen
+wish-tonight | --map town --wish wish_bram_fence:0 --at 38,33 | wishes=wish_bram_fence:tonight | town
+wish-overnight | --map town_inn --wish wish_bram_fence:0 night sleep --wait 1.5 | clock=06:00 wishes=wish_bram_fence:standing:news | rooms night town
+wish-dawn | --map town --wish wish_bram_fence:0 --hour 05:57 --at 30,33 --walk r,r,r,r,r,r,r,r,r,r --wait 2 | map=town wishes=wish_bram_fence:drawn:news | town
+wish-morning | --map town --wish wish_bram_fence --at 38,33 | wishes=wish_bram_fence:drawn:news | town
+# Its owner says their line, once; the dog has a word on Ana's kennel; the
+# others gossip.
+wish-line | --map town --wish wish_bram_fence --talk-to villager_bram --lang en | open=dialogue_box speaker=villager_bram said=A fence! A real one!.* | town story
+wish-line-fr | --map town --wish wish_bram_fence --talk-to villager_bram --lang fr | open=dialogue_box speaker=villager_bram said=Une clôture.* | town story lang
+wish-line-dog | --map town --wish wish_ana_kennel --talk-to town_dog --lang en | open=dialogue_box said=The dog has inspected his kennel.* | town story
+wish-line-mayor | --map town_hall --town-tier 3 --wish wish_aldric_flag --talk-to mayor --lang en | open=dialogue_box said=Our flag!.* | town story rooms
+wish-gossip | --map town --wish wish_bram_fence --talk-to villager_ana --lang en | open=dialogue_box said=.*Bram's fence.* | town story
+wish-gossip-fr | --map town --wish wish_bram_fence --talk-to villager_ana --lang fr | open=dialogue_box said=.*la clôture de Bram.* | town story lang
+# Every wish standing, laid where it was placed, at the Town and in the
+# City (whose stalls stand either side of the avenue south).
+wish-all | --map town --town-tier 3 --wish wish_aldric_flag,wish_ana_kennel,wish_bram_fence,wish_cat_box,wish_hessa_birds,wish_mira_dye,wish_nell_bell,wish_pip_swing,wish_tomas_sundial --at 40,30 | wishes=wish_aldric_flag:drawn,wish_ana_kennel:drawn,wish_bram_fence:drawn,wish_cat_box:drawn,wish_hessa_birds:drawn,wish_mira_dye:drawn,wish_nell_bell:drawn,wish_pip_swing:drawn,wish_tomas_sundial:drawn:news | town
+wish-all-city | --map town --town-tier 4 --wish wish_aldric_flag,wish_ana_kennel,wish_bram_fence,wish_cat_box,wish_hessa_birds,wish_mira_dye,wish_nell_bell,wish_pip_swing,wish_tomas_sundial --at 40,30 | wishes=wish_aldric_flag:drawn,wish_ana_kennel:drawn,wish_bram_fence:drawn,wish_cat_box:drawn,wish_hessa_birds:drawn,wish_mira_dye:drawn,wish_nell_bell:drawn,wish_pip_swing:drawn,wish_tomas_sundial:drawn:news | town

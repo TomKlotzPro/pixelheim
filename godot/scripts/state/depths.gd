@@ -14,8 +14,20 @@ class_name Depths
 ## a hero saved on a floor wakes at the top of that floor (PIX-302 step 4:
 ## its stair up, the dungeon's way in on the first). Pure: MapData lays and
 ## dresses the floors, the world draws and walks them.
+##
+## Under a dungeon with a `lower` (the Kings' Vault's, PIX-643), once its
+## boss is down, a stair goes on down to its deep: a floor a day and depth,
+## laid from that day's seed and worked out from its id alone
+## (`<dungeon>_deep_<day>_<depth>`), so a day's floors are the same all that
+## day and new the next; each `every` floors down (economy.json's
+## deepTiers) its foes stand higher and its finds come forged a tier
+## deeper. The save keeps only the deepest floor reached
+## (WorldState.deepest), where the stair leads (`start`).
 
 const NOWHERE := Vector2i(-1, -1)
+## What a floor of a dungeon's deep has in its id between the dungeon's and
+## the day's (PIX-643).
+const DEEP := "_deep_"
 ## How far from its door a boss may fall and the door still be its way out,
 ## in cells (PIX-292: "a few steps", and on the screen); further off, a way
 ## out opens where it fell as well.
@@ -31,6 +43,8 @@ static var _floors := {}
 ## Map id -> a planned floor's layout (DungeonFloor.lay), worked out once
 ## and only read: generate() lays a fresh one to walk.
 static var _plans := {}
+## Map id -> a floor of a dungeon's deep, as its id deals it (PIX-643).
+static var _deep := {}
 
 
 static func _data() -> Dictionary:
@@ -65,11 +79,78 @@ static func count(dungeon_id: String) -> int:
 	return floors(dungeon_id).size()
 
 
-## The floor `map_id` is ({mapId, dungeon, number, lift...}), {} for a map
-## that is none.
+## The floor `map_id` is ({mapId, dungeon, number, lift...}; a floor of a
+## dungeon's deep adds its `depth` under the bottom floor and its `day`),
+## {} for a map that is none.
 static func floor_of(map_id: String) -> Dictionary:
 	_data()
-	return _floors.get(map_id, {})
+	if _floors.has(map_id) or not DEEP in map_id:
+		return _floors.get(map_id, {})
+	if not _deep.has(map_id):
+		_deep[map_id] = _deep_floor(map_id)
+	return _deep[map_id]
+
+
+## The id of the floor `depth` under `dungeon_id`'s bottom floor as day
+## `day` lays it (PIX-643): "vault_deep_40_3".
+static func deep_id(dungeon_id: String, day: int, depth: int) -> String:
+	return "%s%s%d_%d" % [dungeon_id, DEEP, day, depth]
+
+
+## How many floors under its dungeon's bottom floor `map_id` lies (PIX-643),
+## 0 for any other map.
+static func below(map_id: String) -> int:
+	return int(floor_of(map_id).get("depth", 0))
+
+
+## How many tiers deeper than its dungeon's bottom floor the floor `depth`
+## under it forges (PIX-643): one more every deepTiers `every` floors.
+static func tiers_down(depth: int) -> int:
+	return 1 + (maxi(depth, 1) - 1) / int(Economy.deep_tiers()["every"])
+
+
+## The floor a dungeon's lower stair leads to for a hero whose deepest is
+## `deepest` (PIX-643): the first of the deepest tier reached, so a day
+## skipped costs nothing and no tier is walked twice to go on.
+static func start(deepest: int) -> int:
+	var every := int(Economy.deep_tiers()["every"])
+	return 1 + (tiers_down(deepest) - 1) * every
+
+
+## A floor of a dungeon's deep as its id deals it (PIX-643), {} for an id
+## that names none: the day's dice give it one of the dungeon's floors to
+## take after (its set piece, its stone and dark, its find), a pack a room
+## of its region's kinds, and `tiers_down` lifts its foes and forges its
+## finds.
+static func _deep_floor(map_id: String) -> Dictionary:
+	var parts := map_id.split(DEEP)
+	var at := parts[-1].split("_")
+	var lower: Dictionary = dungeon(parts[0]).get("lower", {})
+	if parts.size() != 2 or lower.is_empty() or at.size() != 2 or not at[0].is_valid_int() or not at[1].is_valid_int() or int(at[1]) < 1:
+		return {}
+	var listed := floors(parts[0])
+	var bottom: Dictionary = listed[-1]
+	var day := int(at[0])
+	var depth := int(at[1])
+	var dice := RandomNumberGenerator.new()
+	# Never a string's hash: the next day's would deal much the same.
+	dice.seed = hash([parts[0], day, depth])
+	var like: Dictionary = listed[dice.randi_range(0, listed.size() - 1)]
+	var kinds: Array = Bestiary.region(String(dungeon(parts[0])["region"]))["monsters"]
+	var packs: Array[Dictionary] = []
+	for i in int(lower["packs"]):
+		packs.append({"monsterId": kinds[dice.randi_range(0, kinds.size() - 1)]["monsterId"], "size": dice.randi_range(2, 3)})
+	var down := tiers_down(depth)
+	var entry := {
+		"mapId": map_id, "dungeon": parts[0], "number": listed.size() + depth, "depth": depth, "day": day,
+		"lift": int(bottom["lift"]) + int(lower["liftPerTier"]) * down,
+		"forged": int(bottom.get("forged", 0)) + down, "find": like["find"],
+		"plan": {"seed": dice.randi(), "packs": packs, "setPiece": like["plan"]["setPiece"]},
+	}
+	for key: String in ["tint", "light"]:
+		if like.has(key):
+			entry[key] = like[key]
+	return entry
 
 
 ## Which floor of its dungeon `map_id` is, from 1; 0 for any other map.
@@ -119,10 +200,19 @@ static func _spec(map_id: String) -> Dictionary:
 	var spec := {
 		"seed": int(planned["seed"]), "id": map_id, "lift": lift(map_id),
 		"region": String(dungeon(entry["dungeon"])["region"]), "encounters": planned["packs"],
-		"down": int(entry["number"]) < count(entry["dungeon"]),
+		"down": _goes_down(entry),
 		# No pack at home within this many cells of where a hero comes in.
 		"clear": int(Packs.rules()["safeTiles"]),
 	}
+	# A deep floor's packs are its depth's, whatever the day (PIX-643): the
+	# slain ledger keeps a few, never one a day.
+	if entry.has("depth"):
+		spec["spawnsAs"] = "%s_below_%d" % [entry["dungeon"], entry["depth"]]
+	# A hero coming up from the deep lands by the lower stair: no pack waits
+	# there either (PIX-643 review: the hoard's guard stood two cells off).
+	var lower := lower_of(map_id)
+	if not lower.is_empty():
+		spec["arrive"] = _cell(lower["under"]["arrive"])
 	if int(entry["number"]) == 1 and dungeon(entry["dungeon"]).has("out"):
 		spec["out"] = dungeon(entry["dungeon"])["out"]
 	if planned.has("setPiece"):
@@ -170,13 +260,12 @@ static func stairs(map_id: String) -> Dictionary:
 	if entry.is_empty():
 		return out
 	var at := int(entry["number"])
-	var deepest := count(entry["dungeon"])
 	if entry.has("plan"):
 		var laid := plan(map_id)
 		var map: MapData = laid["map"]
 		if at > 1:
 			out["up"] = {"cell": laid["stairs"], "arrive": map.spawn}
-		if at < deepest:
+		if _goes_down(entry):
 			out["down"] = {"cell": laid["down"], "arrive": laid["landing"]}
 		return out
 	for way: String in ["up", "down"]:
@@ -186,14 +275,26 @@ static func stairs(map_id: String) -> Dictionary:
 
 
 ## The floor beside `map_id`, `step` floors down (-1: the one above), {}
-## past either end.
+## past either end. A floor of a dungeon's deep (PIX-643) has the same
+## day's next under it, and over it the one before, or the bottom floor
+## over a tier's first (where the lower stair leads).
 static func beside(map_id: String, step: int) -> Dictionary:
 	var entry := floor_of(map_id)
 	if entry.is_empty():
 		return {}
 	var index := int(entry["number"]) - 1 + step
 	var listed := floors(entry["dungeon"])
+	if entry.has("depth"):
+		var depth := int(entry["depth"])
+		if step < 0 and start(depth) == depth:
+			return floor_of(listed[-1]["mapId"])
+		return floor_of(deep_id(entry["dungeon"], int(entry["day"]), depth + step))
 	return floor_of(listed[index]["mapId"]) if index >= 0 and index < listed.size() else {}
+
+
+## Whether a floor has one under it (a deep floor always, PIX-643).
+static func _goes_down(entry: Dictionary) -> bool:
+	return int(entry["number"]) < count(entry["dungeon"]) or entry.has("depth")
 
 
 ## A floor of a dungeon as it stands every visit (MapData.load_by_id): its
@@ -212,7 +313,11 @@ static func dress(map: MapData) -> MapData:
 	var ways := stairs(map.id)
 	for way: String in ways:
 		var other := beside(map.id, -1 if way == "up" else 1)
-		var landing: Vector2i = stairs(other["mapId"])["down" if way == "up" else "up"]["arrive"]
+		# Up from a tier's first deep floor (PIX-643): by the lower stair,
+		# which is none of the bottom floor's stairs.
+		var back := stairs(other["mapId"])
+		var key := "down" if way == "up" else "up"
+		var landing: Vector2i = back[key]["arrive"] if back.has(key) else _cell(lower_of(other["mapId"])["under"]["arrive"])
 		var cell: Vector2i = ways[way]["cell"]
 		map.grid[cell] = "cave" if way == "up" else "stairwell"
 		map.regions.erase(cell)
@@ -221,11 +326,71 @@ static func dress(map: MapData) -> MapData:
 	if not door.is_empty():
 		map.grid[door["cell"]] = "sealed"
 		map.pieces[door["cell"]] = PunyDungeon.DOORS[door["look"]][0]
-	if entry.has("plan") and entry["plan"].has("setPiece"):
+	# A deep floor's set piece says nothing (PIX-643 review): its words are
+	# about the floors Fafnyr slept on, and his own speak for the deep.
+	if entry.has("plan") and entry["plan"].has("setPiece") and not entry.has("depth"):
 		var note := String(_data()["setPieces"][entry["plan"]["setPiece"]].get("note", ""))
 		for cell: Vector2i in plan(map.id)["piece_cells"]:
 			map.notes[cell] = note
 	return map
+
+
+## The lower stair `map_id`'s dungeon has under its bottom floor (PIX-643:
+## depths.json's `lower`), when `map_id` is that floor; {} otherwise.
+static func lower_of(map_id: String) -> Dictionary:
+	var entry := floor_of(map_id)
+	if entry.is_empty() or entry.has("depth") or int(entry["number"]) != count(entry["dungeon"]):
+		return {}
+	return dungeon(entry["dungeon"]).get("lower", {})
+
+
+## The lower stair under the bottom floor `map` once its boss is down in
+## `hunted` (PIX-643: under the Hollow King's throne): a stair down to the
+## first floor of the deepest tier reached (`start` of `deepest`) as day
+## `day` lays it. Returns its cell, NOWHERE where none opens.
+static func open_lower(map: MapData, hunted: Array, day: int, deepest: int) -> Vector2i:
+	var lower := lower_of(map.id)
+	if lower.is_empty() or boss(floor_of(map.id)["dungeon"]) not in hunted:
+		return NOWHERE
+	var cell := _cell(lower["under"])
+	var to := deep_id(floor_of(map.id)["dungeon"], day, start(deepest))
+	var at := top(to)
+	map.grid[cell] = "stairwell"
+	map.regions.erase(cell)
+	map.pieces[cell] = PunyDungeon.STAIRS_DOWN
+	map.portals[cell] = {"kind": "map", "mapId": to, "x": at.x, "y": at.y}
+	return cell
+
+
+## A deep floor's place name (Catalog.place_name, PIX-643: "The Kings'
+## Deep"), "" for any other map.
+static func deep_place(map_id: String) -> String:
+	var entry := floor_of(map_id)
+	return String(dungeon(entry["dungeon"])["lower"]["name"]) if entry.has("depth") else ""
+
+
+## What a floor says as the hero comes to it, past its name (PIX-643): on a
+## deep floor, Fafnyr's opinion of its set piece's corners; "" elsewhere.
+static func deep_word(map_id: String) -> String:
+	var entry := floor_of(map_id)
+	if not entry.has("depth"):
+		return ""
+	return String(dungeon(entry["dungeon"])["lower"]["said"].get(entry["plan"]["setPiece"], ""))
+
+
+## What's said as the lower stair under `map_id` opens (PIX-643), "" where
+## there's none.
+static func lower_line(map_id: String) -> String:
+	return String(lower_of(map_id).get("opened", ""))
+
+
+## Whether a save still keeps what it holds of `map_id` (its fog, its find
+## opened) on day `day` (PIX-643): a deep floor's only on its own day and
+## the next (the day may turn while the hero is down there), so a save
+## holds a day's deep and no more; every other map's always.
+static func kept(map_id: String, day: int) -> bool:
+	var entry := floor_of(map_id)
+	return not entry.has("depth") or int(entry["day"]) >= day - 1
 
 
 ## The dungeon's boss: the named monster on its bottom floor ("" if none).
@@ -367,11 +532,15 @@ static func top(map_id: String) -> Vector2i:
 
 
 ## The battle log's word on arriving on a floor: "The Sea Cave, floor 2
-## of 3".
+## of 3"; "The Kings' Deep, floor 6: Eldritch II finds" (PIX-643).
 static func floor_line(map_id: String) -> String:
 	var entry := floor_of(map_id)
 	if entry.is_empty():
 		return ""
+	# A deep floor (PIX-643): how deep, and how its finds come forged.
+	if entry.has("depth"):
+		return Text.t("{place}, floor {floor}: {tier} finds").format({
+			"place": Catalog.place_name(map_id), "floor": entry["depth"], "tier": InventoryState.deep_name(int(entry["forged"]))})
 	return Text.t("%s, floor %d of %d") % [dungeon(entry["dungeon"])["name"], int(entry["number"]), count(entry["dungeon"])]
 
 

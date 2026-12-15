@@ -5,7 +5,8 @@ extends LedgerScreen
 ## board on the square: where Pixelheim stands, what the age it is building
 ## asks, and each of that age's projects to fund - gold and a region's
 ## material, and the town changes at once. The last project of an age raises
-## the town to it, with that age's perks.
+## the town to it, with that age's perks. The townsfolk's small wishes of
+## the ages it stands at come last (PIX-642), built overnight.
 
 
 ## Named for the age the town stands at (PIX-373): it said "Village
@@ -121,8 +122,9 @@ func _chosen_project() -> Dictionary:
 
 
 func _rows() -> Array[Dictionary]:
-	var out := _works()
+	var out := _works(false)
 	out.append_array(_age_rows())
+	out.append_array(_works(true))
 	return out
 
 
@@ -130,13 +132,14 @@ func _rows() -> Array[Dictionary]:
 ## built yet (PIX-254: the river bridge; PIX-322: a waystation once its
 ## post road has carried enough), first on the board, whatever age the town
 ## is building; not while their gate stands open anyway (a hero already
-## past it, from before the gates).
-func _works() -> Array[Dictionary]:
+## past it, from before the gates). With `wishes`, the townsfolk's small
+## wishes of the ages the town stands at (PIX-642) instead, last on it.
+func _works(wishes: bool) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var done := Town.done_projects(GameState.settlement)
 	for entry: Dictionary in Town.works():
 		var work_id: String = entry["id"]
-		if work_id in done or not Town.work_offered(work_id, GameState.progression, GameState.settlement, GameState.post):
+		if entry.has("wish") != wishes or work_id in done or GameState.settlement.wishes.has(work_id) or not Town.work_offered(work_id, GameState.progression, GameState.settlement, GameState.post):
 			continue
 		if entry.has("gate") and Gates.is_open(Gates.by_id(String(entry["gate"])), GameState.progression, GameState.settlement, GameState.world.discovered):
 			continue

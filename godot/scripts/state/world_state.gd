@@ -30,6 +30,12 @@ var grudges: Array = []
 ## The wayside moments the hero has taken part in (PIX-625), by the moment's
 ## id: the day it was done (Gathering.day_of). The rest is dealt from the day.
 var wayside := {}
+## The deepest floor of the Kings' Deep reached (PIX-643, Depths): all a
+## day's floors leave in the save. Saved only once there is one.
+var deepest := 0
+## The local legend's last fall (PIX-641, Legends): {fell (its week), slain,
+## next (the one dealt for the week after)}. The rest is dealt from the week.
+var legend := {}
 ## Tiles walked: turns the day/night wheel. Fractional in play, whole in saves.
 var steps := 0.0
 ## Per map, its fog as last packed for a save (`packed_fog`): {seen, count, fog}.
@@ -95,9 +101,12 @@ static func pack_all(discovered: Dictionary) -> Dictionary:
 ## The fog as the save holds it, each map packed again only when more of it
 ## was seen since its last save (cells are only ever added): walking saves
 ## every few seconds, and a well-explored hero's other maps cost nothing.
-func packed_fog() -> Dictionary:
+## A deep floor's only while Depths.kept on day `today` (PIX-643).
+func packed_fog(today: int) -> Dictionary:
 	var out := {}
 	for id: String in discovered:
+		if not Depths.kept(id, today):
+			continue
 		var seen: Dictionary = discovered[id]
 		var kept: Dictionary = _packed.get(id, {})
 		if kept.is_empty() or not is_same(kept["seen"], seen) or int(kept["count"]) != seen.size():
@@ -138,15 +147,21 @@ static func from_dict(data: Dictionary) -> WorldState:
 	var done: Dictionary = world_data.get("wayside", {})
 	for moment_id: String in done:
 		world.wayside[moment_id] = int(done[moment_id])
+	world.deepest = int(world_data.get("deepest", 0))
+	var fall: Dictionary = world_data.get("legend", {})
+	if not fall.is_empty():
+		world.legend = {"fell": int(fall["fell"]), "slain": String(fall["slain"]), "next": String(fall["next"])}
 	world.steps = data.get("worldSteps", 0)
 	return world
 
 
 func write_into(state: Dictionary) -> void:
+	# Yesterday's deep floors are gone (PIX-643): their fog and finds go too.
+	var today := Gathering.day_of(steps)
 	state["world"] = {
 		"position": {"mapId": map_id, "x": cell.x, "y": cell.y, "facing": facing},
-		"discovered": packed_fog(),
-		"openedChests": opened_chests.duplicate(),
+		"discovered": packed_fog(today),
+		"openedChests": opened_chests.filter(func(id: String) -> bool: return Depths.kept(id, today)),
 		"slain": slain.duplicate(),
 	}
 	if not slain_at.is_empty():
@@ -159,4 +174,8 @@ func write_into(state: Dictionary) -> void:
 		state["world"]["grudges"] = grudges.duplicate(true)
 	if not wayside.is_empty():
 		state["world"]["wayside"] = wayside.duplicate()
+	if deepest > 0:
+		state["world"]["deepest"] = deepest
+	if not legend.is_empty():
+		state["world"]["legend"] = legend.duplicate()
 	state["worldSteps"] = int(steps)
