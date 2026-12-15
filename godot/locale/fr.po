@@ -10909,6 +10909,10 @@ msgid "Shieldwall"
 msgstr "Mur de boucliers"
 
 #: assets/data/combat.json
+msgid "Shoots down a lane. Don't stand in line!"
+msgstr "Tire en enfilade. Ne faites pas la queue !"
+
+#: assets/data/combat.json
 msgid "Shouts orders from the back. Shush it!"
 msgstr "Donne les ordres de loin. Faites-le taire !"
 

@@ -12,15 +12,17 @@ extends Node
 ## stood, the troll left alone a moment stands and mends. PIX-644: the orc
 ## or the turncoat at the back of its pack roars and the pack hits harder
 ## until the hero strikes the loud one, the goblin digger burrows and comes
-## up behind the hero. Tricks holds the
+## up behind the hero. PIX-646: only the last golem of its pack still at the
+## hero rises, and the smugglers' gunner reloads and fires a volley down a
+## marked lane. Tricks holds the
 ## rules and combat.json's "tricks" the numbers; the enemy asks where it
 ## stands (stand), whether it may bite (may_bite), what a blow does (takes,
 ## hurt) and what its fall is (falls, died). Every trick that hurts or costs
 ## is told: the wolf crouches before its dart and its bite has the bite's
 ## own tell, as the goblin's has; a charge's band and a swoop's ring are
 ## marked on the ground as an elite's moves are (Telegraph: clear warnings'
-## stripes, read by night), as a burrow's ring is; a rally's mark stands
-## over the loud one's head.
+## stripes, read by night), as a burrow's ring and a volley's lane are; a
+## rally's mark stands over the loud one's head.
 
 const TILE := 16.0
 ## A faded ghost, see-through.
@@ -73,6 +75,15 @@ const MOUND_FRAME := 4
 ## A digging foe sinks this far into the ground, squashed, as it digs in.
 const DIG := Vector2(1.2, 0.6)
 const DIG_SINK := 5.0
+## A reloading gunner tamps its charge, squashed down twice (held there
+## with motion reduced); taking aim it glows as its shot's tell does.
+const TAMP := Vector2(1.1, 0.85)
+const AIM_GLOW := Color(1.6, 1.1, 0.6)
+## Over a reloading gunner's head, Shade's clock (the Puny Skills' haste),
+## its hand sweeping round while it reloads: held a quarter round with
+## motion reduced.
+const CLOCK := "haste"
+const CLOCK_HELD := 2
 
 var enemy: Enemy
 var world: Node2D
@@ -117,9 +128,10 @@ var _struck_last := -100.0
 var _tick_left := 0.0
 ## The ring under a mending troll.
 var _aura: Node2D
-## The foes a loud one rallied and those its roar held, by id (a door or a
-## fall may free them), and the mark over its head; a digger's mound, and
-## whether its bar showed as it went under.
+## The foes a loud one rallied and those its roar held (or a gunner's
+## volley), by id (a door or a fall may free them), and the mark over its
+## head (a rally's arm, a reload's clock); a digger's mound, and whether its
+## bar showed as it went under.
 var _rallied: Array[int] = []
 var _held: Array[int] = []
 var _flex: AnimatedSprite2D
@@ -129,6 +141,7 @@ static var _eye_masks := {}
 static var _star: ImageTexture
 static var _plus: ImageTexture
 static var _flexing: SpriteFrames
+static var _clocking: SpriteFrames
 
 
 func _ready() -> void:
@@ -144,6 +157,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if enemy.dying:
 		return
+	# Its mark makes way for a hero standing under it, as the "!" does
+	# (PIX-515: over the hero's shoulder, it hid them).
+	if _flex != null:
+		_flex.self_modulate.a = 0.0 if Foes.hero_under(Rect2(_flex.global_position, Vector2.ONE * 16.0), world.player.global_position) else 1.0
 	match kind:
 		"hitrun":
 			_hit_and_run(delta)
@@ -165,6 +182,8 @@ func _physics_process(delta: float) -> void:
 			_rally(delta)
 		"burrow":
 			_burrow(delta)
+		"volley":
+			_volley(delta)
 
 
 ## Where the foe stands rather than at `spot`, its place in the ring round
@@ -211,18 +230,19 @@ func may_bite() -> bool:
 	return kind != "hitrun" or state == "in"
 
 
-## Whether the enemy's sprite is held in a pose of the trick's.
+## Whether the enemy's sprite is held in a pose of the trick's: a crab's
+## claws, a gunner's aim down its lane.
 func posed() -> bool:
-	return kind == "shell" and state != ""
+	return (kind == "shell" and state != "") or (kind == "volley" and state == "volley")
 
 
 ## Whether it stands its ground under a blow (no shove): winded after a
 ## charge, landed from a swoop or up from a burrow, mending, roaring,
-## digging in - its moment open to the hero's blows, which a shove two cells
-## off would end (PIX-617: a landed imp was knocked out of a blade's reach
-## and kept there, shooting).
+## digging in, reloading or its gun spent - its moment open to the hero's
+## blows, which a shove two cells off would end (PIX-617: a landed imp was
+## knocked out of a blade's reach and kept there, shooting).
 func planted() -> bool:
-	return state in ["stamp", "winded", "landed", "mend", "roar", "dig"]
+	return state in ["stamp", "winded", "landed", "mend", "roar", "dig", "reload", "spent"]
 
 
 ## Its bite came (`landed`: it drew blood): a wolf stays a moment, then runs
@@ -263,11 +283,12 @@ func takes(damage: int, from: Vector2) -> int:
 
 ## A blow landed and it still stands: a ghost struck twice in a moment
 ## shimmers, the tell that it is about to fade; a mending troll's wounds
-## stop closing; a loud one goes quiet, its pack's rally over (the answer).
+## stop closing; a loud one goes quiet, its pack's rally over; a reloading
+## gunner's charge is spoilt (the answers).
 func hurt() -> void:
-	if kind in ["regrow", "rally"]:
+	if kind in ["regrow", "rally", "volley"]:
 		_struck_last = GameClock.seconds()
-		if state in ["mend", "roar", "loud"]:
+		if state in ["mend", "roar", "loud", "reload"]:
 			if kind == "rally":
 				world.foes.showed(enemy, "hushed")
 				_quiet()
@@ -295,9 +316,13 @@ func hurt() -> void:
 
 
 ## Whether its fall is no death yet: a skeleton falls to a pile of bones,
-## once, its XP and gold kept for when it is truly done.
+## once, its XP and gold kept for when it is truly done. A kind with a
+## `reach` (the golem) only as the last of its pack still at the hero: each
+## pile took a swing while the rest bit (PIX-646).
 func falls() -> bool:
 	if kind != "rise" or risen or state == "pile":
+		return false
+	if trick.has("reach") and not _pack().is_empty():
 		return false
 	state = "pile"
 	left = float(trick["seconds"])
@@ -351,8 +376,10 @@ func died() -> void:
 			enemy.sprite.scale = enemy.rest_scale
 		# Felled mid-move (a burn's last tick aloft or under the ground): no
 		# mark left to strike, the sprite back on its feet to fall.
-		"charge", "swoop", "regrow", "burrow":
+		"charge", "swoop", "regrow", "burrow", "volley":
 			Telegraph.cancel(_mark)
+			_let_go()
+			_drop_mark()
 			_rest_pose()
 			world.foes.end_turn(enemy, EliteBrain.BREATHER)
 		# Its fall silences it: the pack's rally goes with it.
@@ -371,8 +398,9 @@ func interrupt() -> bool:
 		_lower()
 		return true
 	# A charge's stamp before it runs, a digger digging in (aloft or under
-	# the ground, a swoop or a burrow is out of reach).
-	if state in ["stamp", "dig"]:
+	# the ground, a swoop or a burrow is out of reach), a gunner reloading
+	# or taking aim down its lane.
+	if state in ["stamp", "dig", "reload", "volley"]:
 		Telegraph.cancel(_mark)
 		_settle()
 		return true
@@ -380,9 +408,10 @@ func interrupt() -> bool:
 	if state == "roar":
 		_quiet()
 		return true
-	# Winded or landed, nothing is told, but the trick is over now: left to
-	# its timer, it ended the cast again later, an elite's own move with it.
-	if state in ["winded", "landed"]:
+	# Winded, landed or spent, nothing is told, but the trick is over now:
+	# left to its timer, it ended the cast again later, an elite's own move
+	# with it.
+	if state in ["winded", "landed", "spent"]:
 		_settle()
 	return false
 
@@ -908,10 +937,6 @@ static func plus_texture() -> ImageTexture:
 ## Bestiary.monster_attack_damage reads) until the hero strikes the loud one
 ## (hurt), `seconds` pass, it falls or it leaves the fight.
 func _rally(delta: float) -> void:
-	# Its mark makes way for a hero standing under it, as the "!" does
-	# (PIX-515: over the hero's shoulder, it hid them).
-	if _flex != null:
-		_flex.self_modulate.a = 0.0 if Foes.hero_under(Rect2(_flex.global_position, Vector2.ONE * 16.0), world.player.global_position) else 1.0
 	match state:
 		"":
 			if not _may_rally(delta):
@@ -922,7 +947,7 @@ func _rally(delta: float) -> void:
 			enemy.face(world.player.global_position - enemy.global_position)
 			world.foes.showed(enemy, "rally")
 			Sound.play(Sound.of_family("foe_noticed", String(enemy.fighter["id"])))
-			_flex_mark()
+			_flex_mark(flex_frames(), FLEX_HELD)
 			if not GameState.settings.reduce_motion:
 				_pose = enemy.sprite.create_tween().set_loops(2)
 				_pose.tween_property(enemy.sprite, "scale", enemy.rest_scale * ROAR, left * 0.2).set_ease(Tween.EASE_OUT)
@@ -985,13 +1010,15 @@ func _may_rally(delta: float) -> bool:
 ## The others hunting the hero within `reach` cells of it (as far as its
 ## roar carries), never a boss or a named monster, nor a shooter (a pack of
 ## bowmen shooting harder felled a hero who stood sooner than before): the
-## pack it rallies.
-func _pack() -> Array[Enemy]:
+## pack it rallies, or that a golem falls for good beside (falls). With
+## `shooters`, the shooters alone: the guns that hold their fire for a
+## gunner's volley.
+func _pack(shooters := false) -> Array[Enemy]:
 	var mates: Array[Enemy] = []
 	for mob in get_tree().get_nodes_in_group("mobs"):
 		var mate := mob as Enemy
 		if mate != null and mate != enemy and mate.hunting and not mate.dying and EnemyState.fighting(mate.state) and not mate.boss_like \
-				and mate.shot.is_empty() and mate.global_position.distance_to(enemy.global_position) <= float(trick["reach"]) * TILE:
+				and mate.shot.is_empty() != shooters and mate.global_position.distance_to(enemy.global_position) <= float(trick["reach"]) * TILE:
 			mates.append(mate)
 	return mates
 
@@ -1015,10 +1042,7 @@ func _quiet() -> void:
 		if mate != null:
 			mate.fighter.erase("rallied")
 	_rallied.clear()
-	if _flex != null:
-		_flex.queue_free()
-		_flex = null
-		enemy.drawing.trick_mark = null
+	_drop_mark()
 	if state == "roar":
 		_settle()
 	state = ""
@@ -1027,33 +1051,56 @@ func _quiet() -> void:
 
 ## Over the loud one's head, where the "!" stands, while its rally lasts
 ## (its level tag waits under it, EnemyDrawing.trick_mark): Shade's arm
-## flexing, on one frame with motion reduced, bright at night. A cell
-## higher, over the tag's place, it stood beside the head of a hero in
-## the cell above and read as theirs.
-func _flex_mark() -> void:
+## flexing (`frames`), on one frame (`held`) with motion reduced, bright at
+## night; a reloading gunner's clock the same way. A cell higher, over the
+## tag's place, it stood beside the head of a hero in the cell above and
+## read as theirs.
+func _flex_mark(frames: SpriteFrames, held: int) -> void:
 	_flex = AnimatedSprite2D.new()
-	_flex.sprite_frames = flex_frames()
+	_flex.sprite_frames = frames
 	_flex.centered = false
 	_flex.position = Vector2(-8.0, enemy.drawing.mark_foot() - 16.0)
 	_flex.z_index = 10
 	Lights.unshade(_flex)
 	if GameState.settings.reduce_motion:
-		_flex.frame = FLEX_HELD
+		_flex.frame = held
 	else:
 		_flex.play()
 	enemy.add_child(_flex)
 	enemy.drawing.trick_mark = _flex
 
 
+## The mark over its head gone, its level tag back in its place.
+func _drop_mark() -> void:
+	if _flex != null:
+		_flex.queue_free()
+		_flex = null
+		enemy.drawing.trick_mark = null
+
+
 ## The flex alone of Shade's muscle-up strip: its first FLEX_FRAMES, looping.
 static func flex_frames() -> SpriteFrames:
 	if _flexing == null:
-		var whole := ItemIcons.effect(FLEX)
-		_flexing = SpriteFrames.new()
-		_flexing.set_animation_speed("default", 10.0)
-		for i in FLEX_FRAMES:
-			_flexing.add_frame("default", whole.get_frame_texture("default", i))
+		_flexing = _strip(FLEX, FLEX_FRAMES)
 	return _flexing
+
+
+## Shade's clock, the whole of the haste strip, looping.
+static func clock_frames() -> SpriteFrames:
+	if _clocking == null:
+		_clocking = _strip(CLOCK, ItemIcons.effect(CLOCK).get_frame_count("default"))
+	return _clocking
+
+
+## The first `count` frames of the effect strip `name`, looping at 10 a
+## second, apart from the strip's own cached frames (another may play it).
+static func _strip(name: String, count: int) -> SpriteFrames:
+	var whole := ItemIcons.effect(name)
+	var out := SpriteFrames.new()
+	out.set_animation_speed("default", 10.0)
+	for i in count:
+		out.add_frame("default", whole.get_frame_texture("default", i))
+	return out
 
 
 ## The goblin digger digs in (the tell: squashed into the ground with dust
@@ -1139,11 +1186,104 @@ func _burst(shape: PackedVector2Array) -> void:
 	_strike(shape)
 
 
+## The smugglers' gunner (PIX-646) reloads where it stands (the tell: a
+## clank, Shade's clock over its head, and with motion it tamps its charge
+## twice), then a lane is marked
+## from it down the way to the hero (Telegraph: clear warnings' stripes)
+## while it takes aim, its gun levelled and glowing as its shot's tell; at
+## the mark's end the volley strikes the whole lane, and it stands a moment
+## with its gun spent (the hero's turn). Step out of the lane or roll, or
+## close in and strike it while it reloads (hurt: "Interrupted!"). Never
+## from within its bite, and never without sight of the hero. The guns of
+## its pack within `reach` hold their fire until it fires (or is stopped).
+func _volley(delta: float) -> void:
+	match state:
+		"":
+			if not _may_start(delta):
+				return
+			var at := enemy.global_position
+			var hero: Vector2 = world.player.global_position
+			if not Packs.shot_clear(world.map, Packs.cell_of(at), Packs.cell_of(hero)):
+				world.foes.end_turn(enemy, 0.0)
+				return
+			state = "reload"
+			left = float(trick["reload"])
+			enemy.begin_cast()
+			enemy.face(hero - at)
+			enemy.play("idle")
+			world.foes.showed(enemy, "volley")
+			Sound.play("equip")
+			_flex_mark(clock_frames(), CLOCK_HELD)
+			# Its pack's guns hold their fire for it, a shot told let go: their
+			# balls came together and the hero's grace took most of them, so a
+			# volley on its own beat made a pack deadlier.
+			for mate in _pack(true):
+				if mate.state == EnemyState.CHASE:
+					mate.drop_tell()
+					mate.begin_cast()
+					_held.append(mate.get_instance_id())
+			if GameState.settings.reduce_motion:
+				enemy.sprite.scale = enemy.rest_scale * TAMP
+			else:
+				_pose = enemy.sprite.create_tween().set_loops(2)
+				_pose.tween_property(enemy.sprite, "scale", enemy.rest_scale * TAMP, left * 0.2).set_ease(Tween.EASE_OUT)
+				_pose.tween_property(enemy.sprite, "scale", enemy.rest_scale, left * 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		"reload":
+			left -= delta
+			if left <= 0.0:
+				_take_aim()
+		"spent":
+			left -= delta
+			if left <= 0.0:
+				_settle()
+
+
+## Its charge in, it marks its lane where the hero stands now (Tricks.
+## rush_length: `past` cells beyond them, short of a wall) and aims down
+## it: its shot's first frame held (the sheet's gun levelled), glowing.
+func _take_aim() -> void:
+	state = "volley"
+	_rest_pose()
+	_drop_mark()
+	var at := enemy.global_position
+	var hero: Vector2 = world.player.global_position
+	var tell := float(trick["tell"])
+	enemy.face(hero - at)
+	var sprite: AnimatedSprite2D = enemy.sprite
+	enemy.play("attack")
+	sprite.pause()
+	sprite.frame = 0
+	_pose = sprite.create_tween()
+	_pose.tween_property(sprite, "modulate", AIM_GLOW, tell)
+	_mark = Telegraph.mark(world, Telegraph.band(at, hero, Tricks.rush_length(world.map, at, hero, trick), float(trick["width"]) * TILE), tell, _fire)
+
+
+## The lane struck: the volley down all of it, with Shade's smoke at the
+## gun and a small shake, biting whoever still stands in it; its next shot
+## a whole while off.
+func _fire(shape: PackedVector2Array) -> void:
+	if enemy.dying or state != "volley":
+		return
+	state = "spent"
+	left = float(trick["winded"])
+	_rest_pose()
+	_let_go()
+	enemy.play("attack")
+	var along := ((shape[1] + shape[2]) / 2.0 - enemy.global_position).normalized()
+	world.fx.skills.play("smoke", null, enemy.global_position + along * TILE * 0.5)
+	world.camera_rig.shake(2.0, 0.12, along)
+	Sound.play("volley")
+	enemy.shot_left = float(enemy.shot.get("every", 0.0))
+	_strike(shape)
+
+
 ## A move over: its pose let go, on with the chase, the next a breath away,
 ## its pack's next another breath.
 func _settle() -> void:
 	state = ""
 	ready_in = float(trick["every"])
+	_let_go()
+	_drop_mark()
 	_rest_pose()
 	enemy.end_cast()
 	world.foes.end_turn(enemy, EliteBrain.BREATHER)

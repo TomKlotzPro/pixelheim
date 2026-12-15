@@ -10,7 +10,9 @@ class_name Tricks
 ## the troll mends. PIX-644: the orcs and the turncoats rally, the goblin
 ## digger burrows, and the last kinds take tricks the game had (the goblin
 ## spearman charges, the golem rises from its rubble, the mimic and the
-## smuggler snatch gold). Pure, over combat.json's "tricks" numbers;
+## smuggler snatch gold). PIX-646: a golem rises only as the last of its
+## pack, and the smugglers' gunner volleys down a marked lane. Pure, over
+## combat.json's "tricks" numbers;
 ## trick_brain.gd, riding on the enemy, does the moving and the drawing. An
 ## elite has its kind's trick besides its family's move; a boss or a named
 ## monster never, nor a slime's small halves.

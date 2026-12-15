@@ -288,6 +288,15 @@ trick-spear | fight --foe goblin_spear --wait 1.5 | tricks=charge:1 | combat
 trick-golem | fight slay --foe golem --foe-distance 3 --wait 4 | mobs=1 tricks=pile:1,rose:1 | combat
 trick-mimic | fight hurt --foe mimic --wait 3 | tricks=snatch:1 | combat
 trick-smuggler | fight hurt --foe pirate --wait 3 | tricks=snatch:1 | combat
+# PIX-646: a golem slain beside its pack hunting the hero stays down (only
+# the last of a pack pulls itself together); the smugglers' gunner,
+# hunting from three cells, reloads and fires a volley down a marked lane,
+# with motion reduced too, and a ranger of its level fells a pack of them,
+# volleys and all.
+trick-golem-pack | fight slay pack --foe golem --foe-left 0.5 --wait 4 | mobs=2 tricks= | combat
+trick-volley | fight hurt --foe pirate_gunner --foe-distance 3 --foe-left 0.9 --wait 4 | tricks=volley:1 | combat
+trick-volley-still | fight hurt still --foe pirate_gunner --foe-distance 3 --foe-left 0.9 --wait 4 | tricks=volley:1 | combat
+trick-volley-felled | fight kill hurt pack --foe pirate_gunner --role ranger --level 6 --wait 0.5 | map=town mobs=0 tricks=volley:[1-9] | combat
 # A wolf keeps its wounds (PIX-493): struck to half its health from four
 # cells off, the hero rolls twice away from it, past its leash; ten seconds
 # on, hunting still or gone home, it is as hurt as the blow left it (it
@@ -1118,9 +1127,14 @@ vault-king-kill | --map vault_5 --level 20 fight kill --foe hollow_king --wait 1
 # down it, the day's floor with Fafnyr's word on its corners, the same
 # floor later that day, a new one the next; five floors down, a tier
 # deeper.
-deep-shut | --map vault_5 --day 40 | map=vault_5 lower=shut | dungeon
+deep-shut | --map vault_5 --day 40 | map=vault_5 guards=3 lower=shut | dungeon
 deep-king | --map vault_5 --day 40 clear --wait 0.6 --lang en | map=vault_5 fell=1 lower=vault_deep_40_1 log=.*Fafnyr: "Oh no\. There's more\.".* | dungeon combat
-deep-open | --map vault_5 --day 40 --hunted hollow_king | map=vault_5 lower=vault_deep_40_1 | dungeon
+deep-open | --map vault_5 --day 40 --hunted hollow_king | map=vault_5 guards=none lower=vault_deep_40_1 | dungeon
+# The Hollow King's guards stand at his feet for his fight (deep-shut:
+# him and two bone knights by the stair's landing) and wait under the
+# hoard once he is down (deep-open), so a hero coming up from the deep
+# lands with no pack by them (PIX-646).
+deep-up | --map vault_deep_40_1 --day 40 --hunted hollow_king --walk l --wait 0.6 | map=vault_5 guards=none lower=vault_deep_40_1 | dungeon travel
 deep-down | --map vault_5 --day 40 --hunted hollow_king --at 46,8 --walk d --keys s,e --wait 0.4 --lang en | map=vault_deep_40_1 cell=\(3, 9\) floor=deep 1 lower=1 tier 4 strongroom octagon shade,shade,mimic,shade log=The Kings' Deep, floor 1: Eldritch finds.*Strongboxes\..* | dungeon travel
 deep-later | --map vault_5 --day 40 --hour 23:30 --hunted hollow_king --at 46,8 --walk d --keys s,e --wait 0.4 | map=vault_deep_40_1 floor=deep 1 lower=1 tier 4 strongroom octagon shade,shade,mimic,shade | dungeon travel
 deep-next | --map vault_5 --day 41 --hunted hollow_king --at 46,8 --walk d --keys s,e --wait 0.4 | map=vault_deep_41_1 floor=deep 1 lower=1 tier 4 tombs octagon boneknight,mimic,mimic,mimic | dungeon travel

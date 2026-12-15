@@ -10909,6 +10909,10 @@ msgid "Shieldwall"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Shoots down a lane. Don't stand in line!"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Shouts orders from the back. Shush it!"
 msgstr ""
 
