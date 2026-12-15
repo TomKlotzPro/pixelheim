@@ -1304,7 +1304,7 @@
     }
   },
   "works": {
-    "about": "PIX-254: works out on the Reach's roads, on the board beside the age's projects once the story offers them (`needs`, a main quest step, with `line` said until then), and not part of any age: built, they open their `gate` (Gates), and while that gate stands open anyway (a hero already past it) they aren't offered. The river bridge burned on the Night of Ash; Old Wenna sends Brin's best rope with her answer. A waystation (PIX-322) names its post `route` instead (post.json's routes): offered once that route has carried enough post (`line` said until then), built it stands halfway along the route, its ember lamp lit. PIX-324: a work may come `after` another is built (the Mirefen Pass's lamp, once the Saltmere waystation stands); a lamp's work stands its lamp where post.json's routes put it (`lamp`), of its kind. The post house (PIX-325) asks `stations` waystations built first; built, it stands on the square behind the post box, and the box holds post.json's `house.bag` pieces a morning.",
+    "about": "PIX-254: works out on the Reach's roads, on the board beside the age's projects once the story offers them (`needs`, a main quest step, with `line` said until then), and not part of any age: built, they open their `gate` (Gates), and while that gate stands open anyway (a hero already past it) they aren't offered. The river bridge burned on the Night of Ash; Old Wenna sends Brin's best rope with her answer. A waystation (PIX-322) names its post `route` instead (post.json's routes): offered once that route has carried enough post (`line` said until then), built it stands halfway along the route, its ember lamp lit. PIX-324: a work may come `after` another is built (the Mirefen Pass's lamp, once the Saltmere waystation stands); a lamp's work stands its lamp where post.json's routes put it (`lamp`), of its kind. The post house (PIX-325) asks `stations` waystations built first; built, it stands on the square behind the post box, and the box holds post.json's `house.bag` pieces a morning. PIX-642: the townsfolk's small wishes, three an age once the town stands at it (`wish`, the age), each somebody's (`owner`, npcs.json's id) and gold alone; funded, it is built overnight and its piece (Yards.WISHES) stands from the next morning, the day it was funded kept in the town's `wishes`. Its `said` is its name mid-sentence, for the village's talk once it stands.",
     "list": [
       {
         "id": "river_bridge",
@@ -1390,6 +1390,123 @@
         },
         "line": "The Post wants a waystation on its roads first",
         "built": "The post house stands on the square. Wren's riders bring five pieces in each dawn, and Pip is in charge of the doves. The doves have not been told."
+      },
+      {
+        "id": "wish_bram_fence",
+        "wish": 1,
+        "owner": "villager_bram",
+        "name": "Bram's fence",
+        "said": "Bram's fence",
+        "blurb": "Bram has leaned on the idea of a fence for years. Two rails of good log on the riverbank, at leaning height. He has measured.",
+        "cost": {
+          "gold": 30,
+          "items": {}
+        },
+        "built": "Bram's fence goes up tonight on the riverbank. Bram has cleared his whole day to lean on it. It was already clear."
+      },
+      {
+        "id": "wish_ana_kennel",
+        "wish": 1,
+        "owner": "villager_ana",
+        "name": "A kennel for the dog",
+        "said": "the dog's kennel",
+        "blurb": "Ana's wish: the dog sleeps across the road and folk trip over him. A kennel on the green, out of everyone's way.",
+        "cost": {
+          "gold": 40,
+          "items": {}
+        },
+        "built": "The dog's kennel goes up tonight on the green. Ana has told the dog. The dog has said nothing."
+      },
+      {
+        "id": "wish_cat_box",
+        "wish": 1,
+        "owner": "town_cat",
+        "name": "A window box for the cat",
+        "said": "the cat's window box",
+        "blurb": "The cat has asked, in its way, for a window box in the sun by the inn. Not for flowers. For the cat.",
+        "cost": {
+          "gold": 25,
+          "items": {}
+        },
+        "built": "The cat's window box goes up tonight. The cat has already chosen the window, and the cushion."
+      },
+      {
+        "id": "wish_pip_swing",
+        "wish": 2,
+        "owner": "kid_pip",
+        "name": "Pip's swing",
+        "said": "Pip's swing",
+        "blurb": "Pip wants a tree swing. No tree by the green will hold still for one, so: two posts, a beam, and a plank on ropes.",
+        "cost": {
+          "gold": 60,
+          "items": {}
+        },
+        "built": "Pip's swing goes up tonight by the well. He has promised to go no higher than the goose. Nobody believes him."
+      },
+      {
+        "id": "wish_nell_bell",
+        "wish": 2,
+        "owner": "kid_nell",
+        "name": "Nell's bell",
+        "said": "Nell's bell",
+        "blurb": "Nell wants a bell on a post on the green, to ring when she wins at tag. She has asked for a loud one.",
+        "cost": {
+          "gold": 35,
+          "items": {}
+        },
+        "built": "Nell's bell goes up tonight on the green. Pip says he'll ring it first. Nell says he won't."
+      },
+      {
+        "id": "wish_mira_dye",
+        "wish": 2,
+        "owner": "settler_mira",
+        "name": "Mira's dye tubs",
+        "said": "Mira's dye tubs",
+        "blurb": "Mira wants dye tubs by her corner, woad blue and madder red, so Pixelheim's wool comes in colours.",
+        "cost": {
+          "gold": 70,
+          "items": {}
+        },
+        "built": "Mira's dye tubs are filled tonight. By morning she'll be blue to the elbow, she says, and happy."
+      },
+      {
+        "id": "wish_tomas_sundial",
+        "wish": 3,
+        "owner": "settler_tomas",
+        "name": "Old Tomas's sundial",
+        "said": "Old Tomas's sundial",
+        "blurb": "Old Tomas wants a sundial by Upper Street, so he can tell everyone exactly how late they are.",
+        "cost": {
+          "gold": 90,
+          "items": {}
+        },
+        "built": "Old Tomas's sundial is set tonight. He'll be up at dawn to check it against the sun. Then the sun against it."
+      },
+      {
+        "id": "wish_hessa_birds",
+        "wish": 3,
+        "owner": "shrine_keeper",
+        "name": "Old Hessa's bird table",
+        "said": "Old Hessa's bird table",
+        "blurb": "Old Hessa wants a bird table at the shrine's gate. The sparrows come up the hill to put things down too, she says.",
+        "cost": {
+          "gold": 80,
+          "items": {}
+        },
+        "built": "Old Hessa's bird table goes up tonight at the shrine's gate. She has the crumbs ready. The sparrows have heard."
+      },
+      {
+        "id": "wish_aldric_flag",
+        "wish": 3,
+        "owner": "mayor",
+        "name": "The mayor's flagpole",
+        "said": "the mayor's flagpole",
+        "blurb": "Mayor Aldric wants a flagpole by the hall. Pixelheim has no flag yet. He has drawn eleven.",
+        "cost": {
+          "gold": 120,
+          "items": {}
+        },
+        "built": "The mayor's flagpole goes up tonight by the hall. The flag is a surprise. Mostly to the mayor."
       }
     ]
   },

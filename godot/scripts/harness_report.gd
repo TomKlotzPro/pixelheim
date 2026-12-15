@@ -1370,7 +1370,9 @@ func field_works() -> String:
 		if hall != null:
 			var offered: PackedStringArray = []
 			for row: Dictionary in hall.rows:
-				if not Town.work(String(row.get("project", ""))).is_empty():
+				# The townsfolk's wishes are wishes= (PIX-642).
+				var work := Town.work(String(row.get("project", "")))
+				if not work.is_empty() and not work.has("wish"):
 					offered.append(String(row["project"]))
 			return ",".join(offered) if not offered.is_empty() else "none"
 	return ""

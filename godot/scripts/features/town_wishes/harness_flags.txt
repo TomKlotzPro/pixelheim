@@ -1,0 +1,4 @@
+# The townsfolk's wishes' harness flags (PIX-642): `flag | takes | does`, as
+# the core's (scripts/harness_flags.txt), in its table after feature.gd's
+# flags_after().
+--wish | <id[:mornings],...> | those wishes funded that many mornings ago, before the first map (PIX-642: 1 without, so it stands this morning, its news the hero's latest deed; 0 funded today, up tomorrow); the report adds wishes=

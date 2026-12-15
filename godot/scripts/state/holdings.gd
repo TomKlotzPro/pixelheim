@@ -93,7 +93,8 @@ func _raise(project_id: String) -> String:
 ## Funds a work out on the Reach's roads (PIX-254, Town.works): paid as a
 ## project is, part of no age; built, it opens its gate the next time the
 ## Reach is drawn, or a waystation stands halfway along its post road
-## (PIX-322). Returns the ledger's line, "" if it can't.
+## (PIX-322), or a townsfolk's wish stands the next morning (PIX-642).
+## Returns the ledger's line, "" if it can't.
 func fund_work(work_id: String) -> String:
 	if Town.work_blocker(work_id, owner.progression, owner.settlement, owner.pack.gold, owner.pack.items, owner.post) != "":
 		return ""
@@ -101,9 +102,14 @@ func fund_work(work_id: String) -> String:
 	owner.pack.gold -= int(entry["cost"]["gold"])
 	for item_id: String in entry["cost"]["items"]:
 		owner.pack.remove_item(item_id, int(entry["cost"]["items"][item_id]))
-	# Kept with the projects, so a save from before them keeps the ages its
-	# tier had reached (done_projects).
-	owner.settlement.projects.assign(Town.done_projects(owner.settlement) + [work_id])
+	if entry.has("wish"):
+		# A townsfolk's wish (PIX-642) is built overnight: kept by the day
+		# it was funded, it stands from the next morning.
+		owner.settlement.wishes[work_id] = Gathering.day_of(owner.world.steps)
+	else:
+		# Kept with the projects, so a save from before them keeps the ages
+		# its tier had reached (done_projects).
+		owner.settlement.projects.assign(Town.done_projects(owner.settlement) + [work_id])
 	# A waystation's ember lamp is lit today: the land heals round it from
 	# tomorrow morning (PIX-323, Lamps).
 	var place := Routes.route_of_work(work_id)

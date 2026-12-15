@@ -160,6 +160,9 @@ static func work(work_id: String) -> Dictionary:
 ## along the roads.
 static func work_offered(work_id: String, progression: ProgressionState, settlement: SettlementState, post: PostState = null) -> bool:
 	var entry := work(work_id)
+	# A townsfolk's wish (PIX-642): once the town stands at its age.
+	if entry.has("wish"):
+		return settlement.town_tier >= int(entry["wish"])
 	if entry.has("after") and String(entry["after"]) not in done_projects(settlement):
 		return false
 	if entry.has("route"):
@@ -173,16 +176,33 @@ static func work_offered(work_id: String, progression: ProgressionState, settlem
 ## Why a work can't be funded now, or "".
 static func work_blocker(work_id: String, progression: ProgressionState, settlement: SettlementState, gold: int, items: Dictionary, post: PostState = null) -> String:
 	var entry := work(work_id)
-	if work_id in done_projects(settlement):
+	if work_id in done_projects(settlement) or settlement.wishes.has(work_id):
 		return Text.t("Already built.")
 	if not work_offered(work_id, progression, settlement, post):
-		return String(entry["line"]) + "."
+		return Text.t("Finish the %s first.") % tier(int(entry["wish"]))["name"] if entry.has("wish") else String(entry["line"]) + "."
 	if gold < int(entry["cost"]["gold"]):
 		return Text.t("The treasury asks %d gold.") % entry["cost"]["gold"]
 	for item_id: String in entry["cost"]["items"]:
 		if int(items.get(item_id, 0)) < int(entry["cost"]["items"][item_id]):
 			return Text.t("It takes %s.") % Text.count(int(entry["cost"]["items"][item_id]), Catalog.item_name(item_id))
 	return ""
+
+
+## The townsfolk's wishes standing on `day` (PIX-642): each funded on a day
+## before it, as it is built overnight (SettlementState.wishes).
+static func wishes_standing(settlement: SettlementState, day: int) -> Array[String]:
+	var out: Array[String] = []
+	for wish_id: String in settlement.wishes:
+		if int(settlement.wishes[wish_id]) < day:
+			out.append(wish_id)
+	return out
+
+
+## What the village says once wish `wish_id` stands (PIX-642): the deed its
+## morning records (GameState.last_deed), its name mid-sentence for the
+## gossip's `{wish}`.
+static func wish_news(wish_id: String) -> Dictionary:
+	return {"kind": "wish", "of": wish_id, "wish": Text.mid(String(work(wish_id)["said"]))}
 
 
 ## A project's (or a work's) price as one line: "250g, 2 × Wolf Pelt".
