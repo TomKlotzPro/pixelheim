@@ -94,7 +94,7 @@ func _open() -> void:
 	heading.position = UiStyle.TITLE_AT
 	heading.add_theme_constant_override("separation", 20)
 	add_child(heading)
-	title = UiStyle.title(Catalog.place_name(world.map.id))
+	title = UiStyle.title(Depths.page_title(world.map.id))
 	heading.add_child(title)
 	pager = HBoxContainer.new()
 	pager.add_theme_constant_override("separation", 10)
@@ -308,7 +308,7 @@ func _show() -> void:
 		home = home or sheet["map"] == world.map
 	painting.village = _village_on(on_page)
 	painting.paint(on_page, Atlas.tile_px(Atlas.page_size(on_page, sizes), MAP_BOX), home, destination)
-	title.text = Catalog.place_name(page)
+	title.text = Depths.page_title(page)
 	pager.visible = pages.size() > 1
 	counter.text = "%d / %d" % [pages.find(page) + 1, pages.size()]
 	_fill_legend(home)

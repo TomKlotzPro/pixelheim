@@ -937,6 +937,10 @@ func field_nextline() -> String:
 	return "shown" if box.visible and box.get_meta("fading_to", 0.0) > 0.0 else "faded"
 
 
+func field_nextsays() -> String:
+	return world.hud.objective_label.text
+
+
 func field_nightline() -> String:
 	if GameState.progression.prologue == Prologue.DONE or world.map.id != "town":
 		return ""

@@ -111,10 +111,10 @@
       "wander": true,
       "lines": [
         "I saw a wolf take a whole cheese wheel off a traveler once. Rolled it away and everything.",
-        "Me? Climb the mountain? I have a perfectly good fence to lean on right here."
+        "Me? Climb the mountain? Somebody has to lean on things round here."
       ],
       "deedLines": {
-        "wish:wish_bram_fence": "A fence! A real one! Feel that rail - leaning height, that is. Years I've waited. I'll be here all morning.",
+        "wish:wish_bram_fence": "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning.",
         "wayside:goblin_maps": "Bought a goblin's map, did you? I've three. Every one of them leads to my fence.",
         "wayside:knight_shadow": "A knight duelling his own shadow on the Reach, they say. I've fought mine. It leans on fences too.",
         "grudge": "You got your gold back off {name}? With half again? I got a cheese back off a wolf once. No interest. You did better.",
@@ -133,7 +133,7 @@
         "project": "Have you seen {project}? I supervised. From the fence, mostly. It's a very good angle."
       },
       "linesWhen": [
-        {"when": {"kind": "questDone", "questId": "odile_letters"}, "lines": ["I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend.", "Me? Climb the mountain? I have a perfectly good fence to lean on right here."]}
+        {"when": {"kind": "questDone", "questId": "odile_letters"}, "lines": ["I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend.", "Me? Climb the mountain? Somebody has to lean on things round here."]}
       ],
       "minTownTier": 0,
       "prologue": {

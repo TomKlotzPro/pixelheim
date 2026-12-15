@@ -89,7 +89,9 @@ func _open() -> void:
 	list.add_theme_constant_override("separation", 6)
 	scroll.add_child(list)
 
-	status = UiStyle.label("", 14, UiStyle.GOLD, Vector2(80, CARD.end.y + 20))
+	# As big as the card's words with Large reading text (PIX-657: PIX-639
+	# grew the counter's line alone, and the boards' stayed small).
+	status = UiStyle.label("", UiStyle.reading(14), UiStyle.GOLD, Vector2(80, CARD.end.y + 20))
 	status.custom_minimum_size = Vector2(1120, 0)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(status)
@@ -216,11 +218,21 @@ func _refresh() -> void:
 	# The chosen row in the window, by the rows' heights (a wrapped note
 	# makes one taller).
 	if not rows.is_empty():
+		# The window ends on a whole row, as a counter's (PIX-571), by the
+		# first row's height: the Town's eleven cut the ninth through its
+		# name (PIX-657). A page that holds every row keeps its room.
+		var gap := list.get_theme_constant("separation")
+		var step := (list.get_child(0) as Control).get_combined_minimum_size().y + gap
+		var window := LIST.size.y
+		if list.get_combined_minimum_size().y > window:
+			window = maxf(1.0, floorf((window + gap) / step)) * step - gap
+		scroll.custom_minimum_size.y = window
+		scroll.size.y = window
 		var top := 0
 		for index in selected:
-			top += int((list.get_child(index) as Control).get_combined_minimum_size().y) + list.get_theme_constant("separation")
+			top += int((list.get_child(index) as Control).get_combined_minimum_size().y) + gap
 		var tall := int((list.get_child(selected) as Control).get_combined_minimum_size().y)
-		scroll.scroll_vertical = clampi(scroll.scroll_vertical, top + tall - int(LIST.size.y), top)
+		scroll.scroll_vertical = clampi(scroll.scroll_vertical, top + tall - int(window), top)
 	_set_keys()
 
 

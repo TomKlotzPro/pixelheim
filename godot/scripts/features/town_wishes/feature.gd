@@ -74,7 +74,8 @@ func field_wishes(report: HarnessReport) -> String:
 		if hall != null:
 			var offered: PackedStringArray = []
 			for row: Dictionary in hall.rows:
-				if Town.work(String(row.get("project", ""))).has("wish"):
+				# Offered: not one funded, up TONIGHT (PIX-657).
+				if Town.work(String(row.get("project", ""))).has("wish") and not GameState.settlement.wishes.has(row["project"]):
 					offered.append(String(row["project"]))
 			return ",".join(offered) if not offered.is_empty() else "none"
 	var standing := Town.wishes_standing(GameState.settlement, Gathering.day_of(GameState.world.steps))

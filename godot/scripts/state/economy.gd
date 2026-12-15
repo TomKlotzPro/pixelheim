@@ -177,6 +177,11 @@ static func masterwork_open(smithing: int, bonus: int) -> bool:
 	return smithing >= int(rules["smithing"]) and bonus < int(rules["max"])
 
 
+## The most any piece is tempered, masterwork and all.
+static func masterwork_max() -> int:
+	return int(_data()["masterwork"]["max"])
+
+
 static func masterwork_cost(item_id: String, bonus: int, smithing: int) -> int:
 	var cap := forge_cap_for(smithing)
 	var base := forge_cost_for(item_id, maxi(0, cap - 1), smithing)

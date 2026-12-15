@@ -630,6 +630,18 @@ static func line_shows(text: String, fought: bool) -> bool:
 	return text != "" and not fought
 
 
+## The Next line looks again as a talk closes: a quest handed in or taken
+## moves it on with its plate (PIX-657: « Hand it in to Innkeeper Sela »
+## stood under « Quest complete » until the next look, up to half a second).
+func _ready() -> void:
+	GameState.dialogue_closed.connect(_talk_closed)
+
+
+func _talk_closed(_who: String) -> void:
+	if world != null and world.map != null:
+		look_again()
+
+
 ## Where the hero is headed, looked at again now: the active lead, and the
 ## main story's behind it while something else leads. On the Night of Ash a
 ## bucket in hand leads to the nearest fire, not back to the well (PIX-461).

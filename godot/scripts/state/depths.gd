@@ -558,6 +558,26 @@ static func floor_line(map_id: String) -> String:
 	return Text.t("%s, floor %d of %d") % [dungeon(entry["dungeon"])["name"], int(entry["number"]), count(entry["dungeon"])]
 
 
+## The stair's question down to deep floor `map_id`, the question first
+## and its finds after (PIX-657: it ended on the floor's label, « ...étage
+## 6 : trouvailles d'outre-monde II ? »): "Go down to floor 6 of the
+## Kings' Deep? (Eldritch II finds)".
+static func way_down(map_id: String) -> String:
+	var entry := floor_of(map_id)
+	return Text.t("Go down to floor {floor} of {place}? ({tier} finds)").format({
+		"place": Text.mid(Catalog.place_name(map_id)), "floor": entry["depth"], "tier": InventoryState.deep_name(int(entry["forged"]))})
+
+
+## A map's name over its page on the map: a deep floor's with its depth,
+## every floor of the Deep being one place by name (PIX-657: floor 1's page
+## said only « The Old Kings' Hoard », its way up's).
+static func page_title(map_id: String) -> String:
+	var entry := floor_of(map_id)
+	if entry.has("depth"):
+		return Text.t("%s, floor %d") % [Catalog.place_name(map_id), int(entry["depth"])]
+	return Catalog.place_name(map_id)
+
+
 ## How strong a floor's foes stand: the mean level of its packs' leaders,
 ## lifted with the floor (each floor's above the one over it).
 static func foe_level(map_id: String) -> float:

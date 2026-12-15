@@ -1117,8 +1117,13 @@ func test_a_digger_digs_in_and_comes_up_behind_the_hero() -> void:
 	for point in ring:
 		middle += point / ring.size()
 	assert_lt(middle.x, HERO_AT.x - 8.0, "behind them, the far side from where it dug")
+	# PIX-657: on the ground, under everyone: the digger's own child, it was
+	# drawn over the hero it ran under.
+	var mound: Sprite2D = digger.trick._mound
+	assert_eq(mound.get_parent(), _world, "the mound lies on the world's ground, not on the digger")
 	_run(digger, float(trick["tell"]) / 2.0)
 	assert_lt(digger.global_position.x, HERO_AT.x + 40.0, "its mound runs under them")
+	assert_eq(mound.global_position, digger.global_position, "and runs with it")
 	var hero_hp := GameState.hero.hp
 	await wait_seconds(float(trick["tell"]) + 0.1)
 	assert_eq(digger.trick.state, "landed", "up")
@@ -1127,6 +1132,7 @@ func test_a_digger_digs_in_and_comes_up_behind_the_hero() -> void:
 	assert_false(digger.faded)
 	assert_true(digger.sprite.visible)
 	assert_null(digger.trick._mound, "its mound gone")
+	assert_true(not is_instance_valid(mound) or mound.is_queued_for_deletion(), "from the ground too")
 	digger.take_hit(1, HERO_AT)
 	assert_eq(int(digger.fighter["hp"]), hp - 2, "up, a blow finds it")
 	assert_eq(digger.knock_left, 0.0, "and it stands its ground: the hero's turn, once they turn")
@@ -1181,7 +1187,7 @@ func test_reduced_motion_keeps_the_ring_and_the_mound_still() -> void:
 	_run(digger, float(Bestiary.trick("goblin_digger")["dig"]) + 0.3)
 	assert_eq(digger.trick.state, "under")
 	assert_eq(_marks().size(), 1, "the ring still tells it")
-	assert_eq(digger.trick._mound.position, Vector2.ZERO, "its mound runs, not bobbing")
+	assert_eq(digger.trick._mound.offset, Vector2(0, TrickBrainScript.MOUND_RISE), "its mound runs, not bobbing")
 	GameState.settings.reduce_motion = still
 
 

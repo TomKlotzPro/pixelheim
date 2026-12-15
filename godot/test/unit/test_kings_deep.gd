@@ -146,6 +146,10 @@ func test_every_five_floors_down_a_tier_deeper() -> void:
 	assert_gt(Depths.lift("vault_deep_40_6"), Depths.lift("vault_deep_40_5"), "and higher a tier down")
 	assert_eq(Depths.floor_line("vault_deep_40_6"), "The Kings' Deep, floor 6: Eldritch II finds")
 	assert_eq(Catalog.place_name("vault_deep_40_6"), "The Kings' Deep")
+	# PIX-657: the stair asks first and says the finds after; the map's page
+	# names the floor (floor 1's said only its way up's « The Old Kings' Hoard »).
+	assert_eq(Depths.way_down("vault_deep_40_6"), "Go down to floor 6 of the Kings' Deep? (Eldritch II finds)")
+	assert_eq([Depths.page_title("vault_deep_40_1"), Depths.page_title("vault_5")], ["The Kings' Deep, floor 1", "The Old Kings' Hoard"])
 
 
 func test_its_find_is_the_vaults_forged_at_its_tier_once_a_day() -> void:

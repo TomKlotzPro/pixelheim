@@ -125,7 +125,7 @@ func test_a_kill_floats_its_spoils_and_logs_only_the_rest() -> void:
 	assert_has(ids, "wolf_pelt", "what it carries")
 	assert_has(ids, "forest_herb", "what was foraged")
 	var lines: Array = won["lines"]
-	assert_has(lines, "Mastery: Beasts Slayer I. +5% damage against beasts.")
+	assert_has(lines, "Mastery: Beast Slayer I. +5% damage against beasts.")
 	for line: String in lines:
 		for said: String in ["defeated", "drops", "forage", "XP", "gold", "Wolf Pelt", "Forest Herb"]:
 			assert_false(line.contains(said), "%s is shown in the world, not said: %s" % [said, line])

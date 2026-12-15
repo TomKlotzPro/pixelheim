@@ -421,6 +421,15 @@ func test_what_rises_and_flies_is_drawn_over_the_tags() -> void:
 	assert_true(plain.get_children().any(func(part: Node) -> bool: return part is Polygon2D), "a flash for a shooter with no attack drawn")
 
 
+## PIX-657: « Interrompu ! »'s narrow space is a screen pixel at the
+## float's scale, lost in its outlines: a float has a word space there.
+func test_a_floats_narrow_space_is_a_word_space() -> void:
+	var fx := WorldFx.new()
+	add_child_autofree(fx)
+	fx.float_text("Interrompu !", Vector2(100, 60), Color.WHITE)
+	assert_eq((fx.get_child(0).get_meta("word") as Label).text, "Interrompu !")
+
+
 ## The number began behind the plate and stepped up a frame late: a blow
 ## landing after the frame's pass.
 func test_a_number_is_clear_of_the_tag_from_its_first_frame() -> void:

@@ -98,6 +98,7 @@ music | with fled or music: the track playing (PIX-251), ashnight while the Nigh
 newcomer | with newcomer: how far chapter 1 got (PIX-592) - slimes, the reed's cell with the hero's level and health as it was picked and the highest level of the foes in sight of it, herb, each quest handed in, fell
 next | the main quest's next step, by id, once the Night of Ash is over: shield (PIX-255)
 nextline | while a message's plate is up: the Next line under it, shown or faded: shown (PIX-571: a message took the line's place for 6 to 8 s)
+nextsays | the words of the Next line above the dock, as drawn now (PIX-657: « Hand it in to Innkeeper Sela » stood under « Quest complete » until the next E): Ask Sela the innkeeper for work - Pixelheim
 nightline | on the Night of Ash, in the village: the line above the dock, shown or faded, then fight while one is on: shown fight (PIX-507: it faded in the fights whose key it names)
 overflow | with overflow: pieces of an open screen running off the canvas (Solid Ground), or its words on the HUD's dock, clock or quill (PIX-346)
 paced | with cpu: cpu='s median frame in rounds of a fixed piece of work timed between the frames (PerfProbe.Pace), which the runner's speed doesn't move: 5.80 (PIX-445)

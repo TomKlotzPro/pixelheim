@@ -97,5 +97,5 @@ static func piece(level: int, roll: Callable) -> Dictionary:
 ## What it pays (`prize`, Spoils.legend_prize), as the notice says it.
 static func prize_line(prize: String) -> String:
 	if prize == PIECE:
-		return Text.t("a piece with a quirk")
+		return Text.t("an epic piece of gear with a quirk")
 	return Text.t("%s, a trophy for your shelf") % Text.mid(Catalog.item_name(prize))

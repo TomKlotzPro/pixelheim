@@ -151,7 +151,10 @@ func float_text(text: String, at: Vector2, color: Color, big := false) -> void:
 ## (PIX-484: on the sand path a gold "+10" read "+11", a "30" "31").
 func _floating(text: String, color: Color) -> Label:
 	var label := Label.new()
-	label.text = text
+	# French's narrow space before « ! » is a screen pixel at the float's
+	# scale, lost in the outlines either side (PIX-657: « Interrompu! »):
+	# here it is a word space wide.
+	label.text = text.replace(" ", " ")
 	var look := LabelSettings.new()
 	look.font = UiStyle.bold_font()
 	look.font_size = FLOAT_PX

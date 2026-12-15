@@ -279,9 +279,15 @@ class FakeDock extends HudDock:
 
 
 class FakeHud extends Hud:
+	## The hints whose lesson was learnt (hint_learnt).
+	var learnt: Array[String] = []
+
 	func _init() -> void:
 		dock = FakeDock.new()
 		add_child(dock)
+
+	func hint_learnt(seen_id: String) -> void:
+		learnt.append(seen_id)
 
 
 ## The pieces stand nowhere in the tree: the bare world frees them with
@@ -472,6 +478,7 @@ func test_a_roll_past_the_strike_clears_the_swing() -> void:
 	hero.dodge(Vector2.LEFT)
 	assert_true(hero.dodging, "the roll starts")
 	assert_eq((hero.world.stage as FakeStage).did, ["dodge"] as Array[String], "and the night's hounds beat hears of it (PIX-506)")
+	assert_eq((hero.world.hud as FakeHud).learnt, ["dodge"] as Array[String], "and the roll's hint is learnt: gone for good (PIX-657)")
 	assert_false(hero.attacking, "the swing is over")
 	assert_false(hero.casting, "a cast too")
 	assert_false(hero.striking, "it can't bite")

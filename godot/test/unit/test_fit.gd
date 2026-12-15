@@ -413,6 +413,27 @@ func test_the_halls_card_starts_on_the_chosen_work() -> void:
 	await get_tree().process_frame
 
 
+## PIX-657: at the Town the board's eleven rows ran past its window, the
+## last cut through its name: the window ends on a whole row.
+func test_the_halls_list_ends_on_a_whole_row() -> void:
+	var tier := GameState.settlement.town_tier
+	var projects := GameState.settlement.projects.duplicate()
+	GameState.settlement.town_tier = 3
+	GameState.settlement.projects.assign(Town.projects_through(3))
+	var screen: TownHallScreen = TownHallScreen.new()
+	add_child(screen)
+	await wait_process_frames(2)
+	var gap := screen.list.get_theme_constant("separation")
+	var step := (screen.list.get_child(0) as Control).size.y + gap
+	assert_gt(screen.rows.size() * step - gap, LedgerScreen.LIST.size.y, "more rows than the page holds")
+	assert_lt(screen.scroll.size.y, LedgerScreen.LIST.size.y)
+	assert_almost_eq(fposmod(screen.scroll.size.y + gap, step), 0.0, 0.5, "the window ends on a row's foot")
+	screen.close()
+	GameState.settlement.town_tier = tier
+	GameState.settlement.projects.assign(projects)
+	await get_tree().process_frame
+
+
 ## PIX-540: the age's perks read mid-sentence and keep their people's
 ## capitals (lower-cased whole, they said "odo pays", "hilda forges").
 func test_the_halls_perks_name_people_with_capitals() -> void:

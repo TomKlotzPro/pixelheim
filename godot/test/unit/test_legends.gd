@@ -97,7 +97,7 @@ func test_a_trophy_won_already_pays_a_piece() -> void:
 	assert_eq(state.pack.gear.size(), gear_before + 1, "slain again: a piece")
 	assert_eq(int(state.pack.items.get("last_biscuit", 0)), 0, "and no second trophy")
 	assert_eq(won["items"].map(func(item: Dictionary) -> String: return item["rarity"]), ["epic"], "what floats up is the piece")
-	assert_eq(Legends.prize_line(Legends.PIECE), "a piece with a quirk")
+	assert_eq(Legends.prize_line(Legends.PIECE), "an epic piece of gear with a quirk")
 
 
 ## Slain, its row goes under the wanted notices, heading the slain, for the
@@ -121,6 +121,26 @@ func test_a_slain_legend_heads_the_slain_on_the_board() -> void:
 	(board._rows()[0]["action"] as Callable).call()
 	assert_eq(MapScreen.asked.get("page", ""), Atlas.page_of("overworld"), "where: the map opens on its lair's page")
 	MapScreen.asked = asked
+
+
+## PIX-657: the journal's Bounties named the hunts alone: the board's
+## grudge and legend come first under it.
+func test_the_journal_names_the_boards_grudge_and_legend_first() -> void:
+	_kept = [GameState.world, GameState.progression, GameState.settlement]
+	GameState.world = state.world
+	GameState.progression = state.progression
+	GameState.settlement = state.settlement
+	assert_eq(JournalScreen._board_firsts(), "", "none: nothing said")
+	_beat_the_forest()
+	state.spoils.hold_grudge("forest_1", "slime", 20)
+	assert_eq(JournalScreen._board_firsts(), "On the bounty board: %s, who has your gold; Old Biscuit, this week's legend." % state.spoils.grudge()["name"])
+
+
+## PIX-657: the notice promised « a trophy for your shelf », and the card in
+## the pack said only what the thing was.
+func test_a_trophys_card_says_it_goes_on_the_shelf() -> void:
+	var pack: InventoryScreen = autofree(InventoryScreen.new())
+	assert_string_ends_with(pack._about({"kind": "item", "item_id": "last_biscuit"}), "Sela's pie. A trophy for the shelf at home. A legend, displayed with pride.")
 
 
 func test_a_piece_has_a_quirk_at_its_level() -> void:

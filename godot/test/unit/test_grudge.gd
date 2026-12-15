@@ -18,8 +18,12 @@ func before_each() -> void:
 
 func test_the_foe_that_felled_the_hero_keeps_the_toll() -> void:
 	var toll: int = state.spoils.death_toll()
+	var said: Array[String] = []
+	state.message.connect(func(line: String) -> void: said.append(line))
 	state.upkeep.wake_at_inn("forest", {"spawn": "forest_1", "kind": "slime"})
 	var held: Dictionary = state.spoils.grudge()
+	# PIX-657: named with its kind, which no fight had named.
+	assert_eq(said, ["You wake at the inn, %d gold lighter. %s the slime has it: see the bounty board." % [toll, held["name"]]] as Array[String])
 	assert_eq(state.pack.gold, 200 - toll, "the fall's toll paid")
 	assert_eq([held["spawn"], held["kind"], held["gold"]], ["forest_1", "slime", toll], "and kept by the slime")
 	assert_has(Grudge.rules()["names"], held["name"], "under a name off the list")
