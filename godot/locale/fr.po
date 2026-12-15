@@ -11597,6 +11597,26 @@ msgid "Behind the Hollow King's throne the bars on the old kings' own stair swin
 msgstr "Derrière le trône du Roi Creux, la grille de l'escalier des anciens rois s'ouvre : un chemin tout droit vers le haut, par la porte sous le sommet, jusqu'à l'air de la montagne."
 
 #: assets/data/depths.json
+msgid "Fafnyr, far above: \"More hoard under the hoard. That's the thing about hoards. They go all the way down.\""
+msgstr "Fafnyr, tout là-haut : « Encore du trésor sous le trésor. C'est ça, les trésors. Ça descend jusqu'en bas. »"
+
+#: assets/data/depths.json
+msgid "Fafnyr, far above: \"More stone kings. I rested my chin on kings for a hundred years. Pointy, kings.\""
+msgstr "Fafnyr, tout là-haut : « Encore des rois de pierre. J'ai posé le menton sur des rois pendant cent ans. C'est pointu, un roi. »"
+
+#: assets/data/depths.json
+msgid "Fafnyr, far above: \"Strongboxes. A strongbox is a corner with a lid on.\""
+msgstr "Fafnyr, tout là-haut : « Des coffres-forts. Un coffre-fort, c'est un coin avec un couvercle. »"
+
+#: assets/data/depths.json
+msgid "Fafnyr, far above: \"The armoury. A hundred years on swords, point up. We don't talk about the armoury.\""
+msgstr "Fafnyr, tout là-haut : « L'armurerie. Cent ans sur des épées, pointe en l'air. On ne parle pas de l'armurerie. »"
+
+#: assets/data/depths.json
+msgid "Fafnyr, far above: \"Tombs. Crowns have corners. Noses have corners. Kings are mostly corners.\""
+msgstr "Fafnyr, tout là-haut : « Des tombeaux. Les couronnes ont des coins. Les nez ont des coins. Un roi, c'est surtout des coins. »"
+
+#: assets/data/depths.json
 msgid "Greyhold's garrison, laid in rows under their own stone knights. Someone used to leave candles here. Nobody has for a long time."
 msgstr "La garnison de Greyhold, couchée en rangées sous ses propres chevaliers de pierre. Quelqu'un laissait des bougies ici, autrefois. Plus personne, depuis longtemps."
 
@@ -11607,6 +11627,10 @@ msgstr "Des rois de pierre, rang après rang, chacun la main tendue vers quelque
 #: assets/data/depths.json
 msgid "Rails buckled under a fall of rock, and a lever somebody pulled far too hard. From the rubble, a very small voice is shouting."
 msgstr "Des rails tordus sous un éboulement, et un levier que quelqu'un a tiré bien trop fort. Sous les gravats, une toute petite voix crie."
+
+#: assets/data/depths.json
+msgid "The Kings' Deep"
+msgstr "Les Profondeurs des rois"
 
 #: assets/data/depths.json
 msgid "The hoard: a hundred years of the old kings' gold, pressed flat in the shape of a very large dragon. He was right. It's all corners."
@@ -11643,6 +11667,10 @@ msgstr "Vers le pied de l'escalier de Liane"
 #: assets/data/depths.json
 msgid "Two stone kings keep the foot of the stair, their noses worn smooth. Something very large used to rest its chin on them."
 msgstr "Deux rois de pierre gardent le pied de l'escalier, le nez tout usé. Quelque chose de très grand y posait le menton."
+
+#: assets/data/depths.json
+msgid "Under the Hollow King's throne the gold slides off a stair going down. Far above, Fafnyr: \"Oh no. There's more.\""
+msgstr "Sous le trône du Roi Creux, l'or glisse et découvre un escalier qui descend. Tout là-haut, Fafnyr : « Oh non. Il y en a encore. »"
 
 #: assets/data/depths.json
 msgid "Up to Saltmere's beach"
@@ -22623,6 +22651,10 @@ msgstr "un cachet"
 #: scripts/state/depths.gd
 msgid "%s, floor %d of %d"
 msgstr "%s, étage %d sur %d"
+
+#: scripts/state/depths.gd
+msgid "{place}, floor {floor}: {tier} finds"
+msgstr "{place}, étage {floor} : trouvailles {tier}"
 
 #: scripts/state/economy.gd
 msgid "%s %d (%d/%d XP)"

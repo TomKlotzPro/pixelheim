@@ -110,6 +110,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.world.gathered_at = {"herb_1": 13}
 	game.world.fish_records = {"town_bridge": {"item": "bridge_trout", "size": 41}}
 	game.world.wayside = {"pip_frog": 12}
+	game.world.deepest = 7
 	game.play_seconds = 4321.7
 	var state: Dictionary = game.to_dict()
 	var doc := SaveCodec.to_file(state)
@@ -123,6 +124,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	assert_eq(doc["quests"]["named"], ["cinderjaw"])
 	assert_eq(doc["quests"]["deeds"], ["full_set"])
 	assert_eq(doc["playSeconds"], 4321)
+	assert_eq(doc["world"]["deepest"], 7, "the deepest floor of the Kings' Deep, all it leaves (PIX-643)")
 	assert_eq(doc["hero"]["skills"]["forgot"], ["skills", "training"], "what the shrine's keeper made the hero forget (PIX-331)")
 	assert_eq_deep(SaveCodec.from_file(SaveCodec.parse_json(SaveCodec.serialize(doc))), state)
 

@@ -41,9 +41,11 @@ static func skill_roots(role_id: String) -> Array:
 	return _data()["skillRoots"].get(role_id, [])
 
 
-## "The Ashenreach", "Pixelheim"...; interiors take their town's name.
+## "The Ashenreach", "Pixelheim"...; interiors take their town's name, and
+## a deep floor its dungeon's deep's (PIX-643: "The Kings' Deep").
 static func place_name(map_id: String) -> String:
-	return _data()["places"].get(map_id, map_id.capitalize())
+	var deep := Depths.deep_place(map_id)
+	return deep if deep != "" else _data()["places"].get(map_id, map_id.capitalize())
 
 
 ## {mapId, x, y, facing}: where new heroes wake (TOWN_SPAWN in shared.ts).

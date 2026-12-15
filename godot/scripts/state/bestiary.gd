@@ -271,8 +271,11 @@ static func region(region_id: String) -> Dictionary:
 	return _data()["regions"].get(region_id, {})
 
 
-## Visible spawn points on a map (SPAWNS).
+## Visible spawn points on a map (SPAWNS). A deep floor's (PIX-643) are in
+## its plan alone: a floor a day would never end the list.
 static func spawns_on(map_id: String) -> Array:
+	if Depths.below(map_id) > 0:
+		return Depths.plan(map_id)["spawns"]
 	return _data()["spawns"].filter(func(spawn: Dictionary) -> bool: return spawn["mapId"] == map_id)
 
 

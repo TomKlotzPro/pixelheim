@@ -11597,6 +11597,26 @@ msgid "Behind the Hollow King's throne the bars on the old kings' own stair swin
 msgstr ""
 
 #: assets/data/depths.json
+msgid "Fafnyr, far above: \"More hoard under the hoard. That's the thing about hoards. They go all the way down.\""
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Fafnyr, far above: \"More stone kings. I rested my chin on kings for a hundred years. Pointy, kings.\""
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Fafnyr, far above: \"Strongboxes. A strongbox is a corner with a lid on.\""
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Fafnyr, far above: \"The armoury. A hundred years on swords, point up. We don't talk about the armoury.\""
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Fafnyr, far above: \"Tombs. Crowns have corners. Noses have corners. Kings are mostly corners.\""
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Greyhold's garrison, laid in rows under their own stone knights. Someone used to leave candles here. Nobody has for a long time."
 msgstr ""
 
@@ -11606,6 +11626,10 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "Rails buckled under a fall of rock, and a lever somebody pulled far too hard. From the rubble, a very small voice is shouting."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The Kings' Deep"
 msgstr ""
 
 #: assets/data/depths.json
@@ -11642,6 +11666,10 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "Two stone kings keep the foot of the stair, their noses worn smooth. Something very large used to rest its chin on them."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Under the Hollow King's throne the gold slides off a stair going down. Far above, Fafnyr: \"Oh no. There's more.\""
 msgstr ""
 
 #: assets/data/depths.json
@@ -22622,6 +22650,10 @@ msgstr ""
 
 #: scripts/state/depths.gd
 msgid "%s, floor %d of %d"
+msgstr ""
+
+#: scripts/state/depths.gd
+msgid "{place}, floor {floor}: {tier} finds"
 msgstr ""
 
 #: scripts/state/economy.gd
