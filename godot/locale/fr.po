@@ -5821,6 +5821,10 @@ msgid "One source of truth for what you look like: the world, the battle, the in
 msgstr "Une seule source de vérité pour votre apparence : le monde, le combat, le mannequin de l'inventaire, le portrait de l'interface et la fiche de caractéristiques portent tous la même tenue"
 
 #: assets/data/changelog.json
+msgid "Only the deepest floor reached is kept, a day skipped costs nothing, and quench and masterwork have something to pay for again"
+msgstr "Seul l'étage le plus profond atteint est gardé, un jour sauté ne coûte rien, et tremper ou sublimer une pièce sert de nouveau à quelque chose"
+
+#: assets/data/changelog.json
 msgid "Open Book"
 msgstr "Livre ouvert"
 
@@ -6689,6 +6693,14 @@ msgid "Small Things"
 msgstr "Petites choses"
 
 #: assets/data/changelog.json
+msgid "Small Wishes"
+msgstr "Petits souhaits"
+
+#: assets/data/changelog.json
+msgid "Small builds between the ages: each age, three wishes from the townsfolk go up on the projects board, from Bram's fence to Pip's swing and a kennel the dog ignores, each built overnight with its owner's line and the village's gossip"
+msgstr "De petites constructions entre les âges : à chaque âge, trois souhaits des villageois s'affichent au tableau des projets, de la clôture de Bram à la balançoire de Pip et à une niche que le chien ignore, chacun bâti pendant la nuit avec la réplique de son propriétaire et les commérages du village"
+
+#: assets/data/changelog.json
 msgid "Small fixes: a villager you talk to from below is no longer hidden by the hero; Hale's order book stays shut until his letter comes; dropping something you wear is refused at once; a potion states its heal once, the computed one; a fall at the Ashes wakes you by Sela's tent, not the inn; « 0,5 % » with a comma in French; counts read « 3 × Roseau des marais »; the hero's default name is the same everywhere"
 msgstr "Petites corrections : un villageois à qui l'on parle par en dessous n'est plus caché par le héros ; le registre de Hale reste fermé jusqu'à l'arrivée de sa lettre ; jeter un objet porté est refusé tout de suite ; une potion n'annonce qu'une fois son soin, le vrai ; une chute aux Cendres vous réveille près de la tente de Sela, pas à l'auberge ; « 0,5 % » avec une virgule en français ; les quantités s'écrivent « 3 × Roseau des marais » ; le nom par défaut du héros est le même partout"
 
@@ -7491,6 +7503,10 @@ msgstr "Le Nageglace compte désormais comme un poisson frais partout où l'on e
 #: assets/data/changelog.json
 msgid "The JOURNAL (J) tracks every promise with progress bars and tells you who to see when it's ready"
 msgstr "Le JOURNAL (J) suit chaque promesse avec des barres de progression et vous dit qui aller voir quand elle est prête"
+
+#: assets/data/changelog.json
+msgid "The Kings' Deep: once the Hollow King is down, a stair under his throne leads to a new floor every day, a tier deeper every five floors, with Fafnyr's opinions about its corners"
+msgstr "Les Profondeurs des rois : une fois le Roi Creux vaincu, un escalier sous son trône mène chaque jour à un nouvel étage, un palier plus profond tous les cinq étages, avec les avis de Fafnyr sur ses recoins"
 
 #: assets/data/changelog.json
 msgid "The Landlord"
