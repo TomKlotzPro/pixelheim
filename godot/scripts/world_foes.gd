@@ -373,13 +373,15 @@ func _process(_delta: float) -> void:
 		var rect := (shown[index].level_tag as Control).get_global_rect()
 		# A named one's name under its tag is theirs too, what another's tag
 		# and a number keep off (PIX-614: the hero's 15 on the Seam Warden's);
-		# and its figure down to its feet, what another's tag keeps off
-		# (PIX-649: the goblin's "Lv 2" stood on Duchess).
+		# and its figure from its head to its feet, what another's tag keeps
+		# off (PIX-649: the goblin's "Lv 2" stood on Duchess), its words over
+		# it or stepped under its feet (EnemyDrawing.make_way).
 		var plate: Label = shown[index].drawing.name_plate
 		if plate != null and plate.visible:
 			rect = rect.merge(plate.get_global_rect())
 		rects.append(rect)
-		clears.append(rect.expand(shown[index].global_position) if plated(shown[index]) else rect)
+		var feet: Vector2 = shown[index].global_position
+		clears.append(rect.expand(feet).expand(feet + Vector2(0.0, shown[index].drawing.bar_at)) if plated(shown[index]) else rect)
 	var keep := Foes.apart(clears, TAG_MARGIN)
 	var reserved: Array[Rect2] = []
 	for index in kept.size():

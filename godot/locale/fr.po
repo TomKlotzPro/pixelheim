@@ -17406,7 +17406,7 @@ msgstr "Superbes. Vex va être insupportable avec ça. Gardez-en quelques-uns po
 
 #: assets/data/progression.json
 msgid "Magnificent. Roll on, friend. Roll on."
-msgstr "Magnifique. Roule, ma belle. Roule."
+msgstr "Magnifique. Roule, ma meule. Roule."
 
 #: assets/data/progression.json
 msgid "Magus"

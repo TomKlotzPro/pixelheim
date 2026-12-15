@@ -80,6 +80,19 @@ func test_the_cards_skill_power_counts_the_ranks_beyond_the_tree() -> void:
 	assert_eq(deeper["next"], "ATK 18 · skill power 26 · MP 26")
 
 
+## PIX-651: a heal's card reads what it restores, its blessings counted
+## (Blessed Hands' 25%), not a strike's skill power.
+func test_the_cards_skill_power_is_what_a_heal_restores() -> void:
+	var kit := _equipped("cleric", "apprentice_staff")
+	var hero: HeroState = kit[0]
+	var pack: InventoryState = kit[1]
+	hero.skill_nodes.assign(["cleric_mend", "cleric_blessed_hands"])
+	var mend: Dictionary = Skills.hero_skills(hero)[0]
+	var restores := roundi(Skills.skill_power(hero, pack, mend) * 1.25)
+	assert_eq(Skills.shown_power(hero, pack, mend), restores, "Mend's power and Blessed Hands' 25%")
+	assert_string_contains(Skills.info("intelligence", hero, pack)["now"], Text.t("skill power %d") % restores)
+
+
 func test_stat_points_buy_their_stat_and_its_pools() -> void:
 	var hero: HeroState = state.hero
 	hero.stat_points = 2

@@ -241,6 +241,32 @@ func test_a_legends_name_and_level_come_before_its_packs_tags() -> void:
 	assert_false(wolf.level_tag.visible or goblin.level_tag.visible, "and theirs wait")
 
 
+## PIX-649 at the ticket's own cell: the hero two cells north of Duchess,
+## walking down to her camp, stood where her « Lv 6 » and « Duchess » stand,
+## and both faded (PIX-469). A named foe's words step under its feet and
+## read there; its bar still makes way, and back over its head they go once
+## the hero has left.
+func test_a_legends_words_step_under_its_feet_for_the_hero() -> void:
+	var fighter := Bestiary.spawn("goblin", true, 5)
+	fighter.merge({"name": "Duchess", "legend": "duchess"})
+	var legend: Node = await _foe(Vector2(200, 200), fighter)
+	var plate: Label = legend.drawing.name_plate
+	var head: Array[Rect2] = [legend.level_tag.get_global_rect(), plate.get_global_rect()]
+	var north: Vector2 = legend.global_position + Vector2(0, -2.0 * TILE)
+	assert_true(head.any(func(words: Rect2) -> bool: return Foes.hero_under(words, north)), "the hero two cells north under her words")
+	for step in 3:
+		legend.make_way(north, 0.2)
+	for words: Control in [legend.level_tag, plate]:
+		assert_eq(words.modulate.a, 1.0, "read")
+		assert_gt(words.get_global_rect().position.y, legend.global_position.y, "under her feet")
+		assert_false(Foes.hero_under(words.get_global_rect(), north), "off the hero")
+	assert_eq(legend.drawing.health_bar.modulate.a, 0.0, "her bar makes way")
+	for step in 3:
+		legend.make_way(legend.global_position + Vector2(0, TILE), 0.2)
+	assert_eq([legend.level_tag.get_global_rect(), plate.get_global_rect()], head, "back over her head")
+	assert_eq(legend.drawing.health_bar.modulate.a, 1.0, "and her bar")
+
+
 ## PIX-614: beside the Seam Warden the hero's red 15 had no room over its
 ## tag and name within NUMBER_LIFT, was lifted that far all the same and
 ## stood on « The Seam Warden ». A number that can't clear the words over

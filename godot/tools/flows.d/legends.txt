@@ -14,9 +14,11 @@ legend-dealt | --map town --at 43,22 --hunted greymaw --legend none --day 7 --ke
 legend-dealt-fr | --map town --at 43,22 --hunted greymaw --legend none --day 7 --keys w,e --lang fr | open=bounty_screen legend=wanted:old_biscuit week:1 notice:LÉGENDE.: Vieux Biscuit / Le gobelin qui a mangé la tarte de Sela .* / Aux dernières nouvelles.: la Forêt murmurante\. / Abattez Vieux Biscuit pour le Dernier Biscuit, un trophée pour votre étagère\. / .* | town quest screen lang
 # Its home is marked on the map, its own mark apart from the hunts' lairs
 # and named in the legend (PIX-647: three purple squares, and the player
-# guessed which).
+# guessed which); in French, with the post roads' row too, the legend wraps
+# under the frame (its review: on one row it ran on under the waypoints).
 legend-mark | --map overworld --hunted greymaw --legend none worldmap --lang en | open=map_screen legend=wanted:old_biscuit week:0 .*marked:Old Biscuit | quest travel screen
-legend-mark-fr | --map overworld --hunted greymaw --legend none worldmap overflow --lang fr | open=map_screen legend=wanted:old_biscuit week:0 .*marked:Vieux Biscuit overflow=0 | quest travel screen lang
+legend-mark-fr | --map overworld --hunted greymaw --legend none --routes all worldmap overflow --lang fr | open=map_screen legend=wanted:old_biscuit week:0 .*marked:Vieux Biscuit overflow=0 | quest travel screen lang
+legend-mark-smug-fr | --map greyhold --hunted greymaw,hollow_captain --legend 0:old_biscuit:sergeant_smug --day 7 --routes all worldmap overflow --lang fr | open=map_screen legend=wanted:sergeant_smug week:1 .*marked:Sergent Suffisant overflow=0 | quest travel screen lang
 # It leads its pack at home, an elite at the hero's level under its name.
 legend-field | --map overworld --at 80,42 --hunted greymaw --legend none --level 6 --lang en | legend=wanted:old_biscuit week:0 stands:Old Biscuit:lv6:elite:named | combat field
 # Slain, it pays its trophy and the village hears of it; its fall is saved
@@ -34,6 +36,12 @@ legend-waits | --map town --at 43,22 --hunted greymaw --legend 0:old_biscuit:duc
 # and a slain one's row.
 fit-legend | --map town --at 43,22 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 large --keys w,e overflow --lang fr | open=bounty_screen overflow=0 | screen lang quest
 fit-legend-slain | --map town --at 43,22 --hunted greymaw --legend 0:old_biscuit:duchess large --keys w,e overflow --lang fr | open=bounty_screen overflow=0 | screen lang quest
+# Walking down to its camp, the hero two cells north of it stands where
+# its level and name stand over its head: they step under its feet, where
+# they read, and are back over it once the hero steps aside (PIX-649: they
+# faded, and the tags of its pack, kept off its words, with them).
+legend-words-under | --map overworld --at 72,50 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --lang en | nameplates=Duchess:Lv \d+:under | combat field
+legend-words-over | --map overworld --at 72,50 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --walk r,r,r --lang en | nameplates=Duchess:Lv \d+:over | combat field
 # Slain, Duchess pays an epic piece of the hero's level with a quirk.
 legend-piece | --map overworld --at 72,50 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --level 6 topple --lang en | legend=wanted:none week:1 fell:1:duchess:old_biscuit got:\w+:epic:\w+ deed:Duchess | combat quest
 # A legend that fells the hero keeps nothing, as a named monster doesn't.

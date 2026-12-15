@@ -62,7 +62,9 @@ var title: Label
 ## "2 / 6" beside the title, between the planks that turn the page.
 var pager: HBoxContainer
 var counter: Label
-var legend: HBoxContainer
+## What the marks mean, under the frame, wrapped to its width (PIX-647's
+## review: one row, it ran on under the waypoints in French).
+var legend: HFlowContainer
 var footer: Control
 ## Which keys the footer shows now: what's to choose, whether E travels and
 ## whether there are pages to turn.
@@ -129,6 +131,9 @@ func _open() -> void:
 	side.position = PAGE_AT + Vector2(MAP_BOX.x + 2 * UiStyle.INSET + UiStyle.GAP, 0)
 	side.custom_minimum_size = Vector2(LIST_BOX.x + 2 * UiStyle.INSET, 0)
 	side.add_theme_stylebox_override("panel", UiStyle.window(UiStyle.INSET))
+	# Nothing of the page under it (PIX-647's review: in French the legend's
+	# row ran on under it, « Objectif » and « Quête » gone, and overflow=0).
+	side.set_meta(Layout.CLEAR, true)
 	add_child(side)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 8)
@@ -186,8 +191,9 @@ func _open() -> void:
 	var indent := MarginContainer.new()
 	indent.add_theme_constant_override("margin_left", 8)
 	page_column.add_child(indent)
-	legend = HBoxContainer.new()
-	legend.add_theme_constant_override("separation", 12)
+	legend = HFlowContainer.new()
+	legend.add_theme_constant_override("h_separation", 12)
+	legend.add_theme_constant_override("v_separation", 4)
 	indent.add_child(legend)
 	pages = Atlas.pages(GameState.world.discovered, world.map.id)
 	page = Atlas.page_of(world.map.id)
@@ -475,9 +481,8 @@ func _fill_legend(home: bool) -> void:
 		marks.append([Painting.GOAL, "Goal", Swatch.FILLED])
 	if painting.story_cell() != Bearing.NOWHERE:
 		marks.append([Painting.GOAL, "Story", Swatch.HOLLOW])
-	# Each mark beside its word, the marks a little further apart: with the
-	# story's the row is one longer, and in French it still ends before the
-	# waypoints' panel.
+	# Each mark beside its word, the marks a little further apart, on as
+	# many rows under the frame as they take.
 	for mark: Array in marks:
 		var entry := HBoxContainer.new()
 		entry.add_theme_constant_override("separation", 8)

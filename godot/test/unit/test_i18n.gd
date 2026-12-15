@@ -215,7 +215,10 @@ func test_each_villager_keeps_one_voice_in_french() -> void:
 	Text.apply("fr")
 	# Ana's « toi » is to the dog.
 	var asides := ["Pas sur la route, toi"]
-	var tu := RegEx.create_from_string("(?i)(?<![\\pL'-])(tu|te|toi|ton|ta|tes)(?!\\pL)|(?<!\\pL)t'|-toi(?!\\pL)")
+	# « tu » and its kin (« s'est tu » is « se taire »), and a sentence that
+	# opens on a « tu » imperative with no pronoun (Bram's « Tiens » said to
+	# the hero beside his « vous »).
+	var tu := RegEx.create_from_string("(?i)(?<![\\pL'-])(?<!s'est )(tu|te|toi|ton|ta|tes)(?!\\pL)|(?<!\\pL)t'|-toi(?!\\pL)|(?<!\\pL)vas-y|(?:^|[.!?…:]\\s+)(tiens|regarde|dis|viens|écoute|attends)(?!\\pL)")
 	var vous := RegEx.create_from_string("(?i)(?<!\\pL)(vous|votre|vos)(?!\\pL)")
 	var quoted := RegEx.create_from_string("«[^»]*»")
 	var mixed: Array[String] = []

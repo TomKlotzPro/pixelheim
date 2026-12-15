@@ -920,6 +920,20 @@ func field_music() -> String:
 	return str(Sound.track) if world.foes.fled > 0 or HarnessFlags.given().has("music") else ""
 
 
+## Each named foe's level and name as the player reads them (PIX-649).
+func field_nameplates() -> String:
+	var out: PackedStringArray = []
+	for enemy: Enemy in world.get_tree().get_nodes_in_group("mobs"):
+		var plate := enemy.drawing.name_plate
+		if enemy.dying or plate == null:
+			continue
+		var tag := enemy.level_tag
+		var level := (tag.get_child(0) as Label).text if tag.visible and tag.modulate.a > 0.5 else "-"
+		var where := "faded" if plate.modulate.a <= 0.5 else ("under" if enemy.drawing.dropped > 0.0 else "over")
+		out.append("%s:%s:%s" % [plate.text, level, where])
+	return ",".join(out)
+
+
 func field_newcomer() -> String:
 	return noted("newcomer")
 

@@ -22,6 +22,9 @@ const MARK_CLEAR := 1.0
 const TAG_HEIGHT := 9.0
 ## How long the words over its head take to make way for the hero (make_way).
 const MAKE_WAY_S := 0.1
+## Where a named foe's level and name stand while they make way: their top
+## this far under its feet (make_way, PIX-649).
+const UNDER_FEET := 2.0
 const TAG_HALF_WIDTH := 10.0
 ## Between the level tag and an ailment's icon, and from one to the next.
 const AILMENT_GAP := 1.0
@@ -67,6 +70,11 @@ var bar_width := BAR_WIDTH
 var level_tag: PanelContainer
 ## A named foe's name over its head, or null.
 var name_plate: Label
+## How far under their place a named foe's level and name stand now: 0, or
+## under its feet while the hero stands under them (make_way, PIX-649).
+var dropped := 0.0
+## Its name's words' ink's middle from its box's left (Ink, PIX-268).
+var _plate_ink := 0.0
 ## An icon for each thing ailing it beside the tag (PIX-440), built at the
 ## first: a foe nothing ails has no nodes for it.
 var ailment_row: Node2D
@@ -149,7 +157,7 @@ func raise_bars() -> void:
 	# The one that keeps the hero's gold has a name too, and the coin (PIX-622);
 	# so has the week's legend (PIX-641).
 	if not foe.named.is_empty() or fighter.has("grudge") or fighter.has("legend"):
-		plate = _name_plate(bar_at - 1)
+		plate = _name_plate()
 		name_plate = plate
 		Lights.unshade(plate)
 		foe.add_child(plate)
@@ -192,7 +200,7 @@ func lift(height: float) -> void:
 
 ## Its level tag over its bar; a named foe's above its name, not over it.
 func _place_tag() -> void:
-	var above := bar_at - 0.5 - lifted - (name_plate.size.y * CameraRig.LABEL_SCALE if name_plate != null else 0.0)
+	var above := bar_at - 0.5 - lifted + dropped - (name_plate.size.y * CameraRig.LABEL_SCALE if name_plate != null else 0.0)
 	level_tag.position = Vector2(-level_tag.size.x * CameraRig.LABEL_SCALE / 2.0, above - level_tag.size.y * CameraRig.LABEL_SCALE)
 
 
@@ -241,19 +249,51 @@ func labels() -> Array[Rect2]:
 ## stands under the words (PIX-469: over every actor, the plate hid a hero
 ## in the cell above the foe, and the bar crossed them), fading out and back
 ## in a few frames: by its alpha, so what shows and hides each still does.
+## A named foe's level and name step down under its feet instead, fading
+## only if the hero stands under them there too (PIX-649: walking down to
+## Duchess's camp, her « Lv 6 » and « Duchess » faded, and the tags of her
+## pack, kept off her words, with them); its bar still fades.
 func make_way(hero: Vector2, delta: float) -> void:
 	if level_tag == null:
 		return
-	var under := Foes.hero_under(level_tag.get_global_rect(), hero) or (name_plate != null and Foes.hero_under(name_plate.get_global_rect(), hero))
+	var over := _words_on(hero, 0.0)
+	var under := over
+	if name_plate != null:
+		_step_down(UNDER_FEET - (level_tag.position.y - dropped) if over else 0.0)
+		under = _words_on(hero, dropped)
 	var alpha := move_toward(level_tag.modulate.a, 0.0 if under else 1.0, delta / MAKE_WAY_S)
-	for words: CanvasItem in [level_tag, name_plate, ailment_row, health_bar, health_bar_back]:
+	for words: CanvasItem in [level_tag, name_plate, ailment_row]:
 		if words != null:
 			words.modulate.a = alpha
+	var bar := move_toward(health_bar.modulate.a, 0.0 if over else 1.0, delta / MAKE_WAY_S)
+	health_bar.modulate.a = bar
+	health_bar_back.modulate.a = bar
 	# Its "!" too (PIX-515: a hound's sat on the hero's shoulder), by the
 	# alpha its own fade leaves alone.
 	for burst: Sprite2D in [mark, fright_mark.get_child(0) if fright_mark != null else null]:
 		if burst != null:
 			burst.self_modulate.a = 0.0 if burst.is_visible_in_tree() and Foes.hero_under(Rect2(burst.global_position, burst.texture.get_size()), hero) else 1.0
+
+
+## Whether the hero, feet at `hero`, stands under its level tag or name as
+## they'd stand `down` pixels under their place over its head.
+func _words_on(hero: Vector2, down: float) -> bool:
+	for words: Control in [level_tag, name_plate]:
+		if words != null:
+			var rect := words.get_global_rect()
+			rect.position.y += down - dropped
+			if Foes.hero_under(rect, hero):
+				return true
+	return false
+
+
+## A named foe's level and name `by` pixels under their place over its head.
+func _step_down(by: float) -> void:
+	if by == dropped:
+		return
+	dropped = by
+	_place_plate(name_plate)
+	_place_tag()
 
 
 ## The level its tag reads (PIX-340: in a fight a pack's one tag reads the
@@ -497,17 +537,22 @@ func _glint() -> void:
 
 ## A named monster's name over its head in the boss's red: the UI's type at
 ## CameraRig.LABEL_SCALE, so at play zoom one font pixel is one screen pixel.
-func _name_plate(lift: float) -> Label:
+func _name_plate() -> Label:
 	var plate := UiStyle.strong(foe.fighter["name"], 16, Color("ffb3a1"))
 	plate.add_theme_color_override("font_outline_color", Color(0.12, 0.04, 0.03))
 	plate.add_theme_constant_override("outline_size", 4)
 	plate.scale = Vector2.ONE * CameraRig.LABEL_SCALE
 	plate.z_index = 10
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# Its words' ink centred over the bar, not its box (PIX-268, Ink).
-	var words := Ink.of_text(plate.text, UiStyle.bold_font(), UiStyle.TEXT)
-	plate.resized.connect(func() -> void: plate.position = Vector2(-words.get_center().x * CameraRig.LABEL_SCALE, lift - plate.size.y * CameraRig.LABEL_SCALE))
+	_plate_ink = Ink.of_text(plate.text, UiStyle.bold_font(), UiStyle.TEXT).get_center().x
+	plate.resized.connect(_place_plate.bind(plate))
 	return plate
+
+
+## Its name's words' ink centred over the bar, not its box (PIX-268, Ink),
+## its foot just over the bar, or `dropped` under that.
+func _place_plate(plate: Label) -> void:
+	plate.position = Vector2(-_plate_ink * CameraRig.LABEL_SCALE, bar_at - 1.0 + dropped - plate.size.y * CameraRig.LABEL_SCALE)
 
 
 ## The danger mark in `tone` (Marks.alert: "danger", or "fright"), at the
@@ -557,7 +602,7 @@ func mark_foot() -> float:
 		return floorf(bar_at - MARK_CLEAR)
 	var tag_top := bar_at - TAG_HEIGHT
 	if level_tag != null and level_tag.size.y > 0.0:
-		tag_top = level_tag.position.y
+		tag_top = level_tag.position.y - dropped
 	return floorf(tag_top - MARK_CLEAR)
 
 
