@@ -9,7 +9,8 @@ const Hamlets := preload("res://test/unit/test_hamlet.gd")
 
 ## The town at `age` as MapView plans it: its houses (their cells roof,
 ## what they leave open grass), its props' feet covered, and its yards
-## laid: {map, kept, grown, built, planned}.
+## laid with every townsfolk's wish of its ages standing (PIX-642): {map,
+## kept, grown, built, planned}.
 static func _town(age: int) -> Dictionary:
 	var map := MapData.load_tiered("town", Town.projects_through(age), 1)
 	var built := PunyTown.plan(map.grid, Hamlet.house_style("town"))
@@ -24,8 +25,17 @@ static func _town(age: int) -> Dictionary:
 				map.covered[cell] = true
 	var kept := Hamlet.kept_on(map)
 	kept.merge(Yards.kept())
-	var grown := Yards.plan(map, built["pieces"], age)
+	var grown := Yards.plan(map, built["pieces"], age, false, wishes_through(age))
 	return {"map": map, "kept": kept, "grown": grown, "built": built, "planned": Hamlet.plan(map, kept, grown)}
+
+
+## Every townsfolk's wish of the ages up to `age` (PIX-642).
+static func wishes_through(age: int) -> Array[String]:
+	var out: Array[String] = []
+	for entry: Dictionary in Town.works():
+		if entry.has("wish") and int(entry["wish"]) <= age:
+			out.append(entry["id"])
+	return out
 
 
 func test_every_piece_stands_where_it_is_placed_at_every_age() -> void:

@@ -61,6 +61,7 @@
         "Grudges, debts, the wrong way to hold a sword. The quiet takes them off you. I'd tell you where it keeps them, but I've forgotten."
       ],
       "deedLines": {
+        "wish:wish_hessa_birds": "The sparrows have found their table. They squabble, they eat, they forget. I could learn a thing from them.",
         "grudge": "So {name} gave it back. Grudges I can take off you. That one you settled yourself, with interest.",
         "rank": "{title}. Hm. Titles are heavy. Come and sit when you want to put it down for a while.",
         "hunt": "Folk came up the hill to put down their fear of {beast}. Quite a pile. I'll sweep it out later.",
@@ -84,6 +85,7 @@
         "Stay on the roads if you value your ankles. The packs in the fields don't wait for introductions."
       ],
       "deedLines": {
+        "wish:wish_ana_kennel": "A kennel with a roof and a blanket, and the dog sleeps beside it. On the road side. Stay off the roads, dog.",
         "wayside:pip_frog": "You found Pip! He'd followed a frog halfway to the marsh. His mother's hidden his boots.",
         "wayside:granny_wolves": "You walked old Hennie past the woods? She's told the whole square she walked YOU.",
         "grudge": "{name} had a notice on the board and everything. Wanted, for your own purse! I'd frame it.",
@@ -111,6 +113,7 @@
         "Me? Climb the mountain? I have a perfectly good fence to lean on right here."
       ],
       "deedLines": {
+        "wish:wish_bram_fence": "A fence! A real one! Feel that rail - leaning height, that is. Years I've waited. I'll be here all morning.",
         "wayside:goblin_maps": "Bought a goblin's map, did you? I've three. Every one of them leads to my fence.",
         "wayside:knight_shadow": "A knight duelling his own shadow on the Reach, they say. I've fought mine. It leans on fences too.",
         "grudge": "You got your gold back off {name}? With half again? I got a cheese back off a wolf once. No interest. You did better.",
@@ -247,6 +250,9 @@
         "Pixelheim runs on two things: stubbornness and gold. The first we have. Bring the second to my ledger.",
         "Every coin you invest, the town wears. Come back and see."
       ],
+      "deedLines": {
+        "wish:wish_aldric_flag": "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told."
+      },
       "minTownTier": 0,
       "ashesLines": [
         "The hall stood. Stone does that. Everything else is cinders and stubbornness.",
@@ -267,6 +273,7 @@
         "A village that pays its own way - the mayor talks about you, you know."
       ],
       "deedLines": {
+        "wish:wish_mira_dye": "Blue to the elbows, and one red ear - don't ask. By winter the whole town will be wearing colours.",
         "wayside:bard_rhyme": "There's a ballad about you going round. I'm weaving it into a banner. It doesn't rhyme in wool either.",
         "outfit": "The whole {set}, every piece, and it fits! I'd take the hem up a finger. Don't tell whoever made it.",
         "hunt": "They say you felled {beast}. I'm weaving it into a banner. It's mostly teeth so far.",
@@ -297,6 +304,7 @@
         "New roofs going up everywhere. My grandson has a TRADE now. A trade!"
       ],
       "deedLines": {
+        "wish:wish_tomas_sundial": "In my day we told the time by the cows. This is better. Mostly. It does nothing at night. Lazy, if you ask me.",
         "wayside:stuck_cow": "A cow stopped the road, they say. In my day that was the news for a week. It still is.",
         "house": "Bought the old house, did you? The roof leaked over the bed in my day. Move the bed.",
         "house:improved": "{improvement}! In my day a house was four walls and a draught, and we said thank you. We didn't mean it.",
@@ -350,6 +358,7 @@
         "The cat looks at you, then at your boots, then away. You have been judged."
       ],
       "deedLines": {
+        "wish:wish_cat_box": "The cat is in its window box, on its cushion, in the sun. It looks at you as if it had always had one.",
         "catch": "The cat has heard about the fish. The cat sits by your pack, very politely, and does not blink.",
         "project": "The cat has already slept on {project}. It is the cat's now. You may visit.",
         "fall:marsh": "The cat sniffs your boots, smells the marsh, and walks off. Some things cannot be forgiven."
@@ -368,6 +377,7 @@
         "The dog leans its whole weight on your leg and sighs, very content."
       ],
       "deedLines": {
+        "wish:wish_ana_kennel": "The dog has inspected his kennel nose first, then lain down beside it. He likes to know it's there.",
         "wayside:sheep_loose": "The dog has heard about the sheep. He would like you to know he could have done it. He could not.",
         "house": "The dog walks you to your new door, sniffs the step, and sits on it. The house has a dog now. Sometimes.",
         "house:improved": "The dog has been round to see your {improvement}. It approves, and has left a hair on it as a seal.",
@@ -388,6 +398,7 @@
         "Are you the one who fights the monsters? I fight monsters too. Mostly the goose."
       ],
       "deedLines": {
+        "wish:wish_pip_swing": "My swing! I went so high I saw the goose's pond. The goose saw me too. It's coming. I'm staying up here.",
         "wayside:pip_frog": "The frog king lives in the reeds now. I visit. He pretends he doesn't know me. That's how kings are.",
         "grudge": "{name} had your gold and looked pleased about it, is that true? I'd have cried. Did {name} cry? Say {name} cried.",
         "catch": "{catch}, {size}! Is it bigger than the goose? Could it FIGHT the goose? ...Can I see it?",
@@ -414,6 +425,7 @@
         "Tag! You're it! ...You're not going to chase me, are you. Grown-ups never chase."
       ],
       "deedLines": {
+        "wish:wish_nell_bell": "I rang my bell eleven times this morning. Pip says nine. Pip can't count. Pip can't catch me either.",
         "wayside:sheep_loose": "Clover's back in the pasture. She ate the gate again. I'm not telling anyone. I'm telling you.",
         "outfit": "You match! All of it matches! Pip's socks don't even match each other.",
         "rank": "Pip says he's {title} too. He isn't. I checked. You have to do things first.",
@@ -1173,6 +1185,10 @@
     "hunt": [
       "They say you killed {beast}. I'll believe it when I see the head. ...Oh. That's the head.",
       "So {beast} is gone! My mother won't believe it. I barely believe it."
+    ],
+    "wish": [
+      "Have you seen {wish}? Up overnight. I heard hammering and thought it was the goose.",
+      "So that's {wish}, up overnight. I'd like a wish too. I'm still thinking. It'll be a big one."
     ]
   },
   "festivalBarker": {

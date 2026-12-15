@@ -1,0 +1,4 @@
+# The townsfolk's wishes' report fields (PIX-642): `field | says`, as the
+# core's (scripts/harness_report.txt), which they join after its head, by
+# name; each field's function is `field_<name>(report)` in feature.gd.
+wishes | while the town's ledger is open: the townsfolk's wishes it offers, by id, or none; otherwise each funded, by id: tonight (funded today), standing, or drawn (standing on the town drawn now), then :news while its standing is the hero's latest deed: wish_bram_fence:drawn:news (PIX-642)

@@ -91,6 +91,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.settlement.bard_song = true
 	game.settlement.projects.assign(["street_lamps"])
 	game.settlement.festival = {"until": 900, "age": 2, "won": false}
+	game.settlement.wishes = {"wish_bram_fence": 3}
 	game.settlement.investments = {"expansions": ["town_shop"], "savings": {"principal": 5, "earned": 1, "at": 2}, "tills": {"town_shop": {"gold": 1, "earned": 2, "at": 3}}, "venture": {"x": 1}, "keepsake": 9}
 	game.progression.story_seen.assign(["chapter_1", "ending_home"])
 	game.progression.prologue = 3

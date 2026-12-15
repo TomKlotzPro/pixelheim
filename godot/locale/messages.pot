@@ -12129,6 +12129,10 @@ msgid "A dragon on her chimney and Hilda's smiled twice this year. Twice! I've s
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "A fence! A real one! Feel that rail - leaning height, that is. Years I've waited. I'll be here all morning."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "A fountain by the square and clean water at last. Half my work was the water."
 msgstr ""
 
@@ -12146,6 +12150,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "A house of your own! I'll bring bread round. It's what you do. It'll be Sela's bread. I don't bake."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "A kennel with a roof and a blanket, and the dog sleeps beside it. On the road side. Stay off the roads, dog."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12282,6 +12290,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Blackiron's the best iron in the Reach and the worst place to dig it. Goblins in the upper shafts, something worse below."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Blue to the elbows, and one red ear - don't ask. By winter the whole town will be wearing colours."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12493,6 +12505,10 @@ msgid "Have you seen {project}? Of course you have - you paid for it."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Have you seen {wish}? Up overnight. I heard hammering and thought it was the goose."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Herbs, reeds, shards - I pay full price for reagents. The wilds are a garden if you survive them."
 msgstr ""
 
@@ -12538,6 +12554,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I played you and Pip played {beast}. He wouldn't fall down, so I sat on him."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I rang my bell eleven times this morning. Pip says nine. Pip can't count. Pip can't catch me either."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12598,6 +12618,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "If you go down, mind the crypt. And say a word for them, if you know one."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "In my day we told the time by the cows. This is better. Mostly. It does nothing at night. Lazy, if you ask me."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12741,6 +12765,10 @@ msgid "My lute back from the troll, and I follow you home."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "My swing! I went so high I saw the goose's pond. The goose saw me too. It's coming. I'm staying up here."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Nell"
 msgstr ""
 
@@ -12806,6 +12834,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "One lamp, fifty years. Forty lamps can't be harder."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12965,6 +12997,10 @@ msgid "Snikt writes letters now. To the inn lady. About biscuits. Spelling is im
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "So that's {wish}, up overnight. I'd like a wish too. I'm still thinking. It'll be a big one."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "So {beast} is gone! My mother won't believe it. I barely believe it."
 msgstr ""
 
@@ -13061,6 +13097,10 @@ msgid "The cat has heard about the fish. The cat sits by your pack, very politel
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The cat is in its window box, on its cushion, in the sun. It looks at you as if it had always had one."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The cat looks at you, then at your boots, then away. You have been judged."
 msgstr ""
 
@@ -13094,6 +13134,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "The dog has heard about the sheep. He would like you to know he could have done it. He could not."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The dog has inspected his kennel nose first, then lain down beside it. He likes to know it's there."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13206,6 +13250,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "The smugglers pick over every wreck on this beach. If anyone knows what the sea gave back of him, it's them."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The sparrows have found their table. They squabble, they eat, they forget. I could learn a thing from them."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -18901,6 +18949,10 @@ msgid "A heavy iron coffer, and a chest that glints when it's opened."
 msgstr ""
 
 #: assets/data/town.json
+msgid "A kennel for the dog"
+msgstr ""
+
+#: assets/data/town.json
 msgid "A long slate-roofed barn across the bridge, built to last."
 msgstr ""
 
@@ -18945,6 +18997,10 @@ msgid "A thatched cottage"
 msgstr ""
 
 #: assets/data/town.json
+msgid "A window box for the cat"
+msgstr ""
+
+#: assets/data/town.json
 msgid "A wooden bed and a wool blanket, off the floor at last."
 msgstr ""
 
@@ -18973,6 +19029,10 @@ msgid "An iron-banded chest by the barrel."
 msgstr ""
 
 #: assets/data/town.json
+msgid "Ana's wish: the dog sleeps across the road and folk trip over him. A kennel on the green, out of everyone's way."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Armoury"
 msgstr ""
 
@@ -18986,6 +19046,18 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Bookshelf"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Bram has leaned on the idea of a fence for years. Two rails of good log on the riverbank, at leaning height. He has measured."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Bram's fence"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Bram's fence goes up tonight on the riverbank. Bram has cleared his whole day to lean on it. It was already clear."
 msgstr ""
 
 #: assets/data/town.json
@@ -19173,11 +19245,39 @@ msgid "Mason Pell"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Mayor Aldric wants a flagpole by the hall. Pixelheim has no flag yet. He has drawn eleven."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Mend the river bridge"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Mira wants dye tubs by her corner, woad blue and madder red, so Pixelheim's wool comes in colours."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Mira's dye tubs"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Mira's dye tubs are filled tonight. By morning she'll be blue to the elbow, she says, and happy."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Mossy roofs on the river's bend. Builders whistle now."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Nell wants a bell on a post on the green, to ring when she wins at tag. She has asked for a loud one."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Nell's bell"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Nell's bell goes up tonight on the green. Pip says he'll ring it first. Nell says he won't."
 msgstr ""
 
 #: assets/data/town.json
@@ -19218,6 +19318,42 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Old Ferrol"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Old Hessa wants a bird table at the shrine's gate. The sparrows come up the hill to put things down too, she says."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Old Hessa's bird table"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Old Hessa's bird table goes up tonight at the shrine's gate. She has the crumbs ready. The sparrows have heard."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Old Tomas wants a sundial by Upper Street, so he can tell everyone exactly how late they are."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Old Tomas's sundial"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Old Tomas's sundial is set tonight. He'll be up at dawn to check it against the sun. Then the sun against it."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Pip wants a tree swing. No tree by the green will hold still for one, so: two posts, a beam, and a plank on ropes."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Pip's swing"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Pip's swing goes up tonight by the well. He has promised to go no higher than the goose. Nobody believes him."
 msgstr ""
 
 #: assets/data/town.json
@@ -19341,6 +19477,18 @@ msgid "The bells ring as you walk in. Pixelheim knows what fell on the mountain 
 msgstr ""
 
 #: assets/data/town.json
+msgid "The cat has asked, in its way, for a window box in the sun by the inn. Not for flowers. For the cat."
+msgstr ""
+
+#: assets/data/town.json
+msgid "The cat's window box goes up tonight. The cat has already chosen the window, and the cushion."
+msgstr ""
+
+#: assets/data/town.json
+msgid "The dog's kennel goes up tonight on the green. Ana has told the dog. The dog has said nothing."
+msgstr ""
+
+#: assets/data/town.json
 msgid "The dragon comes back - hold the square till dawn and set him free"
 msgstr ""
 
@@ -19374,6 +19522,14 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "The inn and the homes"
+msgstr ""
+
+#: assets/data/town.json
+msgid "The mayor's flagpole"
+msgstr ""
+
+#: assets/data/town.json
+msgid "The mayor's flagpole goes up tonight by the hall, flying flag number twelve. The council chose it while he was out."
 msgstr ""
 
 #: assets/data/town.json
@@ -19517,7 +19673,15 @@ msgid "rent rises: every till fills a tenth faster"
 msgstr ""
 
 #: assets/data/town.json
+msgid "the cat's window box"
+msgstr ""
+
+#: assets/data/town.json
 msgid "the cottage on the bend"
+msgstr ""
+
+#: assets/data/town.json
+msgid "the dog's kennel"
 msgstr ""
 
 #: assets/data/town.json
@@ -19530,6 +19694,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "the market stalls"
+msgstr ""
+
+#: assets/data/town.json
+msgid "the mayor's flagpole"
 msgstr ""
 
 #: assets/data/town.json
