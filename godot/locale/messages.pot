@@ -4441,6 +4441,10 @@ msgid "Goals to Chase"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Goblin diggers burrow under the ground and burst up in a ring marked behind you, and spearmen charge, golems rise from their rubble, mimics and smugglers snatch your gold"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Going out of the village or coming back in, you now pass under the gate's arch instead of seeming to walk along the top of the rampart, and Greyhold's gate works the same way"
 msgstr ""
 
@@ -5122,6 +5126,14 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Load-Bearing Walls"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Local Legends"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Local legends: each week the bounty board posts one named elite of ground you have beaten, lifted to your level, from Old Biscuit who ate Sela's pie to Duchess; its home is marked on the map, it never expires, and it pays a trophy or a piece with a quirk"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5918,6 +5930,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Options say under the rows what the chosen option does and what turning it off gives, and what each tab holds"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Orcs and turncoats rally: one roars and its pack bites harder until you strike the loud one"
 msgstr ""
 
 #: assets/data/changelog.json

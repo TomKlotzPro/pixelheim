@@ -4441,6 +4441,10 @@ msgid "Goals to Chase"
 msgstr "Des buts à poursuivre"
 
 #: assets/data/changelog.json
+msgid "Goblin diggers burrow under the ground and burst up in a ring marked behind you, and spearmen charge, golems rise from their rubble, mimics and smugglers snatch your gold"
+msgstr "Les gobelins terrassiers creusent sous terre et surgissent dans un cercle marqué derrière vous, et les lanciers chargent, les golems se relèvent de leurs gravats, les mimiques et les contrebandiers chipent votre or"
+
+#: assets/data/changelog.json
 msgid "Going out of the village or coming back in, you now pass under the gate's arch instead of seeming to walk along the top of the rampart, and Greyhold's gate works the same way"
 msgstr "En sortant du village ou en y revenant, vous passez désormais sous l'arche de la porte au lieu de sembler marcher sur le haut du rempart, et la porte de Greyhold fait de même"
 
@@ -5123,6 +5127,14 @@ msgstr "Habité"
 #: assets/data/changelog.json
 msgid "Load-Bearing Walls"
 msgstr "Murs porteurs"
+
+#: assets/data/changelog.json
+msgid "Local Legends"
+msgstr "Légendes locales"
+
+#: assets/data/changelog.json
+msgid "Local legends: each week the bounty board posts one named elite of ground you have beaten, lifted to your level, from Old Biscuit who ate Sela's pie to Duchess; its home is marked on the map, it never expires, and it pays a trophy or a piece with a quirk"
+msgstr "Légendes locales : chaque semaine, le tableau des primes affiche un élite nommé d'une terre déjà vaincue, élevé à votre niveau, de Vieux Biscuit qui a mangé la tarte de Sela à Duchesse ; son repaire est marqué sur la carte, il n'expire jamais, et il rapporte un trophée ou une pièce à particularité"
 
 #: assets/data/changelog.json
 msgid "Long Shadows"
@@ -5919,6 +5931,10 @@ msgstr "Les options de l'écran titre s'ouvrent de nouveau : elles s'ouvraient
 #: assets/data/changelog.json
 msgid "Options say under the rows what the chosen option does and what turning it off gives, and what each tab holds"
 msgstr "Les Options disent sous les lignes ce que fait le réglage choisi et ce que change sa désactivation, et ce que contient chaque onglet"
+
+#: assets/data/changelog.json
+msgid "Orcs and turncoats rally: one roars and its pack bites harder until you strike the loud one"
+msgstr "Les orques et les renégats se rallient : l'un rugit et sa bande mord plus fort jusqu'à ce que vous frappiez le braillard"
 
 #: assets/data/changelog.json
 msgid "Out of Sight"

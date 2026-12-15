@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.441.0",
+      "date": "2026-12-15",
+      "codename": "Local Legends",
+      "notes": [
+        "Local legends: each week the bounty board posts one named elite of ground you have beaten, lifted to your level, from Old Biscuit who ate Sela's pie to Duchess; its home is marked on the map, it never expires, and it pays a trophy or a piece with a quirk",
+        "Orcs and turncoats rally: one roars and its pack bites harder until you strike the loud one",
+        "Goblin diggers burrow under the ground and burst up in a ring marked behind you, and spearmen charge, golems rise from their rubble, mimics and smugglers snatch your gold"
+      ]
+    },
+    {
       "version": "0.440.0",
       "date": "2026-12-15",
       "codename": "Small Wishes",
