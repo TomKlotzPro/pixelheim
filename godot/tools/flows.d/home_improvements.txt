@@ -31,3 +31,5 @@ home-news-fr | --map town --improved hearth:2 --talk-to villager_bram --lang fr 
 # Odo's Home tab in both languages, a row chosen so its card speaks.
 fit-home | --map town_shop --improved bed:1 shop --tab 2 --keys s overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
 fit-home-en | --map town_shop --improved bed:1 shop --tab 2 --keys s overflow --lang en | open=shop_screen overflow=0 | screen lang trade
+# PIX-639: a counter's red line as big as its card with Large reading text, and still on it.
+fit-home-said-large | --map town_shop --improved bed:1 shop large --tab 2 --keys s,s,e overflow --lang fr | open=shop_screen overflow=0 | screen lang trade

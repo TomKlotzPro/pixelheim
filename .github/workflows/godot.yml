@@ -24,8 +24,9 @@ jobs:
     # runners differ about twice in speed, and on the slowest the job
     # took up to 17.9 minutes by 2026-11-09 (PIX-445), growing with the flows:
     # 20 would have stopped a healthy job soon. Raised to 40 on 2026-11-30:
-    # with 750 flows the flows step alone took 14 to 21 minutes.
-    timeout-minutes: 40
+    # with 750 flows the flows step alone took 14 to 21 minutes. Raised to
+    # 55 on 2026-12-15: 988 flows took 30 minutes on a slow runner.
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
 
@@ -166,9 +167,10 @@ jobs:
       # on the slowest runners), so a stall fails here, its "still running"
       # lines in the log, and the failed runs' output is kept below. 22 was
       # outgrown by 2026-11-30 (750 flows: 14 to 21 minutes, two healthy runs
-      # stopped at 22), so 30.
+      # stopped at 22), so 30. 45 since 2026-12-15 (988 flows: 30 minutes on a
+      # slow runner, v0.438 and v0.439 stopped at it).
       - name: Release flows
-        timeout-minutes: 30
+        timeout-minutes: 45
         run: |
           # Which machine (PIX-445): CI's runners differ in speed, and cpu= with them.
           grep -m1 "model name" /proc/cpuinfo

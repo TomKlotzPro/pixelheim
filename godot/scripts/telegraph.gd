@@ -41,8 +41,12 @@ static func mark(world: World, shape: PackedVector2Array, tell: float, strike: C
 	shown.add_child(edge)
 	# A warning reads in the dark as by day (PIX-221).
 	Lights.unshade(shown)
+	# Under the layer everyone stands in (PIX-639: at a fixed index it had
+	# come to stand over it as the world grew, and a boss's checker hid
+	# the hero).
 	world.add_child(shown)
-	world.move_child(shown, 3)
+	if world.actors != null and world.actors.get_parent() == world:
+		world.move_child(shown, world.actors.get_index())
 	if heard:
 		Sound.play("mark")
 	var pulse := shown.create_tween()

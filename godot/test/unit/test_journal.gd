@@ -165,6 +165,12 @@ func test_a_goal_of_one_is_counted_until_it_is_met() -> void:
 	lead = Bearing.of_quest(quest, state.progression, state.settlement, state.pack.items)
 	assert_eq(lead["progress"], "", "met, the line is the hand-in's and needs no 1/1")
 	assert_string_starts_with(String(lead["step"]), "Hand it in to")
+	# PIX-639: in hand, its word no longer says where to look for it.
+	var where := Quests.where(quest, Town.done_projects(state.settlement))
+	assert_string_contains(Journal._asked(quest, state.progression, state.settlement), where, "where to look, while it's to find")
+	assert_false(where in Journal._asked(quest, state.progression, state.settlement, true), "and no more once it's in hand")
+	var row: Dictionary = Journal.rows(state.progression, state.settlement, state.pack.items).filter(func(each: Dictionary) -> bool: return each["id"] == "odile_letters")[0]
+	assert_false(where in String(row["detail"]), "on its row's word")
 	# A letter carried to someone is a sentence, not a tally.
 	state.progression.quests["letter_wenna"] = {"progress": 0, "done": false}
 	lead = Bearing.of_quest(Quests.by_id("letter_wenna"), state.progression, state.settlement, state.pack.items)

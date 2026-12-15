@@ -47,6 +47,13 @@ var selected := -1
 ## the Ashenreach's).
 var pages: Array[String] = []
 var page := ""
+## The page the bounty board's « where » asked for (PIX-639: « Its lair is
+## marked on your map », and M opened on the village, the lair a page away),
+## and the map it was read on, by its MapData's instance id: the next
+## opening shows it, once, and only on that map (PIX-639's review: read,
+## then a walk to Saltmere or another save loaded, a late M opened on the
+## lair; each loads a map anew). {page, on}
+static var asked := {}
 var painting: Painting
 ## The map's frame over its legend.
 var page_column: VBoxContainer
@@ -185,6 +192,11 @@ func _open() -> void:
 	pages = Atlas.pages(GameState.world.discovered, world.map.id)
 	page = Atlas.page_of(world.map.id)
 	selected = Waypoints.first_on(usable, world.map.id)
+	var wanted: String = asked.get("page", "")
+	if asked.get("on", 0) == world.map.get_instance_id() and wanted in pages and wanted != page:
+		page = wanted
+		selected = Waypoints.first_on_page(usable, page)
+	asked = {}
 	_show()
 
 

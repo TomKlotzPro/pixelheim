@@ -950,7 +950,7 @@ func show_finds() -> void:
 ## A cell's field decor: a bush or a stump that blocks, a tuft flat on the
 ## ground, or a tree or a sheaf among the actors.
 func _add_field_decor(cell: Vector2i) -> void:
-	if bare.has(cell) or worked.has(cell):
+	if bare.has(cell) or worked.has(cell) or CampsLayer.by_fire(camps, cell):
 		return
 	var choice := Scatter.choice(data.grid, cell)
 	# Burnt rock grows dead trees, not pines; its boulders stay (PIX-308).
@@ -1032,7 +1032,8 @@ static func _still(motes: CPUParticles2D) -> CPUParticles2D:
 ## the camps and their stashes' cells, each shut gate's cells and pieces,
 ## each entrance's pieces and the cells it blocks, hides or keeps clear, the chests and
 ## pickups, the villagers' homes and the ways on; and what the Post's roads
-## put up, and where a waystation sets the hero down (PIX-322).
+## put up, and where a waystation sets the hero down (PIX-322); and the
+## cells beside and below a dressing piece in a clearing.
 func _bare_cells() -> Dictionary:
 	var out: Dictionary = (outdoor_props["drawn"] as Dictionary).duplicate()
 	var cells: Array = camps.keys() + CampsLayer.stash_cells(camps).keys() + data.portals.keys() + gate_hides.keys()
@@ -1051,6 +1052,11 @@ func _bare_cells() -> Dictionary:
 			cells.append(Vector2i(int(chest["x"]), int(chest["y"]) - 1))
 	for piece: Dictionary in hamlet["pieces"]:
 		cells.append_array(piece["cells"])
+		# A piece in a clearing (the City's fish cart, PIX-639) has no crown
+		# over it, as a camp's fire hasn't.
+		for cell: Vector2i in piece["cells"] if piece.get("clearing", false) else []:
+			for side: Vector2i in CampsLayer.FIRE_CLEARING:
+				cells.append(cell + side)
 	cells.append_array(routes["blocks"] + routes["open"])
 	# Wherever a wayside moment may stand, any day (PIX-625).
 	cells.append_array(WaysideMoments.spots_on(data.id))

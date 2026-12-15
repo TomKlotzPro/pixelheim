@@ -174,6 +174,26 @@ func test_the_ridge_by_blackiron_and_the_rivers_head_run_no_ruled_line() -> void
 		assert_eq(reach.tile_at(Vector2i(head, y)), "mountain", "the river ends on rock in row %d" % y)
 
 
+## PIX-637: the Reach's south rim began on one row from side to side, and
+## seen from the north a cliff shows only its lip: a pale line ruled the
+## screen's whole width over the wood by the Saltmere road. Its top steps
+## down a row and back, as the ridge's face by Blackiron's road wanders, on
+## one row for a marsh's edge at the most (the road's gap breaks it).
+func test_the_reachs_south_rim_runs_no_ruled_line() -> void:
+	var reach := MapData.load_by_id("overworld")
+	var longest := 0
+	var run := 0
+	var last := -1
+	for x in range(2, reach.size.x - 2):
+		var top := reach.size.y
+		while reach.tile_at(Vector2i(x, top - 1)) == "mountain":
+			top -= 1
+		run = run + 1 if top == last and top < reach.size.y else int(top < reach.size.y)
+		last = top
+		longest = maxi(longest, run)
+	assert_between(longest, 1, MARSH_EDGE, "the south rim's top")
+
+
 ## PIX-587: the river's west end, by the Mirefen, stopped on one straight
 ## bank four rows tall, a cut-off rectangle of water. It narrows on rock row
 ## by row as its head does, no two rows starting on one column.

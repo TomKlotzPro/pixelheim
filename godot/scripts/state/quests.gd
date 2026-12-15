@@ -159,11 +159,15 @@ static func pending_choice(giver: String, entries: Dictionary, items: Dictionary
 	return {}
 
 
-## What a giver says of a choice the hero made (PIX-192), "" if none.
-static func after_choice(giver: String, entries: Dictionary) -> String:
+## What a giver says of a choice the hero made (PIX-192), "" if none: from
+## the day after it was made (`today`, Gathering.day_of), since it tells
+## what came of it (PIX-639: Odile was off to see Bram, and at the next E,
+## that minute, they had been walking out for weeks).
+static func after_choice(giver: String, entries: Dictionary, today := -1) -> String:
 	for quest: Dictionary in for_giver(giver):
-		var chosen: String = entries.get(quest["id"], {}).get("choice", "")
-		if chosen != "":
+		var entry: Dictionary = entries.get(quest["id"], {})
+		var chosen: String = entry.get("choice", "")
+		if chosen != "" and int(entry.get("chosenOn", -1)) != today:
 			for option: Dictionary in quest["choice"]["options"]:
 				if option["id"] == chosen:
 					return option.get("after", "")

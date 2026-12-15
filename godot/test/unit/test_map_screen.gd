@@ -53,11 +53,31 @@ func _open(map_id: String) -> Array:
 	world.map = MapData.load_by_id(map_id)
 	add_child(world)
 	_worlds.append(world)
-	# Screens stand on the world, as world.open_screen puts them.
-	var screen: Node = MapScreen.new()
+	return [_open_on(world), world]
+
+
+## A map screen on `world`: screens stand on the world, as world.open_screen
+## puts them.
+func _open_on(world: World) -> MapScreen:
+	var screen := MapScreen.new()
 	screen.world = world
 	world.add_child(screen)
-	return [screen, world]
+	return screen
+
+
+## The City's board on `world` (its notices up without the relics), its
+## first notice's « where » asked: that notice.
+func _ask_where(world: World) -> Dictionary:
+	var tier := GameState.settlement.town_tier
+	GameState.settlement.town_tier = 4
+	var board := BountyScreen.new()
+	world.add_child(board)
+	GameState.settlement.town_tier = tier
+	assert_false(board.rows.is_empty(), "a notice up")
+	(board.rows[0]["action"] as Callable).call()
+	var entry := Hunts.named(String(board.rows[0]["named"]))
+	board.close()
+	return entry
 
 
 func _key(screen: Node, keycode: Key) -> void:
@@ -107,6 +127,41 @@ func test_in_town_the_map_opens_on_the_town_and_choosing_turns_the_page() -> voi
 	assert_true(screen.painting.holds("greyhold"), "Greyhold drawn on it")
 	assert_eq(screen.title.text, Catalog.place_name("overworld"))
 	screen.close()
+
+
+## PIX-639: the board said « Its lair is marked on your map », and M opened
+## on the village, the lair a page away: its « where » opens the map on it.
+func test_the_boards_where_opens_the_map_on_the_lairs_page() -> void:
+	var opened := _open("town")
+	var world: World = opened[1]
+	(opened[0] as MapScreen).close()
+	var entry := _ask_where(world)
+	var screen := _open_on(world)
+	assert_eq(screen.painting.map.id, Atlas.page_of(entry["mapId"]), "%s's page" % entry["name"])
+	screen.close()
+	screen = _open_on(world)
+	assert_eq(screen.painting.map.id, "town", "once: then where the hero stands")
+	screen.close()
+
+
+## PIX-639's review: the « where » was kept until the map next opened, so
+## M after a walk to Saltmere, or with another save loaded, turned to the
+## lair. It holds on the map it was read on alone: any map since, the town
+## come to again or loaded with a save, is loaded anew.
+func test_the_boards_where_holds_only_on_the_map_it_was_read_on() -> void:
+	var opened := _open("town")
+	var world: World = opened[1]
+	(opened[0] as MapScreen).close()
+	_ask_where(world)
+	world.map = MapData.load_by_id("town")
+	var screen := _open_on(world)
+	assert_eq(screen.painting.map.id, "town", "the town come to again: where the hero stands")
+	screen.close()
+	_ask_where(world)
+	screen = _open("town")[0]
+	assert_eq(screen.painting.map.id, "town", "another world, as a save loaded: where the hero stands")
+	screen.close()
+	assert_true(MapScreen.asked.is_empty(), "and the « where » goes with that opening")
 
 
 func test_e_shows_the_first_before_it_travels() -> void:

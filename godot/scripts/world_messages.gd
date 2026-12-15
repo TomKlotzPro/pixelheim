@@ -193,7 +193,11 @@ func log_now(line: String, holds := Callable()) -> void:
 ## A line about the map the hero stands on (a dungeon floor's name): gone
 ## with the map, showing or waiting (PIX-571: « The Greyhold Cellars, floor
 ## 1 of 3 » read on over the keep's hall, the hero back up the stair).
+## The map left's goes first: « floor 2 of 3 », of one shape with « floor 1
+## of 3 », folded into its entry, still showing, and its plate kept the old
+## words on floor 2 (PIX-639).
 func log_here(line: String) -> void:
+	_drop_past()
 	_log.add(line)["map"] = world.map.id
 	update()
 

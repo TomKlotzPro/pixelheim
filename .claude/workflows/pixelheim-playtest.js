@@ -111,7 +111,10 @@ if (focus) {
     `- Apply every check SKILL.md's "A focus run" lists, among them: trace a flag to every line that sets it; check a naming rule against every entry of its data; ` +
     `give quest presets that play can reach (\`--delivered\` for the giver's earlier quests); leave a motion finer than a look's grain to Tom unless its speed is given and the looks spaced; ` +
     `say where a \`fight\` foe's home is (the cell it was put on, beside the hero) when a point follows a foe home; give a preset that crosses each threshold a point asks about; ` +
-    `name every id in every line that uses it, with an \`--at\` facing the teller for \`--talk-to\`; and say where a quoted line shows (a talk, a question plate, the wake message).\n` +
+    `name every id in every line that uses it, with an \`--at\` facing the teller for \`--talk-to\`; say where a quoted line shows (a talk, a question plate, the wake message); ` +
+    `say what a number or bar a point shows counts; say when and where a marked move's blow lands (as the mark ends, on the whole mark); ` +
+    `trace each \`--deed\` id to its teller's deedLines in npcs.json and name every teller; give an open path's turns for a walk across a map; ` +
+    `end a preset's keys with \`wait:0.5\` after an E that opens a screen; and give every flow's preset for a point.\n` +
     `- Questions of taste (fair, fun, too long) stay summary verdicts, not findings.\n` +
     `- Keep each point where it was given. A point in \`all\` that fits only one or two players' pages moves to theirs (this run's players: ${chosen.join(', ')}).\n\n` +
     `The focus, as given (JSON):\n${JSON.stringify(focus, null, 1)}`,

@@ -180,6 +180,8 @@ func step_shop() -> void:
 	# A pack to sell (PIX-336): pelts, and junk - herbs past what crafting
 	# keeps, old boots (`--wear iron_sword` leaves the rusty one as junk).
 	GameState.pack.gold = 500
+	# Told, as every change of gold is, so the dock shows it (2026-12-14 playtest).
+	GameState.gold_changed.emit(GameState.pack.gold)
 	GameState.pack.items.merge({"wolf_pelt": 3, "forest_herb": 10, "old_boot": 2})
 	var screen := ShopScreen.new()
 	world.add_child(screen)
@@ -191,9 +193,13 @@ func step_shop() -> void:
 func step_home() -> void:
 	# Pair with `--map town_house`; `--mode storage|workbench|trophies|nook`.
 	GameState.settlement.house["owned"] = true
+	var mode: String = flags.value("--mode", "storage")
+	# The workbench fitted, as the shelf's E does: without it a craft is refused (trade.at_station).
+	if mode == "workbench":
+		GameState.settlement.house["workbench"] = true
 	GameState.pack.items.merge({"potion_hp": 4, "gem": 1})
 	var screen := preload("res://scripts/home_screen.gd").new()
-	screen.mode = flags.value("--mode", "storage")
+	screen.mode = mode
 	world.add_child(screen)
 	await h.get_tree().create_timer(0.3).timeout
 
@@ -276,6 +282,7 @@ func _pause_menu() -> void:
 ## `ledger` (town_hall_screen, bank_screen) with 20000g in hand.
 func _ledger(ledger: String) -> void:
 	GameState.pack.gold = 20000
+	GameState.gold_changed.emit(GameState.pack.gold)
 	# `--own town_shop,town_smith`: deeds held, four days of rent waiting (PIX-178).
 	if flags.has("--own"):
 		for map_id in flags.list("--own"):

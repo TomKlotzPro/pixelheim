@@ -183,6 +183,10 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	slices.add_each("kept_burnt_spread", ceili(burn_size.x * burn_size.y * AshLand.HELD_BACK / float(AshLand.SPREAD_A_SLICE)), func(_i: int) -> void:
 		burning.spread(AshLand.SPREAD_A_SLICE)
 		kept.burnt = burning.out)
+	# Its line with the green bent and frayed, once it has spread (PIX-636).
+	slices.add_each("kept_burnt_fray", 1, func(_i: int) -> void:
+		burning.bend()
+		burning.fray())
 	slices.add_each("kept_terrain", cell_slices, func(i: int) -> void: kept._terrain_rows(i * ROWS_A_SLICE))
 	slices.add_each("kept_ring", ring_slices, func(i: int) -> void: kept._ring_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add_each("kept_crowned", ring_slices, func(i: int) -> void: kept._crowned_rows(i * ROWS_A_SLICE - kept._ring))

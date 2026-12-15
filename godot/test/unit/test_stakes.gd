@@ -38,7 +38,9 @@ func test_each_answer_pays_its_own_way_and_is_remembered() -> void:
 	assert_eq(state.pack.gold, gold + 50)
 	assert_eq(int(state.pack.items.get("fenwicks_locket", 0)), 0, "the locket goes back to Fenwick")
 	assert_eq(state.progression.quests["fenwick_locket"]["choice"], "spare")
-	assert_string_contains(Quests.after_choice("greyhold_fenwick", state.progression.quests), "red cloaks got home")
+	var today := Gathering.day_of(state.world.steps)
+	assert_eq(Quests.after_choice("greyhold_fenwick", state.progression.quests, today), "", "not the day it was given (PIX-639)")
+	assert_string_contains(Quests.after_choice("greyhold_fenwick", state.progression.quests, today + 1), "red cloaks got home")
 	assert_eq(state.questing.choose("fenwick_locket", "turn_in"), "", "answered once")
 	assert_true(Quests.pending_choice("greyhold_fenwick", state.progression.quests, state.pack.items).is_empty())
 

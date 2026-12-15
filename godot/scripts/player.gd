@@ -288,7 +288,11 @@ func _physics_process(delta: float) -> void:
 ## their body's top two pixels over her body's foot, and they stopped dead
 ## against her in the corner the two make, the ground east of them open).
 ## The nearest step either side that frees the way, as Ways.past_corner
-## rounds a wall's.
+## rounds a wall's. Past that, back to the middle of the hero's own row (or
+## column) when that frees it (PIX-635: a villager's body reaches 6 px into
+## the row under them, Npc.BODY_FOOT, and a hero nudged up from that row's
+## middle met their side head on and stopped dead, Wat at the roadside and
+## Rook by his strongbox): its middle passes anyone a row off, by design.
 func _past_body(way: Vector2) -> Vector2:
 	var across := Vector2(absf(way.y), absf(way.x))
 	for over: int in range(1, CATCH + 1):
@@ -296,6 +300,9 @@ func _past_body(way: Vector2) -> Vector2:
 			var step := across * side * over
 			if not test_move(global_transform, step) and not test_move(global_transform.translated(step), way):
 				return step
+	var middle := (MapView.center(Packs.cell_of(position)) - position) * across
+	if middle != Vector2.ZERO and not test_move(global_transform, middle) and not test_move(global_transform.translated(middle), way):
+		return middle
 	return Vector2.ZERO
 
 

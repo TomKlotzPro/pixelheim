@@ -6,6 +6,8 @@ class_name ItemIcons
 ## - "medieval@<tile>": a tile of the Medieval Age atlas (food, furniture);
 ## - "drawn@lantern": the Tin Lantern, drawn in code in his palette
 ##   (LampArt.ICON, PIX-535: no icon of his reads as the lantern in hand);
+##   "drawn@letter", a sealed letter (HamletArt's sealed_letter, PIX-639:
+##   his papers read as a sack);
 ## - anything else: a file of his paid icon packs, which scripts/
 ##   fetch-private-art.sh copies from the private pixelheim-assets repo into
 ##   assets/puny/shade/ (git-ignored), "@c,r" picking a cell of a sheet.
@@ -135,6 +137,9 @@ static func _texture(src: String) -> Texture2D:
 		return _cache[src]
 	if src == "drawn@lantern":
 		_cache[src] = LampArt.icon()
+		return _cache[src]
+	if src == "drawn@letter":
+		_cache[src] = HamletArt.texture("sealed_letter")
 		return _cache[src]
 	var where := resolve(src)
 	var art: Texture2D = load(where["path"])

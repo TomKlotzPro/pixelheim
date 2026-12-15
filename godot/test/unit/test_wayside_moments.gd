@@ -44,6 +44,9 @@ func test_ten_moments_each_a_someone_two_answers_that_pay_a_little_and_an_after(
 		for option: Dictionary in options:
 			assert_lte(String(option["label"]).length(), 32, "%s: an answer fits its button" % id)
 			assert_lte(String(option["line"]).length(), 125, "%s: short: %s" % [id, option["line"]])
+			# A stamp's answer has its line for a book stamped there already
+			# (PIX-639: « let me stamp your book », and no stamp came).
+			assert_eq(option.has("stamped"), (option["reward"] as Dictionary).get("stamp", false), "%s:%s a line without the stamp" % [id, option["id"]])
 			var reward: Dictionary = option["reward"]
 			assert_true(reward.has("gold") or reward.has("xp") or reward.has("itemId") or reward.has("stamp"), "%s:%s pays something" % [id, option["id"]])
 			assert_lte(int(reward.get("gold", 0)), 15, "%s:%s a little gold" % [id, option["id"]])
