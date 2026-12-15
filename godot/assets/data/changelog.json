@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "0.443.0",
+      "date": "2026-12-15",
+      "codename": "Clear Streets",
+      "notes": [
+        "The festival's tents stand on the grass by the square instead of across the streets that lead into it, and the potted tree by the top corner stays on festival days"
+      ]
+    },
+    {
       "version": "0.442.0",
       "date": "2026-12-15",
       "codename": "Rough Edges",

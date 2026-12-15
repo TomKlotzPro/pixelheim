@@ -3393,6 +3393,10 @@ msgid "Clear Signs"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Clear Streets"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Clear View"
 msgstr ""
 
@@ -7922,6 +7926,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The farm animals have bodies now: the hero bumps into them instead of walking through, they never wander into him, and one he stands facing steps out of his way, even asleep, so none can ever shut him in"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The festival's tents stand on the grass by the square instead of across the streets that lead into it, and the potted tree by the top corner stays on festival days"
 msgstr ""
 
 #: assets/data/changelog.json

@@ -3393,6 +3393,10 @@ msgid "Clear Signs"
 msgstr "Signes clairs"
 
 #: assets/data/changelog.json
+msgid "Clear Streets"
+msgstr "Rues dégagées"
+
+#: assets/data/changelog.json
 msgid "Clear View"
 msgstr "Vue dégagée"
 
@@ -7923,6 +7927,10 @@ msgstr "Les vaincus gisent d'un seul tenant : un héros portant le casque d'un
 #: assets/data/changelog.json
 msgid "The farm animals have bodies now: the hero bumps into them instead of walking through, they never wander into him, and one he stands facing steps out of his way, even asleep, so none can ever shut him in"
 msgstr "Les animaux ont désormais un corps : le héros s'y heurte au lieu de passer au travers, ils ne viennent jamais se jeter dans ses jambes, et celui qu'il regarde en face s'écarte de son chemin, même endormi ; aucun ne peut donc l'enfermer"
+
+#: assets/data/changelog.json
+msgid "The festival's tents stand on the grass by the square instead of across the streets that lead into it, and the potted tree by the top corner stays on festival days"
+msgstr "Les tentes de la fête se dressent sur l'herbe près de la place au lieu de barrer les rues qui y mènent, et l'arbre en pot près du coin du haut reste les jours de fête"
 
 #: assets/data/changelog.json
 msgid "The festival's two tents stand whole at the square's top corners, a teal one and a red one, instead of roof gables cut off by the paving"
