@@ -80,7 +80,7 @@ var fled := 0
 var frightened_at := -100.0
 ## The tricks foes showed on this visit (PIX-489), each counted by what it
 ## did (split, dart, snatch, pile, rose, fade, shell; PIX-617: charge, swoop,
-## mend); the harness reports it.
+## mend; PIX-644: rally, hushed, burrow); the harness reports it.
 var tricks_shown := {}
 ## Whose turn it is to dart in (a pack of wolves takes turns, PIX-489), and
 ## when the next may start.

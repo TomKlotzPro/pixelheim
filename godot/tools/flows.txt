@@ -270,6 +270,24 @@ trick-hollow-guard | fight slay --foe hollow_guard --foe-distance 3 --wait 4 | m
 trick-charge | fight --foe yeti --wait 1.5 | tricks=charge:1 | combat
 trick-swoop | fight --foe wyvern --wait 2 | tricks=swoop:1 | combat
 trick-mend | fight --foe troll --foe-left 0.5 --wait 3 | tricks=mend:1 | combat
+# The last tricks (PIX-644). In a pack of orcs one waiting its turn roars
+# and the pack hits harder; felled one by one by a warrior of their level,
+# who stands, the loud one is struck in its turn and goes quiet (hushed).
+# Reduce motion keeps the roar, its arm held still. A goblin digger digs in
+# and bursts up behind the hero, with motion reduced too, and a warrior of
+# its level who swings at it once it is up fells it and stands. The
+# spearman charges, the golem felled and left alone pulls itself together,
+# the mimic's and the smuggler's bites snatch gold.
+trick-rally | fight pack --foe orc --wait 2.5 | tricks=rally:1 | combat
+trick-rally-still | fight pack still --foe orc --wait 2.5 | tricks=rally:1 | combat
+trick-rally-hushed | fight kill hurt pack --foe orc --role warrior --level 5 --wait 0.5 | map=town mobs=0 tricks=hushed:[1-9],rally:[1-9] | combat
+trick-burrow | fight --foe goblin_digger --wait 2.5 | tricks=burrow:1 | combat
+trick-burrow-still | fight still --foe goblin_digger --wait 2.5 | tricks=burrow:1 | combat
+trick-burrow-felled | fight kill hurt --foe goblin_digger --role warrior --level 5 --wait 0.5 | map=town mobs=0 tricks=burrow:[1-9] | combat
+trick-spear | fight --foe goblin_spear --wait 1.5 | tricks=charge:1 | combat
+trick-golem | fight slay --foe golem --foe-distance 3 --wait 4 | mobs=1 tricks=pile:1,rose:1 | combat
+trick-mimic | fight hurt --foe mimic --wait 3 | tricks=snatch:1 | combat
+trick-smuggler | fight hurt --foe pirate --wait 3 | tricks=snatch:1 | combat
 # A wolf keeps its wounds (PIX-493): struck to half its health from four
 # cells off, the hero rolls twice away from it, past its leash; ten seconds
 # on, hunting still or gone home, it is as hurt as the blow left it (it

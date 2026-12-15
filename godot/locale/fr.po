@@ -9857,6 +9857,10 @@ msgid "Cave Troll"
 msgstr "Troll des cavernes"
 
 #: assets/data/combat.json
+msgid "Charges spear first, thinks later. Dodge!"
+msgstr "Charge lance en avant, réfléchit après. Esquivez !"
+
+#: assets/data/combat.json
 msgid "Cinderjaw"
 msgstr "Mâchebraise"
 
@@ -9985,10 +9989,6 @@ msgid "Devotion"
 msgstr "Dévotion"
 
 #: assets/data/combat.json
-msgid "Digs for gold. Yours. Slay it for more."
-msgstr "Déterre de l'or : le vôtre. Tuez-le, il rend plus."
-
-#: assets/data/combat.json
 msgid "Dire Wolf"
 msgstr "Loup sanguinaire"
 
@@ -10011,6 +10011,10 @@ msgstr "Le doute se brise sur vous en premier. +5 DEF, inébranlable."
 #: assets/data/combat.json
 msgid "Drain Life"
 msgstr "Drain de vie"
+
+#: assets/data/combat.json
+msgid "Eats gold. Yours. Slay it for a refund."
+msgstr "Mange de l'or : le vôtre. Tuez-le, il rembourse."
 
 #: assets/data/combat.json
 msgid "Epidemics cite you. Attacks fester; kills feed the mind."
@@ -10581,6 +10585,14 @@ msgid "One opening is plenty. +15% crit for 1.5x damage."
 msgstr "Une ouverture suffit. +15 % de critique (dégâts x1,5)."
 
 #: assets/data/combat.json
+msgid "One roars, all hit harder. Shush it!"
+msgstr "L'un rugit, tous frappent plus fort. Faites-le taire !"
+
+#: assets/data/combat.json
+msgid "One shouts, all hit harder. Shush it!"
+msgstr "L'un crie, tous frappent plus fort. Faites-le taire !"
+
+#: assets/data/combat.json
 msgid "Oracle"
 msgstr "Oracle"
 
@@ -10695,6 +10707,10 @@ msgstr "Prédateur"
 #: assets/data/combat.json
 msgid "Providence"
 msgstr "Providence"
+
+#: assets/data/combat.json
+msgid "Pulls itself together. Hit the rubble."
+msgstr "Se ressaisit, pierre par pierre. Frappez les gravats."
 
 #: assets/data/combat.json
 msgid "Purifier"
@@ -10851,6 +10867,10 @@ msgstr "Brise-bouclier"
 #: assets/data/combat.json
 msgid "Shieldwall"
 msgstr "Mur de boucliers"
+
+#: assets/data/combat.json
+msgid "Shouts orders from the back. Shush it!"
+msgstr "Donne les ordres de loin. Faites-le taire !"
 
 #: assets/data/combat.json
 msgid "Sit. Let the kingdom defend itself."
@@ -11333,6 +11353,10 @@ msgid "Trickster"
 msgstr "Filou"
 
 #: assets/data/combat.json
+msgid "Tunnels behind you. Rude. Roll or turn."
+msgstr "Surgit dans votre dos. Malpoli. Roulez ou retournez-vous."
+
+#: assets/data/combat.json
 msgid "Turncoat"
 msgstr "Renégat"
 
@@ -11499,6 +11523,10 @@ msgstr "Votre roulade se recharge un tiers plus vite."
 #: assets/data/combat.json
 msgid "Your full weight behind a shield."
 msgstr "Tout votre poids derrière un bouclier."
+
+#: assets/data/combat.json
+msgid "Your gold, duty-free. Slay it for more."
+msgstr "Votre or, hors taxes. Tuez-le, il rend plus."
 
 #: assets/data/combat.json
 msgid "Your heals restore 25% more."
