@@ -22,7 +22,7 @@ const KINDS := {
 	"slime": "split", "wolf": "hitrun", "goblin": "snatch", "skeleton": "rise", "ghost": "fade", "crab": "shell",
 	"frost_wolf": "hitrun", "goblin_digger": "burrow", "cutthroat": "snatch", "hollow_guard": "rise", "boneknight": "rise",
 	"wendigo": "fade", "shade": "fade", "yeti": "charge", "frost_mammoth": "charge", "wyvern": "swoop", "imp": "swoop", "troll": "regrow",
-	"orc": "rally", "turncoat": "rally", "goblin_spear": "charge", "golem": "rise", "mimic": "snatch", "pirate": "snatch",
+	"orc": "rally", "turncoat": "rally", "turncoat_bowman": "rally", "goblin_spear": "charge", "golem": "rise", "mimic": "snatch", "pirate": "snatch",
 }
 const HERO_AT := Vector2(128, 128)
 const TICK := 1.0 / 60.0
@@ -924,7 +924,9 @@ func test_one_at_the_back_roars_and_its_pack_hits_harder() -> void:
 	loud.drawing.tick()
 	assert_false(loud.drawing.level_tag.visible, "its tag waits under it")
 	assert_eq(_bite(pressing.fighter), plain, "nothing yet: the roar is the tell")
-	await wait_physics_frames(2)
+	# Drawn frames, which a tween steps on: under load two physics ticks
+	# fell in one, and the digger's squash had not begun.
+	await wait_process_frames(3)
 	assert_ne(loud.sprite.scale, loud.rest_scale, "it rears up as it roars")
 	_run(loud, float(trick["tell"]) + TICK)
 	assert_eq(loud.trick.state, "loud")
@@ -1023,6 +1025,25 @@ func test_the_pack_hears_the_roar_out_and_a_shooter_shoots_on() -> void:
 	assert_false(bowman.fighter.has("rallied"), "its arrows no harder")
 
 
+## A bowman at the back shouts the blades round it on, its own arrows no
+## harder; bowmen alone have nobody to rally.
+func test_a_bowman_rallies_the_blades_and_never_its_own_arrows() -> void:
+	var trick: Dictionary = Bestiary.trick("turncoat_bowman")
+	var loud := _foe("turncoat_bowman", false, HERO_AT + Vector2(-56, 0))
+	var other := _foe("turncoat_bowman", false, HERO_AT + Vector2(0, -56))
+	_run(loud, 3.0)
+	assert_eq(loud.trick.state, "", "bowmen alone: nobody to rally")
+	var blade := _foe("turncoat")
+	(_world.foes as StubFoes).spots[blade] = HERO_AT + Vector2(float(Packs.rules()["ring"]["near"]), 0)
+	_run(loud, TICK)
+	assert_eq(loud.trick.state, "roar", "with a blade near, it shouts")
+	_run(loud, float(trick["tell"]) + TICK)
+	assert_eq(loud.trick.state, "loud")
+	assert_eq(float(blade.fighter.get("rallied", 1.0)), float(trick["power"]), "the blade hits harder")
+	assert_false(loud.fighter.has("rallied"), "its own arrows no harder")
+	assert_false(other.fighter.has("rallied"), "nor the other's")
+
+
 func test_a_stun_breaks_a_roar_and_the_pack_never_rallies() -> void:
 	var orcs := _orcs()
 	var loud: Node = orcs[1]
@@ -1042,7 +1063,7 @@ func test_reduced_motion_holds_the_flex_and_drops_the_rear() -> void:
 	GameState.settings.reduce_motion = true
 	var loud: Node = _orcs()[1]
 	_run(loud, 1.2 + TICK)
-	await wait_physics_frames(2)
+	await wait_process_frames(3)
 	assert_eq(loud.trick.state, "roar")
 	assert_false(loud.trick._flex.is_playing(), "the arm held still")
 	assert_eq(loud.trick._flex.frame, TrickBrainScript.FLEX_HELD, "on its flex")
@@ -1058,7 +1079,7 @@ func test_a_digger_digs_in_and_comes_up_behind_the_hero() -> void:
 	_run(digger, 0.8 + TICK)
 	assert_eq(digger.trick.state, "dig", "the tell: it digs in")
 	assert_eq(digger.mode, "cast")
-	await wait_physics_frames(2)
+	await wait_process_frames(3)
 	assert_lt(digger.sprite.scale.y, digger.rest_scale.y, "squashed into the ground")
 	var hp := int(digger.fighter["hp"])
 	digger.take_hit(1, HERO_AT)
@@ -1141,7 +1162,7 @@ func test_reduced_motion_keeps_the_ring_and_the_mound_still() -> void:
 	GameState.settings.reduce_motion = true
 	var digger := _foe("goblin_digger", false, HERO_AT + Vector2(48, 0))
 	_run(digger, 0.8 + TICK)
-	await wait_physics_frames(2)
+	await wait_process_frames(3)
 	assert_eq(digger.sprite.scale, digger.rest_scale, "no squash as it digs in")
 	_run(digger, float(Bestiary.trick("goblin_digger")["dig"]) + 0.3)
 	assert_eq(digger.trick.state, "under")

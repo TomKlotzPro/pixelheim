@@ -9,7 +9,7 @@
 * `--role warrior --level 8 --flags "fight --foe turncoat_bowman --foe-distance 3"`: a shooter;
 * `--role warrior --level 10 --flags "fight elite --foe orc"`: an elite, for its cleave.
 
-The trick foes' ids are their kinds' names: `--foe slime`, `wolf`, `goblin`, `skeleton`, `ghost`, `crab`, `orc`, `goblin_digger` (combat.json `tricks`), beside `pirate_gunner` and `turncoat_bowman`, which have none. A foe six or more levels below the hero runs from it (combat.json `packs.fleeLevels` 6; an elite counts two levels more) and fights only when cornered or struck. Read its "Lv N" at the first look. The wolves (Lv 4), the slimes, the crab (Lv 3) and the sea cave's skeletons run from a level-10 hero, so fight them at level 5.
+The trick foes' ids are their kinds' names: `--foe slime`, `wolf`, `goblin`, `skeleton`, `ghost`, `crab`, `orc`, `goblin_digger` (combat.json `tricks`), beside `pirate_gunner`, which has none. A foe six or more levels below the hero runs from it (combat.json `packs.fleeLevels` 6; an elite counts two levels more) and fights only when cornered or struck. Read its "Lv N" at the first look. The wolves (Lv 4), the slimes, the crab (Lv 3) and the sea cave's skeletons run from a level-10 hero, so fight them at level 5.
 
 The `fight` preset hands the fight over before its first swing (PIX-435): at the first look the foe is whole and where the flags put it, `--foe-distance 3` three cells off. Read `foes` at the first look: the first blow is yours. The `fight` foe stands at its kind's level wherever it stands (the orc 5, Old Greymaw 5; an elite orc counts as 7 when it weighs running, and Greymaw never runs): read its plate's "Lv N". A foe above your level is meant to be hard.
 

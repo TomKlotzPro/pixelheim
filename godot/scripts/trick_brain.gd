@@ -930,7 +930,9 @@ func _rally(delta: float) -> void:
 			# Its pack stops to hear it out, a bite or a shot told let go: the
 			# hero's moment to reach the loud one before the rally lands, and
 			# the bites the roar costs are what the rally gives back.
-			_rallied.append(enemy.get_instance_id())
+			# A loud bowman's own arrows no harder: it rallies the blades.
+			if enemy.shot.is_empty():
+				_rallied.append(enemy.get_instance_id())
 			for mate in _pack():
 				_rallied.append(mate.get_instance_id())
 				if mate.state == EnemyState.CHASE:
