@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "0.442.0",
+      "date": "2026-12-15",
+      "codename": "Rough Edges",
+      "notes": [
+        "The Reach's west and east rims are notched instead of running down the screen as straight cliff lips, by the Sunken Marsh, the Deepwood's road and the Ash below Greyhold"
+      ]
+    },
+    {
       "version": "0.441.0",
       "date": "2026-12-15",
       "codename": "Local Legends",

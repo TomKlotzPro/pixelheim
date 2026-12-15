@@ -6417,6 +6417,10 @@ msgid "Rooms by night are lit by their candles and hearths, the Kings' Vault kee
 msgstr "La nuit, les pièces sont éclairées par leurs bougies et leurs âtres, le Caveau des rois garde ses urnes et ses armures, et les flaques d'un orage montrent le ciel gris le jour"
 
 #: assets/data/changelog.json
+msgid "Rough Edges"
+msgstr "Bords irréguliers"
+
+#: assets/data/changelog.json
 msgid "Round the Corner"
 msgstr "Au coin du mur"
 
@@ -7695,6 +7699,10 @@ msgstr "Les marais de la Marche des Cendres, la fumée des cheminées, l'enseign
 #: assets/data/changelog.json
 msgid "The Reach's two marsh patches, by the road to the Mirefen and by the south road to Saltmere, are rounded blobs, no longer dark rectangles"
 msgstr "Les deux marécages de la Marche, près de la route des Marais de Fange et de la route du sud vers Saltmere, sont des taches arrondies et non plus des rectangles sombres"
+
+#: assets/data/changelog.json
+msgid "The Reach's west and east rims are notched instead of running down the screen as straight cliff lips, by the Sunken Marsh, the Deepwood's road and the Ash below Greyhold"
+msgstr "Les bords ouest et est de la Marche des Cendres sont échancrés au lieu de descendre l'écran en lèvres de falaise toutes droites, le long du Marais englouti, de la route des Bois-Profonds et de la cendre sous Greyhold"
 
 #: assets/data/changelog.json
 msgid "The Satchel"
