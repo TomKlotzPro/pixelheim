@@ -13097,7 +13097,7 @@ msgid "The cat has heard about the fish. The cat sits by your pack, very politel
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "The cat is in its window box, on its cushion, in the sun. It looks at you as if it had always had one."
+msgid "The cat has spent all morning in its window box, on its cushion, in the sun. It looks at you as if it had always had one."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -19529,7 +19529,7 @@ msgid "The mayor's flagpole"
 msgstr ""
 
 #: assets/data/town.json
-msgid "The mayor's flagpole goes up tonight by the hall, flying flag number twelve. The council chose it while he was out."
+msgid "The mayor's flagpole goes up tonight by the hall. The flag is a surprise. Mostly to the mayor."
 msgstr ""
 
 #: assets/data/town.json

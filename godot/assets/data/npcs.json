@@ -358,7 +358,7 @@
         "The cat looks at you, then at your boots, then away. You have been judged."
       ],
       "deedLines": {
-        "wish:wish_cat_box": "The cat is in its window box, on its cushion, in the sun. It looks at you as if it had always had one.",
+        "wish:wish_cat_box": "The cat has spent all morning in its window box, on its cushion, in the sun. It looks at you as if it had always had one.",
         "catch": "The cat has heard about the fish. The cat sits by your pack, very politely, and does not blink.",
         "project": "The cat has already slept on {project}. It is the cat's now. You may visit.",
         "fall:marsh": "The cat sniffs your boots, smells the marsh, and walks off. Some things cannot be forgiven."
