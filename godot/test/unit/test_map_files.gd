@@ -136,23 +136,24 @@ func test_every_pack_stands_on_open_ground_in_an_encounter_region() -> void:
 	assert_gt(seen.size(), 80, "every pack was looked at")
 
 
-## How far east of `from` the run of `tile` in row `y` of `map` ends.
-static func _run_ends(map: MapData, from: int, y: int, tile: String) -> int:
+## How far east of `from` the run of `tile` in row `y` of `map` ends (west
+## with `step` -1).
+static func _run_ends(map: MapData, from: int, y: int, tile: String, step := 1) -> int:
 	var x := from
 	while map.tile_at(Vector2i(x, y)) == tile:
-		x += 1
+		x += step
 	return x
 
 
 ## The longest run of rows in [top, bottom) whose `tile` ends on one column
 ## (rows where it doesn't begin at `from` break a run: a road through).
-static func _longest_face(map: MapData, from: int, top: int, bottom: int, tile: String) -> int:
+static func _longest_face(map: MapData, from: int, top: int, bottom: int, tile: String, step := 1) -> int:
 	var longest := 0
 	var run := 0
 	var last := -1
 	for y in range(top, bottom):
-		var face := _run_ends(map, from, y, tile)
-		run = run + 1 if face == last and face > from else int(face > from)
+		var face := _run_ends(map, from, y, tile, step)
+		run = run + 1 if face == last and face != from else int(face != from)
 		last = face
 		longest = maxi(longest, run)
 	return longest
@@ -179,7 +180,10 @@ func test_the_ridge_by_blackiron_and_the_rivers_head_run_no_ruled_line() -> void
 ## screen's whole width over the wood by the Saltmere road. Its top steps
 ## down a row and back, as the ridge's face by Blackiron's road wanders, on
 ## one row for a marsh's edge at the most (the road's gap breaks it).
-func test_the_reachs_south_rim_runs_no_ruled_line() -> void:
+## PIX-640: its west and east rims, two cells of rock down the map under the
+## north's mountains, were as ruled seen from inside; their edge steps in a
+## cell and back the same way (the roads' gaps break it).
+func test_the_reachs_rims_run_no_ruled_line() -> void:
 	var reach := MapData.load_by_id("overworld")
 	var longest := 0
 	var run := 0
@@ -192,6 +196,8 @@ func test_the_reachs_south_rim_runs_no_ruled_line() -> void:
 		last = top
 		longest = maxi(longest, run)
 	assert_between(longest, 1, MARSH_EDGE, "the south rim's top")
+	assert_between(_longest_face(reach, 0, 12, reach.size.y - 2, "mountain"), 1, MARSH_EDGE, "the west rim's edge")
+	assert_between(_longest_face(reach, reach.size.x - 1, 12, reach.size.y - 2, "mountain", -1), 1, MARSH_EDGE, "the east rim's edge")
 
 
 ## PIX-587: the river's west end, by the Mirefen, stopped on one straight

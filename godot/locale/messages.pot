@@ -6417,6 +6417,10 @@ msgid "Rooms by night are lit by their candles and hearths, the Kings' Vault kee
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Rough Edges"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Round the Corner"
 msgstr ""
 
@@ -7694,6 +7698,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The Reach's two marsh patches, by the road to the Mirefen and by the south road to Saltmere, are rounded blobs, no longer dark rectangles"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The Reach's west and east rims are notched instead of running down the screen as straight cliff lips, by the Sunken Marsh, the Deepwood's road and the Ash below Greyhold"
 msgstr ""
 
 #: assets/data/changelog.json
