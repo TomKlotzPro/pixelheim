@@ -1074,19 +1074,24 @@ func _folk() -> Array[Dictionary]:
 
 
 ## Field decor that blocks (Scatter.solid), kept off the cell the hero
-## arrives on, today's patches, the packs' homes, the villagers and the
-## cells left bare.
+## arrives on, today's patches, the packs' homes, the villagers, the
+## wayside moments' spots and the cells left bare.
 func _solid_scatter(data: MapData, arrival: Vector2i) -> Dictionary:
 	if not PunyTerrain.is_outdoor(data.grid):
 		return {}
 	var kept := {arrival: true}
 	for cell: Vector2i in patches:
 		kept[cell] = true
-	# A pack's home and the cells around it stay open for the pack.
+	# A pack's home and the cells around it stay open for the pack, and the
+	# cells around wherever a wayside moment's someone or prop may stand,
+	# any day (PIX-652: a stump on Pip's corner wedged a hero as Mirelle's).
+	var rings: Array[Vector2i] = WaysideMoments.spots_on(data.id)
 	for spawn: Dictionary in Bestiary.spawns_on(data.id):
+		rings.append(Vector2i(spawn["x"], spawn["y"]))
+	for at: Vector2i in rings:
 		for dy: int in [-1, 0, 1]:
 			for dx: int in [-1, 0, 1]:
-				kept[Vector2i(spawn["x"] + dx, spawn["y"] + dy)] = true
+				kept[at + Vector2i(dx, dy)] = true
 	# And every cell beside a villager, corners too (PIX-652: a stump on
 	# Mirelle's corner wedged a hero between her body and its foot, east and
 	# north shut), where they pace as well (Npcs.LOOP, a cell east and south).

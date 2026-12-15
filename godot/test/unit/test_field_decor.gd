@@ -178,7 +178,9 @@ func test_what_blocks_is_drawn_and_kept_off_arrivals_homes_and_pickups() -> void
 ## stepped up past her stood wedged between her body and its foot, east and
 ## north shut. Nothing that blocks grows on or beside a cell a villager
 ## stands on (their home, and their pacing square), corners too, on any map
-## in the open air at any age, the recruits where they wait and at home.
+## in the open air at any age, the recruits where they wait and at home;
+## nor beside wherever a wayside moment's someone or prop may stand, any
+## day (a stump on Pip's corner at 32,34 wedged a hero the same way).
 func test_nothing_that_blocks_grows_beside_a_villager_at_any_age() -> void:
 	var everyone: Array = Npcs.recruits().map(func(recruit: Dictionary) -> String: return recruit["id"])
 	var checked := 0
@@ -189,23 +191,27 @@ func test_nothing_that_blocks_grows_beside_a_villager_at_any_age() -> void:
 		for settlers: Array in [[], everyone]:
 			GameState.settlement.settlers.assign(settlers)
 			for data: MapData in _maps(true):
-				var folk := Npcs.on_map(data.id, tier, settlers, projects, Relics.gate_open(GameState.progression), Letters.tin_waits(GameState.progression))
-				if folk.is_empty():
+				# Who stands where: cell -> who.
+				var stands := {}
+				for npc: Dictionary in Npcs.on_map(data.id, tier, settlers, projects, Relics.gate_open(GameState.progression), Letters.tin_waits(GameState.progression)):
+					var paces: Array = Npcs.LOOP if npc.get("wander", false) else [Vector2i.ZERO]
+					for at: Vector2i in paces:
+						stands[Vector2i(int(npc["x"]), int(npc["y"])) + at] = npc["name"]
+				for spot: Vector2i in WaysideMoments.spots_on(data.id):
+					stands[spot] = "a wayside moment"
+				if stands.is_empty():
 					continue
 				if data.id == "town":
 					data = MapData.load_tiered("town", projects, 1)
 				var view := MapView.new(data, autofree(Node2D.new()))
 				view.plan(data.spawn)
-				for npc: Dictionary in folk:
-					var home := Vector2i(int(npc["x"]), int(npc["y"]))
-					var stands: Array = Npcs.LOOP if npc.get("wander", false) else [Vector2i.ZERO]
-					for at: Vector2i in stands:
-						for dy in range(-1, 2):
-							for dx in range(-1, 2):
-								var cell := home + at + Vector2i(dx, dy)
-								assert_false(view.solid_scatter.has(cell), "%s at age %d: a bush or stump at %s beside %s" % [data.id, tier, cell, npc["name"]])
+				for at: Vector2i in stands:
+					for dy in range(-1, 2):
+						for dx in range(-1, 2):
+							var cell := at + Vector2i(dx, dy)
+							assert_false(view.solid_scatter.has(cell), "%s at age %d: a bush or stump at %s beside %s" % [data.id, tier, cell, stands[at]])
 					checked += 1
-	assert_gt(checked, 100, "every villager in the open air, at every age")
+	assert_gt(checked, 100, "every villager and wayside spot in the open air, at every age")
 
 
 func test_the_town_grows_its_wheat_at_every_age() -> void:
