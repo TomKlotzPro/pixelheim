@@ -97,6 +97,11 @@ static func _taken(view: MapView) -> Dictionary:
 		out[cell] = "a prop"
 	for cell: Vector2i in view.camps:
 		out[cell] = "a camp"
+	# And the clearing round a camp's fire (PIX-639: no crown over it).
+	for cell: Vector2i in view.camps:
+		if view.camps[cell]["kind"] == "fire":
+			for side: Vector2i in CampsLayer.FIRE_CLEARING:
+				out[cell + side] = "a camp fire's clearing"
 	for gate: Dictionary in view.gates:
 		for cell: Vector2i in Gates.cells_of(gate):
 			out[cell] = "a shut gate"

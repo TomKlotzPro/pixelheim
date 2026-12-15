@@ -71,7 +71,9 @@ func _rows() -> Array[Dictionary]:
 			"enabled": true,
 			"label": held["name"],
 			"note": Text.coins(Grudge.paid(int(held["gold"]))),
-			"action": func() -> String: return Text.t("%s keeps to %s. Its lair is marked on your map.") % [held["name"], Grudge.where(held)],
+			"action": func() -> String:
+				_mark(String(Grudge.home(held).get("mapId", "")))
+				return Text.t("%s keeps to %s. Its lair is marked on your map.") % [held["name"], Grudge.where(held)],
 		})
 	for entry in Hunts.notices(GameState.questing.board_floors(), GameState.progression.hunted):
 		var slain: bool = entry["id"] in GameState.progression.hunted
@@ -81,9 +83,18 @@ func _rows() -> Array[Dictionary]:
 			"note": Text.t("SLAIN") if slain else Text.coins(int(entry["bounty"])),
 			"enabled": not slain,
 			"why": "Slain. Pixelheim still talks about it.",
-			"action": func() -> String: return Text.t("%s keeps to %s. Its lair is marked on your map.") % [entry["name"], entry["where"]],
+			"action": func() -> String:
+				_mark(String(entry["mapId"]))
+				return Text.t("%s keeps to %s. Its lair is marked on your map.") % [entry["name"], entry["where"]],
 		})
 	return out
+
+
+## M, next on the map the board is read on, opens on the page `map_id` is
+## drawn on (MapScreen.asked).
+func _mark(map_id: String) -> void:
+	var world := get_parent() as World
+	MapScreen.asked = {"page": Atlas.page_of(map_id), "on": world.map.get_instance_id() if world != null and world.map != null else 0}
 
 
 func _chosen() -> Dictionary:

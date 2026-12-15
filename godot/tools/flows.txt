@@ -371,6 +371,11 @@ tin-left | --map town --town-tier 0 talk --keys e,esc | open=none next=tin | tow
 # along its hem and on under her: its step left their body two pixels over
 # her body's foot, and they stopped dead in the corner the two make.
 tent-hem | --map town --town-tier 0 --at 45,29 --walk u,u,r,r,r | map=town cell=\(4[7-9], 28\) | town
+# PIX-635: pushed up against Rook's strongbox, the hero stood half a cell
+# into the reach of Rook's body beside it (a villager's runs 6 px into the
+# row under them) and walking east stopped dead at his side; they step back
+# to their row's middle and walk on under him.
+past-rook | --map saltmere --chose rook_captain:split --at 12,20 --walk u,r,r,r | map=saltmere cell=\(1[4-6], 20\) | town field
 # Messages show at their moment or not at all (PIX-608). A night's sleep
 # clears what was said before it: Sela's « Quest accepted », set back to
 # wait by the tent's question, stood on the plate again on waking, ahead of

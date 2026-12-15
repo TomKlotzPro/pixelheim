@@ -3,7 +3,7 @@
 **Goal:** play the game in French and find every word that's wrong. Cut-off or overflowing text, English left untranslated, mistakes, and typography that breaks the game's rules.
 
 **Start:** three sessions, each a fresh profile. Stop each before starting the next.
-1. `start --lang fr`: the title, Options, the opening scene, then hero creation, up to the first fight on the road. The captions move on by themselves (`SKILL.md`): read them by polling `wait:0.6`, and press no E in the opening.
+1. `start --lang fr`: the title, Options, the opening scene, then hero creation, up to the first fight on the road. The captions move on by themselves (`SKILL.md`): read them by polling `wait:0.6`, and press no E in the opening. The title keeps the row last chosen, so after Esc from Options press W to New Game before E.
 2. `start --lang fr --map town --at 11,8 --flags "--prologue 5"`, then `keys "w, e"`: Maren and the dawn's boxes. For the night's earlier steps, `--prologue 2` to `4` start on the square, a long walk away: add an `--at` beside that step's place (the caller on Upper Street, Sela's tent, the well and the burning homes). Then `start --lang fr --role warrior --map town`: the village's people by day.
 3. `start --lang fr --role warrior --map town_shop --flags shop`: a shop's goods.
 
@@ -13,11 +13,9 @@ Quote the words from `look`'s `text` and `hud` when they show them, so the quote
 
 ## Route
 
-Start with what 2026-12-04 left:
-- Iva and Wren in the world (the third run running). Their ids are settler_iva and settler_wren. `--settlers iva,wren` puts them at their homes: town 13,7 (Iva, standing still) and 38,4 (Wren, wandering). Before they settle they stand at mirefen 52,24 and overworld 54,40 (npcs.json `recruits`). Start with an `--at` beside them.
-- A plain « NIVEAU SUPÉRIEUR ». A level-1 hero needs 46 XP (hero_state.gd:40-41), and a wild slime pays about 2 (8 XP times combat.json `wildXpMult` 0.25), so take it from a hand-in: `start --lang fr --role warrior --map town --at 13,8 --flags "--settlers iva --delivered iva_reeds,iva_herbs --ready iva_fever --talk-to settler_iva"`, then read the talk with E. Iva's fever quest pays 65 XP (progression.json), enough for level 2.
-- Odile's letter. It lies on one cell at overworld 76,35, and is taken by walking onto it or, since v0.430, by E facing it (PIX-604; flows `side-odile-oak` and `side-odile-oak-e`): `start --lang fr --role warrior --map overworld --at 77,35 --flags "--seen maren_tin --taken odile_letters --follow odile_letters"`, then walk left.
-- A dungeon's floor 2 by map id (`players/explorer.md`), and the ledgers with « Texte de lecture agrandi ».
+Start with what 2026-12-14 left: the Night of Ash and the dawn (`--prologue 2` to `5`, as in session 2), a dungeon's floor 2 by map id (`players/explorer.md`), the mayor's ledger with « Texte de lecture agrandi », and « esquivé » and « Interrompu ! » (the third run running: roll into the foe, and Shield Slam on `bite`, as Check says).
+
+Maren's tin talk comes before her other lines: add `--seen maren_tin` for any of them.
 
 1. **The title and its menu**, then the options screen.
 2. **The opening scene**: New Game plays it before hero creation. Read every caption.
@@ -37,7 +35,7 @@ Start with what 2026-12-04 left:
 - **One voice**: the game's own words (menus, hints, items, quests) say « vous » to the player; a « tu » there is a finding. In a conversation a character may say « tu » (a child, an old friend, Bram), but one character should keep to one of the two.
 - **The game's names**: la Marche, Fernoir, la Porte-Givre, les Bois-Profonds. One place written two ways is a finding. A short form in a stats column (« o ») beside the full word in a sentence (« or ») is not a second spelling.
 - **Right as they are.** A title that opens on « La », « Le » or « Les » capitalises the noun after it (« La Course au fromage »). Hero creation's bars read « PV », « PM » or « EN », « FOR », « INT », « DEX », « DEF » (`Skills.resource_label` and create_screen.gd `STAT_TAGS`).
-- **The player is neutral**: « vous avez atteint », not « vous êtes arrivé ».
+- **The player is neutral** (no être plus a participle agreeing with « vous », release.md:7): « vous avez atteint », not « vous êtes arrivé ». A role's card describes the class, not the player.
 - **Typography**, the game's French house style (`.claude/skills/pixelheim-godot/release.md`). Report typography only against these rules: a form they don't name is not a finding.
   - a narrow no-break space before `: ; ! ?` and inside « » (U+202F; on screen it looks like a thin space, and the mark never starts a line);
   - « » for quotes, never " ";

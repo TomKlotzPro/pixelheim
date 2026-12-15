@@ -221,10 +221,68 @@ func _longest_run(kinds: Dictionary, a: String, b: String) -> int:
 	return longest
 
 
+## PIX-636: behind the mountain's gate the pines stood on a block in the
+## burnt rock, its west side ruled down six rows: the gate's door cools the
+## rock round it, and the hold-back wanders a line where two fronts meet,
+## not round one door. Burnt and green rock meet on three cells straight at
+## the most, as a meadow patch's side (AshLand.fray).
 func test_the_ash_meets_the_green_land_on_no_straight_line() -> void:
 	var kinds := _plane_ground()
 	assert_lte(_longest_run(kinds, "ash", "green"), LONGEST_EDGE, "the ash's edge wanders")
-	assert_lte(_longest_run(kinds, "burnt", "rock"), LONGEST_EDGE, "and burnt rock's edge with green rock, across a map's line too")
+	assert_lte(_longest_run(kinds, "burnt", "rock"), AshLand.STRAIGHT, "and burnt rock's edge with green rock, across a map's line too")
+
+
+## PIX-636: a lone door in a ridge over the ash cools a block of rock round
+## it; frayed, no side of it runs straight past three cells, and only green
+## rock is let go.
+func test_the_green_round_a_door_in_burnt_rock_is_frayed() -> void:
+	var rows: Array = []
+	for y in 9:
+		rows.append("MMMMMMMMMM" + ("=" if y >= 6 else "M") + "MMMMMMMMMM")
+	rows.append("aaaaaaaaaa=aaaaaaaaaa")
+	var grid := _grid(rows)
+	var size := Vector2i(21, 10)
+	var regions := {}
+	for x in size.x:
+		regions[Vector2i(x, 9)] = "ash"
+	var burnt := AshLand.burnt(grid, size, regions)
+	var kinds := {}
+	for cell: Vector2i in grid:
+		if grid[cell] == "mountain":
+			kinds[cell] = "burnt" if burnt.has(cell) else "rock"
+	assert_true(kinds.values().has("rock"), "the door keeps some rock green")
+	assert_lte(_longest_run(kinds, "burnt", "rock"), AshLand.STRAIGHT, "and its sides wander")
+
+
+## PIX-636's review: bend and fray burnt rock beside the Mirefen's open
+## green and grew two flat lime lawns by the mountain's gatehouse (green
+## rock no pine stands on). On every map of the plane, each cell they turn
+## has rock on all four sides (a ridge by green land doesn't burn), and
+## each cell they turn green is crowned by a pine (KeptGround's crown).
+func test_the_line_bends_only_inside_the_rock() -> void:
+	var rock := func(grid: Dictionary, cell: Vector2i) -> bool:
+		for step: Vector2i in [Vector2i.ZERO, Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
+			if grid.get(cell + step, "") != "mountain":
+				return false
+		return true
+	for map_id: String in ReachPlane.maps():
+		var map := MapData.load_by_id(map_id)
+		var burning := AshLand.Burning.new(map.grid, map.size, map.regions, map_id)
+		burning.rows(-burning.across, map.size.y + burning.across)
+		while not burning.spread(AshLand.SPREAD_A_SLICE):
+			pass
+		var spread: Dictionary = burning.out.duplicate()
+		burning.bend()
+		burning.fray()
+		for cell: Vector2i in map.grid:
+			if spread.has(cell) == burning.out.has(cell):
+				continue
+			assert_true(rock.call(map.grid, cell), "%s %s turned, rock all round" % [map_id, cell])
+			if spread.has(cell):
+				var deep := true
+				for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
+					deep = deep and rock.call(map.grid, cell + side)
+				assert_true(PunyTerrain.crown_kept(ReachPlane.origin(map_id) + cell, deep), "%s %s grown green under a pine" % [map_id, cell])
 
 
 ## PIX-602: each map's burn stopped at its own edge. The Reach's rock burnt

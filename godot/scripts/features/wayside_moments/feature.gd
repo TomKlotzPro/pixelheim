@@ -47,7 +47,8 @@ func interact(world: World, _cell: Vector2i) -> bool:
 	box.choices = options.map(func(option: Dictionary) -> String:
 		var reward: Dictionary = option["reward"]
 		return Text.t("%s (%s)") % [option["label"], Choices.pay(reward.merged({"stamp": false}, true) if stamped else reward)])
-	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
+	# And no stamp said where none comes (PIX-639: Ivo stamped nothing).
+	box.replies = options.map(func(option: Dictionary) -> String: return String(option.get("stamped", option["line"]) if stamped else option["line"]))
 	box.on_choice = func(index: int) -> void:
 		var plate := GameState.questing.wayside(id, String(options[index]["id"]), String(npc["mapId"]))
 		if plate != "":

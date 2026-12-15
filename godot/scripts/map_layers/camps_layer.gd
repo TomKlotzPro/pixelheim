@@ -29,6 +29,9 @@ const CAMP_LIGHT := 72.0
 ## How many of a camp's fire's coals breathe (shaders/fire_coals.gdshader):
 ## its bed is a few pixels, a burning house's floor a few cells.
 const CAMP_COALS := 0.6
+## The cells round a camp's fire that grow no field decor (by_fire): those
+## whose tree's crown would rise over it, beside and below.
+const FIRE_CLEARING := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i(-1, 1), Vector2i.DOWN, Vector2i(1, 1)]
 ## The pack's own square (its home and the cells beside it), and how far
 ## from its home a camp's pieces lie (Gathering.CAMP_REACH keeps the wild
 ## patches further off).
@@ -319,6 +322,9 @@ static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
 				if stood.has(cell + step):
 					return false
 			return not by_water(map, cell) and clear.call(cell)
+		# And a fire off a ridge's rim (by_rim).
+		var hearth := func(cell: Vector2i) -> bool:
+			return not by_rim(map, cell) and spare.call(cell)
 		var beds: Array[Vector2i] = []
 		for offset: Vector2i in BEDROLL_AT:
 			beds.append(tent + offset)
@@ -345,7 +351,7 @@ static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
 		var aside := func(cell: Vector2i) -> bool:
 			return (cell.x < tent.x or cell.x > tent.x + 1) and _apart(cell, tent) in [2, 3] \
 					and (bed.x < 0 or maxi(absi(cell.x - bed.x), absi(cell.y - bed.y)) >= 2) \
-					and alone.call(cell, mine, true) and spare.call(cell) and (log_by.call(cell) as Vector2i).x >= 0
+					and alone.call(cell, mine, true) and hearth.call(cell) and (log_by.call(cell) as Vector2i).x >= 0
 		var fire := _first(spots, func(cell: Vector2i) -> bool: return cell.y > tent.y and aside.call(cell))
 		laid["rank"] = FIRE_BEFORE
 		if fire.x < 0:
@@ -353,10 +359,10 @@ static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
 			fire = _first(spots, func(cell: Vector2i) -> bool: return cell.y <= tent.y and aside.call(cell))
 			laid["rank"] = FIRE_ASIDE
 		if fire.x < 0:
-			fire = _first(ring, func(cell: Vector2i) -> bool: return _apart(cell, tent) == 2 and spare.call(cell))
+			fire = _first(ring, func(cell: Vector2i) -> bool: return _apart(cell, tent) == 2 and hearth.call(cell))
 			laid["rank"] = FIRE_CLEAR
 		if fire.x < 0:
-			fire = _first(ring, func(cell: Vector2i) -> bool: return _apart(cell, tent) <= 2 and spare.call(cell))
+			fire = _first(ring, func(cell: Vector2i) -> bool: return _apart(cell, tent) <= 2 and hearth.call(cell))
 			laid["rank"] = FIRE_BY
 		if fire.x >= 0:
 			laid["fire"] = fire
@@ -434,6 +440,26 @@ static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
 static func by_water(map: MapData, cell: Vector2i) -> bool:
 	for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN]:
 		if PunyTerrain.is_wet(map.tile_at(cell + step)):
+			return true
+	return false
+
+
+## Whether a ridge or a plateau (a mountain cell) stands beside or below
+## `cell` on `map`: its raised rim is drawn up over those sides of the cell
+## (PIX-639: Blackiron's diggers' fire lay on the plateau's lip).
+static func by_rim(map: MapData, cell: Vector2i) -> bool:
+	for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN, Vector2i(-1, 1), Vector2i(1, 1)]:
+		if map.tile_at(cell + step) == "mountain":
+			return true
+	return false
+
+
+## Whether `cell` is in the clearing round one of `camps`' fires
+## (FIRE_CLEARING; PIX-639: a pine's crown hid half the Deepwood trolls'
+## fire). Only the field's decor keeps off it: the mines' rails may run there.
+static func by_fire(camps: Dictionary, cell: Vector2i) -> bool:
+	for side: Vector2i in FIRE_CLEARING:
+		if String(camps.get(cell - side, {}).get("kind", "")) == "fire":
 			return true
 	return false
 

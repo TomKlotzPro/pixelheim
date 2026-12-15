@@ -59,7 +59,7 @@ func test_the_letters_are_rows_by_their_address_to_deliver() -> void:
 	var wenna := _row("letter_wenna")
 	assert_eq(wenna["title"], "Letter to Old Wenna, Saltmere")
 	assert_eq([wenna["delivered"], wenna["follows"], wenna["letter"]], [false, true, true])
-	assert_eq(wenna["line"], Bearing.line(Bearing.of_quest(Quests.by_id("letter_wenna"), state.progression, state.settlement, state.pack.items)), "where it goes, as the line above the dock says it")
+	assert_eq(wenna["line"], Quests.by_id("letter_wenna")["brief"], "where it goes, the envelope's step: its title names the place")
 	assert_eq(wenna["detail"], Catalog.item("letter_wenna")["description"], "the envelope, under the list")
 	assert_string_contains(wenna["detail"], "A courier never reads the post")
 	for quest_id: String in RECIPIENTS:
@@ -70,9 +70,11 @@ func test_the_letters_are_rows_by_their_address_to_deliver() -> void:
 			# words over the envelope; the row keeps its own (PIX-614).
 			var said := Gates.line(Gates.by_id(lead["gate"]), state.progression, state.settlement)
 			assert_true(String(_row(quest_id)["detail"]).begins_with(said), "%s waits on a gate" % quest_id)
-			assert_eq(_row(quest_id)["line"], Bearing.line(Bearing.of_quest(Quests.by_id(quest_id), state.progression, state.settlement, state.pack.items)), "%s says its own step" % quest_id)
+			assert_eq(_row(quest_id)["line"], Quests.by_id(quest_id)["brief"], "%s says its own step" % quest_id)
 			continue
 		assert_eq(lead["who"], RECIPIENTS[quest_id], "%s leads to its recipient" % quest_id)
+		# One form for all four (PIX-639: two had their region after a dash).
+		assert_eq(_row(quest_id)["line"], Quests.by_id(quest_id)["brief"], "%s's line is its envelope's step" % quest_id)
 	assert_false(_row("letter_wenna")["lead"].has("gate"), "the cliff road is clear once the letters are out")
 	assert_eq(_row("letter_pell")["lead"].get("gate", ""), "bridge", "Pell's letter waits on the burnt bridge")
 	# Every way open (a hero who has walked the whole Reach): each to its recipient.
