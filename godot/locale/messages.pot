@@ -313,6 +313,10 @@ msgid "A pebble of the mountain's anger. Warm forever. Found in the ash fields."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "A pet pebble called Troll. It doesn't do much. It never did."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "A pickling jar with a will-o'-the-wisp inside, bumping the glass and glaring. It's fading. Hurry."
 msgstr ""
 
@@ -1341,6 +1345,10 @@ msgid "Necromancer"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Now and then it still asks for the password. Nobody knows it."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Obsidian Blade"
 msgstr ""
 
@@ -1366,6 +1374,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Oilskin Hood"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Old Biscuit's. Half eaten, and not by you. It smells of Sela's pie."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1426,6 +1438,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Pearl"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Pebble's Pebble"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1589,6 +1605,10 @@ msgid "Sela's Stew Recipe"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Sergeant Smug's Bribes"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Sets the enemy ablaze, burning it for 3 seconds."
 msgstr ""
 
@@ -1617,6 +1637,10 @@ msgid "Silkweave Robe"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Sir Rattles' Jawbone"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Slightly stale, fully edible."
 msgstr ""
 
@@ -1642,6 +1666,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Smugglers' Rum"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Snowball's Tuft"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1809,6 +1837,10 @@ msgid "The Kings' Strongroom"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "The Last Biscuit"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "The Mirefen"
 msgstr ""
 
@@ -1941,6 +1973,10 @@ msgid "Troll Salve"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Two purses for one gate. The buyer never asked for his money back. He was too embarrassed."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Vanish and reappear behind the enemy for a devastating strike."
 msgstr ""
 
@@ -1986,6 +2022,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Warden's Longsword"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Warm. Snowball never missed it, being so warm."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -11785,6 +11825,10 @@ msgid "Barnaby"
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Big Clacky"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Blocks the first blow of every fight"
 msgstr ""
 
@@ -11841,6 +11885,10 @@ msgid "Doris"
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Duchess"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Eldritch"
 msgstr ""
 
@@ -11866,6 +11914,10 @@ msgstr ""
 
 #: assets/data/economy.json
 msgid "Gerald"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Grumbletooth"
 msgstr ""
 
 #: assets/data/economy.json
@@ -11897,6 +11949,10 @@ msgid "I've followed armies since before you were born. I sell what keeps soldie
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Lady Moan"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Loaves, cheese and stew. I was up before the rooster, so mind your manners."
 msgstr ""
 
@@ -11909,6 +11965,10 @@ msgid "Mildred"
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Mole Mother"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Nigel"
 msgstr ""
 
@@ -11918,6 +11978,14 @@ msgstr ""
 
 #: assets/data/economy.json
 msgid "Odette's Oven"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Old Biscuit"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Pebble"
 msgstr ""
 
 #: assets/data/economy.json
@@ -11957,11 +12025,63 @@ msgid "Sabra's Spices"
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Sergeant Smug"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Sir Rattles"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Snowball"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Steel sold, steel sharpened. The forge takes gold, not promises."
 msgstr ""
 
 #: assets/data/economy.json
 msgid "The Caravan's Stall"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "The crab who sank three rowing boats and one bath."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "The digger who tunnelled under the canteen and came up in the pudding."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "The ghost who haunts the fen to complain about the fog."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "The goblin who ate Sela's pie off the windowsill. Then came back for the dish."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "The orc who wants a word with whoever is in charge of the weather."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "The skeleton who asks everyone for the password. Nobody has ever known it."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "The troll who is not small, and keeps a pet pebble called Troll."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "The turncoat who sold Greyhold's gate twice, to the same buyer."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "The wolf who steals the washing off Pixelheim's lines. She has the mayor's best socks."
+msgstr ""
+
+#: assets/data/economy.json
+msgid "The yeti who has never once been cold, and tells everyone."
 msgstr ""
 
 #: assets/data/economy.json
@@ -12865,6 +12985,10 @@ msgid "New roofs going up everywhere. My grandson has a TRADE now. A trade!"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "No more {name}. I'll need something new to be scared of on the way to the well."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Not me - I've more cuts than cloth already. Somebody's still out there calling. Go!"
 msgstr ""
 
@@ -12882,6 +13006,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Ola the Fisher"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Old Biscuit's down? Sela will want her pie dish back. ...Don't tell her what state it's in."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12938,6 +13066,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Pip"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Pip says he helped you with {name}. He was in bed. I checked."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13233,6 +13365,10 @@ msgid "The dog leans its whole weight on your leg and sighs, very content."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The dog sniffs you all over for {name}. He can tell. He is very proud. Of himself, mostly."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The dog walks you to your new door, sniffs the step, and sits on it. The house has a dog now. Sometimes."
 msgstr ""
 
@@ -13501,6 +13637,10 @@ msgid "You got your gold back off {name}? With half again? I got a cheese back o
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "You got {name}! Was {name} as big as the notice said? BIGGER? I knew it!"
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "You match! All of it matches! Pip's socks don't even match each other."
 msgstr ""
 
@@ -13570,6 +13710,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "{name} had your gold and looked pleased about it, is that true? I'd have cried. Did {name} cry? Say {name} cried."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "{name}, gone? I'd have leant on a fence and watched. That's how I help."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -19041,6 +19185,10 @@ msgid "A kennel for the dog"
 msgstr ""
 
 #: assets/data/town.json
+msgid "A legend, displayed with pride"
+msgstr ""
+
+#: assets/data/town.json
 msgid "A long slate-roofed barn across the bridge, built to last."
 msgstr ""
 
@@ -20429,6 +20577,10 @@ msgid "%s of the relics is home"
 msgstr ""
 
 #: scripts/bounty_screen.gd
+msgid "A legend waits for you, however long. The next goes up the week after it falls."
+msgstr ""
+
+#: scripts/bounty_screen.gd
 msgid "Another notice goes up when %s."
 msgstr ""
 
@@ -20445,7 +20597,23 @@ msgid "Kill a named monster and the bounty is yours where it falls."
 msgstr ""
 
 #: scripts/bounty_screen.gd
+msgid "LEGEND"
+msgstr ""
+
+#: scripts/bounty_screen.gd
+msgid "LEGEND SLAIN"
+msgstr ""
+
+#: scripts/bounty_screen.gd
+msgid "LEGEND: %s"
+msgstr ""
+
+#: scripts/bounty_screen.gd
 msgid "Last seen: %s."
+msgstr ""
+
+#: scripts/bounty_screen.gd
+msgid "Legend slain: %s"
 msgstr ""
 
 #: scripts/bounty_screen.gd
@@ -20469,11 +20637,23 @@ msgid "Slain. Pixelheim still talks about it."
 msgstr ""
 
 #: scripts/bounty_screen.gd
+msgid "Slain. The next legend goes up next week."
+msgstr ""
+
+#: scripts/bounty_screen.gd
 msgid "Slain: %s"
 msgstr ""
 
 #: scripts/bounty_screen.gd
+msgid "Slay %s for %s."
+msgstr ""
+
+#: scripts/bounty_screen.gd
 msgid "Slay %s for %s: your gold, and half again."
+msgstr ""
+
+#: scripts/bounty_screen.gd
+msgid "The next legend goes up next week."
 msgstr ""
 
 #: scripts/bounty_screen.gd
@@ -23092,6 +23272,14 @@ msgstr ""
 msgid "a bigger house (%s)"
 msgstr ""
 
+#: scripts/state/legends.gd
+msgid "%s, a trophy for your shelf"
+msgstr ""
+
+#: scripts/state/legends.gd
+msgid "a piece with a quirk"
+msgstr ""
+
 #: scripts/state/main_quest.gd
 msgid "Next: %s"
 msgstr ""
@@ -23766,6 +23954,10 @@ msgstr ""
 
 #: scripts/world_foes.gd
 msgid "%s had your gold. It's yours again, and half as much besides."
+msgstr ""
+
+#: scripts/world_foes.gd
+msgid "%s is a legend no more. The village will want to hear it all."
 msgstr ""
 
 #: scripts/world_foes.gd

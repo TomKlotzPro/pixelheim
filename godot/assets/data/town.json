@@ -1103,6 +1103,21 @@
     },
     "medal_keepsakes": {
       "label": "A feat, displayed with pride"
+    },
+    "last_biscuit": {
+      "label": "A legend, displayed with pride"
+    },
+    "rattles_jawbone": {
+      "label": "A legend, displayed with pride"
+    },
+    "smugs_bribes": {
+      "label": "A legend, displayed with pride"
+    },
+    "snowball_tuft": {
+      "label": "A legend, displayed with pride"
+    },
+    "pebbles_pebble": {
+      "label": "A legend, displayed with pride"
     }
   },
   "nookCombines": [

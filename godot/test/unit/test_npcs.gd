@@ -284,6 +284,8 @@ func test_every_deed_line_is_a_real_deed() -> void:
 					assert_eq(of, "", where)
 				"grudge":
 					assert_true(of == "" or of in Bestiary.monster_ids(), where)
+				"legend":
+					assert_true(of == "" or not Legends.by_id(of).is_empty(), where)
 				"outfit":
 					# A whole set worn (PIX-623): any, or one by its id.
 					assert_true(of == "" or not Catalog.armour_set(of).is_empty(), where)
@@ -298,7 +300,7 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				_:
 					fail_test("%s: a deed of no kind we know" % where)
 			var line: String = own[key]
-			var carried: Array = {"hunt": ["{beast}"], "project": ["{project}"], "catch": ["{catch}", "{size}", "{spot}", "{place}"], "outfit": ["{set}"], "rank": ["{title}"], "grudge": ["{name}"], "house": ["{improvement}"], "wish": ["{wish}"]}.get(kind, [])
+			var carried: Array = {"hunt": ["{beast}"], "project": ["{project}"], "catch": ["{catch}", "{size}", "{spot}", "{place}"], "outfit": ["{set}"], "rank": ["{title}"], "grudge": ["{name}"], "legend": ["{name}"], "house": ["{improvement}"], "wish": ["{wish}"]}.get(kind, [])
 			for named: String in carried:
 				line = line.replace(named, "")
 			assert_false(line.contains("{"), "%s names only what its deed carries" % where)

@@ -33,6 +33,9 @@ var wayside := {}
 ## The deepest floor of the Kings' Deep reached (PIX-643, Depths): all a
 ## day's floors leave in the save. Saved only once there is one.
 var deepest := 0
+## The local legend's last fall (PIX-641, Legends): {fell (its week), slain,
+## next (the one dealt for the week after)}. The rest is dealt from the week.
+var legend := {}
 ## Tiles walked: turns the day/night wheel. Fractional in play, whole in saves.
 var steps := 0.0
 ## Per map, its fog as last packed for a save (`packed_fog`): {seen, count, fog}.
@@ -145,6 +148,9 @@ static func from_dict(data: Dictionary) -> WorldState:
 	for moment_id: String in done:
 		world.wayside[moment_id] = int(done[moment_id])
 	world.deepest = int(world_data.get("deepest", 0))
+	var fall: Dictionary = world_data.get("legend", {})
+	if not fall.is_empty():
+		world.legend = {"fell": int(fall["fell"]), "slain": String(fall["slain"]), "next": String(fall["next"])}
 	world.steps = data.get("worldSteps", 0)
 	return world
 
@@ -170,4 +176,6 @@ func write_into(state: Dictionary) -> void:
 		state["world"]["wayside"] = wayside.duplicate()
 	if deepest > 0:
 		state["world"]["deepest"] = deepest
+	if not legend.is_empty():
+		state["world"]["legend"] = legend.duplicate()
 	state["worldSteps"] = int(steps)

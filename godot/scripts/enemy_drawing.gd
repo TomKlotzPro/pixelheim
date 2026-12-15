@@ -143,8 +143,9 @@ func raise_bars() -> void:
 	health_bar_back.material = Lights.unshaded()
 	health_bar.material = Lights.unshaded()
 	var plate: Label = null
-	# The one that keeps the hero's gold has a name too, and the coin (PIX-622).
-	if not foe.named.is_empty() or fighter.has("grudge"):
+	# The one that keeps the hero's gold has a name too, and the coin (PIX-622);
+	# so has the week's legend (PIX-641).
+	if not foe.named.is_empty() or fighter.has("grudge") or fighter.has("legend"):
 		plate = _name_plate(bar_at - 1)
 		name_plate = plate
 		Lights.unshade(plate)

@@ -1,0 +1,5 @@
+# The bounty board's local legends, their harness flags (PIX-641): `flag |
+# takes | does`, as the core's (scripts/harness_flags.txt), in its table
+# after feature.gd's flags_after().
+--legend | <week:slain:next or none> | the last legend's fall before the first map (PIX-641): 0:old_biscuit:duchess, old_biscuit fell in week 0 and duchess goes up the week after; none, no fall yet (the first beaten is wanted); the report adds legend=
+topple |  | the week's legend felled outright where it stands, for its prize (PIX-641); the report adds legend= | topple | 655
