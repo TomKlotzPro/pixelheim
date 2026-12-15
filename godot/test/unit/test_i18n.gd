@@ -204,3 +204,49 @@ func test_french_titles_capitalise_their_noun() -> void:
 			if title.begins_with(article) and first != first.to_upper():
 				lower.append(title)
 	assert_eq(lower, [] as Array[String], "titles with a lower-case noun")
+
+
+## PIX-655: in French a villager says one of « tu » or « vous » to the hero,
+## never both. Bram said « vous » in his deeds' lines and « tu » in the Cheese
+## Run and on the Night of Ash; Pip and Nell, children who say « tu », said
+## « vous » in theirs. A line in brackets is the story's own voice, and words
+## in « » are someone else's.
+func test_each_villager_keeps_one_voice_in_french() -> void:
+	Text.apply("fr")
+	# Ana's « toi » is to the dog.
+	var asides := ["Pas sur la route, toi"]
+	var tu := RegEx.create_from_string("(?i)(?<![\\pL'-])(tu|te|toi|ton|ta|tes)(?!\\pL)|(?<!\\pL)t'|-toi(?!\\pL)")
+	var vous := RegEx.create_from_string("(?i)(?<!\\pL)(vous|votre|vos)(?!\\pL)")
+	var quoted := RegEx.create_from_string("«[^»]*»")
+	var mixed: Array[String] = []
+	for npc: Dictionary in Npcs.townsfolk() + Npcs.recruits():
+		var said: Array[String] = []
+		_lines_in(npc, said)
+		for quest: Dictionary in Quests.all():
+			if quest.get("giver") == npc["id"]:
+				said.append_array([String(quest.get("accepted", "")), String(quest.get("completed", ""))])
+		var voices := {}
+		for line: String in said:
+			line = quoted.sub(line, "", true)
+			if line.begins_with("(") or asides.any(func(aside: String) -> bool: return aside in line):
+				continue
+			if tu.search(line):
+				voices["tu"] = line
+			if vous.search(line):
+				voices["vous"] = line
+		if voices.size() > 1:
+			mixed.append("%s: %s / %s" % [npc["id"], voices["tu"], voices["vous"]])
+	assert_eq(mixed, [] as Array[String], "villagers who say both « tu » and « vous »")
+
+
+func _lines_in(value: Variant, out: Array[String]) -> void:
+	if value is String:
+		out.append(value)
+	elif value is Array:
+		for item: Variant in (value as Array):
+			_lines_in(item, out)
+	elif value is Dictionary:
+		var fields: Dictionary = value
+		for key: String in fields:
+			if key not in ["id", "name", "sprite", "mapId", "when"]:
+				_lines_in(fields[key], out)

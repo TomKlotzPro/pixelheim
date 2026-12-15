@@ -60,7 +60,10 @@ func field_legend(report: HarnessReport) -> String:
 		if screen is BountyScreen:
 			said.append("notice:%s" % (screen as BountyScreen).info.text.replace("\n\n", " / ").replace("\n", " / "))
 		elif screen is MapScreen:
+			# Its own mark at its lair, and the legend's row naming it (PIX-647).
+			var map := screen as MapScreen
 			var home := Grudge.home(wanted)
-			if not home.is_empty() and Vector2i(home["x"], home["y"]) + (screen as MapScreen).painting.at_of(home["mapId"]) in (screen as MapScreen).painting.lairs():
-				said.append("marked")
+			if not home.is_empty() and Vector2i(home["x"], home["y"]) + map.painting.at_of(home["mapId"]) == map.painting.legend_lair():
+				var keyed := map.legend.get_children().any(func(entry: Node) -> bool: return (entry.get_child(1) as Label).text == wanted["name"])
+				said.append("marked:%s" % wanted["name"] if keyed else "marked")
 	return " ".join(said)

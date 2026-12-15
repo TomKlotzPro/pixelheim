@@ -12762,7 +12762,7 @@ msgstr "Les lys de givre ne s'ouvrent que dans la neige. Vex, à Pixelheim, ne j
 
 #: assets/data/npcs.json
 msgid "Go on, go on. I'll follow when my legs remember how. They're thinking about it."
-msgstr "Vas-y, vas-y. Je te suis dès que mes jambes s'en souviennent. Elles y réfléchissent."
+msgstr "Allez-y, allez-y. Je vous suis dès que mes jambes s'en souviennent. Elles y réfléchissent."
 
 #: assets/data/npcs.json
 msgid "Grass round the new lamp already, they say. Where grass comes back, herbs follow. I'll take a basket."
@@ -13158,7 +13158,7 @@ msgstr "Pip"
 
 #: assets/data/npcs.json
 msgid "Pip says he helped you with {name}. He was in bed. I checked."
-msgstr "Pip dit qu'il était avec vous contre {name}. Il était au lit. J'ai vérifié."
+msgstr "Pip dit qu'il était avec toi contre {name}. Il était au lit. J'ai vérifié."
 
 #: assets/data/npcs.json
 msgid "Pip says he's {title} too. He isn't. I checked. You have to do things first."
@@ -13234,7 +13234,7 @@ msgstr "Saltmere, Fernoir, Greyhold, la Porte-Givre. Les cinq ont semé leurs so
 
 #: assets/data/npcs.json
 msgid "Sela's set up a tent on the square for the hurt. Go. I'll follow when my legs remember how."
-msgstr "Sela a monté une tente sur la place pour les blessés. Vas-y. Je te suis dès que mes jambes s'en souviennent."
+msgstr "Sela a monté une tente sur la place pour les blessés. Allez-y. Je vous suis dès que mes jambes s'en souviennent."
 
 #: assets/data/npcs.json
 msgid "Sergeant Ulla"
@@ -13370,7 +13370,7 @@ msgstr "L'Appelle-Marée est tombé ! J'ai offert une tournée au port. Une se
 
 #: assets/data/npcs.json
 msgid "The beam - you got it off - thank you. Thank you. I'm Bram. I'll live, I think. Probably."
-msgstr "La poutre - tu me l'as enlevée - merci. Merci. Moi, c'est Bram. Je vais m'en tirer, je crois. Sans doute."
+msgstr "La poutre - vous me l'avez enlevée - merci. Merci. Moi, c'est Bram. Je vais m'en tirer, je crois. Sans doute."
 
 #: assets/data/npcs.json
 msgid "The board on the square lists what we need to rebuild. Coin and a little from the wilds - we'll do the rest."
@@ -13610,7 +13610,7 @@ msgstr "Y a un arbre avec une porte dans les Bois-Profonds, et quelqu'un dedans 
 
 #: assets/data/npcs.json
 msgid "They call you {title} now! I'm going to be {title} too. Tomorrow, probably."
-msgstr "On vous appelle {title}, maintenant ! Moi aussi, je serai {title}. Demain, sûrement."
+msgstr "On t'appelle {title}, maintenant ! Moi aussi, je serai {title}. Demain, sûrement."
 
 #: assets/data/npcs.json
 msgid "They say the marsh had you face down in the reeds. I went to the marsh once. I sat down. Never again."
@@ -13726,7 +13726,7 @@ msgstr "Vous avez repris votre or à {name} ? Avec la moitié en plus ? Un l
 
 #: assets/data/npcs.json
 msgid "You got {name}! Was {name} as big as the notice said? BIGGER? I knew it!"
-msgstr "Vous avez eu {name} ! {name}, aussi énorme que sur l'avis ? PLUS ÉNORME ? Je le savais !"
+msgstr "T'as eu {name} ! {name}, aussi énorme que sur l'avis ? PLUS ÉNORME ? Je le savais !"
 
 #: assets/data/npcs.json
 msgid "You match! All of it matches! Pip's socks don't even match each other."
@@ -13754,7 +13754,7 @@ msgstr "Vous avez gagné au lancer d'anneaux ? Tant mieux. Le bonimenteur me d
 
 #: assets/data/npcs.json
 msgid "You've got a HOUSE? Is there a secret room? There's always a secret room. I'll find it."
-msgstr "Vous avez une MAISON ? Y a une pièce secrète ? Y a toujours une pièce secrète. Je la trouverai."
+msgstr "T'as une MAISON ? Y a une pièce secrète ? Y a toujours une pièce secrète. Je la trouverai."
 
 #: assets/data/npcs.json
 msgid "{catch}, {size}! I caught a boot once, off the bridge. It was a good boot. I've still got it."
@@ -13798,7 +13798,7 @@ msgstr "{name} avait son avis sur le tableau, rien que ça. Recherché, pour vot
 
 #: assets/data/npcs.json
 msgid "{name} had your gold and looked pleased about it, is that true? I'd have cried. Did {name} cry? Say {name} cried."
-msgstr "{name} avait votre or et s'en vantait, c'est vrai ? Moi, j'aurais pleuré. Et {name}, des larmes ? Dites qu'il y a eu des larmes."
+msgstr "{name} avait ton or et s'en vantait, c'est vrai ? Moi, j'aurais pleuré. Et {name}, des larmes ? Dis qu'il y a eu des larmes."
 
 #: assets/data/npcs.json
 msgid "{name}, gone? I'd have leant on a fence and watched. That's how I help."
@@ -17258,7 +17258,7 @@ msgstr "Seigneur de fer"
 
 #: assets/data/progression.json
 msgid "It does hum! Oh, it's perfect. A wheel of my own for your trouble - a fair trade between cheese people."
-msgstr "Il bourdonne pour de vrai ! Oh, il est parfait. Une meule de ma réserve pour ta peine - un échange loyal entre amateurs de fromage."
+msgstr "Il bourdonne pour de vrai ! Oh, il est parfait. Une meule de ma réserve pour votre peine - un échange loyal entre amateurs de fromage."
 
 #: assets/data/progression.json
 msgid "It says WANT JOB. DIG GOOD. He's spelled both right. Do I hire him?"
@@ -17406,7 +17406,7 @@ msgstr "Superbes. Vex va être insupportable avec ça. Gardez-en quelques-uns po
 
 #: assets/data/progression.json
 msgid "Magnificent. Roll on, friend. Roll on."
-msgstr "Magnifique. Roule, l'ami. Roule."
+msgstr "Magnifique. Roule, ma belle. Roule."
 
 #: assets/data/progression.json
 msgid "Magus"
@@ -17554,7 +17554,7 @@ msgstr "Plus de gobelins dans les réserves depuis. La pancarte me manque un peu
 
 #: assets/data/progression.json
 msgid "No knife? Doesn't matter. The principle of the thing. Here - and a wedge of the good stuff, later."
-msgstr "Pas de couteau ? Peu importe. C'est pour le principe. Tiens - et un bout du bon fromage, plus tard."
+msgstr "Pas de couteau ? Peu importe. C'est pour le principe. Tenez - et un bout du bon fromage, plus tard."
 
 #: assets/data/progression.json
 msgid "Nobody spoke for a while."
@@ -17646,7 +17646,7 @@ msgstr "Une potion de soin, préparée de vos propres mains : une herbe des bo
 
 #: assets/data/progression.json
 msgid "One wheel. Uncut. I'll know if you nibbled."
-msgstr "Une meule. Entière. Je saurai si tu l'as grignotée."
+msgstr "Une meule. Entière. Je saurai si vous l'avez grignotée."
 
 #: assets/data/progression.json
 msgid "Only what the five climbers left behind will open the mountain's gate."

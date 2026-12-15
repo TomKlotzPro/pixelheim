@@ -198,6 +198,49 @@ func test_a_bosss_tag_and_name_come_before_a_slimes() -> void:
 	assert_true(world.fx._reserved.any(func(held: Rect2) -> bool: return held.encloses(name_rect) and held.encloses(boss.level_tag.get_global_rect())), "the name held with the tag: %s in %s" % [name_rect, world.fx._reserved])
 
 
+## PIX-649: at Duchess's camp, idle, her « Lv 6 » never showed: her wolf,
+## nearer the hero, kept its « Lv 4 » on her name, and her goblin's « Lv 2 »
+## stood on her body. A legend's name and level come before its pack's tags,
+## and the tags on its figure hide; in a fight it is the tag its pack keeps.
+func test_a_legends_name_and_level_come_before_its_packs_tags() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	autofree(world.camera_rig)
+	var foes := Foes.new()
+	foes.world = world
+	foes.set_process(false)
+	world.add_child(foes)
+	var fighter := Bestiary.spawn("goblin", true, 5)
+	fighter.merge({"name": "Duchess", "legend": "duchess"})
+	var legend: Node = await _foe(Vector2(200, 200), fighter)
+	var wolf: Node = await _foe(Vector2(200, 200))
+	var goblin: Node = await _foe(Vector2(200, 200))
+	var plate: Label = legend.drawing.name_plate
+	assert_not_null(plate, "the legend shows its name")
+	# The wolf's tag on the end of her name, the goblin's on her body; both
+	# nearer the hero, who stands under none of it.
+	wolf.global_position += plate.get_global_rect().end - wolf.level_tag.get_global_rect().get_center()
+	goblin.global_position += legend.global_position + Vector2(0, -6) - goblin.level_tag.get_global_rect().get_center()
+	world.player.global_position = legend.global_position + Vector2(3.0 * TILE, 2.0 * TILE)
+	for mate: Node in [wolf, goblin]:
+		assert_lt(world.player.global_position.distance_to(mate.global_position), world.player.global_position.distance_to(legend.global_position), "the mate nearer")
+	for foe: Node in [legend, wolf, goblin]:
+		foe.level_tag.visible = true
+	foes._process(0.0)
+	assert_true(legend.level_tag.visible, "her level kept")
+	assert_eq((legend.level_tag.get_child(0) as Label).text, Text.t("Lv %d") % Bestiary.level_of(fighter), "her own")
+	assert_true(plate.visible, "and her name")
+	assert_false(wolf.level_tag.visible, "the wolf's on her name hidden")
+	assert_false(goblin.level_tag.visible, "the goblin's on her body hidden")
+	# In a fight the pack's one tag is hers, reading its highest.
+	foes.hunted_at = GameClock.seconds()
+	for foe: Node in [legend, wolf, goblin]:
+		foe.level_tag.visible = true
+	foes._process(0.0)
+	assert_true(legend.level_tag.visible, "in a fight the pack's tag is hers")
+	assert_false(wolf.level_tag.visible or goblin.level_tag.visible, "and theirs wait")
+
+
 ## PIX-614: beside the Seam Warden the hero's red 15 had no room over its
 ## tag and name within NUMBER_LIFT, was lifted that far all the same and
 ## stood on « The Seam Warden ». A number that can't clear the words over

@@ -298,6 +298,16 @@ static func skill_power(hero: HeroState, pack: InventoryState, skill: Dictionary
 	return roundi(HeroRules.effective_stat(hero, pack, skill["stat"]) * float(skill["multiplier"]))
 
 
+## A skill's power as it goes off, before the foe and the dice: a heal's
+## with its blessings, a strike's with the passives' skill power, ranks
+## beyond the tree too (PIX-651: Stats left « Deeper power » out of its
+## number while every blow had it).
+static func shown_power(hero: HeroState, pack: InventoryState, skill: Dictionary) -> int:
+	if skill.get("kind") == "heal":
+		return heal_power(hero, pack, skill)
+	return roundi(skill_power(hero, pack, skill) * (1.0 + float(HeroRules.passives(hero, pack)["skillPower"])))
+
+
 ## What a healing skill restores, with the passives that bless heals (PIX-190).
 static func heal_power(hero: HeroState, pack: InventoryState, skill: Dictionary) -> int:
 	return roundi(skill_power(hero, pack, skill) * (1.0 + float(HeroRules.passives(hero, pack)["healBonus"])))
@@ -321,7 +331,7 @@ static func readout(stat: String, hero: HeroState, pack: InventoryState) -> Stri
 			var strongest := -1
 			for skill: Dictionary in hero_skills(hero):
 				if skill.get("stat") == "intelligence":
-					strongest = maxi(strongest, skill_power(hero, pack, skill))
+					strongest = maxi(strongest, shown_power(hero, pack, skill))
 			if strongest >= 0:
 				parts.append(Text.t("skill power %d") % strongest)
 			if Catalog.role(hero.role_id)["resource"] == "mana":
@@ -332,7 +342,7 @@ static func readout(stat: String, hero: HeroState, pack: InventoryState) -> Stri
 			var strongest := -1
 			for skill: Dictionary in hero_skills(hero):
 				if skill.get("stat") == "dexterity":
-					strongest = maxi(strongest, skill_power(hero, pack, skill))
+					strongest = maxi(strongest, shown_power(hero, pack, skill))
 			if strongest >= 0:
 				parts.append(Text.t("skill power %d") % strongest)
 			if parts.is_empty():

@@ -12,8 +12,11 @@ legend-not-yet | --map town --at 43,22 --delivered maren_relics --legend none --
 # keeps; in French too.
 legend-dealt | --map town --at 43,22 --hunted greymaw --legend none --day 7 --keys w,e --lang en | open=bounty_screen legend=wanted:old_biscuit week:1 notice:LEGEND: Old Biscuit / The goblin who ate Sela's pie off the windowsill\. Then came back for the dish\. / Last seen: the Whispering Forest\. / Slay Old Biscuit for the Last Biscuit, a trophy for your shelf\. / A legend waits for you, however long\. The next goes up the week after it falls\. | town quest screen
 legend-dealt-fr | --map town --at 43,22 --hunted greymaw --legend none --day 7 --keys w,e --lang fr | open=bounty_screen legend=wanted:old_biscuit week:1 notice:LÉGENDE.: Vieux Biscuit / Le gobelin qui a mangé la tarte de Sela .* / Aux dernières nouvelles.: la Forêt murmurante\. / Abattez Vieux Biscuit pour le Dernier Biscuit, un trophée pour votre étagère\. / .* | town quest screen lang
-# Its home is marked on the map as a hunt's lair.
-legend-mark | --map overworld --hunted greymaw --legend none worldmap --lang en | open=map_screen legend=wanted:old_biscuit week:0 .*marked | quest travel screen
+# Its home is marked on the map, its own mark apart from the hunts' lairs
+# and named in the legend (PIX-647: three purple squares, and the player
+# guessed which).
+legend-mark | --map overworld --hunted greymaw --legend none worldmap --lang en | open=map_screen legend=wanted:old_biscuit week:0 .*marked:Old Biscuit | quest travel screen
+legend-mark-fr | --map overworld --hunted greymaw --legend none worldmap overflow --lang fr | open=map_screen legend=wanted:old_biscuit week:0 .*marked:Vieux Biscuit overflow=0 | quest travel screen lang
 # It leads its pack at home, an elite at the hero's level under its name.
 legend-field | --map overworld --at 80,42 --hunted greymaw --legend none --level 6 --lang en | legend=wanted:old_biscuit week:0 stands:Old Biscuit:lv6:elite:named | combat field
 # Slain, it pays its trophy and the village hears of it; its fall is saved

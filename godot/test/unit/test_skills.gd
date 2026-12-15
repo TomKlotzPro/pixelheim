@@ -66,6 +66,20 @@ func test_the_cards_attack_is_the_dolls_with_gear_worn() -> void:
 	assert_eq([info["now"], info["next"]], ["ATK 14 · carry 90", "ATK 15 · carry 93"])
 
 
+## PIX-651: three ranks of « Deeper power » (+3% skill power a rank) left
+## the INT card's skill power where it stood, while every blow had them.
+func test_the_cards_skill_power_counts_the_ranks_beyond_the_tree() -> void:
+	var kit := _equipped("mage", "apprentice_staff")
+	var hero: HeroState = kit[0]
+	var pack: InventoryState = kit[1]
+	var bare := Skills.info("intelligence", hero, pack)
+	hero.beyond["power"] = 3
+	var deeper := Skills.info("intelligence", hero, pack)
+	assert_eq(bare["now"], "ATK 17 · skill power 22 · MP 24")
+	assert_eq(deeper["now"], "ATK 17 · skill power 24 · MP 24", "22 and 9% more, as a blow lands it")
+	assert_eq(deeper["next"], "ATK 18 · skill power 26 · MP 26")
+
+
 func test_stat_points_buy_their_stat_and_its_pools() -> void:
 	var hero: HeroState = state.hero
 	hero.stat_points = 2
