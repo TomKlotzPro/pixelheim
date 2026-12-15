@@ -22,7 +22,7 @@ Each entry holds:
 - menus: the stats block, the Stats card, the Home tab, the bounty board with a grudge, and a wayside question's rows.
 
 The Focus step made 24 corrections, each with a file:line. Claims wrong as given:
-- "every region's foes have a trick": every region has a kind with one. Orcs, golems, mimics, smugglers and their gunner, goblin spearmen, turncoats and bowmen have none (combat.json:1598-1617);
+- "every region's foes have a trick": every region has a kind with one. Orcs, golems, mimics, smugglers and their gunner, goblin spearmen, turncoats and bowmen had none (combat.json:1598-1617; every one has a trick since PIX-644 and PIX-646);
 - "the foe keeps your gold": it keeps the fall's toll, a tenth, at least 10 g (spoils.gd:425-429);
 - "let a foe fell you": only a wild pack's foe takes the grudge, never the `fight` preset's (world_foes.gd:628-642);
 - "named bosses": the fourteen named monsters, not Fafnyr. The Bone Abbot's act raises skeletons and has no mark;

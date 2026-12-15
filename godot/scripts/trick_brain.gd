@@ -242,7 +242,7 @@ func posed() -> bool:
 ## blows, which a shove two cells off would end (PIX-617: a landed imp was
 ## knocked out of a blade's reach and kept there, shooting).
 func planted() -> bool:
-	return state in ["stamp", "winded", "landed", "mend", "roar", "dig", "reload", "spent"]
+	return state in ["stamp", "winded", "landed", "mend", "roar", "dig", "reload", "volley", "spent"]
 
 
 ## Its bite came (`landed`: it drew blood): a wolf stays a moment, then runs

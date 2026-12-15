@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.445.0",
+      "date": "2026-12-15",
+      "codename": "Last Stand",
+      "notes": [
+        "The Hollow King's guards stand at his feet again for his fight, and wait under the hoard once the stair to the Kings' Deep is open",
+        "Only the last golem of a pack rises from its rubble, so a golem pack is no deadlier than before its trick",
+        "The smugglers' gunner volleys: it reloads under a clock, then fires down a marked lane, and its fellows hold their fire meanwhile; step out of the lane, roll, or hit it while it reloads"
+      ]
+    },
+    {
       "version": "0.444.0",
       "date": "2026-12-15",
       "codename": "Far Edges",

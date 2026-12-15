@@ -5017,6 +5017,10 @@ msgid "Large reading text: cards end on a whole line, the price and your gold st
 msgstr "Texte de lecture agrandi : les fiches finissent sur une ligne entière, le prix et votre or restent près d'Acheter, les mots s'écartent de la barre de défilement, les plaques, les sous-titres, la pause et le journal gardent leurs marges, et le Sac montre cinq lignes entières"
 
 #: assets/data/changelog.json
+msgid "Last Stand"
+msgstr "Dernier carré"
+
+#: assets/data/changelog.json
 msgid "Late-game hunting grounds: trolls and golems under the trees, ghosts and mimics in the bog - elites roam thick"
 msgstr "Terrains de chasse de fin de partie : trolls et golems sous les arbres, fantômes et mimiques dans la tourbière - les élites y pullulent"
 
@@ -5883,6 +5887,10 @@ msgstr "Une seule source de vérité pour votre apparence : le monde, le comba
 #: assets/data/changelog.json
 msgid "Only the deepest floor reached is kept, a day skipped costs nothing, and quench and masterwork have something to pay for again"
 msgstr "Seul l'étage le plus profond atteint est gardé, un jour sauté ne coûte rien, et tremper ou sublimer une pièce sert de nouveau à quelque chose"
+
+#: assets/data/changelog.json
+msgid "Only the last golem of a pack rises from its rubble, so a golem pack is no deadlier than before its trick"
+msgstr "Seul le dernier golem d'une bande se relève de ses gravats, et une bande de golems n'est pas plus meurtrière qu'avant sa ruse"
 
 #: assets/data/changelog.json
 msgid "Open Book"
@@ -7565,6 +7573,10 @@ msgid "The Hollow King waits at the bottom with the Old King's Crown, and the Ob
 msgstr "Le Roi Creux attend tout en bas avec la Couronne du Vieux Roi, et la Lame d'obsidienne, l'Armure runique et le Bâton d'étoile filante y sont aussi"
 
 #: assets/data/changelog.json
+msgid "The Hollow King's guards stand at his feet again for his fight, and wait under the hoard once the stair to the Kings' Deep is open"
+msgstr "Les gardes du Roi Creux se tiennent de nouveau à ses pieds pour son combat, et attendent sous le trésor une fois l'escalier des Profondeurs des rois ouvert"
+
+#: assets/data/changelog.json
 msgid "The Icefin now counts as a fresh fish wherever one is asked"
 msgstr "Le Nageglace compte désormais comme un poisson frais partout où l'on en demande un"
 
@@ -8431,6 +8443,10 @@ msgstr "Le ralenti d'un coup lourd ne persiste plus après un rechargement du mo
 #: assets/data/changelog.json
 msgid "The smithy's button says Craft, its recipes fit their lines, and the Codex families read alike"
 msgstr "Le bouton de la forge dit Fabriquer, ses recettes tiennent sur leurs lignes, et les familles du Codex se lisent toutes pareil"
+
+#: assets/data/changelog.json
+msgid "The smugglers' gunner volleys: it reloads under a clock, then fires down a marked lane, and its fellows hold their fire meanwhile; step out of the lane, roll, or hit it while it reloads"
+msgstr "Le canonnier contrebandier tire en salve : il recharge sous une horloge, puis tire dans un couloir marqué, et ses compagnons retiennent leur feu pendant ce temps ; sortez du couloir, roulez, ou frappez-le pendant qu'il recharge"
 
 #: assets/data/changelog.json
 msgid "The sound and settings buttons got proper glyphs, and loading is a big honest LOADING with marching dots"
@@ -10633,6 +10649,10 @@ msgid "One shouts, all hit harder. Shush it!"
 msgstr "L'un crie, tous frappent plus fort. Faites-le taire !"
 
 #: assets/data/combat.json
+msgid "Only the last one rises. Hit the rubble."
+msgstr "Seul le dernier se relève. Frappez les gravats."
+
+#: assets/data/combat.json
 msgid "Oracle"
 msgstr "Oracle"
 
@@ -10747,10 +10767,6 @@ msgstr "Prédateur"
 #: assets/data/combat.json
 msgid "Providence"
 msgstr "Providence"
-
-#: assets/data/combat.json
-msgid "Pulls itself together. Hit the rubble."
-msgstr "Se ressaisit, pierre par pierre. Frappez les gravats."
 
 #: assets/data/combat.json
 msgid "Purifier"

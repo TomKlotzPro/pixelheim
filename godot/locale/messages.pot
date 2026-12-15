@@ -5017,6 +5017,10 @@ msgid "Large reading text: cards end on a whole line, the price and your gold st
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Last Stand"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Late-game hunting grounds: trolls and golems under the trees, ghosts and mimics in the bog - elites roam thick"
 msgstr ""
 
@@ -5882,6 +5886,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Only the deepest floor reached is kept, a day skipped costs nothing, and quench and masterwork have something to pay for again"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Only the last golem of a pack rises from its rubble, so a golem pack is no deadlier than before its trick"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7565,6 +7573,10 @@ msgid "The Hollow King waits at the bottom with the Old King's Crown, and the Ob
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Hollow King's guards stand at his feet again for his fight, and wait under the hoard once the stair to the Kings' Deep is open"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Icefin now counts as a fresh fish wherever one is asked"
 msgstr ""
 
@@ -8430,6 +8442,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The smithy's button says Craft, its recipes fit their lines, and the Codex families read alike"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The smugglers' gunner volleys: it reloads under a clock, then fires down a marked lane, and its fellows hold their fire meanwhile; step out of the lane, roll, or hit it while it reloads"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10633,6 +10649,10 @@ msgid "One shouts, all hit harder. Shush it!"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Only the last one rises. Hit the rubble."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Oracle"
 msgstr ""
 
@@ -10746,10 +10766,6 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Providence"
-msgstr ""
-
-#: assets/data/combat.json
-msgid "Pulls itself together. Hit the rubble."
 msgstr ""
 
 #: assets/data/combat.json

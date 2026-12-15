@@ -1619,7 +1619,7 @@
     "turncoat": {"trick": "rally", "every": 9.0, "tell": 0.7, "seconds": 5.0, "power": 1.15, "reach": 5.0, "says": "One shouts, all hit harder. Shush it!"},
     "turncoat_bowman": {"trick": "rally", "every": 9.0, "tell": 0.7, "seconds": 5.0, "power": 1.15, "reach": 5.0, "says": "Shouts orders from the back. Shush it!"},
     "goblin_spear": {"trick": "charge", "every": 5.5, "tell": 0.7, "range": [0, 4.0], "length": 5.0, "past": 1.5, "width": 1.2, "rush": 0.2, "power": 0.7, "winded": 1.0, "says": "Charges spear first, thinks later. Dodge!"},
-    "golem": {"trick": "rise", "seconds": 3.0, "hp": 0.25, "reach": 5.0, "says": "Pulls itself together. Hit the rubble."},
+    "golem": {"trick": "rise", "seconds": 3.0, "hp": 0.25, "reach": 5.0, "says": "Only the last one rises. Hit the rubble."},
     "mimic": {"trick": "snatch", "share": 0.05, "perLevel": 2, "back": 1.5, "runs": 2.0, "says": "Eats gold. Yours. Slay it for a refund."},
     "pirate": {"trick": "snatch", "share": 0.05, "perLevel": 2, "back": 1.5, "runs": 2.0, "says": "Your gold, duty-free. Slay it for more."},
     "pirate_gunner": {"trick": "volley", "every": 10.0, "range": [1.5, 4.0], "reload": 0.9, "tell": 0.8, "length": 5.0, "past": 2.0, "width": 1.2, "power": 0.6, "winded": 1.2, "reach": 5.0, "says": "Shoots down a lane. Don't stand in line!"}
