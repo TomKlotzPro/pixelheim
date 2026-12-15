@@ -203,20 +203,37 @@ func _show() -> void:
 
 ## Room under the last page of a list that runs over, so each turn brings a
 ## page to the top whole (PIX-614: the Feats' last turn stopped where the
-## list ran out, on half an entry). Kept to fit as the page lays out.
+## list ran out, on half an entry), and no more than the last turn needs:
+## the first page whose top shows the list's end (PIX-639: room for the last
+## page alone at the top left half the sheet empty under it). Kept to fit
+## as the page lays out.
 func _room_under(list: VBoxContainer) -> void:
 	var room := Control.new()
 	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	list.add_child(room)
-	var last: Control = pages[-1]
 	var view := scroll
+	var shown := pages
 	var fit := func() -> void:
-		var gap := list.get_theme_constant("separation")
-		var runs := list.get_combined_minimum_size().y - room.custom_minimum_size.y - gap
-		var under := view.size.y - last.get_combined_minimum_size().y - gap
-		room.custom_minimum_size.y = maxf(0.0, under) if runs > view.size.y else 0.0
-	view.resized.connect(fit)
-	list.resized.connect(fit)
+		var gap := float(list.get_theme_constant("separation"))
+		# Where each page's top stands, as the list lays them out.
+		var tops := {}
+		var at := 0.0
+		for child: Control in list.get_children():
+			if child != room and child.visible:
+				tops[child] = at
+				at += child.get_combined_minimum_size().y + gap
+		var last_top := at - gap - view.size.y
+		var under := 0.0
+		if last_top > 0.0:
+			for page: Control in shown:
+				if tops.get(page, 0.0) >= last_top:
+					under = float(tops[page]) - last_top
+					break
+		room.custom_minimum_size.y = under
+	# After the layout that moved it: set while the list sorts, the room
+	# never reached the list's size once the bar came in and the words wrapped.
+	view.resized.connect(fit, CONNECT_DEFERRED)
+	list.resized.connect(fit, CONNECT_DEFERRED)
 
 
 ## Only the keys that do something now (PIX-571): no choosing among one
@@ -527,8 +544,8 @@ func _fill_now() -> void:
 	var tags := HBoxContainer.new()
 	tags.add_theme_constant_override("separation", 12)
 	# "Next", as the line above the dock is tagged, and whose thread it is.
+	# (No dash between them, PIX-639: it stood alone.)
 	tags.add_child(UiStyle.strong("Next", 18, UiStyle.LAMP))
-	tags.add_child(UiStyle.label("-", 18, UiStyle.FADED))
 	tags.add_child(UiStyle.label(KINDS[kind], 18, UiStyle.FADED))
 	now_box.add_child(tags)
 	now_step = Layout.ellipsis(UiStyle.label(step, 18, UiStyle.INK))
@@ -563,7 +580,8 @@ func _letters() -> void:
 	var sheet := _sheet()
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	# Its bar says more follows (PIX-639: nothing on the Feats did).
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sheet.add_child(scroll)
 	var list := VBoxContainer.new()
@@ -575,7 +593,7 @@ func _letters() -> void:
 		# The Chancellor's letter rides in the pack till Maren has it (PIX-434):
 		# "nothing" was untrue with it listed there.
 		var empty := Text.t("Only the Chancellor's letter so far, and it isn't yours to read.") if GameState.pack.items.has("chancellors_letter") else Text.t("Nothing in your satchel yet but the dust of the road.")
-		list.add_child(Layout.wrapped(UiStyle.label(empty, 16, UiStyle.FADED), TEXT_WIDTH))
+		list.add_child(Layout.wrapped(UiStyle.label(empty, 16, UiStyle.FADED), TEXT_WIDTH - BAR))
 	else:
 		var delivered := satchel.filter(func(carried: Dictionary) -> bool: return carried["delivered"]).size()
 		# The fifth Maren keeps is listed, so it's counted (PIX-614: "2 of 4"
@@ -634,7 +652,8 @@ func _post() -> void:
 	var sheet := _sheet()
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	# Its bar says more follows (PIX-639: nothing on the Feats did).
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sheet.add_child(scroll)
 	var list := VBoxContainer.new()
@@ -651,10 +670,10 @@ func _post() -> void:
 	elif post.taken >= GameState.posting.today():
 		box_line = Text.t("You've taken today's post. The box fills again in the morning.")
 	list.add_child(UiStyle.strong("The Pixelheim Post", 18, UiStyle.LAMP))
-	list.add_child(Layout.wrapped(UiStyle.label(box_line, 14, UiStyle.FADED), TEXT_WIDTH))
+	list.add_child(Layout.wrapped(UiStyle.label(box_line, 14, UiStyle.FADED), TEXT_WIDTH - BAR))
 	list.add_child(UiStyle.strong("In your satchel", 18, UiStyle.LAMP))
 	if post.bag.is_empty():
-		list.add_child(Layout.wrapped(UiStyle.label("Nothing to deliver just now.", 14, UiStyle.FADED), TEXT_WIDTH))
+		list.add_child(Layout.wrapped(UiStyle.label("Nothing to deliver just now.", 14, UiStyle.FADED), TEXT_WIDTH - BAR))
 	for id: String in post.bag:
 		_post_card(list, Post.piece(id), false)
 	if post.delivered.is_empty():
@@ -862,10 +881,12 @@ func _recipe_line(recipe_id: String) -> String:
 ## until the last is in view (then W turns back at once, not after the ones
 ## it couldn't).
 func _turn(by: int) -> void:
-	var bottom := int((pages[0].get_parent() as Control).size.y - scroll.size.y)
-	if by > 0 and scroll.scroll_vertical >= bottom:
+	var bottom := (pages[0].get_parent() as Control).size.y - scroll.size.y
+	var next := clampi(from + by, 0, pages.size() - 1)
+	# Once the list's end shows, no page further down comes to the top.
+	if by > 0 and pages[next].position.y > bottom:
 		return
-	from = clampi(from + by, 0, pages.size() - 1)
+	from = next
 	scroll.scroll_vertical = int(pages[from].position.y)
 
 
@@ -875,7 +896,8 @@ func _turn(by: int) -> void:
 func _feats() -> void:
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	# Its bar says more follows (PIX-639: nothing on the Feats did).
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_sheet().add_child(scroll)
 	var list := VBoxContainer.new()

@@ -101,7 +101,9 @@ static func _texture(look: String) -> Texture2D:
 		"stump":
 			return HamletArt.texture("woodpile_split")
 		"notice":
-			return RouteArt.texture("signpost")
+			# A board with its papers pinned up, the square's (PIX-639: a
+			# fingerpost showed no notice).
+			return PunyTerrain.sheet().tile_texture(CampsLayer.PROJECT_BOARD)
 	return PunyProps.texture(PunyProps.CHEST_OPEN if look == "chest_open" else PunyProps.CHEST)
 
 

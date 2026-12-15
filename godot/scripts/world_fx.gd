@@ -474,15 +474,16 @@ func float_number(value: int, at: Vector2, color: Color, crit := false, who: Obj
 ## burst that swells and fades, unless the skill's own strips stand there
 ## (`glow` false, PIX-396: they took the ground's light with the burst).
 ## Behind `under` and moving with them when given (PIX-515: a level's two
-## bursts hid the hero whole).
-func skill_flash(at: Vector2, color: Color, glow := true, under: Node2D = null) -> void:
+## bursts hid the hero whole). Held `linger` seconds before it fades (a new
+## corner of the house, PIX-639: gone in half a second, it went unseen).
+func skill_flash(at: Vector2, color: Color, glow := true, under: Node2D = null, linger := 0.0) -> void:
 	# A spell lights the ground for a breath where it lands (PIX-221).
 	var flare := Lights.make(at, 96.0, color, 0.8)
 	flare.remove_from_group("lights")
 	flare.energy = 0.8 * maxf(0.35, world.lights.dark if world.lights != null else 0.0)
 	add_child(flare)
 	var dim := flare.create_tween()
-	dim.tween_property(flare, "energy", 0.0, 0.45).set_ease(Tween.EASE_IN)
+	dim.tween_property(flare, "energy", 0.0, 0.45).set_ease(Tween.EASE_IN).set_delay(linger)
 	dim.tween_callback(flare.queue_free)
 	if not glow:
 		return
@@ -500,7 +501,7 @@ func skill_flash(at: Vector2, color: Color, glow := true, under: Node2D = null) 
 	burst.global_position = at
 	var bloom := burst.create_tween().set_parallel()
 	bloom.tween_property(burst, "scale", Vector2(1.6, 2.2), 0.35).set_ease(Tween.EASE_OUT)
-	bloom.tween_property(burst, "modulate:a", 0.0, 0.35)
+	bloom.tween_property(burst, "modulate:a", 0.0, 0.35).set_delay(linger)
 	bloom.chain().tween_callback(burst.queue_free)
 
 

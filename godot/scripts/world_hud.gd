@@ -374,16 +374,16 @@ func update_card() -> void:
 	var plate := _card.get_rect().grow(6.0)
 	# Off a foe's label too (PIX-602), but only out of a fight: in one the
 	# foes run about, and the card would be moved about by them.
-	var on_label := world.foes != null and not world.foes.in_fight() and _foe_labels().any(func(label: Rect2) -> bool: return plate.intersects(label))
+	var on_label := world.foes != null and not world.foes.in_fight() and (_foe_labels() + _folk_marked()).any(func(label: Rect2) -> bool: return plate.intersects(label))
 	if on_label or (world.player != null and plate.intersects(hero_on_screen())):
 		_stand_clear(_card)
 
 
 ## What a title card stands clear of, on the screen: the boss bar while it
 ## shows, how far what rises over the world may yet go (WorldFx.reach), the
-## hero, and the foes' level tags and names (PIX-602: « The Whispering
+## hero, the foes' level tags and names (PIX-602: « The Whispering
 ## Forest » stood on Old Greymaw's name, idle in his lair, for its three
-## seconds, and on a pack's tags by its camp).
+## seconds, and on a pack's tags by its camp), and a villager with a mark.
 func _card_clear_of() -> Array[Rect2]:
 	var taken: Array[Rect2] = []
 	if boss_bar.following():
@@ -394,7 +394,18 @@ func _card_clear_of() -> Array[Rect2]:
 	if world.player != null:
 		taken.append(hero_on_screen())
 	taken.append_array(_foe_labels())
+	taken.append_array(_folk_marked())
 	return taken
+
+
+## The villagers wearing a mark, with it (Npc.marked), on the screen.
+func _folk_marked() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+		var marked := villager.marked()
+		if marked.has_area():
+			out.append(to_screen(marked))
+	return out
 
 
 ## The foes' labels showing (Foes.labels), on the screen.
@@ -805,6 +816,13 @@ func update_nameplate() -> void:
 	# a hut and a way out have no board to keep clear of.
 	var board := ShopSign.WIDE / 2.0 * canvas.get_scale().x if near.get("node") != null else 0.0
 	nameplate.position = plate_spot(screen, nameplate.size, get_viewport().get_visible_rect().size, board)
+
+
+## The nameplate gone at once, with the place its door was in.
+func drop_nameplate() -> void:
+	nameplate_door = Vector2i(-1, -1)
+	if nameplate != null:
+		nameplate.hide()
 
 
 ## Where a door's plate stands: its foot's middle on `foot`, and the whole of

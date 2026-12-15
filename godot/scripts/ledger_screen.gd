@@ -139,7 +139,8 @@ func _footer() -> String:
 
 
 ## Each row: {label, note, enabled, action: Callable returning a status line},
-## and if it has them an icon (its Texture2D) before the label and a tag after.
+## and if it has them an icon (its Texture2D) before the label, a `bonus` (a
+## stat's share from the gear, in gold right after it) and a tag after.
 func _rows() -> Array[Dictionary]:
 	return []
 
@@ -246,8 +247,18 @@ func _row(index: int) -> Control:
 		line.add_child(UiStyle.row_icon(row["icon"]))
 	var color := UiStyle.INK if row["enabled"] else UiStyle.FADED
 	var name := UiStyle.label(row["label"], 16, color)
-	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	line.add_child(Layout.ellipsis(name))
+	if int(row.get("bonus", 0)) > 0:
+		# A stat's short row keeps its words whole, its gear's share in gold
+		# right after them (StatBlock.bonus).
+		var valued := HBoxContainer.new()
+		valued.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		valued.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		valued.add_child(name)
+		valued.add_child(StatBlock.bonus(int(row["bonus"])))
+		line.add_child(valued)
+	else:
+		name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(Layout.ellipsis(name))
 	# A row's tag in the page's own ink, as the counter's rows wear theirs
 	# (PIX-484: a dark chip here read as a selection, its last letter cut).
 	if row.get("tag", "") != "":

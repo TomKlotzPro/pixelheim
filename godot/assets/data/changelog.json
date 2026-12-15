@@ -1,6 +1,30 @@
 {
   "releases": [
     {
+      "version": "0.439.0",
+      "date": "2026-12-14",
+      "codename": "Loose Ends",
+      "notes": [
+        "Hilda's and the mayor's portraits show their faces again, and every speaker's portrait reaches above the head",
+        "The alchemy nook lists the potions in your pack, and the Journal's Letters, Post and Feats stop at their end with a scroll bar",
+        "Stats shows the gear's bonus in gold beside each stat, says when a point would change nothing yet, and counts stat points apart from skill points",
+        "After the bounty board's « where », the map opens on the lair's page, only from where you asked",
+        "Odile's letter is a sealed envelope, Greyhold's notice a notice board, a boss's marked floor lies under the fighters, and no tree grows over a camp fire or the fish cart",
+        "Smaller fixes: the new corner's glow at home, a giver's line the next day, the satchel rows, the E cap and place cards clear of people, the sea cave's floor numbers, a counter's red line with Large text, French on Odo's Home tab, a finished quest no longer pointing at its item, Ivo's postmark once, and « Market day! » beside the barker",
+        "The playtest's lessons, and its shop, ledger and workbench presets fixed"
+      ]
+    },
+    {
+      "version": "0.438.0",
+      "date": "2026-12-14",
+      "codename": "Broken Lines",
+      "notes": [
+        "Walking along a row past someone standing a row up or down, the hero slides by instead of stopping dead",
+        "The pine wood behind the mountain gate has a wandering edge in the ash instead of straight sides, with no lawn left by the gatehouse",
+        "The cliff above the wood on the Saltmere road is notched instead of ruled across the whole screen"
+      ]
+    },
+    {
       "version": "0.437.0",
       "date": "2026-12-14",
       "codename": "In Their Moment",

@@ -291,6 +291,15 @@ func figure() -> Rect2:
 	return Rect2(position.x - FIGURE_WIDE / 2.0, position.y + _crown, FIGURE_WIDE, FIGURE_FOOT - _crown)
 
 
+## Them and the mark over their head, while they wear one: a title card
+## keeps off it (PIX-639: « The Ash Fields » stood over a wayside goblin and
+## half his « ! »). Empty without a mark showing.
+func marked() -> Rect2:
+	if _mark == null or not _mark.visible or away or not visible:
+		return Rect2()
+	return figure().merge(Rect2(position + _mark.position, _mark.texture.get_size()))
+
+
 ## The highest their head reaches, from their middle (Ink.crown).
 var _crown := 0.0
 ## E's plate stands on them (Interaction): it has their mark's place over

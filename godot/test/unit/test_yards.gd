@@ -121,7 +121,38 @@ func test_the_market_fills_with_each_age() -> void:
 	for trade: Variant in [Yards.BASKET, Yards.LOAF, Yards.CLOTH[0], Yards.HAM, Yards.OPEN_BOOK, Yards.JUG, "fish_crate"]:
 		assert_has(city, trade, "the City sells %s" % trade)
 	var cart: Vector2i = Yards.MARKET.filter(func(entry: Dictionary) -> bool: return entry.get("art", "") == "handcart")[0]["cell"]
-	assert_true(Yards.MARKET.any(func(entry: Dictionary) -> bool: return String(entry.get("art", "")).begins_with("stall_") and (entry["cell"] - cart).length() <= 1.0), "the cart stands by the stalls")
+	var standing := Yards.MARKET.filter(func(entry: Dictionary) -> bool: return String(entry.get("art", "")).begins_with("stall_"))
+	assert_true(standing.any(func(entry: Dictionary) -> bool:
+		var off: Vector2i = entry["cell"] + Vector2i.RIGHT - cart
+		return maxi(absi(off.x), absi(off.y)) <= 1), "the cart stands by the stalls")
+	# On cells of its own, never before a stall's counter (PIX-639: parked
+	# under the red stall, it stood over its front).
+	for entry: Dictionary in standing:
+		for x in 2:
+			for y in range(0, 2):
+				assert_false(entry["cell"] + Vector2i(x, y) in [cart, cart + Vector2i.RIGHT], "the cart clear of the stall at %s" % entry["cell"])
+
+
+## PIX-639's review: nothing of the field grows beside or below the City's
+## cart of fish (a pine's crown on 54,28 hid its east end), on the town as
+## it's drawn.
+func test_no_tree_grows_over_the_cart() -> void:
+	var saved := [GameState.settlement.town_tier, GameState.settlement.projects.duplicate()]
+	GameState.settlement.town_tier = Town.MAX_TIER
+	GameState.settlement.projects.assign(Town.projects_through(Town.MAX_TIER))
+	var root: Node2D = add_child_autofree(Node2D.new())
+	var standing := Node2D.new()
+	root.add_child(standing)
+	var view := MapView.new(MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1), standing)
+	view.plan(view.data.spawn)
+	view.build(root)
+	GameState.settlement.town_tier = saved[0]
+	GameState.settlement.projects.assign(saved[1])
+	var drawn: Array = view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("art", "") == "handcart" and piece.get("set", "") == "market")
+	assert_eq(drawn.size(), 1, "the cart drawn in the City")
+	for cell: Vector2i in drawn[0]["cells"] if drawn.size() == 1 else []:
+		for side: Vector2i in CampsLayer.FIRE_CLEARING:
+			assert_false(view.field.has(cell + side), "no tree over the cart at %s" % (cell + side))
 
 
 ## The trades' signs stand by their doors and the planters along Upper

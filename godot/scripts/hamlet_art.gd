@@ -774,6 +774,27 @@ const PIECES := {
 		"................",
 		"................",
 	],
+	## A sealed letter lying flat, its back up: the flap's fold to a red wax
+	## seal (PIX-639: Shade's papers are curled hides, and Odile's letter in
+	## the oak read as a tan sack). ItemIcons' "drawn@letter". 16x16.
+	"sealed_letter": [
+		"................",
+		"................",
+		"................",
+		"................",
+		"..oooooooooooo..",
+		"..obBBBBBBBBbo..",
+		"..oBbBBBBBBbBo..",
+		"..oBBbBBBBbBBo..",
+		"..oBBBbRRbBBBo..",
+		"..oBBBBReBBBBo..",
+		"..oBBBbBBbBBBo..",
+		"..oBBbBBBBbBBo..",
+		"..obbbbbbbbbbo..",
+		"..oooooooooooo..",
+		"................",
+		"................",
+	],
 	## Pixelheim's post box on the square (PIX-320): a slate-roofed box on a
 	## post, its slot under the eave and an envelope's back on its front.
 	## 16x26, foot on the bottom row.

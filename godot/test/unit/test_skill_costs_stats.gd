@@ -244,6 +244,35 @@ func test_large_text_keeps_the_heros_line_and_fits() -> void:
 	assert_eq(out.size(), 0, "\n".join(out))
 
 
+## PIX-639: the Stats rows left out the gear's +N the pack's doll shows in
+## gold, and their own « +1 » was a point to spend. A row wears the gear's
+## share in the doll's gold tag, and a point to spend is a word.
+func test_a_stat_row_wears_the_gears_share_and_a_point_is_a_word() -> void:
+	_lend("warrior")
+	var pack := GameState.pack
+	pack.gear_by_uid(HeroRules.weapon(pack)["uid"])["affixes"] = {"dexterity": 2}
+	GameState.hero.stat_points = 1
+	var screen: Screen = await _sheet()
+	var dex := Skills.STATS.find("dexterity")
+	assert_eq(screen.rows[dex]["bonus"], 2, "the sword's DEX")
+	assert_eq(screen.rows[Skills.STATS.find("strength")]["bonus"], 0, "none on STR")
+	var tags: Array = (screen.list.get_child(dex) as Node).find_children("words", "Label", true, false)
+	assert_eq(tags.map(func(words: Label) -> String: return words.text), ["+2"], "its gold tag on the row")
+	for row: Dictionary in screen.rows.slice(0, Skills.STATS.size()):
+		assert_eq(row["note"], Text.t("Raise"), "a point to spend, in a word")
+
+
+## PIX-639: a warrior's DEX card said « powers bows, daggers and DEX skills »
+## for « Now » and « With a point » alike. A point that changes nothing says so.
+func test_a_point_that_changes_nothing_says_so() -> void:
+	_lend("warrior")
+	var screen: Screen = await _sheet()
+	screen._select(Skills.STATS.find("dexterity"))
+	assert_string_contains(screen.info.text, Text.t("With a point: nothing for your weapon or skills yet"))
+	screen._select(Skills.STATS.find("strength"))
+	assert_string_contains(screen.info.text, Text.t("With a point: %s") % Skills.info("strength", GameState.hero, GameState.pack)["next"], "a point that adds says what")
+
+
 func test_every_stat_row_has_its_icon() -> void:
 	if ItemIcons.stat("strength") == null:
 		pass_test("no paid art here")

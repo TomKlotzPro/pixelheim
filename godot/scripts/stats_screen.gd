@@ -47,7 +47,10 @@ func _info() -> String:
 		var info := Skills.info(stat, hero, pack)
 		about = [
 			"%s %d" % [Text.t(Skills.ABBR[stat]), hero.stats[stat]], String(info["blurb"]),
-			Text.t("Now: %s") % info["now"], Text.t("With a point: %s") % info["next"],
+			Text.t("Now: %s") % info["now"],
+			# A point that changes nothing says so (PIX-639: DEX's card said
+			# « powers bows, daggers and DEX skills » twice to a warrior).
+			Text.t("With a point: %s") % info["next"] if info["next"] != info["now"] else Text.t("With a point: nothing for your weapon or skills yet"),
 		]
 	elif selected < rows.size():
 		# A rank beyond the tree says what it buys before a point goes in
@@ -73,7 +76,9 @@ func _info() -> String:
 func _verb() -> String:
 	var hero := GameState.hero
 	if selected < Skills.STATS.size():
-		return Text.t("spend a point (%d left)") % hero.stat_points if hero.stat_points > 0 else ""
+		# Its points named (PIX-639: the line over the sheet counted skill
+		# points beyond the tree, and this the stat points, both « points »).
+		return Text.t("spend a stat point (%d left)") % hero.stat_points if hero.stat_points > 0 else ""
 	if selected < rows.size() and rows[selected]["enabled"]:
 		return Text.t("spend a skill point (%d left)") % hero.skill_points
 	return ""
@@ -94,7 +99,11 @@ func _rows() -> Array[Dictionary]:
 			"icon": ItemIcons.stat(stat),
 			"tag": Text.t("Weapon") if stat == held else "",
 			"label": "%s  %d" % [Text.t(Skills.ABBR[stat]), hero.stats[stat]],
-			"note": "+1" if hero.stat_points > 0 else "",
+			# The gear's share after the value, in gold, as the doll shows it,
+			# and a point to spend said in a word (PIX-639: a « +1 » here was
+			# the point, and on the doll the gear's).
+			"bonus": GameState.pack.granted_stat(stat),
+			"note": Text.t("Raise") if hero.stat_points > 0 else "",
 			"enabled": hero.stat_points > 0,
 			"why": "No stat points to spend. Level up to earn more.",
 			"action": _spend.bind(stat),

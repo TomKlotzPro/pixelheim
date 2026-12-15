@@ -2821,6 +2821,10 @@ msgid "After the Night of Bells, a door of black iron opens under the summit: th
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "After the bounty board's « where », the map opens on the lair's page, only from where you asked"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "After the fire the gatehouse is scorched and a tower has lost its roof; the Hamlet mends it"
 msgstr ""
 
@@ -3146,6 +3150,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Bright things now glow in the dark: lamps, fires, torches, lit windows and spells bloom softly around themselves at night and underground, while the pixels stay crisp and daylight stays clear"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Broken Lines"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4605,6 +4613,10 @@ msgid "Hilda quenches deep pieces: gold and a gem for +1 to their strongest stat
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Hilda's and the mayor's portraits show their faces again, and every speaker's portrait reaches above the head"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Hilda's tabs stand in one strip in the same place on every tab"
 msgstr ""
 
@@ -5566,6 +5578,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "OPTIONS FROM THE TITLE: set sound and keys before you make a hero"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Odile's letter is a sealed envelope, Greyhold's notice a notice board, a boss's marked floor lies under the fighters, and no tree grows over a camp fire or the fish cart"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6681,6 +6697,10 @@ msgid "Small things put right: hero creation answers its keys again (role, look,
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Smaller fixes: the new corner's glow at home, a giver's line the next day, the satchel rows, the E cap and place cards clear of people, the sea cave's floor numbers, a counter's red line with Large text, French on Odo's Home tab, a finished quest no longer pointing at its item, Ivo's postmark once, and « Market day! » beside the barker"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Smithing shaves the Forge's prices and, at level 5, unlocks the +8 masterwork cap"
 msgstr ""
 
@@ -6774,6 +6794,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Stats says how many points you have left to spend; in Options, left and right move between a key row's columns and only E rebinds"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Stats shows the gear's bonus in gold beside each stat, says when a point would change nothing yet, and counts stat points apart from skill points"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7689,6 +7713,10 @@ msgid "The Wilds Bite"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The alchemy nook lists the potions in your pack, and the Journal's Letters, Post and Feats stop at their end with a scroll bar"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The app shell slimmed from four hundred lines to a router: the soundscape, the ascension scene and the keyboard each live in their own room now"
 msgstr ""
 
@@ -7750,6 +7778,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The chosen waypoint's ring and its marker share one centre at any window size"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The cliff above the wood on the Saltmere road is notched instead of ruled across the whole screen"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8177,7 +8209,15 @@ msgid "The people of the Reach now answer what you've done: a letter delivered, 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The pine wood behind the mountain gate has a wandering edge in the ash instead of straight sides, with no lawn left by the gatehouse"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The places you carry post to grow in three steps as their road fills, each shown with a little tour of its own: Saltmere's lighthouse mended, glazed in sea glass, then lit; a stall at the miners' camp; Mabel's tent at Greyhold become a market; a lodge with its fire lit at Gunnar's camp"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The playtest's lessons, and its shop, ledger and workbench presets fixed"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8874,6 +8914,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Walk up to a closed road and it tells you what opens it; the journal, the arrow and the map then lead you there"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Walking along a row past someone standing a row up or down, the hero slides by instead of stopping dead"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -18981,7 +19025,7 @@ msgid "Ashes"
 msgstr ""
 
 #: assets/data/town.json
-msgid "Barrels stacked round the old one: the store fills its corner."
+msgid "Barrels stacked round the old one, and the store fills its corner."
 msgstr ""
 
 #: assets/data/town.json
@@ -19133,7 +19177,7 @@ msgid "Light a lamp at the Mirefen Pass"
 msgstr ""
 
 #: assets/data/town.json
-msgid "Mana or stamina back a point faster, and a warm meal at dawn: Hunter's Stew when you wake at home without one."
+msgid "Mana or stamina back a point faster, and a warm meal at dawn, a Hunter's Stew, when you wake at home without one."
 msgstr ""
 
 #: assets/data/town.json
@@ -19185,7 +19229,7 @@ msgid "New planks on the burnt bridge north of town, lashed with Brin's best rop
 msgstr ""
 
 #: assets/data/town.json
-msgid "Nothing more: the barrel already kept everything. It looks the part now."
+msgid "Nothing more, since the barrel already kept everything. It looks the part now."
 msgstr ""
 
 #: assets/data/town.json
@@ -19798,6 +19842,10 @@ msgstr ""
 
 #: assets/data/wayside.json
 msgid "The mayor! A big house for a big chair. Here, let me stamp your book. Couriers' honour."
+msgstr ""
+
+#: assets/data/wayside.json
+msgid "The mayor! A big house for a big chair. Your book has our mark already, I see. Couriers' honour."
 msgstr ""
 
 #: assets/data/wayside.json
@@ -20678,6 +20726,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Display %s"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "In your pack:"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -23337,7 +23389,15 @@ msgid "Now: %s"
 msgstr ""
 
 #: scripts/stats_screen.gd
+msgid "Raise"
+msgstr ""
+
+#: scripts/stats_screen.gd
 msgid "With a point: %s"
+msgstr ""
+
+#: scripts/stats_screen.gd
+msgid "With a point: nothing for your weapon or skills yet"
 msgstr ""
 
 #: scripts/stats_screen.gd
@@ -23345,11 +23405,11 @@ msgid "Your tree is whole: %d skill point%s to spend beyond it, below."
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "spend a point (%d left)"
+msgid "spend a skill point (%d left)"
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "spend a skill point (%d left)"
+msgid "spend a stat point (%d left)"
 msgstr ""
 
 #: scripts/title_screen.gd
