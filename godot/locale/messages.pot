@@ -165,10 +165,6 @@ msgid "A Deepwood pike, and it knows it. It took your bait out of pity. Cooks li
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "A Tuft of Snowball"
-msgstr ""
-
-#: assets/data/catalog.json
 msgid "A ball of ice that never melts, held in the off hand. Blows come slower near it. Crafted, never sold."
 msgstr ""
 
@@ -1381,7 +1377,7 @@ msgid "Oilskin Hood"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Old Biscuit's. Half eaten, and not by you. Bram says it was his to begin with."
+msgid "Old Biscuit's. Half eaten, and not by you. It smells of Sela's pie."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1670,6 +1666,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Smugglers' Rum"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Snowball's Tuft"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -11969,7 +11969,7 @@ msgid "The ghost who haunts the fen to complain about the fog."
 msgstr ""
 
 #: assets/data/economy.json
-msgid "The goblin who ate Bram's lunch. Then came back for the plate."
+msgid "The goblin who ate Sela's pie off the windowsill. Then came back for the dish."
 msgstr ""
 
 #: assets/data/economy.json
@@ -12893,7 +12893,7 @@ msgid "Ola the Fisher"
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Old Biscuit's down? Did you get my lunch back? ...No. Don't tell me what state it's in."
+msgid "Old Biscuit's down? Sela will want her pie dish back. ...Don't tell her what state it's in."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -20341,11 +20341,19 @@ msgid "LEGEND"
 msgstr ""
 
 #: scripts/bounty_screen.gd
+msgid "LEGEND SLAIN"
+msgstr ""
+
+#: scripts/bounty_screen.gd
 msgid "LEGEND: %s"
 msgstr ""
 
 #: scripts/bounty_screen.gd
 msgid "Last seen: %s."
+msgstr ""
+
+#: scripts/bounty_screen.gd
+msgid "Legend slain: %s"
 msgstr ""
 
 #: scripts/bounty_screen.gd

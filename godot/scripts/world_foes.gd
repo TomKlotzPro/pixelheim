@@ -229,13 +229,21 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 		# One that keeps the hero's gold never runs off (PIX-622), nor the
 		# week's legend (PIX-641): its pack is out whatever the hour, a lamp's
 		# ring or not, and never long down.
-		var owed := not GameState.spoils.grudge_at(id).is_empty() or not GameState.spoils.legend_at(id).is_empty()
+		var legend := GameState.spoils.legend_at(id)
+		var owed := not GameState.spoils.grudge_at(id).is_empty() or not legend.is_empty()
 		if not owed and (not Packs.is_out(spawn, night) or Lamps.keeps_off(spawn, rings)):
 			if not members.is_empty() and hidden:
 				for member: Node in members:
 					member.queue_free()
 				pack_alive.erase(id)
 			continue
+		# The week turned with its pack already out: it goes, unseen, and comes
+		# back led by the new legend.
+		if hidden and not legend.is_empty() and not members.is_empty() and not members.any(func(member: Enemy) -> bool: return member.fighter.get("legend", "") == legend["id"]):
+			for member: Node in members:
+				member.queue_free()
+			pack_alive.erase(id)
+			members = []
 		var asleep := Packs.asleep(spawn, minute)
 		if members.is_empty():
 			if id in GameState.world.slain:
@@ -640,7 +648,7 @@ func ring_spot(enemy: Node) -> Vector2:
 
 ## The foe that fells the hero now (PIX-622): the nearest one hunting them,
 ## as {spawn, kind}; {} when that is no pack's (a boss, a named monster, a
-## mimic), whose gold a fall still loses.
+## mimic) or the week's legend (PIX-641), whose gold a fall still loses.
 func feller() -> Dictionary:
 	var nearest: Enemy = null
 	var hero: Vector2 = world.player.global_position
@@ -649,7 +657,7 @@ func feller() -> Dictionary:
 			continue
 		if nearest == null or enemy.global_position.distance_squared_to(hero) < nearest.global_position.distance_squared_to(hero):
 			nearest = enemy
-	if nearest == null or nearest.spawn_id == "" or fights_like_boss(nearest):
+	if nearest == null or nearest.spawn_id == "" or fights_like_boss(nearest) or nearest.fighter.has("legend"):
 		return {}
 	return {"spawn": nearest.spawn_id, "kind": String(nearest.fighter["id"])}
 

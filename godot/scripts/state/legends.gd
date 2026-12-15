@@ -3,11 +3,11 @@ class_name Legends
 ## Local legends on the bounty board (PIX-641). Each week the board posts
 ## one, an elite of ground the hero has beaten, lifted to the hero's level as the Kings'
 ## Vault lifts its floors, under a name and a line in the village's words
-## ("Old Biscuit: the goblin who ate Bram's lunch"). It leads its pack at
+## ("Old Biscuit: the goblin who ate Sela's pie off the windowsill"). It leads its pack at
 ## the pack's home, marked on the map as a hunt's lair is, so beaten ground
 ## is worth a walk again, one notice at a time. Nothing expires: an unslain
 ## legend waits however many weeks go by, and the next goes up the week
-## after it falls. The first is the first whose ground the story has beaten;
+## after it falls. The first is of the ground the hero beat first;
 ## each after is dealt at a fall from the week after it and the seed, among
 ## the legends of the ground beaten by then, never the one just slain, so
 ## only the fall is saved (WorldState.legend: {fell, slain, next}). Slain,
@@ -35,14 +35,16 @@ static func week_of(steps: float) -> int:
 	return floori(Gathering.day_of(steps) / float(Choices.WEEK))
 
 
-## The legends whose ground is beaten, in the order the story beats it.
+## The legends whose ground is beaten, in the list's order.
 static func beaten(progression: ProgressionState, settlement: SettlementState) -> Array:
 	return all().filter(func(legend: Dictionary) -> bool: return MainQuest.holds(legend["when"], progression, settlement))
 
 
 ## The legend wanted in `week` after `fall` (WorldState.legend, {} before a
-## first fall), {} for none: the next one from the week after a fall, the
-## first beaten before any.
+## first fall), {} for none: the next one from the week after a fall; before
+## any, the one of the ground beaten first, in the order its keepers fell
+## (ProgressionState.hunted: every `when` is a named monster slain), so one
+## listed before it but beaten after never swaps in.
 static func wanted(fall: Dictionary, week: int, progression: ProgressionState, settlement: SettlementState) -> Dictionary:
 	if not fall.is_empty() and week <= int(fall["fell"]):
 		return {}
@@ -50,7 +52,11 @@ static func wanted(fall: Dictionary, week: int, progression: ProgressionState, s
 	if not next.is_empty():
 		return next
 	var open := beaten(progression, settlement)
-	return {} if open.is_empty() else open[0]
+	for named: String in progression.hunted:
+		for legend: Dictionary in open:
+			if legend["when"]["named"] == named:
+				return legend
+	return {}
 
 
 ## The one that fell in `week`, its notice up until the next goes up; {}
@@ -88,8 +94,8 @@ static func piece(level: int, roll: Callable) -> Dictionary:
 	return InventoryState.create_gear(ids[mini(ids.size() - 1, floori(float(roll.call()) * ids.size()))], "epic", roll)
 
 
-## What it pays, as the notice says it.
-static func prize_line(legend: Dictionary) -> String:
-	if legend["prize"] == PIECE:
+## What it pays (`prize`, Spoils.legend_prize), as the notice says it.
+static func prize_line(prize: String) -> String:
+	if prize == PIECE:
 		return Text.t("a piece with a quirk")
-	return Text.t("%s, a trophy for your shelf") % Text.mid(Catalog.item_name(legend["prize"]))
+	return Text.t("%s, a trophy for your shelf") % Text.mid(Catalog.item_name(prize))

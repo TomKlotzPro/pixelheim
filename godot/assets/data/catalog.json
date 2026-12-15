@@ -2221,7 +2221,7 @@
       "sprite": "bread",
       "weight": 0,
       "value": 15,
-      "description": "Old Biscuit's. Half eaten, and not by you. Bram says it was his to begin with."
+      "description": "Old Biscuit's. Half eaten, and not by you. It smells of Sela's pie."
     },
     "rattles_jawbone": {
       "name": "Sir Rattles' Jawbone",
@@ -2240,7 +2240,7 @@
       "description": "Two purses for one gate. The buyer never asked for his money back. He was too embarrassed."
     },
     "snowball_tuft": {
-      "name": "A Tuft of Snowball",
+      "name": "Snowball's Tuft",
       "category": "misc",
       "sprite": "pelt",
       "weight": 0,

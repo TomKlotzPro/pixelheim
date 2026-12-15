@@ -165,10 +165,6 @@ msgid "A Deepwood pike, and it knows it. It took your bait out of pity. Cooks li
 msgstr "Un brochet des Bois-Profonds, et il le sait. Il a mordu à votre appât par pitié. Se cuisine comme n'importe quel poisson frais, ce qu'il détesterait entendre."
 
 #: assets/data/catalog.json
-msgid "A Tuft of Snowball"
-msgstr "Une touffe de Boule-de-Neige"
-
-#: assets/data/catalog.json
 msgid "A ball of ice that never melts, held in the off hand. Blows come slower near it. Crafted, never sold."
 msgstr "Une boule de glace qui ne fond jamais, tenue dans la main gauche. Près d'elle, les coups ralentissent. Fait main, jamais en vente."
 
@@ -1381,8 +1377,8 @@ msgid "Oilskin Hood"
 msgstr "Capuche cirée"
 
 #: assets/data/catalog.json
-msgid "Old Biscuit's. Half eaten, and not by you. Bram says it was his to begin with."
-msgstr "Celui de Vieux Biscuit. À moitié mangé, et pas par vous. Bram dit qu'il était à lui au départ."
+msgid "Old Biscuit's. Half eaten, and not by you. It smells of Sela's pie."
+msgstr "Celui de Vieux Biscuit. À moitié mangé, et pas par vous. Il sent la tarte de Sela."
 
 #: assets/data/catalog.json
 msgid "Old Boot"
@@ -1671,6 +1667,10 @@ msgstr "Brochet suffisant"
 #: assets/data/catalog.json
 msgid "Smugglers' Rum"
 msgstr "Rhum des contrebandiers"
+
+#: assets/data/catalog.json
+msgid "Snowball's Tuft"
+msgstr "La Touffe de Boule-de-Neige"
 
 #: assets/data/catalog.json
 msgid "Somebody's Hat"
@@ -11969,8 +11969,8 @@ msgid "The ghost who haunts the fen to complain about the fog."
 msgstr "Le fantôme qui hante la fange pour se plaindre du brouillard."
 
 #: assets/data/economy.json
-msgid "The goblin who ate Bram's lunch. Then came back for the plate."
-msgstr "Le gobelin qui a mangé le déjeuner de Bram. Puis il est revenu chercher l'assiette."
+msgid "The goblin who ate Sela's pie off the windowsill. Then came back for the dish."
+msgstr "Le gobelin qui a mangé la tarte de Sela sur le rebord de la fenêtre. Puis il est revenu chercher le plat."
 
 #: assets/data/economy.json
 msgid "The orc who wants a word with whoever is in charge of the weather."
@@ -12893,8 +12893,8 @@ msgid "Ola the Fisher"
 msgstr "Ola la pêcheuse"
 
 #: assets/data/npcs.json
-msgid "Old Biscuit's down? Did you get my lunch back? ...No. Don't tell me what state it's in."
-msgstr "Vieux Biscuit est tombé ? Vous avez récupéré mon déjeuner ? … Non. Ne me dites pas dans quel état il est."
+msgid "Old Biscuit's down? Sela will want her pie dish back. ...Don't tell her what state it's in."
+msgstr "Vieux Biscuit est tombé ? Sela va vouloir récupérer son plat à tarte. … Ne lui dites pas dans quel état il est."
 
 #: assets/data/npcs.json
 msgid "Old Hessa"
@@ -20341,12 +20341,20 @@ msgid "LEGEND"
 msgstr "LÉGENDE"
 
 #: scripts/bounty_screen.gd
+msgid "LEGEND SLAIN"
+msgstr "LÉGENDE ABATTUE"
+
+#: scripts/bounty_screen.gd
 msgid "LEGEND: %s"
 msgstr "LÉGENDE : %s"
 
 #: scripts/bounty_screen.gd
 msgid "Last seen: %s."
 msgstr "Aux dernières nouvelles : %s."
+
+#: scripts/bounty_screen.gd
+msgid "Legend slain: %s"
+msgstr "Légende abattue : %s"
 
 #: scripts/bounty_screen.gd
 msgid "No notices yet. The board waits for word from the wilds."

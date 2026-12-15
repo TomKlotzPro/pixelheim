@@ -421,6 +421,17 @@ func legend_at(spawn_id: String) -> Dictionary:
 	return wanted if wanted.get("spawn", "") == spawn_id else {}
 
 
+## What `legend` pays now: its trophy, or a piece with a quirk once the hero
+## has the trophy (in the pack, the barrel or on the shelf, which takes one
+## of each), as a legend dealt again pays.
+func legend_prize(legend: Dictionary) -> String:
+	var prize: String = legend["prize"]
+	var stored: Dictionary = owner.settlement.house.get("storage", {})
+	if prize != Legends.PIECE and (owner.pack.items.get(prize, 0) > 0 or prize in owner.household.trophies() or stored.get(prize, 0) > 0):
+		return Legends.PIECE
+	return prize
+
+
 ## Legend `legend_id`, met at `level`, is slain: its fall saved with the
 ## next one dealt, its prize in the pack and the village's news. The prize
 ## as a win (Gains) to float up with the kill's, {} for one not wanted.
@@ -428,15 +439,16 @@ func slay_legend(legend_id: String, level: int) -> Dictionary:
 	var wanted := legend()
 	if wanted.is_empty() or wanted["id"] != legend_id:
 		return {}
+	var prize := legend_prize(wanted)
 	owner.world.legend = Legends.after_fall(legend_id, Legends.week_of(owner.world.steps), owner.progression, owner.settlement)
 	var won := Gains.none()
-	if wanted["prize"] == Legends.PIECE:
+	if prize == Legends.PIECE:
 		var piece := Legends.piece(level, owner.roll)
 		owner.pack.gear.append(piece)
 		Gains.add_piece(won, piece)
 	else:
-		owner.pack.add_item(wanted["prize"])
-		Gains.add_item(won, wanted["prize"])
+		owner.pack.add_item(prize)
+		Gains.add_item(won, prize)
 	owner.last_deed = {"kind": "legend", "of": legend_id, "name": wanted["name"]}
 	owner.pack_changed()
 	return won

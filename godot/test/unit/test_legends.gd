@@ -7,6 +7,8 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 const WEEK_STEPS := Choices.WEEK * DayNight.DAY_CYCLE_STEPS
 
 var state: Node
+## GameState's own, while a test lends it this one's (the board reads it).
+var _kept := []
 
 
 func before_each() -> void:
@@ -16,13 +18,24 @@ func before_each() -> void:
 	state.progression.prologue = Prologue.DONE
 
 
+func after_each() -> void:
+	if not _kept.is_empty():
+		GameState.world = _kept[0]
+		GameState.progression = _kept[1]
+		GameState.settlement = _kept[2]
+		_kept = []
+
+
+## The forest is beaten once Old Greymaw falls.
 func _beat_the_forest() -> void:
-	state.progression.quests["maren_relics"] = {"progress": 0, "done": false}
+	state.progression.hunted.append("greymaw")
 
 
 func test_none_until_ground_is_beaten() -> void:
 	assert_true(state.spoils.legend().is_empty(), "a new hero's board has none")
 	assert_true(state.spoils.slay_legend("", 3).is_empty(), "and any other kill pays nothing of one")
+	state.progression.quests["maren_relics"] = {"progress": 0, "done": false}
+	assert_true(state.spoils.legend().is_empty(), "Maren's relics asked for: the forest isn't beaten yet")
 	_beat_the_forest()
 	assert_eq(state.spoils.legend()["id"], "old_biscuit", "the first beaten is the first posted")
 	assert_eq(state.spoils.legend_at("forest_2")["id"], "old_biscuit", "at its pack's home")
@@ -47,6 +60,61 @@ func test_slain_it_pays_and_the_next_goes_up_the_week_after() -> void:
 	state.world.steps += WEEK_STEPS
 	assert_eq(state.spoils.legend()["id"], "duchess", "the next goes up the week after")
 	assert_true(Legends.just_slain(state.world.legend, 4).is_empty())
+
+
+## The first goes up for the ground beaten first: one listed before it but
+## beaten after never swaps in, and it waits until slain.
+func test_the_first_is_of_the_ground_beaten_first_and_stays() -> void:
+	state.progression.hunted.append("tidecaller")
+	assert_eq(state.spoils.legend()["id"], "sir_rattles", "the coast beaten first: its first legend")
+	_beat_the_forest()
+	assert_eq(state.spoils.legend()["id"], "sir_rattles", "the forest beaten after, listed before: it waits its turn")
+	state.world.steps = 2 * WEEK_STEPS
+	assert_eq(state.spoils.legend()["id"], "sir_rattles", "weeks on, still up")
+	state.spoils.slay_legend("sir_rattles", 5)
+	state.world.steps += WEEK_STEPS
+	assert_true(state.spoils.legend()["id"] in ["old_biscuit", "duchess", "big_clacky"], "then any other beaten")
+
+
+## A trophy the hero already has (dealt again: the forest alone deals Old
+## Biscuit and Duchess in turn) pays a piece with a quirk instead, wherever
+## the first is kept, and the notice says so.
+func test_a_trophy_won_already_pays_a_piece() -> void:
+	_beat_the_forest()
+	var biscuit := Legends.by_id("old_biscuit")
+	assert_eq(state.spoils.legend_prize(biscuit), "last_biscuit", "the first time, its trophy")
+	state.pack.add_item("last_biscuit")
+	assert_eq(state.spoils.legend_prize(biscuit), Legends.PIECE, "in the pack")
+	state.settlement.house["owned"] = true
+	state.household.store_item("last_biscuit")
+	assert_eq(state.spoils.legend_prize(biscuit), Legends.PIECE, "in the barrel")
+	state.household.take_item("last_biscuit")
+	assert_true(state.household.display_trophy("last_biscuit"), "on the shelf")
+	assert_eq(state.spoils.legend_prize(biscuit), Legends.PIECE, "on the shelf")
+	assert_eq(state.spoils.legend_prize(Legends.by_id("duchess")), Legends.PIECE, "a piece is a piece")
+	var gear_before: int = state.pack.gear.size()
+	var won: Dictionary = state.spoils.slay_legend("old_biscuit", 6)
+	assert_eq(state.pack.gear.size(), gear_before + 1, "slain again: a piece")
+	assert_eq(int(state.pack.items.get("last_biscuit", 0)), 0, "and no second trophy")
+	assert_eq(won["items"].map(func(item: Dictionary) -> String: return item["rarity"]), ["epic"], "what floats up is the piece")
+	assert_eq(Legends.prize_line(Legends.PIECE), "a piece with a quirk")
+
+
+## Slain, its row goes under the wanted notices, heading the slain, for the
+## rest of its week (the board's own order: the wanted first, then the slain).
+func test_a_slain_legend_heads_the_slain_on_the_board() -> void:
+	_kept = [GameState.world, GameState.progression, GameState.settlement]
+	GameState.world = state.world
+	GameState.progression = state.progression
+	GameState.settlement = state.settlement
+	_beat_the_forest()
+	state.progression.hunted.append_array(["tidecaller", "seam_warden"])
+	var board: BountyScreen = autofree(BountyScreen.new())
+	var labels := func() -> Array: return board._rows().map(func(row: Dictionary) -> String: return "%s:%s" % [row["label"], row["enabled"]])
+	assert_eq(labels.call(), ["Old Biscuit:true", "The Drowned Knight:true", "Old Greymaw:false"], "wanted, it leads the wanted")
+	state.world.legend = Legends.after_fall("old_biscuit", 0, state.progression, state.settlement)
+	assert_eq(labels.call(), ["The Drowned Knight:true", "Old Biscuit:false", "Old Greymaw:false"], "slain, it heads the slain")
+	assert_eq(board._rows()[1]["note"], "LEGEND SLAIN", "a legend's own word")
 
 
 func test_a_piece_has_a_quirk_at_its_level() -> void:
@@ -108,6 +176,8 @@ func test_every_legend_is_whole() -> void:
 		assert_true(home.has("species") and Packs.is_out(home, false), "%s: a day pack of its own kind" % id)
 		assert_ne(Grudge.where(legend), "", "%s: said where" % id)
 		assert_true(MainQuest.holds(legend["when"], state.progression, state.settlement) == false, "%s: posted only once its ground is beaten" % id)
+		assert_eq(legend["when"]["kind"], "hunted", "%s: its ground beaten as its keeper falls, so the first dealt keeps to the order they fell" % id)
+		assert_false(Hunts.named(String(legend["when"]["named"])).is_empty(), "%s: by a named monster or boss" % id)
 		assert_lte(String(legend["line"]).length(), 90, "%s: a line, not a tale" % id)
 		var prize: String = legend["prize"]
 		assert_true(prize == Legends.PIECE or (Town.trophy_buffs().has(prize) and Catalog.item(prize).get("category", "") == "misc"), "%s: a piece or a trophy" % id)
