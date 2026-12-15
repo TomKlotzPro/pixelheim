@@ -18,7 +18,7 @@ grudge-foe | --map overworld --at 60,34 --grudge forest_1:slime:20 | grudge=Nige
 grudge-settle | --map overworld --at 60,34 --grudge forest_1:slime:20 settle --lang en | gold=64 floats=\+34 gold.* grudge=none deed:Nigel | combat quest
 # The log says so as it is slain in the fight (PIX-634): waiting the fight
 # out, it showed under the waking line once the pack felled the hero.
-grudge-back-now | --map overworld --at 60,34 --grudge forest_1:slime:20 settle --lang en | grudge=none deed:Nigel log=Nigel had your gold\. It's yours again, and half as much besides\.( / waiting: .+)? | combat quest
+grudge-back-now | --map overworld --at 60,34 --grudge forest_1:slime:20 settle --lang en | grudge=none deed:Nigel log=Nigel had your gold\. It's yours again, and half as much besides\. | combat quest
 # A fall to another foe moves the grudge: the old one keeps its gold and
 # its name, and the board's notice is the new one's.
 grudge-moves | --map town --at 43,22 --grudge forest_1:slime:20,forest_2:goblin:15 --keys w,e --lang en | open=bounty_screen grudge=\w+:slime:20@forest_1 \w+:goblin:15@forest_2 notice:WANTED: \w+ / Goblin\. .* | town quest screen

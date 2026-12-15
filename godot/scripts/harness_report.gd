@@ -836,7 +836,12 @@ func field_lived() -> String:
 func field_log() -> String:
 	var queue: TextBudget = world.messages._log
 	var lines: Array = queue.showing.map(func(entry: Dictionary) -> String: return entry["text"])
-	lines.append_array(queue.waiting.map(func(entry: Dictionary) -> String: return "waiting: " + entry["text"]))
+	# A hint waiting is left out: it comes on real seconds, so CI's slower
+	# runners queued the dodge hint behind a line local runs never saw
+	# (grudge-back-now, deep-again). `hint=` reports the hints.
+	for entry: Dictionary in queue.waiting:
+		if not entry.has("hint"):
+			lines.append("waiting: " + entry["text"])
 	return " / ".join(lines)
 
 
