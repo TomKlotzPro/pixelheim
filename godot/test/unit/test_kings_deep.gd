@@ -63,9 +63,16 @@ func test_the_stair_opens_under_the_king_once_he_is_down() -> void:
 	# Coming back up, no pack waits by the stair: as far off as from every
 	# other way in (Packs' safeTiles, across or down, whichever is more).
 	var safe := int(Packs.rules()["safeTiles"])
-	for spawn: Dictionary in Bestiary.spawns_on("vault_5"):
+	var open := Depths.spawns_by(hoard)
+	for spawn: Dictionary in open:
 		var off := Vector2i(int(spawn["x"]), int(spawn["y"])) - ARRIVE
 		assert_gte(maxi(absi(off.x), absi(off.y)), safe, "%s waits %d cells or more from where a hero comes up" % [spawn["id"], safe])
+	# Until he is down, his guards stand at his feet (PIX-646: moved off the
+	# stair for everyone, his fight had lost them); the same packs either way.
+	var guarded := Depths.spawns_by(shut)
+	assert_eq(guarded.map(func(spawn: Dictionary) -> String: return spawn["id"]), open.map(func(spawn: Dictionary) -> String: return spawn["id"]))
+	assert_true(guarded.any(func(spawn: Dictionary) -> bool: return Vector2i(int(spawn["x"]), int(spawn["y"])) == UNDER + Vector2i.DOWN), "a guard pack at the King's feet")
+	assert_false(open.any(func(spawn: Dictionary) -> bool: return Vector2i(int(spawn["x"]), int(spawn["y"])) == UNDER + Vector2i.DOWN), "moved off the stair once it opens")
 	for other: String in ["vault_1", "vault_4", "seacave_grotto"]:
 		var map := MapData.load_by_id(other)
 		assert_eq(Depths.open_lower(map, ["hollow_king", "tidecaller"], 40, 0), Depths.NOWHERE, "%s has none" % other)

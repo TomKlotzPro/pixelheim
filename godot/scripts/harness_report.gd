@@ -626,6 +626,20 @@ func field_gather() -> String:
 	return "%s @%s" % [Bearing.line(lead), mark]
 
 
+func field_guards() -> String:
+	var lower := Depths.lower_of(world.map.id)
+	if lower.is_empty():
+		return ""
+	var landing := Vector2i(int(lower["under"]["arrive"]["x"]), int(lower["under"]["arrive"]["y"]))
+	var near := 0
+	for mob: Node in world.get_tree().get_nodes_in_group("mobs"):
+		var foe := mob as Enemy
+		var off := Packs.cell_of(foe.global_position) - landing
+		if not foe.dying and maxi(absi(off.x), absi(off.y)) < int(Packs.rules()["safeTiles"]):
+			near += 1
+	return str(near) if near > 0 else "none"
+
+
 func field_hall() -> String:
 	var view: MapView = world.view
 	if view == null:

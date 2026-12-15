@@ -221,7 +221,9 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 	var standing := _standing()
 	# No night pack rises inside a lit lamp's ring (PIX-323).
 	var rings := Lamps.now(world.map.id)
-	for spawn: Dictionary in Bestiary.spawns_on(world.map.id):
+	# Where the map as it stands puts them (PIX-646: the hoard's guards move
+	# off the lower stair once it opens).
+	for spawn: Dictionary in Depths.spawns_by(world.map):
 		var id: String = spawn["id"]
 		var home := MapView.center(Vector2i(spawn["x"], spawn["y"]))
 		var members: Array = standing.get(id, [])

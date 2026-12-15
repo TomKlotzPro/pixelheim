@@ -193,8 +193,9 @@ static func wind(map_id: String) -> String:
 ## A planned floor as DungeonFloor.lay takes it: its seed, a pack per room
 ## after the entrance, its region and lift, a stair down unless it's the
 ## bottom, its set piece; on a first floor (the Kings' Vault's, PIX-257),
-## its stairs up lead out the dungeon's way in (`out`).
-static func _spec(map_id: String) -> Dictionary:
+## its stairs up lead out the dungeon's way in (`out`). `open`: its lower
+## stair open (PIX-646), its landing kept clear too.
+static func _spec(map_id: String, open := false) -> Dictionary:
 	var entry := floor_of(map_id)
 	var planned: Dictionary = entry["plan"]
 	var spec := {
@@ -209,10 +210,10 @@ static func _spec(map_id: String) -> Dictionary:
 	if entry.has("depth"):
 		spec["spawnsAs"] = "%s_below_%d" % [entry["dungeon"], entry["depth"]]
 	# A hero coming up from the deep lands by the lower stair: no pack waits
-	# there either (PIX-643 review: the hoard's guard stood two cells off).
-	var lower := lower_of(map_id)
-	if not lower.is_empty():
-		spec["arrive"] = _cell(lower["under"]["arrive"])
+	# there either (PIX-643 review: the hoard's guard stood two cells off),
+	# once it is open (PIX-646: until then the King's guards stand at his feet).
+	if open:
+		spec["arrive"] = _cell(lower_of(map_id)["under"]["arrive"])
 	if int(entry["number"]) == 1 and dungeon(entry["dungeon"]).has("out"):
 		spec["out"] = dungeon(entry["dungeon"])["out"]
 	if planned.has("setPiece"):
@@ -221,11 +222,24 @@ static func _spec(map_id: String) -> Dictionary:
 
 
 ## A planned floor's layout (DungeonFloor.lay plus {spawns, down, find,
-## piece_cells}), for reading only.
-static func plan(map_id: String) -> Dictionary:
-	if not _plans.has(map_id):
-		_plans[map_id] = DungeonFloor.lay(_spec(map_id))
-	return _plans[map_id]
+## piece_cells}), for reading only; `open`, as its packs stand once its
+## lower stair is open (spawns_by).
+static func plan(map_id: String, open := false) -> Dictionary:
+	var key := map_id + (" open" if open else "")
+	if not _plans.has(key):
+		_plans[key] = DungeonFloor.lay(_spec(map_id, open))
+	return _plans[key]
+
+
+## The packs at home on `map` as it stands (PIX-646): on the bottom floor
+## with its lower stair open, laid clear of where a hero comes up from the
+## deep as of every other way in; while the Hollow King keeps the hoard, his
+## guards wait at his feet. Every other map's are the Bestiary's.
+static func spawns_by(map: MapData) -> Array:
+	var lower := lower_of(map.id)
+	if lower.is_empty() or not map.portals.has(_cell(lower["under"])):
+		return Bestiary.spawns_on(map.id)
+	return plan(map.id, true)["spawns"]
 
 
 ## A planned floor's map, laid out afresh to be walked (and changed).

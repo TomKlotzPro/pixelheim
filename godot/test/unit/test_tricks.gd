@@ -13,7 +13,8 @@ extends GutTest
 ## orc or turncoat at the back of its pack roars and the pack hits harder
 ## until the hero strikes the loud one, the goblin digger burrows and comes
 ## up behind the hero, and the spearman, the golem, the mimic and the
-## smuggler take tricks the game had.
+## smuggler take tricks the game had. PIX-646: only the last golem of a pack
+## rises, and the smugglers' gunner reloads and fires down a marked lane.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const EliteBrainScript := preload("res://scripts/elite_brain.gd")
@@ -23,6 +24,7 @@ const KINDS := {
 	"frost_wolf": "hitrun", "goblin_digger": "burrow", "cutthroat": "snatch", "hollow_guard": "rise", "boneknight": "rise",
 	"wendigo": "fade", "shade": "fade", "yeti": "charge", "frost_mammoth": "charge", "wyvern": "swoop", "imp": "swoop", "troll": "regrow",
 	"orc": "rally", "turncoat": "rally", "turncoat_bowman": "rally", "goblin_spear": "charge", "golem": "rise", "mimic": "snatch", "pirate": "snatch",
+	"pirate_gunner": "volley",
 }
 const HERO_AT := Vector2(128, 128)
 const TICK := 1.0 / 60.0
@@ -179,8 +181,8 @@ func test_the_kinds_with_a_trick_and_a_line_for_the_bestiary() -> void:
 		assert_false(Bestiary.monster(kind).is_empty(), "%s is a monster" % kind)
 		assert_eq(String(Bestiary.trick(kind)["trick"]), KINDS[kind])
 		assert_between(Tricks.says(kind).length(), 12, 42, "%s: one short line" % kind)
-	assert_eq(Bestiary.trick("pirate_gunner"), {}, "a kind without one")
-	assert_eq(Tricks.says("pirate_gunner"), "")
+	assert_eq(Bestiary.trick("pirate_captain"), {}, "a kind without one")
+	assert_eq(Tricks.says("pirate_captain"), "")
 
 
 ## PIX-617: after an hour every fight was the same fight with bigger
@@ -199,8 +201,8 @@ func test_a_boss_or_a_named_monster_has_none_and_an_elite_has_it_besides_its_mov
 	var elite := _foe("crab", true)
 	assert_true(elite.trick != null and elite.trick.get_script() == TrickBrainScript, "an elite crab guards with its shell")
 	assert_true(elite.brain != null and elite.brain.get_script() == EliteBrainScript, "and still lunges, as its family does")
-	var gunner := _foe("pirate_gunner")
-	assert_null(gunner.trick, "a gunner has no trick")
+	var captain := _foe("pirate_captain")
+	assert_null(captain.trick, "a smugglers' captain has no trick")
 	var staged := _foe("slime")
 	staged.plain()
 	assert_null(staged.trick, "the story's own foes fight plain")
@@ -474,6 +476,21 @@ func test_one_blow_on_the_pile_ends_it() -> void:
 	assert_true(skeleton.dying, "a single hit on the bones")
 	assert_eq(_world.foes.fallen.size(), 1, "its XP given when it is truly done")
 	assert_eq(_world.foes.tricks_shown, {"pile": 1}, "it never rose")
+
+
+## PIX-646: a golem pack's rubble each took a swing while the rest bit, and
+## felled a hero who stood more often than before golems rose: only the
+## last of its pack still at the hero pulls itself together.
+func test_a_golem_rises_only_as_the_last_of_its_pack() -> void:
+	var first := _foe("golem")
+	var mate := _foe("golem", false, HERO_AT + Vector2(0, 16))
+	first.take_hit(9999, HERO_AT)
+	assert_true(first.dying, "its pack still at the hero: it falls for good")
+	assert_eq(_world.foes.tricks_shown, {})
+	mate.take_hit(9999, HERO_AT)
+	assert_false(mate.dying, "the last one standing")
+	assert_eq(mate.mode, "pile", "falls to its rubble")
+	assert_eq(_world.foes.tricks_shown, {"pile": 1})
 
 
 func test_the_bones_are_made_of_its_own_pixels() -> void:
@@ -1178,6 +1195,145 @@ func test_a_digger_felled_under_the_ground_falls_where_it_is() -> void:
 	assert_true(digger.sprite.visible, "its body back to fall")
 	assert_null(digger.trick._mound)
 	assert_false(digger.faded)
+
+
+# --- The gunner's volley (PIX-646) ------------------------------------------------
+
+func test_a_gunner_reloads_then_fires_a_volley_down_a_marked_lane() -> void:
+	var gunner := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 0))
+	var trick: Dictionary = Bestiary.trick("pirate_gunner")
+	_run(gunner, 1.1)
+	assert_eq(gunner.trick.state, "", "a little into the fight first")
+	_run(gunner, 0.1 + TICK)
+	assert_eq(gunner.trick.state, "reload", "the tell: it reloads")
+	assert_eq(gunner.mode, "cast", "where it stands")
+	assert_eq(_marks().size(), 0, "no lane yet")
+	assert_not_null(gunner.trick._flex, "Shade's clock over its head")
+	assert_true(gunner.trick._flex.is_playing(), "its hand going round")
+	assert_eq(gunner.trick._flex.position.y + 16.0, gunner.drawing.mark_foot(), "where the ! stands")
+	await wait_physics_frames(3)
+	assert_ne(gunner.sprite.scale, gunner.rest_scale, "tamping its charge")
+	_run(gunner, float(trick["reload"]))
+	assert_eq(gunner.trick.state, "volley", "taking aim")
+	assert_null(gunner.trick._flex, "reloaded: the clock gone")
+	var marks := _marks()
+	assert_eq(marks.size(), 1, "its lane on the ground")
+	var lane: PackedVector2Array = (marks[0] as Polygon2D).polygon
+	assert_true(Geometry2D.is_point_in_polygon(HERO_AT, lane), "through where the hero stands")
+	assert_true(Geometry2D.is_point_in_polygon(HERO_AT + Vector2(-24, 0), lane), "and on past them")
+	assert_true(gunner.trick.posed(), "its gun levelled, held")
+	var hp := GameState.hero.hp
+	await wait_seconds(float(trick["tell"]) + 0.1)
+	assert_eq(gunner.trick.state, "spent")
+	assert_eq(GameState.hero.hp, hp - 1, "a hero who stayed in it is struck")
+	assert_eq(gunner.shot_left, float(gunner.shot["every"]), "its next shot a whole while off")
+	assert_eq(gunner.sprite.modulate, Color.WHITE)
+	_run(gunner, float(trick["winded"]) - 0.2)
+	assert_eq(gunner.mode, "cast", "its gun spent a moment: the hero's turn")
+	_run(gunner, 0.2 + TICK)
+	assert_eq(gunner.trick.state, "")
+	assert_eq(gunner.mode, "chase")
+	assert_eq(_world.foes.tricks_shown, {"volley": 1})
+
+
+func test_a_hero_who_steps_out_of_the_lane_or_rolls_is_not_struck() -> void:
+	var gunner := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 0))
+	var trick: Dictionary = Bestiary.trick("pirate_gunner")
+	_run(gunner, 1.2 + float(trick["reload"]) + 3.0 * TICK)
+	assert_eq(gunner.trick.state, "volley")
+	var hp := GameState.hero.hp
+	_world.player.position = HERO_AT + Vector2(0, 24)
+	await wait_seconds(float(trick["tell"]) + 0.1)
+	assert_eq(GameState.hero.hp, hp, "stepped out of the lane: the volley goes by")
+	_world.player.position = HERO_AT
+	_run(gunner, float(trick["winded"]) + TICK)
+	assert_eq(gunner.trick.state, "", "over")
+	# Its pack's next turn a breath on (Foes.end_turn), on the game's clock.
+	var origin := GameClock.origin
+	GameClock.origin -= ceili(EliteBrainScript.BREATHER * 60.0) + 1
+	_run(gunner, float(trick["every"]) + float(trick["reload"]) + 3.0 * TICK)
+	assert_eq(gunner.trick.state, "volley", "and it reloads and aims again")
+	(_world.player as StubHero).rolls = true
+	await wait_seconds(float(trick["tell"]) + 0.1)
+	assert_eq(GameState.hero.hp, hp, "rolled through it: nothing")
+	GameClock.origin = origin
+
+
+## Its pack's guns hold their fire for its volley: their balls came
+## together and the hero's grace took most of them, so a volley on a beat of
+## its own made a pack of gunners deadlier.
+func test_its_packs_guns_hold_their_fire_for_its_volley() -> void:
+	var gunner := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 0))
+	var mate := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 16))
+	var blade := _foe("pirate", false, HERO_AT + Vector2(-16, 0))
+	var trick: Dictionary = Bestiary.trick("pirate_gunner")
+	_run(gunner, 1.2 + 2.0 * TICK)
+	assert_eq(gunner.trick.state, "reload")
+	assert_eq(mate.mode, "cast", "its mate holds its fire")
+	assert_eq(blade.mode, "chase", "a blade fights on")
+	_run(gunner, float(trick["reload"]) + TICK)
+	assert_eq(gunner.trick.state, "volley")
+	assert_eq(mate.mode, "cast", "until the volley")
+	await wait_seconds(float(trick["tell"]) + 0.1)
+	assert_eq(gunner.trick.state, "spent")
+	assert_eq(mate.mode, "chase", "then it shoots on")
+
+
+func test_a_blow_while_it_reloads_spoils_the_volley() -> void:
+	var gunner := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 0))
+	var mate := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 16))
+	_run(gunner, 1.2 + 2.0 * TICK)
+	assert_eq(gunner.trick.state, "reload")
+	assert_eq(mate.mode, "cast")
+	gunner.take_hit(1, HERO_AT)
+	assert_eq(gunner.trick.state, "", "its charge spoilt")
+	assert_eq(mate.mode, "chase", "its mate's fire no longer held")
+	assert_eq(gunner.knock_left, 0.0, "not shoved off: it stood to reload")
+	assert_has(_world.fx.words, Text.t("Interrupted!"))
+	assert_eq(gunner.mode, "chase")
+	assert_eq(gunner.sprite.scale, gunner.rest_scale)
+	assert_null(gunner.trick._flex, "its clock gone")
+	_run(gunner, float(Bestiary.trick("pirate_gunner")["reload"]) + TICK)
+	assert_eq(_marks().size(), 0, "no lane")
+
+
+func test_taking_aim_a_blow_doesnt_stop_it_and_a_stun_does() -> void:
+	var gunner := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 0))
+	var trick: Dictionary = Bestiary.trick("pirate_gunner")
+	_run(gunner, 1.2 + float(trick["reload"]) + 3.0 * TICK)
+	assert_eq(gunner.trick.state, "volley")
+	gunner.take_hit(1, HERO_AT)
+	assert_eq(gunner.trick.state, "volley", "its volley is coming")
+	assert_does_not_have(_world.fx.words, Text.t("Interrupted!"))
+	gunner.take_hit(1, HERO_AT, {"kind": "stun", "chance": 2.0, "turns": 2, "power": 0})
+	assert_eq(gunner.trick.state, "", "a stun breaks it")
+	assert_has(_world.fx.words, Text.t("Interrupted!"))
+	assert_eq(gunner.sprite.modulate, Color.WHITE)
+	await wait_physics_frames(2)
+	assert_eq(_marks().size(), 0, "its lane taken back")
+
+
+func test_a_gunner_up_close_never_volleys() -> void:
+	var gunner := _foe("pirate_gunner")
+	_run(gunner, 3.0)
+	assert_eq(gunner.trick.state, "", "never from within its bite")
+
+
+func test_reduced_motion_holds_the_reload_still_and_keeps_the_lane() -> void:
+	var still := GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	var gunner := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 0))
+	_run(gunner, 1.2 + 2.0 * TICK)
+	assert_eq(gunner.trick.state, "reload")
+	var held: Vector2 = gunner.sprite.scale
+	await wait_physics_frames(3)
+	assert_ne(held, gunner.rest_scale, "it kneels to reload")
+	assert_eq(gunner.sprite.scale, held, "held there, not tamping")
+	assert_false(gunner.trick._flex.is_playing(), "the clock held still")
+	assert_eq(gunner.trick._flex.frame, TrickBrainScript.CLOCK_HELD)
+	_run(gunner, float(Bestiary.trick("pirate_gunner")["reload"]) + TICK)
+	assert_eq(_marks().size(), 1, "the lane still tells it")
+	GameState.settings.reduce_motion = still
 
 
 # --- The Bestiary --------------------------------------------------------------
