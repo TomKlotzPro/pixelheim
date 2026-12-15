@@ -7,7 +7,10 @@ class_name Tricks
 ## cousins later on do the same (the frost wolf, the digger and the
 ## cutthroat, the hollow guard and the bone knight, the wendigo and the
 ## shade), the yeti and the mammoth charge, the wyvern and the imp swoop and
-## the troll mends. Pure, over combat.json's "tricks" numbers;
+## the troll mends. PIX-644: the orcs and the turncoats rally, the goblin
+## digger burrows, and the last kinds take tricks the game had (the goblin
+## spearman charges, the golem rises from its rubble, the mimic and the
+## smuggler snatch gold). Pure, over combat.json's "tricks" numbers;
 ## trick_brain.gd, riding on the enemy, does the moving and the drawing. An
 ## elite has its kind's trick besides its family's move; a boss or a named
 ## monster never, nor a slime's small halves.

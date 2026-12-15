@@ -9757,6 +9757,10 @@ msgid "Cave Troll"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Charges spear first, thinks later. Dodge!"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Cinderjaw"
 msgstr ""
 
@@ -9885,10 +9889,6 @@ msgid "Devotion"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Digs for gold. Yours. Slay it for more."
-msgstr ""
-
-#: assets/data/combat.json
 msgid "Dire Wolf"
 msgstr ""
 
@@ -9910,6 +9910,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Drain Life"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Eats gold. Yours. Slay it for a refund."
 msgstr ""
 
 #: assets/data/combat.json
@@ -10481,6 +10485,14 @@ msgid "One opening is plenty. +15% crit for 1.5x damage."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "One roars, all hit harder. Shush it!"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "One shouts, all hit harder. Shush it!"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Oracle"
 msgstr ""
 
@@ -10594,6 +10606,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Providence"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Pulls itself together. Hit the rubble."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11233,6 +11249,10 @@ msgid "Trickster"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Tunnels behind you. Rude. Roll or turn."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Turncoat"
 msgstr ""
 
@@ -11398,6 +11418,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Your full weight behind a shield."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Your gold, duty-free. Slay it for more."
 msgstr ""
 
 #: assets/data/combat.json

@@ -75,6 +75,9 @@ var _ailing: Array[String] = []
 var mark: Sprite2D
 ## The fright's cue over the head: the cold burst and a drop of sweat.
 var fright_mark: Node2D
+## A trick's mark where the "!" stands (PIX-644: a loud one's flexing arm,
+## its trick's to show and take back): the tag waits under it as well.
+var trick_mark: AnimatedSprite2D
 var _fright_tween: Tween
 var _drop: Sprite2D
 var _sleep_mark: Label
@@ -194,12 +197,13 @@ func _place_tag() -> void:
 
 ## Each tick: its tag shows once the hero is near enough to be noticed, in a
 ## fight or scratched, and goes with a falling foe (PIX-340: it stayed up
-## over the body, and as the nearest kept the pack's living tags hidden) or
-## a pile of bones; the ailments beside it.
+## over the body, and as the nearest kept the pack's living tags hidden), a
+## pile of bones or a digger under the ground (its body hidden); the
+## ailments beside it.
 func tick() -> void:
 	if level_tag == null:
 		return
-	level_tag.visible = not foe.dying and foe.state != EnemyState.PILE and not _marked() and (foe.hunting or health_bar.visible or Packs.within_notice(foe.global_position, foe.world.player.global_position))
+	level_tag.visible = not foe.dying and foe.sprite.visible and not _marked() and (foe.hunting or health_bar.visible or Packs.within_notice(foe.global_position, foe.world.player.global_position))
 	show_ailments()
 
 
@@ -215,6 +219,8 @@ func mark_rect() -> Rect2:
 	for burst: Sprite2D in [mark, fright_mark.get_child(0) if fright_mark != null else null]:
 		if burst != null and burst.is_visible_in_tree() and burst.get_parent().modulate.a * burst.modulate.a * burst.self_modulate.a > 0.0:
 			return Rect2(burst.global_position, burst.texture.get_size())
+	if is_instance_valid(trick_mark) and trick_mark.is_visible_in_tree() and trick_mark.self_modulate.a > 0.0:
+		return Rect2(trick_mark.global_position, trick_mark.sprite_frames.get_frame_texture(trick_mark.animation, 0).get_size())
 	return Rect2()
 
 
