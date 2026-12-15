@@ -4145,6 +4145,10 @@ msgid "Fantastique"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Far Edges"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Fast travel shows where it takes you: the waypoint you choose on the map gets a gold ring, its name and the region you'll land in, and the map turns to that place; choose with the arrows, the pad or the mouse"
 msgstr ""
 
@@ -7614,6 +7618,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The Mirefen's boardwalks are real footbridges now: two planks wide, over the water, landing on a road, a bridge or a door at both ends"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The Mirefen's east rim, the Deepwood's west rim and Greyhold's west rim beside the Ash are notched too, so no straight cliff lip shows from inside the Reach"
 msgstr ""
 
 #: assets/data/changelog.json

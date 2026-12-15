@@ -4145,6 +4145,10 @@ msgid "Fantastique"
 msgstr "Fantastique"
 
 #: assets/data/changelog.json
+msgid "Far Edges"
+msgstr "Bords lointains"
+
+#: assets/data/changelog.json
 msgid "Fast travel shows where it takes you: the waypoint you choose on the map gets a gold ring, its name and the region you'll land in, and the map turns to that place; choose with the arrows, the pad or the mouse"
 msgstr "Le voyage rapide montre où il mène : le relais choisi sur la carte s'entoure d'un anneau doré, avec son nom et la région où vous arriverez, et la carte passe à cet endroit ; choisissez avec les flèches, la manette ou la souris"
 
@@ -7615,6 +7619,10 @@ msgstr "Les Marais de Fange s'animent : des arbres morts, des roselières et d
 #: assets/data/changelog.json
 msgid "The Mirefen's boardwalks are real footbridges now: two planks wide, over the water, landing on a road, a bridge or a door at both ends"
 msgstr "Les passerelles du Mirefen sont de vraies passerelles : deux planches de large, au-dessus de l'eau, posées sur une route, un pont ou une porte à chaque bout"
+
+#: assets/data/changelog.json
+msgid "The Mirefen's east rim, the Deepwood's west rim and Greyhold's west rim beside the Ash are notched too, so no straight cliff lip shows from inside the Reach"
+msgstr "Le bord est des Marais de Fange, le bord ouest des Bois-Profonds et le bord ouest de Greyhold le long de la cendre sont échancrés eux aussi, et aucune lèvre de falaise toute droite ne se voit plus depuis la Marche des Cendres"
 
 #: assets/data/changelog.json
 msgid "The Mirefen's pools are murky olive water with lily pads, duckweed and reeds, the Deepwood's lake dark teal and the Frostgate's water icy"

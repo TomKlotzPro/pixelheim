@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "0.444.0",
+      "date": "2026-12-15",
+      "codename": "Far Edges",
+      "notes": [
+        "The Mirefen's east rim, the Deepwood's west rim and Greyhold's west rim beside the Ash are notched too, so no straight cliff lip shows from inside the Reach"
+      ]
+    },
+    {
       "version": "0.443.0",
       "date": "2026-12-15",
       "codename": "Clear Streets",
