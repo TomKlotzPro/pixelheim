@@ -86,31 +86,37 @@ func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void
 	assert_eq(Town.gathering_face(Vector2i.ZERO), "down", "no spot: to the street")
 
 
-## The festival's tents stand whole in the square's top corners (Tom,
-## 2026-12-14: the teal one's lower half cut off by a paved rectangle).
-## Shade's one-tile "tents" were his houses' gables, open at the foot where
-## the wall goes on below, and PIX-627 stood them on the border course with
-## the flags' edge right under them. Each is a camp's tent drawn whole
-## (HamletArt's, its hem on its bottom row) across two cells, at every age,
-## on a festival and on one that falls on market day: both cells open when
-## the camps are laid and on one paving (never half on the border and half
-## on the flags), nothing standing in the row its peak rises into, a cell
-## clear of the post box, and one at each top corner of the square.
-func test_the_festivals_tents_stand_whole_in_the_squares_top_corners() -> void:
+## The festival's tents stand whole by the square, off its streets (Tom,
+## 2026-12-14: the teal one's lower half cut off by a paved rectangle;
+## 2026-12-15: « ça bloque la route »). Shade's one-tile "tents" were his
+## houses' gables, open at the foot where the wall goes on below. Each is a
+## camp's tent drawn whole (HamletArt's, its hem on its bottom row) across
+## two cells, at every age, on a festival and on one that falls on market
+## day: both cells open when the camps are laid and on one paving (never
+## half on the border and half on the flags), nothing standing in the row
+## its peak rises into, a cell clear of the post box, the lamps and the
+## square's spots, within two cells of the square. And neither cell nor the
+## one it rises into is a way (`_way`): v0.436 stood them at the square's
+## top corners, across the mouths of the two streets down to it from Upper
+## Street, their peaks in the streets.
+func test_the_festivals_tents_stand_whole_by_the_square_off_its_streets() -> void:
 	var square := Rect2i(32, 20, 17, 9)
-	var corners: Array[Vector2i] = []
+	var spots: Array[Vector2i] = []
+	for group: Array in SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/town.json"))["gathering"]["groups"]:
+		for spot: Array in group:
+			spots.append(Vector2i(int(spot[0]), int(spot[1])))
 	for stall: Dictionary in Town.festival("stalls"):
 		var art := String(stall.get("art", ""))
 		assert_false(stall.has("tile"), "a tent drawn whole, not a tile of a sheet")
 		assert_eq(HamletArt.TINTS.get(art, [""])[0], "camp_tent", "%s: a camp's tent" % art)
 		assert_eq(HamletArt.size(art).x, 2 * MapView.TILE, "%s: across its two cells" % art)
-		corners.append_array(_tent(stall).filter(func(cell: Vector2i) -> bool: return cell in [square.position, Vector2i(square.end.x - 1, square.position.y)]))
-	assert_eq(corners.size(), 2, "a tent at each of the square's top corners")
+		assert_true(_tent(stall).any(func(cell: Vector2i) -> bool: return square.grow(2).has_point(cell)), "%s by the square" % art)
 	for age in range(1, Town.MAX_TIER + 1):
 		var paved := Streets.plan("town", TownYards._town(age)["map"].grid, age)
 		for market: bool in [false, true]:
 			var said := "age %d, a festival%s" % [age, " on market day" if market else ""]
 			var bare: MapData = TownYards._town(age)["map"]
+			var lamps := bare.grid.keys().filter(func(cell: Vector2i) -> bool: return bare.grid[cell] == "lamp")
 			var map := _town(age, market, true)
 			for stall: Dictionary in Town.festival("stalls"):
 				var cells := _tent(stall)
@@ -118,7 +124,24 @@ func test_the_festivals_tents_stand_whole_in_the_squares_top_corners() -> void:
 					assert_true(bare.is_walkable(cell) and not bare.covered.has(cell), "%s: %s open for the tent" % [said, cell])
 					assert_true(map.is_walkable(cell + Vector2i.UP) and not map.covered.has(cell + Vector2i.UP), "%s: nothing stands where the tent rises, %s" % [said, cell + Vector2i.UP])
 					assert_false(_near(cell, Post.box_cell()), "%s: %s a cell clear of the post box" % [said, cell])
+					assert_false(spots.any(func(spot: Vector2i) -> bool: return _near(cell, spot)), "%s: %s a cell clear of the square's spots" % [said, cell])
+					for at: Vector2i in [cell, cell + Vector2i.UP]:
+						assert_false(_way(bare, paved, square, at), "%s: the tent on a way at %s" % [said, at])
+						assert_false(lamps.any(func(lamp: Vector2i) -> bool: return _near(at, lamp)), "%s: %s a cell clear of the lamps" % [said, at])
 				assert_eq(paved.get(cells[0], ""), paved.get(cells[1], ""), "%s: the tent at %s on one paving" % [said, cells[0]])
+
+
+## Whether `cell` of the town is a way: off `square`, a road, street or path
+## (its ground, or what Streets paves at that age: the paths grow with the
+## town); on it, where its folk walk (streets.json's `trodden`: from the
+## streets' mouths to the fountain, from the hall's door, round the
+## fountain), its flags being all "path" ground; or a way out.
+static func _way(map: MapData, paved: Dictionary, square: Rect2i, cell: Vector2i) -> bool:
+	if map.portals.has(cell):
+		return true
+	if square.has_point(cell):
+		return Streets.trodden("town").has(cell)
+	return map.tile_at(cell) == RoadWear.ROAD or paved.has(cell)
 
 
 ## A hero at the town's `age` with everyone the story can bring home:
