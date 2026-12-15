@@ -46,14 +46,17 @@ func open_shortcut(fell := Depths.NOWHERE, boss: Node = null) -> void:
 	world.view.reopen(door["cell"])
 	_opened(door["cell"])
 	Sound.play("shortcut_open")
-	# About this floor: not said on the next (PIX-634).
-	world.messages.log_lines([String(door["opened"])], false, true)
 	# Under the Hollow King, the lower stair to the day's deep (PIX-643).
+	# What opens is said as the boss falls, about this floor, ahead of the
+	# floor's name and what it left (PIX-650: the stair down showed 22 s on,
+	# behind those and the way up): the stair down, then the way up's long
+	# line.
 	var lower := world.open_lower(map)
 	if lower != Depths.NOWHERE:
 		world.view.reopen(lower)
 		_opened(lower)
-		world.messages.log_lines([Depths.lower_line(map.id)], false, true)
+		world.messages.log_fight(Depths.lower_line(map.id))
+	world.messages.log_fight(String(door["opened"]), lower != Depths.NOWHERE)
 	if Depths.way_out_cell(map, fell, world.player_cell) != Depths.NOWHERE:
 		_rise(fell, door, boss)
 	var visit: MapView = world.view

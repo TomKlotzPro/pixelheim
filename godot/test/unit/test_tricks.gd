@@ -49,7 +49,7 @@ class StubFx extends WorldFx:
 	func float_number(_n: int, _at: Vector2, _tone: Color, _crit := false, _on: Object = null) -> void:
 		pass
 
-	func float_text(text: String, _at: Vector2, _tone: Color, _big := false) -> void:
+	func float_text(text: String, _at: Vector2, _tone: Color, _big := false, _who: Node2D = null) -> void:
 		words.append(text)
 
 	func dust(_at: Vector2, _held := false) -> void:
@@ -934,7 +934,7 @@ func test_one_at_the_back_roars_and_its_pack_hits_harder() -> void:
 	assert_eq(loud.mode, "cast", "and stands to")
 	assert_not_null(loud.trick._flex, "a mark over its head: Shade's flexing arm")
 	assert_true(loud.trick._flex.is_playing(), "flexing")
-	assert_eq(loud.trick._flex.position.y + 16.0, loud.drawing.mark_foot(), "just over its head, where the ! stands")
+	_assert_on_its_head(loud, "the arm")
 	loud.drawing.tick()
 	assert_false(loud.drawing.level_tag.visible, "its tag waits under it")
 	assert_eq(_bite(pressing.fighter), plain, "nothing yet: the roar is the tell")
@@ -1070,6 +1070,49 @@ func test_a_stun_breaks_a_roar_and_the_pack_never_rallies() -> void:
 	assert_eq(orcs[0].mode, "chase", "its pack let go at once")
 	_run(loud, float(Bestiary.trick("orc")["tell"]) + TICK)
 	assert_false(orcs[0].fighter.has("rallied"), "nobody rallied")
+
+
+## Where a trick's mark is drawn (the frame's ink, Shade's strips leave rows
+## clear under it), from its foe's feet.
+func _mark_ink(foe: Node) -> Rect2:
+	var mark: AnimatedSprite2D = foe.trick._flex
+	var ink := Rect2(Ink.used(mark.sprite_frames.get_frame_texture(mark.animation, 0)))
+	return Rect2(mark.position + ink.position, ink.size)
+
+
+## A trick's mark on its foe's head (PIX-648): its ink's foot just over the
+## top of the head (over the bar while that shows), its middle on the head's.
+func _assert_on_its_head(foe: Node, what: String) -> void:
+	var ink := _mark_ink(foe)
+	var top: float = foe.drawing.health_bar.position.y if foe.drawing.health_bar.visible else foe.drawing.crown
+	assert_eq(ink.end.y, floorf(top - EnemyDrawing.MARK_CLEAR), "%s on its head, not a cell over it" % what)
+	var head := Ink.head(foe.sprite.sprite_frames, Ink.rest_pose(foe.sprite.sprite_frames, foe.sprite.animation), foe.rest_at, foe.rest_scale)
+	assert_almost_eq(ink.get_center().x, head.get_center().x, 1.0, "%s over the middle of the head" % what)
+
+
+## PIX-648: the loud one waiting its turn two rows under the hero and a step
+## aside, as the ring has it, its arm a cell and a half over it stood at
+## the hero's side and read as theirs. It sits on the loud one's head,
+## under the hero's feet, goes with it, and keeps over its bar once that
+## shows.
+func test_the_rallys_arm_sits_on_the_loud_ones_head() -> void:
+	var pressing := _foe("orc")
+	(_world.foes as StubFoes).spots[pressing] = HERO_AT + Vector2(float(Packs.rules()["ring"]["near"]), 0)
+	var loud := _foe("orc", false, HERO_AT + Vector2(-16, 32))
+	(_world.foes as StubFoes).spots[loud] = loud.position
+	_run(loud, 1.2 + TICK)
+	assert_eq(loud.trick.state, "roar")
+	_assert_on_its_head(loud, "the arm")
+	var arm := _mark_ink(loud)
+	assert_gt(loud.global_position.y + arm.position.y, HERO_AT.y, "%s under the hero's feet, off their side" % arm)
+	assert_eq(loud.trick._flex.self_modulate.a, 1.0, "shown")
+	loud.position += Vector2(-6, 4)
+	_run(loud, TICK)
+	assert_eq(_mark_ink(loud), arm, "it goes with the loud one")
+	loud.drawing.show_health(true)
+	_run(loud, TICK)
+	_assert_on_its_head(loud, "its bar up, the arm")
+	assert_lt(_mark_ink(loud).end.y, loud.drawing.health_bar.position.y, "over the bar")
 
 
 func test_reduced_motion_holds_the_flex_and_drops_the_rear() -> void:
@@ -1210,7 +1253,7 @@ func test_a_gunner_reloads_then_fires_a_volley_down_a_marked_lane() -> void:
 	assert_eq(_marks().size(), 0, "no lane yet")
 	assert_not_null(gunner.trick._flex, "Shade's clock over its head")
 	assert_true(gunner.trick._flex.is_playing(), "its hand going round")
-	assert_eq(gunner.trick._flex.position.y + 16.0, gunner.drawing.mark_foot(), "where the ! stands")
+	_assert_on_its_head(gunner, "the clock")
 	await wait_physics_frames(3)
 	assert_ne(gunner.sprite.scale, gunner.rest_scale, "tamping its charge")
 	_run(gunner, float(trick["reload"]))

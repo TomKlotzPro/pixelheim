@@ -128,18 +128,27 @@ const FLOAT_OUTLINE := 8
 ## "blocked"). A `big` one (PIX-211: LEVEL UP, a bell's "Dong!"; a fine or
 ## epic drop's name now rises with the rest of a win, show_gains) bursts in
 ## at twice its size unless motion is reduced, then settles at the face's
-## own (anything larger dwarfs the fighters), and stays longer.
-func float_text(text: String, at: Vector2, color: Color, big := false) -> void:
+## own (anything larger dwarfs the fighters), and stays longer. A foe's own
+## word (`who`, PIX-653: « Interrupted! ») keeps by its foe: it moves as its
+## foe moves (a blow's shove, the chase) and stays under the other foes
+## over it (keep_clear); stepped clear of its foe's tag and risen, in a
+## pack's file beside the hero it stood over the next foe, read as theirs.
+func float_text(text: String, at: Vector2, color: Color, big := false, who: Node2D = null) -> void:
 	var label := _floating(text, color)
 	label.position = Vector2(Ink.centred(_ink(label), at.x), roundf(at.y))
 	label.z_index = Foes.OVER_TAGS + (1 if big else 0)
 	if big:
 		label.set_meta("big", true)
+	# By id: a door frees its foe while the word still rises (PIX-503).
+	if who != null:
+		label.set_meta("who", who.get_instance_id())
+		label.set_meta("from", who.global_position)
 	_stand(label)
 	var life := 1.8 if big else 0.6
 	var tween := label.create_tween().set_parallel()
 	if big:
 		_pop(label, tween)
+	label.set_meta("came", label.position.y)
 	tween.tween_property(label, "position:y", label.position.y - (16 if big else 12), life).set_ease(Tween.EASE_OUT)
 	tween.tween_property(label, "modulate:a", 0.0, 0.6).set_delay(life - 0.35)
 	tween.chain().tween_callback(label.queue_free)
@@ -173,7 +182,13 @@ func _stand(label: Label) -> void:
 	var stand := Node2D.new()
 	stand.set_meta("word", label)
 	label.tree_exited.connect(stand.queue_free)
-	stand.add_child(label)
+	# A foe's word rides on a node of its own (_ride): the stand's height is
+	# its lift.
+	var holder := stand
+	if label.has_meta("who"):
+		holder = Node2D.new()
+		stand.add_child(holder)
+	holder.add_child(label)
 	add_child(stand)
 	# Clear from its first frame (PIX-469: a blow landing after the frame's
 	# pass began on the tag, and stepped up a frame late).
@@ -193,7 +208,8 @@ func _stand(label: Label) -> void:
 ## (PIX-515: a win's rows came up across the hero's head, their own red
 ## number on their face): over them instead, where a number of the hero's
 ## and what they won belong; a blow's number on a foe never goes there
-## (step_aside).
+## (step_aside). A foe's own word stays under the other foes over it as
+## under the plates (_ride, PIX-653).
 func keep_clear(reserved: Array[Rect2], over: Array[Rect2] = [], figures: Array[Rect2] = []) -> void:
 	_reserved = reserved
 	_over = over
@@ -207,6 +223,7 @@ func keep_clear(reserved: Array[Rect2], over: Array[Rect2] = [], figures: Array[
 		if not stand.has_meta("word") or stand.is_queued_for_deletion() or not is_instance_valid(stand.get_meta("word")):
 			continue
 		var word: Label = stand.get_meta("word")
+		var others := _ride(word)
 		var lifted := -(stand as Node2D).position.y
 		# Where it would be drawn unlifted.
 		var rect := _drawn(word)
@@ -222,11 +239,27 @@ func keep_clear(reserved: Array[Rect2], over: Array[Rect2] = [], figures: Array[
 			var risen := float(word.get_meta("born")) - word.position.y
 			var came := Rect2(wide.position + Vector2(0, risen), wide.size)
 			up = maxf(minf(up, TextBudget.room_under(reserved, came, margin) - risen), -risen)
-		lifted = minf(up, TextBudget.room_under(over, rect, SLOT_MARGIN))
+		var ceiling := TextBudget.room_under(over, rect, SLOT_MARGIN)
+		# A foe's word under the foes over where it came up, its rise and all.
+		if not others.is_empty():
+			var risen := float(word.get_meta("came", word.position.y)) - word.position.y
+			ceiling = minf(ceiling, TextBudget.room_under(others, Rect2(rect.position + Vector2(0, risen), rect.size), margin) - risen)
+		lifted = minf(up, ceiling)
 		(stand as Node2D).position.y = -lifted
 		rect.position.y -= lifted
 		# With its air, for the words after it.
 		taken.append(rect.grow(margin - SLOT_MARGIN))
+
+
+## A foe's own word (float_text's `who`) moved as its foe has since it came
+## up, and the other foes' figures, which it stays under; none for any other
+## word. Its foe freed (a door), it stays where it is.
+func _ride(word: Label) -> Array[Rect2]:
+	var foe := instance_from_id(int(word.get_meta("who", 0))) as Node2D
+	if foe == null:
+		return []
+	(word.get_parent() as Node2D).position = foe.global_position - (word.get_meta("from") as Vector2)
+	return _others(foe)
 
 
 ## A blow's number on a foe, `label` placed over it and not yet shown, put
