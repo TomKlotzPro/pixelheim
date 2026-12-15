@@ -208,6 +208,11 @@ static func _spec(map_id: String) -> Dictionary:
 	# slain ledger keeps a few, never one a day.
 	if entry.has("depth"):
 		spec["spawnsAs"] = "%s_below_%d" % [entry["dungeon"], entry["depth"]]
+	# A hero coming up from the deep lands by the lower stair: no pack waits
+	# there either (PIX-643 review: the hoard's guard stood two cells off).
+	var lower := lower_of(map_id)
+	if not lower.is_empty():
+		spec["arrive"] = _cell(lower["under"]["arrive"])
 	if int(entry["number"]) == 1 and dungeon(entry["dungeon"]).has("out"):
 		spec["out"] = dungeon(entry["dungeon"])["out"]
 	if planned.has("setPiece"):
@@ -321,7 +326,9 @@ static func dress(map: MapData) -> MapData:
 	if not door.is_empty():
 		map.grid[door["cell"]] = "sealed"
 		map.pieces[door["cell"]] = PunyDungeon.DOORS[door["look"]][0]
-	if entry.has("plan") and entry["plan"].has("setPiece"):
+	# A deep floor's set piece says nothing (PIX-643 review): its words are
+	# about the floors Fafnyr slept on, and his own speak for the deep.
+	if entry.has("plan") and entry["plan"].has("setPiece") and not entry.has("depth"):
 		var note := String(_data()["setPieces"][entry["plan"]["setPiece"]].get("note", ""))
 		for cell: Vector2i in plan(map.id)["piece_cells"]:
 			map.notes[cell] = note

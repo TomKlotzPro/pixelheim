@@ -332,6 +332,9 @@ func read(reading: Dictionary) -> void:
 ## top.
 func ask_down(cell: Vector2i) -> void:
 	var map: MapData = world.map
+	# The lower stair to the deep as the day lays it now (PIX-643): the day
+	# may have turned since the map was drawn.
+	world.open_lower(map)
 	var question := Ways.going_down(map, cell)
 	var target: Dictionary = map.portals[cell]
 	var box := preload("res://scripts/dialogue_box.gd").new()

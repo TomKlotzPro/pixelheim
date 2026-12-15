@@ -357,8 +357,15 @@ func load_map(map_id: String) -> MapData:
 	# A region dungeon's shortcut stands open once its boss is down (PIX-255),
 	# and under the Hollow King the lower stair to today's deep (PIX-643).
 	Depths.open_shortcut(loaded, GameState.progression.hunted)
-	Depths.open_lower(loaded, GameState.progression.hunted, Gathering.day_of(GameState.world.steps), GameState.world.deepest)
+	open_lower(loaded)
 	return loaded
+
+
+## The lower stair under the Hollow King on `on` (PIX-643), to the deep as
+## today lays it and as deep as the hero has been: its cell, or
+## Depths.NOWHERE where none opens.
+func open_lower(on: MapData) -> Vector2i:
+	return Depths.open_lower(on, GameState.progression.hunted, Gathering.day_of(GameState.world.steps), GameState.world.deepest)
 
 func is_walkable(cell: Vector2i) -> bool:
 	return map.is_walkable(cell)
@@ -741,6 +748,9 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 		player.ailments.clear()
 	last_player_position = player.position
 	player_cell = arrival
+	# Before the hero's first look round it (PIX-643 review: Fafnyr's word
+	# on a deep floor, once).
+	var first_visit := not GameState.world.discovered.has(next.id)
 	GameState.move_to(next, arrival, player.facing)
 	if staged:
 		if _left != null:
@@ -761,7 +771,7 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 		# Home after the run, the Night of Bells (PIX-253 step 9).
 		night.arrive(next)
 		# A floor of a region's dungeon says which (PIX-255).
-		delve.arrive(next)
+		delve.arrive(next, first_visit)
 	# A festival day: confetti over the square (PIX-159).
 	if next.id == "town" and GameState.holdings.festival_on():
 		stage.festival()

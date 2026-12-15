@@ -142,7 +142,7 @@ class SpyNight extends Night:
 class SpyDelve extends Delve:
 	var arrived := 0
 
-	func arrive(_map: MapData) -> void:
+	func arrive(_map: MapData, _first: bool) -> void:
 		arrived += 1
 
 

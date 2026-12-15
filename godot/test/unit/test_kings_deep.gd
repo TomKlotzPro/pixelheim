@@ -1,5 +1,5 @@
 extends GutTest
-## The Vault's lower stair (PIX-643, after the credits): under the Hollow
+## The Vault's lower stair (PIX-643, after the story's Vault): under the Hollow
 ## King's throne, once he is down, a stair to the Kings' Deep - a floor laid
 ## from the day's seed, the same all that day and new the next, and another
 ## under it, on and on. Each is the Vault's own (a set piece of its floors,
@@ -60,6 +60,12 @@ func test_the_stair_opens_under_the_king_once_he_is_down() -> void:
 	assert_true(_beside(walked, UNDER), "walked to from the hoard's stair")
 	assert_true(Ways.open_ground(hoard, ARRIVE), "a hero coming up lands on open ground")
 	assert_true(Bestiary.spawns_on("vault_5").all(func(spawn: Dictionary) -> bool: return Vector2i(int(spawn["x"]), int(spawn["y"])) != UNDER), "on no pack's home")
+	# Coming back up, no pack waits by the stair: as far off as from every
+	# other way in (Packs' safeTiles, across or down, whichever is more).
+	var safe := int(Packs.rules()["safeTiles"])
+	for spawn: Dictionary in Bestiary.spawns_on("vault_5"):
+		var off := Vector2i(int(spawn["x"]), int(spawn["y"])) - ARRIVE
+		assert_gte(maxi(absi(off.x), absi(off.y)), safe, "%s waits %d cells or more from where a hero comes up" % [spawn["id"], safe])
 	for other: String in ["vault_1", "vault_4", "seacave_grotto"]:
 		var map := MapData.load_by_id(other)
 		assert_eq(Depths.open_lower(map, ["hollow_king", "tidecaller"], 40, 0), Depths.NOWHERE, "%s has none" % other)
@@ -95,6 +101,8 @@ func test_every_deep_floor_is_the_vaults_own_and_walked_through() -> void:
 			assert_has(pieces, entry["plan"]["setPiece"], "%s: a set piece of the Vault's" % id)
 			assert_true(said.has(entry["plan"]["setPiece"]), "%s: Fafnyr has an opinion of its corners" % id)
 			var walked := _walked(map, map.spawn)
+			for cell: Vector2i in Depths.plan(id)["piece_cells"]:
+				assert_false(map.notes.has(cell), "%s: its set piece has no note of the floors Fafnyr slept on" % id)
 			var down: Vector2i = Depths.stairs(id)["down"]["cell"]
 			assert_true(_beside(walked, down), "%s: its stair down is walked to" % id)
 			assert_true(_beside(walked, Depths.find_cell(id)), "%s: its find is walked to" % id)

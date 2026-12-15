@@ -49,7 +49,7 @@ func open_shortcut(fell := Depths.NOWHERE, boss: Node = null) -> void:
 	# About this floor: not said on the next (PIX-634).
 	world.messages.log_lines([String(door["opened"])], false, true)
 	# Under the Hollow King, the lower stair to the day's deep (PIX-643).
-	var lower := Depths.open_lower(map, GameState.progression.hunted, Gathering.day_of(GameState.world.steps), GameState.world.deepest)
+	var lower := world.open_lower(map)
 	if lower != Depths.NOWHERE:
 		world.view.reopen(lower)
 		_opened(lower)
@@ -117,12 +117,12 @@ func _opened(cell: Vector2i) -> void:
 
 ## The floor of a region's dungeon come to (PIX-255): which one of how
 ## many, in the battle log; on a deep floor, Fafnyr's opinion of its
-## corners after it (PIX-643).
-func arrive(map: MapData) -> void:
+## corners after it (PIX-643), the `first` time the hero comes to it only.
+func arrive(map: MapData, first: bool) -> void:
 	var line := Depths.floor_line(map.id)
 	if line != "":
 		world.messages.log_here(line)
-	var word := Depths.deep_word(map.id)
+	var word := Depths.deep_word(map.id) if first else ""
 	if word != "":
 		world.messages.log_here(word)
 
