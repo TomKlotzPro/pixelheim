@@ -22,12 +22,13 @@ func after_all() -> void:
 
 
 func before_each() -> void:
-	_saved = {"tier": GameState.settlement.town_tier, "projects": GameState.settlement.projects.duplicate()}
+	_saved = {"tier": GameState.settlement.town_tier, "projects": GameState.settlement.projects.duplicate(), "settlers": GameState.settlement.settlers.duplicate()}
 
 
 func after_each() -> void:
 	GameState.settlement.town_tier = _saved["tier"]
 	GameState.settlement.projects.assign(_saved["projects"])
+	GameState.settlement.settlers.assign(_saved["settlers"])
 
 
 ## `data` drawn as a door draws it, or a unit at a time as Neighbours draws
@@ -171,6 +172,40 @@ func test_what_blocks_is_drawn_and_kept_off_arrivals_homes_and_pickups() -> void
 			assert_false(clear.has(cell), "%s: no bush on %s at %s" % [data.id, clear.get(cell, ""), cell])
 			assert_false(taken.has(cell), "%s: no bush on %s at %s" % [data.id, taken.get(cell, ""), cell])
 		assert_true(data.is_walkable(view.arrival), "%s: the hero arrives on open ground" % data.id)
+
+
+## PIX-652: a stump stood on Mirelle's corner by the gate, and a hero who
+## stepped up past her stood wedged between her body and its foot, east and
+## north shut. Nothing that blocks grows on or beside a cell a villager
+## stands on (their home, and their pacing square), corners too, on any map
+## in the open air at any age, the recruits where they wait and at home.
+func test_nothing_that_blocks_grows_beside_a_villager_at_any_age() -> void:
+	var everyone: Array = Npcs.recruits().map(func(recruit: Dictionary) -> String: return recruit["id"])
+	var checked := 0
+	for tier in Town.MAX_TIER + 1:
+		var projects := Town.projects_through(tier)
+		GameState.settlement.town_tier = tier
+		GameState.settlement.projects.assign(projects)
+		for settlers: Array in [[], everyone]:
+			GameState.settlement.settlers.assign(settlers)
+			for data: MapData in _maps(true):
+				var folk := Npcs.on_map(data.id, tier, settlers, projects, Relics.gate_open(GameState.progression), Letters.tin_waits(GameState.progression))
+				if folk.is_empty():
+					continue
+				if data.id == "town":
+					data = MapData.load_tiered("town", projects, 1)
+				var view := MapView.new(data, autofree(Node2D.new()))
+				view.plan(data.spawn)
+				for npc: Dictionary in folk:
+					var home := Vector2i(int(npc["x"]), int(npc["y"]))
+					var stands: Array = Npcs.LOOP if npc.get("wander", false) else [Vector2i.ZERO]
+					for at: Vector2i in stands:
+						for dy in range(-1, 2):
+							for dx in range(-1, 2):
+								var cell := home + at + Vector2i(dx, dy)
+								assert_false(view.solid_scatter.has(cell), "%s at age %d: a bush or stump at %s beside %s" % [data.id, tier, cell, npc["name"]])
+					checked += 1
+	assert_gt(checked, 100, "every villager in the open air, at every age")
 
 
 func test_the_town_grows_its_wheat_at_every_age() -> void:
