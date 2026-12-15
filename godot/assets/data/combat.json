@@ -1604,7 +1604,7 @@
     "ghost": {"trick": "fade", "hits": 2, "within": 1.5, "tell": 0.25, "seconds": 1.0, "holds": 0.4, "every": 5.0, "says": "Struck twice, it fades away."},
     "crab": {"trick": "shell", "every": 4.0, "tell": 0.3, "seconds": 1.6, "front": 0.25, "arc": 120, "range": 2.5, "says": "Claws up: strike its side or back."},
     "frost_wolf": {"trick": "hitrun", "circle": 2.0, "every": 0.5, "crouch": 0.3, "dash": 2.2, "linger": 1.3, "gap": 0.3, "seconds": 1.6, "says": "Bites and runs. A pack takes turns."},
-    "goblin_digger": {"trick": "burrow", "every": 4.0, "range": [0, 5.0], "dig": 0.4, "tell": 1.1, "radius": 1.3, "power": 0.6, "landed": 0.8, "says": "Tunnels behind you. Rude. Roll or turn."},
+    "goblin_digger": {"trick": "burrow", "every": 4.0, "range": [0, 5.0], "dig": 0.4, "tell": 1.1, "radius": 1.3, "power": 0.4, "landed": 0.8, "says": "Tunnels behind you. Rude. Roll or turn."},
     "cutthroat": {"trick": "snatch", "share": 0.05, "perLevel": 2, "back": 1.5, "runs": 1.6, "says": "Cuts purses. Slay it for more."},
     "hollow_guard": {"trick": "rise", "seconds": 3.0, "hp": 0.5, "says": "Rises once. Strike the bones."},
     "boneknight": {"trick": "rise", "seconds": 3.0, "hp": 0.35, "says": "Rises once. Strike the bones."},
@@ -1620,8 +1620,8 @@
     "turncoat_bowman": {"trick": "rally", "every": 9.0, "tell": 0.7, "seconds": 5.0, "power": 1.15, "reach": 5.0, "says": "Shouts orders from the back. Shush it!"},
     "goblin_spear": {"trick": "charge", "every": 5.5, "tell": 0.7, "range": [0, 4.0], "length": 5.0, "past": 1.5, "width": 1.2, "rush": 0.2, "power": 0.7, "winded": 1.0, "says": "Charges spear first, thinks later. Dodge!"},
     "golem": {"trick": "rise", "seconds": 3.0, "hp": 0.25, "says": "Pulls itself together. Hit the rubble."},
-    "mimic": {"trick": "snatch", "share": 0.05, "perLevel": 2, "back": 1.5, "runs": 1.6, "says": "Eats gold. Yours. Slay it for a refund."},
-    "pirate": {"trick": "snatch", "share": 0.05, "perLevel": 2, "back": 1.5, "runs": 1.6, "says": "Your gold, duty-free. Slay it for more."}
+    "mimic": {"trick": "snatch", "share": 0.05, "perLevel": 2, "back": 1.5, "runs": 2.0, "says": "Eats gold. Yours. Slay it for a refund."},
+    "pirate": {"trick": "snatch", "share": 0.05, "perLevel": 2, "back": 1.5, "runs": 2.0, "says": "Your gold, duty-free. Slay it for more."}
   },
   "eliteMoves": {
     "beasts": {
