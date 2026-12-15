@@ -98,7 +98,9 @@ func _rows() -> Array[Dictionary]:
 		"note": Text.t("LEGEND") if legend == wanted else Text.t("LEGEND SLAIN"),
 		"enabled": legend == wanted,
 		"why": "Slain. The next legend goes up next week.",
-		"action": func() -> String: return Text.t("%s keeps to %s. Its lair is marked on your map.") % [legend["name"], Grudge.where(legend)],
+		"action": func() -> String:
+			_mark(String(Grudge.home(legend).get("mapId", "")))
+			return Text.t("%s keeps to %s. Its lair is marked on your map.") % [legend["name"], Grudge.where(legend)],
 	}
 	if legend_row.get("enabled", false):
 		out.append(legend_row)

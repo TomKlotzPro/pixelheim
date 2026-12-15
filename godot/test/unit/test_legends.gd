@@ -115,6 +115,12 @@ func test_a_slain_legend_heads_the_slain_on_the_board() -> void:
 	state.world.legend = Legends.after_fall("old_biscuit", 0, state.progression, state.settlement)
 	assert_eq(labels.call(), ["The Drowned Knight:true", "Old Biscuit:false", "Old Greymaw:false"], "slain, it heads the slain")
 	assert_eq(board._rows()[1]["note"], "LEGEND SLAIN", "a legend's own word")
+	# Its « where », as a hunt's (PIX-639): M opens next on its lair's page.
+	state.world.legend = {}
+	var asked := MapScreen.asked
+	(board._rows()[0]["action"] as Callable).call()
+	assert_eq(MapScreen.asked.get("page", ""), Atlas.page_of("overworld"), "where: the map opens on its lair's page")
+	MapScreen.asked = asked
 
 
 func test_a_piece_has_a_quirk_at_its_level() -> void:
