@@ -183,6 +183,9 @@ func test_the_ridge_by_blackiron_and_the_rivers_head_run_no_ruled_line() -> void
 ## PIX-640: its west and east rims, two cells of rock down the map under the
 ## north's mountains, were as ruled seen from inside; their edge steps in a
 ## cell and back the same way (the roads' gaps break it).
+## PIX-645: and so do the rims across their lines, seen past them from
+## inside the Reach: the Mirefen's east rim, the Deepwood's west rim and
+## Greyhold's west rim below its road, beside the Ash.
 func test_the_reachs_rims_run_no_ruled_line() -> void:
 	var reach := MapData.load_by_id("overworld")
 	var longest := 0
@@ -198,6 +201,12 @@ func test_the_reachs_rims_run_no_ruled_line() -> void:
 	assert_between(longest, 1, MARSH_EDGE, "the south rim's top")
 	assert_between(_longest_face(reach, 0, 12, reach.size.y - 2, "mountain"), 1, MARSH_EDGE, "the west rim's edge")
 	assert_between(_longest_face(reach, reach.size.x - 1, 12, reach.size.y - 2, "mountain", -1), 1, MARSH_EDGE, "the east rim's edge")
+	var mirefen := MapData.load_by_id("mirefen")
+	assert_between(_longest_face(mirefen, mirefen.size.x - 1, 2, mirefen.size.y - 2, "mountain", -1), 1, MARSH_EDGE, "the Mirefen's east rim's edge")
+	var deepwood := MapData.load_by_id("deepwood")
+	assert_between(_longest_face(deepwood, 0, 2, deepwood.size.y - 2, "mountain"), 1, MARSH_EDGE, "the Deepwood's west rim's edge")
+	var greyhold := MapData.load_by_id("greyhold")
+	assert_between(_longest_face(greyhold, 0, 30, greyhold.size.y - 2, "mountain"), 1, MARSH_EDGE, "Greyhold's west rim's edge below its road")
 
 
 ## PIX-587: the river's west end, by the Mirefen, stopped on one straight
