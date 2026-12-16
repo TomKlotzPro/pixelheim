@@ -130,6 +130,32 @@ func test_the_square_has_a_border_and_an_inlay() -> void:
 	assert_eq(Streets.mask(city, Vector2i(33, 22)), Streets.FULL, "the sandstone whole up to the border")
 	assert_eq(Streets.mask(city, step), 16, "the line from the hall's door starts at its step, rounded off under the door and against the setts")
 	assert_eq(Streets.mask(city, Vector2i(40, 21)), 1 | 16, "and runs on into the rosette below")
+	# Laid over the setts (Tom, 2026-12-16): they run straight up to the
+	# basket's own edge, so the line's outline is one from the door down.
+	assert_eq(Streets.mask(city, step + Vector2i.LEFT) & 4, 4, "the setts run up to the line on its west")
+	assert_eq(Streets.mask(city, step + Vector2i.RIGHT) & 64, 64, "and on its east")
+	assert_eq(Streets.mask(city, Vector2i(40, 27)) & 16, 0, "the rosette rounds off on the border course at its foot")
+	assert_eq(Streets.mask(city, Vector2i(40, 28)) & 1, 1, "which runs straight up to it")
+
+
+## One edge between any two stones (Tom, 2026-12-16: « un peu moche la
+## superposition de brique »): where two looks meet on a cell's side, at
+## least one of them runs straight to it, so no two soft edges stack their
+## rims and notched corners there (the City's line through the setts and
+## its rosette's foot on them did). Every map with streets, at every age.
+func test_one_edge_between_two_stones() -> void:
+	var sides := {1: 16, 4: 64, 16: 1, 64: 4}
+	for map_id: String in ["town", "greyhold", "frostgate"]:
+		var grid := MapData.load_by_id(map_id).grid
+		for tier in range(Town.MAX_TIER + 1):
+			var paved := Streets.plan(map_id, grid, tier)
+			for cell: Vector2i in paved:
+				for side: int in sides:
+					var next: Vector2i = cell + Streets.NEIGHBOURS[side]
+					if paved.get(next, paved[cell]) == paved[cell]:
+						continue
+					var joined: bool = Streets.mask(paved, cell) & side or Streets.mask(paved, next) & sides[side]
+					assert_true(joined, "%s age %d: %s's %s and %s's %s both round off on their side" % [map_id, tier, cell, paved[cell], next, paved[next]])
 
 
 ## The fountain stands on its paving, centred (PIX-364). The grid marks one

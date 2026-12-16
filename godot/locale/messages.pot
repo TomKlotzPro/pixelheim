@@ -5849,6 +5849,10 @@ msgid "Once your whole skill tree is learned, spare skill points buy ranks beyon
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "One Floor"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "One Folder Each"
 msgstr ""
 
@@ -7434,6 +7438,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The Cartographer"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The City square's paving is laid as one floor: where the setts meet the basket-weave line from the hall's door and the rosette's foot, only one edge is drawn instead of two rims stacked on each other"
 msgstr ""
 
 #: assets/data/changelog.json

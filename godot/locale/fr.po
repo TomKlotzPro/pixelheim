@@ -5849,6 +5849,10 @@ msgid "Once your whole skill tree is learned, spare skill points buy ranks beyon
 msgstr "Une fois tout l'arbre de compétences appris, les points restants achètent des rangs au-delà, dans Stats : plus de puissance, de la santé rendue à chaque coup et plus de santé, chacun plafonné"
 
 #: assets/data/changelog.json
+msgid "One Floor"
+msgstr "D'un seul tenant"
+
+#: assets/data/changelog.json
 msgid "One Folder Each"
 msgstr "Un dossier chacune"
 
@@ -7435,6 +7439,10 @@ msgstr "Le canari"
 #: assets/data/changelog.json
 msgid "The Cartographer"
 msgstr "Le Cartographe"
+
+#: assets/data/changelog.json
+msgid "The City square's paving is laid as one floor: where the setts meet the basket-weave line from the hall's door and the rosette's foot, only one edge is drawn instead of two rims stacked on each other"
+msgstr "Le pavage de la place de la Cité est posé d'un seul tenant : là où les pavés rencontrent la ligne de briques tressées partant de la porte de l'hôtel de ville et le pied de la rosace, une seule bordure est tracée au lieu de deux rebords empilés"
 
 #: assets/data/changelog.json
 msgid "The City's inlaid line from the hall's door now reaches the door instead of stopping as a dark arch in the sandstone"

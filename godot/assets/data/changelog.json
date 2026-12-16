@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "0.448.0",
+      "date": "2026-12-16",
+      "codename": "One Floor",
+      "notes": [
+        "The City square's paving is laid as one floor: where the setts meet the basket-weave line from the hall's door and the rosette's foot, only one edge is drawn instead of two rims stacked on each other"
+      ]
+    },
+    {
       "version": "0.447.0",
       "date": "2026-12-16",
       "codename": "One Voice",
