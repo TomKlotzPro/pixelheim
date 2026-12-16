@@ -7917,6 +7917,10 @@ msgid "The cliff band above Saltmere is notched instead of ruled across the scre
 msgstr "La falaise au-dessus de Saltmere est échancrée au lieu de tirer un trait sur tout l'écran"
 
 #: assets/data/changelog.json
+msgid "The cliff faces between Greyhold and the Deepwood are notched too, and the ridge between two maps burns like the ground beside it"
+msgstr "Les parois de falaise entre Greyhold et les Bois-Profonds sont échancrées elles aussi, et la crête entre deux cartes brûle comme le sol voisin"
+
+#: assets/data/changelog.json
 msgid "The cliff road's rockfall is a heap of boulders fallen from the cliff, tallest in the middle, a broken trunk across it and scree spilled on the road"
 msgstr "L'éboulement de la route de la falaise est un tas de rochers tombés de la falaise, plus haut au milieu, un tronc brisé en travers et des éboulis répandus sur la route"
 
@@ -8347,6 +8351,10 @@ msgstr "Les habitants de la Marche réagissent désormais à ce que vous avez fa
 #: assets/data/changelog.json
 msgid "The pine wood behind the mountain gate has a wandering edge in the ash instead of straight sides, with no lawn left by the gatehouse"
 msgstr "Le bois de pins derrière la porte de la montagne a un bord irrégulier dans la cendre au lieu de côtés droits, sans pelouse au pied du corps de garde"
+
+#: assets/data/changelog.json
+msgid "The pine woods east of the Ash's rim and west of the burnt farmstead grow wild instead of in rows: mixed trees with broken edges, no lone pine strip on its own green square and no dead tree drawn across a living one"
+msgstr "Les bois de pins à l'est du rebord de la cendre et à l'ouest de la ferme brûlée poussent à l'état sauvage au lieu de s'aligner en rangs : des arbres mêlés aux lisières découpées, plus de bande de pins isolée sur son carré vert, plus d'arbre mort tracé par-dessus un arbre vivant"
 
 #: assets/data/changelog.json
 msgid "The places you carry post to grow in three steps as their road fills, each shown with a little tour of its own: Saltmere's lighthouse mended, glazed in sea glass, then lit; a stall at the miners' camp; Mabel's tent at Greyhold become a market; a lodge with its fire lit at Gunnar's camp"
@@ -9215,6 +9223,10 @@ msgstr "Lignes entières"
 #: assets/data/changelog.json
 msgid "Whole Tents"
 msgstr "Tentes entières"
+
+#: assets/data/changelog.json
+msgid "Wild Woods"
+msgstr "Bois sauvages"
 
 #: assets/data/changelog.json
 msgid "Win wild battles to forage: herbs in the forest, reeds in the marsh, ember shards in the ash"
