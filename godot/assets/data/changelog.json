@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.446.0",
+      "date": "2026-12-16",
+      "codename": "Room to Pass",
+      "notes": [
+        "Nothing that blocks grows beside a villager or a wayside spot any more, so no stump hides under Mirelle, Odile, Dagny or Bertil to trap the hero",
+        "The cliff band above Saltmere is notched instead of ruled across the screen",
+        "The rally's flexing arm sits on the head of the foe that roars, the gunner's clock too, and « Interrupted! » floats over the foe whose roar was broken",
+        "The way down into the Kings' Deep and every boss's shortcut are told the moment the boss falls, and a « Too heavy to carry » line goes once you can carry it"
+      ]
+    },
+    {
       "version": "0.445.0",
       "date": "2026-12-15",
       "codename": "Last Stand",

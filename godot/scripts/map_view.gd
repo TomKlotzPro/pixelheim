@@ -1068,7 +1068,9 @@ func _bare_cells() -> Dictionary:
 	return out
 
 
-## The villagers on this map now, as world_folk.gd sets them out.
+## The villagers' homes on this map now, as Npcs.on_map gives them: not
+## the spots world_folk.gd moves some to for a day (the fountain, a stall,
+## a bench, a lamp's visit), none of which grows blocking decor today.
 func _folk() -> Array[Dictionary]:
 	return Npcs.on_map(data.id, GameState.settlement.town_tier, GameState.settlement.settlers, Town.done_projects(GameState.settlement), Relics.gate_open(GameState.progression), Letters.tin_waits(GameState.progression))
 

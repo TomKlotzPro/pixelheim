@@ -5589,6 +5589,10 @@ msgid "Nothing playing is cut when they arrive: the next sound and the next chan
 msgstr "Rien de ce qui joue n'est coupé à leur arrivée : le son suivant et le prochain changement de lieu les utilisent"
 
 #: assets/data/changelog.json
+msgid "Nothing that blocks grows beside a villager or a wayside spot any more, so no stump hides under Mirelle, Odile, Dagny or Bertil to trap the hero"
+msgstr "Plus rien qui bloque ne pousse à côté d'un villageois ou d'une rencontre en chemin, et aucune souche ne se cache plus sous Mirelle, Odile, Dagny ou Bertil pour coincer le héros"
+
+#: assets/data/changelog.json
 msgid "Now and then a shower crosses the open land: rain slants down and splashes, the light turns grey, the lamps come up, the birds fall quiet and you hear the rain"
 msgstr "De temps en temps, une averse traverse les terres : la pluie tombe en biais et éclabousse, la lumière se fait grise, les lampes s'allument, les oiseaux se taisent et l'on entend la pluie"
 
@@ -6411,6 +6415,10 @@ msgstr "De l'air"
 #: assets/data/changelog.json
 msgid "Room to Grow"
 msgstr "De la place pour grandir"
+
+#: assets/data/changelog.json
+msgid "Room to Pass"
+msgstr "De quoi passer"
 
 #: assets/data/changelog.json
 msgid "Room to Read"
@@ -7889,6 +7897,10 @@ msgid "The cliff above the wood on the Saltmere road is notched instead of ruled
 msgstr "La falaise au-dessus du bois sur la route de Saltmere est échancrée au lieu de tirer un trait sur tout l'écran"
 
 #: assets/data/changelog.json
+msgid "The cliff band above Saltmere is notched instead of ruled across the screen"
+msgstr "La falaise au-dessus de Saltmere est échancrée au lieu de tirer un trait sur tout l'écran"
+
+#: assets/data/changelog.json
 msgid "The cliff road's rockfall is a heap of boulders fallen from the cliff, tallest in the middle, a broken trunk across it and scree spilled on the road"
 msgstr "L'éboulement de la route de la falaise est un tas de rochers tombés de la falaise, plus haut au milieu, un tronc brisé en travers et des éboulis répandus sur la route"
 
@@ -8349,6 +8361,10 @@ msgid "The quest marks over villagers sit centred on their heads, whichever way 
 msgstr "Les marques de quête au-dessus des villageois sont centrées sur leur tête, de quelque côté qu'ils se tournent, et restent immobiles quand ils respirent ou marchent"
 
 #: assets/data/changelog.json
+msgid "The rally's flexing arm sits on the head of the foe that roars, the gunner's clock too, and « Interrupted! » floats over the foe whose roar was broken"
+msgstr "Le bras levé du ralliement se pose sur la tête du monstre qui rugit, l'horloge du canonnier aussi, et « Interrompu ! » flotte au-dessus du monstre dont le rugissement a été brisé"
+
+#: assets/data/changelog.json
 msgid "The rank's look sits over your clothes and gear and never hides them; with Reduce motion the old look simply fades into the new"
 msgstr "L'allure du rang se pose sur vos vêtements et votre équipement sans jamais les cacher ; avec Réduire les animations, l'ancienne allure se fond simplement dans la nouvelle"
 
@@ -8607,6 +8623,10 @@ msgstr "Les chantiers du village décrivent d'abord le chantier choisi"
 #: assets/data/changelog.json
 msgid "The water cleared: translucent shallows over the riverbed, and a lip of foam along every bank where water meets land"
 msgstr "L'eau s'est éclaircie : des hauts-fonds translucides au-dessus du lit de la rivière, et un liseré d'écume le long de chaque rive, là où l'eau rencontre la terre"
+
+#: assets/data/changelog.json
+msgid "The way down into the Kings' Deep and every boss's shortcut are told the moment the boss falls, and a « Too heavy to carry » line goes once you can carry it"
+msgstr "Le chemin des Profondeurs des rois et le raccourci de chaque boss s'annoncent dès que le boss tombe, et une ligne « Trop lourd à porter » disparaît dès que vous pouvez le porter"
 
 #: assets/data/changelog.json
 msgid "The way out after a boss no longer just pops up: once the body and the loot have gone, the floor cracks where the boss fell, the ground shakes, dust rises and a stair forms out of daylight with a rumble, a crack of stone and a gust of air; Reduce motion keeps it to a fade (Tom's playtest)"
