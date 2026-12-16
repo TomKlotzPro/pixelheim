@@ -321,6 +321,58 @@ func test_a_file_of_foes_each_number_by_its_own() -> void:
 			foe.remove_from_group("mobs")
 
 
+## PIX-653: Shield Slam stunned the roaring Turncoat in a file beside the
+## hero, and « Interrupted! », stepped up clear of its tag and risen, stood
+## over the Turncoat three rows up and read as that one's; an orc's, the orc
+## knocked back and gone on, was left over the orc above. A foe's own word
+## keeps by its foe: under the foe over it all through its rise, two rows up
+## or three, and moving as its foe moves; its foe freed, where it was.
+func test_a_foes_word_keeps_by_its_foe_in_a_file() -> void:
+	# Settled at its size: the pop's double size is drawn about its middle.
+	var still := GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	for rows: int in [2, 3]:
+		var world := StubWorld.new()
+		add_child_autofree(world)
+		autofree(world.camera_rig)
+		world.fx.world = world
+		world.player.global_position = Vector2(200 + TILE, 200)
+		var hero := Rect2(world.player.global_position + Foes.HERO.position, Foes.HERO.size)
+		var struck := Node2D.new()
+		var above := Node2D.new()
+		for foe: Node2D in [struck, above]:
+			add_child_autofree(foe)
+			foe.add_to_group("mobs")
+		struck.global_position = Vector2(200, 200)
+		above.global_position = Vector2(200, 200 - rows * TILE)
+		var body := Rect2(above.global_position + Foes.HERO.position, Foes.HERO.size)
+		# The pack's tag over the struck one.
+		var tags: Array[Rect2] = [Rect2(190, 170, 20, 9)]
+		world.fx.keep_clear(tags, [] as Array[Rect2], [hero] as Array[Rect2])
+		world.fx.float_text("Interrupted!", struck.global_position + Vector2(0, -26), Color.WHITE, true, struck)
+		var label: Label = world.fx.get_children().filter(func(stand: Node) -> bool: return stand.has_meta("word"))[0].get_meta("word")
+		# Its rise, a step at a time, as its tween takes it up.
+		for step in 5:
+			var word: Rect2 = world.fx.shown()[0]
+			assert_false(word.intersects(body), "%s rows, step %s: %s never over the foe above %s" % [rows, step, word, body])
+			assert_almost_eq(word.get_center().x, struck.global_position.x, 1.0, "%s rows: over its own foe" % rows)
+			assert_lt(word.end.y, struck.global_position.y - 8.0, "%s rows: over its head" % rows)
+			label.position.y -= 4.0
+			world.fx.keep_clear(tags, [] as Array[Rect2], [hero] as Array[Rect2])
+		# Knocked back and on: the word goes with it.
+		var before: Rect2 = world.fx.shown()[0]
+		struck.global_position += Vector2(-2.0 * TILE, TILE)
+		world.fx.keep_clear([] as Array[Rect2], [] as Array[Rect2], [hero] as Array[Rect2])
+		assert_eq(world.fx.shown()[0].position - before.position, Vector2(-2.0 * TILE, TILE), "%s rows: with its foe" % rows)
+		# A door frees it: the word stays where it was (PIX-503).
+		before = world.fx.shown()[0]
+		struck.free()
+		world.fx.keep_clear([] as Array[Rect2], [] as Array[Rect2], [hero] as Array[Rect2])
+		assert_eq(world.fx.shown()[0], before, "%s rows: its foe gone, where it was" % rows)
+		above.remove_from_group("mobs")
+	GameState.settings.reduce_motion = still
+
+
 ## PIX-586: an orc in the cell over the hero, the hero's own red 5 rose on
 ## its body and read as a blow dealt to it. It comes up at the hero's
 ## head's side then, off the foe.

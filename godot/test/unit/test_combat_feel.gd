@@ -243,7 +243,7 @@ class FakeFx extends WorldFx:
 	func dust(_at: Vector2, _held := false) -> void:
 		pass
 
-	func float_text(text: String, _at: Vector2, _color: Color, _big := false) -> void:
+	func float_text(text: String, _at: Vector2, _color: Color, _big := false, _who: Node2D = null) -> void:
 		words.append(text)
 
 	func float_number(_value: int, _at: Vector2, _color: Color, _crit := false, _who: Object = null) -> void:
@@ -263,10 +263,10 @@ class FakeMessages extends Messages:
 	func withdraw(_text: String) -> void:
 		pass
 
-	func flash(_text: String) -> void:
+	func flash(_text: String, _holds := Callable()) -> void:
 		pass
 
-	func log_fight(_text: String) -> void:
+	func log_fight(_text: String, _along := false) -> void:
 		pass
 
 

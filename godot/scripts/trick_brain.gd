@@ -22,7 +22,7 @@ extends Node
 ## own tell, as the goblin's has; a charge's band and a swoop's ring are
 ## marked on the ground as an elite's moves are (Telegraph: clear warnings'
 ## stripes, read by night), as a burrow's ring and a volley's lane are; a
-## rally's mark stands over the loud one's head.
+## rally's mark sits on the loud one's head.
 
 const TILE := 16.0
 ## A faded ghost, see-through.
@@ -159,9 +159,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if enemy.dying:
 		return
-	# Its mark makes way for a hero standing under it, as the "!" does
-	# (PIX-515: over the hero's shoulder, it hid them).
+	# Its mark sits on its head as it turns, and makes way for a hero
+	# standing under it, as the "!" does (PIX-515: over the hero's
+	# shoulder, it hid them).
 	if _flex != null:
+		_seat_mark()
 		_flex.self_modulate.a = 0.0 if Foes.hero_under(Rect2(_flex.global_position, Vector2.ONE * 16.0), world.player.global_position) else 1.0
 	match kind:
 		"hitrun":
@@ -296,7 +298,7 @@ func hurt() -> void:
 				_quiet()
 			else:
 				_settle()
-			world.fx.float_text(Text.t("Interrupted!"), enemy.global_position + Vector2(0, minf(-26.0, enemy.drawing.bar_at)), Color(0.75, 0.9, 1.0), true)
+			world.fx.float_text(Text.t("Interrupted!"), enemy.global_position + Vector2(0, minf(-26.0, enemy.drawing.bar_at)), Color(0.75, 0.9, 1.0), true, enemy)
 		return
 	if kind != "fade" or state != "":
 		return
@@ -1051,17 +1053,18 @@ func _quiet() -> void:
 	ready_in = float(trick["every"])
 
 
-## Over the loud one's head, where the "!" stands, while its rally lasts
-## (its level tag waits under it, EnemyDrawing.trick_mark): Shade's arm
-## flexing (`frames`), on one frame (`held`) with motion reduced, bright at
-## night; a reloading gunner's clock the same way. A cell higher, over the
-## tag's place, it stood beside the head of a hero in the cell above and
-## read as theirs.
+## On the loud one's head while its rally lasts (its level tag waits, as
+## under the "!": EnemyDrawing.trick_mark): Shade's arm flexing (`frames`),
+## on one frame (`held`) with motion reduced, bright at night; a reloading
+## gunner's clock the same way. A cell higher, over the tag's place, it
+## stood beside the head of a hero in the cell above and read as theirs;
+## in the "!"'s place still (PIX-648), the loud one two rows under the hero
+## as the ring has it, the arm stood at the hero's side, and nothing marked
+## the orc.
 func _flex_mark(frames: SpriteFrames, held: int) -> void:
 	_flex = AnimatedSprite2D.new()
 	_flex.sprite_frames = frames
 	_flex.centered = false
-	_flex.position = Vector2(-8.0, enemy.drawing.mark_foot() - 16.0)
 	_flex.z_index = 10
 	Lights.unshade(_flex)
 	if GameState.settings.reduce_motion:
@@ -1070,6 +1073,17 @@ func _flex_mark(frames: SpriteFrames, held: int) -> void:
 		_flex.play()
 	enemy.add_child(_flex)
 	enemy.drawing.trick_mark = _flex
+	_seat_mark()
+
+
+## The mark's ink on the head as it faces now (PIX-268: a head isn't always
+## over its middle), its foot on it (EnemyDrawing.head_foot): Shade's strips
+## leave rows clear under their ink.
+func _seat_mark() -> void:
+	var ink := Rect2(Ink.used(_flex.sprite_frames.get_frame_texture(_flex.animation, 0)))
+	var frames := enemy.sprite.sprite_frames
+	var head := Ink.head(frames, Ink.rest_pose(frames, enemy.sprite.animation), enemy.rest_at, enemy.rest_scale)
+	_flex.position = Vector2(Ink.centred(ink, head.get_center().x), enemy.drawing.head_foot() - ink.end.y)
 
 
 ## The mark over its head gone, its level tag back in its place.

@@ -647,7 +647,7 @@ func _points(count: int) -> String:
 ## features that stand a chest of their own (camp_stashes, PIX-453).
 func open_chest(chest: Dictionary) -> void:
 	var result := GameState.spoils.open_chest(chest)
-	world.messages.flash(result["message"])
+	_say_of(chest, result)
 	if not result["opened"]:
 		return
 	var sprite: Sprite2D = world.view.chest_sprites[chest["id"]]
@@ -658,6 +658,15 @@ func open_chest(chest: Dictionary) -> void:
 	Sound.play("chest_open")
 	# What it held rises out of it (PIX-245).
 	world.fx.show_gains(result["gains"], MapView.center(Vector2i(int(chest["x"]), int(chest["y"]))) + WorldFx.OVER_THING, true, true)
+
+
+## What a find says as it's opened, or why it stays shut: only while the
+## pack is still too heavy for it (PIX-656, Messages.flash's `holds`).
+func _say_of(chest: Dictionary, result: Dictionary) -> void:
+	if result["opened"]:
+		world.messages.flash(result["message"])
+	else:
+		world.messages.flash(result["message"], func() -> bool: return not GameState.spoils.is_opened(chest) and GameState.spoils.too_heavy(chest))
 
 
 ## The fires beat (PIX-197): the well fills a bucket; a burning home beside
@@ -809,7 +818,7 @@ func _collect_ground_treasure(cell: Vector2i) -> void:
 	if chest.is_empty() or chest["look"] == "chest" or GameState.spoils.is_opened(chest):
 		return
 	var result := GameState.spoils.open_chest(chest)
-	world.messages.flash(result["message"])
+	_say_of(chest, result)
 	if result["opened"]:
 		# Picked up as a gathered find is.
 		Sound.play("pickup")

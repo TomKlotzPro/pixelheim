@@ -39,7 +39,7 @@ class StubFx extends WorldFx:
 		if tone == EliteBrain.DRAINED:
 			healed.append(value)
 
-	func float_text(_text: String, _at: Vector2, _tone: Color, _big := false) -> void:
+	func float_text(_text: String, _at: Vector2, _tone: Color, _big := false, _who: Node2D = null) -> void:
 		pass
 
 	func dust(_at: Vector2, _held := false) -> void:
@@ -62,7 +62,7 @@ class StubCamera extends CameraRig:
 class StubMessages extends Messages:
 	var lines: Array[String] = []
 
-	func log_fight(line: String) -> void:
+	func log_fight(line: String, _along := false) -> void:
 		lines.append(line)
 
 	func log_now(line: String, _holds := Callable()) -> void:

@@ -473,6 +473,25 @@ func test_a_fights_lines_go_with_a_fall_or_the_map() -> void:
 	assert_eq(_lines(), [], "the hero elsewhere: gone")
 
 
+## PIX-650: the Hollow King fell and the stair down under his throne was
+## said 22 s on, behind his roar, the floor's name, his crown and the long
+## line of the way up. What his fall opens shows at once, the stair down
+## then the way up said along it, ahead of the rest; a line of the fight
+## said later still takes the place.
+func test_lines_said_along_show_in_turn_ahead_of_the_rest() -> void:
+	var messages := world.messages
+	messages.log_here("The Kings' Vault, floor 5 of 5")
+	messages.log_fight("The Hollow King flings his hoard!")
+	messages.log_lines(["The Hollow King leaves you Old King's Crown!"], true, true)
+	messages.log_fight("Under the throne, a stair going down.")
+	messages.log_fight("Behind the throne, the bars swing open.", true)
+	assert_eq(_lines(), ["Under the throne, a stair going down."], "the stair down at once, the roar's moment gone")
+	assert_eq(_waiting(), ["Behind the throne, the bars swing open.", "The Kings' Vault, floor 5 of 5", "The Hollow King leaves you Old King's Crown!"], "the way up next, then the rest")
+	messages.log_fight("A Bone Knight has seen you.")
+	assert_eq(_lines(), ["A Bone Knight has seen you."], "said later, it takes the place")
+	assert_eq(_waiting(), ["The Kings' Vault, floor 5 of 5", "The Hollow King leaves you Old King's Crown!"])
+
+
 ## The Cheese Run handed in 2.4 s after it was taken: the plate kept « Quest
 ## accepted » 8 s more, the reward unseen. « Quest complete » takes its
 ## place at once; another quest's stays, and a level is still read.

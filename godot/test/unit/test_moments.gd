@@ -138,6 +138,37 @@ func test_a_refusal_proved_wrong_leaves_the_plate() -> void:
 	assert_eq(messages._message_now, "", "withdrawn while it waited: never said")
 
 
+## PIX-656: « Too heavy to carry » stood on over the chest it had refused,
+## opened once the pack was lightened (the pack's screen held its time). A
+## refusal goes once what refused no longer holds, showing or waiting; a
+## word without one stays.
+func test_a_refusal_goes_once_it_no_longer_holds() -> void:
+	var world: FellWorld = add_child_autofree(FellWorld.new())
+	world.hud.card = false
+	var hud: CanvasLayer = add_child_autofree(CanvasLayer.new())
+	var messages: Messages = add_child_autofree(Messages.new())
+	messages.world = world
+	messages.build_log(hud)
+	messages.build_plate(hud)
+	var refused := "Too heavy to carry. Lighten the pack and come back."
+	var heavy := [true]
+	var holds := func() -> bool: return heavy[0]
+	messages.flash(refused, holds)
+	messages.update()
+	assert_eq(messages._message_now, refused, "said while it holds")
+	heavy[0] = false
+	messages.update()
+	assert_eq([messages._message_now, messages.message_box.modulate.a], ["", 0.0], "lightened: gone at once")
+	heavy[0] = true
+	messages.flash("The gate is barred.")
+	messages.flash(refused, holds)
+	heavy[0] = false
+	messages.update()
+	assert_eq(messages._message_now, "The gate is barred.", "a word without one stays")
+	messages.message_fade.custom_step(30.0)
+	assert_eq(messages._message_now, "", "gone while it waited: never said")
+
+
 ## The log's lines up, whichever wait.
 func _chips(messages: Messages) -> Array:
 	return messages.log_box.get_children().filter(func(chip: Node) -> bool: return not chip.is_queued_for_deletion()).map(

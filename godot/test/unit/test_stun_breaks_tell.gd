@@ -36,7 +36,7 @@ class StubFx extends WorldFx:
 	func float_number(_n: int, _at: Vector2, _tone: Color, _crit := false, _on: Object = null) -> void:
 		pass
 
-	func float_text(text: String, _at: Vector2, _tone: Color, _big := false) -> void:
+	func float_text(text: String, _at: Vector2, _tone: Color, _big := false, _who: Node2D = null) -> void:
 		words.append(text)
 
 	func dust(_at: Vector2, _held := false) -> void:
@@ -52,7 +52,7 @@ class StubCamera extends CameraRig:
 
 
 class StubMessages extends Messages:
-	func log_fight(_line: String) -> void:
+	func log_fight(_line: String, _along := false) -> void:
 		pass
 
 	func log_now(_line: String, _holds := Callable()) -> void:

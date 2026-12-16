@@ -100,6 +100,11 @@ func test_overloaded_pack_leaves_the_chest_closed() -> void:
 	assert_eq(result["message"], "Too heavy to carry. Lighten the pack and come back.")
 	assert_false(state.spoils.is_opened(ash_west))
 	assert_eq(state.pack.gear.size(), 1)
+	# Lightened, it no longer is (PIX-656: the refusal goes with it).
+	assert_true(state.spoils.too_heavy(ash_west))
+	state.pack.items = {"potion_hp": 50}
+	assert_false(state.spoils.too_heavy(ash_west), "lightened enough")
+	assert_true(state.spoils.open_chest(ash_west)["opened"])
 
 
 func test_carry_passives_count_skills_and_only_the_deepest_path_step() -> void:
