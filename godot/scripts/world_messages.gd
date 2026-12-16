@@ -130,13 +130,16 @@ func clear() -> void:
 ## after it waits it out (log_now). It is about the fight on this map: gone
 ## with the map, and once the hero falls (the Hollow King's words read on
 ## the village square, a grudge's gold-back line under the waking one).
-func log_fight(line: String) -> void:
+## Said `along` the line of the fight before it, it waits that one out
+## instead (PIX-650: the Hollow King's fall opens two stairs, and the one
+## down waited 22 s behind the floor's name, his crown and the one up).
+func log_fight(line: String, along := false) -> void:
 	var entry := _log.add(line)
 	entry["map"] = world.map.id
 	entry["fight"] = true
 	_roll_hint_after(entry)
 	for other: Dictionary in _log.showing + _log.waiting:
-		if is_same(other, entry):
+		if is_same(other, entry) or (along and other.has("fight")):
 			continue
 		if other.has("fight") or other.has("at"):
 			_drop(other)
@@ -146,7 +149,10 @@ func log_fight(line: String) -> void:
 		_say(entry)
 	else:
 		_log.waiting.erase(entry)
-		_log.waiting.push_front(entry)
+		var at := 0
+		while along and at < _log.waiting.size() and _log.waiting[at].has("fight"):
+			at += 1
+		_log.waiting.insert(at, entry)
 	update()
 
 
@@ -371,14 +377,21 @@ func up() -> bool:
 ## levels in one fight, once, at the higher: TextBudget.fold). A tagged one
 ## (a level, a quest) waits out a fight (PIX-334: the plate over the fight
 ## read « NIVEAU SUPÉRIEUR » as the pack's last fell). No words is no
-## message (a chest whose loot floats up says nothing, PIX-245).
-func flash(text: String) -> void:
+## message (a chest whose loot floats up says nothing, PIX-245). A refusal
+## says why while `holds` says it still stands, and goes, showing or
+## waiting, once it doesn't (PIX-656: « Too heavy to carry » stood on over
+## the chest it had refused, opened once the pack was lightened: the pack's
+## screen held its time).
+func flash(text: String, holds := Callable()) -> void:
 	if text == "":
 		return
 	for part: String in split_messages(text, _tags()):
 		if tag_of(part, [Text.t("Quest complete")]) != "":
 			_quest_done(part)
 		var entry := _plate.add(part, tag_of(part, _tags()) != "")
+		if not holds.is_null():
+			entry["holds"] = holds
+			entry["owner"] = holds.get_object_id()
 		# Folded into the one showing: its new words.
 		if is_same(entry, _shown) and entry["text"] != _message_now:
 			_show_message(entry["text"])
@@ -514,11 +527,12 @@ func update() -> void:
 	if _message_now != "" and not _message_tagged and GameClock.seconds() - _message_since >= PLAIN_MESSAGE_S:
 		# A plain message gives way to whatever comes next.
 		_plate.gone(_shown)
-	# Never the Next line's own words, waiting or showing.
+	# Never the Next line's own words, waiting or showing, nor a refusal
+	# that no longer holds (flash).
 	for said: Dictionary in _plate.waiting.duplicate():
-		if _says_the_line(said["text"]):
+		if _says_the_line(said["text"]) or not _holds(said):
 			_plate.waiting.erase(said)
-	if _message_now != "" and _says_the_line(_message_now):
+	if _message_now != "" and (_says_the_line(_message_now) or not _holds(_shown)):
 		_take_down()
 	var entry := _plate.next(fighting)
 	if not entry.is_empty():
@@ -610,7 +624,8 @@ func _drop_past() -> void:
 			_drop(entry)
 
 
-## Whether a line of the moment's moment lasts. Its foe freed without dying
+## Whether a line of the moment's moment lasts, or a refusal still stands
+## (flash): always for one without `holds`. Its foe freed without dying
 ## (a door, a fall, a pack sent home: PIX-503), it doesn't, and `holds` is
 ## let go untouched: asking a freed foe's lambda anything read freed memory.
 func _holds(entry: Dictionary) -> bool:

@@ -1326,7 +1326,7 @@ func _interrupt() -> void:
 	end_cast()
 	if broke:
 		# In "dodged" and "blocked"'s blue: gold is lost on sand and straw.
-		world.fx.float_text(Text.t("Interrupted!"), global_position + Vector2(0, minf(-26.0, drawing.bar_at)), Color(0.75, 0.9, 1.0), true)
+		world.fx.float_text(Text.t("Interrupted!"), global_position + Vector2(0, minf(-26.0, drawing.bar_at)), Color(0.75, 0.9, 1.0), true, self)
 
 
 ## Its bite's or its shot's tell let go, the sprite back to its own shape;
