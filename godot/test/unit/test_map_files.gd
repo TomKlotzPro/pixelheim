@@ -159,6 +159,23 @@ static func _longest_face(map: MapData, from: int, top: int, bottom: int, tile: 
 	return longest
 
 
+## The most columns side by side in `xs` whose rock, counted from row `from`
+## a row at a time by `step`, runs as deep: a cliff's edge ruled along one
+## row. A column with no rock there (a road's gap) breaks the run.
+static func _longest_lip(map: MapData, xs: Array, from: int, step: int) -> int:
+	var longest := 0
+	var run := 0
+	var last := -1
+	for x: int in xs:
+		var deep := 0
+		while map.tile_at(Vector2i(x, from + deep * step)) == "mountain":
+			deep += 1
+		run = run + 1 if deep == last and deep > 0 else int(deep > 0)
+		last = deep
+		longest = maxi(longest, run)
+	return longest
+
+
 ## PIX-571: the Reach's ridge by Blackiron's road stood on one ruled face,
 ## fourteen rows of it either side of the road, and its river ended on a bank
 ## four cells straight against the Deepwood's ridge. The ridge runs straight
@@ -186,19 +203,13 @@ func test_the_ridge_by_blackiron_and_the_rivers_head_run_no_ruled_line() -> void
 ## PIX-645: and so do the rims across their lines, seen past them from
 ## inside the Reach: the Mirefen's east rim, the Deepwood's west rim and
 ## Greyhold's west rim below its road, beside the Ash.
+## PIX-654: and the south face of that band, Saltmere's own top rows seen
+## from inside Saltmere, steps up a row and back as its top does.
 func test_the_reachs_rims_run_no_ruled_line() -> void:
 	var reach := MapData.load_by_id("overworld")
-	var longest := 0
-	var run := 0
-	var last := -1
-	for x in range(2, reach.size.x - 2):
-		var top := reach.size.y
-		while reach.tile_at(Vector2i(x, top - 1)) == "mountain":
-			top -= 1
-		run = run + 1 if top == last and top < reach.size.y else int(top < reach.size.y)
-		last = top
-		longest = maxi(longest, run)
-	assert_between(longest, 1, MARSH_EDGE, "the south rim's top")
+	assert_between(_longest_lip(reach, range(2, reach.size.x - 2), reach.size.y - 1, -1), 1, MARSH_EDGE, "the south rim's top")
+	var saltmere := MapData.load_by_id("saltmere")
+	assert_between(_longest_lip(saltmere, range(2, saltmere.size.x), 0, 1), 1, MARSH_EDGE, "the band's face over Saltmere")
 	assert_between(_longest_face(reach, 0, 12, reach.size.y - 2, "mountain"), 1, MARSH_EDGE, "the west rim's edge")
 	assert_between(_longest_face(reach, reach.size.x - 1, 12, reach.size.y - 2, "mountain", -1), 1, MARSH_EDGE, "the east rim's edge")
 	var mirefen := MapData.load_by_id("mirefen")

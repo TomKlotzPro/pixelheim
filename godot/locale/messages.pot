@@ -5589,6 +5589,10 @@ msgid "Nothing playing is cut when they arrive: the next sound and the next chan
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Nothing that blocks grows beside a villager or a wayside spot any more, so no stump hides under Mirelle, Odile, Dagny or Bertil to trap the hero"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Now and then a shower crosses the open land: rain slants down and splashes, the light turns grey, the lamps come up, the birds fall quiet and you hear the rain"
 msgstr ""
 
@@ -6410,6 +6414,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Room to Grow"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Room to Pass"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7889,6 +7897,10 @@ msgid "The cliff above the wood on the Saltmere road is notched instead of ruled
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The cliff band above Saltmere is notched instead of ruled across the screen"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The cliff road's rockfall is a heap of boulders fallen from the cliff, tallest in the middle, a broken trunk across it and scree spilled on the road"
 msgstr ""
 
@@ -8349,6 +8361,10 @@ msgid "The quest marks over villagers sit centred on their heads, whichever way 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The rally's flexing arm sits on the head of the foe that roars, the gunner's clock too, and « Interrupted! » floats over the foe whose roar was broken"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The rank's look sits over your clothes and gear and never hides them; with Reduce motion the old look simply fades into the new"
 msgstr ""
 
@@ -8606,6 +8622,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The water cleared: translucent shallows over the riverbed, and a lip of foam along every bank where water meets land"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The way down into the Kings' Deep and every boss's shortcut are told the moment the boss falls, and a « Too heavy to carry » line goes once you can carry it"
 msgstr ""
 
 #: assets/data/changelog.json

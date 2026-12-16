@@ -281,8 +281,7 @@ func open_chest(chest: Dictionary) -> Dictionary:
 		owner.gold_changed.emit(owner.pack.gold)
 	else:
 		var qty: int = loot["qty"] if loot["kind"] == "item" else 1
-		var weight := int(Catalog.item(loot["itemId"]).get("weight", 0)) * qty
-		if owner.pack.carried_weight() + weight > owner.upkeep.carry_capacity():
+		if too_heavy(chest):
 			return {
 				"opened": false,
 				"message": Text.t("Too heavy to carry. Lighten the pack and come back."),
@@ -306,6 +305,16 @@ func open_chest(chest: Dictionary) -> Dictionary:
 	# A find may say something as it's opened (PIX-255: Pell's canary).
 	var said := Text.t(String(chest["said"])) if chest.has("said") else ""
 	return {"opened": true, "message": said, "mimic": false, "gains": gains}
+
+
+## Whether what `chest` holds would weigh the pack past what the hero can
+## carry, so it stays shut (gold weighs nothing).
+func too_heavy(chest: Dictionary) -> bool:
+	var loot: Dictionary = chest["loot"]
+	if loot["kind"] == "gold":
+		return false
+	var qty: int = loot["qty"] if loot["kind"] == "item" else 1
+	return owner.pack.carried_weight() + int(Catalog.item(loot["itemId"]).get("weight", 0)) * qty > owner.upkeep.carry_capacity()
 
 
 func is_opened(chest: Dictionary) -> bool:

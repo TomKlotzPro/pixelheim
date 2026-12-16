@@ -29,7 +29,7 @@ class StubFx extends WorldFx:
 	func float_number(_n: int, _at: Vector2, _tone: Color, _crit := false, _on: Object = null) -> void:
 		pass
 
-	func float_text(_text: String, _at: Vector2, _tone: Color, _big := false) -> void:
+	func float_text(_text: String, _at: Vector2, _tone: Color, _big := false, _who: Node2D = null) -> void:
 		pass
 
 	func appear(_enemy: Node) -> void:
@@ -59,7 +59,7 @@ class StubHud extends Hud:
 ## What a howl asks of the world besides: its line, the ground and the
 ## wolves it calls.
 class StubMessages extends Messages:
-	func log_fight(_line: String) -> void:
+	func log_fight(_line: String, _along := false) -> void:
 		pass
 
 	var said: Array[String] = []

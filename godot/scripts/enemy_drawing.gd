@@ -85,14 +85,16 @@ var _ailing: Array[String] = []
 var mark: Sprite2D
 ## The fright's cue over the head: the cold burst and a drop of sweat.
 var fright_mark: Node2D
-## A trick's mark where the "!" stands (PIX-644: a loud one's flexing arm,
-## its trick's to show and take back): the tag waits under it as well.
+## A trick's mark on its head (PIX-644: a loud one's flexing arm, its
+## trick's to show and take back; head_foot): the tag waits under it as well.
 var trick_mark: AnimatedSprite2D
 var _fright_tween: Tween
 var _drop: Sprite2D
 var _sleep_mark: Label
-## Where its bar stands, from its feet (over_head, PIX-314).
+## Where its bar stands, from its feet (over_head, PIX-314), and the highest
+## its head reaches (crown_of).
 var bar_at := BAR_Y
+var crown := 0.0
 ## How high its bars and tag are raised with a swooping foe's sprite (lift).
 var lifted := 0.0
 ## Its shadow on the ground (ground_shadow, PIX-441) and a boss's glow.
@@ -124,7 +126,7 @@ func lay_shadow(size: int) -> float:
 func measure_head(size: int) -> float:
 	var frames: SpriteFrames = foe.sprite.sprite_frames
 	var worn := _wear_crown()
-	var crown := crown_of(frames, foe.rest_at, size, worn)
+	crown = crown_of(frames, foe.rest_at, size, worn)
 	bar_at = over_head(frames, foe.rest_at, size, worn)
 	# A slime's half stands far under its kind's line (PIX-497: its tag and
 	# its "!" floated a body's height over it, belonging to nothing).
@@ -640,6 +642,14 @@ func mark_foot() -> float:
 	if level_tag != null and level_tag.size.y > 0.0:
 		tag_top = level_tag.position.y - aside.y
 	return floorf(tag_top - MARK_CLEAR)
+
+
+## Where a trick's mark sitting on its head has its foot (PIX-648):
+## MARK_CLEAR over the top of its head, or over its bar while that shows.
+## In the "!"'s place, over the bar's and the tag's, a loud orc's arm stood
+## a cell and a half over it, beside the hero two rows up, and read as theirs.
+func head_foot() -> float:
+	return floorf((health_bar.position.y if health_bar.visible else crown) - MARK_CLEAR)
 
 
 ## The alert or the fright's cue keeps over its head as it turns to the
