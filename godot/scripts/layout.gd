@@ -224,8 +224,9 @@ static func line_of(scroll: ScrollContainer) -> int:
 ## top of the line its foot would cut. Looked at every frame it is on the
 ## tree, not as the scrollbar says its words changed: a label still settles
 ## a frame after that (it stood 18 px down as it rewrapped, in the web
-## build, and the window stopped mid-line). Add what it returns where the
-## scroll would go.
+## build, and the window stopped mid-line). A list of rows (a VBoxContainer)
+## ends on its last whole row instead (`whole_rows`). Add what it returns
+## where the scroll would go.
 static func lined(scroll: ScrollContainer) -> Control:
 	var holder := Control.new()
 	holder.size_flags_horizontal = scroll.size_flags_horizontal
@@ -233,10 +234,14 @@ static func lined(scroll: ScrollContainer) -> Control:
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(scroll)
 	# By id (PIX-503's rule): the frame's signal outlives a card freed at once.
-	var fit := Layout._fit_lines.bind(holder.get_instance_id())
+	# A lambda, one each: Godot holds two binds of one method equal whatever
+	# they bind, so a second window on a screen (the ledger's list beside its
+	# card, PIX-657) was never watched.
+	var id := holder.get_instance_id()
+	var fit := func() -> void: Layout._fit_lines(id)
 	holder.resized.connect(fit)
-	holder.tree_entered.connect(Layout._watch_lines.bind(holder.get_instance_id(), fit, true))
-	holder.tree_exiting.connect(Layout._watch_lines.bind(holder.get_instance_id(), fit, false))
+	holder.tree_entered.connect(Layout._watch_lines.bind(id, fit, true))
+	holder.tree_exiting.connect(Layout._watch_lines.bind(id, fit, false))
 	return holder
 
 
@@ -244,6 +249,9 @@ static func _fit_lines(id: int) -> void:
 	var holder := instance_from_id(id) as Control
 	if holder != null and holder.is_visible_in_tree():
 		var scroll := holder.get_child(0) as ScrollContainer
+		if scroll.get_child_count() > 0 and scroll.get_child(0) is VBoxContainer:
+			scroll.size = Vector2(holder.size.x, whole_rows(scroll, holder.size.y))
+			return
 		scroll.size = Vector2(holder.size.x, whole_lines(scroll, holder.size.y))
 		# The words run on to a whole page (PIX-543: the last page, the
 		# scroll held at its end, began through a line's letters): their
@@ -294,6 +302,27 @@ static func whole_lines(scroll: ScrollContainer, room: float) -> float:
 		var shown := room - top - cut * line
 		if cut >= 0 and cut < label.get_line_count() and shown > 0.5 and shown < label.get_line_height() - SLACK:
 			tall = minf(tall, top + cut * line)
+	return tall if tall > 0.0 else room
+
+
+## How much of `room` under `scroll`'s top shows whole rows of its list only
+## (PIX-657): to the foot of the last row, or note, wholly in it. A label's
+## line was not enough: a row's frame and a wrapped row (the French board's
+## « Parterres de fleurs ») fell across the foot. As it stood while new
+## rows wait to be laid out; the room where no row fits whole.
+static func whole_rows(scroll: ScrollContainer, room: float) -> float:
+	var from := float(scroll.scroll_vertical)
+	var tall := 0.0
+	var above := 0.0
+	for row: Control in scroll.get_child(0).get_children():
+		if not row.visible:
+			continue
+		# New rows stand on one another at the top until the list sorts.
+		if row.position.y < above - 0.5:
+			return scroll.size.y
+		above = row.get_rect().end.y
+		if row.get_rect().end.y - from <= room + 0.5:
+			tall = maxf(tall, row.get_rect().end.y - from)
 	return tall if tall > 0.0 else room
 
 

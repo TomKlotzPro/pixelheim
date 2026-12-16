@@ -21,7 +21,11 @@ play.py makes every such fight real: the foe can hurt you. Never pass `kill` or 
 
 ## Route
 
-The 2026-12-14 run played the charge, the swoop, the mend, four second acts and the grudge, then the elite's cleave, the cleric, the necromancer and the ranger at four cells. Start with what it left: the imp's swoop; the v0.433 kinds above, each within five levels; the Bone Abbot's act (`--role warrior --level 19 --map vault_3 --flags "fight --foe bone_abbot --foe-left 0.52"`: it raises a skeleton, two at most, told only by its glow; its `--at` is unchecked, so the next Focus step or this page's fold checks it); a pack fight for the mage and for the rogue; a shooter against a melee role; and, beside the Tidecaller, whether an E cap stands over the hero (PIX-633's replay, tide1/look-003).
+The 2026-12-15 run played PIX-644's tricks, a legend, a few floors of the Deep, the imp's swoop, the wendigo, the hollow guard, a shooter against a warrior, the mage's and the rogue's pack fights and the gold-back line. Start with what it left: the ranger's own fights; `frost_wolf` and `cutthroat`; the board empty after a grudge kill; PIX-646's gunner volley (v0.445); the Bone Abbot's raise; and a rally at a wild orc camp.
+- **The Bone Abbot** (`--role warrior --level 19 --map vault_3 --flags "fight --foe bone_abbot --foe-left 0.52"`): it raises a skeleton, two at most, told only by its glow. Cast no stun skill: a stunned elite tries no move (elite_brain.gd:68), and Shield Slam kept its raise from coming on 2026-12-15. Its howl comes a breather (1.0 s, elite_brain.gd:19) and a 0.6 s tell after the roar line, within 7 cells (combat.json `bone_abbot` `act`); poll `foes` for a `skeleton`.
+- **A wild rally**: the orc camp at overworld 58,25 lies north of the river (rows 28-31), whose bridge at 48-49,29-30 is burnt until the river_bridge project (gates.json). Start north of it, 7 cells west of the camp: `--role warrior --level 5 --map overworld --at 51,25`, then walk right. A wyvern (Lv 9) keeps the same region.
+
+Spend every look.
 
 Play four roles, about 15 looks each: **warrior**, **ranger**, **mage**, **rogue**. If looks are left, add the cleric, paladin or necromancer. Use level 5 or 10 for each, so you have skills, and play one role at level 20: keys 5 and 6 hold the skills of levels 11 and 14, so a level 10 hero has nothing there. A melee role and the ranger each fight an elite: watch its cleave and roll through it once.
 

@@ -111,11 +111,11 @@
       "wander": true,
       "lines": [
         "I saw a wolf take a whole cheese wheel off a traveler once. Rolled it away and everything.",
-        "Me? Climb the mountain? I have a perfectly good fence to lean on right here."
+        "Me? Climb the mountain? Somebody has to lean on things round here."
       ],
       "deedLines": {
-        "wish:wish_bram_fence": "A fence! A real one! Feel that rail - leaning height, that is. Years I've waited. I'll be here all morning.",
-        "wayside:goblin_maps": "Bought a goblin's map, did you? I've three. Every one of them leads to my fence.",
+        "wish:wish_bram_fence": "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning.",
+        "wayside:goblin_maps": "Bought a goblin's map, did you? I've three. Every one of them leads right back here.",
         "wayside:knight_shadow": "A knight duelling his own shadow on the Reach, they say. I've fought mine. It leans on fences too.",
         "grudge": "You got your gold back off {name}? With half again? I got a cheese back off a wolf once. No interest. You did better.",
         "legend:old_biscuit": "Old Biscuit's down? Sela will want her pie dish back. ...Don't tell her what state it's in.",
@@ -123,17 +123,17 @@
         "catch": "{catch}, {size}! I caught a boot once, off the bridge. It was a good boot. I've still got it.",
         "house": "You bought the house! We're neighbours. I'll lean on your fence now and then, to wear it in.",
         "rank": "{title}! I nearly had a title once. \"Bram of the Fence.\" It didn't take.",
-        "house:improved": "{improvement}, is it? I've a fence. It does everything. Well, it leans. I lean on it.",
+        "house:improved": "{improvement}, is it? I've a wall. It does everything. Well, it stands there. I lean on it.",
         "choice:odile_letters:tell": "She knows. You TOLD her. ...She says I have lovely hands. I need to lean on something. Harder than usual.",
         "choice:odile_letters:keep": "There was an answer in the oak. Whoever he is, she says, he's hopeless, and she likes him. ...Him. Whoever he is.",
-        "choice:brann_goblin:hire": "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on this fence, and nobody's offered me a hat.",
-        "hunt": "They say you felled {beast}. I'd have come along, but somebody has to mind the fence.",
+        "choice:brann_goblin:hire": "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on walls here, and nobody's offered me a hat.",
+        "hunt": "They say you felled {beast}. I'd have come along, but somebody has to hold this wall up.",
         "fall:marsh": "They say the marsh had you face down in the reeds. I went to the marsh once. I sat down. Never again.",
         "festival": "You won the ring toss! I've thrown at those pegs for years. I'm fairly sure they're glued.",
-        "project": "Have you seen {project}? I supervised. From the fence, mostly. It's a very good angle."
+        "project": "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle."
       },
       "linesWhen": [
-        {"when": {"kind": "questDone", "questId": "odile_letters"}, "lines": ["I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend.", "Me? Climb the mountain? I have a perfectly good fence to lean on right here."]}
+        {"when": {"kind": "questDone", "questId": "odile_letters"}, "lines": ["I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend.", "Me? Climb the mountain? Somebody has to lean on things round here."]}
       ],
       "minTownTier": 0,
       "prologue": {
@@ -414,7 +414,9 @@
         "choice:bertil_tree:spare": "There's a tree in the Deepwood with a door, and someone inside said \"Not today\". I'll knock every day till it's today.",
         "hunt": "Did you really fight {beast}? Was it bigger than the goose? Nothing's bigger than the goose.",
         "fall:marsh": "Did the marsh get you? It got my boot once. It's still got it. Did you see my boot?",
-        "lantern": "I saw the dragon! He waved at me! ...Nell says he was only turning. He WAVED."
+        "lantern": "I saw the dragon! He waved at me! ...Nell says he was only turning. He WAVED.",
+        "settler": "{settler} lives here now! Somebody has to tell them about the goose. I'll do it. You can come.",
+        "wish": "Did you put up {wish} in one night? Did you stay up ALL night? I'm never allowed to."
       }
     },
     {
@@ -438,7 +440,10 @@
         "hunt": "I played you and Pip played {beast}. He wouldn't fall down, so I sat on him.",
         "legend": "Pip says he helped you with {name}. He was in bed. I checked.",
         "lantern": "Pip says the dragon waved at him. He didn't. He waved at me.",
-        "festival": "You won the ring toss! I hit the barker once. He said that doesn't count."
+        "festival": "You won the ring toss! I hit the barker once. He said that doesn't count.",
+        "project": "I checked {project} all over. It's good. You can tell them I said so.",
+        "settler": "You brought {settler} home! I checked: they're nice. Pip told them about the goose straight away. I said hello first.",
+        "wish": "Have you seen {wish}? Up overnight! I heard the hammering. Pip slept through it. I checked."
       }
     },
     {

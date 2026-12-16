@@ -281,7 +281,9 @@ func _quests() -> void:
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(scroll)
+	# Its window ends on a whole line (PIX-657: the Bounties' last note was
+	# cut through its letters at the foot).
+	column.add_child(Layout.lined(scroll))
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 6)
 	list.custom_minimum_size.x = TEXT_WIDTH - BAR
@@ -290,10 +292,13 @@ func _quests() -> void:
 	for group: String in Journal.GROUPS:
 		var members := rows.filter(func(row: Dictionary) -> bool: return row["group"] == group)
 		var notes := _notes(group, members.is_empty())
-		if members.is_empty() and notes.is_empty():
+		var first := _board_firsts() if group == "bounties" else ""
+		if members.is_empty() and notes.is_empty() and first == "":
 			continue
 		var heading := UiStyle.strong(Journal.GROUP_NAMES[group], 18, UiStyle.LAMP)
 		list.add_child(heading)
+		if first != "":
+			list.add_child(Layout.wrapped(UiStyle.label(first, 14, UiStyle.FADED), ROW_TEXT))
 		for at in members.size():
 			# The courier's satchel (PIX-253 step 2): named over the first
 			# letter; under the last, the fifth that Maren keeps.
@@ -356,6 +361,20 @@ func _notes(group: String, empty: bool) -> Array[String]:
 			elif not next.is_empty():
 				out.append(Text.t("Another notice goes up when %s.") % BountyScreen.goes_up_when(next))
 	return out
+
+
+## The bounty board's own two, which are no hunts, first under the
+## Bounties (PIX-657: the journal named the hunts alone, never the foe
+## keeping the hero's gold nor the week's legend), or "".
+static func _board_firsts() -> String:
+	var firsts: PackedStringArray = []
+	var held := GameState.spoils.grudge()
+	if not held.is_empty():
+		firsts.append(Text.t("%s, who has your gold") % held["name"])
+	var legend := GameState.spoils.legend()
+	if not legend.is_empty():
+		firsts.append(Text.t("%s, this week's legend") % legend["name"])
+	return "" if firsts.is_empty() else Text.t("On the bounty board: %s.") % Text.listed(firsts)
 
 
 ## One thread: the gold diamond when it's followed, its title, FOLLOWING,

@@ -8,7 +8,7 @@ class_name Skills
 const STATS := ["strength", "intelligence", "dexterity", "defense", "endurance"]
 const ABBR := {"strength": "STR", "intelligence": "INT", "dexterity": "DEX", "defense": "DEF", "endurance": "END"}
 const BLURBS := {
-	"strength": "Melee attack with STR weapons, and how much you can carry.",
+	"strength": "Melee attack with STR weapons and skills, and how much you can carry.",
 	"intelligence": "The power of your skills and heals - and for casters, the size of the mana pool.",
 	"dexterity": "Attack with bows, daggers and DEX skills (Aimed Shot, Backstab).",
 	"defense": "The share of every hit you turn aside: each point helps, a little less than the last.",
@@ -298,6 +298,13 @@ static func skill_power(hero: HeroState, pack: InventoryState, skill: Dictionary
 	return roundi(HeroRules.effective_stat(hero, pack, skill["stat"]) * float(skill["multiplier"]))
 
 
+## A strike's power as it goes off, before the foe and the dice: with the
+## passives' skill power, ranks beyond the tree too (PIX-651: Stats left
+## « Deeper power » out of its number while every blow had it).
+static func shown_power(hero: HeroState, pack: InventoryState, skill: Dictionary) -> int:
+	return roundi(skill_power(hero, pack, skill) * (1.0 + float(HeroRules.passives(hero, pack)["skillPower"])))
+
+
 ## What a healing skill restores, with the passives that bless heals (PIX-190).
 static func heal_power(hero: HeroState, pack: InventoryState, skill: Dictionary) -> int:
 	return roundi(skill_power(hero, pack, skill) * (1.0 + float(HeroRules.passives(hero, pack)["healBonus"])))
@@ -314,27 +321,33 @@ static func readout(stat: String, hero: HeroState, pack: InventoryState) -> Stri
 	# grants in (PIX-632: the bare stat said one under its ATK).
 	if stat == HeroRules.weapon_stat(pack):
 		parts.append(Text.t("ATK %d") % HeroRules.attack(hero, pack))
+	# The strongest strike of the skills it drives, as it goes off (PIX-651's
+	# review: a whole-tree cleric's card read Divine Word's heal, which
+	# « Deeper power » never moves, and a paladin's and a warrior's STR
+	# skills had no card); what its strongest heal restores only where it
+	# drives no strike (a new cleric's Mend): with both, a set's line on the
+	# sheet ran its card off the page.
+	var strike := -1
+	var heal := -1
+	for skill: Dictionary in hero_skills(hero):
+		if skill.get("stat") == stat:
+			if skill.get("kind") == "heal":
+				heal = maxi(heal, heal_power(hero, pack, skill))
+			else:
+				strike = maxi(strike, shown_power(hero, pack, skill))
+	if strike >= 0:
+		parts.append(Text.t("skill power %d") % strike)
+	elif heal >= 0:
+		parts.append(Text.t("heals %d") % heal)
 	match stat:
 		"strength":
 			parts.append(Text.t("carry %d") % carry_capacity(hero, pack))
 		"intelligence":
-			var strongest := -1
-			for skill: Dictionary in hero_skills(hero):
-				if skill.get("stat") == "intelligence":
-					strongest = maxi(strongest, skill_power(hero, pack, skill))
-			if strongest >= 0:
-				parts.append(Text.t("skill power %d") % strongest)
 			if Catalog.role(hero.role_id)["resource"] == "mana":
 				parts.append(Text.t("MP %d") % hero.stats["maxMp"])
 			if parts.is_empty():
 				parts.append(Text.t("powers INT skills"))
 		"dexterity":
-			var strongest := -1
-			for skill: Dictionary in hero_skills(hero):
-				if skill.get("stat") == "dexterity":
-					strongest = maxi(strongest, skill_power(hero, pack, skill))
-			if strongest >= 0:
-				parts.append(Text.t("skill power %d") % strongest)
 			if parts.is_empty():
 				parts.append(Text.t("powers bows, daggers and DEX skills"))
 		"defense":

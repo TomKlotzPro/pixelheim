@@ -6,7 +6,8 @@ extends LedgerScreen
 ## asks, and each of that age's projects to fund - gold and a region's
 ## material, and the town changes at once. The last project of an age raises
 ## the town to it, with that age's perks. The townsfolk's small wishes of
-## the ages it stands at come last (PIX-642), built overnight.
+## the ages it stands at come last (PIX-642), built overnight: one funded
+## stays on the board, marked TONIGHT, until it stands (PIX-657).
 
 
 ## Named for the age the town stands at (PIX-373): it said "Village
@@ -20,8 +21,12 @@ func _title() -> String:
 	return "Village projects"
 
 
+## With wishes on the board, when they stand too (PIX-657: « changes at
+## once » over a wish that goes up tonight).
 func _intro() -> String:
-	return "Fund a project and Pixelheim changes at once."
+	if _works(true).is_empty():
+		return "Fund a project and Pixelheim changes at once."
+	return "Fund a project and Pixelheim changes at once; a wish goes up overnight."
 
 
 func _info() -> String:
@@ -133,12 +138,18 @@ func _rows() -> Array[Dictionary]:
 ## post road has carried enough), first on the board, whatever age the town
 ## is building; not while their gate stands open anyway (a hero already
 ## past it, from before the gates). With `wishes`, the townsfolk's small
-## wishes of the ages the town stands at (PIX-642) instead, last on it.
+## wishes of the ages the town stands at (PIX-642) instead, last on it, and
+## one funded that stands only from the morning, TONIGHT (PIX-657: it left
+## the board for its gold and nothing said it was coming).
 func _works(wishes: bool) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var done := Town.done_projects(GameState.settlement)
+	var standing := Town.wishes_standing(GameState.settlement, Gathering.day_of(GameState.world.steps))
 	for entry: Dictionary in Town.works():
 		var work_id: String = entry["id"]
+		if wishes and entry.has("wish") and GameState.settlement.wishes.has(work_id) and work_id not in standing:
+			out.append({"project": work_id, "label": entry["name"], "note": Text.t("TONIGHT"), "enabled": false, "why": Text.t("Funded: it goes up overnight.")})
+			continue
 		if entry.has("wish") != wishes or work_id in done or GameState.settlement.wishes.has(work_id) or not Town.work_offered(work_id, GameState.progression, GameState.settlement, GameState.post):
 			continue
 		if entry.has("gate") and Gates.is_open(Gates.by_id(String(entry["gate"])), GameState.progression, GameState.settlement, GameState.world.discovered):

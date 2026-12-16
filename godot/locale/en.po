@@ -1070,8 +1070,8 @@ msgid "A city deserves an anthem. I have the tune. I need the ending - Morvax's,
 msgstr "A city deserves an anthem. I have the tune. I need the ending - Morvax's, ideally."
 
 #: assets/data/npcs.json
-msgid "A fence! A real one! Feel that rail - leaning height, that is. Years I've waited. I'll be here all morning."
-msgstr "A fence! A real one! Feel that rail - leaning height, that is. Years I've waited. I'll be here all morning."
+msgid "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning."
+msgstr "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning."
 
 #: assets/data/npcs.json
 msgid "A song before you march! There - carry that fire into the fight, it sharpens the blade's edge."

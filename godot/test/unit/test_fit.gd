@@ -413,6 +413,59 @@ func test_the_halls_card_starts_on_the_chosen_work() -> void:
 	await get_tree().process_frame
 
 
+## PIX-657: at the Town the board's eleven rows ran past its window, the
+## last cut through its name; in French « Parterres de fleurs » wraps onto
+## two lines, and a window sized by the first row's height still ended
+## through « Les cuves de Mira ». The window starts on a row's top and ends
+## on a row's foot, in either language and text size, at every row chosen.
+func test_the_halls_list_ends_on_a_whole_row() -> void:
+	var tier := GameState.settlement.town_tier
+	var projects := GameState.settlement.projects.duplicate()
+	var before: bool = GameState.settings.large_text
+	GameState.settlement.town_tier = 3
+	GameState.settlement.projects.assign(Town.projects_through(3))
+	for large: bool in [false, true]:
+		GameState.settings.large_text = large
+		for language in LANGUAGES:
+			Text.apply(language)
+			var screen: TownHallScreen = TownHallScreen.new()
+			add_child(screen)
+			await wait_process_frames(3)
+			var said := "%s%s" % [language, " large" if large else ""]
+			assert_gt(screen.list.size.y, LedgerScreen.LIST.size.y, "%s: more rows than the page holds" % said)
+			var heights := {}
+			for row: Control in screen.list.get_children():
+				heights[row.size.y] = true
+			if language == "fr":
+				assert_gt(heights.size(), 1, "%s: a row wrapped" % said)
+			assert_true(_whole_rows(screen.scroll, LedgerScreen.LIST.size.y), "%s: as it opens" % said)
+			for index in screen.rows.size() + 1:
+				screen._select(index)
+				await wait_process_frames(3)
+				var chosen := (screen.list.get_child(screen.selected) as Control).get_global_rect()
+				assert_true(_whole_rows(screen.scroll, LedgerScreen.LIST.size.y), "%s: row %d chosen, from %d" % [said, screen.selected, screen.scroll.scroll_vertical])
+				assert_true(screen.scroll.get_global_rect().grow(0.5).encloses(chosen), "%s: row %d in sight" % [said, screen.selected])
+			screen.close()
+			await get_tree().process_frame
+	GameState.settings.large_text = before
+	Text.apply("en")
+	GameState.settlement.town_tier = tier
+	GameState.settlement.projects.assign(projects)
+
+
+## Whether `scroll`'s window, no taller than `room`, starts on a row's top
+## and ends on a row's foot.
+func _whole_rows(scroll: ScrollContainer, room: float) -> bool:
+	var top := float(scroll.scroll_vertical)
+	var foot := top + scroll.size.y
+	var starts := false
+	var ends := false
+	for row: Control in scroll.get_child(0).get_children():
+		starts = starts or absf(row.position.y - top) < 0.5
+		ends = ends or absf(row.get_rect().end.y - foot) < 0.5
+	return starts and ends and scroll.size.y <= room + 0.5
+
+
 ## PIX-540: the age's perks read mid-sentence and keep their people's
 ## capitals (lower-cased whole, they said "odo pays", "hilda forges").
 func test_the_halls_perks_name_people_with_capitals() -> void:

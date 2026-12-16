@@ -198,6 +198,106 @@ func test_a_bosss_tag_and_name_come_before_a_slimes() -> void:
 	assert_true(world.fx._reserved.any(func(held: Rect2) -> bool: return held.encloses(name_rect) and held.encloses(boss.level_tag.get_global_rect())), "the name held with the tag: %s in %s" % [name_rect, world.fx._reserved])
 
 
+## PIX-649: at Duchess's camp, idle, her « Lv 6 » never showed: her wolf,
+## nearer the hero, kept its « Lv 4 » on her name, and her goblin's « Lv 2 »
+## stood on her body. A legend's name and level come before its pack's tags,
+## and the tags on its figure hide; in a fight it is the tag its pack keeps.
+func test_a_legends_name_and_level_come_before_its_packs_tags() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	autofree(world.camera_rig)
+	var foes := Foes.new()
+	foes.world = world
+	foes.set_process(false)
+	world.add_child(foes)
+	var fighter := Bestiary.spawn("goblin", true, 5)
+	fighter.merge({"name": "Duchess", "legend": "duchess"})
+	var legend: Node = await _foe(Vector2(200, 200), fighter)
+	var wolf: Node = await _foe(Vector2(200, 200))
+	var goblin: Node = await _foe(Vector2(200, 200))
+	var plate: Label = legend.drawing.name_plate
+	assert_not_null(plate, "the legend shows its name")
+	# The wolf's tag on the end of her name, the goblin's on her body; both
+	# nearer the hero, who stands under none of it.
+	wolf.global_position += plate.get_global_rect().end - wolf.level_tag.get_global_rect().get_center()
+	goblin.global_position += legend.global_position + Vector2(0, -6) - goblin.level_tag.get_global_rect().get_center()
+	world.player.global_position = legend.global_position + Vector2(3.0 * TILE, 2.0 * TILE)
+	for mate: Node in [wolf, goblin]:
+		assert_lt(world.player.global_position.distance_to(mate.global_position), world.player.global_position.distance_to(legend.global_position), "the mate nearer")
+	for foe: Node in [legend, wolf, goblin]:
+		foe.level_tag.visible = true
+	foes._process(0.0)
+	assert_true(legend.level_tag.visible, "her level kept")
+	assert_eq((legend.level_tag.get_child(0) as Label).text, Text.t("Lv %d") % Bestiary.level_of(fighter), "her own")
+	assert_true(plate.visible, "and her name")
+	assert_false(wolf.level_tag.visible, "the wolf's on her name hidden")
+	assert_false(goblin.level_tag.visible, "the goblin's on her body hidden")
+	# In a fight the pack's one tag is hers, reading its highest.
+	foes.hunted_at = GameClock.seconds()
+	for foe: Node in [legend, wolf, goblin]:
+		foe.level_tag.visible = true
+	foes._process(0.0)
+	assert_true(legend.level_tag.visible, "in a fight the pack's tag is hers")
+	assert_false(wolf.level_tag.visible or goblin.level_tag.visible, "and theirs wait")
+
+
+## PIX-649 at the ticket's own cell: the hero two cells north of Duchess,
+## walking down to her camp, stood where her « Lv 6 » and « Duchess » stand,
+## and both faded (PIX-469). A named foe's words step under its feet, with
+## no figure there, and read there; its bar still makes way, and back over
+## its head they go once the hero has left.
+func test_a_legends_words_step_under_its_feet_for_the_hero() -> void:
+	var fighter := Bestiary.spawn("goblin", true, 5)
+	fighter.merge({"name": "Duchess", "legend": "duchess"})
+	var legend: Node = await _foe(Vector2(200, 200), fighter)
+	var plate: Label = legend.drawing.name_plate
+	var head: Array[Rect2] = [legend.level_tag.get_global_rect(), plate.get_global_rect()]
+	var north: Vector2 = legend.global_position + Vector2(0, -2.0 * TILE)
+	assert_true(head.any(func(words: Rect2) -> bool: return Foes.hero_under(words, north)), "the hero two cells north under her words")
+	for step in 3:
+		legend.make_way(north, 0.2)
+	for words: Control in [legend.level_tag, plate]:
+		assert_eq(words.modulate.a, 1.0, "read")
+		assert_gt(words.get_global_rect().position.y, legend.global_position.y, "under her feet")
+		assert_false(Foes.hero_under(words.get_global_rect(), north), "off the hero")
+	assert_eq(legend.drawing.health_bar.modulate.a, 0.0, "her bar makes way")
+	for step in 3:
+		legend.make_way(legend.global_position + Vector2(0, TILE), 0.2)
+	# Moved and back, a Control's size keeps a float's crumb (31 to 30.999998).
+	var back: Array[Control] = [legend.level_tag, plate]
+	for at in back.size():
+		assert_true(back[at].get_global_rect().is_equal_approx(head[at]), "back over her head: %s" % back[at].get_global_rect())
+	assert_eq(legend.drawing.health_bar.modulate.a, 1.0, "and her bar")
+
+
+## PIX-649's review: at the ticket's own cell her goblin stands under
+## Duchess's feet, and her words stepped down across it, reading as its.
+## They step beside her, on the side no figure stands, and keep over her
+## head, fading, where no side has room.
+func test_a_legends_words_keep_off_its_packs_figures() -> void:
+	var fighter := Bestiary.spawn("goblin", true, 5)
+	fighter.merge({"name": "Duchess", "legend": "duchess"})
+	var legend: Node = await _foe(Vector2(200, 200), fighter)
+	var goblin: Node = await _foe(legend.global_position + Vector2(0, TILE))
+	var wolf: Node = await _foe(legend.global_position + Vector2(TILE, 0))
+	var plate: Label = legend.drawing.name_plate
+	var north: Vector2 = legend.global_position + Vector2(0, -2.0 * TILE)
+	for step in 3:
+		legend.make_way(north, 0.2)
+	assert_lt(legend.drawing.aside.x, 0.0, "beside her, left, where no figure stands")
+	for words: Control in [legend.level_tag, plate]:
+		assert_eq(words.modulate.a, 1.0, "read")
+		assert_false(Foes.hero_under(words.get_global_rect(), north), "off the hero")
+		for figure: Node in [legend, goblin, wolf]:
+			assert_false(words.get_global_rect().intersects(figure.drawing.figure()), "off every figure: %s" % figure.fighter["name"])
+	# One on her left too: no room, so over her head, and faded.
+	await _foe(legend.global_position + Vector2(-TILE, 0))
+	for step in 3:
+		legend.make_way(north, 0.2)
+	assert_eq(legend.drawing.aside, Vector2.ZERO, "over her head")
+	assert_eq(plate.modulate.a, 0.0, "faded")
+
+
 ## PIX-614: beside the Seam Warden the hero's red 15 had no room over its
 ## tag and name within NUMBER_LIFT, was lifted that far all the same and
 ## stood on « The Seam Warden ». A number that can't clear the words over
@@ -471,6 +571,15 @@ func test_what_rises_and_flies_is_drawn_over_the_tags() -> void:
 	plain.set_physics_process(false)
 	add_child_autofree(plain)
 	assert_true(plain.get_children().any(func(part: Node) -> bool: return part is Polygon2D), "a flash for a shooter with no attack drawn")
+
+
+## PIX-657: « Interrompu ! »'s narrow space is a screen pixel at the
+## float's scale, lost in its outlines: a float has a word space there.
+func test_a_floats_narrow_space_is_a_word_space() -> void:
+	var fx := WorldFx.new()
+	add_child_autofree(fx)
+	fx.float_text("Interrompu !", Vector2(100, 60), Color.WHITE)
+	assert_eq((fx.get_child(0).get_meta("word") as Label).text, "Interrompu !")
 
 
 ## The number began behind the plate and stepped up a frame late: a blow

@@ -117,7 +117,7 @@ func test_mastery_announces_a_crossed_tier() -> void:
 	state.hero.mastery = {"beasts": 9}
 	state.roll = _dice([0.99, 0.99])  # no drop, no forage
 	var log: Array = state.spoils.defeat_monster(Bestiary.wild(Bestiary.spawn("wolf")), "forest", "forest_2", 1)["lines"]
-	assert_eq(log[0], "Mastery: Beasts Slayer I. +5% damage against beasts.")
+	assert_eq(log[0], "Mastery: Beast Slayer I. +5% damage against beasts.")
 	assert_almost_eq(Bestiary.mastery_bonus(state.hero.mastery, "slime"), 0.05, 0.0001)
 
 

@@ -1906,6 +1906,14 @@
     "fireborn": "Fireborn",
     "outlaws": "Outlaws"
   },
+  "familyOne": {
+    "beasts": "Beast",
+    "greenskins": "Greenskin",
+    "undead": "Undead",
+    "constructs": "Construct",
+    "fireborn": "Fireborn",
+    "outlaws": "Outlaw"
+  },
   "masteryTiers": [
     {
       "kills": 10,

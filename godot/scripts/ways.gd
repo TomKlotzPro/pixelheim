@@ -224,8 +224,7 @@ static func going_down(map: MapData, cell: Vector2i) -> Dictionary:
 	var to := String(target.get("mapId", ""))
 	# A deep floor (PIX-643) says which, and what it forges: the lower stair
 	# leads to the deepest tier reached.
-	var place := Depths.floor_line(to) if Depths.below(to) > 0 else place_of(target)
-	var line := Text.t("Go down into %s?") % Text.mid(place)
+	var line := Depths.way_down(to) if Depths.below(to) > 0 else Text.t("Go down into %s?") % Text.mid(place_of(target))
 	match map.id:
 		"observatory":
 			line = Text.t("Liane's stair goes down through the floor, and the cold comes up it like a draught.") + " " + line

@@ -920,6 +920,23 @@ func field_music() -> String:
 	return str(Sound.track) if world.foes.fled > 0 or HarnessFlags.given().has("music") else ""
 
 
+## Each named foe's level and name as the player reads them (PIX-649).
+func field_nameplates() -> String:
+	var out: PackedStringArray = []
+	for enemy: Enemy in world.get_tree().get_nodes_in_group("mobs"):
+		var plate := enemy.drawing.name_plate
+		if enemy.dying or plate == null:
+			continue
+		var tag := enemy.level_tag
+		var level := (tag.get_child(0) as Label).text if tag.visible and tag.modulate.a > 0.5 else "-"
+		var aside := enemy.drawing.aside
+		var where := "over" if aside == Vector2.ZERO else ("under" if aside.x == 0.0 else ("left" if aside.x < 0.0 else "right"))
+		if plate.modulate.a <= 0.5:
+			where = "faded"
+		out.append("%s:%s:%s" % [plate.text, level, where])
+	return ",".join(out)
+
+
 func field_newcomer() -> String:
 	return noted("newcomer")
 
@@ -935,6 +952,10 @@ func field_nextline() -> String:
 		return ""
 	var box: Control = world.hud.objective_box
 	return "shown" if box.visible and box.get_meta("fading_to", 0.0) > 0.0 else "faded"
+
+
+func field_nextsays() -> String:
+	return world.hud.objective_label.text
 
 
 func field_nightline() -> String:

@@ -91,3 +91,10 @@ static func after_fall(held: Array, spawn_id: String, kind: String, gold: int, r
 ## The notice's words: "Slime. Has your gold. Very pleased about it."
 static func notice(entry: Dictionary) -> String:
 	return "%s. %s" % [Bestiary.monster(entry["kind"])["name"], quip(entry["name"])]
+
+
+## Its name with its kind, for a line that names it before any notice
+## does: "Winifred the goblin" (PIX-657: the waking line named a pack's
+## goblin the fight never had).
+static func called(entry: Dictionary) -> String:
+	return Text.t("%s the %s") % [entry["name"], String(Bestiary.monster(entry["kind"])["name"]).to_lower()]

@@ -178,9 +178,17 @@ func test_a_long_card_pages_by_the_stick_and_the_footer_wears_the_hands_caps() -
 func test_large_reading_text_grows_every_reading_text() -> void:
 	GameState.settings.large_text = true
 	var counter := _counter("Buy")
-	for label: Label in [counter.detail, counter.card_extra]:
-		assert_eq(label.get_theme_font_size("font_size"), UiStyle.BIG, "the counter's card, every line of it")
+	for label: Label in [counter.detail, counter.card_extra, counter.status]:
+		assert_eq(label.get_theme_font_size("font_size"), UiStyle.BIG, "the counter's card, every line of it, and its line under it (PIX-639)")
 	counter.close()
+	# PIX-657: PIX-639 grew the counter's line under its card alone; the
+	# ledgers' (the projects board, the bounty board, the bank, the house)
+	# kept their small one under their grown cards.
+	for ledger: LedgerScreen in [TownHallScreen.new(), BountyScreen.new()]:
+		_open(ledger)
+		for label: Label in [ledger.info, ledger.status]:
+			assert_eq(label.get_theme_font_size("font_size"), UiStyle.BIG, "%s: its card and the line under it" % ledger.get_script().get_global_name())
+		ledger.close()
 	var pack := _open(InventoryScreen.new()) as InventoryScreen
 	assert_eq(pack.about.get_theme_font_size("font_size"), UiStyle.BIG, "the pack's description")
 	assert_lt(pack.scroll.size.y, InventoryScreen.LIST.y, "its list gives it the room")
@@ -860,6 +868,27 @@ func test_two_recipes_for_one_thing_are_told_apart() -> void:
 	assert_true(counter.status.visible and counter.status.text != "", "said at once: %s" % counter.status.text)
 	counter._select(lacking + 1)
 	assert_false(counter.status.visible, "gone from the next card")
+
+
+## PIX-657: E on a piece tempered to its cap said « Not possible right
+## now. »: it says the piece has had its last temper, and when more
+## Smithing would take it further.
+func test_a_piece_at_its_cap_says_so_at_the_forge() -> void:
+	var piece := InventoryState.create_gear("iron_sword")
+	piece["bonus"] = Economy.forge_cap_for(1)
+	var top := InventoryState.create_gear("iron_sword")
+	top["bonus"] = Economy.masterwork_max()
+	GameState.pack.gear.append_array([piece, top])
+	GameState.hero.jobs["smithing"]["level"] = 1
+	GameState.trade.stall_shop = Economy.shop_at("town_smith")
+	var counter := ShopScreen.new()
+	counter.start_tab = "Forge"
+	_open(counter)
+	for entry: Array in [[piece, "It has had every temper Hilda can give it: +7. More Smithing takes it further."], [top, "It has had its last temper: +12 is as far as any piece goes."]]:
+		counter._select(counter.rows.find_custom(func(row: Dictionary) -> bool: return row["key"] == entry[0]["uid"]))
+		assert_eq(counter.rows[counter.selected]["price"], "max")
+		counter._act()
+		assert_eq(counter.status.text, entry[1])
 
 
 ## A recipe's hint keeps its indent on every line it runs to.

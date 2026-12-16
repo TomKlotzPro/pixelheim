@@ -162,9 +162,8 @@ func _record_kill(monster_id: String) -> String:
 	var after := Bestiary.mastery_tier(owner.hero.mastery, family)
 	if after <= before:
 		return ""
-	var name: String = Bestiary.family_names()[family]
 	var bonus := roundi(float(Bestiary.mastery_tiers()[after - 1]["bonus"]) * 100)
-	return Text.t("Mastery: %s Slayer %s. +%d%% damage against %s.") % [name, ["I", "II", "III"][after - 1], bonus, name.to_lower()]
+	return Text.t("Mastery: %s. +%d%% damage against %s.") % [Bestiary.slayer(family, after), bonus, String(Bestiary.family_names()[family]).to_lower()]
 
 
 ## A named monster down for good (PIX-156): the bounty paid on the spot, the

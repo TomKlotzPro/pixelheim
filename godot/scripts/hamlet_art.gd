@@ -998,8 +998,10 @@ const PIECES := {
 		"..oooooooooooo..",
 	],
 	## The cat's window box (PIX-642): the window box's planks with no
-	## flowers in them, a gingham cushion plumped in the middle and catmint
-	## at its ends. On the wall, so it blocks nothing.
+	## flowers in them, a gingham cushion filling it, a ball of red yarn on
+	## it and its thread down the front. Not one plant (PIX-657: catmint at
+	## its ends read as the house's other flower box). On the wall, so it
+	## blocks nothing.
 	"window_box_cat": [
 		"................",
 		"................",
@@ -1007,12 +1009,14 @@ const PIECES := {
 		"................",
 		"................",
 		"................",
-		"................",
-		"..U.........U...",
-		".FUv.oooooo.vUF.",
-		".vFvoBRBRBRoFvF.",
-		".FvFRBRBRBReoFvF",
-		".oooooooooooooo.",
+		"..........ooo...",
+		".........oRpRo..",
+		"..ooooooooRRpo..",
+		".oBRBRBRBoopoBo.",
+		".oRBRBRBRBRpRBo.",
+		".ooooooooooopoo.",
+		".o665666656p65o.",
+		".o44434444p444o.",
 		".o665666656665o.",
 		".o444344443444o.",
 		".o332333323332o.",

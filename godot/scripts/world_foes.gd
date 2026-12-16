@@ -343,10 +343,14 @@ func _process(_delta: float) -> void:
 	RenderingServer.global_shader_parameter_set("foes_at", Vector4(at[0].x, at[0].y, at[1].x, at[1].y))
 	RenderingServer.global_shader_parameter_set("foes_after", Vector4(at[2].x, at[2].y, at[3].x, at[3].y))
 	# A boss first, then the nearest (PIX-614: a slime the Tidecaller called
-	# kept its "Lv 1" over the boss's name, and the boss's "Lv 6" went).
+	# kept its "Lv 1" over the boss's name, and the boss's "Lv 6" went); a
+	# named one ahead of its pack (PIX-649: the legend's level never showed
+	# at Duchess's camp, and her wolf's "Lv 4" stood on her name).
 	shown.sort_custom(func(a: Node2D, b: Node2D) -> bool:
 		if fights_like_boss(a) != fights_like_boss(b):
 			return fights_like_boss(a)
+		if plated(a) != plated(b):
+			return plated(a)
 		return a.global_position.distance_squared_to(hero) < b.global_position.distance_squared_to(hero))
 	var fighting := in_fight()
 	var points: Array[Vector2] = []
@@ -359,6 +363,7 @@ func _process(_delta: float) -> void:
 		top[leads[index]] = maxi(int(top.get(leads[index], 0)), Bestiary.level_of(shown[index].fighter))
 	var kept: Array = []
 	var rects: Array[Rect2] = []
+	var clears: Array[Rect2] = []
 	for index in shown.size():
 		if leads[index] != index:
 			shown[index].level_tag.visible = false
@@ -367,12 +372,17 @@ func _process(_delta: float) -> void:
 		kept.append(shown[index])
 		var rect := (shown[index].level_tag as Control).get_global_rect()
 		# A named one's name under its tag is theirs too, what another's tag
-		# and a number keep off (PIX-614: the hero's 15 on the Seam Warden's).
+		# and a number keep off (PIX-614: the hero's 15 on the Seam Warden's);
+		# and its figure from its head to its feet, what another's tag keeps
+		# off (PIX-649: the goblin's "Lv 2" stood on Duchess), its words over
+		# it or stepped aside (EnemyDrawing.make_way).
 		var plate: Label = shown[index].drawing.name_plate
 		if plate != null and plate.visible:
 			rect = rect.merge(plate.get_global_rect())
 		rects.append(rect)
-	var keep := Foes.apart(rects, TAG_MARGIN)
+		var feet: Vector2 = shown[index].global_position
+		clears.append(rect.expand(feet).expand(feet + Vector2(0.0, shown[index].drawing.bar_at)) if plated(shown[index]) else rect)
+	var keep := Foes.apart(clears, TAG_MARGIN)
 	var reserved: Array[Rect2] = []
 	for index in kept.size():
 		if keep[index]:
@@ -669,6 +679,12 @@ func feller() -> Dictionary:
 ## A boss or a named monster (PIX-156): the boss's music plays.
 func fights_like_boss(enemy: Node) -> bool:
 	return Bestiary.fights_like_boss(enemy.fighter)
+
+
+## Whether a foe wears a name over its head (a named monster, the week's
+## legend, the one keeping the hero's gold): its words come before its pack's.
+func plated(enemy: Node) -> bool:
+	return (enemy as Enemy).drawing.name_plate != null
 
 
 ## Whether a foe still stands on the map (PIX-462: the roll's tip is about

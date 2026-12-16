@@ -131,6 +131,23 @@ func test_the_festivals_tents_stand_whole_by_the_square_off_its_streets() -> voi
 				assert_eq(paved.get(cells[0], ""), paved.get(cells[1], ""), "%s: the tent at %s on one paving" % [said, cells[0]])
 
 
+## What the market's visitors set down (MarketDay.GOODS) keeps off the
+## town's ways at every age (PIX-657: the handcart lay across the City's
+## street down the square's west side, and the hero stopped at it).
+func test_the_markets_goods_keep_off_its_ways() -> void:
+	var square := Rect2i(32, 20, 17, 9)
+	for age in range(1, Town.MAX_TIER + 1):
+		var bare: MapData = TownYards._town(age)["map"]
+		var paved := Streets.plan("town", bare.grid, age)
+		for entry: Dictionary in MarketDay.GOODS:
+			if int(entry["age"]) > age:
+				continue
+			var wide := HamletArt.cells_wide(String(entry["art"])) if entry.has("art") else 1
+			for step in wide:
+				var cell: Vector2i = entry["cell"] + Vector2i(step, 0)
+				assert_false(_way(bare, paved, square, cell), "age %d: %s on a way at %s" % [age, entry.get("art", "sacks"), cell])
+
+
 ## Whether `cell` of the town is a way: off `square`, a road, street or path
 ## (its ground, or what Streets paves at that age: the paths grow with the
 ## town); on it, where its folk walk (streets.json's `trodden`: from the

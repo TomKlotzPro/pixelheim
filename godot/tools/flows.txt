@@ -403,6 +403,10 @@ plate-over-line | --map town --town-tier 0 --talk-to settler_mirelle --keys e,e 
 plate-short | --map town --town-tier 0 --talk-to settler_mirelle --keys e,e --wait 5.5 --lang en | open=none plate= nextline= | town story quest
 hand-in-thanks | --map town --ready slime_trouble --talk-to innkeeper --lang en | open=dialogue_box said=The stores thank you\. So does my nose\..* | town story quest
 hand-in-plate | --map town --ready slime_trouble --talk-to innkeeper --keys e --wait 0.5 --lang en | open=none plate=Quest complete nextline=shown | town story quest
+# PIX-657: under « Quest complete » the Next line has moved on from « Hand
+# it in to Innkeeper Sela » (test_hint_turns holds the moment: the talk's
+# close looks again at once, not at the next half-second look).
+hand-in-next | --map town --ready slime_trouble --talk-to innkeeper --keys e --lang en | open=none plate=Quest complete nextsays=(?!Hand it in).+ | town story quest
 talk-left | --map town_alchemist talk --keys esc,wait,e | open=dialogue_box | rooms quest trade screen
 # In the Ashes she digs in front of her house: the tin, its five lines,
 # and four letters in the pack; one handed to Old Wenna in Saltmere.
@@ -1521,6 +1525,10 @@ fit-stats | --map town --keys c overflow --lang fr | open=stats_screen overflow=
 # The sheet with its icons, opened on the weapon's stat, and the tree's icons (PIX-442).
 fit-stats-mage | --map town stats --role mage --level 20 overflow --lang fr | open=stats_screen overflow=0 reading= | screen lang
 fit-stats-pseudo | --map town stats --role mage --level 20 overflow --pseudo | open=stats_screen overflow=0 | screen lang
+# A whole tree's card reads its strongest strike's skill power and its
+# heal apart (PIX-651's review), in French: a cleric's INT, a paladin's STR.
+fit-stats-cleric | --map town stats --role cleric --level 20 overflow --lang fr | open=stats_screen overflow=0 reading= | screen lang
+fit-stats-paladin | --map town stats --role paladin --level 20 overflow --lang fr | open=stats_screen overflow=0 reading= | screen lang
 fit-skills-pseudo | --map town skills --level 20 overflow --pseudo | open=skills_screen overflow=0 | screen lang rank
 fit-codex | --map town --keys b overflow --lang fr | open=codex_screen overflow=0 | screen lang
 fit-shop | --map town_shop shop overflow --lang fr | open=shop_screen overflow=0 | screen lang trade

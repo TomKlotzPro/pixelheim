@@ -79,17 +79,23 @@ func _open() -> void:
 	info_scroll.get_v_scroll_bar().changed.connect(_set_keys)
 
 	scroll = ScrollContainer.new()
-	scroll.position = LIST.position
-	scroll.custom_minimum_size = LIST.size
 	scroll.size = LIST.size
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
+	# Its window ends on a whole row, as a counter's (PIX-571): the Town's
+	# eleven cut the ninth through its name, and in French a wrapped row
+	# cut the last (PIX-657).
+	var window := Layout.lined(scroll)
+	window.position = LIST.position
+	window.size = LIST.size
+	add_child(window)
 	list = VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_theme_constant_override("separation", 6)
 	scroll.add_child(list)
 
-	status = UiStyle.label("", 14, UiStyle.GOLD, Vector2(80, CARD.end.y + 20))
+	# As big as the card's words with Large reading text (PIX-657: PIX-639
+	# grew the counter's line alone, and the boards' stayed small).
+	status = UiStyle.label("", UiStyle.reading(14), UiStyle.GOLD, Vector2(80, CARD.end.y + 20))
 	status.custom_minimum_size = Vector2(1120, 0)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(status)
@@ -214,13 +220,22 @@ func _refresh() -> void:
 	for index in rows.size():
 		list.add_child(_row(index))
 	# The chosen row in the window, by the rows' heights (a wrapped note
-	# makes one taller).
+	# makes one taller), the window's top on a row's (PIX-657): from the
+	# first row it shows whole down to the chosen one's foot.
 	if not rows.is_empty():
-		var top := 0
-		for index in selected:
-			top += int((list.get_child(index) as Control).get_combined_minimum_size().y) + list.get_theme_constant("separation")
-		var tall := int((list.get_child(selected) as Control).get_combined_minimum_size().y)
-		scroll.scroll_vertical = clampi(scroll.scroll_vertical, top + tall - int(LIST.size.y), top)
+		var gap := list.get_theme_constant("separation")
+		var tops: Array[int] = []
+		var foot := 0
+		for child in list.get_children():
+			tops.append(foot)
+			foot += int((child as Control).get_combined_minimum_size().y) + gap
+		foot = (tops[selected + 1] if selected + 1 < tops.size() else foot) - gap
+		var at := mini(scroll.scroll_vertical, tops[selected])
+		for top in tops:
+			if top >= at and foot - top <= LIST.size.y:
+				at = top
+				break
+		scroll.scroll_vertical = at
 	_set_keys()
 
 

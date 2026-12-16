@@ -484,6 +484,9 @@ func dodge(pressed_heading := Vector2.ZERO) -> void:
 	dodge_ready = false
 	Sound.play("dodge")
 	world.stage.prologue_did("dodge")
+	# The roll's lesson learnt: its hint gone for good (PIX-657: unread, it
+	# came back after the roll, and stayed up with no foe near).
+	world.hud.hint_learnt("dodge")
 	# A blur: the hero half-seen, a puff of dust where they left from.
 	var blur := sprite.create_tween()
 	blur.tween_property(sprite, "modulate:a", 0.45, 0.05)

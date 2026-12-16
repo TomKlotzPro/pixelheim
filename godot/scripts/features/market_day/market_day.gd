@@ -30,11 +30,13 @@ const STALLS := [
 		{"tile": Yards.HAM, "on": Vector2i(0, -4)}, {"tile": Yards.ROAST, "on": Vector2i(16, -5)}]},
 ]
 ## What the visitors set down beside their stalls: the handcart they came
-## with and their sacks.
+## with and their sacks, off the ways the square's folk walk and its spots
+## (PIX-657: the cart at 32,26 lay across the street down the square's west
+## side, the sacks at 38,26 on the way to the fountain).
 const GOODS := [
-	{"art": "handcart", "cell": Vector2i(32, 26), "age": 1},
+	{"art": "handcart", "cell": Vector2i(37, 24), "age": 1},
 	{"tile": Yards.SACKS, "cell": Vector2i(47, 25), "age": 1},
-	{"tile": Yards.SACKS, "cell": Vector2i(38, 26), "age": 3},
+	{"tile": Yards.SACKS, "cell": Vector2i(38, 25), "age": 3},
 ]
 ## The barker's cry: one every so many seconds, heard within so many cells.
 const CRY_EVERY := 9

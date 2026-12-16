@@ -4765,6 +4765,10 @@ msgid "In French a number stays with its unit and a mark with its word, on the w
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In French each villager keeps one voice: Bram says « vous » everywhere, Pip and Nell say « tu »"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In French the keys are named Maj, Échap, Entrée and Espace everywhere, and what you wear is « sur vous »"
 msgstr ""
 
@@ -6897,6 +6901,10 @@ msgid "Stats shows the gear's bonus in gold beside each stat, says when a point 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Stats' skill power counts the tree's passives and the ranks beyond it, so Deeper power shows, and a heal says what it restores"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Status effects: poison and burn tick every turn, stun steals turns"
 msgstr ""
 
@@ -8353,6 +8361,10 @@ msgid "The post wears roads into the Reach: carry enough letters along a route a
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The projects board says a wish goes up overnight and marks one funded TONIGHT, the goblin digger's mound lies on the ground, the Kings' Deep stair asks first, the map names a Deep floor, the journal's Bounties open with the board's grudge and legend, and many smaller fixes from the playtest"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The quest is now Relics of the Five - four to find, the five's to bring home - and the town's goals and the bounty board no longer offer floors behind a barred gate"
 msgstr ""
 
@@ -8658,6 +8670,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The web loading screen comes alive: a courier walks the road with a lantern as far as the game has loaded, lighting the lamps on the way"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The week's legend has its own gold-framed lair on the map, named in its legend, and at its camp its name and level stay clear of its pack's tags"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9857,6 +9873,10 @@ msgid "Battles are named after you. +22% crit, fury at the brink, spoils flow."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Beast"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Beastmaster"
 msgstr ""
 
@@ -9974,6 +9994,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Consecrate burns hotter."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Construct"
 msgstr ""
 
 #: assets/data/combat.json
@@ -10258,6 +10282,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Gravelord"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Greenskin"
 msgstr ""
 
 #: assets/data/combat.json
@@ -10686,6 +10714,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Ossuary Throne"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Outlaw"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12445,7 +12477,7 @@ msgid "A dragon on her chimney and Hilda's smiled twice this year. Twice! I've s
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "A fence! A real one! Feel that rail - leaning height, that is. Years I've waited. I'll be here all morning."
+msgid "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12461,7 +12493,7 @@ msgid "A goblin on my crew, and he's outdug the lot of them. I've told the lads 
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on this fence, and nobody's offered me a hat."
+msgid "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on walls here, and nobody's offered me a hat."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12613,7 +12645,7 @@ msgid "Blue to the elbows, and one red ear - don't ask. By winter the whole town
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Bought a goblin's map, did you? I've three. Every one of them leads to my fence."
+msgid "Bought a goblin's map, did you? I've three. Every one of them leads right back here."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12686,6 +12718,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Did you hear? {settler} is one of us now."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Did you put up {wish} in one night? Did you stay up ALL night? I'm never allowed to."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12813,11 +12849,15 @@ msgid "Harbourmaster Brin"
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Have you seen {project}? I supervised. From the fence, mostly. It's a very good angle."
+msgid "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle."
 msgstr ""
 
 #: assets/data/npcs.json
 msgid "Have you seen {project}? Of course you have - you paid for it."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Have you seen {wish}? Up overnight! I heard the hammering. Pip slept through it. I checked."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12850,6 +12890,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I came for the market stalls. Stayed for the lamplight. This place is going somewhere."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I checked {project} all over. It's good. You can tell them I said so."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13029,7 +13073,7 @@ msgid "Mayor Aldric"
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Me? Climb the mountain? I have a perfectly good fence to lean on right here."
+msgid "Me? Climb the mountain? Somebody has to lean on things round here."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13641,7 +13685,7 @@ msgid "They say the one who paid for all this walks around in plain armor. Imagi
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "They say you felled {beast}. I'd have come along, but somebody has to mind the fence."
+msgid "They say you felled {beast}. I'd have come along, but somebody has to hold this wall up."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13729,6 +13773,10 @@ msgid "You bought the house! We're neighbours. I'll lean on your fence now and t
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "You brought {settler} home! I checked: they're nice. Pip told them about the goose straight away. I said hello first."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "You came up the road as the fire came down the mountain. Who are you?"
 msgstr ""
 
@@ -13809,7 +13857,7 @@ msgid "{improvement}, at your house? Can I come and see? I'll wipe my feet. Most
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "{improvement}, is it? I've a fence. It does everything. Well, it leans. I lean on it."
+msgid "{improvement}, is it? I've a wall. It does everything. Well, it stands there. I lean on it."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13822,6 +13870,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "{name}, gone? I'd have leant on a fence and watched. That's how I help."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "{settler} lives here now! Somebody has to tell them about the goose. I'll do it. You can come."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -20817,10 +20869,6 @@ msgid "Chapter %d"
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "   Slayer %s"
-msgstr ""
-
-#: scripts/codex_screen.gd
 msgid "%d more for +%d%% damage against them."
 msgstr ""
 
@@ -21385,6 +21433,10 @@ msgid "+%d MP"
 msgstr ""
 
 #: scripts/inventory_screen.gd
+msgid "A trophy for the shelf at home."
+msgstr ""
+
+#: scripts/inventory_screen.gd
 msgid "ARMOR %d%s"
 msgstr ""
 
@@ -21601,6 +21653,14 @@ msgid "%s - %s"
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "%s, this week's legend"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "%s, who has your gold"
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "A courier never reads the post."
 msgstr ""
 
@@ -21718,6 +21778,10 @@ msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "Nothing to deliver just now."
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "On the bounty board: %s."
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -22581,6 +22645,14 @@ msgid "In the house: %s"
 msgstr ""
 
 #: scripts/shop_screen.gd
+msgid "It has had every temper Hilda can give it: +%d. More Smithing takes it further."
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "It has had its last temper: +%d is as far as any piece goes."
+msgstr ""
+
+#: scripts/shop_screen.gd
 msgid "Junk: %d more than crafting needs, safe to sell."
 msgstr ""
 
@@ -23096,6 +23168,10 @@ msgstr ""
 msgid "Elite %s"
 msgstr ""
 
+#: scripts/state/bestiary.gd
+msgid "{one} Slayer {tier}"
+msgstr ""
+
 #: scripts/state/catalog.gd
 msgid "%s (%d/%d): %s"
 msgstr ""
@@ -23121,7 +23197,15 @@ msgid "a postmark"
 msgstr ""
 
 #: scripts/state/depths.gd
+msgid "%s, floor %d"
+msgstr ""
+
+#: scripts/state/depths.gd
 msgid "%s, floor %d of %d"
+msgstr ""
+
+#: scripts/state/depths.gd
+msgid "Go down to floor {floor} of {place}? ({tier} finds)"
 msgstr ""
 
 #: scripts/state/depths.gd
@@ -23230,6 +23314,10 @@ msgstr ""
 
 #: scripts/state/game_state.gd
 msgid "Wanderer"
+msgstr ""
+
+#: scripts/state/grudge.gd
+msgid "%s the %s"
 msgstr ""
 
 #: scripts/state/holdings.gd
@@ -23385,7 +23473,7 @@ msgid "%s, a trophy for your shelf"
 msgstr ""
 
 #: scripts/state/legends.gd
-msgid "a piece with a quirk"
+msgid "an epic piece of gear with a quirk"
 msgstr ""
 
 #: scripts/state/main_quest.gd
@@ -23553,7 +23641,7 @@ msgid "MP %d"
 msgstr ""
 
 #: scripts/state/skills.gd
-msgid "Melee attack with STR weapons, and how much you can carry."
+msgid "Melee attack with STR weapons and skills, and how much you can carry."
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -23578,6 +23666,10 @@ msgstr ""
 
 #: scripts/state/skills.gd
 msgid "carry %d"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "heals %d"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -23693,7 +23785,7 @@ msgid "Level up: you are now level %d. +%d stat points and +%d skill point%s to 
 msgstr ""
 
 #: scripts/state/spoils.gd
-msgid "Mastery: %s Slayer %s. +%d%% damage against %s."
+msgid "Mastery: %s. +%d%% damage against %s."
 msgstr ""
 
 #: scripts/state/spoils.gd
@@ -23985,6 +24077,14 @@ msgid "Fund a project and Pixelheim changes at once."
 msgstr ""
 
 #: scripts/town_hall_screen.gd
+msgid "Fund a project and Pixelheim changes at once; a wish goes up overnight."
+msgstr ""
+
+#: scripts/town_hall_screen.gd
+msgid "Funded: it goes up overnight."
+msgstr ""
+
+#: scripts/town_hall_screen.gd
 msgid "Holdings"
 msgstr ""
 
@@ -23998,6 +24098,10 @@ msgstr ""
 
 #: scripts/town_hall_screen.gd
 msgid "Pixelheim today: %s (age %d of %d)"
+msgstr ""
+
+#: scripts/town_hall_screen.gd
+msgid "TONIGHT"
 msgstr ""
 
 #: scripts/town_hall_screen.gd
