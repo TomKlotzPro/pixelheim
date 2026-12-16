@@ -69,10 +69,8 @@ func _masteries() -> void:
 		var tier := Bestiary.mastery_tier(mastery, family)
 		var next: Dictionary = tiers[tier] if tier < tiers.size() else {}
 		var line := HBoxContainer.new()
-		var name := UiStyle.label(
-			"%s%s" % [names[family], Text.t("   Slayer %s") % ["I", "II", "III"][tier - 1] if tier > 0 else ""],
-			16, UiStyle.LAMP if tier > 0 else UiStyle.INK
-		)
+		# Its title once one is earned, in gold (PIX-657: « Beasts   Slayer I »).
+		var name := UiStyle.label(Bestiary.slayer(family, tier) if tier > 0 else String(names[family]), 16, UiStyle.LAMP if tier > 0 else UiStyle.INK)
 		name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_child(name)
 		line.add_child(UiStyle.label(Text.t("%d slain") % kills, 15, UiStyle.FADED))

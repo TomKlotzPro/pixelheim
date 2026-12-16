@@ -11,13 +11,19 @@ wish-board-town | --map town --town-tier 3 hall | open=town_hall_screen wishes=w
 # the hero in town (the town drawn again round them), and its standing is
 # the village's news.
 wish-funded | --map town hall --keys s,s,s,s,e --lang en | open=town_hall_screen wishes=wish_ana_kennel,wish_cat_box gold=19970 status=Bram.s fence goes up tonight.* | town quest screen
+# PIX-657: funded, it stays on the board marked TONIGHT, and E on it says
+# when it stands; the line under the title says a wish goes up overnight.
+# In French on the page too (status= reads the row's word as written: the
+# label draws it in French, as every ledger's refusal).
+wish-funded-pending | --map town hall --keys s,s,s,s,e,e --lang en | open=town_hall_screen wishes=wish_ana_kennel,wish_cat_box gold=19970 status=Funded: it goes up overnight\. | town quest screen
+wish-funded-pending-fr | --map town hall --keys s,s,s,s,e,e overflow --lang fr | open=town_hall_screen overflow=0 status=Financé.: les travaux se font cette nuit\. | town quest screen lang
 wish-tonight | --map town --wish wish_bram_fence:0 --at 38,33 | wishes=wish_bram_fence:tonight | town
 wish-overnight | --map town_inn --wish wish_bram_fence:0 night sleep --wait 1.5 | clock=06:00 wishes=wish_bram_fence:standing:news | rooms night town
 wish-dawn | --map town --wish wish_bram_fence:0 --hour 05:57 --at 30,33 --walk r,r,r,r,r,r,r,r,r,r --wait 2 | map=town wishes=wish_bram_fence:drawn:news | town
 wish-morning | --map town --wish wish_bram_fence --at 38,33 | wishes=wish_bram_fence:drawn:news | town
 # Its owner says their line, once; the dog has a word on Ana's kennel; the
 # others gossip.
-wish-line | --map town --wish wish_bram_fence --talk-to villager_bram --lang en | open=dialogue_box speaker=villager_bram said=A fence! A real one!.* | town story
+wish-line | --map town --wish wish_bram_fence --talk-to villager_bram --lang en | open=dialogue_box speaker=villager_bram said=A fence! A real one, down on the riverbank!.* | town story
 wish-line-fr | --map town --wish wish_bram_fence --talk-to villager_bram --lang fr | open=dialogue_box speaker=villager_bram said=Une clôture.* | town story lang
 wish-line-dog | --map town --wish wish_ana_kennel --talk-to town_dog --lang en | open=dialogue_box said=The dog has inspected his kennel.* | town story
 wish-line-mayor | --map town_hall --town-tier 3 --wish wish_aldric_flag --talk-to mayor --lang en | open=dialogue_box said=Our flag!.* | town story rooms

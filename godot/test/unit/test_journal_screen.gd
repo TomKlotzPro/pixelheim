@@ -361,6 +361,27 @@ func test_the_last_row_brings_the_done_line_into_view() -> void:
 	GameState.settings.large_text = large
 
 
+## PIX-657: the list's window ended through the Bounties' last row, its
+## frame and the feet of its words under the foot: Layout.lined measured a
+## label's lines alone. It ends on the foot of the last row or note wholly
+## in it, at every row chosen.
+func test_the_list_ends_on_a_whole_row() -> void:
+	var large: bool = GameState.settings.large_text
+	GameState.settings.large_text = true
+	_bounty_up()
+	_open()
+	await wait_process_frames(3)
+	var scroll: ScrollContainer = screen.scroll
+	assert_gt(scroll.get_v_scroll_bar().max_value, (scroll.get_parent() as Control).size.y, "the list runs past its room")
+	for i in screen.rows.size():
+		var foot := scroll.scroll_vertical + scroll.size.y
+		var ends := scroll.get_child(0).get_children().any(func(row: Control) -> bool: return absf(row.get_rect().end.y - foot) < 0.5)
+		assert_true(ends, "row %d chosen: the foot at %s ends a row" % [screen.selected, foot])
+		_key(KEY_S)
+		await wait_process_frames(3)
+	GameState.settings.large_text = large
+
+
 ## PIX-567: one quest done is no "1 quests". PIX-601: a plain list in the
 ## book's order ("the latest First Catch, The Saltmere Mermaid" named the
 ## first as the latest), set apart from the last group's rows.

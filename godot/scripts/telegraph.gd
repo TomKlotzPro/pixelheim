@@ -41,12 +41,7 @@ static func mark(world: World, shape: PackedVector2Array, tell: float, strike: C
 	shown.add_child(edge)
 	# A warning reads in the dark as by day (PIX-221).
 	Lights.unshade(shown)
-	# Under the layer everyone stands in (PIX-639: at a fixed index it had
-	# come to stand over it as the world grew, and a boss's checker hid
-	# the hero).
-	world.add_child(shown)
-	if world.actors != null and world.actors.get_parent() == world:
-		world.move_child(shown, world.actors.get_index())
+	under_actors(world, shown)
 	if heard:
 		Sound.play("mark")
 	var pulse := shown.create_tween()
@@ -77,6 +72,15 @@ static func cancel(shown: Variant) -> bool:
 		return false
 	shown.queue_free()
 	return true
+
+
+## `node` on the ground of `world`, under the layer everyone stands in: a
+## mark, a digger's mound (PIX-639: at a fixed index a mark had come to
+## stand over it as the world grew, and a boss's checker hid the hero).
+static func under_actors(world: World, node: Node) -> void:
+	world.add_child(node)
+	if world.actors != null and world.actors.get_parent() == world:
+		world.move_child(node, world.actors.get_index())
 
 
 static var _hazard: ImageTexture

@@ -4,7 +4,7 @@
 
 **Start:** three sessions, each a fresh profile. Stop each before starting the next.
 1. `start --lang fr`: the title, Options, the opening scene, then hero creation, up to the first fight on the road. The captions move on by themselves (`SKILL.md`): read them by polling `wait:0.6`, and press no E in the opening. The title keeps the row last chosen, so after Esc from Options press W to New Game before E.
-2. `start --lang fr --map town --at 11,8 --flags "--prologue 5"`, then `keys "w, e"`: Maren and the dawn's boxes. For the night's earlier steps, `--prologue 2` to `4` start on the square, a long walk away: add an `--at` beside that step's place (the caller on Upper Street, Sela's tent, the well and the burning homes). Then `start --lang fr --role warrior --map town`: the village's people by day.
+2. `start --lang fr --map town --at 11,8 --flags "--prologue 5"`, then `keys "w, e"`: Maren and the dawn's boxes. For the night's earlier steps: the night runs 1, 2, 6, 3, 4, 7, 8, 9, 5 (prologue.gd:25), and `--prologue N` alone starts on the square, a long walk away, so add the `--at` the flows use (flows `ash-*`): 2 the gate; 6 the hounds at 40,8; 3 Bram under the beam at 62,11 (the caller on Upper Street); 4 Sela (`--talk-to innkeeper`, flow cap-kept); 7 the cap; 8 the well from 34,32 with `d, e`, and a fire from 21,24 with `s, e`; 9 the embers at 38,23; 5 Maren at 11,8. Then `start --lang fr --role warrior --map town`: the village's people by day.
 3. `start --lang fr --role warrior --map town_shop --flags shop`: a shop's goods.
 
 Quote the words from `look`'s `text` and `hud` when they show them, so the quote is exact.
@@ -13,7 +13,7 @@ Quote the words from `look`'s `text` and `hud` when they show them, so the quote
 
 ## Route
 
-Start with what 2026-12-14 left: the Night of Ash and the dawn (`--prologue 2` to `5`, as in session 2), a dungeon's floor 2 by map id (`players/explorer.md`), the mayor's ledger with « Texte de lecture agrandi », and « esquivé » and « Interrompu ! » (the third run running: roll into the foe, and Shield Slam on `bite`, as Check says).
+Start with what 2026-12-15 left: the Night of Ash's other steps (session 2's cells); the legends' other trophies, and one on the shelf (a legend's trophy comes from `topple` at its camp, never from `--legend`); and the turncoat bowman's Bestiary line. It needs a bowman in a pack with blades, and no preset is sure to give one (Greyhold's packs draw turncoat 4, bowman 2, cutthroat 1: combat.json `regions.castle`); a pack of bowmen alone never rallies. The 2026-12-15 run reached at last the Sela talk and the dawn's boxes, floor 2 of all four dungeons, the projects ledger and the board with Large text, and « esquivé » and « Interrompu ! ».
 
 Maren's tin talk comes before her other lines: add `--seen maren_tin` for any of them.
 
@@ -34,7 +34,7 @@ Maren's tin talk comes before her other lines: add `--seen maren_tin` for any of
 - **Mistakes**: spelling, grammar, gender and number agreement, a word missing.
 - **One voice**: the game's own words (menus, hints, items, quests) say « vous » to the player; a « tu » there is a finding. In a conversation the children (Pip, Nell) say « tu » and everyone else « vous » (release.md:7, PIX-655); one character keeping to both is a finding.
 - **The game's names**: la Marche, Fernoir, la Porte-Givre, les Bois-Profonds. One place written two ways is a finding. A short form in a stats column (« o ») beside the full word in a sentence (« or ») is not a second spelling.
-- **Right as they are.** A title that opens on « La », « Le » or « Les » capitalises the noun after it (« La Course au fromage »). Hero creation's bars read « PV », « PM » or « EN », « FOR », « INT », « DEX », « DEF » (`Skills.resource_label` and create_screen.gd `STAT_TAGS`).
+- **Right as they are.** A quest's or a chapter's title that opens on « La », « Le » or « Les » capitalises the noun after it (« La Course au fromage »). A place's case is Tom's call (fr.po has « La Galerie ouest » and « La crypte de la garnison »), and a finding only when one place is written two ways. Hero creation's bars read « PV », « PM » or « EN », « FOR », « INT », « DEX », « DEF » (`Skills.resource_label` and create_screen.gd `STAT_TAGS`).
 - **The player is neutral** (no être plus a participle agreeing with « vous », release.md:7): « vous avez atteint », not « vous êtes arrivé ». A role's card describes the class, not the player.
 - **Typography**, the game's French house style (`.claude/skills/pixelheim-godot/release.md`). Report typography only against these rules: a form they don't name is not a finding.
   - a narrow no-break space before `: ; ! ?` and inside « » (U+202F; on screen it looks like a thin space, and the mark never starts a line);

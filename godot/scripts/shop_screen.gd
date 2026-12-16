@@ -531,6 +531,11 @@ func _rows_for(tab_name: String) -> Array[Dictionary]:
 				}
 				if maxed:
 					row["price"] = Text.t("max")
+					# Why E does nothing (PIX-657: « Not possible right now. »).
+					var top := int(instance["bonus"]) >= Economy.masterwork_max()
+					var said := Text.t("It has had its last temper: +%d is as far as any piece goes.") if top \
+							else Text.t("It has had every temper Hilda can give it: +%d. More Smithing takes it further.")
+					row["why_of"] = func() -> String: return said % int(instance["bonus"])
 				else:
 					row["cost"] = cost
 					row["price"] = Text.t("+ gem") if past else ""

@@ -474,6 +474,10 @@ func _about(row: Dictionary) -> String:
 	var said := String(item.get("description", ""))
 	if item.has("set"):
 		said = "%s %s." % [said, Catalog.set_line(item["set"], int(GameState.pack.set_counts().get(item["set"], 0)))]
+	# A trophy says where it goes and what it gives there (PIX-657: the
+	# Last Biscuit's card never said, and a notice had promised one).
+	if Town.trophy_buffs().has(row["item_id"]):
+		said = "%s %s %s." % [said, Text.t("A trophy for the shelf at home."), Town.trophy_buffs()[row["item_id"]]["label"]]
 	# A piece's quirk (PIX-621), in a line after what it is.
 	var quirk := InventoryState.quirk_line(row["item_id"], row.get("piece", {}))
 	return said if quirk == "" else "%s %s." % [said, quirk]

@@ -207,7 +207,7 @@ func test_a_kills_line_is_not_said_on_another_map() -> void:
 	messages.world = world
 	messages.build_log(hud)
 	messages.build_plate(hud)
-	var mastery := "Mastery: Beasts Slayer I. +5% damage against beasts."
+	var mastery := "Mastery: Beast Slayer I. +5% damage against beasts."
 	messages.log_lines([mastery], true, true)
 	assert_eq(_chips(messages), [], "it waits out the card")
 	world.hud.card = false

@@ -72,6 +72,8 @@ const FLEX_HELD := 4
 ## Puny Skills' strip its burst plays whole), bobbing a pixel as it runs.
 const MOUND := "rock_shards"
 const MOUND_FRAME := 4
+## How far over its foe's feet the mound's middle stands, in px.
+const MOUND_RISE := -6.0
 ## A digging foe sinks this far into the ground, squashed, as it digs in.
 const DIG := Vector2(1.2, 0.6)
 const DIG_SINK := 5.0
@@ -1148,8 +1150,9 @@ func _burrow(delta: float) -> void:
 			# Whatever else moved it on (a stun wearing off), it bides down there.
 			enemy.begin_cast()
 			enemy.global_position = _took_off.lerp(_land, clampf(1.0 - left / float(trick["tell"]), 0.0, 1.0))
+			_mound.global_position = enemy.global_position
 			if not GameState.settings.reduce_motion:
-				_mound.position.y = -1.0 if int(left * 12.0) % 2 == 0 else 0.0
+				_mound.offset.y = MOUND_RISE - (1.0 if int(left * 12.0) % 2 == 0 else 0.0)
 		"landed":
 			left -= delta
 			if left <= 0.0:
@@ -1170,9 +1173,14 @@ func _go_under() -> void:
 	enemy.drawing.hide_health()
 	_mound = Sprite2D.new()
 	_mound.texture = ItemIcons.effect(MOUND).get_frame_texture("default", MOUND_FRAME)
-	_mound.offset = Vector2(0, -6)
+	_mound.offset = Vector2(0, MOUND_RISE)
 	Lights.unshade(_mound)
-	enemy.add_child(_mound)
+	# On the ground, under everyone (PIX-657: the digger's own child, it was
+	# sorted by the digger's feet and drawn over the hero it ran under), and
+	# gone with the digger however it goes.
+	Telegraph.under_actors(world, _mound)
+	_mound.global_position = enemy.global_position
+	enemy.tree_exiting.connect(_mound.queue_free)
 	var hero: Vector2 = world.player.global_position
 	_took_off = enemy.global_position
 	_land = _took_off

@@ -77,6 +77,14 @@ static func family_names() -> Dictionary:
 	return _data()["familyNames"]
 
 
+## The title a family's mastery tier gives (from 1): "Beast Slayer I",
+## one of them (PIX-657: "Beasts Slayer I" put the family's plural before
+## it), « Tueur de bêtes I ».
+static func slayer(family: String, tier: int) -> String:
+	return Text.t("{one} Slayer {tier}").format({
+		"one": _data()["familyOne"][family], "many": String(family_names()[family]).to_lower(), "tier": ["I", "II", "III"][tier - 1]})
+
+
 static func mastery_tiers() -> Array:
 	return _data()["masteryTiers"]
 

@@ -111,11 +111,11 @@
       "wander": true,
       "lines": [
         "I saw a wolf take a whole cheese wheel off a traveler once. Rolled it away and everything.",
-        "Me? Climb the mountain? I have a perfectly good fence to lean on right here."
+        "Me? Climb the mountain? Somebody has to lean on things round here."
       ],
       "deedLines": {
-        "wish:wish_bram_fence": "A fence! A real one! Feel that rail - leaning height, that is. Years I've waited. I'll be here all morning.",
-        "wayside:goblin_maps": "Bought a goblin's map, did you? I've three. Every one of them leads to my fence.",
+        "wish:wish_bram_fence": "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning.",
+        "wayside:goblin_maps": "Bought a goblin's map, did you? I've three. Every one of them leads right back here.",
         "wayside:knight_shadow": "A knight duelling his own shadow on the Reach, they say. I've fought mine. It leans on fences too.",
         "grudge": "You got your gold back off {name}? With half again? I got a cheese back off a wolf once. No interest. You did better.",
         "legend:old_biscuit": "Old Biscuit's down? Sela will want her pie dish back. ...Don't tell her what state it's in.",
@@ -123,17 +123,17 @@
         "catch": "{catch}, {size}! I caught a boot once, off the bridge. It was a good boot. I've still got it.",
         "house": "You bought the house! We're neighbours. I'll lean on your fence now and then, to wear it in.",
         "rank": "{title}! I nearly had a title once. \"Bram of the Fence.\" It didn't take.",
-        "house:improved": "{improvement}, is it? I've a fence. It does everything. Well, it leans. I lean on it.",
+        "house:improved": "{improvement}, is it? I've a wall. It does everything. Well, it stands there. I lean on it.",
         "choice:odile_letters:tell": "She knows. You TOLD her. ...She says I have lovely hands. I need to lean on something. Harder than usual.",
         "choice:odile_letters:keep": "There was an answer in the oak. Whoever he is, she says, he's hopeless, and she likes him. ...Him. Whoever he is.",
-        "choice:brann_goblin:hire": "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on this fence, and nobody's offered me a hat.",
-        "hunt": "They say you felled {beast}. I'd have come along, but somebody has to mind the fence.",
+        "choice:brann_goblin:hire": "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on walls here, and nobody's offered me a hat.",
+        "hunt": "They say you felled {beast}. I'd have come along, but somebody has to hold this wall up.",
         "fall:marsh": "They say the marsh had you face down in the reeds. I went to the marsh once. I sat down. Never again.",
         "festival": "You won the ring toss! I've thrown at those pegs for years. I'm fairly sure they're glued.",
-        "project": "Have you seen {project}? I supervised. From the fence, mostly. It's a very good angle."
+        "project": "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle."
       },
       "linesWhen": [
-        {"when": {"kind": "questDone", "questId": "odile_letters"}, "lines": ["I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend.", "Me? Climb the mountain? I have a perfectly good fence to lean on right here."]}
+        {"when": {"kind": "questDone", "questId": "odile_letters"}, "lines": ["I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend.", "Me? Climb the mountain? Somebody has to lean on things round here."]}
       ],
       "minTownTier": 0,
       "prologue": {

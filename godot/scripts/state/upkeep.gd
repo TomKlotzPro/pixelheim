@@ -258,13 +258,13 @@ func sleep_till_morning() -> void:
 ## intact but for the toll. Returns where to wake (`waking`). The fall is
 ## the village's news (PIX-618), by the `region` it was in (MapData's).
 ## The foe that did it keeps the toll (PIX-622: `by`, Foes.feller's {spawn,
-## kind}), and the waking line names it.
+## kind}), and the waking line names it, with its kind (Grudge.called).
 func wake_at_inn(region := "", by := {}) -> Dictionary:
 	owner.last_deed = {"kind": "fall", "of": region}
 	var inn := fall()
 	var keeper := owner.spoils.hold_grudge(String(by.get("spawn", "")), String(by.get("kind", "")), int(inn["lost"]))
 	owner.save_now()
-	owner.message.emit(wake_line(inn["woke"], inn["lost"], String(keeper.get("name", ""))))
+	owner.message.emit(wake_line(inn["woke"], inn["lost"], "" if keeper.is_empty() else Grudge.called(keeper)))
 	return inn
 
 
