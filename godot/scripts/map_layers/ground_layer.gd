@@ -134,7 +134,9 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# Light relief's stone, for what of it carves the Medieval Age's sheet
 	# (PIX-529); the ground itself stays plain, as each copy does unless told.
 	view.ground_tint.set_shader_parameter("relief_joints", Relief.joints())
-	view.ground_tint.set_shader_parameter("map_pixels", Vector2(view.data.size * TILE))
+	# Laid past the map's edges on the plane (KeptGround.mask_margin).
+	view.ground_tint.set_shader_parameter("map_pixels", Vector2((view.data.size + Vector2i.ONE * 2 * view.kept.mask_margin) * TILE))
+	view.ground_tint.set_shader_parameter("mask_origin", -Vector2.ONE * view.kept.mask_margin * TILE)
 	# Where the map lies in the plane: what the shader's slow noise and the
 	# water's light read, so they run on unbroken into a map beside it.
 	var origin := ReachPlane.origin(view.data.id) if ReachPlane.holds(view.data.id) else Vector2i.ZERO

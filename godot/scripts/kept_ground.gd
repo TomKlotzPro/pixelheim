@@ -31,8 +31,13 @@ var width := 0
 var ground := PackedInt32Array()
 var rims := PackedInt32Array()
 var crowns := PackedInt32Array()
+## The masks the map reads with no map beside it (MapView.own_masks). On
+## the plane they are laid `mask_margin` cells past its edges, as beside a
+## map (Seam.masks_alone), so the burnt rock there is toned (PIX-659's
+## review); off it they are the map's own (`mask_margin` 0).
 var tint_map: ImageTexture
 var water_map: ImageTexture
+var mask_margin := 0
 ## The masks' pixels, a cell each: a map drawn beside another reads the
 ## other's beside its own across the line (MapView.lay_masks).
 var tint_image: Image
@@ -66,6 +71,13 @@ var patches := {}
 ## The rock by the ash that burns (AshLand.burnt, PIX-308): cell -> true.
 ## No pines crown it; dead trees stand on it (MapView).
 var burnt := {}
+## The same with, on the Reach's plane, the rock ACROSS cells past the map's
+## lines that burns as it reads it (AshLand.Burning.past, PIX-659): what its
+## pad's crowns and the lines (Seam) read.
+var burnt_read := {}
+## Its pad's cells past its edges on the plane that burn as its crowns read
+## them (_crowned_rows): what its own masks tone (Seam.masks_alone).
+var burnt_past := {}
 ## The layers as the first visit filled them (TileMapLayer.tile_map_data).
 var ground_cells := PackedByteArray()
 var rim_cells := PackedByteArray()
@@ -186,7 +198,8 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	# Its line with the green bent and frayed, once it has spread (PIX-636).
 	slices.add_each("kept_burnt_fray", 1, func(_i: int) -> void:
 		burning.bend()
-		burning.fray())
+		burning.fray()
+		kept.burnt_read = burning.out.merged(burning.past))
 	slices.add_each("kept_terrain", cell_slices, func(i: int) -> void: kept._terrain_rows(i * ROWS_A_SLICE))
 	slices.add_each("kept_ring", ring_slices, func(i: int) -> void: kept._ring_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add_each("kept_crowned", ring_slices, func(i: int) -> void: kept._crowned_rows(i * ROWS_A_SLICE - kept._ring))
@@ -233,12 +246,13 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 			kept.shade_image = Image.create(data.size.x, data.size.y, false, Image.FORMAT_RGBA8)
 		kept._shaded += Woods.shade_rows(kept.shade_image, look, i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
 	slices.add("kept_masks", func() -> void:
-		kept.tint_map = ImageTexture.create_from_image(kept.tint_image)
-		kept.water_map = ImageTexture.create_from_image(kept.water_image)
+		kept.mask_margin = Seam.MASK_MARGIN if kept._plane else 0
+		kept.tint_map = kept._own(kept.tint_image, kept.burnt_past)
+		kept.water_map = kept._own(kept.water_image)
 		# The pines whiten under snow (PIX-169), and a few cells past a
 		# snowfield's edge too (PIX-309, PunyTerrain.snow_image).
 		kept.crown_image = kept.tint_image if kept.crowns_toned else PunyTerrain.snow_image(data.id, data.size)
-		kept.crown_map = null if kept.crown_image == null else (kept.tint_map if kept.crowns_toned else ImageTexture.create_from_image(kept.crown_image))
+		kept.crown_map = kept.tint_map if kept.crowns_toned else (null if kept.crown_image == null else kept._own(kept.crown_image))
 		kept.shade_map = ImageTexture.create_from_image(kept.shade_image) if kept._shaded > 0 else null
 		kept.road_map = ImageTexture.create_from_image(kept.road_image) if kept.road_image != null else null
 		kept.sand_map = ImageTexture.create_from_image(sanding.image) if sanding != null else null
@@ -250,6 +264,12 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 		kept._crowned = PackedByteArray()
 		_kept[data.id + data.variant] = kept)
 	return kept
+
+
+## Mask `image` as the map reads it alone: laid past its edges on the plane
+## (`mask_margin`, Seam.masks_alone, `burnt` toned there), else as it is.
+func _own(image: Image, burnt := {}) -> ImageTexture:
+	return ImageTexture.create_from_image(Seam.masks_alone(image, burnt) if _plane else image)
 
 
 static func _fingerprint_of(data: MapData, look: Dictionary, pad: int) -> int:
@@ -304,9 +324,9 @@ func _ring_rows(from: int) -> void:
 
 ## Whether the forest crowns each cell (PunyTerrain.forest_tiles: rock
 ## walled in by rock on all four sides, and not burnt), rows [from, from + ROWS_A_SLICE)
-## (from -_ring). On the plane the cells past the edge are what lies there;
-## off it the map's edge repeats, and a cell of the ring is crowned as the
-## edge cell nearest it is.
+## (from -_ring). On the plane the cells past the edge are what lies there,
+## burnt as the map reads them; off it the map's edge repeats, and a cell of
+## the ring is crowned as the edge cell nearest it is.
 func _crowned_rows(from: int) -> void:
 	var size := _data.size
 	for y in range(from, mini(from + ROWS_A_SLICE, size.y + _ring)):
@@ -314,10 +334,24 @@ func _crowned_rows(from: int) -> void:
 			var cell := Vector2i(x, y)
 			var own := x >= 0 and y >= 0 and x < size.x and y < size.y
 			var looked := cell if own or _plane else _clamped(cell)
-			# Burnt rock grows no pines (PIX-308); past the edge, as the
-			# edge's cell nearest it.
-			var burns := burnt.has(_clamped(cell))
+			# Burnt rock grows no pines (PIX-308). Past the edge on the plane
+			# as the burn read there, the ridge between two maps as the edge
+			# it takes after (PIX-659: the edge's cell copied straight out
+			# ruled a strip of pines down that ridge).
+			var burns := burnt.has(cell) if own else (_burns_past(cell) if _plane else burnt.has(_clamped(cell)))
+			if burns and _plane and not own:
+				burnt_past[cell] = true
 			_crowned[_index(cell)] = 1 if _walled_in(looked) and _crown_kept(looked) and not burns else 0
+
+
+## Whether the rock at `cell`, past the map's edge on the plane, burns as the
+## map reads it: the ridge between two maps (ReachPlane.between) as the edge
+## cell it takes after.
+func _burns_past(cell: Vector2i) -> bool:
+	var after := ReachPlane.between(_origin + cell)
+	if after.is_empty():
+		return burnt_read.has(cell)
+	return burnt_read.has(ReachPlane.origin(after["map"]) + after["cell"] - _origin)
 
 
 ## Whether the forest keeps its crown on walled-in rock `cell` (PunyTerrain

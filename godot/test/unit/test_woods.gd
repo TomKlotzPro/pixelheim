@@ -224,3 +224,106 @@ func test_the_snow_ends_on_no_ruled_line() -> void:
 				runs += str(reach)
 			assert_lte(longest, 3, "%s, %s: the white's edge runs straight %d cells (%s)" % [id, "by column" if across else "by row", longest, runs])
 
+
+## PIX-659: east of the Ash's rim the ridge between Greyhold and the
+## Deepwood, two rows no map holds, with each map's rim beside it, was six
+## rows of rock under the forest's one pine, a block of it repeated in a
+## grid. The woods stand over it as a forest grows them: each cell of that
+## ridge drawn by the one map it takes after, over most of it, on its own
+## rock on the line too and its walled-in rock near it (the Reach's and the
+## Deepwood's rims below the ridge were still a block of one pine: the
+## review); none on rock that burns, by Blackiron, and none taller than its
+## cell right under a dead tree of any map (the review found fifteen, a dead
+## tree's foot hidden behind a round tree's crown).
+## Each map alone (the second review: from inside Blackiron, the Mirefen not
+## drawn, its pad's ridge and the Mirefen's rim were the pad's one pine in
+## blocks) stands the woods over its pad's ridge and the rim of the map
+## across it, wherever they don't burn as it reads them, as that map draws
+## them, and hides them while that map is shown beside it.
+func test_the_ridge_between_two_maps_grows_the_woods() -> void:
+	var planted := {}
+	var tallest := {}
+	var snags := {}
+	var views := {}
+	for map_id: String in ["overworld", "greyhold", "deepwood", "blackiron", "mirefen"]:
+		var root := Node2D.new()
+		add_child_autofree(root)
+		var standing := Node2D.new()
+		root.add_child(standing)
+		var map := MapData.load_by_id(map_id)
+		var view := MapView.new(map, standing)
+		view.plan(map.spawn)
+		view.build(root)
+		views[map_id] = view
+		for cell: Vector2i in view.snags:
+			snags[ReachPlane.to_plane(map_id, cell)] = map_id
+		for cell: Vector2i in view.ridge_woods:
+			var plane := ReachPlane.to_plane(map_id, cell)
+			assert_false(planted.has(plane), "%s: one map draws the woods at %s" % [map_id, plane])
+			planted[plane] = map_id
+			for piece: Dictionary in view.ridge_woods[cell]:
+				tallest[plane] = maxf(tallest.get(plane, 0.0), (piece["rect"] as Rect2).size.y)
+			var after := ReachPlane.between(plane)
+			if after.is_empty():
+				assert_eq(map.grid.get(cell, ""), "mountain", "%s: its own rock on the line at %s" % [map_id, cell])
+				assert_false(view.kept.burnt.has(cell), "%s: no tree on burnt rock at %s" % [map_id, cell])
+			else:
+				assert_eq(after["map"], map_id, "%s: the map it takes after draws %s" % [map_id, plane])
+				assert_false(view.kept.burnt.has(after["cell"]), "%s: no tree on burnt ridge at %s" % [map_id, plane])
+	for gap: Dictionary in ReachPlane.gaps():
+		var rect: Rect2i = gap["rect"]
+		var grown := 0
+		for y in range(rect.position.y, rect.end.y):
+			for x in range(rect.position.x, rect.end.x):
+				grown += int(planted.has(Vector2i(x, y)))
+		if gap["maps"][0] == "greyhold":
+			assert_gt(grown, rect.get_area() / 2, "most of the ridge between Greyhold and the Deepwood is wooded (%d of %d)" % [grown, rect.get_area()])
+		else:
+			assert_gt(grown, 0, "the green of the ridge by the Mirefen is wooded too")
+	var under := 0
+	for plane: Vector2i in planted:
+		for step: Vector2i in MapView.NORTH:
+			if snags.has(plane + step):
+				under += 1
+				assert_lte(tallest[plane], float(MapView.TILE), "%s: the tree at %s hides the foot of %s's dead tree at %s" % [planted[plane], plane, snags[plane + step], plane + step])
+	assert_gt(under, 0, "the woods by the burnt farmstead stand up to its dead trees, short")
+	var block := Rect2i(94, 27, 4, 4)
+	var wooded := 0
+	for y in range(block.position.y, block.end.y):
+		for x in range(block.position.x, block.end.x):
+			wooded += int(planted.has(Vector2i(x, y)))
+	assert_gt(wooded, block.get_area() / 2, "the rims' rock below the ridge east of the Ash's rim is wooded (%d of %d)" % [wooded, block.get_area()])
+	for gap: Dictionary in ReachPlane.gaps():
+		var rect: Rect2i = gap["rect"]
+		# The ridge and each map's row on the line beside it.
+		var line := rect.grow_individual(0, 1, 0, 1) if gap["along"] else rect.grow_individual(1, 0, 1, 0)
+		for side in 2:
+			var map_id: String = gap["maps"][side]
+			var other: String = gap["maps"][1 - side]
+			var view: MapView = views[map_id]
+			var origin := ReachPlane.origin(map_id)
+			var drawn := Rect2i(origin, view.data.size).grow(MapView.EDGE_PAD).intersection(line)
+			var beside: Dictionary = view.woods_beside.get(other, {})
+			var stood := 0
+			for y in range(drawn.position.y, drawn.end.y):
+				for x in range(drawn.position.x, drawn.end.x):
+					var plane := Vector2i(x, y)
+					var cell := plane - origin
+					var there := ReachPlane.between(plane) if rect.has_point(plane) else ReachPlane.at(plane)
+					if there["map"] == map_id or MapData.tile_by_id(other, there["cell"]) != "mountain" or view.kept.burnt_past.has(cell):
+						continue
+					stood += 1
+					assert_true(beside.has(cell), "%s alone: the woods over %s's rock at %s" % [map_id, other, plane])
+					if planted.get(plane, "") == other and beside.has(cell):
+						var own: Dictionary = (views[other] as MapView).ridge_woods
+						assert_eq(str(beside[cell]), str(own[plane - ReachPlane.origin(other)]), "%s alone: at %s as %s draws them" % [map_id, plane, other])
+			# The Mirefen reads Blackiron's rim by the farmstead mostly burnt.
+			assert_gt(stood, 0, "%s alone: its pad's woods by %s" % [map_id, other])
+			var nodes: Array = view.beside_nodes.get(other, [])
+			view.show_beside([map_id, other])
+			assert_true(nodes.all(func(node: CanvasItem) -> bool: return not node.visible), "%s beside %s: its woods there hidden" % [map_id, other])
+			view.show_beside([map_id])
+			assert_true(nodes.all(func(node: CanvasItem) -> bool: return node.visible), "%s alone: shown" % map_id)
+	var shadows: Array = (views["greyhold"] as MapView).beside_nodes.get("deepwood", [])
+	assert_true(shadows.any(func(node: CanvasItem) -> bool: return node is MeshInstance2D), "Greyhold's woods over the Deepwood cast their own shadows, hidden with them")
+

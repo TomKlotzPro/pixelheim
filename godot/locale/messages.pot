@@ -7917,6 +7917,10 @@ msgid "The cliff band above Saltmere is notched instead of ruled across the scre
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The cliff faces between Greyhold and the Deepwood are notched too, and the ridge between two maps burns like the ground beside it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The cliff road's rockfall is a heap of boulders fallen from the cliff, tallest in the middle, a broken trunk across it and scree spilled on the road"
 msgstr ""
 
@@ -8346,6 +8350,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The pine wood behind the mountain gate has a wandering edge in the ash instead of straight sides, with no lawn left by the gatehouse"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The pine woods east of the Ash's rim and west of the burnt farmstead grow wild instead of in rows: mixed trees with broken edges, no lone pine strip on its own green square and no dead tree drawn across a living one"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9214,6 +9222,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Whole Tents"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Wild Woods"
 msgstr ""
 
 #: assets/data/changelog.json

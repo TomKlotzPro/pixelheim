@@ -124,6 +124,75 @@ static func open_sea(cell: Vector2i) -> Dictionary:
 	return {"map": _maps[best], "cell": edge} if MapData.tile_by_id(_maps[best], edge) in OPEN_SEA else {}
 
 
+## How far plane cell `cell` lies off `map_id`, in cells (0 on it).
+static func away(map_id: String, cell: Vector2i) -> int:
+	var rect := rect_of(map_id)
+	return maxi(0, maxi(maxi(rect.position.x - cell.x, cell.x - rect.end.x + 1), maxi(rect.position.y - cell.y, cell.y - rect.end.y + 1)))
+
+
+## How wide the ridge between two maps may be, in cells: Greyhold and the
+## Deepwood lie two rows apart, Blackiron and the Mirefen one.
+const GAP := 2
+## The ridge between two maps side by side, worked out once: [{"rect",
+## "maps": [the map before it (up or left), the one after], "along": whether
+## it runs along a row, "sides": which of the two each cell along it takes
+## after, 0 or 1}].
+static var _gaps: Array[Dictionary] = []
+
+
+## The ridge between each two maps that lie side by side at most GAP cells
+## apart (PIX-659): no map's own, each one's pad drew it, and each copied
+## its own edge's burn across it, a ruled strip of pines in the ash.
+static func gaps() -> Array[Dictionary]:
+	if _gaps.is_empty():
+		var ids := maps()
+		for a: String in ids:
+			for b: String in ids:
+				var first := rect_of(a)
+				var then := rect_of(b)
+				# The columns both span (a above b), or the rows (a left of b).
+				var xs := Vector2i(maxi(first.position.x, then.position.x), mini(first.end.x, then.end.x))
+				var ys := Vector2i(maxi(first.position.y, then.position.y), mini(first.end.y, then.end.y))
+				if xs.y > xs.x and then.position.y - first.end.y in range(1, GAP + 1):
+					_gaps.append(_gap(Rect2i(xs.x, first.end.y, xs.y - xs.x, then.position.y - first.end.y), [a, b], true))
+				elif ys.y > ys.x and then.position.x - first.end.x in range(1, GAP + 1):
+					_gaps.append(_gap(Rect2i(first.end.x, ys.x, then.position.x - first.end.x, ys.y - ys.x), [a, b], false))
+	return _gaps
+
+
+## A ridge between `maps`, its cells taking after one map's edge then the
+## other's, by turns of one to three cells along it (picked by its place in
+## the plane), so its line with the map beside runs straight no further.
+static func _gap(rect: Rect2i, ids: Array, along: bool) -> Dictionary:
+	var long := rect.size.x if along else rect.size.y
+	var sides := PackedByteArray()
+	var side := 0
+	while sides.size() < long:
+		var turn := 1 + absi(hash(Vector3i(rect.position.x, rect.position.y, sides.size() * 7 + 659))) % 3
+		for i in mini(turn, long - sides.size()):
+			sides.append(side)
+		side = 1 - side
+	return {"rect": rect, "maps": ids, "along": along, "sides": sides}
+
+
+## The ridge between two maps at plane cell `cell` (gaps): the cell of the
+## map it takes after, its edge straight across, {"map", "cell"}, whose burn
+## it reads and who draws the woods over it (MapView); {} elsewhere (a map's
+## own cell, the ridge round the plane, the sea).
+static func between(cell: Vector2i) -> Dictionary:
+	for gap: Dictionary in gaps():
+		var rect: Rect2i = gap["rect"]
+		if not rect.has_point(cell):
+			continue
+		var along: bool = gap["along"]
+		var side: int = (gap["sides"] as PackedByteArray)[cell.x - rect.position.x if along else cell.y - rect.position.y]
+		var id: String = gap["maps"][side]
+		var map := rect_of(id)
+		var edge := (map.end - Vector2i.ONE) if side == 0 else map.position
+		return {"map": id, "cell": (Vector2i(cell.x, edge.y) if along else Vector2i(edge.x, cell.y)) - map.position}
+	return {}
+
+
 ## What lies one `step` from `cell` of `map_id`: a cell of the same map, of
 ## the map beside it across its edge, or {} (the ridge).
 static func beyond(map_id: String, cell: Vector2i, step: Vector2i) -> Dictionary:

@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.449.0",
+      "date": "2026-12-16",
+      "codename": "Wild Woods",
+      "notes": [
+        "The pine woods east of the Ash's rim and west of the burnt farmstead grow wild instead of in rows: mixed trees with broken edges, no lone pine strip on its own green square and no dead tree drawn across a living one",
+        "The cliff faces between Greyhold and the Deepwood are notched too, and the ridge between two maps burns like the ground beside it"
+      ]
+    },
+    {
       "version": "0.448.0",
       "date": "2026-12-16",
       "codename": "One Floor",

@@ -113,20 +113,44 @@ static func forest_choice(cell: Vector2i, trees: Array) -> int:
 	return trees[(h >> 7) % trees.size()]
 
 
+## The tree a cell of the woods over the ridge between two maps grows
+## (MapView._decor_ridge): the forest's pick, never a glade's none or its
+## undergrowth, which left the crowns' one pine bare under it in rows
+## (PIX-659's review: a ruled column of it six cells tall east of the Ash).
+static func ridge_choice(cell: Vector2i) -> int:
+	var trees: Array = Scatter.SCATTER[FOREST][1]
+	return trees[(_hash(cell, 1) >> 7) % trees.size()]
+
+
 ## The look of the woods at `cell` of `map` ("deep", "green", "snowy"), or ""
 ## where Shade's free trees stand as Scatter picks them: by the cell's region,
 ## the pines a few cells off a snowfield snowy (PunyTerrain.snows_on), and on
 ## a ridge by the open ground its rim faces (the Ash's and the mire's keep
 ## their own).
 static func look_at(map: MapData, cell: Vector2i) -> String:
-	if PunyTerrain.snows_on(map.id, cell):
+	return _look(map.id, cell, map.regions.get(cell, ""), map.grid)
+
+
+## The same at `cell` of map `map_id` as its file has it (MapData
+## .tile_by_id): a map's pad standing the woods over the map beside it
+## (MapView._decor_ridge, PIX-659's review).
+static func look_by_id(map_id: String, cell: Vector2i) -> String:
+	var grid := {}
+	for step: Vector2i in [Vector2i.ZERO, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+		var tile := MapData.tile_by_id(map_id, cell + step)
+		if tile != "":
+			grid[cell + step] = tile
+	return _look(map_id, cell, MapData.region_by_id(map_id, cell), grid)
+
+
+static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictionary) -> String:
+	if PunyTerrain.snows_on(map_id, cell):
 		return "snowy"
-	var region: String = map.regions.get(cell, "")
 	if not REGION_LOOKS.has(region):
 		return ""
-	if map.grid.get(cell, "") == "mountain":
+	if grid.get(cell, "") == "mountain":
 		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-			if map.grid.get(cell + step, "mountain") in BARE_FACING:
+			if grid.get(cell + step, "mountain") in BARE_FACING:
 				return ""
 	return REGION_LOOKS[region]
 
@@ -136,8 +160,9 @@ static func look_at(map: MapData, cell: Vector2i) -> String:
 ## picked): [{"sheet", "rect" (on the sheet), "foot"
 ## (from the cell's top-left, in pixels), "own" (drawn in its own colours, not
 ## the region's tone), "tall" (a tree or a rock, not undergrowth)}], back to
-## front.
-static func pieces(tile: String, cell: Vector2i, choice: int, look: String) -> Array[Dictionary]:
+## front. `short`: no tree taller than its cell, whose crown would hide the
+## foot of a dead tree standing north of it (PIX-659's review).
+static func pieces(tile: String, cell: Vector2i, choice: int, look: String, short := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if choice < 0:
 		return out
@@ -152,13 +177,13 @@ static func pieces(tile: String, cell: Vector2i, choice: int, look: String) -> A
 		out.append(_tall(_free(choice, foot)))
 		return out
 	var stand := thickness(cell) if tile == FOREST else 0.5
-	var thick := stand >= THICKET
+	var thick := stand >= THICKET and not short
 	if thick:
 		# Two trees share the cell, the second behind the first.
 		var partner := foot + Vector2(PARTNER.x if (h >> 9) % 2 == 0 else -PARTNER.x, PARTNER.y)
 		out.append(_tree(cell, 3, partner, look, medieval, choice, false))
 	var glade := stand < GLADE
-	out.append(_tree(cell, 4, foot, look, medieval, choice, thick and (h >> 11) % BIG_ONES == 0, glade))
+	out.append(_tree(cell, 4, foot, look, medieval, choice, thick and (h >> 11) % BIG_ONES == 0, glade or short))
 	if tile == FOREST and not glade and (h >> 13) % 100 < UNDER_TREES:
 		var front := foot + Vector2(-4 if (h >> 9) % 2 == 0 else 4, 3)
 		out.append(_undergrowth(cell, front, medieval, look))

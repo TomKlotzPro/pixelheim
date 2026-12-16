@@ -204,7 +204,8 @@ func _drop(id: String) -> void:
 	_stitch(slices)
 	slices.add("drop_hide", func() -> void:
 		view.under.visible = false
-		view.stand.visible = false)
+		view.stand.visible = false
+		_hand_back())
 	for root: Node in [view.stand, view.under]:
 		var nodes: Array[Node] = []
 		_gather(root, nodes)
@@ -299,10 +300,21 @@ func _finished(beside: Dictionary) -> void:
 	var view: MapView = beside["view"]
 	view.under.visible = true
 	view.stand.visible = true
+	_hand_back()
 	var slices := _slicer()
 	beside["slices"] = slices
 	_stitch(slices)
 	slices.add("stitch_done", func() -> void: beside["state"] = "ready")
+
+
+## Each map shown stands the woods over the ridge and the rock of a map past
+## its edges (MapView._decor_ridge) only while that map isn't shown too,
+## drawing its own there (PIX-659's review): set as a map is shown or let go.
+func _hand_back() -> void:
+	var views := _stitched()
+	var shown := views.map(func(view: MapView) -> String: return view.data.id)
+	for view: MapView in views:
+		view.show_beside(shown)
 
 
 ## Stitches every map drawn (the hero's and those shown beside it) along
@@ -328,7 +340,7 @@ func _line(view: MapView, other: MapView) -> Dictionary:
 	var key := view.data.id + " to " + other.data.id
 	if not _stitches.has(key) or _stitches[key]["kept"] != view.kept:
 		var grids := {view.data.id: view.data.grid, other.data.id: other.data.grid}
-		var burnt := {view.data.id: view.kept.burnt, other.data.id: other.kept.burnt}
+		var burnt := {view.data.id: view.kept.burnt_read, other.data.id: other.kept.burnt_read}
 		_stitches[key] = {"kept": view.kept, "changes": Seam.stitch(view.data.id, other.data.id, grids, view.kept, MapView.EDGE_PAD, burnt)}
 	return _stitches[key]["changes"]
 
@@ -354,10 +366,12 @@ static func _touch(a: String, b: String) -> bool:
 func _lay(view: MapView, views: Array[MapView]) -> void:
 	var target := {}
 	var masks := {}
+	var burnt := {view.data.id: view.kept.burnt_read}
 	for other: MapView in views:
 		if other == view or not _touch(view.data.id, other.data.id):
 			continue
 		masks[other.data.id] = [other.kept.tint_image, other.kept.water_image, other.kept.crown_image]
+		burnt[other.data.id] = other.kept.burnt_read
 		var changes := Seam.crowns_over(view.data.id, other.data.id, _line(view, other), _line(other, view), other.kept)
 		for cell: Vector2i in changes:
 			# Where two lines meet, a corner gone stays gone.
@@ -375,7 +389,7 @@ func _lay(view: MapView, views: Array[MapView]) -> void:
 	if masks.is_empty():
 		view.own_masks()
 		return
-	var tint := Seam.masks_beside(view.data.id, view.kept.tint_image, _images(masks, 0))
+	var tint := Seam.masks_beside(view.data.id, view.kept.tint_image, _images(masks, 0), Vector2i.ZERO, burnt)
 	var water := Seam.masks_beside(view.data.id, view.kept.water_image, _images(masks, 1))
 	# The pines whiten under snow only (PIX-169), on both sides of a line
 	# alike: a map whose own keep their green reads its snowy neighbour's.
