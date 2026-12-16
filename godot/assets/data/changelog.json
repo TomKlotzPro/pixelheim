@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.447.0",
+      "date": "2026-12-16",
+      "codename": "One Voice",
+      "notes": [
+        "The week's legend has its own gold-framed lair on the map, named in its legend, and at its camp its name and level stay clear of its pack's tags",
+        "Stats' skill power counts the tree's passives and the ranks beyond it, so Deeper power shows, and a heal says what it restores",
+        "In French each villager keeps one voice: Bram says « vous » everywhere, Pip and Nell say « tu »",
+        "The projects board says a wish goes up overnight and marks one funded TONIGHT, the goblin digger's mound lies on the ground, the Kings' Deep stair asks first, the map names a Deep floor, the journal's Bounties open with the board's grudge and legend, and many smaller fixes from the playtest"
+      ]
+    },
+    {
       "version": "0.446.0",
       "date": "2026-12-16",
       "codename": "Room to Pass",

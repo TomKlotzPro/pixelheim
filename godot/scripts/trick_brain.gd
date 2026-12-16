@@ -1178,9 +1178,6 @@ func _go_under() -> void:
 	# On the ground, under everyone (PIX-657: the digger's own child, it was
 	# sorted by the digger's feet and drawn over the hero it ran under), and
 	# gone with the digger however it goes.
-	Telegraph.under_actors(world, _mound)
-	_mound.global_position = enemy.global_position
-	enemy.tree_exiting.connect(_mound.queue_free)
 	var hero: Vector2 = world.player.global_position
 	_took_off = enemy.global_position
 	_land = _took_off
@@ -1189,6 +1186,10 @@ func _go_under() -> void:
 			_land = spot
 			break
 	_mark = Telegraph.mark(world, Telegraph.circle(_land, float(trick["radius"]) * TILE), left, _burst)
+	# Laid after its ring, so the mound lies over the ring and still under the hero.
+	Telegraph.under_actors(world, _mound)
+	_mound.global_position = enemy.global_position
+	enemy.tree_exiting.connect(_mound.queue_free)
 
 
 ## The ring struck: up out of the ground behind the hero, with rock and

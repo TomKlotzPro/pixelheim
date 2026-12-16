@@ -4765,6 +4765,10 @@ msgid "In French a number stays with its unit and a mark with its word, on the w
 msgstr "En français, un nombre reste avec son unité et un signe avec son mot, sur le web aussi"
 
 #: assets/data/changelog.json
+msgid "In French each villager keeps one voice: Bram says « vous » everywhere, Pip and Nell say « tu »"
+msgstr "En français, chaque villageois garde une seule voix : Bram vouvoie partout, Pip et Nell tutoient"
+
+#: assets/data/changelog.json
 msgid "In French the keys are named Maj, Échap, Entrée and Espace everywhere, and what you wear is « sur vous »"
 msgstr "En français, les touches s'appellent Maj, Échap, Entrée et Espace partout, et ce que vous portez est « sur vous »"
 
@@ -5878,7 +5882,7 @@ msgstr "Un pas en arrière"
 
 #: assets/data/changelog.json
 msgid "One Voice"
-msgstr "Une seule voix"
+msgstr "D'une seule voix"
 
 #: assets/data/changelog.json
 msgid "One chest in the Mirefen is not a chest. Good luck."
@@ -6895,6 +6899,10 @@ msgstr "Les stats disent combien de points il vous reste ; dans les options, g
 #: assets/data/changelog.json
 msgid "Stats shows the gear's bonus in gold beside each stat, says when a point would change nothing yet, and counts stat points apart from skill points"
 msgstr "Les caractéristiques montrent le bonus de l'équipement en or à côté de chacune, disent quand un point ne changerait encore rien, et comptent les points de caractéristique à part des points de compétence"
+
+#: assets/data/changelog.json
+msgid "Stats' skill power counts the tree's passives and the ranks beyond it, so Deeper power shows, and a heal says what it restores"
+msgstr "La puissance des compétences des caractéristiques compte les passifs de l'arbre et les rangs au-delà, et Puissance profonde se voit enfin ; un soin dit ce qu'il rend"
 
 #: assets/data/changelog.json
 msgid "Status effects: poison and burn tick every turn, stun steals turns"
@@ -8353,6 +8361,10 @@ msgid "The post wears roads into the Reach: carry enough letters along a route a
 msgstr "Le courrier trace des routes dans la Marche : portez assez de lettres sur une route et un panneau se dresse à ses croisements, au nom de celui qui y a le plus écrit (Le Coin de Bram) ; portez-en davantage et le tableau de la ville propose une halte à mi-chemin de Saltmere, Fernoir, Greyhold ou la Porte-Givre, avec un banc qui vous soigne, une boîte aux lettres, une lanterne allumée la nuit et un relais où voyager ; les routes qui ont porté du courrier s'affichent en or sur la carte"
 
 #: assets/data/changelog.json
+msgid "The projects board says a wish goes up overnight and marks one funded TONIGHT, the goblin digger's mound lies on the ground, the Kings' Deep stair asks first, the map names a Deep floor, the journal's Bounties open with the board's grudge and legend, and many smaller fixes from the playtest"
+msgstr "Le tableau des projets dit qu'un souhait se bâtit pendant la nuit et marque CETTE NUIT celui qui est financé, le monticule du gobelin terrassier reste au sol, l'escalier des Profondeurs des rois demande d'abord, la carte nomme l'étage des Profondeurs, les Primes du journal s'ouvrent sur la rancune et la légende du tableau, et bien d'autres petites corrections du test de jeu"
+
+#: assets/data/changelog.json
 msgid "The quest is now Relics of the Five - four to find, the five's to bring home - and the town's goals and the bounty board no longer offer floors behind a barred gate"
 msgstr "La quête s'appelle désormais Les Reliques des Cinq - quatre à trouver, celles des cinq à ramener - et les objectifs du village comme le tableau des primes ne proposent plus d'étages derrière une porte barrée"
 
@@ -8659,6 +8671,10 @@ msgstr "Le jeu sur le web n'embarque plus ses tests : environ 1,4 Mo de moins 
 #: assets/data/changelog.json
 msgid "The web loading screen comes alive: a courier walks the road with a lantern as far as the game has loaded, lighting the lamps on the way"
 msgstr "L'écran de chargement du web prend vie : un coursier marche sur la route avec une lanterne, aussi loin que le jeu est chargé, et allume les lampes en chemin"
+
+#: assets/data/changelog.json
+msgid "The week's legend has its own gold-framed lair on the map, named in its legend, and at its camp its name and level stay clear of its pack's tags"
+msgstr "La légende de la semaine a son propre repaire encadré d'or sur la carte, nommé dans la légende, et à son camp son nom et son niveau restent dégagés des étiquettes de sa bande"
 
 #: assets/data/changelog.json
 msgid "The well stands where it is drawn: you no longer walk onto its roof, and E shows on it from every side"
@@ -17802,7 +17818,7 @@ msgstr "Pillards sur la route des Cendres"
 
 #: assets/data/progression.json
 msgid "Reach Slayer III against every family."
-msgstr "Atteindre Tueur de … III contre chaque famille."
+msgstr "Atteindre le rang Tueur III contre chaque famille."
 
 #: assets/data/progression.json
 msgid "Read Hale's order book in his hall"
@@ -23625,8 +23641,8 @@ msgid "MP %d"
 msgstr "PM %d"
 
 #: scripts/state/skills.gd
-msgid "Melee attack with STR weapons, and how much you can carry."
-msgstr "Attaque de mêlée avec les armes de FOR, et poids que vous pouvez porter."
+msgid "Melee attack with STR weapons and skills, and how much you can carry."
+msgstr "Attaque de mêlée avec les armes et compétences de FOR, et poids que vous pouvez porter."
 
 #: scripts/state/skills.gd
 msgid "Next skills at level %d."

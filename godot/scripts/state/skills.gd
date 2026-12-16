@@ -8,7 +8,7 @@ class_name Skills
 const STATS := ["strength", "intelligence", "dexterity", "defense", "endurance"]
 const ABBR := {"strength": "STR", "intelligence": "INT", "dexterity": "DEX", "defense": "DEF", "endurance": "END"}
 const BLURBS := {
-	"strength": "Melee attack with STR weapons, and how much you can carry.",
+	"strength": "Melee attack with STR weapons and skills, and how much you can carry.",
 	"intelligence": "The power of your skills and heals - and for casters, the size of the mana pool.",
 	"dexterity": "Attack with bows, daggers and DEX skills (Aimed Shot, Backstab).",
 	"defense": "The share of every hit you turn aside: each point helps, a little less than the last.",

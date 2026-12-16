@@ -4765,6 +4765,10 @@ msgid "In French a number stays with its unit and a mark with its word, on the w
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In French each villager keeps one voice: Bram says « vous » everywhere, Pip and Nell say « tu »"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In French the keys are named Maj, Échap, Entrée and Espace everywhere, and what you wear is « sur vous »"
 msgstr ""
 
@@ -6897,6 +6901,10 @@ msgid "Stats shows the gear's bonus in gold beside each stat, says when a point 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Stats' skill power counts the tree's passives and the ranks beyond it, so Deeper power shows, and a heal says what it restores"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Status effects: poison and burn tick every turn, stun steals turns"
 msgstr ""
 
@@ -8353,6 +8361,10 @@ msgid "The post wears roads into the Reach: carry enough letters along a route a
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The projects board says a wish goes up overnight and marks one funded TONIGHT, the goblin digger's mound lies on the ground, the Kings' Deep stair asks first, the map names a Deep floor, the journal's Bounties open with the board's grudge and legend, and many smaller fixes from the playtest"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The quest is now Relics of the Five - four to find, the five's to bring home - and the town's goals and the bounty board no longer offer floors behind a barred gate"
 msgstr ""
 
@@ -8658,6 +8670,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The web loading screen comes alive: a courier walks the road with a lantern as far as the game has loaded, lighting the lamps on the way"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The week's legend has its own gold-framed lair on the map, named in its legend, and at its camp its name and level stay clear of its pack's tags"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -23625,7 +23641,7 @@ msgid "MP %d"
 msgstr ""
 
 #: scripts/state/skills.gd
-msgid "Melee attack with STR weapons, and how much you can carry."
+msgid "Melee attack with STR weapons and skills, and how much you can carry."
 msgstr ""
 
 #: scripts/state/skills.gd
