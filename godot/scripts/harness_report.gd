@@ -929,7 +929,10 @@ func field_nameplates() -> String:
 			continue
 		var tag := enemy.level_tag
 		var level := (tag.get_child(0) as Label).text if tag.visible and tag.modulate.a > 0.5 else "-"
-		var where := "faded" if plate.modulate.a <= 0.5 else ("under" if enemy.drawing.dropped > 0.0 else "over")
+		var aside := enemy.drawing.aside
+		var where := "over" if aside == Vector2.ZERO else ("under" if aside.x == 0.0 else ("left" if aside.x < 0.0 else "right"))
+		if plate.modulate.a <= 0.5:
+			where = "faded"
 		out.append("%s:%s:%s" % [plate.text, level, where])
 	return ",".join(out)
 

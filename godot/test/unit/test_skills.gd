@@ -28,7 +28,7 @@ func _equipped(role: String, weapon_id: String) -> Array:
 func test_the_stat_sheet_reads_like_the_webs() -> void:
 	var expected := {
 		"warrior": [
-			["strength", "ATK 13 · carry 87", "ATK 14 · carry 90"],
+			["strength", "ATK 13 · skill power 17 · carry 87", "ATK 14 · skill power 19 · carry 90"],
 			["intelligence", "powers INT skills", "powers INT skills"],
 			["dexterity", "powers bows, daggers and DEX skills", "powers bows, daggers and DEX skills"],
 			["defense", "Armor 8 · turns aside 71% of a level-1 hit", "Armor 9 · turns aside 74% of a level-1 hit"],
@@ -63,7 +63,7 @@ func test_the_cards_attack_is_the_dolls_with_gear_worn() -> void:
 	pack.equipped["ring1"] = ring["uid"]
 	var info := Skills.info("strength", hero, pack)
 	assert_eq(HeroRules.attack(hero, pack), 14, "the doll's: STR 9 and the ring's 1, the sword's 4")
-	assert_eq([info["now"], info["next"]], ["ATK 14 · carry 90", "ATK 15 · carry 93"])
+	assert_eq([info["now"], info["next"]], ["ATK 14 · skill power 19 · carry 90", "ATK 15 · skill power 21 · carry 93"])
 
 
 ## PIX-651: three ranks of « Deeper power » (+3% skill power a rank) left
@@ -81,16 +81,45 @@ func test_the_cards_skill_power_counts_the_ranks_beyond_the_tree() -> void:
 
 
 ## PIX-651: a heal's card reads what it restores, its blessings counted
-## (Blessed Hands' 25%), not a strike's skill power.
-func test_the_cards_skill_power_is_what_a_heal_restores() -> void:
+## (Blessed Hands' 25%), under its own word where the stat drives no strike:
+## skill power doesn't move it.
+func test_the_cards_heal_reads_what_it_restores() -> void:
 	var kit := _equipped("cleric", "apprentice_staff")
 	var hero: HeroState = kit[0]
 	var pack: InventoryState = kit[1]
 	hero.skill_nodes.assign(["cleric_mend", "cleric_blessed_hands"])
 	var mend: Dictionary = Skills.hero_skills(hero)[0]
 	var restores := roundi(Skills.skill_power(hero, pack, mend) * 1.25)
-	assert_eq(Skills.shown_power(hero, pack, mend), restores, "Mend's power and Blessed Hands' 25%")
-	assert_string_contains(Skills.info("intelligence", hero, pack)["now"], Text.t("skill power %d") % restores)
+	assert_eq(Skills.heal_power(hero, pack, mend), restores, "Mend's power and Blessed Hands' 25%")
+	var card: String = Skills.info("intelligence", hero, pack)["now"]
+	assert_string_contains(card, Text.t("heals %d") % restores)
+	assert_false(card.contains(Text.t("skill power %d") % restores), "not as skill power")
+
+
+## PIX-651's review: a whole-tree cleric's INT card read Divine Word's heal
+## as its skill power, 39 at no rank of « Deeper power » and at ten, and a
+## warrior's and a paladin's STR skills had no card. Each card's skill power
+## is its strongest strike's, the ranks in.
+func test_a_whole_trees_skill_power_moves_with_its_ranks() -> void:
+	for row: Array in [["cleric", "apprentice_staff", "intelligence"], ["paladin", "rusty_sword", "strength"], ["warrior", "rusty_sword", "strength"]]:
+		var kit := _equipped(row[0], row[1])
+		var hero: HeroState = kit[0]
+		var pack: InventoryState = kit[1]
+		for entry: Dictionary in Skills.tree(hero.role_id):
+			hero.skill_nodes.append(entry["id"])
+		assert_true(Skills.tree_whole(hero), "%s: the whole tree" % row[0])
+		var strikes: Array[int] = []
+		for ranks: int in [0, 10]:
+			hero.beyond["power"] = ranks
+			var card: String = Skills.info(row[2], hero, pack)["now"]
+			var strongest := -1
+			for skill: Dictionary in Skills.hero_skills(hero):
+				if skill.get("stat") == row[2] and skill.get("kind") != "heal":
+					strongest = maxi(strongest, Skills.shown_power(hero, pack, skill))
+			assert_string_contains(card, Text.t("skill power %d") % strongest, "%s at %d ranks" % [row[0], ranks])
+			assert_false(card.contains(Text.t("heals %d").get_slice("%", 0)), "%s: no heal beside its strike" % row[0])
+			strikes.append(strongest)
+		assert_gt(strikes[1], strikes[0], "%s: ten ranks of Deeper power on the card" % row[0])
 
 
 func test_stat_points_buy_their_stat_and_its_pools() -> void:

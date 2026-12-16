@@ -210,15 +210,16 @@ func test_french_titles_capitalise_their_noun() -> void:
 ## never both. Bram said « vous » in his deeds' lines and « tu » in the Cheese
 ## Run and on the Night of Ash; Pip and Nell, children who say « tu », said
 ## « vous » in theirs. A line in brackets is the story's own voice, and words
-## in « » are someone else's.
+## in « » are someone else's. What the town's pool gives a villager to say of
+## a deed counts as theirs (its review: Pip's « Vous savez la nouvelle ? »).
 func test_each_villager_keeps_one_voice_in_french() -> void:
 	Text.apply("fr")
 	# Ana's « toi » is to the dog.
 	var asides := ["Pas sur la route, toi"]
-	# « tu » and its kin (« s'est tu » is « se taire »), and a sentence that
-	# opens on a « tu » imperative with no pronoun (Bram's « Tiens » said to
-	# the hero beside his « vous »).
-	var tu := RegEx.create_from_string("(?i)(?<![\\pL'-])(?<!s'est )(tu|te|toi|ton|ta|tes)(?!\\pL)|(?<!\\pL)t'|-toi(?!\\pL)|(?<!\\pL)vas-y|(?:^|[.!?…:]\\s+)(tiens|regarde|dis|viens|écoute|attends)(?!\\pL)")
+	# « tu » and its kin (« s'est tu » is « se taire »), turned round too
+	# (« As-tu vu »), and a sentence that opens on a « tu » imperative with
+	# no pronoun (Bram's « Tiens » said to the hero beside his « vous »).
+	var tu := RegEx.create_from_string("(?i)(?<![\\pL'-])(?<!s'est )(tu|te|toi|ton|ta|tes)(?!\\pL)|(?<!\\pL)t'|-(toi|tu)(?!\\pL)|(?<!\\pL)vas-y|(?:^|[.!?…:]\\s+)(tiens|regarde|dis|viens|écoute|attends|prends)(?!\\pL)")
 	var vous := RegEx.create_from_string("(?i)(?<!\\pL)(vous|votre|vos)(?!\\pL)")
 	var quoted := RegEx.create_from_string("«[^»]*»")
 	var mixed: Array[String] = []
@@ -228,6 +229,8 @@ func test_each_villager_keeps_one_voice_in_french() -> void:
 		for quest: Dictionary in Quests.all():
 			if quest.get("giver") == npc["id"]:
 				said.append_array([String(quest.get("accepted", "")), String(quest.get("completed", ""))])
+		for kind: String in Npcs._data()["reactions"]:
+			said.append(Npcs.reaction(npc, {"kind": kind}))
 		var voices := {}
 		for line: String in said:
 			line = quoted.sub(line, "", true)

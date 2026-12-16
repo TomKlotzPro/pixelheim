@@ -375,7 +375,7 @@ func _process(_delta: float) -> void:
 		# and a number keep off (PIX-614: the hero's 15 on the Seam Warden's);
 		# and its figure from its head to its feet, what another's tag keeps
 		# off (PIX-649: the goblin's "Lv 2" stood on Duchess), its words over
-		# it or stepped under its feet (EnemyDrawing.make_way).
+		# it or stepped aside (EnemyDrawing.make_way).
 		var plate: Label = shown[index].drawing.name_plate
 		if plate != null and plate.visible:
 			rect = rect.merge(plate.get_global_rect())

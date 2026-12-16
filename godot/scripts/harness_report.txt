@@ -95,7 +95,7 @@ mist | at dawn under the sky: the mist's strength and the misty cells its wisps 
 morvax | Morvax on the hero's map: his cell, and bench when he keeps his place by the fountain for good, where no bench is drawn since PIX-627 (PIX-253 step 10)
 motes | with rankup: the ascension's motes and sparks flying (PIX-244)
 music | with fled or music: the track playing (PIX-251), ashnight while the Night of Ash runs (PIX-498)
-nameplates | the named foes standing (a named monster, the week's legend, the one keeping the hero's gold) and how their words read, each as name:its level tag (- while it doesn't show):where its words stand - over (its head), under (its feet: the hero stands where they would be over its head, PIX-649) or faded: Duchess:Lv 6:under
+nameplates | the named foes standing (a named monster, the week's legend, the one keeping the hero's gold) and how their words read, each as name:its level tag (- while it doesn't show):where its words stand - over (its head), under (its feet), left or right (of its figure: the hero stands where they would be over its head, and another foe under its feet, PIX-649) or faded: Duchess:Lv 6:left
 newcomer | with newcomer: how far chapter 1 got (PIX-592) - slimes, the reed's cell with the hero's level and health as it was picked and the highest level of the foes in sight of it, herb, each quest handed in, fell
 next | the main quest's next step, by id, once the Night of Ash is over: shield (PIX-255)
 nextline | while a message's plate is up: the Next line under it, shown or faded: shown (PIX-571: a message took the line's place for 6 to 8 s)

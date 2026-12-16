@@ -12669,6 +12669,10 @@ msgid "Did you hear? {settler} is one of us now."
 msgstr "Vous savez la nouvelle ? {settler} est des nôtres, maintenant."
 
 #: assets/data/npcs.json
+msgid "Did you put up {wish} in one night? Did you stay up ALL night? I'm never allowed to."
+msgstr "C'est toi qui as fait {wish} en une nuit ? T'as veillé TOUTE la nuit ? Moi, j'ai jamais le droit."
+
+#: assets/data/npcs.json
 msgid "Did you really fight {beast}? Was it bigger than the goose? Nothing's bigger than the goose."
 msgstr "T'as vraiment combattu {beast} ? C'était plus gros que l'oie ? Rien n'est plus gros que l'oie."
 
@@ -12801,6 +12805,10 @@ msgid "Have you seen {project}? Of course you have - you paid for it."
 msgstr "Vous avez vu {project} ? Évidemment - c'est vous qui avez payé."
 
 #: assets/data/npcs.json
+msgid "Have you seen {wish}? Up overnight! I heard the hammering. Pip slept through it. I checked."
+msgstr "Tu as vu {wish} ? En une nuit ! J'ai entendu les marteaux. Pip a dormi tout du long. J'ai vérifié."
+
+#: assets/data/npcs.json
 msgid "Have you seen {wish}? Up overnight. I heard hammering and thought it was the goose."
 msgstr "Vous avez vu {wish} ? En une nuit. J'ai entendu marteler, j'ai cru que c'était l'oie."
 
@@ -12831,6 +12839,10 @@ msgstr "Je compose « La Ballade du Mécène des cendres ». Il lui faut une
 #: assets/data/npcs.json
 msgid "I came for the market stalls. Stayed for the lamplight. This place is going somewhere."
 msgstr "Je suis venue pour les étals du marché. Je suis restée pour les lanternes. Cet endroit a de l'avenir."
+
+#: assets/data/npcs.json
+msgid "I checked {project} all over. It's good. You can tell them I said so."
+msgstr "J'ai inspecté {project} de partout. C'est du bon travail. Tu peux leur dire que c'est moi qui l'ai dit."
 
 #: assets/data/npcs.json
 msgid "I count coins for caravans that never stop anywhere worth banking in."
@@ -13709,6 +13721,10 @@ msgid "You bought the house! We're neighbours. I'll lean on your fence now and t
 msgstr "Vous avez acheté la maison ! Nous voilà voisins. Je viendrai m'accouder à votre clôture, de temps en temps, pour la roder."
 
 #: assets/data/npcs.json
+msgid "You brought {settler} home! I checked: they're nice. Pip told them about the goose straight away. I said hello first."
+msgstr "Tu as ramené {settler} ! J'ai vérifié : c'est quelqu'un de bien. Pip lui a tout de suite parlé de l'oie. Moi, j'ai dit bonjour d'abord."
+
+#: assets/data/npcs.json
 msgid "You came up the road as the fire came down the mountain. Who are you?"
 msgstr "Vous montiez par la route quand le feu descendait de la montagne. Qui êtes‑vous ?"
 
@@ -13803,6 +13819,10 @@ msgstr "{name} avait ton or et s'en vantait, c'est vrai ? Moi, j'aurais pleur�
 #: assets/data/npcs.json
 msgid "{name}, gone? I'd have leant on a fence and watched. That's how I help."
 msgstr "Plus de {name} ? Moi, je me serais accoudé à une barrière pour regarder. C'est ma façon d'aider."
+
+#: assets/data/npcs.json
+msgid "{settler} lives here now! Somebody has to tell them about the goose. I'll do it. You can come."
+msgstr "{settler} habite ici, maintenant ! Il faut bien que quelqu'un lui parle de l'oie. J'y vais. Tu peux venir."
 
 #: assets/data/npcs.json
 msgid "{settler} moved in! Pixelheim is filling up again."
@@ -23559,6 +23579,10 @@ msgstr "%s : vos PV ne suffisent pas à en payer le prix."
 #: scripts/state/skills.gd
 msgid "carry %d"
 msgstr "charge %d"
+
+#: scripts/state/skills.gd
+msgid "heals %d"
+msgstr "soins %d"
 
 #: scripts/state/skills.gd
 msgid "powers INT skills"

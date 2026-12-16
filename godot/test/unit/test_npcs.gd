@@ -280,7 +280,7 @@ func test_every_deed_line_is_a_real_deed() -> void:
 					assert_true(of == "" or not Routes.lamp_of(of).is_empty(), where)
 				"fall":
 					assert_true(of == "" or of in Bestiary.region_ids(), where)
-				"lantern", "festival", "catch", "rank":
+				"lantern", "festival", "catch", "rank", "settler":
 					assert_eq(of, "", where)
 				"grudge":
 					assert_true(of == "" or of in Bestiary.monster_ids(), where)
@@ -300,7 +300,7 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				_:
 					fail_test("%s: a deed of no kind we know" % where)
 			var line: String = own[key]
-			var carried: Array = {"hunt": ["{beast}"], "project": ["{project}"], "catch": ["{catch}", "{size}", "{spot}", "{place}"], "outfit": ["{set}"], "rank": ["{title}"], "grudge": ["{name}"], "legend": ["{name}"], "house": ["{improvement}"], "wish": ["{wish}"]}.get(kind, [])
+			var carried: Array = {"hunt": ["{beast}"], "project": ["{project}"], "catch": ["{catch}", "{size}", "{spot}", "{place}"], "outfit": ["{set}"], "rank": ["{title}"], "grudge": ["{name}"], "legend": ["{name}"], "house": ["{improvement}"], "wish": ["{wish}"], "settler": ["{settler}"]}.get(kind, [])
 			for named: String in carried:
 				line = line.replace(named, "")
 			assert_false(line.contains("{"), "%s names only what its deed carries" % where)

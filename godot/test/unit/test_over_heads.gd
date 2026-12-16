@@ -243,9 +243,9 @@ func test_a_legends_name_and_level_come_before_its_packs_tags() -> void:
 
 ## PIX-649 at the ticket's own cell: the hero two cells north of Duchess,
 ## walking down to her camp, stood where her « Lv 6 » and « Duchess » stand,
-## and both faded (PIX-469). A named foe's words step under its feet and
-## read there; its bar still makes way, and back over its head they go once
-## the hero has left.
+## and both faded (PIX-469). A named foe's words step under its feet, with
+## no figure there, and read there; its bar still makes way, and back over
+## its head they go once the hero has left.
 func test_a_legends_words_step_under_its_feet_for_the_hero() -> void:
 	var fighter := Bestiary.spawn("goblin", true, 5)
 	fighter.merge({"name": "Duchess", "legend": "duchess"})
@@ -263,8 +263,39 @@ func test_a_legends_words_step_under_its_feet_for_the_hero() -> void:
 	assert_eq(legend.drawing.health_bar.modulate.a, 0.0, "her bar makes way")
 	for step in 3:
 		legend.make_way(legend.global_position + Vector2(0, TILE), 0.2)
-	assert_eq([legend.level_tag.get_global_rect(), plate.get_global_rect()], head, "back over her head")
+	# Moved and back, a Control's size keeps a float's crumb (31 to 30.999998).
+	var back: Array[Control] = [legend.level_tag, plate]
+	for at in back.size():
+		assert_true(back[at].get_global_rect().is_equal_approx(head[at]), "back over her head: %s" % back[at].get_global_rect())
 	assert_eq(legend.drawing.health_bar.modulate.a, 1.0, "and her bar")
+
+
+## PIX-649's review: at the ticket's own cell her goblin stands under
+## Duchess's feet, and her words stepped down across it, reading as its.
+## They step beside her, on the side no figure stands, and keep over her
+## head, fading, where no side has room.
+func test_a_legends_words_keep_off_its_packs_figures() -> void:
+	var fighter := Bestiary.spawn("goblin", true, 5)
+	fighter.merge({"name": "Duchess", "legend": "duchess"})
+	var legend: Node = await _foe(Vector2(200, 200), fighter)
+	var goblin: Node = await _foe(legend.global_position + Vector2(0, TILE))
+	var wolf: Node = await _foe(legend.global_position + Vector2(TILE, 0))
+	var plate: Label = legend.drawing.name_plate
+	var north: Vector2 = legend.global_position + Vector2(0, -2.0 * TILE)
+	for step in 3:
+		legend.make_way(north, 0.2)
+	assert_lt(legend.drawing.aside.x, 0.0, "beside her, left, where no figure stands")
+	for words: Control in [legend.level_tag, plate]:
+		assert_eq(words.modulate.a, 1.0, "read")
+		assert_false(Foes.hero_under(words.get_global_rect(), north), "off the hero")
+		for figure: Node in [legend, goblin, wolf]:
+			assert_false(words.get_global_rect().intersects(figure.drawing.figure()), "off every figure: %s" % figure.fighter["name"])
+	# One on her left too: no room, so over her head, and faded.
+	await _foe(legend.global_position + Vector2(-TILE, 0))
+	for step in 3:
+		legend.make_way(north, 0.2)
+	assert_eq(legend.drawing.aside, Vector2.ZERO, "over her head")
+	assert_eq(plate.modulate.a, 0.0, "faded")
 
 
 ## PIX-614: beside the Seam Warden the hero's red 15 had no room over its

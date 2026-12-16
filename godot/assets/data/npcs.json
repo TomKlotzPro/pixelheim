@@ -414,7 +414,9 @@
         "choice:bertil_tree:spare": "There's a tree in the Deepwood with a door, and someone inside said \"Not today\". I'll knock every day till it's today.",
         "hunt": "Did you really fight {beast}? Was it bigger than the goose? Nothing's bigger than the goose.",
         "fall:marsh": "Did the marsh get you? It got my boot once. It's still got it. Did you see my boot?",
-        "lantern": "I saw the dragon! He waved at me! ...Nell says he was only turning. He WAVED."
+        "lantern": "I saw the dragon! He waved at me! ...Nell says he was only turning. He WAVED.",
+        "settler": "{settler} lives here now! Somebody has to tell them about the goose. I'll do it. You can come.",
+        "wish": "Did you put up {wish} in one night? Did you stay up ALL night? I'm never allowed to."
       }
     },
     {
@@ -438,7 +440,10 @@
         "hunt": "I played you and Pip played {beast}. He wouldn't fall down, so I sat on him.",
         "legend": "Pip says he helped you with {name}. He was in bed. I checked.",
         "lantern": "Pip says the dragon waved at him. He didn't. He waved at me.",
-        "festival": "You won the ring toss! I hit the barker once. He said that doesn't count."
+        "festival": "You won the ring toss! I hit the barker once. He said that doesn't count.",
+        "project": "I checked {project} all over. It's good. You can tell them I said so.",
+        "settler": "You brought {settler} home! I checked: they're nice. Pip told them about the goose straight away. I said hello first.",
+        "wish": "Have you seen {wish}? Up overnight! I heard the hammering. Pip slept through it. I checked."
       }
     },
     {

@@ -12669,6 +12669,10 @@ msgid "Did you hear? {settler} is one of us now."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Did you put up {wish} in one night? Did you stay up ALL night? I'm never allowed to."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Did you really fight {beast}? Was it bigger than the goose? Nothing's bigger than the goose."
 msgstr ""
 
@@ -12801,6 +12805,10 @@ msgid "Have you seen {project}? Of course you have - you paid for it."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Have you seen {wish}? Up overnight! I heard the hammering. Pip slept through it. I checked."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Have you seen {wish}? Up overnight. I heard hammering and thought it was the goose."
 msgstr ""
 
@@ -12830,6 +12838,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I came for the market stalls. Stayed for the lamplight. This place is going somewhere."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I checked {project} all over. It's good. You can tell them I said so."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13709,6 +13721,10 @@ msgid "You bought the house! We're neighbours. I'll lean on your fence now and t
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "You brought {settler} home! I checked: they're nice. Pip told them about the goose straight away. I said hello first."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "You came up the road as the fire came down the mountain. Who are you?"
 msgstr ""
 
@@ -13802,6 +13818,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "{name}, gone? I'd have leant on a fence and watched. That's how I help."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "{settler} lives here now! Somebody has to tell them about the goose. I'll do it. You can come."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -23558,6 +23578,10 @@ msgstr ""
 
 #: scripts/state/skills.gd
 msgid "carry %d"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "heals %d"
 msgstr ""
 
 #: scripts/state/skills.gd

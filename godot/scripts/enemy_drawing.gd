@@ -23,8 +23,9 @@ const TAG_HEIGHT := 9.0
 ## How long the words over its head take to make way for the hero (make_way).
 const MAKE_WAY_S := 0.1
 ## Where a named foe's level and name stand while they make way: their top
-## this far under its feet (make_way, PIX-649).
+## this far under its feet, or this far beside its figure (make_way, PIX-649).
 const UNDER_FEET := 2.0
+const BESIDE := 2.0
 const TAG_HALF_WIDTH := 10.0
 ## Between the level tag and an ailment's icon, and from one to the next.
 const AILMENT_GAP := 1.0
@@ -70,9 +71,10 @@ var bar_width := BAR_WIDTH
 var level_tag: PanelContainer
 ## A named foe's name over its head, or null.
 var name_plate: Label
-## How far under their place a named foe's level and name stand now: 0, or
-## under its feet while the hero stands under them (make_way, PIX-649).
-var dropped := 0.0
+## How far from their place over its head a named foe's level and name
+## stand now: nowhere, or under its feet or beside it while the hero stands
+## under them there (make_way, PIX-649).
+var aside := Vector2.ZERO
 ## Its name's words' ink's middle from its box's left (Ink, PIX-268).
 var _plate_ink := 0.0
 ## An icon for each thing ailing it beside the tag (PIX-440), built at the
@@ -200,8 +202,8 @@ func lift(height: float) -> void:
 
 ## Its level tag over its bar; a named foe's above its name, not over it.
 func _place_tag() -> void:
-	var above := bar_at - 0.5 - lifted + dropped - (name_plate.size.y * CameraRig.LABEL_SCALE if name_plate != null else 0.0)
-	level_tag.position = Vector2(-level_tag.size.x * CameraRig.LABEL_SCALE / 2.0, above - level_tag.size.y * CameraRig.LABEL_SCALE)
+	var above := bar_at - 0.5 - lifted + aside.y - (name_plate.size.y * CameraRig.LABEL_SCALE if name_plate != null else 0.0)
+	level_tag.position = Vector2(aside.x - level_tag.size.x * CameraRig.LABEL_SCALE / 2.0, above - level_tag.size.y * CameraRig.LABEL_SCALE)
 
 
 ## Each tick: its tag shows once the hero is near enough to be noticed, in a
@@ -249,18 +251,18 @@ func labels() -> Array[Rect2]:
 ## stands under the words (PIX-469: over every actor, the plate hid a hero
 ## in the cell above the foe, and the bar crossed them), fading out and back
 ## in a few frames: by its alpha, so what shows and hides each still does.
-## A named foe's level and name step down under its feet instead, fading
-## only if the hero stands under them there too (PIX-649: walking down to
-## Duchess's camp, her « Lv 6 » and « Duchess » faded, and the tags of her
-## pack, kept off her words, with them); its bar still fades.
+## A named foe's level and name step aside instead (_room), fading only
+## where there is no room for them (PIX-649: walking down to Duchess's camp,
+## her « Lv 6 » and « Duchess » faded, and the tags of her pack, kept off
+## her words, with them); its bar still fades.
 func make_way(hero: Vector2, delta: float) -> void:
 	if level_tag == null:
 		return
-	var over := _words_on(hero, 0.0)
+	var over := _words_on(hero, Vector2.ZERO)
 	var under := over
 	if name_plate != null:
-		_step_down(UNDER_FEET - (level_tag.position.y - dropped) if over else 0.0)
-		under = _words_on(hero, dropped)
+		_step_aside(_room(hero) if over else Vector2.ZERO)
+		under = _words_on(hero, aside)
 	var alpha := move_toward(level_tag.modulate.a, 0.0 if under else 1.0, delta / MAKE_WAY_S)
 	for words: CanvasItem in [level_tag, name_plate, ailment_row]:
 		if words != null:
@@ -276,22 +278,56 @@ func make_way(hero: Vector2, delta: float) -> void:
 
 
 ## Whether the hero, feet at `hero`, stands under its level tag or name as
-## they'd stand `down` pixels under their place over its head.
-func _words_on(hero: Vector2, down: float) -> bool:
+## they'd stand `by` from their place over its head.
+func _words_on(hero: Vector2, by: Vector2) -> bool:
 	for words: Control in [level_tag, name_plate]:
 		if words != null:
 			var rect := words.get_global_rect()
-			rect.position.y += down - dropped
+			rect.position += by - aside
 			if Foes.hero_under(rect, hero):
 				return true
 	return false
 
 
-## A named foe's level and name `by` pixels under their place over its head.
-func _step_down(by: float) -> void:
-	if by == dropped:
+## Where a named foe's level and name read while the hero, feet at `hero`,
+## stands under them over its head: the first of under its feet, left of
+## it and right of it where neither the hero nor another foe's figure
+## stands (PIX-649's review: under Duchess's feet they lay across her
+## goblin, and read as its); over its head, to fade, with no room.
+func _room(hero: Vector2) -> Vector2:
+	var words := level_tag.get_global_rect().merge(name_plate.get_global_rect())
+	words.position -= aside
+	var body := figure()
+	var feet := foe.global_position
+	for by: Vector2 in [Vector2(0.0, feet.y + UNDER_FEET - words.position.y),
+			Vector2(body.position.x - BESIDE - words.end.x, feet.y - words.end.y),
+			Vector2(body.end.x + BESIDE - words.position.x, feet.y - words.end.y)]:
+		var at := Rect2(words.position + by, words.size)
+		if not Foes.hero_under(at, hero) and not _on_another(at):
+			return by
+	return Vector2.ZERO
+
+
+## Whether `words` lie on another foe's figure, a pack mate's.
+func _on_another(words: Rect2) -> bool:
+	for other: Enemy in foe.get_tree().get_nodes_in_group("mobs"):
+		if other != foe and not other.dying and other.sprite.visible and words.intersects(other.drawing.figure()):
+			return true
+	return false
+
+
+## Its figure in the world: its body's width (Enemy.body_of), from its feet
+## up to its bar's line.
+func figure() -> Rect2:
+	var half := Enemy.body_of(foe.fighter).x / 2.0
+	return Rect2(foe.global_position + Vector2(-half, bar_at), Vector2(2.0 * half, -bar_at))
+
+
+## A named foe's level and name `by` from their place over its head.
+func _step_aside(by: Vector2) -> void:
+	if by.is_equal_approx(aside):
 		return
-	dropped = by
+	aside = by
 	_place_plate(name_plate)
 	_place_tag()
 
@@ -550,9 +586,9 @@ func _name_plate() -> Label:
 
 
 ## Its name's words' ink centred over the bar, not its box (PIX-268, Ink),
-## its foot just over the bar, or `dropped` under that.
+## its foot just over the bar, or `aside` from there.
 func _place_plate(plate: Label) -> void:
-	plate.position = Vector2(-_plate_ink * CameraRig.LABEL_SCALE, bar_at - 1.0 + dropped - plate.size.y * CameraRig.LABEL_SCALE)
+	plate.position = Vector2(aside.x - _plate_ink * CameraRig.LABEL_SCALE, bar_at - 1.0 + aside.y - plate.size.y * CameraRig.LABEL_SCALE)
 
 
 ## The danger mark in `tone` (Marks.alert: "danger", or "fright"), at the
@@ -602,7 +638,7 @@ func mark_foot() -> float:
 		return floorf(bar_at - MARK_CLEAR)
 	var tag_top := bar_at - TAG_HEIGHT
 	if level_tag != null and level_tag.size.y > 0.0:
-		tag_top = level_tag.position.y - dropped
+		tag_top = level_tag.position.y - aside.y
 	return floorf(tag_top - MARK_CLEAR)
 
 
