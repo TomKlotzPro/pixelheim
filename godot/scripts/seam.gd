@@ -257,13 +257,15 @@ static func masks_beside(map_id: String, image: Image, beside: Dictionary, size 
 			out.blit_rect(other, Rect2i(rect.position - at, rect.size), rect.position)
 	if burnt.values().any(func(cells: Dictionary) -> bool: return not cells.is_empty()):
 		var first := ReachPlane.origin(map_id) - Vector2i(m, m)
-		var own := Rect2i(Vector2i(m, m), size)
 		var tone := Color(PunyTerrain.TINTS["burnt_rock"], PunyTerrain.KIND_TONE)
-		for y in out.get_height():
-			for x in out.get_width():
-				var cell := first + Vector2i(x, y)
-				if not own.has_point(Vector2i(x, y)) and not ReachPlane.between(cell).is_empty() and _burns(cell, map_id, burnt):
-					out.set_pixel(x, y, tone)
+		# Only the ridges' cells under the mask: asking every pixel cost each
+		# map's lay about a millisecond (PIX-659's review).
+		for gap: Dictionary in ReachPlane.gaps():
+			var ridge := (gap["rect"] as Rect2i).intersection(Rect2i(first, out.get_size()))
+			for y in range(ridge.position.y, ridge.end.y):
+				for x in range(ridge.position.x, ridge.end.x):
+					if _burns(Vector2i(x, y), map_id, burnt):
+						out.set_pixel(x - first.x, y - first.y, tone)
 	return out
 
 

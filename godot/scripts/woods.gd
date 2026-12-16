@@ -136,8 +136,9 @@ static func look_at(map: MapData, cell: Vector2i) -> String:
 ## picked): [{"sheet", "rect" (on the sheet), "foot"
 ## (from the cell's top-left, in pixels), "own" (drawn in its own colours, not
 ## the region's tone), "tall" (a tree or a rock, not undergrowth)}], back to
-## front.
-static func pieces(tile: String, cell: Vector2i, choice: int, look: String) -> Array[Dictionary]:
+## front. `short`: no tree taller than its cell, whose crown would hide the
+## foot of a dead tree standing north of it (PIX-659's review).
+static func pieces(tile: String, cell: Vector2i, choice: int, look: String, short := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if choice < 0:
 		return out
@@ -152,13 +153,13 @@ static func pieces(tile: String, cell: Vector2i, choice: int, look: String) -> A
 		out.append(_tall(_free(choice, foot)))
 		return out
 	var stand := thickness(cell) if tile == FOREST else 0.5
-	var thick := stand >= THICKET
+	var thick := stand >= THICKET and not short
 	if thick:
 		# Two trees share the cell, the second behind the first.
 		var partner := foot + Vector2(PARTNER.x if (h >> 9) % 2 == 0 else -PARTNER.x, PARTNER.y)
 		out.append(_tree(cell, 3, partner, look, medieval, choice, false))
 	var glade := stand < GLADE
-	out.append(_tree(cell, 4, foot, look, medieval, choice, thick and (h >> 11) % BIG_ONES == 0, glade))
+	out.append(_tree(cell, 4, foot, look, medieval, choice, thick and (h >> 11) % BIG_ONES == 0, glade or short))
 	if tile == FOREST and not glade and (h >> 13) % 100 < UNDER_TREES:
 		var front := foot + Vector2(-4 if (h >> 9) % 2 == 0 else 4, 3)
 		out.append(_undergrowth(cell, front, medieval, look))

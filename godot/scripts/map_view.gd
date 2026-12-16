@@ -104,7 +104,8 @@ var field := {}
 ## The woods' pieces by cell, as worked out this session (KeptGround.woods).
 var woods := {}
 ## The cells by the ridge between two maps it stands the woods' trees over
-## (_decor_ridge, PIX-659), cell -> true: past its edges, or on them.
+## (_decor_ridge, PIX-659), cell -> their pieces (Woods.pieces): past its
+## edges, or on them.
 var ridge_woods := {}
 var ground: Node2D
 var ground_tint: ShaderMaterial
@@ -304,6 +305,15 @@ const DECOR_ROWS := 1
 ## The tiles whose decor is the woods' (Woods.pieces): a forest's trees, the
 ## ridge's pines and rocks on its rim.
 const WOODED := ["forest", "mountain"]
+## How far from the ridge between two maps the woods stand over walled-in
+## rock too (_decor_ridge, PIX-659's review: east of the Ash's rim the
+## Reach's and the Deepwood's rims below the ridge lay as a block of one
+## pine four cells square).
+const RIDGE_WOODS := 4
+## The cells over a tree's foot a tall one's crown reaches into: under rock
+## that burns, where a dead tree may stand, the trees are short (PIX-659's
+## review).
+const NORTH: Array[Vector2i] = [Vector2i(-1, -1), Vector2i.UP, Vector2i(1, -1)]
 ## The shadow under a tree or a bush of the woods (PIX-449), shares of its
 ## picture: about its crown's width, cast from about its crown's height;
 ## and under a dead tree of the Ash, a little across, its bare branches
@@ -994,12 +1004,14 @@ func _add_field_decor(cell: Vector2i) -> void:
 
 ## The woods' trees over the ridge between two maps (ReachPlane.gaps,
 ## PIX-659), where it takes after this map (ReachPlane.between), and over
-## this map's own rock on the line beside it. No map's own, the ridge was
+## this map's own rock on the line beside it, and over its rock walled in
+## by rock within RIDGE_WOODS cells of it. No map's own, the ridge was
 ## drawn by the pads as rock under the forest's one pine, and with each
 ## map's rim a block of it six rows deep east of the Ash's rim. A forest's
 ## trees stand over the pines as Woods grows them, by the cell's place in
-## the plane, in the look of this map's edge; none on rock that burns, nor
-## where the field stands something already.
+## the plane, in the look of this map's edge; none on rock that burns, and
+## right under rock that burns none taller than its cell (a tall one's crown
+## hid a dead tree's foot), nor where the field stands something already.
 func _decor_ridge() -> void:
 	ridge_woods = {}
 	if kept == null or not ReachPlane.holds(data.id):
@@ -1012,7 +1024,7 @@ func _decor_ridge() -> void:
 		# The cells beside it, its ends' and its sides' (no corner).
 		var ends := ridge.grow_individual(1, 0, 1, 0)
 		var sides := ridge.grow_individual(0, 1, 0, 1)
-		var near := ridge.grow(1).intersection(drawn)
+		var near := ridge.grow(RIDGE_WOODS).intersection(drawn)
 		for y in range(near.position.y, near.end.y):
 			for x in range(near.position.x, near.end.x):
 				var cell := Vector2i(x, y)
@@ -1023,7 +1035,7 @@ func _decor_ridge() -> void:
 					if String(across["map"]) != data.id:
 						continue
 					after = across["cell"] as Vector2i
-				elif not own.has_point(cell) or data.grid[cell] != "mountain" or not (ends.has_point(cell) or sides.has_point(cell)):
+				elif not own.has_point(cell) or data.grid[cell] != "mountain" or not (ends.has_point(cell) or sides.has_point(cell) or _walled_in(cell, origin)):
 					continue
 				if kept.burnt.has(after) or field.has(cell) or bare.has(cell):
 					continue
@@ -1031,9 +1043,20 @@ func _decor_ridge() -> void:
 				if choice < 0 or choice in Woods.UNDERGROWTH_FREE:
 					continue
 				var look := Woods.look_at(data, cell.clamp(Vector2i.ZERO, data.size - Vector2i.ONE))
-				for piece: Dictionary in Woods.pieces("mountain", origin + cell, choice, look):
+				var under_burn := NORTH.any(func(step: Vector2i) -> bool: return kept.burnt_read.has(cell + step))
+				ridge_woods[cell] = Woods.pieces("mountain", origin + cell, choice, look, under_burn)
+				for piece: Dictionary in ridge_woods[cell]:
 					_add_wood(piece, cell)
-				ridge_woods[cell] = true
+
+
+## Whether this map's `cell` and its four neighbours are all rock, past its
+## edges as the plane (origin `origin`) lies: rock under the forest's crown.
+func _walled_in(cell: Vector2i, origin: Vector2i) -> bool:
+	for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+		var near := cell + step
+		if (data.grid[near] if data.grid.has(near) else ReachPlane.tile(origin + near)) != ReachPlane.RIDGE:
+			return false
+	return true
 
 
 ## A tree, a bush or a rock of the woods (Woods.pieces), its foot where the

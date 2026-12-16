@@ -230,10 +230,16 @@ func test_the_snow_ends_on_no_ruled_line() -> void:
 ## rows of rock under the forest's one pine, a block of it repeated in a
 ## grid. The woods stand over it as a forest grows them: each cell of that
 ## ridge drawn by the one map it takes after, over most of it, on its own
-## rock on the line too; and none on rock that burns, by Blackiron.
+## rock on the line too and its walled-in rock near it (the Reach's and the
+## Deepwood's rims below the ridge were still a block of one pine: the
+## review); none on rock that burns, by Blackiron, and none taller than its
+## cell right under a dead tree of any map (the review found fifteen, a dead
+## tree's foot hidden behind a round tree's crown).
 func test_the_ridge_between_two_maps_grows_the_woods() -> void:
 	var planted := {}
-	for map_id: String in ["greyhold", "deepwood", "blackiron", "mirefen"]:
+	var tallest := {}
+	var snags := {}
+	for map_id: String in ["overworld", "greyhold", "deepwood", "blackiron", "mirefen"]:
 		var root := Node2D.new()
 		add_child_autofree(root)
 		var standing := Node2D.new()
@@ -242,10 +248,14 @@ func test_the_ridge_between_two_maps_grows_the_woods() -> void:
 		var view := MapView.new(map, standing)
 		view.plan(map.spawn)
 		view.build(root)
+		for cell: Vector2i in view.snags:
+			snags[ReachPlane.to_plane(map_id, cell)] = map_id
 		for cell: Vector2i in view.ridge_woods:
 			var plane := ReachPlane.to_plane(map_id, cell)
 			assert_false(planted.has(plane), "%s: one map draws the woods at %s" % [map_id, plane])
 			planted[plane] = map_id
+			for piece: Dictionary in view.ridge_woods[cell]:
+				tallest[plane] = maxf(tallest.get(plane, 0.0), (piece["rect"] as Rect2).size.y)
 			var after := ReachPlane.between(plane)
 			if after.is_empty():
 				assert_eq(map.grid.get(cell, ""), "mountain", "%s: its own rock on the line at %s" % [map_id, cell])
@@ -263,4 +273,17 @@ func test_the_ridge_between_two_maps_grows_the_woods() -> void:
 			assert_gt(grown, rect.get_area() / 2, "most of the ridge between Greyhold and the Deepwood is wooded (%d of %d)" % [grown, rect.get_area()])
 		else:
 			assert_gt(grown, 0, "the green of the ridge by the Mirefen is wooded too")
+	var under := 0
+	for plane: Vector2i in planted:
+		for step: Vector2i in MapView.NORTH:
+			if snags.has(plane + step):
+				under += 1
+				assert_lte(tallest[plane], float(MapView.TILE), "%s: the tree at %s hides the foot of %s's dead tree at %s" % [planted[plane], plane, snags[plane + step], plane + step])
+	assert_gt(under, 0, "the woods by the burnt farmstead stand up to its dead trees, short")
+	var block := Rect2i(94, 27, 4, 4)
+	var wooded := 0
+	for y in range(block.position.y, block.end.y):
+		for x in range(block.position.x, block.end.x):
+			wooded += int(planted.has(Vector2i(x, y)))
+	assert_gt(wooded, block.get_area() / 2, "the rims' rock below the ridge east of the Ash's rim is wooded (%d of %d)" % [wooded, block.get_area()])
 
