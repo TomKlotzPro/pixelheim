@@ -12457,7 +12457,7 @@ msgid "A goblin on my crew, and he's outdug the lot of them. I've told the lads 
 msgstr "Un gobelin dans mon équipe, et il a creusé plus vite que tous les autres. J'ai dit aux gars que c'était une leçon. Ils ont demandé des chapeaux."
 
 #: assets/data/npcs.json
-msgid "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on this fence, and nobody's offered me a hat."
+msgid "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on walls here, and nobody's offered me a hat."
 msgstr "Un gobelin a trouvé du travail à Fernoir, paraît-il. Avec un chapeau. Des années que je m'accoude ici, et personne ne m'a offert de chapeau."
 
 #: assets/data/npcs.json
@@ -12609,8 +12609,8 @@ msgid "Blue to the elbows, and one red ear - don't ask. By winter the whole town
 msgstr "Bleue jusqu'aux coudes, et une oreille rouge - ne demandez pas. D'ici l'hiver, toute la ville sera en couleurs."
 
 #: assets/data/npcs.json
-msgid "Bought a goblin's map, did you? I've three. Every one of them leads to my fence."
-msgstr "Vous avez acheté une carte à un gobelin ? J'en ai trois. Elles mènent toutes à ma clôture."
+msgid "Bought a goblin's map, did you? I've three. Every one of them leads right back here."
+msgstr "Vous avez acheté une carte à un gobelin ? J'en ai trois. Elles me ramènent toutes ici."
 
 #: assets/data/npcs.json
 msgid "Bought the old house, did you? The roof leaked over the bed in my day. Move the bed."
@@ -12809,8 +12809,8 @@ msgid "Harbourmaster Brin"
 msgstr "Brin le maître de port"
 
 #: assets/data/npcs.json
-msgid "Have you seen {project}? I supervised. From the fence, mostly. It's a very good angle."
-msgstr "Vous avez vu {project} ? J'ai surveillé les travaux. Depuis la clôture, surtout. C'est un très bon angle."
+msgid "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle."
+msgstr "Vous avez vu {project} ? J'ai surveillé les travaux. Adossé à un mur, surtout. C'est un très bon angle."
 
 #: assets/data/npcs.json
 msgid "Have you seen {project}? Of course you have - you paid for it."
@@ -13637,8 +13637,8 @@ msgid "They say the one who paid for all this walks around in plain armor. Imagi
 msgstr "On dit que la personne qui a payé tout ça se promène en armure toute simple. Vous imaginez ?"
 
 #: assets/data/npcs.json
-msgid "They say you felled {beast}. I'd have come along, but somebody has to mind the fence."
-msgstr "On dit que vous avez abattu {beast}. Je serais bien venu, mais il faut quelqu'un pour garder la clôture."
+msgid "They say you felled {beast}. I'd have come along, but somebody has to hold this wall up."
+msgstr "On dit que vous avez abattu {beast}. Je serais bien venu, mais il faut quelqu'un pour tenir ce mur debout."
 
 #: assets/data/npcs.json
 msgid "They say you felled {beast}. I'm weaving it into a banner. It's mostly teeth so far."
@@ -13805,8 +13805,8 @@ msgid "{improvement}, at your house? Can I come and see? I'll wipe my feet. Most
 msgstr "{improvement}, chez toi ? Je peux venir voir ? Je m'essuierai les pieds. Presque."
 
 #: assets/data/npcs.json
-msgid "{improvement}, is it? I've a fence. It does everything. Well, it leans. I lean on it."
-msgstr "{improvement}, hein ? Moi, j'ai une clôture. Elle fait tout. Enfin, elle penche. Je m'appuie dessus."
+msgid "{improvement}, is it? I've a wall. It does everything. Well, it stands there. I lean on it."
+msgstr "{improvement}, hein ? Moi, j'ai un mur. Il fait tout. Enfin, il tient debout. Je m'appuie dessus."
 
 #: assets/data/npcs.json
 msgid "{name} had a notice on the board and everything. Wanted, for your own purse! I'd frame it."
@@ -17762,7 +17762,7 @@ msgstr "Pillards sur la route des Cendres"
 
 #: assets/data/progression.json
 msgid "Reach Slayer III against every family."
-msgstr "Atteindre Pourfendeur III contre chaque famille."
+msgstr "Atteindre Tueur de … III contre chaque famille."
 
 #: assets/data/progression.json
 msgid "Read Hale's order book in his hall"
@@ -17946,7 +17946,7 @@ msgstr "Abattre chaque monstre nommé, de la Marche comme du Caveau."
 
 #: assets/data/progression.json
 msgid "Slayer of All Kinds"
-msgstr "Pourfendeur de toutes les espèces"
+msgstr "Tueur de toutes les espèces"
 
 #: assets/data/progression.json
 msgid "Slime Trouble"
@@ -22590,11 +22590,11 @@ msgstr "Dans la maison : %s"
 
 #: scripts/shop_screen.gd
 msgid "It has had every temper Hilda can give it: +%d. More Smithing takes it further."
-msgstr "Hilda l'a forgée aussi loin qu'elle peut : +%d. Un meilleur niveau de Forge la mènera plus loin."
+msgstr "Hilda ne peut pas aller plus loin : +%d. Un meilleur niveau de Forge ira au-delà."
 
 #: scripts/shop_screen.gd
 msgid "It has had its last temper: +%d is as far as any piece goes."
-msgstr "Elle a reçu son dernier coup de marteau : aucune pièce ne va au-delà de +%d."
+msgstr "Dernier coup de marteau : aucune pièce ne va au-delà de +%d."
 
 #: scripts/shop_screen.gd
 msgid "Junk: %d more than crafting needs, safe to sell."

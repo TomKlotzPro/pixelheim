@@ -26,8 +26,8 @@ home-walk-in | --map town --at 15,27 --improved bed:1,study:1 --walk u --wait 0.
 home-rested | --map town_house --house-tier 2 --improved bed:2 --at 2,4 --keys w,e --wait 2 --lang en | map=town_house plate=.*well rested: \+10% XP for your next 40 fights\. | rooms
 home-meal | --map town_house --house-tier 2 --improved hearth:2 --at 2,4 --keys w,e --wait 2 --lang en | map=town_house plate=.*A warm Hunter's Stew waits on the hearth, for the road\. | rooms
 # The village notices (deedLines house:improved).
-home-news | --map town --improved hearth:2 --talk-to villager_bram --lang en | open=dialogue_box said=Hearth Kitchen, is it\? I've a fence\..* | town story
-home-news-fr | --map town --improved hearth:2 --talk-to villager_bram --lang fr | open=dialogue_box said=.*clôture.* | town story lang
+home-news | --map town --improved hearth:2 --talk-to villager_bram --lang en | open=dialogue_box said=Hearth Kitchen, is it\? I've a wall\..* | town story
+home-news-fr | --map town --improved hearth:2 --talk-to villager_bram --lang fr | open=dialogue_box said=.*j'ai un mur\..* | town story lang
 # Odo's Home tab in both languages, a row chosen so its card speaks.
 fit-home | --map town_shop --improved bed:1 shop --tab 2 --keys s overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
 fit-home-en | --map town_shop --improved bed:1 shop --tab 2 --keys s overflow --lang en | open=shop_screen overflow=0 | screen lang trade

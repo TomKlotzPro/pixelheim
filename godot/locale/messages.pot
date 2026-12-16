@@ -12457,7 +12457,7 @@ msgid "A goblin on my crew, and he's outdug the lot of them. I've told the lads 
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on this fence, and nobody's offered me a hat."
+msgid "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on walls here, and nobody's offered me a hat."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12609,7 +12609,7 @@ msgid "Blue to the elbows, and one red ear - don't ask. By winter the whole town
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Bought a goblin's map, did you? I've three. Every one of them leads to my fence."
+msgid "Bought a goblin's map, did you? I've three. Every one of them leads right back here."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12809,7 +12809,7 @@ msgid "Harbourmaster Brin"
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Have you seen {project}? I supervised. From the fence, mostly. It's a very good angle."
+msgid "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13637,7 +13637,7 @@ msgid "They say the one who paid for all this walks around in plain armor. Imagi
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "They say you felled {beast}. I'd have come along, but somebody has to mind the fence."
+msgid "They say you felled {beast}. I'd have come along, but somebody has to hold this wall up."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13805,7 +13805,7 @@ msgid "{improvement}, at your house? Can I come and see? I'll wipe my feet. Most
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "{improvement}, is it? I've a fence. It does everything. Well, it leans. I lean on it."
+msgid "{improvement}, is it? I've a wall. It does everything. Well, it stands there. I lean on it."
 msgstr ""
 
 #: assets/data/npcs.json

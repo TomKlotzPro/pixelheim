@@ -663,9 +663,6 @@ func test_the_plate_is_put_away_while_a_conversation_is_open() -> void:
 	assert_true(world.messages.message_box.visible, "the world runs again: back")
 
 
-## PIX-484: the journal's hint came up after the journal had been opened.
-## Opening it is the lesson learnt: the hint goes, showing or held back, and
-## never comes.
 ## PIX-657: « Hand it in to Innkeeper Sela » stood under « Quest complete »
 ## until the Next line's next look, up to half a second on: a talk closing
 ## looks again at once.
@@ -675,6 +672,9 @@ func test_the_next_line_looks_again_as_a_talk_closes() -> void:
 	assert_ne(hud.bearing.get("step", ""), "Hand it in", "looked at again")
 
 
+## PIX-484: the journal's hint came up after the journal had been opened.
+## Opening it is the lesson learnt: the hint goes, showing or held back, and
+## never comes.
 func test_the_journals_hint_stops_once_the_journal_was_opened() -> void:
 	hud.hint("journal")
 	assert_eq(_up(), "journal")

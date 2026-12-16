@@ -16,7 +16,7 @@ wish-funded | --map town hall --keys s,s,s,s,e --lang en | open=town_hall_screen
 # In French on the page too (status= reads the row's word as written: the
 # label draws it in French, as every ledger's refusal).
 wish-funded-pending | --map town hall --keys s,s,s,s,e,e --lang en | open=town_hall_screen wishes=wish_ana_kennel,wish_cat_box gold=19970 status=Funded: it goes up overnight\. | town quest screen
-wish-funded-pending-fr | --map town hall --keys s,s,s,s,e,e overflow --lang fr | open=town_hall_screen overflow=0 status=Funded: it goes up overnight\. | town quest screen lang
+wish-funded-pending-fr | --map town hall --keys s,s,s,s,e,e overflow --lang fr | open=town_hall_screen overflow=0 status=Financé.: les travaux se font cette nuit\. | town quest screen lang
 wish-tonight | --map town --wish wish_bram_fence:0 --at 38,33 | wishes=wish_bram_fence:tonight | town
 wish-overnight | --map town_inn --wish wish_bram_fence:0 night sleep --wait 1.5 | clock=06:00 wishes=wish_bram_fence:standing:news | rooms night town
 wish-dawn | --map town --wish wish_bram_fence:0 --hour 05:57 --at 30,33 --walk r,r,r,r,r,r,r,r,r,r --wait 2 | map=town wishes=wish_bram_fence:drawn:news | town

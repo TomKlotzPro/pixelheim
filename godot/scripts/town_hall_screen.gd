@@ -148,7 +148,7 @@ func _works(wishes: bool) -> Array[Dictionary]:
 	for entry: Dictionary in Town.works():
 		var work_id: String = entry["id"]
 		if wishes and entry.has("wish") and GameState.settlement.wishes.has(work_id) and work_id not in standing:
-			out.append({"project": work_id, "label": entry["name"], "note": Text.t("TONIGHT"), "enabled": false, "why": "Funded: it goes up overnight."})
+			out.append({"project": work_id, "label": entry["name"], "note": Text.t("TONIGHT"), "enabled": false, "why": Text.t("Funded: it goes up overnight.")})
 			continue
 		if entry.has("wish") != wishes or work_id in done or GameState.settlement.wishes.has(work_id) or not Town.work_offered(work_id, GameState.progression, GameState.settlement, GameState.post):
 			continue
