@@ -413,6 +413,40 @@ func test_a_map_alone_tones_the_rock_that_burns_past_its_edges() -> void:
 	assert_gt(burnt, 0, "the ridge burns by the farmstead")
 
 
+## PIX-660: from inside the Mirefen, Blackiron's open ash past its north
+## edge lay a lime lawn above a straight grey band of burnt rock: alone its
+## masks carried the Mirefen's edge on there, and beside the Reach they held
+## nothing where Blackiron wasn't drawn. Both lay the maps beside it as
+## their files tone them (KeptGround.beside_image), as Blackiron's own mask
+## does but for its fringe, and its rock burnt as the Mirefen reads it.
+func test_a_map_reads_the_maps_beside_it_toned_where_they_are_not_drawn() -> void:
+	var m := Seam.MASK_MARGIN
+	var mirefen := _map("mirefen")
+	var blackiron := _map("blackiron")
+	var reach := _map("overworld")
+	var mire := KeptGround.of(mirefen, mirefen.grid, MapView.EDGE_PAD)
+	var black := KeptGround.of(blackiron, blackiron.grid, MapView.EDGE_PAD)
+	var over := KeptGround.of(reach, reach.grid, MapView.EDGE_PAD)
+	var alone := mire.tint_map.get_image()
+	var beside := Seam.masks_beside("mirefen", mire.tint_image, {"overworld": over.tint_image}, Vector2i.ZERO, {}, mire.beside_image)
+	var first := ReachPlane.origin("mirefen") - Vector2i(m, m)
+	var toned := 0
+	for y in range(first.y, first.y + m):
+		for x in range(first.x, first.x + alone.get_width()):
+			var at := ReachPlane.at(Vector2i(x, y))
+			if at.is_empty() or at["map"] != "blackiron":
+				continue
+			var cell: Vector2i = at["cell"]
+			var own := Vector2i(x, y) - ReachPlane.origin("mirefen")
+			if PunyTerrain.tone_at(black.tint_image, cell) == "fringe" or blackiron.grid[cell] == "mountain" and mire.burnt_read.has(own) != black.burnt.has(cell):
+				continue
+			var theirs := black.tint_image.get_pixelv(cell)
+			for laid: Image in [alone, beside]:
+				assert_eq(laid.get_pixel(x - first.x, y - first.y), theirs, "Blackiron's %s under the Mirefen's mask %s" % [cell, "alone" if laid == alone else "beside the Reach"])
+			toned += int(theirs.a > 0.0 and blackiron.grid[cell] != "mountain")
+	assert_gt(toned, 0, "Blackiron's open ash toned")
+
+
 ## Every road out of a map is a way through (PIX-332, Tom: "difficile de
 ## passer ici"): from the line OPENING cells in, at least two lanes side by
 ## side are open ground, nothing standing in them (decor, a camp, a rock),

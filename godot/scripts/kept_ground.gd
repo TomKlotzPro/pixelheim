@@ -78,6 +78,11 @@ var burnt_read := {}
 ## Its pad's cells past its edges on the plane that burn as its crowns read
 ## them (_crowned_rows): what its own masks tone (Seam.masks_alone).
 var burnt_past := {}
+## On the plane, its tint mask laid out as its masks are (Seam.MASK_MARGIN
+## past its edges) with only the maps beside it there, as their files tone
+## them (_beside_row; not their fringe or spill): what its masks read where
+## those maps aren't drawn (Seam._lay_files, PIX-660).
+var beside_image: Image
 ## The layers as the first visit filled them (TileMapLayer.tile_map_data).
 var ground_cells := PackedByteArray()
 var rim_cells := PackedByteArray()
@@ -245,9 +250,14 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 		if kept.shade_image == null:
 			kept.shade_image = Image.create(data.size.x, data.size.y, false, Image.FORMAT_RGBA8)
 		kept._shaded += Woods.shade_rows(kept.shade_image, look, i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
+	# The maps beside it as their files tone them, a row a slice (a cell is
+	# some 4 us: PIX-660).
+	if kept._plane:
+		kept.beside_image = Image.create(data.size.x + 2 * Seam.MASK_MARGIN, data.size.y + 2 * Seam.MASK_MARGIN, false, Image.FORMAT_RGBA8)
+		slices.add_each("kept_beside", kept.beside_image.get_height(), func(i: int) -> void: kept._beside_row(i - Seam.MASK_MARGIN))
 	slices.add("kept_masks", func() -> void:
 		kept.mask_margin = Seam.MASK_MARGIN if kept._plane else 0
-		kept.tint_map = kept._own(kept.tint_image, kept.burnt_past)
+		kept.tint_map = kept._own(kept.tint_image, kept.burnt_past, kept.beside_image)
 		kept.water_map = kept._own(kept.water_image)
 		# The pines whiten under snow (PIX-169), and a few cells past a
 		# snowfield's edge too (PIX-309, PunyTerrain.snow_image).
@@ -267,9 +277,23 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 
 
 ## Mask `image` as the map reads it alone: laid past its edges on the plane
-## (`mask_margin`, Seam.masks_alone, `burnt` toned there), else as it is.
-func _own(image: Image, burnt := {}) -> ImageTexture:
-	return ImageTexture.create_from_image(Seam.masks_alone(image, burnt) if _plane else image)
+## (`mask_margin`, Seam.masks_alone, `burnt` toned there and the maps beside
+## it as `files` has them), else as it is.
+func _own(image: Image, burnt := {}, files: Image = null) -> ImageTexture:
+	return ImageTexture.create_from_image(Seam.masks_alone(image, burnt, _data.id, files) if _plane else image)
+
+
+## Row `y` (from -Seam.MASK_MARGIN) of beside_image: the cells of the maps
+## beside it toned as their files have them, their rock burnt as it reads it.
+func _beside_row(y: int) -> void:
+	var m := Seam.MASK_MARGIN
+	for x in range(-m, _data.size.x + m):
+		var there := ReachPlane.at(_origin + Vector2i(x, y))
+		if there.is_empty() or there["map"] == _data.id:
+			continue
+		var map_id: String = there["map"]
+		var at: Vector2i = there["cell"]
+		beside_image.set_pixel(x + m, y + m, PunyTerrain.tone(MapData.tile_by_id(map_id, at), MapData.region_by_id(map_id, at), burnt_read.has(Vector2i(x, y)), map_id, at))
 
 
 static func _fingerprint_of(data: MapData, look: Dictionary, pad: int) -> int:

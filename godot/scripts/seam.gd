@@ -240,8 +240,9 @@ static func _crown(corner: Vector2i, crowned: Dictionary, pick: int, air: int) -
 ## id -> its burnt rock as read, `_burns`) the rock of the ridge between two
 ## maps that burns is toned burnt rock, as a map's own (PIX-659: between
 ## Blackiron and the Mirefen it lay green under the burn, a lawn ruled
-## along the row).
-static func masks_beside(map_id: String, image: Image, beside: Dictionary, size := Vector2i.ZERO, burnt := {}) -> Image:
+## along the row). With `files` (KeptGround.beside_image) the maps not drawn
+## are toned as their files have them (_lay_files, PIX-660).
+static func masks_beside(map_id: String, image: Image, beside: Dictionary, size := Vector2i.ZERO, burnt := {}, files: Image = null) -> Image:
 	var m := MASK_MARGIN
 	if image != null:
 		size = image.get_size()
@@ -249,6 +250,8 @@ static func masks_beside(map_id: String, image: Image, beside: Dictionary, size 
 	var out := Image.create(size.x + 2 * m, size.y + 2 * m, false, format)
 	if image != null:
 		out.blit_rect(image, Rect2i(Vector2i.ZERO, size), Vector2i(m, m))
+	if files != null:
+		_lay_files(out, map_id, files)
 	for other_id: String in beside:
 		var other: Image = beside[other_id]
 		var at := ReachPlane.origin(other_id) - ReachPlane.origin(map_id) + Vector2i(m, m)
@@ -275,7 +278,9 @@ static func masks_beside(map_id: String, image: Image, beside: Dictionary, size 
 ## map's own had it, and the cells of `burnt` there (rock that burns as the
 ## map's crowns read it, KeptGround.burnt_past) toned burnt rock (PIX-659's
 ## review: from inside Blackiron the ridge's burnt cells lay as a lawn).
-static func masks_alone(image: Image, burnt := {}) -> Image:
+## With `files` (KeptGround.beside_image) the cells of the maps beside
+## `map_id` there are toned as their files have them (_lay_files).
+static func masks_alone(image: Image, burnt := {}, map_id := "", files: Image = null) -> Image:
 	var m := MASK_MARGIN
 	var size := image.get_size()
 	var out := Image.create(size.x + 2 * m, size.y + 2 * m, false, image.get_format())
@@ -289,12 +294,27 @@ static func masks_alone(image: Image, burnt := {}) -> Image:
 	for k in m:
 		out.blit_rect(left, column, Vector2i(k, 0))
 		out.blit_rect(right, column, Vector2i(m + size.x + k, 0))
+	if files != null:
+		_lay_files(out, map_id, files)
 	var tone := Color(PunyTerrain.TINTS["burnt_rock"], PunyTerrain.KIND_TONE)
 	var laid := Rect2i(Vector2i.ZERO, out.get_size())
 	for cell: Vector2i in burnt:
 		if laid.has_point(cell + Vector2i(m, m)):
 			out.set_pixelv(cell + Vector2i(m, m), tone)
 	return out
+
+
+## The cells of the maps of the plane beside `map_id` under its mask laid
+## out (`out`, MASK_MARGIN past its edges) as `files` holds them, laid out
+## the same (KeptGround.beside_image: as their files tone them). A map not
+## drawn beside it left its edge carried on there, or nothing: from inside
+## the Mirefen, Blackiron's ash past its north edge lay a lime lawn (PIX-660).
+static func _lay_files(out: Image, map_id: String, files: Image) -> void:
+	var first := ReachPlane.origin(map_id) - Vector2i(MASK_MARGIN, MASK_MARGIN)
+	for other: String in ReachPlane.maps():
+		var rect := ReachPlane.rect_of(other).intersection(Rect2i(first, out.get_size()))
+		if other != map_id and rect.has_area():
+			out.blit_rect(files, Rect2i(rect.position - first, rect.size), rect.position - first)
 
 
 ## The water of every map in `maps` (map id -> its water mask) laid out in

@@ -318,8 +318,9 @@ const WOODED := ["forest", "mountain"]
 ## pine four cells square).
 const RIDGE_WOODS := 4
 ## How many cells of a row by the ridge a unit stands the woods on (a row
-## took up to 1.5 ms on the desktop, a few times that in a browser).
-const RIDGE_SPAN := 20
+## took up to 1.5 ms on the desktop, a few times that in a browser; twenty
+## cells of two trees each 0.9 ms: PIX-660).
+const RIDGE_SPAN := 10
 ## The cells over a tree's foot a tall one's crown reaches into: under rock
 ## that burns, where a dead tree may stand, the trees are short (PIX-659's
 ## review).
@@ -1049,15 +1050,16 @@ func _ridge_near(gap: Dictionary) -> Rect2i:
 ## its rock walled in by rock within RIDGE_WOODS cells of it. No map's own,
 ## the ridge was drawn by the pads as rock under the forest's one pine, and
 ## with each map's rim a block of it six rows deep east of the Ash's rim. A
-## forest's trees stand over the pines as Woods grows them, by the cell's
-## place in the plane, in the look of that map's edge; none on rock that
-## burns as this map reads it, and right under rock that burns none taller
-## than its cell (a tall one's crown hid a dead tree's foot), nor where the
-## field stands something already. The cells of the map across the ridge
-## are this one's pad's (`woods_beside`): drawn here while that map isn't, as
-## it draws them (the review: from inside Blackiron, with the Mirefen not
-## drawn, they were the pad's one pine in blocks), and hidden while it is
-## (Neighbours).
+## forest's trees stand over the pines as Woods grows them, two a cell
+## (Woods.RIDGE, PIX-660), by the cell's place in the plane, in the look of
+## that map's edge; none on rock that burns as this map reads it, and right
+## under rock that burns one no taller than its cell (a tall one's crown hid
+## a dead tree's foot), nor where the field stands something already. The
+## cells of the map across the ridge are this one's pad's (`woods_beside`):
+## drawn here while that map isn't, as it draws them, its field's pine or
+## rock where it grows one (the review: from inside Blackiron, with the
+## Mirefen not drawn, they were the pad's one pine in blocks), and hidden
+## while it is (Neighbours).
 func _decor_ridge(span: Vector3i) -> void:
 	if kept == null:
 		return
@@ -1089,7 +1091,12 @@ func _decor_ridge(span: Vector3i) -> void:
 			continue
 		var look := Woods.look_at(data, there) if map_id == data.id else Woods.look_by_id(map_id, there)
 		var under_burn := NORTH.any(func(step: Vector2i) -> bool: return kept.burnt_read.has(cell + step))
-		var pieces := Woods.pieces("mountain", origin + cell, Woods.ridge_choice(origin + cell), look, under_burn)
+		# Where that map's field grows a pine or a rock on its rock, it
+		# stands that (_add_field_decor), not the ridge's: a tree of the
+		# ridge's popped into it as that map was drawn (PIX-660).
+		var grown := _field_by_id(map_id, there) if map_id != data.id and not ridge.has_point(cell) else -1
+		var pieces := Woods.pieces("mountain", there, grown, look) if grown >= 0 \
+			else Woods.pieces(Woods.RIDGE, origin + cell, Woods.ridge_choice(origin + cell), look, under_burn)
 		if map_id == data.id:
 			ridge_woods[cell] = pieces
 		else:
@@ -1105,6 +1112,18 @@ func show_beside(shown: Array) -> void:
 	for id: String in beside_nodes:
 		for node: CanvasItem in beside_nodes[id]:
 			node.visible = id not in shown
+
+
+## What the field grows on map `map_id`'s rock at `cell` as its file has it
+## (Scatter.choice, reading its rim two cells round), -1 for none.
+static func _field_by_id(map_id: String, cell: Vector2i) -> int:
+	var grid := {}
+	for y in range(-2, 3):
+		for x in range(absi(y) - 2, 3 - absi(y)):
+			var tile := MapData.tile_by_id(map_id, cell + Vector2i(x, y))
+			if tile != "":
+				grid[cell + Vector2i(x, y)] = tile
+	return Scatter.choice(grid, cell)
 
 
 ## Whether this map's `cell` and its four neighbours are all rock, past its
