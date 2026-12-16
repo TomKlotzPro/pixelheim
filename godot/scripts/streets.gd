@@ -14,8 +14,7 @@ class_name Streets
 ## border course of setts round its outer ring from the Town, mossy flags
 ## inside it with grass in their joints off the ways its folk walk
 ## (RoadWear), and in the City sandstone with a rosette of basket weave
-## round the fountain and a line of it from the hall's door and in from the
-## west street. Greyhold's courtyard is laid as the Town's square is
+## round the fountain and a line of it from the hall's door. Greyhold's courtyard is laid as the Town's square is
 ## (PIX-593: it was one grey flag all over, its paths ruts ruled across it
 ## in a cross): the border course of setts inside its walls, mossy flags
 ## with grass in their joints, and its ways, from the gate to the keep and
@@ -30,7 +29,11 @@ class_name Streets
 ## 47 edge pieces by which neighbours are paved too (a 12x4 block in the
 ## sheet), and the fill for a cell paved all round. Two looks meet in a
 ## straight join, but a `soft` look's stones end in their own soft edge
-## wherever they meet another stone, never a ruler line.
+## wherever they meet another stone, never a ruler line; where two soft
+## looks meet, only the one laid `over` the other does, so a single edge
+## lies between any two stones (Tom, 2026-12-16: the City's basket line
+## through the setts and the rosette's foot on them each drew both rims,
+## their notched corners stacked).
 ## Pure: MapView lays the tiles this hands it.
 
 const DATA := "res://assets/data/streets.json"
@@ -41,7 +44,8 @@ const COBBLES := [[30, 40], [31, 40], [32, 40], [33, 40], [30, 41], [31, 41], [3
 ## (column, row), and its fill, [column, row] each, picked by cell; `soft`:
 ## its stones join only stones of their own fill (Streets.mask), so they
 ## end in their soft edge (each set's flat block, rounded and notched)
-## against any other.
+## against any other; `over`: a soft look laid over another soft one, which
+## runs straight into it instead of rounding off too.
 const LOOKS := {
 	# The yellow set's flat paving: gravel packed in the dirt's own colours,
 	# its edge stones darker.
@@ -59,9 +63,9 @@ const LOOKS := {
 	# square's flags and the gravel, one with a cobbled street.
 	"setts": {"edges": Vector2i(34, 48), "fill": COBBLES, "soft": true},
 	# The terracotta set's basket weave in its own soft stones: the City's
-	# rosette round the fountain, and its lines from the hall's door and the
-	# west street (a line one cell wide is all edge).
-	"basket": {"edges": Vector2i(34, 112), "fill": [[27, 109], [28, 109], [29, 109]], "soft": true},
+	# rosette round the fountain, and its line from the hall's door (a line
+	# one cell wide is all edge), laid over the setts: they run up to its edge.
+	"basket": {"edges": Vector2i(34, 112), "fill": [[27, 109], [28, 109], [29, 109]], "soft": true, "over": true},
 }
 ## The looks that set a row of edge stones where they end (RoadWear.kerbs):
 ## gravel has no edge of its own.
@@ -245,14 +249,18 @@ static func tile(paved: Dictionary, cell: Vector2i) -> int:
 ## Which of `cell`'s eight neighbours are paved, a corner only with both its
 ## sides (the 47 cases the edge block draws). A soft look counts only the
 ## neighbours laid in its own stone (its fill: the setts and a cobbled
-## street are one), so it rounds off against any other (PIX-522).
+## street are one), so it rounds off against any other (PIX-522), and a
+## soft look laid `over` it, which rounds off for both.
 static func mask(paved: Dictionary, cell: Vector2i) -> int:
 	var look: Dictionary = LOOKS[paved[cell]]
 	var soft: bool = look.get("soft", false)
 	var bits := 0
 	for bit: int in NEIGHBOURS:
 		var next: String = paved.get(cell + NEIGHBOURS[bit], "")
-		if next != "" and (not soft or LOOKS[next]["fill"] == look["fill"]):
+		if next == "":
+			continue
+		var other: Dictionary = LOOKS[next]
+		if not soft or other["fill"] == look["fill"] or (other.get("over", false) and not look.get("over", false)):
 			bits |= bit
 	for corner: int in CORNERS:
 		if not (bits & CORNERS[corner][0] and bits & CORNERS[corner][1]):
