@@ -172,6 +172,10 @@ fit-hint-touch | --map town --at 40,4 hints touch --walk u,u --wait 4 --lang fr 
 gate-in | --map overworld --at 48,39 --walk d,d,d fades --wait 0.4 | map=town cell=\(40, [34]\) change=dissolve dark=0 | town travel
 # The nook chest's gold floats up over the chest and the log says nothing of it (PIX-245).
 chest | --map town chest | map=town cell=\(79, 4\) gold=90 floats=\+60 [a-z]+ logged=0 | town
+# A chest refused to an overloaded pack opens once the pelts are dropped,
+# and the refusal goes with what caused it: « Too heavy to carry » stood on
+# over the open chest, the pack's screen holding its time (PIX-656).
+chest-heavy-lightened | --map town --at 26,31 --level 12 inventory heavy --keys esc,wait,w,e,wait,i,d,d,d,d,d,z,z,esc,wait,e --lang en | map=town plate= floats=Health Potion x2 | town screen
 # A keeper's counter, and the alchemist's craft tab (PIX-129).
 shop | --map town_shop shop | map=town_shop | rooms trade screen
 craft | --map town_alchemist shop --tab 2 | map=town_alchemist | rooms trade screen
@@ -1129,6 +1133,10 @@ vault-king-kill | --map vault_5 --level 20 fight kill --foe hollow_king --wait 1
 # deeper.
 deep-shut | --map vault_5 --day 40 | map=vault_5 guards=3 lower=shut | dungeon
 deep-king | --map vault_5 --day 40 clear --wait 0.6 --lang en | map=vault_5 fell=1 lower=vault_deep_40_1 log=.*Fafnyr: "Oh no\. There's more\.".* | dungeon combat
+# What his fall opens is said as he falls (PIX-650: the stair down showed
+# 22 s on): the stair down, then the way up, ahead of the floor's name and
+# what he left.
+deep-king-now | --map vault_5 --at 44,9 --level 20 --day 40 fight kill --foe hollow_king --foe-left 0.03 --wait 1 --lang en | map=vault_5 fell=1 log=Under the Hollow King's throne the gold slides off a stair going down\..* / waiting: Behind the Hollow King's throne the bars .* / waiting: The Kings' Vault, floor 5 of 5 / .* | dungeon combat
 deep-open | --map vault_5 --day 40 --hunted hollow_king | map=vault_5 guards=none lower=vault_deep_40_1 | dungeon
 # The Hollow King's guards stand at his feet for his fight (deep-shut:
 # him and two bone knights by the stair's landing) and wait under the
