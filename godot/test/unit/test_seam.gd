@@ -379,6 +379,40 @@ func test_the_ridge_between_two_maps_is_toned_as_it_burns() -> void:
 	assert_gt(left, 0, "and green")
 
 
+## PIX-659's review: with no map beside it, Blackiron read its own masks,
+## its edge's tone carried on past it, so the ridge's burnt cells by the
+## Mirefen, uncrowned, lay as a lawn. A map of the plane alone reads them
+## laid out past its edges as beside a map (Seam.masks_alone): its edge
+## carried on as before, and the rock there that burns as its crowns read it
+## toned burnt rock.
+func test_a_map_alone_tones_the_rock_that_burns_past_its_edges() -> void:
+	var m := Seam.MASK_MARGIN
+	var image := Image.create(3, 2, false, Image.FORMAT_RGBA8)
+	image.fill(Color(0, 0, 0, 0))
+	image.set_pixel(0, 0, Color(1, 0, 0, 1))
+	image.set_pixel(2, 1, Color(0, 0, 1, 1))
+	var laid := Seam.masks_alone(image, {Vector2i(1, -2): true, Vector2i(-m - 1, 0): true})
+	var pixel := Image.create(1, 1, false, laid.get_format())
+	pixel.set_pixel(0, 0, Color(PunyTerrain.TINTS["burnt_rock"], PunyTerrain.KIND_TONE))
+	var tone := pixel.get_pixel(0, 0)
+	assert_eq(laid.get_size(), Vector2i(3 + 2 * m, 2 + 2 * m), "laid a margin round it")
+	assert_eq(laid.get_pixel(0, 0), Color(1, 0, 0, 1), "its corner carried on")
+	assert_eq(laid.get_pixel(laid.get_width() - 1, laid.get_height() - 1), Color(0, 0, 1, 1), "and the far one")
+	assert_eq(laid.get_pixel(m + 1, 0), Color(0, 0, 0, 0), "its edge carried on")
+	assert_eq(laid.get_pixelv(Vector2i(1, -2) + Vector2i(m, m)), tone, "the burnt rock past it toned")
+	var blackiron := _map("blackiron")
+	var kept := KeptGround.of(blackiron, blackiron.grid, MapView.EDGE_PAD)
+	assert_eq(kept.mask_margin, m, "on the plane its own masks are laid out")
+	assert_eq(kept.tint_map.get_size(), Vector2(blackiron.size + Vector2i.ONE * 2 * m), "the tone's too")
+	var burnt := 0
+	for x in blackiron.size.x:
+		var cell := Vector2i(x, blackiron.size.y)
+		var burns := Seam._burns(ReachPlane.to_plane("blackiron", cell), "blackiron", {"blackiron": kept.burnt_read})
+		assert_eq(kept.burnt_past.has(cell), burns, "the ridge's rock at %s toned as it burns" % cell)
+		burnt += int(burns)
+	assert_gt(burnt, 0, "the ridge burns by the farmstead")
+
+
 ## Every road out of a map is a way through (PIX-332, Tom: "difficile de
 ## passer ici"): from the line OPENING cells in, at least two lanes side by
 ## side are open ground, nothing standing in them (decor, a camp, a rock),

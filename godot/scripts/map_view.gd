@@ -107,6 +107,13 @@ var woods := {}
 ## (_decor_ridge, PIX-659), cell -> their pieces (Woods.pieces): past its
 ## edges, or on them.
 var ridge_woods := {}
+## The same where they take after the map across the ridge, which draws
+## them itself when it's drawn (PIX-659's review): map id -> {cell -> pieces};
+## their sprites and their shadows' mesh, which Neighbours hides while that
+## map is drawn (show_beside); and those shadows (as `casters`).
+var woods_beside := {}
+var beside_nodes := {}
+var beside_casters := {}
 var ground: Node2D
 var ground_tint: ShaderMaterial
 ## The same toning for what the wind moves (PIX-223): each tree and wheat
@@ -310,6 +317,9 @@ const WOODED := ["forest", "mountain"]
 ## Reach's and the Deepwood's rims below the ridge lay as a block of one
 ## pine four cells square).
 const RIDGE_WOODS := 4
+## How many cells of a row by the ridge a unit stands the woods on (a row
+## took up to 1.5 ms on the desktop, a few times that in a browser).
+const RIDGE_SPAN := 20
 ## The cells over a tree's foot a tall one's crown reaches into: under rock
 ## that burns, where a dead tree may stand, the trees are short (PIX-659's
 ## review).
@@ -657,10 +667,12 @@ func set_masks(tint: Texture2D, water: Texture2D, origin: Vector2, pixels: Vecto
 		canopy.set_shader_parameter("strength", TONE if crowns != null else 0.0)
 
 
-## This map's own masks again.
+## This map's own masks again (laid past its edges on the plane, KeptGround
+## .mask_margin).
 func own_masks() -> void:
 	if kept != null and not _toned.is_empty():
-		set_masks(kept.tint_map, kept.water_map, Vector2.ZERO, Vector2(data.size * TILE), kept.crown_map)
+		var margin := kept.mask_margin
+		set_masks(kept.tint_map, kept.water_map, -Vector2.ONE * margin * TILE, Vector2((data.size + Vector2i.ONE * 2 * margin) * TILE), kept.crown_map)
 
 
 ## Sets dual cell `cell`'s ground, cliff and crown (-1 none) as a map beside
@@ -787,7 +799,8 @@ func _decor_units(slices: Slicer) -> void:
 	_layers["gates"].build(self, slices)
 	_layers["settlements"].build(self, slices)
 	slices.add_each("decor_field", ceili(data.size.y / float(DECOR_ROWS)), _field_rows)
-	slices.add("decor_ridge", _decor_ridge)
+	var ridge_spans := _ridge_spans()
+	slices.add_each("decor_ridge", ridge_spans.size(), func(i: int) -> void: _decor_ridge(ridge_spans[i]))
 
 
 ## The field decor of DECOR_ROWS rows from the `i`-th band down.
@@ -1002,51 +1015,96 @@ func _add_field_decor(cell: Vector2i) -> void:
 		(actors.get_child(-1) as CanvasItem).material = decor_sway if choice in Scatter.SWAYS else decor_still
 
 
+## The cells of this drawing near each ridge between two maps (ReachPlane
+## .gaps) in _decor_ridge's units, RIDGE_SPAN of a row each: [the gap's
+## index, the row, its first column] (all at once it took up to 1.6 ms on
+## the desktop, a row with the pad's woods over the map beside 1.5: PIX-659's
+## review).
+func _ridge_spans() -> Array[Vector3i]:
+	var spans: Array[Vector3i] = []
+	if not ReachPlane.holds(data.id):
+		return spans
+	var gaps := ReachPlane.gaps()
+	for i in gaps.size():
+		var near := _ridge_near(gaps[i])
+		for y in range(near.position.y, near.end.y):
+			for x in range(near.position.x, near.end.x, RIDGE_SPAN):
+				spans.append(Vector3i(i, y, x))
+	return spans
+
+
+## The ridge `gap` in this map's cells.
+func _ridge_of(gap: Dictionary) -> Rect2i:
+	return Rect2i((gap["rect"] as Rect2i).position - ReachPlane.origin(data.id), (gap["rect"] as Rect2i).size)
+
+
+## The cells within RIDGE_WOODS of the ridge `gap` this map draws.
+func _ridge_near(gap: Dictionary) -> Rect2i:
+	return _ridge_of(gap).grow(RIDGE_WOODS).intersection(Rect2i(Vector2i.ZERO, data.size).grow(EDGE_PAD))
+
+
 ## The woods' trees over the ridge between two maps (ReachPlane.gaps,
-## PIX-659), where it takes after this map (ReachPlane.between), and over
-## this map's own rock on the line beside it, and over its rock walled in
-## by rock within RIDGE_WOODS cells of it. No map's own, the ridge was
-## drawn by the pads as rock under the forest's one pine, and with each
-## map's rim a block of it six rows deep east of the Ash's rim. A forest's
-## trees stand over the pines as Woods grows them, by the cell's place in
-## the plane, in the look of this map's edge; none on rock that burns, and
-## right under rock that burns none taller than its cell (a tall one's crown
-## hid a dead tree's foot), nor where the field stands something already.
-func _decor_ridge() -> void:
-	ridge_woods = {}
-	if kept == null or not ReachPlane.holds(data.id):
+## PIX-659) on `span` (_ridge_spans), each cell as the map it takes after
+## (ReachPlane.between), and over each map's rock on the line beside it and
+## its rock walled in by rock within RIDGE_WOODS cells of it. No map's own,
+## the ridge was drawn by the pads as rock under the forest's one pine, and
+## with each map's rim a block of it six rows deep east of the Ash's rim. A
+## forest's trees stand over the pines as Woods grows them, by the cell's
+## place in the plane, in the look of that map's edge; none on rock that
+## burns as this map reads it, and right under rock that burns none taller
+## than its cell (a tall one's crown hid a dead tree's foot), nor where the
+## field stands something already. The cells of the map across the ridge
+## are this one's pad's (`woods_beside`): drawn here while that map isn't, as
+## it draws them (the review: from inside Blackiron, with the Mirefen not
+## drawn, they were the pad's one pine in blocks), and hidden while it is
+## (Neighbours).
+func _decor_ridge(span: Vector3i) -> void:
+	if kept == null:
 		return
 	var origin := ReachPlane.origin(data.id)
-	var own := Rect2i(Vector2i.ZERO, data.size)
-	var drawn := own.grow(EDGE_PAD)
-	for gap: Dictionary in ReachPlane.gaps():
-		var ridge := Rect2i((gap["rect"] as Rect2i).position - origin, (gap["rect"] as Rect2i).size)
-		# The cells beside it, its ends' and its sides' (no corner).
-		var ends := ridge.grow_individual(1, 0, 1, 0)
-		var sides := ridge.grow_individual(0, 1, 0, 1)
-		var near := ridge.grow(RIDGE_WOODS).intersection(drawn)
-		for y in range(near.position.y, near.end.y):
-			for x in range(near.position.x, near.end.x):
-				var cell := Vector2i(x, y)
-				# What it takes after: its own cell, or the edge across the ridge.
-				var after := cell
-				if ridge.has_point(cell):
-					var across := ReachPlane.between(origin + cell)
-					if String(across["map"]) != data.id:
-						continue
-					after = across["cell"] as Vector2i
-				elif not own.has_point(cell) or data.grid[cell] != "mountain" or not (ends.has_point(cell) or sides.has_point(cell) or _walled_in(cell, origin)):
-					continue
-				if kept.burnt.has(after) or field.has(cell) or bare.has(cell):
-					continue
-				var choice := Woods.forest_choice(origin + cell, Scatter.SCATTER["forest"][1])
-				if choice < 0 or choice in Woods.UNDERGROWTH_FREE:
-					continue
-				var look := Woods.look_at(data, cell.clamp(Vector2i.ZERO, data.size - Vector2i.ONE))
-				var under_burn := NORTH.any(func(step: Vector2i) -> bool: return kept.burnt_read.has(cell + step))
-				ridge_woods[cell] = Woods.pieces("mountain", origin + cell, choice, look, under_burn)
-				for piece: Dictionary in ridge_woods[cell]:
-					_add_wood(piece, cell)
+	var gap: Dictionary = ReachPlane.gaps()[span.x]
+	var ridge := _ridge_of(gap)
+	# The cells beside it, its ends' and its sides' (no corner).
+	var ends := ridge.grow_individual(1, 0, 1, 0)
+	var sides := ridge.grow_individual(0, 1, 0, 1)
+	for x in range(span.z, mini(span.z + RIDGE_SPAN, _ridge_near(gap).end.x)):
+		var cell := Vector2i(x, span.y)
+		# Whose cell it is, and its cell there it takes after: on the ridge
+		# the edge straight across, else its own.
+		var at := ReachPlane.between(origin + cell) if ridge.has_point(cell) else ReachPlane.at(origin + cell)
+		if at.is_empty():
+			continue
+		var map_id: String = at["map"]
+		var there: Vector2i = at["cell"]
+		# Another map's cells only across the ridge from this one (the
+		# Reach's pad stands in for neither, nor theirs for it): each cell
+		# has one stand-in, not two where three maps meet.
+		if map_id != data.id and not (data.id in gap["maps"] and map_id in gap["maps"]):
+			continue
+		if not ridge.has_point(cell):
+			var tile: String = data.grid[cell] if map_id == data.id else MapData.tile_by_id(map_id, there)
+			if tile != "mountain" or not (ends.has_point(cell) or sides.has_point(cell) or _walled_in(cell, origin)):
+				continue
+		if kept.burnt_read.has(ReachPlane.origin(map_id) + there - origin) or field.has(cell) or bare.has(cell):
+			continue
+		var look := Woods.look_at(data, there) if map_id == data.id else Woods.look_by_id(map_id, there)
+		var under_burn := NORTH.any(func(step: Vector2i) -> bool: return kept.burnt_read.has(cell + step))
+		var pieces := Woods.pieces("mountain", origin + cell, Woods.ridge_choice(origin + cell), look, under_burn)
+		if map_id == data.id:
+			ridge_woods[cell] = pieces
+		else:
+			(woods_beside.get_or_add(map_id, {}) as Dictionary)[cell] = pieces
+		for piece: Dictionary in pieces:
+			_add_wood(piece, cell, "" if map_id == data.id else map_id)
+
+
+## Shows the woods this drawing stands over each map past its edges
+## (_decor_ridge) but for the maps of `shown`, which draw their own
+## (Neighbours: a map drawn beside it, or the one it's drawn beside).
+func show_beside(shown: Array) -> void:
+	for id: String in beside_nodes:
+		for node: CanvasItem in beside_nodes[id]:
+			node.visible = id not in shown
 
 
 ## Whether this map's `cell` and its four neighbours are all rock, past its
@@ -1062,8 +1120,9 @@ func _walled_in(cell: Vector2i, origin: Vector2i) -> bool:
 ## A tree, a bush or a rock of the woods (Woods.pieces), its foot where the
 ## piece says in `cell`, among the actors: leaning in the wind on its own
 ## beat, in its own colours when it's the Medieval Age's (the region's tone
-## would grey its greens and whiten its snow's blue away).
-func _add_wood(piece: Dictionary, cell: Vector2i) -> void:
+## would grey its greens and whiten its snow's blue away). `beside`: the map
+## past this one's edges it stands in for (_decor_ridge), "" for its own.
+func _add_wood(piece: Dictionary, cell: Vector2i, beside := "") -> void:
 	var rect: Rect2 = piece["rect"]
 	var sprite := Sprite2D.new()
 	sprite.texture = _cut(piece["sheet"], rect)
@@ -1076,10 +1135,14 @@ func _add_wood(piece: Dictionary, cell: Vector2i) -> void:
 	if piece.get("tall", false):
 		sprite.set_meta("tall", true)
 	actors.add_child(sprite)
+	if beside != "":
+		(beside_nodes.get_or_add(beside, []) as Array).append(sprite)
 	# The Medieval Age's trees and bushes have no shadow drawn under them;
 	# Shade's free ones do (PIX-449).
-	if piece["own"]:
+	if piece["own"] and beside == "":
 		MapLayer.cast(self, sprite.position, rect.size.x * CROWN_SHADOW.x, rect.size.y * CROWN_SHADOW.y)
+	elif piece["own"]:
+		(beside_casters.get_or_add(beside, []) as Array).append(Vector4(sprite.position.x, sprite.position.y, rect.size.x * CROWN_SHADOW.x, rect.size.y * CROWN_SHADOW.y))
 
 
 ## The sun through the canopy's edge into the Deepwood's glades by day

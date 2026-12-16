@@ -110,7 +110,7 @@ static func _lay(view: MapView, standing: _Mesh) -> void:
 	var houses: Array[Rect2i] = []
 	if view.layers.has("pieces"):
 		houses = houses_of(view.buildings["pieces"])
-	if standing.points.is_empty() and houses.is_empty():
+	if standing.points.is_empty() and houses.is_empty() and view.beside_casters.is_empty():
 		return
 	var group := CanvasGroup.new()
 	group.material = _group_shade()
@@ -118,6 +118,15 @@ static func _lay(view: MapView, standing: _Mesh) -> void:
 	group.fit_margin = 0.0
 	if not standing.points.is_empty():
 		group.add_child(standing.piece(false))
+	# The woods the map's pad stands over each map beside it, a mesh a map,
+	# hidden with them while that map draws its own (MapView.show_beside).
+	for id: String in view.beside_casters:
+		var beside := _Mesh.new()
+		for caster: Vector4 in view.beside_casters[id]:
+			_stand(beside, caster)
+		var piece := beside.piece(false)
+		group.add_child(piece)
+		(view.beside_nodes.get_or_add(id, []) as Array).append(piece)
 	if not houses.is_empty():
 		group.add_child(_houses(houses))
 	view.ground.add_child(group)

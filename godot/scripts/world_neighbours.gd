@@ -204,7 +204,8 @@ func _drop(id: String) -> void:
 	_stitch(slices)
 	slices.add("drop_hide", func() -> void:
 		view.under.visible = false
-		view.stand.visible = false)
+		view.stand.visible = false
+		_hand_back())
 	for root: Node in [view.stand, view.under]:
 		var nodes: Array[Node] = []
 		_gather(root, nodes)
@@ -299,10 +300,21 @@ func _finished(beside: Dictionary) -> void:
 	var view: MapView = beside["view"]
 	view.under.visible = true
 	view.stand.visible = true
+	_hand_back()
 	var slices := _slicer()
 	beside["slices"] = slices
 	_stitch(slices)
 	slices.add("stitch_done", func() -> void: beside["state"] = "ready")
+
+
+## Each map shown stands the woods over the ridge and the rock of a map past
+## its edges (MapView._decor_ridge) only while that map isn't shown too,
+## drawing its own there (PIX-659's review): set as a map is shown or let go.
+func _hand_back() -> void:
+	var views := _stitched()
+	var shown := views.map(func(view: MapView) -> String: return view.data.id)
+	for view: MapView in views:
+		view.show_beside(shown)
 
 
 ## Stitches every map drawn (the hero's and those shown beside it) along

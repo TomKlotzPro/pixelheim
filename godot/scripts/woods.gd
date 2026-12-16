@@ -113,20 +113,44 @@ static func forest_choice(cell: Vector2i, trees: Array) -> int:
 	return trees[(h >> 7) % trees.size()]
 
 
+## The tree a cell of the woods over the ridge between two maps grows
+## (MapView._decor_ridge): the forest's pick, never a glade's none or its
+## undergrowth, which left the crowns' one pine bare under it in rows
+## (PIX-659's review: a ruled column of it six cells tall east of the Ash).
+static func ridge_choice(cell: Vector2i) -> int:
+	var trees: Array = Scatter.SCATTER[FOREST][1]
+	return trees[(_hash(cell, 1) >> 7) % trees.size()]
+
+
 ## The look of the woods at `cell` of `map` ("deep", "green", "snowy"), or ""
 ## where Shade's free trees stand as Scatter picks them: by the cell's region,
 ## the pines a few cells off a snowfield snowy (PunyTerrain.snows_on), and on
 ## a ridge by the open ground its rim faces (the Ash's and the mire's keep
 ## their own).
 static func look_at(map: MapData, cell: Vector2i) -> String:
-	if PunyTerrain.snows_on(map.id, cell):
+	return _look(map.id, cell, map.regions.get(cell, ""), map.grid)
+
+
+## The same at `cell` of map `map_id` as its file has it (MapData
+## .tile_by_id): a map's pad standing the woods over the map beside it
+## (MapView._decor_ridge, PIX-659's review).
+static func look_by_id(map_id: String, cell: Vector2i) -> String:
+	var grid := {}
+	for step: Vector2i in [Vector2i.ZERO, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+		var tile := MapData.tile_by_id(map_id, cell + step)
+		if tile != "":
+			grid[cell + step] = tile
+	return _look(map_id, cell, MapData.region_by_id(map_id, cell), grid)
+
+
+static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictionary) -> String:
+	if PunyTerrain.snows_on(map_id, cell):
 		return "snowy"
-	var region: String = map.regions.get(cell, "")
 	if not REGION_LOOKS.has(region):
 		return ""
-	if map.grid.get(cell, "") == "mountain":
+	if grid.get(cell, "") == "mountain":
 		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-			if map.grid.get(cell + step, "mountain") in BARE_FACING:
+			if grid.get(cell + step, "mountain") in BARE_FACING:
 				return ""
 	return REGION_LOOKS[region]
 

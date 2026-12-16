@@ -94,7 +94,8 @@ float road_calm(vec2 p) {
 // than 0, in), on the plane's pixels, so the Reach drawn beside another map
 // wears just as it does under the hero.
 float road_worn(vec2 p) {
-	vec2 inside = min(p, map_pixels - p);
+	// The map's own size: its masks may be laid past its edges (mask_origin).
+	vec2 inside = min(p, map_pixels + 2.0 * mask_origin - p);
 	float away = min(inside.x, inside.y);
 	for (int i = 0; i < road_stills; i++) {
 		away = min(away, max(distance(p, road_still[i]) - CELL, 0.0));

@@ -269,6 +269,34 @@ static func masks_beside(map_id: String, image: Image, beside: Dictionary, size 
 	return out
 
 
+## A map's mask (`image`, a cell a pixel) with no map beside it, laid out
+## MASK_MARGIN cells past its edges as masks_beside lays it (MapView
+## .own_masks): its edge carried on, as the shader's clamped read of the
+## map's own had it, and the cells of `burnt` there (rock that burns as the
+## map's crowns read it, KeptGround.burnt_past) toned burnt rock (PIX-659's
+## review: from inside Blackiron the ridge's burnt cells lay as a lawn).
+static func masks_alone(image: Image, burnt := {}) -> Image:
+	var m := MASK_MARGIN
+	var size := image.get_size()
+	var out := Image.create(size.x + 2 * m, size.y + 2 * m, false, image.get_format())
+	out.blit_rect(image, Rect2i(Vector2i.ZERO, size), Vector2i(m, m))
+	for k in m:
+		out.blit_rect(image, Rect2i(0, 0, size.x, 1), Vector2i(m, k))
+		out.blit_rect(image, Rect2i(0, size.y - 1, size.x, 1), Vector2i(m, m + size.y + k))
+	var column := Rect2i(0, 0, 1, out.get_height())
+	var left := out.get_region(Rect2i(m, 0, 1, out.get_height()))
+	var right := out.get_region(Rect2i(m + size.x - 1, 0, 1, out.get_height()))
+	for k in m:
+		out.blit_rect(left, column, Vector2i(k, 0))
+		out.blit_rect(right, column, Vector2i(m + size.x + k, 0))
+	var tone := Color(PunyTerrain.TINTS["burnt_rock"], PunyTerrain.KIND_TONE)
+	var laid := Rect2i(Vector2i.ZERO, out.get_size())
+	for cell: Vector2i in burnt:
+		if laid.has_point(cell + Vector2i(m, m)):
+			out.set_pixelv(cell + Vector2i(m, m), tone)
+	return out
+
+
 ## The water of every map in `maps` (map id -> its water mask) laid out in
 ## the plane over the cells they cover together: {"image", "origin" (the
 ## plane cell at its first pixel)}, for the reflections.
