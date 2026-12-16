@@ -328,7 +328,7 @@ func _line(view: MapView, other: MapView) -> Dictionary:
 	var key := view.data.id + " to " + other.data.id
 	if not _stitches.has(key) or _stitches[key]["kept"] != view.kept:
 		var grids := {view.data.id: view.data.grid, other.data.id: other.data.grid}
-		var burnt := {view.data.id: view.kept.burnt, other.data.id: other.kept.burnt}
+		var burnt := {view.data.id: view.kept.burnt_read, other.data.id: other.kept.burnt_read}
 		_stitches[key] = {"kept": view.kept, "changes": Seam.stitch(view.data.id, other.data.id, grids, view.kept, MapView.EDGE_PAD, burnt)}
 	return _stitches[key]["changes"]
 
@@ -354,10 +354,12 @@ static func _touch(a: String, b: String) -> bool:
 func _lay(view: MapView, views: Array[MapView]) -> void:
 	var target := {}
 	var masks := {}
+	var burnt := {view.data.id: view.kept.burnt_read}
 	for other: MapView in views:
 		if other == view or not _touch(view.data.id, other.data.id):
 			continue
 		masks[other.data.id] = [other.kept.tint_image, other.kept.water_image, other.kept.crown_image]
+		burnt[other.data.id] = other.kept.burnt_read
 		var changes := Seam.crowns_over(view.data.id, other.data.id, _line(view, other), _line(other, view), other.kept)
 		for cell: Vector2i in changes:
 			# Where two lines meet, a corner gone stays gone.
@@ -375,7 +377,7 @@ func _lay(view: MapView, views: Array[MapView]) -> void:
 	if masks.is_empty():
 		view.own_masks()
 		return
-	var tint := Seam.masks_beside(view.data.id, view.kept.tint_image, _images(masks, 0))
+	var tint := Seam.masks_beside(view.data.id, view.kept.tint_image, _images(masks, 0), Vector2i.ZERO, burnt)
 	var water := Seam.masks_beside(view.data.id, view.kept.water_image, _images(masks, 1))
 	# The pines whiten under snow only (PIX-169), on both sides of a line
 	# alike: a map whose own keep their green reads its snowy neighbour's.

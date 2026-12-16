@@ -66,6 +66,10 @@ var patches := {}
 ## The rock by the ash that burns (AshLand.burnt, PIX-308): cell -> true.
 ## No pines crown it; dead trees stand on it (MapView).
 var burnt := {}
+## The same with, on the Reach's plane, the rock ACROSS cells past the map's
+## lines that burns as it reads it (AshLand.Burning.past, PIX-659): what its
+## pad's crowns and the lines (Seam) read.
+var burnt_read := {}
 ## The layers as the first visit filled them (TileMapLayer.tile_map_data).
 var ground_cells := PackedByteArray()
 var rim_cells := PackedByteArray()
@@ -186,7 +190,8 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	# Its line with the green bent and frayed, once it has spread (PIX-636).
 	slices.add_each("kept_burnt_fray", 1, func(_i: int) -> void:
 		burning.bend()
-		burning.fray())
+		burning.fray()
+		kept.burnt_read = burning.out.merged(burning.past))
 	slices.add_each("kept_terrain", cell_slices, func(i: int) -> void: kept._terrain_rows(i * ROWS_A_SLICE))
 	slices.add_each("kept_ring", ring_slices, func(i: int) -> void: kept._ring_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add_each("kept_crowned", ring_slices, func(i: int) -> void: kept._crowned_rows(i * ROWS_A_SLICE - kept._ring))
@@ -304,9 +309,9 @@ func _ring_rows(from: int) -> void:
 
 ## Whether the forest crowns each cell (PunyTerrain.forest_tiles: rock
 ## walled in by rock on all four sides, and not burnt), rows [from, from + ROWS_A_SLICE)
-## (from -_ring). On the plane the cells past the edge are what lies there;
-## off it the map's edge repeats, and a cell of the ring is crowned as the
-## edge cell nearest it is.
+## (from -_ring). On the plane the cells past the edge are what lies there,
+## burnt as the map reads them; off it the map's edge repeats, and a cell of
+## the ring is crowned as the edge cell nearest it is.
 func _crowned_rows(from: int) -> void:
 	var size := _data.size
 	for y in range(from, mini(from + ROWS_A_SLICE, size.y + _ring)):
@@ -314,10 +319,22 @@ func _crowned_rows(from: int) -> void:
 			var cell := Vector2i(x, y)
 			var own := x >= 0 and y >= 0 and x < size.x and y < size.y
 			var looked := cell if own or _plane else _clamped(cell)
-			# Burnt rock grows no pines (PIX-308); past the edge, as the
-			# edge's cell nearest it.
-			var burns := burnt.has(_clamped(cell))
+			# Burnt rock grows no pines (PIX-308). Past the edge on the plane
+			# as the burn read there, the ridge between two maps as the edge
+			# it takes after (PIX-659: the edge's cell copied straight out
+			# ruled a strip of pines down that ridge).
+			var burns := burnt.has(cell) if own else (_burns_past(cell) if _plane else burnt.has(_clamped(cell)))
 			_crowned[_index(cell)] = 1 if _walled_in(looked) and _crown_kept(looked) and not burns else 0
+
+
+## Whether the rock at `cell`, past the map's edge on the plane, burns as the
+## map reads it: the ridge between two maps (ReachPlane.between) as the edge
+## cell it takes after.
+func _burns_past(cell: Vector2i) -> bool:
+	var after := ReachPlane.between(_origin + cell)
+	if after.is_empty():
+		return burnt_read.has(cell)
+	return burnt_read.has(ReachPlane.origin(after["map"]) + after["cell"] - _origin)
 
 
 ## Whether the forest keeps its crown on walled-in rock `cell` (PunyTerrain

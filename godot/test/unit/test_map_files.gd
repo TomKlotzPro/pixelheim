@@ -204,7 +204,8 @@ func test_the_ridge_by_blackiron_and_the_rivers_head_run_no_ruled_line() -> void
 ## inside the Reach: the Mirefen's east rim, the Deepwood's west rim and
 ## Greyhold's west rim below its road, beside the Ash.
 ## PIX-654: and the south face of that band, Saltmere's own top rows seen
-## from inside Saltmere, steps up a row and back as its top does.
+## from inside Saltmere, steps up a row and back as its top does. PIX-659:
+## and the faces of the band between Greyhold and the Deepwood.
 func test_the_reachs_rims_run_no_ruled_line() -> void:
 	var reach := MapData.load_by_id("overworld")
 	assert_between(_longest_lip(reach, range(2, reach.size.x - 2), reach.size.y - 1, -1), 1, MARSH_EDGE, "the south rim's top")
@@ -218,6 +219,10 @@ func test_the_reachs_rims_run_no_ruled_line() -> void:
 	assert_between(_longest_face(deepwood, 0, 2, deepwood.size.y - 2, "mountain"), 1, MARSH_EDGE, "the Deepwood's west rim's edge")
 	var greyhold := MapData.load_by_id("greyhold")
 	assert_between(_longest_face(greyhold, 0, 30, greyhold.size.y - 2, "mountain"), 1, MARSH_EDGE, "Greyhold's west rim's edge below its road")
+	# PIX-659: the band of rock between Greyhold and the Deepwood, each map's
+	# rim and the ridge between them, east of the Ash's rim: its faces.
+	assert_between(_longest_lip(greyhold, range(2, greyhold.size.x - 2), greyhold.size.y - 1, -1), 1, MARSH_EDGE, "Greyhold's south face over the Deepwood")
+	assert_between(_longest_lip(deepwood, range(2, deepwood.size.x - 2), 0, 1), 1, MARSH_EDGE, "the Deepwood's north face under Greyhold")
 
 
 ## PIX-587: the river's west end, by the Mirefen, stopped on one straight

@@ -101,10 +101,10 @@ static func tile_at(cell: Vector2i, grids: Dictionary) -> String:
 ## corner inside the map near the line keeps its
 ## ground and has its crown worked out across the line. `grids`: map id ->
 ## its grid, for every map the line's corners touch (the ridge elsewhere);
-## `kept`: `map_id`'s KeptGround; `burnt`: map id -> its burnt rock
-## (KeptGround.burnt), which grows no pines on either side of the line
-## (PIX-308; PIX-332 found green pines along the Ash's lines). Only what
-## differs from the kept ground.
+## `kept`: `map_id`'s KeptGround; `burnt`: map id -> its burnt rock as it
+## reads it (KeptGround.burnt_read, `_burns`), which grows no pines on either
+## side of the line (PIX-308; PIX-332 found green pines along the Ash's
+## lines). Only what differs from the kept ground.
 static func stitch(map_id: String, other_id: String, grids: Dictionary, kept: KeptGround, pad: int, burnt := {}) -> Dictionary:
 	var out := {}
 	var origin := ReachPlane.origin(map_id)
@@ -189,14 +189,32 @@ static func crowns_over(map_id: String, other_id: String, changes: Dictionary, t
 
 
 ## Whether the rock at plane cell `cell` burns: as the map holding it has it
-## (`burnt`, map id -> its burnt rock); the ridge as `map_id`'s edge nearest
-## it, the way its own pad is crowned (KeptGround).
+## (`burnt`, map id -> its burnt rock as it reads it, past its lines too:
+## KeptGround.burnt_read), the ridge between two maps as the edge cell it
+## takes after (ReachPlane.between); a third map's rock where three meet,
+## or the ridge round the plane, as the map of `burnt` nearest it reads it
+## (the first by id of two as near). PIX-659: the ridge took `map_id`'s
+## edge cell nearest it, so the two maps either side of the ridge between
+## them each ruled their own edge's burn across it, and a third map's burnt
+## rock, not in `burnt`, was read as green: a strip of pines under the
+## Reach's dead trees where it meets Blackiron and the Mirefen.
 static func _burns(cell: Vector2i, map_id: String, burnt: Dictionary) -> bool:
 	var at := ReachPlane.at(cell)
 	if at.is_empty():
-		var last := ReachPlane.size_of(map_id) - Vector2i.ONE
-		at = {"map": map_id, "cell": (cell - ReachPlane.origin(map_id)).clamp(Vector2i.ZERO, last)}
-	return (burnt.get(at["map"], {}) as Dictionary).has(at["cell"])
+		at = ReachPlane.between(cell)
+	if not at.is_empty() and burnt.has(at["map"]):
+		return (burnt[at["map"]] as Dictionary).has(at["cell"])
+	var spot: Vector2i = cell if at.is_empty() else ReachPlane.origin(at["map"]) + (at["cell"] as Vector2i)
+	var by := map_id
+	var nearest := -1
+	var ids: Array = burnt.keys()
+	ids.sort()
+	for id: String in ids:
+		var away := ReachPlane.away(id, spot)
+		if nearest < 0 or away < nearest:
+			by = id
+			nearest = away
+	return (burnt.get(by, {}) as Dictionary).has(spot - ReachPlane.origin(by))
 
 
 ## What `cells` holds at the four cells round plane corner `corner`, top
@@ -218,8 +236,12 @@ static func _crown(corner: Vector2i, crowned: Dictionary, pick: int, air: int) -
 ## neighbours. Where no map lies is the ridge, untoned, dry: a region's tone
 ## fades at its edge as it does inside a map, the same on both sides of a
 ## line, and the sea's foam laps at the ridge's cliffs. `image` null: a map
-## of `size` with nothing in it (its pines never toned).
-static func masks_beside(map_id: String, image: Image, beside: Dictionary, size := Vector2i.ZERO) -> Image:
+## of `size` with nothing in it (its pines never toned). With `burnt` (map
+## id -> its burnt rock as read, `_burns`) the rock of the ridge between two
+## maps that burns is toned burnt rock, as a map's own (PIX-659: between
+## Blackiron and the Mirefen it lay green under the burn, a lawn ruled
+## along the row).
+static func masks_beside(map_id: String, image: Image, beside: Dictionary, size := Vector2i.ZERO, burnt := {}) -> Image:
 	var m := MASK_MARGIN
 	if image != null:
 		size = image.get_size()
@@ -233,6 +255,15 @@ static func masks_beside(map_id: String, image: Image, beside: Dictionary, size 
 		var rect := Rect2i(at, other.get_size()).intersection(Rect2i(Vector2i.ZERO, out.get_size()))
 		if rect.has_area():
 			out.blit_rect(other, Rect2i(rect.position - at, rect.size), rect.position)
+	if burnt.values().any(func(cells: Dictionary) -> bool: return not cells.is_empty()):
+		var first := ReachPlane.origin(map_id) - Vector2i(m, m)
+		var own := Rect2i(Vector2i(m, m), size)
+		var tone := Color(PunyTerrain.TINTS["burnt_rock"], PunyTerrain.KIND_TONE)
+		for y in out.get_height():
+			for x in out.get_width():
+				var cell := first + Vector2i(x, y)
+				if not own.has_point(Vector2i(x, y)) and not ReachPlane.between(cell).is_empty() and _burns(cell, map_id, burnt):
+					out.set_pixel(x, y, tone)
 	return out
 
 

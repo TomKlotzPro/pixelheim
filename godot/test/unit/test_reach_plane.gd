@@ -149,3 +149,37 @@ func test_a_cell_of_the_plane_is_one_map_s_or_the_ridge() -> void:
 	assert_eq(west["map"], "blackiron", "west of the Reach's road to the mines lie the mines")
 	assert_eq(ReachPlane.to_plane(west["map"], west["cell"]), Vector2i(-1, 20))
 	assert_eq(ReachPlane.at(Vector2i(-200, -200)), {}, "far out is ridge")
+
+
+## PIX-659: two maps lie a ridge apart, Greyhold two rows over the Deepwood,
+## Blackiron one over the Mirefen. No map holds it, so each map's pad drew
+## it, its own edge's burn copied straight across: a strip of pines ruled
+## down it in the ash. Each of its cells takes after one of the two maps,
+## the edge cell straight across, by turns of one to three cells along it.
+func test_the_ridge_between_two_maps_takes_after_each_by_turns() -> void:
+	var gaps := {}
+	for gap: Dictionary in ReachPlane.gaps():
+		gaps["%s over %s" % gap["maps"]] = gap["rect"]
+	assert_eq(gaps, {"greyhold over deepwood": Rect2i(96, 25, 60, 2), "blackiron over mirefen": Rect2i(-56, 26, 56, 1)}, "the ridges between two maps")
+	for gap: Dictionary in ReachPlane.gaps():
+		var rect: Rect2i = gap["rect"]
+		var took := {}
+		var turn := 0
+		var longest := 0
+		var last := ""
+		for x in range(rect.position.x, rect.end.x):
+			for y in range(rect.position.y, rect.end.y):
+				var cell := Vector2i(x, y)
+				assert_eq(ReachPlane.at(cell), {}, "no map holds %s" % cell)
+				var after := ReachPlane.between(cell)
+				var edge := ReachPlane.to_plane(after["map"], after["cell"])
+				assert_eq(edge, Vector2i(x, rect.position.y - 1 if after["map"] == gap["maps"][0] else rect.end.y), "%s takes after the edge straight across" % cell)
+				took[after["map"]] = true
+			var by: String = ReachPlane.between(Vector2i(x, rect.position.y))["map"]
+			turn = turn + 1 if by == last else 1
+			last = by
+			longest = maxi(longest, turn)
+		assert_eq(took.size(), 2, "%s: both maps" % [gap["maps"]])
+		assert_lte(longest, 3, "%s: by turns" % [gap["maps"]])
+	assert_eq(ReachPlane.between(Vector2i(48, 40)), {}, "a map's own cell")
+	assert_eq(ReachPlane.between(Vector2i(-58, 26)), {}, "the ridge round the plane, by the Mirefen past Blackiron's corner")

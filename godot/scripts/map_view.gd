@@ -103,6 +103,9 @@ var bare := {}
 var field := {}
 ## The woods' pieces by cell, as worked out this session (KeptGround.woods).
 var woods := {}
+## The cells by the ridge between two maps it stands the woods' trees over
+## (_decor_ridge, PIX-659), cell -> true: past its edges, or on them.
+var ridge_woods := {}
 var ground: Node2D
 var ground_tint: ShaderMaterial
 ## The same toning for what the wind moves (PIX-223): each tree and wheat
@@ -774,6 +777,7 @@ func _decor_units(slices: Slicer) -> void:
 	_layers["gates"].build(self, slices)
 	_layers["settlements"].build(self, slices)
 	slices.add_each("decor_field", ceili(data.size.y / float(DECOR_ROWS)), _field_rows)
+	slices.add("decor_ridge", _decor_ridge)
 
 
 ## The field decor of DECOR_ROWS rows from the `i`-th band down.
@@ -986,6 +990,50 @@ func _add_field_decor(cell: Vector2i) -> void:
 	else:
 		_add_decor_sprite(PunyTerrain.SHEET, PunyTerrain.region(choice), cell, absi(hash(cell)))
 		(actors.get_child(-1) as CanvasItem).material = decor_sway if choice in Scatter.SWAYS else decor_still
+
+
+## The woods' trees over the ridge between two maps (ReachPlane.gaps,
+## PIX-659), where it takes after this map (ReachPlane.between), and over
+## this map's own rock on the line beside it. No map's own, the ridge was
+## drawn by the pads as rock under the forest's one pine, and with each
+## map's rim a block of it six rows deep east of the Ash's rim. A forest's
+## trees stand over the pines as Woods grows them, by the cell's place in
+## the plane, in the look of this map's edge; none on rock that burns, nor
+## where the field stands something already.
+func _decor_ridge() -> void:
+	ridge_woods = {}
+	if kept == null or not ReachPlane.holds(data.id):
+		return
+	var origin := ReachPlane.origin(data.id)
+	var own := Rect2i(Vector2i.ZERO, data.size)
+	var drawn := own.grow(EDGE_PAD)
+	for gap: Dictionary in ReachPlane.gaps():
+		var ridge := Rect2i((gap["rect"] as Rect2i).position - origin, (gap["rect"] as Rect2i).size)
+		# The cells beside it, its ends' and its sides' (no corner).
+		var ends := ridge.grow_individual(1, 0, 1, 0)
+		var sides := ridge.grow_individual(0, 1, 0, 1)
+		var near := ridge.grow(1).intersection(drawn)
+		for y in range(near.position.y, near.end.y):
+			for x in range(near.position.x, near.end.x):
+				var cell := Vector2i(x, y)
+				# What it takes after: its own cell, or the edge across the ridge.
+				var after := cell
+				if ridge.has_point(cell):
+					var across := ReachPlane.between(origin + cell)
+					if String(across["map"]) != data.id:
+						continue
+					after = across["cell"] as Vector2i
+				elif not own.has_point(cell) or data.grid[cell] != "mountain" or not (ends.has_point(cell) or sides.has_point(cell)):
+					continue
+				if kept.burnt.has(after) or field.has(cell) or bare.has(cell):
+					continue
+				var choice := Woods.forest_choice(origin + cell, Scatter.SCATTER["forest"][1])
+				if choice < 0 or choice in Woods.UNDERGROWTH_FREE:
+					continue
+				var look := Woods.look_at(data, cell.clamp(Vector2i.ZERO, data.size - Vector2i.ONE))
+				for piece: Dictionary in Woods.pieces("mountain", origin + cell, choice, look):
+					_add_wood(piece, cell)
+				ridge_woods[cell] = true
 
 
 ## A tree, a bush or a rock of the woods (Woods.pieces), its foot where the

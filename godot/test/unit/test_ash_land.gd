@@ -81,9 +81,14 @@ func test_burnt_rock_is_toned_and_crowned_by_no_pines() -> void:
 			# A corner shared with green rock wears that rock's quarter of a
 			# crown (PIX-602: by its south line a few of Blackiron's cells
 			# stay green, cooled by the Mirefen's wet ground across it).
+			# Past its edge, the plane's rock burnt as Blackiron reads it, the
+			# ridge by the Mirefen as the edge it takes after (PIX-659).
 			var all_burnt := [Vector2i(-1, -1), Vector2i(0, -1), Vector2i.ZERO, Vector2i(-1, 0)].all(func(step: Vector2i) -> bool:
-				var beside := (corner + step).clamp(Vector2i.ZERO, data.size - Vector2i.ONE)
-				return data.grid[beside] != "mountain" or kept.burnt.has(beside))
+				var beside := corner + step
+				if Rect2i(Vector2i.ZERO, data.size).has_point(beside):
+					return data.grid[beside] != "mountain" or kept.burnt.has(beside)
+				var plane := ReachPlane.to_plane("blackiron", beside)
+				return ReachPlane.tile(plane) != "mountain" or Seam._burns(plane, "blackiron", {"blackiron": kept.burnt_read}))
 			if all_burnt:
 				assert_eq(kept.crown_at(corner), -1, "no pine over burnt rock at %s" % corner)
 	var reach := MapData.load_by_id("overworld")
@@ -182,6 +187,7 @@ func test_the_mines_and_the_mountain_road_breathe_the_ashs_air() -> void:
 
 ## What lies at each cell of the Reach's plane, as it's drawn: "ash", "green",
 ## burnt rock or green rock; anything else (a road, water, snow) is left out.
+## The ridge between two maps as the edge it takes after (PIX-659).
 func _plane_ground() -> Dictionary:
 	var kinds := {}
 	for map_id: String in ReachPlane.maps():
@@ -197,6 +203,12 @@ func _plane_ground() -> Dictionary:
 				kinds[plane] = "ash"
 			elif tile in ["grass", "flowers", "forest"] and tone == "":
 				kinds[plane] = "green"
+	for gap: Dictionary in ReachPlane.gaps():
+		var rect: Rect2i = gap["rect"]
+		for y in range(rect.position.y, rect.end.y):
+			for x in range(rect.position.x, rect.end.x):
+				var after := ReachPlane.between(Vector2i(x, y))
+				kinds[Vector2i(x, y)] = kinds.get(ReachPlane.to_plane(after["map"], after["cell"]), "")
 	return kinds
 
 
@@ -225,7 +237,9 @@ func _longest_run(kinds: Dictionary, a: String, b: String) -> int:
 ## burnt rock, its west side ruled down six rows: the gate's door cools the
 ## rock round it, and the hold-back wanders a line where two fronts meet,
 ## not round one door. Burnt and green rock meet on three cells straight at
-## the most, as a meadow patch's side (AshLand.fray).
+## the most, as a meadow patch's side (AshLand.fray); PIX-659: over the ridge
+## between Blackiron and the Mirefen too, which each copied its own edge's
+## burn across, a green strip ruled in the ash.
 func test_the_ash_meets_the_green_land_on_no_straight_line() -> void:
 	var kinds := _plane_ground()
 	assert_lte(_longest_run(kinds, "ash", "green"), LONGEST_EDGE, "the ash's edge wanders")

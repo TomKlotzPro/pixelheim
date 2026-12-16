@@ -224,3 +224,43 @@ func test_the_snow_ends_on_no_ruled_line() -> void:
 				runs += str(reach)
 			assert_lte(longest, 3, "%s, %s: the white's edge runs straight %d cells (%s)" % [id, "by column" if across else "by row", longest, runs])
 
+
+## PIX-659: east of the Ash's rim the ridge between Greyhold and the
+## Deepwood, two rows no map holds, with each map's rim beside it, was six
+## rows of rock under the forest's one pine, a block of it repeated in a
+## grid. The woods stand over it as a forest grows them: each cell of that
+## ridge drawn by the one map it takes after, over most of it, on its own
+## rock on the line too; and none on rock that burns, by Blackiron.
+func test_the_ridge_between_two_maps_grows_the_woods() -> void:
+	var planted := {}
+	for map_id: String in ["greyhold", "deepwood", "blackiron", "mirefen"]:
+		var root := Node2D.new()
+		add_child_autofree(root)
+		var standing := Node2D.new()
+		root.add_child(standing)
+		var map := MapData.load_by_id(map_id)
+		var view := MapView.new(map, standing)
+		view.plan(map.spawn)
+		view.build(root)
+		for cell: Vector2i in view.ridge_woods:
+			var plane := ReachPlane.to_plane(map_id, cell)
+			assert_false(planted.has(plane), "%s: one map draws the woods at %s" % [map_id, plane])
+			planted[plane] = map_id
+			var after := ReachPlane.between(plane)
+			if after.is_empty():
+				assert_eq(map.grid.get(cell, ""), "mountain", "%s: its own rock on the line at %s" % [map_id, cell])
+				assert_false(view.kept.burnt.has(cell), "%s: no tree on burnt rock at %s" % [map_id, cell])
+			else:
+				assert_eq(after["map"], map_id, "%s: the map it takes after draws %s" % [map_id, plane])
+				assert_false(view.kept.burnt.has(after["cell"]), "%s: no tree on burnt ridge at %s" % [map_id, plane])
+	for gap: Dictionary in ReachPlane.gaps():
+		var rect: Rect2i = gap["rect"]
+		var grown := 0
+		for y in range(rect.position.y, rect.end.y):
+			for x in range(rect.position.x, rect.end.x):
+				grown += int(planted.has(Vector2i(x, y)))
+		if gap["maps"][0] == "greyhold":
+			assert_gt(grown, rect.get_area() / 2, "most of the ridge between Greyhold and the Deepwood is wooded (%d of %d)" % [grown, rect.get_area()])
+		else:
+			assert_gt(grown, 0, "the green of the ridge by the Mirefen is wooded too")
+

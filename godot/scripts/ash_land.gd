@@ -11,7 +11,8 @@ class_name AshLand
 ##   burn of the open ground nearest it, through the rock, so an outcrop in
 ##   the ash and the ridge along it burn and a ridge by green land doesn't.
 ##   On the Reach's plane the burn is read ACROSS cells past the map's lines
-##   too (PIX-602), so it crosses a line as it crosses the rock inside a map.
+##   too (PIX-602), so it crosses a line as it crosses the rock inside a map,
+##   and kept there (`past`, PIX-659) for the pad's crowns and the lines.
 ##   Its line with the green rock bends and runs straight for STRAIGHT cells
 ##   at the most (`Burning.bend`, `fray`, PIX-636). Burnt rock is toned as burnt rock (PunyTerrain.TINTS), no pines crown
 ##   it (KeptGround) and dead trees stand on it in place of the pines the
@@ -108,6 +109,10 @@ static func burnt(grid: Dictionary, size: Vector2i, regions: Dictionary, map_id 
 class Burning:
 	extends RefCounted
 	var out := {}
+	## The rock past the map's lines that burns as this map reads it, in its
+	## own cells (PIX-659): its pad's crowns and the lines' read it there,
+	## where each map copied its nearest edge cell straight out.
+	var past := {}
 	var _grid: Dictionary
 	var _size: Vector2i
 	var _regions: Dictionary
@@ -217,6 +222,8 @@ class Burning:
 			var inside := _inside(cell)
 			if hot and (inside or _own(cell)):
 				out[cell] = true
+			elif hot:
+				past[cell] = true
 			for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
 				var next := cell + side
 				if _burn.has(next):

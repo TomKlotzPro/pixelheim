@@ -250,7 +250,7 @@ func test_the_pines_run_on_over_every_line() -> void:
 	for map_id: String in ReachPlane.maps():
 		grids[map_id] = _map(map_id).grid
 		kept[map_id] = KeptGround.of(_map(map_id), _map(map_id).grid, MapView.EDGE_PAD)
-		burnt[map_id] = (kept[map_id] as KeptGround).burnt
+		burnt[map_id] = (kept[map_id] as KeptGround).burnt_read
 	var lines := {}
 	for map_id: String in ReachPlane.maps():
 		for other: String in ReachPlane.maps():
@@ -291,7 +291,7 @@ func test_burnt_rock_grows_no_pines_along_a_line() -> void:
 	var kept := {}
 	for map_id: String in grids:
 		kept[map_id] = KeptGround.of(_map(map_id), _map(map_id).grid, MapView.EDGE_PAD)
-		burnt[map_id] = (kept[map_id] as KeptGround).burnt
+		burnt[map_id] = (kept[map_id] as KeptGround).burnt_read
 	for line: Array in [["overworld", "blackiron"], ["blackiron", "overworld"]]:
 		var map_id: String = line[0]
 		var origin := ReachPlane.origin(map_id)
@@ -307,6 +307,76 @@ func test_burnt_rock_grows_no_pines_along_a_line() -> void:
 		var unburnt := Seam.stitch(map_id, line[1], grids, kept[map_id], MapView.EDGE_PAD)
 		assert_gt(in_burnt.call(unburnt), 0, "%s: the rock burns along the line, walled in" % map_id)
 		assert_eq(in_burnt.call(Seam.stitch(map_id, line[1], grids, kept[map_id], MapView.EDGE_PAD, burnt)), 0, "%s: and grows no pines there" % map_id)
+
+
+## Every map's kept ground and its burn as it reads it (KeptGround.burnt_read).
+func _kept_and_read() -> Array[Dictionary]:
+	var kept := {}
+	var reads := {}
+	for map_id: String in ReachPlane.maps():
+		kept[map_id] = KeptGround.of(_map(map_id), _map(map_id).grid, MapView.EDGE_PAD)
+		reads[map_id] = (kept[map_id] as KeptGround).burnt_read
+	return [kept, reads]
+
+
+## PIX-659: where the Reach meets Blackiron and the Mirefen, a line of two of
+## them read the third's burnt rock as green and crowned it, a strip of pines
+## one wide with the Reach's dead trees drawn across it (overworld 0,26). Each
+## line stitched as Neighbours stitches it, with its two maps' burn, crowns
+## no corner whose four cells all burn as the map holding each has them (the
+## ridge between two maps as the edge it takes after), anywhere on the plane.
+func test_no_line_crowns_rock_that_burns_where_three_maps_meet() -> void:
+	var both := _kept_and_read()
+	var kept: Dictionary = both[0]
+	var reads: Dictionary = both[1]
+	var crowned := 0
+	for map_id: String in ReachPlane.maps():
+		for other: String in ReachPlane.maps():
+			if other == map_id or not ReachPlane.rect_of(map_id).grow(MapView.EDGE_PAD + 2).intersects(ReachPlane.rect_of(other)):
+				continue
+			var grids := {map_id: _map(map_id).grid, other: _map(other).grid}
+			var changes := Seam.stitch(map_id, other, grids, kept[map_id], MapView.EDGE_PAD, {map_id: reads[map_id], other: reads[other]})
+			var origin := ReachPlane.origin(map_id)
+			for corner: Vector2i in changes:
+				if changes[corner][1] < 0:
+					continue
+				crowned += 1
+				var four: Array[Vector2i] = [corner + Vector2i(-1, -1), corner + Vector2i(0, -1), corner, corner + Vector2i(-1, 0)]
+				assert_false(four.all(func(cell: Vector2i) -> bool: return Seam._burns(origin + cell, map_id, reads)), "%s beside %s crowns burnt rock at %s" % [map_id, other, origin + corner])
+	assert_gt(crowned, 10, "the lines crown their pines")
+
+
+## PIX-659: the ridge between two maps lay untoned, Shade's green, under the
+## burn between Blackiron and the Mirefen, a lawn ruled along its row beside
+## the burnt farmstead. Laid with the maps' burn, its rock that burns is
+## toned burnt rock, as the edge it takes after; the rest stays untoned.
+func test_the_ridge_between_two_maps_is_toned_as_it_burns() -> void:
+	var both := _kept_and_read()
+	var kept: Dictionary = both[0]
+	var reads: Dictionary = both[1]
+	var beside := {}
+	for map_id: String in ["blackiron", "mirefen"]:
+		beside[map_id] = (kept[map_id] as KeptGround).tint_image
+	var reach: KeptGround = kept["overworld"]
+	var plain := Seam.masks_beside("overworld", reach.tint_image, beside)
+	var laid := Seam.masks_beside("overworld", reach.tint_image, beside, Vector2i.ZERO, {"overworld": reads["overworld"], "blackiron": reads["blackiron"], "mirefen": reads["mirefen"]})
+	var first := ReachPlane.origin("overworld") - Vector2i.ONE * Seam.MASK_MARGIN
+	# The tone as a mask's pixel holds it.
+	var pixel := Image.create(1, 1, false, laid.get_format())
+	pixel.set_pixel(0, 0, Color(PunyTerrain.TINTS["burnt_rock"], PunyTerrain.KIND_TONE))
+	var tone := pixel.get_pixel(0, 0).to_rgba32()
+	var toned := 0
+	var left := 0
+	for x in range(-Seam.MASK_MARGIN, 0):
+		var cell := Vector2i(x, 26)
+		var after := ReachPlane.between(cell)
+		var burns := (kept[after["map"]] as KeptGround).burnt.has(after["cell"])
+		assert_eq(plain.get_pixelv(cell - first), Color(0, 0, 0, 0), "%s untoned laid with no burn" % cell)
+		assert_eq(laid.get_pixelv(cell - first).to_rgba32(), tone if burns else 0, "%s toned as %s %s" % [cell, after["map"], after["cell"]])
+		toned += int(burns)
+		left += int(not burns)
+	assert_gt(toned, 0, "burnt ridge by the farmstead")
+	assert_gt(left, 0, "and green")
 
 
 ## Every road out of a map is a way through (PIX-332, Tom: "difficile de
