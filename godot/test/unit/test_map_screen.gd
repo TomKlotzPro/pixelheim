@@ -560,6 +560,34 @@ func test_the_legend_names_hessas_shrine() -> void:
 	assert_does_not_have(words, "Forgetting")
 
 
+## PIX-658: the grudge's lair was one more plain Lair square among the
+## hunts'. It is framed in its own colour and named in the legend, and round
+## the legend's gold when both keep one pack (a fall to Old Biscuit's goblins).
+func test_the_grudges_lair_is_framed_apart_and_named() -> void:
+	var grudges := GameState.world.grudges.duplicate(true)
+	var fall := GameState.world.legend.duplicate()
+	GameState.world.legend = {"fell": -1, "slain": "old_biscuit", "next": "old_biscuit"}
+	for spawn: String in ["forest_1", "forest_2"]:
+		GameState.world.grudges = [{"spawn": spawn, "kind": "goblin", "name": "Nigel", "gold": 20}]
+		var opened := _open("overworld")
+		await wait_process_frames(2)
+		var screen: MapScreen = opened[0]
+		var painting := screen.painting
+		var shared := spawn == "forest_2"
+		assert_does_not_have(painting.lairs(), painting.grudge_lair(), "%s: not a plain lair" % spawn)
+		assert_eq(painting.grudge_lair() == painting.legend_lair(), shared, "%s: the legend's pack" % spawn)
+		var frames: Array = painting.framed_lairs().map(func(framed: Dictionary) -> Array: return [framed["frame"], framed["color"]])
+		var grudge_frame := MapScreen.Painting.LAIR_FRAME * (2.0 if shared else 1.0)
+		assert_eq(frames, [[grudge_frame, MapScreen.Painting.GRUDGE], [MapScreen.Painting.LAIR_FRAME, UiStyle.GOLD]], "%s: the grudge's frame first, round the legend's on one pack" % spawn)
+		var words: Array = screen.legend.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
+		assert_has(words, "Nigel the goblin", "%s: the grudge's row" % spawn)
+		assert_has(words, "Old Biscuit", "%s: the legend's" % spawn)
+		screen.close()
+		await wait_process_frames(1)
+	GameState.world.grudges = grudges
+	GameState.world.legend = fall
+
+
 ## PIX-601: the goal's way off the Ashenreach's page, on its last row,
 ## stood half under the frame. A diamond stands whole on the page, its dark
 ## rim too, wherever its cell.

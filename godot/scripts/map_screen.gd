@@ -462,7 +462,11 @@ func _fill_legend(home: bool) -> void:
 		marks.append([Painting.CLOSED, "Not yet open"])
 	if not painting.lairs().is_empty():
 		marks.append([Painting.LAIR, "Lair"])
-	# The week's legend's lair (PIX-647), framed, under the legend's name.
+	# The lair of the one keeping the hero's gold (PIX-658), framed, under
+	# its name and kind, as the waking line said it; then the week's
+	# legend's (PIX-647), under the legend's name.
+	if painting.grudge_lair() != Bearing.NOWHERE:
+		marks.append([Painting.LAIR, Grudge.called(GameState.spoils.grudge()), Swatch.GRUDGE])
 	if painting.legend_lair() != Bearing.NOWHERE:
 		marks.append([Painting.LAIR, GameState.spoils.legend()["name"], Swatch.LEGEND])
 	# The post roads carried along (PIX-322), in gold.
@@ -536,6 +540,8 @@ class Swatch extends Control:
 	const ROAD := "road"
 	## The legend's lair (PIX-647): the lair's square in its gold frame.
 	const LEGEND := "legend"
+	## The grudge's lair (PIX-658): the lair's square in its own frame.
+	const GRUDGE := "grudge"
 	var shape := FILLED
 
 	func _init(kind := FILLED) -> void:
@@ -553,8 +559,9 @@ class Swatch extends Control:
 			draw_colored_polygon(Painting._points(at, 7.0), Color(UiStyle.NIGHT, 0.55))
 			draw_colored_polygon(Painting._points(at, 5.0), Painting.POST)
 			return
-		if shape == LEGEND:
-			for band: Array in [[8.0, UiStyle.NIGHT], [7.0, UiStyle.GOLD], [5.0, UiStyle.NIGHT], [4.0, Painting.LAIR]]:
+		if shape == LEGEND or shape == GRUDGE:
+			var rim := UiStyle.GOLD if shape == LEGEND else Painting.GRUDGE
+			for band: Array in [[8.0, UiStyle.NIGHT], [7.0, rim], [5.0, UiStyle.NIGHT], [4.0, Painting.LAIR]]:
 				draw_rect(Rect2(at - Vector2.ONE * band[0], Vector2.ONE * band[0] * 2.0), band[1])
 			return
 		draw_colored_polygon(Painting._points(at, 8.0), UiStyle.NIGHT)
@@ -565,9 +572,13 @@ class Swatch extends Control:
 
 class Painting extends Control:
 	const LAIR := Color("c071ff")
-	## How much wider than a marker the legend's lair's gold frame is
-	## (PIX-647): a dark line, two pixels of gold, the rim.
-	const LEGEND_FRAME := 8.0
+	## How much wider than a marker a framed lair is (PIX-647): a dark line,
+	## two pixels of its frame's colour, the rim.
+	const LAIR_FRAME := 8.0
+	## The frame round the grudge's lair (PIX-658: one more plain Lair among
+	## the hunts'), the house's rubric red for a grudge: neither the legend's
+	## gold nor any lair's purple.
+	const GRUDGE := UiStyle.LAMP
 	const QUEST := Color("5fdc7a")
 	## Where the hero is headed (PIX-240): the quest marks' gold.
 	const GOAL := Color("f2c14e")
@@ -719,24 +730,46 @@ class Painting extends Control:
 	## page's maps, each on the page.
 	func lairs() -> Array[Vector2i]:
 		var out: Array[Vector2i] = []
-		# And where the one that keeps the hero's gold lives (PIX-622).
-		var home := Grudge.home(GameState.spoils.grudge())
 		for sheet: Dictionary in _on_page():
 			for entry in Hunts.living_on(sheet["id"], GameState.questing.board_floors(), GameState.progression.hunted):
 				out.append(Hunts.lair(entry) + sheet["at"])
-			if home.get("mapId", "") == sheet["id"]:
-				out.append(Vector2i(home["x"], home["y"]) + sheet["at"])
 		return out
 
 	## The week's legend's lair on the page (PIX-641), or NOWHERE: framed in
 	## gold and named in the legend (PIX-647: among the hunts' lairs, all one
 	## purple square, the one the board had just named couldn't be told).
 	func legend_lair() -> Vector2i:
-		var home := Grudge.home(GameState.spoils.legend())
+		return _home_of(GameState.spoils.legend())
+
+	## Where the one that keeps the hero's gold lives (PIX-622) on the page,
+	## or NOWHERE: framed in red and named in the legend (PIX-658).
+	func grudge_lair() -> Vector2i:
+		return _home_of(GameState.spoils.grudge())
+
+	## `entry`'s pack's home (Grudge.home) on the page, or NOWHERE.
+	func _home_of(entry: Dictionary) -> Vector2i:
+		var home := Grudge.home(entry)
 		for sheet: Dictionary in _on_page():
 			if home.get("mapId", "") == sheet["id"]:
 				return Vector2i(home["x"], home["y"]) + sheet["at"]
 		return Bearing.NOWHERE
+
+	## The framed lairs, drawn in this order: [{cell, frame (px wider than
+	## a marker), color}]. The grudge's frame goes round the legend's when
+	## both keep one pack (a fall to the legend's pack-mate).
+	func framed_lairs() -> Array[Dictionary]:
+		var out: Array[Dictionary] = []
+		var grudge := grudge_lair()
+		var legend := legend_lair()
+		if grudge != Bearing.NOWHERE:
+			out.append({"cell": grudge, "frame": LAIR_FRAME * (2.0 if grudge == legend else 1.0), "color": GRUDGE})
+		if legend != Bearing.NOWHERE:
+			out.append({"cell": legend, "frame": LAIR_FRAME, "color": UiStyle.GOLD})
+		return out
+
+	## The box a framed lair covers, its dark line and all.
+	func _framed_box(framed: Dictionary) -> Rect2:
+		return Rect2(_center(framed["cell"]), Vector2.ZERO).grow(floorf((_mark() + float(framed["frame"])) / 2.0) + 2.0)
 
 	## The gates the story keeps shut on this page (PIX-254), once the
 	## ground they stand on has been seen: each marked and named where it
@@ -805,9 +838,8 @@ class Painting extends Control:
 		var boxes: Array[Rect2] = []
 		for cell in marked:
 			boxes.append(Rect2(_center(cell), Vector2.ZERO).grow(floorf(mark / 2.0) + 2.0))
-		var legend := legend_lair()
-		if legend != Bearing.NOWHERE:
-			boxes.append(Rect2(_center(legend), Vector2.ZERO).grow(floorf((mark + LEGEND_FRAME) / 2.0) + 2.0))
+		for framed: Dictionary in framed_lairs():
+			boxes.append(_framed_box(framed))
 		var goal := goal_cell()
 		if goal != Bearing.NOWHERE:
 			boxes.append(Rect2(_diamond_at(goal, mark + 6.0), Vector2.ZERO).grow(floorf((mark + 6.0) / 2.0) + 3.0))
@@ -937,11 +969,16 @@ class Painting extends Control:
 			lines.add_child(UiStyle.label(region, 12, UiStyle.FADED))
 		add_child(tag)
 		tag.reset_size()
-		# Clear of the ring at its widest, dark line and all, and of the hero's mark.
+		# Clear of the ring at its widest, dark line and all, of the hero's
+		# mark and of the framed lairs (PIX-658).
 		var widest := Waypoints.ring_half(_mark(), Waypoints.PULSE_PX) + 2.0
-		var hero := Rect2(_center(hero_cell()), Vector2.ZERO).grow(floorf(_mark() / 2.0) + 2.0) if home else Rect2()
+		var avoid: Array[Rect2] = []
+		if home:
+			avoid.append(Rect2(_center(hero_cell()), Vector2.ZERO).grow(floorf(_mark() / 2.0) + 2.0))
+		for framed: Dictionary in framed_lairs():
+			avoid.append(_framed_box(framed))
 		tag.position = Waypoints.tag_at(
-			_center(destination_cell()).floor(), widest, tag.get_combined_minimum_size(), custom_minimum_size, hero
+			_center(destination_cell()).floor(), widest, tag.get_combined_minimum_size(), custom_minimum_size, avoid
 		)
 
 	## The map `map_id` drawn on the page.
@@ -974,13 +1011,15 @@ class Painting extends Control:
 		# The lairs of the named monsters the board has posted (PIX-156).
 		for lair: Vector2i in lairs():
 			_marker(_center(lair), mark, LAIR)
-		# The week's legend's, its lair's square in a gold frame (PIX-647).
-		var legend := legend_lair()
-		if legend != Bearing.NOWHERE:
-			var framed := Waypoints.marker_squares(_center(legend), mark + LEGEND_FRAME, _shown)
-			draw_rect(framed[0], UiStyle.NIGHT)
-			draw_rect(framed[1], UiStyle.GOLD)
-			_marker(_center(legend), mark, LAIR)
+		# The grudge's and the week's legend's, its lair's square in a frame
+		# of its own (PIX-658, PIX-647).
+		for framed: Dictionary in framed_lairs():
+			var at := _center(framed["cell"])
+			var color: Color = framed["color"]
+			var squares := Waypoints.marker_squares(at, mark + float(framed["frame"]), _shown)
+			draw_rect(squares[0], UiStyle.NIGHT)
+			draw_rect(squares[1], color)
+			_marker(at, mark, LAIR)
 		# Who the satchel's post is for (PIX-320), faintly: under every
 		# other mark, and never as loud as the story's gold.
 		for cell: Vector2i in post_cells():
