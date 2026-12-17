@@ -249,7 +249,10 @@ func test_the_snow_ends_on_no_ruled_line() -> void:
 ## PIX-661: short under burnt rock, the bent line through the ridge between
 ## Blackiron and the Mirefen stood most of its wood one tree a cell, the
 ## crowns' pines in columns between them: short only right under a dead
-## tree; and the ridge's trees stand where its own rock doesn't burn.
+## tree; and the ridge's trees stand where its own rock doesn't burn. Its
+## review: a tall crown two rows south of a dead tree still hid half its
+## foot, so within two rows they're short (two of them but right under it),
+## and no tall crown covers a pixel of any dead tree's foot.
 func test_the_ridge_between_two_maps_grows_the_woods() -> void:
 	var planted := {}
 	var tallest := {}
@@ -278,9 +281,9 @@ func test_the_ridge_between_two_maps_grows_the_woods() -> void:
 			for piece: Dictionary in view.ridge_woods[cell]:
 				tallest[plane] = maxf(tallest.get(plane, 0.0), (piece["rect"] as Rect2).size.y)
 				trees += int(piece["tall"])
-			var short := MapView.NORTH.any(func(step: Vector2i) -> bool: return snags.has(plane + step))
-			short_ones += int(short)
-			assert_eq(trees, 1 if short else 2, "%s: %s trees at %s" % [map_id, "one, short," if short else "two", plane])
+			var lone := MapView.NORTH.any(func(step: Vector2i) -> bool: return step.y == -1 and snags.has(plane + step))
+			short_ones += int(lone)
+			assert_eq(trees, 1 if lone else 2, "%s: %s trees at %s" % [map_id, "one, short," if lone else "two", plane])
 			assert_false(view.kept.burnt_read.has(cell), "%s: no tree on burnt rock at %s" % [map_id, plane])
 			var after := ReachPlane.between(plane)
 			if after.is_empty():
@@ -357,6 +360,9 @@ func test_the_ridge_between_two_maps_grows_the_woods() -> void:
 		var trees := _band_trees(views[map_id])
 		assert_eq(trees[0], 0, "%s: no green rock bare round the ridge by the farmstead (%s)" % [map_id, trees])
 		assert_gt(trees[2], trees[1], "%s: two trees on most of it (%s)" % [map_id, trees])
+	# PIX-661's review: short only one row under a dead tree, a tall crown
+	# two rows south hid half its foot. Read in pixels, not by NORTH.
+	assert_eq(_hidden_feet(views), [] as Array[String], "no tall crown in front of a dead tree's foot")
 
 
 ## How many green rock cells round the ridge between `view`'s map and the
@@ -384,3 +390,64 @@ func _band_trees(view: MapView) -> Array[int]:
 				counts[mini(pieces.filter(func(piece: Dictionary) -> bool: return piece.get("tall", false)).size(), 2)] += 1
 	return counts
 
+
+## The dead trees whose foot (their bottom six rows of opaque pixels) a woods
+## piece taller than its cell, drawn in front of it, covers in part, as each
+## of `views` draws them, in the plane: "<map> <cell> by <cell>".
+static func _hidden_feet(views: Dictionary) -> Array[String]:
+	var crowns := {}
+	var snags: Array[Sprite2D] = []
+	for map_id: String in views:
+		var view: MapView = views[map_id]
+		var looks := {}
+		for snag: int in view.snags.values():
+			looks[AshArt.texture("snag_%d" % snag)] = true
+		for node: Node in view.actors.get_children():
+			var sprite := node as Sprite2D
+			if sprite == null or sprite.texture == null:
+				continue
+			sprite.set_meta("map", map_id)
+			if looks.has(sprite.texture):
+				snags.append(sprite)
+			elif sprite.has_meta("tall") and sprite.texture.get_height() > MapView.TILE:
+				(crowns.get_or_add(_plane_cell(sprite), []) as Array).append(sprite)
+	var out: Array[String] = []
+	for snag: Sprite2D in snags:
+		var at := _plane_cell(snag)
+		var foot := _opaque(snag)
+		var bottom: int = foot.reduce(func(low: int, px: Vector2i) -> int: return maxi(low, px.y), foot[0].y)
+		foot = foot.filter(func(px: Vector2i) -> bool: return px.y > bottom - 6)
+		# A crown 32 px high reaches two rows up, its foot strays a cell.
+		for y in range(0, 4):
+			for x in range(-2, 3):
+				for crown: Sprite2D in crowns.get(at + Vector2i(x, y), []):
+					if _plane_y(crown) <= _plane_y(snag):
+						continue
+					var leaves := {}
+					for px: Vector2i in _opaque(crown):
+						leaves[px] = true
+					if foot.any(func(px: Vector2i) -> bool: return leaves.has(px)):
+						out.append("%s %s by %s" % [snag.get_meta("map"), at, _plane_cell(crown)])
+	return out
+
+
+static func _plane_y(sprite: Sprite2D) -> float:
+	return sprite.position.y + ReachPlane.origin(sprite.get_meta("map")).y * MapView.TILE
+
+
+static func _plane_cell(sprite: Sprite2D) -> Vector2i:
+	return Vector2i((sprite.position / MapView.TILE).floor()) + ReachPlane.origin(sprite.get_meta("map"))
+
+
+## `sprite`'s opaque pixels, in the plane's pixels.
+static func _opaque(sprite: Sprite2D) -> Array[Vector2i]:
+	var image := sprite.texture.get_image()
+	if image.is_compressed():
+		image.decompress()
+	var corner := Vector2i(sprite.position + sprite.offset - sprite.texture.get_size() / 2.0) + ReachPlane.origin(sprite.get_meta("map")) * MapView.TILE
+	var out: Array[Vector2i] = []
+	for y in image.get_height():
+		for x in image.get_width():
+			if image.get_pixel(x, y).a > 0.5:
+				out.append(corner + Vector2i(image.get_width() - 1 - x if sprite.flip_h else x, y))
+	return out
