@@ -82,7 +82,7 @@ func test_burnt_rock_is_toned_and_crowned_by_no_pines() -> void:
 			# crown (PIX-602: by its south line a few of Blackiron's cells
 			# stay green, cooled by the Mirefen's wet ground across it).
 			# Past its edge, the plane's rock burnt as Blackiron reads it, the
-			# ridge by the Mirefen as the edge it takes after (PIX-659).
+			# ridge by the Mirefen as the map it takes after reads it (PIX-659, PIX-661).
 			var all_burnt := [Vector2i(-1, -1), Vector2i(0, -1), Vector2i.ZERO, Vector2i(-1, 0)].all(func(step: Vector2i) -> bool:
 				var beside := corner + step
 				if Rect2i(Vector2i.ZERO, data.size).has_point(beside):
@@ -185,20 +185,38 @@ func test_the_mines_and_the_mountain_road_breathe_the_ashs_air() -> void:
 	assert_false(Weather.rains_in(mines, "ash"), "no shower over the Ash's heat")
 
 
+## The rock map `map_id` burns as it reads it, its own and past its lines
+## (KeptGround.burnt_read), in plane cells.
+func _read(map_id: String) -> Dictionary:
+	var map := MapData.load_by_id(map_id)
+	var burning := AshLand.Burning.new(map.grid, map.size, map.regions, map_id)
+	burning.rows(-burning.across, map.size.y + burning.across)
+	while not burning.spread(AshLand.SPREAD_A_SLICE):
+		pass
+	burning.bend()
+	burning.fray()
+	var read := {}
+	for cell: Vector2i in burning.out.merged(burning.past):
+		read[cell + ReachPlane.origin(map_id)] = true
+	return read
+
+
 ## What lies at each cell of the Reach's plane, as it's drawn: "ash", "green",
 ## burnt rock or green rock; anything else (a road, water, snow) is left out.
-## The ridge between two maps as the edge it takes after (PIX-659).
+## The ridge between two maps as the map it takes after reads it (PIX-659,
+## PIX-661).
 func _plane_ground() -> Dictionary:
 	var kinds := {}
+	var reads := {}
 	for map_id: String in ReachPlane.maps():
 		var map := MapData.load_by_id(map_id)
-		var burnt := AshLand.burnt(map.grid, map.size, map.regions, map_id)
+		reads[map_id] = _read(map_id)
 		for cell: Vector2i in map.grid:
 			var tile: String = map.grid[cell]
 			var tone := PunyTerrain.toned_as(tile, map.regions.get(cell, ""))
 			var plane: Vector2i = cell + ReachPlane.origin(map_id)
 			if tile == "mountain" and tone == "":
-				kinds[plane] = "burnt" if burnt.has(cell) else "rock"
+				kinds[plane] = "burnt" if (reads[map_id] as Dictionary).has(plane) else "rock"
 			elif tile != "mountain" and tone == "ash":
 				kinds[plane] = "ash"
 			elif tile in ["grass", "flowers", "forest"] and tone == "":
@@ -208,7 +226,7 @@ func _plane_ground() -> Dictionary:
 		for y in range(rect.position.y, rect.end.y):
 			for x in range(rect.position.x, rect.end.x):
 				var after := ReachPlane.between(Vector2i(x, y))
-				kinds[Vector2i(x, y)] = kinds.get(ReachPlane.to_plane(after["map"], after["cell"]), "")
+				kinds[Vector2i(x, y)] = "burnt" if (reads[after["map"]] as Dictionary).has(Vector2i(x, y)) else "rock"
 	return kinds
 
 
@@ -272,31 +290,72 @@ func test_the_green_round_a_door_in_burnt_rock_is_frayed() -> void:
 ## green and grew two flat lime lawns by the mountain's gatehouse (green
 ## rock no pine stands on). On every map of the plane, each cell they turn
 ## has rock on all four sides (a ridge by green land doesn't burn), and
-## each cell they turn green is crowned by a pine (KeptGround's crown).
+## each cell they turn green is crowned by a pine (KeptGround's crown). On
+## the plane, past a map's lines too (PIX-661: round the ridge between two).
 func test_the_line_bends_only_inside_the_rock() -> void:
-	var rock := func(grid: Dictionary, cell: Vector2i) -> bool:
-		for step: Vector2i in [Vector2i.ZERO, Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
-			if grid.get(cell + step, "") != "mountain":
-				return false
-		return true
 	for map_id: String in ReachPlane.maps():
 		var map := MapData.load_by_id(map_id)
+		var origin := ReachPlane.origin(map_id)
+		var rock := func(cell: Vector2i) -> bool:
+			for step: Vector2i in [Vector2i.ZERO, Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
+				if ReachPlane.tile(origin + cell + step) != "mountain":
+					return false
+			return true
 		var burning := AshLand.Burning.new(map.grid, map.size, map.regions, map_id)
 		burning.rows(-burning.across, map.size.y + burning.across)
 		while not burning.spread(AshLand.SPREAD_A_SLICE):
 			pass
-		var spread: Dictionary = burning.out.duplicate()
+		var spread: Dictionary = burning.out.merged(burning.past)
 		burning.bend()
 		burning.fray()
-		for cell: Vector2i in map.grid:
-			if spread.has(cell) == burning.out.has(cell):
+		var bent: Dictionary = burning.out.merged(burning.past)
+		for cell: Vector2i in spread.merged(bent):
+			if spread.has(cell) == bent.has(cell):
 				continue
-			assert_true(rock.call(map.grid, cell), "%s %s turned, rock all round" % [map_id, cell])
+			assert_true(rock.call(cell), "%s %s turned, rock all round" % [map_id, cell])
 			if spread.has(cell):
 				var deep := true
 				for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
-					deep = deep and rock.call(map.grid, cell + side)
-				assert_true(PunyTerrain.crown_kept(ReachPlane.origin(map_id) + cell, deep), "%s %s grown green under a pine" % [map_id, cell])
+					deep = deep and rock.call(cell + side)
+				assert_true(PunyTerrain.crown_kept(origin + cell, deep), "%s %s grown green under a pine" % [map_id, cell])
+
+
+## PIX-661: from inside the Mirefen the ash met its green rim and the ridge
+## on a line ruled along the ridge between it and Blackiron, which neither
+## map bent: each map's two rows by the ridge lie too near its edge, and the
+## ridge is no map's. Both bend and fray the rock round it as their own
+## (AshLand.Burning's bands), alike, so the line wanders over its rows: in
+## every ten cells along it, at three depths at least.
+func test_the_line_round_the_ridge_between_two_maps_bends() -> void:
+	var reads := {}
+	for map_id: String in ReachPlane.maps():
+		reads[map_id] = _read(map_id)
+	var bent := 0
+	for gap: Dictionary in ReachPlane.gaps():
+		var rect: Rect2i = gap["rect"]
+		var along: bool = gap["along"]
+		var e := AshLand.EDGE
+		var band := rect.grow_individual(-e, e, -e, e) if along else rect.grow_individual(e, -e, e, -e)
+		var a: Dictionary = reads[gap["maps"][0]]
+		var b: Dictionary = reads[gap["maps"][1]]
+		var depths: Array[int] = []
+		for i in (band.size.x if along else band.size.y):
+			var depth := 0
+			for j in (band.size.y if along else band.size.x):
+				var cell := band.position + (Vector2i(i, j) if along else Vector2i(j, i))
+				if ReachPlane.tile(cell) == "mountain":
+					assert_eq(a.has(cell), b.has(cell), "%s and %s read %s alike" % [gap["maps"][0], gap["maps"][1], cell])
+				depth += int(a.has(cell))
+			depths.append(depth)
+		if depths.max() == depths.min():
+			continue
+		bent += 1
+		for i in depths.size() - 9:
+			var seen := {}
+			for depth: int in depths.slice(i, i + 10):
+				seen[depth] = true
+			assert_gte(seen.size(), 3, "%s: the line between burnt and green rock wanders at %s (%s)" % [gap["maps"], band.position + (Vector2i(i, 0) if along else Vector2i(0, i)), depths.slice(i, i + 10)])
+	assert_gt(bent, 0, "the line crosses the ridge by the burnt farmstead")
 
 
 ## PIX-602: each map's burn stopped at its own edge. The Reach's rock burnt
