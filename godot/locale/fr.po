@@ -4394,7 +4394,7 @@ msgstr "Des cendres"
 
 #: assets/data/changelog.json
 msgid "From the Mirefen, the ground past its north edge is Blackiron's ash instead of a lime lawn, and no tree changes when a neighbouring map is drawn"
-msgstr "Depuis les Marais de Fange, le sol au-delà de leur bord nord est la cendre de Blackiron et non plus une pelouse vert citron, et aucun arbre ne change quand une carte voisine se dessine"
+msgstr "Depuis les Marais de Fange, le sol au-delà de leur bord nord est la cendre de Fernoir et non plus une pelouse vert citron, et aucun arbre ne change quand une carte voisine se dessine"
 
 #: assets/data/changelog.json
 msgid "From the Town on, lamps hang on brackets at house corners, and the square's south corners get a lamp post with a lantern either side"
@@ -9234,7 +9234,7 @@ msgstr "Là où les Champs de Cendres atteignent la rivière, la terre brûlée 
 
 #: assets/data/changelog.json
 msgid "Where the Mirefen meets Blackiron, the line between burnt and green rock wanders instead of running ruled along the ridge, and the wood there grows mixed, two trees to a cell, with no bare lime square showing between them"
-msgstr "Là où les Marais de Fange rencontrent Blackiron, la ligne entre roche brûlée et roche verte vagabonde au lieu de longer la crête au cordeau, et le bois y pousse mêlé, deux arbres par case, sans plus aucun carré vert citron nu entre eux"
+msgstr "Là où les Marais de Fange rencontrent Fernoir, la ligne entre roche brûlée et roche verte vagabonde au lieu de longer la crête au cordeau, et le bois y pousse mêlé, deux arbres par case, sans plus aucun carré vert citron nu entre eux"
 
 #: assets/data/changelog.json
 msgid "Where two stones meet, the edge is rounded and notched, not a ruler line"
