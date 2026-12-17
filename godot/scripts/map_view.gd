@@ -1053,8 +1053,11 @@ func _ridge_near(gap: Dictionary) -> Rect2i:
 ## forest's trees stand over the pines as Woods grows them, two a cell
 ## (Woods.RIDGE, PIX-660), by the cell's place in the plane, in the look of
 ## that map's edge; none on rock that burns as this map reads it, and right
-## under rock that burns one no taller than its cell (a tall one's crown hid
-## a dead tree's foot), nor where the field stands something already. The
+## under a dead tree one no taller than its cell (a tall one's crown hid its
+## foot: `_snag_at`; PIX-661: under all burnt rock, the line through the
+## ridge bent, most of its wood stood short, one a cell, and the crowns'
+## pines showed between them in columns, the green rock's lawn round them),
+## nor where the field stands something already. The
 ## cells of the map across the ridge are this one's pad's (`woods_beside`):
 ## drawn here while that map isn't, as it draws them, its field's pine or
 ## rock where it grows one (the review: from inside Blackiron, with the
@@ -1087,16 +1090,16 @@ func _decor_ridge(span: Vector3i) -> void:
 			var tile: String = data.grid[cell] if map_id == data.id else MapData.tile_by_id(map_id, there)
 			if tile != "mountain" or not (ends.has_point(cell) or sides.has_point(cell) or _walled_in(cell, origin)):
 				continue
-		if kept.burnt_read.has(ReachPlane.origin(map_id) + there - origin) or field.has(cell) or bare.has(cell):
+		if kept.burnt_read.has(cell) or field.has(cell) or bare.has(cell):
 			continue
 		var look := Woods.look_at(data, there) if map_id == data.id else Woods.look_by_id(map_id, there)
-		var under_burn := NORTH.any(func(step: Vector2i) -> bool: return kept.burnt_read.has(cell + step))
+		var under_snag := NORTH.any(func(step: Vector2i) -> bool: return _snag_at(cell + step, origin))
 		# Where that map's field grows a pine or a rock on its rock, it
 		# stands that (_add_field_decor), not the ridge's: a tree of the
 		# ridge's popped into it as that map was drawn (PIX-660).
 		var grown := _field_by_id(map_id, there) if map_id != data.id and not ridge.has_point(cell) else -1
 		var pieces := Woods.pieces("mountain", there, grown, look) if grown >= 0 \
-			else Woods.pieces(Woods.RIDGE, origin + cell, Woods.ridge_choice(origin + cell), look, under_burn)
+			else Woods.pieces(Woods.RIDGE, origin + cell, Woods.ridge_choice(origin + cell), look, under_snag)
 		if map_id == data.id:
 			ridge_woods[cell] = pieces
 		else:
@@ -1115,15 +1118,34 @@ func show_beside(shown: Array) -> void:
 
 
 ## What the field grows on map `map_id`'s rock at `cell` as its file has it
-## (Scatter.choice, reading its rim two cells round), -1 for none.
+## (Scatter.choice), -1 for none.
 static func _field_by_id(map_id: String, cell: Vector2i) -> int:
+	return Scatter.choice(_round_by_id(map_id, cell), cell)
+
+
+## Map `map_id`'s cells two round `cell` as its file has them: what Scatter
+## reads of a ridge's rim.
+static func _round_by_id(map_id: String, cell: Vector2i) -> Dictionary:
 	var grid := {}
 	for y in range(-2, 3):
 		for x in range(absi(y) - 2, 3 - absi(y)):
 			var tile := MapData.tile_by_id(map_id, cell + Vector2i(x, y))
 			if tile != "":
 				grid[cell + Vector2i(x, y)] = tile
-	return Scatter.choice(grid, cell)
+	return grid
+
+
+## Whether a dead tree stands at `cell`: this map's own (`snags`), or past
+## its edges the one the map there grows on its rock that burns as this map
+## reads it (AshLand.snag; where that map keeps the cell bare it stands
+## none, and the tree here stays short all the same). The ridge grows none.
+func _snag_at(cell: Vector2i, origin: Vector2i) -> bool:
+	if data.grid.has(cell):
+		return snags.has(cell)
+	if not kept.burnt_read.has(cell):
+		return false
+	var at := ReachPlane.at(origin + cell)
+	return not at.is_empty() and AshLand.snag(_round_by_id(at["map"], at["cell"]), at["cell"]) >= 0
 
 
 ## Whether this map's `cell` and its four neighbours are all rock, past its

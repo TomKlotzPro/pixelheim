@@ -14,7 +14,8 @@ class_name AshLand
 ##   too (PIX-602), so it crosses a line as it crosses the rock inside a map,
 ##   and kept there (`past`, PIX-659) for the pad's crowns and the lines.
 ##   Its line with the green rock bends and runs straight for STRAIGHT cells
-##   at the most (`Burning.bend`, `fray`, PIX-636). Burnt rock is toned as burnt rock (PunyTerrain.TINTS), no pines crown
+##   at the most (`Burning.bend`, `fray`, PIX-636), round the ridge between
+##   two maps too (PIX-661). Burnt rock is toned as burnt rock (PunyTerrain.TINTS), no pines crown
 ##   it (KeptGround) and dead trees stand on it in place of the pines the
 ##   field grew there (`snag`, AshArt's drawings);
 ## - Blackiron's outcrops are worked (`workings`): timber shoring at their
@@ -64,6 +65,9 @@ const BEND_CELLS := 3.0
 const BAY := 0.58
 const DEEP_BAY := 0.7
 const SPUR := 0.4
+## How far inside a map's edges the line bends (Burning._walled), in cells;
+## and how far into each map's rim it bends round a ridge between two.
+const EDGE := 2
 
 ## Each map's workings: the rock face (an outcrop's bottom row, open ground
 ## below it) and the rails laid from its foot, as the corners of a line;
@@ -131,6 +135,13 @@ class Burning:
 	var _origin := Vector2i.ZERO
 	## The cells past the edges looked up so far: cell -> [tile, region].
 	var _across := {}
+	## The rock round each ridge between this map and another (ReachPlane
+	## .gaps), in its cells: the ridge and EDGE rows of each map's rim either
+	## side, but EDGE cells at either end (PIX-661). Both maps read all of it,
+	## so the line bends and frays there as inside a map and alike from either
+	## side: between Blackiron and the Mirefen it ran ruled along the ridge,
+	## no map's own and too near both maps' edges for either to bend it.
+	var _bands: Array[Rect2i] = []
 
 	## `map_id`: the map `grid` draws, read past its edges where it lies on
 	## the Reach's plane; "" for a grid on its own.
@@ -141,6 +152,11 @@ class Burning:
 		if ReachPlane.holds(map_id):
 			across = AshLand.ACROSS
 			_origin = ReachPlane.origin(map_id)
+			for gap: Dictionary in ReachPlane.gaps():
+				if map_id in gap["maps"]:
+					var rect: Rect2i = gap["rect"]
+					var band := rect.grow_individual(-EDGE, EDGE, -EDGE, EDGE) if gap["along"] else rect.grow_individual(EDGE, -EDGE, EDGE, -EDGE)
+					_bands.append(Rect2i(band.position - _origin, band.size))
 
 	func _own(cell: Vector2i) -> bool:
 		return cell.x >= 0 and cell.y >= 0 and cell.x < _size.x and cell.y < _size.y
@@ -251,9 +267,9 @@ class Burning:
 			for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
 				if not _faces(cell, [side]):
 					continue
-				if slow > BAY and _walled(cell):
+				if slow > BAY and _walled(cell) and _holds(cell - side):
 					bays.append(cell)
-					if slow > DEEP_BAY and _burn.has(cell - side) and not _burn[cell - side] and _walled(cell - side):
+					if slow > DEEP_BAY and _burn.has(cell - side) and not _burn[cell - side] and _walled(cell - side) and _holds(cell - side * 2):
 						bays.append(cell - side)
 				elif slow < SPUR and _grows(cell + side):
 					spurs.append(cell + side)
@@ -263,14 +279,28 @@ class Burning:
 			_mark(cell, false)
 
 	## Whether `cell` may be bent or frayed: rock on all four sides, burnt or
-	## green (none beside open ground, where the spread's call stands), two
+	## green (none beside open ground, where the spread's call stands), EDGE
 	## cells or more inside the map's edges (the map beside works the line out
 	## for itself, and a cell bent on one side alone stood ruled on it:
-	## PIX-602).
+	## PIX-602), or round a ridge between two maps, which both bend (_bands).
 	func _walled(cell: Vector2i) -> bool:
-		if cell.x < 2 or cell.y < 2 or cell.x >= _size.x - 2 or cell.y >= _size.y - 2:
-			return false
-		return _rock_round(cell)
+		var inside := cell.x >= EDGE and cell.y >= EDGE and cell.x < _size.x - EDGE and cell.y < _size.y - EDGE
+		return (inside or _banded(cell)) and _rock_round(cell)
+
+	## Whether `cell` lies round a ridge between two maps (_bands).
+	func _banded(cell: Vector2i) -> bool:
+		for band: Rect2i in _bands:
+			if band.has_point(cell):
+				return true
+		return false
+
+	## Whether the rock behind a cell a bay lets go round a ridge holds the
+	## line on: burnt, or green with rock all round, not a rim's lip by open
+	## ground, which no fray may take (PIX-661: the band is three walled rows
+	## deep, and bays let go of the last before the Mirefen's lip, where the
+	## burn then met it ruled for five cells). Inside a map, as before.
+	func _holds(cell: Vector2i) -> bool:
+		return not _banded(cell) or _burn.get(cell, false) or _rock_round(cell)
 
 	## Whether rock the spread reached lies on all four sides of `cell`.
 	func _rock_round(cell: Vector2i) -> bool:
@@ -291,16 +321,20 @@ class Burning:
 			deep = deep and _rock_round(cell + side)
 		return PunyTerrain.crown_kept(_origin + cell, deep)
 
-	## Burns `cell` or keeps it green, keeping `out` and the line with it.
+	## Burns `cell` or keeps it green, keeping `out`, `past` and the line
+	## with it.
 	func _mark(cell: Vector2i, hot: bool) -> void:
 		_burn[cell] = hot
 		if not hot:
 			_edge[cell] = true
 			out.erase(cell)
+			past.erase(cell)
 			return
 		_edge.erase(cell)
 		if _own(cell):
 			out[cell] = true
+		else:
+			past[cell] = true
 		for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
 			if not _burn.get(cell + side, true):
 				_edge[cell + side] = true
@@ -318,6 +352,10 @@ class Burning:
 		while true:
 			var going: Array[Vector2i] = []
 			for cell: Vector2i in _edge:
+				# Walled once a cell, not once a line (PIX-661: round the
+				# ridge more of the line is, and fray tripled).
+				if not _walled(cell):
+					continue
 				for sides: Array in LINES:
 					if _lets_go(cell, sides):
 						going.append(cell)
@@ -327,10 +365,11 @@ class Burning:
 			for cell: Vector2i in going:
 				_mark(cell, true)
 
-	## Whether green `cell`, burnt rock on its `sides` (LINES), is let go: at
-	## its place along a run of more than STRAIGHT such cells.
+	## Whether green walled `cell` (_walled), burnt rock on its `sides`
+	## (LINES), is let go: at its place along a run of more than STRAIGHT
+	## such cells.
 	func _lets_go(cell: Vector2i, sides: Array) -> bool:
-		if not _faces(cell, sides) or not _walled(cell):
+		if not _faces(cell, sides):
 			return false
 		var along := AshLand.along(sides)
 		var plane := _origin + cell

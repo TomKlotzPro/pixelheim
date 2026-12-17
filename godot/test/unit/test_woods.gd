@@ -246,6 +246,10 @@ func test_the_snow_ends_on_no_ruled_line() -> void:
 ## a dead tree; and a stand-in where that map's field grows a pine or a rock
 ## of its own was a tree of the ridge's, which popped into it as that map
 ## was drawn: every one is the very piece that map draws there.
+## PIX-661: short under burnt rock, the bent line through the ridge between
+## Blackiron and the Mirefen stood most of its wood one tree a cell, the
+## crowns' pines in columns between them: short only right under a dead
+## tree; and the ridge's trees stand where its own rock doesn't burn.
 func test_the_ridge_between_two_maps_grows_the_woods() -> void:
 	var planted := {}
 	var tallest := {}
@@ -263,6 +267,9 @@ func test_the_ridge_between_two_maps_grows_the_woods() -> void:
 		views[map_id] = view
 		for cell: Vector2i in view.snags:
 			snags[ReachPlane.to_plane(map_id, cell)] = map_id
+	var short_ones := 0
+	for map_id: String in views:
+		var view: MapView = views[map_id]
 		for cell: Vector2i in view.ridge_woods:
 			var plane := ReachPlane.to_plane(map_id, cell)
 			assert_false(planted.has(plane), "%s: one map draws the woods at %s" % [map_id, plane])
@@ -271,15 +278,16 @@ func test_the_ridge_between_two_maps_grows_the_woods() -> void:
 			for piece: Dictionary in view.ridge_woods[cell]:
 				tallest[plane] = maxf(tallest.get(plane, 0.0), (piece["rect"] as Rect2).size.y)
 				trees += int(piece["tall"])
-			var short := MapView.NORTH.any(func(step: Vector2i) -> bool: return view.kept.burnt_read.has(cell + step))
+			var short := MapView.NORTH.any(func(step: Vector2i) -> bool: return snags.has(plane + step))
+			short_ones += int(short)
 			assert_eq(trees, 1 if short else 2, "%s: %s trees at %s" % [map_id, "one, short," if short else "two", plane])
+			assert_false(view.kept.burnt_read.has(cell), "%s: no tree on burnt rock at %s" % [map_id, plane])
 			var after := ReachPlane.between(plane)
 			if after.is_empty():
-				assert_eq(map.grid.get(cell, ""), "mountain", "%s: its own rock on the line at %s" % [map_id, cell])
-				assert_false(view.kept.burnt.has(cell), "%s: no tree on burnt rock at %s" % [map_id, cell])
+				assert_eq(view.data.grid.get(cell, ""), "mountain", "%s: its own rock on the line at %s" % [map_id, cell])
 			else:
 				assert_eq(after["map"], map_id, "%s: the map it takes after draws %s" % [map_id, plane])
-				assert_false(view.kept.burnt.has(after["cell"]), "%s: no tree on burnt ridge at %s" % [map_id, plane])
+	assert_gt(short_ones, 0, "short under the farmstead's dead trees")
 	for gap: Dictionary in ReachPlane.gaps():
 		var rect: Rect2i = gap["rect"]
 		var grown := 0
@@ -341,4 +349,38 @@ func test_the_ridge_between_two_maps_grows_the_woods() -> void:
 	assert_gt(fields, 0, "the field's own pines on a rim by the ridge, stood in for")
 	var shadows: Array = (views["greyhold"] as MapView).beside_nodes.get("deepwood", [])
 	assert_true(shadows.any(func(node: CanvasItem) -> bool: return node is MeshInstance2D), "Greyhold's woods over the Deepwood cast their own shadows, hidden with them")
+	# PIX-661: round the ridge by the burnt farmstead, as either map draws it
+	# alone, its green rock showed lime squares between the burn and its
+	# pines, and one tree a cell the crowns' pines in columns: none stands
+	# bare now, and most carry two trees.
+	for map_id: String in ["blackiron", "mirefen"]:
+		var trees := _band_trees(views[map_id])
+		assert_eq(trees[0], 0, "%s: no green rock bare round the ridge by the farmstead (%s)" % [map_id, trees])
+		assert_gt(trees[2], trees[1], "%s: two trees on most of it (%s)" % [map_id, trees])
+
+
+## How many green rock cells round the ridge between `view`'s map and the
+## map across it (ReachPlane.gaps, AshLand.EDGE rows either side, but a
+## rim's lip by open ground) carry no tree, one, or two, as it draws them
+## alone: its own woods, its field's, its stand-ins.
+func _band_trees(view: MapView) -> Array[int]:
+	var counts: Array[int] = [0, 0, 0]
+	var origin := ReachPlane.origin(view.data.id)
+	var beside := {}
+	for other: String in view.woods_beside:
+		beside.merge(view.woods_beside[other])
+	for gap: Dictionary in ReachPlane.gaps():
+		if view.data.id not in gap["maps"]:
+			continue
+		var e := AshLand.EDGE
+		var band: Rect2i = (gap["rect"] as Rect2i).grow_individual(-e, e, -e, e) if gap["along"] else (gap["rect"] as Rect2i).grow_individual(e, -e, e, -e)
+		for y in range(band.position.y, band.end.y):
+			for x in range(band.position.x, band.end.x):
+				var cell := Vector2i(x, y) - origin
+				var walled := [Vector2i.ZERO, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].all(func(step: Vector2i) -> bool: return ReachPlane.tile(Vector2i(x, y) + step) == "mountain")
+				if not walled or view.kept.burnt_read.has(cell):
+					continue
+				var pieces: Array = view.ridge_woods.get(cell, beside.get(cell, view.woods.get(cell, []) if view.field.has(cell) else []))
+				counts[mini(pieces.filter(func(piece: Dictionary) -> bool: return piece.get("tall", false)).size(), 2)] += 1
+	return counts
 

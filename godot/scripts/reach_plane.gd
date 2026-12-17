@@ -176,9 +176,11 @@ static func _gap(rect: Rect2i, ids: Array, along: bool) -> Dictionary:
 
 
 ## The ridge between two maps at plane cell `cell` (gaps): the cell of the
-## map it takes after, its edge straight across, {"map", "cell"}, whose burn
-## it reads and who draws the woods over it (MapView); {} elsewhere (a map's
-## own cell, the ridge round the plane, the sea).
+## map it takes after, its edge straight across, {"map", "cell"}: whose read
+## of the ridge's own rock burns it (Seam._burns; PIX-661: not that edge's
+## burn copied across) and who draws the woods over it, in that edge's look
+## (MapView); {} elsewhere (a map's own cell, the ridge round the plane, the
+## sea).
 static func between(cell: Vector2i) -> Dictionary:
 	for gap: Dictionary in gaps():
 		var rect: Rect2i = gap["rect"]
