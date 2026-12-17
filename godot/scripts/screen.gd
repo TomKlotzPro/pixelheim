@@ -345,7 +345,9 @@ func _let_go() -> void:
 		# start; run again mid-tick, it steps on them a second time and the
 		# console says « p_elem->_root » (self_list.h:46). So from a tick (a
 		# key play.py presses on a screen a preset opened) the world runs
-		# again at the frame, before the next tick.
+		# again at the frame, the first moment outside a tick: a turn of the
+		# main loop catching up on a slow frame runs its other ticks first,
+		# still held, so wait for the frame, not for ticks (PIX-591).
 		if Engine.is_in_physics_frame():
 			if not get_tree().process_frame.is_connected(Screen._run_on):
 				get_tree().process_frame.connect(Screen._run_on, CONNECT_ONE_SHOT)
