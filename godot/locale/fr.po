@@ -9117,6 +9117,10 @@ msgid "Walking into a wall with a shoulder over a door now eases you across to i
 msgstr "Marcher contre un mur avec une épaule devant une porte vous glisse désormais jusqu'à elle : une porte ne vous refuse plus pour quelques pixels"
 
 #: assets/data/changelog.json
+msgid "Wandering Line"
+msgstr "Ligne vagabonde"
+
+#: assets/data/changelog.json
 msgid "Wanted"
 msgstr "Avis de recherche"
 
@@ -9227,6 +9231,10 @@ msgstr "Là où les régions se rejoignent, le sol ne change plus le long de lig
 #: assets/data/changelog.json
 msgid "Where the Ash Fields reach the river, the burnt ground now ends as raggedly as it does elsewhere, without a grey square or strip on the bank"
 msgstr "Là où les Champs de Cendres atteignent la rivière, la terre brûlée s'arrête désormais aussi irrégulièrement qu'ailleurs, sans carré ni bande grise sur la berge"
+
+#: assets/data/changelog.json
+msgid "Where the Mirefen meets Blackiron, the line between burnt and green rock wanders instead of running ruled along the ridge, and the wood there grows mixed, two trees to a cell, with no bare lime square showing between them"
+msgstr "Là où les Marais de Fange rencontrent Blackiron, la ligne entre roche brûlée et roche verte vagabonde au lieu de longer la crête au cordeau, et le bois y pousse mêlé, deux arbres par case, sans plus aucun carré vert citron nu entre eux"
 
 #: assets/data/changelog.json
 msgid "Where two stones meet, the edge is rounded and notched, not a ruler line"

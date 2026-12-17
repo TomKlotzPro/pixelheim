@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "0.452.0",
+      "date": "2026-12-17",
+      "codename": "Wandering Line",
+      "notes": [
+        "Where the Mirefen meets Blackiron, the line between burnt and green rock wanders instead of running ruled along the ridge, and the wood there grows mixed, two trees to a cell, with no bare lime square showing between them"
+      ]
+    },
+    {
       "version": "0.451.0",
       "date": "2026-12-17",
       "codename": "Old Scores",
