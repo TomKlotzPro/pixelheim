@@ -140,5 +140,7 @@ func _new_round() -> void:
 	_place()
 
 
+## Rings on the peg of the round's throws (PIX-665: of those thrown, a
+## round opened on « 0 of 0 »).
 func _score() -> void:
-	score.text = Text.t("On the peg: %d of %d") % [hits, throws]
+	score.text = Text.t("On the peg: %d of %d") % [hits, marks.size()]
