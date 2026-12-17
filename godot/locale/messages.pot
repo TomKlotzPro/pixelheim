@@ -5693,6 +5693,10 @@ msgid "Old Pell comes home with his canary and takes the room above Hilda's forg
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Old Scores"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Old Stones"
 msgstr ""
 
@@ -7913,6 +7917,10 @@ msgid "The chosen waypoint's name no longer hides your mark on the map"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The chosen waypoint's name on the map keeps off the framed lairs, so it no longer hides half of one"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The chosen waypoint's ring and its marker share one centre at any window size"
 msgstr ""
 
@@ -8074,6 +8082,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The ground healed around a lamp now frays where it meets the ash instead of ending in a clean disc"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The grudge's lair has its own red frame on the map and a row of its own in the map's key, under the name of the one that got away, apart from the hunts' lairs and the week's legend's gold"
 msgstr ""
 
 #: assets/data/changelog.json

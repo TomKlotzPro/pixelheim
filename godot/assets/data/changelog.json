@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.451.0",
+      "date": "2026-12-17",
+      "codename": "Old Scores",
+      "notes": [
+        "The grudge's lair has its own red frame on the map and a row of its own in the map's key, under the name of the one that got away, apart from the hunts' lairs and the week's legend's gold",
+        "The chosen waypoint's name on the map keeps off the framed lairs, so it no longer hides half of one"
+      ]
+    },
+    {
       "version": "0.450.0",
       "date": "2026-12-17",
       "codename": "Deep Cover",
