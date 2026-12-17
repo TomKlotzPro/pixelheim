@@ -84,6 +84,12 @@ const FOOT := Vector2(8, 13)
 ## The ground under the canopy (shaders/canopy_shade.gdshader): how much of
 ## the forest each cell holds, a cell a texel, as the forest's tiles say.
 const FOREST := "forest"
+## What `pieces` takes for the woods over the ridge between two maps
+## (MapView._decor_ridge): a thicket on every cell, two trees sharing it. One
+## tree a cell left the crowns' one pine under them showing between, in rows
+## at the Reach's east rim and in a straight column where a column's trees
+## all strayed west and the next one's east (PIX-660).
+const RIDGE := "ridge"
 
 ## Sun shafts (Lights.daylight, Lights.shaft) through the canopy's edge into
 ## the Deepwood's glades: at most this many, this far apart (cells), this
@@ -155,9 +161,9 @@ static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictiona
 	return REGION_LOOKS[region]
 
 
-## What stands on a forest or ridge cell `cell` that grows `choice` (Scatter
-## .choice), in the woods' `look` (look_at; "" for Shade's free tree as
-## picked): [{"sheet", "rect" (on the sheet), "foot"
+## What stands on a forest or ridge cell `cell` (`tile`, or RIDGE) that grows
+## `choice` (Scatter.choice), in the woods' `look` (look_at; "" for Shade's
+## free tree as picked): [{"sheet", "rect" (on the sheet), "foot"
 ## (from the cell's top-left, in pixels), "own" (drawn in its own colours, not
 ## the region's tone), "tall" (a tree or a rock, not undergrowth)}], back to
 ## front. `short`: no tree taller than its cell, whose crown would hide the
@@ -176,7 +182,7 @@ static func pieces(tile: String, cell: Vector2i, choice: int, look: String, shor
 		# A rock stays a rock.
 		out.append(_tall(_free(choice, foot)))
 		return out
-	var stand := thickness(cell) if tile == FOREST else 0.5
+	var stand := thickness(cell) if tile == FOREST else (THICKET if tile == RIDGE else 0.5)
 	var thick := stand >= THICKET and not short
 	if thick:
 		# Two trees share the cell, the second behind the first.

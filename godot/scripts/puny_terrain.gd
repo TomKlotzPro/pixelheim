@@ -581,11 +581,19 @@ static func tint_rows(image: Image, grid: Dictionary, regions: Dictionary, from:
 			var cell := Vector2i(x, y)
 			if not grid.has(cell):
 				continue
-			var tile := "burnt_rock" if burnt.has(cell) else toned_as(grid[cell], regions.get(cell, ""))
-			if map_id != "" and grid[cell] not in WATERS and snows_on(map_id, cell):
-				tile = "stone" if grid[cell] == "path" else "snow"
-			if TINTS.has(tile):
-				image.set_pixelv(cell, Color(TINTS[tile], KIND_MIRE if tile in MIRES else KIND_TONE))
+			var colour := tone(grid[cell], regions.get(cell, ""), burnt.has(cell), map_id, cell)
+			if colour.a > 0.0:
+				image.set_pixelv(cell, colour)
+
+
+## A cell's pixel of the tint mask (tint_rows), clear for none: `tile` in
+## `region`, burnt rock where it `burns`, under the snow a few cells off a
+## snowfield on `map_id` (its `cell`).
+static func tone(tile: String, region: String, burns := false, map_id := "", cell := Vector2i.ZERO) -> Color:
+	var toned := "burnt_rock" if burns else toned_as(tile, region)
+	if map_id != "" and tile not in WATERS and snows_on(map_id, cell):
+		toned = "stone" if tile == "path" else "snow"
+	return Color(TINTS[toned], KIND_MIRE if toned in MIRES else KIND_TONE) if TINTS.has(toned) else Color(0, 0, 0, 0)
 
 
 ## The TINTS entry a tile takes in a region ("" for none): a region's own

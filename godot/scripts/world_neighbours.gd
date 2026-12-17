@@ -389,7 +389,7 @@ func _lay(view: MapView, views: Array[MapView]) -> void:
 	if masks.is_empty():
 		view.own_masks()
 		return
-	var tint := Seam.masks_beside(view.data.id, view.kept.tint_image, _images(masks, 0), Vector2i.ZERO, burnt)
+	var tint := Seam.masks_beside(view.data.id, view.kept.tint_image, _images(masks, 0), Vector2i.ZERO, burnt, view.kept.beside_image)
 	var water := Seam.masks_beside(view.data.id, view.kept.water_image, _images(masks, 1))
 	# The pines whiten under snow only (PIX-169), on both sides of a line
 	# alike: a map whose own keep their green reads its snowy neighbour's.

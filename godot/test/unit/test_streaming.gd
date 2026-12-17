@@ -3,7 +3,14 @@ extends GutTest
 ## step 5) is the very map a door draws in one go: the same ground, crowns
 ## and blockers, the same cells covered, the same nodes - its kept ground and
 ## the decks its patches are dealt from worked out a slice at a time too.
-## And a gate the story keeps shut blocks on a map drawn that way.
+## And a gate the story keeps shut blocks on a map drawn that way, and the
+## woods a map stands in for the one across a ridge hide while it's drawn.
+
+
+## A camera that holds no bounds: Neighbours frames the maps it stitches.
+class StillRig extends CameraRig:
+	func set_bounds(_rect: Rect2, _cut := true) -> void:
+		pass
 
 
 func before_all() -> void:
@@ -128,3 +135,35 @@ func test_every_tile_the_reach_draws_is_made_ahead() -> void:
 		for layer: TileMapLayer in [view.wear_layer, view.verge_layer]:
 			for cell: Vector2i in layer.get_used_cells():
 				assert_true(wear.has_tile(layer.get_cell_atlas_coords(cell)), "%s's wear at %s made ahead" % [map_id, cell])
+
+
+## PIX-659's review, PIX-660: a map stands the woods over the map across a
+## ridge (MapView.woods_beside) only while that map isn't drawn too. Through
+## Neighbours: the Deepwood shown beside Greyhold, each hides those it
+## stands in for the other; the Deepwood let go, Greyhold shows them again.
+func test_the_woods_stood_in_for_a_map_hide_while_it_is_drawn() -> void:
+	var grey: MapView = _draw("greyhold", false)["view"]
+	var deep: MapView = _draw("deepwood", false)["view"]
+	var world: World = autofree((load("res://test/bare_world.gd") as GDScript).new())
+	world.view = grey
+	world.map = grey.data
+	world.camera_rig = StillRig.new()
+	var neighbours := Neighbours.new()
+	neighbours.world = world
+	world.neighbours = neighbours
+	var mine: Array = grey.beside_nodes.get("deepwood", [])
+	var theirs: Array = deep.beside_nodes.get("greyhold", [])
+	assert_false(mine.is_empty() or theirs.is_empty(), "each stands woods in for the other")
+	var shown := func(nodes: Array) -> bool: return nodes.all(func(node: CanvasItem) -> bool: return node.visible)
+	var hidden := func(nodes: Array) -> bool: return nodes.all(func(node: CanvasItem) -> bool: return not node.visible)
+	assert_true(shown.call(mine) and shown.call(theirs), "alone, each shows them")
+	neighbours.drawn["deepwood"] = {"id": "deepwood", "state": "drawing", "view": deep, "data": deep.data, "slices": Slicer.new(), "road": {}}
+	neighbours._finished(neighbours.drawn["deepwood"])
+	assert_true(hidden.call(mine), "Greyhold hides its woods over the Deepwood, shown beside it")
+	assert_true(hidden.call(theirs), "and the Deepwood its woods over Greyhold")
+	neighbours._drop("deepwood")
+	var slices: Slicer = neighbours.drawn["deepwood"]["slices"]
+	while not slices.run(1000.0):
+		pass
+	assert_false(neighbours.drawn.has("deepwood"), "the Deepwood let go")
+	assert_true(shown.call(mine), "Greyhold shows its woods over the Deepwood again")

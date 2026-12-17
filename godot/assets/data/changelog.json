@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.450.0",
+      "date": "2026-12-17",
+      "codename": "Deep Cover",
+      "notes": [
+        "The wood east of the Ash's rim grows mixed from edge to edge: no pines left standing in rows at the rim's foot and no straight column showing through",
+        "From the Mirefen, the ground past its north edge is Blackiron's ash instead of a lime lawn, and no tree changes when a neighbouring map is drawn"
+      ]
+    },
+    {
       "version": "0.449.0",
       "date": "2026-12-16",
       "codename": "Wild Woods",
