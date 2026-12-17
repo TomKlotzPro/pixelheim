@@ -67,7 +67,12 @@ func field_grudge(report: HarnessReport) -> String:
 		if screen is BountyScreen:
 			said.append("notice:%s" % (screen as BountyScreen).info.text.replace("\n\n", " / ").replace("\n", " / "))
 		elif screen is MapScreen:
-			var home := Grudge.home(GameState.spoils.grudge())
-			if not home.is_empty() and Vector2i(home["x"], home["y"]) + (screen as MapScreen).painting.at_of(home["mapId"]) in (screen as MapScreen).painting.lairs():
-				said.append("marked")
+			# Its own mark at its lair, and the legend's row naming it (PIX-658).
+			var map := screen as MapScreen
+			var held := GameState.spoils.grudge()
+			var home := Grudge.home(held)
+			if not home.is_empty() and Vector2i(home["x"], home["y"]) + map.painting.at_of(home["mapId"]) == map.painting.grudge_lair():
+				var called := Grudge.called(held)
+				var keyed := map.legend.get_children().any(func(entry: Node) -> bool: return (entry.get_child(1) as Label).text == called)
+				said.append("marked:%s" % called if keyed else "marked")
 	return " ".join(said)

@@ -26,14 +26,21 @@ func test_the_keys_go_to_the_screen_on_top() -> void:
 	throne.close()
 
 
+## Closed from a tick, always: the world runs again at the frame, not at a
+## tick (PIX-571). Waiting two ticks for it (PIX-591) failed whenever GUT
+## ran this from the test above's tick in a turn of the main loop catching up
+## on the boot, ticks 10 to 12 before its first frame, and passed otherwise.
 func test_among_equals_the_latest_takes_the_keys() -> void:
+	var before := Screen.holds()
 	var first := _screen(5)
 	var second := _screen(5)
 	assert_true(second.on_top())
 	assert_false(first.on_top())
+	await get_tree().physics_frame
 	second.close()
 	first.close()
-	await wait_physics_frames(1)
+	assert_eq(Screen.holds(), before, "both let go")
+	await get_tree().process_frame
 	assert_false(get_tree().paused, "the world runs again with every screen closed")
 
 

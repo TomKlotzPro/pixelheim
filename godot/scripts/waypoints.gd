@@ -107,10 +107,12 @@ static func ring_grow(elapsed: int, reduce_motion: bool) -> int:
 ## Where the tag naming the chosen waypoint goes on a `bounds`-sized map:
 ## centred over its ring (`center`, reaching `reach` px out at its widest),
 ## under it when there's no room above, and kept inside the map at the
-## sides. Where that would hide `avoid` (the hero's mark: on the Reach's
-## small page, PIX-269 step 7, the hero often stands a few cells from a
-## waypoint), under the ring when there's room, else slid aside.
-static func tag_at(center: Vector2, reach: float, tag: Vector2, bounds: Vector2, avoid := Rect2()) -> Vector2:
+## sides. Where that would hide one of `avoid` (the hero's mark: on the
+## Reach's small page, PIX-269 step 7, the hero often stands a few cells
+## from a waypoint; the framed lairs a notice sends the hero to, PIX-658:
+## on the whole Reach, Pixelheim Gate's tag lay on the forest slimes'),
+## under the ring when there's room, else slid aside of it.
+static func tag_at(center: Vector2, reach: float, tag: Vector2, bounds: Vector2, avoid: Array[Rect2] = []) -> Vector2:
 	var over := center.y - reach - TAG_GAP - tag.y
 	var under := center.y + reach + TAG_GAP
 	var tries: Array[Vector2] = []
@@ -118,12 +120,12 @@ static func tag_at(center: Vector2, reach: float, tag: Vector2, bounds: Vector2,
 		tries.append(Vector2(_tag_x(center.x - tag.x / 2.0, tag, bounds), over))
 	if over < TAG_GAP or under + tag.y <= bounds.y - TAG_GAP:
 		tries.append(Vector2(_tag_x(center.x - tag.x / 2.0, tag, bounds), under))
-	if avoid.has_area():
-		var y := tries[0].y
-		tries.append(Vector2(_tag_x(avoid.end.x + TAG_GAP, tag, bounds), y))
-		tries.append(Vector2(_tag_x(avoid.position.x - TAG_GAP - tag.x, tag, bounds), y))
+	var y := tries[0].y
+	for box: Rect2 in avoid:
+		tries.append(Vector2(_tag_x(box.end.x + TAG_GAP, tag, bounds), y))
+		tries.append(Vector2(_tag_x(box.position.x - TAG_GAP - tag.x, tag, bounds), y))
 	for at: Vector2 in tries:
-		if not avoid.has_area() or not Rect2(at, tag).intersects(avoid):
+		if not avoid.any(func(box: Rect2) -> bool: return Rect2(at, tag).intersects(box)):
 			return at.round()
 	return tries[0].round()
 

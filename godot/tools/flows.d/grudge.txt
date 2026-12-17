@@ -9,8 +9,17 @@ grudge-fall | --map overworld --at 60,34 felled --lang en | map=town_inn gold=20
 # Its notice heads the bounty board, with what it pays; in French too.
 grudge-notice | --map town --at 43,22 --grudge forest_1:slime:20 --keys w,e --lang en | open=bounty_screen grudge=Nigel:slime:20@forest_1 notice:WANTED: Nigel / Slime\. Has your gold\. .* / Last seen: the Whispering Forest\. / Slay Nigel for 30g: your gold, and half again\. | town quest screen
 grudge-notice-fr | --map town --at 43,22 --grudge forest_1:slime:20 --keys w,e --lang fr | open=bounty_screen grudge=Nigel:slime:20@forest_1 notice:AVIS DE RECHERCHE.: Nigel / Gelée\. A votre or\. .* / Abattez Nigel pour 30.o.: votre or, et la moitié en plus\. | town quest screen lang
-# Its home is marked on the map, as a lair is.
-grudge-mark | --map overworld --grudge forest_1:slime:20 worldmap | open=map_screen grudge=Nigel:slime:20@forest_1 .*marked | quest travel screen
+# Its home is marked on the map, its own mark apart from the hunts' lairs
+# and the legend's gold, named in the legend with its kind (PIX-658: one
+# more plain Lair square, and the player guessed which); in French too.
+grudge-mark | --map overworld --grudge forest_1:slime:20 worldmap --lang en | open=map_screen grudge=Nigel:slime:20@forest_1 .*marked:Nigel the slime | quest travel screen
+grudge-mark-fr | --map overworld --grudge forest_1:slime:20 worldmap overflow --lang fr | open=map_screen grudge=Nigel:slime:20@forest_1 .*marked:Nigel \(gelée\) overflow=0 | quest travel screen lang
+# With the hunts', the legend's and the post roads' rows too, in French the
+# legend wraps under the frame and nothing runs under the waypoints.
+grudge-mark-all-fr | --map overworld --grudge forest_1:slime:20 --hunted greymaw --delivered maren_relics --legend none --routes all worldmap overflow --lang fr | open=map_screen grudge=Nigel:slime:20@forest_1 .*marked:Nigel \(gelée\) legend=wanted:old_biscuit week:0 .*marked:Vieux Biscuit overflow=0 | quest travel screen lang
+# Felled by the legend's pack-mate, both keep one lair: the grudge's frame
+# goes round the legend's, and each is named.
+grudge-mark-legend | --map overworld --grudge forest_2:goblin:20 --hunted greymaw --legend none worldmap --lang en | open=map_screen grudge=Nigel:goblin:20@forest_2 .*marked:Nigel the goblin legend=wanted:old_biscuit week:0 .*marked:Old Biscuit | quest travel screen
 # It stands with its pack under its name, a level or two above a slime's 1.
 grudge-foe | --map overworld --at 60,34 --grudge forest_1:slime:20 | grudge=Nigel:slime:20@forest_1 stands:Nigel:lv2:named | combat field
 # Slain, it pays the 20 back and half again over its own gold, the grudge
