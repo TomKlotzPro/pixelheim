@@ -3529,6 +3529,10 @@ msgid "Dead Centre"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Deep Cover"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Deep Gear"
 msgstr ""
 
@@ -4386,6 +4390,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "From the Ashes"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "From the Mirefen, the ground past its north edge is Blackiron's ash instead of a lime lawn, and no tree changes when a neighbouring map is drawn"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8710,6 +8718,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The windows light one by one before the street lamps, and a lamp's pool of light now waits for its glass to be lit"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The wood east of the Ash's rim grows mixed from edge to edge: no pines left standing in rows at the rim's foot and no straight column showing through"
 msgstr ""
 
 #: assets/data/changelog.json

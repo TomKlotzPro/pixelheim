@@ -3529,6 +3529,10 @@ msgid "Dead Centre"
 msgstr "En plein centre"
 
 #: assets/data/changelog.json
+msgid "Deep Cover"
+msgstr "Couvert profond"
+
+#: assets/data/changelog.json
 msgid "Deep Gear"
 msgstr "L'équipement des profondeurs"
 
@@ -4387,6 +4391,10 @@ msgstr "Page blanche"
 #: assets/data/changelog.json
 msgid "From the Ashes"
 msgstr "Des cendres"
+
+#: assets/data/changelog.json
+msgid "From the Mirefen, the ground past its north edge is Blackiron's ash instead of a lime lawn, and no tree changes when a neighbouring map is drawn"
+msgstr "Depuis les Marais de Fange, le sol au-delà de leur bord nord est la cendre de Blackiron et non plus une pelouse vert citron, et aucun arbre ne change quand une carte voisine se dessine"
 
 #: assets/data/changelog.json
 msgid "From the Town on, lamps hang on brackets at house corners, and the square's south corners get a lamp post with a lantern either side"
@@ -8711,6 +8719,10 @@ msgstr "Le vent anime le monde : arbres, blé et fleurs se balancent, la cime 
 #: assets/data/changelog.json
 msgid "The windows light one by one before the street lamps, and a lamp's pool of light now waits for its glass to be lit"
 msgstr "Les fenêtres s'allument une à une avant les lampadaires, et la flaque de lumière d'une lampe attend désormais que sa vitre soit allumée"
+
+#: assets/data/changelog.json
+msgid "The wood east of the Ash's rim grows mixed from edge to edge: no pines left standing in rows at the rim's foot and no straight column showing through"
+msgstr "Le bois à l'est du rebord de la cendre pousse mêlé d'une lisière à l'autre : plus de pins alignés en rangs au pied du rebord, plus de colonne toute droite qui transparaît"
 
 #: assets/data/changelog.json
 msgid "The woods are worked out once a session: going back into the Deepwood, or seeing it drawn in beside you, now takes half the time, and the towns and the snowy north are quicker too"
