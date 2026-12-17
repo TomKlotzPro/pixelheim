@@ -16,7 +16,7 @@ grudge-mark | --map overworld --grudge forest_1:slime:20 worldmap --lang en | op
 grudge-mark-fr | --map overworld --grudge forest_1:slime:20 worldmap overflow --lang fr | open=map_screen grudge=Nigel:slime:20@forest_1 .*marked:Nigel \(gelée\) overflow=0 | quest travel screen lang
 # With the hunts', the legend's and the post roads' rows too, in French the
 # legend wraps under the frame and nothing runs under the waypoints.
-grudge-mark-all-fr | --map overworld --grudge forest_1:slime:20 --hunted greymaw --legend none --routes all worldmap overflow --lang fr | open=map_screen grudge=Nigel:slime:20@forest_1 .*marked:Nigel \(gelée\) legend=wanted:old_biscuit week:0 .*marked:Vieux Biscuit overflow=0 | quest travel screen lang
+grudge-mark-all-fr | --map overworld --grudge forest_1:slime:20 --hunted greymaw --delivered maren_relics --legend none --routes all worldmap overflow --lang fr | open=map_screen grudge=Nigel:slime:20@forest_1 .*marked:Nigel \(gelée\) legend=wanted:old_biscuit week:0 .*marked:Vieux Biscuit overflow=0 | quest travel screen lang
 # Felled by the legend's pack-mate, both keep one lair: the grudge's frame
 # goes round the legend's, and each is named.
 grudge-mark-legend | --map overworld --grudge forest_2:goblin:20 --hunted greymaw --legend none worldmap --lang en | open=map_screen grudge=Nigel:goblin:20@forest_2 .*marked:Nigel the goblin legend=wanted:old_biscuit week:0 .*marked:Old Biscuit | quest travel screen
