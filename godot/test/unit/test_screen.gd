@@ -68,6 +68,27 @@ func test_the_world_never_runs_again_inside_a_physics_tick() -> void:
 	assert_false(get_tree().paused)
 
 
+## PIX-591: a turn of the main loop catching up on a slow frame runs several
+## ticks before its frame. Closed in the first of them, the world stays held
+## through the others and runs at the frame: a test waiting ticks for it
+## (test_screens did) fails then, and only then.
+func test_closed_in_a_tick_the_world_waits_for_the_frame_however_many_ticks_come_first() -> void:
+	var screen := _screen()
+	await get_tree().process_frame
+	# A slow frame: the next turn runs about six ticks to catch up.
+	OS.delay_msec(100)
+	await get_tree().physics_frame
+	screen.close()
+	var held: Array[bool] = []
+	var tick := func() -> void: held.append(get_tree().paused)
+	get_tree().physics_frame.connect(tick)
+	await get_tree().process_frame
+	get_tree().physics_frame.disconnect(tick)
+	assert_gt(held.size(), 1, "ticks ran between the close and the frame")
+	assert_false(held.has(false), "none of them ran the world")
+	assert_false(get_tree().paused, "the frame did")
+
+
 func test_closing_twice_lets_go_once() -> void:
 	var before := Screen.holds()
 	var first := _screen()
