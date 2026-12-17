@@ -871,8 +871,9 @@ class Painting extends Control:
 
 	## The page's names (Atlas.page_labels) placed on it, in the labels'
 	## type, by Atlas.label_at's solver (PIX-403): each plate clear of every
-	## mark and of the plates placed before it, inside the map it names where
-	## it fits, or left off.
+	## mark and of the plates placed before it, inside the map it names (a
+	## wild region's name inside its region, PIX-662) where it fits, or left
+	## off.
 	func _place_labels() -> void:
 		_labels.clear()
 		var font := UiStyle.body_font()
@@ -888,6 +889,11 @@ class Painting extends Control:
 			named.append({"text": Gates.mark(gate["gate"]), "at": Vector2(gate["cell"]) + Vector2(0.5, 0.5), "way": true})
 		for label: Dictionary in named + Atlas.page_labels(_on_page(), GameState.world.discovered):
 			var within := _sheet_box(Vector2i(label["at"].floor()))
+			# A wild region's name inside its own region (PIX-662: on its
+			# map's whole, the marsh's was written on the forest's side).
+			if label.has("within"):
+				var box: Rect2i = label["within"]
+				within = Rect2(box.position * tile_px, box.size * tile_px)
 			# One line inside its map where it fits there, then two; only then
 			# mostly over it (PIX-403: never on the next map's ground), or off.
 			var one := _lines(label["text"], font, within.size.x - PLATE.x * 2.0)

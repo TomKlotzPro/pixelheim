@@ -453,9 +453,12 @@ func test_the_reach_is_painted_from_its_ground_and_its_names_are_clear() -> void
 ## cell (MAP_BOX) the Ashenreach is 288x192 px for its three regions' names,
 ## the Mountain Road, Pixelheim, the marks and the chosen one's tag; the
 ## Blackiron's and the Frostgate's strips with the hero and the tag on them.
+## A wild region's name goes on its own region or not at all (PIX-662): the
+## Ash Fields' strip is 60 px high, the Mountain Road's name across its
+## middle and Pixelheim Gate's tag over its foot.
 ## Tom's call: a larger page (PIX-403's "larger scale") would name them all.
 const CROWDED := [
-	"The Whispering Forest", "The Sunken Marsh", "The Blackiron Valley", "The Frostgate Pass",
+	"The Ash Fields", "The Whispering Forest", "The Sunken Marsh", "The Blackiron Valley", "The Frostgate Pass",
 	"La Forêt murmurante", "Le Marais englouti", "Les Champs de Cendres", "La vallée de Fernoir", "Le col de la Porte-Givre",
 ]
 
@@ -498,6 +501,67 @@ func test_every_region_is_named_wherever_the_hero_stands() -> void:
 			screen.close()
 			await wait_process_frames(1)
 	Text.apply("en")
+
+
+## PIX-662: charted, from the village, « Le Marais englouti » was written
+## east of it on the forest's side (« The Ash Fields » in English), and
+## « Pixelheim » on the marsh: a wild region's name slid anywhere on its
+## map. Every region's name a page writes lies over its own ground - a wild
+## region's over that region's cells, a map's on the Reach's page over that
+## map - on every page, walked or charted, from the village and from the
+## Reach, in English and in French.
+func test_every_region_name_lies_over_its_own_ground() -> void:
+	var walked: Dictionary = GameState.world.discovered
+	var charted := {}
+	Atlas.walk_all(charted)
+	for charting: bool in [false, true]:
+		GameState.world.discovered = charted if charting else walked
+		for lang: String in ["en", "fr"]:
+			Text.apply(lang)
+			for from: String in ["town", "overworld"]:
+				var screen: MapScreen = _open(from)[0]
+				for turn in screen.pages.size():
+					var painting := screen.painting
+					var ground := _grounds(painting)
+					var named := 0
+					for label: Dictionary in painting._labels:
+						if label["way"] or not ground.has(label["text"]):
+							continue
+						named += 1
+						var middle := Vector2i(((label["at"] + label["size"] / 2.0) / painting.tile_px).floor())
+						assert_true(ground[label["text"]].has(middle), "%s, from %s, on %s's page: %s over its own ground" % [lang, from, screen.page, label["text"]])
+					if screen.page == Atlas.REACH:
+						assert_gt(named, 0, "%s, from %s: the Reach's regions named" % [lang, from])
+						# The ticket's page: the marsh named, west of the village.
+						if charting and lang == "fr" and from == "town":
+							assert_has(painting.names(), "Le Marais englouti")
+					_key(screen, KEY_D)
+				screen.close()
+				await wait_process_frames(1)
+	Text.apply("en")
+
+
+## Each region name `painting`'s page may write -> the page's cells of its
+## ground: each wild region's cells, and each map's but the page's own (the
+## title names that one).
+func _grounds(painting: MapScreen.Painting) -> Dictionary:
+	var out := {}
+	var sheets := painting._on_page()
+	for i in sheets.size():
+		var map: MapData = sheets[i]["map"]
+		var at: Vector2i = sheets[i]["at"]
+		if i > 0:
+			var cells := {}
+			for cell: Vector2i in map.grid:
+				cells[cell + at] = true
+			out[Catalog.place_name(sheets[i]["id"])] = cells
+		if Atlas.names_regions(map):
+			for cell: Vector2i in map.regions:
+				var name := Atlas.region_title(map.regions[cell], map)
+				if not out.has(name):
+					out[name] = {}
+				out[name][cell + at] = true
+	return out
 
 
 ## PIX-403's review: the page tones a cell by its region as the world does
