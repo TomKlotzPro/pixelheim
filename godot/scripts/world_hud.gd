@@ -50,6 +50,8 @@ var nameplate_door := Vector2i(-1, -1)
 ## How far over its door's cell the nameplate stands, in world pixels: over
 ## a sign's board, or just over a way out (PIX-292: an entry's `over`).
 var nameplate_over := 0.0
+## How long the nameplate takes to fade in or out, in seconds.
+const PLATE_FADE_S := 0.15
 ## Where the hero has come to (PlaceTitle, PIX-269): the place and region
 ## named last, when each name was last shown, and the card showing it now.
 var place_was := {}
@@ -806,7 +808,7 @@ func update_nameplate() -> void:
 		if nameplate.visible and nameplate_door != Vector2i(-1, -1):
 			nameplate_door = Vector2i(-1, -1)
 			var fade := nameplate.create_tween()
-			fade.tween_property(nameplate, "modulate:a", 0.0, 0.15)
+			fade.tween_property(nameplate, "modulate:a", 0.0, PLATE_FADE_S)
 			fade.tween_callback(nameplate.hide)
 		return
 	if near["door"] != nameplate_door:
@@ -817,9 +819,7 @@ func update_nameplate() -> void:
 		(nameplate.get_child(0).get_child(1) as Label).visible = near["about"] != ""
 		nameplate.reset_size()
 		nameplate.show()
-		nameplate.modulate.a = 1.0 if GameState.settings.reduce_motion else 0.0
-		if not GameState.settings.reduce_motion:
-			nameplate.create_tween().tween_property(nameplate, "modulate:a", 1.0, 0.15)
+		nameplate.modulate.a = 0.0
 	# Over the board, wherever the camera has the door on screen.
 	var top := Vector2(nameplate_door.x * TILE + TILE / 2.0, nameplate_door.y * TILE - nameplate_over)
 	var canvas := get_viewport().get_canvas_transform()
@@ -828,6 +828,13 @@ func update_nameplate() -> void:
 	# a hut and a way out have no board to keep clear of.
 	var board := ShopSign.WIDE / 2.0 * canvas.get_scale().x if near.get("node") != null else 0.0
 	nameplate.position = plate_spot(screen, nameplate.size, get_viewport().get_visible_rect().size, board)
+	# Faded in, and out again while what rises over the world is behind it
+	# (PIX-669: the Hollow King's « +219 XP » and his crown's row went up
+	# behind the way out's plate): a win reads once, the plate stays.
+	var rect := nameplate.get_global_rect()
+	var behind := world.fx != null and world.fx.shown().any(func(risen: Rect2) -> bool: return to_screen(risen).intersects(rect))
+	var alpha := 0.0 if behind else 1.0
+	nameplate.modulate.a = alpha if GameState.settings.reduce_motion else move_toward(nameplate.modulate.a, alpha, get_process_delta_time() / PLATE_FADE_S)
 
 
 ## The nameplate gone at once, with the place its door was in.

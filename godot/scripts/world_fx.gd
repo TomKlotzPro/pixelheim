@@ -143,6 +143,11 @@ func float_text(text: String, at: Vector2, color: Color, big := false, who: Node
 	if who != null:
 		label.set_meta("who", who.get_instance_id())
 		label.set_meta("from", who.global_position)
+	# A small word, as a number, goes no lower than it came up and stays
+	# under the tags when it can't clear them (keep_clear; PIX-669: the Bone
+	# Abbot's « blocked » after « blocked » climbed onto a kill's gold).
+	if not big:
+		label.set_meta("born", label.position.y)
 	_stand(label)
 	var life := 1.8 if big else 0.6
 	var tween := label.create_tween().set_parallel()
@@ -234,10 +239,11 @@ func keep_clear(reserved: Array[Rect2], over: Array[Rect2] = [], figures: Array[
 		var margin := BIG_MARGIN if word.has_meta("big") else SLOT_MARGIN
 		var wide := rect.grow_individual(SIDE_AIR, 0.0, SIDE_AIR, 0.0)
 		var up := TextBudget.rise(taken, wide, margin, lifted, float(word.get_meta("most", MOST_LIFT)))
-		# A number with no clear height within its most stays under the tags
-		# and names over where it came up, and no lower than there (PIX-614:
-		# lifted its most, the hero's 15 stood on « The Seam Warden », a name
-		# too tall with its tag to clear). `risen`: its own rise so far.
+		# A number or a small word with no clear height within its most stays
+		# under the tags and names over where it came up, and no lower than
+		# there (PIX-614: lifted its most, the hero's 15 stood on « The Seam
+		# Warden », a name too tall with its tag to clear; PIX-669: a word on
+		# a win). `risen`: its own rise so far.
 		if word.has_meta("born") and taken.any(func(other: Rect2) -> bool: return other.intersects(Rect2(wide.position - Vector2(0, up), wide.size).grow(margin))):
 			var risen := float(word.get_meta("born")) - word.position.y
 			var came := Rect2(wide.position + Vector2(0, risen), wide.size)
@@ -411,7 +417,29 @@ func _lift_win(win: Dictionary, reserved: Array[Rect2], over: Array[Rect2]) -> A
 			line.position.y -= step
 		for i in rects.size():
 			rects[i].position.y -= step
+	# Across, inside the view, its icons too (PIX-669: a bow's long name won
+	# at the view's left edge began off the screen, its icon cut).
+	var seen := _view()
+	if seen.has_area():
+		for line: Node in lines:
+			var icon := line.get_node_or_null("icon") as Sprite2D
+			if icon != null:
+				whole = whole.merge(Rect2(icon.global_position, icon.texture.get_size() * icon.global_scale))
+		var shift := clampf(whole.position.x, seen.position.x, maxf(seen.position.x, seen.end.x - whole.size.x)) - whole.position.x
+		shift = ceilf(shift) if shift > 0.0 else floorf(shift)
+		if shift != 0.0:
+			(win["box"] as Node2D).position.x += shift
+			for i in rects.size():
+				rects[i].position.x += shift
 	return rects
+
+
+## What the camera shows of the world, or nothing (a test's world has no
+## camera).
+func _view() -> Rect2:
+	if world == null or world.camera_rig == null or world.camera_rig.camera == null:
+		return Rect2()
+	return world.camera_rig.view_rect()
 
 
 ## Where a floating label's words are drawn in the world.

@@ -20849,11 +20849,11 @@ msgid "Legend slain: %s"
 msgstr ""
 
 #: scripts/bounty_screen.gd
-msgid "No notices yet. The board waits for word from the wilds."
+msgid "No notices up now. The board waits for word from the wilds."
 msgstr ""
 
 #: scripts/bounty_screen.gd
-msgid "No notices yet. The board waits for word from the wilds.\n\nThe first one goes up when %s."
+msgid "No notices up now. The board waits for word from the wilds.\n\nThe next goes up when %s."
 msgstr ""
 
 #: scripts/bounty_screen.gd
@@ -21825,7 +21825,7 @@ msgid "Next"
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "No notices on the bounty board yet. The first goes up when %s."
+msgid "No notices on the bounty board now. The next goes up when %s."
 msgstr ""
 
 #: scripts/journal_screen.gd

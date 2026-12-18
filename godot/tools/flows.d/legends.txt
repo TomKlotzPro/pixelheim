@@ -5,7 +5,7 @@
 #
 # No ground beaten yet: no legend on the board. Maren's relics home post
 # Old Greymaw, and the forest's legends wait for it to fall.
-legend-none | --map town --at 43,22 --legend none --keys w,e --lang en | open=bounty_screen legend=wanted:none week:0 notice:No notices yet\..* | town quest screen
+legend-none | --map town --at 43,22 --legend none --keys w,e --lang en | open=bounty_screen legend=wanted:none week:0 notice:No notices up now\..* | town quest screen
 legend-not-yet | --map town --at 43,22 --delivered maren_relics --legend none --keys w,e --lang en | open=bounty_screen legend=wanted:none week:0 notice:Wanted: Old Greymaw / .* | town quest screen
 # Old Greymaw slain, the forest is beaten: in week 1 the board's
 # first notice is its first legend, Old Biscuit, what it pays and where it
