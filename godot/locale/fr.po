@@ -2605,6 +2605,10 @@ msgid "A pack meeting you against a wall now spreads round you instead of queuei
 msgstr "Une meute qui vous trouve contre un mur se répartit désormais autour de vous au lieu de faire la queue en colonne"
 
 #: assets/data/changelog.json
+msgid "A pack no longer piles onto one side of the hero: foes find their ring places from where the hero stands even over a tent's corner, and an elite orc or turncoat takes its own place in close and always presses instead of roaring"
+msgstr "Une bande ne s'entasse plus d'un seul côté du héros : les monstres trouvent leur place autour de lui même quand il se tient sur un coin de tente, et un orc ou un renégat d'élite prend sa propre place au plus près et attaque toujours au lieu de rugir"
+
+#: assets/data/changelog.json
 msgid "A pack round you against a wall no longer jitters: each foe keeps its place while you stand"
 msgstr "Une meute autour de vous contre un mur ne tremble plus : chaque ennemi garde sa place tant que vous ne bougez pas"
 
@@ -6021,6 +6025,10 @@ msgid "Overture"
 msgstr "Ouverture"
 
 #: assets/data/changelog.json
+msgid "Own Ground"
+msgstr "Chacun chez soi"
+
+#: assets/data/changelog.json
 msgid "Owned businesses pay RENT: +2g each after every victory, straight into your purse with a line in the battle log"
 msgstr "Les commerces que vous possédez versent un LOYER : +2 o chacun après chaque victoire, droit dans votre bourse, avec une ligne dans le journal de combat"
 
@@ -7569,6 +7577,10 @@ msgid "The Fork in the Path"
 msgstr "La Croisée des voies"
 
 #: assets/data/changelog.json
+msgid "The Frost Wolf wears an icy blue-grey coat instead of near-black, the empty bounty board says when the next notice goes up, the dock goes see-through behind a talk, and the Ring Toss's line sits clear of its frame"
+msgstr "Le Loup de givre porte un pelage gris-bleu glacé au lieu de presque noir, le tableau des primes vide dit quand le prochain avis sera affiché, la barre du bas devient transparente derrière une conversation, et la ligne du Lancer d'anneaux ne touche plus son cadre"
+
+#: assets/data/changelog.json
 msgid "The Frostgate"
 msgstr "La Porte-Givre"
 
@@ -8791,6 +8803,10 @@ msgstr "Voici la carte du monde : appuyez sur M pour voir la Marche des Cendre
 #: assets/data/changelog.json
 msgid "The world map is painted from the land itself, larger, and its names stand clear of each other and of the markers, in English and French"
 msgstr "La carte du monde est peinte d'après le terrain lui-même, en plus grand, et ses noms ne se chevauchent plus ni entre eux ni avec les repères, en français comme en anglais"
+
+#: assets/data/changelog.json
+msgid "The world map writes each region's name over its own ground, or leaves it off: the Sunken Marsh is west of the village again, and the Ash Fields north"
+msgstr "La carte du monde écrit le nom de chaque région sur son propre sol, ou ne l'écrit pas : le Marais englouti est de nouveau à l'ouest du village, et les Champs de Cendres au nord"
 
 #: assets/data/changelog.json
 msgid "The world now darkens with the hour instead of under a veil: gold dawns, orange dusks and blue nights, and lamps, lit windows, torches, camp fires and hearths truly light the dark around them"

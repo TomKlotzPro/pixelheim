@@ -2605,6 +2605,10 @@ msgid "A pack meeting you against a wall now spreads round you instead of queuei
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A pack no longer piles onto one side of the hero: foes find their ring places from where the hero stands even over a tent's corner, and an elite orc or turncoat takes its own place in close and always presses instead of roaring"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A pack round you against a wall no longer jitters: each foe keeps its place while you stand"
 msgstr ""
 
@@ -6021,6 +6025,10 @@ msgid "Overture"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Own Ground"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Owned businesses pay RENT: +2g each after every victory, straight into your purse with a line in the battle log"
 msgstr ""
 
@@ -7569,6 +7577,10 @@ msgid "The Fork in the Path"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Frost Wolf wears an icy blue-grey coat instead of near-black, the empty bounty board says when the next notice goes up, the dock goes see-through behind a talk, and the Ring Toss's line sits clear of its frame"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Frostgate"
 msgstr ""
 
@@ -8790,6 +8802,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The world map is painted from the land itself, larger, and its names stand clear of each other and of the markers, in English and French"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The world map writes each region's name over its own ground, or leaves it off: the Sunken Marsh is west of the village again, and the Ash Fields north"
 msgstr ""
 
 #: assets/data/changelog.json
