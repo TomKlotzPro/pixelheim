@@ -414,8 +414,13 @@ static func page_labels(sheets: Array[Dictionary], discovered: Dictionary) -> Ar
 ## taken; wholly inside `within` (the map it names, on the Reach's page: not
 ## over the next region's edge), or with `mostly` its centre or half of it
 ## over that map (a long name on a narrow strip), and anywhere on the page
-## without one.
-static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, mark: float, taken: Array[Rect2] = [], within := Rect2(), mostly := false) -> Vector2:
+## without one. A way's name goes only where it lies nearer its door than
+## any of the `marks` (their middles) not on the door (past the first
+## tries' offset: Liane's Observatory's waypoint, three cells under the Ice
+## Cave's door, is that door's), so it reads as that door's (PIX-662's
+## review: « La Grotte de glace », swept across the Frostgate, lay by
+## Gunnar's camp, and « The Sea Cave » by Saltmere Hamlet).
+static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, mark: float, taken: Array[Rect2] = [], within := Rect2(), mostly := false, marks: Array[Vector2] = []) -> Vector2:
 	var tries: Array[Vector2] = []
 	# Past the marker's dark rim, and the goal's diamond round it.
 	var off := floorf(mark / 2.0) + 6.0 + GAP if way else GAP
@@ -472,6 +477,9 @@ static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, m
 		).round()
 		var rect := Rect2(kept, size)
 		if not ((area.has_point(rect.get_center()) or rect.intersection(area).get_area() * 2.0 >= rect.get_area()) if mostly else area.encloses(rect)):
+			continue
+		var own := rect.get_center().distance_to(spot)
+		if way and marks.any(func(other: Vector2) -> bool: return other.distance_to(spot) > off and other.distance_to(rect.get_center()) <= own):
 			continue
 		if not taken.any(func(other: Rect2) -> bool: return other.grow(GAP).intersects(rect)):
 			return kept

@@ -543,6 +543,49 @@ func test_every_region_name_lies_over_its_own_ground() -> void:
 	Text.apply("en")
 
 
+## PIX-662's review: a way's name reads as its door's - « La Grotte de
+## glace », swept across the Frostgate, lay at its foot by Gunnar's camp,
+## 115 px from the observatory, « The Sea Cave » by Saltmere Hamlet. Every
+## way's name a page writes lies nearer its own door than any other mark, on
+## every page, walked or charted, in English and in French, opened from the
+## village and from each of the Reach's maps.
+func test_every_way_name_lies_by_its_own_door() -> void:
+	var walked: Dictionary = GameState.world.discovered
+	var charted := {}
+	Atlas.walk_all(charted)
+	var starts: Array = ["town"] + Atlas.sheets("overworld", charted, "overworld").map(func(sheet: Dictionary) -> String: return sheet["id"])
+	for charting: bool in [false, true]:
+		GameState.world.discovered = charted if charting else walked
+		for lang: String in ["en", "fr"]:
+			Text.apply(lang)
+			for from: String in starts:
+				var screen: MapScreen = _open(from)[0]
+				for turn in screen.pages.size():
+					var painting := screen.painting
+					var doors := {}
+					for gate: Dictionary in painting._gates:
+						doors[Gates.mark(gate["gate"])] = [Vector2(gate["cell"]) + Vector2(0.5, 0.5)]
+					for named: Dictionary in Atlas.page_labels(painting._on_page(), GameState.world.discovered):
+						if named["way"]:
+							doors[named["text"]] = doors.get(named["text"], []) + [named["at"]]
+					var marks: Array[Rect2] = painting.mark_boxes()
+					for label: Dictionary in painting._labels:
+						if not label["way"]:
+							continue
+						var middle: Vector2 = label["at"] + label["size"] / 2.0
+						var door: Vector2 = doors[label["text"]].map(func(at: Vector2) -> Vector2: return at * painting.tile_px).reduce(func(a: Vector2, b: Vector2) -> Vector2: return a if a.distance_to(middle) <= b.distance_to(middle) else b)
+						var own := middle.distance_to(door)
+						for mark: Rect2 in marks:
+							# The marks on its door aside (its waypoint, the goal's
+							# diamond): those the solver's first tries stand past.
+							if mark.get_center().distance_to(door) > floorf(painting._mark() / 2.0) + 6.0 + Atlas.GAP:
+								assert_lt(own, middle.distance_to(mark.get_center()), "%s, %s, from %s, on %s's page: %s nearer its door than the mark at %s" % [lang, "charted" if charting else "walked", from, screen.page, label["text"], mark.get_center()])
+					_key(screen, KEY_D)
+				screen.close()
+				await wait_process_frames(1)
+	Text.apply("en")
+
+
 ## Each region name `painting`'s page may write -> the page's cells of its
 ## ground: each wild region's cells, and each map's but the page's own (the
 ## title names that one). The wild regions' names go in `wild` too.
