@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.454.0",
+      "date": "2026-12-18",
+      "codename": "Plain Sight",
+      "notes": [
+        "A foe's tell stays in view: the rally's flexing arm and the smugglers' gunner's reload clock step beside the foe's head when the hero stands on it, instead of fading, so you always see which one to strike",
+        "In a pack fight, the pack's level tag gives way to a foe's tell instead of covering it"
+      ]
+    },
+    {
       "version": "0.453.0",
       "date": "2026-12-18",
       "codename": "Hear Me Out",

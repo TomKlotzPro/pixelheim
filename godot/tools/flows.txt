@@ -301,6 +301,14 @@ trick-golem-pack | fight slay pack --foe golem --foe-left 0.5 --wait 4 | mobs=2 
 trick-volley | fight hurt --foe pirate_gunner --foe-distance 3 --foe-left 0.9 --wait 4 | tricks=volley:1 | combat
 trick-volley-still | fight hurt still --foe pirate_gunner --foe-distance 3 --foe-left 0.9 --wait 4 | tricks=volley:1 | combat
 trick-volley-felled | fight kill hurt pack --foe pirate_gunner --role ranger --level 6 --wait 0.5 | map=town mobs=0 tricks=volley:[1-9] | combat
+# PIX-666, PIX-667: a tell that says « strike this one now » reads clear.
+# In a pack of gunners the pack's one tag, on its nearest, gives way to a
+# reloading gunner's clock (it hid all but the clock's rim); with the hero
+# standing a row over the loud orc, its arm reads beside its head (made way
+# for the hero, it hid through the whole rally), a reloading clock too.
+tell-gunner-pack | fight hurt pack --foe pirate_gunner --foe-distance 3 --role warrior --level 8 --wait 0.8 | tells=reload:head tricks=volley:1 | combat
+tell-rally-over | fight hurt pack ontell --foe orc --role warrior --level 8 --wait 2 | tells=loud:[lr][a-z]+t tricks=rally:1 | combat
+tell-reload-over | fight hurt pack ontell --foe pirate_gunner --foe-distance 3 --role warrior --level 8 | tells=reload:[lr][a-z]+t tricks=volley:1 | combat
 # A wolf keeps its wounds (PIX-493): struck to half its health from four
 # cells off, the hero rolls twice away from it, past its leash; ten seconds
 # on, hunting still or gone home, it is as hurt as the blow left it (it

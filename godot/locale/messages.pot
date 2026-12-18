@@ -2461,6 +2461,10 @@ msgid "A foe's level plate and health bar fade while your hero stands under them
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A foe's tell stays in view: the rally's flexing arm and the smugglers' gunner's reload clock step beside the foe's head when the hero stands on it, instead of fading, so you always see which one to strike"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A footer names only the keys that do something; the counters' lists wrap round and end on whole rows"
 msgstr ""
 
@@ -4810,6 +4814,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In a fight, a foe's \"!\" stands over that foe, your blows' numbers come up at the foe's side rather than over your head, and a level-up's burst is drawn behind you"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In a pack fight, the pack's level tag gives way to a foe's tell instead of covering it"
 msgstr ""
 
 #: assets/data/changelog.json

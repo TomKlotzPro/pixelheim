@@ -144,6 +144,7 @@ kill |  | with fight: swing until it drops (five minutes of play at most, PIX-37
 pack |  | with fight: the foe's pack round it, Foes.PACK_SIZE of its kind all on the hunt; with kill, swings at the nearest until the whole pack is down (PIX-340)
 rollaway |  | with fight: after it the hero rolls twice away from the foe, as the first hint teaches, and the report adds foes= (PIX-493) | rollaway | 685
 --pack-size | <n> | with pack: n foes in it in place of Foes.PACK_SIZE (PIX-492: five felled in one fight)
+ontell |  | with fight: once a foe's trick shows its mark (a loud one's arm, a reloading gunner's clock), the hero stands a row over that foe, on its mark (PIX-667) | ontell | 687
 flee |  | run for the map's first way out mid-fight (PIX-232) | flee | 690
 chapter |  | chapter cards on (harness runs skip them otherwise): the card of the chapter the story is at, as the world shows it once free, waited for with its entrance; the report adds chapter= and rose= (PIX-253 step 2) | chapter | 700
 --keys | <k,k> | real key presses, one at a time, at whatever the run opened (e, esc, space, enter, w, a, s, d, j to strike, 1 for the first skill...; a pad's back, pad_up, pad_down, and pad_pgup, pad_pgdn for its right stick, PIX-487; wait: half a second with no key, PIX-486) | keys | 710
