@@ -436,9 +436,13 @@ func _frame(views: Array[MapView]) -> void:
 	ridge.visible = ids.size() > 1
 	var margin := Vector2.ONE * Seam.RIDGE_MARGIN * MapView.TILE
 	# On the ground's dual grid, half a tile up and left of the cells, so its
-	# pines stand in the rows of those crowning the rock past each map's edge.
+	# pines stand in the rows of those crowning the rock past each map's edge,
+	# its tile laid from the plane's cell (0, 0): its woods stay put as the
+	# maps drawn change (PIX-663).
 	ridge.position = rect.position - margin - Vector2.ONE * MapView.TILE / 2.0
-	ridge.region_rect = Rect2(Vector2.ZERO, rect.size + margin * 2.0)
+	var side := float(Seam.RIDGE_CELLS * MapView.TILE)
+	var first := Vector2(bounds.position * MapView.TILE) - margin
+	ridge.region_rect = Rect2(Vector2(fposmod(first.x, side), fposmod(first.y, side)), rect.size + margin * 2.0)
 	var waters := {}
 	for view: MapView in views:
 		waters[view.data.id] = view.kept.water_image
@@ -593,7 +597,11 @@ func _warm(left: float, fresh: bool) -> void:
 static func plane_units(slices: Slicer) -> void:
 	for id: String in ReachPlane.maps():
 		slices.add("plan_size", ReachPlane.size_of.bind(id))
-	slices.add("plan_ridge", Seam.ridge_texture)
+	# The sheets read back off the graphics card a kind of their own, a frame
+	# to itself ahead of a door (MapAhead._learned).
+	slices.add("plan_ridge_sheets", Seam.ridge_unit.bind(0))
+	for i in range(1, Seam.RIDGE_UNITS):
+		slices.add("plan_ridge", Seam.ridge_unit.bind(i))
 	slices.add_each("plan_ruin_art", RuinArt.LOOKS.size(), RuinArt.draw_look)
 
 

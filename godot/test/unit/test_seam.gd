@@ -475,7 +475,18 @@ func test_every_road_out_is_a_way_two_cells_wide() -> void:
 	assert_eq(roads, 12)
 
 
-func test_the_ridge_is_rock_under_forest() -> void:
-	var ridge := Seam.ridge_texture()
-	assert_eq(ridge.get_size(), Vector2(64, 64), "four cells square, tiled")
+## PIX-663: four cells of the crowns tiled were Shade's one pine in a ruled
+## grid past every map's edge, a block of it the screen's height west of the
+## Frostgate. The ridge is rock under a mixed wood now, a tile wider than
+## most of the screen (a tree comes again once at most), no two cells alike.
+func test_the_ridge_is_rock_under_a_mixed_wood() -> void:
+	var ridge := Seam.ridge_texture().get_image()
+	var cells := ridge.get_width() / MapView.TILE
+	assert_eq(ridge.get_height(), ridge.get_width(), "square, tiled")
+	assert_gte(cells, 24, "a tile wider than most of the screen")
+	var seen := {}
+	for y in cells:
+		for x in cells:
+			seen[hash(ridge.get_region(Rect2i(x * MapView.TILE, y * MapView.TILE, MapView.TILE, MapView.TILE)).get_data())] = true
+	assert_eq(seen.size(), cells * cells, "no two cells of the ridge alike")
 	assert_eq(Seam.bounds_of(["overworld", "saltmere"]), Rect2i(0, 0, 96, 98))

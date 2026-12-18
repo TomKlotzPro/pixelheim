@@ -34,8 +34,9 @@ const PACK := 1024
 ## the last laying the houses and the group: the Deepwood's 2129 at once
 ## took 2-3 ms on the desktop, a few times that in the browser, past a
 ## frame's budget beside the hero. A fixed count: what stands is cast by
-## the units before, so it can't count them (PIX-304).
-const UNITS := 6
+## the units before, so it can't count them (PIX-304). Twelve since the
+## rims' woods (PIX-663) cast twice as many as six were sized for.
+const UNITS := 12
 
 static var _shade: ShaderMaterial
 static var _pieces := {}
