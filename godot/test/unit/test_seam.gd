@@ -324,7 +324,7 @@ func _kept_and_read() -> Array[Dictionary]:
 ## one wide with the Reach's dead trees drawn across it (overworld 0,26). Each
 ## line stitched as Neighbours stitches it, with its two maps' burn, crowns
 ## no corner whose four cells all burn as the map holding each has them (the
-## ridge between two maps as the edge it takes after), anywhere on the plane.
+## ridge between two maps as the map it takes after reads it), anywhere on the plane.
 func test_no_line_crowns_rock_that_burns_where_three_maps_meet() -> void:
 	var both := _kept_and_read()
 	var kept: Dictionary = both[0]
@@ -349,7 +349,8 @@ func test_no_line_crowns_rock_that_burns_where_three_maps_meet() -> void:
 ## PIX-659: the ridge between two maps lay untoned, Shade's green, under the
 ## burn between Blackiron and the Mirefen, a lawn ruled along its row beside
 ## the burnt farmstead. Laid with the maps' burn, its rock that burns is
-## toned burnt rock, as the edge it takes after; the rest stays untoned.
+## toned burnt rock, as the map it takes after reads it (PIX-661: its own
+## rock, not that map's edge); the rest stays untoned.
 func test_the_ridge_between_two_maps_is_toned_as_it_burns() -> void:
 	var both := _kept_and_read()
 	var kept: Dictionary = both[0]
@@ -370,9 +371,9 @@ func test_the_ridge_between_two_maps_is_toned_as_it_burns() -> void:
 	for x in range(-Seam.MASK_MARGIN, 0):
 		var cell := Vector2i(x, 26)
 		var after := ReachPlane.between(cell)
-		var burns := (kept[after["map"]] as KeptGround).burnt.has(after["cell"])
+		var burns := (reads[after["map"]] as Dictionary).has(cell - ReachPlane.origin(after["map"]))
 		assert_eq(plain.get_pixelv(cell - first), Color(0, 0, 0, 0), "%s untoned laid with no burn" % cell)
-		assert_eq(laid.get_pixelv(cell - first).to_rgba32(), tone if burns else 0, "%s toned as %s %s" % [cell, after["map"], after["cell"]])
+		assert_eq(laid.get_pixelv(cell - first).to_rgba32(), tone if burns else 0, "%s toned as %s reads it" % [cell, after["map"]])
 		toned += int(burns)
 		left += int(not burns)
 	assert_gt(toned, 0, "burnt ridge by the farmstead")

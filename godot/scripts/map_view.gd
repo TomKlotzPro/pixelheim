@@ -64,6 +64,9 @@ var ember_layer: TileMapLayer
 ## workings dressing a mining country (AshLand.workings) with the cells
 ## their pieces take, where nothing else is drawn (PIX-308).
 var snags := {}
+## Past its edges, whether one stands at a cell (_snag_at), worked out once:
+## each is asked by six cells of the ridge's woods (PIX-661's review).
+var snags_past := {}
 var workings := {}
 var worked := {}
 ## The streets' paving in the Medieval Age's stone, by the town's age, and
@@ -321,10 +324,13 @@ const RIDGE_WOODS := 4
 ## took up to 1.5 ms on the desktop, a few times that in a browser; twenty
 ## cells of two trees each 0.9 ms: PIX-660).
 const RIDGE_SPAN := 10
-## The cells over a tree's foot a tall one's crown reaches into: under rock
-## that burns, where a dead tree may stand, the trees are short (PIX-659's
-## review).
-const NORTH: Array[Vector2i] = [Vector2i(-1, -1), Vector2i.UP, Vector2i(1, -1)]
+## The cells over a tree's foot a tall one's crown reaches into: under a dead
+## tree there the trees are short (PIX-659's review). A crown 32 px high
+## reaches 6-11 px into the row two up, where a dead tree's foot stands
+## (PIX-661's review: one row only hid half of four feet).
+const NORTH: Array[Vector2i] = [
+	Vector2i(-1, -1), Vector2i.UP, Vector2i(1, -1), Vector2i(-1, -2), Vector2i(0, -2), Vector2i(1, -2),
+]
 ## The shadow under a tree or a bush of the woods (PIX-449), shares of its
 ## picture: about its crown's width, cast from about its crown's height;
 ## and under a dead tree of the Ash, a little across, its bare branches
@@ -1052,14 +1058,17 @@ func _ridge_near(gap: Dictionary) -> Rect2i:
 ## with each map's rim a block of it six rows deep east of the Ash's rim. A
 ## forest's trees stand over the pines as Woods grows them, two a cell
 ## (Woods.RIDGE, PIX-660), by the cell's place in the plane, in the look of
-## that map's edge; none on rock that burns as this map reads it, and right
-## under rock that burns one no taller than its cell (a tall one's crown hid
-## a dead tree's foot), nor where the field stands something already. The
-## cells of the map across the ridge are this one's pad's (`woods_beside`):
-## drawn here while that map isn't, as it draws them, its field's pine or
-## rock where it grows one (the review: from inside Blackiron, with the
-## Mirefen not drawn, they were the pad's one pine in blocks), and hidden
-## while it is (Neighbours).
+## that map's edge; none on rock that burns as this map reads it, within a
+## tall crown's reach under a dead tree (NORTH, two rows) none taller than
+## its cell and right under it one alone (a tall one's crown hid its foot:
+## `_snag_at`; PIX-661: under all burnt rock, the line through the ridge
+## bent, most of its wood stood short, one a cell, and the crowns' pines
+## showed between them in columns, the green rock's lawn round them), nor
+## where the field stands something already. The cells of the map across
+## the ridge are this one's pad's (`woods_beside`): drawn here while that map
+## isn't, as it draws them, its field's pine or rock where it grows one (the
+## review: from inside Blackiron, with the Mirefen not drawn, they were the
+## pad's one pine in blocks), and hidden while it is (Neighbours).
 func _decor_ridge(span: Vector3i) -> void:
 	if kept == null:
 		return
@@ -1087,16 +1096,17 @@ func _decor_ridge(span: Vector3i) -> void:
 			var tile: String = data.grid[cell] if map_id == data.id else MapData.tile_by_id(map_id, there)
 			if tile != "mountain" or not (ends.has_point(cell) or sides.has_point(cell) or _walled_in(cell, origin)):
 				continue
-		if kept.burnt_read.has(ReachPlane.origin(map_id) + there - origin) or field.has(cell) or bare.has(cell):
+		if kept.burnt_read.has(cell) or field.has(cell) or bare.has(cell):
 			continue
 		var look := Woods.look_at(data, there) if map_id == data.id else Woods.look_by_id(map_id, there)
-		var under_burn := NORTH.any(func(step: Vector2i) -> bool: return kept.burnt_read.has(cell + step))
+		var under := NORTH.filter(func(step: Vector2i) -> bool: return _snag_at(cell + step, origin))
+		var right_under := under.any(func(step: Vector2i) -> bool: return step.y == -1)
 		# Where that map's field grows a pine or a rock on its rock, it
 		# stands that (_add_field_decor), not the ridge's: a tree of the
 		# ridge's popped into it as that map was drawn (PIX-660).
 		var grown := _field_by_id(map_id, there) if map_id != data.id and not ridge.has_point(cell) else -1
 		var pieces := Woods.pieces("mountain", there, grown, look) if grown >= 0 \
-			else Woods.pieces(Woods.RIDGE, origin + cell, Woods.ridge_choice(origin + cell), look, under_burn)
+			else Woods.pieces(Woods.RIDGE, origin + cell, Woods.ridge_choice(origin + cell), look, not under.is_empty(), right_under)
 		if map_id == data.id:
 			ridge_woods[cell] = pieces
 		else:
@@ -1115,15 +1125,36 @@ func show_beside(shown: Array) -> void:
 
 
 ## What the field grows on map `map_id`'s rock at `cell` as its file has it
-## (Scatter.choice, reading its rim two cells round), -1 for none.
+## (Scatter.choice), -1 for none.
 static func _field_by_id(map_id: String, cell: Vector2i) -> int:
+	return Scatter.choice(_round_by_id(map_id, cell), cell)
+
+
+## Map `map_id`'s cells two round `cell` as its file has them: what Scatter
+## reads of a ridge's rim.
+static func _round_by_id(map_id: String, cell: Vector2i) -> Dictionary:
 	var grid := {}
 	for y in range(-2, 3):
 		for x in range(absi(y) - 2, 3 - absi(y)):
 			var tile := MapData.tile_by_id(map_id, cell + Vector2i(x, y))
 			if tile != "":
 				grid[cell + Vector2i(x, y)] = tile
-	return Scatter.choice(grid, cell)
+	return grid
+
+
+## Whether a dead tree stands at `cell`: this map's own (`snags`), or past
+## its edges the one the map there grows on its rock that burns as this map
+## reads it (AshLand.snag; where that map keeps the cell bare it stands
+## none, and the tree here stays short all the same). The ridge grows none.
+func _snag_at(cell: Vector2i, origin: Vector2i) -> bool:
+	if data.grid.has(cell):
+		return snags.has(cell)
+	if not kept.burnt_read.has(cell):
+		return false
+	if not snags_past.has(cell):
+		var at := ReachPlane.at(origin + cell)
+		snags_past[cell] = not at.is_empty() and AshLand.snag(_round_by_id(at["map"], at["cell"]), at["cell"]) >= 0
+	return snags_past[cell]
 
 
 ## Whether this map's `cell` and its four neighbours are all rock, past its

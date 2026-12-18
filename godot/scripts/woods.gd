@@ -167,8 +167,11 @@ static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictiona
 ## (from the cell's top-left, in pixels), "own" (drawn in its own colours, not
 ## the region's tone), "tall" (a tree or a rock, not undergrowth)}], back to
 ## front. `short`: no tree taller than its cell, whose crown would hide the
-## foot of a dead tree standing north of it (PIX-659's review).
-static func pieces(tile: String, cell: Vector2i, choice: int, look: String, short := false) -> Array[Dictionary]:
+## foot of a dead tree standing north of it (PIX-659's review); `lone`: one
+## tree, not two (a thicket's second stands 5 px north, a short one's crown
+## in the row above; PIX-661's review: a dead tree two rows north leaves a
+## thicket of two short ones).
+static func pieces(tile: String, cell: Vector2i, choice: int, look: String, short := false, lone := short) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if choice < 0:
 		return out
@@ -183,13 +186,13 @@ static func pieces(tile: String, cell: Vector2i, choice: int, look: String, shor
 		out.append(_tall(_free(choice, foot)))
 		return out
 	var stand := thickness(cell) if tile == FOREST else (THICKET if tile == RIDGE else 0.5)
-	var thick := stand >= THICKET and not short
+	var thick := stand >= THICKET and not lone
 	if thick:
 		# Two trees share the cell, the second behind the first.
 		var partner := foot + Vector2(PARTNER.x if (h >> 9) % 2 == 0 else -PARTNER.x, PARTNER.y)
-		out.append(_tree(cell, 3, partner, look, medieval, choice, false))
+		out.append(_tree(cell, 3, partner, look, medieval, choice, false, short))
 	var glade := stand < GLADE
-	out.append(_tree(cell, 4, foot, look, medieval, choice, thick and (h >> 11) % BIG_ONES == 0, glade or short))
+	out.append(_tree(cell, 4, foot, look, medieval, choice, thick and not short and (h >> 11) % BIG_ONES == 0, glade or short))
 	if tile == FOREST and not glade and (h >> 13) % 100 < UNDER_TREES:
 		var front := foot + Vector2(-4 if (h >> 9) % 2 == 0 else 4, 3)
 		out.append(_undergrowth(cell, front, medieval, look))
