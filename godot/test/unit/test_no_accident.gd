@@ -334,6 +334,39 @@ func test_marens_relic_story_left_early_is_told_again() -> void:
 	GameState.progression = kept
 
 
+## PIX-665: Esc on Barker Jory's first line, or a step away, opened the ring
+## toss anyway, and the mayor's talk his ledger: what a talk leads to opens
+## only once it is heard to its end, as its quest is taken (PIX-486).
+func test_a_talk_left_early_opens_nothing() -> void:
+	var kept: ProgressionState = GameState.progression
+	GameState.progression = ProgressionState.new()
+	GameState.progression.prologue = Prologue.DONE
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	var interaction: Interaction = autofree(Interaction.new())
+	interaction.world = world
+	var opened := func() -> Array:
+		return world.get_children().filter(func(node: Node) -> bool: return (node is RingTossScreen or node is TownHallScreen) and not node.is_queued_for_deletion())
+	for npc: Dictionary in [Npcs.festival_barker(), Npcs.by_id("mayor", [])]:
+		for left: StringName in [&"ui_cancel", &"move_down"]:
+			interaction.talk(npc)
+			var box: DialogueBox = world.get_child(-1)
+			assert_gt(box.npc["lines"].size(), 1, "%s says more than a line" % npc["id"])
+			box._unhandled_input(_press(left))
+			assert_true(box.is_queued_for_deletion(), "%s on the first line leaves %s" % [left, npc["id"]])
+			assert_eq(opened.call(), [], "and opens nothing")
+		interaction.talk(npc)
+		var heard: DialogueBox = world.get_child(-1)
+		for line: String in heard.npc["lines"]:
+			heard._unhandled_input(_press(&"interact"))
+		var screens: Array = opened.call()
+		assert_eq(screens.size(), 1, "%s heard out opens his screen" % npc["id"])
+		for screen: Screen in screens:
+			screen.close()
+		# Gone from the top, so the next talk takes the keys.
+		await get_tree().process_frame
+	GameState.progression = kept
+
+
 ## PIX-571: a hand-in talk says the giver's thanks, so the plate at its close
 ## doesn't; but the talk that hands Maren the four relics is Liane's story,
 ## and her thanks were then said nowhere. They end the story; left before

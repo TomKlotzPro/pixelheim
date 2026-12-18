@@ -4629,6 +4629,10 @@ msgid "Health comes back slowly while you're out of a fight"
 msgstr "La santé revient lentement hors des combats"
 
 #: assets/data/changelog.json
+msgid "Hear Me Out"
+msgstr "Jusqu'au bout"
+
+#: assets/data/changelog.json
 msgid "Hearth and Home"
 msgstr "Feu et foyer"
 
@@ -5051,6 +5055,10 @@ msgstr "Apprenez de nouvelles compétences, améliorez les anciennes ou prenez d
 #: assets/data/changelog.json
 msgid "Leaves drift down through the forests, dust floats in the light of every room, and embers rise from forges, hearths and camp fires"
 msgstr "Des feuilles tombent en virevoltant dans les forêts, la poussière flotte dans la lumière de chaque pièce, et des braises s'élèvent des forges, des âtres et des feux de camp"
+
+#: assets/data/changelog.json
+msgid "Leaving a talk early with Esc or a step opens nothing: Barker Jory's Ring Toss, Mayor Aldric's projects ledger and Morvax's throne open only once their talk is heard out"
+msgstr "Quitter une conversation en cours avec Échap ou un pas n'ouvre plus rien : le Lancer d'anneaux de Jory le bonimenteur, le registre des projets du maire Aldric et le trône de Morvax ne s'ouvrent qu'une fois leur discours écouté jusqu'au bout"
 
 #: assets/data/changelog.json
 msgid "Leaving a talk with Esc takes no quest, and the giver asks again next time"
@@ -7763,6 +7771,10 @@ msgstr "Les deux marécages de la Marche, près de la route des Marais de Fange 
 #: assets/data/changelog.json
 msgid "The Reach's west and east rims are notched instead of running down the screen as straight cliff lips, by the Sunken Marsh, the Deepwood's road and the Ash below Greyhold"
 msgstr "Les bords ouest et est de la Marche des Cendres sont échancrés au lieu de descendre l'écran en lèvres de falaise toutes droites, le long du Marais englouti, de la route des Bois-Profonds et de la cendre sous Greyhold"
+
+#: assets/data/changelog.json
+msgid "The Ring Toss counts the rings on the peg out of the round's three throws, never « 0 of 0 »"
+msgstr "Le Lancer d'anneaux compte les anneaux sur le piquet sur les trois lancers de la manche, jamais « 0 sur 0 »"
 
 #: assets/data/changelog.json
 msgid "The Satchel"

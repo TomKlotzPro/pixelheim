@@ -4,7 +4,7 @@
 
 **Start:** three sessions, each a fresh profile. Stop each before starting the next.
 1. `start --lang fr`: the title, Options, the opening scene, then hero creation, up to the first fight on the road. The captions move on by themselves (`SKILL.md`): read them by polling `wait:0.6`, and press no E in the opening. The title keeps the row last chosen, so after Esc from Options press W to New Game before E.
-2. `start --lang fr --map town --at 11,8 --flags "--prologue 5"`, then `keys "w, e"`: Maren and the dawn's boxes. For the night's earlier steps: the night runs 1, 2, 6, 3, 4, 7, 8, 9, 5 (prologue.gd:25), and `--prologue N` alone starts on the square, a long walk away, so add the `--at` the flows use (flows `ash-*`): 2 the gate; 6 the hounds at 40,8; 3 Bram under the beam at 62,11 (the caller on Upper Street); 4 Sela (`--talk-to innkeeper`, flow cap-kept); 7 the cap; 8 the well from 34,32 with `d, e`, and a fire from 21,24 with `s, e`; 9 the embers at 38,23; 5 Maren at 11,8. Then `start --lang fr --role warrior --map town`: the village's people by day.
+2. `start --lang fr --map town --at 11,8 --flags "--prologue 5"`, then `keys "w, e"`: Maren and the dawn's boxes. For the night's earlier steps: the night runs 1, 2, 6, 3, 4, 7, 8, 9, 5 (prologue.gd:25), and `--prologue N` alone starts on the square, a long walk away, so add the `--at` the flows use (flows `ash-*`): 2 the gate, on the road: `--prologue 2 --map overworld --at 48,34` (on the town map the gate step passes at once and the hounds' line shows: world_stage.gd:146-148, questing.gd:615-617); 6 the hounds at 40,8; 3 Bram under the beam at 62,11 (the caller on Upper Street); 4 Sela (`--talk-to innkeeper`, flow cap-kept); 7 the cap; 8 the well from 34,32 with `d, e`, and a fire from 21,24 with `s, e`; 9 the embers at 38,23; 5 Maren at 11,8. Then `start --lang fr --role warrior --map town`: the village's people by day.
 3. `start --lang fr --role warrior --map town_shop --flags shop`: a shop's goods.
 
 Quote the words from `look`'s `text` and `hud` when they show them, so the quote is exact.
@@ -13,7 +13,7 @@ Quote the words from `look`'s `text` and `hud` when they show them, so the quote
 
 ## Route
 
-Start with what 2026-12-15 left: the Night of Ash's other steps (session 2's cells); the legends' other trophies, and one on the shelf (a legend's trophy comes from `topple` at its camp, never from `--legend`); and the turncoat bowman's Bestiary line. It needs a bowman in a pack with blades, and no preset is sure to give one (Greyhold's packs draw turncoat 4, bowman 2, cutthroat 1: combat.json `regions.castle`); a pack of bowmen alone never rallies. The 2026-12-15 run reached at last the Sela talk and the dawn's boxes, floor 2 of all four dungeons, the projects ledger and the board with Large text, and « esquivé » and « Interrompu ! ».
+Start with what 2026-12-17 left: the Night of Ash in real play past the first bucket; a legend's trophy on the shelf (a legend's trophy comes from `topple` at its camp, never from `--legend`); and What's new below v0.441 (« Quoi de neuf », under « Options » on the title). The turncoat bowman's Bestiary line is off the route after three runs: no preset fields a bowman among blades, and a pack of bowmen alone never rallies. The main session reads it in fr.po (11028-11029) instead. The 2026-12-17 run reached at last the Night's other steps (by preset), all ten legend notices, a trophy in the pack, and the Deep's stair question.
 
 Maren's tin talk comes before her other lines: add `--seen maren_tin` for any of them.
 
@@ -29,6 +29,7 @@ Maren's tin talk comes before her other lines: add `--seen maren_tin` for any of
 - **Floats and ranks.** « esquivé » floats only when a blow lands during the roll: roll into the foe or against a wall, since a roll away on open ground leaves the blow's reach and shows nothing. « Interrompu ! » floats when a stun takes hold during a foe's tell: `--role warrior --level 5 --flags "fight --foe orc"`, then « Coup de bouclier » (key 2) while `foes[].mode` reads `bite`; it stuns about one time in two. Each role's second rank bears the role's own name (« Guerrier », « Mage »), as in English. Villagers wander: walk to one with a loop that reads `npcs` and taps toward them before E.
 - **Captions.** Time each one with 0.15 s polls (as french-opus/detect.py did on 2026-12-02). A caption that clears while `text` still ends in `[still typing]` is cut (PIX-594).
 - **Words only.** Colours, greyed rows and the way through a map belong to the other players.
+- **Presets with gaps.** `--deed legend:<id>` and `--deed grudge` leave {name} unfilled (deed_talk/feature.gd:21-24): judge the voice, not the gap.
 - **Text that doesn't fit**: cut off, running out of its frame or button, overlapping other text. French runs about a third longer than English.
 - **English left over**: any English word on a French screen, apart from names.
 - **Mistakes**: spelling, grammar, gender and number agreement, a word missing.

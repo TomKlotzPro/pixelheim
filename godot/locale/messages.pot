@@ -4629,6 +4629,10 @@ msgid "Health comes back slowly while you're out of a fight"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Hear Me Out"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Hearth and Home"
 msgstr ""
 
@@ -5050,6 +5054,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Leaves drift down through the forests, dust floats in the light of every room, and embers rise from forges, hearths and camp fires"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Leaving a talk early with Esc or a step opens nothing: Barker Jory's Ring Toss, Mayor Aldric's projects ledger and Morvax's throne open only once their talk is heard out"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7762,6 +7770,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The Reach's west and east rims are notched instead of running down the screen as straight cliff lips, by the Sunken Marsh, the Deepwood's road and the Ash below Greyhold"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The Ring Toss counts the rings on the peg out of the round's three throws, never « 0 of 0 »"
 msgstr ""
 
 #: assets/data/changelog.json
