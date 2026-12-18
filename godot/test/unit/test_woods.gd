@@ -280,14 +280,21 @@ func test_the_ridge_between_two_maps_grows_the_woods() -> void:
 			var trees := 0
 			for piece: Dictionary in view.ridge_woods[cell]:
 				tallest[plane] = maxf(tallest.get(plane, 0.0), (piece["rect"] as Rect2).size.y)
-				trees += int(piece["tall"])
+				trees += int(piece.get("tall", false))
+			if view._kept_clear(cell):
+				assert_lte(tallest.get(plane, 0.0), float(MapView.TILE), "%s: kept clear at %s, low over its crowns" % [map_id, plane])
+				continue
 			var lone := MapView.NORTH.any(func(step: Vector2i) -> bool: return step.y == -1 and snags.has(plane + step))
 			short_ones += int(lone)
-			# And two small ones in front on a wood's last row (PIX-663), by a
-			# dead tree one, as low (its review: the crowns showed between).
+			# And small ones in front where its wood ends (PIX-663): two on its
+			# last row (by a dead tree one), one on its last column west or east
+			# but toward a dead tree (and a bush by one, low: its review, the
+			# crowns between).
 			var short := MapView.NORTH.any(func(step: Vector2i) -> bool: return snags.has(plane + step))
-			var edge := view._edge(cell) and not short
-			assert_eq(trees, (1 if lone else 2) + (1 if short else 2 * int(edge)), "%s: %s trees at %s" % [map_id, "one, short," if lone else "two", plane])
+			var edges := view._edges(cell)
+			var south := int((edges & Woods.SOUTH) != 0)
+			var front := (south if short else 2 * south) + int((edges & Woods.WEST) != 0) + int((edges & Woods.EAST) != 0)
+			assert_eq(trees, (1 if lone else 2) + front, "%s: %s trees at %s" % [map_id, "one, short," if lone else "two", plane])
 			assert_false(view.kept.burnt_read.has(cell), "%s: no tree on burnt rock at %s" % [map_id, plane])
 			var after := ReachPlane.between(plane)
 			if after.is_empty():
@@ -310,7 +317,7 @@ func test_the_ridge_between_two_maps_grows_the_woods() -> void:
 		for step: Vector2i in MapView.NORTH:
 			if snags.has(plane + step):
 				under += 1
-				assert_lte(tallest[plane], float(MapView.TILE), "%s: the tree at %s hides the foot of %s's dead tree at %s" % [planted[plane], plane, snags[plane + step], plane + step])
+				assert_lte(tallest.get(plane, 0.0), float(MapView.TILE), "%s: the tree at %s hides the foot of %s's dead tree at %s" % [planted[plane], plane, snags[plane + step], plane + step])
 	assert_gt(under, 0, "the woods by the burnt farmstead stand up to its dead trees, short")
 	var block := Rect2i(94, 27, 4, 4)
 	var wooded := 0
@@ -411,8 +418,6 @@ func test_every_rim_grows_a_mixed_wood() -> void:
 				wooded[key] = true
 				for piece: Dictionary in own[cell]:
 					looks[piece["rect"]] = true
-			elif view.field.has(cell) or view.bare.has(cell):
-				wooded[key] = true
 			else:
 				assert_false(view.data.grid.has(cell), "%s: its own crowned rock at %s grows trees" % [map_id, cell])
 		if view.kept.crowned.size() > 20:
@@ -433,6 +438,15 @@ func test_every_rim_grows_a_mixed_wood() -> void:
 			bare[key] = true
 	assert_eq(bare.keys(), [], "no crowns' pine bare in the plane")
 	assert_eq(_bare_at_lines(views), [] as Array[String], "no last row of crowns bare over a map that crowns none below")
+	# PIX-663's review: by the avalanche's dead trees, at the mountain's gate
+	# and the Frostgate's south rim the crowns' pine still showed in rows,
+	# columns and small blocks between short trees and round what stands
+	# there. Each map drawn alone shows it on no straight run of more than
+	# two cells.
+	var runs: Array[String] = []
+	for map_id: String in views:
+		runs.append_array(_pine_runs(views[map_id]))
+	assert_eq(runs, [] as Array[String], "no run of the crowns' one pine longer than two cells")
 
 
 ## PIX-663's review: west of the Frostgate its pad's woods stood snowy to
@@ -480,10 +494,11 @@ func test_the_snow_ends_ragged_within_a_pad() -> void:
 
 ## A map's crowned cells over another map's cell that map, drawn beside it,
 ## draws uncrowned by its own read of the burn, each "<plane cell>" whose
-## woods stand nothing low in front (MapView._edge: two small trees, or by a
-## dead tree its third small one, as low). PIX-663's review: the Frostgate
-## crowns the Reach's row 0 the Reach burns, and with the two drawn its row
-## 47's last pines stood bare under its trunks.
+## woods stand nothing low in front (MapView._edges: two small trees, or by
+## a dead tree one, as low), but where it's kept clear of trees (a gate's
+## flank, the field's rock: MapView._kept_clear). PIX-663's review: the Frostgate crowns the
+## Reach's row 0 the Reach burns, and with the two drawn its row 47's last
+## pines stood bare under its trunks.
 static func _bare_at_lines(views: Dictionary) -> Array[String]:
 	var out: Array[String] = []
 	for map_id: String in views:
@@ -495,24 +510,54 @@ static func _bare_at_lines(views: Dictionary) -> Array[String]:
 			var plane := ReachPlane.to_plane(map_id, cell)
 			var below := ReachPlane.at(plane + Vector2i.DOWN)
 			if not view.kept.crowned_at(cell) or below.is_empty() or below["map"] == ReachPlane.at(plane).get("map", "") \
-					or (views[below["map"]] as MapView).kept.crowned_at(below["cell"]):
+					or (views[below["map"]] as MapView).kept.crowned_at(below["cell"]) or view._kept_clear(cell):
 				continue
 			if not (own[cell] as Array).any(func(piece: Dictionary) -> bool: return (piece["foot"] as Vector2).y >= Woods.FOOT.y + Woods.EDGE_DROP - 1):
 				out.append(str(plane))
 	return out
 
 
-## What `view` draws at its `cell` of the woods: the ridge's, the rims', or the
-## field's.
+## The straight runs, west to east or north to south, of more than two cells
+## where `view`, drawn alone, shows the crowns' one pine: of its own crowned
+## cells and those past its edges it stands woods on, each standing no tree
+## taller than its cell, nothing low and wide in front (Woods.cover) and none
+## of Shade's free trees or rocks (his crowns' own kind): "<map> <cell>
+## <east|south> <cells>".
+static func _pine_runs(view: MapView) -> Array[String]:
+	var own := view.rim_woods.merged(view.ridge_woods)
+	for other: String in view.woods_beside:
+		own.merge(view.woods_beside[other])
+	var showing := {}
+	for cell: Vector2i in view.kept.crowned:
+		if not (view.data.grid.has(cell) or own.has(cell)):
+			continue
+		var pieces: Array = own.get(cell, []) + (view.woods.get(cell, []) if view.field.has(cell) else [])
+		if not pieces.any(func(piece: Dictionary) -> bool: return (piece["rect"] as Rect2).size.y > MapView.TILE or piece["sheet"] != Woods.SHEET or not piece.get("tall", false)):
+			showing[cell] = true
+	var out: Array[String] = []
+	for cell: Vector2i in showing:
+		for step: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN]:
+			var n := 0
+			while showing.has(cell + step * n):
+				n += 1
+			if n > 2 and not showing.has(cell - step):
+				out.append("%s %s %s %d" % [view.data.id, cell, "east" if step == Vector2i.RIGHT else "south", n])
+	return out
+
+
+## What `view` draws at its `cell` of the woods: the field's (a rock on the
+## crowns, a pine off them), then the ridge's or the rims'.
 static func _drawn(view: MapView, cell: Vector2i) -> Array:
-	return view.ridge_woods.get(cell, view.rim_woods.get(cell, view.woods.get(cell, []) if view.field.has(cell) else []))
+	var field: Array = view.woods.get(cell, []) if view.field.has(cell) else []
+	return field + view.ridge_woods.get(cell, view.rim_woods.get(cell, []))
 
 
 ## How `view`'s stand-in at `cell` for `owner` differs from what the owner
 ## draws there, "" when it doesn't, or only where the two read the burn
 ## apart (each reads it AshLand.ACROSS cells past its lines as it can see
-## it): the owner burns the cell, the cell south of it crowned for one and
-## not the other (MapView._edge), or a dead tree within a tall crown's reach
+## it, or its crowns as far as its kept ground reaches): the owner burns the
+## cell, the wood ends at it on a side for one and not the other (MapView
+## ._edges: the cell there crowned for one only), or a dead tree within a tall crown's reach
 ## of it stands for one and not the other (MapView._snag_at); or the owner
 ## keeps it bare (a gate's, a camp's: MapView.bare).
 static func _stood_in_apart(view: MapView, owner: MapView, cell: Vector2i) -> String:
@@ -523,7 +568,7 @@ static func _stood_in_apart(view: MapView, owner: MapView, cell: Vector2i) -> St
 		return ""
 	if owner.bare.has(there) or (owner.kept.burnt_read.has(there) and not view.kept.burnt_read.has(cell)):
 		return ""
-	if owner.kept.crowned_at(there + Vector2i.DOWN) != view.kept.crowned_at(cell + Vector2i.DOWN):
+	if owner._edges(there) != view._edges(cell):
 		return ""
 	for step: Vector2i in MapView.NORTH:
 		if owner.snags.has(there + step) != view._snag_at(cell + step, origin):
@@ -558,7 +603,7 @@ func _band_trees(view: MapView) -> Array[int]:
 				var walled := [Vector2i.ZERO, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].all(func(step: Vector2i) -> bool: return ReachPlane.tile(Vector2i(x, y) + step) == "mountain")
 				if not walled or view.kept.burnt_read.has(cell):
 					continue
-				var pieces: Array = view.ridge_woods.get(cell, beside.get(cell, view.woods.get(cell, []) if view.field.has(cell) else []))
+				var pieces: Array = (view.woods.get(cell, []) if view.field.has(cell) else []) + view.ridge_woods.get(cell, beside.get(cell, []))
 				counts[mini(pieces.filter(func(piece: Dictionary) -> bool: return piece.get("tall", false)).size(), 2)] += 1
 	return counts
 
