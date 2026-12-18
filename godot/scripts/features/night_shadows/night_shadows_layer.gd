@@ -26,17 +26,18 @@ static var _outlines := {}
 func build(view: MapView, slices: Slicer) -> void:
 	if not NightShadows.on_map(view.data):
 		return
-	var seen := {"feet": 0, "walls": 0, "lights": PackedVector2Array(), "flames": []}
+	var seen := {"feet": 0, "walls": 0, "lights": PackedVector2Array(), "flames": [], "solid": {}}
 	slices.add("nightshadows_walls", func() -> void:
 		var near := view.data.id not in PunyTerrain.SKYLINE_MAPS
 		var solid := NightShadows.solid(view.data.grid, view.outdoor_props.get("drawn", {}),
 			PunyTown.houses(view.data.grid).map(func(house: Dictionary) -> Rect2i: return house["rect"]) if near else [])
+		seen["solid"] = solid
 		seen["walls"] = _walls(view, solid)
 		seen["lights"] = _flames(view, solid, seen["flames"]))
 	slices.add_each("nightshadows", UNITS, func(i: int) -> void:
 		var standing := view.actors.get_children()
 		for k in range(standing.size() * i / UNITS, standing.size() * (i + 1) / UNITS):
-			seen["feet"] += int(_foot(standing[k], seen["lights"], seen["flames"]))
+			seen["feet"] += int(_foot(standing[k], seen["lights"], seen["flames"], seen["solid"], Rect2i(Vector2i.ZERO, view.data.size)))
 		if i == UNITS - 1:
 			_flatten(view)
 			view.tile_layer.set_meta(LAID, {"feet": seen["feet"], "walls": seen["walls"]}))
@@ -105,8 +106,11 @@ static func _place(node: Node2D, root: Node) -> Vector2:
 ## against it (one of `flames`, at `lights`: NightShadows.AGAINST) casts no
 ## more: its light is soft all round, as before it could cast. What lies
 ## low and blocks (a camp's bedroll, log and fire ring: its body "low",
-## PIX-554) casts nothing, nor keeps a flame by it from casting.
-static func _foot(node: Node, lights: PackedVector2Array, flames: Array) -> bool:
+## PIX-554) casts nothing, nor keeps a flame by it from casting; nor what
+## stands in a `solid` cell, whose block casts already, or past the map's
+## `cells`, where no lamp burns (a rim's woods on its rock and its pad:
+## PIX-663 stood thousands there, each unit of feet four times longer).
+static func _foot(node: Node, lights: PackedVector2Array, flames: Array, solid := {}, cells := Rect2i()) -> bool:
 	if not node is Node2D:
 		return false
 	var body: Node = node if node is StaticBody2D else _first(node, func(child: Node) -> bool: return child is StaticBody2D)
@@ -129,7 +133,8 @@ static func _foot(node: Node, lights: PackedVector2Array, flames: Array) -> bool
 	else:
 		return false
 	var stands := Rect2((node as Node2D).position + box.position, box.size)
-	if NightShadows.holds_light(stands, lights):
+	var cell := Vector2i((stands.get_center() / TILE).floor())
+	if solid.has(cell) or (cells.has_area() and not cells.has_point(cell)) or NightShadows.holds_light(stands, lights):
 		return false
 	for i in lights.size():
 		if stands.grow(NightShadows.AGAINST).has_point(lights[i]):

@@ -124,6 +124,24 @@ static func open_sea(cell: Vector2i) -> Dictionary:
 	return {"map": _maps[best], "cell": edge} if MapData.tile_by_id(_maps[best], edge) in OPEN_SEA else {}
 
 
+## The map nearest plane cell `cell` (0 on it, the plane's order breaking a
+## tie), but `but`: on the ridge round the maps, which one draws the woods
+## over its rock; elsewhere past a map's edge, which one stands them in for
+## the map there while it isn't drawn (MapView._decor_rims, PIX-663), so no
+## cell has two.
+static func nearest(cell: Vector2i, but := "") -> String:
+	at(cell)
+	var best := ""
+	var closest := 0
+	for i in _rects.size():
+		var rect := _rects[i]
+		var away_from := maxi(0, maxi(maxi(rect.position.x - cell.x, cell.x - rect.end.x + 1), maxi(rect.position.y - cell.y, cell.y - rect.end.y + 1)))
+		if _maps[i] != but and (best == "" or away_from < closest):
+			best = _maps[i]
+			closest = away_from
+	return best
+
+
 ## How far plane cell `cell` lies off `map_id`, in cells (0 on it).
 static func away(map_id: String, cell: Vector2i) -> int:
 	var rect := rect_of(map_id)

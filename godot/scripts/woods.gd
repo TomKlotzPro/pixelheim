@@ -91,6 +91,13 @@ const FOREST := "forest"
 ## all strayed west and the next one's east (PIX-660).
 const RIDGE := "ridge"
 
+## How far below its trees two small ones stand on the last row of a wood
+## the crowns cover (`pieces`' `edge`), over the crowns' last pines (Shade's
+## edge tile holds two a cell, to 5 px into the row below): their row showed
+## ruled under the trunks at every rim's foot (PIX-663; one small tree a
+## cell left every other pine showing).
+const EDGE_DROP := 9
+
 ## Sun shafts (Lights.daylight, Lights.shaft) through the canopy's edge into
 ## the Deepwood's glades: at most this many, this far apart (cells), this
 ## strong and this long.
@@ -170,8 +177,9 @@ static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictiona
 ## foot of a dead tree standing north of it (PIX-659's review); `lone`: one
 ## tree, not two (a thicket's second stands 5 px north, a short one's crown
 ## in the row above; PIX-661's review: a dead tree two rows north leaves a
-## thicket of two short ones).
-static func pieces(tile: String, cell: Vector2i, choice: int, look: String, short := false, lone := short) -> Array[Dictionary]:
+## thicket of two short ones); `edge`: the last row the crowns cover (two
+## small trees in front, EDGE_DROP lower, but where they're short).
+static func pieces(tile: String, cell: Vector2i, choice: int, look: String, short := false, lone := short, edge := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if choice < 0:
 		return out
@@ -196,6 +204,11 @@ static func pieces(tile: String, cell: Vector2i, choice: int, look: String, shor
 	if tile == FOREST and not glade and (h >> 13) % 100 < UNDER_TREES:
 		var front := foot + Vector2(-4 if (h >> 9) % 2 == 0 else 4, 3)
 		out.append(_undergrowth(cell, front, medieval, look))
+	if edge and not short:
+		# Two, over the edge's two pines a cell, each a pixel or two astray.
+		for side: int in [-1, 1]:
+			var at := FOOT + Vector2(side * 4 + (h >> (16 + side)) % 5 - 2, EDGE_DROP + (h >> 20) % 3 - 1)
+			out.append(_tree(cell, 8 + side, at, look, medieval, choice, false, true))
 	return out
 
 
