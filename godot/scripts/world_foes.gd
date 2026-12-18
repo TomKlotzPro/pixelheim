@@ -65,6 +65,10 @@ var boss_noticed_at := -100.0
 ## The most level tags shown at once while fighting on this visit (the
 ## harness reports it, PIX-340).
 var most_tags := 0
+## The level tags (a named foe's with its name) the last pass showed, in
+## the world: the report's tells= (PIX-666) reads them, as a foe's tick
+## puts back every tag the pass hides before the report is read.
+var tags_shown: Array[Rect2] = []
 ## Bosses and named monsters felled on this visit (the harness reports it).
 var bosses_fallen := 0
 ## Named foes that stood down rather than fell (PIX-255; the harness
@@ -328,12 +332,16 @@ func _process(_delta: float) -> void:
 	# What nothing rises on, and a blow's number comes up beside (PIX-515):
 	# the hero's figure first, then each foe's "!".
 	var figures: Array[Rect2] = [Rect2(hero + HERO.position, HERO.size)]
+	var marks: Array[Rect2] = []
 	for enemy in get_tree().get_nodes_in_group("mobs"):
 		enemy.rest(view)
 		enemy.make_way(hero, _delta)
 		var mark: Rect2 = enemy.drawing.mark_rect()
 		if mark.has_area():
 			figures.append(mark)
+			# A named foe's stands over its own words (EnemyDrawing.mark_foot).
+			if not plated(enemy as Enemy):
+				marks.append(mark)
 		var tagged: bool = enemy.level_tag != null and enemy.level_tag.visible and not enemy.dying
 		if tagged:
 			shown.append(enemy)
@@ -382,7 +390,10 @@ func _process(_delta: float) -> void:
 		rects.append(rect)
 		var feet: Vector2 = shown[index].global_position
 		clears.append(rect.expand(feet).expand(feet + Vector2(0.0, shown[index].drawing.bar_at)) if plated(shown[index]) else rect)
-	var keep := Foes.apart(clears, TAG_MARGIN)
+	# A tag gives way to a foe's mark, as a foe's own waits under its own
+	# (PIX-666: a pack's « Lv 5 » on its nearest hid a reloading gunner's
+	# clock but for its rim).
+	var keep := Foes.apart(clears, TAG_MARGIN, marks)
 	var reserved: Array[Rect2] = []
 	for index in kept.size():
 		if keep[index]:
@@ -393,6 +404,7 @@ func _process(_delta: float) -> void:
 			kept[index].level_tag.visible = false
 	if fighting:
 		most_tags = maxi(most_tags, reserved.size())
+	tags_shown = reserved
 	# Nothing rises on the hero either (PIX-469: a blow's number sat over
 	# their legs and chest; PIX-515: whether a tag made way for them or not).
 	world.fx.keep_clear(reserved, world.hud.plates_over(), figures)
@@ -407,9 +419,9 @@ static func hero_under(words: Rect2, feet: Vector2) -> bool:
 
 ## Which of `rects`, nearest first, may show: each one that comes within
 ## `margin` of none already kept (PIX-340: tags stacked two pixels apart
-## don't intersect, and read as one block).
-static func apart(rects: Array[Rect2], margin := 0.0) -> Array[bool]:
-	var kept: Array[Rect2] = []
+## don't intersect, and read as one block), nor of what is `taken`.
+static func apart(rects: Array[Rect2], margin := 0.0, taken: Array[Rect2] = []) -> Array[bool]:
+	var kept: Array[Rect2] = taken.duplicate()
 	var out: Array[bool] = []
 	for rect in rects:
 		var clear := true
@@ -641,17 +653,19 @@ func ring_spot(enemy: Node) -> Vector2:
 		var reach := float(Packs.rules()["ring"]["reachTiles"]) * MapView.TILE
 		var hunters: Array[Node] = []
 		var at: Array[Vector2] = []
+		var presses: Array[bool] = []
 		for mob in get_tree().get_nodes_in_group("mobs"):
 			if mob.in_ring() and mob.global_position.distance_to(hero) <= reach:
 				hunters.append(mob)
 				at.append(mob.global_position)
+				presses.append(not (mob as Enemy).waits_in_ring)
 		if hunters.size() > 1:
 			# PIX-463: the hero standing and the pack the same, last tick's spots.
 			var last: Array[Vector2] = []
 			if hero == _ring_hero and before.size() == hunters.size() and hunters.all(func(mob: Node) -> bool: return before.has(mob)):
 				for mob in hunters:
 					last.append(before[mob])
-			var spots := Packs.spread(world.map, hero, Packs.ring(hero, at), preload("res://scripts/player.gd").BODY_AT, last)
+			var spots := Packs.spread(world.map, hero, Packs.ring(hero, at, presses), preload("res://scripts/player.gd").BODY_AT, last)
 			for index in hunters.size():
 				_ring[hunters[index]] = spots[index]
 		_ring_hero = hero

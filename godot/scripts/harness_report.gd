@@ -771,6 +771,10 @@ func field_hudclash() -> String:
 		shown.append(["plate", messages.message_box.get_global_rect()])
 	if hud.objective_box.modulate.a > 0.0:
 		shown.append(["next", hud.objective_box.get_global_rect()])
+	# A door's plate, against what rises alone (PIX-669: the Hollow King's
+	# « +219 XP » went up behind the way out's).
+	if hud.nameplate.visible and hud.nameplate.modulate.a > 0.5:
+		shown.append(["sign", hud.nameplate.get_global_rect()])
 	shown.append(["hero", hud.hero_on_screen()])
 	var clashes: PackedStringArray = []
 	for i in shown.size():
@@ -784,6 +788,8 @@ func field_hudclash() -> String:
 			if pair.has("hero") and not (pair.has("card") or pair.has("arrow") or pair.has("prompt")):
 				continue
 			if pair.has("prompt") and not (pair.has("hero") or pair.has("float") or pair.has("next")):
+				continue
+			if pair.has("sign") and not pair.has("float"):
 				continue
 			pair.sort()
 			var said := "%s/%s" % pair
@@ -1257,6 +1263,24 @@ func field_tags() -> String:
 func field_tally() -> String:
 	var marks: Variant = world.view.tally_marks
 	return "fresh:%d" % marks.fresh if marks != null and is_instance_valid(marks) else ""
+
+
+func field_tells() -> String:
+	var out: PackedStringArray = []
+	for enemy: Enemy in world.get_tree().get_nodes_in_group("mobs"):
+		var mark := enemy.drawing.trick_mark
+		if enemy.dying or not is_instance_valid(mark):
+			continue
+		var ink := Rect2(Ink.used(mark.sprite_frames.get_frame_texture(mark.animation, 0)))
+		ink.position += mark.global_position
+		var body := enemy.drawing.figure()
+		var said := "%s:%s" % [enemy.trick.state, "faded" if mark.self_modulate.a == 0.0 else "left" if ink.end.x <= body.position.x else "right" if ink.position.x >= body.end.x else "head"]
+		if world.foes.tags_shown.any(func(tag: Rect2) -> bool: return tag.intersects(ink)):
+			said += "+tag"
+		if Foes.hero_under(ink, world.player.global_position):
+			said += "+hero"
+		out.append(said)
+	return ",".join(out)
 
 
 func field_titlebeat() -> String:

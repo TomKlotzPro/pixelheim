@@ -1,6 +1,34 @@
 {
   "releases": [
     {
+      "version": "0.455.0",
+      "date": "2026-12-18",
+      "codename": "Own Ground",
+      "notes": [
+        "The world map writes each region's name over its own ground, or leaves it off: the Sunken Marsh is west of the village again, and the Ash Fields north",
+        "A pack no longer piles onto one side of the hero: foes find their ring places from where the hero stands even over a tent's corner, and an elite orc or turncoat takes its own place in close and always presses instead of roaring",
+        "The Frost Wolf wears an icy blue-grey coat instead of near-black, the empty bounty board says when the next notice goes up, the dock goes see-through behind a talk, and the Ring Toss's line sits clear of its frame"
+      ]
+    },
+    {
+      "version": "0.454.0",
+      "date": "2026-12-18",
+      "codename": "Plain Sight",
+      "notes": [
+        "A foe's tell stays in view: the rally's flexing arm and the smugglers' gunner's reload clock step beside the foe's head when the hero stands on it, instead of fading, so you always see which one to strike",
+        "In a pack fight, the pack's level tag gives way to a foe's tell instead of covering it"
+      ]
+    },
+    {
+      "version": "0.453.0",
+      "date": "2026-12-18",
+      "codename": "Hear Me Out",
+      "notes": [
+        "Leaving a talk early with Esc or a step opens nothing: Barker Jory's Ring Toss, Mayor Aldric's projects ledger and Morvax's throne open only once their talk is heard out",
+        "The Ring Toss counts the rings on the peg out of the round's three throws, never « 0 of 0 »"
+      ]
+    },
+    {
       "version": "0.452.0",
       "date": "2026-12-17",
       "codename": "Wandering Line",

@@ -2461,6 +2461,10 @@ msgid "A foe's level plate and health bar fade while your hero stands under them
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A foe's tell stays in view: the rally's flexing arm and the smugglers' gunner's reload clock step beside the foe's head when the hero stands on it, instead of fading, so you always see which one to strike"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A footer names only the keys that do something; the counters' lists wrap round and end on whole rows"
 msgstr ""
 
@@ -2598,6 +2602,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A pack meeting you against a wall now spreads round you instead of queueing in a column"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A pack no longer piles onto one side of the hero: foes find their ring places from where the hero stands even over a tent's corner, and an elite orc or turncoat takes its own place in close and always presses instead of roaring"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4629,6 +4637,10 @@ msgid "Health comes back slowly while you're out of a fight"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Hear Me Out"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Hearth and Home"
 msgstr ""
 
@@ -4806,6 +4818,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In a fight, a foe's \"!\" stands over that foe, your blows' numbers come up at the foe's side rather than over your head, and a level-up's burst is drawn behind you"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In a pack fight, the pack's level tag gives way to a foe's tell instead of covering it"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5050,6 +5066,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Leaves drift down through the forests, dust floats in the light of every room, and embers rise from forges, hearths and camp fires"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Leaving a talk early with Esc or a step opens nothing: Barker Jory's Ring Toss, Mayor Aldric's projects ledger and Morvax's throne open only once their talk is heard out"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6002,6 +6022,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Overture"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Own Ground"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7553,6 +7577,10 @@ msgid "The Fork in the Path"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Frost Wolf wears an icy blue-grey coat instead of near-black, the empty bounty board says when the next notice goes up, the dock goes see-through behind a talk, and the Ring Toss's line sits clear of its frame"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Frostgate"
 msgstr ""
 
@@ -7762,6 +7790,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The Reach's west and east rims are notched instead of running down the screen as straight cliff lips, by the Sunken Marsh, the Deepwood's road and the Ash below Greyhold"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The Ring Toss counts the rings on the peg out of the round's three throws, never « 0 of 0 »"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8770,6 +8802,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The world map is painted from the land itself, larger, and its names stand clear of each other and of the markers, in English and French"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The world map writes each region's name over its own ground, or leaves it off: the Sunken Marsh is west of the village again, and the Ash Fields north"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -20829,11 +20865,11 @@ msgid "Legend slain: %s"
 msgstr ""
 
 #: scripts/bounty_screen.gd
-msgid "No notices yet. The board waits for word from the wilds."
+msgid "No notices up now. The board waits for word from the wilds."
 msgstr ""
 
 #: scripts/bounty_screen.gd
-msgid "No notices yet. The board waits for word from the wilds.\n\nThe first one goes up when %s."
+msgid "No notices up now. The board waits for word from the wilds.\n\nThe next goes up when %s."
 msgstr ""
 
 #: scripts/bounty_screen.gd
@@ -21805,7 +21841,7 @@ msgid "Next"
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "No notices on the bounty board yet. The first goes up when %s."
+msgid "No notices on the bounty board now. The next goes up when %s."
 msgstr ""
 
 #: scripts/journal_screen.gd

@@ -141,8 +141,11 @@ static func strays(home: Vector2, at: Vector2, hero: Vector2) -> bool:
 ## on one spot fell to one sweep after another): evenly spaced round `hero`
 ## in the order they already stand, the ring turned as little as it can from
 ## where they are; the ring's `press` nearest close in (its `near`) and the
-## rest wait at its `far`. A spot for each of `at`, in its order.
-static func ring(hero: Vector2, at: Array[Vector2]) -> Array[Vector2]:
+## rest wait at its `far`. A spot for each of `at`, in its order. Those
+## `presses` marks (an elite that won't wait: waits_in_ring) always close
+## in, past the `press` (PIX-669: walking straight in, an elite orc stood
+## on the ring's presser, three orcs on the hero in a cell and a half).
+static func ring(hero: Vector2, at: Array[Vector2], presses: Array[bool] = []) -> Array[Vector2]:
 	var numbers: Dictionary = rules()["ring"]
 	var count := at.size()
 	var step := TAU / count
@@ -151,7 +154,8 @@ static func ring(hero: Vector2, at: Array[Vector2]) -> Array[Vector2]:
 		angles.append((point - hero).angle())
 	var round_order := range(count)
 	round_order.sort_custom(func(a: int, b: int) -> bool: return angles[a] < angles[b])
-	var nearest := range(count)
+	var pressing := func(who: int) -> bool: return who < presses.size() and presses[who]
+	var nearest := range(count).filter(func(who: int) -> bool: return not pressing.call(who))
 	nearest.sort_custom(func(a: int, b: int) -> bool: return at[a].distance_squared_to(hero) < at[b].distance_squared_to(hero))
 	# The turn that moves them least: the mean of each one's angle less its
 	# place's (a circular mean, so it holds across the half turn).
@@ -162,7 +166,7 @@ static func ring(hero: Vector2, at: Array[Vector2]) -> Array[Vector2]:
 	spots.resize(count)
 	for place in count:
 		var who: int = round_order[place]
-		var reach := float(numbers["near"]) if nearest.find(who) < int(numbers["press"]) else float(numbers["far"])
+		var reach := float(numbers["near"]) if pressing.call(who) or nearest.find(who) < int(numbers["press"]) else float(numbers["far"])
 		spots[who] = hero + Vector2.from_angle(turn.angle() + place * step) * reach
 	return spots
 
@@ -184,6 +188,15 @@ static func spread(map: MapData, hero: Vector2, spots: Array[Vector2], body_at: 
 	var out: Array[Vector2] = spots.duplicate()
 	var done: Array[bool] = []
 	var taken: Array[Vector2] = []
+	# A hero against a prop stands with a foot's corner, or their feet, over
+	# its shut cell (a blocker's foot leaves a strip open: way_out): swept
+	# from there every way failed and the pack stood on the hero (PIX-669:
+	# three orcs at the camp's tent). From the middle of the cell the body
+	# stands in then, or of the open one nearest beside it.
+	var body := hero + body_at
+	if not walks_straight(map, body, body):
+		var step := way_out(map, body)
+		body = body + step if step != Vector2.ZERO else middle(cell_of(body))
 	for i in spots.size():
 		# Within a pixel, not is_equal_approx's relative hair: far out on a big
 		# map float32 misses that now and then (the ring's radii, 11 and 28, are
@@ -191,7 +204,7 @@ static func spread(map: MapData, hero: Vector2, spots: Array[Vector2], body_at: 
 		var held := i < last.size() and absf(last[i].distance_to(hero) - spots[i].distance_to(hero)) < 1.0
 		if held:
 			out[i] = last[i]
-		done.append(held or walks_straight(map, hero + body_at, spots[i]))
+		done.append(held or walks_straight(map, body, spots[i]))
 		if done[i]:
 			taken.append(out[i])
 	for i in spots.size():
@@ -200,7 +213,7 @@ static func spread(map: MapData, hero: Vector2, spots: Array[Vector2], body_at: 
 		out[i] = hero
 		for turn: float in SPREAD_TURNS:
 			var spot := hero + (spots[i] - hero).rotated(deg_to_rad(turn))
-			if walks_straight(map, hero + body_at, spot) and taken.all(func(other: Vector2) -> bool: return other.distance_to(spot) >= TILE):
+			if walks_straight(map, body, spot) and taken.all(func(other: Vector2) -> bool: return other.distance_to(spot) >= TILE):
 				out[i] = spot
 				taken.append(spot)
 				break

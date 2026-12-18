@@ -301,6 +301,14 @@ trick-golem-pack | fight slay pack --foe golem --foe-left 0.5 --wait 4 | mobs=2 
 trick-volley | fight hurt --foe pirate_gunner --foe-distance 3 --foe-left 0.9 --wait 4 | tricks=volley:1 | combat
 trick-volley-still | fight hurt still --foe pirate_gunner --foe-distance 3 --foe-left 0.9 --wait 4 | tricks=volley:1 | combat
 trick-volley-felled | fight kill hurt pack --foe pirate_gunner --role ranger --level 6 --wait 0.5 | map=town mobs=0 tricks=volley:[1-9] | combat
+# PIX-666, PIX-667: a tell that says « strike this one now » reads clear.
+# In a pack of gunners the pack's one tag, on its nearest, gives way to a
+# reloading gunner's clock (it hid all but the clock's rim); with the hero
+# standing a row over the loud orc, its arm reads beside its head (made way
+# for the hero, it hid through the whole rally), a reloading clock too.
+tell-gunner-pack | fight hurt pack --foe pirate_gunner --foe-distance 3 --role warrior --level 8 --wait 0.8 | tells=reload:head tricks=volley:1 | combat
+tell-rally-over | fight hurt pack ontell --foe orc --role warrior --level 8 --wait 2 | tells=loud:[lr][a-z]+t tricks=rally:1 | combat
+tell-reload-over | fight hurt pack ontell --foe pirate_gunner --foe-distance 3 --role warrior --level 8 | tells=reload:[lr][a-z]+t tricks=volley:1 | combat
 # A wolf keeps its wounds (PIX-493): struck to half its health from four
 # cells off, the hero rolls twice away from it, past its leash; ten seconds
 # on, hunting still or gone home, it is as hurt as the blow left it (it
@@ -471,6 +479,10 @@ mimic | --map mirefen mimic --wait 0.75 | map=mirefen cell=\(42, 13\) hp=42 | co
 # The mayor's word opens the town ledger; the board on the square opens it too (PIX-147).
 mayor | --map town_hall talk --keys e,e,e | open=town_hall_screen | town rooms screen
 board | --map town --at 37,22 --keys w,e | open=town_hall_screen | town quest screen
+# The mayor's talk left on its first line, with Esc or a step away, opens
+# no ledger: only one heard to its end does (PIX-665).
+mayor-left | --map town_hall talk --keys esc,wait | open=none | town rooms screen
+mayor-walked | --map town_hall talk --keys s,wait | open=none | town rooms screen
 # The ledgers open on their tables (PIX-338): the village's on the hall's
 # table opens as the mayor's word does, Mirelle's on her counting table by
 # the hall her bank.
@@ -692,12 +704,20 @@ home-ask | --map town --seen bells_collar --talk-to mountain_morvax --keys e,e,e
 home-ask-e | --map town --seen bells_collar --talk-to mountain_morvax --keys e,e,e,e,wait,e,wait,e | map=town open=throne_screen next=morvax_choice | story town screen
 come-home | --map town --seen bells_collar --talk-to mountain_morvax --keys e,e,e,e,wait,s,e --wait 0.5 | open=reveal_screen ending=home morvax=\(43, 24\) bench | story town screen
 stay-up | --map town --seen bells_collar --talk-to mountain_morvax --keys e,e,e,e,wait,s,s,e --wait 0.5 | open=reveal_screen ending=stay | story town screen
+# Morvax's question left on its first line, with Esc or a step away, opens
+# no choice, and the choice still waits (PIX-665).
+home-ask-left | --map town --seen bells_collar --talk-to mountain_morvax --keys esc,wait | map=town open=none next=morvax_choice | story town screen
+home-ask-walked | --map town --seen bells_collar --talk-to mountain_morvax --keys s,wait | map=town open=none next=morvax_choice | story town screen
 credits | --map town --story ending_home credits --wait 1 --lang en | scene=ending_home credits=Thank you for staying\. | story screen
 morvax-bench | --map town --seen ending_home --wait 0.3 | map=town ending=home morvax=\(43, 24\) bench | story town
 morvax-forge | --map morvax_forge --seen ending_stay --wait 0.3 | map=morvax_forge ending=stay morvax=\(8, 4\) | story rooms
 morvax-festival | --map town --seen ending_stay festival --wait 0.3 | map=town ending=stay morvax=\(43, 24\) bench | story town
 # A festival's ring toss (PIX-159).
 festival | --map town --town-tier 2 --at 40,28 festival --keys w,e,e,e | open=ring_toss_screen | town screen
+# Barker Jory's talk left on its first line, with Esc or a step away,
+# opens no ring toss: only one heard to its end does (PIX-665).
+festival-left | --map town --town-tier 2 --at 40,28 festival --keys w,e,esc,wait | open=none | town screen
+festival-walked | --map town --town-tier 2 --at 40,28 festival --keys w,e,s,wait | open=none | town screen
 # The square on a fête (PIX-627: Tom's had three in one column, a stray
 # bench and five "!"): every recruit home and Morvax by the fountain, at
 # the festival of each age, on market day and on both, and at dusk; nobody
@@ -805,6 +825,9 @@ icecave-name-arrow | --map observatory --at 13,7 --walk u,u --keys s,e fades --w
 # says it once the card has gone and the fight is over), the win clear of
 # the numbers.
 king-fall-words | --map vault_5 --at 44,9 --level 16 fight slay --foe hollow_king --wait 0.6 --zoom play --lang fr | map=vault_5 fell=1 bossbar=none plate= hudclash=none | dungeon combat lang
+# The Hollow King felled under the way out's plate (PIX-669): the plate
+# makes way while his win rises behind it.
+king-fall-plate | --map vault_5 --at 45,9 --level 20 fight slay --foe hollow_king --wait 0.8 --zoom play --lang en | map=vault_5 fell=1 hudclash=none | dungeon combat
 # A boss a few points from its fall still reads on its bar (PIX-378: the
 # Bone Abbot standing read 0%).
 # A dungeon's boss alive, the hero walked off to the far end of the cave:

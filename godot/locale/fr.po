@@ -1606,7 +1606,7 @@ msgstr "Recette de ragoût de Sela"
 
 #: assets/data/catalog.json
 msgid "Sergeant Smug's Bribes"
-msgstr "Les Pots-de-vin du sergent Suffisant"
+msgstr "Les Pots-de-vin de Sergent Suffisant"
 
 #: assets/data/catalog.json
 msgid "Sets the enemy ablaze, burning it for 3 seconds."
@@ -2390,7 +2390,7 @@ msgstr "Une pièce des profondeurs peut encore être forgée et sublimée : le
 
 #: assets/data/changelog.json
 msgid "A delivery says how it stands as its goods come in, and when it's ready; the project board and the workbenches ask before using what a delivery you've taken still needs"
-msgstr "Une livraison indique où elle en est à mesure que les marchandises arrivent, et quand elle est prête ; le tableau des projets et les établis demandent avant d'utiliser ce dont une livraison acceptée a encore besoin"
+msgstr "Une livraison indique où elle en est à mesure que les marchandises arrivent, et quand elle est prête ; le tableau des chantiers et les établis demandent avant d'utiliser ce dont une livraison acceptée a encore besoin"
 
 #: assets/data/changelog.json
 msgid "A dozen new items: bows, war hammers, wands, cloaks, tower shields..."
@@ -2459,6 +2459,10 @@ msgstr "L'affliction d'un ennemi s'affiche quand elle le frappe et s'en va quand
 #: assets/data/changelog.json
 msgid "A foe's level plate and health bar fade while your hero stands under them, and your hits' numbers rise over the plates"
 msgstr "La plaque de niveau et la barre de vie d'un ennemi s'effacent quand votre héros passe dessous, et les chiffres de vos coups montent par-dessus les plaques"
+
+#: assets/data/changelog.json
+msgid "A foe's tell stays in view: the rally's flexing arm and the smugglers' gunner's reload clock step beside the foe's head when the hero stands on it, instead of fading, so you always see which one to strike"
+msgstr "Le signe d'un monstre reste en vue : le bras levé du ralliement et l'horloge du canonnier contrebandier se placent à côté de sa tête quand le héros se tient dessus, au lieu de s'effacer, et vous voyez toujours lequel frapper"
 
 #: assets/data/changelog.json
 msgid "A footer names only the keys that do something; the counters' lists wrap round and end on whole rows"
@@ -2599,6 +2603,10 @@ msgstr "Un nouveau héros ne commence que depuis Nouvelle partie, sur l'écran t
 #: assets/data/changelog.json
 msgid "A pack meeting you against a wall now spreads round you instead of queueing in a column"
 msgstr "Une meute qui vous trouve contre un mur se répartit désormais autour de vous au lieu de faire la queue en colonne"
+
+#: assets/data/changelog.json
+msgid "A pack no longer piles onto one side of the hero: foes find their ring places from where the hero stands even over a tent's corner, and an elite orc or turncoat takes its own place in close and always presses instead of roaring"
+msgstr "Une bande ne s'entasse plus d'un seul côté du héros : les monstres trouvent leur place autour de lui même quand il se tient sur un coin de tente, et un orc ou un renégat d'élite prend sa propre place au plus près et attaque toujours au lieu de rugir"
 
 #: assets/data/changelog.json
 msgid "A pack round you against a wall no longer jitters: each foe keeps its place while you stand"
@@ -4629,6 +4637,10 @@ msgid "Health comes back slowly while you're out of a fight"
 msgstr "La santé revient lentement hors des combats"
 
 #: assets/data/changelog.json
+msgid "Hear Me Out"
+msgstr "Jusqu'au bout"
+
+#: assets/data/changelog.json
 msgid "Hearth and Home"
 msgstr "Feu et foyer"
 
@@ -4807,6 +4819,10 @@ msgstr "Dans une conversation, la touche Échap indique désormais « quitter�
 #: assets/data/changelog.json
 msgid "In a fight, a foe's \"!\" stands over that foe, your blows' numbers come up at the foe's side rather than over your head, and a level-up's burst is drawn behind you"
 msgstr "En combat, le « ! » d'un ennemi se place au-dessus de lui, les nombres de vos coups apparaissent à côté de l'ennemi plutôt qu'au-dessus de votre tête, et l'éclat d'un niveau gagné se dessine derrière vous"
+
+#: assets/data/changelog.json
+msgid "In a pack fight, the pack's level tag gives way to a foe's tell instead of covering it"
+msgstr "Dans un combat contre une bande, l'étiquette de niveau de la bande s'efface devant le signe d'un monstre au lieu de la couvrir"
 
 #: assets/data/changelog.json
 msgid "In caves and mines, water drips and stones tumble, where a hearth used to crackle"
@@ -5051,6 +5067,10 @@ msgstr "Apprenez de nouvelles compétences, améliorez les anciennes ou prenez d
 #: assets/data/changelog.json
 msgid "Leaves drift down through the forests, dust floats in the light of every room, and embers rise from forges, hearths and camp fires"
 msgstr "Des feuilles tombent en virevoltant dans les forêts, la poussière flotte dans la lumière de chaque pièce, et des braises s'élèvent des forges, des âtres et des feux de camp"
+
+#: assets/data/changelog.json
+msgid "Leaving a talk early with Esc or a step opens nothing: Barker Jory's Ring Toss, Mayor Aldric's projects ledger and Morvax's throne open only once their talk is heard out"
+msgstr "Quitter une conversation en cours avec Échap ou un pas n'ouvre plus rien : le Lancer d'anneaux de Jory le bonimenteur, le registre des projets du maire Aldric et le trône de Morvax ne s'ouvrent qu'une fois leur discours écouté jusqu'au bout"
 
 #: assets/data/changelog.json
 msgid "Leaving a talk with Esc takes no quest, and the giver asks again next time"
@@ -6005,6 +6025,10 @@ msgid "Overture"
 msgstr "Ouverture"
 
 #: assets/data/changelog.json
+msgid "Own Ground"
+msgstr "Chacun chez soi"
+
+#: assets/data/changelog.json
 msgid "Owned businesses pay RENT: +2g each after every victory, straight into your purse with a line in the battle log"
 msgstr "Les commerces que vous possédez versent un LOYER : +2 o chacun après chaque victoire, droit dans votre bourse, avec une ligne dans le journal de combat"
 
@@ -6182,7 +6206,7 @@ msgstr "Planches nues"
 
 #: assets/data/changelog.json
 msgid "Plain Sight"
-msgstr "Sans artifice"
+msgstr "Bien en vue"
 
 #: assets/data/changelog.json
 msgid "Plain Words"
@@ -6802,7 +6826,7 @@ msgstr "Petits souhaits"
 
 #: assets/data/changelog.json
 msgid "Small builds between the ages: each age, three wishes from the townsfolk go up on the projects board, from Bram's fence to Pip's swing and a kennel the dog ignores, each built overnight with its owner's line and the village's gossip"
-msgstr "De petites constructions entre les âges : à chaque âge, trois souhaits des villageois s'affichent au tableau des projets, de la clôture de Bram à la balançoire de Pip et à une niche que le chien ignore, chacun bâti pendant la nuit avec la réplique de son propriétaire et les commérages du village"
+msgstr "De petites constructions entre les âges : à chaque âge, trois souhaits des villageois s'affichent au tableau des chantiers, de la clôture de Bram à la balançoire de Pip et à une niche que le chien ignore, chacun bâti pendant la nuit avec la réplique de son propriétaire et les commérages du village"
 
 #: assets/data/changelog.json
 msgid "Small fixes: a villager you talk to from below is no longer hidden by the hero; Hale's order book stays shut until his letter comes; dropping something you wear is refused at once; a potion states its heal once, the computed one; a fall at the Ashes wakes you by Sela's tent, not the inn; « 0,5 % » with a comma in French; counts read « 3 × Roseau des marais »; the hero's default name is the same everywhere"
@@ -6918,7 +6942,7 @@ msgstr "Les caractéristiques montrent le bonus de l'équipement en or à côté
 
 #: assets/data/changelog.json
 msgid "Stats' skill power counts the tree's passives and the ranks beyond it, so Deeper power shows, and a heal says what it restores"
-msgstr "La puissance des compétences des caractéristiques compte les passifs de l'arbre et les rangs au-delà, et Puissance profonde se voit enfin ; un soin dit ce qu'il rend"
+msgstr "Dans Stats, la puissance des compétences compte les passifs de l'arbre et les rangs au-delà, et Puissance profonde se voit enfin ; un soin dit ce qu'il rend"
 
 #: assets/data/changelog.json
 msgid "Status effects: poison and burn tick every turn, stun steals turns"
@@ -7553,6 +7577,10 @@ msgid "The Fork in the Path"
 msgstr "La Croisée des voies"
 
 #: assets/data/changelog.json
+msgid "The Frost Wolf wears an icy blue-grey coat instead of near-black, the empty bounty board says when the next notice goes up, the dock goes see-through behind a talk, and the Ring Toss's line sits clear of its frame"
+msgstr "Le Loup de givre porte un pelage gris-bleu glacé au lieu de presque noir, le tableau des primes vide dit quand le prochain avis sera affiché, la barre du bas devient transparente derrière une conversation, et la ligne du Lancer d'anneaux ne touche plus son cadre"
+
+#: assets/data/changelog.json
 msgid "The Frostgate"
 msgstr "La Porte-Givre"
 
@@ -7763,6 +7791,10 @@ msgstr "Les deux marécages de la Marche, près de la route des Marais de Fange 
 #: assets/data/changelog.json
 msgid "The Reach's west and east rims are notched instead of running down the screen as straight cliff lips, by the Sunken Marsh, the Deepwood's road and the Ash below Greyhold"
 msgstr "Les bords ouest et est de la Marche des Cendres sont échancrés au lieu de descendre l'écran en lèvres de falaise toutes droites, le long du Marais englouti, de la route des Bois-Profonds et de la cendre sous Greyhold"
+
+#: assets/data/changelog.json
+msgid "The Ring Toss counts the rings on the peg out of the round's three throws, never « 0 of 0 »"
+msgstr "Le Lancer d'anneaux compte les anneaux sur le piquet sur les trois lancers de la manche, jamais « 0 sur 0 »"
 
 #: assets/data/changelog.json
 msgid "The Satchel"
@@ -8398,7 +8430,7 @@ msgstr "Le courrier trace des routes dans la Marche : portez assez de lettres 
 
 #: assets/data/changelog.json
 msgid "The projects board says a wish goes up overnight and marks one funded TONIGHT, the goblin digger's mound lies on the ground, the Kings' Deep stair asks first, the map names a Deep floor, the journal's Bounties open with the board's grudge and legend, and many smaller fixes from the playtest"
-msgstr "Le tableau des projets dit qu'un souhait se bâtit pendant la nuit et marque CETTE NUIT celui qui est financé, le monticule du gobelin terrassier reste au sol, l'escalier des Profondeurs des rois demande d'abord, la carte nomme l'étage des Profondeurs, les Primes du journal s'ouvrent sur la rancune et la légende du tableau, et bien d'autres petites corrections du test de jeu"
+msgstr "Le tableau des chantiers dit qu'un souhait se bâtit pendant la nuit et marque CETTE NUIT celui qui est financé, le monticule du gobelin terrassier reste au sol, l'escalier des Profondeurs des rois demande d'abord, la carte nomme l'étage des Profondeurs, les Primes du journal s'ouvrent sur la rancune et la légende du tableau, et bien d'autres petites corrections du test de jeu"
 
 #: assets/data/changelog.json
 msgid "The quest is now Relics of the Five - four to find, the five's to bring home - and the town's goals and the bounty board no longer offer floors behind a barred gate"
@@ -8771,6 +8803,10 @@ msgstr "Voici la carte du monde : appuyez sur M pour voir la Marche des Cendre
 #: assets/data/changelog.json
 msgid "The world map is painted from the land itself, larger, and its names stand clear of each other and of the markers, in English and French"
 msgstr "La carte du monde est peinte d'après le terrain lui-même, en plus grand, et ses noms ne se chevauchent plus ni entre eux ni avec les repères, en français comme en anglais"
+
+#: assets/data/changelog.json
+msgid "The world map writes each region's name over its own ground, or leaves it off: the Sunken Marsh is west of the village again, and the Ash Fields north"
+msgstr "La carte du monde écrit le nom de chaque région sur son propre sol, ou ne l'écrit pas : le Marais englouti est de nouveau à l'ouest du village, et les Champs de Cendres au nord"
 
 #: assets/data/changelog.json
 msgid "The world now darkens with the hour instead of under a veil: gold dawns, orange dusks and blue nights, and lamps, lit windows, torches, camp fires and hearths truly light the dark around them"
@@ -12490,7 +12526,7 @@ msgstr "Une bannière pour {project}, alors. Je tisse une bannière pour tout. D
 
 #: assets/data/npcs.json
 msgid "A bard in a forest sings to trees. Trees, friend, do not tip."
-msgstr "Un barde en forêt chante pour les arbres. Les arbres, l'ami, ne laissent pas de pourboire."
+msgstr "Un barde en forêt chante pour les arbres. Les arbres, voyez-vous, ne laissent pas de pourboire."
 
 #: assets/data/npcs.json
 msgid "A city deserves an anthem. I have the tune. I need the ending - Morvax's, ideally."
@@ -12982,7 +13018,7 @@ msgstr "J'ai vu le dragon ! Il m'a fait coucou ! …Nell dit qu'il tournait,
 
 #: assets/data/npcs.json
 msgid "I sell to the merchants here now. City prices, friend. City prices."
-msgstr "Je vends aux marchands d'ici, maintenant. Des prix de grande ville, l'ami. De grande ville."
+msgstr "Je vends aux marchands d'ici, maintenant. Des prix de grande ville, je vous dis. De grande ville."
 
 #: assets/data/npcs.json
 msgid "I sell what keeps soldiers alive."
@@ -13914,7 +13950,7 @@ msgstr "{improvement}, hein ? Moi, j'ai un mur. Il fait tout. Enfin, il tient 
 
 #: assets/data/npcs.json
 msgid "{name} had a notice on the board and everything. Wanted, for your own purse! I'd frame it."
-msgstr "{name} avait son avis sur le tableau, rien que ça. Recherché, pour votre propre bourse ! Moi, je l'encadrerais."
+msgstr "{name} avait son avis de recherche au tableau, rien que ça. Recherché, pour votre propre bourse ! Moi, je l'encadrerais."
 
 #: assets/data/npcs.json
 msgid "{name} had your gold and looked pleased about it, is that true? I'd have cried. Did {name} cry? Say {name} cried."
@@ -18034,7 +18070,7 @@ msgstr "Elle m'a dit de garder sa porte fermée jusqu'à ce que quelqu'un vienne
 
 #: assets/data/progression.json
 msgid "She's eating! Look at her go. You can keep the bones."
-msgstr "Elle mange ! Regarde-la dévorer. Tu peux garder les arêtes."
+msgstr "Il mange ! Regarde-le dévorer. Tu peux garder les arêtes."
 
 #: assets/data/progression.json
 msgid "Since the fire, the town cat eats nothing but fresh fish, and Pip has none."
@@ -20829,12 +20865,12 @@ msgid "Legend slain: %s"
 msgstr "Légende abattue : %s"
 
 #: scripts/bounty_screen.gd
-msgid "No notices yet. The board waits for word from the wilds."
+msgid "No notices up now. The board waits for word from the wilds."
 msgstr "Aucun avis pour l'instant. Le tableau attend des nouvelles des terres sauvages."
 
 #: scripts/bounty_screen.gd
-msgid "No notices yet. The board waits for word from the wilds.\n\nThe first one goes up when %s."
-msgstr "Aucun avis pour l'instant. Le tableau attend des nouvelles des terres sauvages.\n\nLe premier s'affiche quand %s."
+msgid "No notices up now. The board waits for word from the wilds.\n\nThe next goes up when %s."
+msgstr "Aucun avis pour l'instant. Le tableau attend des nouvelles des terres sauvages.\n\nLe prochain s'affiche quand %s."
 
 #: scripts/bounty_screen.gd
 msgid "Pixelheim has grown into a town"
@@ -21805,8 +21841,8 @@ msgid "Next"
 msgstr "À suivre"
 
 #: scripts/journal_screen.gd
-msgid "No notices on the bounty board yet. The first goes up when %s."
-msgstr "Aucun avis au tableau des primes pour l'instant. Le premier s'affiche quand %s."
+msgid "No notices on the bounty board now. The next goes up when %s."
+msgstr "Aucun avis au tableau des primes pour l'instant. Le prochain s'affiche quand %s."
 
 #: scripts/journal_screen.gd
 msgid "No pages yet. Deliver a piece of post and its place gets a page."

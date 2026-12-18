@@ -199,7 +199,7 @@ func interact() -> void:
 		# (unless they have a quest to offer or take back: then they talk, and
 		# the next word opens the counter), a settled Mirelle her bank (her
 		# arc's asks first, PIX-157). The
-		# mayor talks, then opens the projects ledger (see talk).
+		# mayor talks, then, heard out, opens the projects ledger (see talk).
 		# A piece of the Post's for them is handed over in a word too (PIX-320),
 		# and a keepsake from the Ash (PIX-448: Hilda's hammer, at her counter).
 		var quest_word := Quests.awaits_word(beside["npc"]["id"], GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open) \
@@ -460,7 +460,7 @@ func talk(npc: Dictionary) -> void:
 		world.add_child(box)
 		return
 	# Morvax once the night is behind him (PIX-253 step 10): his question
-	# while his choice waits - closing it opens the choice - and then his
+	# while his choice waits - heard out, it opens the choice - and then his
 	# own words wherever he is; his letter's are said.
 	if npc["id"] == Homecoming.MORVAX:
 		var day := Gathering.day_of(GameState.world.steps)
@@ -469,7 +469,7 @@ func talk(npc: Dictionary) -> void:
 			npc = npc.duplicate()
 			npc["lines"] = own
 			if Homecoming.choice_due(GameState.progression, GameState.settlement):
-				GameState.dialogue_closed.connect(func(_who: String) -> void: world.stage.ask_morvax(), CONNECT_ONE_SHOT)
+				_once_heard(world.stage.ask_morvax)
 			box.npc = npc
 			world.add_child(box)
 			return
@@ -500,9 +500,7 @@ func talk(npc: Dictionary) -> void:
 			if not due.is_empty():
 				npc["lines"] = Array(told["lines"]) + [due["completed"]]
 				GameState.questing.thanked = due["id"]
-			GameState.dialogue_closed.connect(func(_who: String) -> void:
-				if GameState.questing.heard_out:
-					GameState.mark_seen(told["id"]), CONNECT_ONE_SHOT)
+			_once_heard(GameState.mark_seen.bind(told["id"]))
 			box.npc = npc
 			world.add_child(box)
 			return
@@ -563,8 +561,7 @@ func talk(npc: Dictionary) -> void:
 			npc["lines"] = npc["lines"] + [next]
 	# The festival's barker has his say, then the ring toss (PIX-159).
 	if npc["id"] == "festival_barker":
-		GameState.dialogue_closed.connect(func(_who: String) -> void:
-			world.add_child(preload("res://scripts/ring_toss_screen.gd").new()), CONNECT_ONE_SHOT)
+		_once_heard(func() -> void: world.add_child(preload("res://scripts/ring_toss_screen.gd").new()))
 	# The mayor says when market day is coming, and when it has (PIX-619).
 	var market := MarketDay.mayor_word(GameState.progression, GameState.settlement, Gathering.day_of(GameState.world.steps)) if npc["id"] == "mayor" else ""
 	if market != "":
@@ -572,8 +569,7 @@ func talk(npc: Dictionary) -> void:
 		npc["lines"] = [market] + npc["lines"]
 	# The mayor has his say, then opens the projects ledger (PIX-145).
 	if npc["id"] == "mayor":
-		GameState.dialogue_closed.connect(func(_who: String) -> void:
-			world.add_child(preload("res://scripts/town_hall_screen.gd").new()), CONNECT_ONE_SHOT)
+		_once_heard(func() -> void: world.add_child(preload("res://scripts/town_hall_screen.gd").new()))
 	# The giver asks it themselves before it's taken (PIX-202).
 	var offer := GameState.questing.quest_on_offer(npc["id"])
 	if not offer.is_empty() and String(offer.get("accepted", "")) != "":
@@ -591,6 +587,16 @@ func talk(npc: Dictionary) -> void:
 		GameState.deed_told.append(String(npc["id"]))
 	box.npc = npc
 	world.add_child(box)
+
+
+## What a talk leads to (the ring toss, the ledger, Morvax's choice, Maren's
+## story told), once the talk in hand is heard to its end. Left before (Esc,
+## a step away), it opens nothing, as it takes no quest (PIX-486, PIX-665:
+## Esc on Barker Jory's first line opened the ring toss).
+func _once_heard(then: Callable) -> void:
+	GameState.dialogue_closed.connect(func(_who: String) -> void:
+		if GameState.questing.heard_out:
+			then.call(), CONNECT_ONE_SHOT)
 
 
 ## The shrine's keeper's question (PIX-331): her skills or her training, each

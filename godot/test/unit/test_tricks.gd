@@ -953,10 +953,10 @@ func test_one_at_the_back_roars_and_its_pack_hits_harder() -> void:
 	assert_eq(_world.foes.tricks_shown, {"rally": 1})
 	_world.player.position = loud.trick._flex.global_position + Vector2(8, 20)
 	_run(loud, TICK)
-	assert_eq(loud.trick._flex.self_modulate.a, 0.0, "it makes way for a hero standing under it")
+	_assert_beside_its_head(loud, "a hero standing on it: the arm")
 	_world.player.position = HERO_AT + Vector2(-48, 0)
 	_run(loud, TICK)
-	assert_eq(loud.trick._flex.self_modulate.a, 1.0, "and shows again once they step out")
+	_assert_on_its_head(loud, "back once they step out: the arm")
 	_world.player.position = HERO_AT
 
 
@@ -1113,6 +1113,70 @@ func test_the_rallys_arm_sits_on_the_loud_ones_head() -> void:
 	_run(loud, TICK)
 	_assert_on_its_head(loud, "its bar up, the arm")
 	assert_lt(_mark_ink(loud).end.y, loud.drawing.health_bar.position.y, "over the bar")
+
+
+## A trick's mark beside its foe's head (PIX-667): shown, clear of the
+## hero's figure and of the foe's, level with the head; on its left unless
+## the hero or a pack mate stands there.
+func _assert_beside_its_head(foe: Node, what: String, side := 0.0) -> void:
+	var ink := _mark_ink(foe)
+	ink.position += foe.global_position
+	assert_eq(foe.trick._flex.self_modulate.a, 1.0, "%s shown" % what)
+	assert_false(Foes.hero_under(ink, _world.player.global_position), "%s %s off the hero" % [what, ink])
+	var body: Rect2 = foe.drawing.figure()
+	assert_true(ink.end.x <= body.position.x or ink.position.x >= body.end.x, "%s %s beside its figure %s" % [what, ink, body])
+	if side != 0.0:
+		assert_eq(signf(ink.get_center().x - foe.global_position.x), side, "%s on its %s" % [what, "left" if side < 0.0 else "right"])
+	var head := Ink.head(foe.sprite.sprite_frames, Ink.rest_pose(foe.sprite.sprite_frames, foe.sprite.animation), foe.rest_at, foe.rest_scale)
+	assert_almost_eq(ink.get_center().y, foe.global_position.y + head.get_center().y, 1.0, "%s level with its head" % what)
+
+
+## PIX-667: the loud one a row under the hero, as the ring leaves it, its
+## arm on its head stood on the hero's feet and made way (PIX-515), so
+## nothing marked the orc through the whole rally. It reads beside the
+## loud one's head instead, never on the hero: on its left, on its right
+## with the hero or a pack mate there, on a pack mate rather than the hero,
+## back on its head once the hero steps off. A reloading gunner's clock,
+## the same mark, after.
+func test_a_tell_under_the_hero_reads_beside_its_foes_head() -> void:
+	var pressing := _foe("orc")
+	(_world.foes as StubFoes).spots[pressing] = HERO_AT + Vector2(float(Packs.rules()["ring"]["near"]), 0)
+	# Its place in the ring two rows further: it came up short of it.
+	var loud := _foe("orc", false, HERO_AT + Vector2(0, 16))
+	(_world.foes as StubFoes).spots[loud] = HERO_AT + Vector2(0, float(Packs.rules()["ring"]["far"]))
+	_run(loud, 1.2 + TICK)
+	assert_eq(loud.trick.state, "roar")
+	_assert_beside_its_head(loud, "a row under the hero, the arm", -1.0)
+	_run(loud, float(Bestiary.trick("orc")["tell"]) + TICK)
+	assert_eq(loud.trick.state, "loud")
+	_assert_beside_its_head(loud, "through the rally", -1.0)
+	var left := _mark_ink(loud)
+	_world.player.position = loud.position + left.end
+	_run(loud, TICK)
+	_assert_beside_its_head(loud, "the hero over its head and its left: the arm", 1.0)
+	_world.player.position = HERO_AT
+	var mate := _foe("orc", false, loud.position + Vector2(-20, 0))
+	_run(loud, TICK)
+	_assert_beside_its_head(loud, "a pack mate on its left: the arm", 1.0)
+	var other := _foe("orc", false, loud.position + Vector2(20, 0))
+	_run(loud, TICK)
+	_assert_beside_its_head(loud, "one each side: the arm on the first, off the hero", -1.0)
+	mate.free()
+	other.free()
+	_world.player.position = HERO_AT + Vector2(0, -48)
+	_run(loud, TICK)
+	_assert_on_its_head(loud, "the hero gone: the arm")
+	_world.player.position = HERO_AT
+
+
+func test_a_reloading_gunners_clock_under_the_hero_reads_beside_its_head() -> void:
+	var gunner := _foe("pirate_gunner", false, HERO_AT + Vector2(48, 0))
+	_run(gunner, 1.2 + TICK)
+	assert_eq(gunner.trick.state, "reload")
+	_world.player.position = gunner.position + Vector2(0, -16)
+	_run(gunner, TICK)
+	_assert_beside_its_head(gunner, "a row under the hero, the clock", -1.0)
+	_world.player.position = HERO_AT
 
 
 func test_reduced_motion_holds_the_flex_and_drops_the_rear() -> void:

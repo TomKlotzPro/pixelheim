@@ -359,6 +359,8 @@ const DYED := {
 		"skin": ["f7d099", "f6a954", "c16e38", "743a1d"],
 	},
 	"medieval/characters/Archer.png": {"cloth": ["8b9e0f", "616f05", "455000", "1f2c00"]},
+	# The wolf's coat, its outline left dark (the frost wolf, PIX-669).
+	"beasts/Gray-Wolf-32x32.png": {"coat": ["8c8c8c", "808080", "626262", "454545", "252525"]},
 }
 ## The colours a dye names, each the middle of its ramp (`_ramp`).
 const SHADES := {
@@ -368,7 +370,7 @@ const SHADES := {
 	"teal": "2f8a83", "orange": "d0742c", "soot": "3d3a40", "sage": "8fa475", "lilac": "a28ccf",
 	"navy": "2f3f73", "rust": "9c4a28", "yellow": "d9b23a", "lime": "93b83e", "slate": "5d6b80",
 	"pink": "cf7898", "sky": "6fa8d8", "forest": "2f5a34", "gold": "c09030", "maroon": "6e2030",
-	"cream": "e3d2a2", "mustard": "a8902a", "plum": "6e2e5e",
+	"cream": "e3d2a2", "mustard": "a8902a", "plum": "6e2e5e", "frost": "9fb8d4",
 }
 ## A child (PIX-409): a Puny figure made smaller on the world's grid at 1x,
 ## never drawn at a fraction (the farmers at 0.75 drew uneven pixels). Out
@@ -431,8 +433,9 @@ const MONSTERS := {
 	"cutthroat": {"sheet": "mini/AssasinRed.png", "family": "mini"},
 	"hollow_guard": {"sheet": "mini/SwordsmanCyan.png", "family": "mini", "tint": Color(0.72, 0.88, 1.0, 0.78)},
 	# The Frostgate pass (PIX-169): Mini World's frostborn as themselves, a
-	# wolf gone white, and the white dragon as a frost drake.
-	"frost_wolf": {"sheet": "beasts/Gray-Wolf-32x32.png", "family": "beast", "tint": Color(0.9, 0.96, 1.12)},
+	# wolf gone white (its coat dyed, PIX-669: a tint over the grey sheet
+	# left it near black), and the white dragon as a frost drake.
+	"frost_wolf": {"sheet": "beasts/Gray-Wolf-32x32.png", "family": "beast", "dye": {"coat": "frost"}},
 	"yeti": {"sheet": "mini/Yeti.png", "family": "mini"},
 	"wendigo": {"sheet": "mini/Wendigo.png", "family": "mini"},
 	"frost_mammoth": {"sheet": "mini/Mammoth.png", "family": "mini"},

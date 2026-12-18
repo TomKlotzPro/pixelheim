@@ -270,6 +270,53 @@ func test_a_legends_words_step_under_its_feet_for_the_hero() -> void:
 	assert_eq(legend.drawing.health_bar.modulate.a, 1.0, "and her bar")
 
 
+## PIX-666: in a pack of gunners the pack's one « Lv 5 », on its nearest,
+## stood over a reloading gunner's clock and only the clock's rim showed;
+## a lone gunner's own tag waits under it. The pack's tag gives way to a
+## foe's tell as a foe's own does, and is back once the tell is over. A
+## named foe's "!" stands over its own words, which keep.
+func test_a_packs_tag_gives_way_to_a_foes_tell() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	autofree(world.camera_rig)
+	var foes := Foes.new()
+	foes.world = world
+	foes.set_process(false)
+	world.add_child(foes)
+	var reloading: Node = await _foe(Vector2(200, 200))
+	var nearest: Node = await _foe(Vector2(200, 200))
+	var clock := AnimatedSprite2D.new()
+	clock.sprite_frames = TrickBrain.clock_frames()
+	clock.centered = false
+	clock.position = Vector2(-8, reloading.drawing.head_foot() - 16.0)
+	reloading.add_child(clock)
+	reloading.drawing.trick_mark = clock
+	reloading.drawing.tick()
+	assert_false(reloading.level_tag.visible, "its own tag waits under its clock")
+	# The nearest's tag on the clock, the hero under neither.
+	nearest.global_position += reloading.drawing.mark_rect().get_center() - nearest.level_tag.get_global_rect().get_center()
+	world.player.global_position = nearest.global_position + Vector2(-3.0 * TILE, 0)
+	assert_lt(world.player.global_position.distance_to(nearest.global_position), world.player.global_position.distance_to(reloading.global_position), "the nearest nearer")
+	foes.hunted_at = GameClock.seconds()
+	nearest.level_tag.visible = true
+	foes._process(0.0)
+	assert_false(nearest.level_tag.visible, "the pack's tag gives way to the clock")
+	assert_eq(foes.tags_shown, [] as Array[Rect2], "none over it")
+	clock.free()
+	for foe: Node in [reloading, nearest]:
+		foe.level_tag.visible = true
+	foes._process(0.0)
+	assert_eq(foes.tags_shown.size(), 1, "its clock gone, the pack's one tag back")
+	var fighter := Bestiary.spawn("goblin", true, 5)
+	fighter.merge({"name": "Duchess", "legend": "duchess"})
+	var legend: Node = await _foe(Vector2(400, 200), fighter)
+	legend.drawing.alert(0.5)
+	assert_true(legend.drawing.mark_rect().has_area(), "her \"!\" up")
+	legend.level_tag.visible = true
+	foes._process(0.0)
+	assert_true(legend.level_tag.visible, "a legend's level under her own \"!\"")
+
+
 ## PIX-649's review: at the ticket's own cell her goblin stands under
 ## Duchess's feet, and her words stepped down across it, reading as its.
 ## They step beside her, on the side no figure stands, and keep over her
@@ -772,3 +819,66 @@ func test_a_foes_mark_has_its_tags_place_and_makes_way_for_the_hero() -> void:
 	assert_eq(mark.self_modulate.a, 1.0, "back with the hero below")
 	mark.modulate.a = 0.0
 	assert_false(foe.drawing._marked(), "faded: the tag's turn")
+
+
+## A kill's win: its gold and XP, and a piece with a long name.
+func _win() -> Dictionary:
+	var won := Gains.none()
+	won["gold"] = 8
+	won["xp"] = 1
+	won["items"].append({"id": "potion_hp", "count": 1, "rarity": "fine", "name": "Abyssal Hunting Bow of the Wall"})
+	return won
+
+
+## PIX-669: the Bone Abbot's « blocked », a guarded blow after a guarded
+## blow, rose clear of its tag and name and of the last one onto a kill's
+## « +8 gold · +1 XP », the boss bar over both: with no clear height within
+## its rise a word stays under the tags over where it came up, as a number
+## does, off the win.
+func test_a_word_with_no_room_stays_under_the_tags_off_a_win() -> void:
+	var fx := WorldFx.new()
+	add_child_autofree(fx)
+	var foe := Vector2(100, 200)
+	var words := Rect2(70, foe.y - 40.0, 60, 14)
+	fx.keep_clear([words] as Array[Rect2])
+	fx.show_gains(_win(), foe + WorldFx.OVER_FOE)
+	var win: Rect2 = fx.shown()[0]
+	# The boss bar just over the win: nothing rises past it.
+	var bar := Rect2(0, win.position.y - 30.0, 400, 29)
+	fx.keep_clear([words] as Array[Rect2], [bar] as Array[Rect2])
+	win = fx.shown()[0]
+	for blow in 3:
+		fx.float_text("blocked", foe + Vector2(0, -26), Color.WHITE)
+	for word: Rect2 in fx.shown().slice(1):
+		assert_false(word.intersects(win), "%s off the win %s" % [word, win])
+		assert_false(word.intersects(words), "and off the tags %s" % words)
+
+
+## A camera that shows `view` alone.
+class ViewCamera extends CameraRig:
+	var view := Rect2()
+
+	func view_rect(_margin := 0.0) -> Rect2:
+		return view
+
+
+## PIX-669: a summoned knight's kill at the view's left edge, its bow's long
+## name centred over where it fell, began off the screen, its icon gone. A
+## win keeps inside the view across.
+func test_a_win_keeps_inside_the_view() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	world.camera_rig.free()
+	var rig := ViewCamera.new()
+	rig.camera = autofree(Camera2D.new())
+	rig.view = Rect2(40, 0, 400, 300)
+	world.camera_rig = rig
+	world.fx.world = world
+	world.fx.show_gains(_win(), Vector2(50, 200))
+	world.fx.keep_clear([] as Array[Rect2])
+	var left: Rect2 = world.fx.shown()[0]
+	assert_gte(left.position.x, rig.view.position.x, "%s inside the view's left edge" % left)
+	world.fx.show_gains(_win(), Vector2(430, 120))
+	world.fx.keep_clear([] as Array[Rect2])
+	var right: Rect2 = world.fx.shown()[1]
+	assert_lte(right.end.x, rig.view.end.x, "%s inside its right edge" % right)

@@ -146,3 +146,29 @@ func test_every_screen_is_a_screen_and_compiles() -> void:
 		while base != null and base.resource_path != "res://scripts/screen.gd":
 			base = base.get_base_script()
 		assert_not_null(base, "%s extends Screen" % file)
+
+
+## PIX-669: in French a rank's long line made the dock wider than a talk's
+## window, its ends out either side of the Kings' Deep stair's question. A
+## talk puts the dock aside, through a close that opens the next talk, and
+## it comes back once the last has gone, its visibility left to the dawn,
+## which hides it while a talk opened before it closes.
+func test_a_talk_puts_the_dock_aside() -> void:
+	var world: World = preload("res://test/bare_world.gd").new()
+	world.hud = Hud.new()
+	world.hud.dock = HudDock.new()
+	world.hud.add_child(world.hud.dock)
+	add_child_autofree(world)
+	var first := DialogueBox.new()
+	first.npc = {"id": "stair", "name": "The stair", "lines": ["Down?"]}
+	world.add_child(first)
+	assert_eq(world.hud.dock.modulate.a, 0.0, "aside under the talk")
+	var next := DialogueBox.new()
+	next.npc = first.npc
+	world.add_child(next)
+	first.free()
+	assert_eq(world.hud.dock.modulate.a, 0.0, "still aside under the next")
+	world.hud.dock.visible = false
+	next.free()
+	assert_eq(world.hud.dock.modulate.a, 1.0, "back once the last has gone")
+	assert_false(world.hud.dock.visible, "hidden still, as the dawn left it")
