@@ -449,14 +449,20 @@ func test_the_reach_is_painted_from_its_ground_and_its_names_are_clear() -> void
 
 
 ## The region names the Reach's page may still leave off where the hero
-## stands (PIX-403): a name goes on its own map or not at all, and at 3 px a
-## cell (MAP_BOX) the Ashenreach is 288x192 px for its three regions' names,
-## the Mountain Road, Pixelheim, the marks and the chosen one's tag; the
-## Blackiron's and the Frostgate's strips with the hero and the tag on them.
-## Tom's call: a larger page (PIX-403's "larger scale") would name them all.
+## stands (PIX-403): a name goes on its own ground or not at all, never over
+## another region's (PIX-670), and the maps' own names yield to the ways'
+## and the wild regions'. At 3 px a cell (MAP_BOX) the forest is 96 px
+## across, between the village's block and the Deepwood's ground 104 px
+## apart, and its name's longest word at the house's 20 px is 105
+## (« Whispering ») or 110 (« murmurante »), so it has no room charted; from
+## the Ashenreach's middle the hero's mark and Pixelheim Gate's tag lie over
+## the marsh; the Blackiron's strip holds the Shafts' door's name and the
+## Miners' Camp, not the valley's too, and in French the Frostgate's holds
+## « La Grotte de glace », not the pass's. Tom's call: a larger page
+## (PIX-403's "larger scale") would name them all.
 const CROWDED := [
-	"The Whispering Forest", "The Sunken Marsh", "The Blackiron Valley", "The Frostgate Pass",
-	"La Forêt murmurante", "Le Marais englouti", "Les Champs de Cendres", "La vallée de Fernoir", "Le col de la Porte-Givre",
+	"The Whispering Forest", "The Sunken Marsh", "The Blackiron Valley",
+	"La Forêt murmurante", "Le Marais englouti", "La vallée de Fernoir", "Le col de la Porte-Givre",
 ]
 
 
@@ -509,8 +515,10 @@ func test_every_region_is_named_wherever_the_hero_stands() -> void:
 ## Reach, in English and in French. From the village the Reach's page names
 ## the Ashenreach's regions (theirs alone counted: the maps' names passed a
 ## page naming none), charted the marsh; from the Reach the hero's mark and
-## the chosen waypoint's tag lie over the marsh and the forest, and in
-## French none of the three fits on its own ground (CROWDED).
+## the chosen waypoint's tag lie over the marsh and the forest (CROWDED).
+## PIX-670: « The Ash Fields » hung a third over the Blackiron Valley, by
+## the 'mostly' rule: no plate lies over another region's ground, a cell of
+## it.
 func test_every_region_name_lies_over_its_own_ground() -> void:
 	var walked: Dictionary = GameState.world.discovered
 	var charted := {}
@@ -528,12 +536,16 @@ func test_every_region_name_lies_over_its_own_ground() -> void:
 					var wild := {}
 					var ground := _grounds(painting, wild)
 					var named := 0
-					for label: Dictionary in painting._labels:
-						if label["way"] or not ground.has(label["text"]):
+					var plates := painting.label_boxes()
+					for i in plates.size():
+						var label := painting._labels[i]
+						var text: String = label["text"]
+						if label["way"] or not ground.has(text):
 							continue
-						named += int(wild.has(label["text"]))
+						named += int(wild.has(text))
 						var middle := Vector2i(((label["at"] + label["size"] / 2.0) / painting.tile_px).floor())
-						assert_true(ground[label["text"]].has(middle), "%s, from %s, on %s's page: %s over its own ground" % [lang, from, screen.page, label["text"]])
+						assert_true(ground[text].has(middle), "%s, from %s, on %s's page: %s over its own ground" % [lang, from, screen.page, text])
+						assert_eq(_others_under(plates[i], text, ground, painting.tile_px), [], "%s, from %s, on %s's page: %s over no other's ground" % [lang, from, screen.page, text])
 					if screen.page == Atlas.REACH and from == "town":
 						assert_gt(named, 0, "%s: the Ashenreach's regions named" % lang)
 						# The ticket's page: the marsh named, west of the village.
@@ -588,6 +600,48 @@ func test_every_way_name_lies_by_its_own_door() -> void:
 	Text.apply("en")
 
 
+## PIX-670: charted, from the village, the Reach's page left « The
+## Blackiron Shafts » (« Les puits de Fernoir ») unnamed: « The Blackiron
+## Valley » lay over its door. Charted, in English and in French, opened from
+## the village and from each of the Reach's maps, the page names every
+## way's door and every wild region but CROWDED's (the forest, which has no
+## room on its own ground at 3 px a cell, and the marsh under the hero and
+## the gate's tag from the Ashenreach), each over no other region's ground;
+## from the village, the Shafts, the ash and the marsh. Only from Saltmere
+## in French do the Hamlet's long tag and its ring leave « La Grotte
+## marine » no room nearer its door than them, as before.
+func test_the_charted_reach_names_its_doors_and_regions() -> void:
+	Atlas.walk_all(GameState.world.discovered)
+	var starts: Array = ["town"] + Atlas.sheets("overworld", GameState.world.discovered, "overworld").map(func(sheet: Dictionary) -> String: return sheet["id"])
+	for lang: String in ["en", "fr"]:
+		Text.apply(lang)
+		for from: String in starts:
+			var screen: MapScreen = _open(from)[0]
+			if screen.page != Atlas.REACH:
+				_key(screen, KEY_A)
+			assert_eq(screen.page, Atlas.REACH, "from %s, the Reach's page" % from)
+			var painting := screen.painting
+			var names := painting.names()
+			for label: Dictionary in Atlas.page_labels(painting._on_page(), GameState.world.discovered):
+				var crowded: bool = label["text"] in CROWDED or not (label["way"] or label.has("within"))
+				if not crowded and not (lang == "fr" and from == "saltmere" and label["text"] == "La Grotte marine"):
+					assert_has(names, label["text"], "%s, from %s" % [lang, from])
+			var wild := {}
+			var ground := _grounds(painting, wild)
+			var plates := painting.label_boxes()
+			for i in plates.size():
+				var text: String = painting._labels[i]["text"]
+				if not painting._labels[i]["way"]:
+					assert_eq(_others_under(plates[i], text, ground, painting.tile_px), [], "%s, from %s: %s over no other's ground" % [lang, from, text])
+			if from == "town":
+				for region: String in ["shafts", "ash", "marsh"]:
+					var name := Catalog.place_name(region) if region == "shafts" else Atlas.region_title(region)
+					assert_has(names, name, "%s, from the village" % lang)
+			screen.close()
+			await wait_process_frames(1)
+	Text.apply("en")
+
+
 ## Each region name `painting`'s page may write -> the page's cells of its
 ## ground: each wild region's cells, and each map's but the page's own (the
 ## title names that one). The wild regions' names go in `wild` too.
@@ -609,6 +663,19 @@ func _grounds(painting: MapScreen.Painting, wild: Dictionary) -> Dictionary:
 				if not out.has(name):
 					out[name] = {}
 				out[name][cell + at] = true
+	return out
+
+
+## The names in `ground` (_grounds) other than `text` with a cell under
+## `plate` (px), sorted.
+func _others_under(plate: Rect2, text: String, ground: Dictionary, px: int) -> Array:
+	var out := []
+	for y in range(floori(plate.position.y / px), ceili(plate.end.y / px)):
+		for x in range(floori(plate.position.x / px), ceili(plate.end.x / px)):
+			for name: String in ground:
+				if name != text and name not in out and ground[name].has(Vector2i(x, y)):
+					out.append(name)
+	out.sort()
 	return out
 
 

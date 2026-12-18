@@ -696,8 +696,9 @@ class Painting extends Control:
 			_papers[map.id] = kept
 		_paper = kept[1]
 		_gates = _shut_gates()
-		_name_destination()
-		_place_labels()
+		var named := Atlas.page_labels(_on_page(), discovered)
+		_name_destination(named)
+		_place_labels(named)
 		queue_redraw()
 
 	## The maps on the page: `sheets`, or the page's map alone at (0, 0).
@@ -869,40 +870,92 @@ class Painting extends Control:
 	func names() -> Array:
 		return _labels.map(func(label: Dictionary) -> String: return label["text"])
 
-	## The page's names (Atlas.page_labels) placed on it, in the labels'
-	## type, by Atlas.label_at's solver (PIX-403): each plate clear of every
-	## mark and of the plates placed before it, inside the map it names (a
-	## wild region's name inside its region, PIX-662) where it fits, a way's
-	## name nearer its door than any other mark, or left off.
-	func _place_labels() -> void:
-		_labels.clear()
+	## The page's names (`page`: Atlas.page_labels, in its order) placed on
+	## it, in the labels' type, by Atlas.label_at's solver (PIX-403): each
+	## plate clear of every mark and of the plates placed before it, inside
+	## the map it names (a wild region's name inside its region, PIX-662)
+	## where it fits, never over another map's or region's ground (PIX-670),
+	## a way's name nearer its door than any other mark, or left off. A way's
+	## or a region's name left off that has room among the marks goes first
+	## the next round, and the round leaving the fewest off is kept (PIX-670:
+	## from the Blackiron Valley, « The Ash Fields » under the Mountain Road's
+	## door left that road's name no room); the maps' own names only yield.
+	func _place_labels(page: Array[Dictionary]) -> void:
 		var font := UiStyle.body_font()
 		var bounds := Vector2(cells * tile_px)
-		var taken := mark_boxes()
+		var marked := mark_boxes()
 		var marks: Array[Vector2] = []
-		marks.assign(taken.map(func(box: Rect2) -> Vector2: return box.get_center()))
+		marks.assign(marked.map(func(box: Rect2) -> Vector2: return box.get_center()))
 		# Off the village's block too, its own drawing (PIX-601: from
 		# Saltmere, « The Whispering Forest » lay across it).
 		if not village.is_empty():
-			taken.append(village_box())
+			marked.append(village_box())
+		# Each map's ground on the page and each wild region's (PIX-670: « The
+		# Ash Fields » hung a third over the Blackiron Valley).
+		var grounds: Array[Rect2] = []
+		for sheet: Dictionary in _on_page():
+			var on: MapData = sheet["map"]
+			var at: Vector2i = sheet["at"]
+			grounds.append(Rect2(Vector2(at * tile_px), Vector2(on.size * tile_px)))
+			if Atlas.names_regions(on):
+				for box: Rect2i in Atlas.region_boxes(on).values():
+					grounds.append(Rect2(Vector2((box.position + at) * tile_px), Vector2(box.size * tile_px)))
 		# A shut gate's name first (PIX-254): it says why the way past it is shut.
-		var named: Array[Dictionary] = []
+		var order: Array[Dictionary] = []
 		for gate: Dictionary in _gates:
-			named.append({"text": Gates.mark(gate["gate"]), "at": Vector2(gate["cell"]) + Vector2(0.5, 0.5), "way": true})
-		for label: Dictionary in named + Atlas.page_labels(_on_page(), GameState.world.discovered):
+			order.append({"text": Gates.mark(gate["gate"]), "at": Vector2(gate["cell"]) + Vector2(0.5, 0.5), "way": true})
+		order.append_array(page)
+		var fewest := -1
+		for round in ROUNDS:
+			var placed := _placed(order, marked, marks, grounds, font, bounds)
+			var said := {}
+			for label: Dictionary in placed:
+				said[label["text"]] = true
+			var off := order.filter(func(label: Dictionary) -> bool: return (label["way"] or label.has("within")) and not said.has(label["text"]))
+			if fewest < 0 or off.size() < fewest:
+				_labels = placed
+				fewest = off.size()
+			# Only a name with room among the marks alone is worth a round
+			# (charted, « The Whispering Forest » has none: see CROWDED).
+			var hope := off.filter(func(label: Dictionary) -> bool: return not _placed([label], marked, marks, grounds, font, bounds).is_empty())
+			if hope.is_empty():
+				return
+			order.assign(hope + order.filter(func(label: Dictionary) -> bool: return label not in hope))
+
+	## How many orders _place_labels tries.
+	const ROUNDS := 3
+
+	## `order`'s names placed one by one as _place_labels says, clear of
+	## `marked` (px boxes, `marks` their middles) and of the `grounds` (px)
+	## not their own.
+	func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector2], grounds: Array[Rect2], font: Font, bounds: Vector2) -> Array[Dictionary]:
+		var out: Array[Dictionary] = []
+		var taken := marked.duplicate()
+		for label: Dictionary in order:
 			var within := _sheet_box(Vector2i(label["at"].floor()))
 			# A wild region's name inside its own region (PIX-662: on its
 			# map's whole, the marsh's was written on the forest's side).
 			if label.has("within"):
 				var box: Rect2i = label["within"]
 				within = Rect2(box.position * tile_px, box.size * tile_px)
-			# One line inside its map where it fits there, then two; only then
-			# mostly over it (PIX-403: never on the next map's ground), or off.
-			var one := _lines(label["text"], font, within.size.x - PLATE.x * 2.0)
-			var two := _lines(label["text"], font, 1.0)
+			# A region's name never over another's ground: its own, the ridge
+			# or its map's roads (shrunk: label_at keeps GAP off what's taken).
+			var clear := taken.duplicate()
+			if not label["way"]:
+				for ground: Rect2 in grounds:
+					if not ground.encloses(within):
+						clear.append(ground.grow(-Atlas.GAP))
+			# One line inside its map where it fits there, then two, then a
+			# word a line (PIX-670: « The Sunken Marsh » on its 96 px); only
+			# then mostly over it (PIX-403), or off.
+			var text: String = label["text"]
+			var stacks: Array = [_lines(text, font, within.size.x - PLATE.x * 2.0)]
+			for lines: PackedStringArray in [_lines(text, font, 1.0), text.split(" ")]:
+				if lines not in stacks:
+					stacks.append(lines)
 			var tries: Array = []
 			for mostly: bool in [false, true]:
-				for lines: PackedStringArray in ([one] if one == two else [one, two]):
+				for lines: PackedStringArray in stacks:
 					tries.append([lines, mostly])
 			for each: Array in tries:
 				var lines: PackedStringArray = each[0]
@@ -910,11 +963,12 @@ class Painting extends Control:
 				for line: String in lines:
 					size.x = maxf(size.x, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x)
 				var plate := size + PLATE * 2.0
-				var at := Atlas.label_at(label["at"] * tile_px, plate, bounds, label["way"], _mark(), taken, within, each[1], marks)
+				var at := Atlas.label_at(label["at"] * tile_px, plate, bounds, label["way"], _mark(), clear, within, each[1], marks)
 				if at != Atlas.NOWHERE:
 					taken.append(Rect2(at, plate))
-					_labels.append({"text": label["text"], "lines": lines, "at": at + PLATE, "size": size, "way": label["way"], "shade": _shade(Rect2(at, plate))})
+					out.append({"text": label["text"], "lines": lines, "at": at + PLATE, "size": size, "way": label["way"], "shade": _shade(Rect2(at, plate))})
 					break
+		return out
 
 	## `text` on one line, or on two split at the space nearest its middle
 	## when it's wider than `room` px (a long name on a narrow region: the
@@ -953,8 +1007,9 @@ class Painting extends Control:
 		return Rect2()
 
 	## The chosen waypoint's tag: a card like the chosen one in the list, its
-	## name and the region it sets you down in, over its ring.
-	func _name_destination() -> void:
+	## name and the region it sets you down in, over its ring, off the doors
+	## of the ways the page names (`named`: Atlas.page_labels).
+	func _name_destination(named: Array[Dictionary]) -> void:
 		if tag != null:
 			remove_child(tag)
 			tag.queue_free()
@@ -978,13 +1033,19 @@ class Painting extends Control:
 		add_child(tag)
 		tag.reset_size()
 		# Clear of the ring at its widest, dark line and all, of the hero's
-		# mark and of the framed lairs (PIX-658).
+		# mark and of the framed lairs (PIX-658), and of the doors the page
+		# names (PIX-670: from the Blackiron Valley, the Miners' Camp's tag lay
+		# on the Shafts' door, so its name had no room by it).
 		var widest := Waypoints.ring_half(_mark(), Waypoints.PULSE_PX) + 2.0
 		var avoid: Array[Rect2] = []
 		if home:
 			avoid.append(Rect2(_center(hero_cell()), Vector2.ZERO).grow(floorf(_mark() / 2.0) + 2.0))
 		for framed: Dictionary in framed_lairs():
 			avoid.append(_framed_box(framed))
+		for label: Dictionary in named:
+			var door: Vector2 = label["at"]
+			if label["way"]:
+				avoid.append(Rect2(door * tile_px, Vector2.ZERO).grow(floorf(_mark() / 2.0) + 2.0))
 		tag.position = Waypoints.tag_at(
 			_center(destination_cell()).floor(), widest, tag.get_combined_minimum_size(), custom_minimum_size, avoid
 		)

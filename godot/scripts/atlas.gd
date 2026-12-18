@@ -309,7 +309,7 @@ static func labels(map: MapData, seen: Dictionary, drawn: Array = []) -> Array[D
 		sums[region] = sums.get(region, Vector2.ZERO) + Vector2(cell)
 		counts[region] = int(counts.get(region, 0)) + 1
 	var growing := _growing_middles(map)
-	var boxes := _region_boxes(map)
+	var boxes := region_boxes(map)
 	var regions: Array = sums.keys()
 	for region: String in growing:
 		if region not in regions:
@@ -330,7 +330,7 @@ static var _boxes := {}
 ## region's name is placed inside its own (PIX-662: in the map it names, the
 ## Ashenreach whole, « Le Marais englouti » slid past « Pixelheim » onto the
 ## forest's side of the village).
-static func _region_boxes(map: MapData) -> Dictionary:
+static func region_boxes(map: MapData) -> Dictionary:
 	if _boxes.has(map.id):
 		return _boxes[map.id]
 	var out := {}
@@ -374,13 +374,24 @@ static func _growing_middles(map: MapData) -> Dictionary:
 
 ## What a page of `sheets` ([{"id", "at", "map"}], Atlas.sheets with each
 ## map) names, as labels gives it but with `at` and `within` in the page's
-## cells: first each map on it but the page's own (the title names that
-## one: on the Reach's page, the six regions) over the middle of what's been
-## seen of it, then each map's ways to places off the page and its own
-## regions.
+## cells, in the order the map screen places them (PIX-670): first each
+## map's wild regions, whose ground is the tightest, then its ways to places
+## off the page, then each map on it but the page's own (the title names
+## that one: on the Reach's page, the six regions) over the middle of what's
+## been seen of it, which yield to the rest on a crowded page (« The
+## Blackiron Valley » lay over the Shafts' door, which went unnamed).
 static func page_labels(sheets: Array[Dictionary], discovered: Dictionary) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	var ways: Array[Dictionary] = []
 	var drawn: Array = sheets.map(func(sheet: Dictionary) -> String: return sheet["id"])
+	for sheet: Dictionary in sheets:
+		for label: Dictionary in labels(sheet["map"], discovered.get(sheet["id"], {}), drawn):
+			label["at"] += Vector2(sheet["at"])
+			if label.has("within"):
+				var box: Rect2i = label["within"]
+				label["within"] = Rect2i(box.position + Vector2i(sheet["at"]), box.size)
+			(ways if label["way"] else out).append(label)
+	out.append_array(ways)
 	for sheet: Dictionary in sheets.slice(1):
 		var seen: Dictionary = discovered.get(sheet["id"], {})
 		if seen.is_empty():
@@ -389,13 +400,6 @@ static func page_labels(sheets: Array[Dictionary], discovered: Dictionary) -> Ar
 		for cell: Vector2i in seen:
 			sum += Vector2(cell)
 		out.append({"text": Catalog.place_name(sheet["id"]), "at": sum / seen.size() + Vector2(0.5, 0.5) + Vector2(sheet["at"]), "way": false})
-	for sheet: Dictionary in sheets:
-		for label: Dictionary in labels(sheet["map"], discovered.get(sheet["id"], {}), drawn):
-			label["at"] += Vector2(sheet["at"])
-			if label.has("within"):
-				var box: Rect2i = label["within"]
-				label["within"] = Rect2i(box.position + Vector2i(sheet["at"]), box.size)
-			out.append(label)
 	return out
 
 
@@ -421,6 +425,11 @@ static func page_labels(sheets: Array[Dictionary], discovered: Dictionary) -> Ar
 ## review: « La Grotte de glace », swept across the Frostgate, lay by
 ## Gunnar's camp, and « The Sea Cave » by Saltmere Hamlet).
 static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, mark: float, taken: Array[Rect2] = [], within := Rect2(), mostly := false, marks: Array[Vector2] = []) -> Vector2:
+	var page := Rect2(Vector2.ZERO, bounds)
+	var area := within if within.has_area() else page
+	# Wider or taller than the room it must lie wholly in: no try fits.
+	if not mostly and (size.x > area.size.x - GAP or size.y > area.size.y - GAP):
+		return NOWHERE
 	var tries: Array[Vector2] = []
 	# Past the marker's dark rim, and the goal's diamond round it.
 	var off := floorf(mark / 2.0) + 6.0 + GAP if way else GAP
@@ -449,8 +458,6 @@ static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, m
 			Vector2(middle, down), Vector2(middle, up), Vector2(right, level), Vector2(left, level),
 			Vector2(right, down), Vector2(left, down), Vector2(right, up), Vector2(left, up),
 		])
-	var page := Rect2(Vector2.ZERO, bounds)
-	var area := within if within.has_area() else page
 	# The rest of the map it names, nearest first, before a name goes unsaid
 	# (PIX-403: « La Forêt murmurante » dropped while its map had room): the
 	# plate's corner where it lies wholly inside, its centre where mostly
@@ -470,6 +477,13 @@ static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, m
 	# nearly as wide as its region fits only between the spot's sides), or
 	# the page for one mostly over it.
 	var room := page if mostly else area
+	# Plain loops over boxes grown once: a page's names try thousands of places.
+	var grown: Array[Rect2] = []
+	for other: Rect2 in taken:
+		grown.append(other.grow(GAP))
+	var others: Array[Vector2] = []
+	if way:
+		others.assign(marks.filter(func(other: Vector2) -> bool: return other.distance_to(spot) > off))
 	for at: Vector2 in tries:
 		var kept := Vector2(
 			clampf(at.x, room.position.x + GAP, maxf(room.position.x + GAP, room.end.x - size.x - GAP)),
@@ -479,9 +493,16 @@ static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, m
 		if not ((area.has_point(rect.get_center()) or rect.intersection(area).get_area() * 2.0 >= rect.get_area()) if mostly else area.encloses(rect)):
 			continue
 		var own := rect.get_center().distance_to(spot)
-		if way and marks.any(func(other: Vector2) -> bool: return other.distance_to(spot) > off and other.distance_to(rect.get_center()) <= own):
-			continue
-		if not taken.any(func(other: Rect2) -> bool: return other.grow(GAP).intersects(rect)):
+		var clear := true
+		for other: Vector2 in others:
+			if other.distance_to(rect.get_center()) <= own:
+				clear = false
+				break
+		for other: Rect2 in grown:
+			if not clear:
+				break
+			clear = not other.intersects(rect)
+		if clear:
 			return kept
 	return NOWHERE
 
