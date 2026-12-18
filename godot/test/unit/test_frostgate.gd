@@ -45,6 +45,30 @@ func test_the_pass_has_its_own_creatures() -> void:
 	assert_true(Hunts.named("rimefang")["move"].has("tint"))
 
 
+## PIX-669: the Frost Wolf was the grey wolf's sheet under a faint blue
+## tint, near black. Its coat is dyed an icy grey-blue, paler than the
+## wolf and still darker than the snow, its outline kept.
+func test_the_frost_wolf_is_pale() -> void:
+	var frost := _lightness(PunyArt.monster("frost_wolf"))
+	var grey := _lightness(PunyArt.monster("wolf"))
+	assert_gt(frost, 0.45, "a pale coat")
+	assert_gt(frost, grey + 0.2, "paler than the grey wolf's %.2f" % grey)
+
+
+## The mean lightness of a kind's standing frame, its drawn pixels.
+func _lightness(spec: Dictionary) -> float:
+	var image := PunyArt.frames(spec).get_frame_texture("idle_down", 0).get_image()
+	var sum := 0.0
+	var count := 0
+	for y in image.get_height():
+		for x in image.get_width():
+			var here := image.get_pixel(x, y)
+			if here.a > 0.0:
+				sum += here.get_luminance()
+				count += 1
+	return sum / maxf(1.0, count)
+
+
 func test_askes_chain_ends_in_lianes_lantern() -> void:
 	assert_eq(Quests.for_giver("frost_aske").map(func(q: Dictionary) -> String: return q["id"]), ["aske_wolves", "aske_rimefang"])
 	state.questing.resolve_quests("frost_aske")

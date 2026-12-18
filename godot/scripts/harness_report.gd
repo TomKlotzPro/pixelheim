@@ -771,6 +771,10 @@ func field_hudclash() -> String:
 		shown.append(["plate", messages.message_box.get_global_rect()])
 	if hud.objective_box.modulate.a > 0.0:
 		shown.append(["next", hud.objective_box.get_global_rect()])
+	# A door's plate, against what rises alone (PIX-669: the Hollow King's
+	# « +219 XP » went up behind the way out's).
+	if hud.nameplate.visible and hud.nameplate.modulate.a > 0.5:
+		shown.append(["sign", hud.nameplate.get_global_rect()])
 	shown.append(["hero", hud.hero_on_screen()])
 	var clashes: PackedStringArray = []
 	for i in shown.size():
@@ -784,6 +788,8 @@ func field_hudclash() -> String:
 			if pair.has("hero") and not (pair.has("card") or pair.has("arrow") or pair.has("prompt")):
 				continue
 			if pair.has("prompt") and not (pair.has("hero") or pair.has("float") or pair.has("next")):
+				continue
+			if pair.has("sign") and not pair.has("float"):
 				continue
 			pair.sort()
 			var said := "%s/%s" % pair

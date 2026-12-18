@@ -32,8 +32,13 @@ func _open() -> void:
 	dim()
 	var page := UiStyle.page(Rect2(200, 150, 880, 400))
 	add_child(page)
-	add_child(UiStyle.heading("Ring Toss", 20, UiStyle.CREAM, Vector2(220, 104)))
-	add_child(UiStyle.label("Throw when the ring is over the peg. Two of three wins the prize.", 14, UiStyle.DUSK, Vector2(220, 132)))
+	# The title and its line over the page as a ledger's stand over theirs,
+	# the line UiStyle.GAP clear of the page's frame (PIX-669: it sat on its
+	# top edge).
+	add_child(UiStyle.heading("Ring Toss", 20, UiStyle.CREAM, Vector2(220, 74)))
+	var rule := UiStyle.label("Throw when the ring is over the peg. Two of three wins the prize.", 14, UiStyle.DUSK, Vector2(220, 112))
+	rule.set_meta(Layout.CLEAR, true)
+	add_child(rule)
 	var rail := ColorRect.new()
 	rail.color = Color("6b4a2c")
 	rail.position = RAIL.position

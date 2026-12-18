@@ -36,10 +36,18 @@ var answers: VBoxContainer
 var more: TextureRect
 var panel: PanelContainer
 var tab: PanelContainer
+## The dock stands under the window and is put aside while a talk is open
+## (PIX-669: a French rank's long line made it wider than the window, its
+## ends out either side of the Kings' Deep stair's question): see-through,
+## so whatever shows or hides it (the dawn) keeps its say. Counted, as a
+## talk's close may open the next before it goes.
+static var _talks := 0
+var _docked := false
 
 
 func _open() -> void:
 	layer = 4
+	_put_dock_aside()
 
 	# The window hangs by its foot in a frame that keeps AT and SIZE: the
 	# screen's entrance moves the frame (UiStyle.enter settles what it finds
@@ -294,6 +302,31 @@ func _close(heard := false) -> void:
 func close() -> void:
 	Screen.hush()
 	super()
+
+
+func _put_dock_aside() -> void:
+	var dock := _dock()
+	if dock == null:
+		return
+	_docked = true
+	_talks += 1
+	dock.modulate.a = 0.0
+
+
+func _exit_tree() -> void:
+	if _docked:
+		_docked = false
+		_talks -= 1
+		var dock := _dock()
+		if _talks == 0 and dock != null:
+			dock.modulate.a = 1.0
+	super()
+
+
+## The world's dock, when the talk is held in a world with one.
+func _dock() -> HudDock:
+	var world := get_parent() as World
+	return world.hud.dock if world != null and is_instance_valid(world.hud) and is_instance_valid(world.hud.dock) else null
 
 
 func _reads_at_once() -> bool:

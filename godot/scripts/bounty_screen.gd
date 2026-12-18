@@ -50,9 +50,10 @@ func _info() -> String:
 	var chosen := _chosen()
 	if chosen.is_empty():
 		var first := goes_up_when(Hunts.next_notice(GameState.questing.board_floors()))
+		# Never "yet": a grudge's notice may have come and gone (PIX-669).
 		if first == "":
-			return Text.t("No notices yet. The board waits for word from the wilds.")
-		return Text.t("No notices yet. The board waits for word from the wilds.\n\nThe first one goes up when %s.") % first
+			return Text.t("No notices up now. The board waits for word from the wilds.")
+		return Text.t("No notices up now. The board waits for word from the wilds.\n\nThe next goes up when %s.") % first
 	var slain: bool = chosen["id"] in GameState.progression.hunted
 	var notice := String(chosen["notice"])
 	# What changes at half its health (PIX-624), while it is wanted.

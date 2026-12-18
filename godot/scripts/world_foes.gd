@@ -641,17 +641,19 @@ func ring_spot(enemy: Node) -> Vector2:
 		var reach := float(Packs.rules()["ring"]["reachTiles"]) * MapView.TILE
 		var hunters: Array[Node] = []
 		var at: Array[Vector2] = []
+		var presses: Array[bool] = []
 		for mob in get_tree().get_nodes_in_group("mobs"):
 			if mob.in_ring() and mob.global_position.distance_to(hero) <= reach:
 				hunters.append(mob)
 				at.append(mob.global_position)
+				presses.append(not (mob as Enemy).waits_in_ring)
 		if hunters.size() > 1:
 			# PIX-463: the hero standing and the pack the same, last tick's spots.
 			var last: Array[Vector2] = []
 			if hero == _ring_hero and before.size() == hunters.size() and hunters.all(func(mob: Node) -> bool: return before.has(mob)):
 				for mob in hunters:
 					last.append(before[mob])
-			var spots := Packs.spread(world.map, hero, Packs.ring(hero, at), preload("res://scripts/player.gd").BODY_AT, last)
+			var spots := Packs.spread(world.map, hero, Packs.ring(hero, at, presses), preload("res://scripts/player.gd").BODY_AT, last)
 			for index in hunters.size():
 				_ring[hunters[index]] = spots[index]
 		_ring_hero = hero
