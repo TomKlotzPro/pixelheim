@@ -819,3 +819,66 @@ func test_a_foes_mark_has_its_tags_place_and_makes_way_for_the_hero() -> void:
 	assert_eq(mark.self_modulate.a, 1.0, "back with the hero below")
 	mark.modulate.a = 0.0
 	assert_false(foe.drawing._marked(), "faded: the tag's turn")
+
+
+## A kill's win: its gold and XP, and a piece with a long name.
+func _win() -> Dictionary:
+	var won := Gains.none()
+	won["gold"] = 8
+	won["xp"] = 1
+	won["items"].append({"id": "potion_hp", "count": 1, "rarity": "fine", "name": "Abyssal Hunting Bow of the Wall"})
+	return won
+
+
+## PIX-669: the Bone Abbot's « blocked », a guarded blow after a guarded
+## blow, rose clear of its tag and name and of the last one onto a kill's
+## « +8 gold · +1 XP », the boss bar over both: with no clear height within
+## its rise a word stays under the tags over where it came up, as a number
+## does, off the win.
+func test_a_word_with_no_room_stays_under_the_tags_off_a_win() -> void:
+	var fx := WorldFx.new()
+	add_child_autofree(fx)
+	var foe := Vector2(100, 200)
+	var words := Rect2(70, foe.y - 40.0, 60, 14)
+	fx.keep_clear([words] as Array[Rect2])
+	fx.show_gains(_win(), foe + WorldFx.OVER_FOE)
+	var win: Rect2 = fx.shown()[0]
+	# The boss bar just over the win: nothing rises past it.
+	var bar := Rect2(0, win.position.y - 30.0, 400, 29)
+	fx.keep_clear([words] as Array[Rect2], [bar] as Array[Rect2])
+	win = fx.shown()[0]
+	for blow in 3:
+		fx.float_text("blocked", foe + Vector2(0, -26), Color.WHITE)
+	for word: Rect2 in fx.shown().slice(1):
+		assert_false(word.intersects(win), "%s off the win %s" % [word, win])
+		assert_false(word.intersects(words), "and off the tags %s" % words)
+
+
+## A camera that shows `view` alone.
+class ViewCamera extends CameraRig:
+	var view := Rect2()
+
+	func view_rect(_margin := 0.0) -> Rect2:
+		return view
+
+
+## PIX-669: a summoned knight's kill at the view's left edge, its bow's long
+## name centred over where it fell, began off the screen, its icon gone. A
+## win keeps inside the view across.
+func test_a_win_keeps_inside_the_view() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	world.camera_rig.free()
+	var rig := ViewCamera.new()
+	rig.camera = autofree(Camera2D.new())
+	rig.view = Rect2(40, 0, 400, 300)
+	world.camera_rig = rig
+	world.fx.world = world
+	world.fx.show_gains(_win(), Vector2(50, 200))
+	world.fx.keep_clear([] as Array[Rect2])
+	var left: Rect2 = world.fx.shown()[0]
+	assert_gte(left.position.x, rig.view.position.x, "%s inside the view's left edge" % left)
+	world.fx.show_gains(_win(), Vector2(430, 120))
+	world.fx.keep_clear([] as Array[Rect2])
+	var right: Rect2 = world.fx.shown()[1]
+	assert_lte(right.end.x, rig.view.end.x, "%s inside its right edge" % right)

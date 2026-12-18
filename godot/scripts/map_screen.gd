@@ -871,13 +871,16 @@ class Painting extends Control:
 
 	## The page's names (Atlas.page_labels) placed on it, in the labels'
 	## type, by Atlas.label_at's solver (PIX-403): each plate clear of every
-	## mark and of the plates placed before it, inside the map it names where
-	## it fits, or left off.
+	## mark and of the plates placed before it, inside the map it names (a
+	## wild region's name inside its region, PIX-662) where it fits, a way's
+	## name nearer its door than any other mark, or left off.
 	func _place_labels() -> void:
 		_labels.clear()
 		var font := UiStyle.body_font()
 		var bounds := Vector2(cells * tile_px)
 		var taken := mark_boxes()
+		var marks: Array[Vector2] = []
+		marks.assign(taken.map(func(box: Rect2) -> Vector2: return box.get_center()))
 		# Off the village's block too, its own drawing (PIX-601: from
 		# Saltmere, « The Whispering Forest » lay across it).
 		if not village.is_empty():
@@ -888,6 +891,11 @@ class Painting extends Control:
 			named.append({"text": Gates.mark(gate["gate"]), "at": Vector2(gate["cell"]) + Vector2(0.5, 0.5), "way": true})
 		for label: Dictionary in named + Atlas.page_labels(_on_page(), GameState.world.discovered):
 			var within := _sheet_box(Vector2i(label["at"].floor()))
+			# A wild region's name inside its own region (PIX-662: on its
+			# map's whole, the marsh's was written on the forest's side).
+			if label.has("within"):
+				var box: Rect2i = label["within"]
+				within = Rect2(box.position * tile_px, box.size * tile_px)
 			# One line inside its map where it fits there, then two; only then
 			# mostly over it (PIX-403: never on the next map's ground), or off.
 			var one := _lines(label["text"], font, within.size.x - PLATE.x * 2.0)
@@ -902,7 +910,7 @@ class Painting extends Control:
 				for line: String in lines:
 					size.x = maxf(size.x, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x)
 				var plate := size + PLATE * 2.0
-				var at := Atlas.label_at(label["at"] * tile_px, plate, bounds, label["way"], _mark(), taken, within, each[1])
+				var at := Atlas.label_at(label["at"] * tile_px, plate, bounds, label["way"], _mark(), taken, within, each[1], marks)
 				if at != Atlas.NOWHERE:
 					taken.append(Rect2(at, plate))
 					_labels.append({"text": label["text"], "lines": lines, "at": at + PLATE, "size": size, "way": label["way"], "shade": _shade(Rect2(at, plate))})

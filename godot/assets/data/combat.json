@@ -1405,7 +1405,7 @@
     "windUpSeconds": 0.4,
     "biteTellSeconds": 0.4,
     "ring": {
-      "about": "PIX-377: foes hunting the hero within `reachTiles` of them, bosses and named monsters aside, stand round them evenly spaced rather than on one spot (Packs.ring), so one sweep doesn't catch them all: the `press` nearest close in to `near` pixels and bite, the rest wait their turn at `far` (out of a sweep's reach but in front of it). An elite whose trick it could never start from `far` (the cleave, told within a cell and a quarter: PIX-422) keeps out of the ring and comes in, as one alone does (Packs.waits_in_ring).",
+      "about": "PIX-377: foes hunting the hero within `reachTiles` of them, bosses and named monsters aside, stand round them evenly spaced rather than on one spot (Packs.ring), so one sweep doesn't catch them all: the `press` nearest close in to `near` pixels and bite, the rest wait their turn at `far` (out of a sweep's reach but in front of it). An elite whose trick it could never start from `far` (the cleave, told within a cell and a quarter: PIX-422) never waits there: it comes in, as one alone does, to a place of its own in the ring at `near` (Packs.waits_in_ring; PIX-669: walking straight in, it stood on the others).",
       "reachTiles": 4,
       "press": 1,
       "near": 11,

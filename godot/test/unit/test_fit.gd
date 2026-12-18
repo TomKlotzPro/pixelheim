@@ -170,7 +170,7 @@ func test_the_saves_window_keeps_its_width_and_its_place() -> void:
 func test_every_screen_fits_every_view() -> void:
 	var kinds: Array[String] = [
 		"title", "create", "pause", "options", "journal", "inventory", "stats", "skills", "codex", "map", "shop",
-		"changelog", "bank", "town_hall", "bounty", "home",
+		"changelog", "bank", "town_hall", "bounty", "home", "ring_toss",
 	]
 	var out := await _fits(kinds)
 	assert_eq(out.size(), 0, "\n".join(out))

@@ -218,7 +218,8 @@ var out_for := 0.0
 var boss_like := false
 var of_the_wilds := false
 ## Whether it takes its turn in the ring round the hero (Packs.waits_in_ring,
-## PIX-422: an elite whose trick is told up close comes in instead).
+## PIX-422: an elite whose trick is told up close comes in instead, to a
+## place of its own at the ring's nearest, PIX-669).
 var waits_in_ring := true
 ## Its way (PIX-288): the cells to walk and the next one it heads for, the
 ## cell the way leads to, seconds till it looks again, whether the straight
@@ -811,10 +812,12 @@ func _tell_bite(toward: Vector2) -> void:
 
 ## Whether it takes a place in the ring round the hero (PIX-377,
 ## Foes.ring_spot): hunting them, never a boss or a named monster, nor one
-## sent at a wagon, nor one that shoots (PIX-410: it keeps its distance),
-## nor an elite whose trick is told nearer than the ring waits (PIX-422).
+## sent at a wagon, nor one that shoots (PIX-410: it keeps its distance).
+## An elite whose trick is told nearer than the ring waits (PIX-422) has a
+## place in it too, always at its nearest (`waits_in_ring`, Packs.ring):
+## walking straight in, it stood on the others (PIX-669).
 func in_ring() -> bool:
-	return hunting and not dying and EnemyState.fighting(state) and not boss_like and not _hunts_wagon() and shot.is_empty() and waits_in_ring
+	return hunting and not dying and EnemyState.fighting(state) and not boss_like and not _hunts_wagon() and shot.is_empty()
 
 
 ## Where the chase goes: the hero, or the wagon when it's the nearer.

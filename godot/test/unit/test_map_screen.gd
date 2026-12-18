@@ -500,6 +500,118 @@ func test_every_region_is_named_wherever_the_hero_stands() -> void:
 	Text.apply("en")
 
 
+## PIX-662: charted, from the village, « Le Marais englouti » was written
+## east of it on the forest's side (« The Ash Fields » in English), and
+## « Pixelheim » on the marsh: a wild region's name slid anywhere on its
+## map. Every region's name a page writes lies over its own ground - a wild
+## region's over that region's cells, a map's on the Reach's page over that
+## map - on every page, walked or charted, from the village and from the
+## Reach, in English and in French. From the village the Reach's page names
+## the Ashenreach's regions (theirs alone counted: the maps' names passed a
+## page naming none), charted the marsh; from the Reach the hero's mark and
+## the chosen waypoint's tag lie over the marsh and the forest, and in
+## French none of the three fits on its own ground (CROWDED).
+func test_every_region_name_lies_over_its_own_ground() -> void:
+	var walked: Dictionary = GameState.world.discovered
+	var charted := {}
+	Atlas.walk_all(charted)
+	# A fresh hero too, nothing found: the ticket's uncharted page.
+	for discovered: Dictionary in [walked, charted, {}]:
+		var charting := is_same(discovered, charted)
+		GameState.world.discovered = discovered
+		for lang: String in ["en", "fr"]:
+			Text.apply(lang)
+			for from: String in ["town", "overworld"]:
+				var screen: MapScreen = _open(from)[0]
+				for turn in screen.pages.size():
+					var painting := screen.painting
+					var wild := {}
+					var ground := _grounds(painting, wild)
+					var named := 0
+					for label: Dictionary in painting._labels:
+						if label["way"] or not ground.has(label["text"]):
+							continue
+						named += int(wild.has(label["text"]))
+						var middle := Vector2i(((label["at"] + label["size"] / 2.0) / painting.tile_px).floor())
+						assert_true(ground[label["text"]].has(middle), "%s, from %s, on %s's page: %s over its own ground" % [lang, from, screen.page, label["text"]])
+					if screen.page == Atlas.REACH and from == "town":
+						assert_gt(named, 0, "%s: the Ashenreach's regions named" % lang)
+						# The ticket's page: the marsh named, west of the village.
+						if charting:
+							assert_has(painting.names(), "Le Marais englouti" if lang == "fr" else "The Sunken Marsh")
+					_key(screen, KEY_D)
+				screen.close()
+				await wait_process_frames(1)
+	Text.apply("en")
+
+
+## PIX-662's review: a way's name reads as its door's - « La Grotte de
+## glace », swept across the Frostgate, lay at its foot by Gunnar's camp,
+## 115 px from the observatory, « The Sea Cave » by Saltmere Hamlet. Every
+## way's name a page writes lies nearer its own door than any other mark, on
+## every page, walked or charted, in English and in French, opened from the
+## village and from each of the Reach's maps.
+func test_every_way_name_lies_by_its_own_door() -> void:
+	var walked: Dictionary = GameState.world.discovered
+	var charted := {}
+	Atlas.walk_all(charted)
+	var starts: Array = ["town"] + Atlas.sheets("overworld", charted, "overworld").map(func(sheet: Dictionary) -> String: return sheet["id"])
+	for charting: bool in [false, true]:
+		GameState.world.discovered = charted if charting else walked
+		for lang: String in ["en", "fr"]:
+			Text.apply(lang)
+			for from: String in starts:
+				var screen: MapScreen = _open(from)[0]
+				for turn in screen.pages.size():
+					var painting := screen.painting
+					var doors := {}
+					for gate: Dictionary in painting._gates:
+						doors[Gates.mark(gate["gate"])] = [Vector2(gate["cell"]) + Vector2(0.5, 0.5)]
+					for named: Dictionary in Atlas.page_labels(painting._on_page(), GameState.world.discovered):
+						if named["way"]:
+							doors[named["text"]] = doors.get(named["text"], []) + [named["at"]]
+					var marks: Array[Rect2] = painting.mark_boxes()
+					for label: Dictionary in painting._labels:
+						if not label["way"]:
+							continue
+						var middle: Vector2 = label["at"] + label["size"] / 2.0
+						var door: Vector2 = doors[label["text"]].map(func(at: Vector2) -> Vector2: return at * painting.tile_px).reduce(func(a: Vector2, b: Vector2) -> Vector2: return a if a.distance_to(middle) <= b.distance_to(middle) else b)
+						var own := middle.distance_to(door)
+						for mark: Rect2 in marks:
+							# The marks on its door aside (its waypoint, the goal's
+							# diamond): those the solver's first tries stand past.
+							if mark.get_center().distance_to(door) > floorf(painting._mark() / 2.0) + 6.0 + Atlas.GAP:
+								assert_lt(own, middle.distance_to(mark.get_center()), "%s, %s, from %s, on %s's page: %s nearer its door than the mark at %s" % [lang, "charted" if charting else "walked", from, screen.page, label["text"], mark.get_center()])
+					_key(screen, KEY_D)
+				screen.close()
+				await wait_process_frames(1)
+	Text.apply("en")
+
+
+## Each region name `painting`'s page may write -> the page's cells of its
+## ground: each wild region's cells, and each map's but the page's own (the
+## title names that one). The wild regions' names go in `wild` too.
+func _grounds(painting: MapScreen.Painting, wild: Dictionary) -> Dictionary:
+	var out := {}
+	var sheets := painting._on_page()
+	for i in sheets.size():
+		var map: MapData = sheets[i]["map"]
+		var at: Vector2i = sheets[i]["at"]
+		if i > 0:
+			var cells := {}
+			for cell: Vector2i in map.grid:
+				cells[cell + at] = true
+			out[Catalog.place_name(sheets[i]["id"])] = cells
+		if Atlas.names_regions(map):
+			for cell: Vector2i in map.regions:
+				var name := Atlas.region_title(map.regions[cell], map)
+				wild[name] = true
+				if not out.has(name):
+					out[name] = {}
+				out[name][cell + at] = true
+	return out
+
+
 ## PIX-403's review: the page tones a cell by its region as the world does
 ## (PunyTerrain.toned_as) and draws the rock as rock, not as the cliffs'
 ## grassy top: the Frostgate's rock, pines and snow read as snow on the

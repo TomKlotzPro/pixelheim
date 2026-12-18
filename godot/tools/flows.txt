@@ -825,6 +825,9 @@ icecave-name-arrow | --map observatory --at 13,7 --walk u,u --keys s,e fades --w
 # says it once the card has gone and the fight is over), the win clear of
 # the numbers.
 king-fall-words | --map vault_5 --at 44,9 --level 16 fight slay --foe hollow_king --wait 0.6 --zoom play --lang fr | map=vault_5 fell=1 bossbar=none plate= hudclash=none | dungeon combat lang
+# The Hollow King felled under the way out's plate (PIX-669): the plate
+# makes way while his win rises behind it.
+king-fall-plate | --map vault_5 --at 45,9 --level 20 fight slay --foe hollow_king --wait 0.8 --zoom play --lang en | map=vault_5 fell=1 hudclash=none | dungeon combat
 # A boss a few points from its fall still reads on its bar (PIX-378: the
 # Bone Abbot standing read 0%).
 # A dungeon's boss alive, the hero walked off to the far end of the cave:

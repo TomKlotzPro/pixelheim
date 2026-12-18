@@ -61,12 +61,14 @@ func test_no_one_wears_the_heros_starting_clothes() -> void:
 
 
 func test_a_dye_names_shades_its_sheet_takes() -> void:
-	for sprite: String in PunyArt.VILLAGERS:
-		var entry: Dictionary = PunyArt.VILLAGERS[sprite]
-		for part: String in entry.get("dye", {}):
-			assert_true(PunyArt.SHADES.has(entry["dye"][part]), "%s's %s" % [sprite, part])
-			var takes: bool = PunyArt.DYED.get(entry["sheet"], {}).has(part)
-			assert_true(takes, "%s's %s isn't dyed on its sheet" % [sprite, part])
+	# The bestiary's too (PIX-669: the frost wolf's coat).
+	for kinds: Dictionary in [PunyArt.VILLAGERS, PunyArt.MONSTERS]:
+		for sprite: String in kinds:
+			var entry: Dictionary = kinds[sprite]
+			for part: String in entry.get("dye", {}):
+				assert_true(PunyArt.SHADES.has(entry["dye"][part]), "%s's %s" % [sprite, part])
+				var takes: bool = PunyArt.DYED.get(entry["sheet"], {}).has(part)
+				assert_true(takes, "%s's %s isn't dyed on its sheet" % [sprite, part])
 
 
 func test_a_dye_recolours_only_its_part() -> void:

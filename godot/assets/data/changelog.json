@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.455.0",
+      "date": "2026-12-18",
+      "codename": "Own Ground",
+      "notes": [
+        "The world map writes each region's name over its own ground, or leaves it off: the Sunken Marsh is west of the village again, and the Ash Fields north",
+        "A pack no longer piles onto one side of the hero: foes find their ring places from where the hero stands even over a tent's corner, and an elite orc or turncoat takes its own place in close and always presses instead of roaring",
+        "The Frost Wolf wears an icy blue-grey coat instead of near-black, the empty bounty board says when the next notice goes up, the dock goes see-through behind a talk, and the Ring Toss's line sits clear of its frame"
+      ]
+    },
+    {
       "version": "0.454.0",
       "date": "2026-12-18",
       "codename": "Plain Sight",

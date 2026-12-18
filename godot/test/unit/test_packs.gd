@@ -207,6 +207,45 @@ func test_a_pack_spreads_round_the_hero() -> void:
 		assert_almost_eq(again[index].distance_to(spots[index]), 0.0, 0.01, "in place, it stays")
 
 
+## PIX-669: an elite orc that won't wait its turn (Packs.waits_in_ring)
+## walked straight in and stood on the ring's presser, three orcs on the
+## hero in a cell and a half. It has a place of its own in the ring, at its
+## nearest wherever it stands, and the nearest of the rest still presses.
+func test_an_elite_that_wont_wait_presses_from_its_own_place() -> void:
+	var ring: Dictionary = Packs.rules()["ring"]
+	var hero := Vector2(200, 200)
+	var at: Array[Vector2] = [hero + Vector2(18, 0), hero + Vector2(20, 6), hero + Vector2(40, 8)]
+	var spots := Packs.ring(hero, at, [false, false, true] as Array[bool])
+	assert_almost_eq(spots[2].distance_to(hero), float(ring["near"]), 0.01, "the elite, the furthest, closes in")
+	assert_almost_eq(spots[0].distance_to(hero), float(ring["near"]), 0.01, "the nearest of the rest presses")
+	assert_almost_eq(spots[1].distance_to(hero), float(ring["far"]), 0.01, "the other waits its turn")
+	for i in spots.size():
+		for j in range(i + 1, spots.size()):
+			assert_gte(spots[i].distance_to(spots[j]), TILE, "%d and %d: a cell apart" % [i, j])
+
+
+## PIX-669: at the Ash Fields' orc camp the hero stood against the tent, on
+## the open strip of its shut cell's foot, and every way out to a spot was
+## swept from there: all failed, every spot was the hero's own, and the pack
+## stood on the hero in a cell and a half. The ways start from the middle of
+## the cell their body stands in then, or of the open one beside it.
+func test_a_pack_spreads_round_a_hero_against_a_prop() -> void:
+	var map := MapData.new()
+	for x in 12:
+		for y in 12:
+			map.grid[Vector2i(x, y)] = "grass"
+	map.covered[Vector2i(5, 5)] = true
+	# Their body's left edge a pixel over the tent's cell, then their feet in it.
+	for hero: Vector2 in [Vector2(6 * TILE + Packs.FEET.x / 2.0 - 1.0, 5.5 * TILE - BODY_AT.y), Vector2(5.5 * TILE, 6 * TILE - BODY_AT.y - 2.0)]:
+		assert_false(Packs.walks_straight(map, hero + BODY_AT, hero + BODY_AT), "the body is on the shut cell")
+		var at: Array[Vector2] = [hero + Vector2(20, -4), hero + Vector2(22, 6), hero + Vector2(40, 2)]
+		var spots := Packs.spread(map, hero, Packs.ring(hero, at), BODY_AT)
+		for i in spots.size():
+			assert_ne(spots[i], hero, "%s %d: a place round the hero, not on them" % [hero, i])
+			for j in range(i + 1, spots.size()):
+				assert_gte(spots[i].distance_to(spots[j]), TILE, "%s %d and %d: a cell apart" % [hero, i, j])
+
+
 ## PIX-459: a hero against the wall above them (the Blackiron Shafts' north
 ## wall), a pack of three closing in from below: the spots the wall stands in
 ## go round the hero onto open ground, a cell apart, as far off as their
