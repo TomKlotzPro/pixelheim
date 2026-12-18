@@ -2461,6 +2461,10 @@ msgid "A foe's level plate and health bar fade while your hero stands under them
 msgstr "La plaque de niveau et la barre de vie d'un ennemi s'effacent quand votre héros passe dessous, et les chiffres de vos coups montent par-dessus les plaques"
 
 #: assets/data/changelog.json
+msgid "A foe's tell stays in view: the rally's flexing arm and the smugglers' gunner's reload clock step beside the foe's head when the hero stands on it, instead of fading, so you always see which one to strike"
+msgstr "Le signe d'un monstre reste en vue : le bras levé du ralliement et l'horloge du canonnier contrebandier se placent à côté de sa tête quand le héros se tient dessus, au lieu de s'effacer, et vous voyez toujours lequel frapper"
+
+#: assets/data/changelog.json
 msgid "A footer names only the keys that do something; the counters' lists wrap round and end on whole rows"
 msgstr "Un pied de page ne nomme que les touches qui font quelque chose ; les listes des comptoirs bouclent et finissent sur des lignes entières"
 
@@ -4813,6 +4817,10 @@ msgid "In a fight, a foe's \"!\" stands over that foe, your blows' numbers come 
 msgstr "En combat, le « ! » d'un ennemi se place au-dessus de lui, les nombres de vos coups apparaissent à côté de l'ennemi plutôt qu'au-dessus de votre tête, et l'éclat d'un niveau gagné se dessine derrière vous"
 
 #: assets/data/changelog.json
+msgid "In a pack fight, the pack's level tag gives way to a foe's tell instead of covering it"
+msgstr "Dans un combat contre une bande, l'étiquette de niveau de la bande s'efface devant le signe d'un monstre au lieu de la couvrir"
+
+#: assets/data/changelog.json
 msgid "In caves and mines, water drips and stones tumble, where a hearth used to crackle"
 msgstr "Dans les grottes et les mines, l'eau goutte et des pierres dégringolent, là où crépitait un âtre"
 
@@ -6190,7 +6198,7 @@ msgstr "Planches nues"
 
 #: assets/data/changelog.json
 msgid "Plain Sight"
-msgstr "Sans artifice"
+msgstr "Bien en vue"
 
 #: assets/data/changelog.json
 msgid "Plain Words"
