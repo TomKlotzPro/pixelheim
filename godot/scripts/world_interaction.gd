@@ -199,7 +199,7 @@ func interact() -> void:
 		# (unless they have a quest to offer or take back: then they talk, and
 		# the next word opens the counter), a settled Mirelle her bank (her
 		# arc's asks first, PIX-157). The
-		# mayor talks, then opens the projects ledger (see talk).
+		# mayor talks, then, heard out, opens the projects ledger (see talk).
 		# A piece of the Post's for them is handed over in a word too (PIX-320),
 		# and a keepsake from the Ash (PIX-448: Hilda's hammer, at her counter).
 		var quest_word := Quests.awaits_word(beside["npc"]["id"], GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open) \
