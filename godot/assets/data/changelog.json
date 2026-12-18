@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.453.0",
+      "date": "2026-12-18",
+      "codename": "Hear Me Out",
+      "notes": [
+        "Leaving a talk early with Esc or a step opens nothing: Barker Jory's Ring Toss, Mayor Aldric's projects ledger and Morvax's throne open only once their talk is heard out",
+        "The Ring Toss counts the rings on the peg out of the round's three throws, never « 0 of 0 »"
+      ]
+    },
+    {
       "version": "0.452.0",
       "date": "2026-12-17",
       "codename": "Wandering Line",
