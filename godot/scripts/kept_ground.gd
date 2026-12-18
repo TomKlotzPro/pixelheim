@@ -200,9 +200,11 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	slices.add_each("kept_burnt_spread", ceili(burn_size.x * burn_size.y * AshLand.HELD_BACK / float(AshLand.SPREAD_A_SLICE)), func(_i: int) -> void:
 		burning.spread(AshLand.SPREAD_A_SLICE)
 		kept.burnt = burning.out)
-	# Its line with the green bent and frayed, once it has spread (PIX-636).
+	# Its line with the green bent and frayed, once it has spread (PIX-636),
+	# a unit each (PIX-661: bent round the ridge between two maps too, the
+	# two were a millisecond on the desktop).
+	slices.add_each("kept_burnt_bend", 1, func(_i: int) -> void: burning.bend())
 	slices.add_each("kept_burnt_fray", 1, func(_i: int) -> void:
-		burning.bend()
 		burning.fray()
 		kept.burnt_read = burning.out.merged(burning.past))
 	slices.add_each("kept_terrain", cell_slices, func(i: int) -> void: kept._terrain_rows(i * ROWS_A_SLICE))
@@ -359,23 +361,14 @@ func _crowned_rows(from: int) -> void:
 			var own := x >= 0 and y >= 0 and x < size.x and y < size.y
 			var looked := cell if own or _plane else _clamped(cell)
 			# Burnt rock grows no pines (PIX-308). Past the edge on the plane
-			# as the burn read there, the ridge between two maps as the edge
-			# it takes after (PIX-659: the edge's cell copied straight out
-			# ruled a strip of pines down that ridge).
-			var burns := burnt.has(cell) if own else (_burns_past(cell) if _plane else burnt.has(_clamped(cell)))
+			# as the burn read there, the ridge between two maps too (PIX-659:
+			# the edge's cell copied straight out ruled a strip of pines down
+			# that ridge; PIX-661: so did each cell taking after one map's
+			# edge or the other's, a line zigzagging on two rows).
+			var burns := burnt.has(cell) if own else (burnt_read.has(cell) if _plane else burnt.has(_clamped(cell)))
 			if burns and _plane and not own:
 				burnt_past[cell] = true
 			_crowned[_index(cell)] = 1 if _walled_in(looked) and _crown_kept(looked) and not burns else 0
-
-
-## Whether the rock at `cell`, past the map's edge on the plane, burns as the
-## map reads it: the ridge between two maps (ReachPlane.between) as the edge
-## cell it takes after.
-func _burns_past(cell: Vector2i) -> bool:
-	var after := ReachPlane.between(_origin + cell)
-	if after.is_empty():
-		return burnt_read.has(cell)
-	return burnt_read.has(ReachPlane.origin(after["map"]) + after["cell"] - _origin)
 
 
 ## Whether the forest keeps its crown on walled-in rock `cell` (PunyTerrain

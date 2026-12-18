@@ -190,31 +190,34 @@ static func crowns_over(map_id: String, other_id: String, changes: Dictionary, t
 
 ## Whether the rock at plane cell `cell` burns: as the map holding it has it
 ## (`burnt`, map id -> its burnt rock as it reads it, past its lines too:
-## KeptGround.burnt_read), the ridge between two maps as the edge cell it
-## takes after (ReachPlane.between); a third map's rock where three meet,
+## KeptGround.burnt_read), the ridge between two maps as the map it takes
+## after reads it (ReachPlane.between); a third map's rock where three meet,
 ## or the ridge round the plane, as the map of `burnt` nearest it reads it
 ## (the first by id of two as near). PIX-659: the ridge took `map_id`'s
 ## edge cell nearest it, so the two maps either side of the ridge between
 ## them each ruled their own edge's burn across it, and a third map's burnt
 ## rock, not in `burnt`, was read as green: a strip of pines under the
-## Reach's dead trees where it meets Blackiron and the Mirefen.
+## Reach's dead trees where it meets Blackiron and the Mirefen. PIX-661:
+## the ridge's own rock, which both maps bend as their own (AshLand
+## .Burning._bands), not the edge cell it takes after.
 static func _burns(cell: Vector2i, map_id: String, burnt: Dictionary) -> bool:
 	var at := ReachPlane.at(cell)
 	if at.is_empty():
 		at = ReachPlane.between(cell)
+		if not at.is_empty():
+			at = {"map": at["map"], "cell": cell - ReachPlane.origin(at["map"])}
 	if not at.is_empty() and burnt.has(at["map"]):
 		return (burnt[at["map"]] as Dictionary).has(at["cell"])
-	var spot: Vector2i = cell if at.is_empty() else ReachPlane.origin(at["map"]) + (at["cell"] as Vector2i)
 	var by := map_id
 	var nearest := -1
 	var ids: Array = burnt.keys()
 	ids.sort()
 	for id: String in ids:
-		var away := ReachPlane.away(id, spot)
+		var away := ReachPlane.away(id, cell)
 		if nearest < 0 or away < nearest:
 			by = id
 			nearest = away
-	return (burnt.get(by, {}) as Dictionary).has(spot - ReachPlane.origin(by))
+	return (burnt.get(by, {}) as Dictionary).has(cell - ReachPlane.origin(by))
 
 
 ## What `cells` holds at the four cells round plane corner `corner`, top
