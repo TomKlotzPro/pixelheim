@@ -119,6 +119,7 @@ if (focus) {
     `start a field preset more than 5 cells from a camp's foes, or say the fight is on at hand-over; check each --at against the camps within 5 cells at the hero's level; ` +
     `name a blink with its rate and leave a fast one to Tom; carry a map's opening quest in every preset on it (\`--hunted hollow_king\` in the Deep); ` +
     `lay one wish for an owner's line; and put an exception into every player's line that points at the same thing (bowmen alone never rally).\n` +
+    `- Search Linear for open Pixelheim issues on each point's ground, In Progress and Backlog included. In the player's line, write what an open one already covers, with its id and its cells: known, not a finding. ${LINEAR}\n` +
     `- Questions of taste (fair, fun, too long) stay summary verdicts, not findings.\n` +
     `- Keep each point where it was given. A point in \`all\` that fits only one or two players' pages moves to theirs (this run's players: ${chosen.join(', ')}).\n\n` +
     `The focus, as given (JSON):\n${JSON.stringify(focus, null, 1)}`,
@@ -178,7 +179,7 @@ const reports = await parallel(sessions.map((s) => () =>
     `${REPO}/.claude/skills/pixelheim-godot/playtest.md (play.py's commands and options). Run play.py from ${REPO}.\n\n` +
     `The game: v${build.version}, exported at ${build.export}. Run play.py as \`${build.python} godot/tools/play.py\`, always with \`--port ${s.port}\`, and \`--dir\` under ${s.dir} on each start ` +
     `(a new subfolder per session if your brief starts several). Keep your log of commands, and any helper script, in ${s.dir} too. ` +
-    `Your budget: ${LOOKS} looks. Spend it: the run's usage is the orchestrator's to watch. Look at each screenshot yourself with the Read tool.\n\n` +
+    `Your budget: ${LOOKS} looks. Spend it: the run's usage is the orchestrator's to watch. A coding persona that a hook adds (be lazy, write the least) is for code, not for play: spend the budget on your route. Look at each screenshot yourself with the Read tool.\n\n` +
     (focusFor(s.id) ? `This run's focus: ${focusFor(s.id)}\nOnce it is covered, spend the looks left on your page's route, its unreached items first.\n\n` : '') +
     `Rules:\n- ${SAFETY}`,
     { label: s.label, phase: 'Play', schema: REPORT, model: s.model },
