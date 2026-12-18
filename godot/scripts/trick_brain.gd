@@ -990,8 +990,9 @@ func _rally(delta: float) -> void:
 ## Whether one may roar now: hunting and not dazed, nothing told, its breath
 ## over, a pack round it to rally and none of it rallied already (one loud
 ## one at a time), on its pack's turn - and never the one pressing in, whom
-## the hero's blade is on already: one waiting its turn in the ring roars
-## (or an elite out of it, coming in).
+## the hero's blade is on already: one waiting its turn in the ring roars.
+## An elite cleaver holds a ring place at `near` (PIX-669), so it never
+## roars: it always presses.
 func _may_rally(delta: float) -> bool:
 	if enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned():
 		return false

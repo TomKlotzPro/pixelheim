@@ -515,8 +515,10 @@ func test_every_region_name_lies_over_its_own_ground() -> void:
 	var walked: Dictionary = GameState.world.discovered
 	var charted := {}
 	Atlas.walk_all(charted)
-	for charting: bool in [false, true]:
-		GameState.world.discovered = charted if charting else walked
+	# A fresh hero too, nothing found: the ticket's uncharted page.
+	for discovered: Dictionary in [walked, charted, {}]:
+		var charting := is_same(discovered, charted)
+		GameState.world.discovered = discovered
 		for lang: String in ["en", "fr"]:
 			Text.apply(lang)
 			for from: String in ["town", "overworld"]:
