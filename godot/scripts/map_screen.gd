@@ -875,9 +875,10 @@ class Painting extends Control:
 	## plate clear of every mark and of the plates placed before it, inside
 	## the map it names (a wild region's name inside its region, PIX-662)
 	## where it fits, never over another map's or region's ground (PIX-670),
-	## a way's name nearer its door than any other mark, or left off. A way's
-	## or a region's name left off that has room among the marks goes first
-	## the next round, and the round leaving the fewest off is kept (PIX-670:
+	## a way's name nearer its door than any other mark and than any other
+	## name (PIX-670's review), or left off. A way's or a region's name left
+	## off that has room among the marks goes first the next round, and the
+	## round leaving the fewest off is kept (PIX-670:
 	## from the Blackiron Valley, « The Ash Fields » under the Mountain Road's
 	## door left that road's name no room); the maps' own names only yield.
 	func _place_labels(page: Array[Dictionary]) -> void:
@@ -908,30 +909,58 @@ class Painting extends Control:
 		var fewest := -1
 		for round in ROUNDS:
 			var placed := _placed(order, marked, marks, grounds, font, bounds)
-			var said := {}
-			for label: Dictionary in placed:
-				said[label["text"]] = true
-			var off := order.filter(func(label: Dictionary) -> bool: return (label["way"] or label.has("within")) and not said.has(label["text"]))
+			var off := _unsaid(order, placed)
 			if fewest < 0 or off.size() < fewest:
 				_labels = placed
 				fewest = off.size()
+			if round == ROUNDS - 1:
+				break
 			# Only a name with room among the marks alone is worth a round
 			# (charted, « The Whispering Forest » has none: see CROWDED).
-			var hope := off.filter(func(label: Dictionary) -> bool: return not _placed([label], marked, marks, grounds, font, bounds).is_empty())
+			var hope := off.filter(func(label: Dictionary) -> bool: return _unsaid([label], _placed([label], marked, marks, grounds, font, bounds)).is_empty())
 			if hope.is_empty():
-				return
+				break
 			order.assign(hope + order.filter(func(label: Dictionary) -> bool: return label not in hope))
+		# Shaded once kept: _shade reads each plate's ground cell by cell.
+		for label: Dictionary in _labels:
+			label["shade"] = _shade(Rect2(label["at"] - PLATE, label["size"] + PLATE * 2.0))
 
 	## How many orders _place_labels tries.
 	const ROUNDS := 3
 
+	## The ways' and the wild regions' names in `order` that `placed` leaves
+	## off, or writes a word a line: a way's last resort (_placed).
+	static func _unsaid(order: Array[Dictionary], placed: Array[Dictionary]) -> Array:
+		var said := {}
+		for label: Dictionary in placed:
+			said[label["text"]] = not label["way"] or label["lines"].size() < 3
+		return order.filter(func(label: Dictionary) -> bool: return (label["way"] or label.has("within")) and not said.get(label["text"], false))
+
 	## `order`'s names placed one by one as _place_labels says, clear of
 	## `marked` (px boxes, `marks` their middles) and of the `grounds` (px)
-	## not their own.
+	## not their own, and none nearer a named door than that door's own name
+	## (Atlas.label_at's `doors`).
 	func _placed(order: Array[Dictionary], marked: Array[Rect2], marks: Array[Vector2], grounds: Array[Rect2], font: Font, bounds: Vector2) -> Array[Dictionary]:
 		var out: Array[Dictionary] = []
 		var taken := marked.duplicate()
+		# Each door the page names kept as far as its own name's first tries
+		# till that's placed (« Morvax's Forge » lay over the Gilded Stair's
+		# door), then as far as it lies.
+		var doors: Array[Vector3] = []
 		for label: Dictionary in order:
+			if label["way"]:
+				var door: Vector2 = label["at"] * tile_px
+				doors.append(Vector3(door.x, door.y, Atlas.door_gap(_mark())))
+		var door := -1
+		for label: Dictionary in order:
+			var spot: Vector2 = label["at"] * tile_px
+			var nearest := INF
+			for plate: Rect2 in taken.slice(marked.size()):
+				nearest = minf(nearest, Atlas.edge(spot, plate))
+			var others := doors
+			if label["way"]:
+				door += 1
+				others = doors.slice(0, door) + doors.slice(door + 1)
 			var within := _sheet_box(Vector2i(label["at"].floor()))
 			# A wild region's name inside its own region (PIX-662: on its
 			# map's whole, the marsh's was written on the forest's side).
@@ -946,27 +975,35 @@ class Painting extends Control:
 					if not ground.encloses(within):
 						clear.append(ground.grow(-Atlas.GAP))
 			# One line inside its map where it fits there, then two, then a
-			# word a line (PIX-670: « The Sunken Marsh » on its 96 px); only
-			# then mostly over it (PIX-403), or off.
+			# wild region's a word a line (PIX-670: « The Sunken Marsh » on
+			# its 96 px); only then mostly over it (PIX-403); a way's a word a
+			# line last of all (PIX-670's review: from the Frostgate, the tag
+			# over the hero leaves « The Greyhold Cellars » no other room by
+			# its door), or off.
 			var text: String = label["text"]
-			var stacks: Array = [_lines(text, font, within.size.x - PLATE.x * 2.0)]
-			for lines: PackedStringArray in [_lines(text, font, 1.0), text.split(" ")]:
+			var words := text.split(" ")
+			var stacks: Array = []
+			for lines: PackedStringArray in [_lines(text, font, within.size.x - PLATE.x * 2.0), _lines(text, font, 1.0)] + ([words] if label.has("within") else []):
 				if lines not in stacks:
 					stacks.append(lines)
 			var tries: Array = []
 			for mostly: bool in [false, true]:
 				for lines: PackedStringArray in stacks:
 					tries.append([lines, mostly])
+			if label["way"] and words not in stacks:
+				tries.append_array([[words, false], [words, true]])
 			for each: Array in tries:
 				var lines: PackedStringArray = each[0]
 				var size := Vector2(0, font.get_height(UiStyle.TEXT) * lines.size())
 				for line: String in lines:
 					size.x = maxf(size.x, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x)
 				var plate := size + PLATE * 2.0
-				var at := Atlas.label_at(label["at"] * tile_px, plate, bounds, label["way"], _mark(), clear, within, each[1], marks)
+				var at := Atlas.label_at(spot, plate, bounds, label["way"], _mark(), clear, within, each[1], marks, others, nearest)
 				if at != Atlas.NOWHERE:
 					taken.append(Rect2(at, plate))
-					out.append({"text": label["text"], "lines": lines, "at": at + PLATE, "size": size, "way": label["way"], "shade": _shade(Rect2(at, plate))})
+					if label["way"]:
+						doors[door].z = Atlas.edge(spot, Rect2(at, plate))
+					out.append({"text": label["text"], "lines": lines, "at": at + PLATE, "size": size, "way": label["way"]})
 					break
 		return out
 

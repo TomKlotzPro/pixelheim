@@ -560,16 +560,19 @@ func test_every_region_name_lies_over_its_own_ground() -> void:
 ## PIX-662's review: a way's name reads as its door's - « La Grotte de
 ## glace », swept across the Frostgate, lay at its foot by Gunnar's camp,
 ## 115 px from the observatory, « The Sea Cave » by Saltmere Hamlet. Every
-## way's name a page writes lies nearer its own door than any other mark, on
-## every page, walked or charted, in English and in French, opened from the
-## village and from each of the Reach's maps.
+## way's name a page writes lies nearer its own door than any other mark,
+## and than any other name (PIX-670's review: « The Frostgate Pass » lay by
+## the Ice Cave's door, « Greyhold » by the Cellars'), on every page, walked,
+## charted or fresh, in English and in French, opened from the village and
+## from each of the Reach's maps.
 func test_every_way_name_lies_by_its_own_door() -> void:
 	var walked: Dictionary = GameState.world.discovered
 	var charted := {}
 	Atlas.walk_all(charted)
 	var starts: Array = ["town"] + Atlas.sheets("overworld", charted, "overworld").map(func(sheet: Dictionary) -> String: return sheet["id"])
-	for charting: bool in [false, true]:
-		GameState.world.discovered = charted if charting else walked
+	for discovered: Dictionary in [walked, charted, {}]:
+		GameState.world.discovered = discovered
+		var state: String = "charted" if is_same(discovered, charted) else ("walked" if is_same(discovered, walked) else "fresh")
 		for lang: String in ["en", "fr"]:
 			Text.apply(lang)
 			for from: String in starts:
@@ -583,7 +586,9 @@ func test_every_way_name_lies_by_its_own_door() -> void:
 						if named["way"]:
 							doors[named["text"]] = doors.get(named["text"], []) + [named["at"]]
 					var marks: Array[Rect2] = painting.mark_boxes()
-					for label: Dictionary in painting._labels:
+					var plates := painting.label_boxes()
+					for i in plates.size():
+						var label := painting._labels[i]
 						if not label["way"]:
 							continue
 						var middle: Vector2 = label["at"] + label["size"] / 2.0
@@ -592,8 +597,12 @@ func test_every_way_name_lies_by_its_own_door() -> void:
 						for mark: Rect2 in marks:
 							# The marks on its door aside (its waypoint, the goal's
 							# diamond): those the solver's first tries stand past.
-							if mark.get_center().distance_to(door) > floorf(painting._mark() / 2.0) + 6.0 + Atlas.GAP:
-								assert_lt(own, middle.distance_to(mark.get_center()), "%s, %s, from %s, on %s's page: %s nearer its door than the mark at %s" % [lang, "charted" if charting else "walked", from, screen.page, label["text"], mark.get_center()])
+							if mark.get_center().distance_to(door) > Atlas.door_gap(painting._mark()):
+								assert_lt(own, middle.distance_to(mark.get_center()), "%s, %s, from %s, on %s's page: %s nearer its door than the mark at %s" % [lang, state, from, screen.page, label["text"], mark.get_center()])
+						# Its plate's edge the nearest to its door of all the names'.
+						for j in plates.size():
+							if j != i:
+								assert_lt(Atlas.edge(door, plates[i]), Atlas.edge(door, plates[j]), "%s, %s, from %s, on %s's page: %s nearer its door than %s" % [lang, state, from, screen.page, label["text"], painting._labels[j]["text"]])
 					_key(screen, KEY_D)
 				screen.close()
 				await wait_process_frames(1)
@@ -633,6 +642,8 @@ func test_the_charted_reach_names_its_doors_and_regions() -> void:
 				var text: String = painting._labels[i]["text"]
 				if not painting._labels[i]["way"]:
 					assert_eq(_others_under(plates[i], text, ground, painting.tile_px), [], "%s, from %s: %s over no other's ground" % [lang, from, text])
+					# PIX-670's review: a word a line is a wild region's alone.
+					assert_true(wild.has(text) or painting._labels[i]["lines"].size() < 3, "%s, from %s: %s on two lines at most" % [lang, from, text])
 			if from == "town":
 				for region: String in ["shafts", "ash", "marsh"]:
 					var name := Catalog.place_name(region) if region == "shafts" else Atlas.region_title(region)
