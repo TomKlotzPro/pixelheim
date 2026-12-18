@@ -270,6 +270,53 @@ func test_a_legends_words_step_under_its_feet_for_the_hero() -> void:
 	assert_eq(legend.drawing.health_bar.modulate.a, 1.0, "and her bar")
 
 
+## PIX-666: in a pack of gunners the pack's one « Lv 5 », on its nearest,
+## stood over a reloading gunner's clock and only the clock's rim showed;
+## a lone gunner's own tag waits under it. The pack's tag gives way to a
+## foe's tell as a foe's own does, and is back once the tell is over. A
+## named foe's "!" stands over its own words, which keep.
+func test_a_packs_tag_gives_way_to_a_foes_tell() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	autofree(world.camera_rig)
+	var foes := Foes.new()
+	foes.world = world
+	foes.set_process(false)
+	world.add_child(foes)
+	var reloading: Node = await _foe(Vector2(200, 200))
+	var nearest: Node = await _foe(Vector2(200, 200))
+	var clock := AnimatedSprite2D.new()
+	clock.sprite_frames = TrickBrain.clock_frames()
+	clock.centered = false
+	clock.position = Vector2(-8, reloading.drawing.head_foot() - 16.0)
+	reloading.add_child(clock)
+	reloading.drawing.trick_mark = clock
+	reloading.drawing.tick()
+	assert_false(reloading.level_tag.visible, "its own tag waits under its clock")
+	# The nearest's tag on the clock, the hero under neither.
+	nearest.global_position += reloading.drawing.mark_rect().get_center() - nearest.level_tag.get_global_rect().get_center()
+	world.player.global_position = nearest.global_position + Vector2(-3.0 * TILE, 0)
+	assert_lt(world.player.global_position.distance_to(nearest.global_position), world.player.global_position.distance_to(reloading.global_position), "the nearest nearer")
+	foes.hunted_at = GameClock.seconds()
+	nearest.level_tag.visible = true
+	foes._process(0.0)
+	assert_false(nearest.level_tag.visible, "the pack's tag gives way to the clock")
+	assert_eq(foes.tags_shown, [] as Array[Rect2], "none over it")
+	clock.free()
+	for foe: Node in [reloading, nearest]:
+		foe.level_tag.visible = true
+	foes._process(0.0)
+	assert_eq(foes.tags_shown.size(), 1, "its clock gone, the pack's one tag back")
+	var fighter := Bestiary.spawn("goblin", true, 5)
+	fighter.merge({"name": "Duchess", "legend": "duchess"})
+	var legend: Node = await _foe(Vector2(400, 200), fighter)
+	legend.drawing.alert(0.5)
+	assert_true(legend.drawing.mark_rect().has_area(), "her \"!\" up")
+	legend.level_tag.visible = true
+	foes._process(0.0)
+	assert_true(legend.level_tag.visible, "a legend's level under her own \"!\"")
+
+
 ## PIX-649's review: at the ticket's own cell her goblin stands under
 ## Duchess's feet, and her words stepped down across it, reading as its.
 ## They step beside her, on the side no figure stands, and keep over her

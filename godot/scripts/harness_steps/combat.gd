@@ -223,6 +223,19 @@ func step_rollaway() -> void:
 		await h.get_tree().create_timer(0.6).timeout
 
 
+func step_ontell() -> void:
+	# Once a foe's trick shows its mark, the hero a row over that foe, where
+	# the mark stands (PIX-667: the loud orc a row under the hero, its arm
+	# hidden through the whole rally); a tick for the mark to make room.
+	for _tick in 600:
+		for mob: Enemy in h.get_tree().get_nodes_in_group("mobs"):
+			if not mob.dying and is_instance_valid(mob.drawing.trick_mark):
+				world.player.position = mob.global_position + Vector2(0, -MapView.TILE)
+				await h.get_tree().physics_frame
+				return
+		await h.get_tree().physics_frame
+
+
 func step_flee() -> void:
 	# Run for the way out mid-fight (PIX-232): whatever hunts the hero
 	# has seen them, then the map's first portal is taken.
