@@ -277,12 +277,13 @@ static func color(tile: String) -> Color:
 ## REGION_SEEN of its cells have been (a corner glimpsed from a pass isn't
 ## the marsh), and until then over its own middle when something is
 ## gathered there (_growing_middles), with `within`, the box of the
-## region's cells its name stays in (PIX-662). Doors into the village's rooms aren't ways to another place,
-## and the gates down into a dungeon have their waypoints standing there. A
-## door into a room with a stair down (PIX-256: Liane's room, Captain Hale's
-## hall) is named for the cave below it, which is where it leads on to. A
-## way to a map drawn on the same page (`drawn`: their ids) isn't named:
-## its road runs on into it there.
+## region's cells its name stays in (PIX-662). Doors into the village's
+## rooms aren't ways to another place, and the gates down into a dungeon
+## have their waypoints standing there. A door into a room with a stair
+## down (PIX-256: Liane's room, Captain Hale's hall) is named for the cave
+## below it, which is where it leads on to. A way to a map drawn on the
+## same page (`drawn`: their ids) isn't named: its road runs on into it
+## there.
 static func labels(map: MapData, seen: Dictionary, drawn: Array = []) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var place := Catalog.place_name(map.id)
@@ -446,12 +447,16 @@ static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, m
 	var page := Rect2(Vector2.ZERO, bounds)
 	var area := within if within.has_area() else page
 	# The rest of the map it names, nearest first, before a name goes unsaid
-	# (PIX-403: « La Forêt murmurante » dropped while its map had room).
+	# (PIX-403: « La Forêt murmurante » dropped while its map had room): the
+	# plate's corner where it lies wholly inside, its centre where mostly
+	# (PIX-662: « The Sunken Marsh », wider than its region's box, got none).
 	if within.has_area():
 		var step := roundi(GAP * 2.0)
+		var lo := within.position - (size / 2.0 if mostly else Vector2.ZERO)
+		var hi := within.end - (size / 2.0 if mostly else size)
 		var near: Array[Vector3] = []
-		for y in range(roundi(within.position.y), roundi(within.end.y - size.y) + 1, step):
-			for x in range(roundi(within.position.x), roundi(within.end.x - size.x) + 1, step):
+		for y in range(roundi(lo.y), roundi(hi.y) + 1, step):
+			for x in range(roundi(lo.x), roundi(hi.x) + 1, step):
 				near.append(Vector3((Vector2(x, y) + size / 2.0).distance_squared_to(spot), x, y))
 		near.sort()
 		for each: Vector3 in near:
