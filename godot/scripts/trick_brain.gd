@@ -159,12 +159,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if enemy.dying:
 		return
-	# Its mark sits on its head as it turns, and makes way for a hero
-	# standing under it, as the "!" does (PIX-515: over the hero's
-	# shoulder, it hid them).
+	# Its mark sits on its head as it turns, beside it while the hero
+	# stands there (_seat_mark).
 	if _flex != null:
 		_seat_mark()
-		_flex.self_modulate.a = 0.0 if Foes.hero_under(Rect2(_flex.global_position, Vector2.ONE * 16.0), world.player.global_position) else 1.0
 	match kind:
 		"hitrun":
 			_hit_and_run(delta)
@@ -1078,12 +1076,18 @@ func _flex_mark(frames: SpriteFrames, held: int) -> void:
 
 ## The mark's ink on the head as it faces now (PIX-268: a head isn't always
 ## over its middle), its foot on it (EnemyDrawing.head_foot): Shade's strips
-## leave rows clear under their ink.
+## leave rows clear under their ink. Never on the hero (PIX-515: over their
+## shoulder it hid them): beside the head while they stand there, still
+## read (EnemyDrawing.clear_of_hero, PIX-667), faded with no side clear.
 func _seat_mark() -> void:
 	var ink := Rect2(Ink.used(_flex.sprite_frames.get_frame_texture(_flex.animation, 0)))
 	var frames := enemy.sprite.sprite_frames
 	var head := Ink.head(frames, Ink.rest_pose(frames, enemy.sprite.animation), enemy.rest_at, enemy.rest_scale)
 	_flex.position = Vector2(Ink.centred(ink, head.get_center().x), enemy.drawing.head_foot() - ink.end.y)
+	var by := enemy.drawing.clear_of_hero(Rect2(enemy.global_position + _flex.position + ink.position, ink.size), head, world.player.global_position)
+	_flex.self_modulate.a = 1.0 if by.is_finite() else 0.0
+	if by.is_finite():
+		_flex.position += by
 
 
 ## The mark over its head gone, its level tag back in its place.

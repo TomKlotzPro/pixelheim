@@ -310,6 +310,31 @@ func _room(hero: Vector2) -> Vector2:
 	return Vector2.ZERO
 
 
+## How far from its head a tell's mark, `ink` where it would stand on it in
+## the world, reads with the hero's feet at `hero` (PIX-667): nowhere while
+## they stand clear of it; while they stand on it, beside its head (`head`,
+## from its feet), left then right, where neither the hero nor another foe's
+## figure stands, else the side clear of the hero; Vector2.INF with neither.
+## A tell says « strike this one now »: made way as the "!" does (PIX-515),
+## the loud orc a row under the hero hid its arm through the whole rally;
+## drawn over the hero it would read as theirs (PIX-648).
+func clear_of_hero(ink: Rect2, head: Rect2, hero: Vector2) -> Vector2:
+	if not Foes.hero_under(ink, hero):
+		return Vector2.ZERO
+	var body := figure()
+	var level := floorf(foe.global_position.y + head.get_center().y - ink.get_center().y)
+	var spare := Vector2.INF
+	for by: Vector2 in [Vector2(body.position.x - BESIDE - ink.end.x, level), Vector2(body.end.x + BESIDE - ink.position.x, level)]:
+		var at := Rect2(ink.position + by, ink.size)
+		if Foes.hero_under(at, hero):
+			continue
+		if not _on_another(at):
+			return by
+		if not spare.is_finite():
+			spare = by
+	return spare
+
+
 ## Whether `words` lie on another foe's figure, a pack mate's.
 func _on_another(words: Rect2) -> bool:
 	for other: Enemy in foe.get_tree().get_nodes_in_group("mobs"):

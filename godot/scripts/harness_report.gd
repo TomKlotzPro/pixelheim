@@ -1259,6 +1259,24 @@ func field_tally() -> String:
 	return "fresh:%d" % marks.fresh if marks != null and is_instance_valid(marks) else ""
 
 
+func field_tells() -> String:
+	var out: PackedStringArray = []
+	for enemy: Enemy in world.get_tree().get_nodes_in_group("mobs"):
+		var mark := enemy.drawing.trick_mark
+		if enemy.dying or not is_instance_valid(mark):
+			continue
+		var ink := Rect2(Ink.used(mark.sprite_frames.get_frame_texture(mark.animation, 0)))
+		ink.position += mark.global_position
+		var body := enemy.drawing.figure()
+		var said := "%s:%s" % [enemy.trick.state, "faded" if mark.self_modulate.a == 0.0 else "left" if ink.end.x <= body.position.x else "right" if ink.position.x >= body.end.x else "head"]
+		if world.foes.tags_shown.any(func(tag: Rect2) -> bool: return tag.intersects(ink)):
+			said += "+tag"
+		if Foes.hero_under(ink, world.player.global_position):
+			said += "+hero"
+		out.append(said)
+	return ",".join(out)
+
+
 func field_titlebeat() -> String:
 	if not flags.has("--title-at"):
 		return ""
