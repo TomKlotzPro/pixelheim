@@ -26,9 +26,11 @@ const UNITS_A_FRAME := 12
 ## How long a unit of each kind has taken at most, for the session, shared
 ## by every map drawn ahead: a kind known not to fit what is left of a frame
 ## waits for the next. A room's and a dungeon's floor are each one unit (17
-## and 27 ms in a browser): known as long from the start, so each has a
-## frame to itself the first time too.
-static var _learned := {"ground_room": 20.0, "ground_dungeon": 30.0}
+## and 27 ms in a browser), and so are the ridge's sheets read back off the
+## graphics card (Seam.ridge_unit's first, 14 ms in a browser: PIX-663):
+## known as long from the start, so each has a frame to itself the first
+## time too.
+static var _learned := {"ground_room": 20.0, "ground_dungeon": 30.0, "plan_ridge_sheets": 15.0}
 
 var view: MapView
 ## How many units a frame (the harness's `ahead`); 0: by the clock.

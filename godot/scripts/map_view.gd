@@ -1142,7 +1142,8 @@ func _decor_ridge(span: Vector3i) -> void:
 ## a block of it the screen's height. Two trees a cell as on the ridge
 ## (Woods.RIDGE), by the cell's place in the plane, in the look of the map
 ## it lies in (off the plane, of this map's edge carried on), within a tall
-## crown's reach of a dead tree short, and right under it one (NORTH), two
+## crown's reach of a dead tree short, and right under it one (NORTH), each
+## with a small one more low in front (the crowns showed between them), two
 ## small ones in front on a wood's last row (_edge), on the field's tree too
 ## (_crowned_tree: alone it left the crowns' pines round it) but not its rock.
 ## The crowns are drawn only where no rock burns, so none stands on burnt
@@ -1165,11 +1166,13 @@ func _decor_rims(cells: Array[Vector2i]) -> void:
 		var map_id := data.id
 		var there := cell
 		var looked := data.id
+		var ridge := false
 		if plane:
 			var at := ReachPlane.at(origin + cell)
 			if _ridge_draws(cell, at):
 				continue
-			if at.is_empty():
+			ridge = at.is_empty()
+			if ridge:
 				looked = ReachPlane.nearest(origin + cell)
 			elif at["map"] != data.id:
 				map_id = at["map"]
@@ -1179,6 +1182,12 @@ func _decor_rims(cells: Array[Vector2i]) -> void:
 			there = origin + cell - ReachPlane.origin(looked)
 		var inside := there.clamp(Vector2i.ZERO, (ReachPlane.size_of(looked) if looked != data.id else data.size) - Vector2i.ONE)
 		var look := Woods.look_at(data, inside) if looked == data.id else Woods.look_by_id(looked, inside)
+		# On the ridge the snow ends ragged within the pad, the ridge's tile
+		# past it green (PunyTerrain.snows_at).
+		if ridge and PunyTerrain.snows_at(origin + cell, true):
+			look = Woods.SNOWY
+		elif ridge and look == Woods.SNOWY:
+			look = Seam.RIDGE_LOOK
 		var under := NORTH.filter(func(step: Vector2i) -> bool: return _snag_at(cell + step, origin))
 		var right_under := under.any(func(step: Vector2i) -> bool: return step.y == -1)
 		var grown := AshLand.BOULDER if map_id != data.id and _field_by_id(map_id, there) == AshLand.BOULDER else -1
@@ -1200,9 +1209,21 @@ func _crowned_tree(cell: Vector2i, choice: int) -> bool:
 
 ## Whether `cell` is a wood's last row the crowns cover, the cell south of it
 ## bare of them: its trees stand two small ones in front (Woods.pieces'
-## `edge`).
+## `edge`). So is a crowned cell whose south lies on another map of the
+## plane: that map draws its own crowns there by its own read of the burn
+## (PIX-663's review: the Frostgate crowns the Reach's row 0 the Reach burns,
+## and with both drawn its last row's pines stood bare under its trunks);
+## where its crowns do go on, the two are lost among its trees.
 func _edge(cell: Vector2i) -> bool:
-	return kept != null and kept.crowned_at(cell) and not kept.crowned_at(cell + Vector2i.DOWN)
+	if kept == null or not kept.crowned_at(cell):
+		return false
+	if not kept.crowned_at(cell + Vector2i.DOWN):
+		return true
+	if not ReachPlane.holds(data.id):
+		return false
+	var plane := ReachPlane.origin(data.id) + cell
+	var below := ReachPlane.at(plane + Vector2i.DOWN)
+	return not below.is_empty() and below["map"] != ReachPlane.at(plane).get("map", "")
 
 
 ## Whether _decor_ridge stands the woods at `cell` (the map there in the

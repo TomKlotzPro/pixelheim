@@ -178,7 +178,8 @@ static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictiona
 ## tree, not two (a thicket's second stands 5 px north, a short one's crown
 ## in the row above; PIX-661's review: a dead tree two rows north leaves a
 ## thicket of two short ones); `edge`: the last row the crowns cover (two
-## small trees in front, EDGE_DROP lower, but where they're short).
+## small trees in front, EDGE_DROP lower; where they're short, one, as on
+## every short cell).
 static func pieces(tile: String, cell: Vector2i, choice: int, look: String, short := false, lone := short, edge := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if choice < 0:
@@ -204,11 +205,16 @@ static func pieces(tile: String, cell: Vector2i, choice: int, look: String, shor
 	if tile == FOREST and not glade and (h >> 13) % 100 < UNDER_TREES:
 		var front := foot + Vector2(-4 if (h >> 9) % 2 == 0 else 4, 3)
 		out.append(_undergrowth(cell, front, medieval, look))
+	var drop := EDGE_DROP + (h >> 20) % 3 - 1
 	if edge and not short:
 		# Two, over the edge's two pines a cell, each a pixel or two astray.
 		for side: int in [-1, 1]:
-			var at := FOOT + Vector2(side * 4 + (h >> (16 + side)) % 5 - 2, EDGE_DROP + (h >> 20) % 3 - 1)
-			out.append(_tree(cell, 8 + side, at, look, medieval, choice, false, true))
+			out.append(_tree(cell, 8 + side, FOOT + Vector2(side * 4 + (h >> (16 + side)) % 5 - 2, drop), look, medieval, choice, false, true))
+	elif short:
+		# By a dead tree one more small one, as low, over the crowns its short
+		# ones leave (PIX-663's review), square in the cell: a cell wide, it
+		# reaches no dead tree's foot beside.
+		out.append(_tree(cell, 8, FOOT + Vector2(0, drop), look, medieval, choice, false, true))
 	return out
 
 

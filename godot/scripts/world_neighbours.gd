@@ -597,7 +597,11 @@ func _warm(left: float, fresh: bool) -> void:
 static func plane_units(slices: Slicer) -> void:
 	for id: String in ReachPlane.maps():
 		slices.add("plan_size", ReachPlane.size_of.bind(id))
-	slices.add_each("plan_ridge", Seam.RIDGE_UNITS, Seam.ridge_unit)
+	# The sheets read back off the graphics card a kind of their own, a frame
+	# to itself ahead of a door (MapAhead._learned).
+	slices.add("plan_ridge_sheets", Seam.ridge_unit.bind(0))
+	for i in range(1, Seam.RIDGE_UNITS):
+		slices.add("plan_ridge", Seam.ridge_unit.bind(i))
 	slices.add_each("plan_ruin_art", RuinArt.LOOKS.size(), RuinArt.draw_look)
 
 
