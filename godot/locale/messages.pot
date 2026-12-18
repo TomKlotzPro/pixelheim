@@ -9117,6 +9117,10 @@ msgid "Walking into a wall with a shoulder over a door now eases you across to i
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Wandering Line"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Wanted"
 msgstr ""
 
@@ -9226,6 +9230,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Where the Ash Fields reach the river, the burnt ground now ends as raggedly as it does elsewhere, without a grey square or strip on the bank"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Where the Mirefen meets Blackiron, the line between burnt and green rock wanders instead of running ruled along the ridge, and the wood there grows mixed, two trees to a cell, with no bare lime square showing between them"
 msgstr ""
 
 #: assets/data/changelog.json
