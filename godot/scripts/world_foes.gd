@@ -852,6 +852,9 @@ func stood_down(enemy: Node) -> void:
 	GameState.dialogue_closed.connect(heard, CONNECT_ONE_SHOT)
 	var box := preload("res://scripts/dialogue_box.gd").new()
 	box.npc = {"id": String(enemy.fighter["named"]), "name": String(enemy.fighter["name"]), "lines": lines}
+	# Nobody to ask again once they lie down (PIX-671: Esc on the Hollow
+	# Captain's first line laid him down unheard, Oskar's shield unexplained).
+	box.must_hear = true
 	world.add_child(box)
 
 

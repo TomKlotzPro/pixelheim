@@ -90,6 +90,8 @@ func mountain_shakes(npc: Dictionary, lines: Array) -> void:
 	said["lines"] = lines
 	var box := preload("res://scripts/dialogue_box.gd").new()
 	box.npc = said
+	# Said once, as the letter goes (PIX-671).
+	box.must_hear = true
 	world.add_child(box)
 
 

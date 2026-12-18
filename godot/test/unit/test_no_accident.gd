@@ -367,6 +367,93 @@ func test_a_talk_left_early_opens_nothing() -> void:
 	GameState.progression = kept
 
 
+## PIX-671: Esc on Maren's first line on the Night of Ash opened the dawn, the
+## letter never handed over, and on Sela's it gave the cap: a survivor's talk
+## moves the night on only heard out; left early, the step waits.
+func test_the_nights_talks_left_early_leave_the_night_where_it_was() -> void:
+	var tellers := {Prologue.BRAM: "villager_bram", Prologue.SELA: "innkeeper", Prologue.MAREN: "elder"}
+	for step: int in tellers:
+		var who: String = tellers[step]
+		var state: Node = autofree(GameStateScript.new())
+		state.progression.prologue = step
+		state.pack.add_item("chancellors_letter")
+		var held := func() -> Array: return [state.progression.prologue, state.pack.gear.size(), int(state.pack.items.get("chancellors_letter", 0))]
+		var before: Array = held.call()
+		var dawns := []
+		state.prologue_dawn.connect(func() -> void: dawns.append(who))
+		state.questing.finish_dialogue(who, false)
+		assert_eq([held.call(), dawns], [before, []], "%s left early: nothing moves, no cap, no dawn" % who)
+		state.questing.finish_dialogue(who)
+		assert_ne([held.call(), dawns], [before, []], "%s heard out: the night moves on" % who)
+
+
+## PIX-671: a letter's answer left on its first line handed the letter over
+## (Morvax's shook the mountain): it is theirs only once heard out.
+func test_a_letter_left_early_stays_in_the_satchel() -> void:
+	var state: Node = autofree(GameStateScript.new())
+	state.progression.prologue = Prologue.DONE
+	var letter: Dictionary = Letters.all()[0]
+	var item := String(letter["objective"]["itemId"])
+	var to := String(letter["objective"]["to"])
+	state.progression.quests[letter["id"]] = {"progress": 0, "done": false}
+	state.pack.add_item(item)
+	assert_eq(state.questing.letter_for(to), letter, "%s is owed it" % to)
+	state.questing.finish_dialogue(to, false)
+	assert_eq([state.progression.quests[letter["id"]]["done"], int(state.pack.items.get(item, 0))], [false, 1], "left early: still carried")
+	state.questing.finish_dialogue(to)
+	assert_eq([state.progression.quests[letter["id"]]["done"], int(state.pack.items.get(item, 0))], [true, 0], "heard out: delivered")
+
+
+## PIX-671: an answer's page read where it was written (Hale's order book),
+## left on its first line, was kept as read, a main quest step skipped.
+func test_a_page_left_early_is_read_again() -> void:
+	var kept: ProgressionState = GameState.progression
+	GameState.progression = ProgressionState.new()
+	GameState.progression.prologue = Prologue.DONE
+	var reading: Dictionary = Letters.readings().filter(func(entry: Dictionary) -> bool: return entry.has("quest"))[0]
+	GameState.progression.quests[reading["quest"]["id"]] = {"progress": 1, "done": true}
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	var interaction: Interaction = autofree(Interaction.new())
+	interaction.world = world
+	interaction.read(reading)
+	var box: DialogueBox = world.get_child(-1)
+	assert_gt(box.npc["lines"].size(), 1, "a page of more than a line")
+	box._unhandled_input(_press(&"ui_cancel"))
+	assert_false(GameState.has_seen(reading["sceneId"]), "left on its first line: not read")
+	interaction.read(reading)
+	box = world.get_child(-1)
+	for line: String in box.npc["lines"]:
+		box._unhandled_input(_press(&"interact"))
+	assert_true(GameState.has_seen(reading["sceneId"]), "read to its end: kept")
+	GameState.progression = kept
+
+
+## PIX-671: a talk nobody can tell again (a foe standing down, the quake
+## after Morvax's letter) can't be left: Esc and a step do nothing, the
+## footer names E alone, and only E through it closes it, heard out.
+func test_a_talk_that_must_be_heard_cannot_be_left() -> void:
+	var closed := []
+	var heard := func(who: String) -> void: closed.append([who, GameState.questing.heard_out])
+	GameState.dialogue_closed.connect(heard)
+	var box := DialogueBox.new()
+	box.npc = {"id": "nobody", "name": "Nobody", "lines": ["One.", "Two."]}
+	box.must_hear = true
+	add_child_autofree(box)
+	var words := PackedStringArray()
+	PlayBridge.words(box.hints, words)
+	assert_has(words, "next")
+	assert_does_not_have(words, "leave", "no Esc named")
+	for left: StringName in [&"ui_cancel", &"menu", &"move_down", &"move_left"]:
+		box._unhandled_input(_press(left))
+	assert_false(box.is_queued_for_deletion(), "still open")
+	assert_eq([box.page, closed], [0, []], "on its first line")
+	box._unhandled_input(_press(&"interact"))
+	box._unhandled_input(_press(&"interact"))
+	assert_true(box.is_queued_for_deletion(), "E through it closes it")
+	assert_eq(closed, [["nobody", true]], "heard out")
+	GameState.dialogue_closed.disconnect(heard)
+
+
 ## PIX-571: a hand-in talk says the giver's thanks, so the plate at its close
 ## doesn't; but the talk that hands Maren the four relics is Liane's story,
 ## and her thanks were then said nowhere. They end the story; left before

@@ -141,6 +141,15 @@ func _process(delta: float) -> void:
 		_come.call(villager)
 
 
+## Whether the villager `id` has got up from under their beam (Npc.lying):
+## not while it lies on them, nor when they aren't on this map.
+func risen(id: String) -> bool:
+	for villager: Npc in get_tree().get_nodes_in_group("npcs") if is_inside_tree() else []:
+		if villager.data["id"] == id:
+			return not villager.lying()
+	return false
+
+
 ## The beam off the villager `id` lies pinned under (PIX-515, Npc.unpin).
 func unpin(id: String) -> void:
 	if not is_inside_tree():

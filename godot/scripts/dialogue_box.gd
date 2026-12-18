@@ -23,6 +23,11 @@ var on_choice := Callable()
 ## last line, in this same box, closed with E. It stood only in the "Quest
 ## complete" plate, three to five lines of it over the field.
 var replies: Array = []
+## A talk nobody can tell again (PIX-671: a foe standing down, the
+## mountain's quake after Morvax's letter): Esc and a step don't leave it
+## and the footer names E alone, so the story in it is heard to its end. A
+## villager's story talk is left instead, and told again at the next E.
+var must_hear := false
 var page := 0
 ## A page turned to the next (PIX-515: Bram's beam comes off as the line
 ## that shifts it is read).
@@ -180,8 +185,9 @@ func _input(event: InputEvent) -> void:
 
 
 ## E, Enter, Space or a click turns the page (and closes after the last);
-## Esc or a step in any direction leaves at any line. At a question, 1, 2...
-## answer it (or a click on the answer); E waits for one.
+## Esc or a step in any direction leaves at any line, but one that
+## `must_hear`. At a question, 1, 2... answer it (or a click on the answer);
+## E waits for one.
 func _command(event: InputEvent) -> Callable:
 	var mouse := event as InputEventMouseButton
 	var click: bool = mouse != null and mouse.pressed and mouse.button_index == MOUSE_BUTTON_LEFT
@@ -206,9 +212,14 @@ func _command(event: InputEvent) -> Callable:
 		return Callable()
 	if click or event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		return _advance
-	if leave:
+	if leave and not must_hear:
 		return _close
 	return Callable()
+
+
+## Nor does Screen close one that must be heard on Esc, behind `_command`.
+func _closes_on(event: InputEvent) -> bool:
+	return not must_hear and super(event)
 
 
 func _advance() -> void:
@@ -279,10 +290,14 @@ func _show() -> void:
 		# The keys that answer too, as a ledger names its own (PIX-614:
 		# "Esc not yet" alone).
 		hints.add_child(UiStyle.hints(["{key:move_up}/{key:move_down}", "choose", "{key:interact}", "answer", "Esc", "not yet"]))
-	else:
+	elif last:
 		# Each list in its own call, so the catalogue finds every word (the
 		# second list's "leave" went untranslated).
-		hints.add_child(UiStyle.hints(["{key:interact}", "close"]) if last else UiStyle.hints(["{key:interact}", "next", "Esc", "leave"]))
+		hints.add_child(UiStyle.hints(["{key:interact}", "close"]))
+	elif must_hear:
+		hints.add_child(UiStyle.hints(["{key:interact}", "next"]))
+	else:
+		hints.add_child(UiStyle.hints(["{key:interact}", "next", "Esc", "leave"]))
 	more.visible = not last
 
 
