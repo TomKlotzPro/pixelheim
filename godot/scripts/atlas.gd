@@ -276,12 +276,14 @@ static func color(tile: String) -> Color:
 ## of what has been seen of it (`seen`: cell -> true), once at least
 ## REGION_SEEN of its cells have been (a corner glimpsed from a pass isn't
 ## the marsh), and until then over its own middle when something is
-## gathered there (_growing_middles). Doors into the village's rooms aren't ways to another place,
-## and the gates down into a dungeon have their waypoints standing there. A
-## door into a room with a stair down (PIX-256: Liane's room, Captain Hale's
-## hall) is named for the cave below it, which is where it leads on to. A
-## way to a map drawn on the same page (`drawn`: their ids) isn't named:
-## its road runs on into it there.
+## gathered there (_growing_middles), with `within`, the box of the
+## region's cells its name stays in (PIX-662). Doors into the village's
+## rooms aren't ways to another place, and the gates down into a dungeon
+## have their waypoints standing there. A door into a room with a stair
+## down (PIX-256: Liane's room, Captain Hale's hall) is named for the cave
+## below it, which is where it leads on to. A way to a map drawn on the
+## same page (`drawn`: their ids) isn't named: its road runs on into it
+## there.
 static func labels(map: MapData, seen: Dictionary, drawn: Array = []) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var place := Catalog.place_name(map.id)
@@ -307,6 +309,7 @@ static func labels(map: MapData, seen: Dictionary, drawn: Array = []) -> Array[D
 		sums[region] = sums.get(region, Vector2.ZERO) + Vector2(cell)
 		counts[region] = int(counts.get(region, 0)) + 1
 	var growing := _growing_middles(map)
+	var boxes := _region_boxes(map)
 	var regions: Array = sums.keys()
 	for region: String in growing:
 		if region not in regions:
@@ -314,9 +317,27 @@ static func labels(map: MapData, seen: Dictionary, drawn: Array = []) -> Array[D
 	regions.sort()
 	for region: String in regions:
 		if int(counts.get(region, 0)) >= REGION_SEEN:
-			out.append({"text": region_title(region, map), "at": sums[region] / counts[region] + Vector2(0.5, 0.5), "way": false})
+			out.append({"text": region_title(region, map), "at": sums[region] / counts[region] + Vector2(0.5, 0.5), "way": false, "within": boxes[region]})
 		elif growing.has(region):
-			out.append({"text": region_title(region, map), "at": growing[region] + Vector2(0.5, 0.5), "way": false})
+			out.append({"text": region_title(region, map), "at": growing[region] + Vector2(0.5, 0.5), "way": false, "within": boxes[region]})
+	return out
+
+
+static var _boxes := {}
+
+
+## Each region of `map` as the box its cells fill: region -> Rect2i. A
+## region's name is placed inside its own (PIX-662: in the map it names, the
+## Ashenreach whole, « Le Marais englouti » slid past « Pixelheim » onto the
+## forest's side of the village).
+static func _region_boxes(map: MapData) -> Dictionary:
+	if _boxes.has(map.id):
+		return _boxes[map.id]
+	var out := {}
+	for cell: Vector2i in map.regions:
+		var box: Rect2i = out.get(map.regions[cell], Rect2i(cell, Vector2i.ONE))
+		out[map.regions[cell]] = box.merge(Rect2i(cell, Vector2i.ONE))
+	_boxes[map.id] = out
 	return out
 
 
@@ -352,10 +373,11 @@ static func _growing_middles(map: MapData) -> Dictionary:
 
 
 ## What a page of `sheets` ([{"id", "at", "map"}], Atlas.sheets with each
-## map) names, as labels gives it but with `at` in the page's cells: first
-## each map on it but the page's own (the title names that one: on the
-## Reach's page, the six regions) over the middle of what's been seen of
-## it, then each map's ways to places off the page and its own regions.
+## map) names, as labels gives it but with `at` and `within` in the page's
+## cells: first each map on it but the page's own (the title names that
+## one: on the Reach's page, the six regions) over the middle of what's been
+## seen of it, then each map's ways to places off the page and its own
+## regions.
 static func page_labels(sheets: Array[Dictionary], discovered: Dictionary) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var drawn: Array = sheets.map(func(sheet: Dictionary) -> String: return sheet["id"])
@@ -370,6 +392,9 @@ static func page_labels(sheets: Array[Dictionary], discovered: Dictionary) -> Ar
 	for sheet: Dictionary in sheets:
 		for label: Dictionary in labels(sheet["map"], discovered.get(sheet["id"], {}), drawn):
 			label["at"] += Vector2(sheet["at"])
+			if label.has("within"):
+				var box: Rect2i = label["within"]
+				label["within"] = Rect2i(box.position + Vector2i(sheet["at"]), box.size)
 			out.append(label)
 	return out
 
@@ -389,8 +414,13 @@ static func page_labels(sheets: Array[Dictionary], discovered: Dictionary) -> Ar
 ## taken; wholly inside `within` (the map it names, on the Reach's page: not
 ## over the next region's edge), or with `mostly` its centre or half of it
 ## over that map (a long name on a narrow strip), and anywhere on the page
-## without one.
-static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, mark: float, taken: Array[Rect2] = [], within := Rect2(), mostly := false) -> Vector2:
+## without one. A way's name goes only where it lies nearer its door than
+## any of the `marks` (their middles) not on the door (past the first
+## tries' offset: Liane's Observatory's waypoint, three cells under the Ice
+## Cave's door, is that door's), so it reads as that door's (PIX-662's
+## review: « La Grotte de glace », swept across the Frostgate, lay by
+## Gunnar's camp, and « The Sea Cave » by Saltmere Hamlet).
+static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, mark: float, taken: Array[Rect2] = [], within := Rect2(), mostly := false, marks: Array[Vector2] = []) -> Vector2:
 	var tries: Array[Vector2] = []
 	# Past the marker's dark rim, and the goal's diamond round it.
 	var off := floorf(mark / 2.0) + 6.0 + GAP if way else GAP
@@ -422,12 +452,16 @@ static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, m
 	var page := Rect2(Vector2.ZERO, bounds)
 	var area := within if within.has_area() else page
 	# The rest of the map it names, nearest first, before a name goes unsaid
-	# (PIX-403: « La Forêt murmurante » dropped while its map had room).
+	# (PIX-403: « La Forêt murmurante » dropped while its map had room): the
+	# plate's corner where it lies wholly inside, its centre where mostly
+	# (PIX-662: « The Sunken Marsh », wider than its region's box, got none).
 	if within.has_area():
 		var step := roundi(GAP * 2.0)
+		var lo := within.position - (size / 2.0 if mostly else Vector2.ZERO)
+		var hi := within.end - (size / 2.0 if mostly else size)
 		var near: Array[Vector3] = []
-		for y in range(roundi(within.position.y), roundi(within.end.y - size.y) + 1, step):
-			for x in range(roundi(within.position.x), roundi(within.end.x - size.x) + 1, step):
+		for y in range(roundi(lo.y), roundi(hi.y) + 1, step):
+			for x in range(roundi(lo.x), roundi(hi.x) + 1, step):
 				near.append(Vector3((Vector2(x, y) + size / 2.0).distance_squared_to(spot), x, y))
 		near.sort()
 		for each: Vector3 in near:
@@ -443,6 +477,9 @@ static func label_at(spot: Vector2, size: Vector2, bounds: Vector2, way: bool, m
 		).round()
 		var rect := Rect2(kept, size)
 		if not ((area.has_point(rect.get_center()) or rect.intersection(area).get_area() * 2.0 >= rect.get_area()) if mostly else area.encloses(rect)):
+			continue
+		var own := rect.get_center().distance_to(spot)
+		if way and marks.any(func(other: Vector2) -> bool: return other.distance_to(spot) > off and other.distance_to(rect.get_center()) <= own):
 			continue
 		if not taken.any(func(other: Rect2) -> bool: return other.grow(GAP).intersects(rect)):
 			return kept
