@@ -10409,7 +10409,7 @@ msgid "Grimshade"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Grimshade is gone from the kings' strongroom. Odo swears the shadows in his cellar are smaller now."
+msgid "Grimshade is gone from the Kings' Strongroom. Odo swears the shadows in his cellar are smaller now."
 msgstr ""
 
 #: assets/data/combat.json
