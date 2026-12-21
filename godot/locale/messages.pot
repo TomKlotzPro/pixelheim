@@ -3133,6 +3133,10 @@ msgid "Behind the scenes: the map's gates, props and patches of ground are now d
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Behind the scenes: the nightly hunt for flaky flows runs in shares again and finishes every night"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Behind the scenes: the test runs can now field a real hero of any class and level, fight each region's own foes for their own loot, see the biggest bosses through, and close without leaving anything behind; one long-fight error with an elite's summoned wolf is gone too"
 msgstr ""
 
@@ -8869,6 +8873,10 @@ msgid "The world map writes each region's name over its own ground, or leaves it
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The world map's page is larger, so the fully charted Reach names the Whispering Forest on its own ground too, and its key reads clearly on the dark"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The world now darkens with the hour instead of under a veil: gold dawns, orange dusks and blue nights, and lamps, lit windows, torches, camp fires and hearths truly light the dark around them"
 msgstr ""
 
@@ -9350,6 +9358,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Whole Tents"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Wider World"
 msgstr ""
 
 #: assets/data/changelog.json
