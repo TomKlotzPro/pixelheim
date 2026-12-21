@@ -28,11 +28,18 @@ extends Screen
 ## they have carried anything, and the waystations built are waypoints in
 ## the list, marked like the rest.
 
-## The map's room and the list's window inside the side panel, each in a
+## The map's room and the list's width inside the side panel, each in a
 ## window INSET round it, a GAP apart, filling the title's margins (x 80 to
-## 1200, PIX-388; at 720 the Reach still draws 3 px a cell, the village 8).
-const MAP_BOX := Vector2(720, 540)
-const LIST_BOX := Vector2(288, 500)
+## 1200, PIX-388). PIX-670: the whole Reach drew 3 px a cell in 720 x 540,
+## and « The Whispering Forest » had no room on its own ground; at 800 it
+## draws as tall as the room allows, 3.7 px a cell (Atlas.tile_px), the
+## village 9.
+const MAP_BOX := Vector2(800, 540)
+const LIST_WIDTH := 208.0
+## The tallest page the legend goes under, its rows still above the keys;
+## under a taller page (the whole Reach, PIX-670) it goes under the
+## waypoints.
+const LEGEND_UNDER := 440.0
 ## The map's frame's top left corner, under the title; the list's beside it.
 const PAGE_AT := Vector2(UiStyle.TITLE_AT.x, 72)
 ## How far up or down reads the list while there's nothing to choose.
@@ -55,21 +62,28 @@ var page := ""
 ## lair; each loads a map anew). {page, on}
 static var asked := {}
 var painting: Painting
-## The map's frame over its legend.
+## The map's frame over the legend, or alone (LEGEND_UNDER).
 var page_column: VBoxContainer
+## The waypoints over the legend, or alone.
+var side_column: VBoxContainer
 var frame: PanelContainer
 var title: Label
 ## "2 / 6" beside the title, between the planks that turn the page.
 var pager: HBoxContainer
 var counter: Label
-## What the marks mean, under the frame, wrapped to its width (PIX-647's
-## review: one row, it ran on under the waypoints in French).
+## What the marks mean, wrapped to the width of what it stands under
+## (PIX-647's review: one row, it ran on under the waypoints in French).
 var legend: HFlowContainer
+## The page the legend was filled for.
+var _legend_for := ""
 var footer: Control
 ## Which keys the footer shows now: what's to choose, whether E travels and
 ## whether there are pages to turn.
 var _footer_for := -1
 var scroll: ScrollContainer
+## The list's room: the side panel's height less its heading, and less
+## the legend's rows when they stand under it.
+var room: Control
 ## The top of the row the list's window starts on (`_frame_from`).
 var _top := 0.0
 var _framing := false
@@ -86,7 +100,7 @@ var _village_for := ""
 
 ## How wide a waypoint card's words run before they wrap: the list's width
 ## less the card's margins.
-const CARD_TEXT := LIST_BOX.x - 20
+const CARD_TEXT := LIST_WIDTH - 20
 
 func _open() -> void:
 	closing_actions = [&"map"]
@@ -107,7 +121,7 @@ func _open() -> void:
 	pager.add_child(counter)
 	pager.add_child(UiStyle.button(">", _turn.bind(1)))
 
-	# The map's frame and its legend under it, wherever its page ends
+	# The map's frame and the legend under it, wherever its page ends
 	# (PIX-265: at y 630 the legend sat over the dock), laid out together:
 	# set by hand, the legend was put back where the first page left it by
 	# the screen's easing in when a page turned in its first fifth of a
@@ -127,28 +141,37 @@ func _open() -> void:
 	painting.clip_contents = true
 	frame.add_child(painting)
 
-	var side := PanelContainer.new()
-	side.position = PAGE_AT + Vector2(MAP_BOX.x + 2 * UiStyle.INSET + UiStyle.GAP, 0)
-	side.custom_minimum_size = Vector2(LIST_BOX.x + 2 * UiStyle.INSET, 0)
-	side.add_theme_stylebox_override("panel", UiStyle.window(UiStyle.INSET))
+	# The waypoints, as tall as the frame at its tallest, over the legend
+	# when the page leaves it no room under the frame.
+	side_column = VBoxContainer.new()
+	side_column.position = PAGE_AT + Vector2(MAP_BOX.x + 2 * UiStyle.INSET + UiStyle.GAP, 0)
+	side_column.size = Vector2(LIST_WIDTH, MAP_BOX.y) + Vector2.ONE * 2 * UiStyle.INSET
+	side_column.add_theme_constant_override("separation", 10)
 	# Nothing of the page under it (PIX-647's review: in French the legend's
 	# row ran on under it, « Objectif » and « Quête » gone, and overflow=0).
-	side.set_meta(Layout.CLEAR, true)
-	add_child(side)
+	side_column.set_meta(Layout.CLEAR, true)
+	add_child(side_column)
+	var side := PanelContainer.new()
+	side.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	side.add_theme_stylebox_override("panel", UiStyle.window(UiStyle.INSET))
+	side_column.add_child(side)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 8)
 	side.add_child(column)
 	column.add_child(UiStyle.strong("Waypoints", 16, UiStyle.LAMP))
 	# The list scrolls (the wheel, or the choice moving) a row at a time,
-	# its window inside the list's room: as tall as the whole cards in it.
-	var room := Control.new()
-	room.custom_minimum_size = LIST_BOX
+	# its window inside the list's room: as tall as the whole cards in it,
+	# framed again when the legend's rows change the room.
+	room = Control.new()
+	room.custom_minimum_size = Vector2(LIST_WIDTH, 0)
+	room.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	room.resized.connect(_reveal)
 	column.add_child(room)
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	scroll.size = LIST_BOX
+	scroll.size = Vector2(LIST_WIDTH, 0)
 	scroll.get_v_scroll_bar().value_changed.connect(_on_list_scrolled)
 	room.add_child(scroll)
 	var list := VBoxContainer.new()
@@ -163,7 +186,9 @@ func _open() -> void:
 		var place_heading: Label = null
 		if waypoint["mapId"] != group:
 			group = waypoint["mapId"]
-			place_heading = UiStyle.strong(Catalog.place_name(group), 12, UiStyle.FADED)
+			# Wrapped (PIX-670: « La Marche des Cendres » ran the list past
+			# its room).
+			place_heading = Layout.wrapped(UiStyle.strong(Catalog.place_name(group), 12, UiStyle.FADED), LIST_WIDTH)
 			list.add_child(place_heading)
 		var open := Interactables.waypoint_usable(
 			waypoint, GameState.world.discovered, GameState.settlement.settlers
@@ -317,7 +342,14 @@ func _show() -> void:
 	title.text = Depths.page_title(page)
 	pager.visible = pages.size() > 1
 	counter.text = "%d / %d" % [pages.find(page) + 1, pages.size()]
-	_fill_legend(home)
+	# The legend's marks are the page's: a choice on it (W or S) keeps them.
+	if _legend_for != page:
+		_legend_for = page
+		_fill_legend(home)
+	var key := legend.get_parent()
+	var under: Control = side_column if painting.custom_minimum_size.y > LEGEND_UNDER else page_column
+	if key.get_parent() != under:
+		key.reparent(under, false)
 	# A smaller page shrinks the window round it, and the legend follows it.
 	page_column.reset_size()
 	_set_footer()
@@ -403,7 +435,7 @@ func _reveal_now() -> void:
 		elif foot > top + scroll.size.y:
 			# The first row the card's foot shows from.
 			for row: Control in scroll.get_child(0).get_children():
-				if foot - row.position.y <= LIST_BOX.y:
+				if foot - row.position.y <= room.size.y:
 					top = row.position.y
 					break
 	_frame_from(top)
@@ -418,14 +450,14 @@ func _reveal_now() -> void:
 func _frame_from(top: float) -> void:
 	var list: Control = scroll.get_child(0)
 	for row: Control in list.get_children():
-		if list.size.y - row.position.y <= LIST_BOX.y:
+		if list.size.y - row.position.y <= room.size.y:
 			top = minf(top, row.position.y)
 			break
 	var height := 0.0
 	for entry: Dictionary in cards:
 		var card: Control = entry["card"]
 		var foot := card.position.y + card.size.y - top
-		if card.position.y >= top and foot <= LIST_BOX.y:
+		if card.position.y >= top and foot <= room.size.y:
 			height = maxf(height, foot)
 	_framing = true
 	scroll.size.y = height
@@ -614,7 +646,7 @@ class Painting extends Control:
 	var sheets: Array[Dictionary] = []
 	## How big the page is, in cells.
 	var cells := Vector2i.ZERO
-	var tile_px := 4
+	var tile_px := 4.0
 	## Whether the hero is on this page (their marker, the quest givers).
 	var home := true
 	## The chosen waypoint, ringed and named; {} while none is.
@@ -640,6 +672,8 @@ class Painting extends Control:
 	var _papers := {}
 	## What the page names, placed: [{text, at (px), size, way}].
 	var _labels: Array[Dictionary] = []
+	## What the page names, before it's placed (Atlas.page_labels).
+	var _named: Array[Dictionary] = []
 	## The page's px to the screen's when it was last drawn (PIX-267): the
 	## marks are snapped to the screen's pixels through it, so a move or a
 	## new window draws them again.
@@ -658,18 +692,32 @@ class Painting extends Control:
 		return out
 
 	## Turns to the page of `on_page` (Atlas.sheets, each with its map) at
-	## `px` pixels a tile, with `chosen` ringed on it.
-	func paint(on_page: Array[Dictionary], px: int, hero_here: bool, chosen: Dictionary) -> void:
+	## `px` pixels a tile, with `chosen` ringed on it. A choice on the page
+	## shown (W or S) keeps its ground and the names it writes, and places
+	## them anew round the tag (PIX-670: the Reach's page drawn larger; kept
+	## as placed, they stood under the new tag or its ring at nearly every
+	## press, the waypoints standing by the doors they name).
+	func paint(on_page: Array[Dictionary], px: float, hero_here: bool, chosen: Dictionary) -> void:
+		var turned := on_page != sheets or px != tile_px
 		sheets = on_page
 		map = sheets[0]["map"]
 		tile_px = px
 		home = hero_here
 		destination = chosen
 		chosen_at = GameClock.msec()
+		if turned:
+			_lay_out()
+		_name_destination(_named)
+		_place_labels(_named)
+		queue_redraw()
+
+	## The page's ground, its paper, its shut gates and the names it writes,
+	## from `sheets` at `tile_px`.
+	func _lay_out() -> void:
 		cells = Vector2i.ZERO
 		for sheet: Dictionary in sheets:
 			cells = cells.max(sheet["at"] + sheet["map"].size)
-		custom_minimum_size = Vector2(cells * tile_px)
+		custom_minimum_size = MapGround.page_px(cells, tile_px)
 		var discovered: Dictionary = GameState.world.discovered
 		_ground = {}
 		_regions = {}
@@ -696,10 +744,7 @@ class Painting extends Control:
 			_papers[map.id] = kept
 		_paper = kept[1]
 		_gates = _shut_gates()
-		var named := Atlas.page_labels(_on_page(), discovered)
-		_name_destination(named)
-		_place_labels(named)
-		queue_redraw()
+		_named = Atlas.page_labels(_on_page(), discovered)
 
 	## The maps on the page: `sheets`, or the page's map alone at (0, 0).
 	func _on_page() -> Array[Dictionary]:
@@ -916,7 +961,8 @@ class Painting extends Control:
 			if round == ROUNDS - 1:
 				break
 			# Only a name with room among the marks alone is worth a round
-			# (charted, « The Whispering Forest » has none: see CROWDED).
+			# (charted from the Ashenreach, « The Whispering Forest » has
+			# none: see test_map_screen's CROWDED).
 			var hope := off.filter(func(label: Dictionary) -> bool: return _unsaid([label], _placed([label], marked, marks, grounds, font, bounds)).is_empty())
 			if hope.is_empty():
 				break
