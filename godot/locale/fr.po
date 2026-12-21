@@ -2385,6 +2385,10 @@ msgid "A day lasts three times longer, and a clock at the top right tells the ho
 msgstr "Une journée dure trois fois plus longtemps, et une horloge en haut à droite donne l'heure : un soleil le jour, une lune la nuit"
 
 #: assets/data/changelog.json
+msgid "A dead tree no longer hides behind a rim tree, and dead trees on rock still cast their shadow in a lightning flash"
+msgstr "Un arbre mort ne se cache plus derrière un arbre du rebord, et les arbres morts sur la roche projettent toujours leur ombre dans l'éclair d'un orage"
+
+#: assets/data/changelog.json
 msgid "A deep piece can still be forged and masterworked: the deep's bonus is kept apart from the forge's, and pieces from before are mended once as your save loads"
 msgstr "Une pièce des profondeurs peut encore être forgée et sublimée : le bonus des profondeurs est gardé à part de celui de la forge, et les pièces d'avant sont réparées une fois au chargement"
 
@@ -3897,6 +3901,10 @@ msgid "Every Point Counts"
 msgstr "Chaque point compte"
 
 #: assets/data/changelog.json
+msgid "Every Rim"
+msgstr "Toutes les lisières"
+
+#: assets/data/changelog.json
 msgid "Every Voice"
 msgstr "Chaque voix"
 
@@ -3967,6 +3975,10 @@ msgstr "Chaque région à venir apporte sa propre panoplie"
 #: assets/data/changelog.json
 msgid "Every region's foes have a trick now: yetis and mammoths charge down a marked lane, wyverns and imps swoop onto a marked ring, trolls mend unless you keep hitting, and frost wolves, diggers, cutthroats, guards and shades bring tricks of their kind"
 msgstr "Les monstres de chaque région ont désormais une ruse : les yétis et les mammouths chargent dans un couloir marqué, les wyvernes et les diablotins piquent sur un cercle marqué, les trolls se soignent si l'on cesse de frapper, et loups des glaces, terrassiers, coupe-jarrets, gardes et ombres apportent les ruses de leur espèce"
+
+#: assets/data/changelog.json
+msgid "Every rock rim, the ground drawn past a map's edge and the far ridge grow mixed woods, two trees to a cell with broken edges, instead of a ruled grid of one pine, on all nine maps with rock"
+msgstr "Chaque rebord rocheux, le sol dessiné au-delà du bord d'une carte et la crête lointaine portent des bois mêlés, deux arbres par case aux lisières découpées, au lieu d'une grille au cordeau d'un seul pin, sur les neuf cartes rocheuses"
 
 #: assets/data/changelog.json
 msgid "Every role learns three skills, unlocked at levels 1, 3 and 6"
