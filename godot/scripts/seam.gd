@@ -345,25 +345,100 @@ static func bounds_of(maps: Array) -> Rect2i:
 	return bounds
 
 
+## The ridge's tile (ridge_texture), this many cells a side (at play zoom
+## the screen shows some 27 cells across: a tree comes again once at most),
+## and the woods' look over it (Woods.LOOKS).
+const RIDGE_CELLS := 24
+const RIDGE_LOOK := "green"
+## Its units (ridge_unit): the sheets read, the rock and its crowns a row
+## each, the trees a row each, then the texture.
+const RIDGE_UNITS := 2 * RIDGE_CELLS + 2
+## Where the Medieval Age's trees lie on its sheet (Woods.TALL, SMALL, BIG).
+const RIDGE_TREES := Rect2i(256, 0, 144, 240)
+
 static var _ridge: ImageTexture
+static var _ridge_image: Image
+static var _ridge_rock: Image
+static var _ridge_trees: Image
+static var _ridge_next := 0
 
 
 ## The ridge between the maps, as drawn where the camera may look past them
-## and no map lies: Shade's cliffs under a forest's crowns, four cells
-## square, tiled (a few of his variants, so it doesn't read as a stamp).
+## and no map lies, or where a map lies not drawn: Shade's cliffs under a
+## forest's crowns, RIDGE_CELLS square, tiled, under the woods as a rim
+## grows them (Woods.RIDGE: two trees a cell, mixed kinds and sizes, back to
+## front, wrapped so the tiles meet unseen; PIX-663: four cells of the crowns
+## alone tiled were Shade's one pine in a ruled grid, the Frostgate's west
+## edge a block of it the screen's height). Neighbours lays it from the
+## plane's cell (0, 0), on the cells' grid as MapView's rim woods. Worked out
+## a unit at a time (ridge_unit), or what's left of it at once here.
 static func ridge_texture() -> ImageTexture:
-	if _ridge != null:
-		return _ridge
-	var sheet := (load(PunyTerrain.SHEET) as Texture2D).get_image()
-	sheet.convert(Image.FORMAT_RGBA8)
-	var image := Image.create(4 * PunyTerrain.TILE, 4 * PunyTerrain.TILE, false, Image.FORMAT_RGBA8)
-	for y in 4:
-		for x in 4:
+	while _ridge_next < RIDGE_UNITS:
+		ridge_unit(_ridge_next)
+	return _ridge
+
+
+## The ridge's `i`-th unit (Neighbours.plane_units; each runs once, in
+## order): Shade's two sheets read back off the graphics card (the Medieval
+## Age's cut to its trees at once), a row of rock under the crowns, a row of
+## trees (a row of 24 cells was 0.3 ms on the desktop under load), then the
+## top rows' crowns wrapped onto the bottom, the texture made and the sheets
+## let go.
+static func ridge_unit(i: int) -> void:
+	if i != _ridge_next:
+		return
+	_ridge_next += 1
+	var side := RIDGE_CELLS * PunyTerrain.TILE
+	if i == 0:
+		_ridge_rock = (load(PunyTerrain.SHEET) as Texture2D).get_image()
+		_ridge_rock.convert(Image.FORMAT_RGBA8)
+		_ridge_trees = (load(Woods.SHEET) as Texture2D).get_image().get_region(RIDGE_TREES)
+		_ridge_trees.convert(Image.FORMAT_RGBA8)
+		_ridge_image = Image.create(side, side, false, Image.FORMAT_RGBA8)
+	elif i <= RIDGE_CELLS:
+		var y := i - 1
+		for x in RIDGE_CELLS:
 			var pick := hash(Vector2i(x, y))
 			var at := Vector2i(x, y) * PunyTerrain.TILE
 			var rock := Rect2i(PunyTerrain.region(PunyTerrain.corner_tile(["cliff", "cliff", "cliff", "cliff"], pick)))
 			var crown := Rect2i(PunyTerrain.region(PunyTerrain.corner_tile(["trees", "trees", "trees", "trees"], pick)))
-			image.blit_rect(sheet, rock, at)
-			image.blend_rect(sheet, crown, at)
-	_ridge = ImageTexture.create_from_image(image)
-	return _ridge
+			_ridge_image.blit_rect(_ridge_rock, rock, at)
+			_ridge_image.blend_rect(_ridge_rock, crown, at)
+	elif i <= 2 * RIDGE_CELLS:
+		var y := i - RIDGE_CELLS - 1
+		if y == 0:
+			# A foot past the tile's bottom shows at its top, behind.
+			_ridge_row(RIDGE_CELLS - 1, -side)
+		_ridge_row(y, 0)
+	else:
+		# A crown over the tile's top shows at its bottom, in front.
+		for y in 2:
+			_ridge_row(y, side)
+		_ridge = ImageTexture.create_from_image(_ridge_image)
+		_ridge_image = null
+		_ridge_rock = null
+		_ridge_trees = null
+
+
+## Row `y` of the ridge's trees, back to front, `down` pixels lower, each
+## also a tile's width either side where it overhangs. On the ground's dual
+## grid the tile lies half a cell up and left of the cells (Neighbours), so
+## the trees stand half a cell down and right in it, on the cells' own grid.
+static func _ridge_row(y: int, down: int) -> void:
+	var side := RIDGE_CELLS * PunyTerrain.TILE
+	var trees: Array[Dictionary] = []
+	for x in RIDGE_CELLS:
+		var cell := Vector2i(x, y)
+		for piece: Dictionary in Woods.pieces(Woods.RIDGE, cell, Woods.ridge_choice(cell), RIDGE_LOOK):
+			piece["foot"] = Vector2(cell * PunyTerrain.TILE) + (piece["foot"] as Vector2) + Vector2.ONE * PunyTerrain.TILE / 2.0
+			trees.append(piece)
+	trees.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (a["foot"] as Vector2).y < (b["foot"] as Vector2).y)
+	for piece: Dictionary in trees:
+		var rect := Rect2i(piece["rect"] as Rect2)
+		var at := Vector2i((piece["foot"] as Vector2) - Vector2(rect.size.x / 2.0, rect.size.y)) + Vector2i(0, down)
+		var from := Rect2i(rect.position - RIDGE_TREES.position, rect.size)
+		_ridge_image.blend_rect(_ridge_trees, from, at)
+		if at.x < 0:
+			_ridge_image.blend_rect(_ridge_trees, from, at + Vector2i(side, 0))
+		elif at.x + rect.size.x > side:
+			_ridge_image.blend_rect(_ridge_trees, from, at - Vector2i(side, 0))
