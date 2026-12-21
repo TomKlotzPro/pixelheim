@@ -182,8 +182,12 @@ class Burning:
 		if not _across.has(cell):
 			var there := ReachPlane.at(_origin + cell)
 			if there.is_empty():
-				# The ridge, or the sea running on.
-				_across[cell] = [ReachPlane.tile(_origin + cell), ""]
+				# The ridge, or the sea running on; none of the ridge's rock under
+				# the snow off a snowfield, where no fire went (PIX-664: the
+				# Reach's burnt pad by the Frostgate, uncrowned, lay a bare square
+				# under its snowy woods).
+				var plane := _origin + cell
+				_across[cell] = ["" if PunyTerrain.snows_at(plane) else ReachPlane.tile(plane), ""]
 			else:
 				_across[cell] = [MapData.tile_by_id(there["map"], there["cell"]), MapData.region_by_id(there["map"], there["cell"])]
 		return _across[cell]
