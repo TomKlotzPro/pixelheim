@@ -57,6 +57,9 @@ func stand(sprite: Sprite2D, cell: Vector2i, kept: bool) -> void:
 		row.y_sort_enabled = true
 		add_child(row)
 		_rows[key] = row
+		# Neighbours._drop frees a drawing deepest first over several frames,
+		# so a row can be gone while this node still looks at its rows.
+		row.tree_exiting.connect(_forget.bind(key, row))
 	row.add_child(sprite)
 	var drawn := sprite.get_rect()
 	drawn.position += sprite.position
@@ -65,6 +68,14 @@ func stand(sprite: Sprite2D, cell: Vector2i, kept: bool) -> void:
 	if kept:
 		_kept[row] = true
 	_fresh[row] = true
+
+
+## Lets go of `row`, about to be freed.
+func _forget(key: Vector2i, row: Node2D) -> void:
+	_rows.erase(key)
+	_covers.erase(row)
+	_kept.erase(row)
+	_fresh.erase(row)
 
 
 ## The trees that may cast a night foot (in the rows always shown), for

@@ -86,6 +86,32 @@ func test_a_row_shows_only_on_the_screen() -> void:
 	assert_true(far.is_visible_in_tree(), "come into the screen")
 
 
+## Neighbours._drop frees a drawing's nodes deepest first, a few hundred a
+## frame, so a row can be freed while RimWoods is still in the tree: the rows
+## left are still shown or hidden as the view moves, and the freed one is let
+## go (a typed loop over it was a script error that left the rest unset).
+func test_a_row_freed_while_its_drawing_is_let_go() -> void:
+	var rows := RimWoods.new()
+	add_child_autofree(rows)
+	var gone := _tree(Vector2(24, 29))
+	var near := _tree(Vector2(24, 29 + 2 * MapView.TILE))
+	var far := _tree(Vector2(24 + 40 * MapView.TILE, 29 + 4 * MapView.TILE))
+	rows.stand(gone, Vector2i(1, 1), false)
+	rows.stand(near, Vector2i(1, 3), false)
+	rows.stand(far, Vector2i(41, 5), false)
+	rows.show_within(Rect2(0, 0, 320, 180))
+	assert_true(near.is_visible_in_tree(), "on the screen")
+	assert_false(far.is_visible_in_tree(), "a screen and more east of it")
+	var row := gone.get_parent()
+	gone.free()
+	row.free()
+	rows.show_within(Rect2(24 + 30 * MapView.TILE, 0, 320, 180))
+	assert_engine_error_count(0, "no freed row looked at")
+	assert_false(near.is_visible_in_tree(), "gone west")
+	assert_true(far.is_visible_in_tree(), "come into the screen")
+	assert_eq(rows._covers.size(), 2, "the freed row let go")
+
+
 ## A tree of the woods as MapView stands it: its foot at `at`, its 16x32
 ## picture over it.
 func _tree(at: Vector2) -> Sprite2D:
