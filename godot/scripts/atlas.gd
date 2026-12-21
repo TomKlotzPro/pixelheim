@@ -197,7 +197,7 @@ static func turn(pages: Array[String], at: String, delta: int) -> String:
 
 
 ## Pixels per tile for a map `size` tiles big in a `box`, as large as it
-## fits: whole from 4 up (the Ashenreach at 7, the village at 9, a region
+## fits: whole from 4 up (the Ashenreach at 8, the village at 9, a region
 ## at 11 or 12), a fraction under that (PIX-670: the whole Reach at 3 left
 ## « The Whispering Forest » no room on its own ground; at 3.7 MapGround
 ## paints each cell on whole pixels, 3 or 4 of them).

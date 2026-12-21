@@ -568,7 +568,8 @@ func _fill_legend(home: bool) -> void:
 			swatch.custom_minimum_size = Vector2(10, 10)
 		swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		entry.add_child(swatch)
-		entry.add_child(UiStyle.label(mark[1], 12, UiStyle.FADED))
+		# On the dark wherever the legend stands, so the dark's ink (ui.md).
+		entry.add_child(UiStyle.label(mark[1], 12, UiStyle.DUSK))
 		legend.add_child(entry)
 
 
