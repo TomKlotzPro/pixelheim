@@ -186,8 +186,9 @@ func _input(event: InputEvent) -> void:
 
 ## E, Enter, Space or a click turns the page (and closes after the last);
 ## Esc or a step in any direction leaves at any line, but one that
-## `must_hear`. At a question, 1, 2... answer it (or a click on the answer);
-## E waits for one.
+## `must_hear`: on the last line, all of it read, as heard out as E
+## (PIX-676), before it unheard. At a question, 1, 2... answer it (or a
+## click on the answer); E waits for one, and Esc is "not yet", unheard.
 func _command(event: InputEvent) -> Callable:
 	var mouse := event as InputEventMouseButton
 	var click: bool = mouse != null and mouse.pressed and mouse.button_index == MOUSE_BUTTON_LEFT
@@ -213,7 +214,9 @@ func _command(event: InputEvent) -> Callable:
 	if click or event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		return _advance
 	if leave and not must_hear:
-		return _close
+		# The footer there says « E close » alone: Esc does the same (PIX-676:
+		# a quest asked on the last line wasn't taken).
+		return _close.bind(page >= npc["lines"].size() - 1)
 	return Callable()
 
 
@@ -301,9 +304,9 @@ func _show() -> void:
 	more.visible = not last
 
 
-## The talk over: heard to its end (E on the last line), or left before
-## (Esc, a step away). Only one heard out takes the quest its last line
-## asks (PIX-486: Esc on Vex's first line took hers).
+## The talk over: heard to its end (E, Esc or a step on the last line), or
+## left before (Esc, a step away). Only one heard out takes the quest its
+## last line asks (PIX-486: Esc on Vex's first line took hers).
 func _close(heard := false) -> void:
 	close()
 	# Thanks on a last line never shown weren't said: the plate has them

@@ -1688,14 +1688,14 @@
       {
         "kind": "caption",
         "text": "Morvax takes a room at the inn and a bench by the fountain, and argues with Maren every day.",
-        "hold": 4.4,
+        "hold": 6.2,
         "t": 0.05
       },
       {
         "kind": "caption",
         "text": "{hero} came to Pixelheim with a letter that said no help was coming, and stayed.",
-        "hold": 4.0,
-        "t": 4.45
+        "hold": 5.8,
+        "t": 6.25
       },
       {
         "kind": "camera",
@@ -1710,19 +1710,19 @@
       {
         "kind": "caption",
         "text": "The mountain is quiet, the tavern isn't, and the cheese has never tasted better.",
-        "hold": 4.0,
-        "t": 8.5
+        "hold": 5.8,
+        "t": 12.05
       },
       {
         "kind": "tint",
         "color": "#05030a",
         "alpha": 0.5,
         "seconds": 1.6,
-        "t": 13.9
+        "t": 17.9
       },
       {
         "kind": "credits",
-        "seconds": 32,
+        "seconds": 28,
         "before": [
           "PIXELHEIM",
           "",
@@ -1737,7 +1737,7 @@
           "",
           "Thank you for staying."
         ],
-        "t": 14.0
+        "t": 18.0
       },
       {
         "kind": "camera",
@@ -1746,7 +1746,7 @@
           22
         ],
         "seconds": 12.0,
-        "t": 14.1
+        "t": 18.1
       },
       {
         "kind": "clock",
@@ -1829,7 +1829,7 @@
       {
         "kind": "caption",
         "text": "Morvax goes back up the mountain road to the three, at peace. He comes down on festival days.",
-        "hold": 4.4,
+        "hold": 5.5,
         "t": 0.05,
         "on": "break"
       },
@@ -1870,14 +1870,8 @@
       {
         "kind": "caption",
         "text": "{hero} came to Pixelheim with a letter that said no help was coming, and stayed.",
-        "hold": 4.0,
-        "t": 4.65
-      },
-      {
-        "kind": "caption",
-        "text": "That night there were five lanterns on the square, and one more up on the mountain.",
-        "hold": 4.6,
-        "t": 8.7
+        "hold": 5.05,
+        "t": 5.55
       },
       {
         "kind": "clock",
@@ -1885,6 +1879,12 @@
         "seconds": 5.0,
         "t": 9.69,
         "on": "build"
+      },
+      {
+        "kind": "caption",
+        "text": "That night there were five lanterns on the square, and one more up on the mountain.",
+        "hold": 5.15,
+        "t": 10.6
       },
       {
         "kind": "tint",

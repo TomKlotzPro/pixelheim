@@ -17,7 +17,7 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 var owner: GameStateScript
 ## Whether the talk that last closed was heard to its end (PIX-504), for
 ## whoever listens to `dialogue_closed`: a story left on its first line
-## isn't told. Not saved.
+## isn't told; one left on its last is (PIX-676, DialogueBox). Not saved.
 var heard_out := true
 ## The quest whose thanks are the last line of the talk in hand (PIX-571;
 ## Interaction.talk sets it, DialogueBox clears it when that line was never
