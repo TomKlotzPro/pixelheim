@@ -53,3 +53,9 @@ legend-grudge | --map town --at 43,22 --hunted greymaw --legend none --grudge fo
 legend-under-grudge | --map town --at 43,22 --hunted greymaw --legend none --grudge forest_1:slime:20 --keys w,e,s --lang en | open=bounty_screen legend=wanted:old_biscuit week:0 notice:LEGEND: Old Biscuit / .* | town quest screen
 # Bram hears of it.
 legend-deed | --map town --deed legend:old_biscuit --talk-to villager_bram --lang en | open=dialogue_box said=Old Biscuit's down\? Sela will want her pie dish back\. .* | town story
+# The week's legend wears its lair's gold round its figure, the one to hunt
+# in its pack (PIX-678: it looked like any wolf of its kind); its pack mates
+# none, by day, at night (its gold undoes the night's tone) and in the fight.
+legend-outline | --map overworld --at 72,49 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --lang en | outline=Duchess:gold,Dire Wolf:-,Goblin:- | combat field
+legend-outline-night | --map overworld --at 72,49 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --hour 23:00 --lang en | outline=Duchess:gold,Dire Wolf:-,Goblin:- | combat field night
+legend-outline-fight | --map overworld --at 72,49 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --level 6 --walk d,d --keys j,j --lang en | outline=Duchess:gold:hunting,Dire Wolf:-:hunting,Goblin:-(:hunting)? | combat field
