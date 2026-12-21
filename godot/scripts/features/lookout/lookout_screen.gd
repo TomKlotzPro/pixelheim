@@ -108,10 +108,12 @@ class Panorama extends MapScreen.Painting:
 		# The page painted from its ground (PIX-403), each cell DARK of the
 		# way to the night (MapGround.paint's dim).
 		draw_texture(_paper, Vector2.ZERO)
-		var cell_size := Vector2(tile_px, tile_px)
 		var at := at_of(Routes.MAP)
+		# Each healed cell on its ground's whole pixels (MapGround.page_px:
+		# at 3.56 px a cell, PIX-670, a ring's tint stood a pixel off them).
 		for cell: Vector2i in healed:
-			draw_rect(Rect2(Vector2((cell + at) * tile_px), cell_size), healed[cell])
+			var from := MapGround.page_px(cell + at, tile_px)
+			draw_rect(Rect2(Rect2i(from, MapGround.page_px(cell + at + Vector2i.ONE, tile_px) - from)), healed[cell])
 		_draw_labels()
 		var still := GameState.settings.reduce_motion
 		for i in lamps.size():

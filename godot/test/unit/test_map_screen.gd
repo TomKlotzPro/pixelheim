@@ -251,7 +251,7 @@ func test_every_map_found_is_a_page_and_each_is_drawn() -> void:
 		assert_eq(painting.map.id, page, "the page turned to is the one drawn")
 		assert_eq(screen.title.text, Catalog.place_name(page), "and named")
 		assert_eq(painting.custom_minimum_size, Vector2(MapGround.page_px(painting.cells, painting.tile_px)), "%s drawn whole" % page)
-		assert_between(painting.tile_px, 3 if page == Atlas.REACH else 7, Atlas.MAX_TILE, "%s at a size to read" % page)
+		assert_between(painting.tile_px, 3.0 if page == Atlas.REACH else 7.0, float(Atlas.MAX_TILE), "%s at a size to read" % page)
 		assert_false(painting._ground.is_empty(), "%s: what's been seen of it drawn" % page)
 		drawn[page] = true
 		_key(screen, KEY_D)
@@ -686,32 +686,70 @@ func test_a_choice_keeps_the_ground_and_the_names_clear_of_the_tag() -> void:
 
 
 ## PIX-670: the whole Reach drawn as tall as the room leaves the legend no
-## room under the frame. It stands under the waypoints there and under the
-## frame on the village's page, its rows clear of the keys and of the
-## waypoints, and the list keeps its cards whole above it, in English and
-## in French, charted.
+## room under the frame. Its review: under the waypoints, a busy legend's
+## rows took the list's, three cards left on the Reach's page in French. It
+## stands in the title's row past the pager there, clear of the title, the
+## pager and the frame, and under the frame on the village's page, over the
+## keys; never on the list, which keeps its cards whole and WHOLE_CARDS of
+## them at least (French's, two to four lines each at 208 px; six in
+## English). In English and in French, charted, opened from the village and
+## from the Ashenreach with a grudge, the week's legend and a quest to mark.
+const WHOLE_CARDS := 4
+
+
 func test_the_legend_stands_where_the_page_leaves_it_room() -> void:
 	Atlas.walk_all(GameState.world.discovered)
+	var grudges := GameState.world.grudges.duplicate(true)
+	var fall := GameState.world.legend.duplicate()
+	GameState.world.legend = {"fell": -1, "slain": "old_biscuit", "next": "old_biscuit"}
+	GameState.world.grudges = [{"spawn": "forest_1", "kind": "goblin", "name": "Nigel", "gold": 20}]
 	# Where it stands, not where it rises from (UiStyle.enter).
 	var motion: bool = GameState.settings.reduce_motion
 	GameState.settings.reduce_motion = true
 	for lang: String in ["en", "fr"]:
 		Text.apply(lang)
-		var screen: MapScreen = _open("town")[0]
-		for turn in 2:
-			await wait_process_frames(3)
-			var key: Rect2 = screen.legend.get_global_rect()
-			var reach := screen.page == Atlas.REACH
-			assert_eq(screen.legend.get_parent().get_parent(), screen.side_column if reach else screen.page_column, "%s, %s's page" % [lang, screen.page])
-			# No lower than the frame at its tallest, the keys a gap under it.
-			assert_lte(key.end.y, MapScreen.PAGE_AT.y + MapScreen.MAP_BOX.y + 2 * UiStyle.INSET, "%s, %s's page: the legend over the keys" % [lang, screen.page])
-			assert_false(key.intersects(screen.room.get_global_rect()), "%s, %s's page: and clear of the list" % [lang, screen.page])
-			assert_true(_whole(screen), "%s, %s's page: the list's cards whole" % [lang, screen.page])
-			_key(screen, KEY_A)
-		screen.close()
-		await wait_process_frames(1)
+		for from: String in ["town", "overworld"]:
+			var world := StandIn.new()
+			world.map = MapData.load_by_id(from)
+			add_child(world)
+			_worlds.append(world)
+			var bram := Giver.new()
+			bram.data = {"id": "villager_bram"}
+			bram.position = Vector2(20, 30) * 16.0
+			world.add_child(bram)
+			var screen := _open_on(world)
+			for turn in 2:
+				await wait_process_frames(3)
+				var at := "%s, from %s, %s's page" % [lang, from, screen.page]
+				var key: Rect2 = screen.legend.get_global_rect()
+				if screen.page == Atlas.REACH:
+					assert_eq(screen.legend.get_parent().get_parent(), screen.band, at)
+					assert_false(key.intersects(screen.title.get_global_rect()) or key.intersects(screen.pager.get_global_rect()), "%s: the legend clear of the title" % at)
+					assert_true(key.position.y >= 0.0 and key.end.y <= MapScreen.PAGE_AT.y, "%s: and over the frame, %s" % [at, key])
+				else:
+					assert_eq(screen.legend.get_parent().get_parent(), screen.page_column, at)
+					# No lower than the frame at its tallest, the keys a gap under it.
+					assert_lte(key.end.y, MapScreen.PAGE_AT.y + MapScreen.MAP_BOX.y + 2 * UiStyle.INSET, "%s: the legend over the keys" % at)
+				var rows := {}
+				for entry: Control in screen.legend.get_children():
+					rows[entry.position.y] = true
+				# Counted as laid out, a mark a row at the narrowest.
+				assert_eq(screen._rows(screen.legend.size.x), rows.size(), "%s: its rows as counted" % at)
+				assert_eq(screen._rows(1.0), screen.legend.get_child_count(), "%s: a mark a row" % at)
+				assert_false(key.intersects(screen.room.get_global_rect()), "%s: the legend clear of the list" % at)
+				assert_true(_whole(screen), "%s: the list's cards whole" % at)
+				var top := float(screen.scroll.scroll_vertical)
+				var shown := screen.cards.filter(func(entry: Dictionary) -> bool: return entry["card"].position.y >= top and entry["card"].position.y + entry["card"].size.y <= top + screen.scroll.size.y)
+				assert_gte(shown.size(), WHOLE_CARDS, "%s: cards in the list" % at)
+				if screen.page == Atlas.REACH and from == "overworld":
+					assert_gt(screen.legend.get_child_count(), 4, "%s: a busy legend" % at)
+				_key(screen, KEY_A)
+			screen.close()
+			await wait_process_frames(1)
 	Text.apply("en")
 	GameState.settings.reduce_motion = motion
+	GameState.world.grudges = grudges
+	GameState.world.legend = fall
 
 
 ## Each region name `painting`'s page may write -> the page's cells of its

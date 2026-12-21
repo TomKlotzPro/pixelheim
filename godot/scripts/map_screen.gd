@@ -33,13 +33,21 @@ extends Screen
 ## 1200, PIX-388). PIX-670: the whole Reach drew 3 px a cell in 720 x 540,
 ## and « The Whispering Forest » had no room on its own ground; at 800 it
 ## draws as tall as the room allows, 3.7 px a cell (Atlas.tile_px), the
-## village 9.
+## village 9. Less isn't room: at 3.52 (760 wide, the list 248) the forest
+## goes unnamed again, at 3.67 (536 tall) the marsh does.
 const MAP_BOX := Vector2(800, 540)
 const LIST_WIDTH := 208.0
 ## The tallest page the legend goes under, its rows still above the keys;
-## under a taller page (the whole Reach, PIX-670) it goes under the
-## waypoints.
+## beside a taller page (the whole Reach, PIX-670) it stands in the title's
+## row past the pager, BAND_ROWS of it centred on the title from BAND_TOP
+## to the frame (PIX-670's review: under the waypoints, its rows took the
+## list's, three cards left from the Reach in French), and only a legend
+## longer than that goes under the waypoints.
 const LEGEND_UNDER := 440.0
+const BAND_TOP := 20.0
+const BAND_ROWS := 2
+## How far past the pager the legend starts in the title's row.
+const BAND_GAP := 24.0
 ## The map's frame's top left corner, under the title; the list's beside it.
 const PAGE_AT := Vector2(UiStyle.TITLE_AT.x, 72)
 ## How far up or down reads the list while there's nothing to choose.
@@ -66,6 +74,10 @@ var painting: Painting
 var page_column: VBoxContainer
 ## The waypoints over the legend, or alone.
 var side_column: VBoxContainer
+## The title's row, the legend past `band_start` there, or nothing.
+var band: HBoxContainer
+## As wide as the title and the pager, and BAND_GAP.
+var band_start: Control
 var frame: PanelContainer
 var title: Label
 ## "2 / 6" beside the title, between the planks that turn the page.
@@ -188,7 +200,7 @@ func _open() -> void:
 			group = waypoint["mapId"]
 			# Wrapped (PIX-670: « La Marche des Cendres » ran the list past
 			# its room).
-			place_heading = Layout.wrapped(UiStyle.strong(Catalog.place_name(group), 12, UiStyle.FADED), LIST_WIDTH)
+			place_heading = Layout.wrapped(UiStyle.strong(_unbroken(Catalog.place_name(group)), 12, UiStyle.FADED), LIST_WIDTH)
 			list.add_child(place_heading)
 		var open := Interactables.waypoint_usable(
 			waypoint, GameState.world.discovered, GameState.settlement.settlers
@@ -199,11 +211,11 @@ func _open() -> void:
 		lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		card.add_child(lines)
 		# Wrapped to the panel (Solid Ground): a long line in French breaks
-		# instead of pushing the panel off the screen.
-		lines.add_child(Layout.wrapped(UiStyle.label(waypoint["name"], 16, UiStyle.INK if open else UiStyle.FADED), CARD_TEXT))
+		# instead of pushing the panel off the screen, between words.
+		lines.add_child(Layout.wrapped(UiStyle.label(_unbroken(waypoint["name"]), 16, UiStyle.INK if open else UiStyle.FADED), CARD_TEXT))
 		var note := _note(waypoint, open)
 		if note != "":
-			lines.add_child(Layout.wrapped(UiStyle.label(note, 12, UiStyle.FADED), CARD_TEXT))
+			lines.add_child(Layout.wrapped(UiStyle.label(_unbroken(note), 12, UiStyle.FADED), CARD_TEXT))
 		list.add_child(card)
 		cards.append({"card": card, "usable": open, "heading": place_heading})
 		if open:
@@ -213,8 +225,22 @@ func _open() -> void:
 			card.gui_input.connect(_on_card_input.bind(usable.size()))
 			usable.append(waypoint)
 
+	# The title's row to the waypoints' right edge, laid out rather than
+	# placed by hand, which the screen's easing in undid (PIX-266); clicks
+	# go through it to the pager.
+	band = HBoxContainer.new()
+	band.position = Vector2(UiStyle.TITLE_AT.x, BAND_TOP)
+	band.size = Vector2(side_column.get_rect().end.x - UiStyle.TITLE_AT.x, PAGE_AT.y - 2 - BAND_TOP)
+	band.add_theme_constant_override("separation", 0)
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(band)
+	band_start = Control.new()
+	band_start.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	band.add_child(band_start)
 	var indent := MarginContainer.new()
 	indent.add_theme_constant_override("margin_left", 8)
+	indent.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	indent.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	page_column.add_child(indent)
 	legend = HFlowContainer.new()
 	legend.add_theme_constant_override("h_separation", 12)
@@ -229,6 +255,14 @@ func _open() -> void:
 		selected = Waypoints.first_on_page(usable, page)
 	asked = {}
 	_show()
+
+
+## `text` in the player's language, its hyphens no-break, as the catalogue
+## holds a French question's (i18n.py's set_line): in the list's 208 px a
+## place's name broke at its hyphen (PIX-670's review: « Le passage des
+## Bois- / Profonds »).
+static func _unbroken(text: String) -> String:
+	return Text.t(text).replace("-", "\u2011")
 
 
 ## What a card says under the waypoint's name: where it sets you down when
@@ -347,7 +381,13 @@ func _show() -> void:
 		_legend_for = page
 		_fill_legend(home)
 	var key := legend.get_parent()
-	var under: Control = side_column if painting.custom_minimum_size.y > LEGEND_UNDER else page_column
+	var under: Control = page_column
+	# Beside a page as tall as the room, in the title's row past the pager
+	# while its rows fit there.
+	if painting.custom_minimum_size.y > LEGEND_UNDER:
+		band_start.custom_minimum_size.x = (title.get_parent() as Control).get_combined_minimum_size().x + BAND_GAP
+		var room_left := band.size.x - band_start.custom_minimum_size.x - (key as MarginContainer).get_theme_constant("margin_left")
+		under = band if _rows(room_left) <= BAND_ROWS else side_column
 	if key.get_parent() != under:
 		key.reparent(under, false)
 	# A smaller page shrinks the window round it, and the legend follows it.
@@ -530,6 +570,20 @@ func _fill_legend(home: bool) -> void:
 		entry.add_child(swatch)
 		entry.add_child(UiStyle.label(mark[1], 12, UiStyle.FADED))
 		legend.add_child(entry)
+
+
+## How many rows the legend's marks take wrapped at `width`, as its
+## HFlowContainer lays them out.
+func _rows(width: float) -> int:
+	var rows := 1
+	var x := 0.0
+	for entry: Control in legend.get_children():
+		var wide := entry.get_combined_minimum_size().x
+		if x > 0.0 and x + wide > width:
+			rows += 1
+			x = 0.0
+		x += wide + legend.get_theme_constant("h_separation")
+	return rows
 
 
 ## The keys as they stand: up and down choose, or with nothing to choose
