@@ -2385,6 +2385,10 @@ msgid "A day lasts three times longer, and a clock at the top right tells the ho
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A dead tree no longer hides behind a rim tree, and dead trees on rock still cast their shadow in a lightning flash"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A deep piece can still be forged and masterworked: the deep's bonus is kept apart from the forge's, and pieces from before are mended once as your save loads"
 msgstr ""
 
@@ -3897,6 +3901,10 @@ msgid "Every Point Counts"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every Rim"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every Voice"
 msgstr ""
 
@@ -3966,6 +3974,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Every region's foes have a trick now: yetis and mammoths charge down a marked lane, wyverns and imps swoop onto a marked ring, trolls mend unless you keep hitting, and frost wolves, diggers, cutthroats, guards and shades bring tricks of their kind"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Every rock rim, the ground drawn past a map's edge and the far ridge grow mixed woods, two trees to a cell with broken edges, instead of a ruled grid of one pine, on all nine maps with rock"
 msgstr ""
 
 #: assets/data/changelog.json
