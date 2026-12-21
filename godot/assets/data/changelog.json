@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.459.0",
+      "date": "2026-12-21",
+      "codename": "Last Words",
+      "notes": [
+        "Esc or a step on a talk's last line counts as hearing it out, as E does: a quest, a letter or a screen offered there is taken; leaving on an earlier line still leaves it unheard",
+        "The ending's closing captions stay on screen longer once typed, so the last words can be read: about three seconds when you come home, and as long as the music allows when you stay"
+      ]
+    },
+    {
       "version": "0.458.0",
       "date": "2026-12-21",
       "codename": "Loose Threads",
