@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.456.0",
+      "date": "2026-12-21",
+      "codename": "Heard Out",
+      "notes": [
+        "A story talk left early with Esc or a step moves nothing on: in the Night of Ash, Maren, Sela and Bram stay where they were and the next E tells it again, letters and keepsakes are handed over only once their answer is heard, and the Hollow Captain's and Morvax's last words can't be left",
+        "The fully charted world map names every door, the Blackiron Shafts included, with no name lying over another region's ground: a map's own name gives way first, and a long name may stack on two or three lines"
+      ]
+    },
+    {
       "version": "0.455.0",
       "date": "2026-12-18",
       "codename": "Own Ground",

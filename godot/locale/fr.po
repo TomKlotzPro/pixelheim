@@ -2761,6 +2761,10 @@ msgid "A stairwell in each room goes down to the cave, and going into the dark i
 msgstr "Un escalier dans chaque pièce descend vers la grotte, et descendre dans le noir est un choix : l'escalier vous le demande d'abord"
 
 #: assets/data/changelog.json
+msgid "A story talk left early with Esc or a step moves nothing on: in the Night of Ash, Maren, Sela and Bram stay where they were and the next E tells it again, letters and keepsakes are handed over only once their answer is heard, and the Hollow Captain's and Morvax's last words can't be left"
+msgstr "Une conversation du récit quittée en cours avec Échap ou un pas ne fait plus rien avancer : pendant la Nuit des Cendres, Maren, Sela et Bram restent où ils en étaient et le prochain E la reprend, lettres et souvenirs ne sont remis qu'une fois leur réponse écoutée, et les derniers mots du Capitaine creux et de Morvax ne se quittent pas"
+
+#: assets/data/changelog.json
 msgid "A story's captions stay until they have typed out and stood whole, in every language"
 msgstr "Les sous-titres d'une histoire restent jusqu'à être écrits en entier et lus, dans toutes les langues"
 
@@ -4639,6 +4643,10 @@ msgstr "La santé revient lentement hors des combats"
 #: assets/data/changelog.json
 msgid "Hear Me Out"
 msgstr "Jusqu'au bout"
+
+#: assets/data/changelog.json
+msgid "Heard Out"
+msgstr "Écouté jusqu'au bout"
 
 #: assets/data/changelog.json
 msgid "Hearth and Home"
@@ -8083,6 +8091,10 @@ msgstr "Les quatre âges ont suivi : des étals et des réverbères dès le Vi
 #: assets/data/changelog.json
 msgid "The frost on Liane's stair reads as frost: cold blue rime and crystals thinning out across the floor, with a glint now and then"
 msgstr "Le givre de l'escalier de Liane ressemble enfin à du givre : une gelée bleue et des cristaux qui s'éclaircissent sur le plancher, avec un éclat de temps en temps"
+
+#: assets/data/changelog.json
+msgid "The fully charted world map names every door, the Blackiron Shafts included, with no name lying over another region's ground: a map's own name gives way first, and a long name may stack on two or three lines"
+msgstr "La carte du monde entièrement relevée nomme chaque porte, les puits de Fernoir compris, et aucun nom ne déborde plus sur le sol d'une autre région : le nom d'une carte s'efface d'abord, et un nom long peut s'écrire sur deux ou trois lignes"
 
 #: assets/data/changelog.json
 msgid "The game has sound: hits, heals, coins, level-ups, loot drops"
