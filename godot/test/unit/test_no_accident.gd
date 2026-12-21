@@ -454,6 +454,55 @@ func test_a_talk_that_must_be_heard_cannot_be_left() -> void:
 	GameState.dialogue_closed.disconnect(heard)
 
 
+## PIX-676: on a talk's last line the footer says « E close » alone, and Esc
+## or a step there left it unheard, a quest asked there not taken: all of it
+## read, leaving there is hearing it out, as E is; on a line before, it is
+## still leaving early.
+func test_esc_or_a_step_on_the_last_line_is_heard_out() -> void:
+	var closed := []
+	var heard := func(_who: String) -> void: closed.append(GameState.questing.heard_out)
+	GameState.dialogue_closed.connect(heard)
+	for left: StringName in [&"ui_cancel", &"menu", &"move_down", &"move_left"]:
+		for lines: Array in [["One.", "Two."], ["One."]]:
+			for turned in lines.size():
+				closed.clear()
+				var box := DialogueBox.new()
+				box.npc = {"id": "nobody", "name": "Nobody", "lines": lines}
+				add_child_autofree(box)
+				for line in turned:
+					box._unhandled_input(_press(&"interact"))
+				box._unhandled_input(_press(left))
+				assert_true(box.is_queued_for_deletion(), "%s on line %d of %d leaves" % [left, turned + 1, lines.size()])
+				assert_eq(closed, [turned == lines.size() - 1], "%s on line %d of %d: heard out only on the last" % [left, turned + 1, lines.size()])
+	GameState.dialogue_closed.disconnect(heard)
+
+
+## PIX-676: what a talk leads to opens from its last line left with Esc or a
+## step as from E (Barker Jory's ring toss, the mayor's ledger).
+func test_a_talk_left_on_its_last_line_leads_on() -> void:
+	var kept: ProgressionState = GameState.progression
+	GameState.progression = ProgressionState.new()
+	GameState.progression.prologue = Prologue.DONE
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	var interaction: Interaction = autofree(Interaction.new())
+	interaction.world = world
+	var opened := func() -> Array:
+		return world.get_children().filter(func(node: Node) -> bool: return (node is RingTossScreen or node is TownHallScreen) and not node.is_queued_for_deletion())
+	for npc: Dictionary in [Npcs.festival_barker(), Npcs.by_id("mayor", [])]:
+		for left: StringName in [&"ui_cancel", &"move_down"]:
+			interaction.talk(npc)
+			var box: DialogueBox = world.get_child(-1)
+			for line in box.npc["lines"].size() - 1:
+				box._unhandled_input(_press(&"interact"))
+			box._unhandled_input(_press(left))
+			var screens: Array = opened.call()
+			assert_eq(screens.size(), 1, "%s on %s's last line opens his screen" % [left, npc["id"]])
+			for screen: Screen in screens:
+				screen.close()
+			await get_tree().process_frame
+	GameState.progression = kept
+
+
 ## PIX-571: a hand-in talk says the giver's thanks, so the plate at its close
 ## doesn't; but the talk that hands Maren the four relics is Liane's story,
 ## and her thanks were then said nowhere. They end the story; left before
