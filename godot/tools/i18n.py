@@ -138,7 +138,8 @@ def from_scripts(out):
         where = name
         for line in open(path, encoding="utf-8"):
             stripped = line.strip()
-            if stripped.startswith("#") or "print(" in line or "push_" in line:
+            # A node's class or name handed to find_children is no player's word.
+            if stripped.startswith("#") or "print(" in line or "push_" in line or "find_children(" in line:
                 continue
             for match in CALLED.finditer(line):
                 out.setdefault(unescape(match.group(1)), where)

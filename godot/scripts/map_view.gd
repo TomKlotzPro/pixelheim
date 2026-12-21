@@ -120,6 +120,9 @@ var rim_woods := {}
 var woods_beside := {}
 var beside_nodes := {}
 var beside_casters := {}
+## The rims' woods' trees among the actors, in rows hidden off the screen
+## (RimWoods, PIX-673); null until the first stands.
+var rim_rows: RimWoods
 var ground: Node2D
 var ground_tint: ShaderMaterial
 ## The same toning for what the wind moves (PIX-223): each tree and wheat
@@ -1308,6 +1311,19 @@ func show_beside(shown: Array) -> void:
 			node.visible = id not in shown
 
 
+## What stands among the actors, each as it was stood: the rims' woods'
+## trees out of their rows (RimWoods), in their order.
+func stood() -> Array[Node]:
+	var out := actors.get_children()
+	var at := out.find(rim_rows) if rim_rows != null else -1
+	if at < 0:
+		return out
+	var all := out.slice(0, at)
+	all.append_array(rim_rows.find_children("*", "Sprite2D", true, false))
+	all.append_array(out.slice(at + 1))
+	return all
+
+
 ## What the field grows on map `map_id`'s rock at `cell` as its file has it
 ## (Scatter.choice), -1 for none.
 static func _field_by_id(map_id: String, cell: Vector2i) -> int:
@@ -1372,10 +1388,17 @@ func _add_wood(piece: Dictionary, cell: Vector2i, beside := "", shade_beside := 
 	if piece.get("tall", false):
 		sprite.set_meta("tall", true)
 	# A rim's wood: no foot of its own where its rock or the map's edge
-	# stands (NightShadowsLayer._foot).
+	# stands (NightShadowsLayer._foot); in its row, hidden off the screen
+	# (RimWoods, PIX-673).
 	if rim:
 		sprite.set_meta("rim", true)
-	actors.add_child(sprite)
+		if rim_rows == null:
+			rim_rows = RimWoods.new()
+			rim_rows.add_to_group("decor")
+			actors.add_child(rim_rows)
+		rim_rows.stand(sprite, cell, not NightShadowsLayer.footless(self, sprite.position, rect.size, piece.get("tall", false)))
+	else:
+		actors.add_child(sprite)
 	if beside != "":
 		(beside_nodes.get_or_add(beside, []) as Array).append(sprite)
 	# The Medieval Age's trees and bushes have no shadow drawn under them;
