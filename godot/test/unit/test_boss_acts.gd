@@ -39,7 +39,7 @@ class StubFx extends WorldFx:
 		if tone == EliteBrain.DRAINED:
 			healed.append(value)
 
-	func float_text(_text: String, _at: Vector2, _tone: Color, _big := false, _who: Node2D = null) -> void:
+	func float_text(_text: String, _at: Vector2, _tone: Color, _big := false, _who: Node2D = null, _rise := -1.0) -> void:
 		pass
 
 	func dust(_at: Vector2, _held := false) -> void:

@@ -503,23 +503,15 @@ func test_every_rim_grows_a_mixed_wood() -> void:
 ## tile past it was a green and autumn wood under the Frostgate's falling
 ## snow. The Frostgate drawn alone stands snowy trees on the ridge just where
 ## the snow lies (PunyTerrain.snows_at), as the ridge's tile turns snowy
-## (test_seam), and from its west edge the snow comes past its pad onto the
-## far ridge as far as the camera looks from inside it, but where the ridge
-## comes down to the Reach, on no line straight more than three rows.
+## (test_seam), and past it only a tree whose foot strays onto it
+## (Woods.whiten; PIX-680's review: whitened wherever a crown could reach
+## the snow, half a cell either side, the pad's woods ended ruled again);
+## from its west edge the snow comes past its pad onto the far ridge as far
+## as the camera looks from inside it, but where the ridge comes down to the
+## Reach, on no line straight more than three rows.
 func test_the_ridge_is_snowy_as_far_as_the_snow_comes() -> void:
 	const LOOKS := 14
-	var map := MapData.load_by_id("frostgate")
-	var root := Node2D.new()
-	add_child_autofree(root)
-	var standing := Node2D.new()
-	root.add_child(standing)
-	var view := MapView.new(map, standing)
-	view.plan(map.spawn)
-	view.build(root)
-	var snowy := {}
-	for trees: Dictionary in [Woods.TALL, Woods.SMALL]:
-		for at: Vector2i in trees[Woods.SNOWY]:
-			snowy[Vector2(at * MapView.TILE)] = true
+	var view := _view("frostgate")
 	var ridge := 0
 	var white_ones := 0
 	for cell: Vector2i in view.rim_woods:
@@ -527,8 +519,10 @@ func test_the_ridge_is_snowy_as_far_as_the_snow_comes() -> void:
 		if not ReachPlane.at(plane).is_empty():
 			continue
 		ridge += 1
-		var white := (view.rim_woods[cell] as Array).any(func(piece: Dictionary) -> bool: return snowy.has((piece["rect"] as Rect2).position))
-		assert_eq(white, PunyTerrain.snows_at(plane), "snowy at %s as far as the snow lies on the ridge" % plane)
+		var pieces: Array = view.rim_woods[cell]
+		var white := _snowy(pieces)
+		var strays := pieces.any(func(piece: Dictionary) -> bool: return _snow_under(plane, piece, false) != null)
+		assert_eq(white, PunyTerrain.snows_at(plane) or strays, "snowy at %s as far as the snow lies on the ridge" % plane)
 		white_ones += int(white)
 	assert_gt(ridge, 100, "its pad stands woods on the ridge")
 	assert_gt(white_ones, ridge * 9 / 10, "most of them snowy (%d of %d)" % [white_ones, ridge])
@@ -547,6 +541,147 @@ func test_the_ridge_is_snowy_as_far_as_the_snow_comes() -> void:
 		longest = maxi(longest, run)
 		reaches.append(reach)
 	assert_lte(longest, 3, "west of the Frostgate the white's edge runs straight %d rows (%s)" % [longest, reaches])
+
+
+## PIX-680's review: whitened wherever a crown could reach the snow, half a
+## cell either side, the deepest of three, the Reach's snowy woods under the
+## Frostgate ended on one row six columns on end. Drawn from the Reach, down
+## each column under the Frostgate the woods are snowy (the look a tree
+## takes there, or a snowy one's foot) as far as one row on one line three
+## columns at the most. A wood's front trees stand Woods.EDGE_DROP into the
+## row under its last and end it there, as a foot up in the row above ends
+## it on that one (with v0.462's snow a snowy wood's foot fell a row past
+## the white's edge, which keeps to three).
+func test_the_reachs_snowy_woods_end_ragged() -> void:
+	var view := _view("overworld")
+	var field := ReachPlane.rect_of("frostgate")
+	var origin := ReachPlane.origin("overworld")
+	var near := Rect2i(field.position.x, field.end.y, field.size.x, PunyTerrain.SNOW_REACH + 3)
+	var reach := {}
+	for x in range(near.position.x, near.end.x):
+		for y in range(near.position.y, near.end.y):
+			if Woods.look_by_id("overworld", Vector2i(x, y) - origin) == Woods.SNOWY:
+				reach[x] = maxi(reach.get(x, 0), y - near.position.y + 1)
+	for woods: Dictionary in [view.woods, view.ridge_woods, view.rim_woods]:
+		for cell: Vector2i in woods:
+			for piece: Dictionary in woods[cell]:
+				var foot := origin + cell + Vector2i((((piece["foot"] as Vector2) - Vector2(0.0, 1.0)) / MapView.TILE).floor())
+				foot.y = mini(foot.y, origin.y + cell.y)
+				# A stray, half in the next column, ends neither.
+				if near.has_point(foot) and foot.x == origin.x + cell.x and _snowy([piece]):
+					reach[foot.x] = maxi(reach.get(foot.x, 0), foot.y - near.position.y + 1)
+	var reaches := ""
+	var run := 0
+	var longest := 0
+	for x in range(near.position.x, near.end.x):
+		run = run + 1 if reaches.ends_with(str(reach.get(x, 0))) else 1
+		longest = maxi(longest, run)
+		reaches += str(reach.get(x, 0))
+	assert_lte(longest, 3, "under the Frostgate the snowy woods end on one row %d columns (%s)" % [longest, reaches])
+
+
+## PIX-680: the last row of a snowy wood stood two of Shade's small snowy
+## pines a cell, all of a height, so the Frostgate's rims ended on a
+## straight band of one tree. Along a snowy wood's foot one of the two is
+## tall in two cells of three, never more than two cells on end without;
+## the green looks keep their two small ones, which their kinds mix.
+func test_a_snowy_woods_foot_is_no_band_of_one_tree() -> void:
+	for y: int in [-50, -1, 0, 47]:
+		var run := 0
+		var longest := 0
+		var talls := 0
+		for x in range(0, 120):
+			var front := Woods.edge_trees(Vector2i(x, y), Woods.SNOWY, 0, Woods.SOUTH)
+			assert_eq(front.size(), 2, "two in front")
+			var tall := front.filter(func(piece: Dictionary) -> bool: return (piece["rect"] as Rect2).size.y > MapView.TILE).size()
+			assert_lte(tall, 1, "one tall at most, at %d,%d" % [x, y])
+			talls += tall
+			run = 0 if tall > 0 else run + 1
+			longest = maxi(longest, run)
+		assert_lte(longest, 2, "row %d: a run of small ones %d cells long" % [y, longest])
+		assert_between(talls, 70, 90, "row %d: a tall one in two cells of three" % y)
+		for x in range(0, 40):
+			for piece: Dictionary in Woods.edge_trees(Vector2i(x, y), "green", 0, Woods.SOUTH):
+				assert_eq((piece["rect"] as Rect2).size.y, float(MapView.TILE), "the green looks' small ones")
+
+
+## PIX-680: under the snow's edge on the Reach a green tree's crown stood in
+## the white (a big round tree by the pass, read as an olive bush on the
+## snow; leafy bushes and an autumn tree at the Frostgate's foot). Drawn from
+## the Reach and from the Frostgate, no green piece of the woods stands on
+## ground under snow, a map's or the ridge's (v0.462 lays it there): a piece
+## that would is Shade's snowy one of its height (Woods.whiten). Its review:
+## still an autumn tree, round ones and a bush stood at the snowy woods'
+## foot, on green ground; a cell off the white, or its picture's middle over
+## it, the woods are pines, their stumps aside (the second review: whitened
+## for its middle alone, an autumn tree on green lawn under the Frostgate's
+## south-east stood a lone snowy pine).
+func test_no_leafy_tree_stands_in_the_snow() -> void:
+	var leafy: Array[String] = []
+	var broadleaf: Array[String] = []
+	var near := 0
+	for map_id: String in ["overworld", "frostgate"]:
+		var view := _view(map_id)
+		var drawn: Array[Dictionary] = [view.woods, view.ridge_woods, view.rim_woods]
+		drawn.append_array(view.woods_beside.values())
+		for woods: Dictionary in drawn:
+			for cell: Vector2i in woods:
+				var plane := ReachPlane.to_plane(map_id, cell)
+				for piece: Dictionary in woods[cell]:
+					if piece["sheet"] != Woods.SHEET or _snowy([piece]):
+						continue
+					near += int(_snow_under(plane + Vector2i.UP * 2, piece) != null)
+					var under: Variant = _snow_under(plane, piece, false)
+					if under != null:
+						leafy.append("%s %s %s on %s" % [map_id, cell, (piece["rect"] as Rect2).position / MapView.TILE, under])
+					var kind := Vector2i((piece["rect"] as Rect2).position) / MapView.TILE
+					var stands := plane + Vector2i((((piece["foot"] as Vector2) - Vector2(0.0, 1.0)) / MapView.TILE).floor())
+					if kind not in Woods.TALL["pine"] and kind not in Woods.SMALL["pine"] and kind not in Woods.STUMPS \
+							and (_snow_under(plane, piece) != null or Woods.BY_THE_SNOW.any(func(step: Vector2i) -> bool: return _white(stands + step))):
+						broadleaf.append("%s %s %s" % [map_id, cell, kind])
+	assert_gt(near, 20, "green woods a little off the snow")
+	assert_eq(leafy, [] as Array[String], "no green piece in the snow")
+	assert_eq(broadleaf, [] as Array[String], "no round or autumn tree nor a bush over it or a cell off it")
+
+
+## `map_id` drawn alone, from its spawn.
+func _view(map_id: String) -> MapView:
+	var root := Node2D.new()
+	add_child_autofree(root)
+	var standing := Node2D.new()
+	root.add_child(standing)
+	var map := MapData.load_by_id(map_id)
+	var view := MapView.new(map, standing)
+	view.plan(map.spawn)
+	view.build(root)
+	return view
+
+
+## Whether one of the woods' `pieces` is Shade's snowy tree or undergrowth.
+static func _snowy(pieces: Array) -> bool:
+	return pieces.any(func(piece: Dictionary) -> bool:
+		var at := Vector2i((piece["rect"] as Rect2).position) / MapView.TILE
+		return piece["sheet"] == Woods.SHEET and (at in Woods.TALL[Woods.SNOWY] or at in Woods.SNOWY_UNDERGROWTH))
+
+
+## The cell of ground under snow (_white) that `piece` of the woods on
+## plane cell `plane` stands on or (`middle`) holds its picture's middle
+## over, or null.
+static func _snow_under(plane: Vector2i, piece: Dictionary, middle := true) -> Variant:
+	var rect: Rect2 = piece["rect"]
+	var foot: Vector2 = piece["foot"]
+	for at: Vector2 in [foot - Vector2(0.0, 1.0), foot - Vector2(0.0, rect.size.y / 2.0)].slice(0, 2 if middle else 1):
+		var under := plane + Vector2i((at / MapView.TILE).floor())
+		if _white(under):
+			return under
+	return null
+
+
+## Whether plane cell `plane` is ground under snow: the Frostgate's, or as
+## far as PunyTerrain.snows_at lays it off it, a map's or the ridge's
+## (PIX-664: KeptGround.ridge_image tones the ridge's under it).
+static func _white(plane: Vector2i) -> bool:
+	return ReachPlane.rect_of("frostgate").has_point(plane) or PunyTerrain.snows_at(plane)
 
 
 ## A map's crowned cells over another map's cell that map, drawn beside it,

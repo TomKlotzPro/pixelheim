@@ -36,7 +36,7 @@ class StubFx extends WorldFx:
 	func float_number(_n: int, _at: Vector2, _tone: Color, _crit := false, _on: Object = null) -> void:
 		pass
 
-	func float_text(text: String, _at: Vector2, _tone: Color, _big := false, _who: Node2D = null) -> void:
+	func float_text(text: String, _at: Vector2, _tone: Color, _big := false, _who: Node2D = null, _rise := -1.0) -> void:
 		words.append(text)
 
 	func dust(_at: Vector2, _held := false) -> void:
