@@ -689,7 +689,17 @@ const SNOW_RAGS: Array[Array] = [[-1, 0, 1], [-1, 1, 0], [0, -1, 1], [0, 1, -1],
 static func snows_on(map_id: String, cell: Vector2i) -> bool:
 	if map_id in SNOWFIELDS or not ReachPlane.holds(map_id):
 		return false
-	var plane := ReachPlane.origin(map_id) + cell
+	return snows_at(ReachPlane.origin(map_id) + cell)
+
+
+## Whether the snow off a snowfield reaches plane cell `plane` (off it), as
+## far as its slow bend and its rags take it; `ridge`: on the ridge round the
+## maps, which only their pads draw (MapView._decor_rims), SNOW_SURE cells
+## and a cell less or more on the rags alone, so the white ends ragged within
+## a pad and the ridge's tile past it meets the green it holds (PIX-663's
+## review: the Frostgate's pad stood snowy woods to its last cell, ruled the
+## screen's height against the tile).
+static func snows_at(plane: Vector2i, ridge := false) -> bool:
 	for field: String in SNOWFIELDS:
 		var rect := ReachPlane.rect_of(field)
 		var away := maxi(maxi(rect.position.x - plane.x, plane.x - rect.end.x + 1), maxi(rect.position.y - plane.y, plane.y - rect.end.y + 1))
@@ -698,6 +708,10 @@ static func snows_on(map_id: String, cell: Vector2i) -> bool:
 		# Along the edge it faces: across a snowfield's north or south edge,
 		# down its east or west.
 		var across := plane.x if plane.x >= rect.position.x and plane.x < rect.end.x else plane.y
+		if ridge:
+			if away <= SNOW_SURE + _ragged(across):
+				return true
+			continue
 		var along := float(across) / SNOW_BENDS
 		var at := floori(along)
 		var t := along - at

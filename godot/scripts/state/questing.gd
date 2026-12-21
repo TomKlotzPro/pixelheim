@@ -99,12 +99,16 @@ func board_floors() -> Array:
 ## A conversation closed: recruits answer (resolveSettler), then the quest
 ## hooks (PIX-125) get their turn through dialogue_closed. A talk left
 ## before its end (`heard` false: Esc, a step away) takes no new quest
-## (PIX-486): the giver's ask is its last line, and still waits.
+## (PIX-486): the giver's ask is its last line, and still waits; nor does it
+## move the story on (PIX-671): the night's step, a letter, Maren's tin.
 func finish_dialogue(npc_id: String, heard := true) -> void:
 	heard_out = heard
-	# On the night of the fire, talking is the night's next step (PIX-152).
+	# On the night of the fire, talking is the night's next step (PIX-152),
+	# heard out: left before (PIX-671: Esc on Maren's first line opened the
+	# dawn, the letter never handed over), the step waits for the next word.
 	if owner.progression.prologue != Prologue.DONE:
-		_prologue_talk(npc_id)
+		if heard:
+			_prologue_talk(npc_id)
 		owner.dialogue_closed.emit(npc_id)
 		return
 	# On the Night of Bells everyone is at their job (PIX-253 step 9): the
@@ -126,11 +130,13 @@ func finish_dialogue(npc_id: String, heard := true) -> void:
 		said = open_tin()
 		if said == "":
 			said = hear_out()
-	# A letter carried to this villager is theirs as the talk ends; then a
-	# piece of the Post's for them (PIX-320).
-	if said == "":
+	# A letter carried to this villager is theirs as their answer ends,
+	# heard out (PIX-671: left early, it stays in the satchel and the next
+	# word is the answer again); then a piece of the Post's for them (PIX-320),
+	# the same way (or Esc on a letter's answer handed one over unsaid).
+	if said == "" and heard:
 		said = deliver(npc_id)
-	if said == "":
+	if said == "" and heard:
 		said = owner.posting.deliver(npc_id)
 	if said != "":
 		owner.dialogue_closed.emit(npc_id)

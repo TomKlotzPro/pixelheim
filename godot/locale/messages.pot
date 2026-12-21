@@ -2385,6 +2385,10 @@ msgid "A day lasts three times longer, and a clock at the top right tells the ho
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A dead tree no longer hides behind a rim tree, and dead trees on rock still cast their shadow in a lightning flash"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A deep piece can still be forged and masterworked: the deep's bonus is kept apart from the forge's, and pieces from before are mended once as your save loads"
 msgstr ""
 
@@ -2758,6 +2762,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A stairwell in each room goes down to the cave, and going into the dark is a choice: the stair asks first"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A story talk left early with Esc or a step moves nothing on: in the Night of Ash, Maren, Sela and Bram stay where they were and the next E tells it again, letters and keepsakes are handed over only once their answer is heard, and the Hollow Captain's and Morvax's last words can't be left"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -3893,6 +3901,10 @@ msgid "Every Point Counts"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every Rim"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every Voice"
 msgstr ""
 
@@ -3962,6 +3974,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Every region's foes have a trick now: yetis and mammoths charge down a marked lane, wyverns and imps swoop onto a marked ring, trolls mend unless you keep hitting, and frost wolves, diggers, cutthroats, guards and shades bring tricks of their kind"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Every rock rim, the ground drawn past a map's edge and the far ridge grow mixed woods, two trees to a cell with broken edges, instead of a ruled grid of one pine, on all nine maps with rock"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4638,6 +4654,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Hear Me Out"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Heard Out"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8082,6 +8102,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The frost on Liane's stair reads as frost: cold blue rime and crystals thinning out across the floor, with a glint now and then"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The fully charted world map names every door, the Blackiron Shafts included, with no name lying over another region's ground: a map's own name gives way first, and a long name may stack on two or three lines"
 msgstr ""
 
 #: assets/data/changelog.json
