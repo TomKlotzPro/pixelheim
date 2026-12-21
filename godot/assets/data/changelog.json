@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.461.0",
+      "date": "2026-12-21",
+      "codename": "Wider World",
+      "notes": [
+        "The world map's page is larger, so the fully charted Reach names the Whispering Forest on its own ground too, and its key reads clearly on the dark",
+        "Behind the scenes: the nightly hunt for flaky flows runs in shares again and finishes every night"
+      ]
+    },
+    {
       "version": "0.460.0",
       "date": "2026-12-21",
       "codename": "Gold and Burden",

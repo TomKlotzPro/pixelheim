@@ -250,8 +250,8 @@ func test_every_map_found_is_a_page_and_each_is_drawn() -> void:
 		var painting: Control = screen.painting
 		assert_eq(painting.map.id, page, "the page turned to is the one drawn")
 		assert_eq(screen.title.text, Catalog.place_name(page), "and named")
-		assert_eq(painting.custom_minimum_size, Vector2(painting.cells * painting.tile_px), "%s drawn whole" % page)
-		assert_between(painting.tile_px, 3 if page == Atlas.REACH else 7, Atlas.MAX_TILE, "%s at a size to read" % page)
+		assert_eq(painting.custom_minimum_size, Vector2(MapGround.page_px(painting.cells, painting.tile_px)), "%s drawn whole" % page)
+		assert_between(painting.tile_px, 3.0 if page == Atlas.REACH else 7.0, float(Atlas.MAX_TILE), "%s at a size to read" % page)
 		assert_false(painting._ground.is_empty(), "%s: what's been seen of it drawn" % page)
 		drawn[page] = true
 		_key(screen, KEY_D)
@@ -349,7 +349,7 @@ func _whole(screen: MapScreen) -> bool:
 	var ends := false
 	for entry: Dictionary in screen.cards:
 		ends = ends or is_equal_approx(entry["card"].position.y + entry["card"].size.y, foot)
-	return starts and ends and screen.scroll.size.y <= MapScreen.LIST_BOX.y
+	return starts and ends and screen.scroll.size.y <= screen.room.size.y
 
 
 ## PIX-590: with nothing charted, in French, the list ended through « Pas
@@ -366,7 +366,7 @@ func test_the_list_starts_and_ends_on_whole_rows() -> void:
 		var screen: MapScreen = _open("town")[0]
 		await wait_process_frames(3)
 		assert_true(_whole(screen), "as it opens")
-		assert_gt(screen.scroll.size.y, MapScreen.LIST_BOX.y - 120.0, "and the room is used")
+		assert_gt(screen.scroll.size.y, screen.room.size.y - 120.0, "and the room is used")
 		var seen := {}
 		for key: Key in [KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_S, KEY_W, KEY_W, KEY_W]:
 			_key(screen, key)
@@ -424,7 +424,7 @@ func test_the_reach_is_painted_from_its_ground_and_its_names_are_clear() -> void
 		var screen: Node = opened[0]
 		var painting: Control = screen.painting
 		var paper: Image = painting._paper.get_image()
-		assert_eq(paper.get_size(), Vector2i(painting.cells * painting.tile_px), "the page painted whole")
+		assert_eq(paper.get_size(), MapGround.page_px(painting.cells, painting.tile_px), "the page painted whole")
 		var tone := {}
 		for cell: Vector2i in painting._ground:
 			var tile: String = painting._ground[cell]
@@ -448,24 +448,22 @@ func test_the_reach_is_painted_from_its_ground_and_its_names_are_clear() -> void
 	Text.apply("en")
 
 
-## The region names the Reach's page may still leave off where the hero
-## stands (PIX-403): a name goes on its own ground or not at all, never over
-## another region's (PIX-670), and the maps' own names yield to the ways'
-## and the wild regions'. At 3 px a cell (MAP_BOX) the forest is 96 px
-## across, between the village's block and the Deepwood's ground 104 px
-## apart, and its name's longest word at the house's 20 px is 105
-## (« Whispering ») or 110 (« murmurante »), so it has no room charted; from
-## the Ashenreach's middle the hero's mark and Pixelheim Gate's tag lie over
-## the marsh; the Blackiron's strip holds the Shafts' door's name and the
-## Miners' Camp, not the valley's too, and in French the Frostgate's holds
-## « La Grotte de glace », not the pass's (charted, from the Blackiron's
-## camp, the English pass's name gives way to « The Ice Cave » too: the test
-## below puts the hero mid-map, so it never sees that). Tom's call: a larger page
-## (PIX-403's "larger scale") would name them all.
-const CROWDED := [
-	"The Whispering Forest", "The Sunken Marsh", "The Blackiron Valley",
-	"La Forêt murmurante", "Le Marais englouti", "La vallée de Fernoir", "Le col de la Porte-Givre",
-]
+## The region names the Reach's page may still leave off, by the map the
+## hero stands on (PIX-403): a name goes on its own ground or not at all,
+## never over another region's (PIX-670), and the maps' own names yield to
+## the ways' and the wild regions'. PIX-670, Tom's call, a larger page: at
+## 3 px a cell the forest's room between the village's block and the
+## Deepwood's ground was 104 px, and its name's longest word at the house's
+## 20 px is 105 (« Whispering ») or 110 (« murmurante »); at 3.7 (MAP_BOX)
+## it is 127, and the marsh, the valley and the French pass are named too.
+## Still off: the forest from the Ashenreach itself, where the hero's mark
+## and Pixelheim Gate's tag lie in its room, and the English valley's own
+## name from the Blackiron, whose strip holds the Shafts' door's name and
+## the Miners' Camp.
+const CROWDED := {
+	"overworld": ["The Whispering Forest", "La Forêt murmurante"],
+	"blackiron": ["The Blackiron Valley"],
+}
 
 
 ## PIX-403: every region's name on the Reach's page is placed wherever on
@@ -494,7 +492,7 @@ func test_every_region_is_named_wherever_the_hero_stands() -> void:
 			var maps := {}
 			for named: Dictionary in Atlas.page_labels(painting._on_page(), GameState.world.discovered):
 				maps[named["text"]] = maps.get(named["text"], []) + [painting._sheet_box(Vector2i(named["at"].floor()))]
-				if not named["way"] and not named["text"] in CROWDED:
+				if not named["way"] and not named["text"] in CROWDED.get(id, []):
 					assert_has(placed, named["text"], "%s, the hero in %s: %s named" % [lang, id, named["text"]])
 			# Each name mostly over the map it names, never on the next one's
 			# ground (« Le col de la Porte-Givre » on Greyhold's grass).
@@ -516,8 +514,8 @@ func test_every_region_is_named_wherever_the_hero_stands() -> void:
 ## map - on every page, walked or charted, from the village and from the
 ## Reach, in English and in French. From the village the Reach's page names
 ## the Ashenreach's regions (theirs alone counted: the maps' names passed a
-## page naming none), charted the marsh; from the Reach the hero's mark and
-## the chosen waypoint's tag lie over the marsh and the forest (CROWDED).
+## page naming none), charted the marsh; from the Ashenreach the hero's
+## mark and the chosen waypoint's tag lie over the forest (CROWDED).
 ## PIX-670: « The Ash Fields » hung a third over the Blackiron Valley, by
 ## the 'mostly' rule: no plate lies over another region's ground, a cell of
 ## it.
@@ -615,12 +613,12 @@ func test_every_way_name_lies_by_its_own_door() -> void:
 ## Blackiron Shafts » (« Les puits de Fernoir ») unnamed: « The Blackiron
 ## Valley » lay over its door. Charted, in English and in French, opened from
 ## the village and from each of the Reach's maps, the page names every
-## way's door and every wild region but CROWDED's (the forest, which has no
-## room on its own ground at 3 px a cell, and the marsh under the hero and
-## the gate's tag from the Ashenreach), each over no other region's ground;
-## from the village, the Shafts, the ash and the marsh. Only from Saltmere
-## in French do the Hamlet's long tag and its ring leave « La Grotte
-## marine » no room nearer its door than them, as before.
+## way's door and every wild region but CROWDED's (the forest from the
+## Ashenreach, under the hero and the gate's tag), each over no other
+## region's ground; from the village, the Shafts, the ash, the marsh and the
+## forest (PIX-670, the page larger: at 3 px a cell the forest had no room,
+## and from Saltmere in French the Hamlet's tag left « La Grotte marine »
+## none nearer its door).
 func test_the_charted_reach_names_its_doors_and_regions() -> void:
 	Atlas.walk_all(GameState.world.discovered)
 	var starts: Array = ["town"] + Atlas.sheets("overworld", GameState.world.discovered, "overworld").map(func(sheet: Dictionary) -> String: return sheet["id"])
@@ -634,8 +632,8 @@ func test_the_charted_reach_names_its_doors_and_regions() -> void:
 			var painting := screen.painting
 			var names := painting.names()
 			for label: Dictionary in Atlas.page_labels(painting._on_page(), GameState.world.discovered):
-				var crowded: bool = label["text"] in CROWDED or not (label["way"] or label.has("within"))
-				if not crowded and not (lang == "fr" and from == "saltmere" and label["text"] == "La Grotte marine"):
+				var crowded: bool = label["text"] in CROWDED.get(from, []) or not (label["way"] or label.has("within"))
+				if not crowded:
 					assert_has(names, label["text"], "%s, from %s" % [lang, from])
 			var wild := {}
 			var ground := _grounds(painting, wild)
@@ -647,12 +645,111 @@ func test_the_charted_reach_names_its_doors_and_regions() -> void:
 					# PIX-670's review: a word a line is a wild region's alone.
 					assert_true(wild.has(text) or painting._labels[i]["lines"].size() < 3, "%s, from %s: %s on two lines at most" % [lang, from, text])
 			if from == "town":
-				for region: String in ["shafts", "ash", "marsh"]:
+				for region: String in ["shafts", "ash", "marsh", "forest"]:
 					var name := Catalog.place_name(region) if region == "shafts" else Atlas.region_title(region)
 					assert_has(names, name, "%s, from the village" % lang)
 			screen.close()
 			await wait_process_frames(1)
 	Text.apply("en")
+
+
+## PIX-670: every W or S worked the page's ground, its ridge and the names
+## it writes out anew, on the web 60-80 ms a press on the charted Reach's
+## page from the Blackiron Valley. A choice on the page shown
+## keeps its ground and the names it writes, and places them round the new
+## tag: after every press down the list, charted, from the village and from
+## the Ashenreach, the ground is the one painted and every plate stands
+## clear of every mark, the tag's too; a page turned works its own out.
+func test_a_choice_keeps_the_ground_and_the_names_clear_of_the_tag() -> void:
+	Atlas.walk_all(GameState.world.discovered)
+	var turned := 0
+	for from: String in ["town", "overworld"]:
+		var screen: MapScreen = _open(from)[0]
+		var painting := screen.painting
+		for press in screen.usable.size():
+			var ground := painting._ground
+			var page := screen.page
+			_key(screen, KEY_S)
+			if screen.page != page:
+				turned += 1
+				assert_false(is_same(painting._ground, ground), "from %s, %s's page its own ground" % [from, screen.page])
+				continue
+			assert_true(is_same(painting._ground, ground), "from %s, %s chosen: the ground kept" % [from, screen.destination_id()])
+			var marks := painting.mark_boxes()
+			var plates := painting.label_boxes()
+			for i in plates.size():
+				for mark: Rect2 in marks:
+					assert_false(plates[i].intersects(mark), "from %s, %s chosen: %s clear of the mark at %s" % [from, screen.destination_id(), painting._labels[i]["text"], mark.get_center()])
+		screen.close()
+		await wait_process_frames(1)
+	assert_gt(turned, 0, "a choice on another page turned it")
+
+
+## PIX-670: the whole Reach drawn as tall as the room leaves the legend no
+## room under the frame. Its review: under the waypoints, a busy legend's
+## rows took the list's, three cards left on the Reach's page in French. It
+## stands in the title's row past the pager there, clear of the title, the
+## pager and the frame, and under the frame on the village's page, over the
+## keys; never on the list, which keeps its cards whole and WHOLE_CARDS of
+## them at least (French's, two to four lines each at 208 px; six in
+## English). In English and in French, charted, opened from the village and
+## from the Ashenreach with a grudge, the week's legend and a quest to mark.
+const WHOLE_CARDS := 4
+
+
+func test_the_legend_stands_where_the_page_leaves_it_room() -> void:
+	Atlas.walk_all(GameState.world.discovered)
+	var grudges := GameState.world.grudges.duplicate(true)
+	var fall := GameState.world.legend.duplicate()
+	GameState.world.legend = {"fell": -1, "slain": "old_biscuit", "next": "old_biscuit"}
+	GameState.world.grudges = [{"spawn": "forest_1", "kind": "goblin", "name": "Nigel", "gold": 20}]
+	# Where it stands, not where it rises from (UiStyle.enter).
+	var motion: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	for lang: String in ["en", "fr"]:
+		Text.apply(lang)
+		for from: String in ["town", "overworld"]:
+			var world := StandIn.new()
+			world.map = MapData.load_by_id(from)
+			add_child(world)
+			_worlds.append(world)
+			var bram := Giver.new()
+			bram.data = {"id": "villager_bram"}
+			bram.position = Vector2(20, 30) * 16.0
+			world.add_child(bram)
+			var screen := _open_on(world)
+			for turn in 2:
+				await wait_process_frames(3)
+				var at := "%s, from %s, %s's page" % [lang, from, screen.page]
+				var key: Rect2 = screen.legend.get_global_rect()
+				if screen.page == Atlas.REACH:
+					assert_eq(screen.legend.get_parent().get_parent(), screen.band, at)
+					assert_false(key.intersects(screen.title.get_global_rect()) or key.intersects(screen.pager.get_global_rect()), "%s: the legend clear of the title" % at)
+					assert_true(key.position.y >= 0.0 and key.end.y <= MapScreen.PAGE_AT.y, "%s: and over the frame, %s" % [at, key])
+				else:
+					assert_eq(screen.legend.get_parent().get_parent(), screen.page_column, at)
+					# No lower than the frame at its tallest, the keys a gap under it.
+					assert_lte(key.end.y, MapScreen.PAGE_AT.y + MapScreen.MAP_BOX.y + 2 * UiStyle.INSET, "%s: the legend over the keys" % at)
+				var rows := {}
+				for entry: Control in screen.legend.get_children():
+					rows[entry.position.y] = true
+				# Counted as laid out, a mark a row at the narrowest.
+				assert_eq(screen._rows(screen.legend.size.x), rows.size(), "%s: its rows as counted" % at)
+				assert_eq(screen._rows(1.0), screen.legend.get_child_count(), "%s: a mark a row" % at)
+				assert_false(key.intersects(screen.room.get_global_rect()), "%s: the legend clear of the list" % at)
+				assert_true(_whole(screen), "%s: the list's cards whole" % at)
+				var top := float(screen.scroll.scroll_vertical)
+				var shown := screen.cards.filter(func(entry: Dictionary) -> bool: return entry["card"].position.y >= top and entry["card"].position.y + entry["card"].size.y <= top + screen.scroll.size.y)
+				assert_gte(shown.size(), WHOLE_CARDS, "%s: cards in the list" % at)
+				if screen.page == Atlas.REACH and from == "overworld":
+					assert_gt(screen.legend.get_child_count(), 4, "%s: a busy legend" % at)
+				_key(screen, KEY_A)
+			screen.close()
+			await wait_process_frames(1)
+	Text.apply("en")
+	GameState.settings.reduce_motion = motion
+	GameState.world.grudges = grudges
+	GameState.world.legend = fall
 
 
 ## Each region name `painting`'s page may write -> the page's cells of its
@@ -681,7 +778,7 @@ func _grounds(painting: MapScreen.Painting, wild: Dictionary) -> Dictionary:
 
 ## The names in `ground` (_grounds) other than `text` with a cell under
 ## `plate` (px), sorted.
-func _others_under(plate: Rect2, text: String, ground: Dictionary, px: int) -> Array:
+func _others_under(plate: Rect2, text: String, ground: Dictionary, px: float) -> Array:
 	var out := []
 	for y in range(floori(plate.position.y / px), ceili(plate.end.y / px)):
 		for x in range(floori(plate.position.x / px), ceili(plate.end.x / px)):
@@ -733,12 +830,14 @@ func test_the_page_tones_each_region_as_the_world_does() -> void:
 
 
 ## The mean colour of page cell `cell` on the painted page.
-func _mean(paper: Image, cell: Vector2i, px: int) -> Color:
+func _mean(paper: Image, cell: Vector2i, px: float) -> Color:
+	var at := MapGround.page_px(cell, px)
+	var size := MapGround.page_px(cell + Vector2i.ONE, px) - at
 	var sum := Color(0, 0, 0, 0)
-	for y in px:
-		for x in px:
-			sum += paper.get_pixelv(cell * px + Vector2i(x, y))
-	return sum / float(px * px)
+	for y in size.y:
+		for x in size.x:
+			sum += paper.get_pixelv(at + Vector2i(x, y))
+	return sum / float(size.x * size.y)
 
 
 ## PIX-571: the legend's mark for Old Hessa names her shrine ("Forgetting"

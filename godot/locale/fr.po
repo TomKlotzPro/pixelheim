@@ -3133,6 +3133,10 @@ msgid "Behind the scenes: the map's gates, props and patches of ground are now d
 msgstr "En coulisses : les portes, le décor et les parcelles de terrain sont désormais dessinés par des couches à part, premier pas pour découper le plus gros fichier du jeu ; chaque carte reste exactement la même"
 
 #: assets/data/changelog.json
+msgid "Behind the scenes: the nightly hunt for flaky flows runs in shares again and finishes every night"
+msgstr "Dans les coulisses : la chasse nocturne aux scénarios instables tourne de nouveau en plusieurs parts et finit chaque nuit"
+
+#: assets/data/changelog.json
 msgid "Behind the scenes: the test runs can now field a real hero of any class and level, fight each region's own foes for their own loot, see the biggest bosses through, and close without leaving anything behind; one long-fight error with an elite's summoned wolf is gone too"
 msgstr "En coulisses : les essais peuvent désormais aligner un vrai héros de n'importe quelle classe et de n'importe quel niveau, affronter les monstres de chaque région pour leur propre butin, venir à bout des plus grands boss et se fermer sans rien laisser traîner ; une erreur dans les longs combats contre le loup invoqué d'un élite a aussi disparu"
 
@@ -8869,6 +8873,10 @@ msgid "The world map writes each region's name over its own ground, or leaves it
 msgstr "La carte du monde écrit le nom de chaque région sur son propre sol, ou ne l'écrit pas : le Marais englouti est de nouveau à l'ouest du village, et les Champs de Cendres au nord"
 
 #: assets/data/changelog.json
+msgid "The world map's page is larger, so the fully charted Reach names the Whispering Forest on its own ground too, and its key reads clearly on the dark"
+msgstr "La page de la carte du monde est plus grande, et la Marche des Cendres entièrement relevée nomme elle aussi la Forêt murmurante sur son propre sol ; sa légende se lit nettement sur le fond sombre"
+
+#: assets/data/changelog.json
 msgid "The world now darkens with the hour instead of under a veil: gold dawns, orange dusks and blue nights, and lamps, lit windows, torches, camp fires and hearths truly light the dark around them"
 msgstr "Le monde s'assombrit désormais avec l'heure au lieu de passer sous un voile : aubes dorées, crépuscules orangés et nuits bleues, et lampes, fenêtres éclairées, torches, feux de camp et âtres éclairent vraiment l'obscurité autour d'eux"
 
@@ -9351,6 +9359,10 @@ msgstr "Lignes entières"
 #: assets/data/changelog.json
 msgid "Whole Tents"
 msgstr "Tentes entières"
+
+#: assets/data/changelog.json
+msgid "Wider World"
+msgstr "Le monde plus grand"
 
 #: assets/data/changelog.json
 msgid "Wild Woods"

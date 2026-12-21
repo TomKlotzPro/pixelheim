@@ -137,7 +137,7 @@ static func _tag_x(x: float, tag: Vector2, bounds: Vector2) -> float:
 
 ## Where a marker stands for `cell` on a page of `px` pixels a tile: its
 ## cell's middle.
-static func mark_at(cell: Vector2i, px: int) -> Vector2:
+static func mark_at(cell: Vector2i, px: float) -> Vector2:
 	return Vector2(cell) * px + Vector2.ONE * px / 2.0
 
 

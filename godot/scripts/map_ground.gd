@@ -41,10 +41,13 @@ static var _sheet: Image
 ## everywhere else; each cell `dim` of the way to the night (the lookout's
 ## panorama), in plain colour values as its flat colours were: a see-through
 ## night over the page reads far lighter on the desktop's linear canvas.
-static func paint(cells: Vector2i, px: int, ground: Dictionary, regions: Dictionary, dim := 0.0) -> Image:
-	var image := Image.create_empty(maxi(1, cells.x * px), maxi(1, cells.y * px), false, Image.FORMAT_RGBA8)
+## A cell covers the whole pixels from floor(cell * px) to the next's, so a
+## page at 3.7 px a cell (Atlas.tile_px) is crisp, its cells 3 and 4 wide.
+static func paint(cells: Vector2i, px: float, ground: Dictionary, regions: Dictionary, dim := 0.0) -> Image:
+	var size := page_px(cells, px)
+	var image := Image.create_empty(maxi(1, size.x), maxi(1, size.y), false, Image.FORMAT_RGBA8)
 	image.fill(UiStyle.NIGHT)
-	var whole := Rect2i(0, 0, px, px)
+	var side := ceili(px)
 	# tile -> region -> its VARIANTS swatches, so a cell costs no key of its own.
 	var cut := {}
 	for cell: Vector2i in ground:
@@ -53,10 +56,17 @@ static func paint(cells: Vector2i, px: int, ground: Dictionary, regions: Diction
 		var in_region: Dictionary = cut.get_or_add(tile, {})
 		if not in_region.has(region):
 			var tone := tone_of(tile, region)
-			in_region[region] = range(VARIANTS).map(func(variant: int) -> Image: return swatch(tile, px, variant, dim, tone))
-		image.blit_rect(in_region[region][absi(hash(cell)) % VARIANTS], whole, cell * px)
+			in_region[region] = range(VARIANTS).map(func(variant: int) -> Image: return swatch(tile, side, variant, dim, tone))
+		var at := page_px(cell, px)
+		image.blit_rect(in_region[region][absi(hash(cell)) % VARIANTS], Rect2i(Vector2i.ZERO, page_px(cell + Vector2i.ONE, px) - at), at)
 	_sheet = null
 	return image
+
+
+## Where page cell `cell`'s first whole pixel is at `px` pixels a cell, and
+## how big a page `cell` cells across is.
+static func page_px(cell: Vector2i, px: float) -> Vector2i:
+	return Vector2i((Vector2(cell) * px).floor())
 
 
 ## The tone `tile` takes in `region` (a PunyTerrain.TINTS key, "" for
