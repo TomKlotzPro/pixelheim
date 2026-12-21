@@ -287,13 +287,42 @@ vec2 tone_read(vec2 at) {
 	return px + 0.5 + bend * 2.0 * EDGE_WANDER * CELL + jitter * 2.0 * EDGE_SEAM - map_origin - mask_origin;
 }
 
+// The snow frays into the ground beside it (PIX-664): where the cell read and
+// one a quick noise away (SNOW_FRAY cells at most, its bends SNOW_FRAYS
+// apart) are one under snow and one not, the pixel takes the other's. Its
+// edge comes off a cell's steps and wanders in and out of them: a step of
+// the snow's walk (PunyTerrain.snow_mask) a cell long stood as a straight
+// side, snow and ash meeting in squares under the Frostgate. Not along a
+// road (the pass's stone, the mountain road's trodden way: PunyTerrain
+// .REGION_PATHS), whose bank keeps its own clean line (snow_road).
+const float SNOW_FRAY = 0.45;
+const float SNOW_FRAYS = 0.7;
+const vec3 STONE_TINT = vec3(0.56, 0.56, 0.58);
+const vec3 TRODDEN_TINT = vec3(0.62, 0.52, 0.4);
+
+bool snow_tone(vec4 tone) {
+	return tone.a > 0.9 && dot(tone.rgb, vec3(0.299, 0.587, 0.114)) > 0.7;
+}
+
+bool road_tone(vec4 tone) {
+	return tone.a > 0.9 && min(distance(tone.rgb, STONE_TINT), distance(tone.rgb, TRODDEN_TINT)) < 0.03;
+}
+
+vec2 snow_frayed(vec2 read, vec2 at) {
+	vec2 cells = floor(at) / CELL;
+	vec2 fray = (vec2(value_noise(cells / SNOW_FRAYS + 23.1), value_noise(cells / SNOW_FRAYS + 5.3)) - 0.5) * 2.0 * SNOW_FRAY * CELL;
+	vec4 here = texture(tint_map, (floor(read / CELL) + 0.5) * CELL / map_pixels);
+	vec4 there = texture(tint_map, (floor((read + fray) / CELL) + 0.5) * CELL / map_pixels);
+	return snow_tone(here) != snow_tone(there) && !road_tone(here) && !road_tone(there) ? read + fray : read;
+}
+
 // The tone over the art pixel at `at`: the mask's texel (hue, and the kind
 // in its alpha) of the one cell it's read from, where a slow noise bends the
-// grid and the pixel's Bayer step jitters it by up to EDGE_SEAM pixels.
-// Where a country road meets open ground, the road's own shape decides
-// which (PIX-404, road_toned).
+// grid and the pixel's Bayer step jitters it by up to EDGE_SEAM pixels, the
+// snow's edge frayed (snow_frayed). Where a country road meets open ground,
+// the road's own shape decides which (PIX-404, road_toned).
 vec4 region_tone(vec2 at) {
-	vec2 read = tone_read(at);
+	vec2 read = snow_frayed(tone_read(at), at);
 	vec2 texel = road_toned(floor(read / CELL) + 0.5, read + mask_origin);
 	return texture(tint_map, texel * CELL / map_pixels);
 }
