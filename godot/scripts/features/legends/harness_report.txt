@@ -1,4 +1,6 @@
-# The bounty board's local legends, their report field (PIX-641): `field |
-# says`, as the core's (scripts/harness_report.txt), which it joins after
-# its head, by name; its function is `field_legend(report)` in feature.gd.
+# The bounty board's local legends, their report fields (PIX-641, PIX-678):
+# `field | says`, as the core's (scripts/harness_report.txt), which it joins
+# after its head, by name; their functions are `field_<field>(report)` in
+# feature.gd.
 legend | with --legend or topple: wanted:id (or none) and week:N, then fell:week:slain:next once one fell and got:item:count (a trophy) or got:item:rarity:quirk (a piece) for what it paid, stands:name:lvN:elite:named for it standing on the map under its name, deed:name when the hero's latest deed is it, notice:... the bounty board's card while open, and marked when the open map marks its home: wanted:old_biscuit week:1 stands:Old Biscuit:lv6:elite:named (PIX-641)
+outline | the week's legend's pack standing on the map, each as name:its outline, gold (its lair's on the map, UiStyle.GOLD) or - for none, then :hunting for one in a fight: Duchess:gold,Dire Wolf:-,Goblin:- (PIX-678)

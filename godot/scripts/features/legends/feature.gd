@@ -4,7 +4,8 @@ extends Feature
 ## sets the last fall (or none) before the first map, `topple` fells the
 ## week's legend where it stands; the report's legend= says who is wanted
 ## in which week, who stands on the map, the fall saved, what it paid, and
-## what the board and the map show of it. The rules are Legends'
+## what the board and the map show of it; outline= how its pack is drawn
+## (PIX-678: the legend in its lair's gold). The rules are Legends'
 ## (scripts/state/legends.gd), settled by Spoils and dressed by Foes; its
 ## flows are in tools/flows.d/legends.txt.
 
@@ -67,3 +68,20 @@ func field_legend(report: HarnessReport) -> String:
 				var keyed := map.legend.get_children().any(func(entry: Node) -> bool: return (entry.get_child(1) as Label).text == wanted["name"])
 				said.append("marked:%s" % wanted["name"] if keyed else "marked")
 	return " ".join(said)
+
+
+## The legend's pack standing, each by its outline (PIX-678): the legend's
+## gold, its pack mates' none; and each on the hunt, in a fight.
+func field_outline(report: HarnessReport) -> String:
+	var pack := ""
+	for mob: Enemy in report.world.get_tree().get_nodes_in_group("mobs"):
+		if mob.fighter.has("legend") and not mob.dying:
+			pack = mob.spawn_id
+	if pack == "":
+		return ""
+	var said: PackedStringArray = []
+	for mob: Enemy in report.world.get_tree().get_nodes_in_group("mobs"):
+		if mob.spawn_id == pack and not mob.dying:
+			var outline: Color = (mob.sprite.material as ShaderMaterial).get_shader_parameter("outline")
+			said.append("%s:%s%s" % [mob.fighter["name"], "gold" if outline == UiStyle.GOLD else "-", ":hunting" if mob.hunting else ""])
+	return ",".join(said)

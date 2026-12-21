@@ -82,11 +82,13 @@ static func heavy(lost: int, max_hp: int) -> bool:
 	return lost >= HEAVY * max_hp
 
 
-## A fighter's own copy of the flash-and-dissolve material.
-static func fighter_material(keep := 0.0) -> ShaderMaterial:
+## A fighter's own copy of the flash-and-dissolve material, outlined in
+## `outline` (the week's legend's gold, PIX-678) or not at all.
+static func fighter_material(keep := 0.0, outline := Color.TRANSPARENT) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = FIGHTER_SHADER
 	material.set_shader_parameter("keep", keep)
+	material.set_shader_parameter("outline", outline)
 	return material
 
 

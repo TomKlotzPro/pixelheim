@@ -107,7 +107,7 @@ func test_a_lamps_post_is_never_rimmed() -> void:
 ## A way out's stair wears the fighters' shader to rise, but is a floor.
 func test_a_rising_stair_is_never_rimmed() -> void:
 	assert_string_contains(FileAccess.get_file_as_string("res://scripts/stair_rise.gd"), "_stair.material.set_shader_parameter(\"relief_rimmed\", false)")
-	assert_string_contains(FileAccess.get_file_as_string("res://shaders/fighter.gdshader"), "rim_open = relief_rimmed ? RIM_OPEN(0) : vec4(0.0);")
+	assert_string_contains(FileAccess.get_file_as_string("res://shaders/fighter.gdshader"), "rim_open = relief_rimmed && !past ? RIM_OPEN(0) : vec4(0.0);")
 
 
 ## The rank-up's hero stands on a layer no night dims, in its class's light:
