@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.457.0",
+      "date": "2026-12-21",
+      "codename": "Every Rim",
+      "notes": [
+        "Every rock rim, the ground drawn past a map's edge and the far ridge grow mixed woods, two trees to a cell with broken edges, instead of a ruled grid of one pine, on all nine maps with rock",
+        "A dead tree no longer hides behind a rim tree, and dead trees on rock still cast their shadow in a lightning flash"
+      ]
+    },
+    {
       "version": "0.456.0",
       "date": "2026-12-21",
       "codename": "Heard Out",
