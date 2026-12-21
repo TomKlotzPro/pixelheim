@@ -58,6 +58,9 @@ var world: World
 ## Mirrors GameState.hero.hp, the web hero's real health (PIX-126).
 var hp := 0
 var facing := Vector2.DOWN
+## Walking slower under a pack past what they can carry (PIX-679), as the
+## walk last found it (Skills.load_pace).
+var overloaded := false
 var attack_ready := true
 var rest_clock := 0.0
 var attacking := false
@@ -251,6 +254,13 @@ func _physics_process(delta: float) -> void:
 	# Wren's riders taught the hero to travel light (PIX-157).
 	var pace := SPEED * (1.0 + GameState.holdings.walk_bonus())
 	pace *= 1.0 + float(HeroRules.passives(GameState.hero, GameState.pack)["moveSpeed"])
+	# A pack past what they can carry (PIX-679), told as it takes hold.
+	var load := Skills.load_pace(GameState.hero, GameState.pack)
+	pace *= load
+	if (load < 1.0) != overloaded:
+		overloaded = load < 1.0
+		if overloaded:
+			world.messages.log_now(Text.t("Too heavy: slower"), func() -> bool: return overloaded)
 	velocity = input * pace
 	var from := global_position
 	_slide(_inside(input.normalized()))

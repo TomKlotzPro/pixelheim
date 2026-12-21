@@ -22365,6 +22365,10 @@ msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr ""
 
 #: scripts/player.gd
+msgid "Too heavy: slower"
+msgstr ""
+
+#: scripts/player.gd
 msgid "You're already at full health."
 msgstr ""
 
@@ -23225,11 +23229,7 @@ msgid "Armor"
 msgstr ""
 
 #: scripts/stat_block.gd
-msgid "Overloaded: chests stay shut"
-msgstr ""
-
-#: scripts/stat_block.gd
-msgid "Too heavy: a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
+msgid "Too heavy: you walk slower, and a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
 msgstr ""
 
 #: scripts/stat_block.gd
