@@ -371,7 +371,8 @@ saves | saves | open=saves_screen | save screen
 # in English and French (PIX-471: it was four lines over the village).
 talk | --map town talk --keys e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+\)\. | town story
 # A conversation left with Esc, a real key press (PIX-131).
-leave | --map town talk --keys e,esc | open=none | town story
+# Esc on the last line counts as heard (PIX-676): Maren's letters are taken and the story moves on.
+leave | --map town talk --keys e,esc | open=none letters=4 next=ask_sela | town story
 # Nothing bought or taken by accident (PIX-486). E pressed on past the end
 # of Vex's talk (three lines, the quest taken) opens no counter and buys no
 # potion; after a pause it opens it with no row chosen, the next only
@@ -486,6 +487,9 @@ board | --map town --at 37,22 --keys w,e | open=town_hall_screen | town quest sc
 # The mayor's talk left on its first line, with Esc or a step away, opens
 # no ledger: only one heard to its end does (PIX-665).
 mayor-left | --map town_hall talk --keys esc,wait | open=none | town rooms screen
+# Left on its last line, with Esc or a step, it is heard out (PIX-676).
+mayor-last | --map town_hall talk --keys e,e,esc,wait | open=town_hall_screen | town rooms screen
+mayor-last-walked | --map town_hall talk --keys e,e,s,wait | open=town_hall_screen | town rooms screen
 mayor-walked | --map town_hall talk --keys s,wait | open=none | town rooms screen
 # The ledgers open on their tables (PIX-338): the village's on the hall's
 # table opens as the mayor's word does, Mirelle's on her counting table by
@@ -544,6 +548,10 @@ ash-sela-walked | --map town --prologue 4 --at 46,26 --keys s,e,w,wait --lang en
 ash-maren-left | --map town --prologue 5 --at 11,8 --keys w,e,esc,wait --lang en | open=none night=5 | story town night
 ash-maren-walked | --map town --prologue 5 --at 11,8 --keys w,e,a,wait --lang en | open=none night=5 | story town night
 ash-maren-again | --map town --prologue 5 --at 11,8 --keys w,e,esc,wait,e --lang en | open=dialogue_box night=5 said=You came up the road as the fire came down the mountain\..* | story town night
+# On its last line it has all been read (PIX-676): Esc or a step there hears
+# Maren out as E does, and the night goes on to its dawn.
+ash-maren-last | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,esc --lang en | open=dawn_screen | story town night
+ash-maren-last-walked | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,a --lang en | open=dawn_screen | story town night
 # The line stays up through the embers' fight too (ash-line-embers: the
 # hero strikes first, as ash-mend, the embers slow to start it on the pack),
 # and under a message, which stands over it that night (PIX-537: ash-roll
@@ -734,6 +742,9 @@ festival | --map town --town-tier 2 --at 40,28 festival --keys w,e,e,e | open=ri
 # Barker Jory's talk left on its first line, with Esc or a step away,
 # opens no ring toss: only one heard to its end does (PIX-665).
 festival-left | --map town --town-tier 2 --at 40,28 festival --keys w,e,esc,wait | open=none | town screen
+# Left on his last line, with Esc or a step, he is heard out (PIX-676).
+festival-last | --map town --town-tier 2 --at 40,28 festival --keys w,e,e,esc,wait | open=ring_toss_screen | town screen
+festival-last-walked | --map town --town-tier 2 --at 40,28 festival --keys w,e,e,s,wait | open=ring_toss_screen | town screen
 festival-walked | --map town --town-tier 2 --at 40,28 festival --keys w,e,s,wait | open=none | town screen
 # The square on a fête (PIX-627: Tom's had three in one column, a stray
 # bench and five "!"): every recruit home and Morvax by the fountain, at

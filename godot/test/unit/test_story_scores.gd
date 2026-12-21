@@ -11,8 +11,8 @@ extends GutTest
 ## How far off its phrase a cut may stand (s): three frames.
 const ON_THE_PHRASE := 0.05
 ## Each scene: its cue, how long it runs (s, as before PIX-577), each
-## line's hold as it was, and the kind of step that lands on each phrase:
-## the beat-to-music table.
+## line's hold as it was (the endings' raised since, PIX-677), and the kind
+## of step that lands on each phrase: the beat-to-music table.
 const SCENES := {
 	"dream_courier": {
 		"theme": "dream", "seconds": 15.4, "holds": [4.0, 3.4, 3.4, 3.0],
@@ -35,11 +35,11 @@ const SCENES := {
 		"on": {"voices": "camera", "hit": "card", "door": "wait"},
 	},
 	"ending_home": {
-		"theme": "ending", "seconds": 48.4, "holds": [4.4, 4.0, 4.0],
+		"theme": "ending", "seconds": 48.4, "holds": [6.2, 5.8, 5.8],
 		"on": {"intro": "camera", "second": "camera", "theme": "clock", "soft": "camera"},
 	},
 	"ending_stay": {
-		"theme": "ending_rest", "seconds": 48.4, "holds": [4.4, 4.0, 4.6],
+		"theme": "ending_rest", "seconds": 48.4, "holds": [5.5, 5.05, 5.15],
 		"on": {"break": "caption", "build": "clock", "full": "credits", "bells": "camera"},
 	},
 }
@@ -133,6 +133,26 @@ func test_each_line_is_held_as_long_as_it_was_and_gone_before_the_next() -> void
 			assert_almost_eq(float(lines[i]["hold"]), float(holds[i]), 0.01, "%s: held as long as it was: %s" % [scene_id, lines[i]["text"]])
 			if i + 1 < lines.size():
 				assert_lte(float(lines[i]["t"]) + float(lines[i]["hold"]), float(lines[i + 1]["t"]) + 0.01, "%s: gone before: %s" % [scene_id, lines[i + 1]["text"]])
+
+
+## PIX-677: the endings' last words were gone 1.2 s after they had typed
+## (their holds at line_seconds' floor), unread and unfelt. Come home's stand
+## about three seconds once typed in English, the roll after them; Stay
+## with them's as long as its roll on the strings' whole ("full") lets them.
+## Either roll still ends as the dark comes, its last line seen.
+const ONCE_TYPED := {"ending_home": 3.0, "ending_stay": 2.25}
+
+
+func test_the_endings_last_words_stay_once_typed() -> void:
+	for scene_id: String in ONCE_TYPED:
+		var steps := _steps(scene_id)
+		for line: Dictionary in steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "caption"):
+			var text := String(line["text"]).replace("{hero}", "Robin")
+			var stays := Cutscene.line_seconds(text, float(line["hold"])) - text.length() * Cutscene.TYPE_S
+			assert_almost_eq(stays, float(ONCE_TYPED[scene_id]), 0.1, "%s: %s" % [scene_id, text])
+		var roll: Dictionary = steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "credits")[0]
+		var dark: Dictionary = steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "fade")[-1]
+		assert_almost_eq(float(roll["t"]) + float(roll["seconds"]), float(dark["t"]), 0.3, "%s: the roll ends as the dark comes" % scene_id)
 
 
 func test_no_scene_plays_on_a_painted_board() -> void:

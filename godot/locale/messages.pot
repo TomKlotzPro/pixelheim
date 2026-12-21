@@ -3861,6 +3861,10 @@ msgid "Esc on Saves, opened from the pause menu, now takes you back to the pause
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Esc or a step on a talk's last line counts as hearing it out, as E does: a quest, a letter or a screen offered there is taken; leaving on an earlier line still leaves it unheard"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Escape pauses the game: copy your save code, open options, or quit to the title and resume in place"
 msgstr ""
 
@@ -5070,6 +5074,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Last Stand"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Last Words"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8046,6 +8054,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The dreams, the collar, the Vault's door and both endings play in the real world, each cut to its own orchestral cue"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The ending's closing captions stay on screen longer once typed, so the last words can be read: about three seconds when you come home, and as long as the music allows when you stay"
 msgstr ""
 
 #: assets/data/changelog.json
