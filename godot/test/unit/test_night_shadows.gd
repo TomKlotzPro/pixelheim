@@ -137,6 +137,23 @@ func test_a_foot_has_no_inside_and_blocks_every_way() -> void:
 			return Geometry2D.segment_intersects_segment(ray[0], ray[1], stroke[0], stroke[1]) != null), "%s is stopped" % [ray])
 
 
+## PIX-663: what stands in a block that casts already, or past the map's
+## edges where no lamp burns (a rim's woods on its rock and its pad), lays
+## no foot of its own; on open ground it does.
+func test_a_foot_in_a_block_or_past_the_map_casts_none() -> void:
+	var cells := Rect2i(0, 0, 8, 8)
+	var solid := {Vector2i(2, 2): true}
+	var picture := ImageTexture.create_from_image(Image.create(32, 32, false, Image.FORMAT_RGBA8))
+	for each: Array in [[Vector2i(2, 2), false, "in a block"], [Vector2i(-2, 3), false, "past the map's edge"], [Vector2i(5, 5), true, "on open ground"]]:
+		var tree := Sprite2D.new()
+		tree.texture = picture
+		tree.set_meta("tall", true)
+		# Its picture's foot low in the cell.
+		tree.position = Vector2(each[0] * MapView.TILE) + Vector2(8, -8)
+		add_child_autofree(tree)
+		assert_eq(NightShadowsLayer._foot(tree, PackedVector2Array(), [], solid, cells), each[1], each[2])
+
+
 func test_what_holds_a_light_casts_none() -> void:
 	var foot := Rect2(2, 5, 12, 11)
 	assert_true(NightShadows.holds_light(foot, PackedVector2Array([Vector2(8, 12)])), "a lamp's post")

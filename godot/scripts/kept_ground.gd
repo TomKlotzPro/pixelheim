@@ -83,6 +83,11 @@ var burnt_past := {}
 ## them (_beside_row; not their fringe or spill): what its masks read where
 ## those maps aren't drawn (Seam._lay_files, PIX-660).
 var beside_image: Image
+## The cells the forest crowns, on the map and past it as far as its pad's
+## crowns are drawn (half a cell past EDGE_PAD on the dual grid), row by row
+## (_crowned_rows): what the rims' woods stand over (MapView._decor_rims,
+## PIX-663: the crowns alone are Shade's one pine in a ruled grid).
+var crowned: Array[Vector2i] = []
 ## The layers as the first visit filled them (TileMapLayer.tile_map_data).
 var ground_cells := PackedByteArray()
 var rim_cells := PackedByteArray()
@@ -92,8 +97,8 @@ var _fingerprint := 0
 ## While it's worked out: the map, its ground as drawn, how far past its
 ## edges; the cells its corners read, its own and a ring round it `_ring`
 ## deep (`_across` a row, from (-_ring, -_ring)): each one's tile, ground
-## terrain and whether the forest crowns it; and each column's water above
-## the row reached.
+## terrain and whether the forest crowns it (kept: crowned_at); and each
+## column's water above the row reached.
 var _data: MapData
 var _look: Dictionary
 var _pad := 0
@@ -273,7 +278,6 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 		kept._look = {}
 		kept._tiles = PackedStringArray()
 		kept._terrain = PackedStringArray()
-		kept._crowned = PackedByteArray()
 		_kept[data.id + data.variant] = kept)
 	return kept
 
@@ -368,7 +372,11 @@ func _crowned_rows(from: int) -> void:
 			var burns := burnt.has(cell) if own else (burnt_read.has(cell) if _plane else burnt.has(_clamped(cell)))
 			if burns and _plane and not own:
 				burnt_past[cell] = true
-			_crowned[_index(cell)] = 1 if _walled_in(looked) and _crown_kept(looked) and not burns else 0
+			var crowned_here := _walled_in(looked) and _crown_kept(looked) and not burns
+			_crowned[_index(cell)] = 1 if crowned_here else 0
+			# The cells a crown is drawn on, its pad's last half too.
+			if crowned_here and x >= -_pad - 1 and y >= -_pad - 1 and x <= size.x + _pad and y <= size.y + _pad:
+				crowned.append(cell)
 
 
 ## Whether the forest keeps its crown on walled-in rock `cell` (PunyTerrain
@@ -579,6 +587,14 @@ func corners() -> Rect2i:
 ## The corner tile at dual cell `cell`, -1 off the kept grid.
 func ground_at(cell: Vector2i) -> int:
 	return _at(ground, cell)
+
+
+## Whether the forest crowns `cell` (the map's, or past its edges as far as
+## its corners read): the woods' last row over it stands two small trees in
+## front (MapView._edge, PIX-663).
+func crowned_at(cell: Vector2i) -> bool:
+	var at := cell + Vector2i(_ring, _ring)
+	return at.x >= 0 and at.y >= 0 and at.x < _across and at.y * _across < _crowned.size() and _crowned[_index(cell)] == 1
 
 
 ## The crown at dual cell `cell`, -1 where bare or off the kept grid.
