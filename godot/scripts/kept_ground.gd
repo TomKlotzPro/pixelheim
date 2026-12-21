@@ -129,6 +129,10 @@ var _origin := Vector2i.ZERO
 ## (PIX-306: a river's row is about a third of a millisecond).
 const ROWS_A_SLICE := 4
 const WATER_ROWS_A_SLICE := 1
+## How many corners on end the rock's back rim (Shade's 109: rock in a
+## corner's two lower cells, open ground in its two upper) runs straight
+## before it reads as a ruled line (_ruled_rims, PIX-680).
+const RULED_RIM := 5
 
 ## A drawing of a map (its id and variant) -> its KeptGround.
 static var _kept := {}
@@ -462,16 +466,65 @@ func _corner_rows(from: int) -> void:
 	for y in range(from, mini(from + ROWS_A_SLICE, last + 1)):
 		var up := _index(Vector2i(0, y - 1))
 		var down := _index(Vector2i(0, y))
+		var hidden := _ruled_rims(y, up, down)
 		for x in range(-_pad, _data.size.x + 1 + _pad):
 			var cell := Vector2i(x, y)
 			var at := (x + _pad) + (y + _pad) * width
-			var tiles := PunyTerrain.rimmed([_terrain[up + x - 1], _terrain[up + x], _terrain[down + x], _terrain[down + x - 1]], hash(cell))
+			var corners := [_terrain[up + x - 1], _terrain[up + x], _terrain[down + x], _terrain[down + x - 1]]
+			if hidden.has(x):
+				# The ground before it runs on to the woods' feet.
+				corners = [corners[0], corners[1], corners[1], corners[0]]
+			var tiles := PunyTerrain.rimmed(corners, hash(cell))
 			ground[at] = tiles[0]
 			rims[at] = tiles[1]
 			var crown := PunyTerrain.corner_tile([
 				"trees" if _crowned[up + x - 1] else "air", "trees" if _crowned[up + x] else "air",
 				"trees" if _crowned[down + x] else "air", "trees" if _crowned[down + x - 1] else "air"], hash(cell))
 			crowns[at] = -1 if crown == air else crown
+
+
+## The corners of corner row `y` (its cells' rows from `up` and `down` in
+## the cell arrays) whose back rim isn't drawn (PIX-680): a
+## straight run of it RULED_RIM corners or longer, where the forest crowns
+## the rock behind it within two rows. Under the woods no rock shows, and
+## Shade's thin rim ran ruled through the trees as a stray line across the
+## floor (the Deepwood's south edge, the Frostgate's). A ragged rim round
+## the bays of a ridge (the Reach's, Greyhold's) still outlines the rock;
+## bare or burnt rock keeps its rim, and so does a rim over another ground
+## than the rock's top (_back_rim).
+func _ruled_rims(y: int, up: int, down: int) -> Dictionary:
+	var out := {}
+	var run: Array[int] = []
+	for x in range(-_pad, _data.size.x + 2 + _pad):
+		# Rock under Shade's grass (not a road, the sand, the ash or water:
+		# a cliff stands in those) by its arrays first: asked of every corner.
+		if x <= _data.size.x + _pad and _terrain[down + x] == "cliff" and _terrain[down + x - 1] == "cliff" \
+				and _terrain[up + x] == "grass" and _terrain[up + x - 1] == "grass" and _back_rim(x, y, up):
+			run.append(x)
+			continue
+		if run.size() >= RULED_RIM:
+			for at: int in run:
+				if [Vector2i(at - 1, y + 1), Vector2i(at, y + 1), Vector2i(at - 1, y + 2), Vector2i(at, y + 2)].any(func(cell: Vector2i) -> bool: return _crowned[_index(cell)] == 1):
+					out[at] = true
+		run.clear()
+	return out
+
+
+## Whether the back rim at corner (x, y), rock in its two lower cells and
+## Shade's grass in its two upper (row `up` in the cell arrays), lies over
+## open ground toned as the rock's top (the floor, a wood's, the snow). Over
+## the mire's murk or at a wall's foot the rim is where that ground ends,
+## and without it the two would meet ruled.
+func _back_rim(x: int, y: int, up: int) -> bool:
+	if _tiles[up + x] not in PunyTerrain.OUTDOOR or _tiles[up + x - 1] not in PunyTerrain.OUTDOOR:
+		return false
+	var tone := _tone(Vector2i(x, y))
+	return _tone(Vector2i(x - 1, y)) == tone and _tone(Vector2i(x, y - 1)) == tone and _tone(Vector2i(x - 1, y - 1)) == tone
+
+
+## The tint `cell` takes (PunyTerrain.tone), as tint_rows gives it.
+func _tone(cell: Vector2i) -> Color:
+	return PunyTerrain.tone(_tiles[_index(cell)], _data.regions.get(cell, ""), burnt.has(cell), _data.id, cell)
 
 
 ## Where `data`'s wild patches may grow (Gathering.decks, read from the map

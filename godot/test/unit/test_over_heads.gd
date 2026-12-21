@@ -776,6 +776,20 @@ func test_a_big_word_keeps_its_air() -> void:
 	assert_true(beside.position.x - number.end.x >= WorldFx.SIDE_AIR or beside.end.y < number.position.y, "%s no digit of %s" % [beside, number])
 
 
+## PIX-680 review: bursting in, a big word was measured half its width west
+## of where it is drawn (its pivot moves its origin while it grows), and
+## kept the lift off the hero that gave it: Jory's cry stood on Odette. It
+## is measured where it settles, all through the burst.
+func test_a_bursting_word_is_measured_where_it_settles() -> void:
+	var fx := WorldFx.new()
+	add_child_autofree(fx)
+	fx.float_text("Market day!", Vector2(100, 96), Color.WHITE, true)
+	var word: Label = fx.get_child(0).get_meta("word")
+	assert_gt(word.scale.x, CameraRig.LABEL_SCALE, "bursting in")
+	var ink := WorldFx.ink_of("Market day!")
+	assert_almost_eq(fx.shown()[0].position, Vector2(Ink.centred(ink, 100.0), 96.0) + ink.position, Vector2.ONE * 0.01)
+
+
 ## PIX-515: at a level-up the two bursts on the hero hid them whole. Given
 ## the hero, a burst is drawn behind them and goes where they go.
 func test_a_levels_burst_is_drawn_behind_the_hero() -> void:

@@ -77,6 +77,30 @@ func test_past_a_reach_maps_edges_lies_what_lies_there() -> void:
 	assert_true(kept.ground_at(Vector2i(-2, 20)) in cliff, "past its rock, the ridge's rock")
 
 
+## PIX-680 (PIX-434): Shade's thin back rim of the rock (109), straight
+## along the Deepwood's south edge under the woods, read as a stray line
+## across its floor; the Frostgate's south edge had the same in white. A
+## straight run of it with the forest crowning the rock behind lies as the
+## floor's ground; a ragged rim round a ridge's bays (the Reach's,
+## Greyhold's) still outlines the rock, and so does a rim over another
+## ground (the Mirefen's murk).
+func test_a_ruled_rim_under_the_woods_is_not_drawn() -> void:
+	var rim := PunyTerrain.corner_tile(["grass", "grass", "cliff", "cliff"], 0)
+	for case: Array in [["deepwood", 46, 0], ["frostgate", 46, 0], ["overworld", 62, 20], ["greyhold", 38, 10], ["mirefen", 46, 40]]:
+		var map := MapData.load_by_id(case[0])
+		var kept := KeptGround.of(map, map.grid, MapView.EDGE_PAD)
+		var drawn := 0
+		for x in range(1, map.size.x):
+			drawn += int(kept.ground_at(Vector2i(x, case[1])) == rim)
+		if case[2] == 0:
+			assert_eq(drawn, 0, "%s: no rim along its south edge" % case[0])
+		else:
+			assert_gte(drawn, case[2], "%s: its rim round the rock still drawn (%d)" % [case[0], drawn])
+	# The floor's ground in its place, as the cells before it.
+	var deepwood := KeptGround.of(MapData.load_by_id("deepwood"), MapData.load_by_id("deepwood").grid, MapView.EDGE_PAD)
+	assert_eq(deepwood.ground_at(Vector2i(30, 46)), PunyTerrain.corner_tile(["grass", "grass", "grass", "grass"], hash(Vector2i(30, 46))))
+
+
 func test_coming_back_takes_it_from_what_was_kept() -> void:
 	var first := MapData.load_by_id("deepwood")
 	var kept := KeptGround.of(first, first.grid, MapView.EDGE_PAD)

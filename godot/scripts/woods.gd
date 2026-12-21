@@ -113,6 +113,11 @@ const SIDE_PUSH := 5
 ## ones speckled a gate's flanks); in the snow, where Shade drew no bush
 ## (PIX-398), his small snowy pines.
 const COVER := [Vector2i(21, 12), Vector2i(23, 12)]
+## Where a piece of the woods whose foot stands a cell off the white is a
+## green pine (whiten): beside it, and up to its crown's top.
+const BY_THE_SNOW: Array[Vector2i] = [Vector2i(-1, -2), Vector2i(0, -2), Vector2i(1, -2), Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1), Vector2i.LEFT, Vector2i.RIGHT]
+## The undergrowth's stumps, which stand by the white as they are (whiten).
+const STUMPS := [Vector2i(17, 0), Vector2i(17, 2), Vector2i(21, 2)]
 
 ## Sun shafts (Lights.daylight, Lights.shaft) through the canopy's edge into
 ## the Deepwood's glades: at most this many, this far apart (cells), this
@@ -184,6 +189,58 @@ static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictiona
 	return REGION_LOOKS[region]
 
 
+## Each of the woods' `pieces` (on plane cell `plane`) whose foot lies on
+## ground under a snowfield's snow (_under_snow, a map's or the ridge's) as
+## Shade's snowy tree of its height, or his snowy undergrowth, whatever its
+## cell's look; its picture's middle over the white or a cell off it, a round
+## or autumn tree, a bush or a sapling as a green pine of its height
+## (PIX-680: under the snow's edge a big round tree by the pass, leafy bushes
+## and an autumn tree at the Frostgate's foot; its second review: whitened
+## for its middle alone, an autumn tree on green lawn under the Frostgate's
+## south-east stood a lone snowy pine). Piece by piece, as each foot strays:
+## its review found that whitening a whole cell wherever its trees could
+## reach the snow, half a cell either side, took the deepest of three and
+## ruled the ragged edge PIX-598 and PIX-663 tuned, and that whitening a
+## leafy one between two snowy ones flattened it too. The pines leave the
+## edge where it is.
+static func whiten(pieces: Array[Dictionary], plane: Vector2i) -> void:
+	if not PunyTerrain.SNOWFIELDS.any(func(field: String) -> bool: return ReachPlane.rect_of(field).grow(PunyTerrain.SNOW_MARGIN + 2).has_point(plane)):
+		return
+	for i in pieces.size():
+		var piece := pieces[i]
+		var rect: Rect2 = piece["rect"]
+		var was := Vector2i(rect.position / 16)
+		if piece["sheet"] != SHEET or was in TALL[SNOWY] or was in SNOWY_UNDERGROWTH:
+			continue
+		var foot: Vector2 = piece["foot"]
+		var stands := plane + Vector2i(((foot - Vector2(0, 1)) / 16).floor())
+		var h := _hash(plane, 30 + i)
+		if _under_snow(stands):
+			_turn(piece, SNOWY, h)
+		elif was not in TALL["pine"] and was not in SMALL["pine"] and was not in STUMPS \
+				and (_under_snow(plane + Vector2i(((foot - Vector2(0, rect.size.y / 2.0)) / 16).floor()))
+					or BY_THE_SNOW.any(func(step: Vector2i) -> bool: return _under_snow(stands + step))):
+			_turn(piece, "pine", h)
+
+
+## `piece` (whiten) as Shade's tree of its height in `kind`; undergrowth
+## under snow his snowy undergrowth.
+static func _turn(piece: Dictionary, kind: String, h: int) -> void:
+	if (piece["rect"] as Rect2).size.y > 16:
+		piece["rect"] = Rect2(TALL[kind][h % TALL[kind].size()] * 16, Vector2(16, 32))
+		return
+	var growth: Array = SNOWY_UNDERGROWTH if kind == SNOWY and not piece.get("tall", false) else SMALL[kind]
+	piece["rect"] = Rect2(growth[h % growth.size()] * 16, Vector2(16, 16))
+
+
+## Whether the ground on plane cell `plane` lies white: a snowfield's own, or
+## a map's or the ridge's off one (PunyTerrain.snows_at, as tone and
+## KeptGround.ridge_image lay it, PIX-664).
+static func _under_snow(plane: Vector2i) -> bool:
+	var at := ReachPlane.at(plane)
+	return (not at.is_empty() and at["map"] in PunyTerrain.SNOWFIELDS) or PunyTerrain.snows_at(plane)
+
+
 ## What stands on a forest or ridge cell `cell` (`tile`, or RIDGE) that grows
 ## `choice` (Scatter.choice), in the woods' `look` (look_at; "" for Shade's
 ## free tree as picked): [{"sheet", "rect" (on the sheet), "foot"
@@ -246,8 +303,13 @@ static func edge_trees(cell: Vector2i, look: String, choice: int, edges: int) ->
 	var out: Array[Dictionary] = []
 	var h := _hash(cell, 2)
 	if edges & SOUTH:
+		# Under snow Shade drew his small pines alike, all of a height: one
+		# of the two grows tall, west or east, in two cells of three, never
+		# more than two cells on end without (PIX-680: the Frostgate's rims
+		# ended on a straight band of one tree).
+		var tall: int = [-1, 1, 0][posmod(cell.x + (h >> 24) % 2, 3)] if look == SNOWY else 0
 		for side: int in [-1, 1]:
-			out.append(_tree(cell, 8 + side, FOOT + Vector2(side * 4 + (h >> (16 + side)) % 5 - 2, _drop(h)), look, look != "", choice, false, true))
+			out.append(_tree(cell, 8 + side, FOOT + Vector2(side * 4 + (h >> (16 + side)) % 5 - 2, _drop(h)), look, look != "", choice, false, side != tall, side == tall))
 	for side: int in [WEST, EAST]:
 		if edges & side:
 			out.append(_tree(cell, 10 + side, Vector2(FOOT.x + (SIDE_PUSH if side == EAST else -SIDE_PUSH) + (h >> (22 + side)) % 3 - 1, 16), look, look != "", choice, false, true))
@@ -274,8 +336,9 @@ static func cover(cell: Vector2i, look: String, lift := 0) -> Array[Dictionary]:
 
 
 ## A tree at `foot`: the Medieval Age's in `look` (a big one when `big`, a
-## small one in a glade), or Shade's free one picked.
-static func _tree(cell: Vector2i, salt: int, foot: Vector2, look: String, medieval: bool, choice: int, big: bool, small := false) -> Dictionary:
+## small one in a glade, a tall one when `tall`), or Shade's free one
+## picked.
+static func _tree(cell: Vector2i, salt: int, foot: Vector2, look: String, medieval: bool, choice: int, big: bool, small := false, tall := false) -> Dictionary:
 	if not medieval:
 		return _tall(_free(choice, foot) if salt == 4 else _free(_free_partner(cell, choice), foot))
 	var h := _hash(cell, salt)
@@ -286,7 +349,7 @@ static func _tree(cell: Vector2i, salt: int, foot: Vector2, look: String, mediev
 	if big and look != SNOWY:
 		var at: Vector2i = BIG[(h >> 8) % BIG.size()]
 		return {"sheet": SHEET, "rect": Rect2(at * 16, Vector2(32, 32)), "foot": foot, "own": true, "tall": true}
-	var short := small or (h >> 12) % 100 < 22
+	var short := small or (not tall and (h >> 12) % 100 < 22)
 	var from: Dictionary = SMALL if short else TALL
 	var trees: Array = from[kind]
 	var at: Vector2i = trees[(h >> 8) % trees.size()]

@@ -19697,7 +19697,7 @@ msgid "Four walls around the cauldron, and the smell kept mostly inside."
 msgstr ""
 
 #: assets/data/town.json
-msgid "Fresh from the far sea!"
+msgid "Fresh from the sea!"
 msgstr ""
 
 #: assets/data/town.json
@@ -19885,7 +19885,7 @@ msgid "Odo's store"
 msgstr ""
 
 #: assets/data/town.json
-msgid "Off the caravan this morning!"
+msgid "Off the caravan!"
 msgstr ""
 
 #: assets/data/town.json
