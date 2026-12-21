@@ -63,11 +63,10 @@ env:
   LOAD: ${{ inputs.load || '2' }}
   WINDOWED_ROUNDS: ${{ inputs.windowed_rounds || '1' }}
   FLOWS: ${{ inputs.flows || '' }}
-  # Sized from a run of 1071 flows (PIX-674): a quarter's five rounds took 32
-  # to 50 minutes headless (6 to 10 a round: the EPYC 7763 hosts are the
-  # slowest), so five shares, about 40 at worst of the job's 90; a seventh
-  # took 13 to 24 minutes in a window, of its 60. Add a share when the
-  # slowest job passes 60. Named flows are few: one share.
+  # Sized from runs of 1071 flows (PIX-674): a fifth's five rounds took 28 to
+  # 39 minutes headless of the job's 90 (a quarter's took up to 50: the EPYC
+  # 7763 hosts are the slowest), a seventh 13 to 24 in a window of its 60.
+  # Add a share when the slowest job passes 60. Named flows are few: one share.
   SHARES: ${{ inputs.shares || (inputs.flows && '1' || '5') }}
   WINDOWED_SHARES: ${{ inputs.windowed_shares || (inputs.flows && '1' || '7') }}
 
