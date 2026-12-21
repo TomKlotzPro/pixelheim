@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "0.463.0",
+      "date": "2026-12-21",
+      "codename": "Fresh Tools",
+      "notes": [
+        "Behind the scenes: the game is built with Godot 4.7.2 (57 engine fixes) and tested with GUT 9.7.1, the test framework's line for Godot 4.7"
+      ]
+    },
+    {
       "version": "0.462.0",
       "date": "2026-12-21",
       "codename": "Ragged Snow",
