@@ -239,7 +239,7 @@ func _pin() -> void:
 ## shifts, rolls away and is gone, and they get up. With Reduce motion it
 ## only fades. It goes while the talk holds the world still.
 func unpin() -> void:
-	if beam == null or beam.process_mode == Node.PROCESS_MODE_ALWAYS:
+	if not lying():
 		return
 	beam.process_mode = Node.PROCESS_MODE_ALWAYS
 	var tween := beam.create_tween()
@@ -249,6 +249,12 @@ func unpin() -> void:
 		tween.parallel()
 	tween.tween_property(beam, "modulate:a", 0.0, ROLL_SECONDS).set_ease(Tween.EASE_IN)
 	tween.tween_callback(_stand)
+
+
+## Whether they still lie under their beam, not yet shifted (PIX-671: a talk
+## left after the beam's line finds them up).
+func lying() -> bool:
+	return beam != null and beam.process_mode != Node.PROCESS_MODE_ALWAYS
 
 
 func _stand() -> void:

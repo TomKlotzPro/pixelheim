@@ -2761,6 +2761,10 @@ msgid "A stairwell in each room goes down to the cave, and going into the dark i
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A story talk left early with Esc or a step moves nothing on: in the Night of Ash, Maren, Sela and Bram stay where they were and the next E tells it again, letters and keepsakes are handed over only once their answer is heard, and the Hollow Captain's and Morvax's last words can't be left"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A story's captions stay until they have typed out and stood whole, in every language"
 msgstr ""
 
@@ -4638,6 +4642,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Hear Me Out"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Heard Out"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8082,6 +8090,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The frost on Liane's stair reads as frost: cold blue rime and crystals thinning out across the floor, with a glint now and then"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The fully charted world map names every door, the Blackiron Shafts included, with no name lying over another region's ground: a map's own name gives way first, and a long name may stack on two or three lines"
 msgstr ""
 
 #: assets/data/changelog.json
