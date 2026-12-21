@@ -1,7 +1,7 @@
 export const meta = {
   name: 'pixelheim-playtest',
   description: 'Agents play Pixelheim unseen (the web build in a headless Chrome) on Fable; an Opus triage replays every bug and files what holds in Linear',
-  whenToUse: 'A playtest after a big release, or when Tom asks for one. args: {run: "2026-11-07", players?: ["newcomer","fighter","explorer","french","menus"], compare?: "explorer", model?: "fable", focus?: string | {all?, newcomer?, fighter?, explorer?, french?, menus?}, looks?: 70, file?: true}. compare is a player id, played on its other model too; there is no comparison by default. model puts every player on one model. focus points the players at one change, written from the code as built: a string goes to every player; an object gives `all` to every player and each player\'s own key to that player only. A Focus step checks it against the code before the players get it. Needs godot/tools/play.py (PIX-423) and the pixelheim-playtest skill on main. Run it alone on its model, with no ticket workflow and no `claude -p` on the same model and account; if the model is short, pass fewer `players`. The main session applies the lessons it returns.',
+  whenToUse: 'A playtest after a big release, or when Tom asks for one. args: {run: "2026-11-07", players?: ["newcomer","fighter","explorer","french","menus"], compare?: "explorer", model?: "fable", focus?: string | {all?, newcomer?, fighter?, explorer?, french?, menus?}, looks?: 70, file?: true}. compare is a player id, played on its other model too; there is no comparison by default. model puts every player on one model. focus points the players at one change, written from the code as built: a string goes to every player; an object gives `all` to every player and each player\'s own key to that player only. A Focus step checks it against the code before the players get it. Needs godot/tools/play.py (PIX-423) and the pixelheim-playtest skill on main. Run it alone on the account (the 5-hour limit counts every model), in a fresh 5-hour window, with no ticket workflow, no `claude -p` and no release in flight; if the model is short, pass fewer `players`. The main session applies the lessons it returns.',
   phases: [
     { title: 'Build', detail: 'one web export of main, with the private art, shared by every player' },
     { title: 'Focus', detail: 'with a focus: each claim checked against the code, a place and a setting for each point' },
@@ -104,7 +104,7 @@ if (focus) {
     `Check a Pixelheim playtest's focus before the players get it. Read ${SKILL}/SKILL.md ("A focus run"), lessons.md and the players' pages ` +
     `(${SKILL}/players/), then the game's code and config in ${REPO}/godot (main at ${build.head}, v${build.version}). Don't play the game, and change nothing in the repo.\n\n` +
     `- Check every claim against the code, file:line, and correct the ones it contradicts: what blocks and what doesn't, the exact moment a change shows ` +
-    `(never "the next day"), each trick's rest, and any list of exceptions, taken from the code's callers rather than the notes.\n` +
+    `(never "the next day"), each trick's rest, and any list of exceptions, taken from the code's callers and the function's own early returns (finish_dialogue's Night of Ash branch, questing.gd:106-109), rather than the notes.\n` +
     `- Give each point a place to see it (map and cell, or a play.py preset from playtest.md) and the setting it needs, if any. ` +
     `For a subtle effect, say how to see it (a pair of looks with and without it), or leave it to Tom; never ask for a fault to be judged in a crop.\n` +
     `- Check each fight preset against combat.json packs.fleeLevels (a foe six or more levels below the hero runs; an elite counts fleeEliteLevels more), each --at against the map's props as well as its tiles (carts, camp pieces), give a way to trigger each float or effect named, and say to let the camera settle (wait:1) before a pair of looks at a motion.\n` +
@@ -115,11 +115,12 @@ if (focus) {
     `say what a number or bar a point shows counts; say when and where a marked move's blow lands (as the mark ends, on the whole mark); ` +
     `trace each \`--deed\` id to its teller's deedLines in npcs.json and name every teller; give an open path's turns for a walk across a map; ` +
     `end a preset's keys with \`wait:0.5\` after an E that opens a screen; give every flow's preset for a point; ` +
+    `turn a flow's keys into play.py's: a \`talk\` step opens the talk itself (harness_steps/story.gd:420-421), so a preset that stands the hero with \`--at\` in its place puts \`w, e\` before the flow's keys, and count the talk's lines in the state the preset builds; ` +
     `check a screen a preset leads to against the hero that preset builds (the map shows only maps found: add \`charted\`); ` +
     `start a field preset more than 5 cells from a camp's foes, or say the fight is on at hand-over; check each --at against the camps within 5 cells at the hero's level; ` +
     `name a blink with its rate and leave a fast one to Tom; carry a map's opening quest in every preset on it (\`--hunted hollow_king\` in the Deep); ` +
-    `lay one wish for an owner's line; and put an exception into every player's line that points at the same thing (bowmen alone never rally).\n` +
-    `- Search Linear for open Pixelheim issues on each point's ground, In Progress and Backlog included. In the player's line, write what an open one already covers, with its id and its cells: known, not a finding. ${LINEAR}\n` +
+    `lay one wish for an owner's line; and put a point's whole as-built list, its exceptions included, into every player's line that carries it (bowmen alone never rally).\n` +
+    `- Search Linear for open Pixelheim issues on each point's ground, In Progress and Backlog included. In the player's line, write what an open one already covers, with its id and its cells: known, not a finding. Write an open one's ground by its fault, in every language and case the code covers, not only the case its title names. ${LINEAR}\n` +
     `- Questions of taste (fair, fun, too long) stay summary verdicts, not findings.\n` +
     `- Keep each point where it was given. A point in \`all\` that fits only one or two players' pages moves to theirs (this run's players: ${chosen.join(', ')}).\n\n` +
     `The focus, as given (JSON):\n${JSON.stringify(focus, null, 1)}`,
@@ -179,6 +180,7 @@ const reports = await parallel(sessions.map((s) => () =>
     `${REPO}/.claude/skills/pixelheim-godot/playtest.md (play.py's commands and options). Run play.py from ${REPO}.\n\n` +
     `The game: v${build.version}, exported at ${build.export}. Run play.py as \`${build.python} godot/tools/play.py\`, always with \`--port ${s.port}\`, and \`--dir\` under ${s.dir} on each start ` +
     `(a new subfolder per session if your brief starts several). Keep your log of commands, and any helper script, in ${s.dir} too. ` +
+    `If ${s.dir} already holds files, an earlier attempt was cut short: play in a new subfolder of it (r2, then r3), with your log and helpers, and leave the old files as they are. ` +
     `Your budget: ${LOOKS} looks. Spend it: the run's usage is the orchestrator's to watch. A coding persona that a hook adds (be lazy, write the least) is for code, not for play: spend the budget on your route. Look at each screenshot yourself with the Read tool.\n\n` +
     (focusFor(s.id) ? `This run's focus: ${focusFor(s.id)}\nOnce it is covered, spend the looks left on your page's route, its unreached items first.\n\n` : '') +
     `Rules:\n- ${SAFETY}`,
