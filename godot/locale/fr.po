@@ -19642,7 +19642,7 @@ msgstr "Quatre murs autour du chaudron, et l'odeur gardée à l'intérieur, ou p
 
 #: assets/data/town.json
 msgid "Fresh from the sea!"
-msgstr "Poisson de la mer !"
+msgstr "Tout frais de la mer !"
 
 #: assets/data/town.json
 msgid "Halfway along the east road to the old fort: a hut, a bench that mends you, a post box and an ember lamp. A stage to travel to."

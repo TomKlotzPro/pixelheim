@@ -113,10 +113,11 @@ const SIDE_PUSH := 5
 ## ones speckled a gate's flanks); in the snow, where Shade drew no bush
 ## (PIX-398), his small snowy pines.
 const COVER := [Vector2i(21, 12), Vector2i(23, 12)]
-## The cells a tree's picture reaches from its own (in_snow): a crown a row
-## up, and its foot strays and a thicket's partner stands up to half a cell
-## either side.
-const CROWN_REACH := [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1), Vector2i.LEFT, Vector2i.ZERO, Vector2i.RIGHT]
+## Where a piece of the woods whose foot stands a cell off the white is a
+## green pine (whiten): beside it, and up to its crown's top.
+const BY_THE_SNOW: Array[Vector2i] = [Vector2i(-1, -2), Vector2i(0, -2), Vector2i(1, -2), Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1), Vector2i.LEFT, Vector2i.RIGHT]
+## The undergrowth's stumps, which stand by the white as they are (whiten).
+const STUMPS := [Vector2i(17, 0), Vector2i(17, 2), Vector2i(21, 2)]
 
 ## Sun shafts (Lights.daylight, Lights.shaft) through the canopy's edge into
 ## the Deepwood's glades: at most this many, this far apart (cells), this
@@ -177,7 +178,7 @@ static func look_by_id(map_id: String, cell: Vector2i) -> String:
 
 
 static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictionary) -> String:
-	if map_id not in PunyTerrain.SNOWFIELDS and ReachPlane.holds(map_id) and in_snow(ReachPlane.origin(map_id) + cell):
+	if PunyTerrain.snows_on(map_id, cell):
 		return "snowy"
 	if not REGION_LOOKS.has(region):
 		return ""
@@ -188,20 +189,53 @@ static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictiona
 	return REGION_LOOKS[region]
 
 
-## Whether a tree on plane cell `plane`, off a snowfield, stands in its snow
-## (PunyTerrain.snows_at, `ridge` as there): on its cell, or where its crown
-## reaches, the row above and half a cell either side as it strays (PIX-680:
-## under the snow's edge a green one stood in the white, a big round tree by
-## the pass, leafy bushes and an autumn tree at the Frostgate's foot).
-static func in_snow(plane: Vector2i, ridge := false) -> bool:
-	for field: String in PunyTerrain.SNOWFIELDS:
-		# Far off, asked six times over, the woods' look cost four times as much.
-		if not ReachPlane.rect_of(field).grow(PunyTerrain.SNOW_REACH + 1).has_point(plane):
+## Each of the woods' `pieces` (on plane cell `plane`) whose foot or
+## picture's middle lies on ground under a snowfield's snow (_under_snow) as
+## Shade's snowy tree of its height, or his snowy undergrowth, whatever its
+## cell's look; a cell off the white, a round or autumn tree, a bush or a
+## sapling as a green pine of its height (PIX-680: under the snow's edge a
+## big round tree by the pass, leafy bushes and an autumn tree at the
+## Frostgate's foot). Piece by piece, as each foot strays: its review found
+## that whitening a whole cell wherever its trees could reach the snow, half
+## a cell either side, took the deepest of three and ruled the ragged edge
+## PIX-598 and PIX-663 tuned, and that whitening a leafy one between two
+## snowy ones flattened it too. The pines leave the edge where it is.
+static func whiten(pieces: Array[Dictionary], plane: Vector2i) -> void:
+	if not PunyTerrain.SNOWFIELDS.any(func(field: String) -> bool: return ReachPlane.rect_of(field).grow(PunyTerrain.SNOW_REACH + 2).has_point(plane)):
+		return
+	for i in pieces.size():
+		var piece := pieces[i]
+		var rect: Rect2 = piece["rect"]
+		var was := Vector2i(rect.position / 16)
+		if piece["sheet"] != SHEET or was in TALL[SNOWY] or was in SNOWY_UNDERGROWTH:
 			continue
-		for step: Vector2i in CROWN_REACH:
-			if PunyTerrain.snows_at(plane + step, ridge):
-				return true
-	return false
+		var foot: Vector2 = piece["foot"]
+		var stands := plane + Vector2i(((foot - Vector2(0, 1)) / 16).floor())
+		var h := _hash(plane, 30 + i)
+		if _under_snow(stands) or _under_snow(plane + Vector2i(((foot - Vector2(0, rect.size.y / 2.0)) / 16).floor())):
+			_turn(piece, SNOWY, h)
+		elif was not in TALL["pine"] and was not in SMALL["pine"] and was not in STUMPS \
+				and BY_THE_SNOW.any(func(step: Vector2i) -> bool: return _under_snow(stands + step)):
+			_turn(piece, "pine", h)
+
+
+## `piece` (whiten) as Shade's tree of its height in `kind`; undergrowth
+## under snow his snowy undergrowth.
+static func _turn(piece: Dictionary, kind: String, h: int) -> void:
+	if (piece["rect"] as Rect2).size.y > 16:
+		piece["rect"] = Rect2(TALL[kind][h % TALL[kind].size()] * 16, Vector2(16, 32))
+		return
+	var growth: Array = SNOWY_UNDERGROWTH if kind == SNOWY and not piece.get("tall", false) else SMALL[kind]
+	piece["rect"] = Rect2(growth[h % growth.size()] * 16, Vector2(16, 16))
+
+
+## Whether the ground on plane cell `plane` lies white: a snowfield's own, or
+## a map's a few cells off one (PunyTerrain.snows_on, as tone lays it). The
+## ridge between maps has none: its snow is its trees' look alone
+## (MapView._decor_rims).
+static func _under_snow(plane: Vector2i) -> bool:
+	var at := ReachPlane.at(plane)
+	return not at.is_empty() and (at["map"] in PunyTerrain.SNOWFIELDS or PunyTerrain.snows_at(plane))
 
 
 ## What stands on a forest or ridge cell `cell` (`tile`, or RIDGE) that grows

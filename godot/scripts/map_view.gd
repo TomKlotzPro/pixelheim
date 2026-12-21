@@ -1042,7 +1042,10 @@ func _add_field_decor(cell: Vector2i) -> void:
 		# The woods in clumps, and the ridge's rim (Woods, PIX-309), worked
 		# out once a session (PIX-360).
 		if not woods.has(cell):
-			woods[cell] = Woods.pieces(data.grid[cell], cell, choice, Woods.look_at(data, cell), false, false, _edges(cell))
+			var pieces := Woods.pieces(data.grid[cell], cell, choice, Woods.look_at(data, cell), false, false, _edges(cell))
+			if ReachPlane.holds(data.id):
+				Woods.whiten(pieces, ReachPlane.origin(data.id) + cell)
+			woods[cell] = pieces
 		for piece: Dictionary in woods[cell]:
 			_add_wood(piece, cell)
 	else:
@@ -1142,6 +1145,7 @@ func _decor_ridge(span: Vector3i) -> void:
 		elif grown == AshLand.BOULDER and kept.crowned_at(cell):
 			# That map's rock on its crowns, as it draws it (_decor_rims).
 			pieces.append_array(_clear_cover(cell, look, not under.is_empty(), true))
+		Woods.whiten(pieces, origin + cell)
 		if map_id == data.id:
 			ridge_woods[cell] = pieces
 		else:
@@ -1199,9 +1203,8 @@ func _decor_rims(cells: Array[Vector2i]) -> void:
 		var inside := there.clamp(Vector2i.ZERO, (ReachPlane.size_of(looked) if looked != data.id else data.size) - Vector2i.ONE)
 		var look := Woods.look_at(data, inside) if looked == data.id else Woods.look_by_id(looked, inside)
 		# On the ridge the snow ends ragged within the pad, the ridge's tile
-		# past it green (PunyTerrain.snows_at), where a tree's crown reaches
-		# as Woods.look_at's (PIX-680).
-		if ridge and Woods.in_snow(origin + cell, true):
+		# past it green (PunyTerrain.snows_at).
+		if ridge and PunyTerrain.snows_at(origin + cell, true):
 			look = Woods.SNOWY
 		elif ridge and look == Woods.SNOWY:
 			look = Seam.RIDGE_LOOK
@@ -1215,6 +1218,8 @@ func _decor_rims(cells: Array[Vector2i]) -> void:
 		elif grown >= 0:
 			# Another map's rock on its crowns, as it draws it: the cover too.
 			pieces.append_array(_clear_cover(cell, look, not under.is_empty(), true))
+		if plane:
+			Woods.whiten(pieces, origin + cell)
 		if map_id == data.id:
 			rim_woods[cell] = pieces
 		else:
