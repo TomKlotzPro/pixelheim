@@ -133,7 +133,9 @@ const FLOAT_OUTLINE := 8
 ## foe moves (a blow's shove, the chase) and stays under the other foes
 ## over it (keep_clear); stepped clear of its foe's tag and risen, in a
 ## pack's file beside the hero it stood over the next foe, read as theirs.
-func float_text(text: String, at: Vector2, color: Color, big := false, who: Node2D = null) -> void:
+## `rise`: how far it rises, when less than its own (PIX-680: the barker's
+## cry stays under the City's fountain).
+func float_text(text: String, at: Vector2, color: Color, big := false, who: Node2D = null, rise := -1.0) -> void:
 	var label := _floating(text, color)
 	label.position = Vector2(Ink.centred(_ink(label), at.x), roundf(at.y))
 	label.z_index = Foes.OVER_TAGS + (1 if big else 0)
@@ -154,7 +156,7 @@ func float_text(text: String, at: Vector2, color: Color, big := false, who: Node
 	if big:
 		_pop(label, tween)
 	label.set_meta("came", label.position.y)
-	tween.tween_property(label, "position:y", label.position.y - (16 if big else 12), life).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "position:y", label.position.y - (rise if rise >= 0.0 else (16.0 if big else 12.0)), life).set_ease(Tween.EASE_OUT)
 	tween.tween_property(label, "modulate:a", 0.0, 0.6).set_delay(life - 0.35)
 	tween.chain().tween_callback(label.queue_free)
 

@@ -19633,8 +19633,8 @@ msgid "Four walls around the cauldron, and the smell kept mostly inside."
 msgstr "Quatre murs autour du chaudron, et l'odeur gardée à l'intérieur, ou presque."
 
 #: assets/data/town.json
-msgid "Fresh from the far sea!"
-msgstr "Tout frais de la mer lointaine !"
+msgid "Fresh from the sea!"
+msgstr "Poisson de la mer !"
 
 #: assets/data/town.json
 msgid "Halfway along the east road to the old fort: a hut, a bench that mends you, a post box and an ember lamp. A stage to travel to."
@@ -19821,8 +19821,8 @@ msgid "Odo's store"
 msgstr "La boutique d'Odo"
 
 #: assets/data/town.json
-msgid "Off the caravan this morning!"
-msgstr "Descendu de la caravane ce matin !"
+msgid "Off the caravan!"
+msgstr "De la caravane !"
 
 #: assets/data/town.json
 msgid "Old Ferrol"

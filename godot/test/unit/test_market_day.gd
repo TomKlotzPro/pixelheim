@@ -108,6 +108,55 @@ func test_the_barker_cries_now_and_then() -> void:
 	assert_ne(MarketDay.barker()["id"], Npcs.festival_barker()["id"], "and no ring toss")
 
 
+## PIX-680: beside his head west, his longest cry ran across Fishwife
+## Brenna, who keeps the stall west of him. At every age, each cry in
+## English and French, with the hero two cells under him or away, it stands
+## by him where its words, from where they come up to where they've risen,
+## keep clear of every keeper, the hero and the City's fountain (PIX-639);
+## in the City, over his head, it stays under the fountain.
+func test_the_barkers_cry_keeps_clear_of_the_next_villager() -> void:
+	var locale := TranslationServer.get_locale()
+	var jory := _figure("jory", Town.festival("barker"))
+	for age in range(1, Town.MAX_TIER + 1):
+		var keepers: Array[Rect2] = []
+		for keeper: Dictionary in MarketDay.keepers(age):
+			keepers.append(_figure(String(keeper["sprite"]), keeper))
+		var fountain: Array[Rect2] = []
+		if age >= 3:
+			fountain.append(Rect2(Vector2(Town.square() * MapView.TILE), Vector2.ONE * 2 * MapView.TILE))
+		var feet := MapView.center(Vector2i(int(Town.festival("barker")["x"]), int(Town.festival("barker")["y"]) + 2))
+		for hero: Array[Rect2] in [[] as Array[Rect2], [Rect2(feet + Foes.HERO.position, Foes.HERO.size)] as Array[Rect2]]:
+			var keep: Array[Rect2] = keepers + fountain + hero
+			for lang: String in ["en", "fr"]:
+				TranslationServer.set_locale(lang)
+				for english: String in Town.market("barker")["cries"]:
+					var cry := Text.t(english)
+					var ink := WorldFx.ink_of(cry)
+					var spot := MarketDay.cry_spot(ink, jory, keep)
+					var words := Rect2(Vector2(spot.x - ink.size.x / 2.0, spot.y + ink.position.y), ink.size)
+					var risen := words.grow_individual(0.0, spot.z, 0.0, 0.0)
+					var where := "age %d, %s, hero %s: « %s »" % [age, lang, "below" if hero.size() > 0 else "away", cry]
+					assert_false(risen.intersects(keepers[0]), "%s clear of Brenna" % where)
+					for other: Rect2 in keep:
+						assert_false(risen.intersects(other), "%s clear of %s" % [where, other])
+					assert_false(risen.intersects(jory), "%s clear of Jory himself" % where)
+					assert_lt(words.get_center().distance_to(jory.get_center()), 2.5 * MapView.TILE, "%s by him" % where)
+					if age >= 3 and hero.size() > 0:
+						assert_lt(words.end.y, jory.position.y, "%s over his head" % where)
+	TranslationServer.set_locale(locale)
+
+
+## Where a villager with the look `sprite` standing on `at`'s cell is drawn
+## (Npc.figure, its crown as Npc._ready measures it).
+static func _figure(sprite: String, at: Dictionary) -> Rect2:
+	var art := PunyArt.villager(sprite)
+	var size: float = art.get("scale", 1.0)
+	var frames := PunyArt.frames(art)
+	var crown := Ink.crown(frames, Npc._poses(frames), Vector2(0, PunyArt.lift(art) * size), Vector2.ONE * size)
+	var middle := MapView.center(Vector2i(int(at["x"]), int(at["y"])))
+	return Rect2(middle.x - Npc.FIGURE_WIDE / 2.0, middle.y + crown, Npc.FIGURE_WIDE, Npc.FIGURE_FOOT - crown)
+
+
 func _state(age: int) -> GameStateScript:
 	var state: GameStateScript = autofree(GameStateScript.new())
 	state.settlement.town_tier = age

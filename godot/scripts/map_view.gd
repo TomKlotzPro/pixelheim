@@ -1199,8 +1199,9 @@ func _decor_rims(cells: Array[Vector2i]) -> void:
 		var inside := there.clamp(Vector2i.ZERO, (ReachPlane.size_of(looked) if looked != data.id else data.size) - Vector2i.ONE)
 		var look := Woods.look_at(data, inside) if looked == data.id else Woods.look_by_id(looked, inside)
 		# On the ridge the snow ends ragged within the pad, the ridge's tile
-		# past it green (PunyTerrain.snows_at).
-		if ridge and PunyTerrain.snows_at(origin + cell, true):
+		# past it green (PunyTerrain.snows_at), where a tree's crown reaches
+		# as Woods.look_at's (PIX-680).
+		if ridge and Woods.in_snow(origin + cell, true):
 			look = Woods.SNOWY
 		elif ridge and look == Woods.SNOWY:
 			look = Seam.RIDGE_LOOK

@@ -2,13 +2,9 @@ extends Feature
 ## areas: town trade +town-age*
 ## Market day in the world (PIX-619): the square drawn again when the day
 ## that brings the stalls or takes them begins with the hero in town,
-## Barker Jory's cries over his head, E at a stall's counter, and the
+## Barker Jory's cries by him, E at a stall's counter, and the
 ## report's market=. The rules are MarketDay's; Yards lays its stalls and
 ## Folk stands its keepers.
-
-## How far west of the barker's middle his cry's words end: his head's
-## half and a pixel, clear of the City's fountain's west rim (6 px).
-const CRY_BESIDE := 8.0
 
 ## The day the square was last drawn again for (every_second).
 var _redrawn := -1
@@ -34,11 +30,24 @@ func every_second(world: World) -> void:
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs") if cry != "" else []:
 		if villager.data["id"] == "market_barker" and villager.cell.distance_to(world.player_cell) <= MarketDay.CRY_REACH:
 			# In cream, not a gain's gold (PIX-639: gold on the sand square,
-			# hardly read), and beside his head, ending at its west side: from
-			# over it, it rose across the City's fountain, which stands over
-			# him from that side east.
-			var ink := WorldFx.ink_of(cry)
-			world.fx.float_text(cry, villager.position + Vector2(-CRY_BESIDE - ink.size.x / 2.0, -MapView.TILE), UiStyle.CREAM, true)
+			# hardly read), by him where it keeps clear (MarketDay.cry_spot).
+			var spot := MarketDay.cry_spot(WorldFx.ink_of(cry), villager.figure(), keep_clear(world, villager))
+			world.fx.float_text(cry, Vector2(spot.x, spot.y), UiStyle.CREAM, true, null, spot.z)
+
+
+## What the barker's cry keeps clear of (MarketDay.cry_spot): every other
+## villager about and their mark, the hero, and the square's fountain
+## (PIX-639: over it the cry could hardly be read).
+static func keep_clear(world: World, barker: Npc) -> Array[Rect2]:
+	var out: Array[Rect2] = [Rect2(world.player.global_position + Foes.HERO.position, Foes.HERO.size)]
+	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
+		if villager != barker and villager.visible and not villager.away:
+			out.append(villager.marked() if villager.marked().has_area() else villager.figure())
+	for prop: Dictionary in world.view.outdoor_props["props"]:
+		if prop["kind"] == "fountain":
+			for cell: Vector2i in prop["covers"]:
+				out.append(Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE))
+	return out
 
 
 ## The prompt over a stall's counter.
