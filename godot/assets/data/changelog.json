@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.460.0",
+      "date": "2026-12-21",
+      "codename": "Gold and Burden",
+      "notes": [
+        "The week's legend wears a thin gold outline, the gold of its lair on the map, so it stands out from its pack by day, at night and in a fight",
+        "A hero carrying more than their strength allows walks 22% slower until the load is back under the limit; rolling is unchanged, and the battle log and the pack say « Too heavy: slower »"
+      ]
+    },
+    {
       "version": "0.459.0",
       "date": "2026-12-21",
       "codename": "Last Words",
