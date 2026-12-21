@@ -8,11 +8,16 @@ name: Steady flows
 #
 #   gh workflow run flakes.yml --ref <branch> -f rounds=5 -f runners=10
 #
-# Headless, each runner runs the suite `rounds` times with `load` flows at
-# once per core (more than it has cores: a loaded machine is where timing
-# shows); in a window, under a virtual display with software rendering as
-# CI's windowed jobs draw it, `windowed_rounds` times on each of
-# `windowed_runners` (the motion flow needs a window). The summary names
+# The flows are split into shares as godot.yml's windowed jobs split them
+# (flows.sh --shard K/N), a runner each (PIX-674): one runner for all of them
+# ran out its 90 and 120 minutes every night from 2026-12-05, as the flows
+# grew past 900 (1071 took 25 to 28 minutes a round headless, 107 to past
+# 120 in a window). Headless, each runner runs its share `rounds` times with
+# `load` flows at once per core (more than it has cores: a loaded machine is
+# where timing shows); in a window, under a virtual display with software
+# rendering as CI's windowed jobs draw it, `windowed_rounds` times (the
+# motion flow needs a window). `runners` and `windowed_runners` run every
+# share on that many runners side by side. The summary names
 # every flow that failed even once, why, and the end of its output, and every
 # flow whose report changed between runs of a kind (godot/tools/flakes.py);
 # the run fails on either: stepped, on the game's clock and with the same
@@ -28,8 +33,11 @@ on:
         description: Times each headless runner runs the suite
         default: "5"
       runners:
-        description: Headless runners side by side
+        description: Headless runners for each share
         default: "1"
+      shares:
+        description: Headless shares, a runner each (4, or 1 when flows are named)
+        default: ""
       load:
         description: Flows at once per core, headless
         default: "2"
@@ -37,8 +45,11 @@ on:
         description: Times each windowed runner runs the suite (0 for none)
         default: "1"
       windowed_runners:
-        description: Windowed runners side by side
+        description: Windowed runners for each share
         default: "1"
+      windowed_shares:
+        description: Windowed shares, a runner each (7, or 1 when flows are named)
+        default: ""
       flows:
         description: Only these flows, by name (all when empty)
         default: ""
@@ -52,13 +63,18 @@ env:
   LOAD: ${{ inputs.load || '2' }}
   WINDOWED_ROUNDS: ${{ inputs.windowed_rounds || '1' }}
   FLOWS: ${{ inputs.flows || '' }}
+  # Named flows are few: one share.
+  SHARES: ${{ inputs.shares || (inputs.flows && '1' || '4') }}
+  WINDOWED_SHARES: ${{ inputs.windowed_shares || (inputs.flows && '1' || '7') }}
 
 jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
       runners: ${{ steps.plan.outputs.runners }}
+      shares: ${{ steps.plan.outputs.shares }}
       windowed: ${{ steps.plan.outputs.windowed }}
+      windowed_shares: ${{ steps.plan.outputs.windowed_shares }}
     steps:
       - id: plan
         env:
@@ -66,6 +82,8 @@ jobs:
           WINDOWED_RUNNERS: ${{ inputs.windowed_runners || '1' }}
         run: |
           echo "runners=$(seq -s, 1 "$RUNNERS" | sed 's/^/[/; s/$/]/')" >> "$GITHUB_OUTPUT"
+          echo "shares=$(seq -s, 1 "$SHARES" | sed 's/^/[/; s/$/]/')" >> "$GITHUB_OUTPUT"
+          echo "windowed_shares=$(seq -s, 1 "$WINDOWED_SHARES" | sed 's/^/[/; s/$/]/')" >> "$GITHUB_OUTPUT"
           if [ "$WINDOWED_ROUNDS" -gt 0 ]; then
             echo "windowed=$(seq -s, 1 "$WINDOWED_RUNNERS" | sed 's/^/[/; s/$/]/')" >> "$GITHUB_OUTPUT"
           else
@@ -80,6 +98,7 @@ jobs:
       fail-fast: false
       matrix:
         runner: ${{ fromJSON(needs.plan.outputs.runners) }}
+        share: ${{ fromJSON(needs.plan.outputs.shares) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -130,9 +149,10 @@ jobs:
       - name: Import assets
         run: godot --headless --path godot --import
 
-      - name: Every flow, round after round, under load
+      - name: This share's flows, round after round, under load
         env:
           RUNNER: ${{ matrix.runner }}
+          SHARE: ${{ matrix.share }}
         run: |
           mkdir -p results
           # Which machine (PIX-445): CI's runners differ in speed, and cpu= with them.
@@ -140,15 +160,15 @@ jobs:
           jobs=$(($(nproc) * LOAD))
           for round in $(seq 1 "$ROUNDS"); do
             # shellcheck disable=SC2086 # the names are meant to split
-            GITHUB_ACTIONS= GITHUB_STEP_SUMMARY= bash godot/tools/flows.sh --quiet -j "$jobs" $FLOWS > "results/round-$round.txt" 2>&1 || true
+            GITHUB_ACTIONS= GITHUB_STEP_SUMMARY= bash godot/tools/flows.sh --quiet --shard "$SHARE/$SHARES" -j "$jobs" $FLOWS > "results/round-$round.txt" 2>&1 || true
             tail -n 7 "results/round-$round.txt"
-            python3 godot/tools/flakes.py collect "headless $RUNNER.$round" >> "results/headless-$RUNNER.jsonl"
+            python3 godot/tools/flakes.py collect "headless $RUNNER.$round, share $SHARE/$SHARES" >> "results/headless-$RUNNER-$SHARE.jsonl"
           done
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flakes-headless-${{ matrix.runner }}
+          name: flakes-headless-${{ matrix.runner }}-${{ matrix.share }}
           path: results/
           retention-days: 14
 
@@ -156,11 +176,12 @@ jobs:
     needs: plan
     if: needs.plan.outputs.windowed != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         runner: ${{ fromJSON(needs.plan.outputs.windowed) }}
+        share: ${{ fromJSON(needs.plan.outputs.windowed_shares) }}
     env:
       SCREEN: "-screen 0 2560x1440x24"
       # Software rendering on a slow runner: the watchdog, a backstop for a
@@ -211,23 +232,24 @@ jobs:
       - name: Import assets
         run: godot --headless --path godot --import
 
-      - name: Every flow in a window, round after round
+      - name: This share's flows in a window, round after round
         env:
           RUNNER: ${{ matrix.runner }}
+          SHARE: ${{ matrix.share }}
         run: |
           mkdir -p results
           for round in $(seq 1 "$WINDOWED_ROUNDS"); do
             # shellcheck disable=SC2086 # the names are meant to split
-            GITHUB_ACTIONS= GITHUB_STEP_SUMMARY= xvfb-run -a -s "$SCREEN" bash godot/tools/flows.sh -j "$(nproc)" $FLOWS > "results/round-$round.txt" 2>&1 || true
+            GITHUB_ACTIONS= GITHUB_STEP_SUMMARY= xvfb-run -a -s "$SCREEN" bash godot/tools/flows.sh --shard "$SHARE/$WINDOWED_SHARES" -j "$(nproc)" $FLOWS > "results/round-$round.txt" 2>&1 || true
             tail -n 7 "results/round-$round.txt"
-            python3 godot/tools/flakes.py collect "windowed $RUNNER.$round" >> "results/windowed-$RUNNER.jsonl"
+            python3 godot/tools/flakes.py collect "windowed $RUNNER.$round, share $SHARE/$WINDOWED_SHARES" >> "results/windowed-$RUNNER-$SHARE.jsonl"
           done
 
       # Text only: the pictures stay here.
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: flakes-windowed-${{ matrix.runner }}
+          name: flakes-windowed-${{ matrix.runner }}-${{ matrix.share }}
           path: results/
           retention-days: 14
 
