@@ -112,10 +112,13 @@ static func _place(node: Node2D, root: Node) -> Vector2:
 ## against it (one of `flames`, at `lights`: NightShadows.AGAINST) casts no
 ## more: its light is soft all round, as before it could cast. What lies
 ## low and blocks (a camp's bedroll, log and fire ring: its body "low",
-## PIX-554) casts nothing, nor keeps a flame by it from casting; nor what
-## stands in a `solid` cell, whose block casts already, or past the map's
-## `cells`, where no lamp burns (a rim's woods on its rock and its pad:
-## PIX-663 stood thousands there, each unit of feet four times longer).
+## PIX-554) casts nothing, nor keeps a flame by it from casting; nor a
+## rim's wood (meta "rim", MapView._decor_rims) in a `solid` cell, whose
+## block casts for lamps already, or past the map's `cells`, where no lamp
+## burns (PIX-663 stood thousands there, each unit of feet four times
+## longer). Anything else on rock keeps its foot: the lightning crosses rock
+## blocks (NightShadows.SKY), so a dead tree on the Reach's slope casts in a
+## flash as before.
 static func _foot(node: Node, lights: PackedVector2Array, flames: Array, solid := {}, cells := Rect2i()) -> bool:
 	if not node is Node2D:
 		return false
@@ -140,7 +143,8 @@ static func _foot(node: Node, lights: PackedVector2Array, flames: Array, solid :
 		return false
 	var stands := Rect2((node as Node2D).position + box.position, box.size)
 	var cell := Vector2i((stands.get_center() / TILE).floor())
-	if solid.has(cell) or (cells.has_area() and not cells.has_point(cell)) or NightShadows.holds_light(stands, lights):
+	var rim: bool = node.get_meta("rim", false)
+	if (rim and (solid.has(cell) or (cells.has_area() and not cells.has_point(cell)))) or NightShadows.holds_light(stands, lights):
 		return false
 	for i in lights.size():
 		if stands.grow(NightShadows.AGAINST).has_point(lights[i]):

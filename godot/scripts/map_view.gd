@@ -1219,7 +1219,7 @@ func _decor_rims(cells: Array[Vector2i]) -> void:
 		else:
 			(woods_beside.get_or_add(map_id, {}) as Dictionary)[cell] = pieces
 		for piece: Dictionary in pieces:
-			_add_wood(piece, cell, "" if map_id == data.id else map_id, looked if ridge and looked != data.id else "")
+			_add_wood(piece, cell, "" if map_id == data.id else map_id, looked if ridge and looked != data.id else "", true)
 
 
 ## Whether the crowns at `cell` are kept clear of trees: what stands on it
@@ -1359,7 +1359,7 @@ func _walled_in(cell: Vector2i, origin: Vector2i) -> bool:
 ## `shade_beside`: the map its shadow is cast for though it stands for this
 ## one, hidden while that map is drawn (the nearest of two standing the same
 ## trees on the ridge round them, _decor_rims: that map casts it then).
-func _add_wood(piece: Dictionary, cell: Vector2i, beside := "", shade_beside := "") -> void:
+func _add_wood(piece: Dictionary, cell: Vector2i, beside := "", shade_beside := "", rim := false) -> void:
 	var rect: Rect2 = piece["rect"]
 	var sprite := Sprite2D.new()
 	sprite.texture = _cut(piece["sheet"], rect)
@@ -1371,6 +1371,10 @@ func _add_wood(piece: Dictionary, cell: Vector2i, beside := "", shade_beside := 
 	# picture (PIX-490, NightShadowsLayer).
 	if piece.get("tall", false):
 		sprite.set_meta("tall", true)
+	# A rim's wood: no foot of its own where its rock or the map's edge
+	# stands (NightShadowsLayer._foot).
+	if rim:
+		sprite.set_meta("rim", true)
 	actors.add_child(sprite)
 	if beside != "":
 		(beside_nodes.get_or_add(beside, []) as Array).append(sprite)

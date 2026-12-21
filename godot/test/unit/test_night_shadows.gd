@@ -137,9 +137,9 @@ func test_a_foot_has_no_inside_and_blocks_every_way() -> void:
 			return Geometry2D.segment_intersects_segment(ray[0], ray[1], stroke[0], stroke[1]) != null), "%s is stopped" % [ray])
 
 
-## PIX-663: what stands in a block that casts already, or past the map's
-## edges where no lamp burns (a rim's woods on its rock and its pad), lays
-## no foot of its own; on open ground it does.
+## PIX-663: a rim's wood standing in a block that casts already, or past
+## the map's edges where no lamp burns (on its rock and its pad), lays no
+## foot of its own; on open ground it does.
 func test_a_foot_in_a_block_or_past_the_map_casts_none() -> void:
 	var cells := Rect2i(0, 0, 8, 8)
 	var solid := {Vector2i(2, 2): true}
@@ -148,6 +148,7 @@ func test_a_foot_in_a_block_or_past_the_map_casts_none() -> void:
 		var tree := Sprite2D.new()
 		tree.texture = picture
 		tree.set_meta("tall", true)
+		tree.set_meta("rim", true)
 		# Its picture's foot low in the cell.
 		tree.position = Vector2(each[0] * MapView.TILE) + Vector2(8, -8)
 		add_child_autofree(tree)
@@ -418,3 +419,28 @@ func test_the_setting_is_kept() -> void:
 	again.load_file()
 	assert_true(again.shadows, "kept on")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+
+
+## PIX-663's night check: a rim's wood on its rock, or past the map's edge,
+## stands no foot of its own (thousands of them, and the rock casts for the
+## lamps), but a dead tree or anything else on rock keeps one, for the
+## lightning crosses rock blocks (NightShadows.SKY) and the Reach's slope
+## lost its flash shadows when every tree on rock went without.
+func test_only_a_rims_wood_goes_without_a_foot_on_rock() -> void:
+	var image := Image.create(16, 32, false, Image.FORMAT_RGBA8)
+	var texture := ImageTexture.create_from_image(image)
+	var solid := {Vector2i(2, 2): true}
+	var cells := Rect2i(0, 0, 10, 10)
+	var on_rock := Vector2(2 * 16 + 8, 3 * 16 - 1)
+	for rim: bool in [false, true]:
+		for at: Vector2 in [on_rock, Vector2(20 * 16 + 8, 3 * 16 - 1)]:
+			var tree := Sprite2D.new()
+			tree.texture = texture
+			tree.offset = Vector2(0, -16)
+			tree.position = at
+			tree.set_meta("tall", true)
+			if rim:
+				tree.set_meta("rim", true)
+			var cast := NightShadowsLayer._foot(tree, PackedVector2Array(), [], solid, cells)
+			assert_eq(cast, not rim, "%s %s: %s" % ["a rim's wood" if rim else "a dead tree", "on rock" if at == on_rock else "past the edge", "no foot" if rim else "its foot, as before"])
+			tree.free()
