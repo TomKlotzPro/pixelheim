@@ -6165,6 +6165,10 @@ msgid "Past Ten"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Past the Frostgate the far ridge is snowy too, the rock beside it is toned as snow or burnt rock instead of a lime lawn, and no ridge burns under the snow"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Paths claim the wardrobe: every path dyes your garb in its colors, deepening with each rank - a Warlord finally LOOKS like a Warlord"
 msgstr ""
 
@@ -6386,6 +6390,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Ragged Edge"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Ragged Snow"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6910,6 +6918,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Snow lies in drifts with blue shadows, and the Mirefen is murk, sedge and puddles instead of camouflage dots"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Snow, ash and grass meet on ragged, bending lines instead of straight-sided squares, at the Frostgate's edges and along the Reach's north rim, and the snow frays within each cell"
 msgstr ""
 
 #: assets/data/changelog.json
