@@ -345,11 +345,13 @@ func test_a_letter_delivered_comes_back_with_the_save() -> void:
 
 # ---- Around the tin ----------------------------------------------------------------
 
+## Sela's word on paying for a bed is her talk's until the first night's
+## dream (PIX-672: said on waking, it made the night's plate three lines).
 func test_sela_has_a_word_the_first_night_and_bram_of_the_road() -> void:
-	assert_string_contains(state.upkeep.rest_at_inn(), "Heroes pay double. ...Fine. Half.")
+	assert_string_contains(Letters.room_line(state.progression), "Heroes pay double. ...Fine. Half.")
+	assert_false("Heroes pay double" in state.upkeep.rest_at_inn(), "never on the night's plate")
 	state.mark_seen("dream_courier")
-	state.pack.gold = 50
-	assert_false("Heroes pay double" in state.upkeep.rest_at_inn(), "once")
+	assert_eq(Letters.room_line(state.progression), "", "once the first night is slept")
 	assert_eq(Letters.news_for("villager_bram", state.progression), "", "the road's news waits for the letters")
 	state.questing.finish_dialogue("elder")
 	assert_string_contains(Letters.news_for("villager_bram", state.progression), "I lifted one rock. Supervised the rest.")

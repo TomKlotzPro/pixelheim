@@ -557,6 +557,12 @@ func talk(npc: Dictionary) -> void:
 	if news != "":
 		npc = npc.duplicate()
 		npc["lines"] = [news] + npc["lines"]
+	# Sela on paying for a bed, until the first night's (PIX-672: said on
+	# waking, it made the night's plate three lines over the room).
+	var room := Letters.room_line(GameState.progression) if npc["id"] == "innkeeper" else ""
+	if room != "":
+		npc = npc.duplicate()
+		npc["lines"] = npc["lines"] + [room]
 	# The elder and the mayor always know what comes next (PIX-144).
 	if npc["id"] in ["elder", "mayor"]:
 		var next := MainQuest.hint(GameState.progression, GameState.settlement, npc["id"])
