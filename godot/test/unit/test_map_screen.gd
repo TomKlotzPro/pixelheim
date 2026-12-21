@@ -458,7 +458,9 @@ func test_the_reach_is_painted_from_its_ground_and_its_names_are_clear() -> void
 ## the Ashenreach's middle the hero's mark and Pixelheim Gate's tag lie over
 ## the marsh; the Blackiron's strip holds the Shafts' door's name and the
 ## Miners' Camp, not the valley's too, and in French the Frostgate's holds
-## « La Grotte de glace », not the pass's. Tom's call: a larger page
+## « La Grotte de glace », not the pass's (charted, from the Blackiron's
+## camp, the English pass's name gives way to « The Ice Cave » too: the test
+## below puts the hero mid-map, so it never sees that). Tom's call: a larger page
 ## (PIX-403's "larger scale") would name them all.
 const CROWDED := [
 	"The Whispering Forest", "The Sunken Marsh", "The Blackiron Valley",
