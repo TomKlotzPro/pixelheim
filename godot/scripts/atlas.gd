@@ -34,7 +34,8 @@ const ORDER := [
 	"frostgate", "icecave", "icecave_lake", "icecave_glass", "greyhold", "cellars", "cellars_crypt", "cellars_hall", "deepwood",
 	"mountain_road",
 ]
-## Pixels per tile on a page: whole, as large as the window allows, within these.
+## Pixels per tile on a page: as large as the window allows, within these;
+## whole from 4 up (tile_px).
 const MIN_TILE := 2
 const MAX_TILE := 12
 ## The Reach's page goes by the Ashenreach's id, the plane's middle.
@@ -195,10 +196,14 @@ static func turn(pages: Array[String], at: String, delta: int) -> String:
 	return pages[wrapi(index + delta, 0, pages.size())]
 
 
-## Whole pixels per tile for a map `size` tiles big in a `box`, as large as
-## it fits: the Ashenreach at 7, the village at 9, a region at 11 or 12.
-static func tile_px(size: Vector2i, box: Vector2) -> int:
-	return clampi(mini(int(box.x / size.x), int(box.y / size.y)), MIN_TILE, MAX_TILE)
+## Pixels per tile for a map `size` tiles big in a `box`, as large as it
+## fits: whole from 4 up (the Ashenreach at 7, the village at 9, a region
+## at 11 or 12), a fraction under that (PIX-670: the whole Reach at 3 left
+## « The Whispering Forest » no room on its own ground; at 3.7 MapGround
+## paints each cell on whole pixels, 3 or 4 of them).
+static func tile_px(size: Vector2i, box: Vector2) -> float:
+	var fits := minf(box.x / size.x, box.y / size.y)
+	return clampf(floorf(fits) if fits >= 4.0 else fits, MIN_TILE, MAX_TILE)
 
 
 ## The waypoints as the list shows them: grouped by the page they stand on,
