@@ -47,7 +47,7 @@ permissions:
   contents: read
 
 env:
-  GODOT_VERSION: "4.7.1"
+  GODOT_VERSION: "4.7.2"
   ROUNDS: ${{ inputs.rounds || '5' }}
   LOAD: ${{ inputs.load || '2' }}
   WINDOWED_ROUNDS: ${{ inputs.windowed_rounds || '1' }}
