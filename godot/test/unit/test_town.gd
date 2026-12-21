@@ -342,11 +342,11 @@ func test_closing_any_conversation_is_announced() -> void:
 func test_a_night_at_the_inn_wakes_at_dawn_and_halves_in_a_town() -> void:
 	# Whole or hurt, a night is a night (PIX-246): it skips the dark.
 	state.world.steps = 0.7 * DayNight.DAY_CYCLE_STEPS
-	# The first night has Sela's word first (PIX-253); the dream it brings
-	# is dreamt after.
-	state.mark_seen("dream_courier")
-	# No inn stands yet (PIX-595): the night was in Sela's tent, as she offered.
-	assert_eq(state.upkeep.rest_at_inn(), "You sleep in Sela's tent and wake at dawn, fully restored. -10 gold.")
+	# No inn stands yet (PIX-595): the night was in Sela's tent, as she
+	# offered. Her word on the first night is her talk's (PIX-672), so the
+	# night's line is the night alone, the first dream still to come.
+	assert_ne(Letters.room_line(state.progression), "", "her word still due")
+	assert_eq(state.upkeep.rest_at_inn(), "You wake in Sela's tent, whole again. -10 gold.")
 	assert_eq(state.pack.gold, 20)
 	assert_eq(state.world.steps, float(DayNight.DAY_CYCLE_STEPS), "the next morning")
 	assert_eq(DayNight.clock(state.world.steps), Vector2i(6, 0), "at six")
@@ -357,7 +357,7 @@ func test_a_night_at_the_inn_wakes_at_dawn_and_halves_in_a_town() -> void:
 	state.pack.gold = 20
 	state.settlement.town_tier = 3
 	state.hero.hp = 1
-	assert_string_contains(state.upkeep.rest_at_inn(), "You sleep at the inn and wake at dawn", "the inn stands again")
+	assert_string_starts_with(state.upkeep.rest_at_inn(), "You wake at the inn, whole again.", "the inn stands again")
 	assert_eq(state.pack.gold, 15)
 	state.pack.gold = 0
 	state.hero.hp = 1

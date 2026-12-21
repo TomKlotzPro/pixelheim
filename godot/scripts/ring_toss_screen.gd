@@ -66,12 +66,15 @@ func _open() -> void:
 		var mark := ColorRect.new()
 		mark.color = Color(UiStyle.FADED, 0.4)
 		mark.size = Vector2(22, 22)
-		mark.position = Vector2(560 + i * 34, 390)
+		mark.position = Vector2(560 + i * 34, 376)
 		add_child(mark)
 		marks.append(mark)
-	score = UiStyle.strong("", 16, UiStyle.INK, Vector2(240, 430))
+	# The score and the throw's word read as the ledger's status does, at
+	# the reading size (PIX-672: with Large reading text they stayed small),
+	# a prize's two lines of it inside the page.
+	score = UiStyle.strong("", UiStyle.reading(16), UiStyle.INK, Vector2(240, 410))
 	add_child(score)
-	status = UiStyle.label("", 14, UiStyle.INK, Vector2(240, 470))
+	status = UiStyle.label("", UiStyle.reading(14), UiStyle.INK, Vector2(240, 456))
 	status.custom_minimum_size = Vector2(800, 0)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(status)

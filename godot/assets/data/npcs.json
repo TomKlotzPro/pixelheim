@@ -259,7 +259,7 @@
       "minTownTier": 0,
       "ashesLines": [
         "The hall stood. Stone does that. Everything else is cinders and stubbornness.",
-        "The board on the square lists what we need to rebuild. Coin and a little from the wilds - we'll do the rest."
+        "Bring coin to my ledger, and a little from the wilds. We'll do the rest - we're very good at the rest."
       ]
     },
     {
@@ -502,7 +502,7 @@
       "wander": false,
       "lines": [
         "Don't look at me like that. I'm the honest kind of smuggler. I only rob other smugglers.",
-        "Their captain sits on the north-east beach counting what isn't his. Someone ought to send him on his way."
+        "Their captain counts what isn't his all day. Someone ought to send him on his way."
       ],
       "linesWhen": [
         {"when": {"kind": "project", "projectId": "waystation_saltmere"}, "lines": ["That lamp on the road has cost me a good dark night's work. I've written to complain."]},
@@ -794,7 +794,7 @@
       },
       "meetLines": [
         "Careful in the fen. I patch up what it bites, but I am running out of reeds to bind with.",
-        "A town with a shrine and no healer... bring me three marsh reeds and I will set up beside it."
+        "A town with a shrine and no healer... I would set up beside it, given the means."
       ],
       "askLine": "Three marsh reeds, and my tent moves to Pixelheim.",
       "joinedLine": "Reeds enough to start with. Find me by the shrine - and come to me before you climb.",
@@ -847,7 +847,7 @@
       },
       "meetLines": [
         "A bard in a forest sings to trees. Trees, friend, do not tip.",
-        "A troll in this wood took my lute to pick its teeth with. Get it back and I will make your battles sound like legends, by Pixelheim's lamplight."
+        "A troll in this wood took my lute to pick its teeth with. I asked for it back. Politely. Twice."
       ],
       "askLine": "My lute back from the troll, and I follow you home.",
       "tierLine": "Sing for a hamlet? Darling, no. Light some lamps first - make Pixelheim a village, then we talk.",
@@ -944,7 +944,7 @@
       },
       "meetLines": [
         "I count coins for caravans that never stop anywhere worth banking in.",
-        "Put two gems in a vault worth guarding, and I will make Pixelheim's money WORK."
+        "Give me a vault worth guarding, and I will make Pixelheim's money WORK."
       ],
       "askLine": "Two gems for the vault, and the bank follows you home.",
       "tierLine": "A bank needs streets and lamps, not a hamlet of tents. Grow Pixelheim into a village and we will talk.",
@@ -1001,7 +1001,7 @@
       "perk": "Tam's stew at Sela's inn: a night there leaves you rested for longer",
       "inn": {
         "fights": 10,
-        "line": "Well rested, too, after a bowl of Tam's stew: more XP for your next %d fights."
+        "line": "Rested on Tam's stew: more XP for %d fights."
       },
       "homecoming": {
         "x": 50,
@@ -1040,7 +1040,7 @@
       },
       "meetLines": [
         "My canary's down there. She tells us when the air goes bad. Without her we're digging blind.",
-        "Last I heard her singing, it was off the west gallery. Small cage. Very cross bird."
+        "Twelve years she's been down the shafts with me. Sings flat, bites hard, never once wrong about the air."
       ],
       "townLines": [
         "Hilda lets me work her bellows. The canary supervises. Loudly.",
@@ -1209,7 +1209,7 @@
     "name": "Barker Jory",
     "wander": false,
     "lines": [
-      "Roll up, roll up! Three rings, three pegs - land two and the prize is yours!",
+      "Roll up, roll up! Three rings, one peg - land two and the prize is yours!",
       "Free to play on a festival day. The mayor's paying, so throw as often as you like."
     ]
   }

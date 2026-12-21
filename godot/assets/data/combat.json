@@ -611,7 +611,7 @@
     },
     "mines": {
       "wildXp": 0.35,
-      "name": "the Blackiron valley",
+      "name": "the Blackiron Valley",
       "dropFloor": 6,
       "eliteChance": 0.12,
       "monsters": [
@@ -627,7 +627,7 @@
     },
     "shafts": {
       "wildXp": 0.35,
-      "name": "the Blackiron shafts",
+      "name": "the Blackiron Shafts",
       "dropFloor": 7,
       "eliteChance": 0.15,
       "monsters": [
@@ -667,7 +667,7 @@
     },
     "cellars": {
       "wildXp": 0.4,
-      "name": "the Greyhold cellars",
+      "name": "the Greyhold Cellars",
       "dropFloor": 9,
       "eliteChance": 0.15,
       "monsters": [
@@ -687,7 +687,7 @@
     },
     "frost": {
       "wildXp": 0.4,
-      "name": "the Frostgate pass",
+      "name": "the Frostgate Pass",
       "dropFloor": 9,
       "eliteChance": 0.12,
       "monsters": [
@@ -707,7 +707,7 @@
     },
     "icecave": {
       "wildXp": 0.4,
-      "name": "the ice cave",
+      "name": "the Ice Cave",
       "dropFloor": 10,
       "eliteChance": 0.15,
       "monsters": [
@@ -727,7 +727,7 @@
     },
     "road": {
       "wildXp": 1.0,
-      "name": "the mountain road",
+      "name": "the Mountain Road",
       "dropFloor": 10,
       "eliteChance": 0.15,
       "monsters": [
@@ -5509,7 +5509,7 @@
           "sound": "slime_attack"
         }
       },
-      "where": "the grotto three floors down the sea cave",
+      "where": "the grotto three floors down the Sea Cave",
       "notice": "",
       "seen": "The Tidecaller heaves itself up off a ladle, a dented stewpot on its head for a crown. That's Tam's pot!"
     },
@@ -5565,7 +5565,7 @@
           "sound": "rumble"
         }
       },
-      "where": "the Black Seam, three floors down the Blackiron shafts",
+      "where": "the Black Seam, three floors down the Blackiron Shafts",
       "notice": "",
       "seen": "The Seam Warden heaves itself up off a black ingot stamped with five marks. It has been keeping it warm since spring."
     },
@@ -5620,7 +5620,7 @@
           "sound": "knight_attack"
         }
       },
-      "where": "the Captain's Hall, three floors down the Greyhold cellars",
+      "where": "the Captain's Hall, three floors down the Greyhold Cellars",
       "notice": "",
       "seen": "The Hollow Captain rises from his chair. \"None pass. Not till Oskar comes home.\"",
       "yieldsAt": 0.3,
@@ -5693,7 +5693,7 @@
           "sound": "cast_ice"
         }
       },
-      "where": "the glass hall, three floors down the ice cave",
+      "where": "the Glass Hall, three floors down the Ice Cave",
       "notice": "",
       "seen": "Rimefang uncoils from a brass lantern, the only warm thing down here, and the air turns to needles. It was never guarding it. It was only ever cold."
     },
@@ -5758,7 +5758,7 @@
           "sound": "ghost_attack"
         }
       },
-      "where": "the old kings' strongroom, two floors down the Kings' Vault",
+      "where": "the Kings' Strongroom, two floors down the Kings' Vault",
       "notice": "",
       "seen": "Grimshade peels itself off the wall!",
       "homecoming": "Grimshade is gone from the kings' strongroom. Odo swears the shadows in his cellar are smaller now."
@@ -5817,7 +5817,7 @@
           "sound": "skeleton_attack"
         }
       },
-      "where": "the tombs of the kings, three floors down the Kings' Vault",
+      "where": "the Tombs of the Kings, three floors down the Kings' Vault",
       "notice": "",
       "seen": "The Bone Abbot raises its hand, and the floor answers.",
       "homecoming": "The Bone Abbot's congregation is dust, down among the stone kings. Brother Teo rang Greyhold's bell for you."
@@ -5935,7 +5935,7 @@
           "sound": "demon_attack"
         }
       },
-      "where": "the kings' armoury, four floors down the Kings' Vault",
+      "where": "the Kings' Armoury, four floors down the Kings' Vault",
       "notice": "",
       "seen": "Ironheart's furnace roars open!",
       "homecoming": "Ironheart's furnace is cold. Hilda has hung its grips over her anvil and won't let anyone touch them."
@@ -6232,7 +6232,7 @@
       "speed": 26,
       "hp": 220,
       "near": 5,
-      "where": "Walk it down from the cave mouth at the top of the Frostgate pass to Gunnar's camp.",
+      "where": "Walk it down from the cave mouth at the top of the Frostgate Pass to Gunnar's camp.",
       "ambushes": [
         {
           "at": 2,
