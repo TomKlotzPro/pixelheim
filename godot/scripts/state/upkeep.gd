@@ -199,14 +199,13 @@ func use_item(item_id: String, ailing: Array = []) -> Dictionary:
 
 
 ## The inn, or Sela's tent before it's rebuilt: a bed for coin, half price
-## in a town (restAtInn). Returns the innkeeper's line.
+## in a town (restAtInn). Returns the night's line: one line on the plate
+## (PIX-672: with Sela's word on the first night it was three, over the
+## room; her word is her talk's now, Letters.room_line).
 func rest_at_inn() -> String:
 	var cost := Town.rest_cost_for(owner.town_tier())
 	if owner.pack.gold < cost:
 		return Text.t("No coin, no bed: a night costs %d gold.") % cost
-	# The courier's first paid night under Sela's roof (PIX-253): she has a
-	# word about it.
-	var sela := Letters.room_line(owner.progression)
 	owner.pack.gold -= cost
 	owner.make_whole()
 	owner.spoils.wake_the_wilds()
@@ -215,19 +214,19 @@ func rest_at_inn() -> String:
 	sleep_till_morning()
 	# While the inn is ash the bed is Sela's tent, as her offer says (PIX-595).
 	var inn := owner.holdings.project_built("the_inn")
-	var line := (Text.t("You sleep at the inn and wake at dawn, fully restored. -%d gold.") if inn else Text.t("You sleep in Sela's tent and wake at dawn, fully restored. -%d gold.")) % cost
+	var line := (Text.t("You wake at the inn, whole again. -%d gold.") if inn else Text.t("You wake in Sela's tent, whole again. -%d gold.")) % cost
 	# The inn rebuilt (PIX-206): a real bed leaves the hero rested a while.
 	if inn:
 		# Tam's stew back on the menu (PIX-255): longer, with a word for it.
 		var stew := owner.holdings.inn_rested()
 		var fights := int(Town.rested_terms("innFights")) + int(stew["fights"])
 		owner.settlement.house["rested"] = maxi(int(owner.settlement.house.get("rested", 0)), fights)
-		var rested := String(stew["line"]) if String(stew["line"]) != "" else Text.t("Well rested, too: more XP for your next %d fights.")
+		var rested := String(stew["line"]) if String(stew["line"]) != "" else Text.t("Rested: more XP for %d fights.")
 		line += " " + rested % fights
 	owner.pack_changed()
 	# Saved as they wake, rested too: the quill and "Saved" (PIX-302 step 4).
 	owner.save_now(owner.SLEPT)
-	return sela + " " + line if sela != "" else line
+	return line
 
 
 ## A moment on a waystation's bench by its ember lamp (PIX-322): whole

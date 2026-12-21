@@ -19,7 +19,7 @@ func _intro() -> String:
 	return {
 		"storage": "What the house keeps, safe and weightless.",
 		"workbench": "Both trades, at home: forge and brew without walking to town.",
-		"trophies": "Shelve a trophy for power; take it back down any time.",
+		"trophies": "Shelve a trophy to show it off; take it back down any time.",
 		"nook": "Two of a brew distill into one better one.",
 	}[mode]
 
@@ -116,6 +116,15 @@ func _open() -> void:
 	# the counter's card: the words' room with the scrollbar, as it keeps.
 	if mode == "workbench":
 		info.custom_minimum_size.x = CARD.size.x - 2 * UiStyle.INSET - ShopScreen.BAR - Layout.BAR_GAP
+
+
+## A trophy shelved or taken down hangs on the wall at once (PIX-672), the
+## room behind the screen.
+func _act() -> void:
+	super()
+	if mode == "trophies":
+		for wall: Node in get_tree().get_nodes_in_group(RoomsLayer.TROPHY_WALL):
+			RoomsLayer.hang_trophies(wall as Node2D)
 
 
 func _row_for(label: String, note: String, enabled: bool, action: Callable, why := "Not possible right now.") -> Dictionary:

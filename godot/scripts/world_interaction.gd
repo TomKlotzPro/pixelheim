@@ -312,14 +312,15 @@ func _station(cell: Vector2i) -> bool:
 ## A letter's answer read where it was written (PIX-255, chapter 4: Captain
 ## Hale's order book, the last page he wrote). Shut until its letter is
 ## delivered; the first time, its page in a conversation, kept in the story
-## ledger as it closes (a main quest step); a short word after.
+## ledger as it closes, read to its end (a main quest step: PIX-671, Esc on
+## its first line kept it read); a short word after.
 func read(reading: Dictionary) -> void:
 	var lines := Letters.reading_lines(reading, GameState.progression, Routes.lamps(GameState.settlement).size())
 	if not Letters.reads_now(reading, GameState.progression):
 		world.messages.flash(String(lines[0]))
 		return
 	var scene_id := String(reading["sceneId"])
-	GameState.dialogue_closed.connect(func(_who: String) -> void: GameState.mark_seen(scene_id), CONNECT_ONE_SHOT)
+	_once_heard(GameState.mark_seen.bind(scene_id))
 	var box := preload("res://scripts/dialogue_box.gd").new()
 	box.npc = {"id": scene_id, "name": String(reading["name"]), "lines": lines}
 	world.add_child(box)
@@ -407,13 +408,15 @@ func talk(npc: Dictionary) -> void:
 		if GameState.progression.prologue != Prologue.DONE:
 			npc = npc.duplicate()
 			npc["lines"] = Prologue.lines_of(npc, GameState.progression.prologue)
-			# The beam comes off the one pinned as the line that shifts it
-			# is read (PIX-515), or as the hero leaves before: the night
-			# moves on either way (Questing._prologue_talk).
+			# The beam comes off the one pinned as the line that shifts it,
+			# their first, is read (PIX-515). Left before, it stays on them
+			# and the night waits (PIX-671); left after, they are up, and the
+			# next word starts past that line.
 			if Prologue.pinned(npc, GameState.progression.prologue) and Prologue.step_of(npc["id"]) == GameState.progression.prologue:
-				var free: Callable = world.folk.unpin.bind(String(npc["id"]))
-				box.turned.connect(free)
-				box.tree_exited.connect(free)
+				if world.folk.risen(String(npc["id"])):
+					npc["lines"] = Array(npc["lines"]).slice(1)
+				else:
+					box.turned.connect(world.folk.unpin.bind(String(npc["id"])))
 		box.npc = npc
 		world.add_child(box)
 		return
@@ -435,16 +438,17 @@ func talk(npc: Dictionary) -> void:
 		box.npc = npc
 		world.add_child(box)
 		return
-	# A letter carried to them (PIX-253): their answer, and as it closes the
-	# letter is theirs - and, for Morvax's, the mountain shakes (step 8).
+	# A letter carried to them (PIX-253): their answer, and as it closes,
+	# heard out, the letter is theirs - and, for Morvax's, the mountain
+	# shakes (step 8). Left before, the next word is the answer again
+	# (PIX-671).
 	var letter := GameState.questing.letter_for(npc["id"])
 	if not letter.is_empty():
 		npc = npc.duplicate()
 		npc["lines"] = Letters.answer(letter)
 		var then := Letters.then_lines(letter)
 		if not then.is_empty():
-			var who: Dictionary = npc
-			GameState.dialogue_closed.connect(func(_who: String) -> void: world.stage.mountain_shakes(who, then), CONNECT_ONE_SHOT)
+			_once_heard(world.stage.mountain_shakes.bind(npc, then))
 		box.npc = npc
 		world.add_child(box)
 		return
@@ -553,6 +557,12 @@ func talk(npc: Dictionary) -> void:
 	if news != "":
 		npc = npc.duplicate()
 		npc["lines"] = [news] + npc["lines"]
+	# Sela on paying for a bed, until the first night's (PIX-672: said on
+	# waking, it made the night's plate three lines over the room).
+	var room := Letters.room_line(GameState.progression) if npc["id"] == "innkeeper" else ""
+	if room != "":
+		npc = npc.duplicate()
+		npc["lines"] = npc["lines"] + [room]
 	# The elder and the mayor always know what comes next (PIX-144).
 	if npc["id"] in ["elder", "mayor"]:
 		var next := MainQuest.hint(GameState.progression, GameState.settlement, npc["id"])
@@ -590,9 +600,10 @@ func talk(npc: Dictionary) -> void:
 
 
 ## What a talk leads to (the ring toss, the ledger, Morvax's choice, Maren's
-## story told), once the talk in hand is heard to its end. Left before (Esc,
-## a step away), it opens nothing, as it takes no quest (PIX-486, PIX-665:
-## Esc on Barker Jory's first line opened the ring toss).
+## story told, a page read, the mountain's quake), once the talk in hand is
+## heard to its end. Left before (Esc, a step away), it opens nothing, as it
+## takes no quest (PIX-486, PIX-665: Esc on Barker Jory's first line opened
+## the ring toss; PIX-671).
 func _once_heard(then: Callable) -> void:
 	GameState.dialogue_closed.connect(func(_who: String) -> void:
 		if GameState.questing.heard_out:

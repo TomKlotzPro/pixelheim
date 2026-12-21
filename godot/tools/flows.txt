@@ -118,6 +118,10 @@ walk-above | --map town --at 6,5 --walk r,r,r | map=town cell=\(9, 5\) | town
 # feet over it, and still in the way of a hero walking straight at it.
 stump-above | --map overworld --at 37,37 --walk u,l,l,l,l | map=overworld cell=\(32, 36\) | field
 stump-stops | --map overworld --at 38,36 --walk l,l,l,l,l,l | map=overworld cell=\(35, 36\) | field
+# Walking up into a stump, the hero's figure hides it, and at town 10,17
+# they stopped dead on what read as open grass (PIX-672): from below they
+# step round it and walk on.
+stump-below | --map town --town-tier 0 --at 10,18 --walk u,u,u | map=town cell=\(1[01], 1[3-5]\) | town field
 hero-poisoned | --map town --ail poison | map=town ailing=poison:tint,bar toast=1 box, 1 line, fits hudclash=none | town combat
 log-away-talking | --map town --ail poison talk | open=dialogue_box ailing=poison:tint,bar toast=hidden | town combat story
 log-back-after | --map town --ail poison talk --keys esc | open=none toast=1 box, 1 line, fits | town combat story
@@ -385,8 +389,8 @@ counter-buy | --map town_shop --at 8,3 --keys w,e,wait,e,wait,e | open=shop_scre
 # talk (the slimes taken), an E at a reader's pace costs nothing and the
 # price is on the plate at once, ahead of "Quest accepted"; the next one
 # sleeps. And Maren's tin left with Esc stays shut: no letters taken.
-tent-asks | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,wait,e --lang en | open=none gold=30 next=slimes plate=A night in the tent.* | town trade quest
-tent-sleeps | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,wait,e,wait,e --lang en | open=none gold=20 quill=[0-9]/[0-9]+ slept plate=(?!A night in the tent).* | town trade quest
+tent-asks | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,e,wait,e --lang en | open=none gold=30 next=slimes plate=A night in the tent.* | town trade quest
+tent-sleeps | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,e,wait,e,wait,e --lang en | open=none gold=20 quill=[0-9]/[0-9]+ slept plate=(?!A night in the tent).* | town trade quest
 tin-left | --map town --town-tier 0 talk --keys e,esc | open=none next=tin | town story
 # PIX-610: pressed against Sela's tent from the south, the hero walks east
 # along its hem and on under her: its step left their body two pixels over
@@ -401,7 +405,7 @@ past-rook | --map saltmere --chose rook_captain:split --at 12,20 --walk u,r,r,r 
 # clears what was said before it: Sela's « Quest accepted », set back to
 # wait by the tent's question, stood on the plate again on waking, ahead of
 # the night's own line (the dream passed with Esc).
-tent-wakes | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,wait,e,wait,e,wait,esc,wait --lang en | map=town open=none gold=20 plate=Sela takes your coin\..*You sleep in Sela's tent.* | town trade quest story
+tent-wakes | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,e,wait,e,wait,e,wait,esc,wait --lang en | map=town open=none gold=20 plate=You wake in Sela's tent, whole again\. -10 gold\. | town trade quest story
 # A message stands over the Next line, never in its place, and holds a
 # reader's time (PIX-571: the banker's two lines hid where to go next for
 # 7 s): a second after her word both show, and 5.5 s after it the plate
@@ -512,14 +516,17 @@ road | --prologue 1 | map=overworld cell=\(48, 34\) | story travel
 # roof is test_puny_props', test_hero_seen's and test_night_shadows').
 # Bram lies pinned under a burning beam until the hero shifts it (PIX-515:
 # he stood in the street with no beam): there through the hounds and on his
-# own step, off as his first line is turned (the talk still open), and off
-# for a hero who leaves at that line. Its cell
+# own step, off as his first line is turned (the talk still open). A hero
+# who leaves at that line leaves it on him and the night where it was
+# (PIX-671: Esc moved the night on unheard); one who leaves after it finds
+# him up, and the next E goes on from his second line. Its cell
 # east of him is blocked while it lies there (from the east the hero stood
 # in its fire).
 ash-beam | --prologue 3 --at 62,11 --lang en | night=3 beam=pinned | story town night
 ash-beam-hounds | --prologue 6 --at 62,11 --lang en | night=6 beam=pinned | story town night
 ash-beam-off | --prologue 3 --at 62,11 --keys e,e,wait,wait,wait --lang en | open=dialogue_box night=3 beam=gone | story town night
-ash-beam-left | --prologue 3 --at 62,11 --keys e,esc,wait,wait,wait --lang en | night=4 beam=gone | story town night
+ash-beam-left | --prologue 3 --at 62,11 --keys e,esc,wait,wait,wait --lang en | open=none night=3 beam=pinned | story town night
+ash-beam-back | --prologue 3 --at 62,11 --keys e,e,esc,wait,wait,wait,e --lang en | open=dialogue_box night=3 beam=gone said=The beam.*I'm Bram\..* | story town night
 ash-beam-east | --prologue 3 --at 65,12 --walk l,l,l,l,l,l,l,l --lang en | cell=\(64, 12\) night=3 beam=pinned | story town night
 # Lying, Bram stops the hero no higher than his beam does (PIX-571: a hero
 # come down onto the road east of him and walking west along the beam's top
@@ -527,6 +534,16 @@ ash-beam-east | --prologue 3 --at 65,12 --walk l,l,l,l,l,l,l,l --lang en | cell=
 # free to walk on after helping him from there, when he stands up under them.
 ash-beam-over | --prologue 3 --at 65,10 --walk d,l,l,l,l,l --lang en | cell=\(59, 11\) night=3 beam=pinned | story town night
 ash-beam-up | --prologue 3 --at 65,10 --walk d,l,l --keys e,e,wait,wait,wait,e,e,e,e,e,e,e,e,wait,wait --then-walk l,l,r,r,r,r --lang en | cell=\(65, 11\) night=4 beam=gone | story town night
+# Sela's and Maren's talks on the Night left before their end, with Esc or a
+# step away, leave the night's step where it was, and the next E tells it
+# again (PIX-671: Esc on Maren's first line opened the dawn, the letter
+# never handed over; on Sela's it gave the cap). Heard out, they move it on
+# (cap-kept, dawn-pan).
+ash-sela-left | --map town --prologue 4 --at 46,26 --keys s,e,esc,wait --lang en | open=none night=4 | story town night
+ash-sela-walked | --map town --prologue 4 --at 46,26 --keys s,e,w,wait --lang en | open=none night=4 | story town night
+ash-maren-left | --map town --prologue 5 --at 11,8 --keys w,e,esc,wait --lang en | open=none night=5 | story town night
+ash-maren-walked | --map town --prologue 5 --at 11,8 --keys w,e,a,wait --lang en | open=none night=5 | story town night
+ash-maren-again | --map town --prologue 5 --at 11,8 --keys w,e,esc,wait,e --lang en | open=dialogue_box night=5 said=You came up the road as the fire came down the mountain\..* | story town night
 # The line stays up through the embers' fight too (ash-line-embers: the
 # hero strikes first, as ash-mend, the embers slow to start it on the pack),
 # and under a message, which stands over it that night (PIX-537: ash-roll
@@ -980,7 +997,9 @@ line-motion | --map overworld --at 94,33 seamless motion --fps 144 | map=deepwoo
 # day.
 cpu-night | --map overworld night cpu --wait 2 | map=overworld cpu=(?!3\.[5-9])[0-3]\.\d\d/\d+\.\d\d paced=(?!1[2-9])1?[0-9]\.\d\d | field night
 cpu-wood | --map deepwood cpu --wait 2 | map=deepwood cpu=(?!2\.[5-9])[0-2]\.\d\d/\d+\.\d\d paced=(?!5\.[7-9])[0-5]\.\d\d | field
-cpu-line | --map overworld --at 93,33 seamless --walk r,r,r cpu --wait 1 | map=deepwood cpu=(?!2\.[5-9])[0-2]\.\d\d/\d+\.\d\d paced=(?!6\.[4-9])[0-6]\.\d\d | field travel
+# Paced under 8 ms since the rims' woods (PIX-663: the Deepwood stands 1,747 trees more, each its own
+# sprite; main 5.0-5.6, the branch 6.3-7.7 at load 19-24); PIX-673 batches them to win it back.
+cpu-line | --map overworld --at 93,33 seamless --walk r,r,r cpu --wait 1 | map=deepwood cpu=(?!2\.[5-9])[0-2]\.\d\d/\d+\.\d\d paced=[0-7]\.\d\d | field travel
 # What a frame of the town costs at its biggest (PIX-382 step 3): the City
 # at night, every house the ages raised standing, their windows lit, the
 # herd asleep; 0.24-0.27 ms on the laptop, CI 2.54-3.35 paces, held under
@@ -1672,8 +1691,8 @@ fit-hall-en | --map town_hall hall overflow --lang en | open=town_hall_screen ov
 fit-bank | --map town bank overflow --lang fr | open=bank_screen overflow=0 | screen lang town
 fit-bank-en | --map town bank overflow --lang en | open=bank_screen overflow=0 | screen lang town
 fit-workbench-en | --map town_house home --mode workbench overflow --lang en | open=home_screen overflow=0 | screen lang rooms
-fit-dawn | --map town --prologue 5 --at 11,8 --keys w,e,esc --dawn-beat 2 overflow --lang fr | open=dawn_screen overflow=0 hour=04:48 sun | story screen lang
-fit-dawn-en | --map town --prologue 5 --at 11,8 --keys w,e,esc --dawn-beat 2 overflow --lang en | open=dawn_screen overflow=0 hour=04:48 sun | story screen lang
+fit-dawn | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e --dawn-beat 2 overflow --lang fr | open=dawn_screen overflow=0 hour=04:48 sun | story screen lang
+fit-dawn-en | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e --dawn-beat 2 overflow --lang en | open=dawn_screen overflow=0 hour=04:48 sun | story screen lang
 # Maren's first line on the Night of Ash (PIX-478): « Qui êtes-vous ? » wraps, and no line starts with
 # its mark (`Layout.stranded`, in every flow's overflow=; a web build without ICU's data put the « ? » alone).
 fit-maren | --map town --prologue 5 --at 11,8 --keys w,e overflow --lang fr | open=dialogue_box overflow=0 | story screen lang

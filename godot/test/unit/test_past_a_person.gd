@@ -81,3 +81,41 @@ func test_a_person_in_the_heros_own_row_still_stops_them() -> void:
 		var step := await _step(PERSON + Vector2i.LEFT, Vector2(0, off), Vector2.RIGHT)
 		assert_eq(step, Vector2.ZERO, "%s px off the row's middle: no way round them" % off)
 
+
+## A stump on `cell`, its body as MapView._add_solid_decor makes it.
+func _stump(cell: Vector2i) -> void:
+	var body := StaticBody2D.new()
+	var shape := CollisionShape2D.new()
+	shape.shape = RectangleShape2D.new()
+	(shape.shape as RectangleShape2D).size = Scatter.STUMP_FOOT.size
+	shape.position = Scatter.STUMP_FOOT.get_center()
+	body.add_child(shape)
+	body.position = Vector2(cell * MapView.TILE)
+	body.add_to_group(Scatter.STUMP_BODIES)
+	add_child_autofree(body)
+
+
+## PIX-672: walking up into a stump the hero's figure hides it (it is
+## shorter than they are), and at town 10,17 they stopped dead on what read
+## as open grass, their body 3.25 px over its foot: from anywhere under its
+## foot they step round it, the nearer way. From the side it shows beside
+## them, and stops them still (PIX-571).
+func test_a_hero_walking_up_into_a_stump_steps_round_it() -> void:
+	var cell := Vector2i(6, 5)
+	_stump(cell)
+	var foot := Rect2(Vector2(cell * MapView.TILE) + Scatter.STUMP_FOOT.position, Scatter.STUMP_FOOT.size)
+	var under := foot.end.y - Player.BODY_AT.y + Player.BODY.y / 2.0 + 0.5
+	for x: float in [foot.get_center().x - 3.0, foot.get_center().x, foot.get_center().x + 3.0, foot.end.x + Player.BODY.x / 2.0 - 3.25]:
+		_hero.position = Vector2(x, under)
+		await wait_physics_frames(2)
+		assert_true(_hero.test_move(_hero.global_transform, Vector2.UP), "%s: its foot in the way" % x)
+		var step := _hero._past_body(Vector2.UP)
+		assert_ne(step, Vector2.ZERO, "%s: a way round" % x)
+		assert_eq(step.y, 0.0, "%s: across" % x)
+		assert_lte(absf(step.x), float(Player.STUMP_REACH), "%s: no further than its foot" % x)
+		assert_false(_hero.test_move(_hero.global_transform.translated(step), Vector2.UP), "%s: and on up past it" % x)
+	_hero.position = Vector2(foot.end.x + Player.BODY.x / 2.0 + 0.5, foot.get_center().y - Player.BODY_AT.y)
+	await wait_physics_frames(2)
+	assert_true(_hero.test_move(_hero.global_transform, Vector2.LEFT), "beside it, its foot in the way")
+	assert_eq(_hero._past_body(Vector2.LEFT), Vector2.ZERO, "walking straight at it from the side: stopped")
+

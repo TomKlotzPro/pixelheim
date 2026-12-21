@@ -1,6 +1,33 @@
 {
   "releases": [
     {
+      "version": "0.458.0",
+      "date": "2026-12-21",
+      "codename": "Loose Threads",
+      "notes": [
+        "Shelved trophies hang on the house's wall as their own pictures and the wall follows the shelf at once, a hero walking up into a stump steps round it, and Sela's tent joke comes in her talk instead of on the wake plate",
+        "Jory's Ring Toss is three rings and one peg, and its lines fit with large reading text; the Bestiary spells every place as the map does, and quest givers no longer repeat their ask in their last line"
+      ]
+    },
+    {
+      "version": "0.457.0",
+      "date": "2026-12-21",
+      "codename": "Every Rim",
+      "notes": [
+        "Every rock rim, the ground drawn past a map's edge and the far ridge grow mixed woods, two trees to a cell with broken edges, instead of a ruled grid of one pine, on all nine maps with rock",
+        "A dead tree no longer hides behind a rim tree, and dead trees on rock still cast their shadow in a lightning flash"
+      ]
+    },
+    {
+      "version": "0.456.0",
+      "date": "2026-12-21",
+      "codename": "Heard Out",
+      "notes": [
+        "A story talk left early with Esc or a step moves nothing on: in the Night of Ash, Maren, Sela and Bram stay where they were and the next E tells it again, letters and keepsakes are handed over only once their answer is heard, and the Hollow Captain's and Morvax's last words can't be left",
+        "The fully charted world map names every door, the Blackiron Shafts included, with no name lying over another region's ground: a map's own name gives way first, and a long name may stack on two or three lines"
+      ]
+    },
+    {
       "version": "0.455.0",
       "date": "2026-12-18",
       "codename": "Own Ground",

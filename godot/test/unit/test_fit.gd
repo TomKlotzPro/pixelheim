@@ -182,10 +182,32 @@ func test_stats_and_skills_fit_in_large_text() -> void:
 	GameState.settings.large_text = true
 	# And every card that reads in it (PIX-477, PIX-483): it keeps its size.
 	# And the descriptions that grow with it (PIX-484): the pack's, the journal's.
-	var kinds: Array[String] = ["stats", "skills", "shop", "bank", "town_hall", "bounty", "home", "inventory", "journal"]
+	var kinds: Array[String] = ["stats", "skills", "shop", "bank", "town_hall", "bounty", "home", "inventory", "journal", "ring_toss"]
 	var out := await _fits(kinds)
 	GameState.settings.large_text = before
 	assert_eq(out.size(), 0, "\n".join(out))
+
+
+## PIX-672: the Ring Toss's score and its throw's word grow with Large
+## reading text, as the ledger's status line does (they stayed small), and
+## its longest word, a prize won, keeps inside its page in either language.
+func test_the_ring_toss_reads_large() -> void:
+	var before: bool = GameState.settings.large_text
+	GameState.settings.large_text = true
+	var page := Rect2(200, 150, 880, 400).grow(-UiStyle.INSET)
+	for language in LANGUAGES:
+		Text.apply(language)
+		var toss := RingTossScreen.new()
+		add_child(toss)
+		toss.status.text = Text.t("The prize is yours: +%d gold and %s!") % [120, Text.count(3, Catalog.item_name(Town.festival("prizeItem")))] \
+				+ Controls.say(Text.t(" Press {key:interact} to throw again."))
+		await wait_process_frames(3)
+		for label: Label in [toss.score, toss.status]:
+			assert_eq(label.get_theme_font_size("font_size"), UiStyle.BIG, "%s: %s at the reading size" % [language, label.text])
+			assert_true(page.encloses(label.get_global_rect()), "%s: %s in %s" % [language, label.get_global_rect(), page])
+		toss.close()
+		await get_tree().process_frame
+	GameState.settings.large_text = before
 
 
 ## PIX-626: the doll's numbers in the kit's look keep to its page's inset,

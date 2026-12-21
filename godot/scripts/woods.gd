@@ -91,6 +91,29 @@ const FOREST := "forest"
 ## all strayed west and the next one's east (PIX-660).
 const RIDGE := "ridge"
 
+## Where a wood the crowns cover ends at a cell (`pieces`' `edges`): its last
+## row, its last column west, its last column east.
+const SOUTH := 1
+const WEST := 2
+const EAST := 4
+## How far below its trees two small ones stand on the last row of a wood
+## the crowns cover, over the crowns' last pines (Shade's edge tile holds
+## two a cell, to 5 px into the row below): their row showed ruled under the
+## trunks at every rim's foot (PIX-663; one small tree a cell left every
+## other pine showing).
+const EDGE_DROP := 9
+## How far toward its side a small tree stands on a wood's last column west
+## or east, over the crowns' half cell of pines there (PIX-663's review: a
+## column of them the wood's height at the Frostgate's south rim and the
+## Reach's avalanche).
+const SIDE_PUSH := 5
+## What stands low and wide over the crowns where no tree taller than its
+## cell may (by a dead tree: `pieces`' `short`) or none stands (a gate's
+## flanks: `cover`): the Medieval Age's plain round bushes (his berried
+## ones speckled a gate's flanks); in the snow, where Shade drew no bush
+## (PIX-398), his small snowy pines.
+const COVER := [Vector2i(21, 12), Vector2i(23, 12)]
+
 ## Sun shafts (Lights.daylight, Lights.shaft) through the canopy's edge into
 ## the Deepwood's glades: at most this many, this far apart (cells), this
 ## strong and this long.
@@ -170,8 +193,11 @@ static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictiona
 ## foot of a dead tree standing north of it (PIX-659's review); `lone`: one
 ## tree, not two (a thicket's second stands 5 px north, a short one's crown
 ## in the row above; PIX-661's review: a dead tree two rows north leaves a
-## thicket of two short ones).
-static func pieces(tile: String, cell: Vector2i, choice: int, look: String, short := false, lone := short) -> Array[Dictionary]:
+## thicket of two short ones); on RIDGE, where no tree is taller than its
+## cell, a bush in front (`cover`); `edges`: where the wood the crowns cover
+## ends (SOUTH, WEST, EAST), small trees in front (`edge_trees`; where it's
+## short one on its last row, square in the cell).
+static func pieces(tile: String, cell: Vector2i, choice: int, look: String, short := false, lone := short, edges := 0) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if choice < 0:
 		return out
@@ -196,6 +222,54 @@ static func pieces(tile: String, cell: Vector2i, choice: int, look: String, shor
 	if tile == FOREST and not glade and (h >> 13) % 100 < UNDER_TREES:
 		var front := foot + Vector2(-4 if (h >> 9) % 2 == 0 else 4, 3)
 		out.append(_undergrowth(cell, front, medieval, look))
+	if tile == RIDGE and out.all(func(piece: Dictionary) -> bool: return (piece["rect"] as Rect2).size.y <= 16):
+		# By a dead tree, or where both came out small, a bush over the crowns
+		# they leave (PIX-663's review: a small tree more left them in rows).
+		out.append_array(cover(cell, look))
+	if short and edges & SOUTH:
+		# On a last row one small one as low as the edge's, square in the
+		# cell: a cell wide it reaches no dead tree's foot beside, nor below,
+		# its own a trunk.
+		out.append(_tree(cell, 8, FOOT + Vector2(0, _drop(h)), look, medieval, choice, false, true))
+		edges &= ~SOUTH
+	out.append_array(edge_trees(cell, look, choice, edges))
+	return out
+
+
+## The small trees in front where a wood the crowns cover ends at `cell`
+## (`pieces`' `edges`), one of whose trees is `choice` in `look`: two on its
+## last row, EDGE_DROP lower, each a pixel or two astray; one on its last
+## column west or east, toward its side, its foot on the cell's foot so it
+## reaches no dead tree's foot in the row above (MapView._edges keeps it off
+## a side one stands on).
+static func edge_trees(cell: Vector2i, look: String, choice: int, edges: int) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var h := _hash(cell, 2)
+	if edges & SOUTH:
+		for side: int in [-1, 1]:
+			out.append(_tree(cell, 8 + side, FOOT + Vector2(side * 4 + (h >> (16 + side)) % 5 - 2, _drop(h)), look, look != "", choice, false, true))
+	for side: int in [WEST, EAST]:
+		if edges & side:
+			out.append(_tree(cell, 10 + side, Vector2(FOOT.x + (SIDE_PUSH if side == EAST else -SIDE_PUSH) + (h >> (22 + side)) % 3 - 1, 16), look, look != "", choice, false, true))
+	return out
+
+
+static func _drop(h: int) -> int:
+	return EDGE_DROP + (h >> 20) % 3 - 1
+
+
+## What stands low and wide over the crowns at `cell` in `look` (COVER), [] in
+## Shade's free look (his crowns' own pines): square in the cell, its foot on
+## the cell's foot, so it reaches no dead tree's foot beside, above or below
+## (`lift` pixels higher, to stand behind what stands on the cell, it reaches
+## as far into the row above); never tall, so it casts nothing at night.
+static func cover(cell: Vector2i, look: String, lift := 0) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if look == "":
+		return out
+	var growth: Array = SMALL[SNOWY] if look == SNOWY else COVER
+	var at: Vector2i = growth[_hash(cell, 7) % growth.size()]
+	out.append({"sheet": SHEET, "rect": Rect2(at * 16, Vector2(16, 16)), "foot": Vector2(8, 16 - lift), "own": true})
 	return out
 
 
