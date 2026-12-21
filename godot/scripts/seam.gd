@@ -244,8 +244,12 @@ static func _crown(corner: Vector2i, crowned: Dictionary, pick: int, air: int) -
 ## maps that burns is toned burnt rock, as a map's own (PIX-659: between
 ## Blackiron and the Mirefen it lay green under the burn, a lawn ruled
 ## along the row). With `files` (KeptGround.beside_image) the maps not drawn
-## are toned as their files have them (_lay_files, PIX-660).
-static func masks_beside(map_id: String, image: Image, beside: Dictionary, size := Vector2i.ZERO, burnt := {}, files: Image = null) -> Image:
+## are toned as their files have them (_lay_files, PIX-660), and with
+## `ridge` (KeptGround.ridge_image) the rest of the ridge as it lies
+## (_lay_ridge, PIX-664: beside the Frostgate the Reach's burnt pad lay a
+## lime lawn under its pines, and the Frostgate's snow stopped dead on its
+## west line).
+static func masks_beside(map_id: String, image: Image, beside: Dictionary, size := Vector2i.ZERO, burnt := {}, files: Image = null, ridge: Image = null) -> Image:
 	var m := MASK_MARGIN
 	if image != null:
 		size = image.get_size()
@@ -267,11 +271,12 @@ static func masks_beside(map_id: String, image: Image, beside: Dictionary, size 
 		# Only the ridges' cells under the mask: asking every pixel cost each
 		# map's lay about a millisecond (PIX-659's review).
 		for gap: Dictionary in ReachPlane.gaps():
-			var ridge := (gap["rect"] as Rect2i).intersection(Rect2i(first, out.get_size()))
-			for y in range(ridge.position.y, ridge.end.y):
-				for x in range(ridge.position.x, ridge.end.x):
+			var between := (gap["rect"] as Rect2i).intersection(Rect2i(first, out.get_size()))
+			for y in range(between.position.y, between.end.y):
+				for x in range(between.position.x, between.end.x):
 					if _burns(Vector2i(x, y), map_id, burnt):
 						out.set_pixel(x - first.x, y - first.y, tone)
+	_lay_ridge(out, ridge)
 	return out
 
 
@@ -282,8 +287,9 @@ static func masks_beside(map_id: String, image: Image, beside: Dictionary, size 
 ## map's crowns read it, KeptGround.burnt_past) toned burnt rock (PIX-659's
 ## review: from inside Blackiron the ridge's burnt cells lay as a lawn).
 ## With `files` (KeptGround.beside_image) the cells of the maps beside
-## `map_id` there are toned as their files have them (_lay_files).
-static func masks_alone(image: Image, burnt := {}, map_id := "", files: Image = null) -> Image:
+## `map_id` there are toned as their files have them (_lay_files), and with
+## `ridge` (KeptGround.ridge_image) the ridge's as it lies (_lay_ridge).
+static func masks_alone(image: Image, burnt := {}, map_id := "", files: Image = null, ridge: Image = null) -> Image:
 	var m := MASK_MARGIN
 	var size := image.get_size()
 	var out := Image.create(size.x + 2 * m, size.y + 2 * m, false, image.get_format())
@@ -304,7 +310,16 @@ static func masks_alone(image: Image, burnt := {}, map_id := "", files: Image = 
 	for cell: Vector2i in burnt:
 		if laid.has_point(cell + Vector2i(m, m)):
 			out.set_pixelv(cell + Vector2i(m, m), tone)
+	_lay_ridge(out, ridge)
 	return out
+
+
+## The ridge's cells under a map's masks laid out (`out`) toned as `ridge`
+## has them (KeptGround.ridge_image, laid out the same: a whole tone where it
+## tones one, nothing elsewhere), over what was laid there.
+static func _lay_ridge(out: Image, ridge: Image) -> void:
+	if ridge != null:
+		out.blend_rect(ridge, Rect2i(Vector2i.ZERO, ridge.get_size()), Vector2i.ZERO)
 
 
 ## The cells of the maps of the plane beside `map_id` under its mask laid
@@ -347,43 +362,54 @@ static func bounds_of(maps: Array) -> Rect2i:
 
 ## The ridge's tile (ridge_texture), this many cells a side (at play zoom
 ## the screen shows some 27 cells across: a tree comes again once at most),
-## and the woods' look over it (Woods.LOOKS).
+## and the woods' look over it (Woods.LOOKS): green, and under the snow off a
+## snowfield the Frostgate's own (PIX-664: past its pad the ridge was a green
+## and autumn wood under its falling snow), on Shade's rock and crowns toned
+## as the snow tones them (region_tint's tone, MapView.TONE).
 const RIDGE_CELLS := 24
 const RIDGE_LOOK := "green"
-## Its units (ridge_unit): the sheets read, the rock and its crowns a row
-## each, the trees a row each, then the texture.
-const RIDGE_UNITS := 2 * RIDGE_CELLS + 2
+const RIDGE_SNOWY := Woods.SNOWY
+const RIDGE_LOOKS: Array[String] = [RIDGE_LOOK, RIDGE_SNOWY]
+## Its units (ridge_unit): the sheets read, then for each look the rock and
+## its crowns a row each, the trees a row each, then its texture.
+const RIDGE_LOOK_UNITS := 2 * RIDGE_CELLS + 1
+const RIDGE_UNITS := 1 + RIDGE_LOOK_UNITS * 2
 ## Where the Medieval Age's trees lie on its sheet (Woods.TALL, SMALL, BIG).
 const RIDGE_TREES := Rect2i(256, 0, 144, 240)
+## How much the snow tones the rock and the crowns under it.
+const RIDGE_TONE := 0.85
 
-static var _ridge: ImageTexture
+static var _ridges := {}
 static var _ridge_image: Image
 static var _ridge_rock: Image
 static var _ridge_trees: Image
+static var _ridge_toned := {}
 static var _ridge_next := 0
 
 
-## The ridge between the maps, as drawn where the camera may look past them
-## and no map lies, or where a map lies not drawn: Shade's cliffs under a
-## forest's crowns, RIDGE_CELLS square, tiled, under the woods as a rim
-## grows them (Woods.RIDGE: two trees a cell, mixed kinds and sizes, back to
-## front, wrapped so the tiles meet unseen; PIX-663: four cells of the crowns
-## alone tiled were Shade's one pine in a ruled grid, the Frostgate's west
-## edge a block of it the screen's height). Neighbours lays it from the
-## plane's cell (0, 0), on the cells' grid as MapView's rim woods. Worked out
-## a unit at a time (ridge_unit), or what's left of it at once here.
-static func ridge_texture() -> ImageTexture:
+## The ridge between the maps in `look` (RIDGE_LOOKS), as drawn where the
+## camera may look past them and no map lies, or where a map lies not drawn:
+## Shade's cliffs under a forest's crowns, RIDGE_CELLS square, tiled, under
+## the woods as a rim grows them (Woods.RIDGE: two trees a cell, mixed kinds
+## and sizes, back to front, wrapped so the tiles meet unseen; PIX-663: four
+## cells of the crowns alone tiled were Shade's one pine in a ruled grid, the
+## Frostgate's west edge a block of it the screen's height). Neighbours lays
+## it from the plane's cell (0, 0), on the cells' grid as MapView's rim
+## woods, the snowy one over the green where the snow lies (PunyTerrain
+## .snow_mask). Worked out a unit at a time (ridge_unit), or what's left of
+## it at once here.
+static func ridge_texture(look := RIDGE_LOOK) -> ImageTexture:
 	while _ridge_next < RIDGE_UNITS:
 		ridge_unit(_ridge_next)
-	return _ridge
+	return _ridges[look]
 
 
 ## The ridge's `i`-th unit (Neighbours.plane_units; each runs once, in
 ## order): Shade's two sheets read back off the graphics card (the Medieval
-## Age's cut to its trees at once), a row of rock under the crowns, a row of
-## trees (a row of 24 cells was 0.3 ms on the desktop under load), then the
-## top rows' crowns wrapped onto the bottom, the texture made and the sheets
-## let go.
+## Age's cut to its trees at once); then for each look a row of rock under
+## the crowns, a row of trees (a row of 24 cells was 0.3 ms on the desktop
+## under load), then the top rows' crowns wrapped onto the bottom and the
+## texture made; the sheets let go after the last.
 static func ridge_unit(i: int) -> void:
 	if i != _ridge_next:
 		return
@@ -394,42 +420,69 @@ static func ridge_unit(i: int) -> void:
 		_ridge_rock.convert(Image.FORMAT_RGBA8)
 		_ridge_trees = (load(Woods.SHEET) as Texture2D).get_image().get_region(RIDGE_TREES)
 		_ridge_trees.convert(Image.FORMAT_RGBA8)
-		_ridge_image = Image.create(side, side, false, Image.FORMAT_RGBA8)
-	elif i <= RIDGE_CELLS:
-		var y := i - 1
+		return
+	var look: String = RIDGE_LOOKS[(i - 1) / RIDGE_LOOK_UNITS]
+	var j := (i - 1) % RIDGE_LOOK_UNITS
+	if j < RIDGE_CELLS:
+		if j == 0:
+			_ridge_image = Image.create(side, side, false, Image.FORMAT_RGBA8)
 		for x in RIDGE_CELLS:
-			var pick := hash(Vector2i(x, y))
-			var at := Vector2i(x, y) * PunyTerrain.TILE
-			var rock := Rect2i(PunyTerrain.region(PunyTerrain.corner_tile(["cliff", "cliff", "cliff", "cliff"], pick)))
-			var crown := Rect2i(PunyTerrain.region(PunyTerrain.corner_tile(["trees", "trees", "trees", "trees"], pick)))
-			_ridge_image.blit_rect(_ridge_rock, rock, at)
-			_ridge_image.blend_rect(_ridge_rock, crown, at)
-	elif i <= 2 * RIDGE_CELLS:
-		var y := i - RIDGE_CELLS - 1
+			var pick := hash(Vector2i(x, j))
+			var at := Vector2i(x, j) * PunyTerrain.TILE
+			var rock := PunyTerrain.corner_tile(["cliff", "cliff", "cliff", "cliff"], pick)
+			var crown := PunyTerrain.corner_tile(["trees", "trees", "trees", "trees"], pick)
+			if look == RIDGE_SNOWY:
+				var tile := Rect2i(0, 0, PunyTerrain.TILE, PunyTerrain.TILE)
+				_ridge_image.blit_rect(_snowed(rock), tile, at)
+				_ridge_image.blend_rect(_snowed(crown), tile, at)
+			else:
+				_ridge_image.blit_rect(_ridge_rock, Rect2i(PunyTerrain.region(rock)), at)
+				_ridge_image.blend_rect(_ridge_rock, Rect2i(PunyTerrain.region(crown)), at)
+	elif j < 2 * RIDGE_CELLS:
+		var y := j - RIDGE_CELLS
 		if y == 0:
 			# A foot past the tile's bottom shows at its top, behind.
-			_ridge_row(RIDGE_CELLS - 1, -side)
-		_ridge_row(y, 0)
+			_ridge_row(RIDGE_CELLS - 1, -side, look)
+		_ridge_row(y, 0, look)
 	else:
 		# A crown over the tile's top shows at its bottom, in front.
 		for y in 2:
-			_ridge_row(y, side)
-		_ridge = ImageTexture.create_from_image(_ridge_image)
+			_ridge_row(y, side, look)
+		_ridges[look] = ImageTexture.create_from_image(_ridge_image)
 		_ridge_image = null
-		_ridge_rock = null
-		_ridge_trees = null
+		if i == RIDGE_UNITS - 1:
+			_ridge_rock = null
+			_ridge_trees = null
+			_ridge_toned = {}
 
 
-## Row `y` of the ridge's trees, back to front, `down` pixels lower, each
-## also a tile's width either side where it overhangs. On the ground's dual
-## grid the tile lies half a cell up and left of the cells (Neighbours), so
-## the trees stand half a cell down and right in it, on the cells' own grid.
-static func _ridge_row(y: int, down: int) -> void:
+## Shade's tile `tile_id` under the snow, as region_tint tones it: each
+## pixel toward its luma in the snow's hue, RIDGE_TONE of the way. Kept.
+static func _snowed(tile_id: int) -> Image:
+	if not _ridge_toned.has(tile_id):
+		var image := _ridge_rock.get_region(Rect2i(PunyTerrain.region(tile_id)))
+		var snow: Color = PunyTerrain.TINTS["snow"]
+		for y in image.get_height():
+			for x in image.get_width():
+				var c := image.get_pixel(x, y)
+				var luma := c.r * 0.299 + c.g * 0.587 + c.b * 0.114
+				var toned := Color(snow.r * luma * 2.0, snow.g * luma * 2.0, snow.b * luma * 2.0)
+				image.set_pixel(x, y, Color(lerpf(c.r, toned.r, RIDGE_TONE), lerpf(c.g, toned.g, RIDGE_TONE), lerpf(c.b, toned.b, RIDGE_TONE), c.a))
+		_ridge_toned[tile_id] = image
+	return _ridge_toned[tile_id]
+
+
+## Row `y` of the ridge's trees in `look`, back to front, `down` pixels
+## lower, each also a tile's width either side where it overhangs. On the
+## ground's dual grid the tile lies half a cell up and left of the cells
+## (Neighbours), so the trees stand half a cell down and right in it, on the
+## cells' own grid.
+static func _ridge_row(y: int, down: int, look: String) -> void:
 	var side := RIDGE_CELLS * PunyTerrain.TILE
 	var trees: Array[Dictionary] = []
 	for x in RIDGE_CELLS:
 		var cell := Vector2i(x, y)
-		for piece: Dictionary in Woods.pieces(Woods.RIDGE, cell, Woods.ridge_choice(cell), RIDGE_LOOK):
+		for piece: Dictionary in Woods.pieces(Woods.RIDGE, cell, Woods.ridge_choice(cell), look):
 			piece["foot"] = Vector2(cell * PunyTerrain.TILE) + (piece["foot"] as Vector2) + Vector2.ONE * PunyTerrain.TILE / 2.0
 			trees.append(piece)
 	trees.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (a["foot"] as Vector2).y < (b["foot"] as Vector2).y)

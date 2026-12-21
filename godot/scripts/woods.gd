@@ -190,20 +190,21 @@ static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictiona
 
 
 ## Each of the woods' `pieces` (on plane cell `plane`) whose foot lies on
-## ground under a snowfield's snow (_under_snow) as Shade's snowy tree of
-## its height, or his snowy undergrowth, whatever its cell's look; its
-## picture's middle over the white or a cell off it, a round or autumn tree,
-## a bush or a sapling as a green pine of its height (PIX-680: under the
-## snow's edge a big round tree by the pass, leafy bushes and an autumn tree
-## at the Frostgate's foot; its second review: whitened for its middle
-## alone, an autumn tree on green lawn under the Frostgate's south-east
-## stood a lone snowy pine). Piece by piece, as each foot strays: its review found
-## that whitening a whole cell wherever its trees could reach the snow, half
-## a cell either side, took the deepest of three and ruled the ragged edge
-## PIX-598 and PIX-663 tuned, and that whitening a leafy one between two
-## snowy ones flattened it too. The pines leave the edge where it is.
+## ground under a snowfield's snow (_under_snow, a map's or the ridge's) as
+## Shade's snowy tree of its height, or his snowy undergrowth, whatever its
+## cell's look; its picture's middle over the white or a cell off it, a round
+## or autumn tree, a bush or a sapling as a green pine of its height
+## (PIX-680: under the snow's edge a big round tree by the pass, leafy bushes
+## and an autumn tree at the Frostgate's foot; its second review: whitened
+## for its middle alone, an autumn tree on green lawn under the Frostgate's
+## south-east stood a lone snowy pine). Piece by piece, as each foot strays:
+## its review found that whitening a whole cell wherever its trees could
+## reach the snow, half a cell either side, took the deepest of three and
+## ruled the ragged edge PIX-598 and PIX-663 tuned, and that whitening a
+## leafy one between two snowy ones flattened it too. The pines leave the
+## edge where it is.
 static func whiten(pieces: Array[Dictionary], plane: Vector2i) -> void:
-	if not PunyTerrain.SNOWFIELDS.any(func(field: String) -> bool: return ReachPlane.rect_of(field).grow(PunyTerrain.SNOW_REACH + 2).has_point(plane)):
+	if not PunyTerrain.SNOWFIELDS.any(func(field: String) -> bool: return ReachPlane.rect_of(field).grow(PunyTerrain.SNOW_MARGIN + 2).has_point(plane)):
 		return
 	for i in pieces.size():
 		var piece := pieces[i]
@@ -233,12 +234,11 @@ static func _turn(piece: Dictionary, kind: String, h: int) -> void:
 
 
 ## Whether the ground on plane cell `plane` lies white: a snowfield's own, or
-## a map's a few cells off one (PunyTerrain.snows_on, as tone lays it). The
-## ridge between maps has none: its snow is its trees' look alone
-## (MapView._decor_rims).
+## a map's or the ridge's off one (PunyTerrain.snows_at, as tone and
+## KeptGround.ridge_image lay it, PIX-664).
 static func _under_snow(plane: Vector2i) -> bool:
 	var at := ReachPlane.at(plane)
-	return not at.is_empty() and (at["map"] in PunyTerrain.SNOWFIELDS or PunyTerrain.snows_at(plane))
+	return (not at.is_empty() and at["map"] in PunyTerrain.SNOWFIELDS) or PunyTerrain.snows_at(plane)
 
 
 ## What stands on a forest or ridge cell `cell` (`tile`, or RIDGE) that grows

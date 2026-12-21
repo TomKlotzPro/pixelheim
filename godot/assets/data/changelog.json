@@ -1,6 +1,33 @@
 {
   "releases": [
     {
+      "version": "0.462.0",
+      "date": "2026-12-21",
+      "codename": "Ragged Snow",
+      "notes": [
+        "Snow, ash and grass meet on ragged, bending lines instead of straight-sided squares, at the Frostgate's edges and along the Reach's north rim, and the snow frays within each cell",
+        "Past the Frostgate the far ridge is snowy too, the rock beside it is toned as snow or burnt rock instead of a lime lawn, and no ridge burns under the snow"
+      ]
+    },
+    {
+      "version": "0.461.0",
+      "date": "2026-12-21",
+      "codename": "Wider World",
+      "notes": [
+        "The world map's page is larger, so the fully charted Reach names the Whispering Forest on its own ground too, and its key reads clearly on the dark",
+        "Behind the scenes: the nightly hunt for flaky flows runs in shares again and finishes every night"
+      ]
+    },
+    {
+      "version": "0.460.0",
+      "date": "2026-12-21",
+      "codename": "Gold and Burden",
+      "notes": [
+        "The week's legend wears a thin gold outline, the gold of its lair on the map, so it stands out from its pack by day, at night and in a fight",
+        "A hero carrying more than their strength allows walks 22% slower until the load is back under the limit; rolling is unchanged, and the battle log and the pack say « Too heavy: slower »"
+      ]
+    },
+    {
       "version": "0.459.0",
       "date": "2026-12-21",
       "codename": "Last Words",

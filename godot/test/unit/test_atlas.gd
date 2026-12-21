@@ -65,10 +65,10 @@ func test_every_map_of_the_plane_lies_at_its_offset_and_none_overlap() -> void:
 			var a := Rect2i(sheets[i]["at"], sizes[sheets[i]["id"]])
 			var b := Rect2i(sheets[j]["at"], sizes[sheets[j]["id"]])
 			assert_false(a.intersects(b), "%s and %s drawn apart" % [sheets[i]["id"], sheets[j]["id"]])
-	var px := Atlas.tile_px(page, Vector2(760, 540))
-	assert_gte(px, 3, "the whole Reach at %d px a tile" % px)
-	assert_lte(page.x * px, 760, "fits the window across")
-	assert_lte(page.y * px, 540, "and down")
+	var px := Atlas.tile_px(page, MapScreen.MAP_BOX)
+	assert_gte(px, 3.0, "the whole Reach at %.2f px a cell" % px)
+	assert_lte(MapGround.page_px(page, px).x, int(MapScreen.MAP_BOX.x), "fits the window across")
+	assert_lte(MapGround.page_px(page, px).y, int(MapScreen.MAP_BOX.y), "and down")
 
 
 func test_the_page_frames_the_regions_found() -> void:
@@ -162,11 +162,11 @@ func test_every_page_is_drawn_at_a_size_to_read() -> void:
 		if ReachPlane.holds(map_id) and map_id != Atlas.REACH:
 			continue
 		var map := MapData.load_by_id(map_id)
-		var px := Atlas.tile_px(map.size, Vector2(760, 540))
-		assert_between(px, 7, Atlas.MAX_TILE, "%s at %d px a tile" % [map_id, px])
-		assert_lte(map.size.x * px, 760, "%s fits the window across" % map_id)
-		assert_lte(map.size.y * px, 540, "%s fits it down" % map_id)
-	assert_eq(Atlas.tile_px(Vector2i(96, 64), Vector2(760, 540)), 7, "the Ashenreach")
+		var px := Atlas.tile_px(map.size, MapScreen.MAP_BOX)
+		assert_between(px, 7.0, float(Atlas.MAX_TILE), "%s at %.2f px a cell" % [map_id, px])
+		assert_lte(MapGround.page_px(map.size, px).x, int(MapScreen.MAP_BOX.x), "%s fits the window across" % map_id)
+		assert_lte(MapGround.page_px(map.size, px).y, int(MapScreen.MAP_BOX.y), "%s fits it down" % map_id)
+	assert_eq(Atlas.tile_px(Vector2i(96, 64), MapScreen.MAP_BOX), 8.0, "the Ashenreach")
 
 
 func test_the_waypoints_are_listed_by_their_place() -> void:

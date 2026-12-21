@@ -382,6 +382,7 @@ func _process(delta: float) -> void:
 	gale = world.storm.storm if world.storm != null and Lights.under_sky(world.map) else 0.0
 	light = light.lerp(light * Weather.STORM_LIGHT, gale)
 	darkness.color = light
+	RenderingServer.global_shader_parameter_set("world_tone", Vector4(light.r, light.g, light.b, 1.0))
 	dark = Lights.darkness(light)
 	bloom.visible = GameState.settings.glow
 	_glow_copy.visible = bloom.visible

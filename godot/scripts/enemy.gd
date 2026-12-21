@@ -292,8 +292,9 @@ func _ready() -> void:
 	sprite.position = Vector2(0, PunyArt.lift(art) * size)
 	rest_scale = sprite.scale
 	rest_at = sprite.position
-	# Its own flash and dissolve (PIX-226).
-	sprite.material = Juice.fighter_material()
+	# Its own flash and dissolve (PIX-226); the week's legend outlined in its
+	# lair's gold on the map, the one to hunt in its pack (PIX-678).
+	sprite.material = Juice.fighter_material(0.0, UiStyle.GOLD if fighter.has("legend") else Color.TRANSPARENT)
 	gait = Gait.new(sprite, art, size)
 	play("idle")
 	# Its shadow under it, a boss's glow, then its body over them.

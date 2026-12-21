@@ -2493,6 +2493,10 @@ msgid "A hero already past a road finds it open"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A hero carrying more than their strength allows walks 22% slower until the load is back under the limit; rolling is unchanged, and the battle log and the pack say « Too heavy: slower »"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A hero from before keeps everything: whoever has cleared a floor finds the gate open, and Maren goes straight to her next ask"
 msgstr ""
 
@@ -3126,6 +3130,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Behind the scenes: the map's gates, props and patches of ground are now drawn by layers of their own, the first step in breaking up the game's biggest file; every map looks exactly as before"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Behind the scenes: the nightly hunt for flaky flows runs in shares again and finishes every night"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4506,6 +4514,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Gold With a Purpose"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Gold and Burden"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6153,6 +6165,10 @@ msgid "Past Ten"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Past the Frostgate the far ridge is snowy too, the rock beside it is toned as snow or burnt rock instead of a lime lawn, and no ridge burns under the snow"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Paths claim the wardrobe: every path dyes your garb in its colors, deepening with each rank - a Warlord finally LOOKS like a Warlord"
 msgstr ""
 
@@ -6374,6 +6390,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Ragged Edge"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Ragged Snow"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6898,6 +6918,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Snow lies in drifts with blue shadows, and the Mirefen is murk, sedge and puddles instead of camouflage dots"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Snow, ash and grass meet on ragged, bending lines instead of straight-sided squares, at the Frostgate's edges and along the Reach's north rim, and the snow frays within each cell"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8793,6 +8817,10 @@ msgid "The week's legend has its own gold-framed lair on the map, named in its l
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The week's legend wears a thin gold outline, the gold of its lair on the map, so it stands out from its pack by day, at night and in a fight"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The well stands where it is drawn: you no longer walk onto its roof, and E shows on it from every side"
 msgstr ""
 
@@ -8854,6 +8882,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The world map writes each region's name over its own ground, or leaves it off: the Sunken Marsh is west of the village again, and the Ash Fields north"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The world map's page is larger, so the fully charted Reach names the Whispering Forest on its own ground too, and its key reads clearly on the dark"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9338,6 +9370,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Whole Tents"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Wider World"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -22365,6 +22401,10 @@ msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr ""
 
 #: scripts/player.gd
+msgid "Too heavy: slower"
+msgstr ""
+
+#: scripts/player.gd
 msgid "You're already at full health."
 msgstr ""
 
@@ -23225,11 +23265,7 @@ msgid "Armor"
 msgstr ""
 
 #: scripts/stat_block.gd
-msgid "Overloaded: chests stay shut"
-msgstr ""
-
-#: scripts/stat_block.gd
-msgid "Too heavy: a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
+msgid "Too heavy: you walk slower, and a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
 msgstr ""
 
 #: scripts/stat_block.gd

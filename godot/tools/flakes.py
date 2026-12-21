@@ -17,8 +17,9 @@ before any flow fails on it.
     python3 godot/tools/flakes.py tally FILE...        # the summary (markdown); exit 1 on a failure
     python3 godot/tools/flakes.py tally --strict FILE...  # and on a report that changed
 
-TAG names the round (`headless 3.2`: the mode first, then which runner and
-round); RUNS is flows.sh's folder of runs (godot/flows/runs).
+TAG names the round (`headless 3.2, share 1/4`: the mode first, then which
+runner and round, and which share of the flows); RUNS is flows.sh's folder
+of runs (godot/flows/runs).
 """
 import json
 import os

@@ -225,6 +225,54 @@ func test_the_snow_ends_on_no_ruled_line() -> void:
 			assert_lte(longest, 3, "%s, %s: the white's edge runs straight %d cells (%s)" % [id, "by column" if across else "by row", longest, runs])
 
 
+## PIX-664: the Frostgate's snow met the Reach's ash and grass in
+## straight-sided squares. Down from its south edge a column came two or
+## three cells further than the next, whole columns of white standing in the
+## ash and its burnt rock between them dark squares, and round the corner the
+## snow lay square. Round a snowfield (the field and the snow off it,
+## PunyTerrain.snows_at, over the maps and the ridge alike) snow and bare ground
+## meet on no straight run of more than three cells, along a row, down a
+## column or down a staircase's diagonal (AshLand.LINES, as burnt and green
+## rock); and along a side over a map's ground the snow comes a cell further
+## or less than beside it at the most, so it stands no finger of white.
+func test_snow_meets_the_ground_on_no_straight_line() -> void:
+	var field := ReachPlane.rect_of("frostgate")
+	var snowy := func(cell: Vector2i) -> bool: return field.has_point(cell) or PunyTerrain.snows_at(cell)
+	# Past all the snow comes.
+	var inner := field.grow(24)
+	var runs: Array[String] = []
+	for y in range(inner.position.y, inner.end.y):
+		for x in range(inner.position.x, inner.end.x):
+			var cell := Vector2i(x, y)
+			var white: bool = snowy.call(cell)
+			for sides: Array in AshLand.LINES:
+				var faces := func(at: Vector2i) -> bool:
+					return inner.has_point(at) and snowy.call(at) == white and sides.all(func(side: Vector2i) -> bool: return snowy.call(at + side) != white)
+				var along := AshLand.along(sides)
+				# Each run once, from its first cell.
+				if not faces.call(cell) or faces.call(cell - along):
+					continue
+				var run := 1
+				while faces.call(cell + along * run):
+					run += 1
+				if run > AshLand.STRAIGHT:
+					runs.append("%s %s %s %d" % [cell, "snow" if white else "bare", sides, run])
+	assert_eq(runs, [] as Array[String], "snow meets the ground on no run straight past %d cells" % AshLand.STRAIGHT)
+	# The snow's reach along the Frostgate's south side, over the Reach.
+	var reaches: Array[int] = []
+	var steps: Array[String] = []
+	for x in range(field.position.x, field.end.x):
+		var reach := 0
+		while snowy.call(Vector2i(x, field.end.y + reach)):
+			reach += 1
+		if not reaches.is_empty() and absi(reach - reaches[-1]) > 1:
+			steps.append("%d: %d -> %d" % [x, reaches[-1], reach])
+		reaches.append(reach)
+	assert_eq(steps, [] as Array[String], "no column of snow two cells past the next (%s)" % [reaches])
+	assert_between(reaches.min(), 1, 2, "the snow lies a cell at least past the Frostgate")
+	assert_between(reaches.max(), PunyTerrain.SNOW_REACH - 1, PunyTerrain.SNOW_REACH + 1, "and some cells into the Reach")
+
+
 ## PIX-659: east of the Ash's rim the ridge between Greyhold and the
 ## Deepwood, two rows no map holds, with each map's rim beside it, was six
 ## rows of rock under the forest's one pine, a block of it repeated in a
@@ -451,59 +499,48 @@ func test_every_rim_grows_a_mixed_wood() -> void:
 
 ## PIX-663's review: west of the Frostgate its pad's woods stood snowy to
 ## the pad's last cell, against the ridge's green tile past it, a ruled line
-## eight rows tall; PIX-680's review: whitened wherever a crown could reach
-## the snow, half a cell either side, they stood there again. On the ridge
-## the snow ends ragged within the pad: the Frostgate drawn alone stands
-## snowy trees there as far as the snow reaches the ridge
-## (PunyTerrain.snows_at), and past it only a tree on the Reach's snow
-## below (Woods.whiten); west, north and east they reach a cell to three
-## from its edge, never the pad's last, and end on one line three rows at
-## the most.
-func test_the_snow_ends_ragged_within_a_pad() -> void:
+## eight rows tall. PIX-664: and with the snow ending within the pad, the
+## tile past it was a green and autumn wood under the Frostgate's falling
+## snow. The Frostgate drawn alone stands snowy trees on the ridge just where
+## the snow lies (PunyTerrain.snows_at), as the ridge's tile turns snowy
+## (test_seam), and past it only a tree whose foot strays onto it
+## (Woods.whiten; PIX-680's review: whitened wherever a crown could reach
+## the snow, half a cell either side, the pad's woods ended ruled again);
+## from its west edge the snow comes past its pad onto the far ridge as far
+## as the camera looks from inside it, but where the ridge comes down to the
+## Reach, on no line straight more than three rows.
+func test_the_ridge_is_snowy_as_far_as_the_snow_comes() -> void:
+	const LOOKS := 14
 	var view := _view("frostgate")
-	var origin := ReachPlane.origin("frostgate")
 	var ridge := 0
+	var white_ones := 0
 	for cell: Vector2i in view.rim_woods:
-		var plane := origin + cell
+		var plane := ReachPlane.to_plane("frostgate", cell)
 		if not ReachPlane.at(plane).is_empty():
 			continue
 		ridge += 1
 		var pieces: Array = view.rim_woods[cell]
-		var on_snow := pieces.any(func(piece: Dictionary) -> bool: return _snow_under(plane, piece, false) != null)
-		assert_eq(_snowy(pieces), PunyTerrain.snows_at(plane, true) or on_snow, "snowy at %s as far as the snow reaches the ridge" % plane)
+		var white := _snowy(pieces)
+		var strays := pieces.any(func(piece: Dictionary) -> bool: return _snow_under(plane, piece, false) != null)
+		assert_eq(white, PunyTerrain.snows_at(plane) or strays, "snowy at %s as far as the snow lies on the ridge" % plane)
+		white_ones += int(white)
 	assert_gt(ridge, 100, "its pad stands woods on the ridge")
+	assert_gt(white_ones, ridge * 9 / 10, "most of them snowy (%d of %d)" % [white_ones, ridge])
 	var field := ReachPlane.rect_of("frostgate")
-	# Each side's lines across its pad: their first cells, by the field, and
-	# the step out.
-	var west: Array[Vector2i] = []
-	var east: Array[Vector2i] = []
+	var reaches: Array[int] = []
+	var run := 0
+	var longest := 0
 	for y in range(field.position.y, field.end.y):
-		west.append(Vector2i(field.position.x - 1, y))
-		east.append(Vector2i(field.end.x, y))
-	var north: Array[Vector2i] = []
-	for x in range(field.position.x, field.end.x):
-		north.append(Vector2i(x, field.position.y - 1))
-	for side: Array in [["west", west, Vector2i.LEFT], ["north", north, Vector2i.UP], ["east", east, Vector2i.RIGHT]]:
-		var reaches := ""
-		var run := 0
-		var longest := 0
-		for first: Vector2i in side[1]:
-			var pad: Array[Vector2i] = []
-			for k in MapView.EDGE_PAD:
-				pad.append(first + (side[2] as Vector2i) * k)
-			# A line the ridge's woods cross whole (no way, no map's own).
-			if not pad.all(func(at: Vector2i) -> bool: return ReachPlane.at(at).is_empty() and view.rim_woods.has(at - origin)):
-				continue
-			var reach := 0
-			for k in pad.size():
-				if _snowy(view.rim_woods[pad[k] - origin]):
-					reach = k + 1
-			assert_between(reach, 1, MapView.EDGE_PAD - 1, "%s at %s: the snowy woods end within the pad" % [side[0], first])
-			run = run + 1 if reaches.ends_with(str(reach)) else 1
-			longest = maxi(longest, run)
-			reaches += str(reach)
-		assert_gt(reaches.length(), 25, "%s of the Frostgate its pad stands woods" % side[0])
-		assert_lte(longest, 3, "%s of the Frostgate the snowy woods end on one line %d rows (%s)" % [side[0], longest, reaches])
+		var reach := 0
+		while PunyTerrain.snows_at(Vector2i(field.position.x - reach - 1, y)):
+			reach += 1
+		assert_gte(reach, 1, "row %d: the snow comes off the Frostgate" % y)
+		if y < field.end.y - 8:
+			assert_gte(reach, LOOKS, "row %d: the snow comes past the pad as far as the camera looks" % y)
+		run = run + 1 if not reaches.is_empty() and reaches[-1] == reach else 1
+		longest = maxi(longest, run)
+		reaches.append(reach)
+	assert_lte(longest, 3, "west of the Frostgate the white's edge runs straight %d rows (%s)" % [longest, reaches])
 
 
 ## PIX-680's review: whitened wherever a crown could reach the snow, half a
@@ -511,7 +548,10 @@ func test_the_snow_ends_ragged_within_a_pad() -> void:
 ## Frostgate ended on one row six columns on end. Drawn from the Reach, down
 ## each column under the Frostgate the woods are snowy (the look a tree
 ## takes there, or a snowy one's foot) as far as one row on one line three
-## columns at the most.
+## columns at the most. A wood's front trees stand Woods.EDGE_DROP into the
+## row under its last and end it there, as a foot up in the row above ends
+## it on that one (with v0.462's snow a snowy wood's foot fell a row past
+## the white's edge, which keeps to three).
 func test_the_reachs_snowy_woods_end_ragged() -> void:
 	var view := _view("overworld")
 	var field := ReachPlane.rect_of("frostgate")
@@ -526,6 +566,7 @@ func test_the_reachs_snowy_woods_end_ragged() -> void:
 		for cell: Vector2i in woods:
 			for piece: Dictionary in woods[cell]:
 				var foot := origin + cell + Vector2i((((piece["foot"] as Vector2) - Vector2(0.0, 1.0)) / MapView.TILE).floor())
+				foot.y = mini(foot.y, origin.y + cell.y)
 				# A stray, half in the next column, ends neither.
 				if near.has_point(foot) and foot.x == origin.x + cell.x and _snowy([piece]):
 					reach[foot.x] = maxi(reach.get(foot.x, 0), foot.y - near.position.y + 1)
@@ -566,14 +607,15 @@ func test_a_snowy_woods_foot_is_no_band_of_one_tree() -> void:
 
 ## PIX-680: under the snow's edge on the Reach a green tree's crown stood in
 ## the white (a big round tree by the pass, read as an olive bush on the
-## snow; leafy bushes and an autumn tree at the Frostgate's foot). Drawn
-## from the Reach and from the Frostgate, no green piece of the woods stands
-## on ground under snow: a piece that would is Shade's snowy one of its
-## height (Woods.whiten). Its review: still an autumn tree, round ones and a
-## bush stood at the snowy woods' foot, on green ground; a cell off the
-## white, or its picture's middle over it, the woods are pines, their stumps
-## aside (the second review: whitened for its middle alone, an autumn tree
-## on green lawn under the Frostgate's south-east stood a lone snowy pine).
+## snow; leafy bushes and an autumn tree at the Frostgate's foot). Drawn from
+## the Reach and from the Frostgate, no green piece of the woods stands on
+## ground under snow, a map's or the ridge's (v0.462 lays it there): a piece
+## that would is Shade's snowy one of its height (Woods.whiten). Its review:
+## still an autumn tree, round ones and a bush stood at the snowy woods'
+## foot, on green ground; a cell off the white, or its picture's middle over
+## it, the woods are pines, their stumps aside (the second review: whitened
+## for its middle alone, an autumn tree on green lawn under the Frostgate's
+## south-east stood a lone snowy pine).
 func test_no_leafy_tree_stands_in_the_snow() -> void:
 	var leafy: Array[String] = []
 	var broadleaf: Array[String] = []
@@ -635,10 +677,11 @@ static func _snow_under(plane: Vector2i, piece: Dictionary, middle := true) -> V
 	return null
 
 
-## Whether plane cell `plane` is ground under snow: the Frostgate's, or
-## another map's as far as PunyTerrain.snows_at (the ridge holds none).
+## Whether plane cell `plane` is ground under snow: the Frostgate's, or as
+## far as PunyTerrain.snows_at lays it off it, a map's or the ridge's
+## (PIX-664: KeptGround.ridge_image tones the ridge's under it).
 static func _white(plane: Vector2i) -> bool:
-	return ReachPlane.rect_of("frostgate").has_point(plane) or (not ReachPlane.at(plane).is_empty() and PunyTerrain.snows_at(plane))
+	return ReachPlane.rect_of("frostgate").has_point(plane) or PunyTerrain.snows_at(plane)
 
 
 ## A map's crowned cells over another map's cell that map, drawn beside it,

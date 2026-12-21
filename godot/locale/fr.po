@@ -2493,6 +2493,10 @@ msgid "A hero already past a road finds it open"
 msgstr "Un héros qui a déjà franchi une route la trouve ouverte"
 
 #: assets/data/changelog.json
+msgid "A hero carrying more than their strength allows walks 22% slower until the load is back under the limit; rolling is unchanged, and the battle log and the pack say « Too heavy: slower »"
+msgstr "Un héros qui porte plus que sa force ne le permet marche 22 % moins vite jusqu'à ce que sa charge repasse sous la limite ; la roulade ne change pas, et le journal de combat comme le sac l'annoncent : « Trop lourd : marche ralentie »"
+
+#: assets/data/changelog.json
 msgid "A hero from before keeps everything: whoever has cleared a floor finds the gate open, and Maren goes straight to her next ask"
 msgstr "Un ancien héros conserve tout : qui a déjà nettoyé un étage trouve la porte ouverte, et Maren passe directement à sa demande suivante"
 
@@ -3127,6 +3131,10 @@ msgstr "En coulisses : le sol, les intérieurs et les donjons ont eux aussi le
 #: assets/data/changelog.json
 msgid "Behind the scenes: the map's gates, props and patches of ground are now drawn by layers of their own, the first step in breaking up the game's biggest file; every map looks exactly as before"
 msgstr "En coulisses : les portes, le décor et les parcelles de terrain sont désormais dessinés par des couches à part, premier pas pour découper le plus gros fichier du jeu ; chaque carte reste exactement la même"
+
+#: assets/data/changelog.json
+msgid "Behind the scenes: the nightly hunt for flaky flows runs in shares again and finishes every night"
+msgstr "Dans les coulisses : la chasse nocturne aux scénarios instables tourne de nouveau en plusieurs parts et finit chaque nuit"
 
 #: assets/data/changelog.json
 msgid "Behind the scenes: the test runs can now field a real hero of any class and level, fight each region's own foes for their own loot, see the biggest bosses through, and close without leaving anything behind; one long-fight error with an elite's summoned wolf is gone too"
@@ -4507,6 +4515,10 @@ msgstr "L'or revient"
 #: assets/data/changelog.json
 msgid "Gold With a Purpose"
 msgstr "De l'or qui sert"
+
+#: assets/data/changelog.json
+msgid "Gold and Burden"
+msgstr "L'or et le fardeau"
 
 #: assets/data/changelog.json
 msgid "Gold and damage numbers have a full dark outline, so they read on the sand"
@@ -6153,6 +6165,10 @@ msgid "Past Ten"
 msgstr "Au-delà de dix"
 
 #: assets/data/changelog.json
+msgid "Past the Frostgate the far ridge is snowy too, the rock beside it is toned as snow or burnt rock instead of a lime lawn, and no ridge burns under the snow"
+msgstr "Au-delà de la Porte-Givre la crête lointaine est enneigée elle aussi, la roche voisine prend le ton de la neige ou de la roche brûlée au lieu d'une pelouse vert citron, et aucune crête ne brûle sous la neige"
+
+#: assets/data/changelog.json
 msgid "Paths claim the wardrobe: every path dyes your garb in its colors, deepening with each rank - a Warlord finally LOOKS like a Warlord"
 msgstr "Les voies s'emparent de la garde-robe : chaque voie teint votre tenue à ses couleurs, de plus en plus intenses à chaque rang - un Seigneur de guerre A ENFIN L'AIR d'un Seigneur de guerre"
 
@@ -6375,6 +6391,10 @@ msgstr "PRENEZ DE L'AVANCE SI VOUS VOULEZ : un héros qui s'enfonce tôt n'est
 #: assets/data/changelog.json
 msgid "Ragged Edge"
 msgstr "Lisière déchirée"
+
+#: assets/data/changelog.json
+msgid "Ragged Snow"
+msgstr "Neige effrangée"
 
 #: assets/data/changelog.json
 msgid "Rain and Stone"
@@ -6899,6 +6919,10 @@ msgstr "Passage en douceur"
 #: assets/data/changelog.json
 msgid "Snow lies in drifts with blue shadows, and the Mirefen is murk, sedge and puddles instead of camouflage dots"
 msgstr "La neige s'amoncelle en congères aux ombres bleues, et les Marais de Fange sont faits de vase, de laîches et de flaques au lieu de points de camouflage"
+
+#: assets/data/changelog.json
+msgid "Snow, ash and grass meet on ragged, bending lines instead of straight-sided squares, at the Frostgate's edges and along the Reach's north rim, and the snow frays within each cell"
+msgstr "La neige, la cendre et l'herbe se rencontrent sur des lignes effrangées et sinueuses au lieu de carrés aux bords droits, aux lisières de la Porte-Givre comme le long du rebord nord de la Marche des Cendres, et la neige s'effiloche dans chaque case"
 
 #: assets/data/changelog.json
 msgid "Snow, water, cobbles, room floors, plaster, the houses and awnings stay smooth, so patterns no longer turn to grain"
@@ -8793,6 +8817,10 @@ msgid "The week's legend has its own gold-framed lair on the map, named in its l
 msgstr "La légende de la semaine a son propre repaire encadré d'or sur la carte, nommé dans la légende, et à son camp son nom et son niveau restent dégagés des étiquettes de sa bande"
 
 #: assets/data/changelog.json
+msgid "The week's legend wears a thin gold outline, the gold of its lair on the map, so it stands out from its pack by day, at night and in a fight"
+msgstr "La légende de la semaine porte un fin contour doré, l'or de son repaire sur la carte, et se distingue de sa bande de jour, de nuit comme en plein combat"
+
+#: assets/data/changelog.json
 msgid "The well stands where it is drawn: you no longer walk onto its roof, and E shows on it from every side"
 msgstr "Le puits se trouve là où il est dessiné : vous ne marchez plus sur son toit, et E s'affiche dessus de tous les côtés"
 
@@ -8855,6 +8883,10 @@ msgstr "La carte du monde est peinte d'après le terrain lui-même, en plus gran
 #: assets/data/changelog.json
 msgid "The world map writes each region's name over its own ground, or leaves it off: the Sunken Marsh is west of the village again, and the Ash Fields north"
 msgstr "La carte du monde écrit le nom de chaque région sur son propre sol, ou ne l'écrit pas : le Marais englouti est de nouveau à l'ouest du village, et les Champs de Cendres au nord"
+
+#: assets/data/changelog.json
+msgid "The world map's page is larger, so the fully charted Reach names the Whispering Forest on its own ground too, and its key reads clearly on the dark"
+msgstr "La page de la carte du monde est plus grande, et la Marche des Cendres entièrement relevée nomme elle aussi la Forêt murmurante sur son propre sol ; sa légende se lit nettement sur le fond sombre"
 
 #: assets/data/changelog.json
 msgid "The world now darkens with the hour instead of under a veil: gold dawns, orange dusks and blue nights, and lamps, lit windows, torches, camp fires and hearths truly light the dark around them"
@@ -9339,6 +9371,10 @@ msgstr "Lignes entières"
 #: assets/data/changelog.json
 msgid "Whole Tents"
 msgstr "Tentes entières"
+
+#: assets/data/changelog.json
+msgid "Wider World"
+msgstr "Le monde plus grand"
 
 #: assets/data/changelog.json
 msgid "Wild Woods"
@@ -22365,6 +22401,10 @@ msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr "Aucune compétence sur cette touche. Apprenez-en d'autres, ou réglez les touches, dans Compétences."
 
 #: scripts/player.gd
+msgid "Too heavy: slower"
+msgstr "Trop lourd : marche ralentie"
+
+#: scripts/player.gd
 msgid "You're already at full health."
 msgstr "Vous êtes déjà en pleine santé."
 
@@ -23225,12 +23265,8 @@ msgid "Armor"
 msgstr "Armure"
 
 #: scripts/stat_block.gd
-msgid "Overloaded: chests stay shut"
-msgstr "Surchargé : coffres fermés"
-
-#: scripts/stat_block.gd
-msgid "Too heavy: a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
-msgstr "Trop lourd : un coffre qui contient quelque chose ne s'ouvrira pas tant que le sac n'est pas allégé. Chaque point de force permet de porter 3 de plus."
+msgid "Too heavy: you walk slower, and a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
+msgstr "Trop lourd : vous marchez plus lentement, et un coffre qui contient quelque chose ne s'ouvrira pas tant que le sac n'est pas allégé. Chaque point de force permet de porter 3 de plus."
 
 #: scripts/stat_block.gd
 msgid "What the pack weighs, and what you can carry: each point of strength carries 3 more."

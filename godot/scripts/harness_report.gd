@@ -1179,6 +1179,11 @@ func field_skillfx() -> String:
 	return "%s drawn %d" % [",".join(fx.asked), fx.drawn] if not fx.asked.is_empty() else ""
 
 
+func field_slow() -> String:
+	# As the walk last found the load (PIX-679).
+	return str(Skills.OVERLOADED_PACE) if world.player.overloaded else ""
+
+
 func field_soundtrack() -> String:
 	return "%s %s" % [Sound.soundtrack, Sound.report()["music"]] if flags.has("music") else ""
 

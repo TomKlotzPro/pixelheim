@@ -57,8 +57,10 @@ var _warming := {}
 ## corners of each drawing set from it, by drawing.
 var _stitches := {}
 var _laid := {}
-## The ridge round the maps, where the camera may look and no map lies.
+## The ridge round the maps, where the camera may look and no map lies, its
+## one child the ridge under the snow (PIX-664, shaders/ridge_snow).
 var ridge: Sprite2D
+const RIDGE_SNOW := preload("res://shaders/ridge_snow.gdshader")
 ## The water the reflections read, laid out in the plane (LightRig):
 ## {"texture", "origin" (plane cell), "cells"}; `mirror_version` counts its
 ## changes.
@@ -389,14 +391,15 @@ func _lay(view: MapView, views: Array[MapView]) -> void:
 	if masks.is_empty():
 		view.own_masks()
 		return
-	var tint := Seam.masks_beside(view.data.id, view.kept.tint_image, _images(masks, 0), Vector2i.ZERO, burnt, view.kept.beside_image)
+	var tint := Seam.masks_beside(view.data.id, view.kept.tint_image, _images(masks, 0), Vector2i.ZERO, burnt, view.kept.beside_image, view.kept.ridge_image)
 	var water := Seam.masks_beside(view.data.id, view.kept.water_image, _images(masks, 1))
 	# The pines whiten under snow only (PIX-169), on both sides of a line
-	# alike: a map whose own keep their green reads its snowy neighbour's.
+	# alike: a map whose own keep their green reads its snowy neighbour's, and
+	# the ridge's under the snow (PIX-664).
 	var snowy := _images(masks, 2)
 	var crowns: ImageTexture = null
 	if view.kept.crown_image != null or not snowy.is_empty():
-		crowns = ImageTexture.create_from_image(Seam.masks_beside(view.data.id, view.kept.crown_image, snowy, view.data.size))
+		crowns = ImageTexture.create_from_image(Seam.masks_beside(view.data.id, view.kept.crown_image, snowy, view.data.size, {}, null, view.kept.ridge_snow_image))
 	var margin := Vector2.ONE * Seam.MASK_MARGIN * MapView.TILE
 	view.set_masks(ImageTexture.create_from_image(tint), ImageTexture.create_from_image(water), -margin, Vector2(tint.get_size() * MapView.TILE), crowns)
 
@@ -425,14 +428,19 @@ func _frame(views: Array[MapView]) -> void:
 	var rect := Rect2(Vector2((bounds.position - here) * MapView.TILE), Vector2(bounds.size * MapView.TILE))
 	world.camera_rig.set_bounds(rect, false)
 	if ridge == null:
-		ridge = Sprite2D.new()
-		ridge.texture = Seam.ridge_texture()
-		ridge.centered = false
-		ridge.region_enabled = true
-		ridge.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		ridge = _ridge_sprite(Seam.RIDGE_LOOK)
 		# Under every map's ground.
 		ridge.z_index = -1
 		world.add_child(ridge)
+		# Over it where the snow lies, the snowy tile (PIX-664).
+		var snow := PunyTerrain.snow_mask()
+		var snowy := _ridge_sprite(Seam.RIDGE_SNOWY)
+		var shader := ShaderMaterial.new()
+		shader.shader = RIDGE_SNOW
+		shader.set_shader_parameter("snow_mask", ImageTexture.create_from_image(snow["image"]))
+		shader.set_shader_parameter("mask_cells", Vector2((snow["rect"] as Rect2i).size))
+		snowy.material = shader
+		ridge.add_child(snowy)
 	ridge.visible = ids.size() > 1
 	var margin := Vector2.ONE * Seam.RIDGE_MARGIN * MapView.TILE
 	# On the ground's dual grid, half a tile up and left of the cells, so its
@@ -443,6 +451,13 @@ func _frame(views: Array[MapView]) -> void:
 	var side := float(Seam.RIDGE_CELLS * MapView.TILE)
 	var first := Vector2(bounds.position * MapView.TILE) - margin
 	ridge.region_rect = Rect2(Vector2(fposmod(first.x, side), fposmod(first.y, side)), rect.size + margin * 2.0)
+	var snowy := ridge.get_child(0) as Sprite2D
+	var snowed: Rect2i = PunyTerrain.snow_mask()["rect"]
+	snowy.region_rect = ridge.region_rect
+	snowy.visible = Rect2i(bounds.position - Vector2i.ONE * Seam.RIDGE_MARGIN, bounds.size + Vector2i.ONE * 2 * Seam.RIDGE_MARGIN).intersects(snowed)
+	# The mask's first cell in the sprite's own pixels: the sprite's first
+	# pixel lies at plane pixel `first` less half a tile.
+	(snowy.material as ShaderMaterial).set_shader_parameter("mask_at", Vector2(snowed.position * MapView.TILE) - first + Vector2.ONE * MapView.TILE / 2.0)
 	var waters := {}
 	for view: MapView in views:
 		waters[view.data.id] = view.kept.water_image
@@ -450,6 +465,16 @@ func _frame(views: Array[MapView]) -> void:
 	var image: Image = laid["image"]
 	mirror = {"texture": ImageTexture.create_from_image(image), "origin": Vector2(laid["origin"]), "cells": Vector2(image.get_size())}
 	mirror_version += 1
+
+
+## The ridge's tile in `look` (Seam.RIDGE_LOOKS) on a sprite laid by _frame.
+static func _ridge_sprite(look: String) -> Sprite2D:
+	var sprite := Sprite2D.new()
+	sprite.texture = Seam.ridge_texture(look)
+	sprite.centered = false
+	sprite.region_enabled = true
+	sprite.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	return sprite
 
 
 ## Whether the hero may walk on over the road out at `cell` (a portal at
@@ -602,6 +627,9 @@ static func plane_units(slices: Slicer) -> void:
 	slices.add("plan_ridge_sheets", Seam.ridge_unit.bind(0))
 	for i in range(1, Seam.RIDGE_UNITS):
 		slices.add("plan_ridge", Seam.ridge_unit.bind(i))
+	# The snow round the snowfields, a unit of its own (0.7 ms on the desktop,
+	# once a session), ahead of the first ground that asks it.
+	slices.add("plan_snow", PunyTerrain.snow_mask)
 	slices.add_each("plan_ruin_art", RuinArt.LOOKS.size(), RuinArt.draw_look)
 
 

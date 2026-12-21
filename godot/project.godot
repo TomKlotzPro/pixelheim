@@ -139,6 +139,14 @@ sun={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
+; The world's tone now, the LightRig's CanvasModulate colour (the hour's,
+; the rain's, the storm's), so a colour that must read as itself in the dark
+; undoes it (the legend's outline, PIX-678, shaders/fighter.gdshader); set
+; each frame by scripts/light_rig.gd.
+world_tone={
+"type": "vec4",
+"value": Vector4(1, 1, 1, 1)
+}
 ; The lighthouse's beam (PIX-521, scripts/features/beacon/beacon.gd): its
 ; lantern in the canvas (xy), the angle it points (z) and its reach (w: 0, no
 ; beam), set each frame while one turns; the sea's glints answer it
