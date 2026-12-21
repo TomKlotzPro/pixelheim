@@ -2493,6 +2493,10 @@ msgid "A hero already past a road finds it open"
 msgstr "Un héros qui a déjà franchi une route la trouve ouverte"
 
 #: assets/data/changelog.json
+msgid "A hero carrying more than their strength allows walks 22% slower until the load is back under the limit; rolling is unchanged, and the battle log and the pack say « Too heavy: slower »"
+msgstr "Un héros qui porte plus que sa force ne le permet marche 22 % moins vite jusqu'à ce que sa charge repasse sous la limite ; la roulade ne change pas, et le journal de combat comme le sac l'annoncent : « Trop lourd : marche ralentie »"
+
+#: assets/data/changelog.json
 msgid "A hero from before keeps everything: whoever has cleared a floor finds the gate open, and Maren goes straight to her next ask"
 msgstr "Un ancien héros conserve tout : qui a déjà nettoyé un étage trouve la porte ouverte, et Maren passe directement à sa demande suivante"
 
@@ -4507,6 +4511,10 @@ msgstr "L'or revient"
 #: assets/data/changelog.json
 msgid "Gold With a Purpose"
 msgstr "De l'or qui sert"
+
+#: assets/data/changelog.json
+msgid "Gold and Burden"
+msgstr "L'or et le fardeau"
 
 #: assets/data/changelog.json
 msgid "Gold and damage numbers have a full dark outline, so they read on the sand"
@@ -8791,6 +8799,10 @@ msgstr "L'écran de chargement du web prend vie : un coursier marche sur la ro
 #: assets/data/changelog.json
 msgid "The week's legend has its own gold-framed lair on the map, named in its legend, and at its camp its name and level stay clear of its pack's tags"
 msgstr "La légende de la semaine a son propre repaire encadré d'or sur la carte, nommé dans la légende, et à son camp son nom et son niveau restent dégagés des étiquettes de sa bande"
+
+#: assets/data/changelog.json
+msgid "The week's legend wears a thin gold outline, the gold of its lair on the map, so it stands out from its pack by day, at night and in a fight"
+msgstr "La légende de la semaine porte un fin contour doré, l'or de son repaire sur la carte, et se distingue de sa bande de jour, de nuit comme en plein combat"
 
 #: assets/data/changelog.json
 msgid "The well stands where it is drawn: you no longer walk onto its roof, and E shows on it from every side"
@@ -22365,6 +22377,10 @@ msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr "Aucune compétence sur cette touche. Apprenez-en d'autres, ou réglez les touches, dans Compétences."
 
 #: scripts/player.gd
+msgid "Too heavy: slower"
+msgstr "Trop lourd : marche ralentie"
+
+#: scripts/player.gd
 msgid "You're already at full health."
 msgstr "Vous êtes déjà en pleine santé."
 
@@ -23225,12 +23241,8 @@ msgid "Armor"
 msgstr "Armure"
 
 #: scripts/stat_block.gd
-msgid "Overloaded: chests stay shut"
-msgstr "Surchargé : coffres fermés"
-
-#: scripts/stat_block.gd
-msgid "Too heavy: a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
-msgstr "Trop lourd : un coffre qui contient quelque chose ne s'ouvrira pas tant que le sac n'est pas allégé. Chaque point de force permet de porter 3 de plus."
+msgid "Too heavy: you walk slower, and a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
+msgstr "Trop lourd : vous marchez plus lentement, et un coffre qui contient quelque chose ne s'ouvrira pas tant que le sac n'est pas allégé. Chaque point de force permet de porter 3 de plus."
 
 #: scripts/stat_block.gd
 msgid "What the pack weighs, and what you can carry: each point of strength carries 3 more."

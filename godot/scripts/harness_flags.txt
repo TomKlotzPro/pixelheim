@@ -137,6 +137,7 @@ fight |  | a foe where the swing reaches (a step off for a blade, two for a bow 
 --foe-ail | <kind> | with fight: the foe afflicted (poison, burn), sure to take, its next tick as strong as the health it has left (PIX-288)
 --ail | <kind> | the hero afflicted (poison, burn), sure to take, as a foe's blow would; the report adds ailing= (PIX-484) | ail | 115
 wounded |  | the hero at a quarter of their health as the run starts (PIX-322: a waystation's bench mends them) | wounded | 110
+overloaded |  | wolf pelts piled in before --at and --walk until the pack weighs a good third over what the hero can carry, as heavy piles the open pack's (PIX-679: they walk slower); the report adds slow= | overloaded | 105
 hurt |  | with fight or --bells: the foe may bite back (the throwaway hero is untouchable otherwise)
 elite |  | with fight: an elite foe
 slay |  | with fight: the foe felled outright, for what its death pays

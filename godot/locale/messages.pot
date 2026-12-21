@@ -2493,6 +2493,10 @@ msgid "A hero already past a road finds it open"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A hero carrying more than their strength allows walks 22% slower until the load is back under the limit; rolling is unchanged, and the battle log and the pack say « Too heavy: slower »"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A hero from before keeps everything: whoever has cleared a floor finds the gate open, and Maren goes straight to her next ask"
 msgstr ""
 
@@ -4506,6 +4510,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Gold With a Purpose"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Gold and Burden"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8790,6 +8798,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The week's legend has its own gold-framed lair on the map, named in its legend, and at its camp its name and level stay clear of its pack's tags"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The week's legend wears a thin gold outline, the gold of its lair on the map, so it stands out from its pack by day, at night and in a fight"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -22365,6 +22377,10 @@ msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr ""
 
 #: scripts/player.gd
+msgid "Too heavy: slower"
+msgstr ""
+
+#: scripts/player.gd
 msgid "You're already at full health."
 msgstr ""
 
@@ -23225,11 +23241,7 @@ msgid "Armor"
 msgstr ""
 
 #: scripts/stat_block.gd
-msgid "Overloaded: chests stay shut"
-msgstr ""
-
-#: scripts/stat_block.gd
-msgid "Too heavy: a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
+msgid "Too heavy: you walk slower, and a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
 msgstr ""
 
 #: scripts/stat_block.gd

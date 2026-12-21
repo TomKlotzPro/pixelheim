@@ -877,3 +877,72 @@ func test_the_hero_is_told_of_poison_once_and_wears_its_colour() -> void:
 	hero.afflict({"kind": "stun", "chance": 1.0, "turns": 1, "power": 0})
 	assert_eq(hero.sprite.modulate, Color(1, 1, 1, 0.45), "a stun alone wears on no health")
 	assert_eq(Ailments.told("burn"), "You are burning!")
+
+
+## PIX-679: a pack past what the hero can carry costs a modest step of the
+## walk (Skills.OVERLOADED_PACE, Tom: about a fifth, not a crawl), whole up
+## to the limit and whole again the moment it is lighter.
+func test_a_pack_past_the_limit_slows_the_walk_until_it_is_lighter() -> void:
+	var lent: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	lent.new_game("Robin", "warrior")
+	var most := Skills.carry_capacity(lent.hero, lent.pack)
+	assert_eq(Skills.load_pace(lent.hero, lent.pack), 1.0, "a new hero walks whole")
+	lent.pack.add_item("wolf_pelt", (most - lent.pack.carried_weight()) / 3)
+	assert_lte(lent.pack.carried_weight(), most)
+	assert_eq(Skills.load_pace(lent.hero, lent.pack), 1.0, "up to the limit, whole")
+	lent.pack.add_item("wolf_pelt", 2)
+	assert_gt(lent.pack.carried_weight(), most)
+	assert_eq(Skills.load_pace(lent.hero, lent.pack), Skills.OVERLOADED_PACE, "past it, slower")
+	assert_between(Skills.OVERLOADED_PACE, 0.75, 0.8, "a fifth to a quarter slower")
+	lent.pack.remove_item("wolf_pelt", 2)
+	assert_eq(Skills.load_pace(lent.hero, lent.pack), 1.0, "lightened, whole again")
+
+
+## PIX-679, on the hero walking: overloaded they cover OVERLOADED_PACE of
+## the ground, told once as it takes hold; a roll goes as far as ever; a
+## lighter pack and the next step is whole.
+func test_an_overloaded_hero_walks_slower_and_rolls_as_far() -> void:
+	var lent: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	lent.new_game("Robin", "warrior")
+	_kept = {"hero": GameState.hero, "pack": GameState.pack}
+	GameState.hero = lent.hero
+	GameState.pack = lent.pack
+	var hero := _cornered()
+	await wait_physics_frames(2)
+	var light := await _walked(hero)
+	var rolled := await _rolled(hero)
+	var pelts: int = (Skills.carry_capacity(lent.hero, lent.pack) - lent.pack.carried_weight()) / 3 + 1
+	lent.pack.add_item("wolf_pelt", pelts)
+	var heavy := await _walked(hero)
+	assert_true(hero.overloaded, "the hero carries too much")
+	assert_almost_eq(heavy / light, Skills.OVERLOADED_PACE, 0.02, "a modest step slower")
+	assert_eq(hero.world.messages.said, ["Too heavy: slower"] as Array[String], "told as it takes hold")
+	await _walked(hero)
+	assert_eq(hero.world.messages.said.size(), 1, "and only then")
+	assert_almost_eq(await _rolled(hero), rolled, 0.01, "a roll goes as far")
+	lent.pack.remove_item("wolf_pelt", pelts)
+	assert_almost_eq(await _walked(hero), light, 0.01, "lighter, whole again")
+	assert_false(hero.overloaded)
+	for ghost: Node in get_children().filter(func(node: Node) -> bool: return node is Sprite2D):
+		ghost.free()
+
+
+## How far the hero walks right in half a second on the open floor.
+func _walked(hero: CharacterBody2D) -> float:
+	hero.global_position = CORNER + Vector2(0, 40)
+	for i in 30:
+		await _tick(hero, [], Vector2.RIGHT)
+	return hero.global_position.x - CORNER.x
+
+
+## How far a roll right carries the hero on the open floor: its twelve
+## ticks (0.2 s), whatever the machine's clock says.
+func _rolled(hero: CharacterBody2D) -> float:
+	hero.global_position = CORNER + Vector2(0, 40)
+	hero.dodge_dir = Vector2.RIGHT
+	for i in 12:
+		hero.dodging = true
+		hero._physics_process(1.0 / 60.0)
+		await wait_physics_frames(1)
+	hero.dodging = false
+	return hero.global_position.x - CORNER.x

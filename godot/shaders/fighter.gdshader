@@ -31,15 +31,36 @@ const float RIM = 0.14;
 uniform float wade = 0.0;
 uniform float wade_foot = 0.0;
 uniform vec3 wade_lip : source_color = vec3(0.66, 0.7, 0.5);
+// The week's legend's outline (PIX-678): the texels touching its figure
+// (four taps on its frame) in this colour, its lair's gold on the map; none
+// while its alpha is 0. Its quad then reaches a texel past its frame each
+// way (a yeti's head, a crab's claws fill their frames), shown as air. Kept
+// through a flash and a tell, gone with the dissolve. Its own colour at any
+// hour: the world's tone (`world_tone`, the LightRig's CanvasModulate)
+// undone and no light added (rim_sky), as the words over its head stay
+// unshaded. A foe's sprite is centred and never flipped (its sheets are
+// mirrored instead), so a corner grows away from the middle.
+uniform vec4 outline : source_color = vec4(0.0);
+global uniform vec4 world_tone;
 varying float sprite_y;
+varying float shown_alpha;
+// A texel's alpha on its frame, none past it; TEXTURE read inline, in
+// fragment() (relief.gdshaderinc's rule).
+#define FRAME_A(at) (all(equal(at, clamp(at, lo, hi))) ? texelFetch(TEXTURE, ivec2(at), 0).a : 0.0)
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
 }
 
 void vertex() {
+	if (outline.a > 0.0) {
+		UV += sign(VERTEX) * TEXTURE_PIXEL_SIZE;
+		VERTEX += sign(VERTEX);
+	}
 	sprite_y = VERTEX.y;
 	VERTEX.y += wade;
+	// The modulate's alpha: an outline texel has no texel's alpha to carry it.
+	shown_alpha = COLOR.a;
 }
 
 void fragment() {
@@ -48,6 +69,23 @@ void fragment() {
 	if (flash > 0.0) {
 		vec3 shown = to_display(c.rgb);
 		c.rgb = to_canvas(mix(shown, vec3(1.0), flash * step(keep, max(shown.r, max(shown.g, shown.b)))));
+	}
+	bool outlined = false;
+	bool past = false;
+	if (outline.a > 0.0) {
+		vec2 texel = floor(UV / TEXTURE_PIXEL_SIZE);
+		vec2 lo = round(REGION_RECT.xy / TEXTURE_PIXEL_SIZE);
+		vec2 hi = lo + round(abs(REGION_RECT.zw) / TEXTURE_PIXEL_SIZE) - 1.0;
+		past = any(notEqual(texel, clamp(texel, lo, hi)));
+		if (past) {
+			c = vec4(0.0);
+		}
+		if (dissolve == 0.0 && FRAME_A(texel) < 0.5) {
+			outlined = max(max(FRAME_A(texel + vec2(-1.0, 0.0)), FRAME_A(texel + vec2(1.0, 0.0))), max(FRAME_A(texel + vec2(0.0, -1.0)), FRAME_A(texel + vec2(0.0, 1.0)))) >= 0.5;
+		}
+		if (outlined) {
+			c = vec4(outline.rgb / max(to_canvas(world_tone.rgb), vec3(0.05)), outline.a * shown_alpha);
+		}
 	}
 	if (dissolve > 0.0) {
 		float h = hash(floor(UV / TEXTURE_PIXEL_SIZE));
@@ -67,6 +105,9 @@ void fragment() {
 	}
 	COLOR = c;
 	NORMAL_MAP = RELIEF_FLAT;
-	rim_open = relief_rimmed ? RIM_OPEN(0) : vec4(0.0);
+	rim_open = relief_rimmed && !past ? RIM_OPEN(0) : vec4(0.0);
 	RIM_SKY;
+	if (outlined) {
+		rim_sky = COLOR.rgb;
+	}
 }

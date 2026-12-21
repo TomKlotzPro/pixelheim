@@ -209,3 +209,26 @@ func test_every_legend_is_whole() -> void:
 		assert_true(prize == Legends.PIECE or (Town.trophy_buffs().has(prize) and Catalog.item(prize).get("category", "") == "misc"), "%s: a piece or a trophy" % id)
 	assert_gte(ids.size(), 8, "a legend for most beaten grounds")
 	assert_eq(Legends.beaten(state.progression, state.settlement), [], "none for a new hero")
+
+
+## The week's legend wears its lair's gold round its figure (PIX-678: it
+## looked like any elite of its kind), an elite of its pack none; the shader
+## shows it in that gold at any hour, undoing the world's tone.
+func test_the_legend_wears_its_lairs_gold() -> void:
+	var fighter := Bestiary.spawn("goblin", true, 5)
+	fighter.merge({"name": "Duchess", "legend": "duchess"})
+	var legend := Enemy.new()
+	legend.fighter = fighter
+	var mate := Enemy.new()
+	mate.fighter = Bestiary.spawn("goblin", true, 5)
+	for foe: Enemy in [legend, mate]:
+		add_child_autofree(foe)
+		foe.set_physics_process(false)
+	var gold: Color = (legend.sprite.material as ShaderMaterial).get_shader_parameter("outline")
+	assert_eq(gold, UiStyle.GOLD, "the gold its lair is framed in on the map")
+	var none: Color = (mate.sprite.material as ShaderMaterial).get_shader_parameter("outline")
+	assert_eq(none.a, 0.0, "an elite of its pack has none")
+	Juice.flash(legend.sprite)
+	assert_eq((legend.sprite.material as ShaderMaterial).get_shader_parameter("outline"), gold, "a blow's flash leaves it")
+	assert_string_contains(Juice.FIGHTER_SHADER.code, "world_tone", "the night's tone undone")
+	assert_true(ProjectSettings.has_setting("shader_globals/world_tone"), "the LightRig's tone is a global")

@@ -314,6 +314,18 @@ static func carry_capacity(hero: HeroState, pack: InventoryState) -> int:
 	return 60 + HeroRules.effective_stat(hero, pack, "strength") * 3 + int(HeroRules.passives(hero, pack)["carryBonus"])
 
 
+## The share of their walk's pace a hero carrying past carry_capacity keeps
+## (PIX-679, Tom's call: a modest step slower, not a crawl). A roll keeps
+## its own speed.
+const OVERLOADED_PACE := 0.78
+
+
+## The share of their walk's pace the hero's load leaves them: whole up to
+## what they can carry, OVERLOADED_PACE past it, whole again once lighter.
+static func load_pace(hero: HeroState, pack: InventoryState) -> float:
+	return OVERLOADED_PACE if pack.carried_weight() > carry_capacity(hero, pack) else 1.0
+
+
 ## The numbers a stat drives right now (statInfo's readout).
 static func readout(stat: String, hero: HeroState, pack: InventoryState) -> String:
 	var parts: Array[String] = []
