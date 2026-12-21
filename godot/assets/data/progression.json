@@ -2406,7 +2406,7 @@
       {
         "itemId": "black_ingot",
         "named": "seam_warden",
-        "place": "the Blackiron Mines"
+        "place": "the Blackiron Shafts"
       },
       {
         "itemId": "oskars_shield",
@@ -2416,13 +2416,13 @@
       {
         "itemId": "lianes_lantern",
         "named": "rimefang",
-        "place": "the Frostgate pass"
+        "place": "the Frostgate Pass"
       }
     ],
     "barred": "The mountain's gate is barred with old iron and older wards. Nothing passes. Maren will know what opens it."
   },
   "letters": {
-    "about": "PIX-253 step 1: Maren's five letters, found in a tin under her hearthstone the morning after the Night of Ash. Four go out across the Reach as quests of the deliverTo kind, in the story's order; the fifth, to Morvax, stays with her for chapter 6. `dig` is where she stands while the tin waits and her house is ash; `news` is what a villager says once the letters are out (Bram's crew clears the cliff road), until Wenna has hers; `room` is Sela's word the first night the courier pays for a bed. A letter pays its postage on delivery (the recipient paid the post, then) and no XP: the XP curve is retuned with the story's last step. Step 2, the satchel: each letter's `addressed` names its row in the journal; `letter` is Maren's own words, read in the journal's Letters tab once it's delivered (a courier never reads the post); `answered` is its row's line once it's answered, and `gist` the answer's heart, under the list. `fifth` is the letter Maren keeps. A letter's `reading` (PIX-255, chapters 4 and 5) is an answer that waits where it was written: Captain Hale's order book on his table, Liane's sums on her desk (`rect`, the cells E reads it from), shut until the letter is delivered, its `lines` read once into the story ledger (`sceneId`, a main quest step of the seen kind), `again` after.",
+    "about": "PIX-253 step 1: Maren's five letters, found in a tin under her hearthstone the morning after the Night of Ash. Four go out across the Reach as quests of the deliverTo kind, in the story's order; the fifth, to Morvax, stays with her for chapter 6. `dig` is where she stands while the tin waits and her house is ash; `news` is what a villager says once the letters are out (Bram's crew clears the cliff road), until Wenna has hers; `room` is Sela's word in her talk until the courier's first paid night (PIX-672: said on waking, it made the night's plate three lines). A letter pays its postage on delivery (the recipient paid the post, then) and no XP: the XP curve is retuned with the story's last step. Step 2, the satchel: each letter's `addressed` names its row in the journal; `letter` is Maren's own words, read in the journal's Letters tab once it's delivered (a courier never reads the post); `answered` is its row's line once it's answered, and `gist` the answer's heart, under the list. `fifth` is the letter Maren keeps. A letter's `reading` (PIX-255, chapters 4 and 5) is an answer that waits where it was written: Captain Hale's order book on his table, Liane's sums on her desk (`rect`, the cells E reads it from), shut until the letter is delivered, its `lines` read once into the story ledger (`sceneId`, a main quest step of the seen kind), `again` after.",
     "sceneId": "maren_tin",
     "quests": [
       "letter_wenna",
@@ -2458,7 +2458,7 @@
     "news": {
       "villager_bram": "Cliff road to Saltmere's clear, courier. Took the whole crew all morning. I lifted one rock. Supervised the rest."
     },
-    "room": "Sela takes your coin. \"You're paying now, you know. Heroes pay double. ...Fine. Half.\""
+    "room": "Paying for a bed now, are you? Heroes pay double. ...Fine. Half."
   },
   "deeds": [
     {

@@ -1086,6 +1086,10 @@ msgid "Blue to the elbows, and one red ear - don't ask. By winter the whole town
 msgstr "Blue to the elbows, and one red ear - don't ask. By winter the whole town will be wearing colours."
 
 #: assets/data/npcs.json
+msgid "Bring coin to my ledger, and a little from the wilds. We'll do the rest - we're very good at the rest."
+msgstr "Bring coin to my ledger, and a little from the wilds. We'll do the rest - we're very good at the rest."
+
+#: assets/data/npcs.json
 msgid "Capital received. Find my ledger by the city hall - bring your idle gold."
 msgstr "Capital received. Find my ledger by the city hall - bring your idle gold."
 
@@ -1110,8 +1114,8 @@ msgid "Not me - I've more cuts than cloth already. Somebody's still out there ca
 msgstr "Not me - I've more cuts than cloth already. Somebody's still out there calling. Go!"
 
 #: assets/data/npcs.json
-msgid "Roll up, roll up! Three rings, three pegs - land two and the prize is yours!"
-msgstr "Roll up, roll up! Three rings, three pegs - land two and the prize is yours!"
+msgid "Roll up, roll up! Three rings, one peg - land two and the prize is yours!"
+msgstr "Roll up, roll up! Three rings, one peg - land two and the prize is yours!"
 
 #: assets/data/npcs.json
 msgid "Sing for a hamlet? Darling, no. Light some lamps first - make Pixelheim a village, then we talk."
@@ -1128,10 +1132,6 @@ msgstr "Sit. Breathe. There - whole again. My door is always open to the town's
 #: assets/data/npcs.json
 msgid "The beam - you got it off - thank you. Thank you. I'm Bram. I'll live, I think. Probably."
 msgstr "The beam - you got it off - thank you. Thank you. I'm Bram. I'll live, I think. Probably."
-
-#: assets/data/npcs.json
-msgid "The board on the square lists what we need to rebuild. Coin and a little from the wilds - we'll do the rest."
-msgstr "The board on the square lists what we need to rebuild. Coin and a little from the wilds - we'll do the rest."
 
 #: assets/data/npcs.json
 msgid "The mayor's ledger survived. Rebuild us, and then - then we go up that mountain."

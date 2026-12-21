@@ -263,3 +263,37 @@ func test_the_manor_garden_grows_for_the_cauldron() -> void:
 	assert_eq(Town.garden_yield(0), "forest_herb")
 	assert_eq(Town.garden_yield(1), "marsh_reed")
 	assert_eq(int(Town._data()["gardenCount"]), 2)
+
+
+## PIX-672: a trophy shelved never showed, Shade's three shields hung on the
+## shelf's wall whatever it held. The wall hangs the trophies shelved last,
+## each its own icon, from the left, his shields where none is; and again as
+## one goes up or comes down, behind the shelf's screen.
+func test_the_trophy_wall_hangs_what_is_shelved() -> void:
+	var kept: Array = GameState.settlement.house.get("trophies", [])
+	GameState.settlement.house["trophies"] = []
+	var map := MapData.load_tiered("town_house", [], 2)
+	var view := MapView.new(map, null)
+	view.plan(map.spawn)
+	var shields: Dictionary = view.buildings["trophies"]
+	assert_eq(shields.size(), 3, "the shelf's wall")
+	var cells: Array = shields.keys()
+	cells.sort()
+	for cell: Vector2i in cells:
+		assert_eq(map.grid[cell], "trophy_shelf")
+		assert_false(view.buildings["pieces"].has(cell), "%s: its shield is the wall's to hang" % cell)
+	var root: Node2D = autofree(RoomsLayer._build_room(view, map))
+	var wall: Node2D = root.get_children().filter(func(node: Node) -> bool: return node.is_in_group(RoomsLayer.TROPHY_WALL))[0]
+	var hung := func() -> Array:
+		return wall.get_children().map(func(piece: Sprite2D) -> Array: return [Vector2i(piece.position) / MapView.TILE, piece.texture])
+	var bare: Array = cells.map(func(cell: Vector2i) -> Array: return [cell, PunyProps.texture(int(shields[cell]))])
+	assert_eq(hung.call(), bare, "nothing shelved: Shade's shields")
+	GameState.settlement.house["trophies"] = ["lich_crown", "last_biscuit"]
+	RoomsLayer.hang_trophies(wall)
+	assert_eq(hung.call(), [[cells[0], ItemIcons.texture("lich_crown")], [cells[1], ItemIcons.texture("last_biscuit")], bare[2]], "the two shelved, then a shield")
+	GameState.settlement.house["trophies"] = ["lich_crown", "last_biscuit", "gem", "medal_slayer"]
+	RoomsLayer.hang_trophies(wall)
+	assert_eq(hung.call().map(func(piece: Array) -> Texture2D: return piece[1]), ["last_biscuit", "gem", "medal_slayer"].map(ItemIcons.texture), "the last three shelved")
+	for trophy: String in Town.trophy_buffs():
+		assert_not_null(ItemIcons.texture(trophy), "%s has an icon to hang" % trophy)
+	GameState.settlement.house["trophies"] = kept

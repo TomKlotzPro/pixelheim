@@ -95,11 +95,12 @@ static func news_for(npc_id: String, progression: ProgressionState) -> String:
 	return String(news[npc_id])
 
 
-## Sela's word as the courier first pays for a bed (the night the first
-## dream comes), or "" after.
+## Sela's word on paying for a bed, said in her talk until the courier's
+## first paid night (the night the first dream comes), or "" after
+## (PIX-672: said on waking, it made the night's plate three lines).
 static func room_line(progression: ProgressionState) -> String:
 	var first: String = Story._data()["dreams"][0]["id"]
-	return String(_doc()["room"]) if first not in progression.story_seen else ""
+	return String(_doc()["room"]) if progression.prologue == Prologue.DONE and first not in progression.story_seen else ""
 
 
 ## What the tin left in the satchel, said once it's opened: one short line

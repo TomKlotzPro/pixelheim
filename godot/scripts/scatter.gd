@@ -31,6 +31,9 @@ const FOOT := Rect2(3, 6, 10, 10)
 ## by ten stopped a hero whose feet passed clear above one, on open grass).
 const STUMPS := [730, 784, 811]
 const STUMP_FOOT := Rect2(5, 11, 6, 3)
+## A stump's body, which a hero walking up into it steps round
+## (Player.STUMP_REACH, PIX-672).
+const STUMP_BODIES := &"stumps"
 ## The small things in open ground (PIX-305): tufts, clover, flowers and a
 ## few pebbles in the grass, pebbles and twigs in the snow, reeds and sedge
 ## in the mire. Tile -> [density %, [GroundDetail kinds]], picked by a hash

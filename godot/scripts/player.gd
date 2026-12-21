@@ -17,6 +17,12 @@ const BODY_AT := Vector2(0, 3)
 ## How far a body's corner may catch the hero's and still be stepped round
 ## (_past_body): a hair's catch, never a way round what stands before them.
 const CATCH := 3
+## How far a hero walking up into a stump steps round it (_past_body): half
+## its foot and half their body, and a pixel clear. From below their figure
+## hides it, a stump being shorter than they are (PIX-672: at town 10,17
+## they stopped dead on what read as open grass); from the side or above it
+## shows, and stops them still (PIX-571).
+const STUMP_REACH := 9
 ## How faint the hero is while Shadowstep carries them (PIX-455).
 const STEP_FADE := 0.25
 const ATTACK_COOLDOWN := 0.45
@@ -293,9 +299,12 @@ func _physics_process(delta: float) -> void:
 ## the row under them, Npc.BODY_FOOT, and a hero nudged up from that row's
 ## middle met their side head on and stopped dead, Wat at the roadside and
 ## Rook by his strongbox): its middle passes anyone a row off, by design.
+## A stump walked up into is stepped round by its whole foot (STUMP_REACH).
 func _past_body(way: Vector2) -> Vector2:
 	var across := Vector2(absf(way.y), absf(way.x))
-	for over: int in range(1, CATCH + 1):
+	var ahead: KinematicCollision2D = move_and_collide(way, true) if way == Vector2.UP else null
+	var stump := ahead != null and ahead.get_collider() is Node and (ahead.get_collider() as Node).is_in_group(Scatter.STUMP_BODIES)
+	for over: int in range(1, (STUMP_REACH if stump else CATCH) + 1):
 		for side: float in [1.0, -1.0]:
 			var step := across * side * over
 			if not test_move(global_transform, step) and not test_move(global_transform.translated(step), way):

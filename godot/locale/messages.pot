@@ -4941,6 +4941,10 @@ msgid "Job levels and progress live on the stat sheet, next to your stats"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Jory's Ring Toss is three rings and one peg, and its lines fit with large reading text; the Bestiary spells every place as the map does, and quest givers no longer repeat their ask in their last line"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "KEYS THAT LOOK LIKE KEYS: every key the game shows you - in a screen's footer, under a conversation, in the menu - is drawn as a raised key with a lit edge and a lip, and it dips when you press it. Pairs sit side by side (W S), choices take a slash (I / Esc), and the arrow keys show their arrows"
 msgstr ""
 
@@ -5218,6 +5222,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Loose Ends"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Loose Threads"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6754,6 +6762,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Sharpened Steel"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Shelved trophies hang on the house's wall as their own pictures and the wall follows the shelf at once, a hero walking up into a stump steps round it, and Sela's tent joke comes in her talk instead of on the wake plate"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10409,7 +10421,7 @@ msgid "Grimshade"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Grimshade is gone from the kings' strongroom. Odo swears the shadows in his cellar are smaller now."
+msgid "Grimshade is gone from the Kings' Strongroom. Odo swears the shadows in his cellar are smaller now."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11641,7 +11653,7 @@ msgid "Volley"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Walk it down from the cave mouth at the top of the Frostgate pass to Gunnar's camp."
+msgid "Walk it down from the cave mouth at the top of the Frostgate Pass to Gunnar's camp."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11785,19 +11797,15 @@ msgid "the Ash Fields"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "the Black Seam, three floors down the Blackiron shafts"
+msgid "the Black Seam, three floors down the Blackiron Shafts"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "the Blackiron shafts"
+msgid "the Blackiron Valley"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "the Blackiron valley"
-msgstr ""
-
-#: assets/data/combat.json
-msgid "the Captain's Hall, three floors down the Greyhold cellars"
+msgid "the Captain's Hall, three floors down the Greyhold Cellars"
 msgstr ""
 
 #: assets/data/combat.json
@@ -11805,11 +11813,27 @@ msgid "the Deepwood"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "the Glass Hall, three floors down the Ice Cave"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "the Greening"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "the Greyhold cellars"
+msgid "the Greyhold Cellars"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "the Ice Cave"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "the Kings' Armoury, four floors down the Kings' Vault"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "the Kings' Strongroom, two floors down the Kings' Vault"
 msgstr ""
 
 #: assets/data/combat.json
@@ -11825,6 +11849,10 @@ msgid "the Mirefen"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "the Mountain Road"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "the Saltmere coast"
 msgstr ""
 
@@ -11834,6 +11862,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "the Sunken Marsh"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "the Tombs of the Kings, three floors down the Kings' Vault"
 msgstr ""
 
 #: assets/data/combat.json
@@ -11849,31 +11881,11 @@ msgid "the foot of the Kings' Vault's stair, one floor under the summit"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "the glass hall, three floors down the ice cave"
-msgstr ""
-
-#: assets/data/combat.json
-msgid "the grotto three floors down the sea cave"
+msgid "the grotto three floors down the Sea Cave"
 msgstr ""
 
 #: assets/data/combat.json
 msgid "the hoard at the bottom of the Kings' Vault"
-msgstr ""
-
-#: assets/data/combat.json
-msgid "the ice cave"
-msgstr ""
-
-#: assets/data/combat.json
-msgid "the kings' armoury, four floors down the Kings' Vault"
-msgstr ""
-
-#: assets/data/combat.json
-msgid "the mountain road"
-msgstr ""
-
-#: assets/data/combat.json
-msgid "the old kings' strongroom, two floors down the Kings' Vault"
 msgstr ""
 
 #: assets/data/combat.json
@@ -11882,10 +11894,6 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "the south-east corner of the Whispering Forest"
-msgstr ""
-
-#: assets/data/combat.json
-msgid "the tombs of the kings, three floors down the Kings' Vault"
 msgstr ""
 
 #: assets/data/combat.json
@@ -12661,11 +12669,11 @@ msgid "A song before you march! There - carry that fire into the fight, it sharp
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "A town with a shrine and no healer... bring me three marsh reeds and I will set up beside it."
+msgid "A town with a shrine and no healer... I would set up beside it, given the means."
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "A troll in this wood took my lute to pick its teeth with. Get it back and I will make your battles sound like legends, by Pixelheim's lamplight."
+msgid "A troll in this wood took my lute to pick its teeth with. I asked for it back. Politely. Twice."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12786,6 +12794,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Brann's shop is a table. I've told him. He's put a price on the table."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Bring coin to my ledger, and a little from the wilds. We'll do the rest - we're very good at the rest."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -12926,6 +12938,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Frost lilies only open in the snow. Vex in Pixelheim swears by them."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Give me a vault worth guarding, and I will make Pixelheim's money WORK."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13134,10 +13150,6 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Lamps to the mountain gate! I walked it last night just to see. Twice."
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "Last I heard her singing, it was off the west gallery. Small cage. Very cross bird."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13361,15 +13373,15 @@ msgid "Pixelheim's gate is kept now. The old guard walks your walls, and my ward
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Put two gems in a vault worth guarding, and I will make Pixelheim's money WORK."
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "Quartermaster Brann"
 msgstr ""
 
 #: assets/data/npcs.json
 msgid "Rebuild us, bring the relics home, and then we talk about the mountain. In that order, courier."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Rested on Tam's stew: more XP for %d fights."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13381,7 +13393,7 @@ msgid "Rimefang's gone and the down wagon's still stuck. I'd really hoped that w
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Roll up, roll up! Three rings, three pegs - land two and the prize is yours!"
+msgid "Roll up, roll up! Three rings, one peg - land two and the prize is yours!"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13546,10 +13558,6 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "The beam - you got it off - thank you. Thank you. I'm Bram. I'll live, I think. Probably."
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "The board on the square lists what we need to rebuild. Coin and a little from the wilds - we'll do the rest."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13769,7 +13777,7 @@ msgid "The yetis took the strongbox and left the furs. Even they know what's wor
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Their captain sits on the north-east beach counting what isn't his. Someone ought to send him on his way."
+msgid "Their captain counts what isn't his all day. Someone ought to send him on his way."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13825,6 +13833,10 @@ msgid "Turncoats hold the yard now - the ones who sold the garrison's stores and
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Twelve years she's been down the shafts with me. Sings flat, bites hard, never once wrong about the air."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Two gems for the vault, and the bank follows you home."
 msgstr ""
 
@@ -13846,10 +13858,6 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Welcome, welcome! Finest goods this side of the mountain. The counter is always open."
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "Well rested, too, after a bowl of Tam's stew: more XP for your next %d fights."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -17869,6 +17877,10 @@ msgid "Pathfinder"
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Paying for a bed now, are you? Heroes pay double. ...Fine. Half."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Pell answered, with a tale of Morvax and the iron."
 msgstr ""
 
@@ -18058,10 +18070,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Sela sits you on the bench by the door and puts a bowl in your hands. Whole again. Out you go."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Sela takes your coin. \"You're paying now, you know. Heroes pay double. ...Fine. Half.\""
 msgstr ""
 
 #: assets/data/progression.json
@@ -19097,11 +19105,11 @@ msgid "Your skill answers the fire. Maren is waiting at the shrine."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "the Blackiron Mines"
+msgid "the Blackiron Shafts"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "the Frostgate pass"
+msgid "the Frostgate Pass"
 msgstr ""
 
 #: assets/data/story.json
@@ -21425,7 +21433,7 @@ msgid "On the shelf:"
 msgstr ""
 
 #: scripts/home_screen.gd
-msgid "Shelve a trophy for power; take it back down any time."
+msgid "Shelve a trophy to show it off; take it back down any time."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -24009,7 +24017,7 @@ msgid "No coin, no bed: a night costs %d gold."
 msgstr ""
 
 #: scripts/state/upkeep.gd
-msgid "Well rested, too: more XP for your next %d fights."
+msgid "Rested: more XP for %d fights."
 msgstr ""
 
 #: scripts/state/upkeep.gd
@@ -24025,14 +24033,6 @@ msgid "You sit a while on the bench by the ember lamp. Its warmth mends you."
 msgstr ""
 
 #: scripts/state/upkeep.gd
-msgid "You sleep at the inn and wake at dawn, fully restored. -%d gold."
-msgstr ""
-
-#: scripts/state/upkeep.gd
-msgid "You sleep in Sela's tent and wake at dawn, fully restored. -%d gold."
-msgstr ""
-
-#: scripts/state/upkeep.gd
 msgid "You use %s."
 msgstr ""
 
@@ -24042,6 +24042,10 @@ msgstr ""
 
 #: scripts/state/upkeep.gd
 msgid "You wake at the inn, %d gold lighter. What isn't banked is a fallen hero's to lose."
+msgstr ""
+
+#: scripts/state/upkeep.gd
+msgid "You wake at the inn, whole again. -%d gold."
 msgstr ""
 
 #: scripts/state/upkeep.gd
@@ -24058,6 +24062,10 @@ msgstr ""
 
 #: scripts/state/upkeep.gd
 msgid "You wake beside Sela's tent, your cuts bound. She has patched up worse."
+msgstr ""
+
+#: scripts/state/upkeep.gd
+msgid "You wake in Sela's tent, whole again. -%d gold."
 msgstr ""
 
 #: scripts/state/upkeep.gd

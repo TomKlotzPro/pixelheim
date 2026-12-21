@@ -267,6 +267,25 @@ func test_marens_letters_are_one_short_line() -> void:
 	Text.apply("en")
 
 
+## PIX-672: the first night at the inn ended on a three-line plate over the
+## room, Sela's word on it, still up after the dream was skipped. Her word
+## is her talk's now, and a night's line is one line: in her tent, at the
+## inn rested, and with Tam's stew for the most fights, in either language.
+func test_a_nights_line_is_one_line() -> void:
+	var state: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	state.new_game("Robin", "warrior")
+	for lang: String in ["en", "fr"]:
+		Text.apply(lang)
+		for night: Array in [[0, []], [3, []], [3, ["saltmere_wenna"]]]:
+			state.pack.gold = 1000
+			state.settlement.town_tier = night[0]
+			state.settlement.settlers.assign(night[1])
+			var said: String = state.upkeep.rest_at_inn()
+			assert_false(Letters.room_line(state.progression) in said, "%s: her word is her talk's" % lang)
+			assert_eq(_plate_lines(said), 1, "%s: %s" % [lang, said])
+	Text.apply("en")
+
+
 # ---- A line shows at its moment or not at all (PIX-476) -------------------
 
 ## The log's lines on the screen.

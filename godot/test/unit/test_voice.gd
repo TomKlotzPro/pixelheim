@@ -124,3 +124,50 @@ func test_a_quest_line_leads_with_its_tag() -> void:
 	assert_string_starts_with(accepted, "Quest accepted: ")
 	var tag := accepted.get_slice(":", 0)
 	assert_true(tag in Messages.MESSAGE_TAGS, "the world sets it in gold")
+
+
+## PIX-672: what a giver says last before their ask, or before the mayor's
+## or the elder's word on what comes next, is never the ask again: Iva
+## asked for « three marsh reeds » twice, the mayor in the ashes named the
+## board on the square twice. Four words in a row in common is a line said
+## again.
+func test_a_giver_never_says_their_ask_twice() -> void:
+	var lasts := {}
+	for npc: Dictionary in Npcs.townsfolk() + Npcs.recruits():
+		var said: Array[String] = []
+		for key: String in ["lines", "meetLines", "ashesLines", "townLines"]:
+			var lines: Array = npc.get(key, [])
+			if not lines.is_empty():
+				said.append(String(lines[-1]))
+		for key: String in ["linesByTier", "townLinesByTier"]:
+			var tiers: Dictionary = npc.get(key, {})
+			for lines: Array in tiers.values():
+				said.append(String(lines[-1]))
+		lasts[npc["id"]] = said
+	var asks: Array[Array] = []
+	for quest: Dictionary in Quests.all():
+		if quest.has("accepted"):
+			asks.append([String(quest["giver"]), String(quest["accepted"])])
+	for chapter: Dictionary in Quests._data()["mainQuest"]["chapters"]:
+		for step: Dictionary in chapter.get("steps", []):
+			asks.append(["mayor", String(step.get("hint", ""))])
+			asks.append(["elder", String(step.get("elderHint", step.get("hint", "")))])
+	for ask: Array in asks:
+		var said: Array = lasts.get(ask[0], [])
+		for line: String in said:
+			assert_eq(_said_again(line, ask[1]), "", "%s: « %s » then « %s »" % [ask[0], line, ask[1]])
+
+
+## The first four words in a row `line` and `then` share, or "".
+func _said_again(line: String, then: String) -> String:
+	var words := RegEx.create_from_string("[a-z']+")
+	var first: Array = words.search_all(line.to_lower()).map(func(found: RegExMatch) -> String: return found.get_string())
+	var next: Array = words.search_all(then.to_lower()).map(func(found: RegExMatch) -> String: return found.get_string())
+	var runs := {}
+	for at in next.size() - 3:
+		runs[" ".join(next.slice(at, at + 4))] = true
+	for at in first.size() - 3:
+		var run := " ".join(first.slice(at, at + 4))
+		if runs.has(run):
+			return run
+	return ""
