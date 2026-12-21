@@ -255,10 +255,10 @@ func _physics_process(delta: float) -> void:
 	var pace := SPEED * (1.0 + GameState.holdings.walk_bonus())
 	pace *= 1.0 + float(HeroRules.passives(GameState.hero, GameState.pack)["moveSpeed"])
 	# A pack past what they can carry (PIX-679), told as it takes hold.
-	var load := Skills.load_pace(GameState.hero, GameState.pack)
-	pace *= load
-	if (load < 1.0) != overloaded:
-		overloaded = load < 1.0
+	var burden := Skills.load_pace(GameState.hero, GameState.pack)
+	pace *= burden
+	if (burden < 1.0) != overloaded:
+		overloaded = burden < 1.0
 		if overloaded:
 			world.messages.log_now(Text.t("Too heavy: slower"), func() -> bool: return overloaded)
 	velocity = input * pace

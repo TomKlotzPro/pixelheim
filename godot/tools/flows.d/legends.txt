@@ -57,5 +57,5 @@ legend-deed | --map town --deed legend:old_biscuit --talk-to villager_bram --lan
 # in its pack (PIX-678: it looked like any wolf of its kind); its pack mates
 # none, by day, at night (its gold undoes the night's tone) and in the fight.
 legend-outline | --map overworld --at 72,49 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --lang en | outline=Duchess:gold,Dire Wolf:-,Goblin:- | combat field
-legend-outline-night | --map overworld --at 72,49 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --hour 23:00 --lang en | outline=Duchess:gold,Dire Wolf:-,Goblin:- | combat field night
+legend-outline-night | --map overworld --at 72,49 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --hour 23:00 --lang en | outline=Duchess:gold,Dire Wolf:-,Goblin:- rim=on 1\.00 moon .* | combat field night
 legend-outline-fight | --map overworld --at 72,49 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --level 6 --walk d,d --keys j,j --lang en | outline=Duchess:gold:hunting,Dire Wolf:-:hunting,Goblin:-(:hunting)? | combat field
