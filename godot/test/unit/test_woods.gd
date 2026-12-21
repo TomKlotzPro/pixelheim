@@ -469,7 +469,7 @@ func test_the_snow_ends_ragged_within_a_pad() -> void:
 			continue
 		ridge += 1
 		var pieces: Array = view.rim_woods[cell]
-		var on_snow := pieces.any(func(piece: Dictionary) -> bool: return _snow_under(plane, piece) != null)
+		var on_snow := pieces.any(func(piece: Dictionary) -> bool: return _snow_under(plane, piece, false) != null)
 		assert_eq(_snowy(pieces), PunyTerrain.snows_at(plane, true) or on_snow, "snowy at %s as far as the snow reaches the ridge" % plane)
 	assert_gt(ridge, 100, "its pad stands woods on the ridge")
 	var field := ReachPlane.rect_of("frostgate")
@@ -567,12 +567,13 @@ func test_a_snowy_woods_foot_is_no_band_of_one_tree() -> void:
 ## PIX-680: under the snow's edge on the Reach a green tree's crown stood in
 ## the white (a big round tree by the pass, read as an olive bush on the
 ## snow; leafy bushes and an autumn tree at the Frostgate's foot). Drawn
-## from the Reach and from the Frostgate, no leafy piece of the woods stands
-## on ground under snow, nor its picture's middle over it: a piece that
-## would is Shade's snowy one of its height (Woods.whiten). Its review: still
-## an autumn tree, round ones and a bush stood at the snowy woods' foot, on
-## green ground; a cell off the white the woods are pines, their stumps
-## aside.
+## from the Reach and from the Frostgate, no green piece of the woods stands
+## on ground under snow: a piece that would is Shade's snowy one of its
+## height (Woods.whiten). Its review: still an autumn tree, round ones and a
+## bush stood at the snowy woods' foot, on green ground; a cell off the
+## white, or its picture's middle over it, the woods are pines, their stumps
+## aside (the second review: whitened for its middle alone, an autumn tree
+## on green lawn under the Frostgate's south-east stood a lone snowy pine).
 func test_no_leafy_tree_stands_in_the_snow() -> void:
 	var leafy: Array[String] = []
 	var broadleaf: Array[String] = []
@@ -588,17 +589,17 @@ func test_no_leafy_tree_stands_in_the_snow() -> void:
 					if piece["sheet"] != Woods.SHEET or _snowy([piece]):
 						continue
 					near += int(_snow_under(plane + Vector2i.UP * 2, piece) != null)
-					var under: Variant = _snow_under(plane, piece)
+					var under: Variant = _snow_under(plane, piece, false)
 					if under != null:
-						leafy.append("%s %s %s over %s" % [map_id, cell, (piece["rect"] as Rect2).position / MapView.TILE, under])
+						leafy.append("%s %s %s on %s" % [map_id, cell, (piece["rect"] as Rect2).position / MapView.TILE, under])
 					var kind := Vector2i((piece["rect"] as Rect2).position) / MapView.TILE
 					var stands := plane + Vector2i((((piece["foot"] as Vector2) - Vector2(0.0, 1.0)) / MapView.TILE).floor())
 					if kind not in Woods.TALL["pine"] and kind not in Woods.SMALL["pine"] and kind not in Woods.STUMPS \
-							and Woods.BY_THE_SNOW.any(func(step: Vector2i) -> bool: return _white(stands + step)):
+							and (_snow_under(plane, piece) != null or Woods.BY_THE_SNOW.any(func(step: Vector2i) -> bool: return _white(stands + step))):
 						broadleaf.append("%s %s %s" % [map_id, cell, kind])
 	assert_gt(near, 20, "green woods a little off the snow")
-	assert_eq(leafy, [] as Array[String], "no leafy piece in the snow")
-	assert_eq(broadleaf, [] as Array[String], "no round or autumn tree nor a bush a cell off it")
+	assert_eq(leafy, [] as Array[String], "no green piece in the snow")
+	assert_eq(broadleaf, [] as Array[String], "no round or autumn tree nor a bush over it or a cell off it")
 
 
 ## `map_id` drawn alone, from its spawn.
@@ -622,11 +623,12 @@ static func _snowy(pieces: Array) -> bool:
 
 
 ## The cell of ground under snow (_white) that `piece` of the woods on
-## plane cell `plane` stands on or holds its picture's middle over, or null.
-static func _snow_under(plane: Vector2i, piece: Dictionary) -> Variant:
+## plane cell `plane` stands on or (`middle`) holds its picture's middle
+## over, or null.
+static func _snow_under(plane: Vector2i, piece: Dictionary, middle := true) -> Variant:
 	var rect: Rect2 = piece["rect"]
 	var foot: Vector2 = piece["foot"]
-	for at: Vector2 in [foot - Vector2(0.0, 1.0), foot - Vector2(0.0, rect.size.y / 2.0)]:
+	for at: Vector2 in [foot - Vector2(0.0, 1.0), foot - Vector2(0.0, rect.size.y / 2.0)].slice(0, 2 if middle else 1):
 		var under := plane + Vector2i((at / MapView.TILE).floor())
 		if _white(under):
 			return under

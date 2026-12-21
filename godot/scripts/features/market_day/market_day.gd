@@ -48,6 +48,11 @@ const CRY_REACH := 9.0
 const CRY_CLEAR := 2.0
 const CRY_RISE := 16.0
 const CRY_AIR := Vector2(3.0, 1.0)
+## The air more than that WorldFx's pass keeps a big word off the hero
+## (keep_clear: SIDE_AIR either side, then BIG_MARGIN round), or it lifts
+## the cry off them (hero_clear), and a pixel for its label's whole-pixel
+## place (Ink.centred), which can draw it a fraction nearer.
+const HERO_AIR := Vector2(WorldFx.SIDE_AIR + WorldFx.BIG_MARGIN, WorldFx.BIG_MARGIN) - CRY_AIR + Vector2.ONE
 
 
 ## Whether day `day` is market day at the town's `age`.
@@ -110,9 +115,10 @@ static func cry(second: int) -> String:
 ## barker drawn in `figure` (Npc.figure): float_text's `at` (the middle of
 ## its words, the top of its label) and how far it rises, as x, y and z.
 ## The first of over his head, beside him east and west (from his waist,
-## so it rises to his head), and under his feet (rising to them) where its
+## so it rises to his head; then HERO_AIR further out, past the hero
+## talking to him from his feet), and under his feet (rising to them) where its
 ## words keep clear of every one of `keep`, the other folk and their marks,
-## the hero and the fountain, as a named foe's words step aside (PIX-649;
+## the hero, E's plate and the fountain, as a named foe's words step aside (PIX-649;
 ## PIX-680: beside him west, the one place PIX-639 left it, it ran across
 ## Fishwife Brenna); and it rises no further than the room under what of
 ## them stands over it (TextBudget.room_under: in the City it stands still
@@ -122,8 +128,11 @@ static func cry_spot(ink: Rect2, figure: Rect2, keep: Array[Rect2]) -> Vector3:
 	var mid := figure.get_center().x - ink.size.x / 2.0
 	var waist := figure.end.y - CRY_CLEAR - ink.size.y
 	var over := Vector2(mid, figure.position.y - CRY_CLEAR - ink.size.y)
-	var spots: Array[Vector2] = [over, Vector2(figure.end.x + CRY_CLEAR, waist), Vector2(figure.position.x - CRY_CLEAR - ink.size.x, waist),
-		Vector2(mid, figure.end.y + CRY_CLEAR + CRY_RISE)]
+	var spots: Array[Vector2] = [over]
+	# Beside him, then out by the hero's air: past the hero at his feet.
+	for off: float in [CRY_CLEAR, CRY_CLEAR + HERO_AIR.x]:
+		spots.append_array([Vector2(figure.end.x + off, waist), Vector2(figure.position.x - off - ink.size.x, waist)])
+	spots.append(Vector2(mid, figure.end.y + CRY_CLEAR + CRY_RISE))
 	var at := over
 	for spot: Vector2 in spots:
 		var words := Rect2(spot, ink.size).grow_individual(CRY_AIR.x, CRY_AIR.y, CRY_AIR.x, CRY_AIR.y)
@@ -132,6 +141,14 @@ static func cry_spot(ink: Rect2, figure: Rect2, keep: Array[Rect2]) -> Vector3:
 			break
 	var rise := clampf(TextBudget.room_under(keep, Rect2(at, ink.size).grow_individual(CRY_AIR.x, 0.0, CRY_AIR.x, 0.0), CRY_AIR.y), 0.0, CRY_RISE)
 	return Vector3(at.x + ink.size.x / 2.0, at.y - ink.position.y, rise)
+
+
+## The hero standing at `feet` as the cry keeps clear of them: their figure
+## (Foes.HERO) and HERO_AIR round. Nearer, WorldFx's pass lifts the cry off
+## them onto whoever stands over (PIX-680 review: east of Jory, by the hero
+## talking to him, it rose across Odette).
+static func hero_clear(feet: Vector2) -> Rect2:
+	return Rect2(feet + Foes.HERO.position, Foes.HERO.size).grow_individual(HERO_AIR.x, HERO_AIR.y, HERO_AIR.x, HERO_AIR.y)
 
 
 ## The shop of the stall standing on `cell` at `age`, "" for none.

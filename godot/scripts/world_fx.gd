@@ -444,9 +444,13 @@ func _view() -> Rect2:
 	return world.camera_rig.view_rect()
 
 
-## Where a floating label's words are drawn in the world.
+## Where a floating label's words are drawn in the world, at rest: bursting
+## in (_pop) it grows about its pivot, which moves its origin meanwhile
+## (PIX-680 review: measured half its width west, Jory's cry was lifted off
+## the hero and kept that lift, onto Odette).
 static func _drawn(label: Label) -> Rect2:
-	return Rect2(label.global_position + _ink(label).position, _ink(label).size)
+	var rest := label.global_position + label.pivot_offset * (label.scale - Vector2.ONE * CameraRig.LABEL_SCALE)
+	return Rect2(rest + _ink(label).position, _ink(label).size)
 
 
 ## The pixels a floating label's words draw, from its top left (PIX-268).

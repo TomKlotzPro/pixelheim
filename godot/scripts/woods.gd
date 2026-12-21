@@ -189,13 +189,15 @@ static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictiona
 	return REGION_LOOKS[region]
 
 
-## Each of the woods' `pieces` (on plane cell `plane`) whose foot or
-## picture's middle lies on ground under a snowfield's snow (_under_snow) as
-## Shade's snowy tree of its height, or his snowy undergrowth, whatever its
-## cell's look; a cell off the white, a round or autumn tree, a bush or a
-## sapling as a green pine of its height (PIX-680: under the snow's edge a
-## big round tree by the pass, leafy bushes and an autumn tree at the
-## Frostgate's foot). Piece by piece, as each foot strays: its review found
+## Each of the woods' `pieces` (on plane cell `plane`) whose foot lies on
+## ground under a snowfield's snow (_under_snow) as Shade's snowy tree of
+## its height, or his snowy undergrowth, whatever its cell's look; its
+## picture's middle over the white or a cell off it, a round or autumn tree,
+## a bush or a sapling as a green pine of its height (PIX-680: under the
+## snow's edge a big round tree by the pass, leafy bushes and an autumn tree
+## at the Frostgate's foot; its second review: whitened for its middle
+## alone, an autumn tree on green lawn under the Frostgate's south-east
+## stood a lone snowy pine). Piece by piece, as each foot strays: its review found
 ## that whitening a whole cell wherever its trees could reach the snow, half
 ## a cell either side, took the deepest of three and ruled the ragged edge
 ## PIX-598 and PIX-663 tuned, and that whitening a leafy one between two
@@ -212,10 +214,11 @@ static func whiten(pieces: Array[Dictionary], plane: Vector2i) -> void:
 		var foot: Vector2 = piece["foot"]
 		var stands := plane + Vector2i(((foot - Vector2(0, 1)) / 16).floor())
 		var h := _hash(plane, 30 + i)
-		if _under_snow(stands) or _under_snow(plane + Vector2i(((foot - Vector2(0, rect.size.y / 2.0)) / 16).floor())):
+		if _under_snow(stands):
 			_turn(piece, SNOWY, h)
 		elif was not in TALL["pine"] and was not in SMALL["pine"] and was not in STUMPS \
-				and BY_THE_SNOW.any(func(step: Vector2i) -> bool: return _under_snow(stands + step)):
+				and (_under_snow(plane + Vector2i(((foot - Vector2(0, rect.size.y / 2.0)) / 16).floor()))
+					or BY_THE_SNOW.any(func(step: Vector2i) -> bool: return _under_snow(stands + step))):
 			_turn(piece, "pine", h)
 
 

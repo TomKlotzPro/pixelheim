@@ -36,10 +36,16 @@ func every_second(world: World) -> void:
 
 
 ## What the barker's cry keeps clear of (MarketDay.cry_spot): every other
-## villager about and their mark, the hero, and the square's fountain
-## (PIX-639: over it the cry could hardly be read).
+## villager about and their mark, the hero (MarketDay.hero_clear), E's
+## plate while it shows (PIX-680 review: over his head the cry hid it,
+## Interaction._show_at, for its whole life by the hero talking to him),
+## and the square's fountain (PIX-639: over it the cry could hardly be read).
 static func keep_clear(world: World, barker: Npc) -> Array[Rect2]:
-	var out: Array[Rect2] = [Rect2(world.player.global_position + Foes.HERO.position, Foes.HERO.size)]
+	var out: Array[Rect2] = [MarketDay.hero_clear(world.player.global_position)]
+	var plate := world.interaction.prompt_label
+	if plate.visible:
+		# A pixel round it for its bob, as _show_at keeps it clear.
+		out.append(Rect2(plate.position, plate.size).grow(1.0))
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		if villager != barker and villager.visible and not villager.away:
 			out.append(villager.marked() if villager.marked().has_area() else villager.figure())
