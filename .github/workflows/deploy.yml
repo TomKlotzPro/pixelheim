@@ -23,10 +23,10 @@ jobs:
           path: |
             ~/godot-bin
             ~/.local/share/godot/export_templates
-          key: godot-4.7.1
+          key: godot-4.7.2
       - name: Install Godot + web export templates
         run: |
-          GODOT_VERSION="4.7.1"
+          GODOT_VERSION="4.7.2"
           if [ ! -x "$HOME/godot-bin/godot" ]; then
             mkdir -p "$HOME/godot-bin"
             curl -sL "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -o godot.zip
@@ -112,4 +112,4 @@ jobs:
             godot/assets/puny/shade/**/*.import
             godot/assets/puny/medieval/*.import
             godot/assets/audio/paid/*.import
-          key: godot-import-4.7.1-art-success-${{ github.sha }}
+          key: godot-import-4.7.2-art-success-${{ github.sha }}

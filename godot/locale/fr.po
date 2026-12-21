@@ -3125,6 +3125,10 @@ msgid "Behind the scenes: the checks that only look at a map now run ten to a si
 msgstr "En coulisses : les vérifications qui ne font que regarder une carte passent désormais par dix dans un seul lancement du jeu au lieu de le relancer à chaque fois, et chaque changement est vérifié plus vite"
 
 #: assets/data/changelog.json
+msgid "Behind the scenes: the game is built with Godot 4.7.2 (57 engine fixes) and tested with GUT 9.7.1, the test framework's line for Godot 4.7"
+msgstr "Dans les coulisses : le jeu est construit avec Godot 4.7.2 (57 corrections du moteur) et testé avec GUT 9.7.1, la version de l'outil de test faite pour Godot 4.7"
+
+#: assets/data/changelog.json
 msgid "Behind the scenes: the ground, the rooms and the dungeons now have layers of their own too, so the game's biggest file has gone from about 3,300 lines to 1,300; every map looks exactly as before"
 msgstr "En coulisses : le sol, les intérieurs et les donjons ont eux aussi leurs propres couches, et le plus gros fichier du jeu est passé d'environ 3 300 lignes à 1 300 ; chaque carte reste exactement la même"
 
@@ -4423,6 +4427,10 @@ msgstr "Plâtre frais"
 #: assets/data/changelog.json
 msgid "Fresh Start"
 msgstr "Page blanche"
+
+#: assets/data/changelog.json
+msgid "Fresh Tools"
+msgstr "Outils neufs"
 
 #: assets/data/changelog.json
 msgid "From the Ashes"
