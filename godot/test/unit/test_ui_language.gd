@@ -149,3 +149,39 @@ func test_a_bestiary_row_names_the_met_and_keeps_a_boss_unknown() -> void:
 	Text.apply("en")
 	GameState.hero = kept[0]
 	GameState.progression = kept[1]
+
+
+## PIX-672: the Bestiary and the journal wrote « the Frostgate pass, the ice
+## cave » where the map writes « The Frostgate Pass », « The Ice Cave »: a
+## region, a relic's place or a named foe's lair that names a place on the
+## map spells it as the map does, but for its article; and in French too.
+func test_a_place_is_spelt_as_the_map_spells_it() -> void:
+	Text.apply("en")
+	var said: Array[String] = []
+	for region_id: String in Bestiary._data()["regions"]:
+		said.append(String(Bestiary.region(region_id)["name"]))
+	for relic: Dictionary in Relics.all():
+		said.append(String(relic["place"]))
+	for kind: String in ["named", "escorts"]:
+		var lairs: Dictionary = Bestiary._data()[kind]
+		for lair: Dictionary in lairs.values():
+			said.append(String(lair["where"]))
+	var places: Array = Catalog._data()["places"].values()
+	var out: Array[String] = []
+	for lang: String in ["en", "fr"]:
+		Text.apply(lang)
+		for place: String in places:
+			var spelt := Text.t(place)
+			# But for its article.
+			var bare := spelt
+			for article: String in ["The ", "La ", "Le ", "Les ", "L'"]:
+				if spelt.begins_with(article):
+					bare = spelt.substr(article.length())
+			for line: String in said:
+				var words := Text.t(line)
+				var at := words.findn(bare)
+				var whole := at >= 0 and (at == 0 or words[at - 1] in [" ", "'"]) and (at + bare.length() == words.length() or not words[at + bare.length()].is_valid_identifier())
+				if whole and words.substr(at, bare.length()) != bare:
+					out.append("%s: « %s » in « %s », the map's « %s »" % [lang, words.substr(at, bare.length()), words, spelt])
+	Text.apply("en")
+	assert_eq(out, [] as Array[String], "\n".join(out))

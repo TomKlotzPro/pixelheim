@@ -29,6 +29,14 @@ static func _plan_room(view: MapView) -> void:
 	if view.data.id == PunyInterior.HOME:
 		PunyInterior.unbuilt(view.data.grid, steps)
 	var room: Dictionary = PunyInterior.plan(view.data.id, view.data.grid, steps)
+	# Shade's shields come off the trophy shelf's wall: it hangs what the
+	# hero shelved (hang_trophies, PIX-672).
+	var shields := {}
+	var pieces: Dictionary = room["pieces"]
+	for cell: Vector2i in pieces.keys():
+		if view.data.id == PunyInterior.HOME and view.data.grid.get(cell, "") == "trophy_shelf":
+			shields[cell] = pieces[cell]
+			pieces.erase(cell)
 	# Then Shade's furnished corners (PIX-163), the house's improved ones
 	# first, clear of the way in and the keepers.
 	var dressed := PunyInterior.furnish(view.data.id + view.data.variant, view.data.grid, PunyInterior.reserved(view.data), steps)
@@ -48,7 +56,7 @@ static func _plan_room(view: MapView) -> void:
 	view.buildings = {
 		"pieces": room["pieces"], "decor": {}, "freed": [], "floor": room["floor"], "walls": room["walls"], "void": room["void"], "over": room["over"],
 		"rug": dressed["rug"], "objects": dressed["objects"], "tops": dressed["tops"], "lifted": dressed["lifted"], "art": dressed["art"].merged(room["art"]),
-		"shows": dressed["shows"], "corners": corners,
+		"shows": dressed["shows"], "corners": corners, "trophies": shields,
 	}
 	RoomArt.shut_books(view.buildings["art"], Letters.shut_on(view.data.id, GameState.progression))
 	for cell: Vector2i in room["blocked"] + dressed["blocked"]:
@@ -89,6 +97,13 @@ static func _build_room(view: MapView, data: MapData) -> Node2D:
 				piece.position = Vector2(cell * TILE)
 				root.add_child(piece)
 			_hang_weapons(root, view.buildings.get("shows", []))
+			var shields: Dictionary = view.buildings.get("trophies", {})
+			if not shields.is_empty():
+				var wall := Node2D.new()
+				wall.set_meta(&"shields", shields)
+				wall.add_to_group(TROPHY_WALL)
+				root.add_child(wall)
+				hang_trophies(wall)
 	return root
 
 
@@ -111,6 +126,32 @@ static func _hang_weapons(root: Node2D, pegs: Array) -> void:
 		hung.centered = false
 		hung.position = Vector2(peg * TILE) + (RACK_DROP if index < best.size() else Vector2.ZERO)
 		root.add_child(hung)
+
+
+## The trophy shelf's wall, hung again as a trophy goes up or comes down
+## (HomeScreen).
+const TROPHY_WALL := &"trophy_wall"
+
+
+## The trophy shelf (PIX-672: a trophy shelved never showed, Shade's three
+## shields hung there whatever it held): the trophies shelved last on its
+## wall from the left, each its own icon (Shade's), and his shields (its
+## `shields` meta, cell -> tile) where none is, so it never stands bare.
+static func hang_trophies(wall: Node2D) -> void:
+	for piece in wall.get_children():
+		piece.free()
+	var shields: Dictionary = wall.get_meta(&"shields")
+	var cells: Array = shields.keys()
+	cells.sort()
+	var shelved := GameState.household.trophies()
+	var shown := shelved.slice(maxi(0, shelved.size() - cells.size()))
+	for index in cells.size():
+		var cell: Vector2i = cells[index]
+		var piece := Sprite2D.new()
+		piece.texture = ItemIcons.texture(String(shown[index])) if index < shown.size() else PunyProps.texture(int(shields[cell]))
+		piece.centered = false
+		piece.position = Vector2(cell * TILE)
+		wall.add_child(piece)
 
 
 ## A room's windows by day (PIX-311): the sky in their glass, bright whatever

@@ -1634,6 +1634,8 @@ func _add_solid_decor(choice: int, cell: Vector2i) -> void:
 	shape.shape = rect
 	shape.position = foot.get_center() - Vector2(0, foot.end.y)
 	body.add_child(shape)
+	if choice in Scatter.STUMPS:
+		body.add_to_group(Scatter.STUMP_BODIES)
 	root.add_child(body)
 	actors.add_child(root)
 

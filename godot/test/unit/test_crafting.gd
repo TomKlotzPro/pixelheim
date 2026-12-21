@@ -63,7 +63,7 @@ func test_a_trade_level_is_announced() -> void:
 
 
 func test_a_missing_material_says_where_it_comes_from() -> void:
-	assert_eq(Economy.where_to_find("wolf_pelt"), "Wolf Pelt: Dire Wolf, 50% (the Whispering Forest, the Sunken Marsh, the mountain road)")
+	assert_eq(Economy.where_to_find("wolf_pelt"), "Wolf Pelt: Dire Wolf, 50% (the Whispering Forest, the Sunken Marsh, the Mountain Road)")
 	assert_eq(Economy.where_to_find("marsh_reed"), "Marsh Reed: picked from patches and foraged after fights in the Sunken Marsh")
 	# Fafnyr's scales lie on his old hoard (PIX-257), no old floor named.
 	assert_eq(Economy.where_to_find("dragon_scale"), "Dragon Scale: in a chest in the Kings' Vault")

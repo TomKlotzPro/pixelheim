@@ -118,6 +118,10 @@ walk-above | --map town --at 6,5 --walk r,r,r | map=town cell=\(9, 5\) | town
 # feet over it, and still in the way of a hero walking straight at it.
 stump-above | --map overworld --at 37,37 --walk u,l,l,l,l | map=overworld cell=\(32, 36\) | field
 stump-stops | --map overworld --at 38,36 --walk l,l,l,l,l,l | map=overworld cell=\(35, 36\) | field
+# Walking up into a stump, the hero's figure hides it, and at town 10,17
+# they stopped dead on what read as open grass (PIX-672): from below they
+# step round it and walk on.
+stump-below | --map town --town-tier 0 --at 10,18 --walk u,u,u | map=town cell=\(1[01], 1[3-5]\) | town field
 hero-poisoned | --map town --ail poison | map=town ailing=poison:tint,bar toast=1 box, 1 line, fits hudclash=none | town combat
 log-away-talking | --map town --ail poison talk | open=dialogue_box ailing=poison:tint,bar toast=hidden | town combat story
 log-back-after | --map town --ail poison talk --keys esc | open=none toast=1 box, 1 line, fits | town combat story
@@ -385,8 +389,8 @@ counter-buy | --map town_shop --at 8,3 --keys w,e,wait,e,wait,e | open=shop_scre
 # talk (the slimes taken), an E at a reader's pace costs nothing and the
 # price is on the plate at once, ahead of "Quest accepted"; the next one
 # sleeps. And Maren's tin left with Esc stays shut: no letters taken.
-tent-asks | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,wait,e --lang en | open=none gold=30 next=slimes plate=A night in the tent.* | town trade quest
-tent-sleeps | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,wait,e,wait,e --lang en | open=none gold=20 quill=[0-9]/[0-9]+ slept plate=(?!A night in the tent).* | town trade quest
+tent-asks | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,e,wait,e --lang en | open=none gold=30 next=slimes plate=A night in the tent.* | town trade quest
+tent-sleeps | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,e,wait,e,wait,e --lang en | open=none gold=20 quill=[0-9]/[0-9]+ slept plate=(?!A night in the tent).* | town trade quest
 tin-left | --map town --town-tier 0 talk --keys e,esc | open=none next=tin | town story
 # PIX-610: pressed against Sela's tent from the south, the hero walks east
 # along its hem and on under her: its step left their body two pixels over
@@ -401,7 +405,7 @@ past-rook | --map saltmere --chose rook_captain:split --at 12,20 --walk u,r,r,r 
 # clears what was said before it: Sela's « Quest accepted », set back to
 # wait by the tent's question, stood on the plate again on waking, ahead of
 # the night's own line (the dream passed with Esc).
-tent-wakes | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,wait,e,wait,e,wait,esc,wait --lang en | map=town open=none gold=20 plate=Sela takes your coin\..*You sleep in Sela's tent.* | town trade quest story
+tent-wakes | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,e,wait,e,wait,e,wait,esc,wait --lang en | map=town open=none gold=20 plate=You wake in Sela's tent, whole again\. -10 gold\. | town trade quest story
 # A message stands over the Next line, never in its place, and holds a
 # reader's time (PIX-571: the banker's two lines hid where to go next for
 # 7 s): a second after her word both show, and 5.5 s after it the plate

@@ -4941,6 +4941,10 @@ msgid "Job levels and progress live on the stat sheet, next to your stats"
 msgstr "Les niveaux de métier et leur progression figurent sur la fiche de caractéristiques, à côté de vos caractéristiques"
 
 #: assets/data/changelog.json
+msgid "Jory's Ring Toss is three rings and one peg, and its lines fit with large reading text; the Bestiary spells every place as the map does, and quest givers no longer repeat their ask in their last line"
+msgstr "Le Lancer d'anneaux de Jory, c'est trois anneaux et un piquet, et ses lignes tiennent avec le texte de lecture agrandi ; le Bestiaire écrit chaque lieu comme la carte, et ceux qui donnent une quête ne répètent plus leur demande dans leur dernière ligne"
+
+#: assets/data/changelog.json
 msgid "KEYS THAT LOOK LIKE KEYS: every key the game shows you - in a screen's footer, under a conversation, in the menu - is drawn as a raised key with a lit edge and a lip, and it dips when you press it. Pairs sit side by side (W S), choices take a slash (I / Esc), and the arrow keys show their arrows"
 msgstr "DES TOUCHES QUI RESSEMBLENT À DES TOUCHES : chaque touche affichée par le jeu - au pied d'un écran, sous une conversation, dans le menu - est dessinée en relief avec un bord éclairé et un rebord, et s'enfonce quand vous appuyez dessus. Les paires sont côte à côte (W S), les choix prennent une barre oblique (I / Échap), et les touches fléchées affichent leurs flèches"
 
@@ -5218,6 +5222,10 @@ msgstr "Des jours plus longs"
 
 #: assets/data/changelog.json
 msgid "Loose Ends"
+msgstr "Fils tirés"
+
+#: assets/data/changelog.json
+msgid "Loose Threads"
 msgstr "Fils tirés"
 
 #: assets/data/changelog.json
@@ -6755,6 +6763,10 @@ msgstr "Sculpté par la flamme"
 #: assets/data/changelog.json
 msgid "Sharpened Steel"
 msgstr "Acier affûté"
+
+#: assets/data/changelog.json
+msgid "Shelved trophies hang on the house's wall as their own pictures and the wall follows the shelf at once, a hero walking up into a stump steps round it, and Sela's tent joke comes in her talk instead of on the wake plate"
+msgstr "Les trophées rangés s'accrochent au mur de la maison avec leur propre image et le mur suit l'étagère aussitôt, un héros qui monte contre une souche la contourne, et la plaisanterie de Sela sur la tente passe dans sa conversation au lieu de l'encart du réveil"
 
 #: assets/data/changelog.json
 msgid "Shingle courses laid across every roof plane - big roofs read as built, not painted"
@@ -10409,8 +10421,8 @@ msgid "Grimshade"
 msgstr "Sombrombre"
 
 #: assets/data/combat.json
-msgid "Grimshade is gone from the kings' strongroom. Odo swears the shadows in his cellar are smaller now."
-msgstr "Sombrombre a quitté la chambre forte des rois. Odo jure que les ombres de sa cave ont rapetissé."
+msgid "Grimshade is gone from the Kings' Strongroom. Odo swears the shadows in his cellar are smaller now."
+msgstr "Sombrombre a quitté la Chambre forte des rois. Odo jure que les ombres de sa cave ont rapetissé."
 
 #: assets/data/combat.json
 msgid "Grimshade peels itself off the wall!"
@@ -11641,7 +11653,7 @@ msgid "Volley"
 msgstr "Salve"
 
 #: assets/data/combat.json
-msgid "Walk it down from the cave mouth at the top of the Frostgate pass to Gunnar's camp."
+msgid "Walk it down from the cave mouth at the top of the Frostgate Pass to Gunnar's camp."
 msgstr "L'escorter depuis l'entrée de la grotte, en haut du col de la Porte-Givre, jusqu'au camp de Gunnar."
 
 #: assets/data/combat.json
@@ -11785,19 +11797,15 @@ msgid "the Ash Fields"
 msgstr "les Champs de Cendres"
 
 #: assets/data/combat.json
-msgid "the Black Seam, three floors down the Blackiron shafts"
+msgid "the Black Seam, three floors down the Blackiron Shafts"
 msgstr "le Filon noir, tout au fond des puits de Fernoir, trois étages plus bas"
 
 #: assets/data/combat.json
-msgid "the Blackiron shafts"
-msgstr "les puits de Fernoir"
-
-#: assets/data/combat.json
-msgid "the Blackiron valley"
+msgid "the Blackiron Valley"
 msgstr "la vallée de Fernoir"
 
 #: assets/data/combat.json
-msgid "the Captain's Hall, three floors down the Greyhold cellars"
+msgid "the Captain's Hall, three floors down the Greyhold Cellars"
 msgstr "la grande salle du capitaine, tout au fond des caves de Greyhold, trois étages plus bas"
 
 #: assets/data/combat.json
@@ -11805,12 +11813,28 @@ msgid "the Deepwood"
 msgstr "les Bois-Profonds"
 
 #: assets/data/combat.json
+msgid "the Glass Hall, three floors down the Ice Cave"
+msgstr "la Salle de verre, tout au fond de la Grotte de glace, trois étages plus bas"
+
+#: assets/data/combat.json
 msgid "the Greening"
 msgstr "la Reverdie"
 
 #: assets/data/combat.json
-msgid "the Greyhold cellars"
+msgid "the Greyhold Cellars"
 msgstr "les caves de Greyhold"
+
+#: assets/data/combat.json
+msgid "the Ice Cave"
+msgstr "la Grotte de glace"
+
+#: assets/data/combat.json
+msgid "the Kings' Armoury, four floors down the Kings' Vault"
+msgstr "l'Arsenal des rois, quatre étages sous le Caveau des rois"
+
+#: assets/data/combat.json
+msgid "the Kings' Strongroom, two floors down the Kings' Vault"
+msgstr "la Chambre forte des rois, deux étages sous le Caveau des rois"
 
 #: assets/data/combat.json
 msgid "the Kings' Vault"
@@ -11825,6 +11849,10 @@ msgid "the Mirefen"
 msgstr "les Marais de Fange"
 
 #: assets/data/combat.json
+msgid "the Mountain Road"
+msgstr "la route de la montagne"
+
+#: assets/data/combat.json
 msgid "the Saltmere coast"
 msgstr "la côte de Saltmere"
 
@@ -11835,6 +11863,10 @@ msgstr "la Grotte marine"
 #: assets/data/combat.json
 msgid "the Sunken Marsh"
 msgstr "le Marais englouti"
+
+#: assets/data/combat.json
+msgid "the Tombs of the Kings, three floors down the Kings' Vault"
+msgstr "les Tombeaux des rois, trois étages sous le Caveau des rois"
 
 #: assets/data/combat.json
 msgid "the Whispering Forest"
@@ -11849,32 +11881,12 @@ msgid "the foot of the Kings' Vault's stair, one floor under the summit"
 msgstr "le pied de l'escalier du Caveau des rois, un étage sous le sommet"
 
 #: assets/data/combat.json
-msgid "the glass hall, three floors down the ice cave"
-msgstr "la salle de verre, tout au fond de la Grotte de glace, trois étages plus bas"
-
-#: assets/data/combat.json
-msgid "the grotto three floors down the sea cave"
+msgid "the grotto three floors down the Sea Cave"
 msgstr "la grotte tout au fond de la Grotte marine, trois étages plus bas"
 
 #: assets/data/combat.json
 msgid "the hoard at the bottom of the Kings' Vault"
 msgstr "le trésor, tout au fond du Caveau des rois"
-
-#: assets/data/combat.json
-msgid "the ice cave"
-msgstr "la grotte de glace"
-
-#: assets/data/combat.json
-msgid "the kings' armoury, four floors down the Kings' Vault"
-msgstr "l'arsenal des rois, quatre étages sous le Caveau des rois"
-
-#: assets/data/combat.json
-msgid "the mountain road"
-msgstr "la route de la montagne"
-
-#: assets/data/combat.json
-msgid "the old kings' strongroom, two floors down the Kings' Vault"
-msgstr "la chambre forte des anciens rois, deux étages sous le Caveau des rois"
 
 #: assets/data/combat.json
 msgid "the scorched hollow in the Ash Fields' south-east"
@@ -11883,10 +11895,6 @@ msgstr "le creux calciné au sud-est des Champs de Cendres"
 #: assets/data/combat.json
 msgid "the south-east corner of the Whispering Forest"
 msgstr "le coin sud-est de la Forêt murmurante"
-
-#: assets/data/combat.json
-msgid "the tombs of the kings, three floors down the Kings' Vault"
-msgstr "les tombeaux des rois, trois étages sous le Caveau des rois"
 
 #: assets/data/combat.json
 msgid "the walled glade at the heart of the Deepwood"
@@ -12661,12 +12669,12 @@ msgid "A song before you march! There - carry that fire into the fight, it sharp
 msgstr "Une chanson avant de partir ! Voilà - portez ce feu au combat, il aiguise le fil de la lame."
 
 #: assets/data/npcs.json
-msgid "A town with a shrine and no healer... bring me three marsh reeds and I will set up beside it."
-msgstr "Une ville avec un sanctuaire et pas de guérisseuse… apportez-moi trois roseaux des marais et je m'installerai à côté."
+msgid "A town with a shrine and no healer... I would set up beside it, given the means."
+msgstr "Une ville avec un sanctuaire et pas de guérisseuse… je m'installerais bien à côté, si j'en avais les moyens."
 
 #: assets/data/npcs.json
-msgid "A troll in this wood took my lute to pick its teeth with. Get it back and I will make your battles sound like legends, by Pixelheim's lamplight."
-msgstr "Un troll de ce bois m'a pris mon luth pour se curer les dents. Rapportez-le-moi et vos batailles sonneront comme des légendes, à la lueur des lanternes de Pixelheim."
+msgid "A troll in this wood took my lute to pick its teeth with. I asked for it back. Politely. Twice."
+msgstr "Un troll de ce bois m'a pris mon luth pour se curer les dents. Je le lui ai redemandé. Poliment. Deux fois."
 
 #: assets/data/npcs.json
 msgid "A village that pays its own way - the mayor talks about you, you know."
@@ -12787,6 +12795,10 @@ msgstr "Brann paie en biscuits. Les gars de Garrick, eux, n'ont que des pièces.
 #: assets/data/npcs.json
 msgid "Brann's shop is a table. I've told him. He's put a price on the table."
 msgstr "La boutique de Brann, c'est une table. Je le lui ai dit. Il a mis un prix sur la table."
+
+#: assets/data/npcs.json
+msgid "Bring coin to my ledger, and a little from the wilds. We'll do the rest - we're very good at the rest."
+msgstr "Apportez de l'or à mon registre, et un peu de ce qu'on trouve dans les terres sauvages. Nous ferons le reste - le reste, nous savons très bien faire."
 
 #: assets/data/npcs.json
 msgid "Brother Teo"
@@ -12927,6 +12939,10 @@ msgstr "Gratuit les jours de fête. C'est le maire qui paie, alors lancez autant
 #: assets/data/npcs.json
 msgid "Frost lilies only open in the snow. Vex in Pixelheim swears by them."
 msgstr "Les lys de givre ne s'ouvrent que dans la neige. Vex, à Pixelheim, ne jure que par eux."
+
+#: assets/data/npcs.json
+msgid "Give me a vault worth guarding, and I will make Pixelheim's money WORK."
+msgstr "Donnez-moi une chambre forte digne d'être gardée, et je ferai TRAVAILLER l'argent de Pixelheim."
 
 #: assets/data/npcs.json
 msgid "Go on, go on. I'll follow when my legs remember how. They're thinking about it."
@@ -13135,10 +13151,6 @@ msgstr "Des réverbères jusqu'à la porte de la montagne. Je fais la tournée d
 #: assets/data/npcs.json
 msgid "Lamps to the mountain gate! I walked it last night just to see. Twice."
 msgstr "Des réverbères jusqu'à la porte de la montagne ! J'y suis allé hier soir, juste pour voir. Deux fois."
-
-#: assets/data/npcs.json
-msgid "Last I heard her singing, it was off the west gallery. Small cage. Very cross bird."
-msgstr "La dernière fois que je l'ai entendu chanter, c'était vers la galerie ouest. Petite cage. Oiseau très fâché."
 
 #: assets/data/npcs.json
 msgid "Liane paid me to keep her lamp oil dry and her door shut. Fifty years on, I'm still doing it. Nobody told me to stop."
@@ -13361,16 +13373,16 @@ msgid "Pixelheim's gate is kept now. The old guard walks your walls, and my ward
 msgstr "La porte de Pixelheim est gardée, maintenant. La vieille garde fait la ronde sur vos murs, et mes gardiens sont sur la route de la Porte-Givre, pelle à la main."
 
 #: assets/data/npcs.json
-msgid "Put two gems in a vault worth guarding, and I will make Pixelheim's money WORK."
-msgstr "Mettez deux gemmes dans un coffre digne d'être gardé, et je ferai TRAVAILLER l'argent de Pixelheim."
-
-#: assets/data/npcs.json
 msgid "Quartermaster Brann"
 msgstr "Le quartier-maître Brann"
 
 #: assets/data/npcs.json
 msgid "Rebuild us, bring the relics home, and then we talk about the mountain. In that order, courier."
 msgstr "Rebâtissez-nous, ramenez les reliques, et ensuite nous parlerons de la montagne. Dans cet ordre, messager."
+
+#: assets/data/npcs.json
+msgid "Rested on Tam's stew: more XP for %d fights."
+msgstr "Le ragoût de Tam : plus d'XP pour %d combats."
 
 #: assets/data/npcs.json
 msgid "Rimefang's gone and nobody's bitten. I've nothing to rub snow on but Gunnar's nose. He isn't grateful."
@@ -13381,8 +13393,8 @@ msgid "Rimefang's gone and the down wagon's still stuck. I'd really hoped that w
 msgstr "Crocgivre n'est plus là et le chariot qui descend est toujours coincé. J'espérais vraiment que c'était lui."
 
 #: assets/data/npcs.json
-msgid "Roll up, roll up! Three rings, three pegs - land two and the prize is yours!"
-msgstr "Approchez, approchez ! Trois anneaux, trois piquets - accrochez-en deux et le lot est à vous !"
+msgid "Roll up, roll up! Three rings, one peg - land two and the prize is yours!"
+msgstr "Approchez, approchez ! Trois anneaux, un piquet - accrochez-en deux et le lot est à vous !"
 
 #: assets/data/npcs.json
 msgid "Rook"
@@ -13547,10 +13559,6 @@ msgstr "L'Appelle-Marée est tombé ! J'ai offert une tournée au port. Une se
 #: assets/data/npcs.json
 msgid "The beam - you got it off - thank you. Thank you. I'm Bram. I'll live, I think. Probably."
 msgstr "La poutre - vous me l'avez enlevée - merci. Merci. Moi, c'est Bram. Je vais m'en tirer, je crois. Sans doute."
-
-#: assets/data/npcs.json
-msgid "The board on the square lists what we need to rebuild. Coin and a little from the wilds - we'll do the rest."
-msgstr "Le tableau d'avis de la place liste ce qu'il faut pour reconstruire. De l'or, et un peu de ce qu'on trouve dans les terres sauvages - nous ferons le reste."
 
 #: assets/data/npcs.json
 msgid "The canary and the cat have reached an understanding. The understanding is shouting."
@@ -13769,8 +13777,8 @@ msgid "The yetis took the strongbox and left the furs. Even they know what's wor
 msgstr "Les yétis ont pris le coffre et laissé les fourrures. Même eux savent ce qui vaut la peine d'être volé."
 
 #: assets/data/npcs.json
-msgid "Their captain sits on the north-east beach counting what isn't his. Someone ought to send him on his way."
-msgstr "Leur capitaine trône sur la plage nord-est, à compter ce qui n'est pas à lui. Quelqu'un devrait lui montrer la sortie."
+msgid "Their captain counts what isn't his all day. Someone ought to send him on his way."
+msgstr "Leur capitaine passe ses journées à compter ce qui n'est pas à lui. Quelqu'un devrait lui montrer la sortie."
 
 #: assets/data/npcs.json
 msgid "There was an answer in the oak. Whoever he is, she says, he's hopeless, and she likes him. ...Him. Whoever he is."
@@ -13825,6 +13833,10 @@ msgid "Turncoats hold the yard now - the ones who sold the garrison's stores and
 msgstr "Des renégats tiennent la cour, désormais - ceux qui ont vendu les réserves de la garnison et sont restés pour les murs."
 
 #: assets/data/npcs.json
+msgid "Twelve years she's been down the shafts with me. Sings flat, bites hard, never once wrong about the air."
+msgstr "Douze ans qu'il descend dans les puits avec moi. Il chante faux, il mord fort, et il ne s'est jamais trompé sur l'air."
+
+#: assets/data/npcs.json
 msgid "Two gems for the vault, and the bank follows you home."
 msgstr "Deux gemmes pour la chambre forte, et la banque vous suit jusque chez vous."
 
@@ -13847,10 +13859,6 @@ msgstr "La vieille garde d'Ulla tient la porte de Pixelheim, et ses gardiens ont
 #: assets/data/npcs.json
 msgid "Welcome, welcome! Finest goods this side of the mountain. The counter is always open."
 msgstr "Bienvenue, bienvenue ! Les meilleures marchandises de ce côté-ci de la montagne. Le comptoir est toujours ouvert."
-
-#: assets/data/npcs.json
-msgid "Well rested, too, after a bowl of Tam's stew: more XP for your next %d fights."
-msgstr "Et un vrai repos, après un bol du ragoût de Tam : plus d'XP pour vos %d prochains combats."
 
 #: assets/data/npcs.json
 msgid "What would you put down, courier?"
@@ -17869,6 +17877,10 @@ msgid "Pathfinder"
 msgstr "Éclaireur"
 
 #: assets/data/progression.json
+msgid "Paying for a bed now, are you? Heroes pay double. ...Fine. Half."
+msgstr "Vous payez votre lit, maintenant ? Les héros paient double. …Bon. La moitié."
+
+#: assets/data/progression.json
 msgid "Pell answered, with a tale of Morvax and the iron."
 msgstr "Pell a répondu, avec une histoire de Morvax et de fer."
 
@@ -18059,10 +18071,6 @@ msgstr "Sela tient l'auberge - ou une tente sur la place, s'il ne reste que ça
 #: assets/data/progression.json
 msgid "Sela sits you on the bench by the door and puts a bowl in your hands. Whole again. Out you go."
 msgstr "Sela vous assoit sur le banc près de la porte et vous met un bol entre les mains. Vous voilà sur pied. Dehors."
-
-#: assets/data/progression.json
-msgid "Sela takes your coin. \"You're paying now, you know. Heroes pay double. ...Fine. Half.\""
-msgstr "Sela prend votre pièce. « Vous payez, maintenant, vous savez. Les héros paient double. …Bon. La moitié. »"
 
 #: assets/data/progression.json
 msgid "Send him packing"
@@ -19097,11 +19105,11 @@ msgid "Your skill answers the fire. Maren is waiting at the shrine."
 msgstr "Votre compétence répond au feu. Maren attend au sanctuaire."
 
 #: assets/data/progression.json
-msgid "the Blackiron Mines"
-msgstr "les mines de Fernoir"
+msgid "the Blackiron Shafts"
+msgstr "les puits de Fernoir"
 
 #: assets/data/progression.json
-msgid "the Frostgate pass"
+msgid "the Frostgate Pass"
 msgstr "le col de la Porte-Givre"
 
 #: assets/data/story.json
@@ -21425,8 +21433,8 @@ msgid "On the shelf:"
 msgstr "Sur l'étagère :"
 
 #: scripts/home_screen.gd
-msgid "Shelve a trophy for power; take it back down any time."
-msgstr "Exposez un trophée pour gagner en puissance ; reprenez-le quand vous voulez."
+msgid "Shelve a trophy to show it off; take it back down any time."
+msgstr "Exposez un trophée pour le faire admirer ; reprenez-le quand vous voulez."
 
 #: scripts/home_screen.gd
 msgid "Smithing %d, Alchemy %d"
@@ -22398,7 +22406,7 @@ msgstr "Pas cette fois. Appuyez sur {key:interact} pour relancer."
 
 #: scripts/ring_toss_screen.gd
 msgid "On the peg again! The prize is already yours this festival. Press {key:interact} to throw again."
-msgstr "Encore sur le piquet ! Le prix est déjà à vous pour cette fête. Appuyez sur {key:interact} pour relancer."
+msgstr "Encore sur le piquet ! Le lot est déjà à vous pour cette fête. Appuyez sur {key:interact} pour relancer."
 
 #: scripts/ring_toss_screen.gd
 msgid "On the peg: %d of %d"
@@ -22410,7 +22418,7 @@ msgstr "Lancer d'anneaux"
 
 #: scripts/ring_toss_screen.gd
 msgid "Throw when the ring is over the peg. Two of three wins the prize."
-msgstr "Lancez quand l'anneau est au-dessus du piquet. Deux sur trois remportent le prix."
+msgstr "Lancez quand l'anneau est au-dessus du piquet. Deux sur trois remportent le lot."
 
 #: scripts/ring_toss_screen.gd
 msgid "throw"
@@ -24009,8 +24017,8 @@ msgid "No coin, no bed: a night costs %d gold."
 msgstr "Pas un sou, pas de lit : la nuit coûte %d or."
 
 #: scripts/state/upkeep.gd
-msgid "Well rested, too: more XP for your next %d fights."
-msgstr "Et un vrai repos : plus d'XP pour vos %d prochains combats."
+msgid "Rested: more XP for %d fights."
+msgstr "Un vrai repos : plus d'XP pour %d combats."
 
 #: scripts/state/upkeep.gd
 msgid "You come to on the road. Pixelheim is still burning ahead."
@@ -24025,14 +24033,6 @@ msgid "You sit a while on the bench by the ember lamp. Its warmth mends you."
 msgstr "Vous vous asseyez un moment sur le banc près de la lampe de braise. Sa chaleur vous remet d'aplomb."
 
 #: scripts/state/upkeep.gd
-msgid "You sleep at the inn and wake at dawn, fully restored. -%d gold."
-msgstr "Vous dormez à l'auberge et vous réveillez à l'aube, en pleine forme. -%d or."
-
-#: scripts/state/upkeep.gd
-msgid "You sleep in Sela's tent and wake at dawn, fully restored. -%d gold."
-msgstr "Vous dormez sous la tente de Sela et vous réveillez à l'aube, en pleine forme. -%d or."
-
-#: scripts/state/upkeep.gd
 msgid "You use %s."
 msgstr "Vous utilisez %s."
 
@@ -24043,6 +24043,10 @@ msgstr "Vous vous réveillez à l'auberge, avec %d or en moins. %s l'a gardé 
 #: scripts/state/upkeep.gd
 msgid "You wake at the inn, %d gold lighter. What isn't banked is a fallen hero's to lose."
 msgstr "Vous vous réveillez à l'auberge, avec %d or en moins. Ce qui n'est pas à la banque, un héros à terre le perd."
+
+#: scripts/state/upkeep.gd
+msgid "You wake at the inn, whole again. -%d gold."
+msgstr "Réveil à l'auberge, en pleine forme. -%d or."
 
 #: scripts/state/upkeep.gd
 msgid "You wake at the inn. The innkeeper says nothing. Kind of her."
@@ -24059,6 +24063,10 @@ msgstr "Vous vous réveillez près de la tente de Sela, avec %d or en moins. Ce 
 #: scripts/state/upkeep.gd
 msgid "You wake beside Sela's tent, your cuts bound. She has patched up worse."
 msgstr "Vous vous réveillez près de la tente de Sela, vos plaies pansées. Elle a soigné bien pire."
+
+#: scripts/state/upkeep.gd
+msgid "You wake in Sela's tent, whole again. -%d gold."
+msgstr "Réveil sous la tente de Sela, en pleine forme. -%d or."
 
 #: scripts/state/upkeep.gd
 msgid "Your %s is already full."
