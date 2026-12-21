@@ -22321,6 +22321,10 @@ msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr "Aucune compétence sur cette touche. Apprenez-en d'autres, ou réglez les touches, dans Compétences."
 
 #: scripts/player.gd
+msgid "Too heavy: slower"
+msgstr "Trop lourd : marche ralentie"
+
+#: scripts/player.gd
 msgid "You're already at full health."
 msgstr "Vous êtes déjà en pleine santé."
 
@@ -23181,12 +23185,8 @@ msgid "Armor"
 msgstr "Armure"
 
 #: scripts/stat_block.gd
-msgid "Overloaded: chests stay shut"
-msgstr "Surchargé : coffres fermés"
-
-#: scripts/stat_block.gd
-msgid "Too heavy: a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
-msgstr "Trop lourd : un coffre qui contient quelque chose ne s'ouvrira pas tant que le sac n'est pas allégé. Chaque point de force permet de porter 3 de plus."
+msgid "Too heavy: you walk slower, and a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
+msgstr "Trop lourd : vous marchez plus lentement, et un coffre qui contient quelque chose ne s'ouvrira pas tant que le sac n'est pas allégé. Chaque point de force permet de porter 3 de plus."
 
 #: scripts/stat_block.gd
 msgid "What the pack weighs, and what you can carry: each point of strength carries 3 more."

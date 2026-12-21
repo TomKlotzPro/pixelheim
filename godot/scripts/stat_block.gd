@@ -130,8 +130,9 @@ static func sheet(hero: HeroState, pack: InventoryState) -> VBoxContainer:
 
 ## What the pack weighs against what the hero can carry: the pack's icon, the
 ## kit's framed bar and the sum; past the limit the bar and the sum red and
-## a line saying so and what it costs (Spoils: a chest with something in it
-## stays shut). Its `said` meta is the report's carry=.
+## a line saying so and what it costs: a slower walk (Skills.load_pace,
+## PIX-679), and in the tooltip a chest with something in it staying shut
+## (Spoils). Its `said` meta is the report's carry=.
 static func weight(hero: HeroState, pack: InventoryState) -> VBoxContainer:
 	var carried := pack.carried_weight()
 	var most := Skills.carry_capacity(hero, pack)
@@ -143,7 +144,7 @@ static func weight(hero: HeroState, pack: InventoryState) -> VBoxContainer:
 	line.add_theme_constant_override("separation", 8)
 	line.mouse_filter = Control.MOUSE_FILTER_PASS
 	line.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	line.tooltip_text = Text.t("Too heavy: a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more.") if over else Text.t("What the pack weighs, and what you can carry: each point of strength carries 3 more.")
+	line.tooltip_text = Text.t("Too heavy: you walk slower, and a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more.") if over else Text.t("What the pack weighs, and what you can carry: each point of strength carries 3 more.")
 	block.add_child(line)
 	var art := icon("weight")
 	art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -156,7 +157,7 @@ static func weight(hero: HeroState, pack: InventoryState) -> VBoxContainer:
 	sum.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(sum)
 	if over:
-		block.add_child(UiStyle.strong(Text.t("Overloaded: chests stay shut"), UiStyle.TEXT, UiStyle.LAMP))
+		block.add_child(UiStyle.strong(Text.t("Too heavy: slower"), UiStyle.TEXT, UiStyle.LAMP))
 	return block
 
 

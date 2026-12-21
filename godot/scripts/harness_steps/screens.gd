@@ -101,6 +101,19 @@ func step_options() -> void:
 		await _pause_menu()
 
 
+## `overloaded` (PIX-679): the pack past what the hero can carry before they
+## take a step, so they walk slower.
+func step_overloaded() -> void:
+	_overload()
+
+
+## Over the limit (PIX-626): pelts, 3 each, until the pack is a good third
+## over what the hero can carry.
+func _overload() -> void:
+	var over := ceili(Skills.carry_capacity(GameState.hero, GameState.pack) * 1.4) - GameState.pack.carried_weight()
+	GameState.pack.add_item("wolf_pelt", maxi(0, ceili(over / 3.0)))
+
+
 func step_inventory() -> void:
 	# A pack worth reading: a fine sword, armor worn, potions and an antidote.
 	var sword := InventoryState.create_gear("iron_sword", "fine")
@@ -110,10 +123,8 @@ func step_inventory() -> void:
 	GameState.upkeep.equip(armor["uid"])
 	GameState.upkeep.equip(ring["uid"])
 	GameState.pack.items.merge({"potion_hp": 3, "antidote": 1, "wolf_pelt": 2})
-	# Over the limit (PIX-626): pelts, 3 each, until it is a good third over.
 	if flags.has("heavy"):
-		var over := ceili(Skills.carry_capacity(GameState.hero, GameState.pack) * 1.4) - GameState.pack.carried_weight()
-		GameState.pack.add_item("wolf_pelt", ceili(over / 3.0))
+		_overload()
 	world.open_inventory()
 	# `--tab <name>` opens another tab by its key (craft, potions...): by name,
 	# so a tab removed later fails the flow instead of wrapping it to All.

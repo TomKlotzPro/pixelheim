@@ -176,6 +176,11 @@ chest | --map town chest | map=town cell=\(79, 4\) gold=90 floats=\+60 [a-z]+ lo
 # and the refusal goes with what caused it: « Too heavy to carry » stood on
 # over the open chest, the pack's screen holding its time (PIX-656).
 chest-heavy-lightened | --map town --at 26,31 --level 12 inventory heavy --keys esc,wait,w,e,wait,i,d,d,d,d,d,z,z,esc,wait,e --lang en | map=town plate= floats=Health Potion x2 | town screen
+# Past what they can carry the hero walks a modest step slower, and the
+# HUD's line says why; the same walk light goes further (PIX-679).
+walk-light | --map town --at 30,33 --walk r,r,r,r,r,r,r,r,r,r | map=town cell=\(43, 33\) slow= | town
+walk-overloaded | --map town --at 30,33 overloaded --walk r,r,r,r,r,r,r,r,r,r --lang en | map=town cell=\(40, 33\) slow=0.78 log=Too heavy: slower toast=1 box, 1 line, fits | town
+walk-overloaded-fr | --map town --at 30,33 overloaded --walk r,r,r,r,r,r,r,r,r,r --lang fr | map=town cell=\(40, 33\) slow=0.78 log=Trop lourd.: marche ralentie toast=1 box, 1 line, fits | town lang
 # A keeper's counter, and the alchemist's craft tab (PIX-129).
 shop | --map town_shop shop | map=town_shop | rooms trade screen
 craft | --map town_alchemist shop --tab 2 | map=town_alchemist | rooms trade screen
