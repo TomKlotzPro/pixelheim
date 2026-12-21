@@ -83,6 +83,16 @@ var burnt_past := {}
 ## them (_beside_row; not their fringe or spill): what its masks read where
 ## those maps aren't drawn (Seam._lay_files, PIX-660).
 var beside_image: Image
+## And the ridge's cells there, no map's and not the ridge between two
+## (Seam's own), toned as they lie (_beside_row): under the snow off a
+## snowfield (PunyTerrain.snows_at), else burnt rock where it reads them
+## burnt (PIX-664: beside the Frostgate the Reach's burnt pad lay a flat lime
+## lawn under its pines, and the Frostgate's snow stopped on its west line,
+## ruled down the screen); and the snow alone, for its crowns. What its
+## masks lay over the ridge, alone and beside a map (Seam.masks_alone,
+## masks_beside).
+var ridge_image: Image
+var ridge_snow_image: Image
 ## The cells the forest crowns, on the map and past it as far as its pad's
 ## crowns are drawn (half a cell past EDGE_PAD on the dual grid), row by row
 ## (_crowned_rows): what the rims' woods stand over (MapView._decor_rims,
@@ -260,16 +270,22 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	# The maps beside it as their files tone them, a row a slice (a cell is
 	# some 4 us: PIX-660).
 	if kept._plane:
-		kept.beside_image = Image.create(data.size.x + 2 * Seam.MASK_MARGIN, data.size.y + 2 * Seam.MASK_MARGIN, false, Image.FORMAT_RGBA8)
-		slices.add_each("kept_beside", kept.beside_image.get_height(), func(i: int) -> void: kept._beside_row(i - Seam.MASK_MARGIN))
+		var laid := data.size + Vector2i.ONE * 2 * Seam.MASK_MARGIN
+		kept.beside_image = Image.create(laid.x, laid.y, false, Image.FORMAT_RGBA8)
+		kept.ridge_image = Image.create(laid.x, laid.y, false, Image.FORMAT_RGBA8)
+		kept.ridge_snow_image = Image.create(laid.x, laid.y, false, Image.FORMAT_RGBA8)
+		slices.add_each("kept_beside", laid.y, func(i: int) -> void: kept._beside_row(i - Seam.MASK_MARGIN))
 	slices.add("kept_masks", func() -> void:
 		kept.mask_margin = Seam.MASK_MARGIN if kept._plane else 0
-		kept.tint_map = kept._own(kept.tint_image, kept.burnt_past, kept.beside_image)
+		kept.tint_map = kept._own(kept.tint_image, kept.burnt_past, kept.beside_image, kept.ridge_image)
 		kept.water_map = kept._own(kept.water_image)
 		# The pines whiten under snow (PIX-169), and a few cells past a
-		# snowfield's edge too (PIX-309, PunyTerrain.snow_image).
+		# snowfield's edge too (PIX-309, PunyTerrain.snow_image), the ridge's
+		# round it as well (PIX-664).
 		kept.crown_image = kept.tint_image if kept.crowns_toned else PunyTerrain.snow_image(data.id, data.size)
-		kept.crown_map = kept.tint_map if kept.crowns_toned else (null if kept.crown_image == null else kept._own(kept.crown_image))
+		if kept.crown_image == null and kept.ridge_snow_image != null and not kept.ridge_snow_image.is_invisible():
+			kept.crown_image = Image.create(data.size.x, data.size.y, false, Image.FORMAT_RGBA8)
+		kept.crown_map = kept.tint_map if kept.crowns_toned else (null if kept.crown_image == null else kept._own(kept.crown_image, {}, null, kept.ridge_snow_image))
 		kept.shade_map = ImageTexture.create_from_image(kept.shade_image) if kept._shaded > 0 else null
 		kept.road_map = ImageTexture.create_from_image(kept.road_image) if kept.road_image != null else null
 		kept.sand_map = ImageTexture.create_from_image(sanding.image) if sanding != null else null
@@ -283,19 +299,29 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 
 
 ## Mask `image` as the map reads it alone: laid past its edges on the plane
-## (`mask_margin`, Seam.masks_alone, `burnt` toned there and the maps beside
-## it as `files` has them), else as it is.
-func _own(image: Image, burnt := {}, files: Image = null) -> ImageTexture:
-	return ImageTexture.create_from_image(Seam.masks_alone(image, burnt, _data.id, files) if _plane else image)
+## (`mask_margin`, Seam.masks_alone, `burnt` toned there, the maps beside it
+## as `files` has them and the ridge as `ridge`), else as it is.
+func _own(image: Image, burnt := {}, files: Image = null, ridge: Image = null) -> ImageTexture:
+	return ImageTexture.create_from_image(Seam.masks_alone(image, burnt, _data.id, files, ridge) if _plane else image)
 
 
 ## Row `y` (from -Seam.MASK_MARGIN) of beside_image: the cells of the maps
-## beside it toned as their files have them, their rock burnt as it reads it.
+## beside it toned as their files have them, their rock burnt as it reads it;
+## and of ridge_image, the ridge's cells toned as they lie.
 func _beside_row(y: int) -> void:
 	var m := Seam.MASK_MARGIN
 	for x in range(-m, _data.size.x + m):
-		var there := ReachPlane.at(_origin + Vector2i(x, y))
-		if there.is_empty() or there["map"] == _data.id:
+		var plane := _origin + Vector2i(x, y)
+		var there := ReachPlane.at(plane)
+		if there.is_empty():
+			if PunyTerrain.snows_at(plane):
+				var snow := Color(PunyTerrain.TINTS["snow"], PunyTerrain.KIND_TONE)
+				ridge_image.set_pixel(x + m, y + m, snow)
+				ridge_snow_image.set_pixel(x + m, y + m, snow)
+			elif burnt_read.has(Vector2i(x, y)) and ReachPlane.between(plane).is_empty():
+				ridge_image.set_pixel(x + m, y + m, Color(PunyTerrain.TINTS["burnt_rock"], PunyTerrain.KIND_TONE))
+			continue
+		if there["map"] == _data.id:
 			continue
 		var map_id: String = there["map"]
 		var at: Vector2i = there["cell"]

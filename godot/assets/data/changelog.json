@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.462.0",
+      "date": "2026-12-21",
+      "codename": "Ragged Snow",
+      "notes": [
+        "Snow, ash and grass meet on ragged, bending lines instead of straight-sided squares, at the Frostgate's edges and along the Reach's north rim, and the snow frays within each cell",
+        "Past the Frostgate the far ridge is snowy too, the rock beside it is toned as snow or burnt rock instead of a lime lawn, and no ridge burns under the snow"
+      ]
+    },
+    {
       "version": "0.461.0",
       "date": "2026-12-21",
       "codename": "Wider World",

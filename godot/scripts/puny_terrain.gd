@@ -664,74 +664,176 @@ static func tint_spill(image: Image, grid: Dictionary) -> void:
 		image.set_pixelv(cell, spilled[cell])
 
 
-## Maps whose snow whitens the pines a few cells past their edges (PIX-309:
-## where the Reach's ridge met the Frostgate's at its pass, green pines stood
-## right up against the white). Past a snowfield's edge the snow reaches
-## about SNOW_SURE cells out, and further along a ragged line, as far as
-## SNOW_REACH: how far it comes wanders slowly along the edge (every
-## SNOW_BENDS cells), so the white ends in drifts, not dots, and from each
-## cell along the edge to the next it comes a cell less, as far, or a cell
-## more (SNOW_RAGS, PIX-598: where the slow bend lay flat the white stopped
-## on one row for seven columns, a ruled line across the pines at the
-## mountain road's gate).
+## Maps whose snow lies a few cells past their edges (PIX-309: where the
+## Reach's ridge met the Frostgate's at its pass, green pines stood right up
+## against the white; PIX-611: and its ground). Along each side of a
+## snowfield the snow comes off it as far as a walk along that side takes it
+## (_snow_side): over a map's ground about SNOW_SURE to SNOW_REACH cells,
+## bending slowly along the side (every SNOW_BENDS cells); over the ridge's
+## rock, which no map holds, SNOW_RIDGE to SNOW_RIDGE_REACH, rising off a
+## map's ground SNOW_RISE cells a cell, so the far ridge past a pad is snowy
+## as far as the camera looks from the snowfield (PIX-664: past the
+## Frostgate's pad the ridge's tile was a green and autumn wood under its
+## falling snow). From one cell along a side to the next it comes a cell
+## less, as far or a cell more (up to SNOW_STEEP on a rise), never as far
+## three times or the same step three times running, so its edge holds no
+## straight run of more than three cells, along the side, across it or down
+## a diagonal; past a side's ends it thins out round the corner, SNOW_THINS
+## cells a cell. PIX-598: where the slow bend lay flat the white stopped on
+## one row for seven columns; PIX-664: a column two or three cells longer
+## than its neighbours stood whole columns of white in the Reach's ash, its
+## burnt rock between them dark squares, and round the Frostgate's corner
+## the snow lay square.
 const SNOWFIELDS := ["frostgate"]
 const SNOW_SURE := 2
 const SNOW_REACH := 5
+const SNOW_RIDGE := 15
+const SNOW_RIDGE_REACH := 19
 const SNOW_BENDS := 3.0
-## The orders a cell less, as far and a cell more come in along three cells
-## of an edge: each once in every three, so no four cells in a row can end
-## alike on the rags alone.
-const SNOW_RAGS: Array[Array] = [[-1, 0, 1], [-1, 1, 0], [0, -1, 1], [0, 1, -1], [1, -1, 0], [1, 0, -1]]
+const SNOW_RISE := 2.0
+const SNOW_STEEP := 3
+const SNOW_THINS := 1.5
+## How far past a snowfield's edges its snow is worked out (snow_mask).
+const SNOW_MARGIN := SNOW_RIDGE_REACH + SNOW_STEEP
+
+## The plane's snow round the snowfields (snow_mask), worked out once.
+static var _snow := {}
 
 
-## Whether the snow off a snowfield whitens the pines on `cell` of `map_id`
-## (a map of the Reach's plane, not a snowfield itself).
+## Whether the snow off a snowfield lies on `cell` of `map_id` (a map of the
+## Reach's plane, not a snowfield itself): its ground and its pines.
 static func snows_on(map_id: String, cell: Vector2i) -> bool:
 	if map_id in SNOWFIELDS or not ReachPlane.holds(map_id):
 		return false
 	return snows_at(ReachPlane.origin(map_id) + cell)
 
 
-## Whether the snow off a snowfield reaches plane cell `plane` (off it), as
-## far as its slow bend and its rags take it; `ridge`: on the ridge round the
-## maps, which only their pads draw (MapView._decor_rims), SNOW_SURE cells
-## and a cell less or more on the rags alone, so the white ends ragged within
-## a pad and the ridge's tile past it meets the green it holds (PIX-663's
-## review: the Frostgate's pad stood snowy woods to its last cell, ruled the
-## screen's height against the tile).
-static func snows_at(plane: Vector2i, ridge := false) -> bool:
+## Whether the snow off a snowfield reaches plane cell `plane` (off it): a
+## map's ground, or the ridge's rock under the pads and the ridge's tile.
+static func snows_at(plane: Vector2i) -> bool:
+	var laid := snow_mask()
+	var rect: Rect2i = laid["rect"]
+	if not rect.has_point(plane):
+		return false
 	for field: String in SNOWFIELDS:
-		var rect := ReachPlane.rect_of(field)
-		var away := maxi(maxi(rect.position.x - plane.x, plane.x - rect.end.x + 1), maxi(rect.position.y - plane.y, plane.y - rect.end.y + 1))
-		if away < 1 or away > SNOW_REACH:
-			continue
-		# Along the edge it faces: across a snowfield's north or south edge,
-		# down its east or west.
-		var across := plane.x if plane.x >= rect.position.x and plane.x < rect.end.x else plane.y
-		if ridge:
-			if away <= SNOW_SURE + _ragged(across):
-				return true
-			continue
-		var along := float(across) / SNOW_BENDS
-		var at := floori(along)
-		var t := along - at
-		t = t * t * (3.0 - 2.0 * t)
-		var bend := lerpf(_unit(at), _unit(at + 1), t)
-		# The bend leaves a cell for the rags, which never pass SNOW_REACH.
-		if away <= SNOW_SURE + floori(bend * (SNOW_REACH - SNOW_SURE)) + _ragged(across):
-			return true
-	return false
+		if ReachPlane.rect_of(field).has_point(plane):
+			return false
+	return (laid["image"] as Image).get_pixelv(plane - rect.position).a > 0.5
 
 
-## A cell less (-1), as far (0) or a cell more (1) for the cell `across` an
-## edge (SNOW_RAGS), the order in each three cells its own.
-static func _ragged(across: int) -> int:
-	var three := floori(across / 3.0)
-	return SNOW_RAGS[absi(hash(Vector2i(three, 598))) % SNOW_RAGS.size()][across - three * 3]
+## The snow round the snowfields, their own cells too, as an image a cell a
+## pixel, opaque where it lies: {"image", "rect" (the plane's cells it
+## covers)}. Worked out once a session, a walk along each side.
+static func snow_mask() -> Dictionary:
+	if _snow.is_empty():
+		var rect := Rect2i()
+		for field: String in SNOWFIELDS:
+			var grown := ReachPlane.rect_of(field).grow(SNOW_MARGIN)
+			rect = grown if not rect.has_area() else rect.merge(grown)
+		var image := Image.create(rect.size.x, rect.size.y, false, Image.FORMAT_LA8)
+		for field: String in SNOWFIELDS:
+			var own := ReachPlane.rect_of(field)
+			image.fill_rect(Rect2i(own.position - rect.position, own.size), Color.WHITE)
+			for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
+				_snow_side(image, rect.position, own, side)
+		_snow = {"image": image, "rect": rect}
+	return _snow
 
 
-static func _unit(at: int) -> float:
-	return float(absi(hash(Vector2i(at, 169))) % 1000) / 1000.0
+## Lays the snow off `field`'s `side` into `image` (its first pixel plane
+## cell `first`): a walk along the side and SNOW_MARGIN past its ends, how
+## far the snow comes at each cell along it, heading for _snow_want.
+static func _snow_side(image: Image, first: Vector2i, field: Rect2i, side: Vector2i) -> void:
+	var down := side.x != 0
+	var lo := field.position.y if down else field.position.x
+	var hi := field.end.y if down else field.end.x
+	# How far along the side from each cell to the nearest whose neighbour
+	# off the side lies on a map's ground, both ways.
+	var first_t := lo - SNOW_MARGIN
+	var count := hi - lo + 2 * SNOW_MARGIN
+	var ground := PackedInt32Array()
+	ground.resize(count)
+	ground.fill(count)
+	for i in count:
+		if not ReachPlane.at(_snow_cell(field, side, first_t + i, 1)).is_empty():
+			ground[i] = 0
+		elif i > 0:
+			ground[i] = mini(count, ground[i - 1] + 1)
+	for i in range(count - 2, -1, -1):
+		ground[i] = mini(ground[i], ground[i + 1] + 1)
+	var depth := 0
+	var last := 0
+	var before := 0
+	var again := 0
+	for t in range(first_t, first_t + count):
+		var want := _snow_want(side, t, lo, hi, ground, first_t)
+		var least := 1 if t >= lo and t < hi else 0
+		var dice := absi(hash(Vector4i(t, side.x, side.y, 664)))
+		var gap := want - depth
+		var step := dice % 3 - 1
+		if depth == 0 and want < 0.5:
+			step = 0
+		elif absf(gap) > 1.0:
+			# Steeper only off a map's ground, where the ridge's snow rises.
+			var most := SNOW_STEEP if ground[t - first_t] > 0 or t > first_t and ground[t - first_t - 1] > 0 else 1
+			step = clampi(roundi(gap), -most, most)
+			if absi(step) > 1 and (dice >> 4) % 3 == 0:
+				step -= signi(step)
+		# Never the same step a third time running: as far a third time is a
+		# straight run along the side, a cell more or less one down a diagonal.
+		if depth > 0 and step == last and again >= 1:
+			if step != 0:
+				step -= signi(step)
+			else:
+				step = 1 if gap >= 0.0 or depth - 1 < least else -1
+		# Nor back and forth a third time: a comb of single cells.
+		elif step != 0 and step == -last and last == -before:
+			step = 0
+		step = maxi(least, depth + step) - depth
+		again = again + 1 if step == last else 0
+		before = last
+		last = step
+		depth += step
+		if depth > 0:
+			var at := _snow_cell(field, side, t, depth if side.x < 0 or side.y < 0 else 1)
+			image.fill_rect(Rect2i(at - first, Vector2i(depth, 1) if down else Vector2i(1, depth)), Color.WHITE)
+
+
+## How far the snow off a snowfield's `side` would come at `t` along it (lo,
+## hi: the side's own cells): over a map's ground SNOW_SURE to SNOW_REACH by
+## the side's slow bend, over the ridge SNOW_RIDGE to SNOW_RIDGE_REACH,
+## rising SNOW_RISE a cell off a map's ground (`ground`: from `first` along,
+## how far each cell lies from one whose neighbour off the side is a map's);
+## past the side's ends, thinning out, from a map's reach where it thins out
+## over a map's ground (round the Frostgate's corner onto the Reach).
+static func _snow_want(side: Vector2i, t: int, lo: int, hi: int, ground: PackedInt32Array, first: int) -> float:
+	var edge := clampi(t, lo, hi - 1)
+	var along := float(edge) / SNOW_BENDS
+	var at := floori(along)
+	var f := along - at
+	f = f * f * (3.0 - 2.0 * f)
+	var bend := lerpf(_unit(at, side), _unit(at + 1, side), f)
+	var low := SNOW_SURE + bend * (SNOW_REACH - SNOW_SURE)
+	var want := minf(SNOW_RIDGE + bend * (SNOW_RIDGE_REACH - SNOW_RIDGE), low + SNOW_RISE * ground[edge - first])
+	if t == edge:
+		return want
+	return (low if ground[t - first] == 0 else want) - SNOW_THINS * absi(t - edge)
+
+
+## The plane cell `away` cells off `field`'s `side` at `t` along it.
+static func _snow_cell(field: Rect2i, side: Vector2i, t: int, away: int) -> Vector2i:
+	match side:
+		Vector2i.UP:
+			return Vector2i(t, field.position.y - away)
+		Vector2i.DOWN:
+			return Vector2i(t, field.end.y - 1 + away)
+		Vector2i.LEFT:
+			return Vector2i(field.position.x - away, t)
+	return Vector2i(field.end.x - 1 + away, t)
+
+
+static func _unit(at: int, side: Vector2i) -> float:
+	return float(absi(hash(Vector3i(at, side.x + 3 * side.y, 169))) % 1000) / 1000.0
 
 
 ## The snow's tone on the pines of `map_id` near a snowfield (snows_on), a
@@ -739,19 +841,20 @@ static func _unit(at: int) -> float:
 static func snow_image(map_id: String, size: Vector2i) -> Image:
 	if map_id in SNOWFIELDS or not ReachPlane.holds(map_id):
 		return null
+	var laid := snow_mask()
+	var rect: Rect2i = laid["rect"]
 	var own := ReachPlane.rect_of(map_id)
-	var image: Image = null
-	for field: String in SNOWFIELDS:
-		var near := ReachPlane.rect_of(field).grow(SNOW_REACH).intersection(own)
-		for y in range(near.position.y, near.end.y):
-			for x in range(near.position.x, near.end.x):
-				var cell := Vector2i(x, y) - own.position
-				if not snows_on(map_id, cell):
-					continue
-				if image == null:
-					image = Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
-					image.fill(Color(0, 0, 0, 0))
-				image.set_pixelv(cell, Color(TINTS["snow"], KIND_TONE))
+	var near := rect.intersection(own)
+	if not near.has_area():
+		return null
+	var mask := (laid["image"] as Image).get_region(Rect2i(near.position - rect.position, near.size))
+	if mask.is_invisible():
+		return null
+	var snow := Image.create(near.size.x, near.size.y, false, Image.FORMAT_RGBA8)
+	snow.fill(Color(TINTS["snow"], KIND_TONE))
+	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+	image.fill(Color(0, 0, 0, 0))
+	image.blit_rect_mask(snow, mask, Rect2i(Vector2i.ZERO, near.size), near.position - own.position)
 	return image
 
 

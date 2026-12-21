@@ -490,3 +490,104 @@ func test_the_ridge_is_rock_under_a_mixed_wood() -> void:
 			seen[hash(ridge.get_region(Rect2i(x * MapView.TILE, y * MapView.TILE, MapView.TILE, MapView.TILE)).get_data())] = true
 	assert_eq(seen.size(), cells * cells, "no two cells of the ridge alike")
 	assert_eq(Seam.bounds_of(["overworld", "saltmere"]), Rect2i(0, 0, 96, 98))
+
+
+## PIX-664: drawn together, the Frostgate's masks left the ridge past its
+## west line untoned, so its snow stopped dead on the line, ruled down the
+## screen; and the Reach's left its burnt pad there, which its crowns read
+## burnt and leave bare, a flat lime lawn under the pines (only the ridge
+## between two maps was toned). Each map's masks, beside the other and alone,
+## lay the ridge as it lies (KeptGround.ridge_image): under the snow where it
+## comes (PunyTerrain.snows_at), else the rock its crowns read burnt toned
+## burnt rock; and the crowns' masks whiten there too. The rock under the
+## snow never burns (AshLand.Burning: no fire went there), so its woods stand.
+func test_the_ridge_lies_under_its_snow_and_its_burn() -> void:
+	var m := Seam.MASK_MARGIN
+	var reach := _map("overworld")
+	var frost := _map("frostgate")
+	var kept := {
+		"overworld": KeptGround.of(reach, reach.grid, MapView.EDGE_PAD),
+		"frostgate": KeptGround.of(frost, frost.grid, MapView.EDGE_PAD),
+	}
+	var burnt := {}
+	for map_id: String in kept:
+		burnt[map_id] = (kept[map_id] as KeptGround).burnt_read
+	var pixel := Image.create(2, 1, false, Image.FORMAT_RGBA8)
+	pixel.set_pixel(0, 0, Color(PunyTerrain.TINTS["snow"], PunyTerrain.KIND_TONE))
+	pixel.set_pixel(1, 0, Color(PunyTerrain.TINTS["burnt_rock"], PunyTerrain.KIND_TONE))
+	var snow := pixel.get_pixel(0, 0)
+	var burn := pixel.get_pixel(1, 0)
+	var counts := {}
+	for map_id: String in kept:
+		var own: KeptGround = kept[map_id]
+		var other: String = "frostgate" if map_id == "overworld" else "overworld"
+		var theirs: KeptGround = kept[other]
+		var beside := Seam.masks_beside(map_id, own.tint_image, {other: theirs.tint_image}, Vector2i.ZERO, burnt, own.beside_image, own.ridge_image)
+		var crowns := Seam.masks_beside(map_id, own.crown_image, {other: theirs.crown_image}, (_map(map_id)).size, {}, null, own.ridge_snow_image)
+		var laid := {"beside": beside, "alone": own.tint_map.get_image()}
+		var first := ReachPlane.origin(map_id) - Vector2i(m, m)
+		for y in beside.get_height():
+			for x in beside.get_width():
+				var plane := first + Vector2i(x, y)
+				if not ReachPlane.at(plane).is_empty() or not ReachPlane.between(plane).is_empty():
+					continue
+				var cell := plane - ReachPlane.origin(map_id)
+				var white := PunyTerrain.snows_at(plane)
+				assert_false(white and own.burnt_read.has(cell), "%s reads no burn under the snow at %s" % [map_id, plane])
+				for how: String in laid:
+					var tone: Color = (laid[how] as Image).get_pixel(x, y)
+					if white:
+						assert_eq(tone, snow, "%s's mask %s whitens the ridge at %s" % [map_id, how, plane])
+					elif own.burnt_past.has(cell):
+						assert_eq(tone, burn, "%s's mask %s burns the ridge at %s" % [map_id, how, plane])
+				if white:
+					assert_eq(crowns.get_pixel(x, y), snow, "%s's crowns whiten at %s" % [map_id, plane])
+				var kind := "snow" if white else ("burn" if own.burnt_past.has(cell) else "")
+				counts[map_id + " " + kind] = int(counts.get(map_id + " " + kind, 0)) + 1
+	assert_gt(int(counts.get("frostgate snow", 0)), 400, "the Frostgate's ridge under its snow (%s)" % counts)
+	assert_gt(int(counts.get("overworld snow", 0)), 20, "and the Reach's beside it")
+	assert_gt(int(counts.get("overworld burn", 0)), 20, "the Reach's burnt pad toned")
+
+
+## PIX-664: past the Frostgate's pad the ridge's tile was a green and autumn
+## wood under its falling snow. Where the snow lies (PunyTerrain.snow_mask:
+## off a snowfield, its own cells too, for a map not drawn) the ridge is drawn
+## in its snowy tile over the green (Neighbours, shaders/ridge_snow): the
+## Frostgate's own woods, Shade's snowy trees, on his rock and crowns toned as
+## the snow tones them; as square as the green, no two cells alike.
+func test_the_ridge_is_snowy_where_the_snow_lies() -> void:
+	var green := Seam.ridge_texture().get_image()
+	var white := Seam.ridge_texture(Seam.RIDGE_SNOWY).get_image()
+	assert_eq(white.get_size(), green.get_size(), "laid as the green")
+	var cells := white.get_width() / MapView.TILE
+	var seen := {}
+	for y in cells:
+		for x in cells:
+			seen[hash(white.get_region(Rect2i(x * MapView.TILE, y * MapView.TILE, MapView.TILE, MapView.TILE)).get_data())] = true
+	assert_eq(seen.size(), cells * cells, "no two cells of the snowy ridge alike")
+	var leafy := func(image: Image) -> int:
+		var count := 0
+		for y in image.get_height():
+			for x in image.get_width():
+				var c := image.get_pixel(x, y)
+				# A leaf's yellow green or an autumn orange, no snowy pine's.
+				if c.a > 0.5 and (c.g > c.b + 0.2 and c.g > c.r or c.r > c.b + 0.2 and c.r > c.g):
+					count += 1
+		return count
+	var light := func(image: Image) -> float:
+		var sum := 0.0
+		for y in image.get_height():
+			for x in image.get_width():
+				sum += image.get_pixel(x, y).get_luminance()
+		return sum / (image.get_width() * image.get_height())
+	assert_lt(leafy.call(white), leafy.call(green) / 3, "its green and autumn leaves gone (%d of %d)" % [leafy.call(white), leafy.call(green)])
+	assert_gt(light.call(white), light.call(green) + 0.15, "under the snow")
+	var laid := PunyTerrain.snow_mask()
+	var rect: Rect2i = laid["rect"]
+	var field := ReachPlane.rect_of("frostgate")
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			var cell := Vector2i(x, y)
+			if field.has_point(cell):
+				assert_gt((laid["image"] as Image).get_pixelv(cell - rect.position).a, 0.5, "the Frostgate's own cells snowy, drawn or not")
+	assert_true(rect.encloses(field.grow(PunyTerrain.SNOW_RIDGE_REACH)), "the mask holds all the snow comes")

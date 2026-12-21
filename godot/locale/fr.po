@@ -6165,6 +6165,10 @@ msgid "Past Ten"
 msgstr "Au-delà de dix"
 
 #: assets/data/changelog.json
+msgid "Past the Frostgate the far ridge is snowy too, the rock beside it is toned as snow or burnt rock instead of a lime lawn, and no ridge burns under the snow"
+msgstr "Au-delà de la Porte-Givre la crête lointaine est enneigée elle aussi, la roche voisine prend le ton de la neige ou de la roche brûlée au lieu d'une pelouse vert citron, et aucune crête ne brûle sous la neige"
+
+#: assets/data/changelog.json
 msgid "Paths claim the wardrobe: every path dyes your garb in its colors, deepening with each rank - a Warlord finally LOOKS like a Warlord"
 msgstr "Les voies s'emparent de la garde-robe : chaque voie teint votre tenue à ses couleurs, de plus en plus intenses à chaque rang - un Seigneur de guerre A ENFIN L'AIR d'un Seigneur de guerre"
 
@@ -6387,6 +6391,10 @@ msgstr "PRENEZ DE L'AVANCE SI VOUS VOULEZ : un héros qui s'enfonce tôt n'est
 #: assets/data/changelog.json
 msgid "Ragged Edge"
 msgstr "Lisière déchirée"
+
+#: assets/data/changelog.json
+msgid "Ragged Snow"
+msgstr "Neige effrangée"
 
 #: assets/data/changelog.json
 msgid "Rain and Stone"
@@ -6911,6 +6919,10 @@ msgstr "Passage en douceur"
 #: assets/data/changelog.json
 msgid "Snow lies in drifts with blue shadows, and the Mirefen is murk, sedge and puddles instead of camouflage dots"
 msgstr "La neige s'amoncelle en congères aux ombres bleues, et les Marais de Fange sont faits de vase, de laîches et de flaques au lieu de points de camouflage"
+
+#: assets/data/changelog.json
+msgid "Snow, ash and grass meet on ragged, bending lines instead of straight-sided squares, at the Frostgate's edges and along the Reach's north rim, and the snow frays within each cell"
+msgstr "La neige, la cendre et l'herbe se rencontrent sur des lignes effrangées et sinueuses au lieu de carrés aux bords droits, aux lisières de la Porte-Givre comme le long du rebord nord de la Marche des Cendres, et la neige s'effiloche dans chaque case"
 
 #: assets/data/changelog.json
 msgid "Snow, water, cobbles, room floors, plaster, the houses and awnings stay smooth, so patterns no longer turn to grain"
