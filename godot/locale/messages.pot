@@ -4941,6 +4941,10 @@ msgid "Job levels and progress live on the stat sheet, next to your stats"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Jory's Ring Toss is three rings and one peg, and its lines fit with large reading text; the Bestiary spells every place as the map does, and quest givers no longer repeat their ask in their last line"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "KEYS THAT LOOK LIKE KEYS: every key the game shows you - in a screen's footer, under a conversation, in the menu - is drawn as a raised key with a lit edge and a lip, and it dips when you press it. Pairs sit side by side (W S), choices take a slash (I / Esc), and the arrow keys show their arrows"
 msgstr ""
 
@@ -5218,6 +5222,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Loose Ends"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Loose Threads"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6754,6 +6762,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Sharpened Steel"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Shelved trophies hang on the house's wall as their own pictures and the wall follows the shelf at once, a hero walking up into a stump steps round it, and Sela's tent joke comes in her talk instead of on the wake plate"
 msgstr ""
 
 #: assets/data/changelog.json

@@ -4941,6 +4941,10 @@ msgid "Job levels and progress live on the stat sheet, next to your stats"
 msgstr "Les niveaux de métier et leur progression figurent sur la fiche de caractéristiques, à côté de vos caractéristiques"
 
 #: assets/data/changelog.json
+msgid "Jory's Ring Toss is three rings and one peg, and its lines fit with large reading text; the Bestiary spells every place as the map does, and quest givers no longer repeat their ask in their last line"
+msgstr "Le Lancer d'anneaux de Jory, c'est trois anneaux et un piquet, et ses lignes tiennent avec le texte de lecture agrandi ; le Bestiaire écrit chaque lieu comme la carte, et ceux qui donnent une quête ne répètent plus leur demande dans leur dernière ligne"
+
+#: assets/data/changelog.json
 msgid "KEYS THAT LOOK LIKE KEYS: every key the game shows you - in a screen's footer, under a conversation, in the menu - is drawn as a raised key with a lit edge and a lip, and it dips when you press it. Pairs sit side by side (W S), choices take a slash (I / Esc), and the arrow keys show their arrows"
 msgstr "DES TOUCHES QUI RESSEMBLENT À DES TOUCHES : chaque touche affichée par le jeu - au pied d'un écran, sous une conversation, dans le menu - est dessinée en relief avec un bord éclairé et un rebord, et s'enfonce quand vous appuyez dessus. Les paires sont côte à côte (W S), les choix prennent une barre oblique (I / Échap), et les touches fléchées affichent leurs flèches"
 
@@ -5218,6 +5222,10 @@ msgstr "Des jours plus longs"
 
 #: assets/data/changelog.json
 msgid "Loose Ends"
+msgstr "Fils tirés"
+
+#: assets/data/changelog.json
+msgid "Loose Threads"
 msgstr "Fils tirés"
 
 #: assets/data/changelog.json
@@ -6755,6 +6763,10 @@ msgstr "Sculpté par la flamme"
 #: assets/data/changelog.json
 msgid "Sharpened Steel"
 msgstr "Acier affûté"
+
+#: assets/data/changelog.json
+msgid "Shelved trophies hang on the house's wall as their own pictures and the wall follows the shelf at once, a hero walking up into a stump steps round it, and Sela's tent joke comes in her talk instead of on the wake plate"
+msgstr "Les trophées rangés s'accrochent au mur de la maison avec leur propre image et le mur suit l'étagère aussitôt, un héros qui monte contre une souche la contourne, et la plaisanterie de Sela sur la tente passe dans sa conversation au lieu de l'encart du réveil"
 
 #: assets/data/changelog.json
 msgid "Shingle courses laid across every roof plane - big roofs read as built, not painted"

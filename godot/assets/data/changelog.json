@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.458.0",
+      "date": "2026-12-21",
+      "codename": "Loose Threads",
+      "notes": [
+        "Shelved trophies hang on the house's wall as their own pictures and the wall follows the shelf at once, a hero walking up into a stump steps round it, and Sela's tent joke comes in her talk instead of on the wake plate",
+        "Jory's Ring Toss is three rings and one peg, and its lines fit with large reading text; the Bestiary spells every place as the map does, and quest givers no longer repeat their ask in their last line"
+      ]
+    },
+    {
       "version": "0.457.0",
       "date": "2026-12-21",
       "codename": "Every Rim",
