@@ -9693,7 +9693,7 @@ msgid "(A breath fifty years long.) ...Then my watch is over. (He holds out Oska
 msgstr "(Un soupir long de cinquante ans.) …Alors ma garde est finie. (Il vous tend le bouclier d'Oskar.) Portez-le-lui. Dites-lui que je l'ai gardé."
 
 #: assets/data/combat.json
-msgid "(Captain Hale lies down on the stone between his knights, and goes to dust.)"
+msgid "(Captain Hale lies down on the stone between his knights, and turns to dust.)"
 msgstr "(Le capitaine Hale s'allonge sur la pierre, entre ses chevaliers, et tombe en poussière.)"
 
 #: assets/data/combat.json
