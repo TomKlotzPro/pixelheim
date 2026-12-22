@@ -1042,7 +1042,10 @@ func field_posthouse() -> String:
 
 func field_prompt() -> String:
 	var prompt: Control = world.interaction.prompt_label
-	return "shown" if prompt != null and prompt.visible else ""
+	if prompt == null or not prompt.visible:
+		return ""
+	var who: Npc = world.interaction.capped
+	return "shown over %s" % who.data["id"] if is_instance_valid(who) else "shown"
 
 
 func field_quill() -> String:

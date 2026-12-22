@@ -14,6 +14,9 @@ const TABS := ["Masteries", "Bestiary"]
 const CARD := Rect2(80, 136, 1120, 500)
 ## The bestiary a page at a time (PIX-213: 32 kinds ran off the screen).
 const PAGE_ROWS := 12
+## What a met row leaves its trick: the card's inside less the portrait, the
+## name and the numbers, and the gaps between them.
+const TIP_ROOM := CARD.size.x - 2 * UiStyle.INSET - (28 + 220 + 360 + 3 * 12)
 
 var tab := 0
 var page := 0
@@ -138,8 +141,10 @@ func _bestiary() -> void:
 			line.add_child(numbers)
 			# Its trick in a line, once the hero has seen it (PIX-489), where its
 			# family stood: the row has room for one, and Masteries has the families.
+			# A long one wraps in what the row leaves (PIX-690: the Goblin
+			# Digger's French pushed the card to the screen's edge).
 			if monster_id in GameState.progression.tricks:
-				line.add_child(UiStyle.label(Tricks.says(monster_id), 14, UiStyle.INK))
+				line.add_child(Layout.narrowed(UiStyle.label(Tricks.says(monster_id), 14, UiStyle.INK), TIP_ROOM))
 			else:
 				line.add_child(UiStyle.label(Bestiary.family_names()[family], 14, UiStyle.FADED))
 		else:
