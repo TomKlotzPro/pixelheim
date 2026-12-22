@@ -7,13 +7,19 @@
 2. `start --lang fr --map town --at 11,8 --flags "--prologue 5"`, then `keys "w, e"`: Maren and the dawn's boxes. For the night's earlier steps: the night runs 1, 2, 6, 3, 4, 7, 8, 9, 5 (prologue.gd:25), and `--prologue N` alone starts on the square, a long walk away, so add the `--at` the flows use (flows `ash-*`): 2 the gate, on the road: `--prologue 2 --map overworld --at 48,34` (on the town map the gate step passes at once and the hounds' line shows: world_stage.gd:146-148, questing.gd:615-617); 6 the hounds at 40,8; 3 Bram under the beam at 62,11 (the caller on Upper Street); 4 Sela (`--talk-to innkeeper`, flow cap-kept); 7 the cap; 8 the well from 34,32 with `d, e`, and a fire from 21,24 with `s, e`; 9 the embers at 38,23; 5 Maren at 11,8. Then `start --lang fr --role warrior --map town`: the village's people by day.
 3. `start --lang fr --role warrior --map town_shop --flags shop`: a shop's goods.
 
-Quote the words from `look`'s `text` and `hud` when they show them, so the quote is exact.
+Quote the words from `look`'s `text` and `hud` when they show them, so the quote is exact. A word fault read in `text` or `hud` with no look is still sent, with its state: triage takes its picture.
 
 **Model:** Fable (`lessons.md`, 2026-11-13).
 
 ## Route
 
-Start with what 2026-12-17 left: the Night of Ash in real play past the first bucket; a legend's trophy on the shelf (a legend's trophy comes from `topple` at its camp, never from `--legend`); and What's new below v0.441 (« Quoi de neuf », under « Options » on the title). The turncoat bowman's Bestiary line is off the route after three runs: no preset fields a bowman among blades, and a pack of bowmen alone never rallies. The main session reads it in fr.po (11028-11029) instead. The 2026-12-17 run reached at last the Night's other steps (by preset), all ten legend notices, a trophy in the pack, and the Deep's stair question.
+Start with what 2026-12-22 left:
+1. **A legend's trophy on the shelf** (the third run): `players/menus.md`'s preset, the cottage after `topple`, with `--lang fr`. A legend's trophy comes from `topple` at its camp, never from `--legend`.
+2. **Nell**: `--lang fr --role warrior --map town --at 46,32 --flags "--town-tier 2 --talk-to kid_nell"` (her home is town 46,31, from the Village: npcs.json `minTownTier` 2).
+3. **What's new in full** (« Quoi de neuf », under « Options » on the title): `text` cuts at 2000 characters, so turn it a page at a time with D (changelog_screen.gd:6-7) and read each page.
+4. **The quake's must-hear talk**: `players/fighter.md`'s preset, with `--lang fr`.
+
+The 2026-12-22 run reached at last the Night of Ash in real play to its end, What's new below v0.441, the bank, Odile's question and the inn's dream. The turncoat bowman's Bestiary line is off the route after three runs: no preset fields a bowman among blades, and a pack of bowmen alone never rallies. The main session reads it in fr.po (11028-11029) instead.
 
 Maren's tin talk comes before her other lines: add `--seen maren_tin` for any of them.
 
@@ -28,16 +34,16 @@ Maren's tin talk comes before her other lines: add `--seen maren_tin` for any of
 
 - **Floats and ranks.** « esquivé » floats only when a blow lands during the roll: roll into the foe or against a wall, since a roll away on open ground leaves the blow's reach and shows nothing. « Interrompu ! » floats when a stun takes hold during a foe's tell: `--role warrior --level 5 --flags "fight --foe orc"`, then « Coup de bouclier » (key 2) while `foes[].mode` reads `bite`; it stuns about one time in two. Each role's second rank bears the role's own name (« Guerrier », « Mage »), as in English. Villagers wander: walk to one with a loop that reads `npcs` and taps toward them before E.
 - **Captions.** Time each one with 0.15 s polls (as french-opus/detect.py did on 2026-12-02). A caption that clears while `text` still ends in `[still typing]` is cut (PIX-594).
-- **Words only.** Colours, greyed rows and the way through a map belong to the other players.
+- **Words only.** Colours, greyed rows and the way through a map belong to the other players. Whether a line is true in play (a trick, a number) is the fighter's, unless a look shows it false.
 - **Presets with gaps.** `--deed legend:<id>` and `--deed grudge` leave {name} unfilled (deed_talk/feature.gd:21-24): judge the voice, not the gap.
 - **Text that doesn't fit**: cut off, running out of its frame or button, overlapping other text. French runs about a third longer than English.
 - **English left over**: any English word on a French screen, apart from names.
 - **Mistakes**: spelling, grammar, gender and number agreement, a word missing.
 - **One voice**: the game's own words (menus, hints, items, quests) say « vous » to the player; a « tu » there is a finding. In a conversation the children (Pip, Nell) say « tu » and everyone else « vous » (release.md:7, PIX-655); one character keeping to both is a finding.
-- **The game's names**: la Marche, Fernoir, la Porte-Givre, les Bois-Profonds. One place written two ways is a finding. A short form in a stats column (« o ») beside the full word in a sentence (« or ») is not a second spelling.
+- **The game's names**: la Marche, Fernoir, la Porte-Givre, les Bois-Profonds. One place written two ways is a finding. A short form in a stats column (« o ») beside the full word in a sentence (« or ») is not a second spelling. An idiom (« en vitrine ») is not a second name for a place.
 - **Right as they are.** A quest's or a chapter's title that opens on « La », « Le » or « Les » capitalises the noun after it (« La Course au fromage »). A place's case is Tom's call (fr.po has « La Galerie ouest » and « La crypte de la garnison »), and a finding only when one place is written two ways. Hero creation's bars read « PV », « PM » or « EN », « FOR », « INT », « DEX », « DEF » (`Skills.resource_label` and create_screen.gd `STAT_TAGS`).
 - **The player is neutral** (no être plus a participle agreeing with « vous », release.md:7): « vous avez atteint », not « vous êtes arrivé ». A role's card describes the class, not the player.
-- **Typography**, the game's French house style (`.claude/skills/pixelheim-godot/release.md`). Report typography only against these rules: a form they don't name is not a finding.
+- **Typography**, the game's French house style (`.claude/skills/pixelheim-godot/release.md`). Report typography only against these rules: a form they don't name is not a finding (two colons in one sentence, a capital after a colon, a missing full stop at a line's end).
   - a narrow no-break space before `: ; ! ?` and inside « » (U+202F; on screen it looks like a thin space, and the mark never starts a line);
   - « » for quotes, never " ";
   - the straight apostrophe ' only (fr.po has no curly one);

@@ -122,9 +122,10 @@ func interact() -> void:
 		return
 	if world.map.id == "town_house" and _house_interact(faced):
 		return
-	# A bed at the inn: a night's sleep for coin (PIX-246).
+	# A bed at the inn: a night's sleep for coin (PIX-246), its price asked
+	# first (PIX-687: one E took the gold).
 	if world.map.id == "town_inn" and _tile_in_hand(faced) == "bed":
-		_sleep_at_inn()
+		ask_night()
 		return
 	if _station(faced):
 		return
@@ -220,7 +221,7 @@ func interact() -> void:
 			if beside["npc"]["id"] == "innkeeper":
 				# E on a keeper may be the E that read her talk: a night
 				# asks first (PIX-486), as a big buy does.
-				var night := Town.rest_cost_for(GameState.town_tier())
+				var night := GameState.upkeep.night_cost()
 				var question := Controls.say(Text.t("A night in the tent costs %d gold. Press {key:interact} again to sleep.") % night)
 				if GameState.pack.gold >= night and not _asked_twice("night"):
 					world.messages.ask(question)
@@ -347,11 +348,29 @@ func ask_down(cell: Vector2i) -> void:
 	world.add_child(box)
 
 
+## An inn bed's price, asked before it is taken (PIX-687: one E took the
+## gold, where the tent and the deed ask): a question with no face, as the
+## stairs down ask, its answers sleeping or not tonight, Esc leaving the
+## gold where it is. Short of the price, the bed says it and asks nothing.
+func ask_night() -> void:
+	var cost := GameState.upkeep.night_cost()
+	if GameState.pack.gold < cost:
+		_sleep_at_inn()
+		return
+	var box := preload("res://scripts/dialogue_box.gd").new()
+	box.npc = {"id": "inn_bed", "name": Text.t("The bed"), "lines": [Text.t("A night here costs %d gold.") % cost]}
+	box.choices = [Text.t("Sleep"), Text.t("Not tonight")]
+	box.on_choice = func(index: int) -> void:
+		if index == 0:
+			_sleep_at_inn()
+	world.add_child(box)
+
+
 ## A night at the inn (PIX-246): in one of its beds, or in Sela's tent before
 ## it's rebuilt. With the coin, the screen goes dark, the night passes and
 ## Morvax may speak in a dream (PIX-154); without it, Sela says the price.
 func _sleep_at_inn() -> void:
-	if GameState.pack.gold < Town.rest_cost_for(GameState.town_tier()):
+	if GameState.pack.gold < GameState.upkeep.night_cost():
 		world.messages.flash(GameState.upkeep.rest_at_inn())
 		return
 	world.sleep_through(func() -> void:

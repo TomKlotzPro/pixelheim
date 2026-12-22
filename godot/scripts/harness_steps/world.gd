@@ -107,8 +107,8 @@ func step_station() -> void:
 
 func step_sleep() -> void:
 	# Pair with `--map town_inn` (and `night`): face the room's first bed
-	# from a free cell beside it and press E (PIX-246); the report adds
-	# the clock the hero woke at.
+	# from a free cell beside it, press E and say yes to its price (PIX-246,
+	# PIX-687); the report adds the clock the hero woke at.
 	var map: MapData = world.map
 	var bed := Vector2i(-1, -1)
 	var stand := Vector2i(-1, -1)
@@ -126,6 +126,9 @@ func step_sleep() -> void:
 	world.player_cell = stand
 	world.player.face(Vector2(bed - stand))
 	world.interaction.interact()
+	# The bed asks its price first (PIX-687): the first answer, sleep.
+	await h.tap(KEY_S)
+	await h.tap(KEY_E)
 	await h.get_tree().create_timer(0.3).timeout
 	# The dream the night brought plays on a place and an hour of its own
 	# (PIX-577): passed, the hero is back by the bed at the hour they woke.

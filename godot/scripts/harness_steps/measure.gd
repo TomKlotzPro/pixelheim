@@ -154,11 +154,20 @@ func step_perf() -> void:
 ## `overflow` (Solid Ground): every visible piece of an open screen that
 ## runs past the canvas, as OVERFLOW lines; text that grows (French is
 ## longer) mustn't push a panel off the screen; and every word of one on
-## the HUD's dock, clock or quill left showing (PIX-346). Works headless.
+## the HUD's dock, clock or quill left showing (PIX-346); and the HUD's
+## Next line and message plate past the canvas (PIX-683). Works headless.
 func step_overflow() -> void:
 	await h.get_tree().process_frame
 	var overflows := Layout.overflows(h.get_tree().root, Touch.view_size(world))
 	overflows.append_array(Layout.over(h.get_tree().root, world.hud.shown()))
+	# And the HUD's own lines over the dock, which no screen holds (PIX-683:
+	# the French Next line ran off both edges in Large reading text).
+	var canvas := Rect2(Vector2.ZERO, Touch.view_size(world)).grow(Layout.SLACK)
+	for piece: Array in [["next", world.hud.objective_box], ["plate", world.messages.message_box]]:
+		var box: Control = piece[1]
+		var rect := Rect2(box.get_global_rect().position + world.hud.root.offset, box.size)
+		if box.is_visible_in_tree() and box.modulate.a > 0.0 and not canvas.encloses(rect):
+			overflows.append("hud %s %s" % [piece[0], rect])
 	for line in overflows:
 		print("%s %s" % ["OVERFLOW", line])
 	report.note("overflow", str(overflows.size()))

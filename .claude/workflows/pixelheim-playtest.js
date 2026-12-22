@@ -120,6 +120,9 @@ if (focus) {
     `start a field preset more than 5 cells from a camp's foes, or say the fight is on at hand-over; check each --at against the camps within 5 cells at the hero's level; ` +
     `name a blink with its rate and leave a fast one to Tom; carry a map's opening quest in every preset on it (\`--hunted hollow_king\` in the Deep); ` +
     `lay one wish for an owner's line; and put a point's whole as-built list, its exceptions included, into every player's line that carries it (bowmen alone never rally).\n` +
+    `- A line that sends a player to a screen carries that screen's as-built facts from the other players' lines (the map's names left off from the Ashenreach). ` +
+    `Every case of a point's as-built list, its exceptions included, gets a preset or is said to be left out (the must-hear talks: SKILL.md's presets). ` +
+    `An item a preset gives is named by its catalog name, not its id (\`gem\` is « Flawless Emerald »).\n` +
     `- Search Linear for open Pixelheim issues on each point's ground, In Progress and Backlog included. In the player's line, write what an open one already covers, with its id and its cells: known, not a finding. Write an open one's ground by its fault, in every language and case the code covers, not only the case its title names. ${LINEAR}\n` +
     `- Questions of taste (fair, fun, too long) stay summary verdicts, not findings.\n` +
     `- Keep each point where it was given. A point in \`all\` that fits only one or two players' pages moves to theirs (this run's players: ${chosen.join(', ')}).\n\n` +
@@ -227,6 +230,7 @@ const all = reports.flatMap((r) => r.findings.map((f) => ({ ...f, player: r.labe
 const merged = all.length === 0 ? { kept: [], dropped: [] } : await agent(
   `Triage a Pixelheim playtest's findings: steps 1 and 2 of ${SKILL}/triage.md, but do not replay bugs yourself. Read ${SKILL}/SKILL.md and triage.md first.\n\n` +
   `- Merge the findings that are one fault; its \`players\` are the \`player\` labels of every finding merged into it, exactly as written.\n` +
+  `- Check each finding against SKILL.md's Don't report and every player's page (${SKILL}/players/), not only its finder's: a page that gives it as built makes it a verdict.\n` +
   `- Check Linear for each (open Pixelheim issues, and those closed in the last month). ${LINEAR}\n` +
   `- Bugs of S1 to S3: keep them with replay=true; the replays run after you.\n` +
   `- A finding whose proof is the console's \`errors\` is kept with replay=true whatever its severity.\n` +

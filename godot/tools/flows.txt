@@ -201,6 +201,14 @@ shop-buy-back | --map town_shop shop --tab 1 --keys s,s,s,s,z,e,a,e | map=town_s
 # The night's dream plays on a place of its own (PIX-577): passed, the hero is
 # back by the bed, the inn drawn again round them, the world running.
 sleep | --map town_inn night sleep | map=town_inn cell=\(2, 3\) gold=20 paused=false open=none clock=06:00 | rooms night story
+# PIX-687: one E on an inn bed took the night's 10 gold, no price asked. It
+# asks first, as the tent and the deed do: a question with no face, sleep
+# or not tonight; not tonight and Esc leave the gold where it is. A fallen
+# hero wakes beside these beds with 20.
+inn-bed-asks | --map overworld --at 59,33 --seen maren_tin die --keys w,e --lang en | map=town_inn open=dialogue_box gold=20 said=A night here costs 10 gold\. answers=Sleep / Not tonight | rooms trade
+inn-bed-not-tonight | --map overworld --at 59,33 --seen maren_tin die --keys w,e,wait,s,s,e --lang en | map=town_inn open=none gold=20 | rooms trade
+inn-bed-esc | --map overworld --at 59,33 --seen maren_tin die --keys w,e,wait,esc --lang en | map=town_inn open=none gold=20 | rooms trade
+inn-bed-sleeps | --map overworld --at 59,33 --seen maren_tin die --keys w,e,wait,s,e --lang en | gold=10 | rooms trade
 # The quill by the clock (PIX-302 step 4): it writes as a moment is saved
 # (the nook chest opened), never for the quiet saves (the boot's, the
 # autosave's a few seconds after the hero walks: saves made, no quill),
@@ -310,6 +318,11 @@ trick-golem-pack | fight slay pack --foe golem --foe-left 0.5 --wait 4 | mobs=2 
 trick-volley | fight hurt --foe pirate_gunner --foe-distance 3 --foe-left 0.9 --wait 4 | tricks=volley:1 | combat
 trick-volley-still | fight hurt still --foe pirate_gunner --foe-distance 3 --foe-left 0.9 --wait 4 | tricks=volley:1 | combat
 trick-volley-felled | fight kill hurt pack --foe pirate_gunner --role ranger --level 6 --wait 0.5 | map=town mobs=0 tricks=volley:[1-9] | combat
+# A hero walked into the Ash Fields' orc camp (ash_1), its pocket under the
+# rim, the tent at their back: the three orcs each have a place round them,
+# none sent onto the hero's own (PIX-682: those waiting were, and the pack
+# heaped on one side).
+pack-pocket | --map overworld --role warrior --level 8 --at 32,11 --walk r,r,r,r,u,u,r,u --wait 2 | map=overworld cell=\(37, 8\) ring=3 | combat field
 # PIX-666, PIX-667: a tell that says « strike this one now » reads clear.
 # In a pack of gunners the pack's one tag, on its nearest, gives way to a
 # reloading gunner's clock (it hid all but the clock's rim); with the hero
@@ -1311,6 +1324,15 @@ dawn-lamps-out | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e --wait 10 
 # offers "next" (keys) only once the talk takes it, not over the pan.
 dawn-after-buckets-pan | --map town --prologue 5 --at 11,8 douse --keys w,e,e,e,e,e --wait 3 | open=dawn_screen dawn=fires quiet flames [1-9]\d* hour=23:16 moon | story screen night
 dawn-after-buckets | --map town --prologue 5 --at 11,8 douse --keys w,e,e,e,e,e --wait 10 | open=dawn_screen dawn=talk told keys fires= hour=04:48 sun | story screen night
+# PIX-688: the « Pixelheim / Day one » card said « E next » and took no E,
+# for the 3 s it stands alone. Every card goes on E, as a chapter's does:
+# the pan waited out, the seven beats read, the card is up; one E more, a
+# breath after, and the day begins.
+dawn-card | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,e,e,e,e,e,e,e --lang en | open=dawn_screen dawn=card quiet keys | story screen
+dawn-card-e | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,e,e,e,e,e,e,e,wait,e --lang en | open=none next=\w+ | story screen
+# The E that ends the last beat is not the card's (PIX-486): an eighth E
+# pressed at once is hushed, and the card stays to be seen.
+dawn-card-mash | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,e,e,e,e,e,e,e,e --lang en | open=dawn_screen dawn=card quiet keys | story screen
 # No rebuilding before the dawn decides it (PIX-510): that night the
 # projects board, the hall's ledger and the hero's door say the night's
 # line and open nothing.
@@ -1670,6 +1692,14 @@ pad-hall-large | --map town_hall large talk --keys e,e,e,pad_pgdn overflow --lan
 pad-hall-large-en | --map town_hall large talk --keys e,e,e,pad_pgdn overflow --lang en | open=town_hall_screen overflow=0 reading=[1-9]\d*/\d+ keyed pad | screen lang town
 fit-pack-large | --map town large inventory overflow --lang fr | open=inventory_screen overflow=0 | screen lang
 fit-pack-large-en | --map town large inventory overflow --lang en | open=inventory_screen overflow=0 | screen lang
+# PIX-683: with Large reading text the French Next line ran off both edges
+# of the screen, « À suivre » and the count cut. It wraps past the title's
+# margins, its foot kept, rising over the dock; the dock's menu opens over
+# all of it. One line at the normal size, and in English.
+fit-next-large | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang screen
+fit-next-large-en | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang en | nextsays=.*\(0/3\) overflow=0 | town lang screen
+fit-next | --map town --at 40,30 --seen maren_tin --taken slime_trouble overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang screen
+fit-next-large-menu | --map town --at 40,30 --seen maren_tin --taken slime_trouble large dockmenu --lang fr | dockmenu=.* fits | town screen lang
 # The doll's numbers in the kit's look (PIX-626): a pack a good third past
 # what the hero can carry says so on its weight bar and under it, in either
 # tongue and with Large reading text; a pack under it says no more.

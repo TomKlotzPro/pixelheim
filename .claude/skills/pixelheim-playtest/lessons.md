@@ -11,6 +11,305 @@ Each entry holds:
 
 ## Runs
 
+### 2026-12-22, v0.466.0 (the fifteenth run: a focus on v0.455 to v0.466, five players on Fable)
+
+**Players:** all five, on Fable (claude-fable-5-2 in each transcript), with 70 looks each and no comparison. The focus covered v0.455 to v0.466:
+- all: talks as built since v0.456 and v0.459 (PIX-671, PIX-676: Tom ruled that Esc or a step on a talk's last line counts as heard), Godot 4.7.2 (v0.463, PIX-675), and an empty Linear;
+- newcomer: real play past chapter 2, with the talks on the way;
+- fighter: the legend's gold outline, an overloaded hero in a fight, packs spreading round the hero, the Frost Wolf's coat;
+- explorer: rims, the snow, stumps and Barker Jory's cry;
+- french: « Trop lourd », the trophy wall, the Bestiary's places, Jory's cries and the map's names;
+- menus: the larger map page and its key, the weight line, every screen's way out, the trophy wall, the Bestiary and the ending's closing captions.
+
+The Focus step made 28 corrections, each with a file:line. Claims wrong as given:
+- "Esc on a talk's last line counts as heard": not at a question (Esc is « not yet », a step chooses an answer) and not in a must-hear talk (E alone);
+- "a story talk left early never moves the story": a ready hand-in, the Night of Bells' heal, Iva's and Loras's services and a deed word still come on any close;
+- "the key's two places": there are three;
+- "The Whispering Forest named on the charted Reach": only from the village;
+- "stumps are stepped round": only when walking up into one;
+- "trophies hang on the wall": the shelf stands only in the tier 2 and 3 houses.
+
+It missed four things:
+- the trophy's name. `home` gives `gem`, which is « Flawless Emerald » / « Émeraude parfaite » (catalog.json:490), not « Gem » / « Gemme ». Both trophy readers noted it;
+- a preset for the two must-hear talks (all five players were told of them) and for a lightning flash over dead trees (`storm --strike held`, features/storm/harness_flags.txt:4-5). Only the fighter reached one, the Hollow Captain, with a preset of its own. Nobody reached the quake's talk (flow `morvax`);
+- the map's « left off from the Ashenreach » rule in the fighter's line. Its point (a) sent it to the map, and the rule sat only in menus (a) and french (e). One drop;
+- a way to the chest's shut line: `inventory heavy chest` faces the nook chest, whose find is gold, and a gold find is never too heavy (spoils.gd:313-314).
+
+The run played v0.466.0 (afe18c26, merged at 11:22 CET, built at 11:22). Nothing merged from the build to this step. Phases (UTC): Focus 10:23-10:44, Play 10:44-11:14, Triage 11:14-11:29, 7 replays 11:29-11:36, Filing 11:35-11:41. All five played at once, 20 to 29 minutes each, and none hit a limit. The Focus step, triage, the replays and this step ran on claude-opus-5-5. Build and filing ran on Sonnet.
+
+**Findings:** 51 sent. 33 held, in 32 items (one merge: the loot column, fighter and french). Triage also took 2 items from the French reader's summary: the inn bed, and the dawn card, which the newcomer had sent too. That makes 33 items in all. 18 were dropped, all at the merge. Triage replayed 7, and all 7 were confirmed, 2 of them with no picture from the player (the dawn card, the inn bed). Filed:
+- S3, confirmed by replay:
+  - PIX-682: orcs pile on one side of the hero at the Ash Fields tent (fighter). Packs.spread at ash_1, a pocket of the north rim with the tent east;
+  - PIX-683: with Large text, the French Next line runs off both edges (french). world_hud.gd:137-153 has no width cap;
+  - PIX-684: the builders' shared line « on l'aura monté » doesn't agree with the project (french). town.gd:422 puts it on all four builders;
+  - PIX-685: a snowy wood west of Greyhold cut off in a ruled rectangle, with a straight seam below it (explorer). Likely the far ridge showing where no pad covers it (seam.gd:369-378);
+  - PIX-686: a block of one small pine in rows at the Reach's north-east rim (explorer). This is the `ash` region's free look meeting the green wood on the region's straight edge (woods.gd:181-182). test_woods skips free trees on purpose;
+  - PIX-687: an inn bed takes 10 gold on one E with no price asked (french's summary). **newcomer.md:28 gives this as built.** See the false alarms;
+  - PIX-688: the dawn's « Pixelheim / Day one » card says « E next », but E does nothing (newcomer; the French reader in text). dawn_screen.gd:392-393 answers E only in the talk phase.
+- S4: PIX-689 gathers 26 nits (newcomer 3, fighter 2, explorer 7, french 8, menus 7, with one merged).
+
+| session | looks | sent | held | dropped |
+|---|---|---|---|---|
+| newcomer (fable) | 69 (74 taken, 5 unread) | 11 | 4 (688 confirmed; 3 nits) | 7 |
+| fighter (fable) | 62 | 6 | 3 (682 confirmed; 2 nits) | 3 |
+| explorer (fable) | 68 | 11 | 9 (685, 686 confirmed; 7 nits) | 2 |
+| french (fable) | 67 | 13 | 10 (683, 684 confirmed; 8 nits), plus 2 from its summary (687; 688 with the newcomer) | 3 |
+| menus (fable) | 69 | 10 | 7 (7 nits) | 3 |
+
+33 of 51 held (65%, against 53% and 79% in the last two runs). Of the 18 drops, 13 trace to a page gap, a focus line or a rule the player broke (below). No drop was a misread picture.
+
+**False alarms, and the rule that stops each:**
+- Five drops were by design with no page line:
+  - "Sela's plate still says « Wear it. » after the cap is on" (newcomer). A plate holds its reading time, 22 letters a second, 2 to 4.5 s (world_messages.gd:48-54). The French reader's tent line, an *instruction* left up past a door, held as kin of PIX-656. Rule: SKILL.md's Don't report says a plate outlives its moment by its reading time. Only an instruction that no longer holds past a door or a screen is a finding.
+  - "A pack of Lv 3 skeletons fights a level 10 hero" (fighter). `fight pack` sets every member hunting (harness_steps/combat.gd:124-130), and fright is weighed only from idle (enemy.gd:405-410). Rule: fighter.md:12 says `fight pack` never shows a pack taking fright, so judge that at a camp in play.
+  - "Felled by the legend: the gold is just gone" (fighter). Nobody keeps the toll after a fall to a legend, a boss, a deep floor's foe or a harness `fight` foe (world_foes.gd:688: spawn_id "", fights_like_boss, Depths.below, `legend`). fighter.md:49 says only "the wild pack's foe keeps the toll". Rule: fighter.md:49 names the exceptions.
+  - "The stair up on the Deep's floor 6 leaves the Deep" (explorer). Floor 6 starts a tier, and its stair up leads to the bottom floor, vault_5 (depths.gd:291-306, :330-334). Rule: explorer.md's Deep line says so. Whether the stair should name where it goes is Tom's.
+  - "Hilda's Salvage breaks an item on one E" (menus). A counter's single-row actions act on one E. Only Sell all junk asks (shop_screen.gd:484, asking_junk). Rule: menus.md's Check says so.
+- One drop came from the focus: "The board says « Last seen: the Whispering Forest », a name the map doesn't show" (fighter).
+  - The fighter's point (a) sent it to the map to match the outline's gold. The rule that the forest is left off from the Ashenreach (map_screen.gd:1017-1019) was only in menus (a) and french (e).
+  - Rule: SKILL.md:18 and the Focus prompt. A line that sends a player to a screen carries that screen's as-built facts from the other lines.
+- Four drops were design doubts or taste that the player sent as findings:
+  - the newcomer's "a giver's talk is two chatter lines, then the ask" and "the mayor says the same three lines on every visit";
+  - the explorer's "the City's lamps light no ground". explorer.md:49 says "a lamp with no light", which reads as if it covered how far the light falls;
+  - the menu tester's "the Flawless Emerald is a blue-teal stone".
+  - Rules: SKILL.md's Don't report says how a talk is written, and that it repeats on a later visit, is Tom's. A line that repeats the line before it, or that the game contradicts, is still a finding (PIX-672's giver and Jory items). explorer.md:49: a lamp lit with no glow at all is a finding, and how far its light falls is Tom's.
+- Two drops broke a rule the player already had:
+  - "The Letters header says 0 of 5 when Maren hands over four" (newcomer). The same look showed the fifth row, « Maren keeps this one » (PIX-614). Rule: newcomer.md's Check says the header counts five.
+  - "Village projects: no full stop, two colons in one sentence" (french). french.md:40 already says a form the house style doesn't name is not a finding. Rule: french.md:40 names these forms as examples.
+- One drop came from a claim checked by `foes` after the moment: "the Bestiary says the slime splits, but none did" (french).
+  - The line shows only once the split was seen (codex_screen.gd:139-142, trick_brain.gd:345-346), and the halves fell before `foes` was read.
+  - Rule: SKILL.md:118. Something that "never happened" needs looks across the moment, not a state read after it.
+- One drop was taste in French: « (en vitrine) » beside « l'étagère ». Rule: french.md:37's "one place written two ways" covers the game's place names, not an idiom.
+- One drop came from a scene the player never looked at: "the opening shows no caption for 23 s" (newcomer).
+  - The climb is staged with no words, story.json opening 24.7 to 48.8 s: the third caption, at 16.5 s, holds 8.2 s over the cuts (cutscene.gd:100-102, PIX-575).
+  - Rule: newcomer.md says so, and how long it runs is Tom's.
+- Three were weak or unproven: the chest in the sea cave (no look of the E, with no looks left), the card touching a loot float, and the hint plate over the gate. No rule beyond the newcomer's looks kept back (below).
+- **A triage ruling against a page:** PIX-687 (the inn bed takes its price on one E) was filed as an S3 bug. newcomer.md:28 has said since 2026-12-04 that this is as built (world_interaction.gd:125-128, PIX-246). Sela's tent asks only because its E may be the one that closed her talk (:220-231, PIX-486). The French reader's page doesn't carry the line, and triage read only the finder's page.
+  - Rules:
+    - triage.md step 1 checks a finding against SKILL.md's Don't report and every player's page, not only its finder's;
+    - the bed's line moves to SKILL.md's Don't report.
+  - Settled since: under Tom's go-ahead the bed asks its price first (PIX-687, built in its own PR). SKILL.md's Don't report gives the one E as fixed in PIX-687.
+
+**Stuck or wasted looks:**
+- The newcomer ran out of looks on the sea cave's floor 2. Floor 3, the Tidecaller and the wake were read from state only.
+  - Four of its findings had no picture, and the chest's drop came from that.
+  - It took 74 looks and read 69, so five pictures were never read.
+  - Rule: newcomer.md says to keep 5 looks back for a fall's wake and the last finding's picture, and to read every look it takes.
+- A blind Esc after a missed E opened the pause menu (newcomer). menus.md:5 has the line, newcomer.md doesn't. Rule: SKILL.md:43 says to read `open` before an Esc sent after a talk or screen may have closed.
+- `i, s, s` in one command landed one row short (newcomer). SKILL.md:43 says I opens the pack with no wait of its own. Owner: the main session checks inventory_screen.gd and world.gd:259-263, then either adds the wait to SKILL.md:43 or makes it a tool line.
+- The must-hear talks: four players had no preset. The fighter found the Captain's with `--role warrior --level 10 --map cellars_hall --at 28,8 --flags "fight --foe hollow_captain --foe-left 0.33"`. The quake's talk is flow `morvax`: `--map morvax_forge --flags "--ready letter_morvax --talk-to mountain_morvax"`, then `e, e, e, wait:1.6`. Rule: SKILL.md:18 and the Focus prompt give a preset for every case in a point's as-built list, its exceptions too, or say it is left out.
+- `start` with `fight --foe duchess --foe-left 0.05` (a name, not a foe id) never returned, and `stop` hung too. The fighter killed its own daemon, Chrome and clients by pid (s15-duchess-try). SKILL.md:81 says a wrong foe id boots as a nameless Lv 1 foe. Rule: SKILL.md:81 adds that with `--foe-left` it hung, and to check a foe id against combat.json before `start`. Tool line.
+- A 0.05 s tap doesn't always turn the hero; 0.1 s does (fighter). Rule: SKILL.md:47.
+- Blackiron 48,30 (explorer.md:22) handed a level 10 hero over 10 cells from the goblin spears' camp (mines_3 at 38,30, Lv 6), and they hunted it. Rule: explorer.md:22 uses level 12 there.
+- The explorer found the avalanche open after starting in the Frostgate, and took it for the harness. It is the game: a gate stands open once the ground past it was seen (gates.gd:15-19). Rule: explorer.md's Check says so.
+- The menu tester found that `--at` moves the clock on (06:00 to 06:08 at overworld 40,35, replayed twice).
+  - The harness counts the walk from the spawn to `--at` as minutes, unless `--hour` is given (harness_steps/world.gd:50-53).
+  - This closes Rook's clock from 2026-12-17.
+  - Rule: SKILL.md's Don't report. Tool line: `--at` should reset the walk as `--hour` does.
+- The French reader's walk helper failed on Nell. Villagers wander, and Fenwick's `--talk-to` opened from two cells off. Tool line: a "walk to a villager" command.
+- The French reader didn't send five word faults it read only in `text`. Triage took two of them from its summary and confirmed both (the inn bed, the dawn card). Rule: french.md and SKILL.md:118. A word fault read from `text` or `hud` with no look is sent with its state and steps, and triage takes its picture (triage.md step 2).
+- Budget:
+  - All five spent their budget or near it: 69, 62, 68, 67, 69. The French reader spent it for the first time in three runs.
+  - Context peaked at 266K (explorer) to 366K (fighter).
+  - With all five at once in a fresh window, play took 20 to 29 minutes and no player hit a limit. SKILL.md:16's rule held.
+- Good habits:
+  - The fighter's st.py, until.py, brawl.py and duel.py timed modes and paces without looks, over 47 sessions.
+  - The explorer took four mid-walk looks for rows popping in, and cropped only to check what it already saw.
+  - The French reader logged every state to states.jsonl.
+  - The menu tester polled the ending's captions every 0.15 s.
+  - Every player stopped every session. No line showed in `errors` in any look or state.
+
+**Checklist items nobody reached:**
+- newcomer:
+  - not reached:
+    - chapter 3. It fell to the Tidecaller as a Lv 4 warrior, and read floor 3 and the wake from state only;
+    - the wayside moment (the fourth run);
+    - a wish heard twice;
+    - Hilda's buckler, Wren's pelts and Bram's second quest;
+    - the must-hear talks;
+  - reached at last:
+    - the furthest real play yet, chapter 2's last step;
+    - Odile with her question (asked since 2026-12-15);
+    - the third reed, the inn funded and Vex's first brew;
+    - all three floors of the sea cave;
+    - the Post opening in real play, about 1.5 minutes after Wenna's letter.
+- fighter:
+  - not reached: the legend's outline during the dissolve itself, a step on a talk's earlier line, and the quake's talk;
+  - reached at last, all asked since 2026-12-17:
+    - the mage's and the rogue's own runs (the dagger at Lv 4);
+    - a volley lane against a wall;
+    - a pack of shades;
+    - Reduce motion on the King's tiles and rain;
+    - also the paladin, cleric and necromancer.
+- explorer:
+  - not reached:
+    - a lightning flash over dead trees (no preset given);
+    - Fenwick's Keep his secret;
+    - the Mirefen's and Saltmere's other rims;
+    - the shafts' and cellars' stairs;
+    - the inn's, smithy's and hall's doors;
+  - reached at last:
+    - Fenwick's Tell Ulla;
+    - the shove, twice (held);
+    - the Deep's floor 5 to its end, and floor 6.
+- french:
+  - not reached:
+    - a legend's trophy on the shelf (the third run);
+    - Nell's talk;
+    - What's new in full (`text` cuts at 2000 characters);
+    - the must-hear talks;
+  - reached at last:
+    - the Night of Ash in real play to its end;
+    - What's new below v0.441;
+    - the bank;
+    - the Night of Bells' first beat;
+    - Odile's question;
+    - a fall and the inn's dream;
+    - seven far villagers.
+- menus:
+  - not reached:
+    - the must-hear talks;
+    - the chest's shut line and its tooltip (no preset reaches it);
+    - the key under the waypoints (nothing reaches it);
+    - Reduce motion and the Display rows;
+    - the Night of Ash past the well;
+    - the other Town wishes by picture;
+    - an owner's line other than the mayor's;
+  - reached at last:
+    - the saves screen's duplicate, copy, paste, delete and bring back;
+    - the Language reload from a plain launch;
+    - a rebind;
+    - the mayor's wish line;
+    - three Town wishes;
+    - the home's workbench and nook;
+    - the Night of Ash to the cap.
+
+**Fable on every page (no comparison):**
+
+| player | Fable, last run | Fable, 2026-12-22 (v0.466) |
+|---|---|---|
+| newcomer | 2026-12-18: 70 looks, 7 sent, 4 held | 69, 11, 4 (688 confirmed). Its drops are design doubts that belong in the verdicts, plus two guesses made after its looks ran out |
+| fighter | 2026-12-17: 65, 8, 7 | 62, 6, 3 (682 confirmed). One drop each from the preset, a page line and a focus line |
+| explorer | 2026-12-17: 59, 10, 7 | 68, 11, 9 (685, 686 confirmed). Its best run, and its two drops were taste and a design |
+| french | 2026-12-17: 44, 10, 8 | 67, 13, 10, plus 2 from its summary (683, 684, 687, 688 confirmed) |
+| menus | 2026-12-18: 66, 10, 5 | 69, 10, 7 |
+
+- **Verdict:** all five stay on Fable, and Opus stays the stand-in. 7 of 7 replays were confirmed, and no drop was a misread picture. Triage on Opus held one finding against a page line (PIX-687), so its rule changes. Its model stays.
+
+**Verdicts for Tom (from the summaries, not findings):**
+- Talks:
+  - Every player found the new rules as built: Esc or a step on the last line hears the talk out, Esc on an earlier line moves nothing on, Esc at a question is « not yet », and a ready hand-in still goes in.
+  - The Hollow Captain's stand-down takes E alone (fighter).
+  - Does a new player know that Esc on the last line takes the quest? Yes (newcomer). The « Quest accepted » plate shows at once, and Esc does what « E close » does.
+- Godot 4.7.2: no `errors` line in about 335 looks across five players. Nothing in play looked changed.
+- The legend's outline: clear by day and at 23:00. At night it is what makes Duchess readable from 6 cells. Under the hit flash only a sliver shows. Duchess has 687 HP at Lv 6, and her prize for a warrior was an INT staff.
+- Overload:
+  - Fair: 12 cells light against 9 overloaded, the roll unchanged, and one 1.5 s hold left a Lv 5 orc behind.
+  - Worn rows still print their weight, so the rows add up to 145 against 127 on the bar (menus).
+- The ring:
+  - In the open it reads well: three foes about 120° apart, one biting.
+  - At the tent it fails (PIX-682).
+  - A sword can't reach a waiter at 28 px, so shushing a loud one takes a step, which reshuffles the ring.
+  - A bowman stands 3 cells out and roars from there.
+- The Frost Wolf: icy blue-grey, apart from the Dire Wolf, and readable on snow.
+- Rims and snow:
+  - Mixed woods on all nine maps, with no pop-in.
+  - The Reach's north-rim snow edge reads natural, and both verges take it alike.
+  - The Mountain Road's ash-brown wood is very dense and even and reads as a carpet. It is staggered pines with a few round crowns, not in rows (judged here from explorer-fable/s17/look-002).
+- Stumps work as built. Jory's cry stays clear of his neighbours (explorer, french).
+- The map:
+  - From the Ashenreach with the Gate chosen, « Pixelheim » is dropped too, and the chosen ring, the goal diamond and the tag cover the village (menus, s17-map-reach/look-002).
+  - The board names « the Whispering Forest » (fighter) and « the Sunken Marsh » (menus, s22-bounty/look-003) where the map leaves them off.
+- The ending's closing captions: Come home stays whole 3.0, 2.8 and 3.0 s. Stay with them stays about 2.2 s each.
+- Newcomer, the route:
+  - The reed errand still leads between camps (the fifth run): patch 2 at 15,58 lies 5 cells from the wolves' fire.
+  - The wolves chase on the road at 16,57. In Saltmere, two gunners (Lv 5) and a crab chase a Lv 3 hero to the cave mouth.
+  - A Lv 4 warrior took the Tidecaller from 1577 to 640 HP on 2 potions, then fell.
+  - The three bucket trips, about 20 cells each way, drag a little.
+  - First fights are fair, and wins are noticed. Map travel to the Gate is free from anywhere.
+  - Design doubts it sent as findings:
+    - the opening's climb with no words (about 24 s);
+    - the Letters header « 0 of 5 » with four in the satchel;
+    - a giver's two chatter lines before the ask;
+    - the mayor's three lines before every ledger.
+- Fighter:
+  - A Lv 20 warrior beat the Hollow King alone in 35 s, standing still.
+  - A Lv 4 dagger rogue lost 48 of 55 HP in 10 s to three Lv 4 wolves.
+  - A Lv 10 paladin is empty after four skills, with no MP coming back.
+- Explorer:
+  - Fenwick's Tell Ulla pays 180 gold before Ulla is told anything.
+  - The Deep's floor 6 stair up names no place.
+  - The City's lamps light no ground.
+- Menus: Salvage on one E (should an epic piece ask?), and the Flawless Emerald's colour.
+- The inn bed: one E sleeps and pays, as built. Should it show its price first? (PIX-687, above.) Settled: it asks first.
+
+**Seen but not sent:**
+- Carried from 2026-12-18:
+  - The E cap over Pip while E opens the board. This is its third carry, and PIX-672 (Done) doesn't hold it. Owner: the main session replays it while folding this entry, or closes it. No further carry.
+  - The « it's raining gold! » line after the King's fall (third carry). Owner: fighter.md's route, with `--role warrior --level 20 --map vault_5 --at 44,9 --flags "fight --foe hollow_king --foe-left 0.03"`, then `hud` read every 0.5 s for 4 s after his fall.
+  - Rook's clock: closed. It was the `--at` walk (harness_steps/world.gd:50-53).
+  - Fenwick's shove: closed, held in PIX-689.
+  - Iva's tall reeds. Owner: the main session judges them from 2026-12-18 newcomer-fable/s09/look-002 while folding, or closes them. No further carry.
+  - The reed errand as a proposal for Tom. The 2026-12-18 owner line wasn't acted on, and Linear holds no such issue. Owner: the main session files it now (the fifth run to say so).
+- New:
+  - The avalanche open from the Frostgate side (explorer): closed by the code (gates.gd:15-19).
+  - The Mountain Road's wood (explorer): a verdict, above.
+  - The Greyhold north-west lawn's steps (explorer, crop): as built, judged by the replay.
+  - The Skills card's « 1,1x FOR en dégâts » (french, text only; fr.po:23148-23149). The triage note named it, but PIX-689's nook item leaves it out. Owner: the main session adds it there.
+  - « Terminée : 1 quête : La Course au fromage. » has two colons (french): closed, a form the house style doesn't name (french.md:40).
+  - « La remettre à Sela l'aubergiste » has no noun (french): closed. English « Hand it in to %s. » has the same pronoun (bearing.gd:183), so it is the line's writing, Tom's.
+  - The weight rows against the bar, « Pixelheim » dropped from the Ashenreach, and the board's places the map leaves off (menus): verdicts, above.
+  - « Saved just now » over three empty slots in a harness session (menus): a tool line.
+
+**Tool (lines for one play.py and harness ticket):**
+- A wrong `--foe` id with `--foe-left` hung `start` and `stop`.
+- `--at` without `--hour` counts the walk from the spawn as minutes (harness_steps/world.gd:50-53).
+- `inventory heavy chest` opens the nook chest (+60 gold): a gold find is never too heavy (spoils.gd:313-314), so no preset reaches the shut chest's line.
+- A harness session's pause menu says « Saved just now » over three empty slots.
+- `text` cuts at 2000 characters, so What's new can't be read whole.
+- `fight pack` can't show a pack taking fright (every member hunts).
+- `fight` in town puts Bram inside the ring.
+- A "walk to a villager" command (french, newcomer).
+- Maybe: `i, s, s` lands a row short (above).
+- Still open:
+  - a key that reads a talk to its end;
+  - `start` writes into a folder that already holds a session;
+  - `look --out` advances the counter;
+  - `--deed legend:<id>`, `--deed grudge` and `--deed house:improved` leave their fields unfilled;
+  - `--legend` grants no trophy;
+  - `--foe-distance` leaves the hero facing up;
+  - Quit to title in a `--story` session;
+  - `keys` carries no `errors` and can't type « é »;
+  - `start` has no deadline and doesn't name the port's holder;
+  - an unknown id still boots, and a one-id flag given twice is dropped without a word;
+  - no preset fields a mixed pack.
+
+**Rules to change** (the main session checks each against the code at its head as it folds it in):
+- SKILL.md:
+  - Tom's ruling on a talk's last line (:73, :147);
+  - three Focus checks (:18);
+  - read `open` before a blind Esc (:43);
+  - a 0.05 s tap (:47);
+  - a wrong foe id with `--foe-left` (:81);
+  - looks across a moment, and word faults with no look (:118);
+  - Don't report:
+    - a plate's reading time;
+    - a talk's writing;
+    - a talk left early;
+    - the inn bed, fixed in PIX-687;
+    - `--at` and the clock.
+- triage.md: check a finding against every page and Don't report.
+- lessons.md: this entry and its Lessons in force. 2026-12-17 moves to lessons-archive.md.
+- players/*.md: the lines and routes below.
+- .claude/workflows/pixelheim-playtest.js:
+  - the Focus prompt's three checks;
+  - the Triage prompt's page check.
+  - Models unchanged.
+- Linear:
+  - PIX-687: settled, the bed asks its price first;
+  - the reed errand is filed as a proposal;
+  - PIX-689's nook item gains the Skills card.
+
 ### 2026-12-18, v0.454.0 (the fourteenth run: a focus on v0.451 to v0.454, two players on Fable)
 
 **Players:** the newcomer and the menu tester, on Fable (claude-fable-5-2 in each transcript), with 70 looks each and no comparison. The fighter, the explorer and the French reader sat out, so their pages carry unchanged. The focus covered v0.451 to v0.454:
@@ -233,200 +532,6 @@ The newcomer saw it anyway: the dawn speaks of a letter the hero never handed ov
   - the Play prompt's resumed-folder line.
   - Models unchanged.
 
-### 2026-12-17, v0.450.0 (the thirteenth run: a focus on v0.444 to v0.450, three players on Fable)
-
-**Players:** the fighter, the explorer and the French reader, on Fable (claude-fable-5-2 in each transcript), with 70 looks each and no comparison. The newcomer and the menu tester sat out, so their pages carry unchanged. The focus covered v0.444 to v0.450:
-- fighter: PIX-646's three fights (the golem's rise, the gunner's volley, the Hollow King and his guards);
-- explorer: the Reach's woods (PIX-659, PIX-660), the City square's paving (v0.448) and the festival;
-- french: the villagers' voices (PIX-655), the projects board's « CETTE NUIT » (PIX-657), the legend's lair on the map (PIX-647) and the new notes.
-
-The Focus step made 29 corrections, each with a file:line. Claims wrong as given:
-- the festival's tents moved off the streets in v0.443, which the last run played and judged clean;
-- "only a golem pack's last golem rises": a slain golem stays down while any other foe hunting the hero (not a shooter or a boss) stands within 5 cells. A lone golem rises. Skeletons, hollow guards and bone knights still rise every time;
-- the gunner volleys from 1.5 to 4 cells, not "from two cells or more" (fighter.md:12);
-- the King's guards wait under his throne only while the stair is shut. `fight --foe hollow_king` moves him beside the hero, so only `--at 44,9` keeps him with his guards;
-- overworld 92,25 lies 3 cells from the wyvern camp ash_4. Overworld 3,26 is a fence post. Mirefen 52,3 is a marsh cell with trees placed by dice. Town 40,24 is the fountain (art.md says to look from there);
-- Pip and Nell need `--town-tier 2`. Bram's later quests need their openers.
-
-It missed three things:
-- the open tickets on its own points: PIX-661 and PIX-658 (below);
-- the rain's start is the earliest time, not an exact one;
-- the moment the golem's Bestiary line shows (the first rubble).
-
-The run played v0.450.0. PIX-658's fix (0b910b52, 15:24) and PIX-591 were merged while the players played, and shipped as v0.451.0 at 16:04. No player hit a limit. The Focus step, triage, its 6 replays and this step ran on the parent's model (claude-opus-5-5). Filing ran on Sonnet.
-
-**Findings:** 28 sent. 22 held, merged into 19 items. 6 dropped, all at the merge. Triage replayed 6 bugs, and all 6 were confirmed. One of them (PIX-667) was confirmed with a different cause than the player gave. Filed:
-- S3, confirmed by replay:
-  - PIX-663: rims, and the ground past a map's edge, are a ruled grid of one pine (explorer). Rock woods stand only within RIDGE_WOODS = 4 cells of a ridge (map_view.gd:316-319). All other walled rock keeps the crown tiles (kept_ground.gd:354-368).
-  - PIX-664: snow, ash and grass meet in straight-sided squares at the Frostgate and on the Reach's north rim (explorer). snows_on and snow_image return early for a SNOWFIELDS map (puny_terrain.gd:689-742).
-  - PIX-665: Esc « leave » on Barker Jory's first line opens the Ring Toss anyway (explorer). The hook never reads questing.heard_out (world_interaction.gd:564-567). The mayor's ledger hook (:573-576) is built the same way.
-  - PIX-666: a pack's level tag covers the gunner's reload clock and the orc's roar arm (fighter). The pack pass keeps its tag apart only from other tags (world_foes.gd:330-336, :385).
-  - PIX-667: the loud orc's flexing arm hides while it stands just under the hero, so nothing marks which orc to shush (fighter). The arm is not dropped when the roar ends: PIX-515's make-way rule hides it (trick_brain.gd:164-167).
-  - PIX-668: What's new v0.450.0 says « Blackiron » in French, where the place is « Fernoir » (french; fr.po:4395-4396).
-- S3, judged: PIX-662: on the world map, « Le Marais englouti » is written east of the village (french; atlas.gd:378-438).
-- S4: PIX-669 gathers 12 nits (explorer 1, fighter 5, french 6).
-
-| session | looks | sent | held | dropped |
-|---|---|---|---|---|
-| explorer (fable) | 59 | 10 | 4 (663, 664, 665 confirmed; 1 nit), from 7 findings | 3 |
-| fighter (fable) | 65 | 8 | 7 (666, 667 confirmed; 5 nits) | 1 |
-| french (fable) | 44 | 10 | 8 (668 confirmed; 662; 6 nits) | 2 |
-
-A merged finding counts for each player in it, so held plus dropped need not equal sent.
-
-**False alarms, and the rule that stops each:**
-- Two drops were open tickets that the focus pointed the players at. The Focus step never reads Linear.
-  - "Ridge wood between Blackiron and the Mirefen: lime squares behind pines stacked in columns" (explorer).
-    - PIX-661 was created at 12:27 UTC that day and In Progress from 13:18, before the run. It covers the lime rock squares, the short pine columns seen from Blackiron, and the burn line from mirefen 52,3.
-    - Explorer lines (2) and (3) sent the player to all three, and named 52,3 as "the original cell". About 6 looks (s03 to s05) restated the ticket.
-  - "The grudge's notice says its lair is marked on your map, but the map does not say which mark" (french).
-    - PIX-658 had been in the Backlog since 2026-12-15 and was being fixed during the run.
-    - French line (3) was about the legend's lair, beside the grudge's.
-  - Rule: the Focus step searches Linear's open Pixelheim issues on each point (In Progress and Backlog too), and writes into the line what an open one covers, with its id (SKILL.md:18 and the Focus prompt).
-- One drop was a page gap: "Orcs ignore a hero standing three cells away, behind their bedroll" (fighter).
-  - fighter.md:49 says "in sight" but not what blocks sight.
-  - Packs.blocks_sight counts a covered cell (a bedroll, a crate), a mountain, a wall or a roof (packs.gd:422-426).
-  - Rule: fighter.md:49 says so.
-- One drop was taste: "The three burnt farmsteads are the same ruin, fence and cart" (explorer).
-  - AshRuins.STEADS lays five steads by hand from one set of pieces, each in a layout of its own (ash_ruins.gd:44-65). Two of them (31,22 and 33,13) fit on one screen.
-  - Rule: explorer.md's Check says hand-laid pieces in a layout of their own each time are variety, a verdict for Tom, even on one screen. A tile or block repeated in a grid inside one screen is still a seam.
-- Two were judged:
-  - "Rivers stop at a blunt end" (explorer). The Ash river's ends tuck under the rim's rock as PIX-587 left them. Where the town river comes from is a design wish. Rule: explorer.md says so.
-  - "Pike's nameplate has a comma" (french). french.md:39 already says a form the house style doesn't name is not a finding. No new rule.
-- One ruling by triage was wrong, though it caused no drop. It called "two gunners on one cell" the `fight pack` preset's doing (a tool line, and in PIX-666's note).
-  - The preset spawns each packmate on its own cell (harness_steps/combat.gd:124-127, world_foes.gd:120). That is 43,29, 43,30 and 43,31, and 43,31 is open grass.
-  - So the gunner walked there itself, which is the held S4 "a pack's foes stand on top of each other".
-  - Rule: triage.md checks a tool line against the preset's code before blaming the preset. Owner: the main session corrects PIX-666's note.
-
-**Stuck or wasted looks:**
-- The explorer spent about 6 looks on PIX-661's ground (above). Three of its own cells boxed it in after one step: overworld 3,27, and blackiron 45,33 and 44,32, among dead trees. Rule: explorer.md says to look at the ridge from blackiron 48,30.
-- Greyhold's barricade (overworld 94,14-16) stays shut until the story's `ingot` step (gates.json `barricade`), so a harness hero can't walk in. Rule: explorer.md says to start with `--map greyhold`.
-- The dock hides what lies past a map's south edge. The camera looks past a south edge only as far as the dock covers (world_camera.gd:100, :125-131), by design. That is also where PIX-663's Greyhold grid shows. Rule: explorer.md says to look at a south rim from the map below it.
-- The explorer had no id for Fenwick. His quest is fenwick_locket (opensAfter ulla_turncoats), with the answers `spare` and `turn_in` (progression.json:1066-1110). Rule: explorer.md gives the preset.
-- `--prologue 2` showed the hounds' Next line, not the gate's (french).
-  - On the town map the gate step passes at once (world_stage.gd:146-148, questing.gd:615-617).
-  - The gate's line « the gate is just south » is read on the road: `--prologue 2 --map overworld --at 48,34`.
-  - Rule: french.md:7.
-- The harness rogue of level 8 fought with a bow (fighter).
-  - KITS dresses each role by its starting weapon's stat (harness_boot.gd:295-306; game_state.gd:69). The worn dagger scales on dexterity, so from level 5 a rogue carries the ranger's bow.
-  - SKILL.md:135 says every role wears the same kit.
-  - Rule: SKILL.md:135 and fighter.md:30. The rogue's dagger is only at level 4 or less.
-- The jetty preset (fighter.md:16) handed over at played 10.6 s with 2 g snatched and 5 HP lost. The fighter used level 8, where the Lv 4 smugglers hunt, and play runs while the maps are stitched. Rule: fighter.md:16 says so.
-- Budget:
-  - The fighter spent 65 of 70 looks; last run's spend-it line worked.
-  - The explorer stopped at 59 with floor 5 of the Deep left. The French reader stopped at 44 again, with three route items left. Its looks aren't its measure: about 150 sessions read from the state.
-  - Each player read about 45K tokens of rules before its first look (lessons.md alone is 58 KB). The players ended at 235K to 295K tokens of context. Moving 2026-12-14 to the archive cuts lessons.md by 40%.
-  - Every player also got the ponytail plugin's SubagentStart hook ("a lazy senior developer... the least new code"), a coding persona. Whether it shortened any run can't be told: thinking is redacted. Rule: the Play prompt says the persona is for code, not play.
-- Good habits:
-  - The fighter's duel.py played the King's long fights by keys, without looks, and timed every step with `played` and `foes[].mode`.
-  - The French reader wrote states to a file after zsh's echo mangled the JSON.
-  - Both helper logs keep the quotes round `--flags` now.
-  - Every player stopped every session. No console error showed in any look.
-
-**Checklist items nobody reached:**
-- fighter:
-  - not reached: the mage's and the rogue's own runs (the rogue's kit is a bow), a lane stopping short of a wall, a camp with shades, and Reduce motion on the King;
-  - reached at last: the ranger's own fights, frost_wolf and cutthroat, the board empty after a grudge kill and the Bone Abbot's raise (all after three runs), and a wild orc rally (after two).
-- explorer:
-  - not reached: Fenwick's other answer (no id), floor 5 of the Deep past two rooms;
-  - reached at last: Lantern Night, the Village's festival square by day, the Mirefen's west rim from inside, a river's whole bank (asked for the third time), Rook's other answer, floor 1 of the Deep (four rooms), and the clock on a Deep floor.
-- french:
-  - not reached: the turncoat bowman's Bestiary line (three runs; no preset fields a bowman among blades), a legend's trophy on the shelf (two runs), the Night of Ash in real play past the first bucket, and What's new below v0.441;
-  - reached at last: the Night's other steps (by preset), all ten legend notices, a trophy in the pack, and the Deep's stair question.
-- newcomer and menus: did not play. Their 2026-12-15 lists carry.
-
-**Fable on every page (no comparison):**
-
-| player | Fable, 2026-12-15 (v0.443) | Fable, 2026-12-17 (v0.450) |
-|---|---|---|
-| fighter | 45 looks, 6 sent, 5 held | 65, 8, 7 (666, 667 confirmed). It spent its budget. The arm's cause was the make-way rule, not the roar's end |
-| explorer | 62, 11, 7 | 59, 10, 7 findings in 4 items (663, 664, 665 confirmed). Its one focus drop was an open ticket |
-| french | 45, 11, 8 | 44, 10, 8 (668 confirmed; 662). Its one ticket drop was an open ticket too |
-
-- 22 of 28 held (79%, against 73% last run), and 6 of 6 replays were confirmed. No drop was a misread picture.
-- **Verdict:** all five stay on Fable, and Opus stays the stand-in.
-
-**Verdicts for Tom (from the summaries, not findings):**
-- Golem (fighter): works as built and fair.
-  - The heap is clear and one blow on it is enough. A mage's bolt from 3 cells also ends it.
-  - Nothing on screen says "hit it": only the Bestiary line, which shows from the first rubble (trick_brain.gd:335).
-  - In a wild pack, a wounded golem backed off 9 s and went home: hard to finish with a melee hero.
-- Gunner (fighter): readable and fair, but nearly harmless.
-  - The volley (0.6 of a bite) took 4 HP where a plain shot takes 6, and the pack holds fire for 1.7 s. Standing in the lane costs less than the plain shots. Is that wanted?
-  - The lane looks the same through the aim.
-  - In a pack, a ranger's arrow can't pick the gunner that is reloading.
-  - The Bestiary line says nothing about the reload.
-- Hollow King (fighter): his moves are fair and told, but the room's difficulty swings with level.
-  - At level 20 with the guards (1365 HP each), a hero standing still fell in 9 s. At level 23 the room was won at full health. Alone at level 20, the King fell in 67 s.
-  - On the red carpet, the red tiles show only by their orange rim.
-  - His intro is a two-line box that stays about 9 s.
-  - PIX-650 looks fixed.
-- Voices (french): one voice per villager holds. Pip's « T'as une MAISON ? » and Nell's « J'ai vérifié. » sound like children. The other 24 villagers say « vous ».
-- « CETTE NUIT » (french): clear, and it fits with Large text.
-- The legend's lair (french): it reads at once.
-  - The chosen relay wears a larger gold frame on the same page.
-  - The mark leaves the place's name off. That is by design: a name with no room is dropped (atlas.gd:380), and v0.451 keeps the chosen waypoint's name off framed lairs.
-- The notes (french): they read naturally. « Ne faites pas la queue ! » is a good pun.
-- The woods and the square (explorer):
-  - east of the Ash's rim: clean;
-  - west wood: better, not clean (PIX-661);
-  - the Mirefen's north edge: clean;
-  - the City's paving by day and night: clean;
-  - the festival tents: on grass.
-  - The stand-in pop stays Tom's.
-- The route (explorer):
-  - Rook's other answer pays 60 g and the Pearl, and his next line fits.
-  - Lantern Night shows one teal lamp and fireflies, and nothing else marks the night.
-  - At level 31 every shade, knight and mimic in the Deep fled.
-  - Floor 5's first room is laid out like floor 1's, and both floors are named « Eldritch finds ».
-
-**Seen but not sent:**
-- Closed from 2026-12-15:
-  - the clock on a Deep floor: it turns, 05:57 to 06:22 over 25 cells (explorer). The menu tester's five short holds walked too little;
-  - level 31 in the Deep, checked in play: every foe fled and hp never dropped.
-- Carried from 2026-12-15:
-  - The E cap over Pip while E opens the board: it is not among PIX-657's items, and PIX-657 is Done. Owner: the main session, one replay, into PIX-669.
-  - The « it's raining gold! » line staying about 4 s after the King's death. PIX-650 is Done, and nobody read the line this run. Owner: the main session replays `--level 20 --map vault_5 --at 44,9 --flags "fight --foe hollow_king --foe-left 0.03"` and reads `hud` for 4 s after the fall.
-  - From 2026-12-04, carried a third time: the pond, the crab's claws, the Next line in the sea cave's first room, « Petite Gelée », and Bram's « ! » after Quest markers are turned off. Owner: the main session judges each from its look this time, or closes it as stale. No fourth carry.
-- New:
-  - Rook's talk: the clock read 06:00 while it was open and 06:18 the frame it closed, with the hero standing still (explorer, no picture; it suspects the `--talk-to` preset). Owner: the main session replays s15's steps and reads `hour`, with no look.
-  - Fenwick walked onto the hero's cell as his talk closed, and the hero ended at 18,24, from 19,25 (explorer, no picture).
-    - Fenwick's home is 19,25 and he wanders (npcs.json:559-565). A villager is an AnimatableBody2D (npc.gd:2), which moves a body in its way.
-    - Owner: explorer.md, with two looks and two tries.
-  - The King's roar line at played 38.1 and his first rain at about 44.4 in a solo duel (fighter, no picture). Closed by the code:
-    - the act's move joins the queue last, after a 1 s breather (elite_brain.gd:88-95), behind the guard and the tiles;
-    - each move makes the others wait 1 s (:72-80).
-    - The focus's "1 s later" was the earliest time.
-  - The golem's line showed after a kill where it never rose (french). Closed by the code: the trick counts as seen at the first rubble (trick_brain.gd:335, world_foes.gd:151-154).
-
-**Tool (lines for one play.py and harness ticket):**
-- No preset fields a mixed pack (a turncoat bowman among blades), so the bowman's line can't be reached: the third run.
-- Triage's replay left one session open on 8805. The next `start` was refused, and its keys went to the old session. Add this to "`start` doesn't name the port's holder".
-- The ponytail hook reaches every workflow agent. Whether workflow players should run without it is Tom's call.
-- Still open:
-  - `--deed legend:<id>`, `--deed grudge` and `--deed house:improved` leave their fields unfilled;
-  - `--legend` grants no trophy;
-  - `inventory heavy chest` shows the old gold;
-  - `--foe-distance` leaves the hero facing up;
-  - Quit to title in a `--story` session;
-  - `keys` carries no `errors` and can't type « é »;
-  - `start` has no deadline;
-  - an unknown id still boots, and a one-id flag given twice is dropped without a word;
-  - no preset deals a wayside moment at a region's spot.
-
-**Rules to change** (the main session checks each against the code at b3dad868, v0.451.0, as it folds it in):
-- SKILL.md:
-  - the Focus step reads Linear's open issues (:18);
-  - the harness kit follows the role's stat (:135).
-- triage.md: check a tool line against the preset's code.
-- lessons.md: this entry. 2026-12-14 moves to lessons-archive.md.
-- players/fighter.md, explorer.md and french.md: the lines and routes below. newcomer.md and menus.md are unchanged.
-- pixelheim-godot/art.md: look at the square from 39,24, not the fountain's 40,24.
-- .claude/workflows/pixelheim-playtest.js:
-  - the Focus prompt reads Linear;
-  - the Play prompt's line on the coding persona.
-  - Models unchanged.
-
 ## Lessons in force
 
 - Don't report the day clock standing still while the hero does (PIX-246): folded into `SKILL.md`.
@@ -507,6 +612,12 @@ A merged finding counts for each player in it, so held plus dropped need not equ
 - All five stay on Fable (2026-12-17).
 - A run needs the account to itself, from the build to the lessons, in a fresh 5-hour window with no release in flight. A player that is resumed plays in a new subfolder (2026-12-18): folded into `SKILL.md` and `.claude/workflows/pixelheim-playtest.js`.
 - A focus traces a claim through the function's own early returns, puts `w, e` before a `talk` flow's keys, puts a point's whole as-built list into every line that carries it, and writes a ticket's ground by its fault (2026-12-18): folded into `SKILL.md` and `.claude/workflows/pixelheim-playtest.js`.
-- Inside a talk, send E alone. How long a caption stays whole is Tom's call. A place's card comes back after a fight. Esc on a talk's last line is Tom's to rule on (2026-12-18): folded into `SKILL.md`.
+- Inside a talk, send E alone. How long a caption stays whole is Tom's call. A place's card comes back after a fight. Esc on a talk's last line was Tom's to rule on (2026-12-18), and he ruled (v0.456, v0.459): folded into `SKILL.md`.
 - The newcomer looks right after a fall, walks to a place before calling a line wrong, and has the wayside, wish and Ashes-mayor presets. The menu tester has the trophy preset and the map's key and page turns, and reads `open` before Esc (2026-12-18): folded into `players/newcomer.md` and `players/menus.md`.
 - Both stay on Fable (2026-12-18).
+- Tom ruled on a talk's last line (v0.456, v0.459): Esc or a step there counts as heard, a question's Esc is « not yet », and a must-hear talk takes E alone (2026-12-22): folded into `SKILL.md`.
+- A focus carries a screen's as-built facts to every player it sends there, gives a preset for every case of a point, and names items by their catalog name (2026-12-22): folded into `SKILL.md` and `.claude/workflows/pixelheim-playtest.js`.
+- A plate holds its reading time, a talk's writing is Tom's, an inn bed's one E is fixed in PIX-687, `--at` moves the clock, read `open` before a blind Esc, a legend is never a `--foe`, and look across a moment that "never happened" (2026-12-22): folded into `SKILL.md`.
+- Triage checks a finding against every page and Don't report (2026-12-22): folded into `triage.md` and `.claude/workflows/pixelheim-playtest.js`.
+- The players' lines and routes, the newcomer's chapter 3 preset among them (2026-12-22): folded into `players/*.md`.
+- All five stay on Fable (2026-12-22).

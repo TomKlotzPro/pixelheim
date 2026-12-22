@@ -44,6 +44,11 @@ const LINE_GAP := 6.0
 var objective_label: Label
 ## Its "Next" tag, kept to size with its words (World.apply_video).
 var objective_tag: Label
+## How wide the Next line's tag and words may run on one line: the title's
+## margins (x 80 to 1200) less the plate's own (PIX-683: a long French step
+## in Large reading text was one line off both edges). Past it they wrap
+## (fit_line).
+const NEXT_WIDTH := 1096.0
 ## The nameplate over the signed door the hero walks up to (ShopSign).
 var nameplate: PanelContainer
 var nameplate_door := Vector2i(-1, -1)
@@ -139,6 +144,18 @@ func build() -> void:
 	lines.add_child(keeper)
 	hud.add_child(nameplate)
 	world.messages.build_plate(hud)
+	build_line(hud)
+	quill = Quill.new()
+	hud.add_child(quill)
+	root = hud
+	place()
+	get_tree().root.size_changed.connect(place)
+
+
+## The Next line (PIX-144): "Next" and the step on a dark plate, centred
+## over the dock whatever the step's length, its words wrapping past
+## NEXT_WIDTH (fit_line).
+func build_line(hud: CanvasLayer) -> void:
 	objective_box = PanelContainer.new()
 	objective_box.add_theme_stylebox_override("panel", UiStyle.plate())
 	objective_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -148,17 +165,14 @@ func build() -> void:
 	objective_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	objective_box.add_child(objective_row)
 	objective_tag = UiStyle.plate_tag("Next")
+	# On the first line of a step that wraps (PIX-683).
+	objective_tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	objective_row.add_child(objective_tag)
 	objective_label = UiStyle.plate_text("")
+	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective_row.add_child(objective_label)
-	# Centred over the dock whatever the step's length.
 	objective_box.resized.connect(func() -> void: objective_box.position.x = roundf((1280 - objective_box.size.x) / 2.0))
 	hud.add_child(objective_box)
-	quill = Quill.new()
-	hud.add_child(quill)
-	root = hud
-	place()
-	get_tree().root.size_changed.connect(place)
 
 
 ## The HUD's 1280x720 layout on the screen as it is (PIX-162): along the
@@ -586,7 +600,7 @@ func update_objective() -> void:
 	var text := next_line()
 	if text != objective_label.text:
 		objective_label.text = text
-		objective_box.reset_size()
+		fit_line()
 	# Where the dock says, so its menu opens clear of it (PIX-388).
 	objective_box.position.y = dock.words_top() if dock != null and dock.top() > 0 else 690.0 - 38
 	# A message stands over the objective line (in its place when the story
@@ -613,6 +627,31 @@ func update_objective() -> void:
 			_line_fade.kill()
 		_line_fade = objective_box.create_tween()
 		_line_fade.tween_property(objective_box, "modulate:a", target, 0.3 if target > 0.0 else 0.15)
+
+
+## The Next line laid out round its words (PIX-683): one line as wide as
+## they are up to NEXT_WIDTH; past it, wrapped at a message's width
+## (Messages.MESSAGE_WIDTH), so the two plates over the dock read alike;
+## its foot where one line's stands and the lines past the first rising
+## over it (HudDock.next_lift), so the dock's menu and a message stand over
+## it all.
+func fit_line() -> void:
+	var words := ceilf(objective_label.get_theme_font("font").get_string_size(objective_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, objective_label.get_theme_font_size("font_size")).x) + 2
+	# Less the tag and the row's gap.
+	var tag := objective_tag.get_minimum_size().x + 8
+	var width := words if words <= NEXT_WIDTH - tag else Messages.MESSAGE_WIDTH - tag
+	# A wrapping label measures its height at the width it has: give it the
+	# width, then its height there (set to the width, it is held to the
+	# height its words took at the old one, and keeps that as its least
+	# until asked again), then fit the plate round it.
+	objective_label.custom_minimum_size.x = width
+	objective_label.size = Vector2(width, 0)
+	objective_label.update_minimum_size()
+	objective_label.reset_size()
+	objective_box.size = Vector2.ZERO
+	objective_box.reset_size()
+	if dock != null:
+		dock.next_lift = maxf(0.0, objective_label.get_minimum_size().y - objective_label.get_line_height())
 
 
 ## The words after "Next" as they stand now: the Night of Ash's step, the
