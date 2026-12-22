@@ -524,7 +524,7 @@ static func stat_line(item: Dictionary, bonus: int, value: int, affixes := {}) -
 	if item.has("restoreHp"):
 		parts.append(Text.t("+%d HP") % GameState.upkeep.hp_restore(item))
 	if item.has("restoreMp"):
-		parts.append(Text.t("+%d MP") % item["restoreMp"])
+		parts.append("+%d %s" % [item["restoreMp"], Skills.resource_label(GameState.hero.role_id)])
 	if item.has("cures"):
 		parts.append(Text.t("cures %s") % Ailments.label(item["cures"]))
 	parts.append(Text.t("%d wt") % item["weight"])

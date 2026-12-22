@@ -5669,6 +5669,10 @@ msgid "No more yellow dither bands where a region meets a road: the ash fields' 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "No snowy wood west of Greyhold ends on a ruled rectangle and no straight seam runs across the snow below it, and the Reach's north-east rim grows a mixed wood instead of rows of one small pine"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "No teleporting over-encumbered. Lighten the pack."
 msgstr ""
 
@@ -9225,6 +9229,10 @@ msgid "Villagers name the village's works as their names are written: \"Have you
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Villagers wait instead of shoving the hero, the quest arrow stays over the reed patch until you reach it, Maren's tin talk ends on her ask for the relics, no boulder lands on Blackiron's rails, and many smaller fixes and French lines from the playtest"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Villagers, monsters and the wagon step at their own pace too, keep their stride through a turn and settle a moment when they stop"
 msgstr ""
 
@@ -9693,7 +9701,7 @@ msgid "(A breath fifty years long.) ...Then my watch is over. (He holds out Oska
 msgstr ""
 
 #: assets/data/combat.json
-msgid "(Captain Hale lies down on the stone between his knights, and is still.)"
+msgid "(Captain Hale lies down on the stone between his knights, and turns to dust.)"
 msgstr ""
 
 #: assets/data/combat.json
@@ -21117,10 +21125,6 @@ msgid "Every kill teaches. Families over faces."
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "Found in %s."
-msgstr ""
-
-#: scripts/codex_screen.gd
 msgid "Lv %d  HP %d  ATK %d  DEF %d  %d xp"
 msgstr ""
 
@@ -21134,6 +21138,10 @@ msgstr ""
 
 #: scripts/codex_screen.gd
 msgid "Page %d of %d"
+msgstr ""
+
+#: scripts/codex_screen.gd
+msgid "Roams %s."
 msgstr ""
 
 #: scripts/codex_screen.gd
@@ -21469,11 +21477,11 @@ msgid "%s (%s)"
 msgstr ""
 
 #: scripts/home_screen.gd
-msgid "%s: %s"
+msgid "%s into %s"
 msgstr ""
 
 #: scripts/home_screen.gd
-msgid "2x %s into %s"
+msgid "%s: %s"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -21502,10 +21510,6 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "It takes two."
-msgstr ""
-
-#: scripts/home_screen.gd
-msgid "Made %s."
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -21646,10 +21650,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "+%d HP"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "+%d MP"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -21970,6 +21970,10 @@ msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "Next"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "No notices on the bounty board now."
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -22741,6 +22745,10 @@ msgid "from the code"
 msgstr ""
 
 #: scripts/saves_screen.gd
+msgid "keep"
+msgstr ""
+
+#: scripts/saves_screen.gd
 msgid "paste"
 msgstr ""
 
@@ -22789,7 +22797,7 @@ msgid "A bigger house: its new rooms wait the next time you walk in, your improv
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "A lucky brew: 2x %s! %s"
+msgid "A lucky brew: %s! %s"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -22957,11 +22965,11 @@ msgid "Reforge"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Restores %d HP"
+msgid "Restores %d %s"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Restores %d MP"
+msgid "Restores %d HP"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -23077,10 +23085,6 @@ msgid "junk"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "keep"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "max"
 msgstr ""
 
@@ -23110,10 +23114,6 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "sold"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "tab"
 msgstr ""
 
 #: scripts/shop_sign.gd
@@ -23730,6 +23730,10 @@ msgstr ""
 
 #: scripts/state/posting.gd
 msgid "a recipe in your book: %s"
+msgstr ""
+
+#: scripts/state/questing.gd
+msgid "%s: %d/%d."
 msgstr ""
 
 #: scripts/state/questing.gd

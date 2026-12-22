@@ -251,13 +251,19 @@ func open_tin() -> String:
 		owner.progression.quests[quest["id"]] = {"progress": 0, "done": false}
 		owner.pack.add_item(quest["objective"]["itemId"])
 		given.append(quest["objective"]["itemId"])
-	var relics := Quests.by_id(Relics.quest_id())
-	if not owner.progression.quests.has(relics["id"]) and quest_open(relics):
-		owner.progression.quests[relics["id"]] = {"progress": 0, "done": false}
+	if tin_gives_relics():
+		owner.progression.quests[Relics.quest_id()] = {"progress": 0, "done": false}
 	owner.pack_changed()
 	owner.save_now()
 	# The satchel is the journal's main story (PIX-253 step 2): its key.
 	return Controls.say(Letters.taken_line(given))
+
+
+## Whether opening the tin gives Maren's own ask with the letters, the
+## relics home (PIX-689: her talk over it then says so, or the journal's
+## "Relics of the Five" came with no word of them).
+func tin_gives_relics() -> bool:
+	return not owner.progression.quests.has(Relics.quest_id()) and quest_open(Quests.by_id(Relics.quest_id()))
 
 
 ## Maren has told it all (PIX-253 step 8): her confession, at the shrine,
@@ -504,7 +510,7 @@ func progress_line(quest: Dictionary, have: int) -> String:
 	var count := int(quest["objective"]["count"])
 	if have >= count:
 		return Text.t("%s: ready to hand in to %s.") % [quest["name"], String(Npcs.by_id(quest["giver"], owner.settlement.settlers).get("name", quest["giver"]))]
-	return "%s: %d/%d." % [quest["name"], have, count]
+	return Text.t("%s: %d/%d.") % [quest["name"], have, count]
 
 
 ## Deliveries' progress as their items come and go: "Reeds: 2/3." in the

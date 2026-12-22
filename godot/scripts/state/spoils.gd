@@ -74,7 +74,7 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 			continue
 		if entry["progress"] < objective["count"]:
 			entry["progress"] += 1
-			log.append("%s: %d/%d." % [quest["name"], entry["progress"], objective["count"]])
+			log.append(Text.t("%s: %d/%d.") % [quest["name"], entry["progress"], objective["count"]])
 	owner.monster_slain.emit(fighter["id"])
 	if Town.house_tier(owner.household.owns_house(), int(owner.settlement.house.get("tier", 1))) >= 3:
 		var wins: int = owner.settlement.house.get("gardenWins", 0) + 1

@@ -214,10 +214,15 @@ func test_esc_keeps_the_hero_a_question_is_about() -> void:
 	esc.physical_keycode = KEY_ESCAPE
 	esc.pressed = true
 	assert_false(screen._command(esc).is_valid(), "asked nothing, Esc closes the screen")
+	assert_has(_footer_words(screen), "close")
 	screen._delete()
 	assert_true(screen._command(esc).is_valid(), "Esc answers the question, not the screen")
+	# PIX-689: and the footer says so.
+	assert_has(_footer_words(screen), "keep")
+	assert_does_not_have(_footer_words(screen), "close")
 	screen._command(esc).call()
 	assert_eq(screen.pending, "")
+	assert_has(_footer_words(screen), "close", "answered, Esc closes again")
 	screen._delete()
 	assert_eq(slots.summary(1)["kind"], SaveSlots.HERO, "asked again, not deleted")
 	# The pad's B too.
@@ -225,6 +230,11 @@ func test_esc_keeps_the_hero_a_question_is_about() -> void:
 	back.action = &"ui_cancel"
 	back.pressed = true
 	assert_true(screen._command(back).is_valid())
+
+
+## The words along the bottom.
+func _footer_words(screen: Screen) -> Array:
+	return (screen.get("footer") as Node).find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
 
 
 func test_a_deleted_hero_is_gone_once_another_takes_the_slot() -> void:

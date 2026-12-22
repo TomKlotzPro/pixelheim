@@ -91,9 +91,10 @@ var beside_image: Image
 ## snowfield (PunyTerrain.snows_at), else burnt rock where it reads them
 ## burnt (PIX-664: beside the Frostgate the Reach's burnt pad lay a flat lime
 ## lawn under its pines, and the Frostgate's snow stopped on its west line,
-## ruled down the screen); and the snow alone, for its crowns. What its
-## masks lay over the ridge, alone and beside a map (Seam.masks_alone,
-## masks_beside).
+## ruled down the screen); and the snow alone, for its crowns, with the
+## crowns of the maps beside as each tones its own (its region's, or under
+## the snow). What its masks lay over the ridge, alone and beside a map
+## (Seam.masks_alone, masks_beside).
 var ridge_image: Image
 var ridge_snow_image: Image
 ## The cells the forest crowns, on the map and past it as far as its pad's
@@ -136,6 +137,9 @@ const WATER_ROWS_A_SLICE := 1
 ## corner's two lower cells, open ground in its two upper) runs straight
 ## before it reads as a ruled line (_ruled_rims, PIX-680).
 const RULED_RIM := 5
+## How many cells past its half cell the far woods come in over a pad
+## (_wooded_past, PIX-685).
+const WOODED_IN := 2
 
 ## A drawing of a map (its id and variant) -> its KeptGround.
 static var _kept := {}
@@ -315,7 +319,8 @@ func _own(image: Image, burnt := {}, files: Image = null, ridge: Image = null) -
 
 ## Row `y` (from -Seam.MASK_MARGIN) of beside_image: the cells of the maps
 ## beside it toned as their files have them, their rock burnt as it reads it;
-## and of ridge_image, the ridge's cells toned as they lie.
+## of ridge_image, the ridge's cells toned as they lie; and of
+## ridge_snow_image, the crowns' tone over both.
 func _beside_row(y: int) -> void:
 	var m := Seam.MASK_MARGIN
 	for x in range(-m, _data.size.x + m):
@@ -333,7 +338,13 @@ func _beside_row(y: int) -> void:
 			continue
 		var map_id: String = there["map"]
 		var at: Vector2i = there["cell"]
-		beside_image.set_pixel(x + m, y + m, PunyTerrain.tone(MapData.tile_by_id(map_id, at), MapData.region_by_id(map_id, at), burnt_read.has(Vector2i(x, y)), map_id, at))
+		var region := MapData.region_by_id(map_id, at)
+		var tone := PunyTerrain.tone(MapData.tile_by_id(map_id, at), region, burnt_read.has(Vector2i(x, y)), map_id, at)
+		beside_image.set_pixel(x + m, y + m, tone)
+		# Its crowns as that map tones its own (PIX-685: the far woods' crowns
+		# over the Frostgate's snow in a pad drawn beside the Reach were green).
+		if PunyTerrain.REGION_TINTS.has(region) or PunyTerrain.snows_on(map_id, at):
+			ridge_snow_image.set_pixel(x + m, y + m, tone)
 
 
 static func _fingerprint_of(data: MapData, look: Dictionary, pad: int) -> int:
@@ -406,7 +417,7 @@ func _crowned_rows(from: int) -> void:
 			var burns := burnt.has(cell) if own else (burnt_read.has(cell) if _plane else burnt.has(_clamped(cell)))
 			if burns and _plane and not own:
 				burnt_past[cell] = true
-			var crowned_here := _walled_in(looked) and _crown_kept(looked) and not burns
+			var crowned_here := (_walled_in(looked) and _crown_kept(looked) or (_plane and not own and _wooded_past(cell))) and not burns
 			_crowned[_index(cell)] = 1 if crowned_here else 0
 			# The cells a crown is drawn on, its pad's last half too.
 			if crowned_here and x >= -_pad - 1 and y >= -_pad - 1 and x <= size.x + _pad and y <= size.y + _pad:
@@ -421,6 +432,32 @@ func _crown_kept(cell: Vector2i) -> bool:
 	for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 		deep = deep and _walled_in(cell + step if _plane else _clamped(cell + step))
 	return PunyTerrain.crown_kept(_origin + cell, deep)
+
+
+## Whether the forest crowns `cell` past the map's edges on the plane, a cell
+## of another map, as the far woods do (PIX-685): past every pad, where no
+## map is drawn, the ridge's tile stands woods on rock whatever map lies
+## there, so a pad over another map's open ground (the Frostgate's snow off
+## Greyhold's west lawn, and past the Reach's north edge) ended on a ruled
+## line, the tile's trees cut along it, a block of them in a rectangle. From
+## the pad's half cell past its last (the pad of the map nearest it) the woods
+## come in over it, a cell or two more by turns along that edge, never the
+## same three cells on end (WOODED_IN), and end on small trees in front
+## (MapView._edges). Read from the plane alone, so every map's pad over the
+## cell agrees; never over water. Drawn beside, that map takes it off
+## (Seam.stitch), and its trees, its stand-ins (MapView._decor_rims), hide.
+func _wooded_past(cell: Vector2i) -> bool:
+	var plane := _origin + cell
+	var there := ReachPlane.at(plane)
+	if there.is_empty() or there["map"] == _data.id or _tiles[_index(cell)] in PunyTerrain.WATERS:
+		return false
+	var by := ReachPlane.rect_of(ReachPlane.nearest(plane, there["map"]))
+	var off := Vector2i(maxi(0, maxi(by.position.x - plane.x, plane.x - by.end.x + 1)), maxi(0, maxi(by.position.y - plane.y, plane.y - by.end.y + 1)))
+	var along := plane.y if off.x >= off.y else plane.x
+	# By pairs along the edge, the second a cell further in (round to none):
+	# no three on end alike.
+	var deep := posmod(absi(hash(Vector2i(along >> 1, 685))) + along, WOODED_IN + 1)
+	return maxi(off.x, off.y) >= _pad + 1 - deep
 
 
 func _clamped(cell: Vector2i) -> Vector2i:
@@ -526,9 +563,20 @@ func _back_rim(x: int, y: int, up: int) -> bool:
 	return _tone(Vector2i(x - 1, y)) == tone and _tone(Vector2i(x, y - 1)) == tone and _tone(Vector2i(x - 1, y - 1)) == tone
 
 
-## The tint `cell` takes (PunyTerrain.tone), as tint_rows gives it.
+## The tint `cell` takes (PunyTerrain.tone), as tint_rows gives it; past the
+## map's edges on the plane as its masks lay it there: the map beside as its
+## file tones it (_beside_row), its rock burnt as this map reads it
+## (PIX-685: read with this map's regions, the Frostgate's rock under the
+## Reach's pad wasn't toned as its snow, so its ruled back rim stayed drawn,
+## a straight seam across the snow off Greyhold's west lawn).
 func _tone(cell: Vector2i) -> Color:
-	return PunyTerrain.tone(_tiles[_index(cell)], _data.regions.get(cell, ""), burnt.has(cell), _data.id, cell)
+	if not _plane or Rect2i(Vector2i.ZERO, _data.size).has_point(cell):
+		return PunyTerrain.tone(_tiles[_index(cell)], _data.regions.get(cell, ""), burnt.has(cell), _data.id, cell)
+	var there := ReachPlane.at(_origin + cell)
+	if there.is_empty():
+		return PunyTerrain.tone(_tiles[_index(cell)], "", burnt_read.has(cell), _data.id, cell)
+	var at: Vector2i = there["cell"]
+	return PunyTerrain.tone(_tiles[_index(cell)], MapData.region_by_id(there["map"], at), burnt_read.has(cell), there["map"], at)
 
 
 ## Where `data`'s wild patches may grow (Gathering.decks, read from the map

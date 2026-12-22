@@ -500,6 +500,17 @@ static func workings(map: MapData, bare: Dictionary) -> Dictionary:
 	return out
 
 
+## Every rail cell `map_id`'s workings lay, as a set: what the camps and the
+## field's blocking scatter keep off (a camp broke the line, PIX-308; a
+## boulder, PIX-689).
+static func rails_on(map_id: String) -> Dictionary:
+	var rails := {}
+	for working: Dictionary in WORKINGS.get(map_id, []):
+		for cell: Vector2i in rail_cells(working["rails"] as Array):
+			rails[cell] = true
+	return rails
+
+
 ## The cells of a rail line through `corners`, each step one cell, in order.
 static func rail_cells(corners: Array) -> Array[Vector2i]:
 	var line: Array[Vector2i] = []

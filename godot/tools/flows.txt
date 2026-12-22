@@ -384,13 +384,13 @@ die-tent | --map town --town-tier 0 die --wait 1.5 | map=town cell=\(43, 27\) ni
 # The saves screen (PIX-129).
 saves | saves | open=saves_screen | save screen
 # A hero's first word with Maren after the night is her tin (PIX-253):
-# in the Hamlet her house stands again and she says it short, two lines.
+# in the Hamlet her house stands again and she says it short, two lines, then asks for the relics (PIX-689).
 # The plate after it is one short line, five words and the journal's key,
 # in English and French (PIX-471: it was four lines over the village).
-talk | --map town talk --keys e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+\)\. | town story
+talk | --map town talk --keys e,e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+\)\. | town story
 # A conversation left with Esc, a real key press (PIX-131).
 # Esc on the last line counts as heard (PIX-676): Maren's letters are taken and the story moves on.
-leave | --map town talk --keys e,esc | open=none letters=4 next=ask_sela | town story
+leave | --map town talk --keys e,e,esc | open=none letters=4 next=ask_sela | town story
 # Nothing bought or taken by accident (PIX-486). E pressed on past the end
 # of Vex's talk (three lines, the quest taken) opens no counter and buys no
 # potion; after a pause it opens it with no row chosen, the next only
@@ -439,9 +439,9 @@ hand-in-plate | --map town --ready slime_trouble --talk-to innkeeper --keys e --
 # close looks again at once, not at the next half-second look).
 hand-in-next | --map town --ready slime_trouble --talk-to innkeeper --keys e --lang en | open=none plate=Quest complete nextsays=(?!Hand it in).+ | town story quest
 talk-left | --map town_alchemist talk --keys esc,wait,e | open=dialogue_box | rooms quest trade screen
-# In the Ashes she digs in front of her house: the tin, its five lines,
+# In the Ashes she digs in front of her house: the tin, its five lines and her ask for the relics,
 # and four letters in the pack; one handed to Old Wenna in Saltmere.
-tin | --map town --town-tier 0 talk --keys e,e,e,e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+\)\. | town story
+tin | --map town --town-tier 0 talk --keys e,e,e,e,e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+\)\. | town story
 letter | --map saltmere --ready letter_wenna --talk-to saltmere_wenna --keys e,e,e | open=none letters=0 delivered=1 | story quest
 # The courier's satchel (PIX-253 step 2): the journal's Letters page reads
 # the two delivered and keeps the rest sealed; a chapter's card as the
@@ -713,7 +713,7 @@ snow-line-past | --map overworld --at 68,9 | map=overworld cell=\(68, 9\) tone=n
 # PIX-661: bent round the ridge there, eighteen.
 ground-scorched | --map overworld --at 18,22 | map=overworld scorch=burnt8[0-9]{2},snags[2-4][0-9]{2},cinders[1-9][0-9]+,rails0,spoil0,standing0 | field
 ground-road-ash | --map mountain_road --at 17,8 | map=mountain_road scorch=burnt0,snags0,cinders[1-9][0-9]*,rails0,spoil0,standing0 tone=tone | field
-mines-worked | --map blackiron --at 20,16 | map=blackiron scorch=burnt545,snags1[0-9]{2},cinders[1-9][0-9]+,rails55,spoil[1-9][0-9]*,standing21 | field
+mines-worked | --map blackiron --at 20,16 | map=blackiron scorch=burnt545,snags1[0-9]{2},cinders[1-9][0-9]+,rails57,spoil[1-9][0-9]*,standing21 | field
 # Night falling while the hero watches the goblins' camp: nothing changes
 # on the screen - the goblins stay up, the wolves whose home is in view
 # wait - and the dead come out off it. From a few steps west of the camp
@@ -1292,7 +1292,7 @@ reed-none | --map overworld --town-tier 0 --seen maren_tin --delivered slime_tro
 # skeletons' now, level 3; the ghosts', level 6, deep in the west) and a
 # herb picked with E, the potion brewed and handed in.
 reed-cap | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 30,49 --keys w --lang en | cell=\(30, 49\) prompt=shown gather=The inn and the homes, on the projects board: 150g and Marsh Reed.- The Sunken Marsh \(0/3\) @patch | gathering quest hud field
-reed-e | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 30,49 --keys w,e --lang en | cell=\(30, 49\) prompt= floats=Marsh Reed patches=14,37;21,49;45,26;[0-9,;]+ gather=The inn and the homes, on the projects board: 150g and Marsh Reed.- The Sunken Marsh \(1/3\) @patch | gathering quest hud field
+reed-e | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 30,49 --keys w,e --lang en | cell=\(30, 49\) prompt= floats=Marsh Reed patches=14,37;21,49;45,26;[0-9,;]+ gather=The inn and the homes, on the projects board: 150g and Marsh Reed.- The Sunken Marsh \(1/3\) @patch( arrowed)? | gathering quest hud field
 newcomer | --map town --town-tier 0 --day 3 newcomer --lang en | map=town newcomer=slimes hp[1-9]\d*/42 reed 22,36 lv[1-3] hp[1-9]\d*/\d+ foes lv3 herb slime_trouble herbs_for_vex | gathering quest story combat field town
 # The treasure on the ground is picked as the hero steps on it (PIX-380).
 herb-patch | --map overworld --at 56,59 --walk u --wait 0.5 | cell=\(56, 58\) floats=.+ x3 logged=0 | gathering field
@@ -1764,3 +1764,12 @@ fit-trophies | --map town_house home --mode trophies overflow --lang fr | open=h
 # hanging under it where it wraps; in French with Large reading text it pages in its card.
 fit-workbench-recipe | --map town_house home --mode workbench large --keys s,s,s,s,s,s,s,s,s,s,s,s overflow --lang fr | open=home_screen overflow=0 | screen lang rooms
 fit-workbench-recipe-en | --map town_house home --mode workbench --keys s,s,s,s,s,s,s,s,s,s,s,s overflow --lang en | open=home_screen overflow=0 | screen lang rooms
+# The 2026-12-22 playtest's nits (PIX-689): up the Kings' Deep's stair, « The Old Kings'
+# Hoard » stands clear of the way out's plate; on the screen the quest arrow stands over the
+# reed patch to gather till the hero is beside it; facing the trophy shelf, the E cap.
+hoard-card-plate | --map vault_deep_40_1 --day 40 --hunted hollow_king --walk l --wait 0.6 --zoom play --lang en | map=vault_5 card=The Old Kings' Hoard hudclash=none | dungeon travel
+reed-arrow | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 30,52 --wait 0.5 --zoom play --lang en | gather=.*@patch arrowed | gathering quest hud field
+trophy-cap | --map town_house --house-tier 2 --at 11,3 --keys w | cell=\(11, 3\) prompt=shown | rooms
+# Fenwick paces round a hero standing on his home cell: the pace he skips makes his next a
+# diagonal round their feet, and he waits rather than shove them a cell up (PIX-689 review).
+fenwick-waits | --map greyhold --at 19,25 --level 20 --delivered ulla_turncoats --ready fenwick_locket --wait 20 | cell=\(19, 25\) | town story

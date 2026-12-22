@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.468.0",
+      "date": "2026-12-22",
+      "codename": "Small Mercies",
+      "notes": [
+        "No snowy wood west of Greyhold ends on a ruled rectangle and no straight seam runs across the snow below it, and the Reach's north-east rim grows a mixed wood instead of rows of one small pine",
+        "Villagers wait instead of shoving the hero, the quest arrow stays over the reed patch until you reach it, Maren's tin talk ends on her ask for the relics, no boulder lands on Blackiron's rails, and many smaller fixes and French lines from the playtest"
+      ]
+    },
+    {
       "version": "0.467.0",
       "date": "2026-12-22",
       "codename": "Ask First",

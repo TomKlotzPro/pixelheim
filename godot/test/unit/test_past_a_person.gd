@@ -119,3 +119,21 @@ func test_a_hero_walking_up_into_a_stump_steps_round_it() -> void:
 	assert_true(_hero.test_move(_hero.global_transform, Vector2.LEFT), "beside it, its foot in the way")
 	assert_eq(_hero._past_body(Vector2.LEFT), Vector2.ZERO, "walking straight at it from the side: stopped")
 
+
+## PIX-689: at Greyhold 19,25 Fenwick, pacing the cell beside a hero who
+## stood still, shoved them a cell aside: a villager's body is wider than a
+## cell. A step that would run into the hero's feet waits for the next pace.
+func test_a_villager_waits_rather_than_shove_the_hero() -> void:
+	var box := Npc.body_of(-20.0)
+	var low_in_cell := Vector2(19, 25) * MapView.TILE + Vector2(8, 13)
+	var middle := MapView.center(Vector2i(19, 25))
+	var south_east := MapView.center(Vector2i(20, 26))
+	assert_true(Npc.shoves(south_east, MapView.center(Vector2i(19, 26)), box, low_in_cell), "into the cell under a hero standing low in theirs")
+	assert_false(Npc.shoves(south_east, MapView.center(Vector2i(19, 26)), box, middle), "under one standing in the middle")
+	assert_true(Npc.shoves(south_east, MapView.center(Vector2i(20, 25)), box, middle + Vector2(1, 0)), "beside one a pixel off the middle, its way")
+	assert_false(Npc.shoves(south_east, MapView.center(Vector2i(21, 26)), box, low_in_cell), "two cells off")
+	# The review's: his pace home skipped (the hero on it), from the cell
+	# south of the hero to the one east, he cut the corner through their feet.
+	assert_false(Npc.shoves(MapView.center(Vector2i(20, 25)), MapView.center(Vector2i(20, 25)), box, middle), "where it ends alone is clear")
+	assert_true(Npc.shoves(MapView.center(Vector2i(19, 26)), MapView.center(Vector2i(20, 25)), box, middle), "the diagonal on its way is not")
+

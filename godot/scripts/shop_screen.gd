@@ -364,7 +364,7 @@ func _set_footer() -> void:
 		var verb: String = {"Buy": Text.t("buy"), "Sell": Text.t("sell"), "Forge": Text.t("forge"), "Salvage": Text.t("salvage"),
 			"Reforge": Text.t("reforge"), "Quench": Text.t("quench"), "Craft": Text.t("craft"), "Home": Text.t("buy")}[tabs[tab]]
 		var stack := not resting and not rows.is_empty() and rows[selected].has("stack")
-		line = "{key:move_left}/{key:move_right}  tab      " + ("" if rows.is_empty() else "{key:move_up}/{key:move_down}  choose      ") + ("" if resting or rows.is_empty() else "{key:interact}  " + verb + "      ") + ("Z  sell a stack      " if stack else "") + "Esc  close"
+		line = "{key:move_left}/{key:move_right}  tabs      " + ("" if rows.is_empty() else "{key:move_up}/{key:move_down}  choose      ") + ("" if resting or rows.is_empty() else "{key:interact}  " + verb + "      ") + ("Z  sell a stack      " if stack else "") + "Esc  close"
 	footer = UiStyle.refooted(self, footer, Layout.footer_for(about, line))
 
 
@@ -1048,10 +1048,17 @@ func _crafted(result: Dictionary, entry: Dictionary) -> void:
 		status.text = why if why != "" else "Not possible right now."
 		return
 	Sound.play("craft")
-	if result["count"] > 1:
-		status.text = Text.t("A lucky brew: 2x %s! %s") % [Catalog.item_name(entry["itemId"]), result["level_line"]]
-	else:
-		status.text = Text.t("Made %s. %s") % [Catalog.item_name(entry["itemId"]), result["level_line"]]
+	status.text = made_line(result, entry)
+
+
+## What a craft made, at the counter and the workbench alike (PIX-689: the
+## workbench said « Made 1 × Greater Health Potion. », the counter « Made
+## Antidote. »), with what the trade learnt.
+static func made_line(result: Dictionary, entry: Dictionary) -> String:
+	var name := Catalog.item_name(entry["itemId"])
+	if int(result["count"]) > 1:
+		return (Text.t("A lucky brew: %s! %s") % [Text.count(int(result["count"]), name), result["level_line"]]).strip_edges()
+	return (Text.t("Made %s. %s") % [name, result["level_line"]]).strip_edges()
 
 
 func _empty_note(tab_name: String) -> String:
@@ -1151,7 +1158,8 @@ static func _lines(item_id: String, instance := {}) -> Array[String]:
 	if item.has("restoreHp"):
 		lines.append(Text.t("Restores %d HP") % GameState.upkeep.hp_restore(item))
 	if item.has("restoreMp"):
-		lines.append(Text.t("Restores %d MP") % item["restoreMp"])
+		# The hero's own bar's name (PIX-689: a warrior's EN read MP).
+		lines.append(Text.t("Restores %d %s") % [item["restoreMp"], Skills.resource_label(GameState.hero.role_id)])
 	lines.append(Text.t("Weight %d") % item["weight"])
 	return lines
 

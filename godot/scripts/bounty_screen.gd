@@ -140,11 +140,13 @@ func _chosen() -> Dictionary:
 ## When a notice goes up: enough of the five relics won out in the Reach
 ## (PIX-170), or Pixelheim grown to a town (PIX-257: Grandmother Gulp); ""
 ## for one only the old mountain's floors posted, which left play: the
-## board says nothing of when, rather than send the hero to a floor.
+## board says nothing of when, rather than send the hero to a floor; nor
+## of the relics before Maren has asked for them (PIX-689: day one's
+## journal spoke of "the relics" no one had named).
 static func goes_up_when(entry: Dictionary) -> String:
 	if entry.has("postedTier"):
 		return Text.t("Pixelheim has grown into a town")
-	if not entry.has("postedRelics"):
+	if not entry.has("postedRelics") or not GameState.progression.quests.has(Relics.quest_id()):
 		return ""
 	var relics := int(entry["postedRelics"])
 	# Words a language can say its own way (PIX-196): the count, and is/are.

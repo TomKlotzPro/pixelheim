@@ -557,6 +557,32 @@ func test_every_region_name_lies_over_its_own_ground() -> void:
 	Text.apply("en")
 
 
+## PIX-689: from the Ashenreach at 48,27, French, « Pixelheim » (the
+## village's gate, a way) stood on the Sunken Marsh's ground west of the
+## village: by its door the gate's marks, the hero's and the chosen tag left
+## it no room. The tag of the waypoint on its door, « Porte de Pixelheim »,
+## says it already: the page leaves it to the tag. Charted, in English and
+## in French.
+func test_the_gates_tag_says_the_villages_name() -> void:
+	Atlas.walk_all(GameState.world.discovered)
+	for lang: String in ["en", "fr"]:
+		Text.apply(lang)
+		var world := StandIn.new()
+		world.map = MapData.load_by_id("overworld")
+		world.player_cell = Vector2i(48, 27)
+		add_child(world)
+		_worlds.append(world)
+		var screen := _open_on(world)
+		await wait_process_frames(1)
+		var painting := screen.painting
+		assert_eq(screen.destination_id(), "town_gate", "%s: the gate chosen first" % lang)
+		assert_does_not_have(painting.names(), "Pixelheim", "%s: the gate's tag says it" % lang)
+		assert_true(painting.said_by_tag({"text": "Pixelheim", "way": true, "at": Vector2(painting.destination_cell()) + Vector2(0.5, 0.5)}))
+		screen.close()
+		await wait_process_frames(1)
+	Text.apply("en")
+
+
 ## PIX-662's review: a way's name reads as its door's - « La Grotte de
 ## glace », swept across the Frostgate, lay at its foot by Gunnar's camp,
 ## 115 px from the observatory, « The Sea Cave » by Saltmere Hamlet. Every
@@ -632,7 +658,8 @@ func test_the_charted_reach_names_its_doors_and_regions() -> void:
 			var painting := screen.painting
 			var names := painting.names()
 			for label: Dictionary in Atlas.page_labels(painting._on_page(), GameState.world.discovered):
-				var crowded: bool = label["text"] in CROWDED.get(from, []) or not (label["way"] or label.has("within"))
+				# Or said by the chosen waypoint's tag (PIX-689).
+				var crowded: bool = label["text"] in CROWDED.get(from, []) or not (label["way"] or label.has("within")) or painting.said_by_tag(label)
 				if not crowded:
 					assert_has(names, label["text"], "%s, from %s" % [lang, from])
 			var wild := {}
