@@ -1072,6 +1072,20 @@ func field_reading() -> String:
 	return ""
 
 
+## The foes in the ring round the hero (Foes.ring_spot), and those it found
+## no room for round them, sent onto the hero's own place (PIX-682: the orcs
+## waiting their turn at the Ash Fields' tent): where the hero stood as the
+## ring was worked out, before a bite's shove that tick.
+func field_ring() -> String:
+	var spots: Array[Vector2] = []
+	for mob: Enemy in world.get_tree().get_nodes_in_group("mobs"):
+		var spot: Vector2 = world.foes.ring_spot(mob)
+		if spot != Vector2.INF:
+			spots.append(spot)
+	var on := spots.count(world.foes._ring_hero)
+	return "" if spots.is_empty() else "%d%s" % [spots.size(), " onhero%d" % on if on > 0 else ""]
+
+
 func field_rise() -> String:
 	if not flags.has("--rise"):
 		return ""

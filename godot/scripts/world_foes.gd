@@ -90,9 +90,11 @@ var tricks_shown := {}
 ## when the next may start.
 var _turn: Variant = null
 var _turn_free_at := -100.0
-## The ring round the hero (ring_spot): each hunter's spot, the physics
-## tick it was worked out on, and where the hero stood.
+## The ring round the hero (ring_spot): each hunter's spot and its place in
+## the ring (Packs.ring), the physics tick they were worked out on, and where
+## the hero stood.
 var _ring := {}
+var _places := {}
 var _ring_tick := -1
 var _ring_hero := Vector2.INF
 
@@ -648,7 +650,9 @@ func ring_spot(enemy: Node) -> Vector2:
 	if tick != _ring_tick:
 		_ring_tick = tick
 		var before := _ring
+		var placed := _places
 		_ring = {}
+		_places = {}
 		var hero: Vector2 = world.player.global_position
 		var reach := float(Packs.rules()["ring"]["reachTiles"]) * MapView.TILE
 		var hunters: Array[Node] = []
@@ -660,14 +664,19 @@ func ring_spot(enemy: Node) -> Vector2:
 				at.append(mob.global_position)
 				presses.append(not (mob as Enemy).waits_in_ring)
 		if hunters.size() > 1:
-			# PIX-463: the hero standing and the pack the same, last tick's spots.
+			# PIX-463: the hero standing and the pack the same, last tick's spots
+			# and places.
 			var last: Array[Vector2] = []
+			var was: Array[Vector2] = []
 			if hero == _ring_hero and before.size() == hunters.size() and hunters.all(func(mob: Node) -> bool: return before.has(mob)):
 				for mob in hunters:
 					last.append(before[mob])
-			var spots := Packs.spread(world.map, hero, Packs.ring(hero, at, presses), preload("res://scripts/player.gd").BODY_AT, last)
+					was.append(placed[mob])
+			var places := Packs.ring(hero, at, presses)
+			var spots := Packs.spread(world.map, hero, places, preload("res://scripts/player.gd").BODY_AT, last, was)
 			for index in hunters.size():
 				_ring[hunters[index]] = spots[index]
+				_places[hunters[index]] = places[index]
 		_ring_hero = hero
 	return _ring.get(enemy, Vector2.INF)
 

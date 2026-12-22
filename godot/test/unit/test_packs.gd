@@ -288,9 +288,12 @@ func test_a_pack_against_a_wall_keeps_its_spots() -> void:
 	# The harness's pack (fight pack --foe goblin_spear) as five, cell by cell.
 	var at: Array[Vector2] = [hero + Vector2(16, 0), hero + Vector2(16, 16), hero + Vector2(0, 32), hero + Vector2(32, 32), hero + Vector2(-16, 16)]
 	var last: Array[Vector2] = []
+	var was: Array[Vector2] = []
 	var jumps := 0
 	for tick in 300:
-		var spots := Packs.spread(map, hero, Packs.ring(hero, at), BODY_AT, last)
+		var ring := Packs.ring(hero, at)
+		var spots := Packs.spread(map, hero, ring, BODY_AT, last, was)
+		was = ring
 		for i in at.size():
 			if tick > 120 and spots[i].distance_to(last[i]) > 1.0:
 				jumps += 1
@@ -302,6 +305,64 @@ func test_a_pack_against_a_wall_keeps_its_spots() -> void:
 				at[i] = to
 		last = spots
 	assert_eq(jumps, 0, "every spot stays put")
+
+
+## PIX-682: the Ash Fields' orc camp (ash_1) under the rim: its pack's home
+## a pocket two cells across, the rim west and north, the tent and its
+## bedroll east, the camp's stash south, its fire and log past the rim's
+## corner. No spot at the ring's far was open from there: both waiting orcs
+## had the hero's own and stood on them, three heaped on one side. A hero in
+## it, the pack closing in from where it stood, an elite cleaver pressing in
+## too or not (PIX-669): each has a place round the hero, on open ground
+## their side of the rock and a cell apart, one pressing in short of halfway
+## to where the rest wait (PIX-644: it never roars), and once in, keeps it.
+func test_a_pack_spreads_round_a_hero_in_a_pocket() -> void:
+	var map := MapData.new()
+	for x in range(30, 45):
+		for y in range(4, 14):
+			map.grid[Vector2i(x, y)] = "mountain" if y < 8 or (y < 10 and x < 36) else "ash"
+	for cell: Vector2i in [Vector2i(38, 8), Vector2i(39, 8), Vector2i(38, 9), Vector2i(37, 10), Vector2i(35, 10), Vector2i(34, 10)]:
+		map.covered[cell] = true
+	var ring: Dictionary = Packs.rules()["ring"]
+	var halfway := (float(ring["near"]) + float(ring["far"])) / 2.0
+	var wrong: Array[String] = []
+	for presses: Array[bool] in [[] as Array[bool], [false, false, true] as Array[bool]]:
+		for hero: Vector2 in [Packs.middle(Vector2i(37, 8)), Packs.middle(Vector2i(37, 8)) + Vector2(2, -6), Packs.middle(Vector2i(37, 9)), Packs.middle(Vector2i(37, 9)) + Vector2(2, -3), Packs.middle(Vector2i(36, 9)) + Vector2(3, 0)]:
+			var body := hero + BODY_AT
+			assert_true(Packs.walks_straight(map, body, body), "%s: the hero stands on open ground" % hero)
+			# Where the pack stood (Packs.stands: home 36,8, then 37,8 and 36,9),
+			# one shoved off the hero.
+			var at: Array[Vector2] = [Packs.middle(Vector2i(36, 8)), Packs.middle(Vector2i(37, 8)) + Vector2(0, -2), Packs.middle(Vector2i(36, 9))]
+			for i in at.size():
+				if at[i].distance_to(hero) < 6.0:
+					at[i] = hero + Vector2(-4, 6)
+			var last: Array[Vector2] = []
+			var was: Array[Vector2] = []
+			for tick in 240:
+				var places := Packs.ring(hero, at, presses)
+				var spots := Packs.spread(map, hero, places, BODY_AT, last, was)
+				if tick == 0 and places.all(func(place: Vector2) -> bool: return Packs.walks_straight(map, body, place)):
+					wrong.append("%s: the ring has room" % hero)
+				for i in spots.size():
+					var where := "%s %s tick %d, %d" % [hero, presses, tick, i]
+					if spots[i] == hero or not Packs.walks_straight(map, body, spots[i]):
+						wrong.append("%s: on the hero or past the rock" % where)
+					if places[i].distance_to(hero) < halfway and spots[i].distance_to(hero) >= halfway:
+						wrong.append("%s: pressing in from halfway" % where)
+					if tick > 120 and spots[i].distance_to(last[i]) > 1.0:
+						wrong.append("%s: moved" % where)
+					for j in range(i + 1, spots.size()):
+						if spots[i].distance_to(spots[j]) < TILE:
+							wrong.append("%s and %d: within a cell" % [where, j])
+					# A step a tick toward it, no nearer than a foe stops, off the rock.
+					var to := at[i] + (spots[i] - at[i]).limit_length(1.5)
+					if to.distance_to(hero) < 14.0:
+						to = hero + (to - hero).normalized() * 14.0
+					if Packs.walks_straight(map, to, to):
+						at[i] = to
+				was = places
+				last = spots
+	assert_eq(wrong, [] as Array[String], "the pack round the hero in the pocket")
 
 
 ## Every cell a hero can appear on, per map: its spawn, its doors, where
