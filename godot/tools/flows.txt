@@ -310,6 +310,11 @@ trick-golem-pack | fight slay pack --foe golem --foe-left 0.5 --wait 4 | mobs=2 
 trick-volley | fight hurt --foe pirate_gunner --foe-distance 3 --foe-left 0.9 --wait 4 | tricks=volley:1 | combat
 trick-volley-still | fight hurt still --foe pirate_gunner --foe-distance 3 --foe-left 0.9 --wait 4 | tricks=volley:1 | combat
 trick-volley-felled | fight kill hurt pack --foe pirate_gunner --role ranger --level 6 --wait 0.5 | map=town mobs=0 tricks=volley:[1-9] | combat
+# A hero walked into the Ash Fields' orc camp (ash_1), its pocket under the
+# rim, the tent at their back: the three orcs each have a place round them,
+# none sent onto the hero's own (PIX-682: those waiting were, and the pack
+# heaped on one side).
+pack-pocket | --map overworld --role warrior --level 8 --at 32,11 --walk r,r,r,r,u,u,r,u --wait 2 | map=overworld cell=\(37, 8\) ring=3 | combat field
 # PIX-666, PIX-667: a tell that says « strike this one now » reads clear.
 # In a pack of gunners the pack's one tag, on its nearest, gives way to a
 # reloading gunner's clock (it hid all but the clock's rim); with the hero

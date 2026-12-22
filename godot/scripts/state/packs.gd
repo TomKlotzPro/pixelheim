@@ -179,14 +179,23 @@ static func ring(hero: Vector2, at: Array[Vector2], presses: Array[bool] = []) -
 ## spot starts at the hero's body, `body_at` off their feet: from their
 ## feet a foe's would reach into the wall they stand against.
 ##
-## PIX-463: given `last`, each foe's spot last tick (the hero standing and
-## the pack the same: Foes.ring_spot), a foe keeps its spot while its place
-## in the ring is as far off: each foe's step turned the ring a hair, a spot
-## by a wall went from open to shut and back, and its foe's spot flipped 30
-## degrees round every tick.
-static func spread(map: MapData, hero: Vector2, spots: Array[Vector2], body_at: Vector2, last: Array[Vector2] = []) -> Array[Vector2]:
+## PIX-682: in a pocket (the Ash Fields' orc camp: the rim west and north,
+## the tent east, its stash south) no spot at the ring's far was open, both
+## waiting orcs had the hero's own and stood on them, biting; with an elite
+## cleaver pressing in too (PIX-669), nor was a second at its near. With no
+## room round the hero at its distance, a waiting spot looks nearer in and
+## a pressing one further out, SQUEEZE at a time, between the two (a
+## pressing one short of halfway: it still never roars, PIX-644). The
+## nearest places first, so a waiting one squeezed in never takes the room
+## of one pressing in.
+##
+## PIX-463: given `last`, each foe's spot last tick, and `was`, its place in
+## the ring then (the hero standing and the pack the same: Foes.ring_spot),
+## a foe keeps its spot while its place is as far off: each foe's step
+## turned the ring a hair, a spot by a wall went from open to shut and back,
+## and its foe's spot flipped 30 degrees round every tick.
+static func spread(map: MapData, hero: Vector2, spots: Array[Vector2], body_at: Vector2, last: Array[Vector2] = [], was: Array[Vector2] = []) -> Array[Vector2]:
 	var out: Array[Vector2] = spots.duplicate()
-	var done: Array[bool] = []
 	var taken: Array[Vector2] = []
 	# A hero against a prop stands with a foot's corner, or their feet, over
 	# its shut cell (a blocker's foot leaves a strip open: way_out): swept
@@ -197,32 +206,44 @@ static func spread(map: MapData, hero: Vector2, spots: Array[Vector2], body_at: 
 	if not walks_straight(map, body, body):
 		var step := way_out(map, body)
 		body = body + step if step != Vector2.ZERO else middle(cell_of(body))
+	var rest: Array[int] = []
 	for i in spots.size():
 		# Within a pixel, not is_equal_approx's relative hair: far out on a big
 		# map float32 misses that now and then (the ring's radii, 11 and 28, are
 		# far apart).
-		var held := i < last.size() and absf(last[i].distance_to(hero) - spots[i].distance_to(hero)) < 1.0
-		if held:
+		if i < last.size() and last[i] != hero and absf(was[i].distance_to(hero) - spots[i].distance_to(hero)) < 1.0:
 			out[i] = last[i]
-		done.append(held or walks_straight(map, body, spots[i]))
-		if done[i]:
-			taken.append(out[i])
-	for i in spots.size():
-		if done[i]:
-			continue
+			taken.append(last[i])
+		else:
+			rest.append(i)
+	rest.sort_custom(func(a: int, b: int) -> bool: return spots[a].distance_squared_to(hero) < spots[b].distance_squared_to(hero))
+	var ring: Dictionary = rules()["ring"]
+	var near := float(ring["near"])
+	var halfway := (near + float(ring["far"])) / 2.0
+	for i in rest:
 		out[i] = hero
-		for turn: float in SPREAD_TURNS:
-			var spot := hero + (spots[i] - hero).rotated(deg_to_rad(turn))
-			if walks_straight(map, body, spot) and taken.all(func(other: Vector2) -> bool: return other.distance_to(spot) >= TILE):
-				out[i] = spot
-				taken.append(spot)
-				break
+		var place := spots[i].distance_to(hero)
+		var reach := place
+		while out[i] == hero and reach > 0.0:
+			for turn: float in SPREAD_TURNS:
+				var spot := hero + (spots[i] - hero).rotated(deg_to_rad(turn)) * (reach / place)
+				# The cheap tests first: most turns end in the wall.
+				if taken.all(func(other: Vector2) -> bool: return other.distance_to(spot) >= TILE) and walks_straight(map, spot, spot) and walks_straight(map, body, spot):
+					out[i] = spot
+					taken.append(spot)
+					break
+			reach += -SQUEEZE if place > halfway else SQUEEZE
+			if reach <= near or (reach >= halfway and place < halfway):
+				reach = 0.0
 	return out
 
 
-## How far round the hero a walled-off spot looks for an open one (spread),
-## nearest first.
-const SPREAD_TURNS: Array[float] = [30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 120.0, -120.0, 150.0, -150.0, 180.0]
+## How far round the hero a spot with no room looks for an open one
+## (spread), nearest first: its own first.
+const SPREAD_TURNS: Array[float] = [0.0, 15.0, -15.0, 30.0, -30.0, 45.0, -45.0, 60.0, -60.0, 75.0, -75.0, 90.0, -90.0, 105.0, -105.0, 120.0, -120.0, 135.0, -135.0, 150.0, -150.0, 165.0, -165.0, 180.0]
+## How much nearer a waiting spot, or further out a pressing one, each look
+## past its own distance goes (spread, PIX-682).
+const SQUEEZE := 4.0
 
 
 ## Whether a foe with this elite trick (combat.json's eliteMoves; {} for
