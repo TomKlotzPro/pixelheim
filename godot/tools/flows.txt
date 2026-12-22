@@ -1696,9 +1696,9 @@ fit-pack-large-en | --map town large inventory overflow --lang en | open=invento
 # of the screen, « À suivre » and the count cut. It wraps past the title's
 # margins, its foot kept, rising over the dock; the dock's menu opens over
 # all of it. One line at the normal size, and in English.
-fit-next-large | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang
-fit-next-large-en | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang en | nextsays=.*\(0/3\) overflow=0 | town lang
-fit-next | --map town --at 40,30 --seen maren_tin --taken slime_trouble overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang
+fit-next-large | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang screen
+fit-next-large-en | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang en | nextsays=.*\(0/3\) overflow=0 | town lang screen
+fit-next | --map town --at 40,30 --seen maren_tin --taken slime_trouble overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang screen
 fit-next-large-menu | --map town --at 40,30 --seen maren_tin --taken slime_trouble large dockmenu --lang fr | dockmenu=.* fits | town screen lang
 # The doll's numbers in the kit's look (PIX-626): a pack a good third past
 # what the hero can carry says so on its weight bar and under it, in either
