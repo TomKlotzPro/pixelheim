@@ -2625,6 +2625,10 @@ msgid "A pack shows one level tag in a fight, its highest, and the words over th
 msgstr "Un groupe d'ennemis n'affiche qu'une étiquette de niveau en combat, la plus haute, et les textes au-dessus du monde s'écartent des étiquettes au lieu de s'empiler sur le coup final"
 
 #: assets/data/changelog.json
+msgid "A pack spreads round a hero caught in a tight spot, as by the orcs' tent in the Ash Fields, instead of heaping on one side"
+msgstr "Une bande se répartit autour d'un héros coincé dans un endroit étroit, comme près de la tente des orcs dans les Champs de Cendres, au lieu de s'entasser d'un seul côté"
+
+#: assets/data/changelog.json
 msgid "A path is a permanent identity: an always-on passive theme and a SIGNATURE SKILL no tree can teach"
 msgstr "Une voie est une identité permanente : un thème passif toujours actif et une COMPÉTENCE SIGNATURE qu'aucun arbre ne peut enseigner"
 
@@ -2925,6 +2929,10 @@ msgid "An empty lot sits between the lower houses. For sale? Soon."
 msgstr "Un terrain vide attend entre les maisons du bas. À vendre ? Bientôt."
 
 #: assets/data/changelog.json
+msgid "An inn bed names its price before it takes your gold: « A night here costs 10 gold », Sleep or Not tonight, and Esc keeps the gold"
+msgstr "Un lit d'auberge annonce son prix avant de prendre votre or : « Une nuit ici coûte 10 or », Dormir ou Pas ce soir, et Échap garde l'or"
+
+#: assets/data/changelog.json
 msgid "Animals live round Pixelheim now, more with each age: hens and chicks pecking in the yards, sheep on the east meadow, pigs in their sty by the field, and cows and a bull along the river; they amble about by day and sleep where they stand at night"
 msgstr "Des animaux vivent désormais autour de Pixelheim, plus nombreux à chaque époque : poules et poussins qui picorent dans les cours, moutons sur le pré de l'est, cochons dans leur enclos près du champ, vaches et taureau le long de la rivière ; ils flânent le jour et dorment là où ils se trouvent la nuit"
 
@@ -2959,6 +2967,10 @@ msgstr "L'ascension est désormais une scène : bandes noires, lumière tourno
 #: assets/data/changelog.json
 msgid "Ash and Lanterns"
 msgstr "Cendres et lanternes"
+
+#: assets/data/changelog.json
+msgid "Ask First"
+msgstr "Demander d'abord"
 
 #: assets/data/changelog.json
 msgid "Ask by Name"
@@ -7803,6 +7815,10 @@ msgstr "Les mares des Marais de Fange sont d'une eau olive trouble avec nénupha
 #: assets/data/changelog.json
 msgid "The Mirefen's shallows beside the boardwalks look ankle-deep, light mud and reeds beside the dark pools, and the hero and the foes wade in them, a ring at each stride"
 msgstr "Les hauts-fonds le long des passerelles des Marais de Fange ont l'air peu profonds, boue claire et roseaux à côté des mares sombres, et le héros comme les ennemis y pataugent, un rond à chaque pas"
+
+#: assets/data/changelog.json
+msgid "The Next line wraps instead of running off the screen with large text, in French too, and E moves on from the dawn's « Day one » card as from every other card"
+msgstr "La ligne À suivre passe à la ligne au lieu de sortir de l'écran avec le texte agrandi, en français aussi, et E fait avancer la carte « Premier jour » de l'aube comme toutes les autres"
 
 #: assets/data/changelog.json
 msgid "The Night Burns"
