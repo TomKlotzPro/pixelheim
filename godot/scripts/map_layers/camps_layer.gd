@@ -197,10 +197,7 @@ static func camps_begun(map: MapData) -> Dictionary:
 	var out := {}
 	# Off a mining country's rails, laid after (AshLand.workings, PIX-308):
 	# a camp across them broke the line.
-	var rails := {}
-	for working: Dictionary in AshLand.WORKINGS.get(map.id, []):
-		for cell: Vector2i in AshLand.rail_cells(working["rails"] as Array):
-			rails[cell] = true
+	var rails := AshLand.rails_on(map.id)
 	# The map's packs' own squares, and where their foes stand (the same
 	# cells, but where a square is hemmed in).
 	var stood := {}

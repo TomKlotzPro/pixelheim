@@ -719,8 +719,14 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 		if hud.boss_bar != null:
 			hud.boss_bar.let_go()
 		# And a door's nameplate with its door (PIX-639: Home's stood over
-		# the house's back wall on the way in).
+		# the house's back wall on the way in), and a question asked there
+		# (PIX-689: Sela's « Press E again to sleep » followed into the town
+		# hall).
 		hud.drop_nameplate()
+		if messages != null:
+			messages.drop_question()
+		if interaction != null:
+			interaction.forget_asks()
 	for node: Node in stale:
 		# Drawn again, a map keeps who walks it: its foes (not among these),
 		# and the wagon the hero is seeing home (Stage.tend_escort), which

@@ -171,6 +171,9 @@ func test_a_drawn_blackiron_lays_its_workings_where_nothing_stands() -> void:
 		assert_false(view.bare.has(cell), "nothing where something stands at %s" % cell)
 		assert_false(view.solid_scatter.has(cell), "nor on the field's blocking scatter at %s" % cell)
 		assert_false(view.field.has(cell), "no decor grown over a working at %s" % cell)
+	# No boulder on the rails (PIX-689: one cut the line at 33,11).
+	for cell: Vector2i in AshLand.rails_on("blackiron"):
+		assert_false(view.solid_scatter.has(cell), "no boulder on the rails at %s" % cell)
 	assert_gt(view.snags.size(), 50, "dead trees on the burnt rock")
 	for cell: Vector2i in view.snags:
 		assert_true(view.kept.burnt.has(cell))

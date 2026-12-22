@@ -377,7 +377,7 @@ func update_card() -> void:
 	# Off a foe's label too (PIX-602), but only out of a fight: in one the
 	# foes run about, and the card would be moved about by them.
 	var on_label := world.foes != null and not world.foes.in_fight() and (_foe_labels() + _folk_marked()).any(func(label: Rect2) -> bool: return plate.intersects(label))
-	if on_label or (world.player != null and plate.intersects(hero_on_screen())):
+	if on_label or (world.player != null and plate.intersects(hero_on_screen())) or _door_plate().intersects(plate):
 		_stand_clear(_card)
 
 
@@ -397,7 +397,16 @@ func _card_clear_of() -> Array[Rect2]:
 		taken.append(hero_on_screen())
 	taken.append_array(_foe_labels())
 	taken.append_array(_folk_marked())
+	# A door's plate (PIX-689: « The Old Kings' Hoard » stood on the way
+	# out's « Up to the mountain road »).
+	if _door_plate().has_area():
+		taken.append(_door_plate())
 	return taken
+
+
+## Where the plate of the door the hero stands by is, or nothing.
+func _door_plate() -> Rect2:
+	return nameplate.get_global_rect() if nameplate != null and nameplate.visible and nameplate_door != Vector2i(-1, -1) else Rect2()
 
 
 ## The villagers wearing a mark, with it (Npc.marked), on the screen.
@@ -720,9 +729,15 @@ func on_saved(how: int) -> void:
 		quill.write(how == GameState.SLEPT)
 
 
+## Whether the arrow stands over something to gather on the screen
+## (update_arrow), not at the view's edge.
+var arrow_over := false
+
+
 ## The arrow at the view's edge (PIX-240): toward the bearing's spot on this
 ## map, or the door that starts the way to its map, while it's off screen;
-## gone once it's in view, with nowhere to head for, with the quest marks
+## gone once it's in view (but over something to gather, PIX-689), with
+## nowhere to head for, with the quest marks
 ## turned off, or where it would stand on the hero (PIX-462); on the first
 ## night, to its step's place (PIX-426). Gold while it leads the main story,
 ## cream for a side quest or a bounty (PIX-253 step 2).
@@ -744,15 +759,26 @@ func update_arrow() -> void:
 	var on_screen := Vector2.ZERO
 	if target != Vector2.INF:
 		on_screen = get_viewport().get_canvas_transform() * target
-	arrow.visible = target != Vector2.INF and not area.has_point(on_screen)
+	# Something to gather is a small tuft on the ground, its E cap only
+	# beside it (PIX-689: on screen, the reed patch read as nothing): the
+	# arrow stands over it, pointing down, till the hero is a cell from it.
+	var gathering: bool = String(bearing.get("gather", "")) != "" and bearing["map_id"] == world.map.id
+	var off: Vector2i = bearing.get("cell", Bearing.NOWHERE) - world.player_cell
+	arrow_over = target != Vector2.INF and area.has_point(on_screen) and gathering and maxi(absi(off.x), absi(off.y)) > 1
+	arrow.visible = target != Vector2.INF and (arrow_over or not area.has_point(on_screen))
 	if not arrow.visible:
 		return
-	var from := area.get_center()
-	var heading := (on_screen - from).normalized()
-	arrow.position = Arrow.edge_point(area, from, heading).round()
-	# Drawn for the nearest of eight ways, never turned (PIX-284): its pixels
-	# stay square, and where it stands on the edge says the rest.
-	arrow.way = Marks.way_of(heading)
+	if arrow_over:
+		var over := get_viewport().get_canvas_transform() * (target - Vector2(0, MapView.TILE))
+		arrow.position = Vector2(over.x, maxf(over.y, area.position.y + Marks.arrow_middle().y)).round()
+		arrow.way = Marks.way_of(Vector2.DOWN)
+	else:
+		var from := area.get_center()
+		var heading := (on_screen - from).normalized()
+		arrow.position = Arrow.edge_point(area, from, heading).round()
+		# Drawn for the nearest of eight ways, never turned (PIX-284): its
+		# pixels stay square, and where it stands on the edge says the rest.
+		arrow.way = Marks.way_of(heading)
 	# Never on the clock or its quill (PIX-614: it stood on the clock's plate).
 	for piece: Control in [clock_plate, quill]:
 		if piece != null and piece.is_visible_in_tree():

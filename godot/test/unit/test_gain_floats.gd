@@ -200,6 +200,36 @@ func test_kills_close_together_rise_as_one_float() -> void:
 	assert_eq(Gains.summary(fx.floated), "+20 gold · +48 XP", "the harness's record of it all")
 
 
+## PIX-689: a kill's « +2 XP », too late to join its coins' win, stood on
+## its « +3 gold ». A win that comes late rises clear of the wins rising.
+func test_a_late_win_keeps_off_a_win_rising_there() -> void:
+	var fx: WorldFx = add_child_autofree(WorldFx.new())
+	var gold := Gains.none()
+	gold["gold"] = 3
+	fx.show_gains(gold, Vector2(100, 50))
+	fx._rising[0]["joined"] = -100.0
+	var xp := Gains.none()
+	xp["xp"] = 2
+	fx.show_gains(xp, Vector2(100, 50), false)
+	assert_eq(fx.rising_now(), 2, "two wins")
+	for first: Rect2 in WorldFx._rows_drawn(fx._rising[0]):
+		for second: Rect2 in WorldFx._rows_drawn(fx._rising[1]):
+			assert_false(first.intersects(second), "%s clear of %s" % [second, first])
+
+
+## PIX-689: the blow that made the Hollow Captain stand down hung half
+## faded under his name through his talk, the world held. Foes.stood_down
+## lets the numbers go as the talk opens.
+func test_the_numbers_go_at_once_when_dropped() -> void:
+	var fx: WorldFx = add_child_autofree(WorldFx.new())
+	var foe: Node2D = add_child_autofree(Node2D.new())
+	fx.float_number(19, Vector2(100, 50), Color.WHITE, false, foe)
+	assert_eq(fx.shown().size(), 1, "the blow's number")
+	fx.drop_numbers()
+	await wait_process_frames(1)
+	assert_eq(fx.shown().size(), 0, "gone")
+
+
 ## XP first, then gold beside it: the XP's line gives way to the purse's.
 func test_xp_then_gold_comes_together_on_one_line() -> void:
 	var fx: WorldFx = add_child_autofree(WorldFx.new())

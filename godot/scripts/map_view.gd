@@ -1509,6 +1509,9 @@ func _solid_scatter(data: MapData, arrival: Vector2i) -> Dictionary:
 		for dy: int in range(-1, far + 1):
 			for dx: int in range(-1, far + 1):
 				kept[Vector2i(int(npc["x"]) + dx, int(npc["y"]) + dy)] = true
+	# And a mining country's rails, laid after it (PIX-689: a boulder stood
+	# on Blackiron's line, the rails broken round it).
+	kept.merge(AshLand.rails_on(data.id))
 	return Scatter.solid(data, kept, bare)
 
 

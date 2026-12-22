@@ -108,7 +108,7 @@ func test_the_codex_names_the_bonus_and_where_the_unmet_live() -> void:
 	codex.tab = 1
 	codex._show()
 	var first: String = Bestiary.monster_ids()[0]
-	assert_has(words.call(), "Found in %s." % ", ".join(Bestiary.where_found(first).slice(0, 2)), "the unmet %s's row" % first)
+	assert_has(words.call(), "Roams %s." % ", ".join(Bestiary.where_found(first).slice(0, 2)), "the unmet %s's row" % first)
 	codex.close()
 	GameState.hero = kept[0]
 	GameState.progression = kept[1]

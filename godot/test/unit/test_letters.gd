@@ -116,6 +116,14 @@ func test_maren_digs_in_front_of_her_house_while_it_is_ash() -> void:
 
 func test_the_tin_gives_four_letters_and_the_step_is_met() -> void:
 	assert_eq(Letters.tin_lines([]), Quests._data()["letters"]["tin"], "the dig, while her house is ash")
+	# PIX-689: the relics came with no word of them; her talk over the tin
+	# says her ask (WorldInteraction), and the board names no relic before.
+	assert_true(state.questing.tin_gives_relics(), "her ask comes with the tin")
+	var gated := Hunts.all().filter(func(entry: Dictionary) -> bool: return entry.has("postedRelics"))
+	assert_false(gated.is_empty())
+	var kept: Variant = GameState.progression
+	GameState.progression = state.progression
+	assert_eq(BountyScreen.goes_up_when(gated[0]), "", "no relic named before she asks")
 	var said: Array[String] = []
 	state.message.connect(func(text: String) -> void: said.append(text))
 	state.questing.finish_dialogue("elder")
@@ -128,6 +136,9 @@ func test_the_tin_gives_four_letters_and_the_step_is_met() -> void:
 	for quest: Dictionary in Letters.all():
 		assert_eq(state.progression.quests[quest["id"]], {"progress": 0, "done": false}, "%s taken" % quest["id"])
 	assert_true(state.progression.quests.has(Relics.quest_id()), "her ask comes with them: the relics home")
+	assert_false(state.questing.tin_gives_relics(), "given once")
+	assert_ne(BountyScreen.goes_up_when(gated[0]), "", "asked for, the relics say when")
+	GameState.progression = kept
 	assert_true(_met("relics_taken"), "and the five's errands open")
 	assert_eq(_next(), "ask_sela")
 	# It's found once: the next word with her is a word.

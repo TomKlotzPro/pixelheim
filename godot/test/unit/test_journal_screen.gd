@@ -328,6 +328,24 @@ func test_the_letters_tab_reads_a_letter_only_once_it_is_delivered() -> void:
 	assert_true(_says("Maren keeps this one. It has no address."))
 
 
+## PIX-689: the courier's book said « Stamped: 0 of 9 » over eight pages,
+## the ninth not reached: it counts the pages it lists.
+func test_the_book_counts_the_pages_it_lists() -> void:
+	var kept: Dictionary = GameState.world.discovered
+	GameState.world.discovered = {}
+	# The Post open: Wenna's letter delivered.
+	GameState.progression.quests["letter_wenna"] = {"progress": 1, "done": true}
+	var listed := Post.pages(GameState.post, {})
+	assert_lt(listed.size(), Post.book().size(), "some pages not reached")
+	_open("book")
+	await wait_process_frames(1)
+	var said: Array = screen.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text).filter(func(text: String) -> bool: return text.contains("Stamped:"))
+	GameState.world.discovered = kept
+	assert_eq(said.size(), 1)
+	var stamped := listed.filter(func(place: String) -> bool: return GameState.post.stamps.has(place)).size()
+	assert_string_ends_with(String(said[0]), "Stamped: %d of %d." % [stamped, listed.size()])
+
+
 func test_q_closes_it() -> void:
 	_open()
 	_key(KEY_Q)

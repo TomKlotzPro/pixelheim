@@ -98,6 +98,10 @@ func test_fixtures_answer_to_e() -> void:
 	assert_eq(state.household.house_interact(Vector2i.ZERO, "trophy_shelf"), {"panel": "trophies"})
 	assert_eq(state.household.house_interact(Vector2i.ZERO, "cauldron"), {"panel": "nook"})
 	assert_string_contains(state.household.house_interact(Vector2i.ZERO, "garden")["text"], "0/6")
+	# Each fixture the E cap stands over answers (PIX-689: the trophy shelf had no cap).
+	for tile: String in Household.FIXTURES:
+		if tile != "bed":
+			assert_false(state.household.house_interact(Vector2i.ZERO, tile).is_empty(), tile)
 	assert_eq(state.household.house_interact(Vector2i.ZERO, "wall"), {})
 	assert_eq(state.household.house_interact(Vector2i.ZERO, "floor"), {}, "the floor is only floor: nothing to place (PIX-628)")
 

@@ -623,6 +623,9 @@ func field_gather() -> String:
 	var screen := _map_screen()
 	if screen != null:
 		mark += " named" if String(lead["place"]) in screen.painting.names() else " unnamed"
+	# The arrow standing over it on the screen (PIX-689).
+	if world.hud.arrow != null and world.hud.arrow.visible and world.hud.arrow_over:
+		mark += " arrowed"
 	return "%s @%s" % [Bearing.line(lead), mark]
 
 
@@ -789,7 +792,9 @@ func field_hudclash() -> String:
 				continue
 			if pair.has("prompt") and not (pair.has("hero") or pair.has("float") or pair.has("next")):
 				continue
-			if pair.has("sign") and not pair.has("float"):
+			# And a title card (PIX-689: « The Old Kings' Hoard » stood on
+			# the way out's).
+			if pair.has("sign") and not (pair.has("float") or pair.has("card")):
 				continue
 			pair.sort()
 			var said := "%s/%s" % pair

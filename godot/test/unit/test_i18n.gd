@@ -245,6 +245,24 @@ func test_each_villager_keeps_one_voice_in_french() -> void:
 	assert_eq(mixed, [] as Array[String], "villagers who say both « tu » and « vous »")
 
 
+## PIX-684: the builders' shared second line said « on l'aura monté » of
+## Dorran's fountain. It names every project on the board (a cottage, the
+## fountain, the slate hall...), so it is said with nothing to agree.
+func test_the_builders_french_line_agrees_with_every_project() -> void:
+	Text.apply("fr")
+	# Each age's builders, its sites up once the age before is built.
+	var workers := {}
+	for tier in range(0, 6):
+		for worker: Dictionary in Town.site_workers(Town.projects_through(tier)):
+			workers[worker["id"]] = worker
+	assert_eq(workers.size(), 4, "Joss, Dorran, Pell and Ilka")
+	for worker: Dictionary in workers.values():
+		var line := String(worker["lines"][1])
+		assert_string_contains(line, "ce sera fait", String(worker["name"]))
+		assert_false(line.contains("monté"), String(worker["name"]))
+	Text.apply("en")
+
+
 func _lines_in(value: Variant, out: Array[String]) -> void:
 	if value is String:
 		out.append(value)

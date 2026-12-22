@@ -850,6 +850,7 @@ func stood_down(enemy: Node) -> void:
 		heard.call("")
 		return
 	GameState.dialogue_closed.connect(heard, CONNECT_ONE_SHOT)
+	world.fx.drop_numbers()
 	var box := preload("res://scripts/dialogue_box.gd").new()
 	box.npc = {"id": String(enemy.fighter["named"]), "name": String(enemy.fighter["name"]), "lines": lines}
 	# Nobody to ask again once they lie down (PIX-671: Esc on the Hollow

@@ -233,12 +233,12 @@ func test_the_counters_footer_is_the_questions_while_it_asks_how_many() -> void:
 	counter._select(counter.rows.find_custom(func(row: Dictionary) -> bool: return row.get("stack", "") == "forest_herb"))
 	var before := _says(counter.footer)
 	assert_has(before, "sell a stack", "Z on a stack")
-	assert_has(before, "tab")
+	assert_has(before, "tabs")
 	counter._ask(10)
 	var asking := _says(counter.footer)
 	for word: String in ["how many", "all", "sell", "keep"]:
 		assert_has(asking, word)
-	for word: String in ["tab", "choose", "sell a stack", "close"]:
+	for word: String in ["tabs", "choose", "sell a stack", "close"]:
 		assert_does_not_have(asking, word, "nothing the question doesn't take")
 	counter._cancel()
 	assert_has(_says(counter.footer), "close", "put down, the counter's keys again")
@@ -808,7 +808,7 @@ func test_the_counters_footer_names_only_live_keys() -> void:
 	var says := _says(smithy.footer)
 	assert_does_not_have(says, "choose")
 	assert_does_not_have(says, "salvage")
-	assert_has(says, "tab")
+	assert_has(says, "tabs")
 	assert_has(says, "close")
 
 

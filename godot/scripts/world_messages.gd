@@ -360,6 +360,8 @@ func fit() -> void:
 ## tag, and since when it shows.
 var _shown := {}
 var _message_now := ""
+## The last question asked (ask), for drop_question.
+var _question := ""
 var _message_tagged := false
 var _message_since := 0.0
 ## The Night of Ash's step as update() last saw it (_old_news).
@@ -403,6 +405,7 @@ func flash(text: String, holds := Callable()) -> void:
 ## back to wait its turn in full. Queued behind "Quest accepted" after
 ## Sela's talk, the price showed after the E that paid it.
 func ask(text: String) -> void:
+	_question = text
 	if text == _message_now:
 		return
 	if _message_now != "":
@@ -585,6 +588,12 @@ func make_way() -> void:
 	_message_now = ""
 	message_fade.kill()
 	message_box.modulate.a = 0.0
+
+
+## The question asked goes with the place it was asked in (PIX-689).
+func drop_question() -> void:
+	withdraw(_question)
+	_question = ""
 
 
 ## Words the hero has just proved wrong leave the plate at once, or never

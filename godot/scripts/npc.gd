@@ -388,10 +388,24 @@ func _process(delta: float) -> void:
 	if not data["wander"]:
 		return
 	var next: Vector2i = home + Npcs.pace_offset(data, offsets, _beat())
-	# Never step onto the hero; wait for the next pace instead.
-	if next == cell or next == world.player_cell:
+	# Never step onto the hero, nor brush past them; wait for the next pace instead.
+	if next == cell or next == world.player_cell or _would_shove(next):
 		return
 	_step_to(next)
+
+
+## Whether a step to `next` would sweep their body through the hero's feet
+## (PIX-689): the body is wider than a cell, and Fenwick, pacing the cell
+## beside a hero who stood still, shoved them a cell aside.
+func _would_shove(next: Vector2i) -> bool:
+	return world.player != null and shoves(_center(next), body_of(_crown), world.player.position)
+
+
+## Whether a body `box` stepping to `to` runs into the feet of a hero
+## standing at `hero`: a step is shorter than the body, so where it ends
+## is all it sweeps that it didn't cover already.
+static func shoves(to: Vector2, box: Rect2, hero: Vector2) -> bool:
+	return Rect2(to + box.position, box.size).grow(1.0).intersects(Rect2(hero + Player.BODY_AT - Player.BODY / 2.0, Player.BODY))
 
 
 ## No mark over them while a scene has them (PIX-509: Maren kept her "!"
@@ -513,7 +527,7 @@ func _walk_to_square() -> void:
 		tries.reverse()
 	for step in tries:
 		var next := cell + step
-		if world.map.is_walkable(next) and not world.map.covered.has(next) and not world.map.portals.has(next) and next != world.player_cell:
+		if world.map.is_walkable(next) and not world.map.covered.has(next) and not world.map.portals.has(next) and next != world.player_cell and not _would_shove(next):
 			_step_to(next)
 			return
 
