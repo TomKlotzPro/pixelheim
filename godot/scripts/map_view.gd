@@ -361,6 +361,9 @@ const SIDES := {Woods.SOUTH: Vector2i.DOWN, Woods.WEST: Vector2i.LEFT, Woods.EAS
 ## high.
 const CROWN_SHADOW := Vector2(1.0, 0.6)
 const SNAG_SHADOW := Vector2(8, 20)
+## How far below its cell's middle (and its stray) a dead tree of the Ash
+## is sorted: its picture's bottom lies 6 px below.
+const SNAG_FOOT := 5
 ## Each tile layer's rendering quadrant, this many cells a side (PIX-285).
 ## A rendering quadrant is one canvas item, and Godot lights a canvas item
 ## with only the first Lights.PER_ITEM lights that reach it: with quadrants
@@ -1023,12 +1026,17 @@ func _add_field_decor(cell: Vector2i) -> void:
 			var h := absi(hash(cell))
 			var sprite := Sprite2D.new()
 			sprite.texture = AshArt.texture("snag_%d" % snag)
-			sprite.position = center(cell) + Vector2((h >> 12) % 7 - 3, (h >> 16) % 5 - 2)
-			sprite.offset = Vector2(0, -AshArt.SNAG_HEIGHT / 2.0 + 6)
+			# Sorted by its foot, a pixel over its picture's bottom (still in its
+			# cell), as the woods are by theirs: sorted 6 px higher, the small
+			# trees in front of a wood's last row, dropped into its row, sorted
+			# after it and hid its top (PIX-691, the snowy woods come down to
+			# the snow's edge on the Reach's burnt rock).
+			sprite.position = center(cell) + Vector2((h >> 12) % 7 - 3, (h >> 16) % 5 - 2 + SNAG_FOOT)
+			sprite.offset = Vector2(0, -AshArt.SNAG_HEIGHT / 2.0 + 6 - SNAG_FOOT)
 			sprite.flip_h = (h >> 20) % 2 == 1
 			sprite.add_to_group("decor")
 			actors.add_child(sprite)
-			MapLayer.cast(self, sprite.position + Vector2(0, 6), SNAG_SHADOW.x, SNAG_SHADOW.y)
+			MapLayer.cast(self, sprite.position + Vector2(0, 6 - SNAG_FOOT), SNAG_SHADOW.x, SNAG_SHADOW.y)
 		return
 	if choice < 0:
 		return
@@ -1214,9 +1222,9 @@ func _decor_rims(cells: Array[Vector2i]) -> void:
 			look = Seam.RIDGE_LOOK
 		# Where a region tones its pines and its look is Shade's free trees
 		# (the mountain road's ash), the Medieval Age's in their place take
-		# its tone as his did (PIX-686).
+		# its tone as his did (PIX-686), a pine wood as his were (PIX-691).
 		var toned := look == "" and kept.crowns_toned
-		look = Woods.over_crowns(look)
+		look = Woods.over_crowns(look, toned)
 		var under := NORTH.filter(func(step: Vector2i) -> bool: return _snag_at(cell + step, origin))
 		var right_under := under.any(func(step: Vector2i) -> bool: return step.y == -1)
 		var grown := AshLand.BOULDER if map_id != data.id and _field_by_id(map_id, there) == AshLand.BOULDER else -1

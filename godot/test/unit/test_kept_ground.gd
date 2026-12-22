@@ -140,6 +140,35 @@ func test_a_pad_draws_the_back_rim_as_the_map_under_it() -> void:
 	assert_eq(runs, [] as Array[String], "no ruled rim a pad draws and the map under it doesn't")
 
 
+## PIX-685 (pinned by PIX-691): a pad's crowns over a map beside take that
+## map's tone (_beside_row into ridge_snow_image): drawn beside the Reach,
+## the far woods' crown tops over the Frostgate's snow stood green. The
+## Reach's crowns over the Frostgate are its snow (the pass road's stone);
+## over Greyhold's green, which tones none, nothing.
+func test_a_pads_crowns_over_a_map_beside_take_its_tone() -> void:
+	var map := MapData.load_by_id("overworld")
+	var kept := KeptGround.of(map, map.grid, MapView.EDGE_PAD)
+	var m := Seam.MASK_MARGIN
+	var snowy := 0
+	for x in range(40, map.size.x):
+		for y in range(-m, 0):
+			var road := MapData.tile_by_id("frostgate", Vector2i(x, y) - ReachPlane.origin("frostgate")) == "path"
+			var want := Color(PunyTerrain.TINTS["stone" if road else "snow"], PunyTerrain.KIND_TONE)
+			# Kept in eight bits a channel.
+			var tone := kept.ridge_snow_image.get_pixel(x + m, y + m)
+			assert_almost_eq(Vector4(tone.r, tone.g, tone.b, tone.a), Vector4(want.r, want.g, want.b, want.a), Vector4.ONE / 255.0, "over the Frostgate's %s its snow" % Vector2i(x, y))
+			snowy += int(not road)
+	assert_gt(snowy, 300, "the Reach's pad over the Frostgate's snow")
+	var greyhold := ReachPlane.origin("greyhold") - ReachPlane.origin("overworld")
+	var plain := 0
+	for y in range(greyhold.y + 20, greyhold.y + 30):
+		for x in range(map.size.x, map.size.x + m):
+			if ReachPlane.at(Vector2i(x, y)).get("map", "") == "greyhold" and not PunyTerrain.snows_on("greyhold", Vector2i(x, y) - greyhold):
+				assert_eq(kept.ridge_snow_image.get_pixel(x + m, y + m).a, 0.0, "over Greyhold's %s no tone" % Vector2i(x, y))
+				plain += 1
+	assert_gt(plain, 30, "the Reach's pad over Greyhold's green")
+
+
 func test_coming_back_takes_it_from_what_was_kept() -> void:
 	var first := MapData.load_by_id("deepwood")
 	var kept := KeptGround.of(first, first.grid, MapView.EDGE_PAD)

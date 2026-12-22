@@ -133,6 +133,8 @@ class Burning:
 	## plane, 0 off it), and where the map's cell (0, 0) lies in the plane.
 	var across := 0
 	var _origin := Vector2i.ZERO
+	## The plane's cells the snow off the snowfields may lie on (_snowed).
+	var _snow := Rect2i()
 	## The cells past the edges looked up so far: cell -> [tile, region].
 	var _across := {}
 	## The rock round each ridge between this map and another (ReachPlane
@@ -152,6 +154,7 @@ class Burning:
 		if ReachPlane.holds(map_id):
 			across = AshLand.ACROSS
 			_origin = ReachPlane.origin(map_id)
+			_snow = PunyTerrain.snow_mask()["rect"]
 			for gap: Dictionary in ReachPlane.gaps():
 				if map_id in gap["maps"]:
 					var rect: Rect2i = gap["rect"]
@@ -192,6 +195,14 @@ class Burning:
 				_across[cell] = [MapData.tile_by_id(there["map"], there["cell"]), MapData.region_by_id(there["map"], there["cell"])]
 		return _across[cell]
 
+	## Whether the snow off a snowfield lies on `cell` (on the plane): no fire
+	## went there, a map's rock as the ridge's (_past; PIX-691: the Reach's
+	## rock under the Frostgate's snow burnt to its line, and the Frostgate's
+	## snowy woods ended on it, ruled ten cells over plain snow west of
+	## Greyhold).
+	func _snowed(cell: Vector2i) -> bool:
+		return across > 0 and _snow.has_point(_origin + cell) and PunyTerrain.snows_at(_origin + cell)
+
 	## Rows [from, to) (the first -across, the last _size.y + across - 1):
 	## each rock cell beside open ground takes its burn, burnt when at least
 	## as many of the open cells beside it burn as don't.
@@ -203,7 +214,7 @@ class Burning:
 				# read straight from the grid: most cells, and a call apiece
 				# tripled what a map's burn took.
 				var inside := _inside(cell)
-				if (_grid.get(cell, "") if inside else _tile(cell)) != "mountain" or PunyTerrain.REGION_TINTS.has(_regions.get(cell, "") if inside else _region(cell)):
+				if (_grid.get(cell, "") if inside else _tile(cell)) != "mountain" or PunyTerrain.REGION_TINTS.has(_regions.get(cell, "") if inside else _region(cell)) or _snowed(cell):
 					continue
 				var hot := 0
 				var cold := 0
@@ -250,7 +261,7 @@ class Burning:
 					if _burn[next] != hot:
 						_edge[next if hot else cell] = true
 					continue
-				if (_grid.get(next, "") if inside else _tile(next)) != "mountain" or PunyTerrain.REGION_TINTS.has(_regions.get(next, "") if inside else _region(next)):
+				if (_grid.get(next, "") if inside else _tile(next)) != "mountain" or PunyTerrain.REGION_TINTS.has(_regions.get(next, "") if inside else _region(next)) or _snowed(next):
 					continue
 				_burn[next] = hot
 				_queue.append(next)

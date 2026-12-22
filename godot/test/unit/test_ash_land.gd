@@ -395,6 +395,27 @@ func test_the_burn_crosses_a_line_of_the_plane() -> void:
 	assert_eq(AshLand.Burning.new(road.grid, road.size, road.regions, "mountain_road").across, 0)
 
 
+## PIX-691: no fire went under the snow off a snowfield, a map's rock as the
+## ridge's (PIX-664). The Reach's rock under the Frostgate's snow burnt up to
+## its line, and the Frostgate's snowy woods ended on that line, ruled up to
+## ten cells over plain snow (west of Greyhold at 80-89, row 0). Every map
+## of the plane reads no rock under it burnt, its own nor across its lines.
+func test_no_rock_burns_under_the_snow() -> void:
+	for map_id: String in ReachPlane.maps():
+		var map := MapData.load_by_id(map_id)
+		var burning := AshLand.Burning.new(map.grid, map.size, map.regions, map_id)
+		burning.rows(-burning.across, map.size.y + burning.across)
+		while not burning.spread(4096):
+			pass
+		burning.bend()
+		burning.fray()
+		var snowed: Array[Vector2i] = []
+		for cell: Vector2i in burning.out.merged(burning.past):
+			if PunyTerrain.snows_at(ReachPlane.origin(map_id) + cell):
+				snowed.append(ReachPlane.origin(map_id) + cell)
+		assert_eq(snowed, [] as Array[Vector2i], "%s: no rock under the snow burns" % map_id)
+
+
 ## Every radius a ring has as it grows or with Aske's third (a sea-glass lamp's
 ## 8 the widest), round every lamp on open ash: a plain disc's sides run 5.
 func test_a_healed_ring_meets_the_ash_on_no_straight_line() -> void:

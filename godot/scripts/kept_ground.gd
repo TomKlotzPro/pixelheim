@@ -444,12 +444,15 @@ func _crown_kept(cell: Vector2i) -> bool:
 ## come in over it, a cell or two more by turns along that edge, never the
 ## same three cells on end (WOODED_IN), and end on small trees in front
 ## (MapView._edges). Read from the plane alone, so every map's pad over the
-## cell agrees; never over water. Drawn beside, that map takes it off
-## (Seam.stitch), and its trees, its stand-ins (MapView._decor_rims), hide.
+## cell agrees; never over water, nor over that map's rock, crowned as it
+## crowns it (PIX-691: its rim's lip crowned here and stood in for, which it
+## drawn leaves bare, and by the ridge between two maps crowned with nothing
+## stood on it). Drawn beside, that map takes it off (Seam.stitch), and its
+## trees, its stand-ins (MapView._decor_rims), hide.
 func _wooded_past(cell: Vector2i) -> bool:
 	var plane := _origin + cell
 	var there := ReachPlane.at(plane)
-	if there.is_empty() or there["map"] == _data.id or _tiles[_index(cell)] in PunyTerrain.WATERS:
+	if there.is_empty() or there["map"] == _data.id or _tiles[_index(cell)] in PunyTerrain.WATERS or _tiles[_index(cell)] == "mountain":
 		return false
 	var by := ReachPlane.rect_of(ReachPlane.nearest(plane, there["map"]))
 	var off := Vector2i(maxi(0, maxi(by.position.x - plane.x, plane.x - by.end.x + 1)), maxi(0, maxi(by.position.y - plane.y, plane.y - by.end.y + 1)))
