@@ -6801,6 +6801,10 @@ msgid "Sela's slime hunt names one place, the fields east of town, and her helme
 msgstr "La chasse aux gelées de Sela ne cite plus qu'un lieu, les champs à l'est de la ville, et son casque n'a plus qu'un nom"
 
 #: assets/data/changelog.json
+msgid "Sela's tent names its price like the inn's beds, the E cap stands over what E will take, the mountain road's rims grow a pine wood again, no foe is squeezed onto the hero in a tight spot, and the snowy woods west of Greyhold end ragged"
+msgstr "La tente de Sela annonce son prix comme les lits de l'auberge, la touche E s'affiche sur ce que E prendra, les rebords de la route de la montagne portent de nouveau un bois de pins, aucun monstre n'est plus poussé sur le héros dans un endroit étroit, et les bois enneigés à l'ouest de Greyhold finissent en lisière effrangée"
+
+#: assets/data/changelog.json
 msgid "Sell all your junk in one go, choose how many of a stack to sell, and buy back what you just sold at the price you got, until you leave the counter"
 msgstr "Vendez toute votre camelote d'un coup, choisissez combien d'une pile vendre, et rachetez ce que vous venez de vendre au prix obtenu, jusqu'à ce que vous quittiez le comptoir"
 
@@ -8407,6 +8411,10 @@ msgstr "L'écran de la carte se lit nettement : sa légende se place sous la c
 #: assets/data/changelog.json
 msgid "The map shows the world as it stands: every map you've found is a page, turned with left and right, its roads out and regions named, and the village drawn small inside its walls"
 msgstr "La carte montre le monde tel qu'il est : chaque carte trouvée est une page que l'on tourne avec gauche et droite, ses routes et ses régions nommées, et le village dessiné en petit dans ses murs"
+
+#: assets/data/changelog.json
+msgid "The marsh reed errand grows its reeds by the gate's road, out of sight of every camp, so a new hero no longer picks them among the wolves, and the quest arrow points only at a patch that grew today"
+msgstr "Les roseaux des marais poussent près de la route de la porte, hors de vue de tout campement, et un nouveau héros ne les cueille plus au milieu des loups ; la flèche de quête ne désigne qu'un massif poussé aujourd'hui"
 
 #: assets/data/changelog.json
 msgid "The menu and the whole world play new music from Leohpaz's RPG music bundle: the title, the town, the Reach, the forest, the marsh, the dungeons, the fights, the bosses, the victory and the story's themes"
