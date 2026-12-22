@@ -157,6 +157,8 @@ static func _ground_layers(view: MapView) -> Node2D:
 		view.ground_tint.set_shader_parameter("road_still", PackedVector2Array(wanders["still"].map(func(cell: Vector2i) -> Vector2: return Vector2(cell * TILE) + Vector2.ONE * TILE / 2.0)))
 		view.ground_tint.set_shader_parameter("road_stills", wanders["still"].size())
 	view.ground_tint.set_shader_parameter("river_swing", PunyTerrain.RIVER_SWING.get(view.data.id, 0.0))
+	# The snow's edge frayed only where its masks hold snow (PIX-681).
+	view.ground_tint.set_shader_parameter("snow_edge", view.kept.snowy)
 	view._toned.append(view.ground_tint)
 	# The water swells, glints and foams at the shore (PIX-223).
 	var water := _toning(view)

@@ -235,6 +235,11 @@ func test_the_snow_ends_on_no_ruled_line() -> void:
 ## column or down a staircase's diagonal (AshLand.LINES, as burnt and green
 ## rock); and along a side over a map's ground the snow comes a cell further
 ## or less than beside it at the most, so it stands no finger of white.
+## PIX-681: that read only the south side's own columns, and the corners,
+## where two walks lay the snow, stood a finger at the south-west (plane x 39
+## four cells down, two either side) and jumped four to two at the
+## south-east, down and across: so off every side, a line at a time along it
+## and past its ends.
 func test_snow_meets_the_ground_on_no_straight_line() -> void:
 	var field := ReachPlane.rect_of("frostgate")
 	var snowy := func(cell: Vector2i) -> bool: return field.has_point(cell) or PunyTerrain.snows_at(cell)
@@ -258,19 +263,109 @@ func test_snow_meets_the_ground_on_no_straight_line() -> void:
 				if run > AshLand.STRAIGHT:
 					runs.append("%s %s %s %d" % [cell, "snow" if white else "bare", sides, run])
 	assert_eq(runs, [] as Array[String], "snow meets the ground on no run straight past %d cells" % AshLand.STRAIGHT)
-	# The snow's reach along the Frostgate's south side, over the Reach.
+	# How far the snow comes off each side over a map's ground, a line at a
+	# time; over the ridge it rises off a map's ground by design.
 	var reaches: Array[int] = []
 	var steps: Array[String] = []
-	for x in range(field.position.x, field.end.x):
-		var reach := 0
-		while snowy.call(Vector2i(x, field.end.y + reach)):
-			reach += 1
-		if not reaches.is_empty() and absi(reach - reaches[-1]) > 1:
-			steps.append("%d: %d -> %d" % [x, reaches[-1], reach])
-		reaches.append(reach)
-	assert_eq(steps, [] as Array[String], "no column of snow two cells past the next (%s)" % [reaches])
+	var lines := 0
+	for side: Vector2i in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
+		var down := side.x != 0
+		var last := -1
+		for t in range((field.position.y if down else field.position.x) - PunyTerrain.SNOW_MARGIN, (field.end.y if down else field.end.x) + PunyTerrain.SNOW_MARGIN):
+			var edge := Vector2i(field.position.x if side.x < 0 else field.end.x - 1, t) if down else Vector2i(t, field.position.y if side.y < 0 else field.end.y - 1)
+			var reach := -1
+			if not ReachPlane.at(edge + side).is_empty():
+				reach = 0
+				while snowy.call(edge + side * (reach + 1)):
+					reach += 1
+				lines += 1
+			if reach >= 0 and last >= 0 and absi(reach - last) > 1:
+				steps.append("%s %d: %d -> %d" % [side, t, last, reach])
+			last = reach
+			if side == Vector2i.DOWN and t >= field.position.x and t < field.end.x:
+				reaches.append(reach)
+	assert_gt(lines, 150, "the south row whole, and the east and west sides by rows over Greyhold and the Reach")
+	assert_eq(steps, [] as Array[String], "no line of snow two cells past the next, corners included")
 	assert_between(reaches.min(), 1, 2, "the snow lies a cell at least past the Frostgate")
 	assert_between(reaches.max(), PunyTerrain.SNOW_REACH - 1, PunyTerrain.SNOW_REACH + 1, "and some cells into the Reach")
+
+
+## PIX-681: below the avalanche the verge between the pass road and the rock
+## east of it lay white five cells down off the Frostgate, a bar ruled by the
+## road and the rock, the verge west of it two. A road's two grass verges off
+## a snowfield lie alike under its snow: SNOW_VERGE cells at the most, within
+## a cell of each other.
+func test_a_roads_verges_lie_alike_under_the_snow() -> void:
+	var field := ReachPlane.rect_of("frostgate")
+	var reach := func(x: int) -> int:
+		var r := 0
+		while PunyTerrain.snows_at(Vector2i(x, field.end.y + r)):
+			r += 1
+		return r
+	var roads: Array[String] = []
+	for x in range(field.position.x, field.end.x):
+		var at := Vector2i(x, field.end.y)
+		if ReachPlane.tile(at) != "path" or ReachPlane.tile(at + Vector2i.LEFT) == "path":
+			continue
+		var east := x
+		while ReachPlane.tile(Vector2i(east + 1, field.end.y)) == "path":
+			east += 1
+		var west_verge: int = reach.call(x - 1)
+		var east_verge: int = reach.call(east + 1)
+		roads.append("%d..%d" % [x, east])
+		assert_eq(ReachPlane.tile(at + Vector2i.LEFT), "grass", "the road at %d has a grass verge west" % x)
+		assert_eq(ReachPlane.tile(Vector2i(east + 1, field.end.y)), "grass", "and east")
+		assert_lte(maxi(west_verge, east_verge), PunyTerrain.SNOW_VERGE, "the road at %d: its verges white %d and %d cells down" % [x, west_verge, east_verge])
+		assert_lte(absi(west_verge - east_verge), 1, "the road at %d: its verges alike (%d, %d)" % [x, west_verge, east_verge])
+	assert_eq(roads, ["68..68"], "the pass road comes down off the Frostgate's south side")
+
+
+## PIX-681: region_tint frayed the snow's edge (snow_frayed) on every map,
+## two tint reads and two noises a pixel in the town and the City too. A map
+## frays it only where its tint mask holds snow (KeptGround.snowy, read off
+## the mask itself here), its ground's materials told so (`snow_edge`).
+func test_only_a_map_whose_masks_hold_snow_frays_its_edge() -> void:
+	var shader := FileAccess.get_file_as_string("res://shaders/region_tint.gdshader")
+	assert_string_contains(shader, "uniform bool snow_edge = false;")
+	assert_string_contains(shader, "vec2 snow_frayed(vec2 read, vec2 at) {\n\tif (!snow_edge) {\n\t\treturn read;\n\t}")
+	var snow: Color = PunyTerrain.TINTS["snow"]
+	var snowy: Array[String] = []
+	for id: String in ["frostgate", "overworld", "greyhold", "deepwood", "saltmere", "blackiron", "mirefen", "town", "town_inn", "icecave"]:
+		var map := MapData.load_by_id(id)
+		var kept := KeptGround.of(map, map.grid, MapView.EDGE_PAD)
+		var image := kept.tint_map.get_image()
+		var holds := false
+		for y in image.get_height():
+			for x in image.get_width():
+				var texel := image.get_pixel(x, y)
+				holds = holds or (texel.a > 0.9 and Vector3(texel.r, texel.g, texel.b).distance_to(Vector3(snow.r, snow.g, snow.b)) < 0.02)
+		assert_eq(kept.snowy, holds, "%s: its mask %s snow" % [id, "holds" if holds else "holds no"])
+		if kept.snowy:
+			snowy.append(id)
+	assert_eq(snowy, ["frostgate", "overworld", "greyhold"] as Array[String], "the Frostgate and the maps under its snow")
+	for id: String in ["frostgate", "town"]:
+		var root := Node2D.new()
+		add_child_autofree(root)
+		var standing := Node2D.new()
+		root.add_child(standing)
+		var view := MapView.new(MapData.load_by_id(id), standing)
+		view.plan(view.data.spawn)
+		view.build(root)
+		assert_gt(view._toned.size(), 1, "%s tones its ground" % id)
+		for material: ShaderMaterial in view._toned:
+			assert_eq(material.get_shader_parameter("snow_edge"), id == "frostgate", "%s: its ground frays the snow's edge" % id)
+
+
+## PIX-681: region_tint found snow by brightness (luma over 0.7), which held
+## only while snow was the one bright tone. It is the snow's tone itself, as
+## a road's is, and the grass under it too (ground_after).
+func test_the_ground_finds_snow_by_its_own_tone() -> void:
+	var shader := FileAccess.get_file_as_string("res://shaders/region_tint.gdshader")
+	var snow: Color = PunyTerrain.TINTS["snow"]
+	assert_string_contains(shader, "const vec3 SNOW_TINT = vec3(%.2f, %.2f, %.2f);" % [snow.r, snow.g, snow.b])
+	assert_string_contains(shader, "return tone.a > 0.9 && tinted(tone.rgb, SNOW_TINT);")
+	assert_string_contains(shader, "bool snow = toned && tinted(tint.rgb, SNOW_TINT);")
+	assert_false(shader.contains("0.587, 0.114)) > 0.7"), "nothing is snow by its brightness")
 
 
 ## PIX-659: east of the Ash's rim the ridge between Greyhold and the
