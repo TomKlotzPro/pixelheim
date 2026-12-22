@@ -3121,6 +3121,10 @@ msgid "Behind the scenes: new ground for the regions to come (Shade's sea in thr
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Behind the scenes: only the maps that hold snow fray its edge, and the ground finds snow by its own tone"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Behind the scenes: the bestiary, the villagers, the economy and the town now answer by name instead of being read straight from their tables, so the rules are easier to change without breaking another corner of the game"
 msgstr ""
 
@@ -3890,6 +3894,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Even Keel"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Even Snow"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6082,6 +6090,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Over the Line"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Over the ground round the Frostgate the snow never comes more than a cell past its neighbours, corners included, so no finger of white runs down past the others, and the pass road's two grass verges under the avalanche take the snow alike"
 msgstr ""
 
 #: assets/data/changelog.json

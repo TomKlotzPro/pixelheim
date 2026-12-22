@@ -38,6 +38,9 @@ var crowns := PackedInt32Array()
 var tint_map: ImageTexture
 var water_map: ImageTexture
 var mask_margin := 0
+## Whether the tint mask holds snow, so the ground frays its edge
+## (PunyTerrain.holds_snow, region_tint's `snow_edge`, PIX-681).
+var snowy := false
 ## The masks' pixels, a cell each: a map drawn beside another reads the
 ## other's beside its own across the line (MapView.lay_masks).
 var tint_image: Image
@@ -281,6 +284,7 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 		slices.add_each("kept_beside", laid.y, func(i: int) -> void: kept._beside_row(i - Seam.MASK_MARGIN))
 	slices.add("kept_masks", func() -> void:
 		kept.mask_margin = Seam.MASK_MARGIN if kept._plane else 0
+		kept.snowy = PunyTerrain.holds_snow(data.id, data.grid, data.regions, kept.mask_margin)
 		kept.tint_map = kept._own(kept.tint_image, kept.burnt_past, kept.beside_image, kept.ridge_image)
 		kept.water_map = kept._own(kept.water_image)
 		# The pines whiten under snow (PIX-169), and a few cells past a

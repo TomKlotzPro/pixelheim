@@ -294,14 +294,20 @@ vec2 tone_read(vec2 at) {
 // the snow's walk (PunyTerrain.snow_mask) a cell long stood as a straight
 // side, snow and ash meeting in squares under the Frostgate. Not along a
 // road (the pass's stone, the mountain road's trodden way: PunyTerrain
-// .REGION_PATHS), whose bank keeps its own clean line (snow_road).
+// .REGION_PATHS), whose bank keeps its own clean line (snow_road). Only on a
+// map whose masks hold snow (`snow_edge`, PunyTerrain.holds_snow, PIX-681:
+// its two tint reads and two noises a pixel cost the town and the City too).
+// Snow is the snow's tone itself (PunyTerrain.TINTS), as a road's is: by its
+// brightness alone it held only while snow was the one bright tone.
+uniform bool snow_edge = false;
 const float SNOW_FRAY = 0.45;
 const float SNOW_FRAYS = 0.7;
+const vec3 SNOW_TINT = vec3(0.80, 0.84, 0.90);
 const vec3 STONE_TINT = vec3(0.56, 0.56, 0.58);
 const vec3 TRODDEN_TINT = vec3(0.62, 0.52, 0.4);
 
 bool snow_tone(vec4 tone) {
-	return tone.a > 0.9 && dot(tone.rgb, vec3(0.299, 0.587, 0.114)) > 0.7;
+	return tone.a > 0.9 && tinted(tone.rgb, SNOW_TINT);
 }
 
 bool road_tone(vec4 tone) {
@@ -309,6 +315,9 @@ bool road_tone(vec4 tone) {
 }
 
 vec2 snow_frayed(vec2 read, vec2 at) {
+	if (!snow_edge) {
+		return read;
+	}
 	vec2 cells = floor(at) / CELL;
 	vec2 fray = (vec2(value_noise(cells / SNOW_FRAYS + 23.1), value_noise(cells / SNOW_FRAYS + 5.3)) - 0.5) * 2.0 * SNOW_FRAY * CELL;
 	vec4 here = texture(tint_map, (floor(read / CELL) + 0.5) * CELL / map_pixels);
@@ -520,7 +529,7 @@ void fragment() {
 	if (puddle) {
 		base.rgb = puddle_color(floor(world_pos));
 	} else if (grass) {
-		bool snow = toned && dot(tint.rgb, vec3(0.299, 0.587, 0.114)) > 0.7;
+		bool snow = toned && tinted(tint.rgb, SNOW_TINT);
 		base.rgb = ground_after(base.rgb, floor(world_pos), level, snow, kind == KIND_MIRE);
 	} else if (ashen) {
 		base.rgb = scorched_ground(base.rgb, floor(world_pos));

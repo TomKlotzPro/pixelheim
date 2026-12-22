@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.466.0",
+      "date": "2026-12-22",
+      "codename": "Even Snow",
+      "notes": [
+        "Over the ground round the Frostgate the snow never comes more than a cell past its neighbours, corners included, so no finger of white runs down past the others, and the pass road's two grass verges under the avalanche take the snow alike",
+        "Behind the scenes: only the maps that hold snow fray its edge, and the ground finds snow by its own tone"
+      ]
+    },
+    {
       "version": "0.465.0",
       "date": "2026-12-22",
       "codename": "Out of Sight",
