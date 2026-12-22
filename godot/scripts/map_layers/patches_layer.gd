@@ -101,7 +101,7 @@ static func deal_patches(view: MapView, day: int) -> bool:
 	if view.patch_decks.is_empty() or day == view.patch_day:
 		return false
 	view.patch_day = day
-	view.patches = Gathering.patches_on(view.patch_decks, day)
+	view.patches = Gathering.patches_on(view.patch_decks, day, view.data.id)
 	# Nothing grows under what stands: what the Post's routes put up
 	# (PIX-322), the Mirefen's dead trees and huts (PIX-401); nor on what a
 	# feature draws as something else, the Mirefen's planks and shallows

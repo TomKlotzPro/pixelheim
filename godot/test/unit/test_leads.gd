@@ -256,7 +256,7 @@ func test_a_day_that_grew_none_here_is_not_all_picked() -> void:
 	for day in range(2, 4):
 		world.steps = day * DayNight.DAY_CYCLE_STEPS + 1.0
 		world.gathered_at = {}
-		var patches := Gathering.patches_on(decks, day)
+		var patches := Gathering.patches_on(decks, day, "frostgate")
 		var today := Gathering.nearest_ready(patches, "frost_lily", world, Vector2i.ZERO)
 		seen[today["grew"]] = true
 		assert_eq(today["cell"] != Bearing.NOWHERE, today["grew"], "day %d: a patch leads where one grew" % day)
@@ -286,6 +286,33 @@ func test_the_first_reed_grows_clear_of_what_a_new_hero_cannot_face() -> void:
 			continue
 		deeper += int(map.region_at(home) == "marsh")
 		for day in 200:
-			var led: Vector2i = Gathering.nearest_ready(Gathering.patches_on(decks, day), "marsh_reed", WorldState.new(), map.spawn)["cell"]
+			var led: Vector2i = Gathering.nearest_ready(Gathering.patches_on(decks, day, map.id), "marsh_reed", WorldState.new(), map.spawn)["cell"]
 			assert_gt(maxi(absi(led.x - home.x), absi(led.y - home.y)), sight, "day %d's first reed, %s, by %s's camp" % [day, led, spawn["id"]])
 	assert_gt(deeper, 0, "the marsh keeps a camp a new hero should fear")
+
+
+## The reed errand led between camps (PIX-690: the fifth run in which a
+## level-2 hero picking reeds walked into the wolves, day 1's second reed
+## at 15,58, 6 cells from their camp). Whatever the day, every reed grows
+## out of sight of every day camp, in the marsh's east by the gate's road:
+## no pocket between two camps, whose way in runs past one. The camps stand.
+func test_every_reed_grows_out_of_every_camps_sight() -> void:
+	var map := MapData.load_by_id("overworld")
+	var decks := Gathering.decks(map)
+	var sight := Gathering.camp_sight()
+	var homes: Array[Vector2i] = []
+	for spawn: Dictionary in Bestiary.spawns_on(map.id):
+		if not Packs.of_the_night(spawn):
+			homes.append(Vector2i(int(spawn["x"]), int(spawn["y"])))
+	assert_has(homes, Vector2i(12, 52), "the wolves' camp kept for who seeks it")
+	var grown := {}
+	for day in 400:
+		var today := Gathering.patches_on(decks, day, map.id)
+		for cell: Vector2i in today:
+			if today[cell]["item"] != "marsh_reed":
+				continue
+			grown[cell] = true
+			assert_gt(cell.x, 20, "day %d's reed %s in the marsh's east" % [day, cell])
+			for home: Vector2i in homes:
+				assert_gt(maxi(absi(home.x - cell.x), absi(home.y - cell.y)), sight, "day %d's reed %s by the camp at %s" % [day, cell, home])
+	assert_gt(grown.size(), 150, "the east's whole stretch grows them in turn")

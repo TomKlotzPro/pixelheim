@@ -114,7 +114,7 @@ func test_every_lantern_stands_whatever_the_day() -> void:
 	var decks := KeptGround.decks(map)
 	var day := -1
 	for each in 400:
-		if Gathering.patches_on(decks, each).keys().any(func(cell: Vector2i) -> bool: return cell in under):
+		if Gathering.patches_on(decks, each, map.id).keys().any(func(cell: Vector2i) -> bool: return cell in under):
 			day = each
 			break
 	assert_gt(day, -1, "a day deals a patch under a lantern")

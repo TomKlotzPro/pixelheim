@@ -31,6 +31,46 @@ func _press(action: StringName) -> InputEventAction:
 	return event
 
 
+## A villager at the hero's right hand, whoever asks.
+class BesideFolk extends Folk:
+	var who := Npc.new()
+
+	func beside() -> Dictionary:
+		return {"npc": who.data, "side": Vector2i.RIGHT, "who": who}
+
+
+## PIX-690: facing the projects board, Pip at the hero's side, the E cap
+## stood over Pip while E opened the board: the cap gave the folk beside the
+## first word, E the faced board. The cap stands over what E takes first, as
+## E takes it (Interaction.interact): the faced board, then the folk.
+func test_the_cap_stands_over_what_e_takes_first() -> void:
+	var kept: ProgressionState = GameState.progression
+	GameState.progression = ProgressionState.new()
+	GameState.progression.prologue = Prologue.DONE
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	world.map = MapData.new()
+	world.map.id = "town"
+	world.view = MapView.new(world.map, null)
+	world.fx = WorldFx.new()
+	world.night = Night.new()
+	var folk := BesideFolk.new()
+	world.folk = folk
+	world.player = preload("res://test/bare_hero.gd").new()
+	world.player_cell = Town.project_board() + Vector2i.DOWN
+	world.player.facing = Vector2.UP
+	var interaction: Interaction = autofree(Interaction.new())
+	interaction.world = world
+	interaction.build_prompt()
+	interaction.update_prompt()
+	assert_true(interaction.prompt_label.visible, "a cap over the board")
+	assert_null(interaction.capped, "not over the villager beside")
+	world.player.facing = Vector2.DOWN
+	interaction.update_prompt()
+	assert_eq(interaction.capped, folk.who, "facing away from it, over the villager")
+	folk.who.free()
+	GameState.progression = kept
+
+
 func _counter() -> Counter:
 	var screen := Counter.new()
 	add_child_autofree(screen)

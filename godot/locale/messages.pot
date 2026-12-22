@@ -24449,10 +24449,6 @@ msgid "A night here costs %d gold."
 msgstr ""
 
 #: scripts/world_interaction.gd
-msgid "A night in the tent costs %d gold. Press {key:interact} again to sleep."
-msgstr ""
-
-#: scripts/world_interaction.gd
 msgid "A workbench for this shelf: %d gold. It counts as a trade level more when you craft at home. Press {key:interact} again to buy it."
 msgstr ""
 
@@ -24506,6 +24502,10 @@ msgstr ""
 
 #: scripts/world_interaction.gd
 msgid "Sela's stew simmers over the fire. Hunter's Stew is brewed at Vex's cauldron, behind the BREWS door."
+msgstr ""
+
+#: scripts/world_interaction.gd
+msgid "Sela's tent"
 msgstr ""
 
 #: scripts/world_interaction.gd
