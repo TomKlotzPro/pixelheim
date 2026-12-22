@@ -49,7 +49,8 @@ func _info() -> String:
 			var lines: Array[String] = [Text.t("In your pack:")]
 			for combine: Dictionary in Town.nook_combines():
 				for id: String in [combine["from"], combine["to"]]:
-					var line := "%s x%d" % [Catalog.item_name(id), GameState.pack.items.get(id, 0)]
+					# Counted as everywhere else (PIX-689: « x0 » here, « 2 × » in its message).
+					var line := Text.count(int(GameState.pack.items.get(id, 0)), Catalog.item_name(id))
 					if line not in lines:
 						lines.append(line)
 			return "\n".join(lines)
@@ -83,7 +84,7 @@ func _rows() -> Array[Dictionary]:
 						if ask != "":
 							return ask
 						var result := GameState.trade.craft(recipe_id)
-						return "" if not result["made"] else Text.t("Made %s.") % Text.count(int(result["count"]), Catalog.item_name(entry["itemId"])),
+						return ShopScreen.made_line(result, entry) if result["made"] else "",
 					Economy.craft_refusal(entry, pack.items, GameState.hero.jobs),
 				)
 				row["tag"] = Economy.twin_tag(entry, entries)
@@ -101,7 +102,7 @@ func _rows() -> Array[Dictionary]:
 			for combine: Dictionary in Town.nook_combines():
 				var from: String = combine["from"]
 				out.append(_row_for(
-					Text.t("2x %s into %s") % [Catalog.item_name(from), Catalog.item_name(combine["to"])],
+					Text.t("%s into %s") % [Text.count(2, Catalog.item_name(from)), Catalog.item_name(combine["to"])],
 					Text.t("have %d") % pack.items.get(from, 0), pack.items.get(from, 0) >= 2,
 					func() -> String: return GameState.household.combine_potions(from), "It takes two.",
 				))

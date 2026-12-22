@@ -76,6 +76,11 @@ class SetLineTest(unittest.TestCase):
             self.assertEqual(said, i18n.set_line(source))
             self.assertNotEqual(said, source, "only the strings a rule changes")
 
+    def test_french_says_test_de_jeu(self):
+        # PIX-689: « (playtest de Tom) » in What's new; the house's word is « test de jeu ».
+        french = i18n.read_po(os.path.join(LOCALE, "fr.po"))
+        self.assertEqual([said for said in french.values() if "playtest" in said.lower()], [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -540,6 +540,17 @@ func float_number(value: int, at: Vector2, color: Color, crit := false, who: Obj
 	tween.chain().tween_callback(label.queue_free)
 
 
+## Every blow's number over the world let go at once, as a fight's end is
+## talked out (PIX-689: the blow that made the Hollow Captain stand down
+## hung half faded under his name through his talk, the world held).
+func drop_numbers() -> void:
+	for key: String in _numbers:
+		var word: Variant = _numbers[key]["word"]
+		if is_instance_valid(word):
+			(word as Node).queue_free()
+	_numbers.clear()
+
+
 ## A skill's light where it lands: the ground lit for a breath, and a soft
 ## burst that swells and fades, unless the skill's own strips stand there
 ## (`glow` false, PIX-396: they took the ground's light with the burst).
@@ -635,8 +646,25 @@ func show_gains(gains: Dictionary, at: Vector2, tallied := true, at_once := fals
 		for stand: Node in get_children():
 			if stand.has_meta("word") and not stand.is_queued_for_deletion() and is_instance_valid(stand.get_meta("word")):
 				words.append(_drawn(stand.get_meta("word")))
+		# And of the wins rising already (PIX-689: a kill's XP, too late to
+		# join its coins' win, stood on its « +3 gold »).
+		for other: Dictionary in _rising:
+			if other != win:
+				words.append_array(_rows_drawn(other))
 		_lift_win(win, words, _over)
 	_hold(win, tallied)
+
+
+## Where a win's rows' words are drawn now, none for a win gone.
+static func _rows_drawn(win: Dictionary) -> Array[Rect2]:
+	var rects: Array[Rect2] = []
+	if not is_instance_valid(win["box"]) or (win["box"] as Node).is_queued_for_deletion():
+		return rects
+	for line: Node in (win["box"] as Node).get_children():
+		for part: String in ["text", "then"]:
+			if line.has_node(part) and not line.is_queued_for_deletion():
+				rects.append(_drawn(line.get_node(part) as Label))
+	return rects
 
 
 ## A kill's win, from the foe that stood at `feet` (PIX-492): its coins
@@ -804,6 +832,19 @@ func _hold(win: Dictionary, anew := true) -> void:
 	var tween := box.create_tween().set_parallel()
 	if anew or not win.has("top"):
 		win["top"] = box.position.y - GAIN_RISE
+	# Its top row never rises past the view's top (PIX-689: a legend's
+	# column of prizes ran off the screen, the epic one never seen).
+	var seen := _view()
+	var rows := _rows_drawn(win)
+	if seen.has_area() and not rows.is_empty():
+		var high := INF
+		for rect in rows:
+			high = minf(high, rect.position.y)
+		# The box's lowest place that keeps that row in view, in its parent's space.
+		var lowest := box.position.y + seen.position.y + SLOT_MARGIN - high
+		win["top"] = maxf(float(win["top"]), lowest)
+		if GameState.settings.reduce_motion:
+			box.position.y = maxf(box.position.y, lowest)
 	if not GameState.settings.reduce_motion:
 		tween.tween_property(box, "position:y", float(win["top"]), GAIN_LIFE).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween.tween_property(box, "modulate:a", 0.0, 0.45).set_delay(GAIN_LIFE - 0.45)

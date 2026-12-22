@@ -511,6 +511,21 @@ func test_lines_said_along_show_in_turn_ahead_of_the_rest() -> void:
 	assert_eq(_waiting(), ["The Kings' Vault, floor 5 of 5", "The Hollow King leaves you Old King's Crown!"])
 
 
+## PIX-689: Sela's « Press E again to sleep » was still up in the town
+## hall. A question goes with the place it was asked in (World._enter_map
+## drops it with the door's nameplate); anything else on the plate stays.
+func test_a_question_goes_with_its_place() -> void:
+	var messages := world.messages
+	var question := "A night in the tent costs 10 gold. Press E again to sleep."
+	messages.ask(question)
+	assert_eq(messages.message_label.text, question)
+	messages.drop_question()
+	assert_eq(messages.message_box.modulate.a, 0.0, "gone through the door")
+	messages.flash("Slime Trouble: 2/3.")
+	messages.drop_question()
+	assert_eq(messages.message_label.text, "Slime Trouble: 2/3.", "only the question goes")
+
+
 ## The Cheese Run handed in 2.4 s after it was taken: the plate kept « Quest
 ## accepted » 8 s more, the reward unseen. « Quest complete » takes its
 ## place at once; another quest's stays, and a level is still read.

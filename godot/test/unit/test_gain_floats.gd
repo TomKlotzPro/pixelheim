@@ -200,6 +200,71 @@ func test_kills_close_together_rise_as_one_float() -> void:
 	assert_eq(Gains.summary(fx.floated), "+20 gold · +48 XP", "the harness's record of it all")
 
 
+## PIX-689: a kill's « +2 XP », too late to join its coins' win, stood on
+## its « +3 gold ». A win that comes late rises clear of the wins rising.
+func test_a_late_win_keeps_off_a_win_rising_there() -> void:
+	var fx: WorldFx = add_child_autofree(WorldFx.new())
+	var gold := Gains.none()
+	gold["gold"] = 3
+	fx.show_gains(gold, Vector2(100, 50))
+	fx._rising[0]["joined"] = -100.0
+	var xp := Gains.none()
+	xp["xp"] = 2
+	fx.show_gains(xp, Vector2(100, 50), false)
+	assert_eq(fx.rising_now(), 2, "two wins")
+	for first: Rect2 in WorldFx._rows_drawn(fx._rising[0]):
+		for second: Rect2 in WorldFx._rows_drawn(fx._rising[1]):
+			assert_false(first.intersects(second), "%s clear of %s" % [second, first])
+
+
+## A WorldFx whose camera shows `seen` (a test's world has none).
+class ViewedFx extends WorldFx:
+	var seen := Rect2()
+
+	func _view() -> Rect2:
+		return seen
+
+
+## PIX-689: a legend's column of prizes, won by the view's top, ran off the
+## screen, the epic one never seen. Its top row rises no higher than the
+## view's top, and with motion reduced it stands there at once.
+func test_a_tall_win_keeps_its_top_row_in_view() -> void:
+	var was: bool = GameState.settings.reduce_motion
+	for still: bool in [false, true]:
+		GameState.settings.reduce_motion = still
+		var fx: ViewedFx = add_child_autofree(ViewedFx.new())
+		fx.seen = Rect2(0, 0, 640, 360)
+		var prizes := Gains.none()
+		prizes["gold"] = 40
+		for item: String in ["wolf_pelt", "apple", "forest_herb", "potion_hp", "bread", "lich_crown"]:
+			Gains.add_item(prizes, item)
+		fx.show_gains(prizes, Vector2(200, 40), true, true)
+		var win: Dictionary = fx._rising[-1]
+		var box: Node2D = win["box"]
+		var high := INF
+		var low := -INF
+		for rect in WorldFx._rows_drawn(win):
+			high = minf(high, rect.position.y)
+			low = maxf(low, rect.position.y)
+		assert_gt(low - high, 5 * WorldFx.GAIN_ROW, "seven rows: a column taller than the room over the prize")
+		var risen := high + (0.0 if still else float(win["top"]) - box.position.y)
+		assert_gte(risen, fx.seen.position.y, "its top row in view, motion reduced: %s" % still)
+	GameState.settings.reduce_motion = was
+
+
+## PIX-689: the blow that made the Hollow Captain stand down hung half
+## faded under his name through his talk, the world held. Foes.stood_down
+## lets the numbers go as the talk opens.
+func test_the_numbers_go_at_once_when_dropped() -> void:
+	var fx: WorldFx = add_child_autofree(WorldFx.new())
+	var foe: Node2D = add_child_autofree(Node2D.new())
+	fx.float_number(19, Vector2(100, 50), Color.WHITE, false, foe)
+	assert_eq(fx.shown().size(), 1, "the blow's number")
+	fx.drop_numbers()
+	await wait_process_frames(1)
+	assert_eq(fx.shown().size(), 0, "gone")
+
+
 ## XP first, then gold beside it: the XP's line gives way to the purse's.
 func test_xp_then_gold_comes_together_on_one_line() -> void:
 	var fx: WorldFx = add_child_autofree(WorldFx.new())

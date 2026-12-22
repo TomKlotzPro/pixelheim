@@ -2594,7 +2594,7 @@ msgstr "Un nouveau départ : les cinq lettres de Maren, écrites il y a cinqua
 
 #: assets/data/changelog.json
 msgid "A new counter at every shop: the goods on the left, your pack on the right, and between them a card showing the hero wearing the piece, each number with a green or red arrow against what you wear, and your gold after; a price you can't afford shows the gold you're missing (Tom's playtest)"
-msgstr "Un nouveau comptoir dans chaque boutique : la marchandise à gauche, votre sac à droite, et entre les deux une fiche qui montre le héros portant la pièce, chaque chiffre avec une flèche verte ou rouge par rapport à ce que vous portez, et votre or après ; un prix hors de portée indique l'or qui manque (playtest de Tom)"
+msgstr "Un nouveau comptoir dans chaque boutique : la marchandise à gauche, votre sac à droite, et entre les deux une fiche qui montre le héros portant la pièce, chaque chiffre avec une flèche verte ou rouge par rapport à ce que vous portez, et votre or après ; un prix hors de portée indique l'or qui manque (test de jeu de Tom)"
 
 #: assets/data/changelog.json
 msgid "A new dream under Sela's roof, the first night after Pell comes home"
@@ -2782,7 +2782,7 @@ msgstr "Les sous-titres d'une histoire restent jusqu'à être écrits en entier 
 
 #: assets/data/changelog.json
 msgid "A stun in the middle of a swing no longer freezes the hero: when it wears off you can attack, dodge, cast and walk again (Tom's playtest: with many foes around, the hero sometimes could do nothing at all)"
-msgstr "Un étourdissement en plein coup ne fige plus le héros : une fois dissipé, vous pouvez de nouveau attaquer, esquiver, lancer vos sorts et marcher (playtest de Tom : entouré d'ennemis, le héros ne pouvait parfois plus rien faire)"
+msgstr "Un étourdissement en plein coup ne fige plus le héros : une fois dissipé, vous pouvez de nouveau attaquer, esquiver, lancer vos sorts et marcher (test de jeu de Tom : entouré d'ennemis, le héros ne pouvait parfois plus rien faire)"
 
 #: assets/data/changelog.json
 msgid "A stun that lands while a foe is winding up now breaks its attack: the mark vanishes and “Interrupted!” rises, so a told attack can be stopped as well as dodged"
@@ -3198,7 +3198,7 @@ msgstr "Fernoir est un pays de mines : fronts de taille étayés de bois, wago
 
 #: assets/data/changelog.json
 msgid "Blackiron's road east to the Ash Fields is a clear way again: the two rocks that left one cell to squeeze through are gone, and no green pines grow on the burnt rock along the line (Tom's playtest)"
-msgstr "La route de Fernoir vers les Champs de Cendres est de nouveau dégagée : les deux rochers qui ne laissaient qu'une case pour se faufiler ont disparu, et plus aucun pin vert ne pousse sur la roche brûlée le long de la limite (playtest de Tom)"
+msgstr "La route de Fernoir vers les Champs de Cendres est de nouveau dégagée : les deux rochers qui ne laissaient qu'une case pour se faufiler ont disparu, et plus aucun pin vert ne pousse sur la roche brûlée le long de la limite (test de jeu de Tom)"
 
 #: assets/data/changelog.json
 msgid "Blows land with weight: the one struck flashes pure white, an arc in your weapon's colour trails every swing, and the camera punches on crits and killing blows"
@@ -3774,7 +3774,7 @@ msgstr "Chaque amélioration garde le bonus des anciens meubles, et le village c
 
 #: assets/data/changelog.json
 msgid "Each kill's gold, XP and loot rise where the foe fell again, mid-fight too, and LEVEL UP rises over the hero once more (Tom's playtest: it was fun to see)"
-msgstr "L'or, l'XP et le butin de chaque ennemi vaincu remontent de nouveau là où il est tombé, même en plein combat, et NIVEAU SUPÉRIEUR s'élève à nouveau au-dessus du héros (playtest de Tom : c'était chouette à voir)"
+msgstr "L'or, l'XP et le butin de chaque ennemi vaincu remontent de nouveau là où il est tombé, même en plein combat, et NIVEAU SUPÉRIEUR s'élève à nouveau au-dessus du héros (test de jeu de Tom : c'était chouette à voir)"
 
 #: assets/data/changelog.json
 msgid "Each letter is a chapter: Old Wenna in Saltmere, Old Pell in the Blackiron valley, Captain Hale's old guard at Greyhold and Aske on the Frostgate pass each answer with something Maren never knew"
@@ -4614,7 +4614,7 @@ msgstr "Le fort de Greyhold se dresse désormais en solide pierre grise, avec de
 
 #: assets/data/changelog.json
 msgid "Greyhold's south gate reads as a gate at last: two towers with the gate open between them, the road running through it and on up the courtyard to the keep's door, and the lamps standing before the towers to light both sides at night (Tom's playtest)"
-msgstr "La porte sud de Greyhold ressemble enfin à une porte : deux tours avec la porte ouverte entre elles, la route qui la traverse et remonte la cour jusqu'à la porte du donjon, et les lanternes devant les tours pour éclairer les deux côtés la nuit (playtest de Tom)"
+msgstr "La porte sud de Greyhold ressemble enfin à une porte : deux tours avec la porte ouverte entre elles, la route qui la traverse et remonte la cour jusqu'à la porte du donjon, et les lanternes devant les tours pour éclairer les deux côtés la nuit (test de jeu de Tom)"
 
 #: assets/data/changelog.json
 msgid "Greyhold's yard is laid like a square, mossy flags inside a border of setts; the inn's middle floor has its tables and rugs; the Vault's rugs lie inside their rooms"
@@ -5158,7 +5158,7 @@ msgstr "Quitter une conversation avec Échap ne prend aucune quête, et on vous 
 
 #: assets/data/changelog.json
 msgid "Ledgers look like ledgers: Captain Hale's order book is an open book with ruled pages, a ribbon, a quill and inkwell, his map and a dagger beside it; the town hall gets its ledger desk, Mirelle a counting table with coins and a strongbox, and the bounty board a clawed notice (Tom's playtest)"
-msgstr "Les registres ressemblent à des registres : celui du capitaine Hale est un livre ouvert aux pages réglées, avec un signet, une plume et un encrier, sa carte et une dague à côté ; la mairie a son bureau du registre, Mirelle une table de comptes avec ses pièces et son coffre, et le tableau des primes un avis griffé (playtest de Tom)"
+msgstr "Les registres ressemblent à des registres : celui du capitaine Hale est un livre ouvert aux pages réglées, avec un signet, une plume et un encrier, sa carte et une dague à côté ; la mairie a son bureau du registre, Mirelle une table de comptes avec ses pièces et son coffre, et le tableau des primes un avis griffé (test de jeu de Tom)"
 
 #: assets/data/changelog.json
 msgid "Left Behind"
@@ -5166,7 +5166,7 @@ msgstr "Laissé derrière"
 
 #: assets/data/changelog.json
 msgid "Less text at once in a fight: the battle log shows a few lines at a time and folds repeats (+3 gold four times reads +12 gold), a fight's gold, XP and loot rise once when it's over, on one line, blows on one foe add up into one number, and the log no longer repeats what the screen already shows (Tom's playtest)"
-msgstr "Moins de texte d'un coup en combat : le journal affiche quelques lignes à la fois et regroupe les répétitions (quatre fois +3 or deviennent +12 or), l'or, l'XP et le butin d'un combat montent une seule fois à la fin, sur une ligne, les coups sur un même ennemi s'additionnent en un seul nombre, et le journal ne répète plus ce que l'écran montre déjà (playtest de Tom)"
+msgstr "Moins de texte d'un coup en combat : le journal affiche quelques lignes à la fois et regroupe les répétitions (quatre fois +3 or deviennent +12 or), l'or, l'XP et le butin d'un combat montent une seule fois à la fin, sur une ligne, les coups sur un même ennemi s'additionnent en un seul nombre, et le journal ne répète plus ce que l'écran montre déjà (test de jeu de Tom)"
 
 #: assets/data/changelog.json
 msgid "Let Me Go"
@@ -5662,7 +5662,7 @@ msgstr "Plus d'à-coup quand la lanterne s'allume au crépuscule : les shaders
 
 #: assets/data/changelog.json
 msgid "No more lighter band across the ground at night along a map line: the woods' shade no longer takes the night's dark a second time, so wooded ground at night is as bright as its trees (Tom's playtest)"
-msgstr "Plus de bande plus claire en travers du sol la nuit le long d'une limite de carte : l'ombre des bois ne prend plus deux fois l'obscurité de la nuit, et le sol boisé est la nuit aussi clair que ses arbres (playtest de Tom)"
+msgstr "Plus de bande plus claire en travers du sol la nuit le long d'une limite de carte : l'ombre des bois ne prend plus deux fois l'obscurité de la nuit, et le sol boisé est la nuit aussi clair que ses arbres (test de jeu de Tom)"
 
 #: assets/data/changelog.json
 msgid "No more yellow dither bands where a region meets a road: the ash fields' roads, the cliff feet and the Frostgate's road have clean edges"
@@ -5794,7 +5794,7 @@ msgstr "Vieille-Gueule-Grise, Dos-de-Mousse et les autres bêtes nommées ne res
 
 #: assets/data/changelog.json
 msgid "Old Hessa keeps the shrine in Pixelheim: talk to her to forget your skills or, new, your training, with every stat point back; the first time of each is free, then skills cost 20 gold each and training your level in gold per point (Tom's playtest)"
-msgstr "La vieille Hessa garde le sanctuaire de Pixelheim : parlez-lui pour oublier vos compétences ou, nouveau, votre entraînement, avec tous vos points de caractéristique rendus ; la première fois de chaque est gratuite, ensuite les compétences coûtent 20 or chacune et l'entraînement votre niveau en or par point (playtest de Tom)"
+msgstr "La vieille Hessa garde le sanctuaire de Pixelheim : parlez-lui pour oublier vos compétences ou, nouveau, votre entraînement, avec tous vos points de caractéristique rendus ; la première fois de chaque est gratuite, ensuite les compétences coûtent 20 or chacune et l'entraînement votre niveau en or par point (test de jeu de Tom)"
 
 #: assets/data/changelog.json
 msgid "Old Pell comes home with his canary and takes the room above Hilda's forge; her upgrades cost a little less"
@@ -7834,7 +7834,7 @@ msgstr "La Nuit des Cendres"
 
 #: assets/data/changelog.json
 msgid "The Night of Ash can no longer stall: Sela's cap can't be dropped or sold while the night runs, and she gives another if it's lost (Claude's playtest)"
-msgstr "La Nuit des Cendres ne peut plus se bloquer : le casque de Sela ne peut être ni jeté ni vendu tant que la nuit dure, et elle en redonne un s'il est perdu (playtest de Claude)"
+msgstr "La Nuit des Cendres ne peut plus se bloquer : le casque de Sela ne peut être ni jeté ni vendu tant que la nuit dure, et elle en redonne un s'il est perdu (test de jeu de Claude)"
 
 #: assets/data/changelog.json
 msgid "The Night of Ash finally looks like a fire: flames climb the burnt frames and corner posts and lick the rubble, a blaze roars where each house fell in, smoke drifts downwind and sparks fly over glowing coals; on the Night of Bells, flames run along the roof and out of the windows; Reduce motion keeps it all calm"
@@ -8834,7 +8834,7 @@ msgstr "Le chemin des Profondeurs des rois et le raccourci de chaque boss s'anno
 
 #: assets/data/changelog.json
 msgid "The way out after a boss no longer just pops up: once the body and the loot have gone, the floor cracks where the boss fell, the ground shakes, dust rises and a stair forms out of daylight with a rumble, a crack of stone and a gust of air; Reduce motion keeps it to a fade (Tom's playtest)"
-msgstr "La sortie après un boss n'apparaît plus d'un coup : une fois le corps et le butin partis, le sol se fend là où le boss est tombé, la terre tremble, la poussière se lève et un escalier se forme dans la lumière du jour, avec un grondement, un craquement de pierre et un souffle d'air ; « Réduire les animations » s'en tient à un fondu (playtest de Tom)"
+msgstr "La sortie après un boss n'apparaît plus d'un coup : une fois le corps et le butin partis, le sol se fend là où le boss est tombé, la terre tremble, la poussière se lève et un escalier se forme dans la lumière du jour, avec un grondement, un craquement de pierre et un souffle d'air ; « Réduire les animations » s'en tient à un fondu (test de jeu de Tom)"
 
 #: assets/data/changelog.json
 msgid "The waypoint list shows every waypoint under its place, greys the ones not found yet, and names the region where you land"
@@ -9330,7 +9330,7 @@ msgstr "Ce qui pousse au sol change de place d'un jour à l'autre : chaque mat
 
 #: assets/data/changelog.json
 msgid "What you wear now looks like its icon: the Wyrm Visor is dragon-scale green on the hero too, horns still gold (Tom's playtest), and so are the Scaled Mail and Greaves; the Fountain Guard is the town's teal, the Wool Gloves violet, the Traveler's Cloak amber and the oilskins navy"
-msgstr "Ce que vous portez ressemble maintenant à son icône : la Visière de wyrm est aussi vert écaille de dragon sur le héros, cornes toujours dorées (playtest de Tom), tout comme la Cotte et les Grèves d'écailles ; le Bouclier de la Fontaine prend le bleu-vert de la ville, les Gants de laine le violet, la Cape de voyageur l'ambre et les habits cirés le bleu marine"
+msgstr "Ce que vous portez ressemble maintenant à son icône : la Visière de wyrm est aussi vert écaille de dragon sur le héros, cornes toujours dorées (test de jeu de Tom), tout comme la Cotte et les Grèves d'écailles ; le Bouclier de la Fontaine prend le bleu-vert de la ville, les Gants de laine le violet, la Cape de voyageur l'ambre et les habits cirés le bleu marine"
 
 #: assets/data/changelog.json
 msgid "What's new is on the title menu now, keys and gamepads included, with a NEW badge until you've read the latest notes"
@@ -9354,7 +9354,7 @@ msgstr "Quand un boss tombe loin de sa porte, une sortie s'ouvre juste là où i
 
 #: assets/data/changelog.json
 msgid "When a boss falls, the Victory card stands clear of the loot and LEVEL UP, the boss bar fades at once, a place card holds a hint instead of pushing it over the hero, and the guide arrow keeps off the words at the bottom (Claude's playtest)"
-msgstr "Quand un boss tombe, la carte Victoire reste à l'écart du butin et de NIVEAU SUPÉRIEUR, la barre du boss s'efface aussitôt, une carte de lieu met un conseil en attente au lieu de le pousser sur le héros, et la flèche de guidage évite les textes du bas (playtest de Claude)"
+msgstr "Quand un boss tombe, la carte Victoire reste à l'écart du butin et de NIVEAU SUPÉRIEUR, la barre du boss s'efface aussitôt, une carte de lieu met un conseil en attente au lieu de le pousser sur le héros, et la flèche de guidage évite les textes du bas (test de jeu de Claude)"
 
 #: assets/data/changelog.json
 msgid "When a boss falls, the level-up rises once and its plate waits until the Victory card has gone, and a boss's bar never reads 0% while it still stands"
@@ -9693,8 +9693,8 @@ msgid "(A breath fifty years long.) ...Then my watch is over. (He holds out Oska
 msgstr "(Un soupir long de cinquante ans.) …Alors ma garde est finie. (Il vous tend le bouclier d'Oskar.) Portez-le-lui. Dites-lui que je l'ai gardé."
 
 #: assets/data/combat.json
-msgid "(Captain Hale lies down on the stone between his knights, and is still.)"
-msgstr "(Le capitaine Hale s'allonge sur la pierre, entre ses chevaliers, et ne bouge plus.)"
+msgid "(Captain Hale lies down on the stone between his knights, and goes to dust.)"
+msgstr "(Le capitaine Hale s'allonge sur la pierre, entre ses chevaliers, et tombe en poussière.)"
 
 #: assets/data/combat.json
 msgid "(The Hollow Captain staggers and lowers his sword. Now he'll listen.)"
@@ -21090,7 +21090,7 @@ msgstr "Chapitre %d"
 
 #: scripts/codex_screen.gd
 msgid "%d more for +%d%% damage against them."
-msgstr "Encore %d pour +%d %% de dégâts contre eux."
+msgstr "Encore %d pour +%d %% de dégâts contre cette famille."
 
 #: scripts/codex_screen.gd
 msgid "%d more for +%d%%."
@@ -21098,11 +21098,11 @@ msgstr "Encore %d pour +%d %%."
 
 #: scripts/codex_screen.gd
 msgid "%d slain"
-msgstr "Abattus : %d"
+msgstr "Victoires : %d"
 
 #: scripts/codex_screen.gd
 msgid "+%d%% damage against them. "
-msgstr "+%d %% de dégâts contre eux. "
+msgstr "+%d %% de dégâts contre cette famille. "
 
 #: scripts/codex_screen.gd
 msgid "Bestiary"
@@ -21115,10 +21115,6 @@ msgstr "Codex"
 #: scripts/codex_screen.gd
 msgid "Every kill teaches. Families over faces."
 msgstr "Chaque mise à mort enseigne. Les familles, pas les visages."
-
-#: scripts/codex_screen.gd
-msgid "Found in %s."
-msgstr "Où les trouver : %s."
 
 #: scripts/codex_screen.gd
 msgid "Lv %d  HP %d  ATK %d  DEF %d  %d xp"
@@ -21135,6 +21131,10 @@ msgstr "Plus rien à vous apprendre."
 #: scripts/codex_screen.gd
 msgid "Page %d of %d"
 msgstr "Page %d sur %d"
+
+#: scripts/codex_screen.gd
+msgid "Roams %s."
+msgstr "Où les trouver : %s."
 
 #: scripts/codex_screen.gd
 msgid "tabs"
@@ -21469,12 +21469,12 @@ msgid "%s (%s)"
 msgstr "%s (%s)"
 
 #: scripts/home_screen.gd
-msgid "%s: %s"
-msgstr "%s : %s"
+msgid "%s into %s"
+msgstr "%s en %s"
 
 #: scripts/home_screen.gd
-msgid "2x %s into %s"
-msgstr "2x %s en %s"
+msgid "%s: %s"
+msgstr "%s : %s"
 
 #: scripts/home_screen.gd
 msgid "Alchemy nook"
@@ -21503,10 +21503,6 @@ msgstr "Dans votre sac :"
 #: scripts/home_screen.gd
 msgid "It takes two."
 msgstr "Il en faut deux."
-
-#: scripts/home_screen.gd
-msgid "Made %s."
-msgstr "Fabriqué : %s."
 
 #: scripts/home_screen.gd
 msgid "Not possible right now."
@@ -21647,10 +21643,6 @@ msgstr "%s retourne dans le sac."
 #: scripts/inventory_screen.gd
 msgid "+%d HP"
 msgstr "+%d PV"
-
-#: scripts/inventory_screen.gd
-msgid "+%d MP"
-msgstr "+%d PM"
 
 #: scripts/inventory_screen.gd
 msgid "A trophy for the shelf at home."
@@ -21971,6 +21963,10 @@ msgstr "Les lettres de Maren - remises : %d sur %d"
 #: scripts/journal_screen.gd
 msgid "Next"
 msgstr "À suivre"
+
+#: scripts/journal_screen.gd
+msgid "No notices on the bounty board now."
+msgstr "Aucun avis au tableau des primes pour l'instant."
 
 #: scripts/journal_screen.gd
 msgid "No notices on the bounty board now. The next goes up when %s."
@@ -22741,6 +22737,10 @@ msgid "from the code"
 msgstr "du code"
 
 #: scripts/saves_screen.gd
+msgid "keep"
+msgstr "garder"
+
+#: scripts/saves_screen.gd
 msgid "paste"
 msgstr "coller"
 
@@ -22789,8 +22789,8 @@ msgid "A bigger house: its new rooms wait the next time you walk in, your improv
 msgstr "Une maison plus grande : ses nouvelles pièces vous attendent à votre prochaine visite, vos aménagements dedans."
 
 #: scripts/shop_screen.gd
-msgid "A lucky brew: 2x %s! %s"
-msgstr "Coup de chance au chaudron : 2x %s ! %s"
+msgid "A lucky brew: %s! %s"
+msgstr "Coup de chance au chaudron : %s ! %s"
 
 #: scripts/shop_screen.gd
 msgid "Armor %d"
@@ -22957,12 +22957,12 @@ msgid "Reforge"
 msgstr "Reforger"
 
 #: scripts/shop_screen.gd
-msgid "Restores %d HP"
-msgstr "Rend %d PV"
+msgid "Restores %d %s"
+msgstr "Rend %d %s"
 
 #: scripts/shop_screen.gd
-msgid "Restores %d MP"
-msgstr "Rend %d PM"
+msgid "Restores %d HP"
+msgstr "Rend %d PV"
 
 #: scripts/shop_screen.gd
 msgid "Salvage"
@@ -23077,10 +23077,6 @@ msgid "junk"
 msgstr "camelote"
 
 #: scripts/shop_screen.gd
-msgid "keep"
-msgstr "garder"
-
-#: scripts/shop_screen.gd
 msgid "max"
 msgstr "max"
 
@@ -23111,10 +23107,6 @@ msgstr "vendre le lot"
 #: scripts/shop_screen.gd
 msgid "sold"
 msgstr "vendu"
-
-#: scripts/shop_screen.gd
-msgid "tab"
-msgstr "onglet"
 
 #: scripts/shop_sign.gd
 msgid "A house: %dg, at the door"
@@ -23733,6 +23725,10 @@ msgid "a recipe in your book: %s"
 msgstr "une recette dans votre carnet : %s"
 
 #: scripts/state/questing.gd
+msgid "%s: %d/%d."
+msgstr "%s : %d/%d."
+
+#: scripts/state/questing.gd
 msgid "%s: %s, %d/%d."
 msgstr "%s : %s, %d/%d."
 
@@ -24066,7 +24062,7 @@ msgstr "%s travaille de nouveau sous son propre toit."
 
 #: scripts/state/town.gd
 msgid "All it wants is %s. The board on the square takes it, and we'll have it up by the time you're back."
-msgstr "Il ne lui faut que %s. Ça se dépose au tableau de la place, et on l'aura monté d'ici votre retour."
+msgstr "Il ne lui faut que %s. Ça se dépose au tableau de la place, et ce sera fait d'ici votre retour."
 
 #: scripts/state/town.gd
 msgid "Already built."

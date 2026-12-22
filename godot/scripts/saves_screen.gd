@@ -126,7 +126,7 @@ static func _over_title() -> bool:
 ## (PIX-484: an empty slot listed E, D, X and C, which only say there's no
 ## one there, and never R while a deleted hero waited): a hero's five, an
 ## empty slot's Paste and the hero R brings back, and X on a save the game
-## can't read.
+## can't read. While a question waits, Esc keeps (PIX-689: it said close).
 func _set_footer() -> void:
 	var acts := "X  delete      "
 	match _kind():
@@ -136,7 +136,7 @@ func _set_footer() -> void:
 			acts = "{key:paste}  paste      "
 			if not _slots[selected]["deleted"].is_empty():
 				acts += "{key:restore}  bring back      "
-	footer = UiStyle.refooted(self, footer, "{key:move_up}/{key:move_down}  choose      " + acts + "Esc  close")
+	footer = UiStyle.refooted(self, footer, "{key:move_up}/{key:move_down}  choose      " + acts + ("Esc  keep" if pending != "" else "Esc  close"))
 
 
 func _hands_changed() -> void:
@@ -428,6 +428,7 @@ func _confirm(action: String, question: String) -> bool:
 	pending = action
 	said = "ask"
 	status.text = question
+	_set_footer()
 	return false
 
 
@@ -443,6 +444,7 @@ func _say(kind: String, text: String) -> void:
 	_pasting = {}
 	said = kind
 	status.text = text
+	_set_footer()
 	if kind in ["copied", "deleted", "back", "code", "pasted", "cleared"]:
 		Sound.play("ui_confirm")
 	elif text != "":

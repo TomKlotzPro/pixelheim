@@ -355,11 +355,14 @@ func _notes(group: String, empty: bool) -> Array[String]:
 		"bounties":
 			var floors := Bearing.board_floors(GameState.progression, GameState.settlement)
 			var next := Hunts.next_notice(floors)
+			var when := BountyScreen.goes_up_when(next)
 			if Hunts.notices(floors, GameState.progression.hunted).is_empty():
-				if not next.is_empty():
-					out.append(Text.t("No notices on the bounty board now. The next goes up when %s.") % BountyScreen.goes_up_when(next))
-			elif not next.is_empty():
-				out.append(Text.t("Another notice goes up when %s.") % BountyScreen.goes_up_when(next))
+				if when != "":
+					out.append(Text.t("No notices on the bounty board now. The next goes up when %s.") % when)
+				elif not next.is_empty():
+					out.append(Text.t("No notices on the bounty board now."))
+			elif when != "":
+				out.append(Text.t("Another notice goes up when %s.") % when)
 	return out
 
 
@@ -758,9 +761,10 @@ func _book() -> void:
 	places = Post.pages(post, GameState.world.discovered)
 	place_at = clampi(place_at, 0, maxi(places.size() - 1, 0))
 	var sheet := _sheet()
-	var stamped := post.stamps.size()
+	# Counted against the pages listed (PIX-689): the book's unreached pages stay unseen.
+	var stamped := places.filter(func(place: String) -> bool: return post.stamps.has(place)).size()
 	sheet.add_child(UiStyle.strong("The courier's book", 18, UiStyle.LAMP))
-	var count := Text.t("A page per place, stamped the day its first piece of post arrives. Stamped: %d of %d.") % [stamped, Post.book().size()]
+	var count := Text.t("A page per place, stamped the day its first piece of post arrives. Stamped: %d of %d.") % [stamped, places.size()]
 	sheet.add_child(Layout.wrapped(UiStyle.label(count, 14, UiStyle.FADED), TEXT_WIDTH))
 	var spread := HBoxContainer.new()
 	spread.add_theme_constant_override("separation", 18)

@@ -144,9 +144,10 @@ func _bestiary() -> void:
 				line.add_child(UiStyle.label(Bestiary.family_names()[family], 14, UiStyle.FADED))
 		else:
 			# Where it lives, not one sentence down the page (PIX-456); a foe of
-			# no pack (a boss) keeps its secret.
+			# no pack (a boss) keeps its secret. A verb every region's name
+			# takes (PIX-689: « Found in the Saltmere coast »).
 			var places := Bestiary.where_found(monster_id)
-			line.add_child(UiStyle.label(Text.t("Found in %s.") % ", ".join(places.slice(0, 2)) if not places.is_empty() else "???", 14, UiStyle.FADED))
+			line.add_child(UiStyle.label(Text.t("Roams %s.") % ", ".join(places.slice(0, 2)) if not places.is_empty() else "???", 14, UiStyle.FADED))
 		body.add_child(line)
 
 

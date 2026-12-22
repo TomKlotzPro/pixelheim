@@ -5,7 +5,7 @@ extends GutTest
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 
-const HEAL := "\\b\\d+ (HP|MP)\\b"
+const HEAL := "\\b\\d+ (HP|MP|EN)\\b"
 
 
 func after_each() -> void:

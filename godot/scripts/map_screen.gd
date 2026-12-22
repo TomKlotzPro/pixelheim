@@ -1005,7 +1005,10 @@ class Painting extends Control:
 		var order: Array[Dictionary] = []
 		for gate: Dictionary in _gates:
 			order.append({"text": Gates.mark(gate["gate"]), "at": Vector2(gate["cell"]) + Vector2(0.5, 0.5), "way": true})
-		order.append_array(page)
+		# A way the chosen waypoint stands on and names is said by its tag
+		# (PIX-689: by « Porte de Pixelheim » the gate's « Pixelheim » had no
+		# room left but the Sunken Marsh's ground).
+		order.append_array(page.filter(func(label: Dictionary) -> bool: return not said_by_tag(label)))
 		var fewest := -1
 		for round in ROUNDS:
 			var placed := _placed(order, marked, marks, grounds, font, bounds)
@@ -1025,6 +1028,12 @@ class Painting extends Control:
 		# Shaded once kept: _shade reads each plate's ground cell by cell.
 		for label: Dictionary in _labels:
 			label["shade"] = _shade(Rect2(label["at"] - PLATE, label["size"] + PLATE * 2.0))
+
+	## Whether the chosen waypoint's tag says `label` already: a way's name
+	## its own name holds, its door the waypoint's cell.
+	func said_by_tag(label: Dictionary) -> bool:
+		return label["way"] and not destination.is_empty() and Text.t(String(destination["name"])).contains(String(label["text"])) \
+			and Vector2i((label["at"] as Vector2).floor()) == destination_cell()
 
 	## How many orders _place_labels tries.
 	const ROUNDS := 3

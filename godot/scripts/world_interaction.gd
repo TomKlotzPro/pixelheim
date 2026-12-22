@@ -260,6 +260,12 @@ func _tile_in_hand(cell: Vector2i) -> String:
 	return world.view.buildings.get("over", {}).get(cell, world.map.tile_at(cell))
 
 
+## Every question asked forgotten (World._enter_map: they go with the
+## place), so the next E asks again.
+func forget_asks() -> void:
+	_asked.clear()
+
+
 func _asked_twice(key: String) -> bool:
 	var now := GameClock.seconds()
 	if _asked.has(key) and now - float(_asked[key]) < 6.0:
@@ -441,10 +447,14 @@ func talk(npc: Dictionary) -> void:
 		return
 	# The first word with Maren after the night is her tin (PIX-253): dug
 	# out of her hearth together while her house is ash, a short word for a
-	# hero who comes to her later. Closing it gives the letters (Questing).
+	# hero who comes to her later, and her ask for the relics with them.
+	# Closing it gives the letters (Questing).
 	if npc["id"] == "elder" and Letters.tin_waits(GameState.progression):
 		npc = npc.duplicate()
 		npc["lines"] = Letters.tin_lines(Town.done_projects(GameState.settlement))
+		# Her own ask comes with the letters: she says it (PIX-689).
+		if GameState.questing.tin_gives_relics():
+			npc["lines"] = npc["lines"] + [Quests.by_id(Relics.quest_id())["accepted"]]
 		box.npc = npc
 		world.add_child(box)
 		return
@@ -924,7 +934,8 @@ func _prompt_target(cell: Vector2i) -> Rect2:
 	var box := Routes.station_with("box", map.id, cell, GameState.settlement) != ""
 	var bench := Routes.station_with("bench", map.id, cell, GameState.settlement) != ""
 	var show: bool = (not chest.is_empty() and not GameState.spoils.is_opened(chest)) \
-			or fishing_here() or _station_at(cell) != "" or _bed_at(cell) or Ways.goes_down(map, cell) or map.notes.has(cell) or box or bench or _patch_ready(cell)
+			or fishing_here() or _station_at(cell) != "" or _bed_at(cell) or Ways.goes_down(map, cell) or map.notes.has(cell) or box or bench or _patch_ready(cell) \
+			or (map.id == "town_house" and _tile_in_hand(cell) in Household.FIXTURES)
 	if not show:
 		for feature in Features.all():
 			var target: Variant = feature.prompt_at(world, cell)
