@@ -12,17 +12,21 @@ Give `--at` an open cell. On a solid one (overworld 2,2), the harness shoves the
 
 ## Route
 
-Begin with what 2026-12-17 left:
-- **Fenwick's other answer**: `--role warrior --level 20 --map greyhold --at 18,25 --flags "--delivered ulla_turncoats --ready fenwick_locket --talk-to greyhold_fenwick"`, E through his question, then 1 (Keep his secret) or 2 (Tell Ulla) (progression.json:1066-1110). `--chose fenwick_locket:turn_in` puts Greyhold's notice at saltmere 28,19.
-- **The Kings' Deep's floor 5** past its first two rooms. Every `vault_deep_*` preset carries `--hunted hollow_king` (without it the stair up lands on vault_5 with no stair there), and `--level 31`, so its Lv 20 to 23 foes run, an elite counting 2 more (combat.json `packs.fleeLevels` 6, `fleeEliteLevels` 2; every foe fled on 2026-12-17): `--role warrior --level 31 --map vault_deep_40_5 --at 3,9 --flags "--hunted hollow_king --day 40"`.
-- **The shove**: at greyhold 18,25, `right:0.17` puts you on Fenwick's home 19,25. Talk, and read `cell` and `npcs` as the talk closes, with a look before and after, two tries. Send it at S4 if you are moved: he wanders, and a villager is an AnimatableBody2D (npc.gd:2).
+Begin with what 2026-12-22 left:
+1. **A lightning flash over dead trees**: `--role warrior --level 10 --map overworld --at 60,8 --flags "storm --strike held"`. The hero stands on ash under the rim, and burnt rock grows dead trees in place of pines (ash_land.gd:10-20).
+2. **Fenwick's other answer**, Keep his secret (1): `--role warrior --level 20 --map greyhold --at 18,25 --flags "--delivered ulla_turncoats --ready fenwick_locket --talk-to greyhold_fenwick"`, E through his question, then 1 (progression.json:1066-1110).
+3. **The Mirefen's and Saltmere's other rims.**
+4. **The shafts' and the cellars' stairs.**
+5. **The inn's, the smithy's and the hall's doors.**
+
+The Kings' Deep: every `vault_deep_*` preset carries `--hunted hollow_king` (without it the stair up lands on vault_5 with no stair there), and `--level 31`, so its Lv 20 to 23 foes run, an elite counting 2 more (combat.json `packs.fleeLevels` 6, `fleeEliteLevels` 2; every foe fled on 2026-12-17): `--role warrior --level 31 --map vault_deep_40_5 --at 3,9 --flags "--hunted hollow_king --day 40"`. Floor 6 starts a new tier: its stair up leads to vault_5, the dungeon's bottom floor, not floor 5 (depths.gd:291-306, :330-334). Whether it names where it goes is Tom's.
 
 Where to stand:
 - Greyhold's barricade (overworld 94,14-16) stays shut until the story's `ingot` step (gates.json `barricade`), so start inside with `--map greyhold`.
-- Inside Blackiron, rock and dead trees box in rows 32-33 west of x 46 (45,33 and 44,32 on 2026-12-17): look at the ridge from 48,30.
+- Inside Blackiron, rock and dead trees box in rows 32-33 west of x 46 (45,33 and 44,32 on 2026-12-17): look at the ridge from 48,30 at level 12: the goblin spears' camp at 38,30 (mines_3, Lv 6) hunts a level 10 hero.
 - The camera looks past a map's south edge only as far as the dock covers (world_camera.gd:100, :125-131): look at a south rim from the map below it.
 
-The 2026-12-17 run reached at last Lantern Night, the Village's festival square by day, the Mirefen's west rim from inside, a river's whole bank, Rook's other answer, floor 1 of the Deep and the clock on a Deep floor. Then a map's edges, and any other place the last entry in `lessons.md` says nobody reached. After that, pick until you have five or six places, about 12 looks each, rather than many short visits:
+The 2026-12-22 run reached at last Fenwick's Tell Ulla, the shove (held in PIX-689) and the Deep's floor 5 to its end, and floor 6. The 2026-12-17 run reached Lantern Night, the Village's festival square by day, the Mirefen's west rim from inside, a river's whole bank, Rook's other answer, floor 1 of the Deep and the clock on a Deep floor. Then a map's edges, and any other place the last entry in `lessons.md` says nobody reached. After that, pick until you have five or six places, about 12 looks each, rather than many short visits:
 
 - **The village and its gate**: the bridge, the river banks, the walls, the gate out to the overworld.
 - **The lines between maps**, which you walk over with no door:
@@ -40,12 +44,12 @@ The 2026-12-17 run reached at last Lantern Night, the Village's festival square 
 
 ## Check
 
-- **Walking.** Does the hero walk through a wall, a house, a tree, a fence or water? (The woods' ground is walked under its canopy: world_tiles.gd:11.) Get stuck on nothing? Can they reach a place that looks open, and are they stopped where it looks closed?
+- **Walking.** Does the hero walk through a wall, a house, a tree, a fence or water? (The woods' ground is walked under its canopy: world_tiles.gd:11.) Get stuck on nothing? Can they reach a place that looks open, and are they stopped where it looks closed? A gate stands open for a hero who has seen the ground past it (gates.gd:15-19): a hero started past it, in the Frostgate say, finds the avalanche gone.
 - **Layering.** Is the hero drawn in front of something they should stand behind, such as a roof, a treetop or an arch? Or behind something they should be in front of? A foe or villager a cell north of the hero rises behind the hero's head, the two overlapping by its height, with the hero drawn in front: that is the right order.
 - **Seams.** At a line between maps, or where a road, a river or a bank meets grass: a hard line, a jump in colour, a gap, a black band, a tile that repeats in a grid. A straight-sided block of one ground or wood inside another is a seam too. A repeat is a seam when it shows inside one screen (a tile in a grid, a block). The same hand-laid pieces in a layout of their own each time, like the Ash's five burnt steads (AshRuins.STEADS, ash_ruins.gd:44-65), are variety: a verdict for Tom, even where two of them show on one screen. A river that ends under a rim's rock at a map's line is PIX-587's design, and where a river comes from is Tom's.
 - **Doors.** You should arrive facing out, on open ground, not inside a wall. The room should fit the house you went into.
 - **The camera.** Does it ever show the void past a map's edge?
 - **Decor.** Anything floating, cut in half, popping in late, or standing on a road or in water.
-- **Night.** Lights that sit where nothing lights them, or a lamp with no light.
+- **Night.** Lights that sit where nothing lights them, or a lamp lit with no glow at all. How far a lamp's light falls on the ground is Tom's.
 
 For a seam or a layering fault, take the screenshot from as close as you can, and give the cell.
