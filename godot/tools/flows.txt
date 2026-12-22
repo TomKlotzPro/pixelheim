@@ -1321,10 +1321,13 @@ dawn-after-buckets-pan | --map town --prologue 5 --at 11,8 douse --keys w,e,e,e,
 dawn-after-buckets | --map town --prologue 5 --at 11,8 douse --keys w,e,e,e,e,e --wait 10 | open=dawn_screen dawn=talk told keys fires= hour=04:48 sun | story screen night
 # PIX-688: the « Pixelheim / Day one » card said « E next » and took no E,
 # for the 3 s it stands alone. Every card goes on E, as a chapter's does:
-# the pan waited out, the seven beats read, the card is up; one E more and
-# the day begins.
+# the pan waited out, the seven beats read, the card is up; one E more, a
+# breath after, and the day begins.
 dawn-card | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,e,e,e,e,e,e,e --lang en | open=dawn_screen dawn=card quiet keys | story screen
-dawn-card-e | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,e,e,e,e,e,e,e,e --lang en | open=none next=\w+ | story screen
+dawn-card-e | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,e,e,e,e,e,e,e,wait,e --lang en | open=none next=\w+ | story screen
+# The E that ends the last beat is not the card's (PIX-486): an eighth E
+# pressed at once is hushed, and the card stays to be seen.
+dawn-card-mash | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,e,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,e,e,e,e,e,e,e,e --lang en | open=dawn_screen dawn=card quiet keys | story screen
 # No rebuilding before the dawn decides it (PIX-510): that night the
 # projects board, the hall's ledger and the hero's door say the night's
 # line and open nothing.

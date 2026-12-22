@@ -330,6 +330,9 @@ func _fafnyr() -> void:
 
 ## 4. The card, and the day.
 func _day_card() -> void:
+	# The E that ended the last beat is not the card's (PIX-486): a second
+	# press in the moment after would lose the card before it is seen.
+	Screen.hush()
 	_phase = "card"
 	_bubble.visible = false
 	_plate.visible = false
