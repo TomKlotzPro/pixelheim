@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.464.0",
+      "date": "2026-12-21",
+      "codename": "Clean Edges",
+      "notes": [
+        "No thin rock rim runs across the Deepwood's and the Frostgate's floor any more, and the snowy woods end on a mix of tall and small pines instead of a band of one tree, with no leafy bush or autumn tree standing on the snow",
+        "Barker Jory's market cry keeps clear of the villagers beside him, and his two long cries are shorter"
+      ]
+    },
+    {
       "version": "0.463.0",
       "date": "2026-12-21",
       "codename": "Fresh Tools",

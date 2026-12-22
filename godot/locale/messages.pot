@@ -3069,6 +3069,10 @@ msgid "Banks curve like real shores instead of ruler-straight steps, and rivers 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Barker Jory's market cry keeps clear of the villagers beside him, and his two long cries are shorter"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Battles got a stage: lunges, hit flashes and floating damage numbers"
 msgstr ""
 
@@ -3382,6 +3386,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Cinderjaw and Rimefang now tower over their kind, and every boss stands on its own shadow, with a glow of its colour at its feet in the dark"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Clean Edges"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5642,6 +5650,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "No teleporting over-encumbered. Lighten the pack."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "No thin rock rim runs across the Deepwood's and the Frostgate's floor any more, and the snowy woods end on a mix of tall and small pines instead of a band of one tree, with no leafy bush or autumn tree standing on the snow"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -19697,7 +19709,7 @@ msgid "Four walls around the cauldron, and the smell kept mostly inside."
 msgstr ""
 
 #: assets/data/town.json
-msgid "Fresh from the far sea!"
+msgid "Fresh from the sea!"
 msgstr ""
 
 #: assets/data/town.json
@@ -19885,7 +19897,7 @@ msgid "Odo's store"
 msgstr ""
 
 #: assets/data/town.json
-msgid "Off the caravan this morning!"
+msgid "Off the caravan!"
 msgstr ""
 
 #: assets/data/town.json

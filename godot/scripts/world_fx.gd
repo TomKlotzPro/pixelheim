@@ -133,7 +133,9 @@ const FLOAT_OUTLINE := 8
 ## foe moves (a blow's shove, the chase) and stays under the other foes
 ## over it (keep_clear); stepped clear of its foe's tag and risen, in a
 ## pack's file beside the hero it stood over the next foe, read as theirs.
-func float_text(text: String, at: Vector2, color: Color, big := false, who: Node2D = null) -> void:
+## `rise`: how far it rises, when less than its own (PIX-680: the barker's
+## cry stays under the City's fountain).
+func float_text(text: String, at: Vector2, color: Color, big := false, who: Node2D = null, rise := -1.0) -> void:
 	var label := _floating(text, color)
 	label.position = Vector2(Ink.centred(_ink(label), at.x), roundf(at.y))
 	label.z_index = Foes.OVER_TAGS + (1 if big else 0)
@@ -154,7 +156,7 @@ func float_text(text: String, at: Vector2, color: Color, big := false, who: Node
 	if big:
 		_pop(label, tween)
 	label.set_meta("came", label.position.y)
-	tween.tween_property(label, "position:y", label.position.y - (16 if big else 12), life).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "position:y", label.position.y - (rise if rise >= 0.0 else (16.0 if big else 12.0)), life).set_ease(Tween.EASE_OUT)
 	tween.tween_property(label, "modulate:a", 0.0, 0.6).set_delay(life - 0.35)
 	tween.chain().tween_callback(label.queue_free)
 
@@ -442,9 +444,13 @@ func _view() -> Rect2:
 	return world.camera_rig.view_rect()
 
 
-## Where a floating label's words are drawn in the world.
+## Where a floating label's words are drawn in the world, at rest: bursting
+## in (_pop) it grows about its pivot, which moves its origin meanwhile
+## (PIX-680 review: measured half its width west, Jory's cry was lifted off
+## the hero and kept that lift, onto Odette).
 static func _drawn(label: Label) -> Rect2:
-	return Rect2(label.global_position + _ink(label).position, _ink(label).size)
+	var rest := label.global_position + label.pivot_offset * (label.scale - Vector2.ONE * CameraRig.LABEL_SCALE)
+	return Rect2(rest + _ink(label).position, _ink(label).size)
 
 
 ## The pixels a floating label's words draw, from its top left (PIX-268).

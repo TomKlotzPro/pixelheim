@@ -243,7 +243,7 @@ class FakeFx extends WorldFx:
 	func dust(_at: Vector2, _held := false) -> void:
 		pass
 
-	func float_text(text: String, _at: Vector2, _color: Color, _big := false, _who: Node2D = null) -> void:
+	func float_text(text: String, _at: Vector2, _color: Color, _big := false, _who: Node2D = null, _rise := -1.0) -> void:
 		words.append(text)
 
 	func float_number(_value: int, _at: Vector2, _color: Color, _crit := false, _who: Object = null) -> void:

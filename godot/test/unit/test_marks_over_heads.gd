@@ -257,8 +257,8 @@ func test_what_rises_stays_under_a_plate_over_it() -> void:
 	var fx: WorldFx = add_child_autofree(WorldFx.new())
 	fx.float_text("LEVEL UP", Vector2(100, 50), Color.WHITE, true)
 	var word: Label = fx.get_child(0).get_child(0)
-	var ink := WorldFx.ink_of("LEVEL UP")
-	var drawn := func() -> Rect2: return Rect2(word.global_position + ink.position, ink.size)
+	# Where it settles, bursting in (PIX-680 review).
+	var drawn := func() -> Rect2: return WorldFx._drawn(word)
 	var bar := Rect2(0, drawn.call().position.y - 20, 300, 24)
 	fx.keep_clear([] as Array[Rect2], [bar] as Array[Rect2])
 	assert_false(drawn.call().intersects(bar), "stepped down under the bar")

@@ -3069,6 +3069,10 @@ msgid "Banks curve like real shores instead of ruler-straight steps, and rivers 
 msgstr "Les berges ondulent comme de vrais rivages au lieu de marches tirées à la règle, et les rivières moussent contre les piles des ponts"
 
 #: assets/data/changelog.json
+msgid "Barker Jory's market cry keeps clear of the villagers beside him, and his two long cries are shorter"
+msgstr "Le cri du marché de Jory le bonimenteur reste à l'écart des villageois voisins, et ses deux cris les plus longs sont plus courts"
+
+#: assets/data/changelog.json
 msgid "Battles got a stage: lunges, hit flashes and floating damage numbers"
 msgstr "Les combats ont leur mise en scène : assauts, éclairs d'impact et chiffres de dégâts flottants"
 
@@ -3383,6 +3387,10 @@ msgstr "Choisissez dans le menu Compétences ; votre titre sur la fiche de car
 #: assets/data/changelog.json
 msgid "Cinderjaw and Rimefang now tower over their kind, and every boss stands on its own shadow, with a glow of its colour at its feet in the dark"
 msgstr "Mâchebraise et Crocgivre dominent maintenant leur espèce, et chaque boss se tient sur son ombre, avec une lueur de sa couleur à ses pieds dans le noir"
+
+#: assets/data/changelog.json
+msgid "Clean Edges"
+msgstr "Lisières nettes"
 
 #: assets/data/changelog.json
 msgid "Clean Pixels"
@@ -5643,6 +5651,10 @@ msgstr "Fini les bandes jaunes tramées là où une région rencontre une route�
 #: assets/data/changelog.json
 msgid "No teleporting over-encumbered. Lighten the pack."
 msgstr "Pas de téléportation en surcharge. Allégez votre sac."
+
+#: assets/data/changelog.json
+msgid "No thin rock rim runs across the Deepwood's and the Frostgate's floor any more, and the snowy woods end on a mix of tall and small pines instead of a band of one tree, with no leafy bush or autumn tree standing on the snow"
+msgstr "Plus aucun mince rebord de roche ne traverse le sol des Bois-Profonds et de la Porte-Givre, et les bois enneigés finissent sur un mélange de grands et de petits pins au lieu d'une bande d'un seul arbre, sans buisson feuillu ni arbre d'automne sur la neige"
 
 #: assets/data/changelog.json
 msgid "No two neighbouring houses in town share a front any more: plain timber, cross braces, a diamond lattice, light or reddish planks, and stone for the hall and the forge"
@@ -19697,8 +19709,8 @@ msgid "Four walls around the cauldron, and the smell kept mostly inside."
 msgstr "Quatre murs autour du chaudron, et l'odeur gardée à l'intérieur, ou presque."
 
 #: assets/data/town.json
-msgid "Fresh from the far sea!"
-msgstr "Tout frais de la mer lointaine !"
+msgid "Fresh from the sea!"
+msgstr "Tout frais de la mer !"
 
 #: assets/data/town.json
 msgid "Halfway along the east road to the old fort: a hut, a bench that mends you, a post box and an ember lamp. A stage to travel to."
@@ -19885,8 +19897,8 @@ msgid "Odo's store"
 msgstr "La boutique d'Odo"
 
 #: assets/data/town.json
-msgid "Off the caravan this morning!"
-msgstr "Descendu de la caravane ce matin !"
+msgid "Off the caravan!"
+msgstr "De la caravane !"
 
 #: assets/data/town.json
 msgid "Old Ferrol"
