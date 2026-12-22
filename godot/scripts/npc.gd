@@ -398,14 +398,20 @@ func _process(delta: float) -> void:
 ## (PIX-689): the body is wider than a cell, and Fenwick, pacing the cell
 ## beside a hero who stood still, shoved them a cell aside.
 func _would_shove(next: Vector2i) -> bool:
-	return world.player != null and shoves(_center(next), body_of(_crown), world.player.position)
+	return world.player != null and shoves(position, _center(next), body_of(_crown), world.player.position)
 
 
-## Whether a body `box` stepping to `to` runs into the feet of a hero
-## standing at `hero`: a step is shorter than the body, so where it ends
-## is all it sweeps that it didn't cover already.
-static func shoves(to: Vector2, box: Rect2, hero: Vector2) -> bool:
-	return Rect2(to + box.position, box.size).grow(1.0).intersects(Rect2(hero + Player.BODY_AT - Player.BODY / 2.0, Player.BODY))
+## Whether a body `box` stepping from `from` to `to` runs into the feet of a
+## hero standing at `hero`, anywhere along the step: a diagonal one sweeps
+## the corner between its ends (PIX-689 review: Fenwick, a pace skipped,
+## went from south of the hero to east of them through their feet), so it
+## is looked at every quarter, a few pixels apart, the body far wider.
+static func shoves(from: Vector2, to: Vector2, box: Rect2, hero: Vector2) -> bool:
+	var feet := Rect2(hero + Player.BODY_AT - Player.BODY / 2.0, Player.BODY)
+	for quarter in range(1, 5):
+		if Rect2(from.lerp(to, quarter / 4.0) + box.position, box.size).grow(1.0).intersects(feet):
+			return true
+	return false
 
 
 ## No mark over them while a scene has them (PIX-509: Maren kept her "!"

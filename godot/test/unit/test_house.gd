@@ -98,10 +98,15 @@ func test_fixtures_answer_to_e() -> void:
 	assert_eq(state.household.house_interact(Vector2i.ZERO, "trophy_shelf"), {"panel": "trophies"})
 	assert_eq(state.household.house_interact(Vector2i.ZERO, "cauldron"), {"panel": "nook"})
 	assert_string_contains(state.household.house_interact(Vector2i.ZERO, "garden")["text"], "0/6")
-	# Each fixture the E cap stands over answers (PIX-689: the trophy shelf had no cap).
-	for tile: String in Household.FIXTURES:
+	# The E cap stands over every tile of the house that answers, and only
+	# those (PIX-689: the trophy shelf answered with no cap).
+	var tiles := {}
+	for tier in [1, 2, 3]:
+		for tile: String in MapData.load_tiered("town_house", [], tier).grid.values():
+			tiles[tile] = true
+	for tile: String in tiles:
 		if tile != "bed":
-			assert_false(state.household.house_interact(Vector2i.ZERO, tile).is_empty(), tile)
+			assert_eq(not state.household.house_interact(Vector2i.ZERO, tile).is_empty(), tile in Household.FIXTURES, tile)
 	assert_eq(state.household.house_interact(Vector2i.ZERO, "wall"), {})
 	assert_eq(state.household.house_interact(Vector2i.ZERO, "floor"), {}, "the floor is only floor: nothing to place (PIX-628)")
 

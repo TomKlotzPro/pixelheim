@@ -217,6 +217,41 @@ func test_a_late_win_keeps_off_a_win_rising_there() -> void:
 			assert_false(first.intersects(second), "%s clear of %s" % [second, first])
 
 
+## A WorldFx whose camera shows `seen` (a test's world has none).
+class ViewedFx extends WorldFx:
+	var seen := Rect2()
+
+	func _view() -> Rect2:
+		return seen
+
+
+## PIX-689: a legend's column of prizes, won by the view's top, ran off the
+## screen, the epic one never seen. Its top row rises no higher than the
+## view's top, and with motion reduced it stands there at once.
+func test_a_tall_win_keeps_its_top_row_in_view() -> void:
+	var was: bool = GameState.settings.reduce_motion
+	for still: bool in [false, true]:
+		GameState.settings.reduce_motion = still
+		var fx: ViewedFx = add_child_autofree(ViewedFx.new())
+		fx.seen = Rect2(0, 0, 640, 360)
+		var prizes := Gains.none()
+		prizes["gold"] = 40
+		for item: String in ["wolf_pelt", "apple", "forest_herb", "potion_hp", "bread", "lich_crown"]:
+			Gains.add_item(prizes, item)
+		fx.show_gains(prizes, Vector2(200, 40), true, true)
+		var win: Dictionary = fx._rising[-1]
+		var box: Node2D = win["box"]
+		var high := INF
+		var low := -INF
+		for rect in WorldFx._rows_drawn(win):
+			high = minf(high, rect.position.y)
+			low = maxf(low, rect.position.y)
+		assert_gt(low - high, 5 * WorldFx.GAIN_ROW, "seven rows: a column taller than the room over the prize")
+		var risen := high + (0.0 if still else float(win["top"]) - box.position.y)
+		assert_gte(risen, fx.seen.position.y, "its top row in view, motion reduced: %s" % still)
+	GameState.settings.reduce_motion = was
+
+
 ## PIX-689: the blow that made the Hollow Captain stand down hung half
 ## faded under his name through his talk, the world held. Foes.stood_down
 ## lets the numbers go as the talk opens.

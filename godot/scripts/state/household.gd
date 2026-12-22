@@ -209,13 +209,13 @@ static func _hits(piece: Dictionary) -> int:
 	return int(Catalog.item(String(piece["itemId"])).get("damage", 0)) + int(piece.get("bonus", 0))
 
 
-## What E does to a home tile (handleHouseInteract): returns {text, panel}.
-## Every fixture answers.
 ## The house's tiles E answers to (house_interact's), which the E cap stands
 ## over (PIX-689: the trophy shelf had none).
 const FIXTURES: Array[String] = ["bed", "barrel", "shelf", "hearth", "counter", "trophy_shelf", "garden", "cauldron"]
 
 
+## What E does to a home tile (handleHouseInteract): returns {text, panel}.
+## Every fixture answers.
 func house_interact(_cell: Vector2i, tile: String) -> Dictionary:
 	if owner.world.map_id != "town_house":
 		return {}

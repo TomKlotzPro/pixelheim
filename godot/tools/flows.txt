@@ -1740,3 +1740,6 @@ fit-workbench-recipe-en | --map town_house home --mode workbench --keys s,s,s,s,
 hoard-card-plate | --map vault_deep_40_1 --day 40 --hunted hollow_king --walk l --wait 0.6 --zoom play --lang en | map=vault_5 card=The Old Kings' Hoard hudclash=none | dungeon travel
 reed-arrow | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 30,52 --wait 0.5 --zoom play --lang en | gather=.*@patch arrowed | gathering quest hud field
 trophy-cap | --map town_house --house-tier 2 --at 11,3 --keys w | cell=\(11, 3\) prompt=shown | rooms
+# Fenwick paces round a hero standing on his home cell: the pace he skips makes his next a
+# diagonal round their feet, and he waits rather than shove them a cell up (PIX-689 review).
+fenwick-waits | --map greyhold --at 19,25 --level 20 --delivered ulla_turncoats --ready fenwick_locket --wait 20 | cell=\(19, 25\) | town story

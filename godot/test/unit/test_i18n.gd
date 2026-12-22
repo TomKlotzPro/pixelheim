@@ -263,6 +263,19 @@ func test_the_builders_french_line_agrees_with_every_project() -> void:
 	Text.apply("en")
 
 
+## PIX-689: a quest's count read « Ennuis gluants: 3/3. », the colon
+## unspaced: the count, a kill's and a delivery's, is the catalogue's line.
+func test_a_quests_count_reads_in_french() -> void:
+	Text.apply("fr")
+	var state: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	state.new_game("Robin", "warrior")
+	state.progression.quests["slime_trouble"] = {"progress": 0, "done": false}
+	var counted := "Ennuis gluants : 1/3."
+	assert_eq(state.questing.progress_line(Quests.by_id("slime_trouble"), 1), counted)
+	assert_has(state.spoils.defeat_monster(Bestiary.spawn("slime"), "", "", 1)["lines"], counted, "a kill's")
+	Text.apply("en")
+
+
 func _lines_in(value: Variant, out: Array[String]) -> void:
 	if value is String:
 		out.append(value)
