@@ -179,7 +179,7 @@ func test_the_woods_are_worked_out_once() -> void:
 	assert_gt(views[0].woods.size(), 1000, "the Deepwood's woods worked out on its first drawing")
 	assert_same(views[1].woods, views[0].woods, "and taken from what was kept on the next")
 	var trees: Array = views.map(func(view: MapView) -> Array:
-		return view.stand.get_children().filter(func(node: Node) -> bool: return node is Sprite2D and node.material in [view.decor_sway, view.woods_sway]) \
+		return view.stood().filter(func(node: Node) -> bool: return node is Sprite2D and node.material in [view.decor_sway, view.woods_sway]) \
 			.map(func(sprite: Sprite2D) -> Array: return [sprite.texture, sprite.position, sprite.offset, sprite.material == view.woods_sway]))
 	assert_gt((trees[0] as Array).size(), 2000, "its trees drawn")
 	assert_eq(trees[1], trees[0], "the same trees, where they stood")

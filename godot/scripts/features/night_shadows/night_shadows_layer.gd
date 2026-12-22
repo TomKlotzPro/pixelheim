@@ -38,9 +38,14 @@ func build(view: MapView, slices: Slicer) -> void:
 		seen["lights"] = _flames(view, solid, seen["flames"]))
 	slices.add_each("nightshadows", UNITS, func(i: int) -> void:
 		# Read once: the rims' woods (PIX-663) stand thousands, each unit
-		# copying them all was most of its time.
+		# copying them all was most of its time. Of their trees only those
+		# that may cast (RimWoods.casting, PIX-673): the rest get no foot.
 		if i == 0:
-			seen["standing"] = view.actors.get_children()
+			var standing := view.actors.get_children()
+			if view.rim_rows != null:
+				standing.erase(view.rim_rows)
+				standing.append_array(view.rim_rows.casting())
+			seen["standing"] = standing
 		var standing: Array = seen["standing"]
 		for k in range(standing.size() * i / UNITS, standing.size() * (i + 1) / UNITS):
 			seen["feet"] += int(_foot(standing[k], seen["lights"], seen["flames"], seen["solid"], Rect2i(Vector2i.ZERO, view.data.size)))
@@ -80,13 +85,13 @@ static func laid(view: MapView) -> Dictionary:
 ## burning house's), where they burn in the map's pixels; each marked to
 ## cast unless it burns in or against a `solid` cell, where its light would
 ## be shut in (NightShadows.shut_in). The lights themselves go in `flames`,
-## in the same order.
+## in the same order. Only the lights come back from the engine's walk
+## (PIX-673: PIX-663 stood thousands of trees more, each read here).
 static func _flames(view: MapView, solid: Dictionary, flames: Array) -> PackedVector2Array:
 	var out := PackedVector2Array()
 	for root: Node in [view.under, view.actors]:
-		for node: Node in root.find_children("*", "", true, false):
-			var light := node as PointLight2D
-			if light == null or not light.get_meta("flicker", false) or light.get_meta("blaze", false):
+		for light: PointLight2D in root.find_children("*", "PointLight2D", true, false):
+			if not light.get_meta("flicker", false) or light.get_meta("blaze", false):
 				continue
 			var at := _place(light, root)
 			out.append(at)
@@ -134,11 +139,9 @@ static func _foot(node: Node, lights: PackedVector2Array, flames: Array, solid :
 		var middle := shape.position + (_place(body, node) if body != node else Vector2.ZERO)
 		box = Rect2(middle - size / 2.0, size)
 	elif node is Sprite2D and (node as Sprite2D).texture != null:
-		var drawn := (node as Sprite2D).get_rect()
-		var foot := NightShadows.foot_of(drawn.size, node.get_meta("tall", false))
-		if foot == Vector2.ZERO:
+		box = _picture_foot((node as Sprite2D).get_rect(), node.get_meta("tall", false))
+		if not box.has_area():
 			return false
-		box = Rect2(Vector2(drawn.get_center().x - foot.x / 2.0, drawn.end.y - foot.y), foot)
 	else:
 		return false
 	var stands := Rect2((node as Node2D).position + box.position, box.size)
@@ -153,6 +156,34 @@ static func _foot(node: Node, lights: PackedVector2Array, flames: Array, solid :
 	occluder.position = box.get_center()
 	node.add_child(occluder)
 	return true
+
+
+## The foot a standing picture drawn over `drawn` (its sprite's rect, in its
+## own space) casts from, `tall` or not: an empty rect when none.
+static func _picture_foot(drawn: Rect2, tall: bool) -> Rect2:
+	var foot := NightShadows.foot_of(drawn.size, tall)
+	if foot == Vector2.ZERO:
+		return Rect2()
+	return Rect2(Vector2(drawn.get_center().x - foot.x / 2.0, drawn.end.y - foot.y), foot)
+
+
+## Whether `_foot` lays none for a rim's wood, its sprite at `at` showing a
+## picture `size` pixels (`tall` or not), whatever the lights: too low, or
+## its foot in a cell NightShadows.solid holds (rock or the like that blocks,
+## no prop on it; a house's tile may be a roof, which it doesn't) or past
+## the map's cells. RimWoods hands only the others to _foot, and keeps
+## their rows shown off the screen too (PIX-673: a foot past the screen
+## casts onto it).
+static func footless(view: MapView, at: Vector2, size: Vector2, tall: bool) -> bool:
+	var box := _picture_foot(Rect2(Vector2(0, -size.y / 2.0) - size / 2.0, size), tall)
+	if not box.has_area() or not NightShadows.on_map(view.data):
+		return true
+	var cell := Vector2i((Rect2(at + box.position, box.size).get_center() / TILE).floor())
+	if not Rect2i(Vector2i.ZERO, view.data.size).has_point(cell):
+		return true
+	var tile: String = view.data.grid.get(cell, "")
+	return NightShadows.blocks(tile) and not NightShadows.is_house(tile) and not WorldTiles.is_walkable(tile) \
+		and not (view.outdoor_props.get("drawn", {}) as Dictionary).has(cell)
 
 
 ## The first node under `node` that `is_one`, or null.

@@ -816,7 +816,7 @@ static func _hidden_feet(views: Dictionary) -> Array[String]:
 		var looks := {}
 		for snag: int in view.snags.values():
 			looks[AshArt.texture("snag_%d" % snag)] = true
-		for node: Node in view.actors.get_children():
+		for node: Node in view.stood():
 			var sprite := node as Sprite2D
 			if sprite == null or sprite.texture == null:
 				continue
