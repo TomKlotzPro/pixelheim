@@ -50,7 +50,8 @@ const SNOWY_UNDERGROWTH := [Vector2i(16, 9), Vector2i(18, 9), Vector2i(20, 9), V
 const UNDERGROWTH_FREE := [703, 838, 730]
 ## Each region's woods: its trees' looks, weighted by repeats, and the share
 ## (%) that turn autumn. A region not here (the Ash, the mines, the mire, the
-## mountain road) keeps Shade's free trees as Scatter picks them.
+## mountain road) keeps Shade's free trees as Scatter picks them on its
+## rims' lips; over its crowns the woods are the green (over_crowns).
 const LOOKS := {
 	"deep": [["pine", "pine", "round", "round", "round"], 8],
 	"green": [["round", "round", "pine"], 6],
@@ -175,6 +176,16 @@ static func look_by_id(map_id: String, cell: Vector2i) -> String:
 		if tile != "":
 			grid[cell + step] = tile
 	return _look(map_id, cell, MapData.region_by_id(map_id, cell), grid)
+
+
+## The look of the woods two a cell over the crowns (RIDGE: a rim's, the
+## ridge's, their cover and front trees) where the woods' look is `look`:
+## where that is Shade's free trees (""), the ridge's own green. Two of his a
+## cell (8 of his 11 one small pine) stood a block of one pine in rows on the
+## Reach's green rock in the Ash and on every rim of the mountain road
+## (PIX-686); his free trees still step out singly onto a rim's lip.
+static func over_crowns(look: String) -> String:
+	return look if look != "" else REGION_LOOKS[""]
 
 
 static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictionary) -> String:
