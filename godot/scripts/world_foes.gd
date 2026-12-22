@@ -681,6 +681,16 @@ func ring_spot(enemy: Node) -> Vector2:
 	return _ring.get(enemy, Vector2.INF)
 
 
+## Where `enemy` belongs in the ring round the hero (Packs.ring: pressing in
+## at its `near` or waiting at its `far`), before Packs.spread sends it round
+## a wall or squeezes it nearer in; Vector2.INF when it is in none. Who is
+## pressing in is told by this, not by its spot (PIX-691: a waiting foe
+## squeezed to 12 px counted as pressing and charged).
+func ring_place(enemy: Node) -> Vector2:
+	ring_spot(enemy)
+	return _places.get(enemy, Vector2.INF)
+
+
 ## The foe that fells the hero now (PIX-622): the nearest one hunting them,
 ## as {spawn, kind}; {} when that is no pack's (a boss, a named monster, a
 ## mimic) or the week's legend (PIX-641), whose gold a fall still loses.

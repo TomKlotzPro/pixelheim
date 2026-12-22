@@ -323,6 +323,9 @@ trick-volley-felled | fight kill hurt pack --foe pirate_gunner --role ranger --l
 # none sent onto the hero's own (PIX-682: those waiting were, and the pack
 # heaped on one side).
 pack-pocket | --map overworld --role warrior --level 8 --at 32,11 --walk r,r,r,r,u,u,r,u --wait 2 | map=overworld cell=\(37, 8\) ring=3 | combat field
+# PIX-691: walked straight up into the pocket, none on the hero's own place
+# for seconds either (its open cells' middles lay between the ring's turns).
+pack-pocket-straight | --map overworld --role warrior --level 8 --at 32,11 --walk r,r,r,r,u,u,u --wait 5 | map=overworld cell=\(37, 8\) ring=3 | combat field
 # PIX-666, PIX-667: a tell that says « strike this one now » reads clear.
 # In a pack of gunners the pack's one tag, on its nearest, gives way to a
 # reloading gunner's clock (it hid all but the clock's rim); with the hero
