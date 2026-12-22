@@ -1141,13 +1141,14 @@ func _decor_ridge(span: Vector3i) -> void:
 		# ridge's popped into it as that map was drawn (PIX-660).
 		var grown := _field_by_id(map_id, there) if map_id != data.id and not ridge.has_point(cell) else -1
 		grown = -1 if _crowned_tree(cell, grown) else grown
+		var thicket := Woods.over_crowns(look)
 		var pieces := Woods.pieces("mountain", there, grown, look, false, false, _edges(cell)) if grown >= 0 \
-			else Woods.pieces(Woods.RIDGE, origin + cell, Woods.ridge_choice(origin + cell), look, not under.is_empty(), right_under, _edges(cell))
+			else Woods.pieces(Woods.RIDGE, origin + cell, Woods.ridge_choice(origin + cell), thicket, not under.is_empty(), right_under, _edges(cell))
 		if clear:
-			pieces = _clear_cover(cell, look, not under.is_empty(), field.get(cell, -1) == AshLand.BOULDER)
+			pieces = _clear_cover(cell, thicket, not under.is_empty(), field.get(cell, -1) == AshLand.BOULDER)
 		elif grown == AshLand.BOULDER and kept.crowned_at(cell):
 			# That map's rock on its crowns, as it draws it (_decor_rims).
-			pieces.append_array(_clear_cover(cell, look, not under.is_empty(), true))
+			pieces.append_array(_clear_cover(cell, thicket, not under.is_empty(), true))
 		Woods.whiten(pieces, origin + cell)
 		if map_id == data.id:
 			ridge_woods[cell] = pieces
@@ -1211,6 +1212,11 @@ func _decor_rims(cells: Array[Vector2i]) -> void:
 			look = Woods.SNOWY
 		elif ridge and look == Woods.SNOWY:
 			look = Seam.RIDGE_LOOK
+		# Where a region tones its pines and its look is Shade's free trees
+		# (the mountain road's ash), the Medieval Age's in their place take
+		# its tone as his did (PIX-686).
+		var toned := look == "" and kept.crowns_toned
+		look = Woods.over_crowns(look)
 		var under := NORTH.filter(func(step: Vector2i) -> bool: return _snag_at(cell + step, origin))
 		var right_under := under.any(func(step: Vector2i) -> bool: return step.y == -1)
 		var grown := AshLand.BOULDER if map_id != data.id and _field_by_id(map_id, there) == AshLand.BOULDER else -1
@@ -1223,6 +1229,9 @@ func _decor_rims(cells: Array[Vector2i]) -> void:
 			pieces.append_array(_clear_cover(cell, look, not under.is_empty(), true))
 		if plane:
 			Woods.whiten(pieces, origin + cell)
+		if toned:
+			for piece: Dictionary in pieces:
+				piece["toned"] = true
 		if map_id == data.id:
 			rim_woods[cell] = pieces
 		else:
@@ -1296,14 +1305,16 @@ func _edges(cell: Vector2i) -> int:
 
 ## Whether _decor_ridge stands the woods at `cell` (the map there in the
 ## plane: `at`): on a ridge between two maps (theirs alone to draw), or
-## within RIDGE_WOODS of it on this map or the map across it.
+## within RIDGE_WOODS of it on this map's rock or the map's across it (the
+## far woods over another map's open ground are the rims', PIX-685).
 func _ridge_draws(cell: Vector2i, at: Dictionary) -> bool:
 	for gap: Dictionary in ReachPlane.gaps():
 		if _ridge_of(gap).has_point(cell):
 			return true
 		if not _ridge_near(gap).has_point(cell):
 			continue
-		if not at.is_empty() and (at["map"] == data.id or (data.id in gap["maps"] and at["map"] in gap["maps"])):
+		if not at.is_empty() and (at["map"] == data.id or (data.id in gap["maps"] and at["map"] in gap["maps"])) \
+				and MapData.tile_by_id(at["map"], at["cell"]) == "mountain":
 			return true
 	return false
 
@@ -1387,7 +1398,7 @@ func _add_wood(piece: Dictionary, cell: Vector2i, beside := "", shade_beside := 
 	sprite.texture = _cut(piece["sheet"], rect)
 	sprite.position = Vector2(cell * TILE) + piece["foot"]
 	sprite.offset = Vector2(0, -rect.size.y / 2.0)
-	sprite.material = woods_sway if piece["own"] else decor_sway
+	sprite.material = woods_sway if piece["own"] and not piece.get("toned", false) else decor_sway
 	sprite.add_to_group("decor")
 	# A tree or a rock blocks the lantern's light, however small its
 	# picture (PIX-490, NightShadowsLayer).

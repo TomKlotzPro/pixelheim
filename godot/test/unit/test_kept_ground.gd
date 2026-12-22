@@ -101,6 +101,45 @@ func test_a_ruled_rim_under_the_woods_is_not_drawn() -> void:
 	assert_eq(deepwood.ground_at(Vector2i(30, 46)), PunyTerrain.corner_tile(["grass", "grass", "grass", "grass"], hash(Vector2i(30, 46))))
 
 
+## PIX-685: read with its own regions, the Reach's pad toned the
+## Frostgate's rock unlike its snow, so the ruled back rim the Frostgate
+## doesn't draw (above) ran straight across the snow off Greyhold's west
+## lawn, 23 corners on end. Every map's pad draws the rim over another map's
+## cells as that map does, but where the two read the burn apart, never more
+## than three corners on end.
+func test_a_pad_draws_the_back_rim_as_the_map_under_it() -> void:
+	var rim := PunyTerrain.corner_tile(["grass", "grass", "cliff", "cliff"], 0)
+	var kept := {}
+	for map_id: String in ReachPlane.maps():
+		var map := MapData.load_by_id(map_id)
+		kept[map_id] = KeptGround.of(map, map.grid, MapView.EDGE_PAD)
+	var runs: Array[String] = []
+	var compared := 0
+	for map_id: String in kept:
+		var mine: KeptGround = kept[map_id]
+		var origin := ReachPlane.origin(map_id)
+		var corners := mine.corners()
+		for y in range(corners.position.y, corners.end.y):
+			var run := 0
+			for x in range(corners.position.x, corners.end.x + 1):
+				var apart := false
+				var plane := origin + Vector2i(x, y)
+				var under: String = ReachPlane.at(plane).get("map", "")
+				if x < corners.end.x and under != "" and under != map_id \
+						and [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0)].all(func(step: Vector2i) -> bool: return ReachPlane.at(plane + step).get("map", "") == under):
+					compared += 1
+					var theirs: KeptGround = kept[under]
+					apart = mine.ground_at(Vector2i(x, y)) == rim and theirs.ground_at(plane - ReachPlane.origin(under)) != rim
+				if apart:
+					run += 1
+					continue
+				if run > AshLand.STRAIGHT:
+					runs.append("%s's pad over %s: %d corners to %s" % [map_id, ReachPlane.at(plane + Vector2i.LEFT).get("map", ""), run, plane])
+				run = 0
+	assert_gt(compared, 1000, "pads over other maps' cells")
+	assert_eq(runs, [] as Array[String], "no ruled rim a pad draws and the map under it doesn't")
+
+
 func test_coming_back_takes_it_from_what_was_kept() -> void:
 	var first := MapData.load_by_id("deepwood")
 	var kept := KeptGround.of(first, first.grid, MapView.EDGE_PAD)
