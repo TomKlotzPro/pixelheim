@@ -976,10 +976,7 @@ func test_a_message_is_laid_out_before_it_shows() -> void:
 	var story := GameState.progression
 	var was := story.prologue
 	story.prologue = Prologue.DONE
-	hud.objective_box = PanelContainer.new()
-	hud.objective_label = Label.new()
-	hud.objective_box.add_child(hud.objective_label)
-	hud.root.add_child(hud.objective_box)
+	hud.build_line(hud.root)
 	var messages := world.messages
 	messages.flash("The hounds fall back to ash. Someone is calling from Upper Street.")
 	# A frame for the words to lay out, the wait held where it is.

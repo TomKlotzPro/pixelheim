@@ -188,6 +188,55 @@ func test_stats_and_skills_fit_in_large_text() -> void:
 	assert_eq(out.size(), 0, "\n".join(out))
 
 
+## PIX-683: with Large reading text the French Next line ran off both edges
+## of the canvas, « À suivre » and the count cut. Every step the line can
+## say (the story's and every quest's, after the longest place and with a
+## count), in English and French at either size, keeps between the title's
+## margins on two lines at most, three in Large reading text, as a message's
+## plate does (test_hint_turns).
+func test_the_next_line_keeps_to_the_canvas() -> void:
+	var before: bool = GameState.settings.large_text
+	var doc: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/progression.json"))
+	var steps: Array[String] = []
+	for chapter: Dictionary in doc["mainQuest"]["chapters"]:
+		for step: Dictionary in chapter["steps"]:
+			steps.append(String(step["text"]))
+	# A quest's words as Bearing.of_quest has them: its objective's label, or
+	# its brief (a thing carried to someone else says its brief).
+	for quest: Dictionary in doc["quests"]:
+		var objective: Dictionary = quest["objective"]
+		steps.append(String(objective.get("label", quest.get("brief", ""))))
+		if objective["kind"] == "deliverTo":
+			steps.append(String(quest["brief"]))
+	var catalog: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/catalog.json"))
+	var layer := CanvasLayer.new()
+	add_child_autofree(layer)
+	var hud: Hud = autofree(Hud.new())
+	hud.build_line(layer)
+	var most := 0
+	for language in LANGUAGES:
+		Text.apply(language)
+		var place := ""
+		for name: String in catalog["places"].values():
+			place = Text.t(name) if Text.t(name).length() > place.length() else place
+		for large: bool in [false, true]:
+			GameState.settings.large_text = large
+			UiStyle.sized(hud.objective_label, UiStyle.reading(16))
+			UiStyle.sized(hud.objective_tag, UiStyle.reading(16), true)
+			for step in steps:
+				if step == "":
+					continue
+				var line := Bearing.line({"step": Text.t(step), "place": place, "progress": "10/10"})
+				hud.objective_label.text = line
+				hud.fit_line()
+				var box := hud.objective_box.get_rect()
+				var lines := hud.objective_label.get_line_count()
+				most = maxi(most, lines)
+				assert_true(box.position.x >= 80.0 and box.end.x <= 1200.0 and lines <= (3 if large else 2), "%s, %s: %s (%s, %d lines)" % [language, "large" if large else "normal", line, box, lines])
+	gut.p("the most lines a Next line takes: %d" % most)
+	GameState.settings.large_text = before
+
+
 ## PIX-672: the Ring Toss's score and its throw's word grow with Large
 ## reading text, as the ledger's status line does (they stayed small), and
 ## its longest word, a prize won, keeps inside its page in either language.

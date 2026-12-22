@@ -16,8 +16,10 @@ extends Screen
 ##    last, the tagline's moment (PIX-253): the courier should have ridden
 ##    south by noon, and stayed;
 ## 4. a card - Pixelheim, day one - and the day begins.
-## E (or a strike) moves the talk on; Esc skips to the day. With Reduce
-## motion the camera cuts, nothing shakes and the shadow stays away.
+## E (or a strike) moves the talk on and lets the card go, as a chapter's
+## card goes (PIX-688: the card named E and took none); Esc skips to the
+## day. With Reduce motion the camera cuts, nothing shakes and the shadow
+## stays away.
 
 ## How long the fires take to go out, and the sky to turn.
 const FIRES_SECONDS := 7.0
@@ -390,8 +392,11 @@ func _process(delta: float) -> void:
 
 
 func _command(event: InputEvent) -> Callable:
-	if _phase == "talk" and (event.is_action_pressed("interact") or event.is_action_pressed("attack")):
-		return _next
+	if event.is_action_pressed("interact") or event.is_action_pressed("attack"):
+		if _phase == "talk":
+			return _next
+		if _phase == "card":
+			return close
 	return Callable()
 
 

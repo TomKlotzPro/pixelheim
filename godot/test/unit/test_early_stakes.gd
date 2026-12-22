@@ -27,6 +27,22 @@ func test_a_fall_costs_at_least_a_night_at_the_inn() -> void:
 	assert_eq(state.spoils.death_toll(), 0, "the night of the fire is free")
 
 
+## PIX-687: an inn bed asks its price before it takes it, so the price it
+## asks is the price it takes: in the Hamlet, at half in a town, and nothing
+## from a purse short of it.
+func test_a_bed_takes_the_price_it_asks() -> void:
+	for tier: int in [1, 3]:
+		state.settlement.town_tier = tier
+		var asked: int = state.upkeep.night_cost()
+		state.pack.gold = 100
+		state.upkeep.rest_at_inn()
+		assert_eq(state.pack.gold, 100 - asked, "tier %d" % tier)
+	var short: int = state.upkeep.night_cost() - 1
+	state.pack.gold = short
+	state.upkeep.rest_at_inn()
+	assert_eq(state.pack.gold, short, "short of it: nothing taken")
+
+
 func test_health_trickles_back_at_rest() -> void:
 	state.hero.hp = 10
 	state.upkeep.regen_resting()

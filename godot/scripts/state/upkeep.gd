@@ -198,12 +198,18 @@ func use_item(item_id: String, ailing: Array = []) -> Dictionary:
 	return {"used": true, "text": text, "cures": item.get("cures", "")}
 
 
+## What a night at the inn costs, or in Sela's tent before it's rebuilt:
+## the price a bed asks before it takes it (PIX-687), and takes.
+func night_cost() -> int:
+	return Town.rest_cost_for(owner.town_tier())
+
+
 ## The inn, or Sela's tent before it's rebuilt: a bed for coin, half price
 ## in a town (restAtInn). Returns the night's line: one line on the plate
 ## (PIX-672: with Sela's word on the first night it was three, over the
 ## room; her word is her talk's now, Letters.room_line).
 func rest_at_inn() -> String:
-	var cost := Town.rest_cost_for(owner.town_tier())
+	var cost := night_cost()
 	if owner.pack.gold < cost:
 		return Text.t("No coin, no bed: a night costs %d gold.") % cost
 	owner.pack.gold -= cost

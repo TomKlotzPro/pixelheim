@@ -172,3 +172,18 @@ func test_a_talk_puts_the_dock_aside() -> void:
 	next.free()
 	assert_eq(world.hud.dock.modulate.a, 1.0, "back once the last has gone")
 	assert_false(world.hud.dock.visible, "hidden still, as the dawn left it")
+
+
+## PIX-688: the dawn's « Pixelheim / Day one » card said « E next » and took
+## no E, where a chapter's card has always gone on E. Every card goes on E
+## or a strike, as it goes on Esc: what holds the world for a breath and has
+## nothing to hear moves on with the story's key.
+func test_every_card_goes_on_e() -> void:
+	var dawn: DawnScreen = autofree(DawnScreen.new())
+	dawn._phase = "card"
+	var chapter: ChapterScreen = autofree(ChapterScreen.new())
+	for action: StringName in [&"interact", &"attack"]:
+		assert_true(dawn._command(_press(action)).is_valid(), "the dawn's card goes on %s" % action)
+		assert_true(chapter._command(_press(action)).is_valid(), "a chapter's card goes on %s" % action)
+	dawn._phase = "fires"
+	assert_false(dawn._command(_press(&"interact")).is_valid(), "the pan takes no E: its footer names Esc alone")

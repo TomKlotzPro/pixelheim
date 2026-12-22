@@ -24425,6 +24425,10 @@ msgid "1 skill"
 msgstr "1 compétence"
 
 #: scripts/world_interaction.gd
+msgid "A night here costs %d gold."
+msgstr "Une nuit ici coûte %d or."
+
+#: scripts/world_interaction.gd
 msgid "A night in the tent costs %d gold. Press {key:interact} again to sleep."
 msgstr "Une nuit sous la tente coûte %d or. Appuyez à nouveau sur {key:interact} pour dormir."
 
@@ -24469,6 +24473,10 @@ msgid "Not today"
 msgstr "Pas aujourd'hui"
 
 #: scripts/world_interaction.gd
+msgid "Not tonight"
+msgstr "Pas ce soir"
+
+#: scripts/world_interaction.gd
 msgid "Nothing learned to forget yet."
 msgstr "Rien d'appris à oublier pour l'instant."
 
@@ -24479,6 +24487,10 @@ msgstr "Rien que des cendres là où se dressait la maison. Le tableau de la pla
 #: scripts/world_interaction.gd
 msgid "Sela's stew simmers over the fire. Hunter's Stew is brewed at Vex's cauldron, behind the BREWS door."
 msgstr "Le ragoût de Sela mijote sur le feu. Le Ragoût du chasseur se prépare au chaudron de Vex, derrière la porte POTIONS."
+
+#: scripts/world_interaction.gd
+msgid "Sleep"
+msgstr "Dormir"
 
 #: scripts/world_interaction.gd
 msgid "The deed costs %d gold. Press {key:interact} again to sign it."

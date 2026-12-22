@@ -1270,7 +1270,7 @@ func apply_video() -> void:
 		messages.message_box.reset_size()
 		UiStyle.sized(hud.objective_label, UiStyle.reading(16))
 		UiStyle.sized(hud.objective_tag, UiStyle.reading(16), true)
-		hud.objective_box.reset_size()
+		hud.fit_line()
 	if settings.scanlines and crt == null:
 		crt = CanvasLayer.new()
 		crt.layer = 20

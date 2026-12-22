@@ -26,6 +26,9 @@ const NEXT_RISE := 38
 ## How much taller the line stands in Large reading text, BIG's line box
 ## for TEXT's (PIX-543: it grew down onto the dock's rim).
 const NEXT_LARGE := 11
+## How much higher it stands again for its lines past the first, its foot
+## kept (Hud.fit_line, PIX-683: a long French step in Large reading text).
+var next_lift := 0.0
 const PORTRAIT := 40
 const BARS := {
 	"hp": [Color("d8433f"), Color("ff8a80")],
@@ -130,7 +133,7 @@ func top() -> float:
 
 ## Where the HUD's words over the dock begin: the "Next" line's top.
 func words_top() -> float:
-	return plate.position.y - NEXT_RISE - (NEXT_LARGE if GameState.settings.large_text else 0)
+	return plate.position.y - NEXT_RISE - (NEXT_LARGE if GameState.settings.large_text else 0) - next_lift
 
 
 ## Experience: a strip across the dock under the frame's top edge (PIX-388):

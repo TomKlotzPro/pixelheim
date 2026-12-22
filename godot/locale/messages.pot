@@ -24425,6 +24425,10 @@ msgid "1 skill"
 msgstr ""
 
 #: scripts/world_interaction.gd
+msgid "A night here costs %d gold."
+msgstr ""
+
+#: scripts/world_interaction.gd
 msgid "A night in the tent costs %d gold. Press {key:interact} again to sleep."
 msgstr ""
 
@@ -24469,6 +24473,10 @@ msgid "Not today"
 msgstr ""
 
 #: scripts/world_interaction.gd
+msgid "Not tonight"
+msgstr ""
+
+#: scripts/world_interaction.gd
 msgid "Nothing learned to forget yet."
 msgstr ""
 
@@ -24478,6 +24486,10 @@ msgstr ""
 
 #: scripts/world_interaction.gd
 msgid "Sela's stew simmers over the fire. Hunter's Stew is brewed at Vex's cauldron, behind the BREWS door."
+msgstr ""
+
+#: scripts/world_interaction.gd
+msgid "Sleep"
 msgstr ""
 
 #: scripts/world_interaction.gd

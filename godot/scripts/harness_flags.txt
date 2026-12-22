@@ -114,7 +114,7 @@ near |  | below the map's first villager, facing them (the prompt) | near | 520
 picked |  | every patch on the map picked today and what it gave spent (the pack as it was), and the line above the dock looked at again (PIX-560: none left to pick today) | picked | 125
 chest |  | with --map town: the nook chest faced and opened | chest | 530
 station |  | the room's first station (a cauldron, a forge), or the one above --at's cell (PIX-402: the smithy's coal bed), faced and E pressed; the report adds tab= (PIX-234) | station | 540
-sleep |  | with --map town_inn: the room's first bed faced and E pressed, a night slept; the report adds clock= (PIX-246) | sleep | 550
+sleep |  | with --map town_inn: the room's first bed faced, E pressed and its price said yes to, a night slept; the report adds clock= (PIX-246, PIX-687) | sleep | 550
 --hunted | <ids> | named monsters already slain before the map loads (PIX-156; PIX-255: their lairs empty, a dungeon's shortcut open, a keepsake's family home); the report adds home= for them | hunted | 560
 reveal |  | the town risen (PIX-147): the lamps' stop, then the age's; with --hunted, the first one's homecoming (or the door of whoever its keepsake brought home, PIX-255) | reveal | 570
 rebuilt |  | back from the board with something built: the town redrawn, faded in, then its tour (PIX-238) | rebuilt | 580
@@ -157,7 +157,7 @@ film |  | with lookbook: each shot filmed for a moment too
 --looks | <a,b> | with lookbook: each shot in each of the app's looks named, a folder each (PIX-227)
 --out | <dir> | with lookbook: where it saves (res://lookbook)
 --wait | <s> | hold the shot s seconds (an entrance still playing) | wait | 760
-overflow |  | every piece of an open screen past the canvas, as OVERFLOW lines; the report adds overflow= (works headless) | overflow | 770
+overflow |  | every piece of an open screen past the canvas, and the HUD's Next line and message plate (PIX-683), as OVERFLOW lines; the report adds overflow= (works headless) | overflow | 770
 music |  | the report adds music=, the track playing: ashnight while the Night of Ash runs, the place's after it (PIX-498)
 --draw-every | <n> | a windowed run draws one frame in n, and every frame of the motion check's walk and of the picture at the end: stepped, the game is the same drawn or not, and software rendering takes most of a second a frame (tools/flows.sh: 60 in a window, a frame a second of the game's time, PIX-276)
 --shot | <file> | save the picture there, not res://screenshot.png: runs side by side each keep their own (tools/flows.sh, PIX-270)
