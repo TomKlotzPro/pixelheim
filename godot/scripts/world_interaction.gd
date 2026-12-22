@@ -931,8 +931,10 @@ func _prompt_target(cell: Vector2i) -> Rect2:
 	var box := Routes.station_with("box", map.id, cell, GameState.settlement) != "" \
 			or (map.id == Post.box_map() and cell == Post.box_cell() and GameState.posting.is_open())
 	var bench := Routes.station_with("bench", map.id, cell, GameState.settlement) != ""
-	# The square's two boards (PIX-690: with none, the cap went to the folk beside).
-	var board: bool = map.id == "town" and cell in [Town.project_board(), Town.bounty_board()]
+	# The square's two boards (PIX-690: with none, the cap went to the folk beside),
+	# but not on the Night of Ash, when the rebuilding isn't spoken of (PIX-510).
+	var board: bool = map.id == "town" and cell in [Town.project_board(), Town.bounty_board()] \
+			and GameState.progression.prologue == Prologue.DONE
 	var show: bool = (not chest.is_empty() and not GameState.spoils.is_opened(chest)) \
 			or fishing_here() or _station_at(cell) != "" or _bed_at(cell) or Ways.goes_down(map, cell) or map.notes.has(cell) or box or bench or board or _patch_ready(cell) \
 			or (map.id == "town_house" and _tile_in_hand(cell) in Household.FIXTURES)
