@@ -8565,6 +8565,10 @@ msgid "The ridge between regions shows where you've seen it, waypoints and goals
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The rims' trees off the screen are no longer sorted and drawn every frame, so a frame by the Deepwood costs up to 0.4 ms less in the browser, with every picture as before"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The river's foam turns over a pixel at a time, and a post's ring on still water frays in as it frays out"
 msgstr ""
 
