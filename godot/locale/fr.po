@@ -8565,6 +8565,10 @@ msgid "The ridge between regions shows where you've seen it, waypoints and goals
 msgstr "La crête entre les régions apparaît là où vous l'avez vue, les relais et les objectifs restent sur la page, et un objectif sous terre s'affiche à sa porte"
 
 #: assets/data/changelog.json
+msgid "The rims' trees off the screen are no longer sorted and drawn every frame, so a frame by the Deepwood costs up to 0.4 ms less in the browser, with every picture as before"
+msgstr "Les arbres des rebords hors de l'écran ne sont plus triés ni dessinés à chaque image : près des Bois-Profonds, une image coûte jusqu'à 0,4 ms de moins dans le navigateur, sans rien changer à ce qu'on voit"
+
+#: assets/data/changelog.json
 msgid "The river's foam turns over a pixel at a time, and a post's ring on still water frays in as it frays out"
 msgstr "L'écume de la rivière se renouvelle pixel par pixel, et l'anneau d'un poteau en eau calme apparaît peu à peu comme il s'efface"
 

@@ -61,7 +61,7 @@ func _sees_through(item: CanvasItem) -> bool:
 func _drawn(view: MapView) -> Dictionary:
 	var stand := view.actors
 	var buckets := {}
-	for sorted: Node in stand.get_children():
+	for sorted: Node in view.stood():
 		if not sorted is Node2D or not sorted.is_in_group("decor"):
 			continue
 		for item: Node in [sorted] + sorted.find_children("*", "", true, false):

@@ -46,6 +46,9 @@ static var _pieces := {}
 ## cast none.
 func build(view: MapView, slices: Slicer) -> void:
 	var standing := _Mesh.new()
+	# The woods over each map beside, a mesh a map, laid a share a unit too
+	# (PIX-673: the last unit laid them all, 1.31-1.38 ms cold).
+	var beside := {}
 	slices.add_each("shadows", UNITS, func(i: int) -> void:
 		if not view.has_ground_layers():
 			return
@@ -54,8 +57,14 @@ func build(view: MapView, slices: Slicer) -> void:
 		var casters := view.casters
 		for k in range(casters.size() * i / UNITS, casters.size() * (i + 1) / UNITS):
 			_stand(standing, casters[k])
+		for id: String in view.beside_casters:
+			var theirs: Array = view.beside_casters[id]
+			if i == 0:
+				beside[id] = _Mesh.new()
+			for k in range(theirs.size() * i / UNITS, theirs.size() * (i + 1) / UNITS):
+				_stand(beside[id], theirs[k])
 		if i == UNITS - 1:
-			_lay(view, standing))
+			_lay(view, standing, beside))
 
 
 ## What the settlements and the Post's roads put up that stands on the
@@ -107,7 +116,7 @@ func set_night(view: MapView, night: bool) -> void:
 
 ## The map's shadows: what stands (laid in `standing`), then the houses, in
 ## one group on the ground.
-static func _lay(view: MapView, standing: _Mesh) -> void:
+static func _lay(view: MapView, standing: _Mesh, beside: Dictionary) -> void:
 	var houses: Array[Rect2i] = []
 	if view.layers.has("pieces"):
 		houses = houses_of(view.buildings["pieces"])
@@ -119,13 +128,11 @@ static func _lay(view: MapView, standing: _Mesh) -> void:
 	group.fit_margin = 0.0
 	if not standing.points.is_empty():
 		group.add_child(standing.piece(false))
-	# The woods the map's pad stands over each map beside it, a mesh a map,
-	# hidden with them while that map draws its own (MapView.show_beside).
+	# The woods the map's pad stands over each map beside it, a mesh a map
+	# (laid in `beside`), hidden with them while that map draws its own
+	# (MapView.show_beside).
 	for id: String in view.beside_casters:
-		var beside := _Mesh.new()
-		for caster: Vector4 in view.beside_casters[id]:
-			_stand(beside, caster)
-		var piece := beside.piece(false)
+		var piece := (beside.get(id, _Mesh.new()) as _Mesh).piece(false)
 		group.add_child(piece)
 		(view.beside_nodes.get_or_add(id, []) as Array).append(piece)
 	if not houses.is_empty():
