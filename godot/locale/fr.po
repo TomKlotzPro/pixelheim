@@ -3121,6 +3121,10 @@ msgid "Behind the scenes: new ground for the regions to come (Shade's sea in thr
 msgstr "En coulisses : de nouveaux sols pour les régions à venir (la mer de Shade en trois profondeurs, quais, neige, glace et pavés) et un outil qui transforme un croquis en carte"
 
 #: assets/data/changelog.json
+msgid "Behind the scenes: only the maps that hold snow fray its edge, and the ground finds snow by its own tone"
+msgstr "Dans les coulisses : seules les cartes qui ont de la neige en effilochent le bord, et le sol reconnaît la neige à sa propre teinte"
+
+#: assets/data/changelog.json
 msgid "Behind the scenes: the bestiary, the villagers, the economy and the town now answer by name instead of being read straight from their tables, so the rules are easier to change without breaking another corner of the game"
 msgstr "En coulisses : le bestiaire, les villageois, l'économie et le village répondent désormais par leur nom au lieu d'être lus directement dans leurs tables : les règles sont plus faciles à changer sans casser un autre coin du jeu"
 
@@ -3891,6 +3895,10 @@ msgstr "Échap met le jeu en pause : copiez votre code de sauvegarde, ouvrez l
 #: assets/data/changelog.json
 msgid "Even Keel"
 msgstr "À niveau"
+
+#: assets/data/changelog.json
+msgid "Even Snow"
+msgstr "Neige égale"
 
 #: assets/data/changelog.json
 msgid "Evening Falls"
@@ -6083,6 +6091,10 @@ msgstr "Au-dessus de la tourbière"
 #: assets/data/changelog.json
 msgid "Over the Line"
 msgstr "Par-delà la ligne"
+
+#: assets/data/changelog.json
+msgid "Over the ground round the Frostgate the snow never comes more than a cell past its neighbours, corners included, so no finger of white runs down past the others, and the pass road's two grass verges under the avalanche take the snow alike"
+msgstr "Sur le sol autour de la Porte-Givre, la neige ne dépasse jamais ses voisines de plus d'une case, aux coins compris : plus aucun doigt blanc ne descend plus bas que les autres, et les deux bas-côtés herbeux de la route du col, sous l'avalanche, prennent la neige de la même façon"
 
 #: assets/data/changelog.json
 msgid "Overloaded, the pack says what it costs: chests holding an item stay shut"
