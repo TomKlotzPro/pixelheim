@@ -5873,6 +5873,10 @@ msgid "On the Night of Ash only the survivors are about, the shut gates say why,
 msgstr "Pendant la Nuit des cendres, seuls les survivants sont là, les portes fermées disent pourquoi, et personne ne parle de reconstruire avant que l'aube n'en décide"
 
 #: assets/data/changelog.json
+msgid "On the Night of Ash the bounty board, like the projects board, says it can wait for morning, and the Bestiary keeps its cards inside the page in French too, however high a foe's level"
+msgstr "Pendant la Nuit des Cendres, le tableau des primes dit comme celui des projets que cela peut attendre le matin, et le Bestiaire garde ses fiches dans la page en français aussi, quel que soit le niveau d'un monstre"
+
+#: assets/data/changelog.json
 msgid "On the Night of Ash the empty hall's hearth and candles are out"
 msgstr "Pendant la Nuit des Cendres, l'âtre et les bougies de la mairie vide sont éteints"
 
@@ -6773,6 +6777,10 @@ msgid "Saves have their own new format: a hero who has explored everything now s
 msgstr "Les sauvegardes ont leur nouveau format : un héros qui a tout exploré tient en 9 Ko au lieu de 300, et chaque sauvegarde prend une milliseconde au lieu de trente"
 
 #: assets/data/changelog.json
+msgid "Say What It Does"
+msgstr "Ce que fait E"
+
+#: assets/data/changelog.json
 msgid "Screens no longer draw over the HUD: a screen that dims the world puts the dock, the clock and the quill away while it's open, and at dawn the clock moves with the sky"
 msgstr "Les écrans ne passent plus par-dessus l'interface : un écran qui assombrit le monde range la barre, l'horloge et la plume tant qu'il est ouvert, et à l'aube l'horloge avance avec le ciel"
 
@@ -7655,6 +7663,10 @@ msgstr "Le reflet de l'étang des Bois-Profonds s'efface au lieu de finir en car
 #: assets/data/changelog.json
 msgid "The Dragon Post: once the story is done, Fafnyr flies the furthest piece of each day's post himself - fast, warm, occasionally on fire"
 msgstr "La Poste-Dragon : une fois l'histoire finie, Fafnyr porte lui-même la pièce la plus lointaine du courrier du jour - rapide, chaude, parfois en feu"
+
+#: assets/data/changelog.json
+msgid "The E cap always stands over what E will take: the house door, a signpost, a story gate and the Night of Bells' lanterns wear it, not the villager beside, and it steps aside from a door's plate and a hanging sign"
+msgstr "La touche E s'affiche toujours sur ce que E prendra : la porte de la maison, un panneau, une porte du récit et les lanternes de la Nuit des Cloches la portent, et non le villageois voisin, et elle s'écarte de l'encart d'une porte comme d'une enseigne"
 
 #: assets/data/changelog.json
 msgid "The E prompt sits just above what it opens and never hides it"
