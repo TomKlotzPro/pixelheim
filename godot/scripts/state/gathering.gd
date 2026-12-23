@@ -37,6 +37,14 @@ const APART := 6
 ## Walkable tiles something stands on (a statue, a cave mouth, a doorway):
 ## a patch keeps a cell away from them.
 const STANDING := ["shrine", "cave", "door"]
+## The first errand's ground (PIX-690: the fifth run in which a level-2
+## hero picking reeds walked into the marsh's wolves, the day's second reed
+## 6 cells from their camp): it deals only from its widest stretch out of
+## sight of every day camp (where a pack wanders and notices from:
+## camp_sight), the marsh's east by the gate's road, never a pocket between
+## two camps, so a camp is fought only by who seeks it. Its deck stays whole
+## (what the dressing keeps open, Hamlet.kept_on), so nothing else moves.
+const CLEAR_OF_CAMPS := ["marsh"]
 
 
 static func rules() -> Dictionary:
@@ -138,11 +146,15 @@ static func dealt_decks(dealing: Dictionary) -> Dictionary:
 ## every other day, the two homes of a material taking turns). A patch's id
 ## is its region's and its place in the day's deal ("forest_patch_1", the
 ## ids the fixed patches had), so what is picked is remembered as it always
-## was (gatheredAt), and tomorrow's patch of that id is a new one.
-static func patches_on(decks: Dictionary, day: int) -> Dictionary:
+## was (gatheredAt), and tomorrow's patch of that id is a new one. A region
+## of CLEAR_OF_CAMPS deals from its widest stretch out of sight of
+## `map_id`'s camps (clear_of_camps).
+static func patches_on(decks: Dictionary, day: int, map_id: String) -> Dictionary:
 	var out := {}
 	for region: String in decks:
 		var deck: Array = decks[region]
+		if region in CLEAR_OF_CAMPS:
+			deck = clear_of_camps(deck, map_id)
 		var rate := daily_in(region)
 		if deck.is_empty() or rate <= 0.0:
 			continue
@@ -152,6 +164,41 @@ static func patches_on(decks: Dictionary, day: int) -> Dictionary:
 		for k in mini(today, deck.size()):
 			out[_card_apart(deck, dealt + k, out)] = {"id": "%s_patch_%d" % [region, k + 1], "item": Bestiary.region_materials()[region]}
 	return out
+
+
+## The cards of `deck` out of sight of `map_id`'s day camps (a night pack
+## keeps none, PIX-252) that lie in the widest stretch of such cards, side
+## by side, in the deck's order.
+static func clear_of_camps(deck: Array, map_id: String) -> Array:
+	var homes := Bestiary.spawns_on(map_id).filter(func(spawn: Dictionary) -> bool: return not Packs.of_the_night(spawn)) \
+			.map(func(spawn: Dictionary) -> Vector2i: return Vector2i(int(spawn["x"]), int(spawn["y"])))
+	var sight := camp_sight()
+	var left := {}
+	for cell: Vector2i in deck:
+		if homes.all(func(home: Vector2i) -> bool: return maxi(absi(home.x - cell.x), absi(home.y - cell.y)) > sight):
+			left[cell] = true
+	var widest := {}
+	while not left.is_empty():
+		var first: Vector2i = left.keys()[0]
+		var stretch: Array[Vector2i] = [first]
+		left.erase(first)
+		var i := 0
+		while i < stretch.size():
+			for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				if left.erase(stretch[i] + step):
+					stretch.append(stretch[i] + step)
+			i += 1
+		if stretch.size() > widest.size():
+			widest.clear()
+			for cell: Vector2i in stretch:
+				widest[cell] = true
+	return deck.filter(func(cell: Vector2i) -> bool: return widest.has(cell))
+
+
+## How far (in cells, every way) a camp's pack sees from its home: as far as
+## it wanders, and as far again as it notices.
+static func camp_sight() -> int:
+	return int(Packs.rules()["wanderTiles"]) + int(Packs.rules()["noticeTiles"])
 
 
 ## Where in the day a region's deal falls, 0..1: from a start of its

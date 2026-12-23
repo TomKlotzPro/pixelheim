@@ -713,7 +713,8 @@ func _lower() -> void:
 ## and not dazed, no bite or shot told, its breath since the last over, the
 ## hero within its `range` (in cells, reached as an elite's move is), never
 ## from a waiting place in the ring (Packs.ring: the one pressing in has the
-## pack's bites, and its trick is one of them) and its pack's turn its own
+## pack's bites, and its trick is one of them; Foes.ring_place, never its
+## spot, which a pocket squeezes nearer in: PIX-691) and its pack's turn its own
 ## (Foes.take_turn, as wolves take theirs). Without either, a pack's waiting
 ## foes charged and swooped besides the bites, and a hero who stood fell to
 ## them.
@@ -724,9 +725,9 @@ func _may_start(delta: float) -> bool:
 	if ready_in > 0.0 or enemy.tell_left >= 0.0 or enemy.aim_left >= 0.0:
 		return false
 	var hero: Vector2 = world.player.global_position
-	var spot: Vector2 = world.foes.ring_spot(enemy)
+	var place: Vector2 = world.foes.ring_place(enemy)
 	var ring: Dictionary = Packs.rules()["ring"]
-	if spot != Vector2.INF and spot.distance_to(hero) > (float(ring["near"]) + float(ring["far"])) / 2.0:
+	if place != Vector2.INF and place.distance_to(hero) > (float(ring["near"]) + float(ring["far"])) / 2.0:
 		return false
 	return EliteBrain.in_reach(trick, enemy.global_position, hero, enemy.past(hero - enemy.global_position)) and world.foes.take_turn(enemy)
 
@@ -1003,9 +1004,9 @@ func _may_rally(delta: float) -> bool:
 	if mates.is_empty() or mates.any(func(mate: Enemy) -> bool: return mate.fighter.has("rallied")):
 		return false
 	var hero: Vector2 = world.player.global_position
-	var spot: Vector2 = world.foes.ring_spot(enemy)
+	var place: Vector2 = world.foes.ring_place(enemy)
 	var ring: Dictionary = Packs.rules()["ring"]
-	if spot != Vector2.INF and spot.distance_to(hero) < (float(ring["near"]) + float(ring["far"])) / 2.0:
+	if place != Vector2.INF and place.distance_to(hero) < (float(ring["near"]) + float(ring["far"])) / 2.0:
 		return false
 	return world.foes.take_turn(enemy)
 

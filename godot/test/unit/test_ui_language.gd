@@ -151,6 +151,50 @@ func test_a_bestiary_row_names_the_met_and_keeps_a_boss_unknown() -> void:
 	GameState.progression = kept[1]
 
 
+## PIX-690: the Skills card's French read « 1,1x FOR en dégâts », a formula
+## in English dress. A multiplier reads « ×1,1 » in French, kept to its stat
+## by a narrow no-break space, as a number keeps to its unit.
+func test_a_skills_multiplier_reads_in_french() -> void:
+	var skills: SkillsScreen = autofree(preload("res://scripts/skills_screen.gd").new())
+	var entry := {"skill": {"kind": "damage", "multiplier": 1.1, "stat": "strength", "mpCost": 6}}
+	assert_string_starts_with(skills._numbers(entry), "1.1x STR damage · 6 ")
+	Text.apply("fr")
+	var said := skills._numbers(entry)
+	Text.apply("en")
+	assert_string_starts_with(said, "×1,1 FOR en dégâts · 6 ")
+
+
+## PIX-690: the Goblin Digger's French tip ran the second page's card to the
+## screen's edge, 5 px of margin against 80. Every kind met and its trick
+## seen, every page keeps the card's size, in either language.
+func test_every_bestiary_page_keeps_its_card() -> void:
+	var kept := [GameState.hero, GameState.progression]
+	var lent: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	lent.new_game("Aldegonde", "ranger")
+	GameState.hero = lent.hero
+	GameState.progression = lent.progression
+	for id: String in Bestiary.monster_ids():
+		lent.progression.met[id] = 1
+		if Tricks.says(id) != "":
+			lent.progression.tricks.append(id)
+	for lang: String in ["en", "fr"]:
+		Text.apply(lang)
+		var codex: CodexScreen = preload("res://scripts/codex_screen.gd").new()
+		add_child_autofree(codex)
+		codex.tab = 1
+		var card: Control = codex.body.get_parent()
+		for page in CodexScreen.pages():
+			codex.page = page
+			codex._show()
+			await wait_process_frames(2)
+			assert_eq(card.size.round(), CodexScreen.CARD.size, "%s: page %d keeps its card (%.2f x %.2f)" % [lang, page + 1, card.size.x, card.size.y])
+		codex.close()
+		await wait_process_frames(1)
+	Text.apply("en")
+	GameState.hero = kept[0]
+	GameState.progression = kept[1]
+
+
 ## PIX-672: the Bestiary and the journal wrote « the Frostgate pass, the ice
 ## cave » where the map writes « The Frostgate Pass », « The Ice Cave »: a
 ## region, a relic's place or a named foe's lair that names a place on the

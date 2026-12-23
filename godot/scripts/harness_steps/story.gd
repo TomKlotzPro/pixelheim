@@ -142,6 +142,13 @@ func step_newcomer() -> void:
 ## keys would, whatever hunts them; false when they fell or no way led there.
 func _walk_to(cell: Vector2i) -> bool:
 	var grid := Packs.route_grid(world.map, Rect2i(Vector2i.ZERO, world.map.size))
+	# Round the folk standing on the way, and the row their head rises into,
+	# as a player goes (PIX-690: from the reeds in the marsh's east, the way
+	# to the herbs ran through Wren).
+	for villager: Npc in h.get_tree().get_nodes_in_group("npcs"):
+		for at: Vector2i in [villager.cell, villager.cell + Vector2i.UP]:
+			if not villager.away and grid.is_in_boundsv(at):
+				grid.set_point_solid(at)
 	for step: Vector2i in Packs.route(grid, world.player_cell, cell):
 		var since := GameClock.seconds()
 		while world.player.position.distance_to(MapView.center(step)) > 2.0:

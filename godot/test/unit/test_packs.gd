@@ -316,6 +316,9 @@ func test_a_pack_against_a_wall_keeps_its_spots() -> void:
 ## too or not (PIX-669): each has a place round the hero, on open ground
 ## their side of the rock and a cell apart, one pressing in short of halfway
 ## to where the rest wait (PIX-644: it never roars), and once in, keeps it.
+## PIX-691: so too walked straight up into it from the south (the harness's
+## `--at 32,11 --walk r,r,r,r,u,u,u`), the pack where that left it: one had
+## the hero's own for seconds, the open cells' middles between the turns.
 func test_a_pack_spreads_round_a_hero_in_a_pocket() -> void:
 	var map := MapData.new()
 	for x in range(30, 45):
@@ -326,13 +329,22 @@ func test_a_pack_spreads_round_a_hero_in_a_pocket() -> void:
 	var ring: Dictionary = Packs.rules()["ring"]
 	var halfway := (float(ring["near"]) + float(ring["far"])) / 2.0
 	var wrong: Array[String] = []
+	# Where the pack stood (Packs.stands: home 36,8, then 37,8 and 36,9),
+	# one shoved off the hero.
+	var home: Array[Vector2] = [Packs.middle(Vector2i(36, 8)), Packs.middle(Vector2i(37, 8)) + Vector2(0, -2), Packs.middle(Vector2i(36, 9))]
+	var walked_in: Array[Vector2] = [Vector2(581.2, 152.2), Vector2(594.8, 132.0), Vector2(601.3, 153.0)]
+	var stands: Array = [
+		[Packs.middle(Vector2i(37, 8)), home], [Packs.middle(Vector2i(37, 8)) + Vector2(2, -6), home], [Packs.middle(Vector2i(37, 9)), home],
+		[Packs.middle(Vector2i(37, 9)) + Vector2(2, -3), home], [Packs.middle(Vector2i(36, 9)) + Vector2(3, 0), home],
+		[Vector2(597.25, 136.4), walked_in], [Vector2(598.25, 132.4), walked_in],
+		[Vector2(602.25, 145.4), [Vector2(583.4, 154.7), Vector2(602.9, 133.2), Vector2(599.1, 154.7)] as Array[Vector2]],
+	]
 	for presses: Array[bool] in [[] as Array[bool], [false, false, true] as Array[bool]]:
-		for hero: Vector2 in [Packs.middle(Vector2i(37, 8)), Packs.middle(Vector2i(37, 8)) + Vector2(2, -6), Packs.middle(Vector2i(37, 9)), Packs.middle(Vector2i(37, 9)) + Vector2(2, -3), Packs.middle(Vector2i(36, 9)) + Vector2(3, 0)]:
+		for stand: Array in stands:
+			var hero: Vector2 = stand[0]
 			var body := hero + BODY_AT
 			assert_true(Packs.walks_straight(map, body, body), "%s: the hero stands on open ground" % hero)
-			# Where the pack stood (Packs.stands: home 36,8, then 37,8 and 36,9),
-			# one shoved off the hero.
-			var at: Array[Vector2] = [Packs.middle(Vector2i(36, 8)), Packs.middle(Vector2i(37, 8)) + Vector2(0, -2), Packs.middle(Vector2i(36, 9))]
+			var at: Array[Vector2] = stand[1].duplicate()
 			for i in at.size():
 				if at[i].distance_to(hero) < 6.0:
 					at[i] = hero + Vector2(-4, 6)
@@ -363,6 +375,19 @@ func test_a_pack_spreads_round_a_hero_in_a_pocket() -> void:
 				was = places
 				last = spots
 	assert_eq(wrong, [] as Array[String], "the pack round the hero in the pocket")
+
+
+## PIX-691: last tick's spots without their places in the ring keep
+## nothing (spread read past the end of `was`).
+func test_spots_kept_without_their_places_keep_nothing() -> void:
+	var map := MapData.new()
+	for x in 12:
+		for y in 12:
+			map.grid[Vector2i(x, y)] = "grass"
+	var hero := Packs.middle(Vector2i(6, 6))
+	var ring := Packs.ring(hero, [hero + Vector2(-40, 0), hero + Vector2(40, 0)] as Array[Vector2])
+	var last: Array[Vector2] = [hero + Vector2(0, 30), hero + Vector2(0, -30)]
+	assert_eq(Packs.spread(map, hero, ring, BODY_AT, last), ring, "the ring as it is, open all round")
 
 
 ## Every cell a hero can appear on, per map: its spawn, its doors, where

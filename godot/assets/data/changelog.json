@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.469.0",
+      "date": "2026-12-22",
+      "codename": "Clear Paths",
+      "notes": [
+        "The marsh reed errand grows its reeds by the gate's road, out of sight of every camp, so a new hero no longer picks them among the wolves, and the quest arrow points only at a patch that grew today",
+        "Sela's tent names its price like the inn's beds, the E cap stands over what E will take, the mountain road's rims grow a pine wood again, no foe is squeezed onto the hero in a tight spot, and the snowy woods west of Greyhold end ragged"
+      ]
+    },
+    {
       "version": "0.468.0",
       "date": "2026-12-22",
       "codename": "Small Mercies",

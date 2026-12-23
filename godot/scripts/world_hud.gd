@@ -802,6 +802,11 @@ func update_arrow() -> void:
 	# beside it (PIX-689: on screen, the reed patch read as nothing): the
 	# arrow stands over it, pointing down, till the hero is a cell from it.
 	var gathering: bool = String(bearing.get("gather", "")) != "" and bearing["map_id"] == world.map.id
+	if gathering:
+		# Only over a patch ready there (PIX-690: on a day the map grew none,
+		# a frost lily's two homes taking turns, the lead's cell is bare).
+		var patch: Dictionary = world.view.patches.get(bearing["cell"], {})
+		gathering = patch.get("item", "") == bearing["gather"] and Gathering.is_ready(GameState.world, patch["id"])
 	var off: Vector2i = bearing.get("cell", Bearing.NOWHERE) - world.player_cell
 	arrow_over = target != Vector2.INF and area.has_point(on_screen) and gathering and maxi(absi(off.x), absi(off.y)) > 1
 	arrow.visible = target != Vector2.INF and (arrow_over or not area.has_point(on_screen))

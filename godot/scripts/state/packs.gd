@@ -193,7 +193,16 @@ static func ring(hero: Vector2, at: Array[Vector2], presses: Array[bool] = []) -
 ## the ring then (the hero standing and the pack the same: Foes.ring_spot),
 ## a foe keeps its spot while its place is as far off: each foe's step
 ## turned the ring a hair, a spot by a wall went from open to shut and back,
-## and its foe's spot flipped 30 degrees round every tick.
+## and its foe's spot flipped 30 degrees round every tick. `last` without
+## `was` keeps nothing.
+##
+## PIX-691: walked straight up into that pocket, a foe still had the hero's
+## own for seconds: the pocket's open cells, 16 px apart, fit a foe's feet
+## within 3-4 px of their middles, and the turns and squeezes stepped past
+## them. With none found, an open cell round the hero, at its middle or
+## with the feet in one of its corners, no nearer than `near` and within
+## the ring's reach (a pressing one short of halfway), a cell from the
+## others and walked to straight, nearest its place first.
 static func spread(map: MapData, hero: Vector2, spots: Array[Vector2], body_at: Vector2, last: Array[Vector2] = [], was: Array[Vector2] = []) -> Array[Vector2]:
 	var out: Array[Vector2] = spots.duplicate()
 	var taken: Array[Vector2] = []
@@ -211,7 +220,7 @@ static func spread(map: MapData, hero: Vector2, spots: Array[Vector2], body_at: 
 		# Within a pixel, not is_equal_approx's relative hair: far out on a big
 		# map float32 misses that now and then (the ring's radii, 11 and 28, are
 		# far apart).
-		if i < last.size() and last[i] != hero and absf(was[i].distance_to(hero) - spots[i].distance_to(hero)) < 1.0:
+		if i < mini(last.size(), was.size()) and last[i] != hero and absf(was[i].distance_to(hero) - spots[i].distance_to(hero)) < 1.0:
 			out[i] = last[i]
 			taken.append(last[i])
 		else:
@@ -235,6 +244,22 @@ static func spread(map: MapData, hero: Vector2, spots: Array[Vector2], body_at: 
 			reach += -SQUEEZE if place > halfway else SQUEEZE
 			if reach <= near or (reach >= halfway and place < halfway):
 				reach = 0.0
+		if out[i] == hero:
+			var furthest := float(ring["reachTiles"]) * TILE if place > halfway else halfway - 0.01
+			var fit := (Vector2(TILE, TILE) - FEET) / 2.0
+			var open: Array[Vector2] = []
+			for dx in range(-2, 3):
+				for dy in range(-2, 3):
+					for corner: Vector2 in [Vector2.ZERO, -fit, Vector2(fit.x, -fit.y), Vector2(-fit.x, fit.y), fit]:
+						var spot := middle(cell_of(hero) + Vector2i(dx, dy)) + corner
+						if spot.distance_to(hero) >= near and spot.distance_to(hero) <= furthest:
+							open.append(spot)
+			open.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.distance_squared_to(spots[i]) < b.distance_squared_to(spots[i]))
+			for spot in open:
+				if taken.all(func(other: Vector2) -> bool: return other.distance_to(spot) >= TILE) and walks_straight(map, spot, spot) and walks_straight(map, body, spot):
+					out[i] = spot
+					taken.append(spot)
+					break
 	return out
 
 

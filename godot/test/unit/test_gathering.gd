@@ -101,7 +101,7 @@ func test_the_same_day_grows_the_same_patches() -> void:
 		var again := Gathering.decks(MapData.load_by_id(map_id))
 		assert_eq_deep(once, again)
 		for day in [0, 1, 7, 52, 400]:
-			assert_eq_deep(Gathering.patches_on(once, day), Gathering.patches_on(again, day))
+			assert_eq_deep(Gathering.patches_on(once, day, map_id), Gathering.patches_on(again, day, map_id))
 
 
 func test_another_day_grows_them_elsewhere() -> void:
@@ -110,10 +110,14 @@ func test_another_day_grows_them_elsewhere() -> void:
 		var seen := {}
 		var grown := 0
 		for day in 60:
-			var today := Gathering.patches_on(decks, day)
-			var tomorrow := Gathering.patches_on(decks, day + 1)
+			var today := Gathering.patches_on(decks, day, map_id)
+			var tomorrow := Gathering.patches_on(decks, day + 1, map_id)
 			for cell: Vector2i in today:
 				assert_false(tomorrow.has(cell), "%s: %s again the next day (%d)" % [map_id, cell, day])
+				# The marsh's reeds turn on their narrower stretch (PIX-690,
+				# test_leads' test_every_reed_grows_out_of_every_camps_sight).
+				if String(today[cell]["id"]).get_slice("_patch", 0) in Gathering.CLEAR_OF_CAMPS:
+					continue
 				seen[cell] = true
 				grown += 1
 			# A day's patches never sit side by side.
@@ -124,7 +128,7 @@ func test_another_day_grows_them_elsewhere() -> void:
 		assert_gt(grown, 0, "%s grows patches" % map_id)
 		assert_true(seen.size() >= grown * 0.9, "%s: two months, hardly a cell twice (%d of %d)" % [map_id, seen.size(), grown])
 	var decks := Gathering.decks(MapData.load_by_id("overworld"))
-	assert_ne(Gathering.patches_on(decks, 3).keys(), Gathering.patches_on(decks, 4).keys())
+	assert_ne(Gathering.patches_on(decks, 3, "overworld").keys(), Gathering.patches_on(decks, 4, "overworld").keys())
 
 
 func test_every_day_grows_each_materials_supply_exactly() -> void:
@@ -135,17 +139,17 @@ func test_every_day_grows_each_materials_supply_exactly() -> void:
 	for day in 40:
 		var grown := {}
 		for map_id: String in WILD:
-			var today := Gathering.patches_on(decks[map_id], day)
+			var today := Gathering.patches_on(decks[map_id], day, map_id)
 			for cell: Vector2i in today:
 				grown[today[cell]["item"]] = int(grown.get(today[cell]["item"], 0)) + 1
 		for material: String in daily:
 			assert_eq(grown.get(material, 0), int(daily[material]), "day %d: %s %s" % [day, daily[material], material])
 	# The rare ones' two homes take turns.
 	for day in 6:
-		var shafts := Gathering.patches_on(decks["shafts"], day).size()
-		var mines := Gathering.patches_on(decks["blackiron"], day).size()
+		var shafts := Gathering.patches_on(decks["shafts"], day, "shafts").size()
+		var mines := Gathering.patches_on(decks["blackiron"], day, "blackiron").size()
 		assert_eq(shafts + mines, 1, "day %d: the shafts or the mines" % day)
-		assert_ne(shafts, Gathering.patches_on(decks["shafts"], day + 1).size(), "the shafts every other day")
+		assert_ne(shafts, Gathering.patches_on(decks["shafts"], day + 1, "shafts").size(), "the shafts every other day")
 
 
 func test_a_day_grows_no_more_than_its_cap() -> void:
@@ -158,7 +162,7 @@ func test_a_day_grows_no_more_than_its_cap() -> void:
 			expected += Gathering.daily_in(region)
 		var total := 0
 		for day in 200:
-			var today := Gathering.patches_on(decks, day)
+			var today := Gathering.patches_on(decks, day, map_id)
 			assert_true(today.size() <= cap, "%s: %d patches on day %d, at most %d" % [map_id, today.size(), day, cap])
 			var by_region := {}
 			for cell: Vector2i in today:
@@ -172,7 +176,7 @@ func test_a_day_grows_no_more_than_its_cap() -> void:
 	# The whole overworld: three herbs, three reeds and two ember shards a
 	# day, where twelve fixed patches grew back every 300 steps.
 	var overworld := Gathering.decks(MapData.load_by_id("overworld"))
-	assert_eq(Gathering.patches_on(overworld, 10).size(), 8)
+	assert_eq(Gathering.patches_on(overworld, 10, "overworld").size(), 8)
 
 
 func test_a_patch_picked_stays_picked_till_the_morning() -> void:
@@ -219,12 +223,12 @@ func test_the_map_grows_a_new_days_patches_while_the_hero_is_there() -> void:
 	GameState.world.steps = 5 * DAY + 10.0
 	view.plan(map.spawn)
 	var first := view.patches.duplicate()
-	assert_eq_deep(first, Gathering.patches_on(view.patch_decks, 5))
+	assert_eq_deep(first, Gathering.patches_on(view.patch_decks, 5, map.id))
 	assert_false(view.deal_patches(5), "dealt already")
 	GameState.world.steps = 6 * DAY + 1.0
 	assert_true(view.deal_patches(Gathering.day_of(GameState.world.steps)), "a new day")
 	assert_eq(view.patch_day, 6)
-	assert_eq_deep(view.patches, Gathering.patches_on(view.patch_decks, 6))
+	assert_eq_deep(view.patches, Gathering.patches_on(view.patch_decks, 6, map.id))
 	for cell: Vector2i in first:
 		assert_false(view.patches.has(cell), "yesterday's %s is gone" % cell)
 	GameState.world.steps = steps

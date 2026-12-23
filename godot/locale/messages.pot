@@ -6801,6 +6801,10 @@ msgid "Sela's slime hunt names one place, the fields east of town, and her helme
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Sela's tent names its price like the inn's beds, the E cap stands over what E will take, the mountain road's rims grow a pine wood again, no foe is squeezed onto the hero in a tight spot, and the snowy woods west of Greyhold end ragged"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Sell all your junk in one go, choose how many of a stack to sell, and buy back what you just sold at the price you got, until you leave the counter"
 msgstr ""
 
@@ -8406,6 +8410,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The map shows the world as it stands: every map you've found is a page, turned with left and right, its roads out and regions named, and the village drawn small inside its walls"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The marsh reed errand grows its reeds by the gate's road, out of sight of every camp, so a new hero no longer picks them among the wolves, and the quest arrow points only at a patch that grew today"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -24449,10 +24457,6 @@ msgid "A night here costs %d gold."
 msgstr ""
 
 #: scripts/world_interaction.gd
-msgid "A night in the tent costs %d gold. Press {key:interact} again to sleep."
-msgstr ""
-
-#: scripts/world_interaction.gd
 msgid "A workbench for this shelf: %d gold. It counts as a trade level more when you craft at home. Press {key:interact} again to buy it."
 msgstr ""
 
@@ -24506,6 +24510,10 @@ msgstr ""
 
 #: scripts/world_interaction.gd
 msgid "Sela's stew simmers over the fire. Hunter's Stew is brewed at Vex's cauldron, behind the BREWS door."
+msgstr ""
+
+#: scripts/world_interaction.gd
+msgid "Sela's tent"
 msgstr ""
 
 #: scripts/world_interaction.gd

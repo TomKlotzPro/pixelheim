@@ -512,11 +512,12 @@ func test_lines_said_along_show_in_turn_ahead_of_the_rest() -> void:
 
 
 ## PIX-689: Sela's « Press E again to sleep » was still up in the town
-## hall. A question goes with the place it was asked in (World._enter_map
-## drops it with the door's nameplate); anything else on the plate stays.
+## hall (her tent asks in a box since PIX-690; the deed still asks so). A
+## question goes with the place it was asked in (World._enter_map drops it
+## with the door's nameplate); anything else on the plate stays.
 func test_a_question_goes_with_its_place() -> void:
 	var messages := world.messages
-	var question := "A night in the tent costs 10 gold. Press E again to sleep."
+	var question := "The deed costs 500 gold. Press E again to sign it."
 	messages.ask(question)
 	assert_eq(messages.message_label.text, question)
 	messages.drop_question()
@@ -524,6 +525,32 @@ func test_a_question_goes_with_its_place() -> void:
 	messages.flash("Slime Trouble: 2/3.")
 	messages.drop_question()
 	assert_eq(messages.message_label.text, "Slime Trouble: 2/3.", "only the question goes")
+
+
+## PIX-690 (PIX-689's review): the quest arrow points down over the
+## bearing's cell on the screen only while a patch of what it leads to
+## grows ready there; on a day the map grew none (a frost lily's two homes
+## take turns) the cell is bare ground, and the arrow has nothing to show.
+func test_the_arrow_points_down_only_over_a_ready_patch() -> void:
+	world.map.id = "overworld"
+	world.view = MapView.new(world.map, null)
+	world.player = autofree(preload("res://test/bare_hero.gd").new())
+	world.player_cell = Vector2i(30, 30)
+	world.player.position = MapView.center(world.player_cell)
+	hud.arrow = Hud.Arrow.new()
+	hud.root.add_child(hud.arrow)
+	var cell := Vector2i(10, 10)
+	hud.bearing = {"gather": "marsh_reed", "map_id": "overworld", "cell": cell, "who": ""}
+	world.view.patches = {cell: {"id": "marsh_patch_1", "item": "marsh_reed"}}
+	hud.update_arrow()
+	assert_true(hud.arrow_over and hud.arrow.visible, "over a reed ready to pick")
+	GameState.world.gathered_at["marsh_patch_1"] = GameState.world.steps
+	hud.update_arrow()
+	assert_false(hud.arrow_over or hud.arrow.visible, "picked: nothing to point at")
+	GameState.world.gathered_at.erase("marsh_patch_1")
+	world.view.patches = {}
+	hud.update_arrow()
+	assert_false(hud.arrow_over or hud.arrow.visible, "a day that grew none here: bare ground")
 
 
 ## The Cheese Run handed in 2.4 s after it was taken: the plate kept « Quest

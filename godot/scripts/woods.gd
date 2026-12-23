@@ -56,7 +56,14 @@ const LOOKS := {
 	"deep": [["pine", "pine", "round", "round", "round"], 8],
 	"green": [["round", "round", "pine"], 6],
 	"snowy": [["snowy"], 0],
+	"pines": [["pine", "pine", "pine", "pine", "round"], 0],
 }
+## The woods over the crowns where a region tones its pines (over_crowns:
+## the mountain road's ash): a pine wood, his three pines tall and small
+## with a round tree in five, no big round one, and its foot broken by a
+## tall one as the snowy woods' is (PIX-691: the green's round trees toned
+## ash read as a beige mass where his pines had stood).
+const PINES := "pines"
 const REGION_LOOKS := {"deepwood": "deep", "forest": "green", "castle": "green", "coast": "green", "frost": "snowy", "": "green"}
 ## The open ground a ridge's rim faces that keeps Shade's free trees on it:
 ## the Ash's and the mire's (theirs are their own looks).
@@ -180,12 +187,14 @@ static func look_by_id(map_id: String, cell: Vector2i) -> String:
 
 ## The look of the woods two a cell over the crowns (RIDGE: a rim's, the
 ## ridge's, their cover and front trees) where the woods' look is `look`:
-## where that is Shade's free trees (""), the ridge's own green. Two of his a
-## cell (8 of his 11 one small pine) stood a block of one pine in rows on the
-## Reach's green rock in the Ash and on every rim of the mountain road
-## (PIX-686); his free trees still step out singly onto a rim's lip.
-static func over_crowns(look: String) -> String:
-	return look if look != "" else REGION_LOOKS[""]
+## where that is Shade's free trees (""), the ridge's own green, or where a
+## region tones them (`toned`: the mountain road's ash) a pine wood (PINES).
+## Two of his a cell (8 of his 11 one small pine) stood a block of one pine
+## in rows on the Reach's green rock in the Ash and on every rim of the
+## mountain road (PIX-686); his free trees still step out singly onto a
+## rim's lip.
+static func over_crowns(look: String, toned := false) -> String:
+	return look if look != "" else (PINES if toned else REGION_LOOKS[""])
 
 
 static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictionary) -> String:
@@ -317,8 +326,8 @@ static func edge_trees(cell: Vector2i, look: String, choice: int, edges: int) ->
 		# Under snow Shade drew his small pines alike, all of a height: one
 		# of the two grows tall, west or east, in two cells of three, never
 		# more than two cells on end without (PIX-680: the Frostgate's rims
-		# ended on a straight band of one tree).
-		var tall: int = [-1, 1, 0][posmod(cell.x + (h >> 24) % 2, 3)] if look == SNOWY else 0
+		# ended on a straight band of one tree). So in a pine wood (PINES).
+		var tall: int = [-1, 1, 0][posmod(cell.x + (h >> 24) % 2, 3)] if look in [SNOWY, PINES] else 0
 		for side: int in [-1, 1]:
 			out.append(_tree(cell, 8 + side, FOOT + Vector2(side * 4 + (h >> (16 + side)) % 5 - 2, _drop(h)), look, look != "", choice, false, side != tall, side == tall))
 	for side: int in [WEST, EAST]:
@@ -357,7 +366,7 @@ static func _tree(cell: Vector2i, salt: int, foot: Vector2, look: String, mediev
 	var kind: String = kinds[h % kinds.size()]
 	if (h >> 4) % 100 < int(LOOKS[look][1]):
 		kind = "autumn"
-	if big and look != SNOWY:
+	if big and look not in [SNOWY, PINES]:
 		var at: Vector2i = BIG[(h >> 8) % BIG.size()]
 		return {"sheet": SHEET, "rect": Rect2(at * 16, Vector2(32, 32)), "foot": foot, "own": true, "tall": true}
 	var short := small or (not tall and (h >> 12) % 100 < 22)

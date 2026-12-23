@@ -89,8 +89,10 @@ class StubHero extends "res://test/bare_hero.gd":
 ## the world left out: who fell, and what they were worth.
 class StubFoes extends Foes:
 	var fallen: Array[Dictionary] = []
-	## Each foe's place in the ring round the hero, none by default.
+	## Each foe's spot in the ring round the hero, none by default, and its
+	## place there where a wall or a pocket moved it (by default its spot).
 	var spots := {}
+	var places := {}
 
 	func on_enemy_noticed(_foe: Node) -> void:
 		pass
@@ -100,6 +102,9 @@ class StubFoes extends Foes:
 
 	func ring_spot(foe: Node) -> Vector2:
 		return spots.get(foe, Vector2.INF)
+
+	func ring_place(foe: Node) -> Vector2:
+		return places.get(foe, ring_spot(foe))
 
 
 ## The pieces stand nowhere in the tree: the bare world frees them with
@@ -692,6 +697,29 @@ func test_a_pack_charges_one_at_a_time_and_only_from_close_in() -> void:
 	(_world.foes as StubFoes).spots[waiting] = HERO_AT + Vector2(0, float(ring["near"]))
 	_run(waiting, TICK)
 	assert_eq(waiting.trick.state, "", "nor, pressing in too, while another charges")
+
+
+## PIX-691: in a pocket a waiting foe's spot is squeezed nearer in (Packs.
+## spread, PIX-682), 12 px from the hero; it still waits by its place in the
+## ring: it neither charges nor swoops, and it may roar. Judged by its spot,
+## a squeezed one charged and never roared.
+func test_a_waiting_foe_squeezed_in_still_waits() -> void:
+	var ring: Dictionary = Packs.rules()["ring"]
+	var stub := _world.foes as StubFoes
+	for kind: String in ["yeti", "wyvern"]:
+		var squeezed := _foe(kind, false, HERO_AT + Vector2(0, 12))
+		stub.spots[squeezed] = HERO_AT + Vector2(0, 12)
+		stub.places[squeezed] = HERO_AT + Vector2(0, float(ring["far"]))
+		_run(squeezed, 0.8 + TICK)
+		assert_eq(squeezed.trick.state, "", "%s: waiting its turn, squeezed in: no %s" % [kind, Bestiary.trick(kind)["trick"]])
+		squeezed.free()
+	var orcs := _orcs()
+	var loud: Node = orcs[1]
+	loud.position = HERO_AT + Vector2(-12, 0)
+	stub.spots[loud] = loud.position
+	stub.places[loud] = HERO_AT + Vector2(-float(ring["far"]), 0)
+	_run(loud, 1.2 + TICK)
+	assert_eq(loud.trick.state, "roar", "an orc waiting its turn, squeezed in, roars")
 
 
 func test_a_stun_breaks_a_stamp_and_its_band_never_strikes() -> void:

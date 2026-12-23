@@ -125,7 +125,7 @@ func interact() -> void:
 	# A bed at the inn: a night's sleep for coin (PIX-246), its price asked
 	# first (PIX-687: one E took the gold).
 	if world.map.id == "town_inn" and _tile_in_hand(faced) == "bed":
-		ask_night()
+		ask_night(Text.t("The bed"))
 		return
 	if _station(faced):
 		return
@@ -219,17 +219,9 @@ func interact() -> void:
 			# A keeper on the burnt square (PIX-146): Sela's tent takes a
 			# guest for the night, the others trade from their stalls.
 			if beside["npc"]["id"] == "innkeeper":
-				# E on a keeper may be the E that read her talk: a night
-				# asks first (PIX-486), as a big buy does.
-				var night := GameState.upkeep.night_cost()
-				var question := Controls.say(Text.t("A night in the tent costs %d gold. Press {key:interact} again to sleep.") % night)
-				if GameState.pack.gold >= night and not _asked_twice("night"):
-					world.messages.ask(question)
-				else:
-					# Answered, the question goes: left up over the woken
-					# world it asked for another E, and a second night.
-					world.messages.withdraw(question)
-					_sleep_at_inn()
+				# Her price asked as an inn bed asks it (PIX-690: the same
+				# night was bought with a second E here, a Sleep there).
+				ask_night(Text.t("Sela's tent"))
 			else:
 				_open_stall(Economy.shop_at(String(Npcs.by_id(beside["npc"]["id"], []).get("mapId", ""))))
 		elif GameState.trade.active_shop() != "" and not quest_word:
@@ -354,17 +346,18 @@ func ask_down(cell: Vector2i) -> void:
 	world.add_child(box)
 
 
-## An inn bed's price, asked before it is taken (PIX-687: one E took the
-## gold, where the tent and the deed ask): a question with no face, as the
-## stairs down ask, its answers sleeping or not tonight, Esc leaving the
-## gold where it is. Short of the price, the bed says it and asks nothing.
-func ask_night() -> void:
+## A night's price, asked before it is taken (PIX-687: one E took the
+## gold, where the deed asks), at an inn bed or Sela's tent (PIX-690), named
+## `where`: a question with no face, as the stairs down ask, its answers
+## sleeping or not tonight, Esc leaving the gold where it is. Short of the
+## price, it is said and nothing asked.
+func ask_night(where: String) -> void:
 	var cost := GameState.upkeep.night_cost()
 	if GameState.pack.gold < cost:
 		_sleep_at_inn()
 		return
 	var box := preload("res://scripts/dialogue_box.gd").new()
-	box.npc = {"id": "inn_bed", "name": Text.t("The bed"), "lines": [Text.t("A night here costs %d gold.") % cost]}
+	box.npc = {"id": "inn_bed", "name": where, "lines": [Text.t("A night here costs %d gold.") % cost]}
 	box.choices = [Text.t("Sleep"), Text.t("Not tonight")]
 	box.on_choice = func(index: int) -> void:
 		if index == 0:
@@ -877,14 +870,15 @@ func _collect_ground_treasure(cell: Vector2i) -> void:
 ## The one interaction-prompt rule (interactionPrompt.ts): on the Night of
 ## Ash's fires, the well or a burning home beside the hero, over all of the
 ## well or the burning cell (PIX-460: there was none; the Night of Bells'
-## embers likewise, PIX-464); then a villager
-## beside the hero, then a faced unopened chest or a find lying there
+## embers likewise, PIX-464); then, as E takes them ahead of the folk
+## (PIX-690), a faced unopened chest or a find lying there
 ## (PIX-604), a station (PIX-234), the
 ## water from a fishing spot, a bed or the stairs down (PIX-256), a
 ## letter's answer on its table, a ledger on its desk (PIX-338), a
-## waystation's bench or post box (PIX-322), a wild patch ready to pick
-## (PIX-592), what a feature put there
-## (Feature.prompt_at, PIX-369); the prompt floats over them.
+## waystation's bench or post box (PIX-322) or the square's, its boards, a
+## wild patch ready to pick (PIX-592), what a feature put there
+## (Feature.prompt_at, PIX-369); then a villager beside the hero; the
+## prompt floats over them.
 func update_prompt() -> void:
 	var water := _water_beside()
 	# The well with the bucket full has no more to give (PIX-505: its prompt stayed).
@@ -892,7 +886,10 @@ func update_prompt() -> void:
 		_prompt_on(null)
 		_show_prompt(_pixels(_well_cells() if water["ruin"] < 0 else Rect2i(water["cell"], Vector2i.ONE)), water["cell"], water["ruin"] < 0)
 		return
-	var beside: Dictionary = world.folk.beside()
+	# What E meets faced first, as E takes it before the folk beside (PIX-690:
+	# facing the board, the cap stood over Pip at the hero's side).
+	var target := _prompt_target(facing_cell())
+	var beside: Dictionary = {} if target.has_area() else world.folk.beside()
 	_prompt_on(beside.get("who"))
 	if not beside.is_empty():
 		# By the one standing there, not their cell (folk_spot).
@@ -905,7 +902,6 @@ func update_prompt() -> void:
 		# Their mark back while a word rising there hides the plate.
 		(beside["who"] as Npc).prompted = prompt_label.visible
 		return
-	var target := _prompt_target(facing_cell())
 	if target.has_area():
 		_show_prompt(target, facing_cell())
 	else:
@@ -931,10 +927,16 @@ func _prompt_target(cell: Vector2i) -> Rect2:
 		var desk: Rect2i = _ledgers()[ledger]
 		return _pixels(desk.grow_side(SIDE_TOP, 1) if ledger == "bank" else desk)
 	var chest := _chest_at(cell)
-	var box := Routes.station_with("box", map.id, cell, GameState.settlement) != ""
+	# A waystation's post box, or the square's once the Post has opened.
+	var box := Routes.station_with("box", map.id, cell, GameState.settlement) != "" \
+			or (map.id == Post.box_map() and cell == Post.box_cell() and GameState.posting.is_open())
 	var bench := Routes.station_with("bench", map.id, cell, GameState.settlement) != ""
+	# The square's two boards (PIX-690: with none, the cap went to the folk beside),
+	# but not on the Night of Ash, when the rebuilding isn't spoken of (PIX-510).
+	var board: bool = map.id == "town" and cell in [Town.project_board(), Town.bounty_board()] \
+			and GameState.progression.prologue == Prologue.DONE
 	var show: bool = (not chest.is_empty() and not GameState.spoils.is_opened(chest)) \
-			or fishing_here() or _station_at(cell) != "" or _bed_at(cell) or Ways.goes_down(map, cell) or map.notes.has(cell) or box or bench or _patch_ready(cell) \
+			or fishing_here() or _station_at(cell) != "" or _bed_at(cell) or Ways.goes_down(map, cell) or map.notes.has(cell) or box or bench or board or _patch_ready(cell) \
 			or (map.id == "town_house" and _tile_in_hand(cell) in Household.FIXTURES)
 	if not show:
 		for feature in Features.all():
@@ -986,14 +988,15 @@ static func folk_spot(figure: Rect2, size: Vector2, above: bool, hero := Rect2()
 	return first
 
 
-## The villager E's plate stands on, or none: their mark waits meanwhile.
-var _prompted: Npc
+## The villager E's plate stands on, or none: their mark waits meanwhile
+## (the report's prompt= names them).
+var capped: Npc
 
 
 func _prompt_on(who: Variant) -> void:
-	if is_instance_valid(_prompted) and _prompted != who:
-		_prompted.prompted = false
-	_prompted = who
+	if is_instance_valid(capped) and capped != who:
+		capped.prompted = false
+	capped = who
 	if who != null:
 		(who as Npc).prompted = true
 
