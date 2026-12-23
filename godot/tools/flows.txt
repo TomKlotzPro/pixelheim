@@ -1793,7 +1793,7 @@ bounty-cap | --map town --at 43,22 --keys w --lang en | cell=\(43, 22\) prompt=s
 # house door with Ana at the hero's side the cap stands by the door, where E asks the
 # deed's price (it stood over Ana), a signpost's by the post (over it, its plate hid it),
 # and a lantern's on the Night of Bells with Maren beside likewise (test_no_accident walks
-# every target). On
+# eleven kinds of target; the rest share takes()). On
 # the Night of Ash the door says only that it can wait for morning, as the boards do,
 # and wears no cap.
 door-cap | --map town --folk-at villager_ana@16,26 --at 15,26 --keys w --wait 0.3 --zoom play --lang en | cell=\(15, 26\) prompt=shown hudclash=none | town hud
