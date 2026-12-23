@@ -12,6 +12,10 @@
         "The gate's open. The old road goes up to his forge, and nowhere else now: the deep ways are shut, and good riddance.",
         "Pixelheim stands again. Fifty years I kept a village and a secret, and only one of them was worth keeping."
       ],
+      "skyLines": {
+        "rain": "Rain. It's late, and it knows it. ...I've nearly forgiven it.",
+        "night": "I count the lights before I sleep. Candles, lamps, whatever there is. It's a good number tonight."
+      },
       "deedLines": {
         "wayside:lost_courier": "A courier came over the hills for the mayor. Aldric hid in the hall. Some things the ash never changed.",
         "house": "A door of your own in Pixelheim. That house stood empty for years. Put a light in the window, would you?",
@@ -60,6 +64,10 @@
         "I keep the shrine. Or it keeps me. I sweep, it hums, and folk come up here to put things down.",
         "Grudges, debts, the wrong way to hold a sword. The quiet takes them off you. I'd tell you where it keeps them, but I've forgotten."
       ],
+      "skyLines": {
+        "rain": "The shrine hums a little flat when it rains. I hum along. Neither of us is any good.",
+        "night": "Folk put down more after dark. It's quiet, and nobody sees how big it was."
+      },
       "deedLines": {
         "wish:wish_hessa_birds": "The sparrows have found their table. They squabble, they eat, they forget. I could learn a thing from them.",
         "grudge": "So {name} gave it back. Grudges I can take off you. That one you settled yourself, with interest.",
@@ -84,6 +92,10 @@
         "The merchant waters down his elixirs, I swear it. Buy the cheese instead.",
         "Stay on the roads if you value your ankles. The packs in the fields don't wait for introductions."
       ],
+      "skyLines": {
+        "rain": "It's raining. I'd say stay on the roads, but most of the road is in my shoes.",
+        "night": "You're out late. So am I. If anyone asks, we were looking for the dog."
+      },
       "deedLines": {
         "wish:wish_ana_kennel": "A kennel with a roof and a blanket, and the dog sleeps beside it. On the road side. Stay off the roads, dog.",
         "wayside:pip_frog": "You found Pip! He'd followed a frog halfway to the marsh. His mother's hidden his boots.",
@@ -113,6 +125,13 @@
         "I saw a wolf take a whole cheese wheel off a traveler once. Rolled it away and everything.",
         "Me? Climb the mountain? Somebody has to lean on things round here."
       ],
+      "skyLines": {
+        "rain": "I'd go in, but the wall's dry on this side. ...It was dry on this side.",
+        "night": "Night shift. Somebody has to lean on things in the dark, too."
+      },
+      "knows": {
+        "supper_sword": "Uncle Perrin's sword! \"Back by supper,\" he said. He married a cheesemaker in the valley. The suppers were better there."
+      },
       "deedLines": {
         "wish:wish_bram_fence": "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning.",
         "wayside:goblin_maps": "Bought a goblin's map, did you? I've three. Every one of them leads right back here.",
@@ -165,6 +184,21 @@
       "lines": [
         "Welcome, welcome! Finest goods this side of the mountain. The counter is always open."
       ],
+      "deedLines": {
+        "hunt": "You dealt with {beast}! Marvellous. Terrible for my lucky charms, mind. I've eleven left. Interested?",
+        "project:odos_store": "A roof! Walls! A DOOR! I've opened it eleven times this morning. Finest thing I ever had in stock.",
+        "project": "Have you seen {project}? I gave generously. Advice, mostly.",
+        "settler": "{settler} has moved in, I hear. A new neighbour! A new stomach! We're open.",
+        "house": "A homeowner! You'll need a broom, a kettle, and something to keep behind the door. I'm only thinking of you.",
+        "house:improved": "{improvement}! I told you it would fit. I measured by eye. Don't ask which eye.",
+        "grudge": "You got your gold back off {name}, and more! It must be heavy. Put it down. Here, say. On the counter.",
+        "catch": "{catch}, {size}! I'd have paid you by the inch. ...I'd have done the measuring, mind.",
+        "lantern": "Every lamp on the Reach, lit by a dragon, free of charge. FREE. I had to sit down."
+      },
+      "skyLines": {
+        "rain": "Rain! Nobody hurries out of a shop in the rain. Browse. Drip. Take your time.",
+        "night": "Am I open late? I'm always open late. I can't sleep with all this cheese unsold."
+      },
       "stall": {
         "x": 34,
         "y": 25,
@@ -183,6 +217,20 @@
         "The forge takes gold, not promises. Bring me a blade and coin and I will make both sharper.",
         "Seven folds is the most any steel will take. After that it is the arm, not the iron."
       ],
+      "deedLines": {
+        "hunt": "So {beast} is down. Show me what you used. ...Hm. That wants an hour on the stone. So do you.",
+        "project:hildas_forge": "The forge is lit. I cooked an egg on it first. Tell no one. Now, what needs sharpening?",
+        "project": "I went over {project} with a hammer. Every nail holds. I was almost disappointed.",
+        "rank": "{title}. That's only a word. Your grip's better than it was. That's work.",
+        "outfit": "The whole {set}, every piece. Turn round. ...Somebody knew their trade. Don't you dare grow.",
+        "fall": "You fell. The gear's dented and you're not. That's the right way round. Keep it that way.",
+        "grudge": "You took your gold back off {name}? Good. Spend it on a helmet.",
+        "choice:brann_goblin:hire": "A goblin digging for Blackiron, in a hat. If he digs straight, I'll make him a better hat."
+      },
+      "skyLines": {
+        "rain": "Rain. Good for the bucket, bad for steel. Dry yours. With a rag. Not your sleeve.",
+        "night": "The hammer doesn't mind the hour. The neighbours do. I'm using the small hammer."
+      },
       "stall": {
         "x": 46,
         "y": 25,
@@ -201,6 +249,23 @@
         "Herbs, reeds, shards - I pay full price for reagents. The wilds are a garden if you survive them.",
         "The elixir recipe? One of each, child. Nature likes a balanced potion."
       ],
+      "deedLines": {
+        "hunt": "So {beast} is no more. You didn't save me a little in a jar, did you? No. Nobody ever thinks of me.",
+        "project:vexs_brewery": "My brewery's standing again! Nothing has exploded yet. I'm giving it until supper.",
+        "project": "I've seen {project}. Very solid. I'd have put in more windows. In my trade you always want more windows.",
+        "fall": "You fell, child? Put your tongue out. ...Alive. Next time drink the red one, and sooner.",
+        "fall:marsh": "The marsh had you? Wring your socks out, child. No, into this jar. I pay full price.",
+        "lamp": "Another lamp lit, and things growing round it already. Mind your feet, child. Some of that is tea.",
+        "catch": "{catch}, {size}! And you didn't bring me the liver. ...We'll say you forgot.",
+        "lantern": "I saw the dragon go over. Beautiful. I ran after him with a net, for the scales. I'm not proud."
+      },
+      "skyLines": {
+        "rain": "Rainwater, child, and it's free! I've every jar I own outside. Mind your feet on the way out.",
+        "night": "Some brews only work at night. Shy ones. Keep your voice down."
+      },
+      "knows": {
+        "quitters_staff": "That's Tansy's staff! \"The frogs are nicer\", she wrote. I was very nice, child. ...I was quite nice."
+      },
       "stall": {
         "x": 34,
         "y": 27,
@@ -219,6 +284,22 @@
         "Ten gold for a bed and no questions. The bards say my stew brought a man back from the brink.",
         "It was the stew or the poultice. Probably the stew."
       ],
+      "deedLines": {
+        "hunt": "So {beast} is gone. Everyone slept right through last night. I sat up and listened to them do it.",
+        "project:the_inn": "The inn's back, with the same creak on the third stair. I asked them to put it in specially.",
+        "project": "I took soup to the crew on {project}. They'd have finished sooner without the soup. I regret nothing.",
+        "settler": "{settler} had two bowls of stew and cried into the second. Good tears. They'll do well here.",
+        "house": "A house of your own! I'm glad. I've kept your bed made anyway. Habit. Don't read anything into it.",
+        "fall": "You gave us a fright. Eat first, be brave after. That's the only rule I have.",
+        "legend:old_biscuit": "Old Biscuit's gone, and I've got my pie dish back! ...There are bite marks in it. In the DISH.",
+        "festival": "You won the ring toss! Jory came by. He had the small stew and a long think.",
+        "choice:brann_goblin:hire": "A goblin at Blackiron, with a job and a hat! Good. Everyone does better with a hat.",
+        "lantern": "Every lamp on the Reach at once! Nobody went to bed. I sold no beds at all and I've never been so glad."
+      },
+      "skyLines": {
+        "rain": "Rain makes everyone hungry. I've put in more barley. Sit, drip, eat. In that order.",
+        "night": "It's late, courier. There's always one bowl left. I make sure there is."
+      },
       "stall": {
         "x": 46,
         "y": 27,
@@ -253,6 +334,10 @@
         "Pixelheim runs on two things: stubbornness and gold. The first we have. Bring the second to my ledger.",
         "Every coin you invest, the town wears. Come back and see."
       ],
+      "skyLines": {
+        "rain": "Rain, and not one drip in the hall. I've been round with a bucket. Twice. I was rather hoping.",
+        "night": "Still up? So am I. The ledger's asleep. I'm only keeping it company."
+      },
       "deedLines": {
         "wish:wish_aldric_flag": "Our flag! Number twelve. The council chose it while I was out. It's a goose. A very proud goose, I'm told."
       },
@@ -401,6 +486,10 @@
       "lines": [
         "Are you the one who fights the monsters? I fight monsters too. Mostly the goose."
       ],
+      "skyLines": {
+        "rain": "Rain counts as a bath! Nell says it doesn't. Don't ask my mum. Definitely don't ask my mum.",
+        "night": "I'm not up late. I'm on guard. If the goose comes at night, somebody has to shout."
+      },
       "deedLines": {
         "wish:wish_pip_swing": "My swing! I went so high I saw the goose's pond. The goose saw me too. It's coming. I'm staying up here.",
         "wayside:pip_frog": "The frog king lives in the reeds now. I visit. He pretends he doesn't know me. That's how kings are.",
@@ -431,6 +520,9 @@
       "lines": [
         "Tag! You're it! ...You're not going to chase me, are you. Grown-ups never chase."
       ],
+      "knows": {
+        "unscratched_shield": "That's Grandad's wolf shield! He never used it. He said it was too nice. ...You're going to scratch it, aren't you."
+      },
       "deedLines": {
         "wish:wish_nell_bell": "I rang my bell eleven times this morning. Pip says nine. Pip can't count. Pip can't catch me either.",
         "wayside:sheep_loose": "Clover's back in the pasture. She ate the gate again. I'm not telling anyone. I'm telling you.",
@@ -504,6 +596,9 @@
         "Don't look at me like that. I'm the honest kind of smuggler. I only rob other smugglers.",
         "Their captain counts what isn't his all day. Someone ought to send him on his way."
       ],
+      "knows": {
+        "nobodys_cloak": "Where did you... No. Never seen that cloak in my life. He'd be so pleased. ...He owes me six spoons."
+      },
       "linesWhen": [
         {"when": {"kind": "project", "projectId": "waystation_saltmere"}, "lines": ["That lamp on the road has cost me a good dark night's work. I've written to complain."]},
         {"when": {"kind": "questDone", "questId": "rook_captain"}, "lines": ["The captain's gone, and nobody's counting what isn't his. I've taken that up. Honest work."]},
@@ -690,7 +785,10 @@
       "lines": [
         "Bertil. Woodcutter. I've felled every tree in this wood but one, and she's the one Pixelheim needs.",
         "The old oak past the pond, by the trolls' camp. Beams in her for ten houses. If the trolls would ever get up off her roots."
-      ]
+      ],
+      "knows": {
+        "appointment_boots": "My boots! I had an appointment. ...With my bed. I was under it for two days. Keep them. They know the way out."
+      }
     },
     {
       "id": "mire_pike",
@@ -705,6 +803,9 @@
         "Ferry? Ferry across? ...Nobody's taken my ferry since they built that bridge. Forty years.",
         "The fog's thick tonight. It's thick every night. A man could use a light."
       ],
+      "knows": {
+        "thursday_billhook": "The road crew's! \"Done by Thursday,\" they said. I offered them the ferry home. They said they'd sooner swim. ...They swam."
+      },
       "deedLines": {
         "catch": "{catch}, {size}? The fen's had bigger. I've never caught one, mind. But it's had them.",
         "fall:mire": "The fog had you, did it? Should've taken the ferry. Nobody ever takes the ferry.",
@@ -802,6 +903,10 @@
         "Sit. Breathe. There - whole again. My door is always open to the town's patron.",
         "The shrine hums some nights. Good company for a healer."
       ],
+      "skyLines": {
+        "rain": "Come in under the canvas. I've a cure for most things, but not for standing out in the rain.",
+        "night": "They come by after dark to tell me it's nothing. It's never nothing. Sit."
+      },
       "deedLines": {
         "lamp": "Grass round the new lamp already, they say. Where grass comes back, herbs follow. I'll take a basket.",
         "fall:marsh": "Marsh water in a cut is the worst kind. Sit. ...You'll live. You'll smell, but you'll live.",
@@ -1087,6 +1192,9 @@
         "Pixelheim's gate is kept now. The old guard walks your walls, and my wardens are up the Frostgate road with shovels.",
         "Fifty years he waited for somebody to give the order. You gave it, and he took it. ...Mind how you go, courier."
       ],
+      "knows": {
+        "resignation_mail": "Corporal Wick's mail. Fifty years I've had him down as late for watch. ...Resigned, then. I'll fix the book."
+      },
       "deedLines": {
         "outfit:warden": "The whole Greyhold Warden kit. Stand up straight in it. ...You'll do. The old guard would open the gate.",
         "rank": "{title}. Good. A rank means somebody's counting on you. Don't salute. You'd do it wrong.",

@@ -144,7 +144,8 @@ static func newcomers(town_tier: int) -> Array[String]:
 ## What a villager says about the hero's latest deed (PIX-149), or "".
 ## Their own line for it first, wherever they stand (PIX-618: `deedLines`,
 ## by "kind:of" - "choice:odile_letters:tell", "fall:marsh" - else by kind);
-## else only the town's own folk (not keepers, builders or animals) gossip,
+## a keeper's over their counter); else only the town's own folk (not
+## keepers, builders or animals) gossip,
 ## each picking one of the deed's lines by who they are.
 static func reaction(npc: Dictionary, deed: Dictionary) -> String:
 	if deed.is_empty():
@@ -156,6 +157,32 @@ static func reaction(npc: Dictionary, deed: Dictionary) -> String:
 	for key: String in deed:
 		line = line.replace("{%s}" % key, str(deed[key]))
 	return line
+
+
+## The open-air chests' pieces each have one villager who knows whose it was
+## (npcs.json `knows`, item id -> line): the first one `npc` knows among the
+## hero's `gear`, worn or carried, not spoken of yet (`seen`, the saved
+## story_seen, holds its known_id), or "".
+static func known_piece(npc: Dictionary, gear: Array[Dictionary], seen: Array[String]) -> String:
+	var known: Dictionary = npc.get("knows", {})
+	for piece in gear:
+		if known.has(piece["itemId"]) and known_id(piece["itemId"]) not in seen:
+			return piece["itemId"]
+	return ""
+
+
+static func known_id(item_id: String) -> String:
+	return "known:" + item_id
+
+
+## What `npc` says of the sky on day `day` (npcs.json `skyLines`), or "": of
+## the rain while it falls, else of the night, and that only every other
+## night, each villager on their own.
+static func sky_line(npc: Dictionary, raining: bool, night: bool, day: int) -> String:
+	var own: Dictionary = npc.get("skyLines", {})
+	if raining:
+		return own.get("rain", "")
+	return own.get("night", "") if night and (day + id_hash(npc["id"])) % 2 == 0 else ""
 
 
 static func _gossip(npc: Dictionary, deed: Dictionary) -> String:
@@ -250,6 +277,8 @@ static func as_npc(recruit: Dictionary, settled: bool, town_tier := 1, done: Var
 		"lines": lines_for_tier(recruit.get("townLinesByTier", {}), town_tier, recruit["townLines"]) if settled else recruit["meetLines"],
 		"wander": spot["wander"],
 		"deedLines": recruit.get("deedLines", {}),
+		"knows": recruit.get("knows", {}),
+		"skyLines": recruit.get("skyLines", {}) if settled else {},
 	}
 
 
