@@ -335,6 +335,12 @@ func field_cpu() -> String:
 	return noted("cpu")
 
 
+func field_craft() -> String:
+	if HeroRules.craft(GameState.hero, GameState.pack).is_empty() or world.player == null:
+		return ""
+	return "finishers:%d,counters:%d,slipped:%d" % [world.player.finishers, world.player.counters, world.player.slipped]
+
+
 func field_creation() -> String:
 	for node in world.get_children():
 		var creation := node as CreateScreen

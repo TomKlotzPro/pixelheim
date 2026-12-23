@@ -12613,6 +12613,14 @@ msgid "Press {key:journal} to open your journal."
 msgstr "Appuyez sur {key:journal} pour ouvrir votre journal."
 
 #: assets/data/hints.json
+msgid "Roll just as a blow lands: your next blow hits much harder."
+msgstr "Roule juste quand un coup arrive : ta prochaine frappe fera bien plus mal."
+
+#: assets/data/hints.json
+msgid "Swing three times in a row: the third blow hits hardest."
+msgstr "Frappe trois fois de suite : le troisième coup est le plus fort."
+
+#: assets/data/hints.json
 msgid "Tap the arrow to roll out of the way."
 msgstr "Touchez la flèche pour rouler hors de portée."
 
@@ -22467,6 +22475,10 @@ msgstr "Sauvegardes"
 #: scripts/player.gd
 msgid "All ailments are purged!"
 msgstr "Tous les maux sont purgés !"
+
+#: scripts/player.gd
+msgid "Just in time!"
+msgstr "Juste à temps !"
 
 #: scripts/player.gd
 msgid "No foe in reach for %s."

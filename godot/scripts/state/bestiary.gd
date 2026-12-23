@@ -67,6 +67,12 @@ static func dodge_rules() -> Dictionary:
 	return _data()["dodge"]
 
 
+## A role's own way with a weapon's kind (its item's sprite, PIX-693): the
+## chain, the last-instant roll, the energy (SwordCraft); {} for none.
+static func craft(role_id: String, weapon: String) -> Dictionary:
+	return (_data()["craft"].get(role_id, {}) as Dictionary).get(weapon, {})
+
+
 ## How far every blow reaches (PIX-410): Reach reads it.
 static func reach_rules() -> Dictionary:
 	return _data()["reach"]

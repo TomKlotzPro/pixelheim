@@ -86,6 +86,15 @@ func regen_stamina() -> int:
 	return back
 
 
+## Energy a landed blow gives back (PIX-693), up to the cap.
+func gain_energy(amount: int) -> void:
+	var back := mini(int(owner.hero.stats["maxMp"]) - owner.hero.mp, amount)
+	if back > 0:
+		owner.hero.mp += back
+		owner.mark_dirty()
+		owner.hp_changed.emit(owner.hero.hp, int(owner.hero.stats["maxHp"]))
+
+
 ## The health a potion gives back (PIX-217): its own, or a share of the
 ## hero's whole health where it has one, whichever is more.
 func hp_restore(item: Dictionary) -> int:

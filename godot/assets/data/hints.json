@@ -3,6 +3,12 @@
     "text": "Press {key:dodge} to roll out of the way.",
     "touch": "Tap the arrow to roll out of the way."
   },
+  "chain": {
+    "text": "Swing three times in a row: the third blow hits hardest."
+  },
+  "last_instant": {
+    "text": "Roll just as a blow lands: your next blow hits much harder."
+  },
   "fright": {
     "text": "Monsters far below your level run from you."
   },

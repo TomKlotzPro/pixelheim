@@ -100,6 +100,11 @@ func step_fight() -> void:
 	# the one in its lair on this map when it's here (PIX-255: no twin
 	# beside it in the shot).
 	var opponent: Node = null
+	# One that keeps to a hall (PIX-693) is met there, not by the floor's
+	# stair, where no `--at` says; its guards down, as its fight begins.
+	_send_off_guards(Hunts.named(foe))
+	if not flags.has("--at"):
+		_meet_in_hall(Hunts.named(foe))
 	var at: Vector2i = world.player_cell + Vector2i(foe_distance, 0)
 	# `--foe-at x,y` (PIX-288): on that cell instead (a boss across water).
 	if flags.has("--foe-at"):
@@ -151,6 +156,9 @@ func step_fight() -> void:
 	# the first swing, with no wait, the foe whole and where the flags stood it.
 	if flags.has("play"):
 		return
+	if flags.has("--roll"):
+		await _fight_rolling(pack, float(flags.value("--roll")))
+		return
 	# `kill` swings until the foe (its pack) drops, KILL_SECONDS at most
 	# (PIX-379); plain `fight` swings once a foe and is caught mid-swing.
 	var swings := pack.size()
@@ -182,6 +190,9 @@ func step_fight() -> void:
 		i += 1
 		if flags.has("kill") or i < swings:
 			await h.get_tree().create_timer(0.45).timeout
+			# A finisher takes longer to recover from (PIX-693).
+			while not world.player.attack_ready:
+				await h.get_tree().physics_frame
 		# Down when it fell or stood down, not when something else did
 		# (PIX-379: a bone knight beside the Bone Abbot).
 		if pack.all(func(member: Variant) -> bool: return not is_instance_valid(member) or member.dying) or GameClock.seconds() - since > KILL_SECONDS:
@@ -244,6 +255,89 @@ func step_flee() -> void:
 			mob.notice()
 	world.use_portal(world.map.portals.values()[0])
 	await h.get_tree().create_timer(0.5).timeout
+
+
+## A named foe's guards gone (Foes.guarded).
+func _send_off_guards(entry: Dictionary) -> void:
+	if not entry.has("guards"):
+		return
+	for mob in h.get_tree().get_nodes_in_group("mobs"):
+		if mob.spawn_id == entry.get("guards", ""):
+			mob.remove_from_group("mobs")
+			mob.queue_free()
+	GameState.world.slain.append(entry["guards"])
+	GameState.world.slain_at[entry["guards"]] = GameState.world.steps
+
+
+## The hero stood in the middle of `entry`'s hall (Hunts.hall).
+func _meet_in_hall(entry: Dictionary) -> void:
+	var hall := Hunts.hall(entry)
+	if not hall.has_area():
+		return
+	var cell := Packs.cell_of(hall.get_center())
+	world.player.position = MapView.center(cell)
+	world.player.reset_physics_interpolation()
+	world.player_cell = cell
+	world.last_player_position = world.player.position
+	world.camera_rig.cut()
+
+
+## Seconds until the next told blow that would land on the hero where they
+## stand, INF for none: a mark under them, or a bite told in reach.
+func _due() -> float:
+	var hero: Vector2 = world.player.global_position
+	var due := INF
+	for mark: Polygon2D in h.get_tree().get_nodes_in_group(Telegraph.TOLD):
+		if not mark.has_meta("struck") and Geometry2D.is_point_in_polygon(hero, mark.polygon):
+			due = minf(due, float(mark.get_meta("strikes_at")) - GameClock.seconds())
+	for mob: Enemy in h.get_tree().get_nodes_in_group("mobs"):
+		if mob.tell_left >= 0.0 and not mob.dying and mob._bites_at(hero):
+			due = minf(due, mob.tell_left)
+	return due
+
+
+## How late a `--roll` may come: held by a swing past that, it is let go, or
+## a roll asked for too soon would turn into one at the last instant.
+const LEAD_SLACK := 0.05
+
+
+## `--roll S` (PIX-693): the fight as a hero who reads it has it, on the
+## game's own rules (its roll, its chain): they close in on the nearest of
+## `pack`, swing when it can be struck, hold their blade while it is told a
+## blow is coming or a guard is up, and roll through it S seconds before the
+## blow lands. Once and it is over, unless `kill`.
+func _fight_rolling(pack: Array[Node], lead: float) -> void:
+	var hero := world.player
+	var since := GameClock.seconds()
+	var lost := {"hp": 0, "at": GameState.hero.hp}
+	var count := func(hp: int, _max_hp: int) -> void:
+		lost["hp"] += maxi(0, int(lost["at"]) - hp)
+		lost["at"] = hp
+	GameState.hp_changed.connect(count)
+	while GameClock.seconds() - since < KILL_SECONDS and not hero.dead:
+		var standing := pack.filter(func(member: Variant) -> bool: return is_instance_valid(member) and not member.dying)
+		if standing.is_empty():
+			break
+		standing.sort_custom(func(a: Node2D, b: Node2D) -> bool: return a.global_position.distance_to(hero.global_position) < b.global_position.distance_to(hero.global_position))
+		var foe := standing[0] as Enemy
+		var to_foe := foe.global_position - hero.global_position
+		var due := _due()
+		hero.scripted_dir = Vector2.ZERO
+		if due <= lead and due > lead - LEAD_SLACK and hero._can_dodge():
+			hero.dodge(to_foe)
+			if not flags.has("kill"):
+				break
+		elif hero._can_act() and due > lead + Player.ATTACK_COOLDOWN:
+			hero.face(to_foe)
+			if hero._struck().is_empty():
+				hero.scripted_dir = to_foe.normalized()
+			elif not foe.guarding:
+				hero.attack()
+		await h.get_tree().physics_frame
+	hero.scripted_dir = Vector2.ZERO
+	GameState.hp_changed.disconnect(count)
+	report.note("fought", "%.1fs -%d%s" % [GameClock.seconds() - since, lost["hp"], " fell" if hero.dead else ""])
+	await h.get_tree().create_timer(0.4).timeout
 
 
 ## One that stands down rather than falls (PIX-255) has its say: the run

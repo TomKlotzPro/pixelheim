@@ -144,6 +144,7 @@ elite |  | with fight: an elite foe
 slay |  | with fight: the foe felled outright, for what its death pays
 kill |  | with fight: swing until it drops (five minutes of play at most, PIX-379: a level-1 hero fells the Hollow King), or until it stands down
 pack |  | with fight: the foe's pack round it, Foes.PACK_SIZE of its kind all on the hunt; with kill, swings at the nearest until the whole pack is down (PIX-340)
+--roll | <seconds> | with fight and hurt: the hero closes in, swings and, each time a blow is told that would land on them, rolls that many seconds before it does (PIX-693); once and the run is over, or with kill till the foe or the hero falls
 rollaway |  | with fight: after it the hero rolls twice away from the foe, as the first hint teaches, and the report adds foes= (PIX-493) | rollaway | 685
 --pack-size | <n> | with pack: n foes in it in place of Foes.PACK_SIZE (PIX-492: five felled in one fight)
 ontell |  | with fight: once a foe's trick shows its mark (a loud one's arm, a reloading gunner's clock), the hero stands a row over that foe, on its mark (PIX-667) | ontell | 687

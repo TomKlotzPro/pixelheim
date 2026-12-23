@@ -602,9 +602,20 @@ func can_notice(enemy: Node) -> bool:
 	# At its meal or asleep by its fire (PIX-252), only a hero at arm's length.
 	if (enemy.feeding or enemy.asleep) and at.distance_to(world.player.global_position) > MapView.TILE * 1.5:
 		return false
+	if guarded(enemy as Enemy):
+		return false
 	if not Packs.within_notice(at, world.player.global_position) or not world.camera_rig.in_view(at):
 		return false
 	return Packs.can_see(world.map, Vector2i((at / MapView.TILE).floor()), Vector2i((world.player.position / MapView.TILE).floor()))
+
+
+## Whether a named foe sits its throne while its guards (its `guards`, a
+## spawn's id) still stand to fight (PIX-693): the Hollow King rises once
+## they are down, or once he is struck. Guards that run hold nobody.
+func guarded(enemy: Enemy) -> bool:
+	if not enemy.named.has("guards"):
+		return false
+	return _standing().get(enemy.named["guards"], []).any(func(guard: Enemy) -> bool: return guard.state != EnemyState.FLEE)
 
 
 ## Something has seen the hero: a growl (SFX.bump), not more than once a beat.
@@ -614,6 +625,8 @@ func on_enemy_noticed(enemy: Node) -> void:
 		boss_noticed_at = now
 	# Held while a boss makes its entrance (PIX-341: Hud.hint).
 	world.hud.hint("dodge")
+	# Then the sword's own two, a fight apart (PIX-693).
+	world.hud.hint_craft()
 	# A named monster or a boss roars (PIX-158, PIX-210); anything else bumps.
 	if fights_like_boss(enemy):
 		Sound.play("boss_sighted")

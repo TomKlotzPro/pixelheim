@@ -198,6 +198,7 @@ func _lay_shadow() -> void:
 func _physics_process(delta: float) -> void:
 	# Before the fall's return: nightfall or a lantern bought shows at once.
 	_hold_lantern()
+	_show_counter()
 	if dead:
 		return
 	_tick_ailments(delta)
@@ -234,16 +235,32 @@ func _physics_process(delta: float) -> void:
 				hit_this_swing.append(body)
 				# A blow after a priming dodge is a sure crit, once (PIX-190).
 				var primed := GameClock.seconds() < crit_primed_until
+				var counter := not craft.rules.is_empty() and GameClock.seconds() < counter_until
 				crit_primed_until = 0.0
+				counter_until = 0.0
+				var heavy: bool = counter or blow.get("heavy", false)
+				# Once a swing, however many it lands on (PIX-693).
+				if hit_this_swing.size() == 1:
+					GameState.upkeep.gain_energy(craft.earned(blow))
+					if blow.get("heavy", false):
+						finishers += 1
+						world.hud.hint_learnt("chain")
+					if counter:
+						counters += 1
+						world.hud.hint_learnt("last_instant")
 				# The web's swing: scaling stat + weapon, crits, mastery, through armour (PIX-185).
 				var swing := Bestiary.hero_attack(
 					GameState.hero, GameState.pack, body.fighter,
 					GameState.settlement.bard_song == true, GameState.roll, GameState.holdings.song_crit(), GameState.household.home_buff("crit") + (1.0 if primed else 0.0)
 				)
 				# A slain boss's edge (PIX-232) sharpens every blow a while.
-				var dealt := roundi(swing["damage"] * GameState.spoils.damage_scale())
-				body.take_hit(dealt, global_position, HeroRules.passives(GameState.hero, GameState.pack)["attackInflict"], swing["crit"], Sound.blow_for(GameState.pack.worn_items().get("weapon", "")))
-				_steal_life(dealt)
+				var weight := float(blow.get("damage", 1.0)) * (float(craft.rules["timing"]["damage"]) if counter else 1.0)
+				var dealt := maxi(1, roundi(swing["damage"] * GameState.spoils.damage_scale() * weight))
+				var had := int(body.fighter["hp"])
+				body.take_hit(dealt, global_position, HeroRules.passives(GameState.hero, GameState.pack)["attackInflict"], swing["crit"], Sound.blow_for(GameState.pack.worn_items().get("weapon", "")), heavy)
+				# What it took, not what a guard turned aside (PIX-693: a hero who
+				# stood swinging at a raised guard healed as if every blow landed).
+				_steal_life(maxi(0, had - int(body.fighter["hp"])))
 		return
 	var input := scripted_dir
 	if input == Vector2.ZERO:
@@ -474,14 +491,23 @@ func attack() -> void:
 	attacking = true
 	hit_this_swing = []
 	velocity = Vector2.ZERO
-	_spring_from(Juice.SWING)
-	_play(art["attack"])
+	craft.rules = HeroRules.craft(GameState.hero, GameState.pack)
+	blow = craft.blow(GameClock.seconds())
+	if blow.is_empty():
+		_spring_from(Juice.SWING)
+	else:
+		# The one swung: the chain's step is already the next one's.
+		var nth := posmod(craft.step - 1, Juice.CHAIN.size())
+		_spring_from(Juice.CHAIN[nth][0], Juice.CHAIN[nth][1])
+	_play(art["attack"], float(blow.get("pace", 1.0)))
 	_loosed = false
 	# A staff bites on its second frame: its bolt leaves now (PIX-396).
 	if STRIKE_FRAMES.get(art["attack"], [1, 2])[0] == 1:
 		_loose()
 	Sound.play(Sound.swing_for(GameState.pack.worn_items().get("weapon", "")))
-	get_tree().create_timer(ATTACK_COOLDOWN).timeout.connect(
+	if blow.get("heavy", false):
+		Sound.play("cast_melee")
+	get_tree().create_timer(float(blow.get("cooldown", ATTACK_COOLDOWN))).timeout.connect(
 		func() -> void: attack_ready = true
 	)
 
@@ -493,6 +519,8 @@ func dodge(pressed_heading := Vector2.ZERO) -> void:
 		return
 	if attacking:
 		_cut_swing()
+	craft.rules = HeroRules.craft(GameState.hero, GameState.pack)
+	craft.rolled(GameClock.seconds(), global_position)
 	var rules: Dictionary = Bestiary.dodge_rules()
 	var heading := _heading()
 	if heading == Vector2.ZERO:
@@ -537,11 +565,55 @@ const GHOST_ALPHA := 0.4
 var _ghost_at := Vector2.ZERO
 ## A dodge that primes the next blow to crit (PIX-190's dodgeCrit): until when.
 var crit_primed_until := 0.0
+## The hero's way with the weapon in hand (PIX-693): its chain, last-instant
+## roll and energy; the blow being swung, {} for a plain one; and until when
+## the counter-blow a last-instant roll readied waits.
+var craft := SwordCraft.new()
+var blow := {}
+var counter_until := 0.0
+## For the harness's report: finishers and counter-blows landed, and rolls
+## begun at the last instant.
+var finishers := 0
+var counters := 0
+var slipped := 0
 const PRIMED_SECONDS := 2.0
 
 
 ## Until when a summon's bite guards the hero from the other summons' (PIX-421).
 var _nipped_until := 0.0
+
+
+## A foe's blow landing now, wherever the hero is: `catches(spot)` says
+## whether it strikes one standing there (PIX-693). Every blow asks it, bites,
+## marks and shots, before it looks for the hero: a roll at the last instant
+## has often carried them out of its way already. `attack` as SwordCraft.slips.
+func judge_roll(catches: Callable, attack := []) -> void:
+	if not dead and not invulnerable and craft.slips(GameClock.seconds(), global_position, catches, attack):
+		_slip()
+
+
+var _slipped_at := -1.0
+
+
+## A last-instant roll: the moment slows a breath (never under Reduce
+## motion), a chime, a word, and the next blow within `lasts` is a sure crit
+## and harder still, the hero rimmed in gold until it lands or lapses.
+func _slip() -> void:
+	var timing: Dictionary = craft.rules["timing"]
+	slipped += 1
+	_slipped_at = GameClock.seconds()
+	counter_until = _slipped_at + float(timing["lasts"])
+	crit_primed_until = maxf(crit_primed_until, counter_until)
+	world.camera_rig.hit_stop(float(timing["seconds"]), float(timing["slow"]))
+	Sound.play("ward", false, 1.3)
+	world.fx.float_text(Text.t("Just in time!"), global_position + Vector2(0, -22), UiStyle.GOLD, true, self)
+	if GameState.settings.flashes:
+		Juice.flash(sprite, Juice.KILL_FLASH_SECONDS)
+
+
+## The gold rim while a counter-blow waits.
+func _show_counter() -> void:
+	(sprite.material as ShaderMaterial).set_shader_parameter("outline", UiStyle.GOLD if GameClock.seconds() < counter_until and not dead else Color.TRANSPARENT)
 
 
 ## An ailment's roll on the hero (a blow's, the harness's `--ail`); true when
@@ -571,6 +643,9 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 	if _dodge_iframes or stepping:
 		# The blow swishing past (PIX-383: it was silent).
 		Sound.play("whiff")
+		# A last-instant roll has said its own words (_slip).
+		if _slipped_at == GameClock.seconds():
+			return
 		world.fx.float_text(Text.t("dodged"), global_position + Vector2(0, -22), Color(0.75, 0.9, 1.0))
 		return
 	# The Aegis of the Ash takes a fight's first blow whole (PIX-376).
@@ -711,6 +786,7 @@ func cast(index: int) -> void:
 	get_tree().create_timer(SKILL_TURN).timeout.connect(func() -> void: skill_ready = true)
 	attacking = true
 	casting = true
+	craft.drop()
 	velocity = Vector2.ZERO
 	if landing != global_position:
 		_step_to(landing, skill, targets, open)
@@ -751,8 +827,9 @@ func _unleash(skill: Dictionary, targets: Array) -> void:
 	for foe: Node in targets:
 		var damage := roundi(Bestiary.hero_skill_damage(GameState.hero, GameState.pack, skill, foe.fighter, GameState.roll) * GameState.spoils.damage_scale())
 		world.fx.skill_flash(foe.global_position, color, glow)
+		var had := int(foe.fighter["hp"])
 		foe.take_hit(damage, global_position, skill.get("inflicts"), false, Sound.impact_for(String(skill["name"])))
-		dealt += damage
+		dealt += maxi(0, had - int(foe.fighter["hp"]))
 	world.fx.skills.impacts_held = false
 	# What it dealt (or a heal restored) is the numbers over the heads: the
 	# log doesn't say it again (PIX-334).
@@ -923,6 +1000,8 @@ func respawn(at: Vector2) -> void:
 	dead = false
 	_shadow.visible = true
 	sprite.modulate = Color.WHITE
+	craft.drop()
+	counter_until = 0.0
 	_end_swing()
 	face(Vector2.DOWN)
 	_play("idle")
@@ -944,6 +1023,7 @@ func _held_by_stun() -> bool:
 	if not ailments.is_stunned():
 		return false
 	_kept_until = -1.0
+	craft.drop()
 	_end_swing()
 	velocity = Vector2.ZERO
 	_play("idle")
@@ -963,6 +1043,7 @@ func _cut_swing() -> void:
 	if _spring != null:
 		_spring.kill()
 	squash = Vector2.ONE
+	sprite.skew = 0.0
 
 func _on_animation_finished() -> void:
 	if attacking:
@@ -1030,7 +1111,8 @@ func _loose() -> void:
 ## The swing's arc, a breath long, in the weapon's colour.
 func _slash() -> void:
 	var trail := Sprite2D.new()
-	trail.texture = Juice.arc()
+	var heavy: bool = blow.get("heavy", false)
+	trail.texture = Juice.arc(heavy)
 	trail.material = Lights.glow()
 	var weapon := GameState.pack.gear_by_uid(String(GameState.pack.equipped.get("weapon", "")))
 	trail.modulate = Juice.slash_color(art["attack"], String(weapon.get("rarity", "")))
@@ -1039,22 +1121,30 @@ func _slash() -> void:
 	trail.z_index = Juice.SLASH_Z
 	add_child(trail)
 	var fade := trail.create_tween()
-	fade.tween_property(trail, "modulate:a", 0.0, Juice.SLASH_SECONDS)
+	# The chain's first two sweep across, one each way; the finisher's hangs.
+	if not blow.is_empty() and not heavy and not GameState.settings.reduce_motion:
+		var across := facing.orthogonal() * (Juice.SWEEP if craft.step == 1 else -Juice.SWEEP)
+		trail.position -= across
+		fade.tween_property(trail, "position", trail.position + across * 2.0, Juice.SLASH_SECONDS)
+		fade.parallel()
+	fade.tween_property(trail, "modulate:a", 0.0, Juice.SLASH_SECONDS * (1.6 if heavy else 1.0))
 	fade.tween_callback(trail.queue_free)
 
 
-## Squashes or stretches the hero to `shape` and springs back; not with
-## reduced motion.
-func _spring_from(shape: Vector2) -> void:
+## Squashes or stretches the hero to `shape`, leaning `lean` toward the way
+## they face (a chain's blow), and springs back; not with reduced motion.
+func _spring_from(shape: Vector2, lean := 0.0) -> void:
 	if GameState.settings.reduce_motion:
 		return
 	if _spring != null:
 		_spring.kill()
 	squash = shape
+	sprite.skew = lean * (-1.0 if facing == Vector2.LEFT else 1.0)
 	# On physics ticks, with the walk's frames (PIX-243) and the interpolated
 	# body (PIX-135).
 	_spring = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_spring.tween_property(self, "squash", Vector2.ONE, Juice.SPRING_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_spring.parallel().tween_property(sprite, "skew", 0.0, Juice.SPRING_SECONDS)
 
 
 ## The sprite at the squash, its feet where they stand at rest (PIX-243: a
@@ -1084,7 +1174,7 @@ func _dir_name() -> String:
 ## gait's (PIX-243); anything else played takes the hero out of it. The hero
 ## stands the way the walk left them, a diagonal too (PIX-293); a swing, a
 ## hurt or a fall turns them to the way they face.
-func _play(anim: String) -> void:
+func _play(anim: String, pace := 1.0) -> void:
 	gait.halt()
 	var way := _dir_name()
 	if anim == "idle":
@@ -1093,4 +1183,4 @@ func _play(anim: String) -> void:
 		gait.face(way)
 	var name := PunyArt.pick(sprite.sprite_frames, anim, way)
 	if sprite.animation != name or not sprite.is_playing():
-		sprite.play(name)
+		sprite.play(name, pace)

@@ -1032,3 +1032,33 @@ func test_a_message_is_laid_out_before_it_shows() -> void:
 	assert_between(plate.size.y, line, 2 * line + pad.y + 4, "a line or two high")
 	assert_lte(plate.size.x, Messages.MESSAGE_WIDTH + pad.x, "no wider than a message")
 	assert_gte(plate.position.y, 0.0, "its top on the screen")
+
+
+## The sword's two hints (PIX-693), each on a fight after the one before was
+## read, and only for a hero who fights so.
+func test_the_swords_hints_come_one_a_fight_and_to_a_warrior_alone() -> void:
+	var lent: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	var own := [GameState.hero, GameState.pack, GameState.progression.prologue]
+	var given := {}
+	for role: String in ["mage", "warrior"]:
+		lent.new_game("Robin", role)
+		GameState.hero = lent.hero
+		GameState.pack = lent.pack
+		GameState.progression.prologue = Prologue.DONE
+		# Held rather than shown: a boss's entrance plays.
+		world.foes.boss = autofree(Node.new())
+		world.foes.boss_noticed_at = GameClock.seconds()
+		var asked: Array[String] = []
+		for seen: String in ["", "dodge", "chain"]:
+			if seen != "":
+				GameState.settings.hints_seen.append(seen)
+			hud._held_hints.clear()
+			hud.hint_craft()
+			asked.append(hud.hint_held())
+		given[role] = asked
+		GameState.settings.hints_seen.clear()
+	GameState.hero = own[0]
+	GameState.pack = own[1]
+	GameState.progression.prologue = own[2]
+	assert_eq(given["mage"], ["", "", ""] as Array[String])
+	assert_eq(given["warrior"], ["", "chain", "last_instant"] as Array[String])

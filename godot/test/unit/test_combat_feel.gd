@@ -333,7 +333,7 @@ class FakeFoe extends Node2D:
 	static func body_of(_fighter: Dictionary) -> Vector2:
 		return Vector2(10, 8)
 
-	func take_hit(_damage: int, _from: Vector2, _infliction: Variant = null, _crit := false, _blow := "") -> void:
+	func take_hit(_damage: int, _from: Vector2, _infliction: Variant = null, _crit := false, _blow := "", _heavy := false) -> void:
 		hits += 1
 
 

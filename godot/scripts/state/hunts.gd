@@ -132,6 +132,15 @@ static func of_the_wilds(named_id: String) -> bool:
 	return entry.has("lair") and entry.has("mapId") and Depths.floor_of(String(entry["mapId"])).is_empty()
 
 
+## The open floor a named foe fights on, in pixels (its `hall`, in cells, to
+## the middles of the outer ones; PIX-693), no area for one that roams.
+static func hall(entry: Dictionary) -> Rect2:
+	var cells: Dictionary = entry.get("hall", {})
+	if cells.is_empty():
+		return Rect2()
+	return Rect2((Vector2(cells["x"], cells["y"]) + Vector2(0.5, 0.5)) * Packs.TILE, Vector2(int(cells["w"]) - 1, int(cells["h"]) - 1) * Packs.TILE)
+
+
 ## Its fighting record, as Bestiary.spawn makes one: its kind's sprite and
 ## family (its "id" is the kind's), its own name and numbers, and "named"
 ## for the bounty. It fights as an elite (its family's trick, gold bar), with

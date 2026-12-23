@@ -217,6 +217,8 @@ var out_for := 0.0
 ## wilds that keeps to its ground (Hunts.of_the_wilds): known from the start.
 var boss_like := false
 var of_the_wilds := false
+## The open ground it fights on, in pixels (Hunts.hall, PIX-693); none: anywhere.
+var hall := Rect2()
 ## Whether it takes its turn in the ring round the hero (Packs.waits_in_ring,
 ## PIX-422: an elite whose trick is told up close comes in instead, to a
 ## place of its own at the ring's nearest, PIX-669).
@@ -285,6 +287,7 @@ func _ready() -> void:
 	if fighter.has("named"):
 		named = Hunts.named(fighter["named"])
 		of_the_wilds = Hunts.of_the_wilds(fighter["named"])
+		hall = Hunts.hall(named)
 		var own: Array = named["tint"]
 		# Its own colour may brighten past its kind's (Greymaw's silver).
 		sprite.self_modulate = tint * Color(float(own[0]), float(own[1]), float(own[2]))
@@ -629,6 +632,11 @@ func _chase(to_player: Vector2, delta: float) -> void:
 	# Its trick may stand it elsewhere (PIX-489: a wolf circling out of reach).
 	if trick != null:
 		spot = trick.stand(spot, to_player)
+	# One that keeps to its hall (PIX-693) goes no nearer a hero out of it
+	# than its edge, and waits there.
+	var hero := global_position + to_player
+	if hall.has_area() and not hall.has_point(hero):
+		spot = hero.clamp(hall.position, hall.end)
 	if spot != Vector2.INF:
 		# Its place in the ring round the hero (PIX-377), slowing onto it,
 		# and once there facing them.
@@ -644,7 +652,7 @@ func _chase(to_player: Vector2, delta: float) -> void:
 		tell_left -= delta
 		if tell_left < 0:
 			_bite(to_player)
-	elif to_player.length() < bite_tell(to_player) and can_bite and (trick == null or trick.may_bite()):
+	elif to_player.length() < bite_tell(to_player) and can_bite and named.get("bites", true) and (trick == null or trick.may_bite()):
 		_tell_bite(to_player)
 
 
@@ -837,6 +845,8 @@ func _hunts_wagon() -> bool:
 
 
 func _bite(to_player: Vector2) -> void:
+	if not _at_quarry:
+		(world.player as Player).judge_roll(_bites_at)
 	if to_player.length() > bite_lands(to_player):
 		if trick != null:
 			trick.bit(false)
@@ -857,6 +867,12 @@ func _bite(to_player: Vector2) -> void:
 	if trick != null:
 		trick.bit(GameState.hero.hp < before)
 	get_tree().create_timer(CONTACT_COOLDOWN).timeout.connect(func() -> void: can_bite = true)
+
+
+## Whether its bite landing now strikes a hero standing at `spot`.
+func _bites_at(spot: Vector2) -> bool:
+	var to := spot - global_position
+	return to.length() <= bite_lands(to)
 
 
 ## Runs from the hero though it was fighting (PIX-489: a goblin with their
@@ -1235,8 +1251,9 @@ func _shove(delta: float) -> Vector2:
 
 ## A landed swing: `damage` is already Bestiary.hero_attack's verdict, and
 ## `crit` whether it was one; `infliction` is the hero's afflicting passive,
-## if any; `blow` what it sounds like (PIX-411: the weapon's, a spell's).
-func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := false, blow := "hit_blade") -> void:
+## if any; `blow` what it sounds like (PIX-411: the weapon's, a spell's);
+## `heavy` a finisher or a counter-blow (PIX-693: a crit's weight, crit or not).
+func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := false, blow := "hit_blade", heavy := false) -> void:
 	if dying or faded:
 		return
 	# Struck in its sleep (PIX-252): up, and its pack with it, even if the
@@ -1254,7 +1271,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 		world.fx.float_text(Text.t("blocked"), global_position + Vector2(0, -26), Color(0.7, 0.85, 1.0))
 	Sound.play("hit_blocked" if blocked else "hit_crit" if crit else blow)
 	# A crit lands with a thud under its ring (PIX-583), as a kill does.
-	if crit and not blocked:
+	if (crit or heavy) and not blocked:
 		Sound.play("strike")
 	# Steel on armour throws sparks where the blow lands (PIX-225).
 	if Motes.sparks_off(String(fighter["id"])) and world.get("atmosphere") != null:
@@ -1262,7 +1279,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	# Shoved by the blow's weight (PIX-583); the one that fells it carries
 	# its body instead (_drop). Not while its trick plants it (PIX-617: a
 	# charge's winded moment, a swoop's landing, a mend).
-	knock = (global_position - from).normalized() * knock_push(fighter, not named.is_empty()) * Juice.shove(crit, blocked)
+	knock = (global_position - from).normalized() * knock_push(fighter, not named.is_empty()) * Juice.shove(crit or heavy, blocked)
 	knock_left = 0.0 if trick != null and trick.planted() else KNOCK_TIME
 	_lose(damage, Color(1, 0.95, 0.85), crit)
 	# The blow that made it stand down (PIX-255) is no killing blow.
@@ -1283,7 +1300,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	if fell and Bestiary.fights_like_boss(fighter):
 		world.foes.boss_fell(self)
 	else:
-		world.camera_rig.hit_stop(Juice.stop_seconds(crit, fell, blocked))
+		world.camera_rig.hit_stop(Juice.stop_seconds(crit, fell, blocked, heavy))
 	# The camera answers a crit or a killing blow with a little punch and a
 	# rock along the blow; a plain one leaves it be (PIX-583).
 	if fell or crit:
