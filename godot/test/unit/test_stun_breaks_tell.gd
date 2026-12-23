@@ -74,6 +74,9 @@ class StubFoes extends Foes:
 	func on_enemy_noticed(_foe: Node) -> void:
 		pass
 
+	func ring_spot(_foe: Node) -> Vector2:
+		return Vector2.INF
+
 
 ## The pieces stand nowhere in the tree: the bare world frees them with
 ## itself.
@@ -109,10 +112,10 @@ func after_each() -> void:
 
 ## A wolf, its physics stopped: the test does the stepping. Without its
 ## kind's trick (PIX-489): these are the brains' moves alone.
-func _foe() -> Node:
+func _foe(id := "wolf") -> Node:
 	var foe: Node = Enemy.new()
 	foe.world = _world
-	foe.fighter = Bestiary.spawn("wolf")
+	foe.fighter = Bestiary.spawn(id)
 	_world.add_child(foe)
 	foe.set_physics_process(false)
 	foe.plain()
@@ -295,6 +298,32 @@ func test_a_stun_breaks_a_common_foes_bite_and_the_foe_stands_as_it_was() -> voi
 	assert_eq(foe.sprite.position, at, "out of its crouch")
 	assert_eq(foe.sprite.modulate, Color.WHITE)
 	assert_eq(_world.fx.words.size(), 1, "the word rises")
+
+
+## A blow stays drawn back as long as it is told, walking up or not, and its
+## swing is on screen the tick it lands; stunned, it stands again.
+func test_a_blow_is_drawn_back_until_it_lands() -> void:
+	for id: String in ["skeleton", "troll", "goblin_spear"]:
+		var foe := _foe(id)
+		_world.player.global_position = Vector2(100, 100)
+		foe.global_position = Vector2(80, 100)
+		foe.home = foe.global_position
+		foe.facing = "right"
+		var hits: int = _world.player.hits
+		foe._tell_bite(Vector2(20, 0))
+		var ticks := 0
+		while _world.player.hits == hits and ticks < 60:
+			assert_eq(foe.sprite.animation, &"windup_right", "%s: drawn back at tick %d" % [id, ticks])
+			foe._physics_process(1.0 / 60.0)
+			ticks += 1
+		assert_almost_eq(ticks / 60.0, float(Packs.rules()["biteTellSeconds"]), 0.04, "%s: told as long as ever" % id)
+		assert_eq([foe.sprite.animation, foe.sprite.frame], [&"attack_right", 0], "%s: the swing as it lands" % id)
+		foe.sprite.stop()
+		foe._tell_bite(Vector2(20, 0))
+		_stun(foe)
+		foe._physics_process(1.0 / 60.0)
+		assert_eq(foe.sprite.animation, &"idle_right", "%s: let go, it stands" % id)
+		foe.free()
 
 
 func test_a_mark_long_gone_is_no_tell_either() -> void:

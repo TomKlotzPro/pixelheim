@@ -430,8 +430,12 @@ func _physics_process(delta: float) -> void:
 	# A trick's pose holds (PIX-489: the crab's claws up).
 	if trick != null and trick.posed():
 		return
+	# Its blow stays drawn back until it lands or is let go.
+	if sprite.animation.begins_with("windup"):
+		if tell_left >= 0.0 or aim_left >= 0.0:
+			return
 	# Let a bite or a hurt finish before walking resumes.
-	if sprite.is_playing() and not sprite.sprite_frames.get_animation_loop(sprite.animation):
+	elif sprite.is_playing() and not sprite.sprite_frames.get_animation_loop(sprite.animation):
 		return
 	if velocity.length() > 1:
 		gait.walk(facing, (global_position - from).length(), delta)
@@ -746,6 +750,7 @@ func _shoots(to_player: Vector2, delta: float) -> bool:
 	facing = Gait.steer(facing, to_player)
 	if shot_left <= 0.0:
 		aim_left = float(shot["tell"])
+		_draw_back()
 		Sound.play("tell")
 		_tell_tween = sprite.create_tween()
 		_tell_tween.tween_property(sprite, "modulate", Color(1.6, 1.1, 0.6), aim_left)
@@ -791,6 +796,7 @@ func _loose(to_player: Vector2) -> void:
 ## under clear warnings a band on the ground shows where it will land.
 func _tell_bite(toward: Vector2) -> void:
 	tell_left = float(Packs.rules()["biteTellSeconds"])
+	_draw_back()
 	var rest := sprite.scale
 	var at := sprite.position
 	var back := -toward.normalized() * LEAN_BACK
@@ -809,6 +815,13 @@ func _tell_bite(toward: Vector2) -> void:
 	if GameState.settings.clear_warnings:
 		var hero := Rect2(world.player.global_position + Foes.HERO.position, Foes.HERO.size)
 		_tell_mark = Telegraph.mark(world, Telegraph.band_beside(global_position, global_position + toward, bite_lands(toward), 12.0, hero), tell_left, Callable(), false)
+
+
+## Its blow drawn back while it is told, where its sheet draws that (PunyArt's
+## `windup`), so the swing itself is on screen as it lands.
+func _draw_back() -> void:
+	if sprite.sprite_frames.has_animation("windup_" + facing):
+		play("windup")
 
 
 ## Whether it takes a place in the ring round the hero (PIX-377,

@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.471.0",
+      "date": "2026-12-23",
+      "codename": "Teeth and Claws",
+      "notes": [
+        "Monsters show their whole attack: Rimefang and the dragons no longer vanish for an instant after a bite, the goblin spearman keeps his body behind his spear, and the troll, the yeti and the demons swing their claws in full; each draws back before it strikes",
+        "In the browser the game plays in one tab at a time, so an old tab can't write over a newer hero: a second tab says so and starts once the first is closed, and the browser is asked to keep your saves"
+      ]
+    },
+    {
       "version": "0.470.0",
       "date": "2026-12-23",
       "codename": "Say What It Does",
