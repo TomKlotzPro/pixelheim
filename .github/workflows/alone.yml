@@ -46,7 +46,7 @@ jobs:
           fi
           echo "$HOME/godot-bin" >> "$GITHUB_PATH"
 
-      # The paid art, as the godot job runs GUT: the tests that need it run
+      # The paid art, as the checks job runs GUT: the tests that need it run
       # too. Only text leaves this job.
       - name: Fetch the private art
         id: art
@@ -60,7 +60,7 @@ jobs:
           bash scripts/fetch-private-art.sh private-assets
           rm -rf private-assets
 
-      # The godot job's import, restored only (the same paths and key).
+      # The checks job's import, restored only (the same paths and key).
       - name: Restore the import
         uses: actions/cache/restore@v4
         with:
