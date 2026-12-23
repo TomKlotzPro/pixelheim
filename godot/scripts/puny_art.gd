@@ -33,7 +33,10 @@ const FAMILIES := {
 		"between": {"down_right": 1, "up_right": 3, "up_left": 5, "down_left": 7},
 		"anims": {
 			"idle": [0, 2, 4.0, true], "sword": [4, 4, 14.0, false],
-			"bow": [8, 4, 12.0, false], "staff": [12, 3, 10.0, false], "hurt": [18, 3, 12.0, false],
+			"bow": [8, 4, 12.0, false], "staff": [12, 3, 10.0, false],
+			# The throw's arm drawn back to the shoulder, empty-handed: a
+			# flask at the lips (PIX-694).
+			"drink": [15, 2, 5.0, false], "hurt": [18, 3, 12.0, false],
 			"death": [21, 3, 6.0, false],
 		},
 	},

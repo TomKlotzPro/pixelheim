@@ -187,7 +187,7 @@ func test_a_bosss_tag_and_name_come_before_a_slimes() -> void:
 	slime.global_position.x -= 8.0
 	world.player.global_position = slime.global_position + Vector2(-3.0 * TILE, 0)
 	assert_lt(world.player.global_position.distance_to(slime.global_position), world.player.global_position.distance_to(boss.global_position), "the slime nearer")
-	foes.hunted_at = GameClock.seconds()
+	foes.hunted_at = GameClock.played()
 	for foe: Node in [boss, slime]:
 		foe.level_tag.visible = true
 	foes._process(0.0)
@@ -233,7 +233,7 @@ func test_a_legends_name_and_level_come_before_its_packs_tags() -> void:
 	assert_false(wolf.level_tag.visible, "the wolf's on her name hidden")
 	assert_false(goblin.level_tag.visible, "the goblin's on her body hidden")
 	# In a fight the pack's one tag is hers, reading its highest.
-	foes.hunted_at = GameClock.seconds()
+	foes.hunted_at = GameClock.played()
 	for foe: Node in [legend, wolf, goblin]:
 		foe.level_tag.visible = true
 	foes._process(0.0)
@@ -297,7 +297,7 @@ func test_a_packs_tag_gives_way_to_a_foes_tell() -> void:
 	nearest.global_position += reloading.drawing.mark_rect().get_center() - nearest.level_tag.get_global_rect().get_center()
 	world.player.global_position = nearest.global_position + Vector2(-3.0 * TILE, 0)
 	assert_lt(world.player.global_position.distance_to(nearest.global_position), world.player.global_position.distance_to(reloading.global_position), "the nearest nearer")
-	foes.hunted_at = GameClock.seconds()
+	foes.hunted_at = GameClock.played()
 	nearest.level_tag.visible = true
 	foes._process(0.0)
 	assert_false(nearest.level_tag.visible, "the pack's tag gives way to the clock")
@@ -774,6 +774,18 @@ func test_a_big_word_keeps_its_air() -> void:
 	fx.float_text("4", Vector2(number.end.x + 3.0, 100), Color.RED)
 	var beside: Rect2 = fx.shown()[3]
 	assert_true(beside.position.x - number.end.x >= WorldFx.SIDE_AIR or beside.end.y < number.position.y, "%s no digit of %s" % [beside, number])
+
+
+## PIX-693: LEVEL UP stood on a boss's win of three rows, one more than a
+## word steps up. The rows as they stood in boss-fall-words.
+func test_level_up_clears_a_win_of_three_rows() -> void:
+	var fx := WorldFx.new()
+	add_child_autofree(fx)
+	fx.float_text("LEVEL UP", Vector2(376, 137), Color.GOLD, true)
+	var unlifted: Rect2 = fx.shown()[0]
+	var win := Rect2(360, unlifted.end.y - 38.0, 96, 40)
+	fx.keep_clear([win])
+	assert_false(fx.shown()[0].intersects(win), "%s off the win %s" % [fx.shown()[0], win])
 
 
 ## PIX-680 review: bursting in, a big word was measured half its width west

@@ -712,7 +712,7 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 		return _ahead == null or not _ahead.holds(node))
 	if leaving:
 		foes.hunted_at = -100.0
-		foes.arrived_at = GameClock.seconds()
+		foes.arrived_at = GameClock.played()
 		stale += get_tree().get_nodes_in_group("mobs")
 		# A boss's bar goes with the place it was fought in (PIX-288: a hero
 		# felled mid-fight wakes at the inn, not under it).
@@ -870,7 +870,7 @@ func _hand_over(beside: Dictionary, arrival: Vector2i) -> void:
 	GameState.move_to(map, arrival, player.facing)
 	if neighbours.saves_now():
 		# A moment later, not in the very frame the line is crossed in.
-		get_tree().create_timer(SAVE_AFTER_S).timeout.connect(GameState.save_now)
+		get_tree().create_timer(SAVE_AFTER_S, true).timeout.connect(GameState.save_now)
 	hud.name_place(map, arrival)
 	stage.arrive(map)
 	atmosphere.carry_on()

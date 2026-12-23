@@ -20,6 +20,12 @@ const BREATHER := 1.0
 ## The share of its health where a named monster's second act begins: the
 ## boss bar's notch (PIX-624).
 const ACT_AT := 0.5
+## The sheen of a raised guard.
+const GUARD := Color(0.7, 0.85, 1.4)
+const GUARD_RIM := Color(0.55, 0.8, 1.0)
+## Spent (_end_move): greyed, and leaning on its blade.
+const SPENT := Color(0.62, 0.6, 0.72)
+const SPENT_LEAN := 0.14
 ## A drained hero's health rising over the foe that took it: a heal's green.
 const DRAINED := Color(0.5, 1, 0.6)
 
@@ -37,10 +43,16 @@ var _glow: Tween
 ## cast (PlayBridge.mode_of, PIX-485).
 var telling := ""
 var _shine: Tween
+## It fights behind a guard always up (`keepsGuard`, PIX-693: the Hollow
+## King), but while it tells a move, strikes it and stands spent after.
+var keeps_guard := false
+var _rest: Tween
 ## Marks of the move told now still to strike; at none the foe moves again.
 var pending := 0
 ## Whether its second act has begun (the report's `act`).
 var acted := false
+## How many moves it has told: one move's marks are one attack (PIX-693).
+var _told := 0
 ## When one of its marks last struck the hero (GameClock seconds).
 var _struck_at := -1.0
 ## Marks of the cast told now still to be laid (a floor's second colour).
@@ -51,11 +63,16 @@ func _ready() -> void:
 	enemy = get_parent() as Enemy
 	world = enemy.world
 	var family: Dictionary = Bestiary.elite_moves(Bestiary.family_of(enemy.fighter["id"]))
-	if not family.is_empty():
+	keeps_guard = enemy.named.get("keepsGuard", false)
+	if not family.is_empty() and not keeps_guard:
 		# A lunge or a bolt opens the fight from range; the rest come later.
 		moves.append({"move": family, "cooldown": 0.5 if String(family["move"]) in ["lunge", "firebolt"] else 1.5})
 	if not enemy.named.is_empty():
 		moves.append({"move": enemy.named["move"], "cooldown": 2.5})
+		# What else it fights with from the start (PIX-693: the Hollow King's
+		# sweep, in place of a bite nothing marks).
+		for move: Dictionary in enemy.named.get("also", []):
+			moves.append({"move": move, "cooldown": 1.0})
 
 
 func _physics_process(delta: float) -> void:
@@ -69,10 +86,14 @@ func _physics_process(delta: float) -> void:
 	if enemy.dying or enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned():
 		return
 	_check_act()
+	if keeps_guard and not enemy.guarding:
+		_set_guard(true)
 	for slot in moves:
 		slot["cooldown"] -= delta
 	for slot in moves:
 		if slot["cooldown"] <= 0 and _try(slot["move"]):
+			if keeps_guard:
+				_set_guard(false)
 			slot["cooldown"] = float(slot["move"]["every"])
 			for other in moves:
 				other["cooldown"] = maxf(other["cooldown"], BREATHER)
@@ -255,6 +276,7 @@ func _tell_all(move: Dictionary, told: Array, jump: String) -> void:
 	enemy.begin_cast()
 	telling = String(move.get("move", ""))
 	pending = told.size()
+	_told += 1
 	_later.clear()
 	for each: Array in told:
 		if float(each[2]) <= 0.0:
@@ -291,14 +313,17 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 			mid += point
 		world.fx.dust(mid / shape.size())
 		world.camera_rig.shake(2.5, 0.15)
+	# A blade swept is seen swept (PIX-693).
+	if move.has("swings"):
+		enemy.play("attack" if enemy.sprite.sprite_frames.has_animation("attack_" + enemy.facing) else "sword")
 	# What falls heard as it lands (the King's coins), the tell's own sound
 	# a warning.
 	if move.has("lands"):
 		Sound.play(String(move["lands"]))
 	# One blow a moment however many of its marks overlap where the hero
 	# stands (a rain's circles, a ring's).
-	if Telegraph.catches(world, struck_ground(move, shape)) and GameClock.seconds() != _struck_at:
-		_struck_at = GameClock.seconds()
+	if Telegraph.catches(world, struck_ground(move, shape), [enemy.get_instance_id(), _told]) and GameClock.played() != _struck_at:
+		_struck_at = GameClock.played()
 		var damage := roundi(Bestiary.monster_attack_damage(enemy.fighter, GameState.hero, GameState.pack, GameState.roll) * float(move["power"]))
 		var was: int = GameState.hero.hp
 		world.player.take_hit(damage, enemy.global_position, move.get("inflicts", enemy.fighter.get("inflicts")))
@@ -309,7 +334,28 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 			enemy.fighter["hp"] = mini(int(enemy.fighter["maxHp"]), int(enemy.fighter["hp"]) + took)
 			world.fx.float_number(took, enemy.global_position + Vector2(0, -18), DRAINED, false, enemy)
 	if pending <= 0:
+		_end_move(move)
+
+
+## A move over: on with the chase, or, one that spends it (`spent` seconds,
+## PIX-693), it stands bowed and greyed a while first, the hero's turn.
+func _end_move(move: Dictionary) -> void:
+	if not move.has("spent"):
 		enemy.end_cast()
+		return
+	telling = "spent"
+	_rest = enemy.create_tween()
+	_rest.tween_property(enemy.sprite, "modulate", SPENT, 0.1)
+	_rest.parallel().tween_property(enemy.sprite, "skew", SPENT_LEAN, 0.1)
+	_rest.tween_interval(float(move["spent"]))
+	_rest.tween_callback(_rise)
+
+
+## Up from being spent, its own colour and shape back.
+func _rise() -> void:
+	enemy.sprite.modulate = Color.WHITE
+	enemy.sprite.skew = 0.0
+	enemy.end_cast()
 
 
 ## A guard raised for a moment: blows mostly glance off (enemy.take_hit).
@@ -317,10 +363,23 @@ func _guard(move: Dictionary) -> void:
 	enemy.set_guarding(true)
 	Sound.play("guard_raise")
 	_shine = enemy.sprite.create_tween()
-	_shine.tween_property(enemy.sprite, "modulate", Color(0.7, 0.85, 1.4), 0.12)
+	_shine.tween_property(enemy.sprite, "modulate", GUARD, 0.12)
 	_shine.tween_interval(float(move["seconds"]))
 	_shine.tween_property(enemy.sprite, "modulate", Color.WHITE, 0.15)
 	_shine.tween_callback(enemy.set_guarding.bind(false))
+
+
+## A kept guard raised or dropped (`keeps_guard`): its sheen with it.
+func _set_guard(on: bool) -> void:
+	enemy.set_guarding(on)
+	if on:
+		Sound.play("guard_raise")
+	if _shine != null:
+		_shine.kill()
+	_shine = enemy.sprite.create_tween()
+	_shine.tween_property(enemy.sprite, "modulate", GUARD if on else Color.WHITE, 0.12)
+	# Rimmed in steel too: his gold took the sheen for his own colour.
+	(enemy.sprite.material as ShaderMaterial).set_shader_parameter("outline", GUARD_RIM if on else Color.TRANSPARENT)
 
 
 ## Stands still and glows for the tell, then does `then`.
@@ -357,6 +416,10 @@ func interrupt() -> bool:
 			broke = true
 	_later.clear()
 	pending = 0
+	# Spent, nothing is told; left to its tween it would end a later cast.
+	if _rest != null and _rest.is_running():
+		_rest.kill()
+		_rise()
 	if _glow != null and _glow.is_running():
 		_glow.kill()
 		enemy.sprite.modulate = Color.WHITE
@@ -364,6 +427,9 @@ func interrupt() -> bool:
 	if enemy.guarding:
 		_shine.kill()
 		enemy.sprite.modulate = Color.WHITE
+		# Only a kept guard has a rim; a legend's gold one is not a guard's.
+		if keeps_guard:
+			(enemy.sprite.material as ShaderMaterial).set_shader_parameter("outline", Color.TRANSPARENT)
 		enemy.set_guarding(false)
 		broke = true
 	return broke

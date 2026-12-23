@@ -3,6 +3,12 @@
     "text": "Press {key:dodge} to roll out of the way.",
     "touch": "Tap the arrow to roll out of the way."
   },
+  "chain": {
+    "text": "Swing three times in a row: the third blow hits hardest."
+  },
+  "last_instant": {
+    "text": "Roll just as a blow lands: your next blow hits much harder."
+  },
   "fright": {
     "text": "Monsters far below your level run from you."
   },
@@ -35,9 +41,9 @@
   "turn": {
     "text": "Turn your phone sideways for more room."
   },
-  "potion": {
-    "text": "Hurt? Open your pack ({key:inventory}) and drink a potion ({key:interact}).",
-    "touch": "Hurt? Open your pack from the Menu and drink a potion."
+  "heal": {
+    "text": "Hurt? Press {key:heal} to drink a potion.",
+    "touch": "Hurt? Tap the potion to drink it."
   },
   "house": {
     "text": "Home: the barrel keeps your things, the bed gives more XP."

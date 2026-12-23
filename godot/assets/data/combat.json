@@ -1526,11 +1526,32 @@
       "power": 0.9
     }
   },
+  "craft": {
+    "about": "PIX-693: a role's own way with a weapon (its item's sprite), read by HeroRules.craft and played by SwordCraft; a role or a weapon not here swings and rolls as ever. `chain`: the blows in turn, each its share of a plain swing's damage, the `cooldown` until the next, the `pace` its frames play at, the `energy` it gives back landing (fractions add up) and, for the finisher, `heavy` (its shove, stop and sounds); a press later than `within` seconds after a blow is ready starts again. The three deal 2.3 plain swings a second, a swing every 0.45 s 2.2. `timing`: a roll begun at most `window` seconds before a blow lands slows time to `slow` for `seconds` and readies, for `lasts` seconds, one sure crit that hits `damage` times as hard.",
+    "warrior": {
+      "sword": {
+        "chain": {
+          "within": 0.35,
+          "blows": [
+            { "damage": 0.85, "cooldown": 0.4, "pace": 1.0, "energy": 0.5 },
+            { "damage": 0.85, "cooldown": 0.4, "pace": 1.0, "energy": 0.5 },
+            { "damage": 1.65, "cooldown": 0.65, "pace": 0.6, "energy": 2, "heavy": true }
+          ]
+        },
+        "timing": { "window": 0.15, "slow": 0.3, "seconds": 0.25, "lasts": 2.0, "damage": 1.5 }
+      }
+    }
+  },
   "dodge": {
     "speed": 250,
     "seconds": 0.2,
     "iframes": 0.3,
     "cooldown": 0.7
+  },
+  "drink": {
+    "seconds": 0.6,
+    "pace": 0.4,
+    "cooldown": 4.0
   },
   "reach": {
     "about": "PIX-410 (Tom: « je peux toucher les ennemis de loin mais ça fait pas sens si je suis un guerrier »): how far every blow reaches, in cells (16 px) on the ground, read by Reach. The hero's reach runs from their feet to the near edge of a foe's body (a common foe's is half a cell either side of its feet, an elite's or a boss's wider), within `arc` degrees about the way they face (widened by the body's own breadth: a body half in the arc is in it). Melee is contact, the cell in front and its corners, never two cells off; a bow, a staff, a spell or a foe's shot reaches from afar and is seen flying there. A reach with `front` (a melee skill) also lands on a foe standing anywhere in the cell in front of the hero's, the way they face (PIX-484: the hero at the foot of their cell, a gunner at the top of the next); the blade's swing has none, so a pack's waiting foes stay out of a sweep (PIX-377).",
@@ -5952,7 +5973,7 @@
       "board": false,
       "bounty": 0,
       "level": 21,
-      "maxHp": 1750,
+      "maxHp": 3600,
       "attack": 42,
       "defense": 18,
       "xp": 700,
@@ -5964,9 +5985,31 @@
         1.22,
         0.62
       ],
+      "hall": { "x": 41, "y": 8, "w": 11, "h": 4 },
+      "guards": "vault_5_3",
+      "bites": false,
+      "keepsGuard": true,
+      "also": [
+        {
+          "move": "cleave",
+          "every": 1.9,
+          "tell": 0.7,
+          "spent": 0.8,
+          "range": [
+            0,
+            1.2
+          ],
+          "length": 1.5,
+          "width": 3.0,
+          "power": 3.8,
+          "swings": true,
+          "sound": "knight_attack"
+        }
+      ],
       "move": {
         "move": "tiles",
         "every": 7.0,
+        "spent": 1.4,
         "tell": 1.0,
         "step": 0.8,
         "range": [
@@ -5974,7 +6017,7 @@
           7.0
         ],
         "size": 5,
-        "power": 0.8,
+        "power": 3.4,
         "sound": "strike"
       },
       "act": {
@@ -5990,7 +6033,8 @@
           "count": 6,
           "radius": 0.9,
           "spread": 3.0,
-          "power": 0.5,
+          "spent": 1.4,
+          "power": 2.8,
           "sound": "rumble",
           "lands": "coin_gain"
         }

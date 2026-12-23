@@ -26,6 +26,21 @@ func test_a_taken_key_swaps_rather_than_doubles() -> void:
 	assert_eq(again.size(), 3, "a free key moves nobody else")
 
 
+## PIX-694: a player with the map already on H, set before the heal key was.
+func test_a_new_actions_default_gives_way_to_a_key_already_given() -> void:
+	assert_eq(Controls.key_for("heal", {}), KEY_H)
+	assert_eq(Controls.key_for("heal", {"map": KEY_H}), KEY_M, "the key the map left")
+	assert_eq(Controls.key_for("heal", {"map": KEY_H, "journal": KEY_M}), KEY_Q, "and on, while that is taken")
+	assert_eq(Controls.key_for("map", Controls.rebind({"map": KEY_H}, "heal", KEY_H)), KEY_M, "swapped back")
+
+
+## No button or trigger of the pad does two things.
+func test_each_pad_button_does_one_thing() -> void:
+	var buttons := Controls.PAD_BUTTONS.values()
+	for button: int in buttons:
+		assert_eq(buttons.count(button), 1)
+
+
 func test_a_swap_names_the_action_it_takes_the_key_from() -> void:
 	assert_eq(Controls.taken_from({}, "move_left", KEY_D), "move_right", "D moves the other way")
 	assert_eq(Controls.taken_from({}, "move_left", KEY_L), "", "a free key moves nobody")

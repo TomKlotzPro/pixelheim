@@ -12661,12 +12661,12 @@ msgid "Home: the barrel keeps your things, the bed gives more XP."
 msgstr "Chez vous : le tonneau garde vos affaires, le lit donne plus d'XP."
 
 #: assets/data/hints.json
-msgid "Hurt? Open your pack ({key:inventory}) and drink a potion ({key:interact})."
-msgstr "Mal en point ? Ouvrez votre sac ({key:inventory}) et buvez une potion ({key:interact})."
+msgid "Hurt? Press {key:heal} to drink a potion."
+msgstr "Mal en point ? Appuyez sur {key:heal} pour boire une potion."
 
 #: assets/data/hints.json
-msgid "Hurt? Open your pack from the Menu and drink a potion."
-msgstr "Mal en point ? Ouvrez votre sac depuis le Menu et buvez une potion."
+msgid "Hurt? Tap the potion to drink it."
+msgstr "Mal en point ? Touchez la potion pour la boire."
 
 #: assets/data/hints.json
 msgid "Kill a named monster and its bounty is yours."
@@ -12691,6 +12691,14 @@ msgstr "Appuyez sur {key:dodge} pour rouler hors de portée."
 #: assets/data/hints.json
 msgid "Press {key:journal} to open your journal."
 msgstr "Appuyez sur {key:journal} pour ouvrir votre journal."
+
+#: assets/data/hints.json
+msgid "Roll just as a blow lands: your next blow hits much harder."
+msgstr "Roulez juste quand un coup arrive : votre prochaine frappe fera bien plus mal."
+
+#: assets/data/hints.json
+msgid "Swing three times in a row: the third blow hits hardest."
+msgstr "Frappez trois fois de suite : le troisième coup est le plus fort."
 
 #: assets/data/hints.json
 msgid "Tap the arrow to roll out of the way."
@@ -21517,6 +21525,10 @@ msgid "Dodge roll"
 msgstr "Roulade"
 
 #: scripts/controls.gd
+msgid "Drink a potion"
+msgstr "Boire une potion"
+
+#: scripts/controls.gd
 msgid "Drop"
 msgstr "Jeter"
 
@@ -21953,6 +21965,10 @@ msgid " +%d HP"
 msgstr " +%d PV"
 
 #: scripts/hud_dock.gd
+msgid "%d HP"
+msgstr "%d PV"
+
+#: scripts/hud_dock.gd
 msgid "HP"
 msgstr "PV"
 
@@ -21963,6 +21979,10 @@ msgstr "Niv. %d %s"
 #: scripts/hud_dock.gd
 msgid "Map"
 msgstr "Carte"
+
+#: scripts/hud_dock.gd
+msgid "No potions left."
+msgstr "Plus de potion."
 
 #: scripts/hud_dock.gd
 msgid "Pack"
@@ -22131,6 +22151,10 @@ msgstr "Arme"
 #: scripts/inventory_screen.gd
 msgid "Weapons"
 msgstr "Armes"
+
+#: scripts/inventory_screen.gd
+msgid "You can't drink again yet."
+msgstr "Trop tôt pour boire à nouveau."
 
 #: scripts/inventory_screen.gd
 msgid "You craft %s%s. %s"
@@ -22803,6 +22827,10 @@ msgstr "Sauvegardes"
 #: scripts/player.gd
 msgid "All ailments are purged!"
 msgstr "Tous les maux sont purgés !"
+
+#: scripts/player.gd
+msgid "Just in time!"
+msgstr "Juste à temps !"
 
 #: scripts/player.gd
 msgid "No foe in reach for %s."
@@ -24467,10 +24495,6 @@ msgstr "Petite %s"
 #: scripts/state/upkeep.gd
 msgid " Restored %s."
 msgstr " Vous récupérez %s."
-
-#: scripts/state/upkeep.gd
-msgid "%d HP"
-msgstr "%d PV"
 
 #: scripts/state/upkeep.gd
 msgid "No coin, no bed: a night costs %d gold."

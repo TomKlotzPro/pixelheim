@@ -114,6 +114,7 @@ static func _reboot(tree: SceneTree) -> void:
 	Engine.time_scale = 1.0
 	# The game's clock at nought as the scene is ready, as at a launch.
 	GameClock.origin = Engine.get_physics_frames()
+	GameClock.held = 0
 	# The statics that hold a run's state, not what the data or the art
 	# work out the same each time (those stay): the kept ground (its woods
 	# too), the healed count, the screens open, the keys learned.

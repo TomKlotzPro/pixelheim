@@ -277,7 +277,9 @@ trick-slime | fight kill --foe slime --wait 1 | mobs=2 tricks=split:1 | combat
 trick-wolf | fight kill --foe wolf --wait 0.5 | mobs=0 tricks=dart:[0-9]+ | combat
 trick-goblin | fight hurt --foe goblin --wait 3 | mobs=1 gold=28 tricks=snatch:1 | combat
 trick-skeleton | fight slay --foe skeleton --foe-distance 3 --wait 4 | mobs=1 tricks=pile:1,rose:1 | combat
-trick-bones | fight kill --foe skeleton --wait 0.5 | mobs=0 tricks=pile:1 | combat
+# The hero walks up to the bones (PIX-693: a finisher shoves them out of
+# reach of one who stands still).
+trick-bones | fight kill hurt --foe skeleton --level 5 --roll 0.1 --wait 0.5 | mobs=0 tricks=pile:1 | combat
 trick-ghost | fight kill --foe ghost --wait 0.5 | mobs=0 tricks=fade:[0-9]+ | combat
 trick-crab | fight kill --foe crab --wait 0.5 | mobs=0 tricks=shell:[0-9]+ | combat
 trick-elite | fight kill elite --foe crab --wait 0.5 | mobs=0 tricks=shell:[0-9]+ | combat
@@ -371,8 +373,9 @@ hero-mage-10 | --map town --role mage --level 10 | hp=91 hero=mage:10:91/140:3,2
 # A kill takes the map's region (PIX-379: every harness kill was the Ash
 # Fields', an Ember Shard): on the Mirefen, its Grave Moss. A pack of three
 # (PIX-415): the moss is a 60% roll each kill, and one orc's fell short once
-# the birds stopped rolling the game's dice.
-loot-mirefen | --map mirefen fight pack kill --wait 1 --lang en | map=mirefen floats=.*Grave Moss.* | combat field
+# the birds stopped rolling the game's dice. At level 5, as the sword's chain
+# (PIX-693) moved the dice again and all three fell short (one time in 16).
+loot-mirefen | --map mirefen --level 5 fight pack kill --wait 1 --lang en | map=mirefen floats=.*Grave Moss.* | combat field
 # A feat done mid-walk, in French (PIX-343: two lines of it stood over the
 # screen, the quest arrow on them): one box, one line, on the screen, clear
 # of the objective's line and the dock, over the arrow, no plate beside it.
@@ -601,6 +604,36 @@ hunt | --map overworld --at 70,40 fight slay --foe greymaw --wait 0.3 | map=over
 # warded (the hero stays on the square, where `die` wakes at the inn).
 signet-bare | --map frostgate fight slay --foe frost_wolf --wait 0.3 | map=frostgate gold=56 | combat field trade
 signet-gold | --map frostgate fight slay --foe frost_wolf --wear kings_signet --wait 0.3 | map=frostgate gold=59 | combat field trade
+# The warrior's sword (PIX-693): three swings in time end on a finisher; a
+# roll begun 0.1 s before a bite lands is a last-instant one and its counter
+# lands, one begun 0.3 s before earns nothing. The Hollow King: a level-20
+# hero who stands and swings falls to him, one who rolls his marks wins, and
+# he sits his throne while his guards stand.
+# A screen held open readies nothing (PIX-694): a roll, then the pack open
+# 1.5 s and closed, and the roll still waits.
+pause-no-refresh | --map town --keys shift,i,wait,wait,wait,esc --lang en | open=none paused=false waiting=roll | combat screen
+# The heal key (PIX-694), and a pad's right stick clicked: one potion drunk
+# where the hero stands, the dock's count one less; at full health and with
+# food alone a word, nothing drunk; in a fight a second press waits, and the
+# pack's drink is taken outside it, on the same wait.
+heal-key | --map town wounded --potions potion_hp:3 --keys h --wait 1 --lang en | hp=35 open=none paused=false drunk=1 dock H 2 | combat screen
+heal-pad | --map town wounded --potions potion_hp:3 --keys pad_r3 --wait 1 --lang en | hp=35 drunk=1 dock R3 2 | combat screen
+heal-full | --map town --potions potion_hp:3 --keys h --lang en | drunk=0 dock H 3 plate=You're already at full health\. | combat screen
+heal-none | --map town wounded --potions bread:3 --keys h --lang fr | drunk=0 dock H 0 plate=Plus de potion\. | combat screen lang
+heal-fight-waits | --map town wounded --level 5 --potions potion_hp:3 fight hurt --foe wolf --keys h,wait,wait,h,wait,wait --lang en | drunk=1 dock H 2 waiting=drink | combat screen
+heal-pack-fight | --map town wounded --level 5 --potions potion_hp:3 fight hurt --foe wolf --keys i,d,d,d,e,wait,wait --lang en | open=none drunk=1 dock H 2 waiting=drink | combat screen
+heal-pack-calm | --map town wounded --level 5 --potions potion_hp:3 --keys i,d,d,d,e,e,esc --lang en | hp=68 open=none drunk=0 dock H 1 | combat screen
+# The Night of Ash teaches the key (PIX-694): hurt with potions, its hint.
+ash-heal-hint | --prologue 6 --at 40,8 wounded hints --role warrior --lang en | hp=10 night=6 hint=heal log=Hurt\? Press H to drink a potion\. | story combat night
+ash-heal | --prologue 6 --at 40,8 wounded hints --role warrior --keys h --wait 1 --lang fr | hp=35 night=6 drunk=1 dock H 1 hero=warrior:.*:rusty_sword | story combat night
+# he sits his throne while his guards stand and strike (at the play zoom:
+# without one, a headless run's foes never see the hero, PIX-693).
+sword-chain | --level 5 fight kill --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
+roll-in-time | --level 5 --at 30,10 fight hurt kill --foe wolf --roll 0.1 --wait 0.2 | craft=finishers:\d+,counters:[1-9]\d*,slipped:[1-9]\d* fell= | combat
+roll-too-soon | --level 5 --at 30,10 fight hurt kill --foe wolf --roll 0.3 --wait 0.2 | craft=finishers:\d+,counters:0,slipped:0 | combat
+king-stood-still | --map vault_5 --level 20 fight hurt kill --foe hollow_king --wait 1 | map=town_inn fought=.* fell | dungeon combat
+king-guarded | --map vault_5 --level 20 --at 44,9 hurt --wait 6 --zoom play | map=vault_5 hp=1\d\d boss=hollow_king:idle:100% guards=3 | dungeon combat
+king-fought-well | --map vault_5 --level 20 fight hurt kill --foe hollow_king --roll 0.1 --wait 1 | map=vault_5 fell=1 bossbar=none craft=finishers:[1-9]\d*,counters:[1-9]\d*,slipped:[1-9]\d* | dungeon combat
 aegis-ward | --wear aegis_of_the_ash die | map=town hp=42 | combat
 # A named monster's second act (PIX-624): struck to just over half its
 # health it fights as it did; at half it roars and adds a move - Greymaw
@@ -859,7 +892,7 @@ jetty-head-east | --map saltmere --at 32,30 --walk d --fish land | map=saltmere 
 # arrow keeps off a dungeon floor's name, and off the hero at its first step
 # (PIX-462: hudclash counts the hero under the arrow). At the play zoom, as a
 # window has it.
-boss-fall-words | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 0.6 --zoom play | map=seacave_grotto fell=1 bossbar=none hudclash=none | dungeon combat
+boss-fall-words | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 0.6 --zoom play --lang en | map=seacave_grotto fell=1 bossbar=none hudclash=none | dungeon combat
 warden-fall-words | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.05 --wait 0.6 --zoom play | map=shafts_blackseam fell=1 bossbar=none hudclash=none | dungeon combat
 place-holds-hint | --map seacave_grotto --at 23,12 hints fight kill --foe tidecaller --foe-left 0.007 --then-walk r,r --wait 0.6 --zoom play | map=saltmere card=Saltmere hint=dodge toast= hudclash=none | dungeon travel combat
 # A fight begun under a place's card takes it down (PIX-601: « The Whispering
@@ -1210,8 +1243,9 @@ vault-word | --map mountain_road --story vault_door --wait 1.5 | map=mountain_ro
 vault-down | --map vault_1 --at 61,9 --walk r --keys s,e --wait 0.4 | map=vault_2 cell=\(3, 9\) floor=2/5 | dungeon travel
 vault-hoard | --map vault_5 clear --wait 0.6 | map=vault_5 floor=5/5 fell=1 shortcut=open wayout=\(46, 7\) | dungeon combat
 # `kill` swings until a big boss falls, not twelve swings (PIX-379): the
-# Hollow King down to a level-20 hero's blows.
-vault-king-kill | --map vault_5 --level 20 fight kill --foe hollow_king --wait 1 | map=vault_5 fell=1 bossbar=none stair=waiting | dungeon combat
+# Hollow King down to a level-20 hero's blows, in his hall (PIX-693), where
+# the kings' own stair by his throne is way out enough and none rises.
+vault-king-kill | --map vault_5 --level 20 fight kill --foe hollow_king --wait 1 | map=vault_5 fell=1 bossbar=none log=.*Fafnyr.* | dungeon combat
 # The Vault's lower stair (PIX-643, after the story's Vault): none while the
 # Hollow King keeps the hoard; it opens under his throne as he falls, and
 # stands open once he is down, to the day's first floor of the Kings' Deep;

@@ -8,6 +8,9 @@ class_name Telegraph
 ## the usual lines and circles in map pixels.
 
 const COLOR := Color(1.0, 0.18, 0.08, 0.32)
+## The group every mark is in, its `strikes_at` when it strikes (GameClock
+## seconds): what the harness's hero rolls by (`--roll`).
+const TOLD := "told"
 const EDGE := Color(1.0, 0.62, 0.2, 0.95)
 
 
@@ -42,6 +45,8 @@ static func mark(world: World, shape: PackedVector2Array, tell: float, strike: C
 	# A warning reads in the dark as by day (PIX-221).
 	Lights.unshade(shown)
 	under_actors(world, shown)
+	shown.add_to_group(TOLD)
+	shown.set_meta("strikes_at", GameClock.played() + tell)
 	if heard:
 		Sound.play("mark")
 	var pulse := shown.create_tween()
@@ -136,7 +141,9 @@ static func band_beside(from: Vector2, toward: Vector2, length: float, width: fl
 	return shape
 
 
-## Whether the hero stands in a struck shape.
-static func catches(world: World, shape: PackedVector2Array) -> bool:
+## Whether the hero stands in a struck shape; a roll begun at the last
+## instant out of it counts for them (Player.judge_roll), once an `attack`.
+static func catches(world: World, shape: PackedVector2Array, attack := []) -> bool:
 	var player: Player = world.player
+	player.judge_roll(func(spot: Vector2) -> bool: return Geometry2D.is_point_in_polygon(spot, shape), attack)
 	return not player.dead and Geometry2D.is_point_in_polygon(player.global_position, shape)

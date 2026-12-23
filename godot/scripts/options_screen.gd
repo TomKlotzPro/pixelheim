@@ -16,9 +16,9 @@ const TABS := ["Sound", "Display", "Access", "Controls"]
 ## The page, as every screen's (PIX-388).
 const PAGE := Rect2(80, 72, 1120, 556)
 ## How many of the keys stand in the Controls' left column.
-const KEYS_LEFT := 7
+const KEYS_LEFT := 8
 ## The room over and under a row's words inside its rim: the box's own, now
-## a tab holds seven rows a column at most (PIX-484 had cut it to 3 for
+## a tab holds eight rows a column at most (PIX-484 had cut it to 3 for
 ## seventeen rows and four headings down one).
 const ROW_PAD := 6
 ## What each tab holds, said under its rows while the keys are on the tabs

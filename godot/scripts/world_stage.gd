@@ -83,7 +83,7 @@ func mountain_shakes(npc: Dictionary, lines: Array) -> void:
 	world.camera_rig.shake(8.0, 1.4)
 	Sound.play("rumble")
 	Sound.play("distant_roar")
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0, false).timeout
 	if not is_inside_tree():
 		return
 	var said := npc.duplicate()
@@ -484,7 +484,7 @@ func tend_escort() -> void:
 		return
 	if escort != null and is_instance_valid(escort):
 		return
-	if GameClock.seconds() - escort_lost_at < 4.0:
+	if GameClock.played() - escort_lost_at < 4.0:
 		return
 	var quest_id: String = due["quest"]["id"]
 	escort = preload("res://scripts/escort.gd").new()
@@ -496,7 +496,7 @@ func tend_escort() -> void:
 		world.messages.flash(due["def"]["arrived"]))
 	escort.lost.connect(func() -> void:
 		world.messages.flash(due["def"]["lost"])
-		escort_lost_at = GameClock.seconds()
+		escort_lost_at = GameClock.played()
 		var gone := escort
 		gone.create_tween().tween_property(gone, "modulate:a", 0.0, 1.0).finished.connect(gone.queue_free))
 	world.actors.add_child(escort)

@@ -251,4 +251,5 @@ func test_the_vault_asks_for_its_own_finds() -> void:
 			assert_gte(float(plain[1]["margin"]), 2.0, "%s at %s: the shops' best holds against a pack's foe" % [role, mark])
 			assert_lte(float(plain[0]["margin"]), 2.0, "%s at %s: the starter kit doesn't" % [role, mark])
 			assert_gte(float(big[2]["margin"]), float(big[1]["margin"]), "%s at %s: the Vault's finds are no step down from the shops'" % [role, mark])
-			assert_between(float(big[2]["margin"]), 0.5, 2.0, "%s at %s: the guardian is a fight in them" % [role, mark])
+			# Blow for blow he wins (PIX-693: he is rolled, not traded with).
+			assert_between(float(big[2]["margin"]), 0.25 if mark == "vault_5" else 0.5, 2.0, "%s at %s: the guardian is a fight in them" % [role, mark])

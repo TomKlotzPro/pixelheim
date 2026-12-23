@@ -389,3 +389,17 @@ func test_the_icons_go_with_the_foe() -> void:
 	foe.dying = true
 	foe.drawing.show_ailments()
 	assert_eq(foe.drawing.ailment_row.get_child_count(), 0, "gone as it falls")
+
+
+## The Hollow King's rim stayed blue through a stun, when blows land whole
+## (PIX-693).
+func test_a_stun_takes_a_kept_guards_rim_with_it() -> void:
+	var foe := _foe() as Enemy
+	var brain := _elite_brain(foe) as EliteBrain
+	brain.keeps_guard = true
+	brain._set_guard(true)
+	var rim := func() -> Color: return (foe.sprite.material as ShaderMaterial).get_shader_parameter("outline")
+	assert_eq(rim.call(), EliteBrain.GUARD_RIM, "rimmed behind it")
+	_stun(foe)
+	assert_false(foe.guarding, "the guard drops")
+	assert_eq(rim.call(), Color.TRANSPARENT, "and its rim with it")
