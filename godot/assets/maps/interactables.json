@@ -31,9 +31,9 @@
       "look": "chest",
       "loot": {
         "kind": "gear",
-        "itemId": "iron_sword"
+        "itemId": "supper_sword"
       },
-      "said": "An iron sword in oiled cloth, and a note: \"Back by supper.\" The note's gone yellow waiting."
+      "said": "A sword in oiled cloth, and a note: \"Back by supper.\" The note's gone yellow waiting."
     },
     {
       "id": "ash_east",
@@ -43,7 +43,7 @@
       "look": "chest",
       "loot": {
         "kind": "gear",
-        "itemId": "iron_armor"
+        "itemId": "resignation_mail"
       },
       "said": "Greyhold mail, folded neatly, with a note on top: \"Tell the captain I resign.\""
     },
@@ -55,7 +55,7 @@
       "look": "chest",
       "loot": {
         "kind": "gear",
-        "itemId": "steel_shield"
+        "itemId": "unscratched_shield"
       },
       "said": "A shield a shepherd bought against Greymaw, left here so it wouldn't get scratched."
     },
@@ -67,7 +67,7 @@
       "look": "chest",
       "loot": {
         "kind": "gear",
-        "itemId": "apprentice_staff"
+        "itemId": "quitters_staff"
       },
       "said": "An apprentice's staff in the reeds, and a note for her master: \"I quit. The frogs are nicer.\""
     },
@@ -102,9 +102,9 @@
       "look": "chest",
       "loot": {
         "kind": "gear",
-        "itemId": "steel_axe"
+        "itemId": "appointment_boots"
       },
-      "said": "A woodcutter's axe, left by someone who heard Mossback sigh and remembered an appointment."
+      "said": "A good pair of boots, still laced, toes pointing home. Whoever wore them went on without them."
     },
     {
       "id": "deep_corner",
@@ -114,7 +114,7 @@
       "look": "chest",
       "loot": {
         "kind": "gear",
-        "itemId": "shadow_cloak"
+        "itemId": "nobodys_cloak"
       },
       "said": "A thief's cloak, folded on the moss. Nobody has seen its owner since, which was rather the point of it."
     },
@@ -126,9 +126,9 @@
       "look": "chest",
       "loot": {
         "kind": "gear",
-        "itemId": "steel_axe"
+        "itemId": "thursday_billhook"
       },
-      "said": "An axe left by the crew who came to cut a road through the Mirefen. The road got this far."
+      "said": "A billhook left by the crew who came to cut a road through the Mirefen. The road got this far."
     },
     {
       "id": "mire_mimic",

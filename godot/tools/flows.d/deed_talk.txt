@@ -38,3 +38,31 @@ deed-outfit-fr | --map town --at 16,13 --deed outfit:oilskin --keys w,e --lang f
 deed-catch | --map town --at 36,29 --deed catch:town_bridge --keys w,e --lang en | open=dialogue_box said=Bridge Trout, 54 cm! I caught a boot once.* | town story gathering
 deed-catch-brin | --map saltmere --at 33,20 --deed catch:town_bridge --keys w,e --lang en | open=dialogue_box said=Bridge Trout, 54 cm, at the bridge\. It's in the harbour book.* | story gathering
 deed-catch-brin-fr | --map saltmere --at 33,20 --deed catch:town_bridge --keys w,e --lang fr | open=dialogue_box said=.*, 54.cm.: le pont\. C'est dans le registre du port.* | story gathering lang
+# The keepers have their word too, over the counter as it opens (never a
+# page before it), once; then the shop's own greeting: Hilda on a fall, Odo
+# on the house bought, at his stall in the Ashes and in French inside the
+# screen, and Sela, in her tent on the page that asks the night's price.
+# Their quests are done here, as a keeper with one to give talks first.
+keeper-deed | --map town_smith --delivered hildas_buckler,hildas_ore --at 8,3 --deed fall --keys w,e --lang en | open=shop_screen said=You fell\. The gear's dented.* | town trade story
+keeper-deed-once | --map town_smith --delivered hildas_buckler,hildas_ore --at 8,3 --deed fall --keys w,e,esc,wait,e --lang en | open=shop_screen said=Steel sold, steel sharpened.* | town trade story
+keeper-deed-stall | --map town --town-tier 0 --at 35,25 --deed house --keys a,e --lang en | open=shop_screen said=A homeowner!.* | town trade story
+keeper-deed-fr | --map town_shop --at 8,3 --deed house --keys w,e overflow --lang fr | open=shop_screen said=Propriétaire.* overflow=0 | town trade story lang
+keeper-deed-sela | --map town_inn --at 8,3 --deed festival --keys w,e --lang en | open=dialogue_box said=You won the ring toss! Jory came by.* | town rooms story
+keeper-deed-tent-fr | --map town --town-tier 0 --delivered slime_trouble,sela_rum --at 46,28 --deed fall --keys w,e overflow --lang fr | open=dialogue_box said=Vous nous avez fait peur.* overflow=0 | town trade story lang
+# An open-air chest's own piece, found nowhere else; whose it was, said once
+# by the one who knows: Bertil his boots, Vex a staff over her counter.
+open-air-chest | --map deepwood --at 34,37 --keys w,e --wait 0.5 --lang en | map=deepwood plate=A good pair of boots, still laced.* floats=.*Appointment Boots.* | story field
+known-piece | --map deepwood --wear appointment_boots --at 9,6 --keys w,e --lang en | open=dialogue_box said=My boots! I had an appointment\..* | story quest
+known-piece-once | --map deepwood --wear appointment_boots --at 9,6 --keys w,e,esc,wait,e --lang en | open=dialogue_box said=Bertil\. Woodcutter\..* | story quest
+known-piece-counter | --map town_alchemist --delivered herbs_for_vex,vex_glass --wear quitters_staff --at 8,3 --keys w,e --lang en | open=shop_screen said=That's Tansy's staff!.* | town trade story
+known-piece-counter-fr | --map town_alchemist --delivered herbs_for_vex,vex_glass --wear quitters_staff --at 8,3 --keys w,e overflow --lang fr | open=shop_screen said=Le bâton de Tansy.* overflow=0 | town trade story lang
+# The rain said while it falls, once that day, and indoors with it on the
+# roof; the night by night; neither on a dry morning. A keeper's holds at an
+# open stall in the Ashes too.
+sky-rain | --seen maren_tin --map town --at 12,7 storm --keys w,e --lang en | open=dialogue_box said=Rain\. It's late, and it knows it\..* | town story field
+sky-rain-once | --map town --at 8,7 storm --keys w,e,esc,wait,e --lang en | open=dialogue_box said=I keep the shrine\..* | town story field
+sky-rain-counter | --map town_shop --at 8,3 storm --keys w,e --lang en | open=shop_screen said=Rain! Nobody hurries away.* | town trade story field
+sky-rain-stall | --map town --town-tier 0 --at 35,25 storm --keys a,e --lang en | open=shop_screen said=Rain! Nobody hurries away.* | town trade story field
+sky-rain-stall-fr | --map town --town-tier 0 --at 35,25 storm --keys a,e overflow --lang fr | open=shop_screen said=La pluie.*quitter un comptoir.* overflow=0 | town trade story field lang
+sky-night | --map town --at 8,7 --hour 22:00 --keys w,e --lang en | open=dialogue_box said=Folk put down more after dark\..* | town story night
+sky-dry | --map town --at 8,7 --keys w,e --lang en | open=dialogue_box said=I keep the shrine\..* | town story

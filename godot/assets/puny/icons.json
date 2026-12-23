@@ -203,7 +203,14 @@
     "honey_loaf": "medieval@1020",
     "spiced_sausage": "survival-rpg-icons/Food/Sausage-02.png",
     "caravan_cordial": "survival-rpg-icons/Liquid/Large-Potion-14.png",
-    "lodestone_charm": "jewelry-rpg-icons/Necklaces/Necklace-33.png"
+    "lodestone_charm": "jewelry-rpg-icons/Necklaces/Necklace-33.png",
+    "supper_sword": "free/iron-weapons.png@6,3",
+    "resignation_mail": "free/armours.png@4,10",
+    "unscratched_shield": "survival-rpg-icons/Armour/Metal-Shield-04.png",
+    "quitters_staff": "free/iron-weapons.png@19,5",
+    "appointment_boots": "survival-rpg-icons/Armour/Leather-Boots-02.png",
+    "nobodys_cloak": "free/armours.png@8,17",
+    "thursday_billhook": "free/iron-weapons.png@10,13"
   },
   "ailments": {
     "poison": "puny-skills/Indicators/Symbol Indicator/Poisoned-Indicator.png",

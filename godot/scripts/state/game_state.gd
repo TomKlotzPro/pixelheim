@@ -113,6 +113,9 @@ var slot_note := ""
 ## Who has said their line about last_deed (PIX-618): each says it once,
 ## then their own lines again. Not saved, as the deed isn't.
 var deed_told: Array[String] = []
+## The day each villager last spoke of the rain or the night: once a day
+## each. Not saved.
+var sky_told := {}
 ## The hero's latest deed, for the village's talk (PIX-149, PIX-618): {kind:
 ## hunt | project | settler | choice | lamp | fall | lantern | festival | grudge | wayside
 ## | legend, `of` which one (a named foe's id, a project's, a choice's
@@ -427,6 +430,7 @@ func apply(state: Dictionary) -> void:
 	_own = {}
 	# Another hero's deed is no news to this one (PIX-618).
 	last_deed = {}
+	sky_told = {}
 	hero = HeroState.from_dict(state["hero"])
 	pack = InventoryState.from_dict(state)
 	settlement = SettlementState.from_dict(state)
