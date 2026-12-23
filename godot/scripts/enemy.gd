@@ -859,7 +859,7 @@ func _hunts_wagon() -> bool:
 
 func _bite(to_player: Vector2) -> void:
 	if not _at_quarry:
-		(world.player as Player).judge_roll(_bites_at)
+		(world.player as Player).judge_roll(bites_at)
 	if to_player.length() > bite_lands(to_player):
 		if trick != null:
 			trick.bit(false)
@@ -883,7 +883,7 @@ func _bite(to_player: Vector2) -> void:
 
 
 ## Whether its bite landing now strikes a hero standing at `spot`.
-func _bites_at(spot: Vector2) -> bool:
+func bites_at(spot: Vector2) -> bool:
 	var to := spot - global_position
 	return to.length() <= bite_lands(to)
 

@@ -474,7 +474,7 @@ func test_a_roll_past_the_strike_clears_the_swing() -> void:
 	hero.casting = true
 	hero.hit_this_swing.append(hero)
 	hero.squash = Vector2(1.3, 0.7)
-	assert_true(hero._can_dodge(), "the follow-through gives way")
+	assert_true(hero.can_dodge(), "the follow-through gives way")
 	hero.dodge(Vector2.LEFT)
 	assert_true(hero.dodging, "the roll starts")
 	assert_eq((hero.world.stage as FakeStage).did, ["dodge"] as Array[String], "and the night's hounds beat hears of it (PIX-506)")

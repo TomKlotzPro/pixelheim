@@ -427,6 +427,9 @@ func interrupt() -> bool:
 	if enemy.guarding:
 		_shine.kill()
 		enemy.sprite.modulate = Color.WHITE
+		# Only a kept guard has a rim; a legend's gold one is not a guard's.
+		if keeps_guard:
+			(enemy.sprite.material as ShaderMaterial).set_shader_parameter("outline", Color.TRANSPARENT)
 		enemy.set_guarding(false)
 		broke = true
 	return broke

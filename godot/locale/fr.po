@@ -12626,11 +12626,11 @@ msgstr "Appuyez sur {key:journal} pour ouvrir votre journal."
 
 #: assets/data/hints.json
 msgid "Roll just as a blow lands: your next blow hits much harder."
-msgstr "Roule juste quand un coup arrive : ta prochaine frappe fera bien plus mal."
+msgstr "Roulez juste quand un coup arrive : votre prochaine frappe fera bien plus mal."
 
 #: assets/data/hints.json
 msgid "Swing three times in a row: the third blow hits hardest."
-msgstr "Frappe trois fois de suite : le troisième coup est le plus fort."
+msgstr "Frappez trois fois de suite : le troisième coup est le plus fort."
 
 #: assets/data/hints.json
 msgid "Tap the arrow to roll out of the way."

@@ -230,7 +230,7 @@ func _physics_process(delta: float) -> void:
 		# during its striking frames (a shot's on the one it flew to, once).
 		if Reach.swing(art["attack"]).get("shot", false) and not hit_this_swing.is_empty():
 			return
-		for body: Node in _struck():
+		for body: Node in struck():
 			if body not in hit_this_swing:
 				hit_this_swing.append(body)
 				# A blow after a priming dodge is a sure crit, once (PIX-190).
@@ -375,7 +375,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("dodge"):
 		get_viewport().set_input_as_handled()
-		_press(_can_dodge, dodge.bind(_heading()))
+		_press(can_dodge, dodge.bind(_heading()))
 		return
 	for index in Controls.SKILL_KEYS.size():
 		if event.is_action_pressed("skill_%d" % (index + 1)):
@@ -440,20 +440,20 @@ func _notification(what: int) -> void:
 ## has started, and a swing begun in one never ended (the roll's walk holds
 ## the sprite, so its animation never finished). Nor mid-Shadowstep: its
 ## blow is still to come.
-func _can_act() -> bool:
+func can_act() -> bool:
 	return not dead and not dodging and not stepping and not ailments.is_stunned()
 
 
 func _can_attack() -> bool:
-	return _can_act() and attack_ready and not attacking
+	return can_act() and attack_ready and not attacking
 
 
 func _can_cast() -> bool:
-	return _can_act() and skill_ready and not attacking
+	return can_act() and skill_ready and not attacking
 
 
-func _can_dodge() -> bool:
-	return _can_act() and dodge_ready and (not attacking or _past_strike())
+func can_dodge() -> bool:
+	return can_act() and dodge_ready and (not attacking or _past_strike())
 
 
 ## The swing or cast has done what it came to do: only its follow-through is
@@ -515,7 +515,7 @@ func attack() -> void:
 ## a moment nothing can touch them (PIX-155), then a cooldown. Kept a moment
 ## (PIX-439), it still goes the way it was pressed if the key is up by then.
 func dodge(pressed_heading := Vector2.ZERO) -> void:
-	if not _can_dodge():
+	if not can_dodge():
 		return
 	if attacking:
 		_cut_swing()
@@ -939,7 +939,7 @@ static func _radii(foes: Array) -> Array[float]:
 
 
 ## The foes this swing lands on now, the way the hero faces (Reach.struck).
-func _struck() -> Array:
+func struck() -> Array:
 	var foes := _living_foes()
 	var hit: Array = []
 	for index in Reach.struck(global_position, facing, _spots(foes), _radii(foes), Reach.swing(art["attack"])):
@@ -1101,8 +1101,8 @@ func _loose() -> void:
 	if not ItemIcons.skill_fx().get("swings", {}).has(art["attack"]):
 		return
 	var frame_seconds := 1.0 / (sprite.sprite_frames.get_animation_speed(sprite.animation) * maxf(absf(sprite.get_playing_speed()), 0.01))
-	var struck := _struck()
-	var foe: Node2D = null if struck.is_empty() else struck[0]
+	var in_reach := struck()
+	var foe: Node2D = null if in_reach.is_empty() else in_reach[0]
 	var miss := global_position + facing * Reach.px(Reach.swing(art["attack"]))
 	var tint := Juice.ARCANE if art["attack"] == "staff" else Color.WHITE
 	_loosed = world.fx.skills.swing(art["attack"], global_position, foe, miss if foe == null else foe.global_position, frame_seconds, tint)

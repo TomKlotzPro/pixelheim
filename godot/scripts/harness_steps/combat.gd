@@ -291,7 +291,7 @@ func _due() -> float:
 		if not mark.has_meta("struck") and Geometry2D.is_point_in_polygon(hero, mark.polygon):
 			due = minf(due, float(mark.get_meta("strikes_at")) - GameClock.seconds())
 	for mob: Enemy in h.get_tree().get_nodes_in_group("mobs"):
-		if mob.tell_left >= 0.0 and not mob.dying and mob._bites_at(hero):
+		if mob.tell_left >= 0.0 and not mob.dying and mob.bites_at(hero):
 			due = minf(due, mob.tell_left)
 	return due
 
@@ -323,13 +323,13 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 		var to_foe := foe.global_position - hero.global_position
 		var due := _due()
 		hero.scripted_dir = Vector2.ZERO
-		if due <= lead and due > lead - LEAD_SLACK and hero._can_dodge():
+		if due <= lead and due > lead - LEAD_SLACK and hero.can_dodge():
 			hero.dodge(to_foe)
 			if not flags.has("kill"):
 				break
-		elif hero._can_act() and due > lead + Player.ATTACK_COOLDOWN:
+		elif hero.can_act() and due > lead + Player.ATTACK_COOLDOWN:
 			hero.face(to_foe)
-			if hero._struck().is_empty():
+			if hero.struck().is_empty():
 				hero.scripted_dir = to_foe.normalized()
 			elif not foe.guarding:
 				hero.attack()
