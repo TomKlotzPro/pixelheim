@@ -106,7 +106,7 @@ func _up() -> String:
 
 func test_a_hint_waits_out_a_boss_entrance_and_shows_once_it_falls() -> void:
 	world.foes.boss = autofree(Node.new())
-	world.foes.boss_noticed_at = GameClock.seconds()
+	world.foes.boss_noticed_at = GameClock.played()
 	hud.hint("dodge")
 	assert_eq([_up(), hud.hint_held()], ["", "dodge"], "held, not over the entrance")
 	hud.next_hint()
@@ -120,7 +120,7 @@ func test_a_hint_waits_out_a_boss_entrance_and_shows_once_it_falls() -> void:
 
 func test_a_long_boss_fight_lets_the_hint_show() -> void:
 	world.foes.boss = autofree(Node.new())
-	world.foes.boss_noticed_at = GameClock.seconds() - Hud.BOSS_HINT_S - 0.1
+	world.foes.boss_noticed_at = GameClock.played() - Hud.BOSS_HINT_S - 0.1
 	hud.hint("dodge")
 	assert_eq(_up(), "dodge", "past the entrance, in a calm moment")
 
@@ -1047,7 +1047,7 @@ func test_the_swords_hints_come_one_a_fight_and_to_a_warrior_alone() -> void:
 		GameState.progression.prologue = Prologue.DONE
 		# Held rather than shown: a boss's entrance plays.
 		world.foes.boss = autofree(Node.new())
-		world.foes.boss_noticed_at = GameClock.seconds()
+		world.foes.boss_noticed_at = GameClock.played()
 		var asked: Array[String] = []
 		for seen: String in ["", "dodge", "chain"]:
 			if seen != "":

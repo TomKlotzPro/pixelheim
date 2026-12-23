@@ -322,8 +322,8 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 		Sound.play(String(move["lands"]))
 	# One blow a moment however many of its marks overlap where the hero
 	# stands (a rain's circles, a ring's).
-	if Telegraph.catches(world, struck_ground(move, shape), [enemy.get_instance_id(), _told]) and GameClock.seconds() != _struck_at:
-		_struck_at = GameClock.seconds()
+	if Telegraph.catches(world, struck_ground(move, shape), [enemy.get_instance_id(), _told]) and GameClock.played() != _struck_at:
+		_struck_at = GameClock.played()
 		var damage := roundi(Bestiary.monster_attack_damage(enemy.fighter, GameState.hero, GameState.pack, GameState.roll) * float(move["power"]))
 		var was: int = GameState.hero.hp
 		world.player.take_hit(damage, enemy.global_position, move.get("inflicts", enemy.fighter.get("inflicts")))

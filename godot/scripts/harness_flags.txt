@@ -138,6 +138,7 @@ fight |  | a foe where the swing reaches (a step off for a blade, two for a bow 
 --foe-ail | <kind> | with fight: the foe afflicted (poison, burn), sure to take, its next tick as strong as the health it has left (PIX-288)
 --ail | <kind> | the hero afflicted (poison, burn), sure to take, as a foe's blow would; the report adds ailing= (PIX-484) | ail | 115
 wounded |  | the hero at a quarter of their health as the run starts (PIX-322: a waystation's bench mends them) | wounded | 110
+--potions | <id:n,...> | the health potions in the hero's pack, and no other thing that mends (PIX-694) | potions | 112
 overloaded |  | wolf pelts piled in before --at and --walk until the pack weighs a good third over what the hero can carry, as heavy piles the open pack's (PIX-679: they walk slower); the report adds slow= | overloaded | 105
 hurt |  | with fight or --bells: the foe may bite back (the throwaway hero is untouchable otherwise)
 elite |  | with fight: an elite foe
@@ -145,12 +146,13 @@ slay |  | with fight: the foe felled outright, for what its death pays
 kill |  | with fight: swing until it drops (five minutes of play at most, PIX-379: a level-1 hero fells the Hollow King), or until it stands down
 pack |  | with fight: the foe's pack round it, Foes.PACK_SIZE of its kind all on the hunt; with kill, swings at the nearest until the whole pack is down (PIX-340)
 --roll | <seconds> | with fight and hurt: the hero closes in, swings and, each time a blow is told that would land on them, rolls that many seconds before it does (PIX-693); once and the run is over, or with kill till the foe or the hero falls
+--drink | <key|pack> | with fight, kill and hurt: the hero drinks once under half their health (PIX-694), by the heal key or from the pack, opened and read a moment
 rollaway |  | with fight: after it the hero rolls twice away from the foe, as the first hint teaches, and the report adds foes= (PIX-493) | rollaway | 685
 --pack-size | <n> | with pack: n foes in it in place of Foes.PACK_SIZE (PIX-492: five felled in one fight)
 ontell |  | with fight: once a foe's trick shows its mark (a loud one's arm, a reloading gunner's clock), the hero stands a row over that foe, on its mark (PIX-667) | ontell | 687
 flee |  | run for the map's first way out mid-fight (PIX-232) | flee | 690
 chapter |  | chapter cards on (harness runs skip them otherwise): the card of the chapter the story is at, as the world shows it once free, waited for with its entrance; the report adds chapter= and rose= (PIX-253 step 2) | chapter | 700
---keys | <k,k> | real key presses, one at a time, at whatever the run opened (e, esc, space, enter, w, a, s, d, j to strike, 1 for the first skill...; a pad's back, pad_up, pad_down, and pad_pgup, pad_pgdn for its right stick, PIX-487; wait: half a second with no key, PIX-486) | keys | 710
+--keys | <k,k> | real key presses, one at a time, at whatever the run opened (e, esc, space, enter, w, a, s, d, j to strike, 1 for the first skill...; h to drink a potion, a pad's back, pad_up, pad_down, pad_r3, and pad_pgup, pad_pgdn for its right stick, PIX-487; wait: half a second with no key, PIX-486) | keys | 710
 --dawn-beat | <n> | the Night of Ash's dawn jumped to beat n (PIX-197) | dawn_beat | 730
 lookbook |  | the look book (PIX-220): every staged scene saved and on one sheet (tools/lookbook.sh) | lookbook | 740
 perf |  | what the frames cost (PerfProbe); with lookbook, each shot's | perf | 750

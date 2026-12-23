@@ -44,12 +44,12 @@ static func line_stays(step: int) -> bool:
 	return step != DONE
 
 
-## Hurt enough that night for the potion's hint (PIX-197): under half.
+## Hurt enough that night for the pack to open on a potion (PIX-508): under half.
 static func hurt(step: int, hp: int, max_hp: int) -> bool:
 	return step != DONE and hp > 0 and hp * 2 < max_hp
 
 
-## The pack's row the potion's hint means, among `rows` (InventoryState's
+## The pack's row a hurt hero wants, among `rows` (InventoryState's
 ## listing), -1 for none: the first potion that mends, else the first thing
 ## that does. The pack opens on it for a hero `hurt` (PIX-508: it opened on
 ## the sword in hand, and the hint's E took it off mid-fight).

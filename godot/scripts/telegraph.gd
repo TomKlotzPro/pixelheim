@@ -46,7 +46,7 @@ static func mark(world: World, shape: PackedVector2Array, tell: float, strike: C
 	Lights.unshade(shown)
 	under_actors(world, shown)
 	shown.add_to_group(TOLD)
-	shown.set_meta("strikes_at", GameClock.seconds() + tell)
+	shown.set_meta("strikes_at", GameClock.played() + tell)
 	if heard:
 		Sound.play("mark")
 	var pulse := shown.create_tween()

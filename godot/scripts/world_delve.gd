@@ -60,7 +60,7 @@ func open_shortcut(fell := Depths.NOWHERE, boss: Node = null) -> void:
 	if Depths.way_out_cell(map, fell, world.player_cell) != Depths.NOWHERE:
 		_rise(fell, door, boss)
 	var visit: MapView = world.view
-	get_tree().create_timer(WAY_OUT_CHIME_S).timeout.connect(func() -> void:
+	get_tree().create_timer(WAY_OUT_CHIME_S, false).timeout.connect(func() -> void:
 		if world.view == visit:
 			Sound.play("way_out")
 	)
@@ -78,7 +78,7 @@ func _rise(fell: Vector2i, door: Dictionary, boss: Node) -> void:
 	waiting = true
 	var waited := 0.0
 	while waited < SETTLE_MOST_S and (is_instance_valid(boss) or world.fx.rising_now() > 0 or world.fx.loot.is_processing()):
-		await get_tree().create_timer(SETTLE_STEP_S).timeout
+		await get_tree().create_timer(SETTLE_STEP_S, false).timeout
 		waited += SETTLE_STEP_S
 	waiting = false
 	var cell := Depths.way_out_cell(world.map, fell, world.player_cell)

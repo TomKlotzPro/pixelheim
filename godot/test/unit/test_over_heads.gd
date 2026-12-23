@@ -187,7 +187,7 @@ func test_a_bosss_tag_and_name_come_before_a_slimes() -> void:
 	slime.global_position.x -= 8.0
 	world.player.global_position = slime.global_position + Vector2(-3.0 * TILE, 0)
 	assert_lt(world.player.global_position.distance_to(slime.global_position), world.player.global_position.distance_to(boss.global_position), "the slime nearer")
-	foes.hunted_at = GameClock.seconds()
+	foes.hunted_at = GameClock.played()
 	for foe: Node in [boss, slime]:
 		foe.level_tag.visible = true
 	foes._process(0.0)
@@ -233,7 +233,7 @@ func test_a_legends_name_and_level_come_before_its_packs_tags() -> void:
 	assert_false(wolf.level_tag.visible, "the wolf's on her name hidden")
 	assert_false(goblin.level_tag.visible, "the goblin's on her body hidden")
 	# In a fight the pack's one tag is hers, reading its highest.
-	foes.hunted_at = GameClock.seconds()
+	foes.hunted_at = GameClock.played()
 	for foe: Node in [legend, wolf, goblin]:
 		foe.level_tag.visible = true
 	foes._process(0.0)
@@ -297,7 +297,7 @@ func test_a_packs_tag_gives_way_to_a_foes_tell() -> void:
 	nearest.global_position += reloading.drawing.mark_rect().get_center() - nearest.level_tag.get_global_rect().get_center()
 	world.player.global_position = nearest.global_position + Vector2(-3.0 * TILE, 0)
 	assert_lt(world.player.global_position.distance_to(nearest.global_position), world.player.global_position.distance_to(reloading.global_position), "the nearest nearer")
-	foes.hunted_at = GameClock.seconds()
+	foes.hunted_at = GameClock.played()
 	nearest.level_tag.visible = true
 	foes._process(0.0)
 	assert_false(nearest.level_tag.visible, "the pack's tag gives way to the clock")

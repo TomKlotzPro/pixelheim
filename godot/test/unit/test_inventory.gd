@@ -89,6 +89,22 @@ func test_potions_heal_up_to_the_cap() -> void:
 	assert_false(state.upkeep.use_item("wolf_pelt")["used"], "pelts aren't for eating")
 
 
+## PIX-694: the heal key's potion is the smallest that fills what is missing,
+## else the largest; a cure, a mana potion and food are not among them.
+func test_the_heal_key_picks_the_potion_that_fits() -> void:
+	var hero: HeroState = state.hero
+	hero.stats["maxHp"] = 200
+	state.pack.items = {"antidote": 1, "potion_mp": 2, "bread": 3}
+	assert_eq([state.upkeep.best_potion(), state.upkeep.potions_left()], ["", 0])
+	state.pack.items.merge({"phoenix_draught": 1, "potion_hp": 2, "greater_potion": 1})
+	assert_eq(state.upkeep.potions_left(), 4)
+	for wants: Array in [[200, "potion_hp"], [175, "potion_hp"], [174, "greater_potion"], [140, "greater_potion"], [139, "phoenix_draught"], [1, "phoenix_draught"]]:
+		hero.hp = wants[0]
+		assert_eq(state.upkeep.best_potion(), wants[1], "at %d of 200" % wants[0])
+	state.pack.items = {"dragon_tonic": 1, "everflask": 1}
+	assert_eq(state.upkeep.best_potion(), "everflask", "the one that fills itself again")
+
+
 ## PIX-472: at full health a potion went for "Restored 0 HP". What would do
 ## nothing now is kept and says why; what still does anything is used.
 func test_what_would_do_nothing_is_kept() -> void:

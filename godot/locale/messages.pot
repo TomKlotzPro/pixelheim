@@ -12593,11 +12593,11 @@ msgid "Home: the barrel keeps your things, the bed gives more XP."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Hurt? Open your pack ({key:inventory}) and drink a potion ({key:interact})."
+msgid "Hurt? Press {key:heal} to drink a potion."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Hurt? Open your pack from the Menu and drink a potion."
+msgid "Hurt? Tap the potion to drink it."
 msgstr ""
 
 #: assets/data/hints.json
@@ -21201,6 +21201,10 @@ msgid "Dodge roll"
 msgstr ""
 
 #: scripts/controls.gd
+msgid "Drink a potion"
+msgstr ""
+
+#: scripts/controls.gd
 msgid "Drop"
 msgstr ""
 
@@ -21637,6 +21641,10 @@ msgid " +%d HP"
 msgstr ""
 
 #: scripts/hud_dock.gd
+msgid "%d HP"
+msgstr ""
+
+#: scripts/hud_dock.gd
 msgid "HP"
 msgstr ""
 
@@ -21646,6 +21654,10 @@ msgstr ""
 
 #: scripts/hud_dock.gd
 msgid "Map"
+msgstr ""
+
+#: scripts/hud_dock.gd
+msgid "No potions left."
 msgstr ""
 
 #: scripts/hud_dock.gd
@@ -21814,6 +21826,10 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Weapons"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "You can't drink again yet."
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -24154,10 +24170,6 @@ msgstr ""
 
 #: scripts/state/upkeep.gd
 msgid " Restored %s."
-msgstr ""
-
-#: scripts/state/upkeep.gd
-msgid "%d HP"
 msgstr ""
 
 #: scripts/state/upkeep.gd

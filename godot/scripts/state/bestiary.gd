@@ -67,6 +67,13 @@ static func dodge_rules() -> Dictionary:
 	return _data()["dodge"]
 
 
+## A drink that mends taken in play (PIX-694): the `seconds` it takes, the
+## share of their `pace` the hero keeps meanwhile, and the `cooldown` from
+## its first swallow to the next one's in a fight.
+static func drink_rules() -> Dictionary:
+	return _data()["drink"]
+
+
 ## A role's own way with a weapon's kind (its item's sprite, PIX-693): the
 ## chain, the last-instant roll, the energy (SwordCraft); {} for none.
 static func craft(role_id: String, weapon: String) -> Dictionary:

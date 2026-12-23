@@ -869,7 +869,7 @@ func _bite(to_player: Vector2) -> void:
 	play("attack" if sprite.sprite_frames.has_animation("attack_" + facing) else "sword")
 	# At the wagon the bite lands on it (the escort counts it).
 	if _at_quarry:
-		get_tree().create_timer(CONTACT_COOLDOWN).timeout.connect(func() -> void: can_bite = true)
+		get_tree().create_timer(CONTACT_COOLDOWN, false).timeout.connect(func() -> void: can_bite = true)
 		return
 	var before := GameState.hero.hp
 	world.player.take_hit(
@@ -879,7 +879,7 @@ func _bite(to_player: Vector2) -> void:
 	# Whether it drew blood is its trick's to know (PIX-489: a goblin's snatch).
 	if trick != null:
 		trick.bit(GameState.hero.hp < before)
-	get_tree().create_timer(CONTACT_COOLDOWN).timeout.connect(func() -> void: can_bite = true)
+	get_tree().create_timer(CONTACT_COOLDOWN, false).timeout.connect(func() -> void: can_bite = true)
 
 
 ## Whether its bite landing now strikes a hero standing at `spot`.
@@ -984,7 +984,7 @@ func _lets_go(delta: float) -> bool:
 		return blocked_for > BLOCKED_SECONDS
 	var hero: Vector2 = world.player.global_position
 	lost_for = lost_for + delta if Packs.lost(global_position, hero) else 0.0
-	if GameClock.seconds() < bound_until:
+	if GameClock.played() < bound_until:
 		return false
 	if lost_for > LOST_SECONDS or blocked_for > BLOCKED_SECONDS or held_for > HELD_SECONDS:
 		return true
@@ -1038,7 +1038,7 @@ func _way(to_target: Vector2, delta: float) -> Vector2:
 		return out
 	var here := Packs.cell_of(global_position)
 	var there := Packs.cell_of(global_position + to_target)
-	var now := GameClock.seconds()
+	var now := GameClock.played()
 	var stuck := held_for > HELD_REROUTE and now >= _shut_until
 	_route_left -= delta
 	if _route_left <= 0.0 or there != _route_to or stuck:
@@ -1115,7 +1115,7 @@ func _plan(from: Vector2i, to: Vector2i, shut: Array[Vector2i] = []) -> Array[Ve
 ## (PIX-288: across the river, behind the wall) takes up no chase it would
 ## only give up - it watches. Asked twice a second at most.
 func _can_reach(to_player: Vector2) -> bool:
-	var now := GameClock.seconds()
+	var now := GameClock.played()
 	if now >= _reach_until:
 		_reach_until = now + ROUTE_EVERY
 		var hero := global_position + to_player
@@ -1322,7 +1322,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	# A blow binds a boss to the fight a while, whatever it was about to give
 	# up for (PIX-288).
 	if not dying:
-		bound_until = GameClock.seconds() + BOUND_SECONDS
+		bound_until = GameClock.played() + BOUND_SECONDS
 		_fresh_hunt()
 	# Struck from anywhere, it turns on the hero at once; struck as it runs,
 	# it stands and fights where it is (PIX-251). Struck as it tells a move,

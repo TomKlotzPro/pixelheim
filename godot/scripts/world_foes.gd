@@ -165,7 +165,7 @@ func showed(foe: Node, what: String) -> void:
 ## cast): its turn from then until end_turn.
 func take_turn(foe: Node) -> bool:
 	var taken: bool = is_instance_valid(_turn) and _turn != foe and not _turn.dying and EnemyState.fighting(_turn.state)
-	if _turn != foe and not Tricks.may_dart(taken, GameClock.seconds(), _turn_free_at):
+	if _turn != foe and not Tricks.may_dart(taken, GameClock.played(), _turn_free_at):
 		return false
 	_turn = foe
 	return true
@@ -175,7 +175,7 @@ func take_turn(foe: Node) -> bool:
 func end_turn(foe: Node, gap: float) -> void:
 	if _turn == foe:
 		_turn = null
-		_turn_free_at = GameClock.seconds() + gap
+		_turn_free_at = GameClock.played() + gap
 
 
 ## The named monsters the board has posted, each in its lair on this map
@@ -596,7 +596,7 @@ func mimic_wakes(sprite: Sprite2D, chest: Dictionary) -> void:
 ## after an arrival, only close by, only where the player can see it (on
 ## screen, above the dock) and only with nothing solid between them.
 func can_notice(enemy: Node) -> bool:
-	if GameClock.seconds() - arrived_at < float(Packs.rules()["graceSeconds"]):
+	if GameClock.played() - arrived_at < float(Packs.rules()["graceSeconds"]):
 		return false
 	var at: Vector2 = enemy.global_position
 	# At its meal or asleep by its fire (PIX-252), only a hero at arm's length.
@@ -620,7 +620,7 @@ func guarded(enemy: Enemy) -> bool:
 
 ## Something has seen the hero: a growl (SFX.bump), not more than once a beat.
 func on_enemy_noticed(enemy: Node) -> void:
-	var now := GameClock.seconds()
+	var now := GameClock.played()
 	if fights_like_boss(enemy):
 		boss_noticed_at = now
 	# Held while a boss makes its entrance (PIX-341: Hud.hint).
@@ -644,7 +644,7 @@ func on_enemy_noticed(enemy: Node) -> void:
 ## is no fight: the fight's clock isn't wound (the music stays the place's),
 ## no growl, no word of dodging.
 func on_enemy_frightened(_enemy: Node) -> void:
-	var now := GameClock.seconds()
+	var now := GameClock.played()
 	fled += 1
 	world.hud.hint("fright")
 	if now - frightened_at > 1.5:
@@ -767,7 +767,7 @@ func boss_hunting() -> Node:
 ## A fight is on: something has hunted the hero in the last few seconds
 ## (`linger`: the music's, or CALM_S for what waits out a fight).
 func in_fight(linger := COMBAT_LINGER_S) -> bool:
-	return GameClock.seconds() - hunted_at < linger
+	return GameClock.played() - hunted_at < linger
 
 
 ## A monster fell: the web's victory pays out, and the last of a spawn's pack
@@ -858,7 +858,7 @@ func stood_down(enemy: Node) -> void:
 	world.soundscape.hush(BOSS_HUSH_S)
 	yielding = enemy
 	var visit: MapView = world.view
-	await get_tree().create_timer(STAND_DOWN_BEAT).timeout
+	await get_tree().create_timer(STAND_DOWN_BEAT, false).timeout
 	if not is_instance_valid(enemy) or world.view != visit:
 		yielding = null
 		return

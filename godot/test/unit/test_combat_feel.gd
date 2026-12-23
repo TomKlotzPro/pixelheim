@@ -445,10 +445,10 @@ func test_a_kept_press_goes_stale_and_only_the_last_is_kept() -> void:
 	hero._press(func() -> bool: return open[0], func() -> void: fired.append("first"))
 	hero._press(func() -> bool: return open[0], func() -> void: fired.append("last"))
 	open[0] = true
-	hero._kept_until = GameClock.seconds() - 0.01
+	hero._kept_until = GameClock.played() - 0.01
 	hero._fire_kept()
 	assert_eq(fired.size(), 0, "too late: forgotten")
-	hero._kept_until = GameClock.seconds() + 0.1
+	hero._kept_until = GameClock.played() + 0.1
 	hero._fire_kept()
 	assert_eq(fired.size(), 1, "fired once")
 	assert_eq(fired[0], "last", "the last press is the one kept")
@@ -761,7 +761,7 @@ func test_a_skill_pressed_during_a_swing_fires_when_the_hero_is_free() -> void:
 	hero.attack()
 	hero.press_skill(0)
 	assert_false(hero.casting, "mid-swing: not yet")
-	assert_almost_eq(hero._kept_until, GameClock.seconds() + hero.SKILL_KEPT_SECONDS, 0.01, "the press waits, longer than a roll's")
+	assert_almost_eq(hero._kept_until, GameClock.played() + hero.SKILL_KEPT_SECONDS, 0.01, "the press waits, longer than a roll's")
 	hero._end_swing()
 	hero._fire_kept()
 	assert_true(hero.casting, "it goes as the swing ends")
@@ -776,11 +776,11 @@ func test_a_skill_pressed_in_the_turn_waits_late_and_is_refused_early() -> void:
 	_foe(MapView.center(Vector2i(8, 5)))
 	var dock: FakeDock = hero.world.hud.dock
 	hero.skill_ready = false
-	hero._skill_ready_at = GameClock.seconds() + 0.8
+	hero._skill_ready_at = GameClock.played() + 0.8
 	hero.press_skill(0)
 	assert_eq(dock.refused, [0] as Array[int], "0.8 s to go: its slot flashes now")
 	assert_eq(hero._kept_until, -1.0, "and no press waits")
-	hero._skill_ready_at = GameClock.seconds() + 0.4
+	hero._skill_ready_at = GameClock.played() + 0.4
 	hero.press_skill(0)
 	assert_eq(dock.refused.size(), 1, "0.4 s to go: no refusal")
 	assert_gt(hero._kept_until, 0.0, "the press waits")
@@ -807,9 +807,9 @@ func test_a_skill_that_cant_go_flashes_its_slot_once() -> void:
 	var hero := _rogue()
 	var dock: FakeDock = hero.world.hud.dock
 	hero.skill_ready = false
-	hero._skill_ready_at = GameClock.seconds() + 0.4
+	hero._skill_ready_at = GameClock.played() + 0.4
 	hero.press_skill(0)
-	hero._kept_until = GameClock.seconds() - 0.01
+	hero._kept_until = GameClock.played() - 0.01
 	hero._fire_kept()
 	hero._fire_kept()
 	assert_eq(dock.refused, [0] as Array[int], "the wait up, the turn still running: said once")
@@ -946,3 +946,68 @@ func _rolled(hero: CharacterBody2D) -> float:
 		await wait_physics_frames(1)
 	hero.dodging = false
 	return hero.global_position.x - CORNER.x
+
+
+## A warrior hurt, with 3 potions, lent to GameState (PIX-694).
+func _thirsty() -> CharacterBody2D:
+	var lent: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	lent.new_game("Mira", "warrior")
+	_kept = {"hero": GameState.hero, "pack": GameState.pack}
+	GameState.hero = lent.hero
+	GameState.pack = lent.pack
+	GameState.pack.items = {"potion_hp": 3}
+	GameState.hero.hp = 5
+	return _hero()
+
+
+## The heal key (PIX-694): a drink takes its moment, with no swing, roll or
+## cast; it goes down through a hit or a stun.
+func test_a_drink_takes_its_moment_and_no_stun_wastes_it() -> void:
+	var hero := _thirsty()
+	var seconds := float(Bestiary.drink_rules()["seconds"])
+	hero.press_heal()
+	assert_eq(hero.drinking, "potion_hp")
+	hero._tick_drink(seconds * 0.9)
+	assert_eq([GameState.hero.hp, GameState.pack.items["potion_hp"]], [5, 3], "nothing till it is down")
+	assert_false(hero._can_attack() or hero.can_dodge() or hero._can_cast(), "both hands taken")
+	GameState.upkeep.hurt(1)
+	hero.ailments.stun_for(1)
+	hero._held_by_stun()
+	hero._tick_drink(seconds * 0.2)
+	assert_eq(hero.drinking, "")
+	assert_eq([GameState.hero.hp, GameState.pack.items["potion_hp"]], [29, 2], "drunk, hit and stunned or not")
+	assert_has((hero.world.hud as FakeHud).learnt, "heal")
+
+
+func test_a_hero_who_falls_mid_drink_keeps_the_potion() -> void:
+	var hero := _thirsty()
+	hero.press_heal()
+	hero._die()
+	hero._tick_drink(1.0)
+	assert_eq([hero.drinking, GameState.pack.items["potion_hp"]], ["", 3])
+
+
+## One drink at a time in a fight, from the pack or by the key.
+func test_the_next_drink_in_a_fight_waits() -> void:
+	var hero := _thirsty()
+	var dock: FakeDock = hero.world.hud.dock
+	hero.press_drink("potion_hp")
+	hero._tick_drink(float(Bestiary.drink_rules()["seconds"]))
+	assert_false(hero.may_drink())
+	hero.press_heal()
+	assert_eq([hero.drinking, dock.refused], ["", [HudDock.POTION] as Array[int]], "its slot flashes")
+	hero._drink_ready_at = GameClock.played()
+	hero.press_heal()
+	assert_eq(hero.drinking, "potion_hp")
+
+
+func test_a_drink_with_nothing_to_mend_or_none_left_is_refused_with_a_word() -> void:
+	var hero := _thirsty()
+	GameState.hero.hp = int(GameState.hero.stats["maxHp"])
+	hero.press_heal()
+	assert_eq([hero.drinking, hero.refused], ["", "You're already at full health."])
+	GameState.hero.hp = 5
+	GameState.pack.items = {"bread": 2, "antidote": 1}
+	hero.press_heal()
+	assert_eq([hero.drinking, hero.refused], ["", "No potions left."])
+	assert_eq((hero.world.hud.dock as FakeDock).refused, [HudDock.POTION, HudDock.POTION] as Array[int])

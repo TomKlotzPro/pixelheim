@@ -228,7 +228,7 @@ func _on_leash(spot: Vector2) -> Vector2:
 ## after it showed).
 func may_bite() -> bool:
 	if kind == "fade":
-		return GameClock.seconds() - _faded_at >= float(trick["holds"])
+		return GameClock.played() - _faded_at >= float(trick["holds"])
 	return kind != "hitrun" or state == "in"
 
 
@@ -289,7 +289,7 @@ func takes(damage: int, from: Vector2) -> int:
 ## gunner's charge is spoilt (the answers).
 func hurt() -> void:
 	if kind in ["regrow", "rally", "volley"]:
-		_struck_last = GameClock.seconds()
+		_struck_last = GameClock.played()
 		if state in ["mend", "roar", "loud", "reload"]:
 			if kind == "rally":
 				world.foes.showed(enemy, "hushed")
@@ -300,7 +300,7 @@ func hurt() -> void:
 		return
 	if kind != "fade" or state != "":
 		return
-	_struck.append(GameClock.seconds())
+	_struck.append(GameClock.played())
 	if _struck.size() > int(trick["hits"]):
 		_struck.pop_front()
 	if not Tricks.fades(_struck, _faded_at, trick):
@@ -620,7 +620,7 @@ func _fade(delta: float) -> void:
 	enemy.appear()
 	enemy.modulate.a = 1.0
 	enemy.end_cast()
-	_faded_at = GameClock.seconds()
+	_faded_at = GameClock.played()
 	_struck.clear()
 	Sound.play("whiff")
 	world.fx.appear(enemy)
@@ -855,7 +855,7 @@ func _regrow(delta: float) -> void:
 		ready_in -= delta
 		if enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned() or enemy.tell_left >= 0.0:
 			return
-		if not Tricks.mends(int(enemy.fighter["hp"]), int(enemy.fighter["maxHp"]), GameClock.seconds() - _struck_last, ready_in, enemy.ailments.wearing() != "", trick):
+		if not Tricks.mends(int(enemy.fighter["hp"]), int(enemy.fighter["maxHp"]), GameClock.played() - _struck_last, ready_in, enemy.ailments.wearing() != "", trick):
 			return
 		state = "mend"
 		left = float(trick["seconds"])

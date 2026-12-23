@@ -367,8 +367,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if Bells.holding(world.player_cell):
 		hold_left -= delta
-	elif GameClock.seconds() - _away_at > 6.0:
-		_away_at = GameClock.seconds()
+	elif GameClock.played() - _away_at > 6.0:
+		_away_at = GameClock.played()
 		world.messages.flash(String(Bells.fafnyr_spec()["away"]))
 	# The sky turns as the square is held.
 	GameState.world.steps = Bells.sky_at(night_steps, 1.0 - hold_left / Bells.dawn_seconds())
@@ -406,9 +406,9 @@ func _tend_tent() -> void:
 		return
 	if Vector2(world.player_cell - Bells.cell(tent["at"])).length() > 1.5:
 		return
-	if not Bells.heal_ready(tent, _healed_at, GameClock.seconds()):
+	if not Bells.heal_ready(tent, _healed_at, GameClock.played()):
 		return
-	_healed_at = GameClock.seconds()
+	_healed_at = GameClock.played()
 	GameState.make_whole()
 	Sound.play("heal_whole")
 	world.messages.flash(String(tent["said"]))
@@ -531,7 +531,7 @@ func dragon_spent(enemy: Node) -> void:
 	_slump(enemy)
 	world.messages.flash(String(Bells.data()["won"]))
 	var visit: MapView = world.view
-	await get_tree().create_timer(Foes.STAND_DOWN_BEAT * 2.0).timeout
+	await get_tree().create_timer(Foes.STAND_DOWN_BEAT * 2.0, false).timeout
 	if not is_instance_valid(enemy) or world.view != visit:
 		_dawning = false
 		# Never left at dawn (PIX-503): with him gone there is nothing to

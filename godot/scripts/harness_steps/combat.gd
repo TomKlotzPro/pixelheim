@@ -163,7 +163,7 @@ func step_fight() -> void:
 	# (PIX-379); plain `fight` swings once a foe and is caught mid-swing.
 	var swings := pack.size()
 	var kills_before: int = world.foes.kills
-	var since := GameClock.seconds()
+	var since := GameClock.played()
 	# What the fight costs (PIX-410): every blow's health (a level-up's heal
 	# gives none back) until the foe falls, or the hero does.
 	var cost := {"lost": 0, "at": GameState.hero.hp, "fell": -1.0}
@@ -173,10 +173,12 @@ func step_fight() -> void:
 		cost["lost"] += maxi(0, int(cost["at"]) - hp)
 		cost["at"] = hp
 		if hp == 0:
-			cost["fell"] = GameClock.seconds() - since
+			cost["fell"] = GameClock.played() - since
 	GameState.hp_changed.connect(count)
 	var i := 0
 	while flags.has("kill") or i < swings:
+		if _wants_potion():
+			await _drink()
 		# At the nearest of the pack still standing (a lone foe's a pack of
 		# one: PIX-410, a blade reaches only the way the hero faces). A
 		# Variant, as a freed foe can't be passed as a Node to be checked
@@ -195,7 +197,7 @@ func step_fight() -> void:
 				await h.get_tree().physics_frame
 		# Down when it fell or stood down, not when something else did
 		# (PIX-379: a bone knight beside the Bone Abbot).
-		if pack.all(func(member: Variant) -> bool: return not is_instance_valid(member) or member.dying) or GameClock.seconds() - since > KILL_SECONDS:
+		if pack.all(func(member: Variant) -> bool: return not is_instance_valid(member) or member.dying) or GameClock.played() - since > KILL_SECONDS:
 			break
 		# The wins rising while some of the pack still stand (PIX-343:
 		# at each kill, not held to the fight's end).
@@ -207,7 +209,7 @@ func step_fight() -> void:
 	if flags.has("kill"):
 		# How long it took and what it cost (PIX-410: the reaches' balance).
 		var fell := float(cost["fell"]) >= 0.0
-		report.note("fought", "%.1fs -%d%s" % [float(cost["fell"]) if fell else GameClock.seconds() - since, cost["lost"], " fell" if fell else ""])
+		report.note("fought", "%.1fs -%d%s" % [float(cost["fell"]) if fell else GameClock.played() - since, cost["lost"], " fell" if fell else ""])
 		await _hear_out(opponent)
 	await h.get_tree().create_timer(0.4 if flags.has("kill") else 0.1).timeout
 	if flags.has("die"):
@@ -289,11 +291,52 @@ func _due() -> float:
 	var due := INF
 	for mark: Polygon2D in h.get_tree().get_nodes_in_group(Telegraph.TOLD):
 		if not mark.has_meta("struck") and Geometry2D.is_point_in_polygon(hero, mark.polygon):
-			due = minf(due, float(mark.get_meta("strikes_at")) - GameClock.seconds())
+			due = minf(due, float(mark.get_meta("strikes_at")) - GameClock.played())
 	for mob: Enemy in h.get_tree().get_nodes_in_group("mobs"):
 		if mob.tell_left >= 0.0 and not mob.dying and mob.bites_at(hero):
 			due = minf(due, mob.tell_left)
 	return due
+
+
+## `--potions greater_potion:3` (PIX-694): the health potions in the pack,
+## and no others.
+func step_potions() -> void:
+	for id: String in GameState.pack.items.keys():
+		if Catalog.item(id).has("restoreHp"):
+			GameState.pack.items.erase(id)
+	for entry in flags.list("--potions"):
+		GameState.pack.add_item(entry.get_slice(":", 0), int(entry.get_slice(":", 1)))
+	GameState.pack_changed()
+
+
+## How long a hand takes over the pack, from opening it to the drink.
+const PACK_SECONDS := 1.5
+
+
+## Whether a `--drink` hero drinks now: under half their health, free to.
+func _wants_potion() -> bool:
+	var hero := world.player
+	if not flags.has("--drink") or GameState.hero.hp * 2 >= int(GameState.hero.stats["maxHp"]) or not hero.can_act() or hero.attacking:
+		return false
+	return GameState.upkeep.potions_left() > 0 and hero.may_drink()
+
+
+## A potion drunk mid-fight as `--drink` says (PIX-694): from the pack, the
+## screen opened, read a moment and E on its first potion.
+func _drink() -> void:
+	world.player.scripted_dir = Vector2.ZERO
+	if flags.value("--drink") == "key":
+		world.player.press_heal()
+		return
+	world.open_inventory()
+	var pack := world.get_children().filter(func(node: Node) -> bool: return node is InventoryScreen)[-1] as InventoryScreen
+	await h.get_tree().create_timer(PACK_SECONDS).timeout
+	pack.selected = Prologue.potion_row(pack._rows())
+	pack._primary()
+	if not pack.is_queued_for_deletion():
+		pack.close()
+	while h.get_tree().paused:
+		await h.get_tree().physics_frame
 
 
 ## How late a `--roll` may come: held by a swing past that, it is let go, or
@@ -308,13 +351,13 @@ const LEAD_SLACK := 0.05
 ## blow lands. Once and it is over, unless `kill`.
 func _fight_rolling(pack: Array[Node], lead: float) -> void:
 	var hero := world.player
-	var since := GameClock.seconds()
+	var since := GameClock.played()
 	var lost := {"hp": 0, "at": GameState.hero.hp}
 	var count := func(hp: int, _max_hp: int) -> void:
 		lost["hp"] += maxi(0, int(lost["at"]) - hp)
 		lost["at"] = hp
 	GameState.hp_changed.connect(count)
-	while GameClock.seconds() - since < KILL_SECONDS and not hero.dead:
+	while GameClock.played() - since < KILL_SECONDS and not hero.dead:
 		var standing := pack.filter(func(member: Variant) -> bool: return is_instance_valid(member) and not member.dying)
 		if standing.is_empty():
 			break
@@ -323,7 +366,9 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 		var to_foe := foe.global_position - hero.global_position
 		var due := _due()
 		hero.scripted_dir = Vector2.ZERO
-		if due <= lead and due > lead - LEAD_SLACK and hero.can_dodge():
+		if due == INF and _wants_potion():
+			await _drink()
+		elif due <= lead and due > lead - LEAD_SLACK and hero.can_dodge():
 			hero.dodge(to_foe)
 			if not flags.has("kill"):
 				break
@@ -336,7 +381,7 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 		await h.get_tree().physics_frame
 	hero.scripted_dir = Vector2.ZERO
 	GameState.hp_changed.disconnect(count)
-	report.note("fought", "%.1fs -%d%s" % [GameClock.seconds() - since, lost["hp"], " fell" if hero.dead else ""])
+	report.note("fought", "%.1fs -%d%s" % [GameClock.played() - since, lost["hp"], " fell" if hero.dead else ""])
 	await h.get_tree().create_timer(0.4).timeout
 
 

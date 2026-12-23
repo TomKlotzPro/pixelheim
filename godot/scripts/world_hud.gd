@@ -289,7 +289,7 @@ func next_hint() -> void:
 func hints_wait() -> bool:
 	if world.messages.hint_up() != "" or card_up():
 		return true
-	return world.foes.boss_hunting() != null and GameClock.seconds() - world.foes.boss_noticed_at < BOSS_HINT_S
+	return world.foes.boss_hunting() != null and GameClock.played() - world.foes.boss_noticed_at < BOSS_HINT_S
 
 
 ## Whether what a first-time hint is about is there, by the id it's seen by
@@ -308,8 +308,8 @@ func hint_there(seen_id: String) -> bool:
 			return _in_sight(Post.box_cell())
 		"house":
 			return world.map.id == "town_house"
-		"potion":
-			return GameState.hero.hp * 2 < int(GameState.hero.stats["maxHp"])
+		"heal":
+			return GameState.hero.hp > 0 and GameState.hero.hp * 2 < int(GameState.hero.stats["maxHp"]) and GameState.upkeep.potions_left() > 0
 		"lantern":
 			# Bought while it waited, the dawn come, or under the ground (PIX-530);
 			# only once the lamps are lit (PIX-543: the evening's rose passes
@@ -602,9 +602,10 @@ func hint_boards() -> void:
 
 func on_hp_changed(hp: int, max_hp: int) -> void:
 	dock.refresh()
-	# Hurt on the first night: how to drink a potion, once (PIX-197).
-	if Prologue.hurt(GameState.progression.prologue, hp, max_hp):
-		hint("potion")
+	# Hurt with a potion on them, on the first night or after: the key that
+	# drinks it, once (PIX-197, PIX-694).
+	if hint_there("heal"):
+		hint("heal")
 
 
 ## The line above the dock (PIX-144): the main quest's next step, faded out

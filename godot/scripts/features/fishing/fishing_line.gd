@@ -70,7 +70,7 @@ static func cast(world: World, spot: Dictionary) -> FishingLine:
 	line.storm = Weather.storm_at(GameState.world.steps) > 0.0
 	line.still = GameState.settings.reduce_motion
 	var bite := Gathering.bite(randf(), line.night, line.storm)
-	line.dip_at = GameClock.seconds() + float(bite["wait"])
+	line.dip_at = GameClock.played() + float(bite["wait"])
 	line.window = float(bite["window"])
 	world.view.actors.add_child(line)
 	Sound.play("fish_cast")
@@ -87,7 +87,7 @@ func pull() -> void:
 
 
 func _process(_delta: float) -> void:
-	var now := GameClock.seconds()
+	var now := GameClock.played()
 	if state == OVER:
 		if now - over_at >= RINGS_S:
 			queue_free()
@@ -125,13 +125,13 @@ func _slip(how: String) -> void:
 ## Done with: another cast may go out while this one's splash plays out.
 func _end(how: String) -> void:
 	state = OVER
-	over_at = GameClock.seconds()
+	over_at = GameClock.played()
 	name = NAME + "_over"
 	ended.emit(how)
 
 
 func _draw() -> void:
-	var now := GameClock.seconds()
+	var now := GameClock.played()
 	if state == OVER:
 		if not still:
 			_splash((now - over_at) / RINGS_S)

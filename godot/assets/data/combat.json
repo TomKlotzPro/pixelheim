@@ -1548,6 +1548,11 @@
     "iframes": 0.3,
     "cooldown": 0.7
   },
+  "drink": {
+    "seconds": 0.6,
+    "pace": 0.4,
+    "cooldown": 4.0
+  },
   "reach": {
     "about": "PIX-410 (Tom: « je peux toucher les ennemis de loin mais ça fait pas sens si je suis un guerrier »): how far every blow reaches, in cells (16 px) on the ground, read by Reach. The hero's reach runs from their feet to the near edge of a foe's body (a common foe's is half a cell either side of its feet, an elite's or a boss's wider), within `arc` degrees about the way they face (widened by the body's own breadth: a body half in the arc is in it). Melee is contact, the cell in front and its corners, never two cells off; a bow, a staff, a spell or a foe's shot reaches from afar and is seen flying there. A reach with `front` (a melee skill) also lands on a foe standing anywhere in the cell in front of the hero's, the way they face (PIX-484: the hero at the foot of their cell, a gunner at the top of the next); the blade's swing has none, so a pack's waiting foes stay out of a sweep (PIX-377).",
     "swings": {

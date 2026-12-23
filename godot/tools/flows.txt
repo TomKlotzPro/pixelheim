@@ -609,6 +609,23 @@ signet-gold | --map frostgate fight slay --foe frost_wolf --wear kings_signet --
 # lands, one begun 0.3 s before earns nothing. The Hollow King: a level-20
 # hero who stands and swings falls to him, one who rolls his marks wins, and
 # he sits his throne while his guards stand.
+# A screen held open readies nothing (PIX-694): a roll, then the pack open
+# 1.5 s and closed, and the roll still waits.
+pause-no-refresh | --map town --keys shift,i,wait,wait,wait,esc --lang en | open=none paused=false waiting=roll | combat screen
+# The heal key (PIX-694), and a pad's right stick clicked: one potion drunk
+# where the hero stands, the dock's count one less; at full health and with
+# food alone a word, nothing drunk; in a fight a second press waits, and the
+# pack's drink is taken outside it, on the same wait.
+heal-key | --map town wounded --potions potion_hp:3 --keys h --wait 1 --lang en | hp=35 open=none paused=false drunk=1 dock H 2 | combat screen
+heal-pad | --map town wounded --potions potion_hp:3 --keys pad_r3 --wait 1 --lang en | hp=35 drunk=1 dock R3 2 | combat screen
+heal-full | --map town --potions potion_hp:3 --keys h --lang en | drunk=0 dock H 3 plate=You're already at full health\. | combat screen
+heal-none | --map town wounded --potions bread:3 --keys h --lang fr | drunk=0 dock H 0 plate=Plus de potion\. | combat screen lang
+heal-fight-waits | --map town wounded --level 5 --potions potion_hp:3 fight hurt --foe wolf --keys h,wait,wait,h,wait,wait --lang en | drunk=1 dock H 2 waiting=drink | combat screen
+heal-pack-fight | --map town wounded --level 5 --potions potion_hp:3 fight hurt --foe wolf --keys i,d,d,d,e,wait,wait --lang en | open=none drunk=1 dock H 2 waiting=drink | combat screen
+heal-pack-calm | --map town wounded --level 5 --potions potion_hp:3 --keys i,d,d,d,e,e,esc --lang en | hp=68 open=none drunk=0 dock H 1 | combat screen
+# The Night of Ash teaches the key (PIX-694): hurt with potions, its hint.
+ash-heal-hint | --prologue 6 --at 40,8 wounded hints --role warrior --lang en | hp=10 night=6 hint=heal log=Hurt\? Press H to drink a potion\. | story combat night
+ash-heal | --prologue 6 --at 40,8 wounded hints --role warrior --keys h --wait 1 --lang fr | hp=35 night=6 drunk=1 dock H 1 hero=warrior:.*:rusty_sword | story combat night
 sword-chain | --level 5 fight kill --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
 roll-in-time | --level 5 --at 30,10 fight hurt kill --foe wolf --roll 0.1 --wait 0.2 | craft=finishers:\d+,counters:[1-9]\d*,slipped:[1-9]\d* fell= | combat
 roll-too-soon | --level 5 --at 30,10 fight hurt kill --foe wolf --roll 0.3 --wait 0.2 | craft=finishers:\d+,counters:0,slipped:0 | combat

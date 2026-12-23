@@ -41,9 +41,9 @@
   "turn": {
     "text": "Turn your phone sideways for more room."
   },
-  "potion": {
-    "text": "Hurt? Open your pack ({key:inventory}) and drink a potion ({key:interact}).",
-    "touch": "Hurt? Open your pack from the Menu and drink a potion."
+  "heal": {
+    "text": "Hurt? Press {key:heal} to drink a potion.",
+    "touch": "Hurt? Tap the potion to drink it."
   },
   "house": {
     "text": "Home: the barrel keeps your things, the bed gives more XP."
