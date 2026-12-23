@@ -9953,6 +9953,10 @@ msgid "+8 HP a rank"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "5% of the damage you deal heals you."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "6% of the damage you deal heals you."
 msgstr ""
 
@@ -10929,7 +10933,7 @@ msgid "Mend II"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Mend restores far more."
+msgid "Mend restores more."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12681,6 +12685,18 @@ msgid "Face the post box and tap the hand for the post."
 msgstr ""
 
 #: assets/data/hints.json
+msgid "Four quick cuts: the last goes deepest into a foe's back."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Hold the sword, let go when you light up: the arrow hits hardest."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Hold {key:attack}, let go when you light up: the arrow hits hardest."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "Home: the barrel keeps your things, the bed gives more XP."
 msgstr ""
 
@@ -12729,7 +12745,23 @@ msgid "Tap the arrow to roll out of the way."
 msgstr ""
 
 #: assets/data/hints.json
+msgid "Three bolts in a row: the third bursts on every foe near it."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Three bolts in a row: the third goes through every foe in line."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Three bolts in a row: the third leaps on to another foe."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "Turn your phone sideways for more room."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Two heavy blows: the second one hits hardest."
 msgstr ""
 
 #: assets/data/hints.json
@@ -23689,6 +23721,10 @@ msgid "forget"
 msgstr ""
 
 #: scripts/skills_screen.gd
+msgid "heals %d"
+msgstr ""
+
+#: scripts/skills_screen.gd
 msgid "learn"
 msgstr ""
 
@@ -24298,10 +24334,6 @@ msgstr ""
 
 #: scripts/state/skills.gd
 msgid "carry %d"
-msgstr ""
-
-#: scripts/state/skills.gd
-msgid "heals %d"
 msgstr ""
 
 #: scripts/state/skills.gd

@@ -625,7 +625,7 @@ func on_enemy_noticed(enemy: Node) -> void:
 		boss_noticed_at = now
 	# Held while a boss makes its entrance (PIX-341: Hud.hint).
 	world.hud.hint("dodge")
-	# Then the sword's own two, a fight apart (PIX-693).
+	# Then the weapon's rhythm and the last-instant roll, a fight apart (PIX-693).
 	world.hud.hint_craft()
 	# A named monster or a boss roars (PIX-158, PIX-210); anything else bumps.
 	if fights_like_boss(enemy):

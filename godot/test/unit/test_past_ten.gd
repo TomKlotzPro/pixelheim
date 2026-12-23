@@ -82,9 +82,10 @@ func test_blessed_heals_and_sharper_skills() -> void:
 	var cleric := _hero("cleric", 13, ["cleric_mend_2", "cleric_martyr", "cleric_divine_word"])
 	var mend: Dictionary = Skills.hero_skills(cleric)[0]
 	var plain := Skills.heal_power(cleric, pack, mend)
-	assert_eq(plain, Skills.skill_power(cleric, pack, mend))
+	var whole := Skills.skill_power(cleric, pack, mend) + int(mend["flat"])
+	assert_eq(plain, whole)
 	cleric.skill_nodes.append("cleric_blessed_hands")
-	assert_eq(Skills.heal_power(cleric, pack, mend), roundi(Skills.skill_power(cleric, pack, mend) * 1.25))
+	assert_eq(Skills.heal_power(cleric, pack, mend), roundi(whole * 1.25))
 	var mage := _hero("mage", 13)
 	var fireball: Dictionary = Skills.hero_skills(mage)[0]
 	var even := func() -> float: return 0.5

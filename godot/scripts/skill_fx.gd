@@ -65,8 +65,10 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> bool:
 ## from the hero to `target` (or `end`, a miss) in `seconds`, tinted
 ## (PIX-410: a blow from afar is seen crossing the gap). False when the
 ## weapon has none, or with motion reduced.
-func swing(weapon: String, from: Vector2, target: Node2D, end: Vector2, seconds: float, tint := Color.WHITE) -> bool:
-	var strip := String(ItemIcons.skill_fx().get("swings", {}).get(weapon, ""))
+## `strip` in place of the weapon's own (a chain's last bolt).
+func swing(weapon: String, from: Vector2, target: Node2D, end: Vector2, seconds: float, tint := Color.WHITE, strip := "") -> bool:
+	if strip == "":
+		strip = String(ItemIcons.skill_fx().get("swings", {}).get(weapon, ""))
 	_note(strip)
 	if strip == "" or GameState.settings.reduce_motion:
 		return false

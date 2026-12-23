@@ -747,7 +747,6 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/slot_card.gd` — What a hero's card on the Saves screen says (PIX-302), from the slot's summary (`SaveSlots.summary`, read off the save's card)
 - `scripts/state/spoils.gd` — What the hero wins (PIX-261, out of game_state.gd)
 - `scripts/state/story.gd` — The Ember Seal told through play (PIX-153)
-- `scripts/state/sword_craft.gd` — What a hero's own way with their weapon asks of the player (PIX-693): the chain of blows, the last-instant roll and the energy blows give back.
 - `scripts/state/text.gd` — The game in more than one language (PIX-195).
 - `scripts/state/text_budget.gd` — One rule for the words on the screen (PIX-334: Tom, after a fight with a pack, « y'a aussi trop d'infos qui pop d'un coup sur l'écran en texte »).
 - `scripts/state/title_stage.gd` — The title's scene (PIX-574): which Pixelheim stands behind the logo, the clock its evening runs on and the path its camera drifts along.
@@ -757,6 +756,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/tricks.gd` — A common foe's one trick (PIX-489), by its kind, so every fight reads differently
 - `scripts/state/upkeep.gd` — The hero's body and kit (PIX-261, out of game_state.gd)
 - `scripts/state/vault.gd` — The Kings' Vault (PIX-257, the main story's step 11): what comes after the story.
+- `scripts/state/weapon_craft.gd` — What a hero's own way with their weapon asks of the player (PIX-693)
 - `scripts/state/world_state.gd` — Where the hero stands and what they have explored (web WorldState plus the top-level worldSteps).
 - `scripts/stats_screen.gd` — The stat sheet (WorldHud's sheet + statInfo): who the hero is, the pools and defenses, and the five stats with what each point would buy, spent here with E.
 - `scripts/stone_walls.gd` — The walls standing in the open that are neither a ruin nor Pixelheim's rampart (PIX-386, Tom on PIX-381's ruins: the other walls built from the same pale pieces)

@@ -630,6 +630,20 @@ ash-heal | --prologue 6 --at 40,8 wounded hints --role warrior --keys h --wait 1
 sword-chain | --level 5 fight kill --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
 roll-in-time | --level 5 --at 30,10 fight hurt kill --foe wolf --roll 0.1 --wait 0.2 | craft=finishers:\d+,counters:[1-9]\d*,slipped:[1-9]\d* fell= | combat
 roll-too-soon | --level 5 --at 30,10 fight hurt kill --foe wolf --roll 0.3 --wait 0.2 | craft=finishers:\d+,counters:0,slipped:0 | combat
+# Every class's own way with its weapon: a paladin's two heavy blows, a hammer's slow three, a rogue's four cuts, an archer's held string, and a third bolt that bursts, leaps or goes through.
+smite-chain | --role paladin --level 5 --at 20,24 fight kill --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
+hammer-chain | --role warrior --level 10 --at 20,24 fight kill --foe orc --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
+dagger-chain | --role rogue --level 5 --at 20,24 fight kill --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
+bolt-burst | --role mage --level 5 --at 20,24 fight kill pack --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,.* mobs=0 skillfx=.*fireball.* | combat
+bolt-leap | --role necromancer --level 5 --at 20,24 fight kill pack --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,.* mobs=0 skillfx=.*dark_ring.* | combat
+bolt-pierce | --role cleric --level 5 --at 20,24 fight kill pack --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,.* mobs=0 skillfx=.*light_ring.* | combat
+# The last-instant roll with a bow (its held arrows too) and a staff.
+roll-in-time-bow | --role ranger --level 5 --at 20,24 fight hurt kill --foe wolf --roll 0.1 --wait 0.2 | craft=finishers:[1-9]\d*,counters:[1-9]\d*,slipped:[1-9]\d* fell= | combat
+roll-in-time-staff | --role mage --level 5 --at 20,24 fight hurt kill --foe wolf --roll 0.1 --wait 0.2 | craft=finishers:\d+,counters:[1-9]\d*,slipped:[1-9]\d* fell= | combat
+# The Hollow King read by an archer, and by a cleric who casts; and a cleric who only stands and mends falls to him.
+king-fought-bow | --map vault_5 --role ranger --level 20 fight hurt kill --foe hollow_king --roll 0.1 --wait 1 | map=vault_5 fell=1 bossbar=none craft=finishers:[1-9]\d*,counters:[1-9]\d*,slipped:[1-9]\d* | dungeon combat
+king-fought-staff | --map vault_5 --role cleric --level 20 fight hurt kill skilled --foe hollow_king --roll 0.1 --wait 1 | map=vault_5 casts=[1-9]\d* fell=1 bossbar=none | dungeon combat
+king-mended | --map vault_5 --role cleric --level 20 fight hurt kill skilled --foe hollow_king --wait 1 | map=town_inn casts=[1-9]\d* fought=.* fell | dungeon combat
 king-stood-still | --map vault_5 --level 20 fight hurt kill --foe hollow_king --wait 1 | map=town_inn fought=.* fell | dungeon combat
 king-guarded | --map vault_5 --level 20 --at 44,9 hurt --wait 6 --zoom play | map=vault_5 hp=1\d\d boss=hollow_king:idle:100% guards=3 | dungeon combat
 king-fought-well | --map vault_5 --level 20 fight hurt kill --foe hollow_king --roll 0.1 --wait 1 | map=vault_5 fell=1 bossbar=none craft=finishers:[1-9]\d*,counters:[1-9]\d*,slipped:[1-9]\d* | dungeon combat

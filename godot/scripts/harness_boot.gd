@@ -17,6 +17,8 @@ const KITS := {
 	10: {"strength": "war_hammer", "intelligence": "arch_staff", "dexterity": "longbow", "armour": ["runic_armor", "wyrm_visor", "runed_grips", "tower_shield"]},
 	20: {"strength": "obsidian_blade", "intelligence": "starfall_staff", "dexterity": "gale_longbow", "armour": ["city_plate", "blackiron_helm", "blackiron_gauntlets", "blackiron_sabatons", "blackiron_bulwark"]},
 }
+## A rogue's own weapon in each band: a dagger, not the bow their stat names.
+const DAGGERS := {5: "shadow_dagger", 10: "tidecutter", 20: "moonsteel_dagger"}
 
 
 ## Whether one of `scripts` failed to load (PIX-372): a stale import's
@@ -310,7 +312,7 @@ static func _level_up(level: int) -> void:
 		if level >= at:
 			band = at
 	if band > 0:
-		for item_id: String in [KITS[band][stat]] + KITS[band]["armour"]:
+		for item_id: String in [DAGGERS[band] if hero.role_id == "rogue" else KITS[band][stat]] + KITS[band]["armour"]:
 			var piece := InventoryState.create_gear(item_id)
 			GameState.pack.gear.append(piece)
 			GameState.upkeep.equip(piece["uid"])

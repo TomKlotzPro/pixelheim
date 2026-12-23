@@ -6,6 +6,25 @@
   "chain": {
     "text": "Swing three times in a row: the third blow hits hardest."
   },
+  "smite": {
+    "text": "Two heavy blows: the second one hits hardest."
+  },
+  "daggers": {
+    "text": "Four quick cuts: the last goes deepest into a foe's back."
+  },
+  "draw": {
+    "text": "Hold {key:attack}, let go when you light up: the arrow hits hardest.",
+    "touch": "Hold the sword, let go when you light up: the arrow hits hardest."
+  },
+  "burst": {
+    "text": "Three bolts in a row: the third bursts on every foe near it."
+  },
+  "leap": {
+    "text": "Three bolts in a row: the third leaps on to another foe."
+  },
+  "pierce": {
+    "text": "Three bolts in a row: the third goes through every foe in line."
+  },
   "last_instant": {
     "text": "Roll just as a blow lands: your next blow hits much harder."
   },

@@ -81,7 +81,7 @@ static func weapon(pack: InventoryState) -> Dictionary:
 ## The hero's own way with the weapon in hand (Bestiary.craft, PIX-693).
 static func craft(hero: HeroState, pack: InventoryState) -> Dictionary:
 	var held := weapon(pack)
-	return Bestiary.craft(hero.role_id, String(Catalog.item(held["itemId"]).get("sprite", ""))) if not held.is_empty() else {}
+	return Bestiary.craft(hero.role_id, "" if held.is_empty() else String(Catalog.item(held["itemId"]).get("sprite", "")))
 
 
 ## The stat the weapon in hand scales with; bare hands hit with strength.
