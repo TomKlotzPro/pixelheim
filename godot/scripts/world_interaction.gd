@@ -637,12 +637,6 @@ func talk(npc: Dictionary) -> void:
 	if remembered != "":
 		npc = npc.duplicate()
 		npc["lines"] = [remembered] + npc["lines"]
-	# Folk talk about what the hero carries, did, or the sky first, each once
-	# (PIX-149, PIX-618): then their own lines again.
-	var word := _word_of(npc)
-	if not word.is_empty():
-		npc = npc.duplicate()
-		npc["lines"] = [word["line"]] + npc["lines"]
 	# And about the letters going out (PIX-253: Bram's crew and the road).
 	var news := Letters.news_for(npc["id"], GameState.progression)
 	if news != "":
@@ -668,6 +662,13 @@ func talk(npc: Dictionary) -> void:
 	if market != "":
 		npc = npc.duplicate()
 		npc["lines"] = [market] + npc["lines"]
+	# Folk talk about what the hero carries, did, or the sky first, each once
+	# (PIX-149, PIX-618): then their own lines again. Before any news, as it is
+	# told once and counts as heard when the talk opens.
+	var word := _word_of(npc)
+	if not word.is_empty():
+		npc = npc.duplicate()
+		npc["lines"] = [word["line"]] + npc["lines"]
 	# The mayor has his say, then opens the projects ledger (PIX-145).
 	if npc["id"] == "mayor":
 		_once_heard(func() -> void: world.add_child(preload("res://scripts/town_hall_screen.gd").new()))

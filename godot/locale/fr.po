@@ -5853,6 +5853,10 @@ msgid "Odo's card says 100 gold a day, and Brann's and Bertil's asks are whole s
 msgstr "La fiche d'Odo dit 100 pièces d'or par jour, et les demandes de Brann et de Bertil sont des phrases entières"
 
 #: assets/data/changelog.json
+msgid "Odo, Hilda, Vex and Sela greet you with a word on what you did, and folk have something to say about the rain and the night"
+msgstr "Odo, Hilda, Vex et Sela vous accueillent d'un mot sur ce que vous avez fait, et les gens ont leur avis sur la pluie et sur la nuit"
+
+#: assets/data/changelog.json
 msgid "Oilskin"
 msgstr "Ciré"
 
@@ -7071,6 +7075,10 @@ msgstr "Terrain adouci"
 #: assets/data/changelog.json
 msgid "Some day camps sleep by their lit torch at night, a Z drifting up: walk right up to one or strike it and the whole pack wakes"
 msgstr "Certains camps de jour dorment la nuit près de leur torche allumée, un Z flottant au-dessus : approchez tout près ou frappez, et toute la meute se réveille"
+
+#: assets/data/changelog.json
+msgid "Somebody's Boots"
+msgstr "Les bottes de quelqu'un"
 
 #: assets/data/changelog.json
 msgid "Songs of the Reach"
@@ -8723,6 +8731,10 @@ msgstr "Les écrans ouverts par le menu partagent désormais un même cadre : 
 #: assets/data/changelog.json
 msgid "The sea rolls in to the beach a swell at a time and draws back as a lace of foam, each stretch of shore a little sooner or later than the next"
 msgstr "La mer monte sur la plage vague après vague et se retire en dentelle d'écume, chaque bout de rivage un peu plus tôt ou plus tard que le suivant"
+
+#: assets/data/changelog.json
+msgid "The seven chests out in the open hold pieces found nowhere else, from the Supper Sword to the Appointment Boots, each with a trick of its own, and somebody on the Reach knows whose it was: wear it or carry it when you talk to them"
+msgstr "Les sept coffres en plein air gardent des pièces introuvables ailleurs, de l'Épée du souper aux Bottes du rendez-vous, chacune avec sa particularité, et quelqu'un dans la Marche sait à qui elle était : portez-la ou gardez-la sur vous en lui parlant"
 
 #: assets/data/changelog.json
 msgid "The shops hang boards of their own from wrought-iron brackets over their doors: each its own shape and wood, its trade painted on, swaying in the wind and lit by the door's lantern at night"

@@ -5853,6 +5853,10 @@ msgid "Odo's card says 100 gold a day, and Brann's and Bertil's asks are whole s
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Odo, Hilda, Vex and Sela greet you with a word on what you did, and folk have something to say about the rain and the night"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Oilskin"
 msgstr ""
 
@@ -7070,6 +7074,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Some day camps sleep by their lit torch at night, a Z drifting up: walk right up to one or strike it and the whole pack wakes"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Somebody's Boots"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8722,6 +8730,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The sea rolls in to the beach a swell at a time and draws back as a lace of foam, each stretch of shore a little sooner or later than the next"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The seven chests out in the open hold pieces found nowhere else, from the Supper Sword to the Appointment Boots, each with a trick of its own, and somebody on the Reach knows whose it was: wear it or carry it when you talk to them"
 msgstr ""
 
 #: assets/data/changelog.json
