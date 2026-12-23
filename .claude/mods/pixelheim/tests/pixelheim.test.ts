@@ -144,7 +144,8 @@ const pr = (checks: [string, string][]) => ({
   }),
   stderr: '',
 })
-const EIGHT = ['desktop', 'godot', 'windowed (1)', 'windowed (2)', 'windowed (3)', 'windowed (4)', 'windowed (look)', 'pictures']
+const ALL = ['desktop', 'checks', 'headless (1)', 'headless (2)', 'headless (3)', 'godot', 'windowed (1)', 'windowed (2)', 'windowed (3)',
+  'windowed (4)', 'windowed (5)', 'windowed (6)', 'windowed (7)', 'windowed (look)', 'pictures']
 
 const gh = (on: On, checks: [string, string][]) => {
   const ran: string[] = []
@@ -159,7 +160,7 @@ const gh = (on: On, checks: [string, string][]) => {
 
 test('ship refuses a pull request with a red check', async ($, on) => {
   world(on, 5)
-  const ran = gh(on, EIGHT.map(n => [n, n === 'pictures' ? 'FAILURE' : 'SUCCESS']))
+  const ran = gh(on, ALL.map(n => [n, n === 'pictures' ? 'FAILURE' : 'SUCCESS']))
   await start($)
   const r = await $.tool.call({ tool: 'mcp__pixelheim__ship', pr: 427 })
   expect(String(r.result)).toContain('red: pictures FAILURE')
@@ -167,12 +168,12 @@ test('ship refuses a pull request with a red check', async ($, on) => {
   expect(ran.some(c => c.startsWith('gh pr merge'))).toBe(false)
 })
 
-test('ship merges when all eight are green and fast-forwards the main checkout', async ($, on) => {
+test('ship merges when every check is green and fast-forwards the main checkout', async ($, on) => {
   world(on, 5)
-  const ran = gh(on, EIGHT.map(n => [n, 'SUCCESS']))
+  const ran = gh(on, ALL.map(n => [n, 'SUCCESS']))
   await start($)
   const r = await $.tool.call({ tool: 'mcp__pixelheim__ship', pr: 436 })
-  expect(String(r.result)).toContain('8/8 green')
+  expect(String(r.result)).toContain('15/15 green')
   expect(String(r.result)).toContain('merged; main checkout at abc1234')
   expect(ran).toContain('gh pr merge 436 --merge')
   expect(ran).toContain('git -C /repo merge --ff-only -q origin/main')
@@ -184,5 +185,5 @@ test('pr_status says which checks are still running', async ($, on) => {
   await start($)
   const r = await $.tool.call({ tool: 'mcp__pixelheim__pr_status', pr: 437 })
   expect(String(r.result)).toContain('waiting: godot')
-  expect(String(r.result)).toContain('only 2 of 8 checks reported')
+  expect(String(r.result)).toContain('only 2 of 15 checks reported')
 })

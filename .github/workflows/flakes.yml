@@ -123,7 +123,7 @@ jobs:
           fi
           echo "$HOME/godot-bin" >> "$GITHUB_PATH"
 
-      # The paid art, as the godot job runs its flows: only text leaves this
+      # The paid art, as CI's headless shares run theirs: only text leaves this
       # job (no pictures headless).
       - name: Fetch the private art
         id: art
@@ -137,7 +137,7 @@ jobs:
           bash scripts/fetch-private-art.sh private-assets
           rm -rf private-assets
 
-      # The godot job's import, restored only (the same paths and key).
+      # The checks job's import, restored only (the same paths and key).
       - name: Restore the import
         uses: actions/cache/restore@v4
         with:
