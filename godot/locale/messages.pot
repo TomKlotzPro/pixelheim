@@ -13685,7 +13685,7 @@ msgid "Rain makes everyone hungry. I've put in more barley. Sit, drip, eat. In t
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Rain! Nobody hurries out of a shop in the rain. Browse. Drip. Take your time."
+msgid "Rain! Nobody hurries away from a counter in the rain. Browse. Drip. Take your time."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13701,7 +13701,7 @@ msgid "Rain. It's late, and it knows it. ...I've nearly forgiven it."
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Rainwater, child, and it's free! I've every jar I own outside. Mind your feet on the way out."
+msgid "Rainwater, child, and it's free! I've every jar I own out in it. Mind the jars."
 msgstr ""
 
 #: assets/data/npcs.json

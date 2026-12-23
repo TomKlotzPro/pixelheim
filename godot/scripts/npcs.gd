@@ -143,10 +143,10 @@ static func newcomers(town_tier: int) -> Array[String]:
 
 ## What a villager says about the hero's latest deed (PIX-149), or "".
 ## Their own line for it first, wherever they stand (PIX-618: `deedLines`,
-## by "kind:of" - "choice:odile_letters:tell", "fall:marsh" - else by kind);
-## a keeper's over their counter); else only the town's own folk (not
-## keepers, builders or animals) gossip,
-## each picking one of the deed's lines by who they are.
+## by "kind:of" - "choice:odile_letters:tell", "fall:marsh" - else by kind;
+## a keeper's is said over their counter); else only the town's own folk (not
+## keepers, builders or animals) gossip, each picking one of the deed's lines
+## by who they are.
 static func reaction(npc: Dictionary, deed: Dictionary) -> String:
 	if deed.is_empty():
 		return ""
