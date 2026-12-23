@@ -58,7 +58,9 @@ func test_the_cap_stands_over_what_e_takes_first() -> void:
 	world.player = preload("res://test/bare_hero.gd").new()
 	world.player_cell = Town.project_board() + Vector2i.DOWN
 	world.player.facing = Vector2.UP
-	var interaction: Interaction = autofree(Interaction.new())
+	# The world's own, as a feature's cap asks it (fishing's).
+	var interaction := Interaction.new()
+	world.interaction = interaction
 	interaction.world = world
 	interaction.build_prompt()
 	interaction.update_prompt()
@@ -68,6 +70,93 @@ func test_the_cap_stands_over_what_e_takes_first() -> void:
 	interaction.update_prompt()
 	assert_eq(interaction.capped, folk.who, "facing away from it, over the villager")
 	folk.who.free()
+	GameState.progression = kept
+
+
+## What the plate was asked to say.
+class SaidMessages extends Messages:
+	var said: Array[String] = []
+
+	func flash(text: String, _holds := Callable()) -> void:
+		said.append(text)
+
+
+## PIX-692: E took the house door, a signpost, a gate or a lantern ahead of
+## the villager beside, and the cap stood over the villager. E and the cap
+## read one list (Interaction.takes): each of E's targets ahead of the folk,
+## faced with a villager at the hero's side, is what E takes and wears the
+## cap over its own column, the villager none; E said its line, not theirs.
+## On the Night of Ash what waits for morning (Interaction.LATER) wears no
+## cap, and the villager beside none either: E there only says it can wait.
+func test_the_cap_and_e_take_the_same_target() -> void:
+	var kept: ProgressionState = GameState.progression
+	GameState.progression = ProgressionState.new()
+	var signs: Dictionary = GameState.post.signs.duplicate()
+	GameState.post.signs["gate"] = "Bram"
+	var targets: Array[Dictionary] = [
+		{"kind": &"lantern", "map": "town", "at": Bells.lanterns()[0], "says": true},
+		{"kind": &"house_door", "map": "town", "at": Town.house_door(), "says": true},
+		{"kind": &"project_board", "map": "town", "at": Town.project_board()},
+		{"kind": &"bounty_board", "map": "town", "at": Town.bounty_board()},
+		{"kind": &"note", "map": "wreck", "at": Vector2i(5, 5), "note": "The hull.", "says": true},
+		{"kind": &"fixture", "map": "town_house", "at": Vector2i(5, 5), "over": "barrel"},
+		{"kind": &"inn_bed", "map": "town_inn", "at": Vector2i(5, 5), "over": "bed"},
+		{"kind": &"station", "map": "town_inn", "at": Vector2i(5, 5), "over": "hearth", "says": true},
+		{"kind": &"signpost", "map": Routes.MAP, "at": Routes.cell_of(Routes.fork("gate")["at"]), "says": true},
+		{"kind": &"gate", "map": "overworld", "at": Gates.cells_of(Gates.by_id("cliff"))[0], "gate": "cliff", "says": true},
+		{"kind": &"patch", "map": "overworld", "at": Vector2i(5, 5), "patch": true},
+	]
+	for night: bool in [false, true]:
+		GameState.progression.prologue = 3 if night else Prologue.DONE
+		GameState.progression.bells = Bells.NONE if night else Bells.LANTERNS
+		for target in targets:
+			if night and target["kind"] not in Interaction.LATER:
+				continue
+			var at: Vector2i = target["at"]
+			var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+			world.map = MapData.new()
+			world.map.id = target["map"]
+			world.view = MapView.new(world.map, null)
+			if target.has("note"):
+				world.map.notes[at] = target["note"]
+			if target.has("over"):
+				world.view.buildings["over"] = {at: target["over"]}
+			if target.has("gate"):
+				world.view.gates.append(Gates.by_id(target["gate"]))
+			if target.has("patch"):
+				world.view.patches[at] = {"id": "test_patch", "item": "herb"}
+			world.fx = WorldFx.new()
+			world.night = Night.new()
+			world.night.world = world
+			var messages := SaidMessages.new()
+			world.messages = messages
+			var folk := BesideFolk.new()
+			world.folk = folk
+			world.player = preload("res://test/bare_hero.gd").new()
+			world.player_cell = at + Vector2i.DOWN
+			world.player.facing = Vector2.UP
+			var interaction := Interaction.new()
+			world.interaction = interaction
+			interaction.world = world
+			interaction.build_prompt()
+			var what := "%s%s" % [target["kind"], " on the Night of Ash" if night else ""]
+			assert_eq(interaction.takes(at), target["kind"], "%s: what E takes" % what)
+			interaction.update_prompt()
+			assert_null(interaction.capped, "%s: no cap over the villager beside" % what)
+			if night:
+				assert_false(interaction.prompt_label.visible, "%s: no cap over it" % what)
+			else:
+				assert_true(interaction.prompt_label.visible, "%s: a cap" % what)
+				var middle: float = (at.x + 0.5) * MapView.TILE
+				assert_almost_eq(interaction.prompt_label.position.x + interaction.prompt_label.size.x / 2.0, middle, 1.0, "%s: over its column" % what)
+			if night or target.has("says"):
+				interaction.interact()
+				assert_eq(messages.said.size(), 1, "%s: E said its line" % what)
+				if night:
+					assert_eq(messages.said[0], Prologue.later_line(), "%s: it can wait for morning" % what)
+				assert_false(world.get_children().any(func(node: Node) -> bool: return node is DialogueBox), "%s: no talk with the villager" % what)
+			folk.who.free()
+	GameState.post.signs = signs
 	GameState.progression = kept
 
 

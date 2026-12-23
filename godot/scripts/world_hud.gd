@@ -462,6 +462,12 @@ func to_screen(rect: Rect2) -> Rect2:
 	return Rect2(shown.position - root.offset, shown.size)
 
 
+## Whether `rect`, in the world, stands behind the door's plate up now
+## (PIX-692: the E cap over a signpost or the house door's sign, under it).
+func behind_plate(rect: Rect2) -> bool:
+	return nameplate.visible and nameplate_door != Vector2i(-1, -1) and to_screen(rect).intersects(nameplate.get_global_rect())
+
+
 func to_world(rect: Rect2) -> Rect2:
 	return get_viewport().get_canvas_transform().affine_inverse() * Rect2(rect.position + root.offset, rect.size)
 

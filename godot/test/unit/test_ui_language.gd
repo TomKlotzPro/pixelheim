@@ -166,7 +166,10 @@ func test_a_skills_multiplier_reads_in_french() -> void:
 
 ## PIX-690: the Goblin Digger's French tip ran the second page's card to the
 ## screen's edge, 5 px of margin against 80. Every kind met and its trick
-## seen, every page keeps the card's size, in either language.
+## seen, every page keeps the card's size, in either language, met at its
+## own level or far down the Kings' Deep (PIX-692: met at 99, the longer
+## numbers ran the orc's French row 49 px past the card, and with its trick
+## wrapping round them twelve rows ran the page 49 px tall).
 func test_every_bestiary_page_keeps_its_card() -> void:
 	var kept := [GameState.hero, GameState.progression]
 	var lent: Node = autofree(preload("res://scripts/state/game_state.gd").new())
@@ -174,22 +177,24 @@ func test_every_bestiary_page_keeps_its_card() -> void:
 	GameState.hero = lent.hero
 	GameState.progression = lent.progression
 	for id: String in Bestiary.monster_ids():
-		lent.progression.met[id] = 1
 		if Tricks.says(id) != "":
 			lent.progression.tricks.append(id)
-	for lang: String in ["en", "fr"]:
-		Text.apply(lang)
-		var codex: CodexScreen = preload("res://scripts/codex_screen.gd").new()
-		add_child_autofree(codex)
-		codex.tab = 1
-		var card: Control = codex.body.get_parent()
-		for page in CodexScreen.pages():
-			codex.page = page
-			codex._show()
-			await wait_process_frames(2)
-			assert_eq(card.size.round(), CodexScreen.CARD.size, "%s: page %d keeps its card (%.2f x %.2f)" % [lang, page + 1, card.size.x, card.size.y])
-		codex.close()
-		await wait_process_frames(1)
+	for met_at: int in [1, 99]:
+		for id: String in Bestiary.monster_ids():
+			lent.progression.met[id] = met_at
+		for lang: String in ["en", "fr"]:
+			Text.apply(lang)
+			var codex: CodexScreen = preload("res://scripts/codex_screen.gd").new()
+			add_child_autofree(codex)
+			codex.tab = 1
+			var card: Control = codex.body.get_parent()
+			for page in CodexScreen.pages():
+				codex.page = page
+				codex._show()
+				await wait_process_frames(2)
+				assert_eq(card.size.round(), CodexScreen.CARD.size, "%s, met at %d: page %d keeps its card (%.2f x %.2f)" % [lang, met_at, page + 1, card.size.x, card.size.y])
+			codex.close()
+			await wait_process_frames(1)
 	Text.apply("en")
 	GameState.hero = kept[0]
 	GameState.progression = kept[1]

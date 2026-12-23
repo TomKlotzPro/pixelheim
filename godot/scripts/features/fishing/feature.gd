@@ -11,6 +11,12 @@ func flags_after() -> String:
 	return "--post"
 
 
+## On a spot, facing its water, the E cap over the water (PIX-692: E takes
+## it here, after the core's, so its cap is here too).
+func prompt_at(world: World, cell: Vector2i) -> Variant:
+	return Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE) if world.interaction.fishing_here() else null
+
+
 ## E on a spot, facing its water: a line out is pulled, else one is cast
 ## (or the spot, fished out, says so).
 func interact(world: World, _cell: Vector2i) -> bool:
