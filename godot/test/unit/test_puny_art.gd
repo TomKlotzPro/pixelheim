@@ -191,16 +191,84 @@ func test_a_wolf_from_behind_shows_its_legs_and_tail() -> void:
 func test_mini_world_fighters_face_the_way_they_walk() -> void:
 	for id in ["pirate", "goblin_digger", "imp", "iron_demon", "wendigo"]:
 		var frames := PunyArt.frames(PunyArt.monster(id))
-		# The whole swing in that row (the attack plays its wind-up), the
-		# blade's arc on the side it faces.
+		# The whole swing in that row, the blade's arc on the side it faces.
 		var first := frames.get_frame_texture("attack_right", 0) as AtlasTexture
 		var sheet := first.atlas.get_image()
 		var swing := 0.0
 		for column in sheet.get_width() / 16:
 			swing += _white_side(sheet.get_region(Rect2i(column * 16, int(first.region.position.y), 16, 16)))
 		assert_gt(swing, 0.0, "%s swings right to the right" % id)
-		var right := frames.get_frame_texture("attack_right", 0).get_image()
+		var right := frames.get_frame_texture("windup_right", 0).get_image()
 		assert_lt(_unlike(frames.get_frame_texture("walk_right", 0).get_image(), right), _unlike(frames.get_frame_texture("walk_left", 0).get_image(), right), "%s walks right facing right" % id)
+
+
+## The pixels `frame` puts on screen, its clear margins included.
+func _shown(frame: AtlasTexture) -> Image:
+	var drawn := frame.atlas.get_image().get_region(Rect2i(frame.region))
+	var whole := Image.create(frame.get_width(), frame.get_height(), false, drawn.get_format())
+	whole.blit_rect(drawn, Rect2i(Vector2i.ZERO, drawn.get_size()), Vector2i(frame.margin.position))
+	return whole
+
+
+## Rimefang vanished after each bite and the goblin spearman was a floating
+## spear tip: every frame a foe plays is on its sheet and draws a whole body,
+## at least half of what it draws standing, its middle where it stands.
+func test_no_foe_vanishes_in_any_frame() -> void:
+	for id: String in PunyArt.MONSTERS:
+		var frames := PunyArt.frames(PunyArt.monster(id))
+		for anim: String in frames.get_animation_names():
+			# A slime's splat is meant to leave nothing.
+			if anim.begins_with("death"):
+				continue
+			assert_gt(frames.get_frame_count(anim), 0, "%s %s" % [id, anim])
+			var rest := _shown(frames.get_frame_texture(Ink.rest_pose(frames, anim), 0) as AtlasTexture)
+			for i in frames.get_frame_count(anim):
+				var frame := frames.get_frame_texture(anim, i) as AtlasTexture
+				var who := "%s %s frame %d" % [id, anim, i]
+				assert_true(Rect2(Vector2.ZERO, frame.atlas.get_size()).encloses(frame.region), "%s: on its sheet" % who)
+				var shown := _shown(frame)
+				assert_gt(_opaque(shown), _opaque(rest) / 2, "%s: a whole body" % who)
+				# What the standing cell covers of it: a thrust reaches past it.
+				var cell := Rect2i((shown.get_size() - rest.get_size()) / 2, rest.get_size())
+				assert_gt(_opaque(shown.get_region(cell)), _opaque(rest) / 2, "%s: standing where it stood" % who)
+
+
+## The big ones' claws and every blade's arc are on screen as the blow lands
+## (the attack's first frame), drawn back until then; and however many frames
+## a sheet draws, the blow takes the time it took.
+func test_the_swipe_shows_as_the_blow_lands() -> void:
+	var swing := ["troll", "yeti", "ghost", "wendigo", "shade", "imp", "iron_demon", "golem", "frost_mammoth",
+		"skeleton", "boneknight", "turncoat", "hollow_guard", "cutthroat", "pirate", "pirate_captain", "goblin_digger"]
+	for id: String in PunyArt.MONSTERS:
+		var frames := PunyArt.frames(PunyArt.monster(id))
+		for dir: String in DIRS:
+			if not frames.has_animation("windup_" + dir):
+				assert_does_not_have(swing, id, "%s draws its blow back" % id)
+				continue
+			var blow := "attack_" + dir
+			assert_almost_eq(frames.get_frame_count(blow) / frames.get_animation_speed(blow), 0.3, 0.001, "%s %s: as long as ever" % [id, blow])
+			if id in swing:
+				var arc := _whites(frames.get_frame_texture(blow, 0).get_image())
+				assert_gt(arc, _whites(frames.get_frame_texture("windup_" + dir, 0).get_image()) + 5, "%s %s: its arc as it lands" % [id, dir])
+				for i in range(1, frames.get_frame_count(blow)):
+					assert_gte(arc, _whites(frames.get_frame_texture(blow, i).get_image()) - 16, "%s %s: the arc first" % [id, dir])
+
+
+func _opaque(image: Image) -> int:
+	var count := 0
+	for y in image.get_height():
+		for x in image.get_width():
+			count += int(image.get_pixel(x, y).a > 0.0)
+	return count
+
+
+func _whites(image: Image) -> int:
+	var count := 0
+	for y in image.get_height():
+		for x in image.get_width():
+			var pixel := image.get_pixel(x, y)
+			count += int(pixel.a > 0.5 and pixel.r > 0.86 and pixel.g > 0.86 and pixel.b > 0.86)
+	return count
 
 
 ## How many pixels differ between two frames of one size.
