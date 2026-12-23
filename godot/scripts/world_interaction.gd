@@ -13,12 +13,15 @@ extends Node
 ## road (PIX-322), then the villager beside the hero (a keeper's counter, a
 ## stall, the bank, or a talk; a piece of the post for them first). What the
 ## hero steps on is picked up (ground treasure, patches), and the prompt
-## floats over whatever E would meet. The screens it opens, and the prompt,
-## stand on the world as before.
+## floats over whatever E would meet, read off E's own list (takes, PIX-692).
+## The screens it opens, and the prompt, stand on the world as before.
 
 ## How far the prompt's foot stands over what it's for (PIX-338): the bob
 ## takes a pixel of it at most, so it never touches.
 const PROMPT_CLEAR := 2.0
+## What E takes (takes) that waits for morning on the Night of Ash, the
+## rebuilding not begun or spoken of (PIX-510): E says so, and no cap is worn.
+const LATER: Array[StringName] = [&"house_door", &"project_board", &"bounty_board", &"ledger"]
 
 var world: World
 ## A bucket of the well's water in hand, on the Night of Ash (PIX-197).
@@ -75,118 +78,86 @@ func facing_cell() -> Vector2i:
 	return world.player_cell + Vector2i(world.player.facing)
 
 
-## E in the web's INTERACT order: a faced chest, the house door, the house's
-## fixtures, then the villager beside the hero (turning to face them).
+## E in the web's INTERACT order: the water beside the hero on a night of
+## fires, what the hero faces (takes, the list the cap reads too), what a
+## feature put there, then the villager beside the hero (turning to face them).
 func interact() -> void:
 	var faced := facing_cell()
 	var water := _water_beside()
 	if not water.is_empty():
 		_carry_water(water)
 		return
-	# The Night of Bells' lanterns (PIX-253 step 9; its well and roofs are
-	# the water above).
-	if world.night.interact(faced):
-		return
-	var chest := _chest_at(faced)
-	if not chest.is_empty() and chest["look"] == "chest" and not GameState.spoils.is_opened(chest):
-		open_chest(chest)
-		return
-	# A find on the ground is taken by E too, faced (PIX-604: Odile's letter
-	# was only taken by stepping on its one cell; sixty E's along the wood's
-	# edge never found it).
-	if not chest.is_empty() and not GameState.spoils.is_opened(chest):
-		_collect_ground_treasure(faced)
-		return
-	# A letter's answer that waits where it was written (PIX-255: Captain
-	# Hale's order book, on his table).
-	var reading := Letters.reading_at(world.map.id, faced)
-	if not reading.is_empty():
-		read(reading)
-		return
-	# What a region dungeon's set piece says, faced (PIX-255: the wreck).
-	if world.map.notes.has(faced):
-		world.messages.flash(String(world.map.notes[faced]))
-		return
-	if world.map.id == "town" and faced == Town.house_door():
-		if _not_tonight():
-			pass
-		elif Town.ashes_tent(Town.done_projects(GameState.settlement)).x >= 0:
-			world.messages.flash("Only cinders where the house stood. The board on the square can change that.")
-		elif GameState.household.owns_house():
-			world.enter_house()
-		elif GameState.pack.gold >= Town.deed_cost() and not _asked_twice("deed"):
-			# A big buy asks first (PIX-179).
-			world.messages.flash(Controls.say(Text.t("The deed costs %d gold. Press {key:interact} again to sign it.") % Town.deed_cost()))
-		else:
-			world.messages.flash(GameState.household.buy_house())
-		return
-	if world.map.id == "town_house" and _house_interact(faced):
-		return
-	# A bed at the inn: a night's sleep for coin (PIX-246), its price asked
-	# first (PIX-687: one E took the gold).
-	if world.map.id == "town_inn" and _tile_in_hand(faced) == "bed":
-		ask_night(Text.t("The bed"))
-		return
-	if _station(faced):
-		return
-	# The stairs down to the cellar (PIX-256) ask whether to go.
 	var map: MapData = world.map
-	if Ways.goes_down(map, faced):
-		ask_down(faced)
-		return
-	# The projects board on the square opens the village's ledger (PIX-145);
-	# what it built, the town shows off as it closes (PIX-147).
-	if world.map.id == "town" and faced == Town.project_board():
-		if _not_tonight():
-			return
-		var ledger := preload("res://scripts/town_hall_screen.gd").new()
-		ledger.tree_exited.connect(world.stage.after_board)
-		world.add_child(ledger)
-		return
-	# Beside it, the bounties on the named monsters (PIX-156).
-	if world.map.id == "town" and faced == Town.bounty_board():
-		world.add_child(preload("res://scripts/bounty_screen.gd").new())
-		return
-	# The ledgers lying open on their tables (PIX-338): the village's in the
-	# hall opens as the mayor's word does, Mirelle's her bank.
-	var ledger_kind := _ledger_at(faced)
-	if ledger_kind != "" and _not_tonight():
-		return
-	match ledger_kind:
-		"hall":
-			world.add_child(preload("res://scripts/town_hall_screen.gd").new())
-			return
-		"bank":
-			world.add_child(preload("res://scripts/bank_screen.gd").new())
-			world.hud.hint("bank")
-			return
-	# And past that, once Maren's first letter is delivered, the post box
-	# (PIX-320): E takes the day's post.
-	if world.map.id == Post.box_map() and faced == Post.box_cell() and GameState.posting.is_open():
-		take_post()
-		return
-	# On a post road (PIX-322): a waystation's post box holds the same day's
-	# post, its bench mends, and a signpost says its name.
-	if Routes.station_with("box", world.map.id, faced, GameState.settlement) != "" and GameState.posting.is_open():
-		take_post()
-		return
-	if Routes.station_with("bench", world.map.id, faced, GameState.settlement) != "":
-		Sound.play("bench_rest")
-		world.messages.flash(GameState.upkeep.rest_on_bench())
-		return
-	var signpost := Routes.signpost_at(world.map.id, faced, GameState.post)
-	if signpost != "":
-		world.messages.flash("%s. %s." % [Routes.fork_name(signpost, GameState.post), Routes.fork_about(signpost, GameState.post)])
-		return
-	# A gate the story keeps shut says again what opens it (PIX-254).
-	var gate := _gate_at(faced)
-	if not gate.is_empty():
-		_say_gate(gate)
-		return
-	# A wild patch faced is picked as one walked onto is (PIX-592: a newcomer
-	# pressed E six times at the reed the arrow led to).
-	if _patch_ready(faced):
-		_gather_at(faced, WorldFx.OVER_THING)
+	var kind := takes(faced)
+	match kind:
+		&"lantern":
+			world.night.interact(faced)
+		&"chest":
+			open_chest(_chest_at(faced))
+		&"find":
+			_collect_ground_treasure(faced)
+		&"reading":
+			read(Letters.reading_at(map.id, faced))
+		&"note":
+			world.messages.flash(String(map.notes[faced]))
+		&"house_door":
+			if _not_tonight():
+				pass
+			elif Town.ashes_tent(Town.done_projects(GameState.settlement)).x >= 0:
+				world.messages.flash("Only cinders where the house stood. The board on the square can change that.")
+			elif GameState.household.owns_house():
+				world.enter_house()
+			elif GameState.pack.gold >= Town.deed_cost() and not _asked_twice("deed"):
+				# A big buy asks first (PIX-179).
+				world.messages.flash(Controls.say(Text.t("The deed costs %d gold. Press {key:interact} again to sign it.") % Town.deed_cost()))
+			else:
+				world.messages.flash(GameState.household.buy_house())
+		&"fixture":
+			_house_interact(faced)
+		&"inn_bed":
+			# A night's sleep for coin (PIX-246), its price asked first (PIX-687:
+			# one E took the gold).
+			ask_night(Text.t("The bed"))
+		&"station":
+			_station(faced)
+		&"down":
+			ask_down(faced)
+		&"project_board":
+			# The village's ledger (PIX-145); what it built, the town shows off
+			# as it closes (PIX-147).
+			if not _not_tonight():
+				var ledger := preload("res://scripts/town_hall_screen.gd").new()
+				ledger.tree_exited.connect(world.stage.after_board)
+				world.add_child(ledger)
+		&"bounty_board":
+			# The bounties on the named monsters (PIX-156); they wait for
+			# morning on the Night of Ash, as the board beside does (PIX-692:
+			# capless that night, it opened all the same).
+			if not _not_tonight():
+				world.add_child(preload("res://scripts/bounty_screen.gd").new())
+		&"ledger":
+			# The village's in the hall opens as the mayor's word does,
+			# Mirelle's her bank.
+			if _not_tonight():
+				pass
+			elif _ledger_at(faced) == "hall":
+				world.add_child(preload("res://scripts/town_hall_screen.gd").new())
+			else:
+				world.add_child(preload("res://scripts/bank_screen.gd").new())
+				world.hud.hint("bank")
+		&"post_box":
+			take_post()
+		&"bench":
+			Sound.play("bench_rest")
+			world.messages.flash(GameState.upkeep.rest_on_bench())
+		&"signpost":
+			var signpost := Routes.signpost_at(map.id, faced, GameState.post)
+			world.messages.flash("%s. %s." % [Routes.fork_name(signpost, GameState.post), Routes.fork_about(signpost, GameState.post)])
+		&"gate":
+			_say_gate(_gate_at(faced))
+		&"patch":
+			_gather_at(faced, WorldFx.OVER_THING)
+	if kind != &"":
 		return
 	# What a feature put on the cell (PIX-369: the lookout's spyglass), before
 	# the folk beside, as the spyglass always took E over a villager by.
@@ -232,6 +203,69 @@ func interact() -> void:
 		else:
 			talk(beside["npc"])
 		return
+
+
+## What E takes facing `cell` ahead of the folk beside, in E's order, or &""
+## for nothing of the core's: the one list E (interact) and its cap
+## (update_prompt) read, so they never part (PIX-690: facing the board, the
+## cap stood over Pip while E opened it; PIX-692: over the villager beside
+## while E entered the house, read a signpost, spoke a gate or lit a lantern).
+func takes(cell: Vector2i) -> StringName:
+	var map: MapData = world.map
+	# The Night of Bells' lanterns (PIX-253 step 9; its well and roofs are the
+	# water beside the hero, before all of this).
+	if world.night.lights(cell):
+		return &"lantern"
+	# A find on the ground is taken by E too, faced (PIX-604: Odile's letter
+	# was only taken by stepping on its one cell; sixty E's along the wood's
+	# edge never found it).
+	var chest := _chest_at(cell)
+	if not chest.is_empty() and not GameState.spoils.is_opened(chest):
+		return &"chest" if chest["look"] == "chest" else &"find"
+	# A letter's answer that waits where it was written (PIX-255: Captain
+	# Hale's order book, on his table).
+	if not Letters.reading_at(map.id, cell).is_empty():
+		return &"reading"
+	# What a region dungeon's set piece says (PIX-255: the wreck).
+	if map.notes.has(cell):
+		return &"note"
+	if map.id == "town" and cell == Town.house_door():
+		return &"house_door"
+	if map.id == "town_house" and _tile_in_hand(cell) in Household.FIXTURES:
+		return &"fixture"
+	# The house's own bed is one of its fixtures, so this is the inn's.
+	if _bed_at(cell):
+		return &"inn_bed"
+	if _station_at(cell) != "":
+		return &"station"
+	# The stairs down to the cellar (PIX-256) ask whether to go.
+	if Ways.goes_down(map, cell):
+		return &"down"
+	if map.id == "town" and cell == Town.project_board():
+		return &"project_board"
+	if map.id == "town" and cell == Town.bounty_board():
+		return &"bounty_board"
+	# The ledgers lying open on their tables (PIX-338).
+	if _ledger_at(cell) != "":
+		return &"ledger"
+	# Once Maren's first letter is delivered, the square's post box (PIX-320)
+	# and a waystation's (PIX-322) hold the day's post.
+	if ((map.id == Post.box_map() and cell == Post.box_cell()) or Routes.station_with("box", map.id, cell, GameState.settlement) != "") \
+			and GameState.posting.is_open():
+		return &"post_box"
+	# On a post road a waystation's bench mends, and a signpost says its name.
+	if Routes.station_with("bench", map.id, cell, GameState.settlement) != "":
+		return &"bench"
+	if Routes.signpost_at(map.id, cell, GameState.post) != "":
+		return &"signpost"
+	# A gate the story keeps shut says again what opens it (PIX-254).
+	if not _gate_at(cell).is_empty():
+		return &"gate"
+	# A wild patch faced is picked as one walked onto is (PIX-592: a newcomer
+	# pressed E six times at the reed the arrow led to).
+	if _patch_ready(cell):
+		return &"patch"
+	return &""
 
 
 ## The day's post out of the box on the square (PIX-320), its line said,
@@ -870,15 +904,11 @@ func _collect_ground_treasure(cell: Vector2i) -> void:
 ## The one interaction-prompt rule (interactionPrompt.ts): on the Night of
 ## Ash's fires, the well or a burning home beside the hero, over all of the
 ## well or the burning cell (PIX-460: there was none; the Night of Bells'
-## embers likewise, PIX-464); then, as E takes them ahead of the folk
-## (PIX-690), a faced unopened chest or a find lying there
-## (PIX-604), a station (PIX-234), the
-## water from a fishing spot, a bed or the stairs down (PIX-256), a
-## letter's answer on its table, a ledger on its desk (PIX-338), a
-## waystation's bench or post box (PIX-322) or the square's, its boards, a
-## wild patch ready to pick (PIX-592), what a feature put there
-## (Feature.prompt_at, PIX-369); then a villager beside the hero; the
-## prompt floats over them.
+## embers likewise, PIX-464); then what E takes faced, off E's own list
+## (takes: PIX-690, the board's cap stood over Pip; PIX-692, the house door's,
+## a signpost's, a gate's and a lantern's over the villager beside), what a
+## feature put there (Feature.prompt_at, PIX-369), and only then a villager
+## beside the hero, whom E reaches last; the prompt floats over them.
 func update_prompt() -> void:
 	var water := _water_beside()
 	# The well with the bucket full has no more to give (PIX-505: its prompt stayed).
@@ -886,10 +916,12 @@ func update_prompt() -> void:
 		_prompt_on(null)
 		_show_prompt(_pixels(_well_cells() if water["ruin"] < 0 else Rect2i(water["cell"], Vector2i.ONE)), water["cell"], water["ruin"] < 0)
 		return
-	# What E meets faced first, as E takes it before the folk beside (PIX-690:
-	# facing the board, the cap stood over Pip at the hero's side).
-	var target := _prompt_target(facing_cell())
-	var beside: Dictionary = {} if target.has_area() else world.folk.beside()
+	var faced := facing_cell()
+	var kind := takes(faced)
+	var target := _prompt_target(faced, kind)
+	# Something E takes wearing no cap (a board on the Night of Ash) still
+	# keeps E off the folk: no cap at all then.
+	var beside: Dictionary = {} if kind != &"" or target.has_area() else world.folk.beside()
 	_prompt_on(beside.get("who"))
 	if not beside.is_empty():
 		# By the one standing there, not their cell (folk_spot).
@@ -903,58 +935,59 @@ func update_prompt() -> void:
 		(beside["who"] as Npc).prompted = prompt_label.visible
 		return
 	if target.has_area():
-		_show_prompt(target, facing_cell())
+		_show_prompt(target, faced)
 	else:
 		prompt_label.visible = false
 
 
-## What E meets facing `cell`, as the pixels it's drawn in, for the prompt
-## to stand over (PIX-338: it sat on Hale's order book); an empty rect for
-## nothing. A letter's answer is the book drawn on its table (else all it's
-## read from: a wall's tally marks), a ledger its desk (and Mirelle at the
-## head of hers: the prompt over her, as when she's spoken to); anything
-## else its cell, with the furniture over the cells above it (a forge's
-## chimney, a bed's head) and what's drawn taller than its cell (a
-## waystation's post box, its bench).
-func _prompt_target(cell: Vector2i) -> Rect2:
+## What E meets facing `cell`, `kind` of it (takes), as the pixels it's
+## drawn in, for the prompt to stand over (PIX-338: it sat on Hale's order
+## book); an empty rect for nothing, or for what waits for morning on the
+## Night of Ash (LATER). A letter's answer is the book drawn on its table
+## (else all it's read from: a wall's tally marks), a ledger its desk (and
+## Mirelle at the head of hers: the prompt over her, as when she's spoken
+## to), a lantern its post and flame (by its cell, faced from above, the cap
+## hung 8 px under the post's foot); anything else its cell, with the furniture
+## over the cells above it (a forge's chimney, a bed's head) and what's drawn
+## taller than its cell (a post box, a waystation's bench, a signpost). With
+## none of the core's, what a feature put there.
+func _prompt_target(cell: Vector2i, kind: StringName) -> Rect2:
 	var map: MapData = world.map
-	var reading := Letters.reading_at(map.id, cell)
-	if not reading.is_empty():
-		var book: Rect2 = world.view.drawn_in(Letters.reading_rect(reading))
-		return book if book.has_area() else _pixels(Letters.reading_rect(reading))
-	var ledger := _ledger_at(cell)
-	if ledger != "":
-		var desk: Rect2i = _ledgers()[ledger]
-		return _pixels(desk.grow_side(SIDE_TOP, 1) if ledger == "bank" else desk)
-	var chest := _chest_at(cell)
-	# A waystation's post box, or the square's once the Post has opened.
-	var box := Routes.station_with("box", map.id, cell, GameState.settlement) != "" \
-			or (map.id == Post.box_map() and cell == Post.box_cell() and GameState.posting.is_open())
-	var bench := Routes.station_with("bench", map.id, cell, GameState.settlement) != ""
-	# The square's two boards (PIX-690: with none, the cap went to the folk beside),
-	# but not on the Night of Ash, when the rebuilding isn't spoken of (PIX-510).
-	var board: bool = map.id == "town" and cell in [Town.project_board(), Town.bounty_board()] \
-			and GameState.progression.prologue == Prologue.DONE
-	var show: bool = (not chest.is_empty() and not GameState.spoils.is_opened(chest)) \
-			or fishing_here() or _station_at(cell) != "" or _bed_at(cell) or Ways.goes_down(map, cell) or map.notes.has(cell) or box or bench or board or _patch_ready(cell) \
-			or (map.id == "town_house" and _tile_in_hand(cell) in Household.FIXTURES)
-	if not show:
+	if kind == &"":
 		for feature in Features.all():
 			var target: Variant = feature.prompt_at(world, cell)
 			if target != null:
 				return target
 		return Rect2()
+	if kind in LATER and GameState.progression.prologue != Prologue.DONE:
+		return Rect2()
+	if kind == &"reading":
+		var reading := Letters.reading_at(map.id, cell)
+		var book: Rect2 = world.view.drawn_in(Letters.reading_rect(reading))
+		return book if book.has_area() else _pixels(Letters.reading_rect(reading))
+	if kind == &"ledger":
+		var ledger := _ledger_at(cell)
+		var desk: Rect2i = _ledgers()[ledger]
+		return _pixels(desk.grow_side(SIDE_TOP, 1) if ledger == "bank" else desk)
+	if kind == &"lantern":
+		return Rect2(MapView.center(cell) + Night.LANTERN_DRAWN.position, Night.LANTERN_DRAWN.size)
 	var top := cell
 	var over: Dictionary = world.view.buildings.get("over", {})
 	while (over.has(top) or over.has(top + Vector2i.UP)) and _tile_in_hand(top + Vector2i.UP) == _tile_in_hand(cell):
 		top += Vector2i.UP
-	var rise := 0.0
-	if box:
-		rise = HamletArt.size("post_box_full").y - MapView.TILE
-	elif bench:
-		rise = RouteArt.size("bench").y - MapView.TILE
-	var rect := _pixels(Rect2i(top, Vector2i(1, cell.y - top.y + 1)))
-	return rect.grow_side(SIDE_TOP, maxf(rise, 0.0))
+	var rise: float = {
+		&"post_box": HamletArt.size("post_box_full").y - MapView.TILE,
+		&"bench": RouteArt.size("bench").y - MapView.TILE,
+		&"signpost": RouteArt.size("signpost").y - MapView.TILE,
+	}.get(kind, 0.0)
+	var rect := _pixels(Rect2i(top, Vector2i(1, cell.y - top.y + 1))).grow_side(SIDE_TOP, maxf(rise, 0.0))
+	# A sign hung over the door (the house's, PIX-692: the cap stood on its
+	# key): all of it, so the cap clears it, over it or beside it.
+	for hung: Dictionary in world.view.door_signs:
+		if hung["door"] == cell and hung["node"] != null:
+			var side := (ShopSign.WIDE - MapView.TILE) / 2.0
+			return rect.grow_individual(side, ShopSign.HIGH, side, 0.0)
+	return rect
 
 
 ## Where the prompt `size` big stands so it never hides what it's for
@@ -1022,9 +1055,12 @@ func _show_prompt(target: Rect2, cell: Vector2i, well := false) -> void:
 	_fresh_key()
 	var below: bool = cell.y > world.player_cell.y
 	var spot := well_spot(target, cell, prompt_label.size, below) if well else prompt_spot(target, cell, prompt_label.size, below)
-	# Under the target, at a map's south edge, is under the HUD's words.
-	if below and world.hud != null and under_words(spot, prompt_label.size, world.hud.words_top_in_world()):
-		spot = side_spot(target, prompt_label.size)
+	# Under the target, at a map's south edge, is under the HUD's words; over
+	# it, behind a door's plate (PIX-692: a signpost's hid it whole, and over
+	# its sign the house door's would). At its side then, away from a villager
+	# at the hero's right.
+	if world.hud != null and (under_words(spot, prompt_label.size, world.hud.words_top_in_world()) if below else world.hud.behind_plate(Rect2(spot, prompt_label.size))):
+		spot = side_spot(target, prompt_label.size, world.folk.beside().get("side") == Vector2i.RIGHT)
 	_show_at(spot)
 
 
@@ -1038,9 +1074,11 @@ static func under_words(spot: Vector2, size: Vector2, top: float) -> bool:
 
 
 ## Where the prompt stands then: at the side of `target`, PROMPT_CLEAR off,
-## half way up it, as it stands by a villager the hero is above (folk_spot).
-static func side_spot(target: Rect2, size: Vector2) -> Vector2:
-	return Vector2(target.end.x + PROMPT_CLEAR, target.get_center().y - size.y / 2.0).round()
+## half way up it, as it stands by a villager the hero is above (folk_spot);
+## the east side, or the `west` one (PIX-692: east, it stood on Ana's mark).
+static func side_spot(target: Rect2, size: Vector2, west := false) -> Vector2:
+	var x := target.position.x - PROMPT_CLEAR - size.x if west else target.end.x + PROMPT_CLEAR
+	return Vector2(x, target.get_center().y - size.y / 2.0).round()
 
 
 func _fresh_key() -> void:

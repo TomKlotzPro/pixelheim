@@ -32,6 +32,7 @@ shadows |  | the night's shadows on (Options: Shadows), as a player can set them
 --house-tier | <n> | the hero's house at that tier
 --day | <n> | the world's clock on the morning of day n: that day's patches (PIX-250) and weather; the report adds day= and patches=
 --hour | <hh:mm> | the world's clock at that hour of the run's day (a day runs from six to six: 05:30 is its last half hour), set before the first map: its light, its mist, its lamps and windows and its folk as that hour has them, and the cell --at stands the hero on no walk that would turn the clock on (PIX-526) | hour | 121
+--folk-at | <villager@x,y> | that villager standing still on that cell of their own map all day, set before the first map (PIX-692: Ana beside the house door, Odile by a signpost, the E cap over what E takes and not over them)
 --map | <id> | boot at that map's spawn, not where the save stands
 title |  | the title over its own village (PIX-574: the City at the golden hour, the hero in hand kept aside), as a launch shows it (with --keys, its menu walked; --wait lets its evening fall) | title | 320
 --title-at | <s> | with title: the launch's entrance played (harness runs skip it) and held s seconds in, for the shot (PIX-392, PIX-574): the loading picture lifting, the name struck, the menu; past its end it has settled, and a key skips it; the report adds titlebeat=

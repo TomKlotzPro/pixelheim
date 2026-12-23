@@ -133,8 +133,6 @@ class Burning:
 	## plane, 0 off it), and where the map's cell (0, 0) lies in the plane.
 	var across := 0
 	var _origin := Vector2i.ZERO
-	## The plane's cells the snow off the snowfields may lie on (_snowed).
-	var _snow := Rect2i()
 	## The cells past the edges looked up so far: cell -> [tile, region].
 	var _across := {}
 	## The rock round each ridge between this map and another (ReachPlane
@@ -154,7 +152,6 @@ class Burning:
 		if ReachPlane.holds(map_id):
 			across = AshLand.ACROSS
 			_origin = ReachPlane.origin(map_id)
-			_snow = PunyTerrain.snow_mask()["rect"]
 			for gap: Dictionary in ReachPlane.gaps():
 				if map_id in gap["maps"]:
 					var rect: Rect2i = gap["rect"]
@@ -201,7 +198,7 @@ class Burning:
 	## snowy woods ended on it, ruled ten cells over plain snow west of
 	## Greyhold).
 	func _snowed(cell: Vector2i) -> bool:
-		return across > 0 and _snow.has_point(_origin + cell) and PunyTerrain.snows_at(_origin + cell)
+		return across > 0 and PunyTerrain.snows_at(_origin + cell)
 
 	## Rows [from, to) (the first -across, the last _size.y + across - 1):
 	## each rock cell beside open ground takes its burn, burnt when at least

@@ -1787,6 +1787,20 @@ board-cap | --map town --at 37,22 --keys w --lang en | cell=\(37, 22\) prompt=sh
 board-cap-night | --map town --prologue 3 --at 37,22 --keys w --lang en | cell=\(37, 22\) prompt=(?!shown).* | town
 # The square's post box wears its cap once the Post has opened (PIX-690).
 postbox-cap | --map town --post box --at 44,22 --keys w --lang en | cell=\(44, 22\) prompt=shown | town
+# And the bounty board beside it (PIX-692).
+bounty-cap | --map town --at 43,22 --keys w --lang en | cell=\(43, 22\) prompt=shown | town
+# PIX-692: E and its cap read one list, the faced thing before the folk beside: at the
+# house door with Ana at the hero's side the cap stands by the door, where E asks the
+# deed's price (it stood over Ana), a signpost's by the post (over it, its plate hid it),
+# and a lantern's on the Night of Bells with Maren beside likewise (test_no_accident walks
+# every target). On
+# the Night of Ash the door says only that it can wait for morning, as the boards do,
+# and wears no cap.
+door-cap | --map town --folk-at villager_ana@16,26 --at 15,26 --keys w --wait 0.3 --zoom play --lang en | cell=\(15, 26\) prompt=shown hudclash=none | town hud
+door-e | --map town --folk-at villager_ana@16,26 --at 15,26 --keys w,e --lang en | cell=\(15, 26\) open=none plate=For sale: this house\. The deed costs 1500 gold\. | town
+door-cap-night | --map town --prologue 3 --at 15,26 --keys w --lang en | cell=\(15, 26\) prompt=(?!shown).* | town story
+signpost-cap | --map overworld --routes saltmere:3 --folk-at reach_odile@47,35 --at 46,35 --keys w --wait 0.3 --zoom play --lang en | cell=\(46, 35\) prompt=shown hudclash=none | travel field hud
+lantern-cap | --map town --bells 1 --at 39,20 --keys s --wait 0.3 --zoom play --lang en | cell=\(39, 20\) prompt=shown hudclash=none | story town night hud
 # The reed errand clear of the wolves (PIX-690): on a new hero's first day the marsh grows
 # its three reeds out of sight of every camp, in its east by the gate's road (day 1's
 # second grew at 15,58, six cells from the wolves' camp), and the line leads to one.

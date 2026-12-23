@@ -27,6 +27,9 @@ extends Node
 
 ## How far a lit lantern's light reaches, in pixels.
 const LANTERN_REACH := 64.0
+## What a lantern is drawn in round its cell's middle: lantern_at's post and
+## cap, light's flame over them (E's cap stands clear of it, PIX-692).
+const LANTERN_DRAWN := Rect2(-8, -16, 16, 18)
 
 var world: World
 ## Tonight, while it runs: the lanterns lit and the roofs doused (their
@@ -649,9 +652,13 @@ func barred() -> String:
 ## water and the roofs are Interaction's water beside the hero, PIX-464).
 ## True when it did something.
 func interact(faced: Vector2i) -> bool:
-	if not running() or world.map.id != "town" or beat() != Bells.LANTERNS:
-		return false
-	return _lantern(faced)
+	return lights(faced) and _lantern(faced)
+
+
+## Whether `faced` is a lantern E lights tonight (or says is lit already):
+## what E takes first and wears its cap (Interaction.takes, PIX-692).
+func lights(faced: Vector2i) -> bool:
+	return running() and world.map.id == "town" and beat() == Bells.LANTERNS and faced in Bells.lanterns()
 
 
 ## Iva's tent on the square's edge.

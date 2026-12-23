@@ -215,6 +215,15 @@ static func before_first_map(flags: HarnessFlags) -> void:
 		var minute := int(hour[0]) * 60 + int(hour[1])
 		GameState.world.steps = Gathering.day_of(GameState.world.steps) * DayNight.DAY_CYCLE_STEPS \
 			+ fposmod(float(minute - DayNight.MORNING_MINUTE), float(DayNight.DAY_CYCLE_STEPS))
+	# `--folk-at villager_ana@16,26` (PIX-692): that villager still on that
+	# cell, so a flow has someone beside what it faces (no one stands by the
+	# house door).
+	if flags.has("--folk-at"):
+		var spec := flags.value("--folk-at")
+		var at := spec.get_slice("@", 1).split(",")
+		for npc: Dictionary in Npcs.townsfolk():
+			if npc["id"] == spec.get_slice("@", 0):
+				npc.merge({"x": int(at[0]), "y": int(at[1]), "wander": false}, true)
 	# `--seen` and `--hunted`: stories told and named monsters slain before
 	# the first map is drawn, so the gates they open stand open (PIX-254).
 	for story_id: String in flags.list("--seen"):

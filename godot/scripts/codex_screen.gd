@@ -12,11 +12,20 @@ const TABS := ["Masteries", "Bestiary"]
 ## The card, laid out as the counter's pages are (PIX-388): under the
 ## title's line, the tabs on its top edge.
 const CARD := Rect2(80, 136, 1120, 500)
-## The bestiary a page at a time (PIX-213: 32 kinds ran off the screen).
-const PAGE_ROWS := 12
+## The bestiary a page at a time (PIX-213: 32 kinds ran off the screen),
+## eleven rows (PIX-692: met far down the Kings' Deep, the tricks wrapping
+## round the longer numbers, twelve ran a French page 49 px tall).
+const PAGE_ROWS := 11
+## A Bestiary row's columns (PIX-692: TIP_ROOM repeated them as bare
+## numbers): the portrait's square, the name's and the numbers' widths, and
+## the gap between each two.
+const PORTRAIT := 28
+const NAME_WIDTH := 220
+const NUMBERS_WIDTH := 360
+const ROW_GAP := 12
 ## What a met row leaves its trick: the card's inside less the portrait, the
 ## name and the numbers, and the gaps between them.
-const TIP_ROOM := CARD.size.x - 2 * UiStyle.INSET - (28 + 220 + 360 + 3 * 12)
+const TIP_ROOM := CARD.size.x - 2 * UiStyle.INSET - (PORTRAIT + NAME_WIDTH + NUMBERS_WIDTH + 3 * ROW_GAP)
 
 var tab := 0
 var page := 0
@@ -122,12 +131,12 @@ func _bestiary() -> void:
 		var met_at := int(GameState.progression.met.get(monster_id, 0))
 		var met: bool = met_at > 0 or (GameState.progression.met.is_empty() and family != "" and mastery is Dictionary and int((mastery as Dictionary).get(family, 0)) > 0)
 		var line := HBoxContainer.new()
-		line.add_theme_constant_override("separation", 12)
-		line.custom_minimum_size = Vector2(0, 28)
+		line.add_theme_constant_override("separation", ROW_GAP)
+		line.custom_minimum_size = Vector2(0, PORTRAIT)
 		line.add_child(_portrait(monster_id, met))
 		if met:
 			var name := UiStyle.label(monster["name"], 15, UiStyle.INK)
-			name.custom_minimum_size = Vector2(220, 0)
+			name.custom_minimum_size = Vector2(NAME_WIDTH, 0)
 			line.add_child(name)
 			# Its numbers where it was met: a floor slime as strong as the floor
 			# made it; its XP what a kill pays this hero now (PIX-494).
@@ -137,14 +146,17 @@ func _bestiary() -> void:
 				Text.t("Lv %d  HP %d  ATK %d  DEF %d  %d xp") % [level, roundi(float(seen["maxHp"]) * Bestiary.health_scale(level)), seen["attack"], seen["defense"], Bestiary.xp_shown(monster_id, seen, GameState.hero.level)],
 				14, UiStyle.INK
 			)
-			numbers.custom_minimum_size = Vector2(360, 0)
+			numbers.custom_minimum_size = Vector2(NUMBERS_WIDTH, 0)
 			line.add_child(numbers)
 			# Its trick in a line, once the hero has seen it (PIX-489), where its
 			# family stood: the row has room for one, and Masteries has the families.
 			# A long one wraps in what the row leaves (PIX-690: the Goblin
-			# Digger's French pushed the card to the screen's edge).
+			# Digger's French pushed the card to the screen's edge), less what
+			# the numbers of a kind met deep down take past their column
+			# (PIX-692: met at 99, the orc's French ran the card 49 px wide).
 			if monster_id in GameState.progression.tricks:
-				line.add_child(Layout.narrowed(UiStyle.label(Tricks.says(monster_id), 14, UiStyle.INK), TIP_ROOM))
+				var room := TIP_ROOM - maxf(Layout.words_width(numbers) - NUMBERS_WIDTH, 0.0)
+				line.add_child(Layout.narrowed(UiStyle.label(Tricks.says(monster_id), 14, UiStyle.INK), room))
 			else:
 				line.add_child(UiStyle.label(Bestiary.family_names()[family], 14, UiStyle.FADED))
 		else:
@@ -162,7 +174,7 @@ func _portrait(monster_id: String, met: bool) -> Control:
 	var frames := PunyArt.frames(spec)
 	var icon := TextureRect.new()
 	icon.texture = frames.get_frame_texture(PunyArt.pick(frames, "idle", "down"), 0)
-	icon.custom_minimum_size = Vector2(28, 28)
+	icon.custom_minimum_size = Vector2(PORTRAIT, PORTRAIT)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

@@ -790,11 +790,12 @@ func field_hudclash() -> String:
 			# map's edge.
 			if pair.has("hero") and not (pair.has("card") or pair.has("arrow") or pair.has("prompt")):
 				continue
-			if pair.has("prompt") and not (pair.has("hero") or pair.has("float") or pair.has("next")):
+			if pair.has("prompt") and not (pair.has("hero") or pair.has("float") or pair.has("next") or pair.has("sign")):
 				continue
 			# And a title card (PIX-689: « The Old Kings' Hoard » stood on
-			# the way out's).
-			if pair.has("sign") and not (pair.has("float") or pair.has("card")):
+			# the way out's), and the E cap (PIX-692: a signpost's stood
+			# behind its plate).
+			if pair.has("sign") and not (pair.has("float") or pair.has("card") or pair.has("prompt")):
 				continue
 			pair.sort()
 			var said := "%s/%s" % pair
