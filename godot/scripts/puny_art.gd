@@ -207,6 +207,9 @@ const BODIES := {
 	"knights_mail": "characters/Guard-Knight.png",
 	"ranger_jerkin": "characters/Archer-Ranger.png",
 	"silkweave_robe": "characters/Mage-Silk.png",
+	# Two of the open-air chests' own pieces, in sheets of Shade's no gear wore.
+	"resignation_mail": "characters/Soldier-Blue.png",
+	"nobodys_cloak": "characters/Mage-Cyan.png",
 }
 ## Gloves and boots (PIX-174): Shade's hands are the skin below the neck,
 ## his boots the two leather browns along the figure's last rows. Worn ones

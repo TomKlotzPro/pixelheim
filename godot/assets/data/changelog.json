@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "version": "0.472.0",
+      "date": "2026-12-23",
+      "codename": "Somebody's Boots",
+      "notes": [
+        "The seven chests out in the open hold pieces found nowhere else, from the Supper Sword to the Appointment Boots, each with a trick of its own, and somebody on the Reach knows whose it was: wear it or carry it when you talk to them",
+        "Odo, Hilda, Vex and Sela greet you with a word on what you did, and folk have something to say about the rain and the night"
+      ]
+    },
+    {
       "version": "0.471.0",
       "date": "2026-12-23",
       "codename": "Teeth and Claws",

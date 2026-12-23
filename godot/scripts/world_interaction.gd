@@ -192,11 +192,11 @@ func interact() -> void:
 			if beside["npc"]["id"] == "innkeeper":
 				# Her price asked as an inn bed asks it (PIX-690: the same
 				# night was bought with a second E here, a Sleep there).
-				ask_night(Text.t("Sela's tent"))
+				ask_night(Text.t("Sela's tent"), beside["npc"])
 			else:
-				_open_stall(Economy.shop_at(String(Npcs.by_id(beside["npc"]["id"], []).get("mapId", ""))))
+				_open_stall(Economy.shop_at(String(Npcs.by_id(beside["npc"]["id"], []).get("mapId", ""))), _counter_word(beside["npc"]))
 		elif GameState.trade.active_shop() != "" and not quest_word:
-			_open_shop()
+			_open_shop("", _counter_word(beside["npc"]))
 		elif beside["npc"]["id"] == "settler_mirelle" and GameState.holdings.is_settled("settler_mirelle") and not quest_word:
 			world.add_child(preload("res://scripts/bank_screen.gd").new())
 			world.hud.hint("bank")
@@ -384,14 +384,16 @@ func ask_down(cell: Vector2i) -> void:
 ## gold, where the deed asks), at an inn bed or Sela's tent (PIX-690), named
 ## `where`: a question with no face, as the stairs down ask, its answers
 ## sleeping or not tonight, Esc leaving the gold where it is. Short of the
-## price, it is said and nothing asked.
-func ask_night(where: String) -> void:
+## price, it is said and nothing asked. A `keeper` there says their word of
+## the moment on the same page, over the price.
+func ask_night(where: String, keeper := {}) -> void:
 	var cost := GameState.upkeep.night_cost()
 	if GameState.pack.gold < cost:
 		_sleep_at_inn()
 		return
 	var box := preload("res://scripts/dialogue_box.gd").new()
-	box.npc = {"id": "inn_bed", "name": where, "lines": [Text.t("A night here costs %d gold.") % cost]}
+	var said := _counter_word(keeper) if not keeper.is_empty() else ""
+	box.npc = {"id": "inn_bed", "name": where, "lines": [(said + "\n" if said != "" else "") + Text.t("A night here costs %d gold.") % cost]}
 	box.choices = [Text.t("Sleep"), Text.t("Not tonight")]
 	box.on_choice = func(index: int) -> void:
 		if index == 0:
@@ -434,10 +436,12 @@ func fishing_here() -> bool:
 	return world.map.tile_at(facing_cell()) in PunyTerrain.WATERS
 
 
-## The keeper's counter, on `tab` when named (a station opens "Craft").
-func _open_shop(tab := "") -> void:
+## The keeper's counter, on `tab` when named (a station opens "Craft"), their
+## word of the moment over it when they have one (_counter_word).
+func _open_shop(tab := "", greeting := "") -> void:
 	var screen := preload("res://scripts/shop_screen.gd").new()
 	screen.start_tab = tab
+	screen.greeting = greeting
 	world.add_child(screen)
 
 
@@ -448,6 +452,38 @@ func _open_stall(shop_id: String, greeting := "") -> void:
 	screen.greeting = greeting
 	screen.tree_exited.connect(func() -> void: GameState.trade.stall_shop = "")
 	world.add_child(screen)
+
+
+## What `npc` says before their own lines, the first of: whose the piece in
+## the hero's pack was, a word on the hero's latest deed (PIX-149), the rain
+## or the night. {"line", "heard"}: `heard` marks it said, called only once
+## it is; {} for none, nor on the two nights whose lines are the story's.
+func _word_of(npc: Dictionary) -> Dictionary:
+	if GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE:
+		return {}
+	var id := String(npc["id"])
+	var piece := Npcs.known_piece(npc, GameState.pack.gear, GameState.progression.story_seen)
+	if piece != "":
+		return {"line": npc["knows"][piece], "heard": GameState.mark_seen.bind(Npcs.known_id(piece))}
+	var reaction := "" if id in GameState.deed_told else Npcs.reaction(npc, GameState.last_deed)
+	if reaction != "":
+		return {"line": reaction, "heard": GameState.deed_told.append.bind(id)}
+	var day := Gathering.day_of(GameState.world.steps)
+	var raining: bool = world.soundscape != null and (world.soundscape.raining() or world.soundscape.rain_on_roof(world.map))
+	var sky := Npcs.sky_line(npc, raining, DayNight.is_night(GameState.world.steps), day)
+	if sky != "" and int(GameState.sky_told.get(id, -1)) != day:
+		return {"line": sky, "heard": func() -> void: GameState.sky_told[id] = day}
+	return {}
+
+
+## The same over a counter, said as it opens, so it is no step before the
+## shop: "" leaves the shop its own greeting.
+func _counter_word(npc: Dictionary) -> String:
+	var word := _word_of(npc)
+	if word.is_empty():
+		return ""
+	word["heard"].call()
+	return word["line"]
 
 
 func talk(npc: Dictionary) -> void:
@@ -567,9 +603,8 @@ func talk(npc: Dictionary) -> void:
 	# The shrine's keeper (PIX-331): what to forget, asked as a question,
 	# after her word on the hero's latest deed (PIX-618: a fall, put down).
 	if npc["id"] == Skills.FORGETTER:
-		var heard := "" if npc["id"] in GameState.deed_told else Npcs.reaction(npc, GameState.last_deed)
+		var heard := _counter_word(npc)
 		if heard != "":
-			GameState.deed_told.append(String(npc["id"]))
 			npc = npc.duplicate()
 			npc["lines"] = [heard] + npc["lines"]
 		_ask_forgetting(npc, box)
@@ -602,12 +637,6 @@ func talk(npc: Dictionary) -> void:
 	if remembered != "":
 		npc = npc.duplicate()
 		npc["lines"] = [remembered] + npc["lines"]
-	# Folk talk about the hero's latest deed first (PIX-149), each once
-	# (PIX-618): then their own lines again.
-	var reaction := "" if npc["id"] in GameState.deed_told else Npcs.reaction(npc, GameState.last_deed)
-	if reaction != "":
-		npc = npc.duplicate()
-		npc["lines"] = [reaction] + npc["lines"]
 	# And about the letters going out (PIX-253: Bram's crew and the road).
 	var news := Letters.news_for(npc["id"], GameState.progression)
 	if news != "":
@@ -633,6 +662,13 @@ func talk(npc: Dictionary) -> void:
 	if market != "":
 		npc = npc.duplicate()
 		npc["lines"] = [market] + npc["lines"]
+	# Folk talk about what the hero carries, did, or the sky first, each once
+	# (PIX-149, PIX-618): then their own lines again. Before any news, as it is
+	# told once and counts as heard when the talk opens.
+	var word := _word_of(npc)
+	if not word.is_empty():
+		npc = npc.duplicate()
+		npc["lines"] = [word["line"]] + npc["lines"]
 	# The mayor has his say, then opens the projects ledger (PIX-145).
 	if npc["id"] == "mayor":
 		_once_heard(func() -> void: world.add_child(preload("res://scripts/town_hall_screen.gd").new()))
@@ -649,8 +685,8 @@ func talk(npc: Dictionary) -> void:
 		npc = npc.duplicate()
 		npc["lines"] = [handed["completed"]]
 		GameState.questing.thanked = handed["id"]
-	elif reaction != "":
-		GameState.deed_told.append(String(npc["id"]))
+	elif not word.is_empty():
+		word["heard"].call()
 	box.npc = npc
 	world.add_child(box)
 
