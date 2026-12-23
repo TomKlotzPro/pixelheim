@@ -350,7 +350,8 @@ with a lantern as far as the bytes have arrived (what the engine's
 count over their head ("38 / 64 MB"). Under the name a line of the world
 changes every few seconds; a line that hasn't moved for four seconds says
 that the first visit downloads the whole game; a failed load leaves a notice
-with a "Try again" link. The words are English or French by the browser's
+with a "Try again" link, and a second tab says the game is already open in
+another, starting by itself once that one closes. The words are English or French by the browser's
 language, from `splash.py`'s `WORDS`, written in the game's body font cut
 into pixels (the page loads nothing but itself and the picture); nothing is
 in the markup, so nothing shows in the wrong language before the title

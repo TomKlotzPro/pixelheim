@@ -116,6 +116,8 @@ WORDS = {
         "failed": "The road is out: the game didn't arrive.",
         "again": "Try again",
         "missing": "This browser is missing:",
+        "elsewhere": "Pixelheim is already open in another tab.",
+        "close": "Close that tab and the game opens here.",
     },
     "fr": {
         "tips": [
@@ -133,6 +135,8 @@ WORDS = {
         "failed": "La route est coup\u00e9e\u202f: le jeu n'est pas arriv\u00e9.",
         "again": "R\u00e9essayer",
         "missing": "Il manque \u00e0 ce navigateur\u202f:",
+        "elsewhere": "Pixelheim est d\u00e9j\u00e0 ouvert dans un autre onglet.",
+        "close": "Fermez cet onglet-l\u00e0 et le jeu s'ouvrira ici.",
     },
 }
 WINDOW_GLASS, WINDOW_CORE, WINDOW_FRAME = hexc("f2b04e"), hexc("ffe3a0"), hexc("3a2214")
