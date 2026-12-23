@@ -1269,7 +1269,7 @@ func _volley(delta: float) -> void:
 
 ## Its charge in, it marks its lane where the hero stands now (Tricks.
 ## rush_length: `past` cells beyond them, short of a wall) and aims down
-## it: its shot's first frame held (the sheet's gun levelled), glowing.
+## it: its shot drawn back and held (the sheet's gun levelled), glowing.
 func _take_aim() -> void:
 	state = "volley"
 	_rest_pose()
@@ -1279,9 +1279,7 @@ func _take_aim() -> void:
 	var tell := float(trick["tell"])
 	enemy.face(hero - at)
 	var sprite: AnimatedSprite2D = enemy.sprite
-	enemy.play("attack")
-	sprite.pause()
-	sprite.frame = 0
+	enemy.play("windup")
 	_pose = sprite.create_tween()
 	_pose.tween_property(sprite, "modulate", AIM_GLOW, tell)
 	_mark = Telegraph.mark(world, Telegraph.band(at, hero, Tricks.rush_length(world.map, at, hero, trick), float(trick["width"]) * TILE), tell, _fire)
