@@ -776,6 +776,18 @@ func test_a_big_word_keeps_its_air() -> void:
 	assert_true(beside.position.x - number.end.x >= WorldFx.SIDE_AIR or beside.end.y < number.position.y, "%s no digit of %s" % [beside, number])
 
 
+## PIX-693: LEVEL UP stood on a boss's win of three rows, one more than a
+## word steps up. The rows as they stood in boss-fall-words.
+func test_level_up_clears_a_win_of_three_rows() -> void:
+	var fx := WorldFx.new()
+	add_child_autofree(fx)
+	fx.float_text("LEVEL UP", Vector2(376, 137), Color.GOLD, true)
+	var unlifted: Rect2 = fx.shown()[0]
+	var win := Rect2(360, unlifted.end.y - 38.0, 96, 40)
+	fx.keep_clear([win])
+	assert_false(fx.shown()[0].intersects(win), "%s off the win %s" % [fx.shown()[0], win])
+
+
 ## PIX-680 review: bursting in, a big word was measured half its width west
 ## of where it is drawn (its pivot moves its origin while it grows), and
 ## kept the lift off the hero that gave it: Jory's cry stood on Odette. It

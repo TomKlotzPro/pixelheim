@@ -83,6 +83,9 @@ var _figures: Array[Rect2] = []
 ## there (PIX-340, keep_clear), this far apart, at most this far.
 const SLOT_MARGIN := 1.0
 const MOST_LIFT := 36.0
+## A big word, a row of a win further (PIX-693: LEVEL UP stood on a boss's
+## win of three rows).
+const BIG_LIFT := MOST_LIFT + GAIN_ROW
 ## A number (a blow on a foe, or the hero's own hurt or heal, PIX-576) steps
 ## up this far at most: over its own tag and
 ## no further (PIX-571: with no side free, at the view's edge under a pack's
@@ -110,7 +113,7 @@ const ASIDE_LOW := 10.0
 const NUMBER_RISE := 12.0
 ## The most anything over the world goes up from where it is: a big word's
 ## rise and the most it steps up (reach).
-const REACH := 16.0 + MOST_LIFT
+const REACH := 16.0 + BIG_LIFT
 
 
 ## The words over the world are Nunito Bold (PIX-549: Tom chose it over
@@ -141,6 +144,7 @@ func float_text(text: String, at: Vector2, color: Color, big := false, who: Node
 	label.z_index = Foes.OVER_TAGS + (1 if big else 0)
 	if big:
 		label.set_meta("big", true)
+		label.set_meta("most", BIG_LIFT)
 	# By id: a door frees its foe while the word still rises (PIX-503).
 	if who != null:
 		label.set_meta("who", who.get_instance_id())

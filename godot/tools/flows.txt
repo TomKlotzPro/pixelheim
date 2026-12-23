@@ -608,12 +608,13 @@ signet-gold | --map frostgate fight slay --foe frost_wolf --wear kings_signet --
 # roll begun 0.1 s before a bite lands is a last-instant one and its counter
 # lands, one begun 0.3 s before earns nothing. The Hollow King: a level-20
 # hero who stands and swings falls to him, one who rolls his marks wins, and
-# he sits his throne while his guards stand.
+# he sits his throne while his guards stand and strike (at the play zoom:
+# without one, a headless run's foes never see the hero, PIX-693).
 sword-chain | --level 5 fight kill --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
 roll-in-time | --level 5 --at 30,10 fight hurt kill --foe wolf --roll 0.1 --wait 0.2 | craft=finishers:\d+,counters:[1-9]\d*,slipped:[1-9]\d* fell= | combat
 roll-too-soon | --level 5 --at 30,10 fight hurt kill --foe wolf --roll 0.3 --wait 0.2 | craft=finishers:\d+,counters:0,slipped:0 | combat
 king-stood-still | --map vault_5 --level 20 fight hurt kill --foe hollow_king --wait 1 | map=town_inn fought=.* fell | dungeon combat
-king-guarded | --map vault_5 --level 20 --at 44,9 hurt --wait 6 | map=vault_5 hp=244 boss=hollow_king:idle:100% guards=3 | dungeon combat
+king-guarded | --map vault_5 --level 20 --at 44,9 hurt --wait 6 --zoom play | map=vault_5 hp=1\d\d boss=hollow_king:idle:100% guards=3 | dungeon combat
 king-fought-well | --map vault_5 --level 20 fight hurt kill --foe hollow_king --roll 0.1 --wait 1 | map=vault_5 fell=1 bossbar=none craft=finishers:[1-9]\d*,counters:[1-9]\d*,slipped:[1-9]\d* | dungeon combat
 aegis-ward | --wear aegis_of_the_ash die | map=town hp=42 | combat
 # A named monster's second act (PIX-624): struck to just over half its
@@ -873,7 +874,7 @@ jetty-head-east | --map saltmere --at 32,30 --walk d --fish land | map=saltmere 
 # arrow keeps off a dungeon floor's name, and off the hero at its first step
 # (PIX-462: hudclash counts the hero under the arrow). At the play zoom, as a
 # window has it.
-boss-fall-words | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 0.6 --zoom play | map=seacave_grotto fell=1 bossbar=none hudclash=none | dungeon combat
+boss-fall-words | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 0.6 --zoom play --lang en | map=seacave_grotto fell=1 bossbar=none hudclash=none | dungeon combat
 warden-fall-words | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.05 --wait 0.6 --zoom play | map=shafts_blackseam fell=1 bossbar=none hudclash=none | dungeon combat
 place-holds-hint | --map seacave_grotto --at 23,12 hints fight kill --foe tidecaller --foe-left 0.007 --then-walk r,r --wait 0.6 --zoom play | map=saltmere card=Saltmere hint=dodge toast= hudclash=none | dungeon travel combat
 # A fight begun under a place's card takes it down (PIX-601: « The Whispering
