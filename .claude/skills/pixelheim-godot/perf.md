@@ -311,6 +311,19 @@ Three PR runs on 2026-10-21, after PIX-350 split the windowed flows into four sh
 | `windowed (look)` | 4.6 | look book 245-249 s |
 | `pictures` | 0.5-0.6 | |
 
-The critical path is now the `godot` job's headless flows beside the slowest windowed share. 405 flows run twice per PR (headless and windowed); a new flow costs about 5 s headless and 15 s windowed on CI.
+The critical path was then the `godot` job's headless flows beside the slowest windowed share. 405 flows run twice per PR (headless and windowed); a new flow costs about 5 s headless and 15 s windowed on CI.
+
+**The headless flows in three shares (2026-12-23, 1118 flows)**, five runs before and #712's own:
+
+| | Before | After |
+|---|---|---|
+| headless flows | 23.8-40.6 min, in the `godot` job | 9.1, 9.1 and 10.5 min, a share each |
+| all the headless checks | 29.1-47.4 min (`godot`) | 11.2 min (the slowest share; `checks` 7.0) |
+| the whole run, without waiting for a runner | 29.2-47.5 min | 25.9 min (the slowest windowed share, then `pictures`) |
+| runner minutes | 183-208 | 188 |
+
+- Every third flow is within 2% of even by the flows' times in the same job, and every seventh in a window within 4% once the runners' speed is taken out (the runners differed 1.8 times: the same share took 14.7 to 26.1 min). So the split by count stays: keeping times would even out nothing.
+- The slowest windowed share is what a run waits on now.
+- GitHub runs 20 of the account's jobs at once and a pull request starts 13: beside another one, jobs wait for a runner (#712's first run took 34 min, its jobs waiting up to 10, and `godot` itself waited 5).
 
 By 2026-11-09 (514 flows, 157 runs since 10-27, PIX-445) the `godot` job took 7.8-17.9 min (its flows 6.2-14.8), each windowed share 5.5-15.3 (its flows 5.0-13.7) and the look book 4.0-9.0: the runner's kind of machine (above) moves them about twice over. The limits are backstops for a stall, never speed checks, sized from the slowest healthy runs: the `godot` job 30 min (it had 20, 2.1 over its slowest) with its flows step stopped at 22, each windowed share 25 with its flows step stopped at 20 (so the outputs are still uploaded), and a windowed flow's watchdog 300 s (`dawn`, the burning town drawn beside three other software renderers, took 70-146 s against 150). `flows.sh` prints what each slot still runs, for how long, the load and the free memory after a minute with no result printed, so a stall names itself in the log.
