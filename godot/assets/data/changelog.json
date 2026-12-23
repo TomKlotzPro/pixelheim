@@ -1,6 +1,18 @@
 {
   "releases": [
     {
+      "version": "0.473.0",
+      "date": "2026-12-23",
+      "codename": "Just in Time",
+      "notes": [
+        "The warrior's sword strikes in threes: keep swinging and the third blow is the heavy one, and every blow that lands gives a little energy back",
+        "Sword in hand, a warrior who rolls at the last instant slows the moment, and the next blow hits far harder",
+        "The Hollow King no longer falls to someone standing still: he guards himself, marks where he will strike and leaves an opening after",
+        "H, or a click of the pad's right stick, drinks the potion that suits your wounds without stopping the game, and the dock counts what is left; in a fight the next one waits a moment, from the pack too, and food takes the same time",
+        "Opening a screen in a fight no longer readies your roll and your skills, and a blow that steals life heals only what it really took"
+      ]
+    },
+    {
       "version": "0.472.0",
       "date": "2026-12-23",
       "codename": "Somebody's Boots",

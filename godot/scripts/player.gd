@@ -85,6 +85,15 @@ var scripted_dir := Vector2.ZERO  # test-harness movement override
 var sprite: AnimatedSprite2D
 ## The swing's striking frames are playing: its blow lands on what it reaches.
 var striking := false
+## What the hero drinks now (PIX-694), an item id, "" for nothing: they walk
+## slowly and can't swing, roll or cast till it is down. How long it still
+## takes, and when the next may start in a fight, on GameClock.played.
+var drinking := ""
+var _drink_left := 0.0
+var _drink_ready_at := 0.0
+var _flask: Sprite2D
+## Drinks taken so far, for the harness's report.
+var drunk := 0
 ## Poison, burn and stun on the hero (web turns run on a 1s clock).
 var ailments := Ailments.new()
 var ailment_icon: Sprite2D
@@ -198,12 +207,14 @@ func _lay_shadow() -> void:
 func _physics_process(delta: float) -> void:
 	# Before the fall's return: nightfall or a lantern bought shows at once.
 	_hold_lantern()
+	_show_counter()
 	if dead:
 		return
 	_tick_ailments(delta)
 	if dead:
 		return
 	_regen(delta)
+	_tick_drink(delta)
 	if _held_by_stun():
 		return
 	# Before the blow's check, so a roll that cuts a swing has already ended it.
@@ -229,21 +240,37 @@ func _physics_process(delta: float) -> void:
 		# during its striking frames (a shot's on the one it flew to, once).
 		if Reach.swing(art["attack"]).get("shot", false) and not hit_this_swing.is_empty():
 			return
-		for body: Node in _struck():
+		for body: Node in struck():
 			if body not in hit_this_swing:
 				hit_this_swing.append(body)
 				# A blow after a priming dodge is a sure crit, once (PIX-190).
-				var primed := GameClock.seconds() < crit_primed_until
+				var primed := GameClock.played() < crit_primed_until
+				var counter := not craft.rules.is_empty() and GameClock.played() < counter_until
 				crit_primed_until = 0.0
+				counter_until = 0.0
+				var heavy: bool = counter or blow.get("heavy", false)
+				# Once a swing, however many it lands on (PIX-693).
+				if hit_this_swing.size() == 1:
+					GameState.upkeep.gain_energy(craft.earned(blow))
+					if blow.get("heavy", false):
+						finishers += 1
+						world.hud.hint_learnt("chain")
+					if counter:
+						counters += 1
+						world.hud.hint_learnt("last_instant")
 				# The web's swing: scaling stat + weapon, crits, mastery, through armour (PIX-185).
 				var swing := Bestiary.hero_attack(
 					GameState.hero, GameState.pack, body.fighter,
 					GameState.settlement.bard_song == true, GameState.roll, GameState.holdings.song_crit(), GameState.household.home_buff("crit") + (1.0 if primed else 0.0)
 				)
 				# A slain boss's edge (PIX-232) sharpens every blow a while.
-				var dealt := roundi(swing["damage"] * GameState.spoils.damage_scale())
-				body.take_hit(dealt, global_position, HeroRules.passives(GameState.hero, GameState.pack)["attackInflict"], swing["crit"], Sound.blow_for(GameState.pack.worn_items().get("weapon", "")))
-				_steal_life(dealt)
+				var weight := float(blow.get("damage", 1.0)) * (float(craft.rules["timing"]["damage"]) if counter else 1.0)
+				var dealt := maxi(1, roundi(swing["damage"] * GameState.spoils.damage_scale() * weight))
+				var had := int(body.fighter["hp"])
+				body.take_hit(dealt, global_position, HeroRules.passives(GameState.hero, GameState.pack)["attackInflict"], swing["crit"], Sound.blow_for(GameState.pack.worn_items().get("weapon", "")), heavy)
+				# What it took, not what a guard turned aside (PIX-693: a hero who
+				# stood swinging at a raised guard healed as if every blow landed).
+				_steal_life(maxi(0, had - int(body.fighter["hp"])))
 		return
 	var input := scripted_dir
 	if input == Vector2.ZERO:
@@ -257,6 +284,8 @@ func _physics_process(delta: float) -> void:
 	# A pack past what they can carry (PIX-679), told as it takes hold.
 	var burden := Skills.load_pace(GameState.hero, GameState.pack)
 	pace *= burden
+	if drinking != "":
+		pace *= float(Bestiary.drink_rules()["pace"])
 	if (burden < 1.0) != overloaded:
 		overloaded = burden < 1.0
 		if overloaded:
@@ -293,9 +322,12 @@ func _physics_process(delta: float) -> void:
 		# spring is still playing out.
 		if _spring == null or not _spring.is_running():
 			_spring_from(Juice.SETTLE)
-		_play("idle")
+		_play("idle" if drinking == "" else "drink")
 	elif not gait.walking:
-		_play("idle")
+		if drinking == "":
+			_play("idle")
+		elif not sprite.animation.begins_with("drink"):
+			_play("drink")
 
 
 ## The step across that takes the hero, stopped walking a straight `way`,
@@ -358,7 +390,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("dodge"):
 		get_viewport().set_input_as_handled()
-		_press(_can_dodge, dodge.bind(_heading()))
+		_press(can_dodge, dodge.bind(_heading()))
+		return
+	if event.is_action_pressed("heal"):
+		get_viewport().set_input_as_handled()
+		press_heal()
 		return
 	for index in Controls.SKILL_KEYS.size():
 		if event.is_action_pressed("skill_%d" % (index + 1)):
@@ -373,10 +409,95 @@ func press_skill(index: int) -> void:
 		return
 	# The skills' turn has longer to run than a press is kept, or a stun
 	# holds the hero (its kept press would lapse only as it ends): said now.
-	if ailments.is_stunned() or (not skill_ready and _skill_ready_at - GameClock.seconds() > SKILL_KEPT_SECONDS):
+	if ailments.is_stunned() or (not skill_ready and _skill_ready_at - GameClock.played() > SKILL_KEPT_SECONDS):
 		_not_ready(index)
 		return
 	_press(_can_cast, cast.bind(index), SKILL_KEPT_SECONDS, _not_ready.bind(index))
+
+
+## The heal key or the dock's potion pressed (PIX-694): the potion that fits
+## the health missing, or the word why not.
+func press_heal() -> void:
+	if dead:
+		return
+	if GameState.upkeep.potions_left() == 0:
+		_refuse(Text.t("No potions left."), HudDock.POTION)
+	elif GameState.hero.hp >= int(GameState.hero.stats["maxHp"]):
+		_refuse(Text.t("You're already at full health."), HudDock.POTION)
+	elif not may_drink():
+		_not_ready(HudDock.POTION)
+	else:
+		press_drink()
+
+
+## `item_id` drunk (the one that fits best, unnamed) as soon as the hero's
+## hands are free.
+func press_drink(item_id := "") -> void:
+	_press(_can_drink, _drink.bind(item_id), SKILL_KEPT_SECONDS, _not_ready.bind(HudDock.POTION))
+
+
+## Whether a drink asked for now would start, but for a swing or a roll to
+## finish first.
+func may_drink() -> bool:
+	return drinking == "" and not ailments.is_stunned() and drink_wait() <= SKILL_KEPT_SECONDS
+
+
+## How long till the next drink, in seconds: only a fight makes one wait.
+func drink_wait() -> float:
+	return maxf(0.0, _drink_ready_at - GameClock.played()) if world.foes.in_fight() else 0.0
+
+
+func _can_drink() -> bool:
+	return can_act() and not attacking and drink_wait() <= 0.0
+
+
+## The flask raised: what it mends comes once it is down (_tick_drink), so a
+## hero who falls first has not spent it.
+func _drink(item_id := "") -> void:
+	drinking = item_id if item_id != "" else GameState.upkeep.best_potion()
+	if drinking == "":
+		return
+	var rules := Bestiary.drink_rules()
+	_drink_left = float(rules["seconds"])
+	_drink_ready_at = GameClock.played() + float(rules["cooldown"])
+	world.messages.withdraw(refused)
+	refused = ""
+	Sound.play("item_use")
+	_flask = Sprite2D.new()
+	_flask.texture = ItemIcons.texture(drinking)
+	_flask.position = Vector2(0, -22)
+	add_child(_flask)
+	if not GameState.settings.reduce_motion:
+		var tip := _flask.create_tween()
+		tip.tween_property(_flask, "position:y", -26.0, _drink_left * 0.3).set_ease(Tween.EASE_OUT)
+		tip.tween_property(_flask, "rotation", deg_to_rad(-120.0 if facing == Vector2.LEFT else 120.0), _drink_left * 0.4)
+
+
+## The drink going down, through a hit or a stun: neither wastes it.
+func _tick_drink(delta: float) -> void:
+	if drinking == "":
+		return
+	_drink_left -= delta
+	if _drink_left > 0.0:
+		return
+	var item_id := drinking
+	_put_flask_away()
+	var was := GameState.hero.hp
+	# Kept if they were made whole meanwhile.
+	if not GameState.upkeep.use_item(item_id)["used"]:
+		return
+	drunk += 1
+	if Catalog.item(item_id)["category"] == "potions":
+		world.hud.hint_learnt("heal")
+	world.fx.skill_flash(global_position, Color(0.5, 1.0, 0.6), true)
+	world.fx.float_number(GameState.hero.hp - was, global_position + Vector2(0, -22), Color(0.5, 1, 0.6), false, self)
+
+
+func _put_flask_away() -> void:
+	drinking = ""
+	if _flask != null:
+		_flask.queue_free()
+		_flask = null
 
 
 ## A press (PIX-439): done now if the hero can, else kept `seconds` in place
@@ -386,7 +507,7 @@ func _press(can: Callable, act: Callable, seconds := PRESS_KEPT_SECONDS, lapse :
 	_kept_can = can
 	_kept_act = act
 	_kept_lapse = lapse
-	_kept_until = GameClock.seconds() + seconds
+	_kept_until = GameClock.played() + seconds
 	_fire_kept()
 
 
@@ -395,7 +516,7 @@ func _press(can: Callable, act: Callable, seconds := PRESS_KEPT_SECONDS, lapse :
 func _fire_kept() -> void:
 	if _kept_until < 0.0:
 		return
-	if GameClock.seconds() > _kept_until:
+	if GameClock.played() > _kept_until:
 		_kept_until = -1.0
 		if _kept_lapse.is_valid():
 			_kept_lapse.call()
@@ -404,7 +525,7 @@ func _fire_kept() -> void:
 		_kept_act.call()
 
 
-## A skill's key that did nothing (PIX-484): its slot on the dock flashes
+## A skill's key, or the potion's, that did nothing (PIX-484): its slot flashes
 ## and the refusal's click is heard. No words.
 func _not_ready(index: int) -> void:
 	Sound.play("skill_refused")
@@ -419,24 +540,24 @@ func _notification(what: int) -> void:
 		_kept_until = -1.0
 
 
-## Neither down, stunned nor mid-roll: a blow must never land after a roll
+## Neither down, stunned, drinking nor mid-roll: a blow must never land after a roll
 ## has started, and a swing begun in one never ended (the roll's walk holds
 ## the sprite, so its animation never finished). Nor mid-Shadowstep: its
 ## blow is still to come.
-func _can_act() -> bool:
-	return not dead and not dodging and not stepping and not ailments.is_stunned()
+func can_act() -> bool:
+	return not dead and not dodging and not stepping and drinking == "" and not ailments.is_stunned()
 
 
 func _can_attack() -> bool:
-	return _can_act() and attack_ready and not attacking
+	return can_act() and attack_ready and not attacking
 
 
 func _can_cast() -> bool:
-	return _can_act() and skill_ready and not attacking
+	return can_act() and skill_ready and not attacking
 
 
-func _can_dodge() -> bool:
-	return _can_act() and dodge_ready and (not attacking or _past_strike())
+func can_dodge() -> bool:
+	return can_act() and dodge_ready and (not attacking or _past_strike())
 
 
 ## The swing or cast has done what it came to do: only its follow-through is
@@ -474,14 +595,23 @@ func attack() -> void:
 	attacking = true
 	hit_this_swing = []
 	velocity = Vector2.ZERO
-	_spring_from(Juice.SWING)
-	_play(art["attack"])
+	craft.rules = HeroRules.craft(GameState.hero, GameState.pack)
+	blow = craft.blow(GameClock.played())
+	if blow.is_empty():
+		_spring_from(Juice.SWING)
+	else:
+		# The one swung: the chain's step is already the next one's.
+		var nth := posmod(craft.step - 1, Juice.CHAIN.size())
+		_spring_from(Juice.CHAIN[nth][0], Juice.CHAIN[nth][1])
+	_play(art["attack"], float(blow.get("pace", 1.0)))
 	_loosed = false
 	# A staff bites on its second frame: its bolt leaves now (PIX-396).
 	if STRIKE_FRAMES.get(art["attack"], [1, 2])[0] == 1:
 		_loose()
 	Sound.play(Sound.swing_for(GameState.pack.worn_items().get("weapon", "")))
-	get_tree().create_timer(ATTACK_COOLDOWN).timeout.connect(
+	if blow.get("heavy", false):
+		Sound.play("cast_melee")
+	get_tree().create_timer(float(blow.get("cooldown", ATTACK_COOLDOWN)), false).timeout.connect(
 		func() -> void: attack_ready = true
 	)
 
@@ -489,10 +619,12 @@ func attack() -> void:
 ## a moment nothing can touch them (PIX-155), then a cooldown. Kept a moment
 ## (PIX-439), it still goes the way it was pressed if the key is up by then.
 func dodge(pressed_heading := Vector2.ZERO) -> void:
-	if not _can_dodge():
+	if not can_dodge():
 		return
 	if attacking:
 		_cut_swing()
+	craft.rules = HeroRules.craft(GameState.hero, GameState.pack)
+	craft.rolled(GameClock.played(), global_position)
 	var rules: Dictionary = Bestiary.dodge_rules()
 	var heading := _heading()
 	if heading == Vector2.ZERO:
@@ -514,18 +646,18 @@ func dodge(pressed_heading := Vector2.ZERO) -> void:
 	world.fx.dust(global_position)
 	_spring_from(Juice.TUCK)
 	_ghost()
-	get_tree().create_timer(float(rules["seconds"])).timeout.connect(func() -> void:
+	get_tree().create_timer(float(rules["seconds"]), false).timeout.connect(func() -> void:
 		dodging = false
 		_spring_from(Juice.LAND)
 	)
 	_dodge_iframes = true
-	get_tree().create_timer(float(rules["iframes"])).timeout.connect(func() -> void: _dodge_iframes = false)
+	get_tree().create_timer(float(rules["iframes"]), false).timeout.connect(func() -> void: _dodge_iframes = false)
 	# Passives ready the next roll sooner, and some make it the setup for a crit (PIX-190).
 	var passives := HeroRules.passives(GameState.hero, GameState.pack)
 	if passives["dodgeCrit"]:
-		crit_primed_until = GameClock.seconds() + PRIMED_SECONDS
+		crit_primed_until = GameClock.played() + PRIMED_SECONDS
 	var cooldown := float(rules["cooldown"]) * (1.0 - float(passives["dodgeCooldown"]))
-	get_tree().create_timer(cooldown).timeout.connect(func() -> void: dodge_ready = true)
+	get_tree().create_timer(cooldown, false).timeout.connect(func() -> void: dodge_ready = true)
 
 
 var _dodge_iframes := false
@@ -537,11 +669,55 @@ const GHOST_ALPHA := 0.4
 var _ghost_at := Vector2.ZERO
 ## A dodge that primes the next blow to crit (PIX-190's dodgeCrit): until when.
 var crit_primed_until := 0.0
+## The hero's way with the weapon in hand (PIX-693): its chain, last-instant
+## roll and energy; the blow being swung, {} for a plain one; and until when
+## the counter-blow a last-instant roll readied waits.
+var craft := SwordCraft.new()
+var blow := {}
+var counter_until := 0.0
+## For the harness's report: finishers and counter-blows landed, and rolls
+## begun at the last instant.
+var finishers := 0
+var counters := 0
+var slipped := 0
 const PRIMED_SECONDS := 2.0
 
 
 ## Until when a summon's bite guards the hero from the other summons' (PIX-421).
 var _nipped_until := 0.0
+
+
+## A foe's blow landing now, wherever the hero is: `catches(spot)` says
+## whether it strikes one standing there (PIX-693). Every blow asks it, bites,
+## marks and shots, before it looks for the hero: a roll at the last instant
+## has often carried them out of its way already. `attack` as SwordCraft.slips.
+func judge_roll(catches: Callable, attack := []) -> void:
+	if not dead and not invulnerable and craft.slips(GameClock.played(), global_position, catches, attack):
+		_slip()
+
+
+var _slipped_at := -1.0
+
+
+## A last-instant roll: the moment slows a breath (never under Reduce
+## motion), a chime, a word, and the next blow within `lasts` is a sure crit
+## and harder still, the hero rimmed in gold until it lands or lapses.
+func _slip() -> void:
+	var timing: Dictionary = craft.rules["timing"]
+	slipped += 1
+	_slipped_at = GameClock.played()
+	counter_until = _slipped_at + float(timing["lasts"])
+	crit_primed_until = maxf(crit_primed_until, counter_until)
+	world.camera_rig.hit_stop(float(timing["seconds"]), float(timing["slow"]))
+	Sound.play("ward", false, 1.3)
+	world.fx.float_text(Text.t("Just in time!"), global_position + Vector2(0, -22), UiStyle.GOLD, true, self)
+	if GameState.settings.flashes:
+		Juice.flash(sprite, Juice.KILL_FLASH_SECONDS)
+
+
+## The gold rim while a counter-blow waits.
+func _show_counter() -> void:
+	(sprite.material as ShaderMaterial).set_shader_parameter("outline", UiStyle.GOLD if GameClock.played() < counter_until and not dead else Color.TRANSPARENT)
 
 
 ## An ailment's roll on the hero (a blow's, the harness's `--ail`); true when
@@ -566,15 +742,18 @@ func afflict(infliction: Variant) -> bool:
 ## a half-second guard against the other summons' bites: they count once,
 ## like any pack's.
 func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := true) -> void:
-	if invulnerable or dead or (not grace and GameClock.seconds() < _nipped_until):
+	if invulnerable or dead or (not grace and GameClock.played() < _nipped_until):
 		return
 	if _dodge_iframes or stepping:
 		# The blow swishing past (PIX-383: it was silent).
 		Sound.play("whiff")
+		# A last-instant roll has said its own words (_slip).
+		if _slipped_at == GameClock.played():
+			return
 		world.fx.float_text(Text.t("dodged"), global_position + Vector2(0, -22), Color(0.75, 0.9, 1.0))
 		return
 	# The Aegis of the Ash takes a fight's first blow whole (PIX-376).
-	if GameState.upkeep.wards(GameClock.seconds()):
+	if GameState.upkeep.wards(GameClock.played()):
 		# Steel taking the blow: the equip's two clinks.
 		Sound.play("ward")
 		world.fx.float_text(Text.t("warded"), global_position + Vector2(0, -22), Color(1.0, 0.72, 0.45))
@@ -606,14 +785,14 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 	if not attacking and not gait.walking:
 		_play("hurt")
 	if not grace:
-		_nipped_until = GameClock.seconds() + INVULNERABLE_SECONDS
+		_nipped_until = GameClock.played() + INVULNERABLE_SECONDS
 		return
 	invulnerable = true
 	# The blink lasts as long as the grace: three blinks.
 	var tween := create_tween().set_loops(3)
 	tween.tween_property(sprite, "modulate:a", 0.3, INVULNERABLE_SECONDS / 6.0)
 	tween.tween_property(sprite, "modulate:a", 1.0, INVULNERABLE_SECONDS / 6.0)
-	get_tree().create_timer(INVULNERABLE_SECONDS).timeout.connect(
+	get_tree().create_timer(INVULNERABLE_SECONDS, false).timeout.connect(
 		func() -> void: invulnerable = false
 	)
 
@@ -707,10 +886,11 @@ func cast(index: int) -> void:
 		world.stage.prologue_did("skill")
 	GameState.training.pay_for_skill(skill)
 	skill_ready = false
-	_skill_ready_at = GameClock.seconds() + SKILL_TURN
-	get_tree().create_timer(SKILL_TURN).timeout.connect(func() -> void: skill_ready = true)
+	_skill_ready_at = GameClock.played() + SKILL_TURN
+	get_tree().create_timer(SKILL_TURN, false).timeout.connect(func() -> void: skill_ready = true)
 	attacking = true
 	casting = true
+	craft.drop()
 	velocity = Vector2.ZERO
 	if landing != global_position:
 		_step_to(landing, skill, targets, open)
@@ -751,8 +931,9 @@ func _unleash(skill: Dictionary, targets: Array) -> void:
 	for foe: Node in targets:
 		var damage := roundi(Bestiary.hero_skill_damage(GameState.hero, GameState.pack, skill, foe.fighter, GameState.roll) * GameState.spoils.damage_scale())
 		world.fx.skill_flash(foe.global_position, color, glow)
+		var had := int(foe.fighter["hp"])
 		foe.take_hit(damage, global_position, skill.get("inflicts"), false, Sound.impact_for(String(skill["name"])))
-		dealt += damage
+		dealt += maxi(0, had - int(foe.fighter["hp"]))
 	world.fx.skills.impacts_held = false
 	# What it dealt (or a heal restored) is the numbers over the heads: the
 	# log doesn't say it again (PIX-334).
@@ -795,7 +976,7 @@ func _step_to(spot: Vector2, skill: Dictionary, targets: Array, open: Callable) 
 	var seconds := global_position.distance_to(spot) / float(rules["speed"])
 	stepping = true
 	_dodge_iframes = true
-	get_tree().create_timer(seconds + float(rules["iframes"]) - float(rules["seconds"])).timeout.connect(func() -> void: _dodge_iframes = false)
+	get_tree().create_timer(seconds + float(rules["iframes"]) - float(rules["seconds"]), false).timeout.connect(func() -> void: _dodge_iframes = false)
 	Sound.play("dodge")
 	world.fx.dust(global_position)
 	_ghost()
@@ -823,7 +1004,7 @@ func _step_to(spot: Vector2, skill: Dictionary, targets: Array, open: Callable) 
 	step.tween_property(sprite, "modulate:a", 1.0, 0.08)
 
 
-## A cast refused: said on the plate, heard, and shown on its slot.
+## A cast or a drink refused: said on the plate, heard, and shown on its slot.
 func _refuse(text: String, index: int) -> void:
 	refused = text
 	world.messages.flash(text)
@@ -862,7 +1043,7 @@ static func _radii(foes: Array) -> Array[float]:
 
 
 ## The foes this swing lands on now, the way the hero faces (Reach.struck).
-func _struck() -> Array:
+func struck() -> Array:
 	var foes := _living_foes()
 	var hit: Array = []
 	for index in Reach.struck(global_position, facing, _spots(foes), _radii(foes), Reach.swing(art["attack"])):
@@ -923,6 +1104,8 @@ func respawn(at: Vector2) -> void:
 	dead = false
 	_shadow.visible = true
 	sprite.modulate = Color.WHITE
+	craft.drop()
+	counter_until = 0.0
 	_end_swing()
 	face(Vector2.DOWN)
 	_play("idle")
@@ -931,6 +1114,7 @@ func _die() -> void:
 	dead = true
 	_shadow.visible = false
 	_kept_until = -1.0
+	_put_flask_away()
 	Sound.play("defeat")
 	Sound.play("hero_death")
 	_end_swing()
@@ -944,6 +1128,7 @@ func _held_by_stun() -> bool:
 	if not ailments.is_stunned():
 		return false
 	_kept_until = -1.0
+	craft.drop()
 	_end_swing()
 	velocity = Vector2.ZERO
 	_play("idle")
@@ -963,6 +1148,7 @@ func _cut_swing() -> void:
 	if _spring != null:
 		_spring.kill()
 	squash = Vector2.ONE
+	sprite.skew = 0.0
 
 func _on_animation_finished() -> void:
 	if attacking:
@@ -1020,8 +1206,8 @@ func _loose() -> void:
 	if not ItemIcons.skill_fx().get("swings", {}).has(art["attack"]):
 		return
 	var frame_seconds := 1.0 / (sprite.sprite_frames.get_animation_speed(sprite.animation) * maxf(absf(sprite.get_playing_speed()), 0.01))
-	var struck := _struck()
-	var foe: Node2D = null if struck.is_empty() else struck[0]
+	var in_reach := struck()
+	var foe: Node2D = null if in_reach.is_empty() else in_reach[0]
 	var miss := global_position + facing * Reach.px(Reach.swing(art["attack"]))
 	var tint := Juice.ARCANE if art["attack"] == "staff" else Color.WHITE
 	_loosed = world.fx.skills.swing(art["attack"], global_position, foe, miss if foe == null else foe.global_position, frame_seconds, tint)
@@ -1030,7 +1216,8 @@ func _loose() -> void:
 ## The swing's arc, a breath long, in the weapon's colour.
 func _slash() -> void:
 	var trail := Sprite2D.new()
-	trail.texture = Juice.arc()
+	var heavy: bool = blow.get("heavy", false)
+	trail.texture = Juice.arc(heavy)
 	trail.material = Lights.glow()
 	var weapon := GameState.pack.gear_by_uid(String(GameState.pack.equipped.get("weapon", "")))
 	trail.modulate = Juice.slash_color(art["attack"], String(weapon.get("rarity", "")))
@@ -1039,22 +1226,30 @@ func _slash() -> void:
 	trail.z_index = Juice.SLASH_Z
 	add_child(trail)
 	var fade := trail.create_tween()
-	fade.tween_property(trail, "modulate:a", 0.0, Juice.SLASH_SECONDS)
+	# The chain's first two sweep across, one each way; the finisher's hangs.
+	if not blow.is_empty() and not heavy and not GameState.settings.reduce_motion:
+		var across := facing.orthogonal() * (Juice.SWEEP if craft.step == 1 else -Juice.SWEEP)
+		trail.position -= across
+		fade.tween_property(trail, "position", trail.position + across * 2.0, Juice.SLASH_SECONDS)
+		fade.parallel()
+	fade.tween_property(trail, "modulate:a", 0.0, Juice.SLASH_SECONDS * (1.6 if heavy else 1.0))
 	fade.tween_callback(trail.queue_free)
 
 
-## Squashes or stretches the hero to `shape` and springs back; not with
-## reduced motion.
-func _spring_from(shape: Vector2) -> void:
+## Squashes or stretches the hero to `shape`, leaning `lean` toward the way
+## they face (a chain's blow), and springs back; not with reduced motion.
+func _spring_from(shape: Vector2, lean := 0.0) -> void:
 	if GameState.settings.reduce_motion:
 		return
 	if _spring != null:
 		_spring.kill()
 	squash = shape
+	sprite.skew = lean * (-1.0 if facing == Vector2.LEFT else 1.0)
 	# On physics ticks, with the walk's frames (PIX-243) and the interpolated
 	# body (PIX-135).
 	_spring = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_spring.tween_property(self, "squash", Vector2.ONE, Juice.SPRING_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_spring.parallel().tween_property(sprite, "skew", 0.0, Juice.SPRING_SECONDS)
 
 
 ## The sprite at the squash, its feet where they stand at rest (PIX-243: a
@@ -1084,7 +1279,7 @@ func _dir_name() -> String:
 ## gait's (PIX-243); anything else played takes the hero out of it. The hero
 ## stands the way the walk left them, a diagonal too (PIX-293); a swing, a
 ## hurt or a fall turns them to the way they face.
-func _play(anim: String) -> void:
+func _play(anim: String, pace := 1.0) -> void:
 	gait.halt()
 	var way := _dir_name()
 	if anim == "idle":
@@ -1093,4 +1288,4 @@ func _play(anim: String) -> void:
 		gait.face(way)
 	var name := PunyArt.pick(sprite.sprite_frames, anim, way)
 	if sprite.animation != name or not sprite.is_playing():
-		sprite.play(name)
+		sprite.play(name, pace)

@@ -108,7 +108,7 @@ func _strike(shape: PackedVector2Array, attack: Dictionary) -> void:
 	pending -= 1
 	if not is_instance_valid(enemy) or enemy.dying:
 		return
-	if Telegraph.catches(world, shape):
+	if Telegraph.catches(world, shape, [enemy.get_instance_id(), turn]):
 		var damage := roundi(Bestiary.monster_attack_damage(enemy.fighter, GameState.hero, GameState.pack, GameState.roll) * float(attack["power"]))
 		world.player.take_hit(damage, shape[0], enemy.fighter.get("inflicts") if attack.get("inflicts", false) else null)
 		world.camera_rig.shake(5.0, 0.3)

@@ -143,7 +143,7 @@ func _open() -> void:
 	notes.add_child(reader)
 	status = Layout.wrapped(UiStyle.label("", 14, UiStyle.LAMP), LIST.x)
 	notes.add_child(status)
-	# Hurt on the first night, the pack opens on the potion its hint means
+	# Hurt on the first night, the pack opens on a potion
 	# (PIX-508: I then E took the sword in hand off mid-fight).
 	if Prologue.hurt(GameState.progression.prologue, GameState.hero.hp, int(GameState.hero.stats["maxHp"])):
 		selected = Prologue.pack_row(_rows())
@@ -678,6 +678,15 @@ func _primary() -> void:
 			status.text = "That can't be worn."
 	else:
 		var item_id: String = row["item_id"]
+		# In a fight a drink that mends takes its moment out there, on the
+		# heal key's cooldown (PIX-694): opening the pack is no quicker.
+		if world != null and world.foes.in_fight() and Upkeep.is_mending(Catalog.item(item_id)) and GameState.hero.hp < int(GameState.hero.stats["maxHp"]):
+			if world.player.may_drink():
+				close()
+				world.player.press_drink(item_id)
+			else:
+				status.text = "You can't drink again yet."
+			return
 		var used := GameState.upkeep.use_item(item_id, world.player.ailments.kinds() if world != null else [])
 		if not used["used"]:
 			# Kept, and why (PIX-472), when it would have done nothing.

@@ -13,6 +13,7 @@ const BINDABLE := {
 	"move_right": ["Move right", KEY_D],
 	"attack": ["Attack", KEY_J],
 	"dodge": ["Dodge roll", KEY_SHIFT],
+	"heal": ["Drink a potion", KEY_H],
 	"interact": ["Talk / interact", KEY_E],
 	"inventory": ["Inventory", KEY_I],
 	"map": ["World map", KEY_M],
@@ -34,10 +35,14 @@ const ALL_DEVICES := -1
 ## The pad (PIX-215): A answers and confirms, B only goes back (Godot's
 ## ui_cancel), X swings, Y opens the pack, RB rolls, LB the first skill,
 ## Back the dock's menu (the other screens, skills 4-6), Start the pause
-## menu; the D-pad walks like the stick.
+## menu; the D-pad walks like the stick. The right stick's click drinks a
+## potion (PIX-694): of the buttons left it is the one no hand has a use for
+## yet (B only ever goes back, so one press too many out of a menu would
+## drink one), and it is hard to press by accident.
 const PAD_BUTTONS := {
 	"interact": JOY_BUTTON_A, "attack": JOY_BUTTON_X, "inventory": JOY_BUTTON_Y, "menu": JOY_BUTTON_START,
 	"dodge": JOY_BUTTON_RIGHT_SHOULDER, "skill_1": JOY_BUTTON_LEFT_SHOULDER, "dock_menu": JOY_BUTTON_BACK,
+	"heal": JOY_BUTTON_RIGHT_STICK,
 	"move_up": JOY_BUTTON_DPAD_UP, "move_down": JOY_BUTTON_DPAD_DOWN,
 	"move_left": JOY_BUTTON_DPAD_LEFT, "move_right": JOY_BUTTON_DPAD_RIGHT,
 }
@@ -46,7 +51,7 @@ const PAD_TRIGGERS := {"skill_2": JOY_AXIS_TRIGGER_LEFT, "skill_3": JOY_AXIS_TRI
 ## What a keycap reads for an action while the player plays by pad.
 const PAD_NAMES := {
 	"interact": "A", "attack": "X", "inventory": "Y", "menu": "Start", "dodge": "RB",
-	"skill_1": "LB", "skill_2": "LT", "skill_3": "RT", "dock_menu": "Back",
+	"heal": "R3", "skill_1": "LB", "skill_2": "LT", "skill_3": "RT", "dock_menu": "Back",
 	"move_up": "↑", "move_down": "↓", "move_left": "←", "move_right": "→",
 	"map": "Back", "journal": "Back", "stats": "Back", "skills": "Back", "codex": "Back",
 	"skill_4": "Back", "skill_5": "Back", "skill_6": "Back",
@@ -84,9 +89,19 @@ const PAD_STICK := {
 }
 
 
-## The key an action answers to first: the player's choice or the default.
+## The key an action answers to first: the player's choice or the default,
+## or, once another action was given that default before this one was in the
+## game (PIX-694: the map on H), the key that one left, as in a swap.
 static func key_for(action: String, bindings: Dictionary) -> int:
-	return int(bindings.get(action, BINDABLE[action][1]))
+	var key := int(bindings.get(action, BINDABLE[action][1]))
+	if bindings.has(action):
+		return key
+	for _step in BINDABLE.size():
+		var holder: Variant = bindings.find_key(key)
+		if holder == null or not BINDABLE.has(holder):
+			break
+		key = BINDABLE[holder][1]
+	return key
 
 
 ## The action holding `key` that a rebinding of `action` would swap with (it

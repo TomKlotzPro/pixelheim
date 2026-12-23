@@ -165,7 +165,7 @@ func showed(foe: Node, what: String) -> void:
 ## cast): its turn from then until end_turn.
 func take_turn(foe: Node) -> bool:
 	var taken: bool = is_instance_valid(_turn) and _turn != foe and not _turn.dying and EnemyState.fighting(_turn.state)
-	if _turn != foe and not Tricks.may_dart(taken, GameClock.seconds(), _turn_free_at):
+	if _turn != foe and not Tricks.may_dart(taken, GameClock.played(), _turn_free_at):
 		return false
 	_turn = foe
 	return true
@@ -175,7 +175,7 @@ func take_turn(foe: Node) -> bool:
 func end_turn(foe: Node, gap: float) -> void:
 	if _turn == foe:
 		_turn = null
-		_turn_free_at = GameClock.seconds() + gap
+		_turn_free_at = GameClock.played() + gap
 
 
 ## The named monsters the board has posted, each in its lair on this map
@@ -596,24 +596,37 @@ func mimic_wakes(sprite: Sprite2D, chest: Dictionary) -> void:
 ## after an arrival, only close by, only where the player can see it (on
 ## screen, above the dock) and only with nothing solid between them.
 func can_notice(enemy: Node) -> bool:
-	if GameClock.seconds() - arrived_at < float(Packs.rules()["graceSeconds"]):
+	if GameClock.played() - arrived_at < float(Packs.rules()["graceSeconds"]):
 		return false
 	var at: Vector2 = enemy.global_position
 	# At its meal or asleep by its fire (PIX-252), only a hero at arm's length.
 	if (enemy.feeding or enemy.asleep) and at.distance_to(world.player.global_position) > MapView.TILE * 1.5:
+		return false
+	if guarded(enemy as Enemy):
 		return false
 	if not Packs.within_notice(at, world.player.global_position) or not world.camera_rig.in_view(at):
 		return false
 	return Packs.can_see(world.map, Vector2i((at / MapView.TILE).floor()), Vector2i((world.player.position / MapView.TILE).floor()))
 
 
+## Whether a named foe sits its throne while its guards (its `guards`, a
+## spawn's id) still stand to fight (PIX-693): the Hollow King rises once
+## they are down, or once he is struck. Guards that run hold nobody.
+func guarded(enemy: Enemy) -> bool:
+	if not enemy.named.has("guards"):
+		return false
+	return _standing().get(enemy.named["guards"], []).any(func(guard: Enemy) -> bool: return guard.state != EnemyState.FLEE)
+
+
 ## Something has seen the hero: a growl (SFX.bump), not more than once a beat.
 func on_enemy_noticed(enemy: Node) -> void:
-	var now := GameClock.seconds()
+	var now := GameClock.played()
 	if fights_like_boss(enemy):
 		boss_noticed_at = now
 	# Held while a boss makes its entrance (PIX-341: Hud.hint).
 	world.hud.hint("dodge")
+	# Then the sword's own two, a fight apart (PIX-693).
+	world.hud.hint_craft()
 	# A named monster or a boss roars (PIX-158, PIX-210); anything else bumps.
 	if fights_like_boss(enemy):
 		Sound.play("boss_sighted")
@@ -631,7 +644,7 @@ func on_enemy_noticed(enemy: Node) -> void:
 ## is no fight: the fight's clock isn't wound (the music stays the place's),
 ## no growl, no word of dodging.
 func on_enemy_frightened(_enemy: Node) -> void:
-	var now := GameClock.seconds()
+	var now := GameClock.played()
 	fled += 1
 	world.hud.hint("fright")
 	if now - frightened_at > 1.5:
@@ -754,7 +767,7 @@ func boss_hunting() -> Node:
 ## A fight is on: something has hunted the hero in the last few seconds
 ## (`linger`: the music's, or CALM_S for what waits out a fight).
 func in_fight(linger := COMBAT_LINGER_S) -> bool:
-	return GameClock.seconds() - hunted_at < linger
+	return GameClock.played() - hunted_at < linger
 
 
 ## A monster fell: the web's victory pays out, and the last of a spawn's pack
@@ -845,7 +858,7 @@ func stood_down(enemy: Node) -> void:
 	world.soundscape.hush(BOSS_HUSH_S)
 	yielding = enemy
 	var visit: MapView = world.view
-	await get_tree().create_timer(STAND_DOWN_BEAT).timeout
+	await get_tree().create_timer(STAND_DOWN_BEAT, false).timeout
 	if not is_instance_valid(enemy) or world.view != visit:
 		yielding = null
 		return

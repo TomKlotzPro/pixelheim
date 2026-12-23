@@ -5,7 +5,7 @@ extends Control
 ## in the windows' carved frame, centred, so the rest of the screen is world.
 ## Experience runs as a framed strip along its top; the hero's portrait in a
 ## slot, name, rank, health and energy in framed bars sit at its left; the
-## skills, each on its number key, in the middle; gold and the menu at its
+## skills, each on its number key, and the potions left (PIX-694) in the middle; gold and the menu at its
 ## right (PIX-388). The menu opens a panel of every screen, an icon, a name
 ## and a key each, and flags points waiting to be spent.
 
@@ -69,6 +69,13 @@ var bars := {}
 var xp_fill: ColorRect
 var xp_track: ColorRect
 var slots: Array[Dictionary] = []
+## The potion's slot, after the skills', and the place `refuse` knows it by.
+const POTION := -1
+var potion := {}
+## The potion to drink now, how many are left and what it mends (refresh),
+## and what the slot shows of them.
+var _potion_now: Array = ["", 0, 0]
+var _potion_shown: Array = []
 var menu_button: Button
 ## The Menu's key beside it, the pad's Back, shown while a pad plays (the
 ## keyboard has none: its screens each have their own, listed in it); its
@@ -89,7 +96,7 @@ var _low := false
 var _xp_share := 0.0
 var _xp_ticks: Array[ColorRect] = []
 ## When the skills' shared turn began (PIX-388: the slots' sweep), in
-## GameClock seconds; -1 while the hero may cast.
+## GameClock.played seconds; -1 while the hero may cast.
 var _turn_from := -1.0
 var _pad_shown := false
 
@@ -260,74 +267,86 @@ func _bar(key: String) -> Control:
 ## the kit's slot, brass when it can be cast, dark while it can't; its key
 ## on a dark tab over its top edge; after a cast a veil over every icon draws
 ## back up as the skills' shared turn runs out (PIX-388). A click casts it
-## too. A skill with no icon shows its initials.
+## too. A skill with no icon shows its initials. After them, the potion's.
 func _skills() -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 4)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	for index in Controls.SKILL_KEYS.size():
+		slots.append(_slot(row, func() -> void: world.player.press_skill(index)))
+		_key_tag(index)
+	# The potion the heal key drinks (PIX-694), a little apart: how many are
+	# left stands where a skill's cost does.
+	var gap := Control.new()
+	gap.custom_minimum_size.x = 4
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(gap)
+	potion = _slot(row, func() -> void: world.player.press_heal())
+	return row
+
+
+## One slot added to `row`, a click on it doing as its key does (`press`).
+func _slot(row: Control, press: Callable) -> Dictionary:
 	# How far in the icon sits: the kit's frame.
 	var inset := UiStyle.slot().content_margin_left
-	for index in Controls.SKILL_KEYS.size():
-		var slot := PanelContainer.new()
-		slot.mouse_filter = Control.MOUSE_FILTER_STOP
-		# Its tooltip is a window that samples as its owner does: crisp (PIX-384).
-		slot.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		slot.gui_input.connect(func(event: InputEvent) -> void:
-			var click := event as InputEventMouseButton
-			if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-				world.player.press_skill(index)
-		)
-		var face := Control.new()
-		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		# The icon's room: the slot grows round it in its frame (PIX-385).
-		face.custom_minimum_size = Vector2(FACE, FACE)
-		slot.add_child(face)
-		var mark := UiStyle.strong("", 16, UiStyle.INK)
-		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		mark.set_anchors_preset(Control.PRESET_FULL_RECT)
-		mark.offset_top = 6
-		face.add_child(mark)
-		var art := TextureRect.new()
-		art.custom_minimum_size = Vector2(32, 32)
-		art.size = Vector2(32, 32)
-		art.position = Vector2(2, 2)
-		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		face.add_child(art)
-		var veil := ColorRect.new()
-		veil.color = Color(UiStyle.NIGHT, 0.6)
-		veil.size = Vector2(FACE, 0)
-		veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		face.add_child(veil)
-		# The key on a dark tag over the middle of the slot's top edge, as the
-		# pack's tabs count theirs: a fixed rise from the slot's outer edge,
-		# so it sits on the frame, clear of the icon, in either look; a
-		# pad's button once a pad plays (refresh).
-		var key := UiStyle.tag(str(index + 1))
-		key.anchor_left = 0.5
-		key.anchor_right = 0.5
-		key.offset_top = -inset - TAG_RISE
-		key.offset_bottom = key.offset_top + key.custom_minimum_size.y
-		face.add_child(key)
-		# What it costs on a tag at the slot's foot corner, the key's rise
-		# below its outer edge, clear of the icon (PIX-442); a dearer number
-		# grows leftwards, inside the slot.
-		var cost := UiStyle.tag("")
-		cost.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-		cost.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-		cost.grow_vertical = Control.GROW_DIRECTION_BEGIN
-		cost.offset_left = inset
-		cost.offset_right = inset
-		cost.offset_top = inset + TAG_RISE
-		cost.offset_bottom = inset + TAG_RISE
-		face.add_child(cost)
-		row.add_child(slot)
-		slots.append({"slot": slot, "mark": mark, "art": art, "veil": veil, "key": key, "cost": cost})
-		_key_tag(index)
-	return row
+	var slot := PanelContainer.new()
+	slot.mouse_filter = Control.MOUSE_FILTER_STOP
+	# Its tooltip is a window that samples as its owner does: crisp (PIX-384).
+	slot.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	slot.gui_input.connect(func(event: InputEvent) -> void:
+		var click := event as InputEventMouseButton
+		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+			press.call()
+	)
+	var face := Control.new()
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# The icon's room: the slot grows round it in its frame (PIX-385).
+	face.custom_minimum_size = Vector2(FACE, FACE)
+	slot.add_child(face)
+	var mark := UiStyle.strong("", 16, UiStyle.INK)
+	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	mark.set_anchors_preset(Control.PRESET_FULL_RECT)
+	mark.offset_top = 6
+	face.add_child(mark)
+	var art := TextureRect.new()
+	art.custom_minimum_size = Vector2(32, 32)
+	art.size = Vector2(32, 32)
+	art.position = Vector2(2, 2)
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	face.add_child(art)
+	var veil := ColorRect.new()
+	veil.color = Color(UiStyle.NIGHT, 0.6)
+	veil.size = Vector2(FACE, 0)
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	face.add_child(veil)
+	# The key on a dark tag over the middle of the slot's top edge, as the
+	# pack's tabs count theirs: a fixed rise from the slot's outer edge,
+	# so it sits on the frame, clear of the icon, in either look; a
+	# pad's button once a pad plays (refresh).
+	var key := UiStyle.tag("")
+	key.anchor_left = 0.5
+	key.anchor_right = 0.5
+	key.offset_top = -inset - TAG_RISE
+	key.offset_bottom = key.offset_top + key.custom_minimum_size.y
+	face.add_child(key)
+	# What it costs on a tag at the slot's foot corner, the key's rise
+	# below its outer edge, clear of the icon (PIX-442); a dearer number
+	# grows leftwards, inside the slot.
+	var cost := UiStyle.tag("")
+	cost.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	cost.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	cost.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	cost.offset_left = inset
+	cost.offset_right = inset
+	cost.offset_top = inset + TAG_RISE
+	cost.offset_bottom = inset + TAG_RISE
+	face.add_child(cost)
+	row.add_child(slot)
+	return {"slot": slot, "mark": mark, "art": art, "veil": veil, "key": key, "cost": cost}
 
 
 ## A slot's key on its tag, centred over the slot: the number row's digit,
@@ -338,6 +357,10 @@ func _key_tag(index: int) -> void:
 	var shown := str(index + 1)
 	if Controls.pad:
 		shown = String(Controls.PAD_NAMES["skill_%d" % (index + 1)]) if index < PAD_SKILLS else ""
+	_tag_key(key, shown)
+
+
+func _tag_key(key: Panel, shown: String) -> void:
 	key.visible = shown != ""
 	UiStyle.tag_text(key, shown)
 	key.offset_left = -key.custom_minimum_size.x / 2.0
@@ -500,6 +523,7 @@ func _process(delta: float) -> void:
 	# What the hero put on each key (PIX-190), an empty key where there's none.
 	var skills := Skills.docked(hero).slice(0, slots.size())
 	_sweep(skills)
+	_show_potion()
 	var states := skills.map(func(skill: Dictionary) -> bool:
 		return not skill.is_empty() and Skills.cast_block(hero, skill) == "" and world.player.skill_ready
 	)
@@ -537,6 +561,29 @@ func _process(delta: float) -> void:
 			(cost.get_node("words") as Label).add_theme_color_override("font_color", BARS["hp"][1] if costs[index][1] else UiStyle.CREAM)
 
 
+## The potion the heal key would drink now, how many are left (a red 0 and
+## the slot dim with none) and the veil till the next one in a fight.
+func _show_potion() -> void:
+	var id: String = _potion_now[0]
+	var gives: int = _potion_now[2]
+	var wait: float = world.player.drink_wait()
+	var turn := float(Bestiary.drink_rules()["cooldown"])
+	(potion["veil"] as ColorRect).size.y = veil_height(FACE, turn - wait, turn)
+	var shown := _potion_now + [wait > 0.0]
+	if shown == _potion_shown:
+		return
+	_potion_shown = shown
+	var slot: PanelContainer = potion["slot"]
+	slot.add_theme_stylebox_override("panel", UiStyle.slot("ready" if id != "" and wait <= 0.0 else "spent"))
+	(potion["art"] as TextureRect).texture = ItemIcons.texture(id if id != "" else "potion_hp")
+	for piece: CanvasItem in [potion["art"], potion["key"]]:
+		piece.modulate.a = 1.0 if id != "" else 0.55
+	slot.self_modulate.a = 1.0 if id != "" else 0.55
+	slot.tooltip_text = "%s  -  %s" % [Catalog.item_name(id), Text.t("%d HP") % gives] if id != "" else Text.t("No potions left.")
+	UiStyle.tag_text(potion["cost"], str(shown[1]))
+	((potion["cost"] as Panel).get_node("words") as Label).add_theme_color_override("font_color", UiStyle.CREAM if id != "" else BARS["hp"][1])
+
+
 ## The HP bar's fill and shine now: an ailment's while one wears on the
 ## hero, else its own red.
 func hp_colors() -> Array:
@@ -547,16 +594,17 @@ func hp_colors() -> Array:
 ## A skill's key pressed for nothing (PIX-484: not ready, too dear, no foe):
 ## its slot flashes red, whole, and settles.
 func refuse(index: int) -> void:
-	if index < 0 or index >= slots.size():
+	if index < POTION or index >= slots.size():
 		return
-	var slot: Control = slots[index]["slot"]
-	var last: Tween = slots[index].get("flash")
+	var on: Dictionary = potion if index == POTION else slots[index]
+	var slot: Control = on["slot"]
+	var last: Tween = on.get("flash")
 	if last != null and last.is_valid():
 		last.kill()
 	slot.modulate = REFUSED
 	var flash := slot.create_tween()
 	flash.tween_property(slot, "modulate", Color.WHITE, REFUSED_S)
-	slots[index]["flash"] = flash
+	on["flash"] = flash
 
 
 ## The skills' shared turn after a cast (Player.SKILL_TURN): a veil over
@@ -565,8 +613,8 @@ func _sweep(skills: Array) -> void:
 	if world.player.skill_ready:
 		_turn_from = -1.0
 	elif _turn_from < 0.0:
-		_turn_from = GameClock.seconds()
-	var high := veil_height(FACE, GameClock.seconds() - _turn_from, world.player.SKILL_TURN) if _turn_from >= 0.0 else 0.0
+		_turn_from = GameClock.played()
+	var high := veil_height(FACE, GameClock.played() - _turn_from, world.player.SKILL_TURN) if _turn_from >= 0.0 else 0.0
 	for index in slots.size():
 		var veil: ColorRect = slots[index]["veil"]
 		var has: bool = index < skills.size() and not (skills[index] as Dictionary).is_empty()
@@ -675,6 +723,9 @@ func refresh() -> void:
 	_pad_shown = Controls.pad
 	for index in slots.size():
 		_key_tag(index)
+	_tag_key(potion["key"], Controls.say("{key:heal}"))
+	var drink := GameState.upkeep.best_potion()
+	_potion_now = [drink, GameState.upkeep.potions_left(), GameState.upkeep.mends(Catalog.item(drink)) if drink != "" else 0]
 	# Its room stays kept, so the dock's width (and every slot) holds when the hands change.
 	menu_key.modulate.a = 1.0 if _pad_shown else 0.0
 	# Points to spend light the menu, so they're never missed.

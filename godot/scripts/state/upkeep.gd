@@ -13,7 +13,7 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 ## their own (GameStateScript.new()), and a module reaching the autoload
 ## would change the real game's state from inside one. Signals are its too.
 var owner: GameStateScript
-## When the last blow came at the hero, warded or not (GameClock seconds):
+## When the last blow came at the hero, warded or not (GameClock.played):
 ## the Aegis of the Ash's fight starts after a calm (PIX-376).
 var _last_blow_at := -INF
 
@@ -86,10 +86,65 @@ func regen_stamina() -> int:
 	return back
 
 
+## Energy a landed blow gives back (PIX-693), up to the cap.
+func gain_energy(amount: int) -> void:
+	var back := mini(int(owner.hero.stats["maxMp"]) - owner.hero.mp, amount)
+	if back > 0:
+		owner.hero.mp += back
+		owner.mark_dirty()
+		owner.hp_changed.emit(owner.hero.hp, int(owner.hero.stats["maxHp"]))
+
+
 ## The health a potion gives back (PIX-217): its own, or a share of the
 ## hero's whole health where it has one, whichever is more.
 func hp_restore(item: Dictionary) -> int:
 	return maxi(int(item.get("restoreHp", 0)), roundi(float(item.get("restoreHpShare", 0.0)) * int(owner.hero.stats["maxHp"])))
+
+
+## What drinking or eating `item` mends now, the Healers' Hall and the
+## home's herbs counted (PIX-180).
+func mends(item: Dictionary) -> int:
+	return roundi(hp_restore(item) * _potency())
+
+
+func _potency() -> float:
+	return 1.0 + owner.holdings.commission_buff("potion") + owner.household.home_buff("potion")
+
+
+## Whether `item` is taken for its health, so waits on the drink's cooldown
+## in a fight (PIX-694): a cure mends a little too, but goes for the cure.
+static func is_mending(item: Dictionary) -> bool:
+	return item.has("restoreHp") and not item.has("cures")
+
+
+## The health potions carried, by id: what the heal key drinks.
+func _heal_potions() -> Array:
+	return owner.pack.items.keys().filter(func(id: String) -> bool:
+		var item := Catalog.item(id)
+		return int(owner.pack.items[id]) > 0 and item.get("category", "") == "potions" and is_mending(item))
+
+
+## How many the heal key can still drink.
+func potions_left() -> int:
+	return _heal_potions().reduce(func(sum: int, id: String) -> int: return sum + int(owner.pack.items[id]), 0)
+
+
+## The potion that fits the health missing (PIX-694): the smallest that fills
+## it, else the largest; between two alike the one that refills itself (the
+## Everflask), then the cheaper. "" with none.
+func best_potion() -> String:
+	var missing := int(owner.hero.stats["maxHp"]) - owner.hero.hp
+	var best := ""
+	var rank: Array = []
+	for id: String in _heal_potions():
+		var item := Catalog.item(id)
+		var gives := mends(item)
+		var fills := gives >= missing
+		var its := [0 if fills else 1, gives if fills else -gives, 0 if item.has("emptiesTo") else 1, int(item["value"])]
+		if best == "" or its < rank:
+			best = id
+			rank = its
+	return best
 
 
 ## 60 + 3 per point of strength (worn grants included) + carry passives.
@@ -179,14 +234,12 @@ func use_item(item_id: String, ailing: Array = []) -> Dictionary:
 	if item.has("emptiesTo"):
 		owner.pack.add_item(item["emptiesTo"])
 	var parts: Array[String] = []
-	# The Healers' Hall makes every potion stronger (PIX-180).
-	var potency := 1.0 + owner.holdings.commission_buff("potion") + owner.household.home_buff("potion")
 	if item.has("restoreHp"):
-		var healed := mini(int(owner.hero.stats["maxHp"]), owner.hero.hp + roundi(hp_restore(item) * potency)) - owner.hero.hp
+		var healed := mini(int(owner.hero.stats["maxHp"]), owner.hero.hp + mends(item)) - owner.hero.hp
 		owner.hero.hp += healed
 		parts.append(Text.t("%d HP") % healed)
 	if item.has("restoreMp"):
-		var restored := mini(int(owner.hero.stats["maxMp"]), owner.hero.mp + roundi(int(item["restoreMp"]) * potency)) - owner.hero.mp
+		var restored := mini(int(owner.hero.stats["maxMp"]), owner.hero.mp + roundi(int(item["restoreMp"]) * _potency())) - owner.hero.mp
 		owner.hero.mp += restored
 		parts.append("%d %s" % [restored, Skills.resource_label(owner.hero.role_id)])
 	owner.pack_changed()

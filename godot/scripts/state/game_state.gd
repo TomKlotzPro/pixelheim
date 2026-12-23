@@ -527,6 +527,12 @@ func _ask_to_keep() -> void:
 	JavaScriptBridge.eval("navigator.storage?.persist?.().catch(()=>{})")
 
 
+## Before anything in the world ticks, an autoload being first.
+func _physics_process(_delta: float) -> void:
+	if get_tree().paused:
+		GameClock.held += 1
+
+
 func _process(delta: float) -> void:
 	# Time played is the hero's in hand past the title, never a stand-in's.
 	if title_seen and not standing_in:

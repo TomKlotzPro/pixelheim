@@ -169,6 +169,9 @@ func _quick(move: Dictionary) -> Dictionary:
 	quick["tell"] = TELL
 	if quick.has("step"):
 		quick["step"] = TELL
+	# The Hollow King stands spent after each (PIX-693), a moment here.
+	if quick.has("spent"):
+		quick["spent"] = TELL
 	return quick
 
 

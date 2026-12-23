@@ -314,7 +314,7 @@ func test_the_night_of_ash_plays_its_own_track_until_the_dawn() -> void:
 		assert_eq(Sound._heard, "ashnight", "a track of its own with the bundle and without")
 		assert_true(Sound._music.playing)
 		assert_has(ears._soundscape(), "fire", "the fire is still heard")
-		world.foes.hunted_at = GameClock.seconds()
+		world.foes.hunted_at = GameClock.played()
 		ears.refresh()
 		assert_eq(Sound.track, "ashnight", "a hound on the hunt doesn't take it")
 		world.foes.hunted_at = -100.0

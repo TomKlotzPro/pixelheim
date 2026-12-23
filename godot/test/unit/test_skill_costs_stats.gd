@@ -26,9 +26,12 @@ func after_each() -> void:
 
 func _dock() -> Control:
 	var dock: Control = HudDockScript.new()
-	# The dock's frames read only the hero's hands of the world while the hero's whole.
+	# The dock's frames read only the hero's hands and whether a fight is on
+	# (the potion's wait, PIX-694) while the hero's whole.
 	dock.world = autofree(preload("res://test/bare_world.gd").new())
 	dock.world.player = Player.new()
+	dock.world.player.world = dock.world
+	dock.world.foes = Foes.new()
 	add_child_autofree(dock)
 	return dock
 
@@ -54,6 +57,21 @@ func test_a_slot_shows_its_cost_and_goes_red_when_the_hero_cant_pay() -> void:
 	assert_eq(dock.slots[0]["slot"].modulate.a, 1.0, "the slot dims its art, not the cost")
 	assert_lt(dock.slots[0]["art"].modulate.a, 1.0)
 	assert_false(dock.slots[5]["cost"].visible, "no skill on key 6, no cost")
+
+
+## PIX-694: the potion's slot, the heal key's name and how many are left.
+func test_the_dock_counts_the_potions_left() -> void:
+	_lend("mage")
+	GameState.pack.items = {"potion_hp": 2, "greater_potion": 1, "bread": 4}
+	var dock := _dock()
+	dock._process(0.0)
+	assert_eq(_words(dock.potion["key"]).text, "H")
+	assert_eq(_words(dock.potion["cost"]).text, "3", "every health potion, no bread")
+	GameState.pack.items = {}
+	dock.refresh()
+	dock._process(0.0)
+	assert_eq(_words(dock.potion["cost"]).text, "0")
+	assert_eq(_words(dock.potion["cost"]).get_theme_color("font_color"), HudDockScript.BARS["hp"][1], "red")
 
 
 func test_cant_pay_counts_the_health_a_skill_takes_too() -> void:

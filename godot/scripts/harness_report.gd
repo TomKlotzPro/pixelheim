@@ -335,6 +335,12 @@ func field_cpu() -> String:
 	return noted("cpu")
 
 
+func field_craft() -> String:
+	if HeroRules.craft(GameState.hero, GameState.pack).is_empty() or world.player == null:
+		return ""
+	return "finishers:%d,counters:%d,slipped:%d" % [world.player.finishers, world.player.counters, world.player.slipped]
+
+
 func field_creation() -> String:
 	for node in world.get_children():
 		var creation := node as CreateScreen
@@ -448,6 +454,13 @@ func field_dressed() -> String:
 		parts.append("%s%d" % [kind, counts[kind]])
 	var look := String(world.view.dressing["look"])
 	return look if parts.is_empty() else "%s:%s" % [look, ",".join(parts)]
+
+
+func field_drunk() -> String:
+	if world.player == null or world.hud.dock == null or (world.player.drunk == 0 and not flags.has("--potions")):
+		return ""
+	var slot: Dictionary = world.hud.dock.potion
+	return "%d dock %s %s" % [world.player.drunk, (slot["key"].get_node("words") as Label).text, (slot["cost"].get_node("words") as Label).text]
 
 
 func field_ending() -> String:
@@ -1429,6 +1442,14 @@ func field_tricks() -> String:
 
 func field_turns() -> String:
 	return noted("turns")
+
+
+func field_waiting() -> String:
+	var hero := world.player
+	if hero == null:
+		return ""
+	var on := {"swing": hero.attack_ready, "roll": hero.dodge_ready, "skill": hero.skill_ready, "drink": hero.drink_wait() <= 0.0}
+	return ",".join(on.keys().filter(func(what: String) -> bool: return not on[what]))
 
 
 func field_water() -> String:

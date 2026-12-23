@@ -4693,6 +4693,10 @@ msgid "Grudges and Tricks"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "H, or a click of the pad's right stick, drinks the potion that suits your wounds without stopping the game, and the dock counts what is left; in a fight the next one waits a moment, from the pack too, and food takes the same time"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "HEROES FROM BEFORE: your existing heroes skip the night and carry on where they were"
 msgstr ""
 
@@ -5054,6 +5058,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Jory's Ring Toss is three rings and one peg, and its lines fit with large reading text; the Bestiary spells every place as the map does, and quest givers no longer repeat their ask in their last line"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Just in Time"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6141,6 +6149,10 @@ msgid "Open the Stats sheet from the HUD; unspent points show as a badge"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Opening a screen in a fight no longer readies your roll and your skills, and a blow that steals life heals only what it really took"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Options in four tabs, Sound, Display, Access and Controls: left and right turn them, down or E goes into the rows"
 msgstr ""
 
@@ -7209,6 +7221,10 @@ msgid "Swap the rusty sword for Dragonbane and WATCH the swap - appearance is de
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Sword in hand, a warrior who rolls at the last instant slows the moment, and the next blow hits far harder"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Swords, axes, hammers, daggers and fists now land only on a foe right in front of you, never two cells away; the bow and the staff reach three cells, and their arrow or bolt flies to the nearest foe where you can see it"
 msgstr ""
 
@@ -7834,6 +7850,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The Hollow Captain no longer fights to the end: wear him down and read him Maren's words, and he stands down, hands you Oskar's shield and lies down to rest"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The Hollow King no longer falls to someone standing still: he guards himself, marks where he will strike and leaves an opening after"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8926,6 +8946,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The village works describe the chosen work first"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The warrior's sword strikes in threes: keep swinging and the third blow is the heavy one, and every blow that lands gives a little energy back"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -12661,11 +12685,11 @@ msgid "Home: the barrel keeps your things, the bed gives more XP."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Hurt? Open your pack ({key:inventory}) and drink a potion ({key:interact})."
+msgid "Hurt? Press {key:heal} to drink a potion."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Hurt? Open your pack from the Menu and drink a potion."
+msgid "Hurt? Tap the potion to drink it."
 msgstr ""
 
 #: assets/data/hints.json
@@ -12690,6 +12714,14 @@ msgstr ""
 
 #: assets/data/hints.json
 msgid "Press {key:journal} to open your journal."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Roll just as a blow lands: your next blow hits much harder."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Swing three times in a row: the third blow hits hardest."
 msgstr ""
 
 #: assets/data/hints.json
@@ -21517,6 +21549,10 @@ msgid "Dodge roll"
 msgstr ""
 
 #: scripts/controls.gd
+msgid "Drink a potion"
+msgstr ""
+
+#: scripts/controls.gd
 msgid "Drop"
 msgstr ""
 
@@ -21953,6 +21989,10 @@ msgid " +%d HP"
 msgstr ""
 
 #: scripts/hud_dock.gd
+msgid "%d HP"
+msgstr ""
+
+#: scripts/hud_dock.gd
 msgid "HP"
 msgstr ""
 
@@ -21962,6 +22002,10 @@ msgstr ""
 
 #: scripts/hud_dock.gd
 msgid "Map"
+msgstr ""
+
+#: scripts/hud_dock.gd
+msgid "No potions left."
 msgstr ""
 
 #: scripts/hud_dock.gd
@@ -22130,6 +22174,10 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Weapons"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "You can't drink again yet."
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -22802,6 +22850,10 @@ msgstr ""
 
 #: scripts/player.gd
 msgid "All ailments are purged!"
+msgstr ""
+
+#: scripts/player.gd
+msgid "Just in time!"
 msgstr ""
 
 #: scripts/player.gd
@@ -24466,10 +24518,6 @@ msgstr ""
 
 #: scripts/state/upkeep.gd
 msgid " Restored %s."
-msgstr ""
-
-#: scripts/state/upkeep.gd
-msgid "%d HP"
 msgstr ""
 
 #: scripts/state/upkeep.gd

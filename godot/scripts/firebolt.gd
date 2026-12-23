@@ -95,12 +95,19 @@ func _flash() -> void:
 	flash.create_tween().tween_property(flash, "modulate:a", 0.0, FLASH_S)
 
 
+## Whether it strikes a hero standing at `spot`, where it is now.
+func _strikes(spot: Vector2) -> bool:
+	return position.distance_to(spot + Vector2(0, -6)) < REACH
+
+
 func _physics_process(delta: float) -> void:
 	var step := heading * speed * delta
 	position += step
 	flown += step.length()
 	var player: Player = world.player
-	if not player.dead and position.distance_to(player.global_position + Vector2(0, -6)) < REACH:
+	# A roll out of its way at the last instant (PIX-693).
+	player.judge_roll(_strikes, [get_instance_id()])
+	if not player.dead and _strikes(player.global_position):
 		var damage := roundi(Bestiary.monster_attack_damage(caster, GameState.hero, GameState.pack, GameState.roll) * power)
 		var before: int = GameState.hero.hp
 		player.take_hit(damage, position, caster.get("inflicts"))

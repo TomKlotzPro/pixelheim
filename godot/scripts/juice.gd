@@ -28,6 +28,10 @@ const TUCK := Vector2(1.2, 0.8)
 ## many times a blow's shove that blow carries its body.
 const DROP := Vector2(1.25, 0.75)
 const FELL := 1.5
+## The chain's three blows (PIX-693), each its shape and its lean (the
+## sprite's skew, toward the way faced): wound one way, back the other, then
+## drawn up tall for the finisher, which comes down wide.
+const CHAIN: Array[Array] = [[SWING, 0.16], [Vector2(1.06, 0.94), -0.2], [Vector2(0.84, 1.18), -0.3]]
 const SPRING_SECONDS := 0.16
 ## How far below a sprite's centre its feet stand (Shade's 32px frames: a
 ## standing hero's feet end at row 23, 7 below the middle; a step reaches a
@@ -38,6 +42,8 @@ const FEET := 7.0
 ## colour by the weapon in hand (a staff's arcane, a blade's by its rarity).
 const SLASH_REACH := 13.0
 const SLASH_SECONDS := 0.14
+## How far a chain's blow carries its arc across, either side (PIX-693).
+const SWEEP := 4.0
 ## Over the fighters, under the world's words.
 const SLASH_Z := 5
 const STEEL := Color(0.86, 0.93, 1.0)
@@ -53,6 +59,8 @@ const ARCANE := Color(0.72, 0.56, 1.0)
 ## along the blow.
 const STOP := 0.045
 const CRIT_STOP := 0.06
+## A finisher's or a counter-blow's (PIX-693): five frames.
+const HEAVY_STOP := 0.078
 const KILL_STOP := 0.095
 const HEAVY := 0.15
 const HEAVY_SHAKE := 4.0
@@ -60,12 +68,12 @@ const HEAVY_SHAKE_S := 0.2
 
 
 ## How long the world holds its breath for a blow on a foe.
-static func stop_seconds(crit: bool, fell: bool, blocked := false) -> float:
+static func stop_seconds(crit: bool, fell: bool, blocked := false, heavy := false) -> float:
 	if fell:
 		return KILL_STOP
 	if blocked:
 		return 0.0
-	return CRIT_STOP if crit else STOP
+	return HEAVY_STOP if heavy else CRIT_STOP if crit else STOP
 
 
 ## The share of a foe's shove a blow gives: half turned aside, half as much
@@ -146,27 +154,31 @@ static func slash_color(attack: String, rarity: String) -> Color:
 	return STEEL
 
 
-static var _arc: Texture2D
+static var _arcs := {}
 
 
 ## A crescent of pixels sweeping across the way the hero faces (drawn facing
 ## down: the caller turns it by quarter turns, so the pixels stay square).
 ## Four pixels thick in the middle of the sweep and tapering to its tips
 ## (PIX-583: under three it was a hairline at play zoom, lost on sand).
-static func arc() -> Texture2D:
-	if _arc == null:
-		var size := Vector2i(24, 14)
+## `heavy`, the finisher's (PIX-693): half as big again and thicker, on the
+## same pixels.
+static func arc(heavy := false) -> Texture2D:
+	if not _arcs.has(heavy):
+		var size := Vector2i(36, 19) if heavy else Vector2i(24, 14)
+		var near := 14.0 if heavy else 12.0
+		var most := 6.4 if heavy else 4.2
 		var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
 		var middle := Vector2(size.x / 2.0, -4.0)
 		for y in size.y:
 			for x in size.x:
 				var reach := (Vector2(x + 0.5, y + 0.5) - middle).length()
 				# A band between two radii, thickest in the middle of the sweep.
-				var thick := 4.2 - absf(x + 0.5 - size.x / 2.0) / size.x * 7.0
-				if reach > 12.0 and reach < 12.0 + thick:
-					image.set_pixel(x, y, Color(1, 1, 1, 1.0 if reach < 12.0 + thick - 1.0 else 0.55))
-		_arc = ImageTexture.create_from_image(image)
-	return _arc
+				var thick := most - absf(x + 0.5 - size.x / 2.0) / size.x * 7.0
+				if reach > near and reach < near + thick:
+					image.set_pixel(x, y, Color(1, 1, 1, 1.0 if reach < near + thick - 1.0 else 0.55))
+		_arcs[heavy] = ImageTexture.create_from_image(image)
+	return _arcs[heavy]
 
 
 ## The quarter turn that points the arc (drawn facing down) along `facing`.
