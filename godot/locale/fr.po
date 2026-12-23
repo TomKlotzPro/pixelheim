@@ -4925,6 +4925,10 @@ msgid "In the Mirefen, the narrow tips of four pools are now marsh you can walk 
 msgstr "Dans les Marais de Fange, les pointes étroites de quatre mares sont désormais un marais où l'on peut marcher"
 
 #: assets/data/changelog.json
+msgid "In the browser the game plays in one tab at a time, so an old tab can't write over a newer hero: a second tab says so and starts once the first is closed, and the browser is asked to keep your saves"
+msgstr "Dans le navigateur, le jeu se joue dans un seul onglet à la fois : un vieil onglet ne peut plus écraser un héros plus récent. Un second onglet le dit et démarre quand le premier se ferme, et le jeu demande au navigateur de garder vos sauvegardes"
+
+#: assets/data/changelog.json
 msgid "In the browser, the game saves the moment its tab is hidden or closed, and a private window that won't keep saves says so on the title"
 msgstr "Dans le navigateur, le jeu sauvegarde dès que son onglet est masqué ou fermé, et une fenêtre privée qui ne garde pas les sauvegardes le signale sur l'écran titre"
 
@@ -5455,6 +5459,10 @@ msgstr "Les monstres jouent salement désormais : les wyvernes empoisonnent, l
 #: assets/data/changelog.json
 msgid "Monsters keep hours: after dark, night packs come out in every region under the sky, wolves and skeletons in the forest, ghosts over the marsh, shades in the Deepwood, wendigos on the Frostgate Pass, a little stronger and richer than by day"
 msgstr "Les monstres ont leurs heures : à la nuit tombée, des meutes nocturnes sortent dans chaque région à ciel ouvert, loups et squelettes dans la forêt, fantômes sur le marais, spectres dans les Bois-Profonds, wendigos au col de la Porte-Givre, un peu plus forts et plus riches que le jour"
+
+#: assets/data/changelog.json
+msgid "Monsters show their whole attack: Rimefang and the dragons no longer vanish for an instant after a bite, the goblin spearman keeps his body behind his spear, and the troll, the yeti and the demons swing their claws in full; each draws back before it strikes"
+msgstr "Les monstres montrent toute leur attaque : Crocgivre et les dragons ne disparaissent plus un instant après une morsure, le gobelin lancier garde son corps derrière sa lance, et le troll, le yéti et les démons donnent leur coup de griffes en entier ; chacun prend son élan avant de frapper"
 
 #: assets/data/changelog.json
 msgid "Moon and Foam"
@@ -7535,6 +7543,10 @@ msgstr "Parler est simple désormais : E trouve qui se tient à côté de vous
 #: assets/data/changelog.json
 msgid "Tam's Ladle, Captain Hale and Maren's lines now agree with where things were found, and the credits end: Thank you for staying."
 msgstr "La louche de Tam, le capitaine Hale et Maren s'accordent avec ce qui a été trouvé, et le générique se termine par : Merci d'avoir choisi de rester."
+
+#: assets/data/changelog.json
+msgid "Teeth and Claws"
+msgstr "Crocs et griffes"
 
 #: assets/data/changelog.json
 msgid "Ten at a Time"

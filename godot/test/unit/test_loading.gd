@@ -65,6 +65,13 @@ func test_the_web_page_is_the_games_shell() -> void:
 	assert_lt(page.find("window.pixelheimShown"), page.find("<script src=\"$GODOT_URL\">"), "alive before the engine arrives")
 
 
+func test_the_page_plays_in_one_tab_at_a_time() -> void:
+	var page := FileAccess.get_file_as_string(SHELL)
+	assert_string_contains(page, "navigator.locks.request('pixelheim'")
+	assert_string_contains(page, "if (!navigator.locks) {", "a browser without locks plays")
+	assert_eq(page.count("engine.startGame("), page.count("alone().then(() => engine.startGame("), "the game never starts without its turn")
+
+
 func test_the_pages_markup_has_no_words() -> void:
 	# What a player could read before the script has chosen their language:
 	# the body's markup, less its scripts and its tags. The page's words are

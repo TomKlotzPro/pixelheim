@@ -13,8 +13,10 @@ class_name PunyArt
 ##   wolf's fangs bite right); walk 0-5, bite 6-8, hurt 9-11.
 ## - "mini": Mini World, 16px cells (32 for dragons), rows down 0 / up 1 /
 ##   right 2 / left 3 for walking (the face, and the swing's arc, on the right
-##   in row 2), the attack rows 4 below. Some sheets are laid out apart from
-##   the rest (LAYOUTS).
+##   in row 2), the attack rows 4 below: the blow drawn back (`windup`, held
+##   while it is told), then the blow itself from its white arc on (`attack`,
+##   played as it lands). Some sheets are laid out apart from the rest
+##   (LAYOUTS).
 ## (PIX-243 found the beasts' and Mini World's sides swapped: everything that
 ## walked left or right walked backwards. Check a sheet's facing on the art.)
 ## - "strip": one row of frames, no directions (the slime).
@@ -41,7 +43,7 @@ const FAMILIES := {
 	},
 	"mini": {
 		"frame": 16, "rows": {"down": 0, "up": 1, "right": 2, "left": 3}, "attack_row_offset": 4,
-		"anims": {"idle": [0, 2, 3.0, true], "attack": [0, 3, 10.0, false]},
+		"anims": {"idle": [0, 2, 3.0, true], "windup": [0, 1, 2.5, false], "attack": [1, 3, 10.0, false]},
 	},
 	# The slime's strip: six frames of bounce, its white hit flash at 6 and 9
 	# (never in a loop, or every hop flashes white), and a splat from 9.
@@ -82,23 +84,48 @@ const WALKS := {
 }
 
 ## Mini World's dragons face left in row 2 and right in row 3, the old way
-## round (the head and its red eye lead), and their attacks follow suit.
-const _DRAGON := {"walk": [0, 1, 2, 3], "rows": {"down": 0, "up": 1, "left": 2, "right": 3}, "level": false}
+## round (the head and its red eye lead), and their attacks follow suit: two
+## frames, the head out to bite, then drawn back (its tail's tip from the
+## front a pixel over the cell).
+const _DRAGON := {
+	"walk": [0, 1, 2, 3], "rows": {"down": 0, "up": 1, "left": 2, "right": 3}, "level": false,
+	"windup": [1], "attack": [0, 1], "cells": {"down": {1: [Vector2i(1, 4), Vector2i(0, -1)]}},
+}
 ## Casters and archers swing left in their third attack row, right in the
 ## fourth (the eye and the bow lead), unlike the blades.
 const _CASTER_ATTACKS := {"down": 4, "up": 5, "left": 6, "right": 7}
 ## Sheets Shade laid out apart from their family (PIX-243), by sheet: their own
 ## walk cycle, rows and attack rows, `mirror` drawing a direction he didn't as
-## another's row flipped.
+## another's row flipped; the columns of its `windup` and `attack`, played in
+## the time its family's take; and `cells`, the attack frames drawn out of
+## their row or past their cell: by direction and column, the cell the body
+## stands in and the pixels drawn past it that way (_add).
 const LAYOUTS := {
 	# Four frames, a step at 1 and 3 between two rises.
-	"mini/Wendigo.png": {"walk": [0, 1, 2, 3]},
+	"mini/Wendigo.png": {"walk": [0, 1, 2, 3], "windup": [0, 1, 2], "attack": [3, 4, 5]},
+	"mini/Yeti.png": {"windup": [0, 1, 2], "attack": [3, 4, 5]},
+	"mini/RedDemon.png": {"windup": [0, 1, 2], "attack": [3, 4, 5]},
+	"mini/ArmouredRedDemon.png": {"windup": [0, 1, 2], "attack": [3, 4, 5]},
+	"mini/PirateGrunt.png": {"windup": [0, 1], "attack": [2, 3, 4]},
+	"mini/PirateCaptain.png": {"windup": [0, 1], "attack": [2, 3]},
+	"mini/ClubGoblin.png": {"attack": [1, 2]},
+	# Its attacks stand in columns, a direction each (down, up, right, left),
+	# three frames down each, the spear thrust out past the cell.
+	"mini/SpearGoblin.png": {
+		"attack": [1, 2],
+		"cells": {
+			"down": {0: [Vector2i(0, 4), Vector2i.ZERO], 1: [Vector2i(0, 6), Vector2i(0, 8)], 2: [Vector2i(0, 8), Vector2i(0, 8)]},
+			"up": {0: [Vector2i(1, 5), Vector2i.ZERO], 1: [Vector2i(1, 7), Vector2i(0, -8)], 2: [Vector2i(1, 9), Vector2i(0, -8)]},
+			"right": {0: [Vector2i(2, 7), Vector2i.ZERO], 1: [Vector2i(2, 8), Vector2i(8, 0)], 2: [Vector2i(2, 9), Vector2i(8, 0)]},
+			"left": {0: [Vector2i(3, 4), Vector2i.ZERO], 1: [Vector2i(3, 5), Vector2i(-8, 0)], 2: [Vector2i(3, 6), Vector2i(-8, 0)]},
+		},
+	},
 	# Side on to the right and left, then front and back.
-	"mini/Mammoth.png": {"walk": [0, 1, 2, 3], "rows": {"right": 0, "left": 1, "down": 2, "up": 3}},
+	"mini/Mammoth.png": {"walk": [0, 1, 2, 3], "rows": {"right": 0, "left": 1, "down": 2, "up": 3}, "attack": [1, 2]},
 	# Three walking rows (down, up, right) and four of attacks after them.
 	"mini/Minotaur.png": {
 		"walk": [0, 1, 2, 3], "rows": {"down": 0, "up": 1, "right": 2}, "mirror": {"left": "right"},
-		"attack_rows": {"down": 3, "up": 4, "right": 5, "left": 6},
+		"attack_rows": {"down": 3, "up": 4, "right": 5, "left": 6}, "windup": [0, 1, 2], "attack": [3, 4, 5],
 	},
 	# Stand, rise and two steps.
 	"mini/MagePurple.png": {"walk": [1, 2, 1, 3]},
@@ -109,7 +136,7 @@ const LAYOUTS := {
 	"mini/WhiteDragon.png": _DRAGON,
 	"mini/YellowDragon.png": _DRAGON,
 	"mini/Necromancer.png": {"attack_rows": _CASTER_ATTACKS},
-	"mini/BowmanRed.png": {"attack_rows": _CASTER_ATTACKS},
+	"mini/BowmanRed.png": {"attack_rows": _CASTER_ATTACKS, "attack": [1, 2]},
 	# Two takes of each swing: down 4-5, up 6-7, right 8-9, left 10-11.
 	"mini/AssasinRed.png": {"attack_rows": {"down": 4, "up": 6, "right": 8, "left": 10}},
 	# From behind, its three-quarter back (PIX-606): Shade's straight back
@@ -922,7 +949,8 @@ static func frames(spec: Dictionary) -> SpriteFrames:
 	var anims := {}
 	for anim: String in family["anims"]:
 		var def: Array = family["anims"][anim]
-		anims[anim] = [range(def[0], def[0] + def[1]), def[2], def[3]]
+		var own: Array = layout.get(anim, range(def[0], def[0] + def[1]))
+		anims[anim] = [own, float(def[2]) * own.size() / float(def[1]), def[3]]
 	var walk := walk_of(spec)
 	anims["walk"] = [walk["cycle"], walk["fps"], true]
 	var rows: Dictionary = layout.get("rows", family.get("rows", {}))
@@ -936,16 +964,17 @@ static func frames(spec: Dictionary) -> SpriteFrames:
 		for dir: String in DIRS:
 			# A sheet's own attack rows are drawn every way; its other rows
 			# borrow the mirrored side where Shade drew one.
-			var own_attack: bool = anim == "attack" and layout.has("attack_rows")
+			var attacks: bool = anim in ["windup", "attack"]
+			var own_attack: bool = attacks and layout.has("attack_rows")
 			var flipped: bool = mirror.has(dir) and not own_attack
 			var row: int = int(rows.get(mirror[dir] if flipped else dir, -1))
 			if own_attack:
 				row = int(layout["attack_rows"].get(dir, -1))
-			elif anim == "attack" and row >= 0 and family.has("attack_row_offset"):
+			elif attacks and row >= 0 and family.has("attack_row_offset"):
 				row += int(family["attack_row_offset"])
 			if row < 0 or (row + 1) * size > texture.get_height():
 				continue
-			_add(sheet, "%s_%s" % [anim, dir], _mirrored(texture) if flipped else texture, size, row, drawn, def[1], def[2], flipped)
+			_add(sheet, "%s_%s" % [anim, dir], _mirrored(texture) if flipped else texture, size, row, drawn, def[1], def[2], flipped, layout.get("cells", {}).get(dir, {}) if attacks else {})
 		# The ways between the four, where the family draws them: only the
 		# walk and the stand (a swing, a hurt, a fall face one of the four).
 		if anim in BETWEEN_ANIMS and not layout.has("rows"):
@@ -984,7 +1013,10 @@ static func _mirrored(texture: Texture2D) -> Texture2D:
 	return _flipped[texture]
 
 
-static func _add(sheet: SpriteFrames, anim: String, texture: Texture2D, size: int, row: int, columns: Array, fps: float, loop: bool, flipped := false) -> void:
+## One animation from `row`'s `columns`, or from its sheet's own `cells`
+## (LAYOUTS): a frame drawn past its cell has as much clear room on the other
+## side (the atlas's margin), so the body stays where the other frames' is.
+static func _add(sheet: SpriteFrames, anim: String, texture: Texture2D, size: int, row: int, columns: Array, fps: float, loop: bool, flipped := false, cells := {}) -> void:
 	sheet.add_animation(anim)
 	sheet.set_animation_speed(anim, fps)
 	sheet.set_animation_loop(anim, loop)
@@ -994,6 +1026,10 @@ static func _add(sheet: SpriteFrames, anim: String, texture: Texture2D, size: in
 		# A mirrored sheet holds column c at the far end.
 		var x: int = texture.get_width() - (column + 1) * size if flipped else column * size
 		atlas.region = Rect2(x, row * size, size, size)
+		if cells.has(column):
+			var past: Vector2i = cells[column][1]
+			atlas.region = Rect2(cells[column][0] * size + past.mini(0), Vector2i(size, size) + past.abs())
+			atlas.margin = Rect2(past.maxi(0), past.abs())
 		sheet.add_frame(anim, atlas)
 
 

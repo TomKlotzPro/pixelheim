@@ -93,6 +93,8 @@ var saves_made := 0
 var saved_clock := -1.0
 ## The last save didn't land (PIX-504): said once, until one does.
 var save_failed := false
+## The browser has been asked to keep the saves, this session.
+var _asked_to_keep := false
 ## Seconds played with this hero (PIX-302): counted past the title, saved
 ## whole; heroes from before v5 had none to count.
 var play_seconds := 0.0
@@ -505,9 +507,20 @@ func save_now(how := MOMENT) -> void:
 		return
 	save_failed = false
 	_saved_play = play_seconds
+	if slot != NO_SLOT and not standing_in:
+		_ask_to_keep()
 	saves_made += 1
 	saved_clock = GameClock.seconds()
 	saved.emit(how)
+
+
+## Asks the browser, once a hero is saved, never to clear the saves to make
+## room. Its answer changes nothing, and nothing is said of it.
+func _ask_to_keep() -> void:
+	if _asked_to_keep or not OS.has_feature("web"):
+		return
+	_asked_to_keep = true
+	JavaScriptBridge.eval("navigator.storage?.persist?.().catch(()=>{})")
 
 
 func _process(delta: float) -> void:

@@ -4925,6 +4925,10 @@ msgid "In the Mirefen, the narrow tips of four pools are now marsh you can walk 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In the browser the game plays in one tab at a time, so an old tab can't write over a newer hero: a second tab says so and starts once the first is closed, and the browser is asked to keep your saves"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In the browser, the game saves the moment its tab is hidden or closed, and a private window that won't keep saves says so on the title"
 msgstr ""
 
@@ -5454,6 +5458,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Monsters keep hours: after dark, night packs come out in every region under the sky, wolves and skeletons in the forest, ghosts over the marsh, shades in the Deepwood, wendigos on the Frostgate Pass, a little stronger and richer than by day"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Monsters show their whole attack: Rimefang and the dragons no longer vanish for an instant after a bite, the goblin spearman keeps his body behind his spear, and the troll, the yeti and the demons swing their claws in full; each draws back before it strikes"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7534,6 +7542,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Tam's Ladle, Captain Hale and Maren's lines now agree with where things were found, and the credits end: Thank you for staying."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Teeth and Claws"
 msgstr ""
 
 #: assets/data/changelog.json
