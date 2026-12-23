@@ -403,3 +403,14 @@ func test_a_stun_takes_a_kept_guards_rim_with_it() -> void:
 	_stun(foe)
 	assert_false(foe.guarding, "the guard drops")
 	assert_eq(rim.call(), Color.TRANSPARENT, "and its rim with it")
+
+
+func test_a_fall_takes_a_kept_guards_rim_with_it() -> void:
+	var foe := _foe() as Enemy
+	var brain := _elite_brain(foe) as EliteBrain
+	brain.keeps_guard = true
+	brain._set_guard(true)
+	foe.dying = true
+	brain._physics_process(0.016)
+	var rim: Color = (foe.sprite.material as ShaderMaterial).get_shader_parameter("outline")
+	assert_eq(rim, Color.TRANSPARENT, "no blue rim on the fallen")

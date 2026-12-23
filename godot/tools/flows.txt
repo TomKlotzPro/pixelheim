@@ -632,7 +632,9 @@ roll-in-time | --level 5 --at 30,10 fight hurt kill --foe wolf --roll 0.1 --wait
 roll-too-soon | --level 5 --at 30,10 fight hurt kill --foe wolf --roll 0.3 --wait 0.2 | craft=finishers:\d+,counters:0,slipped:0 | combat
 king-stood-still | --map vault_5 --level 20 fight hurt kill --foe hollow_king --wait 1 | map=town_inn fought=.* fell | dungeon combat
 king-guarded | --map vault_5 --level 20 --at 44,9 hurt --wait 6 --zoom play | map=vault_5 hp=1\d\d boss=hollow_king:idle:100% guards=3 | dungeon combat
-king-fought-well | --map vault_5 --level 20 fight hurt kill --foe hollow_king --roll 0.1 --wait 1 | map=vault_5 fell=1 bossbar=none craft=finishers:[1-9]\d*,counters:[1-9]\d*,slipped:[1-9]\d* | dungeon combat
+# The whole fight, some 90 s of it, run at 30 frames a second: at 60 a window on CI's
+# software rendering took 185 to over 300 s, past the watchdog.
+king-fought-well | --map vault_5 --level 20 fight hurt kill --foe hollow_king --roll 0.1 --wait 1 --fps 30 | map=vault_5 fell=1 bossbar=none craft=finishers:[1-9]\d*,counters:[1-9]\d*,slipped:[1-9]\d* | dungeon combat
 aegis-ward | --wear aegis_of_the_ash die | map=town hp=42 | combat
 # A named monster's second act (PIX-624): struck to just over half its
 # health it fights as it did; at half it roars and adds a move - Greymaw
