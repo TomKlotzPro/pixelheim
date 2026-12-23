@@ -4693,6 +4693,10 @@ msgid "Grudges and Tricks"
 msgstr "Rancunes et ruses"
 
 #: assets/data/changelog.json
+msgid "H, or a click of the pad's right stick, drinks the potion that suits your wounds without stopping the game, and the dock counts what is left; in a fight the next one waits a moment, from the pack too, and food takes the same time"
+msgstr "H, ou un clic sur le stick droit de la manette, boit la potion qui convient à vos blessures sans arrêter le jeu, et la barre du bas compte ce qu'il en reste ; en combat, la suivante se fait attendre, depuis le sac aussi, et manger prend le même temps"
+
+#: assets/data/changelog.json
 msgid "HEROES FROM BEFORE: your existing heroes skip the night and carry on where they were"
 msgstr "LES HÉROS D'AVANT : vos héros existants sautent la nuit et reprennent là où ils en étaient"
 
@@ -5055,6 +5059,10 @@ msgstr "Les niveaux de métier et leur progression figurent sur la fiche de cara
 #: assets/data/changelog.json
 msgid "Jory's Ring Toss is three rings and one peg, and its lines fit with large reading text; the Bestiary spells every place as the map does, and quest givers no longer repeat their ask in their last line"
 msgstr "Le Lancer d'anneaux de Jory, c'est trois anneaux et un piquet, et ses lignes tiennent avec le texte de lecture agrandi ; le Bestiaire écrit chaque lieu comme la carte, et ceux qui donnent une quête ne répètent plus leur demande dans leur dernière ligne"
+
+#: assets/data/changelog.json
+msgid "Just in Time"
+msgstr "Juste à temps"
 
 #: assets/data/changelog.json
 msgid "KEYS THAT LOOK LIKE KEYS: every key the game shows you - in a screen's footer, under a conversation, in the menu - is drawn as a raised key with a lit edge and a lip, and it dips when you press it. Pairs sit side by side (W S), choices take a slash (I / Esc), and the arrow keys show their arrows"
@@ -6141,6 +6149,10 @@ msgid "Open the Stats sheet from the HUD; unspent points show as a badge"
 msgstr "Ouvrez la fiche des Caractéristiques depuis l'interface ; les points non dépensés s'affichent sur un badge"
 
 #: assets/data/changelog.json
+msgid "Opening a screen in a fight no longer readies your roll and your skills, and a blow that steals life heals only what it really took"
+msgstr "Ouvrir un écran en plein combat ne recharge plus la roulade ni les compétences, et un coup qui vole la vie ne rend que ce qu'il a vraiment pris"
+
+#: assets/data/changelog.json
 msgid "Options in four tabs, Sound, Display, Access and Controls: left and right turn them, down or E goes into the rows"
 msgstr "Les Options en quatre onglets, Son, Affichage, Accessibilité et Commandes : gauche et droite passent de l'un à l'autre, bas ou E entre dans les lignes"
 
@@ -7209,6 +7221,10 @@ msgid "Swap the rusty sword for Dragonbane and WATCH the swap - appearance is de
 msgstr "Échangez l'épée rouillée contre le Fléau des dragons et VOYEZ le changement - l'apparence découle en direct de ce que vous portez"
 
 #: assets/data/changelog.json
+msgid "Sword in hand, a warrior who rolls at the last instant slows the moment, and the next blow hits far harder"
+msgstr "L'épée en main, un guerrier qui roule au tout dernier instant ralentit le temps, et son prochain coup frappe bien plus fort"
+
+#: assets/data/changelog.json
 msgid "Swords, axes, hammers, daggers and fists now land only on a foe right in front of you, never two cells away; the bow and the staff reach three cells, and their arrow or bolt flies to the nearest foe where you can see it"
 msgstr "Épées, haches, marteaux, dagues et poings ne touchent plus qu'un ennemi juste devant vous, jamais à deux cases ; l'arc et le bâton portent à trois cases, et leur flèche ou leur trait vole sous vos yeux jusqu'à l'ennemi le plus proche"
 
@@ -7835,6 +7851,10 @@ msgstr "Chaque projet du Hameau apporte quelque chose : Odo paie un dixième d
 #: assets/data/changelog.json
 msgid "The Hollow Captain no longer fights to the end: wear him down and read him Maren's words, and he stands down, hands you Oskar's shield and lies down to rest"
 msgstr "Le Capitaine creux ne se bat plus jusqu'au bout : épuisez-le et lisez-lui les mots de Maren, il quitte son poste, vous remet le bouclier d'Oskar et s'allonge pour se reposer"
+
+#: assets/data/changelog.json
+msgid "The Hollow King no longer falls to someone standing still: he guards himself, marks where he will strike and leaves an opening after"
+msgstr "Le Roi Creux ne tombe plus devant quelqu'un d'immobile : il se protège, marque l'endroit où il va frapper et laisse une ouverture ensuite"
 
 #: assets/data/changelog.json
 msgid "The Hollow King waits at the bottom with the Old King's Crown, and the Obsidian Blade, Runic Armor and Starfall Staff are down there too"
@@ -8927,6 +8947,10 @@ msgstr "Le village parle de ce que vous avez fait : un boss vaincu, la répons
 #: assets/data/changelog.json
 msgid "The village works describe the chosen work first"
 msgstr "Les chantiers du village décrivent d'abord le chantier choisi"
+
+#: assets/data/changelog.json
+msgid "The warrior's sword strikes in threes: keep swinging and the third blow is the heavy one, and every blow that lands gives a little energy back"
+msgstr "L'épée du guerrier frappe par trois : enchaînez, et le troisième coup est le plus lourd ; chaque coup qui porte rend un peu d'énergie"
 
 #: assets/data/changelog.json
 msgid "The water cleared: translucent shallows over the riverbed, and a lip of foam along every bank where water meets land"

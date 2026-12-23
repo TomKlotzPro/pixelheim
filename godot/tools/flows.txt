@@ -604,11 +604,6 @@ hunt | --map overworld --at 70,40 fight slay --foe greymaw --wait 0.3 | map=over
 # warded (the hero stays on the square, where `die` wakes at the inn).
 signet-bare | --map frostgate fight slay --foe frost_wolf --wait 0.3 | map=frostgate gold=56 | combat field trade
 signet-gold | --map frostgate fight slay --foe frost_wolf --wear kings_signet --wait 0.3 | map=frostgate gold=59 | combat field trade
-# The warrior's sword (PIX-693): three swings in time end on a finisher; a
-# roll begun 0.1 s before a bite lands is a last-instant one and its counter
-# lands, one begun 0.3 s before earns nothing. The Hollow King: a level-20
-# hero who stands and swings falls to him, one who rolls his marks wins, and
-# he sits his throne while his guards stand.
 # A screen held open readies nothing (PIX-694): a roll, then the pack open
 # 1.5 s and closed, and the roll still waits.
 pause-no-refresh | --map town --keys shift,i,wait,wait,wait,esc --lang en | open=none paused=false waiting=roll | combat screen
@@ -626,6 +621,10 @@ heal-pack-calm | --map town wounded --level 5 --potions potion_hp:3 --keys i,d,d
 # The Night of Ash teaches the key (PIX-694): hurt with potions, its hint.
 ash-heal-hint | --prologue 6 --at 40,8 wounded hints --role warrior --lang en | hp=10 night=6 hint=heal log=Hurt\? Press H to drink a potion\. | story combat night
 ash-heal | --prologue 6 --at 40,8 wounded hints --role warrior --keys h --wait 1 --lang fr | hp=35 night=6 drunk=1 dock H 1 hero=warrior:.*:rusty_sword | story combat night
+# The warrior's sword (PIX-693): three swings in time end on a finisher; a
+# roll begun 0.1 s before a bite lands is a last-instant one and its counter
+# lands, one begun 0.3 s before earns nothing. The Hollow King: a level-20
+# hero who stands and swings falls to him, one who rolls his marks wins, and
 # he sits his throne while his guards stand and strike (at the play zoom:
 # without one, a headless run's foes never see the hero, PIX-693).
 sword-chain | --level 5 fight kill --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
