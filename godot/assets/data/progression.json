@@ -456,10 +456,39 @@
       },
       "reward": {
         "gold": 80,
-        "xp": 60
+        "xp": 110
       },
       "accepted": "Kill me a wyvern and tell me how it went. In detail. Wings, fire, your face at the time.",
-      "completed": "Wings like sails, fire like - no, don't tell me. I'll find the word."
+      "completed": "Wings like sails, fire like - no, don't tell me. I'll find the word.",
+      "choice": {
+        "prompt": [
+          "You're back! With eyebrows! So how did it go? It's up on the post by the inn tonight, and then it's history."
+        ],
+        "options": [
+          {
+            "id": "true",
+            "label": "Tell it as it was",
+            "line": "You tripped. It sneezed. You won. ...Nobody speak to me, I'm writing that down.",
+            "reward": {
+              "gold": 40,
+              "xp": 140
+            },
+            "after": "They clap loudest at the bit where you trip. I've put it in twice.",
+            "mark": {"mapId": "town", "x": 46, "y": 13, "look": "notice", "lines": ["Loras's new verse: \"THE HERO TRIPPED, THE WYVERN SNEEZED.\" Somebody has drawn the sneeze.", "Loras's verse: \"THEY FELL. THEY ROSE. THEY FELL AGAIN.\" Under it, in pencil: \"Same, on washday.\"", "Loras's verse, with a note pinned on: \"Now it rhymes. Sorry about last week.\""]}
+          },
+          {
+            "id": "big",
+            "label": "Make it bigger",
+            "line": "THREE heads? And you did it with a spoon? Slower, slower, my pen's smoking!",
+            "reward": {
+              "gold": 160,
+              "xp": 60
+            },
+            "after": "It's up to seven heads. I haven't added one since Tuesday. The crowd brings its own.",
+            "mark": {"mapId": "town", "x": 46, "y": 13, "look": "notice", "lines": ["Loras's new verse: \"THREE HEADS IT HAD, AND EACH ONE ROARED.\" The three is crossed out. So is the five.", "Loras's verse: \"ELEVEN HEADS IT HAD.\" Somebody asks, in small letters, where it kept them all.", "Loras's verse: \"NOBODY COUNTED.\" Below, in chalk: \"I did. It was twelve. PIP.\""]}
+          }
+        ]
+      }
     },
     {
       "id": "loras_horn",
@@ -524,17 +553,17 @@
       "name": "Caravan Guard",
       "brief": "Deepwood trolls tax Mirelle's caravans in blood and silver.",
       "objective": {
-        "kind": "kill",
-        "monsterId": "troll",
-        "count": 2,
-        "label": "Toll-trolls removed"
+        "kind": "escort",
+        "escort": "mirelle_wagon",
+        "count": 1,
+        "label": "Wagon brought through"
       },
       "reward": {
         "gold": 200,
         "xp": 140
       },
-      "accepted": "The caravan road runs through the Deepwood and the trolls take their cut. Two trolls fewer and the bank can pay better.",
-      "completed": "The caravans come through whole. Your savings grow faster now: 3% a day, not 2%."
+      "accepted": "Trolls have billed my last four wagons. The fifth is by the Deepwood's shrine. Walk it to the gate, and argue the bill.",
+      "completed": "Not a crate short. Is that the trolls' sign? It's spelled wrong. I'm framing it. Your savings grow faster now: 3% a day, not 2%."
     },
     {
       "id": "ana_badge",
@@ -639,19 +668,20 @@
       "id": "tomas_golems",
       "giver": "settler_tomas",
       "name": "Stones That Walk",
-      "brief": "Old Tomas says the Deepwood's walking stones trample the mushrooms he forages.",
+      "brief": "Old Tomas ran from the Deepwood's walking stones. His best basket stayed.",
       "objective": {
-        "kind": "kill",
-        "monsterId": "golem",
-        "count": 2,
-        "label": "Walking stones stilled"
+        "kind": "deliver",
+        "itemId": "tomas_basket",
+        "count": 1,
+        "label": "Basket fetched"
       },
       "reward": {
         "gold": 250,
         "xp": 60
       },
-      "accepted": "Two of the big grey brutes in the Deepwood. Forty years I foraged there in peace.",
-      "completed": "Mushrooms for the whole winter! My grandson will be sick of them by spring."
+      "where": "Among the walking stones, in the Deepwood's south-east corner.",
+      "accepted": "Big grey brutes, the far corner of the Deepwood. I ran, my best basket didn't. Forty years I foraged there in peace!",
+      "completed": "Full? I left it EMPTY. ...Forty years I've shaken my stick at them. Do you suppose they'd like a scarf?"
     },
     {
       "id": "wenna_smugglers",
@@ -711,20 +741,21 @@
       "id": "brin_lens",
       "giver": "saltmere_brin",
       "name": "The Lighthouse Lens",
-      "brief": "Brin wants the old lighthouse lit again.",
+      "brief": "The sea took the old lighthouse's lens. Brin knows where it put it down.",
       "objective": {
         "kind": "deliver",
-        "itemId": "sea_glass",
-        "count": 3,
-        "label": "Sea glass brought"
+        "itemId": "lighthouse_lens",
+        "count": 1,
+        "label": "Lens brought back"
       },
       "reward": {
         "gold": 110,
         "xp": 25,
         "itemId": "greater_potion"
       },
-      "accepted": "Three pieces of sea glass, clear as you can find. They wash up on the beaches and in the cave.",
-      "completed": "The lamp's lit. Every boat in the bay saw it last night. Thank you."
+      "where": "On the wet sand of the Sea Cave's far channel, at low tide.",
+      "accepted": "It's in the Sea Cave's far channel, and only at low tide. Mind the crab that sits on it. Claws as big as a boat.",
+      "completed": "A BUTTON? Nine years I've rowed the long way round that crab. ...Here. And not a word to Ola."
     },
     {
       "id": "rook_captain",
@@ -1069,25 +1100,6 @@
       "completed": "Down in one piece! Mostly. The pass's last run of the season, and the first in years that didn't feed the wolves."
     },
     {
-      "id": "linnea_lilies",
-      "giver": "frost_linnea",
-      "name": "Frost Lilies for Vex",
-      "brief": "Vex in Pixelheim pays well for frost lilies.",
-      "objective": {
-        "kind": "deliver",
-        "itemId": "frost_lily",
-        "count": 4,
-        "label": "Frost lilies picked"
-      },
-      "reward": {
-        "gold": 70,
-        "xp": 25,
-        "itemId": "potion_mp"
-      },
-      "accepted": "Four of them. They grow where the snow lies thick - and in the cave, where it never melts. I'll see they get to Vex.",
-      "completed": "Lovely. Vex will be insufferable about these. Keep a few for yourself - she can weave them into cloth, if you ask nicely."
-    },
-    {
       "id": "linnea_icefin",
       "giver": "frost_linnea",
       "name": "The Ice Hole",
@@ -1104,6 +1116,27 @@
       },
       "accepted": "There's a hole cut in the lake ice, out past the middle. Stand at its edge, face the water and be patient. Icefin, three of them.",
       "completed": "Supper! Real supper. Gunnar will stop complaining for a whole hour."
+    },
+    {
+      "id": "linnea_lilies",
+      "giver": "frost_linnea",
+      "name": "The Lily on the Ice",
+      "brief": "A frost lily has come up in the middle of the frozen lake. Linnea has gone for it four times, mostly on her back.",
+      "objective": {
+        "kind": "deliver",
+        "itemId": "black_ice_lily",
+        "count": 1,
+        "label": "Lily picked"
+      },
+      "reward": {
+        "gold": 70,
+        "xp": 25,
+        "itemId": "potion_mp"
+      },
+      "where": "Out on the black ice of the frozen lake, under the Ice Cave.",
+      "accepted": "It's out on the black ice, on the lake under the cave. You can't stop beside it, nobody can. Grab it as you go by.",
+      "completed": "Not one petal bent! You, on the other hand... Hold still. (She rubs snow on your knees.)",
+      "opensAfter": "letter_aske"
     },
     {
       "id": "brin_oilskin",

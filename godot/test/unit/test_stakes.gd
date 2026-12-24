@@ -134,15 +134,20 @@ func test_an_answer_survives_a_save() -> void:
 
 ## PIX-192: Gunnar's last wagon down the pass.
 func test_the_wagon_waits_while_its_quest_runs() -> void:
-	assert_true(state.questing.escort_due().is_empty(), "not before Gunnar asks")
+	assert_true(state.questing.escort_due("frostgate").is_empty(), "not before Gunnar asks")
 	state.progression.quests["gunnar_strongbox"] = {"progress": 1, "done": true}
 	state.progression.quests["gunnar_wagon"] = {"progress": 0, "done": false}
-	var due: Dictionary = state.questing.escort_due()
+	var due: Dictionary = state.questing.escort_due("frostgate")
 	assert_eq(due["quest"]["id"], "gunnar_wagon")
 	assert_eq(due["def"]["mapId"], "frostgate")
+	# Mirelle's wagon waits on its own road meanwhile.
+	assert_true(state.questing.escort_due("deepwood").is_empty(), "nobody asked for one there")
+	state.progression.quests["mirelle_caravan"] = {"progress": 0, "done": false}
+	assert_eq(state.questing.escort_due("deepwood")["quest"]["id"], "mirelle_caravan")
+	assert_eq(state.questing.escort_due("frostgate")["quest"]["id"], "gunnar_wagon")
 	assert_false(Quests.is_ready(Quests.by_id("gunnar_wagon"), state.progression.quests, state.pack.items))
 	state.questing.escort_arrived("gunnar_wagon")
-	assert_true(state.questing.escort_due().is_empty(), "down: no more wagon")
+	assert_true(state.questing.escort_due("frostgate").is_empty(), "down: no more wagon")
 	assert_true(Quests.is_ready(Quests.by_id("gunnar_wagon"), state.progression.quests, state.pack.items), "Gunnar waits with the pay")
 	assert_string_contains(state.questing.resolve_quests("frost_gunnar"), "Quest complete: The Last Wagon Down")
 
@@ -153,6 +158,10 @@ func test_the_wagons_road_and_its_ambushes_stand_on_open_ground() -> void:
 		var map := MapData.load_by_id(def["mapId"])
 		for cell: Array in def["route"]:
 			assert_true(map.is_walkable(Vector2i(int(cell[0]), int(cell[1]))), "%s road %s" % [escort_id, cell])
+		# The wagon walks straight from one to the next, whatever is between.
+		for i: int in def["route"].size() - 1:
+			var legs: Array = [def["route"][i], def["route"][i + 1]].map(func(cell: Array) -> Vector2: return MapView.center(Vector2i(int(cell[0]), int(cell[1]))))
+			assert_true(Packs.walks_straight(map, legs[0], legs[1]), "%s leg %d is open" % [escort_id, i])
 		for ambush: Dictionary in def["ambushes"]:
 			assert_between(int(ambush["at"]), 1, def["route"].size() - 1, "%s ambush on the road" % escort_id)
 			assert_eq(ambush["foes"].size(), ambush["from"].size())
@@ -160,3 +169,67 @@ func test_the_wagons_road_and_its_ambushes_stand_on_open_ground() -> void:
 				assert_true(map.is_walkable(Vector2i(int(cell[0]), int(cell[1]))), "%s ambush from %s" % [escort_id, cell])
 			for foe: String in ambush["foes"]:
 				assert_false(Bestiary.monster(foe).is_empty(), foe)
+
+
+## An ambush's foe, risen and gone for the wagon.
+class Risen extends Node2D:
+	var quarry: Node
+	var dying := false
+
+	func notice() -> void:
+		pass
+
+
+class StubFoes extends Foes:
+	func spawn_enemy(_species: String, _cell: Vector2i, _region := "", _spawn_id := "", _elite := false, _wild := true, _home := Vector2i(-1, -1), _lift := 0, _held := {}) -> Node:
+		var foe := Risen.new()
+		foe.add_to_group("mobs")
+		# Close enough to stop the wagon, a step short of biting it.
+		foe.position = world.player.position + Vector2(24, 0)
+		add_child(foe)
+		return foe
+
+
+class StubFx extends WorldFx:
+	func appear(_enemy: Node) -> void:
+		pass
+
+
+class StubMessages extends Messages:
+	var said: Array[String] = []
+
+	func flash(line: String, _holds := Callable()) -> void:
+		said.append(line)
+
+
+## Every wagon walked down its whole road, the hero beside it: it stands
+## while an ambush is at it, says each one and gets there.
+func test_every_wagon_gets_there_once_its_ambushes_fall() -> void:
+	for escort_id: String in Bestiary._data()["escorts"]:
+		var def: Dictionary = Bestiary._data()["escorts"][escort_id]
+		var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+		world.fx = StubFx.new()
+		world.messages = StubMessages.new()
+		world.foes = StubFoes.new()
+		world.foes.world = world
+		world.add_child(world.foes)
+		world.player = preload("res://test/bare_hero.gd").new()
+		world.add_child(world.player)
+		var wagon := Escort.new()
+		wagon.world = world
+		wagon.def = def
+		world.add_child(wagon)
+		watch_signals(wagon)
+		for i in 2000:
+			world.player.position = wagon.position
+			wagon._physics_process(0.1)
+			var at := wagon.position
+			if world.foes.get_child_count() > 0 and not wagon.done:
+				wagon._physics_process(0.1)
+				assert_eq(wagon.position, at, "%s stands while they're at it" % escort_id)
+				for foe in world.foes.get_children():
+					foe.free()
+			if wagon.done:
+				break
+		assert_signal_emitted(wagon, "arrived", "%s gets there" % escort_id)
+		assert_eq((world.messages as StubMessages).said, def["ambushes"].map(func(ambush: Dictionary) -> String: return ambush["line"]), "%s: every ambush rose" % escort_id)

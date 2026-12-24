@@ -1,6 +1,6 @@
 class_name Choices
 ## areas: quest story town field
-## What a side story's answer puts in the world (PIX-623). Five quests end
+## What a side story's answer puts in the world (PIX-623). Six quests end
 ## in a choice, and until now an answer changed its pay and one line of its
 ## teller's: the playtests chose, and saw nothing come of it. Each answer
 ## now leaves one thing where the hero walks, all of it data and worked out

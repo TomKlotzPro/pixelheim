@@ -1554,10 +1554,6 @@ msgid "Five of the red cloaks, and the yard's ours again. The gate's round the s
 msgstr "Five of the red cloaks, and the yard's ours again. The gate's round the south side - or climb a breach, if you're nimble."
 
 #: assets/data/progression.json
-msgid "Four of them. They grow where the snow lies thick - and in the cave, where it never melts. I'll see they get to Vex."
-msgstr "Four of them. They grow where the snow lies thick - and in the cave, where it never melts. I'll see they get to Vex."
-
-#: assets/data/progression.json
 msgid "Give his shield to whoever brings you this, and stand down. Your watch is over. - Maren"
 msgstr "Give his shield to whoever brings you this, and stand down. Your watch is over. - Maren"
 
@@ -1600,10 +1596,6 @@ msgstr "It does hum! Oh, it's perfect. A wheel of my own for your trouble - a f
 #: assets/data/progression.json
 msgid "Leather enough! The post stands by the north road - the square is a whistle away now."
 msgstr "Leather enough! The post stands by the north road - the square is a whistle away now."
-
-#: assets/data/progression.json
-msgid "Lovely. Vex will be insufferable about these. Keep a few for yourself - she can weave them into cloth, if you ask nicely."
-msgstr "Lovely. Vex will be insufferable about these. Keep a few for yourself - she can weave them into cloth, if you ask nicely."
 
 #: assets/data/progression.json
 msgid "Mirelle will open a bank in Pixelheim - once its vault holds something worth guarding."

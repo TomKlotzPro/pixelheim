@@ -362,6 +362,48 @@
       "said": "In Hale's chest, under the duty rosters: the last watchword, underlined twice. It reads \"Mabel's pies\"."
     },
     {
+      "id": "creek_lens",
+      "quest": "brin_lens",
+      "mapId": "seacave",
+      "x": 37,
+      "y": 23,
+      "look": "glint",
+      "loot": {
+        "kind": "item",
+        "itemId": "lighthouse_lens",
+        "qty": 1
+      },
+      "said": "The lens, and behind it the monster: claws like oars, an eye like a lantern. You lift the glass. The crab is the size of a button."
+    },
+    {
+      "id": "stones_basket",
+      "quest": "tomas_golems",
+      "mapId": "deepwood",
+      "x": 53,
+      "y": 44,
+      "look": "glint",
+      "loot": {
+        "kind": "item",
+        "itemId": "tomas_basket",
+        "qty": 1
+      },
+      "said": "Tomas's basket, set down with great care. It's full of mushrooms. The thumbprints on the handle are enormous."
+    },
+    {
+      "id": "lake_lily",
+      "quest": "linnea_lilies",
+      "mapId": "icecave_lake",
+      "x": 27,
+      "y": 15,
+      "look": "glint",
+      "loot": {
+        "kind": "item",
+        "itemId": "black_ice_lily",
+        "qty": 1
+      },
+      "said": "You snatch the lily and keep going. You keep going for some time."
+    },
+    {
       "id": "reeds_wisp",
       "quest": "pike_wisp",
       "mapId": "mirefen",

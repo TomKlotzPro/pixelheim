@@ -1806,6 +1806,33 @@
       "quest": true,
       "description": "A scrap of Greyhold's duty roster in Captain Hale's hand: the day's word, underlined twice."
     },
+    "lighthouse_lens": {
+      "name": "Lighthouse Lens",
+      "category": "misc",
+      "sprite": "orb",
+      "weight": 1,
+      "value": 0,
+      "quest": true,
+      "description": "The old light's glass, thick as a loaf. Everything looks enormous through it. Crabs above all."
+    },
+    "tomas_basket": {
+      "name": "Tomas's Basket",
+      "category": "misc",
+      "sprite": "reed",
+      "weight": 1,
+      "value": 0,
+      "quest": true,
+      "description": "A wicker basket heaped with the Deepwood's best mushrooms. Tomas didn't pick them. His thumbs are far too small."
+    },
+    "black_ice_lily": {
+      "name": "Black Ice Lily",
+      "category": "misc",
+      "sprite": "herb",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "A frost lily as wide as a plate, clear as the ice it came up through. Picked at some speed."
+    },
     "wisp_jar": {
       "name": "Wisp in a Jar",
       "category": "misc",
