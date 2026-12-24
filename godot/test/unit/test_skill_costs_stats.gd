@@ -252,7 +252,7 @@ func test_large_text_keeps_the_heros_line_and_fits() -> void:
 				screen.selected = index
 				screen._refresh()
 				await wait_process_frames(2)
-				assert_string_contains(screen.info.text, GameState.hero.hero_name)
+				assert_eq((screen.book.get_node("name") as Label).text, GameState.hero.hero_name)
 				for line in Layout.overflows(view, Vector2(view.size)):
 					out.append("%s %s %s: %s" % [language, role, Skills.STATS[index], line])
 			screen.close()
@@ -274,10 +274,11 @@ func test_a_stat_row_wears_the_gears_share_and_a_point_is_a_word() -> void:
 	var dex := Skills.STATS.find("dexterity")
 	assert_eq(screen.rows[dex]["bonus"], 2, "the sword's DEX")
 	assert_eq(screen.rows[Skills.STATS.find("strength")]["bonus"], 0, "none on STR")
-	var tags: Array = (screen.list.get_child(dex) as Node).find_children("words", "Label", true, false)
-	assert_eq(tags.map(func(words: Label) -> String: return words.text), ["+2"], "its gold tag on the row")
-	for row: Dictionary in screen.rows.slice(0, Skills.STATS.size()):
-		assert_eq(row["note"], Text.t("Raise"), "a point to spend, in a word")
+	assert_has(_said(screen.words["dexterity"]), "+2", "its share by the number")
+	assert_does_not_have(_said(screen.words["strength"]), "+0")
+	for index in Skills.STATS.size():
+		screen._select(index)
+		assert_has(_said(screen.raise), "raise it to %d" % (int(GameState.hero.stats[Skills.STATS[index]]) + 1), "a point to spend, in words")
 
 
 ## PIX-639: a warrior's DEX card said « powers bows, daggers and DEX skills »
@@ -286,19 +287,30 @@ func test_a_point_that_changes_nothing_says_so() -> void:
 	_lend("warrior")
 	var screen: Screen = await _sheet()
 	screen._select(Skills.STATS.find("dexterity"))
-	assert_string_contains(screen.info.text, Text.t("With a point: nothing for your weapon or skills yet"))
+	assert_eq(_said(screen.numbers), [Text.t("With a point: nothing for your weapon or skills yet")])
 	screen._select(Skills.STATS.find("strength"))
-	assert_string_contains(screen.info.text, Text.t("With a point: %s") % Skills.info("strength", GameState.hero, GameState.pack)["next"], "a point that adds says what")
+	var info := Skills.info("strength", GameState.hero, GameState.pack)
+	assert_gt((info["before"] as Array).size(), 1)
+	var said := _said(screen.numbers)
+	for i: int in (info["before"] as Array).size():
+		for word: String in [info["before"][i]["name"], info["before"][i]["value"], info["after"][i]["value"]]:
+			assert_has(said, word, "a point that adds says what")
 
 
-func test_every_stat_row_has_its_icon() -> void:
+## Every word on the labels under `node`.
+func _said(node: Node) -> Array:
+	return node.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
+
+
+func test_every_stat_has_its_icon() -> void:
 	if ItemIcons.stat("strength") == null:
 		pass_test("no paid art here")
 		return
 	_lend("warrior")
 	var screen: Screen = await _sheet()
-	for index in Skills.STATS.size():
-		assert_not_null(screen.rows[index]["icon"], Skills.STATS[index])
+	var drawn: Array = screen.book.get_children().filter(func(piece: Node) -> bool: return piece is TextureRect).map(func(piece: TextureRect) -> Texture2D: return piece.texture)
+	for stat: String in Skills.STATS:
+		assert_has(drawn, ItemIcons.stat(stat), stat)
 
 
 ## PIX-484: poison drained the hero with nothing on the HP bar. The bar

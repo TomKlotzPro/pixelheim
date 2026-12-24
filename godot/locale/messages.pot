@@ -24881,6 +24881,10 @@ msgid "The post roads to %s and %s"
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "%d/s"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "%s needs level %d."
 msgstr ""
 
@@ -24893,6 +24897,10 @@ msgid "Attack with bows, daggers and DEX skills (Aimed Shot, Backstab)."
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "Carry"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "EN"
 msgstr ""
 
@@ -24902,6 +24910,10 @@ msgstr ""
 
 #: scripts/state/skills.gd
 msgid "HP %d"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Heals"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -24925,6 +24937,18 @@ msgid "Not enough %s for %s."
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "Of a level-%d hit"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Refill"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Skill power"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "The power of your skills and heals - and for casters, the size of the mana pool."
 msgstr ""
 
@@ -24934,6 +24958,10 @@ msgstr ""
 
 #: scripts/state/skills.gd
 msgid "Too hurt to pay %s's price."
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "attack"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -25217,7 +25245,11 @@ msgid "Your %s is already full."
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "%d stat point%s to spend. %s at the shrine can undo it: free once, then for gold."
+msgid "%d skill point%s to spend"
+msgstr ""
+
+#: scripts/stats_screen.gd
+msgid "%d stat point%s to spend"
 msgstr ""
 
 #: scripts/stats_screen.gd
@@ -25225,11 +25257,15 @@ msgid "%s %d: %s"
 msgstr ""
 
 #: scripts/stats_screen.gd
+msgid "%s can undo it: free once, then for gold."
+msgstr ""
+
+#: scripts/stats_screen.gd
 msgid "%s: %s. %d/%d."
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "Beyond the tree: %s"
+msgid "Endurance"
 msgstr ""
 
 #: scripts/stats_screen.gd
@@ -25237,7 +25273,7 @@ msgid "Every level brings %d stat points to spend."
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "HP %d/%d    %s %d/%d"
+msgid "Load"
 msgstr ""
 
 #: scripts/stats_screen.gd
@@ -25249,6 +25285,10 @@ msgid "Mastered."
 msgstr ""
 
 #: scripts/stats_screen.gd
+msgid "No points to spend"
+msgstr ""
+
+#: scripts/stats_screen.gd
 msgid "No skill points to spend."
 msgstr ""
 
@@ -25257,15 +25297,7 @@ msgid "No stat points to spend. Level up to earn more."
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "Now: %s"
-msgstr ""
-
-#: scripts/stats_screen.gd
-msgid "Raise"
-msgstr ""
-
-#: scripts/stats_screen.gd
-msgid "With a point: %s"
+msgid "Rank"
 msgstr ""
 
 #: scripts/stats_screen.gd
@@ -25273,7 +25305,11 @@ msgid "With a point: nothing for your weapon or skills yet"
 msgstr ""
 
 #: scripts/stats_screen.gd
-msgid "Your tree is whole: %d skill point%s to spend beyond it, below."
+msgid "Your tree is whole: %d skill point%s for its seals."
+msgstr ""
+
+#: scripts/stats_screen.gd
+msgid "raise it to %d"
 msgstr ""
 
 #: scripts/stats_screen.gd
@@ -25282,6 +25318,10 @@ msgstr ""
 
 #: scripts/stats_screen.gd
 msgid "spend a stat point (%d left)"
+msgstr ""
+
+#: scripts/stats_screen.gd
+msgid "take rank %d"
 msgstr ""
 
 #: scripts/title_screen.gd

@@ -1,0 +1,119 @@
+class_name HeroDoll
+extends Control
+## areas: screen title
+## The hero big, in the gear they wear: drawn layers (assets/ui/book/doll/,
+## by tools/doll_art.py) laid from back to front on the book's grid, chosen
+## as the small hero of the world is dressed (PunyArt.dressed): a helmet's
+## and an armour's sheet, the weapon's and the shield's shape, gloves and
+## boots, each in its item's own colour. It breathes, blinks and its cloak
+## stirs once told to.
+
+const DIR := "doll/"
+## The part of the book's page the layers are drawn for, in the art's
+## pixels: the doll takes this much room whatever is worn.
+const ROOM := Rect2(36, 6, 164, 154)
+## A breath, in and out: everything but the boots sinks a pixel of the art,
+## the head a moment after the body.
+const BREATH_S := 2.6
+const NOD_S := 0.12
+## How long the eyes stay shut, and how many breaths between two blinks.
+const BLINK_S := 0.12
+const BLINK_EVERY := 2
+
+static var _doc := {}
+var _sinks: Array[Control] = []
+var _head: Array[Control] = []
+## The cloak, or the scarf's end: what the wind moves, a pixel over and back.
+var _wind: Array[Control] = []
+var _lids: TextureRect
+
+
+func _init() -> void:
+	size = ROOM.size * Book.PX
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+static func doc() -> Dictionary:
+	if _doc.is_empty():
+		_doc = JSON.parse_string(FileAccess.get_file_as_string(Book.DIR + DIR + "doll.json"))
+	return _doc
+
+
+## Dressed in `worn` (slot -> item id, InventoryState.worn_items).
+func wear(worn: Dictionary) -> void:
+	Layout.clear(self)
+	_sinks.clear()
+	_head.clear()
+	_wind.clear()
+	for layer in layers(worn):
+		var piece := _piece(layer["name"])
+		piece.modulate = layer["tint"]
+		var name: String = layer["name"]
+		if name.ends_with("_wind"):
+			_wind.append(piece)
+		elif name.begins_with("head/"):
+			_head.append(piece)
+		elif not name.begins_with("feet/"):
+			_sinks.append(piece)
+	_lids = _piece("blink")
+	_lids.visible = false
+	_head.append(_lids)
+
+
+func _piece(layer: String) -> TextureRect:
+	var at: Array = doc()["at"][layer]
+	var piece := Book.drawn(Book.texture(DIR + layer), Vector2(at[0], at[1]) - ROOM.position)
+	add_child(piece)
+	return piece
+
+
+## What `worn` is drawn with, by the names doll.json's layers are made of:
+## the sheets the small hero wears, the weapon's and the shield's shape.
+static func shapes(worn: Dictionary) -> Dictionary:
+	return {
+		"head": String(PunyArt.HEADS.get(worn.get("head", ""), PunyArt.PLAIN)).get_file().get_basename(),
+		"body": String(PunyArt.BODIES.get(worn.get("body", ""), PunyArt.PLAIN)).get_file().get_basename(),
+		"weapon": Catalog.item(worn.get("weapon", "")).get("sprite", "none"),
+		"shield": Catalog.item(worn.get("offhand", "")).get("shape", "none"),
+		"hands": "glove" if worn.get("hands", "") != "" else "bare",
+		"feet": "boot" if worn.get("feet", "") != "" else "plain",
+	}
+
+
+## The layers `worn` asks for, back to front: {"name", "tint"}. One that
+## has no drawing (bare hands hold no weapon) is left out, as doll.json says.
+static func layers(worn: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for entry: Dictionary in doc()["order"]:
+		var name := String(entry["layer"]).format(shapes(worn))
+		if doc()["at"].has(name):
+			var tint := Color.WHITE
+			if entry.has("tint"):
+				tint = PunyArt.tint_of(Catalog.item(worn.get(entry["tint"], "")), Color.WHITE).lightened(float(entry["lighten"]))
+			out.append({"name": name, "tint": tint})
+	return out
+
+
+## Alive on the page: a slow breath and a blink now and then, for as long
+## as it is shown; still with Reduce motion.
+func breathe() -> void:
+	if GameState.settings.reduce_motion:
+		return
+	var tween := create_tween().set_loops()
+	for breath in BLINK_EVERY:
+		for way: Vector2 in [Vector2.DOWN, Vector2.UP]:
+			tween.tween_interval(BREATH_S / 2.0 - 2.0 * NOD_S)
+			tween.tween_callback(_shift.bind(_sinks, way))
+			tween.tween_interval(NOD_S)
+			tween.tween_callback(_shift.bind(_head, way))
+			tween.tween_interval(NOD_S)
+			tween.tween_callback(_shift.bind(_wind, way.orthogonal()))
+	tween.tween_callback(_lids.show)
+	tween.tween_interval(BLINK_S)
+	tween.tween_callback(_lids.hide)
+
+
+## `pieces` moved a pixel of the art `way`.
+func _shift(pieces: Array[Control], way: Vector2) -> void:
+	for piece in pieces:
+		piece.position += way * Book.PX

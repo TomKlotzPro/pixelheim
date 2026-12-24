@@ -1,0 +1,546 @@
+{
+ "about": "The hero of the Stats page (tools/doll_art.py). `order`: the layers from back to front, one that isn't in `at` isn't drawn; {head} and {body} are the file names of PunyArt's sheets, {weapon} the item's sprite, {shield} its shape, 'none' with nothing worn, {hands} bare or glove, {feet} plain or boot. `tint`: the slot whose item's tint, lightened by `lighten`, is the layer's modulate. `at`: a layer's top left corner on the 427x240 page. `leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak, or scarf's end.",
+ "order": [
+  {
+   "layer": "body/{body}_wind"
+  },
+  {
+   "layer": "body/{body}_back"
+  },
+  {
+   "layer": "feet/{feet}",
+   "tint": "feet",
+   "lighten": 0.22
+  },
+  {
+   "layer": "body/{body}"
+  },
+  {
+   "layer": "satchel"
+  },
+  {
+   "layer": "weapon/{weapon}_rest"
+  },
+  {
+   "layer": "weapon/{weapon}_metal",
+   "tint": "weapon",
+   "lighten": 0.18
+  },
+  {
+   "layer": "body/{body}_arm"
+  },
+  {
+   "layer": "shield/{shield}_held",
+   "tint": "offhand",
+   "lighten": 0.2
+  },
+  {
+   "layer": "hands/{hands}",
+   "tint": "hands",
+   "lighten": 0.22
+  },
+  {
+   "layer": "shield/{shield}",
+   "tint": "offhand",
+   "lighten": 0.2
+  },
+  {
+   "layer": "shield/{shield}_mark"
+  },
+  {
+   "layer": "head/{head}"
+  }
+ ],
+ "at": {
+  "blink": [
+   95,
+   61
+  ],
+  "satchel": [
+   69,
+   97
+  ],
+  "shield/none_held": [
+   148,
+   82
+  ],
+  "shield/orb_held": [
+   147,
+   74
+  ],
+  "shield/orb_mark": [
+   142,
+   70
+  ],
+  "hands/bare": [
+   57,
+   84
+  ],
+  "hands/glove": [
+   57,
+   84
+  ],
+  "feet/plain": [
+   89,
+   141
+  ],
+  "feet/boot": [
+   87,
+   130
+  ],
+  "head/Human-Worker-Red": [
+   83,
+   22
+  ],
+  "head/Archer-Leather": [
+   65,
+   13
+  ],
+  "head/Guard-Iron": [
+   76,
+   8
+  ],
+  "head/Warrior-Wyrm": [
+   64,
+   10
+  ],
+  "head/Archer-Greymaw": [
+   79,
+   17
+  ],
+  "head/Archer-Oilskin": [
+   64,
+   15
+  ],
+  "head/Warrior-Blackiron": [
+   64,
+   10
+  ],
+  "head/Guard-Warden": [
+   76,
+   8
+  ],
+  "head/Mage-Frost": [
+   69,
+   12
+  ],
+  "head/Archer-Brakeman": [
+   61,
+   12
+  ],
+  "body/Human-Worker-Red_wind": [
+   121,
+   65
+  ],
+  "body/Human-Worker-Red_back": [
+   93,
+   114
+  ],
+  "body/Human-Worker-Red": [
+   86,
+   83
+  ],
+  "body/Human-Worker-Red_arm": [
+   61,
+   89
+  ],
+  "body/Archer-Leather_wind": [
+   121,
+   65
+  ],
+  "body/Archer-Leather_back": [
+   93,
+   114
+  ],
+  "body/Archer-Leather": [
+   87,
+   82
+  ],
+  "body/Archer-Leather_arm": [
+   61,
+   82
+  ],
+  "body/Archer-Traveler_wind": [
+   63,
+   81
+  ],
+  "body/Archer-Traveler_back": [
+   93,
+   114
+  ],
+  "body/Archer-Traveler": [
+   87,
+   83
+  ],
+  "body/Archer-Traveler_arm": [
+   61,
+   83
+  ],
+  "body/Archer-Shadow_wind": [
+   63,
+   81
+  ],
+  "body/Archer-Shadow_back": [
+   93,
+   114
+  ],
+  "body/Archer-Shadow": [
+   87,
+   83
+  ],
+  "body/Archer-Shadow_arm": [
+   61,
+   83
+  ],
+  "body/Archer-Oilskin_wind": [
+   121,
+   65
+  ],
+  "body/Archer-Oilskin_back": [
+   80,
+   111
+  ],
+  "body/Archer-Oilskin": [
+   81,
+   83
+  ],
+  "body/Archer-Oilskin_arm": [
+   61,
+   83
+  ],
+  "body/Archer-Ranger_wind": [
+   63,
+   81
+  ],
+  "body/Archer-Ranger_back": [
+   93,
+   114
+  ],
+  "body/Archer-Ranger": [
+   87,
+   83
+  ],
+  "body/Archer-Ranger_arm": [
+   61,
+   83
+  ],
+  "body/Mage-Midnight_back": [
+   73,
+   85
+  ],
+  "body/Mage-Midnight": [
+   79,
+   83
+  ],
+  "body/Mage-Midnight_arm": [
+   60,
+   83
+  ],
+  "body/Mage-Frost_back": [
+   73,
+   85
+  ],
+  "body/Mage-Frost": [
+   79,
+   83
+  ],
+  "body/Mage-Frost_arm": [
+   60,
+   84
+  ],
+  "body/Mage-Silk_back": [
+   73,
+   85
+  ],
+  "body/Mage-Silk": [
+   79,
+   83
+  ],
+  "body/Mage-Silk_arm": [
+   60,
+   83
+  ],
+  "body/Mage-Cyan_back": [
+   73,
+   85
+  ],
+  "body/Mage-Cyan": [
+   79,
+   83
+  ],
+  "body/Mage-Cyan_arm": [
+   60,
+   83
+  ],
+  "body/Soldier-Iron_wind": [
+   121,
+   65
+  ],
+  "body/Soldier-Iron_back": [
+   93,
+   114
+  ],
+  "body/Soldier-Iron": [
+   85,
+   82
+  ],
+  "body/Soldier-Iron_arm": [
+   61,
+   82
+  ],
+  "body/Soldier-Blue_wind": [
+   63,
+   81
+  ],
+  "body/Soldier-Blue_back": [
+   93,
+   114
+  ],
+  "body/Soldier-Blue": [
+   85,
+   82
+  ],
+  "body/Soldier-Blue_arm": [
+   61,
+   82
+  ],
+  "body/Warrior-Scaled_wind": [
+   63,
+   81
+  ],
+  "body/Warrior-Scaled_back": [
+   93,
+   114
+  ],
+  "body/Warrior-Scaled": [
+   85,
+   82
+  ],
+  "body/Warrior-Scaled_arm": [
+   61,
+   82
+  ],
+  "body/Warrior-Gilded_wind": [
+   63,
+   81
+  ],
+  "body/Warrior-Gilded_back": [
+   93,
+   114
+  ],
+  "body/Warrior-Gilded": [
+   85,
+   82
+  ],
+  "body/Warrior-Gilded_arm": [
+   61,
+   82
+  ],
+  "body/Warrior-Blackiron_wind": [
+   63,
+   81
+  ],
+  "body/Warrior-Blackiron_back": [
+   93,
+   114
+  ],
+  "body/Warrior-Blackiron": [
+   85,
+   82
+  ],
+  "body/Warrior-Blackiron_arm": [
+   61,
+   82
+  ],
+  "body/Guard-Runic_wind": [
+   63,
+   81
+  ],
+  "body/Guard-Runic_back": [
+   93,
+   114
+  ],
+  "body/Guard-Runic": [
+   82,
+   82
+  ],
+  "body/Guard-Runic_arm": [
+   61,
+   82
+  ],
+  "body/Guard-Warden_wind": [
+   63,
+   81
+  ],
+  "body/Guard-Warden_back": [
+   93,
+   114
+  ],
+  "body/Guard-Warden": [
+   82,
+   82
+  ],
+  "body/Guard-Warden_arm": [
+   61,
+   82
+  ],
+  "body/Guard-Knight_wind": [
+   63,
+   81
+  ],
+  "body/Guard-Knight_back": [
+   93,
+   114
+  ],
+  "body/Guard-Knight": [
+   82,
+   82
+  ],
+  "body/Guard-Knight_arm": [
+   61,
+   82
+  ],
+  "weapon/sword_metal": [
+   50,
+   20
+  ],
+  "weapon/sword_rest": [
+   48,
+   19
+  ],
+  "weapon/axe_metal": [
+   40,
+   41
+  ],
+  "weapon/axe_rest": [
+   39,
+   40
+  ],
+  "weapon/hammer_metal": [
+   38,
+   42
+  ],
+  "weapon/hammer_rest": [
+   37,
+   40
+  ],
+  "weapon/dagger_metal": [
+   51,
+   50
+  ],
+  "weapon/dagger_rest": [
+   50,
+   49
+  ],
+  "weapon/bow_metal": [
+   58,
+   40
+  ],
+  "weapon/bow_rest": [
+   56,
+   39
+  ],
+  "weapon/staff_metal": [
+   53,
+   15
+  ],
+  "weapon/staff_rest": [
+   46,
+   14
+  ],
+  "weapon/wand_metal": [
+   40,
+   37
+  ],
+  "weapon/wand_rest": [
+   45,
+   42
+  ],
+  "shield/buckler": [
+   140,
+   90
+  ],
+  "shield/buckler_mark": [
+   139,
+   89
+  ],
+  "shield/kite": [
+   132,
+   93
+  ],
+  "shield/kite_mark": [
+   131,
+   92
+  ],
+  "shield/tower": [
+   132,
+   89
+  ],
+  "shield/tower_mark": [
+   131,
+   88
+  ]
+ },
+ "leads": {
+  "attack": {
+   "sword": [
+    51,
+    46
+   ],
+   "axe": [
+    39,
+    50
+   ],
+   "hammer": [
+    40,
+    49
+   ],
+   "dagger": [
+    50,
+    50
+   ],
+   "bow": [
+    59,
+    60
+   ],
+   "staff": [
+    49,
+    41
+   ],
+   "wand": [
+    45,
+    54
+   ],
+   "none": [
+    59,
+    85
+   ]
+  },
+  "armour": {
+   "buckler": [
+    169,
+    93
+   ],
+   "kite": [
+    168,
+    94
+   ],
+   "tower": [
+    173,
+    93
+   ],
+   "none": [
+    167,
+    105
+   ],
+   "orb": [
+    172,
+    84
+   ]
+  },
+  "load": [
+   70,
+   131
+  ]
+ }
+}

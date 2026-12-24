@@ -65,19 +65,33 @@ static func armour_set(set_id: String) -> Dictionary:
 static func set_line(set_id: String, worn: int) -> String:
 	var entry := armour_set(set_id)
 	var parts: Array[String] = []
-	var bonuses: Dictionary = entry.get("bonuses", {})
-	var tiers := bonuses.keys()
+	for at: String in set_tiers(set_id):
+		parts.append(Text.t("%s pieces %s") % [at, set_gives(set_id, int(at))])
+	return Text.t("%s (%d/%d): %s") % [entry.get("name", set_id), worn, entry.get("pieces", []).size(), Text.listed(parts)]
+
+
+## How many pieces each of a set's bonuses asks for, the fewest first.
+static func set_tiers(set_id: String) -> Array:
+	var tiers: Array = armour_set(set_id).get("bonuses", {}).keys()
 	tiers.sort_custom(func(a: String, b: String) -> bool: return int(a) < int(b))
+	return tiers
+
+
+## What a set gives with `worn` pieces on, "" with too few: each bonus over
+## the ones before it.
+static func set_gives(set_id: String, worn: int) -> String:
+	var bonuses: Dictionary = armour_set(set_id).get("bonuses", {})
 	var grants := {}
 	var armor := 0
-	for at: String in tiers:
+	for at: String in set_tiers(set_id):
+		if int(at) > worn:
+			break
 		for stat: String in bonuses[at].get("grants", {}):
 			grants[stat] = int(grants.get(stat, 0)) + int(bonuses[at]["grants"][stat])
 		armor += int(bonuses[at].get("armor", 0))
-		var gives: Array[String] = []
-		for stat: String in grants:
-			gives.append("+%d %s" % [int(grants[stat]), Text.t(stat.substr(0, 3).to_upper())])
-		if armor > 0:
-			gives.append(Text.t("+%d armor") % armor)
-		parts.append(Text.t("%s pieces %s") % [at, ", ".join(gives)])
-	return Text.t("%s (%d/%d): %s") % [entry.get("name", set_id), worn, entry.get("pieces", []).size(), Text.listed(parts)]
+	var gives: Array[String] = []
+	for stat: String in grants:
+		gives.append("+%d %s" % [int(grants[stat]), Text.t(stat.substr(0, 3).to_upper())])
+	if armor > 0:
+		gives.append(Text.t("+%d armor") % armor)
+	return ", ".join(gives)

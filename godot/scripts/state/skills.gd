@@ -338,11 +338,19 @@ static func load_pace(hero: HeroState, pack: InventoryState) -> float:
 
 ## The numbers a stat drives right now (statInfo's readout).
 static func readout(stat: String, hero: HeroState, pack: InventoryState) -> String:
-	var parts: Array[String] = []
+	return " · ".join(measures(stat, hero, pack).map(func(measure: Dictionary) -> String: return measure["says"]))
+
+
+## The same, one number each: how the readout says it ("says") and, for the
+## Stats card that lines a point's change up, its name and its value apart
+## (a line without a number has neither).
+static func measures(stat: String, hero: HeroState, pack: InventoryState) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
 	# The swing of the weapon this stat drives, as the doll counts it, worn
 	# grants in (PIX-632: the bare stat said one under its ATK).
 	if stat == HeroRules.weapon_stat(pack):
-		parts.append(Text.t("ATK %d") % HeroRules.attack(hero, pack))
+		var attack := HeroRules.attack(hero, pack)
+		out.append({"says": Text.t("ATK %d") % attack, "name": Text.t("attack").capitalize(), "value": str(attack)})
 	# The strongest strike of the skills it drives, as it goes off (PIX-651's
 	# review: a whole-tree cleric's card read Divine Word's heal, which
 	# « Deeper power » never moves, and a paladin's and a warrior's STR
@@ -358,37 +366,42 @@ static func readout(stat: String, hero: HeroState, pack: InventoryState) -> Stri
 			else:
 				strike = maxi(strike, shown_power(hero, pack, skill))
 	if strike >= 0:
-		parts.append(Text.t("skill power %d") % strike)
+		out.append({"says": Text.t("skill power %d") % strike, "name": Text.t("Skill power"), "value": str(strike)})
 	elif heal >= 0:
-		parts.append(Text.t("heals %d") % heal)
+		out.append({"says": Text.t("heals %d") % heal, "name": Text.t("Heals"), "value": str(heal)})
 	match stat:
 		"strength":
-			parts.append(Text.t("carry %d") % carry_capacity(hero, pack))
+			var most := carry_capacity(hero, pack)
+			out.append({"says": Text.t("carry %d") % most, "name": Text.t("Carry"), "value": str(most)})
 		"intelligence":
 			if Catalog.role(hero.role_id)["resource"] == "mana":
-				parts.append(Text.t("MP %d") % hero.stats["maxMp"])
-			if parts.is_empty():
-				parts.append(Text.t("powers INT skills"))
+				out.append({"says": Text.t("MP %d") % hero.stats["maxMp"], "name": Text.t("Mana"), "value": str(hero.stats["maxMp"])})
+			if out.is_empty():
+				out.append({"says": Text.t("powers INT skills")})
 		"dexterity":
-			if parts.is_empty():
-				parts.append(Text.t("powers bows, daggers and DEX skills"))
+			if out.is_empty():
+				out.append({"says": Text.t("powers bows, daggers and DEX skills")})
 		"defense":
 			# Measured against a foe of the hero's own level (PIX-185).
 			# Under armour's name, as the doll shows it (PIX-629: « DEF 11 »
 			# beside the stat's own « DEF 5 » read as one number).
 			var defense := HeroRules.total_defense(hero, pack)
-			parts.append(Text.t("Armor %d") % defense)
-			parts.append(Text.t("turns aside %d%% of a level-%d hit") % [roundi(Bestiary.turned_aside(Bestiary.matched_attack(hero.level), defense) * 100), hero.level])
+			out.append({"says": Text.t("Armor %d") % defense, "name": Text.t("Armor"), "value": str(defense)})
+			var aside := roundi(Bestiary.turned_aside(Bestiary.matched_attack(hero.level), defense) * 100)
+			out.append({"says": Text.t("turns aside %d%% of a level-%d hit") % [aside, hero.level], "name": Text.t("Of a level-%d hit") % hero.level, "value": Text.percent(aside)})
 		"endurance":
-			parts.append(Text.t("HP %d") % hero.stats["maxHp"])
+			out.append({"says": Text.t("HP %d") % hero.stats["maxHp"], "name": Text.t("Health"), "value": str(hero.stats["maxHp"])})
 			if Catalog.role(hero.role_id)["resource"] == "endurance":
-				parts.append("%s %d" % [resource_label(hero.role_id), hero.stats["maxMp"]])
-				parts.append(Text.t("regen %d/s") % stamina_regen(hero))
-	return " · ".join(parts)
+				out.append({"says": "%s %d" % [resource_label(hero.role_id), hero.stats["maxMp"]], "name": Text.t("Energy"), "value": str(hero.stats["maxMp"])})
+				out.append({"says": Text.t("regen %d/s") % stamina_regen(hero), "name": Text.t("Refill"), "value": Text.t("%d/s") % stamina_regen(hero)})
+	return out
 
 
 ## What a stat does, its numbers now, and after one more point (statInfo).
 static func info(stat: String, hero: HeroState, pack: InventoryState) -> Dictionary:
 	var after := HeroState.from_dict(hero.to_dict())
 	apply_stat_point(after, stat)
-	return {"blurb": Text.t(BLURBS[stat]), "now": readout(stat, hero, pack), "next": readout(stat, after, pack)}
+	return {
+		"blurb": Text.t(BLURBS[stat]), "now": readout(stat, hero, pack), "next": readout(stat, after, pack),
+		"before": measures(stat, hero, pack), "after": measures(stat, after, pack),
+	}
