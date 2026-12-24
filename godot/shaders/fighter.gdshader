@@ -12,9 +12,13 @@ shader_type canvas_item;
 
 #include "res://shaders/linear.gdshaderinc"
 #define RELIEF_RIM
+// The moon's edge on a figure: brighter than on what stands still, and
+// silver where the night turns that to blue.
+#define RIM_MOON_GLOW vec3(1.2, 1.1, 0.75)
 #include "res://shaders/relief.gdshaderinc"
 
-// Whether the lights rim it: not a floor tile wearing it (StairRise).
+// Whether the lights rim it and the night lifts it: not a floor tile wearing
+// it (StairRise), nor a hero on a screen no night reaches (RankupScreen).
 uniform bool relief_rimmed = true;
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
 // Texels darker than this keep their colour through a flash (PIX-497: the
@@ -42,6 +46,10 @@ uniform vec3 wade_lip : source_color = vec3(0.66, 0.7, 0.5);
 // mirrored instead), so a corner grows away from the middle.
 uniform vec4 outline : source_color = vec4(0.0);
 global uniform vec4 world_tone;
+// How much lighter a figure stands than the land at night, under the open
+// sky (`world_tone`'s w, LightRig): the hero and a wolf melted into the
+// dark ground.
+const float NIGHT_LIFT = 0.35;
 varying float sprite_y;
 varying float shown_alpha;
 // A texel's alpha on its frame, none past it; TEXTURE read inline, in
@@ -65,6 +73,9 @@ void vertex() {
 
 void fragment() {
 	vec4 c = COLOR;  // already the texel times the modulate
+	if (relief_rimmed && world_tone.w > 0.0) {
+		c.rgb = to_canvas(to_display(c.rgb) * (1.0 + NIGHT_LIFT * world_tone.w));
+	}
 	// Unflashed, untouched: on the linear canvas the round trip isn't exact.
 	if (flash > 0.0) {
 		vec3 shown = to_display(c.rgb);

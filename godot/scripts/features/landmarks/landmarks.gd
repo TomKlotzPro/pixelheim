@@ -45,7 +45,7 @@ const SETS := {
 		"..3.3..",
 	],
 	"felled": [
-		"..s...L",
+		"..s.LMN",
 		"b...4..",
 		"4.Go.f.",
 		".44..l.",
@@ -116,7 +116,9 @@ const PIECES := {
 	"F": {"at": Rect2i(19, 3, 1, 1), "sways": true},
 	"G": {"at": Rect2i(20, 14, 2, 1), "blocks": 2},
 	"s": {"at": Rect2i(17, 2, 1, 1), "blocks": 1},
-	"L": {"at": Rect2i(144, 4, 1, 1), "blocks": 1},
+	"L": {"at": Rect2i(149, 10, 1, 1), "blocks": 1},
+	"M": {"at": Rect2i(144, 4, 1, 1), "blocks": 1},
+	"N": {"at": Rect2i(149, 11, 1, 1), "blocks": 1},
 	"l": {"at": Rect2i(145, 4, 1, 1), "blocks": 1},
 	"R": {"at": Rect2i(204, 8, 1, 1), "blocks": 1},
 	"W": {"at": Rect2i(145, 14, 2, 2), "blocks": 2},
@@ -151,9 +153,8 @@ const PLACES := {
 	],
 }
 ## How far a piece's foot strays from its cell's middle, in pixels: what
-## blocks hardly, so its body stays under it.
+## blocks not at all, its body under it.
 const STRAY := Vector2i(4, 3)
-const STRAY_SOLID := Vector2i(1, 1)
 
 
 ## A map's landmarks as they are laid: {"sites": [[set, cell]], "stand":
@@ -188,7 +189,7 @@ static func lay(map: MapData, kept: Dictionary) -> Dictionary:
 				var letter:
 					var piece: Dictionary = PIECES[letter]
 					var h := absi(hash(cell))
-					var stray := STRAY_SOLID if piece.has("blocks") else STRAY
+					var stray := Vector2i.ZERO if piece.has("blocks") else STRAY
 					var foot := Vector2((piece["at"] as Rect2i).size.x * TILE / 2.0 + h % (2 * stray.x + 1) - stray.x, TILE - 1 + (h >> 6) % (2 * stray.y + 1) - stray.y)
 					out["blooms" if piece.get("flat", false) else "stand"].append({"piece": piece, "cell": cell, "foot": foot})
 	return out

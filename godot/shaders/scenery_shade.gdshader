@@ -12,6 +12,7 @@ render_mode unshaded, blend_mul;
 // the ground under it already took the night's dark and the lights.
 
 #include "res://shaders/linear.gdshaderinc"
+#include "res://shaders/sky_shade.gdshaderinc"
 
 global uniform vec4 sun;
 uniform sampler2D cast : hint_screen_texture, filter_nearest, repeat_disable;
@@ -22,5 +23,5 @@ const vec3 SHADE = vec3(0.66, 0.7, 0.82);
 
 void fragment() {
 	float cover = textureLod(cast, SCREEN_UV, 0.0).a;
-	COLOR = vec4(to_canvas(mix(vec3(1.0), SHADE, cover * clamp(sun.z, 0.0, 1.0))), 1.0);
+	COLOR = vec4(to_canvas(mix(vec3(1.0), sky_shade(SHADE), cover * clamp(sun.z, 0.0, 1.0))), 1.0);
 }

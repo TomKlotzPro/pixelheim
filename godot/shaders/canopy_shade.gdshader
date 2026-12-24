@@ -17,6 +17,7 @@ render_mode blend_mul, unshaded;
 // past its sprite's edge stood out across the screen, lighter.
 
 #include "res://shaders/linear.gdshaderinc"
+#include "res://shaders/sky_shade.gdshaderinc"
 
 // What each step multiplies the ground by: cooler, never greyer.
 const vec3 UNDER = vec3(0.78, 0.86, 0.88);
@@ -53,6 +54,6 @@ void fragment() {
 	float cover = texture(TEXTURE, UV).r;
 	vec2 px = floor(world_pos);
 	cover += (value_noise(px / BENDS) - 0.5) * 2.0 * BEND + (value_noise(px / LEAF) - 0.5) * 2.0 * LEAVES;
-	vec3 shade = cover > DEEP_AT ? DEEP : (cover > UNDER_AT ? UNDER : vec3(1.0));
+	vec3 shade = cover > UNDER_AT ? sky_shade(cover > DEEP_AT ? DEEP : UNDER) : vec3(1.0);
 	COLOR = vec4(to_canvas(shade), 1.0);
 }

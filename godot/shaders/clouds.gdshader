@@ -12,8 +12,9 @@ render_mode blend_mul;
 
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
+#include "res://shaders/sky_shade.gdshaderinc"
 
-uniform sampler2D clouds : filter_linear, repeat_enable;
+uniform sampler2D clouds : filter_linear_mipmap, repeat_enable;
 // The world under the screen: its top-left corner and size, in pixels.
 uniform vec2 view_origin;
 uniform vec2 view_size = vec2(320.0, 180.0);
@@ -27,12 +28,16 @@ uniform vec3 shade = vec3(0.8, 0.88, 0.99);
 uniform float depth = 1.0;
 uniform float rim_from = 0.61;
 uniform float full_from = 0.635;
+const float RAGS = 150.0;
+const float RAGGED = 0.07;
 
 void fragment() {
 	// The drift in whole pixels: the shadow steps over the art, its edge
 	// never crawling between two pixels of it.
 	vec2 px = floor(view_origin + UV * view_size) - floor(drift * world_time);
-	float cover = texture(clouds, px / scale).r;
+	// The noise's broad shapes, its small ones only to break their edge: read
+	// whole they left crumbs of shadow no cloud throws.
+	float cover = textureLod(clouds, px / scale, 3.0).r + (textureLod(clouds, px / RAGS, 0.0).r - 0.5) * RAGGED;
 	float shadow = cover > full_from ? 1.0 : (cover > rim_from ? 0.5 : 0.0);
-	COLOR = vec4(to_canvas(mix(vec3(1.0), shade, shadow * depth)), 1.0);
+	COLOR = vec4(to_canvas(mix(vec3(1.0), sky_shade(shade), shadow * depth)), 1.0);
 }

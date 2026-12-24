@@ -294,7 +294,7 @@ static func lantern_energy(under: bool) -> float:
 ## hero carries one: at energy 0 the frame keeps it hidden.
 func _tend_lantern() -> void:
 	if is_instance_valid(lantern):
-		lantern.texture_scale = lantern_reach(GameState.holdings.settler_share("lantern"), _under) * 2.0 / Lights.TEXTURE_PX
+		Lights.reach(lantern, lantern_reach(GameState.holdings.settler_share("lantern"), _under))
 		lantern.set_meta("energy", lantern_energy(_under) if Lights.carried(GameState.pack.items) else 0.0)
 
 
@@ -343,6 +343,14 @@ func moon(map: MapData, darkness_now: float, overcast: float) -> float:
 	return darkness_now * (1.0 - overcast)
 
 
+## How dark the hour is under the open sky, whatever the clouds: how blue
+## the land lies (region_tint's MOONLIT) and how far the figures are lifted
+## off it (fighter's NIGHT_LIFT). None by day, indoors, underground or
+## through the Night of Ash.
+func night(map: MapData) -> float:
+	return moon(map, hour_dark, 0.0)
+
+
 func light_for(map: MapData) -> Color:
 	if map == null:
 		return Lights.DAY
@@ -383,7 +391,7 @@ func _process(delta: float) -> void:
 	gale = world.storm.storm if world.storm != null and Lights.under_sky(world.map) else 0.0
 	light = light.lerp(light * Weather.STORM_LIGHT, gale)
 	darkness.color = light
-	RenderingServer.global_shader_parameter_set("world_tone", Vector4(light.r, light.g, light.b, 1.0))
+	RenderingServer.global_shader_parameter_set("world_tone", Vector4(light.r, light.g, light.b, night(world.map)))
 	dark = Lights.darkness(light)
 	bloom.visible = GameState.settings.glow
 	_glow_copy.visible = bloom.visible

@@ -7,7 +7,7 @@ shader_type canvas_item;
 // by its weight, so crossing into a region fades it in. Fog and frost take
 // the hour's light, so they darken at night. Art pixels stay whole: the
 // frost's ragged rim is dithered in 2px blocks like the clouds', the fog is
-// soft, in eight steps. The Atmosphere node sets it all; with reduced motion
+// in four whole tones. The Atmosphere node sets it all; with reduced motion
 // the haze stops and the fog stands still.
 
 #include "res://shaders/wind.gdshaderinc"
@@ -72,8 +72,9 @@ void fragment() {
 		vec2 drift = vec2(world_time * 5.0, world_time * 1.2);
 		float thick = texture(noise, (px + drift) / vec2(460.0, 200.0)).r;
 		thick *= 0.7 + 0.3 * texture(noise, (px - drift * 0.6) / vec2(170.0, 110.0)).g;
-		// Soft, in eight steps: a fog has no edge to dither.
-		float fog = floor(smoothstep(0.3, 0.72, thick) * 8.0) / 8.0;
+		// In four whole tones, banks of it over one another: smoothed, it lay
+		// on the art as a smear.
+		float fog = floor(smoothstep(0.3, 0.72, thick) * 4.0 + 0.5) / 4.0;
 		c = mix(c, FOG * light, fog * 0.3 * mire);
 	}
 	// A sea mist off the coast.

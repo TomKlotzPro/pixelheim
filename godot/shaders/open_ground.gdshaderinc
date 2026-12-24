@@ -61,7 +61,7 @@ const float SHEEN = 0.07;
 const float RIPPLE_CELLS = 5.0;
 const float RIPPLE_SPEED = 1.8;
 const float RIPPLE_CREST = 0.6;
-const float RIPPLE_FRAY = 13.0;
+const float RIPPLE_FRAY = 4.0;
 const float GUST_FROM = 0.15;
 
 // The Ash (PIX-308): its dirt, and the grassy top of the rock that burns

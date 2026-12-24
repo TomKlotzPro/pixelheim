@@ -283,7 +283,9 @@ const float RIM_INNER_NEAR = 0.55;
 // takes before the night's own light dims it; it falls from the upper left,
 // as the roofs' moon does.
 const vec3 RIM_MOON = vec3(0.7, 0.82, 1.0);
-const float RIM_MOON_GLOW = 0.35;
+#ifndef RIM_MOON_GLOW
+#define RIM_MOON_GLOW 0.35
+#endif
 // The lightning's share of its own colour on a top edge at the flash's height.
 const float RIM_FLASH = 0.8;
 // And a side edge's share of that: it falls from above (at a half the
@@ -349,7 +351,34 @@ void light() {
 #else
 	vec3 art = COLOR.rgb;
 #endif
-	LIGHT = vec4(LIGHT_COLOR.rgb * art * LIGHT_ENERGY * shade, LIGHT_IS_DIRECTIONAL ? 1.0 : LIGHT_COLOR.a);
+	vec3 lamp = LIGHT_COLOR.rgb;
+	float falls = LIGHT_COLOR.a;
+#ifdef LIGHT_RINGS
+	// The open land's (region_tint.gdshader): lit in its own colours, the
+	// moon's blue driven off it (`moonlight`); and the pool falls off ring by
+	// ring in whole tones, their edges uneven (light_fray), as Lights
+	// .glow_texture draws a glow, never a smooth ball of light over the art.
+	// A flame's is hottest at its heart, redder at its edge (not the sun's,
+	// through the Deepwood's canopy). How far off the light an art pixel lies
+	// is worked out from its middle and the light's reach (Lights.reach, in
+	// its height), so a ring ends on whole art pixels; a light of another
+	// shape has only its texture to go by.
+	art -= moonlight;
+	if (!LIGHT_IS_DIRECTIONAL) {
+		float reach = (LIGHT_POSITION.z / view_of.x - LIGHT_HEIGHT) * LIGHT_PACK * view_of.x;
+		float heat = reach > 0.5 ? 1.0 - distance(LIGHT_VERTEX.xy, LIGHT_POSITION.xy) / reach : sqrt(falls);
+		heat = heat > 0.0 ? clamp(ceil((heat + light_fray) * LIGHT_RINGS) / LIGHT_RINGS, 0.0, 1.0) : 0.0;
+		falls = heat * heat;
+		vec3 shown = to_display(lamp);
+		if (shown.r > shown.b * 1.25) {
+			lamp *= to_canvas(mix(LIGHT_EDGE, LIGHT_HEART, heat));
+		}
+	}
+#endif
+	LIGHT = vec4(lamp * art * LIGHT_ENERGY * shade, LIGHT_IS_DIRECTIONAL ? 1.0 : falls);
+#ifdef LIGHT_RINGS
+	LIGHT.rgb -= moonlight * to_canvas(world_tone.rgb) * min(LIGHT_ENERGY * 2.0, 1.0);
+#endif
 #ifdef RELIEF_RIM
 	vec4 edge = step(vec4(0.75), rim_open);
 	// The rim (PIX-531): an open side facing this light takes its colour,
