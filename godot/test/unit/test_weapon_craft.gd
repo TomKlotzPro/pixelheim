@@ -222,6 +222,21 @@ func test_the_heals_are_worth_their_price_and_no_more() -> void:
 				assert_lt(mends / most, 0.6, "Mend: far from whole, all points in INT")
 
 
+## A cleric's path heals pay a share of the pool like the tree's, or a
+## path would undercut them (PIX-693).
+func test_a_paths_heal_asks_its_share_too() -> void:
+	var state: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	state.new_game("Robin", "cleric")
+	state.hero.stats["maxMp"] = 200
+	var heals := 0
+	for node: Dictionary in Bestiary.path_nodes():
+		var signature: Dictionary = node["signature"]
+		if signature["kind"] == "heal":
+			heals += 1
+			assert_gte(Skills.priced(state.hero, signature.duplicate())["mpCost"], 30, signature["name"])
+	assert_eq(heals, 3)
+
+
 ## Whatever a hero puts their points in, every skill of theirs can be cast
 ## from the level it opens at: priced out of the smallest pool their class
 ## can have there, no point in Endurance or INT (Rally once cost 36 of 21).

@@ -2737,6 +2737,10 @@ msgid "A question's answers stack in a column so long French answers fit, and Ol
 msgstr "Les réponses à une question s'empilent en colonne pour que les longues réponses en français tiennent, et Ola et cinq autres villageois ne marchent plus dans la mer, un toit ou une clôture"
 
 #: assets/data/changelog.json
+msgid "A ranger can hold the string and let go when the hero lights up, for a stronger arrow"
+msgstr "Le rôdeur peut garder la corde tendue et la relâcher quand il brille, pour une flèche plus forte"
+
+#: assets/data/changelog.json
 msgid "A real gate in and out: three wide, a gatehouse with two towers and its portcullis raised, torches lit at night, and the road running through it"
 msgstr "Une vraie porte pour entrer et sortir : trois cases de large, une porterie flanquée de deux tours, la herse levée, des torches allumées la nuit, et la route qui la traverse"
 
@@ -3259,6 +3263,10 @@ msgstr "La route de Fernoir vers les Champs de Cendres est de nouveau dégagée�
 #: assets/data/changelog.json
 msgid "Blows land with weight: the one struck flashes pure white, an arc in your weapon's colour trails every swing, and the camera punches on crits and killing blows"
 msgstr "Les coups ont du poids : la cible s'illumine d'un blanc pur, un arc de la couleur de votre arme suit chaque coup, et la caméra tressaille sur les coups critiques et les coups de grâce"
+
+#: assets/data/changelog.json
+msgid "Blows that land give energy or mana back to every class"
+msgstr "Les coups qui portent rendent de l'énergie ou du mana à toutes les classes"
 
 #: assets/data/changelog.json
 msgid "Boss Slayer"
@@ -3809,6 +3817,10 @@ msgid "Each chapter opens with a card, \"Chapter 3: The Letter to Blackiron\", s
 msgstr "Chaque chapitre s'ouvre sur un carton, « Chapitre 3 : La lettre pour Fernoir », montré une seule fois"
 
 #: assets/data/changelog.json
+msgid "Each class strikes to a rhythm of its own: the paladin's two heavy blows, the rogue's four quick cuts with the last one best from behind, the warrior's axe and hammer slower and heavier than the sword"
+msgstr "Chaque classe frappe à son rythme : les deux coups lourds du paladin, les quatre entailles rapides du voleur dont la dernière vaut surtout dans le dos, la hache et le marteau du guerrier plus lents et plus lourds que l'épée"
+
+#: assets/data/changelog.json
 msgid "Each comes with a full 12-node skill tree, its own look palette, and a proven path to the final boss - the balance sim clears the game with all seven classes"
 msgstr "Chacune arrive avec un arbre de compétences complet de 12 nœuds, sa propre palette d'apparence, et un chemin éprouvé jusqu'au boss final - la simulation d'équilibrage termine le jeu avec les sept classes"
 
@@ -3989,6 +4001,10 @@ msgid "Every Face"
 msgstr "Chaque visage"
 
 #: assets/data/changelog.json
+msgid "Every Hand Its Own"
+msgstr "À chacun sa main"
+
+#: assets/data/changelog.json
 msgid "Every Key Says True"
 msgstr "Chaque touche dit vrai"
 
@@ -4015,6 +4031,10 @@ msgstr "Chaque mot à sa place"
 #: assets/data/changelog.json
 msgid "Every camp in the wild is a tent the folk's size in its region's colours, a campfire that lights the ground at night, a bedroll and a log to sit on"
 msgstr "Chaque campement sauvage est une tente à la taille des gens, aux couleurs de sa région, avec un feu de camp qui éclaire le sol la nuit, un couchage et une bûche pour s'asseoir"
+
+#: assets/data/changelog.json
+msgid "Every class can roll at the last instant now, with any weapon or none: the moment slows, and the next blow, shot or damaging skill hits far harder"
+msgstr "Toutes les classes peuvent maintenant rouler au tout dernier instant, avec n'importe quelle arme ou à mains nues : le temps ralentit, et le prochain coup, tir ou sort offensif frappe bien plus fort"
 
 #: assets/data/changelog.json
 msgid "Every cleared depth opens a hole into the dark beside the way up: keep going, or climb out. The Undermountain's gate offers the first depth and the next one past your deepest"
@@ -8629,6 +8649,10 @@ msgid "The pad's Back button opens the dock's menu with a line chosen: every scr
 msgstr "Le bouton Retour de la manette ouvre le menu du dock avec une ligne choisie : chaque écran, et les compétences quatre à six, pour qu'on puisse tout atteindre et dépenser ses points à la manette"
 
 #: assets/data/changelog.json
+msgid "The paladin's heals grow with strength and are worth casting; the cleric's Mend heals less and costs more, and the great heals, a path's too, ask a share of the mana pool"
+msgstr "Les soins du paladin grandissent avec la force et valent enfin la peine ; le Soin du clerc rend moins et coûte plus, et les grands soins, ceux des voies aussi, demandent une part de la réserve de mana"
+
+#: assets/data/changelog.json
 msgid "The paper doll and the dock's portrait wear it all too"
 msgstr "Le mannequin et le portrait de la barre le portent aussi"
 
@@ -8845,6 +8869,10 @@ msgid "The text is a little larger, and every page keeps its room, with Large te
 msgstr "Le texte est un peu plus grand, et chaque page garde sa place, en grand texte aussi"
 
 #: assets/data/changelog.json
+msgid "The third bolt is special: the mage's bursts, the necromancer's leaps to another foe, the cleric's goes straight through"
+msgstr "Le troisième trait est spécial : celui du mage éclate, celui du nécromancien bondit sur un autre ennemi, celui du clerc traverse tout"
+
+#: assets/data/changelog.json
 msgid "The three renderers now share one camera, one day/night clock and one interaction-prompt rule - the classic renderer's prompt had quietly drifted; it agrees with the others again"
 msgstr "Les trois moteurs de rendu partagent désormais une caméra, une horloge jour/nuit et une règle d'invite d'interaction - l'invite du rendu classique avait discrètement dérivé ; elle s'accorde de nouveau avec les autres"
 
@@ -8947,6 +8975,10 @@ msgstr "Le village parle de ce que vous avez fait : un boss vaincu, la répons
 #: assets/data/changelog.json
 msgid "The village works describe the chosen work first"
 msgstr "Les chantiers du village décrivent d'abord le chantier choisi"
+
+#: assets/data/changelog.json
+msgid "The warrior's Rally and Bloodthirst heal less, and Rally costs more: a warrior can no longer stand still and win"
+msgstr "Le Ralliement et la Soif de sang du guerrier soignent moins, et le Ralliement coûte plus : un guerrier ne peut plus gagner sans bouger"
 
 #: assets/data/changelog.json
 msgid "The warrior's sword strikes in threes: keep swinging and the third blow is the heavy one, and every blow that lands gives a little energy back"
