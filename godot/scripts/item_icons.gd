@@ -11,7 +11,10 @@ class_name ItemIcons
 ## - anything else: a file of his paid icon packs, which scripts/
 ##   fetch-private-art.sh copies from the private pixelheim-assets repo into
 ##   assets/puny/shade/ (git-ignored), "@c,r" picking a cell of a sheet.
-## Skills map a skill's name to "<theme>/<n>" in the Puny Skills pack.
+## Skills map a skill's name to "<theme>/<n>" in the Puny Skills pack; those
+## nobody casts (upgrades, passives, the tracks beyond the tree) may name a
+## paid pack's file as items do. A castable one keeps to a theme: its strips
+## and its sound go by it.
 
 const MAP := "res://assets/puny/icons.json"
 const FREE := "res://assets/puny/icons/"
@@ -71,7 +74,7 @@ static func stat(name: String) -> Texture2D:
 	return _texture(_data()["stats"].get(name, ""))
 
 
-## A skill's icon by its name, or null (no icon).
+## A skill's icon by its name, castable or not, or null (no icon).
 static func skill(skill_name: String) -> Texture2D:
 	var code: String = _data()["skills"].get(english_skill(skill_name), "")
 	return _texture(skill_file(code)) if code != "" else null
@@ -123,8 +126,11 @@ static func _translated_skills() -> Dictionary:
 	return _skill_names
 
 
-## "Fire/9" -> its file in the Puny Skills pack, under retro-rpg/shade/.
+## "Fire/9" -> its file in the Puny Skills pack, under retro-rpg/shade/; a
+## file of another pack ("survival-rpg-icons/Tools/Axe-06.png") as it is.
 static func skill_file(code: String) -> String:
+	if ".png" in code:
+		return code
 	var theme := code.get_slice("/", 0)
 	var prefix := "Buff" if theme == "Buffs&Debuffs" else theme
 	return "puny-skills/Icons/Transparent Background/%s/%s-Icon-%03d.png" % [theme, prefix, int(code.get_slice("/", 1))]
@@ -190,6 +196,7 @@ static func private_files() -> Array[String]:
 				if file not in files:
 					files.append(file)
 	for code: String in _data()["skills"].values():
-		if skill_file(code) not in files:
-			files.append(skill_file(code))
+		var file := skill_file(code).get_slice("@", 0)
+		if file not in files:
+			files.append(file)
 	return files
