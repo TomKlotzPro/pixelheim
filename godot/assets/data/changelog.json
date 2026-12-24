@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.476.0",
+      "date": "2026-12-24",
+      "codename": "Here Be Dragons",
+      "notes": [
+        "The map is drawn by hand now, in ink and wash on parchment: ranges, woods, rivers and the sea, each house and rampart where it really stands",
+        "Land you haven't walked stays bare paper, and what you have just explored inks itself in the next time you open the map",
+        "The village's shops hang their signs on its page, a cave is drawn as a plan with its stairs and torches, and every page fills the frame",
+        "Every mark has a shape of its own: a pin for you, a flag for a waypoint, a skull for a lair, a diamond for your goal"
+      ]
+    },
+    {
       "version": "0.475.0",
       "date": "2026-12-24",
       "codename": "Clear as Day",

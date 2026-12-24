@@ -15,8 +15,8 @@ class_name Atlas
 ## this decides.
 ## The Reach is one page (One Reach, PIX-269, step 7): the Ashenreach and
 ## the six regions round its edges are one world underfoot, so the map draws
-## them together, each where the plane puts it (ReachPlane), with the ridge
-## seen from their edges between them. The page frames the maps found, so
+## them together, each where the plane puts it (ReachPlane), the ranges
+## running on between them (MapGround). The page frames the maps found, so
 ## it opens as the Ashenreach alone and widens as the regions are found.
 ## Each map keeps its own cells - the fog of war, the waypoints, the marks -
 ## and only lies at its offset on the page. The village, the rooms and the
@@ -37,13 +37,12 @@ const ORDER := [
 ## Pixels per tile on a page: as large as the window allows, within these;
 ## whole from 4 up (tile_px).
 const MIN_TILE := 2
-const MAX_TILE := 12
+const MAX_TILE := 16
 ## The Reach's page goes by the Ashenreach's id, the plane's middle.
 const REACH := "overworld"
 ## Each roof's colour on the map: Shade's roofs as the town wears them
 ## (PunyTown.ROOF_ROWS), terracotta, straw, moss and slate, and the Town's
-## and the City's new blue, crimson and teal (PIX-525). The map coloured
-## every roof one brown, and the village read as a brown smear.
+## and the City's new blue, crimson and teal (PIX-525).
 const ROOFS := {
 	"roof": Color("a4553c"), "roof_awning": Color("a4553c"), "roof_thatch": Color("c49a4a"),
 	"roof_moss": Color("6b8a3e"), "roof_slate": Color("5d6a80"),
@@ -121,37 +120,12 @@ static func page_size(sheets: Array[Dictionary], sizes: Dictionary) -> Vector2i:
 	return size
 
 
-## The ridge between the maps on the Reach's page that the hero has had in
-## sight, as page cells: the plane's cells no map holds within
-## Discovery.SIGHT_RADIUS of ground seen at a map's edge (every map is
-## rimmed with the ridge's cliffs). Empty on any other page.
-static func ridge(sheets: Array[Dictionary], discovered: Dictionary) -> Dictionary:
-	var out := {}
-	if sheets.is_empty() or not ReachPlane.holds(sheets[0]["id"]):
-		return out
-	var reach := Discovery.SIGHT_RADIUS
-	var sizes := {}
+## Moves a page's maps (`sheets`, `size` cells in all) to the middle of
+## `room` (cells): one smaller than the frame has the parchment round it.
+static func centre(sheets: Array[Dictionary], size: Vector2i, room: Vector2) -> void:
+	var aside := Vector2i(((room - Vector2(size)) / 2.0).floor()).maxi(0)
 	for sheet: Dictionary in sheets:
-		sizes[sheet["id"]] = ReachPlane.size_of(sheet["id"])
-	var page := Rect2i(Vector2i.ZERO, page_size(sheets, sizes))
-	# The plane's cell under the page's (0, 0).
-	var corner: Vector2i = ReachPlane.origin(sheets[0]["id"]) - sheets[0]["at"]
-	for sheet: Dictionary in sheets:
-		var size: Vector2i = sizes[sheet["id"]]
-		var bounds := Rect2i(Vector2i.ZERO, size)
-		var inside := bounds.grow(-reach)
-		for cell: Vector2i in discovered.get(sheet["id"], {}):
-			if inside.has_point(cell):
-				continue
-			for dy in range(-reach, reach + 1):
-				for dx in range(-reach, reach + 1):
-					var near := cell + Vector2i(dx, dy)
-					var on_page: Vector2i = near + sheet["at"]
-					if bounds.has_point(near) or out.has(on_page) or not page.has_point(on_page):
-						continue
-					if ReachPlane.at(on_page + corner).is_empty():
-						out[on_page] = true
-	return out
+		sheet["at"] += aside
 
 
 ## Where the way from map `from` to map `to` leaves the maps on a page
@@ -197,10 +171,9 @@ static func turn(pages: Array[String], at: String, delta: int) -> String:
 
 
 ## Pixels per tile for a map `size` tiles big in a `box`, as large as it
-## fits: whole from 4 up (the Ashenreach at 8, the village at 9, a region
-## at 11 or 12), a fraction under that (PIX-670: the whole Reach at 3 left
-## « The Whispering Forest » no room on its own ground; at 3.7 MapGround
-## paints each cell on whole pixels, 3 or 4 of them).
+## fits: whole from 4 up (the Ashenreach at 8, the village at 9, a cave or
+## the Mountain Road at 16), a fraction under that (PIX-670: the whole Reach
+## at 3 left « The Whispering Forest » no room on its own ground).
 static func tile_px(size: Vector2i, box: Vector2) -> float:
 	var fits := minf(box.x / size.x, box.y / size.y)
 	return clampf(floorf(fits) if fits >= 4.0 else fits, MIN_TILE, MAX_TILE)
@@ -266,12 +239,6 @@ static func village(map: MapData, town: MapData, ruins: Array) -> Dictionary:
 			else:
 				out[cell] = "door" if map.tile_at(cell) == "door" else "wall"
 	return out
-
-
-## A tile's colour on the map: a roof in its kind's, the rest as the map
-## has always coloured them (WorldTiles.map_color).
-static func color(tile: String) -> Color:
-	return ROOFS[tile] if ROOFS.has(tile) else WorldTiles.map_color(tile)
 
 
 ## What a page names, as [{text, at, way}] with `at` in cells (the middle of
