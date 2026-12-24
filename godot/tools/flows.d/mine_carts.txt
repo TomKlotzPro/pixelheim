@@ -18,5 +18,7 @@ carts-nook-back | --map shafts --level 14 --at 4,20 --carts 1 --walk l --keys e 
 carts-chest | --map shafts --level 14 --at 5,13 --carts 2 --walk l,l,u,u,u,l,l --keys e --lang en | cell=\(2, 10\) carts=0/11 0/10 0/6 rocks 0 runs 6 bowled 0 \d 0 floats=Brakeman's Cap | dungeon
 # Reduce motion: no rattle, the same run.
 carts-still | still --map shafts --at 4,28 --walk d --keys e --wait 3 | carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 0 0 0 | dungeon
+# Out by the stair and in again: every cart and rock is back where it was.
+carts-reset | --map shafts --at 4,28 --walk d --keys e,wait,wait,wait,wait --then-walk l,u,u,u,u,u --wait 2 | map=shafts carts=4/11 0/10 0/6 rocks 2 runs 0 bowled 0 0 0 | dungeon travel
 # The companion on their heels along the rail is bowled over too.
 carts-companion | --map shafts --companion with --at 10,28 --carts 2 --walk d,l,l,l,l,l --keys e --wait 3 | carts=0/11 0/10 6/6 rocks 0 runs 7 bowled 1 \d 1 | dungeon combat story
