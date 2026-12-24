@@ -192,11 +192,15 @@ func place() -> void:
 
 
 ## The Next line, the clock and its quill along the screen's own top, which on
-## a screen taller than the layout (a tablet, a phone upright) is over it.
+## a screen taller than the layout (a tablet, a phone upright) is over it. A
+## line kept through a boss's fight stands under the boss's bar, never on it.
 func _place_top() -> void:
 	var top := HudDock.EDGE.y - root.offset.y
 	if objective_box != null:
 		objective_box.position.y = top
+		var bar := boss_bar.plate.get_rect()
+		if boss_bar.showing() and _line_kept() and objective_box.get_rect().intersects(bar):
+			objective_box.position.y = bar.end.y + LINE_GAP
 	if clock_plate != null:
 		clock_plate.position = Vector2(1280 - HudDock.EDGE.x - clock_plate.size.x, top)
 		# The quill just left of it, on its middle.
@@ -629,11 +633,10 @@ func on_hp_changed(hp: int, max_hp: int) -> void:
 
 
 ## The line at the top left (PIX-144): the main quest's next step, faded out
-## in a fight (Options may keep it) or where a boss's bar stands, never on the
-## Night of Ash, whose line names the fight's key (PIX-507), and once the
-## story is done; hidden while the world is paused (menus, conversations,
-## cutscenes: the world's _notification). Messages and the log stand over the
-## dock, never on it (PIX-571).
+## in a fight unless it is kept (_line_kept), and once the story is done;
+## hidden while the world is paused (menus, conversations, cutscenes: the
+## world's _notification). Messages and the log stand over the dock, never on
+## it (PIX-571).
 func update_objective() -> void:
 	var messages: Messages = world.messages
 	# Where the hero is headed (PIX-239): the followed quest or the story's
@@ -660,7 +663,8 @@ func update_objective() -> void:
 		under = messages.message_box.position.y
 	messages.log_box.reset_size()
 	messages.log_box.position.y = under - LINE_GAP - messages.log_box.size.y
-	var fought: bool = (boss_bar.showing() or world.foes.in_fight() and not GameState.settings.hud_always) and not Prologue.line_stays(GameState.progression.prologue)
+	_place_top()
+	var fought: bool = (boss_bar.showing() or world.foes.in_fight()) and not _line_kept()
 	var target := 1.0 if line_shows(text, fought) else 0.0
 	if objective_box.get_meta("fading_to", -1.0) != target:
 		objective_box.set_meta("fading_to", target)
@@ -714,6 +718,12 @@ func next_line() -> String:
 ## Whether the Next line shows: it has words and no fight fades it.
 static func line_shows(text: String, fought: bool) -> bool:
 	return text != "" and not fought
+
+
+## Whether a fight leaves the Next line up: Options' HUD always shown, or the
+## Night of Ash, whose line names the fight's key (PIX-507).
+func _line_kept() -> bool:
+	return GameState.settings.hud_always or Prologue.line_stays(GameState.progression.prologue)
 
 
 ## The Next line looks again as a talk closes: a quest handed in or taken
@@ -810,9 +820,9 @@ var arrow_over := false
 
 
 ## The arrow at the view's edge (PIX-240): toward the bearing's spot on this
-## map, or the door that starts the way to its map, while it's off screen;
-## gone once it's in view (but over something to gather, PIX-689), with
-## nowhere to head for, with the quest marks
+## map, or the door that starts the way to its map, while it's off screen or
+## behind the Next line; gone once it's in view (but over something to
+## gather, PIX-689), with nowhere to head for, with the quest marks
 ## turned off, or where it would stand on the hero (PIX-462); on the first
 ## night, to its step's place (PIX-426). Gold while it leads the main story,
 ## cream for a side quest or a bounty (PIX-253 step 2).
@@ -832,7 +842,8 @@ func update_arrow() -> void:
 	var area := arrow_area()
 	var on_screen := Vector2.ZERO
 	if target != Vector2.INF:
-		on_screen = get_viewport().get_canvas_transform() * target
+		on_screen = to_screen(Rect2(target, Vector2.ZERO)).position
+	var behind := next_rect().has_point(on_screen)
 	# Something to gather is a small tuft on the ground, its E cap only
 	# beside it (PIX-689: on screen, the reed patch read as nothing): the
 	# arrow stands over it, pointing down, till the hero is a cell from it.
@@ -843,14 +854,19 @@ func update_arrow() -> void:
 		var patch: Dictionary = world.view.patches.get(bearing["cell"], {})
 		gathering = patch.get("item", "") == bearing["gather"] and Gathering.is_ready(GameState.world, patch["id"])
 	var off: Vector2i = bearing.get("cell", Bearing.NOWHERE) - world.player_cell
-	arrow_over = target != Vector2.INF and area.has_point(on_screen) and gathering and maxi(absi(off.x), absi(off.y)) > 1
-	arrow.visible = target != Vector2.INF and (arrow_over or not area.has_point(on_screen))
+	var seen := area.has_point(on_screen) and not behind
+	arrow_over = target != Vector2.INF and seen and gathering and maxi(absi(off.x), absi(off.y)) > 1
+	arrow.visible = target != Vector2.INF and (arrow_over or not seen)
 	if not arrow.visible:
 		return
 	if arrow_over:
-		var over := get_viewport().get_canvas_transform() * (target - Vector2(0, MapView.TILE))
+		var over := to_screen(Rect2(target - Vector2(0, MapView.TILE), Vector2.ZERO)).position
 		arrow.position = Vector2(over.x, maxf(over.y, area.position.y + Marks.arrow_middle().y)).round()
 		arrow.way = Marks.way_of(Vector2.DOWN)
+	elif behind:
+		# Out from under the line below, right under the goal, pointing up at it.
+		arrow.position = on_screen.round()
+		arrow.way = Marks.way_of(Vector2.UP)
 	else:
 		var from := area.get_center()
 		var heading := (on_screen - from).normalized()
@@ -872,11 +888,13 @@ func update_arrow() -> void:
 	arrow.visible = not arrow.rect().grow(ARROW_CLEAR).intersects(hero_on_screen())
 
 
-## Where the arrow keeps to: the screen inside its inset, above the words
-## over the dock, never of a negative size (PIX-378).
+## Where the arrow keeps to: the screen itself (a phone's is wider than the
+## layout, a tablet's taller) inside its inset, above the words over the
+## dock, never of a negative size (PIX-378).
 func arrow_area() -> Rect2:
-	var bottom := _words_top() - 4.0
-	return Rect2(Vector2(ARROW_INSET, ARROW_INSET), Vector2(1280.0 - 2.0 * ARROW_INSET, maxf(0.0, bottom - 2.0 * ARROW_INSET)))
+	var area := Rect2(-root.offset, Touch.view_size(world)).grow(-ARROW_INSET)
+	area.end.y = maxf(area.position.y, _words_top() - 4.0 - ARROW_INSET)
+	return area
 
 
 ## Where the arrow points in the world, or Vector2.INF for nowhere.

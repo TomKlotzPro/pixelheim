@@ -215,6 +215,22 @@ func test_the_fullest_hud_keeps_its_pieces_apart() -> void:
 	Text.apply("en")
 
 
+## On touch a tap on the potion's slot is the only way to drink: it stands
+## well clear of the Menu there, still off the hero's plate with six skills.
+func test_on_touch_the_potion_stands_clear_of_the_menu() -> void:
+	Touch.forced = true
+	await _lend()
+	for entry: Dictionary in Skills.tree("mage"):
+		GameState.hero.skill_nodes.append(entry["id"])
+	dock.refresh()
+	dock._process(0.0)
+	await wait_process_frames(3)
+	Touch.forced = false
+	var slot := (dock.potion["slot"] as Control).get_global_rect()
+	assert_gte(dock.menu_button.position.x - slot.end.x, 40.0)
+	assert_gt(dock.skills_row.position.x, dock.plate.get_rect().end.x)
+
+
 ## Every ink the plates carry reads (4.5 to 1) over the brightest ground there
 ## is, snow in the sun, in the browser and on the desktop app's linear canvas.
 func test_the_plates_words_read_over_anything() -> void:

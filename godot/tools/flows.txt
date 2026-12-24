@@ -1723,7 +1723,8 @@ dock-menu-en | --map town --level 8 dockmenu --lang en | dockmenu=inventory,map,
 dock-menu-steer | --map town --level 8 --keys back,pad_up,pad_up | dockmenu=inventory,map,stats,skills,\[codex\],journal fits | screen
 # The quiet HUD: in calm play the skills and the potions beside the Menu fade
 # away (HudDock.rests); a fight or a wound keeps them up, and so does Options'
-# HUD always shown, turned on from its row. The corners' pieces, the Next line
+# HUD always shown, turned on from its row, which keeps the Next line through
+# a boss's fight too, under its bar. The corners' pieces, the Next line
 # and what stands by them keep off one another at their fullest: six skills
 # and a refused key's words, and a door's sign under the Next line, in French
 # with Large reading text; a pad's keys on them.
@@ -1731,6 +1732,7 @@ hud-rests | --map town --wait 5 | open=none skillrow=resting | town screen
 hud-fight | --map deepwood --level 12 --role mage fight --wait 5 | skillrow=shown | combat screen
 hud-hurt | --map town wounded --wait 5 | open=none skillrow=shown | town combat screen
 hud-kept | --map town --keys esc,s,s,e,d,w,e,esc,esc --wait 5 | open=none skillrow=shown | screen
+hud-kept-boss | --map seacave_grotto --at 21,13 --level 16 large fight --foe tidecaller --foe-left 0.8 --keys esc,s,s,e,d,w,e,esc,esc --wait 0.5 --zoom play --lang fr | open=none bossbar=[0-9]+% nextline=shown hudclash=none | combat dungeon screen lang
 hud-full-large | --map town --level 40 --role mage large --keys 1 --wait 0.5 --lang fr | skillrow=shown hudclash=none | combat screen lang
 hud-sign-large | --map town --at 25,20 large --wait 0.6 --zoom play --lang fr | hudclash=none | town screen lang
 hud-pad | --map town --level 40 --role mage --at 24,21 --keys pad_up --wait 0.6 --zoom play | skillrow=shown hudclash=none | screen

@@ -102,7 +102,7 @@ music | with fled or music: the track playing (PIX-251), ashnight while the Nigh
 nameplates | the named foes standing (a named monster, the week's legend, the one keeping the hero's gold) and how their words read, each as name:its level tag (- while it doesn't show):where its words stand - over (its head), under (its feet), left or right (of its figure: the hero stands where they would be over its head, and another foe under its feet, PIX-649) or faded: Duchess:Lv 6:left
 newcomer | with newcomer: how far chapter 1 got (PIX-592) - slimes, the reed's cell with the hero's level and health as it was picked and the highest level of the foes in sight of it, herb, each quest handed in, fell
 next | the main quest's next step, by id, once the Night of Ash is over: shield (PIX-255)
-nextline | while a message's plate is up: the Next line, shown or faded: shown (PIX-571: a message took the line's place for 6 to 8 s)
+nextline | while a message's plate or a boss's bar is up: the Next line, shown or faded: shown (PIX-571: a message took the line's place for 6 to 8 s)
 nextsays | the words of the Next line, as drawn now (PIX-657: « Hand it in to Innkeeper Sela » stood under « Quest complete » until the next E): Ask Sela the innkeeper for work - Pixelheim
 nightline | on the Night of Ash, in the village: the Next line, shown or faded, then fight while one is on: shown fight (PIX-507: it faded in the fights whose key it names)
 overflow | with overflow: pieces of an open screen running off the canvas (Solid Ground), or its words on the HUD's dock, clock or quill (PIX-346)

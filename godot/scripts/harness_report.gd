@@ -993,7 +993,7 @@ func field_next() -> String:
 
 
 func field_nextline() -> String:
-	if world.messages.message_box.modulate.a <= 0.0:
+	if world.messages.message_box.modulate.a <= 0.0 and not world.hud.boss_bar.showing():
 		return ""
 	var box: Control = world.hud.objective_box
 	return "shown" if box.visible and box.get_meta("fading_to", 0.0) > 0.0 else "faded"

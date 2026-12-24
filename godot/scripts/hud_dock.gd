@@ -13,6 +13,10 @@ extends Control
 
 ## Between the HUD's corner pieces and the screen's edges, in canvas pixels.
 const EDGE := Vector2(24, 16)
+## Between the potion's slot and the Menu; wider on touch, where a tap on the
+## slot is the only way to drink and one just off it opened the Menu.
+const MENU_GAP := 14
+const MENU_GAP_TOUCH := 40
 ## A bar's frame, the kit's; its strip fills the frame's content rect.
 const BAR := Vector2(120, 20)
 const XP_HEIGHT := 8
@@ -139,7 +143,8 @@ func _place() -> void:
 	var foot := 720.0 - EDGE.y
 	plate.position = Vector2(EDGE.x, foot - plate.size.y)
 	menu_button.position = Vector2(1280 - EDGE.x - menu_button.size.x, foot - menu_button.size.y)
-	skills_row.position = Vector2(menu_button.position.x - 14 - skills_row.size.x, foot - TAG_RISE - skills_row.size.y)
+	var gap := MENU_GAP_TOUCH if Touch.enabled() else MENU_GAP
+	skills_row.position = Vector2(menu_button.position.x - gap - skills_row.size.x, foot - TAG_RISE - skills_row.size.y)
 	menu.position = Vector2(1280 - EDGE.x - menu.size.x, top() - menu.size.y - 4)
 
 
