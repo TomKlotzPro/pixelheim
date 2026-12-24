@@ -172,3 +172,31 @@ func test_a_face_stands_clear_of_the_words() -> void:
 	GameState.settings.large_text = before[0]
 	GameState.settings.reduce_motion = before[1]
 	Text.apply("en")
+
+
+## Up as the talk opens, a hop of one art pixel as a page turns, then still;
+## none of it moves a word, and none of it plays with Reduce motion.
+func test_a_face_moves_once_and_no_word_with_it() -> void:
+	var before: bool = GameState.settings.reduce_motion
+	for still: bool in [true, false]:
+		GameState.settings.reduce_motion = still
+		var box := DialogueBox.new()
+		box.npc = {"id": "villager_bram", "name": "Bram", "sprite": "bram", "lines": ["I lean.", "I lean on it."]}
+		add_child(box)
+		# A talk holds the world, and wait_seconds with it.
+		await get_tree().create_timer(0.4).timeout
+		var rest := box.face.position
+		var words := box.text.get_global_rect()
+		box._advance()
+		if still:
+			assert_null(box._move, "still with Reduce motion")
+		else:
+			box._move.custom_step(0.01)
+			assert_between(box.face.position.y, rest.y - DialogueBox.FACE_PX, rest.y - 1.0, "a hop of an art pixel")
+			box._move.custom_step(1.0)
+		await wait_process_frames(1)
+		assert_eq(box.text.get_global_rect(), words, "the words stay")
+		assert_eq(box.face.position, rest, "back where it stood")
+		box.close()
+		await get_tree().process_frame
+	GameState.settings.reduce_motion = before

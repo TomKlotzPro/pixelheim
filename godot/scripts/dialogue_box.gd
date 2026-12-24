@@ -23,6 +23,8 @@ const FACE := 64 * FACE_PX
 ## The foot of the window's parchment, up from the window's own: the line of
 ## its frame that a face's cut foot stands behind.
 const FRAME := 11
+## How far down a face starts as the talk opens, before it rises.
+const RISE := 48.0
 
 var npc: Dictionary
 ## A question at the end (PIX-192): the answers' labels, and what picks one.
@@ -52,6 +54,7 @@ var panel: PanelContainer
 var tab: PanelContainer
 ## The speaker's face, null for a narrator or someone not drawn yet.
 var face: TextureRect
+var _move: Tween
 ## The dock stands under the window and is put aside while a talk is open
 ## (PIX-669: a French rank's long line made it wider than the window, its
 ## ends out either side of the Kings' Deep stair's question): see-through,
@@ -139,6 +142,7 @@ func _open() -> void:
 	frame.add_child(tab)
 	panel.resized.connect(func() -> void: tab.position.y = panel.position.y - 22)
 	_show()
+	_stir(RISE, Tween.EASE_OUT)
 
 
 ## Whose face this is: a villager's sprite, or the id of someone who speaks
@@ -164,6 +168,17 @@ func _face() -> Control:
 	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(face)
 	return stage
+
+
+## The face comes to its place from `off` canvas pixels away, once: up from
+## behind the frame as a talk opens, down from a hop as a page turns.
+func _stir(off: float, ease_type: Tween.EaseType) -> void:
+	if face == null or GameState.settings.reduce_motion:
+		return
+	if _move != null:
+		_move.kill()
+	_move = create_tween()
+	_move.tween_property(face, "position:y", float(FACE_PX), 0.15).from(FACE_PX + off).set_ease(ease_type).set_trans(Tween.TRANS_QUAD)
 
 
 ## The speaker's head and shoulders (PIX-405: the whole figure stood small
@@ -327,6 +342,7 @@ func _show() -> void:
 	text.text = npc["lines"][page]
 	if face != null:
 		face.texture = Faces.of(_speaker(), text.text)
+		_stir(-FACE_PX, Tween.EASE_IN)
 	var last: bool = page >= npc["lines"].size() - 1
 	counter.text = "" if npc["lines"].size() == 1 else "%d / %d" % [page + 1, npc["lines"].size()]
 	for child in hints.get_children():
