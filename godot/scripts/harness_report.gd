@@ -442,8 +442,8 @@ func field_dockmenu() -> String:
 		if (row["line"] as Control).visible:
 			lines.append("[%s]" % row["id"] if at == dock.menu_focus else String(row["id"]))
 	var menu: Rect2 = dock.menu.get_global_rect()
-	# Clear of the "Next" line too (PIX-388: it hid the line's end).
-	var fits: bool = Rect2(0, 0, 1280, 720).encloses(menu) and menu.end.y <= dock.words_top()
+	# Clear of the pieces it opens over.
+	var fits: bool = Rect2(0, 0, 1280, 720).encloses(menu) and menu.end.y <= dock.top()
 	return "%s %s" % [",".join(lines), "fits" if fits else "off"]
 
 
@@ -795,6 +795,11 @@ func field_hudclash() -> String:
 	# « +219 XP » went up behind the way out's).
 	if hud.nameplate.visible and hud.nameplate.modulate.a > 0.5:
 		shown.append(["sign", hud.nameplate.get_global_rect()])
+	# The corners' own pieces, against one another and the HUD's words.
+	for piece in hud.dock.pieces():
+		shown.append(["dock", piece.get_global_rect()])
+	if hud.clock_plate != null and hud.clock_plate.is_visible_in_tree():
+		shown.append(["clock", hud.clock_plate.get_global_rect()])
 	shown.append(["hero", hud.hero_on_screen()])
 	var clashes: PackedStringArray = []
 	for i in shown.size():
@@ -807,12 +812,15 @@ func field_hudclash() -> String:
 			# map's edge.
 			if pair.has("hero") and not (pair.has("card") or pair.has("arrow") or pair.has("prompt")):
 				continue
-			if pair.has("prompt") and not (pair.has("hero") or pair.has("float") or pair.has("next") or pair.has("sign")):
+			if pair.has("prompt") and not (pair.has("hero") or pair.has("float") or pair.has("next") or pair.has("sign") or pair.has("dock")):
 				continue
 			# And a title card (PIX-689: « The Old Kings' Hoard » stood on
 			# the way out's), and the E cap (PIX-692: a signpost's stood
 			# behind its plate).
-			if pair.has("sign") and not (pair.has("float") or pair.has("card") or pair.has("prompt")):
+			if pair.has("sign") and not (pair.has("float") or pair.has("card") or pair.has("prompt") or pair.has("next")):
+				continue
+			# What rises over the world may rise by a corner.
+			if pair.has("float") and (pair.has("dock") or pair.has("clock")):
 				continue
 			pair.sort()
 			var said := "%s/%s" % pair
@@ -1225,6 +1233,14 @@ func field_signposts() -> String:
 func field_skillfx() -> String:
 	var fx: SkillFx = world.fx.skills
 	return "%s drawn %d" % [",".join(fx.asked), fx.drawn] if not fx.asked.is_empty() else ""
+
+
+func field_skillrow() -> String:
+	var dock: HudDock = world.hud.dock
+	if dock == null:
+		return ""
+	var alpha := dock.skills_row.modulate.a
+	return "shown" if alpha >= 1.0 else "resting" if alpha <= 0.0 else "fading"
 
 
 func field_slow() -> String:

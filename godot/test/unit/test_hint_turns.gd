@@ -843,6 +843,25 @@ func test_a_message_stands_over_the_line_and_is_short() -> void:
 	assert_false(messages.up(), "the stats opened: the level's plate is answered")
 
 
+## The Next line steps aside for a fight, unless Options keeps all the HUD
+## shown; a boss's bar, which would lie on it, takes its place either way.
+func test_a_fight_fades_the_line_unless_the_hud_is_kept() -> void:
+	var was := GameState.progression.prologue
+	GameState.progression.prologue = Prologue.DONE
+	hud.build_line(hud.root)
+	var stands := func() -> bool:
+		hud.update_objective()
+		return hud.objective_box.get_meta("fading_to") > 0.0
+	assert_true(stands.call(), "calm")
+	(world.foes as FakeFoes).fighting = true
+	assert_false(stands.call(), "a fight")
+	GameState.settings.hud_always = true
+	assert_true(stands.call(), "Options: HUD always shown")
+	hud.boss_bar.modulate.a = 1.0
+	assert_false(stands.call(), "a boss's bar")
+	GameState.progression.prologue = was
+
+
 ## PIX-571: « Pixelheim » stood on the hero at the town's gate (placed as
 ## they came in, they walked under it), the forest's card opened mid-fight
 ## over the camp, and the cellars' stood on over the keep's hall, the hero

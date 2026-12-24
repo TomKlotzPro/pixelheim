@@ -22077,10 +22077,6 @@ msgid "HP"
 msgstr "PV"
 
 #: scripts/hud_dock.gd
-msgid "Lv %d %s"
-msgstr "Niv. %d %s"
-
-#: scripts/hud_dock.gd
 msgid "Map"
 msgstr "Carte"
 
@@ -22773,6 +22769,10 @@ msgid "Fullscreen"
 msgstr "Plein écran"
 
 #: scripts/options_screen.gd
+msgid "HUD always shown"
+msgstr "Interface toujours affichée"
+
+#: scripts/options_screen.gd
 msgid "Hints"
 msgstr "Astuces"
 
@@ -22875,6 +22875,10 @@ msgstr "Liseré des lumières"
 #: scripts/options_screen.gd
 msgid "Shadows"
 msgstr "Ombres"
+
+#: scripts/options_screen.gd
+msgid "Skills and potions stay on the screen, and your next step through a fight. Off, they fade and are back the moment they matter."
+msgstr "Compétences et potions restent à l'écran, et votre prochaine étape pendant les combats. Désactivé, elles s'effacent et reviennent dès qu'elles comptent."
 
 #: scripts/options_screen.gd
 msgid "Sound"
@@ -24715,6 +24719,10 @@ msgstr "Chaque niveau apporte %d points de caractéristique à dépenser."
 #: scripts/stats_screen.gd
 msgid "HP %d/%d    %s %d/%d"
 msgstr "PV %d/%d    %s %d/%d"
+
+#: scripts/stats_screen.gd
+msgid "Lv %d %s"
+msgstr "Niv. %d %s"
 
 #: scripts/stats_screen.gd
 msgid "Mastered."

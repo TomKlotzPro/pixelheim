@@ -160,6 +160,7 @@ func _build() -> Array[Dictionary]:
 	out.append(_switch_row(1, "Light relief", "relief", "Lamps and your lantern shape what they light: the side facing the flame catches it. Off, light falls flat."))
 	# Every light's rim on what stands (PIX-531, PIX-546).
 	out.append(_switch_row(1, "Rim light", "rim", "Lamps, fires, the moon and lightning outline what stands near them at night. Off, nothing is outlined."))
+	out.append(_switch_row(1, "HUD always shown", "hud_always", "Skills and potions stay on the screen, and your next step through a fight. Off, they fade and are back the moment they matter."))
 	# Accessibility (PIX-160).
 	out.append({"tab": 2, "label": "Language", "value": _language_name(settings.language), "adjust": _language, "help": "The language the game speaks. The world reloads in it at once, right where you stand."})
 	out.append(_switch_row(2, "Large reading text", "large_text", "Dialogue, story, hints and the log in bigger type, and messages stay on screen half as long again."))

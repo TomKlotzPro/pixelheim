@@ -191,8 +191,8 @@ func test_stats_and_skills_fit_in_large_text() -> void:
 ## PIX-683: with Large reading text the French Next line ran off both edges
 ## of the canvas, « À suivre » and the count cut. Every step the line can
 ## say (the story's and every quest's, after the longest place and with a
-## count), in English and French at either size, keeps between the title's
-## margins on two lines at most, three in Large reading text, as a message's
+## count), in English and French at either size, keeps to the top left, clear
+## of the clock, on two lines at most, three in Large reading text, as a message's
 ## plate does (test_hint_turns).
 func test_the_next_line_keeps_to_the_canvas() -> void:
 	var before: bool = GameState.settings.large_text
@@ -232,7 +232,7 @@ func test_the_next_line_keeps_to_the_canvas() -> void:
 				var box := hud.objective_box.get_rect()
 				var lines := hud.objective_label.get_line_count()
 				most = maxi(most, lines)
-				assert_true(box.position.x >= 80.0 and box.end.x <= 1200.0 and lines <= (3 if large else 2), "%s, %s: %s (%s, %d lines)" % [language, "large" if large else "normal", line, box, lines])
+				assert_true(box.position == HudDock.EDGE and box.end.x <= 800.0 and lines <= (3 if large else 2), "%s, %s: %s (%s, %d lines)" % [language, "large" if large else "normal", line, box, lines])
 	gut.p("the most lines a Next line takes: %d" % most)
 	GameState.settings.large_text = before
 

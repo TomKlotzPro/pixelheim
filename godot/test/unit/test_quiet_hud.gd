@@ -1,0 +1,239 @@
+extends GutTest
+## The quiet HUD: small dark pieces in the corners in place of the wooden bar
+## (992 by 113 px along the bottom, at all times). What rests in calm play,
+## what wakes it, what keeps it always, and that nothing it says is lost, run
+## over or washed out by the ground under it.
+
+const HudDockScript := preload("res://scripts/hud_dock.gd")
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+const CANVAS := Rect2(0, 0, 1280, 720)
+
+var dock: HudDock
+var _kept: Array = []
+var _was := {}
+
+
+func before_each() -> void:
+	_kept = [GameState.hero, GameState.pack]
+	for setting: String in ["hud_always", "reduce_motion"]:
+		_was[setting] = GameState.settings.get(setting)
+		GameState.settings.set(setting, false)
+
+
+func after_each() -> void:
+	DesktopLook.linear = false
+	GameState.hero = _kept[0]
+	GameState.pack = _kept[1]
+	for setting: String in _was:
+		GameState.settings.set(setting, _was[setting])
+
+
+## A dock over a hero of `role`, laid out, its first look over.
+func _lend(role := "mage") -> void:
+	var lent: Node = autofree(GameStateScript.new())
+	lent.new_game("Aldegonde", role)
+	GameState.hero = lent.hero
+	GameState.pack = lent.pack
+	dock = HudDockScript.new()
+	dock.world = autofree(preload("res://test/bare_world.gd").new())
+	dock.world.player = Player.new()
+	dock.world.player.world = dock.world
+	dock.world.foes = Foes.new()
+	add_child_autofree(dock)
+	# Its frames are the test's to run.
+	dock.set_process(false)
+	dock._process(0.0)
+	await wait_process_frames(3)
+
+
+## `seconds` of play, thirty frames to each.
+func _play(seconds: float) -> void:
+	for _frame in ceili(seconds * 30.0):
+		dock._process(1.0 / 30.0)
+
+
+func _calm_down() -> void:
+	_play(HudDock.REST_AFTER_S + HudDock.REST_FADE_S + 0.2)
+
+
+func _seen() -> float:
+	return dock.skills_row.modulate.a
+
+
+func test_the_skills_rest_in_calm_play_and_the_hero_stays_read() -> void:
+	await _lend()
+	assert_eq(_seen(), 1.0, "there as the game opens")
+	_play(HudDock.REST_AFTER_S - 0.2)
+	assert_eq(_seen(), 1.0, "not before a while of calm")
+	_play(HudDock.REST_FADE_S + 0.4)
+	assert_eq(_seen(), 0.0, "then gone")
+	assert_eq([dock.plate.modulate.a, dock.menu_button.modulate.a], [1.0, 1.0], "health, energy, level, gold and the Menu stay")
+	assert_false(dock.skills_row in dock.pieces(), "and leaves its place to the world")
+	dock.modulate.a = 0.0
+	assert_eq(dock.pieces(), [] as Array[Control], "a talk puts the rest aside")
+
+
+func test_what_matters_brings_them_back_at_once() -> void:
+	await _lend()
+	var hero := GameState.hero
+	var most := int(hero.stats["maxHp"])
+	var cost := int(Skills.docked(hero)[0]["mpCost"])
+	var causes := {
+		"a fight": [func() -> void: dock.world.foes.hunted_at = GameClock.played(), func() -> void: dock.world.foes.hunted_at = -100.0],
+		"a blow": [func() -> void: hero.hp = most - 1, func() -> void: hero.hp = most],
+		"a skill it can't pay for now": [func() -> void: hero.mp = cost - 1, func() -> void: pass],
+		"the energy back for it": [func() -> void: hero.mp = cost, func() -> void: pass],
+		"a potion found": [func() -> void:
+			GameState.pack.items["potion_hp"] = int(GameState.pack.items.get("potion_hp", 0)) + 1
+			dock.refresh(), func() -> void: pass],
+		"a key pressed for nothing": [func() -> void: dock.refuse(HudDock.POTION), func() -> void: pass],
+		"a cast": [func() -> void: dock.world.player.skill_ready = false, func() -> void: dock.world.player.skill_ready = true],
+		"the menu opened": [func() -> void: dock.toggle_menu(), func() -> void: dock.toggle_menu()],
+	}
+	for cause: String in causes:
+		_calm_down()
+		assert_eq(_seen(), 0.0, "calm before " + cause)
+		(causes[cause][0] as Callable).call()
+		_play(0.15)
+		assert_eq(_seen(), 1.0, cause)
+		(causes[cause][1] as Callable).call()
+
+
+func test_they_never_rest_while_they_are_needed() -> void:
+	await _lend()
+	var hero := GameState.hero
+	hero.hp = int(hero.stats["maxHp"]) / 2 - 1
+	_play(20.0)
+	assert_eq(_seen(), 1.0, "under half health, the potion stays in sight")
+	hero.hp = int(hero.stats["maxHp"])
+	dock.world.foes.hunted_at = GameClock.played() + 100.0
+	_play(20.0)
+	assert_eq(_seen(), 1.0, "a long fight")
+	dock.world.foes.hunted_at = -100.0
+	GameState.progression.prologue = Prologue.EMBERS
+	_play(20.0)
+	GameState.progression.prologue = Prologue.DONE
+	assert_eq(_seen(), 1.0, "the first night, which teaches the keys")
+
+
+func test_the_option_keeps_them_and_reduce_motion_never_fades() -> void:
+	await _lend()
+	GameState.settings.hud_always = true
+	_play(20.0)
+	assert_eq(_seen(), 1.0, "Options: HUD always shown")
+	GameState.settings.hud_always = false
+	GameState.settings.reduce_motion = true
+	dock.wake()
+	var between := false
+	for _frame in 300:
+		dock._process(1.0 / 30.0)
+		between = between or (_seen() > 0.0 and _seen() < 1.0)
+	assert_eq(_seen(), 0.0, "resting all the same")
+	assert_false(between, "there or not there, never on its way")
+	assert_false(HudDock.rests(1000.0, true))
+
+
+## The option travels with the settings, not the save.
+func test_the_option_is_kept() -> void:
+	var path := "user://test_quiet_hud.cfg"
+	var settings := GameSettings.new(path)
+	assert_false(settings.hud_always, "off until asked for")
+	settings.hud_always = true
+	settings.save_file()
+	var back := GameSettings.new(path)
+	back.load_file()
+	assert_true(back.hud_always)
+	DirAccess.remove_absolute(path)
+
+
+func test_calm_play_covers_less_than_half_of_what_the_bar_did() -> void:
+	await _lend()
+	GameState.pack.gold = 99999
+	GameState.hero.level = 20
+	dock.refresh()
+	_calm_down()
+	await wait_process_frames(3)
+	var covered := 0.0
+	for piece in dock.pieces():
+		covered += piece.get_rect().get_area()
+	assert_lt(covered, 992.0 * 113.0 / 2.0, "%d px" % covered)
+	assert_gte(dock.top(), 636.0, "the camera's floor (test_camera_rig)")
+
+
+func test_a_key_with_no_skill_draws_no_slot() -> void:
+	await _lend()
+	var held := Skills.docked(GameState.hero).filter(func(skill: Dictionary) -> bool: return not skill.is_empty()).size()
+	assert_eq(dock.slots.filter(func(slot: Dictionary) -> bool: return (slot["slot"] as Control).visible).size(), held)
+
+
+## Six skills, long numbers and points waiting, in both languages: every
+## piece on the screen and clear of the others, and a companion's bar in the
+## place kept for it.
+func test_the_fullest_hud_keeps_its_pieces_apart() -> void:
+	for code: String in ["en", "fr"]:
+		Text.apply(code)
+		await _lend()
+		var hero := GameState.hero
+		for entry: Dictionary in Skills.tree("mage"):
+			hero.skill_nodes.append(entry["id"])
+		hero.level = 40
+		hero.stat_points = 18
+		hero.skill_points = 9
+		GameState.pack.gold = 123456
+		dock.refresh()
+		dock._process(0.0)
+		await wait_process_frames(3)
+		var top := dock.plate.position.y
+		var bar := Control.new()
+		bar.custom_minimum_size = Vector2(200, 20)
+		dock.company.add_child(bar)
+		dock.company.show()
+		await wait_process_frames(3)
+		assert_lt(dock.plate.position.y, top - 19.0, "%s: a companion's bar has its place over the hero's" % code)
+		assert_true(dock.plate.get_global_rect().encloses(bar.get_global_rect()))
+		assert_string_contains(dock.menu_button.text, "+", "%s: points waiting are counted" % code)
+		var pieces := dock.pieces()
+		assert_eq(pieces.size(), 3)
+		for at in pieces.size():
+			assert_true(CANVAS.encloses(pieces[at].get_global_rect()), "%s: %s" % [code, pieces[at].get_global_rect()])
+			for other in range(at + 1, pieces.size()):
+				assert_false(pieces[at].get_global_rect().intersects(pieces[other].get_global_rect()), "%s: %d on %d" % [code, at, other])
+	Text.apply("en")
+
+
+## Every ink the plates carry reads (4.5 to 1) over the brightest ground there
+## is, snow in the sun, in the browser and on the desktop app's linear canvas.
+func test_the_plates_words_read_over_anything() -> void:
+	for is_linear: bool in [false, true]:
+		DesktopLook.linear = is_linear
+		var alpha := UiStyle.dark().a
+		for ground: Color in [Color.WHITE, Color("f2c14e"), Color.BLACK]:
+			var under: Color
+			if is_linear:
+				under = ground.srgb_to_linear().lerp(UiStyle.NIGHT.srgb_to_linear(), alpha).linear_to_srgb()
+			else:
+				under = ground.lerp(UiStyle.NIGHT, alpha)
+			for ink: Color in [UiStyle.CREAM, UiStyle.DUSK, UiStyle.GOLD, HudDock.BARS["hp"][1]]:
+				var reads := (_light(ink) + 0.05) / (_light(under) + 0.05)
+				assert_gte(reads, 4.5, "%s over %s, linear %s: %.1f" % [ink.to_html(false), ground.to_html(false), is_linear, reads])
+
+
+func _light(color: Color) -> float:
+	return color.srgb_to_linear().get_luminance()
+
+
+## A door's plate that would stand on the Next line stands under it, beside
+## the sign; the arrow goes down past the line, never off the screen's left.
+func test_the_next_line_keeps_the_top_left_to_itself() -> void:
+	var line := Rect2(HudDock.EDGE, Vector2(613, 30))
+	var plate := Vector2(188, 82)
+	var foot := Vector2(592, 100)
+	assert_true(Rect2(Hud.plate_spot(foot, plate, CANVAS.size, 45.0), plate).intersects(line), "left alone, on the line")
+	var spot := Hud.plate_spot(foot, plate, CANVAS.size, 45.0, line.end.y + Hud.LINE_GAP)
+	assert_false(Rect2(spot, plate).intersects(line))
+	assert_gte(spot.x, foot.x + 45.0, "beside the sign it names")
+	for x: float in [13.0, 200.0, 600.0]:
+		var arrow := Rect2(x, 13, 26, 26)
+		arrow.position += Hud.Arrow.clear_of(arrow, line)
+		assert_false(arrow.intersects(line), "from x %d" % x)
+		assert_true(CANVAS.encloses(arrow), "from x %d" % x)
