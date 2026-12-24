@@ -293,6 +293,18 @@
       "said": "A chest frozen in where nobody could stop to open it. A ring for quick feet, and a note: \"If you are reading this, well slid.\""
     },
     {
+      "id": "shafts_brakeman",
+      "mapId": "shafts",
+      "x": 1,
+      "y": 10,
+      "look": "chest",
+      "loot": {
+        "kind": "gear",
+        "itemId": "brakemans_cap"
+      },
+      "said": "The brakeman's locker, behind a rock nobody could shift by hand. His cap is inside, and his notice. That explains the carts."
+    },
+    {
       "id": "shafts_cheese",
       "mapId": "shafts",
       "x": 19,

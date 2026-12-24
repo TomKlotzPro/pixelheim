@@ -545,6 +545,10 @@ msgid "Blackiron Sabatons"
 msgstr "Solerets de Fernoir"
 
 #: assets/data/catalog.json
+msgid "Blackiron had one brakeman, and nothing ever moved him. Then he retired. The carts did not."
+msgstr "Fernoir n'avait qu'un serre-freins, et rien ne l'a jamais fait bouger. Puis il a pris sa retraite. Pas les wagonnets."
+
+#: assets/data/catalog.json
 msgid "Blight"
 msgstr "Flétrissure"
 
@@ -571,6 +575,10 @@ msgstr "Bottes au sec"
 #: assets/data/catalog.json
 msgid "Border-guard issue. The soles outlast the guards."
 msgstr "Dotation des gardes-frontières. Les semelles survivent aux gardes."
+
+#: assets/data/catalog.json
+msgid "Brakeman's Cap"
+msgstr "Casquette du serre-freins"
 
 #: assets/data/catalog.json
 msgid "Bram's Milk Pail"
@@ -21723,6 +21731,10 @@ msgstr "Le passage des Marais de Fange"
 #: assets/maps/interactables.json
 msgid "The Old Guard's Camp"
 msgstr "Le camp de l'ancienne garde"
+
+#: assets/maps/interactables.json
+msgid "The brakeman's locker, behind a rock nobody could shift by hand. His cap is inside, and his notice. That explains the carts."
+msgstr "Le casier du serre-freins, derrière un rocher que personne n'aurait pu pousser à la main. Dedans, sa casquette et sa lettre de démission. Voilà qui explique les wagonnets."
 
 #: assets/maps/interactables.json
 msgid "The one strongbox the dragon didn't sit on, and in it the Obsidian Blade, black as the inside of a mountain."

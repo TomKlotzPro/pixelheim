@@ -545,6 +545,10 @@ msgid "Blackiron Sabatons"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Blackiron had one brakeman, and nothing ever moved him. Then he retired. The carts did not."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Blight"
 msgstr ""
 
@@ -570,6 +574,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Border-guard issue. The soles outlast the guards."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Brakeman's Cap"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -21722,6 +21730,10 @@ msgstr ""
 
 #: assets/maps/interactables.json
 msgid "The Old Guard's Camp"
+msgstr ""
+
+#: assets/maps/interactables.json
+msgid "The brakeman's locker, behind a rock nobody could shift by hand. His cap is inside, and his notice. That explains the carts."
 msgstr ""
 
 #: assets/maps/interactables.json

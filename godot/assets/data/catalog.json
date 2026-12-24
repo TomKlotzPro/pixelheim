@@ -2441,6 +2441,17 @@
         "dexterity": 1
       },
       "quirk": "quick_roll"
+    },
+    "brakemans_cap": {
+      "name": "Brakeman's Cap",
+      "category": "apparel",
+      "sprite": "helm",
+      "weight": 2,
+      "value": 190,
+      "description": "Blackiron had one brakeman, and nothing ever moved him. Then he retired. The carts did not.",
+      "armor": 4,
+      "slot": "head",
+      "quirk": "steadfast"
     }
   },
   "roles": {
