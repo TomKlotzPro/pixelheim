@@ -310,6 +310,10 @@ func field_carry() -> String:
 	return ""
 
 
+func field_casts() -> String:
+	return noted("casts")
+
+
 func field_change() -> String:
 	if not flags.has("fades"):
 		return ""
@@ -336,7 +340,7 @@ func field_cpu() -> String:
 
 
 func field_craft() -> String:
-	if HeroRules.craft(GameState.hero, GameState.pack).is_empty() or world.player == null:
+	if world.player == null:
 		return ""
 	return "finishers:%d,counters:%d,slipped:%d" % [world.player.finishers, world.player.counters, world.player.slipped]
 
@@ -851,6 +855,14 @@ func field_lamplight() -> String:
 	return "posts %d/%d panes %d flames %d beams %d" % [lit, view.lamps.size(), shown.call(view.panes), shown.call(view.flames), shown.call(view.beams)]
 
 
+func field_letteropen() -> String:
+	var journal := _letters_page()
+	if journal == null:
+		return ""
+	var open := range(journal.pages.size()).filter(func(at: int) -> bool: return (journal.pages[at].get_meta("letter") as Control).visible)
+	return "%s/%d" % [",".join(open.map(func(at: int) -> String: return str(at + 1))), journal.pages.size()]
+
+
 func field_letters() -> String:
 	var letters := _letters()
 	if letters.is_empty():
@@ -1079,7 +1091,7 @@ func field_reading() -> String:
 	for screen in shown:
 		var card: ScrollContainer = null
 		for name: String in ["info_scroll", "about", "reader"]:
-			if screen.get(name) is ScrollContainer:
+			if is_instance_valid(screen.get(name)) and screen.get(name) is ScrollContainer:
 				card = screen.get(name)
 				break
 		if card == null or not Layout.runs_long(card):
@@ -1442,6 +1454,22 @@ func field_tricks() -> String:
 
 func field_turns() -> String:
 	return noted("turns")
+
+
+func field_verdict() -> String:
+	var pack: InventoryScreen = null
+	for node in world.get_children():
+		if node is InventoryScreen:
+			pack = node
+	if pack == null:
+		return ""
+	var marks := pack.list.find_children("*", "HBoxContainer", true, false).filter(func(mark: Node) -> bool: return mark.has_meta("verdict"))
+	var said: PackedStringArray = []
+	for verdict: String in ["better", "mixed", "same", "worse"]:
+		var count := marks.filter(func(mark: Node) -> bool: return mark.get_meta("verdict") == verdict).size()
+		if count > 0:
+			said.append("%s %d" % [verdict, count])
+	return " ".join(said)
 
 
 func field_waiting() -> String:

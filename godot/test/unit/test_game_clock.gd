@@ -18,7 +18,7 @@ const RUN_ON := ["saves_screen.gd", "screen.gd", "sound.gd", "world_camera.gd", 
 ## What a fight is timed in: they read `played` alone.
 const FIGHT := [
 	"player.gd", "enemy.gd", "trick_brain.gd", "elite_brain.gd", "boss_brain.gd", "telegraph.gd", "firebolt.gd", "world_foes.gd",
-	"world_bells.gd", "world_soundscape.gd", "escort.gd", "sword_craft.gd", "upkeep.gd", "fishing_line.gd",
+	"world_bells.gd", "world_soundscape.gd", "escort.gd", "weapon_craft.gd", "upkeep.gd", "fishing_line.gd",
 ]
 
 

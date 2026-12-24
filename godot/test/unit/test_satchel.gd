@@ -58,7 +58,7 @@ func test_the_letters_are_rows_by_their_address_to_deliver() -> void:
 	assert_eq(story[5]["id"], Relics.quest_id(), "then what else carries the story")
 	var wenna := _row("letter_wenna")
 	assert_eq(wenna["title"], "Letter to Old Wenna, Saltmere")
-	assert_eq([wenna["delivered"], wenna["follows"], wenna["letter"]], [false, true, true])
+	assert_eq([wenna["follows"], wenna["letter"]], [true, true])
 	assert_eq(wenna["line"], Quests.by_id("letter_wenna")["brief"], "where it goes, the envelope's step: its title names the place")
 	assert_eq(wenna["detail"], Catalog.item("letter_wenna")["description"], "the envelope, under the list")
 	assert_string_contains(wenna["detail"], "A courier never reads the post")
@@ -86,26 +86,23 @@ func test_the_letters_are_rows_by_their_address_to_deliver() -> void:
 		assert_eq(row["lead"]["who"], RECIPIENTS[quest_id], "%s leads to its recipient" % quest_id)
 
 
-func test_a_delivered_letter_is_answered_and_shows_its_answer() -> void:
+## The threads are what's left to do: a letter delivered leaves them for the
+## journal's Letters page.
+func test_a_delivered_letter_leaves_the_threads() -> void:
 	state.questing.finish_dialogue("elder")
 	state.questing.finish_dialogue("saltmere_wenna")
-	var wenna := _row("letter_wenna")
-	assert_true(wenna["delivered"], "still in the satchel's list, delivered")
-	assert_false(wenna["follows"], "nothing left to follow")
-	assert_eq(wenna["line"], "Wenna answered, with Tam's last postcard.")
-	assert_string_contains(wenna["detail"], "I've brought cheese.", "the answer's heart under the list")
-	assert_false(_row("letter_pell")["delivered"])
+	assert_eq(_row("letter_wenna"), {}, "delivered")
+	assert_ne(_row("letter_pell"), {}, "the next still there")
+	assert_true(Letters.satchel(state.progression)[0]["delivered"], "kept in the satchel to read")
 	assert_false(Journal.follow(state.progression, "letter_wenna"), "a delivered letter isn't followed")
 	assert_eq(state.progression.tracked, "")
-	for quest: Dictionary in Letters.all():
-		assert_lte(String(quest["gist"]).length(), 200, "%s's answer fits the two lines under the list" % quest["id"])
 
 
 func test_a_letter_whose_keepsake_came_home_is_answered_too() -> void:
 	state.progression.hunted.append("tidecaller")
 	state.questing.finish_dialogue("elder")
 	assert_false(state.progression.quests.has("letter_wenna"), "never given")
-	assert_true(_row("letter_wenna")["delivered"], "but answered, the ladle home")
+	assert_eq(_row("letter_wenna"), {}, "but answered, the ladle home")
 	assert_eq(Letters.satchel(state.progression).size(), 4)
 
 

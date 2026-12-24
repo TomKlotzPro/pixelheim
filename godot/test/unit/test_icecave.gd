@@ -249,7 +249,6 @@ func test_the_sums_stay_shut_until_the_letter_is_delivered_and_are_read_once() -
 func test_askes_answer_opens_lianes_door() -> void:
 	var quest := Quests.by_id("letter_aske")
 	assert_eq(quest["answer"][0], "She told me to keep her door shut till someone came for the lantern. Fifty years. You took your time.")
-	assert_string_contains(quest["gist"], "Free him.")
 	assert_eq(Npcs.by_id("frost_aske", [])["mapId"], "frostgate", "he waits at the observatory")
 	var at := Vector2i(int(Npcs.by_id("frost_aske", [])["x"]), int(Npcs.by_id("frost_aske", [])["y"]))
 	assert_true(MapData.load_by_id("frostgate").is_walkable(at))

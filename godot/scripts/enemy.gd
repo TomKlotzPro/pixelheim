@@ -1285,6 +1285,12 @@ func _shove(delta: float) -> Vector2:
 	return share
 
 
+## Whether it stands open to a blow struck from `spot`: stunned, or its back
+## turned (a rogue's finisher).
+func open_from(spot: Vector2) -> bool:
+	return ailments.is_stunned() or (Gait.VECTORS[facing] as Vector2).dot(global_position.direction_to(spot)) < -0.5
+
+
 ## A landed swing: `damage` is already Bestiary.hero_attack's verdict, and
 ## `crit` whether it was one; `infliction` is the hero's afflicting passive,
 ## if any; `blow` what it sounds like (PIX-411: the weapon's, a spell's);

@@ -74,10 +74,13 @@ static func drink_rules() -> Dictionary:
 	return _data()["drink"]
 
 
-## A role's own way with a weapon's kind (its item's sprite, PIX-693): the
-## chain, the last-instant roll, the energy (SwordCraft); {} for none.
+## A role's own way with a weapon's kind (its item's sprite, "" for bare
+## hands): the last-instant roll every hero has (`timing`), and the rhythm
+## that role fights with it, else the weapon's own (WeaponCraft).
 static func craft(role_id: String, weapon: String) -> Dictionary:
-	return (_data()["craft"].get(role_id, {}) as Dictionary).get(weapon, {})
+	var rules: Dictionary = _data()["craft"]
+	var rhythm := String((rules["roles"].get(role_id, {}) as Dictionary).get(weapon, rules["weapons"].get(weapon, "")))
+	return {"timing": rules["timing"]}.merged(rules["rhythms"].get(rhythm, {}))
 
 
 ## How far every blow reaches (PIX-410): Reach reads it.

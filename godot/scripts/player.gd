@@ -249,43 +249,18 @@ func _physics_process(delta: float) -> void:
 		gait.walk(gait.drawn_way(dodge_dir, _dir_name()), (global_position - rolled_from).length(), delta)
 		return
 	if attacking:
+		if drawing:
+			_hold_draw()
 		if not striking:
 			return
 		# Swings root the hero; damage lands on every foe the swing reaches
 		# during its striking frames (a shot's on the one it flew to, once).
 		if Reach.swing(art["attack"]).get("shot", false) and not hit_this_swing.is_empty():
 			return
-		for body: Node in struck():
+		for body: Enemy in struck():
 			if body not in hit_this_swing:
 				hit_this_swing.append(body)
-				# A blow after a priming dodge is a sure crit, once (PIX-190).
-				var primed := GameClock.played() < crit_primed_until
-				var counter := not craft.rules.is_empty() and GameClock.played() < counter_until
-				crit_primed_until = 0.0
-				counter_until = 0.0
-				var heavy: bool = counter or blow.get("heavy", false)
-				# Once a swing, however many it lands on (PIX-693).
-				if hit_this_swing.size() == 1:
-					GameState.upkeep.gain_energy(craft.earned(blow))
-					if blow.get("heavy", false):
-						finishers += 1
-						world.hud.hint_learnt("chain")
-					if counter:
-						counters += 1
-						world.hud.hint_learnt("last_instant")
-				# The web's swing: scaling stat + weapon, crits, mastery, through armour (PIX-185).
-				var swing := Bestiary.hero_attack(
-					GameState.hero, GameState.pack, body.fighter,
-					GameState.settlement.bard_song == true, GameState.roll, GameState.holdings.song_crit(), GameState.household.home_buff("crit") + (1.0 if primed else 0.0)
-				)
-				# A slain boss's edge (PIX-232) sharpens every blow a while.
-				var weight := float(blow.get("damage", 1.0)) * (float(craft.rules["timing"]["damage"]) if counter else 1.0)
-				var dealt := maxi(1, roundi(swing["damage"] * GameState.spoils.damage_scale() * weight))
-				var had := int(body.fighter["hp"])
-				body.take_hit(dealt, global_position, HeroRules.passives(GameState.hero, GameState.pack)["attackInflict"], swing["crit"], Sound.blow_for(GameState.pack.worn_items().get("weapon", "")), heavy)
-				# What it took, not what a guard turned aside (PIX-693: a hero who
-				# stood swinging at a raised guard healed as if every blow landed).
-				_steal_life(maxi(0, had - int(body.fighter["hp"])))
+				_land(body, blow, hit_this_swing.size() == 1)
 		return
 	var input := scripted_dir
 	if input == Vector2.ZERO:
@@ -345,6 +320,77 @@ func _physics_process(delta: float) -> void:
 			_play("drink")
 
 
+## `struck_by` (the swing's blow) landing on `body`, `first` of those it lands
+## on; `share` of it for one its last bolt goes on to (_spread).
+func _land(body: Enemy, struck_by: Dictionary, first: bool, share := 1.0) -> void:
+	var counter := first and GameClock.played() < counter_until
+	# A blow after a priming dodge is a sure crit, once (PIX-190).
+	var primed := counter or GameClock.played() < crit_primed_until
+	crit_primed_until = 0.0
+	var weight := float(struck_by.get("damage", 1.0)) * share
+	if counter:
+		weight *= float(craft.rules["timing"]["damage"])
+		_counter_landed()
+	# A finisher into a back or on a stunned foe (the rogue's).
+	var opened := struck_by.has("opening") and body.open_from(global_position)
+	if opened:
+		weight *= float(struck_by["opening"])
+		world.fx.skills.play("backstab", body)
+	if struck_by.has("lands"):
+		world.fx.skills.play(String(struck_by["lands"]), body)
+	# Once a swing, however many it lands on (PIX-693).
+	if first:
+		GameState.upkeep.gain_energy(craft.earned(struck_by))
+		if struck_by.get("heavy", false):
+			finishers += 1
+			world.hud.hint_learnt(String(craft.rules["hint"]))
+	# The web's swing: scaling stat + weapon, crits, mastery, through armour (PIX-185).
+	var swing := Bestiary.hero_attack(
+		GameState.hero, GameState.pack, body.fighter,
+		GameState.settlement.bard_song == true, GameState.roll, GameState.holdings.song_crit(), GameState.household.home_buff("crit") + (1.0 if primed else 0.0)
+	)
+	# A slain boss's edge (PIX-232) sharpens every blow a while.
+	var dealt := maxi(1, roundi(swing["damage"] * GameState.spoils.damage_scale() * weight))
+	var had := int(body.fighter["hp"])
+	# Asked now: the blow may fell it.
+	var onward := _spread(body, struck_by["spread"]) if first and struck_by.has("spread") else []
+	body.take_hit(dealt, global_position, HeroRules.passives(GameState.hero, GameState.pack)["attackInflict"], swing["crit"] or opened, Sound.blow_for(GameState.pack.worn_items().get("weapon", "")), counter or struck_by.get("heavy", false))
+	# What it took, not what a guard turned aside (PIX-693: a hero who
+	# stood swinging at a raised guard healed as if every blow landed).
+	_steal_life(maxi(0, had - int(body.fighter["hp"])))
+	for other: Enemy in onward:
+		if other != body and struck_by["spread"]["kind"] != "leap":
+			_land(other, struck_by, false, float(struck_by["spread"]["share"]))
+		else:
+			_leap(body, other, struck_by)
+
+
+## The foes a last bolt goes on to from `body` (Reach.spread).
+func _spread(body: Enemy, spread: Dictionary) -> Array:
+	var foes := living_foes()
+	return Reach.spread(global_position, _spots(foes), _radii(foes), foes.find(body), spread).map(func(index: int) -> Enemy: return foes[index])
+
+
+## The bolt leaping from `from` on to `to` (the same foe, struck twice, when
+## none is near), its blow as it gets there. Both kept by id: a fall frees
+## them (PIX-503).
+func _leap(from: Enemy, to: Enemy, struck_by: Dictionary) -> void:
+	var start := from.global_position + (Vector2(0, -Reach.TILE) if from == to else Vector2.ZERO)
+	world.fx.skills.swing(art["attack"], start, to, to.global_position, LEAP_SECONDS, Color.WHITE, String(struck_by["fly"]))
+	var aimed := to.get_instance_id()
+	get_tree().create_timer(LEAP_SECONDS, false).timeout.connect(func() -> void:
+		var there := instance_from_id(aimed) as Enemy
+		if there != null and not there.dying and not there.faded and not dead:
+			_land(there, struck_by, false, float(struck_by["spread"]["share"])))
+
+
+## A counter-blow spent, on something it landed on.
+func _counter_landed() -> void:
+	counter_until = 0.0
+	counters += 1
+	world.hud.hint_learnt("last_instant")
+
+
 ## The step across that takes the hero, stopped walking a straight `way`,
 ## past the corner of a body that caught theirs by CATCH px or less, or ZERO
 ## (PIX-610: pressed against Sela's tent from the south, its step leaves
@@ -397,11 +443,14 @@ func _inside(heading: Vector2) -> Array:
 ## The swing and the skills answer key events, so a key that closed a
 ## conversation (Space) never swings the sword behind it.
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_released("attack"):
+		holding = false
 	if dead:
 		return
 	if event.is_action_pressed("attack"):
+		holding = true
 		get_viewport().set_input_as_handled()
-		_press(_can_attack, attack)
+		_press(can_attack, attack)
 		return
 	if event.is_action_pressed("dodge"):
 		get_viewport().set_input_as_handled()
@@ -427,7 +476,7 @@ func press_skill(index: int) -> void:
 	if ailments.is_stunned() or (not skill_ready and _skill_ready_at - GameClock.played() > SKILL_KEPT_SECONDS):
 		_not_ready(index)
 		return
-	_press(_can_cast, cast.bind(index), SKILL_KEPT_SECONDS, _not_ready.bind(index))
+	_press(can_cast, cast.bind(index), SKILL_KEPT_SECONDS, _not_ready.bind(index))
 
 
 ## The heal key or the dock's potion pressed (PIX-694): the potion that fits
@@ -553,6 +602,9 @@ func _not_ready(index: int) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PAUSED:
 		_kept_until = -1.0
+	# The key let go behind a screen, or in another window, is never heard.
+	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		holding = false
 
 
 ## Neither down, stunned, drinking nor mid-roll: a blow must never land after a roll
@@ -563,16 +615,16 @@ func can_act() -> bool:
 	return not dead and not dodging and not stepping and drinking == "" and not ailments.is_stunned()
 
 
-func _can_attack() -> bool:
+func can_attack() -> bool:
 	return can_act() and attack_ready and not attacking
 
 
-func _can_cast() -> bool:
+func can_cast() -> bool:
 	return can_act() and skill_ready and not attacking
 
 
 func can_dodge() -> bool:
-	return can_act() and dodge_ready and (not attacking or _past_strike())
+	return can_act() and dodge_ready and (not attacking or drawing or _past_strike())
 
 
 ## The swing or cast has done what it came to do: only its follow-through is
@@ -604,7 +656,7 @@ func _face(direction: Vector2) -> void:
 		facing = Vector2.DOWN if direction.y >= 0 else Vector2.UP
 
 func attack() -> void:
-	if not _can_attack():
+	if not can_attack():
 		return
 	attack_ready = false
 	attacking = true
@@ -615,8 +667,8 @@ func attack() -> void:
 	if blow.is_empty():
 		_spring_from(Juice.SWING)
 	else:
-		# The one swung: the chain's step is already the next one's.
-		var nth := posmod(craft.step - 1, Juice.CHAIN.size())
+		# One way, back the other, then up for the finisher.
+		var nth := 2 if blow.get("heavy", false) else craft.nth % 2
 		_spring_from(Juice.CHAIN[nth][0], Juice.CHAIN[nth][1])
 	_play(art["attack"], float(blow.get("pace", 1.0)))
 	_loosed = false
@@ -684,12 +736,19 @@ const GHOST_ALPHA := 0.4
 var _ghost_at := Vector2.ZERO
 ## A dodge that primes the next blow to crit (PIX-190's dodgeCrit): until when.
 var crit_primed_until := 0.0
-## The hero's way with the weapon in hand (PIX-693): its chain, last-instant
-## roll and energy; the blow being swung, {} for a plain one; and until when
-## the counter-blow a last-instant roll readied waits.
-var craft := SwordCraft.new()
+## The hero's way with the weapon in hand (PIX-693): its chain or draw,
+## last-instant roll and energy; the blow being swung, {} for a plain one;
+## and until when the counter-blow a last-instant roll readied waits.
+var craft := WeaponCraft.new()
 var blow := {}
 var counter_until := 0.0
+## The attack's key is down; the bow is held drawn by it; and its click has
+## been heard.
+var holding := false
+var drawing := false
+var _full_told := false
+## How long a leaping bolt takes from one foe to the next.
+const LEAP_SECONDS := 0.12
 ## For the harness's report: finishers and counter-blows landed, and rolls
 ## begun at the last instant.
 var finishers := 0
@@ -705,7 +764,7 @@ var _nipped_until := 0.0
 ## A foe's blow landing now, wherever the hero is: `catches(spot)` says
 ## whether it strikes one standing there (PIX-693). Every blow asks it, bites,
 ## marks and shots, before it looks for the hero: a roll at the last instant
-## has often carried them out of its way already. `attack` as SwordCraft.slips.
+## has often carried them out of its way already. `attack` as WeaponCraft.slips.
 func judge_roll(catches: Callable, attack := []) -> void:
 	if not dead and not invulnerable and craft.slips(GameClock.played(), global_position, catches, attack):
 		_slip()
@@ -722,7 +781,6 @@ func _slip() -> void:
 	slipped += 1
 	_slipped_at = GameClock.played()
 	counter_until = _slipped_at + float(timing["lasts"])
-	crit_primed_until = maxf(crit_primed_until, counter_until)
 	world.camera_rig.hit_stop(float(timing["seconds"]), float(timing["slow"]))
 	Sound.play("ward", false, 1.3)
 	world.fx.float_text(Text.t("Just in time!"), global_position + Vector2(0, -22), UiStyle.GOLD, true, self)
@@ -730,9 +788,37 @@ func _slip() -> void:
 		Juice.flash(sprite, Juice.KILL_FLASH_SECONDS)
 
 
-## The gold rim while a counter-blow waits.
+## The gold rim while a counter-blow waits, a pale one while a held arrow is
+## at its best.
 func _show_counter() -> void:
-	(sprite.material as ShaderMaterial).set_shader_parameter("outline", UiStyle.GOLD if GameClock.played() < counter_until and not dead else Color.TRANSPARENT)
+	var rim := UiStyle.GOLD if GameClock.played() < counter_until else Juice.STEEL if drawing and craft.sweet(GameClock.played()) else Color.TRANSPARENT
+	(sprite.material as ShaderMaterial).set_shader_parameter("outline", Color.TRANSPARENT if dead else rim)
+
+
+## The bow held at full stretch until its key is let go: the hero turns to
+## the way pressed, a click says when it is at its best (WeaponCraft.sweet).
+func _hold_draw() -> void:
+	if not holding:
+		drawing = false
+		blow = craft.released(GameClock.played())
+		if blow.get("heavy", false):
+			Sound.play("cast_melee")
+		sprite.play()
+		_loose()
+		return
+	if not _full_told and craft.sweet(GameClock.played()):
+		_full_told = true
+		Sound.play("tell", false, 1.6)
+	var way := _heading()
+	if way == Vector2.ZERO:
+		return
+	var was := facing
+	_face(way)
+	if facing != was:
+		gait.face(_dir_name())
+		var at := sprite.frame
+		sprite.animation = PunyArt.pick(sprite.sprite_frames, art["attack"], _dir_name())
+		sprite.frame = at
 
 
 ## An ailment's roll on the hero (a blow's, the harness's `--ail`); true when
@@ -871,7 +957,7 @@ static func _glow() -> Texture2D:
 ## PIX-455), through the web's formulas; ailments and cleansing as the skill
 ## says.
 func cast(index: int) -> void:
-	if not _can_cast():
+	if not can_cast():
 		return
 	# The skill on that key of the dock (PIX-190), not the Nth one known.
 	var skills := Skills.docked(GameState.hero)
@@ -893,15 +979,15 @@ func cast(index: int) -> void:
 	var landing := global_position
 	var open := Callable()
 	if skill["kind"] == "damage":
-		var foes := _living_foes()
-		targets = _targets(skill, foes)
+		var foes := living_foes()
+		targets = skill_targets(skill, foes)
 		# A step lands on the far side of its foe (PIX-455); with no room
 		# round it, the blow from here, as far as a blade reaches.
 		if skill["reach"] == "step" and not targets.is_empty():
 			open = _may_land.bind(targets[0], foes)
 			landing = Reach.landing(global_position, targets[0].global_position, targets[0].edge, open)
 			if landing == global_position:
-				targets = _targets(skill.merged({"reach": "melee"}, true), foes)
+				targets = skill_targets(skill.merged({"reach": "melee"}, true), foes)
 		if targets.is_empty():
 			_refuse(Text.t("No foe in reach for %s.") % skill["name"], index)
 			return
@@ -956,11 +1042,15 @@ func _unleash(skill: Dictionary, targets: Array) -> void:
 		color = Color(light)
 	world.fx.skills.impacts_held = true
 	var dealt := 0
+	# A strike that lands carries the counter-blow a last-instant roll readied.
+	var counter := not targets.is_empty() and GameClock.played() < counter_until
+	if counter:
+		_counter_landed()
 	for foe: Node in targets:
-		var damage := roundi(Bestiary.hero_skill_damage(GameState.hero, GameState.pack, skill, foe.fighter, GameState.roll) * GameState.spoils.damage_scale())
+		var damage := roundi(Bestiary.hero_skill_damage(GameState.hero, GameState.pack, skill, foe.fighter, GameState.roll) * GameState.spoils.damage_scale() * (float(craft.rules["timing"]["damage"]) if counter else 1.0))
 		world.fx.skill_flash(foe.global_position, color, glow)
 		var had := int(foe.fighter["hp"])
-		foe.take_hit(damage, global_position, skill.get("inflicts"), false, Sound.impact_for(String(skill["name"])))
+		foe.take_hit(damage, global_position, skill.get("inflicts"), counter, Sound.impact_for(String(skill["name"])), counter)
 		dealt += maxi(0, had - int(foe.fighter["hp"]))
 	world.fx.skills.impacts_held = false
 	# What it dealt (or a heal restored) is the numbers over the heads: the
@@ -974,7 +1064,7 @@ func _unleash(skill: Dictionary, targets: Array) -> void:
 
 
 ## The foes `skill` strikes among `foes` (Reach.targets).
-func _targets(skill: Dictionary, foes: Array) -> Array:
+func skill_targets(skill: Dictionary, foes: Array) -> Array:
 	var hit: Array = []
 	for found in Reach.targets(global_position, facing, _spots(foes), _radii(foes), skill):
 		hit.append(foes[found])
@@ -1050,7 +1140,7 @@ func _steal_life(damage: int) -> void:
 
 
 ## Every foe still standing.
-func _living_foes() -> Array:
+func living_foes() -> Array:
 	return get_tree().get_nodes_in_group("mobs").filter(func(enemy: Node) -> bool: return not enemy.dying and not enemy.faded)
 
 
@@ -1072,7 +1162,7 @@ static func _radii(foes: Array) -> Array[float]:
 
 ## The foes this swing lands on now, the way the hero faces (Reach.struck).
 func struck() -> Array:
-	var foes := _living_foes()
+	var foes := living_foes()
 	var hit: Array = []
 	for index in Reach.struck(global_position, facing, _spots(foes), _radii(foes), Reach.swing(art["attack"])):
 		hit.append(foes[index])
@@ -1167,6 +1257,7 @@ func _end_swing() -> void:
 	attacking = false
 	casting = false
 	striking = false
+	drawing = false
 
 ## A roll taking over from a swing or cast (PIX-439): nothing of it stays on
 ## the hero, not its squash either.
@@ -1192,8 +1283,15 @@ func _on_frame_changed() -> void:
 	if attacking and not casting:
 		var strike: Array = STRIKE_FRAMES.get(art["attack"], [1, 2])
 		striking = sprite.frame >= strike[0] and sprite.frame <= strike[1]
+		if drawing:
+			return
 		if sprite.frame == strike[0] - 1 and sprite.frame > 0:
-			_loose()
+			if holding and craft.rules.has("draw"):
+				drawing = true
+				_full_told = false
+				sprite.pause()
+			else:
+				_loose()
 		if sprite.frame == strike[0] and art["attack"] != "bow" and not _loosed:
 			_slash()
 
@@ -1237,8 +1335,13 @@ func _loose() -> void:
 	var in_reach := struck()
 	var foe: Node2D = null if in_reach.is_empty() else in_reach[0]
 	var miss := global_position + facing * Reach.px(Reach.swing(art["attack"]))
-	var tint := Juice.ARCANE if art["attack"] == "staff" else Color.WHITE
-	_loosed = world.fx.skills.swing(art["attack"], global_position, foe, miss if foe == null else foe.global_position, frame_seconds, tint)
+	var own := String(blow.get("fly", ""))
+	var tint := Juice.ARCANE if art["attack"] == "staff" and own == "" else Color.WHITE
+	# A piercing bolt flies on through its foe as far as it reaches.
+	if (blow.get("spread", {}) as Dictionary).get("kind", "") == "pierce":
+		miss = global_position + (facing if foe == null else global_position.direction_to(foe.global_position)) * Reach.px(blow["spread"])
+		foe = null
+	_loosed = world.fx.skills.swing(art["attack"], global_position, foe, miss if foe == null else foe.global_position, frame_seconds, tint, own)
 
 
 ## The swing's arc, a breath long, in the weapon's colour.
@@ -1256,7 +1359,7 @@ func _slash() -> void:
 	var fade := trail.create_tween()
 	# The chain's first two sweep across, one each way; the finisher's hangs.
 	if not blow.is_empty() and not heavy and not GameState.settings.reduce_motion:
-		var across := facing.orthogonal() * (Juice.SWEEP if craft.step == 1 else -Juice.SWEEP)
+		var across := facing.orthogonal() * (Juice.SWEEP if craft.nth % 2 == 0 else -Juice.SWEEP)
 		trail.position -= across
 		fade.tween_property(trail, "position", trail.position + across * 2.0, Juice.SLASH_SECONDS)
 		fade.parallel()
