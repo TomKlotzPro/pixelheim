@@ -67,6 +67,16 @@ func fly(ids: Array[String]) -> void:
 	owner.noted.emit([deliver(npc_id)])
 
 
+## A piece come by on the way, never through the box (`found`: the first
+## lamp, in the kings' hoard): into the satchel, once.
+func find(piece_id: String) -> void:
+	if piece_id in owner.post.bag or piece_id in owner.post.delivered:
+		return
+	owner.post.bag.append(piece_id)
+	owner.mark_dirty()
+	owner.save_now()
+
+
 ## The piece in the satchel for `npc_id` ({} for none): handed over at the
 ## end of a word with them.
 func carried_for(npc_id: String) -> Dictionary:
