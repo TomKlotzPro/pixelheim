@@ -124,7 +124,8 @@ func test_fine_and_epic_gear_carry_affixes_that_count() -> void:
 
 ## « Superbe gants », « Bottes épique »: both adjectives take the plural of a
 ## French name whose first word has one, over the catalogue's every piece. A
-## new piece in the plural adds its word here.
+## new piece in the plural adds its word here; one in -x (« Anneaux ») needs
+## gear_name to read it first.
 func test_a_french_pieces_adjective_agrees_in_number() -> void:
 	const PLURAL := ["Gants", "Gantelets", "Mitaines", "Bottes", "Grèves", "Solerets", "Plates"]
 	Text.apply("fr")
@@ -134,10 +135,11 @@ func test_a_french_pieces_adjective_agrees_in_number() -> void:
 		if Catalog.item(item_id)["category"] not in ["weapons", "apparel"]:
 			continue
 		pieces += 1
-		var s := "s" if Catalog.item_name(item_id).get_slice(" ", 0) in PLURAL else ""
+		var first := Catalog.item_name(item_id).get_slice(" ", 0)
+		var s := "s" if first in PLURAL else ""
 		var fine := InventoryState.gear_name({"itemId": item_id, "rarity": "fine"})
 		var epic := InventoryState.gear_name({"itemId": item_id, "rarity": "epic"})
-		if not fine.begins_with("Superbe%s " % s) or not epic.ends_with(" épique%s" % s):
+		if not fine.begins_with("Superbe%s " % s) or not epic.ends_with(" épique%s" % s) or first.ends_with("x"):
 			wrong.append("%s / %s" % [fine, epic])
 	var gloves := InventoryState.gear_name({"itemId": "wool_gloves", "rarity": "fine"})
 	Text.apply("en")
