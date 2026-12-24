@@ -441,7 +441,7 @@ func play_reveals() -> void:
 			"home":
 				stops.append({"at": MapView.center(Town.square()), "line": Town.homecoming(int(key))})
 			"hunt":
-				stops.append({"at": MapView.center(Town.bounty_board() + Vector2i(0, 3)), "line": Hunts.named(key)["homecoming"]})
+				stops.append({"at": MapView.center(Town.bounty_board() + Vector2i(0, 3)), "line": Hunts.homecoming(key, GameState.progression.story_seen)})
 			"settler":
 				# Someone the story brought home, at their door (PIX-255: Wenna
 				# at Sela's inn, and Maren in the doorway).

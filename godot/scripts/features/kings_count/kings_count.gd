@@ -1,0 +1,307 @@
+class_name KingsCount
+extends Node2D
+## areas: dungeon combat +vault*
+## The Hollow King's count (the Kings' Vault's idea to play with): on his
+## floor five of his things lie about his hall, and the one thing nobody ever
+## did is put them back. E lifts one over the hero's head, both hands full
+## (Player.carrying); E at the pile by his throne puts it back, and he stops
+## whatever he was at to count it aloud. A blow that hurts the hero knocks it
+## out of their hands where they stand; one that hurts him makes him lose
+## count, and the last one rolls back out. At five he stands down
+## (Foes.stood_down). Its numbers are depths.json's (the dungeon's `idea`).
+##
+## Nothing of it is saved: it lives with the floor's view, and whenever his
+## fight is given up everything is back where it lay.
+
+## Shade's cup and shield are copper: gilded.
+const GILT := {"goblet": Color(1.2, 1.6, 0.65), "plate": Color(1.15, 1.35, 0.8)}
+## The pile's stacks of coins, and where each thing put back stands on it.
+const COINS: Array[Vector2] = [Vector2(-13, -3), Vector2(13, -3), Vector2(0, -5), Vector2(-7, 3), Vector2(8, 3)]
+const PLACES: Array[Vector2] = [Vector2(-1, -17), Vector2(-14, -13), Vector2(12, -13), Vector2(-23, -5), Vector2(22, -5)]
+const OVERHEAD := Vector2(0, -25)
+const ROLL_S := 0.5
+const FADE_S := 0.4
+
+var view: MapView
+var world: World
+## His things as the hall holds them: {icon, home, node}, and those a roll is
+## still carrying back.
+var things: Array[Dictionary] = []
+var rolling: Array[int] = []
+## The one over the hero's head, -1 for none; and those put back, in order.
+var carried := -1
+var counted: Array[int] = []
+## For the report: things put back and blows that cost him one, this visit.
+var put := 0
+var lost := 0
+var _king: Enemy
+var _heap: Array[Sprite2D] = []
+var _pile_glint: AnimatedSprite2D
+var _fought := false
+var _since := 0.0
+var _told := false
+var _shouted := false
+var _over := false
+
+
+func _init(of_view: MapView) -> void:
+	view = of_view
+	name = "kings_count"
+	var pile := Node2D.new()
+	pile.position = MapView.center(_cell(_numbers()["pile"]))
+	add_child(pile)
+	for at in COINS:
+		pile.add_child(_sprite(ItemIcons.texture("gold_pile"), at))
+	for each: Dictionary in _numbers()["things"]:
+		var icon := String(each["icon"])
+		var home := MapView.center(_cell(each))
+		var node := PatchesLayer.pickup(ItemIcons.hoard(icon), _cell(each), 1.0)
+		var item := node.get_node("item") as Sprite2D
+		item.self_modulate = GILT.get(icon, Color.WHITE)
+		item.material = Lights.unshaded()
+		node.add_child(_glint())
+		add_child(node)
+		things.append({"icon": icon, "home": home, "node": node})
+		var back := _sprite(ItemIcons.hoard(icon), PLACES[_heap.size()])
+		back.self_modulate = item.self_modulate
+		back.visible = false
+		pile.add_child(back)
+		_heap.append(back)
+	_pile_glint = _glint()
+	_pile_glint.position.y -= 8.0
+	_pile_glint.visible = false
+	pile.add_child(_pile_glint)
+
+
+func _exit_tree() -> void:
+	_empty_hands()
+
+
+func _numbers() -> Dictionary:
+	return Depths.idea(view.data.id)
+
+
+static func _cell(at: Dictionary) -> Vector2i:
+	return Vector2i(int(at["x"]), int(at["y"]))
+
+
+static func _sprite(texture: Texture2D, at: Vector2) -> Sprite2D:
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	sprite.position = at
+	sprite.material = Lights.unshaded()
+	return sprite
+
+
+## The glint a quest's find lies under (MapView._quest_find).
+static func _glint() -> AnimatedSprite2D:
+	var glint := AnimatedSprite2D.new()
+	glint.sprite_frames = AshRuins.glint_frames()
+	glint.centered = false
+	glint.material = Lights.unshaded()
+	glint.position = Vector2(-MapView.TILE / 2.0, -MapView.TILE)
+	glint.play()
+	return glint
+
+
+func _physics_process(delta: float) -> void:
+	if world == null:
+		world = get_tree().current_scene as World
+	# Drawn ahead, or already left.
+	if world == null or world.view != view or _over:
+		return
+	if Depths.boss(String(Depths.floor_of(view.data.id)["dungeon"])) in GameState.progression.hunted:
+		_slide_off()
+		return
+	if not is_instance_valid(_king):
+		_meet()
+		return
+	if carried >= 0 and (world.player.dead or _king.dying):
+		drop()
+	if _fought and not _king.hunting and not _king.dying:
+		put_out()
+	_fought = _king.hunting
+	_pile_glint.visible = carried >= 0
+	if _fought and not _told:
+		_since += delta
+		if _since >= float(_numbers()["toldAfter"]):
+			_told = true
+			world.messages.log_fight(String(_numbers()["told"]))
+
+
+## The king of this floor, once he stands on it.
+func _meet() -> void:
+	for mob: Enemy in get_tree().get_nodes_in_group("mobs"):
+		if mob.fighter.get("named", "") == Depths.floor_of(view.data.id)["boss"]:
+			_king = mob
+			_king.blow_taken.connect(lose_count)
+			if not world.player.blow_taken.is_connected(drop):
+				world.player.blow_taken.connect(drop)
+
+
+## Whether E has anything to do with it now: he sits his throne or fights.
+func _open() -> bool:
+	return world != null and is_instance_valid(_king) and not _king.dying and (_king.hunting or _king.state == EnemyState.IDLE)
+
+
+## What E would meet, for its cap: the pile while the hero carries, else the
+## nearest thing within reach; an empty rect for neither.
+func target() -> Rect2:
+	if not _open():
+		return Rect2()
+	if carried >= 0:
+		return Rect2(_pile() - Vector2(20, 14), Vector2(40, 22)) if _by_pile() else Rect2()
+	var near := nearest()
+	return Rect2((things[near]["node"] as Node2D).position - Vector2(8, 8), Vector2(16, 16)) if near >= 0 else Rect2()
+
+
+## E: the thing within reach lifted; the one carried put back at the pile,
+## or down anywhere else. False when it is none of this.
+func interact() -> bool:
+	if not _open():
+		return false
+	if carried < 0:
+		var near := nearest()
+		if near < 0 or not world.player.can_act() or world.player.attacking:
+			return near >= 0
+		lift(near)
+	elif _by_pile():
+		put_back()
+	else:
+		drop()
+	return true
+
+
+## The thing E takes: the nearest to a step ahead of the hero, within reach
+## of their feet; -1 for none.
+func nearest() -> int:
+	var feet := world.player.global_position
+	var ahead := feet + world.player.facing * MapView.TILE / 2.0
+	var best := -1
+	for index in things.size():
+		var at := (things[index]["node"] as Node2D).position
+		if index in counted or index in rolling or at.distance_to(feet) > _reach():
+			continue
+		if best < 0 or at.distance_to(ahead) < (things[best]["node"] as Node2D).position.distance_to(ahead):
+			best = index
+	return best
+
+
+func _reach() -> float:
+	return float(_numbers()["reach"]) * MapView.TILE
+
+
+func _pile() -> Vector2:
+	return MapView.center(_cell(_numbers()["pile"]))
+
+
+func _by_pile() -> bool:
+	return world.player.global_position.distance_to(_pile()) <= _reach()
+
+
+## Over the hero's head, from the start of his fight: lifted before it, it
+## wakes him.
+func lift(index: int) -> void:
+	carried = index
+	var hero := world.player
+	(things[index]["node"] as Node2D).visible = false
+	var over := _sprite(ItemIcons.hoard(things[index]["icon"]), OVERHEAD)
+	over.self_modulate = GILT.get(things[index]["icon"], Color.WHITE)
+	hero.add_child(over)
+	hero.carrying = over
+	hero.carry_pace = float(_numbers()["pace"])
+	Sound.play("pickup")
+	if not _king.hunting:
+		_king.notice()
+	if not _shouted:
+		_shouted = true
+		_say(String(_numbers()["back"]))
+
+
+## Out of the hero's hands, on the ground where they stand.
+func drop() -> void:
+	if carried < 0:
+		return
+	_lay(carried, MapView.center(Packs.cell_of(world.player.global_position)))
+	_empty_hands()
+	Sound.play("hit_blocked")
+
+
+## On the pile again: he stops, and counts it.
+func put_back() -> void:
+	counted.append(carried)
+	_heap[carried].visible = true
+	_empty_hands()
+	put += 1
+	Sound.play("coin_gain")
+	(_king.brain as EliteBrain).stand_still(float(_numbers()["rest"]))
+	_king.face(_pile() - _king.global_position)
+	_say(String(_numbers()["counts"][counted.size() - 1]))
+	if counted.size() == things.size():
+		_king.stand_down()
+
+
+## A blow has hurt him: the last one put back rolls out to where it lay.
+func lose_count() -> void:
+	if counted.is_empty() or _king.dying:
+		return
+	var index: int = counted.pop_back()
+	lost += 1
+	_heap[index].visible = false
+	_say(String(_numbers()["loses"][counted.size()]))
+	Sound.play("coin_gain")
+	var home: Vector2 = things[index]["home"]
+	if GameState.settings.reduce_motion:
+		_lay(index, home)
+		return
+	_lay(index, _pile())
+	rolling.append(index)
+	var roll := (things[index]["node"] as Node2D).create_tween()
+	roll.tween_property(things[index]["node"], "position", home, ROLL_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	roll.tween_callback(rolling.erase.bind(index))
+
+
+## His fight given up: everything back where it lay.
+func put_out() -> void:
+	_empty_hands()
+	counted.clear()
+	for index in things.size():
+		_heap[index].visible = false
+		_lay(index, things[index]["home"])
+
+
+func _lay(index: int, at: Vector2) -> void:
+	var node := things[index]["node"] as Node2D
+	node.position = at
+	node.visible = true
+
+
+func _empty_hands() -> void:
+	if carried < 0:
+		return
+	carried = -1
+	if is_instance_valid(world.player) and world.player.carrying != null:
+		world.player.carrying.queue_free()
+		world.player.carrying = null
+
+
+## His words, over his head.
+func _say(words: String) -> void:
+	world.fx.float_text(words, _king.global_position + Vector2(0, minf(-26.0, _king.drawing.bar_at)), UiStyle.GOLD, true, _king)
+
+
+## He is gone, one way or the other: the gold slides off the stair under it.
+func _slide_off() -> void:
+	_over = true
+	_empty_hands()
+	var fade := create_tween()
+	fade.tween_property(self, "modulate:a", 0.0, FADE_S)
+	fade.tween_callback(queue_free)
+
+
+## The report's count=.
+func describe() -> String:
+	var said := "%d/%d" % [counted.size(), things.size()]
+	if carried >= 0:
+		said += " carries " + String(things[carried]["icon"])
+	return said + " put %d lost %d" % [put, lost]

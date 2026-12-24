@@ -54,6 +54,9 @@ const SKILL_KEPT_SECONDS := 0.5
 ## hit was a flat olive shape among the goblins, face and robe lost).
 const AILING_TINTS := {"poison": Color(0.85, 1.0, 0.8), "burn": Color(1.0, 0.7, 0.5)}
 
+## A blow hurt them and they still stand.
+signal blow_taken
+
 var world: World
 ## Mirrors GameState.hero.hp, the web hero's real health (PIX-126).
 var hp := 0
@@ -61,6 +64,10 @@ var facing := Vector2.DOWN
 ## Walking slower under a pack past what they can carry (PIX-679), as the
 ## walk last found it (Skills.load_pace).
 var overloaded := false
+## What they carry over their head in both hands (features/kings_count): no
+## swing, no skill and no drink till it is down, and a walk at `carry_pace`.
+var carrying: Node2D
+var carry_pace := 1.0
 var attack_ready := true
 var rest_clock := 0.0
 var attacking := false
@@ -271,6 +278,8 @@ func _physics_process(delta: float) -> void:
 	pace *= burden
 	if drinking != "":
 		pace *= float(Bestiary.drink_rules()["pace"])
+	if carrying != null:
+		pace *= carry_pace
 	if (burden < 1.0) != overloaded:
 		overloaded = burden < 1.0
 		if overloaded:
@@ -509,7 +518,7 @@ func drink_wait() -> float:
 
 
 func _can_drink() -> bool:
-	return can_act() and not attacking and drink_wait() <= 0.0
+	return can_act() and not attacking and carrying == null and drink_wait() <= 0.0
 
 
 ## The flask raised: what it mends comes once it is down (_tick_drink), so a
@@ -613,11 +622,11 @@ func can_act() -> bool:
 
 
 func can_attack() -> bool:
-	return can_act() and attack_ready and not attacking
+	return can_act() and attack_ready and not attacking and carrying == null
 
 
 func can_cast() -> bool:
-	return can_act() and skill_ready and not attacking
+	return can_act() and skill_ready and not attacking and carrying == null
 
 
 func can_dodge() -> bool:
@@ -890,6 +899,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 	if hp == 0:
 		_die()
 		return
+	blow_taken.emit()
 	# Struck mid-stride, the stride carries on (the walk took the sprite back
 	# the next tick anyway): halting it would set the hero off afresh.
 	if not attacking and not gait.walking:
@@ -1313,7 +1323,7 @@ func _hold_lantern() -> void:
 	if held == null:
 		return
 	var frame := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame) as AtlasTexture
-	var hand := PunyArt.held_at(int(frame.region.position.y) / 32, int(frame.region.position.x) / 32) if frame != null and Lights.carried(GameState.pack.items) else {}
+	var hand := PunyArt.held_at(int(frame.region.position.y) / 32, int(frame.region.position.x) / 32) if frame != null and carrying == null and Lights.carried(GameState.pack.items) else {}
 	held.visible = not hand.is_empty()
 	if held.visible:
 		# The sprite is centred on its 32 px cell.

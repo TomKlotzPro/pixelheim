@@ -1544,6 +1544,10 @@
       "They say you killed {beast}. I'll believe it when I see the head. ...Oh. That's the head.",
       "So {beast} is gone! My mother won't believe it. I barely believe it."
     ],
+    "settled": [
+      "They say you gave {beast} his gold back. BACK! Is that allowed?",
+      "So {beast} is asleep at last, and nobody had to hit him. My mother won't believe it."
+    ],
     "wish": [
       "Have you seen {wish}? Up overnight. I heard hammering and thought it was the goose.",
       "So that's {wish}, up overnight. I'd like a wish too. I'm still thinking. It'll be a big one."

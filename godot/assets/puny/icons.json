@@ -588,6 +588,13 @@
       "light_barrier"
     ]
   },
+  "hoard": {
+    "goblet": "survival-rpg-icons/Metal/Metal-Large-Cup-01.png",
+    "sceptre": "free/gold-weapons.png@5,10",
+    "plate": "survival-rpg-icons/Armour/Metal-Shield-04.png",
+    "chain": "jewelry-rpg-icons/Necklaces/Necklace-55.png",
+    "hat": "armour-rpg-icons/headgear.png@12,28"
+  },
   "screens": {
     "inventory": "survival-rpg-icons/Tools/Backpack-05.png",
     "map": "survival-rpg-icons/Wood/Paper-01.png",

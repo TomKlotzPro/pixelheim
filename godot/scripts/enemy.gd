@@ -98,6 +98,9 @@ const HERO_FEET := 2.0
 ## the hero's step a tick.
 const WALKED_UP := 0.5
 
+## A blow of the hero's hurt it and it still stands.
+signal blow_taken
+
 var world: Node2D
 ## Bestiary.spawn record: id, name, elite, hp, maxHp, attack, defense, xp, gold.
 var fighter: Dictionary
@@ -1392,6 +1395,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	# A blow binds a boss to the fight a while, whatever it was about to give
 	# up for (PIX-288).
 	if not dying:
+		blow_taken.emit()
 		bound_until = GameClock.played() + BOUND_SECONDS
 		_fresh_hunt()
 	# Struck from anywhere, it turns on the hero at once; struck as it runs,

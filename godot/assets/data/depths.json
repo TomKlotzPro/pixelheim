@@ -200,6 +200,26 @@
       "out": {"kind": "map", "mapId": "mountain_road", "x": 12, "y": 3},
       "opens": {"kind": "chapterDone", "chapter": 7},
       "barred": "A door of black iron in the rock under the summit, warm to the touch. Somewhere behind it, something very large is grumbling about corners.",
+      "idea": {
+        "about": "What this dungeon gives the player to play with (features/kings_count): the Hollow King's gold, put back. On his floor his five `things` (`icon`: icons.json's `hoard`; the cell each lies on in his hall) are carried one at a time to the pile at his throne (`pile`), from within `reach` cells, at `pace` of a walk. At each he stops for `rest` seconds and counts it aloud (`counts`); a blow that hurts him rolls the last one back out (`loses`, by how many are left). While a hero carries one he goes for them with `grabs` too, a move like combat.json's. `back` is his shout at the first one lifted, `told` Fafnyr's word, `toldAfter` seconds into the fight. At the last he stands down (combat.json's `yields`).",
+        "kind": "count",
+        "pile": {"x": 46, "y": 9},
+        "things": [
+          {"icon": "hat", "x": 48, "y": 11},
+          {"icon": "goblet", "x": 42, "y": 8},
+          {"icon": "sceptre", "x": 50, "y": 8},
+          {"icon": "plate", "x": 41, "y": 11},
+          {"icon": "chain", "x": 51, "y": 11}
+        ],
+        "reach": 1.6,
+        "pace": 0.8,
+        "rest": 2.2,
+        "counts": ["One.", "Two.", "Three!", "Four...", "Five!"],
+        "loses": ["None?!", "One?!", "Two?!", "Three?!", "Four?!"],
+        "back": "Put that BACK!",
+        "told": "Fafnyr, far above: \"He counts all night. Always five short. Has nobody tried putting them BACK?\"",
+        "toldAfter": 5.0
+      },
       "floors": [
         {
           "mapId": "vault_1",
@@ -299,7 +319,7 @@
         "look": "stair",
         "to": {"kind": "map", "mapId": "mountain_road", "x": 12, "y": 3},
         "opened": "Behind the Hollow King's throne the bars on the old kings' own stair swing open: a straight way up, out of the door under the summit and into the mountain air.",
-        "fell": "Where the Hollow King fell, the gold slides off an old stair: straight up to the door under the summit.",
+        "fell": "Where the Hollow King stood, the gold slides off an old stair: straight up to the door under the summit.",
         "sign": "Up to the mountain road"
       },
       "lower": {

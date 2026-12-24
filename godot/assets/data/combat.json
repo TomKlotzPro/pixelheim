@@ -6538,8 +6538,20 @@
       },
       "where": "the hoard at the bottom of the Kings' Vault",
       "notice": "",
-      "seen": "The Hollow King rises off the hoard, crowned and empty-eyed. \"Thieves,\" he rattles. \"Every one of you. Thieves.\"",
-      "homecoming": "The Hollow King is dust, and the old kings' hoard is open to anyone with a sack. Odo has bought three sacks."
+      "seen": "The Hollow King rises off the hoard, crowned and empty-eyed. \"Thieves,\" he rattles. \"Every one of you. I am five short.\"",
+      "homecoming": "The Hollow King is dust, and the old kings' hoard is open to anyone with a sack. Odo has bought three sacks.",
+      "yields": {
+        "seen": "king_settled",
+        "lines": [
+          "(The Hollow King looks at the five of them in a row, and counts them once more to be sure.)",
+          "It's all here. A hundred years of thieves, and one courier.",
+          "(He takes off his crown and holds it out.) For the carriage. I always paid carriage.",
+          "(He lies down on his gold, every piece of it, and for once he isn't counting.)"
+        ],
+        "card": "All there",
+        "line": "The Hollow King has finished his count.",
+        "homecoming": "The Hollow King has his gold back, all of it, and is asleep on top. Odo would like to return three sacks."
+      }
     }
   },
   "fishingSpots": [

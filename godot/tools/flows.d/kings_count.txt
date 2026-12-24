@@ -1,0 +1,4 @@
+# The Hollow King's gold put back (features/kings_count): its flows, as in
+# tools/flows.txt.
+settle-warrior | --map vault_5 --level 20 fight hurt --foe hollow_king --settle 0.15 --wait 1 | map=vault_5 | dungeon combat
+settle-still | --map vault_5 --level 20 fight hurt --foe hollow_king --settle 0.15 --reads 0 --wait 1 | map=vault_5 | dungeon combat
