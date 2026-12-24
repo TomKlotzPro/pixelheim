@@ -336,8 +336,10 @@ func test_at_the_inn_they_come_in_by_the_door() -> void:
 			assert_lt(guests[turn].position.distance_to(was), 4.0, "%s walks" % guests[turn].data["id"])
 			was = guests[turn].position
 		assert_ne(was, door, "%s is on the way" % guests[turn].data["id"])
-	# Put elsewhere in the middle of a step, they stay there.
-	guests[0]._step_to(guests[0].cell + Vector2i.RIGHT)
+	# Put elsewhere in the middle of a step, one begun over another at that,
+	# they stay there.
+	guests[0]._step_to(guests[0].cell + Vector2i.DOWN)
+	guests[0]._step_to(guests[0].cell + Vector2i.DOWN)
 	await wait_physics_frames(3)
 	guests[0].place_at(guests[0].home)
 	await wait_physics_frames(30)
