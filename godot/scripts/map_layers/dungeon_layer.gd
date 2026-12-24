@@ -10,6 +10,9 @@ extends MapLayer
 ## burns this far from its cell's middle (over the wall's top).
 const TORCH_GLOW := [13, 0.28]
 const TORCH_FLAME := Vector2(0, -3)
+## How hard its fire burns by look, where the floor is dark and gives little
+## of it back (Lights.TORCH_ENERGY on the others' pale stone).
+const TORCH_ENERGY := {"sea": 0.95, "mine": 0.85}
 ## The pool of a wall torch's light its dust drifts in (PIX-310), in pixels,
 ## from its flame down onto the floor before it, centred this far below it.
 const TORCH_MOTES := Vector2(40, 40)
@@ -41,7 +44,6 @@ func build(view: MapView, slices: Slicer) -> void:
 ## torch's light.
 static func _build_dungeon(view: MapView, data: MapData) -> Node2D:
 	var root := Node2D.new()
-	root.add_child(MapView._dark_beyond(data))
 	var dungeon := PunyDungeon.sheet()
 	view.dressing = DungeonLook.plan(data)
 	# The sea cave's pools are waded, as the Mirefen's shallows (PIX-614:
@@ -53,6 +55,13 @@ static func _build_dungeon(view: MapView, data: MapData) -> Node2D:
 		data.shallows_lip = Wading.SEA_LIP
 	var stone := _stone(view, data)
 	view.stone = stone
+	# The rock runs on past the map's edge into the dark.
+	var dark := MapView._dark_beyond(data)
+	dark.color = PunyDungeon.VOID_COLOR
+	dark.light_mask |= Lights.FLOOR
+	dark.material = stone.duplicate()
+	(dark.material as ShaderMaterial).set_shader_parameter("beyond", true)
+	root.add_child(dark)
 	var layer := MapView.tile_layer_of(dungeon.tileset)
 	layer.material = stone
 	# Its floor and walls answer to a boss's glow (Lights.FLOOR, PIX-314);
@@ -82,7 +91,7 @@ static func _build_dungeon(view: MapView, data: MapData) -> Node2D:
 				dungeon.place(view.dungeon_objects, cell, PunyDungeon.TORCH)
 				view.wall_torches.append(cell)
 				# Its fire lights the floor before it (PIX-221).
-				root.add_child(Lights.make(MapView.center(cell) + Vector2(0, TILE * 0.7), 92.0, Lights.FIRE, Lights.TORCH_ENERGY, true))
+				root.add_child(Lights.make(MapView.center(cell) + Vector2(0, TILE * 0.7), 92.0, Lights.FIRE, float(TORCH_ENERGY.get(view.dressing["look"], Lights.TORCH_ENERGY)), true))
 				continue
 		if floors.has(cell):
 			PunyTown.place(laid, cell, int(floors[cell]))

@@ -4,11 +4,12 @@ extends Node2D
 ## The Hollow King's count (the Kings' Vault's idea to play with): on his
 ## floor five of his things lie about his hall, and the one thing nobody ever
 ## did is put them back. E lifts one over the hero's head, both hands full
-## (Player.carrying); E at the pile by his throne puts it back, and he stops
-## whatever he was at to count it aloud. A blow that hurts the hero knocks it
-## out of their hands where they stand; one that hurts him makes him lose
-## count, and the last one rolls back out. At five he stands down
-## (Foes.stood_down). Its numbers are depths.json's (the dungeon's `idea`).
+## (Player.carrying); E at the pile by his throne puts it back, once he has
+## been drawn off it, and he is on it in one stride, stops there and counts
+## it aloud. A blow that hurts the hero knocks it out of their hands where
+## they stand; one that hurts him makes him lose count, and the last one
+## rolls back out. At five he stands down (Foes.stood_down). Its numbers are
+## depths.json's (the dungeon's `idea`).
 ##
 ## Nothing of it is saved: it lives with the floor's view, and whenever his
 ## fight is given up everything is back where it lay.
@@ -20,6 +21,7 @@ const COINS: Array[Vector2] = [Vector2(-13, -3), Vector2(13, -3), Vector2(0, -5)
 const PLACES: Array[Vector2] = [Vector2(-1, -17), Vector2(-14, -13), Vector2(12, -13), Vector2(-23, -5), Vector2(22, -5)]
 const OVERHEAD := Vector2(0, -25)
 const ROLL_S := 0.5
+const STRIDE_S := 0.25
 const FADE_S := 0.4
 
 var view: MapView
@@ -121,7 +123,7 @@ func _physics_process(delta: float) -> void:
 	if _fought and not _king.hunting and not _king.dying:
 		put_out()
 	_fought = _king.hunting
-	_pile_glint.visible = carried >= 0
+	_pile_glint.visible = carried >= 0 and _clear()
 	if _fought and not _told:
 		_since += delta
 		if _since >= float(_numbers()["toldAfter"]):
@@ -144,13 +146,13 @@ func _open() -> bool:
 	return world != null and is_instance_valid(_king) and not _king.dying and (_king.hunting or _king.state == EnemyState.IDLE)
 
 
-## What E would meet, for its cap: the pile while the hero carries, else the
-## nearest thing within reach; an empty rect for neither.
+## What E would meet, for its cap: the pile while the hero carries and he is
+## off it, else the nearest thing within reach; an empty rect for neither.
 func target() -> Rect2:
 	if not _open():
 		return Rect2()
 	if carried >= 0:
-		return Rect2(_pile() - Vector2(20, 14), Vector2(40, 22)) if _by_pile() else Rect2()
+		return Rect2(_pile() - Vector2(20, 14), Vector2(40, 22)) if _by_pile() and _clear() else Rect2()
 	var near := nearest()
 	return Rect2((things[near]["node"] as Node2D).position - Vector2(8, 8), Vector2(16, 16)) if near >= 0 else Rect2()
 
@@ -165,8 +167,10 @@ func interact() -> bool:
 		if near < 0 or not world.player.can_act() or world.player.attacking:
 			return near >= 0
 		lift(near)
-	elif _by_pile():
+	elif _by_pile() and _clear():
 		put_back()
+	elif _by_pile():
+		Sound.play("skill_refused")
 	else:
 		drop()
 	return true
@@ -199,6 +203,11 @@ func _by_pile() -> bool:
 	return world.player.global_position.distance_to(_pile()) <= _reach()
 
 
+## Whether he stands off his pile: nothing goes back under his feet.
+func _clear() -> bool:
+	return _king.global_position.distance_to(_pile()) > float(_numbers()["clear"]) * MapView.TILE
+
+
 ## Over the hero's head, from the start of his fight: lifted before it, it
 ## wakes him.
 func lift(index: int) -> void:
@@ -227,7 +236,7 @@ func drop() -> void:
 	Sound.play("hit_blocked")
 
 
-## On the pile again: he stops, and counts it.
+## On the pile again: he is there in a stride, and counts it.
 func put_back() -> void:
 	counted.append(carried)
 	_heap[carried].visible = true
@@ -236,6 +245,7 @@ func put_back() -> void:
 	Sound.play("coin_gain")
 	(_king.brain as EliteBrain).stand_still(float(_numbers()["rest"]))
 	_king.face(_pile() - _king.global_position)
+	_king.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_property(_king, "global_position", _pile(), STRIDE_S)
 	_say(String(_numbers()["counts"][counted.size() - 1]))
 	if counted.size() == things.size():
 		_king.stand_down()

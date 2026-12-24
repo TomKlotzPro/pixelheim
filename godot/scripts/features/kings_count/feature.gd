@@ -32,7 +32,8 @@ static func of(view: MapView) -> KingsCount:
 ## falls, or KILL_SECONDS are up; the report's fought= says how long it took
 ## and what it cost.
 func step_settle(h: Harness) -> void:
-	const MOST_S := 180.0
+	const MOST_S := 120.0
+	const LURE := 4.5
 	var world := h.world
 	var hero := world.player
 	var count := of(world.view)
@@ -45,19 +46,29 @@ func step_settle(h: Harness) -> void:
 		cost["at"] = hp
 	GameState.hp_changed.connect(tally)
 	while GameClock.played() - since < MOST_S and not hero.dead and count.counted.size() < count.things.size():
-		var goal := count._pile() if count.carried >= 0 else _next_thing(count, hero)
-		var way := hero.global_position.direction_to(goal)
+		var pile := count._pile()
+		var goal := pile
+		if count.carried < 0:
+			goal = _next_thing(count, hero)
+		elif not count._clear():
+			# He is on it: out to the hall's nearer end, for him to follow.
+			goal = pile + Vector2((1.0 if hero.global_position.x > pile.x else -1.0) * LURE * MapView.TILE, 0)
+		var way := hero.global_position.direction_to(goal) if hero.global_position.distance_to(goal) > 4.0 else Vector2.ZERO
 		hero.scripted_dir = way
 		var due := _due(h)
 		if reads and due <= lead and hero.can_dodge():
-			hero.dodge(way)
-		elif hero.global_position.distance_to(goal) < MapView.TILE * 1.2 and hero.can_act():
+			# Through him to his gold, or out of the way.
+			hero.dodge(hero.global_position.direction_to(pile) if count.carried >= 0 else way)
+		elif hero.can_act() and hero.global_position.distance_to(goal) < MapView.TILE * 1.2 and count.target().has_area():
 			world.interaction.interact()
+		if Engine.get_physics_frames() % 60 == 0:
+			print("[settle] ", count.describe(), " hero ", Packs.cell_of(hero.global_position), " king ", count._king.mode, " ", (count._king.brain as EliteBrain).telling, " ", Packs.cell_of(count._king.global_position), " hp ", GameState.hero.hp)
 		await h.get_tree().physics_frame
 	hero.scripted_dir = Vector2.ZERO
 	GameState.hp_changed.disconnect(tally)
 	h.report.note("fought", "%.1fs -%d%s" % [GameClock.played() - since, cost["lost"], " fell" if hero.dead else ""])
-	await h.get_tree().create_timer(1.0, false).timeout
+	# On through a screen: his words hold the world.
+	await h.get_tree().create_timer(1.5).timeout
 
 
 func _next_thing(count: KingsCount, hero: Player) -> Vector2:

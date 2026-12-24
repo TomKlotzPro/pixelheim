@@ -80,6 +80,9 @@ const WEB_SHARE := 0.75
 ## dither was one grey checker of the two (PIX-588).
 const NEAR := 0.45
 const SHALLOWEST := 0.86
+## How many cells into the rock past the walls its stones still show
+## (dungeon.gdshader's ROCK_REACH), before the dark has them.
+const ROCK_REACH := 4
 ## The least open ground across and down that makes a room, in cells: a
 ## passage is narrower one way (the sea cave's are two wide).
 const ROOM := 4
@@ -486,22 +489,36 @@ static func rooms(map: MapData) -> Array:
 ## cell: red what the cell is (0 the rock nobody sees, a third a wall's top,
 ## two thirds its face, full open ground), green how deep the sea lies
 ## there, blue how near a wall (full in one, NEAR beside one, corners too):
-## read smoothly, it falls away from every wall over a cell or so.
+## read smoothly, it falls away from every wall over a cell or so; alpha how
+## near a room, whole in one and its walls, less a ring at a time into the
+## rock, none ROCK_REACH cells in.
 static func mask(map: MapData, water: Dictionary) -> Image:
 	var image := Image.create(maxi(map.size.x, 1), maxi(map.size.y, 1), false, Image.FORMAT_RGBA8)
+	var rock := {}
+	var ring: Array[Vector2i] = []
 	for cell: Vector2i in map.grid:
 		var kind := 1.0
 		var near := 1.0
 		if PunyDungeon._solid(map.grid, cell):
 			if not PunyDungeon.is_visible_wall(map.grid, cell):
-				kind = 0.0
-			elif PunyDungeon._solid(map.grid, cell + Vector2i.DOWN):
-				kind = 1.0 / 3.0
-			else:
-				kind = 2.0 / 3.0
+				rock[cell] = true
+				image.set_pixelv(cell, Color(0.0, 0.0, 1.0, 0.0))
+				continue
+			ring.append(cell)
+			kind = 1.0 / 3.0 if PunyDungeon._solid(map.grid, cell + Vector2i.DOWN) else 2.0 / 3.0
 		else:
 			near = NEAR if _by_wall(map, cell) else 0.0
 		image.set_pixelv(cell, Color(kind, float(water.get(cell, 0.0)), near, 1.0))
+	for depth in range(1, ROCK_REACH):
+		var next: Array[Vector2i] = []
+		for cell: Vector2i in ring:
+			for dy in range(-1, 2):
+				for dx in range(-1, 2):
+					var at := cell + Vector2i(dx, dy)
+					if rock.erase(at):
+						image.set_pixelv(at, Color(0.0, 0.0, 1.0, 1.0 - float(depth) / ROCK_REACH))
+						next.append(at)
+		ring = next
 	return image
 
 
