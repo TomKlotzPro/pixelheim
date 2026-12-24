@@ -2870,7 +2870,7 @@ msgstr "L'astuce d'une compétence nomme la touche où elle se trouve maintenant
 
 #: assets/data/changelog.json
 msgid "A slain slime bursts into two small slimes; the Dire Wolf darts in to bite and runs back out, one of the pack at a time"
-msgstr "Un slime vaincu éclate en deux petits slimes ; le loup sinistre s'élance pour mordre puis recule, un seul de la meute à la fois"
+msgstr "Une gelée vaincue éclate en deux petites gelées ; le loup sinistre s'élance pour mordre puis recule, un seul de la meute à la fois"
 
 #: assets/data/changelog.json
 msgid "A slope facing away from a lamp keeps half its light; the relief stays off by default (Options: Light relief)"
@@ -4294,7 +4294,7 @@ msgstr "L'ÉQUIPEMENT DE QUALITÉ OU ÉPIQUE A DU CARACTÈRE : une pièce de q
 
 #: assets/data/changelog.json
 msgid "FISHING: stand at the end of Saltmere's jetty, by the lagoon or on the eastern rocks, face the water and press E. Fish, sea glass, the odd pearl - and the odd boot"
-msgstr "PÊCHE : placez-vous au bout de la jetée de Saltmere, au bord du lagon ou sur les rochers de l'est, face à l'eau, et appuyez sur E. Poissons, verre de mer, parfois une perle - et parfois une botte"
+msgstr "PÊCHE : placez-vous au bout de la jetée de Saltmere, au bord de la lagune ou sur les rochers de l'est, face à l'eau, et appuyez sur E. Poissons, verre de mer, parfois une perle - et parfois une botte"
 
 #: assets/data/changelog.json
 msgid "FIVE NAMED MONSTERS: Old Greymaw in the Whispering Forest, the Drowned Knight in the Sunken Marsh, Cinderjaw on the Ash Fields, Mossback in the Deepwood and Grandmother Gulp in the Mirefen. Each is its kind grown huge, keeps to a lair marked on your map, and has its family's trick plus one of its own: a howl that calls wolves, hands from the bog, fire spat three ways, a thrown stone, a leap"
@@ -4490,7 +4490,7 @@ msgstr "Corrigé : après avoir financé un projet sur la place, la visite de 
 
 #: assets/data/changelog.json
 msgid "Fixed: an error each time you changed map at night; a slime's halves no longer come out inside you"
-msgstr "Corrigé : une erreur à chaque changement de carte la nuit ; les moitiés d'un slime n'apparaissent plus sur vous"
+msgstr "Corrigé : une erreur à chaque changement de carte la nuit ; les moitiés d'une gelée n'apparaissent plus sur vous"
 
 #: assets/data/changelog.json
 msgid "Fixed: in French the map and the saves screen ran off the right of the screen; long lines now wrap and rows of buttons flow onto a second line, and every screen is checked to fit"
@@ -7042,7 +7042,7 @@ msgstr "De nouveaux habitants s'installent à mesure que la ville s'élève : 
 
 #: assets/data/changelog.json
 msgid "Seven new waypoints reach every region: Saltmere Hamlet, the Sea Cave, the Miners' Camp, Gunnar's Camp, Liane's Observatory, the Old Guard's Camp and the Keep Yard"
-msgstr "Sept nouveaux relais desservent chaque région : le hameau de Saltmere, la Grotte marine, le camp des mineurs, le camp de Gunnar, l'observatoire de Liane, le camp de l'ancienne garde et la cour du donjon"
+msgstr "Sept nouveaux relais desservent chaque région : le hameau de Saltmere, la Grotte marine, le camp des mineurs, le camp de Gunnar, l'observatoire de Liane, le camp de la vieille garde et la cour du donjon"
 
 #: assets/data/changelog.json
 msgid "Seven silent chests in the wilds now say who left them"
@@ -7470,7 +7470,7 @@ msgstr "LES PREMIERS CHAMPS : une meute ne cache jamais plus fort que celui qu
 
 #: assets/data/changelog.json
 msgid "THE FROSTGATE PASS: a narrow road climbs north out of the Ash Fields into snow - pines on white ridges, a frozen lake, and at the head of the pass Liane's observatory, built over the old ice cave. Up here the wind blows where the birds would sing"
-msgstr "LE COL DE LA PORTE-GIVRE : une route étroite grimpe vers le nord, des Champs de Cendres jusqu'à la neige - des pins sur des crêtes blanches, un lac gelé et, au sommet du col, l'observatoire de Liane, bâti sur l'ancienne grotte de glace. Là-haut, le vent souffle là où chanteraient les oiseaux"
+msgstr "LE COL DE LA PORTE-GIVRE : une route étroite grimpe vers le nord, des Champs de Cendres jusqu'à la neige - des pins sur des crêtes blanches, un lac gelé et, au sommet du col, l'observatoire de Liane, bâti sur la vieille grotte de glace. Là-haut, le vent souffle là où chanteraient les oiseaux"
 
 #: assets/data/changelog.json
 msgid "THE FROSTWEAVE: hood, robe, mitts, boots and a rime orb (+INT), and the Rime Staff - woven at Vex's cauldron from frost lilies and yeti fur"
@@ -7586,7 +7586,7 @@ msgstr "LA MARCHE FAIT GRANDIR LA VILLE : deux reliques ouvrent l'âge du Vill
 
 #: assets/data/changelog.json
 msgid "THE REACH GROWS: a new road leaves the bottom of the marsh, down through the cliffs to SALTMERE - dunes and pines, a fishing hamlet on the beach, a lagoon, a jetty out into the sea and a cave under the western headland"
-msgstr "LA MARCHE S'AGRANDIT : une nouvelle route part du bas du marais et descend à travers les falaises jusqu'à SALTMERE - dunes et pins, un hameau de pêcheurs sur la plage, un lagon, une jetée qui s'avance dans la mer et une grotte sous le cap ouest"
+msgstr "LA MARCHE S'AGRANDIT : une nouvelle route part du bas du marais et descend à travers les falaises jusqu'à SALTMERE - dunes et pins, un hameau de pêcheurs sur la plage, une lagune, une jetée qui s'avance dans la mer et une grotte sous le cap ouest"
 
 #: assets/data/changelog.json
 msgid "THE REWARD: the bounty is paid where it falls, with a piece of gear nothing else drops. Pixelheim talks about it when you get home. A named monster stays dead"
@@ -7838,11 +7838,11 @@ msgstr "Le Cartographe"
 
 #: assets/data/changelog.json
 msgid "The City square's paving is laid as one floor: where the setts meet the basket-weave line from the hall's door and the rosette's foot, only one edge is drawn instead of two rims stacked on each other"
-msgstr "Le pavage de la place de la Cité est posé d'un seul tenant : là où les pavés rencontrent la ligne de briques tressées partant de la porte de l'hôtel de ville et le pied de la rosace, une seule bordure est tracée au lieu de deux rebords empilés"
+msgstr "Le pavage de la place de la Cité est posé d'un seul tenant : là où les pavés rencontrent la ligne de briques tressées partant de la porte de la mairie et le pied de la rosace, une seule bordure est tracée au lieu de deux rebords empilés"
 
 #: assets/data/changelog.json
 msgid "The City's inlaid line from the hall's door now reaches the door instead of stopping as a dark arch in the sandstone"
-msgstr "La ligne incrustée qui part de la porte de l'hôtel de ville atteint désormais la porte, au lieu de s'arrêter en arche sombre dans le grès"
+msgstr "La ligne incrustée qui part de la porte de la mairie atteint désormais la porte, au lieu de s'arrêter en arche sombre dans le grès"
 
 #: assets/data/changelog.json
 msgid "The City's showpieces earn their price: the Aegis of the Ash turns the first blow of every fight, the Everflask fills itself again while you sleep, and the King's Signet adds a tenth to the gold you earn"
@@ -9106,7 +9106,7 @@ msgstr "Les toits de la ville prennent la lumière : le versant tourné vers l
 
 #: assets/data/changelog.json
 msgid "The town's rooms are shaped by their keepers: the inn is wider with a bar and a hearth, the hall grand, the cottage small, Odo stands behind his counter, the smithy's coal bed glows, Hale's keep is walled in stone and Morvax's forge in dark stone, and every hearth and oven burns; furniture an old save placed where the cottage or the manor shrank may stand in or past their walls"
-msgstr "Les pièces du village ont la forme de ceux qui les tiennent : l'auberge s'élargit avec un comptoir et un âtre, l'hôtel de ville se fait grand, la chaumière petite, Odo se tient derrière son comptoir, le lit de braises de la forge rougeoie, le donjon de Hale est en pierre et la forge de Morvax en pierre sombre, et chaque âtre et chaque four brûle ; les meubles qu'une ancienne sauvegarde avait posés là où la chaumière ou le manoir ont rétréci peuvent se retrouver dans les murs ou derrière"
+msgstr "Les pièces du village ont la forme de ceux qui les tiennent : l'auberge s'élargit avec un comptoir et un âtre, la mairie se fait grande, la chaumière petite, Odo se tient derrière son comptoir, le lit de braises de la forge rougeoie, le donjon de Hale est en pierre et la forge de Morvax en pierre sombre, et chaque âtre et chaque four brûle ; les meubles qu'une ancienne sauvegarde avait posés là où la chaumière ou le manoir ont rétréci peuvent se retrouver dans les murs ou derrière"
 
 #: assets/data/changelog.json
 msgid "The town's south street no longer runs into the river: a grass bank lies between them now, with reeds in the water along it"
@@ -20698,7 +20698,7 @@ msgstr "Quatre murs autour du chaudron, et l'odeur gardée à l'intérieur, ou p
 
 #: assets/data/town.json
 msgid "Fresh from the sea!"
-msgstr "Il est frais, le poisson !"
+msgstr "Poisson tout frais !"
 
 #: assets/data/town.json
 msgid "Halfway along the east road to the old fort: a hut, a bench that mends you, a post box and an ember lamp. A stage to travel to."
@@ -20886,7 +20886,7 @@ msgstr "La boutique d'Odo"
 
 #: assets/data/town.json
 msgid "Off the caravan!"
-msgstr "Tout droit de la caravane !"
+msgstr "Arrivé par caravane !"
 
 #: assets/data/town.json
 msgid "Old Ferrol"
