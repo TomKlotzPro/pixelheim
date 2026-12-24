@@ -636,8 +636,8 @@ func talk(npc: Dictionary) -> void:
 	if npc.has("linesWhen") and not npc.get("seated", false):
 		npc = npc.duplicate()
 		npc["lines"] = Npcs.lines_when(npc["linesWhen"], npc["lines"], Folk.beats())
-	# Out for the evening, what they say there (Evenings).
-	npc = Evenings.at(npc, GameState.progression, GameState.settlement, GameState.world.steps)
+	# Out for the evening, what they say there, once they are (Evenings).
+	npc = Evenings.at(npc, GameState.progression, GameState.settlement, GameState.world)
 	# A choice made stays with the one who asked it (PIX-192).
 	var remembered := Quests.after_choice(npc["id"], GameState.progression.quests, Gathering.day_of(GameState.world.steps))
 	if remembered != "":

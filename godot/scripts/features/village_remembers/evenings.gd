@@ -7,8 +7,9 @@ class_name Evenings
 ## Mira looks at the colours, Aske keeps a last lamp for later. They used to
 ## go indoors at dark like everyone, and couldn't be found till morning. A
 ## place that `needs` a building waits for it. Folk stands them there,
-## Bearing and the map point there, and whoever the hero's lead is waiting
-## on stays up too (`waited_on`), so nobody the story needs is ever missing.
+## Bearing and the map point there once they are (`at`), and whoever the
+## hero's lead or a letter in the satchel waits on stays up too
+## (`waited_on`), so nobody the story needs is ever missing.
 
 
 ## Whether `npc` (the villagers' data) is out this evening, at `steps`: dark,
@@ -28,10 +29,11 @@ static func goes(npc: Dictionary, progression: ProgressionState, settlement: Set
 	return not Choices.seated([npc], "", progression, MarketDay.open(progression, settlement, day)).is_empty()
 
 
-## `npc` where they are at `steps`: at their evening's place, saying what
-## they say there, else as given.
-static func at(npc: Dictionary, progression: ProgressionState, settlement: SettlementState, steps: float) -> Dictionary:
-	return moved(npc) if out(npc, progression, settlement, steps) else npc
+## `npc` where they are now: at their evening's place, saying what they say
+## there, else as given. One the hero sees is there only once they are
+## (`world.evenings`): Bram, not gone in yet, is still on the square.
+static func at(npc: Dictionary, progression: ProgressionState, settlement: SettlementState, world: WorldState) -> Dictionary:
+	return moved(npc) if world.evenings.get(npc.get("id", ""), out(npc, progression, settlement, world.steps)) else npc
 
 
 ## `npc` at their evening's place, standing. In a room they say nothing of
@@ -71,11 +73,12 @@ static func town_cells() -> Array[Vector2i]:
 	return cells
 
 
-## Who the hero's leads wait on, by id: the main story's and the one
-## followed. They stay up after dark wherever they live.
-static func waited_on(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary) -> Array[String]:
-	var ids: Array[String] = []
-	for lead: Dictionary in [Bearing.main(progression, settlement, items, discovered), Bearing.active(progression, settlement, items, discovered)]:
+## Who the hero's leads and letters wait on, by id: the main story's lead's,
+## the followed one's, and whoever a piece of the Post in the satchel is
+## for. They stay up after dark wherever they live.
+static func waited_on(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary, post: PostState) -> Array[String]:
+	var ids := Post.addressees(post)
+	for lead: Dictionary in [Bearing.main(progression, settlement, items, discovered), Bearing.active(progression, settlement, items, discovered, post)]:
 		if String(lead.get("who", "")) != "":
 			ids.append(String(lead["who"]))
 	return ids

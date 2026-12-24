@@ -6,6 +6,7 @@ extends GutTest
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const TownYards := preload("res://test/unit/test_yards.gd")
+const Hamlets := preload("res://test/unit/test_hamlet.gd")
 const NOON := 360.0
 const NIGHT := 960.0
 
@@ -18,6 +19,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	GameState.world.steps = _steps
+	GameState.world.evenings.clear()
 
 
 func _fresh() -> GameStateScript:
@@ -122,6 +124,43 @@ func test_the_wood_stands_at_every_age_with_marens_house() -> void:
 		var grown: Array[Dictionary] = town["grown"]
 		var laid: Dictionary = Hamlet.plan(town["map"], town["kept"], grown + Remembers.WOOD)
 		assert_eq(laid["pieces"].filter(func(piece: Dictionary) -> bool: return piece.has("given")).size(), Remembers.WOOD.size(), "age %d" % age)
+		for piece in Remembers.WOOD:
+			assert_true(town["built"]["pieces"].has(piece["cell"] + Vector2i.RIGHT), "age %d: %s against her wall" % [age, piece["cell"]])
+		for piece in grown:
+			assert_false(String(piece.get("art", "")).begins_with("woodpile") and piece.get("by") == Yards.MAREN, "age %d: that wall was bare till then" % age)
+
+
+## The town's age once the Night of Bells is over, at the least (its dawn
+## builds the fountain): the five lanterns are never left on a younger one.
+const AFTER_THE_NIGHT := 3
+
+
+## The posts stand in the way, and leave open the way to the hall's door and
+## to everything on the square.
+func test_the_five_lanterns_block_and_leave_the_way_open() -> void:
+	for age in range(AFTER_THE_NIGHT, Town.MAX_TIER + 1):
+		var town := TownYards._town(age)
+		var map: MapData = town["map"]
+		for cell: Vector2i in town["planned"]["blocks"]:
+			map.covered[cell] = true
+		var before := Hamlets._reach(map, map.spawn)
+		for cell in Remembers.row():
+			assert_true(map.is_walkable(cell), "age %d: nothing else at %s" % [age, cell])
+			map.covered[cell] = true
+		var after := Hamlets._reach(map, map.spawn)
+		for cell: Vector2i in before:
+			assert_true(after.has(cell) or cell in Remembers.row(), "age %d: %s still reached" % [age, cell])
+		for y in range(Yards.HALL.y + 1, Remembers.THIRD.y):
+			assert_true(map.is_walkable(Vector2i(Yards.HALL.x, y)), "age %d: straight down from the hall's door, row %d" % [age, y])
+	assert_false(Yards.kept().has(Remembers.THIRD), "nobody ever stands there")
+
+
+## Nothing of the hollow lies on the road below it, which starts up to half a
+## cell above its own row.
+func test_the_hollow_keeps_off_the_road() -> void:
+	var foot := Remembers.BED_CELLS.position.y * MapView.TILE + Remembers.hollow_texture().get_image().get_used_rect().end.y
+	assert_lt(foot, 20 * MapView.TILE - MapView.TILE / 2)
+	assert_eq(MapData.load_by_id("overworld").tile_at(Vector2i(43, 20)), "path")
 
 
 func test_the_valley_speaks_of_what_the_hero_did_after_the_ending_and_once() -> void:
@@ -233,8 +272,78 @@ func test_no_evening_takes_a_shop_or_anyone_off_a_night_of_the_storys() -> void:
 	assert_eq(_out(state, NIGHT), {}, "the Night of Bells")
 
 
+## From wherever the dusk had gathered them on the square, everyone out for
+## the evening in town walks to their place, round the hall and the lanterns
+## (Old Tomas used to walk into the hall's front), the hero in the middle.
+func test_they_walk_to_their_evening_from_the_square() -> void:
+	for age in range(1, Town.MAX_TIER + 1):
+		var world: World = autofree(preload("res://test/bare_world.gd").new())
+		world.map = TownYards._town(age)["map"]
+		for cell in Remembers.row() if age >= AFTER_THE_NIGHT else ([] as Array[Vector2i]):
+			world.map.covered[cell] = true
+		world.player_cell = Town.square() + Vector2i(0, 3)
+		var folk: Folk = autofree(Folk.new())
+		folk.world = world
+		for spot in Town.gathering_spots(world.map):
+			for to in Evenings.town_cells():
+				var at := spot
+				for step in 60:
+					var next := folk.next_cell(at, to)
+					if next == at:
+						break
+					assert_true(world.map.is_walkable(next) and next != world.player_cell and absi(next.x - at.x) + absi(next.y - at.y) == 1, "age %d: %s to %s by %s" % [age, spot, to, next])
+					at = next
+				assert_eq(at, to, "age %d: from %s" % [age, spot])
+
+
 ## Every step of every chapter, at noon and after dark: whoever the main
 ## story waits on is on the map its lead points at, and stays up.
+class SeenRig extends CameraRig:
+	func in_view(_at: Vector2, _margin := 0.0) -> bool:
+		return true
+
+
+## The hero in the room as it falls dark: in by the door one at a time, and
+## no further in a tick than a step goes.
+func test_at_the_inn_they_come_in_by_the_door() -> void:
+	var world: World = autofree(preload("res://test/bare_world.gd").new())
+	world.map = MapData.load_by_id("town_inn")
+	world.camera_rig = SeenRig.new()
+	world.view = autofree(MapView.new(world.map, null))
+	world.actors = Node2D.new()
+	world.add_child(world.actors)
+	world.folk = Folk.new()
+	world.folk.world = world
+	world.folk.set_process(false)
+	world.add_child(world.folk)
+	add_child(world)
+	GameState.world.steps = NOON
+	var guests: Array[Npc] = []
+	for id: String in ["villager_bram", "settler_loras"]:
+		guests.append(world.folk._stand(Evenings.moved(Npcs.by_id(id, ["settler_loras"])).merged({"guest": true})))
+	world.folk.keep_hours(true)
+	await wait_physics_frames(3)
+	GameState.world.steps = NIGHT
+	var door := MapView.center(world.map.portals.keys()[0])
+	for turn in guests.size():
+		assert_false(guests[turn].visible, "not in yet")
+		world.folk.keep_hours()
+		assert_eq([guests[turn].visible, guests[turn].position], [true, door], "%s by the door" % guests[turn].data["id"])
+		assert_eq(guests.filter(func(guest: Npc) -> bool: return guest.visible).size(), turn + 1, "one at a time")
+		var was := door
+		for tick in 40:
+			await wait_physics_frames(1)
+			assert_lt(guests[turn].position.distance_to(was), 4.0, "%s walks" % guests[turn].data["id"])
+			was = guests[turn].position
+		assert_ne(was, door, "%s is on the way" % guests[turn].data["id"])
+	# Put elsewhere in the middle of a step, they stay there.
+	guests[0]._step_to(guests[0].cell + Vector2i.RIGHT)
+	await wait_physics_frames(3)
+	guests[0].place_at(guests[0].home)
+	await wait_physics_frames(30)
+	assert_eq(guests[0].position, MapView.center(guests[0].home), "no step carries them back")
+
+
 func test_nobody_the_story_waits_on_is_ever_missing() -> void:
 	var asked := {}
 	var state := _fresh()
@@ -257,7 +366,7 @@ func _found(state: GameStateScript, steps: float, asked: Dictionary, when: Strin
 	if who == "":
 		return
 	asked[who] = true
-	assert_has(Evenings.waited_on(state.progression, state.settlement, {}, {}), who, "%s: %s stays up" % [when, who])
+	assert_has(Evenings.waited_on(state.progression, state.settlement, {}, {}, state.post), who, "%s: %s stays up" % [when, who])
 	var there := Folk.on(lead["map_id"], state.progression, state.settlement, state.post, false, Gathering.day_of(steps)).filter(func(npc: Dictionary) -> bool: return npc["id"] == who)
 	assert_eq(there.size(), 1, "%s, step %d: %s on %s" % [when, steps, who, lead["map_id"]])
 
@@ -273,3 +382,40 @@ func test_a_lead_follows_them_to_their_evening() -> void:
 	assert_eq([lead["who"], lead["map_id"], lead["cell"]], ["villager_bram", "town_inn", Vector2i(10, 4)])
 	GameState.world.steps = NOON
 	assert_eq(Bearing.active(state.progression, state.settlement, ready)["map_id"], "town")
+
+
+## After the credits a piece of the Post leads to whom it is for: where they
+## spend the evening, or at home and still up.
+func test_a_letter_finds_them_after_dark() -> void:
+	var state := _through(MainQuest.chapters().size())
+	state.settlement.town_tier = Town.MAX_TIER
+	state.settlement.projects.assign(Town.projects_through(Town.MAX_TIER))
+	state.settlement.settlers.assign(Npcs.recruits().map(func(recruit: Dictionary) -> String: return recruit["id"]))
+	for notice: Dictionary in Hunts.notices(Bearing.board_floors(state.progression, state.settlement), state.progression.hunted):
+		state.progression.hunted.append(notice["id"])
+	GameState.world.steps = NIGHT
+	for letter: Array in [["club_ola_reply", "town_inn", Vector2i(10, 4)], ["song_ask", "town_inn", Vector2i(18, 5)], ["heir_gate", "town", Vector2i(46, 20)]]:
+		state.post.bag.assign([letter[0]])
+		var lead := Bearing.active(state.progression, state.settlement, {}, {}, state.post)
+		assert_eq([lead["map_id"], lead["cell"]], letter.slice(1), letter[0])
+	for id: String in ["club_ola", "dragon_fish_reply", "smile_ore_reply", "charge_orders", "reagents_lilies"]:
+		var who := Post.addressee(Post.piece(id))
+		state.post.bag.assign([id])
+		assert_eq(Bearing.active(state.progression, state.settlement, {}, {}, state.post)["who"], who)
+		assert_has(Evenings.waited_on(state.progression, state.settlement, {}, {}, state.post), who, "%s waits up for %s" % [who, id])
+		assert_does_not_have(Evenings.waited_on(state.progression, state.settlement, {}, {}, PostState.new()), who, "and only for that")
+
+
+## Nobody goes in sight: one the hero sees on the square at nightfall is
+## there, to be led to and to talk to, until they have really gone.
+func test_one_still_in_sight_at_nightfall_is_where_the_hero_sees_them() -> void:
+	var state := _grown(2, true)
+	state.progression.quests["cheese_run"] = {"progress": 0, "done": false}
+	state.progression.tracked = "cheese_run"
+	var ready := {String(Quests.by_id("cheese_run")["objective"].get("itemId", "")): 99}
+	var bram := Npcs.by_id("villager_bram", [])
+	GameState.world.steps = NIGHT
+	for there: bool in [false, true]:
+		GameState.world.evenings = {"villager_bram": there}
+		assert_eq(Bearing.active(state.progression, state.settlement, ready)["map_id"], "town_inn" if there else "town")
+		assert_eq(Evenings.at(bram, state.progression, state.settlement, GameState.world)["lines"], bram["evening"]["lines"] if there else bram["lines"])

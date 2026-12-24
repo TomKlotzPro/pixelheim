@@ -86,6 +86,6 @@ func field_remembers(report: HarnessReport) -> String:
 		if not lanterns.is_empty():
 			said.append("lanterns%d" % lanterns.size())
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
-		if not villager.away and Evenings.out(villager.data, GameState.progression, GameState.settlement, GameState.world.steps):
+		if GameState.world.evenings.get(villager.data["id"], false):
 			said.append("%s@%d,%d" % [villager.data["id"], villager.cell.x, villager.cell.y])
 	return " ".join(said)

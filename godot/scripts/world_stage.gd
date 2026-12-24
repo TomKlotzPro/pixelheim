@@ -284,8 +284,8 @@ func play_ending(choice := Homecoming.HOME) -> void:
 const LANTERN_ROW := "lantern_row"
 
 
-## Five lanterns in a row on the square (PIX-157), for Maren, Oskar, Liane,
-## Tam and Morvax, unless the square has them already: they stay there once
+## The five lanterns on the square (PIX-157), for Maren, Oskar, Liane, Tam
+## and Morvax, unless the square has them already: they stay there once
 ## the story is told (Remembers).
 func set_lanterns() -> void:
 	if get_tree().get_nodes_in_group(LANTERN_ROW).any(func(node: Node) -> bool: return not node.is_queued_for_deletion()):

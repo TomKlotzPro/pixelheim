@@ -68,7 +68,7 @@ static func after(progression: ProgressionState, settlement: SettlementState, it
 static func _of_post(entry: Dictionary, progression: ProgressionState, settlement: SettlementState) -> Dictionary:
 	var lead := _blank(String(entry["addressed"]), Text.t("To deliver: %s") % entry["addressed"])
 	var who := Post.addressee(entry)
-	var at := Post.spot(who, progression, settlement)
+	var at := Evenings.at(Post.spot(who, progression, settlement), progression, settlement, GameState.world)
 	lead["who"] = who
 	if at.has("mapId"):
 		_at(lead, at["mapId"], Vector2i(int(at.get("x", -1)), int(at.get("y", -1))))
@@ -341,10 +341,9 @@ static func _at_giver(lead: Dictionary, quest: Dictionary, progression: Progress
 
 ## At a villager, where they stand now: a keeper at their stall on the square
 ## while their building is rubble (PIX-283: the lead went to the ruin's shut
-## door), out for the evening (Evenings, at the world's hour), else where
-## they live.
+## door), out for the evening (Evenings), else where they live.
 static func _at_npc(lead: Dictionary, npc_id: String, progression: ProgressionState, settlement: SettlementState) -> void:
-	var npc := Evenings.at(Npcs.by_id(npc_id, settlement.settlers, Town.done_projects(settlement)), progression, settlement, GameState.world.steps)
+	var npc := Evenings.at(Npcs.by_id(npc_id, settlement.settlers, Town.done_projects(settlement)), progression, settlement, GameState.world)
 	lead["who"] = npc_id
 	if npc.has("mapId"):
 		_at(lead, npc["mapId"], Vector2i(int(npc.get("x", -1)), int(npc.get("y", -1))))

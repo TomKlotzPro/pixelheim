@@ -96,8 +96,15 @@ func _stand(npc: Dictionary) -> Npc:
 	world.actors.add_child(villager)
 	# Here for the evening, and it isn't.
 	if npc.get("guest", false) and not DayNight.is_night(GameState.world.steps):
-		villager.set_away(true)
+		_send_out(villager)
 	return villager
+
+
+## A guest gone until dark, unseen by the door they'll come in by: moved
+## there as they come in, they were seen to slide to it.
+func _send_out(guest: Npc) -> void:
+	guest.set_away(true)
+	guest.place_at(world.map.portals.keys()[0])
 
 
 ## Whether a villager's `linesWhen` condition holds for this hero (PIX-443).
@@ -205,8 +212,8 @@ func keep_hours(arriving := false) -> void:
 	# who stand put there (PIX-627: one stood between Morvax and the barker).
 	var gathering: bool = map.id == "town" and not night and GameState.progression.prologue == Prologue.DONE \
 		and (DayNight.is_dusk(GameState.world.steps) or GameState.holdings.festival_on())
-	# Whoever the hero's leads wait on stays up, wherever they live.
-	var waited := Evenings.waited_on(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered) if night else ([] as Array[String])
+	# Whoever the hero's leads and letters wait on stays up, wherever they live.
+	var waited := Evenings.waited_on(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post) if night else ([] as Array[String])
 	var folk: Array[Npc] = []
 	var standing := {}
 	var taken := {}
@@ -219,13 +226,23 @@ func keep_hours(arriving := false) -> void:
 				standing[villager.cell] = true
 		elif villager.gather_at != villager.NOWHERE:
 			taken[villager.gather_at] = true
+	var let_in := false
 	# Nor within a cell of the hero, as they come (Pip was stood on Chloe).
 	var spots := Town.gathering_spots(map, standing.merged({world.player_cell: true})) if gathering else ([] as Array[Vector2i])
 	for villager: Npc in folk:
 		var id := String(villager.data["id"])
 		if villager.data.get("guest", false):
-			if villager.away == night and (arriving or not rig.in_view(villager.position, tile)):
-				villager.set_away(not night)
+			var seen := not arriving and rig.in_view(MapView.center(villager.home), tile)
+			if not night and not villager.away and not seen:
+				_send_out(villager)
+			elif night and villager.away and not seen:
+				villager.set_away(false)
+			elif night and villager.away and not let_in:
+				# The hero is in the room as it falls dark: in by its door,
+				# one at a time.
+				let_in = true
+				villager.set_away(false, villager.cell)
+				villager.gather_at = villager.home
 			continue
 		if not villager.data.get("wander", false) and not id.begins_with("worker_"):
 			continue
@@ -240,8 +257,6 @@ func keep_hours(arriving := false) -> void:
 		if evening != Npc.NOWHERE:
 			villager.gather_at = evening
 			villager.rest_face = String(villager.data["evening"]["face"])
-			# shortcut: their walk goes round nothing (Npc._walk_to_square),
-			# so a wall between keeps them until nobody looks.
 			if villager.cell != evening and (arriving or (not rig.in_view(villager.position, tile) and not rig.in_view(MapView.center(evening), tile))):
 				villager.place_at(evening)
 			continue
@@ -256,6 +271,32 @@ func keep_hours(arriving := false) -> void:
 		elif not gathering and villager.gather_at != villager.NOWHERE and not rig.in_view(villager.position, tile) and not home_seen:
 			# The gathering's over by day (a night skipped at the inn): home.
 			villager.set_away(false)
+	# Who of them is at their evening now (WorldState.evenings).
+	GameState.world.evenings.clear()
+	for villager: Npc in folk:
+		if not villager.away and not villager.data.get("evening", {}).is_empty():
+			GameState.world.evenings[villager.data["id"]] = villager.data.get("guest", false) \
+				or (map.id == "town" and villager.cell == Evenings.town_cell(villager.data, GameState.progression, GameState.settlement, GameState.world.steps))
+
+
+## The open ground of the map `_ground_of`, which its folk walk over.
+var _ground: AStarGrid2D
+var _ground_of: MapData
+
+
+## The next cell of the shortest way from `from` to `to` over open ground,
+## round the houses, what is set out and, where there is room to, the hero a
+## cell off (their bodies are wider than one); `from` when there is no way.
+func next_cell(from: Vector2i, to: Vector2i) -> Vector2i:
+	if _ground_of != world.map:
+		_ground_of = world.map
+		_ground = Packs.route_grid(world.map, Rect2i(Vector2i.ZERO, world.map.size))
+		_ground.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
+	var hero := Rect2i(world.player_cell, Vector2i.ONE).grow(1)
+	_ground.fill_weight_scale_region(hero, 9.0)
+	var way := Packs.route(_ground, from, to)
+	_ground.fill_weight_scale_region(hero, 1.0)
+	return way[1] if way.size() > 1 else from
 
 
 ## At most so many talk marks in sight at once (PIX-627: five "!" over the

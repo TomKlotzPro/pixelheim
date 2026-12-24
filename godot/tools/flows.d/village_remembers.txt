@@ -19,7 +19,7 @@ bram-wheel-early | --map town --at 36,29 --seen maren_tin --keys w,e --lang en |
 # there says whose it is.
 roofs | remembers --map town --at 21,12 --seen maren_tin,bells_collar --wait 3 --lang en | map=town scene=roofs | town story
 roofs-night | remembers --map town --at 21,12 --seen maren_tin,bells_collar night --wait 3 | map=town open=none | town story night
-roofs-wood | remembers --map town --at 17,11 --seen maren_tin,bells_collar,roofs --keys w,e --lang en | map=town open=none remembers=wood plate=Maren's wood, stacked by Fafnyr\..* | town story
+roofs-wood | remembers --map town --at 18,11 --seen maren_tin,bells_collar,roofs --keys w,e --lang en | map=town open=none remembers=wood plate=Maren's wood, stacked by Fafnyr\..* | town story
 roofs-fr | --map town --at 21,12 --seen maren_tin,bells_collar --story roofs --wait 9 large overflow --lang fr | map=town scene=roofs overflow=0 | town story lang
 # After the ending: a word each on what the hero did, said once before their
 # own; over a counter too; and Fafnyr on Hilda's chimney of a morning, the
@@ -32,8 +32,14 @@ after-garrick | --map blackiron --at 20,19 --seen maren_tin,bells_collar,ending_
 chimney-morning | --map town --at 55,20 --seen bells_collar,ending_home --hour 08:00 | map=town remembers=chimney lanterns5 | town story
 chimney-evening | --map town --at 55,20 --seen bells_collar,ending_home --hour 18:00 | map=town remembers=lanterns5 | town story
 # A few villagers spend the evening somewhere (Evenings): on the square, at
-# the gate and at Sela's, and say so there; by day they're home.
+# the gate and at Sela's, and say so there; by day they're home. Nobody goes
+# in sight: beside the hero as night falls Bram has his own lines still, and
+# in the inn he and Loras come in by the door and walk to their places. A
+# letter for him finds him at the bar.
 evening-town | --map town --at 40,26 --town-tier 4 --settlers iva,wren,loras --delivered letter_aske --hunted rimefang --hour 21:00 | map=town remembers=villager_ana@33,27 settler_mira@38,23 settler_tomas@39,5 frost_aske@46,20 | town story night
 evening-inn | --map town_inn --at 10,5 --town-tier 3 --settlers loras --hour 21:00 --keys w,e --lang en | map=town_inn open=dialogue_box said=Somebody has to lean on the bar\..* remembers=villager_bram@10,4 settler_loras@18,5 | town story night rooms
+evening-falls | --map town --at 36,29 --town-tier 3 nightfall --keys w,e --lang en | map=town open=dialogue_box said=(?!Somebody has to lean on the bar).+ remembers=(?!.*bram).* | town story night
+evening-comes-in | --map town_inn --at 10,6 --town-tier 3 --settlers loras nightfall --wait 9 | map=town_inn open=none remembers=villager_bram@10,4 settler_loras@18,5 | town story night rooms
+evening-post | --map town_inn --town-tier 3 --hour 21:00 --post club_ola_reply --keys e,e | map=town_inn post=.*bag:0,sent:2 stamps=town open=none | town story night quest
 evening-inn-day | --map town_inn --at 10,5 --town-tier 3 --settlers loras --keys w,e | map=town_inn open=none | town story rooms
 evening-tomas-fr | --map town --at 39,6 --town-tier 3 --hour 21:00 --keys w,e large overflow --lang fr | open=dialogue_box said=Cette lampe-là, c'est ma préférée.* overflow=0 | town story night lang

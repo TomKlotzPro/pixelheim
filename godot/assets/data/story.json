@@ -2093,7 +2093,7 @@
         "sheet": "mini/RedDragon.png",
         "family": "mini",
         "frame": 32,
-        "anim": "walk",
+        "anim": "idle",
         "dir": "left",
         "scale": 2,
         "path": [
@@ -2136,12 +2136,6 @@
         "kind": "caption",
         "text": "One morning, before the stalls open, Fafnyr comes up the street on foot. He stops at the house Pixelheim had to build twice.",
         "hold": 4.6
-      },
-      {
-        "kind": "actor",
-        "name": "fafnyr",
-        "anim": "idle",
-        "dir": "left"
       },
       {
         "kind": "caption",

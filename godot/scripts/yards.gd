@@ -4,7 +4,8 @@ class_name Yards
 ## dress, by the town's age (PIX-382). The audit found every house standing
 ## in bare lawn, the square an empty floor, and nothing but the paving and
 ## the lamps to tell the Village from the City. Each age adds to the last:
-## - the Hamlet: firewood by the homes, a keg, a crate or coal by each
+## - the Hamlet: firewood by the homes (but Maren's: her wall waits for
+##   Fafnyr's, Remembers.WOOD), a keg, a crate or coal by each
 ##   keeper's door, a scarecrow over the field across the river, a window
 ##   box here and there, the market's first stall, bare, on the square's
 ##   east rim;
@@ -108,7 +109,6 @@ const STEAD := Vector2i(76, 36)
 ## corner by a street or the square (PropsLayer.look_of), its halo alone.
 const PIECES := [
 	# The Hamlet: what a house rebuilt needs first.
-	{"art": "woodpile", "cell": Vector2i(18, 9), "by": MAREN, "age": 1},
 	{"art": "crate_ajar", "cell": Vector2i(35, 9), "by": ODO, "age": 1},
 	{"art": "keg", "cell": Vector2i(57, 9), "by": INN, "age": 1},
 	{"art": "woodpile_split", "cell": Vector2i(61, 5), "by": UPPER, "age": 1},
@@ -125,7 +125,7 @@ const PIECES := [
 	{"art": "garden", "cell": Vector2i(20, 4), "flat": true, "by": MAREN, "age": 2},
 	{"art": "garden", "cell": Vector2i(21, 4), "flat": true, "by": MAREN, "age": 2},
 	{"art": "garden", "cell": Vector2i(22, 4), "flat": true, "by": MAREN, "age": 2},
-	{"tile": ROSES, "cell": Vector2i(18, 10), "by": MAREN, "age": 2},
+	{"tile": ROSES, "cell": Vector2i(18, 8), "by": MAREN, "age": 2},
 	{"tile": SACKS, "cell": Vector2i(35, 10), "by": ODO, "age": 2},
 	{"art": "sack_basket", "cell": Vector2i(57, 8), "by": INN, "age": 2},
 	{"art": "keg", "cell": Vector2i(28, 19), "by": VEX, "age": 2},
