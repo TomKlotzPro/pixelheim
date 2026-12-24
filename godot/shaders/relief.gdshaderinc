@@ -355,18 +355,18 @@ void light() {
 	float falls = LIGHT_COLOR.a;
 #ifdef LIGHT_RINGS
 	// The open land's (region_tint.gdshader): lit in its own colours, the
-	// moon's blue driven off it (`moonlight`); and the pool falls off ring by
-	// ring in whole tones, their edges uneven (light_fray), as Lights
-	// .glow_texture draws a glow, never a smooth ball of light over the art.
-	// A flame's is hottest at its heart, redder at its edge (not the sun's,
-	// through the Deepwood's canopy). How far off the light an art pixel lies
-	// is worked out from its middle and the light's reach (Lights.reach, in
-	// its height), so a ring ends on whole art pixels; a light of another
-	// shape has only its texture to go by.
+	// moon's blue driven off it (`moonlight`); and a round light's pool falls
+	// off ring by ring in whole tones, their edges uneven (light_fray), as
+	// Lights.glow_texture draws a glow, never a smooth ball of light over the
+	// art, a flame's hottest at its heart and redder at its edge. How far off
+	// the light an art pixel lies is worked out from its middle and the
+	// light's reach (Lights.reach, in its height), so a ring ends on whole
+	// art pixels. A window's spill or a sunbeam keeps its own fall: ringed,
+	// a row of windows lay scalloped on the grass.
 	art -= moonlight;
-	if (!LIGHT_IS_DIRECTIONAL) {
-		float reach = (LIGHT_POSITION.z / view_of.x - LIGHT_HEIGHT) * LIGHT_PACK * view_of.x;
-		float heat = reach > 0.5 ? 1.0 - distance(LIGHT_VERTEX.xy, LIGHT_POSITION.xy) / reach : sqrt(falls);
+	float reach = LIGHT_IS_DIRECTIONAL ? 0.0 : (LIGHT_POSITION.z / view_of.x - LIGHT_HEIGHT) * LIGHT_PACK * view_of.x;
+	if (reach > 0.5) {
+		float heat = 1.0 - distance(LIGHT_VERTEX.xy, LIGHT_POSITION.xy) / reach;
 		heat = heat > 0.0 ? clamp(ceil((heat + light_fray) * LIGHT_RINGS) / LIGHT_RINGS, 0.0, 1.0) : 0.0;
 		falls = heat * heat;
 		vec3 shown = to_display(lamp);

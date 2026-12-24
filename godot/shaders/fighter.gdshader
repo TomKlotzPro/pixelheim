@@ -14,7 +14,7 @@ shader_type canvas_item;
 #define RELIEF_RIM
 // The moon's edge on a figure: brighter than on what stands still, and
 // silver where the night turns that to blue.
-#define RIM_MOON_GLOW vec3(1.2, 1.1, 0.75)
+#define RIM_MOON_GLOW vec3(2.5, 2.1, 1.3)
 #include "res://shaders/relief.gdshaderinc"
 
 // Whether the lights rim it and the night lifts it: not a floor tile wearing
@@ -47,9 +47,12 @@ uniform vec3 wade_lip : source_color = vec3(0.66, 0.7, 0.5);
 uniform vec4 outline : source_color = vec4(0.0);
 global uniform vec4 world_tone;
 // How much lighter a figure stands than the land at night, under the open
-// sky (`world_tone`'s w, LightRig): the hero and a wolf melted into the
-// dark ground.
-const float NIGHT_LIFT = 0.35;
+// sky (`world_tone`'s w, LightRig), its own colours warmer than the blue
+// ground: the hero and a wolf melted into it. White fur takes this much less
+// of it than black (it stood out as it was, and burnt out by a fire), and no
+// lamp brightens it again (rim_sky): it lights the figure as it would by day.
+const vec3 NIGHT_LIFT = vec3(1.4, 1.05, 0.5);
+const float LIFT_PALE = 0.7;
 varying float sprite_y;
 varying float shown_alpha;
 // A texel's alpha on its frame, none past it; TEXTURE read inline, in
@@ -73,8 +76,12 @@ void vertex() {
 
 void fragment() {
 	vec4 c = COLOR;  // already the texel times the modulate
+	vec3 lifted = vec3(0.0);
 	if (relief_rimmed && world_tone.w > 0.0) {
-		c.rgb = to_canvas(to_display(c.rgb) * (1.0 + NIGHT_LIFT * world_tone.w));
+		vec3 shown = to_display(c.rgb);
+		float dark = 1.0 - LIFT_PALE * smoothstep(0.6, 0.95, dot(shown, vec3(0.299, 0.587, 0.114)));
+		lifted = to_canvas(shown * (1.0 + NIGHT_LIFT * dark * world_tone.w)) - c.rgb;
+		c.rgb += lifted;
 	}
 	// Unflashed, untouched: on the linear canvas the round trip isn't exact.
 	if (flash > 0.0) {
@@ -118,6 +125,7 @@ void fragment() {
 	NORMAL_MAP = RELIEF_FLAT;
 	rim_open = relief_rimmed && !past ? RIM_OPEN(0) : vec4(0.0);
 	RIM_SKY;
+	rim_sky += lifted;
 	if (outlined) {
 		rim_sky = COLOR.rgb;
 	}
