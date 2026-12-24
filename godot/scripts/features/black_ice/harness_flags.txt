@@ -1,3 +1,4 @@
-# Black ice's harness flag: `flag | takes | does`, as the core's
+# Black ice's harness flags: `flag | takes | does`, as the core's
 # (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
 --throw | <x,y> | on the ice cave's black ice: an orc stood on that cell and struck from the right, the hero where they stand from the left; the report adds thrown= | throw | 122
+--stand-still | <n> | on a floor with black ice: the hero stands still on n spots of it in turn, each time before a new pack of the floor's that has just seen them; a STOOD line for each, the report adds stood= | stand_still | 123

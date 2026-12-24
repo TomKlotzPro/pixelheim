@@ -73,6 +73,13 @@ const HOME_STUCK_SECONDS := 2.5
 ## between two rests it is never still (from anywhere in the ice cave's long
 ## gallery, a walk that does come home takes 9 at most).
 const HOME_SLIDES := 12
+## Black ice carries a foe that runs onto it as it does the hero; once it has
+## slid it minds its step this long, and always this near whom it hunts: on
+## foot, at this share of its pace. Sliding again from every rest, a pack
+## sailed past a hero who stood still, back and past again, and never struck.
+const MINDS_SECONDS := 8.0
+const MINDS_NEAR := 2.0 * MapView.TILE
+const MINDS_PACE := 0.7
 ## A foe at peace this far past the screen's edge rests (PIX-360): its tick
 ## skipped, as each cost about 0.02 ms of the frame (the night's overworld
 ## has 45). The hero (95 px/s) brings the edge a second nearer before it must
@@ -229,6 +236,8 @@ var gait: Gait
 var ice := BlackIce.new()
 ## Its slides when it set off home.
 var _slides_before := 0
+## Until when it minds its step on the ice (_on_ice).
+var _minds_until := -100.0
 ## Its hunt: how long it has had no way to the hero and stood stuck
 ## (chasing or walking home), every foe's (PIX-475); how long a boss has
 ## lost the hero, and until when a blow binds a boss to the fight (PIX-288).
@@ -412,7 +421,7 @@ func _physics_process(delta: float) -> void:
 				to_target = aim
 			# At bay, the fight is where it stands, not a leash from home.
 			var leash := global_position if at_bay else home
-			if player.dead or (not _hunts_wagon() and gives_up(fighter, leash, global_position, player.global_position)):
+			if player.dead or (not _hunts_wagon() and not _slid_off() and gives_up(fighter, leash, global_position, player.global_position)):
 				enter(EnemyState.HOMEWARD)
 			elif _lets_go(delta):
 				enter(EnemyState.HOMEWARD)
@@ -449,14 +458,9 @@ func _physics_process(delta: float) -> void:
 	var walk := velocity
 	var shove := _shove(delta)
 	velocity += shove
-	# Black ice carries it as it does the hero (BlackIce), thrown the way of
-	# the blow alone: its own steps don't turn a slide.
-	if ice.carries(world.map, global_position, velocity if shove == Vector2.ZERO else shove, delta, shove != Vector2.ZERO, false, 0.0, true):
-		velocity = ice.velocity
-	elif ice.hits():
-		chip(BlackIce.slam(world.map, int(fighter["maxHp"])), Color(0.75, 0.9, 1.0))
-		if dying:
-			return
+	_on_ice(shove, to_target, delta)
+	if dying:
+		return
 	var from := global_position
 	_move()
 	_hold_off(from)
@@ -732,6 +736,37 @@ func _chase(to_player: Vector2, delta: float) -> void:
 			_bite(to_player)
 	elif to_player.length() < bite_tell(to_player) and can_bite and named.get("bites", true) and (trick == null or trick.may_bite()):
 		_tell_bite(to_player)
+
+
+## Its `velocity` for the tick on black ice: carried as the hero is (BlackIce),
+## thrown the way of a blow alone: its own steps don't turn a slide. Telling a
+## blow it digs its claws in, so its mark stays under it, and once it has slid
+## it walks back to the fight (MINDS_SECONDS).
+func _on_ice(shove: Vector2, to_target: Vector2, delta: float) -> void:
+	var casting := state == EnemyState.CAST
+	var thrown := shove != Vector2.ZERO and not casting
+	var sliding := ice.way != Vector2i.ZERO
+	var tells := casting or (not ice.thrown and (tell_left >= 0.0 or aim_left >= 0.0))
+	var minds := _slid_off() or (state == EnemyState.CHASE and to_target.length() < MINDS_NEAR)
+	if not thrown and (tells or (minds and not sliding)):
+		ice.rest()
+		if BlackIce.on(world.map, global_position):
+			velocity *= MINDS_PACE
+	elif ice.carries(world.map, global_position, shove if thrown else velocity, delta, thrown, false, 0.0, true):
+		velocity = ice.velocity
+		# Thrown off its feet, and off the bite it was telling.
+		if thrown:
+			drop_tell()
+	elif ice.hits():
+		chip(BlackIce.slam(world.map, int(fighter["maxHp"])), Color(0.75, 0.9, 1.0))
+	if sliding and ice.way == Vector2i.ZERO:
+		_minds_until = GameClock.played() + MINDS_SECONDS
+
+
+## Whether black ice carried it off lately: it minds its step, and its leash
+## lets it walk back to the fight.
+func _slid_off() -> bool:
+	return ice.way != Vector2i.ZERO or GameClock.played() < _minds_until
 
 
 ## At its edge it comes no nearer (PIX-451), deeper below them (stop): the
