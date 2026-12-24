@@ -8,3 +8,6 @@ ice-corridor | --map icecave --at 9,24 --walk r,r,r,r | map=icecave cell=\(1[456
 ice-hall | --map icecave --at 33,6 --walk r,r,r,r,r,r,u,u,u,l,l | map=icecave cell=\(3[89], 2\) slid=3 still foes \d+ | dungeon
 # A foe on the ice slides by the same rule.
 ice-foe | --map icecave fight --foe skeleton --at 18,8 --foe-at 19,8 --wait 1 | slid=\d \w+ foes [1-9] | dungeon combat
+# Thrown two cells into a pillar, hero and foe each lose a tenth: the grace
+# the blow gives the hero doesn't spare them the wall.
+ice-slam | --map icecave --at 17,6 --throw 19,9 | cell=\(19, 6\) thrown=hero (\d+)/\1 foe (\d+)/\2 | dungeon combat

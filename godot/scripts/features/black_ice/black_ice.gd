@@ -65,6 +65,8 @@ func carries(map: MapData, at: Vector2, want: Vector2, delta: float, throws := f
 		var next := way_of(map, cell, want, _last_way if wary and not throws else Vector2i.ZERO)
 		if next != Vector2i.ZERO and next != way:
 			way = next
+			# A roll another way takes the slide back from the blow.
+			thrown = false
 			_last_way = next
 			_ran = 0
 			_held = 0.0

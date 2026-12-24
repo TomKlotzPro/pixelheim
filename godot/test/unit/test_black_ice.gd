@@ -167,6 +167,20 @@ func test_one_thrown_into_a_wall_pays_and_one_who_slid_there_does_not() -> void:
 	assert_eq(BlackIce.slam(map, 3), 1)
 
 
+func test_a_roll_another_way_takes_the_slide_back_from_the_blow() -> void:
+	var map := _strip()
+	for way: Vector2 in [Vector2.LEFT, Vector2.RIGHT]:
+		map.grid[Vector2i(1, 1)] = "rock"
+		map.grid[Vector2i(10, 1)] = "rock"
+		var ice := BlackIce.new()
+		var at := Packs.middle(Vector2i(5, 1))
+		var going := ice.carries(map, at, Vector2.RIGHT, DELTA, true)
+		while going:
+			at += ice.velocity * DELTA
+			going = ice.carries(map, at, way, DELTA, false, true, 250.0)
+		assert_eq(ice.hits(), way == Vector2.RIGHT, "rolled %s" % way)
+
+
 ## Held up by a body, not a wall: the slide is over, and costs nothing.
 func test_a_body_in_the_way_ends_a_slide() -> void:
 	var map := _strip()

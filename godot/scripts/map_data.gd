@@ -15,14 +15,14 @@ var regions := {}  # Vector2i -> encounter region id (forest, marsh, ash, ...)
 ## Cells something drawn stands on although the map's tile is open ground
 ## (a fountain's basin, a well's second half, a statue): they block too.
 var covered := {}
+## Open ground shut for now: a channel the tide has filled, a raft's place
+## while it is away (Tide). Nobody walks there, but they see across it.
+var shut := {}
 ## Cells a feature draws as shallow water over open ground (PIX-548: the
 ## strips beside the Mirefen's boardwalks): walked as before, their water
 ## drawn ankle-deep (PunyTerrain.WATER_SHALLOWS), and whoever crosses them
 ## wades (Wading). The sea cave's pools are its shallows too (PIX-614),
 ## its waterline in their foam (`shallows_lip`).
-## Open ground shut for now: a channel the tide has filled, a raft's place
-## while it is away (Tide). Nobody walks there, but they see across it.
-var shut := {}
 var shallows := {}
 var shallows_lip := Wading.LIP
 ## Which drawing of the map this is: "@2", "@3" for the bigger houses.

@@ -236,7 +236,9 @@ func _physics_process(delta: float) -> void:
 				_play("idle")
 			return
 	elif ice.hits():
-		take_hit(BlackIce.slam(world.map, int(GameState.hero.stats["maxHp"])), global_position)
+		_slam(BlackIce.slam(world.map, int(GameState.hero.stats["maxHp"])))
+		if dead:
+			return
 	if dodging:
 		velocity = dodge_dir * float(Bestiary.dodge_rules()["speed"])
 		var rolled_from := global_position
@@ -809,6 +811,18 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 	get_tree().create_timer(INVULNERABLE_SECONDS, false).timeout.connect(
 		func() -> void: invulnerable = false
 	)
+
+## Thrown into a wall on black ice: no blow of its own but the end of the one
+## that threw them, whose half-second of grace doesn't spare them it, as
+## nothing spares a foe (Enemy.chip).
+func _slam(cost: int) -> void:
+	Sound.play("hit_blunt")
+	GameState.upkeep.hurt(cost)
+	hp = GameState.hero.hp
+	world.fx.float_number(cost, global_position + Vector2(0, -22), Color(1, 0.35, 0.35), false, self)
+	if hp == 0:
+		_die()
+
 
 ## A ghost of the hero's frame now where they stand, fading behind the roll
 ## (PIX-447): its feet where the hero's are, sorted among the actors as the

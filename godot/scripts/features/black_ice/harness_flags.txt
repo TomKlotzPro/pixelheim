@@ -1,0 +1,3 @@
+# Black ice's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--throw | <x,y> | on the ice cave's black ice: an orc stood on that cell and struck from the right, the hero where they stand from the left; the report adds thrown= | throw | 122

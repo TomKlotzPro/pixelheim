@@ -69,6 +69,10 @@ const ROUTE_SLACK := 4
 ## wall, deaf to the hero, for good) is home at once where nobody sees it,
 ## or settles where it stands.
 const HOME_STUCK_SECONDS := 2.5
+## So is one that black ice has carried this many times on its way: sliding
+## between two rests it is never still (from anywhere in the ice cave's long
+## gallery, a walk that does come home takes 9 at most).
+const HOME_SLIDES := 12
 ## A foe at peace this far past the screen's edge rests (PIX-360): its tick
 ## skipped, as each cost about 0.02 ms of the frame (the night's overworld
 ## has 45). The hero (95 px/s) brings the edge a second nearer before it must
@@ -204,6 +208,8 @@ var rest_at := Vector2.ZERO
 ## or hunting fast.
 var gait: Gait
 var ice := BlackIce.new()
+## Its slides when it set off home.
+var _slides_before := 0
 ## Its hunt: how long it has had no way to the hero and stood stuck
 ## (chasing or walking home), every foe's (PIX-475); how long a boss has
 ## lost the hero, and until when a blow binds a boss to the fight (PIX-288).
@@ -418,8 +424,9 @@ func _physics_process(delta: float) -> void:
 	var walk := velocity
 	var shove := _shove(delta)
 	velocity += shove
-	# Black ice carries it as it does the hero (BlackIce).
-	if ice.carries(world.map, global_position, velocity, delta, shove != Vector2.ZERO, false, 0.0, true):
+	# Black ice carries it as it does the hero (BlackIce), thrown the way of
+	# the blow alone: its own steps don't turn a slide.
+	if ice.carries(world.map, global_position, velocity if shove == Vector2.ZERO else shove, delta, shove != Vector2.ZERO, false, 0.0, true):
 		velocity = ice.velocity
 	elif ice.hits():
 		chip(BlackIce.slam(world.map, int(fighter["maxHp"])), Color(0.75, 0.9, 1.0))
@@ -960,6 +967,7 @@ func enter(to: int) -> bool:
 			at_bay = false
 			cornered = false
 			tell_left = -1.0
+			_slides_before = ice.slides
 			_fresh_hunt()
 		EnemyState.FLEE:
 			# A flight just begun: no step taken yet, nowhere fled from.
@@ -1148,7 +1156,7 @@ func _measure_held(walk: Vector2, to_player: Vector2, delta: float) -> void:
 		held_for = held_for + delta if pressing and get_real_velocity().length() < CHASE_SPEED * pace * 0.25 else 0.0
 	elif state == EnemyState.HOMEWARD:
 		held_for = held_for + delta if get_real_velocity().length() < HOMEWARD_SPEED * 0.25 else 0.0
-		if held_for > HOME_STUCK_SECONDS:
+		if held_for > HOME_STUCK_SECONDS or ice.slides - _slides_before > HOME_SLIDES:
 			_home_at_last()
 
 
