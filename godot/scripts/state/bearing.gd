@@ -239,7 +239,7 @@ static func of_quest(quest: Dictionary, progression: ProgressionState, settlemen
 		lead["progress"] = "%d/%d" % [have, count]
 	if ready:
 		var giver := Npcs.by_id(quest["giver"], settlement.settlers)
-		lead["step"] = Text.t("Hand it in to %s.") % String(giver.get("name", quest["giver"]))
+		lead["step"] = Text.t("Hand it in to %s.") % Text.mid(String(giver.get("name", quest["giver"])))
 		_at_giver(lead, quest, progression, settlement)
 		return lead
 	match String(objective["kind"]):

@@ -4262,7 +4262,7 @@
       },
       "signature": {
         "name": "Piercing Shot",
-        "description": "Through armor, through excuses.",
+        "description": "Through armour, through excuses.",
         "mpCost": 8,
         "kind": "damage",
         "multiplier": 2.4,
@@ -4393,7 +4393,7 @@
         "killRefundMp": 3
       },
       "signature": {
-        "name": "Bone Armor",
+        "name": "Bone Armour",
         "description": "The dead stand between you and harm, then lash out.",
         "mpCost": 8,
         "kind": "damage",
@@ -4443,7 +4443,7 @@
         "warlord"
       ],
       "name": "Battlelord",
-      "blurb": "The war has a favorite. +16% crit, and desperation sharpens you.",
+      "blurb": "The war has a favourite. +16% crit, and desperation sharpens you.",
       "passive": {
         "critChance": 0.16,
         "lowHpBonus": 0.3
@@ -4695,7 +4695,7 @@
         "trickster"
       ],
       "name": "Phantom Jester",
-      "blurb": "The joke lands; you don't. a sure crit after a dodge, +10% speed, +20% gold, +8% crit.",
+      "blurb": "The joke lands; you don't. A sure crit after a dodge, +10% speed, +20% gold, +8% crit.",
       "passive": {
         "dodgeCrit": true,
         "moveSpeed": 0.1,
@@ -4728,7 +4728,7 @@
         "nightblade"
       ],
       "name": "Death's Whisper",
-      "blurb": "+30% crit, and your blades carry a rumor of venom.",
+      "blurb": "+30% crit, and your blades carry a rumour of venom.",
       "passive": {
         "critChance": 0.3,
         "attackInflict": {
@@ -4758,7 +4758,7 @@
         "phantom_jester"
       ],
       "name": "The Unseen",
-      "blurb": "Officially, you were never there. a sure crit after a dodge, +15% speed, +30% gold, unstunned.",
+      "blurb": "Officially, you were never there. A sure crit after a dodge, +15% speed, +30% gold, unstunned.",
       "passive": {
         "dodgeCrit": true,
         "moveSpeed": 0.15,
@@ -4794,7 +4794,7 @@
         "oracle"
       ],
       "name": "Crusader of Dawn",
-      "blurb": "Morning, weaponized. +4 DEF, +8% crit.",
+      "blurb": "Morning, weaponised. +4 DEF, +8% crit.",
       "passive": {
         "defense": 4,
         "critChance": 0.08
@@ -4897,7 +4897,7 @@
         "beastmaster"
       ],
       "name": "Hawkeye",
-      "blurb": "Distance is a rumor. +22% crit.",
+      "blurb": "Distance is a rumour. +22% crit.",
       "passive": {
         "critChance": 0.22
       },
@@ -5178,7 +5178,7 @@
       },
       "signature": {
         "name": "Tomb Legion",
-        "description": "Your honor guard has been waiting.",
+        "description": "Your honour guard has been waiting.",
         "mpCost": 10,
         "kind": "damage",
         "multiplier": 2.3,

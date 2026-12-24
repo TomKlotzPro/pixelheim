@@ -465,11 +465,11 @@ msgid "Archmage Staff"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Armor outside, faith inside"
+msgid "Armour outside, faith inside"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Armored faith. Takes the hits, returns them blessed, mends the rest."
+msgid "Armoured faith. Takes the hits, returns them blessed, mends the rest."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -929,7 +929,7 @@ msgid "Fresh Fish"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Frontline bruiser. High health and defense, hits hard with steel."
+msgid "Frontline bruiser. High health and defence, hits hard with steel."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1145,7 +1145,7 @@ msgid "Inkwell Charm"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Iron Armor"
+msgid "Iron Armour"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1213,7 +1213,7 @@ msgid "Lay on Hands"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Leather Armor"
+msgid "Leather Armour"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1625,7 +1625,7 @@ msgid "Runed Grips"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Runic Armor"
+msgid "Runic Armour"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1973,7 +1973,7 @@ msgid "The amethyst on top is definitely watching you."
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "The best offense's roommate."
+msgid "The best offence's roommate."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2073,7 +2073,7 @@ msgid "Tower Shield"
 msgstr ""
 
 #: assets/data/catalog.json
-msgid "Traveler's Cloak"
+msgid "Traveller's Cloak"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -3485,7 +3485,7 @@ msgid "Cave mouths are framed and lit by torches, the mountain gate stands in th
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Centered"
+msgid "Centred"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -3497,7 +3497,7 @@ msgid "Character creation got the mirror-and-ledger treatment: your hero marches
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Character customization! Pick your hero's look at creation: four palette styles per class - skin tones and outfit colors, the retro way"
+msgid "Character customisation! Pick your hero's look at creation: four palette styles per class - skin tones and outfit colours, the retro way"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4157,7 +4157,7 @@ msgid "Every piece of music now plays at the same loudness, the battle theme no 
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Every place has its own music now: a warm folk tune in town, old minor wanderings in the Deepwood, drowned bells over the Mirefen, a cozy lull indoors, a pulse before the dungeon plunge - and bosses get their own menace"
+msgid "Every place has its own music now: a warm folk tune in town, old minor wanderings in the Deepwood, drowned bells over the Mirefen, a cosy lull indoors, a pulse before the dungeon plunge - and bosses get their own menace"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -4269,7 +4269,7 @@ msgid "Everything found its new place: chests, monsters, waypoints, signs and vi
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Everything is synthesized live in your browser, no audio files"
+msgid "Everything is synthesised live in your browser, no audio files"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5165,7 +5165,7 @@ msgid "Ivy climbs the older walls as the town grows"
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Jewelry grants stats while worn: +STR charms, +INT pendants, +DEX rings - and a strength charm literally helps you carry more"
+msgid "Jewellery grants stats while worn: +STR charms, +INT pendants, +DEX rings - and a strength charm literally helps you carry more"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5729,7 +5729,7 @@ msgid "Near a road out, the land beyond appears past the cliffs before you reach
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Neighbors"
+msgid "Neighbours"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5765,7 +5765,7 @@ msgid "New forage: Deep Root and Grave Moss feed three top-shelf recipes, from T
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "New gear: Obsidian Blade, Runic Armor, Greater Health Potions"
+msgid "New gear: Obsidian Blade, Runic Armour, Greater Health Potions"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6433,7 +6433,7 @@ msgid "Past the Frostgate the far ridge is snowy too, the rock beside it is tone
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Paths claim the wardrobe: every path dyes your garb in its colors, deepening with each rank - a Warlord finally LOOKS like a Warlord"
+msgid "Paths claim the wardrobe: every path dyes your garb in its colours, deepening with each rank - a Warlord finally LOOKS like a Warlord"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6729,7 +6729,7 @@ msgid "Remembered"
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Renamed for clarity: the warrior now peaks as WARBRINGER and the paladin as Knight, so titles never collide with specialization names"
+msgid "Renamed for clarity: the warrior now peaks as WARBRINGER and the paladin as Knight, so titles never collide with specialisation names"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6925,7 +6925,7 @@ msgid "STUNS HAVE LIMITS: a stunned monster no longer casts or uses its tricks, 
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "STURDIER CASTERS AND ROGUES: mages, necromancers and rogues grow 6 health a level, and cloth wards better (the Mage Robe, the Traveler's Cloak and the whole Frostweave set). Heroes who levelled before catch up when their save loads. Every hero now takes about 6 to 15 hits from a foe of their own level, at every stage"
+msgid "STURDIER CASTERS AND ROGUES: mages, necromancers and rogues grow 6 health a level, and cloth wards better (the Mage Robe, the Traveller's Cloak and the whole Frostweave set). Heroes who levelled before catch up when their save loads. Every hero now takes about 6 to 15 hits from a foe of their own level, at every stage"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7253,7 +7253,7 @@ msgid "Space no longer swings your sword as you close a conversation, and I clos
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Specializations! At your first ascension, every class faces a choice of two paths - Juggernaut or Warlord, Pyromancer or Stormcaller, Plaguelord or Bonelord... fourteen identities across the roster"
+msgid "Specialisations! At your first ascension, every class faces a choice of two paths - Juggernaut or Warlord, Pyromancer or Stormcaller, Plaguelord or Bonelord... fourteen identities across the roster"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7333,7 +7333,7 @@ msgid "Steps in Order"
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Still not a single audio file - every note is synthesized live, like the sprites"
+msgid "Still not a single audio file - every note is synthesised live, like the sprites"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7445,7 +7445,7 @@ msgid "THE DIORAMA IS THE GAME: voxel is the default renderer now - Pixelheim op
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "THE DIORAMA SHINES: filmic color grading and a soft viewer-side fill light - your hero and every facade step out of the murk while the sun keeps doing the sculpting"
+msgid "THE DIORAMA SHINES: filmic colour grading and a soft viewer-side fill light - your hero and every facade step out of the murk while the sun keeps doing the sculpting"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7613,7 +7613,7 @@ msgid "THE SHAFTS: torchlit galleries of goblin diggers and spearmen, stone gole
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "THE SHELF OF HONOR (Cottage): display the Dragon Scale (+2 DEF), the Crown of the Deathless (+2 to every stat) or the Flawless Emerald (+10% shop sell price) - sell your trophies for gold, or shelve them for power"
+msgid "THE SHELF OF HONOUR (Cottage): display the Dragon Scale (+2 DEF), the Crown of the Deathless (+2 to every stat) or the Flawless Emerald (+10% shop sell price) - sell your trophies for gold, or shelve them for power"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7933,7 +7933,7 @@ msgid "The First Night"
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "The Forge: pay Hilda to sharpen any weapon or armor, up to +7"
+msgid "The Forge: pay Hilda to sharpen any weapon or armour, up to +7"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8001,7 +8001,7 @@ msgid "The Hollow King no longer falls to someone standing still: he guards hims
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "The Hollow King waits at the bottom with the Old King's Crown, and the Obsidian Blade, Runic Armor and Starfall Staff are down there too"
+msgid "The Hollow King waits at the bottom with the Old King's Crown, and the Obsidian Blade, Runic Armour and Starfall Staff are down there too"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8553,7 +8553,7 @@ msgid "The hounds' lesson ends with your first roll and the embers' with your fi
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "The hub screen retires with honor. It served well."
+msgid "The hub screen retires with honour. It served well."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9001,7 +9001,7 @@ msgid "The stat sheet explains every stat with live numbers and previews what yo
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "The stat sheet got an identity: your portrait, name and rank up top, jewelry bonuses shown as '+n worn' beside each stat"
+msgid "The stat sheet got an identity: your portrait, name and rank up top, jewellery bonuses shown as '+n worn' beside each stat"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9053,7 +9053,7 @@ msgid "The title screen comes alive: a slow camera drifts over the street under 
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "The title screen is a living diorama: three mountain ridges deep, a smoldering summit, drifting fog, and the game's own monsters parading past - watch for the dragon"
+msgid "The title screen is a living diorama: three mountain ridges deep, a smouldering summit, drifting fog, and the game's own monsters parading past - watch for the dragon"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9277,7 +9277,7 @@ msgid "The world now darkens with the hour instead of under a veil: gold dawns, 
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "The world sits centered on the screen, where a world belongs"
+msgid "The world sits centred on the screen, where a world belongs"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9309,7 +9309,7 @@ msgid "Three chiptune tracks: the title theme, the overworld, and battle"
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Three new classes! The RANGER (death at a distance, poison arrows, unmatched escapes), the PALADIN (armor outside, faith inside - hits, heals and never flinches), and the NECROMANCER (everything they touch keeps dying)"
+msgid "Three new classes! The RANGER (death at a distance, poison arrows, unmatched escapes), the PALADIN (armour outside, faith inside - hits, heals and never flinches), and the NECROMANCER (everything they touch keeps dying)"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9381,7 +9381,7 @@ msgid "Total defence has its own armour icon, apart from the defence stat's shie
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Total defence is called Armor, so it can't be mistaken for the DEF stat, and the attack shown is the same everywhere, rings included"
+msgid "Total defence is called Armour, so it can't be mistaken for the DEF stat, and the attack shown is the same everywhere, rings included"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9605,7 +9605,7 @@ msgid "Wading In"
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Walk in armor: the overlays ride the walk-cycle bob, so your gear moves with you instead of floating over you"
+msgid "Walk in armour: the overlays ride the walk-cycle bob, so your gear moves with you instead of floating over you"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9669,7 +9669,7 @@ msgid "What grows on the ground moves from day to day: each morning a region gro
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "What you wear now looks like its icon: the Wyrm Visor is dragon-scale green on the hero too, horns still gold (Tom's playtest), and so are the Scaled Mail and Greaves; the Fountain Guard is the town's teal, the Wool Gloves violet, the Traveler's Cloak amber and the oilskins navy"
+msgid "What you wear now looks like its icon: the Wyrm Visor is dragon-scale green on the hero too, horns still gold (Tom's playtest), and so are the Scaled Mail and Greaves; the Fountain Guard is the town's teal, the Wool Gloves violet, the Traveller's Cloak amber and the oilskins navy"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9845,7 +9845,7 @@ msgid "Word Gets Round"
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "Worn gear got a fitting: the helm sits on the crown instead of floating, and equipped BODY ARMOR finally shows on the torso"
+msgid "Worn gear got a fitting: the helm sits on the crown instead of floating, and equipped BODY ARMOUR finally shows on the torso"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10145,7 +10145,7 @@ msgid "+30 max HP and +1 DEF, permanently."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "+30% crit, and your blades carry a rumor of venom."
+msgid "+30% crit, and your blades carry a rumour of venom."
 msgstr ""
 
 #: assets/data/combat.json
@@ -10485,7 +10485,7 @@ msgid "Bloodthirst"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Bone Armor"
+msgid "Bone Armour"
 msgstr ""
 
 #: assets/data/combat.json
@@ -10665,7 +10665,7 @@ msgid "Dire Wolf"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Distance is a rumor. +22% crit."
+msgid "Distance is a rumour. +22% crit."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11169,7 +11169,7 @@ msgid "Mirror Feint"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Morning, weaponized. +4 DEF, +8% crit."
+msgid "Morning, weaponised. +4 DEF, +8% crit."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11217,7 +11217,7 @@ msgid "Odo has counted the treasure that came back from Grandmother Gulp twice. 
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Officially, you were never there. a sure crit after a dodge, +15% speed, +30% gold, unstunned."
+msgid "Officially, you were never there. A sure crit after a dodge, +15% speed, +30% gold, unstunned."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11865,7 +11865,7 @@ msgid "The jetty's end"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The joke lands; you don't. a sure crit after a dodge, +10% speed, +20% gold, +8% crit."
+msgid "The joke lands; you don't. A sure crit after a dodge, +10% speed, +20% gold, +8% crit."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11985,7 +11985,7 @@ msgid "The wall that walks. +3 DEF always, and nothing staggers you."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The war has a favorite. +16% crit, and desperation sharpens you."
+msgid "The war has a favourite. +16% crit, and desperation sharpens you."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12017,7 +12017,7 @@ msgid "Throatseeker"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Through armor, through excuses."
+msgid "Through armour, through excuses."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12233,7 +12233,7 @@ msgid "Your heals restore 25% more."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Your honor guard has been waiting."
+msgid "Your honour guard has been waiting."
 msgstr ""
 
 #: assets/data/combat.json
@@ -13601,7 +13601,7 @@ msgid "Fifty years he waited for somebody to give the order. You gave it, and he
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."
+msgid "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13781,7 +13781,7 @@ msgid "I rang my bell eleven times this morning. Pip says nine. Pip can't count.
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "I saw a wolf take a whole cheese wheel off a traveler once. Rolled it away and everything."
+msgid "I saw a wolf take a whole cheese wheel off a traveller once. Rolled it away and everything."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -13965,7 +13965,7 @@ msgid "Loras the Bard"
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Lost my stable to the fire. Been walking travelers' horses by the gate ever since."
+msgid "Lost my stable to the fire. Been walking travellers' horses by the gate ever since."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -14753,7 +14753,7 @@ msgid "They say the marsh had you face down in the reeds. I went to the marsh on
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "They say the one who paid for all this walks around in plain armor. Imagine that."
+msgid "They say the one who paid for all this walks around in plain armour. Imagine that."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -18485,7 +18485,7 @@ msgid "Iva patches up what the fen bites, but she's out of reeds to bind with."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Iva the healer waits in the Mirefen, and Wren hunts the fields east of town. Help one of them, and they'll come and live here."
+msgid "Iva the healer waits in the Mirefen, and Wren walks travellers' horses east of the gate. Help one of them, and they'll come and live here."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19545,7 +19545,7 @@ msgid "The gate's barred, courier. The old wardens sealed it when one of the fiv
 msgstr ""
 
 #: assets/data/progression.json
-msgid "The gate's been barred since the fire. Sit a moment, courier - I'll tell you why, and what opens it."
+msgid "The gate's been barred for fifty years. Sit a moment, courier - I'll tell you why, and what opens it."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19613,7 +19613,7 @@ msgid "The mountain shook, and Morvax said it plainly: the dragon goes for the l
 msgstr ""
 
 #: assets/data/progression.json
-msgid "The mountain's gate has been barred since the fire. Maren knows why, and what opens it - ask her."
+msgid "The mountain's gate has been barred for fifty years. Maren knows why, and what opens it - ask her."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19989,7 +19989,7 @@ msgid "Word came from the coast: five red cloaks got home. They drink to you, I'
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Wren lost her stable to the fire and walks travelers' horses by the gate."
+msgid "Wren lost her stable to the fire and walks travellers' horses by the gate."
 msgstr ""
 
 #: assets/data/progression.json
@@ -20665,11 +20665,11 @@ msgid "Cooking Pot"
 msgstr ""
 
 #: assets/data/town.json
-msgid "Cottage"
+msgid "Cosy Hut"
 msgstr ""
 
 #: assets/data/town.json
-msgid "Cozy Hut"
+msgid "Cottage"
 msgstr ""
 
 #: assets/data/town.json
@@ -21261,7 +21261,7 @@ msgid "the flower beds"
 msgstr ""
 
 #: assets/data/town.json
-msgid "the inn honors its patron: rest costs half"
+msgid "the inn honours its patron: rest costs half"
 msgstr ""
 
 #: assets/data/town.json
@@ -21785,7 +21785,7 @@ msgid "Tomas's basket, set down with great care. It's full of mushrooms. The thu
 msgstr ""
 
 #: assets/maps/interactables.json
-msgid "Under the straw of the end cell: a silver locket on a broken chain. A girl smiles out of it. Fenwick's sister."
+msgid "Under the straw of the end cell: a brass locket on a broken chain. A girl smiles out of it. Fenwick's sister."
 msgstr ""
 
 #: assets/maps/interactables.json
@@ -22101,7 +22101,7 @@ msgid "Every kill teaches. Families over faces."
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "Lv %d  HP %d  ATK %d  DEF %d  %d xp"
+msgid "Lv %d  HP %d  ATK %d  DEF %d  %d XP"
 msgstr ""
 
 #: scripts/codex_screen.gd
@@ -22269,7 +22269,7 @@ msgid "Create your hero"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "Defense"
+msgid "Defence"
 msgstr ""
 
 #: scripts/create_screen.gd
@@ -22653,7 +22653,7 @@ msgid "A trophy for the shelf at home."
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "ARMOR %d%s"
+msgid "ARMOUR %d%s"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23841,7 +23841,7 @@ msgid "A lucky brew: %s! %s"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Armor %d"
+msgid "Armour %d"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24353,7 +24353,7 @@ msgid "Music"
 msgstr ""
 
 #: scripts/stat_block.gd
-msgid "Armor"
+msgid "Armour"
 msgstr ""
 
 #: scripts/stat_block.gd
@@ -24449,7 +24449,7 @@ msgid "%s pieces %s"
 msgstr ""
 
 #: scripts/state/catalog.gd
-msgid "+%d armor"
+msgid "+%d armour"
 msgstr ""
 
 #: scripts/state/choices.gd
@@ -25069,7 +25069,7 @@ msgid "The bounty on %s is yours: +%d gold."
 msgstr ""
 
 #: scripts/state/spoils.gd
-msgid "The chest bares its teeth — a mimic!"
+msgid "The chest bares its teeth - a mimic!"
 msgstr ""
 
 #: scripts/state/spoils.gd
