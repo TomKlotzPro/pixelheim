@@ -14473,7 +14473,7 @@ msgid "You felled {beast}! Verse eleven writes itself. Well, verse eleven is mos
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "You fetched her up out of the bad air, and now she sings at the dragon every morning. He hums back. She says he's flat."
+msgid "You fetched my canary up out of the bad air, and now she sings at the dragon every morning. He hums back. She says he's flat."
 msgstr ""
 
 #: assets/data/npcs.json

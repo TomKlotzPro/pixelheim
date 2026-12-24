@@ -14473,7 +14473,7 @@ msgid "You felled {beast}! Verse eleven writes itself. Well, verse eleven is mos
 msgstr "Vous avez abattu {beast} ! Le couplet onze s'écrit tout seul. Enfin, le couplet onze, c'est surtout moi qui fais les cent pas. Mais c'est parti."
 
 #: assets/data/npcs.json
-msgid "You fetched her up out of the bad air, and now she sings at the dragon every morning. He hums back. She says he's flat."
+msgid "You fetched my canary up out of the bad air, and now she sings at the dragon every morning. He hums back. She says he's flat."
 msgstr "Vous l'avez sorti de l'air vicié, mon canari, et maintenant il chante pour le dragon tous les matins. Le dragon lui répond. Faux, d'après le canari."
 
 #: assets/data/npcs.json
