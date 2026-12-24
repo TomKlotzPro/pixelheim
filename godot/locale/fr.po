@@ -17189,10 +17189,6 @@ msgid "All four keepsakes are home, and Maren is at the shrine with something to
 msgstr "Les quatre souvenirs sont rentrés, et Maren attend au sanctuaire avec quelque chose à dire. Elle a mis cinquante ans à s'y décider."
 
 #: assets/data/progression.json
-msgid "Ana's ankles have opinions about the road wolves."
-msgstr "Les chevilles d'Ana ont leur avis sur les loups de la route."
-
-#: assets/data/progression.json
 msgid "Ana's father served at Greyhold."
 msgstr "Le père d'Ana a servi à Greyhold."
 
@@ -17489,10 +17485,6 @@ msgid "Cutpurse"
 msgstr "Tire-laine"
 
 #: assets/data/progression.json
-msgid "Dagny wants the forge in Pixelheim fed."
-msgstr "Dagny veut qu'on alimente la forge de Pixelheim."
-
-#: assets/data/progression.json
 msgid "Dawn"
 msgstr "Aube"
 
@@ -17555,10 +17547,6 @@ msgstr "Remettre cinquante plis."
 #: assets/data/progression.json
 msgid "Deliver the fifth letter, up the mountain road"
 msgstr "Remettre la cinquième lettre, en haut de la route de la montagne"
-
-#: assets/data/progression.json
-msgid "Dire wolves driven off"
-msgstr "Loups sanguinaires chassés"
 
 #: assets/data/progression.json
 msgid "Douse the burning roofs with water from the well"
@@ -17761,14 +17749,6 @@ msgid "Find Sela's tent on the square"
 msgstr "Trouver la tente de Sela sur la place"
 
 #: assets/data/progression.json
-msgid "First Catch"
-msgstr "Première prise"
-
-#: assets/data/progression.json
-msgid "Fish caught"
-msgstr "Poissons pêchés"
-
-#: assets/data/progression.json
 msgid "Fish for the Cat"
 msgstr "Du poisson pour le chat"
 
@@ -17839,10 +17819,6 @@ msgstr "Quatre herbes des bois, fraîches, cueillies aux points de récolte de l
 #: assets/data/progression.json
 msgid "Four letters in your satchel ({key:journal})."
 msgstr "Quatre lettres dans votre sacoche ({key:journal})."
-
-#: assets/data/progression.json
-msgid "Four lumps of blackiron. The veins glint in the shafts' dead ends."
-msgstr "Quatre morceaux de minerai de Fernoir. Les filons brillent au fond des galeries sans issue."
 
 #: assets/data/progression.json
 msgid "Four of the big ones. Go for the legs, not the shell."
@@ -17939,10 +17915,6 @@ msgstr "Des gobelins tiennent les puits supérieurs, et une équipe est coincée
 #: assets/data/progression.json
 msgid "Golems stopped"
 msgstr "Golems arrêtés"
-
-#: assets/data/progression.json
-msgid "Good ore, that. Hilda can make you something that'll outlast us both."
-msgstr "Du bon minerai, ça. Hilda pourra vous en tirer quelque chose qui nous survivra à tous les deux."
 
 #: assets/data/progression.json
 msgid "Good. Now - you didn't climb up here for wolves. You want Liane's observatory. The way down to the ice cave is through her door, and something has moved in."
@@ -18165,10 +18137,6 @@ msgid "I sent his things home on a fishing boat. I couldn't write the rest. I'm 
 msgstr "J'ai renvoyé ses affaires chez vous sur un bateau de pêche. Je n'ai pas pu écrire le reste. Je suis désolée. - Maren"
 
 #: assets/data/progression.json
-msgid "I walked the whole road today and nothing bit me. Take this."
-msgstr "J'ai parcouru toute la route aujourd'hui et rien ne m'a mordue. Prenez ça."
-
-#: assets/data/progression.json
 msgid "I went down the shafts for fifty years. One dragon doesn't frighten me. Much."
 msgstr "Je suis descendu dans les puits pendant cinquante ans. Un dragon ne me fait pas peur. Pas trop."
 
@@ -18243,10 +18211,6 @@ msgstr "Il bourdonne pour de vrai ! Oh, il est parfait. Une meule de ma réser
 #: assets/data/progression.json
 msgid "It says WANT JOB. DIG GOOD. He's spelled both right. Do I hire him?"
 msgstr "C'est écrit VEUX TRAVAIL. CREUSE BIEN. Sans une faute. Je l'embauche ?"
-
-#: assets/data/progression.json
-msgid "It squats where the old road bends. Mind your kneecaps."
-msgstr "Il se tapit là où la vieille route fait un coude. Gare à vos rotules."
 
 #: assets/data/progression.json
 msgid "Iva patches up what the fen bites, but she's out of reeds to bind with."
@@ -18363,10 +18327,6 @@ msgstr "Médaillon trouvé"
 #: assets/data/progression.json
 msgid "Look at them eat! Now, about the road north..."
 msgstr "Regardez-les manger ! Bon, à propos de la route du nord…"
-
-#: assets/data/progression.json
-msgid "Look how it catches the light. My potions will be the envy of the Reach. Here - the first of the clear ones."
-msgstr "Regardez comme il accroche la lumière. Mes potions feront l'envie de toute la Marche. Tenez - la première de mes potions limpides."
 
 #: assets/data/progression.json
 msgid "Loras owes me a tree. He's offered me a song instead. I've told him where he can put his song."
@@ -18541,10 +18501,6 @@ msgid "Not bad for a first brew. Here - the good stuff, brewed proper."
 msgstr "Pas mal pour une première potion. Tenez - de la bonne, préparée dans les règles."
 
 #: assets/data/progression.json
-msgid "Not bad for a landlubber! Keep the rod. The sea's always got more."
-msgstr "Pas mal pour un marin d'eau douce ! Gardez la canne. La mer en a toujours plus."
-
-#: assets/data/progression.json
 msgid "Not tonight, courier. Every door is shut and the gate barred till dawn: the square needs you."
 msgstr "Pas ce soir, messager. Toutes les portes sont closes et la porte du village barrée jusqu'à l'aube : la place a besoin de vous."
 
@@ -18567,10 +18523,6 @@ msgstr "Manteaux cirés confectionnés"
 #: assets/data/progression.json
 msgid "Ola swears a mermaid sings off the south-west point at night. Brin says it's seals. She wants proof."
 msgstr "Ola jure qu'une sirène chante la nuit au large de la pointe du sud-ouest. Brin dit que ce sont des phoques. Elle veut une preuve."
-
-#: assets/data/progression.json
-msgid "Ola wants to see you fish."
-msgstr "Ola veut vous voir pêcher."
 
 #: assets/data/progression.json
 msgid "Old Bergit pulls it - she's slow, and she stops dead if anything with teeth comes near. Stay close, clear the road, and she'll get there."
@@ -18627,18 +18579,6 @@ msgstr "Seul ce que les cinq grimpeurs ont laissé derrière eux ouvrira la port
 #: assets/data/progression.json
 msgid "Orc raiders on the Ash Fields keep spooking Wren's riders."
 msgstr "Des pillards orcs des Champs de Cendres effraient sans cesse les cavaliers de Wren."
-
-#: assets/data/progression.json
-msgid "Orc raiders sent packing"
-msgstr "Pillards orcs mis en déroute"
-
-#: assets/data/progression.json
-msgid "Orcs from the Ash Fields have been stopping the valley carts."
-msgstr "Des orcs des Champs de Cendres arrêtent les charrettes de la vallée."
-
-#: assets/data/progression.json
-msgid "Ore for Pixelheim"
-msgstr "Du minerai pour Pixelheim"
 
 #: assets/data/progression.json
 msgid "Out of the Ashes"
@@ -18711,10 +18651,6 @@ msgstr "Remettre un toit sur l'auberge de Sela"
 #: assets/data/progression.json
 msgid "Raiders driven off"
 msgstr "Pillards chassés"
-
-#: assets/data/progression.json
-msgid "Raiders on the Ash Road"
-msgstr "Pillards sur la route des Cendres"
 
 #: assets/data/progression.json
 msgid "Reach Slayer III against every family."
@@ -18803,14 +18739,6 @@ msgstr "Rentrer au village : le dragon est réveillé"
 #: assets/data/progression.json
 msgid "Saint"
 msgstr "Saint"
-
-#: assets/data/progression.json
-msgid "Saltmere's beaches are thick with sea glass, they say. Ground fine, it clears a potion like nothing else. Three pieces, please."
-msgstr "Les plages de Saltmere regorgent de verre de mer, à ce qu'on dit. Finement moulu, il clarifie une potion comme rien d'autre. Trois morceaux, s'il vous plaît."
-
-#: assets/data/progression.json
-msgid "Sea Glass for the Still"
-msgstr "Du verre de mer pour l'alambic"
 
 #: assets/data/progression.json
 msgid "Sea glass and pelts, sewn tight at a forge. Make me an oilskin coat and I'll make it worth your while."
@@ -18959,10 +18887,6 @@ msgstr "Quelque chose, dans la Grotte marine, garde ce que la marée apporte - 
 #: assets/data/progression.json
 msgid "Something keeps Oskar's shield in the cellars."
 msgstr "Quelque chose garde le bouclier d'Oskar dans les caves."
-
-#: assets/data/progression.json
-msgid "Something under the Deepwood charges travelers in teeth."
-msgstr "Quelque chose, sous les Bois-Profonds, fait payer les voyageurs en dents."
 
 #: assets/data/progression.json
 msgid "Something wails on the pass every night, and Gunnar's drivers won't sleep. He blames the wendigos."
@@ -19225,10 +19149,6 @@ msgid "The Tree With a Door"
 msgstr "L'Arbre à la porte"
 
 #: assets/data/progression.json
-msgid "The Troll Toll"
-msgstr "Le Péage des trolls"
-
-#: assets/data/progression.json
 msgid "The Turncoats"
 msgstr "Les Renégats"
 
@@ -19283,10 +19203,6 @@ msgstr "Les caravanes passent intactes. Votre épargne grossit plus vite désorm
 #: assets/data/progression.json
 msgid "The carts are running! Listen to that racket. Beautiful."
 msgstr "Les wagonnets roulent ! Écoutez-moi ce vacarme. Magnifique."
-
-#: assets/data/progression.json
-msgid "The carts came through this morning. Every spool. Take this."
-msgstr "Les charrettes sont passées ce matin. Toutes les bobines. Prenez ceci."
 
 #: assets/data/progression.json
 msgid "The cave mouth is under the western headland, past the lagoon. Mind the steps - and come back."
@@ -19417,10 +19333,6 @@ msgid "The post horses are thin, and Wren's coin is thinner."
 msgstr "Les chevaux de poste sont maigres, et la bourse de Wren encore plus."
 
 #: assets/data/progression.json
-msgid "The road east breathes easier. The village remembers this."
-msgstr "La route de l'est respire mieux. Le village s'en souviendra."
-
-#: assets/data/progression.json
 msgid "The road is clear. My riders taught you to travel light: from now on you walk a tenth faster above ground."
 msgstr "La route est dégagée. Mes cavaliers vous ont appris à voyager léger : désormais, vous marchez un dixième plus vite à la surface."
 
@@ -19545,8 +19457,8 @@ msgid "Three floors down, past the cart hall and the west gallery: the Black Sea
 msgstr "Trois étages plus bas, passé la halle des wagonnets et la galerie ouest : le Filon noir. Ce qui s'y est installé au printemps dernier ne paie pas de loyer."
 
 #: assets/data/progression.json
-msgid "Three fresh fish, please! Saltmere's down the cliffs, south of the marsh - follow the path out of the reeds. Mind the crabs."
-msgstr "Trois poissons frais, s'il te plaît ! Saltmere est en bas des falaises, au sud du marais : suis le chemin qui sort des roseaux. Attention aux crabes."
+msgid "Three fresh fish, please! Ola fishes off the jetty in Saltmere: down the cliffs, south of the marsh. Mind the crabs."
+msgstr "Trois poissons frais, s'il te plaît ! Ola pêche sur la jetée de Saltmere : en bas des falaises, au sud du marais. Attention aux crabes."
 
 #: assets/data/progression.json
 msgid "Three goblin diggers up on the slopes raid my stores by night. They take the biscuits. Nobody takes the biscuits."
@@ -19567,10 +19479,6 @@ msgstr "Trois roseaux des marais, bien tressés, à ma forge. Fabriquez-moi une 
 #: assets/data/progression.json
 msgid "Three of the old guard, still at their posts in the cellars. Give them the order they never got."
 msgstr "Trois de la vieille garde, toujours à leur poste dans les caves. Donnez-leur l'ordre qu'ils n'ont jamais reçu."
-
-#: assets/data/progression.json
-msgid "Three of them, north of town where the grass turns grey. The carts bring my thread."
-msgstr "Trois d'entre eux, au nord de la ville, là où l'herbe devient grise. Les charrettes m'apportent mon fil."
 
 #: assets/data/progression.json
 msgid "Three pieces of sea glass, clear as you can find. They wash up on the beaches and in the cave."
@@ -19629,10 +19537,6 @@ msgid "Trolls relieved of a lute"
 msgstr "Trolls délestés d'un luth"
 
 #: assets/data/progression.json
-msgid "Trolls tolled"
-msgstr "Trolls mis à l'amende"
-
-#: assets/data/progression.json
 msgid "Turncoats driven out"
 msgstr "Renégats chassés"
 
@@ -19649,10 +19553,6 @@ msgid "Two ember shards, ground fine, make an ink that glows under a candle. No 
 msgstr "Deux éclats de braise, finement broyés, donnent une encre qui luit à la chandelle. Aucun faussaire ne peut l'imiter."
 
 #: assets/data/progression.json
-msgid "Two fish - your own, mind. The end of the jetty is the easy spot."
-msgstr "Deux poissons, pêchés par vous, attention. Le bout de la jetée, c'est le coin facile."
-
-#: assets/data/progression.json
 msgid "Two gems for the vault's first shelf. Dragons hoard them; so do the deep floors."
 msgstr "Deux gemmes pour la première étagère de la chambre forte. Les dragons en amassent ; les étages profonds aussi."
 
@@ -19667,10 +19567,6 @@ msgstr "Deux lettres, cette semaine : la sienne, et la réponse d'Odile. « 
 #: assets/data/progression.json
 msgid "Two of the big grey brutes in the Deepwood. Forty years I foraged there in peace."
 msgstr "Deux de ces grosses brutes grises, dans les Bois-Profonds. Quarante ans que j'y faisais ma cueillette en paix."
-
-#: assets/data/progression.json
-msgid "Two of the big ones, gone. Then I'll walk where I please."
-msgstr "Deux des gros, éliminés. Après ça, j'irai où bon me semble."
 
 #: assets/data/progression.json
 msgid "Two of the walking stones. Hit the joints."
@@ -19699,10 +19595,6 @@ msgstr "Couplet quarante : le messager tient la place. Ça ne rime avec rien. 
 #: assets/data/progression.json
 msgid "Vex in Pixelheim pays well for frost lilies."
 msgstr "Vex, à Pixelheim, paie bien les lys de givre."
-
-#: assets/data/progression.json
-msgid "Vex wants Saltmere's sea glass for clearer potions."
-msgstr "Vex veut du verre de mer de Saltmere pour des potions plus limpides."
 
 #: assets/data/progression.json
 msgid "Vex wants proof you can work a cauldron before she trusts you with the good stuff."
@@ -19771,10 +19663,6 @@ msgstr "Des ailes comme des voiles, un feu comme… non, ne me dites rien. Je tr
 #: assets/data/progression.json
 msgid "Wisp brought"
 msgstr "Feu follet rapporté"
-
-#: assets/data/progression.json
-msgid "Wolf Watch"
-msgstr "Guet aux loups"
 
 #: assets/data/progression.json
 msgid "Wolf pelts brought"

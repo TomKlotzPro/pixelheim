@@ -26,7 +26,7 @@ func test_every_attack_is_told_before_it_lands() -> void:
 
 
 func test_the_wilds_have_more_stories() -> void:
-	for quest_id: String in ["ash_orcs", "bram_imps", "mira_moss", "tomas_golems"]:
+	for quest_id: String in ["wren_road", "bram_imps", "mira_moss", "dagny_carts"]:
 		var quest := Quests.by_id(quest_id)
 		assert_false(quest.is_empty())
 		var objective: Dictionary = quest["objective"]

@@ -56,24 +56,6 @@
       "completed": "Magnificent. Roll on, friend. Roll on."
     },
     {
-      "id": "wolf_watch",
-      "giver": "villager_ana",
-      "name": "Wolf Watch",
-      "brief": "Ana's ankles have opinions about the road wolves.",
-      "objective": {
-        "kind": "kill",
-        "monsterId": "wolf",
-        "count": 2,
-        "label": "Dire wolves driven off"
-      },
-      "reward": {
-        "gold": 90,
-        "xp": 35
-      },
-      "accepted": "Two of the big ones, gone. Then I'll walk where I please.",
-      "completed": "I walked the whole road today and nothing bit me. Take this."
-    },
-    {
       "id": "letter_wenna",
       "giver": "elder",
       "name": "The Letter to Saltmere",
@@ -274,24 +256,6 @@
       "answered": "Morvax read it, and stayed on his mountain."
     },
     {
-      "id": "troll_toll",
-      "giver": "elder",
-      "name": "The Troll Toll",
-      "brief": "Something under the Deepwood charges travelers in teeth.",
-      "objective": {
-        "kind": "kill",
-        "monsterId": "troll",
-        "count": 1,
-        "label": "Trolls tolled"
-      },
-      "reward": {
-        "gold": 200,
-        "xp": 90
-      },
-      "accepted": "It squats where the old road bends. Mind your kneecaps.",
-      "completed": "The road east breathes easier. The village remembers this."
-    },
-    {
       "id": "herbs_for_vex",
       "giver": "alchemist_vex",
       "name": "A First Brew",
@@ -311,26 +275,6 @@
       "completed": "Not bad for a first brew. Here - the good stuff, brewed proper."
     },
     {
-      "id": "vex_glass",
-      "giver": "alchemist_vex",
-      "name": "Sea Glass for the Still",
-      "brief": "Vex wants Saltmere's sea glass for clearer potions.",
-      "objective": {
-        "kind": "deliver",
-        "itemId": "sea_glass",
-        "count": 3,
-        "label": "Sea glass brought"
-      },
-      "reward": {
-        "gold": 50,
-        "xp": 15,
-        "itemId": "greater_potion"
-      },
-      "accepted": "Saltmere's beaches are thick with sea glass, they say. Ground fine, it clears a potion like nothing else. Three pieces, please.",
-      "completed": "Look how it catches the light. My potions will be the envy of the Reach. Here - the first of the clear ones.",
-      "opensAfter": "relics_taken"
-    },
-    {
       "id": "hildas_buckler",
       "giver": "smith",
       "name": "A Shield of Reeds",
@@ -342,8 +286,8 @@
         "label": "Reedwoven bucklers made"
       },
       "reward": {
-        "gold": 60,
-        "xp": 20
+        "gold": 110,
+        "xp": 35
       },
       "accepted": "Three marsh reeds, woven tight, at my forge. Make me a buckler and keep it - it's yours.",
       "completed": "Tight weave. You'll do. Take this for the reeds."
@@ -360,8 +304,8 @@
         "label": "Blackiron ore brought"
       },
       "reward": {
-        "gold": 60,
-        "xp": 20,
+        "gold": 90,
+        "xp": 25,
         "itemId": "ember_shard"
       },
       "accepted": "Garrick's lot at Blackiron dig the best iron in the Reach. Bring me three lumps of it and I'll show you what a forge is for.",
@@ -399,8 +343,8 @@
         "label": "Forest herbs brought"
       },
       "reward": {
-        "gold": 60,
-        "xp": 30
+        "gold": 100,
+        "xp": 50
       },
       "accepted": "Four forest herbs, fresh, from the patches in the Whispering Forest. The shrine's beds are never empty for long.",
       "completed": "These will do nicely. One more thing, and I can do more for you than patch you up."
@@ -474,8 +418,8 @@
         "label": "Raiders driven off"
       },
       "reward": {
-        "gold": 0,
-        "xp": 65
+        "gold": 120,
+        "xp": 95
       },
       "accepted": "Three fewer raiders on the Ash Fields and my riders can go out again. Mind the big ones.",
       "completed": "The road is clear. My riders taught you to travel light: from now on you walk a tenth faster above ground."
@@ -586,29 +530,11 @@
         "label": "Toll-trolls removed"
       },
       "reward": {
-        "gold": 0,
-        "xp": 100
+        "gold": 200,
+        "xp": 140
       },
       "accepted": "The caravan road runs through the Deepwood and the trolls take their cut. Two trolls fewer and the bank can pay better.",
       "completed": "The caravans come through whole. Your savings grow faster now: 3% a day, not 2%."
-    },
-    {
-      "id": "ash_orcs",
-      "giver": "villager_ana",
-      "name": "Raiders on the Ash Road",
-      "brief": "Orcs from the Ash Fields have been stopping the valley carts.",
-      "objective": {
-        "kind": "kill",
-        "monsterId": "orc",
-        "count": 3,
-        "label": "Orc raiders sent packing"
-      },
-      "reward": {
-        "gold": 120,
-        "xp": 30
-      },
-      "accepted": "Three of them, north of town where the grass turns grey. The carts bring my thread.",
-      "completed": "The carts came through this morning. Every spool. Take this."
     },
     {
       "id": "ana_badge",
@@ -793,30 +719,12 @@
         "label": "Sea glass brought"
       },
       "reward": {
-        "gold": 60,
-        "xp": 10,
-        "itemId": "potion_hp"
+        "gold": 110,
+        "xp": 25,
+        "itemId": "greater_potion"
       },
       "accepted": "Three pieces of sea glass, clear as you can find. They wash up on the beaches and in the cave.",
       "completed": "The lamp's lit. Every boat in the bay saw it last night. Thank you."
-    },
-    {
-      "id": "ola_catch",
-      "giver": "saltmere_ola",
-      "name": "First Catch",
-      "brief": "Ola wants to see you fish.",
-      "objective": {
-        "kind": "deliver",
-        "itemId": "fresh_fish",
-        "count": 2,
-        "label": "Fish caught"
-      },
-      "reward": {
-        "gold": 30,
-        "xp": 10
-      },
-      "accepted": "Two fish - your own, mind. The end of the jetty is the easy spot.",
-      "completed": "Not bad for a landlubber! Keep the rod. The sea's always got more."
     },
     {
       "id": "rook_captain",
@@ -883,7 +791,7 @@
         "gold": 40,
         "xp": 10
       },
-      "accepted": "Three fresh fish, please! Saltmere's down the cliffs, south of the marsh - follow the path out of the reeds. Mind the crabs.",
+      "accepted": "Three fresh fish, please! Ola fishes off the jetty in Saltmere: down the cliffs, south of the marsh. Mind the crabs.",
       "completed": "She's eating! Look at her go. You can keep the bones."
     },
     {
@@ -923,24 +831,6 @@
       "completed": "Black iron, stamped with five marks - the same seam the Ember Seal was poured from. That ingot's theirs as much as ours. Keep it."
     },
     {
-      "id": "dagny_ore",
-      "giver": "mines_dagny",
-      "name": "Ore for Pixelheim",
-      "brief": "Dagny wants the forge in Pixelheim fed.",
-      "objective": {
-        "kind": "deliver",
-        "itemId": "blackiron_ore",
-        "count": 4,
-        "label": "Blackiron ore brought"
-      },
-      "reward": {
-        "gold": 70,
-        "xp": 15
-      },
-      "accepted": "Four lumps of blackiron. The veins glint in the shafts' dead ends.",
-      "completed": "Good ore, that. Hilda can make you something that'll outlast us both."
-    },
-    {
       "id": "dagny_carts",
       "giver": "mines_dagny",
       "name": "The Cart Hall",
@@ -952,8 +842,8 @@
         "label": "Golems stopped"
       },
       "reward": {
-        "gold": 80,
-        "xp": 20
+        "gold": 120,
+        "xp": 30
       },
       "accepted": "Two of the walking stones. Hit the joints.",
       "completed": "The carts are running! Listen to that racket. Beautiful."
@@ -1338,8 +1228,8 @@
         "label": "Proof found"
       },
       "reward": {
-        "gold": 70,
-        "xp": 10
+        "gold": 100,
+        "xp": 20
       },
       "where": "On the point where the sand runs out, south-west of the harbour.",
       "accepted": "The point south-west, where the sand runs out. Something sings there at night. Bring me proof it isn't seals.",

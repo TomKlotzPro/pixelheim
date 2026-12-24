@@ -375,7 +375,7 @@ func test_the_last_row_brings_the_done_line_into_view() -> void:
 	GameState.settings.large_text = true
 	# The playtest's journal: the Watchword ready, the ferry's wisp taken, four done.
 	GameState.progression.quests.clear()
-	for id: String in ["ola_catch", "ola_mermaid", "brann_goblin", "odile_letters"]:
+	for id: String in ["pip_fish", "ola_mermaid", "brann_goblin", "odile_letters"]:
 		GameState.progression.quests[id] = {"progress": 0, "done": true}
 	GameState.progression.quests["pike_wisp"] = {"progress": 0, "done": false}
 	GameState.progression.quests["mabel_watchword"] = {"progress": int(Quests.by_id("mabel_watchword")["objective"]["count"]), "done": false}
