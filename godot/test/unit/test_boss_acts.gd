@@ -78,6 +78,18 @@ class StubHero extends "res://test/bare_hero.gd":
 		GameState.hero.hp = maxi(1, GameState.hero.hp - damage)
 
 
+## Whoever walks with the hero, counting what strikes them.
+class StubCompanion extends Companion:
+	var hits := 0
+
+	func _ready() -> void:
+		set_physics_process(false)
+
+	func take_hit(damage: int) -> int:
+		hits += 1
+		return damage
+
+
 ## What a call brings: counted, and nothing more.
 class Called extends Node:
 	var dying := false
@@ -513,6 +525,7 @@ func test_a_blow_that_misses_leaves_an_opening_and_one_that_lands_presses_on() -
 			_world.player.position = HERO + Vector2(160, 0)
 		await wait_seconds(STRUCK_BY)
 		assert_eq(brain.telling == "spent", not lands, "lands: %s" % lands)
+		assert_eq(foe.lets_in(), not lands, "and the companion goes in on one that missed")
 		_world.player.position = HERO
 		foe.free()
 
@@ -521,14 +534,73 @@ func test_a_blow_that_misses_leaves_an_opening_and_one_that_lands_presses_on() -
 func test_a_bolt_that_lands_cuts_the_opening_short() -> void:
 	for lands: bool in [false, true]:
 		var foe: Enemy = _named("cinderjaw")
-		assert_true(_tell(foe, _quick(Hunts.named("cinderjaw")["move"]).merged({"spent": 5.0}, true)))
+		assert_true(_tell(foe, _quick(Hunts.named("cinderjaw")["move"]).merged({"spent": 0.7}, true)))
 		if not lands:
 			_world.player.position = HERO + Vector2(0, 160)
 		await wait_seconds(STRUCK_BY)
 		assert_eq(foe.state == EnemyState.CAST, not lands, "lands: %s" % lands)
+		assert_false(foe.lets_in(), "the companion waits to see where they land")
 		assert_eq((_world.player as StubHero).hits > 0, lands)
+		await wait_seconds(0.6)
+		assert_eq(foe.lets_in(), not lands, "and goes in as it rises, if they missed")
 		_world.player.position = HERO
 		foe.free()
+
+
+## Kept out of the hero's reach a while, a named foe is as good as one that
+## missed; before its first blow it isn't.
+func test_the_companion_waits_for_a_miss_or_a_foe_kept_off() -> void:
+	var foe: Enemy = _named("mossback")
+	assert_false(foe.lets_in(), "nothing missed yet")
+	foe.position = HERO + Vector2(-9, 0) * TILE
+	var brain := _brain(foe)
+	for tick in 60:
+		brain._physics_process(0.1)
+	assert_false(foe.lets_in(), "on its way to them")
+	for tick in 20:
+		brain._physics_process(0.1)
+	assert_true(foe.lets_in(), "never in reach")
+	foe.free()
+	foe = _named("mossback")
+	foe.named = {}
+	assert_true(foe.lets_in(), "a common foe, at once")
+	foe.free()
+
+
+## Only a blow the hero took ends their opening: one that struck the companion
+## alone, by a mark or by a bolt, leaves the foe standing open.
+func test_a_blow_only_the_companion_took_leaves_the_opening() -> void:
+	var him := StubCompanion.new()
+	him.position = HERO
+	_world.add_child(him)
+	_world.companion = him
+	var jaw := Hunts.named("cinderjaw")
+	for move: Dictionary in [jaw["also"][0], jaw["move"]]:
+		var foe: Enemy = _named("cinderjaw")
+		him.hits = 0
+		assert_true(_tell(foe, _quick(move).merged({"spent": 5.0}, true)))
+		_world.player.position = HERO + Vector2(0, 160)
+		await wait_seconds(STRUCK_BY)
+		assert_gt(him.hits, 0, "%s strikes him" % move["move"])
+		assert_eq(foe.state, EnemyState.CAST, "%s: the foe stands open" % move["move"])
+		assert_eq(foe.lets_in(), not move.has("speed"), "to him too, but for bolts still flying")
+		_world.player.position = HERO
+		foe.free()
+
+
+## A bolt strikes the companion once on its way and flies on to the hero:
+## nobody hides behind him.
+func test_a_bolt_flies_on_through_the_companion() -> void:
+	var him := StubCompanion.new()
+	_world.add_child(him)
+	_world.companion = him
+	var foe: Enemy = _named("cinderjaw")
+	assert_true(_tell(foe, _quick(Hunts.named("cinderjaw")["move"]).merged({"count": 1}, true)))
+	him.position = foe.position.lerp(HERO, 0.5)
+	await wait_seconds(STRUCK_BY)
+	assert_eq(him.hits, 1)
+	assert_eq((_world.player as StubHero).hits, 1)
+	foe.free()
 
 
 ## A pad's stick, held to walk in, moves all through it: only a press passes it.

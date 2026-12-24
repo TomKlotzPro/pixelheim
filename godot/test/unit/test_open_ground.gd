@@ -190,15 +190,15 @@ func test_a_patch_is_cut_to_the_packs_pieces() -> void:
 	# cell, and a cell cut away from its south-west corner.
 	for y in range(0, 3):
 		for x in range(0, 3):
-			cells[Vector2i(x, y)] = "grass"
+			cells[Vector2i(x, y)] = "snow"
 	for x in range(3, 7):
-		cells[Vector2i(x, 1)] = "grass"
-	cells[Vector2i(10, 10)] = "grass"
+		cells[Vector2i(x, 1)] = "snow"
+	cells[Vector2i(10, 10)] = "snow"
 	var shaped := OpenGround.shape(cells)
 	assert_false(shaped.has(Vector2i(10, 10)), "a lone cell is trimmed")
 	for x in range(3, 7):
 		assert_false(shaped.has(Vector2i(x, 1)), "a strip a cell wide is trimmed")
-	var block: Vector2i = OpenGround.PATCHES["grass"]["block"]
+	var block: Vector2i = OpenGround.PATCHES["snow"]["block"]
 	var at := func(spot: Array) -> int: return (block.y + int(spot[1])) * OpenGround.COLUMNS + block.x + int(spot[0])
 	assert_eq(shaped[Vector2i(0, 0)], at.call(OpenGround.EDGES["NW"][0]), "its corners")
 	assert_eq(shaped[Vector2i(2, 2)], at.call(OpenGround.EDGES["SE"][0]))
@@ -212,7 +212,7 @@ func test_a_patch_is_cut_to_the_packs_pieces() -> void:
 	var notched := {}
 	for y in range(0, 4):
 		for x in range(0, 4):
-			notched[Vector2i(x, y)] = "grass"
+			notched[Vector2i(x, y)] = "snow"
 	notched.erase(Vector2i(0, 3))
 	var cut := OpenGround.shape(notched)
 	assert_eq(cut[Vector2i(1, 2)], at.call(OpenGround.NOTCHES["SW"]), "a corner cut in")
@@ -222,7 +222,9 @@ func test_a_patch_is_cut_to_the_packs_pieces() -> void:
 		assert_has(PunyTown.pieces(), tile)
 
 
-func test_patches_lie_in_open_grass_and_snow_clear_of_edges() -> void:
+## The meadows' shapes are the shader's own (Meadow, test_meadow): the pack's
+## patches lie in the snow alone.
+func test_patches_lie_in_open_snow_clear_of_edges() -> void:
 	for map_id: String in ["overworld", "frostgate", "saltmere", "greyhold", "mirefen"]:
 		var data := MapData.load_by_id(map_id)
 		var origin := ReachPlane.origin(map_id)
@@ -240,10 +242,10 @@ func test_patches_lie_in_open_grass_and_snow_clear_of_edges() -> void:
 			var north_or_south := patches.has(cell + Vector2i.UP) or patches.has(cell + Vector2i.DOWN)
 			var east_or_west := patches.has(cell + Vector2i.LEFT) or patches.has(cell + Vector2i.RIGHT)
 			assert_true(north_or_south and east_or_west, "%s: no strip a cell wide at %s" % [map_id, cell])
-		if map_id == "mirefen":
-			assert_eq(patches.size(), 0, "the mire's are the shader's murk")
+		if map_id == "frostgate":
+			assert_gt(patches.size(), 40, "the snow has patches")
 		else:
-			assert_gt(patches.size(), 40 if map_id in ["overworld", "frostgate"] else 4, "%s has patches" % map_id)
+			assert_eq(patches.size(), 0, "%s: the shader's own shapes" % map_id)
 
 
 ## PIX-590: the road's clearance cut the Reach's patches along one row, and
@@ -251,7 +253,7 @@ func test_patches_lie_in_open_grass_and_snow_clear_of_edges() -> void:
 ## side of a patch runs straight for more than STRAIGHT cells, on any map,
 ## and what is left is still cut to the pack's pieces.
 func test_no_patchs_side_runs_ruled_straight() -> void:
-	for map_id: String in ["overworld", "frostgate", "saltmere", "greyhold"]:
+	for map_id: String in ["overworld", "frostgate"]:
 		var data := MapData.load_by_id(map_id)
 		var patches := OpenGround.plan(data.grid, data.size, data.regions, ReachPlane.origin(map_id))
 		for out: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
@@ -264,7 +266,7 @@ func test_no_patchs_side_runs_ruled_straight() -> void:
 	var block := {}
 	for y in 3:
 		for x in 6:
-			block[Vector2i(x, y)] = "grass"
+			block[Vector2i(x, y)] = "snow"
 	var frayed := OpenGround.shape(block)
 	assert_between(frayed.size(), 9, 15, "a block six by three keeps its heart")
 	assert_true(frayed.has(Vector2i(2, 1)) and frayed.has(Vector2i(3, 1)))
@@ -307,8 +309,8 @@ func test_a_drawn_map_lays_its_small_things_where_nothing_stands() -> void:
 		assert_eq(view.patch_layer != null, not view.kept.patches.is_empty(), "%s: the Medieval Age's patches" % map_id)
 		if map_id == "town":
 			assert_null(view.patch_layer, "none in Pixelheim's yards and gardens")
-		elif map_id != "mirefen":
-			assert_not_null(view.patch_layer, "%s: patches in the open land" % map_id)
+		elif map_id == "frostgate":
+			assert_not_null(view.patch_layer, "patches in the open snow")
 
 
 func test_rooms_and_dungeons_grow_no_small_things() -> void:

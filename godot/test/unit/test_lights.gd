@@ -13,11 +13,15 @@ func _at(share: float) -> float:
 
 
 func test_the_day_turns_gold_then_peach_rose_violet_and_blue() -> void:
-	# The golden hours (PIX-526): a pale gold morning, two hours of evening.
+	# The golden hours (PIX-526): a gold morning and an hour of gold before
+	# the evening's peach, the noon between them plain.
 	assert_eq(Lights.outdoor(0.0), Lights.MORNING, "six is pale gold")
 	assert_ne(Lights.outdoor(0.0), Lights.DAY, "six is no longer noon")
-	assert_eq(Lights.outdoor(_at(2.0 / 24.0)), Lights.DAY, "plain daylight from eight")
+	assert_eq(Lights.outdoor(_at(2.0 / 24.0)), Lights.GOLD, "gold still at eight")
+	assert_eq(Lights.outdoor(_at(3.5 / 24.0)), Lights.DAY, "plain daylight from half past nine")
 	assert_eq(Lights.outdoor(_at(0.2)), Lights.DAY, "plain daylight")
+	assert_eq(Lights.outdoor(_at(10.0 / 24.0)), Lights.DAY, "till four")
+	assert_eq(Lights.outdoor(_at(11.0 / 24.0)), Lights.GOLD, "gold again at five")
 	assert_eq(Lights.outdoor(_at(12.0 / 24.0)), Lights.PEACH, "peach at six in the evening")
 	assert_eq(Lights.outdoor(_at(13.0 / 24.0)), Lights.ROSE, "rose at seven")
 	assert_eq(Lights.outdoor(_at(14.0 / 24.0)), Lights.VIOLET, "violet at eight")
@@ -36,7 +40,9 @@ func test_the_day_turns_gold_then_peach_rose_violet_and_blue() -> void:
 	assert_true(Lights.PEACH.r > Lights.PEACH.g and Lights.PEACH.g > Lights.PEACH.b, "peach leans warm")
 	assert_gte(Lights.ROSE.b, Lights.ROSE.g, "rose leans pink, not orange")
 	assert_true(Lights.VIOLET.b > Lights.VIOLET.r and Lights.VIOLET.b > Lights.VIOLET.g, "violet leans blue")
-	assert_eq(Lights.MORNING.r, 1.0, "the morning gold, never grey")
+	for gold: Color in [Lights.MORNING, Lights.GOLD]:
+		assert_true(gold.r > 1.0 and gold.r > gold.g and gold.g > gold.b, "gold, never grey")
+	assert_gt(Lights.NIGHT.b, Lights.NIGHT.g * 1.5, "and the night blue")
 
 
 func test_each_place_has_its_own_dark() -> void:

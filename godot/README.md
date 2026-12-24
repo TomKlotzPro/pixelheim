@@ -530,6 +530,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/changelog_screen.gd` — What's new (the web's Changelog page): every release, newest first, its version, codename and date over its notes, in one scrolling window.
 - `scripts/chapter_screen.gd` — A chapter card (PIX-253 step 2, v2 §5: "Main quests stand out")
 - `scripts/codex_screen.gd` — The codex (Codex.tsx): the trophy case.
+- `scripts/companion.gd` — Bram beside the hero, for his one chapter (Company says when).
+- `scripts/companion_plate.gd` — The companion's line over the hero's bars (HudDock.company): his name and a small bar, red as the hero's own is; grey and filling while he sits a knock out.
 - `scripts/controls.gd` — The keys (src/app/settings.ts bindings, grown for real-time play)
 - `scripts/create_screen.gd` — Hero creation (CharacterCreation.tsx): seven roles with their pitch, the hero as they will start (every role in the same plain clothes, their first weapon in hand: PIX-391), their stats against the whole roster, the skills they start with, a name, and how the game opens
 - `scripts/cutscene.gd` — A story moment (PIX-31): a scene from assets/data/story.json played as ordered steps over a letterboxed stage, so writing one is editing data.
@@ -555,6 +557,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/black_ice/feature.gd` — Black ice in the harness: `--throw` and the report's slid= and thrown=, their rows beside this script and their flows in tools/flows.d/black_ice.txt.
 - `scripts/features/camp_stashes/camp_stashes.gd` — A stash by a camp's tent once its pack is cleared (PIX-453).
 - `scripts/features/camp_stashes/feature.gd` — The camps' stashes in the harness (PIX-453)
+- `scripts/features/companion/companion_rail.gd` — The rail Bram leaves by the road at Blackiron as he goes home.
+- `scripts/features/companion/companion_talk.gd` — What Bram says on the way: a line at a time on a small plate over his head, each once a hero (Company.line), never in a fight or while a mark is told, and quiet a good while between two.
+- `scripts/features/companion/feature.gd` — Bram's chapter beside the hero, plugged in
 - `scripts/features/deed_talk/feature.gd` — The village's talk about the hero's deeds in the harness (PIX-618)
 - `scripts/features/farm_animals/farm_animals.gd` — Pixelheim's farm animals by its age (PIX-387, the village's step 2)
 - `scripts/features/farm_animals/feature.gd` — The town's farm animals in the harness (PIX-387)
@@ -571,6 +576,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/jetty/feature.gd` — A pier standing in the sea in the harness (PIX-521)
 - `scripts/features/jetty/jetty.gd` — A pier standing in the sea (PIX-521, the audit of the world's small art: Saltmere's jetty was Shade's bridge planks laid flat on open sea, « no piles, no shadow on the water, no head at the end and no mooring posts, and the moored boats tied to nothing »).
 - `scripts/features/lamps/feature.gd` — The lamps in the harness (PIX-323, PIX-324; PIX-361's first feature)
+- `scripts/features/landmarks/feature.gd` — The open country's landmarks in the harness
+- `scripts/features/landmarks/landmarks.gd` — The open country's landmarks: something worth stopping for on every screen of it.
 - `scripts/features/lantern_night/feature.gd` — Lantern Night in the harness (PIX-362): `--lantern` and its preset, and the report's lantern=, their rows beside this script and their flows in tools/flows.d/lantern_night.txt
 - `scripts/features/lantern_night/lantern_layer.gd` — The Reach's lamps on Lantern Night (PIX-362)
 - `scripts/features/lantern_night/lantern_night.gd` — Lantern Night's rules (PIX-362, the Post's step 7b)
@@ -607,6 +614,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/waysides/waysides.gd` — Wayside lanterns on the Reach's main roads (PIX-397, step 4; the v0.307 world audit: « at night the Reach is unlit beyond the town »)
 - `scripts/fire_art.gd` — The fires of a burning house (PIX-327): the Night of Ash's ruins and the Night of Bells' roofs.
 - `scripts/firebolt.gd` — A foe's shot in flight: a fireborn elite's firebolt (PIX-155), or a shooter's arrow, ball or flame (PIX-410, Reach.shot).
+- `scripts/fought.gd` — Whoever a foe can fight, the hero and the companion walking with them, and the one way a foe's blow lands on them.
 - `scripts/gait.gd` — How the cast walks (PIX-243): the hero, the villagers, the monsters and the wagon all step through their sheet's walk (PunyArt.WALKS) by the ground they cover, not by the clock, so their feet keep pace with the ground at any speed
 - `scripts/game_clock.gd` — The game's own clock (PIX-276): the time the world has lived, counted in its physics ticks, sixty a second.
 - `scripts/gate_art.gd` — What a shut gate looks like (PIX-254, Gates): the road still there and the land past it in sight, something drawn across it that blocks like any prop.
@@ -660,10 +668,11 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/map_screen.gd` — The map screen (M/Tab): a chart of the land drawn by hand on parchment (MapGround), inked in where the hero has been and bare where they haven't, the hero, the waypoints and the lairs the bounty board has posted (PIX-156) marked
 - `scripts/map_view.gd` — One visit to a map, as drawn (PIX-136): Shade's ground, houses, rooms and dungeons, the props, field scatter, chests and door signs, and the invisible boxes on what the hero can't walk into.
 - `scripts/marks.gd` — The marks over the world (PIX-284, PIX-289), one family in the UI's palette
+- `scripts/meadow.gd` — The open country's grass: how tall it stands and where its tufts grow (shaders/meadow.gdshaderinc draws it).
 - `scripts/motes.gd` — The small life of the world (PIX-225): fireflies at dusk and night over the grass and in the woods, dawn's mist over the river and the grass (PIX-526), leaves falling in the forests, dust floating in a room's light, embers off forges, hearths and camp fires, dust and splashes under the hero's feet, sparks where steel meets armour.
 - `scripts/npc.gd` — A villager: their Puny sheet (PunyArt, PIX-130), a body the hero bumps into, and — for wanderers — an amble around the pacing loop, walking the way they step.
 - `scripts/npcs.gd` — Villagers (assets/data/npcs.json): the fixed townsfolk, tier-gated settlers included, and the recruits who wait in the wilds until they move to town.
-- `scripts/open_ground.gd` — The Medieval Age's greens and snow laid as patches over Shade's grass (PIX-305), so a meadow's hollows and the snow's drifts have edges of their own, tufted the way the pack's sample maps lay them
+- `scripts/open_ground.gd` — The Medieval Age's snow laid as patches over the snowfields (PIX-305), so the drifts have edges of their own, tufted the way the pack's sample maps lay them
 - `scripts/options_screen.gd` — Options (Options.tsx), in tabs (PIX-546): Sound (music, effects and ambience, PIX-411), Display, Access and Controls, the journal's tabs on the page's top edge.
 - `scripts/paid_art.gd` — The paid packs the game requires, and what it says at boot without them (PIX-558).
 - `scripts/passage.gd` — How the hero comes to a place (PIX-500): the five ways `world.go` takes and what each one does where it arrives.
@@ -715,6 +724,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/bestiary.gd` — The monsters and what fighting them pays, ported from src/game/combat (monsters, encounters, drops, combat formulas) and hero/mastery.ts.
 - `scripts/state/catalog.gd` — Game data (assets/data/catalog.json, edited by hand)
 - `scripts/state/choices.gd` — What a side story's answer puts in the world (PIX-623).
+- `scripts/state/company.gd` — Who walks with the hero, for one chapter: Bram, from the word he gives in Pixelheim to the rail he leaves at Blackiron (assets/data/companion.json).
 - `scripts/state/deeds.gd` — Deeds (PIX-219): long goals for a hero who has done the rest, read off what the save already knows
 - `scripts/state/depths.gd` — A region's dungeon in floors (PIX-255, after Tom: « Les donjons, ça serait bien sur plusieurs étages, c'est un peu simple »).
 - `scripts/state/economy.gd` — The town economy's rules, ported from src/game/economy/{shop,jobs,recipes, rarity}.ts

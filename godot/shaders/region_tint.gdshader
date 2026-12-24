@@ -47,6 +47,26 @@ shader_type canvas_item;
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
 #include "res://shaders/see_through.gdshaderinc"
+// A lamp's or a fire's light over the open land (relief.gdshaderinc's
+// light()): so many rings of it, from the flame's own colour at its heart to
+// a dull red at its edge; Lights.RELIEF_HEIGHT and REACH_PACK, which its
+// reach is read by; how far the rings' edges waver, licking as the flame
+// does (a share of the reach, its waves in art pixels), and what the moon's
+// blue adds to the land's own colours, which a lamp takes off again.
+#define LIGHT_RINGS 6.0
+const float LIGHT_HEIGHT = 40.0;
+const float LIGHT_PACK = 1024.0;
+const vec3 LIGHT_HEART = vec3(1.3, 1.12, 0.85);
+const vec3 LIGHT_EDGE = vec3(1.2, 0.72, 0.45);
+const float LIGHT_FRAY = 0.07;
+const float LIGHT_WAVES = 9.0;
+varying float light_fray;
+varying vec3 moonlight;
+// The view's place and scale, for the light at an art pixel's middle: the
+// same number over the whole of it (worked out from the pixel's own place,
+// a tone's edge came out combed).
+varying flat vec4 view_of;
+global uniform vec4 world_tone;
 #include "res://shaders/relief.gdshaderinc"
 
 uniform sampler2D tint_map : filter_linear, repeat_disable;
@@ -183,6 +203,17 @@ const float FOAM_MOON = 0.3;
 vec3 moonlit(vec3 foam) {
 	return foam * (1.0 + MOON_FOAM * FOAM_MOON * clamp(sun.w, 0.0, 1.0));
 }
+// The night's blue over the land: under the open sky (`world_tone`'s w,
+// LightRig.night) it gives up this much of its own colour for the moon's, the
+// short grass and the trails paler and the deep darker (MOON_DEPTH). A green
+// darkened by any tone of night stayed a grey green, and the land's shapes
+// went flat. A road's dirt gives up less: a pale ribbon, not a stream; and
+// the marsh this much of either's, its murk still green (the ash gives none).
+const vec3 MOONLIT = vec3(0.66, 1.03, 1.22);
+const float MOONLIT_SHARE = 0.55;
+const float MOONLIT_DIRT = 0.38;
+const float MOONLIT_FEN = 0.5;
+const float MOON_DEPTH = 1.1;
 // Shade's river between his planks.
 const vec3 PLANK_GAP = vec3(0.039, 0.565, 0.627);
 
@@ -206,6 +237,7 @@ bool is_water(vec3 c) {
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy + plane_origin;
 	sorted_on = MODEL_MATRIX[3].y;
+	view_of = vec4(CANVAS_MATRIX[0].x, CANVAS_MATRIX[1].y, CANVAS_MATRIX[3].xy);
 	float lean = canopy * wind_lean(world_pos - plane_origin, 0.0);
 	if (sway > 0.0 && top_corner(VERTEX_ID)) {
 		if (sway_alone) {
@@ -271,6 +303,7 @@ float fen_depth(vec2 at) {
 }
 
 #include "res://shaders/open_ground.gdshaderinc"
+#include "res://shaders/meadow.gdshaderinc"
 #include "res://shaders/frozen.gdshaderinc"
 #include "res://shaders/road_shape.gdshaderinc"
 #include "res://shaders/sand_shape.gdshaderinc"
@@ -500,9 +533,14 @@ void fragment() {
 		&& (tinted(tint.rgb, ASH_TINT) || (tinted(tint.rgb, BURNT_ROCK) && is_grass(base.rgb)));
 	// Open ground (PIX-305): the grass's patches, before the tone takes it.
 	bool grass = ground_life && !water && !ashen && is_grass(base.rgb);
-	int level = grass ? patch_level(floor(world_pos)) : 0;
+	// The open country's own green, where no region tones it (meadow.gdshaderinc).
+	bool meadow = meadow_life && !water && is_grass(base.rgb) && kind != KIND_TONE && kind != KIND_MIRE;
+	int level = grass && !meadow ? patch_level(floor(world_pos)) : 0;
 	bool puddle = grass && kind == KIND_MIRE && puddled(floor(world_pos));
-	if (grass) {
+	if (meadow) {
+		// Shade's nine tiles of plain grass lead his sheet, padded a pixel.
+		base.rgb = meadow_at(base.rgb, floor(world_pos), all(lessThan(UV / TEXTURE_PIXEL_SIZE, vec2(54.0))));
+	} else if (grass) {
 		base.rgb = ground_patches(base.rgb, level);
 	}
 	bool toned = kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && is_dirt(base.rgb));
@@ -528,7 +566,7 @@ void fragment() {
 	}
 	if (puddle) {
 		base.rgb = puddle_color(floor(world_pos));
-	} else if (grass) {
+	} else if (grass && !meadow) {
 		bool snow = toned && tinted(tint.rgb, SNOW_TINT);
 		base.rgb = ground_after(base.rgb, floor(world_pos), level, snow, kind == KIND_MIRE);
 	} else if (ashen) {
@@ -604,6 +642,17 @@ void fragment() {
 		NORMAL_MAP = RELIEF_SHAPE(relief_form, relief_tiles);
 	} else {
 		NORMAL_MAP = RELIEF_FLAT;
+	}
+	// Lit an art pixel at a time, by the light at its middle.
+	LIGHT_VERTEX.xy = (floor(world_pos) + 0.5 - plane_origin) * view_of.xy + view_of.zw;
+	light_fray = world_tone.g < 0.9 ? (value_noise(floor(world_pos) / LIGHT_WAVES + vec2(0.45, -0.3) * world_time) - 0.5) * LIGHT_FRAY : 0.0;
+	moonlight = vec3(0.0);
+	if (world_tone.w > 0.0 && kind != KIND_TONE) {
+		float pale = dot(base.rgb, vec3(0.299, 0.587, 0.114));
+		vec3 moonlit = pale * (1.0 + MOON_DEPTH * (pale - 0.5)) * MOONLIT;
+		moonlight = to_canvas(base.rgb);
+		base.rgb = mix(base.rgb, moonlit, (is_dirt(base.rgb) ? MOONLIT_DIRT : MOONLIT_SHARE) * (kind == KIND_MIRE ? MOONLIT_FEN : 1.0) * world_tone.w);
+		moonlight = to_canvas(base.rgb) - moonlight;
 	}
 	COLOR = vec4(to_canvas(base.rgb), base.a);
 }

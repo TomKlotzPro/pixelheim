@@ -613,6 +613,16 @@ func talk(npc: Dictionary) -> void:
 			npc["lines"] = [heard] + npc["lines"]
 		_ask_forgetting(npc, box)
 		return
+	# Bram's goodbye, when the hero came home before he could say it on the
+	# road, and his first word on coming along; asked again, it waits behind
+	# whatever else he has for them (below).
+	if npc["id"] == Company.data()["npc"]:
+		if Company.leaving(GameState.progression):
+			box.free()
+			Companion.goodbye(world)
+			return
+		if _ask_along(npc, box, true):
+			return
 	# A quest that ends in a choice asks it now (PIX-192): its question, an
 	# answer for each key; leaving without one keeps it waiting.
 	var asking := Quests.pending_choice(npc["id"], GameState.progression.quests, GameState.pack.items)
@@ -693,8 +703,29 @@ func talk(npc: Dictionary) -> void:
 		GameState.questing.thanked = handed["id"]
 	elif not word.is_empty():
 		word["heard"].call()
+	elif offer.is_empty() and npc["id"] == Company.data()["npc"] and _ask_along(npc, box, false):
+		return
 	box.npc = npc
 	world.add_child(box)
+
+
+## Bram asking to come along, or whether he still should (Company.question):
+## false when he has nothing to ask. Either answer costs nothing and may be
+## changed at his wall; Esc leaves it as it was. Not under his own id: a talk
+## with him takes the quest he offers as it closes (Questing), and this one
+## never said it.
+func _ask_along(npc: Dictionary, box: DialogueBox, first: bool) -> bool:
+	var question := Company.question(GameState.progression, GameState.settlement, first)
+	if question.is_empty():
+		return false
+	box.npc = {"id": "companion", "name": npc["name"], "sprite": npc["sprite"], "lines": question["lines"]}
+	box.choices = [question["yes"], question["no"]]
+	box.replies = [question["yesLine"], question["noLine"]]
+	box.on_choice = func(index: int) -> void:
+		GameState.progression.companion = Company.WITH if index == 0 else Company.ALONE
+		GameState.save_now()
+	world.add_child(box)
+	return true
 
 
 ## What a talk leads to (the ring toss, the ledger, Morvax's choice, Maren's
@@ -968,18 +999,25 @@ func update_prompt() -> void:
 	if not beside.is_empty():
 		# By the one standing there, not their cell (folk_spot).
 		_fresh_key()
-		# The hero as drawn, a villager's width (their figure's).
-		var hero := Rect2(world.player.global_position + Vector2(-Npc.FIGURE_WIDE / 2.0, Hud.HERO_BODY.position.y), Vector2(Npc.FIGURE_WIDE, Hud.HERO_BODY.size.y))
 		var npc := beside["who"] as Npc
 		var west := world.map.covered.has(npc.cell + Vector2i.RIGHT) and not world.map.covered.has(npc.cell + Vector2i.LEFT)
-		_show_at(folk_spot(npc.figure(), prompt_label.size, beside["side"] == Vector2i.DOWN, hero, west))
+		_show_at(folk_spot(npc.figure(), prompt_label.size, beside["side"] == Vector2i.DOWN, _hero_drawn(), west))
 		# Their mark back while a word rising there hides the plate.
 		(beside["who"] as Npc).prompted = prompt_label.visible
 		return
-	if target.has_area():
+	if world.companion != null and target == world.companion.figure():
+		# Over Bram where he sits, as over a villager, whatever cell is faced.
+		_fresh_key()
+		_show_at(folk_spot(target, prompt_label.size, false, _hero_drawn()))
+	elif target.has_area():
 		_show_prompt(target, faced)
 	else:
 		prompt_label.visible = false
+
+
+## The hero as drawn, a villager's width (their figure's).
+func _hero_drawn() -> Rect2:
+	return Rect2(world.player.global_position + Vector2(-Npc.FIGURE_WIDE / 2.0, Hud.HERO_BODY.position.y), Vector2(Npc.FIGURE_WIDE, Hud.HERO_BODY.size.y))
 
 
 ## What E meets facing `cell`, `kind` of it (takes), as the pixels it's
