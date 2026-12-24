@@ -4061,6 +4061,10 @@ msgid "Every living thing wears a 1px outline now - heroes, villagers and monste
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every mark has a shape of its own: a pin for you, a flag for a waypoint, a skull for a lair, a diamond for your goal"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every new move is marked on the ground first: step out of the marks to dodge it, or stun the monster to break it; the boss bar shows a notch at half"
 msgstr ""
 
@@ -4809,6 +4813,10 @@ msgid "Herbs, ore and pouches on the ground are half the size, sitting on a smal
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Here Be Dragons"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Hero Cards"
 msgstr ""
 
@@ -5182,6 +5190,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Lamps take their region's colour and a gift: sea glass reaches further on the coast, frost lily heals faster on the pass, and a new grave moss lamp at the Mirefen Pass thins the fog; Aske widens every ring, and healed lamps bring a find some mornings and now and then a visitor"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Land you haven't walked stays bare paper, and what you have just explored inks itself in the next time you open the map"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8537,6 +8549,10 @@ msgid "The map draws the Ashenreach and every region you've found on one page, e
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The map is drawn by hand now, in ink and wash on parchment: ranges, woods, rivers and the sea, each house and rampart where it really stands"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The map key is rebindable like everything else"
 msgstr ""
 
@@ -8994,6 +9010,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The village works describe the chosen work first"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The village's shops hang their signs on its page, a cave is drawn as a plan with its stairs and torches, and every page fills the frame"
 msgstr ""
 
 #: assets/data/changelog.json

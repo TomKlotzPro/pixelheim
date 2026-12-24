@@ -34,12 +34,16 @@ func _open() -> void:
 		if sheet["id"] == Routes.MAP:
 			reach = sheet["map"]
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", UiStyle.window(14))
+	frame.add_theme_stylebox_override("panel", UiStyle.window(UiStyle.INSET))
 	add_child(frame)
 	panorama = Panorama.new()
 	panorama.world = world
 	panorama.clip_contents = true
+	panorama.lie_on(frame)
 	frame.add_child(panorama)
+	for sheet: Dictionary in on_page:
+		if sheet["id"] == Routes.MAP and Atlas.found(GameState.world.discovered, "town"):
+			panorama.village = MapScreen.village_at(MapScreen.village_block(reach), sheet["at"])
 	panorama.paint(on_page, Atlas.tile_px(Atlas.page_size(on_page, sizes), BOX), false, {})
 	panorama.light(lit, {} if waits else rings_healed(reach.grid, rings))
 	frame.reset_size()
@@ -76,11 +80,11 @@ static func rings_healed(grid: Dictionary, rings: Array[Dictionary]) -> Dictiona
 	return out
 
 
-## The Reach's page drawn for the night: the ground seen dimmed, the
-## healed rings and the lamps over it, the region names on top.
+## The Reach's page by night: the chart in moonlight, the healed rings and
+## the lamps over it, the region names on top, lettered in the moon's own.
 class Panorama extends MapScreen.Painting:
-	## How much of the night is over the ground seen.
-	const DARK := 0.75
+	## What the sheet is seen by.
+	const MOON := Color(0.30, 0.35, 0.56)
 	## A lamp's halo, in cells across, and its rings' strength, outer first.
 	const HALO := 6.0
 	const HALO_ALPHA := [0.1, 0.18, 0.32]
@@ -90,7 +94,10 @@ class Panorama extends MapScreen.Painting:
 	var healed := {}
 
 	func _init() -> void:
-		dim = DARK
+		night = MOON
+		ways_ink = UiStyle.CREAM
+		region_ink = Color("f0d9a0")
+		paper_ink = Color("1b2036")
 
 	func light(lit: Array[Dictionary], rings: Dictionary) -> void:
 		lamps = lit
@@ -105,9 +112,6 @@ class Panorama extends MapScreen.Painting:
 	func _draw() -> void:
 		if map == null:
 			return
-		# The page painted from its ground (PIX-403), each cell DARK of the
-		# way to the night (MapGround.paint's dim).
-		draw_texture(_paper, Vector2.ZERO)
 		var at := at_of(Routes.MAP)
 		# Each healed cell on its ground's whole pixels (MapGround.page_px:
 		# at 3.56 px a cell, PIX-670, a ring's tint stood a pixel off them).

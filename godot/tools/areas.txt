@@ -22,7 +22,7 @@ travel field: shaders/canopy_shade.*
 travel +frostgate* +overworld*: shaders/ridge_snow.*
 town travel field night +deepwood* +saltmere* +greyhold*: shaders/scenery_*
 town travel field night +deepwood* +mirefen*: shaders/see_through.*
-travel: assets/data/plane.json
+travel: assets/data/plane.json assets/map/* shaders/map_paper.*
 travel story +overworld*: assets/data/gates.json
 town travel field +blackiron* +saltmere* +greyhold* +frostgate* +mountain_road*: shaders/snowed_roof.*
 dungeon travel +seacave* +shafts* +cellars* +icecave* +vault*: assets/data/depths.json
