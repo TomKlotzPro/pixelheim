@@ -348,6 +348,13 @@ func _walk_to(to: Vector2, speed: float, delta: float) -> void:
 		_stand(delta)
 
 
+## The ground he walks on has shut or opened as he stood there (MapData.shut):
+## his way is looked for again, as a foe's is (Enemy.ground_changed).
+func ground_changed() -> void:
+	_grid = null
+	_route.clear()
+
+
 func _plan(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 	var area := Packs.route_area(from, to, Enemy.ROUTE_MARGIN)
 	if _grid == null or _grid_map != world.map or not _grid.region.encloses(area.intersection(Rect2i(Vector2i.ZERO, world.map.size))):

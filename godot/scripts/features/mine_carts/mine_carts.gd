@@ -5,10 +5,10 @@ extends Node2D
 ## stands at the end of its rail (a map's `track` cells, its own the `cart`
 ## one). Struck, or pushed with E, it rumbles a beat, arrows on the rail
 ## before it, and runs to the rail's other end, faster than anybody walks.
-## Whoever it meets, hero or foe, is bowled over by one blow: the same share
-## of their health, a turn on the floor, and off the rail they go. Rocks
-## fallen on a rail (`rubble`) it breaks through, given a run-up; standing
-## nose to them it has none, and goes the other way. Its numbers are
+## Whoever it meets, hero, companion or foe, is bowled over by one blow: the
+## same share of their health, a turn on the floor, and off the rail they go.
+## Rocks fallen on a rail (`rubble`) it breaks through, given a run-up;
+## standing nose to them it has none, and goes the other way. Its numbers are
 ## depths.json's (the dungeon's `idea`).
 ##
 ## A cart only ever comes to rest at an end of its rail and can be sent from
@@ -54,9 +54,10 @@ var view: MapView
 var carts: Array[Cart] = []
 ## The rocks still lying on the rails: cell -> what blocks there.
 var rocks := {}
-## Runs begun this visit, and whom they bowled over: the hero, and foes.
+## Runs begun this visit, and whom they bowled over: the hero, foes, and the
+## companion.
 var runs := 0
-var bowled := [0, 0]
+var bowled := [0, 0, 0]
 var _rocks_drawn: TileMapLayer
 var _arrows := Node2D.new()
 
@@ -227,7 +228,7 @@ func _physics_process(delta: float) -> void:
 			cart.rumble -= delta
 			if cart.rumble <= 0.0:
 				cart.body.collision_layer = 0
-				_ground_changed()
+				_ground_changed(world)
 			_stand(cart)
 		else:
 			_run(world, cart, delta)
@@ -268,54 +269,61 @@ func _run(world: World, cart: Cart, delta: float) -> void:
 	for cell: Vector2i in rocks.keys():
 		if cell in cart.cells and Packs.middle(cell).distance_to(here) < MapView.TILE:
 			_break(world, cell)
-	var room := Rect2(here - WIDE / 2.0, WIDE)
-	var hero := world.player
-	if not (hero.dead or hero.stepping) and room.intersects(Rect2(hero.global_position + Player.BODY_AT - Player.BODY / 2.0, Player.BODY)):
-		_meet(cart, hero, here)
-	for foe in _foes():
-		if room.intersects(Rect2(foe.global_position - Enemy.FEET / 2.0, Enemy.FEET)):
-			_meet(cart, foe, here)
+	for who in _standing_in(world, Rect2(here - WIDE / 2.0, WIDE)):
+		_meet(cart, who, here)
 	if cart.gone >= absi(end_of(cart.cells, cart.way) - cart.at) * MapView.TILE:
 		_arrive(world, cart)
 
 
-## Every foe a cart may meet: on its feet, and nobody's throw carrying it.
-func _foes() -> Array[Enemy]:
-	var out: Array[Enemy] = []
+## Whoever has their feet in `room`, up and not being thrown already: the
+## hero, the companion beside them, foes.
+func _standing_in(world: World, room: Rect2) -> Array[Node2D]:
+	var out: Array[Node2D] = []
+	var feet := Rect2(Player.BODY_AT - Player.BODY / 2.0, Player.BODY)
+	var hero := world.player
+	if not (hero.dead or hero.stepping) and room.intersects(Rect2(hero.global_position + feet.position, feet.size)):
+		out.append(hero)
+	var friend := world.companion
+	if Fought.up(friend) and friend.is_physics_processing() and room.intersects(Rect2(friend.global_position + feet.position, feet.size)):
+		out.append(friend)
 	for node: Node in get_tree().get_nodes_in_group("mobs"):
 		var foe := node as Enemy
-		if foe != null and not foe.dying and not foe.faded and foe.is_physics_processing():
+		if foe != null and not foe.dying and not foe.faded and foe.is_physics_processing() \
+			and room.intersects(Rect2(foe.global_position - Enemy.FEET / 2.0, Enemy.FEET)):
 			out.append(foe)
 	return out
 
 
-## One blow a run for whoever stands in the way, hero or foe: the same share
-## of their health and as long on the floor. A roll or a ward that takes the
-## blow keeps them on their feet.
-func _meet(cart: Cart, who: CharacterBody2D, here: Vector2) -> void:
+## One blow a run for whoever stands in the way, hero, companion or foe: the
+## same share of their health and as long on the floor. A roll or a ward that
+## takes the blow keeps them on their feet.
+func _meet(cart: Cart, who: Node2D, here: Vector2) -> void:
 	if who.get_instance_id() in cart.met:
 		return
 	cart.met.append(who.get_instance_id())
-	var numbers := _numbers()
-	var dazed := {"kind": "stun", "chance": 1.0, "turns": int(numbers["daze"]), "power": 0}
-	var hero := who as Player
-	var foe := who as Enemy
-	var most := int(GameState.hero.stats["maxHp"]) if hero != null else int(foe.fighter["maxHp"])
-	var had := GameState.hero.hp if hero != null else int(foe.fighter["hp"])
-	var cost := maxi(1, roundi(most * float(numbers["crush"])))
-	if hero != null:
-		hero.take_hit(cost, here, dazed)
+	var crush := float(_numbers()["crush"])
+	var dazed := {"kind": "stun", "chance": 1.0, "turns": int(_numbers()["daze"]), "power": 0}
+	var took := 0
+	if who is Player:
+		var had := GameState.hero.hp
+		(who as Player).take_hit(ceili(int(GameState.hero.stats["maxHp"]) * crush), here, dazed)
+		took = had - GameState.hero.hp
+		bowled[0] += int(took > 0)
+	elif who is Companion:
+		took = (who as Companion).take_hit(ceili((who as Companion).most() * crush))
+		bowled[2] += int(took > 0)
 	else:
-		foe.take_hit(cost, here, dazed, false, "hit_blunt", true)
-	if (GameState.hero.hp if hero != null else int(foe.fighter["hp"])) == had:
-		return
-	bowled[0 if hero != null else 1] += 1
-	if not (hero.dead if hero != null else foe.dying):
+		var foe := who as Enemy
+		var had := int(foe.fighter["hp"])
+		foe.take_hit(ceili(int(foe.fighter["maxHp"]) * crush), here, dazed, false, "hit_blunt", true)
+		took = had - int(foe.fighter["hp"])
+		bowled[1] += int(took > 0)
+	if took > 0 and not (who is Player and (who as Player).dead or who is Enemy and (who as Enemy).dying):
 		_throw(who)
 
 
 ## `who` thrown clear of the rail, as a step no blow can reach.
-func _throw(who: CharacterBody2D) -> void:
+func _throw(who: Node2D) -> void:
 	var hero := who as Player
 	if hero != null:
 		hero.stepping = true
@@ -335,7 +343,7 @@ func _break(world: World, cell: Vector2i) -> void:
 	(rocks[cell] as Node).queue_free()
 	rocks.erase(cell)
 	_rocks_drawn.erase_cell(cell)
-	_ground_changed()
+	_ground_changed(world)
 	Sound.play("ruin_falls")
 	world.fx.dust(Packs.middle(cell))
 	world.camera_rig.shake(3.0, 0.2)
@@ -352,21 +360,19 @@ func _arrive(world: World, cart: Cart) -> void:
 	world.fx.dust(Packs.middle(cart.cells[cart.at]))
 	# One who rolled under it, or has a foot over the edge, is set back off.
 	var cell := cart.cells[cart.at]
-	var box := Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE)
-	var hero := world.player
-	if not (hero.dead or hero.stepping) and box.intersects(Rect2(hero.global_position + Player.BODY_AT - Player.BODY / 2.0, Player.BODY)):
-		_throw(hero)
-	for foe in _foes():
-		if box.intersects(Rect2(foe.global_position - Enemy.FEET / 2.0, Enemy.FEET)):
-			_throw(foe)
+	for who in _standing_in(world, Rect2(cell * MapView.TILE, Vector2.ONE * MapView.TILE)):
+		_throw(who)
 	cart.body.position = Packs.middle(cell)
 	cart.body.collision_layer = 1
-	_ground_changed()
+	_ground_changed(world)
 
 
-## What is shut has changed: every foe finds its way again.
-func _ground_changed() -> void:
+## What is shut has changed: every foe finds its way again, and so does the
+## companion.
+func _ground_changed(world: World) -> void:
 	_shut()
+	if world.companion != null:
+		world.companion.ground_changed()
 	for node: Node in get_tree().get_nodes_in_group("mobs"):
 		if node is Enemy:
 			(node as Enemy).ground_changed()
@@ -394,4 +400,4 @@ func describe() -> String:
 	var each := PackedStringArray()
 	for cart in carts:
 		each.append("%d/%d" % [cart.at, cart.cells.size() - 1] if cart.way == 0 else ("rumbling" if cart.rumble > 0.0 else "going"))
-	return "%s rocks %d runs %d bowled %d %d" % [" ".join(each), rocks.size(), runs, bowled[0], bowled[1]]
+	return "%s rocks %d runs %d bowled %d %d %d" % ([" ".join(each), rocks.size(), runs] + bowled)
