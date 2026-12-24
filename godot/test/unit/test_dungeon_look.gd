@@ -88,7 +88,22 @@ func test_every_floor_has_its_rail_line_unbroken_from_the_way_in_to_the_way_on()
 			for other: int in [i - 1, i + 1]:
 				if other >= 0 and other < line.size():
 					ways |= DungeonLook._way_bit(line[other] - line[i])
-			assert_eq(plan["flats"][line[i]]["tile"], DungeonArt.rail(ways), "%s: the rail at %s joins its neighbours" % [map.id, line[i]])
+			assert_eq(plan["flats"][line[i]]["tile"], DungeonArt.rail(ways, MineCarts.on(map)), "%s: the rail at %s joins its neighbours" % [map.id, line[i]])
+
+
+## Where a cart can be sent (MineCarts), nothing else looks as if it could:
+## the line keeps its sleepers alone, and no barrel is drawn as a cart.
+func test_every_rail_and_cart_seen_beside_a_real_one_runs() -> void:
+	var plan := DungeonLook.plan(MapData.load_by_id("shafts"))
+	for piece: Dictionary in plan["flats"].values():
+		assert_true(String(piece["tile"]).begins_with("old_rail_"), piece["tile"])
+	assert_eq(int(plan["counts"].get("carts", 0)), 0)
+	var iron: Array[Color] = [DungeonArt.INKS["J"], DungeonArt.INKS["i"]]
+	for piece: String in DungeonArt.PIECES:
+		if piece.contains("rail_"):
+			var drawn := DungeonArt.draw(piece)
+			var seen := range(256).any(func(i: int) -> bool: return iron.any(func(ink: Color) -> bool: return drawn.get_pixel(i % 16, i / 16).is_equal_approx(ink)))
+			assert_eq(seen, not piece.begins_with("old_"), "%s: iron where a cart runs" % piece)
 
 
 func test_dressing_a_floor_leaves_its_map_as_it_was() -> void:

@@ -280,15 +280,18 @@ static func _by_kept(clear: Dictionary, cell: Vector2i) -> bool:
 	return false
 
 
-## The shafts: the rail line, the timbering, and the carts and ore.
+## The shafts: the rail line, the timbering, and the carts and ore. Where
+## there are carts to send (MineCarts), the line has lost its iron and no
+## other cart stands about: every rail and every cart seen there runs.
 static func _mine(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 	var line := rail_line(map, clear)
+	var old := MineCarts.on(map)
 	for i in line.size():
 		var ways := 0
 		for other: int in [i - 1, i + 1]:
 			if other >= 0 and other < line.size():
 				ways |= _way_bit(line[other] - line[i])
-		out["flats"][line[i]] = _piece("art", DungeonArt.rail(ways), "rail")
+		out["flats"][line[i]] = _piece("art", DungeonArt.rail(ways, old), "rail")
 		_count(out, "rail")
 	for run: Array in face_runs(map):
 		if run.size() < 3:
@@ -302,7 +305,7 @@ static func _mine(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 		match String(map.grid[cell]):
 			"barrel":
 				# Every other barrel an ore cart.
-				if _hash01(cell, 11) < 0.6:
+				if not old and _hash01(cell, 11) < 0.6:
 					out["swaps"][cell] = _piece("props", CARTS[0] if _hash01(cell, 12) < 0.7 else CARTS[1], "cart")
 					_count(out, "carts")
 			"crate":

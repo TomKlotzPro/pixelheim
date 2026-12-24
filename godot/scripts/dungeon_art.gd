@@ -46,6 +46,9 @@ const PIECES := [
 	"rail_end_e", "rail_end_w", "rail_end_n", "rail_end_s", "rail_x",
 	"timber_beam", "timber_post", "web_l", "web_r", "niche_skull",
 	"niche_urn", "banner_red", "banner_blue", "weed_a", "weed_b", "bones_a", "bones_b",
+	"old_rail_h", "old_rail_v", "old_rail_ne", "old_rail_es", "old_rail_sw", "old_rail_wn",
+	"old_rail_end_e", "old_rail_end_w", "old_rail_end_n", "old_rail_end_s", "old_rail_x",
+	"cart",
 ]
 ## A rail's piece by the ways it runs (N, E, S, W).
 const RAIL_BY_WAYS := {
@@ -88,6 +91,27 @@ const NICHE_URN := [
 	"..oSSSSSSSSSSo..",
 	"...oooooooooo...",
 	"................",
+	"................",
+	"................",
+]
+## An ore cart as wide as our rails (Shade's is half that, made for his): a
+## heap of ore over an iron rim, planks and a band, four wheels. The same
+## seen along a rail or across it.
+const CART := [
+	"................",
+	"....ooooooo.....",
+	"..ooyYzyYyyoo...",
+	".oyYyzyYzyYyzyo.",
+	".oJJJJJJJJJJJJo.",
+	".ojjIjjjjjjIjjo.",
+	".owlmwlmmwlmwwo.",
+	".owlmwlmmwlmwwo.",
+	".oiIIiIIIIiIIio.",
+	".owmWwmWWwmWwwo.",
+	".odWddWddWddWdo.",
+	".oooooooooooooo.",
+	"..okIko..okIko..",
+	"...ooo....ooo...",
 	"................",
 	"................",
 ]
@@ -170,10 +194,9 @@ static func coords(name: String) -> Vector2i:
 
 ## The rail for a cell joined to the cells round it by `ways` (N, E, S, W
 ## bits): straight, round a corner, its end (a buffer stop), or a crossing.
-static func rail(ways: int) -> String:
-	if RAIL_BY_WAYS.has(ways):
-		return RAIL_BY_WAYS[ways]
-	return "rail_x" if ways != 0 else "rail_h"
+## `old`: its iron is gone, the sleepers left.
+static func rail(ways: int, old := false) -> String:
+	return ("old_" if old else "") + String(RAIL_BY_WAYS.get(ways, "rail_x" if ways != 0 else "rail_h"))
 
 
 ## The atlas of every piece, drawn once a session.
@@ -220,8 +243,8 @@ static func texture(name: String) -> Texture2D:
 ## Piece `name`, drawn: a 16 px image.
 static func draw(name: String) -> Image:
 	var image := Image.create(TILE, TILE, false, Image.FORMAT_RGBA8)
-	if name.begins_with("rail_"):
-		_rail(image, name)
+	if name.contains("rail_"):
+		_rail(image, name.trim_prefix("old_"), not name.begins_with("old_"))
 	else:
 		match name:
 			"timber_beam":
@@ -248,6 +271,8 @@ static func draw(name: String) -> Image:
 				_rows(image, BONES_A)
 			"bones_b":
 				_rows(image, BONES_B)
+			"cart":
+				_rows(image, CART)
 	return image
 
 
@@ -265,38 +290,38 @@ static func _rows(image: Image, rows: Array, swap := {}) -> void:
 
 ## A rail: two iron rails on wooden sleepers, straight across the cell or
 ## round a quarter turn from one side to the next, or ending at a buffer of
-## timber; a crossing is both straights.
-static func _rail(image: Image, name: String) -> void:
+## timber; a crossing is both straights. No `iron`: the sleepers alone.
+static func _rail(image: Image, name: String, iron: bool) -> void:
 	match name:
 		"rail_h":
-			_straight(image, true, 0, 16)
+			_straight(image, true, 0, 16, iron)
 		"rail_v":
-			_straight(image, false, 0, 16)
+			_straight(image, false, 0, 16, iron)
 		"rail_x":
-			_straight(image, true, 0, 16)
-			_straight(image, false, 0, 16)
+			_straight(image, true, 0, 16, iron)
+			_straight(image, false, 0, 16, iron)
 		"rail_end_e":
-			_straight(image, true, 0, 12)
+			_straight(image, true, 0, 12, iron)
 			_buffer(image, true, 12)
 		"rail_end_w":
-			_straight(image, true, 4, 16)
+			_straight(image, true, 4, 16, iron)
 			_buffer(image, true, 1)
 		"rail_end_n":
-			_straight(image, false, 4, 16)
+			_straight(image, false, 4, 16, iron)
 			_buffer(image, false, 1)
 		"rail_end_s":
-			_straight(image, false, 0, 12)
+			_straight(image, false, 0, 12, iron)
 			_buffer(image, false, 12)
 		_:
 			# A quarter turn about the cell's corner between its two ways.
 			var corner: Vector2 = {
 				"rail_ne": Vector2(16, 0), "rail_es": Vector2(16, 16), "rail_sw": Vector2(0, 16), "rail_wn": Vector2(0, 0),
 			}[name]
-			_turn(image, corner)
+			_turn(image, corner, iron)
 
 
 ## Sleepers then rails along a straight, from `from` to `to` pixels along it.
-static func _straight(image: Image, across: bool, from: int, to: int) -> void:
+static func _straight(image: Image, across: bool, from: int, to: int, iron: bool) -> void:
 	for along in range(from, to):
 		# The bed of dark ballast the line is laid in, a stone in it here
 		# and there.
@@ -309,7 +334,7 @@ static func _straight(image: Image, across: bool, from: int, to: int) -> void:
 			for side in range(3, 13):
 				_put(image, across, along, side, INKS["W"] if posmod(along, 4) == 1 else INKS["d"])
 		# The two rails: lit on their top (or west) edge.
-		for rail_at: int in [4, 10]:
+		for rail_at: int in [4, 10] if iron else []:
 			_put(image, across, along, rail_at, INKS["J"])
 			_put(image, across, along, rail_at + 1, INKS["i"])
 
@@ -334,7 +359,7 @@ static func _buffer(image: Image, across: bool, at: int) -> void:
 
 ## A quarter turn: sleepers fanned about `corner`, the rails two arcs round
 ## it at the straights' distances (4-5 and 10-11 px in from the side).
-static func _turn(image: Image, corner: Vector2) -> void:
+static func _turn(image: Image, corner: Vector2, iron: bool) -> void:
 	for y in TILE:
 		for x in TILE:
 			var at := Vector2(x + 0.5, y + 0.5) - corner
@@ -348,7 +373,7 @@ static func _turn(image: Image, corner: Vector2) -> void:
 				image.set_pixel(x, y, INKS["W"] if fposmod(angle, 22.5) < 3.75 else INKS["d"])
 			# The outer rail runs 11-12 px out (the straight's 4-5 from the
 			# far side), the inner 5-6 (its 10-11).
-			for rail_at: float in [11.0, 5.0]:
+			for rail_at: float in [11.0, 5.0] if iron else []:
 				if reach >= rail_at - 0.5 and reach < rail_at + 0.5:
 					image.set_pixel(x, y, INKS["J"])
 				elif reach >= rail_at + 0.5 and reach < rail_at + 1.5:

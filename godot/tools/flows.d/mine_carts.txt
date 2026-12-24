@@ -1,0 +1,14 @@
+# The mine's carts (features/mine_carts): their flows, as in tools/flows.txt.
+# The one alone by the way in, pushed with E or struck: down its rail and
+# through the rocks on it, and back again.
+carts-push | --map shafts --at 4,28 --walk d --keys e --wait 3 | map=shafts carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 0 0 | dungeon
+carts-strike | --map shafts --at 4,28 --walk d --keys j --wait 3 | carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 0 0 | dungeon combat
+# Sent by one who stands on its rail: they are bowled over like anybody.
+carts-hero | --map shafts --at 5,29 --walk l --keys e --wait 3 | cell=\(\d, 28\) carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 1 0 | dungeon combat
+# Foes on the rail, by the same rule.
+carts-foe | --map shafts fight --foe skeleton --at 13,26 --foe-at 20,26 --foe-left 1 --walk r --keys e --wait 3 | carts=4/11 10/10 0/6 rocks 2 runs 1 bowled 0 [1-9] | dungeon combat
+# Nose to the rocks before the nook it has no run-up: the first push sends it
+# away from them.
+carts-nook | --map shafts --at 4,13 --walk l --keys e --wait 3 | carts=11/11 0/10 0/6 rocks 2 runs 1 bowled 0 0 | dungeon
+# Reduce motion: no rattle, the same run.
+carts-still | still --map shafts --at 4,28 --walk d --keys e --wait 3 | carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 0 0 | dungeon
