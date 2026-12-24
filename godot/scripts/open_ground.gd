@@ -24,7 +24,6 @@ const CLUMPS_AT := Vector2(31.7, 31.7)
 ## shadows begin at 0.58: the pack's third green stands in the one, its snow
 ## in the other, a big patch where the swells are deepest, never a speck.
 const PATCHES := {
-	"grass": {"above": 0.64, "block": Vector2i(0, 8)},
 	"snow": {"above": 0.7, "block": Vector2i(0, 20)},
 }
 ## Regions whose ground takes no patch: the mire's grass is the mire's own

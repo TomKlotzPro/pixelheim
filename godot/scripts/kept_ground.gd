@@ -53,6 +53,10 @@ var road_map: ImageTexture
 ## Where the sand meets the grass (SandShape, PIX-551), laid out as the
 ## road's; null but on SandShape.MAPS.
 var sand_map: ImageTexture
+## What the land does to the grass round it (Meadow: tall by the trees,
+## short by a road), from cell (-`_ring`, -`_ring`).
+var meadow_image: Image
+var meadow_map: ImageTexture
 ## Whether the region tones the pines on its ridges too (PIX-169: under
 ## snow), so a map beside it tones its own along the line alike.
 var crowns_toned := false
@@ -244,6 +248,13 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	slices.add_each("kept_tint_spill", 2, func(_ring: int) -> void: PunyTerrain.tint_spill(kept.tint_image, look))
 	slices.add_each("kept_water", ceili(data.size.y / float(WATER_ROWS_A_SLICE)), func(i: int) -> void:
 		PunyTerrain.water_rows(kept.water_image, look, i * WATER_ROWS_A_SLICE, mini((i + 1) * WATER_ROWS_A_SLICE, data.size.y), kept._above, data.id, data.shallows))
+	kept.meadow_image = Meadow.blank(Vector2i(kept._across, ring_rows))
+	slices.add_each("kept_meadow", ring_slices, func(i: int) -> void: kept._meadow_rows(i * ROWS_A_SLICE - kept._ring))
+	slices.add("kept_meadow_ease", func() -> void:
+		Meadow.tread_camps(kept.meadow_image, data.id, kept._ring)
+		Meadow.ease_out(kept.meadow_image))
+	slices.add_each("kept_meadow_trails", Meadow.TRAILS.get(data.id, []).size(), func(i: int) -> void: Meadow.wear(kept.meadow_image, data.id, i, kept._ring))
+	slices.add("kept_meadow_map", func() -> void: kept.meadow_map = ImageTexture.create_from_image(kept.meadow_image))
 	slices.add_each("kept_detail", cell_slices, func(i: int) -> void: kept._detail_rows(i * ROWS_A_SLICE))
 	# The country roads' ends and turns (PIX-404): the village's streets, and
 	# a road the pack's stone paves (GroundLayer._plan_streets), keep their
@@ -360,6 +371,16 @@ func _detail_rows(from: int) -> void:
 			var kind := Scatter.detail(_look, cell, _data.regions.get(cell, ""))
 			if kind != "":
 				details[cell] = GroundDetail.coords(kind, Scatter.detail_variant(_look, cell))
+
+
+## What each cell of the ring does to the grass round it (Meadow.PUSH), rows
+## [from, from + ROWS_A_SLICE) (from -_ring).
+func _meadow_rows(from: int) -> void:
+	for y in range(from, mini(from + ROWS_A_SLICE, _data.size.y + _ring)):
+		for x in range(-_ring, _data.size.x + _ring):
+			var push: Array = Meadow.PUSH.get(_tiles[_index(Vector2i(x, y))], [])
+			if not push.is_empty():
+				meadow_image.set_pixel(x + _ring, y + _ring, Meadow.ink(push))
 
 
 ## Each cell's tile and ground terrain (PunyTerrain.ground_at), rows
@@ -711,6 +732,17 @@ func lay_block(ground_layer: TileMapLayer, rim_layer: TileMapLayer, crown_layer:
 				PunyTerrain.place(rim_layer, Vector2i(x, y), rims[at])
 			if crowns[at] >= 0:
 				PunyTerrain.place(crown_layer, Vector2i(x, y), crowns[at])
+
+
+## Has `material` (region_tint) draw the meadow's grass (Meadow), or with
+## `ground` off give what grows in it its green.
+func grow_meadow(material: ShaderMaterial, ground := true) -> void:
+	material.set_shader_parameter("meadow_life", true)
+	material.set_shader_parameter("meadow_ground", ground)
+	material.set_shader_parameter("meadow_noise", Meadow.noise())
+	material.set_shader_parameter("meadow_map", meadow_map)
+	material.set_shader_parameter("meadow_origin", -Vector2.ONE * _ring * MapView.TILE)
+	material.set_shader_parameter("meadow_pixels", Vector2(meadow_map.get_size()) / Meadow.FINE * MapView.TILE)
 
 
 ## The dual grid's corners as a rect.

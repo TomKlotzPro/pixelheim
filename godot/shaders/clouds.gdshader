@@ -1,10 +1,14 @@
 shader_type canvas_item;
+render_mode blend_mul;
 // Cloud shadows drifting over the open land by day (PIX-223): a seamless
 // noise laid on the world (not the screen, so the shadows stay on the ground
 // as the camera moves), drifting on the world's clock. Each art pixel is
-// shaded whole, and a shadow's soft rim is dithered in 2px blocks like the
-// regions' edges: retro, never a smudge. LightRig passes the view and the
-// shadows' `depth`, none indoors, underground or at night.
+// shaded whole, in two flat tones with an edge of whole pixels, as the art
+// is drawn: a rim, then the shadow. Faded over a cell and dithered they
+// lay on the grass as grey smudges. What lies under is multiplied by the
+// sky's own blue, so the grass in shade is cooler, never greyer. LightRig
+// passes the view and the shadows' `depth`, none indoors, underground or
+// at night.
 
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
@@ -17,27 +21,18 @@ uniform vec2 view_size = vec2(320.0, 180.0);
 // which way they drift (pixels per second of the world's clock).
 uniform float scale = 760.0;
 uniform vec2 drift = vec2(7.0, 2.5);
-// The shadow's colour and how dark it is at its heart; the noise level it
-// starts at and is full at.
-uniform vec3 shade = vec3(0.08, 0.1, 0.22);
-uniform float depth = 0.2;
-uniform float edge_from = 0.57;
-uniform float edge_to = 0.7;
-
-const float BAYER[16] = float[16](
-	0.0, 8.0, 2.0, 10.0,
-	12.0, 4.0, 14.0, 6.0,
-	3.0, 11.0, 1.0, 9.0,
-	15.0, 7.0, 13.0, 5.0
-);
+// What the land under a shadow is multiplied by at its full `depth`, and the
+// noise's level where its rim begins and where the shadow does.
+uniform vec3 shade = vec3(0.8, 0.88, 0.99);
+uniform float depth = 1.0;
+uniform float rim_from = 0.61;
+uniform float full_from = 0.635;
 
 void fragment() {
-	vec2 px = floor(view_origin + UV * view_size);
-	float cover = texture(clouds, (px - drift * world_time) / scale).r;
-	float shadow = smoothstep(edge_from, edge_to, cover);
-	// The rim in four steps, dithered between them.
-	ivec2 block = ivec2(floor(px / 2.0)) & ivec2(3);
-	float threshold = (BAYER[block.y * 4 + block.x] + 0.5) / 16.0;
-	float stepped = floor(shadow * 4.0 + threshold) / 4.0;
-	COLOR = vec4(to_canvas(shade), veil(stepped * depth));
+	// The drift in whole pixels: the shadow steps over the art, its edge
+	// never crawling between two pixels of it.
+	vec2 px = floor(view_origin + UV * view_size) - floor(drift * world_time);
+	float cover = texture(clouds, px / scale).r;
+	float shadow = cover > full_from ? 1.0 : (cover > rim_from ? 0.5 : 0.0);
+	COLOR = vec4(to_canvas(mix(vec3(1.0), shade, shadow * depth)), 1.0);
 }

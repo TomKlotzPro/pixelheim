@@ -11,8 +11,9 @@ render_mode unshaded;
 // fragment shader asks of each art pixel, at its middle, whether the
 // footprint passes over it on its way, so the edges are whole art pixels
 // at any zoom. A blob (`walls` off: a tree, a bush, a lamp's foot) is an
-// oval, crisp at the foot and softer as it reaches away, its rim soft;
-// a wall (a house) is its footprint, its edge half a shade for a pixel.
+// oval with a crown's ragged edge, in two flat tones: whole, then half a
+// shade round its rim, wider as it reaches away. A wall (a house) is its
+// footprint, its edge half a shade for a pixel.
 // It writes coverage, not a colour, so it reads the same on the browser's
 // canvas and the app's linear one.
 
@@ -24,10 +25,12 @@ uniform bool walls = false;
 // A footprint's depth and its caster's height share the UV's y (PACK in
 // ShadowsLayer).
 const float PACK = 1024.0;
-// The oval's soft rim, a share of its radius: at the foot, and at the far
-// end of its cast.
-const float RIM_NEAR = 0.25;
-const float RIM_FAR = 0.6;
+// The oval's half-shaded rim, a share of its radius: at the foot, and at the
+// far end of its cast; and how far leaves break its edge, LEAF pixels each.
+const float RIM_NEAR = 0.2;
+const float RIM_FAR = 0.45;
+const float RAGGED = 0.34;
+const float LEAF = 3.0;
 
 // The footprint's middle in the canvas, its half size and where the sun
 // carries it, the same over the whole shadow; and where the pixel lies.
@@ -76,11 +79,26 @@ bool swept(vec2 p, vec2 h, vec2 c) {
 	return low <= high;
 }
 
+float hash(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
+}
+
+// Smooth noise over that hash, 0..1.
+float leaves(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = p - i;
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
 void fragment() {
 	vec2 pixel = floor(canvas_px);
 	vec2 p = pixel + 0.5 - middle;
-	// Coverage, soft at the rim (Tom, 2026-11-18: a dithered rim read as a
-	// checkerboard on long shadows); scenery_shade darkens by it.
+	// Coverage in whole pixels of two tones, never dithered (Tom,
+	// 2026-11-18: a dithered rim read as a checkerboard on long shadows) nor
+	// faded (a smudge beside the art); scenery_shade darkens by it.
 	float cover;
 	if (walls) {
 		cover = swept(p, half_size - 1.0, cast) ? 1.0 : (swept(p, half_size, cast) ? 0.5 : 0.0);
@@ -91,9 +109,9 @@ void fragment() {
 		vec2 q = p / r;
 		vec2 v = cast / r;
 		float t = clamp(dot(q, v) / max(dot(v, v), 0.0001), 0.0, 1.0);
-		float d = length(q - t * v);
-		float rim = mix(RIM_NEAR, RIM_FAR, t);
-		cover = 1.0 - smoothstep(1.0 - rim, 1.0, d);
+		// Each caster's leaves its own, still while its shadow turns.
+		float d = length(q - t * v) + (leaves((p + middle) / LEAF) - 0.5) * RAGGED;
+		cover = d < 1.0 - mix(RIM_NEAR, RIM_FAR, t) ? 1.0 : (d < 1.0 ? 0.5 : 0.0);
 	}
 	COLOR = vec4(1.0, 1.0, 1.0, cover);
 }

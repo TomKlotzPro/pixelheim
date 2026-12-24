@@ -271,6 +271,7 @@ float fen_depth(vec2 at) {
 }
 
 #include "res://shaders/open_ground.gdshaderinc"
+#include "res://shaders/meadow.gdshaderinc"
 #include "res://shaders/frozen.gdshaderinc"
 #include "res://shaders/road_shape.gdshaderinc"
 #include "res://shaders/sand_shape.gdshaderinc"
@@ -500,9 +501,14 @@ void fragment() {
 		&& (tinted(tint.rgb, ASH_TINT) || (tinted(tint.rgb, BURNT_ROCK) && is_grass(base.rgb)));
 	// Open ground (PIX-305): the grass's patches, before the tone takes it.
 	bool grass = ground_life && !water && !ashen && is_grass(base.rgb);
-	int level = grass ? patch_level(floor(world_pos)) : 0;
+	// The open country's own green, where no region tones it (meadow.gdshaderinc).
+	bool meadow = meadow_life && !water && is_grass(base.rgb) && kind != KIND_TONE && kind != KIND_MIRE;
+	int level = grass && !meadow ? patch_level(floor(world_pos)) : 0;
 	bool puddle = grass && kind == KIND_MIRE && puddled(floor(world_pos));
-	if (grass) {
+	if (meadow) {
+		// Shade's nine tiles of plain grass lead his sheet, padded a pixel.
+		base.rgb = meadow_at(base.rgb, floor(world_pos), all(lessThan(UV / TEXTURE_PIXEL_SIZE, vec2(54.0))));
+	} else if (grass) {
 		base.rgb = ground_patches(base.rgb, level);
 	}
 	bool toned = kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && is_dirt(base.rgb));
@@ -528,7 +534,7 @@ void fragment() {
 	}
 	if (puddle) {
 		base.rgb = puddle_color(floor(world_pos));
-	} else if (grass) {
+	} else if (grass && !meadow) {
 		bool snow = toned && tinted(tint.rgb, SNOW_TINT);
 		base.rgb = ground_after(base.rgb, floor(world_pos), level, snow, kind == KIND_MIRE);
 	} else if (ashen) {

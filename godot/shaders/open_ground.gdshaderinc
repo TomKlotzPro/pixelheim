@@ -61,6 +61,7 @@ const float SHEEN = 0.07;
 const float RIPPLE_CELLS = 5.0;
 const float RIPPLE_SPEED = 1.8;
 const float RIPPLE_CREST = 0.6;
+const float RIPPLE_FRAY = 13.0;
 const float GUST_FROM = 0.15;
 
 // The Ash (PIX-308): its dirt, and the grassy top of the rock that burns
@@ -220,16 +221,18 @@ float gust_at(vec2 plane) {
 }
 
 // Whether a ripple's crest lies over an art pixel of long grass now: the
-// ripples run with the gusts (from the west, a little north), and their
-// crests are dithered thin where the gust is weak.
+// ripples run with the gusts (from the west, a little north), whole pixels
+// lit, each pair of rows a few pixels ahead of the next or behind it, as
+// blades bend: a dithered crest read as a checker over the grass.
 bool rippled(vec2 px) {
 	float gust = gust_at(px);
 	if (gust < GUST_FROM) {
 		return false;
 	}
-	float along = (px.x * 0.92 + px.y * 0.38) / (CELL * RIPPLE_CELLS);
+	float ahead = floor(ground_hash(vec2(floor(px.y / 2.0), 3.7)) * RIPPLE_FRAY);
+	float along = ((px.x + ahead) * 0.92 + px.y * 0.38) / (CELL * RIPPLE_CELLS);
 	float crest = 0.5 + 0.5 * sin(6.2832 * (along - world_time * RIPPLE_SPEED / RIPPLE_CELLS));
-	return crest * gust > RIPPLE_CREST * (0.6 + 0.8 * art_dither(px + 2.0));
+	return crest * gust > RIPPLE_CREST;
 }
 
 // After the tone: snow's drifts and shadows, the mire's murk and sedge, and

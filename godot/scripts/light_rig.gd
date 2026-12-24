@@ -78,8 +78,9 @@ var wind := 1.0
 ## How hard a thunderstorm blows over the open air here, 0..1 (PIX-491,
 ## the Storm node's): the sky darker, the wind harder.
 var gale := 0.0
-## How dark a cloud's shadow is at its heart, in full day.
-const CLOUD_SHADE := 0.17
+## How much of its shade (shaders/clouds.gdshader) a cloud's shadow casts in
+## full day.
+const CLOUD_SHADE := 0.85
 ## Where the lantern the hero carries burns, from their feet: at their feet
 ## since it casts shadows (PIX-490; it was 6 pixels up, at the chest), as
 ## the hero's body keeps their feet out of every wall, and a light inside a
