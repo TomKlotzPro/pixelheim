@@ -517,6 +517,34 @@ func test_a_blow_that_misses_leaves_an_opening_and_one_that_lands_presses_on() -
 		foe.free()
 
 
+## A fan's bolts land after the foe is spent: one that hurts ends the opening.
+func test_a_bolt_that_lands_cuts_the_opening_short() -> void:
+	for lands: bool in [false, true]:
+		var foe: Enemy = _named("cinderjaw")
+		assert_true(_tell(foe, _quick(Hunts.named("cinderjaw")["move"]).merged({"spent": 5.0}, true)))
+		if not lands:
+			_world.player.position = HERO + Vector2(0, 160)
+		await wait_seconds(STRUCK_BY)
+		assert_eq(foe.state == EnemyState.CAST, not lands, "lands: %s" % lands)
+		assert_eq((_world.player as StubHero).hits > 0, lands)
+		_world.player.position = HERO
+		foe.free()
+
+
+## A pad's stick, held to walk in, moves all through it: only a press passes it.
+func test_a_held_stick_does_not_pass_an_entrance() -> void:
+	var entrance: BossEntrance = autofree(BossEntrance.new())
+	entrance._began = -BossEntrance.GRACE
+	var stick := InputEventJoypadMotion.new()
+	stick.axis = JOY_AXIS_LEFT_Y
+	stick.axis_value = -1.0
+	assert_true(stick.is_pressed())
+	assert_ne(entrance._command(stick), entrance.close)
+	var button := InputEventJoypadButton.new()
+	button.pressed = true
+	assert_eq(entrance._command(button), entrance.close)
+
+
 func test_every_named_foe_has_an_entrance_of_its_own() -> void:
 	var seen := {}
 	for named_id in Bestiary.named_foes():

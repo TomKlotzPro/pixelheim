@@ -44,7 +44,8 @@ static func boot(flags: HarnessFlags, state: Node) -> void:
 	# same dice), all as the run before; unseeded, a flow whose loot rolled
 	# another way read differently on every run. With GameClock and the
 	# stepped frames (tools/flows.sh), a flow is the same run each time.
-	seed(GameState.HARNESS_SEED)
+	# `--dice N` throws others: a balance pass measures a fight over several.
+	seed(GameState.HARNESS_SEED + int(flags.value("--dice", "0")))
 	state.settings.load_file()
 	# `--lang xx` picks the run's language (PIX-195).
 	Text.apply(flags.value("--lang", state.settings.language))

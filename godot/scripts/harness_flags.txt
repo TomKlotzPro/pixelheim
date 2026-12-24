@@ -15,6 +15,7 @@
 --batch | <file> | the flows in that file (name|harness arguments, a line each) one after another in this one Godot, each from a boot's state, each after a BATCH line with its name: tools/flows.sh --quiet runs the look-only ones so, a boot for several (PIX-360)
 play |  | a session tools/play.py drives on the web build, a command at a time, the page giving the engine no frames between commands (PlayBridge, PIX-423); with --screenshot its presets and steps start it, then no report, shot or quit
 touch |  | the phone's canvas: the screen's own shape, not letterboxed (PIX-162)
+--dice | <n> | the n-th other throw of the run's dice (0: every flow's): a fight measured over several, as one run's luck hides a foe that falls half the time
 --lang | <xx> | the game in that language for the run (PIX-195)
 --pseudo |  | every string a third longer and accented: where a longer language would overflow (PIX-195)
 --slot | <n> | play save slot n, not a throwaway hero (it WRITES the slot)

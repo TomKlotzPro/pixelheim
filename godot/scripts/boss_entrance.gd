@@ -119,8 +119,11 @@ func _wants_tap_bar() -> bool:
 	return false
 
 
-## Any key, button or tap.
+## Any key, button or tap. A stick is swallowed: walking in with it held, it
+## reports pressed each time it moves.
 func _command(event: InputEvent) -> Callable:
+	if event is InputEventJoypadMotion:
+		return func() -> void: pass
 	if not event.is_pressed() or event.is_echo():
 		return Callable()
 	return close if GameClock.seconds() - _began >= GRACE else func() -> void: pass
