@@ -139,11 +139,3 @@ static func band_beside(from: Vector2, toward: Vector2, length: float, width: fl
 	for i in shape.size():
 		shape[i] += across * shift
 	return shape
-
-
-## Whether the hero stands in a struck shape; a roll begun at the last
-## instant out of it counts for them (Player.judge_roll), once an `attack`.
-static func catches(world: World, shape: PackedVector2Array, attack := []) -> bool:
-	var player: Player = world.player
-	player.judge_roll(func(spot: Vector2) -> bool: return Geometry2D.is_point_in_polygon(spot, shape), attack)
-	return not player.dead and Geometry2D.is_point_in_polygon(player.global_position, shape)

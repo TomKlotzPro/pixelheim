@@ -104,15 +104,14 @@ func _physics_process(delta: float) -> void:
 	var step := heading * speed * delta
 	position += step
 	flown += step.length()
-	var player: Player = world.player
-	# A roll out of its way at the last instant (PIX-693).
-	player.judge_roll(_strikes, [get_instance_id()])
-	if not player.dead and _strikes(player.global_position):
-		var damage := roundi(Bestiary.monster_attack_damage(caster, GameState.hero, GameState.pack, GameState.roll) * power)
-		var before: int = GameState.hero.hp
-		player.take_hit(damage, position, caster.get("inflicts"))
+	# A roll out of its way at the last instant is judged there (PIX-693).
+	var struck := Fought.caught(world, _strikes, [get_instance_id()])
+	if not struck.is_empty():
+		var took := 0
+		for who in struck:
+			took += Fought.hurt(world, who, caster, power, position, caster.get("inflicts"))
 		# Dodged or warded, take_hit has its own sound: the strike only lands.
-		if GameState.hero.hp < before:
+		if took > 0:
 			var fire := look == "flame"
 			Sound.play("firebolt_hit" if fire else "hit_arrow")
 		queue_free()

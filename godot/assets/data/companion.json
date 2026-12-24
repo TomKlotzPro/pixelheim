@@ -1,0 +1,58 @@
+{
+  "about": "Bram's chapter beside the hero (Company, scripts/state/company.gd): what he says as he joins and leaves, and his lines on the way, each said once, in the order they are tried. A line's `when` is matched against what is so now (CompanionTalk.now): every key must hold.",
+  "chapter": 3,
+  "npc": "villager_bram",
+  "ends": "seam_warden",
+  "sceneId": "bram_home",
+  "offer": {
+    "lines": [
+      "Blackiron, is it? Maren told my wall. I happened to be leaning on it.",
+      "The shafts up there hum, they say. That's cheese, that is. I want to hear it where it lives, before I'm old. And somebody ought to walk behind you."
+    ],
+    "again": ["Still off to Blackiron on your own? The wall says I can be spared."],
+    "yes": "Come along",
+    "no": "I'll go alone",
+    "yesLine": "Right. You go on ahead, I'll tell the wall. I'll be behind you by the first bend.",
+    "noLine": "Good. I mean, shame. I'll mind the wall. If you change your mind, I'm here. I'm always here."
+  },
+  "home": {
+    "lines": ["I've had a word with the wall. It's coping. Out of the gate, then, and I'm behind you?"],
+    "yes": "Let's go",
+    "no": "Stay home this time",
+    "yesLine": "After you. No, really. After you.",
+    "noLine": "Then I'll mind the wall. Shout if you need somebody hit with a cheese."
+  },
+  "goodbye": {
+    "lines": [
+      "Did you hear it, down there? The whole shaft, humming. That's not the wind. That's a cellar. I could die happy. Not today, mind, I've a wall to see to.",
+      "It's been standing up on its own for days. It'll be getting ideas.",
+      "I've put up a bit of rail by the road at Blackiron, for whoever comes after us. Elbow height. You've come all this way and never leaned on a thing. Try it. For me."
+    ]
+  },
+  "mark": {
+    "mapId": "blackiron", "x": 49, "y": 31,
+    "line": "A rail by the road, at elbow height. Carved on it: BRAM LEANED HERE. You lean a while. He has a point."
+  },
+  "says": [
+    {"id": "up", "when": {"rose": true, "helped": false}, "line": "I wasn't down. I was leaning on the ground."},
+    {"id": "helped", "when": {"helped": true}, "line": "First the beam, now the floor. I'm running out of things for you to pull me off."},
+    {"id": "together", "when": {"together": true}, "line": "Did you see that? You did the clever part. I did the cheese part."},
+    {"id": "back", "when": {"fell": true}, "line": "They told me you were dead. I said, give it a minute."},
+    {"id": "wolf", "when": {"foe": "wolf"}, "line": "That's the one who had my cheese off that cart. Or his cousin. I hit him to be safe."},
+    {"id": "goblin", "when": {"foe": "goblin"}, "line": "He said something about my trousers. I don't speak goblin, but you can tell."},
+    {"id": "bones", "when": {"foe": "skeleton"}, "line": "Nothing on him at all. That's what comes of skipping breakfast."},
+    {"id": "golem", "when": {"foe": "golem"}, "line": "I hit a rock with a cheese, and the rock lost. I'm telling everyone."},
+    {"id": "named", "when": {"named": true}, "line": "That one had a name. I feel a bit bad about it. ...No, it's gone."},
+    {"id": "blackseam", "when": {"map": "shafts_blackseam"}, "line": "Something's breathing down there, and it's not us. You go first. I'll hold up the back."},
+    {"id": "gallery", "when": {"map": "shafts_gallery"}, "line": "They keep a canary down here. In the dark. And folk say I'm odd."},
+    {"id": "shafts", "when": {"map": "shafts"}, "line": "Listen. That hum! ...No. That was my stomach."},
+    {"id": "blackiron", "when": {"map": "blackiron"}, "line": "Everything's black here. The iron, the walls, the soup. I'd skip the soup."},
+    {"id": "ash", "when": {"region": "ash"}, "line": "I had a barn out this way. And cows. ...Walk on, I'll catch you up."},
+    {"id": "road", "when": {"map": "overworld"}, "line": "So this is outside. There's a lot of it. And nobody's put a rail round it."},
+    {"id": "night", "when": {"night": true}, "line": "It's darker than at home. At home I know what I'm walking into."},
+    {"id": "rain", "when": {"rain": true}, "line": "Rain. The cheese goes under the cloak. I'll dry."},
+    {"id": "dodge", "when": {"slipped": true}, "line": "You're allowed to step out of the way? Nobody said."},
+    {"id": "potion", "when": {"drank": true}, "line": "One of Vex's? I'd have the cheese. Same thing, but you can chew it."},
+    {"id": "lean", "when": {"idle": true}, "line": "Are we leaning? We're leaning. Elbow a bit lower. There. You're a natural."}
+  ]
+}

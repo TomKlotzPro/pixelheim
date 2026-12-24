@@ -62,7 +62,7 @@ const SHAPE := {
 	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING},
 	"gear": [{"+uid": TYPE_STRING, "+itemId": TYPE_STRING, "bonus": NUMBER, "deep": NUMBER, "deepBonus": NUMBER, "quirk": TYPE_STRING}],
 	"house": {"owned": TYPE_BOOL, "storage": TYPE_DICTIONARY, "improvements": COUNTS, "unseen": TEXTS}, "properties": TEXTS, "townTier": NUMBER, "settlers": TEXTS, "projects": TEXTS,
-	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "storySeen": TEXTS, "prologue": NUMBER, "prologueDoused": [NUMBER],
+	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
 	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER},
 	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER, "chosenOn": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
 	"met": TYPE_DICTIONARY, "tricks": TEXTS, "worldSteps": NUMBER,
@@ -175,6 +175,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 
 	var story := {}
 	_put(story, "seen", state.get("storySeen"))
+	_put(story, "companion", state.get("companion"))
 	_put(story, "prologue", state.get("prologue"))
 	_put(story, "doused", state.get("prologueDoused"))
 	# The Night of Bells while it runs (PIX-302 step 4): its beat, the
@@ -304,6 +305,7 @@ static func from_file(raw: Variant) -> Dictionary:
 
 	var story := _section(doc, "story")
 	_put(state, "storySeen", story.get("seen"))
+	_put(state, "companion", story.get("companion"))
 	_put(state, "prologue", story.get("prologue"))
 	_put(state, "prologueDoused", story.get("doused"))
 	_put(state, "bells", story.get("night") if story.get("night") is Dictionary else null)

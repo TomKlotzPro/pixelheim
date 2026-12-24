@@ -72,6 +72,8 @@ var _place_regions := false
 ## The boss slayer's edge while it lasts (PIX-232): a small plate at the top
 ## left, its time running down.
 var edge_plate: PanelContainer
+## The companion's name and health while he walks with the hero.
+var companion_plate: CompanionPlate
 ## Where the hero is headed (Bearing, PIX-239): the line above the dock, the
 ## map's goal and the arrow at the view's edge read it; looked at again
 ## twice a second.
@@ -593,6 +595,21 @@ func update_edge() -> void:
 	edge_plate.reset_size()
 
 
+## The companion's name and health, small at the top left, under the boss
+## slayer's edge while that shows; gone with him.
+func update_companion() -> void:
+	if world.companion == null or root == null:
+		if companion_plate != null:
+			companion_plate.queue_free()
+			companion_plate = null
+		return
+	if companion_plate == null:
+		companion_plate = CompanionPlate.new()
+		root.add_child(companion_plate)
+	companion_plate.position = Vector2(24, 16 if edge_plate == null else edge_plate.position.y + edge_plate.size.y + 6)
+	companion_plate.show_of(world.companion)
+
+
 ## The boards on the square, explained the first time the hero walks up.
 func hint_boards() -> void:
 	if world.map.id != "town" or GameState.progression.prologue != Prologue.DONE:
@@ -779,7 +796,7 @@ func shown() -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	if root == null or not root.visible:
 		return out
-	for piece: Control in [dock.plate, clock_plate, quill]:
+	for piece: Control in [dock.plate, clock_plate, quill, companion_plate]:
 		if piece != null and (piece == quill or piece.is_visible_in_tree()):
 			out.append(Rect2(piece.get_global_rect().position + root.offset, piece.size))
 	return out

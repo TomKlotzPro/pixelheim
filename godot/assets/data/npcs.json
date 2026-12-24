@@ -152,7 +152,8 @@
         "project": "Have you seen {project}? I supervised. From against a wall, mostly. It's a very good angle."
       },
       "linesWhen": [
-        {"when": {"kind": "questDone", "questId": "odile_letters"}, "lines": ["I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend.", "Me? Climb the mountain? Somebody has to lean on things round here."]}
+        {"when": {"kind": "questDone", "questId": "odile_letters"}, "lines": ["I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend.", "Me? Climb the mountain? Somebody has to lean on things round here."]},
+        {"when": {"kind": "seen", "sceneId": "bram_home"}, "lines": ["I've been to Blackiron and back. The wall pretended it hadn't noticed."]}
       ],
       "minTownTier": 0,
       "prologue": {

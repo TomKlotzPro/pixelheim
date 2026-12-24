@@ -12172,6 +12172,150 @@ msgstr "la clairière close de murs au cœur des Bois-Profonds"
 msgid "the west bank of the Mirefen"
 msgstr "la rive ouest des Marais de Fange"
 
+#: assets/data/companion.json
+msgid "A rail by the road, at elbow height. Carved on it: BRAM LEANED HERE. You lean a while. He has a point."
+msgstr "Une barrière au bord de la route, à hauteur de coude. Gravé dessus : BRAM S'EST ACCOUDÉ ICI. Vous vous y accoudez un moment. Il n'a pas tort."
+
+#: assets/data/companion.json
+msgid "After you. No, really. After you."
+msgstr "Après vous. Si, si. Après vous."
+
+#: assets/data/companion.json
+msgid "Are we leaning? We're leaning. Elbow a bit lower. There. You're a natural."
+msgstr "On s'accoude ? Ah, on s'accoude. Le coude plus bas. Voilà. Vous avez ça dans le sang."
+
+#: assets/data/companion.json
+msgid "Blackiron, is it? Maren told my wall. I happened to be leaning on it."
+msgstr "Fernoir, alors ? Maren l'a dit à mon mur. Il se trouve que j'étais appuyé dessus."
+
+#: assets/data/companion.json
+msgid "Come along"
+msgstr "Venez avec moi"
+
+#: assets/data/companion.json
+msgid "Did you hear it, down there? The whole shaft, humming. That's not the wind. That's a cellar. I could die happy. Not today, mind, I've a wall to see to."
+msgstr "Vous avez entendu, en bas ? Tout le puits qui bourdonne. Ce n'est pas le vent, ça, c'est une cave. Je pourrais mourir heureux. Enfin, pas aujourd'hui : j'ai un mur."
+
+#: assets/data/companion.json
+msgid "Did you see that? You did the clever part. I did the cheese part."
+msgstr "Vous avez vu ça ? Vous, la finesse. Moi, le fromage."
+
+#: assets/data/companion.json
+msgid "Everything's black here. The iron, the walls, the soup. I'd skip the soup."
+msgstr "Tout est noir, ici. Le fer, les murs, la soupe. Surtout la soupe."
+
+#: assets/data/companion.json
+msgid "First the beam, now the floor. I'm running out of things for you to pull me off."
+msgstr "La poutre, et maintenant le sol. Vous passez votre vie à me ramasser."
+
+#: assets/data/companion.json
+msgid "Good. I mean, shame. I'll mind the wall. If you change your mind, I'm here. I'm always here."
+msgstr "Tant mieux. Enfin, dommage. Je garde le mur. Si vous changez d'avis, je suis là. Je suis toujours là."
+
+#: assets/data/companion.json
+msgid "He said something about my trousers. I don't speak goblin, but you can tell."
+msgstr "Il a dit du mal de ma culotte. Je ne parle pas gobelin, mais ça s'entend."
+
+#: assets/data/companion.json
+msgid "I had a barn out this way. And cows. ...Walk on, I'll catch you up."
+msgstr "J'avais une grange, par là. Et des vaches. …Avancez, je vous rattrape."
+
+#: assets/data/companion.json
+msgid "I hit a rock with a cheese, and the rock lost. I'm telling everyone."
+msgstr "J'ai tapé un caillou avec un fromage, et c'est le caillou qui a cédé. Ça, je vais le raconter."
+
+#: assets/data/companion.json
+msgid "I wasn't down. I was leaning on the ground."
+msgstr "Je n'étais pas tombé. Je m'accoudais par terre."
+
+#: assets/data/companion.json
+msgid "I'll go alone"
+msgstr "J'y vais sans vous"
+
+#: assets/data/companion.json
+msgid "I've had a word with the wall. It's coping. Out of the gate, then, and I'm behind you?"
+msgstr "J'ai parlé au mur. Il tient le coup. Vous passez la porte, et moi derrière ?"
+
+#: assets/data/companion.json
+msgid "I've put up a bit of rail by the road at Blackiron, for whoever comes after us. Elbow height. You've come all this way and never leaned on a thing. Try it. For me."
+msgstr "J'ai laissé un bout de barrière au bord de la route, à Fernoir, pour les suivants. À hauteur de coude. Vous avez fait tout ce chemin sans vous accouder une seule fois. Essayez. Pour moi."
+
+#: assets/data/companion.json
+msgid "It's been standing up on its own for days. It'll be getting ideas."
+msgstr "Voilà des jours qu'il tient debout sans moi. Il va finir par prendre de mauvaises habitudes."
+
+#: assets/data/companion.json
+msgid "It's darker than at home. At home I know what I'm walking into."
+msgstr "Il fait plus noir qu'à la maison. Chez moi, au moins, je connais les meubles."
+
+#: assets/data/companion.json
+msgid "Let's go"
+msgstr "Allons-y"
+
+#: assets/data/companion.json
+msgid "Listen. That hum! ...No. That was my stomach."
+msgstr "Écoutez ! Ce bourdonnement… Non. C'est mon ventre."
+
+#: assets/data/companion.json
+msgid "Nothing on him at all. That's what comes of skipping breakfast."
+msgstr "Rien que des os. Voilà où ça mène, de sauter le petit-déjeuner."
+
+#: assets/data/companion.json
+msgid "One of Vex's? I'd have the cheese. Same thing, but you can chew it."
+msgstr "C'est du Vex, ça ? Prenez donc du fromage. Ça remet d'aplomb, et ça se mâche."
+
+#: assets/data/companion.json
+msgid "Rain. The cheese goes under the cloak. I'll dry."
+msgstr "Il pleut. Le fromage au sec d'abord. Moi, je sèche tout seul."
+
+#: assets/data/companion.json
+msgid "Right. You go on ahead, I'll tell the wall. I'll be behind you by the first bend."
+msgstr "Bon. Partez devant, je préviens le mur. Je vous rattrape avant le premier virage."
+
+#: assets/data/companion.json
+msgid "So this is outside. There's a lot of it. And nobody's put a rail round it."
+msgstr "C'est donc ça, le dehors. C'est grand. Et pas une barrière pour s'accouder."
+
+#: assets/data/companion.json
+msgid "Something's breathing down there, and it's not us. You go first. I'll hold up the back."
+msgstr "Ça respire fort, là-dedans, et ce n'est pas nous. Passez devant. Moi, je tiens l'arrière. Tenir, c'est mon métier."
+
+#: assets/data/companion.json
+msgid "Stay home this time"
+msgstr "Restez ici, cette fois"
+
+#: assets/data/companion.json
+msgid "Still off to Blackiron on your own? The wall says I can be spared."
+msgstr "Vous partez toujours pour Fernoir sans personne ? Le mur dit qu'il peut se passer de moi."
+
+#: assets/data/companion.json
+msgid "That one had a name. I feel a bit bad about it. ...No, it's gone."
+msgstr "Il avait un nom, celui-là. Ça me fait quelque chose. …Voilà, c'est passé."
+
+#: assets/data/companion.json
+msgid "That's the one who had my cheese off that cart. Or his cousin. I hit him to be safe."
+msgstr "C'était lui, le voleur de meule ! Ou son cousin. Dans le doute, j'ai tapé."
+
+#: assets/data/companion.json
+msgid "The shafts up there hum, they say. That's cheese, that is. I want to hear it where it lives, before I'm old. And somebody ought to walk behind you."
+msgstr "Il paraît que les puits bourdonnent, là-haut. Ça, c'est du fromage. J'aimerais l'entendre chez lui avant d'être vieux. Et puis, il faut bien que quelqu'un marche derrière vous."
+
+#: assets/data/companion.json
+msgid "Then I'll mind the wall. Shout if you need somebody hit with a cheese."
+msgstr "Alors je garde le mur. Criez si quelqu'un mérite un coup de fromage."
+
+#: assets/data/companion.json
+msgid "They keep a canary down here. In the dark. And folk say I'm odd."
+msgstr "Ils gardent un canari, ici. Dans le noir. Et c'est moi qu'on trouve bizarre."
+
+#: assets/data/companion.json
+msgid "They told me you were dead. I said, give it a minute."
+msgstr "On m'a annoncé votre mort. J'ai dit : attendez deux minutes."
+
+#: assets/data/companion.json
+msgid "You're allowed to step out of the way? Nobody said."
+msgstr "Ah, on a le droit d'esquiver ? Personne ne m'avait prévenu."
+
 #: assets/data/depths.json
 msgid "A door of black iron in the rock under the summit, warm to the touch. Somewhere behind it, something very large is grumbling about corners."
 msgstr "Une porte de fer noir dans la roche, sous le sommet, tiède au toucher. Quelque part derrière, quelque chose de très grand ronchonne à propos des coins."
@@ -13475,6 +13619,10 @@ msgstr "Je suis pas couché, je monte la garde. Si l'oie arrive la nuit, faut bi
 #: assets/data/npcs.json
 msgid "I'm the caravan's herbalist. Up here that mostly means rubbing snow on frostbite."
 msgstr "Je suis l'herboriste de la caravane. Ici, ça consiste surtout à frotter de la neige sur les engelures."
+
+#: assets/data/npcs.json
+msgid "I've been to Blackiron and back. The wall pretended it hadn't noticed."
+msgstr "Je suis allé à Fernoir, et j'en suis revenu. Le mur a fait semblant de rien."
 
 #: assets/data/npcs.json
 msgid "I've seen {project}. Very solid. I'd have put in more windows. In my trade you always want more windows."
@@ -21599,6 +21747,10 @@ msgstr "Où les trouver : %s."
 #: scripts/codex_screen.gd
 msgid "tabs"
 msgstr "onglets"
+
+#: scripts/companion.gd
+msgid "Together!"
+msgstr "Ensemble !"
 
 #: scripts/controls.gd
 msgid "Attack"

@@ -19,6 +19,8 @@ var map: MapData
 var view: MapView
 var actors: Node2D
 var player: Player
+## Whoever walks and fights beside the hero now, or null (Companion.keep).
+var companion: Companion
 ## The camera (Solid Ground: its own node, CameraRig).
 var camera_rig: CameraRig
 ## What flashes and floats over the world (WorldFx).
@@ -285,6 +287,7 @@ func _process(delta: float) -> void:
 	# The boss slayer's edge (PIX-232) wears down while the world runs.
 	GameState.spoils.tick_slayer(delta)
 	hud.update_edge()
+	hud.update_companion()
 	stage.tend_escort()
 	GameState.walk(player.position.distance_to(last_player_position) / TILE)
 	last_player_position = player.position
@@ -806,6 +809,7 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 	# shows while what it is about is there).
 	if changing and Passage.does(how, Passage.ARRIVAL) and GameState.progression.prologue == Prologue.DONE and not Bestiary.spawns_on(next.id).is_empty():
 		hud.hint("dodge")
+	Companion.keep(self, Passage.does(how, Passage.PLACED))
 	respawn_check = 0.0
 	soundscape.refresh()
 	# The long loops made ready once this map is shown, one a frame, never
@@ -878,6 +882,7 @@ func _hand_over(beside: Dictionary, arrival: Vector2i) -> void:
 	foes.come_in()
 	foes.spawn_lairs(true)
 	folk.come_in(_come)
+	Companion.keep(self)
 	soundscape.refresh()
 
 

@@ -137,6 +137,13 @@ var hunting := false
 ## is nearer, the wagon or the hero, and never gives the chase up.
 var quarry: Node2D = null
 var _at_quarry := false
+## Whether it goes for the hero's companion now rather than the hero
+## (Fought.goes_for_companion), until when it keeps to the one it picked, and when each
+## of them last struck it.
+var _at_companion := false
+var _keeps_until := -100.0
+var _hero_struck := -100.0
+var _companion_struck := -100.0
 ## Where it lives: wanders around it, gives up a chase too far from it.
 var home := Vector2.ZERO
 ## What it is doing (EnemyState, PIX-501): changed by enter() alone, which
@@ -372,6 +379,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var player: CharacterBody2D = world.player
 	var to_player := player.global_position - global_position
+	var to_target := to_player
 	match state:
 		EnemyState.ALERT:
 			velocity = Vector2.ZERO
@@ -379,7 +387,10 @@ func _physics_process(delta: float) -> void:
 			if alert_left <= 0:
 				enter(EnemyState.CHASE)
 		EnemyState.CHASE:
+			_pick()
 			var aim := _aim(to_player)
+			if _at_companion:
+				to_target = aim
 			# At bay, the fight is where it stands, not a leash from home.
 			var leash := global_position if at_bay else home
 			if player.dead or (not _hunts_wagon() and gives_up(fighter, leash, global_position, player.global_position)):
@@ -425,7 +436,7 @@ func _physics_process(delta: float) -> void:
 		velocity = walk
 	if state == EnemyState.FLEE and alert_left <= 0:
 		stuck_for = stuck_for + delta if get_real_velocity().length() < FLEE_SPEED * 0.25 else 0.0
-	_measure_held(walk, to_player, delta)
+	_measure_held(walk, to_target, delta)
 	# Heading off at an angle, it holds its facing rather than flickering
 	# between two (PIX-243).
 	if velocity.length() > 1:
@@ -821,7 +832,7 @@ func _tell_bite(toward: Vector2) -> void:
 	tell.tween_property(sprite, "skew", 0.0, tell_left * 0.4)
 	Sound.play("tell")
 	if GameState.settings.clear_warnings:
-		var hero := Rect2(world.player.global_position + Foes.HERO.position, Foes.HERO.size)
+		var hero := Rect2(target().global_position + Foes.HERO.position, Foes.HERO.size)
 		_tell_mark = Telegraph.mark(world, Telegraph.band_beside(global_position, global_position + toward, bite_lands(toward), 12.0, hero), tell_left, Callable(), false)
 
 
@@ -839,10 +850,33 @@ func _draw_back() -> void:
 ## place in it too, always at its nearest (`waits_in_ring`, Packs.ring):
 ## walking straight in, it stood on the others (PIX-669).
 func in_ring() -> bool:
-	return hunting and not dying and EnemyState.fighting(state) and not boss_like and not _hunts_wagon() and shot.is_empty()
+	return hunting and not dying and EnemyState.fighting(state) and not boss_like and not _hunts_wagon() and not _at_companion and shot.is_empty()
 
 
-## Where the chase goes: the hero, or the wagon when it's the nearer.
+## Who it fights now: the hero, or the companion walking with them. Its
+## bite, its shot and its moves are all aimed at this one.
+func target() -> Node2D:
+	return world.companion if _at_companion and Fought.up(world.companion) else world.player
+
+
+## Looks again at who to fight: whoever struck it last, else the hero
+## (Fought.goes_for_companion), never in the middle of a bite, a shot or a
+## trick it has told.
+func _pick() -> void:
+	if not Fought.up(world.companion):
+		_at_companion = false
+		return
+	var now := GameClock.played()
+	if now < _keeps_until or tell_left >= 0.0 or aim_left >= 0.0 or (trick != null and trick.state != ""):
+		return
+	var on := Fought.goes_for_companion(now - _hero_struck, now - _companion_struck)
+	if on != _at_companion:
+		_at_companion = on
+		_keeps_until = now + (Fought.ON_COMPANION_SECONDS if on else Fought.ON_HERO_SECONDS)
+
+
+## Where the chase goes: who it fights, or the wagon when that is nearer
+## than the hero.
 func _aim(to_player: Vector2) -> Vector2:
 	_at_quarry = false
 	if _hunts_wagon():
@@ -850,7 +884,8 @@ func _aim(to_player: Vector2) -> Vector2:
 		if to_wagon.length() < to_player.length():
 			_at_quarry = true
 			return to_wagon
-	return to_player
+		return to_player
+	return target().global_position - global_position
 
 
 func _hunts_wagon() -> bool:
@@ -858,7 +893,8 @@ func _hunts_wagon() -> bool:
 
 
 func _bite(to_player: Vector2) -> void:
-	if not _at_quarry:
+	var bitten := target()
+	if not _at_quarry and bitten == world.player:
 		(world.player as Player).judge_roll(bites_at)
 	if to_player.length() > bite_lands(to_player):
 		if trick != null:
@@ -871,14 +907,11 @@ func _bite(to_player: Vector2) -> void:
 	if _at_quarry:
 		get_tree().create_timer(CONTACT_COOLDOWN, false).timeout.connect(func() -> void: can_bite = true)
 		return
-	var before := GameState.hero.hp
-	world.player.take_hit(
-		Bestiary.monster_attack_damage(fighter, GameState.hero, GameState.pack, GameState.roll),
-		global_position, fighter.get("inflicts"), not called
-	)
-	# Whether it drew blood is its trick's to know (PIX-489: a goblin's snatch).
+	var took := Fought.hurt(world, bitten, fighter, 1.0, global_position, fighter.get("inflicts"), not called)
+	# Whether it drew blood is its trick's to know (PIX-489: a goblin's
+	# snatch, out of the hero's purse and nobody else's).
 	if trick != null:
-		trick.bit(GameState.hero.hp < before)
+		trick.bit(took > 0 and bitten == world.player)
 	get_tree().create_timer(CONTACT_COOLDOWN, false).timeout.connect(func() -> void: can_bite = true)
 
 
@@ -1275,17 +1308,14 @@ func open_from(spot: Vector2) -> bool:
 func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := false, blow := "hit_blade", heavy := false) -> void:
 	if dying or faded:
 		return
+	_hero_struck = GameClock.played()
+	var had := int(fighter["hp"])
 	# Struck in its sleep (PIX-252): up, and its pack with it, even if the
 	# blow is its last.
 	_wake()
-	var blocked := guarding
-	if guarding:
-		damage = maxi(1, roundi(damage * float(Bestiary.elite_moves("undead")["block"])))
-	elif trick != null:
-		# Its trick may turn the blow (PIX-489: a crab's shell, from the front).
-		var whole := damage
-		damage = trick.takes(damage, from)
-		blocked = damage < whole
+	var whole := damage
+	damage = _turned(damage, from)
+	var blocked := guarding or damage < whole
 	if blocked:
 		world.fx.float_text(Text.t("blocked"), global_position + Vector2(0, -26), Color(0.7, 0.85, 1.0))
 	Sound.play("hit_blocked" if blocked else "hit_crit" if crit else blow)
@@ -1301,6 +1331,8 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	knock = (global_position - from).normalized() * knock_push(fighter, not named.is_empty()) * Juice.shove(crit or heavy, blocked)
 	knock_left = 0.0 if trick != null and trick.planted() else KNOCK_TIME
 	_lose(damage, Color(1, 0.95, 0.85), crit)
+	if world.companion != null:
+		world.companion.hero_fights(had - int(fighter["hp"]))
 	# The blow that made it stand down (PIX-255) is no killing blow.
 	var fell := dying and not stood_down
 	# A clean white flash (PIX-226), longer on the killing blow (PIX-209: a
@@ -1350,6 +1382,32 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 			_interrupt()
 	if not dying and trick != null:
 		trick.hurt()
+
+
+## What is left of a blow of `damage` from `from` past a raised guard, or a
+## trick that turns it (PIX-489: a crab's shell, from the front).
+func _turned(damage: int, from: Vector2) -> int:
+	if guarding:
+		return maxi(1, roundi(damage * float(Bestiary.elite_moves("undead")["block"])))
+	return trick.takes(damage, from) if trick != null else damage
+
+
+## The companion's blow: turned as the hero's are, the foe theirs to answer.
+## A heavy one flashes and shoves as a finisher does, a plain one takes
+## health and no more, so it never breaks up the hero's own fight.
+func take_help(damage: int, from: Vector2, heavy: bool) -> void:
+	if dying or faded or state == EnemyState.PILE:
+		return
+	_companion_struck = GameClock.played()
+	if heavy:
+		knock = (global_position - from).normalized() * knock_push(fighter, not named.is_empty()) * Juice.shove(true, false)
+		knock_left = 0.0 if trick != null and trick.planted() else KNOCK_TIME
+		Juice.flash(sprite, Juice.KILL_FLASH_SECONDS)
+		world.fx.skills.impact(self)
+		world.camera_rig.shake(2.5, 0.1, global_position - from)
+	chip(_turned(damage, from), Companion.BLOW, "cheese_thud")
+	if dying and not stood_down and boss_like:
+		world.foes.boss_fell(self)
 
 
 ## A stun that took hold breaks what it was telling (PIX-440): its bite's or

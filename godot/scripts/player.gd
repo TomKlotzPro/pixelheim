@@ -329,6 +329,8 @@ func _land(body: Enemy, struck_by: Dictionary, first: bool, share := 1.0) -> voi
 		if struck_by.get("heavy", false):
 			finishers += 1
 			world.hud.hint_learnt(String(craft.rules["hint"]))
+			if world.companion != null:
+				world.companion.call_on(body)
 	# The web's swing: scaling stat + weapon, crits, mastery, through armour (PIX-185).
 	var swing := Bestiary.hero_attack(
 		GameState.hero, GameState.pack, body.fighter,
@@ -771,6 +773,8 @@ func _slip() -> void:
 	world.fx.float_text(Text.t("Just in time!"), global_position + Vector2(0, -22), UiStyle.GOLD, true, self)
 	if GameState.settings.flashes:
 		Juice.flash(sprite, Juice.KILL_FLASH_SECONDS)
+	if world.companion != null:
+		world.companion.call_on(null)
 
 
 ## The gold rim while a counter-blow waits, a pale one while a held arrow is

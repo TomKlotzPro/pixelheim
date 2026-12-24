@@ -23,7 +23,7 @@ func _unhandled_input(_event: InputEvent) -> void:
 func _notification(what: int) -> void:
 	if what != NOTIFICATION_PREDELETE:
 		return
-	for piece: String in ["camera_rig", "fx", "messages", "soundscape", "folk", "interaction", "neighbours", "foes", "delve", "stage", "night", "hud", "lights", "atmosphere", "storm", "player"]:
+	for piece: String in ["camera_rig", "fx", "messages", "soundscape", "folk", "interaction", "neighbours", "foes", "delve", "stage", "night", "hud", "lights", "atmosphere", "storm", "companion", "player"]:
 		var node: Variant = get(piece)
 		if is_instance_valid(node) and (node as Node).get_parent() == null and not (node as Node).is_queued_for_deletion():
 			(node as Node).free()

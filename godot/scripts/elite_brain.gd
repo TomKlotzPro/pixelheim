@@ -133,7 +133,7 @@ static func act_due(named: Dictionary, share: float) -> bool:
 
 ## Uses `move` if the hero is in its reach; true when it did.
 func _try(move: Dictionary) -> bool:
-	var hero: Vector2 = world.player.global_position
+	var hero: Vector2 = enemy.target().global_position
 	var at: Vector2 = enemy.global_position
 	var tiles := at.distance_to(hero) / TILE
 	if not in_reach(move, at, hero, enemy.past(hero - at)):
@@ -331,15 +331,16 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 		Sound.play(String(move["lands"]))
 	# One blow a moment however many of its marks overlap where the hero
 	# stands (a rain's circles, a ring's).
-	if Telegraph.catches(world, struck_ground(move, shape), [enemy.get_instance_id(), _told]) and GameClock.played() != _struck_at:
-		_struck_at = GameClock.played()
-		var damage := roundi(Bestiary.monster_attack_damage(enemy.fighter, GameState.hero, GameState.pack, GameState.roll) * float(move["power"]))
-		var was: int = GameState.hero.hp
-		world.player.take_hit(damage, enemy.global_position, move.get("inflicts", enemy.fighter.get("inflicts")))
+	for who in Fought.caught(world, Fought.inside(struck_ground(move, shape)), [enemy.get_instance_id(), _told]):
+		if who == world.player:
+			if GameClock.played() == _struck_at:
+				continue
+			_struck_at = GameClock.played()
 		# A drain heals the foe by what it took (PIX-624): nothing when a roll
 		# or a ward took the blow.
-		var took: int = was - GameState.hero.hp
-		if took > 0:
+		var took := Fought.hurt(world, who, enemy.fighter, float(move["power"]), enemy.global_position, move.get("inflicts", enemy.fighter.get("inflicts")))
+		# The opening is the hero's: only a blow they took closes it.
+		if took > 0 and who == world.player:
 			_hurt = _told
 		if String(move["move"]) == "drain" and took > 0:
 			enemy.fighter["hp"] = mini(int(enemy.fighter["maxHp"]), int(enemy.fighter["hp"]) + took)

@@ -1,0 +1,32 @@
+# The companion's flows (scripts/features/companion/, Company, Companion):
+# Bram's chapter beside the hero, a line each as in flows.txt.
+# He asks at his wall once the Tidecaller is down, and either answer closes
+# the talk: he comes, or the hero goes alone and he may still be asked.
+companion-asks | --map town --at 36,29 --companion asks --keys w,e | open=dialogue_box speaker=companion companion=asks | story town
+companion-joins | --map town --at 36,29 --companion asks --keys w,e,e,e,1,e | open=none map=town companion=with | story town
+companion-alone | --map town --at 36,29 --companion asks --keys w,e,e,e,s,s,e,e | open=none companion=alone | story town
+# He is at his wall while the hero is home, falls in as they walk out, and
+# stays on their heels through a door, down into the shafts and over the line
+# between two maps.
+companion-gate | --map town --at 40,4 --companion with --walk u,u,u,u --wait 1 | map=overworld companion=with:up:100%:[01]\.\d | story travel town
+companion-home | --map overworld --at 48,40 --companion with --walk d,d,d,d --wait 1 | map=town companion=with | story travel town
+companion-stairs | --map blackiron --at 26,6 --companion with --walk u,u,u,u,u --wait 1 | map=shafts companion=with:up:100%:[01]\.\d | story travel dungeon
+companion-line | --map blackiron --at 52,30 seamless --companion with --walk r,r,r,r,r --wait 1 | map=overworld companion=with:up:100%:[01]\.\d | story travel
+# He has a word on the road, in peace.
+companion-says | --map overworld --at 70,40 --companion with --then-walk d,d,d --wait 6 | companion=with:up:100%:1\.\d bramsays=road | story field
+# He takes a fifth to a third of a fight's damage (measured: 18 to 30%),
+# a boss's included, and the finishers and last-instant rolls set up a blow
+# of the two of them.
+companion-fights | --map overworld --at 70,40 --level 7 --companion with fight kill hurt --foe greymaw --fps 30 | fought=1\d\.\ds -\d+ helped=[123]\d%:falls0,hands0,together[1-9] | combat
+companion-rolls | --map shafts_blackseam --at 24,11 --level 10 --companion with fight kill hurt --foe seam_warden --roll 0.1 --fps 30 | fought=\d+\.\ds -0 helped=[123]\d%:falls0,hands0,together[2-9] | combat dungeon
+# Nobody wins from behind him: a hero who stands there loses to the boss.
+companion-shield | --map shafts_blackseam --at 24,11 --level 10 --companion with fight hurt --foe seam_warden --fps 30 --wait 90 | map=town_inn companion=with | combat dungeon
+# Knocked down he sits, E over him gives him a hand, and left alone he gets up.
+companion-down | --map overworld --at 70,40 --companion with bramdown --wait 1 --zoom play | companion=with:down:0%:1\.\d prompt=shown hudclash=none | combat field
+companion-hand | --map overworld --at 70,40 --companion with bramdown --keys e | companion=with:up:5\d%:1\.\d | combat field
+companion-up | --map overworld --at 70,40 --companion with bramdown --wait 8 | companion=with:up:\d+%:1\.\d bramsays=(up)? | combat field
+# The Seam Warden down, he says goodbye on the road (or at his wall), goes
+# home, and his rail is by Blackiron's road for good.
+companion-goodbye | --map blackiron --at 50,30 --companion with --hunted seam_warden --lang en bramleaves --keys e,e,e,e,e,e,wait,s,e | open=none companion=home plate=A rail by the road.* | story field
+companion-goodbye-home | --map town --at 36,29 --companion with --hunted seam_warden --keys w,e,e,e,e,e,e,e | open=none companion=home | story town
+companion-rail | --map blackiron --at 50,30 --companion home --lang en --keys s,e --zoom play | companion=home plate=A rail by the road.* prompt=shown hudclash=none | story field
