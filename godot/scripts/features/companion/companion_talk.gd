@@ -142,5 +142,5 @@ func _place() -> void:
 	if Rect2(at, size).intersects(world.hud.hero_on_screen()):
 		at.y = him.end.y + OVER
 	at.x = clampf(at.x, 8.0, 1272.0 - size.x)
-	at.y = clampf(at.y, 8.0, world.hud.dock.words_top() - size.y - 8.0)
+	at.y = clampf(at.y, 8.0, world.hud.dock.top() - size.y - 8.0)
 	position = at.round()
