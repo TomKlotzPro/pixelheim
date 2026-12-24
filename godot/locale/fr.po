@@ -565,6 +565,10 @@ msgid "Bone Charm"
 msgstr "Talisman d'os"
 
 #: assets/data/catalog.json
+msgid "Bone-Dry Boots"
+msgstr "Bottes au sec"
+
+#: assets/data/catalog.json
 msgid "Border-guard issue. The soles outlast the guards."
 msgstr "Dotation des gardes-frontières. Les semelles survivent aux gardes."
 
@@ -859,6 +863,10 @@ msgstr "Pliée petit et scellée à la cire de bougie. Elle sent fort le fromage
 #: assets/data/catalog.json
 msgid "For looking the part, every piece of it."
 msgstr "Pour avoir l'allure qu'il faut, jusqu'à la dernière pièce."
+
+#: assets/data/catalog.json
+msgid "For quick feet. Engraved inside, very small: \"Lean into it.\""
+msgstr "Pour pieds agiles. Gravé à l'intérieur, en tout petit : « Laissez-vous glisser. »"
 
 #: assets/data/catalog.json
 msgid "Forest Herb"
@@ -1677,6 +1685,10 @@ msgid "Sir Rattles' Jawbone"
 msgstr "La Mâchoire de Sire Cliquetis"
 
 #: assets/data/catalog.json
+msgid "Skater's Ring"
+msgstr "Anneau du patineur"
+
+#: assets/data/catalog.json
 msgid "Slightly stale, fully edible."
 msgstr "Un peu rassise, parfaitement mangeable."
 
@@ -1971,6 +1983,10 @@ msgstr "La couturière jure qu'elle était noire quand elle l'a commencée."
 #: assets/data/catalog.json
 msgid "The sky darkens. Everything under it regrets something."
 msgstr "Le ciel s'assombrit. Tout ce qui est dessous regrette quelque chose."
+
+#: assets/data/catalog.json
+msgid "The smugglers' own. A tide table is inked inside the left one. Inside the right: \"See left.\""
+msgstr "Celles des contrebandiers. Une table des marées est écrite à l'encre dans la gauche. Dans la droite : « Voir à gauche. »"
 
 #: assets/data/catalog.json
 msgid "The stitching spells something. Scholars disagree on what."

@@ -565,6 +565,10 @@ msgid "Bone Charm"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Bone-Dry Boots"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Border-guard issue. The soles outlast the guards."
 msgstr ""
 
@@ -858,6 +862,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "For looking the part, every piece of it."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "For quick feet. Engraved inside, very small: \"Lean into it.\""
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1677,6 +1685,10 @@ msgid "Sir Rattles' Jawbone"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Skater's Ring"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Slightly stale, fully edible."
 msgstr ""
 
@@ -1970,6 +1982,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "The sky darkens. Everything under it regrets something."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "The smugglers' own. A tide table is inked inside the left one. Inside the right: \"See left.\""
 msgstr ""
 
 #: assets/data/catalog.json

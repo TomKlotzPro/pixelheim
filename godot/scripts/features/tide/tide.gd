@@ -6,7 +6,9 @@ extends Node2D
 ## sand, walked over; the water creeps up them from the middle, ankle-deep
 ## first, and at high tide they are shut. A raft (`raft` cells, across water
 ## always deep) is the other way about: the rising sea floats it across, and
-## as the water leaves it drifts off again. Whoever is caught, hero or foe,
+## as the water leaves it drifts off again. Straight across, it holds; askew,
+## it has come loose: about to go, or away, out in open water where nobody
+## takes it for a bridge (raft_at). Whoever is caught, hero or foe,
 ## is washed to the nearest bank, and it costs them the same share of their
 ## health (never the hero's last point). Its numbers are depths.json's (the
 ## dungeon's `idea`), one clock for the whole floor, begun as the hero
@@ -26,11 +28,15 @@ const REACH := Vector2(5, 7)
 const WASH_S := 0.3
 const HEARD := 14
 ## A raft's planks (Shade's pier, PunyTerrain.object_at): its west end, its
-## middles, its east end.
+## middles, its east end; and how wide a board of them is, in pixels.
 const PLANKS := [875, 876, 877]
-const DRIFT := 3
-## How far it rocks before it goes, in pixels.
-const ROCK := 1.0
+const BOARD := 4
+## The furthest a raft drifts, in cells.
+const DRIFT := 4
+## A loose raft's slant: a pixel up or down for so many across. How often it
+## swings, askew or straight again, before it goes: odd, so it goes askew.
+const LEAN := 6.0
+const SWINGS := 5
 
 var view: MapView
 ## The floor's channels, its rafts' places and its always deep water.
@@ -43,8 +49,10 @@ var high := false
 var washed := [0, 0]
 var _ford_body: StaticBody2D
 var _raft_body: StaticBody2D
-## Each raft, its planks and how far off it lies at low water, in pixels.
+## Each raft: its cells, its middle and how far off it lies at low water, in
+## pixels; and how they lie now (raft_at).
 var _rafts: Array[Dictionary] = []
+var _lies := Vector2.ZERO
 var _phase := ""
 
 
@@ -108,14 +116,43 @@ static func rafts_of(map: MapData) -> Array[Array]:
 
 
 ## How far off, in cells, a raft lies at low water: the furthest it drifts,
-## DRIFT at most, over nothing but deep water; ZERO for one with nowhere to
-## go.
+## DRIFT at most, onto open sea; ZERO for one with nowhere to go.
 static func drift_of(map: MapData, raft: Array[Vector2i]) -> Vector2i:
 	for far in range(DRIFT, 0, -1):
 		for way: Vector2i in BlackIce.WAYS:
-			if raft.all(func(cell: Vector2i) -> bool: return map.tile_at(cell + way * far) == DEEP):
+			if raft.all(func(cell: Vector2i) -> bool: return open_sea(map, cell + way * far)):
 				return way * far
 	return Vector2i.ZERO
+
+
+## Whether `cell` is deep water with deep water all round it, corners too:
+## what floats there lies out of reach of every bank, no bridge and no step.
+static func open_sea(map: MapData, cell: Vector2i) -> bool:
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			if map.tile_at(cell + Vector2i(x, y)) != DEEP:
+				return false
+	return true
+
+
+## How a raft lies at `now`: `x` how far it has drifted off, 0 at its mooring
+## to 1 away, and `y` how far askew it is. Straight, it holds; through the
+## fall it swings loose (`still`, for Reduce motion, holds it askew instead,
+## so its picture alone says it is about to go); then it is away, and
+## straightens only as it moors again.
+static func raft_at(numbers: Dictionary, now: Dictionary, still: bool) -> Vector2:
+	var of: float = now["of"]
+	match String(now["phase"]):
+		"fall":
+			return Vector2(0.0, 1.0 if still else 0.5 - 0.5 * cos(PI * SWINGS * of))
+		"low":
+			# Away over the first of the low water, for as long as the fall took.
+			var gone := of * float(numbers["low"]) / float(numbers["fall"])
+			return Vector2(1.0 if still else smoothstep(0.0, 1.0, gone), 1.0)
+		"rise":
+			var off := 1.0 if still else 1.0 - smoothstep(0.0, 1.0, of)
+			return Vector2(off, minf(1.0, off * 4.0))
+	return Vector2.ZERO
 
 
 ## Where the sea comes into `map`, for dungeon.gdshader's `tideway`, a texel
@@ -162,12 +199,10 @@ func _init(of_view: MapView) -> void:
 	_ford_body = _blocks(fords)
 	_raft_body = _blocks(rafts)
 	for each: Array[Vector2i] in rafts_of(view.data):
-		var planks := MapView.tile_layer_of(PunyTerrain.tileset())
+		var middle := 0.0
 		for cell in each:
-			var piece := 1 if each.has(cell + Vector2i.LEFT) and each.has(cell + Vector2i.RIGHT) else (0 if each.has(cell + Vector2i.RIGHT) else 2)
-			PunyTerrain.sheet().place(planks, cell, int(PLANKS[piece]))
-		add_child(planks)
-		_rafts.append({"planks": planks, "off": Vector2(drift_of(view.data, each) * MapView.TILE)})
+			middle += MapView.center(cell).x / each.size()
+		_rafts.append({"cells": each, "middle": middle, "off": Vector2(drift_of(view.data, each) * MapView.TILE)})
 	clock = float(_numbers()["start"])
 	var now := at(_numbers(), clock)
 	_phase = now["phase"]
@@ -238,19 +273,28 @@ func _show(now: Dictionary) -> void:
 			view.data.shallows[cell] = true
 		else:
 			view.data.shallows.erase(cell)
-	# In as the sea rises, away over the first of its low water, rocking as
-	# it is about to go.
-	var there := level if now["phase"] != "fall" else 1.0
-	if now["phase"] == "low":
-		there = maxf(0.0, 1.0 - float(now["of"]) * float(_numbers()["low"]) / float(_numbers()["fall"]))
-	var rock := ROCK * signf(sin(clock * 14.0)) if now["phase"] == "fall" else 0.0
+	var lies := raft_at(_numbers(), now, GameState.settings.reduce_motion)
+	if lies != _lies:
+		_lies = lies
+		queue_redraw()
+
+
+## The rafts as they lie, board by board: askew, each stands whole pixels
+## higher or lower than the last, as the wind leans cloth (sway.gdshader).
+func _draw() -> void:
+	var sheet: Texture2D = load(PunyTerrain.SHEET)
+	var size := Vector2(BOARD, MapView.TILE)
 	for raft in _rafts:
-		var off: Vector2 = raft["off"]
-		var planks: Node2D = raft["planks"]
-		if GameState.settings.reduce_motion:
-			planks.position = Vector2.ZERO if high else off
-		else:
-			planks.position = (off * (1.0 - smoothstep(0.0, 1.0, there)) + Vector2(rock, 0)).round()
+		var cells: Array[Vector2i] = raft["cells"]
+		var off := (Vector2(raft["off"]) * _lies.x).round()
+		for cell in cells:
+			var east := cells.has(cell + Vector2i.RIGHT)
+			var piece := 1 if east and cells.has(cell + Vector2i.LEFT) else (0 if east else 2)
+			var cut := PunyTerrain.region(int(PLANKS[piece])).position
+			for x in range(0, MapView.TILE, BOARD):
+				var at := Vector2(cell * MapView.TILE) + Vector2(x, 0)
+				var lean := roundf((at.x + BOARD / 2.0 - float(raft["middle"])) / LEAN * _lies.y)
+				draw_texture_rect_region(sheet, Rect2(at + off + Vector2(0, lean), size), Rect2(cut + Vector2(x, 0), size))
 
 
 ## Whoever stands where the sea is shut is washed to the bank; as it turns
@@ -323,4 +367,5 @@ func _carry(body: Node2D) -> Tween:
 
 ## The report's tide=.
 func describe() -> String:
-	return "%s %d %d washed %d %d" % [_phase, fords.size(), rafts.size(), washed[0], washed[1]]
+	var lie := "away" if _lies.x > 0.0 else ("askew" if _lies.y > 0.0 else "moored")
+	return "%s %d %d %s washed %d %d" % [_phase, fords.size(), rafts.size(), lie, washed[0], washed[1]]

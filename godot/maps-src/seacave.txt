@@ -7,7 +7,8 @@
 # drain with nobody about; another across the slimes' room; before the stair
 # down, water always deep (w) that only a raft crosses (R), at high tide; and
 # in the south-east the smugglers' hoard, over a creek at low tide and then
-# by a raft at high tide.
+# by a raft at high tide. Both waters have room for the raft to lie a cell
+# clear of every bank while the tide is out, so it never looks like a bridge.
 id seacave
 style cave
 spawn 5 25
@@ -28,26 +29,26 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLXXXXXXXXLXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXX..ww..s.....XXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXX..ww.......kXXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX..ww........XXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX..www.......XXX
-XXXXXXXXXXXXXXXXXLXXXXXXLXXXX..www.......XXX
-XXXXXXXXXXXXXXXX......tt..XXX...ww.......XXX
-XXXXXLXXXXXLXXXX.k....tt..XXX...ww.......XXX
-XXXX.........XXX......tt........RR.......XXX
-XXXX.k.......XXX......tt........RR.......XXX
-XXXX..................tt..XXX...ww.......XXX
-XXXX...................tt.XXX.b.ww.......XXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXX.wwww.......XXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXX.wwww.......XXX
+XXXXXXXXXXXXXXXXXLXXXXXXLXXXX.wwww.......XXX
+XXXXXXXXXXXXXXXX......tt..XXX.wwww.......XXX
+XXXXXLXXXXXLXXXX.k....tt..XXX..ww........XXX
+XXXX.........XXX......tt.......RR........XXX
+XXXX.k.......XXX......tt.......RR........XXX
+XXXX..................tt..XXX..ww........XXX
+XXXX...................tt.XXX.bww........XXX
 XXXX.........XXX.......tt.XXXXXXXXXXXXXXXXXX
 XXXX.........XXX.......ttkXXXXXXXXXXXXXXXXXX
 XXXX........kXXXXXXX..XXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXttXXXXXXXXXXX..XXXXXXXXXLXXXXXXLXXXXX
-XXXXXXXttXXXXXXXXXXX..XXXXXXXX......ww..XXXX
-XXXXXXX..XXXXXXLXXXX..LXXXXXXX......ww.kXXXX
-XXXXXXX..XXXXX..........XXXXXX......ww..XXXX
-XXXLXXX..LXXXX..........XXXXXX......wwRRXXXX
-XX.......ttXXX......................tt..XXXX
-XX.k.....ttXXX......................tt..XXXX
-XX.......tt.............XXXXXX......tt.bXXXX
+XXXXXXXttXXXXXXXXXXX..XXXXXXXX......wwww..XX
+XXXXXXX..XXXXXXLXXXX..LXXXXXXX......wwww.kXX
+XXXXXXX..XXXXX..........XXXXXX......wwww..XX
+XXXLXXX..LXXXX..........XXXXXX......wwwwRRXX
+XX.......ttXXX......................wwww..XX
+XX.k.....ttXXX......................tttt..XX
+XX.......tt.............XXXXXX......tttt.bXX
 XX.......tt.............XXXXXXXXXXXXXXXXXXXX
 XX.c.....ttXXX..........XXXXXXXXXXXXXXXXXXXX
 XX.......tbXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX

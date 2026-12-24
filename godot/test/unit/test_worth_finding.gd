@@ -21,22 +21,47 @@ func _folk() -> Array:
 	return Npcs.townsfolk() + Npcs.recruits()
 
 
+func _found_nowhere_else(piece: String) -> void:
+	# Every shop at its fullest, every quest, drop, patch, catch and region's loot.
+	var kinds := Economy.material_sources(piece).map(func(lead: Dictionary) -> String: return lead["kind"])
+	assert_eq(kinds, ["chest"], "%s comes from its chest alone" % piece)
+	for pool: Dictionary in Bestiary._data()["dropPools"]:
+		assert_does_not_have(pool["gearIds"], piece)
+	for recipe: Dictionary in Economy._data()["recipes"]:
+		assert_ne(recipe["itemId"], piece, "%s is made at no forge" % piece)
+	var state: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	state.new_game("Robin", "warrior")
+	for kit: Dictionary in state.pack.gear:
+		assert_ne(kit["itemId"], piece)
+
+
 func test_every_open_air_piece_is_found_nowhere_else() -> void:
 	var pieces := _pieces()
 	assert_eq(pieces.size(), 7)
 	for piece in pieces:
 		assert_eq(pieces.count(piece), 1, "%s lies in one chest" % piece)
-		# Every shop at its fullest, every quest, drop, patch, catch and region's loot.
-		var kinds := Economy.material_sources(piece).map(func(lead: Dictionary) -> String: return lead["kind"])
-		assert_eq(kinds, ["chest"], "%s comes from its chest alone" % piece)
-		for pool: Dictionary in Bestiary._data()["dropPools"]:
-			assert_does_not_have(pool["gearIds"], piece)
-		for recipe: Dictionary in Economy._data()["recipes"]:
-			assert_ne(recipe["itemId"], piece, "%s is made at no forge" % piece)
-		var state: Node = autofree(preload("res://scripts/state/game_state.gd").new())
-		state.new_game("Robin", "warrior")
-		for kit: Dictionary in state.pack.gear:
-			assert_ne(kit["itemId"], piece)
+		_found_nowhere_else(piece)
+
+
+## Underground, the chest only whoever has understood the dungeon's idea gets
+## to (the sea cave's tide, the ice cave's black ice) pays as well: with a
+## piece of its own any class is glad of, worth more than the chest anyone
+## walks up to.
+func test_a_chest_behind_a_dungeons_idea_holds_a_piece_of_its_own() -> void:
+	var found: Array[Dictionary] = []
+	var easy := 0
+	for chest: Dictionary in Interactables._data()["chests"]:
+		var item := Catalog.item(String(chest.get("loot", {}).get("itemId", "")))
+		if chest["id"] in ["seacave_smugglers", "icecave_frozen"]:
+			found.append(item)
+			_found_nowhere_else(chest["loot"]["itemId"])
+		elif chest["mapId"] in ["seacave", "icecave_lake"]:
+			easy = maxi(easy, int(item.get("value", 0)))
+	assert_eq(found.size(), 2)
+	for item in found:
+		assert_ne(item["slot"], "weapon", "%s: for any class" % item["name"])
+		assert_true(item.has("quirk"), "%s does something of its own" % item["name"])
+		assert_gt(int(item["value"]), easy, item["name"])
 
 
 ## Nobody walks to the map's edge for a blade they can't swing: the weapons are
