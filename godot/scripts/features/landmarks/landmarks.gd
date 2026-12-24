@@ -316,7 +316,7 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add_each("decor_landmarks", ceili(stand.size() / float(STAND_A_SLICE)), func(i: int) -> void:
 		for one: Dictionary in stand.slice(i * STAND_A_SLICE, (i + 1) * STAND_A_SLICE):
 			var piece: Dictionary = one["piece"]
-			view._add_wood({"sheet": Woods.SHEET, "rect": _rect(piece), "foot": one["foot"], "own": true, "tall": piece.get("tall", false)}, one["cell"])
+			view.add_wood({"sheet": Woods.SHEET, "rect": _rect(piece), "foot": one["foot"], "own": true, "tall": piece.get("tall", false)}, one["cell"])
 			if not piece.get("sways", false):
 				(view.actors.get_child(-1) as CanvasItem).material = view.decor_still)
 
