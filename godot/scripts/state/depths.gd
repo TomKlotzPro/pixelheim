@@ -183,6 +183,13 @@ static func forged(map_id: String) -> int:
 	return int(floor_of(map_id).get("forged", 0))
 
 
+## What `map_id`'s dungeon gives the player to play with (depths.json's
+## `idea`: its `kind`, "ice" or "tide", and its numbers), {} where there is
+## none. Where it lies is the map's own: its `glaze`, `ford` and `raft` cells.
+static func idea(map_id: String) -> Dictionary:
+	return dungeon(String(floor_of(map_id).get("dungeon", ""))).get("idea", {})
+
+
 ## The wind a dungeon's floors breathe (the Kings' Vault's deeper wind,
 ## PIX-257): its `wind`, else the caves' own.
 static func wind(map_id: String) -> String:
@@ -324,6 +331,12 @@ static func dress(map: MapData) -> MapData:
 		map.tint = _color(entry["tint"])
 	if entry.has("light"):
 		map.light = _color(entry["light"])
+	# The channels cut across a planned floor (Tide), over what its seed laid.
+	for cut: Dictionary in entry.get("fords", []):
+		for y in range(int(cut["y"]), int(cut["y"]) + int(cut["h"])):
+			for x in range(int(cut["x"]), int(cut["x"]) + int(cut["w"])):
+				if map.grid.get(Vector2i(x, y), "") == "floor":
+					map.grid[Vector2i(x, y)] = "ford"
 	var ways := stairs(map.id)
 	for way: String in ways:
 		var other := beside(map.id, -1 if way == "up" else 1)

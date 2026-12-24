@@ -5,7 +5,10 @@
 # first floor, the frosted galleries: the frosted hall keeps the stair down
 # (s) to the frozen lake, and the glass hall, where something white has
 # curled up on Liane's lantern, lies two floors below
-# (assets/data/depths.json).
+# (assets/data/depths.json). Black ice (g, glaze: features/black_ice) lies
+# across the landing, nobody about; under the pillars of the long gallery,
+# where a pack waits; and over all of the frosted hall, whose stair is three
+# slides from either way in, off its columns and its rocks (r).
 id icecave
 style cave
 tint 0.8 0.92 1.12
@@ -18,21 +21,23 @@ key b barrel -
 key k crate -
 key c cave icecave
 key s stairwell -
+key g glaze icecave
+key r rock -
 map
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLXXXXXLXXXX
-XXXXXLXXXXXXXXXLXXXXXXXXXLXXXXXXX.....s.....XX
-XX.......bXX.................XXXX...........XX
-XX........XX.................XXXX...........XX
-XX........XX.................XXXX...X...X...XX
-XX........XX....X...X...X...................XX
-XX..........................................XX
-XX...........................XXXX...........XX
-XX........XX....X...X...X....XXXX...........XX
-XX........XX.................XXXX...X...X...XX
-XX........XX.................XXXX...........XX
-XXk.......XXXXXXXXX..XXXXXXXXXXXX...........XX
-XXXX..XXXXXXXXXXXXX..XXXXXXXXXXXX...........XX
+XXXXXLXXXXXXXXXLXXXXXXXXXLXXXXXXXgggr.s.ggggXX
+XX.......bXX.................XXXXgggg...ggggXX
+XX........XX.................XXXXgggggggggggXX
+XX........XX..ggggggggggggg..XXXXgggXrggXgggXX
+XX........XX..ggXgggXgggXgg.......ggggggggggXX
+XX............ggggggggggggg.......ggggggggggXX
+XX............ggggggggggggg..XXXXgggggggggggXX
+XX........XX..ggXgggXgggXgg..XXXXgggggrgggggXX
+XX........XX..ggggggggggggg..XXXXgggXgggXgggXX
+XX........XX.................XXXXgggggggggggXX
+XXk.......XXXXXXXXX..XXXXXXXXXXXXgggg..gggggXX
+XXXX..XXXXXXXXXXXXX..XXXXXXXXXXXXgggg..gggggXX
 XXXX..XXXXXXXXXXXXX..XXXXXXXXXXXXXXXX..XXXXXXX
 XXXX..XXXXXXXXXXXXX..XXXXXXXXXXXXXXXX..XXXXXXX
 XXXX..XXXXXXXXXXXXX..XXXXXXXXXXXXXXXX..XXXXXXX
@@ -41,10 +46,10 @@ XXXX..XXXXXXXXXXXLX..XXLXXXXXXXXXXXXX..XXXXXXX
 XXXX..XXXXXXXXXb..........XXXXXXXLXXX..XLXXXXX
 XXXX..XXXXXXXXX...........XXXX............bXXX
 XXXX..LXXXXXXXX...........XXXX.............XXX
-XX........XXXXX...X...X...XXXX.............XXX
-XX........XXXXX............................XXX
-XX.........................................XXX
-XX................X...X...XXXX.............XXX
+XXggggggggXXXXX...X...X...XXXX.............XXX
+XXggggggggXXXXX............................XXX
+XX........gggg.............................XXX
+XX........gggg....X...X...XXXX.............XXX
 XX.c......XXXXX...........XXXX.............XXX
 XX.......kXXXXX...........XXXXk............XXX
 XXXXXXXXXXXXXXX..........kXXXXXXXXXXXXXXXXXXXX

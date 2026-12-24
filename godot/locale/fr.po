@@ -565,6 +565,10 @@ msgid "Bone Charm"
 msgstr "Talisman d'os"
 
 #: assets/data/catalog.json
+msgid "Bone-Dry Boots"
+msgstr "Bottes au sec"
+
+#: assets/data/catalog.json
 msgid "Border-guard issue. The soles outlast the guards."
 msgstr "Dotation des gardes-frontières. Les semelles survivent aux gardes."
 
@@ -859,6 +863,10 @@ msgstr "Pliée petit et scellée à la cire de bougie. Elle sent fort le fromage
 #: assets/data/catalog.json
 msgid "For looking the part, every piece of it."
 msgstr "Pour avoir l'allure qu'il faut, jusqu'à la dernière pièce."
+
+#: assets/data/catalog.json
+msgid "For quick feet. Engraved inside, very small: \"Lean into it.\""
+msgstr "Pour pieds agiles. Gravé à l'intérieur, en tout petit : « Laissez-vous glisser. »"
 
 #: assets/data/catalog.json
 msgid "Forest Herb"
@@ -1677,6 +1685,10 @@ msgid "Sir Rattles' Jawbone"
 msgstr "La Mâchoire de Sire Cliquetis"
 
 #: assets/data/catalog.json
+msgid "Skater's Ring"
+msgstr "Anneau du patineur"
+
+#: assets/data/catalog.json
 msgid "Slightly stale, fully edible."
 msgstr "Un peu rassise, parfaitement mangeable."
 
@@ -1971,6 +1983,10 @@ msgstr "La couturière jure qu'elle était noire quand elle l'a commencée."
 #: assets/data/catalog.json
 msgid "The sky darkens. Everything under it regrets something."
 msgstr "Le ciel s'assombrit. Tout ce qui est dessous regrette quelque chose."
+
+#: assets/data/catalog.json
+msgid "The smugglers' own. A tide table is inked inside the left one. Inside the right: \"See left.\""
+msgstr "Celles des contrebandiers. Une table des marées est écrite à l'encre dans la gauche. Dans la droite : « Voir à gauche. »"
 
 #: assets/data/catalog.json
 msgid "The stitching spells something. Scholars disagree on what."
@@ -21145,6 +21161,10 @@ msgid "A black-rinded wheel, aged down here in the dark. It hums. Faintly, and s
 msgstr "Une meule à croûte noire, affinée ici dans le noir. Elle fredonne. Faiblement, et un peu faux."
 
 #: assets/maps/interactables.json
+msgid "A chest frozen in where nobody could stop to open it. A ring for quick feet, and a note: \"If you are reading this, well slid.\""
+msgstr "Un coffre pris dans la glace, là où personne ne pouvait s'arrêter pour l'ouvrir. Un anneau pour pieds agiles, et un mot : « Si vous lisez ceci, belle glissade. »"
+
+#: assets/maps/interactables.json
 msgid "A good pair of boots, still laced, toes pointing home. Whoever wore them went on without them."
 msgstr "Une bonne paire de bottes, encore lacées, la pointe vers la maison. Leur propriétaire a continué sans elles."
 
@@ -21299,6 +21319,10 @@ msgstr "Le camp de l'ancienne garde"
 #: assets/maps/interactables.json
 msgid "The one strongbox the dragon didn't sit on, and in it the Obsidian Blade, black as the inside of a mountain."
 msgstr "Le seul coffre sur lequel le dragon ne s'est pas assis, et dedans la Lame d'obsidienne, noire comme le dedans d'une montagne."
+
+#: assets/maps/interactables.json
+msgid "The smugglers' own hoard, one creek and one raft from anybody with wet feet. Inside, a pair of boots, bone dry. They knew their tides."
+msgstr "Le trésor des contrebandiers, à un chenal et un radeau de quiconque a les pieds mouillés. Dedans, une paire de bottes, parfaitement sèches. Ils connaissaient leurs marées."
 
 #: assets/maps/interactables.json
 msgid "Under the straw of the end cell: a silver locket on a broken chain. A girl smiles out of it. Fenwick's sister."
@@ -21963,6 +21987,10 @@ msgstr "Faites le tour des étals sur la place"
 #: scripts/features/market_day/market_day.gd
 msgid "Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day."
 msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce qu'on ne trouve nulle part ailleurs. Ils remballent à l'aube et reviennent tous les sept jours."
+
+#: scripts/features/tide/tide.gd
+msgid "Washed ashore"
+msgstr "La mer vous rejette"
 
 #: scripts/features/wayside_moments/feature.gd
 msgid "%s (%s)"

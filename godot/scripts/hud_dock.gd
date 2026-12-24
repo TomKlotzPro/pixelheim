@@ -475,7 +475,7 @@ func _menu_line(lines: VBoxContainer, run: Callable, icon: Texture2D) -> Diction
 
 ## Whether the menu has the pad's (or the arrows') attention now.
 func steering() -> bool:
-	return menu.visible and menu_focus >= 0
+	return menu_focus >= 0 and menu.visible
 
 
 func _close_menu() -> void:

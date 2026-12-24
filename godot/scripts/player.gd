@@ -110,6 +110,8 @@ var squash := Vector2.ONE:
 var _spring: Tween
 ## The walk (PIX-243): its frames step with the ground the hero covers.
 var gait: Gait
+## How they slide on the ice cave's black ice.
+var ice := BlackIce.new()
 ## On the ground under their feet (PIX-441): stays there through the squash.
 var _shadow: Sprite2D
 ## The lantern in the hero's hand (PIX-530) and its glass, lit when the
@@ -224,6 +226,19 @@ func _physics_process(delta: float) -> void:
 		if global_position.distance_to(_ghost_at) >= GHOST_GAP:
 			_ghost()
 		return
+	# Black ice carries whoever is on it, a swing or no (BlackIce).
+	if ice.carries(world.map, global_position, dodge_dir if dodging else (Vector2.ZERO if attacking or casting else _heading()), delta, false, dodging, float(Bestiary.dodge_rules()["speed"])):
+		velocity = ice.velocity
+		_slide(get_tree().get_nodes_in_group("mobs") if dodging else _inside(Vector2(ice.way)))
+		if not attacking:
+			_face(Vector2(ice.way))
+			if gait.rest(delta) or not gait.walking:
+				_play("idle")
+			return
+	elif ice.hits():
+		_slam(BlackIce.slam(world.map, int(GameState.hero.stats["maxHp"])))
+		if dead:
+			return
 	if dodging:
 		velocity = dodge_dir * float(Bestiary.dodge_rules()["speed"])
 		var rolled_from := global_position
@@ -247,12 +262,7 @@ func _physics_process(delta: float) -> void:
 				hit_this_swing.append(body)
 				_land(body, blow, hit_this_swing.size() == 1)
 		return
-	var input := scripted_dir
-	if input == Vector2.ZERO:
-		input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-		# The pad steers the dock's menu while it's open (PIX-215), not the hero.
-		if world.hud.dock != null and world.hud.dock.steering():
-			input = Vector2.ZERO
+	var input := _heading()
 	# Wren's riders taught the hero to travel light (PIX-157).
 	var pace := SPEED * (1.0 + GameState.holdings.walk_bonus())
 	pace *= 1.0 + float(HeroRules.passives(GameState.hero, GameState.pack)["moveSpeed"])
@@ -618,10 +628,13 @@ func _past_strike() -> bool:
 	return sprite.frame > int(STRIKE_FRAMES.get(art["attack"], [1, 2])[1])
 
 
-## The way the keys (or the harness) head right now.
+## The way the keys (or the harness) head right now: the pad steers the
+## dock's menu while it's open (PIX-215), not the hero.
 func _heading() -> Vector2:
 	if scripted_dir != Vector2.ZERO:
 		return scripted_dir
+	if world.hud.dock != null and world.hud.dock.steering():
+		return Vector2.ZERO
 	return Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
 
@@ -862,6 +875,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 	# Blackiron's whole set stands its ground (PIX-621): no shove.
 	if not HeroRules.passives(GameState.hero, GameState.pack)["noStagger"]:
 		velocity = (global_position - from).normalized() * 180
+		ice.carries(world.map, global_position, velocity, get_physics_process_delta_time(), true)
 		move_and_slide()
 	if hp == 0:
 		_die()
@@ -881,6 +895,18 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 	get_tree().create_timer(INVULNERABLE_SECONDS, false).timeout.connect(
 		func() -> void: invulnerable = false
 	)
+
+## Thrown into a wall on black ice: no blow of its own but the end of the one
+## that threw them, whose half-second of grace doesn't spare them it, as
+## nothing spares a foe (Enemy.chip).
+func _slam(cost: int) -> void:
+	Sound.play("hit_blunt")
+	GameState.upkeep.hurt(cost)
+	hp = GameState.hero.hp
+	world.fx.float_number(cost, global_position + Vector2(0, -22), Color(1, 0.35, 0.35), false, self)
+	if hp == 0:
+		_die()
+
 
 ## A ghost of the hero's frame now where they stand, fading behind the roll
 ## (PIX-447): its feet where the hero's are, sorted among the actors as the

@@ -15,6 +15,9 @@ var regions := {}  # Vector2i -> encounter region id (forest, marsh, ash, ...)
 ## Cells something drawn stands on although the map's tile is open ground
 ## (a fountain's basin, a well's second half, a statue): they block too.
 var covered := {}
+## Open ground shut for now: a channel the tide has filled, a raft's place
+## while it is away (Tide). Nobody walks there, but they see across it.
+var shut := {}
 ## Cells a feature draws as shallow water over open ground (PIX-548: the
 ## strips beside the Mirefen's boardwalks): walked as before, their water
 ## drawn ankle-deep (PunyTerrain.WATER_SHALLOWS), and whoever crosses them
@@ -154,4 +157,4 @@ func region_at(cell: Vector2i) -> String:
 
 
 func is_walkable(cell: Vector2i) -> bool:
-	return WorldTiles.is_walkable(tile_at(cell)) and not covered.has(cell)
+	return WorldTiles.is_walkable(tile_at(cell)) and not covered.has(cell) and not shut.has(cell)

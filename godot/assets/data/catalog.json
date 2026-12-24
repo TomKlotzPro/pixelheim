@@ -2410,6 +2410,37 @@
         0.6
       ],
       "quirk": "poison_proof"
+    },
+    "bone_dry_boots": {
+      "name": "Bone-Dry Boots",
+      "category": "apparel",
+      "sprite": "boots",
+      "weight": 2,
+      "value": 190,
+      "description": "The smugglers' own. A tide table is inked inside the left one. Inside the right: \"See left.\"",
+      "armor": 2,
+      "slot": "feet",
+      "tint": [
+        0.42,
+        0.42,
+        0.4
+      ],
+      "quirk": "packmule"
+    },
+    "skaters_ring": {
+      "name": "Skater's Ring",
+      "category": "apparel",
+      "sprite": "ring",
+      "weight": 0,
+      "value": 240,
+      "description": "For quick feet. Engraved inside, very small: \"Lean into it.\"",
+      "slot": "ring",
+      "grants": {
+        "strength": 1,
+        "intelligence": 1,
+        "dexterity": 1
+      },
+      "quirk": "quick_roll"
     }
   },
   "roles": {

@@ -95,6 +95,8 @@ const NOWHERE := Vector2i(-1, -1)
 const WAYS := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 ## The cells that are ways on: the stairs up and down, the shortcut's door.
 const WAYS_OUT := ["cave", "stairwell", "sealed"]
+## The tide's own water (Tide): no pool runs into it.
+const SEA_WAYS := [Tide.FORD, Tide.RAFT, Tide.DEEP]
 
 
 ## The look of the dungeon `map_id` is a floor of ("" for any other map).
@@ -155,7 +157,7 @@ static func _kept_clear(map: MapData) -> Dictionary:
 	for chest: Dictionary in Interactables.chests_on(map.id):
 		out[Vector2i(int(chest["x"]), int(chest["y"]))] = true
 	for cell: Vector2i in map.grid:
-		if String(map.grid[cell]) in WAYS_OUT:
+		if String(map.grid[cell]) in WAYS_OUT or String(map.grid[cell]) in SEA_WAYS:
 			out[cell] = true
 	return out
 
