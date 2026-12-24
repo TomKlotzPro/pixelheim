@@ -26,10 +26,10 @@ extends RefCounted
 ## and the width it stands on stay its kind's (Ink.grown), so its shadow,
 ## crown, name and bars are where they were.
 ##
-## A whole one takes a twentieth of a second to a fifth, so a frame of it at a
-## time: a dungeon's ahead with its floor, under the door's fade
-## (World._draw_ahead); the open country's as the hero walks there, one frame
-## a tick for all of them (`tick`, Enemy); Fafnyr's while the lanterns are
+## A whole one takes a twentieth of a second to a fifth, so half a frame of it
+## at a time (`work`, 1 to 5 ms): a dungeon's ahead with its floor, under the
+## door's fade (World._draw_ahead); the open country's as the hero walks
+## there, one step a tick for all of them (`tick`, Enemy); Fafnyr's while the lanterns are
 ## lit (WorldBells). Met before that, it wears its kind's pixels until it is
 ## done.
 
@@ -84,9 +84,15 @@ var _shines := PackedByteArray()
 ## The kind's colours as inks.
 var _codes := {}
 ## The frames to draw, each once ({small, anim, wide, tall, at}), and how many
-## are.
+## halves of them are.
 var _cells: Array[Dictionary] = []
 var _done := 0
+## The frame begun: its inks, a blow's sweep, the way it faces and how far
+## its head is from where it rests.
+var _inks: PackedByteArray
+var _arcs: PackedByteArray
+var _way: String
+var _by: Vector2i
 var _rests := {}
 var _image: Image
 var _texture: ImageTexture
@@ -207,21 +213,25 @@ func _cut(kin: SpriteFrames, seen: Dictionary, sheet: Texture2D) -> SpriteFrames
 	return out
 
 
-## How many frames are still to draw.
+## How many steps are still to do, two a frame.
 func left() -> int:
-	return _cells.size() - _done
+	return 2 * _cells.size() - _done
 
 
 func whole() -> bool:
 	return left() == 0
 
 
-## Draws its next frame, and shows them all once the last is done.
+## Draws half of its next frame (a dragon's whole took 8 ms), and shows them
+## all once the last is done.
 func work() -> void:
 	if whole():
 		return
-	var cell := _cells[_done]
-	_draw(cell)
+	var cell := _cells[_done / 2]
+	if _done % 2 == 0:
+		_begin(cell)
+	else:
+		_end(cell)
 	_done += 1
 	if whole():
 		_texture.update(_image)
@@ -229,7 +239,7 @@ func work() -> void:
 			_glow_texture.update(_glow_image)
 
 
-## Its next frame, one a tick for every grown foe there is: the Reach wakes
+## Its next step, one a tick for every grown foe there is: the Reach wakes
 ## three at once.
 func tick() -> void:
 	if whole() or _ticked == Engine.get_physics_frames():
@@ -244,12 +254,12 @@ func finish() -> void:
 		work()
 
 
-## One frame: its inks worked out, laid on the sheet in their colours.
-func _draw(cell: Dictionary) -> void:
-	var small := _read(Ink.pixels(cell["small"]))
+## A frame's second half: its marks and its outline, laid on the sheet in
+## their colours.
+func _end(cell: Dictionary) -> void:
 	var wide: int = cell["wide"]
 	var tall: int = cell["tall"]
-	var inks := _inks(small, (wide - 2 * PAD) / _size, (tall - 2 * PAD) / _size, String(cell["anim"]))
+	var inks := _marked(wide, tall)
 	var out := PackedInt32Array()
 	out.resize(inks.size())
 	for i in inks.size():
@@ -324,30 +334,37 @@ func _nearest(colour: int) -> int:
 	return best
 
 
-## The frame `small` (`w` by `h` of its kind's inks) of `anim`, grown: PAD
-## clear pixels round it.
-func _inks(small: PackedByteArray, w: int, h: int, anim: String) -> PackedByteArray:
-	var way := anim.get_slice("_", anim.get_slice_count("_") - 1)
-	var by := _shift(small, w, h, way) * _size
+## A frame's first half: its kind's inks grown, PAD clear pixels round them,
+## its outlines thin, and lit.
+func _begin(cell: Dictionary) -> void:
+	var small := _read(Ink.pixels(cell["small"]))
+	var anim := String(cell["anim"])
+	var wide: int = cell["wide"]
+	var tall: int = cell["tall"]
+	var w := (wide - 2 * PAD) / _size
+	var h := (tall - 2 * PAD) / _size
+	_way = anim.get_slice("_", anim.get_slice_count("_") - 1)
+	_by = _shift(small, w, h, _way) * _size
 	var blow := _blow(small, w, h, anim)
-	var wide := w * _size + 2 * PAD
-	var tall := h * _size + 2 * PAD
-	var inks := _enlarge(small, w, h, wide, tall)
-	var arcs := PackedByteArray()
-	if not blow.is_empty():
-		arcs = _enlarge(blow, w, h, wide, tall)
-	_thin(inks, wide)
-	_light(inks, wide)
-	_break_up(inks, wide, tall, by)
+	_inks = _enlarge(small, w, h, wide, tall)
+	_arcs = PackedByteArray() if blow.is_empty() else _enlarge(blow, w, h, wide, tall)
+	_thin(_inks, wide)
+	_light(_inks, wide)
+
+
+## The frame begun, its flats broken up, with its look's marks, its outline
+## and a blow's sweep.
+func _marked(wide: int, tall: int) -> PackedByteArray:
+	_break_up(_inks, wide, tall, _by)
 	var blade := _ink(_look["sweep"][0]) if _look.has("blade") else CLEAR
-	var pen := GrownPen.new(inks, wide, tall, _size, by + Vector2i(PAD, PAD), _first, blade)
-	GrownLooks.grow(_look, pen, way)
-	_stamp(pen, way, "behind", true)
-	_stamp(pen, way, "over", false)
-	inks = pen.inks
+	var pen := GrownPen.new(_inks, wide, tall, _size, _by + Vector2i(PAD, PAD), _first, blade)
+	GrownLooks.grow(_look, pen, _way)
+	_stamp(pen, _way, "behind", true)
+	_stamp(pen, _way, "over", false)
+	var inks := pen.inks
 	_outline(inks, wide)
-	if not arcs.is_empty():
-		_sweep(inks, arcs, wide)
+	if not _arcs.is_empty():
+		_sweep(inks, _arcs, wide)
 	return inks
 
 
@@ -591,7 +608,7 @@ func _stamp(pen: GrownPen, way: String, layer: String, behind: bool) -> void:
 	var drawings: Dictionary = _look.get(layer, {})
 	var turned := way == "left" and not drawings.has("left")
 	for drawing: Array in drawings.get("right" if turned else way, []):
-		pen.stamp(drawing[2], Vector2i(drawing[0], drawing[1]), _look["key"], behind, turned, _look.get("within", false))
+		pen.stamp(drawing[2], Vector2i(drawing[0], drawing[1]), _look["key"], behind, turned, not behind and _look.get("within", false))
 
 
 ## One pixel of outline round the figure: the darkest tone of what it borders.

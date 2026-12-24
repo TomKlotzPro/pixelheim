@@ -570,7 +570,7 @@ func _draw_ahead(place: MapData, arrival: Vector2i) -> void:
 	for spawn: Dictionary in Bestiary.spawns_on(place.id):
 		var kind := Bestiary.species_of(spawn, place.region_at(Vector2i(spawn["x"], spawn["y"])))
 		_ahead.also("art_foes", func() -> void: PunyArt.frames(PunyArt.monster(kind)))
-	# A dungeon's named one is drawn anew at its size, a frame a unit
+	# A dungeon's named one is drawn anew at its size, a step a unit
 	# (GrownArt); the open country's, far from its gates, as the hero walks.
 	if not ReachPlane.holds(place.id):
 		var ahead := _ahead

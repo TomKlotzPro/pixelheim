@@ -398,7 +398,7 @@ func _physics_process(delta: float) -> void:
 
 
 ## Fafnyr drawn at his size while the town lights its lanterns (GrownArt), a
-## frame of him every few ticks: he is whole well before he lands.
+## step every few ticks: he is whole well before he lands.
 func _draw_dragon() -> void:
 	if Engine.get_physics_frames() % 4 != 0:
 		return

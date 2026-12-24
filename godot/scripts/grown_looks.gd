@@ -22,6 +22,8 @@ const HOT := "3a0b08 6e180c a82a0e dc4a16 ff7e26 ffb040 ffdc7a fff6cf"
 const IVORY := "2b211f 4c3d35 71604f 96836a b9a583 d8c6a0 efe2c0 fffaea"
 const GOLD := "2e1a0c 553110 83521a b27a26 d9a43a f2cc5c ffea96 fffbd6"
 const COLD := "0a1a2a 123a52 1c6480 2e9cc0 5ad0ee 9af0ff d4fcff ffffff"
+## One of Ironheart's two smokestacks, its fire showing at the top.
+const STACK := ["#fhHhf#", "IhHYHhj", "iIIiijj", ".#iij#.", ".#Iij#.", ".#Cdd#.", ".#Iij#.", ".#iij#.", ".#ijj#.", ".#ijj#.", ".#ijj#."]
 
 const LOOKS := {
 	"greymaw": {
@@ -138,7 +140,18 @@ const LOOKS := {
 		"grow": [["", "moss", "m", 6]],
 		"key": {
 			"R": "r5", "r": "r4", "q": "r2", "W": "w7", "c": "b6", "C": "b5", "y": "y6", "Y": "y5", "T": "b7", "t": "b6", "M": "m6", "m": "m4",
-			"f": "y7",
+			"n": "m3", "S": "b5", "s": "b4", "d": "b3", "D": "b2",
+		},
+		"behind": {
+			"down": [[4, 0, [
+				"........MMMm..MMMM......", ".....MMMmMmMMMmMMmMm....", "...MMmMmSmMmSmMmmSmmmn..", "..MmMmSSmSmSSsmSmssmsmn.",
+				".MmSmSSSSsSSSsSssssmsmmn", ".MSSmSSSssssssssssmsssmn", "MSSSSSsssssssssssssssddn", "SSSSssssssssssssssssdddD",
+				"SSSssssssssssssssssddddD", "Ssssssssssssssssssddddd.",
+			]]],
+			"right": [[1, 4, [
+				"....MMm..", "..MMmMMMm", ".MMmMmmMM", ".MmSmmsmm", "MmSSmSsmm", "MSSSsSssm", "mSSsSssss", "SSSssssdd", "SmSsssddd", "SmsssdddD",
+				"Sssssdddd", "ssssdddDD", ".sssddDDD", ".ssdddDDD", "..sddDDDD", "..ddDDDD.", "...DDDD..",
+			]]],
 		},
 		"over": {
 			"down": [
@@ -154,11 +167,16 @@ const LOOKS := {
 				[8, 13, [".RRr", "RWRr", ".cC."]],
 			],
 			"up": [
-				[8, 13, ["MmMMmMmMMmMMmM", "mMmMMMmMmMMmMm", ".m.mMm.mMm.m..", "...m....m....."]],
+				[4, 0, [
+					"........MMmMMMMm........", "......MMMMMMMMMMMM......", "....MmMMMmMnMmmMMMMM....", "...MmMmnnmnSmMmMmnMMM...",
+					"..MMmMMSSnSSnmMmmsmMMM..", "..MnMmnSSSSsSmMmnsnmmM..", ".MmSMmSSSSsssnmMsssmMmM.", ".MnSnMSSSsssssmnsssMnnM.",
+					"SnSSSmSSSsssssMssssndddd", "SSSSSnsSsDSsssmssssddddd", "SSSSSssssDSsssnsdsdddddd", "SSSSSsssssDSsssdddddddDd",
+					"#ssSssssssDSssdddddddDD#", "#ssssssssssDSsdddddddDD#", ".#sssssssssDSdddddddDD#.", ".#ssssssssDsdddddDdDDD#.",
+					"..#ssssssddDsdddDDDDD#..", "..#sssddsdddDsddDDDDD#..", "...#ssddddddDDdDDDDD#...", "....##ddddddDDDDDD##....",
+					"......##dddDDDDD##......", "........########........",
+				]],
 				[19, -2, [".RRR.", "RWRRr", "RRRWr", ".#cC.", "..cC."]],
-				[10, 15, [".RRr", "RWRr", ".cC."]],
-				[17, 17, [".RR..", "RWRr.", ".cC.."]],
-				[20, 13, [".f.", "fRf", ".f."]],
+				[5, 13, [".RRr...", "RWRr.R.", ".cC.RWr", ".....c."]],
 			],
 		},
 	},
@@ -481,6 +499,9 @@ const LOOKS := {
 		"map": "171717=# 2c2c2c=i1 3f3f3f=i2 545454=i3 818181=i4 b1b1b1=i5 790f09=c2 b53927=c3 e9624f=c4 ffb75b=h4 fff1c5=i6 f4f4f4=h7",
 		"stuff": {"c": "iron", "i": "iron"}, "shines": "h", "sweep": ["h7", "h7", 3],
 		"within": true, "key": {"I": "i6", "i": "i5", "j": "i3", "h": "h5", "H": "h6", "Y": "h7", "f": "h3", "F": "h2", "C": "c6", "c": "c4", "d": "c2"},
+		"behind": {
+			"down": [[6, -3, STACK], [19, -3, STACK]], "right": [[8, -3, STACK]], "up": [[6, -3, STACK], [19, -3, STACK]],
+		},
 		"over": {
 			"down": [
 				[12, 15, ["#hY#..#Yh#", "##H#..#H##"]],
