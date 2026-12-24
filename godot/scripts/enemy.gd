@@ -211,6 +211,10 @@ var _taken: Array[Vector2i] = []
 var _flinch_tween: Tween
 var rest_scale := Vector2.ONE
 var rest_at := Vector2.ZERO
+## How far its feet are under its sprite's middle, in the world's pixels.
+var feet := Juice.FEET
+## Its drawing at its size, a grown one's (_grow), or null.
+var grown: GrownArt
 ## Its walk (PIX-243): stepping with the ground it covers, wandering slowly
 ## or hunting fast.
 var gait: Gait
@@ -307,6 +311,9 @@ func _ready() -> void:
 		sprite.self_modulate = tint * Color(float(own[0]), float(own[1]), float(own[2]))
 	sprite.scale = Vector2.ONE * size
 	sprite.position = Vector2(0, PunyArt.lift(art) * size)
+	feet = Juice.FEET * size
+	if growth(fighter) > 1:
+		_grow()
 	rest_scale = sprite.scale
 	rest_at = sprite.position
 	# Its own flash and dissolve (PIX-226); the week's legend outlined in its
@@ -316,12 +323,12 @@ func _ready() -> void:
 	play("idle")
 	# Its shadow under it, a boss's glow, then its body over them.
 	var near := float(Packs.rules()["ring"]["near"])
-	edge = edge_of(drawing.lay_shadow(size), body_of(fighter).x / 2.0)
+	edge = edge_of(drawing.lay_shadow(roundi(rest_scale.x)), body_of(fighter).x / 2.0)
 	beyond = maxf(0.0, edge - near)
 	farthest = body_of(fighter).x / 2.0 + near
 	add_child(sprite)
 	# Its words over its head as drawn, and over what it wears on it.
-	depth = HERO_FEET - drawing.measure_head(size)
+	depth = HERO_FEET - drawing.measure_head(roundi(rest_scale.x))
 	# Fafnyr and Morvax fight with their own attacks too (PIX-150); an elite
 	# has its family's one trick (PIX-155), a named monster one of its own
 	# besides (PIX-156).
@@ -347,6 +354,18 @@ func _ready() -> void:
 	drawing.raise_bars()
 
 
+## Drawn anew at its size on the world's own pixels (GrownArt), its sprite
+## at 1x of them, in its look's own colours and no tint (a ghost is still seen
+## through). Until its last frame is drawn it wears its kind's pixels.
+func _grow() -> void:
+	grown = GrownArt.of(fighter)
+	sprite.sprite_frames = grown.frames
+	sprite.scale = Vector2.ONE
+	sprite.self_modulate = Color(1.0, 1.0, 1.0, sprite.self_modulate.a)
+	if world == null or not world.sliced():
+		grown.finish()
+
+
 ## What the world asks of its drawing (Foes, each frame): the words over its
 ## head make way for a hero standing under them, and its tag reads the
 ## pack's level (EnemyDrawing).
@@ -359,6 +378,8 @@ func show_level(level: int) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if grown != null:
+		grown.tick()
 	# A foe crossing a map's shallows wades as the hero does (PIX-548).
 	var waded: Dictionary = world.map.shallows
 	if not waded.is_empty() or has_meta(&"waded"):
@@ -568,7 +589,7 @@ func take_fright(to_player: Vector2) -> void:
 ## little before it runs.
 func _flinch(to_player: Vector2) -> void:
 	var shape := Juice.SET_OFF
-	var back := -to_player.normalized() * 2.0 + Vector2(0, Juice.FEET * rest_scale.y * (1.0 - shape.y))
+	var back := -to_player.normalized() * 2.0 + Vector2(0, feet * (1.0 - shape.y))
 	_flinch_tween = sprite.create_tween()
 	_flinch_tween.tween_property(sprite, "scale", rest_scale * shape, 0.05)
 	_flinch_tween.parallel().tween_property(sprite, "position", rest_at + back, 0.05).set_ease(Tween.EASE_OUT)
@@ -1664,7 +1685,7 @@ func _drop() -> void:
 	if carried != Vector2.ZERO and test_move(global_transform, carried):
 		carried = Vector2.ZERO
 	sprite.scale = rest_scale * Juice.DROP
-	sprite.position = rest_at + Vector2(0, Juice.FEET * rest_scale.y * (1.0 - Juice.DROP.y))
+	sprite.position = rest_at + Vector2(0, feet * (1.0 - Juice.DROP.y))
 	var spring := sprite.create_tween().set_parallel()
 	spring.tween_property(sprite, "scale", rest_scale, Juice.SPRING_SECONDS).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	spring.tween_property(sprite, "position", rest_at + carried.round(), Juice.SPRING_SECONDS).set_ease(Tween.EASE_OUT)

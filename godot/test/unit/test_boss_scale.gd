@@ -2,7 +2,7 @@ extends GutTest
 ## Bosses on the art's own grid (PIX-314): every kind, every elite, every
 ## named monster and the foes the story sizes are drawn at whole sizes, so
 ## each of the art's pixels is a square of whole world pixels like
-## everything round it. Grown by fractions (combat.json's 1.3 to 2.2 times
+## everything round it (a grown foe's one of them: GrownArt). Grown by fractions (combat.json's 1.3 to 2.2 times
 ## their kinds' 1.15 to 1.3) the Tidecaller drew at 2.86, the Seam Warden at
 ## 1.92 and the Hollow King at 2.38, their pixels uneven and fatter than the
 ## world's. A boss is still bigger than its kind; its name, level and crown
@@ -89,8 +89,8 @@ func test_a_boss_is_drawn_on_its_own_whole_pixels() -> void:
 		var foe := _foe(fighter)
 		var who := String(fighter["name"])
 		var size: float = foe.sprite.scale.x
-		assert_eq(foe.sprite.scale, Vector2.ONE * Enemy.drawn_size(fighter), "%s: drawn its size" % who)
-		assert_true(_whole(size) and size >= 2.0, "%s: drawn at %s, a whole size, bigger than its kind" % [who, size])
+		assert_eq(size, 1.0, "%s: drawn on the world's own pixels (GrownArt)" % who)
+		assert_eq(int(foe.sprite.sprite_frames.get_meta(&"grown", 1)), Enemy.drawn_size(fighter), "%s: at its size" % who)
 		var frame: Texture2D = foe.sprite.sprite_frames.get_frame_texture(foe.sprite.animation, 0)
 		var corner: Vector2 = foe.sprite.position - frame.get_size() * size / 2.0
 		assert_eq(corner, corner.round(), "%s: its frame's corner on a whole pixel" % who)

@@ -120,6 +120,21 @@ static func used(frame: Texture2D) -> Rect2i:
 	return _used[frame]
 
 
+## What is measured of `small`, a kind's frame, told of `frame`, the same
+## one drawn `size` times as big with `pad` clear pixels round it (GrownArt):
+## its head and feet stay where they were, whatever is drawn over them.
+static func grown(frame: Texture2D, small: Texture2D, size: int, pad: int) -> void:
+	var drawn := _head(small)
+	_heads[frame] = Rect2(drawn.position * size, drawn.size * size)
+	var ink := used(small)
+	_used[frame] = Rect2i(ink.position * size + Vector2i(pad, pad), ink.size * size)
+
+
+## The frame's own pixels, a copy to draw on.
+static func pixels(frame: Texture2D) -> Image:
+	return _image(frame).duplicate()
+
+
 ## The frame's own pixels, its sheet fetched once.
 static func _image(frame: Texture2D) -> Image:
 	if not frame is AtlasTexture:
