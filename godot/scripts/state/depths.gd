@@ -338,6 +338,9 @@ static func dress(map: MapData) -> MapData:
 			for x in range(int(cut["x"]), int(cut["x"]) + int(cut["w"])):
 				if map.grid.get(Vector2i(x, y), "") == "floor":
 					map.grid[Vector2i(x, y)] = "ford"
+	# The watch's bells hung on a planned floor (WatchBells).
+	for bell: Dictionary in entry.get("bells", []):
+		map.grid[_cell(bell)] = "bell"
 	# What is pinned to its walls to be read (the cellars' duty roster).
 	for pinned: Dictionary in entry.get("notes", []):
 		map.notes[_cell(pinned)] = String(pinned["note"])

@@ -53,7 +53,7 @@ var bells: Array[Dictionary] = []
 ## Rings and foes that fell in, this visit.
 var rung := 0
 var fell_in := 0
-## The harness's (`--ring`): each rung whenever it helps the hero.
+## The harness's (`ringing`): each rung whenever it helps the hero.
 var by_itself := false
 ## The roll call: the floor's `roll`, how many of its bells have answered in
 ## their order, whether its bars are up, and what bars the way till then.
@@ -65,6 +65,7 @@ var _grilles: Array[Sprite2D] = []
 ## The bell the hero stands by, and those shown they would answer it.
 var _near := {}
 var _shown: Array[int] = []
+var _drew := false
 
 static var _art: Array[Texture2D] = []
 
@@ -249,7 +250,11 @@ func _physics_process(_delta: float) -> void:
 		_call_out(world, bell)
 		(bell["sprite"] as Sprite2D).skew = lean(float(bell["again"]) - GameClock.played(), still)
 	_foretell()
-	queue_redraw()
+	# Drawn while there is a ring to see, and once more to take it back.
+	var draws := not _near.is_empty() or bells.any(func(bell: Dictionary) -> bool: return _since(bell) < _hears() / SWEEP + FADES)
+	if draws or _drew:
+		queue_redraw()
+	_drew = draws
 
 
 ## Those of the watch within hearing of `bell` who would answer it now.

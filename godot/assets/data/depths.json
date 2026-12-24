@@ -104,7 +104,7 @@
       "name": "The Greyhold Cellars",
       "region": "cellars",
       "idea": {
-        "about": "What this dungeon gives the player to play with (features/watch_bells): a map's `bell` cells are Captain Hale's watch bells. Rung, or struck, a bell is heard `hears` cells round, and whoever of its `watch` hears it falls in: one at peace marches to the bell and stays `stays` seconds in all, one in a fight stands frozen `holds` seconds. The bell then rests `rests` seconds, and whoever answered it is deaf to every other as long. A foe with a name of its own takes no orders. A floor's `notes` are pinned to its walls to be read, and its `roll` is its named bells in the order of their watches: rung in that order, they raise its `bars`.",
+        "about": "What this dungeon gives the player to play with (features/watch_bells): a map's `bell` cells are Captain Hale's watch bells. Rung, or struck, a bell is heard `hears` cells round, and whoever of its `watch` hears it falls in: one at peace marches to the bell and stays `stays` seconds in all, one in a fight stands frozen `holds` seconds. The bell then rests `rests` seconds, and whoever answered it is deaf to every other as long. A foe with a name of its own takes no orders. A planned floor's `bells` are hung over what its seed laid. A floor's `notes` are pinned to its walls to be read, and its `roll` is its named bells in the order of their watches: rung in that order, they raise its `bars`.",
         "kind": "bells", "watch": ["hollow_guard", "skeleton"], "hears": 8, "holds": 2.0, "stays": 10.0, "rests": 20.0
       },
       "entrance": {"x": 4, "y": 27},
@@ -133,6 +133,7 @@
           "mapId": "cellars_crypt",
           "lift": 1,
           "find": "cellars_badge",
+          "bells": [{"x": 46, "y": 14}],
           "tint": [0.9, 0.93, 1.02],
           "light": [0.25, 0.26, 0.36],
           "plan": {

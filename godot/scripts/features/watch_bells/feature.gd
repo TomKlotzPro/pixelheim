@@ -1,8 +1,8 @@
 extends Feature
 ## areas: dungeon combat +cellars*
 ## The Greyhold cellars' watch bells in the harness and at the hero's hand:
-## their map layer (BellsLayer), E and a blow on them, `--ring` and the
-## report's watch=, their rows beside this script and their flows in
+## their map layer (BellsLayer), E and a blow on them, `--ring`, `ringing` and
+## the report's watch=, their rows beside this script and their flows in
 ## tools/flows.d/watch_bells.txt. The rule is WatchBells' (watch_bells.gd).
 
 
@@ -10,12 +10,18 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"watch_bells": BellsLayer.new()}
 
 
-## `--ring`: each bell rung whenever it may be and a foe that would answer it
-## fights the hero: the most a bell can do for them in a fight, to measure.
+## `--ring 2,13,11,13`: the bells on those cells rung, one after the other.
 func step_ring(h: Harness) -> void:
-	var bells := of(h.world.view)
-	if bells != null:
-		bells.by_itself = true
+	var cells := h.flags.list("--ring")
+	for i in range(0, cells.size(), 2):
+		interact(h.world, Vector2i(int(cells[i]), int(cells[i + 1])))
+		await h.get_tree().create_timer(0.5).timeout
+
+
+## `ringing`: each bell rung whenever it may be and a foe that would answer it
+## fights the hero: the most a bell can do for them in a fight, to measure.
+func step_ringing(h: Harness) -> void:
+	of(h.world.view).by_itself = true
 
 
 ## The bells on `view`'s floor, null where there are none.

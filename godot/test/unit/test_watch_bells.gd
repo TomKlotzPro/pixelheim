@@ -3,9 +3,6 @@ extends GutTest
 ## what it does to them, why no fight is won by ringing alone, the roll call,
 ## and the proof no way out, no find and no stair needs a bell.
 
-const FLOORS := ["cellars", "cellars_crypt", "cellars_hall"]
-const FeatureScript := preload("res://scripts/features/watch_bells/feature.gd")
-
 
 func _numbers() -> Dictionary:
 	return Depths.idea("cellars")
@@ -57,7 +54,8 @@ func test_no_fight_is_won_by_ringing_alone() -> void:
 func test_the_boss_floor_and_other_dungeons_have_none() -> void:
 	for map_id: String in ["cellars_hall", "seacave", "icecave", "shafts", "vault_1"]:
 		assert_eq(Tide.cells_of(MapData.load_by_id(map_id), WatchBells.BELL), [] as Array[Vector2i], map_id)
-	assert_gt(Tide.cells_of(MapData.load_by_id("cellars"), WatchBells.BELL).size(), 0)
+	assert_eq(Tide.cells_of(MapData.load_by_id("cellars"), WatchBells.BELL).size(), 5)
+	assert_eq(Tide.cells_of(MapData.load_by_id("cellars_crypt"), WatchBells.BELL).size(), 1, "and one in the crypt, over the guards' room")
 
 
 ## With the roll call's cell still barred, a hero walks from the way in to
@@ -77,6 +75,10 @@ func test_no_way_needs_a_bell() -> void:
 		assert_true(walked.has(cell + Vector2i.DOWN), "what is pinned at %s is read" % cell)
 	for bell in Tide.cells_of(map, WatchBells.BELL):
 		assert_true(by.call(bell), "the bell at %s is rung" % bell)
+	var crypt := MapData.load_by_id("cellars_crypt")
+	var through := _walked(crypt, Depths.stairs(crypt.id)["up"]["arrive"])
+	for way: Vector2i in crypt.portals:
+		assert_true(through.has(way), "the crypt's way at %s" % way)
 	map.shut.clear()
 	assert_true(_walked(map, map.spawn).keys().any(func(cell: Vector2i) -> bool: return BlackIce.WAYS.any(func(step: Vector2i) -> bool: return cell + step == _at(Interactables.chests_on("cellars").filter(func(chest: Dictionary) -> bool: return chest["id"] == _roll()["chest"])[0]))), "and the last, the bars up")
 
