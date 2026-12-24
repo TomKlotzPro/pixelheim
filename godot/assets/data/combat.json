@@ -5592,14 +5592,14 @@
           "move": "cleave",
           "every": 2.5,
           "tell": 0.8,
-          "spent": 1.0,
+          "spent": 1.4,
           "range": [
             0,
             1.2
           ],
           "length": 1.7,
           "width": 3.0,
-          "power": 1.14,
+          "power": 1.27,
           "swings": true,
           "sound": "troll_attack"
         }
