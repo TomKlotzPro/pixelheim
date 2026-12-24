@@ -1,6 +1,22 @@
 {
   "releases": [
     {
+      "version": "0.477.0",
+      "date": "2026-12-24",
+      "codename": "All Together Now",
+      "notes": [
+        "The big wooden bar is gone: health, energy, skills and gold are small dark pieces in the corners, and the skills fade away when all is calm (\"HUD always shown\" in Options keeps them)",
+        "The first time you meet a named monster it makes an entrance: the camera goes to it, and a card gives its name and its place",
+        "Every blow a named monster strikes is marked first: make it miss and it stands open, but stand still and you lose",
+        "Cleave and Divine Storm hit everything inside the sweep you see, and a blow can no longer knock you onto a stair",
+        "The Sea Cave has a tide: its channels open as the water drains, and rafts lie across them when it comes back",
+        "The Ice Cave is laid with black ice: you slide straight on until something stops you, and only a roll turns a slide",
+        "Tide and ice each hide a chest for whoever masters them",
+        "Signs of the dragon wait along the road, each found once, long before you meet him",
+        "The village remembers: after the ending more than twenty people have a word on what you did, and after dark a few leave their usual spot for Sela's bar or a favourite lamp"
+      ]
+    },
+    {
       "version": "0.476.0",
       "date": "2026-12-24",
       "codename": "Here Be Dragons",

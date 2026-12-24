@@ -1,7 +1,7 @@
 extends GutTest
 ## The journal's quest page as rows (PIX-239): every open thread grouped -
 ## the main story and the quests that carry it, the town and its people, the
-## bounty board - each in the words of the line above the dock, and the one
+## bounty board - each in the words of the Next line, and the one
 ## followed: chosen in the journal, let go once it's done.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
@@ -46,7 +46,7 @@ func test_a_new_hero_has_the_main_story_alone_and_follows_it() -> void:
 	assert_eq(rows[0]["group"], "story")
 	assert_string_starts_with(rows[0]["title"], "Chapter 1")
 	var lead := Bearing.active(state.progression, state.settlement, state.pack.items)
-	assert_eq(rows[0]["line"], Bearing.line(lead), "its line is the line above the dock")
+	assert_eq(rows[0]["line"], Bearing.line(lead), "its line is the Next line")
 	assert_eq(_followed(), Journal.STORY)
 
 
@@ -74,7 +74,7 @@ func test_a_row_says_its_step_its_count_and_when_it_is_ready() -> void:
 	assert_eq(slimes["progress"], "2/3", "the count, apart")
 	assert_false("(2/3)" in slimes["line"], "not said twice")
 	var lead := Bearing.of_quest(Quests.by_id("slime_trouble"), state.progression, state.settlement, state.pack.items)
-	assert_eq(Bearing.line(lead), "%s (2/3)" % slimes["line"], "the line above the dock, less its count")
+	assert_eq(Bearing.line(lead), "%s (2/3)" % slimes["line"], "the Next line, less its count")
 	assert_false(slimes["ready"])
 	var cheese: Dictionary = by_id["cheese_run"]
 	assert_true(cheese["ready"], "the wheel is in the pack")
@@ -118,7 +118,7 @@ func test_a_bounty_followed_leads_to_its_lair() -> void:
 	var greymaw := Hunts.named("greymaw")
 	assert_eq(lead["map_id"], greymaw["mapId"])
 	assert_eq(lead["cell"], Hunts.lair(greymaw), "to its lair")
-	assert_string_contains(lead["step"], greymaw["name"], "the line above the dock names it")
+	assert_string_contains(lead["step"], greymaw["name"], "the Next line names it")
 	assert_eq(_followed(), "greymaw")
 
 

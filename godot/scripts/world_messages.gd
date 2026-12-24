@@ -463,7 +463,7 @@ func _answered(tag: String) -> void:
 		_take_down()
 
 
-## Whether `text` only says what the line above the dock says (PIX-571: on
+## Whether `text` only says what the Next line says (PIX-571: on
 ## the Night of Ash « Carry water from the well... » stood on the plate right
 ## over the same words after "Next").
 func _says_the_line(text: String) -> bool:

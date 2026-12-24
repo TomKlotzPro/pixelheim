@@ -1,0 +1,3 @@
+# The sea cave's tide's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--tide | <seconds> | the sea cave's tide set that many seconds in, from the start of its low water (depths.json's `idea`) | tide | 131

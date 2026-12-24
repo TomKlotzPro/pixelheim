@@ -138,6 +138,20 @@ func test_the_town_at_night_at_every_age() -> void:
 		_check("the town at age %d" % tier, _drawn(MapData.load_tiered("town", projects, 1)), moving)
 
 
+## The same once the story is told, the five lanterns left on the square.
+func test_the_town_at_night_with_the_five_lanterns() -> void:
+	GameState.progression.prologue = Prologue.DONE
+	GameState.progression.story_seen.append("ending_home")
+	for tier in range(1, Town.MAX_TIER + 1):
+		GameState.settlement.town_tier = tier
+		var projects := Town.projects_through(tier)
+		GameState.settlement.projects.assign(projects)
+		var root := _drawn(MapData.load_tiered("town", projects, 1))
+		assert_eq(root.get_tree().get_nodes_in_group(Stage.LANTERN_ROW).filter(func(node: Node) -> bool: return root.is_ancestor_of(node)).size(), 5)
+		_check("the town at age %d, its lanterns left" % tier, root)
+	GameState.progression.story_seen.erase("ending_home")
+
+
 ## The village seen from the Reach at every age (PIX-311): its lamps stand
 ## close there, small, and at the City age a light to each crowded one of
 ## the ground's blocks with fifteen.

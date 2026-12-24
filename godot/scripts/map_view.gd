@@ -202,6 +202,8 @@ var shafts: Array[PointLight2D] = []
 ## floor's in a cave, PIX-255; the ground's in the open air, PIX-398), null
 ## on a map with none; and the cold lights the ice gives back.
 var frozen: ShaderMaterial
+## A dungeon floor's stone (DungeonLayer): the tide raises its water.
+var stone: ShaderMaterial
 var ice_lights: Array[PointLight2D] = []
 ## The ruins burning on the Night of Ash (PIX-197): [{rect, nodes}], in
 ## Town.ruins' order, so the dawn can put them out one by one.
@@ -516,6 +518,9 @@ func _plan_hamlet() -> void:
 	# settlement's dressing is, with the townsfolk's wishes built (PIX-642).
 	var day := Gathering.day_of(GameState.world.steps)
 	var yards := Yards.plan(data, buildings["pieces"], GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day)) if data.id == "town" else ([] as Array[Dictionary])
+	# And the wood Fafnyr brings Maren.
+	if data.id == "town":
+		yards.append_array(Remembers.wood(GameState.progression))
 	# The farmland round its walls on the Reach (PIX-397), laid the same way.
 	yards.append_array(Farmland.plan(data, GameState.town_tier()))
 	if Hamlet.look_of(data.id) == "" and yards.is_empty():

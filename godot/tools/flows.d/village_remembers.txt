@@ -1,0 +1,45 @@
+# The village remembers: its flows, read after tools/flows.txt as its own
+# (scripts/features/village_remembers/), a line each as in flows.txt.
+#
+# Fafnyr before the collar, each a short word in the place the hero comes by
+# (`remembers`: a run without it is never stopped by them), in its chapter
+# and once: the hollow in the ash on the way to Blackiron, the voice in the
+# smoke over the Frostgate, the word from under the mountain road.
+trace-hollow | remembers --map overworld --at 43,20 --seen maren_tin --delivered slime_trouble,herbs_for_vex,letter_wenna,maren_relics --built the_inn --hunted tidecaller --wait 2 --lang en | map=overworld open=dialogue_box said=Something very large lay down here.* remembers=trace:hollow | travel field story
+trace-hollow-early | remembers --map overworld --at 43,20 --seen maren_tin --wait 2 | map=overworld open=none remembers= | travel field story
+trace-hollow-once | remembers --map overworld --at 43,20 --seen maren_tin,trace:hollow --delivered slime_trouble,herbs_for_vex,letter_wenna,maren_relics --built the_inn --hunted tidecaller --wait 2 | map=overworld open=none remembers=trace:hollow | travel field story
+trace-smoke | remembers --map frostgate --at 27,8 --seen maren_tin,hale_order_book,liane_sums --delivered slime_trouble,herbs_for_vex,letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics --built the_inn,street_lamps --settlers wenna --hunted tidecaller,seam_warden,hollow_captain,rimefang --wait 2 --lang en | map=frostgate open=dialogue_box said=The wind turns.* remembers=trace:smoke | story
+trace-cough | remembers --map mountain_road --at 24,17 --seen maren_tin,maren_confession --ready letter_morvax --wait 2 --lang en | map=mountain_road open=dialogue_box said="Morvax\?" A long breath.*Morvax coughs\." remembers=trace:cough | story travel
+trace-cough-fr | remembers --map mountain_road --at 24,17 --seen maren_tin,maren_confession --ready letter_morvax --wait 2 large overflow --lang fr | map=mountain_road open=dialogue_box said=.*Morvax tousse.* overflow=0 | story travel lang
+# Bram on what he saw under the beam, once, then his own lines again.
+bram-wheel | --map town --at 36,29 --seen maren_tin --delivered slime_trouble,herbs_for_vex,maren_relics --built the_inn --keys w,e --lang en | open=dialogue_box said=Keep this to yourself\..* | town story
+bram-wheel-early | --map town --at 36,29 --seen maren_tin --keys w,e --lang en | open=dialogue_box said=(?!Keep this).+ | town story
+# After the collar Fafnyr answers for the roofs, once, by day, at Maren's
+# end of town; the wood he brings stands by her wall from then on, and E
+# there says whose it is.
+roofs | remembers --map town --at 21,12 --seen maren_tin,bells_collar --wait 3 --lang en | map=town scene=roofs | town story
+roofs-night | remembers --map town --at 21,12 --seen maren_tin,bells_collar night --wait 3 | map=town open=none | town story night
+roofs-wood | remembers --map town --at 18,11 --seen maren_tin,bells_collar,roofs --keys w,e --lang en | map=town open=none remembers=wood plate=Maren's wood, stacked by Fafnyr\..* | town story
+roofs-fr | --map town --at 21,12 --seen maren_tin,bells_collar --story roofs --wait 9 large overflow --lang fr | map=town scene=roofs overflow=0 | town story lang
+# After the ending: a word each on what the hero did, said once before their
+# own; over a counter too; and Fafnyr on Hilda's chimney of a morning, the
+# five lanterns left on the square.
+after-hessa | --map town --at 8,7 --seen maren_tin,bells_collar,ending_home --keys w,e --lang en | open=dialogue_box said=Somebody put down fifty years of waiting.* remembers=.*lanterns5.* | town story
+after-hessa-once | --map town --at 8,7 --seen maren_tin,bells_collar,ending_home,said:after_shrine_keeper --keys w,e --lang en | open=dialogue_box said=I keep the shrine\..* | town story
+after-hessa-before | --map town --at 8,7 --seen maren_tin,bells_collar --keys w,e --lang en | open=dialogue_box said=I keep the shrine\..* remembers= | town story
+after-odo-fr | --map town_shop --at 8,3 --seen maren_tin,bells_collar,ending_stay --keys w,e large overflow --lang fr | open=shop_screen said=Vous avez frappé à toutes les portes.* overflow=0 | town trade story lang
+after-garrick | --map blackiron --at 20,19 --seen maren_tin,bells_collar,ending_home --keys w,e --lang en | open=dialogue_box said=The board over the shaft.* | story
+chimney-morning | --map town --at 55,20 --seen bells_collar,ending_home --hour 08:00 | map=town remembers=chimney lanterns5 | town story
+chimney-evening | --map town --at 55,20 --seen bells_collar,ending_home --hour 18:00 | map=town remembers=lanterns5 | town story
+# A few villagers spend the evening somewhere (Evenings): on the square, at
+# the gate and at Sela's, and say so there; by day they're home. Nobody goes
+# in sight: beside the hero as night falls Bram has his own lines still, and
+# in the inn he and Loras come in by the door and walk to their places. A
+# letter for him finds him at the bar.
+evening-town | --map town --at 40,26 --town-tier 4 --settlers iva,wren,loras --delivered letter_aske --hunted rimefang --hour 21:00 | map=town remembers=villager_ana@33,27 settler_mira@38,23 settler_tomas@39,5 frost_aske@46,20 | town story night
+evening-inn | --map town_inn --at 10,5 --town-tier 3 --settlers loras --hour 21:00 --keys w,e --lang en | map=town_inn open=dialogue_box said=Somebody has to lean on the bar\..* remembers=villager_bram@10,4 settler_loras@18,5 | town story night rooms
+evening-falls | --map town --at 36,29 --town-tier 3 nightfall --keys w,e --lang en | map=town open=dialogue_box said=(?!Somebody has to lean on the bar).+ remembers=(?!.*bram).* | town story night
+evening-comes-in | --map town_inn --at 10,6 --town-tier 3 --settlers loras nightfall --wait 9 | map=town_inn open=none remembers=villager_bram@10,4 settler_loras@18,5 | town story night rooms
+evening-post | --map town_inn --town-tier 3 --hour 21:00 --post club_ola_reply --keys e,e | map=town_inn post=.*bag:0,sent:2 stamps=town open=none | town story night quest
+evening-inn-day | --map town_inn --at 10,5 --town-tier 3 --settlers loras --keys w,e | map=town_inn open=none | town story rooms
+evening-tomas-fr | --map town --at 39,6 --town-tier 3 --hour 21:00 --keys w,e large overflow --lang fr | open=dialogue_box said=Cette lampe-là, c'est ma préférée.* overflow=0 | town story night lang

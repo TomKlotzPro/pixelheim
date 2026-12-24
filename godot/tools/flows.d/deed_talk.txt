@@ -9,8 +9,8 @@ deed-hire | --map blackiron --seen maren_tin --delivered letter_pell --ready bra
 deed-hire-once | --map blackiron --seen maren_tin --delivered letter_pell --ready brann_goblin --at 20,19 --talk-to mines_brann --keys e,1,wait,e,wait,w,e,e,e,e,wait,e --lang en | open=dialogue_box said=Since your letter.* | story quest
 deed-hire-fr | --map blackiron --seen maren_tin --delivered letter_pell --ready brann_goblin --at 20,19 --talk-to mines_brann --keys e,1,wait,e,wait,w,e --lang fr | open=dialogue_box said=Un gobelin dans mon équipe.* | story quest lang
 # Lantern Night as Maren saw it.
-deed-lantern | --lantern wait --seen maren_tin --map town --at 12,7 --deed lantern --keys w,e --lang en | open=dialogue_box said=Every lamp on the Reach.* | town story
-deed-lantern-fr | --lantern wait --seen maren_tin --map town --at 12,7 --deed lantern --keys w,e --lang fr | open=dialogue_box said=Toutes les lampes de la Marche.* | town story lang
+deed-lantern | --lantern wait --seen maren_tin,said:after_elder --map town --at 12,7 --deed lantern --keys w,e --lang en | open=dialogue_box said=Every lamp on the Reach.* | town story
+deed-lantern-fr | --lantern wait --seen maren_tin,said:after_elder --map town --at 12,7 --deed lantern --keys w,e --lang fr | open=dialogue_box said=Toutes les lampes de la Marche.* | town story lang
 # A fall in the marsh: Hessa has no word for the marsh, only for a fall,
 # said before her question.
 deed-fall | --map town --at 8,7 --deed fall:marsh --keys w,e --lang en | open=dialogue_box said=Fell, did you\?.* | town story

@@ -49,7 +49,7 @@ static func elder_story(seen: Array, hunted := []) -> Dictionary:
 ## How the hero ended it: Morvax's choice (PIX-253 step 10), "home" or
 ## "stay", or "" before. The ending played is in the story ledger. Asked
 ## whenever the main quest looks for its next step (twice a second, by the
-## line above the dock), so it reads the moments from this class's own copy
+## Next line), so it reads the moments from this class's own copy
 ## of story.json, not Cutscene's (parsed afresh each time).
 static func ending_of(seen: Array) -> String:
 	for choice: String in [Homecoming.HOME, Homecoming.STAY]:
@@ -69,3 +69,8 @@ static func ending_scene(choice: String) -> String:
 ## and the old throne's with the old saves, PIX-319).
 static func _moment(key: String) -> String:
 	return String(_data()["moments"].get(key, ""))
+
+
+## What the hero notices of Fafnyr before the collar comes off (Remembers).
+static func traces() -> Array:
+	return _data()["traces"]["list"]

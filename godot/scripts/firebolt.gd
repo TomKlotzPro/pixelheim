@@ -6,6 +6,9 @@ extends Node2D
 ## strikes the hero it meets, and is spent against a wall or once it has
 ## flown its distance (eight tiles for a firebolt).
 
+## It took health from the hero: not when a roll or a ward took it.
+signal hurt
+
 const TILE := 16.0
 const RANGE := 8.0 * TILE
 ## It strikes a hero whose chest it passes this close to (the width of the
@@ -115,6 +118,7 @@ func _physics_process(delta: float) -> void:
 		if GameState.hero.hp < before:
 			var fire := look == "flame"
 			Sound.play("firebolt_hit" if fire else "hit_arrow")
+			hurt.emit()
 		queue_free()
 		return
 	if flown > flies or not world.map.is_walkable(Vector2i((position / TILE).floor())):

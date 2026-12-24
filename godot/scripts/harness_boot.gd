@@ -44,7 +44,8 @@ static func boot(flags: HarnessFlags, state: Node) -> void:
 	# same dice), all as the run before; unseeded, a flow whose loot rolled
 	# another way read differently on every run. With GameClock and the
 	# stepped frames (tools/flows.sh), a flow is the same run each time.
-	seed(GameState.HARNESS_SEED)
+	# `--dice N` throws others: a balance pass measures a fight over several.
+	seed(GameState.HARNESS_SEED + int(flags.value("--dice", "0")))
 	state.settings.load_file()
 	# `--lang xx` picks the run's language (PIX-195).
 	Text.apply(flags.value("--lang", state.settings.language))
@@ -63,6 +64,8 @@ static func boot(flags: HarnessFlags, state: Node) -> void:
 		state.settings.read_only = true
 		# The default soundtrack, whatever the player's: a flow names its files.
 		state.settings.soundtrack = GameSettings.SOUNDTRACKS[0]
+		# And the HUD's own rules, whatever the player keeps shown.
+		state.settings.hud_always = false
 		# `still`: the run with Reduce motion on, as a player can set it.
 		if flags.has("still"):
 			state.settings.reduce_motion = true

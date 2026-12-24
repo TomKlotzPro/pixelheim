@@ -180,6 +180,23 @@ func test_a_map_alone_runs_on_past_its_edge() -> void:
 		assert_true(("tree" if map_id == "town" else "peak") in past, "%s: it runs on" % map_id)
 
 
+## What a dungeon plays with is no plain floor on its plan: black ice is
+## ice, a tide's channel is water, and a raft lies across it as a jetty does.
+func test_what_a_dungeon_plays_with_is_drawn_as_it_is() -> void:
+	for place: Array in [["icecave", "glaze", "ice"], ["seacave", "ford", "shore"], ["seacave", "raft", "span"]]:
+		var sheets := _on([{"id": place[0], "at": Vector2i.ZERO}] as Array[Dictionary])
+		var page := _chart(sheets)
+		var spans := page.things.filter(func(thing: Array) -> bool: return thing[0] == "span").map(func(thing: Array) -> int: return thing[4])
+		var grid: Dictionary = (sheets[0]["map"] as MapData).grid
+		var cells := grid.keys().filter(func(cell: Vector2i) -> bool: return grid[cell] == place[1])
+		assert_gt(cells.size(), 0, "%s has its %s" % [place[0], place[1]])
+		for cell: Vector2i in cells:
+			if place[2] == "span":
+				assert_true(cell.y * page.cells.x + cell.x in spans, "%s at %s" % [place[1], cell])
+			else:
+				assert_eq(page.washes.get_pixelv(cell).to_rgba32(), MapGround.WASHES[place[2]].to_rgba32(), "%s at %s" % [place[1], cell])
+
+
 ## Worked out once: the same page again is the same chart, and a village
 ## grown is another.
 func test_a_page_is_worked_out_once() -> void:

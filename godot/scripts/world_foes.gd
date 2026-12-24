@@ -58,6 +58,8 @@ var arrived_at := -100.0
 ## When something last hunted the hero, and whether a boss did.
 var hunted_at := -100.0
 var hunted_by_boss := false
+## And one in its second act: the music rises (Soundscape.refresh).
+var boss_raised := false
 var noticed_at := -100.0
 ## When a boss or a named monster last saw the hero: its entrance holds the
 ## first-time hints a while (PIX-341, Hud.hint).
@@ -315,6 +317,8 @@ static func seen_feet(seen: Array, hero: Vector2) -> Array[Vector2]:
 func _process(_delta: float) -> void:
 	if world == null or world.player == null:
 		return
+	if _enters != 0:
+		_make_entrance()
 	if _coming > 1:
 		_coming -= 1
 	elif _coming == 1 and (world.map == null or keep_hours(false, 1) == 0):
@@ -618,6 +622,23 @@ func guarded(enemy: Enemy) -> bool:
 	return _standing().get(enemy.named["guards"], []).any(func(guard: Enemy) -> bool: return guard.state != EnemyState.FLEE)
 
 
+## A named foe met for the first time, by its id: its entrance begins at the
+## next frame, never inside the tick it noticed the hero in.
+var _enters := 0
+
+
+func _make_entrance() -> void:
+	var foe := instance_from_id(_enters) as Enemy
+	_enters = 0
+	# Nor while a door takes the hero elsewhere: the foe goes with the place.
+	if foe == null or foe.is_queued_for_deletion() or foe.dying or foe.stood_down or world.player.dead or world._passing:
+		return
+	var entrance := BossEntrance.new()
+	entrance.world = world
+	entrance.enemy = foe
+	world.add_child(entrance)
+
+
 ## Something has seen the hero: a growl (SFX.bump), not more than once a beat.
 func on_enemy_noticed(enemy: Node) -> void:
 	var now := GameClock.played()
@@ -637,6 +658,8 @@ func on_enemy_noticed(enemy: Node) -> void:
 	hunted_by_boss = hunted_by_boss or fights_like_boss(enemy)
 	if enemy.fighter.has("named"):
 		world.messages.log_fight(Hunts.named(enemy.fighter["named"])["seen"])
+		if BossEntrance.due(enemy as Enemy):
+			_enters = enemy.get_instance_id()
 
 
 ## A monster far below the hero has seen them and runs (PIX-251): a yelp,

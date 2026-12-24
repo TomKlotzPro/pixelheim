@@ -4,6 +4,10 @@
     "seacave": {
       "name": "The Sea Cave",
       "region": "seacave",
+      "idea": {
+        "about": "What this dungeon gives the player to play with (features/tide): the sea comes in and goes out, `low`, `rise`, `high` and `fall` seconds each, `start` seconds in as a hero arrives (the sea high, about to turn). A map's `ford` cells are its channels, shut from the end of the rise to the end of the fall; its `raft` cells, over the `sea`, are where a raft floats across then, and at no other time. A planned floor's `fords` are cut across what its seed laid. Whoever is caught is washed to the nearest bank for the share `wash` of their health, hero or foe.",
+        "kind": "tide", "low": 6.0, "rise": 2.5, "high": 6.0, "fall": 1.5, "start": 12.0, "wash": 0.1
+      },
       "entrance": {"x": 5, "y": 25},
       "floors": [
         {
@@ -16,6 +20,7 @@
           "mapId": "seacave_galleries",
           "lift": 1,
           "find": "seacave_wreck",
+          "fords": [{"x": 8, "y": 9, "w": 2, "h": 2}, {"x": 20, "y": 5, "w": 2, "h": 7}, {"x": 47, "y": 2, "w": 2, "h": 8}],
           "tint": [0.84, 0.95, 1.06],
           "light": [0.3, 0.35, 0.47],
           "plan": {
@@ -145,6 +150,10 @@
     "icecave": {
       "name": "The Ice Cave",
       "region": "icecave",
+      "idea": {
+        "about": "What this dungeon gives the player to play with (features/black_ice): on a map's `glaze` cells whoever steps slides on straight, `speed` pixels a second, until firm ground or something in the way stops them. One thrown by a blow for `slamCells` cells or more into a wall loses the share `slam` of their health, hero or foe.",
+        "kind": "ice", "speed": 165.0, "slam": 0.1, "slamCells": 2
+      },
       "entrance": {"x": 4, "y": 25},
       "floors": [
         {

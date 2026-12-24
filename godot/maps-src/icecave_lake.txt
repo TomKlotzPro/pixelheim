@@ -4,7 +4,9 @@
 # rocks caught in it and frost-white columns along its shore. Somebody's
 # fur boots are frozen into its southern edge (a chest), and the stair down
 # (s) to the glass hall waits in an alcove past its eastern shore
-# (assets/data/depths.json).
+# (assets/data/depths.json). The middle of the lake is black ice (g, glaze:
+# features/black_ice), the quick way over, with a chest frozen in among its
+# rocks that no straight slide comes to.
 id icecave_lake
 style cave
 spawn 4 16
@@ -17,6 +19,7 @@ key k crate -
 key c cave -
 key r rock -
 key s stairwell -
+key g glaze icecave
 map
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
@@ -28,17 +31,17 @@ XXXXXXXXXXXXXXXXX.......................XXXXXXXXXX
 XXXXXXXXXXXXXXXX...X...................X..XXXXXXXX
 XXXXXXXXXXXXXXX............................XXXXXXX
 XXXXXXXXXXXXXXX.........~~~~~~~~~~..........XXXXXX
-XXXXXXXXXXXXXX.....~~~~~~~~~~~~~~~~~~........XXXXX
-XXXXXLXXLXXXXX...~~~~~~~~~~~~~~~~~~~r~~~......XLXX
-XXXb.....kXXXX...~~~~~r~~~~~~~~~~~~~~~~~~~....s.XX
-XXX.......XXX....~~~~~~~~~~~~~~~~~~~~~~~~~~.....XX
-XXX.......XXX....~~~~~~~~~~~~~~~~~~~~~~~~~~.....XX
-XXX...............~~~~~~~~~~~~~~~~~~~~~~~~......XX
-XXXc...............~~~~~~~~~~~~~~~~~~~~~~~......XX
-XXX................~~~~~~~~~~~~~~~~~~~~~........XX
-XXX.......XXX.......~~~~~~~~~~~~~r~~~~~.........XX
-XXX.......XXX.......~~~~~~~~~~~~~~~~~~.........XXX
-XXXk.....bXXX....X...~~~~~~~~~~~~~~~~.....X...XXXX
+XXXXXXXXXXXXXX.....~~~~~~gggggggggg~~........XXXXX
+XXXXXLXXLXXXXX...~~~~~ggggggggggggggrg~~......XLXX
+XXXb.....kXXXX...~~~ggrggggggggggggggggg~~....s.XX
+XXX.......XXX....~~gggggggggggggggggggggg~~.....XX
+XXX.......XXX....~~gggggggggggrgggggggggg~~.....XX
+XXX...............~gggggggggggggggggggggg~......XX
+XXXc...............gggggggggggggrgggggggg~......XX
+XXX................gggggggrggggggrgggggg........XX
+XXX.......XXX.......gggggggggggggrggggg.........XX
+XXX.......XXX.......~~ggggggggrgrggggg.........XXX
+XXXk.....bXXX....X...~~~~gggggggggg~~.....X...XXXX
 XXXXXXXXXXXXXX.........~~~~~~~~~~~~~........XXXXXX
 XXXXXXXXXXXXXX..............~~~~~~........XXXXXXXX
 XXXXXXXXXXXXXXXX........................XXXXXXXXXX

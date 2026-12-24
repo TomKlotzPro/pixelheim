@@ -49,7 +49,7 @@ decor | on a map in the open air: how many pieces of field decor its drawing gre
 delivered | Maren's letters delivered, once any is out (PIX-253)
 dest | the waypoint the map's list has chosen, while the map is open (PIX-241)
 detail | on a map in the open air: how many small things its open ground grew, tufts, clover, flowers, pebbles, twigs, reeds and sedge (PIX-305)
-dockmenu | the dock's menu while it's open (PIX-388): its lines shown, in order (a screen by its name, skill4-6 for a pad), the one chosen in brackets, then fits (on the canvas, above the dock and its "Next" line) or off: inventory,map,[stats],skills,codex,journal fits
+dockmenu | the dock's menu while it's open (PIX-388): its lines shown, in order (a screen by its name, skill4-6 for a pad), the one chosen in brackets, then fits (on the canvas, above the dock) or off: inventory,map,[stats],skills,codex,journal fits
 dressed | on a dungeon floor: its look and what it is dressed in, counted by kind: mine:ore3,props6,rail68 (PIX-310)
 drunk | with --potions, or once the hero has drunk mid-play: how many drinks, then the dock's potion as it reads, its key and how many are left: 1 dock H 2 (PIX-694)
 ending | the ending this hero chose for Morvax once it has played: home or stay (PIX-253 step 10)
@@ -69,7 +69,7 @@ frames | with crossing: the walk's frames, the most work and the 99th percentile
 free | with launch: the slot New Game makes its hero in, 0 when none is free (PIX-303: never one holding a save the game can't read)
 fronts | on the town (with the paid pack): its age, how many fronts its houses wear between them (Hamlet.FRONTS) and the cells of ivy on their walls: 4:fronts7,ivy16 (PIX-525)
 frozen | on a map with ice: what draws it frozen (frozen.gdshaderinc) - the ground in the open air, the floor in a cave - its cells and the cold lights over them: ground 145 lights 6 (PIX-255, PIX-398)
-gather | while the lead is to gather something: the line above the dock, then @ and where its mark stands - patch (on a patch of it ready today), bare (on a cell with none) or none (no mark) - and, while the map is open, named or unnamed: whether the page writes the place the line names, and arrowed while the quest arrow stands over it on the screen (PIX-689): The inn and the homes, on the projects board: 150g and Marsh Reed - The Sunken Marsh (0/3) @patch (PIX-560)
+gather | while the lead is to gather something: the Next line, then @ and where its mark stands - patch (on a patch of it ready today), bare (on a cell with none) or none (no mark) - and, while the map is open, named or unnamed: whether the page writes the place the line names, and arrowed while the quest arrow stands over it on the screen (PIX-689): The inn and the homes, on the projects board: 150g and Marsh Reed - The Sunken Marsh (0/3) @patch (PIX-560)
 gate | the gate the story keeps shut that said its line on this run (PIX-254)
 guards | on the Vault's bottom floor: how many foes stand fewer than Packs' safeTiles cells (across or down) from where a hero comes up its lower stair, or none: the Hollow King and his guards at his feet till he is down, none once the stair is open (PIX-646)
 hall | with the paid pack, the town hall as the Night of Ash leaves it: on the town its house scorched or whole and its windows' lit glass (scorched panes 0 that night, whole panes 2 any night after), in the hall its council table bare or laid (PIX-516)
@@ -82,7 +82,7 @@ homes | on a settlement beyond Pixelheim: its houses, how many looks (roof and w
 hour | at the Night of Ash's dawn: the HUD's clock as it reads, its dial a sun or a moon: 04:48 sun (PIX-346)
 houses | on the town: its age and the houses standing on it, ruins not counted: 4:17 (PIX-382 step 3)
 hub | on a hub's map: its place, the step it has grown to and what of it stands, drawn: saltmere:3:lighthouse (PIX-324)
-hudclash | while a title card, the battle log (a hint is one of its lines), the arrow, the E prompt or anything rising over the world shows: the words on the screen that overlap, as pairs (card, float, log, arrow, bar, next, plate, and the hero under a card, or within Hud.ARROW_CLEAR of the arrow: PIX-464; prompt against float, the hero, the Next line and sign alone: PIX-465, PIX-590, PIX-692; sign, a door's plate, against float, card and prompt alone: PIX-669, PIX-689), or none (PIX-345: the Victory card on a boss's win, a hint pushed over the hero, the arrow on a floor's name; PIX-462: the arrow on the hero at a floor's first step): none
+hudclash | while a title card, the battle log (a hint is one of its lines), the arrow, the E prompt or anything rising over the world shows: the words on the screen that overlap, as pairs (card, float, log, arrow, bar, next, plate, and the hero under a card, or within Hud.ARROW_CLEAR of the arrow: PIX-464; prompt against float, the hero, the Next line, sign and dock alone: PIX-465, PIX-590, PIX-692; sign, a door's plate, against float, card, prompt and the Next line alone: PIX-669, PIX-689; dock, a corner's piece, and clock against all but float), or none (PIX-345: the Victory card on a boss's win, a hint pushed over the hero, the arrow on a floor's name; PIX-462: the arrow on the hero at a floor's first step): none
 jobs | on the Night of Bells: the townsfolk's jobs that have acted, by kind: arrows,bell,cheese (PIX-253 step 9)
 jumps | with turning: the hero's drawn way changing more than an eighth of a turn at once, a snap round a corner (PIX-293)
 lamplight | on a map with lamps or lit windows, and in every room: its street lamps lit of all, its windows' lit glass, a room's candles burning and the day through its windows: posts 6/6 panes 12 flames 0 beams 0 (PIX-311)
@@ -95,6 +95,7 @@ logged | with floats: the lines the battle log showed (PIX-245)
 lower | on the Vault's bottom floor: where its lower stair leads, vault_deep_<day>_<depth>, or shut till the Hollow King is down; on a floor of the Kings' Deep: its depth, the deep tier its finds come forged at, its set piece, its entrance room and its packs' kinds: 6 tier 5 hoard east_arm imp,shade,boneknight,shade (PIX-643)
 mapped | the Post's roads drawn in gold on the map's page while the map is open, by place: saltmere,blackiron (PIX-322)
 maps | the maps drawn on the map's page, while the map is open: 7 on the Reach's with every region found (PIX-269)
+meeting | with meeting: the named foes whose entrance this hero has seen, by id, `:on` after the one on the screen now
 mist | at dawn under the sky: the mist's strength and the misty cells its wisps rise from round the view, still when Reduce motion holds them, and how many wisps are drawn away from the view (none should be: a line's crossing once left them all a map away): 1.00 over 212 still (PIX-526)
 morvax | Morvax on the hero's map: his cell, and bench when he keeps his place by the fountain for good, where no bench is drawn since PIX-627 (PIX-253 step 10)
 motes | with rankup: the ascension's motes and sparks flying (PIX-244)
@@ -102,16 +103,16 @@ music | with fled or music: the track playing (PIX-251), ashnight while the Nigh
 nameplates | the named foes standing (a named monster, the week's legend, the one keeping the hero's gold) and how their words read, each as name:its level tag (- while it doesn't show):where its words stand - over (its head), under (its feet), left or right (of its figure: the hero stands where they would be over its head, and another foe under its feet, PIX-649) or faded: Duchess:Lv 6:left
 newcomer | with newcomer: how far chapter 1 got (PIX-592) - slimes, the reed's cell with the hero's level and health as it was picked and the highest level of the foes in sight of it, herb, each quest handed in, fell
 next | the main quest's next step, by id, once the Night of Ash is over: shield (PIX-255)
-nextline | while a message's plate is up: the Next line under it, shown or faded: shown (PIX-571: a message took the line's place for 6 to 8 s)
-nextsays | the words of the Next line above the dock, as drawn now (PIX-657: « Hand it in to Innkeeper Sela » stood under « Quest complete » until the next E): Ask Sela the innkeeper for work - Pixelheim
-nightline | on the Night of Ash, in the village: the line above the dock, shown or faded, then fight while one is on: shown fight (PIX-507: it faded in the fights whose key it names)
+nextline | while a message's plate or a boss's bar is up: the Next line, shown or faded: shown (PIX-571: a message took the line's place for 6 to 8 s)
+nextsays | the words of the Next line, as drawn now (PIX-657: « Hand it in to Innkeeper Sela » stood under « Quest complete » until the next E): Ask Sela the innkeeper for work - Pixelheim
+nightline | on the Night of Ash, in the village: the Next line, shown or faded, then fight while one is on: shown fight (PIX-507: it faded in the fights whose key it names)
 overflow | with overflow: pieces of an open screen running off the canvas (Solid Ground), or its words on the HUD's dock, clock or quill (PIX-346)
 paced | with cpu: cpu='s median frame in rounds of a fixed piece of work timed between the frames (PerfProbe.Pace), which the runner's speed doesn't move: 5.80 (PIX-445)
 packs | on a wild map: the packs standing in the hero's region, :asleep by their fire (PIX-252)
 page | the map's page, while the map is open (PIX-266)
 patches | with --day: the patches still to pick, by cell (PIX-250)
 pauseline | the pause menu's line under its title while it's open: when the game last saved, Saved 12 s ago (PIX-302 step 4)
-plate | the message's plate over the objective's line while it's up: its tag, or its words when it has none: Level up (PIX-378: never under a boss's Victory card)
+plate | the message's plate over the dock while it's up: its tag, or its words when it has none: Level up (PIX-378: never under a boss's Victory card)
 pool | after --walk on a sea cave's floor: wet when a pool of the sea lies on the hero's cell, else dry (PIX-571: no pool in a passage or under a torch)
 post | once the Pixelheim Post is open: standing when its box is drawn on this map, then the pieces in the box this morning, in the satchel and delivered, and while the map is open the addressees it marks on its page: standing,box:0,bag:2,sent:1,marked:1 (PIX-320)
 posthouse | on the square once the post house is built: standing when it's drawn behind the box (PIX-325)
@@ -133,6 +134,7 @@ shadows | on a map under the sky with anything casting a shadow: the trees, bush
 shortcut | on a dungeon floor with a shortcut out to its way in: open or shut (PIX-255)
 signposts | the signposts standing at the forks of the Post's roads on this map, by fork: gate,saltmere_fork (PIX-322)
 skillfx | the skills' and weapons' strips asked for on this visit, each once, in order, then how many sprites were drawn (none with motion reduced, the soft glow in their place): fireball,fire_burst drawn 2 (PIX-396)
+skillrow | the HUD's skills and potions by the Menu: shown, resting (faded away in calm play, HudDock.rests) or fading between the two
 slow | while the hero walks slower under a pack past what they can carry, as their walk last found it: the share of its pace they keep, 0.78 (PIX-679)
 soundtrack | with music: the soundtrack chosen (Options: Soundtrack) and the file playing for the track: orchestral orch_town.ogg
 speaker | who the open conversation is with, by id: innkeeper (PIX-283)

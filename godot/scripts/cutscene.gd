@@ -47,6 +47,8 @@ const STAGED := &"staged"
 ## (`to_cell`) at the world's own scale. The painted boards (the village,
 ## the path, the lair) went with PIX-577.
 const STAGES := ["dark", "world"]
+## How far a heavy step carries one on foot in its idle frames, in pixels.
+const STRIDE := 12.0
 ## A dream's look: what the corners fall into, and how far.
 const DREAM := Color("0b0720")
 const DREAM_EDGE := 0.92
@@ -763,6 +765,10 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 	else:
 		sprite.material = Npc.rim_material()
 		body.add_child(preload("res://scripts/enemy.gd").ground_shadow(sprite, size, sprite.position.y))
+		# Its feet on that shadow, which its front frame measures: Shade's
+		# dragon is drawn higher in its frame from the side.
+		if not step.get("fly", false):
+			sprite.position.y += (_feet(sprite.sprite_frames, "down") - _feet(sprite.sprite_frames, String(step.get("dir", "down")))) * size
 	if step.has("tint"):
 		sprite.self_modulate = Color(String(step["tint"]))
 	# Over the roofs (`fly`): Fafnyr going home.
@@ -789,6 +795,7 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 		lengths.append(lengths[-1] + points[i - 1].distance_to(points[i]))
 	var back := float(step.get("back", 0.0)) * World.TILE
 	var anim := String(step.get("anim", "walk"))
+	var ground := sprite.position.y
 	_track(float(step.get("seconds", 6.0)), func(share: float) -> void:
 		var along := minf(lengths[-1] * (0.0 if apart else share) - back, lengths[-1])
 		var leg := 1
@@ -796,10 +803,19 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 			leg += 1
 		var way := points[leg] - points[leg - 1]
 		body.position = points[leg - 1] + way.normalized() * (along - lengths[leg - 1])
+		# On foot in its idle frames (a dragon's walk is its wings): a pixel
+		# up and down at each stride.
+		if anim == "idle":
+			sprite.position.y = ground - size * roundf(absf(sin(along / STRIDE * PI)))
 		var dir := ("right" if way.x > 0 else "left") if absf(way.x) > absf(way.y) else ("down" if way.y > 0 else "up")
 		var wanted := PunyArt.pick(sprite.sprite_frames, anim if along < lengths[-1] and not apart else "idle", dir)
 		if sprite.animation != wanted:
 			sprite.play(wanted), body, false, still)
+
+
+## How far down its frame a figure's feet are as it stands facing `dir`.
+static func _feet(frames: SpriteFrames, dir: String) -> int:
+	return Ink.used(frames.get_frame_texture(PunyArt.pick(frames, "idle", dir), 0)).end.y
 
 
 ## A dream's look over the real place (PIX-577): the corners fall into the

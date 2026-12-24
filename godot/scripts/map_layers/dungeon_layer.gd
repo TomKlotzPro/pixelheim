@@ -14,6 +14,8 @@ const TORCH_FLAME := Vector2(0, -3)
 ## from its flame down onto the floor before it, centred this far below it.
 const TORCH_MOTES := Vector2(40, 40)
 const MOTES_BELOW := 9.0
+## The tiles drawn frozen: the pale ice that holds, and black ice.
+const ICE := ["ice", BlackIce.TILE_ID]
 ## One cold light over the ice (PIX-255) in every so many cells across and down.
 const ICE_LIGHT_EVERY := Vector2i(6, 5)
 ## How far a way out's light reaches, in pixels (PIX-292), and how far
@@ -50,6 +52,7 @@ static func _build_dungeon(view: MapView, data: MapData) -> Node2D:
 			data.shallows[cell] = true
 		data.shallows_lip = Wading.SEA_LIP
 	var stone := _stone(view, data)
+	view.stone = stone
 	var layer := MapView.tile_layer_of(dungeon.tileset)
 	layer.material = stone
 	# Its floor and walls answer to a boss's glow (Lights.FLOOR, PIX-314);
@@ -145,6 +148,7 @@ static func _stone(view: MapView, data: MapData) -> ShaderMaterial:
 	var cells := ImageTexture.create_from_image(DungeonLook.mask(data, view.dressing.get("water", {})))
 	stone.set_shader_parameter("cells", cells)
 	stone.set_shader_parameter("cells_soft", cells)
+	stone.set_shader_parameter("tideway", Tide.mask(data))
 	stone.set_shader_parameter("map_pixels", Vector2(data.size * TILE))
 	stone.set_shader_parameter("look", int(DungeonLook.SHADER.get(String(view.dressing.get("look", "")), 0)))
 	# Light relief carves the CC0 stone; the Medieval Age's floor blocks laid
@@ -243,6 +247,7 @@ static func _frozen(view: MapView, floors: Dictionary) -> Node2D:
 	var frost := ShaderMaterial.new()
 	frost.shader = preload("res://shaders/frozen.gdshader")
 	frost.set_shader_parameter("ice_map", mask)
+	frost.set_shader_parameter("glaze_map", ice_mask(data, [BlackIce.TILE_ID]))
 	frost.set_shader_parameter("map_pixels", Vector2(data.size * TILE))
 	view.frozen = frost
 	var root := Node2D.new()
@@ -255,12 +260,12 @@ static func _frozen(view: MapView, floors: Dictionary) -> Node2D:
 
 ## Where a map's ice lies, for frozen.gdshaderinc (PIX-255; the open air's
 ## too, PIX-398: GroundLayer): a texel a cell, white on its `ice` cells;
-## null for a map with none.
-static func ice_mask(data: MapData) -> ImageTexture:
+## null for a map with none; or where the ice of `tiles` alone lies.
+static func ice_mask(data: MapData, tiles: Array = ICE) -> ImageTexture:
 	var mask := Image.create(maxi(data.size.x, 1), maxi(data.size.y, 1), false, Image.FORMAT_L8)
 	var frozen := false
 	for cell: Vector2i in data.grid:
-		if data.grid[cell] == "ice":
+		if data.grid[cell] in tiles:
 			mask.set_pixelv(cell, Color.WHITE)
 			frozen = true
 	return ImageTexture.create_from_image(mask) if frozen else null
@@ -271,7 +276,7 @@ static func ice_mask(data: MapData) -> ImageTexture:
 ## ICE_LIGHT_EVERY, under `root`, kept in the view's `ice_lights`.
 static func light_ice(view: MapView, root: Node2D) -> void:
 	for cell: Vector2i in view.data.grid:
-		if view.data.grid[cell] == "ice" and posmod(cell.x, ICE_LIGHT_EVERY.x) == 2 and posmod(cell.y, ICE_LIGHT_EVERY.y) == 2:
+		if view.data.grid[cell] in ICE and posmod(cell.x, ICE_LIGHT_EVERY.x) == 2 and posmod(cell.y, ICE_LIGHT_EVERY.y) == 2:
 			var light := Lights.make(MapView.center(cell), 72.0, Lights.ICE, Lights.ICE_ENERGY)
 			root.add_child(light)
 			view.ice_lights.append(light)
@@ -282,7 +287,7 @@ static func light_ice(view: MapView, root: Node2D) -> void:
 static func _by_ice(data: MapData, cell: Vector2i) -> bool:
 	for dy in range(-1, 2):
 		for dx in range(-1, 2):
-			if data.grid.get(cell + Vector2i(dx, dy), "") == "ice":
+			if data.grid.get(cell + Vector2i(dx, dy), "") in ICE:
 				return true
 	return false
 

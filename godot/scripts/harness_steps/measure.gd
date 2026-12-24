@@ -160,7 +160,7 @@ func step_overflow() -> void:
 	await h.get_tree().process_frame
 	var overflows := Layout.overflows(h.get_tree().root, Touch.view_size(world))
 	overflows.append_array(Layout.over(h.get_tree().root, world.hud.shown()))
-	# And the HUD's own lines over the dock, which no screen holds (PIX-683:
+	# And the HUD's own lines, which no screen holds (PIX-683:
 	# the French Next line ran off both edges in Large reading text).
 	var canvas := Rect2(Vector2.ZERO, Touch.view_size(world)).grow(Layout.SLACK)
 	for piece: Array in [["next", world.hud.objective_box], ["plate", world.messages.message_box]]:

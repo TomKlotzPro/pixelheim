@@ -1,0 +1,4 @@
+# The sea cave's tide: `field | says`, as the core's
+# (scripts/harness_report.txt), which it joins after its head, by name; its
+# function is `field_tide(report)` in feature.gd.
+tide | on a floor the sea comes into: its phase (low, rise, high, fall), the channels' cells, the rafts', how the rafts lie (moored, askew, away) and how often the hero and the foes were washed ashore this visit (high 18 4 moored washed 1 0)

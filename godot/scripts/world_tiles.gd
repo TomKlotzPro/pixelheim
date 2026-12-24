@@ -1,8 +1,8 @@
 class_name WorldTiles
 ## areas: town rooms travel +town-age*
 ## Tile tables: the tile ids a map file may use (test_map_files refuses any
-## other), which the hero walks on, and their colours on the map screen. Map
-## files hold tile ids, never characters (the sketches' keys name them).
+## other) and which the hero walks on. Map files hold tile ids, never
+## characters (the sketches' keys name them).
 
 ## Tile id -> walkable. Every tile is drawn by Shade's art now (PunyTerrain,
 ## PunyTown, PunyInterior, PunyProps, PunyDungeon); this only says what the
@@ -35,6 +35,10 @@ const TILE_INFO := {
 	# The Greyhold cellars' (PIX-255): a stone knight over a grave, and
 	# iron grilles.
 	"statue": false, "grille": false,
+	# The dungeons' ideas to play with: the ice cave's black ice, slid on
+	# (BlackIce); the sea cave's channels, shut at high tide, and where a raft
+	# floats across one at high tide (Tide), over the `sea`.
+	"glaze": true, "ford": true, "raft": true,
 }
 
 ## Terrain the Puny World ground draws (PunyTerrain, PIX-130).

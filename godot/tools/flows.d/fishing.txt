@@ -6,8 +6,8 @@
 # caught and nothing kept. Held for a shot the float bobs and sinks, and
 # with reduce motion stands still (the dip is its colour).
 bite-landed | --map town --at 66,21 --walk r --fish land | cell=\(66, 21\) fishing=landed town_bridge:[a-z_]+:\d+ floats=.+ | gathering field town
-bite-early | --map town --at 66,21 --walk r --fish early | cell=\(66, 21\) fishing=early floats= prompt=shown | gathering field town
-bite-late | --map town --at 66,21 --walk r --fish late | cell=\(66, 21\) fishing=late floats= prompt=shown | gathering field town
+bite-early | --map town --at 66,21 --walk r --fish early --zoom play | cell=\(66, 21\) fishing=early floats= prompt=shown | gathering field town
+bite-late | --map town --at 66,21 --walk r --fish late --zoom play | cell=\(66, 21\) fishing=late floats= prompt=shown | gathering field town
 bite-sitting | --map town --at 66,21 --walk r --fish sit --zoom play | fishing=sitting bobbing hudclash=none | gathering field town
 bite-dipped | --map town --at 66,21 --walk r --fish dip --zoom play | fishing=dipped bobbing hudclash=none | gathering field town
 bite-still | --map town --at 66,21 --walk r still --fish dip | fishing=dipped still | gathering field town

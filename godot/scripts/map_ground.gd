@@ -100,6 +100,8 @@ const WASHES := {
 	"wall": Color("b0a795"), "floor": Color("dcc69a"),
 	"trodden": Color("d2b78f"), "burnt_rock": Color("a5948a"), "earth": Color("b59a7c"),
 }
+## What a dungeon plays with (WorldTiles), drawn as the ground it is.
+const DRAWN_AS := {"glaze": "ice", "ford": "shore", "raft": "dock"}
 ## A cave's floor on its plan, by the first word of its id.
 const FLOORS := {"": Color("f6e4b6"), "seacave": Color("dbe3c6"), "shafts": Color("f0d3a0"), "icecave": Color("e6ecdf"), "cellars": Color("e4dac3")}
 const LEAVES := {"": Color("a9bd62"), "deepwood": Color("8bab5c"), "castle": Color("b4bd66"), "frost": Color("e4ecec"), "coast": Color("b0c06c")}
@@ -225,7 +227,7 @@ static func _drawn(sheets: Array[Dictionary], cells: Vector2i, px: float, villag
 		var at: Vector2i = sheet["at"]
 		for own: Vector2i in map.grid:
 			var cell := own + at
-			var tile: String = map.grid[own]
+			var tile: String = DRAWN_AS.get(map.grid[own], map.grid[own])
 			var region: String = map.regions.get(own, "")
 			if village.has(cell):
 				tile = village[cell]

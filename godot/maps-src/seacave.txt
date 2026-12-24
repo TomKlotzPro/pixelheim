@@ -2,7 +2,13 @@
 # dungeon stone, the stair up to the beach by the entrance. Since PIX-255 it
 # is the cave's first floor, the smugglers' caves: the back chamber, where
 # the Tidecaller sat, keeps the stair down (s) to the drowned galleries
-# (assets/data/depths.json).
+# (assets/data/depths.json). The tide runs through it (features/tide): a
+# creek (t, ford) between the landing and either way on, seen to fill and
+# drain with nobody about; another across the slimes' room; before the stair
+# down, water always deep (w) that only a raft crosses (R), at high tide; and
+# in the south-east the smugglers' hoard, over a creek at low tide and then
+# by a raft at high tide. Both waters have room for the raft to lie a cell
+# clear of every bank while the tide is out, so it never looks like a bridge.
 id seacave
 style cave
 spawn 5 25
@@ -14,34 +20,37 @@ key b barrel -
 key k crate -
 key c cave seacave
 key s stairwell -
+key t ford seacave
+key w sea -
+key R raft -
 map
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLXXXXXXXXLXXXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX......s.....XXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX...........kXXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX............XXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXX............XXX
-XXXXXXXXXXXXXXXXXLXXXXXXLXXXX............XXX
-XXXXXXXXXXXXXXXX..........XXX............XXX
-XXXXXLXXXXXLXXXX.k........XXX............XXX
-XXXX.........XXX.........................XXX
-XXXX.k.......XXX.........................XXX
-XXXX......................XXX............XXX
-XXXX......................XXX.b..........XXX
-XXXX.........XXX..........XXXXXXXXXXXXXXXXXX
-XXXX.........XXX.........kXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXX..ww..s.....XXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXX..ww.......kXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXX.wwww.......XXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXX.wwww.......XXX
+XXXXXXXXXXXXXXXXXLXXXXXXLXXXX.wwww.......XXX
+XXXXXXXXXXXXXXXX......tt..XXX.wwww.......XXX
+XXXXXLXXXXXLXXXX.k....tt..XXX..ww........XXX
+XXXX.........XXX......tt.......RR........XXX
+XXXX.k.......XXX......tt.......RR........XXX
+XXXX..................tt..XXX..ww........XXX
+XXXX...................tt.XXX.bww........XXX
+XXXX.........XXX.......tt.XXXXXXXXXXXXXXXXXX
+XXXX.........XXX.......ttkXXXXXXXXXXXXXXXXXX
 XXXX........kXXXXXXX..XXXXXXXXXXXXXXXXXXXXXX
-XXXXXXX..XXXXXXXXXXX..XXXXXXXXXLXXXXXXLXXXXX
-XXXXXXX..XXXXXXXXXXX..XXXXXXXX..........XXXX
-XXXXXXX..XXXXXXLXXXX..LXXXXXXX.........kXXXX
-XXXXXXX..XXXXX..........XXXXXX..........XXXX
-XXXLXXX..LXXXX..........XXXXXX..........XXXX
-XX.........XXX..........................XXXX
-XX.k.......XXX..........................XXXX
-XX......................XXXXXX.........bXXXX
-XX......................XXXXXXXXXXXXXXXXXXXX
-XX.c.......XXX..........XXXXXXXXXXXXXXXXXXXX
-XX........bXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXttXXXXXXXXXXX..XXXXXXXXXLXXXXXXLXXXXX
+XXXXXXXttXXXXXXXXXXX..XXXXXXXX......wwww..XX
+XXXXXXX..XXXXXXLXXXX..LXXXXXXX......wwww.kXX
+XXXXXXX..XXXXX..........XXXXXX......wwww..XX
+XXXLXXX..LXXXX..........XXXXXX......wwwwRRXX
+XX.......ttXXX......................wwww..XX
+XX.k.....ttXXX......................tttt..XX
+XX.......tt.............XXXXXX......tttt.bXX
+XX.......tt.............XXXXXXXXXXXXXXXXXXXX
+XX.c.....ttXXX..........XXXXXXXXXXXXXXXXXXXX
+XX.......tbXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX

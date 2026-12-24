@@ -249,8 +249,8 @@ slowest at the end. `--quiet` runs them headless with nothing on the screen
 (the motion flow, which needs a window, is skipped), the `cpu-*` flows
 each alone after the rest, and a windowed run skips those (they time the
 CPU, which other runs and a window's drawing would share, PIX-355); it draws
-a frame a second of the game's time and the frames of its picture
-(`--draw-every 60`: stepped, the game is the same drawn or not) and walks
+a frame every four seconds of the game's time and the frames of its picture
+(`--draw-every 240`: stepped, the game is the same drawn or not) and walks
 the motion flow alone after the rest, every frame of its walk drawn. `--shard K/N` runs every Nth flow from the Kth. `godot/tools/flows.sh --boot` boots every
 map the data lists (each map file, the village's ages, the house's tiers,
 every dungeon's floors, the Kings' Vault's among them), by day and at night,
@@ -306,11 +306,13 @@ between two maps calls for `godot/tools/flows.sh motion line-motion`.
 What needs a window runs in CI too (PIX-275), beside the checks: a virtual
 display (xvfb) with Mesa's software rendering (the flows on the desktop
 renderer as on the Mac, Forward+ on lavapipe; the look book on the
-browser's, as `lookbook.sh` shoots it), the release flows windowed in four
-shares side by side (the `windowed` jobs, `flows.sh --shard`, PIX-350) and
-the look book on a fifth, and the `pictures` job, which puts every flow's
-picture on one contact sheet (`tools/flows_sheet.py`) and passes when every
-share did.
+browser's, as `lookbook.sh` shoots it): the flows that only look (`flows.py
+look-only`) and the two motion flows in three shares side by side (the
+`windowed` jobs, `flows.sh --shard`, PIX-350), the look book on a fourth, and
+the `pictures` job, which puts their pictures on one contact sheet
+(`tools/flows_sheet.py`) and passes when every share did. Every flow is drawn
+too, but each night on main (the `Steady flows` workflow), not on every pull
+request: headless they had said the same thing in half the time.
 Stepped, a window drawn by software at a few frames a second lives the same
 seconds as a headless run, so each windowed report must show what its flow
 expects too, the motion flow's steps back among them: that is the motion
@@ -523,6 +525,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/bank_screen.gd` — Mirelle's bank (Bank.tsx), open once she has settled in town
 - `scripts/boss_bar.gd` — The boss bar (PIX-210): across the top of the screen while a boss - or a named monster - hunts the hero.
 - `scripts/boss_brain.gd` — A boss that fights back (PIX-150): between bites, Fafnyr casts his own attacks, each told first by a red mark on the ground so a hero who reads it can step out
+- `scripts/boss_entrance.gd` — A named foe's entrance, the first time a hero meets it
 - `scripts/bounty_screen.gd` — The bounty board on the square (PIX-156): the named monsters posted so far, the wanted first, then the slain.
 - `scripts/changelog_screen.gd` — What's new (the web's Changelog page): every release, newest first, its version, codename and date over its notes, in one scrolling window.
 - `scripts/chapter_screen.gd` — A chapter card (PIX-253 step 2, v2 §5: "Main quests stand out")
@@ -548,6 +551,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/ash_fields/feature.gd` — The Ash Fields' burnt farmsteads in the harness (PIX-397, step 2)
 - `scripts/features/beacon/beacon.gd` — The lighthouse's beam (PIX-521: Saltmere's lighthouse, lit once the post road has carried its seven pieces, threw none).
 - `scripts/features/beacon/feature.gd` — The lighthouse's beam in the harness (PIX-521, Beacon): the report's beacon=, its row beside this script and its flows in tools/flows.d/beacon.txt.
+- `scripts/features/black_ice/black_ice.gd` — Black ice (the ice cave's idea to play with): on a `glaze` cell nobody walks.
+- `scripts/features/black_ice/feature.gd` — Black ice in the harness: `--throw` and the report's slid= and thrown=, their rows beside this script and their flows in tools/flows.d/black_ice.txt.
 - `scripts/features/camp_stashes/camp_stashes.gd` — A stash by a camp's tent once its pack is cleared (PIX-453).
 - `scripts/features/camp_stashes/feature.gd` — The camps' stashes in the harness (PIX-453)
 - `scripts/features/deed_talk/feature.gd` — The village's talk about the hero's deeds in the harness (PIX-618)
@@ -589,7 +594,13 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/storm/feature.gd` — Thunderstorms in the harness (PIX-491): `storm`, `drying` and `--strike`, the puddles' layer (PuddlesLayer) and the report's storm=, their rows beside this script and their flows in tools/flows.d/storm.txt.
 - `scripts/features/storm/puddles_layer.gd` — What the rain leaves on a map under the sky (PIX-491)
 - `scripts/features/sway/feature.gd` — The wind in cloth and reeds in the harness (PIX-521, MapLayer.sway, shaders/sway.gdshader)
+- `scripts/features/tide/feature.gd` — The sea cave's tide in the harness: its map layer (TideLayer), `--tide` and the report's tide=, their rows beside this script and their flows in tools/flows.d/tide.txt.
+- `scripts/features/tide/tide.gd` — The tide in the sea cave (its idea to play with): the sea breathes in and out on a clock of its own.
+- `scripts/features/tide/tide_layer.gd` — The tide laid on a floor that has its channels or its rafts (Tide), under everyone who walks there.
 - `scripts/features/town_wishes/feature.gd` — The townsfolk's small wishes in the world (PIX-642)
+- `scripts/features/village_remembers/evenings.gd` — Where a few villagers spend their evenings (npcs.json `evening`: a map, a cell, the way they face and what they say there), each for a reason that says who they are
+- `scripts/features/village_remembers/feature.gd` — The village remembers, in the world: Fafnyr's traces as the hero comes on them, his answer to Maren for the roofs and the wood by her wall, his mornings on Hilda's chimney
+- `scripts/features/village_remembers/remembers.gd` — What the valley keeps of Fafnyr, before the collar comes off and after.
 - `scripts/features/wayside_moments/feature.gd` — Wayside moments in the world and the harness (PIX-625).
 - `scripts/features/wayside_moments/wayside_moments.gd` — Someone by the road (PIX-625, After an hour's proposal 11): at most one small scene a day, so a road walked ten times can still say "what's this?".
 - `scripts/features/waysides/feature.gd` — The Reach's wayside lanterns in the harness (PIX-397, step 4)
@@ -614,7 +625,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/harness_steps/world.gd` — The harness's steps in the world itself (PIX-357): the hour, the festival, the cast's lineup, a chest, a station or a bed used, and the shot held.
 - `scripts/home_screen.gd` — The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook and the pack's Craft in the web game)
 - `scripts/hub_art.gd` — What the hubs grow as their post roads fill (PIX-324, Hubs)
-- `scripts/hud_dock.gd` — The hero's dock along the bottom of the screen (PIX-138): one wooden plate in the windows' carved frame, centred, so the rest of the screen is world.
+- `scripts/hud_dock.gd` — The hero's own HUD, in small dark pieces in the screen's bottom corners, so the world is what is seen first.
 - `scripts/hurt_edge.gd` — The faint red at the screen's edges when the hero is hurt (PIX-447)
 - `scripts/ink.gd` — Where the pixels are (PIX-268): the ink a word draws in a pixel font and the head a figure's frame draws, measured on the pixels themselves, so a mark over a head is centred on the one by the other.
 - `scripts/interactables.gd` — Treasure chests, door signs and waypoints (assets/maps/interactables.json, edited by hand).
@@ -790,6 +801,6 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/world_neighbours.gd` — The maps drawn beside the hero's (One Reach, PIX-269, steps 5 and 6).
 - `scripts/world_soundscape.gd` — What the hero hears (Solid Ground, PIX-260: moved out of world.gd as it was)
 - `scripts/world_stage.gd` — The story played over the world (Solid Ground, PIX-260: moved out of world.gd as it was)
-- `scripts/world_tiles.gd` — Tile tables: the tile ids a map file may use (test_map_files refuses any other), which the hero walks on, and their colours on the map screen.
+- `scripts/world_tiles.gd` — Tile tables: the tile ids a map file may use (test_map_files refuses any other) and which the hero walks on.
 - `scripts/yards.gd` — What Pixelheim's households keep about their houses, and the square's dress, by the town's age (PIX-382).
 <!-- layout.py: to here -->

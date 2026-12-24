@@ -5,7 +5,7 @@ class_name Journal
 ## main story (its chapter and next step, then the quests that carry it),
 ## the town and its people (the quests taken from them), the bounty board
 ## (its notices still wanted). Each row says its next step in the words the
-## line above the dock uses (Bearing), how far along it is, and whether it's
+## Next line uses (Bearing), how far along it is, and whether it's
 ## ready to hand in. One row is followed: ProgressionState.tracked names a
 ## quest or a bounty's named monster, and "" follows the main story. Pure:
 ## everything it needs is passed in.
@@ -65,7 +65,7 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 	var past_gates := func(lead: Dictionary) -> Dictionary: return Gates.detour(lead, progression, settlement, items, discovered)
 	var step := MainQuest.next_step(progression, settlement)
 	if progression.prologue != Prologue.DONE:
-		# The night's step while it runs, where the line above the dock is (PIX-426).
+		# The night's step while it runs, where the Next line is (PIX-426).
 		var night := Bearing.of_night(progression, heals_first)
 		by_group["story"].append(_row("story", STORY, String(night["title"]), night, ""))
 	elif not step.is_empty():

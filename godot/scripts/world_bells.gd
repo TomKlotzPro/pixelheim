@@ -668,7 +668,7 @@ func _pitch_tent() -> void:
 		world.view.pitch_tent(Bells.cell(tent["tent"]))
 
 
-## The line above the dock tonight.
+## The Next line tonight.
 func objective() -> String:
 	return Bells.objective(beat(), lit.size(), embers_left, Bells.roofs().size() - doused.size(), hold_left)
 

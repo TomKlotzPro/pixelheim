@@ -66,6 +66,7 @@ var sprite: AnimatedSprite2D
 ## cell, and the way the last step went.
 var gait: Gait
 var _step_dir := "down"
+var _step: Tween
 ## Where they stood last tick, the way their idle faces, and how long until
 ## they turn it back toward the street.
 var _was := Vector2.ZERO
@@ -352,19 +353,23 @@ static func stands_over(at: Vector2, hero: Vector2) -> bool:
 
 
 ## Gone for the night, or back: back means at home, wherever the evening
-## left them.
-func set_away(gone: bool) -> void:
+## left them, or `at` a cell of its own.
+func set_away(gone: bool, at := NOWHERE) -> void:
 	away = gone
 	visible = not gone
 	body.set_deferred("disabled", gone)
 	if not gone:
 		gather_at = NOWHERE
 		rest_face = String(data.get("face", "down"))
-		place_at(home + Npcs.pace_offset(data, offsets, _beat()))
+		place_at(at if at != NOWHERE else home + Npcs.pace_offset(data, offsets, _beat()))
 
 
-## Straight to `at` (only ever where nobody's watching): not a walk.
+## Straight to `at` (only ever where nobody's watching: their body is there
+## a tick or two later): not a walk.
 func place_at(at: Vector2i) -> void:
+	# The step they were taking would carry them back to where it ends.
+	if _step != null:
+		_step.kill()
 	cell = at
 	position = _center(cell)
 	_was = position
@@ -516,26 +521,16 @@ static func mark_spot(size: Vector2, frames: SpriteFrames, anim: String, at: Vec
 	return Vector2(Marks.centred(size.x, head.get_center().x), floorf(Ink.crown(frames, _poses(frames), at, scale) - MARK_CLEAR - size.y))
 
 
-## A step a beat toward their spot on the square: the longer way first, the
-## other if that's blocked; they wait where both are.
+## A step a beat toward their spot on the square, by the shortest way (Folk);
+## they wait while there is none, or the hero stands in it.
 func _walk_to_square() -> void:
 	var beat := _beat()
 	if beat == _last_beat or cell == gather_at:
 		return
 	_last_beat = beat
-	var to := gather_at - cell
-	var tries: Array[Vector2i] = []
-	if to.x != 0:
-		tries.append(Vector2i(signi(to.x), 0))
-	if to.y != 0:
-		tries.append(Vector2i(0, signi(to.y)))
-	if absi(to.y) > absi(to.x):
-		tries.reverse()
-	for step in tries:
-		var next := cell + step
-		if world.map.is_walkable(next) and not world.map.covered.has(next) and not world.map.portals.has(next) and next != world.player_cell and not _would_shove(next):
-			_step_to(next)
-			return
+	var next := world.folk.next_cell(cell, gather_at)
+	if next != cell and next != world.player_cell and not _would_shove(next):
+		_step_to(next)
 
 
 func _step_to(next: Vector2i) -> void:
@@ -544,8 +539,12 @@ func _step_to(next: Vector2i) -> void:
 	_step_dir = "down" if step.y > 0 else ("up" if step.y < 0 else ("right" if step.x > 0 else "left"))
 	# Stepped on physics ticks, so the step is interpolated like any walk;
 	# the gait draws it (_physics_process).
-	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	tween.tween_property(self, "position", _center(cell), STEP_SECONDS)
+	# A step begun over another takes its place: left running, the first
+	# would carry them back once this one is done.
+	if _step != null:
+		_step.kill()
+	_step = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_step.tween_property(self, "position", _center(cell), STEP_SECONDS)
 
 
 ## The walk on physics ticks, beside the step's tween (PIX-243): frames by

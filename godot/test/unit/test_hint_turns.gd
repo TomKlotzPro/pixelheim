@@ -14,6 +14,9 @@ extends GutTest
 ## view Tom can't stand (PIX-446, PIX-471: four lines with the quest's
 ## story, now its name and its pay).
 const PLATE_LINES := 2
+## How far the layout stands in from the edges of a desktop's screen, a
+## phone's and a tablet's (Touch.hud_offset).
+const SCREENS: Array[Vector2] = [Vector2.ZERO, Vector2(140, 0), Vector2(0, 240)]
 
 
 ## Foes as the HUD asks them: the boss hunting the hero, and since when.
@@ -542,8 +545,14 @@ func test_the_arrow_points_down_only_over_a_ready_patch() -> void:
 	var cell := Vector2i(10, 10)
 	hud.bearing = {"gather": "marsh_reed", "map_id": "overworld", "cell": cell, "who": ""}
 	world.view.patches = {cell: {"id": "marsh_patch_1", "item": "marsh_reed"}}
-	hud.update_arrow()
-	assert_true(hud.arrow_over and hud.arrow.visible, "over a reed ready to pick")
+	var spots: Array[Vector2] = []
+	for offset in SCREENS:
+		hud.root.offset = offset
+		hud.update_arrow()
+		assert_true(hud.arrow_over and hud.arrow.visible, "over a reed ready to pick")
+		spots.append(hud.arrow.position + offset)
+	assert_eq([spots[1], spots[2]], [spots[0], spots[0]], "over it on a phone's screen and a tablet's too")
+	hud.root.offset = Vector2.ZERO
 	GameState.world.gathered_at["marsh_patch_1"] = GameState.world.steps
 	hud.update_arrow()
 	assert_false(hud.arrow_over or hud.arrow.visible, "picked: nothing to point at")
@@ -551,6 +560,41 @@ func test_the_arrow_points_down_only_over_a_ready_patch() -> void:
 	world.view.patches = {}
 	hud.update_arrow()
 	assert_false(hud.arrow_over or hud.arrow.visible, "a day that grew none here: bare ground")
+
+
+## A goal behind the Next line, at the top left of the view, was neither seen
+## nor pointed at: the arrow stands right under the line then, pointing up at
+## it, and goes once the goal is in view, wherever on the screen that is.
+func test_the_arrow_points_at_a_goal_behind_the_next_line() -> void:
+	hud.build_line(hud.root)
+	hud.objective_label.text = "Help Maren search what is left of her house - Pixelheim"
+	hud.fit_line()
+	hud.objective_box.modulate.a = 1.0
+	hud.arrow = Hud.Arrow.new()
+	hud.root.add_child(hud.arrow)
+	world.player = autofree(preload("res://test/bare_hero.gd").new())
+	world.player.position = Vector2(640, 400)
+	for offset in SCREENS:
+		hud.root.offset = offset
+		hud._place_top()
+		var line := hud.next_rect()
+		var cell := Vector2i(((Vector2(line.get_center().x, line.end.y - 8.0) + offset) / MapView.TILE).floor())
+		assert_true(hud.arrow_area().has_point(MapView.center(cell) - offset), "on the screen, so no arrow but for the line")
+		hud.bearing = {"map_id": "town", "cell": cell, "who": ""}
+		hud.update_arrow()
+		assert_true(hud.arrow.visible, "%s: behind the line" % offset)
+		assert_eq(hud.arrow.position.x + offset.x, MapView.center(cell).x, "right under the goal")
+		assert_between(hud.arrow.rect().position.y, line.end.y, line.end.y + 8.0, "and under the line")
+		assert_eq(hud.arrow.way, Marks.way_of(Vector2.UP), "pointing up at it")
+		for seen: Vector2i in [cell + Vector2i(0, 2), Vector2i(60, 2), Vector2i(40, 41)]:
+			hud.bearing["cell"] = seen
+			hud.update_arrow()
+			assert_false(hud.arrow.visible, "%s: %s in view" % [offset, seen])
+	hud.objective_box.modulate.a = 0.0
+	hud.root.offset = Vector2.ZERO
+	hud.bearing["cell"] = Vector2i(10, 2)
+	hud.update_arrow()
+	assert_false(hud.arrow.visible, "the line gone for a fight: nothing hides it")
 
 
 ## The Cheese Run handed in 2.4 s after it was taken: the plate kept « Quest
@@ -841,6 +885,72 @@ func test_a_message_stands_over_the_line_and_is_short() -> void:
 	# As the stats or the skills opening does (build_log).
 	messages._answered(Text.t("Level up"))
 	assert_false(messages.up(), "the stats opened: the level's plate is answered")
+
+
+## A tablet's screen is taller than the layout, which stands at its foot: the
+## Next line, the clock and its quill stand at the screen's top all the same
+## (they floated a third of the way down it).
+func test_a_tall_screen_keeps_the_line_and_the_clock_at_its_top() -> void:
+	hud.build_line(hud.root)
+	hud.quill = Hud.Quill.new()
+	hud.root.add_child(hud.quill)
+	hud.update_clock(0.0)
+	var pieces: Array[Control] = [hud.objective_box, hud.clock_plate, hud.quill]
+	var seen: Array = []
+	for over: float in [0.0, 240.0]:
+		hud.root.offset.y = over
+		hud._place_top()
+		seen.append(pieces.map(func(piece: Control) -> Vector2: return piece.position + hud.root.offset))
+	assert_eq(seen[0][0], HudDock.EDGE)
+	assert_eq(seen[1], seen[0], "where a desktop's canvas has them")
+
+
+## A door's plate stands by its door on a phone (the layout stands in from
+## its sides) and on a tablet (from its top) as it does on a desktop.
+func test_a_doors_plate_stands_by_its_door_on_any_screen() -> void:
+	hud.nameplate = PanelContainer.new()
+	hud.nameplate.add_child(VBoxContainer.new())
+	for _line in 2:
+		hud.nameplate.get_child(0).add_child(Label.new())
+	hud.root.add_child(hud.nameplate)
+	world.view = autofree(MapView.new(world.map, null))
+	world.view.door_signs = [{"door": Vector2i(20, 12), "name": "Vex's Workshop", "about": "Alchemist Vex"}]
+	world.player = Player.new()
+	world.player.position = Vector2(20, 13) * MapView.TILE
+	var seen: Array[Vector2] = []
+	for offset in SCREENS:
+		hud.root.offset = offset
+		hud.update_nameplate()
+		seen.append(hud.nameplate.position + offset)
+	assert_true(hud.nameplate.visible)
+	assert_eq([seen[1], seen[2]], [seen[0], seen[0]], "a phone's, a tablet's")
+
+
+## The Next line steps aside for a fight and a boss's bar, unless Options
+## keeps all the HUD shown: then it stands under the bar while that is up.
+func test_a_fight_fades_the_line_unless_the_hud_is_kept() -> void:
+	var was := GameState.progression.prologue
+	GameState.progression.prologue = Prologue.DONE
+	hud.build_line(hud.root)
+	hud.bearing = {"step": "Help Maren search what is left of her house", "place": "Pixelheim", "progress": ""}
+	hud._bearing_left = 100.0
+	var stands := func() -> bool:
+		hud.update_objective()
+		return hud.objective_box.get_meta("fading_to") > 0.0
+	assert_true(stands.call(), "calm")
+	(world.foes as FakeFoes).fighting = true
+	assert_false(stands.call(), "a fight")
+	hud.boss_bar.modulate.a = 1.0
+	hud.boss_bar.plate.reset_size()
+	assert_false(stands.call(), "a boss's bar")
+	assert_eq(hud.objective_box.position, HudDock.EDGE, "fading where it stood")
+	GameState.settings.hud_always = true
+	assert_true(stands.call(), "Options: HUD always shown")
+	assert_eq(hud.objective_box.position, Vector2(HudDock.EDGE.x, hud.boss_bar.plate.get_rect().end.y + Hud.LINE_GAP), "under the bar")
+	hud.boss_bar.modulate.a = 0.0
+	assert_true(stands.call(), "the boss gone, the fight not over")
+	assert_eq(hud.objective_box.position, HudDock.EDGE, "back in its corner")
+	GameState.progression.prologue = was
 
 
 ## PIX-571: « Pixelheim » stood on the hero at the town's gate (placed as

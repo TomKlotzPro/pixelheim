@@ -1444,7 +1444,7 @@ class Painting extends Control:
 			for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 				if not villager.away and String(villager.data.get("id", "")) == npc_id:
 					return Vector2i((villager.position / 16.0).floor()) + at_of(world.map.id)
-		var at := Post.spot(npc_id, GameState.progression, GameState.settlement)
+		var at := Evenings.at(Post.spot(npc_id, GameState.progression, GameState.settlement), GameState.progression, GameState.settlement, GameState.world)
 		if at.is_empty():
 			return Bearing.NOWHERE
 		var to := String(at["mapId"])
