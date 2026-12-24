@@ -330,11 +330,11 @@ func _wants_potion() -> bool:
 ## never into a raised guard. True when one went.
 func _cast_skill() -> bool:
 	var hero := world.player
-	if not flags.has("skilled") or not hero._can_cast():
+	if not flags.has("skilled") or not hero.can_cast():
 		return false
 	var missing := int(GameState.hero.stats["maxHp"]) - GameState.hero.hp
 	var hurt := missing * 2 > int(GameState.hero.stats["maxHp"])
-	var foes: Array = hero._living_foes().filter(func(foe: Enemy) -> bool: return foe.hunting and not foe.guarding)
+	var foes: Array = hero.living_foes().filter(func(foe: Enemy) -> bool: return foe.hunting and not foe.guarding)
 	var best := -1
 	var worth := 0.0
 	var docked := Skills.docked(GameState.hero)
@@ -348,7 +348,7 @@ func _cast_skill() -> bool:
 			# Over any strike's; past what is missing, less is better.
 			value = 0.0 if not hurt else 1000.0 + (mended if mended < missing else 2.0 * missing - mended * 0.001)
 		else:
-			value = float(skill["multiplier"]) * hero._targets(skill, foes).size()
+			value = float(skill["multiplier"]) * hero.skill_targets(skill, foes).size()
 		if value > worth:
 			worth = value
 			best = index
@@ -426,7 +426,7 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 				pass
 			elif hero.struck().is_empty():
 				hero.scripted_dir = to_foe.normalized()
-			elif hero._can_attack() and (draws or not foe.guarding):
+			elif hero.can_attack() and (draws or not foe.guarding):
 				hero.holding = draws
 				hero.attack()
 		await h.get_tree().physics_frame

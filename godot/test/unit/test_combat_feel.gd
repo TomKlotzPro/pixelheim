@@ -427,7 +427,7 @@ func test_a_blow_while_the_hero_steps_is_dodged() -> void:
 func test_a_press_during_a_swing_fires_when_the_hero_is_free() -> void:
 	var hero := _hero()
 	hero.attack()
-	hero._press(hero._can_attack, hero.attack)
+	hero._press(hero.can_attack, hero.attack)
 	assert_gt(hero._kept_until, 0.0, "the press waits")
 	hero._end_swing()
 	hero._fire_kept()
@@ -496,8 +496,8 @@ func test_no_swing_or_cast_starts_during_a_roll() -> void:
 	hero.dodging = true
 	hero.attack()
 	assert_false(hero.attacking, "no swing")
-	assert_false(hero._can_cast(), "no cast")
-	hero._press(hero._can_attack, hero.attack)
+	assert_false(hero.can_cast(), "no cast")
+	hero._press(hero.can_attack, hero.attack)
 	assert_gt(hero._kept_until, 0.0, "kept for when the roll ends")
 	hero.dodging = false
 	hero._fire_kept()
@@ -969,7 +969,7 @@ func test_a_drink_takes_its_moment_and_no_stun_wastes_it() -> void:
 	assert_eq(hero.drinking, "potion_hp")
 	hero._tick_drink(seconds * 0.9)
 	assert_eq([GameState.hero.hp, GameState.pack.items["potion_hp"]], [5, 3], "nothing till it is down")
-	assert_false(hero._can_attack() or hero.can_dodge() or hero._can_cast(), "both hands taken")
+	assert_false(hero.can_attack() or hero.can_dodge() or hero.can_cast(), "both hands taken")
 	GameState.upkeep.hurt(1)
 	hero.ailments.stun_for(1)
 	hero._held_by_stun()

@@ -352,7 +352,7 @@ func _land(body: Enemy, struck_by: Dictionary, first: bool, share := 1.0) -> voi
 
 ## The foes a last bolt goes on to from `body` (Reach.spread).
 func _spread(body: Enemy, spread: Dictionary) -> Array:
-	var foes := _living_foes()
+	var foes := living_foes()
 	return Reach.spread(global_position, _spots(foes), _radii(foes), foes.find(body), spread).map(func(index: int) -> Enemy: return foes[index])
 
 
@@ -435,7 +435,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack"):
 		holding = true
 		get_viewport().set_input_as_handled()
-		_press(_can_attack, attack)
+		_press(can_attack, attack)
 		return
 	if event.is_action_pressed("dodge"):
 		get_viewport().set_input_as_handled()
@@ -461,7 +461,7 @@ func press_skill(index: int) -> void:
 	if ailments.is_stunned() or (not skill_ready and _skill_ready_at - GameClock.played() > SKILL_KEPT_SECONDS):
 		_not_ready(index)
 		return
-	_press(_can_cast, cast.bind(index), SKILL_KEPT_SECONDS, _not_ready.bind(index))
+	_press(can_cast, cast.bind(index), SKILL_KEPT_SECONDS, _not_ready.bind(index))
 
 
 ## The heal key or the dock's potion pressed (PIX-694): the potion that fits
@@ -600,11 +600,11 @@ func can_act() -> bool:
 	return not dead and not dodging and not stepping and drinking == "" and not ailments.is_stunned()
 
 
-func _can_attack() -> bool:
+func can_attack() -> bool:
 	return can_act() and attack_ready and not attacking
 
 
-func _can_cast() -> bool:
+func can_cast() -> bool:
 	return can_act() and skill_ready and not attacking
 
 
@@ -641,7 +641,7 @@ func _face(direction: Vector2) -> void:
 		facing = Vector2.DOWN if direction.y >= 0 else Vector2.UP
 
 func attack() -> void:
-	if not _can_attack():
+	if not can_attack():
 		return
 	attack_ready = false
 	attacking = true
@@ -929,7 +929,7 @@ static func _glow() -> Texture2D:
 ## PIX-455), through the web's formulas; ailments and cleansing as the skill
 ## says.
 func cast(index: int) -> void:
-	if not _can_cast():
+	if not can_cast():
 		return
 	# The skill on that key of the dock (PIX-190), not the Nth one known.
 	var skills := Skills.docked(GameState.hero)
@@ -951,15 +951,15 @@ func cast(index: int) -> void:
 	var landing := global_position
 	var open := Callable()
 	if skill["kind"] == "damage":
-		var foes := _living_foes()
-		targets = _targets(skill, foes)
+		var foes := living_foes()
+		targets = skill_targets(skill, foes)
 		# A step lands on the far side of its foe (PIX-455); with no room
 		# round it, the blow from here, as far as a blade reaches.
 		if skill["reach"] == "step" and not targets.is_empty():
 			open = _may_land.bind(targets[0], foes)
 			landing = Reach.landing(global_position, targets[0].global_position, targets[0].edge, open)
 			if landing == global_position:
-				targets = _targets(skill.merged({"reach": "melee"}, true), foes)
+				targets = skill_targets(skill.merged({"reach": "melee"}, true), foes)
 		if targets.is_empty():
 			_refuse(Text.t("No foe in reach for %s.") % skill["name"], index)
 			return
@@ -1036,7 +1036,7 @@ func _unleash(skill: Dictionary, targets: Array) -> void:
 
 
 ## The foes `skill` strikes among `foes` (Reach.targets).
-func _targets(skill: Dictionary, foes: Array) -> Array:
+func skill_targets(skill: Dictionary, foes: Array) -> Array:
 	var hit: Array = []
 	for found in Reach.targets(global_position, facing, _spots(foes), _radii(foes), skill):
 		hit.append(foes[found])
@@ -1112,7 +1112,7 @@ func _steal_life(damage: int) -> void:
 
 
 ## Every foe still standing.
-func _living_foes() -> Array:
+func living_foes() -> Array:
 	return get_tree().get_nodes_in_group("mobs").filter(func(enemy: Node) -> bool: return not enemy.dying and not enemy.faded)
 
 
@@ -1134,7 +1134,7 @@ static func _radii(foes: Array) -> Array[float]:
 
 ## The foes this swing lands on now, the way the hero faces (Reach.struck).
 func struck() -> Array:
-	var foes := _living_foes()
+	var foes := living_foes()
 	var hit: Array = []
 	for index in Reach.struck(global_position, facing, _spots(foes), _radii(foes), Reach.swing(art["attack"])):
 		hit.append(foes[index])

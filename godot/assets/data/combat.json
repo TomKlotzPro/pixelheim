@@ -1574,10 +1574,10 @@
           "within": 0.35,
           "rolls": 0.7,
           "blows": [
-            { "damage": 0.7, "cooldown": 0.27, "pace": 1.5, "energy": 0.4 },
-            { "damage": 0.7, "cooldown": 0.27, "pace": 1.5, "energy": 0.4 },
-            { "damage": 0.7, "cooldown": 0.27, "pace": 1.5, "energy": 0.4 },
-            { "damage": 1.0, "cooldown": 0.45, "pace": 1.0, "energy": 1.5, "heavy": true, "opening": 2.0 }
+            { "damage": 0.9, "cooldown": 0.27, "pace": 1.5, "energy": 0.4 },
+            { "damage": 0.6, "cooldown": 0.27, "pace": 1.5, "energy": 0.4 },
+            { "damage": 0.6, "cooldown": 0.27, "pace": 1.5, "energy": 0.4 },
+            { "damage": 1.05, "cooldown": 0.45, "pace": 1.0, "energy": 1.5, "heavy": true, "opening": 2.0 }
           ]
         }
       },
@@ -2286,7 +2286,8 @@
         "skill": {
           "name": "Rally",
           "description": "A breath and a roar.",
-          "mpCost": 36,
+          "mpCost": 10,
+          "mpShare": 0.7,
           "kind": "heal",
           "multiplier": 1.4,
           "stat": "strength",
