@@ -523,6 +523,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/atlas.gd` — The map screen's pages (PIX-266: "the map grew a lot").
 - `scripts/atmosphere.gd` — Each region's air and the weather, frame by frame (PIX-224)
 - `scripts/bank_screen.gd` — Mirelle's bank (Bank.tsx), open once she has settled in town
+- `scripts/book.gd` — The courier's field book, which the hero's own screens are pages of (BookPage)
+- `scripts/book_page.gd` — A screen that is a page of the courier's field book (Book): the desk, the open book on it, the page's title in ink and its keys along the desk.
 - `scripts/boss_bar.gd` — The boss bar (PIX-210): across the top of the screen while a boss - or a named monster - hunts the hero.
 - `scripts/boss_brain.gd` — A boss that fights back (PIX-150): between bites, Fafnyr casts his own attacks, each told first by a red mark on the ground so a hero who reads it can step out
 - `scripts/boss_entrance.gd` — A named foe's entrance, the first time a hero meets it

@@ -52,3 +52,4 @@ title: assets/data/changelog.json assets/*.png
 title: web/*
 screen lang: assets/fonts/*
 lang: locale/*
+screen rank: assets/ui/book/*
