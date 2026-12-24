@@ -894,6 +894,8 @@ func stood_down(enemy: Node) -> void:
 		if foe == null:
 			return
 		stood += 1
+		if said.has("seen"):
+			GameState.mark_seen(String(said["seen"]))
 		on_enemy_died(foe)
 		GameState.spoils.slay_boss()
 		world.hud.title_card(String(said.get("card", Text.t("Stood down"))), String(said.get("line", "")))

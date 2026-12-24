@@ -578,6 +578,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/home_improvements/feature.gd` — The house's improvements in the harness (PIX-628)
 - `scripts/features/jetty/feature.gd` — A pier standing in the sea in the harness (PIX-521)
 - `scripts/features/jetty/jetty.gd` — A pier standing in the sea (PIX-521, the audit of the world's small art: Saltmere's jetty was Shade's bridge planks laid flat on open sea, « no piles, no shadow on the water, no head at the end and no mooring posts, and the moored boats tied to nothing »).
+- `scripts/features/kings_count/feature.gd` — The Hollow King's count in the game: its map layer (KingsCountLayer), E and its cap
+- `scripts/features/kings_count/kings_count.gd` — The Hollow King's count (the Kings' Vault's idea to play with)
+- `scripts/features/kings_count/kings_count_layer.gd` — The Hollow King's things and his pile (KingsCount) laid in his hall, under everyone who walks there, while he keeps it, and once he has it all back.
 - `scripts/features/lamps/feature.gd` — The lamps in the harness (PIX-323, PIX-324; PIX-361's first feature)
 - `scripts/features/landmarks/feature.gd` — The open country's landmarks in the harness
 - `scripts/features/landmarks/landmarks.gd` — The open country's landmarks: something worth stopping for on every screen of it.

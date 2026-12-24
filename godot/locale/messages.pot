@@ -10037,7 +10037,19 @@ msgid "(Captain Hale lies down on the stone between his knights, and turns to du
 msgstr ""
 
 #: assets/data/combat.json
+msgid "(He settles down on his gold, every piece of it. For once he isn't counting. He's snoring.)"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "(He takes off his crown and holds it out.) For the carriage. I always paid carriage."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "(The Hollow Captain staggers and lowers his sword. Now he'll listen.)"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "(The Hollow King looks at the five of them in a row, and counts them once more to be sure.)"
 msgstr ""
 
 #: assets/data/combat.json
@@ -10350,6 +10362,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Aimed Shot bites deeper."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "All there"
 msgstr ""
 
 #: assets/data/combat.json
@@ -11030,6 +11046,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "It knows the way."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "It's all here. A hundred years of thieves, and one courier."
 msgstr ""
 
 #: assets/data/combat.json
@@ -11749,11 +11769,19 @@ msgid "The Hollow King flings his hoard - it's raining gold!"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The Hollow King has finished his count."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The Hollow King has his gold back, all of it, and is asleep on top. Odo would like to return three sacks."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The Hollow King is dust, and the old kings' hoard is open to anyone with a sack. Odo has bought three sacks."
 msgstr ""
 
 #: assets/data/combat.json
-msgid "The Hollow King rises off the hoard, crowned and empty-eyed. \"Thieves,\" he rattles. \"Every one of you. Thieves.\""
+msgid "The Hollow King rises off the hoard, crowned and empty-eyed. \"Thieves,\" he rattles. \"Every one of you. I am five short.\""
 msgstr ""
 
 #: assets/data/combat.json
@@ -12521,6 +12549,10 @@ msgid "Behind the Hollow King's throne the bars on the old kings' own stair swin
 msgstr ""
 
 #: assets/data/depths.json
+msgid "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK.\""
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Fafnyr, far above: \"More hoard under the hoard. That's the thing about hoards. They go all the way down.\""
 msgstr ""
 
@@ -12541,11 +12573,43 @@ msgid "Fafnyr, far above: \"Tombs. Crowns have corners. Noses have corners. King
 msgstr ""
 
 #: assets/data/depths.json
+msgid "Five!"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Four..."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Four?!"
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Greyhold's garrison, laid in rows under their own stone knights. Someone used to leave candles here. Nobody has for a long time."
 msgstr ""
 
 #: assets/data/depths.json
+msgid "Hands OFF my pile!"
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Kings in stone, row on row, each with a hand held out for something that isn't there any more."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "None?!"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "One."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "One?!"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Put that BACK!"
 msgstr ""
 
 #: assets/data/depths.json
@@ -12585,11 +12649,27 @@ msgid "The tide door groans open on its old hinges: daylight, salt wind, and the
 msgstr ""
 
 #: assets/data/depths.json
+msgid "Three!"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Three?!"
+msgstr ""
+
+#: assets/data/depths.json
 msgid "To the foot of Liane's stair"
 msgstr ""
 
 #: assets/data/depths.json
 msgid "Two stone kings keep the foot of the stair, their noses worn smooth. Something very large used to rest its chin on them."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Two."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Two?!"
 msgstr ""
 
 #: assets/data/depths.json
@@ -12625,7 +12705,7 @@ msgid "Where Rimefang fell, the ice splits over an old stair: straight back to t
 msgstr ""
 
 #: assets/data/depths.json
-msgid "Where the Hollow King fell, the gold slides off an old stair: straight up to the door under the summit."
+msgid "Where the Hollow King stood, the gold slides off an old stair: straight up to the door under the summit."
 msgstr ""
 
 #: assets/data/depths.json
@@ -14349,6 +14429,10 @@ msgid "So that's {wish}, up overnight. I'd like a wish too. I'm still thinking. 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "So {beast} is asleep at last, and nobody had to hit him. My mother won't believe it."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "So {beast} is down. Show me what you used. ...Hm. That wants an hour on the stone. So do you."
 msgstr ""
 
@@ -14762,6 +14846,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "They say you felled {beast}. I'm weaving it into a banner. It's mostly teeth so far."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "They say you gave {beast} his gold back. BACK! Is that allowed?"
 msgstr ""
 
 #: assets/data/npcs.json

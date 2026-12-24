@@ -119,6 +119,18 @@ static func standing_down(named_id: String) -> Dictionary:
 	return named(named_id).get("yields", {})
 
 
+## Whether a named foe was settled rather than felled: what its standing down
+## leaves in the story ledger (`yields`' `seen`: the Hollow King given his
+## gold back) is in `ledger`.
+static func settled(named_id: String, ledger: Array) -> bool:
+	return standing_down(named_id).get("seen", "") in ledger
+
+
+## What the town hears once a named foe is no more, as it ended.
+static func homecoming(named_id: String, ledger: Array) -> String:
+	return String((standing_down(named_id) if settled(named_id, ledger) else named(named_id))["homecoming"])
+
+
 static func lair(entry: Dictionary) -> Vector2i:
 	return Vector2i(int(entry["lair"]["x"]), int(entry["lair"]["y"]))
 

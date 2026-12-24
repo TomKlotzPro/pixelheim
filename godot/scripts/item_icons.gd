@@ -64,6 +64,11 @@ static func screen(screen_id: String) -> Texture2D:
 	return _texture(_data().get("screens", {}).get(screen_id, ""))
 
 
+## One of the Hollow King's things (features/kings_count), or null.
+static func hoard(thing: String) -> Texture2D:
+	return _texture(_data()["hoard"].get(thing, ""))
+
+
 ## A stat's icon on hero creation (PIX-391: maxHp, mana, energy, strength,
 ## intelligence, dexterity, defense) and StatBlock's (PIX-626: attack,
 ## armor, which is total defence, and weight too), or null (none mapped).
