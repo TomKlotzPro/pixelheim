@@ -64,11 +64,14 @@ for group in ("items", "ailments", "effects", "screens", "stats"):
         path = src.split("@")[0]
         if path not in seen:
             seen.append(path)
-# Skills are "<theme>/<n>" in the Puny Skills pack (ItemIcons.skill_file).
+# Skills are "<theme>/<n>" in the Puny Skills pack, or a file of another pack
+# (ItemIcons.skill_file).
 for code in doc["skills"].values():
-    theme, n = code.split("/")
-    prefix = "Buff" if theme == "Buffs&Debuffs" else theme
-    path = "puny-skills/Icons/Transparent Background/%s/%s-Icon-%03d.png" % (theme, prefix, int(n))
+    path = code.split("@")[0]
+    if ".png" not in path:
+        theme, n = code.split("/")
+        prefix = "Buff" if theme == "Buffs&Debuffs" else theme
+        path = "puny-skills/Icons/Transparent Background/%s/%s-Icon-%03d.png" % (theme, prefix, int(n))
     if path not in seen:
         seen.append(path)
 print("\n".join(seen))

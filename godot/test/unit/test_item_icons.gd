@@ -63,6 +63,27 @@ func test_every_skill_has_an_icon() -> void:
 		assert_true(ItemIcons._data()["skills"].has(skill_name), "%s needs an icon" % skill_name)
 
 
+## The Skills page shows a class's whole tree, and Stats the tracks beyond it:
+## each has a picture that loads, and no class shows one twice. Told by the
+## pixels, as the pack holds some pictures under two numbers.
+func test_every_skill_of_a_class_has_a_picture_of_its_own() -> void:
+	for role: String in Bestiary._data()["skillTrees"]:
+		var names: Array = (Skills.tree(role) + Skills.beyond_tracks()).map(func(entry: Dictionary) -> String: return entry["name"])
+		assert_eq(names.size(), 21, "%s: 18 skills and the three tracks" % role)
+		var seen := {}
+		for skill_name: String in names:
+			var icon := ItemIcons.skill(skill_name)
+			if icon == null:
+				fail_test("%s needs a picture" % skill_name)
+				continue
+			assert_eq(icon.get_size(), Vector2(16, 16), skill_name)
+			var pixels := icon.get_image().get_data()
+			# Ranged/0 and Ranged/1 are one picture, and castable skills keep theirs.
+			if skill_name != "Kill Shot":
+				assert_false(seen.has(pixels), "%s: %s looks as %s does" % [role, skill_name, seen.get(pixels, "")])
+			seen[pixels] = skill_name
+
+
 ## PIX-196: the dock finds a skill's icon by its French name too.
 func test_a_translated_skill_keeps_its_icon() -> void:
 	TranslationServer.set_locale("fr")
