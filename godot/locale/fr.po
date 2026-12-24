@@ -3797,6 +3797,10 @@ msgid "Dungeons and caves are dark and torchlit, and the Night of Ash glows red;
 msgstr "Les donjons et les grottes sont sombres et éclairés à la torche, et la Nuit des Cendres rougeoie ; les dégâts, les invites, les barres de vie et les zones de danger restent bien lisibles dans le noir"
 
 #: assets/data/changelog.json
+msgid "Dungeons are cut in rock: past the walls the stone goes dark block by block, floors are worn pale where people walk, and torches burn harder on wet rock and ore"
+msgstr "Les donjons sont taillés dans la roche : derrière les murs, la pierre s'enfonce dans le noir bloc par bloc, le sol est usé là où l'on marche, et les torches brûlent plus fort sur la roche mouillée et le minerai"
+
+#: assets/data/changelog.json
 msgid "Dungeons live in the world now: walk to the mountain gate to climb"
 msgstr "Les donjons font désormais partie du monde : marchez jusqu'à la porte de la montagne pour grimper"
 
@@ -3879,6 +3883,10 @@ msgstr "PARTOUT À LA FOIS : dans le monde, sur le portrait de la barre et sur
 #: assets/data/changelog.json
 msgid "EXPANSIONS: pour 1,000 gold into a business you own and its rent grows with every victory"
 msgstr "AGRANDISSEMENTS : investissez 1 000 or dans un commerce qui vous appartient et sa rente augmente à chaque victoire"
+
+#: assets/data/changelog.json
+msgid "Each boss of the story has a room of its own: the Tidecaller's font with the sea turning in it, the Seam Warden's heart of ore on its embers, a table laid for a garrison that never came home, Rimefang's nest among spires of ice, a throne between two heaps of gold"
+msgstr "Chaque boss de l'histoire a sa propre salle : la vasque où tourne la mer de l'Appelle-Marée, le cœur de minerai du Gardien du Filon sur ses braises, une table mise pour une garnison jamais rentrée, le nid de Crocgivre entre ses flèches de glace, un trône entre deux tas d'or"
 
 #: assets/data/changelog.json
 msgid "Each chapter opens with a card, \"Chapter 3: The Letter to Blackiron\", shown once"
@@ -5601,6 +5609,10 @@ msgid "Messages wait their turn instead of cutting each other off, and stay long
 msgstr "Les messages attendent leur tour au lieu de se couper la parole, et restent le temps d'être lus (plus longtemps avec le grand texte) ; une quête terminée fait retentir sa victoire"
 
 #: assets/data/changelog.json
+msgid "Mind the Cart"
+msgstr "Gare au wagonnet"
+
+#: assets/data/changelog.json
 msgid "Mind the Hens"
 msgstr "Gare aux poules"
 
@@ -6287,6 +6299,10 @@ msgstr "Les Options disent sous les lignes ce que fait le réglage choisi et ce 
 #: assets/data/changelog.json
 msgid "Orcs and turncoats rally: one roars and its pack bites harder until you strike the loud one"
 msgstr "Les orques et les renégats se rallient : l'un rugit et sa bande mord plus fort jusqu'à ce que vous frappiez le braillard"
+
+#: assets/data/changelog.json
+msgid "Ore carts in the Blackiron Shafts: strike one or push it, see where it is going, and get off the rail - it runs down whoever stands there, goblin or not, and breaks through fallen rock to a chest"
+msgstr "Des wagonnets dans les puits de Fernoir : frappez-en un ou poussez-le, voyez où il va, et quittez les rails - il renverse quiconque s'y trouve, gobelin ou pas, et défonce les éboulis jusqu'à un coffre"
 
 #: assets/data/changelog.json
 msgid "Out of Sight"
@@ -7083,6 +7099,10 @@ msgstr "Des signes du dragon jalonnent la route, chacun à trouver une seule foi
 #: assets/data/changelog.json
 msgid "Six common foes have a trick of their own, each shown before it lands, and the Bestiary names it once you have seen it"
 msgstr "Six monstres communs ont chacun leur ruse, toujours annoncée avant de frapper, et le Bestiaire la nomme une fois vue"
+
+#: assets/data/changelog.json
+msgid "Six errands that only repeated another are gone, and six more are worth the walk: a lighthouse lens to take at low tide, a lily to pick in mid-slide, a wagon to walk past the trolls, a biscuit tin the goblins have washed"
+msgstr "Six quêtes qui en répétaient une autre ont disparu, et six autres valent le détour : une lentille de phare à prendre à marée basse, un lys à cueillir en pleine glissade, un chariot à mener au nez des trolls, une boîte à biscuits que les gobelins ont lavée"
 
 #: assets/data/changelog.json
 msgid "Six new places to wear something: helmet, gloves, boots, collar, and TWO rings"

@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.479.0",
+      "date": "2026-12-24",
+      "codename": "Mind the Cart",
+      "notes": [
+        "Ore carts in the Blackiron Shafts: strike one or push it, see where it is going, and get off the rail - it runs down whoever stands there, goblin or not, and breaks through fallen rock to a chest",
+        "Each boss of the story has a room of its own: the Tidecaller's font with the sea turning in it, the Seam Warden's heart of ore on its embers, a table laid for a garrison that never came home, Rimefang's nest among spires of ice, a throne between two heaps of gold",
+        "Dungeons are cut in rock: past the walls the stone goes dark block by block, floors are worn pale where people walk, and torches burn harder on wet rock and ore",
+        "Six errands that only repeated another are gone, and six more are worth the walk: a lighthouse lens to take at low tide, a lily to pick in mid-slide, a wagon to walk past the trolls, a biscuit tin the goblins have washed"
+      ]
+    },
+    {
       "version": "0.478.0",
       "date": "2026-12-24",
       "codename": "In Good Company",

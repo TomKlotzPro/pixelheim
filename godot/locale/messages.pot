@@ -3797,6 +3797,10 @@ msgid "Dungeons and caves are dark and torchlit, and the Night of Ash glows red;
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Dungeons are cut in rock: past the walls the stone goes dark block by block, floors are worn pale where people walk, and torches burn harder on wet rock and ore"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Dungeons live in the world now: walk to the mountain gate to climb"
 msgstr ""
 
@@ -3878,6 +3882,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "EXPANSIONS: pour 1,000 gold into a business you own and its rent grows with every victory"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Each boss of the story has a room of its own: the Tidecaller's font with the sea turning in it, the Seam Warden's heart of ore on its embers, a table laid for a garrison that never came home, Rimefang's nest among spires of ice, a throne between two heaps of gold"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5601,6 +5609,10 @@ msgid "Messages wait their turn instead of cutting each other off, and stay long
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Mind the Cart"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Mind the Hens"
 msgstr ""
 
@@ -6286,6 +6298,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Orcs and turncoats rally: one roars and its pack bites harder until you strike the loud one"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Ore carts in the Blackiron Shafts: strike one or push it, see where it is going, and get off the rail - it runs down whoever stands there, goblin or not, and breaks through fallen rock to a chest"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7082,6 +7098,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Six common foes have a trick of their own, each shown before it lands, and the Bestiary names it once you have seen it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Six errands that only repeated another are gone, and six more are worth the walk: a lighthouse lens to take at low tide, a lily to pick in mid-slide, a wagon to walk past the trolls, a biscuit tin the goblins have washed"
 msgstr ""
 
 #: assets/data/changelog.json

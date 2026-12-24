@@ -446,6 +446,10 @@ msgid "Old heroes are seeded their role's base grit automatically - no save lost
 msgstr "Old heroes are seeded their role's base grit automatically - no save lost"
 
 #: assets/data/changelog.json
+msgid "Ore carts in the Blackiron Shafts: strike one or push it, see where it is going, and get off the rail - it runs down whoever stands there, goblin or not, and breaks through fallen rock to a chest"
+msgstr "Ore carts in the Blackiron Shafts: strike one or push it, see where it is going, and get off the rail - it runs down whoever stands there, goblin or not, and breaks through fallen rock to a chest"
+
+#: assets/data/changelog.json
 msgid "PAST TEN: every skill tree grows two more tiers, at levels 13 and 17 - a new skill and two passives at each. Each role gains a skill that strikes every foe in reach (Cleave, Flame Wave, Fan of Knives, Holy Nova, Volley, Divine Storm, Death Cloud) and one more to finish (Rally, Arcane Lance, Garrote, Sunfire, Kill Shot, Shieldbreaker, and Drain Life, which heals you for half of what it takes)"
 msgstr "PAST TEN: every skill tree grows two more tiers, at levels 13 and 17 - a new skill and two passives at each. Each role gains a skill that strikes every foe in reach (Cleave, Flame Wave, Fan of Knives, Holy Nova, Volley, Divine Storm, Death Cloud) and one more to finish (Rally, Arcane Lance, Garrote, Sunfire, Kill Shot, Shieldbreaker, and Drain Life, which heals you for half of what it takes)"
 
