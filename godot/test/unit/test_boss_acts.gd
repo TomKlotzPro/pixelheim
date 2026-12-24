@@ -702,12 +702,15 @@ func test_a_bosses_own_room_leaves_the_fighting_floor_open() -> void:
 		var shut := _touched(bare, lair).keys().filter(func(cell: Vector2i) -> bool: return not open.has(cell) and map.grid[cell] not in ["wreck", "wall", "lamp"])
 		assert_eq(shut, [], map_id + ": nothing shut off")
 		var room := _room_of(map)
-		var loose := []
+		var standing: Array[Vector2i] = []
 		for layer: TileMapLayer in room.find_children("*", "TileMapLayer", true, false):
 			# Only what stands is domed; the rest lies flat.
 			if layer.material == Relief.material(Relief.DOMED, true):
-				loose += layer.get_used_cells().filter(func(cell: Vector2i) -> bool: return map.is_walkable(cell) and map.is_walkable(cell + Vector2i.DOWN))
-		assert_eq(loose, [], map_id + ": nothing solid to look at that one walks through")
+				standing.append_array(layer.get_used_cells())
+		assert_eq(standing.filter(func(cell: Vector2i) -> bool: return map.is_walkable(cell) and map.is_walkable(cell + Vector2i.DOWN)), [], map_id + ": nothing solid to look at that one walks through")
+		var drawn := room.find_children("*", "Sprite2D", true, false).map(func(piece: Sprite2D) -> Rect2: return Rect2(piece.position + piece.get_rect().position, piece.get_rect().size))
+		var unseen := map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.grid[cell] == "wreck" and not map.pieces.has(cell) and cell not in standing and not drawn.any(func(box: Rect2) -> bool: return box.has_point(MapView.center(cell))))
+		assert_eq(unseen, [], map_id + ": nothing in the way that isn't seen")
 		assert_false(room.find_children("*", "PointLight2D", true, false).is_empty(), map_id + ": a light of its own")
 
 

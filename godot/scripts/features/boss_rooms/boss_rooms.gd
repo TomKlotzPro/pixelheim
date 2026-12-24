@@ -75,9 +75,9 @@ static func _furnish(view: MapView) -> void:
 static func _font(view: MapView, room: Node2D) -> void:
 	var steps := _nine(Rect2i(30, 8, 4, 4), STEPS)
 	for cell: Vector2i in steps.keys():
-		if PunyDungeon._solid(view.data.grid, cell):
+		if view.data.tile_at(cell) == "wall":
 			steps.erase(cell)
-	_lay(room, steps).modulate = WET
+	_pave(view, steps).modulate = WET
 	var weeds := MapView.tile_layer_of(DungeonArt.tileset())
 	for cell: Vector2i in WEEDS:
 		DungeonArt.place(weeds, cell, WEEDS[cell])
@@ -164,7 +164,7 @@ static func _nest(view: MapView, room: Node2D) -> void:
 ## under two heaps of gold.
 static func _hoard(view: MapView, room: Node2D) -> void:
 	view.dungeon_objects.erase_cell(Vector2i(46, 12))
-	_lay(room, _nine(Rect2i(44, 11, 5, 3), STEPS))
+	_pave(view, _nine(Rect2i(44, 11, 5, 3), STEPS))
 	_stand(room, {Vector2i(46, 11): THRONE[0], Vector2i(46, 12): THRONE[1]})
 	_art(room, "hoard", Vector2(43, 15))
 	_art(room, "hoard", Vector2(50, 15)).flip_h = true
@@ -196,12 +196,21 @@ static func _nine(rect: Rect2i, parts: Array) -> Dictionary:
 	return out
 
 
-## `tiles` (cell -> the Medieval Age's) flat on the floor.
-static func _lay(room: Node2D, tiles: Dictionary) -> TileMapLayer:
+## `tiles` (cell -> the Medieval Age's) in a layer on `under`.
+static func _lay(under: Node, tiles: Dictionary) -> TileMapLayer:
 	var layer := MapView.tile_layer_of(PunyTown.tileset())
 	for cell: Vector2i in tiles:
 		PunyTown.place(layer, cell, int(tiles[cell]))
-	room.add_child(layer)
+	under.add_child(layer)
+	return layer
+
+
+## `tiles` as floor: under all that stands on the map already (hidden, it
+## would still block), and lit by a boss's glow as the floor round it is.
+static func _pave(view: MapView, tiles: Dictionary) -> TileMapLayer:
+	var layer := _lay(view.dungeon_objects.get_parent(), tiles)
+	layer.light_mask |= Lights.FLOOR
+	layer.get_parent().move_child(layer, view.dungeon_objects.get_index())
 	return layer
 
 
