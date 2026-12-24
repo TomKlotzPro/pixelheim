@@ -681,7 +681,7 @@
       },
       "where": "Among the walking stones, in the Deepwood's south-east corner.",
       "accepted": "Big grey brutes, far corner of the Deepwood. I ran. My best basket didn't.",
-      "completed": "Full? I left it EMPTY. ...Forty years I've shaken my stick at them. Do you suppose they'd like a scarf?"
+      "completed": "Full? I left it empty! ...Forty years I've shaken my stick at them. Do you suppose they'd like a scarf?"
     },
     {
       "id": "wenna_smugglers",
@@ -755,7 +755,7 @@
       },
       "where": "On the wet sand of the Sea Cave's far channel, at low tide.",
       "accepted": "The light's old lens is in the Sea Cave's far channel. Low tide only. Mind the crab: claws big as a boat.",
-      "completed": "A BUTTON? Nine years I've rowed the long way round it. ...Not a word to Ola."
+      "completed": "A button? Nine years I've rowed the long way round a button? ...Not a word to Ola."
     },
     {
       "id": "rook_captain",
@@ -1285,10 +1285,10 @@
       },
       "where": "In the goblin diggers' camp, on the valley's north-west slope.",
       "accepted": "Goblin diggers up on the north-west slope took my biscuit tin. Nobody takes the biscuits.",
-      "completed": "They WASHED it? ...Thank you.",
+      "completed": "They washed it? ...Washed it? ...Thank you.",
       "choice": {
         "prompt": [
-          "They WASHED it? ...And one of them's followed you home. He's sat on my crates, holding a sign.",
+          "They washed it? ...And one of them's followed you home. He's sat on my crates, holding a sign.",
           "It says WANT JOB. DIG GOOD. He's spelled both right. Do I hire him?"
         ],
         "options": [

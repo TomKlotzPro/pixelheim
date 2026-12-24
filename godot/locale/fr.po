@@ -17333,10 +17333,6 @@ msgid "...Not like this. I left to bring her a city. I can't come back with a co
 msgstr "…Pas comme ça. Je suis parti pour lui rapporter une cité. Je ne peux pas revenir avec une toux."
 
 #: assets/data/progression.json
-msgid "A BUTTON? Nine years I've rowed the long way round it. ...Not a word to Ola."
-msgstr "Un BOUTON ? Neuf ans que je fais le grand tour pour l'éviter. …Pas un mot à Ola."
-
-#: assets/data/progression.json
 msgid "A Coat for the Harbour"
 msgstr "Un ciré pour le port"
 
@@ -17371,6 +17367,10 @@ msgstr "Une plainte sur le col"
 #: assets/data/progression.json
 msgid "A War-Horn"
 msgstr "Un cor de guerre"
+
+#: assets/data/progression.json
+msgid "A button? Nine years I've rowed the long way round a button? ...Not a word to Ola."
+msgstr "Un bouton ? Neuf ans que je fais le grand tour pour un bouton ? …Pas un mot à Ola."
 
 #: assets/data/progression.json
 msgid "A cheese wheel comes rolling down Upper Street."
@@ -18113,8 +18113,8 @@ msgid "Frost wolves driven off"
 msgstr "Loups de givre chassés"
 
 #: assets/data/progression.json
-msgid "Full? I left it EMPTY. ...Forty years I've shaken my stick at them. Do you suppose they'd like a scarf?"
-msgstr "Plein ? Il était VIDE. …Quarante ans que je les menace de mon bâton. Vous croyez qu'une écharpe leur ferait plaisir ?"
+msgid "Full? I left it empty! ...Forty years I've shaken my stick at them. Do you suppose they'd like a scarf?"
+msgstr "Plein ? Je l'avais laissé vide ! …Quarante ans que je les menace de mon bâton. Vous croyez qu'une écharpe leur ferait plaisir ?"
 
 #: assets/data/progression.json
 msgid "Fund the street lamps at the board on the square"
@@ -19737,20 +19737,20 @@ msgid "These will do nicely. One more thing, and I can do more for you than patc
 msgstr "Elles feront très bien l'affaire. Encore une chose, et je pourrai faire plus pour vous que vous rafistoler."
 
 #: assets/data/progression.json
-msgid "They WASHED it? ...And one of them's followed you home. He's sat on my crates, holding a sign."
-msgstr "Ils l'ont LAVÉE ? …Et il y en a un qui est rentré avec vous. Assis sur mes caisses, avec une pancarte."
-
-#: assets/data/progression.json
-msgid "They WASHED it? ...Thank you."
-msgstr "Ils l'ont LAVÉE ? …Merci."
-
-#: assets/data/progression.json
 msgid "They clap loudest at the bit where you trip. I've put it in twice."
 msgstr "C'est quand vous trébuchez qu'on applaudit le plus. Je l'ai mis deux fois."
 
 #: assets/data/progression.json
 msgid "They say a thing called the Tidecaller nests in the sea cave under the headland, and keeps what the sea brings in. Tam's things too, maybe."
 msgstr "On dit qu'une créature appelée l'Appelle-Marée niche dans la grotte marine sous le cap, et garde ce que la mer apporte. Les affaires de Tam aussi, peut-être."
+
+#: assets/data/progression.json
+msgid "They washed it? ...And one of them's followed you home. He's sat on my crates, holding a sign."
+msgstr "Ils l'ont lavée ? …Et il y en a un qui est rentré avec vous. Assis sur mes caisses, avec une pancarte."
+
+#: assets/data/progression.json
+msgid "They washed it? ...Washed it? ...Thank you."
+msgstr "Ils l'ont lavée ? …Lavée ? …Merci."
 
 #: assets/data/progression.json
 msgid "They're at rest. I heard the bell, though there's been no bell here for forty years."
