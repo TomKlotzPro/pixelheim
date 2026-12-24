@@ -126,3 +126,49 @@ func test_old_pells_canary_is_home_once_he_is() -> void:
 	GameState.settlement.settlers.assign(["mines_pell"])
 	assert_eq(Faces.of("pell").resource_path.get_file(), "pell.png")
 	GameState.settlement.settlers.assign(settlers)
+
+
+## A talk with `sprite` ("" for a narrator) at its last page, a question.
+func _asked(sprite: String, line: String, choices: Array) -> DialogueBox:
+	var box := DialogueBox.new()
+	box.npc = {"id": "somebody", "name": Text.t("Quartermaster Brann"), "lines": [line]}
+	if sprite != "":
+		box.npc["sprite"] = sprite
+	box.choices = choices
+	add_child(box)
+	return box
+
+
+## A face is wider than the slot was, and the window with it: the words keep
+## the width they had, and a window grown tall under a question's answers
+## (French, Large reading text) keeps the face off its name, its words, its
+## answers and its keys, all of it on the canvas.
+func test_a_face_stands_clear_of_the_words() -> void:
+	var before := [GameState.settings.large_text, GameState.settings.reduce_motion]
+	GameState.settings.reduce_motion = true
+	var brann := Quests.by_id("brann_goblin")
+	for language: String in ["en", "fr"]:
+		Text.apply(language)
+		var line := Text.t(String(brann["choice"]["prompt"][-1]))
+		var choices := Array(brann["choice"]["options"]).map(func(option: Dictionary) -> String: return Text.t(option["label"]))
+		choices.append(choices[0] + " " + choices[1])
+		for large: bool in [false, true]:
+			GameState.settings.large_text = large
+			var said := "%s%s" % [language, " large" if large else ""]
+			var slot := _asked("villager", line, choices)
+			var box := _asked("bram", line, choices)
+			await wait_process_frames(4)
+			assert_null(slot.face, "%s: nobody drew them" % said)
+			assert_eq(box.text.size.x, slot.text.size.x, "%s: the words' width" % said)
+			assert_eq(box.panel.size.y, slot.panel.size.y, "%s: the window's height" % said)
+			var face := (box.face.get_parent() as Control).get_global_rect()
+			for piece: Control in [box.tab, box.text, box.answers, box.counter, box.hints]:
+				assert_false(face.intersects(piece.get_global_rect()), "%s: %s clear of %s" % [said, face, piece.get_global_rect()])
+			assert_eq(box.panel.get_global_rect().get_center().x, 640.0, "%s: the window in the middle" % said)
+			assert_eq(Layout.overflows(self, Touch.DESIGN), [] as Array[String], said)
+			slot.close()
+			box.close()
+			await get_tree().process_frame
+	GameState.settings.large_text = before[0]
+	GameState.settings.reduce_motion = before[1]
+	Text.apply("en")
