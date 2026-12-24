@@ -19,17 +19,17 @@ side-odile-bram | --map town --delivered odile_letters --talk-to villager_bram -
 # Saltmere: Ola's mermaid on the south-west point. The proof is a comb, a
 # weed wig and Rook's boots; Rook misses his comb. Before she asks, the
 # comb isn't there to be found: walked over, nothing is picked up.
-side-ola-unasked | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --at 11,26 --walk d --wait 0.3 --lang en | cell=\(11, 27\) plate= side=ola_mermaid:offer | quest story field
-side-ola-offer | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --talk-to saltmere_ola --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=ola_mermaid:taken "Proof found.- Saltmere" 0/1 @saltmere:11,27 | quest story field
-side-ola-rocks | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --taken ola_mermaid --follow ola_mermaid --at 11,26 --walk d --wait 0.3 --lang en | cell=\(11, 27\) plate=Where the sand runs out: .*ROOK is burnt inside each one\. side=ola_mermaid:ready "Hand it in to Ola the Fisher.- Saltmere" @saltmere:30,19 next | quest story field
-side-ola-thanks | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --ready ola_mermaid --talk-to saltmere_ola --lang en | open=dialogue_box said=A comb, a weed wig and Rook's boots\..* | quest story field
-side-ola-done | --map saltmere --seen maren_tin --delivered letter_wenna,ola_catch --ready ola_mermaid --talk-to saltmere_ola --keys e --wait 0.3 --lang en | open=none gold=100 plate=Quest complete side=ola_mermaid:done | quest story field
+side-ola-unasked | --map saltmere --seen maren_tin --delivered letter_wenna --at 11,26 --walk d --wait 0.3 --lang en | cell=\(11, 27\) plate= side=ola_mermaid:offer | quest story field
+side-ola-offer | --map saltmere --seen maren_tin --delivered letter_wenna --talk-to saltmere_ola --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=ola_mermaid:taken "Proof found.- Saltmere" 0/1 @saltmere:11,27 | quest story field
+side-ola-rocks | --map saltmere --seen maren_tin --delivered letter_wenna --taken ola_mermaid --follow ola_mermaid --at 11,26 --walk d --wait 0.3 --lang en | cell=\(11, 27\) plate=Where the sand runs out: .*ROOK is burnt inside each one\. side=ola_mermaid:ready "Hand it in to Ola the Fisher.- Saltmere" @saltmere:30,19 next | quest story field
+side-ola-thanks | --map saltmere --seen maren_tin --delivered letter_wenna --ready ola_mermaid --talk-to saltmere_ola --lang en | open=dialogue_box said=A comb, a weed wig and Rook's boots\..* | quest story field
+side-ola-done | --map saltmere --seen maren_tin --delivered letter_wenna --ready ola_mermaid --talk-to saltmere_ola --keys e --wait 0.3 --lang en | open=none gold=130 plate=Quest complete side=ola_mermaid:done | quest story field
 side-ola-rook | --map saltmere --delivered ola_mermaid --talk-to saltmere_rook --lang en | open=dialogue_box said=Somebody took my comb off the south-west point\..* | quest story field
 #
-# Blackiron: Brann's goblin diggers. One stays, with a sign: WANT JOB. DIG
-# GOOD. Hired or sent off, Brann's counter remembers.
-side-brann-offer | --map blackiron --seen maren_tin --delivered letter_pell --at 24,19 --walk u --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=brann_goblin:taken "Goblin diggers seen off.- The Blackiron Valley" 0/3 @blackiron:9,6 | quest story field
-side-brann-digger | --map blackiron --taken brann_goblin --level 6 fight kill --foe goblin_digger --lang en | side=brann_goblin:taken "Goblin diggers seen off.- The Blackiron Valley" 1/3 @blackiron:9,6 | quest story combat
+# Blackiron: Brann's biscuit tin, in the goblin diggers' camp, washed. One
+# of them follows it home, with a sign: WANT JOB. DIG GOOD. Hired or sent off, Brann's counter remembers.
+side-brann-offer | --map blackiron --seen maren_tin --delivered letter_pell --at 24,19 --walk u --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=brann_goblin:taken "Biscuit tin brought back.- The Blackiron Valley" 0/1 @blackiron:7,8 | quest story field
+side-brann-tin | --map blackiron --seen maren_tin --delivered letter_pell --taken brann_goblin --follow brann_goblin --level 12 --at 6,8 clear --walk r --wait 0.3 --lang en | cell=\([78], 8\) plate=Brann's tin, empty, washed.*MORE\? side=brann_goblin:ready "Hand it in to Quartermaster Brann.- The Blackiron Valley" @blackiron:24,18 next | quest story field
 side-brann-ask | --map blackiron --seen maren_tin --delivered letter_pell --ready brann_goblin --talk-to mines_brann --keys e --lang en | open=dialogue_box said=It says WANT JOB\. DIG GOOD\..* | quest story field
 side-brann-hire | --map blackiron --seen maren_tin --delivered letter_pell --ready brann_goblin --at 24,19 --walk u --keys e,e,1,wait,e,wait,e --wait 0.3 --lang en | open=shop_screen gold=70 said=Pick, plate or pickled egg\..* side=brann_goblin:done:hire | quest story field trade
 # PIX-639: what came of the answer is said from the next day on.
@@ -116,3 +116,20 @@ choice-saltmere-before | --map saltmere --at 36,20 --keys w,e --lang en | open=n
 # biscuits, and Fenwick's reply to the red cloaks home on the coast.
 choice-post-biscuits | --map town_inn --post biscuits_ask --chose brann_goblin:hire --keys e,e,e --lang en | open=none plate=Delivered: Letter for Innkeeper Sela\..* stamps=town | quest story rooms
 choice-post-stair | --map saltmere --post stair_reply --chose fenwick_locket:spare --keys e,e --lang en | open=none plate=Delivered: Reply for Hob\..* stamps=.*saltmere.* | quest story field
+#
+# Errands made something to do: Brin's lens on the wet sand of the Sea
+# Cave's far channel (at low tide only), Tomas's basket among the walking
+# stones, Linnea's lily grabbed while sliding past it on the black ice.
+errand-lens | --map seacave --taken brin_lens --level 12 --tide 1 --at 35,23 clear --walk r,r --wait 0.3 --lang en | cell=\(3[78], 23\) tide=low .* plate=The lens, and behind it the monster: .*the size of a button\. | quest dungeon
+errand-lens-high | --map seacave --taken brin_lens --level 12 --tide 9 --at 35,23 clear --walk r,r --wait 0.3 --lang en | cell=\(35, 23\) tide=high .* plate= | quest dungeon
+errand-lens-thanks | --map saltmere --seen maren_tin --delivered letter_wenna,brin_crabs --ready brin_lens --talk-to saltmere_brin --lang en | open=dialogue_box said=A BUTTON\?.*Not a word to Ola\. | quest field
+errand-basket | --map deepwood --taken tomas_golems --level 20 --at 52,44 clear --walk r --wait 0.3 --lang en | cell=\(53, 44\) plate=Tomas's basket, set down with great care\..* | quest field
+errand-lily | --map icecave_lake --taken linnea_lilies --level 20 --at 18,15 clear --walk r --wait 3 --lang en | cell=\(41, 15\) slid=1 still .* plate=You snatch the lily and keep going\..* | quest dungeon
+#
+# Mirelle's wagon through the Deepwood: walked beside from the shrine, it
+# meets its first troll at the bend of the road. Loras's wyvern, told as it
+# was or made bigger, goes up on the post by the inn.
+errand-wagon | --map deepwood --taken mirelle_caravan --level 20 --at 29,25 clear --keys a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait --lang en | cell=\(1[0-5], 2[3-6]\) mobs=1 | quest travel
+errand-verse-ask | --map town --seen maren_tin --settlers loras --delivered loras_lute --ready loras_verse --talk-to settler_loras --keys e --lang en | open=dialogue_box answers=Tell it as it was \(40 gold, 140 XP\) / Make it bigger \(160 gold, 60 XP\) | quest town
+errand-verse-true | --map town --chose loras_verse:true --at 46,14 --keys w,e --wait 0.3 --lang en | marks=loras_verse:true:notice@46,13 plate=Loras's new verse: .THE HERO TRIPPED.* | quest town
+errand-verse-big | --map town --chose loras_verse:big --at 46,14 --keys w,e --wait 0.3 --lang fr | marks=loras_verse:big:notice@46,13 plate=Le nouveau couplet de Loras.*TROIS.* | quest town lang

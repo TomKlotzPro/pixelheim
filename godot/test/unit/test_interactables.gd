@@ -71,7 +71,7 @@ func test_a_quests_find_on_the_ground_is_drawn_as_itself() -> void:
 		assert_eq(chest["loot"]["kind"], "item", "%s is a thing" % chest["id"])
 		assert_ne(ItemIcons.source(String(chest["loot"]["itemId"])), "", "%s has its icon" % chest["id"])
 		marks[chest["id"]] = chest.get("mark", "")
-	assert_eq(marks, {"oak_letter": "oak", "rocks_comb": "", "reeds_wisp": "wisp"}, "the old oak, the bare point, the wisp's glow")
+	assert_eq(marks, {"oak_letter": "oak", "rocks_comb": "", "slope_tin": "", "creek_lens": "", "stones_basket": "", "lake_lily": "", "reeds_wisp": "wisp"}, "the old oak, the bare point, the slope, the wet sand, the stones' corner, the ice, the wisp's glow")
 
 
 func test_town_signs_include_the_house_for_sale() -> void:

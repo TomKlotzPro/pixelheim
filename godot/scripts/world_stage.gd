@@ -474,8 +474,8 @@ func play_reveals() -> void:
 ## The escort's wagon on its map, unless it's there already or was lost a
 ## moment ago.
 func tend_escort() -> void:
-	var due := GameState.questing.escort_due()
-	if due.is_empty() or world.map.id != due["def"]["mapId"]:
+	var due := GameState.questing.escort_due(world.map.id)
+	if due.is_empty():
 		return
 	if escort != null and is_instance_valid(escort):
 		return

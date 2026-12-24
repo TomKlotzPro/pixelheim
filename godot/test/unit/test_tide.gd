@@ -13,7 +13,8 @@ func _numbers() -> Dictionary:
 func _floor(map_id: String) -> MapData:
 	var map := MapData.load_by_id(map_id)
 	for chest: Dictionary in Interactables.chests_on(map_id):
-		map.covered[Vector2i(int(chest["x"]), int(chest["y"]))] = true
+		if chest["look"] == "chest":
+			map.covered[Vector2i(int(chest["x"]), int(chest["y"]))] = true
 	return map
 
 

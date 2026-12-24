@@ -161,7 +161,7 @@ func step_journal() -> void:
 	GameState.progression.quests.merge({
 		"slime_trouble": {"progress": 2, "done": false},
 		"cheese_run": {"progress": 0, "done": false},
-		"troll_toll": {"progress": 1, "done": true},
+		"loras_lute": {"progress": 1, "done": true},
 		"maren_relics": {"progress": 0, "done": false},
 		"garrick_crew": {"progress": 4, "done": true},
 		"garrick_seam": {"progress": 0, "done": false},

@@ -114,7 +114,10 @@ static func _taken(view: MapView) -> Dictionary:
 		for cell: Vector2i in entrance["blocks"]:
 			out[cell] = "an entrance"
 	for chest: Dictionary in Interactables.chests_on(data.id):
-		out[Vector2i(int(chest["x"]), int(chest["y"]))] = "a chest" if chest["look"] == "chest" else "a pickup"
+		var at := Vector2i(int(chest["x"]), int(chest["y"]))
+		out[at] = "a chest" if chest["look"] == "chest" else "a pickup"
+		for side: Vector2i in CampsLayer.FIRE_CLEARING if chest.get("clearing", false) else []:
+			out[at + side] = "a find's clearing"
 	for npc: Dictionary in Npcs.on_map(data.id, GameState.settlement.town_tier, GameState.settlement.settlers, Town.done_projects(GameState.settlement), Relics.gate_open(GameState.progression), Letters.tin_waits(GameState.progression)):
 		out[Vector2i(int(npc["x"]), int(npc["y"]))] = "a villager's home"
 	for cell: Vector2i in view.worked:
