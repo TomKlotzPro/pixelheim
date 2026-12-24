@@ -167,7 +167,7 @@ jobs:
 
   # The release flows (PIX-271), headless, in shares side by side as the
   # windowed ones: one job took 24 to 41 minutes over 1118 of them, and every
-  # release waited on it. Every third flow is within 2% of even (the times of
+  # release waited on it. Every Nth flow is within 2% of even (the times of
   # five runs), so nothing keeps the flows' times; what differs is the
   # runners, up to twice in speed. Add a share by adding its number.
   headless:
@@ -178,7 +178,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        share: [1, 2, 3]
+        share: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
 
@@ -283,7 +283,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        share: [1, 2, 3, 4, 5, 6, 7, look]
+        share: [1, 2, 3, look]
     env:
       SCREEN: "-screen 0 2560x1440x24"
       # Software rendering on a slow runner: the watchdog, a backstop for a
@@ -326,10 +326,16 @@ jobs:
           fi
           echo "$HOME/godot-bin" >> "$GITHUB_PATH"
 
+      # The package server stalls now and then (13 s most runs, 3 to 17 minutes
+      # in one run of five): a slow download is given up and asked again.
       - name: Install a virtual display and software rendering
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends xvfb xauth libgl1-mesa-dri libglx-mesa0 libegl1 mesa-vulkan-drivers libvulkan1 >/dev/null
+          packages="xvfb xauth libgl1-mesa-dri libglx-mesa0 libegl1 mesa-vulkan-drivers libvulkan1"
+          for try in 1 2 3; do
+            sudo timeout 60 apt-get update -qq && sudo timeout 90 apt-get install -y -qq --no-install-recommends --download-only $packages >/dev/null && break
+            echo "::notice::the package server stalled (try $try)"
+          done
+          sudo apt-get install -y -qq --no-install-recommends $packages >/dev/null
 
       # The paid packs, which the game requires (PIX-558): the windowed runs
       # draw what players see. A fork's pull request has no key and stops here.
@@ -347,12 +353,18 @@ jobs:
       - name: Import assets
         run: godot --headless --path godot --import
 
-      # This share's release flows in a window, each leaving its picture,
-      # the motion flow among them. Stepped as every flow is (PIX-276:
-      # flows.sh gives Godot --fixed-fps), a few frames a second of software
-      # rendering live the same seconds as the headless shares' runs, so
-      # every report must show what its flow expects here too: a flow that
-      # differs in a window fails the job, the motion flow's steps back too.
+      # What a window is for: the flows that only look (flows.py look-only),
+      # each leaving its picture, and the motion flows, which measure pixels.
+      # The others ran here too until 2026-12-24, seven shares of about 20
+      # minutes, after running headless beside them; in the 152 runs since
+      # 12-02 they failed in a window alone ten times, never for a fault of
+      # the game's (a slow runner out of time, or the flow's own words).
+      # Every flow is still drawn each night on main (flakes.yml).
+      # Stepped as every flow is (PIX-276: flows.sh gives Godot --fixed-fps),
+      # a few frames a second of software rendering live the same seconds as
+      # the headless shares' runs, so every report must show what its flow
+      # expects here too: a flow that differs in a window fails the job, the
+      # motion flow's steps back too.
       #
       # Into the log as it goes, not after (PIX-445), and stopped short of
       # the job's limit: #504's share 3 ran out the job's 25 minutes (its
@@ -362,14 +374,13 @@ jobs:
       # upload below keeps every run's output.
       - name: Release flows, windowed
         if: matrix.share != 'look'
-        # 30 since the paid art (v0.417: a share ran 14 to 21 minutes); six shares since v0.437 (a fifth of 984 flows ran 25 to 30), seven since v0.453 (a sixth of about 1070 ran past 30).
         timeout-minutes: 30
         run: |
           set +e
-          GITHUB_ACTIONS= GITHUB_STEP_SUMMARY= xvfb-run -a -s "$SCREEN" bash godot/tools/flows.sh --shard "$SHARE/7" -j "$(nproc)" 2>&1 | tee "windowed-$SHARE.txt"
+          GITHUB_ACTIONS= GITHUB_STEP_SUMMARY= xvfb-run -a -s "$SCREEN" bash godot/tools/flows.sh --shard "$SHARE/3" -j "$(nproc)" $(python3 godot/tools/flows.py look-only) motion line-motion 2>&1 | tee "windowed-$SHARE.txt"
           status=${PIPESTATUS[0]}
           ran=$(grep -E "^Release flows:" "windowed-$SHARE.txt" | sed -E 's/^Release flows: //')
-          echo "**Release flows, windowed, share $SHARE of 7:** ${ran:-no result}" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Release flows, windowed, share $SHARE of 3:** ${ran:-no result}" >> "$GITHUB_STEP_SUMMARY"
           grep -E "^FAIL " "windowed-$SHARE.txt" | while read -r _ name _ why; do
             echo "::error title=flow $name failed in a window::$why"
             echo "- **$name** failed: $why" >> "$GITHUB_STEP_SUMMARY"
@@ -495,12 +506,12 @@ jobs:
           fi
           {
             echo "$marker"
-            echo "**Pictures of ${SHA:0:7}** ([the run]($RUN)): [every flow on one sheet]($FLOWS_SHEET), $look[every picture at full size]($ZIP) (a zip)."
+            echo "**Pictures of ${SHA:0:7}** ([the run]($RUN)): [the scenes on one sheet]($FLOWS_SHEET), $look[every picture at full size]($ZIP) (a zip)."
             echo
             if [ -n "$failed" ]; then
               echo "**Failed in a window:** $failed (their pictures are on the sheet, named in red)."
             else
-              echo "Every flow showed in a window what it shows headless$walked."
+              echo "Every scene showed in a window what it shows headless$walked."
             fi
             echo
             echo "_Drawn in a virtual display by software: the flows on the desktop renderer, the look book on the browser's._"

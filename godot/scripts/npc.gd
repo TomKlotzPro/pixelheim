@@ -539,6 +539,10 @@ func _step_to(next: Vector2i) -> void:
 	_step_dir = "down" if step.y > 0 else ("up" if step.y < 0 else ("right" if step.x > 0 else "left"))
 	# Stepped on physics ticks, so the step is interpolated like any walk;
 	# the gait draws it (_physics_process).
+	# A step begun over another takes its place: left running, the first
+	# would carry them back once this one is done.
+	if _step != null:
+		_step.kill()
 	_step = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_step.tween_property(self, "position", _center(cell), STEP_SECONDS)
 
