@@ -32,17 +32,17 @@ static func of(view: MapView) -> WatchBells:
 ## E's cap stands over a bell that may be rung.
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var bells := of(world.view)
-	var bell := bells.at_cell(cell) if bells != null else {}
-	return Rect2(Vector2(cell * MapView.TILE) + WatchBells.STANDS, Vector2(16, 32)) if not bell.is_empty() and bells.is_ready(bell) else null
+	var bell := bells.at_cell(cell) if bells != null else null
+	return Rect2(Vector2(cell * MapView.TILE) + WatchBells.STANDS, Vector2(16, 32)) if bell != null and bells.is_ready(bell) else null
 
 
 func interact(world: World, cell: Vector2i) -> bool:
 	var bells := of(world.view)
-	var bell := bells.at_cell(cell) if bells != null else {}
-	if bell.is_empty():
+	var bell := bells.at_cell(cell) if bells != null else null
+	if bell == null:
 		return false
 	if not bells.ring(world, bell):
-		world.fx.float_text(Text.t("Still humming"), bell["at"] + WatchBells.SAYS, Color(0.85, 0.85, 0.85))
+		world.fx.float_text(Text.t("Still humming"), bell.at + WatchBells.SAYS, Color(0.85, 0.85, 0.85))
 	return true
 
 
@@ -50,7 +50,7 @@ func struck(world: World, finds: Callable) -> void:
 	var bells := of(world.view)
 	if bells != null:
 		for bell in bells.bells:
-			if finds.call(bell["at"], WatchBells.THICK):
+			if finds.call(bell.at, WatchBells.THICK):
 				bells.ring(world, bell)
 
 

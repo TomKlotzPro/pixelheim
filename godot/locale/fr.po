@@ -21650,7 +21650,7 @@ msgstr "Une lettre dans le creux du chêne, scellée à la cire. Elle sent fort 
 
 #: assets/maps/interactables.json
 msgid "A made bed, a nightcap and a note: \"Rolf. Dawn watch. Do wake me.\" Nobody had."
-msgstr "Un lit bien fait, un bonnet de nuit et un mot : « Rolf. Garde de l'aube. Réveillez-moi. » Personne ne l'a fait."
+msgstr "Un lit fait, un bonnet de nuit et un mot : « Rolf. Garde de l'aube. Réveillez-moi. » Raté."
 
 #: assets/maps/interactables.json
 msgid "A pair of fur boots, frozen into the lake's edge. Whoever wore them crossed the rest barefoot. Brave, or very late for something."

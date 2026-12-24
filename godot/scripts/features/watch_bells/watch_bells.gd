@@ -45,11 +45,22 @@ const SAYS := Vector2(0, -34)
 const NOTCH := 4.0
 const AGAIN := 1.0
 
+
+## A bell where it hangs: its cell and its middle, when it was last rung and
+## when it may be again, whom that ring has reached, the places by it still
+## free, and what swings.
+class Bell:
+	var cell: Vector2i
+	var at: Vector2
+	var rung := -INF
+	var again := -INF
+	var reached: Array[int] = []
+	var places: Array[Vector2i] = []
+	var sprite: Sprite2D
+
+
 var view: MapView
-## Each bell: its `cell`, its middle (`at`), when it was last `rung` and when
-## it may be `again`, whom that ring has `reached`, the `places` by it still
-## free, its swinging `sprite`.
-var bells: Array[Dictionary] = []
+var bells: Array[Bell] = []
 ## Rings and foes that fell in, this visit.
 var rung := 0
 var fell_in := 0
@@ -63,7 +74,7 @@ var open := true
 var _bars: StaticBody2D
 var _grilles: Array[Sprite2D] = []
 ## The bell the hero stands by, and those shown they would answer it.
-var _near := {}
+var _near: Bell
 var _shown: Array[int] = []
 var _drew := false
 
@@ -120,7 +131,11 @@ func _init(of_view: MapView) -> void:
 	name = "watch_bells"
 	Lights.unshade(self)
 	for cell in Tide.cells_of(view.data, BELL):
-		bells.append({"cell": cell, "at": MapView.center(cell), "rung": -INF, "again": -INF, "reached": [], "places": [], "sprite": _hang(cell)})
+		var bell := Bell.new()
+		bell.cell = cell
+		bell.at = MapView.center(cell)
+		bell.sprite = _hang(cell)
+		bells.append(bell)
 	var floor_entry := Depths.floor_of(view.data.id)
 	for pinned: Dictionary in floor_entry.get("notes", []):
 		_pin(Vector2i(int(pinned["x"]), int(pinned["y"])))
@@ -200,34 +215,35 @@ func _numbers() -> Dictionary:
 	return Depths.idea(view.data.id)
 
 
-func _since(bell: Dictionary) -> float:
-	return GameClock.played() - float(bell["rung"])
+func _since(bell: Bell) -> float:
+	return GameClock.played() - bell.rung
 
 
 func _hears() -> float:
 	return float(_numbers()["hears"]) * MapView.TILE
 
 
-func at_cell(cell: Vector2i) -> Dictionary:
+## The bell on `cell`, null for none.
+func at_cell(cell: Vector2i) -> Bell:
 	for bell in bells:
-		if bell["cell"] == cell:
+		if bell.cell == cell:
 			return bell
-	return {}
+	return null
 
 
-func is_ready(bell: Dictionary) -> bool:
-	return GameClock.played() >= float(bell["again"])
+func is_ready(bell: Bell) -> bool:
+	return GameClock.played() >= bell.again
 
 
 ## `bell` rung, unless it still swings: true when it was.
-func ring(world: World, bell: Dictionary) -> bool:
+func ring(world: World, bell: Bell) -> bool:
 	if not is_ready(bell):
 		return false
 	rung += 1
-	bell["rung"] = GameClock.played()
-	bell["again"] = GameClock.played() + float(_numbers()["rests"])
-	bell["reached"] = []
-	bell["places"] = places(view.data, bell["cell"], world.player_cell)
+	bell.rung = GameClock.played()
+	bell.again = bell.rung + float(_numbers()["rests"])
+	bell.reached.clear()
+	bell.places = places(view.data, bell.cell, world.player_cell)
 	Sound.play("bell_ring")
 	_call_roll(world, bell)
 	return true
@@ -238,49 +254,51 @@ func _physics_process(_delta: float) -> void:
 	if world == null or world.view != view:
 		return
 	var still := GameState.settings.reduce_motion
-	_near = {}
+	_near = null
 	var nearest := NEAR * MapView.TILE
 	for bell in bells:
-		var apart: float = world.player.global_position.distance_to(bell["at"])
+		var apart := world.player.global_position.distance_to(bell.at)
 		if apart < nearest and is_ready(bell):
 			nearest = apart
 			_near = bell
 		if by_itself and is_ready(bell) and _watch_by(bell).any(func(foe: Enemy) -> bool: return foe.hunting):
 			ring(world, bell)
 		_call_out(world, bell)
-		(bell["sprite"] as Sprite2D).skew = lean(float(bell["again"]) - GameClock.played(), still)
+		bell.sprite.skew = lean(bell.again - GameClock.played(), still)
 	_foretell()
 	# Drawn while there is a ring to see, and once more to take it back.
-	var draws := not _near.is_empty() or bells.any(func(bell: Dictionary) -> bool: return _since(bell) < _hears() / SWEEP + FADES)
+	var draws := _near != null or bells.any(func(bell: Bell) -> bool: return _since(bell) < _hears() / SWEEP + FADES)
 	if draws or _drew:
 		queue_redraw()
 	_drew = draws
 
 
 ## Those of the watch within hearing of `bell` who would answer it now.
-func _watch_by(bell: Dictionary) -> Array[Enemy]:
+func _watch_by(bell: Bell) -> Array[Enemy]:
 	var out: Array[Enemy] = []
 	for node: Node in get_tree().get_nodes_in_group("mobs"):
 		var foe := node as Enemy
-		if foe != null and foe.global_position.distance_to(bell["at"]) <= _hears() and foe.hears_bells(_numbers()):
+		if foe != null and foe.global_position.distance_to(bell.at) <= _hears() and foe.hears_bells(_numbers()):
 			out.append(foe)
 	return out
 
 
 ## The ring going out from `bell`: whoever it has just reached falls in.
-func _call_out(world: World, bell: Dictionary) -> void:
+func _call_out(world: World, bell: Bell) -> void:
 	var out := _since(bell) * SWEEP
 	if out > _hears() + SWEEP * 0.1:
 		return
 	for node: Node in get_tree().get_nodes_in_group("mobs"):
 		var foe := node as Enemy
-		if foe == null or foe.dying or foe.get_instance_id() in bell["reached"] or foe.global_position.distance_to(bell["at"]) > minf(out, _hears()):
+		if foe == null or foe.dying or foe.get_instance_id() in bell.reached or foe.global_position.distance_to(bell.at) > minf(out, _hears()):
 			continue
-		(bell["reached"] as Array).append(foe.get_instance_id())
+		bell.reached.append(foe.get_instance_id())
 		if foe.hears_bells(_numbers()):
-			var spots: Array = bell["places"]
-			var place := foe.global_position if spots.is_empty() or foe.hunting else Packs.middle(spots.pop_front())
-			foe.fall_in(bell["at"], place, float(_numbers()["holds" if foe.hunting else "stays"]), float(_numbers()["rests"]))
+			var place := foe.global_position
+			if not foe.hunting and not bell.places.is_empty():
+				place = Packs.middle(bell.places[0])
+				bell.places.remove_at(0)
+			foe.fall_in(bell.at, place, float(_numbers()["holds" if foe.hunting else "stays"]), float(_numbers()["rests"]))
 			fell_in += 1
 		elif foe.fighter["id"] == "ghost":
 			world.fx.float_text(Text.t("Never enlisted"), foe.global_position + Vector2(0, -26), Color(0.75, 0.9, 1.0), false, foe)
@@ -290,7 +308,7 @@ func _call_out(world: World, bell: Dictionary) -> void:
 ## it is rung.
 func _foretell() -> void:
 	var would: Array[int] = []
-	if not _near.is_empty():
+	if _near != null:
 		for foe in _watch_by(_near):
 			foe.drawing.called(FAINT)
 			would.append(foe.get_instance_id())
@@ -309,10 +327,10 @@ func _draw() -> void:
 		var since := _since(bell)
 		if since < hears / SWEEP + FADES:
 			var wide := hears if GameState.settings.reduce_motion else minf(since * SWEEP, hears)
-			draw_arc(bell["at"], maxf(wide, 1.0), 0.0, TAU, 72, Color(BRASS, 0.9 * clampf(1.0 - (since - hears / SWEEP) / FADES, 0.0, 1.0)), 2.0)
-	if not _near.is_empty():
+			draw_arc(bell.at, maxf(wide, 1.0), 0.0, TAU, 72, Color(BRASS, 0.9 * clampf(1.0 - (since - hears / SWEEP) / FADES, 0.0, 1.0)), 2.0)
+	if _near != null:
 		for i in DASHES:
-			draw_arc(_near["at"], hears, TAU * i / DASHES, TAU * (i + 0.5) / DASHES, 4, Color(BRASS, FAINT), 1.0)
+			draw_arc(_near.at, hears, TAU * i / DASHES, TAU * (i + 0.5) / DASHES, 4, Color(BRASS, FAINT), 1.0)
 
 
 # --- The roll call ----------------------------------------------------------------
@@ -320,22 +338,22 @@ func _draw() -> void:
 ## `bell` answers the roll, in its keeper's own words: here, and the bars go
 ## up a notch; or not their watch, and they drop, every bell of the roll
 ## ready to be rung again.
-func _call_roll(world: World, bell: Dictionary) -> void:
+func _call_roll(world: World, bell: Bell) -> void:
 	if open:
 		return
 	var order: Array[Vector2i] = []
 	for watch: Dictionary in roll["bells"]:
 		order.append(Vector2i(int(watch["x"]), int(watch["y"])))
-	var nth := order.find(bell["cell"])
+	var nth := order.find(bell.cell)
 	if nth < 0:
 		return
-	answered = call_roll(order, answered, bell["cell"])
+	answered = call_roll(order, answered, bell.cell)
 	var said := String(roll["bells"][nth]["here" if answered > 0 else "grumbles"])
-	world.fx.float_text(said, bell["at"] + SAYS, BRASS if answered > 0 else Color(0.85, 0.85, 0.85))
+	world.fx.float_text(said, bell.at + SAYS, BRASS if answered > 0 else Color(0.85, 0.85, 0.85))
 	if answered == 0:
-		world.fx.dust(bell["at"])
+		world.fx.dust(bell.at)
 		for cell in order:
-			at_cell(cell)["again"] = minf(at_cell(cell)["again"], GameClock.played() + AGAIN)
+			at_cell(cell).again = minf(at_cell(cell).again, GameClock.played() + AGAIN)
 	for grille in _grilles:
 		grille.offset.y = -NOTCH * answered
 	if answered == order.size():
