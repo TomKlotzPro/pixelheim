@@ -1021,6 +1021,10 @@ msgid "Greyhold Warden"
 msgstr "Gardien de Greyhold"
 
 #: assets/data/catalog.json
+msgid "Greyhold's dawn watch, never late because never up. It sleeps right through the first blow."
+msgstr "Garde de l'aube de Greyhold : jamais en retard, puisque jamais levé. Il dort encore au premier coup."
+
+#: assets/data/catalog.json
 msgid "Greyhold's old pattern, made for a garrison that isn't there any more. Still sharp."
 msgstr "Le vieux modèle de Greyhold, forgé pour une garnison qui n'est plus. Toujours affûtée."
 
@@ -1611,6 +1615,10 @@ msgstr "Des anneaux sur des anneaux sur des anneaux. Lourde, honnête, et très 
 #: assets/data/catalog.json
 msgid "Rogue"
 msgstr "Voleur"
+
+#: assets/data/catalog.json
+msgid "Rolf's Nightcap"
+msgstr "Bonnet de nuit de Rolf"
 
 #: assets/data/catalog.json
 msgid "Rolls beautifully downhill."
@@ -12545,12 +12553,19 @@ msgid "A door of black iron in the rock under the summit, warm to the touch. Som
 msgstr "Une porte de fer noir dans la roche, sous le sommet, tiède au toucher. Quelque part derrière, quelque chose de très grand ronchonne à propos des coins."
 
 #: assets/data/depths.json
+msgid "All present. The bars go up, fifty years late."
+msgstr "Tout le monde est là. La grille se lève, avec cinquante ans de retard."
+
+#: assets/data/depths.json
 msgid "Behind the Hollow King's throne the bars on the old kings' own stair swing open: a straight way up, out of the door under the summit and into the mountain air."
 msgstr "Derrière le trône du Roi Creux, la grille de l'escalier des anciens rois s'ouvre : un chemin tout droit vers le haut, par la porte sous le sommet, jusqu'à l'air de la montagne."
 
 #: assets/data/depths.json
 msgid "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK.\""
 msgstr "Fafnyr, tout là-haut : « Il lui en manque toujours cinq, à celui-là. Éloignez-le de son or, et REMETTEZ-les. »"
+
+msgid "Duty roster. First watch: Ida. Second: Oswin. Dawn: Rolf, if somebody wakes him."
+msgstr "Tour de garde. D'abord Ida. Ensuite Oswin. À l'aube, Rolf, si on le réveille."
 
 #: assets/data/depths.json
 msgid "Fafnyr, far above: \"More hoard under the hoard. That's the thing about hoards. They go all the way down.\""
@@ -12584,6 +12599,9 @@ msgstr "Quatre…"
 msgid "Four?!"
 msgstr "Quatre ?!"
 
+msgid "Five more minutes..."
+msgstr "Encore cinq minutes…"
+
 #: assets/data/depths.json
 msgid "Greyhold's garrison, laid in rows under their own stone knights. Someone used to leave candles here. Nobody has for a long time."
 msgstr "La garnison de Greyhold, couchée en rangées sous ses propres chevaliers de pierre. Quelqu'un laissait des bougies ici, autrefois. Plus personne, depuis longtemps."
@@ -12591,6 +12609,17 @@ msgstr "La garnison de Greyhold, couchée en rangées sous ses propres chevalier
 #: assets/data/depths.json
 msgid "Hands OFF my pile!"
 msgstr "Pas TOUCHE à mon tas !"
+
+msgid "I've only just sat down!"
+msgstr "Je viens à peine de m'asseoir !"
+
+#: assets/data/depths.json
+msgid "Ida's bell"
+msgstr "La cloche d'Ida"
+
+#: assets/data/depths.json
+msgid "Ida, here!"
+msgstr "Ida, présente !"
 
 #: assets/data/depths.json
 msgid "Kings in stone, row on row, each with a hand held out for something that isn't there any more."
@@ -12612,9 +12641,32 @@ msgstr "Un ?!"
 msgid "Put that BACK!"
 msgstr "REMETTEZ ça !"
 
+msgid "Not my watch, dear."
+msgstr "Ce n'est pas mon tour, trésor."
+
+#: assets/data/depths.json
+msgid "Oswin's bell"
+msgstr "La cloche d'Oswin"
+
+#: assets/data/depths.json
+msgid "Oswin, here!"
+msgstr "Oswin, présent !"
+
 #: assets/data/depths.json
 msgid "Rails buckled under a fall of rock, and a lever somebody pulled far too hard. From the rubble, a very small voice is shouting."
 msgstr "Des rails tordus sous un éboulement, et un levier que quelqu'un a tiré bien trop fort. Sous les gravats, une toute petite voix crie."
+
+#: assets/data/depths.json
+msgid "Rolf's bell"
+msgstr "La cloche de Rolf"
+
+#: assets/data/depths.json
+msgid "Rolf... here."
+msgstr "Rolf… présent."
+
+#: assets/data/depths.json
+msgid "Standing orders. One bell: the whole watch falls in. Ghosts were never on the rolls."
+msgstr "Consigne : un coup de cloche, toute la garde se rassemble. Fantômes non concernés."
 
 #: assets/data/depths.json
 msgid "The Kings' Deep"
@@ -21717,6 +21769,10 @@ msgid "A letter in the hollow of the oak, sealed with wax. It smells strongly of
 msgstr "Une lettre dans le creux du chêne, scellée à la cire. Elle sent fort le fromage. Un seul homme à Pixelheim sent le fromage."
 
 #: assets/maps/interactables.json
+msgid "A made bed, a nightcap and a note: \"Rolf. Dawn watch. Do wake me.\" Nobody had."
+msgstr "Un lit fait, un bonnet de nuit et un mot : « Rolf. Garde de l'aube. Réveillez-moi. » Raté."
+
+#: assets/maps/interactables.json
 msgid "A pair of fur boots, frozen into the lake's edge. Whoever wore them crossed the rest barefoot. Brave, or very late for something."
 msgstr "Une paire de bottes fourrées, prises dans la glace au bord du lac. Qui les portait a traversé le reste pieds nus. Courageux, ou très en retard pour quelque chose."
 
@@ -22551,6 +22607,14 @@ msgstr "La mer vous rejette"
 #: scripts/features/village_remembers/feature.gd
 msgid "Maren's wood, stacked by Fafnyr. Every log is round. The top one is still warm."
 msgstr "Le bois de Maren, empilé par Fafnyr. Toutes les bûches sont rondes. Celle du dessus est encore tiède."
+
+#: scripts/features/watch_bells/feature.gd
+msgid "Still humming"
+msgstr "Elle vibre encore"
+
+#: scripts/features/watch_bells/watch_bells.gd
+msgid "Never enlisted"
+msgstr "Jamais enrôlé"
 
 #: scripts/features/wayside_moments/feature.gd
 msgid "%s (%s)"

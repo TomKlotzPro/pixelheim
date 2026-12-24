@@ -617,6 +617,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/village_remembers/evenings.gd` — Where a few villagers spend their evenings (npcs.json `evening`: a map, a cell, the way they face and what they say there), each for a reason that says who they are
 - `scripts/features/village_remembers/feature.gd` — The village remembers, in the world: Fafnyr's traces as the hero comes on them, his answer to Maren for the roofs and the wood by her wall, his mornings on Hilda's chimney
 - `scripts/features/village_remembers/remembers.gd` — What the valley keeps of Fafnyr, before the collar comes off and after.
+- `scripts/features/watch_bells/bells_layer.gd` — The watch bells hung on a floor that has any (WatchBells).
+- `scripts/features/watch_bells/feature.gd` — The Greyhold cellars' watch bells in the harness and at the hero's hand
+- `scripts/features/watch_bells/watch_bells.gd` — The watch bells of the Greyhold cellars (their idea to play with)
 - `scripts/features/wayside_moments/feature.gd` — Wayside moments in the world and the harness (PIX-625).
 - `scripts/features/wayside_moments/wayside_moments.gd` — Someone by the road (PIX-625, After an hour's proposal 11): at most one small scene a day, so a road walked ten times can still say "what's this?".
 - `scripts/features/waysides/feature.gd` — The Reach's wayside lanterns in the harness (PIX-397, step 4)

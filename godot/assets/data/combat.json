@@ -1234,6 +1234,24 @@
       "species": "ghost"
     },
     {
+      "id": "cellars_6",
+      "mapId": "cellars",
+      "x": 12,
+      "y": 26,
+      "species": "hollow_guard",
+      "size": 1,
+      "post": "left"
+    },
+    {
+      "id": "cellars_7",
+      "mapId": "cellars",
+      "x": 43,
+      "y": 27,
+      "species": "skeleton",
+      "size": 2,
+      "level": 8
+    },
+    {
       "id": "cellars_hall_1",
       "mapId": "cellars_hall",
       "x": 5,

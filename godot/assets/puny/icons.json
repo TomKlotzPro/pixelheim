@@ -217,7 +217,8 @@
     "thursday_billhook": "free/iron-weapons.png@10,13",
     "bone_dry_boots": "survival-rpg-icons/Armour/Leather-Boots-03.png",
     "skaters_ring": "jewelry-rpg-icons/Rings/Ring-42.png",
-    "brakemans_cap": "armour-rpg-icons/headgear.png@29,22"
+    "brakemans_cap": "armour-rpg-icons/headgear.png@29,22",
+    "rolfs_nightcap": "survival-rpg-icons/Armour/Leather-Cap-07.png"
   },
   "ailments": {
     "poison": "puny-skills/Indicators/Symbol Indicator/Poisoned-Indicator.png",

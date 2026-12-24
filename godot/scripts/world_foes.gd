@@ -536,7 +536,8 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 			lifted = maxi(0, int(spawn["level"]) - int(Bestiary.monster(kind)["level"]))
 		# The dice are thrown for it all the same, so the rest of the pack is
 		# who it would have been.
-		var elite: bool = GameState.roll.call() < elite_chance
+		# Nor is one posted ever an elite: it stands in the way to be passed.
+		var elite: bool = GameState.roll.call() < elite_chance and not spawn.has("post")
 		var who := {}
 		if not held.is_empty():
 			lifted += Grudge.lift(held["name"])
@@ -559,6 +560,11 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 		var guest := Choices.guest(spawn, GameState.progression) if i == 0 else {}
 		if not guest.is_empty():
 			enemy.fighter.merge({"name": guest["name"], "carries": guest["carries"]}, true)
+		# One posted keeps to its spot, facing the way it guards.
+		if spawn.has("post"):
+			enemy.feeding = true
+			enemy.post = spawn["post"]
+			enemy.facing = spawn["post"]
 		if asleep:
 			enemy.set_asleep(true)
 	pack_alive[spawn["id"]] = cells.size()
