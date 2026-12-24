@@ -1118,9 +1118,10 @@ line-motion | --map overworld --at 94,33 seamless motion --fps 144 | map=deepwoo
 # twice the AMDs' reading (Tom: « on va pas le faire tourner sur des Nokia
 # 3310 »): it catches a frame that doubles, a mistake, and leaves room for
 # every effect we want (perf.md). cpu= keeps a loose ceiling in ms beside
-# it, for what slows the pace too (a Godot upgrade): 3.5 at night, 2.5 by
-# day.
-cpu-night | --map overworld night cpu --wait 2 | map=overworld cpu=(?!3\.[5-9])[0-3]\.\d\d/\d+\.\d\d paced=(?!1[2-9])1?[0-9]\.\d\d | field night
+# it, for what slows the pace too (a Godot upgrade): 4.5 at night, 2.5 by
+# day. (Night's was 3.5: a slow runner read 3.79 at paced=8.40, with no
+# change since v0.478, 2026-12-24.)
+cpu-night | --map overworld night cpu --wait 2 | map=overworld cpu=(?!4\.[5-9])[0-4]\.\d\d/\d+\.\d\d paced=(?!1[2-9])1?[0-9]\.\d\d | field night
 cpu-wood | --map deepwood cpu --wait 2 | map=deepwood cpu=(?!2\.[5-9])[0-2]\.\d\d/\d+\.\d\d paced=(?!5\.[7-9])[0-5]\.\d\d | field
 # Back under 6.40 (PIX-673): v0.457 held it under 8 for the rims' woods
 # (PIX-663), read 6.3-7.7 against main's 5.0-5.6 at load 19-24, but a
