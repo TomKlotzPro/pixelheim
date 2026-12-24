@@ -212,13 +212,14 @@ static func waits_over(entry: Dictionary, progression: ProgressionState, settlem
 
 
 ## Whether the box may hold `entry` this morning: posted (not a reply,
-## which comes back in the satchel as the piece before it is handed over),
+## which comes back in the satchel as the piece before it is handed over,
+## nor one `found` on the way: Posting.find),
 ## the piece it comes `after` delivered, what it waits on in the story met,
 ## and both ends reachable: the courier carries post between people where
 ## they have been (PIX-321: the Frostgate's caravan writes once the hero
 ## has walked the pass, never from behind the avalanche).
 static func ready(entry: Dictionary, post: PostState, progression: ProgressionState, settlement: SettlementState, discovered: Dictionary) -> bool:
-	if entry.is_empty() or entry.get("reply", false):
+	if entry.is_empty() or entry.get("reply", false) or entry.get("found", false):
 		return false
 	if entry.has("after") and String(entry["after"]) not in post.delivered:
 		return false
@@ -255,9 +256,11 @@ static func for_hero(entry: Dictionary, progression: ProgressionState) -> bool:
 	return String(entry.get("ending", "")) in ["", Homecoming.chosen(progression)]
 
 
-## Whether every piece of a thread is delivered.
+## Whether every piece of a thread is delivered: its last one is (the first
+## lamp was the heirlooms' fifth before it had a thread of its own).
 static func told(thread_id: String, post: PostState) -> bool:
-	return post.step(thread_id) >= (thread(thread_id).get("pieces", []) as Array).size()
+	var pieces: Array = thread(thread_id).get("pieces", [])
+	return post.step(thread_id) >= pieces.size() or String(pieces[-1]["id"]) in post.delivered
 
 
 ## Up to `count` of `ids` for day `day`: the same day always draws the same,

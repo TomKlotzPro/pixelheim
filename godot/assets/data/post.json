@@ -1617,9 +1617,17 @@
             "The caravan's first bell! Grandfather said the kings took it for a toll.",
             "(He shakes it. It rings high and clear, and outside Bergit stops dead.) ...She remembers it. She can't. She's a mammoth. She remembers it."
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "first_lamp",
+      "about": "The first lamp off Pixelheim's gate, the last chapter's delivery (FirstLamp): `found` in the hoard, straight into the satchel, never through the box, and waiting on none of the heirlooms.",
+      "title": "The first lamp",
+      "pieces": [
         {
           "id": "heir_gate",
+          "found": true,
           "kind": "parcel",
           "from": "fafnyr",
           "to": "aske",

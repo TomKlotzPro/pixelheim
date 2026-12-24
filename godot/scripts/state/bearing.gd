@@ -123,8 +123,9 @@ static func of_night(progression: ProgressionState, heals_first := false) -> Dic
 ## A main story step's lead: its chapter, its line, and where it is - the
 ## giver of the quest it waits on (or that quest's own way once taken), the
 ## board on the square for the town's projects, a named monster's lair,
-## Maren over her tin or at the shrine, a letter's recipient (PIX-253), or
-## the place a step names (`mapId`: home, for the run home).
+## Maren over her tin or at the shrine, a letter's recipient (PIX-253), a
+## piece of the Post's (`posted`), or the place a step names (`mapId`, with
+## its cell there `at`: home, for the run home).
 static func of_step(step: Dictionary, progression: ProgressionState, settlement: SettlementState, items: Dictionary) -> Dictionary:
 	var lead := _blank(String(step.get("chapter", "")), String(step["text"]))
 	lead["main"] = true
@@ -186,11 +187,32 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 			var where := Homecoming.place(progression)
 			_at(lead, String(where["mapId"]), Vector2i(int(where["x"]), int(where["y"])))
 			lead["who"] = Homecoming.MORVAX
+		"posted":
+			_at_posted(lead, when["pieces"], progression, settlement)
 	# A step that names its place (PIX-253 step 8: run home, to the square).
 	if step.has("mapId") and lead["map_id"] == "":
 		var map_id := String(step["mapId"])
-		_at(lead, map_id, Town.square() if map_id == "town" else NOWHERE)
+		var at := Vector2i(int(step["at"][0]), int(step["at"][1])) if step.has("at") else NOWHERE
+		_at(lead, map_id, Town.square() if map_id == "town" and at == NOWHERE else at)
 	return lead
+
+
+## Pieces of the Post to deliver: one in the satchel, to whom it's for; else
+## the lair of the first one's keeper still to beat (the kings' heirlooms);
+## else down to the Hollow King, while the box brings the rest in its time.
+static func _at_posted(lead: Dictionary, pieces: Array, progression: ProgressionState, settlement: SettlementState) -> void:
+	for id: String in pieces:
+		if id in progression.post.bag:
+			var way := _of_post(Post.piece(id), progression, settlement)
+			for key: String in ["place", "map_id", "cell", "who"]:
+				lead[key] = way[key]
+			return
+	for id: String in pieces:
+		var keeper := String(Post.piece(id)["when"][0]["named"])
+		if id not in progression.post.delivered and keeper not in progression.hunted:
+			_at_lair(lead, Hunts.named(keeper))
+			return
+	_at_lair(lead, Hunts.named(Depths.boss(Vault.DUNGEON)))
 
 
 ## A main step waiting on `quest` done: its own way once it's taken, else
