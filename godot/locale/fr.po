@@ -21748,6 +21748,7 @@ msgstr "Le camp de l'ancienne garde"
 msgid "The brakeman's locker, behind a rock nobody could shift by hand. His cap is inside, and his notice. That explains the carts."
 msgstr "Le casier du serre-freins, derrière un rocher que personne n'aurait pu pousser à la main. Dedans, sa casquette et sa lettre de démission. Voilà qui explique les wagonnets."
 
+#: assets/maps/interactables.json
 msgid "The lens, and behind it the monster: claws like oars, an eye like a lantern. You lift the glass. The crab is the size of a button."
 msgstr "La lentille et, derrière, le monstre : des pinces comme des rames, un œil comme une lanterne. Vous soulevez le verre. Le crabe a la taille d'un bouton."
 

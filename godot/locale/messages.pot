@@ -269,6 +269,10 @@ msgid "A fisher's long coat, oiled until the sea gives up on it. Crafted, never 
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "A frost lily as wide as a plate, clear as the ice it came up through. Picked at some speed."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "A gold fish from the far southern sea, salted for the road. It tastes of somewhere warm. Sold on market day only."
 msgstr ""
 
@@ -405,6 +409,10 @@ msgid "A whole bird, roasted the way the town did on the day the fountain first 
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "A wicker basket heaped with the Deepwood's best mushrooms. Tomas didn't pick them. His thumbs are far too small."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "A woodcutter's. He heard Mossback sigh, remembered an appointment, and ran clean out of them."
 msgstr ""
 
@@ -517,6 +525,10 @@ msgid "Bitter marsh brew that puts the wind back in you."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Black Ice Lily"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Blackiron Axe"
 msgstr ""
 
@@ -582,6 +594,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Bram's Milk Pail"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Brann's Biscuit Tin"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -766,6 +782,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Emberwood Staff"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Empty, washed and dried. There's a note in it, in very careful letters."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1242,6 +1262,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Light as a whisper, sharp as a grudge."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Lighthouse Lens"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -1981,6 +2005,10 @@ msgid "The old king's seal, bought back from a valley merchant. Wear it and the 
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "The old light's glass, thick as a loaf. Everything looks enormous through it. Crabs above all."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "The road crew's. \"Done by Thursday\" is cut in the handle. Under it, smaller: \"Which Thursday?\""
 msgstr ""
 
@@ -2034,6 +2062,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Tin, horn and a stub of candle. Carry it and it lights your way at night and under the ground. Odo swears it has never once gone out. Odo has never once gone out after dark."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Tomas's Basket"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -10217,6 +10249,10 @@ msgid "A troll so old that moss grows on its back sleeps in the walled glade of 
 msgstr ""
 
 #: assets/data/combat.json
+msgid "A troll steps into the road, palm out. The toll is one wagon."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "A verdict of light."
 msgstr ""
 
@@ -11905,7 +11941,15 @@ msgid "The sky takes a side: massive STR damage."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "The wagon's at the gate! Somewhere behind you, a troll is doing sums."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "The wagon's down! Gunnar is waving his hat at you."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "The wagon's on its side and the trolls are sharing out the crates. Mirelle's sending another to the shrine."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12001,6 +12045,10 @@ msgid "Two answers to one question."
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Two more at the bend, with a sign: TOLE. Keep them off the wagon!"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Undead"
 msgstr ""
 
@@ -12046,6 +12094,10 @@ msgstr ""
 
 #: assets/data/combat.json
 msgid "Walk it down from the cave mouth at the top of the Frostgate Pass to Gunnar's camp."
+msgstr ""
+
+#: assets/data/combat.json
+msgid "Walk it from the Deepwood's shrine to the west gate."
 msgstr ""
 
 #: assets/data/combat.json
@@ -17261,6 +17313,10 @@ msgid "...Not like this. I left to bring her a city. I can't come back with a co
 msgstr ""
 
 #: assets/data/progression.json
+msgid "A BUTTON? Nine years I've rowed the long way round it. ...Not a word to Ola."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "A Coat for the Harbour"
 msgstr ""
 
@@ -17329,6 +17385,10 @@ msgid "A letter for the captain? He's... not receiving. But a letter's a letter.
 msgstr ""
 
 #: assets/data/progression.json
+msgid "A lily, out on the black ice of the lake under the cave. You can't stop beside it. Grab it as you go by."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "A marching song needs a horn, and Loras knows just the one."
 msgstr ""
 
@@ -17365,7 +17425,7 @@ msgid "All four keepsakes are home, and Maren is at the shrine with something to
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Ana's ankles have opinions about the road wolves."
+msgid "Among the walking stones, in the Deepwood's south-east corner."
 msgstr ""
 
 #: assets/data/progression.json
@@ -17441,6 +17501,10 @@ msgid "Badge found"
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Basket fetched"
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Bertil wants the old oak past the Deepwood's pond for Pixelheim's beams, but trolls nap on its roots."
 msgstr ""
 
@@ -17453,7 +17517,15 @@ msgid "Bertil's stump. Someone has planted an acorn beside it, with a stick to m
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Big grey brutes, far corner of the Deepwood. I ran. My best basket didn't."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Big, green, smells of moss, wearing my lute as an earring. Bring it back and I'll sing you into legend."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Biscuit tin brought back"
 msgstr ""
 
 #: assets/data/progression.json
@@ -17494,10 +17566,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Brew a first potion at Vex's cauldron"
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Brin wants the old lighthouse lit again."
 msgstr ""
 
 #: assets/data/progression.json
@@ -17665,10 +17733,6 @@ msgid "Cutpurse"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Dagny wants the forge in Pixelheim fed."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Dawn"
 msgstr ""
 
@@ -17730,10 +17794,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Deliver the fifth letter, up the mountain road"
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Dire wolves driven off"
 msgstr ""
 
 #: assets/data/progression.json
@@ -17937,14 +17997,6 @@ msgid "Find Sela's tent on the square"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "First Catch"
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Fish caught"
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Fish for the Cat"
 msgstr ""
 
@@ -18017,10 +18069,6 @@ msgid "Four letters in your satchel ({key:journal})."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Four lumps of blackiron. The veins glint in the shafts' dead ends."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Four of the big ones. Go for the legs, not the shell."
 msgstr ""
 
@@ -18033,15 +18081,7 @@ msgid "Four of them, and the caravan can breathe again. They den west of the lak
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Four of them. They grow where the snow lies thick - and in the cave, where it never melts. I'll see they get to Vex."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Fresh fish brought"
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Frost Lilies for Vex"
 msgstr ""
 
 #: assets/data/progression.json
@@ -18049,11 +18089,11 @@ msgid "Frost hoods woven"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Frost lilies picked"
+msgid "Frost wolves driven off"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Frost wolves driven off"
+msgid "Full? I left it EMPTY. ...Forty years I've shaken my stick at them. Do you suppose they'd like a scarf?"
 msgstr ""
 
 #: assets/data/progression.json
@@ -18101,11 +18141,11 @@ msgid "Goblin diggers driven off"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Goblin diggers keep raiding Brann's stores. He wants three of them seen off."
+msgid "Goblin diggers raid Brann's stores by night. This time they took the biscuit tin."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Goblin diggers seen off"
+msgid "Goblin diggers up on the north-west slope took my biscuit tin. Nobody takes the biscuits."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18114,10 +18154,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Golems stopped"
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Good ore, that. Hilda can make you something that'll outlast us both."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18341,10 +18377,6 @@ msgid "I sent his things home on a fishing boat. I couldn't write the rest. I'm 
 msgstr ""
 
 #: assets/data/progression.json
-msgid "I walked the whole road today and nothing bit me. Take this."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "I went down the shafts for fifty years. One dragon doesn't frighten me. Much."
 msgstr ""
 
@@ -18393,6 +18425,10 @@ msgid "In a jar in the Mirefen's north-west reeds."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "In the goblin diggers' camp, on the valley's north-west slope."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "In the hollow of an old oak, at the forest's edge east of the gate."
 msgstr ""
 
@@ -18421,7 +18457,7 @@ msgid "It says WANT JOB. DIG GOOD. He's spelled both right. Do I hire him?"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "It squats where the old road bends. Mind your kneecaps."
+msgid "It's up to seven heads. I haven't added one since Tuesday. The crowd brings its own."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18470,6 +18506,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Leave those. They were never meant to be sent."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Lens brought back"
 msgstr ""
 
 #: assets/data/progression.json
@@ -18529,6 +18569,10 @@ msgid "Light them, all five. He'll come where the light is."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Lily picked"
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Linnea's brother crosses the pass at night. She wants him in Frostweave."
 msgstr ""
 
@@ -18541,10 +18585,6 @@ msgid "Look at them eat! Now, about the road north..."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Look how it catches the light. My potions will be the envy of the Reach. Here - the first of the clear ones."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Loras owes me a tree. He's offered me a song instead. I've told him where he can put his song."
 msgstr ""
 
@@ -18553,7 +18593,27 @@ msgid "Loras strikes up the marching song: your blows strike truer until dawn."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Lovely. Vex will be insufferable about these. Keep a few for yourself - she can weave them into cloth, if you ask nicely."
+msgid "Loras's new verse: \"THE HERO TRIPPED, THE WYVERN SNEEZED.\" Somebody has drawn the sneeze."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Loras's new verse: \"THREE HEADS IT HAD, AND EACH ONE ROARED.\" The three is crossed out. So is the five."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Loras's verse, with a note pinned on: \"Now it rhymes. Sorry about last week.\""
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Loras's verse: \"ELEVEN HEADS IT HAD.\" Somebody asks, in small letters, where it kept them all."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Loras's verse: \"NOBODY COUNTED.\" Below, in chalk: \"I did. It was twelve. PIP.\""
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Loras's verse: \"THEY FELL. THEY ROSE. THEY FELL AGAIN.\" Under it, in pencil: \"Same, on washday.\""
 msgstr ""
 
 #: assets/data/progression.json
@@ -18562,6 +18622,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Magus"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Make it bigger"
 msgstr ""
 
 #: assets/data/progression.json
@@ -18653,10 +18717,6 @@ msgid "Morvax: \"Then I'll go up and tell the three. They'll want to know how it
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Mushrooms for the whole winter! My grandson will be sick of them by spring."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "My father wore Greyhold's badge till the day the fort fell. They laid the garrison in the crypt under the cellars. If his badge is down there with them, I'd like it home."
 msgstr ""
 
@@ -18717,7 +18777,7 @@ msgid "Not bad for a first brew. Here - the good stuff, brewed proper."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Not bad for a landlubber! Keep the rod. The sea's always got more."
+msgid "Not one petal bent! You, on the other hand... Hold still. (She rubs snow on your knees.)"
 msgstr ""
 
 #: assets/data/progression.json
@@ -18745,10 +18805,6 @@ msgid "Ola swears a mermaid sings off the south-west point at night. Brin says i
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Ola wants to see you fish."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Old Bergit pulls it - she's slow, and she stops dead if anything with teeth comes near. Stay close, clear the road, and she'll get there."
 msgstr ""
 
@@ -18761,7 +18817,7 @@ msgid "Old Pike wants a wisp in a jar to light his ferry through the fog. Caught
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Old Tomas says the Deepwood's walking stones trample the mushrooms he forages."
+msgid "Old Tomas left his basket with the Deepwood's walking stones."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18789,6 +18845,10 @@ msgid "On the square, the Night of Bells: every ember is an imp."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "On the wet sand of the Sea Cave's far channel, at low tide."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "One health potion, brewed by your own hand: a forest herb, a marsh reed, my cauldron. Then we talk."
 msgstr ""
 
@@ -18805,19 +18865,11 @@ msgid "Orc raiders on the Ash Fields keep spooking Wren's riders."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Orc raiders sent packing"
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Orcs from the Ash Fields have been stopping the valley carts."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Ore for Pixelheim"
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Out of the Ashes"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Out on the black ice of the frozen lake, under the Ice Cave."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18886,10 +18938,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Raiders driven off"
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Raiders on the Ash Road"
 msgstr ""
 
 #: assets/data/progression.json
@@ -18981,19 +19029,7 @@ msgid "Saint"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Saltmere's beaches are thick with sea glass, they say. Ground fine, it clears a potion like nothing else. Three pieces, please."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Sea Glass for the Still"
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Sea glass and pelts, sewn tight at a forge. Make me an oilskin coat and I'll make it worth your while."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Sea glass brought"
 msgstr ""
 
 #: assets/data/progression.json
@@ -19137,10 +19173,6 @@ msgid "Something keeps Oskar's shield in the cellars."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Something under the Deepwood charges travelers in teeth."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Something wails on the pass every night, and Gunnar's drivers won't sleep. He blames the wendigos."
 msgstr ""
 
@@ -19197,6 +19229,10 @@ msgid "Supper! Real supper. Gunnar will stop complaining for a whole hour."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "THREE heads? And you did it with a spoon? Slower, slower, my pen's smoking!"
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Take Maren's letter to Captain Hale at Greyhold"
 msgstr ""
 
@@ -19234,6 +19270,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Tell her this back. Morvax came down this road. Forty years ago, again ten years ago, and last spring. Thin as a rake, asking for iron. I sold him all we had."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Tell it as it was"
 msgstr ""
 
 #: assets/data/progression.json
@@ -19353,6 +19393,10 @@ msgid "The Lighthouse Lens"
 msgstr ""
 
 #: assets/data/progression.json
+msgid "The Lily on the Ice"
+msgstr ""
+
+#: assets/data/progression.json
 msgid "The Lost Crew"
 msgstr ""
 
@@ -19401,10 +19445,6 @@ msgid "The Tree With a Door"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "The Troll Toll"
-msgstr ""
-
-#: assets/data/progression.json
 msgid "The Turncoats"
 msgstr ""
 
@@ -19449,19 +19489,7 @@ msgid "The captain's gone? Then his take is lying on that beach, and nobody's co
 msgstr ""
 
 #: assets/data/progression.json
-msgid "The caravan road runs through the Deepwood and the trolls take their cut. Two trolls fewer and the bank can pay better."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "The caravans come through whole. Your savings grow faster now: 3% a day, not 2%."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "The carts are running! Listen to that racket. Beautiful."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "The carts came through this morning. Every spool. Take this."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19517,10 +19545,6 @@ msgid "The inn's a shelter tonight: a bench, a bowl, five minutes. Then back out
 msgstr ""
 
 #: assets/data/progression.json
-msgid "The lamp's lit. Every boat in the bay saw it last night. Thank you."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "The lantern takes."
 msgstr ""
 
@@ -19546,6 +19570,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "The letter was for Elder Maren of Pixelheim. You could see the fire from the last hill."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "The light's old lens is in the Sea Cave's far channel. Low tide only. Mind the crab: claws big as a boat."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19593,10 +19621,6 @@ msgid "The post horses are thin, and Wren's coin is thinner."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "The road east breathes easier. The village remembers this."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "The road is clear. My riders taught you to travel light: from now on you walk a tenth faster above ground."
 msgstr ""
 
@@ -19606,6 +19630,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "The sea cave runs three floors down under Saltmere's headland. The boat that carried Tam's things home went down there, and something at the bottom kept them."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "The sea took the lighthouse's lens. Brin wants it back."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19621,19 +19649,15 @@ msgid "The stair in Liane's floor goes down into the old ice cave, three floors 
 msgstr ""
 
 #: assets/data/progression.json
-msgid "The stores are safe. Except one goblin's still here. He's sat on my crates, holding a sign."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "The stores are safe. Thank you."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "The stores thank you. So does my nose. Here - you've earned it."
 msgstr ""
 
 #: assets/data/progression.json
 msgid "The stump of Bertil's oak, wide as a table, his axe left in it. The little mat is still there. Somebody has straightened it."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "The trolls' own sign! Spelled wrong. I'm framing it. Your savings grow faster now: 3% a day, not 2%."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19673,6 +19697,10 @@ msgid "There she is. (He holds the jar up to the fog.) Now the lost will follow 
 msgstr ""
 
 #: assets/data/progression.json
+msgid "There's a frost lily out on the frozen lake. Linnea has tried four times, mostly on her back."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "There's a hole cut in the lake ice, out past the middle. Stand at its edge, face the water and be patient. Icefin, three of them."
 msgstr ""
 
@@ -19686,6 +19714,18 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "These will do nicely. One more thing, and I can do more for you than patch you up."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "They WASHED it? ...And one of them's followed you home. He's sat on my crates, holding a sign."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "They WASHED it? ...Thank you."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "They clap loudest at the bit where you trip. I've put it in twice."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19721,11 +19761,7 @@ msgid "Three floors down, past the cart hall and the west gallery: the Black Sea
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Three fresh fish, please! Saltmere's down the cliffs, south of the marsh - follow the path out of the reeds. Mind the crabs."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Three goblin diggers up on the slopes raid my stores by night. They take the biscuits. Nobody takes the biscuits."
+msgid "Three fresh fish, please! Ola fishes off the jetty in Saltmere: down the cliffs, south of the marsh. Mind the crabs."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19742,14 +19778,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Three of the old guard, still at their posts in the cellars. Give them the order they never got."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Three of them, north of town where the grass turns grey. The carts bring my thread."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Three pieces of sea glass, clear as you can find. They wash up on the beaches and in the cave."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19777,15 +19805,15 @@ msgid "Today it's the lamps. I say forty-one. She says forty. One of them is the
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Toll-trolls removed"
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Tracker"
 msgstr ""
 
 #: assets/data/progression.json
 msgid "Tracks went up toward the observatory. If there's a den in that cave, my box is in it."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Trolls billed my last four wagons. Walk the fifth from the Deepwood's shrine to the gate, and argue the bill."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19805,10 +19833,6 @@ msgid "Trolls relieved of a lute"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Trolls tolled"
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Turncoats driven out"
 msgstr ""
 
@@ -19825,10 +19849,6 @@ msgid "Two ember shards, ground fine, make an ink that glows under a candle. No 
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Two fish - your own, mind. The end of the jetty is the easy spot."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Two gems for the vault's first shelf. Dragons hoard them; so do the deep floors."
 msgstr ""
 
@@ -19838,14 +19858,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Two letters this week: his, and her answer. \"Dear Whoever. Sign the next one, you great lump.\" You leave them be."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Two of the big grey brutes in the Deepwood. Forty years I foraged there in peace."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Two of the big ones, gone. Then I'll walk where I please."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19873,14 +19885,6 @@ msgid "Verse forty: the courier holds the square. It rhymes with nothing. I'll m
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Vex in Pixelheim pays well for frost lilies."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Vex wants Saltmere's sea glass for clearer potions."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Vex wants proof you can work a cauldron before she trusts you with the good stuff."
 msgstr ""
 
@@ -19893,7 +19897,7 @@ msgid "Wagon brought down"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Walking stones stilled"
+msgid "Wagon brought through"
 msgstr ""
 
 #: assets/data/progression.json
@@ -19946,10 +19950,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Wisp brought"
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Wolf Watch"
 msgstr ""
 
 #: assets/data/progression.json
@@ -20042,6 +20042,14 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "You know who wrote it. Your face is doing a thing. Tell me?"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "You tripped. It sneezed. You won. ...Nobody speak to me, I'm writing that down."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "You're back! With eyebrows! So how did it go? It's up on the post by the inn tonight, and then it's history."
 msgstr ""
 
 #: assets/data/progression.json
@@ -21641,6 +21649,10 @@ msgid "Behind the Tidecaller's rock, a smuggler's strongbox, and in it a duellis
 msgstr ""
 
 #: assets/maps/interactables.json
+msgid "Brann's tin, empty, washed and set out to dry. There's a note in it, in very careful letters: THANK YOU. VERY GOOD. MORE?"
+msgstr ""
+
+#: assets/maps/interactables.json
 msgid "FOR SALE"
 msgstr ""
 
@@ -21737,6 +21749,10 @@ msgid "The brakeman's locker, behind a rock nobody could shift by hand. His cap 
 msgstr ""
 
 #: assets/maps/interactables.json
+msgid "The lens, and behind it the monster: claws like oars, an eye like a lantern. You lift the glass. The crab is the size of a button."
+msgstr ""
+
+#: assets/maps/interactables.json
 msgid "The one strongbox the dragon didn't sit on, and in it the Obsidian Blade, black as the inside of a mountain."
 msgstr ""
 
@@ -21745,11 +21761,19 @@ msgid "The smugglers' own hoard, one creek and one raft from anybody with wet fe
 msgstr ""
 
 #: assets/maps/interactables.json
+msgid "Tomas's basket, set down with great care. It's full of mushrooms. The thumbprints on the handle are enormous."
+msgstr ""
+
+#: assets/maps/interactables.json
 msgid "Under the straw of the end cell: a silver locket on a broken chain. A girl smiles out of it. Fenwick's sister."
 msgstr ""
 
 #: assets/maps/interactables.json
 msgid "Where the sand runs out: a shell comb, a wig of green weed, and a pair of very large boots. ROOK is burnt inside each one."
+msgstr ""
+
+#: assets/maps/interactables.json
+msgid "You snatch the lily and keep going. You keep going for some time."
 msgstr ""
 
 #: scripts/bank_screen.gd
