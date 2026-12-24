@@ -361,7 +361,7 @@ static func grows_at(item_id: String) -> Dictionary:
 
 ## The name of the region grows_at sends the hero to for `item_id`, as the
 ## map writes it today (Atlas.region_title on its map: the Ash Fields are
-## the Greening once a lamp's ring is whole), so the line above the dock and
+## the Greening once a lamp's ring is whole), so the Next line and
 ## the map say one name; "" for what no patch grows.
 static func grown_name(item_id: String) -> String:
 	var home := grows_at(item_id)

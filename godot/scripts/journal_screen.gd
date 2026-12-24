@@ -7,7 +7,7 @@ extends Screen
 ## - at the top, always, on one line (PIX-446: it was a window of its own, a
 ##   third of the page), the quest you're on now - the main story's next
 ##   step, or a quest or bounty you chose to follow - in the words of the
-##   line above the dock (Bearing): plainly which of the two it is, the step,
+##   Next line (Bearing): plainly which of the two it is, the step,
 ##   where to go and how far along (its title is on its row, marked);
 ## - below, every open thread, grouped: the main story (its chapter, then the
 ##   quests that carry it), the town and its people, the bounty board. Each
@@ -15,7 +15,7 @@ extends Screen
 ##   handed in, and what it pays (a bounty its gold); a slim rail beside
 ##   the list once it runs past the page. Choose a row (the arrows, the
 ##   pad's D-pad, pointing) and E, the pad's A or a click follows it: the
-##   top, the line above the dock, the arrow at the view's edge and the
+##   top, the Next line, the arrow at the view's edge and the
 ##   map's goal all turn to it. Following the main story follows nothing
 ##   else.
 ## The main story's rows are the courier's satchel (PIX-253 step 2): Maren's
@@ -77,7 +77,7 @@ var scroll: ScrollContainer
 ## Whether the scroll to the chosen row shows its group's heading too.
 var _reveal_heading := false
 var now_box: HBoxContainer
-## The top's step - the words of the line above the dock - and where to go
+## The top's step - the words of the Next line - and where to go
 ## (null once the story is told and nothing is followed).
 var now_step: Label
 var now_place: Label
@@ -517,7 +517,7 @@ func _mark_rows() -> void:
 		cards[at]["tag"].visible = on
 
 
-## The HUD looks again now - the line above the dock, the arrow, the map's
+## The HUD looks again now - the Next line, the arrow, the map's
 ## goal - rather than at its next half-second.
 func _tell_hud() -> void:
 	var hud := _hud()
@@ -532,7 +532,7 @@ func _hud() -> Hud:
 	return world.hud if world != null else null
 
 
-## The top: what you're on now, as the line above the dock says it, on one
+## The top: what you're on now, as the Next line says it, on one
 ## line (PIX-446): "Next - Main story", the step, where, and how far along.
 ## The step gives way to the rest; the row followed says it whole.
 func _fill_now() -> void:
@@ -552,15 +552,15 @@ func _fill_now() -> void:
 	# relics) is the main story's too, as the arrow's gold says (PIX-253).
 	# Nothing followed and no story left: what's still open (Bearing.after).
 	var kind := "main" if Bearing.tells_story(lead) else ("after" if progression.tracked == "" else ("bounty" if String(lead["named"]) != "" else "quest"))
-	# A step that's a sentence loses its full stop, as on the line above the
-	# dock, for what follows it on the row (PIX-601: "Hand it in to Ola the
+	# A step that's a sentence loses its full stop, as on the Next line,
+	# for what follows it on the row (PIX-601: "Hand it in to Ola the
 	# Fisher." alone kept one).
 	var step := String(lead["step"]).trim_suffix(".")
 	var place := String(lead["place"])
 	var progress := String(lead["progress"])
-	# On the night of the fire the line above the dock is the night's.
+	# On the night of the fire the Next line is the night's.
 	if progression.prologue != Prologue.DONE:
-		# A bucket in hand says so here too (PIX-461), as the dock's line does.
+		# A bucket in hand says so here too (PIX-461), as the Next line does.
 		var world := get_parent() as World
 		var bucket: bool = world != null and world.interaction != null and world.interaction.prologue_bucket
 		step = Prologue.objective(progression.prologue, progression.prologue_doused.size(), GameState.questing.first_skill_heals(), bucket)
@@ -570,7 +570,7 @@ func _fill_now() -> void:
 	var ready := not quest.is_empty() and Quests.is_ready(quest, progression.quests, items)
 	var tags := HBoxContainer.new()
 	tags.add_theme_constant_override("separation", 12)
-	# "Next", as the line above the dock is tagged, and whose thread it is.
+	# "Next", the tag of the HUD's line, and whose thread it is.
 	# (No dash between them, PIX-639: it stood alone.)
 	tags.add_child(UiStyle.strong("Next", 18, UiStyle.LAMP))
 	tags.add_child(UiStyle.label(KINDS[kind], 18, UiStyle.FADED))

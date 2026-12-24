@@ -78,7 +78,7 @@ func field_marks(report: HarnessReport) -> String:
 ## has it to give; `taken` or `ready` (and `unseen` while its find on this
 ## map isn't drawn, though it lies out) with the journal's line for it, where
 ## its lead points (@map:x,y, the arrow's and the map's goal), `next` while
-## it is the line above the dock, and a timed one's seconds left; `done`
+## it is the Next line, and a timed one's seconds left; `done`
 ## with the answer chosen.
 func field_side(report: HarnessReport) -> String:
 	var world := report.world

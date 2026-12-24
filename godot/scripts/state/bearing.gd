@@ -5,7 +5,7 @@ extends RefCounted
 ## quest or a bounty the hero chose to follow in the journal
 ## (ProgressionState.tracked), or else the main story's next step - as a
 ## title, one plain line for what to do now, the place it's in, a map and a
-## cell to point at when there's one, and how far along it is. The line above the dock, the journal's top, the map
+## cell to point at when there's one, and how far along it is. The Next line, the journal's top, the map
 ## screen and the arrow at the view's edge all say the same thing from here.
 ## Pure: everything it needs is passed in.
 
@@ -108,11 +108,11 @@ static func behind(lead: Dictionary, progression: ProgressionState, settlement: 
 
 
 ## The Night of Ash's lead while it runs (PIX-426): its step's line and
-## where that step is done (Prologue.goal), so the line above the dock, the
+## where that step is done (Prologue.goal), so the Next line, the
 ## journal, the map's goal, the arrow and the gold "!" send the hero to one
 ## person or place. The night's lines say where, so it names no place.
 ## `heals_first`: the hero's first skill heals (a cleric), whose line says
-## so, as the line above the dock does.
+## so, as the Next line does.
 static func of_night(progression: ProgressionState, heals_first := false) -> Dictionary:
 	var lead := _blank(Text.t("The Night of Ash"), Prologue.objective(progression.prologue, progression.prologue_doused.size(), heals_first))
 	lead["main"] = true
@@ -415,7 +415,7 @@ static func _learn_doors() -> void:
 		_doors[map_id] = doors
 
 
-## The line above the dock (PIX-239): the step, the place it's in when the
+## The Next line (PIX-239): the step, the place it's in when the
 ## step doesn't already say it, and the count. A step that's a sentence
 ## ("Hand it in to Bram.") loses its full stop before what follows it.
 static func line(lead: Dictionary) -> String:

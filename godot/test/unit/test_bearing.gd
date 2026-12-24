@@ -1,7 +1,7 @@
 extends GutTest
 ## Where the hero is headed (PIX-239, PIX-240): the main story's next step,
 ## or a side quest the hero follows, each with its place, a spot to point at
-## and how far along it is, and the line above the dock that says it.
+## and how far along it is, and the Next line that says it.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 

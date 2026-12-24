@@ -197,11 +197,11 @@ func test_the_water_is_met_from_beside_and_a_full_bucket_leads_to_a_fire() -> vo
 	assert_eq(Prologue.objective(Prologue.EMBERS, 3, false, true), Prologue.objective(Prologue.EMBERS, 3), "only the carrying beat has a bucket")
 
 
-## PIX-426: the line above the dock said Upper Street while the map's goal,
+## PIX-426: the Next line said Upper Street while the map's goal,
 ## the journal and Maren's gold "!" sent a newcomer to her, who played her
 ## letter scene again and again and never found the caller. At every step of
 ## the night every guide points at the one place the step is done: the
-## lead (the line above the dock, the journal's top, the map's goal and the
+## lead (the Next line, the journal's top, the map's goal and the
 ## arrow all read it), the journal's main story row, and the marks (no quest
 ## is offered that night; the survivor the step waits on wears the gold "!").
 func test_every_guide_points_where_the_nights_step_is_done() -> void:
@@ -215,14 +215,14 @@ func test_every_guide_points_where_the_nights_step_is_done() -> void:
 		var line := Prologue.objective(step, state.progression.prologue_doused.size())
 		var lead := Bearing.active(state.progression, state.settlement, state.pack.items)
 		assert_eq([lead["map_id"], lead["cell"], lead["who"]], [goal["map_id"], goal["cell"], goal["who"]], "beat %d: the lead is its goal" % step)
-		assert_eq(lead["step"], line, "beat %d: and says the line above the dock" % step)
+		assert_eq(lead["step"], line, "beat %d: and says the Next line" % step)
 		assert_true(Bearing.tells_story(lead), "beat %d: the gold arrow" % step)
 		assert_eq(Bearing.behind(lead, state.progression, state.settlement, state.pack.items), {}, "beat %d: no story behind it" % step)
 		var row: Dictionary = Journal.rows(state.progression, state.settlement, state.pack.items)[0]
 		assert_eq([row["id"], row["title"], row["line"]], [Journal.STORY, "The Night of Ash", line], "beat %d: the journal's row" % step)
 		assert_eq(row["lead"], lead, "beat %d: leads where the line does" % step)
 		var healer: Dictionary = Journal.rows(state.progression, state.settlement, state.pack.items, {}, true)[0]
-		assert_eq(healer["line"], Prologue.objective(step, state.progression.prologue_doused.size(), true), "beat %d: a healer's row says a healer's line, as above the dock" % step)
+		assert_eq(healer["line"], Prologue.objective(step, state.progression.prologue_doused.size(), true), "beat %d: a healer's row says a healer's line, as the Next line does" % step)
 		assert_eq(goal["who"], people.get(step, ""), "beat %d: who it waits on" % step)
 		for survivor: Dictionary in Prologue.survivors():
 			assert_eq(Quests.mark_for(survivor["id"], state.progression.quests, state.pack.items, state.questing.quest_open), "", "beat %d: %s offers nothing" % [step, survivor["id"]])
