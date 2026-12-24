@@ -17305,8 +17305,8 @@ msgid "...Not like this. I left to bring her a city. I can't come back with a co
 msgstr "…Pas comme ça. Je suis parti pour lui rapporter une cité. Je ne peux pas revenir avec une toux."
 
 #: assets/data/progression.json
-msgid "A BUTTON? Nine years I've rowed the long way round that crab. ...Here. And not a word to Ola."
-msgstr "Un BOUTON ? Neuf ans que je fais le grand tour à cause de ce crabe. …Tenez. Et pas un mot à Ola."
+msgid "A BUTTON? Nine years I've rowed the long way round it. ...Not a word to Ola."
+msgstr "Un BOUTON ? Neuf ans que je fais le grand tour pour l'éviter. …Pas un mot à Ola."
 
 #: assets/data/progression.json
 msgid "A Coat for the Harbour"
@@ -17369,16 +17369,16 @@ msgid "A flower grows in an old boot by Ana's door. Her mother said it was green
 msgstr "Chez Ana, une fleur dans une vieille botte. Sa mère l'avait dit : c'était vert."
 
 #: assets/data/progression.json
-msgid "A frost lily has come up in the middle of the frozen lake. Linnea has gone for it four times, mostly on her back."
-msgstr "Un lys de givre a poussé au milieu du lac gelé. Linnea y est allée quatre fois, surtout sur le dos."
-
-#: assets/data/progression.json
 msgid "A hollow guard on Greyhold's postern turns Mabel's cart away. He wants the old watchword."
 msgstr "Un garde creux, à la poterne de Greyhold, refoule la charrette de Mabel. Il veut l'ancien mot de passe."
 
 #: assets/data/progression.json
 msgid "A letter for the captain? He's... not receiving. But a letter's a letter. Go on."
 msgstr "Une lettre pour le capitaine ? Il… ne reçoit plus. Mais une lettre est une lettre. Allez, donnez."
+
+#: assets/data/progression.json
+msgid "A lily, out on the black ice of the lake under the cave. You can't stop beside it. Grab it as you go by."
+msgstr "Un lys, au large, sur la glace noire du lac, sous la grotte. On ne peut pas s'arrêter à côté. Attrapez-le au passage."
 
 #: assets/data/progression.json
 msgid "A marching song needs a horn, and Loras knows just the one."
@@ -17509,8 +17509,8 @@ msgid "Bertil's stump. Someone has planted an acorn beside it, with a stick to m
 msgstr "La souche de Bertil. Quelqu'un a planté un gland à côté, avec un bâton pour marquer l'endroit. Sur le bâton, on a peint une toute petite porte."
 
 #: assets/data/progression.json
-msgid "Big grey brutes, the far corner of the Deepwood. I ran, my best basket didn't. Forty years I foraged there in peace!"
-msgstr "De grosses brutes grises, tout au bout des Bois-Profonds. J'ai couru, mon meilleur panier non. Quarante ans que je cueillais là en paix !"
+msgid "Big grey brutes, far corner of the Deepwood. I ran. My best basket didn't."
+msgstr "De grosses brutes grises, tout au bout des Bois-Profonds. J'ai couru. Mon meilleur panier, non."
 
 #: assets/data/progression.json
 msgid "Big, green, smells of moss, wearing my lute as an earring. Bring it back and I'll sing you into legend."
@@ -18137,8 +18137,8 @@ msgid "Goblin diggers raid Brann's stores by night. This time they took the bisc
 msgstr "Des gobelins terrassiers pillent les réserves de Brann la nuit. Cette fois, ils ont pris la boîte à biscuits."
 
 #: assets/data/progression.json
-msgid "Goblin diggers, camped up on the north-west slope. They took my biscuit tin. Nobody takes the biscuits. I want it back."
-msgstr "Des gobelins terrassiers, installés sur la pente nord-ouest. Ils ont pris ma boîte à biscuits. Personne ne touche aux biscuits. Je veux ma boîte."
+msgid "Goblin diggers up on the north-west slope took my biscuit tin. Nobody takes the biscuits."
+msgstr "Des gobelins terrassiers, sur la pente nord-ouest, ont pris ma boîte à biscuits. Personne ne touche aux biscuits."
 
 #: assets/data/progression.json
 msgid "Goblins hold the upper shafts, and a crew is trapped behind them."
@@ -18447,14 +18447,6 @@ msgstr "Il bourdonne pour de vrai ! Oh, il est parfait. Une meule de ma réser
 #: assets/data/progression.json
 msgid "It says WANT JOB. DIG GOOD. He's spelled both right. Do I hire him?"
 msgstr "C'est écrit VEUX TRAVAIL. CREUSE BIEN. Sans une faute. Je l'embauche ?"
-
-#: assets/data/progression.json
-msgid "It's in the Sea Cave's far channel, and only at low tide. Mind the crab that sits on it. Claws as big as a boat."
-msgstr "Elle est dans le dernier chenal de la Grotte marine, à marée basse seulement. Gare au crabe assis dessus. Des pinces grosses comme une barque."
-
-#: assets/data/progression.json
-msgid "It's out on the black ice, on the lake under the cave. You can't stop beside it, nobody can. Grab it as you go by."
-msgstr "Il est sur la glace noire, au milieu du lac, sous la grotte. On ne peut pas s'arrêter à côté, personne ne peut. Attrapez-le au passage."
 
 #: assets/data/progression.json
 msgid "It's up to seven heads. I haven't added one since Tuesday. The crowd brings its own."
@@ -18773,10 +18765,6 @@ msgid "North-east beach, sitting on his chests like a hen. He bites."
 msgstr "Sur la plage nord-est, assis sur ses coffres comme une poule qui couve. Il mord."
 
 #: assets/data/progression.json
-msgid "Not a crate short. Is that the trolls' sign? It's spelled wrong. I'm framing it. Your savings grow faster now: 3% a day, not 2%."
-msgstr "Pas une caisse ne manque. C'est la pancarte des trolls ? Il y a une faute. Je l'encadre. Votre épargne grossit plus vite désormais : 3 % par jour, et non plus 2 %."
-
-#: assets/data/progression.json
 msgid "Not bad for a first brew. Here - the good stuff, brewed proper."
 msgstr "Pas mal pour une première potion. Tenez - de la bonne, préparée dans les règles."
 
@@ -18821,8 +18809,8 @@ msgid "Old Pike wants a wisp in a jar to light his ferry through the fog. Caught
 msgstr "Le vieux Pike veut un feu follet en bocal pour éclairer son bac dans le brouillard. Un feu follet pris pâlit vite."
 
 #: assets/data/progression.json
-msgid "Old Tomas ran from the Deepwood's walking stones. His best basket stayed."
-msgstr "Le vieux Tomas a fui les pierres qui marchent des Bois-Profonds. Son meilleur panier est resté."
+msgid "Old Tomas left his basket with the Deepwood's walking stones."
+msgstr "Le vieux Tomas a laissé son panier chez les pierres qui marchent des Bois-Profonds."
 
 #: assets/data/progression.json
 msgid "Old Wenna sends Brin's best rope home with you: \"Your river bridge burned, I hear. Mend it. Tam would have. Badly, but he would have.\""
@@ -19577,6 +19565,10 @@ msgid "The letter was for Elder Maren of Pixelheim. You could see the fire from 
 msgstr "La lettre était pour l'Ancienne Maren de Pixelheim. Depuis la dernière colline, on voyait déjà le feu."
 
 #: assets/data/progression.json
+msgid "The light's old lens is in the Sea Cave's far channel. Low tide only. Mind the crab: claws big as a boat."
+msgstr "La lentille du vieux phare est dans le dernier chenal de la Grotte marine. À marée basse seulement. Gare au crabe : des pinces grosses comme une barque."
+
+#: assets/data/progression.json
 msgid "The marching song, all night long! Not my best verse, but it's my loudest."
 msgstr "La marche, toute la nuit ! Pas mon meilleur couplet, mais le plus fort."
 
@@ -19633,8 +19625,8 @@ msgid "The sea cave runs three floors down under Saltmere's headland. The boat t
 msgstr "La Grotte marine descend sur trois étages sous le cap de Saltmere. Le bateau qui rapportait les affaires de Tam y a sombré, et quelque chose, tout au fond, les a gardées."
 
 #: assets/data/progression.json
-msgid "The sea took the old lighthouse's lens. Brin knows where it put it down."
-msgstr "La mer a pris la lentille du vieux phare. Brin sait où elle l'a posée."
+msgid "The sea took the lighthouse's lens. Brin wants it back."
+msgstr "La mer a pris la lentille du phare. Brin veut la récupérer."
 
 #: assets/data/progression.json
 msgid "The sky turns grey behind the mountain, and Fafnyr folds onto the square. Pixelheim held."
@@ -19655,6 +19647,10 @@ msgstr "Les réserves vous remercient. Mon nez aussi. Tenez, vous l'avez bien m�
 #: assets/data/progression.json
 msgid "The stump of Bertil's oak, wide as a table, his axe left in it. The little mat is still there. Somebody has straightened it."
 msgstr "La souche du chêne de Bertil, large comme une table, sa hache plantée dedans. Le petit paillasson est toujours là. Quelqu'un l'a remis droit."
+
+#: assets/data/progression.json
+msgid "The trolls' own sign! Spelled wrong. I'm framing it. Your savings grow faster now: 3% a day, not 2%."
+msgstr "La pancarte des trolls ! Avec une faute. Je l'encadre. Votre épargne grossit plus vite désormais : 3 % par jour, et non plus 2 %."
 
 #: assets/data/progression.json
 msgid "The west gallery, one floor down, last I heard her. Small cage. Mind your fingers."
@@ -19691,6 +19687,10 @@ msgstr "Alors on reconstruit. Avec quoi, je ne saurais vous le dire."
 #: assets/data/progression.json
 msgid "There she is. (He holds the jar up to the fog.) Now the lost will follow her light to me, not to that bridge. Business!"
 msgstr "Le voilà. (Il lève le bocal vers le brouillard.) Maintenant, les égarés suivront sa lumière jusqu'à moi, pas jusqu'à ce pont. Les affaires reprennent !"
+
+#: assets/data/progression.json
+msgid "There's a frost lily out on the frozen lake. Linnea has tried four times, mostly on her back."
+msgstr "Il y a un lys de givre au milieu du lac gelé. Linnea a essayé quatre fois, surtout sur le dos."
 
 #: assets/data/progression.json
 msgid "There's a hole cut in the lake ice, out past the middle. Stand at its edge, face the water and be patient. Icefin, three of them."
@@ -19805,16 +19805,16 @@ msgid "Tracks went up toward the observatory. If there's a den in that cave, my 
 msgstr "Les traces montaient vers l'observatoire. S'il y a une tanière dans cette grotte, mon coffre y est."
 
 #: assets/data/progression.json
+msgid "Trolls billed my last four wagons. Walk the fifth from the Deepwood's shrine to the gate, and argue the bill."
+msgstr "Les trolls ont facturé mes quatre derniers chariots. Menez le cinquième du sanctuaire des Bois-Profonds à la porte, et contestez la note."
+
+#: assets/data/progression.json
 msgid "Trolls gone. I went to fell her this morning, and there's a little door in her roots. With a knocker. And a mat."
 msgstr "Plus de trolls. Je suis allé l'abattre ce matin, et il y a une petite porte dans ses racines. Avec un heurtoir. Et un paillasson."
 
 #: assets/data/progression.json
 msgid "Trolls gone. Now for my oak."
 msgstr "Plus de trolls. À moi, mon chêne."
-
-#: assets/data/progression.json
-msgid "Trolls have billed my last four wagons. The fifth is by the Deepwood's shrine. Walk it to the gate, and argue the bill."
-msgstr "Les trolls ont facturé mes quatre derniers chariots. Le cinquième attend au sanctuaire des Bois-Profonds. Menez-le à la porte, et contestez la note."
 
 #: assets/data/progression.json
 msgid "Trolls moved along"

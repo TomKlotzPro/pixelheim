@@ -145,6 +145,9 @@ func test_the_wagon_waits_while_its_quest_runs() -> void:
 	state.progression.quests["mirelle_caravan"] = {"progress": 0, "done": false}
 	assert_eq(state.questing.escort_due("deepwood")["quest"]["id"], "mirelle_caravan")
 	assert_eq(state.questing.escort_due("frostgate")["quest"]["id"], "gunnar_wagon")
+	# The arrow leads to it.
+	var lead := Bearing.of_quest(Quests.by_id("mirelle_caravan"), state.progression, state.settlement, state.pack.items)
+	assert_eq([lead["map_id"], lead["cell"]], ["deepwood", Vector2i(31, 25)])
 	assert_false(Quests.is_ready(Quests.by_id("gunnar_wagon"), state.progression.quests, state.pack.items))
 	state.questing.escort_arrived("gunnar_wagon")
 	assert_true(state.questing.escort_due("frostgate").is_empty(), "down: no more wagon")
@@ -233,3 +236,26 @@ func test_every_wagon_gets_there_once_its_ambushes_fall() -> void:
 				break
 		assert_signal_emitted(wagon, "arrived", "%s gets there" % escort_id)
 		assert_eq((world.messages as StubMessages).said, def["ambushes"].map(func(ambush: Dictionary) -> String: return ambush["line"]), "%s: every ambush rose" % escort_id)
+
+
+## Followed, a wagon under way is where the arrow leads, not the spot it set
+## off from; lost, that spot again, where the next one waits.
+func test_the_arrow_goes_with_the_wagon() -> void:
+	var kept: ProgressionState = GameState.progression
+	GameState.progression = state.progression
+	state.progression.prologue = Prologue.DONE
+	state.progression.quests["mirelle_caravan"] = {"progress": 0, "done": false}
+	state.progression.tracked = "mirelle_caravan"
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	world.map = MapData.load_by_id("deepwood")
+	world.stage = Stage.new()
+	world.stage.escort = Escort.new()
+	world.stage.escort.position = MapView.center(Vector2i(9, 25))
+	world.hud = Hud.new()
+	world.hud.world = world
+	world.hud.look_again()
+	assert_eq(world.hud.bearing["cell"], Vector2i(9, 25), "to the wagon on its road")
+	world.stage.escort.free()
+	world.hud.look_again()
+	assert_eq(world.hud.bearing["cell"], Vector2i(31, 25), "to where the next one waits")
+	GameState.progression = kept

@@ -562,8 +562,8 @@
         "gold": 200,
         "xp": 140
       },
-      "accepted": "Trolls have billed my last four wagons. The fifth is by the Deepwood's shrine. Walk it to the gate, and argue the bill.",
-      "completed": "Not a crate short. Is that the trolls' sign? It's spelled wrong. I'm framing it. Your savings grow faster now: 3% a day, not 2%."
+      "accepted": "Trolls billed my last four wagons. Walk the fifth from the Deepwood's shrine to the gate, and argue the bill.",
+      "completed": "The trolls' own sign! Spelled wrong. I'm framing it. Your savings grow faster now: 3% a day, not 2%."
     },
     {
       "id": "ana_badge",
@@ -668,7 +668,7 @@
       "id": "tomas_golems",
       "giver": "settler_tomas",
       "name": "Stones That Walk",
-      "brief": "Old Tomas ran from the Deepwood's walking stones. His best basket stayed.",
+      "brief": "Old Tomas left his basket with the Deepwood's walking stones.",
       "objective": {
         "kind": "deliver",
         "itemId": "tomas_basket",
@@ -680,7 +680,7 @@
         "xp": 60
       },
       "where": "Among the walking stones, in the Deepwood's south-east corner.",
-      "accepted": "Big grey brutes, the far corner of the Deepwood. I ran, my best basket didn't. Forty years I foraged there in peace!",
+      "accepted": "Big grey brutes, far corner of the Deepwood. I ran. My best basket didn't.",
       "completed": "Full? I left it EMPTY. ...Forty years I've shaken my stick at them. Do you suppose they'd like a scarf?"
     },
     {
@@ -741,7 +741,7 @@
       "id": "brin_lens",
       "giver": "saltmere_brin",
       "name": "The Lighthouse Lens",
-      "brief": "The sea took the old lighthouse's lens. Brin knows where it put it down.",
+      "brief": "The sea took the lighthouse's lens. Brin wants it back.",
       "objective": {
         "kind": "deliver",
         "itemId": "lighthouse_lens",
@@ -754,8 +754,8 @@
         "itemId": "greater_potion"
       },
       "where": "On the wet sand of the Sea Cave's far channel, at low tide.",
-      "accepted": "It's in the Sea Cave's far channel, and only at low tide. Mind the crab that sits on it. Claws as big as a boat.",
-      "completed": "A BUTTON? Nine years I've rowed the long way round that crab. ...Here. And not a word to Ola."
+      "accepted": "The light's old lens is in the Sea Cave's far channel. Low tide only. Mind the crab: claws big as a boat.",
+      "completed": "A BUTTON? Nine years I've rowed the long way round it. ...Not a word to Ola."
     },
     {
       "id": "rook_captain",
@@ -1121,7 +1121,7 @@
       "id": "linnea_lilies",
       "giver": "frost_linnea",
       "name": "The Lily on the Ice",
-      "brief": "A frost lily has come up in the middle of the frozen lake. Linnea has gone for it four times, mostly on her back.",
+      "brief": "There's a frost lily out on the frozen lake. Linnea has tried four times, mostly on her back.",
       "objective": {
         "kind": "deliver",
         "itemId": "black_ice_lily",
@@ -1134,7 +1134,7 @@
         "itemId": "potion_mp"
       },
       "where": "Out on the black ice of the frozen lake, under the Ice Cave.",
-      "accepted": "It's out on the black ice, on the lake under the cave. You can't stop beside it, nobody can. Grab it as you go by.",
+      "accepted": "A lily, out on the black ice of the lake under the cave. You can't stop beside it. Grab it as you go by.",
       "completed": "Not one petal bent! You, on the other hand... Hold still. (She rubs snow on your knees.)",
       "opensAfter": "letter_aske"
     },
@@ -1284,7 +1284,7 @@
         "xp": 15
       },
       "where": "In the goblin diggers' camp, on the valley's north-west slope.",
-      "accepted": "Goblin diggers, camped up on the north-west slope. They took my biscuit tin. Nobody takes the biscuits. I want it back.",
+      "accepted": "Goblin diggers up on the north-west slope took my biscuit tin. Nobody takes the biscuits.",
       "completed": "They WASHED it? ...Thank you.",
       "choice": {
         "prompt": [
