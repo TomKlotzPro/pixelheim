@@ -101,8 +101,7 @@
         "Wenna. Tam didn't die in a rockfall. I said that because the truth was harder to write. The hall came down and he held up the roof so I could run. He was laughing. Of course he was.",
         "I sent his things home on a fishing boat. I couldn't write the rest. I'm sorry. - Maren"
       ],
-      "answered": "Wenna answered, with Tam's last postcard.",
-      "gist": "Tam's last postcard: \"Morvax wants the kings' gold to make Pixelheim a city. Maren says over her dead body. I've brought cheese.\""
+      "answered": "Wenna answered, with Tam's last postcard."
     },
     {
       "id": "letter_pell",
@@ -131,8 +130,7 @@
         "To Pell, the boy with the canary. Thank you for taking us down the shafts, and for the lamp.",
         "Sorry about the cage. I sat on it. Your bird was right to be cross. - Maren"
       ],
-      "answered": "Pell answered, with a tale of Morvax and the iron.",
-      "gist": "Pell's tale: Morvax came down the Blackiron road for iron, three times in fifty years. Last spring there was none. He's alive."
+      "answered": "Pell answered, with a tale of Morvax and the iron."
     },
     {
       "id": "letter_hale",
@@ -173,8 +171,7 @@
         "Captain. Oskar isn't coming home. He held the roof with Tam and Liane so I could get out.",
         "Give his shield to whoever brings you this, and stand down. Your watch is over. - Maren"
       ],
-      "answered": "Ulla answered, with Captain Hale's order book.",
-      "gist": "Hale's order book, day 12: Morvax alive at the old forge, the gate barred because he asked. \"I agreed. I was wrong.\""
+      "answered": "Ulla answered, with Captain Hale's order book."
     },
     {
       "id": "letter_aske",
@@ -216,8 +213,7 @@
         "Aske. Liane isn't coming back. She asked you to keep her door until someone came for the lantern.",
         "Someone has. Open it, give them her things, and go and sit in the sun. - Maren"
       ],
-      "answered": "Aske answered, and opened Liane's door to her sums.",
-      "gist": "Liane's sums: the seal only buys fifty years. \"Don't seal him. Free him. The collar answers to our five marks.\""
+      "answered": "Aske answered, and opened Liane's door to her sums."
     },
     {
       "id": "maren_relics",
@@ -246,7 +242,7 @@
       "id": "letter_morvax",
       "giver": "elder",
       "name": "The Fifth Letter",
-      "brief": "Climb the mountain road and deliver Maren's fifth letter to Morvax.",
+      "brief": "Deliver Maren's fifth letter to Morvax, up the mountain road.",
       "objective": {
         "kind": "deliverTo",
         "itemId": "letter_morvax",
@@ -275,8 +271,7 @@
       "letter": [
         "Come home, you proud old goat. Nobody's angry. I'm angry, but come home anyway. The stew's on. - M."
       ],
-      "answered": "Morvax read it, and stayed on his mountain.",
-      "gist": "Morvax: \"Not like this. I left to bring her a city. I can't come back with a cough.\""
+      "answered": "Morvax read it, and stayed on his mountain."
     },
     {
       "id": "troll_toll",
@@ -1702,7 +1697,7 @@
               "kind": "questDone",
               "questId": "slime_trouble"
             },
-            "text": "Flatten three slimes in the fields east of town, then see Sela",
+            "text": "Flatten three slimes in the fields east of town",
             "hint": "Slimes nest in the fields east of the town gate. Three of them, and Sela pays."
           },
           {
@@ -1772,7 +1767,7 @@
               "kind": "delivered",
               "questId": "letter_pell"
             },
-            "text": "Cross the river and deliver Maren's letter to Old Pell at Blackiron",
+            "text": "Deliver Maren's letter to Old Pell at Blackiron, over the river",
             "hint": "Over the river bridge north of town, then west along the Ash Fields road to the miners' camp. Old Pell guided the five down the shafts, once.",
             "elderHint": "Pell next. A boy with a canary, when we came through Blackiron. Over the bridge and west. I owe him an apology. And a cage."
           },
@@ -1906,7 +1901,7 @@
               "kind": "delivered",
               "questId": "letter_morvax"
             },
-            "text": "Climb the mountain road and deliver the fifth letter",
+            "text": "Deliver the fifth letter, up the mountain road",
             "hint": "The mountain's gate stands open. Past it the old road climbs to a forge built into the rock, where a lamp burns at night. Maren's fifth letter has an address now.",
             "elderHint": "Up the road, past the gate. He'll be at his forge; he always was. Give him the letter, courier, and don't let him argue."
           }
@@ -1945,7 +1940,8 @@
               "beat": 3
             },
             "mapId": "town",
-            "text": "Drive off the embers and douse the fires",
+            "text": "Drive off the embers",
+            "textFires": "Douse the burning roofs with water from the well",
             "hint": "Embers have come over the roofs: drive them off the square, and carry water from the well below it to the burning homes.",
             "elderHint": "Embers first, then the roofs. The well's where it always was, below the square."
           },
@@ -2118,10 +2114,10 @@
       "given": "Sela binds your cuts and presses a leather cap into your hands. \"It's not much. Wear it.\""
     },
     "fires": {
-      "needed": 3,
+      "needed": 2,
       "well": "You fill a bucket at the well.",
       "empty": "Your hands are empty: the well is on the green, below the square.",
-      "doused": "The fire hisses out.",
+      "doused": "The fire hisses out. Half a house is still a house.",
       "done": "The last of the fires you can reach is out. The square is glowing - embers, blown off the roofs."
     }
   },

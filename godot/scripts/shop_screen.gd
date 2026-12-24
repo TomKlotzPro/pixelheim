@@ -925,20 +925,7 @@ func _numbers(item_id: String, piece: Dictionary) -> String:
 	var mine := Trade.numbers(piece)
 	var steps := Trade.compare(piece, worn)
 	for key: String in steps:
-		var line := HBoxContainer.new()
-		line.add_theme_constant_override("separation", 6)
-		# Each number its stat's icon, as the pack's doll shows them (PIX-626).
-		var art := StatBlock.icon({"damage": "attack"}.get(key, key))
-		art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		line.add_child(art)
-		var value := int(mine.get(key, 0))
-		var said := Text.t("Damage %d") % value if key == "damage" else (Text.t("Armor %d") % value if key == "armor" else "+%d %s" % [value, Text.t(Skills.ABBR.get(key, key))])
-		line.add_child(UiStyle.label(said, UiStyle.reading(14), UiStyle.INK))
-		var step := int(steps[key])
-		if step != 0:
-			line.add_child(UiStyle.trend(step > 0))
-			line.add_child(UiStyle.label("+%d" % step if step > 0 else str(step), UiStyle.reading(14), UiStyle.GAIN if step > 0 else UiStyle.LAMP))
-		card_numbers.add_child(line)
+		card_numbers.add_child(number_line(key, int(mine.get(key, 0)), int(steps[key])))
 	var item := Catalog.item(item_id)
 	var lines: Array[String] = [Text.t("Worn: %s") % InventoryState.gear_name(worn) if not worn.is_empty() else Text.t("Worn: nothing there")]
 	if item.has("damage"):
@@ -950,6 +937,23 @@ func _numbers(item_id: String, piece: Dictionary) -> String:
 	if InventoryState.quirk_line(item_id) != "":
 		lines.append(InventoryState.quirk_line(item_id))
 	return "\n".join(lines)
+
+
+## One of a piece's numbers (`key` of Trade.COMPARED) and how far up or down
+## it goes from what's worn: the card's, and the pack's under its list.
+static func number_line(key: String, value: int, step: int) -> HBoxContainer:
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", 6)
+	# Each number its stat's icon, as the pack's doll shows them (PIX-626).
+	var art := StatBlock.icon({"damage": "attack"}.get(key, key))
+	art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(art)
+	var said := Text.t("Damage %d") % value if key == "damage" else (Text.t("Armor %d") % value if key == "armor" else "+%d %s" % [value, Text.t(Skills.ABBR.get(key, key))])
+	line.add_child(UiStyle.label(said, UiStyle.reading(14), UiStyle.INK))
+	if step != 0:
+		line.add_child(UiStyle.trend(step > 0))
+		line.add_child(UiStyle.label("+%d" % step if step > 0 else str(step), UiStyle.reading(14), UiStyle.GAIN if step > 0 else UiStyle.LAMP))
+	return line
 
 
 ## What all the junk is, in a line: "12 × Forest Herb, Rusty Sword".

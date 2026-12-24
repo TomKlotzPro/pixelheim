@@ -17229,14 +17229,6 @@ msgid "Cliff road to Saltmere's clear, courier. Took the whole crew all morning.
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Climb the mountain road and deliver Maren's fifth letter to Morvax."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Climb the mountain road and deliver the fifth letter"
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Come back to my tent whenever he hurts you. Whenever. That's a healer's order."
 msgstr ""
 
@@ -17258,10 +17250,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Crabs on the Jetty"
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Cross the river and deliver Maren's letter to Old Pell at Blackiron"
 msgstr ""
 
 #: assets/data/progression.json
@@ -17301,11 +17289,19 @@ msgid "Deepwood trolls tax Mirelle's caravans in blood and silver."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Deliver Maren's fifth letter to Morvax, up the mountain road."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Deliver Maren's letter to Aske at Liane's observatory"
 msgstr ""
 
 #: assets/data/progression.json
 msgid "Deliver Maren's letter to Aske on the Frostgate pass."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Deliver Maren's letter to Old Pell at Blackiron, over the river"
 msgstr ""
 
 #: assets/data/progression.json
@@ -17329,7 +17325,15 @@ msgid "Deliver fifty pieces of post."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Deliver the fifth letter, up the mountain road"
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Dire wolves driven off"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Douse the burning roofs with water from the well"
 msgstr ""
 
 #: assets/data/progression.json
@@ -17353,7 +17357,7 @@ msgid "Dressed for It"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Drive off the embers and douse the fires"
+msgid "Drive off the embers"
 msgstr ""
 
 #: assets/data/progression.json
@@ -17565,7 +17569,7 @@ msgid "Five of the red cloaks, and the yard's ours again. The gate's round the s
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Flatten three slimes in the fields east of town, then see Sela"
+msgid "Flatten three slimes in the fields east of town"
 msgstr ""
 
 #: assets/data/progression.json
@@ -17758,10 +17762,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Hale kept Greyhold when we climbed, and Oskar was his. East, over the Ash Fields. If he can't take it, someone of his will."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Hale's order book, day 12: Morvax alive at the old forge, the gate barred because he asked. \"I agreed. I was wrong.\""
 msgstr ""
 
 #: assets/data/progression.json
@@ -18113,10 +18113,6 @@ msgid "Liane's sums, in her small neat hand: \"Don't seal him. Free him.\""
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Liane's sums: the seal only buys fifty years. \"Don't seal him. Free him. The collar answers to our five marks.\""
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Lichlord"
 msgstr ""
 
@@ -18246,10 +18242,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Morvax: \"...Is the stew still on?\""
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Morvax: \"Not like this. I left to bring her a city. I can't come back with a cough.\""
 msgstr ""
 
 #: assets/data/progression.json
@@ -18450,10 +18442,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Pell's canary"
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Pell's tale: Morvax came down the Blackiron road for iron, three times in fifty years. Last spring there was none. He's alive."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18825,10 +18813,6 @@ msgid "Tam's ladle. He'd want it back in a kitchen, not under the sea. Wenna wil
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Tam's last postcard: \"Morvax wants the kings' gold to make Pixelheim a city. Maren says over her dead body. I've brought cheese.\""
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Tam's stew. It never stops, and neither do you."
 msgstr ""
 
@@ -19094,6 +19078,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "The fire hisses out."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "The fire hisses out. Half a house is still a house."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19817,6 +19805,10 @@ msgid "On top of the mountain a dragon sleeps on a chain. Everyone agrees this i
 msgstr ""
 
 #: assets/data/story.json
+msgid "One by one the lanterns went out. The mountain kept quiet about it."
+msgstr ""
+
+#: assets/data/story.json
 msgid "Oskar swung the pick, Liane did the sums, Tam fed the miners and Morvax paid. I set my mark last."
 msgstr ""
 
@@ -19886,6 +19878,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "The tally marks"
+msgstr ""
+
+#: assets/data/story.json
+msgid "They set out with five lanterns, one hammer and stew for five."
 msgstr ""
 
 #: assets/data/story.json
@@ -22125,6 +22121,10 @@ msgid "ARMOR %d%s"
 msgstr ""
 
 #: scripts/inventory_screen.gd
+msgid "AS GOOD"
+msgstr ""
+
+#: scripts/inventory_screen.gd
 msgid "All"
 msgstr ""
 
@@ -22134,6 +22134,10 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "At %s"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "BETTER"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -22181,6 +22185,10 @@ msgid "Hilda forges behind the FORGE door, Vex brews behind BREWS; a bought hous
 msgstr ""
 
 #: scripts/inventory_screen.gd
+msgid "MIXED"
+msgstr ""
+
+#: scripts/inventory_screen.gd
 msgid "Misc"
 msgstr ""
 
@@ -22209,6 +22217,10 @@ msgid "Ring"
 msgstr ""
 
 #: scripts/inventory_screen.gd
+msgid "Scales with %s"
+msgstr ""
+
+#: scripts/inventory_screen.gd
 msgid "Sort"
 msgstr ""
 
@@ -22230,6 +22242,10 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Vex's cauldron"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "WORSE"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -22437,6 +22453,10 @@ msgid "Maren's letters - %d of %d delivered"
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "Maren's letters delivered: %d. They're kept on the Letters page."
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "Next"
 msgstr ""
 
@@ -22506,6 +22526,10 @@ msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "Recipe: %s, from %s (%s)"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Still to do"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23449,10 +23473,6 @@ msgid "Salvage"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Scales with %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Sell"
 msgstr ""
 
@@ -23837,6 +23857,10 @@ msgid "%s, on the projects board: %s and %s"
 msgstr ""
 
 #: scripts/state/bearing.gd
+msgid "Go as deep as you dare under the Hollow King's throne"
+msgstr ""
+
+#: scripts/state/bearing.gd
 msgid "Hand it in to %s."
 msgstr ""
 
@@ -23845,15 +23869,19 @@ msgid "Slay %s in its lair"
 msgstr ""
 
 #: scripts/state/bearing.gd
+msgid "To deliver: %s"
+msgstr ""
+
+#: scripts/state/bearing.gd
 msgid "To gather: %s"
 msgstr ""
 
 #: scripts/state/bells.gd
-msgid "(dawn in %d:%02d)"
+msgid "(%d left)"
 msgstr ""
 
 #: scripts/state/bells.gd
-msgid "(embers %d, fires %d)"
+msgid "(dawn in %d:%02d)"
 msgstr ""
 
 #: scripts/state/bestiary.gd

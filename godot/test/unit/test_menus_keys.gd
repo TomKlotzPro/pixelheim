@@ -330,6 +330,31 @@ func test_a_drop_for_good_answers_only_the_question_shown() -> void:
 	assert_false(here.call(), "X twice, the question shown: the sword goes")
 
 
+## The pack marks each piece not worn better, worse or mixed, by shape, and
+## under the list the chosen one's numbers against what it would replace.
+func test_the_pack_compares_a_piece_at_a_glance() -> void:
+	var worse := InventoryState.create_gear("rusty_sword")
+	var better := InventoryState.create_gear("iron_sword")
+	better["affixes"] = {"strength": 2}
+	GameState.pack.gear.append_array([worse, better])
+	var worn := InventoryState.create_gear("iron_sword")
+	GameState.pack.gear.append(worn)
+	GameState.upkeep.equip(worn["uid"])
+	var pack := _open(InventoryScreen.new()) as InventoryScreen
+	var row_of := func(piece: Dictionary) -> int: return pack.rows.find_custom(func(row: Dictionary) -> bool: return row["kind"] == "gear" and row["piece"]["uid"] == piece["uid"])
+	var mark := func(piece: Dictionary) -> Array:
+		return pack.list.get_child(row_of.call(piece)).find_children("*", "HBoxContainer", true, false).filter(func(node: Node) -> bool: return node.has_meta("verdict")).map(func(node: Node) -> String: return node.get_meta("verdict"))
+	assert_eq(mark.call(better), ["better"])
+	assert_eq(mark.call(worse), ["worse"])
+	assert_eq(mark.call(worn), [], "worn: EQUIPPED")
+	pack._select(row_of.call(better))
+	assert_true(pack.against.visible)
+	assert_eq(pack.against.get_child_count(), 1, "only what changes: the strength")
+	assert_true("+2" in _says(pack.against.get_child(0)))
+	pack._select(row_of.call(worn))
+	assert_false(pack.against.visible, "nothing to set it against")
+
+
 ## PIX-569: with Talk / interact on R the pack's footer read "R equip / use
 ## ... R sort" and R only ever took the sword off. Sort moves to E, the key
 ## interact left, and the footer says so.

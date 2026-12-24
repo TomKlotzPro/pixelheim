@@ -19,8 +19,8 @@ extends Screen
 ##   map's goal all turn to it. Following the main story follows nothing
 ##   else.
 ## The main story's rows are the courier's satchel (PIX-253 step 2): Maren's
-## letters by their address, each to deliver or delivered and answered (a
-## delivered one's answer under the list when it's chosen).
+## letters still to deliver, by their address; those delivered are one line
+## that says where they're kept, the Letters page.
 ## The letters and the feats are reading, not doing: two more pages beside
 ## the quests (A/D), where the five chapters were before. The Letters page
 ## reads Maren's letters once delivered - a courier never reads the post -
@@ -45,7 +45,7 @@ const BOOK_LINES := 6
 ## PIX-253 step 2), as the harness's --tab still names them.
 const OLD_TABS := {"main": "quests", "side": "quests", "bounties": "quests", "story": "letters", "pages": "letters", "deeds": "feats"}
 ## Which thread the top is about, said plainly.
-const KINDS := {"main": "Main story", "quest": "Quest you follow", "bounty": "Bounty you follow"}
+const KINDS := {"main": "Main story", "quest": "Quest you follow", "bounty": "Bounty you follow", "after": "Still to do"}
 ## The pages' frame: from under the title and the tabs on its top edge (as
 ## the pack's) to over the keys, as far above them as every screen's pages
 ## (PIX-388).
@@ -87,8 +87,8 @@ var detail: Label
 ## the chosen quest's words stayed small with Large reading text, and a
 ## third line was cut).
 var reader: ScrollContainer
-## The Letters page: what W/S turn to - each letter, then each of Liane's
-## pages - and the first one in view.
+## What W/S turn to on the Letters, Post and Feats pages, and the one
+## opened out or first in view.
 var from := 0
 var pages: Array[Control] = []
 ## The courier's book (PIX-321): its pages shown (places, Post.pages), the
@@ -137,7 +137,9 @@ func _command(event: InputEvent) -> Callable:
 			return _choose.bind(wrapi(selected + by, 0, rows.size()))
 		if event.is_action_pressed("interact"):
 			return _follow.bind(selected)
-	if tab in ["letters", "post", "feats"] and by != 0 and not pages.is_empty():
+	if tab == "letters" and by != 0 and pages.size() > 1:
+		return _open_letter.bind(clampi(from + by, 0, pages.size() - 1))
+	if tab in ["post", "feats"] and by != 0 and not pages.is_empty():
 		return _turn.bind(by)
 	if tab == "book" and by != 0 and places.size() > 1:
 		return _open_place.bind(wrapi(place_at + by, 0, places.size()))
@@ -196,7 +198,7 @@ func _show() -> void:
 			_book()
 		"feats":
 			_feats()
-	if not pages.is_empty():
+	if not pages.is_empty() and tab != "letters":
 		_room_under(pages[0].get_parent() as VBoxContainer)
 	_set_footer()
 
@@ -250,7 +252,10 @@ func _set_footer() -> void:
 			# The chosen quest's words page when they run long (PIX-484).
 			if is_instance_valid(reader):
 				line = Layout.footer_for(reader, line)
-		"letters", "post", "feats":
+		"letters":
+			if pages.size() > 1:
+				line = "{key:move_up}/{key:move_down}  choose      " + line
+		"post", "feats":
 			if pages.size() > 1:
 				line = "{key:move_up}/{key:move_down}  turn      " + line
 		"book":
@@ -307,9 +312,6 @@ func _quests() -> void:
 				list.add_child(UiStyle.strong("The courier's satchel", 14, UiStyle.FADED))
 			list.add_child(_card(index, heading if at == 0 else null))
 			index += 1
-			if letter and Letters.fifth_kept(progression) and (at == members.size() - 1 or not members[at + 1]["letter"]):
-				var fifth := Letters.fifth()
-				list.add_child(Layout.wrapped(UiStyle.label(Text.t("%s: %s") % [fifth["addressed"], fifth["note"]], 14, UiStyle.FADED), ROW_TEXT))
 		for note: String in notes:
 			list.add_child(Layout.wrapped(UiStyle.label(note, 14, UiStyle.FADED), ROW_TEXT))
 	var kept := Journal.kept(progression)
@@ -347,6 +349,10 @@ func _notes(group: String, empty: bool) -> Array[String]:
 		"story":
 			if empty:
 				out.append(Text.t("The story is told"))
+			# The letters behind them are a line, read on their own page.
+			var delivered := Letters.satchel(GameState.progression).filter(func(carried: Dictionary) -> bool: return carried["delivered"]).size()
+			if delivered > 0:
+				out.append(Text.t("Maren's letters delivered: %d. They're kept on the Letters page.") % delivered)
 		"people":
 			# None open now, though some may be done (PIX-614: "No quests taken
 			# yet" stood two lines over "Done: 1 quest").
@@ -415,8 +421,6 @@ func _card(index: int, heading: Control) -> Control:
 	var status: String = row["progress"]
 	if row["ready"]:
 		status = Text.t("READY")
-	elif row["delivered"]:
-		status = Text.t("DELIVERED")
 	elif int(row["bounty"]) > 0:
 		status = Text.coins(int(row["bounty"]))
 	if status != "":
@@ -488,8 +492,8 @@ func _reveal_now() -> void:
 
 
 ## Follows a row (E, the pad's A, a click): the top, the marks and the HUD
-## turn to it, and the save keeps it. A letter delivered is only chosen:
-## its answer is there to read, there's nowhere left to take it.
+## turn to it, and the save keeps it. A row that leads nowhere (market day,
+## the house) is only chosen.
 func _follow(index: int) -> void:
 	if index < 0 or index >= rows.size():
 		return
@@ -535,7 +539,7 @@ func _fill_now() -> void:
 	Layout.clear(now_box)
 	var progression := GameState.progression
 	var items := GameState.pack.items
-	var lead := Bearing.active(progression, GameState.settlement, items, GameState.world.discovered)
+	var lead := Bearing.active(progression, GameState.settlement, items, GameState.world.discovered, GameState.post)
 	if lead.is_empty():
 		now_step = null
 		now_place = null
@@ -546,7 +550,8 @@ func _fill_now() -> void:
 		return
 	# A thread that carries the story (a letter in the satchel, Maren's
 	# relics) is the main story's too, as the arrow's gold says (PIX-253).
-	var kind := "main" if Bearing.tells_story(lead) else ("bounty" if String(lead["named"]) != "" else "quest")
+	# Nothing followed and no story left: what's still open (Bearing.after).
+	var kind := "main" if Bearing.tells_story(lead) else ("after" if progression.tracked == "" else ("bounty" if String(lead["named"]) != "" else "quest"))
 	# A step that's a sentence loses its full stop, as on the line above the
 	# dock, for what follows it on the row (PIX-601: "Hand it in to Ola the
 	# Fisher." alone kept one).
@@ -595,9 +600,10 @@ func _fill_now() -> void:
 
 
 ## The Letters page (PIX-253 step 2): Maren's letters in the satchel's
-## order, each sealed until it's delivered (a courier never reads the post),
-## then her words and the answer that came back; the fifth, that she keeps.
-## W/S turn from one to the next.
+## order, a line each and one opened out, the one to deliver now (the last
+## answered once all are): sealed until it's delivered (a courier never
+## reads the post), then her words and the answer that came back; the fifth,
+## that she keeps. W/S and a click open another.
 func _letters() -> void:
 	var sheet := _sheet()
 	scroll = ScrollContainer.new()
@@ -629,14 +635,38 @@ func _letters() -> void:
 		if Letters.fifth_kept(GameState.progression):
 			var fifth := Letters.fifth()
 			_letter_card(list, {"addressed": fifth["addressed"], "note": fifth["note"]}, false)
+		_open_letter(delivered if delivered < pages.size() else pages.size() - 1)
 
 
-## One letter on the Letters page, a card: its address and, delivered,
-## Maren's words and the answer; sealed, the courier's rule (or for the
-## fifth, Maren's own note).
+## Opens letter `at` out and folds the rest, in view once it's laid out.
+func _open_letter(at: int) -> void:
+	from = at
+	for i in pages.size():
+		pages[i].add_theme_stylebox_override("panel", UiStyle.box(
+			UiStyle.CARD if i == at else Color(UiStyle.CARD, 0.5), UiStyle.LAMP if i == at else UiStyle.RIM, 8))
+		(pages[i].get_meta("letter") as Control).visible = i == at
+	_show_letter.call_deferred(pages[at], scroll)
+
+
+func _show_letter(card: Control, view: ScrollContainer) -> void:
+	await get_tree().process_frame
+	if is_instance_valid(card) and is_instance_valid(view) and view.is_inside_tree():
+		view.ensure_control_visible(card)
+		# Taller than the page, from its top.
+		view.scroll_vertical = mini(view.scroll_vertical, int(card.position.y))
+
+
+## One letter on the Letters page, a card: its address and, opened out
+## (_open_letter), Maren's words and the answer once delivered; sealed, whom
+## it's for and the courier's rule (or for the fifth, Maren's own note).
 func _letter_card(list: VBoxContainer, quest: Dictionary, delivered: bool) -> void:
 	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UiStyle.box(Color(UiStyle.CARD, 0.5), UiStyle.RIM, 8))
+	var at := pages.size()
+	card.gui_input.connect(func(event: InputEvent) -> void:
+		var click := event as InputEventMouseButton
+		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+			get_viewport().set_input_as_handled()
+			_open_letter(at))
 	var words := VBoxContainer.new()
 	words.add_theme_constant_override("separation", 4)
 	card.add_child(words)
@@ -647,19 +677,25 @@ func _letter_card(list: VBoxContainer, quest: Dictionary, delivered: bool) -> vo
 	top.add_child(name)
 	top.add_child(UiStyle.strong(Text.t("DELIVERED") if delivered else Text.t("SEALED"), 18, UiStyle.LAMP if delivered else UiStyle.FADED))
 	words.add_child(top)
+	var letter := VBoxContainer.new()
+	letter.add_theme_constant_override("separation", 4)
+	words.add_child(letter)
+	card.set_meta("letter", letter)
 	if not delivered:
+		if quest.has("brief"):
+			letter.add_child(Layout.wrapped(UiStyle.label(String(quest["brief"]), 14, UiStyle.INK), ROW_TEXT))
 		var note := String(quest.get("note", Text.t("A courier never reads the post.")))
-		words.add_child(Layout.wrapped(UiStyle.label(note, 14, UiStyle.FADED), ROW_TEXT))
+		letter.add_child(Layout.wrapped(UiStyle.label(note, 14, UiStyle.FADED), ROW_TEXT))
 	else:
 		for line: String in quest["letter"]:
-			words.add_child(Layout.wrapped(UiStyle.label(line, 14, UiStyle.INK), ROW_TEXT))
+			letter.add_child(Layout.wrapped(UiStyle.label(line, 14, UiStyle.INK), ROW_TEXT))
 		# A breath between her words and theirs.
 		var gap := Control.new()
 		gap.custom_minimum_size = Vector2(0, 6)
-		words.add_child(gap)
-		words.add_child(Layout.wrapped(UiStyle.strong(Homecoming.answered(quest, GameState.progression), 14, UiStyle.LAMP), ROW_TEXT))
+		letter.add_child(gap)
+		letter.add_child(Layout.wrapped(UiStyle.strong(Homecoming.answered(quest, GameState.progression), 14, UiStyle.LAMP), ROW_TEXT))
 		for line: String in Letters.answer(quest):
-			words.add_child(Layout.wrapped(UiStyle.label(line, 14, UiStyle.INK), ROW_TEXT))
+			letter.add_child(Layout.wrapped(UiStyle.label(line, 14, UiStyle.INK), ROW_TEXT))
 	pages.append(card)
 	list.add_child(card)
 

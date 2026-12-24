@@ -70,7 +70,7 @@ func test_the_scene_plays_in_order_within_its_score_and_a_minute() -> void:
 
 func test_each_line_is_read_and_gone_before_the_next() -> void:
 	var lines := _opening().filter(func(step: Dictionary) -> bool: return step["kind"] == "caption")
-	assert_eq(lines.size(), 4)
+	assert_eq(lines.size(), 6)
 	for i in lines.size():
 		assert_true(lines[i].has("t"), "a line of the opening is timed: the scene goes on under it")
 		assert_gte(float(lines[i]["hold"]), UiStyle.reading_seconds(String(lines[i]["text"])))
