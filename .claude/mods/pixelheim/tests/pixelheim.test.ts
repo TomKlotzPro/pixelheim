@@ -144,7 +144,7 @@ const pr = (checks: [string, string][]) => ({
   }),
   stderr: '',
 })
-const ALL = ['desktop', 'checks', 'headless (1)', 'headless (2)', 'headless (3)', 'headless (4)', 'godot', 'windowed (1)', 'windowed (2)', 'windowed (3)',
+const ALL = ['desktop', 'checks', 'headless (1)', 'headless (2)', 'headless (3)', 'headless (4)', 'headless (5)', 'headless (6)', 'godot', 'windowed (1)', 'windowed (2)', 'windowed (3)',
   'windowed (look)', 'pictures']
 
 const gh = (on: On, checks: [string, string][]) => {
@@ -173,7 +173,7 @@ test('ship merges when every check is green and fast-forwards the main checkout'
   const ran = gh(on, ALL.map(n => [n, 'SUCCESS']))
   await start($)
   const r = await $.tool.call({ tool: 'mcp__pixelheim__ship', pr: 436 })
-  expect(String(r.result)).toContain('12/12 green')
+  expect(String(r.result)).toContain('14/14 green')
   expect(String(r.result)).toContain('merged; main checkout at abc1234')
   expect(ran).toContain('gh pr merge 436 --merge')
   expect(ran).toContain('git -C /repo merge --ff-only -q origin/main')
@@ -185,5 +185,5 @@ test('pr_status says which checks are still running', async ($, on) => {
   await start($)
   const r = await $.tool.call({ tool: 'mcp__pixelheim__pr_status', pr: 437 })
   expect(String(r.result)).toContain('waiting: godot')
-  expect(String(r.result)).toContain('only 2 of 12 checks reported')
+  expect(String(r.result)).toContain('only 2 of 14 checks reported')
 })
