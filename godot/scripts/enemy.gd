@@ -515,8 +515,8 @@ static func drawn_size(fighter: Dictionary) -> int:
 ## Its body for blows: its kind's grown with its drawing, an elite's a
 ## little bigger.
 static func body_of(fighter: Dictionary) -> Vector2:
-	var grown := growth(fighter)
-	return BODY * (ELITE_BODY if grown == 1 and fighter["elite"] else float(grown))
+	var times := growth(fighter)
+	return BODY * (ELITE_BODY if times == 1 and fighter["elite"] else float(times))
 
 
 ## How near the hero's feet a foe `foot` wide either side of its feet as

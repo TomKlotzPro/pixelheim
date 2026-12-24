@@ -13,7 +13,9 @@ class_name GrownLooks
 ## marks made on every frame (GrownPen), each after the ways it is for ("" all
 ## of them); `over` and `behind`, its drawings each way (across, down, rows: in
 ## its own pixels from the corner of its kind's cell as it rests; the left is
-## the right's turned), in the letters of `key` ("#" the outline, "," air).
+## the right's turned), in the letters of `key` ("#" the outline, "," air);
+## `within`, `over` kept to its body, where nothing of it stands out past it;
+## `blade`, the sword it holds up kept in front of `over`.
 
 const STEEL := "15161c 262a33 3a404c 525a68 6f7988 929cab b9c3cf e4ecf2"
 const HOT := "3a0b08 6e180c a82a0e dc4a16 ff7e26 ffb040 ffdc7a fff6cf"

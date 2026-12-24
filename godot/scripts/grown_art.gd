@@ -83,8 +83,8 @@ var _stuff := {}
 var _shines := PackedByteArray()
 ## The kind's colours as inks.
 var _codes := {}
-## The frames to draw, each once ({small, way, anim, at, wide, tall}), and how
-## many are.
+## The frames to draw, each once ({small, anim, wide, tall, at}), and how many
+## are.
 var _cells: Array[Dictionary] = []
 var _done := 0
 var _rests := {}
