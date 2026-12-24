@@ -635,7 +635,9 @@ func _letters() -> void:
 		if Letters.fifth_kept(GameState.progression):
 			var fifth := Letters.fifth()
 			_letter_card(list, {"addressed": fifth["addressed"], "note": fifth["note"]}, false)
-		_open_letter(delivered if delivered < pages.size() else pages.size() - 1)
+		# The first still to deliver, wherever it stands among them.
+		var first := satchel.find_custom(func(carried: Dictionary) -> bool: return not carried["delivered"])
+		_open_letter(first if first >= 0 else pages.size() - 1)
 
 
 ## Opens letter `at` out and folds the rest, in view once it's laid out.

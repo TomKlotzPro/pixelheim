@@ -468,7 +468,7 @@ journal-new | --map town --town-tier 0 --keys q,e,esc --lang en | open=none next
 journal-mid | --map town --level 8 --seen maren_tin --delivered letter_wenna,letter_pell --hunted tidecaller --keys q,e,esc --lang en | open=none nextsays=Fetch the last ingot from the Black Seam.* | quest story screen
 # After the credits the Next line was blank: it names what's still open.
 next-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax --lang en | nextsays=Slay Old Greymaw in its lair.*Ashenreach | quest story town
-fit-next-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax large overflow --lang fr | nextsays=Abattez Vieille-Gueule-Grise.* overflow=0 | quest story town lang
+fit-next-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax large overflow --lang fr | nextsays=Abattre Vieille-Gueule-Grise.* overflow=0 | quest story town lang
 chapter | --map town chapter | open=chapter_screen chapter=1 rose=12 | story screen
 chapter-still | --map town chapter still | open=chapter_screen chapter=1 rose=0 | story screen
 chapter-two | --map saltmere --ready letter_wenna --talk-to saltmere_wenna --keys e,e,e chapter | open=chapter_screen chapter=2 rose=12 | story quest screen
