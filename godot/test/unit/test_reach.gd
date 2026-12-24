@@ -91,8 +91,12 @@ func test_a_step_lands_behind_its_foe_or_beside_it() -> void:
 
 
 func test_an_area_skill_strikes_its_area() -> void:
-	var cleave := {"reach": "melee", "area": true}
-	assert_eq(_cast(cleave, [Vector2(CELL, 0), Vector2(-CELL, 0), Vector2(3 * CELL, 0)]), [0, 1], "a sweep: what its blow reaches round the hero")
+	# The whole ring round the hero (Packs.ring), who bites and who waits: a
+	# Cleave struck about one in three of those it was drawn sweeping.
+	var sweep := {"reach": "sweep", "area": true}
+	var ring: Dictionary = Packs.rules()["ring"]
+	var waits := Vector2(float(ring["far"]), 0)
+	assert_eq(_cast(sweep, [Vector2(float(ring["near"]), 0), waits.rotated(TAU / 3.0), waits.rotated(-TAU / 3.0), Vector2(3 * CELL, 0)]), [0, 1, 2], "a sweep: every foe round the hero, none beyond")
 	var nova := {"reach": "burst", "area": true}
 	assert_eq(_cast(nova, [Vector2(2 * CELL, 0), Vector2(0, -2 * CELL), Vector2(4 * CELL, 0)]), [0, 1], "a burst round the hero")
 	var volley := {"reach": "ranged", "area": true}
@@ -143,7 +147,9 @@ func test_every_damage_skill_names_its_reach() -> void:
 	var by_name := {}
 	for entry: Dictionary in entries:
 		by_name[entry["name"]] = entry.get("reach", "")
-	for name: String in ["Cleave", "Shield Slam", "Backstab"]:
+	for name: String in ["Cleave", "Divine Storm"]:
+		assert_eq(by_name[name], "sweep", name)
+	for name: String in ["Shield Slam", "Backstab"]:
 		assert_eq(by_name[name], "melee", name)
 	for name: String in ["Fireball", "Aimed Shot", "Soul Bolt", "Smite"]:
 		assert_eq(by_name[name], "ranged", name)

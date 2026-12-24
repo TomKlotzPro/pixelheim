@@ -77,7 +77,7 @@ func step_cast() -> void:
 	# `--skill N` (PIX-396): the dock's Nth skill.
 	var index := int(flags.value("--skill", "1")) - 1
 	var docked: Array = Skills.docked(GameState.hero)
-	var at: Vector2i = world.player_cell + Vector2i(1 if index < docked.size() and docked[index].get("reach", "") == "melee" else 2, 0)
+	var at: Vector2i = world.player_cell + Vector2i(1 if index < docked.size() and docked[index].get("reach", "") in ["melee", "sweep"] else 2, 0)
 	world.player.invulnerable = true
 	world.foes.spawn_enemy("orc", at, world.map.region_at(at))
 	world.player.face(Vector2.RIGHT)
@@ -123,6 +123,12 @@ func step_fight() -> void:
 	else:
 		# The map's region where it stands (PIX-379): its loot, its shards.
 		opponent = world.foes.spawn_enemy(foe, at, world.map.region_at(at), "", flags.has("elite"))
+	# `alone`: its room's own pack gone first, as a hero clears it.
+	if flags.has("alone"):
+		for mob in h.get_tree().get_nodes_in_group("mobs"):
+			if mob != opponent:
+				mob.remove_from_group("mobs")
+				mob.queue_free()
 	world.player.face(Vector2.RIGHT)
 	# `pack` (PIX-340): the rest of its pack round it, all on the hunt.
 	var pack: Array[Node] = [opponent]
@@ -173,6 +179,7 @@ func step_fight() -> void:
 		cost["lost"] += maxi(0, int(cost["at"]) - hp)
 		cost["at"] = hp
 		if hp == 0:
+			_say_left(pack)
 			cost["fell"] = GameClock.played() - since
 	GameState.hp_changed.connect(count)
 	var i := 0
@@ -390,7 +397,8 @@ const LEAD_SLACK := 0.05
 ## game's own rules (its roll, its chain): they close in on the nearest of
 ## `pack`, swing when it can be struck, hold their blade while it is told a
 ## blow is coming or a guard is up, and roll through it S seconds before the
-## blow lands. Once and it is over, unless `kill`.
+## blow lands. Once and it is over, unless `kill`. `--reads 0.5` rolls only
+## that share of the blows, every other one, and stands in the rest.
 func _fight_rolling(pack: Array[Node], lead: float) -> void:
 	var hero := world.player
 	var since := GameClock.played()
@@ -398,7 +406,13 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 	var count := func(hp: int, _max_hp: int) -> void:
 		lost["hp"] += maxi(0, int(lost["at"]) - hp)
 		lost["at"] = hp
+		if hp == 0:
+			_say_left(pack)
 	GameState.hp_changed.connect(count)
+	# How much of the next blow is read: rolled each time it adds up to one.
+	var share := float(flags.value("--reads", "1"))
+	var read := share
+	var was_due := INF
 	hero.craft.rules = HeroRules.craft(GameState.hero, GameState.pack)
 	while GameClock.played() - since < KILL_SECONDS and not hero.dead:
 		var standing := pack.filter(func(member: Variant) -> bool: return is_instance_valid(member) and not member.dying)
@@ -408,6 +422,10 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 		var foe := standing[0] as Enemy
 		var to_foe := foe.global_position - hero.global_position
 		var due := _due()
+		# A new blow told once the last has landed or been left behind.
+		if was_due != INF and (due == INF or due > was_due + 0.02):
+			read = fmod(read, 1.0) + share
+		was_due = due
 		hero.scripted_dir = Vector2.ZERO
 		# A bow is drawn behind a guard and held till it is at its best and the
 		# guard down; a roll lets the string go.
@@ -416,7 +434,7 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 			hero.holding = false
 		if due == INF and _wants_potion():
 			await _drink()
-		elif due <= lead and due > lead - LEAD_SLACK and hero.can_dodge():
+		elif read >= 1.0 and due <= lead and due > lead - LEAD_SLACK and hero.can_dodge():
 			hero.dodge(to_foe)
 			if not flags.has("kill"):
 				break
@@ -434,6 +452,13 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 	GameState.hp_changed.disconnect(count)
 	report.note("fought", "%.1fs -%d%s" % [GameClock.played() - since, lost["hp"], " fell" if hero.dead else ""])
 	await h.get_tree().create_timer(0.4).timeout
+
+
+## How far the hero got as they fell, in the log: a balance pass reads it.
+func _say_left(pack: Array[Node]) -> void:
+	for foe: Variant in pack:
+		if is_instance_valid(foe):
+			print("[fight] %s left at %d%%" % [foe.fighter["id"], roundi(100.0 * float(foe.fighter["hp"]) / float(foe.fighter["maxHp"]))])
 
 
 ## One that stands down rather than falls (PIX-255) has its say: the run

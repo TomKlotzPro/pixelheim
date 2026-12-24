@@ -70,7 +70,7 @@ func test_a_ranged_skill_is_seen_crossing_the_gap() -> void:
 		var look := ItemIcons.skill_look(skill["name"])
 		if skill["reach"] == "ranged":
 			assert_true(look["fly"] != "" or look["hit"] in SKY, "%s flies to its foe or falls from the sky" % skill["name"])
-		elif skill["reach"] == "melee":
+		elif skill["reach"] in ["melee", "sweep"]:
 			assert_eq(look["fly"], "", "%s is a blow up close" % skill["name"])
 
 

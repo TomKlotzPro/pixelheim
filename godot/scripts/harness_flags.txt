@@ -21,6 +21,7 @@ touch |  | the phone's canvas: the screen's own shape, not letterboxed (PIX-162)
 --load | <file> | play that save (a PXH2 code or a v5 file, res://test/fixtures; or the PXH2. code itself, as play.py passes a player's, PIX-627) as a slot would load it, nothing written: where a save wakes (PIX-302)
 still |  | Reduce motion on, as a player can set it
 large |  | Large reading text on, as a player can set it (PIX-477: a card's words then run past it and page by a key)
+meeting |  | a named foe met for the first time makes its entrance (BossEntrance), as for a player; without it the fight begins at once; the report adds meeting=
 hints |  | the first-time hints on and none seen yet, as a new player has them (PIX-341)
 shadows |  | the night's shadows on (Options: Shadows), as a player can set them; off by default
 --role | <id> | a new hero of that role before the first map, its starting weapon in hand (PIX-379): warrior, mage, ranger, cleric, paladin, rogue or necromancer; the report adds hero=
@@ -146,6 +147,8 @@ slay |  | with fight: the foe felled outright, for what its death pays
 kill |  | with fight: swing until it drops (five minutes of play at most, PIX-379: a level-1 hero fells the Hollow King), or until it stands down
 pack |  | with fight: the foe's pack round it, Foes.PACK_SIZE of its kind all on the hunt; with kill, swings at the nearest until the whole pack is down (PIX-340)
 --roll | <seconds> | with fight and hurt: the hero closes in, swings and, each time a blow is told that would land on them, rolls that many seconds before it does (PIX-693); once and the run is over, or with kill till the foe or the hero falls
+alone |  | with fight: every other foe on the map gone first (a Vault guardian's room has a pack of its own)
+--reads | <share> | with --roll: only that share of the blows told on the hero is rolled, at an even beat (0.5: every other one), the rest taken as they come: a player who fights decently, not perfectly
 --drink | <key|pack> | with fight, kill and hurt: the hero drinks once under half their health (PIX-694), by the heal key or from the pack, opened and read a moment
 skilled |  | with fight and kill: the hero casts too, the strongest strike they can pay for that reaches, or a heal under half their health; the report adds casts=
 rollaway |  | with fight: after it the hero rolls twice away from the foe, as the first hint teaches, and the report adds foes= (PIX-493) | rollaway | 685

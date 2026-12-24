@@ -646,6 +646,26 @@ king-fought-staff | --map vault_5 --role cleric --level 20 fight hurt kill skill
 king-mended | --map vault_5 --role cleric --level 20 fight hurt kill skilled --foe hollow_king --wait 1 | map=town_inn casts=[1-9]\d* fought=.* fell | dungeon combat
 king-stood-still | --map vault_5 --level 20 fight hurt kill --foe hollow_king --wait 1 | map=town_inn fought=.* fell | dungeon combat
 king-guarded | --map vault_5 --level 20 --at 44,9 hurt --wait 6 --zoom play | map=vault_5 hp=1\d\d boss=hollow_king:idle:100% guards=3 | dungeon combat
+# Every named foe loses to a hero who reads its marks and beats one who stands
+# still (at its own level, alone: `alone`): an early one with a pack, one of
+# the Vault's; and half its blows read are enough to beat the first.
+greymaw-stood-still | --map overworld --at 88,59 --level 5 alone fight hurt kill --foe greymaw --wait 1 --fps 30 | map=town_inn fought=.* fell | combat field
+greymaw-read | --map overworld --at 88,59 --level 5 alone fight hurt kill --foe greymaw --roll 0.1 --wait 1 --fps 30 | map=overworld fell=1 bossbar=none | combat field
+greymaw-half-read | --map overworld --at 88,59 --level 5 alone fight hurt kill --foe greymaw --roll 0.1 --reads 0.5 --wait 1 --fps 30 | map=overworld fell=1 bossbar=none | combat field
+abbot-stood-still | --map vault_3 --level 18 alone fight hurt kill --foe bone_abbot --wait 1 --fps 30 | map=town_inn fought=.* fell | dungeon combat
+abbot-read | --map vault_3 --level 18 alone fight hurt kill --foe bone_abbot --roll 0.1 --wait 1 --fps 30 | map=vault_3 fell=1 bossbar=none | dungeon combat
+# A blow's shove leaves the hero on the floor they fight on: by a stair, it
+# sent them up it mid-fight.
+shove-stair | --map vault_2 --at 3,9 --level 20 fight hurt --foe orc --foe-distance 1 --wait 5 | map=vault_2 cell=\(3, 9\) hp=\d+ | dungeon combat
+# A named foe's entrance, the first time it is met: the world held under it,
+# over by itself in two seconds, passed with any key, and never seen again.
+entrance | --map seacave_grotto --at 23,12 meeting --zoom play --wait 1.7 | map=seacave_grotto paused=true boss=tidecaller:alert:100% bossbar=none meeting=tidecaller:on | dungeon combat
+entrance-over | --map seacave_grotto --at 23,12 meeting music --zoom play --wait 5 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller music=boss | dungeon combat
+entrance-passed | --map seacave_grotto --at 23,12 meeting --zoom play --keys wait,wait,wait,space --wait 0.2 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller | dungeon combat
+entrance-again | --map seacave_grotto --at 23,12 meeting --seen meet_tidecaller --zoom play --wait 1.7 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller | dungeon combat
+entrance-still | --map seacave_grotto --at 23,12 meeting still --zoom play --wait 1.7 | map=seacave_grotto paused=true meeting=tidecaller:on | dungeon combat
+# A second act raises the music to the last battle's.
+act-music | --map vault_5 --at 44,9 --level 20 fight music --foe hollow_king --foe-left 0.45 --wait 1 | map=vault_5 act=hollow_king:rain music=dragon | dungeon combat
 # The whole fight, some 90 s of it, run at 30 frames a second: at 60 a window on CI's
 # software rendering took 185 to over 300 s, past the watchdog.
 king-fought-well | --map vault_5 --level 20 fight hurt kill --foe hollow_king --roll 0.1 --wait 1 --fps 30 | map=vault_5 fell=1 bossbar=none craft=finishers:[1-9]\d*,counters:[1-9]\d*,slipped:[1-9]\d* | dungeon combat

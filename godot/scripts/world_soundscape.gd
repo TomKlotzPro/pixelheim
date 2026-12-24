@@ -79,14 +79,21 @@ func refresh() -> void:
 		if enemy.hunting and not enemy.dying:
 			world.foes.hunted_at = now
 			world.foes.hunted_by_boss = world.foes.hunted_by_boss or world.foes.fights_like_boss(enemy)
+			var brain := enemy.brain as EliteBrain
+			world.foes.boss_raised = world.foes.boss_raised or (brain != null and brain.acted)
 			# A boss on the hunt has its bar across the top (PIX-210).
 			if world.foes.fights_like_boss(enemy) and not world.hud.boss_bar.following():
 				world.hud.boss_bar.follow(enemy)
 	var fight := ""
 	if now - world.foes.hunted_at < Foes.COMBAT_LINGER_S:
-		fight = "boss" if world.foes.hunted_by_boss else "battle"
+		fight = "battle"
+		# A second act takes the last battle's track.
+		if world.foes.hunted_by_boss:
+			fight = "dragon" if world.foes.boss_raised else "boss"
 	else:
 		world.foes.hunted_by_boss = false
+	if not world.foes.hunted_by_boss:
+		world.foes.boss_raised = false
 	# A fallen boss's silence holds a moment before the place's music.
 	if now >= hushed_until and (Sound.track != "victory" or fight != ""):
 		Sound.play_track(Sound.track_for(world.map.id, fight, GameState.progression.prologue != Prologue.DONE))

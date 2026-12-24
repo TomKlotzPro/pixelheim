@@ -918,6 +918,15 @@ func field_maps() -> String:
 	return str(screen.painting.sheets.size()) if screen != null else ""
 
 
+func field_meeting() -> String:
+	var met: PackedStringArray = []
+	for entry in Hunts.all():
+		if GameState.has_seen(BossEntrance.seen_id(entry["id"])):
+			var on := world.get_children().any(func(node: Node) -> bool: return node is BossEntrance and (node as BossEntrance).enemy.named["id"] == entry["id"] and not node.is_queued_for_deletion())
+			met.append(String(entry["id"]) + (":on" if on else ""))
+	return ",".join(met) if flags.has("meeting") else ""
+
+
 func field_mist() -> String:
 	var air: Atmosphere = world.atmosphere
 	if air == null or air.mist <= 0.05 or air.mist_cells == 0:

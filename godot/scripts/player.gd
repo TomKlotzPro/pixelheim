@@ -861,8 +861,14 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 		afflict(infliction)
 	# Blackiron's whole set stands its ground (PIX-621): no shove.
 	if not HeroRules.passives(GameState.hero, GameState.pack)["noStagger"]:
+		var stood := global_position
 		velocity = (global_position - from).normalized() * 180
 		move_and_slide()
+		# Never onto a stair or a way out: it was taken, the hero sent off the
+		# floor mid-fight by a blow.
+		var shoved := Packs.cell_of(global_position)
+		if world.map != null and shoved != Packs.cell_of(stood) and world.map.portals.has(shoved):
+			global_position = stood
 	if hp == 0:
 		_die()
 		return

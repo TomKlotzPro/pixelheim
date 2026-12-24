@@ -1657,9 +1657,13 @@
       }
     },
     "skills": {
-      "about": "A damage skill's reach by its kind (each names its `reach`): the hero turns to the nearest foe it reaches (those ahead first) and strikes it. An area skill strikes every foe in its area: a melee one every foe its blow reaches, a burst every foe within its cells round the hero, a ranged one every foe within `around` cells of the foe it flies to. A step (Shadowstep, PIX-455) crosses to the far side of the foe it reaches, where that foe would stand by the hero (Reach.landing), and strikes it there.",
+      "about": "A damage skill's reach by its kind (each names its `reach`): the hero turns to the nearest foe it reaches (those ahead first) and strikes it. An area skill strikes every foe in its area: a sweep (Cleave, Divine Storm) every foe standing round the hero, the ring's waiting ones (packs.ring's `far`) too, a burst every foe within its cells round the hero, a ranged one every foe within `around` cells of the foe it flies to. A step (Shadowstep, PIX-455) crosses to the far side of the foe it reaches, where that foe would stand by the hero (Reach.landing), and strikes it there.",
       "melee": {
         "cells": 1.0,
+        "front": true
+      },
+      "sweep": {
+        "cells": 1.5,
         "front": true
       },
       "ranged": {
@@ -2232,7 +2236,7 @@
           "stat": "strength",
           "area": true,
           "unlockLevel": 1,
-          "reach": "melee"
+          "reach": "sweep"
         }
       },
       {
@@ -3657,7 +3661,7 @@
           "stat": "strength",
           "area": true,
           "unlockLevel": 1,
-          "reach": "melee"
+          "reach": "sweep"
         }
       },
       {
@@ -5294,6 +5298,37 @@
         1.3,
         1.4
       ],
+      "bites": false,
+      "also": [
+        {
+          "move": "cleave",
+          "every": 2.2,
+          "tell": 0.65,
+          "spent": 0.8,
+          "range": [
+            0,
+            1.2
+          ],
+          "length": 1.5,
+          "width": 2.0,
+          "power": 1.28,
+          "swings": true,
+          "sound": "wolf_attack"
+        },
+        {
+          "move": "lunge",
+          "every": 5.0,
+          "tell": 0.6,
+          "spent": 0.8,
+          "range": [
+            1.5,
+            4.5
+          ],
+          "length": 4.5,
+          "width": 1.4,
+          "power": 1.28
+        }
+      ],
       "move": {
         "move": "howl",
         "every": 9.0,
@@ -5304,8 +5339,15 @@
         ],
         "monsterId": "wolf",
         "says": "%s howls - the forest answers!",
-        "count": 2,
+        "count": 1,
         "max": 2
+      },
+      "entrance": {
+        "sound": "wolf_attack",
+        "does": [
+          "attack",
+          "attack"
+        ]
       },
       "act": {
         "roar": "Old Greymaw bristles from nose to tail - now it springs!",
@@ -5313,13 +5355,14 @@
         "move": {
           "move": "leap",
           "every": 7.0,
+          "spent": 1.0,
           "tell": 0.8,
           "range": [
             2.0,
             6.5
           ],
           "radius": 1.5,
-          "power": 0.9,
+          "power": 1.19,
           "sound": "wolf_attack"
         }
       },
@@ -5352,16 +5395,44 @@
         0.95,
         1.0
       ],
+      "bites": false,
+      "also": [
+        {
+          "move": "cleave",
+          "every": 2.2,
+          "tell": 0.7,
+          "spent": 0.8,
+          "range": [
+            0,
+            1.2
+          ],
+          "length": 1.5,
+          "width": 1.8,
+          "power": 0.94,
+          "swings": true,
+          "sound": "skeleton_attack"
+        },
+        {
+          "move": "guard",
+          "every": 5.0,
+          "seconds": 1.2,
+          "range": [
+            0,
+            3.0
+          ]
+        }
+      ],
       "move": {
         "move": "grasp",
         "every": 6.0,
+        "spent": 1.0,
         "tell": 0.85,
         "range": [
           0,
           6.0
         ],
         "radius": 1.3,
-        "power": 0.8,
+        "power": 0.77,
         "inflicts": {
           "kind": "stun",
           "chance": 1.0,
@@ -5369,12 +5440,20 @@
           "power": 0
         }
       },
+      "entrance": {
+        "sound": "skeleton_attack",
+        "does": [
+          "windup",
+          "glow"
+        ]
+      },
       "act": {
         "roar": "The Drowned Knight draws his rusted sword - the bog rises with him!",
         "hint": "At half health he draws his sword and sweeps it wide.",
         "move": {
           "move": "cleave",
           "every": 7.0,
+          "spent": 1.0,
           "tell": 0.8,
           "range": [
             0,
@@ -5382,7 +5461,7 @@
           ],
           "length": 1.75,
           "width": 3.4,
-          "power": 0.8,
+          "power": 0.77,
           "sound": "knight_attack"
         }
       },
@@ -5415,9 +5494,28 @@
         0.75,
         0.5
       ],
+      "bites": false,
+      "also": [
+        {
+          "move": "cleave",
+          "every": 2.2,
+          "tell": 0.65,
+          "spent": 0.8,
+          "range": [
+            0,
+            1.2
+          ],
+          "length": 1.6,
+          "width": 2.6,
+          "power": 1.3,
+          "swings": true,
+          "sound": "drake_attack"
+        }
+      ],
       "move": {
         "move": "firefan",
         "every": 5.0,
+        "spent": 1.0,
         "tell": 0.55,
         "range": [
           0.0,
@@ -5426,7 +5524,15 @@
         "count": 3,
         "spread": 0.32,
         "speed": 120,
-        "power": 0.9
+        "power": 1.2
+      },
+      "entrance": {
+        "sound": "drake_attack",
+        "does": [
+          "hop",
+          "attack",
+          "glow"
+        ]
       },
       "act": {
         "roar": "Cinderjaw beats its wings - the hollow rains fire!",
@@ -5434,6 +5540,7 @@
         "move": {
           "move": "rain",
           "every": 12.0,
+          "spent": 1.0,
           "tell": 1.1,
           "range": [
             0,
@@ -5442,7 +5549,7 @@
           "count": 4,
           "radius": 1.2,
           "spread": 3.0,
-          "power": 0.2,
+          "power": 0.25,
           "inflicts": null,
           "sound": "dragon_embers"
         }
@@ -5476,16 +5583,43 @@
         1.0,
         0.6
       ],
+      "bites": false,
+      "also": [
+        {
+          "move": "cleave",
+          "every": 2.5,
+          "tell": 0.8,
+          "spent": 1.0,
+          "range": [
+            0,
+            1.2
+          ],
+          "length": 1.7,
+          "width": 3.0,
+          "power": 1.14,
+          "swings": true,
+          "sound": "troll_attack"
+        }
+      ],
       "move": {
         "move": "boulder",
         "every": 5.5,
+        "spent": 1.0,
         "tell": 1.0,
         "range": [
           1.5,
           7.0
         ],
         "radius": 1.7,
-        "power": 1.6
+        "power": 1.51
+      },
+      "entrance": {
+        "sound": "troll_attack",
+        "does": [
+          "windup",
+          "attack",
+          "shake"
+        ]
       },
       "act": {
         "roar": "Mossback stands up straight - the whole glade shakes!",
@@ -5493,13 +5627,14 @@
         "move": {
           "move": "stamp",
           "every": 7.5,
+          "spent": 1.0,
           "tell": 0.9,
           "range": [
             0,
             2.5
           ],
           "radius": 2.6,
-          "power": 0.9,
+          "power": 0.86,
           "sound": "troll_attack"
         }
       },
@@ -5532,16 +5667,43 @@
         1.15,
         0.55
       ],
+      "bites": false,
+      "also": [
+        {
+          "move": "cleave",
+          "every": 2.1,
+          "tell": 0.65,
+          "spent": 0.8,
+          "range": [
+            0,
+            1.2
+          ],
+          "length": 1.6,
+          "width": 2.2,
+          "power": 1.3,
+          "swings": true,
+          "sound": "mimic_attack"
+        }
+      ],
       "move": {
         "move": "leap",
         "every": 5.0,
+        "spent": 1.0,
         "tell": 0.8,
         "range": [
           2.0,
           6.5
         ],
         "radius": 1.6,
-        "power": 1.4
+        "power": 1.85
+      },
+      "entrance": {
+        "sound": "mimic_attack",
+        "does": [
+          "hop",
+          "hop",
+          "attack"
+        ]
       },
       "act": {
         "roar": "Grandmother Gulp yawns - and her tongue keeps coming!",
@@ -5549,6 +5711,7 @@
         "move": {
           "move": "cleave",
           "every": 6.0,
+          "spent": 1.0,
           "tell": 0.75,
           "range": [
             1.5,
@@ -5556,7 +5719,7 @@
           ],
           "length": 6.0,
           "width": 1.2,
-          "power": 1.1,
+          "power": 1.45,
           "sound": "mimic_attack"
         }
       },
@@ -5591,6 +5754,23 @@
         1.0,
         1.1
       ],
+      "bites": false,
+      "also": [
+        {
+          "move": "stamp",
+          "every": 2.4,
+          "tell": 0.75,
+          "spent": 0.9,
+          "range": [
+            0,
+            1.7999999999999998
+          ],
+          "radius": 1.9,
+          "power": 1.65,
+          "swings": true,
+          "sound": "slime_attack"
+        }
+      ],
       "move": {
         "move": "howl",
         "every": 8.0,
@@ -5604,11 +5784,20 @@
         "count": 2,
         "max": 3
       },
+      "entrance": {
+        "sound": "slime_attack",
+        "does": [
+          "unfold",
+          "hop",
+          "shake"
+        ]
+      },
       "act": {
         "roar": "The Tidecaller swells - the tide floods the grotto!",
         "move": {
           "move": "rain",
           "every": 7.0,
+          "spent": 1.0,
           "tell": 1.0,
           "range": [
             0,
@@ -5617,7 +5806,7 @@
           "count": 5,
           "radius": 1.0,
           "spread": 3.0,
-          "power": 0.6,
+          "power": 1.0,
           "sound": "slime_attack"
         }
       },
@@ -5649,22 +5838,50 @@
         0.72,
         0.82
       ],
+      "bites": false,
+      "also": [
+        {
+          "move": "stamp",
+          "every": 2.4,
+          "tell": 0.75,
+          "spent": 0.9,
+          "range": [
+            0,
+            1.7999999999999998
+          ],
+          "radius": 1.9,
+          "power": 0.75,
+          "swings": true,
+          "sound": "golem_attack"
+        }
+      ],
       "move": {
         "move": "boulder",
         "every": 5.0,
+        "spent": 1.0,
         "tell": 0.9,
         "range": [
           1.5,
           7.0
         ],
         "radius": 1.6,
-        "power": 1.5
+        "power": 1.14
+      },
+      "entrance": {
+        "sound": "golem_attack",
+        "does": [
+          "unfold",
+          "windup",
+          "attack",
+          "shake"
+        ]
       },
       "act": {
         "roar": "The Seam Warden strikes the pillars - the roof is coming down!",
         "move": {
           "move": "rain",
           "every": 6.5,
+          "spent": 1.0,
           "tell": 1.1,
           "range": [
             0,
@@ -5673,7 +5890,7 @@
           "count": 3,
           "radius": 1.5,
           "spread": 2.5,
-          "power": 1.1,
+          "power": 0.83,
           "sound": "rumble"
         }
       },
@@ -5705,22 +5922,58 @@
         0.95,
         1.15
       ],
+      "bites": false,
+      "also": [
+        {
+          "move": "cleave",
+          "every": 2.1,
+          "tell": 0.65,
+          "spent": 0.8,
+          "range": [
+            0,
+            1.2
+          ],
+          "length": 1.5,
+          "width": 2.8,
+          "power": 1.49,
+          "swings": true,
+          "sound": "knight_attack"
+        },
+        {
+          "move": "guard",
+          "every": 5.0,
+          "seconds": 1.2,
+          "range": [
+            0,
+            3.0
+          ]
+        }
+      ],
       "move": {
         "move": "leap",
         "every": 5.5,
+        "spent": 1.0,
         "tell": 0.85,
         "range": [
           2.0,
           6.5
         ],
         "radius": 1.5,
-        "power": 1.3
+        "power": 1.9
+      },
+      "entrance": {
+        "sound": "knight_attack",
+        "does": [
+          "windup",
+          "attack"
+        ]
       },
       "act": {
         "roar": "The Hollow Captain raises Oskar's shield - \"Hold the line!\"",
         "move": {
           "move": "lunge",
           "every": 6.0,
+          "spent": 1.0,
           "tell": 0.6,
           "range": [
             1.5,
@@ -5728,7 +5981,7 @@
           ],
           "length": 6.0,
           "width": 1.6,
-          "power": 0.8,
+          "power": 1.18,
           "sound": "knight_attack"
         }
       },
@@ -5771,9 +6024,26 @@
         0.97,
         1.1
       ],
+      "bites": false,
+      "also": [
+        {
+          "move": "stamp",
+          "every": 1.7,
+          "tell": 0.75,
+          "spent": 0.9,
+          "range": [
+            0,
+            1.9
+          ],
+          "radius": 2.0,
+          "power": 1.44,
+          "swings": true,
+          "sound": "drake_attack"
+        }
+      ],
       "move": {
         "move": "firefan",
-        "every": 5.0,
+        "every": 6.5,
         "tell": 0.55,
         "range": [
           0.0,
@@ -5782,11 +6052,18 @@
         "count": 3,
         "spread": 0.32,
         "speed": 110,
-        "power": 0.9,
+        "power": 1.0,
         "tint": [
           0.45,
           0.8,
           1.6
+        ]
+      },
+      "entrance": {
+        "sound": "drake_attack",
+        "does": [
+          "turn",
+          "attack"
         ]
       },
       "act": {
@@ -5794,6 +6071,7 @@
         "move": {
           "move": "cleave",
           "every": 7.5,
+          "spent": 1.0,
           "tell": 0.9,
           "range": [
             0,
@@ -5801,7 +6079,7 @@
           ],
           "length": 7.0,
           "width": 2.2,
-          "power": 0.9,
+          "power": 1.11,
           "sound": "cast_ice"
         }
       },
@@ -5834,9 +6112,27 @@
         0.55,
         1.2
       ],
+      "bites": false,
+      "also": [
+        {
+          "move": "stamp",
+          "every": 2.2,
+          "tell": 0.7,
+          "spent": 0.8,
+          "range": [
+            0,
+            1.7999999999999998
+          ],
+          "radius": 1.9,
+          "power": 1.47,
+          "swings": true,
+          "sound": "ghost_attack"
+        }
+      ],
       "move": {
         "move": "trail",
         "every": 6.0,
+        "spent": 1.0,
         "tell": 0.7,
         "step": 0.12,
         "range": [
@@ -5846,21 +6142,30 @@
         "count": 5,
         "gap": 1.6,
         "radius": 0.8,
-        "power": 1.0,
+        "power": 1.47,
         "sound": "cast_dark"
+      },
+      "entrance": {
+        "sound": "ghost_attack",
+        "does": [
+          "fade",
+          "windup",
+          "attack"
+        ]
       },
       "act": {
         "roar": "Grimshade swells to fill the room - the shadows reach for you!",
         "move": {
           "move": "grasp",
           "every": 6.0,
+          "spent": 1.0,
           "tell": 0.85,
           "range": [
             0,
             6.0
           ],
           "radius": 1.4,
-          "power": 0.9,
+          "power": 1.37,
           "inflicts": {
             "kind": "stun",
             "chance": 1.0,
@@ -5900,17 +6205,52 @@
         0.8,
         1.0
       ],
+      "bites": false,
+      "also": [
+        {
+          "move": "cleave",
+          "every": 2.1,
+          "tell": 0.7,
+          "spent": 0.8,
+          "range": [
+            0,
+            1.2
+          ],
+          "length": 1.5,
+          "width": 3.0,
+          "power": 1.03,
+          "swings": true,
+          "sound": "skeleton_attack"
+        },
+        {
+          "move": "guard",
+          "every": 5.0,
+          "seconds": 1.2,
+          "range": [
+            0,
+            3.0
+          ]
+        }
+      ],
       "move": {
         "move": "ring",
         "every": 7.0,
+        "spent": 1.0,
         "tell": 1.0,
         "range": [
           2.0,
           5.0
         ],
         "radius": 1.0,
-        "power": 1.1,
+        "power": 1.17,
         "sound": "bell_ring"
+      },
+      "entrance": {
+        "sound": "bell_ring",
+        "does": [
+          "windup",
+          "shake"
+        ]
       },
       "act": {
         "roar": "The Bone Abbot lifts its staff - the tombs give up their dead!",
@@ -5959,30 +6299,58 @@
         0.9,
         1.15
       ],
+      "bites": false,
+      "also": [
+        {
+          "move": "cleave",
+          "every": 2.0,
+          "tell": 0.65,
+          "spent": 0.8,
+          "range": [
+            0,
+            1.2
+          ],
+          "length": 1.6,
+          "width": 2.6,
+          "power": 1.26,
+          "swings": true,
+          "sound": "wendigo_attack"
+        }
+      ],
       "move": {
         "move": "drain",
         "every": 6.5,
+        "spent": 1.0,
         "tell": 0.85,
         "range": [
           0,
           6.5
         ],
         "radius": 1.5,
-        "power": 0.8,
+        "power": 1.03,
         "sound": "cast_vampiric"
+      },
+      "entrance": {
+        "sound": "wendigo_attack",
+        "does": [
+          "unfold",
+          "turn",
+          "attack"
+        ]
       },
       "act": {
         "roar": "Hollowmother drops to all fours - she'll run you down!",
         "move": {
           "move": "leap",
           "every": 5.0,
+          "spent": 1.0,
           "tell": 0.8,
           "range": [
             2.0,
             6.5
           ],
           "radius": 1.7,
-          "power": 1.5,
+          "power": 1.89,
           "sound": "wendigo_attack"
         }
       },
@@ -6016,9 +6384,27 @@
         0.9,
         0.7
       ],
+      "bites": false,
+      "also": [
+        {
+          "move": "stamp",
+          "every": 2.2,
+          "tell": 0.7,
+          "spent": 0.9,
+          "range": [
+            0,
+            1.9
+          ],
+          "radius": 2.0,
+          "power": 1.65,
+          "swings": true,
+          "sound": "demon_attack"
+        }
+      ],
       "move": {
         "move": "cross",
         "every": 7.5,
+        "spent": 1.0,
         "tell": 0.8,
         "range": [
           0,
@@ -6027,14 +6413,23 @@
         "count": 4,
         "length": 7.0,
         "width": 1.4,
-        "power": 0.6,
+        "power": 0.95,
         "sound": "cast_fire"
+      },
+      "entrance": {
+        "sound": "demon_attack",
+        "does": [
+          "glow",
+          "shake",
+          "attack"
+        ]
       },
       "act": {
         "roar": "Ironheart's furnace glows white - it spits fire!",
         "move": {
           "move": "firefan",
           "every": 7.0,
+          "spent": 1.0,
           "tell": 0.55,
           "range": [
             0.0,
@@ -6043,7 +6438,7 @@
           "count": 4,
           "spread": 0.3,
           "speed": 130,
-          "power": 0.6,
+          "power": 0.95,
           "sound": "demon_attack"
         }
       },
@@ -6092,7 +6487,7 @@
           ],
           "length": 1.5,
           "width": 3.0,
-          "power": 3.8,
+          "power": 1.34,
           "swings": true,
           "sound": "knight_attack"
         }
@@ -6108,8 +6503,16 @@
           7.0
         ],
         "size": 5,
-        "power": 3.4,
+        "power": 1.18,
         "sound": "strike"
+      },
+      "entrance": {
+        "sound": "rumble",
+        "does": [
+          "unfold",
+          "shake",
+          "windup"
+        ]
       },
       "act": {
         "roar": "The Hollow King flings his hoard - it's raining gold!",
@@ -6125,7 +6528,7 @@
           "radius": 0.9,
           "spread": 3.0,
           "spent": 1.4,
-          "power": 2.8,
+          "power": 0.99,
           "sound": "rumble",
           "lands": "coin_gain"
         }
