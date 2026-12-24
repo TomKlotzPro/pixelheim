@@ -1,0 +1,3 @@
+# The landmarks' report field: `field | says`, as the core's
+# (scripts/harness_report.txt), which it joins after its head, by name.
+landmarks | in the open country: how many of each landmark stand on the map (Landmarks.PLACES), and how many cells they block together: birches 2 oak 2 pond 2 blocks 61

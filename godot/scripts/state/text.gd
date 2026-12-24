@@ -148,6 +148,7 @@ static func forget() -> void:
 	Gates._doc = {}
 	Post._doc = {}
 	WaysideMoments._doc = {}
+	Company._doc = {}
 	Bestiary._found = {}
 	Bestiary._found_at_night = {}
 	generation += 1

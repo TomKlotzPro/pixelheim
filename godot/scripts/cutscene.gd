@@ -575,9 +575,12 @@ func _alive() -> void:
 			modes[node.get_instance_id()] = node.process_mode
 		node.process_mode = Node.PROCESS_MODE_ALWAYS
 	# But not the hero, nor a foe of the hero's own map (PIX-577: a scene on
-	# the map they stand on): held as the pause holds them, the foes unseen.
+	# the map they stand on): held as the pause holds them, the foes unseen,
+	# and so is whoever walks with the hero.
 	var held: Array[Node] = get_tree().get_nodes_in_group("mobs")
 	held.append(world.player)
+	if world.companion != null:
+		held.append(world.companion)
 	for node: Node in held:
 		if node.is_queued_for_deletion():
 			continue

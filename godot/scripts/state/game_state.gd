@@ -29,6 +29,9 @@ signal noted(lines: Array)
 signal settlers_changed
 ## The hero was made whole (inn, healer): the live body refills too.
 signal healed
+## Made whole by a rest or a healer (make_whole) and by nothing less: whoever
+## walks with them is whole too (`healed` tells of every potion and spell).
+signal rested
 ## A monster fell (quest bounties hook here, PIX-125).
 signal monster_slain(monster_id: String)
 ## The hero's HP changed (hits, rests, level-ups).
@@ -606,6 +609,7 @@ func make_whole() -> void:
 	hero.mp = hero.stats.get("maxMp", hero.mp)
 	mark_dirty()
 	healed.emit()
+	rested.emit()
 	hp_changed.emit(hero.hp, int(hero.stats["maxHp"]))
 
 

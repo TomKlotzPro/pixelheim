@@ -1,14 +1,13 @@
 class_name OpenGround
 ## areas: town travel field
-## The Medieval Age's greens and snow laid as patches over Shade's grass
-## (PIX-305), so a meadow's hollows and the snow's drifts have edges of their
-## own, tufted the way the pack's sample maps lay them; the ground's shader
-## (shaders/open_ground.gdshaderinc) tones the grass in slow patches, these
-## included, and they stand where it is lush (the pack's third green in the
-## meadows) or where a drift's blue shadow lies (its snow). Pure: MapView
-## lays what `plan` picks, on the cells, from the paid pack, on the maps of the
-## Reach's plane (KeptGround: in Pixelheim's yards and gardens, a few cells
-## across, a patch read as a rug laid on the lawn).
+## The Medieval Age's snow laid as patches over the snowfields (PIX-305), so
+## the drifts have edges of their own, tufted the way the pack's sample maps
+## lay them; the ground's shader (shaders/open_ground.gdshaderinc) tones the
+## snow in slow patches, these included, and they stand where a drift's blue
+## shadow lies. The meadows had the pack's third green laid the same way,
+## stamped blocks that read as rugs: their shapes are the shader's own now
+## (Meadow). Pure: MapView lays what `plan` picks, on the cells, from the paid
+## pack, on the maps of the Reach's plane (KeptGround).
 
 ## The patches' noise, as the shader reads it (patch_noise there): two
 ## octaves of value noise over the plane, broad swells and the clumps along
@@ -20,11 +19,10 @@ const CLUMPS_TURN := Vector2(0.4535961, 0.8912074)
 const CLUMPS_AT := Vector2(31.7, 31.7)
 ## Tile -> where a patch lies (the noise above `above` at the cell's middle)
 ## and its block on the Medieval Age sheet: four columns of fill, then its
-## edges and corners (EDGES). The shader's lush greens and its drifts'
-## shadows begin at 0.58: the pack's third green stands in the one, its snow
-## in the other, a big patch where the swells are deepest, never a speck.
+## edges and corners (EDGES). The shader's drifts' shadows begin at 0.58: the
+## pack's snow stands in them, a big patch where the swells are deepest, never
+## a speck.
 const PATCHES := {
-	"grass": {"above": 0.64, "block": Vector2i(0, 8)},
 	"snow": {"above": 0.7, "block": Vector2i(0, 20)},
 }
 ## Regions whose ground takes no patch: the mire's grass is the mire's own

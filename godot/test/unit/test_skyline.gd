@@ -151,6 +151,16 @@ func test_it_grows_as_the_town_is_rebuilt() -> void:
 	assert_has(city["objects"].values(), Skyline.WELL, "the fountain on the square")
 
 
+## The canopy's shade lies on every cell of wood (Woods.shade_rows): on five
+## with no tree of their own it was a dark stain on the village's lawn.
+func test_a_tree_stands_on_each_of_its_woods_cells() -> void:
+	for age in Town.MAX_TIER + 1:
+		var village := _village(age)
+		assert_gt(_count_of(village["ground"], "forest"), 0, "age %d has its woods" % age)
+		var bare: Array = village["ground"].keys().filter(func(cell: Vector2i) -> bool: return village["ground"][cell] == "forest" and not village["growth"].has(cell))
+		assert_eq(bare, [], "age %d: no shade under no tree" % age)
+
+
 func test_the_block_is_only_drawn() -> void:
 	var grid := MapData.load_by_id("overworld").grid
 	var before := grid.duplicate()

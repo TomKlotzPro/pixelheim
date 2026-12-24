@@ -1,0 +1,11 @@
+# The open country's landmarks (PIX-361: a feature's flows, read after
+# tools/flows.txt as its own, scripts/features/landmarks/), a line each as
+# in flows.txt.
+# Every landmark placed on the Reach stands, with the Post's waystations all
+# built among them too: none on the ground a station takes.
+landmarks-reach | --map overworld --at 45,40 | map=overworld landmarks=birches 2 boulders 2 copse 2 croft 2 felled 2 lupins 1 oak 2 pond 2 poppies 1 stones 1 well 1 blocks 98 | travel field
+landmarks-stations | --map overworld --routes saltmere:6,blackiron:6,greyhold:6 --built waystation_saltmere,waystation_blackiron,waystation_greyhold --at 45,40 | map=overworld landmarks=birches 2 boulders 2 copse 2 croft 2 felled 2 lupins 1 oak 2 pond 2 poppies 1 stones 1 well 1 blocks 98 | travel field
+# The pond's bank stops the hero; the birches are walked through, as a
+# wood's trees are.
+landmarks-pond | --map overworld --at 81,49 --walk r,r,r,r | map=overworld cell=\(83, 49\) | travel field
+landmarks-birches | --map overworld --at 82,53 --walk l,l,l | map=overworld cell=\(7[789], 53\) | travel field

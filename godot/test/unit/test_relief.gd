@@ -257,7 +257,14 @@ func test_the_forms_match_the_shader() -> void:
 	assert_lt(asks, dungeon.find("#include \"res://shaders/relief.gdshaderinc\""), "set before the include")
 
 
+## A round light's height keeps its reach in what lies past the point, too
+## little to turn its light, and the open land's shader rings it by that
+## (Lights.reach, region_tint's LIGHT_RINGS).
 func test_the_lights_stand_over_the_art() -> void:
 	var light := Lights.make(Vector2.ZERO, 64.0, Lights.LAMP, 1.0)
-	assert_eq(light.height, Lights.RELIEF_HEIGHT)
+	assert_almost_eq(light.height, Lights.RELIEF_HEIGHT, 0.2)
+	assert_almost_eq((light.height - Lights.RELIEF_HEIGHT) * Lights.REACH_PACK, 64.0, 0.01, "its reach")
 	light.free()
+	var ground := FileAccess.get_file_as_string("res://shaders/region_tint.gdshader")
+	assert_string_contains(ground, "LIGHT_HEIGHT = %.1f;" % Lights.RELIEF_HEIGHT)
+	assert_string_contains(ground, "LIGHT_PACK = %.1f;" % Lights.REACH_PACK)

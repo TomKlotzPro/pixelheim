@@ -34,7 +34,12 @@ func folk_of(data: MapData) -> Array:
 	var day := Gathering.day_of(GameState.world.steps)
 	var folk := on(data.id, GameState.progression, GameState.settlement, GameState.post, GameState.holdings.festival_on(), day)
 	# Someone out from the village to see a healed lamp (PIX-324).
-	folk.append_array(Lamps.visitors(Lamps.now(data.id), day))
+	var out_to_see := Lamps.visitors(Lamps.now(data.id), day)
+	if Company.walks_on(data.id, GameState.progression):
+		# Not Bram by a lamp while he walks behind the hero.
+		var him: String = Npcs.by_id(String(Company.data()["npc"]), [])["name"]
+		out_to_see = out_to_see.filter(func(who: Dictionary) -> bool: return who["name"] != him)
+	folk.append_array(out_to_see)
 	# Someone by the road today (PIX-625), away from home while they wait.
 	return WaysideMoments.placed(folk, data.id, WaysideMoments.today())
 

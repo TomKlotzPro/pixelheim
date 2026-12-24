@@ -71,6 +71,8 @@ var _place_regions := false
 ## The boss slayer's edge while it lasts (PIX-232): a small plate at the top
 ## left, its time running down.
 var edge_plate: PanelContainer
+## The companion's name and health while he walks with the hero.
+var companion_plate: CompanionPlate
 ## Where the hero is headed (Bearing, PIX-239): the Next line, the
 ## map's goal and the arrow at the view's edge read it; looked at again
 ## twice a second.
@@ -614,6 +616,22 @@ func update_edge() -> void:
 	edge_plate.reset_size()
 	# Under the Next line's place, whether it shows or not.
 	edge_plate.position = Vector2(HudDock.EDGE.x, objective_box.get_rect().end.y + LINE_GAP)
+
+
+## The companion's name and health, over the hero's own bars; gone with him.
+func update_companion() -> void:
+	if world.companion == null or root == null:
+		if companion_plate != null:
+			companion_plate.free()
+			companion_plate = null
+			dock.company.hide()
+			dock.plate.reset_size()
+		return
+	if companion_plate == null:
+		companion_plate = CompanionPlate.new()
+		dock.company.add_child(companion_plate)
+		dock.company.show()
+	companion_plate.show_of(world.companion)
 
 
 ## The boards on the square, explained the first time the hero walks up.
