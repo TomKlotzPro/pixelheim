@@ -26,18 +26,21 @@ uniform vec2 drift = vec2(7.0, 2.5);
 // noise's level where its rim begins and where the shadow does.
 uniform vec3 shade = vec3(0.8, 0.88, 0.99);
 uniform float depth = 1.0;
-uniform float rim_from = 0.61;
-uniform float full_from = 0.635;
+uniform float rim_from = 0.6;
+uniform float full_from = 0.625;
 const float RAGS = 150.0;
 const float RAGGED = 0.07;
+// How far under its shapes' level the masses they lie in may fall.
+const float ALOFT = 0.02;
 
 void fragment() {
 	// The drift in whole pixels: the shadow steps over the art, its edge
 	// never crawling between two pixels of it.
 	vec2 px = floor(view_origin + UV * view_size) - floor(drift * world_time);
-	// The noise's broad shapes, its small ones only to break their edge: read
-	// whole they left crumbs of shadow no cloud throws.
-	float cover = textureLod(clouds, px / scale, 3.0).r + (textureLod(clouds, px / RAGS, 0.0).r - 0.5) * RAGGED;
+	// The noise's broad shapes, where a mass of them lies, its small ones only
+	// to break their edge: a crumb no cloud throws read as a stain on a road.
+	float rags = (textureLod(clouds, px / RAGS, 0.0).r - 0.5) * RAGGED;
+	float cover = min(textureLod(clouds, px / scale, 3.0).r + rags, textureLod(clouds, px / scale, 4.5).r + ALOFT + rags * 0.4);
 	float shadow = cover > full_from ? 1.0 : (cover > rim_from ? 0.5 : 0.0);
 	COLOR = vec4(to_canvas(mix(vec3(1.0), sky_shade(shade), shadow * depth)), 1.0);
 }

@@ -207,10 +207,12 @@ vec3 moonlit(vec3 foam) {
 // LightRig.night) it gives up this much of its own colour for the moon's, the
 // short grass and the trails paler and the deep darker (MOON_DEPTH). A green
 // darkened by any tone of night stayed a grey green, and the land's shapes
-// went flat. A road's dirt gives up less: a pale ribbon, not a stream.
+// went flat. A road's dirt gives up less: a pale ribbon, not a stream; and
+// the marsh this much of either's, its murk still green (the ash gives none).
 const vec3 MOONLIT = vec3(0.66, 1.03, 1.22);
 const float MOONLIT_SHARE = 0.55;
 const float MOONLIT_DIRT = 0.38;
+const float MOONLIT_FEN = 0.5;
 const float MOON_DEPTH = 1.1;
 // Shade's river between his planks.
 const vec3 PLANK_GAP = vec3(0.039, 0.565, 0.627);
@@ -649,7 +651,7 @@ void fragment() {
 		float pale = dot(base.rgb, vec3(0.299, 0.587, 0.114));
 		vec3 moonlit = pale * (1.0 + MOON_DEPTH * (pale - 0.5)) * MOONLIT;
 		moonlight = to_canvas(base.rgb);
-		base.rgb = mix(base.rgb, moonlit, (is_dirt(base.rgb) ? MOONLIT_DIRT : MOONLIT_SHARE) * world_tone.w);
+		base.rgb = mix(base.rgb, moonlit, (is_dirt(base.rgb) ? MOONLIT_DIRT : MOONLIT_SHARE) * (kind == KIND_MIRE ? MOONLIT_FEN : 1.0) * world_tone.w);
 		moonlight = to_canvas(base.rgb) - moonlight;
 	}
 	COLOR = vec4(to_canvas(base.rgb), base.a);
