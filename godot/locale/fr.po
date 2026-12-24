@@ -12561,11 +12561,12 @@ msgid "Behind the Hollow King's throne the bars on the old kings' own stair swin
 msgstr "Derrière le trône du Roi Creux, la grille de l'escalier des anciens rois s'ouvre : un chemin tout droit vers le haut, par la porte sous le sommet, jusqu'à l'air de la montagne."
 
 #: assets/data/depths.json
-msgid "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK.\""
-msgstr "Fafnyr, tout là-haut : « Il lui en manque toujours cinq, à celui-là. Éloignez-le de son or, et REMETTEZ-les. »"
-
 msgid "Duty roster. First watch: Ida. Second: Oswin. Dawn: Rolf, if somebody wakes him."
 msgstr "Tour de garde. D'abord Ida. Ensuite Oswin. À l'aube, Rolf, si on le réveille."
+
+#: assets/data/depths.json
+msgid "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK.\""
+msgstr "Fafnyr, tout là-haut : « Il lui en manque toujours cinq, à celui-là. Éloignez-le de son or, et REMETTEZ-les. »"
 
 #: assets/data/depths.json
 msgid "Fafnyr, far above: \"More hoard under the hoard. That's the thing about hoards. They go all the way down.\""
@@ -12588,6 +12589,10 @@ msgid "Fafnyr, far above: \"Tombs. Crowns have corners. Noses have corners. King
 msgstr "Fafnyr, tout là-haut : « Des tombeaux. Les couronnes ont des coins. Les nez ont des coins. Un roi, c'est surtout des coins. »"
 
 #: assets/data/depths.json
+msgid "Five more minutes..."
+msgstr "Encore cinq minutes…"
+
+#: assets/data/depths.json
 msgid "Five!"
 msgstr "Cinq !"
 
@@ -12599,9 +12604,6 @@ msgstr "Quatre…"
 msgid "Four?!"
 msgstr "Quatre ?!"
 
-msgid "Five more minutes..."
-msgstr "Encore cinq minutes…"
-
 #: assets/data/depths.json
 msgid "Greyhold's garrison, laid in rows under their own stone knights. Someone used to leave candles here. Nobody has for a long time."
 msgstr "La garnison de Greyhold, couchée en rangées sous ses propres chevaliers de pierre. Quelqu'un laissait des bougies ici, autrefois. Plus personne, depuis longtemps."
@@ -12610,6 +12612,7 @@ msgstr "La garnison de Greyhold, couchée en rangées sous ses propres chevalier
 msgid "Hands OFF my pile!"
 msgstr "Pas TOUCHE à mon tas !"
 
+#: assets/data/depths.json
 msgid "I've only just sat down!"
 msgstr "Je viens à peine de m'asseoir !"
 
@@ -12630,6 +12633,10 @@ msgid "None?!"
 msgstr "Zéro ?!"
 
 #: assets/data/depths.json
+msgid "Not my watch, dear."
+msgstr "Ce n'est pas mon tour, trésor."
+
+#: assets/data/depths.json
 msgid "One."
 msgstr "Un."
 
@@ -12638,19 +12645,16 @@ msgid "One?!"
 msgstr "Un ?!"
 
 #: assets/data/depths.json
-msgid "Put that BACK!"
-msgstr "REMETTEZ ça !"
-
-msgid "Not my watch, dear."
-msgstr "Ce n'est pas mon tour, trésor."
-
-#: assets/data/depths.json
 msgid "Oswin's bell"
 msgstr "La cloche d'Oswin"
 
 #: assets/data/depths.json
 msgid "Oswin, here!"
 msgstr "Oswin, présent !"
+
+#: assets/data/depths.json
+msgid "Put that BACK!"
+msgstr "REMETTEZ ça !"
 
 #: assets/data/depths.json
 msgid "Rails buckled under a fall of rock, and a lever somebody pulled far too hard. From the rubble, a very small voice is shouting."

@@ -1021,6 +1021,10 @@ msgid "Greyhold Warden"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Greyhold's dawn watch, never late because never up. It sleeps right through the first blow."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Greyhold's old pattern, made for a garrison that isn't there any more. Still sharp."
 msgstr ""
 
@@ -1610,6 +1614,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Rogue"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Rolf's Nightcap"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -12545,7 +12553,15 @@ msgid "A door of black iron in the rock under the summit, warm to the touch. Som
 msgstr ""
 
 #: assets/data/depths.json
+msgid "All present. The bars go up, fifty years late."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Behind the Hollow King's throne the bars on the old kings' own stair swing open: a straight way up, out of the door under the summit and into the mountain air."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Duty roster. First watch: Ida. Second: Oswin. Dawn: Rolf, if somebody wakes him."
 msgstr ""
 
 #: assets/data/depths.json
@@ -12573,6 +12589,10 @@ msgid "Fafnyr, far above: \"Tombs. Crowns have corners. Noses have corners. King
 msgstr ""
 
 #: assets/data/depths.json
+msgid "Five more minutes..."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Five!"
 msgstr ""
 
@@ -12593,11 +12613,27 @@ msgid "Hands OFF my pile!"
 msgstr ""
 
 #: assets/data/depths.json
+msgid "I've only just sat down!"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Ida's bell"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Ida, here!"
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Kings in stone, row on row, each with a hand held out for something that isn't there any more."
 msgstr ""
 
 #: assets/data/depths.json
 msgid "None?!"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Not my watch, dear."
 msgstr ""
 
 #: assets/data/depths.json
@@ -12609,11 +12645,31 @@ msgid "One?!"
 msgstr ""
 
 #: assets/data/depths.json
+msgid "Oswin's bell"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Oswin, here!"
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Put that BACK!"
 msgstr ""
 
 #: assets/data/depths.json
 msgid "Rails buckled under a fall of rock, and a lever somebody pulled far too hard. From the rubble, a very small voice is shouting."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Rolf's bell"
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Rolf... here."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "Standing orders. One bell: the whole watch falls in. Ghosts were never on the rolls."
 msgstr ""
 
 #: assets/data/depths.json
@@ -21717,6 +21773,10 @@ msgid "A letter in the hollow of the oak, sealed with wax. It smells strongly of
 msgstr ""
 
 #: assets/maps/interactables.json
+msgid "A made bed, a nightcap and a note: \"Rolf. Dawn watch. Do wake me.\" Nobody had."
+msgstr ""
+
+#: assets/maps/interactables.json
 msgid "A pair of fur boots, frozen into the lake's edge. Whoever wore them crossed the rest barefoot. Brave, or very late for something."
 msgstr ""
 
@@ -22550,6 +22610,14 @@ msgstr ""
 
 #: scripts/features/village_remembers/feature.gd
 msgid "Maren's wood, stacked by Fafnyr. Every log is round. The top one is still warm."
+msgstr ""
+
+#: scripts/features/watch_bells/feature.gd
+msgid "Still humming"
+msgstr ""
+
+#: scripts/features/watch_bells/watch_bells.gd
+msgid "Never enlisted"
 msgstr ""
 
 #: scripts/features/wayside_moments/feature.gd
