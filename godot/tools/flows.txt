@@ -457,11 +457,22 @@ letter | --map saltmere --ready letter_wenna --talk-to saltmere_wenna --keys e,e
 # day begins, its title rising in, and still with Reduce motion; the
 # second chapter's once Wenna has her letter; and on the map, the main
 # story's hollow diamond kept while the slimes are followed.
-letters | --map town journal --tab letters | open=journal_screen read=2 | quest story screen
+letters | --map town journal --tab letters | open=journal_screen read=2 letteropen=3/5 | quest story screen
+# One letter open at a time, the one on the road first; W and S open the
+# others. Before any, there's no page to fill; once all five are home, the last.
+letters-back | --map town journal --tab letters --keys w,w | open=journal_screen read=2 letteropen=1/5 | quest story screen
+letters-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax --keys q,d | open=journal_screen read=5 letteropen=5/5 | quest story screen
+# The journal opens on what to do now, for a new hero, midway and after the
+# credits; E there leaves it followed.
+journal-new | --map town --town-tier 0 --keys q,e,esc --lang en | open=none nextsays=Help Maren dig.* | quest story screen
+journal-mid | --map town --level 8 --seen maren_tin --delivered letter_wenna,letter_pell --hunted tidecaller --keys q,e,esc --lang en | open=none nextsays=Fetch the last ingot from the Black Seam.* | quest story screen
+# After the credits the Next line was blank: it names what's still open.
+next-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax --lang en | nextsays=Slay Old Greymaw in its lair.*Ashenreach | quest story town
+fit-next-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax large overflow --lang fr | nextsays=Abattre Vieille-Gueule-Grise.* overflow=0 | quest story town lang
 chapter | --map town chapter | open=chapter_screen chapter=1 rose=12 | story screen
 chapter-still | --map town chapter still | open=chapter_screen chapter=1 rose=0 | story screen
 chapter-two | --map saltmere --ready letter_wenna --talk-to saltmere_wenna --keys e,e,e chapter | open=chapter_screen chapter=2 rose=12 | story quest screen
-storymap | --map town journal charted --keys s,s,s,s,s,s,s,e,esc,m,a | open=map_screen page=overworld story=[0-9]+,[0-9]+ tracked=slime_trouble | travel quest screen
+storymap | --map town journal charted --keys s,s,s,s,s,e,esc,m,a | open=map_screen page=overworld story=[0-9]+,[0-9]+ tracked=slime_trouble | travel quest screen
 # The Pixelheim Post (PIX-320): once Maren's first letter reaches Saltmere
 # its box stands on the square past the bounty board, and E there takes the
 # day's post (three pieces of seven threads' between Pixelheim, Saltmere and
@@ -593,6 +604,11 @@ ash-mend-idle | --prologue 9 --at 38,23 wounded --role cleric --keys 1 --lang en
 ash-mend | --prologue 9 --at 38,23 wounded --role cleric --keys a,j,wait,wait,1 --lang en | night=5 mobs=3 plate=Your skill answers the fire\. Maren is waiting at the shrine\. | story combat night
 ash-potion | --prologue 6 --at 40,8 wounded --role warrior --keys i,e --lang en | hp=35 open=inventory_screen night=6 hero=warrior:.*:rusty_sword | story screen night
 ash-well | --prologue 8 --at 34,27 --walk d,d,d,d,d --lang en | cell=\(34, 28\) night=8 prompt=shown | story town night
+# The five's climb has its two captions, the second here at its whole length
+# in large reading text, and the scene plays on through it.
+opening-climb | --map town large --story opening --wait 38.5 overflow --lang fr | map=mountain_road scene=opening overflow=0 | story screen lang
+# Two roofs and the fires are out: the second bucket brings the embers on.
+ash-fire-first | --prologue 8 --at 34,27 --walk d,d,d,d,d --keys e --wait 0.3 --lang en | night=8 nextsays=Pour the bucket on a burning home \(0/2\) | story town night
 ash-well-fill | --prologue 8 --at 34,27 --walk d,d,d,d,d --keys e --lang en | cell=\(34, 28\) plate=You fill a bucket at the well\. prompt= | story town night
 # A dodge roll with Shift (PIX-129).
 dodge | --map town --keys shift --wait 0.4 | map=town cell=\(40, 33\) | combat
@@ -1499,9 +1515,9 @@ atlas | --map town waypoints --keys m,d | open=map_screen dest=town_gate page=ov
 onepage | --map saltmere charted worldmap | open=map_screen dest=saltmere_hamlet page=overworld maps=7 | travel screen
 # The journal's fourth thread (the slimes, under the story's three) chosen,
 # E follows it, and it's still followed once the journal closes (PIX-239).
-# (The eighth since PIX-253 step 2: the satchel's four letters are the
-# story's rows too.)
-follow | --map town journal --keys s,s,s,s,s,s,s,e,esc | open=none tracked=slime_trouble | quest screen
+# (The letters still out are the story's rows too, PIX-253 step 2; the
+# delivered ones are read on the Letters page.)
+follow | --map town journal --keys s,s,s,s,s,e,esc | open=none tracked=slime_trouble | quest screen
 # Every screen fits the canvas in French, the longest language (PIX-258):
 # the harness's `overflow` counts pieces running off the screen.
 fit-title | title overflow --lang fr | open=title_screen overflow=0 | screen lang title
@@ -1790,6 +1806,11 @@ fit-pack-heavy-en | --map town --level 12 inventory heavy overflow --lang en | o
 fit-pack-heavy-large | --map town --level 12 large inventory heavy overflow --lang fr | open=inventory_screen overflow=0 carry=\d+/\d+ over | screen lang
 fit-pack-heavy-large-en | --map town --level 12 large inventory heavy overflow --lang en | open=inventory_screen overflow=0 carry=\d+/\d+ over | screen lang
 pack-carry | --map town inventory | open=inventory_screen carry=25/90 | screen
+# Each piece's row says how it stands against what's worn, in a word and by
+# arrows; the pack with the numbers of the one chosen under it fits.
+pack-verdicts | --map town --level 20 --wear arch_staff,steel_axe,iron_sword,tower_shield,leather_armor inventory --tab weapons | open=inventory_screen verdict=better 3 mixed 1 worse 1 | screen
+fit-pack-verdict | --map town --level 20 --wear arch_staff,steel_axe,iron_sword inventory --keys d,s overflow --lang fr | open=inventory_screen overflow=0 verdict=.*better.* | screen lang
+fit-pack-verdict-large | --map town --level 20 --wear arch_staff,steel_axe,iron_sword large inventory --keys d,s overflow --lang fr | open=inventory_screen overflow=0 verdict=.*better.* | screen lang
 fit-pack-craft-large | --map town large inventory --tab craft --keys s,s overflow --lang fr | open=inventory_screen overflow=0 | screen lang
 fit-pack-craft-large-en | --map town large inventory --tab craft --keys s,s overflow --lang en | open=inventory_screen overflow=0 | screen lang
 # A pack whose first row's description runs past three lines of the big

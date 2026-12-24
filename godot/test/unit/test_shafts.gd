@@ -180,7 +180,7 @@ func test_the_ore_cage_runs_up_to_the_pithead_once_the_warden_is_down() -> void:
 
 func test_the_next_line_reads_the_plans_through_chapter_three() -> void:
 	_chapter_two_done()
-	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Cross the river and deliver Maren's letter to Old Pell at Blackiron")
+	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Deliver Maren's letter to Old Pell at Blackiron, over the river")
 	state.questing.deliver("mines_pell")
 	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Fetch the last ingot from the Black Seam")
 	var lead := Bearing.main(state.progression, state.settlement, state.pack.items, state.world.discovered)

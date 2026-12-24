@@ -721,7 +721,7 @@ func _talk_closed(_who: String) -> void:
 ## main story's behind it while something else leads. On the Night of Ash a
 ## bucket in hand leads to the nearest fire, not back to the well (PIX-461).
 func look_again() -> void:
-	bearing = Bearing.active(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered)
+	bearing = Bearing.active(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post)
 	if GameState.progression.prologue == Prologue.FIRES and world.map.id == "town" and world.interaction.prologue_bucket:
 		bearing["cell"] = Prologue.nearest_fire(world.player_cell, Town.ruins(Town.done_projects(GameState.settlement)), GameState.progression.prologue_doused)
 	# Something to gather (PIX-560): to today's nearest patch of it here.
