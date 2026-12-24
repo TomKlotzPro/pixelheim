@@ -178,10 +178,10 @@ func test_the_scene_is_cut_to_its_cue_and_every_line_is_read() -> void:
 				assert_lte(float(lines[i]["t"]) + hold, float(lines[i + 1]["t"]) + 0.001, "gone before the next: %s" % lines[i]["text"])
 
 
-## Every actor stands on a cell of the town's one can stand on, clear of the
-## hero's.
+## Every actor stands on a cell of the town's one can stand on, whatever its
+## age once the story is told, clear of the hero's.
 func test_everyone_has_a_place_at_the_gate() -> void:
-	var town := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1)
+	var towns := range(1, Town.MAX_TIER + 1).map(func(tier: int) -> MapData: return MapData.load_tiered("town", Town.projects_through(tier), 1))
 	var taken := {Vector2(FirstLamp.PLACE): "the hero"}
 	for step: Dictionary in Cutscene.scenes()[FirstLamp.SCENE]:
 		if step["kind"] == "stage" and step.has("t"):
@@ -189,7 +189,7 @@ func test_everyone_has_a_place_at_the_gate() -> void:
 		if step["kind"] != "actor" or not step.has("cell"):
 			continue
 		var at := Vector2(step["cell"][0], step["cell"][1])
-		assert_true(town.is_walkable(Vector2i(at.round())), "%s at %s" % [step.get("villager", step.get("name")), at])
+		assert_true(towns.all(func(town: MapData) -> bool: return town.is_walkable(Vector2i(at.round()))), "%s at %s" % [step.get("villager", step.get("name")), at])
 		for other: Vector2 in taken:
 			assert_gt(at.distance_to(other), 0.9, "%s clear of %s" % [step.get("villager", step.get("name")), taken[other]])
 		taken[at] = step.get("villager", step.get("name"))
