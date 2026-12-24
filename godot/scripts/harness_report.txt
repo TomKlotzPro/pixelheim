@@ -32,12 +32,13 @@ burning | on the Night of Bells' embers: the roofs still burning (PIX-253 step 9
 card | the card naming the place the hero has come to, while it's up (PIX-269)
 cards | with --slots: what each slot's card on the saves screen shows: hero, backup (the save before, its last unreadable), damaged, newer or empty (PIX-303)
 carry | while the pack is open: what the doll's weight bar says, carried/what the hero can carry, over (the bar red, overloaded) past it: 219/156 over (PIX-626)
+casts | with skilled: the skills the hero cast in the fight
 change | with fades: how the last change of scene looked: dissolve, dark or cut, or seamless for a line walked over (PIX-269)
 chapter | a chapter card's chapter, while it's up (PIX-253)
 clock | with sleep: the clock the hero woke at (PIX-246)
 continued | the honest card where the story runs out, while it's up: the chapter it waits on (PIX-253 step 8)
 cpu | with cpu: what a frame cost the CPU from the map settled to the report, ms median/95th percentile, headless too: 0.90/1.20 (PIX-355)
-craft | a hero with a way of their own with their weapon (PIX-693): the finishers and counter-blows landed and the rolls begun at the last instant: finishers:3,counters:1,slipped:1
+craft | the hero's way with their weapon (PIX-693): the finishers (a bow's sure shots) and counter-blows landed and the rolls begun at the last instant: finishers:3,counters:1,slipped:1
 creation | hero creation's role and the starting skill read, of how many: rogue skill 1/3 (PIX-391)
 credits | the credits' last line while they roll (PIX-253 step 10)
 crowd | on the town: how many folk stand there, then any two within a cell of each other (id+id) and any on what is set out or off open ground (id@x,y), then the talk marks showing: 17 folk 3 marks (PIX-627)
@@ -85,6 +86,7 @@ hudclash | while a title card, the battle log (a hint is one of its lines), the 
 jobs | on the Night of Bells: the townsfolk's jobs that have acted, by kind: arrows,bell,cheese (PIX-253 step 9)
 jumps | with turning: the hero's drawn way changing more than an eighth of a turn at once, a snap round a corner (PIX-293)
 lamplight | on a map with lamps or lit windows, and in every room: its street lamps lit of all, its windows' lit glass, a room's candles burning and the day through its windows: posts 6/6 panes 12 flames 0 beams 0 (PIX-311)
+letteropen | on the journal's Letters page: the letter open to read, by its number, and how many there are: 3/5
 letters | Maren's letters in the pack, once any is out (PIX-253)
 lit | on the Night of Bells: the lanterns on the square lit (PIX-253 step 9)
 lived | on the town (with the paid pack): its age, the market's stalls, wares and cart, the trades' signs and the planters laid (Yards' sets), and its paved cells its traffic has worn: 4:market23,street3,green11,worn258 (PIX-382 step 4)
@@ -156,6 +158,7 @@ tour | while a tour shows the town or a hub what's new: the caption at its stop 
 tracked | the quest or bounty followed, while the journal is open or one is (PIX-239)
 tricks | the tricks foes showed on this visit, each counted by what it did: split, dart, snatch, pile, rose, fade, shell (PIX-489), charge, swoop, mend (PIX-617), rally, hushed (a loud one struck), burrow (PIX-644), volley (PIX-646)
 turns | with turning: the most times the way the hero is drawn changed in any one second, a flicker showing as many (PIX-293)
+verdict | in the pack: its gear against what's worn, as its rows are marked, best news first: better 2 mixed 1 same 1 worse 1
 waiting | what the hero still waits on, by name: swing, roll, skill, drink (PIX-694: a screen held open readied them)
 water | the inland water nearest the hero, within six cells: its tone and the way it runs, as the map's water mask has them: clear west, mire still (PIX-306)
 wayout | on a dungeon's bottom floor: its ways straight out to its way in, by cell, as they opened - the door, then one where its boss fell - or none (PIX-292)

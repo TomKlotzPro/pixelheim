@@ -158,7 +158,7 @@ func test_the_night_teaches_every_control_in_order() -> void:
 		taught += text
 	for action: String in ["attack", "dodge", "interact", "inventory", "skill_1"]:
 		assert_string_contains(taught, "{key:%s}" % action, "the night teaches %s" % action)
-	assert_eq(Prologue.objective(Prologue.FIRES, 1), "Carry water from the well to the burning homes (1/3)")
+	assert_eq(Prologue.objective(Prologue.FIRES, 1), "Carry water from the well to the burning homes (1/2)")
 	for step: int in [Prologue.HOUNDS, Prologue.EMBERS]:
 		var wave := Prologue.wave(step)
 		var town := MapData.load_by_id("town")
@@ -193,7 +193,7 @@ func test_the_water_is_met_from_beside_and_a_full_bucket_leads_to_a_fire() -> vo
 	assert_eq(Prologue.nearest_fire(Vector2i(20, 5), homes, []), Vector2i(17, 5), "the nearest home, at its nearest cell")
 	assert_eq(Prologue.nearest_fire(Vector2i(20, 5), homes, [1]), Vector2i(13, 5), "the next once that one is out")
 	assert_eq(Prologue.nearest_fire(Vector2i(20, 5), homes, [0, 1]), Prologue.well(), "the well once none burns")
-	assert_eq(Prologue.objective(Prologue.FIRES, 1, false, true), "Pour the bucket on a burning home (1/3)")
+	assert_eq(Prologue.objective(Prologue.FIRES, 1, false, true), "Pour the bucket on a burning home (1/2)")
 	assert_eq(Prologue.objective(Prologue.EMBERS, 3, false, true), Prologue.objective(Prologue.EMBERS, 3), "only the carrying beat has a bucket")
 
 

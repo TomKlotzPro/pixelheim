@@ -1,10 +1,10 @@
-class_name SwordCraft
+class_name WeaponCraft
 extends RefCounted
 ## areas: combat
 ## What a hero's own way with their weapon asks of the player (PIX-693): the
-## chain of blows, the last-instant roll and the energy blows give back.
-## combat.json's "craft" holds the numbers by role, then by the weapon drawn;
-## a hero with none there (`rules` {}) swings and rolls as ever. Pure: the
+## chain of blows or the bow's draw, the last-instant roll and the energy
+## blows give back. combat.json's "craft" holds the numbers, a rhythm for
+## each class and kind of weapon; bare hands have the roll alone. Pure: the
 ## player tells it the time and where they stand.
 
 ## No roll yet.
@@ -13,6 +13,10 @@ const NEVER := -100.0
 var rules := {}
 ## The chain's next blow, and until when a press still carries it on.
 var step := 0
+## The blow last begun: its place in the chain.
+var nth := 0
+## When the bow's draw began.
+var _drawn_at := NEVER
 var _until := NEVER
 ## Energy earned short of a whole point.
 var _owed := 0.0
@@ -25,22 +29,45 @@ var _judged := true
 var _slipped := []
 
 
-## The blow a swing begun at `now` is, {} without a chain; the next in time
-## is the one after it.
+## The blow a swing begun at `now` is, {} for a plain one; the next in time
+## is the one after it. A bow's is a tap until its string is let go
+## (`released`).
 func blow(now: float) -> Dictionary:
-	if rules.is_empty():
+	nth = 0
+	if rules.has("draw"):
+		_drawn_at = now
+		return rules["draw"]["tap"]
+	if not rules.has("chain"):
 		return {}
 	var chain: Dictionary = rules["chain"]
 	var blows: Array = chain["blows"]
 	if now > _until:
 		step = 0
 	var struck: Dictionary = blows[step]
+	nth = step
 	step = (step + 1) % blows.size()
 	_until = now + float(struck["cooldown"]) + float(chain["within"])
 	return struck
 
 
-## The chain let go: a roll, a cast, a stun or a fall.
+## The shot a string held since the draw began and let go at `now` looses:
+## a tap's short of full, the sure one in the moment it is full, a plainer
+## one held past it.
+func released(now: float) -> Dictionary:
+	var draw: Dictionary = rules["draw"]
+	if now - _drawn_at < float(draw["full"]):
+		return draw["tap"]
+	return draw["sure"] if sweet(now) else draw["late"]
+
+
+## Whether a string let go at `now` looses the sure shot.
+func sweet(now: float) -> bool:
+	var past := now - _drawn_at - float((rules.get("draw", {}) as Dictionary).get("full", INF))
+	return past >= 0.0 and past <= float(rules["draw"]["within"])
+
+
+## The chain let go: a cast, a stun, a fall, and a roll but for a chain that
+## `rolls` on through one.
 func drop() -> void:
 	step = 0
 	_until = NEVER
@@ -57,10 +84,14 @@ func earned(struck: Dictionary) -> int:
 
 ## A roll begun at `now` from `at`.
 func rolled(now: float, at: Vector2) -> void:
-	drop()
+	var rolls := float((rules.get("chain", {}) as Dictionary).get("rolls", 0.0))
+	if rolls > 0.0 and now <= _until:
+		_until = maxf(_until, now + rolls)
+	else:
+		drop()
 	_rolled_at = now
 	_rolled_from = at
-	_judged = rules.is_empty()
+	_judged = not rules.has("timing")
 
 
 ## Whether the roll was a last-instant one, a blow landing at `now`: begun

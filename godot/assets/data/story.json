@@ -590,6 +590,12 @@
         "seconds": 0.5
       },
       {
+        "kind": "caption",
+        "text": "They set out with five lanterns, one hammer and stew for five.",
+        "hold": 5.2,
+        "t": 26.2
+      },
+      {
         "kind": "fade",
         "to": "black",
         "seconds": 0.3,
@@ -710,6 +716,12 @@
         "kind": "fade",
         "to": "clear",
         "seconds": 0.5
+      },
+      {
+        "kind": "caption",
+        "text": "One by one the lanterns went out. The mountain kept quiet about it.",
+        "hold": 5.5,
+        "t": 34.0
       },
       {
         "kind": "fade",

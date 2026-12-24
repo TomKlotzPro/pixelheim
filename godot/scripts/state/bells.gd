@@ -241,14 +241,15 @@ static func objective(beat: int, lit: int, embers_left: int, burning: int, dawn_
 	var text := ""
 	for step in steps:
 		if step["when"]["kind"] == "bells" and int(step["when"]["beat"]) == beat + 1:
-			text = String(step["text"])
+			# One thing at a time: the embers, then the roofs they lit.
+			text = String(step["textFires"] if beat == EMBERS and embers_left <= 0 else step["text"])
 	if text == "":
 		return ""
 	match beat:
 		LANTERNS:
 			text += " (%d/%d)" % [lit, lanterns().size()]
 		EMBERS:
-			text += " " + Text.t("(embers %d, fires %d)") % [embers_left, burning]
+			text += " " + Text.t("(%d left)") % (embers_left if embers_left > 0 else burning)
 		HOLD:
 			var left := ceili(maxf(0.0, dawn_left))
 			text += " " + Text.t("(dawn in %d:%02d)") % [left / 60, left % 60]

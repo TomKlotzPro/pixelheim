@@ -249,14 +249,15 @@ func skill_learned(entry: Dictionary, key: int) -> void:
 	hint("skill" if key > 0 else "skill_full", {"skill": entry["name"], "slot": slot}, "skill:" + id)
 
 
-## The chain's hint, then the last-instant roll's (PIX-693): each on a fight
-## after the one before was read, for a hero who fights so, once the Night of
-## Ash (which teaches the roll) is over.
+## The hint of the weapon's rhythm, then the last-instant roll's (PIX-693):
+## each on a fight after the one before was read, once the Night of Ash
+## (which teaches the roll) is over.
 func hint_craft() -> void:
 	var seen := GameState.settings.hints_seen
-	if GameState.progression.prologue != Prologue.DONE or HeroRules.craft(GameState.hero, GameState.pack).is_empty() or "dodge" not in seen:
+	if GameState.progression.prologue != Prologue.DONE or "dodge" not in seen:
 		return
-	hint("chain" if "chain" not in seen else "last_instant")
+	var rhythm := String(HeroRules.craft(GameState.hero, GameState.pack).get("hint", "last_instant"))
+	hint(rhythm if rhythm not in seen else "last_instant")
 
 
 ## What a hint teaches, done before it was said (PIX-484: the journal's
@@ -298,7 +299,7 @@ func hints_wait() -> bool:
 ## A hint shows while it is, or not at all, left unseen for the next time.
 func hint_there(seen_id: String) -> bool:
 	match seen_id:
-		"dodge", "fright", "chain", "last_instant":
+		"dodge", "fright", "chain", "smite", "daggers", "draw", "burst", "leap", "pierce", "last_instant":
 			return world.foes.about()
 		"board":
 			return _in_sight(Town.project_board())
@@ -713,7 +714,7 @@ func _talk_closed(_who: String) -> void:
 ## main story's behind it while something else leads. On the Night of Ash a
 ## bucket in hand leads to the nearest fire, not back to the well (PIX-461).
 func look_again() -> void:
-	bearing = Bearing.active(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered)
+	bearing = Bearing.active(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post)
 	if GameState.progression.prologue == Prologue.FIRES and world.map.id == "town" and world.interaction.prologue_bucket:
 		bearing["cell"] = Prologue.nearest_fire(world.player_cell, Town.ruins(Town.done_projects(GameState.settlement)), GameState.progression.prologue_doused)
 	# Something to gather (PIX-560): to today's nearest patch of it here.

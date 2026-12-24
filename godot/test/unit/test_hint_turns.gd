@@ -1034,13 +1034,16 @@ func test_a_message_is_laid_out_before_it_shows() -> void:
 	assert_gte(plate.position.y, 0.0, "its top on the screen")
 
 
-## The sword's two hints (PIX-693), each on a fight after the one before was
-## read, and only for a hero who fights so.
-func test_the_swords_hints_come_one_a_fight_and_to_a_warrior_alone() -> void:
+const RHYTHMS := {"warrior": "chain", "paladin": "smite", "rogue": "daggers", "ranger": "draw", "mage": "burst", "necromancer": "leap", "cleric": "pierce"}
+
+
+## The weapon's rhythm, then the last-instant roll (PIX-693), each on a
+## fight after the one before was read; every class has its own.
+func test_the_crafts_hints_come_one_a_fight_and_each_class_has_its_own() -> void:
 	var lent: Node = autofree(preload("res://scripts/state/game_state.gd").new())
 	var own := [GameState.hero, GameState.pack, GameState.progression.prologue]
 	var given := {}
-	for role: String in ["mage", "warrior"]:
+	for role: String in RHYTHMS:
 		lent.new_game("Robin", role)
 		GameState.hero = lent.hero
 		GameState.pack = lent.pack
@@ -1049,7 +1052,7 @@ func test_the_swords_hints_come_one_a_fight_and_to_a_warrior_alone() -> void:
 		world.foes.boss = autofree(Node.new())
 		world.foes.boss_noticed_at = GameClock.played()
 		var asked: Array[String] = []
-		for seen: String in ["", "dodge", "chain"]:
+		for seen: String in ["", "dodge", RHYTHMS[role]]:
 			if seen != "":
 				GameState.settings.hints_seen.append(seen)
 			hud._held_hints.clear()
@@ -1060,5 +1063,7 @@ func test_the_swords_hints_come_one_a_fight_and_to_a_warrior_alone() -> void:
 	GameState.hero = own[0]
 	GameState.pack = own[1]
 	GameState.progression.prologue = own[2]
-	assert_eq(given["mage"], ["", "", ""] as Array[String])
-	assert_eq(given["warrior"], ["", "chain", "last_instant"] as Array[String])
+	for role: String in RHYTHMS:
+		assert_eq(given[role], ["", RHYTHMS[role], "last_instant"] as Array[String], role)
+		assert_true(hud.hint_there(RHYTHMS[role]) == hud.hint_there("dodge"), "%s: said only by a foe" % role)
+		assert_ne(hud._hint_words(RHYTHMS[role], {}), "", role)

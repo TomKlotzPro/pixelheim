@@ -268,6 +268,33 @@ func worn_against(item_id: String) -> Dictionary:
 	return owner.pack.gear_by_uid(owner.pack.equipped.get(slot, ""))
 
 
+## What the pack's list says of a piece at a glance: "better", "worse",
+## "mixed" or "same" than what wearing it would take off (`worn_against`,
+## compared as the counter does); an empty slot is better. "" for a piece
+## worn, or one no slot takes. A weapon that scales with another stat is
+## never plainly better nor worse, as junk_piece has it.
+func verdict(piece: Dictionary) -> String:
+	var item := Catalog.item(piece["itemId"])
+	if item.get("slot", "") == "" or owner.pack.is_equipped(piece["uid"]):
+		return ""
+	var worn := worn_against(piece["itemId"])
+	if worn.is_empty():
+		return "better"
+	if not same_scaling(piece, worn):
+		return "mixed"
+	var steps := compare(piece, worn).values()
+	if steps.all(func(step: int) -> bool: return step == 0):
+		return "same"
+	if worse(piece, worn):
+		return "worse"
+	return "better" if worse(worn, piece) else "mixed"
+
+
+## Whether two pieces' damage grows with the same stat (armour with none).
+static func same_scaling(piece: Dictionary, worn: Dictionary) -> bool:
+	return Catalog.item(piece["itemId"]).get("scaling", "") == Catalog.item(worn["itemId"]).get("scaling", "")
+
+
 ## A piece the counter calls junk (PIX-336): worse for the hero in every
 ## way that matters, so selling it loses nothing (PIX-374: a mage's staff
 ## went, set against a great axe). Not worn, no set's, no quest's, no named
@@ -282,11 +309,10 @@ func junk_piece(instance: Dictionary) -> bool:
 		return false
 	if Bestiary.named_foes().values().any(func(foe: Dictionary) -> bool: return foe.get("drop", "") == instance["itemId"]):
 		return false
-	var scaling: String = item.get("scaling", "")
 	var slots: Array = ["ring1", "ring2"] if item.get("slot", "") == "ring" else [item.get("slot", "")]
 	return slots.all(func(slot: String) -> bool:
 		var worn := owner.pack.gear_by_uid(owner.pack.equipped.get(slot, ""))
-		return worse(instance, worn) and Catalog.item(worn["itemId"]).get("scaling", "") == scaling)
+		return worse(instance, worn) and same_scaling(instance, worn))
 
 
 ## Everything "Sell all junk" sells here (PIX-336): {items: {id: count},

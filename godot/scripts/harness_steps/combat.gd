@@ -179,6 +179,9 @@ func step_fight() -> void:
 	while flags.has("kill") or i < swings:
 		if _wants_potion():
 			await _drink()
+		if _cast_skill():
+			while world.player.attacking or world.player.stepping:
+				await h.get_tree().physics_frame
 		# At the nearest of the pack still standing (a lone foe's a pack of
 		# one: PIX-410, a blade reaches only the way the hero faces). A
 		# Variant, as a freed foe can't be passed as a Node to be checked
@@ -191,7 +194,7 @@ func step_fight() -> void:
 		world.player.attack()
 		i += 1
 		if flags.has("kill") or i < swings:
-			await h.get_tree().create_timer(0.45).timeout
+			await h.get_tree().create_timer(minf(Player.ATTACK_COOLDOWN, float(world.player.blow.get("cooldown", Player.ATTACK_COOLDOWN)))).timeout
 			# A finisher takes longer to recover from (PIX-693).
 			while not world.player.attack_ready:
 				await h.get_tree().physics_frame
@@ -321,6 +324,45 @@ func _wants_potion() -> bool:
 	return GameState.upkeep.potions_left() > 0 and hero.may_drink()
 
 
+## `skilled`: the hero's skills used as a player does who presses what they
+## can pay for: under half their health the smallest heal that makes them
+## whole (else the largest), otherwise the strongest strike that reaches,
+## never into a raised guard. True when one went.
+func _cast_skill() -> bool:
+	var hero := world.player
+	if not flags.has("skilled") or not hero.can_cast():
+		return false
+	var missing := int(GameState.hero.stats["maxHp"]) - GameState.hero.hp
+	var hurt := missing * 2 > int(GameState.hero.stats["maxHp"])
+	var foes: Array = hero.living_foes().filter(func(foe: Enemy) -> bool: return foe.hunting and not foe.guarding)
+	var best := -1
+	var worth := 0.0
+	var docked := Skills.docked(GameState.hero)
+	for index in docked.size():
+		var skill: Dictionary = docked[index]
+		if skill.is_empty() or Skills.cast_block(GameState.hero, skill) != "" or (int(skill.get("hpCost", 0)) > 0 and hurt):
+			continue
+		var value := 0.0
+		if skill["kind"] == "heal":
+			var mended := Skills.heal_power(GameState.hero, GameState.pack, skill)
+			# Over any strike's; past what is missing, less is better.
+			value = 0.0 if not hurt else 1000.0 + (mended if mended < missing else 2.0 * missing - mended * 0.001)
+		else:
+			value = float(skill["multiplier"]) * hero.skill_targets(skill, foes).size()
+		if value > worth:
+			worth = value
+			best = index
+	if best >= 0:
+		hero.cast(best)
+		casts += int(hero.casting)
+	report.note("casts", str(casts))
+	return hero.casting
+
+
+## Skills cast by `skilled` so far.
+var casts := 0
+
+
 ## A potion drunk mid-fight as `--drink` says (PIX-694): from the pack, the
 ## screen opened, read a moment and E on its first potion.
 func _drink() -> void:
@@ -357,6 +399,7 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 		lost["hp"] += maxi(0, int(lost["at"]) - hp)
 		lost["at"] = hp
 	GameState.hp_changed.connect(count)
+	hero.craft.rules = HeroRules.craft(GameState.hero, GameState.pack)
 	while GameClock.played() - since < KILL_SECONDS and not hero.dead:
 		var standing := pack.filter(func(member: Variant) -> bool: return is_instance_valid(member) and not member.dying)
 		if standing.is_empty():
@@ -366,6 +409,11 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 		var to_foe := foe.global_position - hero.global_position
 		var due := _due()
 		hero.scripted_dir = Vector2.ZERO
+		# A bow is drawn behind a guard and held till it is at its best and the
+		# guard down; a roll lets the string go.
+		var draws: bool = hero.craft.rules.has("draw")
+		if hero.drawing and not foe.guarding and due > lead + 0.28 and GameClock.played() - hero.craft._drawn_at >= float(hero.craft.rules["draw"]["full"]):
+			hero.holding = false
 		if due == INF and _wants_potion():
 			await _drink()
 		elif due <= lead and due > lead - LEAD_SLACK and hero.can_dodge():
@@ -374,9 +422,12 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 				break
 		elif hero.can_act() and due > lead + Player.ATTACK_COOLDOWN:
 			hero.face(to_foe)
-			if hero.struck().is_empty():
+			if _cast_skill():
+				pass
+			elif hero.struck().is_empty():
 				hero.scripted_dir = to_foe.normalized()
-			elif not foe.guarding:
+			elif hero.can_attack() and (draws or not foe.guarding):
+				hero.holding = draws
 				hero.attack()
 		await h.get_tree().physics_frame
 	hero.scripted_dir = Vector2.ZERO

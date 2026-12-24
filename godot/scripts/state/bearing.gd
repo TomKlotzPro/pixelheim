@@ -14,12 +14,12 @@ const NOWHERE := Vector2i(-1, -1)
 
 ## The active lead: {title, step, place, map_id, cell, who, progress,
 ## quest_id, named, main} (`who`: the villager it's about, when it's a
-## person; `named`: a followed bounty's named monster), or {} once the
-## story is done and nothing is followed. Where its place lies past a gate
+## person; `named`: a followed bounty's named monster); once the story is
+## done and nothing is followed, what's still open (`after`). Where its place lies past a gate
 ## still shut (PIX-254), it leads to what opens the gate, in the gate's
 ## words (Gates.detour; `discovered`, the save's fog of war, says whether the
 ## hero is already past it).
-static func active(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}) -> Dictionary:
+static func active(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, post: PostState = null) -> Dictionary:
 	# The Night of Ash leads while it runs, whatever is followed (PIX-426).
 	if progression.tracked != "" and progression.prologue == Prologue.DONE:
 		var quest := Quests.by_id(progression.tracked)
@@ -30,7 +30,49 @@ static func active(progression: ProgressionState, settlement: SettlementState, i
 		var named := Hunts.named(progression.tracked)
 		if not named.is_empty() and Hunts.on_board(named) and Hunts.status(named, board_floors(progression, settlement), progression.hunted) == "wanted":
 			return Gates.detour(of_bounty(named), progression, settlement, items, discovered)
-	return main(progression, settlement, items, discovered)
+	var story := main(progression, settlement, items, discovered)
+	return story if not story.is_empty() else after(progression, settlement, items, discovered, post)
+
+
+## What's left to do once the story is told, one thing: a quest in hand (one
+## ready to hand in first), a notice still wanted on the board, a piece of
+## the Post in the satchel (`post`), then Fafnyr's hoard: the Hollow King in
+## the Kings' Vault, and the floors under his throne, which have no end. {}
+## with none of them open.
+static func after(progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}, post: PostState = null) -> Dictionary:
+	var in_hand := Quests.all().filter(func(quest: Dictionary) -> bool:
+		return progression.quests.has(quest["id"]) and not progression.quests[quest["id"]].get("done", false))
+	var ready := in_hand.filter(func(quest: Dictionary) -> bool: return Quests.is_ready(quest, progression.quests, items))
+	for quest: Dictionary in ready + in_hand:
+		return Gates.detour(of_quest(quest, progression, settlement, items), progression, settlement, items, discovered)
+	for notice: Dictionary in Hunts.notices(board_floors(progression, settlement), progression.hunted):
+		if notice["id"] not in progression.hunted:
+			return Gates.detour(of_bounty(notice), progression, settlement, items, discovered)
+	if post != null and not post.bag.is_empty():
+		return Gates.detour(_of_post(Post.piece(post.bag[0]), progression, settlement), progression, settlement, items, discovered)
+	if not Vault.door_open(progression, settlement):
+		return {}
+	var king := Hunts.named(Depths.boss(Vault.DUNGEON))
+	var lead := of_bounty(king)
+	# No notice of the board's: nothing to follow by its name.
+	lead["named"] = ""
+	if king["id"] in progression.hunted:
+		var lower: Dictionary = Vault.dungeon()["lower"]
+		lead["step"] = Text.t("Go as deep as you dare under the Hollow King's throne")
+		lead["cell"] = Vector2i(int(lower["under"]["x"]), int(lower["under"]["y"]))
+		lead["place"] = String(lower["name"])
+	return lead
+
+
+## A piece of the Post's lead: whom it's for, where they stand now.
+static func _of_post(entry: Dictionary, progression: ProgressionState, settlement: SettlementState) -> Dictionary:
+	var lead := _blank(String(entry["addressed"]), Text.t("To deliver: %s") % entry["addressed"])
+	var who := Post.addressee(entry)
+	var at := Post.spot(who, progression, settlement)
+	lead["who"] = who
+	if at.has("mapId"):
+		_at(lead, at["mapId"], Vector2i(int(at.get("x", -1)), int(at.get("y", -1))))
+	return lead
 
 
 ## The main story's lead, whatever is followed: its next step's, or {} once
@@ -91,16 +133,15 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 		"questTaken":
 			_at_giver(lead, Quests.by_id(when["questId"]), progression, settlement)
 		"questDone":
-			var quest := Quests.by_id(when["questId"])
-			if progression.quests.has(quest["id"]):
-				var way := of_quest(quest, progression, settlement, items)
-				_follow(lead, way)
-				# Done and only to hand in, the way's words (PIX-614: "Brew a
-				# first potion" stayed up over the potion brewed).
-				if Quests.is_ready(quest, progression.quests, items):
-					lead["step"] = way["step"]
-			else:
-				_at_giver(lead, quest, progression, settlement)
+			_quest_way(lead, Quests.by_id(when["questId"]), progression, settlement, items)
+		"settlers":
+			# The quest that brings one home: one in hand, else the first.
+			var asks := Quests.all().filter(func(quest: Dictionary) -> bool:
+				var id := String(quest.get("settles", ""))
+				return id != "" and id not in settlement.settlers and Town.recruit_blocker(Town.recruit(id), settlement.town_tier) == "")
+			var taken := asks.filter(func(quest: Dictionary) -> bool: return progression.quests.has(quest["id"]))
+			if not asks.is_empty():
+				_quest_way(lead, (taken + asks)[0], progression, settlement, items)
 		"project", "townTier":
 			_at(lead, "town", Town.project_board())
 			# What the board asks that the pack lacks, where it grows
@@ -135,6 +176,10 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 				_follow(lead, of_quest(letter, progression, settlement, items))
 			else:
 				_at_tin(lead, progression, settlement)
+		"bells":
+			# The embers gone, the roofs they lit (Bells.objective's words).
+			if progression.bells == Bells.EMBERS and progression.bells_embers <= 0 and step.has("textFires"):
+				lead["step"] = String(step["textFires"])
 		"chosen":
 			# Morvax with his question (PIX-253 step 10): by the fountain
 			# after the collar.
@@ -146,6 +191,20 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 		var map_id := String(step["mapId"])
 		_at(lead, map_id, Town.square() if map_id == "town" else NOWHERE)
 	return lead
+
+
+## A main step waiting on `quest` done: its own way once it's taken, else
+## to who gives it.
+static func _quest_way(lead: Dictionary, quest: Dictionary, progression: ProgressionState, settlement: SettlementState, items: Dictionary) -> void:
+	if not progression.quests.has(quest["id"]):
+		_at_giver(lead, quest, progression, settlement)
+		return
+	var way := of_quest(quest, progression, settlement, items)
+	_follow(lead, way)
+	# Done and only to hand in, the way's words (PIX-614: "Brew a
+	# first potion" stayed up over the potion brewed).
+	if Quests.is_ready(quest, progression.quests, items):
+		lead["step"] = way["step"]
 
 
 ## A main step waiting on a quest in hand goes that quest's way (`way`,
