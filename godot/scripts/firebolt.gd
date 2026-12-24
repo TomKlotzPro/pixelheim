@@ -4,7 +4,8 @@ extends Node2D
 ## A foe's shot in flight: a fireborn elite's firebolt (PIX-155), or a
 ## shooter's arrow, ball or flame (PIX-410, Reach.shot). It flies straight,
 ## strikes the hero it meets, and is spent against a wall or once it has
-## flown its distance (eight tiles for a firebolt).
+## flown its distance (eight tiles for a firebolt). It strikes a companion on
+## its way and flies on: nobody is a wall for the hero to stand behind.
 
 ## It took health from the hero: not when a roll or a ward took it.
 signal hurt
@@ -35,6 +36,8 @@ var look := "flame"
 ## Whether a ball leaves a flash behind it (_flash): for a shooter whose
 ## sheet draws none of its own.
 var flash := false
+## Through the companion already: struck once.
+var _through := false
 
 
 func _ready() -> void:
@@ -108,17 +111,18 @@ func _physics_process(delta: float) -> void:
 	position += step
 	flown += step.length()
 	# A roll out of its way at the last instant is judged there (PIX-693).
-	var struck := Fought.caught(world, _strikes, [get_instance_id()])
-	if not struck.is_empty():
-		var before := GameState.hero.hp
-		var took := 0
-		for who in struck:
-			took += Fought.hurt(world, who, caster, power, position, caster.get("inflicts"))
+	for who in Fought.caught(world, _strikes, [get_instance_id()]):
+		if who != world.player and _through:
+			continue
+		var took := Fought.hurt(world, who, caster, power, position, caster.get("inflicts"))
 		# Dodged or warded, take_hit has its own sound: the strike only lands.
 		if took > 0:
 			var fire := look == "flame"
 			Sound.play("firebolt_hit" if fire else "hit_arrow")
-		if GameState.hero.hp < before:
+		if who != world.player:
+			_through = true
+			continue
+		if took > 0:
 			hurt.emit()
 		queue_free()
 		return

@@ -12237,6 +12237,10 @@ msgid "He said something about my trousers. I don't speak goblin, but you can te
 msgstr ""
 
 #: assets/data/companion.json
+msgid "I go in when it misses you. It wasn't missing. Have you tried not being there?"
+msgstr ""
+
+#: assets/data/companion.json
 msgid "I had a barn out this way. And cows. ...Walk on, I'll catch you up."
 msgstr ""
 
@@ -12278,10 +12282,6 @@ msgstr ""
 
 #: assets/data/companion.json
 msgid "Nothing on him at all. That's what comes of skipping breakfast."
-msgstr ""
-
-#: assets/data/companion.json
-msgid "One of Vex's? I'd have the cheese. Same thing, but you can chew it."
 msgstr ""
 
 #: assets/data/companion.json

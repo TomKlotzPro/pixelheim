@@ -38,6 +38,7 @@
     {"id": "helped", "when": {"helped": true}, "line": "First the beam, now the floor. I'm running out of things for you to pull me off."},
     {"id": "together", "when": {"together": true}, "line": "Did you see that? You did the clever part. I did the cheese part."},
     {"id": "back", "when": {"fell": true}, "line": "They told me you were dead. I said, give it a minute."},
+    {"id": "held", "when": {"held": true}, "line": "I go in when it misses you. It wasn't missing. Have you tried not being there?"},
     {"id": "wolf", "when": {"foe": "wolf"}, "line": "That's the one who had my cheese off that cart. Or his cousin. I hit him to be safe."},
     {"id": "goblin", "when": {"foe": "goblin"}, "line": "He said something about my trousers. I don't speak goblin, but you can tell."},
     {"id": "bones", "when": {"foe": "skeleton"}, "line": "Nothing on him at all. That's what comes of skipping breakfast."},
@@ -52,7 +53,6 @@
     {"id": "night", "when": {"night": true}, "line": "It's darker than at home. At home I know what I'm walking into."},
     {"id": "rain", "when": {"rain": true}, "line": "Rain. The cheese goes under the cloak. I'll dry."},
     {"id": "dodge", "when": {"slipped": true}, "line": "You're allowed to step out of the way? Nobody said."},
-    {"id": "potion", "when": {"drank": true}, "line": "One of Vex's? I'd have the cheese. Same thing, but you can chew it."},
     {"id": "lean", "when": {"idle": true}, "line": "Are we leaning? We're leaning. Elbow a bit lower. There. You're a natural."}
   ]
 }

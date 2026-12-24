@@ -14,13 +14,14 @@ companion-stairs | --map blackiron --at 26,6 --companion with --walk u,u,u,u,u -
 companion-line | --map blackiron --at 52,30 seamless --companion with --walk r,r,r,r,r --wait 1 | map=overworld companion=with:up:100%:[01]\.\d | story travel
 # He has a word on the road, in peace.
 companion-says | --map overworld --at 70,40 --companion with --then-walk d,d,d --wait 6 | companion=with:up:100%:1\.\d bramsays=road | story field
-# He takes a fifth to a third of a fight's damage (measured: 18 to 30%),
-# a boss's included, and the finishers and last-instant rolls set up a blow
-# of the two of them.
-companion-fights | --map overworld --at 70,40 --level 7 --companion with fight kill hurt --foe greymaw --fps 30 | fought=1\d\.\ds -\d+ helped=[123]\d%:falls0,hands0,together[1-9] | combat
+# He takes a fifth to a quarter of a fight's damage, a boss's included, and
+# the finishers and last-instant rolls set up a blow of the two of them.
+companion-fights | --map overworld --at 70,40 --role warrior --level 8 --companion with fight kill hurt pack --foe orc | fought=\d+\.\ds -\d+ helped=[123]\d%:falls0,hands0,together[1-9] | combat
 companion-rolls | --map shafts_blackseam --at 24,11 --level 10 --companion with fight kill hurt --foe seam_warden --roll 0.1 --fps 30 | fought=\d+\.\ds -0 helped=[123]\d%:falls0,hands0,together[2-9] | combat dungeon
-# Nobody wins from behind him: a hero who stands there loses to the boss.
-companion-shield | --map shafts_blackseam --at 24,11 --level 10 --companion with fight hurt --foe seam_warden --fps 30 --wait 90 | map=town_inn companion=with | combat dungeon
+# Nobody wins from behind him: on a named foe that never misses the hero he
+# waits, however long, and at its own level it beats one who stands there.
+companion-waits | --map shafts_blackseam --at 24,11 --level 13 --companion with alone fight kill hurt --foe seam_warden --fps 30 | map=shafts_blackseam helped=0%:falls0,hands0,together0 | combat dungeon
+companion-shield | --map shafts_blackseam --at 24,11 --level 9 --companion with alone fight kill hurt --foe seam_warden --fps 30 | map=town_inn companion=with fought=\d+\.\ds -\d+ fell | combat dungeon
 # Knocked down he sits, E over him gives him a hand, and left alone he gets up.
 companion-down | --map overworld --at 70,40 --companion with bramdown --wait 1 --zoom play | companion=with:down:0%:1\.\d prompt=shown hudclash=none | combat field
 companion-hand | --map overworld --at 70,40 --companion with bramdown --keys e | companion=with:up:5\d%:1\.\d | combat field

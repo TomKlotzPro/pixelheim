@@ -6,7 +6,8 @@ extends Node2D
 ## nothing he does can shut a way or push anyone. He keeps to open ground by
 ## the foes' own routes (Packs), and comes up behind when left far. In a
 ## fight he does one thing: walks up to a foe and brings a hard old cheese
-## down on its head. He only joins in while the hero is fighting, so he wins
+## down on its head. He only joins in while the hero is fighting, and on a
+## named foe only once it has missed them (Enemy.lets_in), so he wins
 ## nothing for them. What is drawn on the ground strikes him as it does them
 ## (Fought); at nothing left he sits a few seconds and gets up, sooner with
 ## a hand (E). He never dies.
@@ -29,6 +30,10 @@ const REACH := 11.0
 const BESIDE := deg_to_rad(100.0)
 ## A foe further than this from the hero isn't his to go after.
 const KEEPS_WITHIN := 6.0 * MapView.TILE
+## Where he waits on a named foe that hasn't missed yet, so far behind the
+## hero from it; and held off so long, he has a word on it (CompanionTalk).
+const BACK := 22.0
+const HELD_OFF := 8.0
 ## A foe opened by a last-instant roll or a finisher: how long he has to
 ## reach it, and how long before the two can do it again.
 const OPEN_SECONDS := 3.0
@@ -91,6 +96,8 @@ var _safe_until := -100.0
 var _hero_fought := -100.0
 var _next_blow := 0.0
 var _next_call := 0.0
+## Seconds he has waited on a named foe that never misses, as the hero fights it.
+var _waited := 0.0
 ## The foe he goes for, and the one opened for him, by id (a door frees them).
 var _foe := 0
 var _opened := 0
@@ -240,7 +247,7 @@ func _physics_process(delta: float) -> void:
 	var foe := _pick_foe()
 	if foe != null:
 		_fight(foe, delta)
-	else:
+	elif not _hold_back(delta):
 		_follow(delta)
 
 
@@ -304,16 +311,18 @@ func _beside(hero: Vector2) -> Vector2:
 
 
 ## A step toward `to`: straight at it, or round what stands between by the
-## foes' routes; with no way at all he comes up behind the hero.
+## foes' routes; with no way at all he comes up behind the hero. In its own
+## cell always straight: a wall beside it stops only a body, and he stood at
+## the cell's middle, a few pixels short of Cinderjaw, for a whole fight.
 func _walk_to(to: Vector2, speed: float, delta: float) -> void:
 	sprite.skew = 0.0
 	var step := to
+	var there := Packs.cell_of(to)
 	_route_left -= delta
 	# A way planned on the map left behind at a line is no way here.
 	if _grid_map != world.map:
 		_route.clear()
-	if not Packs.walks_straight(world.map, global_position, to):
-		var there := Packs.cell_of(to)
+	if Packs.cell_of(global_position) != there and not Packs.walks_straight(world.map, global_position, to):
 		if _route.is_empty() or there != _route_to or _route_left <= 0.0:
 			_route = _plan(Packs.cell_of(global_position), there)
 			_route_to = there
@@ -355,16 +364,19 @@ func hero_fights(took: int) -> void:
 	hero_dealt += took
 
 
-## A last-instant roll (`foe` null: the nearest hunting them) or a finisher
-## on `foe` opens it: rimmed in gold as the hero is while a counter-blow
-## waits, a wheel hanging over its head, and he runs in with the heavy one.
+## A last-instant roll (`foe` null: the nearest hunting them, a named one
+## too, as it has just missed) or a finisher on `foe` opens it: rimmed in gold
+## as the hero is while a counter-blow waits, a wheel hanging over its head,
+## and he runs in with the heavy one.
 func call_on(foe: Enemy) -> void:
 	var now := GameClock.played()
 	if down() or now < _next_call:
 		return
 	if foe == null:
-		foe = _nearest(world.player.global_position)
-	if foe == null or not _fights(foe):
+		foe = _nearest(world.player.global_position, _there)
+	elif not _fights(foe):
+		foe = null
+	if foe == null:
 		return
 	_next_call = now + CALL_EVERY
 	_hero_fought = now
@@ -406,16 +418,21 @@ func _close() -> void:
 	_cue = null
 
 
-## A foe he may strike: hunting them, and there to be struck.
-func _fights(foe: Enemy) -> bool:
+## A foe hunting them, near and there to be struck.
+func _there(foe: Enemy) -> bool:
 	return foe.hunting and not foe.dying and not foe.faded and foe.state != EnemyState.PILE and not foe.is_queued_for_deletion() \
 			and foe.global_position.distance_to(world.player.global_position) <= KEEPS_WITHIN
 
 
-func _nearest(to: Vector2) -> Enemy:
+## One he goes in on.
+func _fights(foe: Enemy) -> bool:
+	return _there(foe) and foe.lets_in()
+
+
+func _nearest(to: Vector2, which: Callable) -> Enemy:
 	var best: Enemy = null
 	for foe: Enemy in get_tree().get_nodes_in_group("mobs"):
-		if _fights(foe) and (best == null or foe.global_position.distance_to(to) < best.global_position.distance_to(to)):
+		if which.call(foe) and (best == null or foe.global_position.distance_to(to) < best.global_position.distance_to(to)):
 			best = foe
 	return best
 
@@ -426,7 +443,7 @@ func _pick_foe() -> Enemy:
 	var now := GameClock.played()
 	if _opened != 0:
 		var open := instance_from_id(_opened) as Enemy
-		if now < _open_until and open != null and _fights(open):
+		if now < _open_until and open != null and _there(open):
 			return open
 		_opened = 0
 		_close()
@@ -434,9 +451,31 @@ func _pick_foe() -> Enemy:
 		return null
 	var at := instance_from_id(_foe) as Enemy
 	if at == null or not _fights(at):
-		at = _nearest(global_position)
+		at = _nearest(global_position, _fights)
 		_foe = at.get_instance_id() if at != null else 0
 	return at
+
+
+## Waiting on a named foe that hasn't missed the hero yet: behind them, out
+## of a swing at them. False with none to wait on, or no room there.
+func _hold_back(delta: float) -> bool:
+	var foe := _nearest(global_position, _there)
+	if foe == null or foe.lets_in() or world.player.dead:
+		_waited = 0.0
+		return false
+	if GameClock.played() - _hero_fought <= HELPS_SECONDS:
+		_waited += delta
+	if _waited > HELD_OFF:
+		GameState.mark_seen(Company.SAID % "held_off")
+	var hero := world.player.global_position
+	var back := hero + foe.global_position.direction_to(hero) * BACK
+	if not Packs.walks_straight(world.map, hero, back):
+		return false
+	if global_position.distance_to(back) > 3.0:
+		_walk_to(back, HURRY, delta)
+	else:
+		_stand(delta)
+	return true
 
 
 ## Up to its side, and the wheel up once he is there and has his breath back.
@@ -458,6 +497,8 @@ func _fight(foe: Enemy, delta: float) -> void:
 		_raise(foe, opened)
 
 
+## The side of a foe at `at` nearest him, over open ground from it, or the
+## foe itself where it has none.
 func _flank(at: Vector2, reach: float) -> Vector2:
 	var toward := at.direction_to(world.player.global_position)
 	if toward == Vector2.ZERO:
@@ -465,7 +506,7 @@ func _flank(at: Vector2, reach: float) -> Vector2:
 	var spots: Array[Vector2] = [at + toward.rotated(BESIDE) * reach, at + toward.rotated(-BESIDE) * reach]
 	spots.sort_custom(func(a: Vector2, b: Vector2) -> bool: return global_position.distance_to(a) < global_position.distance_to(b))
 	for spot in spots:
-		if world.map.is_walkable(Packs.cell_of(spot)):
+		if Packs.walks_straight(world.map, at, spot):
 			return spot
 	return at
 
@@ -504,12 +545,15 @@ func _bring_down(delta: float) -> void:
 	var gone := _wheel.create_tween()
 	gone.tween_interval(0.12)
 	gone.tween_callback(func() -> void: _wheel.visible = _wind >= 0.0 or down())
-	if foe == null or not _fights(foe):
+	# A named foe that struck the hero under it calls the blow off.
+	if foe == null or not (_there(foe) if _heavy else _fights(foe)):
 		return
 	_strike(foe)
 
 
 func _strike(foe: Enemy) -> void:
+	if not foe.named.is_empty():
+		_waited = 0.0
 	var had := int(foe.fighter["hp"])
 	var raw := Bestiary.variance(HeroRules.attack(GameState.hero, GameState.pack) * SHARE * (HEAVY if _heavy else 1.0), GameState.roll)
 	if _heavy:

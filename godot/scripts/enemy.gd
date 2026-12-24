@@ -859,11 +859,20 @@ func target() -> Node2D:
 	return world.companion if _at_companion and Fought.up(world.companion) else world.player
 
 
+## Whether the companion goes in on it: on a named foe only once its blow has
+## missed the hero, and until one lands (EliteBrain.missed), so a hero who
+## stands in its blows wins nothing from behind them.
+func lets_in() -> bool:
+	return named.is_empty() or not brain is EliteBrain or (brain as EliteBrain).missed
+
+
 ## Looks again at who to fight: whoever struck it last, else the hero
 ## (Fought.goes_for_companion), never in the middle of a bite, a shot or a
-## trick it has told.
+## trick it has told. One called up by a named foe came for the hero: drawn
+## off by the companion, Greymaw's wolves left a warrior who stood still to
+## win one fight in seven.
 func _pick() -> void:
-	if not Fought.up(world.companion):
+	if called or not Fought.up(world.companion):
 		_at_companion = false
 		return
 	var now := GameClock.played()

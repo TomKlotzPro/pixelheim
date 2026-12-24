@@ -30,7 +30,6 @@ var _map := ""
 ## is none of his business.
 var _felled := ""
 var _slipped := 0
-var _drunk := 0
 var _hunted := 0
 
 
@@ -42,7 +41,6 @@ func _ready() -> void:
 	add_child(_words)
 	visible = false
 	_slipped = world.player.slipped
-	_drunk = world.player.drunk
 	_hunted = GameState.progression.hunted.size()
 	GameState.monster_slain.connect(func(kind: String) -> void: _felled = kind)
 	GameState.hp_changed.connect(func(hp: int, _most: int) -> void:
@@ -89,11 +87,11 @@ func now() -> Dictionary:
 		"foe": kind,
 		"named": GameState.progression.hunted.size() > _hunted,
 		"slipped": world.player.slipped > _slipped,
-		"drank": world.player.drunk > _drunk,
 		"rose": who.falls > 0,
 		"helped": who.hands > 0,
 		"together": who.together > 0,
 		"fell": Company.SAID % "hero_fell" in GameState.progression.story_seen,
+		"held": Company.SAID % "held_off" in GameState.progression.story_seen,
 		"idle": who.still_for() > STILL_S,
 	}
 

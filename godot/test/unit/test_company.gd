@@ -25,6 +25,22 @@ class QuietFx extends WorldFx:
 		pass
 
 
+## A named foe hunting the hero, that lets the companion in or doesn't.
+class NamedFoe extends Enemy:
+	var open := false
+
+	func _ready() -> void:
+		add_to_group("mobs")
+		hunting = true
+		fighter = Hunts.fighter("greymaw")
+		named = Hunts.named("greymaw")
+		set_physics_process(false)
+		set_process(false)
+
+	func lets_in() -> bool:
+		return open
+
+
 var _world: World
 var _hero: Player
 
@@ -167,7 +183,7 @@ func test_he_comes_back_from_a_save() -> void:
 func test_every_line_of_his_can_be_said_and_only_once() -> void:
 	var says: Array = Company.data()["says"]
 	assert_between(says.size(), 15, 20)
-	var known := ["map", "region", "night", "rain", "foe", "named", "slipped", "drank", "rose", "helped", "together", "fell", "idle"]
+	var known := ["map", "region", "night", "rain", "foe", "named", "slipped", "rose", "helped", "together", "fell", "held", "idle"]
 	var seen: Array = []
 	for each: Dictionary in says:
 		var when: Dictionary = each["when"]
@@ -188,6 +204,16 @@ func test_a_foe_goes_for_whoever_struck_it_last() -> void:
 	assert_false(Fought.goes_for_companion(0.2, 0.5), "the hero struck since")
 	assert_false(Fought.goes_for_companion(100.0, 100.0), "nobody has: the hero")
 	assert_false(Fought.goes_for_companion(100.0, Fought.GRUDGE_SECONDS), "an old blow is forgotten")
+	var him := _walking()
+	var foe := NamedFoe.new()
+	foe.world = _world
+	add_child_autofree(foe)
+	for called: bool in [false, true]:
+		foe.called = called
+		foe._companion_struck = GameClock.played()
+		foe._keeps_until = 0.0
+		foe._pick()
+		assert_eq(foe.target(), _hero as Node2D if called else him as Node2D, "one called up by another came for the hero")
 
 
 func test_a_mark_strikes_everyone_it_is_drawn_over() -> void:
@@ -202,6 +228,57 @@ func test_a_mark_strikes_everyone_it_is_drawn_over() -> void:
 	_world.companion = null
 	assert_eq(Fought.caught(_world, both), [_hero] as Array[Node2D], "alone, the hero")
 	assert_eq(Fought.caught(_world, on_him), [] as Array[Node2D], "or nobody")
+
+
+# --- His way about -------------------------------------------------------------------
+
+## A wall beside the spot he makes for stops a body, not him: he goes round to
+## it and all the way there.
+func test_he_walks_right_up_to_a_spot_by_a_wall() -> void:
+	var him := _walking()
+	var open := MapData.new()
+	open.size = Vector2i(12, 6)
+	for x in range(1, 11):
+		for y in range(1, 5):
+			open.grid[Vector2i(x, y)] = "grass"
+	open.grid.erase(Vector2i(5, 2))
+	open.grid.erase(Vector2i(5, 3))
+	_world.map = open
+	him.global_position = Vector2(2.5, 2.5) * 16.0
+	var spot := Vector2(6.05, 2.5) * 16.0
+	assert_false(Packs.walks_straight(open, him.global_position, spot), "the wall's between")
+	for tick in 120:
+		him._walk_to(spot, Companion.PACE, 1.0 / 60.0)
+		assert_true(open.is_walkable(Packs.cell_of(him.global_position)), "never through it")
+	assert_almost_eq(him.global_position, spot, Vector2.ONE)
+
+
+## A named foe that hasn't missed the hero is theirs: he waits behind them, out
+## of its way, and has a word on it after; once it misses he goes to it.
+func test_he_waits_behind_the_hero_until_a_named_foe_misses() -> void:
+	var him := _walking()
+	var open := MapData.new()
+	open.size = Vector2i(20, 9)
+	for x in 20:
+		for y in 9:
+			open.grid[Vector2i(x, y)] = "grass"
+	_world.map = open
+	_hero.global_position = Vector2(8.5, 4.5) * 16.0
+	him.global_position = _hero.global_position + Vector2(16, 0)
+	var foe := NamedFoe.new()
+	add_child_autofree(foe)
+	foe.global_position = _hero.global_position + Vector2(24, 0)
+	him.hero_fights(5)
+	for tick in 60:
+		him._physics_process(1.0 / 60.0)
+	assert_lt(him.global_position.x, _hero.global_position.x - 15.0, "the hero stands between")
+	assert_does_not_have(GameState.progression.story_seen, Company.SAID % "held_off")
+	him._physics_process(Companion.HELD_OFF)
+	assert_has(GameState.progression.story_seen, Company.SAID % "held_off", "waited a while, he says so after")
+	foe.open = true
+	for tick in 30:
+		him._physics_process(1.0 / 60.0)
+	assert_lt(him.global_position.distance_to(foe.global_position), 28.0, "it missed: at its side")
 
 
 # --- Falling and getting up ----------------------------------------------------------

@@ -19,6 +19,9 @@ const TILE := 16.0
 const BREATHER := 1.0
 ## What is left of its moves' waits once a blow that would have spent it lands.
 const PRESSED := 0.4
+## Ready to strike this long and never in reach of the hero, it has missed
+## them as surely.
+const KEPT_OFF := 4.0
 ## The share of its health where a named monster's second act begins: the
 ## boss bar's notch (PIX-624).
 const ACT_AT := 0.5
@@ -59,6 +62,9 @@ var _told := 0
 var _hurt := -1
 ## When one of its marks last struck the hero (GameClock seconds).
 var _struck_at := -1.0
+## Whether its last blow at the hero missed them: the companion's time to go
+## in on a named foe (Enemy.lets_in), until one lands.
+var missed := false
 ## Marks of the cast told now still to be laid (a floor's second colour).
 var _later: Array[Tween] = []
 
@@ -107,6 +113,7 @@ func _physics_process(delta: float) -> void:
 			for other in moves:
 				other["cooldown"] = maxf(other["cooldown"], BREATHER)
 			return
+	missed = missed or moves.all(func(slot: Dictionary) -> bool: return slot["cooldown"] < -KEPT_OFF)
 
 
 ## Half its health gone (PIX-624): a roar in the log, a roar heard, the
@@ -342,6 +349,7 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 		# The opening is the hero's: only a blow they took closes it.
 		if took > 0 and who == world.player:
 			_hurt = _told
+			missed = false
 		if String(move["move"]) == "drain" and took > 0:
 			enemy.fighter["hp"] = mini(int(enemy.fighter["maxHp"]), int(enemy.fighter["hp"]) + took)
 			world.fx.float_number(took, enemy.global_position + Vector2(0, -18), DRAINED, false, enemy)
@@ -362,6 +370,8 @@ func _end_move(move: Dictionary) -> void:
 		enemy.end_cast()
 		return
 	telling = "spent"
+	# Its bolts are still flying: whether they missed is known as it rises.
+	missed = missed or not move.has("speed")
 	_rest = enemy.create_tween()
 	_rest.tween_property(enemy.sprite, "modulate", SPENT, 0.1)
 	_rest.parallel().tween_property(enemy.sprite, "skew", SPENT_LEAN, 0.1)
@@ -381,6 +391,7 @@ func _bolt_hurt(told: int) -> void:
 	if told != _told or _hurt == told:
 		return
 	_hurt = told
+	missed = false
 	if _rest != null and _rest.is_running():
 		_rest.kill()
 		_press()
@@ -389,6 +400,7 @@ func _bolt_hurt(told: int) -> void:
 
 ## Up from being spent, its own colour and shape back.
 func _rise() -> void:
+	missed = _hurt != _told
 	enemy.sprite.modulate = Color.WHITE
 	enemy.sprite.skew = 0.0
 	enemy.end_cast()

@@ -12237,6 +12237,10 @@ msgid "He said something about my trousers. I don't speak goblin, but you can te
 msgstr "Il a dit du mal de ma culotte. Je ne parle pas gobelin, mais ça s'entend."
 
 #: assets/data/companion.json
+msgid "I go in when it misses you. It wasn't missing. Have you tried not being there?"
+msgstr "Moi, j'y vais quand ça vous rate. Ça ne vous ratait pas. Vous avez essayé de ne pas être là ?"
+
+#: assets/data/companion.json
 msgid "I had a barn out this way. And cows. ...Walk on, I'll catch you up."
 msgstr "J'avais une grange, par là. Et des vaches. …Avancez, je vous rattrape."
 
@@ -12279,10 +12283,6 @@ msgstr "Écoutez ! Ce bourdonnement… Non. C'est mon ventre."
 #: assets/data/companion.json
 msgid "Nothing on him at all. That's what comes of skipping breakfast."
 msgstr "Rien que des os. Voilà où ça mène, de sauter le petit-déjeuner."
-
-#: assets/data/companion.json
-msgid "One of Vex's? I'd have the cheese. Same thing, but you can chew it."
-msgstr "C'est du Vex, ça ? Prenez donc du fromage. Ça remet d'aplomb, et ça se mâche."
 
 #: assets/data/companion.json
 msgid "Rain. The cheese goes under the cloak. I'll dry."
