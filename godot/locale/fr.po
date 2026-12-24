@@ -24194,7 +24194,7 @@ msgstr "%s est sur la touche %d."
 
 #: scripts/skills_screen.gd
 msgid "%s, path of %s"
-msgstr "%s, voie : %s"
+msgstr "%s, voie : %s"
 
 #: scripts/skills_screen.gd
 msgid "%sx %s %s · %s"
@@ -24894,7 +24894,7 @@ msgstr "Attaque avec les arcs, les dagues et les compétences de DEX (Tir ajust�
 
 #: scripts/state/skills.gd
 msgid "Below 30% HP"
-msgstr "Sous 30 % de PV"
+msgstr "Sous 30 % de PV"
 
 #: scripts/state/skills.gd
 msgid "Burn a second"

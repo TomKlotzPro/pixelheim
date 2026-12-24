@@ -385,10 +385,10 @@ func _write_points(hero: HeroState) -> void:
 		waiting = Text.t("The tree is whole: spend them beyond it, in Stats.")
 	if waiting == "":
 		return
-	var lines := Book.broken(waiting, 1 if Book.wide(waiting, 18) < 200.0 else 3, 18)
-	for i in lines.size():
-		var mid := EDGES.x + 4.0 + Book.wide(lines[i], 18) / Book.PX / 2.0
-		_line(lines[i], mid, _marks["title"][1] + 19.0 + i * LEAD, 18, UiStyle.FADED)
+	var note := Book.ink("\n".join(Book.broken(waiting, 1 if Book.wide(waiting, 18) < 200.0 else 3, 18)), 18, UiStyle.FADED)
+	note.position = Book.box(_marks["title"]).position + Vector2(0, 42)
+	_paper(view, Rect2(note.position / Book.PX, note.get_combined_minimum_size() / Book.PX).grow_individual(2, 0, 2, 1))
+	view.add_child(note)
 
 
 ## A line of ink written round `mid`, `at` the middle of its small letters,
@@ -711,7 +711,15 @@ func _figures(entry: Dictionary, path: bool, room: float) -> HBoxContainer:
 	if path:
 		row.add_child(Book.ink(entry["signature"]["name"], 17, UiStyle.INK, true))
 	if own != "":
-		row.add_child(Book.ink(own, 17, UiStyle.FADED))
+		var figures := Book.ink(own, 17, UiStyle.FADED)
+		row.add_child(figures)
+		if row.get_combined_minimum_size().x > room:
+			Book.sized(figures, 16)
+			if path:
+				# A longer language's: the name gives way, never the numbers.
+				var called := row.get_child(0) as Label
+				called.custom_minimum_size.x = minf(Layout.words_width(called), room - figures.get_combined_minimum_size().x - 8.0)
+				Layout.ellipsis(called)
 	if not path and entry["kind"] != "active":
 		for change: Array in Skills.change(GameState.hero, GameState.pack, entry):
 			var said: Array[Control] = [Book.ink(change[0], 17, UiStyle.FADED), Book.ink(change[2], 18, UiStyle.GAIN, true)]

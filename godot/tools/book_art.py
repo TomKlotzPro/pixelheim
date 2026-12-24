@@ -27,6 +27,11 @@ import sys
 
 from PIL import Image, ImageChops, ImageDraw
 
+# The climb is drawn by the map's own hand: its peak, its pines and flags.
+from map_ink import DRAGON, MARKS, PINES, drawn, noise as jag, peak
+
+_, FLAG, FLAG_FAR = MARKS[:3]
+
 SCALE = 3
 WIDE, TALL = 427, 240
 OUT = "assets/ui/book"
@@ -1218,185 +1223,6 @@ hhGg.hGGg
     mark(img, "level_tag.png", x, y)
 
 
-# The map's own hand: its inks, a peak and the stamps the climb is made of,
-# copied from tools/map_ink.py so that this script stands alone.
-MAP_INKS = {
-    ".": (0, 0, 0, 0), "K": (58, 36, 20, 255), "s": (58, 36, 20, 70),
-    "h": (255, 252, 240, 255), "l": (232, 226, 206, 255), "m": (196, 190, 172, 255),
-    "d": (150, 143, 134, 255), "D": (112, 104, 100, 255), "t": (132, 92, 58, 255),
-    "T": (203, 163, 112, 255), "R": (176, 58, 30, 255), "r": (216, 98, 62, 255),
-    "W": (255, 250, 234, 255), "w": (226, 207, 162, 255), "N": (142, 136, 128, 255),
-    "n": (190, 184, 172, 255), "G": (242, 193, 78, 255), "Y": (250, 214, 110, 255),
-}
-
-
-def jag(seed: int, at: float) -> float:
-    """Smooth noise along a line, -1 to 1."""
-    def dot(i: int) -> float:
-        n = (i * 374761393 + seed * 1442695041) & 0xFFFFFFFF
-        n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF
-        return ((n ^ (n >> 16)) & 0xFFFF) / 32767.5 - 1.0
-    i = math.floor(at)
-    t = at - i
-    t = t * t * (3 - 2 * t)
-    return dot(i) * (1 - t) + dot(i + 1) * t
-
-
-def peak(wide: int, tall: int, seed: int) -> Image.Image:
-    """One mountain `wide` by `tall`."""
-    art = Image.new("RGBA", (wide, tall), (0, 0, 0, 0))
-    apex = wide * (0.46 + 0.07 * jag(seed, 0.5))
-    # Its slopes' jags: as many up a tall one as up a small one, or it is a fir.
-    rough = min(max(0.6, wide / 16.0), 2.8)
-    beat = 0.42 * min(1.0, 34 / tall)
-    edges = []
-    for y in range(tall):
-        t = y / (tall - 1)
-        # Steep at the head, spreading at the foot.
-        spread = 0.72 * t + 0.28 * t * t
-        west = apex - apex * spread + rough * jag(seed + 1, y * beat) * min(1.0, t * 3)
-        east = apex + (wide - 1 - apex) * spread + rough * jag(seed + 2, y * beat) * min(1.0, t * 3)
-        ridge = apex + (wide * 0.10) * t + rough * 1.5 * jag(seed + 3, y * beat * 0.86) * min(1.0, t * 2.5)
-        west = max(0, round(west))
-        east = min(wide - 1, round(east))
-        edges.append((west, min(max(round(ridge), west + 1), east - 1) if east - west > 2 else round(apex), east))
-    pixels = art.load()
-    for y, (west, ridge, east) in enumerate(edges):
-        for x in range(west, east + 1):
-            if x <= ridge:
-                # The lit face, a little greyer toward its foot and its edge.
-                tone = "h" if x > west + 1 or y < tall * 0.5 else "l"
-            else:
-                tone = "d" if x < east - 1 else "D"
-            pixels[x, y] = MAP_INKS[tone]
-    # Creases: off the ridge every few rows, down each face.
-    step = max(3, round(tall / 5))
-    for n, top in enumerate(range(step // 2 + 1, tall - 1, step)):
-        x, y = edges[top][1], top
-        run = max(2, round((tall - top) * (0.55 + 0.25 * jag(seed + 9, n))))
-        for i in range(run):
-            px, py = x + 1 + round(i * 0.8), y + i
-            if py < tall and px < edges[py][2]:
-                pixels[px, py] = MAP_INKS["D"]
-        for i in range(max(2, run // 2)):
-            px, py = x - 1 - round(i * 0.7), y + 1 + i
-            if py < tall and px > edges[py][0]:
-                pixels[px, py] = MAP_INKS["m"]
-    # The pen: the slopes' lines, darker down the shaded side.
-    for y, (west, ridge, east) in enumerate(edges):
-        before = edges[y - 1] if y else (west, ridge, east)
-        for x in range(west, max(west, before[0] - 1) + 1):
-            pixels[x, y] = MAP_INKS["K"]
-        for x in range(min(east, before[2] + 1), east + 1):
-            pixels[x, y] = MAP_INKS["K"]
-    # The foot fades into the ground, a pixel in two, then one in three.
-    for x in range(wide):
-        for up, keep in ((0, 3), (1, 2)):
-            y = tall - 1 - up
-            r, g, b, a = pixels[x, y]
-            if a and (x + up) % keep:
-                pixels[x, y] = (r, g, b, 90)
-    return art
-
-
-def drawn(rows: str) -> Image.Image:
-    """A stamp drawn by hand, a letter a pixel."""
-    lines = rows.strip("\n").split("\n")
-    wide = max(len(line) for line in lines)
-    art = Image.new("RGBA", (wide, len(lines)), (0, 0, 0, 0))
-    for y, line in enumerate(lines):
-        for x, letter in enumerate(line):
-            art.putpixel((x, y), MAP_INKS[letter])
-    return art
-
-
-PINES = ["""
-...K...
-..KhK..
-..KlK..
-.KhmdK.
-..KmK..
-.KlmdK.
-KhlmddK
-.KlmdK.
-KhlmmdK
-KllmddK
-.KKtKK.
-.sstsss
-""", """
-...K...
-..KhK..
-.KhmK..
-..KmdK.
-.KlmK..
-.KhmdK.
-KhlmddK
-..KmdK.
-.KlmmdK
-KhlmmdK
-.KKtKK.
-.sstsss
-""", """
-.......
-...K...
-..KhK..
-..KlK..
-.KhmdK.
-.KlmdK.
-..KmK..
-.KhmmdK
-KhlmmdK
-KlmmddK
-.KKtKK.
-.sstsss
-"""]
-FLAG = """
-...KK........
-..KWRKKK.....
-..KWRrrRKKK..
-..KWRrRRRRRKK
-..KWRRRRRRRRK
-..KWRRRRRKKK.
-..KWRRKKK....
-..KWKK.......
-..KwK........
-..KwK........
-..KwK........
-.KKwKKs......
-.KKKKKsss....
-"""
-FLAG_FAR = """
-...KK........
-..KWNKKK.....
-..KWNnnNKKK..
-..KWn.....NKK
-..KWN......nK
-..KWn..NNKKK.
-..KWNnKK.....
-..KWKK.......
-..KwK........
-..KwK........
-..KwK........
-.KKwKKs......
-.KKKKKsss....
-"""
-DRAGON = """
-...........K...................
-..........KRK......KK..........
-.........KRrRK...KKRRK.........
-........KRrrRRK.KRrRRRK........
-...K...KRrrRRRRKRrrRRRRK.......
-..KRK..KRrRRKRRKRrRRKKRRK......
-.KRRKKKRRRRRRRRRRRRK..KKK......
-KRYRRRRRRRRRRRRRRRRRKK.........
-.KRRRKKKRRRRRRRRRRRRRRKK....KK.
-..KKK...KKrrrrRRRRKKRRRRKKKKRRK
-..........KKKKKKKK..KKRRRRRRRK.
-............K.K.......KKKKKKK..
-............KK.KK..............
-"""
-
-
 # The climb.
 CAMPS = {"1,a": (314, 97), "1,b": (358, 97), "2,a": (318, 72), "2,b": (355, 71), "3,a": (318, 39), "3,b": (348, 31)}
 START = (335, 114)
@@ -1940,7 +1766,7 @@ def marks() -> dict:
             "card": {"box": [x0, y0, x1 - x0 + 1, y1 - y0 + 1], "picture": [x0 + 28, y0 + 29], "name": [x0 + 56, y0 + 6, 86, 12],
                      "kind": [x0 + 56, y0 + 17, 86, 7], "words": [x0 + 56, y0 + 25, 86, 31], "numbers": [x0 + 56, y0 + 48, 86, 8],
                      "button": [x0 + 14, y0 + 60, 117, 16]},
-            "camp_card": {"picture": [x0 + 28, y0 + 26], "words": [x0 + 56, y0 + 19, 86, 25], "signature": [x0 + 12, y0 + 45, 130, 13]},
+            "camp_card": {"picture": [x0 + 28, y0 + 26], "words": [x0 + 56, y0 + 19, 86, 25], "signature": [x0 + 12, y0 + 48, 130, 10]},
             "pin": [270, 135], "keys": [0, 224, 427, 11],
         },
         "stats": stats_marks(),
