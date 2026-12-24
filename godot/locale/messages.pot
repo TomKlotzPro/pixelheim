@@ -20217,11 +20217,11 @@ msgid "Art by Shade (merchant-shade.itch.io)"
 msgstr ""
 
 #: assets/data/story.json
-msgid "Aske: \"A hundred-year-old wick. Nobody sneeze.\""
+msgid "Aske: \"Dusk I light them. Dawn I put them out.\""
 msgstr ""
 
 #: assets/data/story.json
-msgid "Aske: \"Dusk I light them. Dawn I put them out.\""
+msgid "Aske: \"I've put the others out. ...A hundred-year-old wick. Nobody sneeze.\""
 msgstr ""
 
 #: assets/data/story.json
@@ -20250,6 +20250,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "Down the mountain road, for the first time in fifty years, comes Morvax."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Everyone is here. Nobody rang a bell."
 msgstr ""
 
 #: assets/data/story.json
@@ -20498,10 +20502,6 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "The tally marks"
-msgstr ""
-
-#: assets/data/story.json
-msgid "The whole village has come up to the gate. Nobody rang a bell."
 msgstr ""
 
 #: assets/data/story.json

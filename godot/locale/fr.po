@@ -20217,12 +20217,12 @@ msgid "Art by Shade (merchant-shade.itch.io)"
 msgstr "Graphismes de Shade (merchant-shade.itch.io)"
 
 #: assets/data/story.json
-msgid "Aske: \"A hundred-year-old wick. Nobody sneeze.\""
-msgstr "Aske : « Une mèche de cent ans. Que personne n'éternue. »"
-
-#: assets/data/story.json
 msgid "Aske: \"Dusk I light them. Dawn I put them out.\""
 msgstr "Aske : « Au crépuscule, je les allume. À l'aube, je les éteins. »"
+
+#: assets/data/story.json
+msgid "Aske: \"I've put the others out. ...A hundred-year-old wick. Nobody sneeze.\""
+msgstr "Aske : « J'ai éteint les autres. ...Une mèche de cent ans. Que personne n'éternue. »"
 
 #: assets/data/story.json
 msgid "Beside it an old man sits up, as if he'd heard you coming."
@@ -20251,6 +20251,10 @@ msgstr "Messager. Vous avez vu le fond du Caveau, et vous avez laissé la lampe.
 #: assets/data/story.json
 msgid "Down the mountain road, for the first time in fifty years, comes Morvax."
 msgstr "Par la route de la montagne, pour la première fois en cinquante ans, Morvax descend."
+
+#: assets/data/story.json
+msgid "Everyone is here. Nobody rang a bell."
+msgstr "Tout le monde est là. Personne n'a sonné la cloche."
 
 #: assets/data/story.json
 msgid "Everyone takes a step back. Maren doesn't."
@@ -20499,10 +20503,6 @@ msgstr "Le ciel grisaille derrière la montagne. Fafnyr s'affaisse sur la place,
 #: assets/data/story.json
 msgid "The tally marks"
 msgstr "Les bâtons"
-
-#: assets/data/story.json
-msgid "The whole village has come up to the gate. Nobody rang a bell."
-msgstr "Tout le village est monté jusqu'à la porte. Personne n'a sonné la cloche."
 
 #: assets/data/story.json
 msgid "The wind turns, and brings the mountain's smoke down the pass. There's a voice in it, very large and mostly asleep."

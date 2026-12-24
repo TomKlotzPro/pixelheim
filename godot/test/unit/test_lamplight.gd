@@ -240,6 +240,37 @@ func test_a_lit_window_is_its_glass_not_an_orb() -> void:
 	assert_eq(int(looks.get("post", 0)) + int(looks.get("bracket", 0)) + int(looks.get("double", 0)), view.lamps.size(), "every lamp in a look of its own")
 
 
+## The street lamps a scene holds dark (the first lamp's night) come back,
+## the nearest first, and none is left out of the nights after.
+func test_lamps_held_dark_for_a_scene_all_come_back() -> void:
+	GameState.progression.prologue = Prologue.DONE
+	GameState.settlement.town_tier = Town.MAX_TIER
+	GameState.settlement.projects.assign(Town.projects_through(Town.MAX_TIER))
+	GameState.world.steps = 0.75 * DayNight.DAY_CYCLE_STEPS
+	var view := _view(MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), 1))
+	var burning := func() -> Array:
+		return view.lamps.filter(func(lamp: Dictionary) -> bool:
+			var light: Variant = lamp["glow"].get_meta("light") if lamp["glow"].has_meta("light") else null
+			assert_eq(lamp["glow"].visible, lamp["flame"].visible, "a halo with its glass")
+			assert_true(light == null or light.get_meta("unlit", false) != lamp["flame"].visible, "and a pool")
+			return lamp["flame"].visible).map(func(lamp: Dictionary) -> Vector2i: return lamp["cell"])
+	view.set_night(true)
+	assert_eq(burning.call().size(), view.lamps.size())
+	view.light_lamps(0)
+	view.set_night(true)
+	assert_eq(burning.call(), [], "held dark")
+	view.light_lamps(2, FirstLamp.GATE)
+	var pair: Array = burning.call()
+	pair.sort()
+	assert_eq(pair, [Vector2i(38, 3), Vector2i(42, 3)], "the gate's own two first")
+	view.light_lamps(view.lamps.size())
+	assert_eq(burning.call().size(), view.lamps.size(), "none left dark")
+	view.set_night(false)
+	assert_eq(burning.call(), [], "out by day as ever")
+	view.set_night(true)
+	assert_eq(burning.call().size(), view.lamps.size(), "and lit the next night")
+
+
 func test_a_pool_of_light_waits_for_its_glass() -> void:
 	# PIX-526: at dusk a cold lamp's or a dark window's pool showed on the
 	# ground; the evening's windows light one by one before the lamps.

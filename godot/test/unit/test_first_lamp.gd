@@ -178,6 +178,26 @@ func test_the_scene_is_cut_to_its_cue_and_every_line_is_read() -> void:
 				assert_lte(float(lines[i]["t"]) + hold, float(lines[i + 1]["t"]) + 0.001, "gone before the next: %s" % lines[i]["text"])
 
 
+## The night is dark for it: the street lamps out before the picture shows,
+## the first lamp lit alone, the others back one by one, all of them burning
+## by the time Morvax counts.
+func test_the_first_lamp_burns_alone_and_then_the_others_come_back() -> void:
+	for ending: String in [Homecoming.HOME, Homecoming.STAY]:
+		var steps := _played(ending, false)
+		var of := func(kind: String) -> Array: return steps.filter(func(step: Dictionary) -> bool: return step["kind"] == kind)
+		var lamps: Array = of.call("lamps")
+		assert_eq(int(lamps[0]["lit"]), 0)
+		assert_lt(steps.find(lamps[0]), steps.find(of.call("fade")[0]), "dark from the first picture")
+		var burning := 0
+		for step: Dictionary in lamps.slice(1):
+			assert_gt(float(step["t"]), float(of.call("show")[0]["t"]) + 5.0, "alone a good while")
+			assert_gt(int(step.get("lit", 99)), burning, "one more")
+			burning = int(step.get("lit", 99))
+		assert_false(lamps[-1].has("lit"), "then all of them")
+		var count: Dictionary = of.call("caption").filter(func(step: Dictionary) -> bool: return "Forty-two" in step["text"])[0]
+		assert_lt(float(lamps[-1]["t"]), float(count["t"]), "before he says how many")
+
+
 ## Every actor stands on a cell of the town's one can stand on, whatever its
 ## age once the story is told, clear of the hero's.
 func test_everyone_has_a_place_at_the_gate() -> void:

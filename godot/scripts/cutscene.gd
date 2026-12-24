@@ -32,7 +32,7 @@ const TYPE_S := 0.035
 ## The least a line stands whole once it has typed itself out (s).
 const WHOLE_S := 1.2
 ## What a step can be.
-const KINDS := ["stage", "fade", "caption", "card", "tint", "ash", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "sky", "glow", "sound", "dream", "show"]
+const KINDS := ["stage", "fade", "caption", "card", "tint", "ash", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "sky", "glow", "sound", "dream", "show", "lamps"]
 ## The longest a scene holds its frame for its theme's pack (the web's,
 ## PIX-518), in seconds: past them it plays to the game's own tune.
 const THEME_WAIT_S := 6.0
@@ -377,12 +377,18 @@ func _run(step: Dictionary) -> void:
 			# A line passed with E drops the sounds on the way to the next
 			# (PIX-576: they all played at once, two bells at the name).
 			if not _passing:
-				Sound.play(String(step["event"]))
+				Sound.play(String(step["event"]), true, 1.0, float(step.get("db", 0.0)))
 		"dream":
 			_dream()
 		"show":
 			# What already stands in the place, unseen (the gate's lit lamp).
 			get_tree().call_group(String(step["group"]), "show")
+		"lamps":
+			# The place's street lamps: `lit` of them, the nearest `from` first,
+			# all without it. The scene over, they all burn (_give_back).
+			if _placed:
+				_took["lamps"] = true
+				world.view.light_lamps(int(step.get("lit", world.view.lamps.size())), Vector2i(_cell(step.get("from", [0, 0]))))
 		"fade":
 			await _fade(1.0 if step["to"] == "black" else 0.0, float(step.get("seconds", 0.6)))
 		"caption":
@@ -614,6 +620,8 @@ func _give_back() -> void:
 	for node: Node in get_tree().get_nodes_in_group(STAGED):
 		node.queue_free()
 	_tracks.clear()
+	if _took.has("lamps"):
+		world.view.light_lamps(world.view.lamps.size())
 	var camera := world.camera_rig.camera
 	world.lights.story = 0.0
 	camera.offset = Vector2.ZERO
@@ -727,7 +735,7 @@ func _redden(step: Dictionary) -> void:
 ## A great light in the place at `cell`, reaching `radius` pixels (the
 ## summit's glow behind the ridge): `energy` at full dark, breathing unless
 ## `steady`. Named, a later step turns it up or down (`energy`, over
-## `seconds`).
+## `seconds`); its `haze` is how much of it hangs in the air.
 func _glow(step: Dictionary) -> void:
 	if not _placed:
 		return
@@ -753,7 +761,7 @@ func _glow(step: Dictionary) -> void:
 	var haze_of := light.get_child(0) as Sprite2D
 	_track(float(step.get("seconds", 0.0)), func(share: float) -> void:
 		light.set_meta("energy", lerpf(from, to, share))
-		haze_of.modulate.a = clampf(lerpf(from, to, share) * 0.35, 0.0, 0.8), light, true, still)
+		haze_of.modulate.a = clampf(lerpf(from, to, share) * float(step.get("haze", 0.35)), 0.0, 0.8), light, true, still)
 
 
 ## An actor standing in the place itself (`_place`), on `cell`: one of the
