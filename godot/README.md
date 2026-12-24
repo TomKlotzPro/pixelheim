@@ -580,7 +580,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/loot_pop/feature.gd` — Loot that pops, in the harness (PIX-492): `--loot` and the report's loot=, their rows beside this script and their flows in tools/flows.d/loot_pop.txt.
 - `scripts/features/market_day/feature.gd` — Market day in the world (PIX-619): the square drawn again when the day that brings the stalls or takes them begins with the hero in town, Barker Jory's cries by him, E at a stall's counter, and the report's market=.
 - `scripts/features/market_day/market_day.gd` — Market day's rules (PIX-619): every seventh day, from the Hamlet age on, visiting keepers set their stalls out on Pixelheim's square.
-- `scripts/features/mine_carts/feature.gd` — The mine's carts in the harness: their map layer (MineCartsLayer), E at one and its prompt, and the report's carts=, its row beside this script and its flows in tools/flows.d/mine_carts.txt.
+- `scripts/features/mine_carts/feature.gd` — The mine's carts in the game and its harness
 - `scripts/features/mine_carts/mine_carts.gd` — The mine's carts (the Blackiron Shafts' idea to play with): an ore cart stands at the end of its rail (a map's `track` cells, its own the `cart` one).
 - `scripts/features/mine_carts/mine_carts_layer.gd` — The mine's carts laid on a floor that has any (MineCarts), their rails under everyone who walks there.
 - `scripts/features/mirefen/feature.gd` — The Mirefen alive in the harness (PIX-401)

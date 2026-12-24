@@ -1,0 +1,3 @@
+# The mine's carts' harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--carts | <n> | every cart on the mine's rails sent on its way that many times, each run seen out, before the walk | carts | 132

@@ -40,6 +40,13 @@ func _sent(cells: Array[Vector2i], at: int, rocks: Dictionary) -> Dictionary:
 	return {"at": to, "rocks": left}
 
 
+## The floor with its carts and rocks as `stands` has them.
+func _stand(map: MapData, rails: Array[Array], stands: Dictionary) -> void:
+	map.shut = stands["rocks"].duplicate()
+	for i in rails.size():
+		map.shut[rails[i][stands["at"][i]]] = true
+
+
 ## Every open cell walked to from `from`.
 func _walked(map: MapData, from: Vector2i) -> Dictionary:
 	var seen := {from: true}
@@ -86,58 +93,53 @@ func test_a_cart_goes_to_the_other_end_and_away_from_rocks_it_stands_against() -
 	assert_eq(MineCarts.place_of(rail, 4, -1, 900.0), Vector2(8, 8), "and stops at the end")
 
 
-## Every state walked: a hero anywhere they can walk to, a cart sent whenever
-## they stand beside it. From each, every way out is still to be reached the
-## same way.
+## Every state a hero can find themselves in: a cart sent whenever, from
+## however far (a shot), the hero anywhere they can walk to, thrown off the
+## rail or not. From each, every way out is still to be come to by walking
+## and by pushing a cart from beside its rail alone.
 func test_every_state_leads_to_every_way_out() -> void:
 	var map := _floor()
 	var rails := MineCarts.rails_of(map)
-	var first := {"at": _starts(map, rails), "rocks": _rocks(map)}
-	# A state is where the hero may walk (its first cell stands for all of
-	# it), where the carts stand and the rocks left.
-	var states := {}
-	var before := {}
 	var out := {}
-	var next: Array[Dictionary] = [{"from": Depths.top(FLOOR), "floor": first}]
+	var before := {}
+	var next: Array[Dictionary] = [{"from": Depths.top(FLOOR), "floor": {"at": _starts(map, rails), "rocks": _rocks(map)}}]
 	while not next.is_empty():
 		var here: Dictionary = next.pop_back()
 		var stands: Dictionary = here["floor"]
-		map.shut = stands["rocks"].duplicate()
-		for i in rails.size():
-			map.shut[rails[i][stands["at"][i]]] = true
+		_stand(map, rails, stands)
 		var walked := _walked(map, here["from"])
-		var least: Vector2i = walked.keys().reduce(func(a: Vector2i, b: Vector2i) -> Vector2i: return a if a < b else b)
-		var key := var_to_str([least, stands])
+		# One stretch of floor is one state: any cell of it is come to from
+		# any other.
+		var first: Vector2i = walked.keys().min()
+		var key := var_to_str([first, stands])
 		if here.has("came"):
 			before.get_or_add(key, []).append(here["came"])
-		if states.has(key):
+		if out.has(key):
 			continue
-		states[key] = walked.size()
-		out[key] = map.portals.keys().filter(func(way: Vector2i) -> bool: return walked.has(way) or BlackIce.WAYS.any(func(step: Vector2i) -> bool: return walked.has(way + step)))
+		out[key] = map.portals.keys().filter(func(way: Vector2i) -> bool: return walked.has(way))
 		for i in rails.size():
 			var rail: Array[Vector2i] = rails[i]
-			var cart: Vector2i = rail[stands["at"][i]]
-			if not BlackIce.WAYS.any(func(step: Vector2i) -> bool: return walked.has(cart + step)):
-				continue
 			var sent := _sent(rail, stands["at"][i], stands["rocks"])
 			var then := {"at": stands["at"].duplicate(), "rocks": sent["rocks"]}
 			then["at"][i] = sent["at"]
-			# From every open cell round it, and thrown off it: wherever the
-			# hero stood as it went, they may be on either side of it now.
+			_stand(map, rails, then)
+			var known := {}
 			for cell: Vector2i in walked:
-				if cell in rail or (cell - cart).length_squared() == 1:
-					map.shut = then["rocks"].duplicate()
-					for j in rails.size():
-						map.shut[rails[j][then["at"][j]]] = true
-					var lands := MineCarts.aside(map, cell)
-					assert_true(map.is_walkable(lands), "%s: thrown from %s onto open ground" % [stands, cell])
-					next.append({"from": lands, "floor": then, "came": key})
-	gut.p("%d states" % states.size())
-	assert_gt(states.size(), 8)
-	assert_gt(map.portals.size(), 1)
+				var aside := MineCarts.aside(map, cell)
+				assert_true(map.is_walkable(aside) and not rail.has(aside), "%s: thrown from %s onto open ground" % [stands, cell])
+				for lands: Vector2i in [cell, aside]:
+					if map.is_walkable(lands) and not known.has(lands):
+						known.merge(_walked(map, lands))
+						next.append({"from": lands, "floor": then})
+			for step in BlackIce.WAYS:
+				var by := rail[stands["at"][i]] + step
+				if walked.has(by) and not rail.has(by):
+					next.append({"from": by, "floor": then, "came": key})
+	assert_gt(out.size(), 8, "carts sent and rocks broken")
+	assert_eq(map.portals.size(), 2, "the way up and the way down")
 	for way: Vector2i in map.portals:
 		var good := {}
-		for key: String in states:
+		for key: String in out:
 			if way in out[key]:
 				good[key] = true
 		var look: Array = good.keys()
@@ -146,7 +148,8 @@ func test_every_state_leads_to_every_way_out() -> void:
 				if not good.has(key):
 					good[key] = true
 					look.append(key)
-		assert_eq(good.size(), states.size(), "%s: held, never to come to %s" % [FLOOR, way])
+		for key: String in out:
+			assert_true(good.has(key), "held, never to come to %s: %s" % [way, key])
 
 
 func test_nobody_lives_or_arrives_where_a_cart_or_rocks_stand() -> void:
@@ -176,6 +179,15 @@ func test_the_three_uses() -> void:
 		for cell: Vector2i in alone:
 			assert_gt((home - cell).length(), 8.0, "nobody near the first")
 	assert_true(rails.any(func(rail: Array[Vector2i]) -> bool: return homes.any(func(home: Vector2i) -> bool: return rail.has(home))), "a camp on the second's")
+	var nook := rails.filter(func(rail: Array[Vector2i]) -> bool: return rail.has(Vector2i(3, 13)))[0] as Array[Vector2i]
+	var chest: Dictionary = Interactables.chests_on(FLOOR).filter(func(one: Dictionary) -> bool: return one["id"] == "shafts_brakeman")[0]
+	var stands := {"at": nook.find(Vector2i(3, 13)), "rocks": _rocks(map)}
+	for reached: bool in [false, false, true]:
+		map.shut = stands["rocks"].duplicate()
+		map.shut[nook[stands["at"]]] = true
+		var walked := _walked(map, Depths.top(FLOOR))
+		assert_eq(BlackIce.WAYS.any(func(step: Vector2i) -> bool: return walked.has(Vector2i(int(chest["x"]), int(chest["y"])) + step)), reached, "the chest, %s" % stands)
+		stands = _sent(nook, stands["at"], stands["rocks"])
 
 
 func test_it_outruns_a_walk_and_costs_hero_and_foe_the_same_share() -> void:

@@ -290,7 +290,7 @@ static func _mine(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 		var ways := 0
 		for other: int in [i - 1, i + 1]:
 			if other >= 0 and other < line.size():
-				ways |= _way_bit(line[other] - line[i])
+				ways |= way_bit(line[other] - line[i])
 		out["flats"][line[i]] = _piece("art", DungeonArt.rail(ways, old), "rail")
 		_count(out, "rail")
 	for run: Array in face_runs(map):
@@ -313,7 +313,8 @@ static func _mine(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 				_count(out, "ore")
 
 
-static func _way_bit(step: Vector2i) -> int:
+## The side of its cell a rail leaves by, going `step` (DungeonArt's bits).
+static func way_bit(step: Vector2i) -> int:
 	match step:
 		Vector2i.UP:
 			return DungeonArt.N

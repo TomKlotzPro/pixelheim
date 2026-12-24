@@ -87,7 +87,7 @@ func test_every_floor_has_its_rail_line_unbroken_from_the_way_in_to_the_way_on()
 			var ways := 0
 			for other: int in [i - 1, i + 1]:
 				if other >= 0 and other < line.size():
-					ways |= DungeonLook._way_bit(line[other] - line[i])
+					ways |= DungeonLook.way_bit(line[other] - line[i])
 			assert_eq(plan["flats"][line[i]]["tile"], DungeonArt.rail(ways, MineCarts.on(map)), "%s: the rail at %s joins its neighbours" % [map.id, line[i]])
 
 

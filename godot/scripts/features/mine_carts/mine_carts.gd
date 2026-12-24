@@ -147,7 +147,7 @@ func _init(of_view: MapView) -> void:
 			var ways := 0
 			for other: int in [i - 1, i + 1]:
 				if other >= 0 and other < rail.size():
-					ways |= DungeonLook._way_bit(rail[other] - rail[i])
+					ways |= DungeonLook.way_bit(rail[other] - rail[i])
 			DungeonArt.place(laid, rail[i], DungeonArt.rail(ways))
 			match view.data.tile_at(rail[i]):
 				CART:
@@ -260,8 +260,11 @@ func _run(world: World, cart: Cart, delta: float) -> void:
 	var here := place_of(cart.cells, cart.at, cart.way, cart.gone)
 	_stand(cart)
 	if floori(cart.gone / MapView.TILE) != was:
-		Sound.play("step_planks")
 		_arrows.queue_redraw()
+		# A joint in the rail every other cell: one a cell is a drum roll.
+		if was % 2 == 0:
+			Sound.play("step_planks")
+			world.atmosphere.sparks(here + Vector2(0, 5))
 	for cell: Vector2i in rocks.keys():
 		if cell in cart.cells and Packs.middle(cell).distance_to(here) < MapView.TILE:
 			_break(world, cell)
@@ -286,8 +289,8 @@ func _foes() -> Array[Enemy]:
 	return out
 
 
-## One blow for whoever stands in the way, hero or foe: the same share of
-## their health and as long on the floor. A roll or a ward that takes the
+## One blow a run for whoever stands in the way, hero or foe: the same share
+## of their health and as long on the floor. A roll or a ward that takes the
 ## blow keeps them on their feet.
 func _meet(cart: Cart, who: CharacterBody2D, here: Vector2) -> void:
 	if who.get_instance_id() in cart.met:
@@ -346,6 +349,7 @@ func _arrive(world: World, cart: Cart) -> void:
 	_stand(cart)
 	_arrows.queue_redraw()
 	Sound.play("hit_blunt")
+	world.fx.dust(Packs.middle(cart.cells[cart.at]))
 	# One who rolled under it, or has a foot over the edge, is set back off.
 	var cell := cart.cells[cart.at]
 	var box := Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE)

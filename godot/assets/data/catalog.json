@@ -2451,7 +2451,6 @@
       "description": "Blackiron had one brakeman, and nothing ever moved him. Then he retired. The carts did not.",
       "armor": 4,
       "slot": "head",
-      "tint": [0.72, 0.2, 0.18],
       "quirk": "steadfast"
     }
   },

@@ -1,13 +1,23 @@
 extends Feature
 ## areas: dungeon combat +shafts*
-## The mine's carts in the harness: their map layer (MineCartsLayer), E at
-## one and its prompt, and the report's carts=, its row beside this script
-## and its flows in tools/flows.d/mine_carts.txt. The rule is MineCarts'
-## (mine_carts.gd).
+## The mine's carts in the game and its harness: their map layer
+## (MineCartsLayer), E at one and its prompt, `--carts` (sent beforehand) and
+## the report's carts=, their rows beside this script and their flows in
+## tools/flows.d/mine_carts.txt. The rule is MineCarts' (mine_carts.gd).
 
 
 func layers() -> Dictionary[String, MapLayer]:
 	return {"mine_carts": MineCartsLayer.new()}
+
+
+## `--carts 2`: every cart sent twice, each run seen out, before anyone walks.
+func step_carts(h: Harness) -> void:
+	var carts := of(h.world.view)
+	for i in int(h.flags.value("--carts")) if carts != null else 0:
+		for cart in carts.carts:
+			carts.send(cart)
+		while carts.carts.any(func(cart: MineCarts.Cart) -> bool: return cart.way != 0):
+			await h.get_tree().physics_frame
 
 
 ## The carts on `view`'s floor, null where there are none.
