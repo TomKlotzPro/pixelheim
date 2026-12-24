@@ -9,6 +9,8 @@ class_name Reach
 ## and enemy.gd ask it who a blow lands on.
 
 const TILE := 16.0
+## Half a piercing bolt's breadth, in pixels.
+const BOLT_HALF := 4.0
 ## Where round its foe a step lands (PIX-455), in degrees off straight past
 ## it: behind first, then its back corners, then beside it.
 const STEP_TURNS: Array[float] = [0.0, 45.0, -45.0, 90.0, -90.0]
@@ -126,6 +128,30 @@ static func targets(from: Vector2, facing: Vector2, spots: Array[Vector2], radii
 		if i == first or lands(centre, Vector2.ZERO, spots[i], radii[i], around):
 			hit.append(i)
 	return hit
+
+
+## Who else a chain's last bolt reaches from `from` once it lands on the foe
+## at `spots[first]`, by index (combat.json's craft `spread`): a `burst`
+## every foe within its cells of that one, a `pierce` every foe in line
+## behind it as far as its cells from the hero, a `leap` the nearest other
+## within its cells, or the same foe again when it stands alone.
+static func spread(from: Vector2, spots: Array[Vector2], radii: Array[float], first: int, entry: Dictionary) -> Array[int]:
+	var others: Array[int] = []
+	var struck_at := spots[first]
+	var way := from.direction_to(struck_at)
+	for i in spots.size():
+		if i == first:
+			continue
+		if entry["kind"] == "pierce":
+			var past := spots[i] - from
+			if past.dot(way) > 0.0 and absf(past.cross(way)) <= radii[i] + BOLT_HALF and past.length() - radii[i] <= px(entry):
+				others.append(i)
+		elif lands(struck_at, Vector2.ZERO, spots[i], radii[i], entry):
+			others.append(i)
+	if entry["kind"] != "leap":
+		return others
+	others.sort_custom(func(a: int, b: int) -> bool: return struck_at.distance_to(spots[a]) < struck_at.distance_to(spots[b]))
+	return [others[0] if not others.is_empty() else first]
 
 
 ## Where a step from `from` to the foe at `to` lands (Shadowstep, PIX-455):

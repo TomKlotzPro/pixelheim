@@ -310,6 +310,10 @@ func field_carry() -> String:
 	return ""
 
 
+func field_casts() -> String:
+	return noted("casts")
+
+
 func field_change() -> String:
 	if not flags.has("fades"):
 		return ""
@@ -336,7 +340,7 @@ func field_cpu() -> String:
 
 
 func field_craft() -> String:
-	if HeroRules.craft(GameState.hero, GameState.pack).is_empty() or world.player == null:
+	if world.player == null:
 		return ""
 	return "finishers:%d,counters:%d,slipped:%d" % [world.player.finishers, world.player.counters, world.player.slipped]
 

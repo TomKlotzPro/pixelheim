@@ -248,12 +248,18 @@ func _key_of(key: String) -> int:
 	return index + 1 if index >= 0 and not Skills.docked(GameState.hero)[index].is_empty() else 0
 
 
-## A skill's cost and punch, as the web prints it.
+## A skill's cost and punch, as the web prints it; a heal's, what it restores
+## in this hero's hands, its upgrades in.
 func _numbers(entry: Dictionary) -> String:
 	if not entry.has("skill"):
 		return ""
-	var skill: Dictionary = entry["skill"]
-	var verb := "damage" if skill["kind"] == "damage" else ("healing" if skill["kind"] == "heal" else "")
+	var skill := Skills.priced(GameState.hero, (entry["skill"] as Dictionary).duplicate())
+	if skill["kind"] == "heal":
+		for known: Dictionary in Skills.hero_skills(GameState.hero):
+			if known["key"] == entry["id"]:
+				skill = known
+		return "%s · %s %s" % [Text.t("heals %d") % Skills.heal_power(GameState.hero, GameState.pack, skill), skill["mpCost"], Skills.resource_label(GameState.hero.role_id)]
+	var verb := "damage" if skill["kind"] == "damage" else ""
 	if verb == "":
 		return ""
 	if skill.get("area", false):

@@ -206,13 +206,22 @@ static func hero_skills(hero: HeroState) -> Array:
 			if upgrade["kind"] == "upgrade" and upgrade["id"] in hero.skill_nodes and upgrade.get("requires") == entry["id"]:
 				skill.merge(upgrade["patch"], true)
 		skill["key"] = entry["id"]
-		skills.append(skill)
+		skills.append(priced(hero, skill))
 	var path := HeroRules.walked(hero)
 	if not path.is_empty():
 		var signature: Dictionary = HeroRules.path_node(path[-1])["signature"].duplicate()
 		signature["key"] = "path"
-		skills.append(signature)
+		skills.append(priced(hero, signature))
 	return skills
+
+
+## `skill` at the price this hero pays: a heal asks for a share of the whole
+## mana pool (`mpShare`) once that is more than its own `mpCost`, or a deep
+## pool would mend every blow as it landed.
+static func priced(hero: HeroState, skill: Dictionary) -> Dictionary:
+	if skill.has("mpShare"):
+		skill["mpCost"] = maxi(int(skill["mpCost"]), roundi(float(skill["mpShare"]) * int(hero.stats["maxMp"])))
+	return skill
 
 
 ## The dock (PIX-190): six keys, a skill on each the hero chose. A hero who
@@ -305,9 +314,10 @@ static func shown_power(hero: HeroState, pack: InventoryState, skill: Dictionary
 	return roundi(skill_power(hero, pack, skill) * (1.0 + float(HeroRules.passives(hero, pack)["skillPower"])))
 
 
-## What a healing skill restores, with the passives that bless heals (PIX-190).
+## What a healing skill restores: its power and what it mends in any hands
+## (`flat`), with the passives that bless heals (PIX-190).
 static func heal_power(hero: HeroState, pack: InventoryState, skill: Dictionary) -> int:
-	return roundi(skill_power(hero, pack, skill) * (1.0 + float(HeroRules.passives(hero, pack)["healBonus"])))
+	return roundi((skill_power(hero, pack, skill) + int(skill.get("flat", 0))) * (1.0 + float(HeroRules.passives(hero, pack)["healBonus"])))
 
 
 static func carry_capacity(hero: HeroState, pack: InventoryState) -> int:

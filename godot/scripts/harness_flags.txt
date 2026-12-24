@@ -147,6 +147,7 @@ kill |  | with fight: swing until it drops (five minutes of play at most, PIX-37
 pack |  | with fight: the foe's pack round it, Foes.PACK_SIZE of its kind all on the hunt; with kill, swings at the nearest until the whole pack is down (PIX-340)
 --roll | <seconds> | with fight and hurt: the hero closes in, swings and, each time a blow is told that would land on them, rolls that many seconds before it does (PIX-693); once and the run is over, or with kill till the foe or the hero falls
 --drink | <key|pack> | with fight, kill and hurt: the hero drinks once under half their health (PIX-694), by the heal key or from the pack, opened and read a moment
+skilled |  | with fight and kill: the hero casts too, the strongest strike they can pay for that reaches, or a heal under half their health; the report adds casts=
 rollaway |  | with fight: after it the hero rolls twice away from the foe, as the first hint teaches, and the report adds foes= (PIX-493) | rollaway | 685
 --pack-size | <n> | with pack: n foes in it in place of Foes.PACK_SIZE (PIX-492: five felled in one fight)
 ontell |  | with fight: once a foe's trick shows its mark (a loud one's arm, a reloading gunner's clock), the hero stands a row over that foe, on its mark (PIX-667) | ontell | 687

@@ -1,6 +1,20 @@
 {
   "releases": [
     {
+      "version": "0.474.0",
+      "date": "2026-12-24",
+      "codename": "Every Hand Its Own",
+      "notes": [
+        "Every class can roll at the last instant now, with any weapon or none: the moment slows, and the next blow, shot or damaging skill hits far harder",
+        "Each class strikes to a rhythm of its own: the paladin's two heavy blows, the rogue's four quick cuts with the last one best from behind, the warrior's axe and hammer slower and heavier than the sword",
+        "A ranger can hold the string and let go when the hero lights up, for a stronger arrow",
+        "The third bolt is special: the mage's bursts, the necromancer's leaps to another foe, the cleric's goes straight through",
+        "Blows that land give energy or mana back to every class",
+        "The paladin's heals grow with strength and are worth casting; the cleric's Mend heals less and costs more, and the great heals, a path's too, ask a share of the mana pool",
+        "The warrior's Rally and Bloodthirst heal less, and Rally costs more: a warrior can no longer stand still and win"
+      ]
+    },
+    {
       "version": "0.473.0",
       "date": "2026-12-23",
       "codename": "Just in Time",

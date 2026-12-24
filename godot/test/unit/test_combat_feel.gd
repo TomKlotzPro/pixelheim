@@ -427,7 +427,7 @@ func test_a_blow_while_the_hero_steps_is_dodged() -> void:
 func test_a_press_during_a_swing_fires_when_the_hero_is_free() -> void:
 	var hero := _hero()
 	hero.attack()
-	hero._press(hero._can_attack, hero.attack)
+	hero._press(hero.can_attack, hero.attack)
 	assert_gt(hero._kept_until, 0.0, "the press waits")
 	hero._end_swing()
 	hero._fire_kept()
@@ -496,8 +496,8 @@ func test_no_swing_or_cast_starts_during_a_roll() -> void:
 	hero.dodging = true
 	hero.attack()
 	assert_false(hero.attacking, "no swing")
-	assert_false(hero._can_cast(), "no cast")
-	hero._press(hero._can_attack, hero.attack)
+	assert_false(hero.can_cast(), "no cast")
+	hero._press(hero.can_attack, hero.attack)
 	assert_gt(hero._kept_until, 0.0, "kept for when the roll ends")
 	hero.dodging = false
 	hero._fire_kept()
@@ -969,7 +969,7 @@ func test_a_drink_takes_its_moment_and_no_stun_wastes_it() -> void:
 	assert_eq(hero.drinking, "potion_hp")
 	hero._tick_drink(seconds * 0.9)
 	assert_eq([GameState.hero.hp, GameState.pack.items["potion_hp"]], [5, 3], "nothing till it is down")
-	assert_false(hero._can_attack() or hero.can_dodge() or hero._can_cast(), "both hands taken")
+	assert_false(hero.can_attack() or hero.can_dodge() or hero.can_cast(), "both hands taken")
 	GameState.upkeep.hurt(1)
 	hero.ailments.stun_for(1)
 	hero._held_by_stun()
@@ -1011,3 +1011,74 @@ func test_a_drink_with_nothing_to_mend_or_none_left_is_refused_with_a_word() -> 
 	hero.press_heal()
 	assert_eq([hero.drinking, hero.refused], ["", "No potions left."])
 	assert_eq((hero.world.hud.dock as FakeDock).refused, [HudDock.POTION, HudDock.POTION] as Array[int])
+
+
+## PIX-694: drinking, the hero walks at the drink's share of their pace.
+func test_a_drinking_hero_walks_at_the_drinks_pace() -> void:
+	var hero := _rogue()
+	# The physics moves them, as in the game.
+	hero.process_mode = Node.PROCESS_MODE_INHERIT
+	hero.set_physics_process(false)
+	hero.world.player = hero
+	hero.scripted_dir = Vector2.RIGHT
+	hero._physics_process(1.0 / 60.0)
+	var walked: float = hero.velocity.length()
+	assert_gt(walked, 0.0, "they walk")
+	hero.drinking = "potion_hp"
+	hero._drink_left = 1.0
+	hero._physics_process(1.0 / 60.0)
+	assert_almost_eq(hero.velocity.length(), walked * 0.4, 0.1)
+	hero.drinking = ""
+
+
+## A held bow stays drawn until its key is let go, and a roll takes over.
+func test_a_held_bow_waits_for_its_key_and_gives_way_to_a_roll() -> void:
+	var hero := _hero()
+	hero.art = hero.art.merged({"attack": "bow"}, true)
+	hero.attack()
+	hero.craft.rules = Bestiary.craft("ranger", "bow")
+	hero.blow = hero.craft.blow(GameClock.played() - 0.6)
+	hero.holding = true
+	hero.sprite.frame = 1
+	assert_true(hero.drawing, "drawn")
+	assert_false(hero.sprite.is_playing(), "and held")
+	assert_true(hero.can_dodge(), "a roll lets it go")
+	hero._hold_draw()
+	assert_true(hero.drawing, "while the key is down")
+	hero.scripted_dir = Vector2.UP
+	hero._hold_draw()
+	assert_eq([hero.facing, hero.sprite.frame, hero.sprite.is_playing()], [Vector2.UP, 1, false], "turned, still drawn")
+	hero.holding = false
+	hero._hold_draw()
+	assert_false(hero.drawing)
+	assert_true(hero.sprite.is_playing(), "loosed")
+	assert_eq(hero.blow, hero.craft.rules["draw"]["sure"], "let go at its best")
+	hero.sprite.frame = 2
+	assert_true(hero.striking, "the arrow lands")
+
+
+## A tap looses at once, as it always has.
+func test_a_tapped_bow_never_waits() -> void:
+	var hero := _hero()
+	hero.art = hero.art.merged({"attack": "bow"}, true)
+	hero.attack()
+	hero.craft.rules = Bestiary.craft("ranger", "bow")
+	hero.sprite.frame = 1
+	assert_false(hero.drawing)
+	assert_true(hero.sprite.is_playing())
+
+
+## The counter-blow a last-instant roll readied goes with the next strike
+## that lands on something, and waits through one that finds no one.
+func test_a_strike_that_lands_spends_the_counter_blow() -> void:
+	var hero := _rogue()
+	hero.craft.rules = Bestiary.craft("rogue", "dagger")
+	hero.counter_until = GameClock.played() + 2.0
+	hero.cast(0)
+	assert_eq(hero.counters, 0, "no foe in reach: still readied")
+	assert_gt(hero.counter_until, GameClock.played())
+	var foe := _foe(MapView.center(Vector2i(6, 5)))
+	hero._unleash(Skills.docked(GameState.hero)[0], [foe])
+	assert_eq(foe.hits, 1)
+	assert_eq(hero.counters, 1, "spent on it")
+	assert_eq(hero.counter_until, 0.0)

@@ -2737,6 +2737,10 @@ msgid "A question's answers stack in a column so long French answers fit, and Ol
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A ranger can hold the string and let go when the hero lights up, for a stronger arrow"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A real gate in and out: three wide, a gatehouse with two towers and its portcullis raised, torches lit at night, and the road running through it"
 msgstr ""
 
@@ -3258,6 +3262,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Blows land with weight: the one struck flashes pure white, an arc in your weapon's colour trails every swing, and the camera punches on crits and killing blows"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Blows that land give energy or mana back to every class"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -3809,6 +3817,10 @@ msgid "Each chapter opens with a card, \"Chapter 3: The Letter to Blackiron\", s
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Each class strikes to a rhythm of its own: the paladin's two heavy blows, the rogue's four quick cuts with the last one best from behind, the warrior's axe and hammer slower and heavier than the sword"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Each comes with a full 12-node skill tree, its own look palette, and a proven path to the final boss - the balance sim clears the game with all seven classes"
 msgstr ""
 
@@ -3989,6 +4001,10 @@ msgid "Every Face"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every Hand Its Own"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every Key Says True"
 msgstr ""
 
@@ -4014,6 +4030,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Every camp in the wild is a tent the folk's size in its region's colours, a campfire that lights the ground at night, a bedroll and a log to sit on"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Every class can roll at the last instant now, with any weapon or none: the moment slows, and the next blow, shot or damaging skill hits far harder"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8629,6 +8649,10 @@ msgid "The pad's Back button opens the dock's menu with a line chosen: every scr
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The paladin's heals grow with strength and are worth casting; the cleric's Mend heals less and costs more, and the great heals, a path's too, ask a share of the mana pool"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The paper doll and the dock's portrait wear it all too"
 msgstr ""
 
@@ -8845,6 +8869,10 @@ msgid "The text is a little larger, and every page keeps its room, with Large te
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The third bolt is special: the mage's bursts, the necromancer's leaps to another foe, the cleric's goes straight through"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The three renderers now share one camera, one day/night clock and one interaction-prompt rule - the classic renderer's prompt had quietly drifted; it agrees with the others again"
 msgstr ""
 
@@ -8946,6 +8974,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The village works describe the chosen work first"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The warrior's Rally and Bloodthirst heal less, and Rally costs more: a warrior can no longer stand still and win"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9953,6 +9985,10 @@ msgid "+8 HP a rank"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "5% of the damage you deal heals you."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "6% of the damage you deal heals you."
 msgstr ""
 
@@ -10929,7 +10965,7 @@ msgid "Mend II"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Mend restores far more."
+msgid "Mend restores more."
 msgstr ""
 
 #: assets/data/combat.json
@@ -12681,6 +12717,18 @@ msgid "Face the post box and tap the hand for the post."
 msgstr ""
 
 #: assets/data/hints.json
+msgid "Four quick cuts: the last goes deepest into a foe's back."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Hold the sword, let go when you light up: the arrow hits hardest."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Hold {key:attack}, let go when you light up: the arrow hits hardest."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "Home: the barrel keeps your things, the bed gives more XP."
 msgstr ""
 
@@ -12729,7 +12777,23 @@ msgid "Tap the arrow to roll out of the way."
 msgstr ""
 
 #: assets/data/hints.json
+msgid "Three bolts in a row: the third bursts on every foe near it."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Three bolts in a row: the third goes through every foe in line."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Three bolts in a row: the third leaps on to another foe."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "Turn your phone sideways for more room."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Two heavy blows: the second one hits hardest."
 msgstr ""
 
 #: assets/data/hints.json
@@ -23689,6 +23753,10 @@ msgid "forget"
 msgstr ""
 
 #: scripts/skills_screen.gd
+msgid "heals %d"
+msgstr ""
+
+#: scripts/skills_screen.gd
 msgid "learn"
 msgstr ""
 
@@ -24298,10 +24366,6 @@ msgstr ""
 
 #: scripts/state/skills.gd
 msgid "carry %d"
-msgstr ""
-
-#: scripts/state/skills.gd
-msgid "heals %d"
 msgstr ""
 
 #: scripts/state/skills.gd

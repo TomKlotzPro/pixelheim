@@ -89,7 +89,7 @@ func test_the_cards_heal_reads_what_it_restores() -> void:
 	var pack: InventoryState = kit[1]
 	hero.skill_nodes.assign(["cleric_mend", "cleric_blessed_hands"])
 	var mend: Dictionary = Skills.hero_skills(hero)[0]
-	var restores := roundi(Skills.skill_power(hero, pack, mend) * 1.25)
+	var restores := roundi((Skills.skill_power(hero, pack, mend) + int(mend["flat"])) * 1.25)
 	assert_eq(Skills.heal_power(hero, pack, mend), restores, "Mend's power and Blessed Hands' 25%")
 	var card: String = Skills.info("intelligence", hero, pack)["now"]
 	assert_string_contains(card, Text.t("heals %d") % restores)
