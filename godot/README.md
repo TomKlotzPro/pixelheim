@@ -549,6 +549,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/enemy_drawing.gd` — What is drawn of a foe besides its body (PIX-501, out of enemy.gd)
 - `scripts/entrance_art.gd` — What a dungeon's way in looks like (PIX-290, Tom: « Pas super beau les entrées de donjon, porte du Fernoir et le premier »).
 - `scripts/escort.gd` — An escort (PIX-192): a wagon walked down a road, Gunnar's last one down the Frostgate or Mirelle's through the Deepwood - an old mammoth hauling its crates.
+- `scripts/faces.gd` — The cast's faces, drawn by hand for the talk box
 - `scripts/features/ash_fields/ash_ruins.gd` — The Ash Fields' burnt farmsteads (PIX-397, step 2; the v0.307 world audit: « a flat grey plain with blobs, in a rectangle »).
 - `scripts/features/ash_fields/feature.gd` — The Ash Fields' burnt farmsteads in the harness (PIX-397, step 2)
 - `scripts/features/beacon/beacon.gd` — The lighthouse's beam (PIX-521: Saltmere's lighthouse, lit once the post road has carried its seven pieces, threw none).

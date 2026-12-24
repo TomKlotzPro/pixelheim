@@ -109,3 +109,20 @@ func test_the_portrait_holds_the_face() -> void:
 		assert_gte(bust.end.y, feet - DialogueBoxScript.SHOULDERS, "%s's face and shoulders in the portrait %s, feet at %d" % [person["id"], bust, feet])
 		assert_true(bust.encloses(head) or bust.end.y == feet - DialogueBoxScript.SHOULDERS, "%s's head %s in the portrait %s" % [person["id"], head, bust])
 		assert_gt(bust.end.y, head.end.y + 2, "%s: and their shoulders" % person["id"])
+
+
+func test_a_line_that_laughs_or_shouts_has_its_own_face() -> void:
+	assert_eq(Faces.of("bram", "I lean.").resource_path.get_file(), "bram.png")
+	assert_eq(Faces.of("bram", "You brought cheese!").resource_path.get_file(), "bram-2.png")
+	assert_eq(Faces.of("joss", "Mind the plank!").resource_path.get_file(), "joss.png", "one mood drawn: that one")
+	assert_null(Faces.of("nobody", "Boo!"))
+
+
+## He tells the hero his canary is down the shafts with her in his hair.
+func test_old_pells_canary_is_home_once_he_is() -> void:
+	var settlers := GameState.settlement.settlers.duplicate()
+	GameState.settlement.settlers.assign([])
+	assert_eq(Faces.of("pell").resource_path.get_file(), "pell-alone.png")
+	GameState.settlement.settlers.assign(["mines_pell"])
+	assert_eq(Faces.of("pell").resource_path.get_file(), "pell.png")
+	GameState.settlement.settlers.assign(settlers)
