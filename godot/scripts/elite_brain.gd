@@ -358,8 +358,7 @@ func _end_move(move: Dictionary) -> void:
 		enemy.end_cast()
 		return
 	if _hurt == _told:
-		for slot in moves:
-			slot["cooldown"] *= PRESSED
+		_press()
 		enemy.end_cast()
 		return
 	telling = "spent"
@@ -368,6 +367,24 @@ func _end_move(move: Dictionary) -> void:
 	_rest.parallel().tween_property(enemy.sprite, "skew", SPENT_LEAN, 0.1)
 	_rest.tween_interval(float(move["spent"]))
 	_rest.tween_callback(_rise)
+
+
+## Its blow landed: its next moves come sooner.
+func _press() -> void:
+	for slot in moves:
+		slot["cooldown"] *= PRESSED
+
+
+## A bolt of its `told`th move hurt the hero. Its bolts land after it is spent
+## (_flash): one that does cuts the opening short, as any blow landed does.
+func _bolt_hurt(told: int) -> void:
+	if told != _told or _hurt == told:
+		return
+	_hurt = told
+	if _rest != null and _rest.is_running():
+		_rest.kill()
+		_press()
+		_rise()
 
 
 ## Up from being spent, its own colour and shape back.
@@ -411,8 +428,8 @@ func _flash(move: Dictionary, then: Callable) -> void:
 		enemy.sprite.modulate = Color.WHITE
 		if enemy.dying:
 			return
-		then.call()
 		_told += 1
+		then.call()
 		_end_move(move)
 	)
 
@@ -468,6 +485,7 @@ func _bolt(move: Dictionary, heading: Vector2) -> void:
 	bolt.position = enemy.global_position + Vector2(0, -6)
 	bolt.heading = heading
 	bolt.speed = float(move["speed"])
+	bolt.hurt.connect(_bolt_hurt.bind(_told))
 	world.add_child(bolt)
 	Sound.play("firebolt_cast")
 

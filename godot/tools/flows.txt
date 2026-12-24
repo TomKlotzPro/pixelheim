@@ -663,21 +663,27 @@ king-mended | --map vault_5 --role cleric --level 20 fight hurt kill skilled --f
 king-stood-still | --map vault_5 --level 20 fight hurt kill --foe hollow_king --wait 1 | map=town_inn fought=.* fell | dungeon combat
 king-guarded | --map vault_5 --level 20 --at 44,9 hurt --wait 6 --zoom play | map=vault_5 hp=1\d\d boss=hollow_king:idle:100% guards=3 | dungeon combat
 # Every named foe loses to a hero who reads its marks and beats one who stands
-# still (at its own level, alone: `alone`): an early one with a pack, one of
-# the Vault's; and half its blows read are enough to beat the first.
+# still (at its own level, alone: `alone`): an early one with a pack, those
+# that once fell from some start cells (these), one of the Vault's; and half
+# its blows read are enough to beat the first.
 greymaw-stood-still | --map overworld --at 88,59 --level 5 alone fight hurt kill --foe greymaw --wait 1 --fps 30 | map=town_inn fought=.* fell | combat field
 greymaw-read | --map overworld --at 88,59 --level 5 alone fight hurt kill --foe greymaw --roll 0.1 --wait 1 --fps 30 | map=overworld fell=1 bossbar=none | combat field
 greymaw-half-read | --map overworld --at 88,59 --level 5 alone fight hurt kill --foe greymaw --roll 0.1 --reads 0.5 --wait 1 --fps 30 | map=overworld fell=1 bossbar=none | combat field
+rimefang-stood-still | --map icecave_glass --at 26,12 --level 13 alone fight hurt kill --foe rimefang --wait 1 --fps 30 | map=town_inn fought=.* fell | dungeon combat
+gulp-stood-still | --map mirefen --at 7,37 --level 14 alone fight hurt kill --foe gulp --wait 1 --fps 30 | map=town_inn fought=.* fell | combat field
+hollowmother-stood-still | --map vault_1 --at 56,8 --level 17 alone fight hurt kill --foe hollowmother --foe-distance 3 --zoom play --wait 1 --fps 30 | map=town_inn fought=.* fell | dungeon combat
 abbot-stood-still | --map vault_3 --level 18 alone fight hurt kill --foe bone_abbot --wait 1 --fps 30 | map=town_inn fought=.* fell | dungeon combat
 abbot-read | --map vault_3 --level 18 alone fight hurt kill --foe bone_abbot --roll 0.1 --wait 1 --fps 30 | map=vault_3 fell=1 bossbar=none | dungeon combat
 # A blow's shove leaves the hero on the floor they fight on: by a stair, it
 # sent them up it mid-fight.
 shove-stair | --map vault_2 --at 3,9 --level 20 fight hurt --foe orc --foe-distance 1 --wait 5 | map=vault_2 cell=\(3, 9\) hp=\d+ | dungeon combat
 # A named foe's entrance, the first time it is met: the world held under it,
-# over by itself in two seconds, passed with any key, and never seen again.
+# over by itself in two seconds, passed with any key but not by a stick still
+# held to walk in, and never seen again.
 entrance | --map seacave_grotto --at 23,12 meeting --zoom play --wait 1.7 | map=seacave_grotto paused=true boss=tidecaller:alert:100% bossbar=none meeting=tidecaller:on | dungeon combat
 entrance-over | --map seacave_grotto --at 23,12 meeting music --zoom play --wait 5 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller music=boss | dungeon combat
 entrance-passed | --map seacave_grotto --at 23,12 meeting --zoom play --keys wait,wait,wait,space --wait 0.2 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller | dungeon combat
+entrance-stick | --map seacave_grotto --at 23,12 meeting --zoom play --keys wait,wait,wait,pad_pgdn --wait 0.1 | map=seacave_grotto paused=true boss=tidecaller:.* meeting=tidecaller:on | dungeon combat
 entrance-again | --map seacave_grotto --at 23,12 meeting --seen meet_tidecaller --zoom play --wait 1.7 | map=seacave_grotto paused=false boss=tidecaller:.* meeting=tidecaller | dungeon combat
 entrance-still | --map seacave_grotto --at 23,12 meeting still --zoom play --wait 1.7 | map=seacave_grotto paused=true meeting=tidecaller:on | dungeon combat
 # A second act raises the music to the last battle's.

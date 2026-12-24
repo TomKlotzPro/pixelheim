@@ -90,7 +90,7 @@ func test_a_fight_is_timed_by_the_clock_that_waits() -> void:
 
 func test_a_harness_run_throws_the_same_dice() -> void:
 	var source := FileAccess.get_file_as_string("res://scripts/harness_boot.gd")
-	assert_string_contains(source, "seed(GameState.HARNESS_SEED)")
+	assert_string_contains(source, "seed(GameState.HARNESS_SEED +")
 	seed(GameState.HARNESS_SEED)
 	var first := [randf(), randi(), [1, 2, 3, 4, 5].pick_random()]
 	seed(GameState.HARNESS_SEED)

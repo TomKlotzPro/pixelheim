@@ -78,6 +78,18 @@ class StubHero extends "res://test/bare_hero.gd":
 		GameState.hero.hp = maxi(1, GameState.hero.hp - damage)
 
 
+## Whoever walks with the hero, counting what strikes them.
+class StubCompanion extends Companion:
+	var hits := 0
+
+	func _ready() -> void:
+		set_physics_process(false)
+
+	func take_hit(damage: int) -> int:
+		hits += 1
+		return damage
+
+
 ## What a call brings: counted, and nothing more.
 class Called extends Node:
 	var dying := false
@@ -515,6 +527,54 @@ func test_a_blow_that_misses_leaves_an_opening_and_one_that_lands_presses_on() -
 		assert_eq(brain.telling == "spent", not lands, "lands: %s" % lands)
 		_world.player.position = HERO
 		foe.free()
+
+
+## A fan's bolts land after the foe is spent: one that hurts ends the opening.
+func test_a_bolt_that_lands_cuts_the_opening_short() -> void:
+	for lands: bool in [false, true]:
+		var foe: Enemy = _named("cinderjaw")
+		assert_true(_tell(foe, _quick(Hunts.named("cinderjaw")["move"]).merged({"spent": 5.0}, true)))
+		if not lands:
+			_world.player.position = HERO + Vector2(0, 160)
+		await wait_seconds(STRUCK_BY)
+		assert_eq(foe.state == EnemyState.CAST, not lands, "lands: %s" % lands)
+		assert_eq((_world.player as StubHero).hits > 0, lands)
+		_world.player.position = HERO
+		foe.free()
+
+
+## Only a blow the hero took ends their opening: one that struck the companion
+## alone, by a mark or by a bolt, leaves the foe standing open.
+func test_a_blow_only_the_companion_took_leaves_the_opening() -> void:
+	var him := StubCompanion.new()
+	him.position = HERO
+	_world.add_child(him)
+	_world.companion = him
+	var jaw := Hunts.named("cinderjaw")
+	for move: Dictionary in [jaw["also"][0], jaw["move"]]:
+		var foe: Enemy = _named("cinderjaw")
+		him.hits = 0
+		assert_true(_tell(foe, _quick(move).merged({"spent": 5.0}, true)))
+		_world.player.position = HERO + Vector2(0, 160)
+		await wait_seconds(STRUCK_BY)
+		assert_gt(him.hits, 0, "%s strikes him" % move["move"])
+		assert_eq(foe.state, EnemyState.CAST, "%s: the foe stands open" % move["move"])
+		_world.player.position = HERO
+		foe.free()
+
+
+## A pad's stick, held to walk in, moves all through it: only a press passes it.
+func test_a_held_stick_does_not_pass_an_entrance() -> void:
+	var entrance: BossEntrance = autofree(BossEntrance.new())
+	entrance._began = -BossEntrance.GRACE
+	var stick := InputEventJoypadMotion.new()
+	stick.axis = JOY_AXIS_LEFT_Y
+	stick.axis_value = -1.0
+	assert_true(stick.is_pressed())
+	assert_ne(entrance._command(stick), entrance.close)
+	var button := InputEventJoypadButton.new()
+	button.pressed = true
+	assert_eq(entrance._command(button), entrance.close)
 
 
 func test_every_named_foe_has_an_entrance_of_its_own() -> void:

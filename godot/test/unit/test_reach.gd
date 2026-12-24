@@ -32,7 +32,7 @@ func test_a_blade_lands_on_the_cell_in_front_and_never_two_cells_off() -> void:
 	assert_eq(_swing("sword", [Vector2(0, 2 * CELL)], Vector2.DOWN), [], "down too")
 	assert_eq(_swing("sword", [Vector2(-CELL, 0)]), [], "never behind")
 	assert_eq(_swing("sword", [Vector2(CELL, 0), Vector2(CELL, CELL), Vector2(CELL, -CELL)]), [0, 1, 2], "a sweep lands on all it reaches")
-	# The ring's waiting foes (PIX-377) stand out of a sweep's reach.
+	# The ring's waiting foes (PIX-377) stand out of a swing's reach.
 	assert_eq(_swing("sword", [Vector2(float(Packs.rules()["ring"]["far"]), 0)]), [], "the ring's far foes wait out of reach")
 
 
@@ -167,7 +167,7 @@ func test_every_swing_drawn_has_a_reach() -> void:
 ## in front: the hero stood at the foot of their cell and the gunner at the
 ## top of the next, 30 px apart, past a blade's contact. A melee skill
 ## reaches a foe wherever it stands in the cell in front; the swing keeps to
-## contact, so a pack's waiting foes stay out of a sweep (PIX-377).
+## contact, so it misses a pack's waiting foes (PIX-377).
 func test_a_melee_skill_reaches_anywhere_in_the_cell_in_front() -> void:
 	var melee := {"reach": "melee"}
 	var radii: Array[float] = [BODY]

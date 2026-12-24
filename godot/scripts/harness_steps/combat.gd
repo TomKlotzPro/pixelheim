@@ -125,10 +125,7 @@ func step_fight() -> void:
 		opponent = world.foes.spawn_enemy(foe, at, world.map.region_at(at), "", flags.has("elite"))
 	# `alone`: its room's own pack gone first, as a hero clears it.
 	if flags.has("alone"):
-		for mob in h.get_tree().get_nodes_in_group("mobs"):
-			if mob != opponent:
-				mob.remove_from_group("mobs")
-				mob.queue_free()
+		_send_off(func(mob: Enemy) -> bool: return mob != opponent)
 	world.player.face(Vector2.RIGHT)
 	# `pack` (PIX-340): the rest of its pack round it, all on the hunt.
 	var pack: Array[Node] = [opponent]
@@ -286,14 +283,21 @@ func step_flee() -> void:
 
 ## A named foe's guards gone (Foes.guarded).
 func _send_off_guards(entry: Dictionary) -> void:
-	if not entry.has("guards"):
-		return
-	for mob in h.get_tree().get_nodes_in_group("mobs"):
-		if mob.spawn_id == entry.get("guards", ""):
-			mob.remove_from_group("mobs")
-			mob.queue_free()
-	GameState.world.slain.append(entry["guards"])
-	GameState.world.slain_at[entry["guards"]] = GameState.world.steps
+	if entry.has("guards"):
+		_send_off(func(mob: Enemy) -> bool: return mob.spawn_id == entry["guards"])
+
+
+## The foes `goes` picks gone, their packs on the slain ledger: only freed,
+## Foes.keep_hours brought them home, out of sight, into the fight.
+func _send_off(goes: Callable) -> void:
+	for mob: Enemy in h.get_tree().get_nodes_in_group("mobs"):
+		if not goes.call(mob):
+			continue
+		if mob.spawn_id != "" and mob.spawn_id not in GameState.world.slain:
+			GameState.world.slain.append(mob.spawn_id)
+			GameState.world.slain_at[mob.spawn_id] = GameState.world.steps
+		mob.remove_from_group("mobs")
+		mob.queue_free()
 
 
 ## The hero stood in the middle of `entry`'s hall (Hunts.hall).
