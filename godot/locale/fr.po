@@ -4689,6 +4689,10 @@ msgid "Good Dog"
 msgstr "Bon chien"
 
 #: assets/data/changelog.json
+msgid "Grass stands tall by the woods and the water and short along the roads, cloud shadows cross the land in whole masses, and the nights are blue and clear"
+msgstr "L'herbe monte près des bois et de l'eau et reste rase le long des routes, l'ombre des nuages traverse le pays en grandes masses, et les nuits sont bleues et claires"
+
+#: assets/data/changelog.json
 msgid "Grass, roofs and stone rise out of the ground pixel by pixel - brighter pixels stand taller, so the terrain reads like a hand-carved model"
 msgstr "L'herbe, les toits et la pierre sortent du sol pixel par pixel - les pixels les plus clairs se dressent plus haut, si bien que le terrain ressemble à une maquette sculptée à la main"
 
@@ -4983,6 +4987,10 @@ msgstr "En français, chaque villageois garde une seule voix : Bram vouvoie pa
 #: assets/data/changelog.json
 msgid "In French the keys are named Maj, Échap, Entrée and Espace everywhere, and what you wear is « sur vous »"
 msgstr "En français, les touches s'appellent Maj, Échap, Entrée et Espace partout, et ce que vous portez est « sur vous »"
+
+#: assets/data/changelog.json
+msgid "In Good Company"
+msgstr "En bonne compagnie"
 
 #: assets/data/changelog.json
 msgid "In Hand"
@@ -6109,6 +6117,10 @@ msgid "Once the Seam Warden falls, the ore cage takes you back up to the pithead
 msgstr "Une fois le Gardien du Filon tombé, la cage à minerai vous remonte jusqu'au carreau de la mine"
 
 #: assets/data/changelog.json
+msgid "Once the Tidecaller is down, Bram leaves his wall and walks to Blackiron with you, if you'll have him: he talks on the road, fights with a cheese, and gets back up when he falls"
+msgstr "L'Appelle-Marée vaincu, Bram quitte son mur et vous accompagne jusqu'à Fernoir, si vous voulez de lui : il bavarde en route, se bat avec un fromage, et se relève quand il tombe"
+
+#: assets/data/changelog.json
 msgid "Once the story is over, the last night of every Reach year is Lantern Night: the town keeps a festival, the lamps wait in the dark, and Fafnyr crosses the stars to light every one of them (Esc skips it; with Reduce motion they all light at once)"
 msgstr "Une fois l'histoire finie, la dernière nuit de chaque année de la Marche est la Nuit des Lanternes : le village fait la fête, les lampes attendent dans le noir, et Fafnyr traverse les étoiles pour les allumer une à une (Échap pour passer ; avec « Réduire les animations », elles s'allument toutes d'un coup)"
 
@@ -6703,6 +6715,10 @@ msgstr "Les routes et la ville restent dégagées parce qu'elles SONT sûres"
 #: assets/data/changelog.json
 msgid "Rock and Snow"
 msgstr "Roche et neige"
+
+#: assets/data/changelog.json
+msgid "Roll at the last instant or land your heavy blow, and the foe stands open for his: run in together"
+msgstr "Une roulade au dernier instant, ou votre coup le plus lourd, et l'ennemi s'ouvre au sien : frappez ensemble"
 
 #: assets/data/changelog.json
 msgid "Room to Breathe"
@@ -8707,6 +8723,10 @@ msgstr "Le vieux sanctuaire des Marais de Fange et la cour des Bois-Profonds son
 #: assets/data/changelog.json
 msgid "The old web version is gone for good: no more offer to bring a hero over from it, and its old pages are off the site"
 msgstr "L'ancienne version web s'en va pour de bon : plus de proposition d'en ramener un héros, et ses anciennes pages quittent le site"
+
+#: assets/data/changelog.json
+msgid "The open country has places worth stopping for: a great oak over its lupins, a croft fallen in, a pond in its reeds, flowers in a ring of stones, and worn trails from one to the next"
+msgstr "La campagne a de quoi vous arrêter : un grand chêne au-dessus de ses lupins, une ferme écroulée, une mare dans ses roseaux, des fleurs dans un cercle de pierres, et des sentiers de l'un à l'autre"
 
 #: assets/data/changelog.json
 msgid "The opening and the dawn are rewritten: a dragon asleep on a chain, five who climbed and one who came home, and a courier who should have ridden south by noon"

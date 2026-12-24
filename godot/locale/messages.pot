@@ -4689,6 +4689,10 @@ msgid "Good Dog"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Grass stands tall by the woods and the water and short along the roads, cloud shadows cross the land in whole masses, and the nights are blue and clear"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Grass, roofs and stone rise out of the ground pixel by pixel - brighter pixels stand taller, so the terrain reads like a hand-carved model"
 msgstr ""
 
@@ -4982,6 +4986,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In French the keys are named Maj, Échap, Entrée and Espace everywhere, and what you wear is « sur vous »"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In Good Company"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6109,6 +6117,10 @@ msgid "Once the Seam Warden falls, the ore cage takes you back up to the pithead
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Once the Tidecaller is down, Bram leaves his wall and walks to Blackiron with you, if you'll have him: he talks on the road, fights with a cheese, and gets back up when he falls"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Once the story is over, the last night of every Reach year is Lantern Night: the town keeps a festival, the lamps wait in the dark, and Fafnyr crosses the stars to light every one of them (Esc skips it; with Reduce motion they all light at once)"
 msgstr ""
 
@@ -6702,6 +6714,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Rock and Snow"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Roll at the last instant or land your heavy blow, and the foe stands open for his: run in together"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8706,6 +8722,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The old web version is gone for good: no more offer to bring a hero over from it, and its old pages are off the site"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The open country has places worth stopping for: a great oak over its lupins, a croft fallen in, a pond in its reeds, flowers in a ring of stones, and worn trails from one to the next"
 msgstr ""
 
 #: assets/data/changelog.json

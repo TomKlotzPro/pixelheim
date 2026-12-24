@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.478.0",
+      "date": "2026-12-24",
+      "codename": "In Good Company",
+      "notes": [
+        "Once the Tidecaller is down, Bram leaves his wall and walks to Blackiron with you, if you'll have him: he talks on the road, fights with a cheese, and gets back up when he falls",
+        "Roll at the last instant or land your heavy blow, and the foe stands open for his: run in together",
+        "The open country has places worth stopping for: a great oak over its lupins, a croft fallen in, a pond in its reeds, flowers in a ring of stones, and worn trails from one to the next",
+        "Grass stands tall by the woods and the water and short along the roads, cloud shadows cross the land in whole masses, and the nights are blue and clear"
+      ]
+    },
+    {
       "version": "0.477.0",
       "date": "2026-12-24",
       "codename": "All Together Now",
