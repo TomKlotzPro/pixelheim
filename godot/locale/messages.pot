@@ -24185,7 +24185,7 @@ msgid " + %d HP"
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "%d skill point%s"
+msgid "%d point%s"
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -24193,19 +24193,11 @@ msgid "%s is on key %d."
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "%s: %s  Signature: %s - %s"
+msgid "%s, path of %s"
 msgstr ""
 
 #: scripts/skills_screen.gd
 msgid "%sx %s %s · %s"
-msgstr ""
-
-#: scripts/skills_screen.gd
-msgid "1 pt"
-msgstr ""
-
-#: scripts/skills_screen.gd
-msgid "A point each level, one more each rank."
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -24217,15 +24209,11 @@ msgid "Current"
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "Current · key %d"
-msgstr ""
-
-#: scripts/skills_screen.gd
 msgid "Forget"
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "Learn it for 1 point."
+msgid "Learn %s first"
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -24253,11 +24241,7 @@ msgid "Only a skill you know can go on a key."
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "PASSIVE"
-msgstr ""
-
-#: scripts/skills_screen.gd
-msgid "Path of %s"
+msgid "Passive"
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -24265,19 +24249,19 @@ msgid "Rank %d"
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "Requires the skill above"
-msgstr ""
-
-#: scripts/skills_screen.gd
-msgid "SKILL"
-msgstr ""
-
-#: scripts/skills_screen.gd
 msgid "Set key"
 msgstr ""
 
 #: scripts/skills_screen.gd
+msgid "Skill"
+msgstr ""
+
+#: scripts/skills_screen.gd
 msgid "That path isn't yours to walk now."
+msgstr ""
+
+#: scripts/skills_screen.gd
+msgid "The climb goes on at level %d."
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -24289,11 +24273,7 @@ msgid "To forget, see %s at Pixelheim's shrine."
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "UPGRADE"
-msgstr ""
-
-#: scripts/skills_screen.gd
-msgid "Walk this path"
+msgid "Upgrade"
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -24309,7 +24289,7 @@ msgid "Your ascension demands a path"
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "damage to every foe in reach"
+msgid "damage to all"
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -24325,7 +24305,7 @@ msgid "learn"
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "locked"
+msgid "learn it for 1 point"
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -24334,6 +24314,14 @@ msgstr ""
 
 #: scripts/skills_screen.gd
 msgid "walk"
+msgstr ""
+
+#: scripts/skills_screen.gd
+msgid "walk it now"
+msgstr ""
+
+#: scripts/skills_screen.gd
+msgid "walk this path"
 msgstr ""
 
 #: scripts/sound.gd
@@ -24881,7 +24869,15 @@ msgid "The post roads to %s and %s"
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "%s a kill"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "%s needs level %d."
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "%s s"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -24893,7 +24889,47 @@ msgid "Attack with bows, daggers and DEX skills (Aimed Shot, Backstab)."
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "Below 30% HP"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Burn a second"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Chance to burn"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Chance to poison"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Chance to stun"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Costs"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Crit chance"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Damage"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Dodge again in"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "EN"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Gold from kills"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -24905,11 +24941,19 @@ msgid "HP %d"
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "Heals"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "MP"
 msgstr ""
 
 #: scripts/state/skills.gd
 msgid "MP %d"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Max %s"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -24925,6 +24969,22 @@ msgid "Not enough %s for %s."
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "Pace"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Poison a second"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Skill power"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Stun"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "The power of your skills and heals - and for casters, the size of the mana pool."
 msgstr ""
 
@@ -24934,6 +24994,26 @@ msgstr ""
 
 #: scripts/state/skills.gd
 msgid "Too hurt to pay %s's price."
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "You carry"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Your blows burn"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Your blows heal"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Your blows poison"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Your heals"
 msgstr ""
 
 #: scripts/state/skills.gd

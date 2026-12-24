@@ -197,15 +197,11 @@ func test_large_reading_text_grows_every_reading_text() -> void:
 	var journal := _open(JournalScreen.new()) as JournalScreen
 	assert_eq(journal.detail.get_theme_font_size("font_size"), UiStyle.BIG, "the journal's quest text")
 	journal.close()
-	# A hero of the second rank: the path graph over the tree, the tallest page.
-	GameState.hero.level = 10
 	var skills := _open(SkillsScreen.new()) as SkillsScreen
-	assert_eq(skills.details.get_theme_font_size("font_size"), UiStyle.BIG, "the Skills description")
-	assert_eq(skills.reader.size.y, 2.0 * Layout.line_of(skills.reader), "two lines of it")
-	for card: Node in skills.view.get_children():
-		if card is PanelContainer:
-			assert_lte(card.position.y + card.size.y, skills.reader.position.y, "under the tree's last row, not on it")
-	assert_almost_eq(skills.reader.position.y + skills.reader.size.y, SkillsScreen.PAGE.end.y - UiStyle.INSET, 1.0, "its last line on the page's inset")
+	assert_eq(skills.details.get_theme_font_size("font_size"), UiStyle.BIG, "the words of the skill chosen")
+	var foot := Book.box(Book.marks("skills")["card"]["button"])
+	assert_gte(skills.reader.size.y, Layout.line_of(skills.reader), "a line of them at least")
+	assert_lte(skills.reader.position.y + skills.reader.size.y, foot.position.y, "over what E does, not on it")
 
 
 func test_a_description_keeps_its_window_and_pages_past_it() -> void:
