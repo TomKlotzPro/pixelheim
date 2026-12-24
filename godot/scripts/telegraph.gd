@@ -7,7 +7,11 @@ class_name Telegraph
 ## whoever still stands in it, then flashes and fades. Shape helpers build
 ## the usual lines and circles in map pixels.
 
-const COLOR := Color(1.0, 0.18, 0.08, 0.32)
+const COLOR := Color(1.0, 0.18, 0.08, 0.36)
+## How opaque it pulses, at its height and as it strikes: its red stands off
+## a night's blue ground as far as it stood off a green one.
+const PULSE := 0.7
+const PULSE_LOW := 0.4
 ## The group every mark is in, its `strikes_at` when it strikes (GameClock
 ## seconds): what the harness's hero rolls by (`--roll`).
 const TOLD := "told"
@@ -50,8 +54,8 @@ static func mark(world: World, shape: PackedVector2Array, tell: float, strike: C
 	if heard:
 		Sound.play("mark")
 	var pulse := shown.create_tween()
-	pulse.tween_property(shown, "color:a", 0.6, tell * 0.5)
-	pulse.tween_property(shown, "color:a", 0.35, tell * 0.5)
+	pulse.tween_property(shown, "color:a", PULSE, tell * 0.5)
+	pulse.tween_property(shown, "color:a", PULSE_LOW, tell * 0.5)
 	pulse.tween_callback(func() -> void:
 		# Taken back this very frame (cancel), and not gone yet.
 		if shown.is_queued_for_deletion():
@@ -139,11 +143,3 @@ static func band_beside(from: Vector2, toward: Vector2, length: float, width: fl
 	for i in shape.size():
 		shape[i] += across * shift
 	return shape
-
-
-## Whether the hero stands in a struck shape; a roll begun at the last
-## instant out of it counts for them (Player.judge_roll), once an `attack`.
-static func catches(world: World, shape: PackedVector2Array, attack := []) -> bool:
-	var player: Player = world.player
-	player.judge_roll(func(spot: Vector2) -> bool: return Geometry2D.is_point_in_polygon(spot, shape), attack)
-	return not player.dead and Geometry2D.is_point_in_polygon(player.global_position, shape)

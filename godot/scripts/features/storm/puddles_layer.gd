@@ -70,10 +70,12 @@ static func mask(map: MapData) -> ImageTexture:
 
 ## Whether rain wets the ground at `cell`: not a DRY tile or a roof, nor in
 ## a region whose air lets no rain fall (Weather.DRY_AIRS; the region's
-## own, whatever a lit lamp has cleared).
+## own, whatever a lit lamp has cleared). The Reach's marsh gets as wet as
+## the fields it lies among (Weather.air_at).
 static func wets(map: MapData, cell: Vector2i) -> bool:
 	var tile: String = map.grid[cell]
-	return tile not in DRY and not tile.begins_with("roof") and Weather.AIRS.get(map.regions.get(cell, ""), "") not in Weather.DRY_AIRS
+	var region: String = map.regions.get(cell, "")
+	return tile not in DRY and not tile.begins_with("roof") and (region == Scatter.FEN_REGION or Weather.AIRS.get(region, "") not in Weather.DRY_AIRS)
 
 
 static var _shared: ShaderMaterial

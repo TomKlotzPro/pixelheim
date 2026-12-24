@@ -1,0 +1,353 @@
+class_name Landmarks
+extends MapLayer
+## areas: travel field
+## The open country's landmarks: something worth stopping for on every
+## screen of it. The fields were a lone stump here and there on one green
+## from the road to the ridge, most of any screen empty. Now a great oak
+## stands over its lupins, birches lean together, a croft's walls moulder
+## round the tree that took it, a pond lies in its reeds, stones ring a
+## bed of flowers: each a small picture (SETS) drawn in Shade's own trees,
+## bushes, flowers, logs and stones, set down by hand (PLACES) where the
+## land lay bare, on the trails that lead from one to the next
+## (Meadow.TRAILS), with open ground left between to fight on. What stands
+## (a great tree, a boulder, a wall, the pond) blocks its own cells and no
+## more, clear of every pack's home, chest, villager and road, and never so
+## as to close a way (Hamlet.fits); the lesser trees and bushes are walked
+## through, as a forest's are, and the flowers lie flat. The day's patches
+## grow clear of them. The map is untouched.
+
+## Each set, a letter a cell (PIECES; "o" is the rest of a piece two cells
+## wide, "." open ground).
+const SETS := {
+	"oak": [
+		"b..Oo.B.",
+		"..f22f..",
+		".22.2.2.",
+		"...2.2..",
+	],
+	"birches": [
+		".YA.Y..",
+		"Y.YYbA.",
+		".4y4.Y4",
+		"4.44.4.",
+	],
+	"copse": [
+		"..PTP..",
+		".TPBTPb",
+		"bTtPTt.",
+		".3bT.B3",
+		"..33.3.",
+	],
+	"thicket": [
+		".b.t.B.",
+		"aVbyfb.",
+		".3a.b3a",
+		"..3.3..",
+	],
+	"felled": [
+		"..s.LMN",
+		"b...4..",
+		"4.Go.f.",
+		".44..l.",
+	],
+	"boulders": [
+		".R..b.",
+		"R.R1..",
+		".1.R11",
+		"11.1..",
+	],
+	"stones": [
+		"..R.R..",
+		".R.2..R",
+		"..222..",
+		"R.22..R",
+		"..R.R..",
+	],
+	"croft": [
+		"###.##.",
+		"#__t_#.",
+		"._T__..",
+		"#___B#b",
+		"##.###.",
+	],
+	"pond": [
+		".Ff~~~.",
+		"b~~~~~f",
+		"R~~~~~B",
+		".f~~~F.",
+	],
+	"well": [
+		"b..Wo..",
+		".33..3.",
+		"3.3.33.",
+	],
+	"poppies": [
+		"..1.11..",
+		".1111.1.",
+		"11.1111.",
+		".111.1.1",
+		"..1.1...",
+	],
+	"lupins": [
+		"...2.2..",
+		".2.222..",
+		"22.222.2",
+		".2222.2.",
+		"..2.2...",
+	],
+}
+## What a letter stands for: its picture on the Medieval Age's sheet, in its
+## cells; how many cells it blocks (none: walked through, or flat); whether
+## it is taller than its hero (it stops a lantern's light, NightShadowsLayer),
+## leans in the wind, lies flat.
+const PIECES := {
+	"O": {"at": Rect2i(16, 13, 2, 2), "blocks": 2, "tall": true, "sways": true},
+	"T": {"at": Rect2i(16, 1, 1, 2), "tall": true, "sways": true},
+	"P": {"at": Rect2i(20, 1, 1, 2), "tall": true, "sways": true},
+	"Y": {"at": Rect2i(23, 7, 1, 2), "tall": true, "sways": true},
+	"A": {"at": Rect2i(22, 7, 1, 2), "tall": true, "sways": true},
+	"t": {"at": Rect2i(16, 0, 1, 1), "sways": true},
+	"y": {"at": Rect2i(23, 6, 1, 1), "sways": true},
+	"b": {"at": Rect2i(23, 12, 1, 1), "sways": true},
+	"B": {"at": Rect2i(20, 12, 1, 1), "sways": true},
+	"a": {"at": Rect2i(21, 12, 1, 1), "sways": true},
+	"V": {"at": Rect2i(22, 12, 1, 1), "sways": true},
+	"f": {"at": Rect2i(19, 5, 1, 1), "sways": true},
+	"F": {"at": Rect2i(19, 3, 1, 1), "sways": true},
+	"G": {"at": Rect2i(20, 14, 2, 1), "blocks": 2},
+	"s": {"at": Rect2i(17, 2, 1, 1), "blocks": 1},
+	"L": {"at": Rect2i(149, 10, 1, 1), "blocks": 1},
+	"M": {"at": Rect2i(144, 4, 1, 1), "blocks": 1},
+	"N": {"at": Rect2i(149, 11, 1, 1), "blocks": 1},
+	"l": {"at": Rect2i(145, 4, 1, 1), "blocks": 1},
+	"R": {"at": Rect2i(204, 8, 1, 1), "blocks": 1},
+	"W": {"at": Rect2i(145, 14, 2, 2), "blocks": 2},
+	"1": {"at": Rect2i(16, 12, 1, 1), "flat": true},
+	"2": {"at": Rect2i(17, 12, 1, 1), "flat": true},
+	"3": {"at": Rect2i(18, 12, 1, 1), "flat": true},
+	"4": {"at": Rect2i(19, 12, 1, 1), "flat": true},
+}
+const WALL := "#"
+const FLOOR := "_"
+const WATER := "~"
+## Where each stands, by the cell of its top-left letter.
+const PLACES := {
+	"overworld": [
+		["pond", Vector2i(26, 38)], ["birches", Vector2i(8, 44)], ["boulders", Vector2i(3, 48)], ["croft", Vector2i(28, 49)],
+		["oak", Vector2i(18, 52)], ["copse", Vector2i(33, 57)], ["felled", Vector2i(18, 57)], ["stones", Vector2i(2, 52)],
+		["oak", Vector2i(64, 42)], ["lupins", Vector2i(66, 46)], ["boulders", Vector2i(74, 45)], ["pond", Vector2i(84, 47)],
+		["birches", Vector2i(77, 52)], ["croft", Vector2i(64, 55)], ["felled", Vector2i(75, 57)], ["copse", Vector2i(86, 37)],
+		["poppies", Vector2i(82, 55)], ["well", Vector2i(87, 53)],
+	],
+	"saltmere": [
+		["oak", Vector2i(8, 3)], ["pond", Vector2i(29, 3)], ["thicket", Vector2i(9, 8)], ["boulders", Vector2i(9, 20)],
+		["birches", Vector2i(27, 8)], ["lupins", Vector2i(36, 6)],
+	],
+	"greyhold": [
+		["birches", Vector2i(9, 4)], ["boulders", Vector2i(4, 14)], ["oak", Vector2i(13, 11)], ["stones", Vector2i(15, 15)],
+		["felled", Vector2i(22, 31)], ["pond", Vector2i(39, 31)], ["oak", Vector2i(48, 27)], ["poppies", Vector2i(50, 18)],
+		["copse", Vector2i(4, 31)], ["thicket", Vector2i(15, 32)],
+	],
+	"deepwood": [
+		["stones", Vector2i(28, 18)], ["felled", Vector2i(25, 27)], ["lupins", Vector2i(32, 27)], ["boulders", Vector2i(34, 21)],
+	],
+}
+## How far a piece's foot strays from its cell's middle, in pixels: what
+## blocks not at all, its body under it.
+const STRAY := Vector2i(4, 3)
+## How many standing pieces a slice of the drawing sets up.
+const STAND_A_SLICE := 24
+
+
+## A map's landmarks as they are laid: {"sites": [[set, cell]], "stand":
+## [{piece, cell, foot}], "blooms": the same, flat, "water", "walls",
+## "floors", "blocks": cells}. `kept`: cells nothing may stand on. One that
+## doesn't fit whole is left out whole.
+static func lay(map: MapData, kept: Dictionary) -> Dictionary:
+	var out := _none()
+	for place: Array in PLACES.get(map.id, []):
+		_lay_one(out, place, map, kept)
+	return out
+
+
+static func _none() -> Dictionary:
+	var blocks: Array[Vector2i] = []
+	return {"sites": [], "stand": [], "blooms": [], "water": {}, "walls": {}, "floors": {}, "blocks": blocks}
+
+
+static func _lay_one(out: Dictionary, place: Array, map: MapData, kept: Dictionary) -> void:
+	var drawn := {}
+	var solid: Array[Vector2i] = []
+	var rows: Array = SETS[place[0]]
+	for y in rows.size():
+		for x in (rows[y] as String).length():
+			var letter: String = rows[y][x]
+			if letter in [".", "o"]:
+				continue
+			var cell: Vector2i = place[1] + Vector2i(x, y)
+			drawn[cell] = letter
+			for i in 1 if letter in [WALL, WATER] else int(PIECES.get(letter, {}).get("blocks", 0)):
+				solid.append(cell + Vector2i(i, 0))
+	if not _fits(map, drawn, solid, kept, out["blocks"]):
+		return
+	out["sites"].append(place)
+	out["blocks"].append_array(solid)
+	for cell: Vector2i in drawn:
+		match drawn[cell]:
+			WALL: out["walls"][cell] = true
+			FLOOR: out["floors"][cell] = true
+			WATER: out["water"][cell] = true
+			var letter:
+				var piece: Dictionary = PIECES[letter]
+				var h := absi(hash(cell))
+				var stray := Vector2i.ZERO if piece.has("blocks") else STRAY
+				var foot := Vector2((piece["at"] as Rect2i).size.x * TILE / 2.0 + h % (2 * stray.x + 1) - stray.x, TILE - 1 + (h >> 6) % (2 * stray.y + 1) - stray.y)
+				out["blooms" if piece.get("flat", false) else "stand"].append({"piece": piece, "cell": cell, "foot": foot})
+
+
+## Whether a landmark's cells (`drawn`) all lie on open ground nothing
+## keeps, and blocking its `solid` ones closes no way.
+static func _fits(map: MapData, drawn: Dictionary, solid: Array[Vector2i], kept: Dictionary, blocks: Array[Vector2i]) -> bool:
+	for cell: Vector2i in drawn:
+		if not map.is_walkable(cell) or Hamlet.is_way(map.id, map.tile_at(cell)) or kept.has(cell) or map.portals.has(cell) or cell in blocks:
+			return false
+	var stood := blocks.duplicate()
+	for run: Array[Vector2i] in _runs(solid):
+		if not Hamlet.fits(map, run, kept, stood):
+			return false
+		stood.append_array(run)
+	return true
+
+
+## `cells` in runs joined side by side (a wall, a pond): each blocks as one.
+static func _runs(cells: Array[Vector2i]) -> Array:
+	var grid := {}
+	for cell in cells:
+		grid[cell] = "x"
+	var out := []
+	var seen := {}
+	for cell in cells:
+		if not seen.has(cell):
+			var run: Array[Vector2i] = []
+			run.assign(Ruins.joined(grid, cell, ["x"]).keys())
+			for one in run:
+				seen[one] = true
+			out.append(run)
+	return out
+
+
+# --- The layer ------------------------------------------------------------------
+
+func plan(view: MapView, slices: Slicer) -> void:
+	if not PLACES.has(view.data.id):
+		return
+	var places: Array = PLACES[view.data.id]
+	var kept := {}
+	var laid := _none()
+	slices.add("plan_landmarks", func() -> void:
+		kept.merge(Hamlet.kept_on(view.data, {}))
+		kept[view.arrival] = true
+		# The field's own bushes and stumps give way.
+		for cell: Vector2i in view.solid_scatter.keys():
+			view.data.covered.erase(cell))
+	slices.add_each("plan_landmark", places.size(), func(i: int) -> void: _lay_one(laid, places[i], view.data, kept))
+	slices.add("plan_landmarks_done", func() -> void:
+		for cell: Vector2i in _cells(laid):
+			view.solid_scatter.erase(cell)
+			view.bare[cell] = true
+		for cell: Vector2i in view.solid_scatter.keys() + laid["blocks"]:
+			view.data.covered[cell] = true
+		if not laid["water"].is_empty():
+			view.drawn_as = view.drawn_as.merged(_drawn(laid["water"], "water"))
+		if not laid["walls"].is_empty():
+			_wall_up(view, laid)
+		view.set_meta("landmarks", laid))
+	# The day's patches dealt again, now these stand: one in seven would grow
+	# under one (PatchesLayer.deal_patches).
+	slices.add("plan_landmark_patches", func() -> void:
+		view.patch_day = -1
+		view.deal_patches(Gathering.day_of(GameState.world.steps)))
+
+
+static func _drawn(cells: Dictionary, tile: String) -> Dictionary:
+	var out := {}
+	for cell: Vector2i in cells:
+		out[cell] = tile
+	return out
+
+
+## Every cell a landmark draws on.
+static func _cells(laid: Dictionary) -> Array:
+	var out: Array = laid["blocks"] + laid["floors"].keys()
+	for part: String in ["stand", "blooms"]:
+		for one: Dictionary in laid[part]:
+			out.append(one["cell"])
+	return out
+
+
+## The crofts' and the rings' walls, old stone as the ruins' are (Ruins),
+## laid with them (RuinsLayer).
+static func _wall_up(view: MapView, laid: Dictionary) -> void:
+	var grid := {}
+	for cell: Vector2i in laid["walls"]:
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				grid[cell + Vector2i(dx, dy)] = view.data.tile_at(cell + Vector2i(dx, dy))
+	grid.merge(_drawn(laid["floors"], "floor"), true)
+	grid.merge(_drawn(laid["walls"], "wall"), true)
+	var ruins := Ruins.plan(grid)
+	for part: String in ["walls", "ground"]:
+		(view.ruins[part] as Dictionary).merge(ruins[part])
+
+
+func build(view: MapView, slices: Slicer) -> void:
+	if not view.has_meta("landmarks"):
+		return
+	var laid: Dictionary = view.get_meta("landmarks")
+	slices.add("decor_landmark_beds", func() -> void:
+		var beds := Blooms.new()
+		beds.laid = laid["blooms"]
+		beds.material = view.flowers_sway
+		beds.add_to_group("decor")
+		view.under.add_child(beds)
+		for cell: Vector2i in laid["blocks"]:
+			block(view, cell))
+	var stand: Array = laid["stand"]
+	slices.add_each("decor_landmarks", ceili(stand.size() / float(STAND_A_SLICE)), func(i: int) -> void:
+		for one: Dictionary in stand.slice(i * STAND_A_SLICE, (i + 1) * STAND_A_SLICE):
+			var piece: Dictionary = one["piece"]
+			view.add_wood({"sheet": Woods.SHEET, "rect": _rect(piece), "foot": one["foot"], "own": true, "tall": piece.get("tall", false)}, one["cell"])
+			if not piece.get("sways", false):
+				(view.actors.get_child(-1) as CanvasItem).material = view.decor_still)
+
+
+## A piece's picture on the sheet, in pixels.
+static func _rect(piece: Dictionary) -> Rect2:
+	var at: Rect2i = piece["at"]
+	return Rect2(at.position * TILE, at.size * TILE)
+
+
+## The flowers, flat on the ground (the hero walks through them), drawn as
+## one.
+class Blooms extends Node2D:
+	var laid: Array = []
+
+	func _draw() -> void:
+		var sheet: Texture2D = load(Woods.SHEET)
+		for one: Dictionary in laid:
+			var rect := Landmarks._rect(one["piece"])
+			draw_texture_rect_region(sheet, Rect2(Vector2(one["cell"] * TILE) + one["foot"] - Vector2(rect.size.x / 2.0, rect.size.y), rect.size), rect)
+
+
+## The report's landmarks=: how many of each set stand, and the cells they
+## block: birches 2 oak 2 pond 2 blocks 61.
+static func describe(view: MapView) -> String:
+	if view == null or not view.has_meta("landmarks"):
+		return ""
+	var laid: Dictionary = view.get_meta("landmarks")
+	var sets := {}
+	for site: Array in laid["sites"]:
+		sets[site[0]] = int(sets.get(site[0], 0)) + 1
+	var names: Array = sets.keys()
+	names.sort()
+	return "%s blocks %d" % [" ".join(names.map(func(name: String) -> String: return "%s %d" % [name, sets[name]])), laid["blocks"].size()]

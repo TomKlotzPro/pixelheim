@@ -1,15 +1,15 @@
 // Open ground (PIX-305), for region_tint.gdshader's ground layer
 // (`ground_life`): most of every outdoor screen was one of Shade's grass
 // tufts repeated, snow that tuft whitened, the mire a murky tone over it.
-// Here the grass lies in slow patches of the Medieval Age's greens, lusher in
-// the hollows and drier on the rises, their edges dithered over a pixel or
-// two of the art as Shade's sea is between its depths; under snow the same
-// patches are drifts and their blue shadows; in the mire, murk and sedge, and
-// in the murk puddles of still dark water with a bank of shadow above them
-// and the sky caught along their near edge. When the wind gusts
-// (wind.gdshaderinc's gust, the one the trees lean in), ripples of light
-// roll over the long grass. Only Shade's grass is touched: his dirt, sand,
-// rock and water are left to their own.
+// Here the ground a region tones lies in slow patches, lusher in the hollows
+// and drier on the rises, their edges dithered over a pixel or two of the
+// art as Shade's sea is between its depths (the green no region tones is
+// meadow.gdshaderinc's); under snow the patches are drifts and their blue
+// shadows; in the mire, murk and sedge, and in the murk puddles of still dark
+// water with a bank of shadow above them and the sky caught along their near
+// edge. When the wind gusts (wind.gdshaderinc's gust, the one the trees lean
+// in), ripples of light roll over the long grass. Only Shade's grass is
+// touched: his dirt, sand, rock and water are left to their own.
 //
 // Included by region_tint.gdshader after its BAYER and CELL.
 
@@ -61,6 +61,7 @@ const float SHEEN = 0.07;
 const float RIPPLE_CELLS = 5.0;
 const float RIPPLE_SPEED = 1.8;
 const float RIPPLE_CREST = 0.6;
+const float RIPPLE_FRAY = 4.0;
 const float GUST_FROM = 0.15;
 
 // The Ash (PIX-308): its dirt, and the grassy top of the rock that burns
@@ -220,16 +221,18 @@ float gust_at(vec2 plane) {
 }
 
 // Whether a ripple's crest lies over an art pixel of long grass now: the
-// ripples run with the gusts (from the west, a little north), and their
-// crests are dithered thin where the gust is weak.
+// ripples run with the gusts (from the west, a little north), whole pixels
+// lit, each pair of rows a few pixels ahead of the next or behind it, as
+// blades bend: a dithered crest read as a checker over the grass.
 bool rippled(vec2 px) {
 	float gust = gust_at(px);
 	if (gust < GUST_FROM) {
 		return false;
 	}
-	float along = (px.x * 0.92 + px.y * 0.38) / (CELL * RIPPLE_CELLS);
+	float ahead = floor(ground_hash(vec2(floor(px.y / 2.0), 3.7)) * RIPPLE_FRAY);
+	float along = ((px.x + ahead) * 0.92 + px.y * 0.38) / (CELL * RIPPLE_CELLS);
 	float crest = 0.5 + 0.5 * sin(6.2832 * (along - world_time * RIPPLE_SPEED / RIPPLE_CELLS));
-	return crest * gust > RIPPLE_CREST * (0.6 + 0.8 * art_dither(px + 2.0));
+	return crest * gust > RIPPLE_CREST;
 }
 
 // After the tone: snow's drifts and shadows, the mire's murk and sedge, and

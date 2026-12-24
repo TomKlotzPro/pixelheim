@@ -194,7 +194,9 @@ func step_fight() -> void:
 		if not standing.is_empty():
 			var hero: Vector2 = world.player.global_position
 			standing.sort_custom(func(a: Node2D, b: Node2D) -> bool: return a.global_position.distance_to(hero) < b.global_position.distance_to(hero))
-			world.player.face(standing[0].global_position - hero)
+			await _close_on(standing[0])
+			if is_instance_valid(standing[0]):
+				world.player.face(standing[0].global_position - world.player.global_position)
 		world.player.attack()
 		i += 1
 		if flags.has("kill") or i < swings:
@@ -221,6 +223,19 @@ func step_fight() -> void:
 	await h.get_tree().create_timer(0.4 if flags.has("kill") else 0.1).timeout
 	if flags.has("die"):
 		await _die()
+
+
+## A step after a foe gone for the companion, as a player takes (alone, it
+## comes to the hero, who stands): a second at most, to a blade's reach.
+func _close_on(foe: Enemy) -> void:
+	if world.companion == null or Reach.swing(world.player.art["attack"]).get("shot", false):
+		return
+	for _tick in 60:
+		if not is_instance_valid(foe) or foe.dying or foe.global_position.distance_to(world.player.global_position) < 22.0:
+			break
+		world.player.scripted_dir = world.player.global_position.direction_to(foe.global_position)
+		await h.get_tree().physics_frame
+	world.player.scripted_dir = Vector2.ZERO
 
 
 ## Every run's: a fifth of a second where a fight would be (a fight's own

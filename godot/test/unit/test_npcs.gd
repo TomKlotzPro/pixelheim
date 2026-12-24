@@ -205,7 +205,7 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 				"project":
 					assert_true(Routes.places().any(func(place: String) -> bool: return Routes.station(place).get("work", "") == when["projectId"]), "%s: a waystation" % npc["id"])
 				"seen":
-					assert_eq(String(when["sceneId"]), Bells.collar_id(), "%s: the dragon freed" % npc["id"])
+					assert_has([Bells.collar_id(), String(Company.data()["sceneId"])], String(when["sceneId"]), "%s: the dragon freed, or Bram home from his chapter" % npc["id"])
 				"chosen":
 					pass
 				_:

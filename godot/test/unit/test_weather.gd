@@ -19,6 +19,7 @@ func test_each_region_has_its_air() -> void:
 	var overworld := MapData.load_by_id("overworld")
 	assert_eq(Weather.air_at(overworld, _cell_in(overworld, "ash")), "ash", "heat over the Ash")
 	assert_eq(Weather.air_at(overworld, _cell_in(overworld, "marsh")), "mire", "the marshes are misty too")
+	assert_eq(Weather.air_at(overworld, Vector2i(24, 48)), "", "the fields of the marsh's region, far from its pools, lie under an open sky")
 	assert_eq(Weather.air_at(overworld, _cell_in(overworld, "forest")), "woods", "the woods have theirs")
 	assert_eq(Weather.air_at(overworld, overworld.spawn), "", "the open land breathes plain air")
 	var frostgate := MapData.load_by_id("frostgate")
