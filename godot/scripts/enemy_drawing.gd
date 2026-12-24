@@ -754,7 +754,7 @@ func hide_marks() -> void:
 ## A sleeper's "Z" over it (`on`), or gone as it gets up (PIX-252).
 func sleep(on: bool) -> void:
 	if on and _sleep_mark == null:
-		_sleep_mark = _sleep_cue()
+		_sleep_mark = sleep_cue(Vector2(3.0, bar_at - 2.0))
 		foe.add_child(_sleep_mark)
 	elif not on and _sleep_mark != null:
 		_sleep_mark.queue_free()
@@ -762,17 +762,16 @@ func sleep(on: bool) -> void:
 
 
 ## A sleeper's "Z" (a capital: the small one read as a 2): the UI's type at
-## CameraRig.LABEL_SCALE, as the level tag, beside its head, drifting up and
+## CameraRig.LABEL_SCALE, as the level tag, beside its head (`rest`), drifting up and
 ## fading a whole art pixel at a time, then again - each sleeper on its own
 ## breath, not in step with its pack; still with Reduce motion. Lit at night.
-func _sleep_cue() -> Label:
+static func sleep_cue(rest: Vector2) -> Label:
 	var cue := UiStyle.strong("Z", 16, UiStyle.CREAM)
 	cue.add_theme_color_override("font_outline_color", UiStyle.NIGHT)
 	cue.add_theme_constant_override("outline_size", 4)
 	cue.scale = Vector2.ONE * CameraRig.LABEL_SCALE
 	cue.z_index = 10
 	cue.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var rest := Vector2(3.0, bar_at - 2.0)
 	cue.position = rest
 	Lights.unshade(cue)
 	if not GameState.settings.reduce_motion:

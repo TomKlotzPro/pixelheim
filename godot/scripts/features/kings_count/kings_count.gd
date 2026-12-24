@@ -22,6 +22,7 @@ const GILT := {"goblet": Color(1.2, 1.6, 0.65), "plate": Color(1.15, 1.35, 0.8)}
 const COINS: Array[Vector2] = [Vector2(-13, -3), Vector2(13, -3), Vector2(0, -5), Vector2(-7, 3), Vector2(8, 3)]
 const PLACES: Array[Vector2] = [Vector2(-1, -17), Vector2(-14, -13), Vector2(12, -13), Vector2(-23, -5), Vector2(22, -5)]
 const OVERHEAD := Vector2(0, -25)
+const SNORE := Vector2(9, -34)
 const ROLL_S := 0.5
 const STRIDE_S := 0.25
 const FADE_S := 0.4
@@ -54,7 +55,7 @@ func _init(of_view: MapView) -> void:
 	view = of_view
 	name = "kings_count"
 	_gold = Node2D.new()
-	_gold.position = _pile()
+	_gold.position = pile()
 	add_child(_gold)
 	for at in COINS:
 		_gold.add_child(_sprite(ItemIcons.texture("gold_pile"), at))
@@ -133,7 +134,7 @@ func _physics_process(delta: float) -> void:
 	if _fought and not _king.hunting and not _king.dying:
 		put_out()
 	_fought = _king.hunting
-	_pile_glint.visible = carried >= 0 and _clear()
+	_pile_glint.visible = carried >= 0 and clear()
 	if _fought and not _told:
 		_since += delta
 		if _since >= float(_numbers()["toldAfter"]):
@@ -163,7 +164,7 @@ func target() -> Rect2:
 	if not _open():
 		return Rect2()
 	if carried >= 0:
-		return Rect2(_pile() - Vector2(20, 14), Vector2(40, 22)) if _by_pile() and _clear() else Rect2()
+		return Rect2(pile() - Vector2(20, 14), Vector2(40, 22)) if _by_pile() and clear() else Rect2()
 	var near := nearest()
 	return Rect2((things[near]["node"] as Node2D).position - Vector2(8, 8), Vector2(16, 16)) if near >= 0 else Rect2()
 
@@ -178,7 +179,7 @@ func interact() -> bool:
 		if near < 0 or not world.player.can_act() or world.player.attacking:
 			return near >= 0
 		lift(near)
-	elif _by_pile() and _clear():
+	elif _by_pile() and clear():
 		put_back()
 	elif _by_pile():
 		_say(String(_numbers()["mine"]))
@@ -207,17 +208,17 @@ func _reach() -> float:
 	return float(_numbers()["reach"]) * MapView.TILE
 
 
-func _pile() -> Vector2:
+func pile() -> Vector2:
 	return MapView.center(_cell(_numbers()["pile"]))
 
 
 func _by_pile() -> bool:
-	return world.player.global_position.distance_to(_pile()) <= _reach()
+	return world.player.global_position.distance_to(pile()) <= _reach()
 
 
 ## Whether he stands off his pile: nothing goes back under his feet.
-func _clear() -> bool:
-	return _king.global_position.distance_to(_pile()) > float(_numbers()["clear"]) * MapView.TILE
+func clear() -> bool:
+	return _king.global_position.distance_to(pile()) > float(_numbers()["clear"]) * MapView.TILE
 
 
 ## Over the hero's head.
@@ -253,8 +254,8 @@ func put_back() -> void:
 	put += 1
 	Sound.play("coin_gain")
 	(_king.brain as EliteBrain).stand_still(float(_numbers()["rest"]))
-	_king.face(_pile() - _king.global_position)
-	_king.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_property(_king, "global_position", _pile(), STRIDE_S)
+	_king.face(pile() - _king.global_position)
+	_king.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_property(_king, "global_position", pile(), STRIDE_S)
 	_say(String(_numbers()["counts"][counted.size() - 1]))
 	if counted.size() == things.size():
 		_king.stand_down()
@@ -284,7 +285,7 @@ func lose_count() -> void:
 	if GameState.settings.reduce_motion:
 		_lay(index, home)
 		return
-	_lay(index, _pile())
+	_lay(index, pile())
 	rolling.append(index)
 	var roll := (things[index]["node"] as Node2D).create_tween()
 	roll.tween_property(things[index]["node"], "position", home, ROLL_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -325,7 +326,8 @@ func _say(words: String) -> void:
 func _slide_off() -> void:
 	_empty_hands()
 	if Hunts.settled(_boss(), GameState.progression.story_seen):
-		_king.hide()
+		if is_instance_valid(_king):
+			_king.hide()
 		_sleep(not GameState.settings.reduce_motion)
 		return
 	_over = true
@@ -334,8 +336,9 @@ func _slide_off() -> void:
 	fade.tween_callback(queue_free)
 
 
-## All five on the pile and he asleep on them, his body as enemy.gd draws it
-## lying down, beside the stair (`bed`): slid there, or found there.
+## All five on the pile and he asleep on it, drawn as enemy.gd draws him and
+## as every sleeper is (its slow breath, its "Z"), beside the stair (`bed`):
+## slid there, or found there.
 func _sleep(slides: bool) -> void:
 	_over = true
 	for index in things.size():
@@ -350,14 +353,15 @@ func _sleep(slides: bool) -> void:
 	sleeper.self_modulate = (art.get("tint", Color.WHITE) as Color) * Color(own[0], own[1], own[2])
 	sleeper.scale = Vector2.ONE * Enemy.drawn_size(fighter)
 	sleeper.position = Vector2(0, PunyArt.lift(art) * sleeper.scale.y)
+	sleeper.speed_scale = Enemy.SLEEP_BREATH
+	sleeper.play(PunyArt.pick(sleeper.sprite_frames, "idle", "down"))
 	_gold.add_child(sleeper)
+	_gold.add_child(EnemyDrawing.sleep_cue(SNORE))
 	var bed := MapView.center(_cell(_numbers()["bed"]))
-	sleeper.play(PunyArt.pick(sleeper.sprite_frames, "death", "down"))
 	if slides:
 		create_tween().tween_property(_gold, "position", bed, SLIDE_S).set_trans(Tween.TRANS_SINE)
-		return
-	sleeper.set_frame_and_progress(sleeper.sprite_frames.get_frame_count(sleeper.animation) - 1, 1.0)
-	_gold.position = bed
+	else:
+		_gold.position = bed
 
 
 ## The report's count=.

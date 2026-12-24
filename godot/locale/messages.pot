@@ -9977,7 +9977,7 @@ msgid "(Captain Hale lies down on the stone between his knights, and turns to du
 msgstr ""
 
 #: assets/data/combat.json
-msgid "(He lies down on his gold, every piece of it, and for once he isn't counting.)"
+msgid "(He settles down on his gold, every piece of it. For once he isn't counting. He's snoring.)"
 msgstr ""
 
 #: assets/data/combat.json

@@ -9977,8 +9977,8 @@ msgid "(Captain Hale lies down on the stone between his knights, and turns to du
 msgstr "(Le capitaine Hale s'allonge sur la pierre, entre ses chevaliers, et tombe en poussière.)"
 
 #: assets/data/combat.json
-msgid "(He lies down on his gold, every piece of it, and for once he isn't counting.)"
-msgstr "(Il se couche sur son or, jusqu'à la dernière pièce, et pour une fois il ne compte pas.)"
+msgid "(He settles down on his gold, every piece of it. For once he isn't counting. He's snoring.)"
+msgstr "(Il s'installe sur son or, jusqu'à la dernière pièce. Pour une fois, il ne compte pas. Il ronfle.)"
 
 #: assets/data/combat.json
 msgid "(He takes off his crown and holds it out.) For the carriage. I always paid carriage."

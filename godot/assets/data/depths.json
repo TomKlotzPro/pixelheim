@@ -206,7 +206,7 @@
         "pile": {"x": 46, "y": 9},
         "bed": {"x": 50, "y": 9},
         "things": [
-          {"icon": "hat", "x": 48, "y": 11},
+          {"icon": "hat", "x": 48, "y": 10},
           {"icon": "goblet", "x": 42, "y": 8},
           {"icon": "sceptre", "x": 50, "y": 8},
           {"icon": "plate", "x": 41, "y": 11},

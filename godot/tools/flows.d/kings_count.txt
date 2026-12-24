@@ -3,18 +3,18 @@
 # In every class a hero of his level who reads his marks gives all five back
 # (PIX-693's yardstick: his guards down first), and one who only walks into
 # his blows never does.
-settle-warrior | --map vault_5 --role warrior --level 20 fight hurt --foe hollow_king --settle 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
-settle-mage | --map vault_5 --role mage --level 20 fight hurt --foe hollow_king --settle 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
-settle-ranger | --map vault_5 --role ranger --level 20 fight hurt --foe hollow_king --settle 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
-settle-cleric | --map vault_5 --role cleric --level 20 fight hurt --foe hollow_king --settle 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
-settle-paladin | --map vault_5 --role paladin --level 20 fight hurt --foe hollow_king --settle 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
-settle-rogue | --map vault_5 --role rogue --level 20 fight hurt --foe hollow_king --settle 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
-settle-necromancer | --map vault_5 --role necromancer --level 20 fight hurt --foe hollow_king --settle 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
-settle-unread | --map vault_5 --level 20 fight hurt --foe hollow_king --settle 0.15 --reads 0 | map=town_inn fought=.* fell | dungeon combat
+settle-warrior | --map vault_5 --role warrior --level 20 fight hurt --foe hollow_king --putback 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
+settle-mage | --map vault_5 --role mage --level 20 fight hurt --foe hollow_king --putback 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
+settle-ranger | --map vault_5 --role ranger --level 20 fight hurt --foe hollow_king --putback 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
+settle-cleric | --map vault_5 --role cleric --level 20 fight hurt --foe hollow_king --putback 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
+settle-paladin | --map vault_5 --role paladin --level 20 fight hurt --foe hollow_king --putback 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
+settle-rogue | --map vault_5 --role rogue --level 20 fight hurt --foe hollow_king --putback 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
+settle-necromancer | --map vault_5 --role necromancer --level 20 fight hurt --foe hollow_king --putback 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
+settle-unread | --map vault_5 --level 20 fight hurt --foe hollow_king --putback 0.15 --reads 0 | map=town_inn fought=.* fell | dungeon combat
 # Heard out, he lies down: paid as a fall, his stairs open, he asleep on his
 # gold beside them, then and on every later visit; felled, none of it is left.
-settle-end | --map vault_5 --level 20 fight --foe hollow_king --settle 0.15 --keys e,e,e,e --wait 1.5 | map=vault_5 open=none count=asleep stood=1 shortcut=open lower=vault_deep.* | dungeon combat story
-settle-still | still --map vault_5 --level 20 fight --foe hollow_king --settle 0.15 --keys e,e,e,e --wait 1.5 | map=vault_5 open=none count=asleep stood=1 shortcut=open | dungeon combat
+settle-end | --map vault_5 --level 20 fight --foe hollow_king --putback 0.15 --keys e,e,e,e --wait 1.5 | map=vault_5 open=none count=asleep stood=1 shortcut=open lower=vault_deep.* | dungeon combat story
+settle-still | still --map vault_5 --level 20 fight --foe hollow_king --putback 0.15 --keys e,e,e,e --wait 1.5 | map=vault_5 open=none count=asleep stood=1 shortcut=open | dungeon combat
 settle-later | --map vault_5 --at 44,9 --hunted hollow_king --seen king_settled --wait 0.3 | map=vault_5 count=asleep bossbar=none | dungeon
 settle-felled | --map vault_5 --at 44,9 --hunted hollow_king --wait 0.3 | map=vault_5 count= bossbar=none | dungeon
 # The town hears how it ended.

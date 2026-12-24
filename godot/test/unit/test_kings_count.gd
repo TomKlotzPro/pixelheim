@@ -112,6 +112,8 @@ func test_his_five_things_lie_on_open_floor_in_his_hall() -> void:
 		assert_true(hall.has_point(MapView.center(cell)), "%s is in his hall" % each["icon"])
 		assert_true(_world.map.is_walkable(cell), "%s lies on open floor" % each["icon"])
 		assert_gt(Vector2(cell).distance_to(pile), 2.0 * float(numbers["reach"]) - 1.0, "%s: a walk from the pile" % each["icon"])
+		# E would read what stands there before it lifted anything.
+		assert_false(_world.map.notes.has(cell + Vector2i.DOWN), "%s: nothing to read under it" % each["icon"])
 		assert_not_null(ItemIcons.hoard(each["icon"]), "%s is drawn" % each["icon"])
 	assert_eq(cells.size(), 5, "each on a cell of its own")
 
@@ -213,3 +215,6 @@ func test_the_town_hears_how_it_ended() -> void:
 		_lent.progression.story_seen.assign(seen)
 		_lent.spoils.hunted("hollow_king")
 		assert_eq(_lent.last_deed["kind"], "hunt" if seen.is_empty() else "settled")
+	var gossip := Npcs.reaction({"id": "anyone", "mapId": "town"}, _lent.last_deed)
+	assert_string_contains(gossip, "the Hollow King")
+	assert_false("{" in gossip, gossip)

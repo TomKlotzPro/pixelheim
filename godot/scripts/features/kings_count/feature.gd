@@ -1,7 +1,7 @@
 extends Feature
 ## areas: dungeon combat +vault*
 ## The Hollow King's count in the game: its map layer (KingsCountLayer), E
-## and its cap; and in the harness `--settle` and the report's count=, their
+## and its cap; and in the harness `--putback` and the report's count=, their
 ## rows beside this script and their flows in tools/flows.d/kings_count.txt.
 ## The rule is KingsCount's (kings_count.gd).
 
@@ -26,18 +26,18 @@ static func of(view: MapView) -> KingsCount:
 	return view.dungeon_objects.get_node_or_null("kings_count") as KingsCount if view != null and is_instance_valid(view.dungeon_objects) else null
 
 
-## `--settle 0.1`: his gold put back as a hero who reads his marks does it:
+## `--putback 0.1`: his gold put back as a hero who reads his marks does it:
 ## thing by thing to the pile, E at each, rolling that many seconds before a
 ## blow lands on them (`--reads 0`: never, 0.5: every other one). Until he
 ## stands down, the hero falls or MOST_S are up; the report's fought= says
 ## how long it took and what it cost.
-func step_settle(h: Harness) -> void:
+func step_putback(h: Harness) -> void:
 	const MOST_S := 120.0
 	const LURE := 4.5
 	var world := h.world
 	var hero := world.player
 	var count := of(world.view)
-	var lead := float(h.flags.value("--settle"))
+	var lead := float(h.flags.value("--putback"))
 	# How much of the next blow is read, as the harness's own fights read them.
 	var share := float(h.flags.value("--reads", "1"))
 	var read := share
@@ -49,11 +49,11 @@ func step_settle(h: Harness) -> void:
 		cost["at"] = hp
 	GameState.hp_changed.connect(tally)
 	while GameClock.played() - since < MOST_S and not hero.dead and count.counted.size() < count.things.size():
-		var pile := count._pile()
+		var pile := count.pile()
 		var goal := pile
 		if count.carried < 0:
 			goal = _next_thing(count, hero)
-		elif not count._clear():
+		elif not count.clear():
 			# He is on it: out to the hall's nearer end, for him to follow.
 			goal = pile + Vector2((1.0 if hero.global_position.x > pile.x else -1.0) * LURE * MapView.TILE, 0)
 		var way := hero.global_position.direction_to(goal) if hero.global_position.distance_to(goal) > 4.0 else Vector2.ZERO
@@ -76,7 +76,7 @@ func step_settle(h: Harness) -> void:
 
 
 func _next_thing(count: KingsCount, hero: Player) -> Vector2:
-	var best := count._pile()
+	var best := count.pile()
 	var far := INF
 	for index in count.things.size():
 		var at := (count.things[index]["node"] as Node2D).position
