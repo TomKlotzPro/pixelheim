@@ -165,8 +165,11 @@ static func _decor_hamlet(view: MapView) -> void:
 				_add_door_glow(view, cell)
 			"flat":
 				var flat := Sprite2D.new()
-				# The pack's tiles lie flat too (the Reach's fields, PIX-397).
+				# The pack's tiles lie flat too (the Reach's fields, PIX-397),
+				# toned as the ground they are sown in.
 				flat.texture = PunyProps.texture(piece["tile"]) if piece.has("tile") else HamletArt.texture(piece["art"])
+				if piece.has("tile"):
+					flat.material = view.ground_tint
 				flat.centered = false
 				flat.position = Vector2(cell * TILE) + Vector2(0, TILE - flat.texture.get_height())
 				flat.add_to_group("decor")
@@ -226,15 +229,18 @@ static func _decor_hamlet(view: MapView) -> void:
 					awning.use_parent_material = true
 					root.add_child(awning)
 					awnings[cell] = awning
+				var plant := still
 				if potted:
-					var plant := Sprite2D.new()
+					plant = Sprite2D.new()
 					plant.centered = false
 					plant.texture = PunyProps.texture(piece["tile"])
 					plant.position = still.position - Vector2(0, PunyProps.POT_RISE)
 					root.add_child(plant)
 				# The pack's young trees and bushes, a planter's tree and
-				# the street lamps cast a shadow (PIX-449).
+				# the street lamps cast a shadow (PIX-449); what grows is toned
+				# as the field's trees are, blue under the moon with them.
 				if piece.has("tile") and Yards.grows(piece["tile"]):
+					plant.material = view.decor_still
 					cast(view, Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), TILE * MapView.CROWN_SHADOW.x, (TILE + (PunyProps.POT_RISE if potted else 0)) * MapView.CROWN_SHADOW.y)
 				elif art == "lamp_post":
 					PropsLayer.lamp_shadow(view, cell, HamletArt.size(art))

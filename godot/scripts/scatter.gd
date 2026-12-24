@@ -34,15 +34,16 @@ const STUMP_FOOT := Rect2(5, 11, 6, 3)
 ## A stump's body, which a hero walking up into it steps round
 ## (Player.STUMP_REACH, PIX-672).
 const STUMP_BODIES := &"stumps"
-## The small things in open ground (PIX-305): tufts, clover, flowers and a
-## few pebbles in the grass, pebbles and twigs in the snow, reeds and sedge
+## The small things in open ground (PIX-305): clover and flowers in drifts
+## (_drift) and the odd pebble in the grass, whose tufts are the meadow's own
+## (Meadow), pebbles and twigs in the snow, reeds and sedge
 ## in the mire. Tile -> [density %, [GroundDetail kinds]], picked by a hash
 ## of their own where no field decor grows (choice), so what stands where
 ## doesn't move; flat on the ground, never in the way. The fields grew the
 ## odd stone in 3% of their cells, and most of every outdoor screen was one
 ## grass tuft repeated.
 const DETAIL := {
-	"grass": [10, ["tuft", "tuft", "tuft_small", "tuft_small", "clover", "clover", "flowers_white", "flowers_yellow", "flowers_red", "flowers_blue", "pebbles"]],
+	"grass": [9, ["flowers_white", "flowers_yellow", "flowers_red", "flowers_blue", "clover", "pebbles"]],
 	"snow": [7, ["pebbles", "pebbles", "twig", "tuft_small"]],
 	"marsh": [12, ["reeds", "reeds", "sedge", "sedge", "tuft_small"]],
 	# A marsh patch among the Reach's grass (PIX-571: `fen`, marsh in the
@@ -69,6 +70,21 @@ const DETAIL := {
 	# the sand, and it reads as a dune's ragged foot.
 	"dune": [75, ["tuft", "tuft", "tuft", "tuft_small", "tuft_small"]],
 }
+
+
+## The grass's flowers and clover grow in drifts of one kind: a square of
+## DRIFT cells holds one DRIFTS times in a hundred, a ragged oval lying
+## within it, thick at its heart and thin at its rim; outside them, a pebble
+## or a lone flower in STRAYS per cent of the cells. Every tenth cell its own
+## kind read as confetti from end to end of the Reach.
+const DRIFT := Vector2i(8, 7)
+const DRIFTS := 46
+const STRAYS := 2
+
+## A field's stumps and boulders stand within this many cells of a wood or a
+## ridge they came from; one alone in 3% of every meadow was no landmark and
+## no thicket.
+const BY_WOODS := 2
 
 
 ## The Reach's region whose marsh lies in patches (DETAIL's `fen`).
@@ -108,7 +124,7 @@ static func choice(grid: Dictionary, cell: Vector2i) -> int:
 			return -1
 		var picks: Array = SCATTER[tile][1]
 		return picks[(h >> 7) % picks.size()]
-	if h % 100 >= SCATTER[tile][0]:
+	if h % 100 >= SCATTER[tile][0] or (tile == "grass" and not _by_woods(grid, cell)):
 		return -1
 	var choices: Array = SCATTER[tile][1]
 	return choices[(h >> 7) % choices.size()]
@@ -145,10 +161,37 @@ static func detail(grid: Dictionary, cell: Vector2i, region := "") -> String:
 	if tile == "grass" and PunyTerrain.REGION_GRASS.has(region):
 		tile = PunyTerrain.REGION_GRASS[region]
 	var h := _detail_hash(cell)
+	if tile == "grass":
+		return _drift(cell, h)
 	if h % 100 >= DETAIL[tile][0]:
 		return ""
 	var kinds: Array = DETAIL[tile][1]
 	return kinds[(h >> 7) % kinds.size()]
+
+
+## What grows on a cell of open grass, `h` its hash: its square's drift, or
+## a stray (DRIFT).
+static func _drift(cell: Vector2i, h: int) -> String:
+	var kinds: Array = DETAIL["grass"][1]
+	var square := Vector2i(floori(cell.x / float(DRIFT.x)), floori(cell.y / float(DRIFT.y)))
+	var of := absi(hash(Vector3i(square.x, square.y, 306)))
+	if of % 100 < DRIFTS:
+		var reach := Vector2(2 + (of >> 7) % 3, 2 + (of >> 9) % 2) + Vector2.ONE * 0.5
+		var room := Vector2(DRIFT) - reach * 2.0 + Vector2.ONE
+		var middle := reach + room * Vector2((of >> 11) % 8, (of >> 14) % 8) / 8.0 - Vector2.ONE * 0.5
+		var off := ((Vector2(cell - square * DRIFT) - middle) / reach).length()
+		if h % 100 < int(90.0 * (1.0 - off)):
+			return kinds[(of >> 17) % (kinds.size() - 1)]
+	return "" if (h >> 7) % 100 >= STRAYS else (kinds[-1] if h % 3 > 0 else kinds[(h >> 9) % 4])
+
+
+## Whether a wood or a ridge stands within BY_WOODS cells of `cell`.
+static func _by_woods(grid: Dictionary, cell: Vector2i) -> bool:
+	for dy in range(-BY_WOODS, BY_WOODS + 1):
+		for dx in range(-BY_WOODS, BY_WOODS + 1):
+			if grid.get(cell + Vector2i(dx, dy), "") in ["forest", "mountain"]:
+				return true
+	return false
 
 
 ## Which of GroundDetail's spots in its cell a cell's detail stands on. A
