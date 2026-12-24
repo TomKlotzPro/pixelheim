@@ -119,6 +119,9 @@ static func _taken(view: MapView) -> Dictionary:
 		out[Vector2i(int(npc["x"]), int(npc["y"]))] = "a villager's home"
 	for cell: Vector2i in view.worked:
 		out[cell] = "a working (PIX-308)"
+	# Ground kept clear under what a feature draws there: a ruin, a landmark.
+	for cell: Vector2i in view.bare:
+		out[cell] = "ground kept bare"
 	return out
 
 
