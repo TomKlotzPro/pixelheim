@@ -12453,8 +12453,8 @@ msgid "Behind the Hollow King's throne the bars on the old kings' own stair swin
 msgstr "Derrière le trône du Roi Creux, la grille de l'escalier des anciens rois s'ouvre : un chemin tout droit vers le haut, par la porte sous le sommet, jusqu'à l'air de la montagne."
 
 #: assets/data/depths.json
-msgid "Duty roster. First watch: Ida. Second watch: Oswin. Dawn watch: Rolf, if somebody wakes him."
-msgstr "Tour de garde. Première garde : Ida. Deuxième garde : Oswin. Garde de l'aube : Rolf, si quelqu'un le réveille."
+msgid "Duty roster. First watch: Ida. Second: Oswin. Dawn: Rolf, if somebody wakes him."
+msgstr "Tour de garde. D'abord Ida. Ensuite Oswin. À l'aube, Rolf, si on le réveille."
 
 #: assets/data/depths.json
 msgid "Fafnyr, far above: \"More hoard under the hoard. That's the thing about hoards. They go all the way down.\""
@@ -12526,7 +12526,7 @@ msgstr "Rolf… présent."
 
 #: assets/data/depths.json
 msgid "Standing orders. One bell: the whole watch falls in. Ghosts were never on the rolls."
-msgstr "Consigne permanente. Un coup de cloche : toute la garde se rassemble. Les fantômes n'ont jamais été de service."
+msgstr "Consigne : un coup de cloche, toute la garde se rassemble. Fantômes non concernés."
 
 #: assets/data/depths.json
 msgid "The Kings' Deep"

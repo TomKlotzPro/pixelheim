@@ -21,3 +21,5 @@ bell-roll-wrong | --map cellars --at 6,9 --ring 2,13,3,4 --walk u,u,u | map=cell
 bell-roll-again | --map cellars --at 6,9 --ring 3,4,2,13,11,13,3,4 --walk u,u,u | map=cellars cell=\(6, [5-7]\) watch=5 rung 4 .* roll 3/3 open | dungeon
 # One in the crypt too, in the hollow guards' room.
 bell-crypt | --map cellars_crypt --at 46,15 --walk u --keys e --wait 1 | map=cellars_crypt watch=1 rung 1 fell in [12] .* | dungeon
+# A spell that reaches it rings it as well.
+bell-spell | --map cellars --role mage --at 7,24 cast --wait 0.6 | map=cellars watch=5 rung 1 fell in 1 .* | dungeon combat

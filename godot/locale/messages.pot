@@ -12453,7 +12453,7 @@ msgid "Behind the Hollow King's throne the bars on the old kings' own stair swin
 msgstr ""
 
 #: assets/data/depths.json
-msgid "Duty roster. First watch: Ida. Second watch: Oswin. Dawn watch: Rolf, if somebody wakes him."
+msgid "Duty roster. First watch: Ida. Second: Oswin. Dawn: Rolf, if somebody wakes him."
 msgstr ""
 
 #: assets/data/depths.json

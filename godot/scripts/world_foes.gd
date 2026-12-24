@@ -536,7 +536,8 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 			lifted = maxi(0, int(spawn["level"]) - int(Bestiary.monster(kind)["level"]))
 		# The dice are thrown for it all the same, so the rest of the pack is
 		# who it would have been.
-		var elite: bool = GameState.roll.call() < elite_chance
+		# Nor is one posted ever an elite: it stands in the way to be passed.
+		var elite: bool = GameState.roll.call() < elite_chance and not spawn.has("post")
 		var who := {}
 		if not held.is_empty():
 			lifted += Grudge.lift(held["name"])
