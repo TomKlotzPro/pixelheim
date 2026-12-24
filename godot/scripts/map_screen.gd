@@ -1,11 +1,11 @@
 class_name MapScreen
 extends Screen
 ## areas: travel
-## The map screen (M/Tab): a map in a window, painted with the tiles' map
-## colours where the hero has been and night where they haven't
-## (mapColors.ts port), the hero, the waypoints and the lairs the bounty
-## board has posted (PIX-156) marked; beside it the waypoints, and fast
-## travel to the open ones. Pauses the world.
+## The map screen (M/Tab): a chart of the land drawn by hand on parchment
+## (MapGround), inked in where the hero has been and bare where they
+## haven't, the hero, the waypoints and the lairs the bounty board has
+## posted (PIX-156) marked; beside it the waypoints, and fast travel to the
+## open ones. Pauses the world.
 ## Every map the hero has found is a page (PIX-266, Atlas): left and right
 ## turn them in the world's order, the title names each, the page names its
 ## regions and its ways to other places, and the Ashenreach shows the
@@ -21,7 +21,7 @@ extends Screen
 ## pad's A or a click on the chosen card travels.
 ## The Reach is one page (One Reach, PIX-269, step 7): the Ashenreach and
 ## each region found round it drawn together where the plane puts them, the
-## ridge the hero has seen between them, every mark at its map's offset, and
+## ranges running on between them, every mark at its map's offset, and
 ## each region named over its ground; the village, the rooms and the caves
 ## keep their own pages (Atlas.sheets).
 ## The Post's roads (PIX-322, Routes) run over the Reach's page in gold once
@@ -37,13 +37,10 @@ extends Screen
 ## goes unnamed again, at 3.67 (536 tall) the marsh does.
 const MAP_BOX := Vector2(800, 540)
 const LIST_WIDTH := 208.0
-## The tallest page the legend goes under, its rows still above the keys;
-## beside a taller page (the whole Reach, PIX-670) it stands in the title's
-## row past the pager, BAND_ROWS of it centred on the title from BAND_TOP
-## to the frame (PIX-670's review: under the waypoints, its rows took the
-## list's, three cards left from the Reach in French), and only a legend
-## longer than that goes under the waypoints.
-const LEGEND_UNDER := 440.0
+## The legend stands in the title's row past the pager, BAND_ROWS of it
+## centred on the title from BAND_TOP to the frame (PIX-670's review: under
+## the waypoints, its rows took the list's, three cards left from the Reach
+## in French), and only a legend longer than that goes under the waypoints.
 const BAND_TOP := 20.0
 const BAND_ROWS := 2
 ## How far past the pager the legend starts in the title's row.
@@ -70,8 +67,6 @@ var page := ""
 ## lair; each loads a map anew). {page, on}
 static var asked := {}
 var painting: Painting
-## The map's frame over the legend, or alone (LEGEND_UNDER).
-var page_column: VBoxContainer
 ## The waypoints over the legend, or alone.
 var side_column: VBoxContainer
 ## The title's row, the legend past `band_start` there, or nothing.
@@ -133,28 +128,22 @@ func _open() -> void:
 	pager.add_child(counter)
 	pager.add_child(UiStyle.button(">", _turn.bind(1)))
 
-	# The map's frame and the legend under it, wherever its page ends
-	# (PIX-265: at y 630 the legend sat over the dock), laid out together:
-	# set by hand, the legend was put back where the first page left it by
-	# the screen's easing in when a page turned in its first fifth of a
-	# second (PIX-266).
-	page_column = VBoxContainer.new()
-	page_column.position = PAGE_AT
-	page_column.add_theme_constant_override("separation", 10)
-	add_child(page_column)
+	# The map's frame, as big on every page.
 	frame = PanelContainer.new()
-	frame.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	frame.position = PAGE_AT
 	frame.add_theme_stylebox_override("panel", UiStyle.window(UiStyle.INSET))
-	page_column.add_child(frame)
+	add_child(frame)
 	painting = Painting.new()
 	painting.world = world
+	painting.room = MAP_BOX
 	# A ring at the map's edge (the Mirefen Pass) runs off the page, not
 	# over the frame.
 	painting.clip_contents = true
+	painting.lie_on(frame)
 	frame.add_child(painting)
 
-	# The waypoints, as tall as the frame at its tallest, over the legend
-	# when the page leaves it no room under the frame.
+	# The waypoints, as tall as the frame, over the legend when the title's
+	# row leaves it no room.
 	side_column = VBoxContainer.new()
 	side_column.position = PAGE_AT + Vector2(MAP_BOX.x + 2 * UiStyle.INSET + UiStyle.GAP, 0)
 	side_column.size = Vector2(LIST_WIDTH, MAP_BOX.y) + Vector2.ONE * 2 * UiStyle.INSET
@@ -241,7 +230,7 @@ func _open() -> void:
 	indent.add_theme_constant_override("margin_left", 8)
 	indent.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	indent.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	page_column.add_child(indent)
+	band.add_child(indent)
 	legend = HFlowContainer.new()
 	legend.add_theme_constant_override("h_separation", 12)
 	legend.add_theme_constant_override("v_separation", 4)
@@ -371,8 +360,11 @@ func _show() -> void:
 		sheet["map"] = _map(sheet["id"])
 		sizes[sheet["id"]] = sheet["map"].size
 		home = home or sheet["map"] == world.map
+	var size := Atlas.page_size(on_page, sizes)
+	var px := Atlas.tile_px(size, MAP_BOX)
+	Atlas.centre(on_page, size, MAP_BOX / px)
 	painting.village = _village_on(on_page)
-	painting.paint(on_page, Atlas.tile_px(Atlas.page_size(on_page, sizes), MAP_BOX), home, destination)
+	painting.paint(on_page, px, home, destination)
 	title.text = Depths.page_title(page)
 	pager.visible = pages.size() > 1
 	counter.text = "%d / %d" % [pages.find(page) + 1, pages.size()]
@@ -381,17 +373,11 @@ func _show() -> void:
 		_legend_for = page
 		_fill_legend(home)
 	var key := legend.get_parent()
-	var under: Control = page_column
-	# Beside a page as tall as the room, in the title's row past the pager
-	# while its rows fit there.
-	if painting.custom_minimum_size.y > LEGEND_UNDER:
-		band_start.custom_minimum_size.x = (title.get_parent() as Control).get_combined_minimum_size().x + BAND_GAP
-		var room_left := band.size.x - band_start.custom_minimum_size.x - (key as MarginContainer).get_theme_constant("margin_left")
-		under = band if _rows(room_left) <= BAND_ROWS else side_column
+	band_start.custom_minimum_size.x = (title.get_parent() as Control).get_combined_minimum_size().x + BAND_GAP
+	var room_left := band.size.x - band_start.custom_minimum_size.x - (key as MarginContainer).get_theme_constant("margin_left")
+	var under: Control = band if _rows(room_left) <= BAND_ROWS else side_column
 	if key.get_parent() != under:
 		key.reparent(under, false)
-	# A smaller page shrinks the window round it, and the legend follows it.
-	page_column.reset_size()
 	_set_footer()
 
 
@@ -405,8 +391,8 @@ func _map(map_id: String) -> MapData:
 
 
 ## The village on the Reach's page, as the overworld draws it now
-## (Atlas.village: the town as it has grown, its burnt houses ash), once the
-## hero knows the town, in the page's cells; {} on the other pages.
+## (village_block), once the hero knows the town, in the page's cells; {} on
+## the other pages.
 func _village_on(on_page: Array[Dictionary]) -> Dictionary:
 	if not Atlas.found(GameState.world.discovered, "town"):
 		return {}
@@ -415,15 +401,26 @@ func _village_on(on_page: Array[Dictionary]) -> Dictionary:
 		if map.id not in PunyTerrain.SKYLINE_MAPS:
 			continue
 		if _village_for != map.id:
-			var done := Town.done_projects(GameState.settlement)
-			var ruins: Array = Town.ruins(done).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"])
-			_village = Atlas.village(map, MapData.load_tiered("town", done, 1), ruins)
+			_village = village_block(map)
 			_village_for = map.id
-		var out := {}
-		for cell: Vector2i in _village:
-			out[cell + sheet["at"]] = _village[cell]
-		return out
+		return village_at(_village, sheet["at"])
 	return {}
+
+
+## The village small inside its walls on `map` (Atlas.village): the town as
+## it has grown, its burnt houses ash.
+static func village_block(map: MapData) -> Dictionary:
+	var done := Town.done_projects(GameState.settlement)
+	var ruins: Array = Town.ruins(done).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"])
+	return Atlas.village(map, MapData.load_tiered("town", done, 1), ruins)
+
+
+## `block`'s cells on a page that draws its map at `at`.
+static func village_at(block: Dictionary, at: Vector2i) -> Dictionary:
+	var out := {}
+	for cell: Vector2i in block:
+		out[cell + at] = block[cell]
+	return out
 
 
 ## The chosen open waypoint wears the red frame, scrolled into view.
@@ -526,50 +523,48 @@ func _on_list_scrolled(value: float) -> void:
 ## mark only where a waypoint isn't open yet.
 func _fill_legend(home: bool) -> void:
 	Layout.clear(legend)
-	var marks: Array = []
+	# [its word, how the page draws it (Swatch)].
+	var marks: Array[Array] = []
 	if home:
-		marks.append([Color.WHITE, "You"])
-	marks.append([UiStyle.LAMP, "Waypoint"])
+		marks.append(["You", "you"])
+	marks.append(["Waypoint", "open"])
 	if painting.shows_closed():
-		marks.append([Painting.CLOSED, "Not yet open"])
+		marks.append(["Not yet open", "closed"])
 	if not painting.lairs().is_empty():
-		marks.append([Painting.LAIR, "Lair"])
-	# The lair of the one keeping the hero's gold (PIX-658), framed, under
+		marks.append(["Lair", "lair"])
+	# The lair of the one keeping the hero's gold (PIX-658), ringed, under
 	# its name and kind, as the waking line said it; then the week's
 	# legend's (PIX-647), under the legend's name.
 	if painting.grudge_lair() != Bearing.NOWHERE:
-		marks.append([Painting.LAIR, Grudge.called(GameState.spoils.grudge()), Swatch.GRUDGE])
+		marks.append([Grudge.called(GameState.spoils.grudge()), Swatch.GRUDGE])
 	if painting.legend_lair() != Bearing.NOWHERE:
-		marks.append([Painting.LAIR, GameState.spoils.legend()["name"], Swatch.LEGEND])
-	# The post roads carried along (PIX-322), in gold.
+		marks.append([GameState.spoils.legend()["name"], Swatch.LEGEND])
+	# The post roads carried along (PIX-322).
 	if not painting.mapped().is_empty():
-		marks.append([UiStyle.GOLD, "Post roads", Swatch.ROAD])
+		marks.append(["Post roads", Swatch.ROAD])
 	if home and not Painting.givers(world).is_empty():
-		marks.append([Painting.QUEST, "Quest"])
-	# Whom the satchel's post is for (PIX-320), faint.
+		marks.append(["Quest", "quest"])
+	# Whom the satchel's post is for (PIX-320).
 	if not painting.post_cells().is_empty():
-		marks.append([Painting.POST, "Post", Swatch.POST])
+		marks.append(["Post", "post"])
 	if painting.forgetter_cell() != Bearing.NOWHERE:
-		marks.append([Painting.FORGETTER, "Hessa's shrine"])
+		marks.append(["Hessa's shrine", "shrine"])
 	# The goal and the main story behind it as the page draws them, diamonds
 	# (PIX-253 step 2).
 	if painting.goal_cell() != Bearing.NOWHERE:
-		marks.append([Painting.GOAL, "Goal", Swatch.FILLED])
+		marks.append(["Goal", Swatch.FILLED])
 	if painting.story_cell() != Bearing.NOWHERE:
-		marks.append([Painting.GOAL, "Story", Swatch.HOLLOW])
+		marks.append(["Story", Swatch.HOLLOW])
 	# Each mark beside its word, the marks a little further apart, on as
-	# many rows under the frame as they take.
+	# many rows as they take.
 	for mark: Array in marks:
 		var entry := HBoxContainer.new()
-		entry.add_theme_constant_override("separation", 8)
-		var swatch: Control = Swatch.new(mark[2]) if mark.size() > 2 else ColorRect.new()
-		if swatch is ColorRect:
-			(swatch as ColorRect).color = mark[0]
-			swatch.custom_minimum_size = Vector2(10, 10)
+		entry.add_theme_constant_override("separation", 6)
+		var swatch := Swatch.new(mark[1])
 		swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		entry.add_child(swatch)
 		# On the dark wherever the legend stands, so the dark's ink (ui.md).
-		entry.add_child(UiStyle.label(mark[1], 12, UiStyle.DUSK))
+		entry.add_child(UiStyle.label(mark[0], 12, UiStyle.DUSK))
 		legend.add_child(entry)
 
 
@@ -616,82 +611,76 @@ func _set_footer() -> void:
 
 
 
-## The legend's diamonds (PIX-253 step 2): the goal's, filled, and the main
-## story's, hollow, drawn as the page draws them.
+## A mark in the legend, on a scrap of the map's paper: as the page draws it,
+## whatever the dark behind (PIX-253 step 2: the goal's diamond filled, the
+## main story's hollow).
 class Swatch extends Control:
 	const FILLED := "filled"
 	const HOLLOW := "hollow"
-	## The post's faint one (PIX-320).
-	const POST := "post"
-	## A post road's gold (PIX-322): a short run of it.
+	## A post road (PIX-322): a short run of it.
 	const ROAD := "road"
-	## The legend's lair (PIX-647): the lair's square in its gold frame.
+	## The legend's lair (PIX-647) and the grudge's (PIX-658), each in its ring.
 	const LEGEND := "legend"
-	## The grudge's lair (PIX-658): the lair's square in its own frame.
 	const GRUDGE := "grudge"
+	const SIDE := 21
+	## One of these, or one of the sheet's marks (Painting.MARKS).
 	var shape := FILLED
 
 	func _init(kind := FILLED) -> void:
 		shape = kind
-		custom_minimum_size = Vector2(16, 16)
+		custom_minimum_size = Vector2.ONE * SIDE
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
+		draw_style_box(UiStyle.box(UiStyle.CARD, UiStyle.RIM, 0), Rect2(Vector2.ZERO, size))
 		var at := (size / 2.0).floor()
-		if shape == ROAD:
-			draw_line(at + Vector2(-7, 0), at + Vector2(7, 0), UiStyle.NIGHT, 6.0)
-			draw_line(at + Vector2(-6, 0), at + Vector2(6, 0), UiStyle.GOLD, 2.0)
-			return
-		if shape == POST:
-			draw_colored_polygon(Painting._points(at, 7.0), Color(UiStyle.NIGHT, 0.55))
-			draw_colored_polygon(Painting._points(at, 5.0), Painting.POST)
-			return
-		if shape == LEGEND or shape == GRUDGE:
-			var rim := UiStyle.GOLD if shape == LEGEND else Painting.GRUDGE
-			for band: Array in [[8.0, UiStyle.NIGHT], [7.0, rim], [5.0, UiStyle.NIGHT], [4.0, Painting.LAIR]]:
-				draw_rect(Rect2(at - Vector2.ONE * band[0], Vector2.ONE * band[0] * 2.0), band[1])
-			return
-		draw_colored_polygon(Painting._points(at, 8.0), UiStyle.NIGHT)
-		draw_colored_polygon(Painting._points(at, 6.0), Painting.GOAL)
-		if shape == HOLLOW:
-			draw_colored_polygon(Painting._points(at, 3.0), UiStyle.NIGHT)
+		match shape:
+			ROAD:
+				Painting.draw_road(self, [[at - Vector2(6, 0), at - Vector2(2, 0)], [at + Vector2(3, 0), at + Vector2(7, 0)]])
+			FILLED, HOLLOW:
+				draw_colored_polygon(Painting._points(at, 8.0), UiStyle.NIGHT)
+				draw_colored_polygon(Painting._points(at, 6.0), Painting.GOAL)
+				if shape == HOLLOW:
+					draw_colored_polygon(Painting._points(at, 4.0), UiStyle.NIGHT)
+					draw_colored_polygon(Painting._points(at, 2.0), UiStyle.CARD)
+			LEGEND, GRUDGE:
+				Painting.draw_circle_on(self, at, 9.0, Painting.LEGEND if shape == LEGEND else Painting.GRUDGE, UiStyle.CARD)
+				Painting.stamp_on(self, at, "lair")
+			_:
+				Painting.stamp_on(self, at, shape)
 
 
 class Painting extends Control:
-	const LAIR := Color("c071ff")
-	## How much wider than a marker a framed lair is (PIX-647): a dark line,
-	## two pixels of its frame's colour, the rim.
-	const LAIR_FRAME := 8.0
-	## The frame round the grudge's lair (PIX-658: one more plain Lair among
-	## the hunts'), the house's rubric red for a grudge: neither the legend's
-	## gold nor any lair's purple.
+	## How much wider than a marker a framed lair's ring is (PIX-647).
+	const LAIR_FRAME := 10.0
+	## The ring round the grudge's lair (PIX-658: one more plain Lair among the
+	## hunts'), the house's rubric red for a grudge; the week's legend's, the
+	## gilt of an old map.
 	const GRUDGE := UiStyle.LAMP
-	const QUEST := Color("5fdc7a")
+	const LEGEND := Color("c08a1e")
 	## Where the hero is headed (PIX-240): the quest marks' gold.
 	const GOAL := Color("f2c14e")
 	## How much wider than a marker the main story's hollow diamond is (the
 	## goal's is 6): a hole that shows the page.
 	const STORY_GROW := 10.0
-	## A waypoint not open yet (PIX-266): not found, or no one keeps it.
-	const CLOSED := Color("8e8880")
-	## Whom the satchel's post is for (PIX-320): the page's cream, half seen.
-	const POST := Color(0.953, 0.902, 0.769, 0.6)
-	## A gate the story keeps shut (PIX-254): the alarm's red.
-	const SHUT := Color("d8433f")
-	## The shrine's keeper, who makes a hero forget (PIX-331): her robe's lilac.
-	const FORGETTER := Color("b4b8f0")
+	## The sheet's marks (tools/map_ink.py's MARKS), in its order.
+	const MARKS := ["you", "open", "closed", "lair", "quest", "post", "shrine", "shut"]
 	## The gates shut on this page whose ground was seen (PIX-254): [{gate,
 	## cell}], `cell` its middle on the page.
 	var _gates: Array[Dictionary] = []
-	## The dark round a label's letters, and the shade under them (px each
-	## way past the letters), so they read on any ground.
-	const OUTLINE := 4
+	## The paper left bare round a name's letters: how far (px) and how bare,
+	## widest first; and the room a name keeps past its letters.
+	const BARE := [[16, 0.30], [11, 0.55], [6, 0.95]]
 	const PLATE := Vector2(4, 1)
-	## The plate's shade on most ground, and on light ground (mean luminance
-	## of its cells' colours past LIGHT_GROUND: snow, ice, sand).
-	const PLATE_DARK := 0.6
-	const PLATE_LIGHT := 0.72
-	const LIGHT_GROUND := 0.5
+	## What the names are lettered in: the ways', the regions', and the paper
+	## round both (the lookout's, by night, in others).
+	var ways_ink := UiStyle.INK
+	var region_ink := Color("8a2c14")
+	var paper_ink := Color("efe0b6")
+	## What the sheet is seen by: day, or the lookout's night.
+	var night := Color.WHITE
+	## Between the rose and the page's edges.
+	const ROSE_GAP := 12.0
 	var world: World
 	## The page shown, by the map it's named for: the hero's map, or another
 	## the hero has found (the Ashenreach for the Reach's page).
@@ -712,23 +701,35 @@ class Painting extends Control:
 	## The village's block on this page (Atlas.village) in the page's cells,
 	## set before `paint`.
 	var village := {}
-	## What's drawn of the page: page cell -> the tile it's painted as (seen
-	## ground, the ridge seen between maps, the village).
-	var _ground := {}
-	## The region of each seen cell of a map (MapData.regions), whose tone
-	## the world gives its ground: the page paints it so (MapGround).
-	var _regions := {}
-	## How far each seen cell is darkened to the night (the lookout's).
-	var dim := 0.0
-	## The page painted from its ground (MapGround, PIX-403), and each page's
-	## by its id with what it was painted from: a choice in the list, or a
-	## turn back to a page, paints it again only when its ground changed.
-	var _paper: ImageTexture
-	var _papers := {}
+	## The page worked out whole (MapGround.chart) and how much of each cell
+	## the hero has seen (MapGround.known): kept while the page stands, so a
+	## choice in the list draws nothing of it again.
+	var _chart: MapGround.Chart
+	var _seen := PackedByteArray()
+	## What each map had seen when a page last showed it: map id -> its cells,
+	## in the game `_shown_in` (its WorldState's instance id).
+	static var _shown_of := {}
+	static var _shown_in := 0
+	## The sheet it's painted on, and its picture.
+	var _sheet: MapGround.Sheet
+	var _paper: Texture2D
+	## The frame the sheet lies on (`lie_on`).
+	var _bed: Control
+	## Where the rose is drawn: a corner with nothing seen in it, or none.
+	var _rose := Rect2()
 	## What the page names, placed: [{text, at (px), size, way}].
 	var _labels: Array[Dictionary] = []
 	## What the page names, before it's placed (Atlas.page_labels).
 	var _named: Array[Dictionary] = []
+	## How far the chosen waypoint's ring has grown and the hero's pin hopped
+	## (px), as last drawn.
+	var _pose := Vector2i.ZERO
+	## A hop of the pin's: how long (ms) and how high (px).
+	const HOP_MS := 900.0
+	const HOP_PX := 3.0
+	## The box (px) the page fills, its maps in the middle; none, and it's as
+	## big as they are (the Lookout's).
+	var room := Vector2.ZERO
 	## The page's px to the screen's when it was last drawn (PIX-267): the
 	## marks are snapped to the screen's pixels through it, so a move or a
 	## new window draws them again.
@@ -769,37 +770,68 @@ class Painting extends Control:
 	## The page's ground, its paper, its shut gates and the names it writes,
 	## from `sheets` at `tile_px`.
 	func _lay_out() -> void:
-		cells = Vector2i.ZERO
+		cells = Vector2i((room / tile_px).ceil())
 		for sheet: Dictionary in sheets:
 			cells = cells.max(sheet["at"] + sheet["map"].size)
-		custom_minimum_size = MapGround.page_px(cells, tile_px)
+		custom_minimum_size = room if room != Vector2.ZERO else Vector2(MapGround.page_px(cells, tile_px))
 		var discovered: Dictionary = GameState.world.discovered
-		_ground = {}
-		_regions = {}
-		# The ridge between the maps on the Reach's page, where the hero had
-		# it in sight: the cliffs every map there is rimmed with.
-		for cell: Vector2i in Atlas.ridge(sheets, discovered):
-			_ground[cell] = ReachPlane.RIDGE
-		for sheet: Dictionary in sheets:
-			var grid: Dictionary = sheet["map"].grid
-			var regions: Dictionary = sheet["map"].regions
-			var at: Vector2i = sheet["at"]
-			for cell: Vector2i in discovered.get(sheet["id"], {}):
-				if grid.has(cell):
-					_ground[cell + at] = grid[cell]
-					if regions.has(cell):
-						_regions[cell + at] = regions[cell]
-		for cell: Vector2i in village:
-			_ground[cell] = village[cell]
-			_regions.erase(cell)
-		var made := [cells, tile_px, dim, _ground]
-		var kept: Array = _papers.get(map.id, [])
-		if kept.is_empty() or kept[0] != made:
-			kept = [made, ImageTexture.create_from_image(MapGround.paint(cells, tile_px, _ground, _regions, dim))]
-			_papers[map.id] = kept
-		_paper = kept[1]
+		if _sheet == null:
+			_sheet = MapGround.Sheet.new()
+			add_child(_sheet)
+		_chart = MapGround.chart(_on_page(), cells, tile_px, village)
+		_seen = MapGround.known(_chart, _on_page(), discovered, village)
+		_sheet.show_page(_chart, custom_minimum_size, _seen, _seen_before(discovered))
+		_paper = _sheet.get_texture()
+		if _bed != null:
+			_bed.queue_redraw()
 		_gates = _shut_gates()
 		_named = Atlas.page_labels(_on_page(), discovered)
+		_rose = _bare_corner()
+
+	## What the page last showed of itself in this game, as `_seen`: what the
+	## hero has seen since inks itself in. All of it with nothing new, or with
+	## motion reduced.
+	func _seen_before(discovered: Dictionary) -> PackedByteArray:
+		if _shown_in != GameState.world.get_instance_id():
+			_shown_in = GameState.world.get_instance_id()
+			_shown_of = discovered.duplicate(true)
+		var since := _on_page().filter(func(sheet: Dictionary) -> bool: return discovered.get(sheet["id"], {}).size() != _shown_of.get(sheet["id"], {}).size())
+		if since.is_empty():
+			return _seen
+		var before := MapGround.known(_chart, _on_page(), _shown_of, village)
+		for sheet: Dictionary in since:
+			_shown_of[sheet["id"]] = discovered.get(sheet["id"], {}).duplicate()
+		return _seen if GameState.settings.reduce_motion or not is_inside_tree() else before
+
+	## Lays the page's sheet on `bed` (its frame), under the painting: the
+	## sheet's rim runs out over the frame's mat, where this, clipped to the
+	## page for the rings at its edge, draws nothing.
+	func lie_on(bed: Control) -> void:
+		_bed = bed
+		item_rect_changed.connect(bed.queue_redraw)
+		bed.draw.connect(func() -> void:
+			if _paper != null:
+				bed.draw_texture(_paper, position - Vector2.ONE * MapGround.RIM, night))
+
+	## The first of the page's corners with nothing seen and no waypoint in
+	## it, for the rose; an empty box with none.
+	func _bare_corner() -> Rect2:
+		var shape: Array = MapGround.STAMPS["compass"]
+		var size := Vector2(shape[1], shape[2])
+		var spare := custom_minimum_size - size - Vector2.ONE * ROSE_GAP * 2.0
+		if spare.x < 0.0 or spare.y < 0.0:
+			return Rect2()
+		for corner: Vector2 in [Vector2(0, 1), Vector2(1, 1), Vector2(0, 0), Vector2(1, 0)]:
+			var box := Rect2(Vector2.ONE * ROSE_GAP + spare * corner, size).abs()
+			box.position = box.position.floor()
+			var over := Rect2i(Rect2(box.grow(ROSE_GAP).position / tile_px, box.grow(ROSE_GAP).size / tile_px))
+			var bare := true
+			for y in range(maxi(over.position.y, 0), mini(over.end.y + 1, cells.y)):
+				for x in range(maxi(over.position.x, 0), mini(over.end.x + 1, cells.x)):
+					bare = bare and _seen[y * cells.x + x] == 0
+			if bare and not _waypoints().any(func(entry: Dictionary) -> bool: return box.has_point(_center(entry["cell"]))):
+				return box
+		return Rect2()
 
 	## The maps on the page: `sheets`, or the page's map alone at (0, 0).
 	func _on_page() -> Array[Dictionary]:
@@ -865,7 +897,7 @@ class Painting extends Control:
 		if grudge != Bearing.NOWHERE:
 			out.append({"cell": grudge, "frame": LAIR_FRAME * (2.0 if grudge == legend else 1.0), "color": GRUDGE})
 		if legend != Bearing.NOWHERE:
-			out.append({"cell": legend, "frame": LAIR_FRAME, "color": UiStyle.GOLD})
+			out.append({"cell": legend, "frame": LAIR_FRAME, "color": LEGEND})
 		return out
 
 	## The box a framed lair covers, its dark line and all.
@@ -884,21 +916,34 @@ class Painting extends Control:
 					out.append({"gate": gate, "cell": Gates.middle(gate) + sheet["at"]})
 		return out
 
-	## The ring breathes while a waypoint is chosen, unless motion is
-	## reduced; and the marks are drawn again on the screen's pixels when
-	## the page has moved on the screen (the screen easing in, a new window).
+	## The chosen waypoint's ring breathes and the hero's pin hops, unless
+	## motion is reduced; and the marks are drawn again on the screen's pixels
+	## when the page has moved on the screen (the screen easing in, a new
+	## window).
 	func _process(_delta: float) -> void:
-		if (not destination.is_empty() and not GameState.settings.reduce_motion) or _on_screen() != _shown:
+		var still := GameState.settings.reduce_motion
+		var pose := Vector2i.ZERO
+		if not destination.is_empty():
+			pose.x = Waypoints.ring_grow(GameClock.msec() - chosen_at, still)
+		if home and not still:
+			pose.y = roundi(absf(sin(GameClock.msec() / HOP_MS * PI)) * HOP_PX)
+		if pose != _pose or _on_screen() != _shown:
+			_pose = pose
 			queue_redraw()
+
+	## The hero's pin's box, its point where they stand.
+	func _hero_box() -> Rect2:
+		var shape: Array = MapGround.STAMPS["pin"]
+		return Rect2((_center(hero_cell()) - Vector2(shape[1] / 2.0, shape[2] - 2.0)).floor(), Vector2(shape[1], shape[2]))
 
 	## The page's px to the screen's: its canvas layer and the window's
 	## stretch, a browser's uneven one included.
 	func _on_screen() -> Transform2D:
 		return get_viewport().get_final_transform() * get_global_transform_with_canvas()
 
-	## Markers are pixel squares with a dark rim, a little bigger than a tile.
+	## How big a mark is taken to be (px): a little bigger than a tile.
 	func _mark() -> float:
-		return maxf(tile_px * 1.6, 6.0)
+		return maxf(tile_px * 1.6, 9.0)
 
 	func _center(cell: Vector2i) -> Vector2:
 		return Waypoints.mark_at(cell, tile_px)
@@ -932,11 +977,11 @@ class Painting extends Control:
 		marked.append_array(post_cells())
 		if forgetter_cell() != Bearing.NOWHERE:
 			marked.append(forgetter_cell())
+		var boxes: Array[Rect2] = []
 		if home:
-			marked.append(hero_cell())
+			boxes.append(_hero_box().grow(1.0))
 			for villager in givers(world):
 				marked.append(Vector2i((villager.position / 16.0).floor()) + at_of(world.map.id))
-		var boxes: Array[Rect2] = []
 		for cell in marked:
 			boxes.append(Rect2(_center(cell), Vector2.ZERO).grow(floorf(mark / 2.0) + 2.0))
 		for framed: Dictionary in framed_lairs():
@@ -983,7 +1028,7 @@ class Painting extends Control:
 	## door left that road's name no room); the maps' own names only yield.
 	func _place_labels(page: Array[Dictionary]) -> void:
 		var font := UiStyle.body_font()
-		var bounds := Vector2(cells * tile_px)
+		var bounds := custom_minimum_size
 		var marked := mark_boxes()
 		var marks: Array[Vector2] = []
 		marks.assign(marked.map(func(box: Rect2) -> Vector2: return box.get_center()))
@@ -991,6 +1036,8 @@ class Painting extends Control:
 		# Saltmere, « The Whispering Forest » lay across it).
 		if not village.is_empty():
 			marked.append(village_box())
+		if _rose.has_area():
+			marked.append(_rose)
 		# Each map's ground on the page and each wild region's (PIX-670: « The
 		# Ash Fields » hung a third over the Blackiron Valley).
 		var grounds: Array[Rect2] = []
@@ -1025,9 +1072,6 @@ class Painting extends Control:
 			if hope.is_empty():
 				break
 			order.assign(hope + order.filter(func(label: Dictionary) -> bool: return label not in hope))
-		# Shaded once kept: _shade reads each plate's ground cell by cell.
-		for label: Dictionary in _labels:
-			label["shade"] = _shade(Rect2(label["at"] - PLATE, label["size"] + PLATE * 2.0))
 
 	## Whether the chosen waypoint's tag says `label` already: a way's name
 	## its own name holds, its door the waypoint's cell.
@@ -1102,6 +1146,8 @@ class Painting extends Control:
 					tries.append([lines, mostly])
 			if label["way"] and words not in stacks:
 				tries.append_array([[words, false], [words, true]])
+			# Off the houses and the landmarks where there's room, over them
+			# where there's none.
 			for each: Array in tries:
 				var lines: PackedStringArray = each[0]
 				var size := Vector2(0, font.get_height(UiStyle.TEXT) * lines.size())
@@ -1110,6 +1156,9 @@ class Painting extends Control:
 				var plate := size + PLATE * 2.0
 				var at := Atlas.label_at(spot, plate, bounds, label["way"], _mark(), clear, within, each[1], marks, others, nearest)
 				if at != Atlas.NOWHERE:
+					if _chart.sights.any(func(sight: Rect2) -> bool: return sight.intersects(Rect2(at, plate))):
+						var aside := Atlas.label_at(spot, plate, bounds, label["way"], _mark(), clear + _chart.sights, within, each[1], marks, others, nearest)
+						at = aside if aside != Atlas.NOWHERE else at
 					taken.append(Rect2(at, plate))
 					if label["way"]:
 						doors[door].z = Atlas.edge(spot, Rect2(at, plate))
@@ -1129,21 +1178,6 @@ class Painting extends Control:
 			if text[i] == " " and (split < 0 or absf(i - half) < absf(split - half)):
 				split = i
 		return PackedStringArray([text.left(split), text.substr(split + 1)])
-
-	## How dark a name's plate is over `box` (px): darker on light ground
-	## (the Frostgate's snow, where the see-through shade let the lake and
-	## the pines through the letters), yet not so dark it hides the frozen
-	## lake under the pass's name; see-through on the rest.
-	func _shade(box: Rect2) -> float:
-		var light := 0.0
-		var count := 0
-		for y in range(floori(box.position.y / tile_px), ceili(box.end.y / tile_px)):
-			for x in range(floori(box.position.x / tile_px), ceili(box.end.x / tile_px)):
-				count += 1
-				var tile: String = _ground.get(Vector2i(x, y), "")
-				if tile != "":
-					light += Atlas.color(tile).get_luminance()
-		return PLATE_LIGHT if count > 0 and light / count > LIGHT_GROUND else PLATE_DARK
 
 	## The box (px) of the map drawn at page cell `cell`, none off them.
 	func _sheet_box(cell: Vector2i) -> Rect2:
@@ -1186,15 +1220,18 @@ class Painting extends Control:
 		var widest := Waypoints.ring_half(_mark(), Waypoints.PULSE_PX) + 2.0
 		var avoid: Array[Rect2] = []
 		if home:
-			avoid.append(Rect2(_center(hero_cell()), Vector2.ZERO).grow(floorf(_mark() / 2.0) + 2.0))
+			avoid.append(_hero_box().grow(1.0))
 		for framed: Dictionary in framed_lairs():
 			avoid.append(_framed_box(framed))
 		for label: Dictionary in named:
 			var door: Vector2 = label["at"]
 			if label["way"]:
 				avoid.append(Rect2(door * tile_px, Vector2.ZERO).grow(floorf(_mark() / 2.0) + 2.0))
+		var sights := _chart.sights.duplicate()
+		if not village.is_empty():
+			sights.append(village_box())
 		tag.position = Waypoints.tag_at(
-			_center(destination_cell()).floor(), widest, tag.get_combined_minimum_size(), custom_minimum_size, avoid
+			_center(destination_cell()).floor(), widest, tag.get_combined_minimum_size(), custom_minimum_size, avoid, sights
 		)
 
 	## The map `map_id` drawn on the page.
@@ -1216,44 +1253,39 @@ class Painting extends Control:
 		if map == null:
 			return
 		_shown = _on_screen()
-		# The whole page is night until walked, painted where it was.
-		draw_texture(_paper, Vector2.ZERO)
+		if _rose.has_area():
+			var shape: Array = MapGround.STAMPS["compass"]
+			draw_texture_rect_region(MapGround.SHEET, _rose, Rect2(0, shape[0], shape[1], shape[2]), Color(1, 1, 1, 0.8))
 		_draw_roads()
 		_draw_labels()
 		var mark := _mark()
 		# Every waypoint where it stands, greyed until it's open.
 		for entry: Dictionary in _waypoints():
-			_marker(_center(entry["cell"]), mark, UiStyle.LAMP if _open(entry["waypoint"]) else CLOSED)
+			_stamp(_center(entry["cell"]), "open" if _open(entry["waypoint"]) else "closed")
 		# The lairs of the named monsters the board has posted (PIX-156).
 		for lair: Vector2i in lairs():
-			_marker(_center(lair), mark, LAIR)
-		# The grudge's and the week's legend's, its lair's square in a frame
-		# of its own (PIX-658, PIX-647).
+			_stamp(_center(lair), "lair")
+		# The grudge's and the week's legend's, each lair in a ring of its own
+		# (PIX-658, PIX-647).
 		for framed: Dictionary in framed_lairs():
-			var at := _center(framed["cell"])
-			var color: Color = framed["color"]
-			var squares := Waypoints.marker_squares(at, mark + float(framed["frame"]), _shown)
-			draw_rect(squares[0], UiStyle.NIGHT)
-			draw_rect(squares[1], color)
-			_marker(at, mark, LAIR)
-		# Who the satchel's post is for (PIX-320), faintly: under every
-		# other mark, and never as loud as the story's gold.
+			_circle(_center(framed["cell"]), floorf((mark + float(framed["frame"])) / 2.0), framed["color"])
+			_stamp(_center(framed["cell"]), "lair")
+		# Who the satchel's post is for (PIX-320).
 		for cell: Vector2i in post_cells():
-			_post_mark(_center(cell), mark)
+			_stamp(_center(cell), "post")
 		var keeper := forgetter_cell()
 		if keeper != Bearing.NOWHERE:
-			_marker(_center(keeper), mark, FORGETTER)
+			_stamp(_center(keeper), "shrine")
 		# The gates the story keeps shut (PIX-254), a red cross named beside it.
 		for gate: Dictionary in _gates:
-			_cross(_center(gate["cell"]), mark)
+			_stamp(_center(gate["cell"]), "shut")
 		if home:
 			var hero_at := at_of(world.map.id)
 			for villager in givers(world):
-				_marker(_center(Vector2i((villager.position / 16.0).floor()) + hero_at), mark, QUEST)
+				_stamp(_center(Vector2i((villager.position / 16.0).floor()) + hero_at), "quest")
 		# The chosen waypoint (PIX-241), under the hero's own mark.
 		if not destination.is_empty():
-			var grow := Waypoints.ring_grow(GameClock.msec() - chosen_at, GameState.settings.reduce_motion)
-			_ring(_center(destination_cell()), mark, grow)
+			_circle(_center(destination_cell()), Waypoints.ring_half(mark, _pose.x), UiStyle.LAMP)
 		# The main story's next place while something else leads (PIX-253
 		# step 2), a hollow diamond; where the hero is headed (PIX-240), a
 		# diamond; both under the hero's mark.
@@ -1264,7 +1296,8 @@ class Painting extends Control:
 		if goal != Bearing.NOWHERE:
 			_diamond(_diamond_at(goal, mark + 6.0), mark + 6.0)
 		if home:
-			_marker(_center(hero_cell()), mark, Color.WHITE)
+			var shape: Array = MapGround.STAMPS["pin"]
+			draw_texture_rect_region(MapGround.SHEET, Rect2(_hero_box().position - Vector2(0, _pose.y), Vector2(shape[1], shape[2])), Rect2(0, shape[0], shape[1], shape[2]))
 
 	## The post roads drawn on this page (PIX-322): the routes that have
 	## carried anything, where the Ashenreach is drawn, by place.
@@ -1275,43 +1308,48 @@ class Painting extends Control:
 		return Routes.carried(GameState.post)
 
 	## Each post road in gold along its road (Routes.path_cells), over the
-	## ground the hero has seen and nowhere else: a dark line under, the gold
-	## over, every road's dark first so where two run together the gold is
-	## unbroken.
+	## ground the hero has seen and nowhere else.
 	func _draw_roads() -> void:
 		var roads := mapped()
 		if roads.is_empty():
 			return
 		var seen: Dictionary = GameState.world.discovered.get(Routes.MAP, {})
 		var at := at_of(Routes.MAP)
-		var gold := maxf(2.0, roundf(tile_px * 0.5))
 		var runs: Array = []
 		for place: String in roads:
 			var path := Routes.path_cells(place)
 			for i in range(1, path.size()):
-				if seen.has(path[i - 1]) and seen.has(path[i]):
-					runs.append([_center(path[i - 1] + at), _center(path[i] + at)])
-		for stroke: Array in [[UiStyle.NIGHT, gold + 2.0], [UiStyle.GOLD, gold]]:
-			for run: Array in runs:
-				draw_line(run[0], run[1], stroke[0], stroke[1])
-			# Each corner squared off, so a turn isn't notched.
-			for run: Array in runs:
-				draw_rect(Rect2(run[1] - Vector2.ONE * stroke[1] / 2.0, Vector2.ONE * stroke[1]), stroke[0])
+				# A stitch two cells long, a cell between: by the ground, so two
+				# roads running together keep one thread.
+				if (path[i].x + path[i].y) % 3 != 0 and seen.has(path[i - 1]) and seen.has(path[i]):
+					runs.append([_center(path[i - 1] + at).floor(), _center(path[i] + at).floor()])
+		draw_road(self, runs)
 
-	## The page's names in the type of the screen, in cream as on the dark
-	## round windows, with a dark line round them on a shade of the night:
-	## the line alone was lost on the Frostgate's snow.
+	## A post road's stitches (`runs`: [from, to] px), gold in the pen's ink,
+	## the ink of all first so none lies over another's gold.
+	static func draw_road(canvas: CanvasItem, runs: Array) -> void:
+		for stroke: Array in [[2, UiStyle.INK], [1, GOAL]]:
+			for run: Array in runs:
+				var from: Vector2 = run[0]
+				var to: Vector2 = run[1]
+				canvas.draw_rect(Rect2(from.min(to), (to - from).abs()).grow(stroke[0]), stroke[1])
+
+	## The page's names lettered on the chart, a way's in the pen's brown and a
+	## region's in the scribe's red, the paper left bare close round their
+	## letters so they read on any ground.
 	func _draw_labels() -> void:
 		var font := UiStyle.body_font()
 		var ascent := font.get_ascent(UiStyle.TEXT)
-		for label: Dictionary in _labels:
-			draw_rect(Rect2(label["at"], label["size"]).grow_individual(PLATE.x, PLATE.y, PLATE.x, PLATE.y), Color(UiStyle.NIGHT, label["shade"]))
-			var lines: PackedStringArray = label["lines"]
-			for i in lines.size():
-				var width := font.get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x
-				var base: Vector2 = label["at"] + Vector2(floorf((label["size"].x - width) / 2.0), ascent + i * font.get_height(UiStyle.TEXT))
-				draw_string_outline(font, base, lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT, OUTLINE, UiStyle.NIGHT)
-				draw_string(font, base, lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT, UiStyle.CREAM)
+		for pass_ in BARE.size() + 1:
+			for label: Dictionary in _labels:
+				var lines: PackedStringArray = label["lines"]
+				for i in lines.size():
+					var width := font.get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x
+					var base: Vector2 = label["at"] + Vector2(floorf((label["size"].x - width) / 2.0), ascent + i * font.get_height(UiStyle.TEXT))
+					if pass_ < BARE.size():
+						draw_string_outline(font, base, lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT, BARE[pass_][0], Color(paper_ink, BARE[pass_][1]))
+					else:
+						draw_string(font, base, lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT, ways_ink if label["way"] else region_ink)
 
 	## Where the hero is headed on this page (PIX-240): the person the bearing
 	## is about where they stand now, its spot when it's on this map, or the
@@ -1418,42 +1456,25 @@ class Painting extends Control:
 		var exit := Atlas.way_off(ids, world.map.id if home and holds(world.map.id) else String(ids[0]), to)
 		return exit["cell"] + at_of(exit["map"]) if not exit.is_empty() else Bearing.NOWHERE
 
-	## A faint diamond (PIX-320): the page's parchment ringed in a soft dark,
-	## `size` px across, its points on the screen's pixels.
-	func _post_mark(center: Vector2, size: float) -> void:
-		var at := Waypoints.snap_point(center, _shown)
-		var half := Waypoints.snap_length(floorf(size / 2.0), _shown)
-		draw_colored_polygon(_points(at, half + 2.0), Color(UiStyle.NIGHT, 0.55))
-		draw_colored_polygon(_points(at, half), POST)
+	## A mark from the sheet (`which` of MARKS) on `center`.
+	func _stamp(center: Vector2, which: String) -> void:
+		stamp_on(self, center, which)
 
-	## A shut gate's mark (PIX-254): a red cross in a dark rim, `size` px
-	## across, its ends on the screen's pixels - no waypoint's square.
-	func _cross(center: Vector2, size: float) -> void:
-		var at := Waypoints.snap_point(center, _shown)
-		var half := Waypoints.snap_length(floorf(size / 2.0), _shown)
-		var reach := Vector2(half, half)
-		var other := Vector2(half, -half)
-		for stroke: Array in [[UiStyle.NIGHT, maxf(4.0, size * 0.55)], [SHUT, maxf(2.0, size * 0.3)]]:
-			draw_line(at - reach, at + reach, stroke[0], stroke[1])
-			draw_line(at - other, at + other, stroke[0], stroke[1])
+	static func stamp_on(canvas: CanvasItem, center: Vector2, which: String) -> void:
+		var shape: Array = MapGround.STAMPS["mark"]
+		var size := Vector2(shape[1], shape[2])
+		canvas.draw_texture_rect_region(MapGround.SHEET, Rect2((center - size / 2.0).ceil(), size), Rect2(MARKS.find(which) * (size.x + 1), shape[0], size.x, size.y))
 
-	## A marker: a square of `color` in a dark rim, on the screen's pixels.
-	func _marker(center: Vector2, size: float, color: Color) -> void:
-		var squares := Waypoints.marker_squares(center, size, _shown)
-		draw_rect(squares[0], UiStyle.NIGHT)
-		draw_rect(squares[1], color)
+	## A circle of the pen's round `center`, two pixels of `color` between
+	## bare `paper`, `reach` px out: a pixel at a time, as the stamps are drawn.
+	static func draw_circle_on(canvas: CanvasItem, center: Vector2, reach: float, color: Color, paper: Color) -> void:
+		var at := center.floor()
+		for ring: Array in [[reach + 1.0, paper], [reach - 2.0, paper], [reach, color], [reach - 1.0, color]]:
+			var out: float = ring[0]
+			for i in roundi(out * 0.71) + 1:
+				var j := roundf(sqrt(out * out - i * i))
+				for spot: Vector2 in [Vector2(i, j), Vector2(j, i), Vector2(-i, j), Vector2(-j, i), Vector2(i, -j), Vector2(j, -i), Vector2(-i, -j), Vector2(-j, -i)]:
+					canvas.draw_rect(Rect2(at + spot, Vector2.ONE), ring[1])
 
-	## The chosen waypoint's ring round its marker: two art pixels of gold
-	## between dark lines, so it reads on night and on walked ground alike,
-	## about the marker's own pixel (PIX-267).
-	func _ring(center: Vector2, mark: float, grow: int) -> void:
-		var squares := Waypoints.ring_squares(center, mark, grow, _shown)
-		_band(squares[0], squares[3], UiStyle.NIGHT)
-		_band(squares[1], squares[2], UiStyle.GOLD)
-
-	## The frame between two squares about one middle, as four strips.
-	func _band(outer: Rect2, inner: Rect2, color: Color) -> void:
-		draw_rect(Rect2(outer.position, Vector2(outer.size.x, inner.position.y - outer.position.y)), color)
-		draw_rect(Rect2(Vector2(outer.position.x, inner.end.y), Vector2(outer.size.x, outer.end.y - inner.end.y)), color)
-		draw_rect(Rect2(Vector2(outer.position.x, inner.position.y), Vector2(inner.position.x - outer.position.x, inner.size.y)), color)
-		draw_rect(Rect2(Vector2(inner.end.x, inner.position.y), Vector2(outer.end.x - inner.end.x, inner.size.y)), color)
+	func _circle(center: Vector2, reach: float, color: Color) -> void:
+		draw_circle_on(self, center, reach, color, paper_ink)

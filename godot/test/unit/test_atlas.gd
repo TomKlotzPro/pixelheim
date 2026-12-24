@@ -5,7 +5,7 @@ extends GutTest
 ## been seen of them and its ways to other places once their doors are seen;
 ## the village is drawn small in its walls on the Ashenreach. The Reach and
 ## its six regions are one page (PIX-269 step 7), each map at its place in
-## the plane, none over another, the ridge seen between them.
+## the plane, none over another.
 
 
 func _seen_all(map: MapData) -> Dictionary:
@@ -85,24 +85,6 @@ func test_the_page_frames_the_regions_found() -> void:
 	assert_eq(Atlas.sheets(Atlas.REACH, {}, "deepwood").size(), 2, "the region the hero stands in, found or not")
 
 
-func test_the_ridge_is_drawn_where_it_was_in_sight() -> void:
-	var discovered := {}
-	var overworld := MapData.load_by_id("overworld")
-	# In the middle of the Ashenreach: no edge, no ridge.
-	Discovery.discover_around(discovered, overworld, Vector2i(48, 30))
-	assert_eq(Atlas.ridge(Atlas.sheets(Atlas.REACH, discovered, "overworld"), discovered), {})
-	assert_eq(Atlas.ridge(Atlas.sheets("town", discovered, "town"), discovered), {}, "no ridge on a page of its own")
-	# Every map walked: the ridge seen all round, never on a map.
-	var everywhere := {}
-	Atlas.walk_all(everywhere)
-	var sheets := Atlas.sheets(Atlas.REACH, everywhere, "overworld")
-	var ridge := Atlas.ridge(sheets, everywhere)
-	assert_gt(ridge.size(), 100, "the cliffs between the maps")
-	var corner: Vector2i = ReachPlane.origin("overworld") - sheets[0]["at"]
-	for cell: Vector2i in ridge:
-		assert_eq(ReachPlane.at(cell + corner), {}, "%s is ridge, no map's" % cell)
-
-
 func test_the_reachs_page_names_its_regions_not_its_roads() -> void:
 	var everywhere := {}
 	Atlas.walk_all(everywhere)
@@ -155,6 +137,17 @@ func test_the_pages_turn_round() -> void:
 	assert_eq(Atlas.turn(pages, "greyhold", 1), "overworld", "round from the last to the first")
 	assert_eq(Atlas.turn(pages, "overworld", -1), "greyhold", "and back")
 	assert_eq(Atlas.turn(pages, "frostgate", 1), "overworld", "from nowhere, the first")
+
+
+## Every page fills the same frame: its maps in the middle, each where it
+## was beside the others.
+func test_a_page_stands_in_the_middle_of_its_frame() -> void:
+	var on_page: Array[Dictionary] = [{"id": "overworld", "at": Vector2i.ZERO}, {"id": "saltmere", "at": Vector2i(20, 64)}]
+	Atlas.centre(on_page, Vector2i(96, 100), Vector2(120.5, 101.0))
+	assert_eq(on_page[0]["at"], Vector2i(12, 0))
+	assert_eq(on_page[1]["at"], Vector2i(32, 64))
+	Atlas.centre(on_page, Vector2i(96, 100), Vector2(90, 90))
+	assert_eq(on_page[0]["at"], Vector2i(12, 0), "never off it")
 
 
 func test_every_page_is_drawn_at_a_size_to_read() -> void:
@@ -285,6 +278,6 @@ func test_the_village_is_drawn_small_in_its_walls() -> void:
 		assert_true(village[Vector2i(x, block.end.y - 1)] in ["wall", "door"], "its rampart along the bottom")
 	var roofs := village.values().filter(func(tile: String) -> bool: return tile.begins_with("roof"))
 	assert_gt(roofs.size(), 20, "its houses")
-	assert_ne(Atlas.color("roof_slate"), Atlas.color("roof"), "each in its roof's colour")
+	assert_gt(village.values().filter(func(tile: String) -> bool: return tile == "roof_slate").size(), 0, "each of its own roof")
 	assert_true(village.values().has("water"), "its river")
 	assert_eq(Atlas.village(MapData.load_by_id("greyhold"), town, []), {}, "only where the village stands as a block")

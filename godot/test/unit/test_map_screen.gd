@@ -250,9 +250,11 @@ func test_every_map_found_is_a_page_and_each_is_drawn() -> void:
 		var painting: Control = screen.painting
 		assert_eq(painting.map.id, page, "the page turned to is the one drawn")
 		assert_eq(screen.title.text, Catalog.place_name(page), "and named")
-		assert_eq(painting.custom_minimum_size, Vector2(MapGround.page_px(painting.cells, painting.tile_px)), "%s drawn whole" % page)
+		assert_eq(painting.custom_minimum_size, MapScreen.MAP_BOX, "%s fills the frame" % page)
+		var on: Dictionary = painting.sheets[0]
+		assert_true(Rect2(Vector2.ZERO, MapScreen.MAP_BOX).encloses(Rect2(on["at"] * painting.tile_px, on["map"].size * painting.tile_px)), "%s drawn whole" % page)
 		assert_between(painting.tile_px, 3.0 if page == Atlas.REACH else 7.0, float(Atlas.MAX_TILE), "%s at a size to read" % page)
-		assert_false(painting._ground.is_empty(), "%s: what's been seen of it drawn" % page)
+		assert_lt(painting._seen.count(0), painting._seen.size(), "%s: what's been seen of it drawn" % page)
 		drawn[page] = true
 		_key(screen, KEY_D)
 	assert_eq(drawn.size(), found.size(), "every page drawn")
@@ -291,7 +293,7 @@ func test_the_reach_and_its_regions_are_one_page() -> void:
 		assert_eq(at - painting.at_of("overworld"), ReachPlane.origin(map.id), "%s at its place in the plane" % map.id)
 		var wrong := 0
 		for cell: Vector2i in map.grid:
-			if not village.has(cell + at) and painting._ground.get(cell + at) != map.grid[cell]:
+			if not village.has(cell + at) and not (_seen(painting, cell + at) and _wash(painting, cell + at).to_rgba32() == MapGround.wash_of(map.grid[cell], map.regions.get(cell, "")).to_rgba32()):
 				wrong += 1
 		assert_eq(wrong, 0, "every cell of %s drawn where it lies on the page" % map.id)
 	# The hero's mark and the marks on the maps, each at its map's offset.
@@ -408,14 +410,15 @@ func test_the_ashenreach_draws_the_village_small_in_its_walls() -> void:
 	assert_eq(village.get(Vector2i(36, 42) + at, ""), "wall", "its rampart")
 	assert_true(village.values().any(func(tile: String) -> bool: return tile.begins_with("roof")), "its houses")
 	assert_true(village.values().has("water"), "its river")
-	assert_eq(screen.painting._ground.get(Vector2i(50, 50) + at), village[Vector2i(50, 50) + at], "drawn though only the road to its gate was walked")
+	assert_true(_seen(screen.painting, Vector2i(50, 50) + at), "drawn though only the road to its gate was walked")
+	assert_eq(_wash(screen.painting, Vector2i(50, 50) + at).to_rgba32(), MapGround.wash_of(village[Vector2i(50, 50) + at], "").to_rgba32(), "in its own ground's colour")
 	screen.close()
 
 
-## PIX-403: the Reach's page painted from its ground - the night where
-## nothing's been seen, the grass, the sea, the snow and the Ash each in
-## their own colours, the woods darker than the grass - and every name on
-## it clear of the others and of every mark, in English and in French.
+## PIX-403: the Reach's page painted from its ground - the grass, the sea,
+## the snow and the Ash each in their own colours, the woods darker than the
+## grass - and every name on it clear of the others and of every mark, in
+## English and in French.
 func test_the_reach_is_painted_from_its_ground_and_its_names_are_clear() -> void:
 	Atlas.walk_all(GameState.world.discovered)
 	for lang: String in ["en", "fr"]:
@@ -423,15 +426,16 @@ func test_the_reach_is_painted_from_its_ground_and_its_names_are_clear() -> void
 		var opened := _open("overworld")
 		var screen: Node = opened[0]
 		var painting: Control = screen.painting
-		var paper: Image = painting._paper.get_image()
-		assert_eq(paper.get_size(), MapGround.page_px(painting.cells, painting.tile_px), "the page painted whole")
+		assert_eq(painting._sheet.size, Vector2i(MapScreen.MAP_BOX) + Vector2i.ONE * MapGround.RIM * 2, "the page painted whole, its rim round it")
 		var tone := {}
-		for cell: Vector2i in painting._ground:
-			var tile: String = painting._ground[cell]
-			if tile in ["grass", "forest", "sea", "snow", "ash"] and not tone.has(tile):
-				tone[tile] = _mean(paper, cell, painting.tile_px)
+		for sheet: Dictionary in painting.sheets:
+			for cell: Vector2i in sheet["map"].grid:
+				var tile: String = sheet["map"].grid[cell]
+				if tile in ["grass", "forest", "sea", "snow", "ash"] and not tone.has(tile) and not painting.village.has(cell + sheet["at"]):
+					tone[tile] = _wash(painting, cell + sheet["at"])
 		assert_eq(tone.size(), 5, "grass, woods, sea, snow and the Ash all on the page")
-		assert_gt(tone["snow"].get_luminance(), tone["grass"].get_luminance() + 0.2, "the snow white over the grass")
+		assert_gt(tone["snow"].get_luminance(), tone["grass"].get_luminance() + 0.15, "the snow white over the grass")
+		assert_lt(tone["forest"].get_luminance(), tone["grass"].get_luminance(), "the woods darker")
 		assert_gt(tone["sea"].b, tone["sea"].g, "the sea blue")
 		assert_lt(tone["ash"].s, tone["grass"].s, "the Ash grey beside the grass")
 		var labels: Array[Rect2] = painting.label_boxes()
@@ -694,14 +698,14 @@ func test_a_choice_keeps_the_ground_and_the_names_clear_of_the_tag() -> void:
 		var screen: MapScreen = _open(from)[0]
 		var painting := screen.painting
 		for press in screen.usable.size():
-			var ground := painting._ground
+			var chart := painting._chart
 			var page := screen.page
 			_key(screen, KEY_S)
 			if screen.page != page:
 				turned += 1
-				assert_false(is_same(painting._ground, ground), "from %s, %s's page its own ground" % [from, screen.page])
+				assert_false(is_same(painting._chart, chart), "from %s, %s's page its own ground" % [from, screen.page])
 				continue
-			assert_true(is_same(painting._ground, ground), "from %s, %s chosen: the ground kept" % [from, screen.destination_id()])
+			assert_true(is_same(painting._chart, chart), "from %s, %s chosen: the ground kept" % [from, screen.destination_id()])
 			var marks := painting.mark_boxes()
 			var plates := painting.label_boxes()
 			for i in plates.size():
@@ -712,15 +716,13 @@ func test_a_choice_keeps_the_ground_and_the_names_clear_of_the_tag() -> void:
 	assert_gt(turned, 0, "a choice on another page turned it")
 
 
-## PIX-670: the whole Reach drawn as tall as the room leaves the legend no
-## room under the frame. Its review: under the waypoints, a busy legend's
-## rows took the list's, three cards left on the Reach's page in French. It
-## stands in the title's row past the pager there, clear of the title, the
-## pager and the frame, and under the frame on the village's page, over the
-## keys; never on the list, which keeps its cards whole and WHOLE_CARDS of
-## them at least (French's, two to four lines each at 208 px; six in
-## English). In English and in French, charted, opened from the village and
-## from the Ashenreach with a grudge, the week's legend and a quest to mark.
+## PIX-670's review: under the waypoints, a busy legend's rows took the
+## list's, three cards left on the Reach's page in French. It stands in the
+## title's row past the pager, clear of the title, the pager and the frame;
+## never on the list, which keeps its cards whole and WHOLE_CARDS of them at
+## least (French's, two to four lines each at 208 px; six in English). In
+## English and in French, charted, opened from the village and from the
+## Ashenreach with a grudge, the week's legend and a quest to mark.
 const WHOLE_CARDS := 4
 
 
@@ -749,14 +751,9 @@ func test_the_legend_stands_where_the_page_leaves_it_room() -> void:
 				await wait_process_frames(3)
 				var at := "%s, from %s, %s's page" % [lang, from, screen.page]
 				var key: Rect2 = screen.legend.get_global_rect()
-				if screen.page == Atlas.REACH:
-					assert_eq(screen.legend.get_parent().get_parent(), screen.band, at)
-					assert_false(key.intersects(screen.title.get_global_rect()) or key.intersects(screen.pager.get_global_rect()), "%s: the legend clear of the title" % at)
-					assert_true(key.position.y >= 0.0 and key.end.y <= MapScreen.PAGE_AT.y, "%s: and over the frame, %s" % [at, key])
-				else:
-					assert_eq(screen.legend.get_parent().get_parent(), screen.page_column, at)
-					# No lower than the frame at its tallest, the keys a gap under it.
-					assert_lte(key.end.y, MapScreen.PAGE_AT.y + MapScreen.MAP_BOX.y + 2 * UiStyle.INSET, "%s: the legend over the keys" % at)
+				assert_eq(screen.legend.get_parent().get_parent(), screen.band, at)
+				assert_false(key.intersects(screen.title.get_global_rect()) or key.intersects(screen.pager.get_global_rect()), "%s: the legend clear of the title" % at)
+				assert_true(key.position.y >= 0.0 and key.end.y <= MapScreen.PAGE_AT.y, "%s: and over the frame, %s" % [at, key])
 				var rows := {}
 				for entry: Control in screen.legend.get_children():
 					rows[entry.position.y] = true
@@ -817,54 +814,71 @@ func _others_under(plate: Rect2, text: String, ground: Dictionary, px: float) ->
 
 
 ## PIX-403's review: the page tones a cell by its region as the world does
-## (PunyTerrain.toned_as) and draws the rock as rock, not as the cliffs'
-## grassy top: the Frostgate's rock, pines and snow read as snow on the
-## Reach's page and the Mountain Road's rock and ash as ash on its own,
-## never the grass's green; the rock darker than the ground it shuts in, and
-## the ridges between the maps grey.
+## (PunyTerrain.toned_as): the Frostgate's rock, pines and snow read as snow
+## on the Reach's page and the Mountain Road's rock and ash as ash on its
+## own, never the grass's green, the rock darker than the ground it shuts in;
+## and the ridge that runs on between the maps and past them is no green.
 func test_the_page_tones_each_region_as_the_world_does() -> void:
 	Atlas.walk_all(GameState.world.discovered)
-	for page: Array in [["overworld", "frostgate", "frost", "snow"], ["mountain_road", "mountain_road", "road", "ash"]]:
+	for page: Array in [["overworld", "frostgate", "snow"], ["mountain_road", "mountain_road", "ash"]]:
 		var opened := _open(page[0])
-		var screen: Node = opened[0]
-		var painting: Control = screen.painting
-		var paper: Image = painting._paper.get_image()
+		var painting: MapScreen.Painting = (opened[0] as MapScreen).painting
 		var map := MapData.load_by_id(page[1])
 		var at: Vector2i = painting.at_of(page[1])
 		var green := []
-		var light := {"mountain": [], page[3]: []}
+		var light := {}
 		for cell: Vector2i in map.regions:
 			var tile := map.tile_at(cell)
-			if map.regions[cell] != page[2] or not tile in ["mountain", "forest", page[3]]:
-				continue
-			var mean := _mean(paper, cell + at, painting.tile_px)
-			if mean.g > maxf(mean.r, mean.b) + 0.02:
-				green.append(tile)
-			if light.has(tile):
-				light[tile].append(mean.get_luminance())
-		assert_eq(green, [], "%s's rock, pines and %s, never green" % [page[1], page[3]])
-		var rock: float = light["mountain"].reduce(func(sum: float, l: float) -> float: return sum + l, 0.0) / light["mountain"].size()
-		var ground: float = light[page[3]].reduce(func(sum: float, l: float) -> float: return sum + l, 0.0) / light[page[3]].size()
-		assert_lt(rock, ground - 0.1, "%s's rock darker than its %s" % [page[1], page[3]])
-		var ridges := 0
-		for cell: Vector2i in painting._ground:
-			var mean := _mean(paper, cell, painting.tile_px)
-			if painting._ground[cell] == "mountain" and not painting._regions.has(cell) and mean.g > mean.b:
-				ridges += 1
-		assert_eq(ridges, 0, "%s: the ridges and the untoned rock grey" % page[0])
-		screen.close()
+			if tile in ["mountain", "forest", page[2]]:
+				var wash := _wash(painting, cell + at)
+				light[tile] = wash.get_luminance()
+				if wash.g > maxf(wash.r, wash.b) + 0.02:
+					green.append(tile)
+		assert_eq(green, [], "%s's rock, pines and %s, never green" % [page[1], page[2]])
+		assert_lt(light["mountain"], light[page[2]], "%s's rock darker than its %s" % [page[1], page[2]])
+		for i in range(0, painting._chart.beyond.size(), 3):
+			var cell := Vector2i(painting._chart.beyond[i] % painting.cells.x, painting._chart.beyond[i] / painting.cells.x)
+			if _wash(painting, cell).g > _wash(painting, cell).b and _wash(painting, cell).g > _wash(painting, cell).r:
+				green.append(cell)
+		assert_eq(green, [], "%s: the ridges round the maps grey" % page[0])
+		(opened[0] as MapScreen).close()
 		await wait_process_frames(1)
 
 
-## The mean colour of page cell `cell` on the painted page.
-func _mean(paper: Image, cell: Vector2i, px: float) -> Color:
-	var at := MapGround.page_px(cell, px)
-	var size := MapGround.page_px(cell + Vector2i.ONE, px) - at
-	var sum := Color(0, 0, 0, 0)
-	for y in size.y:
-		for x in size.x:
-			sum += paper.get_pixelv(at + Vector2i(x, y))
-	return sum / float(size.x * size.y)
+## What page cell `cell` is washed with, and whether the page shows it.
+func _wash(painting: MapScreen.Painting, cell: Vector2i) -> Color:
+	return painting._chart.washes.get_pixelv(cell)
+
+
+func _seen(painting: MapScreen.Painting, cell: Vector2i) -> bool:
+	return painting._seen[cell.y * painting.cells.x + cell.x] == 255
+
+
+## What the hero has seen since the map last showed it inks itself in, and
+## is then whole; nothing moves with Reduce motion, on a game's first look or
+## with nothing new.
+func test_new_ground_inks_itself_in() -> void:
+	var still := GameState.settings.reduce_motion
+	var far := Vector2i(16, 45)
+	for reduced: bool in [false, true]:
+		GameState.settings.reduce_motion = reduced
+		MapScreen.Painting._shown_in = 0
+		var world: World = _open("overworld")[1]
+		for look: String in ["first", "again", "since"]:
+			if look == "since":
+				Discovery.discover_around(GameState.world.discovered, world.map, far)
+			var screen := _open_on(world)
+			var sheet := screen.painting._sheet
+			var inking := sheet._inking != null and sheet._inking.is_valid()
+			assert_eq(inking, look == "since" and not reduced, "%s look, motion reduced %s" % [look, reduced])
+			if inking:
+				assert_ne(sheet.drawing.seen, screen.painting._seen, "what was seen before, first")
+				assert_gt(sheet.fresh.seen.count(255), 0, "the new ground coming up")
+				sheet._inking.custom_step(sheet.INKING * 2.0)
+			assert_eq(sheet.drawing.seen, screen.painting._seen, "%s look: then the whole" % look)
+			screen.close()
+		GameState.world.discovered["overworld"].erase(far)
+	GameState.settings.reduce_motion = still
 
 
 ## PIX-571: the legend's mark for Old Hessa names her shrine ("Forgetting"
@@ -896,7 +910,7 @@ func test_the_grudges_lair_is_framed_apart_and_named() -> void:
 		assert_eq(painting.grudge_lair() == painting.legend_lair(), shared, "%s: the legend's pack" % spawn)
 		var frames: Array = painting.framed_lairs().map(func(framed: Dictionary) -> Array: return [framed["frame"], framed["color"]])
 		var grudge_frame := MapScreen.Painting.LAIR_FRAME * (2.0 if shared else 1.0)
-		assert_eq(frames, [[grudge_frame, MapScreen.Painting.GRUDGE], [MapScreen.Painting.LAIR_FRAME, UiStyle.GOLD]], "%s: the grudge's frame first, round the legend's on one pack" % spawn)
+		assert_eq(frames, [[grudge_frame, MapScreen.Painting.GRUDGE], [MapScreen.Painting.LAIR_FRAME, MapScreen.Painting.LEGEND]], "%s: the grudge's frame first, round the legend's on one pack" % spawn)
 		var words: Array = screen.legend.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
 		assert_has(words, "Nigel the goblin", "%s: the grudge's row" % spawn)
 		assert_has(words, "Old Biscuit", "%s: the legend's" % spawn)

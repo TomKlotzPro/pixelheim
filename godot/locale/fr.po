@@ -4061,6 +4061,10 @@ msgid "Every living thing wears a 1px outline now - heroes, villagers and monste
 msgstr "Chaque être vivant porte désormais un contour de 1 px - héros, villageois et monstres se détachent du terrain au lieu de s'y fondre"
 
 #: assets/data/changelog.json
+msgid "Every mark has a shape of its own: a pin for you, a flag for a waypoint, a skull for a lair, a diamond for your goal"
+msgstr "Chaque repère a sa forme : une épingle pour vous, un drapeau pour un relais, un crâne pour un repaire, un losange pour votre objectif"
+
+#: assets/data/changelog.json
 msgid "Every new move is marked on the ground first: step out of the marks to dodge it, or stun the monster to break it; the boss bar shows a notch at half"
 msgstr "Chaque nouveau coup est d'abord marqué au sol : sortez des marques pour l'esquiver, ou étourdissez le monstre pour l'interrompre ; la barre du boss montre une encoche à mi-vie"
 
@@ -4809,6 +4813,10 @@ msgid "Herbs, ore and pouches on the ground are half the size, sitting on a smal
 msgstr "Les herbes, le minerai et les bourses au sol sont deux fois plus petits, posés sur une petite ombre et flottant doucement : ils ne paraissent plus aussi grands que vous"
 
 #: assets/data/changelog.json
+msgid "Here Be Dragons"
+msgstr "Ici vivent les dragons"
+
+#: assets/data/changelog.json
 msgid "Hero Cards"
 msgstr "Fiches de héros"
 
@@ -5183,6 +5191,10 @@ msgstr "Partout, lanternes et feux éclairent le sol sans bords nets, au village
 #: assets/data/changelog.json
 msgid "Lamps take their region's colour and a gift: sea glass reaches further on the coast, frost lily heals faster on the pass, and a new grave moss lamp at the Mirefen Pass thins the fog; Aske widens every ring, and healed lamps bring a find some mornings and now and then a visitor"
 msgstr "Les lanternes prennent la couleur de leur région et un don : le verre de mer porte plus loin sur la côte, le lys de givre guérit plus vite au col, et une nouvelle lanterne de mousse des tombes au passage des Marais dissipe le brouillard ; Aske élargit chaque cercle, et les lanternes guéries offrent certains matins une trouvaille et parfois un visiteur"
+
+#: assets/data/changelog.json
+msgid "Land you haven't walked stays bare paper, and what you have just explored inks itself in the next time you open the map"
+msgstr "Les terres que vous n'avez pas parcourues restent du papier nu, et ce que vous venez d'explorer s'encre sous vos yeux quand vous rouvrez la carte"
 
 #: assets/data/changelog.json
 msgid "Lantern Night"
@@ -8537,6 +8549,10 @@ msgid "The map draws the Ashenreach and every region you've found on one page, e
 msgstr "La carte montre la Marche des Cendres et chaque région découverte sur une seule page, chacune là où mène sa route : la Marche se lit comme une seule terre"
 
 #: assets/data/changelog.json
+msgid "The map is drawn by hand now, in ink and wash on parchment: ranges, woods, rivers and the sea, each house and rampart where it really stands"
+msgstr "La carte est désormais dessinée à la main, à l'encre et au lavis sur parchemin : montagnes, bois, rivières et mer, chaque maison et chaque rempart là où il se dresse vraiment"
+
+#: assets/data/changelog.json
 msgid "The map key is rebindable like everything else"
 msgstr "La touche de la carte se réassigne comme tout le reste"
 
@@ -8995,6 +9011,10 @@ msgstr "Le village parle de ce que vous avez fait : un boss vaincu, la répons
 #: assets/data/changelog.json
 msgid "The village works describe the chosen work first"
 msgstr "Les chantiers du village décrivent d'abord le chantier choisi"
+
+#: assets/data/changelog.json
+msgid "The village's shops hang their signs on its page, a cave is drawn as a plan with its stairs and torches, and every page fills the frame"
+msgstr "Sur la page du village, chaque boutique montre son enseigne ; une grotte est dessinée en plan, avec ses escaliers et ses torches ; et chaque page remplit le cadre"
 
 #: assets/data/changelog.json
 msgid "The warrior's Rally and Bloodthirst heal less, and Rally costs more: a warrior can no longer stand still and win"
