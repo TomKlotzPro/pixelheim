@@ -99,6 +99,11 @@ func step_bramleaves(h: Harness) -> void:
 		await h.get_tree().physics_frame
 
 
+## The line he is saying, by its id.
+func field_bramsays(report: HarnessReport) -> String:
+	return _talk.saying if report.world.companion != null and is_instance_valid(_talk) else ""
+
+
 ## How he is and how far from the hero (in cells), or what the story has of
 ## him where he isn't out: with:up:100%:1.4, asks, alone, home.
 func field_companion(report: HarnessReport) -> String:
@@ -118,8 +123,3 @@ func field_helped(report: HarnessReport) -> String:
 	if him == null or him.dealt + him.hero_dealt == 0:
 		return ""
 	return "%d%%:falls%d,hands%d,together%d" % [roundi(100.0 * him.dealt / (him.dealt + him.hero_dealt)), him.falls, him.hands, him.together]
-
-
-## The line he is saying, by its id.
-func field_bramsays(_report: HarnessReport) -> String:
-	return _talk.saying if is_instance_valid(_talk) else ""

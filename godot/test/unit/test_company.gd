@@ -108,6 +108,29 @@ func test_everything_asked_of_him_is_in_pixelheim() -> void:
 				assert_true(Company.in_town(map_id), "%s: never waited for where he walks" % map_id)
 
 
+## Healed lamps draw folk out from the village to see them, Bram among them
+## (Lamps.visitors): not while he walks behind the hero.
+func test_never_two_of_him_on_the_road() -> void:
+	var progress := _at_his_chapter()
+	var done := Town.done_projects(GameState.settlement)
+	for place: String in Routes.places():
+		var lamp := Routes.lamp_of(place)
+		if not lamp.is_empty():
+			done.append(String(lamp["work"]))
+			GameState.post.lit[place] = -30
+	GameState.settlement.projects.assign(done)
+	var road := MapData.load_by_id("overworld")
+	var folk: Folk = autofree(Folk.new())
+	var out := {"": 0, Company.WITH: 0}
+	for day in 60:
+		GameState.world.steps = day * DayNight.DAY_CYCLE_STEPS + 100.0
+		for word: String in out:
+			progress.companion = word
+			out[word] += folk.folk_of(road).filter(func(who: Dictionary) -> bool: return who["name"] == "Bram").size()
+	assert_gt(out[""], 0, "he walks out to a lamp some mornings")
+	assert_eq(out[Company.WITH], 0, "but not beside himself")
+
+
 func test_his_goodbye_waits_for_the_seam_warden_and_leaves_a_rail() -> void:
 	var progress := _at_his_chapter()
 	progress.companion = Company.WITH
@@ -176,6 +199,9 @@ func test_a_mark_strikes_everyone_it_is_drawn_over() -> void:
 	assert_eq(Fought.caught(_world, on_him), [him] as Array[Node2D])
 	him.take_hit(him.hp)
 	assert_eq(Fought.caught(_world, both), [_hero] as Array[Node2D], "nothing strikes him sitting")
+	_world.companion = null
+	assert_eq(Fought.caught(_world, both), [_hero] as Array[Node2D], "alone, the hero")
+	assert_eq(Fought.caught(_world, on_him), [] as Array[Node2D], "or nobody")
 
 
 # --- Falling and getting up ----------------------------------------------------------
