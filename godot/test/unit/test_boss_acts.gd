@@ -545,6 +545,21 @@ func test_a_held_stick_does_not_pass_an_entrance() -> void:
 	assert_eq(entrance._command(button), entrance.close)
 
 
+## Noticed on the way through a door, a foe goes with its place: an entrance
+## begun on it would hold the world for good.
+func test_a_foe_left_behind_a_door_makes_no_entrance() -> void:
+	_world.foes.world = _world
+	var foe := _named("greymaw")
+	_world._passing = true
+	_world.foes._enters = foe.get_instance_id()
+	_world.foes._make_entrance()
+	_world._passing = false
+	foe.queue_free()
+	_world.foes._enters = foe.get_instance_id()
+	_world.foes._make_entrance()
+	assert_false(_world.get_children().any(func(node: Node) -> bool: return node is BossEntrance))
+
+
 func test_every_named_foe_has_an_entrance_of_its_own() -> void:
 	var seen := {}
 	for named_id in Bestiary.named_foes():

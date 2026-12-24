@@ -49,6 +49,7 @@ func _open() -> void:
 	var rig := world.camera_rig
 	rig.follows = false
 	rig.camera.process_mode = Node.PROCESS_MODE_ALWAYS
+	_light(Node.PROCESS_MODE_ALWAYS)
 	enemy.sprite.process_mode = Node.PROCESS_MODE_ALWAYS
 	var card := Hud.card_plate(String(enemy.fighter["name"]), Catalog.place_name(world.map.id))
 	add_child(card)
@@ -68,6 +69,8 @@ func _open() -> void:
 
 ## The foe's own moment, a beat after another.
 func _perform(still: bool) -> void:
+	if not is_instance_valid(enemy):
+		return
 	var entry: Dictionary = enemy.named["entrance"]
 	Sound.play(String(entry["sound"]))
 	var body := enemy.sprite
@@ -137,13 +140,22 @@ func close() -> void:
 	for tween: Tween in [_show, _act]:
 		if tween != null:
 			tween.kill()
-	enemy.sprite.process_mode = Node.PROCESS_MODE_INHERIT
-	enemy.sprite.scale = enemy.rest_scale
-	enemy.sprite.position = enemy.rest_at
-	enemy.sprite.modulate = Color.WHITE
-	enemy.sprite.speed_scale = 1.0
-	enemy.sprite.stop()
-	enemy.play("idle")
+	if is_instance_valid(enemy):
+		enemy.sprite.process_mode = Node.PROCESS_MODE_INHERIT
+		enemy.sprite.scale = enemy.rest_scale
+		enemy.sprite.position = enemy.rest_at
+		enemy.sprite.modulate = Color.WHITE
+		enemy.sprite.speed_scale = 1.0
+		enemy.sprite.stop()
+		enemy.play("idle")
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_INHERIT
+	_light(Node.PROCESS_MODE_INHERIT)
 	world.camera_rig.take_back()
 	super.close()
+
+
+## The light and the air follow the camera under the held world, as in a scene.
+func _light(mode: Node.ProcessMode) -> void:
+	for node: Node in [world.lights, world.atmosphere]:
+		if node != null:
+			node.process_mode = mode
