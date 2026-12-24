@@ -424,7 +424,7 @@ func _hit_and_run(delta: float) -> void:
 	if enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned():
 		_end_dart()
 		return
-	var hero: Vector2 = world.player.global_position
+	var hero: Vector2 = enemy.target().global_position
 	var apart := enemy.global_position.distance_to(hero)
 	var circle := float(trick["circle"]) * TILE
 	left -= delta
@@ -610,7 +610,7 @@ func _fade(delta: float) -> void:
 	enemy.modulate.a = FADED
 	if left > 0.0:
 		return
-	var hero: Vector2 = world.player.global_position
+	var hero: Vector2 = enemy.target().global_position
 	for spot in Tricks.beside(hero, _from, enemy.edge + 3.0):
 		if world.map.is_walkable(Packs.cell_of(spot)) and Packs.walks_straight(world.map, hero, spot):
 			enemy.global_position = spot
@@ -634,7 +634,7 @@ func _shell(delta: float) -> void:
 		if enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned():
 			return
 		ready_in -= delta
-		var to_hero: Vector2 = world.player.global_position - enemy.global_position
+		var to_hero: Vector2 = enemy.target().global_position - enemy.global_position
 		if ready_in > 0.0 or enemy.tell_left >= 0.0 or to_hero.length() > float(trick["range"]) * TILE:
 			return
 		state = "raise"
@@ -724,7 +724,7 @@ func _may_start(delta: float) -> bool:
 	ready_in -= delta
 	if ready_in > 0.0 or enemy.tell_left >= 0.0 or enemy.aim_left >= 0.0:
 		return false
-	var hero: Vector2 = world.player.global_position
+	var hero: Vector2 = enemy.target().global_position
 	var place: Vector2 = world.foes.ring_place(enemy)
 	var ring: Dictionary = Packs.rules()["ring"]
 	if place != Vector2.INF and place.distance_to(hero) > (float(ring["near"]) + float(ring["far"])) / 2.0:
@@ -732,12 +732,11 @@ func _may_start(delta: float) -> bool:
 	return EliteBrain.in_reach(trick, enemy.global_position, hero, enemy.past(hero - enemy.global_position)) and world.foes.take_turn(enemy)
 
 
-## Its bite's damage times the trick's `power`, on the hero if they still
-## stand in `shape` (a roll's grace and a ward are the hero's to say).
+## Its bite's damage times the trick's `power`, on whoever still
+## stands in `shape` (a roll's grace and a ward are the hero's to say).
 func _strike(shape: PackedVector2Array) -> void:
-	if Telegraph.catches(world, shape):
-		var damage := roundi(Bestiary.monster_attack_damage(enemy.fighter, GameState.hero, GameState.pack, GameState.roll) * float(trick["power"]))
-		world.player.take_hit(damage, enemy.global_position, enemy.fighter.get("inflicts"))
+	for who in Fought.caught(world, Fought.inside(shape)):
+		Fought.hurt(world, who, enemy.fighter, float(trick["power"]), enemy.global_position, enemy.fighter.get("inflicts"))
 
 
 ## The yeti stamps (the tell: a band marked down the way it will run, its
@@ -749,7 +748,7 @@ func _charge(delta: float) -> void:
 		if not _may_start(delta):
 			return
 		var at := enemy.global_position
-		var hero: Vector2 = world.player.global_position
+		var hero: Vector2 = enemy.target().global_position
 		state = "stamp"
 		enemy.begin_cast()
 		enemy.face(hero - at)
@@ -815,7 +814,7 @@ func _swoop(delta: float) -> void:
 				return
 			state = "aloft"
 			left = float(trick["tell"])
-			var hero: Vector2 = world.player.global_position
+			var hero: Vector2 = enemy.target().global_position
 			_took_off = enemy.global_position
 			# Where it stops off the ring's middle, as a leap lands (EliteBrain);
 			# where it couldn't stand or can't see, where it took off.
@@ -947,7 +946,7 @@ func _rally(delta: float) -> void:
 			state = "roar"
 			left = float(trick["tell"])
 			enemy.begin_cast()
-			enemy.face(world.player.global_position - enemy.global_position)
+			enemy.face(enemy.target().global_position - enemy.global_position)
 			world.foes.showed(enemy, "rally")
 			Sound.play(Sound.of_family("foe_noticed", String(enemy.fighter["id"])))
 			_flex_mark(flex_frames(), FLEX_HELD)
@@ -1138,7 +1137,7 @@ func _burrow(delta: float) -> void:
 			state = "dig"
 			left = float(trick["dig"])
 			enemy.begin_cast()
-			enemy.face(world.player.global_position - enemy.global_position)
+			enemy.face(enemy.target().global_position - enemy.global_position)
 			world.foes.showed(enemy, "burrow")
 			Sound.play("mine")
 			world.fx.dust(enemy.global_position)
@@ -1184,7 +1183,7 @@ func _go_under() -> void:
 	# On the ground, under everyone (PIX-657: the digger's own child, it was
 	# sorted by the digger's feet and drawn over the hero it ran under), and
 	# gone with the digger however it goes.
-	var hero: Vector2 = world.player.global_position
+	var hero: Vector2 = enemy.target().global_position
 	_took_off = enemy.global_position
 	_land = _took_off
 	for spot in Tricks.beside(hero, _took_off, enemy.edge + 3.0):
@@ -1207,7 +1206,7 @@ func _burst(shape: PackedVector2Array) -> void:
 	left = float(trick["landed"])
 	enemy.global_position = _land
 	_rest_pose()
-	enemy.face(world.player.global_position - _land)
+	enemy.face(enemy.target().global_position - _land)
 	world.fx.dust(_land)
 	world.fx.skills.play(MOUND, null, _land)
 	world.camera_rig.shake(2.5, 0.15)
@@ -1231,7 +1230,7 @@ func _volley(delta: float) -> void:
 			if not _may_start(delta):
 				return
 			var at := enemy.global_position
-			var hero: Vector2 = world.player.global_position
+			var hero: Vector2 = enemy.target().global_position
 			if not Packs.shot_clear(world.map, Packs.cell_of(at), Packs.cell_of(hero)):
 				world.foes.end_turn(enemy, 0.0)
 				return
@@ -1275,7 +1274,7 @@ func _take_aim() -> void:
 	_rest_pose()
 	_drop_mark()
 	var at := enemy.global_position
-	var hero: Vector2 = world.player.global_position
+	var hero: Vector2 = enemy.target().global_position
 	var tell := float(trick["tell"])
 	enemy.face(hero - at)
 	var sprite: AnimatedSprite2D = enemy.sprite

@@ -81,7 +81,7 @@ func _cast(move: String) -> void:
 	var attack: Dictionary = Bestiary.boss_attack(move)
 	enemy.begin_cast()
 	telling = move
-	var hero: Vector2 = world.player.global_position
+	var hero: Vector2 = enemy.target().global_position
 	var at: Vector2 = enemy.global_position
 	# Its sound warns with the mark (PIX-413): the takes' bodies (some 1.0 to
 	# 1.5 s) span the tell (0.9 to 1.1 s), so the fire roars as it lands.
@@ -108,9 +108,8 @@ func _strike(shape: PackedVector2Array, attack: Dictionary) -> void:
 	pending -= 1
 	if not is_instance_valid(enemy) or enemy.dying:
 		return
-	if Telegraph.catches(world, shape, [enemy.get_instance_id(), turn]):
-		var damage := roundi(Bestiary.monster_attack_damage(enemy.fighter, GameState.hero, GameState.pack, GameState.roll) * float(attack["power"]))
-		world.player.take_hit(damage, shape[0], enemy.fighter.get("inflicts") if attack.get("inflicts", false) else null)
+	for who in Fought.caught(world, Fought.inside(shape), [enemy.get_instance_id(), turn]):
+		Fought.hurt(world, who, enemy.fighter, float(attack["power"]), shape[0], enemy.fighter.get("inflicts") if attack.get("inflicts", false) else null)
 		world.camera_rig.shake(5.0, 0.3)
 	# The last mark of a cast lets the boss move again.
 	if pending <= 0:

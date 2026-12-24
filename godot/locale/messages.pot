@@ -12268,6 +12268,150 @@ msgstr ""
 msgid "the west bank of the Mirefen"
 msgstr ""
 
+#: assets/data/companion.json
+msgid "A rail by the road, at elbow height. Carved on it: BRAM LEANED HERE. You lean a while. He has a point."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "After you. No, really. After you."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Are we leaning? We're leaning. Elbow a bit lower. There. You're a natural."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Blackiron, is it? Maren told my wall. I happened to be leaning on it."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Come along"
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Did you hear it, down there? The whole shaft, humming. That's not the wind. That's a cellar. I could die happy. Not today, mind, I've a wall to see to."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Did you see that? You did the clever part. I did the cheese part."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Everything's black here. The iron, the walls, the soup. I'd skip the soup."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "First the beam, now the floor. I'm running out of things for you to pull me off."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Good. I mean, shame. I'll mind the wall. If you change your mind, I'm here. I'm always here."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "He said something about my trousers. I don't speak goblin, but you can tell."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "I go in when it misses you. It wasn't missing. Have you tried not being there?"
+msgstr ""
+
+#: assets/data/companion.json
+msgid "I had a barn out this way. And cows. ...Walk on, I'll catch you up."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "I hit a rock with a cheese, and the rock lost. I'm telling everyone."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "I wasn't down. I was leaning on the ground."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "I'll go alone"
+msgstr ""
+
+#: assets/data/companion.json
+msgid "I've had a word with the wall. It's coping. Out of the gate, then, and I'm behind you?"
+msgstr ""
+
+#: assets/data/companion.json
+msgid "I've put up a bit of rail by the road at Blackiron, for whoever comes after us. Elbow height. You've come all this way and never leaned on a thing. Try it. For me."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "It's been standing up on its own for days. It'll be getting ideas."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "It's darker than at home. At home I know what I'm walking into."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Let's go"
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Listen. That hum! ...No. That was my stomach."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Nothing on him at all. That's what comes of skipping breakfast."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Rain. The cheese goes under the cloak. I'll dry."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Right. You go on ahead, I'll tell the wall. I'll be behind you by the first bend."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "So this is outside. There's a lot of it. And nobody's put a rail round it."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Something's breathing down there, and it's not us. You go first. I'll hold up the back."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Stay home this time"
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Still off to Blackiron on your own? The wall says I can be spared."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "That one had a name. I feel a bit bad about it. ...No, it's gone."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "That's the one who had my cheese off that cart. Or his cousin. I hit him to be safe."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "The shafts up there hum, they say. That's cheese, that is. I want to hear it where it lives, before I'm old. And somebody ought to walk behind you."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "Then I'll mind the wall. Shout if you need somebody hit with a cheese."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "They keep a canary down here. In the dark. And folk say I'm odd."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "They told me you were dead. I said, give it a minute."
+msgstr ""
+
+#: assets/data/companion.json
+msgid "You're allowed to step out of the way? Nobody said."
+msgstr ""
+
 #: assets/data/depths.json
 msgid "A door of black iron in the rock under the summit, warm to the touch. Somewhere behind it, something very large is grumbling about corners."
 msgstr ""
@@ -13614,6 +13758,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I'm trying the ballad out on Sela's regulars. They hum along. It hasn't got a tune yet."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I've been to Blackiron and back. The wall pretended it hadn't noticed."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -21898,6 +22046,10 @@ msgstr ""
 
 #: scripts/codex_screen.gd
 msgid "tabs"
+msgstr ""
+
+#: scripts/companion.gd
+msgid "Together!"
 msgstr ""
 
 #: scripts/controls.gd

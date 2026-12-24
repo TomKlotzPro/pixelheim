@@ -528,6 +528,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/changelog_screen.gd` — What's new (the web's Changelog page): every release, newest first, its version, codename and date over its notes, in one scrolling window.
 - `scripts/chapter_screen.gd` — A chapter card (PIX-253 step 2, v2 §5: "Main quests stand out")
 - `scripts/codex_screen.gd` — The codex (Codex.tsx): the trophy case.
+- `scripts/companion.gd` — Bram beside the hero, for his one chapter (Company says when).
+- `scripts/companion_plate.gd` — The companion's line over the hero's bars (HudDock.company): his name and a small bar, red as the hero's own is; grey and filling while he sits a knock out.
 - `scripts/controls.gd` — The keys (src/app/settings.ts bindings, grown for real-time play)
 - `scripts/create_screen.gd` — Hero creation (CharacterCreation.tsx): seven roles with their pitch, the hero as they will start (every role in the same plain clothes, their first weapon in hand: PIX-391), their stats against the whole roster, the skills they start with, a name, and how the game opens
 - `scripts/cutscene.gd` — A story moment (PIX-31): a scene from assets/data/story.json played as ordered steps over a letterboxed stage, so writing one is editing data.
@@ -553,6 +555,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/black_ice/feature.gd` — Black ice in the harness: `--throw` and the report's slid= and thrown=, their rows beside this script and their flows in tools/flows.d/black_ice.txt.
 - `scripts/features/camp_stashes/camp_stashes.gd` — A stash by a camp's tent once its pack is cleared (PIX-453).
 - `scripts/features/camp_stashes/feature.gd` — The camps' stashes in the harness (PIX-453)
+- `scripts/features/companion/companion_rail.gd` — The rail Bram leaves by the road at Blackiron as he goes home.
+- `scripts/features/companion/companion_talk.gd` — What Bram says on the way: a line at a time on a small plate over his head, each once a hero (Company.line), never in a fight or while a mark is told, and quiet a good while between two.
+- `scripts/features/companion/feature.gd` — Bram's chapter beside the hero, plugged in
 - `scripts/features/deed_talk/feature.gd` — The village's talk about the hero's deeds in the harness (PIX-618)
 - `scripts/features/farm_animals/farm_animals.gd` — Pixelheim's farm animals by its age (PIX-387, the village's step 2)
 - `scripts/features/farm_animals/feature.gd` — The town's farm animals in the harness (PIX-387)
@@ -607,6 +612,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/waysides/waysides.gd` — Wayside lanterns on the Reach's main roads (PIX-397, step 4; the v0.307 world audit: « at night the Reach is unlit beyond the town »)
 - `scripts/fire_art.gd` — The fires of a burning house (PIX-327): the Night of Ash's ruins and the Night of Bells' roofs.
 - `scripts/firebolt.gd` — A foe's shot in flight: a fireborn elite's firebolt (PIX-155), or a shooter's arrow, ball or flame (PIX-410, Reach.shot).
+- `scripts/fought.gd` — Whoever a foe can fight, the hero and the companion walking with them, and the one way a foe's blow lands on them.
 - `scripts/gait.gd` — How the cast walks (PIX-243): the hero, the villagers, the monsters and the wagon all step through their sheet's walk (PunyArt.WALKS) by the ground they cover, not by the clock, so their feet keep pace with the ground at any speed
 - `scripts/game_clock.gd` — The game's own clock (PIX-276): the time the world has lived, counted in its physics ticks, sixty a second.
 - `scripts/gate_art.gd` — What a shut gate looks like (PIX-254, Gates): the road still there and the land past it in sight, something drawn across it that blocks like any prop.
@@ -716,6 +722,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/bestiary.gd` — The monsters and what fighting them pays, ported from src/game/combat (monsters, encounters, drops, combat formulas) and hero/mastery.ts.
 - `scripts/state/catalog.gd` — Game data (assets/data/catalog.json, edited by hand)
 - `scripts/state/choices.gd` — What a side story's answer puts in the world (PIX-623).
+- `scripts/state/company.gd` — Who walks with the hero, for one chapter: Bram, from the word he gives in Pixelheim to the rail he leaves at Blackiron (assets/data/companion.json).
 - `scripts/state/deeds.gd` — Deeds (PIX-219): long goals for a hero who has done the rest, read off what the save already knows
 - `scripts/state/depths.gd` — A region's dungeon in floors (PIX-255, after Tom: « Les donjons, ça serait bien sur plusieurs étages, c'est un peu simple »).
 - `scripts/state/economy.gd` — The town economy's rules, ported from src/game/economy/{shop,jobs,recipes, rarity}.ts

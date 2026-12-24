@@ -1,0 +1,5 @@
+# The companion's harness flags: `flag | takes | does | step | order`, as the
+# core's (scripts/harness_flags.txt), at the end of its table.
+--companion | <asks|with|alone|home> | Bram's chapter beside the hero, before the first map: the Tidecaller down, and him about to ask, walking with them (out of Pixelheim) told they'd go alone, or gone home, his rail at Blackiron; the report adds companion=, helped= and bramsays=
+bramdown |  | Bram knocked down beside the hero: he sits, and E gives him a hand | bramdown | 455
+bramleaves |  | waits for Bram's goodbye (with --companion with --hunted seam_warden, out under the sky), for --keys to hear out | bramleaves | 456

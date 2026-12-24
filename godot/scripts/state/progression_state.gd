@@ -47,6 +47,9 @@ var crafted := {}
 ## bounty's named monster; "" for the main story's next step. Let go once
 ## it's done (Journal.let_go); saved only while there is one.
 var tracked := ""
+## Whether Bram walks with the hero (Company: "with", or "alone" once they
+## have told him they'd go without); saved once he has asked.
+var companion := ""
 
 
 static func from_dict(data: Dictionary) -> ProgressionState:
@@ -62,6 +65,7 @@ static func from_dict(data: Dictionary) -> ProgressionState:
 	progress.tricks.assign(data.get("tricks", []))
 	progress.crafted = data.get("crafted", {}).duplicate()
 	progress.tracked = String(data.get("tracked", ""))
+	progress.companion = String(data.get("companion", ""))
 	var night: Dictionary = data["bells"] if data.get("bells") is Dictionary else {}
 	if not night.is_empty() and not Bells.over(progress):
 		progress.bells = clampi(int(night.get("beat", Bells.NONE)), Bells.NONE, Bells.HOLD)
@@ -91,6 +95,8 @@ func write_into(state: Dictionary) -> void:
 		state["crafted"] = crafted.duplicate()
 	if tracked != "":
 		state["tracked"] = tracked
+	if companion != "":
+		state["companion"] = companion
 	if not deeds.is_empty():
 		state["deeds"] = deeds.duplicate()
 	if night_running():

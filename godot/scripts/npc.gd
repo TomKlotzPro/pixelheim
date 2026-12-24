@@ -455,6 +455,9 @@ func _refresh_mark() -> void:
 		# Morvax with his question (PIX-253 step 10): the same.
 		if id == Homecoming.MORVAX and Homecoming.choice_due(GameState.progression, GameState.settlement):
 			kind = "letter"
+		# Bram with a word on coming along: his chapter is the main story's.
+		if id == String(Company.data()["npc"]) and (Company.asks(GameState.progression, GameState.settlement) or Company.leaving(GameState.progression)):
+			kind = "letter"
 		# Someone by the road with a question (PIX-625), till it's answered.
 		if data.has("wayside") and not GameState.world.wayside.has(data["wayside"]):
 			kind = "offer"
