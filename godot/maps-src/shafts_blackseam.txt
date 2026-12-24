@@ -6,7 +6,10 @@
 # winch (w), runs up to the pithead by the shafts' mouth once the Warden is
 # down, and the stair up (c) leads back to the gallery
 # (assets/data/depths.json).
-# h: the heart of black ore on its bed of embers (BossRooms).
+# h: the heart of black ore on its bed of embers (BossRooms). Across the
+# hall, at the Warden's feet, a rail half buried (t), its cart (C) under the
+# rocks at its west end till the Warden brings the roof down
+# (features/mine_carts).
 id shafts_blackseam
 style cave
 spawn 4 18
@@ -20,6 +23,8 @@ key r rock -
 key w winch -
 key D sealed -
 key h wreck -
+key t track shafts
+key C cart shafts
 map
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
@@ -33,11 +38,11 @@ XXX.......XXXXXXXXX.....hhhh..........XX
 XXXb......XXXXXXXX..r.................XX
 XXX.....k.XXXXXXXX....................XX
 XXXXX..XXXXXXXXXX.............r.......XX
-XXXXX..XXXXXXXXXX.....................XX
+XXXXX..XXXXXXXXXX....Cttttttttt.......XX
 XXXXX..XXXXXXXXXX..r..................XX
 XXXXX..XXLXXLXXXXX..................r.XX
 XXX..........LXXXX.......r............XX
-XXX..............XL...................XX
+XXX..............L....................XX
 XXX..............................r...XXX
 XXXc...............................XXXXX
 XXX...............................XXXXXX

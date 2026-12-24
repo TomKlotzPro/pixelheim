@@ -130,6 +130,8 @@ func _check_act() -> void:
 	Sound.play("boss_phase")
 	world.camera_rig.shake(6.0, 0.5)
 	moves.append({"move": act["move"], "cooldown": BREATHER})
+	for feature in Features.all():
+		feature.act_began(world, enemy)
 
 
 ## Whether a named monster (`named`, Hunts.named) at `share` of its health
@@ -353,6 +355,8 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 		if String(move["move"]) == "drain" and took > 0:
 			enemy.fighter["hp"] = mini(int(enemy.fighter["maxHp"]), int(enemy.fighter["hp"]) + took)
 			world.fx.float_number(took, enemy.global_position + Vector2(0, -18), DRAINED, false, enemy)
+	for feature in Features.all():
+		feature.foe_struck(world, Fought.inside(struck_ground(move, shape)))
 	if pending <= 0:
 		_end_move(move)
 
@@ -369,14 +373,31 @@ func _end_move(move: Dictionary) -> void:
 		_press()
 		enemy.end_cast()
 		return
-	telling = "spent"
 	# Its bolts are still flying: whether they missed is known as it rises.
 	missed = missed or not move.has("speed")
+	_stand_open(float(move["spent"]))
+
+
+## Bowed and greyed `seconds`, the hero's turn.
+func _stand_open(seconds: float) -> void:
+	telling = "spent"
 	_rest = enemy.create_tween()
 	_rest.tween_property(enemy.sprite, "modulate", SPENT, 0.1)
 	_rest.parallel().tween_property(enemy.sprite, "skew", SPENT_LEAN, 0.1)
-	_rest.tween_interval(float(move["spent"]))
+	_rest.tween_interval(seconds)
 	_rest.tween_callback(_rise)
+
+
+## Bowled over (a mine cart, features/mine_carts): whatever it was at let go,
+## its guard with it, it stands open `seconds`, as after a blow that missed.
+func stagger(seconds: float) -> void:
+	interrupt()
+	if enemy.dying:
+		return
+	enemy.drop_tell()
+	enemy.begin_cast()
+	missed = true
+	_stand_open(seconds)
 
 
 ## Lets go of whatever it was at and stands `seconds`, its kept guard up: the

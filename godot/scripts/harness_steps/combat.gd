@@ -324,7 +324,54 @@ func _due() -> float:
 	for mob: Enemy in h.get_tree().get_nodes_in_group("mobs"):
 		if mob.tell_left >= 0.0 and not mob.dying and mob.bites_at(hero):
 			due = minf(due, mob.tell_left)
-	return due
+	var carts := _carts()
+	return due if carts == null else minf(due, carts.due(hero))
+
+
+func _carts() -> MineCarts:
+	return world.view.dungeon_objects.get_node_or_null("mine_carts") as MineCarts
+
+
+## `carting`: the boss's cart used as a hero who understood the mine does: to
+## the cart, off its rail, and sent once `foe` stands on its way. True while
+## that is what they are about.
+func _cart_at(foe: Enemy) -> bool:
+	var hero := world.player
+	var carts := _carts()
+	if not flags.has("carting") or carts == null or carts.carts[0].heap != null:
+		return false
+	var cart := carts.carts[0]
+	var opened: bool = (foe.brain as EliteBrain).telling == "spent" and foe.state == EnemyState.CAST
+	# Open, it is struck while it lasts; on its way, the cart is waited for.
+	if cart.way != 0 or (opened and hero.global_position.distance_to(foe.global_position) < 4.0 * MapView.TILE):
+		return cart.way != 0 and not opened and hero.struck().is_empty()
+	var from := cart.cells[cart.at]
+	var beside: Array[Vector2i] = []
+	for step in BlackIce.WAYS:
+		if world.map.is_walkable(from + step) and from + step not in cart.cells:
+			beside.append(from + step)
+	beside.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return hero.global_position.distance_to(Packs.middle(a)) < hero.global_position.distance_to(Packs.middle(b)))
+	var stand := Packs.middle(beside[0]) + Vector2(beside[0] - from) * 3.0
+	if hero.global_position.distance_to(stand) > 10.0:
+		hero.scripted_dir = hero.global_position.direction_to(stand)
+		return true
+	var to_foe := foe.global_position - Packs.middle(from)
+	var ahead := Vector2(cart.cells[MineCarts.end_of(cart.cells, MineCarts.way_of(cart.cells, cart.at, {}))] - from).normalized()
+	if to_foe.dot(ahead) > 0.0 and absf(to_foe.dot(ahead.orthogonal())) < (Enemy.body_of(foe.fighter).x + MineCarts.WIDE.y) / 2.0:
+		carts.send(cart)
+	return hero.struck().is_empty()
+
+
+## Whether a `carting` hero has a cart to keep clear of, and the way off its
+## rail from where they stand.
+func _cart_comes() -> bool:
+	return flags.has("carting") and _carts() != null and _carts().carts[0].way != 0
+
+
+func _off_the_rail() -> Vector2:
+	var rail := _carts().carts[0].cells
+	var across := Vector2(rail[1] - rail[0]).orthogonal()
+	return across if (world.player.global_position - Packs.middle(rail[0])).dot(across) >= 0.0 else -across
 
 
 ## `--potions greater_potion:3` (PIX-694): the health potions in the pack,
@@ -454,9 +501,11 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 		if due == INF and _wants_potion():
 			await _drink()
 		elif read >= 1.0 and due <= lead and due > lead - LEAD_SLACK and hero.can_dodge():
-			hero.dodge(to_foe)
+			hero.dodge(to_foe if not _cart_comes() else _off_the_rail())
 			if not flags.has("kill"):
 				break
+		elif due > lead + 0.28 and _cart_at(foe):
+			pass
 		elif hero.can_act() and due > lead + Player.ATTACK_COOLDOWN:
 			hero.face(to_foe)
 			if _cast_skill():
