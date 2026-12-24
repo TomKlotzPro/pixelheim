@@ -1,15 +1,15 @@
 // Open ground (PIX-305), for region_tint.gdshader's ground layer
 // (`ground_life`): most of every outdoor screen was one of Shade's grass
 // tufts repeated, snow that tuft whitened, the mire a murky tone over it.
-// Here the grass lies in slow patches of the Medieval Age's greens, lusher in
-// the hollows and drier on the rises, their edges dithered over a pixel or
-// two of the art as Shade's sea is between its depths; under snow the same
-// patches are drifts and their blue shadows; in the mire, murk and sedge, and
-// in the murk puddles of still dark water with a bank of shadow above them
-// and the sky caught along their near edge. When the wind gusts
-// (wind.gdshaderinc's gust, the one the trees lean in), ripples of light
-// roll over the long grass. Only Shade's grass is touched: his dirt, sand,
-// rock and water are left to their own.
+// Here the ground a region tones lies in slow patches, lusher in the hollows
+// and drier on the rises, their edges dithered over a pixel or two of the
+// art as Shade's sea is between its depths (the green no region tones is
+// meadow.gdshaderinc's); under snow the patches are drifts and their blue
+// shadows; in the mire, murk and sedge, and in the murk puddles of still dark
+// water with a bank of shadow above them and the sky caught along their near
+// edge. When the wind gusts (wind.gdshaderinc's gust, the one the trees lean
+// in), ripples of light roll over the long grass. Only Shade's grass is
+// touched: his dirt, sand, rock and water are left to their own.
 //
 // Included by region_tint.gdshader after its BAYER and CELL.
 

@@ -54,7 +54,8 @@ var road_map: ImageTexture
 ## road's; null but on SandShape.MAPS.
 var sand_map: ImageTexture
 ## What the land does to the grass round it (Meadow: tall by the trees,
-## short by a road), from cell (-`_ring`, -`_ring`).
+## short by a road), from cell (-`_ring`, -`_ring`): its image while it's
+## worked out, then its texture alone.
 var meadow_image: Image
 var meadow_map: ImageTexture
 ## Whether the region tones the pines on its ridges too (PIX-169: under
@@ -254,7 +255,9 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 		Meadow.tread_camps(kept.meadow_image, data.id, kept._ring)
 		Meadow.ease_out(kept.meadow_image))
 	slices.add_each("kept_meadow_trails", Meadow.TRAILS.get(data.id, []).size(), func(i: int) -> void: Meadow.wear(kept.meadow_image, data.id, i, kept._ring))
-	slices.add("kept_meadow_map", func() -> void: kept.meadow_map = ImageTexture.create_from_image(kept.meadow_image))
+	slices.add("kept_meadow_map", func() -> void:
+		kept.meadow_map = ImageTexture.create_from_image(kept.meadow_image)
+		kept.meadow_image = null)
 	slices.add_each("kept_detail", cell_slices, func(i: int) -> void: kept._detail_rows(i * ROWS_A_SLICE))
 	# The country roads' ends and turns (PIX-404): the village's streets, and
 	# a road the pack's stone paves (GroundLayer._plan_streets), keep their
@@ -792,7 +795,8 @@ func _lay(layer: TileMapLayer, tiles: PackedInt32Array, laid: PackedByteArray) -
 
 
 ## What the session keeps, in bytes: the tiles, the layers' cells, the masks'
-## pixels and the decks' cells (a Vector2i in an Array is about 24 bytes).
+## and the meadow's pixels and the decks' cells (a Vector2i in an Array is
+## about 24 bytes).
 static func bytes() -> int:
 	var total := 0
 	for drawing: String in _kept:
@@ -804,6 +808,7 @@ static func bytes() -> int:
 		total += 2 * (kept.tint_image.get_width() * kept.tint_image.get_height() * 4 + kept.water_image.get_width() * kept.water_image.get_height() * 4)
 		if kept.road_image != null:
 			total += 2 * kept.road_image.get_width() * kept.road_image.get_height() * 4
+		total += kept.meadow_map.get_width() * kept.meadow_map.get_height() * 2
 	for drawing: String in _decks:
 		for deck: Array in (_decks[drawing]["decks"] as Dictionary).values():
 			total += deck.size() * 24

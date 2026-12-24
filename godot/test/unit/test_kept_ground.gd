@@ -226,7 +226,7 @@ func test_what_is_kept_stays_small() -> void:
 		var map := MapData.load_by_id(map_id)
 		KeptGround.of(map, map.grid, MapView.EDGE_PAD)
 		KeptGround.decks(map)
-	assert_lt(KeptGround.bytes(), 2 * 1024 * 1024, "the whole Reach kept in under 2 MB")
+	assert_lt(KeptGround.bytes(), 2.5 * 1024 * 1024, "the whole Reach kept in under 2.5 MB, the meadow's push half a megabyte of it")
 
 
 ## The woods (Woods.pieces, the slowest part of drawing the Deepwood) are

@@ -565,6 +565,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/jetty/feature.gd` — A pier standing in the sea in the harness (PIX-521)
 - `scripts/features/jetty/jetty.gd` — A pier standing in the sea (PIX-521, the audit of the world's small art: Saltmere's jetty was Shade's bridge planks laid flat on open sea, « no piles, no shadow on the water, no head at the end and no mooring posts, and the moored boats tied to nothing »).
 - `scripts/features/lamps/feature.gd` — The lamps in the harness (PIX-323, PIX-324; PIX-361's first feature)
+- `scripts/features/landmarks/feature.gd` — The open country's landmarks in the harness
+- `scripts/features/landmarks/landmarks.gd` — The open country's landmarks: something worth stopping for on every screen of it.
 - `scripts/features/lantern_night/feature.gd` — Lantern Night in the harness (PIX-362): `--lantern` and its preset, and the report's lantern=, their rows beside this script and their flows in tools/flows.d/lantern_night.txt
 - `scripts/features/lantern_night/lantern_layer.gd` — The Reach's lamps on Lantern Night (PIX-362)
 - `scripts/features/lantern_night/lantern_night.gd` — Lantern Night's rules (PIX-362, the Post's step 7b)
@@ -648,10 +650,11 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/map_screen.gd` — The map screen (M/Tab): a map in a window, painted with the tiles' map colours where the hero has been and night where they haven't (mapColors.ts port), the hero, the waypoints and the lairs the bounty board has posted (PIX-156) marked
 - `scripts/map_view.gd` — One visit to a map, as drawn (PIX-136): Shade's ground, houses, rooms and dungeons, the props, field scatter, chests and door signs, and the invisible boxes on what the hero can't walk into.
 - `scripts/marks.gd` — The marks over the world (PIX-284, PIX-289), one family in the UI's palette
+- `scripts/meadow.gd` — The open country's grass: how tall it stands and where its tufts grow (shaders/meadow.gdshaderinc draws it).
 - `scripts/motes.gd` — The small life of the world (PIX-225): fireflies at dusk and night over the grass and in the woods, dawn's mist over the river and the grass (PIX-526), leaves falling in the forests, dust floating in a room's light, embers off forges, hearths and camp fires, dust and splashes under the hero's feet, sparks where steel meets armour.
 - `scripts/npc.gd` — A villager: their Puny sheet (PunyArt, PIX-130), a body the hero bumps into, and — for wanderers — an amble around the pacing loop, walking the way they step.
 - `scripts/npcs.gd` — Villagers (assets/data/npcs.json): the fixed townsfolk, tier-gated settlers included, and the recruits who wait in the wilds until they move to town.
-- `scripts/open_ground.gd` — The Medieval Age's greens and snow laid as patches over Shade's grass (PIX-305), so a meadow's hollows and the snow's drifts have edges of their own, tufted the way the pack's sample maps lay them
+- `scripts/open_ground.gd` — The Medieval Age's snow laid as patches over the snowfields (PIX-305), so the drifts have edges of their own, tufted the way the pack's sample maps lay them
 - `scripts/options_screen.gd` — Options (Options.tsx), in tabs (PIX-546): Sound (music, effects and ambience, PIX-411), Display, Access and Controls, the journal's tabs on the page's top edge.
 - `scripts/paid_art.gd` — The paid packs the game requires, and what it says at boot without them (PIX-558).
 - `scripts/passage.gd` — How the hero comes to a place (PIX-500): the five ways `world.go` takes and what each one does where it arrives.
