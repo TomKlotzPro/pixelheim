@@ -19,6 +19,10 @@ extends Screen
 ## Every scene of the story is staged so (PIX-577): no painted board is
 ## left, only the world and the dark. A dream keeps a dream's look over
 ## the real place ("dream": the corners fallen in, the colours cooled).
+##
+## A step may ask something of the save: `when` it holds, or `unless` it does
+## (a main quest step's conditions, MainQuest.holds), so one scene tells what
+## this hero did.
 
 const VIEW := Vector2(1280, 720)
 ## The letterbox: black bars top and bottom; the captions read in the lower.
@@ -28,7 +32,7 @@ const TYPE_S := 0.035
 ## The least a line stands whole once it has typed itself out (s).
 const WHOLE_S := 1.2
 ## What a step can be.
-const KINDS := ["stage", "fade", "caption", "card", "tint", "ash", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "sky", "glow", "sound", "dream"]
+const KINDS := ["stage", "fade", "caption", "card", "tint", "ash", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "sky", "glow", "sound", "dream", "show"]
 ## The longest a scene holds its frame for its theme's pack (the web's,
 ## PIX-518), in seconds: past them it plays to the game's own tune.
 const THEME_WAIT_S := 6.0
@@ -116,6 +120,12 @@ static func scenes() -> Dictionary:
 	return _story()["scenes"]
 
 
+## Whether a scene has `step` for this save: its `when` met, its `unless` not.
+static func plays(step: Dictionary, progression: ProgressionState, settlement: SettlementState) -> bool:
+	return (not step.has("when") or MainQuest.holds(step["when"], progression, settlement)) \
+			and not (step.has("unless") and MainQuest.holds(step["unless"], progression, settlement))
+
+
 ## The story's words in the player's language (PIX-208): translated as they
 ## load, so a title card upper-cases and a caption names the hero after.
 static func _story() -> Dictionary:
@@ -128,7 +138,7 @@ func _open() -> void:
 	# ends, so no sign's plate or card stands half under a bar (PIX-368).
 	_put_hud_aside()
 	still = GameState.settings.reduce_motion
-	steps = scenes().get(scene_id, [])
+	steps = scenes().get(scene_id, []).filter(func(step: Dictionary) -> bool: return plays(step, GameState.progression, GameState.settlement))
 	shaker = Control.new()
 	shaker.size = VIEW
 	shaker.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -370,6 +380,9 @@ func _run(step: Dictionary) -> void:
 				Sound.play(String(step["event"]))
 		"dream":
 			_dream()
+		"show":
+			# What already stands in the place, unseen (the gate's lit lamp).
+			get_tree().call_group(String(step["group"]), "show")
 		"fade":
 			await _fade(1.0 if step["to"] == "black" else 0.0, float(step.get("seconds", 0.6)))
 		"caption":

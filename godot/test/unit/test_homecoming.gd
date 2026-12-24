@@ -96,7 +96,7 @@ func test_the_choice_is_the_couriers_last_word() -> void:
 	assert_true(rows.all(func(row: Dictionary) -> bool: return row["enabled"]), "both always open")
 	assert_eq(screen._title(), "Coming Home")
 	assert_eq(Homecoming.choices().map(func(entry: Dictionary) -> String: return entry["id"]), [Homecoming.HOME, Homecoming.STAY])
-	assert_eq(MainQuest.steps()[-1]["id"], "morvax_choice", "the story's last step")
+	assert_eq(MainQuest.chapters()[7]["steps"][-1]["id"], "morvax_choice", "the last step before the credits")
 
 
 # ---- Come home ----------------------------------------------------------------
@@ -110,8 +110,7 @@ func test_come_home_and_he_sits_on_his_bench_by_the_fountain() -> void:
 	var wenna := Quests.by_id("letter_wenna")
 	assert_eq(Homecoming.answered(wenna, state.progression), wenna["answered"], "the other letters as they were")
 	assert_eq(Homecoming.chosen(state.progression), Homecoming.HOME)
-	assert_eq(_next(), "", "his choice made, the story is told")
-	assert_eq(MainQuest.hint(state.progression, state.settlement), "Pixelheim is safe. The mountain is quiet, and the tavern isn't.")
+	assert_eq(_next(), "vault_door", "his choice made: only the first lamp is left")
 	assert_false(Homecoming.choice_due(state.progression, state.settlement))
 	var morvax := _morvax_on("town")
 	assert_eq([int(morvax["x"]), int(morvax["y"]), morvax["bench"]], [Homecoming.bench().x, Homecoming.bench().y, true], "on his bench")
@@ -134,7 +133,7 @@ func test_stay_with_them_and_he_comes_down_on_festival_days() -> void:
 	_after_the_night()
 	state.mark_seen(Story.ending_scene(Homecoming.STAY))
 	assert_eq(Homecoming.chosen(state.progression), Homecoming.STAY)
-	assert_eq(_next(), "")
+	assert_eq(_next(), "vault_door")
 	var up := _morvax_on("morvax_forge")
 	assert_eq([int(up["x"]), int(up["y"])], [FORGE.x, FORGE.y], "back up at his forge")
 	assert_eq(up["lines"], Homecoming.data()["peace"], "at peace")
@@ -199,10 +198,11 @@ func _next_line() -> String:
 	return Bearing.line(Bearing.active(state.progression, state.settlement, state.pack.items, {}, state.post))
 
 
-## The Next line once the story is told: one open thing at a time, and
-## nothing before there is one.
+## The Next line once the story is told, its first lamp lit: one open thing
+## at a time, and nothing before there is one.
 func test_the_next_line_after_the_credits() -> void:
 	state.mark_seen(Story.ending_scene(Homecoming.HOME))
+	state.mark_seen(FirstLamp.SCENE)
 	assert_eq(MainQuest.next_step(state.progression, state.settlement), {})
 	assert_false(Vault.door_open(state.progression, state.settlement))
 	assert_eq(_next_line(), "", "nothing open: nothing said")

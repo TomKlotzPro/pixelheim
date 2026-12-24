@@ -1,0 +1,20 @@
+# The First Lamp, the last chapter: its flows, read after tools/flows.txt as
+# its own (scripts/features/first_lamp/), a line each as in flows.txt.
+#
+# Fafnyr remembers it once Morvax has his answer, and never before nor twice;
+# to a hero who left it by the throne he has carried it up himself.
+firstlamp-asks | --firstlamp far --map town --at 40,26 --seen maren_tin,bells_collar,ending_home --wait 2 --lang en | map=town open=dialogue_box said=Courier\. It was not all corners down there\..* next=vault_door gatelamp= | town story
+firstlamp-asks-fr | --firstlamp far --map town --at 40,26 --seen maren_tin,bells_collar,ending_home --keys wait,wait,wait,e,e --wait 1 large overflow --lang fr | map=town open=dialogue_box overflow=0 | town story lang
+firstlamp-asks-once | --firstlamp far --map town --at 40,26 --seen maren_tin,bells_collar,ending_home,fafnyr_lamp --wait 2 | map=town open=none | town story
+firstlamp-asks-early | --firstlamp far --map town --at 40,26 --seen maren_tin,bells_collar --hunted hollow_king --wait 2 | map=town open=none next=morvax_choice | town story
+firstlamp-brings | --firstlamp far --map mountain_road --at 21,9 --seen maren_tin,bells_collar,vault_door,ending_stay,fafnyr_lamp --hunted hollow_king --post open --wait 2 --lang en | map=mountain_road open=dialogue_box said=Courier\. You went all the way down, and you left the lamp\..* post=.*bag:1.* next=lamp_home | story travel
+# Beside the throne once the King has let go of it, then to Aske.
+firstlamp-found | --firstlamp far --map vault_5 --seen maren_tin,bells_collar,vault_door,ending_home,fafnyr_lamp --hunted hollow_king --post open --wait 2 --lang en | map=vault_5 open=none post=.*bag:1.* plate=By the throne stands one small brass lamp.* next=lamp_home | dungeon story
+firstlamp-aske | --map town --town-tier 4 --delivered letter_aske --post heir_gate --hunted rimefang,hollow_king --seen vault_door,ending_home --keys e,e,e,e --lang en | map=town post=.*bag:0,sent:1.* next=lamp_lit | town story quest
+# The first night by the gate after that, wherever the save stood in the
+# Vault: the scene, skipped or not; by day, and once it is lit, none.
+firstlamp-night | --firstlamp home --map town --at 40,12 --seen maren_tin,bells_collar,ending_home --hour 21:00 --keys w,w,w,wait,wait,wait --wait 1 | map=town scene=first_lamp gatelamp=cold | town story night
+firstlamp-skip | --firstlamp home --map town --at 40,6 --seen maren_tin,bells_collar,ending_home --hour 21:00 --keys wait,wait,wait,wait,esc --wait 1 | map=town open=none cell=\(40, 8\) gatelamp=lit next= | town story night
+firstlamp-skip-stay | --firstlamp home --map town --at 40,6 --seen maren_tin,bells_collar,ending_stay --hour 21:00 still --keys wait,wait,wait,wait,esc --wait 1 | map=town open=none gatelamp=lit next= | town story night
+firstlamp-day | --firstlamp home --map town --at 40,6 --seen maren_tin,bells_collar,ending_home --hour 12:00 --wait 2 | map=town open=none gatelamp= next=lamp_lit | town story
+firstlamp-lit | --firstlamp home --map town --at 40,6 --seen maren_tin,bells_collar,ending_home,first_lamp --hour 12:00 --wait 2 | map=town open=none gatelamp=lit next= | town story
