@@ -161,7 +161,7 @@ func test_a_skills_multiplier_reads_in_french() -> void:
 	Text.apply("fr")
 	var said := skills._numbers(entry)
 	Text.apply("en")
-	assert_string_starts_with(said, "×1,1 FOR en dégâts · 6 ")
+	assert_string_starts_with(said, "×1,1 FOR en dégâts · 6 ")
 
 
 ## PIX-690: the Goblin Digger's French tip ran the second page's card to the

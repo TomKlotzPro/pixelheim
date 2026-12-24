@@ -78,9 +78,7 @@ func test_every_skill_of_a_class_has_a_picture_of_its_own() -> void:
 				continue
 			assert_eq(icon.get_size(), Vector2(16, 16), skill_name)
 			var pixels := icon.get_image().get_data()
-			# Ranged/0 and Ranged/1 are one picture, and castable skills keep theirs.
-			if skill_name != "Kill Shot":
-				assert_false(seen.has(pixels), "%s: %s looks as %s does" % [role, skill_name, seen.get(pixels, "")])
+			assert_false(seen.has(pixels), "%s: %s looks as %s does" % [role, skill_name, seen.get(pixels, "")])
 			seen[pixels] = skill_name
 
 

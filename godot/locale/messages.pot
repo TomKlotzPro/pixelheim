@@ -24265,6 +24265,10 @@ msgid "The climb goes on at level %d."
 msgstr ""
 
 #: scripts/skills_screen.gd
+msgid "The climb starts at level %d."
+msgstr ""
+
+#: scripts/skills_screen.gd
 msgid "The tree is whole: spend them beyond it, in Stats."
 msgstr ""
 

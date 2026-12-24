@@ -50,6 +50,8 @@ var view: Control
 ## The pen's ring round the chosen one, and its thread to the card's pin:
 ## under the names and the medallions, then over the card.
 var ring: Control
+## The keys and levels at the medallions' corners, over the ring.
+var caps: Control
 var threads: Array[RedThread] = []
 ## The card's words and picture.
 var card: Control
@@ -111,6 +113,7 @@ func _open() -> void:
 	_paper(book, Rect2(title.position / Book.PX, Vector2(Book.wide(Text.t("Skills"), 30, true), title.size.y) / Book.PX).grow_individual(3, 0, 3, 0))
 	book.move_child(title, -1)
 	ring = _layer("ring")
+	caps = _layer("caps")
 	book.add_child(Book.piece("card"))
 	_draw_thread(true)
 	card = _layer("card")
@@ -350,6 +353,7 @@ func _lean(mid: float, top: float, lines: PackedStringArray, px: int, seats: Arr
 ## then the chosen one's ring and card.
 func _layout() -> void:
 	Layout.clear(view)
+	Layout.clear(caps)
 	var hero := GameState.hero
 	_write_points(hero)
 	for cell: Vector2i in cells:
@@ -439,12 +443,12 @@ func _seat(cell: Vector2i, state: String) -> Control:
 		pieces.append(Book.drawn(icon if state in ["known", "ready"] else pencilled(icon, state), corner))
 	var key := _key_of(entry["id"])
 	if state == "known" and key > 0:
-		pieces.append_array(_keycap(mark, key))
+		_keycap(mark, key)
 	elif _early(entry):
-		pieces.append(Book.stamp("level_tag", mark))
+		caps.add_child(Book.stamp("level_tag", mark))
 		var level := str(Skills.tier_level(entry))
 		for i in level.length():
-			pieces.append(_digit(int(level[i]), _place(cell) + Vector2(roundi(LEVEL_BOX.get_center().x - level.length() * 2.0 + 0.5) + i * 4, -11)))
+			caps.add_child(_digit(int(level[i]), _place(cell) + Vector2(roundi(LEVEL_BOX.get_center().x - level.length() * 2.0 + 0.5) + i * 4, -11)))
 	if state == "ready":
 		pieces.append(Book.stamp("bud", mark))
 	for piece in pieces:
@@ -454,8 +458,9 @@ func _seat(cell: Vector2i, state: String) -> Control:
 
 
 ## The dock's key `number` on what stands on `mark`.
-func _keycap(mark: Array, number: int) -> Array[TextureRect]:
-	return [Book.stamp("keycap", mark), _digit(number, Vector2(mark[0] + _marks["digit"][0], mark[1] + _marks["digit"][1]))]
+func _keycap(mark: Array, number: int) -> void:
+	caps.add_child(Book.stamp("keycap", mark))
+	caps.add_child(_digit(number, Vector2(mark[0] + _marks["digit"][0], mark[1] + _marks["digit"][1])))
 
 
 ## A digit of the book's (digits.png: 1 to 9, then 0), its corner at `corner`.
@@ -502,7 +507,7 @@ func _climb(hero: HeroState) -> void:
 	var pending := Ranks.pending_tier(hero)
 	var says := Text.t("Your ascension demands a path")
 	if pending == 0:
-		says = Text.t("The climb goes on at level %d.") % (5 * (walked.size() + 1)) if walked.size() < 3 else Text.t("You walk the path of the %s.") % HeroRules.path_node(walked[-1])["name"]
+		says = Text.t("The climb goes on at level %d." if walked.size() > 0 else "The climb starts at level %d.") % (5 * (walked.size() + 1)) if walked.size() < 3 else Text.t("You walk the path of the %s.") % HeroRules.path_node(walked[-1])["name"]
 	view.add_child(Book.write(Book.ink(says, 18, UiStyle.LAMP if pending > 0 else UiStyle.FADED), _marks["ascension"], "center"))
 	var here := "0"
 	var camps := cells.keys().filter(func(cell: Vector2i) -> bool: return cells[cell]["kind"] == "path")
@@ -531,8 +536,7 @@ func _climb(hero: HeroState) -> void:
 			# On the mountain's side of the flag, away from the camp's name.
 			stands = [_mark(cell)[0] + (13 if cell.y == 0 else -13), _mark(cell)[1] + 9]
 			if _key_of("path") > 0:
-				for piece in _keycap(_mark(cell), _key_of("path")):
-					view.add_child(piece)
+				_keycap(_mark(cell), _key_of("path"))
 	view.add_child(Book.stamp("courier", stands))
 
 
@@ -592,7 +596,7 @@ func _choose(cell: Vector2i) -> void:
 func _ring(moves: bool) -> void:
 	Layout.clear(ring)
 	for step in range(1, 5):
-		var stroke := Book.stamp("chosen_%d" % step, _mark(selected))
+		var stroke := Book.stamp("%schosen_%d" % ["camp_" if cells[selected]["kind"] == "path" else "", step], _mark(selected))
 		stroke.visible = step == 4
 		ring.add_child(stroke)
 	# A camp's thread drops down the mountain to the middle of the card's top,
@@ -665,15 +669,18 @@ func _describe() -> void:
 	_set_footer()
 
 
-## The chosen one's own picture: its icon large on a wash of its bough's
-## colour (a path's, its signature's).
+## The chosen one's own picture, as it is once learned: its medallion in a
+## wreath of the class's leaves, on a wash of its bough's colour (a path's,
+## its signature's).
 func _picture(entry: Dictionary, path: bool) -> void:
 	var at: Array = _marks["camp_card" if path else "card"]["picture"]
-	card.add_child(Book.stamp("stain_%d" % (int(entry["tier"]) - 1 if path else int(entry["branch"])), at))
+	var bough := int(entry["tier"]) - 1 if path else int(entry["branch"])
+	card.add_child(Book.stamp("stain_%d" % bough, at))
+	card.add_child(Book.stamp("tree/%s/wreath" % GameState.hero.role_id, at))
+	card.add_child(Book.stamp("medallion_%s_%d" % ["known" if path or entry["kind"] == "active" else "passive", bough], at))
 	var icon := ItemIcons.skill(entry["signature"]["name"] if path else entry["name"])
 	if icon != null:
-		var tall := icon.get_height() * 3.0
-		card.add_child(Book.drawn(icon, Vector2(at[0] - tall / 2.0, at[1] - tall / 2.0), Book.PX * 3))
+		card.add_child(Book.drawn(icon, Vector2(at[0] + _marks["icon"][0], at[1] + _marks["icon"][1])))
 
 
 ## What a skill is and which bough it's on, by the skill that starts it.
@@ -747,6 +754,11 @@ func _numbers(entry: Dictionary) -> String:
 	return Text.t("%sx %s %s · %s") % [Text.decimal(float(skill["multiplier"])), Text.t(Skills.ABBR.get(skill["stat"], skill["stat"])), Text.t(verb), cost]
 
 
+## The line at the card's foot, between its two lower corners.
+func _foot_room() -> Rect2:
+	return Book.box(_marks["card"]["button"]).grow_individual(24, 0, 24, 0)
+
+
 ## The card's foot: E and what it does to the chosen one, or why not yet.
 func _foot(cell: Dictionary) -> void:
 	var entry: Dictionary = cell["entry"]
@@ -759,7 +771,7 @@ func _foot(cell: Dictionary) -> void:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 10)
-	var room := Book.box(_marks["card"]["button"])
+	var room := _foot_room()
 	row.position = room.position
 	row.custom_minimum_size = room.size
 	card.add_child(row)

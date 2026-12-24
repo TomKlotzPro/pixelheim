@@ -24198,7 +24198,7 @@ msgstr "%s, voie : %s"
 
 #: scripts/skills_screen.gd
 msgid "%sx %s %s · %s"
-msgstr "×%s %s en %s · %s"
+msgstr "×%s %s en %s · %s"
 
 #: scripts/skills_screen.gd
 msgid "Already learned."
@@ -24263,6 +24263,10 @@ msgstr "Cette voie n'est pas la vôtre pour l'instant."
 #: scripts/skills_screen.gd
 msgid "The climb goes on at level %d."
 msgstr "L'ascension reprend au niveau %d."
+
+#: scripts/skills_screen.gd
+msgid "The climb starts at level %d."
+msgstr "L'ascension commence au niveau %d."
 
 #: scripts/skills_screen.gd
 msgid "The tree is whole: spend them beyond it, in Stats."
