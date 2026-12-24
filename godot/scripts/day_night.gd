@@ -21,12 +21,15 @@ const SUNSET := 0.58
 ## fall south and east (RuinArt).
 const SHADOW_WAY := Vector2(0.94, 0.34)
 ## How far a shadow reaches for each pixel of what casts it, with the sun at
-## its height, and at most with the sun low.
+## its height, and at most with the sun low; and how much longer it grows as
+## the sun sinks (the sun's height to this power), so a golden morning's and
+## evening's lie long over the fields.
 const SHADOW_NOON := 0.35
 const SHADOW_LONGEST := 1.5
-## A shadow's strength is the sun's height to this power: full at noon,
-## fainter as the sun goes down.
-const SHADOW_FADE := 0.6
+const SHADOW_GROWS := 1.5
+## A shadow's strength is the sun's height to this power: full at noon, a
+## little fainter by the golden hours, gone with the sun.
+const SHADOW_FADE := 0.4
 
 
 ## Whether it's dark enough for lamps and windows (PIX-149): from dusk's end
@@ -112,5 +115,5 @@ static func sun(steps: float) -> Vector3:
 	if up <= 0.0 or up >= 1.0:
 		return Vector3.ZERO
 	var height := sin(PI * up)
-	var cast := SHADOW_WAY.normalized() * minf(SHADOW_NOON / height, SHADOW_LONGEST)
+	var cast := SHADOW_WAY.normalized() * minf(SHADOW_NOON / pow(height, SHADOW_GROWS), SHADOW_LONGEST)
 	return Vector3(cast.x, cast.y, pow(height, SHADOW_FADE))

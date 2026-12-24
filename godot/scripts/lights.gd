@@ -9,17 +9,20 @@ class_name Lights
 ## stay bright at night. Pure helpers; the LightRig does the per-frame work.
 
 const DAY := Color(1, 1, 1)
-## Gold at dawn, then a pale gold morning until about eight (PIX-526: six
-## o'clock looked like noon).
+## Gold at dawn, then a golden morning (PIX-526: six o'clock looked like
+## noon) that pales until half past nine, the sun a little brighter than
+## noon's on what it lights; and the same gold again from four, before the
+## evening's peach. Between them, a clear noon.
 const DAWN := Color(1.0, 0.86, 0.72)
-const MORNING := Color(1.0, 0.94, 0.8)
+const MORNING := Color(1.04, 0.94, 0.76)
+const GOLD := Color(1.06, 0.97, 0.82)
 ## The evening, two hours of it (PIX-526: dusk was one flat orange wash):
 ## peach at six, rose at seven, violet at eight; then a deep blue night the
 ## lights cut through.
 const PEACH := Color(1.0, 0.84, 0.68)
 const ROSE := Color(0.96, 0.7, 0.72)
 const VIOLET := Color(0.62, 0.52, 0.78)
-const NIGHT := Color(0.3, 0.34, 0.56)
+const NIGHT := Color(0.28, 0.345, 0.6)
 ## Under the mountain and in caves: a cold dark the torches warm.
 const UNDERGROUND := Color(0.36, 0.34, 0.46)
 ## The Night of Ash: the sky red with the burning village.
@@ -37,7 +40,7 @@ const INDOOR_NIGHT := Color(0.3, 0.26, 0.32)
 ## the world's light then]. The night's end stays at 0.86 and the dawn at
 ## 0.93, where the Night of Bells' dawn reads them (Bells.sky_at: 0.91).
 const DAY_LIGHT := [
-	[0.0, MORNING], [2.0 / 24.0, DAY], [11.0 / 24.0, DAY],
+	[0.0, MORNING], [2.0 / 24.0, GOLD], [3.5 / 24.0, DAY], [10.0 / 24.0, DAY], [11.0 / 24.0, GOLD],
 	[12.0 / 24.0, PEACH], [13.0 / 24.0, ROSE], [14.0 / 24.0, VIOLET], [15.25 / 24.0, NIGHT],
 	[0.86, NIGHT], [0.93, DAWN], [1.0, MORNING],
 ]
@@ -192,6 +195,11 @@ static func soft() -> Texture2D:
 ## it, in pixels: lower lights graze, and shape it further from them.
 const RELIEF := 1.0
 const RELIEF_HEIGHT := 40.0
+## A round light's reach rides in its height, this many pixels of it to one
+## of height (nothing the relief can show): the open land's shader draws its
+## rings by it (region_tint.gdshader, whose LIGHT_HEIGHT and LIGHT_PACK these
+## are).
+const REACH_PACK := 1024.0
 ## How strongly the lights rim what stands on its side facing them in the
 ## dark (PIX-531, the shaders' `light_rim`), and how dark it must be before
 ## any rim shows: none by day nor by a room's dim day (0.26 at noon, 0.32 at
@@ -207,7 +215,7 @@ const RIM_DUSK := 0.35
 static func make(at: Vector2, radius: float, color: Color, energy: float, flicker := false, shape: Texture2D = null) -> PointLight2D:
 	var light := PointLight2D.new()
 	light.texture = shape if shape != null else soft()
-	light.texture_scale = radius * 2.0 / TEXTURE_PX
+	reach(light, radius)
 	# Picked by eye, in the screen's colours: on the desktop app's linear
 	# canvas made linear (PIX-227, DesktopLook), the LightRig keeping it so.
 	light.set_meta("tint", color)
@@ -219,13 +227,17 @@ static func make(at: Vector2, radius: float, color: Color, energy: float, flicke
 	light.shadow_filter_smooth = NightShadows.SOFT
 	light.shadow_item_cull_mask = NightShadows.LAMP
 	light.position = at
-	# Over the art, for the relief (nothing while it's off).
-	light.height = RELIEF_HEIGHT
 	light.set_meta("energy", energy)
 	light.set_meta("flicker", flicker)
 	light.set_meta("phase", fmod(absf(at.x * 0.37 + at.y * 0.61), TAU))
 	light.add_to_group("lights")
 	return light
+
+
+## Has `light` reach `radius` pixels, standing over the art for the relief.
+static func reach(light: PointLight2D, radius: float) -> void:
+	light.texture_scale = radius * 2.0 / TEXTURE_PX
+	light.height = RELIEF_HEIGHT + (radius / REACH_PACK if light.texture == soft() else 0.0)
 
 
 ## A burning house's light (PIX-327): a pool of fire light that flickers as

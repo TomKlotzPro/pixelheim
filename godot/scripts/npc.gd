@@ -455,6 +455,9 @@ func _refresh_mark() -> void:
 		# Morvax with his question (PIX-253 step 10): the same.
 		if id == Homecoming.MORVAX and Homecoming.choice_due(GameState.progression, GameState.settlement):
 			kind = "letter"
+		# Bram with a word on coming along: his chapter is the main story's.
+		if id == String(Company.data()["npc"]) and (Company.asks(GameState.progression, GameState.settlement) or Company.leaving(GameState.progression)):
+			kind = "letter"
 		# Someone by the road with a question (PIX-625), till it's answered.
 		if data.has("wayside") and not GameState.world.wayside.has(data["wayside"]):
 			kind = "offer"
@@ -539,6 +542,10 @@ func _step_to(next: Vector2i) -> void:
 	_step_dir = "down" if step.y > 0 else ("up" if step.y < 0 else ("right" if step.x > 0 else "left"))
 	# Stepped on physics ticks, so the step is interpolated like any walk;
 	# the gait draws it (_physics_process).
+	# A step begun over another takes its place: left running, the first
+	# would carry them back once this one is done.
+	if _step != null:
+		_step.kill()
 	_step = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_step.tween_property(self, "position", _center(cell), STEP_SECONDS)
 

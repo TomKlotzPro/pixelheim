@@ -22,6 +22,11 @@ const AIRS := {
 }
 ## Every air; the first four are the ones the air's pass draws.
 const KINDS := ["ash", "frost", "mire", "coast", "woods"]
+## How far from its pools a marsh's fog lies over the fields round it, in
+## cells: the Reach's whole west is the marsh's region, and its fog and its
+## clouded sky lay over farmland a score of cells off, milky and without a
+## shadow.
+const FEN_REACH := 4
 const DRAWN := ["ash", "frost", "mire", "coast"]
 ## Each air's colour mood: a tint, its saturation and its contrast. The open
 ## land keeps Shade's colours.
@@ -88,10 +93,21 @@ const THUNDER_FAR_S := 4.5
 static func air_at(map: MapData, cell: Vector2i) -> String:
 	if map == null or not Lights.under_sky(map):
 		return ""
-	var air: String = AIRS.get(map.regions.get(cell, ""), "")
-	if air != "" and Lamps.clears(air, cell, Lamps.now(map.id)):
+	var region: String = map.regions.get(cell, "")
+	var air: String = AIRS.get(region, "")
+	if air != "" and (Lamps.clears(air, cell, Lamps.now(map.id)) or (region == Scatter.FEN_REGION and not _by_pools(map, cell))):
 		return ""
 	return air
+
+
+## Whether a marsh's pools lie within FEN_REACH of `cell` (every other cell
+## looked at: none is a cell across).
+static func _by_pools(map: MapData, cell: Vector2i) -> bool:
+	for y in range(-FEN_REACH, FEN_REACH + 1, 2):
+		for x in range(-FEN_REACH, FEN_REACH + 1, 2):
+			if map.tile_at(cell + Vector2i(x, y)) == "marsh":
+				return true
+	return false
 
 
 ## How hard it rains at `steps`, 0..1: a shower on some days, coming and

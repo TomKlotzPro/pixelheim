@@ -975,7 +975,7 @@ func _decor_chests() -> void:
 	chest_sprites = {}
 	for chest: Dictionary in Interactables.chests_on(data.id):
 		if chest.get("mark", "") == "oak":
-			_add_wood({"sheet": Woods.SHEET, "rect": Rect2(Woods.BIG[0] * TILE, Vector2(2 * TILE, 2 * TILE)), "foot": Vector2(TILE / 2.0, 1), "own": true, "tall": true}, Vector2i(int(chest["x"]), int(chest["y"])))
+			add_wood({"sheet": Woods.SHEET, "rect": Rect2(Woods.BIG[0] * TILE, Vector2(2 * TILE, 2 * TILE)), "foot": Vector2(TILE / 2.0, 1), "own": true, "tall": true}, Vector2i(int(chest["x"]), int(chest["y"])))
 	show_finds()
 
 
@@ -1063,7 +1063,7 @@ func _add_field_decor(cell: Vector2i) -> void:
 				Woods.whiten(pieces, ReachPlane.origin(data.id) + cell)
 			woods[cell] = pieces
 		for piece: Dictionary in woods[cell]:
-			_add_wood(piece, cell)
+			add_wood(piece, cell)
 	else:
 		_add_decor_sprite(PunyTerrain.SHEET, PunyTerrain.region(choice), cell, absi(hash(cell)))
 		(actors.get_child(-1) as CanvasItem).material = decor_sway if choice in Scatter.SWAYS else decor_still
@@ -1168,7 +1168,7 @@ func _decor_ridge(span: Vector3i) -> void:
 		else:
 			(woods_beside.get_or_add(map_id, {}) as Dictionary)[cell] = pieces
 		for piece: Dictionary in pieces:
-			_add_wood(piece, cell, "" if map_id == data.id else map_id)
+			add_wood(piece, cell, "" if map_id == data.id else map_id)
 
 
 ## The woods over the rest of the rock the forest crowns (KeptGround
@@ -1250,7 +1250,7 @@ func _decor_rims(cells: Array[Vector2i]) -> void:
 		else:
 			(woods_beside.get_or_add(map_id, {}) as Dictionary)[cell] = pieces
 		for piece: Dictionary in pieces:
-			_add_wood(piece, cell, "" if map_id == data.id else map_id, looked if ridge and looked != data.id else "", true)
+			add_wood(piece, cell, "" if map_id == data.id else map_id, looked if ridge and looked != data.id else "", true)
 
 
 ## Whether the crowns at `cell` are kept clear of trees: what stands on it
@@ -1405,7 +1405,7 @@ func _walled_in(cell: Vector2i, origin: Vector2i) -> bool:
 ## `shade_beside`: the map its shadow is cast for though it stands for this
 ## one, hidden while that map is drawn (the nearest of two standing the same
 ## trees on the ridge round them, _decor_rims: that map casts it then).
-func _add_wood(piece: Dictionary, cell: Vector2i, beside := "", shade_beside := "", rim := false) -> void:
+func add_wood(piece: Dictionary, cell: Vector2i, beside := "", shade_beside := "", rim := false) -> void:
 	var rect: Rect2 = piece["rect"]
 	var sprite := Sprite2D.new()
 	sprite.texture = _cut(piece["sheet"], rect)

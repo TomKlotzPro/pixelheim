@@ -106,6 +106,9 @@ static func plan(grid: Dictionary, town: MapData, ruins: Array = []) -> Dictiona
 				var growth := Scatter.choice(ground, cell)
 				if growth >= 0:
 					out["growth"][cell] = growth
+				elif ground[cell] == "forest":
+					# A glade of its woods: grass, no canopy's shade on it.
+					ground[cell] = "grass"
 	# What still lies burnt: ash, charred logs and stumps where it stood.
 	for ruin: Rect2i in ruins:
 		var shrunk := _shrink(ruin, room, cols, rows)

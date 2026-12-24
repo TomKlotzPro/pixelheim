@@ -1,0 +1,7 @@
+# The companion's report fields: `field | says`, as the core's
+# (scripts/harness_report.txt), which they join after its head, by name;
+# each field's function is `field_<name>(report)` in feature.gd, in the
+# same order.
+bramsays | the line Bram is saying, by its id in companion.json
+companion | Bram's chapter: with:up:100%:1.4 while he walks beside the hero (up or down, his health, how many cells off), else what the story has of him: asks, with (at his wall in Pixelheim), alone, home
+helped | while Bram walks with the hero and one of them has struck: his share of what the two took off foes, his falls, the hands given and the blows together: 24%:falls1,hands0,together3

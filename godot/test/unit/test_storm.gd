@@ -271,7 +271,8 @@ func test_nothing_wets_where_no_rain_falls() -> void:
 	var dry := 0
 	var wet := 0
 	for cell: Vector2i in reach.grid:
-		var air: String = Weather.AIRS.get(reach.regions.get(cell, ""), "")
+		var region: String = reach.regions.get(cell, "")
+		var air: String = "" if region == Scatter.FEN_REGION else Weather.AIRS.get(region, "")
 		if air in Weather.DRY_AIRS or reach.grid[cell] in ["ash", "snow", "water"]:
 			assert_eq(mask.get_pixelv(cell), Color(0, 0, 0), "%s in %s at %s: no veil, no puddle" % [reach.grid[cell], air, cell])
 			dry += 1

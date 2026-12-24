@@ -177,6 +177,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	water.set_shader_parameter("water_life", true)
 	# And the open ground has its patches, drifts, murk and puddles (PIX-305).
 	water.set_shader_parameter("ground_life", true)
+	view.kept.grow_meadow(water)
 	water.set_shader_parameter("water_map", view.kept.water_map)
 	view.ground_tint.set_shader_parameter("water_map", view.kept.water_map)
 	view.ground_layer.material = water
@@ -220,12 +221,14 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.wear_layer.material = view.ground_tint
 	root.add_child(view.wear_layer)
 	view.verge_layer = MapView.tile_layer_of(RoadWear.tileset())
-	view.verge_layer.material = view.ground_tint
+	var growing := _toning(view)
+	view.kept.grow_meadow(growing, false)
+	view.verge_layer.material = growing
 	root.add_child(view.verge_layer)
 	# The open ground's small things (PIX-305), toned with the region, over
 	# the grass at the roads' edges.
 	view.detail_layer = MapView.tile_layer_of(GroundDetail.tileset())
-	view.detail_layer.material = view.ground_tint
+	view.detail_layer.material = growing
 	view.detail_layer.light_mask |= Lights.FLOOR
 	root.add_child(view.detail_layer)
 	# The Ash's cinders on a layer of their own, glowing (PIX-308).
@@ -245,6 +248,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# Their tops scorched where the rock burns (PIX-308).
 	var rims := _toning(view)
 	rims.set_shader_parameter("scorch_life", true)
+	view.kept.grow_meadow(rims)
 	view.rim_layer.material = rims
 	view.rim_layer.light_mask |= Lights.FLOOR
 	root.add_child(view.rim_layer)
