@@ -193,6 +193,15 @@ var knock_left := 0.0
 ## Turned on the hero from flight, cornered or struck (PIX-251): it fights
 ## where it stands, so the leash to its home lets go until the fight is over.
 var at_bay := false
+## Called by a watch bell (fall_in): where that bell hangs, its place by it,
+## how much longer it stands to attention, and until when no other calls it.
+var bell_at := Vector2.ZERO
+var falls_in_at := Vector2.ZERO
+var attention_left := 0.0
+var deaf_until := -100.0
+## The way a guard at its post looks, standing there like one at its meal
+## (`feeding`; a spawn's `post`), or "" for any other foe.
+var post := ""
 ## At bay because it was cornered, not struck (PIX-597): it runs again once
 ## the hero backs off (_runs_again).
 var cornered := false
@@ -408,6 +417,8 @@ func _physics_process(delta: float) -> void:
 				_chase(aim, delta)
 		EnemyState.CAST, EnemyState.PILE:
 			velocity = Vector2.ZERO
+		EnemyState.ATTENTION:
+			_stand_to_attention(delta)
 		EnemyState.HOMEWARD:
 			var back := home - global_position
 			velocity = _heading(back, delta) * HOMEWARD_SPEED
@@ -650,6 +661,33 @@ func held_to_fight() -> bool:
 ## A wolf before a hero in Greymaw's Hood (PIX-621): it doesn't run.
 func _stands_for_the_hood() -> bool:
 	return String(fighter["id"]).ends_with("wolf") and bool(HeroRules.passives(GameState.hero, GameState.pack)["wolvesStand"])
+
+
+## Called by the watch bell at `bell` (WatchBells): what it was telling is
+## let go, and it stands to attention, facing the bell, `seconds` in all. At
+## peace it marches to `place` by the bell for it, deaf to the hero till they
+## strike it, then goes home; in a fight it freezes where it is, struck or
+## not, and fights on after.
+func fall_in(bell: Vector2, place: Vector2, seconds: float) -> void:
+	_wake()
+	_interrupt()
+	if not enter(EnemyState.ATTENTION):
+		return
+	bell_at = bell
+	falls_in_at = global_position if hunting else place
+	attention_left = seconds
+	_fresh_hunt()
+	drawing.called(1.0)
+
+
+func _stand_to_attention(delta: float) -> void:
+	attention_left -= delta
+	var to_place := falls_in_at - global_position
+	velocity = _heading(to_place, delta) * CHASE_SPEED if to_place.length() > 3.0 else Vector2.ZERO
+	if velocity == Vector2.ZERO:
+		facing = Gait.dir_of(bell_at - global_position)
+	if attention_left <= 0.0:
+		enter(EnemyState.CHASE if hunting else EnemyState.HOMEWARD)
 
 
 ## At the hero, or its place in the ring round them, by its way round what
@@ -968,6 +1006,8 @@ func enter(to: int) -> bool:
 			# Up from its bones: its body and its bar back, at the health it has.
 			sprite.visible = true
 			drawing.show_health(true)
+		EnemyState.ATTENTION:
+			drawing.called(0.0)
 		EnemyState.FLEE:
 			# Struck as it ran, or done running: it stands and fights where it
 			# is (PIX-251), the fright's cue and its start back cut short.
@@ -987,6 +1027,8 @@ func enter(to: int) -> bool:
 			woken = false
 			out_for = 0.0
 			_fresh_hunt()
+			if post != "":
+				facing = post
 		EnemyState.ALERT:
 			_alerted()
 		EnemyState.CAST:
@@ -1400,7 +1442,8 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	# through its cleave, whose blow the bite's grace then took, so a hero
 	# swinging nonstop never met an elite's move); a stun breaks it
 	# (_interrupt).
-	if not dying and not EnemyState.fighting(state) and state != EnemyState.PILE:
+	# One a bell froze in its fight stays so (fall_in).
+	if not dying and not EnemyState.fighting(state) and state != EnemyState.PILE and not (state == EnemyState.ATTENTION and hunting):
 		enter(EnemyState.CHASE)
 		if not hunting:
 			hunting = true
