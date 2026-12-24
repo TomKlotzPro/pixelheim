@@ -15,7 +15,7 @@ extends RefCounted
 ## feature's own `field_<name>(report)`, a step its flags name its own
 ## `step_<name>(h)`, given the harness (harness.gd). Its clock, its prompt
 ## and E are hooks the core calls for every feature in their order
-## (`every_second`, `prompt_at`, `interact`; PIX-369): Lantern Night and the
+## (`every_second`, `prompt_at`, `interact`; PIX-369, `struck`): Lantern Night and the
 ## lookout each took a direct call in a shared file before.
 
 ## Its folder, where its rows lie (Features.all sets it).
@@ -58,3 +58,10 @@ func prompt_at(_world: World, _cell: Vector2i) -> Variant:
 ## the lookout's spyglass took E over a villager standing by).
 func interact(_world: World, _cell: Vector2i) -> bool:
 	return false
+
+
+## The hero's blow, shot or spell going off (player.gd's _strikes):
+## `finds.call(at, radius)` says whether it reaches what stands there, as it
+## would a foe.
+func struck(_world: World, _finds: Callable) -> void:
+	pass

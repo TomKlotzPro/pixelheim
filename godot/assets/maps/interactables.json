@@ -221,6 +221,18 @@
       }
     },
     {
+      "id": "cellars_muster",
+      "mapId": "cellars",
+      "x": 6,
+      "y": 4,
+      "look": "chest",
+      "loot": {
+        "kind": "gear",
+        "itemId": "rolfs_nightcap"
+      },
+      "said": "A made bed, a nightcap and a note: \"Rolf. Dawn watch. Do wake me.\" Nobody had."
+    },
+    {
       "id": "icecave_strongbox",
       "mapId": "icecave",
       "x": 41,

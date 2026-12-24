@@ -5,7 +5,10 @@
 # north-east, where the Hollow Captain kept his watch, holds the stair down
 # (s) to the garrison's crypt, and the captain waits two floors down
 # (assets/data/depths.json). The stair leads back up into the keep's
-# guardroom (PIX-256).
+# guardroom (PIX-256). The watch's bells hang through it (B, features/
+# watch_bells): one by the stair landing with a guard in the way past, one in
+# the armoury's fight, and three round the old cells, whose middle one opens
+# to the roll call read off its wall (assets/data/depths.json's `roll`).
 id cellars
 style cave
 spawn 4 27
@@ -17,12 +20,13 @@ key b barrel -
 key k crate -
 key c cave cellars
 key s stairwell -
+key B bell -
 map
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXLXXXLXXXXX
 XXXXXXXLXXXXXXXXLXXXXXXXLXXXXXXXXXX.....s.....XX
 XX...X..X...XX.................XXXX...........XX
-XX...X..X...XX.................XXXX..X.....X..XX
+XX.B.X..X...XX.................XXXX..X.....X..XX
 XX...X..X...XX.................XXXX...........XX
 XX...X..X...XX....X...X...X....XXXX...........XX
 XX...X..X...XX................................XX
@@ -31,7 +35,7 @@ XX..........XX.................XXXX...........XX
 XX..........XX....X...X...X....XXXX..X.....X..XX
 XX.............................XXXX...........XX
 XX.............................XXXX...........XX
-XX..........XX.................XXXX...........XX
+XXB........BXX.................XXXX...........XX
 XX..........XXXXXX..XXXXXXXXXXXXXXX...........XX
 XXXX..XXXXXXXXXXXX..XXXXXXXXXXXXXXXXXXXX..XXXXXX
 XXXX..XXXXXXXXXXXX..XXXXXXXXXXXXXXXXXXXX..XXXXXX
@@ -41,8 +45,8 @@ XXXX..XXXXXXXXXXXX..XXXXXXXXXXXXXXXXXXXX..XXXXXX
 XXXX..XXXXXXXXXXLX..XLXXXXXXXXXXXXXXXXLX..XLXXXX
 XXXX..XXXXXXXXbk........XXXXXXXXXXXXb.........XX
 XXXX..LXXXXXXX..........XXXXXXXXXXXX..........XX
-XX........XXXX..........XXXXXXXXXXXX..........XX
-XX........XXXX..........XXXXXXXXXXXX..........XX
+XX........XXXX..........XXXXXXXXXXXX..B.......XX
+XX......B.XXXX..........XXXXXXXXXXXX..........XX
 XX........XXXX..........XXXXXXXXXXXX..........XX
 XX............................................XX
 XX............................................XX

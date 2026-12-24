@@ -1,0 +1,8 @@
+# The Greyhold cellars' watch bells (features/watch_bells): their flows, as in
+# tools/flows.txt.
+# By the stair landing, alone and safe: the guard posted in the way out leaves
+# it for the bell, facing it, and the hero walks past; let be, it goes back.
+bell-calls | --map cellars --at 7,24 --walk r --keys e --wait 3 | map=cellars watch=5 rung 1 fell in 1 now 1 roll 0/3 barred | dungeon
+bell-past | --map cellars --at 7,24 --walk r --keys e --wait 2 --then-walk d,d,d,r,r,r,r,r,r,r | map=cellars cell=\(1[45], 27\) watch=5 rung 1 fell in 1 now 1 .* | dungeon
+bell-back | --map cellars --at 7,24 --walk r --keys e --wait 13 | map=cellars watch=5 rung 1 fell in 1 now 0 .* | dungeon
+bell-humming | --map cellars --at 7,24 --walk r --keys e,e --wait 1 | map=cellars watch=5 rung 1 fell in 1 .* | dungeon

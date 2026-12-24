@@ -212,7 +212,8 @@
     "nobodys_cloak": "free/armours.png@8,17",
     "thursday_billhook": "free/iron-weapons.png@10,13",
     "bone_dry_boots": "survival-rpg-icons/Armour/Leather-Boots-03.png",
-    "skaters_ring": "jewelry-rpg-icons/Rings/Ring-42.png"
+    "skaters_ring": "jewelry-rpg-icons/Rings/Ring-42.png",
+    "rolfs_nightcap": "survival-rpg-icons/Armour/Leather-Cap-07.png"
   },
   "ailments": {
     "poison": "puny-skills/Indicators/Symbol Indicator/Poisoned-Indicator.png",

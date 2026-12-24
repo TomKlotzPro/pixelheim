@@ -184,8 +184,9 @@ static func forged(map_id: String) -> int:
 
 
 ## What `map_id`'s dungeon gives the player to play with (depths.json's
-## `idea`: its `kind`, "ice" or "tide", and its numbers), {} where there is
-## none. Where it lies is the map's own: its `glaze`, `ford` and `raft` cells.
+## `idea`: its `kind`, "ice", "tide" or "bells", and its numbers), {} where
+## there is none. Where it lies is the map's own: its `glaze`, `ford`, `raft`
+## and `bell` cells.
 static func idea(map_id: String) -> Dictionary:
 	return dungeon(String(floor_of(map_id).get("dungeon", ""))).get("idea", {})
 
@@ -337,6 +338,9 @@ static func dress(map: MapData) -> MapData:
 			for x in range(int(cut["x"]), int(cut["x"]) + int(cut["w"])):
 				if map.grid.get(Vector2i(x, y), "") == "floor":
 					map.grid[Vector2i(x, y)] = "ford"
+	# What is pinned to its walls to be read (the cellars' duty roster).
+	for pinned: Dictionary in entry.get("notes", []):
+		map.notes[_cell(pinned)] = String(pinned["note"])
 	var ways := stairs(map.id)
 	for way: String in ways:
 		var other := beside(map.id, -1 if way == "up" else 1)

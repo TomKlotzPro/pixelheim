@@ -667,8 +667,9 @@ func _stands_for_the_hood() -> bool:
 ## let go, and it stands to attention, facing the bell, `seconds` in all. At
 ## peace it marches to `place` by the bell for it, deaf to the hero till they
 ## strike it, then goes home; in a fight it freezes where it is, struck or
-## not, and fights on after.
-func fall_in(bell: Vector2, place: Vector2, seconds: float) -> void:
+## not, and fights on after. No bell calls it again for `rests` seconds.
+func fall_in(bell: Vector2, place: Vector2, seconds: float, rests: float) -> void:
+	deaf_until = GameClock.played() + rests
 	_wake()
 	_interrupt()
 	if not enter(EnemyState.ATTENTION):
@@ -678,6 +679,12 @@ func fall_in(bell: Vector2, place: Vector2, seconds: float) -> void:
 	attention_left = seconds
 	_fresh_hunt()
 	drawing.called(1.0)
+
+
+## Whether a watch bell would call it now, by the bells' `numbers`: one of the
+## watch, up and about, that has answered none lately.
+func hears_bells(numbers: Dictionary) -> bool:
+	return WatchBells.of_the_watch(numbers, fighter) and not (dying or faded or stood_down or state == EnemyState.PILE) and GameClock.played() >= deaf_until
 
 
 func _stand_to_attention(delta: float) -> void:

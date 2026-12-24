@@ -559,6 +559,11 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 		var guest := Choices.guest(spawn, GameState.progression) if i == 0 else {}
 		if not guest.is_empty():
 			enemy.fighter.merge({"name": guest["name"], "carries": guest["carries"]}, true)
+		# One posted keeps to its spot, facing the way it guards.
+		if spawn.has("post"):
+			enemy.feeding = true
+			enemy.post = spawn["post"]
+			enemy.facing = spawn["post"]
 		if asleep:
 			enemy.set_asleep(true)
 	pack_alive[spawn["id"]] = cells.size()

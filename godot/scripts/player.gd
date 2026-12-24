@@ -1049,6 +1049,7 @@ func _unleash(skill: Dictionary, targets: Array) -> void:
 	if not glow and light != "":
 		color = Color(light)
 	world.fx.skills.impacts_held = true
+	_strikes(Reach.targets.bind(skill))
 	var dealt := 0
 	# A strike that lands carries the counter-blow a last-instant roll readied.
 	var counter := not targets.is_empty() and GameClock.played() < counter_until
@@ -1300,8 +1301,21 @@ func _on_frame_changed() -> void:
 				sprite.pause()
 			else:
 				_loose()
-		if sprite.frame == strike[0] and art["attack"] != "bow" and not _loosed:
-			_slash()
+		if sprite.frame == strike[0]:
+			_strikes(Reach.struck.bind(Reach.swing(art["attack"])))
+			if art["attack"] != "bow" and not _loosed:
+				_slash()
+
+
+## What a feature hung up may be struck too, as a foe there would be
+## (Feature.struck: the cellars' watch bells): `reaches` is the blow's rule,
+## Reach.struck or Reach.targets, its reach bound.
+func _strikes(reaches: Callable) -> void:
+	var foes := living_foes()
+	var finds := func(at: Vector2, radius: float) -> bool:
+		return foes.size() in reaches.call(global_position, facing, _spots(foes) + ([at] as Array[Vector2]), _radii(foes) + ([radius] as Array[float]))
+	for feature in Features.all():
+		feature.struck(world, finds)
 
 
 ## The Tin Lantern in hand (PIX-530) where this frame holds it

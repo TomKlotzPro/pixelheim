@@ -767,9 +767,9 @@ func called(strength: float) -> void:
 		foe.add_child(bell_mark)
 	bell_mark.visible = strength > 0.0
 	bell_mark.modulate.a = strength
+	if strength >= 1.0 and mark != null:
+		mark.visible = false
 	if bell_mark.visible:
-		if mark != null:
-			mark.visible = false
 		_place_mark(bell_mark)
 
 

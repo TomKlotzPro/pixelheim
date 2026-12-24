@@ -2441,6 +2441,17 @@
         "dexterity": 1
       },
       "quirk": "quick_roll"
+    },
+    "rolfs_nightcap": {
+      "name": "Rolf's Nightcap",
+      "category": "apparel",
+      "sprite": "hood",
+      "weight": 1,
+      "value": 230,
+      "description": "Greyhold's dawn watch, never late because never up. Nothing ever moved the man under it.",
+      "armor": 3,
+      "slot": "head",
+      "quirk": "steadfast"
     }
   },
   "roles": {
