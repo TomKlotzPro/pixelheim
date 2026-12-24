@@ -934,7 +934,7 @@ place-holds-hint | --map seacave_grotto --at 23,12 hints fight kill --foe tideca
 # Forest » opened a step before Old Greymaw rose, and his name showed
 # through it): the step into the forest names it, the fireball wakes him,
 # and no card stands over the fight.
-card-fight | --role mage --level 20 --map overworld --at 70,40 fight --foe greymaw --foe-distance 3 --walk r --keys 1 --wait 1 --lang en | map=overworld boss=greymaw:chase:.* card= | travel combat
+card-fight | --role mage --level 20 --map overworld --at 70,40 fight --foe greymaw --foe-distance 3 --walk r --keys 1 --wait 1 --lang en | map=overworld boss=greymaw:c[a-z]+:.* card= | travel combat
 floor-name-arrow | --map saltmere --at 6,24 --walk u fades --wait 0.6 --zoom play | map=seacave toast=1 box, 1 line, fits hudclash=none | dungeon travel
 # The arrow keeps off the hero at the Blackiron Shafts' and the Ice Cave's
 # first steps too (PIX-464: hudclash counts it within ARROW_CLEAR).
@@ -1170,7 +1170,7 @@ gatehome | --map town --hunted hollow_captain reveal | open=reveal_screen home=u
 # stair a way out opens where he lay down, by it the stair alone, and
 # straight up by either (PIX-292).
 captain-bar | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --wait 5 | map=cellars_hall open=none stood=1 bossbar=none shortcut=open wayout=\(30, 3\);\(29, 8\) | dungeon combat story
-captain-out | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.35 --keys e,e,e,e --then-walk r --wait 0.4 | map=cellars cell=\([45], 2[67]\) bossbar=none | dungeon travel combat
+captain-out | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --then-walk r --wait 0.4 | map=cellars cell=\([45], 2[67]\) bossbar=none | dungeon travel combat
 captain-near | --map cellars_hall --at 30,6 fight kill --foe hollow_captain --foe-left 0.35 --keys e,e,e,e --wait 0.5 | map=cellars_hall stood=1 wayout=\(30, 3\) | dungeon combat
 captain-door | --map cellars_hall --at 30,6 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --then-walk u,u,u --wait 0.4 | map=cellars cell=\(4, 2[67]\) | dungeon travel combat
 # The Frostgate pass (PIX-169).
