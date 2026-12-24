@@ -1806,6 +1806,15 @@
       "quest": true,
       "description": "A scrap of Greyhold's duty roster in Captain Hale's hand: the day's word, underlined twice."
     },
+    "biscuit_tin": {
+      "name": "Brann's Biscuit Tin",
+      "category": "misc",
+      "sprite": "chest",
+      "weight": 1,
+      "value": 0,
+      "quest": true,
+      "description": "Empty, washed and dried. There's a note in it, in very careful letters."
+    },
     "lighthouse_lens": {
       "name": "Lighthouse Lens",
       "category": "misc",

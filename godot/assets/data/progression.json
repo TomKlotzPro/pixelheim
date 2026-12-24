@@ -1272,22 +1272,23 @@
       "id": "brann_goblin",
       "giver": "mines_brann",
       "name": "Help Wanted",
-      "brief": "Goblin diggers keep raiding Brann's stores. He wants three of them seen off.",
+      "brief": "Goblin diggers raid Brann's stores by night. This time they took the biscuit tin.",
       "objective": {
-        "kind": "kill",
-        "monsterId": "goblin_digger",
-        "count": 3,
-        "label": "Goblin diggers seen off"
+        "kind": "deliver",
+        "itemId": "biscuit_tin",
+        "count": 1,
+        "label": "Biscuit tin brought back"
       },
       "reward": {
         "gold": 80,
         "xp": 15
       },
-      "accepted": "Three goblin diggers up on the slopes raid my stores by night. They take the biscuits. Nobody takes the biscuits.",
-      "completed": "The stores are safe. Thank you.",
+      "where": "In the goblin diggers' camp, on the valley's north-west slope.",
+      "accepted": "Goblin diggers, camped up on the north-west slope. They took my biscuit tin. Nobody takes the biscuits. I want it back.",
+      "completed": "They WASHED it? ...Thank you.",
       "choice": {
         "prompt": [
-          "The stores are safe. Except one goblin's still here. He's sat on my crates, holding a sign.",
+          "They WASHED it? ...And one of them's followed you home. He's sat on my crates, holding a sign.",
           "It says WANT JOB. DIG GOOD. He's spelled both right. Do I hire him?"
         ],
         "options": [

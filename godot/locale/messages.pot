@@ -589,6 +589,10 @@ msgid "Bram's Milk Pail"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Brann's Biscuit Tin"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Brann's Lunch"
 msgstr ""
 
@@ -770,6 +774,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Emberwood Staff"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Empty, washed and dried. There's a note in it, in very careful letters."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -17341,6 +17349,10 @@ msgid "Big, green, smells of moss, wearing my lute as an earring. Bring it back 
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Biscuit tin brought back"
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Black Iron for the Forge"
 msgstr ""
 
@@ -17953,11 +17965,11 @@ msgid "Goblin diggers driven off"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Goblin diggers keep raiding Brann's stores. He wants three of them seen off."
+msgid "Goblin diggers raid Brann's stores by night. This time they took the biscuit tin."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Goblin diggers seen off"
+msgid "Goblin diggers, camped up on the north-west slope. They took my biscuit tin. Nobody takes the biscuits. I want it back."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18234,6 +18246,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "In a jar in the Mirefen's north-west reeds."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "In the goblin diggers' camp, on the valley's north-west slope."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19465,14 +19481,6 @@ msgid "The stair in Liane's floor goes down into the old ice cave, three floors 
 msgstr ""
 
 #: assets/data/progression.json
-msgid "The stores are safe. Except one goblin's still here. He's sat on my crates, holding a sign."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "The stores are safe. Thank you."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "The stores thank you. So does my nose. Here - you've earned it."
 msgstr ""
 
@@ -19533,6 +19541,14 @@ msgid "These will do nicely. One more thing, and I can do more for you than patc
 msgstr ""
 
 #: assets/data/progression.json
+msgid "They WASHED it? ...And one of them's followed you home. He's sat on my crates, holding a sign."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "They WASHED it? ...Thank you."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "They clap loudest at the bit where you trip. I've put it in twice."
 msgstr ""
 
@@ -19570,10 +19586,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Three fresh fish, please! Ola fishes off the jetty in Saltmere: down the cliffs, south of the marsh. Mind the crabs."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Three goblin diggers up on the slopes raid my stores by night. They take the biscuits. Nobody takes the biscuits."
 msgstr ""
 
 #: assets/data/progression.json
@@ -21458,6 +21470,10 @@ msgstr ""
 
 #: assets/maps/interactables.json
 msgid "Behind the Tidecaller's rock, a smuggler's strongbox, and in it a duellist's ring nobody came back for."
+msgstr ""
+
+#: assets/maps/interactables.json
+msgid "Brann's tin, empty, washed and set out to dry. There's a note in it, in very careful letters: THANK YOU. VERY GOOD. MORE?"
 msgstr ""
 
 #: assets/maps/interactables.json

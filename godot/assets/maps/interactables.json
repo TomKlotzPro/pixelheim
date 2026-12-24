@@ -362,6 +362,20 @@
       "said": "In Hale's chest, under the duty rosters: the last watchword, underlined twice. It reads \"Mabel's pies\"."
     },
     {
+      "id": "slope_tin",
+      "quest": "brann_goblin",
+      "mapId": "blackiron",
+      "x": 7,
+      "y": 8,
+      "look": "glint",
+      "loot": {
+        "kind": "item",
+        "itemId": "biscuit_tin",
+        "qty": 1
+      },
+      "said": "Brann's tin, empty, washed and set out to dry. There's a note in it, in very careful letters: THANK YOU. VERY GOOD. MORE?"
+    },
+    {
       "id": "creek_lens",
       "quest": "brin_lens",
       "mapId": "seacave",

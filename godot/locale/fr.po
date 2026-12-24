@@ -589,6 +589,10 @@ msgid "Bram's Milk Pail"
 msgstr "Seau à lait de Bram"
 
 #: assets/data/catalog.json
+msgid "Brann's Biscuit Tin"
+msgstr "Boîte à biscuits de Brann"
+
+#: assets/data/catalog.json
 msgid "Brann's Lunch"
 msgstr "Déjeuner de Brann"
 
@@ -771,6 +775,10 @@ msgstr "Bâton cœur-de-braise"
 #: assets/data/catalog.json
 msgid "Emberwood Staff"
 msgstr "Bâton de bois de braise"
+
+#: assets/data/catalog.json
+msgid "Empty, washed and dried. There's a note in it, in very careful letters."
+msgstr "Vide, lavée, séchée. Il y a un mot dedans, d'une écriture très appliquée."
 
 #: assets/data/catalog.json
 msgid "Enchanted Robe"
@@ -17341,6 +17349,10 @@ msgid "Big, green, smells of moss, wearing my lute as an earring. Bring it back 
 msgstr "Grand, vert, ça sent la mousse, et ça porte mon luth en guise de boucle d'oreille. Rapportez-le-moi et je ferai de vous une légende."
 
 #: assets/data/progression.json
+msgid "Biscuit tin brought back"
+msgstr "Boîte à biscuits rapportée"
+
+#: assets/data/progression.json
 msgid "Black Iron for the Forge"
 msgstr "Du fer noir pour la forge"
 
@@ -17953,12 +17965,12 @@ msgid "Goblin diggers driven off"
 msgstr "Gobelins terrassiers chassés"
 
 #: assets/data/progression.json
-msgid "Goblin diggers keep raiding Brann's stores. He wants three of them seen off."
-msgstr "Des gobelins terrassiers pillent sans cesse les réserves de Brann. Il veut qu'on en chasse trois."
+msgid "Goblin diggers raid Brann's stores by night. This time they took the biscuit tin."
+msgstr "Des gobelins terrassiers pillent les réserves de Brann la nuit. Cette fois, ils ont pris la boîte à biscuits."
 
 #: assets/data/progression.json
-msgid "Goblin diggers seen off"
-msgstr "Gobelins terrassiers chassés"
+msgid "Goblin diggers, camped up on the north-west slope. They took my biscuit tin. Nobody takes the biscuits. I want it back."
+msgstr "Des gobelins terrassiers, installés sur la pente nord-ouest. Ils ont pris ma boîte à biscuits. Personne ne touche aux biscuits. Je veux ma boîte."
 
 #: assets/data/progression.json
 msgid "Goblins hold the upper shafts, and a crew is trapped behind them."
@@ -18235,6 +18247,10 @@ msgstr "Dans la salle du capitaine Hale, au donjon."
 #: assets/data/progression.json
 msgid "In a jar in the Mirefen's north-west reeds."
 msgstr "Dans un bocal, dans les roseaux au nord-ouest des Marais de Fange."
+
+#: assets/data/progression.json
+msgid "In the goblin diggers' camp, on the valley's north-west slope."
+msgstr "Dans le camp des gobelins terrassiers, sur la pente nord-ouest de la vallée."
 
 #: assets/data/progression.json
 msgid "In the hollow of an old oak, at the forest's edge east of the gate."
@@ -19465,14 +19481,6 @@ msgid "The stair in Liane's floor goes down into the old ice cave, three floors 
 msgstr "L'escalier dans le plancher de Liane descend dans l'ancienne grotte de glace, trois étages de profondeur. Tout au fond, dans la salle de verre, quelque chose de blanc s'est enroulé sur sa lanterne."
 
 #: assets/data/progression.json
-msgid "The stores are safe. Except one goblin's still here. He's sat on my crates, holding a sign."
-msgstr "Les réserves sont sauves. Sauf qu'un gobelin est toujours là. Assis sur mes caisses, avec une pancarte."
-
-#: assets/data/progression.json
-msgid "The stores are safe. Thank you."
-msgstr "Les réserves sont sauves. Merci."
-
-#: assets/data/progression.json
 msgid "The stores thank you. So does my nose. Here - you've earned it."
 msgstr "Les réserves vous remercient. Mon nez aussi. Tenez, vous l'avez bien mérité."
 
@@ -19533,6 +19541,14 @@ msgid "These will do nicely. One more thing, and I can do more for you than patc
 msgstr "Elles feront très bien l'affaire. Encore une chose, et je pourrai faire plus pour vous que vous rafistoler."
 
 #: assets/data/progression.json
+msgid "They WASHED it? ...And one of them's followed you home. He's sat on my crates, holding a sign."
+msgstr "Ils l'ont LAVÉE ? …Et il y en a un qui est rentré avec vous. Assis sur mes caisses, avec une pancarte."
+
+#: assets/data/progression.json
+msgid "They WASHED it? ...Thank you."
+msgstr "Ils l'ont LAVÉE ? …Merci."
+
+#: assets/data/progression.json
 msgid "They clap loudest at the bit where you trip. I've put it in twice."
 msgstr "C'est quand vous trébuchez qu'on applaudit le plus. Je l'ai mis deux fois."
 
@@ -19571,10 +19587,6 @@ msgstr "Trois étages plus bas, passé la halle des wagonnets et la galerie oues
 #: assets/data/progression.json
 msgid "Three fresh fish, please! Ola fishes off the jetty in Saltmere: down the cliffs, south of the marsh. Mind the crabs."
 msgstr "Trois poissons frais, s'il te plaît ! Ola pêche sur la jetée de Saltmere : en bas des falaises, au sud du marais. Attention aux crabes."
-
-#: assets/data/progression.json
-msgid "Three goblin diggers up on the slopes raid my stores by night. They take the biscuits. Nobody takes the biscuits."
-msgstr "Trois gobelins terrassiers, là-haut sur les pentes, pillent mes réserves la nuit. Ils prennent les biscuits. Personne ne prend les biscuits."
 
 #: assets/data/progression.json
 msgid "Three lumps of ore and a pelt for the lining. Forge me a Blackiron helm and the seam's yours to work."
@@ -21459,6 +21471,10 @@ msgstr "POTIONS"
 #: assets/maps/interactables.json
 msgid "Behind the Tidecaller's rock, a smuggler's strongbox, and in it a duellist's ring nobody came back for."
 msgstr "Derrière le rocher de l'Appelle-Marée, le coffre d'un contrebandier, et dedans l'anneau d'un duelliste que personne n'est venu reprendre."
+
+#: assets/maps/interactables.json
+msgid "Brann's tin, empty, washed and set out to dry. There's a note in it, in very careful letters: THANK YOU. VERY GOOD. MORE?"
+msgstr "La boîte de Brann, vide, lavée, mise à sécher. Dedans, un mot d'une écriture très appliquée : MERCI. TRÈS BON. ENCORE ?"
 
 #: assets/maps/interactables.json
 msgid "FOR SALE"
