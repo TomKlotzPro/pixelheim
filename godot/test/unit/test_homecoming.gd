@@ -191,3 +191,49 @@ func test_morvax_has_a_face_of_his_own_beside_maren() -> void:
 	var morvax: Dictionary = Npcs.by_id(Homecoming.MORVAX, [])
 	var maren: Dictionary = Npcs.by_id("elder", [])
 	assert_ne(PunyArt.look_of(PunyArt.villager(morvax["sprite"])), PunyArt.look_of(PunyArt.villager(maren["sprite"])))
+
+
+# ---- After the credits ----------------------------------------------------------
+
+func _next_line() -> String:
+	return Bearing.line(Bearing.active(state.progression, state.settlement, state.pack.items, {}, state.post))
+
+
+## The Next line once the story is told: one open thing at a time, and
+## nothing before there is one.
+func test_the_next_line_after_the_credits() -> void:
+	state.mark_seen(Story.ending_scene(Homecoming.HOME))
+	assert_eq(MainQuest.next_step(state.progression, state.settlement), {})
+	assert_false(Vault.door_open(state.progression, state.settlement))
+	assert_eq(_next_line(), "", "nothing open: nothing said")
+	_after_the_night()
+	state.mark_seen(Story.ending_scene(Homecoming.HOME))
+	state.progression.quests["slime_trouble"] = {"progress": 0, "done": false}
+	state.progression.quests["troll_toll"] = {"progress": 99, "done": false}
+	assert_eq(Bearing.active(state.progression, state.settlement, state.pack.items)["quest_id"], "troll_toll", "one ready to hand in first")
+	state.progression.quests["troll_toll"]["done"] = true
+	assert_string_starts_with(_next_line(), "Slimes flattened")
+	state.progression.quests["slime_trouble"]["done"] = true
+	state.progression.hunted.append_array(["tidecaller", "seam_warden", "hollow_captain", "rimefang"])
+	var wanted := Hunts.notices(Bearing.board_floors(state.progression, state.settlement), state.progression.hunted)
+	assert_string_contains(_next_line(), Text.mid(wanted[0]["name"]), "a notice on the board")
+	for notice in wanted:
+		state.progression.hunted.append(notice["id"])
+	state.post.bag.append(String(Post.threads()[0]["pieces"][0]["id"]))
+	assert_string_starts_with(_next_line(), "To deliver: ", "a piece of the Post")
+	state.post.bag.clear()
+	assert_eq(_next_line(), "Slay the Hollow King in its lair\u00a0- The Kings' Vault, floor 5 of 5")
+	state.progression.hunted.append("hollow_king")
+	assert_eq(_next_line(), "Go as deep as you dare under the Hollow King's throne\u00a0- The Kings' Deep")
+	var lead := Bearing.active(state.progression, state.settlement, state.pack.items)
+	assert_false(Bearing.tells_story(lead), "the arrow isn't the story's gold")
+	assert_eq(Bearing.behind(lead, state.progression, state.settlement, state.pack.items), {})
+
+
+## Every step of every chapter is one act: no "then", no second verb.
+func test_the_next_line_names_one_act_in_every_chapter() -> void:
+	for step: Dictionary in MainQuest.steps():
+		for text: String in [step["text"], step.get("textFires", "")]:
+			for joined: String in [" then ", " and deliver", " and douse", ". "]:
+				assert_false(joined in text, "%s: %s" % [step["id"], text])
+		assert_ne(String(step["text"]), "", step["id"])

@@ -35,11 +35,10 @@ static func is_main_line(quest: Dictionary) -> bool:
 ## count), progress ("2/3", "" for a single thing), ready (it can be handed
 ## in), bounty (a notice's gold, 0 otherwise), lead (Bearing's), detail
 ## (the longer word: the elder's hint, what the giver asked, the lair),
-## pay (what a quest pays, Quests.pay; "" for the story's chapter, a
-## bounty and a letter delivered: PIX-446), letter (one of Maren's, in the satchel), delivered (a letter handed
-## over and answered), follows (whether E can follow it: not a letter
-## delivered)}. The main story is its chapter, then the courier's satchel
-## (PIX-253 step 2: Maren's letters, those delivered with their answer),
+## pay (what a quest pays, Quests.pay; "" for the story's chapter and a
+## bounty: PIX-446), letter (one of Maren's, in the satchel), follows
+## (whether E can follow it)}. The main story is its chapter, then the
+## courier's satchel (PIX-253 step 2: Maren's letters still to deliver),
 ## then the other quests that carry it. A thread whose place lies past a
 ## gate still shut leads to what opens it (PIX-254, Gates.detour;
 ## `discovered`: the save's fog of war): the chapter's row says the gate's
@@ -73,7 +72,8 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 		var lead: Dictionary = past_gates.call(Bearing.of_step(step, progression, settlement, items))
 		by_group["story"].append(_row("story", STORY, chapter_title(step), lead, String(step.get("hint", ""))))
 	for carried: Dictionary in Letters.satchel(progression):
-		by_group["story"].append(_letter(carried["quest"], carried["delivered"], progression, settlement, items, discovered))
+		if not carried["delivered"]:
+			by_group["story"].append(_letter(carried["quest"], progression, settlement, items, discovered))
 	for quest: Dictionary in Quests.all():
 		var entry: Dictionary = progression.quests.get(quest["id"], {})
 		if entry.is_empty() or entry.get("done", false) or Letters.is_letter(quest):
@@ -140,7 +140,7 @@ static func _row(group: String, id: String, title: String, lead: Dictionary, det
 	bare["progress"] = ""
 	return {
 		"group": group, "id": id, "title": title, "line": Bearing.line(bare), "progress": String(lead["progress"]),
-		"ready": false, "bounty": 0, "pay": "", "lead": lead, "detail": detail, "letter": false, "delivered": false, "follows": true,
+		"ready": false, "bounty": 0, "pay": "", "lead": lead, "detail": detail, "letter": false, "follows": true,
 	}
 
 
@@ -160,11 +160,10 @@ static func _own(row: Dictionary, own: Dictionary) -> Dictionary:
 
 
 ## One of Maren's letters in the satchel (PIX-253 step 2), by its address
-## ("Letter to Old Wenna, Saltmere"): to deliver, it leads to its recipient
-## and says what the envelope says; delivered, it's answered - who answered
-## and with what, and under the list the answer's heart - and there's
-## nothing left to follow.
-static func _letter(quest: Dictionary, delivered: bool, progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}) -> Dictionary:
+## ("Letter to Old Wenna, Saltmere"): it leads to its recipient and says
+## what the envelope says. Delivered, it leaves the threads for the Letters
+## page, answered.
+static func _letter(quest: Dictionary, progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}) -> Dictionary:
 	var own := Bearing.of_quest(quest, progression, settlement, items)
 	var lead := Gates.detour(own, progression, settlement, items, discovered)
 	var row := _own(_row("story", quest["id"], String(quest["addressed"]), lead, Catalog.item(quest["objective"]["itemId"]).get("description", "")), own)
@@ -174,8 +173,6 @@ static func _letter(quest: Dictionary, delivered: bool, progression: Progression
 	# region's name had it after a dash, and lost their full stop).
 	row["line"] = String(own["step"])
 	row["pay"] = Quests.pay(quest)
-	if delivered:
-		row.merge({"line": Homecoming.answered(quest, progression), "detail": String(quest["gist"]), "pay": "", "delivered": true, "follows": false}, true)
 	return row
 
 
