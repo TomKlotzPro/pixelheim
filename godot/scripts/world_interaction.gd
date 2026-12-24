@@ -184,7 +184,7 @@ func interact() -> void:
 			# They never reach talk(), so a beat met is said over the counter (PIX-443),
 			# or else a choice made stays with them there (PIX-584: Brann's goblin,
 			# till his camp's awning, the later news, takes the counter).
-			var said: String = Npcs.lines_when(beside["npc"].get("linesWhen", []), [""], world.folk.beats())[0]
+			var said: String = Npcs.lines_when(beside["npc"].get("linesWhen", []), [""], Folk.beats())[0]
 			_open_stall(trader, said if said != "" else Quests.after_choice(beside["npc"]["id"], GameState.progression.quests, Gathering.day_of(GameState.world.steps)))
 		elif at_stall and not quest_word:
 			# A keeper on the burnt square (PIX-146): Sela's tent takes a
@@ -466,7 +466,7 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	var piece := Npcs.known_piece(npc, GameState.pack.gear, GameState.progression.story_seen)
 	if piece != "":
 		return {"line": npc["knows"][piece], "heard": GameState.mark_seen.bind(Npcs.known_id(piece))}
-	var once := Npcs.once_line(npc, GameState.progression.story_seen, world.folk.beats())
+	var once := Npcs.once_line(npc, GameState.progression.story_seen, Folk.beats())
 	if not once.is_empty():
 		return {"line": once["line"], "heard": GameState.mark_seen.bind(Npcs.said_id(once["id"]))}
 	var reaction := "" if id in GameState.deed_told else Npcs.reaction(npc, GameState.last_deed)
@@ -635,7 +635,7 @@ func talk(npc: Dictionary) -> void:
 	# they say the bench's lines.)
 	if npc.has("linesWhen") and not npc.get("seated", false):
 		npc = npc.duplicate()
-		npc["lines"] = Npcs.lines_when(npc["linesWhen"], npc["lines"], world.folk.beats())
+		npc["lines"] = Npcs.lines_when(npc["linesWhen"], npc["lines"], Folk.beats())
 	# Out for the evening, what they say there (Evenings).
 	npc = Evenings.at(npc, GameState.progression, GameState.settlement, GameState.world.steps)
 	# A choice made stays with the one who asked it (PIX-192).

@@ -13442,7 +13442,7 @@ msgstr "Je suis responsable de l'auvent, maintenant. L'eau et l'auvent. C'est pr
 
 #: assets/data/npcs.json
 msgid "I'm not lost, the dog's lost. I'm where I always am: on the road."
-msgstr "Je ne me suis pas perdue, c'est le chien qui s'est perdu. Moi, je suis où je suis toujours : sur la route."
+msgstr "Je ne me suis pas perdue, c'est le chien qui s'est perdu. Moi, je suis là où je suis toujours : sur la route."
 
 #: assets/data/npcs.json
 msgid "I'm not up late. I'm on guard. If the goose comes at night, somebody has to shout."

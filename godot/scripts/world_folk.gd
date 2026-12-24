@@ -101,7 +101,7 @@ func _stand(npc: Dictionary) -> Npc:
 
 
 ## Whether a villager's `linesWhen` condition holds for this hero (PIX-443).
-func beats() -> Callable:
+static func beats() -> Callable:
 	return Npcs.beat_met.bind(GameState.progression, GameState.settlement, GameState.post)
 
 

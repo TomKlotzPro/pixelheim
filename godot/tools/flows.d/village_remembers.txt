@@ -33,7 +33,7 @@ chimney-morning | --map town --at 55,20 --seen bells_collar,ending_home --hour 0
 chimney-evening | --map town --at 55,20 --seen bells_collar,ending_home --hour 18:00 | map=town remembers=lanterns5 | town story
 # A few villagers spend the evening somewhere (Evenings): on the square, at
 # the gate and at Sela's, and say so there; by day they're home.
-evening-town | --map town --at 40,26 --town-tier 4 --settlers iva,wren,loras --delivered letter_aske --hunted rimefang --hour 21:00 | map=town remembers=villager_ana@33,27 settler_mira@39,22 settler_tomas@39,5 frost_aske@46,20 | town story night
+evening-town | --map town --at 40,26 --town-tier 4 --settlers iva,wren,loras --delivered letter_aske --hunted rimefang --hour 21:00 | map=town remembers=villager_ana@33,27 settler_mira@38,23 settler_tomas@39,5 frost_aske@46,20 | town story night
 evening-inn | --map town_inn --at 10,5 --town-tier 3 --settlers loras --hour 21:00 --keys w,e --lang en | map=town_inn open=dialogue_box said=Somebody has to lean on the bar\..* remembers=villager_bram@10,4 settler_loras@18,5 | town story night rooms
 evening-inn-day | --map town_inn --at 10,5 --town-tier 3 --settlers loras --keys w,e | map=town_inn open=none | town story rooms
 evening-tomas-fr | --map town --at 39,6 --town-tier 3 --hour 21:00 --keys w,e large overflow --lang fr | open=dialogue_box said=Cette lampe-là, c'est ma préférée.* overflow=0 | town story night lang

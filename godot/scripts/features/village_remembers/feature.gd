@@ -22,7 +22,7 @@ func every_second(world: World) -> void:
 	if Remembers.roofs_due(world.map.id, world.player_cell, GameState.progression, GameState.world.steps):
 		world.stage.play_story(Remembers.SCENE, _lay_wood.bind(world))
 		return
-	var trace := Remembers.trace_at(world.map.id, world.player_cell, GameState.progression.story_seen, world.folk.beats())
+	var trace := Remembers.trace_at(world.map.id, world.player_cell, GameState.progression.story_seen, Folk.beats())
 	if trace.is_empty():
 		return
 	GameState.mark_seen(Remembers.trace_id(trace))

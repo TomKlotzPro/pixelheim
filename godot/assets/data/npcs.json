@@ -461,8 +461,8 @@
       ],
       "evening": {
         "mapId": "town",
-        "x": 39,
-        "y": 22,
+        "x": 38,
+        "y": 23,
         "face": "up",
         "lines": [
           "I come out to look at the colours. You can't get that yellow out of an onion. I've tried."

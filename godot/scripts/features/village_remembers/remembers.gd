@@ -21,8 +21,9 @@ const WOOD: Array[Dictionary] = [
 ]
 ## Fafnyr's mornings on the chimney end at noon, in steps since six.
 const MORNING := 360.0
-## His Mini World sheet on the art's own grid (PIX-314: a little larger drew
-## its pixels uneven), his belly on the chimney's top, not his feet.
+## His Mini World sheet at a whole size (PIX-314: a little larger drew its
+## pixels uneven), his belly on the chimney's top, not his feet.
+const DRAGON_SCALE := 1.0
 const DRAGON_LIFT := Vector2(0, -6)
 ## The hollow, in pixels: a bed pressed smooth, the stones pushed round it
 ## (the field's own boulder, AshLand's, at half its size), and the cells the field
@@ -110,6 +111,7 @@ static func show_dragon(view: MapView, up: bool) -> void:
 		dragon = AnimatedSprite2D.new()
 		dragon.sprite_frames = PunyArt.frames(spec)
 		dragon.position = MapView.center(Homecoming.dragon_cell()) + DRAGON_LIFT
+		dragon.scale = Vector2.ONE * DRAGON_SCALE
 		dragon.play(PunyArt.pick(dragon.sprite_frames, "idle", "left"))
 		dragon.speed_scale = 0.5
 		dragon.add_to_group("decor")
@@ -148,7 +150,8 @@ static func hollow_texture() -> Texture2D:
 				if off < 1.0:
 					# Darkest at its rim, where the ash was heaped up.
 					image.set_pixel(x, y, Color(GroundDetail.INKS["K"], 0.5 if off > 0.9 else 0.28))
-		var stone := PunyTerrain.sheet().tile_texture(AshLand.BOULDER).get_image()
+		# A copy: headless, get_image() hands back the shared tile itself.
+		var stone: Image = PunyTerrain.sheet().tile_texture(AshLand.BOULDER).get_image().duplicate()
 		stone.convert(Image.FORMAT_RGBA8)
 		for y in stone.get_height():
 			for x in stone.get_width():
