@@ -54,7 +54,7 @@ const float BAYER[16] = float[16](
 // By look (0 plain stone). The rock past the walls: how much lighter than the
 // void's tile it stands beside a room, and how big its stones are, in pixels.
 const vec3 ROCK[6] = vec3[6](
-	vec3(2.8, 2.8, 2.9), vec3(1.5, 2.2, 2.6), vec3(2.3, 2.1, 2.4),
+	vec3(2.8, 2.8, 2.9), vec3(1.2, 1.8, 2.2), vec3(2.3, 2.1, 2.4),
 	vec3(2.5, 2.4, 2.9), vec3(1.9, 2.7, 3.7), vec3(3.3, 2.6, 1.8)
 );
 const vec2 ROCK_STONE[6] = vec2[6](
