@@ -786,6 +786,23 @@ func sleep(on: bool) -> void:
 		_sleep_mark = null
 
 
+## A named foe asleep for good in its room (the Hollow King on his gold,
+## Rimefang round its candle), drawn as enemy.gd draws it, at a sleeper's
+## breath, its feet where it is put.
+static func sleeper(named_id: String, faces: String) -> AnimatedSprite2D:
+	var fighter := Hunts.fighter(named_id)
+	var art := PunyArt.monster(fighter["id"])
+	var own: Array = Hunts.named(named_id)["tint"]
+	var asleep := AnimatedSprite2D.new()
+	asleep.sprite_frames = PunyArt.frames(art)
+	asleep.self_modulate = (art.get("tint", Color.WHITE) as Color) * Color(own[0], own[1], own[2])
+	asleep.scale = Vector2.ONE * Enemy.drawn_size(fighter)
+	asleep.offset = Vector2(0, PunyArt.lift(art))
+	asleep.speed_scale = Enemy.SLEEP_BREATH
+	asleep.play(PunyArt.pick(asleep.sprite_frames, "idle", faces))
+	return asleep
+
+
 ## A sleeper's "Z" (a capital: the small one read as a 2): the UI's type at
 ## CameraRig.LABEL_SCALE, as the level tag, beside its head (`rest`), drifting up and
 ## fading a whole art pixel at a time, then again - each sleeper on its own

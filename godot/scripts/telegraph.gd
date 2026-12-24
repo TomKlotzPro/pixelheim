@@ -16,16 +16,21 @@ const PULSE_LOW := 0.4
 ## seconds): what the harness's hero rolls by (`--roll`).
 const TOLD := "told"
 const EDGE := Color(1.0, 0.62, 0.2, 0.95)
+## The ground about to turn, where nobody is struck (mark's `turns`).
+const TURN := Color(0.2, 0.62, 1.0, 0.36)
+const TURN_EDGE := Color(0.7, 0.94, 1.0, 0.95)
 
 
 ## Draws `shape` over the ground (under everyone standing on it) and strikes
 ## after `tell` seconds. Returns the mark (freed by itself after the strike).
 ## A mark is heard as it's drawn and as it strikes (PIX-210), unless `heard`
 ## is false (a bite's band under clear warnings, whose foe blips its own tell).
-static func mark(world: World, shape: PackedVector2Array, tell: float, strike: Callable, heard := true) -> Polygon2D:
+## `turns`: no blow but the ground itself about to change there (a boss's
+## second half), told in a cold blue.
+static func mark(world: World, shape: PackedVector2Array, tell: float, strike: Callable, heard := true, turns := false) -> Polygon2D:
 	var shown := Polygon2D.new()
 	shown.polygon = shape
-	shown.color = COLOR
+	shown.color = TURN if turns else COLOR
 	var clear := GameState.settings.clear_warnings
 	# Clear warnings (PIX-160): hazard stripes and a dark outline, read by
 	# their pattern rather than their red.
@@ -44,12 +49,13 @@ static func mark(world: World, shape: PackedVector2Array, tell: float, strike: C
 	edge.points = shape
 	edge.closed = true
 	edge.width = 2.0 if clear else 1.5
-	edge.default_color = UiStyle.GOLD if clear else EDGE
+	edge.default_color = UiStyle.GOLD if clear else TURN_EDGE if turns else EDGE
 	shown.add_child(edge)
 	# A warning reads in the dark as by day (PIX-221).
 	Lights.unshade(shown)
 	under_actors(world, shown)
-	shown.add_to_group(TOLD)
+	if not turns:
+		shown.add_to_group(TOLD)
 	shown.set_meta("strikes_at", GameClock.played() + tell)
 	if heard:
 		Sound.play("mark")
@@ -66,7 +72,7 @@ static func mark(world: World, shape: PackedVector2Array, tell: float, strike: C
 		if heard:
 			Sound.play("strike")
 		var flash := shown.create_tween()
-		flash.tween_property(shown, "color", Color(1, 1, 1, 0.95) if clear else Color(1.0, 0.75, 0.3, 0.7), 0.06)
+		flash.tween_property(shown, "color", Color(1, 1, 1, 0.95) if clear or turns else Color(1.0, 0.75, 0.3, 0.7), 0.06)
 		flash.tween_property(shown, "color:a", 0.0, 0.25)
 		flash.tween_callback(shown.queue_free)
 	)

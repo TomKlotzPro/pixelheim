@@ -206,7 +206,8 @@ static func _gossip(npc: Dictionary, deed: Dictionary) -> String:
 	var id: String = npc["id"]
 	if id.begins_with("worker_") or id.begins_with("town_") or id in ["elder", "mayor"]:
 		return ""
-	var lines: Array = _data()["reactions"].get(deed["kind"], [])
+	var all: Dictionary = _data()["reactions"]
+	var lines: Array = all.get("%s:%s" % [deed["kind"], deed.get("of", "")], all.get(deed["kind"], []))
 	if lines.is_empty():
 		return ""
 	return lines[id_hash(id) % lines.size()]

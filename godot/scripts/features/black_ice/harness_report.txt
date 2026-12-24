@@ -1,4 +1,5 @@
 # Black ice: `field | says`, as the core's (scripts/harness_report.txt), which
 # it joins after its head, by name; their functions are in feature.gd.
+hall | in Rimefang's hall: how its bands stand (firm, told or black, with their cells) and how often it has run into a wall on them, or asleep once it has its candle (black 78 crashed 1)
 slid | once anyone has slid on black ice: the hero's slides, whether one is still going, and the slides of every foe on the map (3 still foes 2)
 thrown | with --throw: the health each lost beyond the blow itself, of what a slam costs them (hero 4/4 foe 6/6)

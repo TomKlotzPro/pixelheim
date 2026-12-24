@@ -181,6 +181,9 @@ func _quick(move: Dictionary) -> Dictionary:
 	quick["tell"] = TELL
 	if quick.has("step"):
 		quick["step"] = TELL
+	# A charge's run, a moment here.
+	if quick["move"] == "charge":
+		quick["speed"] = 2000
 	# The Hollow King stands spent after each (PIX-693), a moment here.
 	if quick.has("spent"):
 		quick["spent"] = TELL
@@ -723,3 +726,30 @@ func test_rimefangs_lantern_goes_with_who_won_it() -> void:
 	GameState.progression.hunted.append("rimefang")
 	assert_null(_room_of(map).get_node_or_null(BossRooms.LANTERN))
 	GameState.progression.hunted.assign(hunted)
+
+
+## Rimefang's charge runs on past the hero down the ice: a column in its way
+## lays it out, unless the hero it struck is what stopped it; the rim's firm
+## stone only stops it.
+func test_a_charge_that_meets_a_column_lays_rimefang_out() -> void:
+	var move: Dictionary = _quick(Hunts.named("rimefang")["act"]["move"])
+	var hall := MapData.load_by_id("icecave_glass")
+	var west := MapView.center(Vector2i(25, 11))
+	assert_true(EliteBrain.run_of(move, west, MapView.center(Vector2i(28, 11)), hall)["column"], "the column east of it")
+	assert_false(EliteBrain.run_of(move, west, MapView.center(Vector2i(25, 14)), hall)["column"], "the rim")
+	for stays: bool in [true, false]:
+		var world: StubWorld = add_child_autofree(StubWorld.new())
+		world.map = hall
+		var foe := _named("rimefang", world)
+		foe.position = west
+		world.player.position = MapView.center(Vector2i(28, 11))
+		var whole := int(foe.fighter["hp"])
+		assert_true(_brain(foe)._try(move))
+		if not stays:
+			world.player.position = MapView.center(Vector2i(28, 14))
+		await wait_seconds(STRUCK_BY + 0.2)
+		assert_eq((world.player as StubHero).hits, 1 if stays else 0)
+		assert_eq(foe.crashes, 0 if stays else 1, "stays: %s" % stays)
+		assert_eq(foe.ailments.is_stunned(), not stays, "dazed for a breath")
+		assert_eq(int(foe.fighter["hp"]), whole if stays else whole - ceili(BlackIce.slam(hall, whole) / 2.0))
+		assert_lt(foe.position.x, 32 * TILE, "it never stands in the column")

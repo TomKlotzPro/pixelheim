@@ -1,9 +1,15 @@
 extends Feature
 ## areas: dungeon combat +icecave*
-## Black ice in the harness: `--throw` and the report's slid= and thrown=,
-## their rows beside this script and their flows in tools/flows.d/black_ice.txt. The rule is BlackIce's
-## (black_ice.gd), which the hero and the foes each hold; its look is the
-## ice's own (shaders/frozen.gdshader).
+## Black ice in the harness: `--throw` and the report's slid=, thrown= and
+## hall=, their rows beside this script and their flows in
+## tools/flows.d/black_ice.txt. The rule is BlackIce's (black_ice.gd), which
+## the hero and the foes each hold; its look is the ice's own
+## (shaders/frozen.gdshader). Rimefang's hall is GlassHall's (glass_hall.gd),
+## its map layer GlassHallLayer.
+
+
+func layers() -> Dictionary[String, MapLayer]:
+	return {"glass_hall": GlassHallLayer.new()}
 
 
 func field_slid(report: HarnessReport) -> String:
@@ -36,3 +42,9 @@ func step_throw(h: Harness) -> void:
 
 func field_thrown(report: HarnessReport) -> String:
 	return report.noted("thrown")
+
+
+func field_hall(report: HarnessReport) -> String:
+	var view := report.world.view
+	var hall := view.dungeon_objects.get_node_or_null("glass_hall") as GlassHall if view != null and is_instance_valid(view.dungeon_objects) else null
+	return hall.describe() if hall != null else ""

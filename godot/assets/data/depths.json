@@ -174,8 +174,8 @@
       "name": "The Ice Cave",
       "region": "icecave",
       "idea": {
-        "about": "What this dungeon gives the player to play with (features/black_ice): on a map's `glaze` cells whoever steps slides on straight, `speed` pixels a second, until firm ground or something in the way stops them. One thrown by a blow for `slamCells` cells or more into a wall loses the share `slam` of their health, hero or foe.",
-        "kind": "ice", "speed": 165.0, "slam": 0.1, "slamCells": 2
+        "about": "What this dungeon gives the player to play with (features/black_ice): on a map's `glaze` cells whoever steps slides on straight, `speed` pixels a second, until firm ground or something in the way stops them. One thrown by a blow for `slamCells` cells or more into a wall loses the share `slam` of their health, hero or foe; one of a name half of it, but it lies dazed `daze` seconds. The glass hall's `bands` turn to it in the second half of Rimefang's fight (GlassHall), told `bandsTell` seconds first; `bed` is where it sleeps ever after.",
+        "kind": "ice", "speed": 165.0, "slam": 0.1, "slamCells": 2, "daze": 2
       },
       "entrance": {"x": 4, "y": 25},
       "floors": [
@@ -198,6 +198,14 @@
           "mapId": "icecave_glass",
           "lift": 2,
           "boss": "rimefang",
+          "bands": [
+            {"x": 24, "y": 7, "w": 8, "h": 1},
+            {"x": 24, "y": 11, "w": 8, "h": 1},
+            {"x": 24, "y": 15, "w": 8, "h": 1},
+            {"x": 27, "y": 6, "w": 2, "h": 13}
+          ],
+          "bandsTell": 1.5,
+          "bed": {"x": 26, "y": 10, "w": 5, "h": 4},
           "tint": [0.84, 0.95, 1.16],
           "light": [0.34, 0.4, 0.52],
           "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}
@@ -210,7 +218,7 @@
         "look": "slide",
         "to": {"kind": "map", "mapId": "icecave", "x": 5, "y": 25},
         "opened": "The ice plugging the chute in the north wall cracks and slides away: a run of black ice, worn glass-smooth, all the way down to the foot of Liane's stair. Hold on to your hat.",
-        "fell": "Where Rimefang fell, the ice splits over an old stair: straight back to the foot of Liane's stair.",
+        "fell": "Beside Rimefang's bed the ice splits over an old stair: straight back to the foot of Liane's stair.",
         "sign": "To the foot of Liane's stair"
       }
     },

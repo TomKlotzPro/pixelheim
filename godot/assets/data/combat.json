@@ -6032,7 +6032,7 @@
       "postedAfter": 0,
       "board": false,
       "level": 13,
-      "maxHp": 620,
+      "maxHp": 690,
       "attack": 38,
       "defense": 11,
       "xp": 220,
@@ -6090,23 +6090,35 @@
       "act": {
         "roar": "Rimefang rears up - the glass hall frosts over!",
         "move": {
-          "move": "cleave",
-          "every": 7.5,
+          "move": "charge",
+          "every": 6.5,
           "spent": 1.0,
-          "tell": 0.9,
+          "tell": 1.0,
           "range": [
             0,
-            6.0
+            8.0
           ],
-          "length": 7.0,
-          "width": 2.2,
+          "length": 14.0,
+          "width": 2.0,
+          "speed": 380,
           "power": 1.11,
           "sound": "cast_ice"
         }
       },
       "where": "the Glass Hall, three floors down the Ice Cave",
       "notice": "",
-      "seen": "Rimefang uncoils from a brass lantern, the only warm thing down here, and the air turns to needles. It was never guarding it. It was only ever cold."
+      "seen": "Rimefang uncoils from a brass lantern, the only warm thing down here, and the air turns to needles. It was never guarding it. It was only ever cold.",
+      "yieldsAt": 0.1,
+      "yields": {
+        "lines": [
+          "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)",
+          "(The lantern has to go home. So you light your sealing candle from it, all two inches of it, and set that down instead.)",
+          "(Rimefang curls up round the little flame. It holds its breath, so as not to blow it out.)"
+        ],
+        "card": "Warm at last",
+        "line": "Rimefang is asleep. Mind the candle.",
+        "sleeps": true
+      }
     },
     "grimshade": {
       "name": "Grimshade",
