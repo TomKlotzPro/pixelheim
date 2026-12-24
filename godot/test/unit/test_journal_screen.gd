@@ -1,6 +1,6 @@
 extends GutTest
 ## The journal (PIX-239), driven as a player would: what you're on now at the
-## top in the words of the line above the dock, the threads below it, and
+## top in the words of the Next line, the threads below it, and
 ## choosing which to follow - the arrows and E, the pad's D-pad and A,
 ## pointing and clicking. Liane's pages and the feats a tab away. Played on
 ## a throwaway hero lent to GameState, given back after each test.
@@ -105,7 +105,7 @@ func test_the_top_says_what_the_line_above_the_dock_says() -> void:
 	var lead := _lead()
 	assert_true(lead["main"], "nothing chosen: the main story leads")
 	assert_eq(screen.now_step.text, lead["step"], "the step, word for word")
-	assert_string_starts_with(Bearing.line(lead), screen.now_step.text, "as the line above the dock begins")
+	assert_string_starts_with(Bearing.line(lead), screen.now_step.text, "as the Next line begins")
 	assert_eq(screen.followed, Journal.STORY)
 	assert_eq(_marked(), [Journal.STORY], "the story's row is marked followed")
 	assert_eq(screen.selected, 0, "and chosen")
@@ -124,7 +124,7 @@ func test_the_keys_choose_and_e_follows() -> void:
 	assert_true(GameState.dirty, "and the save will keep it")
 	assert_eq(_marked(), ["slime_trouble"], "the mark moves to it")
 	assert_eq(screen.now_step.text, _lead()["step"], "the top turns to it")
-	assert_eq(_lead()["quest_id"], "slime_trouble", "and so does the line above the dock")
+	assert_eq(_lead()["quest_id"], "slime_trouble", "and so does the Next line")
 	assert_eq(screen.now_place.text, _lead()["place"], "with where to go")
 
 

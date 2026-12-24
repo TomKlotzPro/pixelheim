@@ -38,7 +38,7 @@ static func teaches(step: int) -> String:
 	return TEACHES.get(step, "")
 
 
-## The line above the dock stays up through a fight that night (PIX-507:
+## The Next line stays up through a fight that night (PIX-507:
 ## it names the key the fight teaches, and faded as every fight's does).
 static func line_stays(step: int) -> bool:
 	return step != DONE
@@ -101,7 +101,7 @@ static func keeps(step: int, item_id: String) -> bool:
 	return step != DONE and item_id == String(data()["cap"]["itemId"])
 
 
-## What the line above the dock says at a step, "" outside the prologue;
+## What the Next line says at a step, "" outside the prologue;
 ## `doused`: the fires out so far (the carrying beat counts them);
 ## `bucket`: the well's water in hand, which the carrying beat's line says
 ## (PIX-461: nothing on screen did).
@@ -257,7 +257,7 @@ static func nearest_fire(from: Vector2i, ruins: Array[Dictionary], doused: Array
 
 ## What a survivor says that night (PIX-426): their scene on their own
 ## step; before it or after, a word that sends the hero on without naming
-## where (the line above the dock does), so Maren never takes the letter
+## where (the Next line does), so Maren never takes the letter
 ## early and Bram never sends the hero back to Sela's tent.
 static func lines_of(npc: Dictionary, step: int) -> Array:
 	if not npc.has("prologue"):

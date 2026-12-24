@@ -434,7 +434,7 @@ past-rook | --map saltmere --chose rook_captain:split --at 12,20 --walk u,r,r,r 
 # behind the tent's question, stood on the plate again on waking, ahead of
 # the night's own line (the dream passed with Esc).
 tent-wakes | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,e,wait,e,wait,s,e,wait,esc,wait --lang en | map=town open=none gold=20 plate=You wake in Sela's tent, whole again\. -10 gold\. | town trade quest story
-# A message stands over the Next line, never in its place, and holds a
+# A message never stands in the Next line's place, and holds a
 # reader's time (PIX-571: the banker's two lines hid where to go next for
 # 7 s): a second after her word both show, and 5.5 s after it the plate
 # has gone. Sela handed her slimes says her thanks, not her idle lines,
@@ -1346,8 +1346,8 @@ look-vault | --map vault_3 | map=vault_3 dressed=vault:armour\d+,banners\d+,rugs
 patches | --map overworld --day 2 | day=2 patches=31,42;32,49;32,57;45,26;58,19;79,59;80,53;92,36 | gathering field
 regrown | --map overworld --day 3 | day=3 patches=4,16;24,58;33,38;33,56;68,44;83,48;88,55 | gathering field
 forage | --map overworld --day 2 --at 80,54 --walk u | cell=\(80, 53\) day=2 patches=31,42;32,49;32,57;45,26;58,19;79,59;92,36 | gathering field
-# The inn asks four Marsh Reeds (PIX-560): past the gate the line above the
-# dock names the marsh and the mark stands on a patch of reed ready today;
+# The inn asks four Marsh Reeds (PIX-560): past the gate the Next line
+# names the marsh and the mark stands on a patch of reed ready today;
 # the map's page writes the marsh's name though it was never walked; and
 # with the day's patches picked the line says so, and that more grows
 # tomorrow, and no mark leads to an empty spot.
@@ -1619,7 +1619,7 @@ pause-options-toggle | --map town --keys esc,s,s,e,e,e | open=pause_screen top=o
 # PIX-546: Options in tabs, opened on the tabs themselves: left and right
 # turn them (round past either end), down or E goes into a tab's rows and
 # past its last back to the tabs. Each tab fits, in both languages and with
-# Large reading text. Up from Display's tabs is its last row, Rim light:
+# Large reading text. Up twice from Display's tabs, past HUD always shown, is Rim light:
 # E there takes every rim off, at night too, as the harness's --rim off.
 options-sound | --map town --keys esc,s,s,e overflow --lang en | top=options_screen tab=sound overflow=0 | screen lang
 options-display | --map town --keys esc,s,s,e,d overflow --lang en | top=options_screen tab=display overflow=0 | screen lang
@@ -1638,16 +1638,17 @@ fit-options-sound | --map town --keys esc,s,s,e,w overflow --lang fr | top=optio
 soundtrack-orchestral | --map town music | map=town music=town soundtrack=orchestral orch_town\.ogg | screen sound
 soundtrack-retro | --map town music --keys esc,s,s,e,w,e | music=town soundtrack=retro music_town\.ogg tab=sound row Soundtrack top=options_screen | screen sound
 options-title-tabs | title --keys s,s,e,d,d | top=options_screen tab=access | screen title
-options-rim-off | --map town --town-tier 4 --at 40,24 night --keys esc,s,s,e,d,w,e | top=options_screen tab=display row Rim light rim=off 0\.00 moon 0\.00 flash 0\.00 | screen town night
+options-rim-off | --map town --town-tier 4 --at 40,24 night --keys esc,s,s,e,d,w,w,e | top=options_screen tab=display row Rim light rim=off 0\.00 moon 0\.00 flash 0\.00 | screen town night
 # PIX-550: under the rows a line says what the chosen row does (Rim light's,
 # then the keys' with E as it is bound), or what the tab holds while the
 # keys are on the tabs. The longest line of each tab fits in French with
 # Large reading text on.
-options-help-row | --map town --keys esc,s,s,e,d,w overflow --lang en | top=options_screen tab=display row Rim light help=Lamps, fires, the moon and lightning outline what stands near them at night\. Off, nothing is outlined\. overflow=0 | screen lang
+options-help-row | --map town --keys esc,s,s,e,d,w,w overflow --lang en | top=options_screen tab=display row Rim light help=Lamps, fires, the moon and lightning outline what stands near them at night\. Off, nothing is outlined\. overflow=0 | screen lang
 options-help-tab | --map town --keys esc,s,s,e,d,d overflow --lang en | top=options_screen tab=access help=The language, larger text, calmer motion and light, and the help the game gives along the way\. overflow=0 | screen lang
 options-help-keys | --map town --keys esc,s,s,e,a,s overflow --lang en | top=options_screen tab=controls row Move up help=Choose a key and press E, then its new key.* overflow=0 | screen lang
 fit-options-help-sound | --map town large --keys esc,s,s,e,s overflow --lang fr | top=options_screen tab=sound row Sound help=Tout ce que le jeu fait entendre.* overflow=0 | screen lang
 fit-options-help-display | --map town large --keys esc,s,s,e,d,s,s,s,s,s overflow --lang fr | top=options_screen tab=display row Light relief help=Les lampes et votre lanterne sculptent.* overflow=0 | screen lang
+fit-options-help-hud | --map town large --keys esc,s,s,e,d,w overflow --lang fr | top=options_screen tab=display row HUD always shown help=Compétences et potions restent à l'écran.* overflow=0 | screen lang
 fit-options-help-access | --map town large --keys esc,s,s,e,d,d,w overflow --lang fr | top=options_screen tab=access row Quest markers help=Des marques au-dessus de ceux.* overflow=0 | screen lang
 fit-options-help-keys | --map town large --keys esc,s,s,e,a,s overflow --lang fr | top=options_screen tab=controls row Move up help=Choisissez une touche et appuyez sur E.* overflow=0 | screen lang
 fit-map | --map town waypoints worldmap overflow --lang fr | open=map_screen overflow=0 | screen lang travel
@@ -1720,6 +1721,21 @@ fit-bounty | --map town --at 43,22 --hunted tidecaller,seam_warden --keys w,e ov
 dock-menu | --map town --level 8 dockmenu --lang fr | dockmenu=inventory,map,stats,skills,codex,journal fits | screen lang
 dock-menu-en | --map town --level 8 dockmenu --lang en | dockmenu=inventory,map,stats,skills,codex,journal fits | screen lang
 dock-menu-steer | --map town --level 8 --keys back,pad_up,pad_up | dockmenu=inventory,map,stats,skills,\[codex\],journal fits | screen
+# The quiet HUD: in calm play the skills and the potions beside the Menu fade
+# away (HudDock.rests); a fight or a wound keeps them up, and so does Options'
+# HUD always shown, turned on from its row, which keeps the Next line through
+# a boss's fight too, under its bar. The corners' pieces, the Next line
+# and what stands by them keep off one another at their fullest: six skills
+# and a refused key's words, and a door's sign under the Next line, in French
+# with Large reading text; a pad's keys on them.
+hud-rests | --map town --wait 5 | open=none skillrow=resting | town screen
+hud-fight | --map deepwood --level 12 --role mage fight --wait 5 | skillrow=shown | combat screen
+hud-hurt | --map town wounded --wait 5 | open=none skillrow=shown | town combat screen
+hud-kept | --map town --keys esc,s,s,e,d,w,e,esc,esc --wait 5 | open=none skillrow=shown | screen
+hud-kept-boss | --map seacave_grotto --at 21,13 --level 16 large fight --foe tidecaller --foe-left 0.8 --keys esc,s,s,e,d,w,e,esc,esc --wait 0.5 --zoom play --lang fr | open=none bossbar=[0-9]+% nextline=shown hudclash=none | combat dungeon screen lang
+hud-full-large | --map town --level 40 --role mage large --keys 1 --wait 0.5 --lang fr | skillrow=shown hudclash=none | combat screen lang
+hud-sign-large | --map town --at 25,20 large --wait 0.6 --zoom play --lang fr | hudclash=none | town screen lang
+hud-pad | --map town --level 40 --role mage --at 24,21 --keys pad_up --wait 0.6 --zoom play | skillrow=shown hudclash=none | screen
 # A full screen puts the HUD aside, so none of its words stands on the dock,
 # the clock or the quill (PIX-346: overflow counts them too): the screens
 # the playtest caught on them, in English too, and the bank. The dawn keeps
@@ -1765,9 +1781,9 @@ pad-hall-large-en | --map town_hall large talk --keys e,e,e,pad_pgdn overflow --
 fit-pack-large | --map town large inventory overflow --lang fr | open=inventory_screen overflow=0 | screen lang
 fit-pack-large-en | --map town large inventory overflow --lang en | open=inventory_screen overflow=0 | screen lang
 # PIX-683: with Large reading text the French Next line ran off both edges
-# of the screen, « À suivre » and the count cut. It wraps past the title's
-# margins, its foot kept, rising over the dock; the dock's menu opens over
-# all of it. One line at the normal size, and in English.
+# of the screen, « À suivre » and the count cut. It wraps at the top left,
+# and the dock's menu still opens on the canvas. One line at the normal
+# size, and in English.
 fit-next-large | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang screen
 fit-next-large-en | --map town --at 40,30 --seen maren_tin --taken slime_trouble large overflow --lang en | nextsays=.*\(0/3\) overflow=0 | town lang screen
 fit-next | --map town --at 40,30 --seen maren_tin --taken slime_trouble overflow --lang fr | nextsays=Écraser trois gelées.*\(0/3\) overflow=0 | town lang screen

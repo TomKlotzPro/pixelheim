@@ -93,7 +93,7 @@ var _decks := {}
 ## The lead of something that asks for `item_id`, a thing patches grow
 ## (PIX-560): it sends the hero to a map with a page of its own, to ground
 ## its patches grow on, in a region that grows some every day, under the
-## name the map writes over that region, and the line above the dock says so.
+## name the map writes over that region, and the Next line says so.
 func _assert_leads_to_where_it_grows(lead: Dictionary, item_id: String, what: String) -> void:
 	assert_eq(lead["gather"], item_id, "%s: it says what to gather" % what)
 	assert_has(Atlas.ORDER, lead["map_id"], "%s: on a map with a page" % what)

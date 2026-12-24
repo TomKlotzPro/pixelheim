@@ -234,7 +234,7 @@ static func morning(steps: float) -> float:
 	return floorf(steps / day) * day + 0.95 * day
 
 
-## The line above the dock while the night runs: the beat's step and how
+## The Next line while the night runs: the beat's step and how
 ## far it has got.
 static func objective(beat: int, lit: int, embers_left: int, burning: int, dawn_left: float) -> String:
 	var steps := MainQuest.steps()

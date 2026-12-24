@@ -106,7 +106,7 @@ func test_six_costs_stand_clear_of_the_keys_and_the_icons() -> void:
 		for other: Rect2 in seen:
 			assert_false(cost.intersects(other), "clear of its neighbours")
 		seen.append(cost)
-	assert_true(dock.plate.get_global_rect().encloses(seen[0]), "on the dock's plate")
+	assert_true(Rect2(0, 0, 1280, 720).encloses(seen[0]), "on the screen")
 
 
 func test_the_trees_cards_wear_icons_and_keep_one_edge() -> void:
@@ -337,16 +337,3 @@ func test_a_refused_slot_flashes_and_settles() -> void:
 	dock.refuse(9)
 	await wait_seconds(HudDockScript.REFUSED_S + 0.1)
 	assert_eq(slot.modulate, Color.WHITE, "and back")
-
-
-## PIX-543: in Large reading text the "Next" line grew down onto the dock's
-## rim. It stands as much higher as its line is taller.
-func test_the_next_line_keeps_its_margin_in_large_text() -> void:
-	_lend("warrior")
-	var dock := _dock()
-	await wait_process_frames(2)
-	var normal: float = dock.words_top()
-	GameState.settings.large_text = true
-	var large: float = dock.words_top()
-	GameState.settings.large_text = false
-	assert_eq(normal - large, float(HudDock.NEXT_LARGE))

@@ -22329,10 +22329,6 @@ msgid "HP"
 msgstr ""
 
 #: scripts/hud_dock.gd
-msgid "Lv %d %s"
-msgstr ""
-
-#: scripts/hud_dock.gd
 msgid "Map"
 msgstr ""
 
@@ -23025,6 +23021,10 @@ msgid "Fullscreen"
 msgstr ""
 
 #: scripts/options_screen.gd
+msgid "HUD always shown"
+msgstr ""
+
+#: scripts/options_screen.gd
 msgid "Hints"
 msgstr ""
 
@@ -23126,6 +23126,10 @@ msgstr ""
 
 #: scripts/options_screen.gd
 msgid "Shadows"
+msgstr ""
+
+#: scripts/options_screen.gd
+msgid "Skills and potions stay on the screen, and your next step through a fight. Off, they fade and are back the moment they matter."
 msgstr ""
 
 #: scripts/options_screen.gd
@@ -24966,6 +24970,10 @@ msgstr ""
 
 #: scripts/stats_screen.gd
 msgid "HP %d/%d    %s %d/%d"
+msgstr ""
+
+#: scripts/stats_screen.gd
+msgid "Lv %d %s"
 msgstr ""
 
 #: scripts/stats_screen.gd

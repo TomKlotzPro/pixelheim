@@ -54,7 +54,7 @@ const TALK := {
 		"....oo....",
 	],
 }
-## Their inks: parchment and ink for a side quest, the dock's brass for the
+## Their inks: parchment and ink for a side quest, the UI's brass for the
 ## main story, faded parchment while a quest is under way.
 const TALK_TONES := {
 	"plain": {"o": UiStyle.NIGHT, "L": UiStyle.KEY_LIGHT, "F": UiStyle.CREAM, "S": UiStyle.DUSK, "i": UiStyle.INK},

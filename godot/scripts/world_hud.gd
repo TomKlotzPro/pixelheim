@@ -34,21 +34,20 @@ const CARD_TOP := 140.0
 ## The hero's figure about their feet, in the world's pixels: what a title
 ## card never stands on.
 const HERO_BODY := Rect2(-8, -16, 16, 22)
-## The main quest's next step, quietly above the dock (PIX-144): a dark
+## The main quest's next step, quietly at the top left (PIX-144): a dark
 ## pill holding "Next" and the step.
 var objective_box: PanelContainer
-## The line's fade, in or out (update_objective), and the gap a message
-## standing over it keeps (PIX-537).
+## The line's fade, in or out (update_objective), and the gap a plate
+## standing by another keeps (PIX-537).
 var _line_fade: Tween
 const LINE_GAP := 6.0
 var objective_label: Label
 ## Its "Next" tag, kept to size with its words (World.apply_video).
 var objective_tag: Label
-## How wide the Next line's tag and words may run on one line: the title's
-## margins (x 80 to 1200) less the plate's own (PIX-683: a long French step
-## in Large reading text was one line off both edges). Past it they wrap
-## (fit_line).
-const NEXT_WIDTH := 1096.0
+## How wide the Next line's tag and words may run on one line: about half
+## the screen, clear of the clock (PIX-683: a long French step in Large
+## reading text ran off the screen). Past it they wrap (fit_line).
+const NEXT_WIDTH := 740.0
 ## The nameplate over the signed door the hero walks up to (ShopSign).
 var nameplate: PanelContainer
 var nameplate_door := Vector2i(-1, -1)
@@ -72,7 +71,7 @@ var _place_regions := false
 ## The boss slayer's edge while it lasts (PIX-232): a small plate at the top
 ## left, its time running down.
 var edge_plate: PanelContainer
-## Where the hero is headed (Bearing, PIX-239): the line above the dock, the
+## Where the hero is headed (Bearing, PIX-239): the Next line, the
 ## map's goal and the arrow at the view's edge read it; looked at again
 ## twice a second.
 const BEARING_SECONDS := 0.5
@@ -152,9 +151,8 @@ func build() -> void:
 	get_tree().root.size_changed.connect(place)
 
 
-## The Next line (PIX-144): "Next" and the step on a dark plate, centred
-## over the dock whatever the step's length, its words wrapping past
-## NEXT_WIDTH (fit_line).
+## The Next line (PIX-144): "Next" and the step on a dark plate in the top
+## left corner, its words wrapping past NEXT_WIDTH (fit_line).
 func build_line(hud: CanvasLayer) -> void:
 	objective_box = PanelContainer.new()
 	objective_box.add_theme_stylebox_override("panel", UiStyle.plate())
@@ -171,13 +169,13 @@ func build_line(hud: CanvasLayer) -> void:
 	objective_label = UiStyle.plate_text("")
 	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective_row.add_child(objective_label)
-	objective_box.resized.connect(func() -> void: objective_box.position.x = roundf((1280 - objective_box.size.x) / 2.0))
+	objective_box.position = HudDock.EDGE
 	hud.add_child(objective_box)
 
 
 ## The HUD's 1280x720 layout on the screen as it is (PIX-162): along the
-## bottom, centred across, with the sky's tint edge to edge. On a desktop the
-## canvas is 1280x720 and nothing moves.
+## bottom, centred across, its top pieces along the top, with the sky's tint
+## edge to edge. On a desktop the canvas is 1280x720 and nothing moves.
 func place() -> void:
 	if root == null:
 		return
@@ -190,6 +188,23 @@ func place() -> void:
 	# (PIX-433: it ran under it).
 	if Touch.enabled():
 		world.messages.log_box.position.x = Touch.log_left(Touch.view_size(world), Touch.css(world, 1.0)) - root.offset.x
+	_place_top()
+
+
+## The Next line, the clock and its quill along the screen's own top, which on
+## a screen taller than the layout (a tablet, a phone upright) is over it. A
+## line kept through a boss's fight stands under the boss's bar, never on it.
+func _place_top() -> void:
+	var top := HudDock.EDGE.y - root.offset.y
+	if objective_box != null:
+		objective_box.position.y = top
+		var bar := boss_bar.plate.get_rect()
+		if boss_bar.showing() and _line_kept() and objective_box.get_rect().intersects(bar):
+			objective_box.position.y = bar.end.y + LINE_GAP
+	if clock_plate != null:
+		clock_plate.position = Vector2(1280 - HudDock.EDGE.x - clock_plate.size.x, top)
+		# The quill just left of it, on its middle.
+		quill.position = Vector2(clock_plate.position.x - 4 - quill.size.x, top + roundf((clock_plate.size.y - quill.size.y) / 4.0) * 2.0)
 
 
 ## A first-time hint (PIX-160): one short line on the battle log's place
@@ -426,7 +441,14 @@ func _card_clear_of() -> Array[Rect2]:
 	# out's « Up to the mountain road »).
 	if _door_plate().has_area():
 		taken.append(_door_plate())
+	if next_rect().has_area():
+		taken.append(next_rect())
 	return taken
+
+
+## Where the Next line stands while it shows, or nothing.
+func next_rect() -> Rect2:
+	return objective_box.get_rect() if objective_box != null and objective_box.visible and objective_box.modulate.a > 0.0 else Rect2()
 
 
 ## Where the plate of the door the hero stands by is, or nothing.
@@ -455,7 +477,7 @@ func _foe_labels() -> Array[Rect2]:
 
 ## The HUD's plates at the top where they stand over the world, for what
 ## rises there to stay under (WorldFx.keep_clear, PIX-345): the boss bar
-## while it shows, a title card.
+## while it shows, a title card, the Next line.
 func plates_over() -> Array[Rect2]:
 	var plates: Array[Rect2] = []
 	if root == null:
@@ -464,6 +486,8 @@ func plates_over() -> Array[Rect2]:
 		plates.append(to_world(boss_bar.plate.get_global_rect()))
 	if card_up():
 		plates.append(to_world(_card.get_global_rect()))
+	if next_rect().has_area():
+		plates.append(to_world(next_rect()))
 	return plates
 
 
@@ -494,16 +518,14 @@ func words_top_in_world() -> float:
 	return to_world(Rect2(0.0, _words_top(), 0.0, 0.0)).position.y
 
 
-## The top of the HUD's words over the dock (PIX-345): the objective's
-## line, a message's plate while it shows, the battle log while it holds a
-## line (the floor's name on entering it, which the arrow stood on). Only a
-## plate laid out on the screen counts (PIX-378: one not laid out yet, its
-## wrapping words measured at no width, stood far over the top and the
-## arrow's area came out negative).
+## The top of the HUD's words over the dock (PIX-345), or the dock's: a
+## message's plate while it shows, the battle log while it holds a line (the
+## floor's name on entering it, which the arrow stood on). Only a plate laid
+## out on the screen counts (PIX-378: one not laid out yet, its wrapping
+## words measured at no width, stood far over the top and the arrow's area
+## came out negative).
 func _words_top() -> float:
 	var top: float = world.camera_rig.dock_top() if world.camera_rig != null else 720.0
-	if objective_box != null:
-		top = minf(top, objective_box.position.y)
 	var messages: Messages = world.messages
 	if messages != null and messages.message_box.modulate.a > 0.0 and messages.message_box.position.y >= 0.0:
 		top = minf(top, messages.message_box.position.y)
@@ -578,12 +600,13 @@ func update_edge() -> void:
 		edge_plate.add_theme_stylebox_override("panel", UiStyle.plate(12))
 		edge_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		edge_plate.add_child(UiStyle.strong("", 16, UiStyle.LAMP))
-		edge_plate.position = Vector2(24, 16)
 		root.add_child(edge_plate)
 	var seconds := ceili(left)
 	var shown: Label = edge_plate.get_child(0)
 	shown.text = Text.t("Boss slayer +%d%%  %d:%02d") % [roundi(Spoils.SLAYER_DAMAGE * 100), seconds / 60, seconds % 60]
 	edge_plate.reset_size()
+	# Under the Next line's place, whether it shows or not.
+	edge_plate.position = Vector2(HudDock.EDGE.x, objective_box.get_rect().end.y + LINE_GAP)
 
 
 ## The boards on the square, explained the first time the hero walks up.
@@ -609,13 +632,11 @@ func on_hp_changed(hp: int, max_hp: int) -> void:
 		hint("heal")
 
 
-## The line above the dock (PIX-144): the main quest's next step, faded out
-## in a fight (never on the Night of Ash, whose line names the fight's key:
-## PIX-507) and once the story is done; hidden while the world is paused
-## (menus, conversations, cutscenes: the world's _notification). A message
-## stands over the line, never in its place (PIX-571: for 6 to 8 s the
-## banker's words, a quest done or a level hid where to go next; PIX-543 had
-## them take the place in turn, PIX-537 kept both on the Night of Ash only).
+## The line at the top left (PIX-144): the main quest's next step, faded out
+## in a fight unless it is kept (_line_kept), and once the story is done;
+## hidden while the world is paused (menus, conversations, cutscenes: the
+## world's _notification). Messages and the log stand over the dock, never on
+## it (PIX-571).
 func update_objective() -> void:
 	var messages: Messages = world.messages
 	# Where the hero is headed (PIX-239): the followed quest or the story's
@@ -628,24 +649,22 @@ func update_objective() -> void:
 	if text != objective_label.text:
 		objective_label.text = text
 		fit_line()
-	# Where the dock says, so its menu opens clear of it (PIX-388).
-	objective_box.position.y = dock.words_top() if dock != null and dock.top() > 0 else 690.0 - 38
-	# A message stands over the objective line (in its place when the story
-	# is done and there is none) and grows upward, so a long one (a barred
-	# gate, a quest's words) never runs under the dock. Fitted from the
+	# A message stands over the dock and grows upward, so a long one (a
+	# barred gate, a quest's words) never runs under it. Fitted from the
 	# moment it is up, before it shows (PIX-543: the first of a session, not
 	# laid out yet, stood a screen high as it faded in).
+	var under: float = world.camera_rig.dock_top()
 	if messages.up():
 		messages.fit()
-	messages.message_box.position.y = objective_box.position.y + (-LINE_GAP if text != "" else objective_box.size.y) - messages.message_box.size.y
-	# The battle log stands on the objective line, or on a message (PIX-211),
-	# and grows upward, so a long kill never runs into either.
-	var under := objective_box.position.y
+	messages.message_box.position.y = under - LINE_GAP - messages.message_box.size.y
+	# The battle log stands on the dock, or on a message (PIX-211), and grows
+	# upward, so a long kill never runs into either.
 	if messages.message_box.modulate.a > 0.0:
-		under = minf(under, messages.message_box.position.y)
+		under = messages.message_box.position.y
 	messages.log_box.reset_size()
-	messages.log_box.position.y = under - 6 - messages.log_box.size.y
-	var fought: bool = world.foes.in_fight() and not Prologue.line_stays(GameState.progression.prologue)
+	messages.log_box.position.y = under - LINE_GAP - messages.log_box.size.y
+	_place_top()
+	var fought: bool = (boss_bar.showing() or world.foes.in_fight()) and not _line_kept()
 	var target := 1.0 if line_shows(text, fought) else 0.0
 	if objective_box.get_meta("fading_to", -1.0) != target:
 		objective_box.set_meta("fading_to", target)
@@ -653,20 +672,25 @@ func update_objective() -> void:
 		if _line_fade != null:
 			_line_fade.kill()
 		_line_fade = objective_box.create_tween()
-		_line_fade.tween_property(objective_box, "modulate:a", target, 0.3 if target > 0.0 else 0.15)
+		_line_fade.tween_property(objective_box, "modulate:a", target, 0.0 if GameState.settings.reduce_motion else 0.3 if target > 0.0 else 0.15)
 
 
 ## The Next line laid out round its words (PIX-683): one line as wide as
-## they are up to NEXT_WIDTH; past it, wrapped at a message's width
-## (Messages.MESSAGE_WIDTH), so the two plates over the dock read alike;
-## its foot where one line's stands and the lines past the first rising
-## over it (HudDock.next_lift), so the dock's menu and a message stand over
-## it all.
+## they are up to NEXT_WIDTH; past it, wrapped onto as few lines as that
+## width takes and no wider than those need, so no plate hangs empty past
+## its words.
 func fit_line() -> void:
-	var words := ceilf(objective_label.get_theme_font("font").get_string_size(objective_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, objective_label.get_theme_font_size("font_size")).x) + 2
+	var font := objective_label.get_theme_font("font")
+	var px := objective_label.get_theme_font_size("font_size")
+	var tall := func(width: float) -> float:
+		return font.get_multiline_string_size(objective_label.text, HORIZONTAL_ALIGNMENT_LEFT, width, px).y
+	var width := ceilf(font.get_string_size(objective_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x) + 2
 	# Less the tag and the row's gap.
-	var tag := objective_tag.get_minimum_size().x + 8
-	var width := words if words <= NEXT_WIDTH - tag else Messages.MESSAGE_WIDTH - tag
+	var room := NEXT_WIDTH - objective_tag.get_minimum_size().x - 8
+	if width > room:
+		width = ceilf(width / ceilf(width / room))
+		while width < room and tall.call(width) > tall.call(room):
+			width = minf(width + 8, room)
 	# A wrapping label measures its height at the width it has: give it the
 	# width, then its height there (set to the width, it is held to the
 	# height its words took at the old one, and keeps that as its least
@@ -677,8 +701,6 @@ func fit_line() -> void:
 	objective_label.reset_size()
 	objective_box.size = Vector2.ZERO
 	objective_box.reset_size()
-	if dock != null:
-		dock.next_lift = maxf(0.0, objective_label.get_minimum_size().y - objective_label.get_line_height())
 
 
 ## The words after "Next" as they stand now: the Night of Ash's step, the
@@ -693,9 +715,15 @@ func next_line() -> String:
 	return Bearing.line(bearing)
 
 
-## Whether the line above the dock shows: it has words and no fight fades it.
+## Whether the Next line shows: it has words and no fight fades it.
 static func line_shows(text: String, fought: bool) -> bool:
 	return text != "" and not fought
+
+
+## Whether a fight leaves the Next line up: Options' HUD always shown, or the
+## Night of Ash, whose line names the fight's key (PIX-507).
+func _line_kept() -> bool:
+	return GameState.settings.hud_always or Prologue.line_stays(GameState.progression.prologue)
 
 
 ## The Next line looks again as a talk closes: a quest handed in or taken
@@ -760,9 +788,7 @@ func update_clock(steps := -1.0) -> void:
 	_clock_dial.night = DayNight.is_night(steps)
 	_clock_dial.queue_redraw()
 	clock_plate.reset_size()
-	clock_plate.position = Vector2(1280 - 24 - clock_plate.size.x, 16)
-	# The quill just left of it, on its middle.
-	quill.position = Vector2(clock_plate.position.x - 4 - quill.size.x, 16 + roundf((clock_plate.size.y - quill.size.y) / 4.0) * 2.0)
+	_place_top()
 
 
 ## Where the dock, the clock and the quill stand while the HUD shows
@@ -772,7 +798,9 @@ func shown() -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	if root == null or not root.visible:
 		return out
-	for piece: Control in [dock.plate, clock_plate, quill]:
+	var standing: Array[Control] = dock.pieces()
+	standing.append_array([clock_plate, quill])
+	for piece in standing:
 		if piece != null and (piece == quill or piece.is_visible_in_tree()):
 			out.append(Rect2(piece.get_global_rect().position + root.offset, piece.size))
 	return out
@@ -792,9 +820,9 @@ var arrow_over := false
 
 
 ## The arrow at the view's edge (PIX-240): toward the bearing's spot on this
-## map, or the door that starts the way to its map, while it's off screen;
-## gone once it's in view (but over something to gather, PIX-689), with
-## nowhere to head for, with the quest marks
+## map, or the door that starts the way to its map, while it's off screen or
+## behind the Next line; gone once it's in view (but over something to
+## gather, PIX-689), with nowhere to head for, with the quest marks
 ## turned off, or where it would stand on the hero (PIX-462); on the first
 ## night, to its step's place (PIX-426). Gold while it leads the main story,
 ## cream for a side quest or a bounty (PIX-253 step 2).
@@ -809,13 +837,13 @@ func update_arrow() -> void:
 		root.move_child(arrow, hurt_edge.get_index() + 1)
 	arrow.main = leads_story
 	var target := _bearing_point()
-	# Above the words over the dock too (the objective's plate, a message,
-	# the battle log's line: PIX-345, it stood on a dungeon floor's name),
-	# never on them.
+	# Above the words over the dock too (a message, the battle log's line:
+	# PIX-345, it stood on a dungeon floor's name), never on them.
 	var area := arrow_area()
 	var on_screen := Vector2.ZERO
 	if target != Vector2.INF:
-		on_screen = get_viewport().get_canvas_transform() * target
+		on_screen = to_screen(Rect2(target, Vector2.ZERO)).position
+	var behind := next_rect().has_point(on_screen)
 	# Something to gather is a small tuft on the ground, its E cap only
 	# beside it (PIX-689: on screen, the reed patch read as nothing): the
 	# arrow stands over it, pointing down, till the hero is a cell from it.
@@ -826,14 +854,19 @@ func update_arrow() -> void:
 		var patch: Dictionary = world.view.patches.get(bearing["cell"], {})
 		gathering = patch.get("item", "") == bearing["gather"] and Gathering.is_ready(GameState.world, patch["id"])
 	var off: Vector2i = bearing.get("cell", Bearing.NOWHERE) - world.player_cell
-	arrow_over = target != Vector2.INF and area.has_point(on_screen) and gathering and maxi(absi(off.x), absi(off.y)) > 1
-	arrow.visible = target != Vector2.INF and (arrow_over or not area.has_point(on_screen))
+	var seen := area.has_point(on_screen) and not behind
+	arrow_over = target != Vector2.INF and seen and gathering and maxi(absi(off.x), absi(off.y)) > 1
+	arrow.visible = target != Vector2.INF and (arrow_over or not seen)
 	if not arrow.visible:
 		return
 	if arrow_over:
-		var over := get_viewport().get_canvas_transform() * (target - Vector2(0, MapView.TILE))
+		var over := to_screen(Rect2(target - Vector2(0, MapView.TILE), Vector2.ZERO)).position
 		arrow.position = Vector2(over.x, maxf(over.y, area.position.y + Marks.arrow_middle().y)).round()
 		arrow.way = Marks.way_of(Vector2.DOWN)
+	elif behind:
+		# Out from under the line below, right under the goal, pointing up at it.
+		arrow.position = on_screen.round()
+		arrow.way = Marks.way_of(Vector2.UP)
 	else:
 		var from := area.get_center()
 		var heading := (on_screen - from).normalized()
@@ -841,21 +874,27 @@ func update_arrow() -> void:
 		# Drawn for the nearest of eight ways, never turned (PIX-284): its
 		# pixels stay square, and where it stands on the edge says the rest.
 		arrow.way = Marks.way_of(heading)
-	# Never on the clock or its quill (PIX-614: it stood on the clock's plate).
-	for piece: Control in [clock_plate, quill]:
-		if piece != null and piece.is_visible_in_tree():
+	# Never on the clock or its quill (PIX-614: it stood on the clock's
+	# plate), nor on the Next line or the plate under it.
+	for piece: Control in [clock_plate, quill, objective_box, edge_plate]:
+		if piece != null and piece.is_visible_in_tree() and piece.modulate.a > 0.0:
 			arrow.position += Arrow.clear_of(arrow.rect(), piece.get_rect().grow(4.0))
+	# Nor on a villager's mark: under the Next line it stands among them.
+	for marked in _folk_marked():
+		arrow.position += Arrow.clear_of(arrow.rect(), marked)
 	# Never on the hero (PIX-462: at a floor's first step the words over the
 	# dock brought the edge down to them, the way out just past): standing
 	# there, the goal is a step or two off and the arrow has nothing to say.
 	arrow.visible = not arrow.rect().grow(ARROW_CLEAR).intersects(hero_on_screen())
 
 
-## Where the arrow keeps to: the screen inside its inset, above the words
-## over the dock, never of a negative size (PIX-378).
+## Where the arrow keeps to: the screen itself (a phone's is wider than the
+## layout, a tablet's taller) inside its inset, above the words over the
+## dock, never of a negative size (PIX-378).
 func arrow_area() -> Rect2:
-	var bottom := _words_top() - 4.0
-	return Rect2(Vector2(ARROW_INSET, ARROW_INSET), Vector2(1280.0 - 2.0 * ARROW_INSET, maxf(0.0, bottom - 2.0 * ARROW_INSET)))
+	var area := Rect2(-root.offset, Touch.view_size(world)).grow(-ARROW_INSET)
+	area.end.y = maxf(area.position.y, _words_top() - 4.0 - ARROW_INSET)
+	return area
 
 
 ## Where the arrow points in the world, or Vector2.INF for nowhere.
@@ -915,7 +954,13 @@ func update_nameplate() -> void:
 	# A hanging sign's half width on the screen (its bracket's); a signpost,
 	# a hut and a way out have no board to keep clear of.
 	var board := ShopSign.WIDE / 2.0 * canvas.get_scale().x if near.get("node") != null else 0.0
-	nameplate.position = plate_spot(screen, nameplate.size, get_viewport().get_visible_rect().size, board)
+	var view := get_viewport().get_visible_rect().size
+	# From the screen to the layout, which stands in from the edges of a phone's
+	# or a tablet's (the plate stood as far off its door).
+	nameplate.position = plate_spot(screen, nameplate.size, view, board) - root.offset
+	# Under the Next line, never on it.
+	if nameplate.get_rect().intersects(next_rect()):
+		nameplate.position = plate_spot(screen, nameplate.size, view, board, next_rect().end.y + root.offset.y + LINE_GAP) - root.offset
 	# Faded in, and out again while what rises over the world is behind it
 	# (PIX-669: the Hollow King's « +219 XP » and his crown's row went up
 	# behind the way out's plate): a win reads once, the plate stays.
@@ -938,17 +983,18 @@ func drop_nameplate() -> void:
 ## Pushed down by the top edge it would lie over the sign it names (PIX-571:
 ## the Inn's two lines covered its bracket and the top of its board): it
 ## stands beside the sign then, `board` (the sign's half width) off the
-## door's middle, to the east unless only the west has room.
-static func plate_spot(foot: Vector2, plate: Vector2, view: Vector2, board := 0.0) -> Vector2:
+## door's middle, to the east unless only the west has room. `top` is how
+## high it may stand: lower where the Next line is over it.
+static func plate_spot(foot: Vector2, plate: Vector2, view: Vector2, board := 0.0, top := PLATE_EDGE) -> Vector2:
 	var spot := (foot - Vector2(plate.x / 2.0, plate.y)).round()
-	if spot.y < PLATE_EDGE and board > 0.0:
+	if spot.y < top and board > 0.0:
 		spot.x = roundf(foot.x + board)
 		if spot.x + plate.x + PLATE_EDGE > view.x:
 			spot.x = roundf(foot.x - board - plate.x)
-	return Vector2(clampf(spot.x, PLATE_EDGE, maxf(PLATE_EDGE, view.x - plate.x - PLATE_EDGE)), clampf(spot.y, PLATE_EDGE, maxf(PLATE_EDGE, view.y - plate.y - PLATE_EDGE)))
+	return Vector2(clampf(spot.x, PLATE_EDGE, maxf(PLATE_EDGE, view.x - plate.x - PLATE_EDGE)), clampf(spot.y, top, maxf(top, view.y - plate.y - PLATE_EDGE)))
 
 
-## The arrow itself (Marks, PIX-284): a bevelled arrow in the dock's brass,
+## The arrow itself (Marks, PIX-284): a bevelled arrow in the UI's brass,
 ## ringed in the night so it reads on any ground, standing on its middle and
 ## pointing one of eight ways; gold for the main story, cream for anything
 ## else followed (PIX-253 step 2).
@@ -981,13 +1027,14 @@ class Arrow extends Control:
 		draw_texture(Marks.arrow(way, main), -Marks.arrow_middle())
 
 	## The least slide, down or left, that takes the arrow at `at` off
-	## `corner` (the clock's, PIX-614), nothing when it is clear of it.
+	## `corner` (a plate's at the top, PIX-614), nothing when it is clear of it.
 	static func clear_of(at: Rect2, corner: Rect2) -> Vector2:
 		if not at.intersects(corner):
 			return Vector2.ZERO
 		var down := corner.end.y - at.position.y
 		var left := at.end.x - corner.position.x
-		return Vector2(0.0, down) if down <= left else Vector2(-left, 0.0)
+		# Never off the screen's left edge, from a plate standing by it.
+		return Vector2(0.0, down) if down <= left or left > at.position.x else Vector2(-left, 0.0)
 
 	## Where a ray from `from` (inside `area`) along `heading` leaves it.
 	static func edge_point(area: Rect2, from: Vector2, heading: Vector2) -> Vector2:

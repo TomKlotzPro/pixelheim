@@ -1,7 +1,7 @@
 class_name MainQuest
 ## areas: story quest
 ## The main quest (PIX-144): chapters of steps read from the save, so the
-## game can always say what comes next - on the line above the dock, in the
+## game can always say what comes next - on the Next line, in the
 ## journal, from the elder and the mayor. Since PIX-253 it is the story of
 ## Maren's letters in eight chapters: the tin, a letter and its region's
 ## relic for each of the four, then the fifth letter up the mountain road
@@ -179,7 +179,7 @@ static func title_of(number: int) -> String:
 	return String(chapters()[number - 1]["title"])
 
 
-## The line above the dock: "Next: ...", or "" once the story is done.
+## What comes next, said: "Next: ...", or "" once the story is done.
 static func objective(progression: ProgressionState, settlement: SettlementState) -> String:
 	var step := next_step(progression, settlement)
 	return Text.t("Next: %s") % step["text"] if not step.is_empty() else ""

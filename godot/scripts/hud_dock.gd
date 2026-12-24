@@ -1,35 +1,36 @@
 class_name HudDock
 extends Control
 ## areas: screen
-## The hero's dock along the bottom of the screen (PIX-138): one wooden plate
-## in the windows' carved frame, centred, so the rest of the screen is world.
-## Experience runs as a framed strip along its top; the hero's portrait in a
-## slot, name, rank, health and energy in framed bars sit at its left; the
-## skills, each on its number key, and the potions left (PIX-694) in the middle; gold and the menu at its
-## right (PIX-388). The menu opens a panel of every screen, an icon, a name
-## and a key each, and flags points waiting to be spent.
+## The hero's own HUD, in small dark pieces in the screen's bottom corners, so
+## the world is what is seen first. At the left a plate holds the level, the
+## gold, health and energy in framed bars (PIX-388) and experience as a strip
+## along its foot. At the right stands the Menu and, beside it, the skills
+## (each on its number key, no slot for an empty key) and the potions left
+## (PIX-694). In calm play the skills and the potions fade away (`rests`) and
+## come back the moment they matter; the plate and the Menu always stand, and
+## Options keeps it all. The menu opens a panel of every screen, an icon, a
+## name and a key each, and counts points waiting to be spent.
 
-const MARGIN := 8  # canvas pixels between the dock and the screen's bottom
-## A bar's frame, the kit's or the one drawn here; its strip fills the
-## frame's content rect.
-const BAR := Vector2(144, 20)
-const XP_HEIGHT := 10
+## Between the HUD's corner pieces and the screen's edges, in canvas pixels.
+const EDGE := Vector2(24, 16)
+## Between the potion's slot and the Menu; wider on touch, where a tap on the
+## slot is the only way to drink and one just off it opened the Menu.
+const MENU_GAP := 14
+const MENU_GAP_TOUCH := 40
+## A bar's frame, the kit's; its strip fills the frame's content rect.
+const BAR := Vector2(120, 20)
+const XP_HEIGHT := 8
+## Calm this long, the skills and the potions rest; how fast they go, and
+## how fast they are back.
+const REST_AFTER_S := 4.0
+const REST_FADE_S := 0.4
+const WAKE_FADE_S := 0.08
 ## A skill's icon room in its slot (PIX-388): the slot is this and its
-## frame, the kit's (60 round).
+## frame.
 const FACE := 36
 ## A skill's key on a dark tag (UiStyle.tag), standing TAG_RISE above the
 ## slot's outer edge.
 const TAG_RISE := 10
-## Where the HUD's "Next" line stands over the dock (Hud.update_objective):
-## the menu opens over it, clear of it (PIX-388: it hid the line's end).
-const NEXT_RISE := 38
-## How much taller the line stands in Large reading text, BIG's line box
-## for TEXT's (PIX-543: it grew down onto the dock's rim).
-const NEXT_LARGE := 11
-## How much higher it stands again for its lines past the first, its foot
-## kept (Hud.fit_line, PIX-683: a long French step in Large reading text).
-var next_lift := 0.0
-const PORTRAIT := 40
 const BARS := {
 	"hp": [Color("d8433f"), Color("ff8a80")],
 	"mp": [Color("4f7cff"), Color("9fc0ff")],
@@ -60,15 +61,23 @@ const ICON := 32
 const PAD_SKILLS := 3
 
 var world: World
+## The hero's plate, at the bottom left.
 var plate: PanelContainer
-var portrait: AnimatedSprite2D
-var name_label: Label
-var rank_label: Label
+## Over the hero's bars in their plate, empty and hidden: where a
+## companion's health bar goes (show it once it holds one).
+var company: VBoxContainer
+var level_label: Label
 var purse: HBoxContainer
 var bars := {}
 var xp_fill: ColorRect
 var xp_track: ColorRect
 var slots: Array[Dictionary] = []
+## The skills and the potion, left of the Menu: what rests in calm play.
+var skills_row: HBoxContainer
+## Seconds since they last mattered (busy, wake), and the hero's health a
+## frame ago.
+var calm := 0.0
+var _hp_was := 0
 ## The potion's slot, after the skills', and the place `refuse` knows it by.
 const POTION := -1
 var potion := {}
@@ -77,10 +86,10 @@ var potion := {}
 var _potion_now: Array = ["", 0, 0]
 var _potion_shown: Array = []
 var menu_button: Button
-## The Menu's key beside it, the pad's Back, shown while a pad plays (the
-## keyboard has none: its screens each have their own, listed in it); its
-## room is kept either way.
-var menu_key: PanelContainer
+## The Menu's key on its top edge as a skill's is, the pad's Back, shown
+## while a pad plays (the keyboard has none: its screens each have their
+## own, listed in it).
+var menu_key: Panel
 var menu: PanelContainer
 var menu_rows := {}
 ## The menu's lines in order (the screens, then skills 4-6), and the one a
@@ -94,7 +103,6 @@ var _shown: Array = []
 var _beat_left := 0.0
 var _low := false
 var _xp_share := 0.0
-var _xp_ticks: Array[ColorRect] = []
 ## When the skills' shared turn began (PIX-388: the slots' sweep), in
 ## GameClock.played seconds; -1 while the hero may cast.
 var _turn_from := -1.0
@@ -105,47 +113,98 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	plate = PanelContainer.new()
-	plate.add_theme_stylebox_override("panel", UiStyle.window(8, UiStyle.WOOD))
+	plate.add_theme_stylebox_override("panel", UiStyle.plate(10))
 	plate.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(plate)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 6)
+	column.add_theme_constant_override("separation", 3)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	plate.add_child(column)
+	company = VBoxContainer.new()
+	company.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	company.visible = false
+	column.add_child(company)
+	column.add_child(_hero())
 	column.add_child(_xp_line())
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_child(row)
-	row.add_child(_hero())
-	row.add_child(_skills())
-	row.add_child(_purse())
+	skills_row = _skills()
+	add_child(skills_row)
+	add_child(_menu_plank())
 	_build_menu()
 	refresh()
-	plate.resized.connect(_place)
+	for piece: Control in [plate, skills_row, menu_button, menu]:
+		piece.resized.connect(_place)
 	_place.call_deferred()
 
 
-## Centred on the bottom edge; the menu opens above its right end, over
-## the "Next" line.
+## The plate in the bottom left corner, the Menu in the right one with the
+## skills at its left, the tags hanging from their slots level with both
+## feet; the menu opens over them.
 func _place() -> void:
-	plate.position = Vector2(roundf((1280 - plate.size.x) / 2.0), 720 - MARGIN - plate.size.y)
-	menu.position = Vector2(plate.position.x + plate.size.x - menu.size.x, words_top() - menu.size.y - 4)
+	var foot := 720.0 - EDGE.y
+	plate.position = Vector2(EDGE.x, foot - plate.size.y)
+	menu_button.position = Vector2(1280 - EDGE.x - menu_button.size.x, foot - menu_button.size.y)
+	var gap := MENU_GAP_TOUCH if Touch.enabled() else MENU_GAP
+	skills_row.position = Vector2(menu_button.position.x - gap - skills_row.size.x, foot - TAG_RISE - skills_row.size.y)
+	menu.position = Vector2(1280 - EDGE.x - menu.size.x, top() - menu.size.y - 4)
 
 
-## Where the dock begins, for what floats above it (the battle log, messages).
+## Where the pieces begin, resting or not, for what stands above them (the
+## battle log, messages) and for the camera, which so never moves as they
+## come and go.
 func top() -> float:
-	return plate.position.y
+	return minf(plate.position.y, skills_row.position.y - TAG_RISE)
 
 
-## Where the HUD's words over the dock begin: the "Next" line's top.
-func words_top() -> float:
-	return plate.position.y - NEXT_RISE - (NEXT_LARGE if GameState.settings.large_text else 0) - next_lift
+## The pieces that stand on the screen now, for a screen's words to keep off:
+## none while a talk or the dawn puts the dock aside.
+func pieces() -> Array[Control]:
+	if not is_visible_in_tree() or modulate.a <= 0.0:
+		return []
+	var out: Array[Control] = [plate, menu_button]
+	if skills_row.modulate.a > 0.0:
+		out.append(skills_row)
+	return out
 
 
-## Experience: a strip across the dock under the frame's top edge (PIX-388):
-## the dark outline, a wooden trough, the gold fill lit along its top, a
-## notch every tenth; its numbers under the mouse.
+## Whether the skills and the potions step aside: calm for REST_AFTER_S,
+## and nothing keeps them (Options, or a phone: its pad has no button to
+## drink with, the potion's slot is it).
+static func rests(calm_for: float, kept: bool) -> bool:
+	return calm_for >= REST_AFTER_S and not kept
+
+
+## Something they show has changed, or a key of theirs was pressed.
+func wake() -> void:
+	calm = 0.0
+
+
+## Whether they are needed as things stand: a fight, less than half the
+## hero's health (when the heal key is taught), a cast still holding the
+## next, a new skill's hint up, the story's two nights (the first teaches
+## the keys), the menu open or the mouse over them.
+func busy() -> bool:
+	var hero := GameState.hero
+	var story := GameState.progression
+	return world.foes.in_fight() or not world.player.skill_ready \
+		or hero.hp * 2 < int(hero.stats["maxHp"]) \
+		or (world.messages != null and world.messages.hint_up().begins_with("skill")) \
+		or story.prologue != Prologue.DONE or story.bells != Bells.NONE \
+		or menu.visible or skills_row.get_rect().has_point(get_local_mouse_position())
+
+
+## The skills and the potions back at once, or gone softly. Asked before
+## the slots are drawn, so what changes there wakes them the frame after.
+func _rest(delta: float) -> void:
+	var hp := GameState.hero.hp
+	calm = 0.0 if hp < _hp_was or busy() else calm + delta
+	_hp_was = hp
+	var resting := rests(calm, GameState.settings.hud_always or Touch.enabled())
+	var pace := 1.0 if GameState.settings.reduce_motion else delta / (REST_FADE_S if resting else WAKE_FADE_S)
+	skills_row.modulate.a = move_toward(skills_row.modulate.a, 0.0 if resting else 1.0, pace)
+
+
+## Experience: a strip along the plate's foot (PIX-388): the dark outline, a
+## wooden trough, the gold fill lit along its top; its numbers under the mouse.
 func _xp_line() -> Control:
 	xp_track = ColorRect.new()
 	xp_track.color = UiStyle.NIGHT
@@ -172,62 +231,38 @@ func _xp_line() -> Control:
 	shine.size = Vector2(0, 2)
 	shine.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	xp_fill.add_child(shine)
-	for tenth in 9:
-		var tick := ColorRect.new()
-		tick.color = Color(UiStyle.NIGHT, 0.6)
-		tick.size = Vector2(2, XP_HEIGHT - 4)
-		tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		xp_track.add_child(tick)
-		_xp_ticks.append(tick)
 	xp_track.resized.connect(_draw_xp)
 	return xp_track
 
 
-## The hero: the portrait in a slot, name and rank, health and energy.
+## The hero: the level over the gold, then health and energy.
 func _hero() -> Control:
-	var block := HBoxContainer.new()
-	block.add_theme_constant_override("separation", 10)
-	block.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var slot := PanelContainer.new()
-	# The kit's wooden slot round the face (PIX-388).
-	slot.add_theme_stylebox_override("panel", UiStyle.slot())
-	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	slot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	block.add_child(slot)
-	var frame := Control.new()
-	frame.custom_minimum_size = Vector2(PORTRAIT, PORTRAIT)
-	frame.clip_contents = true
-	slot.add_child(frame)
-	portrait = AnimatedSprite2D.new()
-	portrait.position = Vector2(PORTRAIT / 2.0, PORTRAIT / 2.0 + 2)
-	portrait.scale = Vector2(2, 2)
-	frame.add_child(portrait)
-	var lines := VBoxContainer.new()
-	lines.add_theme_constant_override("separation", 2)
-	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lines.alignment = BoxContainer.ALIGNMENT_CENTER
-	block.add_child(lines)
-	var who := HBoxContainer.new()
-	who.add_theme_constant_override("separation", 8)
-	who.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lines.add_child(who)
-	name_label = UiStyle.strong("", 12, UiStyle.CREAM)
-	name_label.custom_minimum_size = Vector2(128, 0)
-	name_label.clip_text = true
-	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	# A name is the player's, never translated (PIX-347).
-	name_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	who.add_child(name_label)
-	rank_label = UiStyle.label("", 12, UiStyle.GOLD)
-	who.add_child(rank_label)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var worth := _lines()
+	row.add_child(worth)
+	level_label = UiStyle.strong("", 12, UiStyle.GOLD)
+	worth.add_child(level_label)
+	purse = UiStyle.purse(0)
+	worth.add_child(purse)
+	var lines := _lines()
+	row.add_child(lines)
 	for key: String in ["hp", "res"]:
 		lines.add_child(_bar(key))
-	return block
+	return row
+
+
+func _lines() -> VBoxContainer:
+	var lines := VBoxContainer.new()
+	lines.add_theme_constant_override("separation", 0)
+	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return lines
 
 
 ## A bar in a frame (PIX-388): the kit's, or a brass rim drawn here; inside
 ## it a dark trough and the fill with a lit top edge; its tag before it and
-## its numbers after, on the wood where they read.
+## its numbers after, on the plate where they read.
 func _bar(key: String) -> Control:
 	var line := HBoxContainer.new()
 	line.add_theme_constant_override("separation", 6)
@@ -263,16 +298,16 @@ func _bar(key: String) -> Control:
 	return line
 
 
-## Six slots, one per skill key: the skill's icon (Shade's, ItemIcons) in
-## the kit's slot, brass when it can be cast, dark while it can't; its key
-## on a dark tab over its top edge; after a cast a veil over every icon draws
-## back up as the skills' shared turn runs out (PIX-388). A click casts it
-## too. A skill with no icon shows its initials. After them, the potion's.
-func _skills() -> Control:
+## A slot per skill key, unseen while it holds none: the skill's icon
+## (Shade's, ItemIcons) in a dark slot, rimmed in brass when it can be cast;
+## its key on a dark tab over its top edge; after a cast a veil over every
+## icon draws back up as the skills' shared turn runs out (PIX-388). A click
+## casts it too. A skill with no icon shows its initials. After them, the
+## potion's.
+func _skills() -> HBoxContainer:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 4)
+	row.add_theme_constant_override("separation", 6)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	for index in Controls.SKILL_KEYS.size():
 		slots.append(_slot(row, func() -> void: world.player.press_skill(index)))
 		_key_tag(index)
@@ -288,8 +323,8 @@ func _skills() -> Control:
 
 ## One slot added to `row`, a click on it doing as its key does (`press`).
 func _slot(row: Control, press: Callable) -> Dictionary:
-	# How far in the icon sits: the kit's frame.
-	var inset := UiStyle.slot().content_margin_left
+	# How far in the icon sits: the slot's frame.
+	var inset := UiStyle.dark_slot(false).content_margin_left
 	var slot := PanelContainer.new()
 	slot.mouse_filter = Control.MOUSE_FILTER_STOP
 	# Its tooltip is a window that samples as its owner does: crisp (PIX-384).
@@ -304,7 +339,7 @@ func _slot(row: Control, press: Callable) -> Dictionary:
 	# The icon's room: the slot grows round it in its frame (PIX-385).
 	face.custom_minimum_size = Vector2(FACE, FACE)
 	slot.add_child(face)
-	var mark := UiStyle.strong("", 16, UiStyle.INK)
+	var mark := UiStyle.strong("", 16, UiStyle.CREAM)
 	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	mark.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -367,37 +402,30 @@ func _tag_key(key: Panel, shown: String) -> void:
 	key.offset_right = key.custom_minimum_size.x / 2.0
 
 
-## Gold, and the menu of screens with its key.
-func _purse() -> Control:
-	var block := VBoxContainer.new()
-	block.add_theme_constant_override("separation", 6)
-	block.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	block.alignment = BoxContainer.ALIGNMENT_CENTER
-	purse = UiStyle.purse(0)
-	# Over the Menu, flush right: the pad's key keeps its room to its left.
-	purse.alignment = BoxContainer.ALIGNMENT_END
-	block.add_child(purse)
-	var line := HBoxContainer.new()
-	line.add_theme_constant_override("separation", 6)
-	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	line.alignment = BoxContainer.ALIGNMENT_CENTER
-	block.add_child(line)
-	menu_key = UiStyle.keycap(Controls.PAD_NAMES["dock_menu"], true)
-	menu_key.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	line.add_child(menu_key)
+## The menu of screens, on a dark plank like the plates'.
+func _menu_plank() -> Button:
 	menu_button = UiStyle.button("Menu", toggle_menu)
-	line.add_child(menu_button)
-	return block
+	for state: String in ["normal", "hover", "pressed"]:
+		menu_button.add_theme_stylebox_override(state, UiStyle.dark_slot(state != "normal", 10))
+	for ink: String in ["font_hover_color", "font_pressed_color"]:
+		menu_button.add_theme_color_override(ink, UiStyle.GOLD)
+	menu_key = UiStyle.tag("")
+	menu_key.anchor_left = 0.5
+	menu_key.anchor_right = 0.5
+	menu_key.offset_top = -TAG_RISE
+	menu_key.offset_bottom = menu_key.offset_top + menu_key.custom_minimum_size.y
+	menu_button.add_child(menu_key)
+	return menu_button
 
 
-## The panel of screens over the dock's right end (PIX-388): an icon, a
+## The panel of screens over the Menu (PIX-388): an icon, a
 ## name and a key each, points waiting in rubric red; the line chosen or
 ## under the mouse lit.
 func _build_menu() -> void:
 	menu = PanelContainer.new()
 	menu.add_theme_stylebox_override("panel", UiStyle.window(12))
 	menu.visible = false
-	# Over the battle log and a message, which rise from the "Next" line.
+	# Over the battle log and a message, which rise from the dock.
 	menu.z_index = 5
 	add_child(menu)
 	var lines := VBoxContainer.new()
@@ -418,7 +446,6 @@ func _build_menu() -> void:
 		var row := _menu_line(lines, cast, null)
 		row["skill"] = index
 		row["id"] = "skill%d" % (index + 1)
-	menu.resized.connect(_place)
 	_show_focus()
 
 
@@ -510,12 +537,14 @@ func toggle_menu() -> void:
 
 func _process(delta: float) -> void:
 	_warn_low_hp(delta)
+	_rest(delta)
 	var colors := hp_colors()
 	if bars["hp"]["fill"].color != colors[0]:
 		bars["hp"]["fill"].color = colors[0]
 		bars["hp"]["shine"].color = colors[1]
 	# The keys a pad or a keyboard shows follow the hands (PIX-388: the Menu's cap).
 	if Controls.pad != _pad_shown:
+		wake()
 		refresh()
 	# The skills change state on their own (a cast spent, energy back), so the
 	# slots follow every frame, redrawn only when something changed.
@@ -536,22 +565,23 @@ func _process(delta: float) -> void:
 	if shown == _shown:
 		return
 	_shown = shown
+	wake()
 	for index in slots.size():
 		var slot: PanelContainer = slots[index]["slot"]
 		var mark: Label = slots[index]["mark"]
 		var has: bool = index < skills.size() and not skills[index].is_empty()
 		var ready: bool = has and states[index]
-		# Ready to cast: a brass rim; spent, too dear or not yet reached: dim.
-		slot.add_theme_stylebox_override("panel", UiStyle.slot("ready" if ready else "spent" if has else ""))
-		# The turn's veil says it while it runs; dimmed, a skill can't be cast for itself.
-		var alpha := 1.0 if ready or not has or _turn_from >= 0.0 else 0.55
-		slot.self_modulate.a = alpha
+		# Ready to cast: a brass rim; spent or too dear: its icon dim.
+		slot.visible = has
+		slot.add_theme_stylebox_override("panel", UiStyle.dark_slot(ready))
 		var icon := ItemIcons.skill(skills[index]["name"]) if has else null
 		var art: TextureRect = slots[index]["art"]
 		art.texture = icon
-		# All but the cost, which must read most when it's too dear (PIX-442).
-		for piece: CanvasItem in [art, mark, slots[index]["key"]]:
-			piece.modulate.a = alpha
+		# The turn's veil says it while it runs; dimmed, a skill can't be cast
+		# for itself. Never its key, washed out over snow, nor its cost, which
+		# must read most when it's too dear (PIX-442).
+		for piece: CanvasItem in [art, mark]:
+			piece.modulate.a = 1.0 if ready or not has or _turn_from >= 0.0 else 0.55
 		mark.text = _initials(skills[index]["name"]) if has and icon == null else ""
 		slot.tooltip_text = _describe(skills[index]) if has else ""
 		var cost: Panel = slots[index]["cost"]
@@ -559,10 +589,12 @@ func _process(delta: float) -> void:
 		if has:
 			UiStyle.tag_text(cost, costs[index][0])
 			(cost.get_node("words") as Label).add_theme_color_override("font_color", BARS["hp"][1] if costs[index][1] else UiStyle.CREAM)
+	# Back to the width of the skills there are.
+	skills_row.reset_size()
 
 
 ## The potion the heal key would drink now, how many are left (a red 0 and
-## the slot dim with none) and the veil till the next one in a fight.
+## the icon dim with none) and the veil till the next one in a fight.
 func _show_potion() -> void:
 	var id: String = _potion_now[0]
 	var gives: int = _potion_now[2]
@@ -573,12 +605,11 @@ func _show_potion() -> void:
 	if shown == _potion_shown:
 		return
 	_potion_shown = shown
+	wake()
 	var slot: PanelContainer = potion["slot"]
-	slot.add_theme_stylebox_override("panel", UiStyle.slot("ready" if id != "" and wait <= 0.0 else "spent"))
+	slot.add_theme_stylebox_override("panel", UiStyle.dark_slot(id != "" and wait <= 0.0))
 	(potion["art"] as TextureRect).texture = ItemIcons.texture(id if id != "" else "potion_hp")
-	for piece: CanvasItem in [potion["art"], potion["key"]]:
-		piece.modulate.a = 1.0 if id != "" else 0.55
-	slot.self_modulate.a = 1.0 if id != "" else 0.55
+	(potion["art"] as TextureRect).modulate.a = 1.0 if id != "" else 0.55
 	slot.tooltip_text = "%s  -  %s" % [Catalog.item_name(id), Text.t("%d HP") % gives] if id != "" else Text.t("No potions left.")
 	UiStyle.tag_text(potion["cost"], str(shown[1]))
 	((potion["cost"] as Panel).get_node("words") as Label).add_theme_color_override("font_color", UiStyle.CREAM if id != "" else BARS["hp"][1])
@@ -596,6 +627,7 @@ func hp_colors() -> Array:
 func refuse(index: int) -> void:
 	if index < POTION or index >= slots.size():
 		return
+	wake()
 	var on: Dictionary = potion if index == POTION else slots[index]
 	var slot: Control = on["slot"]
 	var last: Tween = on.get("flash")
@@ -680,12 +712,7 @@ func _describe(skill: Dictionary) -> String:
 func refresh() -> void:
 	var hero := GameState.hero
 	var pack := GameState.pack
-	var art := GameState.upkeep.hero_art()
-	portrait.sprite_frames = PunyArt.frames(art)
-	portrait.self_modulate = art["tint"]
-	portrait.play(PunyArt.pick(portrait.sprite_frames, "idle", "down"))
-	name_label.text = hero.hero_name
-	rank_label.text = Text.t("Lv %d %s") % [hero.level, Ranks.title(hero.role_id, hero.level)]
+	level_label.text = Text.t("Lv %d") % hero.level
 	UiStyle.purse_set(purse, pack.gold)
 	var resource := Skills.resource_label(hero.role_id)
 	_set_bar("hp", Text.t("HP"), hero.hp, int(hero.stats["maxHp"]), hp_colors())
@@ -693,7 +720,7 @@ func refresh() -> void:
 	_set_bar("res", resource, hero.mp, int(hero.stats["maxMp"]), BARS["en"] if stamina else BARS["mp"])
 	_set_xp(hero.xp, hero.xp_to_next)
 	var keys := GameState.settings.bindings
-	var waiting_any := false
+	var waiting_all := 0
 	for screen: String in menu_rows:
 		var line: Dictionary = menu_rows[screen]
 		var key := _screen_key(screen, keys)
@@ -701,7 +728,7 @@ func refresh() -> void:
 		line["cap"].visible = key != ""
 		# A whole tree's spare points are spent in Stats (PIX-217).
 		var waiting := hero.stat_points + (hero.skill_points if Skills.beyond_open(hero) else 0) if screen == "stats" else (hero.skill_points if screen == "skills" and Skills.tree_open(hero) else 0)
-		waiting_any = waiting_any or waiting > 0
+		waiting_all += waiting
 		line["word"].text = Text.t(line["name"]) + ("  +%d" % waiting if waiting > 0 else "")
 		line["row"]["waiting"] = waiting > 0
 	# Skills 4-6 by name (PIX-215), only for a pad (it has no buttons for
@@ -726,11 +753,12 @@ func refresh() -> void:
 	_tag_key(potion["key"], Controls.say("{key:heal}"))
 	var drink := GameState.upkeep.best_potion()
 	_potion_now = [drink, GameState.upkeep.potions_left(), GameState.upkeep.mends(Catalog.item(drink)) if drink != "" else 0]
-	# Its room stays kept, so the dock's width (and every slot) holds when the hands change.
-	menu_key.modulate.a = 1.0 if _pad_shown else 0.0
-	# Points to spend light the menu, so they're never missed.
-	UiStyle.focus(menu_button, waiting_any)
-	# Back to the size its words need now (a shorter rank, less gold).
+	_tag_key(menu_key, Controls.PAD_NAMES["dock_menu"] if _pad_shown else "")
+	# Points to spend are counted on the Menu, in gold, so they're never missed.
+	menu_button.text = Text.t("Menu") + ("  +%d" % waiting_all if waiting_all > 0 else "")
+	menu_button.add_theme_color_override("font_color", UiStyle.GOLD if waiting_all > 0 else UiStyle.CREAM)
+	# Back to the size their words need now (less gold, no points left).
+	menu_button.reset_size()
 	plate.reset_size()
 
 
@@ -768,13 +796,11 @@ func _set_xp(xp: int, to_next: int) -> void:
 	_draw_xp()
 
 
-## The strip's fill and notches at its width now (it's known once laid out).
+## The strip's fill at its width now (it's known once laid out).
 func _draw_xp() -> void:
 	var inner := maxf(0.0, xp_track.size.x - 4.0)
 	xp_fill.size.x = floorf(inner * _xp_share / 2.0) * 2.0
 	(xp_fill.get_child(0) as Control).size.x = xp_fill.size.x
-	for tenth in _xp_ticks.size():
-		_xp_ticks[tenth].position = Vector2(2.0 + floorf(inner * (tenth + 1) / 10.0 / 2.0) * 2.0, 2.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:

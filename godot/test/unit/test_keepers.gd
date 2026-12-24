@@ -91,7 +91,7 @@ func test_vex_stands_where_the_buildings_put_her() -> void:
 	assert_true(Npcs.keeper_of("town_hall").is_empty(), "the mayor keeps no stall")
 
 
-## The quest's lead (the line above the dock, the arrow, the map) goes to
+## The quest's lead (the Next line, the arrow, the map) goes to
 ## Vex and her cauldron where they are: her stall on the square while her
 ## house is ash (it led to the ruin's shut door), her room once it stands.
 func test_the_first_brew_leads_to_vex_where_she_works() -> void:

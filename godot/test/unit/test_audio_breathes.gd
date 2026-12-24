@@ -29,21 +29,24 @@ func _hush() -> void:
 	Sound._set_ducked(0.0)
 
 
-func _playing(sfx: String) -> Array:
-	return Sound._voices().filter(func(voice: AudioStreamPlayer) -> bool:
-		return voice.playing and voice.stream != null and voice.stream.resource_path.ends_with("/%s.wav" % sfx))
+## The voices `sfx` began on since the last hush, ended or not: a step lasts
+## 45 ms and a slow runner's stall outlasts it, so whether a voice still
+## plays is never asked.
+func _heard(sfx: String) -> Array:
+	return Sound._began.keys().filter(func(voice: AudioStreamPlayer) -> bool:
+		return voice.stream.resource_path.ends_with("/%s.wav" % sfx))
 
 
 func test_a_stinger_varies_and_sounds_once_in_a_breath() -> void:
 	Sound.play("hit_blade")
 	Sound.play("hit_crit")
-	var heard := _playing("hit")
+	var heard := _heard("hit")
 	assert_eq(heard.size(), 1, "two hits in one frame sound once, whatever moments asked")
 	assert_between(heard[0].pitch_scale, 1.0 - Sound.VARY_PITCH, 1.0 + Sound.VARY_PITCH)
 	assert_between(heard[0].volume_db, -Sound.VARY_DB, Sound.VARY_DB)
 	Sound._played_at.clear()
 	Sound.play("hit_blade", false)
-	assert_eq(_playing("hit").filter(func(voice: AudioStreamPlayer) -> bool: return voice.pitch_scale == 1.0).size(), 1, "unvaried when asked")
+	assert_eq(_heard("hit").filter(func(voice: AudioStreamPlayer) -> bool: return voice.pitch_scale == 1.0).size(), 1, "unvaried when asked")
 
 
 ## The audio pass: each sound at its measured level, the hero's hurt lifted
@@ -52,22 +55,19 @@ func test_a_stinger_plays_at_its_own_level() -> void:
 	var level := Sound.level_of("sfx/hurt")
 	assert_gt(level, 0.0)
 	Sound.play("hurt")
-	assert_between(_playing("hurt")[0].volume_db, level - Sound.VARY_DB, level + Sound.VARY_DB)
+	assert_between(_heard("hurt")[0].volume_db, level - Sound.VARY_DB, level + Sound.VARY_DB)
 
 
 func test_steps_alternate_at_their_own_level() -> void:
 	var family: Dictionary = Sound._doc["families"]["step"]
 	Sound.play("step_grass")
-	var first: AudioStreamPlayer = _playing("step")[0]
+	var first: AudioStreamPlayer = _heard("step")[0]
 	var first_pitch := first.pitch_scale
 	assert_eq(first.volume_db, float(family["db"]), "the step family's level, unvaried")
 	Sound._played_at.clear()
 	Sound.play("step_stone")
-	# The first step is short and may have finished on a slow runner, so look only for the new voice.
-	var others: Array = _playing("step").filter(func(voice: AudioStreamPlayer) -> bool: return voice != first)
-	assert_eq(others.size(), 1, "a second voice")
-	if not others.is_empty():
-		assert_ne(others[0].pitch_scale, first_pitch, "left foot, right foot")
+	# On the other voice, or on the first again if it had already ended.
+	assert_true(_heard("step").any(func(voice: AudioStreamPlayer) -> bool: return voice.pitch_scale != first_pitch), "left foot, right foot")
 	assert_true(family["feet"].any(func(pitch: float) -> bool: return is_equal_approx(pitch, first_pitch)), "one of the two feet")
 
 
@@ -78,19 +78,20 @@ func test_every_family_keeps_voices_of_its_own() -> void:
 	var blows: Array = Sound._pools["blow"]
 	for i in blows.size():
 		Sound._played_at.clear()
-		Sound.play("hit_blade")
-	assert_eq(_playing("hit").size(), blows.size(), "every blow's voice busy")
+		# Slowed to 12 s, so none ends before the last has begun.
+		Sound.play("hit_blade", false, 0.01)
+	assert_eq(_heard("hit").size(), blows.size(), "every blow's voice busy")
 	Sound.play("hurt")
 	Sound.play("step_grass")
 	Sound.play("ui_tick")
-	assert_eq(_playing("hurt").size(), 1, "the hero's hurt is heard")
-	assert_eq(_playing("step").size(), 1, "and their step")
-	assert_true(Sound._pools["ui"].any(func(voice: AudioStreamPlayer) -> bool: return voice.playing), "and the page's tick")
+	assert_eq(_heard("hurt").size(), 1, "the hero's hurt is heard")
+	assert_eq(_heard("step").size(), 1, "and their step")
+	assert_true(Sound._pools["ui"].any(func(voice: AudioStreamPlayer) -> bool: return Sound._began.has(voice)), "and the page's tick")
 	Sound._played_at.clear()
 	var oldest: AudioStreamPlayer = blows[0]
 	Sound._began[oldest] = -1
 	Sound.play("hit_blunt")
-	assert_eq(_playing("hit").size(), blows.size(), "a new blow takes the oldest of its own")
+	assert_eq(_heard("hit").size(), blows.size(), "a new blow takes the oldest of its own")
 	assert_ne(Sound._began[oldest], -1, "the one that began first")
 	for family: String in Sound._doc["families"]:
 		var bus: String = Sound._doc["families"][family]["bus"]

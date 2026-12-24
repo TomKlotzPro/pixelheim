@@ -12,7 +12,7 @@
 2. **The opening scene.** New Game plays it first, then hero creation. Read every caption and say whether you understood it.
 3. **Making a hero.** Read every choice before you pick. Pick a warrior unless your brief says otherwise.
 4. **The Night of Ash.** Follow what the game asks. Read every box and say whether you understood it.
-5. **The dawn and the village.** Find out what to do next from what the game shows you: the "Next" line on the dock, the arrow, the journal (Q). Don't guess from what you know of the game. When the Next line, the map's Goal and the journal disagree, that is a finding: say which one points where, then follow the Next line's words.
+5. **The dawn and the village.** Find out what to do next from what the game shows you: the "Next" line at the top left, the arrow, the journal (Q). Don't guess from what you know of the game. When the Next line, the map's Goal and the journal disagree, that is a finding: say which one points where, then follow the Next line's words.
 6. **The first quests.** Take them, do them, hand them in. Fight what the quests send you to.
 7. **If you fall**, see where you wake and whether you understand why. Look in the first command after the wake: the wake line holds the plate 2 to 4.5 s, its words read at 22 letters a second (world_messages.gd:52-54, :470-471).
 
