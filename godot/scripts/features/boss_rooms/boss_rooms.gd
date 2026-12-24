@@ -151,7 +151,13 @@ static func _nest(view: MapView, room: Node2D) -> void:
 		lantern.texture = ItemIcons.texture(LANTERN)
 		lantern.position = Vector2(28.5, 12.5) * TILE
 		room.add_child(lantern)
-		_light(lantern, Vector2.ZERO, 80.0, Lights.LANTERN, 0.6)
+		_light(lantern, Vector2.ZERO, 80.0, Lights.FIRE, 0.4)
+		# The only warm thing down there, and ice turns any light on it white:
+		# the lantern glows for itself too.
+		var glow := Sprite2D.new()
+		glow.texture = Lights.glow_texture(34, Lights.FIRE, 0.4, 6, true)
+		glow.material = Lights.glow()
+		lantern.add_child(glow)
 
 
 ## The King's throne in the hoard's set piece, its urns and strongboxes
@@ -159,8 +165,6 @@ static func _nest(view: MapView, room: Node2D) -> void:
 static func _hoard(view: MapView, room: Node2D) -> void:
 	view.dungeon_objects.erase_cell(Vector2i(46, 12))
 	_lay(room, _nine(Rect2i(44, 11, 5, 3), STEPS))
-	for at: Vector2 in [Vector2(43, 13), Vector2(50, 13), Vector2(46.5, 15.6)]:
-		_art(room, "coins", at)
 	_stand(room, {Vector2i(46, 11): THRONE[0], Vector2i(46, 12): THRONE[1]})
 	_art(room, "hoard", Vector2(43, 15))
 	_art(room, "hoard", Vector2(50, 15)).flip_h = true
