@@ -112,6 +112,12 @@ static func leashed(spot: Vector2, home: Vector2) -> Vector2:
 	return home + (spot - home).limit_length(Packs.tiles("giveUpTiles") - TILE)
 
 
+## Whether a wolf standing `at` has the hero within its dart (hitrun): a
+## cell and a half past its circle.
+static func in_dart(at: Vector2, hero: Vector2, trick: Dictionary) -> bool:
+	return at.distance_to(hero) <= (float(trick["circle"]) + 1.5) * TILE
+
+
 ## Whether a wolf may dart now (a pack takes turns): nobody else's turn
 ## (`taken`), and the breath after the last one over (`free_at`).
 static func may_dart(taken: bool, now: float, free_at: float) -> bool:

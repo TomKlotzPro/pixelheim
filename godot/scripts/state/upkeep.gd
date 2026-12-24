@@ -52,11 +52,17 @@ func heal_hero(amount: int) -> int:
 	return healed_by
 
 
-## Out of a fight every hero's mana or stamina trickles back (PIX-187): a
-## twentieth of it each rest tick, at least one. Returns what came back.
+## The rest ticks that fill an empty hero's mana or energy, whatever the
+## level: twelve seconds of them (Player.REST_TICK). At a twentieth a tick a
+## mage stood 35 seconds between two fights.
+const REST_TICKS := 6
+
+
+## Out of a fight every hero's mana or stamina comes back (PIX-187), whole
+## in REST_TICKS. Returns what came back.
 func regen_resting() -> int:
 	# Candles at home bring it back a point faster (PIX-179).
-	var step := maxi(1, ceili(int(owner.hero.stats["maxMp"]) * 0.05)) + roundi(owner.household.home_buff("regen"))
+	var step := ceili(float(owner.hero.stats["maxMp"]) / REST_TICKS) + roundi(owner.household.home_buff("regen"))
 	var back := mini(int(owner.hero.stats["maxMp"]), owner.hero.mp + step) - owner.hero.mp
 	# Health trickles back too (PIX-206), slowly: a bed or a potion is quicker.
 	var mended := 0

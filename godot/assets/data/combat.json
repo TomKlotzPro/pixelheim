@@ -1441,8 +1441,8 @@
   "gathering": {
     "jobXp": 5,
     "daily": {
-      "forest_herb": 3,
-      "marsh_reed": 3,
+      "forest_herb": 4,
+      "marsh_reed": 9,
       "deep_root": 2,
       "ember_shard": 2,
       "grave_moss": 2,
