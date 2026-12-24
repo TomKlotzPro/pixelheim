@@ -2989,6 +2989,10 @@ msgid "All Three Phases"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "All Together Now"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Also: the town gate moved to the north wall - no more door ping-pong when holding a key"
 msgstr ""
 
@@ -3553,6 +3557,10 @@ msgid "Clearing a floor steps you back out of the door you entered"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Cleave and Divine Storm hit everything inside the sweep you see, and a blow can no longer knock you onto a stair"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Cliffs now stand in the sea, the sand and the roads instead of on a square of grass, and the snow, foam and tints run on across the lines"
 msgstr ""
 
@@ -4046,6 +4054,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Every Word in Place"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Every blow a named monster strikes is marked first: make it miss and it stands open, but stand still and you lose"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7009,6 +7021,10 @@ msgid "Signs of Life"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Signs of the dragon wait along the road, each found once, long before you meet him"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Six common foes have a trick of their own, each shown before it lands, and the Bestiary names it once you have seen it"
 msgstr ""
 
@@ -7917,6 +7933,10 @@ msgid "The Hollow King's guards stand at his feet again for his fight, and wait 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Ice Cave is laid with black ice: you slide straight on until something stops you, and only a roll turns a slide"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Icefin now counts as a fresh fish wherever one is asked"
 msgstr ""
 
@@ -8085,6 +8105,10 @@ msgid "The Satchel"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Sea Cave has a tide: its channels open as the water drains, and rafts lie across them when it comes back"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Sea Cave is a rock arch at the foot of the cliff, the Ashen Mountain's gate a gatehouse with towers, and the Kings' Vault a dark doorway between two stone kings"
 msgstr ""
 
@@ -8202,6 +8226,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The barrels and crates by the doors are drawn where they block, so the gap west of the square reads as it walks"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The big wooden bar is gone: health, energy, skills and gold are small dark pieces in the corners, and the skills fade away when all is calm (\"HUD always shown\" in Options keeps them)"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8350,6 +8378,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The first stone of Your Town: property, the city hall and the settlers come next"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The first time you meet a named monster it makes an entrance: the camera goes to it, and a card gives its name and its place"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9009,6 +9041,10 @@ msgid "The village fountain sits square on its plaza again: the gravel now runs 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The village remembers: after the ending more than twenty people have a word on what you did, and after dark a few leave their usual spot for Sela's bar or a favourite lamp"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The village seen from outside is the village you walk in: its own houses and roofs, the river with its bridge, its fields and woods, inside one ring of its rampart, the road running in through the gate"
 msgstr ""
 
@@ -9222,6 +9258,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Thunder follows the flash, later the farther the strike, and muffled under a roof"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Tide and ice each hide a chest for whoever masters them"
 msgstr ""
 
 #: assets/data/changelog.json

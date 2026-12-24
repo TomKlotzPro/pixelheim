@@ -2989,6 +2989,10 @@ msgid "All Three Phases"
 msgstr "Les trois phases"
 
 #: assets/data/changelog.json
+msgid "All Together Now"
+msgstr "Tous en scène"
+
+#: assets/data/changelog.json
 msgid "Also: the town gate moved to the north wall - no more door ping-pong when holding a key"
 msgstr "Et aussi : la porte de la ville a déménagé sur le mur nord - fini le ping-pong aux portes en gardant une touche enfoncée"
 
@@ -3553,6 +3557,10 @@ msgid "Clearing a floor steps you back out of the door you entered"
 msgstr "Nettoyer un étage vous fait ressortir par la porte d'où vous êtes entré"
 
 #: assets/data/changelog.json
+msgid "Cleave and Divine Storm hit everything inside the sweep you see, and a blow can no longer knock you onto a stair"
+msgstr "Moulinet et Tempête divine touchent tout ce qui se trouve dans l'arc que vous voyez, et un coup ne peut plus vous projeter dans un escalier"
+
+#: assets/data/changelog.json
 msgid "Cliffs now stand in the sea, the sand and the roads instead of on a square of grass, and the snow, foam and tints run on across the lines"
 msgstr "Les falaises se dressent désormais dans la mer, le sable et les routes au lieu d'un carré d'herbe, et la neige, l'écume et les teintes continuent d'une région à l'autre"
 
@@ -4047,6 +4055,10 @@ msgstr "Chaque voix"
 #: assets/data/changelog.json
 msgid "Every Word in Place"
 msgstr "Chaque mot à sa place"
+
+#: assets/data/changelog.json
+msgid "Every blow a named monster strikes is marked first: make it miss and it stands open, but stand still and you lose"
+msgstr "Chaque coup d'un monstre nommé s'annonce : faites-le frapper dans le vide et il reste à découvert, mais restez immobile et vous perdez"
 
 #: assets/data/changelog.json
 msgid "Every camp in the wild is a tent the folk's size in its region's colours, a campfire that lights the ground at night, a bedroll and a log to sit on"
@@ -7009,6 +7021,10 @@ msgid "Signs of Life"
 msgstr "Enseignes"
 
 #: assets/data/changelog.json
+msgid "Signs of the dragon wait along the road, each found once, long before you meet him"
+msgstr "Des signes du dragon jalonnent la route, chacun à trouver une seule fois, bien avant votre rencontre"
+
+#: assets/data/changelog.json
 msgid "Six common foes have a trick of their own, each shown before it lands, and the Bestiary names it once you have seen it"
 msgstr "Six monstres communs ont chacun leur ruse, toujours annoncée avant de frapper, et le Bestiaire la nomme une fois vue"
 
@@ -7917,6 +7933,10 @@ msgid "The Hollow King's guards stand at his feet again for his fight, and wait 
 msgstr "Les gardes du Roi Creux se tiennent de nouveau à ses pieds pour son combat, et attendent sous le trésor une fois l'escalier des Profondeurs des rois ouvert"
 
 #: assets/data/changelog.json
+msgid "The Ice Cave is laid with black ice: you slide straight on until something stops you, and only a roll turns a slide"
+msgstr "Le verglas a gagné la Grotte de glace : on y glisse tout droit jusqu'au premier obstacle, et seule une roulade fait changer de cap"
+
+#: assets/data/changelog.json
 msgid "The Icefin now counts as a fresh fish wherever one is asked"
 msgstr "Le Nageglace compte désormais comme un poisson frais partout où l'on en demande un"
 
@@ -8085,6 +8105,10 @@ msgid "The Satchel"
 msgstr "La sacoche"
 
 #: assets/data/changelog.json
+msgid "The Sea Cave has a tide: its channels open as the water drains, and rafts lie across them when it comes back"
+msgstr "La Grotte marine a sa marée : ses chenaux s'ouvrent quand l'eau se retire, et des radeaux les enjambent quand elle revient"
+
+#: assets/data/changelog.json
 msgid "The Sea Cave is a rock arch at the foot of the cliff, the Ashen Mountain's gate a gatehouse with towers, and the Kings' Vault a dark doorway between two stone kings"
 msgstr "La Grotte marine est une arche de roche au pied de la falaise, la porte de la Montagne des Cendres un corps de garde à tours, et le Caveau des rois une porte sombre entre deux rois de pierre"
 
@@ -8203,6 +8227,10 @@ msgstr "La barre du bas fait peau neuve : le portrait encadré avec son rang e
 #: assets/data/changelog.json
 msgid "The barrels and crates by the doors are drawn where they block, so the gap west of the square reads as it walks"
 msgstr "Les tonneaux et les caisses devant les portes sont dessinés là où ils bloquent : le passage à l'ouest de la place se lit comme il se traverse"
+
+#: assets/data/changelog.json
+msgid "The big wooden bar is gone: health, energy, skills and gold are small dark pieces in the corners, and the skills fade away when all is calm (\"HUD always shown\" in Options keeps them)"
+msgstr "La grande barre en bois a disparu : santé, énergie, compétences et or tiennent en petites pièces sombres dans les coins, et les compétences s'effacent quand tout est calme (« Interface toujours affichée », dans les Options, les garde)"
 
 #: assets/data/changelog.json
 msgid "The breeze is back in 3D: grass, flowers, forest and marsh sway, water shimmers - the same two-frame breath as the classic renderer"
@@ -8351,6 +8379,10 @@ msgstr "La première quête acceptée montre où se trouve le journal, et chaque
 #: assets/data/changelog.json
 msgid "The first stone of Your Town: property, the city hall and the settlers come next"
 msgstr "La première pierre de Votre ville : la propriété, la mairie et les nouveaux habitants suivront"
+
+#: assets/data/changelog.json
+msgid "The first time you meet a named monster it makes an entrance: the camera goes to it, and a card gives its name and its place"
+msgstr "À votre première rencontre, un monstre nommé soigne son entrée : la caméra va vers lui, et une carte donne son nom et son repaire"
 
 #: assets/data/changelog.json
 msgid "The first walk out of the village and the start after making a hero went from half a second frozen to a breath"
@@ -9009,6 +9041,10 @@ msgid "The village fountain sits square on its plaza again: the gravel now runs 
 msgstr "La fontaine du village repose de nouveau bien au milieu de sa place : le gravier passe sous elle dès le Village, et plus aucun bord gris ne dépasse en haut à gauche"
 
 #: assets/data/changelog.json
+msgid "The village remembers: after the ending more than twenty people have a word on what you did, and after dark a few leave their usual spot for Sela's bar or a favourite lamp"
+msgstr "Le village se souvient : après la fin, plus de vingt personnes ont un mot sur ce que vous avez fait, et la nuit venue, quelques-unes quittent leur place habituelle pour le comptoir de Sela ou leur lampe préférée"
+
+#: assets/data/changelog.json
 msgid "The village seen from outside is the village you walk in: its own houses and roofs, the river with its bridge, its fields and woods, inside one ring of its rampart, the road running in through the gate"
 msgstr "Le village vu de l'extérieur est celui où vous marchez : ses propres maisons et toits, la rivière et son pont, ses champs et ses bois, dans un seul anneau de rempart, la route entrant par la porte"
 
@@ -9223,6 +9259,10 @@ msgstr "L'orage sur la Reach"
 #: assets/data/changelog.json
 msgid "Thunder follows the flash, later the farther the strike, and muffled under a roof"
 msgstr "Le tonnerre suit l'éclair, d'autant plus tard qu'il est tombé loin, et assourdi sous un toit"
+
+#: assets/data/changelog.json
+msgid "Tide and ice each hide a chest for whoever masters them"
+msgstr "Marée et verglas cachent chacun un coffre pour qui sait s'y prendre"
 
 #: assets/data/changelog.json
 msgid "Tidy Up"
