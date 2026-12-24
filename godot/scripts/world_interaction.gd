@@ -455,7 +455,8 @@ func _open_stall(shop_id: String, greeting := "") -> void:
 
 
 ## What `npc` says before their own lines, the first of: whose the piece in
-## the hero's pack was, a word on the hero's latest deed (PIX-149), the rain
+## the hero's pack was, what they say once (Npcs.once_line), a word on the
+## hero's latest deed (PIX-149), the rain
 ## or the night. {"line", "heard"}: `heard` marks it said, called only once
 ## it is; {} for none, nor on the two nights whose lines are the story's.
 func _word_of(npc: Dictionary) -> Dictionary:
@@ -465,6 +466,9 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	var piece := Npcs.known_piece(npc, GameState.pack.gear, GameState.progression.story_seen)
 	if piece != "":
 		return {"line": npc["knows"][piece], "heard": GameState.mark_seen.bind(Npcs.known_id(piece))}
+	var once := Npcs.once_line(npc, GameState.progression.story_seen, world.folk.beats())
+	if not once.is_empty():
+		return {"line": once["line"], "heard": GameState.mark_seen.bind(Npcs.said_id(once["id"]))}
 	var reaction := "" if id in GameState.deed_told else Npcs.reaction(npc, GameState.last_deed)
 	if reaction != "":
 		return {"line": reaction, "heard": GameState.deed_told.append.bind(id)}
@@ -632,6 +636,8 @@ func talk(npc: Dictionary) -> void:
 	if npc.has("linesWhen") and not npc.get("seated", false):
 		npc = npc.duplicate()
 		npc["lines"] = Npcs.lines_when(npc["linesWhen"], npc["lines"], world.folk.beats())
+	# Out for the evening, what they say there (Evenings).
+	npc = Evenings.at(npc, GameState.progression, GameState.settlement, GameState.world.steps)
 	# A choice made stays with the one who asked it (PIX-192).
 	var remembered := Quests.after_choice(npc["id"], GameState.progression.quests, Gathering.day_of(GameState.world.steps))
 	if remembered != "":

@@ -7,6 +7,13 @@
       "y": 6,
       "sprite": "maren",
       "name": "Elder Maren",
+      "once": [
+        {
+          "id": "after_elder",
+          "when": [{"kind": "chosen"}],
+          "line": "Five letters I never dared post, and you carried every one. There's nothing left in the tin but buttons. ...I still open it."
+        }
+      ],
       "wander": false,
       "lines": [
         "The gate's open. The old road goes up to his forge, and nowhere else now: the deep ways are shut, and good riddance.",
@@ -58,6 +65,13 @@
       "y": 6,
       "sprite": "keeper",
       "name": "Old Hessa",
+      "once": [
+        {
+          "id": "after_shrine_keeper",
+          "when": [{"kind": "chosen"}],
+          "line": "Somebody put down fifty years of waiting here, the morning after your bells. It took me two days to sweep. I never ask whose."
+        }
+      ],
       "wander": false,
       "minTownTier": 0,
       "lines": [
@@ -87,6 +101,27 @@
       "y": 12,
       "sprite": "ana",
       "name": "Ana",
+      "once": [
+        {
+          "id": "after_ana",
+          "when": [{"kind": "chosen"}],
+          "line": "The dragon went over at breakfast, and I finished my toast. Under the table, but I finished it. I blame you."
+        },
+        {
+          "id": "after_ana_wolf",
+          "when": [{"kind": "chosen"}, {"kind": "hunted", "named": "greymaw"}],
+          "line": "I stepped off the road yesterday. One foot. With Old Greymaw gone, I thought I'd see what it's like. It's grass."
+        }
+      ],
+      "evening": {
+        "mapId": "town",
+        "x": 33,
+        "y": 27,
+        "face": "down",
+        "lines": [
+          "I'm not lost, the dog's lost. I'm where I always am: on the road."
+        ]
+      },
       "wander": true,
       "lines": [
         "The merchant waters down his elixirs, I swear it. Buy the cheese instead.",
@@ -120,6 +155,34 @@
       "y": 28,
       "sprite": "bram",
       "name": "Bram",
+      "once": [
+        {
+          "id": "bram_wheel",
+          "when": [{"kind": "chapterDone", "chapter": 1}],
+          "until": {"kind": "seen", "sceneId": "bells_collar"},
+          "line": "Keep this to yourself. That night, while I was under the beam, the dragon moved my best cheese out of the fire. With one claw. Gently. Who does that?"
+        },
+        {
+          "id": "after_bram_wheel",
+          "when": [{"kind": "chosen"}, {"kind": "seen", "sceneId": "said:bram_wheel"}],
+          "line": "I asked the dragon about my cheese, the one he moved. He said it was a good cheese, and he was sorry about the farm. In that order."
+        },
+        {
+          "id": "after_bram",
+          "when": [{"kind": "chosen"}],
+          "line": "I leaned on the dragon yesterday. He was asleep. Warmest wall in the Reach, and I'd never have met him without you."
+        }
+      ],
+      "evening": {
+        "mapId": "town_inn",
+        "x": 10,
+        "y": 4,
+        "face": "up",
+        "needs": "the_inn",
+        "lines": [
+          "Somebody has to lean on the bar. The wall outside has the night off."
+        ]
+      },
       "wander": true,
       "lines": [
         "I saw a wolf take a whole cheese wheel off a traveler once. Rolled it away and everything.",
@@ -180,6 +243,13 @@
       "y": 2,
       "sprite": "odo",
       "name": "Merchant Odo",
+      "once": [
+        {
+          "id": "after_odo",
+          "when": [{"kind": "chosen"}],
+          "line": "You knocked on every door in the Reach. Now they all write to me! To complain! From THREE towns!"
+        }
+      ],
       "wander": false,
       "lines": [
         "Welcome, welcome! Finest goods this side of the mountain. The counter is always open."
@@ -212,6 +282,13 @@
       "y": 2,
       "sprite": "smith",
       "name": "Smith Hilda",
+      "once": [
+        {
+          "id": "after_hilda",
+          "when": [{"kind": "chosen"}],
+          "line": "That Blackiron ingot has your thumbprint on it, in soot. I've left it. Good work gets signed."
+        }
+      ],
       "wander": false,
       "lines": [
         "The forge takes gold, not promises. Bring me a blade and coin and I will make both sharper.",
@@ -244,6 +321,13 @@
       "y": 2,
       "sprite": "alchemist",
       "name": "Alchemist Vex",
+      "once": [
+        {
+          "id": "after_vex",
+          "when": [{"kind": "chosen"}],
+          "line": "Your first brew looked like a ditch, my child. Then you freed a dragon. I say it was the brew."
+        }
+      ],
       "wander": false,
       "lines": [
         "Herbs, reeds, shards - I pay full price for reagents. The wilds are a garden if you survive them.",
@@ -279,6 +363,13 @@
       "y": 2,
       "sprite": "sela",
       "name": "Innkeeper Sela",
+      "once": [
+        {
+          "id": "after_sela",
+          "when": [{"kind": "chosen"}],
+          "line": "You began with the slimes in my stores, remember? I've kept your first bowl on the shelf. Washed. I'm sentimental, I'm not filthy."
+        }
+      ],
       "wander": false,
       "lines": [
         "Ten gold for a bed and no questions. The bards say my stew brought a man back from the brink.",
@@ -329,6 +420,13 @@
       "y": 4,
       "sprite": "mayor",
       "name": "Mayor Aldric",
+      "once": [
+        {
+          "id": "after_mayor",
+          "when": [{"kind": "chosen"}],
+          "line": "You freed a dragon, so he has to go in the ledger. Resident, or weather? The form only has the two."
+        }
+      ],
       "wander": false,
       "lines": [
         "Pixelheim runs on two things: stubbornness and gold. The first we have. Bring the second to my ledger.",
@@ -354,6 +452,22 @@
       "y": 19,
       "sprite": "mira",
       "name": "Mira the Weaver",
+      "once": [
+        {
+          "id": "after_mira",
+          "when": [{"kind": "chosen"}],
+          "line": "The banner's done: you, five letters and a dragon. I ran out of red halfway down him, so his legs are blue. He says they suit him."
+        }
+      ],
+      "evening": {
+        "mapId": "town",
+        "x": 39,
+        "y": 22,
+        "face": "up",
+        "lines": [
+          "I come out to look at the colours. You can't get that yellow out of an onion. I've tried."
+        ]
+      },
       "wander": true,
       "minTownTier": 2,
       "lines": [
@@ -385,6 +499,22 @@
       "y": 11,
       "sprite": "tomas",
       "name": "Old Tomas",
+      "once": [
+        {
+          "id": "after_tomas",
+          "when": [{"kind": "chosen"}],
+          "line": "In my day nobody freed a dragon. You complained about him, and then you died. ...I prefer your way."
+        }
+      ],
+      "evening": {
+        "mapId": "town",
+        "x": 39,
+        "y": 5,
+        "face": "up",
+        "lines": [
+          "That lamp's my favourite. In my day I lit it with a pole. Don't tell the other lamps."
+        ]
+      },
       "wander": true,
       "minTownTier": 3,
       "lines": [
@@ -481,6 +611,13 @@
       "y": 32,
       "sprite": "child",
       "name": "Pip",
+      "once": [
+        {
+          "id": "after_pip",
+          "when": [{"kind": "chosen"}],
+          "line": "The dragon let me sit on his foot! You're the one who got him out, so you ask him about the tail. Ask him today!"
+        }
+      ],
       "wander": true,
       "minTownTier": 2,
       "lines": [
@@ -515,6 +652,13 @@
       "y": 31,
       "sprite": "child_alt",
       "name": "Nell",
+      "once": [
+        {
+          "id": "after_nell",
+          "when": [{"kind": "chosen"}],
+          "line": "I checked. Five letters, five lanterns, one dragon. You didn't lose any. Pip lost his hat, and he only went to the well."
+        }
+      ],
       "wander": true,
       "minTownTier": 2,
       "lines": [
@@ -545,6 +689,13 @@
       "y": 19,
       "sprite": "brin",
       "name": "Harbourmaster Brin",
+      "once": [
+        {
+          "id": "after_brin",
+          "when": [{"kind": "chosen"}],
+          "line": "Ships ask me what's flying about up north. I say it's a dragon, he's all right, he's with the courier. They pay their dues faster now."
+        }
+      ],
       "wander": false,
       "lines": [
         "Saltmere's small, but she's honest. Mostly. The crabs aren't, and neither are the smugglers.",
@@ -612,6 +763,13 @@
       "y": 18,
       "sprite": "garrick",
       "name": "Foreman Garrick",
+      "once": [
+        {
+          "id": "after_garrick",
+          "when": [{"kind": "chosen"}],
+          "line": "The board over the shaft used to count the days since the last quake. The lads count the days since your last visit now. I'm only passing it on."
+        }
+      ],
       "wander": false,
       "lines": [
         "Blackiron's the best iron in the Reach and the worst place to dig it. Goblins in the upper shafts, something worse below.",
@@ -767,6 +925,13 @@
       "y": 34,
       "sprite": "odile",
       "name": "Odile the Goose-girl",
+      "once": [
+        {
+          "id": "after_odile",
+          "when": [{"kind": "chosen"}],
+          "line": "Duchess bit the dragon, and HE said sorry. Whatever you did to him, courier, could you do it to my geese?"
+        }
+      ],
       "wander": false,
       "lines": [
         "My geese are down on the river. The big one's Duchess. She's bitten a knight.",
@@ -876,6 +1041,13 @@
     {
       "id": "settler_iva",
       "name": "Iva the Healer",
+      "once": [
+        {
+          "id": "after_iva",
+          "when": [{"kind": "chosen"}],
+          "line": "Not one burn this week. Do you know what a healer does without burns? I've started knitting. It's worse than the burns."
+        }
+      ],
       "sprite": "iva",
       "found": {
         "mapId": "mirefen",
@@ -932,6 +1104,23 @@
     {
       "id": "settler_loras",
       "name": "Loras the Bard",
+      "once": [
+        {
+          "id": "after_loras",
+          "when": [{"kind": "chosen"}],
+          "line": "The ballad has its ending, thanks to you. Nobody dies in it. Have you any idea how hard that is to rhyme?"
+        }
+      ],
+      "evening": {
+        "mapId": "town_inn",
+        "x": 18,
+        "y": 5,
+        "face": "down",
+        "needs": "the_inn",
+        "lines": [
+          "I'm trying the ballad out on Sela's regulars. They hum along. It hasn't got a tune yet."
+        ]
+      },
       "sprite": "loras",
       "found": {
         "mapId": "deepwood",
@@ -1071,6 +1260,13 @@
       "id": "saltmere_wenna",
       "about": "PIX-255 (story chapter 2): Tam's sister doesn't ask to be helped; the story brings her home. Once her letter is delivered (`comesHome.letter`) and Tam's Ladle is won (`comesHome.named`), she moves into Sela's inn (`home`, beside Sela's tent while the inn is ash: `homeRuined`) and puts Tam's stew back on the menu: a night at the inn leaves the hero rested `inn.fights` fights longer. The town's tour stops at the inn's door for her homecoming (`homecoming`).",
       "name": "Old Wenna",
+      "once": [
+        {
+          "id": "after_wenna",
+          "when": [{"kind": "chosen"}],
+          "line": "Maren came for her bowl last night, and we talked about the mountain. All of it. It took three bowls. That's your letter's doing."
+        }
+      ],
       "sprite": "wenna",
       "found": {
         "mapId": "saltmere",
@@ -1119,6 +1315,18 @@
       "id": "mines_pell",
       "about": "PIX-255 (story chapter 3): the boy with the canary who took the five down the shafts, old now. Once his letter is delivered (`comesHome.letter`) and the last ingot is up from the Black Seam (`comesHome.named`), he and his canary move in above Hilda's forge (`home`, by her stall on the square while the forge is ash: `homeRuined`), and he works her bellows: her +1s cost a tenth less again (`perkValues.forge`). The town's tour stops at the forge's door for his homecoming (`homecoming`).",
       "name": "Old Pell",
+      "once": [
+        {
+          "id": "after_pell_canary",
+          "when": [{"kind": "chosen"}, {"kind": "questDone", "questId": "pell_canary"}],
+          "line": "You fetched her up out of the bad air, and now she sings at the dragon every morning. He hums back. She says he's flat."
+        },
+        {
+          "id": "after_pell",
+          "when": [{"kind": "chosen"}],
+          "line": "Fifty years I thought those five had forgotten the boy with the canary. Then you came down the road with their post."
+        }
+      ],
       "sprite": "pell",
       "found": {
         "mapId": "blackiron",
@@ -1166,6 +1374,13 @@
       "id": "greyhold_ulla",
       "about": "PIX-255 (story chapter 4): Captain Hale's sergeant, who took Maren's letter for him. Once it's delivered (`comesHome.letter`) and the Hollow Captain has stood down (`comesHome.named`), she brings the old guard to keep Pixelheim's gate (`home`: just inside it, beside its east torch, off the tower PIX-248 raised where she stood), and her wardens dig out the Frostgate road (the avalanche, gates.json, opens on the same step). The town's tour stops at the gate (`homecoming`).",
       "name": "Sergeant Ulla",
+      "once": [
+        {
+          "id": "after_ulla",
+          "when": [{"kind": "chosen"}],
+          "line": "My wardens asked what rank you hold. I said courier. They saluted anyway. I let them."
+        }
+      ],
       "sprite": "ulla",
       "found": {
         "mapId": "greyhold",
@@ -1213,6 +1428,13 @@
       "id": "greyhold_teo",
       "about": "PIX-255 (story chapter 4): Greyhold's chaplain, who wanted the garrison stood down. Once Maren's letter to Captain Hale is delivered and the Hollow Captain has stood down, he brings Greyhold's mended bell to Pixelheim and hangs it in the town hall (`home`); the town's tour stops at the hall (`homecoming`).",
       "name": "Brother Teo",
+      "once": [
+        {
+          "id": "after_teo",
+          "when": [{"kind": "chosen"}],
+          "line": "The dragon asked me, very politely, to ring less. So I ring at noon, and he puts a wing over his head. That's what comes of saving everybody: neighbours."
+        }
+      ],
       "sprite": "monk",
       "found": {
         "mapId": "greyhold",
@@ -1251,6 +1473,22 @@
       "id": "frost_aske",
       "about": "PIX-255 (story chapter 5): Liane paid him to keep her lamp oil dry and her door shut, and he has, for fifty years, standing by the observatory's door at the head of the Frostgate pass. Once Maren's letter is delivered (`comesHome.letter`) and Liane's lantern is up from the glass hall (`comesHome.named`), he comes down to be Pixelheim's lamplighter (`home`, by the square), and keeps the courier's lantern trimmed: it lights the dark a third further (`perkValues.lantern`, LightRig), and the Reach's ember lamps too (PIX-324: each lamp's ring a third wider, Lamps.now). The town's tour stops on the square for his homecoming (`homecoming`).",
       "name": "Aske the Hermit",
+      "once": [
+        {
+          "id": "after_aske",
+          "when": [{"kind": "chosen"}],
+          "line": "Liane said she'd blow her lantern out when they all came home. You brought it down to the others, so I blew it out for her. Then I lit it again. It's a good lamp."
+        }
+      ],
+      "evening": {
+        "mapId": "town",
+        "x": 46,
+        "y": 20,
+        "face": "right",
+        "lines": [
+          "Forty lamps, and I've lit thirty-nine. ...I like to keep one for later."
+        ]
+      },
       "sprite": "hermit",
       "found": {
         "mapId": "frostgate",

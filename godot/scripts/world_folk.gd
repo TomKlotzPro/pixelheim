@@ -73,6 +73,9 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	# And those an answer brought to the square for the day (PIX-623:
 	# Odile and Bram, once she's been told), away from home meanwhile.
 	folk = Choices.seated(folk, map_id, progression, market)
+	# And those who come to this room of the town's for the evening.
+	if map_id != "town" and Catalog.place_name(map_id) == Catalog.place_name("town"):
+		folk.append_array(Evenings.guests(map_id, Npcs.on_map("town", settlement.town_tier, settlers, Town.done_projects(settlement)), progression, settlement, day))
 	return folk
 
 
@@ -91,6 +94,9 @@ func _stand(npc: Dictionary) -> Npc:
 	villager.add_to_group("decor")
 	villager.add_to_group("npcs")
 	world.actors.add_child(villager)
+	# Here for the evening, and it isn't.
+	if npc.get("guest", false) and not DayNight.is_night(GameState.world.steps):
+		villager.set_away(true)
 	return villager
 
 
@@ -199,6 +205,8 @@ func keep_hours(arriving := false) -> void:
 	# who stand put there (PIX-627: one stood between Morvax and the barker).
 	var gathering: bool = map.id == "town" and not night and GameState.progression.prologue == Prologue.DONE \
 		and (DayNight.is_dusk(GameState.world.steps) or GameState.holdings.festival_on())
+	# Whoever the hero's leads wait on stays up, wherever they live.
+	var waited := Evenings.waited_on(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered) if night else ([] as Array[String])
 	var folk: Array[Npc] = []
 	var standing := {}
 	var taken := {}
@@ -215,12 +223,27 @@ func keep_hours(arriving := false) -> void:
 	var spots := Town.gathering_spots(map, standing.merged({world.player_cell: true})) if gathering else ([] as Array[Vector2i])
 	for villager: Npc in folk:
 		var id := String(villager.data["id"])
+		if villager.data.get("guest", false):
+			if villager.away == night and (arriving or not rig.in_view(villager.position, tile)):
+				villager.set_away(not night)
+			continue
 		if not villager.data.get("wander", false) and not id.begins_with("worker_"):
 			continue
 		var home_seen := rig.in_view(MapView.center(villager.home), tile)
-		if villager.away != night and (arriving or (not rig.in_view(villager.position, tile) and (night or not home_seen))):
-			villager.set_away(night)
+		var evening := Evenings.town_cell(villager.data, GameState.progression, GameState.settlement, GameState.world.steps) if map.id == "town" else Npc.NOWHERE
+		var gone := night and evening == Npc.NOWHERE \
+			and (id not in waited or Evenings.out(villager.data, GameState.progression, GameState.settlement, GameState.world.steps))
+		if villager.away != gone and (arriving or (not rig.in_view(villager.position, tile) and (gone or not home_seen))):
+			villager.set_away(gone)
 		if villager.away or id.begins_with("worker_") or not villager.data.get("wander", false):
+			continue
+		if evening != Npc.NOWHERE:
+			villager.gather_at = evening
+			villager.rest_face = String(villager.data["evening"]["face"])
+			# shortcut: their walk goes round nothing (Npc._walk_to_square),
+			# so a wall between keeps them until nobody looks.
+			if villager.cell != evening and (arriving or (not rig.in_view(villager.position, tile) and not rig.in_view(MapView.center(evening), tile))):
+				villager.place_at(evening)
 			continue
 		var free := spots.filter(func(spot: Vector2i) -> bool: return not taken.has(spot))
 		if gathering and villager.gather_at == villager.NOWHERE and not free.is_empty():

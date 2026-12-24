@@ -434,6 +434,7 @@ static func _standing() -> Dictionary:
 	# Market day's keepers by their stalls (PIX-619).
 	for stall: Dictionary in MarketDay.STALLS:
 		spots.append(stall["keeper"])
+	spots.append_array(Evenings.town_cells())
 	for cell: Vector2i in spots:
 		_stood[cell] = true
 	return _stood

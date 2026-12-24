@@ -589,6 +589,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/storm/puddles_layer.gd` — What the rain leaves on a map under the sky (PIX-491)
 - `scripts/features/sway/feature.gd` — The wind in cloth and reeds in the harness (PIX-521, MapLayer.sway, shaders/sway.gdshader)
 - `scripts/features/town_wishes/feature.gd` — The townsfolk's small wishes in the world (PIX-642)
+- `scripts/features/village_remembers/evenings.gd` — Where a few villagers spend their evenings (npcs.json `evening`: a map, a cell, the way they face and what they say there), each for a reason that says who they are
+- `scripts/features/village_remembers/feature.gd` — The village remembers, in the world: Fafnyr's traces as the hero comes on them, his answer to Maren for the roofs and the wood by her wall, his mornings on Hilda's chimney
+- `scripts/features/village_remembers/remembers.gd` — What the valley keeps of Fafnyr, before the collar comes off and after.
 - `scripts/features/wayside_moments/feature.gd` — Wayside moments in the world and the harness (PIX-625).
 - `scripts/features/wayside_moments/wayside_moments.gd` — Someone by the road (PIX-625, After an hour's proposal 11): at most one small scene a day, so a road walked ten times can still say "what's this?".
 - `scripts/features/waysides/feature.gd` — The Reach's wayside lanterns in the harness (PIX-397, step 4)

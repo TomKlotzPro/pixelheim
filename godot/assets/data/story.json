@@ -2062,6 +2062,115 @@
         "text": "Fafnyr: \"From up here they look like a hoard. The good kind. No corners.\"",
         "hold": 4.0
       }
+    ],
+    "roofs": [
+      {
+        "kind": "stage",
+        "stage": "world",
+        "map": "town",
+        "hour": "07:10",
+        "folk": false,
+        "camera": [
+          23,
+          12
+        ]
+      },
+      {
+        "kind": "actor",
+        "name": "fafnyr",
+        "sheet": "mini/RedDragon.png",
+        "family": "mini",
+        "frame": 32,
+        "anim": "walk",
+        "dir": "left",
+        "scale": 2,
+        "path": [
+          [
+            29,
+            12
+          ],
+          [
+            24.5,
+            12
+          ]
+        ],
+        "seconds": 3.6
+      },
+      {
+        "kind": "actor",
+        "name": "maren",
+        "villager": "maren",
+        "anim": "idle",
+        "dir": "right",
+        "cell": [
+          21,
+          11.4
+        ]
+      },
+      {
+        "kind": "camera",
+        "to": [
+          22.5,
+          11.5
+        ],
+        "seconds": 10.0
+      },
+      {
+        "kind": "fade",
+        "to": "clear",
+        "seconds": 0.8
+      },
+      {
+        "kind": "caption",
+        "text": "One morning, before the stalls open, Fafnyr comes up the street on foot. He stops at the house Pixelheim had to build twice.",
+        "hold": 4.6
+      },
+      {
+        "kind": "actor",
+        "name": "fafnyr",
+        "anim": "idle",
+        "dir": "left"
+      },
+      {
+        "kind": "caption",
+        "text": "Fafnyr: \"There was a light in this window. With the collar on, a light is a hook.\"",
+        "hold": 4.4
+      },
+      {
+        "kind": "caption",
+        "text": "Fafnyr: \"That is a reason. It is not an excuse. I looked for one all the way down.\"",
+        "hold": 4.4
+      },
+      {
+        "kind": "caption",
+        "text": "Maren: \"I'm not going to tell you it's all right.\"",
+        "hold": 3.4
+      },
+      {
+        "kind": "caption",
+        "text": "Fafnyr: \"Good. I would not have believed you.\"",
+        "hold": 3.4
+      },
+      {
+        "kind": "caption",
+        "text": "Maren: \"There was a winter's wood stacked against that wall. You could start there.\"",
+        "hold": 4.2
+      },
+      {
+        "kind": "caption",
+        "text": "Fafnyr: \"Wood. ...Round wood. I can do round wood.\"",
+        "hold": 3.6
+      },
+      {
+        "kind": "fade",
+        "to": "black",
+        "seconds": 0.6
+      },
+      {
+        "kind": "caption",
+        "text": "By noon the wood is back against the wall, and there isn't a corner in it. Maren hasn't thanked him. She has asked for kindling.",
+        "hold": 4.8
+      }
     ]
   },
   "moments": {
@@ -2150,5 +2259,89 @@
       "again": "Fifty years of tally marks, a stroke for every lamp lit in the valley. The newest row says forty.",
       "counted": "(Fresh red strokes after the newest row, and under them, in his cramped hand: \"%s\")"
     }
-  ]
+  ],
+  "traces": {
+    "about": "What the hero notices of Fafnyr before the collar comes off (Remembers): each once, in a small narrator's box, as the hero comes within `reach` cells of `at` on `map` with every `when` met and `until` not. He is asleep until the fifth letter shakes the mountain, so he only ever mumbles. A trace never says his name: it is for the second time through.",
+    "list": [
+      {
+        "id": "hollow",
+        "chapter": 3,
+        "map": "overworld",
+        "at": [
+          43,
+          18
+        ],
+        "reach": 5,
+        "when": [
+          {
+            "kind": "chapterDone",
+            "chapter": 2
+          }
+        ],
+        "until": {
+          "kind": "seen",
+          "sceneId": "bells_collar"
+        },
+        "name": "A Hollow in the Ash",
+        "lines": [
+          "Something very large lay down here for a night. First it pushed every stone out to the edge.",
+          "You'd have thought a thing that size could sleep on anything."
+        ]
+      },
+      {
+        "id": "smoke",
+        "chapter": 5,
+        "map": "frostgate",
+        "at": [
+          27,
+          8
+        ],
+        "reach": 4,
+        "when": [
+          {
+            "kind": "chapterDone",
+            "chapter": 4
+          },
+          {
+            "kind": "hunted",
+            "named": "rimefang"
+          }
+        ],
+        "until": {
+          "kind": "delivered",
+          "questId": "letter_morvax"
+        },
+        "name": "A Voice in the Smoke",
+        "lines": [
+          "The wind turns, and brings the mountain's smoke down the pass. There's a voice in it, very large and mostly asleep.",
+          "\"Is that a lamp? Put it out. Please. I can't not look at it.\""
+        ]
+      },
+      {
+        "id": "cough",
+        "chapter": 6,
+        "map": "mountain_road",
+        "at": [
+          24,
+          17
+        ],
+        "reach": 4,
+        "when": [
+          {
+            "kind": "questTaken",
+            "questId": "letter_morvax"
+          }
+        ],
+        "until": {
+          "kind": "delivered",
+          "questId": "letter_morvax"
+        },
+        "name": "Under the Rock",
+        "lines": [
+          "\"Morvax?\" A long breath, somewhere under the road. \"No. Morvax coughs.\"",
+          "\"You walk like someone with a letter. ...It won't be for me.\""
+        ]
+      }
+    ]
+  }
 }
