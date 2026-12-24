@@ -265,7 +265,8 @@ func play_ending(choice := Homecoming.HOME) -> void:
 	})
 	# Hilda's forge, Fafnyr on its roof, then Maren at her shrine.
 	var forge := Homecoming.forge_words()
-	_dragon_on_forge()
+	# Up there whatever the hour, for the tour (Remembers has his mornings).
+	Remembers.show_dragon(world.view, true)
 	stops.append({"at": MapView.center(Homecoming.dragon_cell()) + BUILDING_FRAMING, "line": forge["line"], "detail": forge["detail"]})
 	var maren := Npcs.by_id("elder", GameState.settlement.settlers, done)
 	stops.append({"at": MapView.center(Vector2i(int(maren["x"]), int(maren["y"]))), "line": Homecoming.maren_line()})
@@ -279,58 +280,52 @@ func play_ending(choice := Homecoming.HOME) -> void:
 	world.add_child(tour)
 
 
-## Fafnyr on Hilda's forge for the ending's tour (PIX-253 step 10): his
-## Mini World sheet lying over her chimney, warming his belly, his kind's
-## size on the art's own grid (PIX-314: a little larger drew its pixels
-## uneven), until the hero leaves the square.
-const FORGE_DRAGON_SCALE := 1
-## His belly on the chimney's top, not his feet.
-const FORGE_DRAGON_LIFT := Vector2(0, -6)
+## The group the lanterns below stand in.
+const LANTERN_ROW := "lantern_row"
 
 
-func _dragon_on_forge() -> void:
-	var spec := PunyArt.monster("dragon")
-	var dragon := AnimatedSprite2D.new()
-	dragon.sprite_frames = PunyArt.frames(spec)
-	dragon.scale = Vector2.ONE * FORGE_DRAGON_SCALE
-	dragon.position = MapView.center(Homecoming.dragon_cell()) + FORGE_DRAGON_LIFT
-	dragon.play(PunyArt.pick(dragon.sprite_frames, "idle", "left"))
-	dragon.speed_scale = 0.5
-	dragon.add_to_group("decor")
-	world.actors.add_child(dragon)
-
-
-## Five lanterns in a row on the square (PIX-157), for Maren, Oskar,
-## Liane, Tam and Morvax: Shade's flame on a post, or a warm square.
+## The five lanterns on the square (PIX-157), for Maren, Oskar, Liane, Tam
+## and Morvax, unless the square has them already: they stay there once
+## the story is told (Remembers).
 func set_lanterns() -> void:
-	var spots := Town.lanterns()
-	for i in spots.size():
-		var lantern := Node2D.new()
-		lantern.position = MapView.center(spots[i])
-		lantern.add_to_group("decor")
-		var post := ColorRect.new()
-		post.color = Color("4a3426")
-		post.size = Vector2(2, 9)
-		post.position = Vector2(-1, -7)
-		lantern.add_child(post)
-		var frames := ItemIcons.effect("flame", 10.0)
-		if frames != null:
-			var flame := AnimatedSprite2D.new()
-			flame.sprite_frames = frames
-			flame.scale = Vector2.ONE * 0.5
-			flame.position = Vector2(0, -11)
-			flame.frame = i
-			flame.play()
-			lantern.add_child(flame)
-		else:
-			var glow := ColorRect.new()
-			glow.color = Color(1.0, 0.75, 0.35)
-			glow.size = Vector2(4, 4)
-			glow.position = Vector2(-2, -12)
-			lantern.add_child(glow)
-		# Each lights the square about it once it is dark (PIX-577).
-		lantern.add_child(Lights.make(Vector2(0, -10), 40.0, Lights.LANTERN, Lights.LANTERN_ENERGY, true))
-		world.actors.add_child(lantern)
+	if get_tree().get_nodes_in_group(LANTERN_ROW).any(func(node: Node) -> bool: return not node.is_queued_for_deletion()):
+		return
+	for i in Town.lanterns().size():
+		world.actors.add_child(lantern(i))
+
+
+## Lantern `i` of the row: Shade's flame on a post, or a warm square, its
+## light reaching `reach` pixels (0: a flame and no light).
+static func lantern(i: int, reach := 40.0) -> Node2D:
+	var root := Node2D.new()
+	root.position = MapView.center(Town.lanterns()[i])
+	root.add_to_group("decor")
+	root.add_to_group(LANTERN_ROW)
+	var post := ColorRect.new()
+	post.color = Color("4a3426")
+	post.size = Vector2(2, 9)
+	post.position = Vector2(-1, -7)
+	root.add_child(post)
+	var frames := ItemIcons.effect("flame", 10.0)
+	if frames != null:
+		var flame := AnimatedSprite2D.new()
+		flame.sprite_frames = frames
+		flame.scale = Vector2.ONE * 0.5
+		flame.position = Vector2(0, -11)
+		flame.frame = i
+		flame.material = Lights.unshaded()
+		flame.play()
+		root.add_child(flame)
+	else:
+		var glow := ColorRect.new()
+		glow.color = Color(1.0, 0.75, 0.35)
+		glow.size = Vector2(4, 4)
+		glow.position = Vector2(-2, -12)
+		root.add_child(glow)
+	# Each lights the square about it once it is dark (PIX-577).
+	if reach > 0.0:
+		root.add_child(Lights.make(Vector2(0, -10), reach, Lights.LANTERN, Lights.LANTERN_ENERGY, true))
+	return root
 
 
 ## The festival's colours, and a building's as it stands (PIX-264).

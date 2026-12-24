@@ -595,6 +595,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/tide/tide.gd` — The tide in the sea cave (its idea to play with): the sea breathes in and out on a clock of its own.
 - `scripts/features/tide/tide_layer.gd` — The tide laid on a floor that has its channels or its rafts (Tide), under everyone who walks there.
 - `scripts/features/town_wishes/feature.gd` — The townsfolk's small wishes in the world (PIX-642)
+- `scripts/features/village_remembers/evenings.gd` — Where a few villagers spend their evenings (npcs.json `evening`: a map, a cell, the way they face and what they say there), each for a reason that says who they are
+- `scripts/features/village_remembers/feature.gd` — The village remembers, in the world: Fafnyr's traces as the hero comes on them, his answer to Maren for the roofs and the wood by her wall, his mornings on Hilda's chimney
+- `scripts/features/village_remembers/remembers.gd` — What the valley keeps of Fafnyr, before the collar comes off and after.
 - `scripts/features/wayside_moments/feature.gd` — Wayside moments in the world and the harness (PIX-625).
 - `scripts/features/wayside_moments/wayside_moments.gd` — Someone by the road (PIX-625, After an hour's proposal 11): at most one small scene a day, so a road walked ten times can still say "what's this?".
 - `scripts/features/waysides/feature.gd` — The Reach's wayside lanterns in the harness (PIX-397, step 4)
@@ -795,6 +798,6 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/world_neighbours.gd` — The maps drawn beside the hero's (One Reach, PIX-269, steps 5 and 6).
 - `scripts/world_soundscape.gd` — What the hero hears (Solid Ground, PIX-260: moved out of world.gd as it was)
 - `scripts/world_stage.gd` — The story played over the world (Solid Ground, PIX-260: moved out of world.gd as it was)
-- `scripts/world_tiles.gd` — Tile tables: the tile ids a map file may use (test_map_files refuses any other), which the hero walks on, and their colours on the map screen.
+- `scripts/world_tiles.gd` — Tile tables: the tile ids a map file may use (test_map_files refuses any other) and which the hero walks on.
 - `scripts/yards.gd` — What Pixelheim's households keep about their houses, and the square's dress, by the town's age (PIX-382).
 <!-- layout.py: to here -->

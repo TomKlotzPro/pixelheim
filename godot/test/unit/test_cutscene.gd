@@ -62,6 +62,25 @@ func test_the_opening_ends_on_black_before_hero_creation() -> void:
 	assert_eq([last["kind"], last.get("to")], ["fade", "black"])
 
 
+## Side on, Fafnyr hung over his shadow, which his front frame measures, and
+## seemed to hover (#715's review).
+func test_fafnyr_on_the_ground_stands_on_his_shadow() -> void:
+	var world: World = autofree(FakeWorld.new())
+	world.actors = autofree(Node2D.new())
+	var scene: Cutscene = autofree(Cutscene.new())
+	scene.world = world
+	for scene_id: String in ["bells_collar", "roofs"]:
+		var step: Dictionary = Cutscene.scenes()[scene_id].filter(func(one: Dictionary) -> bool: return one.get("name", "") == "fafnyr" and not one.get("fly", false))[0]
+		scene._stand(step, step)
+		var sprite: AnimatedSprite2D = (scene.cast["fafnyr"] as Node).find_children("*", "AnimatedSprite2D", true, false)[0]
+		var shadow: Sprite2D = (scene.cast["fafnyr"] as Node).find_children("*", "Sprite2D", true, false)[0]
+		var frame := sprite.sprite_frames.get_frame_texture(sprite.animation, 0)
+		assert_string_starts_with(sprite.animation, "idle", "%s: not in his walk, which is his wings" % scene_id)
+		var feet := sprite.position.y + (Ink.used(frame).end.y - frame.get_height() / 2.0) * sprite.scale.y
+		var below := shadow.position.y + shadow.texture.get_height() * shadow.scale.y / 2.0 - feet
+		assert_true(below > 0.0 and below <= sprite.scale.y, "%s: a pixel of shadow under his feet (%s)" % [scene_id, below])
+
+
 func test_esc_skips_to_what_comes_next_once() -> void:
 	var scene := Cutscene.new()
 	var calls := [0]

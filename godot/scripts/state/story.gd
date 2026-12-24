@@ -69,3 +69,8 @@ static func ending_scene(choice: String) -> String:
 ## and the old throne's with the old saves, PIX-319).
 static func _moment(key: String) -> String:
 	return String(_data()["moments"].get(key, ""))
+
+
+## What the hero notices of Fafnyr before the collar comes off (Remembers).
+static func traces() -> Array:
+	return _data()["traces"]["list"]

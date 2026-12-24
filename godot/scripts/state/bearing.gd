@@ -68,7 +68,7 @@ static func after(progression: ProgressionState, settlement: SettlementState, it
 static func _of_post(entry: Dictionary, progression: ProgressionState, settlement: SettlementState) -> Dictionary:
 	var lead := _blank(String(entry["addressed"]), Text.t("To deliver: %s") % entry["addressed"])
 	var who := Post.addressee(entry)
-	var at := Post.spot(who, progression, settlement)
+	var at := Evenings.at(Post.spot(who, progression, settlement), progression, settlement, GameState.world)
 	lead["who"] = who
 	if at.has("mapId"):
 		_at(lead, at["mapId"], Vector2i(int(at.get("x", -1)), int(at.get("y", -1))))
@@ -131,7 +131,7 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 	var when: Dictionary = step["when"]
 	match String(when["kind"]):
 		"questTaken":
-			_at_giver(lead, Quests.by_id(when["questId"]), settlement)
+			_at_giver(lead, Quests.by_id(when["questId"]), progression, settlement)
 		"questDone":
 			_quest_way(lead, Quests.by_id(when["questId"]), progression, settlement, items)
 		"settlers":
@@ -163,7 +163,7 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 			if when["sceneId"] == Letters.scene_id():
 				_at_tin(lead, progression, settlement)
 			elif when["sceneId"] == Letters.confession_id():
-				_at_npc(lead, "elder", settlement)
+				_at_npc(lead, "elder", progression, settlement)
 			else:
 				var reading := Letters.reading(String(when["sceneId"]))
 				if not reading.is_empty():
@@ -197,7 +197,7 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 ## to who gives it.
 static func _quest_way(lead: Dictionary, quest: Dictionary, progression: ProgressionState, settlement: SettlementState, items: Dictionary) -> void:
 	if not progression.quests.has(quest["id"]):
-		_at_giver(lead, quest, settlement)
+		_at_giver(lead, quest, progression, settlement)
 		return
 	var way := of_quest(quest, progression, settlement, items)
 	_follow(lead, way)
@@ -230,7 +230,7 @@ static func of_quest(quest: Dictionary, progression: ProgressionState, settlemen
 	# Carried to someone else (PIX-253): to them, whatever the pack holds.
 	if objective["kind"] == "deliverTo":
 		lead["step"] = String(quest["brief"])
-		_at_npc(lead, objective["to"], settlement)
+		_at_npc(lead, objective["to"], progression, settlement)
 		return lead
 	var ready := Quests.is_ready(quest, progression.quests, items)
 	# A goal of one is counted too until it's met (PIX-599): its label is a
@@ -240,7 +240,7 @@ static func of_quest(quest: Dictionary, progression: ProgressionState, settlemen
 	if ready:
 		var giver := Npcs.by_id(quest["giver"], settlement.settlers)
 		lead["step"] = Text.t("Hand it in to %s.") % String(giver.get("name", quest["giver"]))
-		_at_giver(lead, quest, settlement)
+		_at_giver(lead, quest, progression, settlement)
 		return lead
 	match String(objective["kind"]):
 		"hunt":
@@ -269,7 +269,7 @@ static func of_quest(quest: Dictionary, progression: ProgressionState, settlemen
 					if not keeper.is_empty() and Npcs.at_stall(keeper, Town.done_projects(settlement)):
 						# Crafted at the keeper's stall while the station is
 						# rubble (PIX-283), not behind its shut door.
-						_at_npc(lead, keeper["id"], settlement)
+						_at_npc(lead, keeper["id"], progression, settlement)
 					elif not station.is_empty():
 						_at(lead, station["mapId"], NOWHERE)
 					break
@@ -333,17 +333,17 @@ static func _at_growth(lead: Dictionary, needs: Dictionary, items: Dictionary) -
 	return ""
 
 
-static func _at_giver(lead: Dictionary, quest: Dictionary, settlement: SettlementState) -> void:
+static func _at_giver(lead: Dictionary, quest: Dictionary, progression: ProgressionState, settlement: SettlementState) -> void:
 	if quest.is_empty():
 		return
-	_at_npc(lead, quest["giver"], settlement)
+	_at_npc(lead, quest["giver"], progression, settlement)
 
 
 ## At a villager, where they stand now: a keeper at their stall on the square
 ## while their building is rubble (PIX-283: the lead went to the ruin's shut
-## door), else where they live.
-static func _at_npc(lead: Dictionary, npc_id: String, settlement: SettlementState) -> void:
-	var npc := Npcs.by_id(npc_id, settlement.settlers, Town.done_projects(settlement))
+## door), out for the evening (Evenings), else where they live.
+static func _at_npc(lead: Dictionary, npc_id: String, progression: ProgressionState, settlement: SettlementState) -> void:
+	var npc := Evenings.at(Npcs.by_id(npc_id, settlement.settlers, Town.done_projects(settlement)), progression, settlement, GameState.world)
 	lead["who"] = npc_id
 	if npc.has("mapId"):
 		_at(lead, npc["mapId"], Vector2i(int(npc.get("x", -1)), int(npc.get("y", -1))))
@@ -352,7 +352,7 @@ static func _at_npc(lead: Dictionary, npc_id: String, settlement: SettlementStat
 ## At Maren (PIX-253): in the ashes of her house while her tin waits there
 ## (Npcs.on_map stands her there), else where she always stands.
 static func _at_tin(lead: Dictionary, progression: ProgressionState, settlement: SettlementState) -> void:
-	_at_npc(lead, "elder", settlement)
+	_at_npc(lead, "elder", progression, settlement)
 	var dig := Letters.dig_spot(Town.done_projects(settlement))
 	if dig.x >= 0 and Letters.tin_waits(progression):
 		lead["cell"] = dig

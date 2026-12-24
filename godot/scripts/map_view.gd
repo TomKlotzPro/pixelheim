@@ -518,6 +518,9 @@ func _plan_hamlet() -> void:
 	# settlement's dressing is, with the townsfolk's wishes built (PIX-642).
 	var day := Gathering.day_of(GameState.world.steps)
 	var yards := Yards.plan(data, buildings["pieces"], GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day)) if data.id == "town" else ([] as Array[Dictionary])
+	# And the wood Fafnyr brings Maren.
+	if data.id == "town":
+		yards.append_array(Remembers.wood(GameState.progression))
 	# The farmland round its walls on the Reach (PIX-397), laid the same way.
 	yards.append_array(Farmland.plan(data, GameState.town_tier()))
 	if Hamlet.look_of(data.id) == "" and yards.is_empty():

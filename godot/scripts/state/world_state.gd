@@ -38,6 +38,10 @@ var deepest := 0
 var legend := {}
 ## Tiles walked: turns the day/night wheel. Fractional in play, whole in saves.
 var steps := 0.0
+## Those about on the hero's map who have an evening (Evenings), by id:
+## whether they are at it. Nobody goes in sight, so the hour alone doesn't
+## say: Folk does, each second. Whoever isn't here goes by the hour. Not saved.
+var evenings := {}
 ## Per map, its fog as last packed for a save (`packed_fog`): {seen, count, fog}.
 var _packed := {}
 

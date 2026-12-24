@@ -171,6 +171,21 @@ static func known_piece(npc: Dictionary, gear: Array[Dictionary], seen: Array[St
 	return ""
 
 
+## What `npc` has yet to say once (npcs.json `once`, in its order): the first
+## entry not said (`seen`, the story ledger, holds its said_id) whose every
+## `when` is `met` and whose `until` isn't - Bram on what he saw under the
+## beam, and everyone's word on what the hero did once the story is told.
+static func once_line(npc: Dictionary, seen: Array[String], met: Callable) -> Dictionary:
+	for entry: Dictionary in npc.get("once", []):
+		if said_id(entry["id"]) not in seen and entry["when"].all(met) and not (entry.has("until") and met.call(entry["until"])):
+			return entry
+	return {}
+
+
+static func said_id(entry_id: String) -> String:
+	return "said:" + entry_id
+
+
 static func known_id(item_id: String) -> String:
 	return "known:" + item_id
 
@@ -279,6 +294,8 @@ static func as_npc(recruit: Dictionary, settled: bool, town_tier := 1, done: Var
 		"deedLines": recruit.get("deedLines", {}),
 		"knows": recruit.get("knows", {}),
 		"skyLines": recruit.get("skyLines", {}) if settled else {},
+		"once": recruit.get("once", []) if settled else [],
+		"evening": recruit.get("evening", {}) if settled else {},
 	}
 
 
