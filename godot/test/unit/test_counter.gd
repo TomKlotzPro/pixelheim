@@ -237,6 +237,25 @@ func test_the_numbers_go_up_and_down_against_whats_worn() -> void:
 	assert_false(Trade.worse(rusty, {}), "never worse than nothing")
 
 
+## The pack's word for a piece at a glance.
+func test_the_pack_says_better_worse_or_mixed() -> void:
+	_wear("iron_sword")
+	assert_eq(state.trade.verdict(HeroRules.weapon(state.pack)), "", "worn: nothing to say")
+	assert_eq(state.trade.verdict(_carry("rusty_sword")), "worse")
+	assert_eq(state.trade.verdict(_carry("iron_sword")), "same")
+	var fine := _carry("iron_sword")
+	fine["affixes"] = {"strength": 1}
+	assert_eq(state.trade.verdict(fine), "better")
+	var trade_off := _carry("rusty_sword")
+	trade_off["affixes"] = {"strength": 1}
+	assert_eq(state.trade.verdict(trade_off), "mixed", "a stat up, damage down")
+	var staff := _carry("apprentice_staff")
+	staff["bonus"] = 20
+	assert_eq(state.trade.verdict(staff), "mixed", "it scales with another stat: no plain upgrade")
+	assert_eq(state.trade.verdict(_carry("leather_cap")), "better", "an empty slot")
+	assert_eq(state.trade.verdict({"itemId": "bread", "uid": "x"}), "", "nothing wears it")
+
+
 func test_a_piece_is_set_against_what_wearing_it_takes_off() -> void:
 	assert_eq(state.trade.worn_against("iron_sword"), HeroRules.weapon(state.pack))
 	assert_true(state.trade.worn_against("leather_cap").is_empty(), "a bare head")

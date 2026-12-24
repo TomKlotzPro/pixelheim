@@ -48,6 +48,8 @@ func test_the_opening_says_v2s_captions_in_order_and_holds_each_to_be_read() -> 
 		"Pixelheim. A village under a mountain, and glad of it.",
 		"On top of the mountain a dragon sleeps on a chain. Everyone agrees this is the best place for him.",
 		"Fifty years ago five of the village climbed up to keep it that way. Only one came home, and she never talked about it.",
+		"They set out with five lanterns, one hammer and stew for five.",
+		"One by one the lanterns went out. The mountain kept quiet about it.",
 		"Tonight, the dragon woke up.",
 	])
 	for step: Dictionary in captions:
@@ -239,12 +241,12 @@ func test_the_main_quest_is_v2s_eight_chapters() -> void:
 	# The fifth letter's chapter (PIX-253 step 8): Maren heard out, then the
 	# letter up the mountain road.
 	assert_eq(MainQuest.chapters()[5]["steps"].map(func(step: Dictionary) -> String: return step["text"]), [
-		"Hear Maren out at the shrine", "Climb the mountain road and deliver the fifth letter",
+		"Hear Maren out at the shrine", "Deliver the fifth letter, up the mountain road",
 	])
 	# The Night of Bells (step 9): home, then the night's three beats (§5's Next).
 	assert_eq(MainQuest.chapters()[6]["steps"].map(func(step: Dictionary) -> String: return step["text"]), [
 		"Run home: the dragon is awake", "Light the five lanterns on the square",
-		"Drive off the embers and douse the fires", "Hold the square until dawn",
+		"Drive off the embers", "Hold the square until dawn",
 	])
 	# Home (step 10): Morvax's choice, the story's last word.
 	assert_eq(MainQuest.chapters()[7]["steps"].map(func(step: Dictionary) -> String: return step["text"]), [
@@ -253,7 +255,7 @@ func test_the_main_quest_is_v2s_eight_chapters() -> void:
 	var first: Array = MainQuest.chapters()[0]["steps"].filter(func(step: Dictionary) -> bool: return not step.get("optional", false) or step["id"] == "rebuild")
 	assert_eq(first.map(func(step: Dictionary) -> String: return step["text"]), [
 		"Help Maren dig through what's left of her house", "Ask Sela the innkeeper for work",
-		"Flatten three slimes in the fields east of town, then see Sela", "Put a roof back on Sela's inn",
+		"Flatten three slimes in the fields east of town", "Put a roof back on Sela's inn",
 	])
 
 

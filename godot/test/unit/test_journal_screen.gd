@@ -223,19 +223,44 @@ func test_the_old_chapters_open_their_new_pages() -> void:
 	assert_eq(screen.tab, "quests", "the bounties are threads among the rest")
 
 
-func test_the_letters_turn() -> void:
+## The Letters page opens on the letter to deliver now, the others a line
+## each, and W/S or a click open another.
+func test_the_letters_open_one_at_a_time() -> void:
 	GameState.questing.open_tin()
 	GameState.questing.deliver("saltmere_wenna")
 	GameState.questing.deliver("mines_pell")
 	_open("letters")
 	assert_eq(screen.pages.size(), 5, "four letters and the fifth, in the satchel's order")
-	# Laid out, its room under fitted, so the page knows how far it runs.
-	await wait_process_frames(3)
-	var runs_over: bool = screen.pages[-1].get_parent().size.y > screen.scroll.size.y
-	_key(KEY_S)
-	assert_eq(screen.from, 1 if runs_over else 0, "S turns to the next while there's more below")
+	assert_eq(_opened(), [2], "Hale's, the next to deliver")
+	assert_true(_shown(Quests.by_id("letter_hale")["brief"]), "and what to do with it")
+	assert_false(_shown(Quests.by_id("letter_wenna")["letter"][0]), "Wenna's is folded")
 	_key(KEY_W)
-	assert_eq(screen.from, 0, "W turns back")
+	_key(KEY_W)
+	assert_eq(_opened(), [0])
+	assert_true(_shown(Quests.by_id("letter_wenna")["letter"][0]), "opened, it reads")
+	_key(KEY_W)
+	assert_eq(_opened(), [0], "nothing over the first")
+	_click(screen.pages[4])
+	assert_eq(_opened(), [4], "a click opens the fifth")
+
+
+## All told, the last letter is the one open.
+func test_a_finished_hero_opens_on_the_last_letter() -> void:
+	GameState.questing.open_tin()
+	for who: String in ["saltmere_wenna", "mines_pell", "greyhold_ulla", "frost_aske"]:
+		GameState.questing.deliver(who)
+	GameState.progression.quests["letter_morvax"] = {"progress": 1, "done": true}
+	_open("letters")
+	assert_eq(_opened(), [screen.pages.size() - 1])
+
+
+func _opened() -> Array:
+	return range(screen.pages.size()).filter(func(at: int) -> bool: return screen.pages[at].get_meta("letter").visible)
+
+
+## Whether a Label on the page that isn't folded away says `text`.
+func _shown(text: String) -> bool:
+	return screen.content.find_children("*", "Label", true, false).any(func(label: Label) -> bool: return label.is_visible_in_tree() and text in label.text)
 
 
 ## Every turn of the Feats brings a whole entry to the top, the last one
@@ -277,21 +302,11 @@ func test_the_main_story_is_the_satchel() -> void:
 	GameState.questing.deliver("saltmere_wenna")
 	_open()
 	var story: Array = screen.rows.filter(func(row: Dictionary) -> bool: return row["group"] == "story").map(func(row: Dictionary) -> String: return row["id"])
-	assert_eq(story.slice(0, 5), [Journal.STORY, "letter_wenna", "letter_pell", "letter_hale", "letter_aske"])
+	assert_eq(story.slice(0, 4), [Journal.STORY, "letter_pell", "letter_hale", "letter_aske"], "what's left to deliver")
 	assert_true(_says("The courier's satchel"), "named over the letters")
-	assert_true(_says("Letter to Old Wenna, Saltmere"))
-	assert_true(_says("Letter to Morvax: Maren keeps this one."), "and the fifth, that she keeps")
-	var wenna := _row_of("letter_wenna")
-	var on_row: Array = screen.cards[wenna]["card"].find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
-	assert_true(Text.t("DELIVERED") in on_row, "delivered, on its row")
-	assert_true("Wenna answered, with Tam's last postcard." in on_row, "and who answered")
-	for i in wenna:
-		_key(KEY_S)
-	assert_string_contains(screen.detail.text, "I've brought cheese.", "chosen, its answer under the list")
-	_key(KEY_E)
-	assert_eq(GameState.progression.tracked, "", "a letter delivered isn't followed")
+	assert_true(_says("Maren's letters delivered: 1."), "the one delivered is a line")
 	assert_eq(_marked(), [Journal.STORY])
-	for i in _row_of("letter_pell") - wenna:
+	for i in _row_of("letter_pell"):
 		_key(KEY_S)
 	_key(KEY_E)
 	assert_eq(GameState.progression.tracked, "letter_pell", "one to deliver is")
@@ -430,3 +445,14 @@ func test_no_quest_open_is_not_none_taken() -> void:
 	assert_true(_says("No quests open now."))
 	assert_false(_says("No quests taken yet"))
 	assert_true(_says("Done: "))
+
+
+## After the credits the top still says what's open, and that the story's told.
+func test_a_finished_hero_reads_what_is_still_open() -> void:
+	GameState.progression.quests = {"slime_trouble": {"progress": 0, "done": false}}
+	GameState.progression.story_seen.append_array(["bells_collar", Story.ending_scene(Homecoming.HOME)])
+	_open()
+	assert_eq(screen.now_step.text, _lead()["step"])
+	assert_eq(_lead()["quest_id"], "slime_trouble")
+	assert_true(_says("The story is told"))
+	assert_eq(_marked(), ["slime_trouble"])
