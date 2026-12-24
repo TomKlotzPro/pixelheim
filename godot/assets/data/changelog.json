@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.475.0",
+      "date": "2026-12-24",
+      "codename": "Clear as Day",
+      "notes": [
+        "The pack says at a glance whether a piece is better, worse or mixed against what you wear, and lists each number that changes",
+        "The journal opens on what to do now and the chapter you are in; Maren's letters are on their own page, folded, the one still to deliver open",
+        "The Next line names one thing to do and where, in every chapter, and still has an idea for you after the ending",
+        "The opening moves faster: words over the climb, and one roof fewer to douse"
+      ]
+    },
+    {
       "version": "0.474.0",
       "date": "2026-12-24",
       "codename": "Every Hand Its Own",

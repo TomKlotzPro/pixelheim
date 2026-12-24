@@ -17,6 +17,16 @@ func _lead() -> Dictionary:
 	return Bearing.active(state.progression, state.settlement, state.pack.items)
 
 
+## The settler step says where: who'd come first, or whose ask is in hand.
+func test_a_settler_to_bring_home_has_a_place() -> void:
+	var step := MainQuest.step("settler")
+	var lead := Bearing.of_step(step, state.progression, state.settlement, state.pack.items)
+	assert_eq(lead["who"], "settler_iva")
+	assert_eq(lead["map_id"], Npcs.by_id("settler_iva", [])["mapId"])
+	state.progression.quests["wren_leather"] = {"progress": 0, "done": false}
+	assert_eq(Bearing.of_step(step, state.progression, state.settlement, state.pack.items)["quest_id"], "wren_leather")
+
+
 func test_a_new_hero_is_sent_to_maren_then_sela() -> void:
 	# Maren's tin first (PIX-253), in the ashes of her house.
 	var dig := _lead()

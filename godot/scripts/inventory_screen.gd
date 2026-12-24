@@ -3,7 +3,8 @@ extends Screen
 ## areas: screen
 ## The pack and the paperdoll (Inventory.tsx): the hero dressed in what they
 ## wear, nine slots around them and the numbers that gear makes; beside it
-## everything carried, by category. E equips, takes off, drinks or places;
+## everything carried, by category, a piece of gear marked better, worse or
+## mixed against what's worn (Trade.verdict). E equips, takes off, drinks or places;
 ## X drops one, Z the whole stack. A/D switch tabs, W/S choose, I or Esc
 ## closes, and every row and slot is clickable. The world holds still.
 ## The Craft tab is the guide to crafting (the web's craft tab): every recipe
@@ -73,6 +74,9 @@ var list_tall := LIST.y
 var footer: HBoxContainer
 ## The chosen row's whole name, over `about`, when the row shortened it.
 var about_name: Label
+## A piece not worn, number by number against what it would replace, in the
+## counter's look, over `about`.
+var against: HFlowContainer
 ## Which rows shortened their names to fit (PIX-298), by index.
 var cut: Array[bool] = []
 var status: Label
@@ -137,6 +141,11 @@ func _open() -> void:
 	add_child(notes)
 	about_name = Layout.wrapped(UiStyle.strong("", 14, UiStyle.INK), LIST.x)
 	notes.add_child(about_name)
+	against = HFlowContainer.new()
+	against.custom_minimum_size.x = LIST.x
+	against.add_theme_constant_override("h_separation", 18)
+	against.add_theme_constant_override("v_separation", 0)
+	notes.add_child(against)
 	about = UiStyle.label("", UiStyle.reading(14), UiStyle.FADED)
 	reader = Layout.reader(about, LIST.x)
 	reader.get_v_scroll_bar().changed.connect(_set_footer)
@@ -206,7 +215,9 @@ func _refresh() -> void:
 	cut.resize(rows.size())
 	for index in rows.size():
 		list.add_child(_row(index))
-	Layout.read(reader, _about(rows[selected]) if not rows.is_empty() else "", ABOUT_LINES)
+	_fill_against()
+	# The numbers take a line of the strip from the description, which pages.
+	Layout.read(reader, _about(rows[selected]) if not rows.is_empty() else "", ABOUT_LINES - (1 if against.visible else 0))
 	# A name its row cut short is read whole here (PIX-298).
 	about_name.text = _row_name(rows[selected]) if not rows.is_empty() and cut[selected] else ""
 	about_name.add_theme_color_override("font_color", _rarity_color(rows[selected]) if not rows.is_empty() else UiStyle.INK)
@@ -221,6 +232,48 @@ func _refresh() -> void:
 		var pitch := int((list.get_child(0) as Control).get_combined_minimum_size().y) + gap
 		scroll.scroll_vertical = clampi(scroll.scroll_vertical, (selected + 1) * pitch - gap - int(list_tall), selected * pitch)
 	_set_footer()
+
+
+## The chosen piece's numbers that change if it's worn, and the stat it
+## scales with when the weapon in hand scales with another.
+func _fill_against() -> void:
+	Layout.clear(against)
+	var piece: Dictionary = rows[selected].get("piece", {}) if not rows.is_empty() else {}
+	if not piece.is_empty() and GameState.trade.verdict(piece) != "":
+		var worn := GameState.trade.worn_against(piece["itemId"])
+		var mine := Trade.numbers(piece)
+		var steps := Trade.compare(piece, worn)
+		for key: String in steps:
+			if steps[key] != 0:
+				against.add_child(ShopScreen.number_line(key, int(mine.get(key, 0)), int(steps[key])))
+		if not worn.is_empty() and not Trade.same_scaling(piece, worn):
+			against.add_child(UiStyle.label(Text.t("Scales with %s") % Text.t(Skills.ABBR.get(String(Catalog.item(piece["itemId"]).get("scaling", "strength")), "STR")), UiStyle.reading(14), UiStyle.INK))
+	against.visible = against.get_child_count() > 0
+
+
+## A piece's verdict (Trade.verdict) as its row shows it: the counter's arrows
+## and a word, so never by colour alone; null for a piece with none.
+static func _verdict_mark(verdict: String) -> Control:
+	if verdict == "":
+		return null
+	var mark := HBoxContainer.new()
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mark.add_theme_constant_override("separation", 6)
+	mark.set_meta("verdict", verdict)
+	if verdict in ["better", "mixed"]:
+		mark.add_child(UiStyle.trend(true))
+	if verdict in ["worse", "mixed"]:
+		mark.add_child(UiStyle.trend(false))
+	match verdict:
+		"better":
+			mark.add_child(UiStyle.strong(Text.t("BETTER"), 15, UiStyle.GAIN))
+		"worse":
+			mark.add_child(UiStyle.strong(Text.t("WORSE"), 15, UiStyle.LAMP))
+		"mixed":
+			mark.add_child(UiStyle.strong(Text.t("MIXED"), 15, UiStyle.INK))
+		"same":
+			mark.add_child(UiStyle.strong(Text.t("AS GOOD"), 15, UiStyle.FADED))
+	return mark
 
 
 ## Gear first, then stacks, each by category then name; the tab filters.
@@ -289,7 +342,7 @@ func _row(index: int) -> Control:
 		stats = stat_line(item, int(piece["bonus"]) + int(piece.get("deepBonus", 0)), Economy.gear_value(piece), InventoryState.shown_affixes(piece))
 	else:
 		stats = stat_line(item, 0, int(item["value"]))
-	_row_words(index, panel, _row_name(row), _rarity_color(row), stats, tag)
+	_row_words(index, panel, _row_name(row), _rarity_color(row), stats, tag, _verdict_mark(GameState.trade.verdict(row["piece"])) if row["kind"] == "gear" else null)
 	return panel
 
 
@@ -335,7 +388,7 @@ func _row_panel(index: int) -> PanelContainer:
 ## ("Grande hache d'acier cendré des forges profondes de perspicacité")
 ## with ÉQUIPÉ after them pushed every row past the page, and "E retirer"
 ## under the scrollbar.
-func _row_words(index: int, panel: PanelContainer, name: String, ink: Color, small: String, tag: String) -> void:
+func _row_words(index: int, panel: PanelContainer, name: String, ink: Color, small: String, tag: String, mark: Control = null) -> void:
 	var line := panel.get_child(0) as HBoxContainer
 	# What the words may take: the row less its frame and what stands before them.
 	var room := panel.custom_minimum_size.x - panel.get_theme_stylebox("panel").get_minimum_size().x
@@ -347,23 +400,24 @@ func _row_words(index: int, panel: PanelContainer, name: String, ink: Color, sma
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(text)
 	var title := UiStyle.strong(name, 15, ink)
-	cut[index] = _beside(text, title, UiStyle.strong(tag, 15, ink), room)
+	cut[index] = _beside(text, title, mark if mark != null else UiStyle.strong(tag, 15, ink), room)
 	_beside(text, UiStyle.label(small, 12, UiStyle.FADED), UiStyle.label(_primary_label(rows[index]), 13, UiStyle.LAMP if index == selected else UiStyle.FADED), room)
 
 
 ## One line of a row: `words` filling it, shortened to fit `room` beside
-## `right` (kept whole at its end, when it says anything). True when the
-## words were cut.
-static func _beside(column: VBoxContainer, words: Label, right: Label, room: float) -> bool:
+## `right` (kept whole at its end, when it says anything: words, or a
+## piece's verdict). True when the words were cut.
+static func _beside(column: VBoxContainer, words: Label, right: Control, room: float) -> bool:
 	var line := HBoxContainer.new()
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_theme_constant_override("separation", ROW_GAP)
 	column.add_child(line)
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(words)
-	if right.text != "":
+	var said := right as Label
+	if said == null or said.text != "":
 		line.add_child(right)
-		room -= Layout.words_width(right) + ROW_GAP
+		room -= (right.get_combined_minimum_size().x if said == null else Layout.words_width(said)) + ROW_GAP
 	else:
 		right.free()
 	return Layout.shortened(words, room)
