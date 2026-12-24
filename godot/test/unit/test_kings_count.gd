@@ -1,0 +1,215 @@
+extends GutTest
+## The Hollow King's count (features/kings_count): his five things and his
+## words whole, E and a blow each doing what they say, and the two ends his
+## fight may have told apart by the ledger.
+
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+const FLOOR := "vault_5"
+
+var _lent: Node
+var _kept := {}
+var _world: StubWorld
+var _king: Enemy
+var _count: KingsCount
+
+
+class StubFx extends WorldFx:
+	var said: Array[String] = []
+
+	func float_text(text: String, _at: Vector2, _tone: Color, _big := false, _who: Node2D = null, _rise := -1.0) -> void:
+		said.append(text)
+
+
+class StubFoes extends Foes:
+	var stood_for: Array[Node] = []
+
+	func stood_down(foe: Node) -> void:
+		stood_for.append(foe)
+
+
+class StubWorld extends "res://test/bare_world.gd":
+	func _init() -> void:
+		fx = StubFx.new()
+		messages = Messages.new()
+		foes = StubFoes.new()
+		player = preload("res://test/bare_hero.gd").new()
+		player.attack_ready = true
+		add_child(player)
+		map = MapData.load_by_id(FLOOR)
+		view = MapView.new(map, null)
+
+
+func before_each() -> void:
+	_kept = {"hero": GameState.hero, "pack": GameState.pack, "motion": GameState.settings.reduce_motion}
+	_lent = GameStateScript.new()
+	_lent.new_game("Robin", "warrior")
+	GameState.hero = _lent.hero
+	GameState.pack = _lent.pack
+	GameState.settings.reduce_motion = true
+	_world = add_child_autofree(StubWorld.new())
+	_king = _foe(Hunts.fighter("hollow_king"), Vector2i(43, 9))
+	_king.hunting = true
+	_count = KingsCount.new(_world.view)
+	_count.world = _world
+	_world.add_child(_count)
+	_count.set_physics_process(false)
+	_count._meet()
+
+
+func after_each() -> void:
+	GameState.hero = _kept["hero"]
+	GameState.pack = _kept["pack"]
+	GameState.settings.reduce_motion = _kept["motion"]
+	_lent.free()
+
+
+## One in his fight, stepped by nobody.
+func _foe(fighter: Dictionary, cell: Vector2i) -> Enemy:
+	var foe := Enemy.new()
+	foe.world = _world
+	foe.fighter = fighter
+	foe.position = MapView.center(cell)
+	foe.add_to_group("mobs")
+	_world.add_child(foe)
+	foe.set_physics_process(false)
+	if foe.brain is Node:
+		(foe.brain as Node).set_physics_process(false)
+	foe.enter(EnemyState.CHASE)
+	return foe
+
+
+func _at(cell: Vector2i) -> void:
+	_world.player.position = MapView.center(cell)
+
+
+func _said() -> Array[String]:
+	return (_world.fx as StubFx).said
+
+
+## Lifts the thing `index` where it lies and puts it back on the pile, he
+## drawn off it first.
+func _give(index: int) -> void:
+	_king.position = MapView.center(Vector2i(43, 9))
+	_world.player.position = (_count.things[index]["node"] as Node2D).position
+	assert_true(_count.interact(), "lifted")
+	_at(Vector2i(46, 10))
+	assert_true(_count.interact(), "and put back")
+
+
+func test_his_five_things_lie_on_open_floor_in_his_hall() -> void:
+	var numbers := Depths.idea(FLOOR)
+	# Hunts.hall is where he stands, half a cell off its walls.
+	var hall := Hunts.hall(Hunts.named("hollow_king")).grow(MapView.TILE / 2.0)
+	var pile := KingsCount._cell(numbers["pile"])
+	assert_eq(pile, Vector2i(46, 9), "the pile lies where he sits")
+	assert_eq((numbers["things"] as Array).size(), 5)
+	assert_eq((numbers["counts"] as Array).size(), 5, "a word for each put back")
+	assert_eq((numbers["loses"] as Array).size(), 5, "and for each lost, by how many are left")
+	var cells := {}
+	for each: Dictionary in numbers["things"]:
+		var cell := KingsCount._cell(each)
+		cells[cell] = true
+		assert_true(hall.has_point(MapView.center(cell)), "%s is in his hall" % each["icon"])
+		assert_true(_world.map.is_walkable(cell), "%s lies on open floor" % each["icon"])
+		assert_gt(Vector2(cell).distance_to(pile), 2.0 * float(numbers["reach"]) - 1.0, "%s: a walk from the pile" % each["icon"])
+		assert_not_null(ItemIcons.hoard(each["icon"]), "%s is drawn" % each["icon"])
+	assert_eq(cells.size(), 5, "each on a cell of its own")
+
+
+func test_both_hands_are_full_and_one_thing_is_all_they_hold() -> void:
+	var hero := _world.player
+	_at(Vector2i(47, 11))
+	assert_true(_count.target().has_area(), "E has something to say")
+	assert_true(_count.interact())
+	assert_eq(_count.describe(), "0/5 carries hat put 0 lost 0")
+	assert_eq(_said(), [String(Depths.idea(FLOOR)["back"])] as Array[String])
+	assert_false(hero.can_attack(), "no swing")
+	assert_false(hero.can_cast(), "no skill")
+	assert_true(_count.interact(), "E anywhere else sets it down")
+	assert_eq(_count.describe(), "0/5 put 0 lost 0")
+	assert_eq((_count.things[0]["node"] as Node2D).position, MapView.center(Vector2i(47, 11)), "where the hero stands")
+	assert_true(hero.can_attack())
+
+
+func test_nothing_is_lifted_before_his_fight() -> void:
+	_king.hunting = false
+	_at(Vector2i(47, 11))
+	assert_false(_count.target().has_area())
+	assert_false(_count.interact())
+
+
+## He sits on it: nothing goes back under his feet. Off it, it does, and he
+## stops whatever he was at to count it.
+func test_the_pile_is_his_till_he_is_drawn_off_it() -> void:
+	_at(Vector2i(47, 11))
+	_count.interact()
+	_king.position = MapView.center(Vector2i(46, 9))
+	_at(Vector2i(46, 10))
+	assert_false(_count.target().has_area(), "no cap over it")
+	assert_true(_count.interact())
+	assert_eq(_said()[-1], Depths.idea(FLOOR)["mine"])
+	assert_eq(_count.describe(), "0/5 carries hat put 0 lost 0", "still in hand")
+	_king.position = MapView.center(Vector2i(43, 9))
+	assert_true(_count.target().has_area())
+	assert_true(_count.interact())
+	assert_eq(_count.describe(), "1/5 put 1 lost 0")
+	assert_eq(_said()[-1], Depths.idea(FLOOR)["counts"][0])
+	assert_eq(_king.state, EnemyState.CAST, "he stands and counts")
+	assert_eq((_king.brain as EliteBrain).telling, "counting")
+
+
+func test_a_blow_on_the_hero_drops_it_and_one_on_him_costs_him_one() -> void:
+	_give(1)
+	_give(2)
+	assert_eq(_count.describe(), "2/5 put 2 lost 0")
+	_king.blow_taken.emit()
+	assert_eq(_count.describe(), "1/5 put 2 lost 1")
+	assert_eq(_said()[-1], Depths.idea(FLOOR)["loses"][1])
+	assert_eq((_count.things[2]["node"] as Node2D).position, _count.things[2]["home"], "back where it lay")
+	_at(Vector2i(47, 11))
+	_count.interact()
+	_world.player.blow_taken.emit()
+	assert_eq(_count.describe(), "1/5 put 2 lost 1", "out of the hero's hands")
+	assert_null(_world.player.carrying)
+
+
+func test_at_five_he_stands_down_and_his_guards_with_him() -> void:
+	var guard := _foe(Bestiary.spawn("boneknight", false, 0), Vector2i(44, 11))
+	guard.spawn_id = _king.named["guards"]
+	var other := _foe(Bestiary.spawn("boneknight", false, 0), Vector2i(41, 11))
+	for index in 5:
+		assert_eq((_world.foes as StubFoes).stood_for.size(), 0)
+		_give(index)
+	assert_eq((_world.foes as StubFoes).stood_for, [_king] as Array[Node], "through the way every stand-down goes")
+	assert_true(guard.dying, "his guard lies down with him")
+	assert_false(other.dying, "nobody else does")
+	assert_false(_count.interact(), "and nothing more is taken")
+
+
+func test_his_fight_given_up_puts_everything_back() -> void:
+	_give(0)
+	_count._fought = true
+	_at(Vector2i(42, 8))
+	_count.interact()
+	_king.hunting = false
+	_count._physics_process(0.0)
+	assert_eq(_count.describe(), "0/5 put 1 lost 0")
+	assert_null(_world.player.carrying)
+	for thing in _count.things:
+		assert_true((thing["node"] as Node2D).visible)
+		assert_eq((thing["node"] as Node2D).position, thing["home"])
+
+
+func test_the_town_hears_how_it_ended() -> void:
+	var yields := Hunts.standing_down("hollow_king")
+	assert_false(Hunts.named("hollow_king").has("yieldsAt"), "no blow ever makes him yield")
+	assert_false(Hunts.settled("hollow_king", []))
+	assert_true(Hunts.settled("hollow_king", ["king_settled"]))
+	assert_eq(Hunts.homecoming("hollow_king", []), Hunts.named("hollow_king")["homecoming"])
+	assert_eq(Hunts.homecoming("hollow_king", ["king_settled"]), yields["homecoming"])
+	assert_false(Hunts.settled("hollow_captain", ["king_settled"]), "his alone")
+	for seen: Array in [[], ["king_settled"]]:
+		_lent.progression.hunted.clear()
+		_lent.progression.story_seen.assign(seen)
+		_lent.spoils.hunted("hollow_king")
+		assert_eq(_lent.last_deed["kind"], "hunt" if seen.is_empty() else "settled")

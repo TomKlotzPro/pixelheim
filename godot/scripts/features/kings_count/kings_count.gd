@@ -8,11 +8,13 @@ extends Node2D
 ## been drawn off it, and he is on it in one stride, stops there and counts
 ## it aloud. A blow that hurts the hero knocks it out of their hands where
 ## they stand; one that hurts him makes him lose count, and the last one
-## rolls back out. At five he stands down (Foes.stood_down). Its numbers are
-## depths.json's (the dungeon's `idea`).
+## rolls back out. At five he stands down (Foes.stood_down), and the pile
+## slides off his stair with him asleep on top, there on every later visit.
+## Its numbers are depths.json's (the dungeon's `idea`).
 ##
-## Nothing of it is saved: it lives with the floor's view, and whenever his
-## fight is given up everything is back where it lay.
+## Nothing of the count is saved: it lives with the floor's view, and
+## whenever his fight is given up everything is back where it lay. That he
+## was settled is the story ledger's (Hunts.settled).
 
 ## Shade's cup and shield are copper: gilded.
 const GILT := {"goblet": Color(1.2, 1.6, 0.65), "plate": Color(1.15, 1.35, 0.8)}
@@ -23,6 +25,7 @@ const OVERHEAD := Vector2(0, -25)
 const ROLL_S := 0.5
 const STRIDE_S := 0.25
 const FADE_S := 0.4
+const SLIDE_S := 1.4
 
 var view: MapView
 var world: World
@@ -37,6 +40,7 @@ var counted: Array[int] = []
 var put := 0
 var lost := 0
 var _king: Enemy
+var _gold: Node2D
 var _heap: Array[Sprite2D] = []
 var _pile_glint: AnimatedSprite2D
 var _fought := false
@@ -49,11 +53,11 @@ var _over := false
 func _init(of_view: MapView) -> void:
 	view = of_view
 	name = "kings_count"
-	var pile := Node2D.new()
-	pile.position = MapView.center(_cell(_numbers()["pile"]))
-	add_child(pile)
+	_gold = Node2D.new()
+	_gold.position = _pile()
+	add_child(_gold)
 	for at in COINS:
-		pile.add_child(_sprite(ItemIcons.texture("gold_pile"), at))
+		_gold.add_child(_sprite(ItemIcons.texture("gold_pile"), at))
 	for each: Dictionary in _numbers()["things"]:
 		var icon := String(each["icon"])
 		var home := MapView.center(_cell(each))
@@ -67,12 +71,14 @@ func _init(of_view: MapView) -> void:
 		var back := _sprite(ItemIcons.hoard(icon), PLACES[_heap.size()])
 		back.self_modulate = item.self_modulate
 		back.visible = false
-		pile.add_child(back)
+		_gold.add_child(back)
 		_heap.append(back)
 	_pile_glint = _glint()
 	_pile_glint.position.y -= 8.0
 	_pile_glint.visible = false
-	pile.add_child(_pile_glint)
+	_gold.add_child(_pile_glint)
+	if Hunts.settled(_boss(), GameState.progression.story_seen):
+		_sleep(false)
 
 
 func _exit_tree() -> void:
@@ -81,6 +87,10 @@ func _exit_tree() -> void:
 
 func _numbers() -> Dictionary:
 	return Depths.idea(view.data.id)
+
+
+func _boss() -> String:
+	return Depths.floor_of(view.data.id)["boss"]
 
 
 static func _cell(at: Dictionary) -> Vector2i:
@@ -112,7 +122,7 @@ func _physics_process(delta: float) -> void:
 	# Drawn ahead, or already left.
 	if world == null or world.view != view or _over:
 		return
-	if Depths.boss(String(Depths.floor_of(view.data.id)["dungeon"])) in GameState.progression.hunted:
+	if _boss() in GameState.progression.hunted:
 		_slide_off()
 		return
 	if not is_instance_valid(_king):
@@ -134,16 +144,17 @@ func _physics_process(delta: float) -> void:
 ## The king of this floor, once he stands on it.
 func _meet() -> void:
 	for mob: Enemy in get_tree().get_nodes_in_group("mobs"):
-		if mob.fighter.get("named", "") == Depths.floor_of(view.data.id)["boss"]:
+		if mob.fighter.get("named", "") == _boss():
 			_king = mob
 			_king.blow_taken.connect(lose_count)
 			if not world.player.blow_taken.is_connected(drop):
 				world.player.blow_taken.connect(drop)
 
 
-## Whether E has anything to do with it now: he sits his throne or fights.
+## Whether E has anything to do with it now: only in his fight, which his
+## guards come before (Foes.guarded).
 func _open() -> bool:
-	return world != null and is_instance_valid(_king) and not _king.dying and (_king.hunting or _king.state == EnemyState.IDLE)
+	return world != null and is_instance_valid(_king) and _king.hunting and not _king.dying
 
 
 ## What E would meet, for its cap: the pile while the hero carries and he is
@@ -170,6 +181,7 @@ func interact() -> bool:
 	elif _by_pile() and _clear():
 		put_back()
 	elif _by_pile():
+		_say(String(_numbers()["mine"]))
 		Sound.play("skill_refused")
 	else:
 		drop()
@@ -208,8 +220,7 @@ func _clear() -> bool:
 	return _king.global_position.distance_to(_pile()) > float(_numbers()["clear"]) * MapView.TILE
 
 
-## Over the hero's head, from the start of his fight: lifted before it, it
-## wakes him.
+## Over the hero's head.
 func lift(index: int) -> void:
 	carried = index
 	var hero := world.player
@@ -220,8 +231,6 @@ func lift(index: int) -> void:
 	hero.carrying = over
 	hero.carry_pace = float(_numbers()["pace"])
 	Sound.play("pickup")
-	if not _king.hunting:
-		_king.notice()
 	if not _shouted:
 		_shouted = true
 		_say(String(_numbers()["back"]))
@@ -249,6 +258,17 @@ func put_back() -> void:
 	_say(String(_numbers()["counts"][counted.size() - 1]))
 	if counted.size() == things.size():
 		_king.stand_down()
+		_guards_too()
+
+
+## His guards, woken with him and still on their feet, lie down when he does:
+## nobody goes on fighting for a king asleep. Nothing is paid for them.
+func _guards_too() -> void:
+	for guard: Enemy in get_tree().get_nodes_in_group("mobs"):
+		if guard.spawn_id == _king.named.get("guards", "") and guard.spawn_id != "" and not guard.dying:
+			guard.dying = true
+			guard.stood_down = true
+			guard.lie_down()
 
 
 ## A blow has hurt him: the last one put back rolls out to where it lay.
@@ -300,17 +320,50 @@ func _say(words: String) -> void:
 	world.fx.float_text(words, _king.global_position + Vector2(0, minf(-26.0, _king.drawing.bar_at)), UiStyle.GOLD, true, _king)
 
 
-## He is gone, one way or the other: the gold slides off the stair under it.
+## He is gone, one way or the other: the gold slides off the stair under it,
+## with him on top if it is all there.
 func _slide_off() -> void:
-	_over = true
 	_empty_hands()
+	if Hunts.settled(_boss(), GameState.progression.story_seen):
+		_king.hide()
+		_sleep(not GameState.settings.reduce_motion)
+		return
+	_over = true
 	var fade := create_tween()
 	fade.tween_property(self, "modulate:a", 0.0, FADE_S)
 	fade.tween_callback(queue_free)
 
 
+## All five on the pile and he asleep on them, his body as enemy.gd draws it
+## lying down, beside the stair (`bed`): slid there, or found there.
+func _sleep(slides: bool) -> void:
+	_over = true
+	for index in things.size():
+		(things[index]["node"] as Node2D).visible = false
+		_heap[index].visible = true
+	_pile_glint.visible = false
+	var fighter := Hunts.fighter(_boss())
+	var art := PunyArt.monster(fighter["id"])
+	var own: Array = Hunts.named(_boss())["tint"]
+	var sleeper := AnimatedSprite2D.new()
+	sleeper.sprite_frames = PunyArt.frames(art)
+	sleeper.self_modulate = (art.get("tint", Color.WHITE) as Color) * Color(own[0], own[1], own[2])
+	sleeper.scale = Vector2.ONE * Enemy.drawn_size(fighter)
+	sleeper.position = Vector2(0, PunyArt.lift(art) * sleeper.scale.y)
+	_gold.add_child(sleeper)
+	var bed := MapView.center(_cell(_numbers()["bed"]))
+	sleeper.play(PunyArt.pick(sleeper.sprite_frames, "death", "down"))
+	if slides:
+		create_tween().tween_property(_gold, "position", bed, SLIDE_S).set_trans(Tween.TRANS_SINE)
+		return
+	sleeper.set_frame_and_progress(sleeper.sprite_frames.get_frame_count(sleeper.animation) - 1, 1.0)
+	_gold.position = bed
+
+
 ## The report's count=.
 func describe() -> String:
+	if _over:
+		return "asleep"
 	var said := "%d/%d" % [counted.size(), things.size()]
 	if carried >= 0:
 		said += " carries " + String(things[carried]["icon"])

@@ -9977,8 +9977,20 @@ msgid "(Captain Hale lies down on the stone between his knights, and turns to du
 msgstr "(Le capitaine Hale s'allonge sur la pierre, entre ses chevaliers, et tombe en poussière.)"
 
 #: assets/data/combat.json
+msgid "(He lies down on his gold, every piece of it, and for once he isn't counting.)"
+msgstr "(Il se couche sur son or, jusqu'à la dernière pièce, et pour une fois il ne compte pas.)"
+
+#: assets/data/combat.json
+msgid "(He takes off his crown and holds it out.) For the carriage. I always paid carriage."
+msgstr "(Il retire sa couronne et vous la tend.) Pour le port. J'ai toujours payé le port."
+
+#: assets/data/combat.json
 msgid "(The Hollow Captain staggers and lowers his sword. Now he'll listen.)"
 msgstr "(Le Capitaine creux chancelle et abaisse son épée. Maintenant, il écoutera.)"
+
+#: assets/data/combat.json
+msgid "(The Hollow King looks at the five of them in a row, and counts them once more to be sure.)"
+msgstr "(Le Roi Creux les regarde, tous les cinq bien alignés, et les recompte une dernière fois, pour être sûr.)"
 
 #: assets/data/combat.json
 msgid "(You give him Maren's line.) \"Oskar isn't coming home. Stand down, Captain.\""
@@ -10287,6 +10299,10 @@ msgstr "Tir ajusté II"
 #: assets/data/combat.json
 msgid "Aimed Shot bites deeper."
 msgstr "Tir ajusté mord plus profond."
+
+#: assets/data/combat.json
+msgid "All there"
+msgstr "Le compte y est"
 
 #: assets/data/combat.json
 msgid "Alpha's Call"
@@ -10967,6 +10983,10 @@ msgstr "Le fourneau de Cœur-de-Fer s'ouvre en rugissant !"
 #: assets/data/combat.json
 msgid "It knows the way."
 msgstr "Elle connaît le chemin."
+
+#: assets/data/combat.json
+msgid "It's all here. A hundred years of thieves, and one courier."
+msgstr "Tout y est. Cent ans de voleurs, et un seul messager."
 
 #: assets/data/combat.json
 msgid "Its bite snatches gold. Slay it for more."
@@ -11685,12 +11705,20 @@ msgid "The Hollow King flings his hoard - it's raining gold!"
 msgstr "Le Roi Creux jette son trésor à la volée - il pleut de l'or !"
 
 #: assets/data/combat.json
+msgid "The Hollow King has finished his count."
+msgstr "Le Roi Creux a fini de compter."
+
+#: assets/data/combat.json
+msgid "The Hollow King has his gold back, all of it, and is asleep on top. Odo would like to return three sacks."
+msgstr "Le Roi Creux a récupéré son or, tout son or, et il dort dessus. Odo aimerait rendre trois sacs."
+
+#: assets/data/combat.json
 msgid "The Hollow King is dust, and the old kings' hoard is open to anyone with a sack. Odo has bought three sacks."
 msgstr "Le Roi Creux n'est plus que poussière, et le trésor des anciens rois est ouvert à qui a un sac. Odo a acheté trois sacs."
 
 #: assets/data/combat.json
-msgid "The Hollow King rises off the hoard, crowned and empty-eyed. \"Thieves,\" he rattles. \"Every one of you. Thieves.\""
-msgstr "Le Roi Creux se dresse sur le trésor, couronné, les orbites vides. « Voleurs », râle-t-il. « Tous autant que vous êtes. Voleurs. »"
+msgid "The Hollow King rises off the hoard, crowned and empty-eyed. \"Thieves,\" he rattles. \"Every one of you. I am five short.\""
+msgstr "Le Roi Creux se dresse sur le trésor, couronné, les orbites vides. « Voleurs », râle-t-il. « Tous autant que vous êtes. Il m'en manque cinq. »"
 
 #: assets/data/combat.json
 msgid "The Seam Warden"
@@ -12441,6 +12469,10 @@ msgid "Behind the Hollow King's throne the bars on the old kings' own stair swin
 msgstr "Derrière le trône du Roi Creux, la grille de l'escalier des anciens rois s'ouvre : un chemin tout droit vers le haut, par la porte sous le sommet, jusqu'à l'air de la montagne."
 
 #: assets/data/depths.json
+msgid "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK.\""
+msgstr "Fafnyr, tout là-haut : « Il lui en manque toujours cinq, à celui-là. Éloignez-le de son or, et REMETTEZ-les. »"
+
+#: assets/data/depths.json
 msgid "Fafnyr, far above: \"More hoard under the hoard. That's the thing about hoards. They go all the way down.\""
 msgstr "Fafnyr, tout là-haut : « Encore du trésor sous le trésor. C'est ça, les trésors. Ça descend jusqu'en bas. »"
 
@@ -12461,12 +12493,44 @@ msgid "Fafnyr, far above: \"Tombs. Crowns have corners. Noses have corners. King
 msgstr "Fafnyr, tout là-haut : « Des tombeaux. Les couronnes ont des coins. Les nez ont des coins. Un roi, c'est surtout des coins. »"
 
 #: assets/data/depths.json
+msgid "Five!"
+msgstr "Cinq !"
+
+#: assets/data/depths.json
+msgid "Four..."
+msgstr "Quatre…"
+
+#: assets/data/depths.json
+msgid "Four?!"
+msgstr "Quatre ?!"
+
+#: assets/data/depths.json
 msgid "Greyhold's garrison, laid in rows under their own stone knights. Someone used to leave candles here. Nobody has for a long time."
 msgstr "La garnison de Greyhold, couchée en rangées sous ses propres chevaliers de pierre. Quelqu'un laissait des bougies ici, autrefois. Plus personne, depuis longtemps."
 
 #: assets/data/depths.json
+msgid "Hands OFF my pile!"
+msgstr "Pas TOUCHE à mon tas !"
+
+#: assets/data/depths.json
 msgid "Kings in stone, row on row, each with a hand held out for something that isn't there any more."
 msgstr "Des rois de pierre, rang après rang, chacun la main tendue vers quelque chose qui n'est plus là."
+
+#: assets/data/depths.json
+msgid "None?!"
+msgstr "Zéro ?!"
+
+#: assets/data/depths.json
+msgid "One."
+msgstr "Un."
+
+#: assets/data/depths.json
+msgid "One?!"
+msgstr "Un ?!"
+
+#: assets/data/depths.json
+msgid "Put that BACK!"
+msgstr "REMETTEZ ça !"
 
 #: assets/data/depths.json
 msgid "Rails buckled under a fall of rock, and a lever somebody pulled far too hard. From the rubble, a very small voice is shouting."
@@ -12505,12 +12569,28 @@ msgid "The tide door groans open on its old hinges: daylight, salt wind, and the
 msgstr "La porte des marées s'ouvre en grinçant sur ses vieux gonds : la lumière du jour, le vent salé, et la plage sous le cap."
 
 #: assets/data/depths.json
+msgid "Three!"
+msgstr "Trois !"
+
+#: assets/data/depths.json
+msgid "Three?!"
+msgstr "Trois ?!"
+
+#: assets/data/depths.json
 msgid "To the foot of Liane's stair"
 msgstr "Vers le pied de l'escalier de Liane"
 
 #: assets/data/depths.json
 msgid "Two stone kings keep the foot of the stair, their noses worn smooth. Something very large used to rest its chin on them."
 msgstr "Deux rois de pierre gardent le pied de l'escalier, le nez tout usé. Quelque chose de très grand y posait le menton."
+
+#: assets/data/depths.json
+msgid "Two."
+msgstr "Deux."
+
+#: assets/data/depths.json
+msgid "Two?!"
+msgstr "Deux ?!"
 
 #: assets/data/depths.json
 msgid "Under the Hollow King's throne the gold slides off a stair going down. Far above, Fafnyr: \"Oh no. There's more.\""
@@ -12545,8 +12625,8 @@ msgid "Where Rimefang fell, the ice splits over an old stair: straight back to t
 msgstr "Là où Crocgivre est tombé, la glace se fend sur un vieil escalier : tout droit jusqu'au pied de l'escalier de Liane."
 
 #: assets/data/depths.json
-msgid "Where the Hollow King fell, the gold slides off an old stair: straight up to the door under the summit."
-msgstr "Là où le Roi Creux est tombé, l'or glisse et découvre un vieil escalier : tout droit jusqu'à la porte sous le sommet."
+msgid "Where the Hollow King stood, the gold slides off an old stair: straight up to the door under the summit."
+msgstr "Là où se tenait le Roi Creux, l'or glisse et découvre un vieil escalier : tout droit jusqu'à la porte sous le sommet."
 
 #: assets/data/depths.json
 msgid "Where the Seam Warden fell, an old miners' stair shows under the rubble: straight up to the pithead."
@@ -14269,6 +14349,10 @@ msgid "So that's {wish}, up overnight. I'd like a wish too. I'm still thinking. 
 msgstr "Alors voilà {wish}, en une nuit. Moi aussi, j'aimerais un vœu. J'y réfléchis encore. Ce sera un gros."
 
 #: assets/data/npcs.json
+msgid "So {beast} is asleep at last, and nobody had to hit him. My mother won't believe it."
+msgstr "Alors, {beast} dort enfin, et personne n'a eu à le frapper. Ma mère ne va jamais me croire."
+
+#: assets/data/npcs.json
 msgid "So {beast} is down. Show me what you used. ...Hm. That wants an hour on the stone. So do you."
 msgstr "Alors, {beast}, c'est réglé. Montrez-moi avec quoi. … Hm. Ça mérite une heure à la meule. Vous aussi."
 
@@ -14683,6 +14767,10 @@ msgstr "On dit que vous avez abattu {beast}. Je serais bien venu, mais il faut q
 #: assets/data/npcs.json
 msgid "They say you felled {beast}. I'm weaving it into a banner. It's mostly teeth so far."
 msgstr "On dit que vous avez abattu {beast}. Je tisse ça sur une bannière. Pour l'instant, c'est surtout des dents."
+
+#: assets/data/npcs.json
+msgid "They say you gave {beast} his gold back. BACK! Is that allowed?"
+msgstr "On dit que {beast} a récupéré son or, et que c'est vous qui l'avez RENDU. C'est permis, ça ?"
 
 #: assets/data/npcs.json
 msgid "They say you killed {beast}. I'll believe it when I see the head. ...Oh. That's the head."

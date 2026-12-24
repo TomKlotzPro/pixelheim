@@ -201,9 +201,10 @@
       "opens": {"kind": "chapterDone", "chapter": 7},
       "barred": "A door of black iron in the rock under the summit, warm to the touch. Somewhere behind it, something very large is grumbling about corners.",
       "idea": {
-        "about": "What this dungeon gives the player to play with (features/kings_count): the Hollow King's gold, put back. On his floor his five `things` (`icon`: icons.json's `hoard`; the cell each lies on in his hall) are carried one at a time to the pile at his throne (`pile`), from within `reach` cells, at `pace` of a walk, while he stands more than `clear` cells off it. At each he strides onto it, stops for `rest` seconds and counts it aloud (`counts`); a blow that hurts him rolls the last one back out (`loses`, by how many are left). `back` is his shout at the first one lifted, `told` Fafnyr's word, `toldAfter` seconds into the fight. At the last he stands down (combat.json's `yields`).",
+        "about": "What this dungeon gives the player to play with (features/kings_count): the Hollow King's gold, put back. On his floor his five `things` (`icon`: icons.json's `hoard`; the cell each lies on in his hall) are carried one at a time to the pile at his throne (`pile`), from within `reach` cells, at `pace` of a walk, while he stands more than `clear` cells off it. At each he strides onto it, stops for `rest` seconds and counts it aloud (`counts`); a blow that hurts him rolls the last one back out (`loses`, by how many are left). `mine` is what he says to one brought while he stands on the pile, `back` his shout at the first one lifted, `told` Fafnyr's word, `toldAfter` seconds into the fight. At the last he stands down (combat.json's `yields`), and the pile slides off the stair to `bed`, he asleep on it for good.",
         "kind": "count",
         "pile": {"x": 46, "y": 9},
+        "bed": {"x": 50, "y": 9},
         "things": [
           {"icon": "hat", "x": 48, "y": 11},
           {"icon": "goblet", "x": 42, "y": 8},
@@ -217,6 +218,7 @@
         "rest": 2.2,
         "counts": ["One.", "Two.", "Three!", "Four...", "Five!"],
         "loses": ["None?!", "One?!", "Two?!", "Three?!", "Four?!"],
+        "mine": "Hands OFF my pile!",
         "back": "Put that BACK!",
         "told": "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK.\"",
         "toldAfter": 5.0

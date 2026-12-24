@@ -28,9 +28,9 @@ static func of(view: MapView) -> KingsCount:
 
 ## `--settle 0.1`: his gold put back as a hero who reads his marks does it:
 ## thing by thing to the pile, E at each, rolling that many seconds before a
-## blow lands on them (`--reads 0`: never). Until he stands down, the hero
-## falls, or KILL_SECONDS are up; the report's fought= says how long it took
-## and what it cost.
+## blow lands on them (`--reads 0`: never, 0.5: every other one). Until he
+## stands down, the hero falls or MOST_S are up; the report's fought= says
+## how long it took and what it cost.
 func step_settle(h: Harness) -> void:
 	const MOST_S := 120.0
 	const LURE := 4.5
@@ -38,7 +38,10 @@ func step_settle(h: Harness) -> void:
 	var hero := world.player
 	var count := of(world.view)
 	var lead := float(h.flags.value("--settle"))
-	var reads := float(h.flags.value("--reads", "1")) > 0.0
+	# How much of the next blow is read, as the harness's own fights read them.
+	var share := float(h.flags.value("--reads", "1"))
+	var read := share
+	var was_due := INF
 	var since := GameClock.played()
 	var cost := {"lost": 0, "at": GameState.hero.hp}
 	var tally := func(hp: int, _most: int) -> void:
@@ -56,13 +59,14 @@ func step_settle(h: Harness) -> void:
 		var way := hero.global_position.direction_to(goal) if hero.global_position.distance_to(goal) > 4.0 else Vector2.ZERO
 		hero.scripted_dir = way
 		var due := _due(h)
-		if reads and due <= lead and hero.can_dodge():
+		if was_due != INF and (due == INF or due > was_due + 0.02):
+			read = fmod(read, 1.0) + share
+		was_due = due
+		if read >= 1.0 and due <= lead and hero.can_dodge():
 			# Through him to his gold, or out of the way.
 			hero.dodge(hero.global_position.direction_to(pile) if count.carried >= 0 else way)
 		elif hero.can_act() and hero.global_position.distance_to(goal) < MapView.TILE * 1.2 and count.target().has_area():
 			world.interaction.interact()
-		if Engine.get_physics_frames() % 60 == 0:
-			print("[settle] ", count.describe(), " hero ", Packs.cell_of(hero.global_position), " king ", count._king.mode, " ", (count._king.brain as EliteBrain).telling, " ", Packs.cell_of(count._king.global_position), " hp ", GameState.hero.hp)
 		await h.get_tree().physics_frame
 	hero.scripted_dir = Vector2.ZERO
 	GameState.hp_changed.disconnect(tally)

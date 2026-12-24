@@ -1012,7 +1012,7 @@ func update_prompt() -> void:
 	elif target.has_area():
 		# A feature's within reach beside the faced cell (the King's things):
 		# the cap over it, not over the cell.
-		_show_prompt(target, faced if target.intersects(_pixels(Rect2i(faced, Vector2i.ONE))) else Packs.cell_of(target.get_center()))
+		_show_prompt(target, faced if kind != &"" or target.intersects(_pixels(Rect2i(faced, Vector2i.ONE))) else Packs.cell_of(target.get_center()))
 	else:
 		prompt_label.visible = false
 
