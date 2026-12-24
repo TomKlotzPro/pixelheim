@@ -3,6 +3,14 @@
 # By the stair landing, alone and safe: the guard posted in the way out leaves
 # it for the bell, facing it, and the hero walks past; let be, it goes back.
 bell-calls | --map cellars --at 7,24 --walk r --keys e --wait 3 | map=cellars watch=5 rung 1 fell in 1 now 1 roll 0/3 barred | dungeon
-bell-past | --map cellars --at 7,24 --walk r --keys e --wait 2 --then-walk d,d,d,r,r,r,r,r,r,r | map=cellars cell=\(1[45], 27\) watch=5 rung 1 fell in 1 now 1 .* | dungeon
+bell-past | --map cellars --at 8,25 --walk u --keys e --then-walk l,l,l,l,l,d,d,r,r,r,r,r,r,r,r | map=cellars cell=\(1[2-5], 2[67]\) watch=5 rung 1 fell in 1 now 1 .* | dungeon
 bell-back | --map cellars --at 7,24 --walk r --keys e --wait 13 | map=cellars watch=5 rung 1 fell in 1 now 0 .* | dungeon
 bell-humming | --map cellars --at 7,24 --walk r --keys e,e --wait 1 | map=cellars watch=5 rung 1 fell in 1 .* | dungeon
+# A blow rings it as E does, and so does an arrow from across the room.
+bell-struck | --map cellars --at 7,24 --walk r --keys j --wait 1 | map=cellars watch=5 rung 1 fell in 1 .* | dungeon combat
+bell-shot | --role ranger --map cellars --at 5,24 --walk r --keys j --wait 1 | map=cellars watch=5 rung 1 fell in 1 .* | dungeon combat
+# In a fight: a guard the bell reaches freezes, then fights on; a ghost was
+# never on the rolls.
+bell-freezes | --map cellars fight --foe hollow_guard --at 6,24 --foe-at 4,24 --foe-left 1 --ring --wait 1 | watch=5 rung 1 fell in 2 now 2 .* | dungeon combat
+bell-fights-on | --map cellars fight --foe hollow_guard --at 6,24 --foe-at 4,24 --foe-left 1 --ring --wait 4 | watch=5 rung 1 fell in 2 now 1 .* | dungeon combat
+bell-ghost | --map cellars fight --foe ghost --at 7,24 --walk r --foe-at 9,25 --keys e --wait 1 | watch=5 rung 1 fell in 1 now 1 .* | dungeon combat

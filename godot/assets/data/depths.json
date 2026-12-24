@@ -115,7 +115,7 @@
           "find": "cellars_locket",
           "down": {"x": 40, "y": 2, "arrive": {"x": 40, "y": 3}},
           "notes": [
-            {"x": 8, "y": 22, "note": "Standing orders. One bell: the whole watch falls in. Ghosts were never on the rolls."},
+            {"x": 7, "y": 22, "note": "Standing orders. One bell: the whole watch falls in. Ghosts were never on the rolls."},
             {"x": 5, "y": 8, "note": "Duty roster. First watch: Ida. Second watch: Oswin. Dawn watch: Rolf, if somebody wakes him."}
           ],
           "roll": {
