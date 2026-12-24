@@ -551,6 +551,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/beacon/feature.gd` — The lighthouse's beam in the harness (PIX-521, Beacon): the report's beacon=, its row beside this script and its flows in tools/flows.d/beacon.txt.
 - `scripts/features/black_ice/black_ice.gd` — Black ice (the ice cave's idea to play with): on a `glaze` cell nobody walks.
 - `scripts/features/black_ice/feature.gd` — Black ice in the harness: `--throw` and the report's slid= and thrown=, their rows beside this script and their flows in tools/flows.d/black_ice.txt.
+- `scripts/features/boss_rooms/boss_room_art.gd` — What the bosses' rooms (BossRooms) hold that Shade's packs have no piece for: a spire of ice, a mammoth's bones, a heart of black ore, a heap of gold.
+- `scripts/features/boss_rooms/boss_rooms.gd` — Each story boss's room says whose it is: one centrepiece from Shade's packs (BossRoomArt, what he has no piece for) and a light of its own.
+- `scripts/features/boss_rooms/feature.gd` — The story bosses' own rooms (BossRooms): their layer, and the lantern Rimefang sleeps round, gone from its nest once the hero has it.
 - `scripts/features/camp_stashes/camp_stashes.gd` — A stash by a camp's tent once its pack is cleared (PIX-453).
 - `scripts/features/camp_stashes/feature.gd` — The camps' stashes in the harness (PIX-453)
 - `scripts/features/deed_talk/feature.gd` — The village's talk about the hero's deeds in the harness (PIX-618)
