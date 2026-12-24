@@ -160,6 +160,24 @@ func test_the_scene_knows_what_this_hero_did() -> void:
 				last = float(step.get("t", last))
 
 
+## Staged and scored as the others are (test_story_scores): each cut on a
+## phrase of its cue, every line read whole before the next.
+func test_the_scene_is_cut_to_its_cue_and_every_line_is_read() -> void:
+	var phrases: Dictionary = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/audio/paid_music.json"))["tracks"]["theme_ending_rest"]["phrases"]
+	for ending: String in [Homecoming.HOME, Homecoming.STAY]:
+		var steps := _played(ending, false)
+		var cuts: Array = steps.filter(func(step: Dictionary) -> bool: return step.has("on"))
+		assert_eq(cuts.map(func(step: Dictionary) -> String: return step["on"]), phrases.keys(), "a cut on every phrase")
+		for cut: Dictionary in cuts:
+			assert_almost_eq(float(cut["t"]), float(phrases[cut["on"]]), 0.05, String(cut["on"]))
+		var lines: Array = steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "caption")
+		for i in lines.size():
+			var hold := float(lines[i]["hold"])
+			assert_almost_eq(Cutscene.line_seconds(lines[i]["text"], hold), hold, 0.001, "read whole: %s" % lines[i]["text"])
+			if i + 1 < lines.size():
+				assert_lte(float(lines[i]["t"]) + hold, float(lines[i + 1]["t"]) + 0.001, "gone before the next: %s" % lines[i]["text"])
+
+
 ## Every actor stands on a cell of the town's one can stand on, clear of the
 ## hero's.
 func test_everyone_has_a_place_at_the_gate() -> void:

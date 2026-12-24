@@ -64,6 +64,10 @@ const GLASS := [
 ## its glass in the picture.
 const HOOK := Vector2(2, 0)
 const FLAME := Vector2(5.5, 11.5)
+## How far it lights the road, in pixels: a little short of a street lamp,
+## or one light too many reaches the ground before the houses
+## (test_night_light).
+const POOL := 56.0
 
 static var _cold: Texture2D
 static var _glass: Texture2D
@@ -118,6 +122,13 @@ static func _hang(view: MapView, lit: bool) -> void:
 	glass.centered = false
 	glass.material = Lights.unshaded()
 	flame.add_child(glass)
-	# Its halo the street lamps', at night alone; its glass is lit by day too.
-	view._add_halo(root.position + lamp.position + FLAME, MapView.LAMP_HALO, MapView.LAMP_HALO_PEAK).reparent(flame)
-	flame.add_child(Lights.make(FLAME, MapView.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true))
+	# A halo as wide as a street lamp's, but by day too, as its glass is.
+	var halo := Sprite2D.new()
+	halo.texture = Lights.soft()
+	halo.scale = Vector2.ONE * MapView.LAMP_HALO * 2.0 / Lights.TEXTURE_PX
+	halo.material = Lights.glow()
+	halo.modulate = Color(MapView.HALO_TINT, MapView.LAMP_HALO_PEAK)
+	halo.position = FLAME
+	halo.z_index = 5
+	flame.add_child(halo)
+	flame.add_child(Lights.make(FLAME, POOL, Lights.LAMP, Lights.LAMP_ENERGY, true))

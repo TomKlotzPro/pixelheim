@@ -18,3 +18,4 @@ firstlamp-skip | --firstlamp home --map town --at 40,6 --seen maren_tin,bells_co
 firstlamp-skip-stay | --firstlamp home --map town --at 40,6 --seen maren_tin,bells_collar,ending_stay --hour 21:00 still --keys wait,wait,wait,wait,esc --wait 1 | map=town open=none gatelamp=lit next= | town story night
 firstlamp-day | --firstlamp home --map town --at 40,6 --seen maren_tin,bells_collar,ending_home --hour 12:00 --wait 2 | map=town open=none gatelamp= next=lamp_lit | town story
 firstlamp-lit | --firstlamp home --map town --at 40,6 --seen maren_tin,bells_collar,ending_home,first_lamp --hour 12:00 --wait 2 | map=town open=none gatelamp=lit next= | town story
+firstlamp-whole | --firstlamp home --map town --at 40,6 --seen maren_tin,bells_collar,ending_stay,king_settled --hour 21:00 still --wait 50 large overflow --lang fr | map=town open=none cell=\(40, 8\) gatelamp=lit next= overflow=0 | town story night

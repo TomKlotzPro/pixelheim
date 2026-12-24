@@ -450,7 +450,7 @@ func test_no_quest_open_is_not_none_taken() -> void:
 ## After the credits the top still says what's open, and that the story's told.
 func test_a_finished_hero_reads_what_is_still_open() -> void:
 	GameState.progression.quests = {"slime_trouble": {"progress": 0, "done": false}}
-	GameState.progression.story_seen.append_array(["bells_collar", Story.ending_scene(Homecoming.HOME)])
+	GameState.progression.story_seen.append_array(["bells_collar", Story.ending_scene(Homecoming.HOME), FirstLamp.SCENE])
 	_open()
 	assert_eq(screen.now_step.text, _lead()["step"])
 	assert_eq(_lead()["quest_id"], "slime_trouble")
