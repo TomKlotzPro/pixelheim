@@ -1,5 +1,5 @@
 extends GutTest
-## Choices that show (PIX-623): each of the five side stories' answers puts
+## Choices that show (PIX-623): each side story's answer puts
 ## one thing in the world, worked out from the answer the save keeps: a
 ## mark on a map that says a new line each week, Odile and Bram on the
 ## square's bench on market day, Snikt at Blackiron or in a pack with
@@ -7,8 +7,8 @@ extends GutTest
 ## the hero who gave that answer; and each answer's row says what it pays.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
-## The five quests that end in a choice.
-const ASKED := ["rook_captain", "fenwick_locket", "odile_letters", "brann_goblin", "bertil_tree"]
+## The quests that end in a choice.
+const ASKED := ["rook_captain", "fenwick_locket", "odile_letters", "brann_goblin", "bertil_tree", "loras_verse"]
 
 var state: Node
 

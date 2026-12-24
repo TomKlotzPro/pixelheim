@@ -37,8 +37,9 @@ const TILE_INFO := {
 	"statue": false, "grille": false,
 	# The dungeons' ideas to play with: the ice cave's black ice, slid on
 	# (BlackIce); the sea cave's channels, shut at high tide, and where a raft
-	# floats across one at high tide (Tide), over the `sea`.
-	"glaze": true, "ford": true, "raft": true,
+	# floats across one at high tide (Tide), over the `sea`; the mine's rails,
+	# where a cart stands on one, and rocks fallen on one (MineCarts).
+	"glaze": true, "ford": true, "raft": true, "track": true, "cart": true, "rubble": true,
 }
 
 ## Terrain the Puny World ground draws (PunyTerrain, PIX-130).

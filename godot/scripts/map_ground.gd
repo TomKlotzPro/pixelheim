@@ -87,7 +87,7 @@ const SCATTER := {
 const PROPS := {
 	"shrine": ["shrine", "shrine"], "stairwell": ["stairs", "flight"], "well": ["well", "well"], "lamp": ["lamp", "torch"],
 	"crate": ["crate", "box"], "winch": ["crate", "box"], "barrel": ["crate", "barrel"], "statue": ["statue", "figure"],
-	"rock": ["rock", "boulder"], "wreck": ["rock", "boulder"],
+	"rock": ["rock", "boulder"],
 }
 const LARGE := 12.0
 ## Each ground's wash on the parchment, and each tone the world gives one
@@ -101,7 +101,7 @@ const WASHES := {
 	"trodden": Color("d2b78f"), "burnt_rock": Color("a5948a"), "earth": Color("b59a7c"),
 }
 ## What a dungeon plays with (WorldTiles), drawn as the ground it is.
-const DRAWN_AS := {"glaze": "ice", "ford": "shore", "raft": "dock"}
+const DRAWN_AS := {"glaze": "ice", "ford": "shore", "raft": "dock", "track": "floor", "cart": "floor", "rubble": "floor"}
 ## A cave's floor on its plan, by the first word of its id.
 const FLOORS := {"": Color("f6e4b6"), "seacave": Color("dbe3c6"), "shafts": Color("f0d3a0"), "icecave": Color("e6ecdf"), "cellars": Color("e4dac3")}
 const LEAVES := {"": Color("a9bd62"), "deepwood": Color("8bab5c"), "castle": Color("b4bd66"), "frost": Color("e4ecec"), "coast": Color("b0c06c")}
@@ -518,6 +518,7 @@ static func _open_water(page: Chart, masks: PackedInt32Array, need: Vector2i, us
 ## one roof, the ramparts, the spans, the fields and what stands about.
 static func _build(page: Chart, built: Dictionary, doors: Dictionary, housed: Dictionary, rock: PackedByteArray, found: Array) -> void:
 	var px := page.px
+	var blocked := {}
 	for cell: Vector2i in built:
 		var tile: String = built[cell][0]
 		var region: String = built[cell][1]
@@ -558,6 +559,12 @@ static func _build(page: Chart, built: Dictionary, doors: Dictionary, housed: Di
 			found.append([0, foot, "crops", box, Color.WHITE, index, 0])
 		elif tile == "fence" and px >= CLOSE:
 			found.append([1, foot, "fence", box, _sides(built, cell, ["fence"]), index, 0])
+		elif tile == "wreck" and px >= CLOSE:
+			# A set piece (a boss's table, a hull) is one thing, not a boulder a cell.
+			if not blocked.has(cell):
+				var under := _run_of(built, cell, blocked)
+				var at := page_px(under.position, px)
+				found.append([1, foot, "piece", Rect2i(at, page_px(under.end, px) - at).grow(-2), Color.WHITE, index, 0])
 		elif PROPS.has(tile) and (px >= CLOSE or tile in ["shrine", "stairwell"]):
 			var kind: String = PROPS[tile][int(px >= LARGE)]
 			var middle := foot - Vector2(0, maxf(0.0, (box.size.y - STAMPS[kind][2]) / 2.0))
@@ -720,6 +727,8 @@ class Drawing extends Control:
 					_span(box, each[3], each[5])
 				"crops":
 					_crops(box)
+				"piece":
+					_piece(box)
 				"fence":
 					_fence(box, each[3])
 				_:
@@ -727,6 +736,11 @@ class Drawing extends Control:
 					var tint: Color = each[3]
 					tint.a = 1.0 - each[5] / float(BEYOND + 2)
 					draw_texture_rect_region(SHEET, Rect2(box), Rect2(each[1] * (shape[1] + 1), shape[0], shape[1], shape[2]), tint)
+
+	## A set piece in `box`, in plan: its outline over a wash of ink.
+	func _piece(box: Rect2i) -> void:
+		draw_rect(box, Color(INK, 0.22))
+		draw_rect(Rect2(box).grow(-1), INK, false, 2.0)
 
 	## A house in `box`: its roof over its front, lit from the west as the
 	## mountains are.

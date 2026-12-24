@@ -655,3 +655,71 @@ func test_an_entrance_is_seen_once_and_kept_with_the_story() -> void:
 	GameState.mark_seen(id)
 	assert_false(BossEntrance.due(foe), "never on the way back after a fall")
 	GameState.progression.story_seen.erase(id)
+
+
+## `map` drawn as a door draws it, and what its boss's room holds (BossRooms).
+func _room_of(map: MapData) -> Node:
+	var root: Node2D = add_child_autofree(Node2D.new())
+	var actors := Node2D.new()
+	root.add_child(actors)
+	var view := MapView.new(map, actors)
+	view.plan(map.spawn)
+	view.build(root)
+	return view.dungeon_objects.get_parent().get_node("boss_room")
+
+
+## Every cell walked to from `from`, and what is touched from there: a
+## chest, a door, a way out.
+static func _touched(map: MapData, from: Vector2i) -> Dictionary:
+	var out := {from: true}
+	var ahead: Array[Vector2i] = [from]
+	while not ahead.is_empty():
+		var cell: Vector2i = ahead.pop_back()
+		for step: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			if not out.has(cell + step) and map.grid.has(cell + step):
+				out[cell + step] = true
+				if map.is_walkable(cell + step):
+					ahead.append(cell + step)
+	return out
+
+
+## A story boss's own room takes nothing from its fight: the floor round its
+## lair is bare, all it was walked to from there before the centrepiece stood
+## it still is (the hero, the chest, the ways that open at its fall), and
+## what stands has its foot on a cell the map blocks.
+func test_a_bosses_own_room_leaves_the_fighting_floor_open() -> void:
+	for map_id: String in BossRooms.ROOMS:
+		var map := MapData.load_by_id(map_id)
+		var lair := Hunts.lair(Hunts.living_on(map_id, [], [])[0])
+		for x in range(-2, 3):
+			for y in range(-1, 2):
+				assert_true(map.is_walkable(lair + Vector2i(x, y)), "%s: bare floor at the lair, %s" % [map_id, Vector2i(x, y)])
+		var bare := MapData.load_by_id(map_id)
+		for cell: Vector2i in bare.grid:
+			if bare.grid[cell] == "wreck":
+				bare.grid[cell] = "floor"
+		var open := _touched(map, lair)
+		var shut := _touched(bare, lair).keys().filter(func(cell: Vector2i) -> bool: return not open.has(cell) and map.grid[cell] not in ["wreck", "wall", "lamp"])
+		assert_eq(shut, [], map_id + ": nothing shut off")
+		var room := _room_of(map)
+		var standing: Array[Vector2i] = []
+		for layer: TileMapLayer in room.find_children("*", "TileMapLayer", true, false):
+			# Only what stands is domed; the rest lies flat.
+			if layer.material == Relief.material(Relief.DOMED, true):
+				standing.append_array(layer.get_used_cells())
+		assert_eq(standing.filter(func(cell: Vector2i) -> bool: return map.is_walkable(cell) and map.is_walkable(cell + Vector2i.DOWN)), [], map_id + ": nothing solid to look at that one walks through")
+		var drawn := room.find_children("*", "Sprite2D", true, false).map(func(piece: Sprite2D) -> Rect2: return Rect2(piece.position + piece.get_rect().position, piece.get_rect().size))
+		var unseen := map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.grid[cell] == "wreck" and not map.pieces.has(cell) and cell not in standing and not drawn.any(func(box: Rect2) -> bool: return box.has_point(MapView.center(cell))))
+		assert_eq(unseen, [], map_id + ": nothing in the way that isn't seen")
+		assert_false(room.find_children("*", "PointLight2D", true, false).is_empty(), map_id + ": a light of its own")
+
+
+## The lantern Rimefang sleeps round is the hero's once it falls.
+func test_rimefangs_lantern_goes_with_who_won_it() -> void:
+	var hunted := GameState.progression.hunted.duplicate()
+	GameState.progression.hunted.erase("rimefang")
+	var map := MapData.load_by_id("icecave_glass")
+	assert_not_null(_room_of(map).get_node_or_null(BossRooms.LANTERN))
+	GameState.progression.hunted.append("rimefang")
+	assert_null(_room_of(map).get_node_or_null(BossRooms.LANTERN))
+	GameState.progression.hunted.assign(hunted)

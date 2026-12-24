@@ -1478,10 +1478,15 @@ func _bare_cells() -> Dictionary:
 		for piece: Dictionary in entrance["pieces"]:
 			cells.append(piece["cell"])
 	for chest: Dictionary in Interactables.chests_on(data.id):
-		cells.append(Vector2i(int(chest["x"]), int(chest["y"])))
+		var at := Vector2i(int(chest["x"]), int(chest["y"]))
+		cells.append(at)
 		# And under an old oak's crown (_decor_chests), the cell behind.
 		if chest.get("mark", "") == "oak":
-			cells.append(Vector2i(int(chest["x"]), int(chest["y"]) - 1))
+			cells.append(at + Vector2i.UP)
+		# A find in a clearing has no crown over it, as a camp's fire hasn't
+		# (Tomas's basket, in the thick of the Deepwood).
+		for side: Vector2i in CampsLayer.FIRE_CLEARING if chest.get("clearing", false) else []:
+			cells.append(at + side)
 	for piece: Dictionary in hamlet["pieces"]:
 		cells.append_array(piece["cells"])
 		# A piece in a clearing (the City's fish cart, PIX-639) has no crown

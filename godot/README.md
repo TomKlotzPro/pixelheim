@@ -548,13 +548,16 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/enemy.gd` — A monster in the field: wanders near its home, notices a hero it can see (a "!" and a hop first), chases, bites after a tell, and gives up a chase that strays too far, walking home to heal (PIX-142).
 - `scripts/enemy_drawing.gd` — What is drawn of a foe besides its body (PIX-501, out of enemy.gd)
 - `scripts/entrance_art.gd` — What a dungeon's way in looks like (PIX-290, Tom: « Pas super beau les entrées de donjon, porte du Fernoir et le premier »).
-- `scripts/escort.gd` — An escort (PIX-192): Gunnar's last wagon down the Frostgate - an old mammoth hauling the pass's last crates.
+- `scripts/escort.gd` — An escort (PIX-192): a wagon walked down a road, Gunnar's last one down the Frostgate or Mirelle's through the Deepwood - an old mammoth hauling its crates.
 - `scripts/features/ash_fields/ash_ruins.gd` — The Ash Fields' burnt farmsteads (PIX-397, step 2; the v0.307 world audit: « a flat grey plain with blobs, in a rectangle »).
 - `scripts/features/ash_fields/feature.gd` — The Ash Fields' burnt farmsteads in the harness (PIX-397, step 2)
 - `scripts/features/beacon/beacon.gd` — The lighthouse's beam (PIX-521: Saltmere's lighthouse, lit once the post road has carried its seven pieces, threw none).
 - `scripts/features/beacon/feature.gd` — The lighthouse's beam in the harness (PIX-521, Beacon): the report's beacon=, its row beside this script and its flows in tools/flows.d/beacon.txt.
 - `scripts/features/black_ice/black_ice.gd` — Black ice (the ice cave's idea to play with): on a `glaze` cell nobody walks.
 - `scripts/features/black_ice/feature.gd` — Black ice in the harness: `--throw` and the report's slid= and thrown=, their rows beside this script and their flows in tools/flows.d/black_ice.txt.
+- `scripts/features/boss_rooms/boss_room_art.gd` — What the bosses' rooms (BossRooms) hold that Shade's packs have no piece for: a spire of ice, a mammoth's bones, a heart of black ore, a heap of gold.
+- `scripts/features/boss_rooms/boss_rooms.gd` — Each story boss's room says whose it is: one centrepiece from Shade's packs (BossRoomArt, what he has no piece for) and a light of its own.
+- `scripts/features/boss_rooms/feature.gd` — The story bosses' own rooms (BossRooms): their layer, and the lantern Rimefang sleeps round, gone from its nest once the hero has it.
 - `scripts/features/camp_stashes/camp_stashes.gd` — A stash by a camp's tent once its pack is cleared (PIX-453).
 - `scripts/features/camp_stashes/feature.gd` — The camps' stashes in the harness (PIX-453)
 - `scripts/features/companion/companion_rail.gd` — The rail Bram leaves by the road at Blackiron as he goes home.
@@ -589,6 +592,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/loot_pop/feature.gd` — Loot that pops, in the harness (PIX-492): `--loot` and the report's loot=, their rows beside this script and their flows in tools/flows.d/loot_pop.txt.
 - `scripts/features/market_day/feature.gd` — Market day in the world (PIX-619): the square drawn again when the day that brings the stalls or takes them begins with the hero in town, Barker Jory's cries by him, E at a stall's counter, and the report's market=.
 - `scripts/features/market_day/market_day.gd` — Market day's rules (PIX-619): every seventh day, from the Hamlet age on, visiting keepers set their stalls out on Pixelheim's square.
+- `scripts/features/mine_carts/feature.gd` — The mine's carts in the game and its harness
+- `scripts/features/mine_carts/mine_carts.gd` — The mine's carts (the Blackiron Shafts' idea to play with): an ore cart stands at the end of its rail (a map's `track` cells, its own the `cart` one).
+- `scripts/features/mine_carts/mine_carts_layer.gd` — The mine's carts laid on a floor that has any (MineCarts), their rails under everyone who walks there.
 - `scripts/features/mirefen/feature.gd` — The Mirefen alive in the harness (PIX-401)
 - `scripts/features/mirefen/mire_art.gd` — What the Mirefen stands in that Shade's sheets don't draw (PIX-401)
 - `scripts/features/mirefen/mire_dressing.gd` — The Mirefen alive (PIX-401, the v0.307 world audit: « a uniform fen of puddles and a few shrubs, one ruin and two camps »)

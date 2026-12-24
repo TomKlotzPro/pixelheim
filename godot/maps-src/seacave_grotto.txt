@@ -4,6 +4,7 @@
 # on Tam's ladle with his stewpot for a crown. The tide door in its north
 # wall (D) opens onto Saltmere's beach once the Tidecaller is down, and the
 # stair up (c) leads back to the galleries (assets/data/depths.json).
+# w: the caller's font, its candles and the corner behind it (BossRooms).
 id seacave_grotto
 style cave
 spawn 4 18
@@ -15,6 +16,7 @@ key k crate -
 key c cave -
 key r rock -
 key D sealed -
+key w wreck -
 map
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
@@ -25,8 +27,8 @@ XXXb......XXXXXXXXXXXXLX........bXXX
 XXX.......XXXXXXXXXXX..r.........XXX
 XXX.......XXXXXXXXXX............LXXX
 XXX.......XXXXXXXXX.r............XXX
-XXX.......XXXXXXXX................XX
-XXX......kXXXXXXXX.............r..XX
+XXX.......XXXXXXXX............wwwwXX
+XXX......kXXXXXXXX.............wwwXX
 XXXXX..XXXXXXXXXX..................X
 XXXXX..XXXXXXXXXX..................X
 XXXXX..XXXXXXXXXX................r.X

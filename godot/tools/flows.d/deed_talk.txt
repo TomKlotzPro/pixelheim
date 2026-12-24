@@ -55,8 +55,8 @@ open-air-chest | --map deepwood --at 34,37 --keys w,e --wait 0.5 --lang en | map
 known-piece | --map deepwood --wear appointment_boots --at 9,6 --keys w,e --lang en | open=dialogue_box said=My boots! I had an appointment\..* | story quest
 known-piece-once | --map deepwood --wear appointment_boots --at 9,6 --keys w,e,esc,wait,e --lang en | open=dialogue_box said=Bertil\. Woodcutter\..* | story quest
 known-piece-before-news | --seen maren_tin --map town --at 36,29 --wear supper_sword --keys w,e --lang en | open=dialogue_box said=Uncle Perrin's sword!.* | town story quest
-known-piece-counter | --map town_alchemist --delivered herbs_for_vex,vex_glass --wear quitters_staff --at 8,3 --keys w,e --lang en | open=shop_screen said=That's Tansy's staff!.* | town trade story
-known-piece-counter-fr | --map town_alchemist --delivered herbs_for_vex,vex_glass --wear quitters_staff --at 8,3 --keys w,e overflow --lang fr | open=shop_screen said=Le bâton de Tansy.* overflow=0 | town trade story lang
+known-piece-counter | --map town_alchemist --delivered herbs_for_vex --wear quitters_staff --at 8,3 --keys w,e --lang en | open=shop_screen said=That's Tansy's staff!.* | town trade story
+known-piece-counter-fr | --map town_alchemist --delivered herbs_for_vex --wear quitters_staff --at 8,3 --keys w,e overflow --lang fr | open=shop_screen said=Le bâton de Tansy.* overflow=0 | town trade story lang
 # The rain said while it falls, once that day, and indoors with it on the
 # roof; the night by night; neither on a dry morning. A keeper's holds at an
 # open stall in the Ashes too.

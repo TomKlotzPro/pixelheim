@@ -1,0 +1,24 @@
+# The mine's carts (features/mine_carts): their flows, as in tools/flows.txt.
+# The one alone by the way in, pushed with E or struck: down its rail and
+# through the rocks on it, and back again.
+carts-push | --map shafts --at 4,28 --walk d --keys e --wait 3 | map=shafts carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 0 0 0 | dungeon
+carts-strike | --map shafts --at 4,28 --walk d --keys j --wait 3 | carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 0 0 0 | dungeon combat
+# A shot sends it from afar.
+carts-shot | --map shafts --role ranger --at 4,26 --walk d --keys j --wait 3 | carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 0 0 0 | dungeon combat
+# Sent by one who stands on its rail: they are bowled over like anybody.
+carts-hero | --map shafts --at 5,29 --walk l --keys e --wait 3 | cell=\(\d, 28\) carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 1 0 0 | dungeon combat
+# And one it fells wakes at the inn, as after any fall.
+carts-fall | --map shafts wounded --at 5,29 --walk l --keys e --wait 6 | map=town_inn | dungeon combat
+# Foes on the rail, by the same rule.
+carts-foe | --map shafts fight --foe skeleton --at 13,26 --foe-at 20,26 --foe-left 1 --walk r --keys e --wait 3 | carts=4/11 10/10 0/6 rocks 2 runs 1 bowled 0 [1-9] 0 | dungeon combat
+# Nose to the rock before the nook it has no run-up: the first push sends it
+# away, the next one, from the far end, back and through. The chest behind.
+carts-nook | --map shafts --at 4,13 --walk l --keys e --wait 3 | carts=11/11 0/10 0/6 rocks 2 runs 1 bowled 0 0 0 | dungeon
+carts-nook-back | --map shafts --level 14 --at 4,20 --carts 1 --walk l --keys e --wait 3 | carts=0/11 10/10 6/6 rocks 0 runs 4 bowled 0 \d 0 | dungeon
+carts-chest | --map shafts --level 14 --at 5,13 --carts 2 --walk l,l,u,u,u,l,l --keys e --lang en | cell=\(2, 10\) carts=0/11 0/10 0/6 rocks 0 runs 6 bowled 0 \d 0 floats=Brakeman's Cap | dungeon
+# Reduce motion: no rattle, the same run.
+carts-still | still --map shafts --at 4,28 --walk d --keys e --wait 3 | carts=4/11 0/10 6/6 rocks 1 runs 1 bowled 0 0 0 | dungeon
+# Out by the stair and in again: every cart and rock is back where it was.
+carts-reset | --map shafts --at 4,28 --walk d --keys e,wait,wait,wait,wait --then-walk l,u,u,u,u,u --wait 2 | map=shafts carts=4/11 0/10 0/6 rocks 2 runs 0 bowled 0 0 0 | dungeon travel
+# The companion on their heels along the rail is bowled over too.
+carts-companion | --map shafts --companion with --at 10,28 --carts 2 --walk d,l,l,l,l,l --keys e --wait 3 | carts=0/11 0/10 6/6 rocks 0 runs 7 bowled 1 \d 1 | dungeon combat story

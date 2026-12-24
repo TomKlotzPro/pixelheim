@@ -33,7 +33,7 @@ func _stage() -> void:
 	state.progression.quests.merge({
 		"slime_trouble": {"progress": 2, "done": false},
 		"cheese_run": {"progress": 0, "done": false},
-		"troll_toll": {"progress": 1, "done": true},
+		"loras_lute": {"progress": 1, "done": true},
 		"maren_relics": {"progress": 0, "done": false},
 		"garrick_seam": {"progress": 0, "done": false},
 		"sela_rum": {"progress": 0, "done": false},
@@ -59,10 +59,10 @@ func test_threads_are_grouped_story_town_bounties_and_the_kept_are_gone() -> voi
 	assert_eq(groups, ["story", "story", "story", "people", "people", "people", "bounties"], "in the page's order")
 	assert_eq(_ids(rows).slice(0, 3), [Journal.STORY, "maren_relics", "garrick_seam"], "the story, then what carries it")
 	assert_true("slime_trouble" in _ids(rows) and "sela_rum" in _ids(rows) and "cheese_run" in _ids(rows))
-	assert_false("troll_toll" in _ids(rows), "a quest kept isn't a thread any more")
+	assert_false("loras_lute" in _ids(rows), "a quest kept isn't a thread any more")
 	assert_eq(rows[-1]["id"], "greymaw", "the board's notice")
 	assert_gt(int(rows[-1]["bounty"]), 0, "with its gold")
-	assert_eq(Journal.kept(state.progression).map(func(quest: Dictionary) -> String: return quest["id"]), ["troll_toll"])
+	assert_eq(Journal.kept(state.progression).map(func(quest: Dictionary) -> String: return quest["id"]), ["loras_lute"])
 
 
 func test_a_row_says_its_step_its_count_and_when_it_is_ready() -> void:

@@ -80,6 +80,9 @@ const WEB_SHARE := 0.75
 ## dither was one grey checker of the two (PIX-588).
 const NEAR := 0.45
 const SHALLOWEST := 0.86
+## How many cells into the rock past the walls its stones still show
+## (dungeon.gdshader's ROCK_REACH), before the dark has them.
+const ROCK_REACH := 4
 ## The least open ground across and down that makes a room, in cells: a
 ## passage is narrower one way (the sea cave's are two wide).
 const ROOM := 4
@@ -280,15 +283,18 @@ static func _by_kept(clear: Dictionary, cell: Vector2i) -> bool:
 	return false
 
 
-## The shafts: the rail line, the timbering, and the carts and ore.
+## The shafts: the rail line, the timbering, and the carts and ore. Where
+## there are carts to send (MineCarts), the line has lost its iron and no
+## other cart stands about: every rail and every cart seen there runs.
 static func _mine(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 	var line := rail_line(map, clear)
+	var old := MineCarts.on(map)
 	for i in line.size():
 		var ways := 0
 		for other: int in [i - 1, i + 1]:
 			if other >= 0 and other < line.size():
-				ways |= _way_bit(line[other] - line[i])
-		out["flats"][line[i]] = _piece("art", DungeonArt.rail(ways), "rail")
+				ways |= way_bit(line[other] - line[i])
+		out["flats"][line[i]] = _piece("art", DungeonArt.rail(ways, old), "rail")
 		_count(out, "rail")
 	for run: Array in face_runs(map):
 		if run.size() < 3:
@@ -302,7 +308,7 @@ static func _mine(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 		match String(map.grid[cell]):
 			"barrel":
 				# Every other barrel an ore cart.
-				if _hash01(cell, 11) < 0.6:
+				if not old and _hash01(cell, 11) < 0.6:
 					out["swaps"][cell] = _piece("props", CARTS[0] if _hash01(cell, 12) < 0.7 else CARTS[1], "cart")
 					_count(out, "carts")
 			"crate":
@@ -310,7 +316,8 @@ static func _mine(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 				_count(out, "ore")
 
 
-static func _way_bit(step: Vector2i) -> int:
+## The side of its cell a rail leaves by, going `step` (DungeonArt's bits).
+static func way_bit(step: Vector2i) -> int:
 	match step:
 		Vector2i.UP:
 			return DungeonArt.N
@@ -486,22 +493,36 @@ static func rooms(map: MapData) -> Array:
 ## cell: red what the cell is (0 the rock nobody sees, a third a wall's top,
 ## two thirds its face, full open ground), green how deep the sea lies
 ## there, blue how near a wall (full in one, NEAR beside one, corners too):
-## read smoothly, it falls away from every wall over a cell or so.
+## read smoothly, it falls away from every wall over a cell or so; alpha how
+## near a room, whole in one and its walls, less a ring at a time into the
+## rock, none ROCK_REACH cells in.
 static func mask(map: MapData, water: Dictionary) -> Image:
 	var image := Image.create(maxi(map.size.x, 1), maxi(map.size.y, 1), false, Image.FORMAT_RGBA8)
+	var rock := {}
+	var ring: Array[Vector2i] = []
 	for cell: Vector2i in map.grid:
 		var kind := 1.0
 		var near := 1.0
 		if PunyDungeon._solid(map.grid, cell):
 			if not PunyDungeon.is_visible_wall(map.grid, cell):
-				kind = 0.0
-			elif PunyDungeon._solid(map.grid, cell + Vector2i.DOWN):
-				kind = 1.0 / 3.0
-			else:
-				kind = 2.0 / 3.0
+				rock[cell] = true
+				image.set_pixelv(cell, Color(0.0, 0.0, 1.0, 0.0))
+				continue
+			ring.append(cell)
+			kind = 1.0 / 3.0 if PunyDungeon._solid(map.grid, cell + Vector2i.DOWN) else 2.0 / 3.0
 		else:
 			near = NEAR if _by_wall(map, cell) else 0.0
 		image.set_pixelv(cell, Color(kind, float(water.get(cell, 0.0)), near, 1.0))
+	for depth in range(1, ROCK_REACH):
+		var next: Array[Vector2i] = []
+		for cell: Vector2i in ring:
+			for dy in range(-1, 2):
+				for dx in range(-1, 2):
+					var at := cell + Vector2i(dx, dy)
+					if rock.erase(at):
+						image.set_pixelv(at, Color(0.0, 0.0, 1.0, 1.0 - float(depth) / ROCK_REACH))
+						next.append(at)
+		ring = next
 	return image
 
 
