@@ -1,5 +1,5 @@
 # The Greyhold cellars' watch bells' harness flags: `flag | takes | does`, as
 # the core's (scripts/harness_flags.txt), in its table after feature.gd's
 # flags_after().
---ring | <x,y,x,y> | the watch bells on those cells rung one after the other, half a second apart, before anyone walks (depths.json's `roll` has their order) | ring | 132
-ringing |  | each watch bell rung whenever it may be and one of the watch it reaches fights the hero: the most a bell does for them in a fight | ringing | 133
+--ring | <x,y,x,y> | the watch bells on those cells rung one after the other, half a second apart, before anyone walks (depths.json's `roll` has their order) | ring | 134
+ringing |  | each watch bell rung whenever it may be and one of the watch it reaches fights the hero: the most a bell does for them in a fight | ringing | 135

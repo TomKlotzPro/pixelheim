@@ -14906,7 +14906,7 @@ msgstr "On dit que vous avez abattu {beast}. Je tisse ça sur une bannière. Pou
 
 #: assets/data/npcs.json
 msgid "They say you gave {beast} his gold back. BACK! Is that allowed?"
-msgstr "On dit que {beast} a récupéré son or, et que c'est vous qui l'avez RENDU. C'est permis, ça ?"
+msgstr "Il paraît que {beast} a récupéré son or. On le lui a RENDU ! C'est permis, ça ?"
 
 #: assets/data/npcs.json
 msgid "They say you killed {beast}. I'll believe it when I see the head. ...Oh. That's the head."
