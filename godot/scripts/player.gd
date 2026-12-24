@@ -110,6 +110,8 @@ var squash := Vector2.ONE:
 var _spring: Tween
 ## The walk (PIX-243): its frames step with the ground the hero covers.
 var gait: Gait
+## How they slide on the ice cave's black ice.
+var ice := BlackIce.new()
 ## On the ground under their feet (PIX-441): stays there through the squash.
 var _shadow: Sprite2D
 ## The lantern in the hero's hand (PIX-530) and its glass, lit when the
@@ -224,6 +226,17 @@ func _physics_process(delta: float) -> void:
 		if global_position.distance_to(_ghost_at) >= GHOST_GAP:
 			_ghost()
 		return
+	# Black ice carries whoever is on it, a swing or no (BlackIce).
+	if ice.carries(world.map, global_position, dodge_dir if dodging else (Vector2.ZERO if attacking or casting else _heading()), delta, false, dodging, float(Bestiary.dodge_rules()["speed"])):
+		velocity = ice.velocity
+		_slide(get_tree().get_nodes_in_group("mobs") if dodging else _inside(Vector2(ice.way)))
+		if not attacking:
+			_face(Vector2(ice.way))
+			if gait.rest(delta) or not gait.walking:
+				_play("idle")
+			return
+	elif ice.hits():
+		take_hit(BlackIce.slam(world.map, int(GameState.hero.stats["maxHp"])), global_position)
 	if dodging:
 		velocity = dodge_dir * float(Bestiary.dodge_rules()["speed"])
 		var rolled_from := global_position
@@ -776,6 +789,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, grace := t
 	# Blackiron's whole set stands its ground (PIX-621): no shove.
 	if not HeroRules.passives(GameState.hero, GameState.pack)["noStagger"]:
 		velocity = (global_position - from).normalized() * 180
+		ice.carries(world.map, global_position, velocity, get_physics_process_delta_time(), true)
 		move_and_slide()
 	if hp == 0:
 		_die()

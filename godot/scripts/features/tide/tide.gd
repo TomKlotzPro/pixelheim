@@ -1,0 +1,326 @@
+class_name Tide
+extends Node2D
+## areas: dungeon combat +seacave*
+## The tide in the sea cave (its idea to play with): the sea breathes in and
+## out on a clock of its own. At low tide its channels (`ford` cells) are wet
+## sand, walked over; the water creeps up them from the middle, ankle-deep
+## first, and at high tide they are shut. A raft (`raft` cells, across water
+## always deep) is the other way about: the rising sea floats it across, and
+## as the water leaves it drifts off again. Whoever is caught, hero or foe,
+## is washed to the nearest bank, and it costs them the same share of their
+## health (never the hero's last point). Its numbers are depths.json's (the
+## dungeon's `idea`), one clock for the whole floor, begun as the hero
+## arrives; nothing is saved. As the sea always turns, no bank ever holds
+## anyone (test_tide walks them all).
+
+const FORD := "ford"
+const RAFT := "raft"
+const DEEP := "sea"
+## Rising, the water is waded once it stands this high.
+const WADED := 0.3
+## How far a body's feet reach about its place, the hero's lowest: what the
+## water must not close on.
+const REACH := Vector2(5, 7)
+## How long the sea takes to carry one caught to the bank, how far from the
+## hero a tide turning is still heard, in cells.
+const WASH_S := 0.3
+const HEARD := 14
+## A raft's planks (Shade's pier, PunyTerrain.object_at): its west end, its
+## middles, its east end.
+const PLANKS := [875, 876, 877]
+const DRIFT := 3
+## How far it rocks before it goes, in pixels.
+const ROCK := 1.0
+
+var view: MapView
+## The floor's channels, its rafts' places and its always deep water.
+var fords: Array[Vector2i] = []
+var rafts: Array[Vector2i] = []
+## Seconds the tide has run, and whether the sea stands high.
+var clock := 0.0
+var high := false
+## Bodies washed ashore this visit: the hero, and foes.
+var washed := [0, 0]
+var _ford_body: StaticBody2D
+var _raft_body: StaticBody2D
+## Each raft, its planks and how far off it lies at low water, in pixels.
+var _rafts: Array[Dictionary] = []
+var _phase := ""
+
+
+# --- The rule ------------------------------------------------------------------
+
+## The tide `seconds` in: {phase, `level` of the water 0 to 1, and how far
+## into its phase, `of` 0 to 1}. The sea stands `high` (is_high) from the end
+## of its rise to the end of its fall.
+static func at(numbers: Dictionary, seconds: float) -> Dictionary:
+	var left := fposmod(seconds, period(numbers))
+	for phase: String in ["low", "rise", "high", "fall"]:
+		var lasts := float(numbers[phase])
+		if left < lasts:
+			var of := left / lasts
+			var level: float = {"low": 0.0, "rise": of, "high": 1.0, "fall": 1.0 - of}[phase]
+			return {"phase": phase, "level": level, "of": of}
+		left -= lasts
+	return {"phase": "low", "level": 0.0, "of": 0.0}
+
+
+static func period(numbers: Dictionary) -> float:
+	return float(numbers["low"]) + float(numbers["rise"]) + float(numbers["high"]) + float(numbers["fall"])
+
+
+static func is_high(phase: String) -> bool:
+	return phase == "high" or phase == "fall"
+
+
+## The cells of `map` shut while the sea is `up`, or down: its channels, or
+## its rafts' places.
+static func shut_at(map: MapData, up: bool) -> Dictionary:
+	var out := {}
+	for cell: Vector2i in cells_of(map, FORD if up else RAFT):
+		out[cell] = true
+	return out
+
+
+static func cells_of(map: MapData, tile: String) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for cell: Vector2i in map.grid:
+		if map.grid[cell] == tile:
+			out.append(cell)
+	return out
+
+
+## The rafts on `map`, each its cells side by side.
+static func rafts_of(map: MapData) -> Array[Array]:
+	var left := cells_of(map, RAFT)
+	var out: Array[Array] = []
+	while not left.is_empty():
+		var each: Array[Vector2i] = [left.pop_back()]
+		var i := 0
+		while i < each.size():
+			for step: Vector2i in BlackIce.WAYS:
+				if left.has(each[i] + step):
+					left.erase(each[i] + step)
+					each.append(each[i] + step)
+			i += 1
+		out.append(each)
+	return out
+
+
+## How far off, in cells, a raft lies at low water: the furthest it drifts,
+## DRIFT at most, over nothing but deep water; ZERO for one with nowhere to
+## go.
+static func drift_of(map: MapData, raft: Array[Vector2i]) -> Vector2i:
+	for far in range(DRIFT, 0, -1):
+		for way: Vector2i in BlackIce.WAYS:
+			if raft.all(func(cell: Vector2i) -> bool: return map.tile_at(cell + way * far) == DEEP):
+				return way * far
+	return Vector2i.ZERO
+
+
+## Where the sea comes into `map`, for dungeon.gdshader's `tideway`, a texel
+## a cell: red its channels, green its always deep water, under a raft's
+## place too. Null where it doesn't.
+static func mask(map: MapData) -> ImageTexture:
+	var image := Image.create(maxi(map.size.x, 1), maxi(map.size.y, 1), false, Image.FORMAT_RGB8)
+	var found := false
+	for cell: Vector2i in map.grid:
+		match String(map.grid[cell]):
+			FORD:
+				image.set_pixelv(cell, Color.RED)
+				found = true
+			RAFT, DEEP:
+				image.set_pixelv(cell, Color.GREEN)
+				found = map.style == "cave"
+	return ImageTexture.create_from_image(image) if found else null
+
+
+## The bank one caught on `cell` is washed to: the nearest open cell, by the
+## cells of the water they are in; `cell` itself when it isn't shut.
+static func bank_of(map: MapData, cell: Vector2i) -> Vector2i:
+	var seen := {cell: true}
+	var next: Array[Vector2i] = [cell]
+	while not next.is_empty():
+		var here: Vector2i = next.pop_front()
+		if map.is_walkable(here) and not map.portals.has(here):
+			return here
+		for step: Vector2i in BlackIce.WAYS:
+			var beside := here + step
+			if not seen.has(beside) and (map.shut.has(beside) or map.is_walkable(beside)):
+				seen[beside] = true
+				next.append(beside)
+	return cell
+
+
+# --- The floor's own tide --------------------------------------------------------
+
+func _init(of_view: MapView) -> void:
+	view = of_view
+	name = "tide"
+	fords = cells_of(view.data, FORD)
+	rafts = cells_of(view.data, RAFT)
+	_ford_body = _blocks(fords)
+	_raft_body = _blocks(rafts)
+	for each: Array[Vector2i] in rafts_of(view.data):
+		var planks := MapView.tile_layer_of(PunyTerrain.tileset())
+		for cell in each:
+			var piece := 1 if each.has(cell + Vector2i.LEFT) and each.has(cell + Vector2i.RIGHT) else (0 if each.has(cell + Vector2i.RIGHT) else 2)
+			PunyTerrain.sheet().place(planks, cell, int(PLANKS[piece]))
+		add_child(planks)
+		_rafts.append({"planks": planks, "off": Vector2(drift_of(view.data, each) * MapView.TILE)})
+	clock = float(_numbers()["start"])
+	var now := at(_numbers(), clock)
+	_phase = now["phase"]
+	_turn(is_high(_phase))
+	_show(now)
+
+
+func _numbers() -> Dictionary:
+	return Depths.idea(view.data.id)
+
+
+func _blocks(cells: Array[Vector2i]) -> StaticBody2D:
+	var body := StaticBody2D.new()
+	var box := RectangleShape2D.new()
+	box.size = Vector2(MapView.TILE, MapView.TILE)
+	for cell in cells:
+		var shape := CollisionShape2D.new()
+		shape.shape = box
+		shape.position = MapView.center(cell)
+		body.add_child(shape)
+	add_child(body)
+	return body
+
+
+func _physics_process(delta: float) -> void:
+	var world := get_tree().current_scene as World
+	# Drawn ahead, or already left: the sea waits for the hero.
+	if world == null or world.view != view:
+		return
+	clock += delta
+	var now := at(_numbers(), clock)
+	var phase: String = now["phase"]
+	var turned := false
+	if phase != _phase:
+		_phase = phase
+		var near := heard(world.player_cell)
+		if near and phase == "rise":
+			Sound.play("bucket_fill")
+		elif near and phase == "fall":
+			Sound.play("douse")
+		if is_high(phase) != high:
+			_turn(is_high(phase))
+			turned = true
+	_catch(world, turned)
+	_show(now)
+
+
+## Whether the hero at `cell` is by any of its water.
+func heard(cell: Vector2i) -> bool:
+	return (fords + rafts).any(func(each: Vector2i) -> bool: return maxi(absi(each.x - cell.x), absi(each.y - cell.y)) <= HEARD)
+
+
+## The sea come up, or gone: what it shuts and what it opens.
+func _turn(up: bool) -> void:
+	high = up
+	view.data.shut = shut_at(view.data, up)
+	_ford_body.collision_layer = 1 if up else 0
+	_raft_body.collision_layer = 0 if up else 1
+
+
+## The water and the raft as they stand at `now`: a look, but for who wades.
+func _show(now: Dictionary) -> void:
+	var level: float = now["level"]
+	view.stone.set_shader_parameter("tide", level)
+	var wade := level >= WADED and not high
+	for cell in fords:
+		if wade:
+			view.data.shallows[cell] = true
+		else:
+			view.data.shallows.erase(cell)
+	# In as the sea rises, away over the first of its low water, rocking as
+	# it is about to go.
+	var there := level if now["phase"] != "fall" else 1.0
+	if now["phase"] == "low":
+		there = maxf(0.0, 1.0 - float(now["of"]) * float(_numbers()["low"]) / float(_numbers()["fall"]))
+	var rock := ROCK * signf(sin(clock * 14.0)) if now["phase"] == "fall" else 0.0
+	for raft in _rafts:
+		var off: Vector2 = raft["off"]
+		var planks: Node2D = raft["planks"]
+		if GameState.settings.reduce_motion:
+			planks.position = Vector2.ZERO if high else off
+		else:
+			planks.position = (off * (1.0 - smoothstep(0.0, 1.0, there)) + Vector2(rock, 0)).round()
+
+
+## Whoever stands where the sea is shut is washed to the bank; as it turns
+## (`turning`), one with no more than a foot over the edge is set back off it.
+## Asked every tick, so one a skill or a charge carries in is caught as well.
+func _catch(world: World, turning: bool) -> void:
+	var hero := world.player
+	if not hero.dead and not hero.stepping and not _dry(hero, turning):
+		_wash_hero(world)
+	for node: Node in get_tree().get_nodes_in_group("mobs"):
+		var foe := node as Enemy
+		if foe == null:
+			continue
+		if turning:
+			foe.ground_changed()
+		if not foe.dying and foe.is_physics_processing() and not _dry(foe, turning):
+			_wash_foe(foe)
+
+
+## Whether `body` stands on open ground, set back from the edge if `turning`.
+func _dry(body: Node2D, turning: bool) -> bool:
+	var cell := Packs.cell_of(body.global_position)
+	if view.data.shut.has(cell):
+		return false
+	if turning:
+		for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+			if view.data.shut.has(Packs.cell_of(body.global_position + corner * REACH)):
+				body.global_position = Packs.middle(cell)
+	return true
+
+
+## What the sea takes from one of `most` health.
+func _cost(most: int) -> int:
+	return maxi(1, roundi(most * float(_numbers()["wash"])))
+
+
+func _wash_hero(world: World) -> void:
+	var hero := world.player
+	washed[0] += 1
+	Sound.play("fish_cast")
+	# As a step no blow can reach (player.gd's Shadowstep), never the last
+	# point of their health.
+	hero.stepping = true
+	_carry(hero).tween_callback(func() -> void: hero.stepping = false)
+	var cost := mini(_cost(int(GameState.hero.stats["maxHp"])), GameState.hero.hp - 1)
+	if cost > 0:
+		GameState.upkeep.hurt(cost)
+		hero.hp = GameState.hero.hp
+		world.fx.float_number(cost, hero.global_position + Vector2(0, -22), Color(1, 0.35, 0.35), false, hero)
+	world.fx.float_text(Text.t("Washed ashore"), hero.global_position + Vector2(0, -34), Color(0.75, 0.9, 1.0))
+
+
+## A foe at peace was never in it: it knows its own cave, and is only out of
+## the water's way.
+func _wash_foe(foe: Enemy) -> void:
+	foe.set_physics_process(false)
+	_carry(foe).tween_callback(foe.set_physics_process.bind(true))
+	if foe.hunting:
+		washed[1] += 1
+		foe.chip(_cost(int(foe.fighter["maxHp"])), Color(0.75, 0.9, 1.0), "fish_cast")
+
+
+## `body` carried to its bank.
+func _carry(body: Node2D) -> Tween:
+	var bank := Packs.middle(bank_of(view.data, Packs.cell_of(body.global_position)))
+	var carried := body.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	carried.tween_property(body, "global_position", bank, WASH_S)
+	return carried
+
+
+## The report's tide=.
+func describe() -> String:
+	return "%s %d %d washed %d %d" % [_phase, fords.size(), rafts.size(), washed[0], washed[1]]

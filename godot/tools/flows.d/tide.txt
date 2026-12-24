@@ -1,0 +1,16 @@
+# The sea cave's tide (features/tide): its flows, as in tools/flows.txt.
+# At low tide the landing's creek is wet sand, walked over; at high it stops
+# whoever walks at it, and one still in it as it comes up is washed to the
+# bank for a tenth of their health.
+tide-low | --map seacave --at 8,24 --tide 1 --walk r,r,r,r | map=seacave cell=\(1[1-3], 24\) tide=low 37 6 washed 0 0 | dungeon
+tide-high | --map seacave --at 8,24 --tide 9 --walk r,r,r,r | map=seacave cell=\(8, 24\) tide=high 37 6 washed 0 0 | dungeon
+tide-caught | --map seacave --at 9,24 --tide 7.6 --wait 2 | map=seacave cell=\(8, 24\) tide=high 37 6 washed 1 0 | dungeon
+# The raft to the stair, afloat at high tide and gone at low; and with Reduce
+# motion on, there just the same.
+tide-raft | --map seacave --at 31,11 --tide 9 --walk r,r,r,r | map=seacave cell=\(3[4-6], 11\) tide=high 37 6 washed 0 0 | dungeon
+tide-raft-away | --map seacave --at 31,11 --tide 2 --walk r,r,r,r | map=seacave cell=\(31, 11\) tide=low 37 6 washed 0 0 | dungeon
+tide-raft-still | still --map seacave --at 31,11 --tide 9 --walk r,r,r,r | map=seacave cell=\(3[4-6], 11\) tide=high 37 6 washed 0 0 | dungeon
+# A foe is caught by the same sea, and pays the same.
+tide-foe | --map seacave fight --foe skeleton --at 8,24 --foe-at 9,24 --foe-left 1 --tide 7.6 --wait 2 | tide=high 37 6 washed 0 1 | dungeon combat
+# The channels cut across the galleries, a planned floor.
+tide-galleries | --map seacave_galleries --at 19,8 --tide 1 --walk r,r,r,r | map=seacave_galleries cell=\(2[23], 8\) tide=low 34 0 washed 0 0 | dungeon

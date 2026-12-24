@@ -21045,6 +21045,10 @@ msgid "A black-rinded wheel, aged down here in the dark. It hums. Faintly, and s
 msgstr ""
 
 #: assets/maps/interactables.json
+msgid "A chest frozen in where nobody could stop to open it. A ring for quick feet, and a note: \"If you are reading this, well slid.\""
+msgstr ""
+
+#: assets/maps/interactables.json
 msgid "A good pair of boots, still laced, toes pointing home. Whoever wore them went on without them."
 msgstr ""
 
@@ -21198,6 +21202,10 @@ msgstr ""
 
 #: assets/maps/interactables.json
 msgid "The one strongbox the dragon didn't sit on, and in it the Obsidian Blade, black as the inside of a mountain."
+msgstr ""
+
+#: assets/maps/interactables.json
+msgid "The smugglers' own hoard, one creek and one raft from anybody with wet feet. Inside, a pair of boots, bone dry. They knew their tides."
 msgstr ""
 
 #: assets/maps/interactables.json
@@ -21862,6 +21870,10 @@ msgstr ""
 
 #: scripts/features/market_day/market_day.gd
 msgid "Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day."
+msgstr ""
+
+#: scripts/features/tide/tide.gd
+msgid "Washed ashore"
 msgstr ""
 
 #: scripts/features/wayside_moments/feature.gd

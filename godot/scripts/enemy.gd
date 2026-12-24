@@ -203,6 +203,7 @@ var rest_at := Vector2.ZERO
 ## Its walk (PIX-243): stepping with the ground it covers, wandering slowly
 ## or hunting fast.
 var gait: Gait
+var ice := BlackIce.new()
 ## Its hunt: how long it has had no way to the hero and stood stuck
 ## (chasing or walking home), every foe's (PIX-475); how long a boss has
 ## lost the hero, and until when a blow binds a boss to the fight (PIX-288).
@@ -417,6 +418,13 @@ func _physics_process(delta: float) -> void:
 	var walk := velocity
 	var shove := _shove(delta)
 	velocity += shove
+	# Black ice carries it as it does the hero (BlackIce).
+	if ice.carries(world.map, global_position, velocity, delta, shove != Vector2.ZERO, false, 0.0, true):
+		velocity = ice.velocity
+	elif ice.hits():
+		chip(BlackIce.slam(world.map, int(fighter["maxHp"])), Color(0.75, 0.9, 1.0))
+		if dying:
+			return
 	var from := global_position
 	_move()
 	_hold_off(from)
@@ -1065,6 +1073,13 @@ func _way(to_target: Vector2, delta: float) -> Vector2:
 	if _route_next >= _route.size() - 1:
 		return to_target
 	return Packs.middle(_route[_route_next]) - global_position
+
+
+## The ground has shut or opened (Tide): its way is found again.
+func ground_changed() -> void:
+	_grid = null
+	_route_left = 0.0
+	_reach_until = 0.0
 
 
 ## The cells under whoever its last move ran into, none for nobody: a

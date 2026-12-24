@@ -20,6 +20,9 @@ var covered := {}
 ## drawn ankle-deep (PunyTerrain.WATER_SHALLOWS), and whoever crosses them
 ## wades (Wading). The sea cave's pools are its shallows too (PIX-614),
 ## its waterline in their foam (`shallows_lip`).
+## Open ground shut for now: a channel the tide has filled, a raft's place
+## while it is away (Tide). Nobody walks there, but they see across it.
+var shut := {}
 var shallows := {}
 var shallows_lip := Wading.LIP
 ## Which drawing of the map this is: "@2", "@3" for the bigger houses.
@@ -154,4 +157,4 @@ func region_at(cell: Vector2i) -> String:
 
 
 func is_walkable(cell: Vector2i) -> bool:
-	return WorldTiles.is_walkable(tile_at(cell)) and not covered.has(cell)
+	return WorldTiles.is_walkable(tile_at(cell)) and not covered.has(cell) and not shut.has(cell)

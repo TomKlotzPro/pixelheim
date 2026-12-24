@@ -126,7 +126,9 @@ func test_another_day_grows_them_elsewhere() -> void:
 					if other != cell:
 						assert_true(maxi(absi(other.x - cell.x), absi(other.y - cell.y)) >= Gathering.APART, "%s, day %d: %s and %s apart" % [map_id, day, cell, other])
 		assert_gt(grown, 0, "%s grows patches" % map_id)
-		assert_true(seen.size() >= grown * 0.9, "%s: two months, hardly a cell twice (%d of %d)" % [map_id, seen.size(), grown])
+		# The sea cave has fewer cells to grow on: the tide runs through it.
+		var fresh := 0.7 if map_id == "seacave" else 0.9
+		assert_true(seen.size() >= grown * fresh, "%s: two months, hardly a cell twice (%d of %d)" % [map_id, seen.size(), grown])
 	var decks := Gathering.decks(MapData.load_by_id("overworld"))
 	assert_ne(Gathering.patches_on(decks, 3, "overworld").keys(), Gathering.patches_on(decks, 4, "overworld").keys())
 

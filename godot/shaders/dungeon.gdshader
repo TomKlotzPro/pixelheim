@@ -31,6 +31,10 @@ uniform sampler2D cells : filter_nearest, repeat_disable;
 uniform sampler2D cells_soft : filter_linear, repeat_disable;
 uniform vec2 map_pixels;
 uniform int look = 0;
+// The sea cave's tide (Tide): red its channels, green its always deep water
+// (Tide.mask), and how high the sea stands, 0 to 1.
+uniform sampler2D tideway : filter_linear, repeat_disable, hint_default_black;
+uniform float tide = 0.0;
 
 varying vec2 world_pos;
 
@@ -56,6 +60,11 @@ const float FOAM_TO = 0.48;
 // it: a pool resting in it was one checker of the two, PIX-588).
 const float DEEP_FROM = 0.66;
 const float DEEP_TO = 0.84;
+// A channel's bed at low tide, and the wrack left along its edge; the dark
+// water nobody wades.
+const vec3 SAND = vec3(0.56, 0.52, 0.42);
+const vec3 WRACK = vec3(0.16, 0.27, 0.15);
+const vec3 DROWNED = vec3(0.05, 0.15, 0.25);
 // Ore in the mine's rock: copper and black iron.
 const vec3 COPPER = vec3(0.8, 0.5, 0.26);
 const vec3 IRON = vec3(0.44, 0.5, 0.62);
@@ -194,6 +203,44 @@ vec3 sea(vec3 c, vec2 px, float w, float th) {
 	return water;
 }
 
+// Water too deep to wade: dark, nothing seen under it, a hard rim of foam
+// and crests running across it, so it never reads as a pool.
+vec3 deep_sea(vec2 px, float w) {
+	if (w < 0.58) {
+		return hash(floor(px) + floor(world_time * 1.4) * 3.1) > 0.12 ? FOAM : SHALLOW;
+	}
+	vec3 water = w < 0.68 ? mix(DROWNED, DEEP, 0.6) : DROWNED;
+	float row = floor(px.y / 6.0);
+	float run = px.x + world_time * 5.0 * (hash(vec2(row, 2.0)) - 0.3) + hash(vec2(row, 5.0)) * 40.0;
+	if (mod(floor(px.y), 6.0) == 2.0 && hash(vec2(floor(run / 7.0), row)) > 0.62) {
+		water = mix(water, SHEEN, 0.42);
+	}
+	return water;
+}
+
+// The sea's way through a cave (Tide): at low tide wet sand in ripples with
+// a line of wrack along its edge, the water coming up it from the middle,
+// shallow, and at high tide too deep to wade.
+vec3 sea_way(vec3 c, vec2 px, vec2 way, float th) {
+	if (way.g > 0.5) {
+		return deep_sea(px, way.g);
+	}
+	float reach = way.r - value_noise(px / 14.0 + 6.0) * 0.4 * step(0.62, way.r);
+	if (tide > 0.98) {
+		return deep_sea(px, way.r);
+	}
+	if (tide > 0.0 && reach > mix(1.0, 0.44, tide)) {
+		return sea(c, px, mix(FOAM_TO + 0.02, 0.62, clamp((reach - mix(1.0, 0.44, tide)) * 5.0, 0.0, 1.0)), th);
+	}
+	if (way.r < 0.68) {
+		float left = hash(floor(px / vec2(3.0, 2.0)) + 4.4);
+		return left > 0.5 ? WRACK : (hash(floor(px) + 8.8) > 0.8 ? FOAM * 0.8 : mix(c, SAND, 0.35));
+	}
+	c = mix(c, SAND, 0.6);
+	float ripple = sin((px.y + value_noise(px / 9.0) * 7.0) * 1.05);
+	return ripple > 0.75 ? c * 0.8 : (ripple < -0.85 ? c * 1.12 : c);
+}
+
 // How near a wall pixel `px` lies, read smoothly off the mask (1 in a
 // wall, falling away over a cell or so) and bent off the grid.
 float nearness(vec2 px) {
@@ -223,7 +270,10 @@ vec3 floor_of(vec3 c, vec2 px, float th, vec4 m) {
 		vec2 cells_at = floor(px / 2.0) * 2.0 / CELL / SHORE_BENDS;
 		vec2 bend = vec2(value_noise(cells_at), value_noise(cells_at + 17.3)) - 0.5;
 		float w = texture(cells_soft, (px + bend * 2.0 * SHORE_WANDER) / map_pixels).g;
-		if (w > SHORE) {
+		vec2 way = texture(tideway, (px + bend * SHORE_WANDER) / map_pixels).rg;
+		if (max(way.r, way.g) > 0.5) {
+			c = sea_way(c, px, way, th);
+		} else if (w > SHORE) {
 			c = sea(c, px, w, th);
 		}
 	} else if (look == 2) {
@@ -354,7 +404,7 @@ void fragment() {
 	// Light relief (PIX-528, PIX-529): the torches shape the stone, carved
 	// from its joints, never the sea's pools (a cell the sea reaches stays
 	// flat), nor the Medieval Age's floor blocks (no stone in Relief.joints()).
-	if (relief > 0.0 && m.g == 0.0) {
+	if (relief > 0.0 && m.g == 0.0 && texelFetch(tideway, cell, 0).rg == vec2(0.0)) {
 		NORMAL_MAP = RELIEF_SHAPE(RELIEF_CARVED, true);
 	} else {
 		NORMAL_MAP = RELIEF_FLAT;

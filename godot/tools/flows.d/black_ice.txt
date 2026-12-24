@@ -1,0 +1,10 @@
+# Black ice in the ice cave (features/black_ice): its flows, as in
+# tools/flows.txt.
+# One step up onto the landing's ice, and the slide runs to the wall; one
+# step right in its corridor, and it runs to the firm ground past it.
+ice-slide | --map icecave --at 7,24 --walk u,u,u | map=icecave cell=\(7, 22\) slid=1 still foes \d+ | dungeon
+ice-corridor | --map icecave --at 9,24 --walk r,r,r,r | map=icecave cell=\(1[456], 24\) slid=1 still foes \d+ | dungeon
+# The frosted hall's three slides to its stair.
+ice-hall | --map icecave --at 33,6 --walk r,r,r,r,r,r,u,u,u,l,l | map=icecave cell=\(3[89], 2\) slid=3 still foes \d+ | dungeon
+# A foe on the ice slides by the same rule.
+ice-foe | --map icecave fight --foe skeleton --at 18,8 --foe-at 19,8 --wait 1 | slid=\d \w+ foes [1-9] | dungeon combat

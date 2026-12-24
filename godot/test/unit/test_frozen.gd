@@ -42,7 +42,7 @@ static func _frozen_cells(material: ShaderMaterial) -> int:
 
 
 static func _ice(map: MapData) -> Array:
-	return map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.grid[cell] == "ice")
+	return map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.grid[cell] in DungeonLayer.ICE)
 
 
 func test_the_ice_has_one_look_shared_not_copied() -> void:

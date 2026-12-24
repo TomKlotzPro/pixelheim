@@ -269,6 +269,30 @@
       }
     },
     {
+      "id": "seacave_smugglers",
+      "mapId": "seacave",
+      "x": 39,
+      "y": 18,
+      "look": "chest",
+      "loot": {
+        "kind": "gear",
+        "itemId": "marchers_boots"
+      },
+      "said": "The smugglers' own hoard, one creek and one raft from anybody with wet feet. Inside, a pair of boots, bone dry. They knew their tides."
+    },
+    {
+      "id": "icecave_frozen",
+      "mapId": "icecave_lake",
+      "x": 30,
+      "y": 17,
+      "look": "chest",
+      "loot": {
+        "kind": "gear",
+        "itemId": "quickstep_ring"
+      },
+      "said": "A chest frozen in where nobody could stop to open it. A ring for quick feet, and a note: \"If you are reading this, well slid.\""
+    },
+    {
       "id": "shafts_cheese",
       "mapId": "shafts",
       "x": 19,

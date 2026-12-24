@@ -35,6 +35,10 @@ const TILE_INFO := {
 	# The Greyhold cellars' (PIX-255): a stone knight over a grave, and
 	# iron grilles.
 	"statue": false, "grille": false,
+	# The dungeons' ideas to play with: the ice cave's black ice, slid on
+	# (BlackIce); the sea cave's channels, shut at high tide, and where a raft
+	# floats across one at high tide (Tide), over the `sea`.
+	"glaze": true, "ford": true, "raft": true,
 }
 
 ## Terrain the Puny World ground draws (PunyTerrain, PIX-130).
@@ -59,7 +63,7 @@ const TILE_COLORS := {
 	"snow": "e8eef2", "ice": "a8d0e0", "stone": "8a8680",
 	"stairwell": "16181e",
 	"wreck": "6a4a2e", "rock": "6b6f7a", "sealed": "8a6238", "winch": "6b6f7a",
-	"statue": "8a8f9a", "grille": "3a3d44", "coals": "c8502a",
+	"statue": "8a8f9a", "grille": "3a3d44", "glaze": "4a7a9a", "ford": "7a8a78", "raft": "8a6238", "coals": "c8502a",
 }
 const ROOF_COLOR := "8a5638"
 const FALLBACK_COLOR := "4a4e58"

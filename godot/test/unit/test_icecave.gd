@@ -124,7 +124,7 @@ func test_each_floor_has_something_to_find() -> void:
 
 func test_the_lake_is_frozen_hard_enough_to_walk_on() -> void:
 	var lake := MapData.load_by_id("icecave_lake")
-	var ice: Array = lake.grid.keys().filter(func(cell: Vector2i) -> bool: return lake.grid[cell] == "ice")
+	var ice: Array = lake.grid.keys().filter(func(cell: Vector2i) -> bool: return lake.grid[cell] in DungeonLayer.ICE)
 	assert_gt(ice.size(), 150, "a lake, not a puddle")
 	var walked := _walked(lake, lake.spawn)
 	for cell: Vector2i in ice:

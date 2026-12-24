@@ -1,0 +1,4 @@
+# Black ice: `field | says`, as the core's (scripts/harness_report.txt), which
+# it joins after its head, by name; its function is `field_slid(report)` in
+# feature.gd.
+slid | once anyone has slid on black ice: the hero's slides, whether one is still going, and the slides of every foe on the map (3 still foes 2)
