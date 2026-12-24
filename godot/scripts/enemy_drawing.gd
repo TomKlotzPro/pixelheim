@@ -759,6 +759,9 @@ func hide_marks() -> void:
 ## A watch bell over its head, `strength` strong: 1 while it answers one,
 ## faint while the hero stands by one it would answer, 0 for none.
 func called(strength: float) -> void:
+	# Its "!" is worth more than what a bell might do.
+	if strength < 1.0 and mark != null and mark.visible:
+		strength = 0.0
 	if bell_mark == null:
 		if strength <= 0.0:
 			return

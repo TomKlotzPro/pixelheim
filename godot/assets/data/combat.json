@@ -1247,8 +1247,8 @@
       "mapId": "cellars",
       "x": 43,
       "y": 27,
-      "species": "hollow_guard",
-      "size": 2
+      "species": "skeleton",
+      "level": 8
     },
     {
       "id": "cellars_hall_1",

@@ -44,7 +44,7 @@ func test_every_open_air_piece_is_found_nowhere_else() -> void:
 
 
 ## Underground, the chest only whoever has understood the dungeon's idea gets
-## to (the sea cave's tide, the ice cave's black ice) pays as well: with a
+## to (the sea cave's tide, the ice cave's black ice, the cellars' roll call) pays as well: with a
 ## piece of its own any class is glad of, worth more than the chest anyone
 ## walks up to.
 func test_a_chest_behind_a_dungeons_idea_holds_a_piece_of_its_own() -> void:
@@ -52,12 +52,12 @@ func test_a_chest_behind_a_dungeons_idea_holds_a_piece_of_its_own() -> void:
 	var easy := 0
 	for chest: Dictionary in Interactables._data()["chests"]:
 		var item := Catalog.item(String(chest.get("loot", {}).get("itemId", "")))
-		if chest["id"] in ["seacave_smugglers", "icecave_frozen"]:
+		if chest["id"] in ["seacave_smugglers", "icecave_frozen", "cellars_muster"]:
 			found.append(item)
 			_found_nowhere_else(chest["loot"]["itemId"])
-		elif chest["mapId"] in ["seacave", "icecave_lake"]:
+		elif chest["mapId"] in ["seacave", "icecave_lake", "cellars"]:
 			easy = maxi(easy, int(item.get("value", 0)))
-	assert_eq(found.size(), 2)
+	assert_eq(found.size(), 3)
 	for item in found:
 		assert_ne(item["slot"], "weapon", "%s: for any class" % item["name"])
 		assert_true(item.has("quirk"), "%s does something of its own" % item["name"])

@@ -37,7 +37,8 @@ const TILE_INFO := {
 	"statue": false, "grille": false,
 	# The dungeons' ideas to play with: the ice cave's black ice, slid on
 	# (BlackIce); the sea cave's channels, shut at high tide, and where a raft
-	# floats across one at high tide (Tide), over the `sea`.
+	# floats across one at high tide (Tide), over the `sea`; the Greyhold
+	# cellars' watch bells (WatchBells).
 	"glaze": true, "ford": true, "raft": true, "bell": false,
 }
 
