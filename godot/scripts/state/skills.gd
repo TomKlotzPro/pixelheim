@@ -211,7 +211,7 @@ static func hero_skills(hero: HeroState) -> Array:
 	if not path.is_empty():
 		var signature: Dictionary = HeroRules.path_node(path[-1])["signature"].duplicate()
 		signature["key"] = "path"
-		skills.append(signature)
+		skills.append(priced(hero, signature))
 	return skills
 
 
