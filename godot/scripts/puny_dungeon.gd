@@ -16,7 +16,9 @@ const COLUMNS := 26
 const FLOORS := [4, 5, 6, 7, 30, 31, 32, 33, 56, 57, 58, 59, 82, 83, 84, 85]
 ## Plain stone, the floor under ruins.
 const FLOOR := 4
+## The rock nobody sees, and its tile's one colour.
 const VOID := 289
+const VOID_COLOR := Color("171717")
 ## Wall top, wall running on north: [neither east nor west, east, both, west].
 const TOP_END := [0, 1, 2, 3]
 const TOP_RUN := [26, 27, 28, 29]
