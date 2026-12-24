@@ -55,6 +55,10 @@
     "shafts": {
       "name": "The Blackiron Shafts",
       "region": "shafts",
+      "idea": {
+        "about": "What this dungeon gives the player to play with (features/mine_carts): a cart struck, or pushed with E, rumbles for `rumble` seconds, then runs to the other end of its rail (a map's `track` cells, its own the `cart` one) at `speed` pixels a second, breaking any `rubble` on the way. Whoever it meets, hero, companion or foe, loses the share `crush` of their health, lies there `daze` turns and is thrown off the rail.",
+        "kind": "carts", "speed": 180.0, "rumble": 0.6, "crush": 0.25, "daze": 1
+      },
       "entrance": {"x": 4, "y": 27},
       "floors": [
         {

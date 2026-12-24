@@ -6,6 +6,7 @@
 # chair. Read him Maren's line and he stands down. The north stair (D)
 # behind his chair opens then, a straight way up to the foot of the keep's
 # stair (assets/data/depths.json).
+# w: the garrison's long table and the Captain's chair (BossRooms).
 id cellars_hall
 style cave
 spawn 3 19
@@ -18,13 +19,14 @@ key c cave -
 key D sealed -
 key s statue -
 key # grille -
+key w wreck -
 map
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXLXXXLXXXXXXLXXXLXXXLXXXXXXXDXXXLXXX
-XXb......XXXX......................kXX
-XX.......XXXX...s...s...s...s...s...XX
+XXb......XXXX..wwwwwwwwwwwww.......kXX
+XX.......XXXX..wwwwwwwwwwwwws...s...XX
 XX.......XXXX.......................XX
 XX..................................XX
 XX..................................XX

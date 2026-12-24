@@ -278,6 +278,10 @@ static func of_quest(quest: Dictionary, progression: ProgressionState, settlemen
 					break
 			if lead["map_id"] == "":
 				_at_growth(lead, {objective["itemId"]: count}, items)
+		"escort":
+			# To the wagon where it waits, at the start of its road.
+			var def := Bestiary.escort(objective["escort"])
+			_at(lead, def["mapId"], Vector2i(int(def["route"][0][0]), int(def["route"][0][1])))
 		"craft":
 			for entry: Dictionary in Economy.recipes():
 				if entry["itemId"] == objective["itemId"]:

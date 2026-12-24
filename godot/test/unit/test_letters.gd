@@ -176,7 +176,7 @@ func test_a_deliver_to_quest_goes_to_its_recipient_not_its_giver() -> void:
 		assert_false(Relics.all().filter(func(relic: Dictionary) -> bool: return relic["itemId"] == quest["keepsake"]).is_empty(), "its keepsake is a relic")
 		assert_eq(Quests.for_recipient(objective["to"]), [quest])
 	var maren := Quests.for_giver("elder").map(func(quest: Dictionary) -> String: return quest["id"])
-	assert_eq(maren, ["maren_relics", "troll_toll"], "never offered in talk, never handed back to her")
+	assert_eq(maren, ["maren_relics"], "never offered in talk, never handed back to her")
 	# And the fifth, to Morvax (PIX-253 step 8).
 	assert_true(MainQuest.steps().filter(func(step: Dictionary) -> bool: return step["when"]["kind"] == "delivered").size() == 5)
 

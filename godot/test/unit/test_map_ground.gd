@@ -199,6 +199,19 @@ func test_what_a_dungeon_plays_with_is_drawn_as_it_is() -> void:
 
 ## Worked out once: the same page again is the same chart, and a village
 ## grown is another.
+## A set piece (a boss's table, BossRooms) blocks many cells and is one thing.
+func test_a_set_piece_is_inked_once_and_whole() -> void:
+	for map_id: String in ["seacave_grotto", "shafts_blackseam", "cellars_hall"]:
+		var sheets := _on([{"id": map_id, "at": Vector2i.ZERO}])
+		var map := sheets[0]["map"] as MapData
+		var blocked := map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.grid[cell] == "wreck")
+		var page := _chart(sheets)
+		var pieces := page.things.filter(func(thing: Array) -> bool: return thing[0] == "piece")
+		assert_eq(pieces.size(), 1, map_id)
+		for cell: Vector2i in blocked:
+			assert_true(Rect2(pieces[0][2]).has_point((Vector2(cell) + Vector2.ONE / 2.0) * page.px), "%s: %s under it" % [map_id, cell])
+
+
 func test_a_page_is_worked_out_once() -> void:
 	var sheets := _reach()
 	assert_true(is_same(_chart(sheets), _chart(_reach())), "kept")

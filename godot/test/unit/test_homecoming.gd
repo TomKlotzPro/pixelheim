@@ -209,9 +209,9 @@ func test_the_next_line_after_the_credits() -> void:
 	_after_the_night()
 	state.mark_seen(Story.ending_scene(Homecoming.HOME))
 	state.progression.quests["slime_trouble"] = {"progress": 0, "done": false}
-	state.progression.quests["troll_toll"] = {"progress": 99, "done": false}
-	assert_eq(Bearing.active(state.progression, state.settlement, state.pack.items)["quest_id"], "troll_toll", "one ready to hand in first")
-	state.progression.quests["troll_toll"]["done"] = true
+	state.progression.quests["loras_lute"] = {"progress": 99, "done": false}
+	assert_eq(Bearing.active(state.progression, state.settlement, state.pack.items)["quest_id"], "loras_lute", "one ready to hand in first")
+	state.progression.quests["loras_lute"]["done"] = true
 	assert_string_starts_with(_next_line(), "Slimes flattened")
 	state.progression.quests["slime_trouble"]["done"] = true
 	state.progression.hunted.append_array(["tidecaller", "seam_warden", "hollow_captain", "rimefang"])

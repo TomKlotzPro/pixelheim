@@ -21,14 +21,14 @@ const PACK := 3
 ## guardian (`floor`).
 const STAGES := [
 	{"id": "town", "sweep": ["forest", "marsh"], "hunt": "", "quests": [
-		"slime_trouble", "cheese_run", "herbs_for_vex", "hildas_buckler", "wren_leather", "iva_reeds", "wren_apples", "iva_herbs", "wolf_watch", "odile_letters"]},
+		"slime_trouble", "cheese_run", "herbs_for_vex", "hildas_buckler", "wren_leather", "iva_reeds", "wren_apples", "iva_herbs", "odile_letters"]},
 	{"id": "coast", "sweep": ["coast", "seacave"], "hunt": "tidecaller", "quests": [
-		"letter_wenna", "wenna_smugglers", "wenna_tidecaller", "brin_crabs", "brin_lens", "brin_oilskin", "ola_catch", "rook_captain", "pip_fish", "vex_glass", "sela_rum", "ola_mermaid"]},
+		"letter_wenna", "wenna_smugglers", "wenna_tidecaller", "brin_crabs", "brin_lens", "brin_oilskin", "rook_captain", "pip_fish", "sela_rum", "ola_mermaid"]},
 	# The Ash's packs, and its burnt steads' keepsakes carried home (PIX-448).
 	{"id": "road", "sweep": [], "packs": ["ash_1", "ash_2"], "hunt": "", "quests": [
-		"ash_orcs", "wren_road", "iva_fever", "keepsake_bram", "keepsake_hilda", "keepsake_sela", "keepsake_vex", "keepsake_ana"]},
+		"wren_road", "iva_fever", "keepsake_bram", "keepsake_hilda", "keepsake_sela", "keepsake_vex", "keepsake_ana"]},
 	{"id": "mines", "sweep": ["mines", "shafts"], "hunt": "seam_warden", "quests": [
-		"letter_pell", "garrick_crew", "garrick_seam", "garrick_helm", "dagny_ore", "dagny_carts", "pell_canary", "hildas_ore", "bram_shaftcheese", "brann_goblin"]},
+		"letter_pell", "garrick_crew", "garrick_seam", "garrick_helm", "dagny_carts", "pell_canary", "hildas_ore", "bram_shaftcheese", "brann_goblin"]},
 	{"id": "deepwood", "sweep": ["deepwood"], "hunt": "", "quests": ["loras_lute", "tomas_golems", "mira_moss", "bertil_tree"]},
 	{"id": "castle", "sweep": ["castle", "cellars"], "hunt": "hollow_captain", "quests": [
 		"letter_hale", "ulla_turncoats", "ulla_captain", "teo_rest", "teo_steel", "fenwick_locket", "ana_badge", "mabel_watchword"]},
@@ -40,9 +40,8 @@ const STAGES := [
 	# Before the fifth letter, what's left of the Reach: the Ash's wyverns,
 	# the Mirefen (Gulp is posted at the Town), Loras's verse and horn.
 	{"id": "mire", "sweep": ["ash", "mire"], "hunt": "", "quests": ["loras_verse", "loras_horn", "pike_wisp"]},
-	# The fifth letter (PIX-253 step 8): up the mountain road to Morvax, and
-	# Maren's next ask after it, the Deepwood's troll.
-	{"id": "mountain", "sweep": ["road"], "hunt": "", "quests": ["letter_morvax", "troll_toll"]},
+	# The fifth letter (PIX-253 step 8): up the mountain road to Morvax.
+	{"id": "mountain", "sweep": ["road"], "hunt": "", "quests": ["letter_morvax"]},
 	# The Night of Bells (step 9): the embers on the square (Bram's imps) and
 	# Fafnyr held till dawn, his stand-down paid as a fall.
 	{"id": "bells", "night": true, "sweep": [], "hunt": "", "quests": ["bram_imps"]},

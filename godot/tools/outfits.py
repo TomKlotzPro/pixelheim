@@ -32,6 +32,7 @@ sheet, so whatever goes on shows. Each is the colour of its item's icon
 - Guard-Knight: bright steel and crimson (Knight's Mail, PIX-294).
 - Archer-Ranger: wet-wood greens and browns (Ranger's Jerkin, PIX-294).
 - Mage-Silk: silver and lilac (Silkweave Robe, PIX-294).
+- Archer-Brakeman: signal red (the Brakeman's Cap).
 Run from godot/: python3 tools/outfits.py
 """
 import os
@@ -101,6 +102,7 @@ LOOKS = {
     }),
     "Archer-Ranger": ("Archer-Green", ramp(ARCHER_GREEN, ["1a2414", "2a3a1f", "3f5630", "5b7a44"])),
     "Mage-Silk": ("Mage-Cyan", ramp(MAGE_TEAL, ["3a3550", "5e5880", "8d86b3", "c8c2e8"])),
+    "Archer-Brakeman": ("Archer-Green", ramp(ARCHER_GREEN, ["4a0d10", "7d1518", "b91f22", "ee3a34"])),
 }
 
 
