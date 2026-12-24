@@ -365,6 +365,24 @@ func hint_held() -> String:
 func title_card(title: String, line: String) -> PanelContainer:
 	if root == null:
 		return null
+	var card := card_plate(title, line)
+	root.add_child(card)
+	_card = card
+	card.reset_size()
+	card.position.x = roundf((1280 - card.size.x) / 2.0)
+	_stand_clear(card)
+	card.modulate.a = 0.0
+	var show := card.create_tween().set_ignore_time_scale(true)
+	show.tween_property(card, "modulate:a", 1.0, 0.3)
+	show.tween_interval(2.4)
+	show.tween_property(card, "modulate:a", 0.0, 0.6)
+	show.tween_callback(card.queue_free)
+	return card
+
+
+## A title card's plate, its words on it (a boss's entrance shows its own:
+## BossEntrance).
+static func card_plate(title: String, line: String) -> PanelContainer:
 	var card := PanelContainer.new()
 	card.add_theme_stylebox_override("panel", UiStyle.plate(16))
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -379,17 +397,6 @@ func title_card(title: String, line: String) -> PanelContainer:
 	small.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	small.visible = line != ""
 	lines.add_child(small)
-	root.add_child(card)
-	_card = card
-	card.reset_size()
-	card.position.x = roundf((1280 - card.size.x) / 2.0)
-	_stand_clear(card)
-	card.modulate.a = 0.0
-	var show := card.create_tween().set_ignore_time_scale(true)
-	show.tween_property(card, "modulate:a", 1.0, 0.3)
-	show.tween_interval(2.4)
-	show.tween_property(card, "modulate:a", 0.0, 0.6)
-	show.tween_callback(card.queue_free)
 	return card
 
 

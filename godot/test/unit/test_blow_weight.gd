@@ -96,11 +96,11 @@ func test_a_heavy_blows_shake_rocks_along_it_and_ends() -> void:
 
 func test_the_shake_takes_its_time() -> void:
 	_rig.shake(Juice.HEAVY_SHAKE, Juice.HEAVY_SHAKE_S, Vector2.DOWN)
-	_rig._apply_shake(0.0)
+	_rig.apply_shake(0.0)
 	assert_eq(_rig.camera.offset, Vector2(0, Juice.HEAVY_SHAKE) / _rig.camera.zoom.x, "its first frame is its whole throw")
-	_rig._apply_shake(Juice.HEAVY_SHAKE_S)
+	_rig.apply_shake(Juice.HEAVY_SHAKE_S)
 	assert_eq(_rig._shake_left, 0.0, "over in its fifth of a second")
-	_rig._apply_shake(0.0)
+	_rig.apply_shake(0.0)
 	assert_eq(_rig.camera.offset, Vector2.ZERO, "and the view back where it was")
 
 
@@ -110,7 +110,7 @@ func test_reduce_motion_no_stop_no_shake_no_flash() -> void:
 	assert_eq(Engine.time_scale, 1.0, "no hit stop")
 	assert_null(_rig._stop)
 	_rig.shake(Juice.HEAVY_SHAKE, Juice.HEAVY_SHAKE_S, Vector2.RIGHT)
-	_rig._apply_shake(0.0)
+	_rig.apply_shake(0.0)
 	assert_eq(_rig.camera.offset, Vector2.ZERO, "no shake")
 	_rig.punch(Vector2.RIGHT)
 	assert_eq(_rig._punch, Vector2.ZERO, "no punch")

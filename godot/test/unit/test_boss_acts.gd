@@ -489,3 +489,82 @@ func test_a_wanted_notice_says_what_comes_at_half() -> void:
 		GameState.progression.hunted.append(entry["id"])
 		assert_false(board._info().contains(hint), "%s slain: no more" % entry["id"])
 	GameState.progression.hunted.assign(hunted)
+
+
+## No unmarked blow: a bite had no tell to roll under, and a long fight
+## read well was lost to them.
+func test_a_named_foes_every_blow_is_told_and_leaves_an_opening() -> void:
+	for named_id in Bestiary.named_foes():
+		var entry := Hunts.named(named_id)
+		var moves: Array = [entry["move"], entry["act"]["move"]] + (entry["also"] as Array)
+		assert_false(entry.get("bites", true), "%s: no bite without a mark" % named_id)
+		assert_gt(moves.filter(func(move: Dictionary) -> bool: return move.has("spent")).size(), 0, "%s stands open after a blow" % named_id)
+		for move: Dictionary in moves.filter(func(move: Dictionary) -> bool: return move["move"] != "guard"):
+			assert_gte(float(move["tell"]), 0.45, "%s: %s is told in time to step out" % [named_id, move["move"]])
+
+
+func test_a_blow_that_misses_leaves_an_opening_and_one_that_lands_presses_on() -> void:
+	for lands: bool in [false, true]:
+		var foe: Enemy = _named("mossback")
+		var brain := foe.brain as EliteBrain
+		var move: Dictionary = _quick(Hunts.named("mossback")["also"][0]).merged({"spent": 5.0}, true)
+		assert_true(_tell(foe, move))
+		if not lands:
+			_world.player.position = HERO + Vector2(160, 0)
+		await wait_seconds(STRUCK_BY)
+		assert_eq(brain.telling == "spent", not lands, "lands: %s" % lands)
+		_world.player.position = HERO
+		foe.free()
+
+
+## A fan's bolts land after the foe is spent: one that hurts ends the opening.
+func test_a_bolt_that_lands_cuts_the_opening_short() -> void:
+	for lands: bool in [false, true]:
+		var foe: Enemy = _named("cinderjaw")
+		assert_true(_tell(foe, _quick(Hunts.named("cinderjaw")["move"]).merged({"spent": 5.0}, true)))
+		if not lands:
+			_world.player.position = HERO + Vector2(0, 160)
+		await wait_seconds(STRUCK_BY)
+		assert_eq(foe.state == EnemyState.CAST, not lands, "lands: %s" % lands)
+		assert_eq((_world.player as StubHero).hits > 0, lands)
+		_world.player.position = HERO
+		foe.free()
+
+
+## A pad's stick, held to walk in, moves all through it: only a press passes it.
+func test_a_held_stick_does_not_pass_an_entrance() -> void:
+	var entrance: BossEntrance = autofree(BossEntrance.new())
+	entrance._began = -BossEntrance.GRACE
+	var stick := InputEventJoypadMotion.new()
+	stick.axis = JOY_AXIS_LEFT_Y
+	stick.axis_value = -1.0
+	assert_true(stick.is_pressed())
+	assert_ne(entrance._command(stick), entrance.close)
+	var button := InputEventJoypadButton.new()
+	button.pressed = true
+	assert_eq(entrance._command(button), entrance.close)
+
+
+func test_every_named_foe_has_an_entrance_of_its_own() -> void:
+	var seen := {}
+	for named_id in Bestiary.named_foes():
+		var entry := Hunts.named(named_id)
+		var entrance: Dictionary = entry["entrance"]
+		assert_true(_heard(entrance["sound"]), "%s: %s sounds" % [named_id, entrance["sound"]])
+		var sheet := PunyArt.frames(PunyArt.monster(entry["monsterId"]))
+		for beat: String in entrance["does"]:
+			if beat not in BossEntrance.BODILY:
+				assert_true(sheet.has_animation(PunyArt.pick(sheet, beat, "down")) and PunyArt.pick(sheet, beat, "down").begins_with(beat), "%s's sheet draws %s" % [named_id, beat])
+		assert_false((entrance["does"] as Array).is_empty(), named_id)
+		seen["%s %s %s" % [entry["monsterId"], entrance["sound"], entrance["does"]]] = true
+	assert_eq(seen.size(), Bestiary.named_foes().size(), "no two alike")
+
+
+func test_an_entrance_is_seen_once_and_kept_with_the_story() -> void:
+	var foe: Enemy = _named("greymaw")
+	var id := BossEntrance.seen_id("greymaw")
+	GameState.progression.story_seen.erase(id)
+	assert_false(GameState.has_seen(id))
+	GameState.mark_seen(id)
+	assert_false(BossEntrance.due(foe), "never on the way back after a fall")
+	GameState.progression.story_seen.erase(id)

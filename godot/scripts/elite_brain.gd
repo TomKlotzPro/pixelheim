@@ -17,6 +17,8 @@ extends Node
 const TILE := 16.0
 ## After any move, the others wait at least this long: never two at once.
 const BREATHER := 1.0
+## What is left of its moves' waits once a blow that would have spent it lands.
+const PRESSED := 0.4
 ## The share of its health where a named monster's second act begins: the
 ## boss bar's notch (PIX-624).
 const ACT_AT := 0.5
@@ -53,6 +55,8 @@ var pending := 0
 var acted := false
 ## How many moves it has told: one move's marks are one attack (PIX-693).
 var _told := 0
+## The last move that hurt the hero, by `_told`: no opening after it (_end_move).
+var _hurt := -1
 ## When one of its marks last struck the hero (GameClock seconds).
 var _struck_at := -1.0
 ## Marks of the cast told now still to be laid (a floor's second colour).
@@ -64,13 +68,14 @@ func _ready() -> void:
 	world = enemy.world
 	var family: Dictionary = Bestiary.elite_moves(Bestiary.family_of(enemy.fighter["id"]))
 	keeps_guard = enemy.named.get("keepsGuard", false)
-	if not family.is_empty() and not keeps_guard:
+	# One with blows of its own (`also`) fights with those, not its family's.
+	if not family.is_empty() and not enemy.named.has("also"):
 		# A lunge or a bolt opens the fight from range; the rest come later.
 		moves.append({"move": family, "cooldown": 0.5 if String(family["move"]) in ["lunge", "firebolt"] else 1.5})
 	if not enemy.named.is_empty():
 		moves.append({"move": enemy.named["move"], "cooldown": 2.5})
-		# What else it fights with from the start (PIX-693: the Hollow King's
-		# sweep, in place of a bite nothing marks).
+		# What else it fights with from the start (PIX-693): a marked blow up
+		# close in place of a bite nothing marks (`bites` false).
 		for move: Dictionary in enemy.named.get("also", []):
 			moves.append({"move": move, "cooldown": 1.0})
 
@@ -334,6 +339,8 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 		# A drain heals the foe by what it took (PIX-624): nothing when a roll
 		# or a ward took the blow.
 		var took: int = was - GameState.hero.hp
+		if took > 0:
+			_hurt = _told
 		if String(move["move"]) == "drain" and took > 0:
 			enemy.fighter["hp"] = mini(int(enemy.fighter["maxHp"]), int(enemy.fighter["hp"]) + took)
 			world.fx.float_number(took, enemy.global_position + Vector2(0, -18), DRAINED, false, enemy)
@@ -342,9 +349,15 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 
 
 ## A move over: on with the chase, or, one that spends it (`spent` seconds,
-## PIX-693), it stands bowed and greyed a while first, the hero's turn.
+## PIX-693), it stands bowed and greyed a while first, the hero's turn. Only
+## one that missed: a hero who stands in its blows gets no such opening, and
+## the next comes sooner (PRESSED).
 func _end_move(move: Dictionary) -> void:
 	if not move.has("spent"):
+		enemy.end_cast()
+		return
+	if _hurt == _told:
+		_press()
 		enemy.end_cast()
 		return
 	telling = "spent"
@@ -353,6 +366,24 @@ func _end_move(move: Dictionary) -> void:
 	_rest.parallel().tween_property(enemy.sprite, "skew", SPENT_LEAN, 0.1)
 	_rest.tween_interval(float(move["spent"]))
 	_rest.tween_callback(_rise)
+
+
+## Its blow landed: its next moves come sooner.
+func _press() -> void:
+	for slot in moves:
+		slot["cooldown"] *= PRESSED
+
+
+## A bolt of its `told`th move hurt the hero. Its bolts land after it is spent
+## (_flash): one that does cuts the opening short, as any blow landed does.
+func _bolt_hurt(told: int) -> void:
+	if told != _told or _hurt == told:
+		return
+	_hurt = told
+	if _rest != null and _rest.is_running():
+		_rest.kill()
+		_press()
+		_rise()
 
 
 ## Up from being spent, its own colour and shape back.
@@ -396,8 +427,9 @@ func _flash(move: Dictionary, then: Callable) -> void:
 		enemy.sprite.modulate = Color.WHITE
 		if enemy.dying:
 			return
+		_told += 1
 		then.call()
-		enemy.end_cast()
+		_end_move(move)
 	)
 
 
@@ -452,6 +484,7 @@ func _bolt(move: Dictionary, heading: Vector2) -> void:
 	bolt.position = enemy.global_position + Vector2(0, -6)
 	bolt.heading = heading
 	bolt.speed = float(move["speed"])
+	bolt.hurt.connect(_bolt_hurt.bind(_told))
 	world.add_child(bolt)
 	Sound.play("firebolt_cast")
 

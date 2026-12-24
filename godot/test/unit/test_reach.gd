@@ -32,7 +32,7 @@ func test_a_blade_lands_on_the_cell_in_front_and_never_two_cells_off() -> void:
 	assert_eq(_swing("sword", [Vector2(0, 2 * CELL)], Vector2.DOWN), [], "down too")
 	assert_eq(_swing("sword", [Vector2(-CELL, 0)]), [], "never behind")
 	assert_eq(_swing("sword", [Vector2(CELL, 0), Vector2(CELL, CELL), Vector2(CELL, -CELL)]), [0, 1, 2], "a sweep lands on all it reaches")
-	# The ring's waiting foes (PIX-377) stand out of a sweep's reach.
+	# The ring's waiting foes (PIX-377) stand out of a swing's reach.
 	assert_eq(_swing("sword", [Vector2(float(Packs.rules()["ring"]["far"]), 0)]), [], "the ring's far foes wait out of reach")
 
 
@@ -91,8 +91,12 @@ func test_a_step_lands_behind_its_foe_or_beside_it() -> void:
 
 
 func test_an_area_skill_strikes_its_area() -> void:
-	var cleave := {"reach": "melee", "area": true}
-	assert_eq(_cast(cleave, [Vector2(CELL, 0), Vector2(-CELL, 0), Vector2(3 * CELL, 0)]), [0, 1], "a sweep: what its blow reaches round the hero")
+	# The whole ring round the hero (Packs.ring), who bites and who waits: a
+	# Cleave struck about one in three of those it was drawn sweeping.
+	var sweep := {"reach": "sweep", "area": true}
+	var ring: Dictionary = Packs.rules()["ring"]
+	var waits := Vector2(float(ring["far"]), 0)
+	assert_eq(_cast(sweep, [Vector2(float(ring["near"]), 0), waits.rotated(TAU / 3.0), waits.rotated(-TAU / 3.0), Vector2(3 * CELL, 0)]), [0, 1, 2], "a sweep: every foe round the hero, none beyond")
 	var nova := {"reach": "burst", "area": true}
 	assert_eq(_cast(nova, [Vector2(2 * CELL, 0), Vector2(0, -2 * CELL), Vector2(4 * CELL, 0)]), [0, 1], "a burst round the hero")
 	var volley := {"reach": "ranged", "area": true}
@@ -143,7 +147,9 @@ func test_every_damage_skill_names_its_reach() -> void:
 	var by_name := {}
 	for entry: Dictionary in entries:
 		by_name[entry["name"]] = entry.get("reach", "")
-	for name: String in ["Cleave", "Shield Slam", "Backstab"]:
+	for name: String in ["Cleave", "Divine Storm"]:
+		assert_eq(by_name[name], "sweep", name)
+	for name: String in ["Shield Slam", "Backstab"]:
 		assert_eq(by_name[name], "melee", name)
 	for name: String in ["Fireball", "Aimed Shot", "Soul Bolt", "Smite"]:
 		assert_eq(by_name[name], "ranged", name)
@@ -161,7 +167,7 @@ func test_every_swing_drawn_has_a_reach() -> void:
 ## in front: the hero stood at the foot of their cell and the gunner at the
 ## top of the next, 30 px apart, past a blade's contact. A melee skill
 ## reaches a foe wherever it stands in the cell in front; the swing keeps to
-## contact, so a pack's waiting foes stay out of a sweep (PIX-377).
+## contact, so it misses a pack's waiting foes (PIX-377).
 func test_a_melee_skill_reaches_anywhere_in_the_cell_in_front() -> void:
 	var melee := {"reach": "melee"}
 	var radii: Array[float] = [BODY]

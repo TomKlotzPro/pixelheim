@@ -179,7 +179,7 @@ func update(delta: float) -> void:
 	_ease_bounds(delta)
 	_hold()
 	_follow_hero(delta)
-	_apply_shake(delta)
+	apply_shake(delta)
 
 
 ## The hero was placed, not walked: no interpolating from the old spot, and
@@ -195,6 +195,14 @@ func cut() -> void:
 		_camera_at = player.position + Vector2(0, frame_lift())
 		camera.global_position = _camera_at
 		camera.reset_smoothing()
+
+
+## The camera the hero's again after something else framed the shot: it eases
+## back to them from where it stands.
+func take_back() -> void:
+	follows = true
+	_camera_at = camera.global_position
+	_lag_shown = Vector2.INF
 
 
 ## The camera eases toward where the hero is drawn this frame (between the
@@ -260,7 +268,7 @@ func shake(strength: float, seconds: float, along := Vector2.ZERO) -> void:
 	_shake_along = along.normalized()
 
 
-func _apply_shake(delta: float) -> void:
+func apply_shake(delta: float) -> void:
 	if camera == null:
 		return
 	if _shake_left <= 0.0:

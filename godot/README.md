@@ -523,6 +523,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/bank_screen.gd` — Mirelle's bank (Bank.tsx), open once she has settled in town
 - `scripts/boss_bar.gd` — The boss bar (PIX-210): across the top of the screen while a boss - or a named monster - hunts the hero.
 - `scripts/boss_brain.gd` — A boss that fights back (PIX-150): between bites, Fafnyr casts his own attacks, each told first by a red mark on the ground so a hero who reads it can step out
+- `scripts/boss_entrance.gd` — A named foe's entrance, the first time a hero meets it
 - `scripts/bounty_screen.gd` — The bounty board on the square (PIX-156): the named monsters posted so far, the wanted first, then the slain.
 - `scripts/changelog_screen.gd` — What's new (the web's Changelog page): every release, newest first, its version, codename and date over its notes, in one scrolling window.
 - `scripts/chapter_screen.gd` — A chapter card (PIX-253 step 2, v2 §5: "Main quests stand out")
