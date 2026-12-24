@@ -30,7 +30,7 @@ Read before running anything, adding a flow, a report field, a harness flag or a
 godot/tools/check.sh quick [--plan]                             # before every PR: what the diff could break, < 1 min
 godot/tools/check.sh full                                       # everything CI runs, locally
 godot --headless --audio-driver Dummy --path godot --import    # after new assets/scripts
-godot --headless --audio-driver Dummy --path godot -s res://addons/gut/gut_cmdln.gd   # GUT; ALSO grep the output for "Parse Error"
+HOME=$(mktemp -d) godot --headless --audio-driver Dummy --path godot -s res://addons/gut/gut_cmdln.gd   # GUT; ALSO grep the output for "Parse Error". The empty HOME is a user:// of its own: runs at once in several checkouts never share a save folder, so none waits for another
 godot --headless --audio-driver Dummy --path godot -- --help   # every harness flag, its argument and what it does
 godot --headless --audio-driver Dummy --path godot -- --screenshot --map town fight kill   # a harness run (report line; no picture headless)
 godot/tools/shot.sh --lang fr --map town night --shot /tmp/town.png   # a picture: windowed in the background, never in front (PIX-407)

@@ -6,11 +6,10 @@ class_name Waypoints
 ## marker that breathes (and holds still with reduce motion), and a tag with
 ## its name and the region it sets you down in. Pure: the map screen draws,
 ## this decides.
-## The ring and its marker are drawn about one pixel of the screen (PIX-267):
-## in a full-screen browser the canvas is stretched by an uneven amount, and
-## a marker centred half a pixel off the ring's centre came out a whole
-## screen pixel off it. Every mark now stands on a corner of the screen's
-## pixels with whole pixels each way (`snap_square`), whatever the stretch.
+## The ring and the marks keep the canvas's own pixels, as everything drawn
+## on the map does, so no stretch of a browser's window sets one off another
+## (PIX-267); the diamonds, cut on the slant, are snapped to the screen's
+## (`snap_point`).
 
 ## How far from the landing a region still names it: the passes set you down
 ## on open road a step or two from the woods and the marsh they lead past.
@@ -26,6 +25,9 @@ const STEADY_PX := 4
 const RING_GAP := 6.0
 ## Between the ring and the tag, and the tag and the map's edge.
 const TAG_GAP := 4.0
+## How far aside of its ring a tag still reads as the ring's: the hero's pin
+## between the two.
+const BY_RING := 28.0
 
 
 ## The cell a waypoint's marker stands on, where the map draws it.
@@ -111,22 +113,29 @@ static func ring_grow(elapsed: int, reduce_motion: bool) -> int:
 ## Reach's small page, PIX-269 step 7, the hero often stands a few cells
 ## from a waypoint; the framed lairs a notice sends the hero to, PIX-658:
 ## on the whole Reach, Pixelheim Gate's tag lay on the forest slimes'),
-## under the ring when there's room, else slid aside of it.
-static func tag_at(center: Vector2, reach: float, tag: Vector2, bounds: Vector2, avoid: Array[Rect2] = []) -> Vector2:
+## under the ring when there's room, else slid aside of it; off `shy` too
+## (what's drawn that's worth seeing: the gate's tag hid the whole village)
+## where a place within BY_RING of the ring leaves it clear.
+static func tag_at(center: Vector2, reach: float, tag: Vector2, bounds: Vector2, avoid: Array[Rect2] = [], shy: Array[Rect2] = []) -> Vector2:
 	var over := center.y - reach - TAG_GAP - tag.y
 	var under := center.y + reach + TAG_GAP
-	var tries: Array[Vector2] = []
+	var rows: Array[float] = []
 	if over >= TAG_GAP:
-		tries.append(Vector2(_tag_x(center.x - tag.x / 2.0, tag, bounds), over))
+		rows.append(over)
 	if over < TAG_GAP or under + tag.y <= bounds.y - TAG_GAP:
-		tries.append(Vector2(_tag_x(center.x - tag.x / 2.0, tag, bounds), under))
-	var y := tries[0].y
-	for box: Rect2 in avoid:
-		tries.append(Vector2(_tag_x(box.end.x + TAG_GAP, tag, bounds), y))
-		tries.append(Vector2(_tag_x(box.position.x - TAG_GAP - tag.x, tag, bounds), y))
-	for at: Vector2 in tries:
-		if not avoid.any(func(box: Rect2) -> bool: return Rect2(at, tag).intersects(box)):
-			return at.round()
+		rows.append(under)
+	var tries: Array[Vector2] = []
+	for y in rows:
+		tries.append(Vector2(_tag_x(center.x - tag.x / 2.0, tag, bounds), y))
+	for y in rows:
+		for box: Rect2 in avoid + shy:
+			for x: float in [box.end.x + TAG_GAP, box.position.x - TAG_GAP - tag.x]:
+				tries.append(Vector2(_tag_x(x, tag, bounds), y))
+	for rule: Array in [[avoid + shy, true], [avoid, true], [avoid, false]]:
+		for at: Vector2 in tries:
+			var near := reach + BY_RING
+			if (not rule[1] or at.x <= center.x + near and at.x + tag.x >= center.x - near) and not rule[0].any(func(box: Rect2) -> bool: return Rect2(at, tag).intersects(box)):
+				return at.round()
 	return tries[0].round()
 
 
@@ -162,22 +171,6 @@ static func snap_length(length: float, shown: Transform2D) -> float:
 	return maxf(1.0, roundf(length * scale)) / scale
 
 
-## A square reaching `half` px each way from `center` on the map, with its
-## middle on a corner of the screen's pixels and whole screen pixels each
-## way: squares about one middle stay about one pixel at any stretch, as
-## near as the screen can draw them.
-static func snap_square(center: Vector2, half: float, shown: Transform2D) -> Rect2:
-	var mid := snap_point(center, shown)
-	var reach := snap_length(half, shown)
-	return Rect2(mid - Vector2(reach, reach), Vector2(reach, reach) * 2.0)
-
-
-## A marker `mark` px across at `center`: its dark rim, then its colour.
-static func marker_squares(center: Vector2, mark: float, shown: Transform2D) -> Array[Rect2]:
-	var half := floorf(mark / 2.0)
-	return [snap_square(center, half + 2.0, shown), snap_square(center, half, shown)]
-
-
 ## The goal's diamond, reaching `half` px each way to its gold's points
 ## (PIX-240), as bands from the outside in: [outer, inner, gold], whole
 ## screen pixels each, inner 0 where a band is filled to the middle. A dark
@@ -191,17 +184,3 @@ static func diamond_bands(half: float, hollow: bool, shown: Transform2D) -> Arra
 		return [[rim, edge, false], [edge, 0.0, true]]
 	var inside := snap_length(half - 3.0, shown)
 	return [[rim, edge, false], [edge, inside, true], [inside, snap_length(half - 5.0, shown), false]]
-
-
-## The chosen waypoint's ring round a marker `mark` px across, grown by
-## `grow`: two pixels of gold between dark lines, as the squares its bands
-## run between, outermost first - the dark line's outside, the gold's
-## outside, the gold's inside, the dark line's inside.
-static func ring_squares(center: Vector2, mark: float, grow: int, shown: Transform2D) -> Array[Rect2]:
-	var half := ring_half(mark, grow)
-	return [
-		snap_square(center, half + 2.0, shown),
-		snap_square(center, half, shown),
-		snap_square(center, half - 4.0, shown),
-		snap_square(center, half - 6.0, shown),
-	]

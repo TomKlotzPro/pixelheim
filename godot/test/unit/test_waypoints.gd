@@ -107,6 +107,11 @@ func test_the_tag_stays_on_the_map() -> void:
 	var both := Waypoints.tag_at(Vector2(336, 420), 20, tag, bounds, [low_hero, lair])
 	assert_false(Rect2(both, tag).intersects(low_hero), "off the hero's mark")
 	assert_false(Rect2(both, tag).intersects(lair), "and off the lair's")
+	# Off what's worth seeing too, while it stays by its ring.
+	var village := Rect2(Vector2(280, 290), Vector2(120, 60))
+	var beside := Waypoints.tag_at(Vector2(336, 280), 20, tag, bounds, [hero], [village])
+	assert_eq(beside, Vector2(hero.end.x + Waypoints.TAG_GAP, above.y), "over the ring still, slid off the hero")
+	assert_eq(Waypoints.tag_at(Vector2(336, 280), 20, tag, bounds, [hero], [Rect2(Vector2(0, 100), Vector2(672, 300))]), clear, "over it where there's nowhere else")
 
 
 ## Fast travel for the grown Reach (PIX-266): no trip back to a region is a
@@ -182,16 +187,6 @@ func test_every_camp_and_cave_mouth_is_a_short_walk_from_a_waypoint() -> void:
 				assert_lte(_nearest(map, door), REACH, "%s: the way down to %s near a waypoint" % [map_id, to["mapId"]])
 
 
-## A square drawn on the map, on the screen (`shown`: the map's px to the
-## screen's).
-func _on_screen(square: Rect2, shown: Transform2D) -> Rect2:
-	return Rect2(shown * square.position, square.size * shown.get_scale().x)
-
-
-func _whole(value: float) -> bool:
-	return absf(value - roundf(value)) < 0.001
-
-
 ## The window's stretch (none, a browser's uneven ones in full screen, a big
 ## screen's) and where the page stands on it (whole or not).
 func _screens() -> Array[Transform2D]:
@@ -202,41 +197,13 @@ func _screens() -> Array[Transform2D]:
 	return out
 
 
-func test_the_ring_and_its_marker_share_a_middle_at_every_step_of_the_breath() -> void:
-	# PIX-267: in a full-screen browser the red marker sat a pixel off the
-	# middle of its gold ring.
+func test_the_ring_breathes_in_even_steps() -> void:
 	var grows := {}
 	for ms in range(0, Waypoints.PULSE_MS, 10):
 		grows[Waypoints.ring_grow(ms, false)] = true
-	grows[Waypoints.STEADY_PX] = true
 	assert_eq(grows.size(), Waypoints.PULSE_PX / 2 + 1, "every step of the breath")
-	for shown in _screens():
-		for px: int in [7, 9, 11, 12]:
-			var center := Waypoints.mark_at(Vector2i(48, 6), px)
-			var mark := maxf(px * 1.6, 6.0)
-			var off := []
-			var middle := Vector2.INF
-			for grow: int in grows:
-				if grow % 2 != 0:
-					off.append("grow %d isn't an even step" % grow)
-				var squares: Array[Rect2] = Waypoints.ring_squares(center, mark, grow, shown)
-				squares.append_array(Waypoints.marker_squares(center, mark, shown))
-				for index in squares.size():
-					var drawn := _on_screen(squares[index], shown)
-					if middle == Vector2.INF:
-						middle = drawn.get_center()
-					if not (_whole(drawn.position.x) and _whole(drawn.position.y) and _whole(drawn.end.x) and _whole(drawn.end.y)):
-						off.append("grow %d square %d %s not on whole pixels" % [grow, index, drawn])
-					if not drawn.get_center().is_equal_approx(middle):
-						off.append("grow %d square %d about %s, not %s" % [grow, index, drawn.get_center(), middle])
-					# The ring's edges nest, and so do the marker's (at its
-					# smallest the ring's inner dark line lies on the marker's
-					# dark rim).
-					if index > 0 and index != 4 and not _on_screen(squares[index - 1], shown).encloses(drawn):
-						off.append("grow %d square %d not inside the one before" % [grow, index])
-				if not _on_screen(squares[2], shown).encloses(_on_screen(squares[5], shown)):
-					off.append("grow %d: the marker's colour isn't inside the ring's gold" % grow)
-			assert_eq(off, [], "stretched by %s from %s, %d px a tile: one middle, whole pixels" % [shown.get_scale().x, shown.origin, px])
+	assert_true(grows.keys().all(func(grow: int) -> bool: return grow % 2 == 0), "two pixels at a time")
+	assert_eq(Waypoints.ring_grow(300, true), Waypoints.STEADY_PX, "still with Reduce motion")
 
 
 func test_the_marker_stands_on_its_cell() -> void:
