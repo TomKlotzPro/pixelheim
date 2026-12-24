@@ -843,6 +843,45 @@ func test_a_message_stands_over_the_line_and_is_short() -> void:
 	assert_false(messages.up(), "the stats opened: the level's plate is answered")
 
 
+## A tablet's screen is taller than the layout, which stands at its foot: the
+## Next line, the clock and its quill stand at the screen's top all the same
+## (they floated a third of the way down it).
+func test_a_tall_screen_keeps_the_line_and_the_clock_at_its_top() -> void:
+	hud.build_line(hud.root)
+	hud.quill = Hud.Quill.new()
+	hud.root.add_child(hud.quill)
+	hud.update_clock(0.0)
+	var pieces: Array[Control] = [hud.objective_box, hud.clock_plate, hud.quill]
+	var seen: Array = []
+	for over: float in [0.0, 240.0]:
+		hud.root.offset.y = over
+		hud._place_top()
+		seen.append(pieces.map(func(piece: Control) -> Vector2: return piece.position + hud.root.offset))
+	assert_eq(seen[0][0], HudDock.EDGE)
+	assert_eq(seen[1], seen[0], "where a desktop's canvas has them")
+
+
+## A door's plate stands by its door on a phone (the layout stands in from
+## its sides) and on a tablet (from its top) as it does on a desktop.
+func test_a_doors_plate_stands_by_its_door_on_any_screen() -> void:
+	hud.nameplate = PanelContainer.new()
+	hud.nameplate.add_child(VBoxContainer.new())
+	for _line in 2:
+		hud.nameplate.get_child(0).add_child(Label.new())
+	hud.root.add_child(hud.nameplate)
+	world.view = autofree(MapView.new(world.map, null))
+	world.view.door_signs = [{"door": Vector2i(20, 12), "name": "Vex's Workshop", "about": "Alchemist Vex"}]
+	world.player = Player.new()
+	world.player.position = Vector2(20, 13) * MapView.TILE
+	var seen: Array[Vector2] = []
+	for offset: Vector2 in [Vector2.ZERO, Vector2(140, 0), Vector2(0, 240)]:
+		hud.root.offset = offset
+		hud.update_nameplate()
+		seen.append(hud.nameplate.position + offset)
+	assert_true(hud.nameplate.visible)
+	assert_eq([seen[1], seen[2]], [seen[0], seen[0]], "a phone's, a tablet's")
+
+
 ## The Next line steps aside for a fight, unless Options keeps all the HUD
 ## shown; a boss's bar, which would lie on it, takes its place either way.
 func test_a_fight_fades_the_line_unless_the_hud_is_kept() -> void:

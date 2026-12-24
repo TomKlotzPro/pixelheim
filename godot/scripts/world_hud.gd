@@ -174,8 +174,8 @@ func build_line(hud: CanvasLayer) -> void:
 
 
 ## The HUD's 1280x720 layout on the screen as it is (PIX-162): along the
-## bottom, centred across, with the sky's tint edge to edge. On a desktop the
-## canvas is 1280x720 and nothing moves.
+## bottom, centred across, its top pieces along the top, with the sky's tint
+## edge to edge. On a desktop the canvas is 1280x720 and nothing moves.
 func place() -> void:
 	if root == null:
 		return
@@ -188,6 +188,19 @@ func place() -> void:
 	# (PIX-433: it ran under it).
 	if Touch.enabled():
 		world.messages.log_box.position.x = Touch.log_left(Touch.view_size(world), Touch.css(world, 1.0)) - root.offset.x
+	_place_top()
+
+
+## The Next line, the clock and its quill along the screen's own top, which on
+## a screen taller than the layout (a tablet, a phone upright) is over it.
+func _place_top() -> void:
+	var top := HudDock.EDGE.y - root.offset.y
+	if objective_box != null:
+		objective_box.position.y = top
+	if clock_plate != null:
+		clock_plate.position = Vector2(1280 - HudDock.EDGE.x - clock_plate.size.x, top)
+		# The quill just left of it, on its middle.
+		quill.position = Vector2(clock_plate.position.x - 4 - quill.size.x, top + roundf((clock_plate.size.y - quill.size.y) / 4.0) * 2.0)
 
 
 ## A first-time hint (PIX-160): one short line on the battle log's place
@@ -765,9 +778,7 @@ func update_clock(steps := -1.0) -> void:
 	_clock_dial.night = DayNight.is_night(steps)
 	_clock_dial.queue_redraw()
 	clock_plate.reset_size()
-	clock_plate.position = Vector2(1280 - 24 - clock_plate.size.x, 16)
-	# The quill just left of it, on its middle.
-	quill.position = Vector2(clock_plate.position.x - 4 - quill.size.x, 16 + roundf((clock_plate.size.y - quill.size.y) / 4.0) * 2.0)
+	_place_top()
 
 
 ## Where the dock, the clock and the quill stand while the HUD shows
@@ -926,10 +937,12 @@ func update_nameplate() -> void:
 	# a hut and a way out have no board to keep clear of.
 	var board := ShopSign.WIDE / 2.0 * canvas.get_scale().x if near.get("node") != null else 0.0
 	var view := get_viewport().get_visible_rect().size
-	nameplate.position = plate_spot(screen, nameplate.size, view, board)
+	# From the screen to the layout, which stands in from the edges of a phone's
+	# or a tablet's (the plate stood as far off its door).
+	nameplate.position = plate_spot(screen, nameplate.size, view, board) - root.offset
 	# Under the Next line, never on it.
 	if nameplate.get_rect().intersects(next_rect()):
-		nameplate.position = plate_spot(screen, nameplate.size, view, board, next_rect().end.y + LINE_GAP)
+		nameplate.position = plate_spot(screen, nameplate.size, view, board, next_rect().end.y + root.offset.y + LINE_GAP) - root.offset
 	# Faded in, and out again while what rises over the world is behind it
 	# (PIX-669: the Hollow King's « +219 XP » and his crown's row went up
 	# behind the way out's plate): a win reads once, the plate stays.

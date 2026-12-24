@@ -166,6 +166,20 @@ func test_a_key_with_no_skill_draws_no_slot() -> void:
 	assert_eq(dock.slots.filter(func(slot: Dictionary) -> bool: return (slot["slot"] as Control).visible).size(), held)
 
 
+## A skill the hero can't pay for, or the last potion drunk, dims its icon
+## alone: its key and its count stand on the world itself, snow included.
+func test_a_spent_slot_keeps_its_key_and_its_count_legible() -> void:
+	await _lend()
+	GameState.hero.mp = 0
+	GameState.pack.items.clear()
+	dock.refresh()
+	dock._process(0.0)
+	for on: Dictionary in [dock.slots[0], dock.potion]:
+		assert_lt((on["art"] as CanvasItem).modulate.a, 1.0, "its icon dim")
+		for piece: CanvasItem in [on["slot"], on["key"], on["cost"]]:
+			assert_eq(piece.modulate.a * piece.self_modulate.a, 1.0, str(piece.name))
+
+
 ## Six skills, long numbers and points waiting, in both languages: every
 ## piece on the screen and clear of the others, and a companion's bar in the
 ## place kept for it.

@@ -162,7 +162,8 @@ func pieces() -> Array[Control]:
 
 
 ## Whether the skills and the potions step aside: calm for REST_AFTER_S,
-## and nothing keeps them (Options, or a phone, where they are the buttons).
+## and nothing keeps them (Options, or a phone: its pad has no button to
+## drink with, the potion's slot is it).
 static func rests(calm_for: float, kept: bool) -> bool:
 	return calm_for >= REST_AFTER_S and not kept
 
@@ -565,18 +566,17 @@ func _process(delta: float) -> void:
 		var mark: Label = slots[index]["mark"]
 		var has: bool = index < skills.size() and not skills[index].is_empty()
 		var ready: bool = has and states[index]
-		# Ready to cast: a brass rim; spent or too dear: dim.
+		# Ready to cast: a brass rim; spent or too dear: its icon dim.
 		slot.visible = has
 		slot.add_theme_stylebox_override("panel", UiStyle.dark_slot(ready))
-		# The turn's veil says it while it runs; dimmed, a skill can't be cast for itself.
-		var alpha := 1.0 if ready or not has or _turn_from >= 0.0 else 0.55
-		slot.self_modulate.a = alpha
 		var icon := ItemIcons.skill(skills[index]["name"]) if has else null
 		var art: TextureRect = slots[index]["art"]
 		art.texture = icon
-		# All but the cost, which must read most when it's too dear (PIX-442).
-		for piece: CanvasItem in [art, mark, slots[index]["key"]]:
-			piece.modulate.a = alpha
+		# The turn's veil says it while it runs; dimmed, a skill can't be cast
+		# for itself. Never its key, washed out over snow, nor its cost, which
+		# must read most when it's too dear (PIX-442).
+		for piece: CanvasItem in [art, mark]:
+			piece.modulate.a = 1.0 if ready or not has or _turn_from >= 0.0 else 0.55
 		mark.text = _initials(skills[index]["name"]) if has and icon == null else ""
 		slot.tooltip_text = _describe(skills[index]) if has else ""
 		var cost: Panel = slots[index]["cost"]
@@ -589,7 +589,7 @@ func _process(delta: float) -> void:
 
 
 ## The potion the heal key would drink now, how many are left (a red 0 and
-## the slot dim with none) and the veil till the next one in a fight.
+## the icon dim with none) and the veil till the next one in a fight.
 func _show_potion() -> void:
 	var id: String = _potion_now[0]
 	var gives: int = _potion_now[2]
@@ -604,9 +604,7 @@ func _show_potion() -> void:
 	var slot: PanelContainer = potion["slot"]
 	slot.add_theme_stylebox_override("panel", UiStyle.dark_slot(id != "" and wait <= 0.0))
 	(potion["art"] as TextureRect).texture = ItemIcons.texture(id if id != "" else "potion_hp")
-	for piece: CanvasItem in [potion["art"], potion["key"]]:
-		piece.modulate.a = 1.0 if id != "" else 0.55
-	slot.self_modulate.a = 1.0 if id != "" else 0.55
+	(potion["art"] as TextureRect).modulate.a = 1.0 if id != "" else 0.55
 	slot.tooltip_text = "%s  -  %s" % [Catalog.item_name(id), Text.t("%d HP") % gives] if id != "" else Text.t("No potions left.")
 	UiStyle.tag_text(potion["cost"], str(shown[1]))
 	((potion["cost"] as Panel).get_node("words") as Label).add_theme_color_override("font_color", UiStyle.CREAM if id != "" else BARS["hp"][1])
