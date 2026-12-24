@@ -1017,10 +1017,12 @@ func enter(to: int) -> bool:
 			drawing.called(0.0)
 		EnemyState.FLEE:
 			# Struck as it ran, or done running: it stands and fights where it
-			# is (PIX-251), the fright's cue and its start back cut short.
+			# is (PIX-251), the fright's cue and its start back cut short, as
+			# they are for one a bell calls.
 			if to == EnemyState.CHASE:
 				at_bay = true
 				cornered = false
+			if to == EnemyState.CHASE or to == EnemyState.ATTENTION:
 				drawing.hide_fright()
 				_end_flinch()
 	_state = to

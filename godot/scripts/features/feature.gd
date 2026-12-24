@@ -15,8 +15,9 @@ extends RefCounted
 ## feature's own `field_<name>(report)`, a step its flags name its own
 ## `step_<name>(h)`, given the harness (harness.gd). Its clock, its prompt
 ## and E are hooks the core calls for every feature in their order
-## (`every_second`, `prompt_at`, `interact`; PIX-369, `struck`): Lantern Night and the
-## lookout each took a direct call in a shared file before.
+## (`every_second`, `prompt_at`, `interact`; PIX-369): Lantern Night and the
+## lookout each took a direct call in a shared file before; and what it hung
+## up is told of the hero's blows (`struck`).
 
 ## Its folder, where its rows lie (Features.all sets it).
 var folder := ""
