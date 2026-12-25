@@ -90,18 +90,21 @@ def ball(cx, cy, rx, ry, light):
         return a * light[0] + b * light[1] + math.sqrt(1 - q) * light[2]
     return f
 
+def jag(v, s=0):
+    """Noise with corners: straight from one value to the next."""
+    i = math.floor(v); return rnd(i, 7, s) * (1 - v + i) + rnd(i + 1, 7, s) * (v - i)
 def peaks(l, tops, foot, cols, seed=0):
     """A far range: `tops` are (x, y, how wide it falls, which way its ridge leans); the later ones stand in front. The moon is on their left. Its silhouette comes back."""
     out = set()
     for n, (px, py, k, lean) in enumerate(tops):
-        m = {(x, y) for y in range(py, foot) for x in range(math.floor(px - (y - py) * k - 1 - 3 * noise(y / 5, n, seed + 1)), math.ceil(px + (y - py) * k * 1.1 + 1 + 3 * noise(y / 6, n + 40, seed + 1)))}
+        half = lambda y, s: (y - py) * k + (jag((y - py) / 7, s) - .3) * min(6, (y - py) * .5)
+        m = {(x, y) for y in range(py, foot) for x in range(math.floor(px - half(y, seed + n)), math.ceil(px + half(y, seed + n + 50) * 1.1) + 1)}
         def f(x, y):
-            d = y - py; r = px + d * lean + (noise(y / 6, n, seed) - .5) * min(14, d * .5); s = (x - r) / (d * k + 4)
-            if s < 0: gully = noise(x / 5 + d / 9, y / 15, seed + 2) > .62 and s > -.8; return .9 + d / 30 + (1.6 if gully else 0) - (.8 if s > -.14 else 0)
-            return 3.0 + d / 40 - (1.1 if noise(x / 5 - d / 9, y / 13, seed + 3) > .70 else 0)
+            d = y - py; r = px + d * lean + (jag(d / 9, seed + n + 9) - .5) * min(16, d * .7); s = (x - r) / (d * k + 4); w = x + d * lean * 2
+            if s < 0: return .8 + d / 26 + (1.7 if s > -.75 and s < -.16 and jag(w / 7, seed + 2) + jag(d / 11, seed + 5) > 1.12 else 0)
+            return 3.0 + d / 34 - (1.2 if .12 < s < .7 and jag(w / 8, seed + 3) + jag(d / 13, seed + 6) > 1.2 else 0)
         l.put(near(m) - out, cols[-1], out); l.tone(m, cols, f); l.runs(m, 2); l.tidy(m); out |= m
     return out
-
 def bank(l, y0, foot, cols, seed=0, size=11, x0=0, x1=W):
     """A bank of cloud seen from above, the moon on its heads: rounds of every size on one line."""
     puffs = []; x = x0 - size

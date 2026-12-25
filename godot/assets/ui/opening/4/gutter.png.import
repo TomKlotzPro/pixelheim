@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgt1ctcwpgug1"
-path="res://.godot/imported/4.png-90ebc78ae0d389565d15537c9f1a76f8.ctex"
+uid="uid://d0jmx40ajp718"
+path="res://.godot/imported/gutter.png-770a008b1e28243c9a9d513ac8ec1b6e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/opening/4/4.png"
-dest_files=["res://.godot/imported/4.png-90ebc78ae0d389565d15537c9f1a76f8.ctex"]
+source_file="res://assets/ui/opening/4/gutter.png"
+dest_files=["res://.godot/imported/gutter.png-770a008b1e28243c9a9d513ac8ec1b6e.ctex"]
 
 [params]
 

@@ -72,15 +72,46 @@ def spark(c, x, y, k):
     if k == 6: l.put({(x, y)}, 'a85a50'); l.put({(x + 1, y - 5), (x, y - 7), (x + 1, y - 8)}, SNOW[4])
     return l
 HE = """
-.......m............
-......mww...........
-...m..mwww.m........
-..mrm.wwwwmrm....h..
-.mrrrwwwwwwrrm..hmm.
-mrrrrwwwwwwrrrrrrrrr
-rrrrrrrrrrrrrrrkkrr.
-.dddddddddddddddddd.
+..................s.................
+................s.mm................
+...............mmmwwm.s.............
+..........s...mmwwwwwmm.............
+........s.mmmmmwwwwwwwwm.s..........
+......s.mmrrrrrwwwwwwwwwrm..........
+.....mmmrrrrrrrrwwwwwwwwrrm.s...h...
+...smrrrrrrrrrrrrwwwwwwwrrrm...hh...
+..mmrrrrrrrrrrrrrrrwwwwrrrrrmmmmm...
+.mrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrmm.
+mrrrrddrrrrrrrrrrrrrrrrrrrrrrrrkkrrm
+ddrrrrdddrrrrrrrrrrrrrrrdddrrrrrrrrd
+.dddddddddddddddddddddddddddddddddd.
 """
+LIP = [(278, 42), (288, 33), (296, 24), (301, 17, 1), (307, 27), (317, 35), (330, 37), (342, 34), (350, 28), (355, 20, 1), (362, 28), (372, 35), (384, 39)]
+def mouth(M, m):
+    """The mount's own summit, the one the village sees: two horns, and between them a line of fire. The fire comes back, pixel by pixel."""
+    top = heights(LIP); fire = {}
+    for x in range(279, 384):
+        y0 = round(top[x])
+        for y in range(y0): m.discard((x, y))
+        for y in range(y0, y0 + 46):  # a ridge comes down from each horn; the moon is on its left
+            d = y - y0; a = 301 - (y - 17) * .42 + (jag(y / 6, 3) - .5) * 9; b = 355 + (y - 20) * .12 + (jag(y / 5, 4) - .5) * 9; c = 326 + (jag(y / 7, 5) - .5) * 14
+            v = .93 if x < a else .34 + max(0, x - a - 14) / 90 if x < c else .74 if x < b else .26
+            k = min(1, max(0, 1 - d / 46) * 1.8); M.lum[x, y] = v * k + M.lum.get((x, y), v) * (1 - k); M.seen.setdefault((x, y), (0, 200)); m.add((x, y))
+        if 303 < x < 353:
+            e = abs(x - 329); hot = ('e0702c', 'a83c26', '6a2432', '3a1c40', '1c1440') if e < 11 else ('b8432c', '6a2432', '3a1c40', '1c1440') if e < 18 else ('6a2432', '3a1c40')
+            fire.update({(x, y0 - 1 - k): q for k, q in enumerate(hot)}); fire[x, y0] = 'e8a088' if e < 11 else 'b87c94' if e < 18 else SNOW[2]
+    return fire
+def shelf(c, m):
+    """Where he sleeps: a step of snow on its shoulder, and he is no bigger than that."""
+    for x in range(166, 216):
+        y0 = 104 + max(0, 176 - x); low = next(y for y in range(H) if (x, y) in m)
+        for y in range(y0, low + 2): c.px[x, y] = SNOW[0] if y == y0 else SNOW[2 if x < 196 else 3]
+    c.stamp(175, 91, HE, {'s': '8f2a38', 'm': 'a9c0dd', 'w': '5c2040', 'r': '8f2a38', 'd': '3e1a38', 'h': 'e4cfae', 'k': '24102a'})
+def tiny(c, m):
+    """Pines at its foot, no taller than a grain of rice."""
+    for i in range(130):
+        a, b = ((70, 188), (438, 190), (26, 176), (250, 206), (396, 206))[i % 5]; x, y = int(a + (rnd(i, 1, 6) + rnd(i, 2, 6) - 1) * 62), int(b + (rnd(i, 3, 6) + rnd(i, 4, 6) - 1) * 15); h = 3 + int(rnd(i, 5, 6) * 3)
+        if (x, y) in m and (x, y - h - 2) in m: c.put({(x, y - j) for j in range(h)} | {(x - 1, y), (x + 1, y), (x + 1, y - 1), (x - 1, y - 1)}, SNOW[8]); c.put({(x, y - h), (x - 1, y - 2)}, SNOW[1]); c.put({(x + 2, y + 1), (x + 3, y + 1)}, SNOW[6])
 
 def paint():
     p = Picture('5', [[27, 22, 0], [27, 8, 10.4]])
@@ -89,13 +120,13 @@ def paint():
     for x, y in ((62, 40), (150, 22), (228, 62), (428, 30), (120, 92)): a.put(near({(x, y)}), '4d6799'); a.put({(x, y)}, 'eef5fb')
     p.layer(a, 0)
     b = Layer(); peaks(b, [(8, 128, .9, .1), (118, 134, 1.1, .1), (44, 112, .85, .15), (76, 126, .9, .2), (468, 98, .8, .1), (452, 120, .9, .15), (22, 136, 1, .1)], 220, FAR, 3); p.layer(b, .2)
-    c = Layer(); M = Mount(); seen = M.seen; m = {q for q in seen if q[1] < H}
-    c.tone(m, SNOW, lambda x, y: 1.5 + (1 - M.lum[x, y]) * 5.2 + max(0, 60 - seen[x, y][1]) / 40, .5, (8, 3), 7); c.runs(m, 3); c.tidy(m)
+    c = Layer(); M = Mount(); seen = M.seen; m = {q for q in seen if q[1] < H}; fire = mouth(M, m)
+    c.tone(m, SNOW, lambda x, y: 1.4 + (1 - M.lum[x, y]) * 5.0 + max(0, 60 - seen[x, y][1]) / 40 + 2.3 * min(1, max(0, (y + (x - 240) * .12 - 82) / 46)), .5, (8, 3), 7); c.runs(m, 3); c.tidy(m)
     e = edge(m, 0, -1) | edge(m, -1, 0); c.put({q for q in e if q[0] < 330 and q[1] < 150}, SNOW[0])
     road = M.road(ROAD); snow = dict(c.px)
     for x, y, v in road:
         if v and (x, y) in snow and snow[x, y] in SNOW: i = SNOW.index(snow[x, y]); c.px[x, y] = SNOW[min(9, i + 2)]; c.px[x, y + 1] = SNOW[max(0, i - 1)]
-    c.stamp(338, 30, HE, {'m': 'b0c7e4', 'w': '511c3c', 'r': '8f2a38', 'd': '4c1a36', 'h': 'e4cfae', 'k': '34142f'})  # up there, asleep, and no bigger than that
+    c.px.update(fire); tiny(c, m); shelf(c, m)
     p.layer(c, .5)
     for i, (k, t) in enumerate(zip(PLACE, OUT)):
         x, y, _ = next(q for q in road[abs(ROAD[1][0] - ROAD[0][0]) * 2:] if q[0] == k)

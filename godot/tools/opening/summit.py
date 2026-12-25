@@ -27,7 +27,7 @@ def moon(l, cx, cy, r):
 def beyond(l):
     """Far below: other mountains, and the sea of clouds the summit stands in."""
     peaks(l, [(330, 142, 1.1, .1), (486, 124, .9, .1), (352, 124, .8, .15), (448, 122, .75, .2), (398, 104, .8, .12), (424, 128, .7, .1), (370, 140, .9, .2), (466, 140, 1, .1), (312, 148, 1.2, 0)], 190, ['a9c0dd', '7d98c6', '5d7bb0', '435e95', '324c7f', '283f72'], 4)
-    for y0, k, size in ((154, 3, 7), (166, 8, 11), (184, 13, 16)): bank(l, y0, 214, CLOUD, k, size, 290)
+    for y0, k, size in ((154, 3, 7), (166, 8, 11), (184, 13, 16)): bank(l, y0, H, CLOUD, k, size, 290)
 
 SPINE = [(16, 150), (40, 104), (84, 72), (140, 58), (186, 62), (226, 80), (258, 110), (292, 146)]
 def spikes(l):
@@ -49,7 +49,7 @@ def body(l):
         u, v = (x + y * 1.25) / 9.5, (x - y * 1.25) / 9.5
         if min(u - math.floor(u), v - math.floor(v)) < .13: l.px[x, y] = GOLD[min(5, max(2, int(e(x, y)) + 2))]
     neck = tube([(222, 128), (250, 130), (278, 150), (308, 173)], 86, 68, 52, 44); m = set(neck); l.put(near(m) - mass, INK); g = lambda x, y: 1.6 + (1 - lit(neck[x, y], SKY)) * 4.4; l.tone(m, RED, g, .9, (12, 4), 6); l.tidy(m)
-    scales(l, m, along(neck, 105, 62), RED[5], seed=6, much=lambda x, y: 1.2 - abs(g(x, y) - 3.4) * .6)
+    scales(l, m, along(neck, 105, 62, 8.5, 10.5), RED[5], seed=6, much=lambda x, y: 1.3 - abs(g(x, y) - 3.2) * .55)
     e = edge(mass | m, 0, -1) | edge(mass | m, 1, -1); l.put({q for q in e if q[1] < 150}, MOON); l.put({(x, y + 1) for x, y in e if y < 150 and (x, y + 1) in mass | m}, RED[1])
     return mass | m
 WRIST = (124, 38); TIPS = [(22, 142), (62, 118), (106, 128), (152, 120), (200, 134)]
@@ -65,13 +65,13 @@ def wing(l, mass):
     for i, (a, b) in enumerate(TIPS):
         x, y = WRIST; way = [WRIST, ((x + a) / 2 - 9 + i * 2, (y + b) / 2 - 7), (a, b)]; r = brush(way, 6, 4, 3, 2) & (m | near(m)); l.put(near(r) & m, WING[4]); l.put(r, RED[4]); l.put(stroke([(q[0] + .6, q[1] - .4) for q in way]) & r, RED[2]); l.ink(poly((a - 2, b - 3), (a + 2, b - 3), (a - 1, b + 5)), HORN[2])
     l.put({q for q in edge(m, 0, 1)}, RED[3])
-    t = tube(arm, 20, 14, 10); a = set(t); l.ink(a, RED[2]); g = lambda x, y: 1.2 + (1 - lit(t[x, y], SKY)) * 4.6; skin(l, a, g, .6, 9); scales(l, a, along(t, 135, 15, 5, 6), RED[5], seed=9, much=lambda x, y: 1.1 - abs(g(x, y) - 3) * .6)
+    t = tube(arm, 20, 14, 10); a = set(t); l.ink(a, RED[2]); g = lambda x, y: 1.2 + (1 - lit(t[x, y], SKY)) * 4.6; skin(l, a, g, .6, 9); scales(l, a, along(t, 135, 15, 8, 7), RED[4], seed=9, much=lambda x, y: 1.2 - abs(g(x, y) - 2.6) * .7)
     k = fill([(WRIST[0] - 5, WRIST[1] + 3, 1), (WRIST[0] - 9, WRIST[1] - 8), (WRIST[0] - 4, WRIST[1] - 17, 1), (WRIST[0] + 1, WRIST[1] - 9), (WRIST[0] + 5, WRIST[1] + 1, 1)]); l.ink(k, HORN[1]); l.put(edge(k, -1, 0), HORN[3]); l.put(edge(k, 1, 0), MOON)
     e = edge(a, 0, -1) | edge(a, 1, -1); e = {q for q in e if (q[0], q[1] - 1) not in m and (q[0] + 1, q[1] - 1) not in m}; l.put(e, MOON); l.put(shift(e, 0, 1) & a, RED[0]); l.put({q for q in edge(m, -1, -1) if q[0] < WRIST[0] - 8 and q[1] < 138}, MOON2)
 def claw(l, x, y, n=9, up=0): c = fill([(x - 3, y - 5), (x + n * .6, y - 5 + up), (x + n, y + 1, 1), (x + n * .4, y), (x - 3, y + 1)]); l.ink(c, HORN[2]); l.put(edge(c, 0, -1), HORN[0])
 def limbs(l):
     """His haunch, his foot in the iron, his hand under his chin."""
-    a = tube([(226, 148), (208, 178), (238, 190), (296, 191)], 36, 26, 16, 15); m = set(a); l.ink(m, RED[2]); g = lambda x, y: 1.8 + (1 - lit(a[x, y], SKY)) * 4; skin(l, m, g, .6, 11); scales(l, m, along(a, 100, 24), RED[5], seed=12, much=lambda x, y: 1.1 - abs(g(x, y) - 3.4) * .6)
+    a = tube([(226, 148), (208, 178), (238, 190), (296, 191)], 36, 26, 16, 15); m = set(a); l.ink(m, RED[2]); g = lambda x, y: 1.8 + (1 - lit(a[x, y], SKY)) * 4; skin(l, m, g, .6, 11); scales(l, m, along(a, 100, 26, 7.5, 8), RED[5], seed=12, much=lambda x, y: 1.2 - abs(g(x, y) - 3.2) * .6)
     h = fill([(36, 196, 1), (30, 162), (52, 126), (92, 114), (128, 130), (142, 162), (130, 197, 1)]); l.ink(h, RED[2]); b = ball(86, 160, 58, 48, SKY); g = lambda x, y: 1.3 + (1 - b(x, y)) * 5; skin(l, h, g, .9, 7, (12, 4))
     scales(l, h, round_(86, 160, 60, 50, 7, 9), RED[5], seed=7, much=lambda x, y: 1.15 - abs(g(x, y) - 3.2) * .55); l.put({q for q in edge(h, 0, -1) if 60 < q[0] < 122}, RED[0])
     f = tube([(84, 188), (118, 186), (158, 191)], 20, 19, 13); m = set(f); l.ink(m, RED[2]); g = lambda x, y: 1.6 + (1 - lit(f[x, y], SKY)) * 4; skin(l, m, g, .6, 13); l.put({q for q in edge(m, 0, -1) if q[0] > 128}, RED[0])

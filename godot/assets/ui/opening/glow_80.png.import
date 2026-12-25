@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cylai4d2xdc2k"
-path="res://.godot/imported/smoke_a.png-17ea6f7faf927c51fc7343a5a437729e.ctex"
+uid="uid://cjf4pu51r3bhu"
+path="res://.godot/imported/glow_80.png-0fcfb4d6a032d525189f3c49e2060f77.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/opening/7/smoke_a.png"
-dest_files=["res://.godot/imported/smoke_a.png-17ea6f7faf927c51fc7343a5a437729e.ctex"]
+source_file="res://assets/ui/opening/glow_80.png"
+dest_files=["res://.godot/imported/glow_80.png-0fcfb4d6a032d525189f3c49e2060f77.ctex"]
 
 [params]
 

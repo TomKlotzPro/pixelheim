@@ -82,8 +82,7 @@
       {
         "kind": "stage",
         "stage": "picture",
-        "picture": "3",
-        "from": 4.37,
+        "picture": "3b",
         "t": 20.35,
         "on": "fourth"
       },
@@ -159,6 +158,16 @@
         "kind": "fade",
         "to": "clear",
         "seconds": 0.4
+      },
+      {
+        "kind": "shake",
+        "strength": 5,
+        "seconds": 0.4,
+        "t": 44.66
+      },
+      {
+        "kind": "sound",
+        "event": "forge_strike"
       },
       {
         "kind": "stage",

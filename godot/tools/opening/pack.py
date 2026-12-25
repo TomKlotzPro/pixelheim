@@ -24,7 +24,7 @@ SIZE = (480, 270)
 MOST = 400 * 1024
 # A light's rings, widest first: how far out each reaches, and how strongly
 # it adds the light's colour.
-RINGS = ((1.0, 18), (0.62, 40), (0.34, 74))
+RINGS = ((1.0, 8), (0.62, 18), (0.34, 30))
 
 
 def ink_of(image, frames=1):

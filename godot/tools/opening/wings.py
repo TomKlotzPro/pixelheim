@@ -36,7 +36,7 @@ def wing(p, S, E, Wr, tips, root, seed=0):
             p.put({(x, y)}, SKINW[max(0, min(7, math.floor(w)))])
         p.tidy(m)
     for i, a in enumerate(tips):  # the fingers
-        c = ((Wr[0] + a[0]) / 2 - sg * 2, (Wr[1] + a[1]) / 2 - 5); b = brush([Wr, c, a], 5.4, 3.6, 2.2 if i else 3); p.put(b, RED[6]); i and p.put(stroke([(q[0], q[1] + 2) for q in (Wr, c, a)]), SKINW[2], set(p.px)); i and p.put(stroke([(q[0], q[1] + .8) for q in (Wr, c, a)]), RED[3], b)
+        c = ((Wr[0] + a[0]) / 2 - sg * 2, (Wr[1] + a[1]) / 2 - 5); b = brush([Wr, c, a], 6.6, 4.8, 3.2); p.put(b, RED[7]); inner = {(x, y) for x, y in b if {(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)} <= b}; p.put(inner, RED[3]); p.put(inner - shift(inner, 0, -1), RED[2])
     round_(p, tube([S, ((S[0] + E[0]) / 2, (S[1] + E[1]) / 2 - 3), E], 17, 15, 11), RED[1:], BELOW, 3.6, .8); round_(p, tube([E, ((E[0] + Wr[0]) / 2, (E[1] + Wr[1]) / 2 - 4), Wr], 11, 9, 7), RED[1:], BELOW, 3.6, .8)
     c = tube([(Wr[0], Wr[1] - 1), (Wr[0] - sg * 6, Wr[1] - 8), (Wr[0] - sg * 3, Wr[1] - 15)], 5, 4, 1); round_(p, c, HORN, BELOW, 3, .6, INK, 0)
 
@@ -94,7 +94,7 @@ def dragon(t=0.0, w=W, h=200):
     neck = tube(B((330, 78), (322, 50), (300, 36), (274, 48), (256, 66)), 62, 48, 38, 32, 30)
     for i in range(9):  # spikes down the back of his neck
         q = max((v for v in neck.items() if abs(v[1][0] - i / 9 - .06) < .02 and v[1][2] < -.3), key=lambda v: -v[1][2] + v[1][1] * .5, default=None)
-        if q: (x, y), v = q; s_ = p.part(poly((x - 5, y + 5), (x + v[1] * 9 + 5, y - 10 - 2 * (i % 2)), (x + 6, y + 5)), RED[5]); p.put(edge(s_, 1, 0), RED[2])
+        if q: (x, y), v = q; s_ = poly((x - 6, y + 6), (x + v[1] * 13 + 5, y - 12 - 3 * (i % 2)), (x + 7, y + 6)); p.put(near(s_), INK, near(s_) - set(neck)); p.put(s_, RED[5]); p.put({q for q in s_ if q not in shift(s_, -2, 0)}, RED[3]); p.put(edge(s_, 1, 0), RED[1])
     m |= round_(p, neck, RED[1:], BELOW, 4.4, .8)
     # plates, from his throat to his belly, and the fire that is coming up behind them
     for q, v in {**{q: (v[0] * .5 + .5, v[1], v[2]) for q, v in body.items()}, **{q: ((1 - v[0]) * .55, v[1], v[2]) for q, v in neck.items() if v[0] < .3}}.items():
@@ -103,26 +103,42 @@ def dragon(t=0.0, w=W, h=200):
     for pts, k, d in ([(304, 74), (290, 96), (300, 112), (304, 120)], 1.0, 0), ([(346, 70), (374, 82), (372, 100), (366, 112)], .95, 2):
         l = tube(B(*pts), 26, 19, 13, 11); round_(p, l, RED[1:], BELOW, 3.8, .7); x, y = B(pts[-1])[0]; claw(p, x, y, k, d)
     x, y = B((246, 74))[0]; head(p, (x, y), -8, 1.3, -20); return p
-NEST = ((1, FIRE[5]), (.84, FIRE[4]), (.66, FIRE[3]), (.46, FIRE[2]), (.26, FIRE[1]))
-def nest(p, discs, dy=.35, tones=NEST):
-    """Fire: the same round tongues, one inside the other, hotter each time."""
-    for s, c in tones: p.put(set().union(*(oval(x, y + r * (1 - s) * dy, r * s, r * s * 1.12) for x, y, r in discs if r * s > .5)), c)
-def breath(f, k, on=1.0, gone=0.0, w=210, h=130):
-    """What comes out of him: `on` how far it has got, `gone` how much of it has left his mouth. Its corner is his teeth; it goes down and to the left."""
-    p = Pic(w, h); path = curve([(w - 5, 8), (w - 50, 22), (w - 110, 54), (w - 170, 92), (w - 215, 124)], False, 24); d = []; n = 17
-    for i in range(n):
-        u = (i + f / k) / n
-        if gone <= u <= on: x, y = path[min(len(path) - 1, int(u * len(path)))]; r = 3 + 27 * u ** .8 * (.8 + .4 * rnd(i, 4)); d += [(x + (rnd(i, 1) - .5) * r * .9, y + (rnd(i, 2) - .5) * r * .9, r), (x + 4, y + (rnd(i, 7) - .5) * r * 1.6, r * .62)]
-    nest(p, d, 0, ((1, FIRE[5]), (.86, FIRE[4]), (.7, FIRE[3]), (.52, FIRE[2]), (.36, FIRE[1]), (.2, FIRE[0]))); return p
+def tongue(x, y, w, tall, sway):
+    return fill([(x - w * .46, y), (x - w * .54, y - tall * .2), (x - w * .3 + sway * .2, y - tall * .52), (x - w * .05 + sway * .7, y - tall * .8), (x + sway, y - tall, 1), (x + w * .2 + sway * .5, y - tall * .62), (x + w * .46 + sway * .1, y - tall * .34), (x + w * .52, y - tall * .14), (x + w * .44, y)])
 def blaze(w, h, k, seed=0, wide=4):
-    """A roof alight: `wide` tongues that never stand still, and come round without a seam."""
+    """A roof alight: `wide` tongues, one inside the other and hotter each time, that never stand still and come round without a seam."""
     out = []
     for f in range(k):
-        p = Pic(w, h); d = []
+        p = Pic(w, h); T = []; two = 2 * math.pi
         for c in range(wide):
-            x0 = w * (c + .7) / (wide + .4); tall = h * (.55 + .42 * rnd(c, seed)) * (.86 + .14 * math.sin(2 * math.pi * (f / k + rnd(c, 1, seed)))); r0 = w / wide * .62
-            for i in range(9): u = (i + (f / k) * 2 % 1) / 9; d.append((x0 + math.sin(u * 6 + 2 * math.pi * (f / k + c * .37)) * 3.4 * u, h - 2 - u * tall, r0 * (1 - u) ** .8 * (.86 + .28 * rnd(i, c, seed))))
-        nest(p, d, 1.2); p.px = {q: c for q, c in p.px.items() if 0 <= q[1] < h}; out.append(p)
+            m = 1 - abs((c + .5) / wide - .5) * 1.3; a = two * (f / k + rnd(c, 1, seed)); T.append((w * (c + .8) / (wide + .6), h - 1, w / wide * (1.15 + .3 * rnd(c, 3, seed)), h * (.42 + .42 * m) * (.84 + .16 * math.sin(a)) * (.8 + .3 * rnd(c, 2, seed)), 5 * math.sin(a * 1 + 1.3)))
+        for q, z, c in ((1, 1, 5), (.86, .84, 4), (.68, .66, 3), (.46, .47, 2), (.25, .28, 1)): p.put(set().union(*(tongue(x, y, b * q, t * z, s * z) for x, y, b, t, s in T)), FIRE[c])
+        for c, (x, y, b, t, s) in enumerate(T):  # what each lets go of
+            u = (f / k + rnd(c, 5, seed)) % 1; r = 3.4 * (1 - u); q = tongue(x + s * (1 - u) + 4 * u, y - t * .94 - u * 14, r * 1.7, r * 3, 1.4) if r > .7 else set(); p.put(q, FIRE[4 if u < .5 else 5]); u < .5 and p.put(shift(q, 0, 1) & q, FIRE[3])
+        p.px = {q: c for q, c in p.px.items() if 0 <= q[1] < h}; out.append(p)
     return sheet(out)
+def soot(w, h, k, cols, seed=0, wind=30, r0=9, r1=24, n=13):
+    """What a burning house sends up: it rolls, it does not thin, and the fire is under it."""
+    out = []
+    for f in range(k):
+        p = Pic(w, h); B = []
+        for i in range(n + 2): u = (i + f / k) / n; j = i % n; B.append((u, w * .3 + wind * u ** 1.3 + (rnd(j, 1, seed) - .5) * 20 * min(1, u * 2), h - 4 - u * (h + 8), r0 + (r1 - r0) * min(1, u * 1.2)))
+        for u, x, y, r in sorted(B, reverse=True):
+            m = oval(x, y, r * 1.1, r); t = min(len(cols) - 3, u * (len(cols) - 2.2)); j = int(t); p.put(m, cols[j + 2]); p.put(m - shift(m, 1.4, -2.4 - r * .1), cols[j + 1]); p.put(m - shift(m, .6, -1.1), cols[j])
+            q = oval(x - r * .3, y + r * .1, r * .5, r * .42); p.put((q - shift(q, .6, -1.6)) & m, cols[j + 1])
+        out.append(p)
+    return sheet(out)
+def breath(f, k, on=1.0, gone=0.0, w=240, h=120):
+    """What comes out of him, from the right edge to the left and wider all the way: `on` how far it has got, `gone` how much of it has left his mouth."""
+    p = Pic(w, h); path = curve([(w - 4, 74), (w - 50, 72), (w - 110, 62), (w - 180, 56), (w - 250, 58)], False, 30); at = lambda u: path[max(0, min(len(path) - 1, int(u * (len(path) - 1))))]; wide = lambda u: 5 + 43 * max(0, u) ** .8; n = 22; D = []
+    for i in range(n):
+        u = (i + f / k) / n
+        if gone - .02 <= u <= on:
+            (x, y), r = at(u), wide(u) * min(1, .45 + (u - gone) * 3 if gone else 1) * min(1, .5 + (on - u) * 4)
+            for s in (-1, 1): D.append((x + (rnd(i, s, 3) - .5) * r * .5, y + s * r * (.5 + .22 * rnd(i, s, 1)), r * (.42 + .2 * rnd(i, s, 2)), r))
+            D.append((x, y, r * .74, r))
+    core = [(*at(m / 90), wide(m / 90) * min(1, .4 + max(0, m / 90 - gone) * 4 if gone else 1) * min(1, .5 + (on - m / 90) * 4) * (1 + .1 * math.sin(2 * math.pi * (m / 90 * 7 - f / k)))) for m in range(91) if gone <= m / 90 <= on]
+    for d, c in ((0, 5), (.1, 4), (.25, 3), (.4, 2), (.55, 1), (.7, 0)): p.put(set().union(set(), *(oval(x, y, r - b * d * .74, (r - b * d * .74) * .94) for x, y, r, b in D if r - b * d * .74 > .6 and d < .5), *(oval(x, y, r * (.72 - .72 * d), r * (.72 - .72 * d)) for x, y, r in core)), FIRE[c])
+    return p
 if __name__ == '__main__':
     p = dragon(float(sys.argv[2]) if len(sys.argv) > 2 else 0); im = Image.new('RGBA', (p.w, p.h), (205, 84, 44, 255)); im.alpha_composite(p.image()); im.resize((p.w * 3, p.h * 3), 0).save(sys.argv[1])

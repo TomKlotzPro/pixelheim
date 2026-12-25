@@ -629,9 +629,8 @@ func _stage(step: Dictionary) -> void:
 			picture = StoryPicture.new()
 			picture.number = step["picture"]
 			picture.still = still
-			_picture_at = _due - float(step.get("from", 0.0))
+			_picture_at = _due
 			stage.add_child(picture)
-			picture.pose(_due - _picture_at)
 		"world":
 			# Nothing drawn: the world shows through, held where it stands,
 			# or set at a place of its own (`map`).

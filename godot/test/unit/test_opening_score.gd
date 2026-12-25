@@ -80,18 +80,13 @@ func test_each_line_is_read_and_gone_before_the_next() -> void:
 			assert_lte(float(lines[i]["t"]) + float(lines[i]["hold"]), float(lines[i + 1]["t"]), "gone before: %s" % lines[i + 1]["text"])
 
 
-## Each painting on stage and how long for: [its name, from its second, until its second].
+## Each painting on stage, in order, and for how long: [its name, seconds].
 func _paintings() -> Array[Array]:
 	var out: Array[Array] = []
-	var at := 0.0
-	for step: Dictionary in _opening():
-		at = float(step.get("t", at))
-		if step["kind"] != "stage":
-			continue
-		if not out.is_empty() and out[-1][2] < 0.0:
-			out[-1][2] = out[-1][1] + at - out[-1][3]
-		if step["stage"] == "picture":
-			out.append([step["picture"], float(step.get("from", 0.0)), -1.0, at])
+	var cuts := _opening().filter(func(step: Dictionary) -> bool: return step["kind"] == "stage")
+	for index in cuts.size():
+		if cuts[index]["stage"] == "picture":
+			out.append([cuts[index]["picture"], float(cuts[index + 1]["t"]) - float(cuts[index].get("t", 0.0))])
 	return out
 
 
@@ -100,9 +95,7 @@ func test_it_is_told_in_paintings_under_a_camera_that_moves() -> void:
 	assert_true(stages.all(func(step: Dictionary) -> bool: return step["stage"] in ["picture", "dark"]), "no place of the world: its paintings, and the dark behind the name")
 	assert_eq(stages[-1]["stage"], "dark")
 	var shown := _paintings()
-	assert_eq(shown[0][0], "1", "Pixelheim first")
-	assert_eq(shown[-1][0], "7", "and last, under the red sky")
-	assert_eq(shown.map(func(one: Array) -> String: return one[0]).reduce(func(names: Array, name: String) -> Array: return names if name in names else names + [name], []).size(), StoryPicture.doc().size(), "every one painted is shown")
+	assert_eq(shown.map(func(one: Array) -> String: return one[0]), StoryPicture.doc().keys(), "every one painted, in order: Pixelheim first, and last, under the red sky")
 	for one: Array in shown:
 		var spec: Dictionary = StoryPicture.doc()[one[0]]
 		# A slow glide, or a blow's jolt: a few pixels in the fifth of a second.
@@ -113,7 +106,7 @@ func test_it_is_told_in_paintings_under_a_camera_that_moves() -> void:
 			assert_true(far < 20.0 * seconds or far < 8.0 and seconds < 0.2, "%s: %.1f art pixels in %.2f s" % [one[0], far, seconds])
 		# Nothing is painted that is never seen.
 		for sheet: Dictionary in spec["sheets"]:
-			assert_lt(float(sheet.get("on", 0.0)), float(one[2]), "%s of %s comes while it is up" % [sheet["file"], one[0]])
+			assert_lt(float(sheet.get("on", 0.0)), float(one[1]), "%s comes while it is up" % sheet["file"])
 	assert_gte(_opening().filter(func(step: Dictionary) -> bool: return step["kind"] == "sound" and step["event"] == "alarm_bell").size(), 2, "the bells")
 
 
@@ -125,7 +118,7 @@ func test_the_lanterns_go_out_one_by_one() -> void:
 	var burning := func(at: float) -> int:
 		return sparks.filter(func(spark: Dictionary) -> bool: return StoryPicture.frame_at(spark, at) >= 0).size()
 	var seen: Array[int] = []
-	for tick in int(float(up[2]) * 10.0):
+	for tick in int(float(up[1]) * 10.0):
 		if seen.is_empty() or burning.call(tick / 10.0) != seen[-1]:
 			seen.append(burning.call(tick / 10.0))
 	assert_eq(seen, [5, 4, 3, 2, 1] as Array[int])

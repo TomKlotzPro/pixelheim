@@ -33,21 +33,24 @@ def mount(p, cx, cy, k, C, line=128, light=-1, foot=200, last=62, deep=1.0):
     T = lambda q: (cx + (q[0] - 424) * k, cy + (q[1] - 66) * k); top = [T(q) for q in TOP]; m = {q for q in poly(*top, (top[-1][0], foot), (top[0][0], foot)) if 0 <= q[0] < W and 0 <= q[1] < H}
     m |= {(x, y - 1) for x, y in m if (x, y - 1) not in m and noise(x / 3, 0, 31) > .6}; spurs = [[T(q) for q in l] for l in SPURS]; rows = {}
     for x, y in m: rows.setdefault(y, []).append(x)
-    for y, xs in rows.items():
-        s = sorted((v + (jag(y + i * 5, i, 15) * 10 + jag(y, i + 40, 5) * 3) * min(1, (y - cy + 6) / 30), 1.0) for i, v in enumerate(at(l, y) for l in spurs) if v is not None); more = []
-        for (a, _), (b, _) in zip(s, s[1:]):  # a wide gap has a smaller spur of its own
-            if b - a > 20: more.append((a + (b - a) * (.42 + .2 * noise(a / 40, 1, 2)) + jag(y, int(len(more)) + 80, 9) * 6, min(1, (b - a - 20) / 16)))
+    born = {}
+    for y, xs in sorted(rows.items()):
+        way = sorted((v, i) for i, v in enumerate(at(l, y) for l in spurs) if v is not None); s = []; more = []
+        for n, (v, i) in enumerate(way):
+            lo, hi = way[n - 1][0] if n else v - 30, way[n + 1][0] if n + 1 < len(way) else v + 30; d = (jag(y + i * 5, i, 15) * 10 + jag(y, i + 40, 5) * 3) * min(1, (y - cy + 6) / 30); s.append((max(v - (v - lo) * .4, min(v + (hi - v) * .4, v + d)), 1.0, i))
+        for (a, _, i), (b, _, j) in zip(s, s[1:]):  # where a gully has opened wide a smaller spur begins in it, and grows as it goes down
+            if b - a > 21: born.setdefault((i, j), y)
+            if (i, j) in born and b - a > 9: more.append((a + (b - a) * (.4 + .24 * rnd(i, j, 2)) + jag(y, i * 31 + j + 80, 9) * 5, min(1, .1 + (y - born[i, j]) / 26), 99))
         s = sorted(s + more); up = (y - cy) / k  # how far down from the crater, in the title's pixels
         for x in xs:
-            a = max((v for v in s if v[0] <= x), default=None); b = min((v for v in s if v[0] > x), default=None); wob = noise(x / 2.6, y / 7, 8) - .5; big = noise(x / 14, y / 9, 18) - .5
+            a = max((v for v in s if v[0] <= x), default=None); b = min((v for v in s if v[0] > x), default=None); wob = noise(x / 2.6, y / 7, 8) - .5; big = noise(x / 20, y / 26, 18) - .5
             if a is None: lit, t, r = light < 0, .4, .8
             elif b is None: lit, t, r = light > 0, .4, .8
             else:
-                u = (x - a[0]) / max(1, b[0] - a[0]) + wob * .16; h = .5 + (x - cx) * .0012 * -light
+                u = (x - a[0]) / max(1, b[0] - a[0]) + wob * .16; h = a[1] / (a[1] + b[1]) + (x - cx) * .0012 * -light
                 if u < h: lit, t, r = light > 0, u / h, a[1]  # the right side of the spur on the left: from its crest down into the gully
                 else: lit, t, r = light < 0, (1 - u) / (1 - h), b[1]
-            day = max(0, 1 - max(0, up) / last); crest = t < .26 and r > .5; f = (1.7 - 1.7 * day - (.7 if crest else 0) + t * .8 if lit else 4.5 - .5 * t + .5 * day) + big * .7 + wob * .3
-            if r < 1: f = f * r + 3 * (1 - r) if r < .5 else f
+            day = max(0, 1 - max(0, up) / last); crest = t < .26 and r > .3; f = (1.7 - 1.7 * day - (.7 if crest else 0) + t * .8 if lit else 4.5 - .5 * t + .5 * day) + big * .5 + wob * .3
             haze = min(.86, max(0, up - 40) / 62); f = f * (1 - haze * deep) + 2.6 * haze * deep
             sl = (line - 66) + (noise(x / 9, 3, 12) - .5) * 14 + (t - .5) * 20 + (4 if lit else -6) + wob * 6
             p.px[x, y] = C['snow'][max(0, min(6, math.floor(f + .5)))] if up < sl else C['rock'][max(0, min(7, math.floor(f + 1.5)))]
@@ -125,16 +128,31 @@ def sky(C, fire=False):
         f = lambda x, y: 1 + (y / 175) ** 1.1 * 8 + 4.6 * math.exp(-((x - 250) / 150) ** 2 - ((y - 120) / 62) ** 2) + (noise(x / 34, y / 7 + x / 90, 3) - .5) * 5 + (noise(x / 11, y / 3, 9) - .5) * 1.4
         p.tone(every, C['sky'], f); p.runs(every, 5)
     return p
+# as the mountain has him: forty pixels, his head on his paws, his wing over him like a blanket
+SLEEPER = """
+.................kk.....................
+...............kkrRk....................
+..............krwwdRk...................
+.............krwwwwdRk.k................
+...hk.......krwwwwwwdRkRk.k.............
+..hhk......krwwwwvwwwdRrRkRk............
+..hk.hk...krrwwwvwwwvwdrrrRrk...........
+.khkhhk..krRrwwvwwwvwwwdrrrrRk..........
+kRrkhkkkkrRrrwvwwwvwwwvwdrrrrrk.........
+Rrrrrkrrrrrrrdwwwvwwwvwwwdrrrrrk........
+Rrkkrrrrrdrrrrddwvwwwvwwwdrrrrrrk....kk.
+errrrrrrdrrrrrrddddwwvwddrrrrrrrkk.kkRrk
+kddddddddrRrrrrrrrddddddrrrrrrrrrrkRRrk.
+.kkkkkkkddddddddddddddddddddddddddddkk..
+"""
+SLEEP = dict(k='4e2444', R='f08a72', r='b8465a', d='7e2e50', w='662a50', v='82385c', h='f0ccb0', e='ffb050')
 def far_mount(C, fire=False):
     p = Pic(); m, T = mount(p, 292, 40, 1.56, C, 118 if not fire else 96, -1, 215, 46 if not fire else 62)
     if not fire:  # somebody large and red, asleep on its shoulder: you could take him for a rock
-        A = lambda *q: [(170 + x, 112 + y, *r) for x, y, *r in q]; R = 'e07a72 a44660 74325a 4e2852'.split()
-        d = fill(A((-2, 0, 1), (-6, -3), (0, -6), (8, -6), (14, -10), (24, -17), (35, -18), (44, -13), (52, -14), (60, -9), (64, -2), (70, 1, 1), (30, 2))); p.put(d, R[2]); p.put(d - shift(d, 2, 3), R[1]); p.put(edge(d, 0, -1) | edge(d, -1, 0), R[0]); p.put({q for q in d if q[1] > 110}, R[3])
-        for x, y in ((16, -11), (21, -15), (27, -18), (33, -19), (39, -17), (45, -14)): p.put(poly(*A((x - 2, y + 2), (x + 1, y - 3), (x + 2.6, y + 2))), R[1])
-        p.put(brush(A((3, -6), (8, -9), (13, -9)), 2, 2, 1), 'd8a8a8'); p.put(stroke(A((44, -11), (41, -5), (34, -1))), R[3]); p.put(stroke(A((17, -6), (22, -2), (20, 1))), R[3])
+        p.stamp(184, 98, SLEEPER, SLEEP)
     b = under([(0, 152), (50, 146), (110, 150), (170, 143), (240, 150), (310, 145), (380, 151), (430, 144), (480, 148)]); q = {(x, y) for x, y in b if y > 160 or noise(x / 30, y / 2.2, 6) * 1.5 > 1.5 - (y - 142) / 16}; p.tone(q, C['mist'], lambda x, y: .4 + (y - 146) * .07, 1.5, (26, 2), 6); p.runs(b, 9); return p
-FAR = [(-8 + i * 22 + int(rnd(i, 7) * 8), 141 + int(rnd(i, 8) * 11) + (4 if 150 < i * 22 < 330 else 0), 11 + int(rnd(i, 9) * 5)) for i in range(23)]
-NEARER = [(20, 168, 18, 24, 'roof'), (192, 157, 17, 26, 'roof'), (240, 162, 18, 22, 'slate'), (284, 156, 18, 24, 'roof'), (336, 158, 17, 24, 'roof'), (446, 160, 19, 26, 'slate')]
+FAR = [(-8 + i * 22 + int(rnd(i, 7) * 8), 133 + int(rnd(i, 8) * 11) + (4 if 150 < i * 22 < 330 else 0), 11 + int(rnd(i, 9) * 5)) for i in range(23)]
+NEARER = [(20, 168, 18, 24, 'roof'), (190, 148, 17, 26, 'roof'), (240, 154, 18, 22, 'slate'), (294, 147, 18, 24, 'roof'), (336, 150, 17, 24, 'roof'), (446, 160, 19, 26, 'slate')]
 def town(C, fire=False):
     p = Pic()
     for i, (x, y, w) in enumerate(FAR):  # far roofs, one behind the other
@@ -153,7 +171,7 @@ def town_lamps(base, k):
         for i in seen[:2 + round(len(seen) * f / (k - 1))]:
             x, y, w, h = spots[i]; spill(p, x + w / 2, y + h / 2, 7 if w < 5 else 10, 'ff9c50', box(x, y, w, h)); p.put(box(x, y, w, h), GLOW[2]); p.put(box(x, y + h - 2, w, 2), GLOW[3])
             if w > 3: p.put(box(x + 2, y, 1, h), 'c4683c')
-        out.append(only(base, p, 0, 130, W, 60))
+        out.append(only(base, p, 0, 124, W, 66))
     return sheet(out)
 def bell(p, C, x, y, deg, on=None):
     """The bell, hanging from (x, y), swung by `deg`."""
@@ -276,15 +294,29 @@ def evening(base, C):
                 r = {2: 20, 3: 18, 4: 12, 5: 8}[i]; q = brush([(x + 12 + s * 5, y + 22), (x + 12 + s * (r + 5) / 2, y + 21), (x + 12 + s * r, y + 17)], 5, 4.4, 4); p.ink(q, 'b493dc'); p.put(edge(q, 0, 1), '8468b4'); p.ink(oval(x + 12 + s * (r + 1), y + 16, 2, 2), 'fbd3a4')
         p.put(box(x - 3, y + h + 1, w + 6, 1), GLOW[2] if k > -.5 else base.px[x, y + h + 1]); out.append(only(base, p, X, Y, A, B))
     return sheet(out), (X, Y)
+def hang(base):
+    """The lamp over the lane."""
+    out = []
+    for k in (0, 1): p = copy(base); m = box(435, 154, 5, 7); spill(p, 437.5, 158, 17 + k, 'ff9c50', box(433, 152, 9, 10)); p.put(m, GLOW[2]); p.put(box(436, 155, 3, 5), GLOW[1]); p.put(box(437, 156 - k, 1, 4), GLOW[0]); out.append(only(base, p, 418, 138, 40, 44))
+    return sheet(out), (418, 138)
+def snore(k=8, w=16, h=30):
+    """What his nose sends up: a thread, no more."""
+    out = []
+    for f in range(k):
+        p = Pic(w, h)
+        for i in range(5): u = (i + f / k) / 5; r = .7 + 1.7 * math.sin(math.pi * min(1, u * 1.1)); p.put(oval(3 + 7 * u + 1.6 * math.sin(u * 8), h - 2 - u * (h - 6), r, r), ('ffb08a', 'e0909a', 'b878a0', '8a689c', '6a5c94')[min(4, int(u * 5))])
+        out.append(p)
+    return sheet(out)
 def one():
     from cast import cat
     C = DUSK; L = [sky(C), far_mount(C), town(C), houses(C), ridge(C)]; out = HERE + '/1/'; S = []
     def add(name, sh, frames, at, over, **k): save(sh, out + name + '.png'); S.append({'file': name + '.png', 'frames': frames, 'at': list(at), 'depth': DEPTH[over], 'over': over, **k})
-    add('town_lamps', town_lamps(L[2], 6), 6, (0, 130), 2, on=.4, beat=[1.2, 1.2, 1.1, 1.1, 1.1, 9])
+    add('town_lamps', town_lamps(L[2], 6), 6, (0, 124), 2, on=.4, beat=[1.2, 1.2, 1.1, 1.1, 1.1, 9])
     grey = 'e8b0ac b888ac 8c70a2 6c5c98 544c88 443f7a'.split()
     add('smoke_far', smoke(30, 46, 8, grey, 2, 9, 3.6), 8, (78, 50), 3, fps=5); add('smoke_right', smoke(34, 56, 8, grey, 5, 12, 4.4), 8, (424, 6), 3, fps=5)
     sh, a = evening(L[3], C); add('evening', sh, 8, a, 3, on=1.2, beat=[1.1, .5, .35, .3, .22, .25, .3, 9])
     for i, (w, on, r) in enumerate(((SMALL[0], .7, 17), (SMALL[2], 2.6, 17), (SMALL[1], 5.2, 17))): sh, a = lamp(L[3], w, r); add(f'lamp{i}', sh, 2, a, 3, on=on, fps=7)
+    sh, a = hang(L[3]); add('hang', sh, 2, a, 3, on=1.9, fps=6); add('snore', snore(), 8, (180, 80), 1, fps=4)
     sh, a = lamp(L[4], DORMER, 26); add('dormer', sh, 2, a, 4, on=4.0, fps=7)
     add('smoke_near', smoke(40, 70, 8, grey, 1, 14, 5.6), 8, (276, 56), 4, fps=5)
     add('cat', sheet([cat(i / 8) for i in range(8)] + [cat(0, -1)]), 9, (212, 124), 4, beat=[.5, .16, .2, .16, .3, .16, .2, .16, .9])
@@ -313,13 +345,11 @@ def seven():
     for w in SMALL + [(446, 160, 12, 16)]: spill(L[3], w[0] + w[2] / 2, w[1] + w[3] / 2, 15, 'ff9c50', box(*w)); pane(L[3], *w, 1)
     spill(L[4], DORMER[0] + 7, DORMER[1] + 7, 24, 'ff9c50', box(*DORMER)); pane(L[4], *DORMER, 1)
     def add(name, sh, frames, at, over, **k): save(sh, out + name + '.png'); S.append({'file': name + '.png', 'frames': frames, 'at': list(at), 'depth': k.pop('depth', DEPTH[over]), 'over': over, **k})
-    soot = 'e0562c a8382e 6c2430 451a30 30142c 24102a 1d0f24'.split()
-    add('smoke_a', smoke(90, 150, 8, soot, 3, 40, 17, 9), 8, (20, 6), 1, fps=5); add('smoke_b', smoke(80, 130, 8, soot, 6, 30, 14, 9), 8, (404, 6), 1, fps=5)
     k = 8; add('dragon', sheet([dragon(i / k) for i in range(k)]), k, (0, 10), 1, depth=.2, fps=4)
     fr = [breath(i, 4, .12 + i * .16) for i in range(5)] + [breath(i % 4, 4) for i in range(5, 13)] + [breath(i % 4, 4, 1, (i - 12) * .24) for i in range(13, 17)]
-    add('breath', sheet(fr), len(fr), (2, 114), 1, depth=.2, on=2.2, fps=9, gone=True, shine=True)
-    add('fire_a', blaze(56, 60, 8, 1, 4), 8, (196, 108), 1, depth=.3, fps=9, shine=True); add('fire_b', blaze(48, 50, 8, 5, 4), 8, (298, 116), 1, depth=.3, fps=9, shine=True); add('fire_c', blaze(62, 74, 8, 8, 4), 8, (92, 84), 2, on=3.2, loop=True, fps=9, shine=True)
-    add('bell', ring(C), 8, (138, 100), 2, fps=9); sh, a = burst(L[3], C); add('burst', sh, 6, a, 3, on=1.0, beat=[.1, .07, .07, .1, .1, 9])
+    add('breath', sheet(fr), len(fr), (-20, 44), 1, depth=.2, on=2.2, fps=9, gone=True, shine=True)
+    add('fire_a', blaze(52, 58, 8, 1, 4), 8, (238, 106), 1, depth=.3, fps=9, shine=True); add('fire_b', blaze(52, 50, 8, 5, 4), 8, (292, 114), 1, depth=.3, fps=9, shine=True); add('fire_c', blaze(66, 70, 8, 8, 5), 8, (84, 88), 2, on=3.2, loop=True, fps=9, shine=True)
+    add('bell', ring(C), 8, (138, 100), 2, fps=9); sh, a = burst(L[3], C); add('burst', sh, 6, a, 3, on=0, beat=[1.05, .07, .07, .1, .1, 9])
     add('cat', sheet([fury(i / 4) for i in range(4)]), 4, (212, 119), 4, fps=9)
     leave(7, list(zip(L, DEPTH)), {'camera': [[24, 4, 0], [23, 8, .95], [25, 9, 1.05], [21, 8, 1.15], [23, 9, 1.3], [23, 11, 2.2], [26, 12, 2.3], [20, 10, 2.42], [25, 12, 2.54], [22, 11, 2.7], [22, 14, 6.65]], 'sheets': S, 'lights': [], 'embers': {'over': 4, 'flakes': 80, 'wind': -18, 'rise': 30, 'color': 'ffb850'}})
 if __name__ == '__main__':
