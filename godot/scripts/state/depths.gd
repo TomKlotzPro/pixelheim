@@ -34,7 +34,7 @@ const DEEP := "_deep_"
 const WAY_OUT_NEAR := 4.0
 ## How far round where a boss fell its way out may open, in cells, when
 ## that cell itself won't take it.
-const WAY_OUT_REACH := 2
+const WAY_OUT_REACH := 3
 
 static var _doc := {}
 ## Map id -> its floor: the data's entry with its "dungeon" and its
@@ -484,10 +484,12 @@ static func way_out_cell(map: MapData, fell: Vector2i, avoid := NOWHERE) -> Vect
 	if door.is_empty() or fell == NOWHERE or Vector2(fell).distance_to(Vector2(door["cell"])) <= WAY_OUT_NEAR:
 		return NOWHERE
 	var best := NOWHERE
+	var bed: Dictionary = floor_of(map.id).get("bed", {})
+	var slept_on := Rect2i() if bed.is_empty() else Rect2i(int(bed["x"]), int(bed["y"]), int(bed["w"]), int(bed["h"]))
 	for dy in range(-WAY_OUT_REACH, WAY_OUT_REACH + 1):
 		for dx in range(-WAY_OUT_REACH, WAY_OUT_REACH + 1):
 			var cell := fell + Vector2i(dx, dy)
-			if cell == avoid or map.portals.has(cell) or not map.is_walkable(cell):
+			if cell == avoid or slept_on.has_point(cell) or map.portals.has(cell) or not map.is_walkable(cell):
 				continue
 			if String(map.grid.get(cell, "")) not in ["floor", "ice", "stone"]:
 				continue

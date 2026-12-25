@@ -151,9 +151,11 @@ static func reaction(npc: Dictionary, deed: Dictionary) -> String:
 	if deed.is_empty():
 		return ""
 	var own: Dictionary = npc.get("deedLines", {})
-	var line: String = own.get("%s:%s" % [deed["kind"], deed.get("of", "")], own.get(deed["kind"], ""))
-	if line == "":
-		line = _gossip(npc, deed)
+	# This very deed's words before its kind's: nobody says Rimefang was killed.
+	var line := ""
+	for told: String in ["%s:%s" % [deed["kind"], deed.get("of", "")], deed["kind"]]:
+		if line == "":
+			line = own.get(told, _gossip(npc, told))
 	for key: String in deed:
 		line = line.replace("{%s}" % key, str(deed[key]))
 	return line
@@ -200,13 +202,13 @@ static func sky_line(npc: Dictionary, raining: bool, night: bool, day: int) -> S
 	return own.get("night", "") if night and (day + id_hash(npc["id"])) % 2 == 0 else ""
 
 
-static func _gossip(npc: Dictionary, deed: Dictionary) -> String:
+static func _gossip(npc: Dictionary, told: String) -> String:
 	if npc.get("mapId", "") != "town" or npc.has("stall"):
 		return ""
 	var id: String = npc["id"]
 	if id.begins_with("worker_") or id.begins_with("town_") or id in ["elder", "mayor"]:
 		return ""
-	var lines: Array = _data()["reactions"].get(deed["kind"], [])
+	var lines: Array = _data()["reactions"].get(told, [])
 	if lines.is_empty():
 		return ""
 	return lines[id_hash(id) % lines.size()]

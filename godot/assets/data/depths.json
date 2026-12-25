@@ -5,7 +5,7 @@
       "name": "The Sea Cave",
       "region": "seacave",
       "idea": {
-        "about": "What this dungeon gives the player to play with (features/tide): the sea comes in and goes out, `low`, `rise`, `high` and `fall` seconds each, `start` seconds in as a hero arrives (the sea high, about to turn). A map's `ford` cells are its channels, shut from the end of the rise to the end of the fall; its `raft` cells, over the `sea`, are where a raft floats across then, and at no other time. A planned floor's `fords` are cut across what its seed laid. Whoever is caught is washed to the nearest bank for the share `wash` of their health, hero or foe.",
+        "about": "What this dungeon gives the player to play with (features/tide): the sea comes in and goes out, `low`, `rise`, `high` and `fall` seconds each, `start` seconds in as a hero arrives (the sea high, about to turn). A map's `ford` cells are its channels, shut from the end of the rise to the end of the fall; its `raft` cells, over the `sea`, are where a raft floats across then, and at no other time. A planned floor's `fords` are cut across what its seed laid. Whoever is caught is washed to the nearest bank for the share `wash` of their health, hero or foe. The grotto's `flood` is the sea of the Tidecaller's second half (Flood): `tell` seconds told, then in and out over all of the hall but the `island` (cells round `x`, `y`), waded at `pace`; one it leaves on the sand is stranded `daze` seconds.",
         "kind": "tide", "low": 6.0, "rise": 2.5, "high": 6.0, "fall": 1.5, "start": 12.0, "wash": 0.1
       },
       "entrance": {"x": 5, "y": 25},
@@ -38,6 +38,7 @@
           "mapId": "seacave_grotto",
           "lift": 2,
           "boss": "tidecaller",
+          "flood": {"x": 27.5, "y": 11.5, "island": 5.0, "reach": 9.0, "tell": 1.5, "low": 3.5, "rise": 2.5, "high": 3.5, "fall": 2.0, "pace": 0.65, "daze": 2},
           "light": [0.27, 0.37, 0.45],
           "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}
         }
@@ -174,8 +175,8 @@
       "name": "The Ice Cave",
       "region": "icecave",
       "idea": {
-        "about": "What this dungeon gives the player to play with (features/black_ice): on a map's `glaze` cells whoever steps slides on straight, `speed` pixels a second, until firm ground or something in the way stops them. One thrown by a blow for `slamCells` cells or more into a wall loses the share `slam` of their health, hero or foe.",
-        "kind": "ice", "speed": 165.0, "slam": 0.1, "slamCells": 2
+        "about": "What this dungeon gives the player to play with (features/black_ice): on a map's `glaze` cells whoever steps slides on straight, `speed` pixels a second, until firm ground or something in the way stops them. One thrown by a blow for `slamCells` cells or more into a wall loses the share `slam` of their health, hero or foe; one of a name half of it, but it lies dazed `daze` seconds. The glass hall's `bands` turn to it in the second half of Rimefang's fight (GlassHall), told `bandsTell` seconds first; `bed` is where it sleeps ever after, the ribs behind it.",
+        "kind": "ice", "speed": 165.0, "slam": 0.1, "slamCells": 2, "daze": 2
       },
       "entrance": {"x": 4, "y": 25},
       "floors": [
@@ -198,6 +199,14 @@
           "mapId": "icecave_glass",
           "lift": 2,
           "boss": "rimefang",
+          "bands": [
+            {"x": 24, "y": 7, "w": 8, "h": 1},
+            {"x": 24, "y": 11, "w": 8, "h": 1},
+            {"x": 24, "y": 15, "w": 8, "h": 1},
+            {"x": 27, "y": 6, "w": 2, "h": 13}
+          ],
+          "bandsTell": 1.5,
+          "bed": {"x": 26, "y": 11, "w": 5, "h": 5},
           "tint": [0.84, 0.95, 1.16],
           "light": [0.34, 0.4, 0.52],
           "up": {"x": 3, "y": 18, "arrive": {"x": 4, "y": 18}}
@@ -210,7 +219,7 @@
         "look": "slide",
         "to": {"kind": "map", "mapId": "icecave", "x": 5, "y": 25},
         "opened": "The ice plugging the chute in the north wall cracks and slides away: a run of black ice, worn glass-smooth, all the way down to the foot of Liane's stair. Hold on to your hat.",
-        "fell": "Where Rimefang fell, the ice splits over an old stair: straight back to the foot of Liane's stair.",
+        "fell": "Beside Rimefang's bed the ice splits over an old stair: straight back to the foot of Liane's stair.",
         "sign": "To the foot of Liane's stair"
       }
     },
