@@ -78,10 +78,32 @@ func facing_cell() -> Vector2i:
 	return world.player_cell + Vector2i(world.player.facing)
 
 
+## What the cap stands over ([what E takes faced, the pixels it's drawn in]),
+## kept LOOK_TICKS while the hero stands facing the same way: every feature
+## and the day's post are asked for it, a quarter of the frame at sixty times
+## a second.
+const LOOK_TICKS := 6
+var _look := []
+var _look_from := []
+var _look_until := 0
+
+
+func _look_ahead(faced: Vector2i) -> Array:
+	var from := [world.map, world.player_cell, faced]
+	if from != _look_from or Engine.get_physics_frames() >= _look_until:
+		var kind := takes(faced)
+		_look = [kind, _prompt_target(faced, kind)]
+		_look_from = from
+		_look_until = Engine.get_physics_frames() + LOOK_TICKS
+	return _look
+
+
 ## E in the web's INTERACT order: the water beside the hero on a night of
 ## fires, what the hero faces (takes, the list the cap reads too), what a
 ## feature put there, then the villager beside the hero (turning to face them).
 func interact() -> void:
+	# What E does shows at once: the cap looks again.
+	_look_from = []
 	var faced := facing_cell()
 	var water := _water_beside()
 	if not water.is_empty():
@@ -990,8 +1012,9 @@ func update_prompt() -> void:
 		_show_prompt(_pixels(_well_cells() if water["ruin"] < 0 else Rect2i(water["cell"], Vector2i.ONE)), water["cell"], water["ruin"] < 0)
 		return
 	var faced := facing_cell()
-	var kind := takes(faced)
-	var target := _prompt_target(faced, kind)
+	var ahead := _look_ahead(faced)
+	var kind: StringName = ahead[0]
+	var target: Rect2 = ahead[1]
 	# Something E takes wearing no cap (a board on the Night of Ash) still
 	# keeps E off the folk: no cap at all then.
 	var beside: Dictionary = {} if kind != &"" or target.has_area() else world.folk.beside()

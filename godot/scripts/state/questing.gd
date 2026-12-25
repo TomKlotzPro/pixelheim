@@ -431,10 +431,10 @@ func wayside(moment_id: String, option_id: String, map_id: String) -> String:
 ## escort quest whose wagon hasn't come through yet, {} otherwise. By map:
 ## Mirelle's wagon and Gunnar's can both wait, each on its own road.
 func escort_due(map_id: String) -> Dictionary:
-	for quest: Dictionary in Quests.all():
+	for quest: Dictionary in Quests.escorts():
 		var objective: Dictionary = quest["objective"]
 		var entry: Dictionary = owner.progression.quests.get(quest["id"], {})
-		if objective["kind"] == "escort" and not entry.is_empty() and not entry["done"] and int(entry["progress"]) < int(objective["count"]):
+		if not entry.is_empty() and not entry["done"] and int(entry["progress"]) < int(objective["count"]):
 			var def := Bestiary.escort(objective["escort"])
 			if def["mapId"] == map_id:
 				return {"quest": quest, "def": def}
@@ -452,9 +452,9 @@ func escort_arrived(quest_id: String) -> void:
 
 ## A quest against the clock (PIX-192): {quest, left} while one runs, {}.
 func timed_run() -> Dictionary:
-	for quest: Dictionary in Quests.all():
+	for quest: Dictionary in Quests.timed():
 		var entry: Dictionary = owner.progression.quests.get(quest["id"], {})
-		if quest.has("timed") and entry.has("left") and not entry["done"]:
+		if entry.has("left") and not entry["done"]:
 			return {"quest": quest, "left": float(entry["left"])}
 	return {}
 
@@ -464,9 +464,7 @@ func timed_run() -> Dictionary:
 ## leave it, and at nought the goods go back where they were found (their
 ## chest closes again). Returns {message, rearmed: chest ids}.
 func tick_runs(delta: float) -> Dictionary:
-	for quest: Dictionary in Quests.all():
-		if not quest.has("timed"):
-			continue
+	for quest: Dictionary in Quests.timed():
 		var entry: Dictionary = owner.progression.quests.get(quest["id"], {})
 		if entry.is_empty() or entry["done"]:
 			continue

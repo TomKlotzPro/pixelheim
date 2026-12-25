@@ -11,11 +11,23 @@ static var _doc := {}
 static func _data() -> Dictionary:
 	if _doc.is_empty():
 		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/progression.json")))
+		_doc["timed"] = _doc["quests"].filter(func(quest: Dictionary) -> bool: return quest.has("timed"))
+		_doc["escorts"] = _doc["quests"].filter(func(quest: Dictionary) -> bool: return quest["objective"]["kind"] == "escort")
 	return _doc
 
 
 static func all() -> Array:
 	return _data()["quests"]
+
+
+## The few quests every frame asks after, so it never goes through them all:
+## those against a clock, and those that walk a wagon.
+static func timed() -> Array:
+	return _data()["timed"]
+
+
+static func escorts() -> Array:
+	return _data()["escorts"]
 
 
 static func by_id(quest_id: String) -> Dictionary:
