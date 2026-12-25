@@ -1,58 +1,48 @@
 class_name SavesScreen
-extends Screen
+extends FirstPage
 ## areas: save
-## The saves screen (Esc, and Saves on the title): the heroes you have, in
-## three slots, one column that gets the whole window (PIX-302). Each card
-## shows the hero as they left, dressed, with their class and level, where
-## they are and the chapter, how long they've played and when they were last
-## saved (SlotCard). A new hero starts from the title's New Game alone
-## (PIX-316). On the chosen slot:
-## - Continue (E) plays the hero;
+## The saves screen (Esc, and Saves on the title): the first page of each
+## courier's book (FirstPage). On the left the chosen hero's own: their name
+## in ink, the marks of the chapters behind them, themselves dressed as they
+## left by their class's tree, grown with them; at its foot the keys that act
+## on them. On the right the three pages, a bookmark in the hero last played:
+## class and level, chapter, place, how long they've played and when they
+## were last saved (SlotCard). A new hero starts from the title's New Game
+## alone (PIX-316). On the chosen page:
+## - Continue (E, the ribbon) plays the hero;
 ## - Duplicate (D) copies them into the first empty slot, or says there's none;
 ## - Delete (X) asks with their name, level and hours, a second X deletes,
 ##   and R brings them back until another hero takes the slot;
 ## - Copy (C) puts them on the clipboard as a `PXH2.` save code, and Paste
 ##   (V) brings one in, asking first before it replaces a hero.
 ## Keyboard first, the same key twice confirms anything that loses a hero
-## and Esc keeps them; every plank is clickable too, a card chosen with a
+## and Esc keeps them; every key drawn is clickable too, a page chosen with a
 ## click and played with a double click. Pauses the world while open;
 ## switching heroes reloads the world scene. A save the game can't read
 ## (damaged, a newer version's, or one from before this version's format)
-## has its own card and takes nothing written over it; clearing it asks
+## has its own page and takes nothing written over it; clearing it asks
 ## three times (PIX-303).
 
-const PORTRAIT := Rect2(8, 6, 16, 20)  # hero body within a 32px Puny idle frame
-## The window, set and never grown (PIX-230): its width whatever it holds, and
-## everything in it wraps or flows at that width, so no line, however long,
-## pushes it past the canvas.
-const WINDOW := Vector2(1000, 0)
-## How far down the canvas the screen's title stands.
-const TOP := 28.0
-## A card's padding inside its rim.
-const CARD_PAD := 10
-## A card's words: the window less its margins, the card's, the portrait and
-## the gap after it.
-const CARD_TEXT := WINDOW.x - 2.0 * UiStyle.INSET - CARD_PAD * 2 - PORTRAIT.size.x * 3 - 16.0
-## The line under the planks: the window less its margins (the screens'
-## inset, PIX-388).
-const LINE_TEXT := WINDOW.x - 2.0 * UiStyle.INSET
 ## A browser hands its clipboard over a moment after it's asked (Godot's web
 ## clipboard answers with what it last heard, and asks again): Paste waits
 ## this long (s) for it.
 const PASTE_WAIT := 0.25
+## What a page's words may run to where it has no picture, in the art's
+## pixels.
+const BARE_WIDE := 155.0
+## What has no picture in the book, a hero no longer there, faintly.
+const UNREAD := [SaveSlots.DAMAGED, SaveSlots.NEWER, SaveSlots.OLDER]
 
 var selected := 0
-var cards: Array[PanelContainer] = []
-## The window: WINDOW.x wide whatever it holds (what the tests measure).
-var window: PanelContainer
-var status: Label
-## The planks by what they do: continue, duplicate, delete, copy, paste, restore.
+var cards: Array[Control] = []
+## The planks by what they do: continue (the ribbon), duplicate, delete,
+## copy, paste, restore, and keep while a question waits.
 var planks := {}
 ## The question waiting for its key a second time ("delete", "paste",
 ## "clear-unread", "clear-sure"), or "".
 var pending := ""
-## What the line under the planks last said, by kind (the tests read it):
-## copied, full, deleted, back, pasted, code, ask, or "".
+## What the slip last said, by kind (the tests read it): copied, full,
+## deleted, back, pasted, code, ask, or "".
 var said := ""
 ## What playing the hero already in hand means here: just closing (over the
 ## world), or the title's Continue (over the title).
@@ -62,59 +52,51 @@ var on_play_current: Callable
 var _slots: Array[Dictionary] = []
 ## The hero a pasted code holds, while Paste asks before replacing one.
 var _pasting := {}
-var footer: HBoxContainer
+var _own: Control
+var _owner: Control
+var _acts: Control
+## The page the red pen last went round.
+var _ringed := -1
 
 
 func _open() -> void:
-	layer = 5
 	selected = clampi(GameState.slot - 1, 0, SaveSlots.SLOT_COUNT - 1)
-
-	dim()
-
-	# One window in the middle of the screen: the slots, the planks, what
-	# just happened underneath.
-	# Placed, not centred by a container: a wrapping line measures itself tall
-	# before it knows its width, and a centring container would grow with it.
-	# The window is WINDOW.x wide, so placed it is centred; it hugs its
-	# content, shrinking back once those lines know their width.
-	var stack := Layout.hugging(VBoxContainer.new())
-	stack.position = Vector2((1280 - WINDOW.x) / 2, TOP)
-	stack.add_theme_constant_override("separation", 14)
-	add_child(stack)
-	var title := UiStyle.heading("Saves", 20, UiStyle.CREAM)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	stack.add_child(title)
-	window = PanelContainer.new()
-	window.custom_minimum_size = Vector2(WINDOW.x, 0)
-	window.add_theme_stylebox_override("panel", UiStyle.window(UiStyle.INSET))
-	stack.add_child(window)
-	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 10)
-	window.add_child(body)
-
+	open_first("saves")
+	_own = sheet("own")
+	book.add_child(Book.piece("fold"))
+	book.add_child(Book.piece("first/rule"))
+	_owner = sheet("owner")
+	_acts = sheet("acts")
+	_heads()
+	var mark: Dictionary = marks["pages"]
 	for index in SaveSlots.SLOT_COUNT:
-		var card := PanelContainer.new()
-		card.custom_minimum_size = Vector2(LINE_TEXT, 0)
+		var card := Control.new()
+		card.position = _corner(index) * Book.PX
+		card.size = Vector2(mark["box"][2], mark["box"][3]) * Book.PX
+		card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		card.gui_input.connect(_on_card_input.bind(index))
-		body.add_child(card)
+		book.add_child(card)
 		cards.append(card)
-
-	# Flowing onto a second line in a longer language, not past the window.
-	var actions := Layout.flow()
-	planks["continue"] = UiStyle.button(Text.t("Continue"), _continue, "{key:interact}")
-	planks["duplicate"] = UiStyle.button(Text.t("Duplicate"), _duplicate, "{key:duplicate}")
-	planks["delete"] = UiStyle.button(Text.t("Delete"), _delete, "X")
-	planks["copy"] = UiStyle.button(Text.t("Copy"), _copy, "{key:copy}")
-	planks["paste"] = UiStyle.button(Text.t("Paste"), _paste, "{key:paste}")
-	# Only while the chosen slot keeps a deleted hero.
-	planks["restore"] = UiStyle.button(Text.t("Bring back"), _restore, "{key:restore}")
-	for plank: Button in planks.values():
-		actions.add_child(plank)
-	body.add_child(actions)
-
-	status = Layout.wrapped(UiStyle.label("", 14, UiStyle.LAMP), LINE_TEXT)
-	body.add_child(status)
+	lay_slip()
 	_refresh()
+
+
+## The right page's title, and what the bookmark in it means.
+func _heads() -> void:
+	var title: Array = marks["title"]
+	book.add_child(Book.line(Text.t("Saves"), Vector2(title[0], title[1] + 5.0), px("title"), UiStyle.INK, true))
+	if GameState.standing_in or GameState.slot == GameState.NO_SLOT:
+		return
+	# Over the title no one plays yet: it's the hero Continue would take up.
+	var legend: Array = marks["legend"]
+	book.add_child(Book.line(Text.t("bookmark: last played") if _over_title() else Text.t("bookmark: playing"),
+		Vector2(legend[0] + legend[2], legend[1] + 4.0), px("legend"), UiStyle.FADED, false, "right"))
+
+
+## A page's top left corner, in the art's pixels.
+func _corner(index: int) -> Vector2:
+	var mark: Dictionary = marks["pages"]
+	return Vector2(mark["first"][0], mark["first"][1] + index * mark["step"])
 
 
 ## Whether Saves stand over the title: no hero is being played yet.
@@ -122,31 +104,90 @@ static func _over_title() -> bool:
 	return not GameState.title_seen
 
 
-## The keys along the bottom, only those that act on the chosen slot
-## (PIX-484: an empty slot listed E, D, X and C, which only say there's no
-## one there, and never R while a deleted hero waited): a hero's five, an
-## empty slot's Paste and the hero R brings back, and X on a save the game
-## can't read. While a question waits, Esc keeps (PIX-689: it said close).
-func _set_footer() -> void:
-	var acts := "X  delete      "
+## What the chosen page can do, in its foot's order (PIX-484: an empty slot
+## listed keys that only say there's no one there, and never R while a
+## deleted hero waited): a hero's four, an empty slot's Paste and the hero R
+## brings back, X on a save the game can't read. While a question waits, its
+## two answers (PIX-689).
+func _offered() -> Array:
+	if pending != "":
+		return ["paste" if pending == "paste" else "delete", "keep"]
 	match _kind():
 		SaveSlots.HERO:
-			acts = "{key:interact}  continue      {key:duplicate}  duplicate      X  delete      {key:copy}  copy      {key:paste}  paste      "
+			return ["duplicate", "copy", "paste", "delete"]
 		SaveSlots.EMPTY:
-			acts = "{key:paste}  paste      "
-			if not _slots[selected]["deleted"].is_empty():
-				acts += "{key:restore}  bring back      "
-	footer = UiStyle.refooted(self, footer, "{key:move_up}/{key:move_down}  choose      " + acts + ("Esc  keep" if pending != "" else "Esc  close"))
+			return ["paste"] if _slots[selected]["deleted"].is_empty() else ["restore", "paste"]
+	return ["delete"]
+
+
+## The keys that act now: at the page's foot, on the ribbon and on the desk.
+func _set_keys() -> void:
+	Layout.clear(_acts)
+	var acts := {
+		"duplicate": ["{key:duplicate}", Text.t("duplicate"), _duplicate],
+		"copy": ["{key:copy}", Text.t("copy"), _copy],
+		"paste": ["{key:paste}", Text.t("paste"), _paste],
+		"restore": ["{key:restore}", Text.t("bring back"), _restore],
+		"delete": ["X", Text.t("delete") if _kind() == SaveSlots.HERO else Text.t("clear"), _delete],
+		"keep": ["Esc", Text.t("keep"), _keep],
+	}
+	var offered := _offered()
+	var mark: Dictionary = marks["acts"]
+	var caps := {}
+	var taken := 0.0
+	for act: String in acts:
+		var plank := Button.new()
+		plank.flat = true
+		plank.focus_mode = Control.FOCUS_NONE
+		plank.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		plank.pressed.connect(acts[act][2])
+		plank.visible = act in offered
+		plank.disabled = not plank.visible
+		_acts.add_child(plank)
+		planks[act] = plank
+		if plank.visible:
+			caps[act] = UiStyle.keycap(Controls.shown(acts[act][0]), true)
+			plank.add_child(caps[act])
+			caps[act].size = caps[act].get_combined_minimum_size()
+			taken += caps[act].size.x + 3.0 * Book.PX
+	# In the largest type at which they stand side by side.
+	var room: float = (mark["right"] - mark["at"][0]) * Book.PX
+	var said_in := func(size: int) -> float: return offered.reduce(func(sum: float, act: String) -> float: return sum + Book.wide(acts[act][1], size), taken)
+	var fits: Array = down(px("act")).filter(func(size: int) -> bool: return said_in.call(size) + 9.0 * Book.PX <= room)
+	var size: int = fits[0] if not fits.is_empty() else 16
+	var gap: float = minf(mark["gap"] * Book.PX, (room - said_in.call(size)) / maxi(1, offered.size() - 1))
+	var x: float = mark["at"][0] * Book.PX
+	for act: String in offered:
+		var plank: Button = planks[act]
+		var cap: Control = caps[act]
+		plank.position = Vector2(roundf(x), (mark["at"][1] - 1.0) * Book.PX)
+		cap.position.y = Book.PX
+		var words := Book.line(acts[act][1], Vector2((plank.position.x + cap.size.x) / Book.PX + 3.0, mark["words"]), size, UiStyle.LAMP if act == "delete" else UiStyle.INK)
+		plank.size = Vector2(cap.size.x + 3.0 * Book.PX + Book.wide(acts[act][1], size), mark["finger"] * Book.PX)
+		put(plank, words)
+		x += plank.size.x + gap
+	begin.visible = _kind() == SaveSlots.HERO
+	begin.disabled = not begin.visible
+	planks["continue"] = begin
+	say_keys(("{key:move_up}/{key:move_down}" if Controls.pad else "Up/Down") + "  choose      " + ("Esc  keep" if pending != "" else "Esc  close"))
 
 
 func _hands_changed() -> void:
-	_set_footer()
+	_tie_ribbon()
+	_set_keys()
+
+
+func _tie_ribbon() -> void:
+	if begin != null:
+		book.remove_child(begin)
+		begin.queue_free()
+	begin = ribbon(Text.t("Continue"), "{key:interact}", _continue)
 
 
 func _command(event: InputEvent) -> Callable:
-	if event.is_action_pressed("move_up"):
+	if event.is_action_pressed("move_up", true):
 		return _select.bind(selected - 1)
-	if event.is_action_pressed("move_down"):
+	if event.is_action_pressed("move_down", true):
 		return _select.bind(selected + 1)
 	if event.is_action_pressed("interact"):
 		return _continue
@@ -272,7 +313,7 @@ func _delete() -> void:
 			# Over the title there is nowhere to go back to (PIX-484).
 			if in_hand and not _over_title():
 				question += " " + Text.t("You'll go back to the title.")
-			if not _confirm("delete", "%s %s" % [question, Text.t("Press X again to delete. Esc: keep.")]):
+			if not _confirm("delete", "%s\n%s" % [question, Text.t("Press X again to delete. Esc: keep.")]):
 				return
 			if in_hand:
 				# Their last steps go aside with them: R brings back the hero
@@ -306,14 +347,14 @@ func _clear_unread(kind: String) -> void:
 		_say("cleared", Text.t("Slot %d is empty now.") % _target())
 	elif pending == "clear-unread":
 		pending = "clear-sure"
-		status.text = Text.t("Once cleared, it's gone for good: nothing brings it back. Press X once more to clear slot %d.") % _target()
+		tell(Text.t("Once cleared, it's gone for good: nothing brings it back. Press X once more to clear slot %d.") % _target())
 	else:
 		var question := Text.t("Clear slot %d's save from a newer version for good?")
 		if kind == SaveSlots.DAMAGED:
 			question = Text.t("Clear slot %d's damaged save for good?")
 		elif kind == SaveSlots.OLDER:
 			question = Text.t("Clear slot %d's save from an older version for good?")
-		_confirm("clear-unread", "%s %s" % [question % _target(), _again("X")])
+		_confirm("clear-unread", "%s\n%s" % [question % _target(), _again("X")])
 
 
 ## The hero deleted from the chosen slot, back in it.
@@ -365,10 +406,10 @@ func paste_text(text: String) -> void:
 	var read := SaveCodec.pasted(text)
 	match read["problem"]:
 		SaveCodec.OLDER:
-			_say("", "That code is from an older version of Pixelheim: heroes from before this update can't be brought in.")
+			_say("", Text.t("That code is from an older version of Pixelheim: heroes from before this update can't be brought in."))
 			return
 		SaveCodec.NEWER:
-			_say("", "That code is from a newer version of Pixelheim. Update the game to bring this hero in.")
+			_say("", Text.t("That code is from a newer version of Pixelheim. Update the game to bring this hero in."))
 			return
 		SaveCodec.DAMAGED:
 			_say("", Text.t("That code is cut short or changed. Copy it again on the other machine (%s in Saves), then press %s here.") % [Controls.shown("{key:copy}"), Controls.shown("{key:paste}")])
@@ -385,7 +426,7 @@ func paste_text(text: String) -> void:
 		var question := Text.t("Replace %s in slot %d with %s %s? Their progress here would be lost.") % [
 			slot["name"], _target(), describe(state), Text.t("from the code"),
 		]
-		_confirm("paste", "%s %s" % [question, _again(Controls.shown("{key:paste}"))])
+		_confirm("paste", "%s\n%s" % [question, _again(Controls.shown("{key:paste}"))])
 		_pasting = state
 		return
 	_bring(state)
@@ -427,8 +468,8 @@ func _confirm(action: String, question: String) -> bool:
 		return true
 	pending = action
 	said = "ask"
-	status.text = question
-	_set_footer()
+	tell(question)
+	_set_keys()
 	return false
 
 
@@ -437,14 +478,14 @@ func _keep() -> void:
 	_say("", "")
 
 
-## A word under the planks (`kind` for the tests), any question dropped;
+## A word on the slip (`kind` for the tests), any question dropped;
 ## heard as a yes when it was done, a no when a word says why not.
 func _say(kind: String, text: String) -> void:
 	pending = ""
 	_pasting = {}
 	said = kind
-	status.text = text
-	_set_footer()
+	tell(text)
+	_set_keys()
 	if kind in ["copied", "deleted", "back", "code", "pasted", "cleared"]:
 		Sound.play("ui_confirm")
 	elif text != "":
@@ -462,117 +503,189 @@ func _refresh() -> void:
 
 
 func _draw() -> void:
+	_draw_own()
 	for index in cards.size():
 		_fill_card(cards[index], index)
-	# The planks that can do something for the chosen slot stand lit; a key
-	# pressed for one that can't says why.
-	var kind := _kind()
-	for action: String in ["continue", "duplicate", "copy"]:
-		planks[action].disabled = kind != SaveSlots.HERO
-	planks["delete"].disabled = kind == SaveSlots.EMPTY
-	planks["restore"].visible = not (_slots[selected]["deleted"] as Dictionary).is_empty()
-	_set_footer()
+	_ringed = selected
+	_hands_changed()
 
 
-func _fill_card(card: PanelContainer, index: int) -> void:
+# ---- the left page: whose book it is -------------------------------------------------------
+
+func _draw_own() -> void:
+	Layout.clear(_own)
+	Layout.clear(_owner)
+	var slot := _slots[selected]
+	var kept: Dictionary = slot["deleted"]
+	var alive := _kind() == SaveSlots.HERO
+	if alive:
+		var role: String = slot["roleId"]
+		_own.add_child(sky(false))
+		_own.add_child(Book.piece("first/turf_" + role))
+		_own.add_child(Book.piece("first/%s_%s" % ["grown" if slot["level"] >= marks["grown_from"] else "young", role]))
+		stand(_own, slot.get("worn", {}))
+		_own.add_child(animal(role, Vector2(marks["animal"][0], marks["animal"][1])))
+	elif not kept.is_empty():
+		var gone := _faintly(_own)
+		var doll := HeroDoll.new()
+		doll.position = doll_at()
+		doll.wear(kept.get("worn", {}))
+		gone.add_child(doll)
+	else:
+		_own.add_child(Book.piece("first/nobody_page"))
+	var at: Array = marks["sentence"]
+	_owner.add_child(Book.line(Text.t("This book belongs to"), Vector2(at[0], at[1] + (3.5 if GameState.settings.large_text else 4.5)),
+		px("sentence"), UiStyle.INK if alive else UiStyle.FADED))
+	# A mark for each chapter behind them, closer as they are more.
+	var post: Dictionary = marks["postmarks"]
+	var done: int = clampi(slot["chapter"] - 1, 0, 5) if alive else 0
+	var step: float = minf(post["step"], post["span"] / float(maxi(1, done - 1)))
+	for index in done:
+		var stamped := Book.stamp("first/mark_%d" % (index + 1), [roundf(post["last"][0] - (done - 1 - index) * step), post["last"][1] - index % 2])
+		# The game blends in linear light, where ink half through comes out paler.
+		stamped.modulate.a = 1.2
+		_owner.add_child(stamped)
+	var owner_name: String = slot["name"] if alive else kept.get("name", "")
+	var room: float = marks["name"][2] if done == 0 else post["last"][0] - (done - 1) * step - post["half"] - marks["name"][0] - 3.0
+	var sizes: Array = marks["name_sizes"].map(func(size: float) -> int: return int(size))
+	_owner.add_child(Book.line(owner_name, Vector2(marks["name"][0], marks["name"][1] + 10.0), Book.fitting(owner_name, room * Book.PX, sizes + down(23), true),
+		UiStyle.INK if alive else PENCIL, true))
+
+
+## A place on `on` where a hero no longer there is drawn, as one picture.
+func _faintly(on: Control) -> CanvasGroup:
+	var gone := CanvasGroup.new()
+	gone.self_modulate.a = marks["pages"]["faint"]
+	on.add_child(gone)
+	return gone
+
+
+# ---- the right page: the three ---------------------------------------------------------------
+
+func _fill_card(card: Control, index: int) -> void:
 	Layout.clear(card)
 	var slot := _slots[index]
 	var kind: String = slot["kind"]
-	var empty := kind == SaveSlots.EMPTY
-	var chosen := index == selected
-	# A save the game can't read is no empty slot (PIX-303): its card is
-	# inked like a hero's, named for what went wrong.
-	card.add_theme_stylebox_override("panel", UiStyle.box(
-		UiStyle.CARD if not empty else Color(UiStyle.CARD, 0.4), UiStyle.LAMP if chosen else UiStyle.RIM, CARD_PAD
-	))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 16)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card.add_child(row)
-
-	# The slot's own hero as they left, dressed and coloured as the dock and
-	# the doll show them (PIX-175), facing down; a deleted hero, waiting,
-	# faintly.
+	var alive := kind == SaveSlots.HERO
 	var kept: Dictionary = slot["deleted"]
-	row.add_child(_portrait(slot, 1.0) if kind == SaveSlots.HERO else _portrait(kept, 0.35))
+	var large: bool = GameState.settings.large_text
+	var mark: Dictionary = marks["pages"]
+	var corner := _corner(index)
+	card.set_meta("chosen", index == selected)  # What play.py's `focus` reads.
+	put(card, Book.stamp("first/page" if alive else "first/page_empty", [corner.x, corner.y]))
+	# No picture where what has to be said needs the whole page.
+	var bare: bool = kind in UNREAD or slot.get("backup", false) or (large and not kept.is_empty())
+	if not bare:
+		var window := corner + Vector2(mark["window"][0], mark["window"][1])
+		put(card, Book.stamp("first/photo" if alive else "first/photo_empty", [window.x, window.y]))
+		put(card, _portrait(slot, window))
+	if index == selected:
+		_go_round(card, corner, index != _ringed)
+	var left: float = mark["bare"] if bare else mark["name"][0]
+	var card_name := _card_name(slot)
+	var name_room: float = (BARE_WIDE if bare else mark["name"][2]) * Book.PX
+	put(card, Book.line(card_name, corner + Vector2(left, mark["name"][1] + (4.6 if alive and large else 6.0)),
+		Book.fitting(card_name, name_room, down(px("hero" if alive else "empty")), true), UiStyle.INK if alive else UiStyle.FADED, true))
+	if alive:
+		_say_hero(card, slot, corner + Vector2(left, mark["words"][1]), bare)
+	else:
+		var text := _why(kind)
+		if not kept.is_empty():
+			text = _deleted_line(kept["name"]) + " " + text
+		var words: Array = [corner.x + left, corner.y + mark["words"][1], mark["words"][2] + mark["words"][0] - left, mark["words"][3]]
+		var label := Book.write(Book.ink(text, px("line"), UiStyle.FADED if kept.is_empty() else UiStyle.LAMP), words)
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.add_theme_constant_override("line_spacing", 0)
+		Book.fitted(label, text, label.size, down(px("line")))
+		put(card, label)
+	# The hero in hand has the bookmark; a stand-in (no hero yet, or the slot
+	# a launch couldn't read) plays no one's slot.
+	if index + 1 == GameState.slot and not GameState.standing_in:
+		put(card, Book.stamp("first/bookmark", [corner.x + mark["bookmark"][0], corner.y + mark["bookmark"][1]]))
+	else:
+		var number: Array = mark["number"]
+		put(card, Book.line(str(index + 1), corner + Vector2(number[0] + number[2], number[1] + 4.0), px("number"), UiStyle.FADED, false, "right"))
 
-	# The card's words in CARD_TEXT (PIX-230): the slot's tag shares the
-	# name's line, and the rest have the card's whole width, wrapping past it
-	# rather than widening the card.
-	var lines := VBoxContainer.new()
-	lines.add_theme_constant_override("separation", 0)
-	lines.custom_minimum_size.x = CARD_TEXT
-	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(lines)
-	var top := HBoxContainer.new()
-	top.add_theme_constant_override("separation", 16)
-	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lines.add_child(top)
-	var name_line := UiStyle.strong(_card_name(slot), 20, UiStyle.FADED if empty else UiStyle.INK)
-	# A hero's name is the player's, never translated (PIX-347).
-	name_line.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	name_line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(name_line)
-	# The hero in hand plays here; a stand-in (no hero yet, or the slot a
-	# launch couldn't read) plays no one's slot.
-	var playing := index + 1 == GameState.slot and not GameState.standing_in
-	# Over the title no one plays yet: it's the hero Continue would take up.
-	var tag := UiStyle.label(("Last played" if _over_title() else "Playing") if playing else Text.t("Slot %d") % (index + 1), 12,
-		UiStyle.LAMP if playing else UiStyle.FADED)
-	tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	top.add_child(tag)
-	# A name from a save code may run longer than creation allows: it wraps
-	# before the tag (measured now it's in the tree and has its font).
-	Layout.wrapped(name_line, CARD_TEXT - 16.0 - tag.get_minimum_size().x)
+
+## The red pen round the page chosen.
+func _go_round(card: Control, corner: Vector2, drawn: bool) -> void:
+	var stands: Array = Book.doc()["stamps"]["first/page_chosen.png"]
+	var ring := Book.cut("first/page_chosen", Book.frame("first/page_chosen", 3), corner - Vector2(stands[0], stands[1]))
+	put(card, ring)
+	if drawn and not still():
+		ring.create_tween().tween_method(func(step: int) -> void: turn(ring, "first/page_chosen", step), 0, 3, PEN_S)
+
+
+## A hero's lines from `at` down: who, how far into the story, where, how
+## long; and, said, never silent (PIX-303), that this is the save before.
+func _say_hero(card: Control, slot: Dictionary, at: Vector2, bare: bool) -> void:
+	var large: bool = GameState.settings.large_text
+	var chapter: int = slot["chapter"]
+	var lines := [
+		[SlotCard.who(slot), UiStyle.INK],
+		# In Large reading text its number alone, to keep its size.
+		["%d. %s" % [chapter, MainQuest.title_of(chapter)] if large and not bare and chapter in range(1, MainQuest.chapters().size() + 1) else SlotCard.chapter(chapter), UiStyle.INK],
+		[Catalog.place_name(slot["mapId"]), UiStyle.FADED],
+		[SlotCard.when(slot, int(Time.get_unix_time_from_system())), UiStyle.FADED],
+	]
+	if slot["backup"]:
+		lines.append([Text.t("Its last save couldn't be read: this is the one before it."), UiStyle.LAMP])
+	var room: float = (BARE_WIDE + 10.0 if bare else marks["pages"]["words"][2] - 2.0) * Book.PX
+	var lead: float = 34.0 / lines.size() if bare else 9.2 if large else marks["pages"]["lead"]
+	var top: int = mini(px("line"), 20) if bare else px("line")
+	for row in lines.size():
+		put(card, Book.line(lines[row][0], at + Vector2(0, (3.0 if large or bare else 4.4) + row * lead), Book.fitting(lines[row][0], room, down(top)), lines[row][1]))
+
+
+## The slot's own hero as they left, dressed (PIX-175), before their class's
+## leaves; a deleted hero, waiting, faintly; no one yet, in pencil.
+func _portrait(slot: Dictionary, corner: Vector2) -> Control:
+	var alive: bool = slot["kind"] == SaveSlots.HERO
+	var kept: Dictionary = slot["deleted"]
+	if not alive and kept.is_empty():
+		return Book.drawn(Book.texture("first/nobody"), corner)
+	var mark: Dictionary = marks["pages"]
+	var out := Control.new()
+	out.position = corner * Book.PX
+	out.size = Vector2(mark["window"][2], mark["window"][3]) * Book.PX
+	out.clip_contents = true
+	out.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var grounds: Array[Node] = []
+	if alive:
+		out.add_child(Book.drawn(Book.texture("first/leaves_" + slot["roleId"]), Vector2.ZERO))
+		var shadow := CanvasGroup.new()
+		shadow.self_modulate = SHADOW
+		shadow.position = Vector2.ONE * Book.PX
+		out.add_child(shadow)
+		grounds = [shadow, out]
+	else:
+		grounds = [_faintly(out)]
+	for ground in grounds:
+		for layer in HeroDoll.layers((slot if alive else kept).get("worn", {})):
+			var at: Array = Book.doc()["small_hero"][layer["name"]]
+			var piece := Book.drawn(Book.texture("first/hero/" + layer["name"]), Vector2(at[0] + mark["hero"][0], at[1] + mark["hero"][1]))
+			piece.modulate = layer["tint"]
+			ground.add_child(piece)
+	return out
+
+
+## Why no one can be played from a page.
+static func _why(kind: String) -> String:
 	match kind:
-		SaveSlots.EMPTY:
-			_line(lines, "New Game, on the title screen, starts a hero.")
-			if not kept.is_empty():
-				_line(lines, _deleted_line(kept["name"]), UiStyle.LAMP)
 		SaveSlots.DAMAGED:
-			_line(lines, "The game can't read this save, so it's kept as it is. X clears it, if you mean to.")
+			return Text.t("The game can't read this save, so it's kept as it is. X clears it, if you mean to.")
 		SaveSlots.NEWER:
-			_line(lines, "A newer Pixelheim wrote it: update the game to play this hero. It's kept as it is.")
+			return Text.t("A newer Pixelheim wrote it: update the game to play this hero. It's kept as it is.")
 		SaveSlots.OLDER:
-			_line(lines, "An older Pixelheim wrote it, before saves changed, and this version can't play it. It's kept as it is. X clears it, if you mean to.")
-		_:
-			_line(lines, SlotCard.who(slot))
-			_line(lines, SlotCard.where(slot))
-			_line(lines, SlotCard.when(slot, int(Time.get_unix_time_from_system())))
-			# Said, never silent (PIX-303): this hero is the save before.
-			if slot["backup"]:
-				_line(lines, "Its last save couldn't be read: this is the one before it.", UiStyle.LAMP)
+			return Text.t("An older Pixelheim wrote it, before saves changed, and this version can't play it. It's kept as it is. X clears it, if you mean to.")
+	return Text.t("New Game, on the title screen, starts a hero.")
 
 
-## A line of a card, wrapping at its width.
-static func _line(lines: VBoxContainer, text: String, color := UiStyle.FADED) -> void:
-	lines.add_child(Layout.wrapped(UiStyle.label(text, 14, color), CARD_TEXT))
-
-
-## A hero's portrait from their card (empty for none), at `alpha`.
-static func _portrait(summary: Dictionary, alpha: float) -> TextureRect:
-	var portrait := TextureRect.new()
-	portrait.custom_minimum_size = PORTRAIT.size * 3
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if summary.get("kind", "") != SaveSlots.HERO:
-		return portrait
-	var frame := AtlasTexture.new()
-	var spec := PunyArt.dressed(summary["roleId"], summary.get("worn", {}))
-	frame.atlas = PunyArt.sheet_texture(spec)
-	frame.region = PORTRAIT
-	portrait.texture = frame
-	portrait.self_modulate = Color(spec["tint"], alpha)
-	return portrait
-
-
-## The card's first line: the hero's name, or what the slot holds instead.
+## The page's first line: the hero's name, or what the slot holds instead.
 static func _card_name(summary: Dictionary) -> String:
 	match summary["kind"]:
 		SaveSlots.EMPTY:
-			return Text.t("Empty slot")
+			return Text.t("An empty page")
 		SaveSlots.DAMAGED:
 			return Text.t("Damaged save")
 		SaveSlots.NEWER:

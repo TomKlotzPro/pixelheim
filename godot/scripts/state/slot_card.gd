@@ -6,10 +6,11 @@ class_name SlotCard
 ## when they were last saved. No gold: the chapter and the hours say more.
 ## Pure, so the tests read the lines without a screen.
 ##
-##     Bryn                                                  Playing
+##     Bryn
 ##     Ranger, level 13
-##     Saltmere · Chapter 3: The Letter to Blackiron
-##     4 h 12 min played · saved just now
+##     Chapter 3: The Letter to Blackiron
+##     Saltmere
+##     4 h 12 min played, just now
 
 ## Played this long and more, the hours alone ("31 h"): the minutes no
 ## longer tell anything.
@@ -22,11 +23,6 @@ static func who(summary: Dictionary) -> String:
 	return Text.t("%s, level %d") % [role, summary["level"]]
 
 
-## "Saltmere · Chapter 3: The Letter to Blackiron"
-static func where(summary: Dictionary) -> String:
-	return "%s · %s" % [Catalog.place_name(summary["mapId"]), chapter(summary["chapter"])]
-
-
 ## A chapter as the card names it: the Night of Ash before the first (0),
 ## "After the story" past the last.
 static func chapter(number: int) -> String:
@@ -37,9 +33,9 @@ static func chapter(number: int) -> String:
 	return Text.t("Chapter %d: %s") % [number, MainQuest.title_of(number)]
 
 
-## "4 h 12 min played · saved just now"
+## "4 h 12 min played, yesterday"
 static func when(summary: Dictionary, now: int) -> String:
-	return "%s · %s" % [played(summary["playSeconds"]), Text.t("saved %s") % ago(summary["savedAt"], now)]
+	return "%s, %s" % [played(summary["playSeconds"]), ago(summary["savedAt"], now)]
 
 
 ## "4 h 12 min played", "31 h played", "Just begun" under a minute.

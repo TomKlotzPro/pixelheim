@@ -18,6 +18,9 @@ const FIRE_S := 0.15
 ## The hero's shadow on the page, this far from them.
 const SHADOW := Color(0, 0, 0, 0.42)
 const FALLS := Vector2(2, 2)
+## How far the slip is pinned over its place in the picture: clear of the
+## foot's keys, so that a mouse or a finger can answer what it asks.
+const PINNED := 17.0
 ## The words on the ribbon, and what is written in pencil.
 const SNOW := Color("fff6df")
 const PENCIL := Color("a98f68")
@@ -117,9 +120,14 @@ static func turn(piece: TextureRect, layer: String, step: int) -> void:
 	(piece.texture as AtlasTexture).region = Book.frame(layer, step)
 
 
+## Where the hero stands on the page.
+func doll_at() -> Vector2:
+	return (HeroDoll.ROOM.position + Vector2(marks["hero"][0], marks["hero"][1])) * Book.PX
+
+
 ## The hero in `worn`, their shadow behind them on the page.
 func stand(on: Control, worn: Dictionary) -> HeroDoll:
-	var at := (HeroDoll.ROOM.position + Vector2(marks["hero"][0], marks["hero"][1])) * Book.PX
+	var at := doll_at()
 	# One shadow, however many layers they are dressed in.
 	var shadow := CanvasGroup.new()
 	shadow.self_modulate = SHADOW
@@ -182,6 +190,7 @@ func ribbon(text: String, key: String, does: Callable) -> Button:
 ## The slip, over all that is on the left page, away until `tell` has words.
 func lay_slip() -> void:
 	_slip = sheet("slip")
+	_slip.position.y = -PINNED * Book.PX
 	_slip.visible = false
 	var name := _slip_name()
 	_slip.add_child(Book.piece("first/" + name))
@@ -194,11 +203,19 @@ static func _slip_name() -> String:
 	return "note_large" if GameState.settings.large_text else "note"
 
 
-## `text` on the slip, in the largest type that holds it; "" takes it away.
+## `text` on the slip, what it asks and the keys that answer it (parted by a
+## new line) each on a line of its own if that keeps the type big enough,
+## else wrapped, in the largest type that holds it; "" takes it away.
 func tell(text: String) -> void:
 	var room := Book.box(Book.marks("saves")[_slip_name()])
+	var large: bool = GameState.settings.large_text
 	_slip.visible = text != ""
-	status.text = text
-	Book.fitted(status, text, room.size, down(24 if GameState.settings.large_text else 18))
-	status.position = room.position
-	status.size = room.size
+	var sizes := down(24 if large else 18)
+	var whole: Array = sizes.filter(func(size: int) -> bool: return size >= (21 if large else 16) and Book.widest(text.split("\n"), size) <= room.size.x - 2.0)
+	for size: int in whole.slice(0, 1) + sizes:
+		for shown: String in [text, text.replace("\n", " ")]:
+			status.text = shown
+			if Book.fitted(status, shown, room.size, [size]):
+				status.position = room.position
+				status.size = room.size
+				return

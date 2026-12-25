@@ -23949,11 +23949,11 @@ msgid "A newer Pixelheim wrote it: update the game to play this hero. It's kept 
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "An older Pixelheim wrote it, before saves changed, and this version can't play it. It's kept as it is. X clears it, if you mean to."
+msgid "An empty page"
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "Bring back"
+msgid "An older Pixelheim wrote it, before saves changed, and this version can't play it. It's kept as it is. X clears it, if you mean to."
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -23973,31 +23973,11 @@ msgid "Continue"
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "Copy"
-msgstr ""
-
-#: scripts/saves_screen.gd
 msgid "Damaged save"
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "Delete"
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Duplicate"
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Empty slot"
-msgstr ""
-
-#: scripts/saves_screen.gd
 msgid "Its last save couldn't be read: this is the one before it."
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Last played"
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -24006,14 +23986,6 @@ msgstr ""
 
 #: scripts/saves_screen.gd
 msgid "Once cleared, it's gone for good: nothing brings it back. Press X once more to clear slot %d."
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Paste"
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Playing"
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -24034,10 +24006,6 @@ msgstr ""
 
 #: scripts/saves_screen.gd
 msgid "Saved by an older version"
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Slot %d"
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -24113,11 +24081,19 @@ msgid "You'll go back to the title."
 msgstr ""
 
 #: scripts/saves_screen.gd
+msgid "bookmark: last played"
+msgstr ""
+
+#: scripts/saves_screen.gd
+msgid "bookmark: playing"
+msgstr ""
+
+#: scripts/saves_screen.gd
 msgid "bring back"
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "continue"
+msgid "clear"
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -25470,10 +25446,6 @@ msgstr ""
 
 #: scripts/state/slot_card.gd
 msgid "just now"
-msgstr ""
-
-#: scripts/state/slot_card.gd
-msgid "saved %s"
 msgstr ""
 
 #: scripts/state/slot_card.gd

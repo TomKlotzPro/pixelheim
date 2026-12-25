@@ -149,24 +149,6 @@ func test_the_saves_screen_fits_with_saves_it_cant_read() -> void:
 		assert_eq(out.size(), 0, "%s\n%s" % [folder, "\n".join(out)])
 
 
-func test_the_saves_window_keeps_its_width_and_its_place() -> void:
-	# Set, not grown by what it holds: the window is WINDOW.x wide in the
-	# middle of the canvas, and the column it stands in hugs it.
-	for language in LANGUAGES:
-		Text.apply(language)
-		var screen: Screen = SavesScreen.new()
-		add_child(screen)
-		await wait_process_frames(3)
-		var window: PanelContainer = screen.window
-		var stack := window.get_parent() as Control
-		assert_eq(window.size.x, SavesScreen.WINDOW.x, "%s: the window's width" % language)
-		assert_eq(stack.position.x + window.size.x / 2.0, Touch.DESIGN.x / 2.0, "%s: in the middle" % language)
-		assert_eq(stack.size, stack.get_combined_minimum_size(), "%s: the column hugs the window" % language)
-		assert_lt(stack.get_global_rect().end.y, UiStyle.FOOTER_Y - 16.0, "%s: clear of the keys below" % language)
-		screen.close()
-		await get_tree().process_frame
-
-
 func test_every_screen_fits_every_view() -> void:
 	var kinds: Array[String] = [
 		"title", "create", "pause", "options", "journal", "inventory", "stats", "skills", "codex", "map", "shop",

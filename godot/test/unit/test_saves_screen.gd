@@ -1,5 +1,6 @@
 extends GutTest
-## The Saves screen (PIX-302 step 3): each hero's card says who they are,
+## The Saves screen (PIX-302 step 3), the first page of each courier's book
+## (FirstPage): each hero's card says who they are,
 ## where, how far into the story, how long played and when last saved;
 ## Duplicate copies a hero into an empty slot or says there's none; Delete
 ## asks, keeps the hero aside, and R brings them back until another hero
@@ -7,6 +8,7 @@ extends GutTest
 ## over a hero asks first. Runs against a throwaway user:// folder.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
+const Words := preload("res://test/book_words.gd")
 const DIR := "user://test_saves_screen"
 ## A clock for the "saved ... ago" line: 2026-10-16, noon.
 const NOW := 1792152000
@@ -82,8 +84,8 @@ func test_the_card_says_class_and_level() -> void:
 	assert_eq(SlotCard.who(_card(3, 0)), "Ranger, level 13")
 
 
-func test_the_card_names_the_place_and_the_chapter() -> void:
-	assert_eq(SlotCard.where(_card(3, 0)), "Saltmere · Chapter 3: The Letter to Blackiron")
+func test_the_card_names_the_chapter() -> void:
+	assert_eq(SlotCard.chapter(3), "Chapter 3: The Letter to Blackiron")
 	assert_eq(SlotCard.chapter(0), "The Night of Ash", "the prologue")
 	assert_eq(SlotCard.chapter(1), "Chapter 1: Out of the Ashes")
 	assert_eq(SlotCard.chapter(8), "Chapter 8: Coming Home")
@@ -109,7 +111,7 @@ func test_the_last_save_reads_how_long_ago() -> void:
 	assert_eq(SlotCard.ago(NOW - 7 * 3600, NOW), "7 hours ago")
 	assert_eq(SlotCard.ago(NOW - 86400, NOW), "yesterday")
 	assert_eq(SlotCard.ago(NOW - 9 * 86400, NOW), "9 days ago")
-	assert_eq(SlotCard.when(_card(3, 4 * 3600 + 12 * 60, NOW - 30), NOW), "4 h 12 min played · saved just now")
+	assert_eq(SlotCard.when(_card(3, 4 * 3600 + 12 * 60, NOW - 30), NOW), "4 h 12 min played, just now")
 
 
 func test_the_card_reads_in_french() -> void:
@@ -118,7 +120,7 @@ func test_the_card_reads_in_french() -> void:
 	assert_eq(SlotCard.chapter(0), "La Nuit des Cendres")
 	assert_eq(SlotCard.chapter(3), "Chapitre 3 : La Lettre pour Fernoir")
 	assert_eq(SlotCard.chapter(MainQuest.chapters().size() + 1), "Après l'histoire")
-	assert_eq(SlotCard.when(_card(3, 4 * 3600 + 12 * 60, NOW - 30), NOW), "4 h 12 min de jeu · sauvegardé à l'instant")
+	assert_eq(SlotCard.when(_card(3, 4 * 3600 + 12 * 60, NOW - 30), NOW), "4 h 12 min de jeu, à l'instant")
 	assert_eq(SlotCard.played(5), "Tout juste commencé")
 
 
@@ -128,7 +130,7 @@ func test_a_saved_heros_card_carries_its_chapter_and_hours() -> void:
 	slots.write(1, state)
 	var summary := slots.summary(1)
 	assert_eq(summary["chapter"], 1)
-	assert_eq(SlotCard.when(summary, int(Time.get_unix_time_from_system())), "4 h 12 min played · saved just now")
+	assert_eq(SlotCard.when(summary, int(Time.get_unix_time_from_system())), "4 h 12 min played, just now")
 
 
 func test_the_delete_question_names_the_hero_level_and_hours() -> void:
@@ -316,7 +318,7 @@ func test_the_screen_offers_its_planks_and_keys() -> void:
 	slots.write(1, _hero("Brann"))
 	var screen := await _open(0)
 	var words: Array = screen.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
-	for plank in ["Continue", "Duplicate", "Delete", "Copy", "Paste"]:
+	for plank in ["Continue", "duplicate", "delete", "copy", "paste"]:
 		assert_has(words, plank)
 	for key in [KEY_D, KEY_X, KEY_R, KEY_C, KEY_V]:
 		var event := InputEventKey.new()
