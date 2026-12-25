@@ -23,3 +23,13 @@ bell-roll-again | --map cellars --at 6,9 --ring 3,4,2,13,11,13,3,4 --walk u,u,u 
 bell-crypt | --map cellars_crypt --at 46,15 --walk u --keys e --wait 1 | map=cellars_crypt watch=1 rung 1 fell in [12] .* | dungeon
 # A spell that reaches it rings it as well.
 bell-spell | --map cellars --role mage --at 7,24 cast --wait 0.6 | map=cellars watch=5 rung 1 fell in 1 .* | dungeon combat
+# The Captain's own bell, in his hall from the start: he stands to it at his
+# post, for a breath, and in his fight.
+captain-bell | --map cellars_hall --at 27,11 --walk r --keys e --wait 1 | boss=hollow_captain:attention:100% watch=1 rung 1 fell in 1 now 1 | dungeon combat
+captain-salutes | --map cellars_hall --at 28,8 fight --foe hollow_captain --foe-left 0.7 ringing --wait 1 | boss=hollow_captain:attention:70% watch=1 rung 1 fell in 1 now 1 | dungeon combat
+# At half his health he keeps his shield up and calls two of his watch, who
+# salute with him; Maren's line read, they lie down with him.
+captain-line | --map cellars_hall --at 27,9 --level 12 alone fight --foe hollow_captain --foe-left 0.49 --wait 5 --lang en | mobs=3 act=hollow_captain:howl log=The Hollow Captain calls his watch.- and two of them are still up!.* | dungeon combat
+captain-line-still | still --map cellars_hall --at 27,9 --level 12 alone fight --foe hollow_captain --foe-left 0.49 --wait 5 --lang en | mobs=3 act=hollow_captain:howl log=The Hollow Captain calls his watch.- and two of them are still up!.* | dungeon combat
+captain-line-bell | --map cellars_hall --at 27,9 --level 12 alone fight --foe hollow_captain --foe-left 0.49 ringing --wait 21 --fps 30 | mobs=3 boss=hollow_captain:attention:48% watch=1 rung 2 fell in 4 now 3 | dungeon combat
+captain-fought | --map cellars_hall --at 27,8 --role warrior --level 12 alone fight hurt kill --foe hollow_captain --roll 0.1 ringing --keys e,e,e,e,e,e --wait 2 --fps 30 | mobs=0 stood=1 shortcut=open watch=1 rung [23] fell in [2-9] now 0 fought=[23]\d\.\ds -\d+ | dungeon combat story

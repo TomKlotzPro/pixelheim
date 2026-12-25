@@ -37,7 +37,7 @@ func test_the_watch_answers_and_nobody_else() -> void:
 		assert_true(WatchBells.of_the_watch(_numbers(), Bestiary.spawn(kind, false)), kind)
 		assert_true(WatchBells.of_the_watch(_numbers(), Bestiary.spawn(kind, true)), "an elite %s is on the rolls" % kind)
 	assert_false(WatchBells.of_the_watch(_numbers(), Bestiary.spawn("ghost", false)), "ghosts were never on the rolls")
-	assert_false(WatchBells.of_the_watch(_numbers(), Hunts.fighter("hollow_captain")), "the captain gives the orders")
+	assert_true(WatchBells.of_the_watch(_numbers(), Hunts.fighter("hollow_captain")), "the captain, an old soldier, cannot help it")
 	for own: String in ["named", "legend", "grudge"]:
 		var fighter := Bestiary.spawn("hollow_guard", false)
 		fighter[own] = "sergeant_smug"
@@ -51,8 +51,8 @@ func test_no_fight_is_won_by_ringing_alone() -> void:
 	assert_gte(float(_numbers()["rests"]), float(_numbers()["stays"]))
 
 
-func test_the_boss_floor_and_other_dungeons_have_none() -> void:
-	for map_id: String in ["cellars_hall", "seacave", "icecave", "shafts", "vault_1"]:
+func test_the_other_dungeons_have_none() -> void:
+	for map_id: String in ["seacave", "icecave", "shafts", "vault_1"]:
 		assert_eq(Tide.cells_of(MapData.load_by_id(map_id), WatchBells.BELL), [] as Array[Vector2i], map_id)
 	assert_eq(Tide.cells_of(MapData.load_by_id("cellars"), WatchBells.BELL).size(), 5)
 	assert_eq(Tide.cells_of(MapData.load_by_id("cellars_crypt"), WatchBells.BELL).size(), 1, "and one in the crypt, over the guards' room")
@@ -123,3 +123,23 @@ func test_the_watch_falls_in_by_the_bell_and_clear_of_the_hero() -> void:
 		assert_true(map.is_walkable(place))
 		assert_gt(maxi(absi(place.x - 8), absi(place.y - 25)), 1, "never on the hero's toes")
 	assert_lt(Vector2(places[0]).distance_to(Vector2(8, 24)), 2.0, "the first right by the bell")
+
+
+## The Captain has a bell in his own hall, near enough to call him at his post
+## and off it; it stands in nobody's way, and his men and he answer it.
+func test_the_captains_hall_has_its_bell() -> void:
+	var hall := MapData.load_by_id("cellars_hall")
+	var hung := Tide.cells_of(hall, WatchBells.BELL)
+	assert_eq(hung.size(), 1)
+	var lair := Hunts.lair(Hunts.named("hollow_captain"))
+	assert_lt(Vector2(hung[0]).distance_to(Vector2(lair)), float(_numbers()["hears"]) - 2.0, "heard all round his post")
+	assert_gt(maxi(absi(hung[0].x - lair.x), absi(hung[0].y - lair.y)), 1, "and out of his way")
+	var walked := _walked(hall, Depths.top(hall.id))
+	assert_true(walked.has(lair))
+	assert_true(walked.has(Vector2i(Depths.shortcut_on(hall.id)["cell"]) + Vector2i.DOWN), "the north stair")
+	for way: Vector2i in hall.portals:
+		assert_true(walked.has(way), "the way at %s" % way)
+	assert_true(BlackIce.WAYS.any(func(step: Vector2i) -> bool: return walked.has(hung[0] + step)), "it is rung")
+	var captain := Hunts.named("hollow_captain")
+	assert_true(captain["act"]["move"]["monsterId"] in _numbers()["watch"], "whom he calls answers it")
+	assert_between(float(captain["salutes"]), float(_numbers()["holds"]), float(_numbers()["rests"]) / 5.0, "a breath, longer than his men's, and not for ever")

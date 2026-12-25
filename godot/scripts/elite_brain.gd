@@ -54,7 +54,8 @@ var _glow: Tween
 var telling := ""
 var _shine: Tween
 ## It fights behind a guard always up (`keepsGuard`, PIX-693: the Hollow
-## King), but while it tells a move, strikes it and stands spent after.
+## King; the Hollow Captain from half his health on), but while it tells a
+## move, strikes it and stands spent after.
 var keeps_guard := false
 var _rest: Tween
 ## Marks of the move told now still to strike; at none the foe moves again.
@@ -96,15 +97,18 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	# Fallen, stood down or gone home, it calls no one: what it called fights
-	# on as any wild foe, its bites giving the hero grace again (PIX-421).
+	# on as any wild foe, its bites giving the hero grace again (PIX-421); one
+	# that stood down has whoever it called stand down with it.
 	if enemy.dying or enemy.state == EnemyState.HOMEWARD:
 		for wolf: Variant in called:
 			if is_instance_valid(wolf):
 				wolf.set_called(false)
-	# Felled behind its guard, it doesn't fall still rimmed in it (PIX-693).
+				if enemy.stood_down:
+					wolf.dismiss()
+	# Felled behind its guard, it doesn't fall still rimmed in it (PIX-693),
+	# nor stands down in its sheen.
 	if enemy.dying and keeps_guard and enemy.guarding:
-		enemy.set_guarding(false)
-		(enemy.sprite.material as ShaderMaterial).set_shader_parameter("outline", Color.TRANSPARENT)
+		_set_guard(false)
 	# Stunned, it tries no trick (PIX-186).
 	if enemy.dying or enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned():
 		return
@@ -139,6 +143,12 @@ func _check_act() -> void:
 	Sound.play("boss_phase")
 	world.camera_rig.shake(6.0, 0.5)
 	moves.append({"move": act["move"], "cooldown": BREATHER})
+	if act.has("keepsGuard"):
+		keeps_guard = true
+		enemy.lets_past = float(act["keepsGuard"])
+		_set_guard(true)
+	for feature in Features.all():
+		feature.act_began(world, enemy)
 
 
 ## Whether a named monster (`named`, Hunts.named) at `share` of its health
@@ -161,6 +171,9 @@ func _try(move: Dictionary) -> bool:
 		_aimed = hero
 		if float(_run["far"]) < CHARGE_ROOM * TILE:
 			return false
+	# One it keeps up needs no raising.
+	if String(move["move"]) == "guard" and keeps_guard:
+		return false
 	if world.harness:
 		print("[elite] %s %s at %.1f tiles" % [enemy.fighter["id"], move["move"], tiles])
 	# An act's or a Vault guardian's move is heard as it is told (PIX-624).
@@ -429,14 +442,31 @@ func _end_move(move: Dictionary) -> void:
 		_press()
 		enemy.end_cast()
 		return
-	telling = "spent"
 	# Its bolts are still flying: whether they missed is known as it rises.
 	missed = missed or not move.has("speed")
+	_stand_open(float(move["spent"]))
+
+
+## Bowed and greyed `seconds`, the hero's turn.
+func _stand_open(seconds: float) -> void:
+	telling = "spent"
 	_rest = enemy.create_tween()
 	_rest.tween_property(enemy.sprite, "modulate", SPENT, 0.1)
 	_rest.parallel().tween_property(enemy.sprite, "skew", SPENT_LEAN, 0.1)
-	_rest.tween_interval(float(move["spent"]))
+	_rest.tween_interval(seconds)
 	_rest.tween_callback(_rise)
+
+
+## Bowled over (a mine cart, features/mine_carts): whatever it was at let go,
+## its guard with it, it stands open `seconds`, as after a blow that missed.
+func stagger(seconds: float) -> void:
+	interrupt()
+	if enemy.dying:
+		return
+	enemy.drop_tell()
+	enemy.begin_cast()
+	missed = true
+	_stand_open(seconds)
 
 
 ## Lets go of whatever it was at and stands `seconds`, its kept guard up: the

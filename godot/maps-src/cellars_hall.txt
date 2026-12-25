@@ -7,6 +7,7 @@
 # behind his chair opens then, a straight way up to the foot of the keep's
 # stair (assets/data/depths.json).
 # w: the garrison's long table and the Captain's chair (BossRooms).
+# B: the hall's watch bell, in line with the knights (features/watch_bells).
 id cellars_hall
 style cave
 spawn 3 19
@@ -20,6 +21,7 @@ key D sealed -
 key s statue -
 key # grille -
 key w wreck -
+key B bell cellars
 map
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
@@ -32,7 +34,7 @@ XX..................................XX
 XX..................................XX
 XX.......XXXX.......................XX
 XX......kXXXX.......................XX
-XXXX..XXXXXXX...s...s...s...........XX
+XXXX..XXXXXXX...s...s...s...B.......XX
 XXXX..XXXXXXXb.....................bXX
 XXXX..XXXXXXXXXXXXXXXXXXXX..XXXXXXXXXX
 XXXX..XXXXXXXXXXXXXXXXXXXX..XXXXXXXXXX

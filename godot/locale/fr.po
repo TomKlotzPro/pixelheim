@@ -10045,6 +10045,10 @@ msgid "%s calls - the tide pools answer!"
 msgstr "%s lance son appel - les flaques de marée répondent !"
 
 #: assets/data/combat.json
+msgid "%s calls his watch - and two of them are still up!"
+msgstr "%s appelle sa garde - et il lui en reste deux debout !"
+
+#: assets/data/combat.json
 msgid "%s howls - the forest answers!"
 msgstr "%s hurle - la forêt répond !"
 
@@ -22868,6 +22872,10 @@ msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce q
 msgid "High and dry"
 msgstr "À sec"
 
+#: scripts/features/mine_carts/feature.gd
+msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
+msgstr "Un wagonnet, coincé sous les rochers. Il faudrait que tout le toit s'écroule pour le dégager."
+
 #: scripts/features/tide/tide.gd
 msgid "Washed ashore"
 msgstr "La mer vous rejette"
@@ -22883,6 +22891,10 @@ msgstr "Elle vibre encore"
 #: scripts/features/watch_bells/watch_bells.gd
 msgid "Never enlisted"
 msgstr "Jamais enrôlé"
+
+#: scripts/features/watch_bells/watch_bells.gd
+msgid "Present!"
+msgstr "Présent !"
 
 #: scripts/features/wayside_moments/feature.gd
 msgid "%s (%s)"
