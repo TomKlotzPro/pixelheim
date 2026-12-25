@@ -23294,7 +23294,7 @@ msgstr "Prime suivie"
 
 #: scripts/journal_screen.gd
 msgid "Brings home: %s"
-msgstr "Rapporte : %s"
+msgstr "Rapporte : %s"
 
 #: scripts/journal_screen.gd
 msgid "Captain Hale"

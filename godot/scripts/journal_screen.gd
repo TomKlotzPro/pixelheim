@@ -818,8 +818,10 @@ func _thread_row(index: int, x: float, mid: float) -> float:
 	var bare: bool = progress == "" and not row["ready"] and int(row["bounty"]) == 0 and not row["letter"]
 	var name: Array = _list["name"]
 	# The ring round it stops short of the tally.
-	var wide := _name(row["title"], x + name[0], mid, _list["window"][2] - 16.0 if bare else name[2] - (8.0 if _large else 0.0))
-	var end := count
+	# A letter has no tally: its envelope leaves a long name more room.
+	var aside: float = 13.0 if row["letter"] and progress == "" and not row["ready"] and not _large else 0.0
+	var wide := _name(row["title"], x + name[0], mid, _list["window"][2] - 16.0 if bare else name[2] - (8.0 if _large else 0.0) + maxf(0.0, aside - 4.0))
+	var end := count + aside
 	if row["ready"]:
 		_art.stamp(listed, "shared/tick", [count, mid + 1])
 		var said := Text.t("READY").to_lower()
@@ -836,7 +838,7 @@ func _thread_row(index: int, x: float, mid: float) -> float:
 		BookSheet.say(listed, progress, Vector2(at, mid), px, UiStyle.INK, true)
 		end = at + Book.wide(progress, px, true) / Book.PX
 	elif row["letter"]:
-		_art.stamp(listed, "journal/post_letter", [count + 6, mid])
+		_art.stamp(listed, "journal/post_letter", [end + 6, mid])
 		end += 14
 	elif int(row["bounty"]) > 0:
 		_art.stamp(listed, "journal/bounty", [count + 6, mid])
@@ -914,13 +916,17 @@ func _card() -> void:
 		if after > foot + 0.5 or (faced and pay != "" and not under):
 			if not last:
 				continue
-		# Broken as counted, so no line more stands on the pay; words that page
-		# break beside their bar.
-		var words := asked if after > foot + 0.5 else "\n".join(said)
+		# Words that fit stand broken as counted, so no line more stands on the
+		# pay; only words that run past the card break beside a bar.
+		var runs_over := after > foot + 0.5
+		var words := asked if runs_over else "\n".join(said)
 		detail = BookSheet.say(layer, words, Vector2(x, y + BookSheet.leading(px) / 2.0), px, UiStyle.INK, false, "left", BookSheet.leading(px))
 		var top := detail.position.y
 		layer.remove_child(detail)
 		reader = Layout.reader(detail, wide * Book.PX)
+		if not runs_over:
+			reader.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+			detail.autowrap_mode = TextServer.AUTOWRAP_OFF
 		layer.add_child(reader)
 		reader.position = Vector2(x * Book.PX, top)
 		var room := maxi(1, Book.lines_in(detail, foot * Book.PX - top + 3.0))
@@ -1245,7 +1251,9 @@ func _post() -> void:
 	elif post.taken >= GameState.posting.today():
 		box_line = Text.t("You've taken today's post. The box fills again in the morning.")
 	_art.stamp(content, "journal/post_box", mark["box"], 1 if waiting > 0 else 0)
-	BookSheet.write(content, box_line, [mark["said"][0], mark["said"][1], LEFT_ENDS - mark["said"][0], 0], _sizes([20, 18, 17, 16]), UiStyle.INK, false, "left", 5 if _large else 4)
+	# Clear of the box's flag.
+	var said_at: float = mark["said"][0] + 4.0
+	BookSheet.write(content, box_line, [said_at, mark["said"][1], LEFT_ENDS - said_at, 0], _sizes([20, 18, 17, 16]), UiStyle.INK, false, "left", 5 if _large else 4)
 	var all: Array[Dictionary] = [_head(Text.t("In your satchel"))]
 	for id: String in post.bag:
 		if not Post.piece(id).is_empty():
@@ -1316,7 +1324,7 @@ func _piece() -> void:
 		Layout.clear(under)
 		var small: int = mini(size, _sizes([18])[0])
 		var y := BookSheet.write(under, String(entry["addressed"]), [x, top, wide, 0], _sizes([24, 22, 20]) if not _large else [27, 24], UiStyle.INK, true, "left", 2)
-		y = BookSheet.write(under, "%s  (%s)" % [Text.t("%s - %s") % [title, where] if where != "" else title, Post.tags(entry)[1 if delivered else 0].to_lower()], [x, y, wide, 0], [small], UiStyle.FADED)
+		y = BookSheet.write(under, "%s (%s)" % [Text.t("%s - %s") % [title, where] if where != "" else title, Post.tags(entry)[1 if delivered else 0].to_lower()], [x, y, wide, 0], [small], UiStyle.FADED)
 		if delivered:
 			y = BookSheet.write(under, Text.t("As it was handed over:"), [x, y + 2, wide, 0], [small], UiStyle.LAMP, true)
 			for said: String in entry["said"]:
@@ -1438,9 +1446,12 @@ func _place() -> void:
 		var entry := Post.piece(ids[ids.size() - 1 - shown])
 		var title := String(Post.thread(Post.thread_of(String(entry["id"]))).get("title", ""))
 		var line := Text.t("%s - %s") % [entry["addressed"], title]
-		if Book.wide(line, px - 2) > wide * Book.PX:
+		# A long one takes two lines while the page has them, else it goes
+		# without its thread.
+		var long := Book.wide(line, px - 2) > wide * Book.PX
+		if long and y + lead * 3.0 > 210.0:
 			line = entry["addressed"]
-		y = BookSheet.write(leaf_page, line, [x, y, wide, 0], [px, px - 1, px - 2], UiStyle.FADED)
+		y = BookSheet.write(leaf_page, line, [x, y, wide, 0], [px, px - 1, px - 2], UiStyle.FADED, false, "left", 2 if long else 1)
 		shown += 1
 	if ids.size() > shown:
 		BookSheet.write(leaf_page, Text.t("and %d more") % (ids.size() - shown), [x, y, wide, 0], [px], UiStyle.FADED)

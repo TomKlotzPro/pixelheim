@@ -286,7 +286,7 @@ func _flying() -> void:
 func _order() -> void:
 	if not _large:
 		var mark: Dictionary = _art.marks["order"]
-		var said := BookSheet.wrapped(Text.t("By order of the Pixelheim Post, for letters carried through goblins, weather and worse:"), mark["words"][2] * Book.PX, 18)
+		var said := BookSheet.wrapped(Text.t("By order of the Pixelheim Post, for letters carried through goblins, weather and worse:"), (mark["words"][2] - 3.0) * Book.PX, 18)
 		var order := _sheet("order")
 		_art.stretch(order, "shared/slip", Vector2(mark["box"][0], mark["box"][1]), mark["box"][2] + 3, 15 + said.size() * mark["line"])
 		BookSheet.say(order, "\n".join(said), Vector2(mark["words"][0], mark["words"][1] + 4), 18, UiStyle.INK, false, "left", mark["line"])
