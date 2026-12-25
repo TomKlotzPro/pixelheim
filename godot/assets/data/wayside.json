@@ -20,7 +20,7 @@
     {
       "id": "pip_frog",
       "npc": "kid_pip",
-      "prop": {"art": "frog"},
+      "prop": {"animal": "frog"},
       "news": true,
       "at": [["overworld", 32, 34, 33, 34], ["overworld", 28, 34, 29, 34]],
       "lines": [

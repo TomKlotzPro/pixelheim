@@ -15,10 +15,6 @@ extends Node
 
 ## Each kind's pace, in pixels a second: a cell in two to three seconds.
 const SPEED := {"hen": 7.0, "chick": 6.0, "sheep": 6.0, "pig": 6.0, "cow": 5.0, "bull": 5.0}
-## Every kind drawn at two thirds of the pack's size, so an art pixel is two
-## screen pixels at the play zoom for all of them (at half, three of them
-## came out at one and a half: outlines a pixel, then two).
-const SCALE := 2.0 / 3.0
 ## Seconds standing between two steps.
 const STAND := Vector2(2.0, 7.0)
 ## Where in its cell an animal's feet stand.
@@ -43,19 +39,14 @@ func _init(plan: Array[Dictionary], actors: Node2D) -> void:
 	add_to_group("decor")
 	for index in plan.size():
 		var entry := plan[index]
-		var sprite := AnimatedSprite2D.new()
-		sprite.sprite_frames = FarmAnimals.frames(entry["sheet"])
-		sprite.animation = "walk"
-		var size := sprite.sprite_frames.get_frame_texture("walk", 0).get_size()
-		sprite.centered = false
-		sprite.offset = Vector2(-size.x / 2.0, -size.y)
-		sprite.scale = Vector2.ONE * SCALE
+		var dice := RandomNumberGenerator.new()
+		dice.seed = hash([index, entry["cell"]])
+		var sprite := FarmAnimals.stand(entry["sheet"], "right" if dice.randi() % 2 == 0 else "left")
+		# No two peck or chew in time.
+		sprite.speed_scale = dice.randf_range(0.8, 1.2)
 		sprite.position = foot(entry["cell"])
 		sprite.add_to_group("decor")
 		actors.add_child(sprite)
-		var dice := RandomNumberGenerator.new()
-		dice.seed = hash([index, entry["cell"]])
-		sprite.flip_h = dice.randi() % 2 == 0
 		# Moved by hand, never pushed: it holds rather than walk into anyone.
 		var body := AnimatableBody2D.new()
 		body.sync_to_physics = false
@@ -82,13 +73,7 @@ func sleep(night: bool) -> void:
 	asleep = night
 	for animal in animals:
 		var sprite: AnimatedSprite2D = animal["sprite"]
-		if night:
-			sprite.play("sleep")
-		elif animal.has("goal"):
-			sprite.play("walk")
-		else:
-			sprite.animation = "walk"
-			sprite.stop()
+		_pose(sprite, "sleep" if night else ("walk" if animal.has("goal") else "idle"))
 		if animal["resting"]:
 			sprite.pause()
 
@@ -116,7 +101,7 @@ func _process(delta: float) -> void:
 			animal["resting"] = resting
 			if resting:
 				sprite.pause()
-			elif asleep or animal.has("goal"):
+			else:
 				sprite.play()
 		if not resting and (not asleep or animal.has("shooed")):
 			_live(animal, delta)
@@ -130,7 +115,7 @@ func shoo(hero: Vector2i, cell: Vector2i) -> void:
 		if animal.has("goal"):
 			if animal["goal"] == cell or animal["cell"] == cell:
 				animal["shooed"] = true
-				(animal["sprite"] as AnimatedSprite2D).play("walk")
+				_pose(animal["sprite"], "walk")
 			continue
 		if animal["cell"] != cell:
 			continue
@@ -163,17 +148,14 @@ func _live(animal: Dictionary, delta: float) -> void:
 			animal.erase("goal")
 			animal.erase("shooed")
 			animal["wait"] = (animal["dice"] as RandomNumberGenerator).randf_range(STAND.x, STAND.y)
-			if asleep:
-				sprite.play("sleep")
-			else:
-				sprite.stop()
+			_pose(sprite, "sleep" if asleep else "idle")
 		return
 	animal["wait"] -= delta
 	if animal["wait"] > 0.0:
 		return
 	var cell: Vector2i = animal["cell"]
 	var next := FarmAnimals.step(animal["area"], cell, _taken, animal["dice"])
-	if next == cell or body.test_move(body.global_transform, Vector2(next - cell) * MapView.TILE):
+	if next == cell or FarmAnimals.elbowed(animal["kind"], next, _taken, cell) or body.test_move(body.global_transform, Vector2(next - cell) * MapView.TILE):
 		animal["wait"] = STAND.x
 		return
 	_set_off(animal, next)
@@ -185,7 +167,10 @@ func _set_off(animal: Dictionary, next: Vector2i) -> void:
 	var cell: Vector2i = animal["cell"]
 	_taken[next] = true
 	animal["goal"] = next
-	# The pack draws them facing left.
-	if next.x != cell.x:
-		sprite.flip_h = next.x > cell.x
-	sprite.play("walk")
+	_pose(sprite, "walk", Gait.dir_of(next - cell))
+
+
+## `sprite` doing `action`, turned `dir`, or still turned as it is.
+static func _pose(sprite: AnimatedSprite2D, action: String, dir := "") -> void:
+	var now := String(sprite.animation)
+	sprite.play("%s_%s" % [action, FigureArt.side(sprite, dir) if dir != "" else now.substr(now.find("_") + 1)])

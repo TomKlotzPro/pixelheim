@@ -2257,11 +2257,9 @@
       {
         "kind": "actor",
         "name": "cat",
-        "sheet": "beasts/Orange-Cat-32x32.png",
-        "family": "beast",
+        "villager": "cat",
         "anim": "idle",
         "dir": "left",
-        "scale": 0.6666666666666666,
         "cell": [36.4, 6.4]
       },
       {"kind": "fade", "to": "clear", "seconds": 1.2},

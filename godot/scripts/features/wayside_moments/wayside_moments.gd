@@ -27,19 +27,7 @@ const SEED := 625
 const CHANCE := 60
 ## The map's meta holding the moment whose prop stands on it.
 const META := "wayside"
-## The frog Pip follows, in HamletArt's inks (Shade drew no frog): sat up,
-## its eyes on top, its feet on the bottom row.
-const FROG := [
-	"..oo.oo..",
-	".oyFoFyo.",
-	"oFFFFFFFo",
-	"ofFvvvFfo",
-	".offFffo.",
-	"oo.o.o.oo",
-]
-
 static var _doc := {}
-static var _frog: Texture2D
 
 
 static func _data() -> Dictionary:
@@ -141,7 +129,7 @@ static func prop_cells(moment: Dictionary) -> Array[Vector2i]:
 		return out
 	var prop: Dictionary = moment["prop"]
 	var art := String(prop.get("art", ""))
-	var wide := HamletArt.cells_wide(art) if art != "" and art != "frog" else 1
+	var wide := HamletArt.cells_wide(art) if art != "" else 1
 	var cell: Vector2i = moment["prop_cell"]
 	for x in wide:
 		out.append(cell + Vector2i(x, 0))
@@ -165,19 +153,7 @@ static func spots_on(map_id: String) -> Array[Vector2i]:
 ## Whether the prop blocks its cells: the frog doesn't, the hero may step
 ## over it.
 static func blocks(moment: Dictionary) -> bool:
-	return moment.has("prop") and (moment["prop"] as Dictionary).get("art", "") != "frog"
-
-
-static func frog() -> Texture2D:
-	if _frog == null:
-		var image := Image.create(String(FROG[0]).length(), FROG.size(), false, Image.FORMAT_RGBA8)
-		for y in FROG.size():
-			var row := String(FROG[y])
-			for x in row.length():
-				if row[x] != ".":
-					image.set_pixel(x, y, HamletArt.INKS[row[x]])
-		_frog = ImageTexture.create_from_image(image)
-	return _frog
+	return moment.has("prop") and (moment["prop"] as Dictionary).get("animal", "") != "frog"
 
 
 # --- The layer: what stands beside the moment's someone -----------------------
@@ -206,23 +182,13 @@ func build(view: MapView, slices: Slicer) -> void:
 		var someone: Vector2i = moment["cell"]
 		if prop.has("animal"):
 			# Stood as the town's herd is (Herd), facing its someone.
-			var animal := AnimatedSprite2D.new()
-			animal.sprite_frames = FarmAnimals.frames(String(prop["animal"]))
-			animal.animation = "walk"
-			var size := animal.sprite_frames.get_frame_texture("walk", 0).get_size()
-			animal.centered = false
-			animal.offset = Vector2(-size.x / 2.0, -size.y)
-			animal.scale = Vector2.ONE * Herd.SCALE
-			animal.flip_h = someone.x > cell.x
-			stand_on(view, animal, cell, Herd.FOOT)
+			stand_on(view, FarmAnimals.stand(String(prop["animal"]), "right" if someone.x > cell.x else "left"), cell, Herd.FOOT)
 		else:
+			# A piece stands on its cells' foot.
 			var still := Sprite2D.new()
-			still.texture = frog() if prop["art"] == "frog" else HamletArt.texture(String(prop["art"]))
+			still.texture = HamletArt.texture(String(prop["art"]))
 			still.centered = false
-			var size := still.texture.get_size()
-			# A piece stands on its cells' foot; the frog sits in the middle of its cell.
-			var left := floorf((TILE - size.x) / 2.0) if prop["art"] == "frog" else 0.0
-			stand_on(view, still, cell, Vector2(left, TILE - size.y - (3.0 if prop["art"] == "frog" else 0.0)))
+			stand_on(view, still, cell, Vector2(0, TILE - still.texture.get_size().y))
 		if blocks(moment):
 			for each: Vector2i in prop_cells(moment):
 				block(view, each))

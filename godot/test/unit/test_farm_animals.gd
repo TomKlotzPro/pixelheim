@@ -102,14 +102,14 @@ func test_a_step_stays_in_the_patch_off_the_others() -> void:
 ## Two hens sharing a row of three cells through Herd's day: they live on
 ## the screen and rest off it, fall asleep mid-step and walk on after, and
 ## never stand on or head for the same cell (Herd._taken). In a viewport of
-## their own, with frames of their own (no pack needed).
+## their own.
 func test_the_herd_rests_sleeps_and_keeps_its_cells() -> void:
 	var screen := _screen()
 	var actors: Node2D = screen.get_child(0)
 	var row: Array[Vector2i] = [Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2)]
 	var plan: Array[Dictionary] = [
-		{"sheet": "test_hen", "kind": "hen", "cell": row[0], "area": row},
-		{"sheet": "test_hen", "kind": "hen", "cell": row[2], "area": row},
+		{"sheet": "hen_white", "kind": "hen", "cell": row[0], "area": row},
+		{"sheet": "hen_white", "kind": "hen", "cell": row[2], "area": row},
 	]
 	var herd := Herd.new(plan, actors)
 	herd.set_process(false)
@@ -126,10 +126,9 @@ func test_the_herd_rests_sleeps_and_keeps_its_cells() -> void:
 			break
 	assert_false(walker.is_empty(), "a hen sets off")
 	if walker.is_empty():
-		FarmAnimals._frames.erase("test_hen")
 		return
 	var sprite: AnimatedSprite2D = walker["sprite"]
-	assert_true(sprite.is_playing() and sprite.animation == "walk", "walking, it plays its walk")
+	assert_true(sprite.is_playing() and sprite.animation.begins_with("walk_"), "walking, it plays its walk")
 	# Off the screen they rest: nothing moves or plays.
 	screen.canvas_transform = Transform2D(0.0, Vector2(-4000, 0))
 	var at := sprite.position
@@ -146,7 +145,7 @@ func test_the_herd_rests_sleeps_and_keeps_its_cells() -> void:
 	for animal: Dictionary in herd.animals:
 		var hen: AnimatedSprite2D = animal["sprite"]
 		assert_false(animal["resting"], "back on the screen they wake from their rest")
-		assert_true(hen.is_playing() and hen.animation == "sleep", "and sleep where they stand")
+		assert_true(hen.is_playing() and hen.animation.begins_with("sleep_"), "and sleep where they stand")
 	for i in 20:
 		herd._process(0.1)
 	assert_eq(sprite.position, at, "asleep, it doesn't move")
@@ -154,7 +153,7 @@ func test_the_herd_rests_sleeps_and_keeps_its_cells() -> void:
 	# Day: it plays its walk again and finishes the step it began.
 	var goal: Vector2i = walker["goal"]
 	herd.sleep(false)
-	assert_true(sprite.is_playing() and sprite.animation == "walk", "awake, it walks on")
+	assert_true(sprite.is_playing() and sprite.animation.begins_with("walk_"), "awake, it walks on")
 	for i in 100:
 		herd._process(0.1)
 		_assert_cells_kept(herd)
@@ -162,7 +161,6 @@ func test_the_herd_rests_sleeps_and_keeps_its_cells() -> void:
 			break
 	assert_eq(walker["cell"], goal, "it ends the step it began")
 	assert_eq(sprite.position, Herd.foot(goal), "standing in its new cell")
-	FarmAnimals._frames.erase("test_hen")
 
 
 ## Each hen's cell and the one it heads for are its own, and held (_taken).
@@ -183,7 +181,7 @@ func test_the_hero_bumps_into_them_and_they_step_aside() -> void:
 	var screen := _screen()
 	var actors: Node2D = screen.get_child(0)
 	var row: Array[Vector2i] = [Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2)]
-	var plan: Array[Dictionary] = [{"sheet": "test_hen", "kind": "hen", "cell": row[1], "area": row}]
+	var plan: Array[Dictionary] = [{"sheet": "hen_white", "kind": "hen", "cell": row[1], "area": row}]
 	var herd := Herd.new(plan, actors)
 	herd.set_process(false)
 	actors.add_child(herd)
@@ -219,23 +217,28 @@ func test_the_hero_bumps_into_them_and_they_step_aside() -> void:
 	assert_eq(hen["cell"], free, "facing her, he sends her to the free cell")
 	assert_eq(hen["body"].position, Herd.foot(free), "her body with her")
 	var sprite: AnimatedSprite2D = hen["sprite"]
-	assert_true(sprite.is_playing() and sprite.animation == "sleep", "where she lies down again")
+	assert_true(sprite.is_playing() and sprite.animation.begins_with("sleep_"), "where she lies down again")
 	_assert_cells_kept(herd)
-	FarmAnimals._frames.erase("test_hen")
 
 
-## A viewport of its own with an actors layer (its first child), and blank
-## frames for the hens (no pack needed).
+## A viewport of its own with an actors layer (its first child).
 func _screen() -> SubViewport:
-	var blank := ImageTexture.create_from_image(Image.create(16, 16, false, Image.FORMAT_RGBA8))
-	var frames := SpriteFrames.new()
-	for anim: String in FarmAnimals.FPS:
-		frames.add_animation(anim)
-		for n in 4:
-			frames.add_frame(anim, blank)
-	FarmAnimals._frames["test_hen"] = frames
 	var screen := SubViewport.new()
 	screen.size = Vector2i(320, 180)
 	add_child_autofree(screen)
 	screen.add_child(Node2D.new())
 	return screen
+
+
+## A sheep, a pig, a cow are drawn two cells long: side by side in a row they
+## were one animal with two heads.
+func test_the_long_ones_keep_elbow_room() -> void:
+	assert_true(FarmAnimals.elbowed("cow", Vector2i(4, 2), {Vector2i(5, 2): true}))
+	assert_false(FarmAnimals.elbowed("cow", Vector2i(4, 2), {Vector2i(5, 2): true}, Vector2i(5, 2)), "its own cell, left behind")
+	assert_false(FarmAnimals.elbowed("cow", Vector2i(4, 2), {Vector2i(4, 3): true}), "one in the row before it")
+	assert_false(FarmAnimals.elbowed("hen", Vector2i(4, 2), {Vector2i(5, 2): true}), "a hen is a cell wide")
+	var plan: Array[Dictionary] = _herd(Town.MAX_TIER)["plan"]
+	for animal in plan:
+		for mate in plan:
+			if mate != animal:
+				assert_false(FarmAnimals.elbowed(animal["kind"], animal["cell"], {mate["cell"]: true}), "%s at %s clear of %s" % [animal["kind"], animal["cell"], mate["cell"]])

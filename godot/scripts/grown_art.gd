@@ -70,7 +70,7 @@ const PATTERNS := {
 ## where their fight's own (Enemy.growth, the size their look was drawn at)
 ## would stand them no taller than a common foe of ours.
 const KINS := {
-	"wolf": {"sheet": "beasts/Gray-Wolf-32x32.png", "family": "beast"},
+	"wolf": {"sheet": "beasts/Gray-Wolf-32x32.png", "family": "beast", "size": 3},
 	"skeleton": {"sheet": "mini/Skeleton-Soldier.png", "family": "mini", "size": 3},
 	"boneknight": {"sheet": "mini/Skeleton-Soldier.png", "family": "mini", "size": 3},
 	"wyvern": {"sheet": "mini/YellowDragon.png", "family": "mini", "frame": 32, "size": 3},
