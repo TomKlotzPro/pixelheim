@@ -535,6 +535,61 @@ def rail() -> None:
     piece(img, "rail", (0, 2, 0, 2), (4, 4, 4, 4))
 
 
+def over_the_world() -> None:
+    """What the game says over the world as it is played: on a strip torn off
+    the book, both its ends rough; its first word on a red ribbon; a key on
+    the letter's own cap; a level or a sum on a small tag."""
+    w, h, rnd = 60, 19, random.Random(12)
+    img = sheet(w, h)
+    body = block(img.size, 0, 0, w - 1, h - 1)
+    for side in (0, 1):
+        deep = 1
+        for y in range(h):
+            deep = max(0, min(3, deep + rnd.choice((-1, 0, 1))))
+            for x in range(deep):
+                body.putpixel((w - 1 - x if side else x, y), 0)
+    put(img, body, CARD[1])
+    put(img, AND(body, block(img.size, 0, h - 4, w, h - 1)), CARD[2])
+    put(img, AND(ring(body, 1), block(img.size, 0, 1, w, 1)), CARD[0])
+    put(img, ring(body), WOOD)
+    # The tear shows the paper's white, inside its line.
+    torn = SUB(ring(body, 1), block(img.size, 4, 0, w - 5, h))
+    put(img, torn, hx("fffdf6"))
+    out = sheet(w + 1, h + 1)
+    under = none(*out.size)
+    under.paste(body, (1, 1))
+    put(out, under, DUSKY)
+    out.alpha_composite(img)
+    piece(out, "strip", (6, 4, 7, 6), (12, 4, 12, 8), (0, 0, 1, 1))
+    w, h = 40, 19
+    img = sheet(w + 1, h + 1)
+    body = poly((w + 1, h + 1), [(0, 0), (w - 1, 0), (w - 6, h // 2), (w - 1, h - 1), (0, h - 1)])
+    put(img, shift(body, 1, 1), DUSKY)
+    put(img, body, RED[1])
+    put(img, AND(body, block(img.size, 0, h - 4, w, h - 2)), hx("96301a"))
+    put(img, AND(ring(body, 1), block(img.size, 0, 1, w, 1)), RED[0])
+    for y in (3, h - 5):
+        dots(img, line(3, y, w - 9, y), hx("f0a184"), 2, 2)
+    put(img, ring(body), RED[3])
+    piece(img, "ribbon", (7, 5, 12, 6), (14, 4, 24, 8), (2, 0, 1, 1))
+    img = sheet(12, 12)
+    body = block(img.size, 0, 0, 10, 10, "step")
+    put(img, shift(body, 1, 1), DUSKY)
+    put(img, body, CARD[1])
+    put(img, AND(ring(body, 1), block(img.size, 1, 1, 9, 1)), CARD[0])
+    put(img, AND(body, block(img.size, 1, 8, 9, 9)), hx("cdb283"))
+    put(img, ring(body), INK)
+    piece(img, "cap", (3, 3, 4, 5), (4, 2, 4, 6), (0, 0, 1, 1))
+    w, h = 22, 14
+    img = sheet(w + 1, h + 1)
+    body = poly((w + 1, h + 1), [(3, 0), (w - 1, 0), (w - 1, h - 1), (3, h - 1), (0, h - 4), (0, 3)])
+    put(img, shift(body, 1, 1), DUSKY)
+    put(img, body, CARD[1])
+    put(img, AND(body, block(img.size, 0, h - 3, w, h - 1)), CARD[2])
+    put(img, ring(body), WOOD)
+    piece(img, "tag", (5, 4, 4, 5), (8, 1, 6, 3), (0, 0, 1, 1))
+
+
 def slip() -> None:
     """What the mouse is told: a slip of card."""
     img = sheet(12, 12)
@@ -631,7 +686,7 @@ def main() -> None:
     global OUT
     if len(sys.argv) > 1:
         OUT = sys.argv[1]
-    for part in (paper, big_sheet, corners, note, cards, chosen, buttons, tabs, slots, toss, tube, rail, slip, table):
+    for part in (paper, big_sheet, corners, note, cards, chosen, buttons, tabs, slots, toss, tube, rail, slip, over_the_world, table):
         part()
     with open(os.path.join(OUT, "desk.json"), "w", encoding="utf-8") as file:
         file.write("{\n\t\"pieces\": {\n%s\n\t}\n}\n" % ",\n".join("\t\t%s: %s" % (json.dumps(name), json.dumps(PIECES[name])) for name in sorted(PIECES)))

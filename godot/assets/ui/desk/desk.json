@@ -7,6 +7,7 @@
 		"button_disabled": {"margins": [16, 14, 16, 16], "content": [16, 10, 16, 12], "expand": [0, 0, 0, 0]},
 		"button_hover": {"margins": [16, 14, 16, 16], "content": [16, 10, 16, 12], "expand": [0, 0, 0, 0]},
 		"button_pressed": {"margins": [16, 14, 16, 16], "content": [16, 11, 16, 11], "expand": [0, 0, 0, 0]},
+		"cap": {"margins": [6, 6, 8, 10], "content": [4, 2, 4, 6], "expand": [0, 0, 2, 2]},
 		"card": {"margins": [8, 8, 10, 10], "content": [6, 6, 6, 6], "expand": [0, 0, 2, 2]},
 		"card_chosen": {"margins": [12, 10, 12, 10], "content": [6, 6, 6, 6], "expand": [0, 0, 0, 0]},
 		"card_empty": {"margins": [6, 6, 6, 6], "content": [6, 6, 6, 6], "expand": [0, 0, 0, 0]},
@@ -14,6 +15,7 @@
 		"note_edge": {"margins": [18, 18, 18, 22], "content": [20, 20, 20, 20], "expand": [0, 0, 0, 0]},
 		"note_under": {"margins": [16, 16, 16, 20], "content": [20, 20, 20, 20], "expand": [0, 0, 10, 10]},
 		"rail": {"margins": [0, 4, 0, 4], "content": [4, 4, 4, 4], "expand": [0, 0, 0, 0]},
+		"ribbon": {"margins": [14, 10, 24, 12], "content": [14, 4, 24, 8], "expand": [4, 0, 2, 2]},
 		"ring": {"margins": [12, 10, 12, 10], "content": [6, 6, 6, 6], "expand": [4, 4, 4, 0]},
 		"row": {"margins": [4, 2, 4, 4], "content": [6, 6, 6, 6], "expand": [0, 0, 0, 0]},
 		"sheet_edge": {"margins": [32, 32, 32, 32], "content": [22, 22, 22, 22], "expand": [0, 0, 0, 0]},
@@ -24,8 +26,10 @@
 		"slot_focus": {"margins": [16, 16, 18, 18], "content": [12, 12, 12, 12], "expand": [0, 0, 2, 2]},
 		"slot_ready": {"margins": [16, 16, 18, 18], "content": [12, 12, 12, 12], "expand": [0, 0, 2, 2]},
 		"slot_spent": {"margins": [16, 16, 16, 16], "content": [12, 12, 12, 12], "expand": [0, 0, 0, 0]},
+		"strip": {"margins": [12, 8, 14, 12], "content": [12, 4, 12, 8], "expand": [0, 0, 2, 2]},
 		"tab": {"margins": [12, 14, 12, 8], "content": [13, 8, 13, 6], "expand": [0, 0, 0, 0]},
 		"tab_selected": {"margins": [14, 14, 14, 8], "content": [13, 8, 13, 6], "expand": [0, 6, 0, 0]},
+		"tag": {"margins": [10, 8, 8, 10], "content": [8, 1, 6, 3], "expand": [0, 0, 2, 2]},
 		"tooltip": {"margins": [6, 6, 8, 8], "content": [8, 4, 8, 6], "expand": [0, 0, 2, 2]}
 	}
 }
