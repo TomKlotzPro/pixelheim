@@ -439,7 +439,7 @@ func apply(state: Dictionary) -> void:
 	settlement = SettlementState.from_dict(state)
 	progression = ProgressionState.from_dict(state)
 	world = WorldState.from_dict(state)
-	post = PostState.from_dict(state.get("post", {}))
+	post = progression.post
 	play_seconds = float(state.get("playSeconds", 0))
 	# A save made in the second of a fall (a quit or a crash before the inn:
 	# PIX-504) holds a hero at 0 HP: they wake as that fall would have woken

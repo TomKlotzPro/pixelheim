@@ -242,7 +242,7 @@
       ]
     },
     "leather_armor": {
-      "name": "Leather Armor",
+      "name": "Leather Armour",
       "category": "apparel",
       "sprite": "armor",
       "weight": 10,
@@ -252,7 +252,7 @@
       "slot": "body"
     },
     "iron_armor": {
-      "name": "Iron Armor",
+      "name": "Iron Armour",
       "category": "apparel",
       "sprite": "armor",
       "weight": 22,
@@ -272,7 +272,7 @@
       "slot": "body"
     },
     "runic_armor": {
-      "name": "Runic Armor",
+      "name": "Runic Armour",
       "category": "apparel",
       "sprite": "armor",
       "weight": 18,
@@ -282,7 +282,7 @@
       "slot": "body"
     },
     "traveler_cloak": {
-      "name": "Traveler's Cloak",
+      "name": "Traveller's Cloak",
       "category": "apparel",
       "sprite": "cloak",
       "weight": 3,
@@ -324,7 +324,7 @@
       "sprite": "shield",
       "weight": 12,
       "value": 110,
-      "description": "The best offense's roommate.",
+      "description": "The best offence's roommate.",
       "armor": 3,
       "slot": "offhand",
       "tint": [
@@ -2488,12 +2488,23 @@
       "armor": 4,
       "slot": "head",
       "quirk": "steadfast"
+    },
+    "rolfs_nightcap": {
+      "name": "Rolf's Nightcap",
+      "category": "apparel",
+      "sprite": "hood",
+      "weight": 1,
+      "value": 230,
+      "description": "Greyhold's dawn watch, never late because never up. It sleeps right through the first blow.",
+      "armor": 4,
+      "slot": "head",
+      "quirk": "first_block"
     }
   },
   "roles": {
     "warrior": {
       "name": "Warrior",
-      "description": "Frontline bruiser. High health and defense, hits hard with steel.",
+      "description": "Frontline bruiser. High health and defence, hits hard with steel.",
       "pitch": "Steel and stubbornness",
       "baseStats": {
         "maxHp": 42,
@@ -2673,8 +2684,8 @@
     },
     "paladin": {
       "name": "Paladin",
-      "description": "Armored faith. Takes the hits, returns them blessed, mends the rest.",
-      "pitch": "Armor outside, faith inside",
+      "description": "Armoured faith. Takes the hits, returns them blessed, mends the rest.",
+      "pitch": "Armour outside, faith inside",
       "baseStats": {
         "maxHp": 44,
         "maxMp": 14,

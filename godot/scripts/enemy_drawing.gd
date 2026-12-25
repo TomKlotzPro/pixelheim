@@ -85,6 +85,8 @@ var _ailing: Array[String] = []
 var mark: Sprite2D
 ## The fright's cue over the head: the cold burst and a drop of sweat.
 var fright_mark: Node2D
+## The watch bell over the head of one it calls (called).
+var bell_mark: Sprite2D
 ## A trick's mark on its head (PIX-644: a loud one's flexing arm, its
 ## trick's to show and take back; head_foot): the tag waits under it as well.
 var trick_mark: AnimatedSprite2D
@@ -229,7 +231,7 @@ func _marked() -> bool:
 ## Where its "!" (or the fright's) is drawn in the world while it shows, or
 ## no rect: a blow's number comes up beside it (Foes, WorldFx.step_aside).
 func mark_rect() -> Rect2:
-	for burst: Sprite2D in [mark, fright_mark.get_child(0) if fright_mark != null else null]:
+	for burst: Sprite2D in [mark, fright_mark.get_child(0) if fright_mark != null else null, bell_mark]:
 		if burst != null and burst.is_visible_in_tree() and burst.get_parent().modulate.a * burst.modulate.a * burst.self_modulate.a > 0.0:
 			return Rect2(burst.global_position, burst.texture.get_size())
 	if is_instance_valid(trick_mark) and trick_mark.is_visible_in_tree() and trick_mark.self_modulate.a > 0.0:
@@ -682,6 +684,8 @@ func head_foot() -> float:
 func turned() -> void:
 	if mark != null and mark.visible:
 		_place_mark(mark)
+	if bell_mark != null and bell_mark.visible:
+		_place_mark(bell_mark)
 	if fright_mark != null and fright_mark.visible:
 		_place_fright()
 
@@ -749,12 +753,33 @@ func hide_marks() -> void:
 	if mark != null:
 		mark.visible = false
 	hide_fright()
+	called(0.0)
+
+
+## A watch bell over its head, `strength` strong: 1 while it answers one,
+## faint while the hero stands by one it would answer, 0 for none.
+func called(strength: float) -> void:
+	# Its "!" is worth more than what a bell might do.
+	if strength < 1.0 and mark != null and mark.visible:
+		strength = 0.0
+	if bell_mark == null:
+		if strength <= 0.0:
+			return
+		bell_mark = alert_mark("danger")
+		bell_mark.texture = WatchBells.mark()
+		foe.add_child(bell_mark)
+	bell_mark.visible = strength > 0.0
+	bell_mark.modulate.a = strength
+	if strength >= 1.0 and mark != null:
+		mark.visible = false
+	if bell_mark.visible:
+		_place_mark(bell_mark)
 
 
 ## A sleeper's "Z" over it (`on`), or gone as it gets up (PIX-252).
 func sleep(on: bool) -> void:
 	if on and _sleep_mark == null:
-		_sleep_mark = _sleep_cue()
+		_sleep_mark = sleep_cue(Vector2(3.0, bar_at - 2.0))
 		foe.add_child(_sleep_mark)
 	elif not on and _sleep_mark != null:
 		_sleep_mark.queue_free()
@@ -762,17 +787,16 @@ func sleep(on: bool) -> void:
 
 
 ## A sleeper's "Z" (a capital: the small one read as a 2): the UI's type at
-## CameraRig.LABEL_SCALE, as the level tag, beside its head, drifting up and
+## CameraRig.LABEL_SCALE, as the level tag, beside its head (`rest`), drifting up and
 ## fading a whole art pixel at a time, then again - each sleeper on its own
 ## breath, not in step with its pack; still with Reduce motion. Lit at night.
-func _sleep_cue() -> Label:
+static func sleep_cue(rest: Vector2) -> Label:
 	var cue := UiStyle.strong("Z", 16, UiStyle.CREAM)
 	cue.add_theme_color_override("font_outline_color", UiStyle.NIGHT)
 	cue.add_theme_constant_override("outline_size", 4)
 	cue.scale = Vector2.ONE * CameraRig.LABEL_SCALE
 	cue.z_index = 10
 	cue.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var rest := Vector2(3.0, bar_at - 2.0)
 	cue.position = rest
 	Lights.unshade(cue)
 	if not GameState.settings.reduce_motion:
@@ -791,6 +815,7 @@ func _sleep_cue() -> Label:
 ## body (dissolve).
 func lie_down() -> void:
 	hide_fright()
+	called(0.0)
 	hide_health()
 	if not foe.boss_like:
 		shadow.visible = false

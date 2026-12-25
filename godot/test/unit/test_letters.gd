@@ -231,10 +231,10 @@ func test_a_letter_leads_to_its_recipient() -> void:
 
 # ---- The quest's shape -------------------------------------------------------------
 
-func test_the_main_quest_is_v2s_eight_chapters() -> void:
+func test_the_main_quest_is_v2s_eight_chapters_and_the_last() -> void:
 	assert_eq(MainQuest.chapters().map(func(chapter: Dictionary) -> String: return chapter["title"]), [
 		"Out of the Ashes", "The Letter to Saltmere", "The Letter to Blackiron", "The Letter to Greyhold",
-		"The Letter to the Frostgate", "The Fifth Letter", "The Night of Bells", "Coming Home",
+		"The Letter to the Frostgate", "The Fifth Letter", "The Night of Bells", "Coming Home", "The First Lamp",
 	])
 	for index in range(1, 5):
 		assert_eq(MainQuest.chapters()[index]["steps"][0]["when"]["kind"], "delivered", "a chapter of the Reach opens on its letter")
@@ -248,7 +248,7 @@ func test_the_main_quest_is_v2s_eight_chapters() -> void:
 		"Run home: the dragon is awake", "Light the five lanterns on the square",
 		"Drive off the embers", "Hold the square until dawn",
 	])
-	# Home (step 10): Morvax's choice, the story's last word.
+	# Home (step 10): Morvax's choice, the last word before the credits.
 	assert_eq(MainQuest.chapters()[7]["steps"].map(func(step: Dictionary) -> String: return step["text"]), [
 		"Morvax's choice: does Pixelheim want him back?",
 	])
@@ -263,7 +263,7 @@ func test_the_relic_steps_are_required_and_in_the_storys_order() -> void:
 	var order: Array[String] = []
 	for step: Dictionary in MainQuest.steps():
 		var when: Dictionary = step["when"]
-		if when["kind"] == "hunted":
+		if when["kind"] == "hunted" and when["named"] != Depths.boss(Vault.DUNGEON):
 			assert_false(step.get("optional", false), "%s is required" % step["id"])
 			order.append(String(when["named"]))
 	assert_eq(order, ["tidecaller", "seam_warden", "hollow_captain", "rimefang"], "Saltmere, Blackiron, Greyhold, the Frostgate")

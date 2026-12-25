@@ -7,7 +7,8 @@ class_name MainQuest
 ## relic for each of the four, then the fifth letter up the mountain road
 ## (step 8), the Night of Bells (step 9: its beats, `bells` steps met while
 ## the night runs past them or once it's over) and home (step 10: Morvax's
-## choice, a `chosen` step met once an ending is in the story ledger). A
+## choice, a `chosen` step met once an ending is in the story ledger); then,
+## after the credits, a short last chapter: the first lamp (FirstLamp). A
 ## step the story hasn't written yet would be `unbuilt`, never met, with
 ## the honest card (`continued`) where it waits.
 ## A step is met by the save's own records (a quest taken or kept, a letter
@@ -37,6 +38,8 @@ static func steps() -> Array[Dictionary]:
 		var chapter: Dictionary = chapters()[index]
 		for step: Dictionary in chapter["steps"]:
 			var entry := step.duplicate()
+			if chapter.has("opens"):
+				entry["opens"] = chapter["opens"]
 			entry["chapter"] = chapter["title"]
 			entry["chapter_number"] = index + 1
 			out.append(entry)
@@ -51,9 +54,10 @@ static func step(step_id: String) -> Dictionary:
 	return {}
 
 
-## Whether the save has met a step: its condition.
+## Whether the save has met a step: its condition, and its chapter's `opens`
+## first (a hero down the Vault before Morvax has his answer still owes it).
 static func is_met(step: Dictionary, progression: ProgressionState, settlement: SettlementState) -> bool:
-	return _holds(step["when"], progression, settlement)
+	return (not step.has("opens") or _holds(step["opens"], progression, settlement)) and _holds(step["when"], progression, settlement)
 
 
 ## Whether a condition written as a step's is met by the save (the Kings'
@@ -103,8 +107,12 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 			return String(progression.quests.get(when["questId"], {}).get("choice", "")) == String(when["option"])
 		"chosen":
 			# Morvax's choice made (PIX-253 step 10): one of his two
-			# endings in the story ledger.
-			return Story.ending_of(progression.story_seen) != ""
+			# endings in the story ledger, or the `ending` named.
+			var ending := Story.ending_of(progression.story_seen)
+			return ending == String(when["ending"]) if when.has("ending") else ending != ""
+		"posted":
+			# Pieces of the Post, every one delivered.
+			return when["pieces"].all(func(id: String) -> bool: return id in progression.post.delivered)
 		"unbuilt":
 			# A step the story hasn't written yet (PIX-253 steps 8 and 9
 			# had home waiting so, until step 10 wrote it): never met.
