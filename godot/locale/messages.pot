@@ -25277,10 +25277,6 @@ msgid "ATK %d"
 msgstr ""
 
 #: scripts/state/skills.gd
-msgid "Armor"
-msgstr ""
-
-#: scripts/state/skills.gd
 msgid "Attack with bows, daggers and DEX skills (Aimed Shot, Backstab)."
 msgstr ""
 
