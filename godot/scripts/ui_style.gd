@@ -387,7 +387,7 @@ class Sheet extends StyleBox:
 		# A cup stood half off it (not off a page beside another's edge).
 		if rect.size.x > 540 and rect.size.y > 300:
 			var cup := UiStyle.desk("cup")
-			var seen := Rect2(rect.end - Vector2(116, 92), cup.get_size()).intersection(rect.grow(-UI_SCALE))
+			var seen := Rect2(rect.end - Vector2(90, 58), cup.get_size()).intersection(rect.grow(-UI_SCALE))
 			cup.draw_rect_region(item, seen, Rect2(Vector2.ZERO, seen.size))
 		UiStyle._piece("note_edge" if note else "sheet_edge").draw(item, rect)
 		if note:

@@ -199,7 +199,7 @@ def paper() -> None:
         wet = math.cos(a - 3.9) + rnd.uniform(-0.3, 0.3)
         for k in (0, 1):
             if wet > (-0.3 if k == 0 else 0.35):
-                cup.putpixel((round(30 + (28 + k) * math.cos(a)), round(29 + (28 + k) * math.sin(a) * 0.97)), hx("d6bc84", 210 if wet > 0.2 else 120))
+                cup.putpixel((round(30 + (28 + k) * math.cos(a)), round(29 + (28 + k) * math.sin(a) * 0.97)), hx("d6bc84", 165 if wet > 0.2 else 100))
     save(cup, "cup")
 
 
@@ -347,19 +347,22 @@ def cards() -> None:
     piece(img, "row", (2, 1, 2, 2), (6, 6, 6, 6))
 
 
-def penned(w: int, h: int, color: tuple, seed: int) -> Image.Image:
-    """A box drawn round a thing by hand: the pen bears down along the head
-    and the foot, lifts once or twice, and its ends cross at the corner."""
-    img, rnd = sheet(w, h), random.Random(seed)
-    m = block((w, h), 0, 0, w - 1, h - 1, "round")
-    put(img, ring(m), color)
-    for x in range(w // 7, w // 2):
-        img.putpixel((x, 1), color)
-    for x in range(w * 5 // 9, w * 6 // 7):
-        img.putpixel((x, h - 2), color)
-    for x, y in ((w * 5 // 8, 0), (w * 5 // 8 + 1, 0), (w // 4, h - 1), (w - 1, h // 2)):
-        img.putpixel((x, y), (0, 0, 0, 0))
-    dots(img, [(1, 1), (2, 0), (0, 3)], color)
+def penned(w: int, h: int, color: tuple) -> Image.Image:
+    """A box drawn round a thing by hand: the line drifts a pixel along the
+    head and the foot, thicker where the pen bore down, and starts again at
+    the corner it came from."""
+    img = sheet(w, h)
+    for y, drift in ((0, ((0, 1), (0.17, 0), (0.62, 1), (0.8, 0), (0.93, 1))), (h - 1, ((0, 1), (0.3, 0), (0.55, 1), (0.71, 0), (0.94, 1)))):
+        inward = 1 if y == 0 else -1
+        for (start, off), (stop, _) in zip(drift, drift[1:] + ((1, 0),)):
+            for x in range(round(start * w), round(stop * w)):
+                if 1 < x < w - 2:
+                    img.putpixel((x, y + off * inward), color)
+                    # Past each drift the pen has both rows for a while.
+                    if x - round(start * w) < w // 11 and start > 0:
+                        img.putpixel((x, y + (1 - off) * inward), color)
+    dots(img, line(0, 2, 0, h - 4) + line(w - 1, 3, w - 1, h - 3), color)
+    dots(img, [(1, 1), (0, 1), (2, 0), (w - 2, 1), (w - 1, 2), (1, h - 2), (0, h - 3), (w - 2, h - 2)], color)
     return img
 
 
@@ -369,9 +372,14 @@ def chosen() -> None:
     w, h = 260, 40
     img = sheet(w, h)
     put(img, block(img.size, 0, 0, w - 1, h - 1, "round"), hx("fff6d6"))
-    img.alpha_composite(penned(w, h, LAMP, 2))
+    img.alpha_composite(penned(w, h, LAMP))
+    # Lit inside the line only.
+    for x in range(w):
+        for y in (0, h - 1):
+            if img.getpixel((x, y)) != LAMP:
+                img.putpixel((x, y), (0, 0, 0, 0))
     piece(img, "card_chosen", (6, 5, 6, 5), (6, 6, 6, 6))
-    piece(penned(60, 26, hx("f2c14e"), 3), "ring", (6, 5, 6, 5), (6, 6, 6, 6), (2, 2, 2, 0))
+    piece(penned(60, 26, hx("f2c14e")), "ring", (6, 5, 6, 5), (6, 6, 6, 6), (2, 2, 2, 0))
 
 
 def buttons() -> None:
@@ -600,11 +608,11 @@ def table() -> None:
     put(img, shift(disc(size, 15, 235, 11, 3), 1, 1), hx("0d0703"))
     glass = drawn(img, BOTTLE, 8, 222)
     put(img, SUB(grow(glass), glass), hx("4a3220"))
-    letter = poly(size, [(390, 216), (423, 211), (426, 231), (393, 236)])
+    letter = poly(size, [(389, 223), (422, 218), (425, 238), (392, 243)])
     put(img, shift(grow(letter), 1, 3), hx("0d0703"))
     cel(img, letter, ramp("fffaea ecdab0 c9b07c 9a7c4c"))
-    dots(img, line(390, 217, 409, 226) + line(409, 226, 423, 212), hx("9a7c4c"))
-    cel(img, disc(size, 408, 225, 3.4), ramp("e2734f b03a1e 7c2414 561911"), 1)
+    dots(img, line(389, 224, 408, 233) + line(408, 233, 422, 219), hx("9a7c4c"))
+    cel(img, disc(size, 407, 232, 3.4), ramp("e2734f b03a1e 7c2414 561911"), 1)
     save(img, "table", TABLE_SCALE)
     # Past its edges on a screen of another shape: the boards alone, unlit.
     save(boards(120, PLANK, False), "boards", TABLE_SCALE)
