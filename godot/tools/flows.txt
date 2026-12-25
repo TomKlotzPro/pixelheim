@@ -1191,10 +1191,8 @@ gatehome | --map town --hunted hollow_captain reveal | open=reveal_screen home=u
 # his bar is gone once he has had his say (PIX-288); far from the north
 # stair a way out opens where he lay down, by it the stair alone, and
 # straight up by either (PIX-292).
-captain-bar | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --wait 5 | map=cellars_hall open=none stood=1 bossbar=none shortcut=open wayout=\(30, 3\);\(29, 8\) | dungeon combat story
-captain-out | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --then-walk r,1 --wait 0.4 | map=cellars cell=\([45], 2[67]\) bossbar=none | dungeon travel combat
 captain-bar | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --wait 5 | map=cellars_hall open=none stood=1 bossbar=none shortcut=open wayout=\(30, 3\);\(30, 8\) | dungeon combat story
-captain-out | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --then-walk r,r --wait 0.4 | map=cellars cell=\([45], 2[67]\) bossbar=none | dungeon travel combat
+captain-out | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --then-walk r,r,1 --wait 0.4 | map=cellars cell=\([45], 2[67]\) bossbar=none | dungeon travel combat
 captain-near | --map cellars_hall --at 30,6 fight kill --foe hollow_captain --foe-left 0.35 --keys e,e,e,e --wait 0.5 | map=cellars_hall stood=1 wayout=\(30, 3\) | dungeon combat
 captain-door | --map cellars_hall --at 30,6 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --then-walk u,u,u --wait 0.4 | map=cellars cell=\(4, 2[67]\) | dungeon travel combat
 # The Frostgate pass (PIX-169).
