@@ -727,7 +727,6 @@ func _try_on(on: Control, item_id: String) -> void:
 	on.add_child(stamp("shop/shade", at.x, at.y))
 	var hero := AnimatedSprite2D.new()
 	hero.sprite_frames = PunyArt.frames(look)
-	hero.self_modulate = look["tint"]
 	hero.scale = Vector2(Book.PX, Book.PX)
 	hero.position = (at - Vector2(0, HERO_FEET)) * Book.PX
 	hero.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

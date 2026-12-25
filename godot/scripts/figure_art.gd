@@ -10,7 +10,9 @@ class_name FigureArt
 ## What a line says, in the cell's own pixels: its "cell" [wide, high], its
 ## "foot" (the middle of its base, on the ground line), its "columns" ({name:
 ## at, frames, fps, loop}), and what the game may ask of it (`about`): the
-## "body" a sword hits, the "lift" of what flies, the "stride" it walks at.
+## "body" a sword hits, the "lift" of what flies, the "stride" it walks at. A
+## line that tells no columns is a person's: they all move by one table, the
+## rig's (hero/rig.json), a villager with a "task" of their own after it.
 ## Three rows are a person: front, side (to the right), back. Two are a beast:
 ## towards us and away, both going right. The left is the right, mirrored.
 
@@ -29,8 +31,19 @@ const BEAST := {
 ## The seconds a blow, a hurt and a drink take: the fight's rules', whatever
 ## the frames and the fps its painter gave it. The rest plays at its own.
 const SECONDS := {"attack": 0.3, "sword": 4 / 14.0, "bow": 4 / 12.0, "staff": 0.3, "drink": 0.4, "hurt": 0.25}
+## The hero's blows by the frames they play, each with its share of that time:
+## the strike (Player.STRIKE_FRAMES) falls when it always fell. An arrow
+## leaves the full draw; a staff is up from the first.
+const BLOWS := {
+	"sword": [[0, 1.0], [1, 1.0], [2, 1.0], [3, 0.5], [4, 0.5]],
+	"bow": [[1, 1.0], [2, 1.0], [3, 1.0], [0, 1.0]],
+	"staff": [[1, 1.0], [2, 1.0], [3, 1.0]],
+}
+## The one table every person's columns are in.
+const RIG := "hero/rig.json"
 
 static var _tables := {}
+static var _said := {}
 
 
 static func ours(spec: Dictionary) -> bool:
@@ -39,14 +52,34 @@ static func ours(spec: Dictionary) -> bool:
 
 ## What is said of a figure, by its sheet ("beasts/wolf").
 static func about(sheet: String) -> Dictionary:
-	var folder := sheet.get_slice("/", 0)
-	if not _tables.has(folder):
-		_tables[folder] = JSON.parse_string(FileAccess.get_file_as_string("%s%s/%s.json" % [FOLDER, folder, folder]))
-	return _tables[folder][sheet.get_slice("/", 1)]
+	if not _said.has(sheet):
+		var folder := sheet.get_slice("/", 0)
+		var line: Dictionary = {} if folder == "hero" else table("%s/%s.json" % [folder, folder])[sheet.get_slice("/", 1)]
+		_said[sheet] = line if line.has("columns") else line.merged(_person(line))
+	return _said[sheet]
+
+
+## A json of assets/world/, read once.
+static func table(file: String) -> Dictionary:
+	if not _tables.has(file):
+		_tables[file] = JSON.parse_string(FileAccess.get_file_as_string(FOLDER + file))
+	return _tables[file]
+
+
+## The rig's cell, ground line and columns; a villager fights nobody, and
+## their task lies where a fighter's first blow does.
+static func _person(line: Dictionary) -> Dictionary:
+	var rig := table(RIG)
+	var columns := {}
+	for action: String in ["idle", "walk", "give"] if line.has("task") else ["idle", "walk", "give", "sword", "bow", "staff", "drink", "hurt", "death"]:
+		columns[action] = rig[action]
+	if line.has("task"):
+		columns["task"] = {"at": rig["sword"]["at"], "frames": line["task"], "fps": line["fps"], "loop": true}
+	return {"cell": rig["cell"], "foot": [rig["cell"] / 2, rig["ground"]], "columns": columns}
 
 
 static func texture(spec: Dictionary) -> Texture2D:
-	return load(FOLDER + String(spec["sheet"]) + ".png")
+	return HeroArt.texture(spec["worn"]) if spec.has("worn") else load(FOLDER + String(spec["sheet"]) + ".png")
 
 
 static func cell(spec: Dictionary) -> Vector2i:
@@ -83,22 +116,25 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 	out.remove_animation("default")
 	for action: String in said["columns"]:
 		var column: Dictionary = said["columns"][action]
-		var count := int(column["frames"])
+		var played: Array = BLOWS.get(action, range(int(column["frames"])).map(func(i: int) -> Array: return [i, 1.0]))
+		var shares := 0.0
+		for beat: Array in played:
+			shares += beat[1]
 		for way: String in ways:
 			var from := Vector2i(int(column["at"]), int(ways[way][0])) * size
 			if image.get_region(Rect2i(from, size)).is_invisible():
 				continue
 			var anim := "%s_%s" % [action, way]
 			out.add_animation(anim)
-			out.set_animation_speed(anim, count / float(SECONDS[action]) if SECONDS.has(action) else float(column["fps"]))
+			out.set_animation_speed(anim, shares / float(SECONDS[action]) if SECONDS.has(action) else float(column["fps"]))
 			out.set_animation_loop(anim, column["loop"])
-			for i in count:
+			for beat: Array in played:
 				var frame := AtlasTexture.new()
 				frame.atlas = mirrored if ways[way][1] else sheet
 				# A mirrored sheet holds its first column at the far end.
-				var x := image.get_width() - from.x - (i + 1) * size.x if ways[way][1] else from.x + i * size.x
-				frame.region = Rect2(x, from.y, size.x, size.y)
-				out.add_frame(anim, frame)
+				var x := from.x + int(beat[0]) * size.x
+				frame.region = Rect2(image.get_width() - x - size.x if ways[way][1] else x, from.y, size.x, size.y)
+				out.add_frame(anim, frame, beat[1])
 	return out
 
 

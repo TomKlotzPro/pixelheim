@@ -141,7 +141,6 @@ func _ready() -> void:
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = PunyArt.frames(art)
 	sprite.position = Vector2(0, PunyArt.lift(art))
-	sprite.self_modulate = art["tint"]
 	# A clean white flash when struck (PIX-226), the outline kept (PIX-497).
 	sprite.material = Juice.fighter_material(Juice.HERO_KEEP)
 	add_child(sprite)
@@ -1339,22 +1338,17 @@ func _strikes(reaches: Callable) -> void:
 		feature.struck(world, finds)
 
 
-## The Tin Lantern in hand (PIX-530) where this frame holds it
-## (PunyArt.held_at: the template's 32 px cells), put away while the hand
-## swings or the hero falls or carries none; its glass lit while its light
-## burns (the LightRig's: in the real dark, Lights.LANTERN_DARK), cold by
-## day and in a room by day.
+## The Tin Lantern in hand (PIX-530), hanging from it in every frame
+## (HeroArt.hand), put away while the hand gives, swings or drinks, or the hero
+## falls or carries none; its glass lit while its light burns (the LightRig's:
+## in the real dark, Lights.LANTERN_DARK), cold by day and in a room by day.
 func _hold_lantern() -> void:
 	if held == null:
 		return
-	var frame := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame) as AtlasTexture
-	var hand := PunyArt.held_at(int(frame.region.position.y) / 32, int(frame.region.position.x) / 32) if frame != null and carrying == null and Lights.carried(GameState.pack.items) else {}
-	held.visible = not hand.is_empty()
+	held.visible = sprite.animation.get_slice("_", 0) in ["idle", "walk", "hurt"] and carrying == null and Lights.carried(GameState.pack.items)
 	if held.visible:
-		# The sprite is centred on its 32 px cell.
-		held.position = Vector2(hand["at"] as Vector2i) - Vector2(16, 16) + Vector2(0, Wading.sunk(sprite))
 		# Down with the hand when the shader sinks the hero (Wading, PIX-548).
-		held.show_behind_parent = not hand["front"]
+		held.position = HeroArt.hand(sprite.animation, sprite.frame) + Vector2(-held.texture.get_width() / 2.0, Wading.sunk(sprite)).floor()
 		held_glass.visible = world != null and world.lights != null and is_instance_valid(world.lights.lantern) and world.lights.lantern.visible
 		# Fading in and out with its light (PIX-559).
 		if held_glass.visible:
