@@ -2,7 +2,7 @@ class_name BossRoomArt
 ## areas: dungeon +shafts* +icecave* +vault*
 ## What the bosses' rooms (BossRooms) hold that Shade's packs have no piece
 ## for: a spire of ice, a mammoth's bones, a heart of black ore, a heap of
-## gold. Drawn here, a pixel a character, in the colours of his own ice
+## gold, the stub of candle Rimefang sleeps round. Drawn here, a pixel a character, in the colours of his own ice
 ## crystals, bones, ore and embers.
 
 const INKS := {
@@ -29,6 +29,19 @@ const INKS := {
 	"e": Color("e2dcc6"),
 }
 const PIECES := {
+	# A letter candle's stub, burning on a saucer.
+	"candle": [
+		"...R...",
+		"..RY...",
+		"..YYR..",
+		"..RYR..",
+		"...k...",
+		"..eev..",
+		"..eev..",
+		"..eev..",
+		"GGeevgg",
+		".Gggg..",
+	],
 	# A spire of ice: five crystals grown together, lit from the left.
 	"spire": [
 		"................................",

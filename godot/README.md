@@ -560,8 +560,12 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/black_ice/black_ice.gd` — Black ice (the ice cave's idea to play with): on a `glaze` cell nobody walks.
 - `scripts/features/black_ice/feature.gd` — Black ice in the harness: `--throw`, `--stand-still` and the report's slid=, thrown= and struck=, their rows beside this script and their flows in tools/flows.d/black_ice.txt.
 - `scripts/features/boss_rooms/boss_room_art.gd` — What the bosses' rooms (BossRooms) hold that Shade's packs have no piece for: a spire of ice, a mammoth's bones, a heart of black ore, a heap of gold.
+- `scripts/features/black_ice/feature.gd` — Black ice in the harness: `--throw` and the report's slid=, thrown= and glasshall=, their rows beside this script and their flows in tools/flows.d/black_ice.txt.
+- `scripts/features/black_ice/glass_hall.gd` — Rimefang's hall in the second half of its fight, and its bed ever after.
+- `scripts/features/boss_rooms/boss_room_art.gd` — What the bosses' rooms (BossRooms) hold that Shade's packs have no piece for
 - `scripts/features/boss_rooms/boss_rooms.gd` — Each story boss's room says whose it is: one centrepiece from Shade's packs (BossRoomArt, what he has no piece for) and a light of its own.
 - `scripts/features/boss_rooms/feature.gd` — The story bosses' own rooms (BossRooms): their layer, and the lantern Rimefang sleeps round, gone from its nest once the hero has it.
+- `scripts/features/boss_rooms/second_half.gd` — What a story boss's roar does to its room (GlassHall, Flood)
 - `scripts/features/camp_stashes/camp_stashes.gd` — A stash by a camp's tent once its pack is cleared (PIX-453).
 - `scripts/features/camp_stashes/feature.gd` — The camps' stashes in the harness (PIX-453)
 - `scripts/features/companion/companion_rail.gd` — The rail Bram leaves by the road at Blackiron as he goes home.
@@ -616,7 +620,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/storm/feature.gd` — Thunderstorms in the harness (PIX-491): `storm`, `drying` and `--strike`, the puddles' layer (PuddlesLayer) and the report's storm=, their rows beside this script and their flows in tools/flows.d/storm.txt.
 - `scripts/features/storm/puddles_layer.gd` — What the rain leaves on a map under the sky (PIX-491)
 - `scripts/features/sway/feature.gd` — The wind in cloth and reeds in the harness (PIX-521, MapLayer.sway, shaders/sway.gdshader)
-- `scripts/features/tide/feature.gd` — The sea cave's tide in the harness: its map layer (TideLayer), `--tide` and the report's tide=, their rows beside this script and their flows in tools/flows.d/tide.txt.
+- `scripts/features/tide/feature.gd` — The sea cave's tide in the harness: its map layer (TideLayer), `--tide` and the report's tide= and flood=, their rows beside this script and their flows in tools/flows.d/tide.txt.
+- `scripts/features/tide/flood.gd` — The Tidecaller's sea in the second half of its fight.
 - `scripts/features/tide/tide.gd` — The tide in the sea cave (its idea to play with): the sea breathes in and out on a clock of its own.
 - `scripts/features/tide/tide_layer.gd` — The tide laid on a floor that has its channels or its rafts (Tide), under everyone who walks there.
 - `scripts/features/town_wishes/feature.gd` — The townsfolk's small wishes in the world (PIX-642)

@@ -3,12 +3,14 @@ extends MapLayer
 ## areas: dungeon combat +seacave* +shafts* +cellars* +icecave* +vault*
 ## Each story boss's room says whose it is: one centrepiece from Shade's
 ## packs (BossRoomArt, what he has no piece for) and a light of its own.
-## - the Tidecaller's: a stone font on its steps, the sea turning in it;
+## - the Tidecaller's: a stone font on its steps, the sea turning in it, and
+##   coming in over the hall's rim in its second half (Flood);
 ## - the Seam Warden's: a heart of black ore kept warm on a bed of embers;
 ## - the Hollow Captain's: the garrison's long table, laid and never sat at,
 ##   his chair at its head under their standards;
-## - Rimefang's: a mammoth it dragged in, Liane's lantern in its ribs, and a
-##   ring of ice (the hall's six columns);
+## - Rimefang's: a mammoth it dragged in, Liane's lantern in its ribs, a ring
+##   of ice (the hall's six columns), and what its fight makes of the floor
+##   (GlassHall);
 ## - the Hollow King's: his throne between two heaps of gold.
 ## What stands here has its foot on cells the map itself blocks (`wreck` in
 ## three of the maps, the ice hall's columns, the hoard's set piece in the
@@ -102,6 +104,7 @@ static func _font(view: MapView, room: Node2D) -> void:
 	if not GameState.settings.reduce_motion:
 		whirl.play()
 	_light(room, Vector2(32, 10.5), 120.0, SEA, 0.9)
+	room.add_child(Flood.new(view))
 
 
 ## The heart of black ore on its bed of embers, behind the Warden's lair.
@@ -158,6 +161,7 @@ static func _nest(view: MapView, room: Node2D) -> void:
 		glow.texture = Lights.glow_texture(34, Lights.FIRE, 0.4, 6, true)
 		glow.material = Lights.glow()
 		lantern.add_child(glow)
+	room.add_child(GlassHall.new(view))
 
 
 ## The King's throne in the hoard's set piece, its urns and strongboxes

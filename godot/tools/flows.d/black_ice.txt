@@ -17,3 +17,13 @@ ice-slam | --map icecave --at 17,6 --throw 19,9 | cell=\(19, 6\) thrown=hero (\d
 # the hero, who stands still on ten spots of the lake and is struck on each
 # within ten seconds (9 spots of 20 before: the rest of the pack slid past and jammed).
 ice-stand | --map icecave_lake --role paladin --level 14 --stand-still 10 --foe wendigo | struck=10/10 slowest .* | dungeon combat
+# Rimefang's hall in its second half: the bands told on the ground, then
+# black; Reduce motion changes nothing of it. A later visit finds it asleep
+# round its candle, and Linnea with a longer one.
+glass-told | --map icecave_glass --at 25,13 --level 13 fight --foe rimefang --foe-left 0.45 --wait 1 | act=rimefang:charge glasshall=told 44 .* | dungeon combat
+glass-black | still --map icecave_glass --at 25,13 --level 13 fight --foe rimefang --foe-left 0.45 --wait 2.6 | act=rimefang:charge glasshall=black 44 .* | dungeon combat
+glass-asleep | --map icecave_glass --hunted rimefang --at 26,14 --walk r,r --wait 0.4 | cell=\(2[89], 14\) bossbar=none glasshall=asleep | dungeon
+glass-linnea | --map frostgate --hunted rimefang --talk-to frost_linnea --lang en | said=Rimefang had blown its candle out.* | village story
+# Heard of as it was: Linnea and Pixelheim on the candle, nobody on a kill.
+glass-deed | --map frostgate --deed hunt:rimefang --talk-to frost_linnea --lang en | said=You left Rimefang your candle.* | village story
+glass-deed-town | --map town --at 36,29 --deed hunt:rimefang --keys w,e --lang en | open=dialogue_box said=You left a dragon your candle.* | town story

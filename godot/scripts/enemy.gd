@@ -241,6 +241,8 @@ var grown: GrownArt
 ## or hunting fast.
 var gait: Gait
 var ice := BlackIce.new()
+## The walls it has run into on it (crash), for the report.
+var crashes := 0
 ## Its slides when it set off home.
 var _slides_before := 0
 ## Until when it minds its step on the ice (_on_ice).
@@ -482,6 +484,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				_mend(delta)
 				_wander(delta)
+	velocity *= float(world.map.drag.get(Packs.cell_of(global_position), 1.0))
 	var walk := velocity
 	var shove := _shove(delta)
 	velocity += shove
@@ -786,7 +789,7 @@ func _on_ice(shove: Vector2, to_target: Vector2, delta: float) -> void:
 		if thrown:
 			drop_tell()
 	elif ice.hits():
-		chip(BlackIce.slam(world.map, int(fighter["maxHp"])), Color(0.75, 0.9, 1.0))
+		crash()
 	if sliding and ice.way == Vector2i.ZERO:
 		_minds_until = GameClock.played() + MINDS_SECONDS
 
@@ -1696,6 +1699,30 @@ func chip(damage: int, color: Color, blow := "hit_blunt") -> void:
 		return
 	Sound.play(blow)
 	_lose(damage, color)
+
+
+## Run into a wall down black ice, thrown there or by its own charge
+## (EliteBrain): what the ice says it costs, one of a name half of it, as a
+## blow shoves it half as hard; and that one lies there dazed.
+func crash() -> void:
+	crashes += 1
+	var cost := BlackIce.slam(world.map, int(fighter["maxHp"]))
+	chip(ceili(cost / 2.0) if boss_like else cost, Color(0.75, 0.9, 1.0))
+	if dying or not boss_like:
+		return
+	daze(int(Depths.idea(world.map.id)["daze"]))
+	Sound.play("strike")
+	world.fx.dust(global_position)
+	world.camera_rig.shake(4.0, 0.3)
+
+
+## Laid out by the ground itself for `seconds`, what it was telling let go.
+func daze(seconds: int) -> void:
+	drop_tell()
+	if brain != null:
+		brain.interrupt()
+	end_cast()
+	ailments.stun_for(seconds)
 
 
 func _lose(damage: int, color: Color, crit := false) -> void:

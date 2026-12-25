@@ -289,6 +289,7 @@ func _physics_process(delta: float) -> void:
 		pace *= float(Bestiary.drink_rules()["pace"])
 	if carrying != null:
 		pace *= carry_pace
+	pace *= float(world.map.drag.get(Packs.cell_of(global_position), 1.0))
 	if (burden < 1.0) != overloaded:
 		overloaded = burden < 1.0
 		if overloaded:
