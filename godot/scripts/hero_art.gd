@@ -9,6 +9,17 @@ class_name HeroArt
 const FOLDER := FigureArt.FOLDER + "hero/"
 const CELL := 48
 const FACINGS := {"down": "front", "right": "side", "left": "side", "up": "back"}
+## The paintbox's tones (tools/hand/kit.py), light to dark, that take an item's
+## colour.
+const SKIN := ["ffe6c2", "f6c795", "dc9866", "b0654c", "7a3b45"]
+const BOOT := ["bd8c60", "9c6a4c", "7c4c44", "5a3440", "38233c"]
+const STEEL := ["ebe6d8", "cbc8c4", "a6a5b2", "7f7d98", "5a5678", "3b3656"]
+const WOOD := ["e9bd80", "c98f5c", "a26a4a", "7b4a42", "55303e", "35203a"]
+const GEM := ["d4f0f4", "8fc6e6", "558dcc", "3a57a0", "27306a"]
+const FLAME := ["fffbd8", "ffe07a", "fbb440", "ea7a2e", "a8402e"]
+## The tin lantern: its cell's width, its flame's frames.
+const LANTERN_WIDE := 10
+const LANTERN_FRAMES := 3
 
 static var _sheets := {}
 static var _layers := {}
@@ -50,13 +61,23 @@ static func _dress(worn: Dictionary) -> Image:
 	var pieces := {}
 	var wanted := layers(worn)
 	for layer: String in wanted:
-		pieces[layer] = _tinted(_image(wanted[layer][0]), wanted[layer][1])
+		pieces[layer] = _dyed(wanted[layer][0], wanted[layer][1])
+	var gear := _gear_dyes(worn)
+	if not gear.is_empty():
+		pieces["body"] = PunyArt.dyed(pieces["body"], CELL, gear)
 	var size: Vector2i = pieces["body"].get_size()
 	var out := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+	var said := FigureArt.table("hero/hero.json")
+	var behind: Dictionary = said["weapon_first"].get(String(wanted.get("weapon", ["weapon_"])[0]).trim_prefix("weapon_"), {})
 	for row in 3:
+		var facing: String = said["facings"][row]
 		for column in size.x / CELL:
+			var order: Array = said["order"][facing]
+			# Their weapon on their back, their head under the flask's hand.
+			for layer: String in ["head"] if float(column) in said["head_first"] else (["weapon"] if float(column) in behind.get(facing, []) else []):
+				order = [layer] + order.filter(func(other: String) -> bool: return other != layer)
 			var cell := Rect2i(column * CELL, row * CELL, CELL, CELL)
-			for layer: String in ["body", "head"]:
+			for layer: String in order:
 				if pieces.has(layer):
 					out.blend_rect(pieces[layer], cell, cell.position)
 	return out
@@ -70,17 +91,24 @@ static func _image(name: String) -> Image:
 	return _layers[name]
 
 
-## `image` in an item's colour, multiplied: its light side takes it, its
-## outline stays dark.
-static func _tinted(image: Image, tint: Color) -> Image:
+## A layer in its item's colour: laid over its steel and its wood, a gem all
+## of it; the gilt and the outline stay as drawn.
+static func _dyed(name: String, tint: Color) -> Image:
 	if tint == Color.WHITE:
-		return image
-	var out := image.duplicate() as Image
-	for y in out.get_height():
-		for x in out.get_width():
-			var here := out.get_pixel(x, y)
-			if here.a > 0.0:
-				out.set_pixel(x, y, Color(here.r * tint.r, here.g * tint.g, here.b * tint.b))
+		return _image(name)
+	var swap := PunyArt.swap_of(GEM, tint)
+	for tone: String in STEEL + WOOD:
+		swap[Color(tone).to_rgba32() >> 8] = (Color(tone) * tint).to_rgba32() >> 8
+	return PunyArt.dyed(_image(name), CELL, swap)
+
+
+## What gloves and boots dye on the body: the bare hands and the leather.
+static func _gear_dyes(worn: Dictionary) -> Dictionary:
+	var out := {}
+	for part: Array in [["hands", SKIN], ["feet", BOOT]]:
+		var item := Catalog.item(worn.get(part[0], ""))
+		if item.has("tint"):
+			out.merge(PunyArt.swap_of(part[1], PunyArt.tint_of(item, Color.WHITE)))
 	return out
 
 
@@ -93,3 +121,13 @@ static func hand(anim: String, frame: int) -> Vector2:
 	# A fist is two pixels by two, told by its upper left one.
 	var at := Vector2(float(fist[0]) + 1.0, float(fist[1]) + 1.0) - Vector2.ONE * CELL / 2.0
 	return Vector2(-at.x, at.y) if way == "left" else at
+
+
+## The Tin Lantern in hand, its flame's frames side by side: put out, and the
+## glass alone, lit, laid over it at night.
+static func lantern() -> Texture2D:
+	return ImageTexture.create_from_image(PunyArt.dyed(_image("lantern"), LANTERN_WIDE, PunyArt.swap_of(FLAME, Color(STEEL[4]))))
+
+
+static func lantern_glass() -> Texture2D:
+	return load(FOLDER + "lantern_lit.png")

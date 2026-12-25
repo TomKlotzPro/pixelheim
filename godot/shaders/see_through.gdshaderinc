@@ -25,10 +25,10 @@ global uniform vec4 foes_after;
 // fight there was two faint shapes in a small hole).
 const float SEE_THROUGH_LEFT = 0.0;
 // The oval's half width and height, in art pixels, and how far its middle
-// stands above the feet: the hero's figure (14 px square, its feet 2 px
-// below their place) and a hand round it.
-const vec2 SEE_THROUGH_REACH = vec2(16.0, 19.0);
-const float SEE_THROUGH_RISE = 5.0;
+// stands above the feet: the hero's figure (17 px wide and 26 high, its feet
+// 4 px below their place) and a hand round it.
+const vec2 SEE_THROUGH_REACH = vec2(19.0, 27.0);
+const float SEE_THROUGH_RISE = 9.0;
 // The share of the oval, from its middle, drawn clear: the whole figure
 // stands in it (test_hero_seen), and the piece comes back from there out
 // to the oval's edge.

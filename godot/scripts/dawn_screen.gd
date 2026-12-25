@@ -386,7 +386,7 @@ func state() -> String:
 func _process(delta: float) -> void:
 	# The speaker's bubble rides above their head as the camera settles.
 	if _bubble.visible and is_instance_valid(_speaker):
-		var head: Vector2 = world.get_viewport().get_canvas_transform() * (_speaker.global_position + Vector2(0, -26))
+		var head: Vector2 = world.get_viewport().get_canvas_transform() * (_speaker.global_position + Vector2(0, -37))
 		_bubble.position = (head - offset - Vector2(_bubble.size.x / 2.0, _bubble.size.y)).round()
 		_bubble.position.x = clampf(_bubble.position.x, 16, 1264 - _bubble.size.x)
 	if _shake_left > 0.0:
