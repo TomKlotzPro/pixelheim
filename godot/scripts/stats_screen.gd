@@ -514,7 +514,7 @@ func _written() -> void:
 func _columns(before: Array[Dictionary], after: Array[Dictionary]) -> void:
 	Layout.clear(numbers)
 	for figure: String in figures.keys():
-		if figure.begins_with("now ") or figure.begins_with("then "):
+		if figure.begins_with("now") or figure.begins_with("then"):
 			figures.erase(figure)
 	var boxes: Array = marks["card"]["numbers"]
 	for i in before.size():

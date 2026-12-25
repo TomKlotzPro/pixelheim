@@ -77,7 +77,8 @@ func say_keys(line: String) -> void:
 		get_node(^"desk").add_child(bare)
 	if has_node(^"desk/bare"):
 		(get_node(^"desk/bare") as Control).visible = long
-	footer.position.x = clampf((Touch.DESIGN.x - footer.size.x) / 2.0, KEYS, maxf(KEYS, (Touch.DESIGN.x - 18.0 if long else ends) - footer.size.x))
+	# One longer than the desk runs over the quill rather than off the screen.
+	footer.position.x = minf(maxf((Touch.DESIGN.x - footer.size.x) / 2.0, KEYS), (Touch.DESIGN.x - 18.0 if long else ends) - footer.size.x)
 
 
 ## The book comes up onto the desk and settles: its own picture cut from the
