@@ -50,6 +50,8 @@ static func _meet(state: GameStateScript, step: Dictionary) -> void:
 			state.progression.story_seen.append("bells_collar")
 		"chosen":
 			state.progression.story_seen.append("ending_home")
+		"posted":
+			state.post.delivered.append_array(when["pieces"])
 
 
 ## A hero with chapters 1 to `last` told.
@@ -396,6 +398,12 @@ func test_a_letter_finds_them_after_dark() -> void:
 	for notice: Dictionary in Hunts.notices(Bearing.board_floors(state.progression, state.settlement), state.progression.hunted):
 		state.progression.hunted.append(notice["id"])
 	GameState.world.steps = NIGHT
+	# The first lamp still to carry home: the last chapter leads there itself.
+	state.progression.story_seen.erase(FirstLamp.SCENE)
+	state.post.delivered.erase(FirstLamp.PIECE)
+	state.post.bag.assign([FirstLamp.PIECE])
+	assert_eq(Bearing.active(state.progression, state.settlement, {})["cell"], Vector2i(46, 20), "Aske, out for the evening")
+	state.progression.story_seen.append(FirstLamp.SCENE)
 	for letter: Array in [["club_ola_reply", "town_inn", Vector2i(10, 4)], ["song_ask", "town_inn", Vector2i(18, 5)], ["heir_gate", "town", Vector2i(46, 20)]]:
 		state.post.bag.assign([letter[0]])
 		var lead := Bearing.active(state.progression, state.settlement, {}, {}, state.post)

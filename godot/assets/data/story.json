@@ -2177,6 +2177,356 @@
         "text": "By noon the wood is back against the wall, and there isn't a corner in it. Maren hasn't thanked him. She has asked for kindling.",
         "hold": 4.8
       }
+    ],
+    "first_lamp": [
+      {
+        "kind": "stage",
+        "stage": "world",
+        "map": "town",
+        "hour": "21:30",
+        "folk": false,
+        "hero": true,
+        "zoom": 4,
+        "camera": [40, 6]
+      },
+      {"kind": "lamps", "lit": 0},
+      {
+        "kind": "actor",
+        "name": "fafnyr",
+        "sheet": "mini/RedDragon.png",
+        "family": "mini",
+        "frame": 32,
+        "anim": "idle",
+        "dir": "right",
+        "scale": 2,
+        "cell": [35.3, 5.4]
+      },
+      {"kind": "actor", "villager": "hermit", "name": "aske", "anim": "idle", "dir": "up", "cell": [40, 3.4]},
+      {"kind": "actor", "villager": "maren", "anim": "idle", "dir": "up", "cell": [39.4, 5.0]},
+      {
+        "kind": "actor",
+        "villager": "morvax",
+        "name": "morvax",
+        "anim": "idle",
+        "dir": "up",
+        "cell": [41.3, 4.7],
+        "when": {"kind": "chosen", "ending": "home"}
+      },
+      {"kind": "actor", "villager": "child", "name": "pip", "anim": "idle", "dir": "up", "cell": [40.5, 5.2]},
+      {"kind": "actor", "villager": "ulla", "anim": "idle", "dir": "left", "cell": [43, 3.6]},
+      {"kind": "actor", "villager": "monk", "anim": "idle", "dir": "left", "cell": [43, 5.2]},
+      {"kind": "actor", "villager": "wenna", "name": "wenna", "anim": "idle", "dir": "up", "cell": [39.1, 6.1]},
+      {"kind": "actor", "villager": "pell", "name": "pell", "anim": "idle", "dir": "up", "cell": [41.2, 6.1]},
+      {"kind": "actor", "villager": "bram", "anim": "idle", "dir": "up", "cell": [41.5, 8.2]},
+      {"kind": "actor", "villager": "sela", "anim": "idle", "dir": "up", "cell": [39, 8.2]},
+      {"kind": "actor", "villager": "odo", "anim": "idle", "dir": "up", "cell": [41.2, 9.3]},
+      {"kind": "actor", "villager": "smith", "anim": "idle", "dir": "up", "cell": [38.9, 9.3]},
+      {"kind": "actor", "villager": "mayor", "anim": "idle", "dir": "up", "cell": [40.1, 9.4]},
+      {
+        "kind": "actor",
+        "villager": "iva",
+        "anim": "idle",
+        "dir": "left",
+        "cell": [43, 7],
+        "when": {"kind": "settler", "settlerId": "settler_iva"}
+      },
+      {
+        "kind": "actor",
+        "villager": "loras",
+        "anim": "idle",
+        "dir": "right",
+        "cell": [37, 8.9],
+        "when": {"kind": "settler", "settlerId": "settler_loras"}
+      },
+      {
+        "kind": "actor",
+        "villager": "wren",
+        "anim": "idle",
+        "dir": "left",
+        "cell": [43, 8.6],
+        "when": {"kind": "settler", "settlerId": "settler_wren"}
+      },
+      {
+        "kind": "actor",
+        "villager": "mirelle",
+        "anim": "idle",
+        "dir": "right",
+        "cell": [36.1, 8.2],
+        "when": {"kind": "settler", "settlerId": "settler_mirelle"}
+      },
+      {
+        "kind": "actor",
+        "name": "cat",
+        "sheet": "beasts/Orange-Cat-32x32.png",
+        "family": "beast",
+        "anim": "idle",
+        "dir": "left",
+        "scale": 0.6666666666666666,
+        "cell": [36.4, 6.4]
+      },
+      {"kind": "fade", "to": "clear", "seconds": 1.2},
+      {"kind": "theme", "name": "ending_rest"},
+      {
+        "kind": "caption",
+        "text": "Everyone is here. Nobody rang a bell.",
+        "hold": 2.5,
+        "t": 0.05,
+        "on": "break"
+      },
+      {"kind": "camera", "to": [40, 5.2], "seconds": 14.0, "t": 0.1},
+      {
+        "kind": "caption",
+        "text": "Fafnyr: \"The king said yes. You must have asked nicely.\"",
+        "hold": 3.2,
+        "t": 2.6,
+        "when": {"kind": "seen", "sceneId": "king_settled"}
+      },
+      {
+        "kind": "caption",
+        "text": "Fafnyr: \"The king said no. You must have asked twice.\"",
+        "hold": 3.2,
+        "t": 2.6,
+        "unless": {"kind": "seen", "sceneId": "king_settled"}
+      },
+      {
+        "kind": "caption",
+        "text": "Aske: \"I've put the others out. ...A hundred-year-old wick. Nobody sneeze.\"",
+        "hold": 3.83,
+        "t": 5.85
+      },
+      {
+        "kind": "caption",
+        "text": "Fafnyr: \"I will do it. Stand back. ...Further.\"",
+        "hold": 2.9,
+        "t": 9.69,
+        "on": "build"
+      },
+      {"kind": "actor", "name": "aske", "anim": "walk", "path": [[40, 3.4], [41.4, 3.6]], "seconds": 0.6, "t": 12.6},
+      {
+        "kind": "actor",
+        "name": "morvax",
+        "anim": "walk",
+        "path": [[41.3, 4.7], [41.3, 5.4]],
+        "seconds": 0.6,
+        "t": 12.6,
+        "when": {"kind": "chosen", "ending": "home"}
+      },
+      {
+        "kind": "actor",
+        "name": "pip",
+        "anim": "walk",
+        "path": [[40.5, 5.2], [40.5, 6.1]],
+        "seconds": 0.6,
+        "t": 12.6
+      },
+      {
+        "kind": "actor",
+        "name": "wenna",
+        "anim": "walk",
+        "path": [[39.1, 6.1], [39.1, 7.0]],
+        "seconds": 0.6,
+        "t": 12.6
+      },
+      {
+        "kind": "actor",
+        "name": "pell",
+        "anim": "walk",
+        "path": [[41.2, 6.1], [41.2, 7.0]],
+        "seconds": 0.6,
+        "t": 12.6
+      },
+      {
+        "kind": "actor",
+        "name": "fafnyr",
+        "anim": "idle",
+        "path": [[35.3, 5.4], [36.9, 4.1]],
+        "seconds": 1.3,
+        "t": 12.6
+      },
+      {"kind": "caption", "text": "Everyone takes a step back. Maren doesn't.", "hold": 2.9, "t": 12.65},
+      {"kind": "actor", "name": "aske", "anim": "idle", "dir": "up", "path": [[41.4, 3.6]], "t": 13.2},
+      {
+        "kind": "actor",
+        "name": "morvax",
+        "anim": "idle",
+        "dir": "up",
+        "path": [[41.3, 5.4]],
+        "t": 13.2,
+        "when": {"kind": "chosen", "ending": "home"}
+      },
+      {"kind": "actor", "name": "pip", "anim": "idle", "dir": "up", "path": [[40.5, 6.1]], "t": 13.2},
+      {"kind": "actor", "name": "wenna", "anim": "idle", "dir": "up", "path": [[39.1, 7.0]], "t": 13.2},
+      {"kind": "actor", "name": "pell", "anim": "idle", "dir": "up", "path": [[41.2, 7.0]], "t": 13.2},
+      {"kind": "actor", "name": "fafnyr", "anim": "idle", "dir": "right", "path": [[36.9, 4.1]], "t": 14.2},
+      {
+        "kind": "glow",
+        "name": "breath",
+        "cell": [38.9, 3.0],
+        "radius": 44,
+        "color": "#ff7a30",
+        "energy": 0.0,
+        "t": 14.25
+      },
+      {"kind": "glow", "name": "breath", "energy": 1.0, "seconds": 0.9, "t": 14.3},
+      {"kind": "glow", "name": "breath", "energy": 0.0, "seconds": 0.6, "t": 15.6},
+      {"kind": "show", "group": "gate_lamp", "t": 15.75, "on": "full"},
+      {"kind": "sound", "event": "lamp_lit", "t": 15.75},
+      {
+        "kind": "glow",
+        "name": "lamp",
+        "cell": [40, 3.6],
+        "radius": 150,
+        "color": "#ffc070",
+        "energy": 0.0,
+        "t": 15.75
+      },
+      {"kind": "glow", "name": "lamp", "energy": 0.55, "haze": 0.1, "seconds": 0.8, "t": 15.75},
+      {"kind": "caption", "text": "Fafnyr: \"There. Small.\"", "hold": 2.6, "t": 18.0},
+      {
+        "kind": "caption",
+        "text": "Pell: \"My canary thinks it's morning. First time she's been wrong.\"",
+        "hold": 3.6,
+        "t": 20.7
+      },
+      {"kind": "caption", "text": "Ulla: \"Gate's lit, Captain. Nothing to report.\"", "hold": 2.9, "t": 24.4},
+      {"kind": "glow", "name": "lamp", "energy": 0.0, "haze": 0.1, "seconds": 2.6, "t": 24.9},
+      {"kind": "lamps", "lit": 1, "from": [40, 2], "t": 24.9},
+      {"kind": "sound", "event": "lamp_lit", "db": -8, "t": 24.9},
+      {"kind": "lamps", "lit": 2, "from": [40, 2], "t": 25.7},
+      {"kind": "lamps", "lit": 3, "from": [40, 2], "t": 26.5},
+      {
+        "kind": "caption",
+        "text": "Wenna: \"Tam would have burnt his fingers on it. Twice.\"",
+        "hold": 3.15,
+        "t": 27.35
+      },
+      {"kind": "lamps", "lit": 4, "from": [40, 2], "t": 27.4},
+      {"kind": "sound", "event": "lamp_lit", "db": -10, "t": 27.4},
+      {"kind": "lamps", "lit": 5, "from": [40, 2], "t": 28.2},
+      {"kind": "lamps", "lit": 6, "from": [40, 2], "t": 29.0},
+      {"kind": "lamps", "t": 29.8},
+      {"kind": "sound", "event": "lamp_lit", "db": -12, "t": 29.8},
+      {
+        "kind": "camera",
+        "to": [40, 5.8],
+        "seconds": 8.0,
+        "t": 30.56,
+        "on": "bells",
+        "when": {"kind": "chosen", "ending": "home"}
+      },
+      {
+        "kind": "caption",
+        "text": "Morvax: \"Forty-two.\"",
+        "hold": 2.1,
+        "t": 30.7,
+        "when": {"kind": "chosen", "ending": "home"}
+      },
+      {
+        "kind": "caption",
+        "text": "Maren: \"That's with the moon.\"",
+        "hold": 2.4,
+        "t": 32.9,
+        "when": {"kind": "chosen", "ending": "home"}
+      },
+      {
+        "kind": "caption",
+        "text": "Morvax: \"There's no moon tonight.\"",
+        "hold": 2.8,
+        "t": 35.4,
+        "when": {"kind": "chosen", "ending": "home"}
+      },
+      {"kind": "fade", "to": "black", "seconds": 0.25, "t": 30.28, "when": {"kind": "chosen", "ending": "stay"}},
+      {
+        "kind": "stage",
+        "stage": "world",
+        "map": "mountain_road",
+        "hour": "21:40",
+        "folk": false,
+        "zoom": 4,
+        "camera": [21, 5],
+        "t": 30.54,
+        "when": {"kind": "chosen", "ending": "stay"}
+      },
+      {
+        "kind": "glow",
+        "name": "his",
+        "cell": [22.3, 4.3],
+        "radius": 60,
+        "color": "#ffd9a0",
+        "steady": true,
+        "energy": 0.8,
+        "when": {"kind": "chosen", "ending": "stay"}
+      },
+      {
+        "kind": "actor",
+        "villager": "morvax",
+        "anim": "idle",
+        "dir": "down",
+        "cell": [21, 5.2],
+        "when": {"kind": "chosen", "ending": "stay"}
+      },
+      {"kind": "camera", "to": [21, 4.4], "seconds": 6.0, "when": {"kind": "chosen", "ending": "stay"}},
+      {
+        "kind": "fade",
+        "to": "clear",
+        "seconds": 0.4,
+        "t": 30.56,
+        "on": "bells",
+        "when": {"kind": "chosen", "ending": "stay"}
+      },
+      {
+        "kind": "caption",
+        "text": "Morvax: \"Forty-two. And there's no moon tonight, Maren.\"",
+        "hold": 4.3,
+        "t": 31.4,
+        "when": {"kind": "chosen", "ending": "stay"}
+      },
+      {"kind": "fade", "to": "black", "seconds": 0.3, "t": 36.0, "when": {"kind": "chosen", "ending": "stay"}},
+      {
+        "kind": "stage",
+        "stage": "world",
+        "map": "town",
+        "hour": "22:10",
+        "folk": false,
+        "hero": true,
+        "zoom": 4,
+        "camera": [40, 5.9],
+        "t": 36.35,
+        "when": {"kind": "chosen", "ending": "stay"}
+      },
+      {
+        "kind": "actor",
+        "name": "fafnyr",
+        "sheet": "mini/RedDragon.png",
+        "family": "mini",
+        "frame": 32,
+        "anim": "idle",
+        "dir": "right",
+        "scale": 2,
+        "cell": [36.9, 4.1],
+        "when": {"kind": "chosen", "ending": "stay"}
+      },
+      {
+        "kind": "actor",
+        "villager": "hermit",
+        "anim": "idle",
+        "dir": "left",
+        "cell": [41.4, 3.6],
+        "when": {"kind": "chosen", "ending": "stay"}
+      },
+      {
+        "kind": "actor",
+        "villager": "maren",
+        "anim": "idle",
+        "dir": "up",
+        "cell": [39.4, 5.0],
+        "when": {"kind": "chosen", "ending": "stay"}
+      },
+      {"kind": "camera", "to": [40, 5.2], "seconds": 9.0, "when": {"kind": "chosen", "ending": "stay"}},
+      {"kind": "fade", "to": "clear", "seconds": 0.4, "t": 36.4, "when": {"kind": "chosen", "ending": "stay"}},
+      {"kind": "caption", "text": "Aske: \"Dusk I light them. Dawn I put them out.\"", "hold": 3.0, "t": 38.6},
+      {"kind": "caption", "text": "Maren: \"Not this one.\"", "hold": 3.3, "t": 41.9},
+      {"kind": "fade", "to": "black", "seconds": 1.0, "t": 45.25}
     ]
   },
   "moments": {
@@ -2266,6 +2616,21 @@
       "counted": "(Fresh red strokes after the newest row, and under them, in his cramped hand: \"%s\")"
     }
   ],
+  "lamp": {
+    "about": "Fafnyr remembers the first lamp (FirstLamp), once the credits have rolled: `asks` while it still lies down the Vault, `brings` when the courier settled with the Hollow King and left it there: he has carried it up himself. `found`, the plate as it goes in the satchel, down there.",
+    "name": "Fafnyr, overhead",
+    "asks": [
+      "Courier. It was not all corners down there. By the throne there is a lamp. Small. It has a house on it.",
+      "The kings took it off your gate. A hundred years it was the only light I had. Then it went out.",
+      "I am no good with small fires. ...Bring it home."
+    ],
+    "brings": [
+      "Courier. You went all the way down, and you left the lamp. By the throne. Small. It has a house on it.",
+      "The kings took it off your gate. It was the only light I had. So I brought it up. In my teeth. Gently.",
+      "It is for the lamp man. I am no good with small fires."
+    ],
+    "found": "By the throne stands one small brass lamp, a house stamped on its shade. It goes in the satchel."
+  },
   "traces": {
     "about": "What the hero notices of Fafnyr before the collar comes off (Remembers): each once, in a small narrator's box, as the hero comes within `reach` cells of `at` on `map` with every `when` met and `until` not. He is asleep until the fifth letter shakes the mountain, so he only ever mumbles. A trace never says his name: it is for the second time through.",
     "list": [
