@@ -5,6 +5,8 @@ shader_type canvas_item;
 // its pen: each pixel the lightest of the nine round it, which leaves no
 // line a pixel or two wide.
 
+#include "res://shaders/linear.gdshaderinc"
+
 // How far it has come, 0 to 1.
 uniform float painted = 1.0;
 // How tall a stroke of each is, in the plate's pixels, and the share of the
@@ -35,7 +37,7 @@ void fragment() {
 		for (int y = -1; y <= 1; y++) {
 			for (int x = -1; x <= 1; x++) {
 				vec4 near = texture(TEXTURE, UV + vec2(float(x), float(y)) * TEXTURE_PIXEL_SIZE);
-				float light = dot(near.rgb, vec3(0.3, 0.6, 0.1));
+				float light = dot(to_display(near.rgb), vec3(0.3, 0.6, 0.1));
 				if (near.a > 0.5 && light > lightest) {
 					lightest = light;
 					COLOR.rgb = near.rgb;

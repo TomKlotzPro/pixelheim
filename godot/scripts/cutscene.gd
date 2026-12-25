@@ -56,8 +56,9 @@ const STRIDE := 12.0
 ## A dream's look: what the corners fall into, and how far.
 const DREAM := Color("0b0720")
 const DREAM_EDGE := 0.92
-## How long a frame may draw a dragon while the scene is dark, in µs.
-const DARK_USEC := 12000
+## How many halves of a dragon's frame are drawn in one of the scene's while
+## it is dark (GrownArt.work: about 4 ms each).
+const DARK_HALVES := 3
 
 ## Which scene to play, and what to do after (skipped or not).
 var scene_id := "opening"
@@ -874,12 +875,13 @@ static func _drawn_anew(step: Dictionary) -> GrownArt:
 ## The scene's dragons drawn ahead of their steps: half a frame of him each
 ## frame, more while the scene is dark.
 func _draw_on() -> void:
-	var until := Time.get_ticks_usec() + (DARK_USEC if black.color.a == 1.0 else 0)
+	var halves := DARK_HALVES if black.color.a == 1.0 else 1
 	for drawing in _drawings:
 		while not drawing.whole():
-			drawing.work()
-			if Time.get_ticks_usec() >= until:
+			if halves == 0:
 				return
+			drawing.work()
+			halves -= 1
 
 
 ## How far down its frame a figure's feet are as it stands facing `dir`.
