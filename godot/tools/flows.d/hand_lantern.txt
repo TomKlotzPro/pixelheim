@@ -16,7 +16,7 @@ hand-lantern-day | --map town --at 40,13 handlantern | map=town handlight=lanter
 hand-lantern-cave | --map seacave handlantern | map=seacave handlight=lantern 144 lit | dungeon
 hand-lantern-cave-aske | --map seacave handlantern --hunted rimefang | map=seacave handlight=lantern 192 lit home=aske | dungeon story
 hand-lantern-aske | --map town --at 40,13 night handlantern --hunted rimefang | map=town handlight=lantern 128 lit home=aske | town night story
-hand-lantern-buy | --map town_shop shop --keys s,s,s,s,s,e | map=town_shop open=shop_screen gold=460 handlight=lantern 96 dark | rooms trade screen
+hand-lantern-buy | --map town_shop shop --keys s,s,e | map=town_shop open=shop_screen gold=460 handlight=lantern 96 dark | rooms trade screen
 hand-lantern-hint | --map saltmere --at 24,19 night hints --wait 1.2 | map=saltmere hint=lantern | field night
 # PIX-543: not in the evening before the lamps light (it spoke from 19:22,
 # in the rose light), and from their minute on.

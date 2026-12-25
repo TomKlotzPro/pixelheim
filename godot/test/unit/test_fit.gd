@@ -367,18 +367,9 @@ func test_the_reachs_page_fits_every_view() -> void:
 ## never on each other, clear of its corners: the last ends INSET in from
 ## the right one (the pack's « Artisanat » ran onto it), the first no
 ## nearer the left one than INSET less the kit tab's clear shoulder (4), in
-## either language, with the kit and drawn without it. The counter's
-## tabs over its goods, the smithy's over its wide page.
+## either language, with the kit and drawn without it.
 func test_tabs_stand_apart_on_their_pages_edge() -> void:
 	var screens: Array[Array] = [
-		["store", ShopScreen.GOODS, func() -> Screen:
-			GameState.trade.stall_shop = Economy.shop_at("town_shop")
-			return ShopScreen.new()],
-		["smithy", ShopScreen.WIDE, func() -> Screen:
-			GameState.trade.stall_shop = Economy.shop_at("town_smith")
-			var counter: Screen = ShopScreen.new()
-			counter.start_tab = "Forge"
-			return counter],
 		["journal", Rect2(JournalScreen.AT, JournalScreen.SIZE), func() -> Screen: return JournalScreen.new()],
 		["codex", CodexScreen.CARD, func() -> Screen: return CodexScreen.new()],
 		["options", OptionsScreen.PAGE, func() -> Screen: return OptionsScreen.new()],
@@ -394,7 +385,7 @@ func test_tabs_stand_apart_on_their_pages_edge() -> void:
 			view.add_child(screen)
 			await wait_process_frames(3)
 			var page: Rect2 = entry[1]
-			var row: Array = screen.tab_buttons if screen is ShopScreen else screen.tabs_row.get_children()
+			var row: Array = screen.tabs_row.get_children()
 			var said := "%s %s" % [entry[0], language]
 			assert_gt(row.size(), 1, said)
 			for index in row.size():
@@ -410,11 +401,8 @@ func test_tabs_stand_apart_on_their_pages_edge() -> void:
 
 
 ## PIX-565: Hilda's tabs are one strip, in one place whatever tab is open,
-## at both text sizes and in either language: each on the pages' top edge
-## and touching the one before, the last ending inside the pages. Kept each
-## to one page's edge at Buy and Sell (PIX-543: the fifth stood over the
-## card's corner), five broke in two there, three over the goods and two
-## over the card, and came together again at Forge. All seven here: a
+## at both text sizes and in either language: each touching the one before,
+## its word inside it, the last ending inside the page. All seven here: a
 ## smith of level 8 reforges, a piece from the deep is quenched.
 func test_the_smithys_tabs_are_one_strip_on_every_tab() -> void:
 	var before: bool = GameState.settings.large_text
@@ -437,14 +425,15 @@ func test_the_smithys_tabs_are_one_strip_on_every_tab() -> void:
 				await wait_process_frames(2)
 				var said := "%s%s, on %s" % [language, " large" if large else "", counter.tabs[at]]
 				var strip: Array[Rect2] = []
-				for button in counter.tab_buttons:
-					strip.append(button.get_global_rect())
-				for index in strip.size():
-					assert_almost_eq(strip[index].end.y, ShopScreen.GOODS.position.y, 0.01, "%s: tab %d on the pages' top edge" % [said, index])
-					if index > 0:
-						assert_almost_eq(strip[index].position.x, strip[index - 1].end.x + ShopScreen.TAB_GAP, 0.01, "%s: tab %d touching the one before" % [said, index])
-				assert_almost_eq(strip[0].position.x, ShopScreen.GOODS.position.x + UiStyle.INSET, 0.01, "%s: from the first page's corner" % said)
-				assert_true(strip[-1].end.x <= ShopScreen.PACK.end.x - UiStyle.INSET, "%s: ends inside the pages, %s" % [said, strip[-1]])
+				for holder: Control in counter.sheet("tabs").get_children():
+					var place := holder.get_global_rect()
+					strip.append(place)
+					for word: Label in holder.get_children().filter(func(node: Node) -> bool: return node is Label):
+						var wide := word.get_theme_font("font").get_string_size(word.text, HORIZONTAL_ALIGNMENT_LEFT, -1, word.get_theme_font_size("font_size")).x
+						assert_lte(wide, place.size.x, "%s: %s inside its tab" % [said, word.text])
+				for index in range(1, strip.size()):
+					assert_between(strip[index].position.x - strip[index - 1].end.x, -1.0, 6.0, "%s: tab %d touching the one before" % [said, index])
+				assert_lte(strip[-1].end.x, 1238.0, "%s: ends inside the page" % said)
 				if at == 0:
 					first = strip
 				else:

@@ -636,17 +636,21 @@ func _say() -> void:
 	var bubble: Dictionary = marks["bubble"]
 	var mark: Dictionary = bubble["words"]
 	var sizes: Array = (mark["size"] as Array).duplicate() if mark["size"] is Array else [mark["size"]]
-	sizes.append(16)
+	sizes.append_array([17, 16])
 	var room := float(mark["box"][2]) * Book.PX
-	var px := int(sizes[0])
+	var place: Array = paper["places"]["shop/bubble.png"]
+	var px := 0
+	var lines := 0
+	var pitch := 0
+	var tall := 0.0
 	for one: int in sizes:
 		px = one
-		if lines_of(says, one, room) <= int(mark["lines"]):
+		lines = lines_of(says, px, room)
+		pitch = int(mark["pitch"]) if px == int(sizes[0]) else px + 2
+		tall = float(bubble["pad"]) + roundf(maxf(lines, float(bubble["least"])) * pitch / Book.PX)
+		# Over the purse's sum, however much there is to say.
+		if float(place[1]) + tall <= float(marks["gold"]["box"][1]) + 2.0:
 			break
-	var lines := lines_of(says, px, room)
-	var pitch := int(mark["pitch"]) if px == int(sizes[0]) else px + 2
-	var place: Array = paper["places"]["shop/bubble.png"]
-	var tall := float(bubble["pad"]) + roundf(maxf(lines, float(bubble["least"])) * pitch / Book.PX)
 	on.add_child(stretched("shop/bubble", Rect2(place[0], place[1], art("shop/bubble").get_width(), tall)))
 	on.add_child(piece("shop/bubble_tail"))
 	var label := word(on, {"box": mark["box"], "size": px, "align": mark["align"], "lines": maxi(lines, int(mark["lines"])), "pitch": pitch}, says, UiStyle.INK, false, Vector2(0, maxf(0.0, float(bubble["least"]) - lines) * pitch / 6.0))

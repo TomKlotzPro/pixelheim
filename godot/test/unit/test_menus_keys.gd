@@ -178,8 +178,8 @@ func test_a_long_card_pages_by_the_stick_and_the_footer_wears_the_hands_caps() -
 func test_large_reading_text_grows_every_reading_text() -> void:
 	GameState.settings.large_text = true
 	var counter := _counter("Buy")
-	for label: Label in [counter.detail, counter.card_extra, counter.status]:
-		assert_eq(label.get_theme_font_size("font_size"), UiStyle.BIG, "the counter's card, every line of it, and its line under it (PIX-639)")
+	assert_gte(counter.about.get_theme_font_size("font_size"), 24, "the counter's card")
+	assert_gte((counter.sheet("says").get_node("said") as Label).get_theme_font_size("font_size"), 20, "and what its keeper says (PIX-639)")
 	counter.close()
 	# PIX-657: PIX-639 grew the counter's line under its card alone; the
 	# ledgers' (the projects board, the bounty board, the bank, the house)
@@ -259,9 +259,9 @@ func test_after_a_sale_e_buys_the_row_left_chosen() -> void:
 	assert_eq(counter.rows[0]["tag"], "sold", "the buy-back row over the goods")
 	assert_eq(counter.selected, 4, "a row down, with the thing")
 	assert_eq(counter.rows[counter.selected]["key"], chosen["key"], "the thing chosen before the sale")
-	var lit: Array = counter.lists[0].get_children().filter(func(row: PanelContainer) -> bool:
-		return (row.get_theme_stylebox("panel") as StyleBoxTexture).texture == (UiStyle.box(UiStyle.CARD, UiStyle.LAMP, 8) as StyleBoxTexture).texture)
-	assert_eq(lit, [counter.lists[0].get_child(4)], "and it is the row drawn chosen")
+	var lit := counter.sheet("shelves").get_children().filter(func(node: Node) -> bool:
+		return node is Label and (node as Label).text.replace("\n", " ") == chosen["label"] and (node as Label).get_theme_color("font_color") == UiStyle.LAMP)
+	assert_eq(lit.size(), 1, "and it is the good drawn chosen")
 	var gold := GameState.pack.gold
 	counter._command(_action("interact")).call()
 	assert_eq(GameState.pack.gold, gold - int(chosen["cost"]), "E buys it, at its price")
@@ -814,10 +814,8 @@ func test_french_names_the_named_keys() -> void:
 	assert_gt(cap._dipped, 0.0, "the cap still dips under its key")
 	Controls.pad = true
 	assert_eq(Controls.shown("Esc"), "B")
-	# What's worn reads the same in the pack and at the forge, and agrees
-	# with any piece: « Épée rouillée » was « ÉQUIPÉ », « (porté) ».
-	assert_eq(Text.t("EQUIPPED").to_lower(), Text.t("  (worn)").strip_edges().trim_prefix("(").trim_suffix(")"))
-	assert_eq(Text.t("EQUIPPED"), "SUR VOUS")
+	# What's worn agrees with any piece: « Épée rouillée » was « (porté) ».
+	assert_eq(Text.t("  (worn)").strip_edges(), "(sur vous)")
 	Text.apply("en")
 
 
@@ -843,9 +841,9 @@ func test_the_counters_footer_names_only_live_keys() -> void:
 	assert_has(says, "close")
 
 
-## W from the first row is the last, as the pack's Craft tab turns; the
-## word about the row left goes with it; a list ends on a whole row.
-func test_a_counters_list_turns_ends_whole_and_forgets_the_row_left() -> void:
+## W from the first board is the last, as the pack's Craft tab turns, and
+## its page of the shelves; the word about the thing left goes with it.
+func test_a_counters_shelves_turn_and_forget_the_thing_left() -> void:
 	# The City's Odo, his goods more than his page holds (PIX-628: the
 	# furniture that filled it went).
 	GameState.settlement.town_tier = Town.MAX_TIER
@@ -854,22 +852,13 @@ func test_a_counters_list_turns_ends_whole_and_forgets_the_row_left() -> void:
 	assert_eq(counter.selected, 0, "the first key only chooses")
 	counter.status.text = "Still missing: 1 × Marsh Reed."
 	counter._command(_action(&"move_up")).call()
-	assert_eq(counter.selected, counter.rows.size() - 1, "up from the first is the last")
-	assert_eq(counter.status.text, "", "what was said of the row left is gone")
-	await wait_process_frames(3)
-	var rows_step := (counter.lists[0].get_child(0) as Control).size.y + counter.lists[0].get_theme_constant("separation")
-	assert_gt(counter.scrolls[0].scroll_vertical, 0, "the last row scrolled into sight")
-	assert_almost_eq(fmod(counter.scrolls[0].scroll_vertical, rows_step), 0.0, 0.01, "with a whole row at the top")
+	var goods := int(counter.marks["shelves"]["goods"])
+	assert_eq(counter.shelf, (counter.rows.size() - 1) / goods, "up from the first board is the last page")
+	assert_eq(counter.selected, ShopScreen.toward(0, Vector2i.UP, counter.rows.size(), goods, 4), "its last board")
+	assert_eq(counter.status.text, "", "what was said of the thing left is gone")
 	counter._command(_action(&"move_down")).call()
 	assert_eq(counter.selected, 0, "and down from the last the first")
-	await wait_process_frames(3)
-	for side in 2:
-		var list := counter.lists[side]
-		var step := (list.get_child(0) as Control).size.y + list.get_theme_constant("separation")
-		if side == 0:
-			assert_gt(list.size.y, counter.scrolls[side].size.y, "the goods: more rows than the page shows")
-		if list.size.y > ShopScreen.GOODS.size.y - ShopScreen.HEADED - ShopScreen.INSET:
-			assert_almost_eq(fmod(counter.scrolls[side].size.y + list.get_theme_constant("separation"), step), 0.0, 0.01, "side %d ends on a whole row" % side)
+	assert_eq(counter.shelf, 0)
 	# Four of ten herbs are junk, in plain words.
 	counter.switch(1)
 	var herbs: Dictionary = counter.rows[counter.rows.find_custom(func(row: Dictionary) -> bool: return row.get("stack", "") == "forest_herb")]
@@ -896,9 +885,10 @@ func test_two_recipes_for_one_thing_are_told_apart() -> void:
 	var lacking := counter.rows.find_custom(func(row: Dictionary) -> bool: return not row["enabled"])
 	counter._select(lacking)
 	counter._act()
-	assert_true(counter.status.visible and counter.status.text != "", "said at once: %s" % counter.status.text)
+	assert_ne(counter.status.text, "", "said at once")
+	assert_eq((counter.sheet("says").get_node("said") as Label).text, Text.t(counter.status.text), "by the keeper")
 	counter._select(lacking + 1)
-	assert_false(counter.status.visible, "gone from the next card")
+	assert_eq(counter.status.text, "", "gone from the next card")
 
 
 ## PIX-657: E on a piece tempered to its cap said « Not possible right

@@ -264,33 +264,31 @@ func test_a_face_moves_once_and_no_word_with_it() -> void:
 	GameState.settings.reduce_motion = before
 
 
-## Whoever keeps a counter stands behind it, left of their name: what they say
-## there moved right by a face, and the longest (Vex's, in French) ran off the
-## screen. It takes a second row, clear of the purse and the tabs.
+## Whoever keeps a counter says all they can say inside their bubble, clear
+## of their face and of the purse under it, in either language and at both
+## text sizes.
 func test_a_keeper_behind_the_counter_leaves_their_words_room() -> void:
 	var kept_stall: String = GameState.trade.stall_shop
 	var shops: Dictionary = Economy._data()["shops"]
-	var longest := 0
-	for language: String in ["en", "fr"]:
-		Text.apply(language)
+	var before: bool = GameState.settings.large_text
+	for at: Array in [["en", false], ["fr", false], ["fr", true], ["en", true]]:
+		Text.apply(at[0])
+		GameState.settings.large_text = at[1]
 		for shop_id: String in shops:
 			var counter := ShopScreen.new()
 			counter.greeting = _longest_word(shops[shop_id])
 			GameState.trade.stall_shop = shop_id
 			add_child_autofree(counter)
-			await wait_process_frames(2)
-			var said: Label = counter.get_children().filter(func(child: Node) -> bool: return child is Label)[1]
-			var spot := said.get_global_rect()
-			var at := "%s in %s: %s" % [shop_id, language, spot]
-			var face: Array = counter.get_children().filter(func(child: Node) -> bool: return child is TextureRect)
-			assert_eq(face.size(), 1, at + " has a face")
-			assert_false(face.is_empty() or face[0].get_global_rect().intersects(spot), at + ", clear of the face")
-			assert_lte(spot.end.x, ShopScreen.PACK.end.x, at + ", inside the pages")
-			assert_lte(spot.end.y, counter.tab_buttons[0].get_global_rect().position.y, at + ", over the tabs")
-			assert_false(spot.intersects(counter.purse.get_global_rect()), at + ", clear of the purse")
-			longest = maxi(longest, said.get_line_count())
+			var said: Label = counter.sheet("says").get_node("said")
+			var bubble := (counter.sheet("says").get_child(0) as Control).get_global_rect()
+			var words := said.get_global_rect()
+			words.size.y = said.get_line_count() * (said.get_line_height() + said.get_theme_constant("line_spacing"))
+			var where := "%s, %s: %s in %s" % [shop_id, at, words, bubble]
+			assert_true(bubble.grow(1).encloses(words), where)
+			assert_lte(bubble.end.y, (counter.sheet("gold").get_child(0) as Control).get_global_rect().position.y + 2.0 * Book.PX, where + ", over the purse's sum")
+			assert_lte(bubble.end.x, float(counter.marks["face"][0]) * Book.PX, where + ", clear of the face")
 			counter.close()
-	assert_eq(longest, 2, "one of them takes the second row")
+	GameState.settings.large_text = before
 	Text.apply("en")
 	GameState.trade.stall_shop = kept_stall
 
