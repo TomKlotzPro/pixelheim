@@ -546,6 +546,30 @@
   "seal_vigor.png": [
    8,
    7
+  ],
+  "postmark_blackiron.png": [
+   31,
+   15
+  ],
+  "postmark_frostgate.png": [
+   31,
+   15
+  ],
+  "postmark_greyhold.png": [
+   31,
+   15
+  ],
+  "postmark_morvax_forge.png": [
+   31,
+   15
+  ],
+  "postmark_saltmere.png": [
+   31,
+   15
+  ],
+  "postmark_town.png": [
+   31,
+   15
   ]
  },
  "strips": {
@@ -1349,6 +1373,22 @@
    224,
    427,
    11
+  ]
+ },
+ "chapter": {
+  "plate": [
+   20,
+   40
+  ],
+  "words": [
+   234,
+   46,
+   172,
+   124
+  ],
+  "postmark": [
+   388,
+   65
   ]
  }
 }

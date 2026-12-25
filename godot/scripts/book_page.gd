@@ -18,6 +18,9 @@ const RISE_S := 0.26
 const KEYS := 302.0
 const LETTER := Rect2(370, 216, 40, 24)
 
+## The dark round the desk, and the desk with the book's picture on it.
+var ground: ColorRect
+var desk: TextureRect
 ## The open book: everything on the page is its child, in canvas pixels.
 var book: Control
 var footer: HBoxContainer
@@ -29,9 +32,18 @@ func _eases_in() -> bool:
 
 ## The desk and the book open on it, its `title` in the box `mark`.
 func open_book(title: String, mark: Array) -> void:
+	lay_book()
+	var room := Book.box(mark)
+	var heading := UiStyle.heading(title, 20, UiStyle.INK, room.position)
+	heading.name = "title"
+	book.add_child(heading)
+
+
+## The desk and the book open on it, its pages blank.
+func lay_book() -> void:
 	layer = 5
-	dim(1.0)
-	var desk := Book.piece("spread")
+	ground = dim(1.0)
+	desk = Book.piece("spread")
 	desk.name = "desk"
 	add_child(desk)
 	book = Control.new()
@@ -42,11 +54,7 @@ func open_book(title: String, mark: Array) -> void:
 	Sound.play("ui_open")
 	tree_exiting.connect(Sound.play.bind("ui_close"), CONNECT_ONE_SHOT)
 	if not GameState.settings.reduce_motion:
-		_rise(desk)
-	var room := Book.box(mark)
-	var heading := UiStyle.heading(title, 20, UiStyle.INK, room.position)
-	heading.name = "title"
-	book.add_child(heading)
+		_rise()
 
 
 ## The keys along the desk, those that act now (UiStyle.refooted), in its
@@ -74,7 +82,7 @@ func say_keys(line: String) -> void:
 
 ## The book comes up onto the desk and settles: its own picture cut from the
 ## spread and carried with the page, the desk bare under it meanwhile.
-func _rise(desk: TextureRect) -> void:
+func _rise() -> void:
 	var bare := ColorRect.new()
 	bare.color = SHADE
 	bare.position = COVERS.position * Book.PX

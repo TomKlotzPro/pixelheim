@@ -549,6 +549,8 @@ const UI_SOUNDS := {
 	"confirm": [[0.04, "square", 660.0, 660.0, 0.05], [0.06, "square", 990.0, 990.0, 0.05]],
 	"deny": [[0.05, "square", 220.0, 220.0, 0.06], [0.07, "square", 165.0, 165.0, 0.06]],
 	"page": [[0.035, "noise", 0.0, 0.0, 0.06], [0.03, "triangle", 1200.0, 900.0, 0.03]],
+	# A postmark struck on a chapter's page: a dull knock, and the paper under it.
+	"stamp": [[0.03, "triangle", 190.0, 80.0, 0.16], [0.05, "noise", 0.0, 0.0, 0.05]],
 	"ail": [[0.05, "triangle", 300.0, 520.0, 0.06], [0.06, "triangle", 520.0, 260.0, 0.06]],
 	# A foe far below the hero takes fright and runs (PIX-251): a yelp that
 	# jumps up and falls away.

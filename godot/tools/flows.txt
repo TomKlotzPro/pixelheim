@@ -457,8 +457,8 @@ talk-left | --map town_alchemist talk --keys esc,wait,e | open=dialogue_box | ro
 tin | --map town --town-tier 0 talk --keys e,e,e,e,e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+\)\. | town story
 letter | --map saltmere --ready letter_wenna --talk-to saltmere_wenna --keys e,e,e | open=none letters=0 delivered=1 | story quest
 # The courier's satchel (PIX-253 step 2): the journal's Letters page reads
-# the two delivered and keeps the rest sealed; a chapter's card as the
-# day begins, its title rising in, and still with Reduce motion; the
+# the two delivered and keeps the rest sealed; a chapter's page as the
+# day begins, its book rising in, and still with Reduce motion; the
 # second chapter's once Wenna has her letter; and on the map, the main
 # story's hollow diamond kept while the slimes are followed.
 letters | --map town journal --tab letters | open=journal_screen read=2 letteropen=3/5 | quest story screen
@@ -473,9 +473,9 @@ journal-mid | --map town --level 8 --seen maren_tin --delivered letter_wenna,let
 # After the credits the Next line was blank: it names what's still open.
 next-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home,first_lamp --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax --lang en | nextsays=Slay Old Greymaw in its lair.*Ashenreach | quest story town
 fit-next-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home,first_lamp --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax large overflow --lang fr | nextsays=Abattre Vieille-Gueule-Grise.* overflow=0 | quest story town lang
-chapter | --map town chapter | open=chapter_screen chapter=1 rose=12 | story screen
+chapter | --map town chapter | open=chapter_screen chapter=1 rose=42 | story screen
 chapter-still | --map town chapter still | open=chapter_screen chapter=1 rose=0 | story screen
-chapter-two | --map saltmere --ready letter_wenna --talk-to saltmere_wenna --keys e,e,e chapter | open=chapter_screen chapter=2 rose=12 | story quest screen
+chapter-two | --map saltmere --ready letter_wenna --talk-to saltmere_wenna --keys e,e,e chapter | open=chapter_screen chapter=2 rose=42 | story quest screen
 storymap | --map town journal charted --keys s,s,s,s,s,e,esc,m,a | open=map_screen page=overworld story=[0-9]+,[0-9]+ tracked=slime_trouble | travel quest screen
 # The Pixelheim Post (PIX-320): once Maren's first letter reaches Saltmere
 # its box stands on the square past the bounty board, and E there takes the
@@ -1697,10 +1697,12 @@ fit-journal | --map town --keys q overflow --lang fr | open=journal_screen overf
 fit-journal-full | --map town journal --hunted seam_warden --keys w,e overflow --lang fr | open=journal_screen overflow=0 tracked=drowned_knight | screen lang quest
 fit-journal-en | --map town journal --hunted seam_warden --keys w,e overflow --lang en | open=journal_screen overflow=0 tracked=drowned_knight | screen lang quest
 # The satchel at the top of the quests; the Letters page (PIX-253 step 2);
-# the longest chapter card.
+# the longest chapter title, in large reading text, and a third longer.
 fit-satchel | --map town journal overflow --lang fr | open=journal_screen overflow=0 | screen lang quest story
 fit-journal-letters | --map town journal --tab letters overflow --lang fr | open=journal_screen overflow=0 read=2 | screen lang quest story
 fit-chapter | --map town --hunted tidecaller,seam_warden,hollow_captain chapter overflow --lang fr | open=chapter_screen overflow=0 chapter=5 | screen lang story
+fit-chapter-large | --map town --hunted tidecaller,seam_warden,hollow_captain chapter large overflow --lang fr | open=chapter_screen overflow=0 chapter=5 | screen lang story
+fit-chapter-pseudo | --map town --hunted tidecaller,seam_warden,hollow_captain chapter overflow --pseudo | open=chapter_screen overflow=0 chapter=5 | screen lang story
 fit-journal-feats | --map town journal --tab feats overflow --lang fr | open=journal_screen overflow=0 | screen lang quest
 # The journal's Post page (PIX-320): the day's post taken, one piece read
 # and its reply carried, in French.
