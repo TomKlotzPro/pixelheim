@@ -76,7 +76,7 @@ uniform vec2 ice_pixels = vec2(1.0);
 uniform int relief_form = 0;
 uniform bool relief_tiles = true;
 // The open air's ice a colder blue than the cave's, to read on the snow.
-const vec3 OPEN_ICE = vec3(0.82, 0.88, 0.95);
+const vec3 OPEN_ICE = vec3(0.9, 0.95, 0.98);
 
 // Where the pixel lies in the plane (see above).
 varying vec2 world_pos;
@@ -345,7 +345,7 @@ void fragment() {
 	int sea = sea_life && rock == CLIFF_NONE && inland == INLAND_NONE ? sea_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), base.rgb) : SEA_NONE;
 	// A bank's own turf, earth and stones, the rock's and the beach's: toned
 	// as the land is, never drawn over as its grass or its dirt.
-	bool turf = inland == INLAND_BANK || rock == CLIFF_ROCK || rock == CLIFF_CREST || sea == SEA_BEACH;
+	bool turf = inland == INLAND_BANK || rock == CLIFF_ROCK || rock == CLIFF_TURF || sea == SEA_BEACH;
 	if (turf) {
 		inland = INLAND_BANK;
 	}
@@ -371,9 +371,10 @@ void fragment() {
 	if (sand_ground && !water && !turf) {
 		base.rgb = sand_ground_at(base.rgb, floor(world_pos) + 0.5 - map_origin);
 	}
-	if (water_life && !water && !turf && distance(base.rgb, SAND_INKS[3]) < 0.03) {
-		base.rgb = sand_at(floor(world_pos));
-		turf = true;
+	if (water_life && !water && !turf) {
+		bool dry = distance(base.rgb, SAND_INKS[3]) < 0.03;
+		turf = dry || distance(base.rgb, INK_SAND[2]) < 0.005 || distance(base.rgb, INK_GRASS[1]) < 0.005;
+		base.rgb = dry ? sand_at(floor(world_pos)) : base.rgb;
 	}
 	// A marsh patch's own shore (PIX-571), not its cells' stair.
 	float fen = mire_patches ? fen_depth(world_pos) : -1.0;
@@ -423,7 +424,9 @@ void fragment() {
 	}
 	if (toned && !water && !puddle) {
 		float luma = dot(base.rgb, vec3(0.299, 0.587, 0.114));
-		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, kind == KIND_MIRE && fen >= 0.0 ? strength * fen : strength);
+		// Snow lies on the rock's ledges, its stone stays bare.
+		float most = rock == CLIFF_ROCK && tinted(tint.rgb, SNOW_TINT) ? strength * 0.3 : strength;
+		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, kind == KIND_MIRE && fen >= 0.0 ? strength * fen : most);
 	}
 	if (puddle) {
 		base.rgb = puddle_color(floor(world_pos));
@@ -442,13 +445,16 @@ void fragment() {
 		// round the hole's cells, and its blue lip showed as a bar under the
 		// hole once the hole's bank was drawn inside them.
 		float reach = inland == INLAND_BANK ? float(drawn_back) : texture(ice_map, (ice_shore_at(px) - map_origin) / ice_pixels).r;
-		vec4 ice = ice_over(base.rgb, px, reach, threshold, OPEN_ICE);
+		vec4 ice = ice_over(base.rgb, px, reach, OPEN_ICE);
 		if (ice.a > 0.0) {
 			base.rgb = ice.rgb;
 			iced = true;
 		}
 	}
 	base.rgb *= mix(vec3(1.0), vec3(0.72, 0.72, 0.82), under_rock);
+	if (rock == CLIFF_ROCK) {
+		base.rgb *= mix(vec3(1.0), CLIFF_NIGHT, world_tone.w);
+	}
 	if (sway_alone) {
 		base.a *= see_through(world_pos - plane_origin, sorted_on);
 	}
@@ -462,7 +468,7 @@ void fragment() {
 	}
 	vec3 own = base.rgb;
 	if (world_tone.w > 0.0 && kind != KIND_TONE) {
-		base.rgb = moonlit_land(base.rgb, (is_dirt(base.rgb) ? MOONLIT_DIRT : MOONLIT_SHARE) * (kind == KIND_MIRE ? MOONLIT_FEN : 1.0) * world_tone.w);
+		base.rgb = moonlit_land(base.rgb, (is_dirt(base.rgb) || turf ? MOONLIT_DIRT : MOONLIT_SHARE) * (kind == KIND_MIRE ? MOONLIT_FEN : 1.0) * world_tone.w);
 	}
 	// (Never over its foam, its lip or its reeds.)
 	float moon = smoothstep(0.5, 1.0, sun.w);

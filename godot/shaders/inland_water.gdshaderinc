@@ -362,9 +362,11 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 			base = reed.rgb;
 			return INLAND_THING;
 		}
-		// The turf's lip in the sun, a second row of it broken.
-		if (in_water >= -1.0 || (in_water >= -2.0 && !shallows && hash(floor(px / vec2(2.0, 1.0)) + 0.3) > 0.6)) {
-			base = tone == TONE_ICE ? INK_ICE[5] : INK_GRASS[turned > -0.35 && hash(floor(px.xy) + 0.9) > 0.8 ? 5 : 4];
+		// The turf's lip in the sun; the marsh's is duller, and the near bank
+		// has its blades alone.
+		if (in_water >= -1.0 && (turned > -0.35 || tone == TONE_ICE)) {
+			bool sunny = hash(floor(px / vec2(3.0, 2.0)) + 0.3) > 0.55;
+			base = tone == TONE_ICE ? INK_ICE[5] : (tone == TONE_MIRE ? INK_FEN[sunny ? 4 : 3] : INK_GRASS[sunny ? 4 : 3]);
 			return INLAND_BANK;
 		}
 		// The land's own ground where the bank draws back over Shade's water
@@ -395,11 +397,17 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 			if (hash(vec2(tuft, 6.6)) > 0.55 && off < 4.0) {
 				blade = max(blade, floor(5.5 - off + hash(vec2(floor(px.x), 7.1)) * 2.0));
 			}
-			if (in_water < blade) {
-				base = INK_GRASS[in_water > blade - 1.0 ? (hash(vec2(floor(px.x), 1.1)) > 0.65 ? 5 : 4) : (in_water < 1.0 ? 3 : 2)];
+			// How far up from the bank, where it runs aslant.
+			float over = in_water / -turned;
+			if (texture(water_map, (local_px + vec2(0.0, over + 8.0)) / map_pixels).r > 0.5) {
+				blade = 0.0;
+			}
+			if (over < blade) {
+				int leaf = over > blade - 1.0 ? (hash(vec2(floor(px.x), 1.1)) > 0.65 ? 4 : 3) : 2;
+				base = tone == TONE_MIRE ? INK_FEN[leaf] : INK_GRASS[leaf];
 				return INLAND_BANK;
 			}
-			if (in_water < blade + 1.0) {
+			if (over < blade + 1.0) {
 				base = water_ink(tone, 1);
 				return INLAND_WATER;
 			}
@@ -415,7 +423,7 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 				if (beside < 0.0) {
 					float from = BANK_SIDE * in_water / max(in_water - beside, 0.01);
 					float over = floor(hash(vec2(floor(px.y / 2.0), lit ? 5.1 : 8.7)) * 2.9);
-					base = from < over ? INK_GRASS[lit ? 4 : 2] : bank_earth(tone, from < 2.0 ? (lit ? 3 : 1) : (lit ? 1 : 0));
+					base = from < over ? (tone == TONE_MIRE ? INK_FEN[lit ? 4 : 2] : INK_GRASS[lit ? 3 : 2]) : bank_earth(tone, from < 2.0 ? (lit ? 2 : 1) : (lit ? 1 : 0));
 					return INLAND_BANK;
 				}
 			}
@@ -439,7 +447,7 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 	if (shallows) {
 		// Ankle-deep: the mud showing through in patches, silt in others.
 		float bed = value_noise(floor(px) / vec2(9.0, 4.0) + 23.7);
-		water = bed > 0.66 ? INK_EARTH[1] : INK_FEN[bed < 0.36 ? 2 : 3];
+		water = INK_FEN[bed > 0.66 ? 1 : (bed < 0.36 ? 2 : 3)];
 	} else if (under && out_px < 1.0) {
 		// The waterline under the bank, broken, lapping along it.
 		water = water_ink(tone, value_noise(vec2(px.x / 7.0 + world_time * 0.35, 5.5)) > 0.42 ? 4 : 2);

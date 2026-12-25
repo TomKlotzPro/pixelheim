@@ -264,8 +264,8 @@ int sea_at(vec2 p, vec2 px, inout vec3 base) {
 	// The last tide's line of weed, in a few long wisps.
 	float lies = -shore - WEED_AT - (value_noise(px / 11.0 + 31.3) - 0.5) * 3.0;
 	float wisp = value_noise(px / vec2(9.0, 7.0) + 53.1);
-	if (abs(lies) < 1.0 && wisp > 0.52 && hash(px + 2.2) > 0.25) {
-		base = lies > 0.0 ? INK_FEN[1] : INK_FEN[2];
+	if (abs(lies) < 1.0 && wisp > 0.52 && hash(floor(px / vec2(2.0, 1.0)) + 2.2) > 0.4) {
+		base = INK_FEN[lies > 0.0 ? 2 : 3];
 		return SEA_BEACH;
 	}
 	base = lies < 0.0 && lies > -2.0 && wisp > 0.52 ? INK_SAND[2] : sand_at(px);

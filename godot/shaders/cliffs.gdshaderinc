@@ -18,12 +18,11 @@ uniform sampler2D rock_map : filter_linear, repeat_disable;
 uniform vec2 rock_origin = vec2(0.0);
 uniform vec2 rock_pixels = vec2(1.0);
 
-// What cliff_at made of a pixel: nothing, the rock (to be toned as the land
-// is), its crest (that, and the moon's silver on it), or the plateau's own
-// ground.
+// What cliff_at made of a pixel: nothing, its stone, the turf on it, or the
+// plateau's own ground.
 const int CLIFF_NONE = 0;
 const int CLIFF_ROCK = 1;
-const int CLIFF_CREST = 2;
+const int CLIFF_TURF = 2;
 const int CLIFF_TOP = 3;
 
 // How tall a face stands, in pixels; how far a cliff's edge wanders either
@@ -33,10 +32,12 @@ const float CLIFF_FACE = 14.0;
 const float CLIFF_WANDER = 1.5;
 const float CLIFF_BENDS = 21.0;
 const float CLIFF_FALLEN = 5.0;
-// How far apart its buttresses stand, near enough, and how wide its sides
-// show, in pixels.
+// How far apart its buttresses stand, near enough, and how tall the blocks of
+// its sides are, in pixels.
 const float CLIFF_BUTTRESS = 11.0;
-const float CLIFF_SIDE = 3.0;
+const float CLIFF_BLOCK = 9.0;
+// The night's blue on its stone, that is blue enough already.
+const vec3 CLIFF_NIGHT = vec3(0.92, 0.88, 0.72);
 // Shade's plain grass, for the plateau's ground where his cliff was drawn.
 const vec3 CLIFF_GRASS = vec3(0.5216, 0.651, 0.2627);
 
@@ -132,32 +133,48 @@ int cliff_at(vec2 p, vec2 px, inout vec3 base, out float shade) {
 	float below = in_rock(bent + down);
 	float east = rock_read(p + vec2(3.0, 0.0)) - rock_read(p - vec2(3.0, 0.0));
 	if (below >= 0.0) {
-		// The plateau: a rim of rock at its sides, in the sun on the west, a
-		// thin crest at its back.
-		float ragged = hash(floor(px / 2.0) + 0.7);
 		if (abs(east) < 0.12) {
-			if (inside < 1.0) {
-				// Turf over a stone here and there, no wire drawn along it.
-				bool bare = value_noise(vec2(px.x / 7.0, 33.1)) > 0.6;
-				base = bare ? INK_STONE[3] : INK_GRASS[1];
-				return CLIFF_ROCK;
+			// The plateau's back: a row of stones sunk in its turf, broken.
+			float sunk = value_noise(vec2(px.x / 5.0, 33.1));
+			if (inside >= 2.0 || sunk < 0.4) {
+				return CLIFF_TOP;
 			}
-			if (inside < 2.0 && ragged > 0.45) {
-				base = INK_GRASS[3];
-				return CLIFF_CREST;
-			}
-		} else if (inside < CLIFF_SIDE + float(ragged > 0.5)) {
-			// In the sun on the west, in the shade on the east, cracked across.
-			int side = inside < 1.0 ? 1 : (inside < CLIFF_SIDE - 1.0 ? 3 : 4);
-			float crack = hash(vec2(floor((px.y + floor(px.x / 3.0)) / 5.0), 6.6));
-			side -= int(crack > 0.6) + int(east < 0.0);
-			base = INK_STONE[side];
+			base = INK_STONE[inside >= 1.0 ? 1 : (sunk > 0.62 ? 3 : 2)];
 			return CLIFF_ROCK;
-		} else if (inside < CLIFF_SIDE + 2.0 && ragged > 0.35) {
-			base = INK_GRASS[east > 0.0 ? 4 : 2];
-			return CLIFF_CREST;
 		}
-		return CLIFF_TOP;
+		// Its sides, a stair of blocks, no two as wide nor standing out as far:
+		// in the sun on the west, in the shade on the east.
+		float block = floor(px.y / CLIFF_BLOCK);
+		float down_it = px.y - block * CLIFF_BLOCK - floor(hash(vec2(block, 7.9)) * 4.0);
+		if (down_it < 0.0) {
+			block -= 1.0;
+			down_it = px.y - block * CLIFF_BLOCK - floor(hash(vec2(block, 7.9)) * 4.0);
+		}
+		float tall = CLIFF_BLOCK + floor(hash(vec2(block + 1.0, 7.9)) * 4.0) - floor(hash(vec2(block, 7.9)) * 4.0);
+		float across = inside - floor(hash(vec2(block, 3.7)) * 2.4);
+		float wide = 4.0 + floor(hash(vec2(block, 5.3)) * 3.0);
+		if (across < 0.0) {
+			return CLIFF_NONE;
+		}
+		// The turf over its inner edge, by blades.
+		float hem = wide - floor(hash(vec2(floor(px.y / 2.0), 8.8)) * 2.9);
+		if (across >= hem) {
+			if (across >= wide + 1.0) {
+				return CLIFF_TOP;
+			}
+			base = INK_GRASS[across < hem + 1.0 ? 1 : 2];
+			return CLIFF_TURF;
+		}
+		int side = east > 0.0 ? (across < 1.0 ? 2 : 3) : (across < 2.0 ? 1 : 2);
+		if (down_it < 1.0) {
+			side += 1 + int(east > 0.0);
+		} else if (down_it >= tall - 1.0) {
+			side = 0;
+		} else if (down_it < 3.0 && across > 1.0) {
+			side += 1;
+		}
+		base = INK_STONE[side];
+		return CLIFF_ROCK;
 	}
 	// How high up the face the pixel stands, from its foot, and down from its
 	// crest.
@@ -173,7 +190,7 @@ int cliff_at(vec2 p, vec2 px, inout vec3 base, out float shade) {
 	if (from_top < blade) {
 		float sunny = hash(vec2(floor(px.x / 2.0), 3.1));
 		base = INK_GRASS[from_top < 1.0 ? (sunny > 0.65 ? 4 : 3) : (from_top > blade - 1.0 ? 1 : 2)];
-		return from_top < 1.0 ? CLIFF_CREST : CLIFF_ROCK;
+		return CLIFF_TURF;
 	}
 	bool grown;
 	int tone = cliff_face(px.x, up, grown);
@@ -182,7 +199,7 @@ int cliff_at(vec2 p, vec2 px, inout vec3 base, out float shade) {
 		tone = 1;
 	} else if (grown) {
 		base = INK_GRASS[hash(px) > 0.5 ? 3 : 2];
-		return CLIFF_ROCK;
+		return CLIFF_TURF;
 	}
 	// A shoulder turned from the sun, and rock the water wets, a tone down.
 	tone -= int(east < -0.12) + int(wet && up < 5.0);

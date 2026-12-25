@@ -18,13 +18,6 @@ uniform sampler2D glaze_map : filter_linear, repeat_disable, hint_default_black;
 
 varying vec2 world_pos;
 
-const float BAYER[16] = float[16](
-	0.0, 8.0, 2.0, 10.0,
-	12.0, 4.0, 14.0, 6.0,
-	3.0, 11.0, 1.0, 9.0,
-	15.0, 7.0, 13.0, 5.0
-);
-
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }
@@ -51,7 +44,7 @@ const vec3 GLAZE_LIGHT = vec3(0.7, 0.88, 1.0);
 // from the pale ice that holds by its shape as well as its tone.
 vec3 glaze_over(vec3 base, vec2 px, float reach) {
 	if (reach < 0.58) {
-		return ICE_FROST;
+		return INK_ICE[4];
 	}
 	vec3 ice = GLAZE * (0.8 + 0.5 * dot(base, vec3(0.299, 0.587, 0.114)));
 	float across = floor(px.x) + floor(px.y);
@@ -73,9 +66,7 @@ void fragment() {
 	vec4 base = COLOR;  // already the texel times the modulate
 	base.rgb = to_display(base.rgb);
 	vec2 px = floor(world_pos) + 0.5;
-	ivec2 block = ivec2(floor(world_pos / 2.0)) & ivec2(3);
-	float threshold = (BAYER[block.y * 4 + block.x] + 0.5) / 16.0;
-	vec4 ice = ice_over(base.rgb, px, texture(ice_map, ice_shore_at(px) / map_pixels).r, threshold, vec3(1.0));
+	vec4 ice = ice_over(base.rgb, px, texture(ice_map, ice_shore_at(px) / map_pixels).r, vec3(1.0));
 	float glazed = texture(glaze_map, (px + (ice_shore_at(px) - px) * 0.25) / map_pixels).r;
 	if (glazed > 0.5) {
 		ice = vec4(glaze_over(base.rgb, px, glazed), 1.0);
