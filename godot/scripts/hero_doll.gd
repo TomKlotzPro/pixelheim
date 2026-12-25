@@ -2,11 +2,10 @@ class_name HeroDoll
 extends Control
 ## areas: screen title
 ## The hero big, in the gear they wear: drawn layers (assets/ui/book/doll/,
-## by tools/doll_art.py) laid from back to front on the book's grid, chosen
-## as the small hero of the world is dressed (PunyArt.dressed): a helmet's
-## and an armour's sheet, the weapon's and the shield's shape, gloves and
-## boots, each in its item's own colour. It breathes, blinks and its cloak
-## stirs once told to.
+## by tools/doll_art.py) laid from back to front on the book's grid: a
+## helmet's and an armour's, the weapon's and the shield's shape, gloves and
+## boots, each in its item's own colour, as the small hero of the world is
+## dressed (HeroArt). It breathes, blinks and its cloak stirs once told to.
 
 const DIR := "doll/"
 ## The part of the book's page the layers are drawn for, in the art's
@@ -19,6 +18,41 @@ const NOD_S := 0.12
 ## How long the eyes stay shut, and how many breaths between two blinks.
 const BLINK_S := 0.12
 const BLINK_EVERY := 2
+
+## The helmets and the armours by the name of their drawing (head/, body/ of
+## doll.json, tools/doll_art.py), and the plain clothes'.
+const HEADS := {
+	"leather_cap": "Archer-Leather",
+	"iron_helm": "Guard-Iron",
+	"wyrm_visor": "Warrior-Wyrm",
+	"greymaw_hood": "Archer-Greymaw",
+	"oilskin_hood": "Archer-Oilskin",
+	"blackiron_helm": "Warrior-Blackiron",
+	"warden_helm": "Guard-Warden",
+	"frost_hood": "Mage-Frost",
+	"brakemans_cap": "Archer-Brakeman",
+	"rolfs_nightcap": "Archer-Purple",
+}
+const BODIES := {
+	"leather_armor": "Archer-Leather",
+	"traveler_cloak": "Archer-Traveler",
+	"shadow_cloak": "Archer-Shadow",
+	"mage_robe": "Mage-Midnight",
+	"iron_armor": "Soldier-Iron",
+	"scaled_mail": "Warrior-Scaled",
+	"runic_armor": "Guard-Runic",
+	"city_plate": "Warrior-Gilded",
+	"oilskin_coat": "Archer-Oilskin",
+	"blackiron_plate": "Warrior-Blackiron",
+	"warden_hauberk": "Guard-Warden",
+	"frostweave_robe": "Mage-Frost",
+	"knights_mail": "Guard-Knight",
+	"ranger_jerkin": "Archer-Ranger",
+	"silkweave_robe": "Mage-Silk",
+	"resignation_mail": "Soldier-Blue",
+	"nobodys_cloak": "Mage-Cyan",
+}
+const PLAIN := "Human-Worker-Red"
 
 static var _doc := {}
 var _sinks: Array[Control] = []
@@ -72,12 +106,11 @@ func _piece(layer: String) -> TextureRect:
 	return piece
 
 
-## What `worn` is drawn with, by the names doll.json's layers are made of:
-## the sheets the small hero wears, the weapon's and the shield's shape.
+## What `worn` is drawn with, by the names doll.json's layers are made of.
 static func shapes(worn: Dictionary) -> Dictionary:
 	return {
-		"head": String(PunyArt.HEADS.get(worn.get("head", ""), PunyArt.PLAIN)).get_file().get_basename(),
-		"body": String(PunyArt.BODIES.get(worn.get("body", ""), PunyArt.PLAIN)).get_file().get_basename(),
+		"head": HEADS.get(worn.get("head", ""), PLAIN),
+		"body": BODIES.get(worn.get("body", ""), PLAIN),
 		"weapon": Catalog.item(worn.get("weapon", "")).get("sprite", "none"),
 		"shield": Catalog.item(worn.get("offhand", "")).get("shape", "none"),
 		"hands": "glove" if worn.get("hands", "") != "" else "bare",

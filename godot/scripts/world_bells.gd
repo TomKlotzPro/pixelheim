@@ -471,7 +471,7 @@ func _bowl(entry: Dictionary) -> void:
 		return
 	var restored := GameState.upkeep.heal_hero(int(entry["mend"]))
 	Sound.play("heal")
-	world.fx.float_number(restored, world.player.global_position + Vector2(0, -22), Color(0.5, 1, 0.6), false, world.player)
+	world.fx.float_number(restored, world.player.global_position + Player.OVER, Color(0.5, 1, 0.6), false, world.player)
 	_note("shelter", String(entry["log"]))
 
 

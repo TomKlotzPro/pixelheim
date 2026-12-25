@@ -568,8 +568,8 @@ static func shadow_texture(wide: int) -> Texture2D:
 ## it is playing, on its own pixels: under the middle of its body, reaching a
 ## pixel past its feet, whole art pixels from the frame's corner. A child of
 ## the figure beside its sprite, so the squash and the walk leave it planted:
-## add it before the sprite. Never raised with its figure: a villager drawn
-## over the hero (Npc.stands_over) would lay it across the hero's head.
+## add it before the sprite. Never raised with its figure: it would lie across
+## whoever stands below them.
 static func ground_shadow(sprite: AnimatedSprite2D, size: float, rest_y: float) -> Sprite2D:
 	var frames := sprite.sprite_frames
 	var frame := frames.get_frame_texture(PunyArt.pick(frames, "idle", "down"), 0)

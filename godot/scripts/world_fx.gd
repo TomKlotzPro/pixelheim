@@ -40,7 +40,7 @@ const GAIN_TONES := {
 ## the hero's head for what they pick up underfoot; just over a chest or the
 ## water.
 const OVER_FOE := Vector2(0, -26)
-const OVER_HERO := Vector2(0, -18)
+const OVER_HERO := Vector2(0, -29)
 const OVER_THING := Vector2(0, -10)
 ## A win's rows stack this far apart, upward (the words' line is 9 px tall); the
 ## first comes in once the blow's number has shown, each next this long after
@@ -598,8 +598,8 @@ func level_up_burst() -> void:
 	if world.player == null:
 		return
 	skill_flash(world.player.global_position, UiStyle.GOLD, true, world.player)
-	skill_flash(world.player.global_position + Vector2(0, -8), UiStyle.BRASS_LIGHT, true, world.player)
-	float_text(Text.t("LEVEL UP"), world.player.global_position + Vector2(0, -40), UiStyle.GOLD, true)
+	skill_flash(world.player.global_position + Vector2(0, -12), UiStyle.BRASS_LIGHT, true, world.player)
+	float_text(Text.t("LEVEL UP"), world.player.global_position + Player.OVER - Vector2(0, 18), UiStyle.GOLD, true)
 	world.hud.dock.flash_xp()
 
 

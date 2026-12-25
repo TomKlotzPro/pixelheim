@@ -343,8 +343,8 @@ func _wash_hero(world: World) -> void:
 	if cost > 0:
 		GameState.upkeep.hurt(cost)
 		hero.hp = GameState.hero.hp
-		world.fx.float_number(cost, hero.global_position + Vector2(0, -22), Color(1, 0.35, 0.35), false, hero)
-	world.fx.float_text(Text.t("Washed ashore"), hero.global_position + Vector2(0, -34), Color(0.75, 0.9, 1.0))
+		world.fx.float_number(cost, hero.global_position + Player.OVER, Color(1, 0.35, 0.35), false, hero)
+	world.fx.float_text(Text.t("Washed ashore"), hero.global_position + Player.OVER - Vector2(0, 12), Color(0.75, 0.9, 1.0))
 
 
 ## A foe at peace was never in it: it knows its own cave, and is only out of

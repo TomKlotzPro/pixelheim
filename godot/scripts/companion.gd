@@ -68,13 +68,13 @@ const LEANS_AFTER := 4.0
 const LEAN := 0.16
 ## The wheel on his raised hands, the heavy one bigger and a little higher,
 ## and where it lands.
-const WHEEL_UP := Vector2(0, -17)
-const HEAVY_UP := Vector2(0, -19)
+const WHEEL_UP := Vector2(0, -28)
+const HEAVY_UP := Vector2(0, -30)
 const WHEEL := 0.75
 const HEAVY_WHEEL := 1.1
 const WHEEL_DOWN := Vector2(0, -6)
 ## Sitting: his legs folded away (rows of his art), in the brown of them.
-const SEAT := 4
+const SEAT := 7
 const LEGS := Color(0.23, 0.13, 0.16)
 
 var world: World
@@ -567,7 +567,7 @@ func _strike(foe: Enemy) -> void:
 		together += 1
 		_opened = 0
 		_close()
-		world.fx.float_text(Text.t("Together!"), global_position + Vector2(0, -26), UiStyle.GOLD, true, self)
+		world.fx.float_text(Text.t("Together!"), global_position + Player.OVER, UiStyle.GOLD, true, self)
 		Sound.play("strike")
 		world.fx.dust(foe.global_position)
 		world.camera_rig.hit_stop(Juice.STOP)
@@ -587,7 +587,7 @@ func take_hit(damage: int) -> int:
 	var took := mini(hp, damage)
 	hp -= took
 	Juice.flash(sprite)
-	world.fx.float_number(damage, global_position + Vector2(0, -22), HURT, false, self)
+	world.fx.float_number(damage, global_position + Player.OVER, HURT, false, self)
 	Sound.play("hit_blunt")
 	if hp == 0:
 		_sit_down()
@@ -644,8 +644,8 @@ func helped() -> void:
 
 ## Where he is drawn, head to feet, for the E plate and his words.
 func figure() -> Rect2:
-	var top := -9.0 if down() else -14.0
-	return Rect2(global_position + Vector2(-Npc.FIGURE_WIDE / 2.0, top), Vector2(Npc.FIGURE_WIDE, Juice.FEET - top))
+	var top := Ink.crown(sprite.sprite_frames, ["idle_down"], sprite.position) + (SEAT if down() else 0)
+	return Rect2(global_position + Vector2(-Npc.FIGURE_WIDE / 2.0, top), Vector2(Npc.FIGURE_WIDE, FigureArt.GROUND - top))
 
 
 func _play(anim: String) -> void:
