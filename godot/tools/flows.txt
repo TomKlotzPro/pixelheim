@@ -1784,8 +1784,8 @@ fit-hall-large-en | --map town_hall large talk --keys e,e,e,pgdn overflow --lang
 # A mage's Stats card holds its words whole under its numbers, with Large
 # reading text too, in either tongue (PIX-626's review: in its window they
 # paged it 72 px in French, 36 in English).
-fit-stats-large | --map town large stats --role mage --level 20 overflow --lang fr | open=stats_screen overflow=0 reading= | screen lang
-fit-stats-large-en | --map town large stats --role mage --level 20 overflow --lang en | open=stats_screen overflow=0 reading= | screen lang
+fit-stats-large | --map town large stats --role mage --level 20 --keys pgdn overflow --lang fr | open=stats_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang
+fit-stats-large-en | --map town large stats --role mage --level 20 --keys pgdn overflow --lang en | open=stats_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang
 fit-craft-large | --map town_alchemist large shop --tab 2 --keys pgdn overflow --lang fr | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
 fit-craft-large-en | --map town_alchemist large shop --tab 2 --keys pgdn overflow --lang en | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
 fit-smith-large | --map town_smith large shop --tab 4 --keys pgdn overflow --lang fr | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
@@ -1847,6 +1847,10 @@ fit-skills-path | --map town skills --role mage --level 10 --path pyromancer ove
 fit-skills-path-en | --map town skills --role mage --level 10 --path pyromancer overflow --lang en | open=skills_screen overflow=0 | screen lang rank
 fit-skills-path-pseudo | --map town skills --role rogue --level 20 --path trickster,phantom_jester overflow --pseudo | open=skills_screen overflow=0 | screen lang rank
 fit-stats-en | --map town --keys c overflow --lang en | open=stats_screen overflow=0 | screen lang
+# The seals past a whole tree (PIX-217), chosen from the star by the arrows,
+# and a rank taken.
+fit-stats-seals | --map town stats --role warrior --level 40 --keys d,s,e overflow --lang fr | open=stats_screen overflow=0 reading= | screen lang
+fit-stats-seals-en | --map town stats --role warrior --level 40 --keys d,s,e overflow --lang en | open=stats_screen overflow=0 reading= | screen lang
 fit-bestiary | --map town codex bestiary overflow --lang fr | open=codex_screen overflow=0 | screen lang
 # Its second page too (PIX-489): the crab's line, the longest row there.
 fit-bestiary-crab | --map town codex bestiary --keys s overflow --lang fr | open=codex_screen overflow=0 | screen lang

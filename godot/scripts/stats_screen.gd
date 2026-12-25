@@ -98,8 +98,10 @@ func _portrait() -> void:
 	_word(hero.hero_name, marks["ribbon"], "center", UiStyle.INK, UiStyle.BIG, true).name = "name"
 	var path := HeroRules.walked(hero)
 	var identity: String = HeroRules.path_node(path[-1])["name"] if not path.is_empty() else Catalog.role(hero.role_id)["name"]
-	_word(Ranks.title(hero.role_id, hero.level), marks["rank"], "center", UiStyle.INK, UiStyle.TEXT, true)
-	_word(Text.t("%s, level %d") % [identity, hero.level], marks["class"], "center", UiStyle.FADED, READ)
+	var rank := Ranks.title(hero.role_id, hero.level)
+	_word(rank, marks["rank"], "center", UiStyle.INK, UiStyle.TEXT, true)
+	# A class's second rank is its own name, said once then.
+	_word(Text.t("Lv %d") % hero.level if rank == identity else Text.t("%s, level %d") % [identity, hero.level], marks["class"], "center", UiStyle.FADED, READ)
 	# The margins' numbers, a pen's line from each to what it speaks of.
 	var leads: Dictionary = HeroDoll.doc()["leads"]
 	var worn := HeroDoll.shapes(pack.worn_items())
@@ -190,7 +192,7 @@ func _star() -> void:
 			var track: Dictionary = Skills.beyond_tracks()[index]
 			var at: Array = marks["beyond"]["seals"][track["id"]]
 			book.add_child(Book.stamp("seal_" + String(track["id"]), at))
-			var rank := _word("", [at[0] - SEAL - 21, at[1] - 4, 20, 7], "right", UiStyle.INK, UiStyle.TEXT, true)
+			var rank := _word("", [at[0] - 31, at[1] - 4, 20, 7], "right", UiStyle.INK, READ, true)
 			# The dial's rim runs behind the longest of them.
 			rank.add_theme_constant_override("outline_size", 8)
 			rank.add_theme_color_override("font_outline_color", PAPER)

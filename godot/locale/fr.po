@@ -25726,7 +25726,7 @@ msgstr "Rang"
 
 #: scripts/stats_screen.gd
 msgid "With a point: nothing for your weapon or skills yet"
-msgstr "Avec un point : rien pour votre arme ni vos compétences, pour l'instant"
+msgstr "Un point ne change rien à votre arme ni à vos compétences"
 
 #: scripts/stats_screen.gd
 msgid "Your tree is whole: %d skill point%s for its seals."

@@ -161,20 +161,20 @@ func test_a_rank_beyond_the_tree_says_what_it_buys_before_it_is_bought() -> void
 		assert_string_contains(screen.info.text, "0/%d" % int(track["cap"]), track["id"])
 
 
-## Large text keeps who the hero is above the chosen stat's words, the
-## longest name a hero can have, every role and stat, and still fits.
-func test_large_text_keeps_the_heros_line_and_fits() -> void:
+## The page keeps to its boxes for every role and stat, in English and French,
+## Large reading text or not, under the longest name a hero can have.
+func test_the_page_fits_every_role_and_stat() -> void:
 	var before: bool = GameState.settings.large_text
 	var still: bool = GameState.settings.reduce_motion
-	GameState.settings.large_text = true
 	GameState.settings.reduce_motion = true  # the book rising stands under its place
 	var out: Array[String] = []
 	var view := SubViewport.new()
 	view.size = Vector2i(1280, 720)
 	view.disable_3d = true
 	add_child_autofree(view)
-	for language: String in ["en", "fr"]:
-		Text.apply(language)
+	for look: Array in [["en", false], ["fr", false], ["en", true], ["fr", true]]:
+		Text.apply(look[0])
+		GameState.settings.large_text = look[1]
 		for role: String in CreateScreen.ROLES:
 			_lend(role)
 			GameState.hero.hero_name = "M".repeat(16)
@@ -186,7 +186,11 @@ func test_large_text_keeps_the_heros_line_and_fits() -> void:
 				await wait_process_frames(2)
 				assert_eq((screen.book.get_node("name") as Label).text, GameState.hero.hero_name)
 				for line in Layout.overflows(view, Vector2(view.size)):
-					out.append("%s %s %s: %s" % [language, role, Skills.STATS[index], line])
+					out.append("%s %s %s: %s" % [look, role, Skills.STATS[index], line])
+				# Each line in its own box, not on the page's edge alone.
+				for label: Label in [screen.named, screen.intro, screen.count, screen.numbers.get_child(0)]:
+					if label.visible and Layout.words_width(label) > 486.0:
+						out.append("%s %s %s: %s" % [look, role, Skills.STATS[index], label.text])
 			screen.close()
 			await get_tree().process_frame
 	Text.apply("en")
