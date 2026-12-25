@@ -333,6 +333,7 @@ func show_rows(things: Array[Dictionary], on_row: int) -> void:
 		first = clampi(first, lit - most + 1, lit)
 	first = clampi(first, 0, maxi(0, listed.size() - most))
 	var last := mini(first + most, listed.size())
+	var tall := String(m.get("tall", _large))
 	for index in range(first, last):
 		var row := Control.new()
 		row.position = Vector2(m["at"][0], int(m["at"][1]) + (index - first) * int(m["step"])) * Book.PX
@@ -343,10 +344,10 @@ func show_rows(things: Array[Dictionary], on_row: int) -> void:
 		row.set_meta("row", index)
 		on.add_child(row)
 		if chosen:
-			row.add_child(stamp("shared/row_light" + _large, 0, 0))
+			row.add_child(stamp("shared/row_light" + tall, 0, 0))
 		_fill_row(row, listed[index], chosen)
 		if chosen:
-			loop(row, "shared/row_loop" + _large, 0, 0)
+			loop(row, "shared/row_loop" + tall, 0, 0)
 		elif index + 1 < last and index + 1 != lit:
 			row.add_child(stamp("shared/row_line", m["rule"][0], m["rule"][1]))
 	if listed.size() > most:
@@ -448,7 +449,8 @@ func _primary() -> void:
 
 # ---- the card --------------------------------------------------------------------------
 
-## The chosen one's card: its "icon", "kind" and "rarity", its "name", the
+## The chosen one's card: its "icon", "kind" and "rarity" (or a "picture" of
+## its own in their stamp), its "name", the
 ## "line" under it, its "words", its "numbers" ({"label", "now"}, with "then"
 ## and "better" where wearing it would change one), what E does to it
 ## ("verb", FADED unless "enabled"), its "worth", and "worn". Numbers there
@@ -472,8 +474,12 @@ func show_card(says: Dictionary) -> void:
 	if _large == "":
 		on.add_child(piece("shared/card_line"))
 		on.add_child(stamp("shared/stamp_" + (rarity if rarity in ["fine", "epic"] else "common"), m["stamp"][0], m["stamp"][1]))
-		on.add_child(stamp("shared/picture_" + String(says["kind"]), m["stamp"][0], m["stamp"][1]))
-		on.add_child(icon(says["icon"], float(m["icon"][0]), float(m["icon"][1])))
+		if says.get("picture") != null:
+			var drawn: Texture2D = says["picture"]
+			on.add_child(Book.drawn(drawn, Vector2(m["stamp"][0], m["stamp"][1]) - (drawn.get_size() / 2.0).floor()))
+		else:
+			on.add_child(stamp("shared/picture_" + String(says["kind"]), m["stamp"][0], m["stamp"][1]))
+			on.add_child(icon(says["icon"], float(m["icon"][0]), float(m["icon"][1])))
 		if String(says.get("worth", "")) != "":
 			var worth := word(on, m["worth"], String(says["worth"]), LIT, true, Vector2(2.5, 0))
 			on.add_child(stamp("shared/coin_small", span(worth).x + float(m["coin"][0]), m["coin"][1]))
@@ -596,9 +602,13 @@ func _read(words: String, lines: int, down := Vector2.ZERO) -> void:
 
 ## The arrow at the words' foot, there while more of them are to come.
 func _paged() -> void:
-	var bar := reader.get_v_scroll_bar()
-	sheet("more").visible = Layout.runs_long(reader) and bar.value + bar.page < bar.max_value - 2.0
+	sheet("more").visible = goes_on(reader)
 	_set_footer()
+
+
+static func goes_on(words: ScrollContainer) -> bool:
+	var bar := words.get_v_scroll_bar()
+	return Layout.runs_long(words) and bar.value + bar.page < bar.max_value - 2.0
 
 
 func _set_footer() -> void:

@@ -33,8 +33,18 @@ static func doc(of := "book") -> Dictionary:
 	return _docs[of]
 
 
+## A page drawn with another's pieces names it ("on"): its own marks lie over
+## that one's.
 static func _read(file: String) -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string(DIR + file + ".json"))
+	var page: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR + file + ".json"))
+	if not page.has("on"):
+		return page
+	var under := doc(page["on"]).duplicate(true)
+	var marks: Dictionary = under["marks"]
+	marks["large"].merge(page["marks"]["large"], true)
+	page["marks"]["large"] = marks["large"]
+	marks.merge(page["marks"], true)
+	return under
 
 
 ## The marks of the page called `name`: in book.json, or in a file of the

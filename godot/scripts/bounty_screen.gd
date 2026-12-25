@@ -2,7 +2,8 @@ class_name BountyScreen
 extends LedgerScreen
 ## areas: quest
 ## The bounty board on the square (PIX-156): the named monsters posted so far,
-## the wanted first, then the slain. The card tells the chosen one's tale
+## the wanted first, then the slain, each a poster pinned on the right-hand
+## page. The chosen one's hangs large on the left with its tale beside it
 ## (a wanted one's ending on what its second act brings, PIX-624), where its
 ## lair is and what it pays; the lairs of the wanted are marked on
 ## the map too. A new notice goes up as the relics come home, or as the
@@ -18,6 +19,137 @@ extends LedgerScreen
 func _open() -> void:
 	resting = false
 	super()
+
+
+## With no notice up, the board itself and the words under it.
+func _view() -> String:
+	return "bounties"
+
+
+func _words_at() -> String:
+	return "tells" if _rows().is_empty() else "tale"
+
+
+## The posters over the fold, no list and no card.
+func _lay() -> void:
+	word(sheet("head"), marks["head"], Text.t(_intro()), UiStyle.FADED).name = "intro"
+	marks["news"] = marks["board"]["news"]
+	sheet("board")
+	book.add_child(Book.piece("fold"))
+
+
+func _show_view() -> void:
+	if rows.is_empty():
+		super()
+		return
+	var on := sheet("view")
+	Layout.clear(on)
+	_poster(on, rows[selected], Vector2(marks["poster"]["at"][0], marks["poster"]["at"][1]), Book.PX, marks["poster"])
+
+
+## The posters, six to a page, each a little off its line as a hand pins
+## them.
+func _show_choice() -> void:
+	var on := sheet("board")
+	Layout.clear(on)
+	_loop = null
+	var m: Dictionary = marks["board"]
+	var shown := int(m["shown"])
+	first = selected / shown * shown
+	if rows.size() <= int(m["wide"]):
+		# A board with room left: the board itself on the square, under them.
+		on.add_child(Book.drawn(art("ledger/bounties"), Vector2(m["view"][0], m["view"][1])))
+	for index in range(first, mini(first + shown, rows.size())):
+		var place := index - first
+		var sway: Array = m["sway"][place]
+		var at := Vector2(int(m["at"][0]) + place % int(m["wide"]) * int(m["step"][0]) + int(sway[0]), int(m["at"][1]) + place / int(m["wide"]) * int(m["step"][1]) + int(sway[1]))
+		var poster := _poster(on, rows[index], at, 2, m)
+		poster.mouse_filter = Control.MOUSE_FILTER_STOP
+		poster.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		poster.set_meta("chosen", index == selected)  # What play.py's `focus` reads.
+		poster.gui_input.connect(func(event: InputEvent) -> void:
+			var click := event as InputEventMouseButton
+			if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+				poster.accept_event()
+				_touched(index)
+		)
+		if index == selected:
+			poster.add_child(_ring(poster.size))
+	var pages := ceili(float(rows.size()) / shown)
+	for page in pages if pages > 1 else 0:
+		on.add_child(stamp("shop/pip_on" if page == first / shown else "shop/pip", float(m["pips"]["middle"][0]) + (page - (pages - 1) / 2.0) * float(m["pips"]["step"]), m["pips"]["middle"][1]))
+
+
+## The pen's ring round the chosen poster.
+func _ring(size: Vector2) -> Control:
+	var ring := Panel.new()
+	var line := StyleBoxFlat.new()
+	line.draw_center = false
+	line.border_color = UiStyle.LAMP
+	line.set_border_width_all(Book.PX)
+	line.set_expand_margin_all(Book.PX)
+	line.anti_aliasing = false
+	ring.add_theme_stylebox_override("panel", line)
+	ring.size = size
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return ring
+
+
+## `row`'s poster pinned `at`, a pixel of its art `px` of the canvas's: the
+## beast's own large drawing in its window, its name and what it pays, a red
+## stamp over one that is down and a claw's mark for the grudge.
+func _poster(on: Control, row: Dictionary, at: Vector2, px: int, m: Dictionary) -> Control:
+	var piece: Dictionary = Book.doc("ledger/ledger")["pieces"]["poster"]
+	var holder := Control.new()
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.position = at * Book.PX
+	holder.size = art("ledger/poster").get_size() * px
+	on.add_child(holder)
+	holder.add_child(Book.drawn(art("ledger/poster"), Vector2.ZERO, px))
+	var room := Rect2(Vector2(piece["window"][0], piece["window"][1]) * px, Vector2(piece["window"][2], piece["window"][3]) * px)
+	var beast := art("beasts/" + _kind(row))
+	var window := Control.new()
+	window.position = room.position
+	window.size = room.size
+	window.clip_contents = true
+	window.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(window)
+	var drawn := Book.drawn(beast, Vector2.ZERO, px - 1)
+	drawn.position = Vector2(roundf((room.size.x - drawn.size.x) / 2.0), room.size.y - drawn.size.y)
+	window.add_child(drawn)
+	var slain: bool = not row["enabled"]
+	var ink := UiStyle.FADED if slain else UiStyle.INK
+	word(holder, m["name"], Text.t(String(row["label"])), ink, true)
+	var pays := row.has("gold") and not slain
+	var note := word(holder, m["price"], Text.thousands(int(row["gold"])) if pays else Text.t(String(row["note"])), ink, true, Vector2(4.5 if pays else 0.0, 0))
+	if pays:
+		holder.add_child(stamp("shared/coin", span(note).x - 6.0, note.position.y / Book.PX + int(note.get_theme_font_size("font_size")) / 5.0))
+	for mark: String in (["paid"] if slain else []) + (["claw"] if row.has("grudge") else []):
+		var struck := Book.drawn(art("ledger/" + mark), Vector2.ZERO, px)
+		struck.position = Vector2(piece[mark][0], piece[mark][1]) * px
+		holder.add_child(struck)
+	return holder
+
+
+## The kind of beast on `row`'s poster.
+func _kind(row: Dictionary) -> String:
+	if row.has("grudge"):
+		return String(GameState.spoils.grudge()["kind"])
+	return Legends.kind(Legends.by_id(row["legend"])) if row.has("legend") else String(Hunts.named(row["named"])["monsterId"])
+
+
+## Along the posters, and down to the board under them where there is one.
+func _command(event: InputEvent) -> Callable:
+	for way: Array in [["move_left", Vector2i.LEFT], ["move_right", Vector2i.RIGHT], ["move_up", Vector2i.UP], ["move_down", Vector2i.DOWN]]:
+		if event.is_action_pressed(way[0], true) and not rows.is_empty():
+			var step: Vector2i = way[1]
+			var to := ShopScreen.toward(selected, step, rows.size(), int(marks["board"]["shown"]), int(marks["board"]["wide"]))
+			return _select.bind(to if to >= 0 and to != selected else selected + step.x + step.y)
+	return super(event)
+
+
+func _footer() -> String:
+	return super().replace("{key:move_up}/{key:move_down}", "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}")
 
 
 func _title() -> String:
@@ -84,6 +216,7 @@ func _rows() -> Array[Dictionary]:
 			"grudge": true,
 			"enabled": true,
 			"label": held["name"],
+			"gold": Grudge.paid(int(held["gold"])),
 			"note": Text.coins(Grudge.paid(int(held["gold"]))),
 			"action": func() -> String:
 				_mark(String(Grudge.home(held).get("mapId", "")))
@@ -110,6 +243,7 @@ func _rows() -> Array[Dictionary]:
 		out.append({
 			"named": entry["id"],
 			"label": entry["name"],
+			"gold": int(entry["bounty"]),
 			"note": Text.t("SLAIN") if slain else Text.coins(int(entry["bounty"])),
 			"enabled": not slain,
 			"why": "Slain. Pixelheim still talks about it.",
