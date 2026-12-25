@@ -151,8 +151,11 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 
 
 ## Counts a kill of its kind (the codex's tally) and toward its family's
-## mastery; the slayer line when a tier is crossed.
+## mastery; the slayer line when a tier is crossed. Fafnyr is no kill: he is
+## freed, and the codex says so in his words.
 func _record_kill(monster_id: String) -> String:
+	if monster_id == "dragon":
+		return ""
 	owner.progression.felled[monster_id] = int(owner.progression.felled.get(monster_id, 0)) + 1
 	var family := Bestiary.family_of(monster_id)
 	if family == "":

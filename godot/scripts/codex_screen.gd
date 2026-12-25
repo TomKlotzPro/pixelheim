@@ -66,7 +66,9 @@ func _open() -> void:
 	marks = Book.marks("codex")
 	var known := Bestiary.monster_ids().filter(is_met)
 	if _last.get("hero", 0) != GameState.hero.get_instance_id():
-		_last = {"hero": GameState.hero.get_instance_id(), "chosen": "", "met": known, "poured": {}}
+		# The game's first look at a full album finds it as it was left; one
+		# with a stamp or three to its name sees them stuck.
+		_last = {"hero": GameState.hero.get_instance_id(), "chosen": "", "met": known if known.size() > 3 else [], "poured": {}}
 	open_book("Codex", [0, 0, 0, 0])
 	var title := book.get_node("title") as Label
 	_set_in(title, Text.t("Codex"), _box("title"), true)
@@ -395,7 +397,8 @@ func _country() -> void:
 	var country := country_of(selected)
 	beast.add_child(Book.piece("codex/habitat_" + (country if met else "unknown")))
 	beast.add_child(Book.stamp("codex/postmark_" + (country if met or not found.is_empty() else "unknown"), marks["postmark"]))
-	var said := Text.t("Roams %s.") % ", ".join(found) if not found.is_empty() else "" if met else "???"
+	# A place's name whole at its hyphens, as on the map.
+	var said := Text.t("Roams %s.") % ", ".join(found).replace("-", "\u2011") if not found.is_empty() else "" if met else "???"
 	if said == "":
 		return
 	var mark := _box("roams")

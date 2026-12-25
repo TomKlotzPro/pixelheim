@@ -219,11 +219,14 @@ func test_what_moves_comes_to_rest_where_it_would_stand() -> void:
 	lent.progression.met = {"wolf": 4}
 	lent.progression.tricks.assign(["wolf", "crab"])
 	lent.hero.mastery = {"beasts": 37}
-	_page().close()
+	GameState.settings.reduce_motion = false
+	var first := _page()
+	assert_false(first.stamps["wolf"].visible, "a hero's very first is stuck as they look")
+	first.close()
 	lent.progression.met["crab"] = 3
 	CodexScreen._last["poured"] = {}
-	GameState.settings.reduce_motion = false
 	var moving := _page()
+	assert_true(moving.stamps["wolf"].visible, "and there from then on")
 	assert_eq(moving.selected, "crab", "opens on the one newly met")
 	assert_false(moving.stamps["crab"].visible, "its stamp still to be stuck")
 	var at_rest := func(page: CodexScreen) -> Array:
@@ -249,6 +252,9 @@ func test_a_kill_is_counted_by_its_kind_and_kept_in_the_save() -> void:
 	lent.spoils.defeat_monster(Bestiary.spawn("crab"), "", "", 1)
 	assert_eq(lent.progression.felled, {"wolf": 3, "crab": 1})
 	assert_eq(lent.hero.mastery["beasts"], 4, "and they add up to their family's")
+	lent.spoils.defeat_monster(Bestiary.spawn("dragon"), "", "", 1)
+	assert_true(lent.progression.met.has("dragon"), "Fafnyr is met")
+	assert_false(lent.progression.felled.has("dragon") or lent.hero.mastery.has("fireborn"), "and freed: no kill, and no slayer made of it")
 	var kept: Dictionary = SaveCodec.from_file(SaveCodec.to_file(lent.to_dict()))
 	assert_eq(int(ProgressionState.from_dict(kept).felled["wolf"]), 3, "saved")
 	kept.erase("felled")
