@@ -22,10 +22,10 @@ extends Screen
 ## light glow. At a fork the cards hold the scene until a walk is chosen (or
 ## put off to the skill tree); otherwise it passes a few seconds after it
 ## settles. E before the cards skips to them, and takes a walk only once it
-## has stood chosen a BREATH: pressed to hurry the show, it took one unread. The world holds still
-## meanwhile. With Reduce motion the moment holds still: the light stands at
-## once and brightens, nothing flies, rises or flashes, and the words simply
-## appear.
+## has stood chosen a BREATH: pressed to hurry the show, it took one unread.
+## The world holds still meanwhile. With Reduce motion the moment holds
+## still: the light stands at once and brightens, nothing flies, rises or
+## flashes, and the words simply appear.
 
 ## The beats, [name, seconds from the open], in order; with Reduce motion,
 ## STILL_BEATS (the light already standing, the flare a brightening).
@@ -237,6 +237,7 @@ func brings(hero: HeroState) -> Array:
 	if not choices.is_empty():
 		rows.append([Text.t("A new step on your path: choose it below"), UiStyle.CREAM])
 	return rows
+
 
 func _say_brings() -> void:
 	Layout.clear(unlocks)
@@ -639,6 +640,7 @@ func _take() -> void:
 	if stood >= BREATH:
 		_walk()
 	stood = 0.0
+
 
 ## The walk is taken; a further tier the rank already allows opens at once.
 ## With nothing further to choose, the moment passes a little after.

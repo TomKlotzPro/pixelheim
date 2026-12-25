@@ -19,9 +19,9 @@ class_name Gathering
 ## marsh reed four, what the inn and the first brew ask on day one; deep
 ## root, ember shard, grave moss and sea glass (9-12g) two; frost lily,
 ## blackiron ore and old steel (16-20g) one, their two homes taking turns
-## day by day. A patch picked stays picked until the
-## next morning. There is no tool or level to pick one, as before: the
-## foraging job only makes a second one likelier.
+## day by day. A patch picked stays picked until the next morning. There is
+## no tool or level to pick one, as before: the foraging job only makes a
+## second one likelier.
 
 ## Mixed into every shuffle and every beat: change it and every patch moves.
 const SEED := 250

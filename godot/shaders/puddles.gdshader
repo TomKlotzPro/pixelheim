@@ -24,6 +24,9 @@ shader_type canvas_item;
 // dark the hour is, 0..1 (the Storm node sets it each frame).
 global uniform vec4 ground_wet;
 
+// The sheet's own texture again: a function may not be handed TEXTURE.
+uniform sampler2D mask : filter_linear, repeat_disable;
+
 // Where the pixel lies in the plane, so puddles run on across a line.
 varying vec2 world_pos;
 // Whether a pixel mirrors a light (a puddle's open water), 0 or 1.
@@ -109,7 +112,7 @@ float noise(vec2 p) {
 // How far inside a puddle an art pixel lies, over 0 where there is water.
 // `uv` is the pixel's on the mask, `cell` a map cell's size there, `full`
 // how far the puddles have filled, 0..1.
-float inside(sampler2D mask, vec2 px, vec2 uv, vec2 cell, float full) {
+float inside(vec2 px, vec2 uv, vec2 cell, float full) {
 	vec2 ground = texture(mask, uv).rg;
 	// Every other row of squares half a square along: no grid to see.
 	float row = floor(px.y / SQUARE.y);
@@ -146,18 +149,18 @@ void fragment() {
 	// Whether rain falls here at all.
 	vec4 over = vec4(to_canvas(WET), veil(WET_DEPTH * ground_wet.x * texture(TEXTURE, UV).b));
 	vec2 step_down = vec2(0.0, TEXTURE_PIXEL_SIZE.y / 16.0);
-	if (full > 0.0 && inside(TEXTURE, px, UV, TEXTURE_PIXEL_SIZE, full) > 0.0) {
+	if (full > 0.0 && inside(px, UV, TEXTURE_PIXEL_SIZE, full) > 0.0) {
 		vec3 skyline = SKYLINE * mix(1.0, NIGHT_SKYLINE, ground_wet.w);
 		vec3 water = WATER * mix(1.0, NIGHT_WATER, ground_wet.w);
-		if (inside(TEXTURE, px - vec2(0.0, 1.0), UV - step_down, TEXTURE_PIXEL_SIZE, full) <= 0.0) {
+		if (inside(px - vec2(0.0, 1.0), UV - step_down, TEXTURE_PIXEL_SIZE, full) <= 0.0) {
 			over = vec4(to_canvas(BANK), veil(BANK_DEPTH));
 		} else {
 			mirror = 1.0;
 			vec3 c = water;
 			vec2 drift = vec2(floor(world_time * CLOUD_DRIFT), 0.0);
-			if (inside(TEXTURE, px - vec2(0.0, SHADED), UV - SHADED * step_down, TEXTURE_PIXEL_SIZE, full) <= 0.0) {
+			if (inside(px - vec2(0.0, SHADED), UV - SHADED * step_down, TEXTURE_PIXEL_SIZE, full) <= 0.0) {
 				c = water * 0.78;
-			} else if (inside(TEXTURE, px + vec2(0.0, LIT), UV + LIT * step_down, TEXTURE_PIXEL_SIZE, full) <= 0.0) {
+			} else if (inside(px + vec2(0.0, LIT), UV + LIT * step_down, TEXTURE_PIXEL_SIZE, full) <= 0.0) {
 				c = mix(water, skyline, 0.75);
 			} else if (noise((px + drift) / vec2(14.0, 4.0)) > 0.52) {
 				c = mix(water, skyline, 0.4);

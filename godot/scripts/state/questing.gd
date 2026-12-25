@@ -556,23 +556,23 @@ func delivery_dip(costs: Dictionary) -> Dictionary:
 func story_dip(what: String, costs: Dictionary) -> Dictionary:
 	var chapter: int = MainQuest.next_step(owner.progression, owner.settlement).get("chapter_number", 0)
 	var asked := {}
+	var dip := {}
 	for step: Dictionary in MainQuest.steps():
 		if int(step["chapter_number"]) != chapter or MainQuest.is_met(step, owner.progression, owner.settlement):
 			continue
-		var bill := _bill(step["when"])
-		# The story's own spend is what they are for.
-		if bill.is_empty() or bill["what"] == what:
-			continue
-		for item_id: String in bill["needs"]:
+		var bill := _story_bill(step["when"])
+		if bill.get("what", "") == what:
+			return {}  # the story's own spend is what they are for
+		for item_id: String in bill.get("needs", {}):
 			asked[item_id] = int(asked.get(item_id, 0)) + int(bill["needs"][item_id])
-			if costs.has(item_id) and _dips(item_id, asked[item_id], costs):
-				return {"step": step["text"], "item": Catalog.item_name(item_id)}
-	return {}
+			if dip.is_empty() and costs.has(item_id) and _dips(item_id, asked[item_id], costs):
+				dip = {"step": step["text"], "item": Catalog.item_name(item_id)}
+	return dip
 
 
 ## What a story step takes, {what, needs}: its project's cost, or what its
 ## quest's piece is made of until it is made; {} for any other.
-func _bill(when: Dictionary) -> Dictionary:
+func _story_bill(when: Dictionary) -> Dictionary:
 	if when["kind"] == "project":
 		return {"what": "project:" + String(when["projectId"]), "needs": Town.project(when["projectId"])["cost"]["items"]}
 	if when["kind"] != "questDone":
