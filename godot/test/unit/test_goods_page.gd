@@ -133,7 +133,8 @@ func test_crossing_the_fold_turns_buy_into_sell() -> void:
 	_sixty()
 	var counter := _counter("town_smith")
 	counter._command(_action(&"move_right")).call()
-	assert_eq(counter.tabs[counter.tab], "Sell", "nothing chosen on the shelves yet: the tabs")
+	assert_eq([counter.tabs[counter.tab], counter.selected, counter.resting], ["Buy", 0, false], "the first arrow only chooses")
+	counter.switch(1)
 	counter._command(_action(&"move_down")).call()
 	counter._command(_action(&"move_left")).call()
 	assert_eq(counter.tabs[counter.tab], "Buy")
@@ -145,6 +146,42 @@ func test_crossing_the_fold_turns_buy_into_sell() -> void:
 	assert_eq(counter.selected, 1, "on the row left there")
 	counter._command(_action(&"move_left")).call()
 	assert_eq([counter.tabs[counter.tab], counter.selected], ["Buy", 3], "and back to the good left")
+
+
+## A tap on a good chooses it and another buys it; one on the pack's side
+## opens Sell on that row; the wheel turns the shelves' page.
+func test_the_mouse_reaches_the_shelves_and_the_pack() -> void:
+	GameState.pack.items = {"forest_herb": 10, "wolf_pelt": 3}
+	GameState.settlement.town_tier = 4
+	GameState.pack.gold = 1000
+	GameState.trade.stall_shop = Economy.shop_at("town_smith")
+	# In a view of its own: GUT's panel lies over this window's right side.
+	var view := SubViewport.new()
+	view.size = Vector2i(Touch.DESIGN)
+	add_child_autofree(view)
+	var counter := ShopScreen.new()
+	screen = counter
+	view.add_child(counter)
+	await get_tree().create_timer(BookPage.RISE_S + 0.1).timeout
+	var third := Vector2(counter.marks["shelves"]["columns"][2], float(counter.marks["shelves"]["boards"][0]) - 6.0) * Book.PX
+	_tap(third)
+	assert_eq([counter.selected, counter.resting, GameState.pack.gold], [2, false, 1000], "chosen, not bought")
+	_tap(third)
+	assert_eq(GameState.pack.gold, 1000 - int(counter.rows[2]["cost"]), "bought")
+	_tap(third, MOUSE_BUTTON_WHEEL_DOWN)
+	assert_eq(counter.shelf, 1, "the next page of the shelves")
+	_tap((Vector2(counter.marks["list"]["at"][0], counter.marks["list"]["at"][1]) + Vector2(40, float(counter.marks["list"]["step"]) * 1.5)) * Book.PX)
+	assert_eq([counter.tabs[counter.tab], counter.selected], ["Sell", 1], "over the fold, on the row tapped")
+
+
+func _tap(at: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
+	for down: bool in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.position = at
+		click.global_position = at
+		click.button_index = button
+		click.pressed = down
+		screen.get_viewport().push_input(click, true)
 
 
 func _action(action: StringName) -> InputEventAction:

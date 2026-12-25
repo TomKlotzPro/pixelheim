@@ -163,7 +163,8 @@ func _command(event: InputEvent) -> Callable:
 			return _all
 		return Callable()
 	if resting:
-		for action: String in ["move_up", "move_down", "interact"]:
+		# On the shelves every arrow first only chooses, as the footer says.
+		for action: String in ["move_up", "move_down", "interact"] + (["move_left", "move_right"] if tabs[tab] == "Buy" else []):
 			if event.is_action_pressed(action):
 				return _select.bind(selected)
 	for way: Array in [["move_left", Vector2i.LEFT], ["move_right", Vector2i.RIGHT], ["move_up", Vector2i.UP], ["move_down", Vector2i.DOWN]]:
@@ -730,7 +731,9 @@ func _try_on(on: Control, item_id: String) -> void:
 	hero.scale = Vector2(Book.PX, Book.PX)
 	hero.position = (at - Vector2(0, HERO_FEET)) * Book.PX
 	hero.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	hero.play(PunyArt.pick(hero.sprite_frames, "idle", "down"))
+	hero.animation = PunyArt.pick(hero.sprite_frames, "idle", "down")
+	if not GameState.settings.reduce_motion:
+		hero.play()
 	on.add_child(hero)
 
 
