@@ -652,12 +652,13 @@ func field_hall() -> String:
 		var table := PunyInterior.placed(world.map.id + world.map.variant, "council")
 		var laid := func(cell: Vector2i) -> bool: return table.has_point(cell)
 		return "laid" if (view.buildings["tops"] as Dictionary).keys().any(laid) else "bare"
-	var house := CampsLayer.hall(view)
-	if house.size == Vector2i.ZERO or not view.layers.has("pieces"):
-		return ""
-	var lit := view.panes.filter(func(pane: Node2D) -> bool:
-		return is_instance_valid(pane) and pane.visible and house.has_point(Vector2i(pane.position) / MapView.TILE)).size()
-	return "%s panes %d" % ["scorched" if view.layers.has("ashen") else "whole", lit]
+	for house in view.homes:
+		if house["piece"] not in ["hall", "far_hall"] or not view.houses.has(house["rect"]):
+			continue
+		var stood: Node2D = view.houses[house["rect"]]
+		var lit := stood.get_children().filter(func(part: Node) -> bool: return part.has_meta("cell") and (part as CanvasItem).visible).size()
+		return "%s panes %d" % ["whole" if (stood.get_child(0) as CanvasItem).self_modulate == Color.WHITE else "scorched", lit]
+	return ""
 
 
 func field_hamlet() -> String:
@@ -1200,7 +1201,7 @@ func field_shadows() -> String:
 		return ""
 	var group: CanvasItem = view.layers["shadows"]
 	var sun := roundi(DayNight.sun(GameState.world.steps).z * 100.0) if group.visible else 0
-	return "standing %d houses %d sun %d" % [view.casters.size(), ShadowsLayer.houses_of(view.buildings["pieces"]).size() if view.layers.has("pieces") else 0, sun]
+	return "standing %d houses %d sun %d" % [view.casters.size(), view.house_shadows.size(), sun]
 
 
 func field_shortcut() -> String:

@@ -6,10 +6,10 @@ class_name Skyline
 ## roofs the village doesn't have: nothing of the place the hero walks in.
 ## Now the block is the village itself, small: the town map as it stands
 ## (its ruins, its rebuilt houses, what each age added) read into the block
-## cell by cell, and drawn with the town's own pieces - every house a hip-
-## roofed wing in its own roof's colour (PunyTown), its windows lit at
-## night and smoke from its roof; the river and its bridge, the
-## streets, the fields and the woods on Shade's ground; ash and charred logs
+## cell by cell - every house drawn small, by the same hand and with the same
+## roof as from its own street (HouseArt, tools/hand/houses_far.py), its
+## windows lit at night and smoke from its chimneys; the river and its bridge,
+## the streets, the fields and the woods on Shade's ground; ash and charred logs
 ## where a house still lies burnt; and one ring of the town's own rampart
 ## round it, its gatehouse where the road comes in as the town draws it
 ## (Rampart: the same stone, towers, raised portcullis, and as scorched while
@@ -47,11 +47,6 @@ const SPANS := ["bridge", "dock"]
 const WELL := 815
 ## A burnt house's remains, seen small: his fallen logs and stumps.
 const DEBRIS := [703, 784, 811, 838]
-## A chimney stack on a roof tall enough to carry one, as the town's gables
-## wear it (PunyTown.CHIMNEY's foot), and where each roof's smoke leaves it,
-## from the cell's top-left.
-const CHIMNEY := 2093
-const SMOKE_AT := Vector2(8, 5)
 
 
 ## The village in the overworld's block (empty without one):
@@ -62,20 +57,18 @@ const SMOKE_AT := Vector2(8, 5)
 ##   them (scorched while `ruins` stand);
 ## - objects: cell -> Shade's overworld tile (wells, burnt logs);
 ## - growth: cell -> his trees and wheat;
-## - pieces, decor: cell -> Medieval Age tile (the houses, their chimneys);
+## - houses: each house as MapView.homes has a town's: its "rect", its "door",
+##   its "piece" (HouseArt.far_of);
 ## - roofs: cell -> the roof kind of the house standing on it (the map
 ##   screen colours each house by it, PIX-266);
-## - smoke: where each roof's smoke rises, in map pixels;
 ## - lamps: the cells the town's lamps light at night;
-## - ruins: the burnt houses, in the block's cells, smouldering;
-## - hall: the town hall's house, in the block's cells (PIX-516: dark and
-##   scorched on the Night of Ash from afar too).
+## - ruins: the burnt houses, in the block's cells, smouldering.
 ## `town` is the town map as it has grown, `ruins` its burnt houses (Town.ruins'
 ## rects).
 static func plan(grid: Dictionary, town: MapData, ruins: Array = []) -> Dictionary:
 	var out := {
-		"block": Rect2i(), "ground": {}, "rampart": {}, "objects": {}, "growth": {}, "pieces": {}, "decor": {},
-		"roofs": {}, "smoke": [], "lamps": [], "ruins": [],
+		"block": Rect2i(), "ground": {}, "rampart": {}, "objects": {}, "growth": {}, "houses": [] as Array[Dictionary],
+		"roofs": {}, "lamps": [], "ruins": [],
 	}
 	var outer := block(grid)
 	var room := outer.grow(-1)
@@ -281,24 +274,7 @@ static func _houses(town: MapData, room: Rect2i, cols: Array[Vector2i], rows: Ar
 				taken[Vector2i(x, y)] = true
 				out["ground"][Vector2i(x, y)] = "grass"
 				out["roofs"][Vector2i(x, y)] = kind
-		var pieces := PunyTown.wing_house(rect, door_x, kind)
-		# A window in every bit of wall but the door (and a wide house's
-		# corner posts): from afar the houses are small, and each shows its
-		# light at night.
-		for x in range(rect.position.x, rect.end.x):
-			var wall := Vector2i(x, rect.end.y - 1)
-			if x != door_x and (rect.size.x <= 3 or pieces.get(wall, -1) == PunyTown.WALL):
-				pieces[wall] = PunyTown.WINDOW
-		out["pieces"].merge(pieces, true)
-		# A stack and its smoke on a roof tall enough to carry one (on a low
-		# roof the stack hid the roof); a low roof doesn't smoke, as no smoke
-		# rises from a roof without a chimney.
-		var chimney := Vector2i(rect.end.x - 2 if rect.size.x >= 3 else rect.end.x - 1, rect.position.y)
-		if rect.size.y >= 3:
-			out["decor"][chimney] = CHIMNEY
-			out["smoke"].append(Vector2(chimney * PunyTerrain.TILE) + SMOKE_AT)
-		if (town.portals.get(door, {}) as Dictionary).get("mapId", "") == "town_hall":
-			out["hall"] = rect
+		out["houses"].append({"rect": rect, "door": Vector2i(door_x, rect.end.y - 1), "piece": HouseArt.far_of(door)})
 	return taken
 
 

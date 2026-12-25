@@ -16,7 +16,10 @@ class_name HouseArt
 ## moves ("sway").
 
 const TILE := MapView.TILE
-const FAMILIES := ["houses_town", "houses_homes", "houses_hubs"]
+const FAMILIES := ["houses_town", "houses_homes", "houses_sites", "houses_hubs", FAR]
+## The village's houses seen from the Reach, small: "far_" before the name each
+## has in the town.
+const FAR := "houses_far"
 ## Which picture stands at each door, by map.
 const STANDS := {
 	"town": {
@@ -35,8 +38,8 @@ const STANDS := {
 	"mountain_road": {Vector2i(17, 5): "morvax_forge"},
 }
 ## The burnt houses that kept something of their own, by their door; the
-## others are a frame of their size.
-const BURNT := {Yards.INN: "inn_burnt", Yards.FORGE: "smith_burnt", Yards.ODO: "shop_burnt", Yards.VEX: "alchemist_burnt"}
+## others are a ruin of their size.
+const BURNT := {Yards.VEX: "alchemist_burnt"}
 ## What the hubs raise as their roads fill (Hubs, Hamlet's dressing), and how
 ## many cells wide the ground each blocks is: Saltmere's lighthouse, Gunnar's
 ## lodge.
@@ -83,10 +86,7 @@ static func plan(map_id: String, grid: Dictionary) -> Array[Dictionary]:
 static func frames(grid: Dictionary) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for ruin: Dictionary in Town.ruins([]):
-		var piece: String = BURNT.get(ruin["door"], "")
-		if about(piece).is_empty():
-			piece = sized("burnt", ruin["rect"], out.size())
-		out.append({"rect": ruin["rect"], "door": ruin["door"], "piece": piece})
+		out.append({"rect": ruin["rect"], "door": ruin["door"], "piece": BURNT.get(ruin["door"], sized("burnt", ruin["rect"], out.size()))})
 	for tier in range(1, Town.MAX_TIER + 1):
 		for project: Dictionary in Town.age(tier).get("projects", []):
 			if project.has("site"):
@@ -113,8 +113,17 @@ static func unfenced(planned: Dictionary, frames: Array[Dictionary]) -> Dictiona
 ## The `state` ("burnt", "raised") picture of a house of `rect`'s size, the
 ## `turn`th of them where there are several, or "" for none.
 static func sized(state: String, rect: Rect2i, turn: int) -> String:
-	var all := WorldArt.named(FAMILIES[1], "%s_%dx%d" % [state, rect.size.x, rect.size.y])
-	return all[turn % all.size()] if not all.is_empty() else ""
+	for family: String in FAMILIES:
+		var all := WorldArt.named(family, "%s_%dx%d" % [state, rect.size.x, rect.size.y])
+		if not all.is_empty():
+			return all[turn % all.size()]
+	return ""
+
+
+## The picture of the town's house with its door at `door` as it is seen from
+## the Reach ("" for none).
+static func far_of(door: Vector2i) -> String:
+	return "far_" + String(STANDS["town"][door]) if STANDS["town"].has(door) else ""
 
 
 ## Where the foot of a picture on `rect` (cells) stands, in map pixels.
@@ -137,13 +146,14 @@ static func door_of(house: Dictionary) -> Rect2:
 	return Rect2(from, Vector2(float(door[2]) - float(door[0]) + 1.0, float(door[3]) - float(door[1]) + 1.0))
 
 
-## One of the map's houses standing (`plan`): its picture, its board over the
-## street, its smoke. On the Night of Ash the hall alone still stands, nobody
-## in it (PIX-516): dark, and scorched as the gatehouse is.
+## One of the map's houses standing (`plan`, Skyline's): its picture, its board
+## over the street, its smoke. On the Night of Ash the hall alone still stands,
+## nobody in it (PIX-516): dark, and scorched as the gatehouse is, from the
+## Reach too.
 static func raise(view: MapView, house: Dictionary) -> void:
 	if house["piece"] == "":
 		return
-	var empty: bool = GameState.progression.prologue != Prologue.DONE and view.data.id == "town"
+	var empty: bool = GameState.progression.prologue != Prologue.DONE and (view.data.id == "town" or not view.skyline.is_empty())
 	var at := foot_of(house["rect"])
 	var root := stand(view, house["piece"], at, empty)
 	view.houses[house["rect"]] = root
@@ -187,8 +197,9 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 	view.house_shadows.append(shadow_of(piece, at))
 	if empty:
 		return root
+	var smoke := "far" if family == FAR else ("forge" if piece in FORGES else "cottage")
 	for chimney: Array in facts["chimneys"]:
-		SettlementsLayer.add_smoke_thread(view, point(piece, at, chimney), "forge" if piece in FORGES else "cottage")
+		SettlementsLayer.add_smoke_thread(view, point(piece, at, chimney), smoke)
 	var flame := Vector2i(int(facts["lamp"][0]), int(facts["lamp"][1])) if facts["lamp"] != null else Vector2i(-1, -1)
 	if flame.x >= 0:
 		root.set_meta("halo", _lantern(view, point(piece, at, facts["lamp"])))
@@ -198,7 +209,9 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 		pane.set_meta("cell", Vector2i((at + pane.offset) / TILE))
 		root.add_child(pane)
 		view.panes.append(pane)
-		if not box.grow(1).has_point(flame) and WorldArt.foot(family, piece).y - box.end.y <= GROUND_FLOOR:
+		# From afar its glass alone: the village's lamps light its streets, and a
+		# light for every window crowded the ground's blocks.
+		if family != FAR and not box.grow(1).has_point(flame) and WorldArt.foot(family, piece).y - box.end.y <= GROUND_FLOOR:
 			var light := Lights.make(Vector2(at.x + pane.offset.x + box.size.x / 2.0, at.y), MapView.WINDOW_SPILL, Lights.WINDOW, Lights.WINDOW_ENERGY, false, Lights.spill())
 			view.props.add_child(light)
 			pane.set_meta("light", light)
@@ -219,10 +232,14 @@ static func rise(piece: String) -> float:
 	return WorldArt.foot(family_of(piece), piece).y - TILE + 2.0
 
 
-## A burnt house or a frame going up (`frames`), walked round and into: what
-## lies inside its posts flat on the ground, its back row and its front one
-## standing among the actors, each on its own foot.
+## A burnt house or a frame going up (`frames`). A frame stands whole, nobody
+## walks in it; a ruin is walked round and into: its floor flat on the ground,
+## its far wall and its near one, knee high, standing among the actors, each on
+## its own foot.
 static func lay(view: MapView, frame: Dictionary) -> void:
+	if frame["door"].x < 0:
+		stand(view, frame["piece"], foot_of(frame["rect"]))
+		return
 	for part: Sprite2D in slabs(frame):
 		if part.has_meta("flat"):
 			view.ground.add_child(part)
@@ -239,9 +256,11 @@ static func slabs(frame: Dictionary) -> Array[Sprite2D]:
 	var whole := WorldArt.texture(family, piece)
 	var foot := WorldArt.foot(family, piece)
 	var rect: Rect2i = frame["rect"]
-	var back := foot.y - (rect.size.y - 1) * TILE
+	# A frame going up (RebuildRise's, a site's) is all of it one wall.
+	var back := float(about(piece).get("back", 0.0))
+	var front := float(about(piece).get("front", 0.0))
 	var out: Array[Sprite2D] = []
-	for span: Vector2 in [Vector2(back, foot.y - TILE), Vector2(0, back), Vector2(foot.y - TILE, whole.region.size.y)]:
+	for span: Vector2 in [Vector2(back, front), Vector2(0, back), Vector2(front, whole.region.size.y)]:
 		var cut := AtlasTexture.new()
 		cut.atlas = whole.atlas
 		cut.region = Rect2(whole.region.position + Vector2(0, span.x), Vector2(whole.region.size.x, span.y - span.x))

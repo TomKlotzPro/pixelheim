@@ -308,12 +308,6 @@ static func _ground_layers(view: MapView) -> Node2D:
 		flowers.material = view.flowers_sway
 		root.add_child(flowers)
 		view.layers["flowers"] = flowers
-	# The village far off, and what stands on its roofs (Skyline).
-	for part: String in ["pieces", "decor"]:
-		if not view.buildings[part].is_empty():
-			var houses := MapView.tile_layer_of(PunyTown.tileset())
-			root.add_child(houses)
-			view.layers[part] = houses
 	return root
 
 
@@ -416,8 +410,8 @@ static func _street_rows(view: MapView, i: int) -> void:
 
 
 ## What stands on the ground but the objects: the village far off's wells,
-## Pixelheim's rampart and its gatehouse, a gate in the rock, growth, the
-## flowers and the houses.
+## Pixelheim's rampart and its gatehouse, a gate in the rock, growth and the
+## flowers.
 static func _ground_pieces(view: MapView) -> void:
 	if not view.skyline.is_empty():
 		for cell: Vector2i in view.skyline["objects"]:
@@ -443,10 +437,6 @@ static func _ground_pieces(view: MapView) -> void:
 	if view.layers.has("flowers"):
 		for cell: Vector2i in view.outdoor_props["flat"]:
 			PunyTown.place(view.layers["flowers"], cell, view.outdoor_props["flat"][cell])
-	for part: String in ["pieces", "decor"]:
-		if view.layers.has(part):
-			for cell: Vector2i in view.buildings[part]:
-				PunyTown.place(view.layers[part], cell, view.buildings[part][cell])
 	if view.sliced:
 		for layer: Node in view.ground.get_children():
 			if layer is TileMapLayer and layer not in [view.ground_layer, view.rim_layer, view.crown_layer]:

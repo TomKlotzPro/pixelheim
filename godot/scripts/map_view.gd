@@ -88,9 +88,9 @@ var _rampart_layers: Array[TileMapLayer] = []
 ## Every material that reads the region's masks (region_tint.gdshader), to
 ## hand them a neighbour's masks beside their own (set_masks).
 var _toned: Array[ShaderMaterial] = []
-## Houses (PunyTown) or a room (PunyInterior): {"pieces", "decor", "freed"},
-## a room adding "floor", "walls", "void" and "over".
-var buildings := {"pieces": {}, "decor": {}, "freed": []}
+## A room (PunyInterior): {"pieces", "floor", "walls", "void", "over"...}; in
+## the open its "pieces" alone, and none.
+var buildings := {"pieces": {}}
 ## Outdoor props (PunyProps): {"props", "flat", "drawn"}.
 var outdoor_props := {"props": [], "flat": {}, "drawn": {}}
 ## Field decor that blocks: cell -> Puny World tile.
@@ -257,8 +257,8 @@ var ruins := {}
 ## fort, a hut's; empty on a map without any.
 var stone_walls := {}
 ## What a building rising on the town's tour lifts out and puts back
-## (PIX-264): the houses' layers and the flat flowers' ("pieces", "decor",
-## "flowers"), and each outdoor prop's node by its cell.
+## (PIX-264): the flat flowers' layer ("flowers"), and each outdoor prop's node
+## by its cell.
 var layers := {}
 var prop_nodes := {}
 ## What each part of `build` took, in ms, when `timed` (the harness's
@@ -434,7 +434,7 @@ func _plan_houses() -> void:
 	patch_decks = KeptGround.decks(data)
 	# Far off (the overworld) the town's block of roofs is the village, small.
 	var near := data.id not in PunyTerrain.SKYLINE_MAPS
-	buildings = {"pieces": {}, "decor": {}, "freed": []}
+	buildings = {"pieces": {}}
 	homes = HouseArt.plan(data.id, data.grid) if near else ([] as Array[Dictionary])
 	frames = HouseArt.frames(data.grid) if data.id == "town" else ([] as Array[Dictionary])
 	# What a house covers is house, but for its door: its corners stop the
@@ -453,7 +453,7 @@ func _plan_houses() -> void:
 		var done := Town.done_projects(GameState.settlement)
 		var ruins: Array = Town.ruins(done).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"])
 		skyline = KeptGround.skyline(data, done, ruins)
-		buildings = {"pieces": skyline["pieces"], "decor": skyline["decor"], "freed": []}
+		homes = skyline["houses"]
 	# One wall round the village, its gatehouse where the road runs through
 	# (PIX-248): the town's, or the ring round it far off.
 	rampart = {}
@@ -864,8 +864,8 @@ func _field_rows(i: int) -> void:
 			_add_field_decor(Vector2i(x, y))
 
 
-## A room's windows, in its walls, and its fires. The village far off has its
-## own; a house lights its own (HouseArt.stand).
+## A room's windows, in its walls, and its fires; a house lights its own
+## (HouseArt.stand).
 func _decor_lights() -> void:
 	var built: Dictionary = buildings.get("walls", {}).merged(buildings["pieces"], true)
 	var room := buildings.has("floor")
@@ -878,8 +878,6 @@ func _decor_lights() -> void:
 			var beam := Lights.daylight(Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), SUN_REACH, Lights.SUN, Lights.SUN_ENERGY, Lights.shaft())
 			props.add_child(beam)
 			beams.append(beam)
-		elif tile == PunyTown.WINDOW and not skyline.is_empty():
-			_add_far_window(cell)
 		elif PunyInterior.FIRE_TILES.has(tile):
 			# A hearth or a forge warms the room it's in, and embers rise off
 			# it (PIX-225).
@@ -947,20 +945,6 @@ func _add_candle(at: Vector2) -> void:
 	props.add_child(light)
 	halo.set_meta("light", light)
 	flames.append(halo)
-
-
-## A window of the village far off, lit at night: its glass alone (its lamps
-## light its streets, and a light for every window crowded the ground's
-## blocks).
-func _add_far_window(cell: Vector2i) -> void:
-	var pane := Sprite2D.new()
-	pane.texture = LampArt.panes()
-	pane.centered = false
-	pane.position = Vector2(cell * TILE)
-	pane.material = Lights.unshaded()
-	pane.add_to_group("decor")
-	props.add_child(pane)
-	panes.append(pane)
 
 
 ## The chests and the treasure on the ground, as they stand; and the old

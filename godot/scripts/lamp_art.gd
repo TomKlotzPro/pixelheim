@@ -4,11 +4,9 @@ class_name LampArt
 ## torch, cold: a dark speck on the road that read as a bug, and at night
 ## every lit window a round orb on the wall. Now a lamp is a post with a
 ## lantern on it, drawn here in a few pixels of Shade's palette: its glass cold by day, lit at night
-## (`glass`, the only part the dark doesn't touch). A lit window is its own
-## glass lit amber (`panes`), the frame left in the night, and a room's
-## windows by day are its glass full of the sky (`day_panes`). Pixelheim's
-## lamps come in two more looks (PIX-524: every lamp was the one post): a
-## lamp on a bracket for a house's corner and the square's post with a
+## (`glass`, the only part the dark doesn't touch). A room's windows by day are
+## the window tile's glass full of the sky (`day_panes`). Pixelheim's square has
+## a look of its own (PIX-524: every lamp was the one post), a post with a
 ## lantern either side (`look`).
 ## The hero's own Tin Lantern hangs in their hand (PIX-530, `hand`), its
 ## glass lit over it in the dark (`hand_glass`).
@@ -122,9 +120,6 @@ const LOOKS := {
 const HALO_AT := Vector2(8.0, 10.0)
 ## A lit window's glass (the title's too): lamplight above, warmer below,
 ## the glazing bars' shadows amber.
-const PANE_TOP := Color("ffd27a")
-const PANE_LOW := Color("ffbb55")
-const PANE_BARS := Color("c9772e")
 ## A room's window by day: the sky through it, pale, a little deeper below.
 const SKY_TOP := Color("e3f1f6")
 const SKY_LOW := Color("b9d6e4")
@@ -144,7 +139,6 @@ static func picture(rows: Array) -> Image:
 
 
 static var _looks := {}
-static var _panes: ImageTexture
 static var _day_panes: ImageTexture
 static var _hand: ImageTexture
 static var _hand_glass: ImageTexture
@@ -238,14 +232,6 @@ static func hand_glass() -> ImageTexture:
 	if _hand_glass == null:
 		_hand_glass = ImageTexture.create_from_image(picture(HAND_LIT))
 	return _hand_glass
-
-
-## The window tile's glass lit (the frame stays in the night): drawn over a
-## lit window at night, and over the title's village.
-static func panes() -> ImageTexture:
-	if _panes == null:
-		_panes = _glazed(PANE_TOP, PANE_LOW, PANE_BARS)
-	return _panes
 
 
 ## A room's window by day, the sky through its glass.

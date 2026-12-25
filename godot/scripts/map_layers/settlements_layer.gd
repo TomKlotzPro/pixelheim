@@ -57,8 +57,6 @@ func build(view: MapView, slices: Slicer) -> void:
 ## night (its windows light with the town's). Small glows with small lights:
 ## the village is small here.
 static func _add_village_life(view: MapView) -> void:
-	for at: Vector2 in view.skyline["smoke"]:
-		add_smoke_thread(view, at, "far")
 	for ruin: Rect2i in view.skyline["ruins"]:
 		CampsLayer._add_smoke(view, ruin, VILLAGE_RUIN_SMOKE)
 	# Every lamp glows, but the town's lamps stand close here, small: one

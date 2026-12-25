@@ -1,0 +1,19 @@
+{
+  "far_alchemist": {"at": [88, 0, 72, 52], "frames": 1, "cells": [3, 2], "foot": [36, 51], "door": [33, 41, 38, 49], "chimneys": [[21, 9], [51, 6]], "lamp": null, "sign": null, "sway": []},
+  "far_barn": {"at": [160, 0, 56, 52], "frames": 1, "cells": [2, 2], "foot": [28, 51], "door": [17, 41, 22, 49], "chimneys": [], "lamp": null, "sign": null, "sway": []},
+  "far_blue_house": {"at": [216, 0, 56, 52], "frames": 1, "cells": [2, 2], "foot": [28, 51], "door": [17, 41, 22, 49], "chimneys": [[18, 10]], "lamp": null, "sign": null, "sway": []},
+  "far_cottage_east": {"at": [272, 0, 56, 52], "frames": 1, "cells": [2, 2], "foot": [28, 51], "door": [17, 41, 22, 49], "chimneys": [[19, 11]], "lamp": null, "sign": null, "sway": []},
+  "far_cottage_moss": {"at": [328, 0, 56, 52], "frames": 1, "cells": [2, 2], "foot": [28, 51], "door": [17, 41, 22, 49], "chimneys": [[36, 11]], "lamp": null, "sign": null, "sway": []},
+  "far_cottage_thatch": {"at": [384, 0, 56, 52], "frames": 1, "cells": [2, 2], "foot": [28, 51], "door": [17, 41, 22, 49], "chimneys": [[22, 9]], "lamp": null, "sign": null, "sway": []},
+  "far_crimson_house": {"at": [440, 0, 72, 52], "frames": 1, "cells": [3, 2], "foot": [36, 51], "door": [33, 41, 38, 49], "chimneys": [[29, 10], [43, 10]], "lamp": null, "sign": null, "sway": []},
+  "far_farmhouse": {"at": [512, 0, 56, 52], "frames": 1, "cells": [2, 2], "foot": [28, 51], "door": [33, 41, 38, 49], "chimneys": [[21, 9]], "lamp": null, "sign": null, "sway": []},
+  "far_hall": {"at": [568, 0, 72, 52], "frames": 1, "cells": [3, 2], "foot": [36, 51], "door": [33, 41, 38, 49], "chimneys": [], "lamp": null, "sign": null, "sway": []},
+  "far_home_moss": {"at": [640, 0, 56, 52], "frames": 1, "cells": [2, 2], "foot": [28, 51], "door": [17, 41, 22, 49], "chimneys": [[20, 9]], "lamp": null, "sign": null, "sway": []},
+  "far_home_tile": {"at": [696, 0, 56, 52], "frames": 1, "cells": [2, 2], "foot": [28, 51], "door": [17, 41, 22, 49], "chimneys": [[20, 8]], "lamp": null, "sign": null, "sway": []},
+  "far_home_tile_west": {"at": [752, 0, 56, 52], "frames": 1, "cells": [2, 2], "foot": [28, 51], "door": [17, 41, 22, 49], "chimneys": [[37, 9]], "lamp": null, "sign": null, "sway": []},
+  "far_home_wide": {"at": [808, 0, 72, 52], "frames": 1, "cells": [3, 2], "foot": [36, 51], "door": [33, 41, 38, 49], "chimneys": [[20, 13], [36, 6]], "lamp": null, "sign": null, "sway": []},
+  "far_inn": {"at": [0, 0, 88, 68], "frames": 1, "cells": [4, 3], "foot": [44, 67], "door": [33, 57, 38, 65], "chimneys": [[24, 6]], "lamp": null, "sign": null, "sway": []},
+  "far_lawn_house": {"at": [880, 0, 72, 52], "frames": 1, "cells": [3, 2], "foot": [36, 51], "door": [33, 41, 38, 49], "chimneys": [[25, 10], [46, 10]], "lamp": null, "sign": null, "sway": []},
+  "far_shop": {"at": [952, 0, 72, 52], "frames": 1, "cells": [3, 2], "foot": [36, 51], "door": [33, 41, 38, 49], "chimneys": [[21, 9]], "lamp": null, "sign": null, "sway": []},
+  "far_smith": {"at": [0, 68, 72, 52], "frames": 1, "cells": [3, 2], "foot": [36, 51], "door": [33, 41, 38, 49], "chimneys": [[51, 5]], "lamp": null, "sign": null, "sway": []}
+}

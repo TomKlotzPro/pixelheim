@@ -117,11 +117,7 @@ func set_night(view: MapView, night: bool) -> void:
 ## The map's shadows: what stands (laid in `standing`), then the houses, in
 ## one group on the ground.
 static func _lay(view: MapView, standing: _Mesh, beside: Dictionary) -> void:
-	var houses := view.house_shadows.duplicate()
-	if view.layers.has("pieces"):
-		for far in houses_of(view.buildings["pieces"]):
-			houses.append(Rect2(far.position * TILE, far.size * TILE))
-	if standing.points.is_empty() and houses.is_empty() and view.beside_casters.is_empty():
+	if standing.points.is_empty() and view.house_shadows.is_empty() and view.beside_casters.is_empty():
 		return
 	var group := CanvasGroup.new()
 	group.material = _group_shade()
@@ -136,8 +132,8 @@ static func _lay(view: MapView, standing: _Mesh, beside: Dictionary) -> void:
 		var piece := (beside.get(id, _Mesh.new()) as _Mesh).piece(false)
 		group.add_child(piece)
 		(view.beside_nodes.get_or_add(id, []) as Array).append(piece)
-	if not houses.is_empty():
-		group.add_child(_houses(houses))
+	if not view.house_shadows.is_empty():
+		group.add_child(_houses(view.house_shadows))
 	view.ground.add_child(group)
 	_settle(view, group)
 	view.layers["shadows"] = group
@@ -160,29 +156,6 @@ static func _houses(houses: Array[Rect2]) -> MeshInstance2D:
 		var ground := roundi(drawn.size.y * HOUSE_GROUND)
 		mesh.add(Vector2(drawn.get_center().x, drawn.end.y - ground / 2.0), Vector2i(roundi(drawn.size.x), ground), roundi(drawn.size.y * HOUSE_RISE))
 	return mesh.piece(true)
-
-
-## Each house in `pieces` (cells of their drawing, PunyTown.compose): the
-## cells of houses that touch drawn as one, by their bounds.
-static func houses_of(pieces: Dictionary) -> Array[Rect2i]:
-	var out: Array[Rect2i] = []
-	var seen := {}
-	for start: Vector2i in pieces:
-		if seen.has(start):
-			continue
-		seen[start] = true
-		var bounds := Rect2i(start, Vector2i.ONE)
-		var todo: Array[Vector2i] = [start]
-		while not todo.is_empty():
-			var cell: Vector2i = todo.pop_back()
-			bounds = bounds.merge(Rect2i(cell, Vector2i.ONE))
-			for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-				var next := cell + step
-				if pieces.has(next) and not seen.has(next):
-					seen[next] = true
-					todo.append(next)
-		out.append(bounds)
-	return out
 
 
 ## Over the ground and all that lies flat on it, under the cliffs, the
