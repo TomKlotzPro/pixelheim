@@ -1,0 +1,203 @@
+"""The world's one paintbox, and cels that store a matter and a tone, never a loose colour (needs numpy and Pillow).
+
+Every family of the world's pictures (houses, trees, folk, beasts, things) is drawn by a script beside this one that
+imports it. A pixel is an int `code = ramp*8 + tone` (-1: air): shade, snow and night are look-ups on it, so a thing is
+drawn once. The look to hold is .claude/skills/pixelheim-godot/target/day.png and night.png.
+"""
+import json
+import numpy as np
+from PIL import Image, ImageDraw
+
+W, H = 427, 240
+
+# Dark to light. Lights turn warm, shades turn to blue and plum.
+# Six tones a matter at most. Below them the deepest gaps fall into two darks that all share, and that ties the picture together.
+PLUM, DEEP = '4a3350', '182c42'
+PAINTBOX = {
+    'ink':     ['2e2036', PLUM, DEEP],
+    'grass':   ['2d6d50', '438a4c', '62a34a', '84b94b', 'a9ce55', 'dfe88a'],
+    'leaf':    [DEEP, '1e4a4b', '2a6a4d', '458c47', '78b03f', 'b7d650', 'eef095'],
+    'pine':    [DEEP, '1d4650', '286354', '3f8359', '74a95c', 'b4cf72'],
+    'earth':   [PLUM, '74505f', '976b6c', 'ba8d7b', 'dab08c', 'edcca1', 'f9e5bf'],
+    'tile':    [PLUM, '7a2f43', 'a94343', 'cf5f44', 'e98750', 'f8b46c', 'ffe2a4'],
+    'thatch':  ['4b3345', '74504c', 'a07850', 'c9a057', 'e6c66c', 'f7e59c'],
+    'plaster': ['6b5a7d', '9a86a0', 'c8b2b0', 'e8d5bb', 'f8ecd0', 'fffbec'],
+    'timber':  ['35203a', '55303e', '7b4a42', 'a26a4a', 'c98f5c', 'e9bd80'],
+    'stone':   ['3b3656', '5a5678', '7f7d98', 'a6a5b2', 'cbc8c4', 'ebe6d8'],
+    'water':   ['1b2f57', '1f5078', '2a7a92', '46a5a4', '80cdb6', 'c6efd0'],
+    'skin':    ['7a3b45', 'b0654c', 'dc9866', 'f6c795', 'ffe6c2'],
+    'petal':   ['6a3f6e', 'ad6a94', 'e29ab4', 'f8c8ce', 'fff1ea'],
+    'red':     ['5a1a40', '98264a', 'd63a48', 'f46c56', 'ffab84'],
+    'blue':    ['27306a', '3a57a0', '558dcc', '8fc6e6', 'd4f0f4'],
+    'lilac':   ['4a3a78', '7563aa', 'a695d0', 'd2c6ea', 'f4effa'],
+    'hair':    ['7a2c38', 'b84a2e', 'e67a34', 'fbb050', 'ffdd8a'],
+    'flame':   ['a8402e', 'ea7a2e', 'fbb440', 'ffe07a', 'fffbd8'],
+}
+NAMES = list(PAINTBOX)
+RAMP = {n: i for i, n in enumerate(NAMES)}
+SIZE = np.array([len(PAINTBOX[n]) for n in NAMES])
+DAY = np.zeros((len(NAMES) * 8, 3), np.uint8)
+for _n, _hexes in PAINTBOX.items():
+    for _t in range(8):
+        _h = _hexes[min(_t, len(_hexes) - 1)]
+        DAY[RAMP[_n] * 8 + _t] = [int(_h[i:i + 2], 16) for i in (0, 2, 4)]
+
+
+def C(ramp, tone):
+    return RAMP[ramp] * 8 + int(max(0, min(SIZE[RAMP[ramp]] - 1, tone)))
+
+
+INK = C('ink', 0)
+
+
+def shift(code, by):
+    """The same matter `by` tones lighter (or darker), kept on its ramp."""
+    code = np.asarray(code)
+    r, t = code // 8, code % 8
+    return np.where(code < 0, code, r * 8 + np.clip(t + by, 0, SIZE[np.clip(r, 0, len(SIZE) - 1)] - 1))
+
+
+def rng(seed):
+    return np.random.default_rng(seed)
+
+
+def noise(h, w, scale, seed, sy=None):
+    """Smooth value noise in 0..1, `scale` px a cell (`sy`: its own height)."""
+    sy = sy or scale
+    g = rng(seed).random((int(h / sy) + 3, int(w / scale) + 3))
+    y, x = np.arange(h) / sy, np.arange(w) / scale
+    yi, xi = y.astype(int), x.astype(int)
+    fy, fx = y - yi, x - xi
+    fy, fx = (fy * fy * (3 - 2 * fy))[:, None], (fx * fx * (3 - 2 * fx))[None, :]
+    a, b = g[yi][:, xi], g[yi][:, xi + 1]
+    c, d = g[yi + 1][:, xi], g[yi + 1][:, xi + 1]
+    return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
+
+
+def poly(h, w, pts):
+    im = Image.new('1', (w, h))
+    ImageDraw.Draw(im).polygon([(round(x), round(y)) for x, y in pts], fill=1, outline=1)
+    return np.array(im)
+
+
+def ellipse(h, w, cx, cy, rx, ry):
+    y, x = np.mgrid[0:h, 0:w]
+    return ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1
+
+
+def move(m, dx, dy, fill=False):
+    """A mask or a code map moved by whole pixels."""
+    out = np.full_like(m, fill)
+    h, w = m.shape
+    out[max(0, dy):h + min(0, dy), max(0, dx):w + min(0, dx)] = m[max(0, -dy):h + min(0, -dy), max(0, -dx):w + min(0, -dx)]
+    return out
+
+
+def grow(m):
+    return m | move(m, 1, 0) | move(m, -1, 0) | move(m, 0, 1) | move(m, 0, -1)
+
+
+def tidy(idx, mask, times=1):
+    """No lone pixel: one unlike its four neighbours takes the tone most of them share."""
+    for _ in range(times):
+        n = [np.where(move(mask, dx, dy), move(idx, dx, dy, -99), -99) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+        lone = mask & np.all([k != idx for k in n], axis=0)
+        st = np.sort(np.stack(n), axis=0)
+        most = np.where(st[1] == st[2], st[1], np.where(st[2] == st[3], st[2], np.where(st[0] == st[1], st[0], st[3])))
+        idx = np.where(lone & (most != -99), most, idx)
+    return idx
+
+
+class Cel:
+    """A piece on its own clear canvas. `glow`: codes shown as they are at night (a flame, a lit pane)."""
+
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+        self.c = np.full((h, w), -1, int)
+        self.glow = np.full((h, w), -1, int)
+
+    @property
+    def a(self):
+        return self.c >= 0
+
+    def fill(self, mask, ramp, tone):
+        """Paints `tone` (a number or a map of them) of `ramp` where `mask` is."""
+        t = np.clip(np.broadcast_to(np.asarray(tone), mask.shape).astype(int), 0, SIZE[RAMP[ramp]] - 1)
+        self.c = np.where(mask, RAMP[ramp] * 8 + t, self.c)
+        self.glow = np.where(mask, -1, self.glow)
+
+    def dot(self, x, y, code):
+        x, y = int(x), int(y)
+        if 0 <= x < self.w and 0 <= y < self.h:
+            self.c[y, x], self.glow[y, x] = code, -1
+
+    def rect(self, x0, y0, x1, y1, code):
+        """Both ends in."""
+        self.c[max(0, y0):y1 + 1, max(0, x0):x1 + 1] = code
+        self.glow[max(0, y0):y1 + 1, max(0, x0):x1 + 1] = -1
+
+    def line(self, x0, y0, x1, y1, code):
+        n = int(max(abs(x1 - x0), abs(y1 - y0), 1))
+        for i in range(n + 1):
+            self.dot(round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n), code)
+
+    def shade(self, mask, by):
+        self.c = np.where(mask & self.a, shift(self.c, by), self.c)
+
+    def map(self, x, y, rows, key, flip=False):
+        """Pixels placed by hand: a string a row, a letter a colour, '.' air."""
+        for j, row in enumerate(rows):
+            for i, ch in enumerate(row[::-1] if flip else row):
+                if ch not in '. ':
+                    v = key[ch]
+                    if isinstance(v, tuple):  # (day, night): it shines
+                        self.dot(x + i, y + j, v[0])
+                        if 0 <= x + i < self.w and 0 <= y + j < self.h:
+                            self.glow[y + j, x + i] = v[1]
+                    else:
+                        self.dot(x + i, y + j, v)
+
+    def put(self, other, x, y):
+        """Another cel laid on this one."""
+        x0, y0, x1, y1 = max(0, x), max(0, y), min(self.w, x + other.w), min(self.h, y + other.h)
+        if x0 >= x1 or y0 >= y1:
+            return
+        o = other.c[y0 - y:y1 - y, x0 - x:x1 - x]
+        g = other.glow[y0 - y:y1 - y, x0 - x:x1 - x]
+        self.glow[y0:y1, x0:x1] = np.where(o >= 0, g, self.glow[y0:y1, x0:x1])
+        self.c[y0:y1, x0:x1] = np.where(o >= 0, o, self.c[y0:y1, x0:x1])
+
+    def outline(self, code=INK):
+        """The plum line round what stands (one pixel outside the shape)."""
+        self.c = np.where(grow(self.a) & ~self.a, code, self.c)
+
+    def image(self):
+        out = np.zeros((self.h, self.w, 4), np.uint8)
+        out[..., :3] = DAY[np.clip(self.c, 0, None)]
+        out[..., 3] = self.a * 255
+        out[~self.a] = 0
+        return Image.fromarray(out)
+
+
+def big(im, k=3):
+    return im.resize((im.width * k, im.height * k), Image.NEAREST)
+
+
+def save(cel, path):
+    """`path`.png: its day. `path`_lit.png: only what shines of it at night, where anything does."""
+    cel.image().save(path + '.png')
+    if (cel.glow >= 0).any():
+        lit = Cel(cel.w, cel.h)
+        lit.c = np.where(cel.a, cel.glow, -1)
+        lit.image().save(path + '_lit.png')
+
+
+def save_paintbox(folder):
+    json.dump({n: ['#' + h for h in v] for n, v in PAINTBOX.items()}, open(folder + '/paintbox.json', 'w'), indent=1)
+    im = Image.new('RGB', (8 * 22 + 64, len(NAMES) * 16 + 6), (58, 48, 62))
+    d = ImageDraw.Draw(im)
+    for j, n in enumerate(NAMES):
+        d.text((4, 5 + j * 16), n, fill=(240, 230, 210))
+        for i, h in enumerate(PAINTBOX[n]):
+            d.rectangle((60 + i * 22, 4 + j * 16, 80 + i * 22, 16 + j * 16), fill='#' + h)
+    big(im, 2).save(folder + '/paintbox.png')
