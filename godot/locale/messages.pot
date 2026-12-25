@@ -24100,10 +24100,6 @@ msgstr ""
 msgid "walk this path"
 msgstr ""
 
-#: scripts/rankup_screen.gd
-msgid "Your path: %s"
-msgstr ""
-
 #: scripts/ring_toss_screen.gd
 msgid " Press {key:interact} to throw again."
 msgstr ""

@@ -24086,7 +24086,7 @@ msgstr "Signature : %s"
 
 #: scripts/rankup_screen.gd
 msgid "Your path: %s"
-msgstr "Votre voie : %s"
+msgstr "Votre voie : %s"
 
 #: scripts/rankup_screen.gd
 msgid "later, in Skills"
@@ -24099,10 +24099,6 @@ msgstr "en route"
 #: scripts/rankup_screen.gd
 msgid "walk this path"
 msgstr "suivre cette voie"
-
-#: scripts/rankup_screen.gd
-msgid "Your path: %s"
-msgstr "Votre voie : %s"
 
 #: scripts/ring_toss_screen.gd
 msgid " Press {key:interact} to throw again."
