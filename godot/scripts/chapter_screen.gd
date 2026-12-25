@@ -17,7 +17,7 @@ const PAINT_S := 0.9
 const WRITE_S := 0.6
 const STRIKE_S := 0.1
 const HOLD_S := 3.5
-const DOWN_S := 0.32
+const DOWN_S := 0.4
 ## The page whole, from its first frame: what a picture of it waits for.
 const WHOLE_S := RISE_S + PAINT_S + WRITE_S / 2.0 + STRIKE_S
 ## Between the lines of the title, closer than its face leaves them.
@@ -74,13 +74,13 @@ func _write(room: Rect2) -> void:
 	book.add_child(words)
 	_number = Book.ink(MainQuest.continued_word() if continued else Text.t("Chapter %d") % number, 22, UiStyle.LAMP, true)
 	words.add_child(_number)
-	var lines := lines_in(room.size.x, MainQuest.title_of(number), [2, 3], UiStyle.TITLE, true)
+	var lines := in_rows(MainQuest.title_of(number), [2, 3], room.size.x, UiStyle.TITLE, true)
 	_title = Book.ink("\n".join(lines), UiStyle.TITLE, UiStyle.INK)
 	UiStyle.titled(_title, Book.widest(lines, UiStyle.TITLE, true) > room.size.x)
 	_title.add_theme_constant_override("line_spacing", LEAD)
 	words.add_child(_title)
 	var px := UiStyle.reading(24)
-	_line = Book.ink("" if continued else "\n".join(lines_in(room.size.x, MainQuest.line_of(number), [1, 2, 3], px)), px, UiStyle.FINE)
+	_line = Book.ink("" if continued else "\n".join(in_rows(MainQuest.line_of(number), [1, 2, 3], room.size.x, px)), px, UiStyle.FINE)
 	var hand := FontVariation.new()
 	hand.base_font = UiStyle.body_font(true)
 	hand.variation_transform = Transform2D(Vector2.RIGHT, Vector2(LEAN, 1.0), Vector2.ZERO)
@@ -89,8 +89,8 @@ func _write(room: Rect2) -> void:
 	words.add_child(_line)
 
 
-## `text` in the first of `rows` lines that keeps to `room`, or in the last.
-static func lines_in(room: float, text: String, rows: Array, px: int, bold := false) -> PackedStringArray:
+## `text` broken into the first of `rows` that keeps to `room`, or the last.
+static func in_rows(text: String, rows: Array, room: float, px: int, bold := false) -> PackedStringArray:
 	var lines: PackedStringArray = [text]
 	for count: int in rows:
 		lines = Book.broken(text, count, px, bold)
@@ -129,15 +129,15 @@ func _play() -> void:
 	flow.chain().tween_callback(_go_down)
 
 
-## The book goes down and the desk with it, the HUD already back under them.
+## The book goes down out of sight, desk and all, before the world and its
+## HUD.
 func _go_down() -> void:
 	_bring_hud_back()
 	_show_floats(true)
-	_lift()
 	var flow := create_tween().set_parallel()
-	for piece: CanvasItem in [ground, desk, book]:
-		flow.tween_property(piece, "modulate:a", 0.0, DOWN_S)
-	flow.tween_property(book, "position:y", RISES, DOWN_S).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	flow.tween_property(ground, "modulate:a", 0.0, DOWN_S)
+	for piece: Control in [desk, book]:
+		flow.tween_property(piece, "position:y", Touch.view_size(self).y, DOWN_S).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	flow.chain().tween_callback(close)
 
 

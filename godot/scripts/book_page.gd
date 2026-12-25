@@ -58,9 +58,9 @@ func say_keys(line: String) -> void:
 	footer = UiStyle.refooted(self, footer, line)
 
 
-## The book off the desk: its own picture cut from the spread and carried
-## under the page, the desk bare where it lay. The two pieces that show it.
-func _lift() -> Array[Control]:
+## The book comes up onto the desk and settles: its own picture cut from the
+## spread and carried with the page, the desk bare under it meanwhile.
+func _rise() -> void:
 	var bare := ColorRect.new()
 	bare.color = SHADE
 	bare.position = COVERS.position * Book.PX
@@ -72,19 +72,12 @@ func _lift() -> Array[Control]:
 	cut.region = COVERS
 	var pages := Book.drawn(cut, COVERS.position)
 	book.add_child(pages)
-	book.move_child(pages, 0)
-	return [bare, pages]
-
-
-## The book comes up onto the desk and settles.
-func _rise() -> void:
-	var lifted := _lift()
 	book.modulate.a = 0.0
 	book.position.y = RISES
 	var tween := create_tween().set_parallel()
 	tween.tween_property(book, "modulate:a", 1.0, RISE_S * 0.4)
 	tween.tween_property(book, "position:y", 0.0, RISE_S).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	tween.chain().tween_callback(func() -> void:
-		for piece in lifted:
-			piece.queue_free()
+		bare.queue_free()
+		pages.queue_free()
 	)
