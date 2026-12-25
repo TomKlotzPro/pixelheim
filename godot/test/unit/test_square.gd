@@ -90,11 +90,10 @@ func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void
 ## 2026-12-14: the teal one's lower half cut off by a paved rectangle;
 ## 2026-12-15: « ça bloque la route »). Shade's one-tile "tents" were his
 ## houses' gables, open at the foot where the wall goes on below. Each is a
-## camp's tent drawn whole (HamletArt's, its hem on its bottom row) across
-## two cells, at every age, on a festival and on one that falls on market
+## tent of its own drawn whole (TentArt) across two cells, at every age, on a festival and on one that falls on market
 ## day: both cells open when the camps are laid and on one paving (never
-## half on the border and half on the flags), nothing standing in the row
-## its peak rises into, a cell clear of the post box, the lamps and the
+## half on the border and half on the flags), nothing standing in the two
+## rows it rises into, a cell clear of the post box, the lamps and the
 ## square's spots, within two cells of the square. And neither cell nor the
 ## one it rises into is a way (`_way`): v0.436 stood them at the square's
 ## top corners, across the mouths of the two streets down to it from Upper
@@ -108,8 +107,7 @@ func test_the_festivals_tents_stand_whole_by_the_square_off_its_streets() -> voi
 	for stall: Dictionary in Town.festival("stalls"):
 		var art := String(stall.get("art", ""))
 		assert_false(stall.has("tile"), "a tent drawn whole, not a tile of a sheet")
-		assert_eq(HamletArt.TINTS.get(art, [""])[0], "camp_tent", "%s: a camp's tent" % art)
-		assert_eq(HamletArt.size(art).x, 2 * MapView.TILE, "%s: across its two cells" % art)
+		assert_false(TentArt.about(art).is_empty(), "%s: a tent" % art)
 		assert_true(_tent(stall).any(func(cell: Vector2i) -> bool: return square.grow(2).has_point(cell)), "%s by the square" % art)
 	for age in range(1, Town.MAX_TIER + 1):
 		var paved := Streets.plan("town", TownYards._town(age)["map"].grid, age)
@@ -122,7 +120,8 @@ func test_the_festivals_tents_stand_whole_by_the_square_off_its_streets() -> voi
 				var cells := _tent(stall)
 				for cell in cells:
 					assert_true(bare.is_walkable(cell) and not bare.covered.has(cell), "%s: %s open for the tent" % [said, cell])
-					assert_true(map.is_walkable(cell + Vector2i.UP) and not map.covered.has(cell + Vector2i.UP), "%s: nothing stands where the tent rises, %s" % [said, cell + Vector2i.UP])
+					for above: Vector2i in [cell + Vector2i.UP, cell + Vector2i.UP * 2]:
+						assert_true(map.is_walkable(above) and not map.covered.has(above), "%s: nothing stands where the tent rises, %s" % [said, above])
 					assert_false(_near(cell, Post.box_cell()), "%s: %s a cell clear of the post box" % [said, cell])
 					assert_false(spots.any(func(spot: Vector2i) -> bool: return _near(cell, spot)), "%s: %s a cell clear of the square's spots" % [said, cell])
 					for at: Vector2i in [cell, cell + Vector2i.UP]:

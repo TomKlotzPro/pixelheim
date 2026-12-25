@@ -66,7 +66,7 @@ func test_the_keepers_trade_from_stalls_and_sela_keeps_a_tent() -> void:
 	# PIX-543: a tent that reads as one, two cells wide (it was a triangle the
 	# hero's size), on open ground, Sela standing at its east side.
 	var tent := Town.ashes_tent([])
-	assert_eq(HamletArt.cells_wide(CampsLayer.PAVILION), 2)
+	assert_eq(HamletArt.cells_wide("sela"), 2)
 	for cell: Vector2i in [tent, tent + Vector2i.RIGHT]:
 		assert_eq(MapData.load_tiered("town", [], 1).tile_at(cell), "path", "pitched on the square at %s" % cell)
 	var sela: Dictionary = on_square[ids.find("innkeeper")]

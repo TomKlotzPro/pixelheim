@@ -15,8 +15,8 @@ class_name HamletArt
 ## with firewood, and a street's lamp post (PIX-400); the stores a door keeps
 ## (a crate shut or ajar, a pair of kegs, a sack and a basket) and a stump
 ## with its axe, the woodpile's second shape (PIX-524); and the wild packs'
-## camps, a tent in its region's cloth, a fire's ring, a bedroll and a log
-## (PIX-554); and the townsfolk's wishes Shade has no piece for (PIX-642):
+## camps, a fire's ring, a bedroll and a log by their tent (PIX-554,
+## TentArt); and the townsfolk's wishes Shade has no piece for (PIX-642):
 ## the dog's kennel, Pip's swing, Nell's bell, Mira's dye tubs, Old Tomas's
 ## sundial, Old Hessa's bird table, the mayor's flagpole and the cat's
 ## window box. Drawn here in code in Shade's palette (his
@@ -932,39 +932,7 @@ const PIECES := {
 		".oiiiiiiiiiiiiiio3443oiiiiiiiio.",
 		".oooooooooooooooooooooooooooooo.",
 	],
-	## A wild pack's tent (PIX-554: Shade's one-tile tent stood shorter than
-	## the goblin beside it): the sutler's (HubArt) at the folk's scale, its
-	## doorway open and dark, a rag on its pole. In canvas here, in its
-	## region's cloth by TINTS. 32x26, foot on the bottom row.
-	"camp_tent": [
-		"...............o3RRRo...........",
-		"...............o3RRo............",
-		"...............o3oo.............",
-		".............ooo3oo.............",
-		"............oRBB3bRo............",
-		"...........oRBBBbbbRo...........",
-		"...........oRBBBbbbRo...........",
-		"..........oRBBBBbbbbRo..........",
-		"..........oRBBBBbbbbRo..........",
-		".........oRBBBBBbbbbbRo.........",
-		"........oRBBBBBBbbbbbbRo........",
-		"........oRBBBBBBbbbbbbRo........",
-		".......oRBBBBBBNNbbbbbbRo.......",
-		".......oRBBBBBBNNbbbbbbRo.......",
-		"......oRBBBBBBNNNNbbbbbbRo......",
-		".....oRBBBBBBBNNNNbbbbbbbRo.....",
-		".....oRBBBBRBBNNNNbbRbbbbRo.....",
-		"....oRBBBBBBBNNnnNNbbbbbbbRo....",
-		"....oRBBBBBBBNNnnNNbbbbbbbRo....",
-		"...oRBBBBBBBBNnnnnNbbbbbbbbRo...",
-		"..oRBBBBBBBBNNnnnnNNbbbbbbbbRo..",
-		"..oRBBBBBBBBNnnnnnnNbbbbbbbbRo..",
-		".oRBBBBBBBBBNnnnnnnNbbbbbbbbbRo.",
-		"ooRBBBBBBBBNNnnnnnnNNbbbbbbbbRoo",
-		"2RBBBBBBBBBNNnnnnnnNNbbbbbbbbbR2",
-		"oooooooooooooooooooooooooooooooo",
-	],
-	## Its fire's ring (PIX-554): stones round a bed of ash and coals, two
+	## A wild pack's fire's ring (PIX-554): stones round a bed of ash and coals, two
 	## charred logs across it, the flame (FireArt's) standing over its middle
 	## (CAMP_FLAME). 16x9, foot on the bottom row.
 	"camp_fire": [
@@ -1257,17 +1225,11 @@ static var _door_glow: SpriteFrames
 
 ## A piece in other colours: [whose, inks swapped]. The window box's
 ## flowers in the town's other colours (PIX-382): its reds swapped,
-## blossom, shade and highlight; a camp's tent in its region's cloth
-## (PIX-554, CampsLayer.TENTS), cloth, shade and seam: green, straw, red,
-## and teal for a festival's (town.json's festival stalls, with the red).
+## blossom, shade and highlight.
 const TINTS := {
 	"window_box_gold": ["window_box", {"R": "Y", "e": "a", "r": "q"}],
 	"window_box_white": ["window_box", {"R": "B", "e": "b", "r": "y"}],
 	"window_box_blue": ["window_box", {"R": "U", "e": "u", "r": "s"}],
-	"camp_tent_green": ["camp_tent", {"B": "v", "b": "F", "R": "f"}],
-	"camp_tent_straw": ["camp_tent", {"B": "6", "b": "5", "R": "3"}],
-	"camp_tent_red": ["camp_tent", {"B": "R", "b": "e", "R": "p"}],
-	"camp_tent_teal": ["camp_tent", {"B": "m", "b": "T", "R": "M"}],
 }
 ## The bunting strung across the City's square (PIX-382): its pennants'
 ## [ink, shade] in turn, a lantern in place of every LANTERN_EVERY-th, and
@@ -1348,9 +1310,9 @@ static func size(name: String) -> Vector2i:
 	return Vector2i(String(rows[0]).length(), rows.size())
 
 
-## How many cells across piece `name` stands.
+## How many cells across piece `name` stands: a tent (TentArt), two.
 static func cells_wide(name: String) -> int:
-	return ceili(size(name).x / float(TILE))
+	return ceili(size(name).x / float(TILE)) if TentArt.about(name).is_empty() else 2
 
 
 static var _inked := {}

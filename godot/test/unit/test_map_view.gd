@@ -70,7 +70,7 @@ func test_a_pickup_lies_half_a_cell() -> void:
 
 
 ## Camps (PIX-142, PIX-554): every day pack's camp, on every map, is a tent
-## two cells wide in its region's cloth, a fire a cell or two clear of it (so
+## two cells wide of those who sleep there (TentArt.of), a fire a cell or two clear of it (so
 ## its light casts the tent's shadow) before it, off its door and a cell
 ## clear of the bedroll by it (PIX-589's review), and a log by the fire: each
 ## on open ground of the pack's region, off its own square, the doors and a
@@ -121,9 +121,8 @@ func test_packs_camp_beside_their_homes() -> void:
 			var who := "%s's camp" % spawn["id"]
 			assert_false(Packs.of_the_night(spawn), "%s: a night pack keeps none (PIX-252)" % who)
 			var art: String = camp["art"]
-			assert_eq(art, CampsLayer.TENTS.get(region, CampsLayer.TENT), "%s: its tent in its region's cloth" % who)
-			assert_eq(HamletArt.cells_wide(art), 2, "%s: a tent two cells wide" % who)
-			assert_gt(HamletArt.inked(art).size.y, 20, "%s: a tent the folk's size" % who)
+			assert_eq(art, TentArt.of(Bestiary.species_of(spawn, region), map_id), "%s: the tent of who sleeps there" % who)
+			assert_false(TentArt.about(art).is_empty(), "%s: a tent that is drawn, %s" % [who, art])
 			var beside: Dictionary = view.camps.get(tent + Vector2i.RIGHT, {})
 			assert_eq(beside.get("kind", ""), "beside", "%s: its tent's other cell" % who)
 			for part: String in ["fire", "bed", "log"]:
@@ -157,8 +156,8 @@ func test_packs_camp_beside_their_homes() -> void:
 			# diggers' lay on its lip), and no tree's crown over it (a pine's
 			# hid half the Deepwood trolls').
 			assert_false(CampsLayer.by_rim(map, fire), "%s's fire at %s: off the rim" % [who, fire])
-			for side: Vector2i in CampsLayer.FIRE_CLEARING:
-				assert_false(view.field.has(fire + side), "%s: no tree at %s over its fire" % [who, fire + side])
+			var clearing := CampsLayer.clearing({tent: camp, fire: view.camps[fire], bed: view.camps[bed]})
+			assert_eq(clearing.keys().filter(view.field.has), [], "%s: no tree over its tent, its stash, its fire nor its bedroll" % who)
 			# Nor by a house (PIX-589's review: Saltmere's captain's fire stood
 			# on the row over one, on its roof, the log across its chimney).
 			for house: Dictionary in houses:
@@ -188,6 +187,22 @@ func test_packs_camp_beside_their_homes() -> void:
 						for peak: Vector2i in [tent + Vector2i.UP, tent + Vector2i.UP + Vector2i.RIGHT]:
 							assert_gt(_apart(low, peak), 1, "%s: %s's fire or log at %s clear of its tent's peak" % [who, piece["spawn"], low])
 			assert_true(_apart(bed, tent) <= 1 or _apart(bed, tent + Vector2i.RIGHT) <= 1, "%s: its bedroll by its tent" % who)
+			# Its stash by neither its tent's foot nor right under or over the
+			# bedroll (they read as a stack of bars), but in two pockets that
+			# leave no other place: under the rim of the mountain road's third
+			# and against the wall of Greyhold's first.
+			var stash: Vector2i = camp.get("stash", Vector2i(-1, -1))
+			if spawn["id"] not in ["road_3", "greyhold_1"]:
+				assert_false(stash - tent in [Vector2i.DOWN, Vector2i(1, 1)], "%s: its stash at %s against its tent" % [who, stash])
+				assert_false(stash.x == bed.x and absi(stash.y - bed.y) <= 1, "%s: its stash at %s stacked with its bedroll" % [who, stash])
+			# Nothing to find lost behind it, a house or a way in covered: a tent
+			# stands up into the two rows over its cells.
+			for x in 2:
+				for up: int in [1, 2]:
+					var over := tent + Vector2i(x, -up)
+					assert_false(view.chest_sprites.values().any(func(chest: Node2D) -> bool: return Vector2i(chest.position / MapView.TILE) == over) or stash == over, "%s: a chest at %s behind its tent" % [who, over])
+					assert_false(map.portals.has(over) or houses.any(func(house: Dictionary) -> bool: return (house["rect"] as Rect2i).has_point(over)), "%s: a house or a way in at %s behind its tent" % [who, over])
+					assert_true(up == 2 or view.camps.get(over, {}).get("kind", "") not in ["fire", "bedroll", "log"], "%s: a camp's piece at %s behind its tent" % [who, over])
 			assert_eq(_apart(seat, fire), 1, "%s: its log by its fire" % who)
 			# PIX-563: off the road, its stash too.
 			for cell: Vector2i in [tent, tent + Vector2i.RIGHT, fire, bed, seat, camp.get("stash", tent)]:

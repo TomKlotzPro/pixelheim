@@ -74,13 +74,13 @@ func build(view: MapView, slices: Slicer) -> void:
 ## Hamlet's (a town's yards, a hub's, the farmland's: stalls, carts, racks,
 ## kegs, crates, woodpiles, sledges, huts), every map, and the roads'
 ## signposts, huts, benches and post boxes. What already casts where it is
-## drawn (the young trees and bushes, the potted ones, the lamps) is passed
-## over; what lies flat, hangs on a wall, floats or sits on a stall casts
+## drawn (the young trees and bushes, the potted ones, the lamps, Mabel's
+## tent) is passed over; what lies flat, hangs on a wall, floats or sits on a stall casts
 ## nothing, nor a pasture's log fence (a run of its posts would lay a dark
 ## band along it). A pack tile's shadow is a cell's (TILE_INK wide).
 static func _cast_dressing(view: MapView) -> void:
 	for piece: Dictionary in view.hamlet["pieces"]:
-		if piece["kind"] != "stand" or piece.get("lamp", false) or piece.get("art", "") == "lamp_post":
+		if piece["kind"] != "stand" or piece.get("lamp", false) or piece.get("art", "") == "lamp_post" or not TentArt.about(piece.get("art", "")).is_empty():
 			continue
 		if piece.has("tile") and (Yards.grows(piece["tile"]) or piece["tile"] in PunyProps.FENCE.values()):
 			continue

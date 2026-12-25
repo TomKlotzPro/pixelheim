@@ -1239,12 +1239,12 @@
       {
         "x": 29,
         "y": 21,
-        "art": "camp_tent_teal"
+        "art": "fair_teal"
       },
       {
         "x": 46,
         "y": 30,
-        "art": "camp_tent_red"
+        "art": "fair_red"
       }
     ],
     "barker": {

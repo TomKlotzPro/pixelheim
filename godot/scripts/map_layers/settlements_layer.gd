@@ -193,6 +193,12 @@ static func _decor_hamlet(view: MapView) -> void:
 					PropsLayer.add_puny_prop(view, PunyProps.plan({cell: "lamp"})["props"][0])
 					continue
 				var art: String = piece.get("art", "")
+				if not TentArt.about(art).is_empty():
+					# Mabel's at Greyhold (TentArt), hung and lit as the camps' are.
+					TentArt.pitch(view, stand_on(view, Node2D.new(), cell, Vector2.ZERO), cell, art)
+					for taken: Vector2i in piece["cells"]:
+						block(view, taken)
+					continue
 				var still := Sprite2D.new()
 				still.centered = false
 				# One of the pack's own stands a tile high (PIX-382, the town's
@@ -203,8 +209,7 @@ static func _decor_hamlet(view: MapView) -> void:
 				var tall := TILE if piece.has("tile") else HamletArt.size(art).y
 				var root := stand_on(view, still, cell, Vector2(0, TILE - tall))
 				# What hangs moves in the wind (PIX-521, PIX-581): a net on a
-				# wall or a rack, the sutler's tent's flap, and a banner's two
-				# tiles as one cloth.
+				# wall or a rack, and a banner's two tiles as one cloth.
 				if SWAY_ART.has(art):
 					sway(still, SWAY_ART[art])
 				elif piece.has("banner"):

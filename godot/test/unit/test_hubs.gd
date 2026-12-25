@@ -109,7 +109,7 @@ func test_a_hub_grows_a_step_at_each_mark_a_later_piece_in_place_of_the_one_befo
 	assert_eq(arts, ["lighthouse_dark", "lighthouse_glass", "lighthouse"] as Array[String], "mended, glazed in sea glass, lit")
 	assert_true(Hubs.dressing("saltmere", GameState.post).any(func(entry: Dictionary) -> bool: return entry["art"] == "lighthouse" and entry.get("lit", false)), "lit, it burns at night")
 	_carried("greyhold", 7)
-	assert_eq(Hubs.dressing("greyhold", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["sutler_tent", "market_stall", "market_stall_blue"],
+	assert_eq(Hubs.dressing("greyhold", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["mabel", "market_stall", "market_stall_blue"],
 		"Mabel's tent, a stall beside it, then a second: a market")
 	_carried("blackiron", 7)
 	assert_eq(Hubs.dressing("blackiron", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["cart", "keg", "box", "ore", "ore_stall", "lamp_post"],

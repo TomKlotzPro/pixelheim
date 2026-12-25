@@ -1,0 +1,17 @@
+{
+	"bandit": {"flaps": [[39, 23, 6, 13]], "lamp": [31, 30], "smoke": null, "door": [28, 34], "wide": 32, "tall": 40},
+	"fair_red": {"flaps": [[24, 5, 13, 4]], "lamp": [25, 34], "smoke": null, "door": [19, 28], "wide": 32, "tall": 47},
+	"fair_teal": {"flaps": [[24, 4, 12, 4]], "lamp": [13, 34], "smoke": null, "door": [20, 32], "wide": 32, "tall": 47},
+	"goblin": {"flaps": [[19, 34, 10, 13]], "lamp": [24, 40], "smoke": null, "door": [19, 28], "wide": 18, "tall": 26},
+	"goblin_mine": {"flaps": [[19, 34, 10, 13]], "lamp": [24, 40], "smoke": null, "door": [19, 28], "wide": 18, "tall": 26},
+	"grave": {"flaps": [[17, 3, 10, 9]], "lamp": [23, 34], "smoke": null, "door": [18, 29], "wide": 32, "tall": 47},
+	"iva": {"flaps": [[32, 36, 7, 7], [25, 3, 5, 3]], "lamp": [24, 30], "smoke": null, "door": [19, 28], "wide": 32, "tall": 47},
+	"mabel": {"flaps": [[14, 5, 5, 3]], "lamp": [31, 30], "smoke": [25, 2], "door": [29, 35], "wide": 32, "tall": 47},
+	"orc": {"flaps": [[19, 34, 10, 13]], "lamp": [24, 40], "smoke": null, "door": [19, 28], "wide": 18, "tall": 26},
+	"pirate": {"flaps": [[18, 7, 13, 11]], "lamp": [23, 35], "smoke": null, "door": [17, 30], "wide": 32, "tall": 47},
+	"sela": {"flaps": [[24, 7, 5, 3]], "lamp": [11, 35], "smoke": null, "door": [19, 29], "wide": 32, "tall": 46},
+	"traveller": {"flaps": [[25, 34, 8, 6]], "lamp": null, "smoke": null, "door": [18, 34], "wide": 32, "tall": 45},
+	"traveller_snow": {"flaps": [[25, 34, 8, 6]], "lamp": null, "smoke": null, "door": [18, 34], "wide": 32, "tall": 47},
+	"troll": {"flaps": [[19, 34, 10, 13]], "lamp": [24, 40], "smoke": null, "door": [19, 28], "wide": 18, "tall": 26},
+	"yeti": {"flaps": [[22, 32, 11, 15]], "lamp": [20, 37], "smoke": [24, 10], "door": [17, 30], "wide": 32, "tall": 40}
+}

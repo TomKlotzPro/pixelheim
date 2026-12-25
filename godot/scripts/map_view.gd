@@ -100,6 +100,9 @@ var solid_scatter := {}
 ## or a pickup lies, a villager lives, or a way leads on. No tree hides a
 ## tent or a pickup, and no log lies under a gate.
 var bare := {}
+## And those round a camp's pieces, where the workings and the patches may
+## still lie (CampsLayer.clearing).
+var clearing := {}
 ## The field decor the drawing grew (PIX-304), cell -> its Puny World tile:
 ## the trees, the wheat, the bushes, stumps, stones and tufts. The harness
 ## reports how many (decor=).
@@ -191,7 +194,7 @@ var day_glows: Array[Node2D] = []
 ## through its windows (their lights).
 var panes: Array[Node2D] = []
 ## The lit windows off the town's glass (PIX-535: a waystation hut's, a
-## stilt hut's and its halo), lit with `panes` one by one in the evening,
+## stilt hut's and its halo, a tent's cloth), lit with `panes` one by one in the evening,
 ## each by the `cell` it says (it stands on its hut's root, not on the map).
 var hut_glows: Array[Node2D] = []
 var flames: Array[Node2D] = []
@@ -565,6 +568,7 @@ func _plan_scatter() -> void:
 	if not data.is_walkable(arrival):
 		arrival = data.spawn
 	bare = _bare_cells()
+	clearing = CampsLayer.clearing(camps)
 	solid_scatter = _solid_scatter(data, arrival)
 	for cell: Vector2i in solid_scatter:
 		data.covered[cell] = true
@@ -1021,7 +1025,7 @@ func show_finds() -> void:
 ## A cell's field decor: a bush or a stump that blocks, a tuft flat on the
 ## ground, or a tree or a sheaf among the actors.
 func _add_field_decor(cell: Vector2i) -> void:
-	if bare.has(cell) or worked.has(cell) or CampsLayer.by_fire(camps, cell):
+	if bare.has(cell) or worked.has(cell) or clearing.has(cell):
 		return
 	var choice := Scatter.choice(data.grid, cell)
 	# Burnt rock grows dead trees, not pines; its boulders stay (PIX-308).
@@ -1486,14 +1490,14 @@ func _bare_cells() -> Dictionary:
 			cells.append(at + Vector2i.UP)
 		# A find in a clearing has no crown over it, as a camp's fire hasn't
 		# (Tomas's basket, in the thick of the Deepwood).
-		for side: Vector2i in CampsLayer.FIRE_CLEARING if chest.get("clearing", false) else []:
+		for side: Vector2i in CampsLayer.CLEARING if chest.get("clearing", false) else []:
 			cells.append(at + side)
 	for piece: Dictionary in hamlet["pieces"]:
 		cells.append_array(piece["cells"])
 		# A piece in a clearing (the City's fish cart, PIX-639) has no crown
 		# over it, as a camp's fire hasn't.
 		for cell: Vector2i in piece["cells"] if piece.get("clearing", false) else []:
-			for side: Vector2i in CampsLayer.FIRE_CLEARING:
+			for side: Vector2i in CampsLayer.CLEARING:
 				cells.append(cell + side)
 	cells.append_array(routes["blocks"] + routes["open"])
 	# Wherever a wayside moment may stand, any day (PIX-625).
@@ -1514,11 +1518,12 @@ func _folk() -> Array[Dictionary]:
 
 ## Field decor that blocks (Scatter.solid), kept off the cell the hero
 ## arrives on, today's patches, the packs' homes, the villagers, the
-## wayside moments' spots and the cells left bare.
+## wayside moments' spots, the camps' clearings and the cells left bare.
 func _solid_scatter(data: MapData, arrival: Vector2i) -> Dictionary:
 	if not PunyTerrain.is_outdoor(data.grid):
 		return {}
-	var kept := {arrival: true}
+	var kept := clearing.duplicate()
+	kept[arrival] = true
 	for cell: Vector2i in patches:
 		kept[cell] = true
 	# A pack's home and the cells around it stay open for the pack, and the
@@ -1646,10 +1651,11 @@ func set_night(night: bool) -> void:
 		for layer: MapLayer in _layers.values():
 			layer.set_night(self, night)
 	# A pane a layer keeps dark (`dark`: the hall on the Night of Ash, PIX-516)
-	# stays so as the evening lights the rest one by one.
+	# stays so as the evening lights the rest one by one, and a wild camp's
+	# tent is dark while its pack is down (`spawn`, TentArt.pitch).
 	for pane in panes + hut_glows:
 		if is_instance_valid(pane):
-			_show(pane, not pane.get_meta("dark", false) and (night or DayNight.lit_before_night(GameState.world.steps, pane.get_meta("cell", Vector2i(pane.position / TILE)))))
+			_show(pane, not pane.get_meta("dark", false) and pane.get_meta("spawn", "") not in GameState.world.slain and (night or DayNight.lit_before_night(GameState.world.steps, pane.get_meta("cell", Vector2i(pane.position / TILE)))))
 	# Then the street lamps, one by one (DayNight.lamp_lit_before_night); a
 	# lamp put out stays out.
 	if not night:
