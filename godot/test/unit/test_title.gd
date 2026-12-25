@@ -1,46 +1,14 @@
 extends GutTest
-## The title over the game itself (PIX-574): the scene's clock (an evening
-## from the golden hour to night, dry, then held) and its camera's path
-## (slow, on whole pixels, inside the town, still with Reduce motion), the
-## stand-in the village is drawn from while the hero in hand waits aside,
-## what the title wakes in a held world and what it leaves alone; and the
-## launch's entrance (PIX-392): the loading picture lifting, the name
-## struck, the menu last, any key skipping it.
+## The title: a painting that lives (TitlePicture), with no world behind it.
+## Its layers as they were agreed with whoever paints them, the evening that
+## falls on it and the first second it shares with the loading picture; its
+## words, which stay in their boxes; the village New Game's opening is
+## played in while the hero in hand waits aside; and the launch's entrance
+## (PIX-392): the name struck, the menu last, any key skipping it.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 
-
-## The town's folk, counted as they are asked the hour.
-class SpyFolk:
-	extends Folk
-	var kept := 0
-
-	func _process(_delta: float) -> void:
-		pass
-
-	func keep_hours(_arriving := false) -> void:
-		kept += 1
-
-
-## A villager with nothing drawn: where they are, and their mark.
-class Villager:
-	extends Npc
-
-	func _ready() -> void:
-		pass
-
-	func _process(_delta: float) -> void:
-		pass
-
-	func _physics_process(_delta: float) -> void:
-		pass
-
-	func _refresh_mark() -> void:
-		pass
-
-
 var _reduce_motion: bool
-var _world: World
 
 
 func before_each() -> void:
@@ -51,72 +19,128 @@ func before_each() -> void:
 func after_each() -> void:
 	GameState.settings.reduce_motion = _reduce_motion
 	GameState.unstage()
-	if is_instance_valid(_world):
-		_world.free()
 	get_tree().paused = false
 	# The title starts its music: it mustn't play on past the tests.
 	Sound.stop_all()
 
 
-func test_the_evening_runs_from_the_golden_hour_to_night_and_holds() -> void:
-	var first := TitleStage.steps_at(0.0)
-	assert_eq(DayNight.clock(first), Vector2i(17, 45), "the golden hour")
-	assert_true(DayNight.is_dusk(first), "the town is on the square")
-	assert_gt(DayNight.sun(first).z, 0.0, "the sun still casts its long shadows")
-	assert_false(DayNight.lit_before_night(first, Vector2i(40, 19)), "no window lit yet")
-	var last := first
-	for tenth in int(TitleStage.DUSK_S * 10.0) + 1:
-		var steps := TitleStage.steps_at(tenth / 10.0)
-		assert_gte(steps, last, "the evening never runs back")
-		last = steps
-	assert_eq(DayNight.clock(TitleStage.steps_at(TitleStage.DUSK_S)), Vector2i(21, 15), "full night")
-	assert_true(DayNight.is_night(TitleStage.steps_at(TitleStage.DUSK_S)), "the lamps lit")
-	assert_true(Lights.outdoor(TitleStage.steps_at(TitleStage.DUSK_S)).is_equal_approx(Lights.NIGHT), "the night's own light")
-	assert_eq(TitleStage.steps_at(TitleStage.DUSK_S * 20.0), TitleStage.steps_at(TitleStage.DUSK_S), "and there it holds, however long the menu is up")
-	assert_between(TitleStage.DUSK_S, 60.0, 120.0, "a minute or two: seen by whoever lingers, never hurried")
+func _painted(name: String) -> Image:
+	return (load(TitlePicture.DIR + name + ".png") as Texture2D).get_image()
 
 
-func test_no_rain_falls_on_the_title() -> void:
-	for second in int(TitleStage.DUSK_S) + 1:
-		assert_eq(Weather.rain_at(TitleStage.steps_at(second)), 0.0, "dry %d s in" % second)
-	# The loading picture is its first second: the ground dry under it too.
-	assert_eq(Weather.wet_at(TitleStage.steps_at(0.0)), 0.0, "no shower left the street wet")
+func _picture(seconds := 0.0) -> TitlePicture:
+	var picture := TitlePicture.new()
+	picture.seconds = seconds
+	add_child_autofree(picture)
+	return picture
 
 
-func test_the_camera_drifts_slowly_along_its_path_and_back() -> void:
-	var start := TitleStage.START * World.TILE
-	assert_eq(TitleStage.camera_at(0.0), start, "it opens on the frame the loading picture shows")
-	assert_almost_eq(TitleStage.camera_at(TitleStage.PATH_S).distance_to(TitleStage.END * World.TILE), 0.0, 0.5, "to the river")
-	assert_eq(TitleStage.camera_at(TitleStage.PATH_S * 2.0), start, "and back")
-	var map := MapData.load_by_id("town")
-	var half := Vector2(TitleScreen.VIEW) / CameraRig.ZOOM / 2.0
-	var town := Rect2(Vector2.ZERO, Vector2(map.size * World.TILE))
-	for frame in int(TitleStage.PATH_S * 2.0 * 6.0):
-		var t := frame / 6.0
-		var at := TitleStage.camera_at(t)
-		assert_eq(at * CameraRig.ZOOM, (at * CameraRig.ZOOM).round(), "on a whole screen pixel")
-		assert_true(town.encloses(Rect2(at - half, half * 2.0)), "the whole view inside the town at %.1f s" % t)
-		assert_lt(at.distance_to(TitleStage.camera_at(t + 1.0 / 60.0)), 0.5, "slow: under half an art pixel a frame, a rounded pixel included")
-	assert_lt(start.distance_to(TitleStage.camera_at(1.0)), 0.5, "it eases out of its first frame: the loading picture lifts off a still scene")
-	assert_lt(TitleStage.START.distance_to(TitleStage.END) * World.TILE / TitleStage.PATH_S, 5.0, "a few art pixels a second")
+func test_the_layers_are_there_at_their_size() -> void:
+	for name: String in TitlePicture.LAYERS + ["perch"]:
+		var wide := 840 if TitlePicture.CLOUDS.has(name) else TitlePicture.SIZE.x
+		assert_eq(_painted(name).get_size(), Vector2i(wide, TitlePicture.SIZE.y), name)
+	var frames: Dictionary = _picture().places["frames"]
+	for name: String in frames:
+		assert_eq(_painted(name).get_width() % int(frames[name]), 0, "%s: its frames as wide as each other" % name)
 
 
-func test_reduce_motion_holds_the_camera_still() -> void:
-	for t: float in [0.0, 20.0, 60.0, TitleStage.PATH_S, 500.0]:
-		assert_eq(TitleStage.camera_at(t, true), TitleStage.START * World.TILE, "still at %.0f s" % t)
+## A pixel says its column of hours.png: none past the last, and none half
+## see-through, which would show whatever hour lies under it.
+func test_every_colour_has_its_column() -> void:
+	var hours := _painted("hours")
+	assert_eq(hours.get_height(), TitlePicture.HOURS.size(), "a row an hour")
+	var keys := {}
+	for x in hours.get_width():
+		keys[hours.get_pixel(x, 0)] = true
+	assert_eq(keys.size(), hours.get_width(), "each colour once in the first row, the key")
+	for name: String in TitlePicture.LAYERS + ["perch", "courier", "cat", "letter", "dragon"]:
+		var image := _painted(name)
+		var lost := 0
+		for y in image.get_height():
+			for x in image.get_width():
+				var pixel := image.get_pixel(x, y)
+				if pixel.a8 not in [0, 255] or (pixel.a8 == 255 and pixel.r8 >= hours.get_width()):
+					lost += 1
+		assert_eq(lost, 0, name)
 
 
-## The square is behind the menu at the start: the hall's roof under the
-## name, the fountain under the planks.
-func test_the_title_opens_on_the_square() -> void:
-	var square := Vector2(Town.square())
-	assert_almost_eq(TitleStage.START.x, square.x + 0.5, 0.01, "the fountain under the middle of the menu")
-	var foot := (square.y + 0.5 - TitleStage.START.y) * World.TILE * CameraRig.ZOOM + TitleScreen.VIEW.y / 2.0
-	assert_gt(foot, TitleScreen.MENU_Y + 5.0 * (UiStyle.PLANK + TitleScreen.MENU_GAP), "under five planks")
-	assert_lt(foot, TitleScreen.VIEW.y - 80.0, "and well inside the view")
+func test_the_evening_falls_once_and_the_night_stays() -> void:
+	assert_eq(TitlePicture.hour_at(0.0), float(TitlePicture.GOLDEN))
+	assert_eq(TitlePicture.hour_at(TitlePicture.DUSK_S), float(TitlePicture.DUSK))
+	assert_eq(TitlePicture.hour_at(TitlePicture.DUSK_S + TitlePicture.NIGHT_S), float(TitlePicture.NIGHT))
+	assert_eq(TitlePicture.hour_at(9999.0), float(TitlePicture.NIGHT))
+	var picture := _picture()
+	var last := 0
+	for second in range(0, 120, 5):
+		picture.seconds = second
+		assert_gte(picture.lit(), last, "none goes out")
+		last = picture.lit()
+	assert_eq(last, picture.places["lamps"].size(), "every lamp lit by the night")
 
 
-func test_the_village_stands_in_while_the_hero_waits_aside() -> void:
+## The loading picture is this one with nothing moved (tools/splash.py): what
+## moves sets off from there, and only by whole pixels.
+func test_it_sets_off_from_the_loading_picture() -> void:
+	var picture := _picture()
+	assert_eq(picture.lit(), 0)
+	for name: String in picture.layers:
+		assert_eq(picture.layers[name].position, Vector2.ZERO, name)
+		assert_eq(picture.layers[name].region_rect.position, Vector2.ZERO, name)
+	assert_eq([picture.courier.frame, picture.cat.frame, picture.letter.visible, picture.dragon.visible], [0, 0, false, false])
+	picture.chosen = 3
+	for i in 700:
+		picture._process(1.0)
+	assert_almost_eq(picture.seconds, 700 * TitleScreen.STEP_S, 0.01, "a long frame moves it a step")
+	for name: String in picture.layers:
+		assert_eq(picture.layers[name].position, picture.layers[name].position.round(), "%s on whole pixels" % name)
+
+
+func test_reduce_motion_holds_it() -> void:
+	GameState.settings.reduce_motion = true
+	var picture := _picture()
+	for i in 40:
+		picture._process(0.05)
+	assert_eq(picture.seconds, 0.0)
+
+
+## The longest name, French, Large text, and each word the title may have to
+## say: the planks and the note hold them, on the screen and clear of the
+## version at its foot.
+func test_no_word_leaves_its_box() -> void:
+	var was := {"locale": TranslationServer.get_locale(), "large": GameState.settings.large_text, "standing": GameState.standing_in, "name": GameState.hero.hero_name}
+	GameState.standing_in = false
+	GameState.hero.hero_name = "W".repeat(16)
+	for locale: String in ["en", "fr"]:
+		TranslationServer.set_locale(locale)
+		for large: bool in [false, true]:
+			GameState.settings.large_text = large
+			var title := _launch(true)
+			for plank: Button in title.planks:
+				assert_lte(plank.get_combined_minimum_size().x, TitleScreen.PLANK_WIDTH, "%s: %s" % [locale, plank.text])
+			for words: String in [
+				"Every slot holds a save. Delete one in Saves to start a new hero.",
+				"This browser window won't keep your saves (a private window?). Your hero lasts only while it's open.",
+			]:
+				title._say("full", words)
+				assert_lte(title.slip.get_rect().end.y, title.footer.position.y, "%s, large %s: %s" % [locale, large, words])
+			title.close()
+	TranslationServer.set_locale(was["locale"])
+	GameState.settings.large_text = was["large"]
+	GameState.standing_in = was["standing"]
+	GameState.hero.hero_name = was["name"]
+
+
+func test_continue_names_the_hero_in_hand() -> void:
+	var standing_in := GameState.standing_in
+	GameState.standing_in = false
+	var held: Dictionary = GameState.to_dict()["hero"]
+	GameState.stage_opening()
+	var title := _launch(true)
+	GameState.standing_in = standing_in
+	assert_string_contains(title.options[0]["label"], String(held["name"]), "not the stand-in the opening is played with")
+
+
+func test_the_openings_village_stands_in_while_the_hero_waits_aside() -> void:
 	var state: Node = autofree(GameStateScript.new())
 	state.new_game("Hrafna")
 	state.pack.gold = 777
@@ -124,26 +148,25 @@ func test_the_village_stands_in_while_the_hero_waits_aside() -> void:
 	state.world.steps = 4321.0
 	state.hero.level = 7
 	var held: Dictionary = state.to_dict()
-	assert_same(state.hero_in_hand(), state.hero, "the sections' own, off the title")
+	assert_same(state.hero_in_hand(), state.hero, "the sections' own, off the opening")
 	assert_same(state.pack_in_hand(), state.pack)
-	state.stage_title()
+	state.stage_opening()
 	assert_true(state.staged())
 	assert_eq(state.hero_in_hand().hero_name, "Hrafna", "whoever says the hero reads the one kept aside")
 	assert_eq(state.hero_in_hand().level, 7)
 	assert_eq(state.hero_in_hand().hp, int(held["hero"]["hp"]))
 	assert_eq(state.pack_in_hand().gold, 777)
 	assert_eq(state.hero.level, 1, "never the stand-in")
-	assert_eq(state.settlement.town_tier, TitleStage.TIER, "the City behind the title")
-	assert_eq(state.settlement.projects.size(), Town.projects_through(TitleStage.TIER).size(), "everything built")
+	assert_eq(state.settlement.town_tier, Town.MAX_TIER, "the City")
+	assert_eq(state.settlement.projects.size(), Town.projects_through(Town.MAX_TIER).size(), "everything built")
 	assert_eq(state.world.map_id, "town")
-	assert_eq(state.world.steps, TitleStage.steps_at(0.0), "at the scene's first minute")
 	assert_eq(state.progression.prologue, Prologue.DONE, "no Night of Ash in it")
-	assert_false(Lights.carried(state.pack.items), "no lantern's light in the picture")
+	assert_false(Lights.carried(state.pack.items), "no lantern's light in the scene")
 	assert_ne(state.hero.hero_name, "Hrafna", "a stand-in's")
 	assert_eq(state.to_dict(), held, "a save still holds the hero in hand")
 	assert_false(state.dirty, "nothing of theirs changed")
-	# Staged again (a language chosen at the title starts the world over).
-	state.stage_title()
+	# Staged again (New Game asked for a second time).
+	state.stage_opening()
 	assert_eq(state.to_dict(), held, "the hero in hand still, not the stand-in")
 	state.unstage()
 	assert_false(state.staged())
@@ -157,7 +180,7 @@ func test_the_village_stands_in_while_the_hero_waits_aside() -> void:
 func test_another_hero_applied_ends_the_staging() -> void:
 	var state: Node = autofree(GameStateScript.new())
 	state.new_game("Hrafna")
-	state.stage_title()
+	state.stage_opening()
 	state.new_game("Sigrun")
 	assert_false(state.staged(), "a new hero is the hero in hand")
 	assert_eq(state.to_dict()["hero"]["name"], "Sigrun")
@@ -165,156 +188,7 @@ func test_another_hero_applied_ends_the_staging() -> void:
 	assert_eq(state.hero.hero_name, "Sigrun", "nothing to bring back")
 
 
-## A world as the title's village needs it: its pieces as nodes, nothing
-## drawn; two of the town on the square, one of them wandering.
-func _staged_world() -> World:
-	GameState.stage_title()
-	_world = preload("res://test/bare_world.gd").new()
-	add_child(_world)
-	_world.map = MapData.load_by_id("town")
-	_world.actors = Node2D.new()
-	_world.add_child(_world.actors)
-	_world.player = preload("res://test/bare_hero.gd").new()
-	_world.actors.add_child(_world.player)
-	_world.view = MapView.new(_world.map, _world.actors)
-	_world.view.props = Node2D.new()
-	_world.add_child(_world.view.props)
-	_world.lights = LightRig.new()
-	_world.atmosphere = Atmosphere.new()
-	_world.camera_rig = CameraRig.new()
-	_world.camera_rig.camera = Camera2D.new()
-	_world.camera_rig.camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	_world.add_child(_world.camera_rig.camera)
-	_world.folk = SpyFolk.new()
-	for spot: Vector2i in [Vector2i(38, 23), Vector2i(42, 23)]:
-		var villager := Villager.new()
-		villager.data = {"id": "villager_%d" % spot.x, "wander": true}
-		villager.home = Vector2i(10, 12)
-		villager.gather_at = spot
-		villager.add_to_group("npcs")
-		_world.actors.add_child(villager)
-	return _world
-
-
-func _title(world: World) -> TitleScreen:
-	TitleScreen._risen = true
-	var title := TitleScreen.new()
-	title.world = world
-	world.add_child(title)
-	return title
-
-
-func test_the_village_lives_under_the_title_and_nothing_else_runs() -> void:
-	var world := _staged_world()
-	var title := _title(world)
-	assert_true(title.live)
-	assert_true(get_tree().paused, "the world is held, as under every screen: no foe, no quest, no clock of the game's")
-	assert_false(world.player.visible, "no hero in the picture")
-	assert_eq(world.player.process_mode, Node.PROCESS_MODE_DISABLED)
-	assert_false(world.camera_rig.follows, "never the hero's camera")
-	for piece: Node in [world.actors, world.view.props, world.lights, world.atmosphere, world.camera_rig.camera]:
-		assert_eq(piece.process_mode, Node.PROCESS_MODE_ALWAYS, "the evening moves it")
-	assert_eq(world.process_mode, Node.PROCESS_MODE_INHERIT, "the world itself holds still")
-	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
-		assert_true(villager.unmarked, "nobody wears a quest's mark")
-		assert_false(villager.sync_to_physics, "moved as drawn: a held world has no physics")
-		assert_eq(villager.position, MapView.center(villager.gather_at), "on the square, where the dusk has them")
-	assert_eq(world.camera_rig.camera.global_position, TitleStage.camera_at(0.0), "on the loading picture's frame")
-
-
-func test_the_scene_runs_on_its_own_clock() -> void:
-	var own: Dictionary = GameState.to_dict()
-	var world := _staged_world()
-	var title := _title(world)
-	title._process(0.5)
-	assert_eq(title.clock, TitleScreen.STEP_S, "a long frame (the build, a shader's compile) moves it a step: the first second is still the loading picture's")
-	for i in 200:
-		title._process(0.05)
-	assert_almost_eq(title.clock, 10.05, 0.001)
-	assert_eq(GameState.world.steps, TitleStage.steps_at(title.clock), "the evening falls by it")
-	assert_eq(world.camera_rig.camera.global_position, TitleStage.camera_at(title.clock), "and the camera drifts by it")
-	assert_ne(world.camera_rig.camera.global_position, TitleStage.camera_at(0.0))
-	assert_between((world.folk as SpyFolk).kept, 10, 11, "the village keeps its hours once a second: its windows, its lamps")
-	assert_eq(GameState.to_dict(), own, "the hero in hand's clock never moved, nor anything of theirs")
-
-
-func test_reduce_motion_keeps_the_camera_while_the_evening_falls() -> void:
-	GameState.settings.reduce_motion = true
-	var world := _staged_world()
-	var title := _title(world)
-	for i in 400:
-		title._process(0.05)
-	assert_eq(world.camera_rig.camera.global_position, TitleStage.camera_at(0.0), "the camera holds still")
-	assert_gt(GameState.world.steps, TitleStage.steps_at(0.0), "the light goes on turning")
-
-
-func test_the_town_walks_home_as_the_night_falls() -> void:
-	var world := _staged_world()
-	var title := _title(world)
-	title.clock = TitleStage.DUSK_S * 0.5
-	title._process(0.05)
-	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
-		assert_ne(villager.gather_at, villager.home, "on the square through the dusk")
-	title.clock = TitleStage.DUSK_S
-	title._hours_in = 0.0
-	title._process(0.05)
-	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
-		assert_eq(villager.gather_at, villager.home, "then home, a step a beat")
-
-
-func test_the_loading_pictures_scene_is_held() -> void:
-	var world := _staged_world()
-	var title := _title(world)
-	title.held = true
-	for i in 100:
-		title._process(0.05)
-	assert_eq(title.clock, 0.0, "its first second, for as long as the picture takes")
-	assert_eq(GameState.world.steps, TitleStage.steps_at(0.0))
-	assert_eq((world.folk as SpyFolk).kept, 0)
-
-
-## A hero made or chosen from the title (creation's Begin, a slot played)
-## takes the sections back: the scene's clock is never written into theirs
-## while the world starts over under the title.
-func test_a_hero_applied_under_the_title_keeps_their_own_clock() -> void:
-	var own: Dictionary = GameState.to_dict()
-	var world := _staged_world()
-	var title := _title(world)
-	title._process(0.05)
-	GameState.new_game("Sigrun", GameState.DEFAULT_ROLE, true)
-	var night := GameState.world.steps
-	for i in 40:
-		title._process(0.05)
-	assert_false(title.live, "the village is no longer the title's")
-	assert_eq(GameState.world.steps, night, "the Night of Ash keeps its hour")
-	# The suite's own hero back (after_each has nothing staged to undo).
-	GameState.apply(SaveCodec.normalize(own))
-
-
-## A title over anything but its own village (no staging) leaves it alone.
-func test_a_title_over_another_world_moves_nothing_of_it() -> void:
-	_world = preload("res://test/bare_world.gd").new()
-	add_child(_world)
-	var steps := GameState.world.steps
-	var title := _title(_world)
-	assert_false(title.live)
-	title._process(0.05)
-	assert_eq(GameState.world.steps, steps, "the hero's own clock")
-	assert_eq(title.clock, 0.0)
-
-
-func test_continue_names_the_hero_in_hand() -> void:
-	var standing_in := GameState.standing_in
-	GameState.standing_in = false
-	var held: Dictionary = GameState.to_dict()["hero"]
-	var world := _staged_world()
-	var title := _title(world)
-	GameState.standing_in = standing_in
-	assert_string_contains(title.options[0]["label"], String(held["name"]), "not the stand-in the village is drawn from")
-
-
-## The entrance's beats (PIX-392, PIX-574): in order and short, the name
-## struck once the picture has lifted, the menu last.
+## The entrance's beats (PIX-392): in order and short, the menu last.
 func test_the_entrance_keeps_its_beats() -> void:
 	var last := -1.0
 	for beat: Array in TitleEntrance.BEATS:
@@ -324,7 +198,6 @@ func test_the_entrance_keeps_its_beats() -> void:
 	assert_eq(TitleEntrance.beat_at(TitleEntrance.STRIKE_S), "strike")
 	assert_eq(TitleEntrance.beat_at(TitleEntrance.END_S), "settled")
 	assert_between(TitleEntrance.END_S, 2.0, 5.0, "short: the menu is what a launch is for")
-	assert_gte(TitleEntrance.STRIKE_S, TitleEntrance.VEIL_S, "struck once the picture has lifted")
 	assert_gt(TitleEntrance.MENU.x, TitleEntrance.STRIKE_S, "the menu last")
 
 
@@ -395,8 +268,8 @@ func test_a_click_skips_the_entrance_and_only_that() -> void:
 	_assert_settled(title)
 
 
-## The strike shakes the name, never the canvas (nor the world behind, on
-## its own camera), and it comes back home.
+## The strike shakes the name, never the canvas nor the painting, and it
+## comes back home.
 func test_the_strike_shakes_the_name_not_the_canvas() -> void:
 	var title := _launch(false)
 	var entrance: TitleEntrance = title.entrance
@@ -428,15 +301,15 @@ func test_the_line_under_the_menu_rises_in_last() -> void:
 	var title := _launch(false)
 	var entrance: TitleEntrance = title.entrance
 	assert_eq(title.said, "slot", "a launch with something to say")
-	assert_eq(title.note.modulate.a, 0.0, "not over the picture")
+	assert_eq(title.slip.modulate.a, 0.0, "not over the picture")
 	entrance.hold(TitleEntrance.MENU.x)
-	assert_eq(title.note.modulate.a, 0.0, "nor before the planks")
+	assert_eq(title.slip.modulate.a, 0.0, "nor before the planks")
 	entrance.skip()
-	assert_eq(title.note.modulate.a, 1.0, "under the menu once it settles")
+	assert_eq(title.slip.modulate.a, 1.0, "under the menu once it settles")
 
 
-## A long first frame (the world's build, a shader's first compile) moves
-## the entrance on a step at most: no beat skipped.
+## A long first frame (a shader's first compile) moves the entrance on a
+## step at most: no beat skipped.
 func test_a_long_frame_skips_no_beat() -> void:
 	var title := _launch(false)
 	var entrance: TitleEntrance = title.entrance
@@ -445,13 +318,13 @@ func test_a_long_frame_skips_no_beat() -> void:
 	assert_eq(title.beat(), "rise")
 
 
-## Reduce motion: the chosen plank lifts and its glow moves at once.
+## Reduce motion: the chosen plank is out of the row at once.
 func test_the_choice_snaps_with_reduced_motion() -> void:
 	var title := _launch(true)
 	title._choose(1)
 	title._process(1.0 / 60.0)
-	assert_eq(title.planks[1].position.y, title.homes[1].y - TitleScreen.LIFT, "lifted at once")
-	assert_eq(title.planks[0].position.y, title.homes[0].y, "the last choice down at once")
+	assert_eq(title.planks[1].position, title.homes[1] + Vector2(TitleScreen.PULL, 0), "pulled out at once")
+	assert_eq(title.planks[0].position, title.homes[0], "the last choice back at once")
 
 
 ## A plank the mouse rests on goes plain once the keys choose another: one
@@ -481,4 +354,4 @@ func _assert_settled(title: TitleScreen) -> void:
 	assert_eq(title.heat.modulate.a, 0.0, "cooled to gold")
 	for plank: Button in title.planks:
 		assert_eq(plank.modulate.a, 1.0, "the menu up")
-	assert_eq(title.planks[title.selected].position.y, title.homes[title.selected].y - TitleScreen.LIFT, "the chosen plank lifted")
+	assert_eq(title.planks[title.selected].position, title.homes[title.selected] + Vector2(TitleScreen.PULL, 0), "the chosen plank pulled out")

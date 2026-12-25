@@ -186,7 +186,7 @@ static func mode_of(mob: Node) -> String:
 ## one's, the HUD's words, the quest it leads to, and the foes, folk and
 ## doors near.
 func state() -> Dictionary:
-	# The hero in hand, not the title's stand-in (GameState.stage_title);
+	# The hero in hand, not the opening's stand-in (GameState.stage_opening);
 	# the hour is the scene's, the one on screen.
 	var hero := GameState.hero_in_hand()
 	var steps := GameState.world.steps
@@ -200,13 +200,8 @@ func state() -> Dictionary:
 		"sound": Sound.report(),
 	}
 	var world := get_tree().current_scene as World
-	if world == null or world.hud == null or world.map == null:
+	if world == null:
 		return said
-	var hud := world.hud
-	var cell := world.player_cell
-	said["map"] = world.map.id
-	said["cell"] = [cell.x, cell.y]
-	said["ailments"] = world.player.ailments.kinds() if world.player != null else []
 	var open: PackedStringArray = []
 	var text: PackedStringArray = []
 	var focus: Array = []
@@ -221,6 +216,14 @@ func state() -> Dictionary:
 	said["open"] = open
 	said["text"] = text
 	said["focus"] = focus
+	# A launch's title has no world behind it.
+	if world.hud == null or world.map == null:
+		return said
+	var hud := world.hud
+	var cell := world.player_cell
+	said["map"] = world.map.id
+	said["cell"] = [cell.x, cell.y]
+	said["ailments"] = world.player.ailments.kinds() if world.player != null else []
 	var on_hud: PackedStringArray = []
 	words(hud.root, on_hud, [hud.dock, hud.clock_plate, hud.objective_box, hud.quill])
 	said["hud"] = on_hud

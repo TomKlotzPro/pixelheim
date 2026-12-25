@@ -105,8 +105,8 @@ var play_seconds := 0.0
 var roll: Callable = func() -> float: return randf()
 ## The title has been passed this session (it greets the first load only).
 var title_seen := false
-## A plain launch found no hero in its slot: a stand-in plays behind the title
-## and is never written, until a hero is made or brought in.
+## A plain launch found no hero in its slot: a stand-in is in hand under the
+## title and is never written, until a hero is made or brought in.
 var standing_in := false
 ## A quiet word about the slot in hand (PIX-303), for whoever shows it first
 ## (the title's line, else the world's plate), then cleared: its hero came
@@ -147,8 +147,8 @@ var training: Training
 var posting: Posting
 
 var _booted := false
-## The hero in hand as a save holds them, while the title shows its village
-## (PIX-574, `stage_title`); empty otherwise.
+## The hero in hand as a save holds them, while the opening shows its village
+## (PIX-575, `stage_opening`); empty otherwise.
 var _own := {}
 var _unsaved_seconds := 0.0
 ## The play time the last save wrote: leaving writes the time since too.
@@ -388,30 +388,29 @@ func new_game(name := "", role_id := DEFAULT_ROLE, prologue := false) -> void:
 	apply(state)
 
 
-## The title's village in the hero's place (PIX-574): the world behind the
-## title is the real game drawn from a save, and it must be the same village
-## at the same hour for every player, as the loading picture shows it. So
-## while the title is up the sections hold a stand-in in the town at
-## TitleStage.TIER, at the scene's first minute; the hero in hand waits
-## aside as a save holds them (`to_dict` and so every save still write
-## them), and comes back with `unstage`, or goes as another hero is applied.
-func stage_title() -> void:
+## The opening's village in the hero's place (PIX-575): New Game's opening is
+## played in the world itself, in a town whole and at peace, whatever hero is
+## in hand. So the sections hold a stand-in in the City, everything built;
+## the hero in hand waits aside as a save holds them (`to_dict` and so every
+## save still write them), and comes back with `unstage`, or goes as another
+## hero is applied.
+func stage_opening() -> void:
 	var own := to_dict()
 	new_game()
-	settlement.town_tier = TitleStage.TIER
-	settlement.projects.assign(Town.projects_through(TitleStage.TIER))
-	world.steps = TitleStage.steps_at(0.0)
+	settlement.town_tier = Town.MAX_TIER
+	settlement.projects.assign(Town.projects_through(Town.MAX_TIER))
+	world.steps = Cutscene.steps_at("17:45")
 	_own = own
 	dirty = false
 
 
-## Whether the title's village stands in the hero's place.
+## Whether the opening's village stands in the hero's place.
 func staged() -> bool:
 	return not _own.is_empty()
 
 
 ## The hero in hand and their pack to read, wherever they wait: the
-## sections', or under the title's village copies of the ones kept aside.
+## sections', or under the opening's village copies of the ones kept aside.
 ## Whatever says the hero's level, health or gold asks here.
 func hero_in_hand() -> HeroState:
 	return HeroState.from_dict(_own["hero"]) if staged() else hero
@@ -473,7 +472,7 @@ func apply(state: Dictionary) -> void:
 
 ## The whole state as a save holds it: what a slot file or a save code carries.
 func to_dict() -> Dictionary:
-	# Under the title's village, the hero waiting aside (stage_title).
+	# Under the opening's village, the hero waiting aside (stage_opening).
 	if staged():
 		return _own.duplicate(true)
 	var state := SaveCodec.initial_state()

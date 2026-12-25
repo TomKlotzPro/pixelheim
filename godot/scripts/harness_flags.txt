@@ -36,10 +36,10 @@ shadows |  | the night's shadows on (Options: Shadows), as a player can set them
 --hour | <hh:mm> | the world's clock at that hour of the run's day (a day runs from six to six: 05:30 is its last half hour), set before the first map: its light, its mist, its lamps and windows and its folk as that hour has them, and the cell --at stands the hero on no walk that would turn the clock on (PIX-526) | hour | 121
 --folk-at | <villager@x,y> | that villager standing still on that cell of their own map all day, set before the first map (PIX-692: Ana beside the house door, Odile by a signpost, the E cap over what E takes and not over them)
 --map | <id> | boot at that map's spawn, not where the save stands
-title |  | the title over its own village (PIX-574: the City at the golden hour, the hero in hand kept aside), as a launch shows it (with --keys, its menu walked; --wait lets its evening fall) | title | 320
---title-at | <s> | with title: the launch's entrance played (harness runs skip it) and held s seconds in, for the shot (PIX-392, PIX-574): the loading picture lifting, the name struck, the menu; past its end it has settled, and a key skips it; the report adds titlebeat=
---title-clock | <s> | with title: its scene begun s seconds in (PIX-574): the evening fallen that far, the camera that far along its path; the report's titlescene= says where
-keyart |  | with title: the loading picture (PIX-574), the title's first second held with the name over it and no menu; tools/keyart.sh saves it over assets/splash.png as CI builds (never committed: it is made of the paid art)
+title |  | the title, as a launch shows it: its painting and no world behind it, so the report says the title's own fields only (with --keys, its menu walked; --wait lets its evening fall) | title | 320
+--title-at | <s> | with title: the launch's entrance played (harness runs skip it) and held s seconds in, for the shot (PIX-392): the painting stirring, the name struck, the menu; past its end it has settled, and a key skips it; the report adds titlebeat=
+--title-clock | <s> | with title: its painting begun s seconds in: the evening fallen that far (dusk at 40, night at 100); the report's titlescene= says where
+told |  | with title: its painting at dawn, as a hero whose story is over sees it
 --look | <name> | the desktop renderer in another of the app's looks (DesktopLook.LOOKS, PIX-227)
 fades |  | doors dissolve and the screen fades through the dark (harness runs cut at once); the report adds change= (dissolve, dark or cut: PIX-269) and dark= (PIX-238)
 ahead |  | a door's map is drawn ahead a few units a frame under its fade, as a player's is (PIX-616; harness runs draw it at once); the report adds ahead= (the frames it took)

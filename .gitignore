@@ -19,6 +19,10 @@ site/
 # graphify's output for the code graph (godot/tools/codegraph.py)
 graphify-out/
 
+# The title's painting as its scripts draw it, before pack.py
+godot/tools/title/out/
+godot/tools/title/work/
+
 # Python's bytecode: release.py imports i18n.py, and its tests import both
 __pycache__/
 # Written by Claude Code when it loads a mod

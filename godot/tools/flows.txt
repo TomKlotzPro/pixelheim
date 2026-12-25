@@ -1531,26 +1531,25 @@ title-whatsnew | title --keys s,s,s,e | top=changelog_screen | screen title
 title-options-back | title --keys s,s,e,esc | open=title_screen top= | screen title
 title-saves-back | title --keys s,e,esc | open=title_screen top= | screen title
 title-whatsnew-back | title --keys s,s,s,e,esc | open=title_screen top= | screen title
-# PIX-392, PIX-574: a launch's entrance (the loading picture lifting, the
-# name struck, the menu last) settles into the menu; a key while it plays
-# skips it and does nothing else (the first S doesn't move the choice, so
-# S, E open the saves); Reduce motion has none; the title fits the canvas
-# while its planks rise in.
+# PIX-392: a launch's entrance (the name struck, the menu last) settles
+# into the menu; a key while it plays skips it and does nothing else (the
+# first S doesn't move the choice, so S, E open the saves); Reduce motion
+# has none; the title fits the canvas while its planks slide in.
 title-entrance | title --title-at 9 | open=title_screen titlebeat=settled | title
 title-entrance-skip | title --title-at 1 --keys s,s,e | top=saves_screen titlebeat=settled | screen title
 title-entrance-still | title still --title-at 1 | open=title_screen titlebeat=settled | title
 fit-title-entrance | title --title-at 2.6 overflow --lang fr | open=title_screen overflow=0 titlebeat=menu | screen lang title
-# PIX-574: the title stands over the game's own village, the City at the
-# golden hour with the town gathered on its square; the loading picture is
-# that scene held on its first second, the menu away; as the menu stays up
-# the windows light, then every street lamp, the camera drifts off along
-# the street and the town goes home; with Reduce motion the camera holds
-# still while the evening falls all the same. The world under it is held
-# and no foe is in it.
-title-scene | title | open=title_screen paused=true mobs=0 titlescene=17:46 over 40.5,21\.[23] folk 10 | title town
-title-keyart | title keyart --wait 2 | open=title_screen titlescene=17:45 over 40.5,21\.[23] folk 10 held | title town
-title-night | title --title-clock 60 --wait 2 | open=title_screen titlescene=20:2\d over 5\d\.\d,\d+\.\d folk \d+ lamplight=posts 20/20 panes [1-9]\d* flames 0 beams 0 | title town night
-title-still | title still --title-clock 30 --wait 2 | open=title_screen titlescene=19:\d\d over 40.5,21\.[23] folk 10 lamplight=posts \d+/20 panes [1-9]\d* flames 0 beams 0 | title town
+# The title is a painting, no world behind it: it opens at the golden hour,
+# falls to dusk and to night with its lamps lit one by one; with Reduce
+# motion it stands still; for a hero whose story is over it is dawn.
+title-scene | title | open=title_screen paused=true mobs=0 titlescene=golden 0.00 lamps 0/\d+ | title
+title-night | title --title-clock 100 | open=title_screen titlescene=night 2.00 lamps [1-9]\d+/\d+ | title
+title-still | title still --title-clock 40 --wait 2 | open=title_screen titlescene=dusk 1.00 lamps [1-9]\d*/\d+ | title
+title-told | title told --title-clock 9 | open=title_screen titlescene=dawn 3.00 lamps [1-9]\d*/\d+ | title
+# New Game: the world is built for its opening, which is skipped into
+# creation; Esc there comes back to the title.
+title-newgame | title --keys e,wait,wait,wait,esc,wait | map=town open=title_screen top=create_screen | title story
+title-newgame-back | title --keys e,wait,wait,wait,esc,wait,esc,wait | map=town open=title_screen top= | title story
 fit-create | create overflow --lang fr | open=create_screen overflow=0 | screen lang title
 # Its English twin (PIX-228): the first night's two words and the ribbon
 # laid out in the other words.

@@ -322,6 +322,6 @@ func _ledger(ledger: String) -> void:
 	await h.get_tree().create_timer(0.3).timeout
 
 
-## The title over the world.
+## The title.
 func _title() -> TitleScreen:
 	return world.get_children().filter(func(node: Node) -> bool: return node is TitleScreen)[0]

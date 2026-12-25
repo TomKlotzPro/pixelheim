@@ -25849,6 +25849,10 @@ msgid "take rank %d"
 msgstr "prendre le rang %d"
 
 #: scripts/title_screen.gd
+msgid "Continue  %s"
+msgstr "Continuer  %s"
+
+#: scripts/title_screen.gd
 msgid "Continue  %s, Lv %d"
 msgstr "Continuer  %s, Niv. %d"
 
@@ -25863,10 +25867,6 @@ msgstr "Nouvelle partie"
 #: scripts/title_screen.gd
 msgid "This browser window won't keep your saves (a private window?). Your hero lasts only while it's open."
 msgstr "Cette fenêtre ne garde pas vos sauvegardes (navigation privée ?). Votre héros ne vit que tant qu'elle reste ouverte."
-
-#: scripts/title_screen.gd
-msgid "v%s  ·  What's new"
-msgstr "v%s  ·  Quoi de neuf"
 
 #: scripts/town_hall_screen.gd
 msgid "- %s: %dg earned, %dg in the till (%dg a day)"
