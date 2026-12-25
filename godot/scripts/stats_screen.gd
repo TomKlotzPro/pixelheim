@@ -34,7 +34,7 @@ var selected := 0
 var marks: Dictionary
 var doll: HeroDoll
 ## The page's numbers, by name: attack, armor, load, health, energy, and the
-## card's own ("now 0", "then 0"...).
+## card's own ("now0", "then0"...).
 var figures: Dictionary[String, Label] = {}
 var fills: Dictionary[String, TextureRect] = {}
 ## Under the load, once it is more than the hero can carry.
@@ -531,15 +531,15 @@ func _columns(before: Array[Dictionary], after: Array[Dictionary]) -> void:
 		line.add_theme_constant_override("separation", 8)
 		line.position = room.position + Vector2(0, 20)
 		numbers.add_child(line)
-		figures["now %d" % i] = Book.ink(before[i]["value"], UiStyle.TEXT, UiStyle.INK, true)
-		line.add_child(figures["now %d" % i])
+		figures["now%d" % i] = Book.ink(before[i]["value"], UiStyle.TEXT, UiStyle.INK, true)
+		line.add_child(figures["now%d" % i])
 		if after[i]["value"] != before[i]["value"]:
 			var arrow := Book.drawn(Book.texture("arrow"), Vector2.ZERO)
 			arrow.custom_minimum_size = arrow.size
 			arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			line.add_child(arrow)
-			figures["then %d" % i] = Book.ink(after[i]["value"], UiStyle.TEXT, UiStyle.GAIN, true)
-			line.add_child(figures["then %d" % i])
+			figures["then%d" % i] = Book.ink(after[i]["value"], UiStyle.TEXT, UiStyle.GAIN, true)
+			line.add_child(figures["then%d" % i])
 
 
 ## The card's button: the key and what it does, or why it does nothing.

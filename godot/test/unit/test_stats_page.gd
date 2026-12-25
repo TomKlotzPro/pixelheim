@@ -149,6 +149,6 @@ func test_a_points_numbers_end_where_the_rules_say() -> void:
 		longest = maxi(longest, roundi(point.region.position.x / point.region.size.x))
 	var armour := str(HeroRules.total_defense(GameState.hero, GameState.pack))
 	assert_eq(page.figures["armor"].text, armour)
-	assert_eq(page.figures["now 0"].text, armour)
+	assert_eq(page.figures["now0"].text, armour)
 	assert_gt(longest, roundi(page.lengths["defense"]), "seen to grow")
 	assert_eq(roundi(point.region.position.x / point.region.size.x), roundi(page.lengths["defense"]), "and settled on its length")
