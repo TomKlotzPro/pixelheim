@@ -40,6 +40,8 @@ const FREED := "dragon"
 ## What the courier saw here last, while the game runs: the {hero} it was, the
 ## kind {chosen}, those {met}, and how far each family's seal was {poured}.
 static var _last := {}
+## The kinds whose sheets have been cut since the game started.
+static var _cut := {}
 
 var marks: Dictionary
 ## Every kind's stamp, by its middle in the art's pixels, in the bestiary's order.
@@ -169,14 +171,14 @@ func country_of(kind: String) -> String:
 
 # ---- words ----------------------------------------------------------------------------
 
-## The box of words `name`, Large reading text's own where it has one.
-func _box(name: String) -> Dictionary:
-	return _in_large(name, marks[name]).duplicate()
+## The box of words `called`, Large reading text's own where it has one.
+func _box(called: String) -> Dictionary:
+	return _in_large(called, marks[called]).duplicate()
 
 
-## `box`, or what Large reading text has in its place under `name`.
-func _in_large(name: String, box: Dictionary) -> Dictionary:
-	return box.merged(marks["large"][name], true) if GameState.settings.large_text and marks["large"].has(name) else box
+## `box`, or what Large reading text has in its place under `called`.
+func _in_large(called: String, box: Dictionary) -> Dictionary:
+	return box.merged(marks["large"][called], true) if GameState.settings.large_text and marks["large"].has(called) else box
 
 
 ## `text` written on `on` in the box `mark` ({"at", "wide", "size", "align",
@@ -263,10 +265,10 @@ func _album() -> void:
 
 ## A family's box of words, in Large reading text's types, then its own for
 ## a name that holds in none of them.
-func _in_family(box: Dictionary, name: String) -> Dictionary:
+func _in_family(box: Dictionary, called: String) -> Dictionary:
 	if not GameState.settings.large_text:
 		return box
-	var sizes: Variant = marks["large"][name]
+	var sizes: Variant = marks["large"][called]
 	return box.merged({"size": sizes + box["size"] if sizes is Array else sizes}, true)
 
 
@@ -299,21 +301,24 @@ func _spot(kind: String, layers: Array) -> Control:
 
 
 ## Each kind's sprite on its stamp, or its outline in pencil under the « ? »,
-## a few a frame while the book rises: thirty kinds' sheets cut at once held
-## its first opening for 40 ms.
+## four sheets a frame while the book first rises: thirty cut at once held
+## it for 40 ms.
 func _sprites() -> void:
-	var since := Time.get_ticks_usec()
+	var pale := _pencil(PENCIL_PALE, Color(PAPER, 0.0), Color(PAPER, 0.0))
+	var fresh := 0
 	for kind in places:
-		if Time.get_ticks_usec() - since > 4000 and not GameState.settings.reduce_motion:
-			await get_tree().process_frame
-			since = Time.get_ticks_usec()
+		if not _cut.has(kind):
+			_cut[kind] = true
+			fresh += 1
+			if fresh % 4 == 0 and not GameState.settings.reduce_motion:
+				await get_tree().process_frame
 		if stamps.has(kind):
 			var sprite := _little(kind)
 			sprite.modulate = PunyArt.monster(kind).get("tint", Color.WHITE)
 			stamps[kind].add_child(sprite)
 		if sketches.has(kind):
 			var outline := _little(kind)
-			outline.material = _pencil(PENCIL_PALE, Color(PAPER, 0.0), Color(PAPER, 0.0))
+			outline.material = pale
 			sketches[kind].add_child(outline)
 			sketches[kind].move_child(outline, 1)
 

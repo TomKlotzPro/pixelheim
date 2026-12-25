@@ -184,6 +184,20 @@ func test_one_met_is_named_in_the_players_language_with_its_numbers() -> void:
 	assert_gt(CodexScreen.numbers_of("wolf")["health"], roundi(Bestiary.monster("wolf")["maxHp"] * Bestiary.health_scale(9)), "as strong as where it was met")
 
 
+## A save from before kinds were told apart (PIX-188), or counted, keeps its
+## family's word: all its beasts met, and no « 0 slain » of one that fell.
+func test_an_older_save_keeps_its_familys_word() -> void:
+	lent.hero.mastery = {"beasts": 12}
+	var page := _page()
+	for kind in page.places:
+		page.choose(kind)
+		var met := Bestiary.family_of(kind) == "beasts"
+		assert_eq(page.stamps.has(kind), met, "%s's stamp" % kind)
+		assert_eq(_said(page.beast).contains(Text.t("Health")), met, "%s's numbers" % kind)
+		assert_false(_said(page.beast).contains("slain"), "%s's count, never kept" % kind)
+	assert_string_contains(_said(page.book), "12/25")
+
+
 func test_fafnyr_is_freed_never_slain() -> void:
 	_meet_all(20)
 	for language: String in ["en", "fr"]:
