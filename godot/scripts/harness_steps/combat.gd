@@ -328,8 +328,10 @@ func _due() -> float:
 	return due if carts == null else minf(due, carts.due(hero))
 
 
+## The mine's carts, or null (out of a dungeon there are no such objects).
 func _carts() -> MineCarts:
-	return world.view.dungeon_objects.get_node_or_null("mine_carts") as MineCarts
+	var objects := world.view.dungeon_objects
+	return null if objects == null else objects.get_node_or_null("mine_carts") as MineCarts
 
 
 ## `carting`: the boss's cart used as a hero who understood the mine does: to
