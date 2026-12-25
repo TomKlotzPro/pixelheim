@@ -58,6 +58,11 @@ var sand_map: ImageTexture
 ## worked out, then its texture alone.
 var meadow_image: Image
 var meadow_map: ImageTexture
+## The rock that walls the map (cliffs.gdshaderinc), laid out as the
+## meadow's; null on a map with none.
+var rock_image: Image
+var rock_map: ImageTexture
+var _rocky := false
 ## Whether the region tones the pines on its ridges too (PIX-169: under
 ## snow), so a map beside it tones its own along the line alike.
 var crowns_toned := false
@@ -250,12 +255,15 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	slices.add_each("kept_water", ceili(data.size.y / float(WATER_ROWS_A_SLICE)), func(i: int) -> void:
 		PunyTerrain.water_rows(kept.water_image, look, i * WATER_ROWS_A_SLICE, mini((i + 1) * WATER_ROWS_A_SLICE, data.size.y), kept._above, data.id, data.shallows))
 	kept.meadow_image = Meadow.blank(Vector2i(kept._across, ring_rows))
+	kept.rock_image = Image.create(kept._across, ring_rows, false, Image.FORMAT_R8)
 	slices.add_each("kept_meadow", ring_slices, func(i: int) -> void: kept._meadow_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add("kept_meadow_ease", func() -> void:
 		Meadow.tread_camps(kept.meadow_image, data.id, kept._ring)
 		Meadow.ease_out(kept.meadow_image))
 	slices.add_each("kept_meadow_trails", Meadow.TRAILS.get(data.id, []).size(), func(i: int) -> void: Meadow.wear(kept.meadow_image, data.id, i, kept._ring))
 	slices.add("kept_meadow_map", func() -> void:
+		kept.rock_map = ImageTexture.create_from_image(kept.rock_image) if kept._rocky else null
+		kept.rock_image = null
 		kept.meadow_map = ImageTexture.create_from_image(kept.meadow_image)
 		kept.meadow_image = null)
 	slices.add_each("kept_detail", cell_slices, func(i: int) -> void: kept._detail_rows(i * ROWS_A_SLICE))
@@ -381,6 +389,9 @@ func _detail_rows(from: int) -> void:
 func _meadow_rows(from: int) -> void:
 	for y in range(from, mini(from + ROWS_A_SLICE, _data.size.y + _ring)):
 		for x in range(-_ring, _data.size.x + _ring):
+			if _terrain[_index(Vector2i(x, y))] == "cliff":
+				rock_image.set_pixel(x + _ring, y + _ring, Color.RED)
+				_rocky = true
 			var push: Array = Meadow.PUSH.get(_tiles[_index(Vector2i(x, y))], [])
 			if not push.is_empty():
 				meadow_image.set_pixel(x + _ring, y + _ring, Meadow.ink(push))
@@ -746,6 +757,17 @@ func grow_meadow(material: ShaderMaterial, ground := true) -> void:
 	material.set_shader_parameter("meadow_map", meadow_map)
 	material.set_shader_parameter("meadow_origin", -Vector2.ONE * _ring * MapView.TILE)
 	material.set_shader_parameter("meadow_pixels", Vector2(meadow_map.get_size()) / Meadow.FINE * MapView.TILE)
+
+
+## Has `material` (region_tint) draw the rock that walls the map
+## (cliffs.gdshaderinc), on a map that has any.
+func raise_cliffs(material: ShaderMaterial) -> void:
+	if rock_map == null:
+		return
+	material.set_shader_parameter("rock_life", true)
+	material.set_shader_parameter("rock_map", rock_map)
+	material.set_shader_parameter("rock_origin", -Vector2.ONE * _ring * MapView.TILE)
+	material.set_shader_parameter("rock_pixels", Vector2(rock_map.get_size()) * MapView.TILE)
 
 
 ## The dual grid's corners as a rect.

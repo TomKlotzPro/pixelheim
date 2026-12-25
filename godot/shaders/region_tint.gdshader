@@ -375,6 +375,7 @@ float snow_bank(vec2 p) {
 }
 
 #include "res://shaders/inland_water.gdshaderinc"
+#include "res://shaders/cliffs.gdshaderinc"
 
 // The swell's beat at `px` (plane pixels): one wash a TAU, each stretch of
 // shore a little sooner or later than the next.
@@ -497,11 +498,22 @@ void fragment() {
 	}
 	// Rivers, ponds and pools drawn again with their banks (PIX-306); the
 	// bank is toned as the land is, the water keeps its own.
-	int inland = water_life ? inland_water(world_pos, base.rgb, TEXTURE_PIXEL_SIZE) : INLAND_NONE;
+	// The rock that walls the map stands over whatever ground is at its foot;
+	// the plateau on it, and what of Shade's rock is left bare, are his grass.
+	float under_rock = 0.0;
+	int rock = rock_life ? cliff_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), base.rgb, under_rock) : CLIFF_NONE;
+	bool plain = rock == CLIFF_TOP || (rock_life && rock == CLIFF_NONE && rock_tile(UV / TEXTURE_PIXEL_SIZE));
+	if (plain) {
+		base.rgb = CLIFF_GRASS;
+	}
+	int inland = water_life && rock == CLIFF_NONE ? inland_water(world_pos, base.rgb, TEXTURE_PIXEL_SIZE) : INLAND_NONE;
 	bool drawn_back = inland == INLAND_LAND;
-	// A bank's own turf, earth and stones: toned as the land is, never drawn
-	// over as its grass or its dirt.
-	bool turf = inland == INLAND_BANK;
+	// A bank's own turf, earth and stones, and the rock's: toned as the land
+	// is, never drawn over as its grass or its dirt.
+	bool turf = inland == INLAND_BANK || rock == CLIFF_ROCK || rock == CLIFF_CREST;
+	if (turf) {
+		inland = INLAND_BANK;
+	}
 	if (drawn_back) {
 		base.rgb = to_display(texture(TEXTURE, base.xy * TEXTURE_PIXEL_SIZE).rgb);
 		inland = INLAND_BANK;
@@ -549,7 +561,7 @@ void fragment() {
 	bool puddle = grass && kind == KIND_MIRE && puddled(floor(world_pos));
 	if (meadow) {
 		// Shade's nine tiles of plain grass lead his sheet, padded a pixel.
-		base.rgb = meadow_at(base.rgb, floor(world_pos), all(lessThan(UV / TEXTURE_PIXEL_SIZE, vec2(54.0))));
+		base.rgb = meadow_at(base.rgb, floor(world_pos), plain || all(lessThan(UV / TEXTURE_PIXEL_SIZE, vec2(54.0))));
 	} else if (grass) {
 		base.rgb = ground_patches(base.rgb, level);
 	}
@@ -642,6 +654,7 @@ void fragment() {
 			base.rgb = mix(base.rgb, mix(vec3(0.9, 1.0, 1.0), BEACON_GLINT, step(0.001, beam)), middle);
 		}
 	}
+	base.rgb *= mix(vec3(1.0), vec3(0.72, 0.72, 0.82), under_rock);
 	if (sway_alone) {
 		base.a *= see_through(world_pos - plane_origin, sorted_on);
 	}

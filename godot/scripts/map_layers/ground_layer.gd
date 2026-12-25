@@ -178,6 +178,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# And the open ground has its patches, drifts, murk and puddles (PIX-305).
 	water.set_shader_parameter("ground_life", true)
 	view.kept.grow_meadow(water)
+	view.kept.raise_cliffs(water)
 	water.set_shader_parameter("water_map", view.kept.water_map)
 	view.ground_tint.set_shader_parameter("water_map", view.kept.water_map)
 	view.ground_layer.material = water
@@ -245,6 +246,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# under them swells.
 	view.rim_layer = MapView.tile_layer_of(PunyTerrain.tileset())
 	view.rim_layer.position = view.ground_layer.position
+	view.rim_layer.visible = false
 	# Their tops scorched where the rock burns (PIX-308).
 	var rims := _toning(view)
 	rims.set_shader_parameter("scorch_life", true)
