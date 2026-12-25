@@ -427,14 +427,17 @@ func wayside(moment_id: String, option_id: String, map_id: String) -> String:
 	return said + ("\n" + level_line if level_line != "" else "")
 
 
-## An escort under way (PIX-192): {quest, def} for a taken escort quest
-## whose wagon hasn't come down yet, {} otherwise.
-func escort_due() -> Dictionary:
+## An escort under way on `map_id` (PIX-192): {quest, def} for a taken
+## escort quest whose wagon hasn't come through yet, {} otherwise. By map:
+## Mirelle's wagon and Gunnar's can both wait, each on its own road.
+func escort_due(map_id: String) -> Dictionary:
 	for quest: Dictionary in Quests.all():
 		var objective: Dictionary = quest["objective"]
 		var entry: Dictionary = owner.progression.quests.get(quest["id"], {})
 		if objective["kind"] == "escort" and not entry.is_empty() and not entry["done"] and int(entry["progress"]) < int(objective["count"]):
-			return {"quest": quest, "def": Bestiary.escort(objective["escort"])}
+			var def := Bestiary.escort(objective["escort"])
+			if def["mapId"] == map_id:
+				return {"quest": quest, "def": def}
 	return {}
 
 

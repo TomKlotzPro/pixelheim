@@ -87,8 +87,23 @@ func test_every_floor_has_its_rail_line_unbroken_from_the_way_in_to_the_way_on()
 			var ways := 0
 			for other: int in [i - 1, i + 1]:
 				if other >= 0 and other < line.size():
-					ways |= DungeonLook._way_bit(line[other] - line[i])
-			assert_eq(plan["flats"][line[i]]["tile"], DungeonArt.rail(ways), "%s: the rail at %s joins its neighbours" % [map.id, line[i]])
+					ways |= DungeonLook.way_bit(line[other] - line[i])
+			assert_eq(plan["flats"][line[i]]["tile"], DungeonArt.rail(ways, MineCarts.on(map)), "%s: the rail at %s joins its neighbours" % [map.id, line[i]])
+
+
+## Where a cart can be sent (MineCarts), nothing else looks as if it could:
+## the line keeps its sleepers alone, and no barrel is drawn as a cart.
+func test_every_rail_and_cart_seen_beside_a_real_one_runs() -> void:
+	var plan := DungeonLook.plan(MapData.load_by_id("shafts"))
+	for piece: Dictionary in plan["flats"].values():
+		assert_true(String(piece["tile"]).begins_with("old_rail_"), piece["tile"])
+	assert_eq(int(plan["counts"].get("carts", 0)), 0)
+	var iron: Array[Color] = [DungeonArt.INKS["J"], DungeonArt.INKS["i"]]
+	for piece: String in DungeonArt.PIECES:
+		if piece.contains("rail_"):
+			var drawn := DungeonArt.draw(piece)
+			var seen := range(256).any(func(i: int) -> bool: return iron.any(func(ink: Color) -> bool: return drawn.get_pixel(i % 16, i / 16).is_equal_approx(ink)))
+			assert_eq(seen, not piece.begins_with("old_"), "%s: iron where a cart runs" % piece)
 
 
 func test_dressing_a_floor_leaves_its_map_as_it_was() -> void:
@@ -211,6 +226,30 @@ func test_the_stones_mask_reads_each_cell() -> void:
 		assert_gte(float(plan["water"][cell]), DungeonLook.SHALLOWEST, "a pool's every cell shows water inside its foam")
 
 
+## The rock past the walls goes into the dark a ring of cells at a time, the
+## shader reading how deep off the mask's alpha.
+func test_the_rock_past_the_walls_goes_dark_a_ring_at_a_time() -> void:
+	var code := (load("res://shaders/dungeon.gdshader") as Shader).code
+	assert_string_contains(code, "const float ROCK_REACH = %d.0;" % DungeonLook.ROCK_REACH, "the shader's reach is the mask's")
+	assert_string_contains(code, "const float VOID = %.2f;" % PunyDungeon.VOID_COLOR.r, "and its void the tile's")
+	for map_id: String in ["seacave", "shafts", "cellars_hall", "icecave_lake", "vault_1"]:
+		var map := MapData.load_by_id(map_id)
+		var mask := DungeonLook.mask(map, {})
+		assert_eq(map.grid.size(), map.size.x * map.size.y, "%s: a tile on every cell, the dark drawn only past its edge" % map_id)
+		for cell: Vector2i in map.grid:
+			var near := mask.get_pixelv(cell).a
+			if not PunyDungeon._solid(map.grid, cell) or PunyDungeon.is_visible_wall(map.grid, cell):
+				assert_eq(near, 1.0, "%s: a room and its walls whole at %s" % [map_id, cell])
+				continue
+			var nearest := 0.0
+			for dy in range(-1, 2):
+				for dx in range(-1, 2):
+					var by := cell + Vector2i(dx, dy)
+					if (dx != 0 or dy != 0) and map.grid.has(by):
+						nearest = maxf(nearest, mask.get_pixelv(by).a)
+			assert_almost_eq(near, maxf(nearest - 1.0 / DungeonLook.ROCK_REACH, 0.0), 0.01, "%s: a ring darker than the last at %s" % [map_id, cell])
+
+
 ## PIX-588: a sea cave pool four cells square, its cells 0.75 to 0.77 deep,
 ## lay whole in the band where the shallows dither into the deep, and the
 ## ordered dither drew it one grey checker. Every pool's cell lies past
@@ -307,6 +346,10 @@ func test_a_floor_is_drawn_dressed_its_stone_worn_and_dust_in_each_torchs_light(
 			var material := (layer as TileMapLayer).material as ShaderMaterial
 			return material != null and material.shader == preload("res://shaders/dungeon.gdshader"))
 		assert_gt(stone.size(), 0, "%s's stone is worn as its place" % map_id)
+		var beyond := root.find_children("*", "ColorRect", true, false).filter(func(rect: Node) -> bool:
+			var material := (rect as ColorRect).material as ShaderMaterial
+			return material != null and material.get_shader_parameter("beyond") == true)
+		assert_eq(beyond.size(), 1, "%s's rock runs on past its edge" % map_id)
 		var motes := root.find_children("*", "Sprite2D", true, false).filter(func(node: Node) -> bool:
 			var material := (node as Sprite2D).material as ShaderMaterial
 			return material != null and material.shader == preload("res://shaders/torch_motes.gdshader"))

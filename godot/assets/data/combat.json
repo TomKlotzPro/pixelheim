@@ -6842,6 +6842,78 @@
       ],
       "lost": "The wagon's overturned and Bergit's bolted back up the pass. Gunnar's rigging another at the cave mouth.",
       "arrived": "The wagon's down! Gunnar is waving his hat at you."
+    },
+    "mirelle_wagon": {
+      "mapId": "deepwood",
+      "route": [
+        [
+          31,
+          25
+        ],
+        [
+          20,
+          25
+        ],
+        [
+          9,
+          25
+        ],
+        [
+          3,
+          25
+        ],
+        [
+          3,
+          15
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "speed": 26,
+      "hp": 220,
+      "near": 5,
+      "where": "Walk it from the Deepwood's shrine to the west gate.",
+      "ambushes": [
+        {
+          "at": 2,
+          "foes": [
+            "troll"
+          ],
+          "from": [
+            [
+              6,
+              28
+            ]
+          ],
+          "line": "A troll steps into the road, palm out. The toll is one wagon."
+        },
+        {
+          "at": 4,
+          "foes": [
+            "troll",
+            "troll"
+          ],
+          "from": [
+            [
+              3,
+              8
+            ],
+            [
+              8,
+              17
+            ]
+          ],
+          "line": "Two more at the bend, with a sign: TOLE. Keep them off the wagon!"
+        }
+      ],
+      "lost": "The wagon's on its side and the trolls are sharing out the crates. Mirelle's sending another to the shrine.",
+      "arrived": "The wagon's at the gate! Somewhere behind you, a troll is doing sums."
     }
   },
   "beyondTree": {

@@ -770,6 +770,10 @@ func look_again() -> void:
 	bearing = Bearing.active(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post)
 	if GameState.progression.prologue == Prologue.FIRES and world.map.id == "town" and world.interaction.prologue_bucket:
 		bearing["cell"] = Prologue.nearest_fire(world.player_cell, Town.ruins(Town.done_projects(GameState.settlement)), GameState.progression.prologue_doused)
+	# A wagon under way (PIX-192): to where it has got to, not where it set off.
+	var due := GameState.questing.escort_due(world.map.id)
+	if not due.is_empty() and bearing.get("quest_id", "") == due["quest"]["id"] and is_instance_valid(world.stage.escort):
+		bearing["cell"] = Vector2i(world.stage.escort.position / MapView.TILE)
 	# Something to gather (PIX-560): to today's nearest patch of it here.
 	if String(bearing.get("gather", "")) != "" and bearing["map_id"] == world.map.id:
 		var today := Gathering.nearest_ready(world.view.patches, bearing["gather"], GameState.world, world.player_cell)

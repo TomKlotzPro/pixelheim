@@ -446,6 +446,10 @@ msgid "Old heroes are seeded their role's base grit automatically - no save lost
 msgstr "Old heroes are seeded their role's base grit automatically - no save lost"
 
 #: assets/data/changelog.json
+msgid "Ore carts in the Blackiron Shafts: strike one or push it, see where it is going, and get off the rail - it runs down whoever stands there, goblin or not, and breaks through fallen rock to a chest"
+msgstr "Ore carts in the Blackiron Shafts: strike one or push it, see where it is going, and get off the rail - it runs down whoever stands there, goblin or not, and breaks through fallen rock to a chest"
+
+#: assets/data/changelog.json
 msgid "PAST TEN: every skill tree grows two more tiers, at levels 13 and 17 - a new skill and two passives at each. Each role gains a skill that strikes every foe in reach (Cleave, Flame Wave, Fan of Knives, Holy Nova, Volley, Divine Storm, Death Cloud) and one more to finish (Rally, Arcane Lance, Garrote, Sunfire, Kill Shot, Shieldbreaker, and Drain Life, which heals you for half of what it takes)"
 msgstr "PAST TEN: every skill tree grows two more tiers, at levels 13 and 17 - a new skill and two passives at each. Each role gains a skill that strikes every foe in reach (Cleave, Flame Wave, Fan of Knives, Holy Nova, Volley, Divine Storm, Death Cloud) and one more to finish (Rally, Arcane Lance, Garrote, Sunfire, Kill Shot, Shieldbreaker, and Drain Life, which heals you for half of what it takes)"
 
@@ -1554,10 +1558,6 @@ msgid "Five of the red cloaks, and the yard's ours again. The gate's round the s
 msgstr "Five of the red cloaks, and the yard's ours again. The gate's round the south side - or climb a breach, if you're nimble."
 
 #: assets/data/progression.json
-msgid "Four of them. They grow where the snow lies thick - and in the cave, where it never melts. I'll see they get to Vex."
-msgstr "Four of them. They grow where the snow lies thick - and in the cave, where it never melts. I'll see they get to Vex."
-
-#: assets/data/progression.json
 msgid "Give his shield to whoever brings you this, and stand down. Your watch is over. - Maren"
 msgstr "Give his shield to whoever brings you this, and stand down. Your watch is over. - Maren"
 
@@ -1600,14 +1600,6 @@ msgstr "It does hum! Oh, it's perfect. A wheel of my own for your trouble - a f
 #: assets/data/progression.json
 msgid "Leather enough! The post stands by the north road - the square is a whistle away now."
 msgstr "Leather enough! The post stands by the north road - the square is a whistle away now."
-
-#: assets/data/progression.json
-msgid "Look how it catches the light. My potions will be the envy of the Reach. Here - the first of the clear ones."
-msgstr "Look how it catches the light. My potions will be the envy of the Reach. Here - the first of the clear ones."
-
-#: assets/data/progression.json
-msgid "Lovely. Vex will be insufferable about these. Keep a few for yourself - she can weave them into cloth, if you ask nicely."
-msgstr "Lovely. Vex will be insufferable about these. Keep a few for yourself - she can weave them into cloth, if you ask nicely."
 
 #: assets/data/progression.json
 msgid "Mirelle will open a bank in Pixelheim - once its vault holds something worth guarding."
@@ -1730,20 +1722,12 @@ msgid "They're out - dusty, hungry, alive. And they say the deep seam is open ag
 msgstr "They're out - dusty, hungry, alive. And they say the deep seam is open again, and something is guarding it."
 
 #: assets/data/progression.json
-msgid "Three fresh fish, please! Saltmere's down the cliffs, south of the marsh - follow the path out of the reeds. Mind the crabs."
-msgstr "Three fresh fish, please! Saltmere's down the cliffs, south of the marsh - follow the path out of the reeds. Mind the crabs."
-
-#: assets/data/progression.json
 msgid "Three marsh reeds, woven tight, at my forge. Make me a buckler and keep it - it's yours."
 msgstr "Three marsh reeds, woven tight, at my forge. Make me a buckler and keep it - it's yours."
 
 #: assets/data/progression.json
 msgid "Through her door and down the stair, three floors down to the glass hall. Her lantern's there - the last thing she lit before the climb. Mind the cold it breathes."
 msgstr "Through her door and down the stair, three floors down to the glass hall. Her lantern's there - the last thing she lit before the climb. Mind the cold it breathes."
-
-#: assets/data/progression.json
-msgid "Two fish - your own, mind. The end of the jetty is the easy spot."
-msgstr "Two fish - your own, mind. The end of the jetty is the easy spot."
 
 #: assets/data/progression.json
 msgid "Vex will show you the cauldron - at her stall on the square, or behind the BREWS door once it stands again. Potions you brew cost you a herb, not a fortune."

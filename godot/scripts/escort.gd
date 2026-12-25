@@ -1,12 +1,13 @@
 class_name Escort
 extends Node2D
 ## areas: quest travel
-## An escort (PIX-192): Gunnar's last wagon down the Frostgate - an old
-## mammoth hauling the pass's last crates. It walks the route's waypoints
+## An escort (PIX-192): a wagon walked down a road, Gunnar's last one down
+## the Frostgate or Mirelle's through the Deepwood - an old mammoth hauling
+## its crates. It walks the route's waypoints
 ## while the hero keeps close and no foe is at it, so a fight is the hero's
 ## to win before it moves on. Ambushes rise as it reaches their waypoints and
 ## go for the wagon; their bites wear it down. Down at the end, the quest's
-## goal is met; lost, Gunnar rigs another at the start (GameState and world
+## goal is met; lost, another waits at the start (GameState and world
 ## decide; this only walks, takes bites and says how it went).
 
 signal arrived

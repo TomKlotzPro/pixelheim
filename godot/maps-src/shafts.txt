@@ -3,7 +3,12 @@
 # dug for the Ember Seal. Since PIX-255 they are the shafts' first floor, the
 # upper shafts: the old working keeps the stair down (s) to the west gallery,
 # and the Black Seam, where something still guards the last ingot, lies two
-# floors below (assets/data/depths.json).
+# floors below (assets/data/depths.json). Three carts stand on rails of their
+# own (features/mine_carts; W a cart on its rail r, R rocks fallen on it): one
+# alone by the way in, rocks across its rail; one at the mouth of the diggers'
+# camp, its rail through them; and one nose to the rocks that shut the nook in
+# the north-west (n), where the brakeman's chest is: sent away first, it comes
+# back with the run-up to break through.
 id shafts
 style cave
 spawn 4 27
@@ -15,6 +20,10 @@ key b barrel -
 key k crate -
 key c cave shafts
 key s stairwell -
+key r track shafts
+key W cart shafts
+key R rubble shafts
+key n floor -
 map
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
@@ -25,26 +34,26 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX..............XXX
 XXXXXXXXXXXXXXXXXXX..XXXXXXXXXX..............XXX
 XXXXXXXXXXXXXXXXXXX..XXXXXXXXXX..............XXX
 XXXXXXXXXXXXXXXXXXX..XXXXXXXXXX..............XXX
-X...XXXXXXXXXXXXXXX..XXXXXXXXXX..............XXX
-X...XXXXXXXXXXXXLXX..XXXXLXXXXX..............XXX
-X...XXXXXXXXXXX............XXXX..............XXX
-X...LXXXXLXXXXX.k..........XXXX.k............XXX
-XXX........XXXX.............XXX..............XXX
-XXX.k......XXXX.............XXXXXXXX..XXXXXXXXXX
-XXX.........................XXXXXXXX..XXXXXXXXXX
-XXX.........................XXXXXXXX..XXXXXXXXXX
-XXX........XXXX.............XXXXXXXX..XXXXXXXXXX
-XXX........XXXX.............XXXXXXXX..XXXXXXXXXX
-XXX........XXXXXXXXXXXXXXX......LXXX..XXXLXXXXXX
-XXX........XXXXXXXXXXXXXXX.................XXXXX
+XnnrXXXXXXXXXXXXXXX..XXXXXXXXXX..............XXX
+XnnrXXXXXXXXXXXXLXX..XXXXLXXXXX..............XXX
+XnnrXXXXXXXXXXX............XXXX..............XXX
+XnnRLXXXXLXXXXX.k..........XXXX.k............XXX
+XXXW.......XXXX.............XXX..............XXX
+XXXrk......XXXX.............XXXXXXXX..XXXXXXXXXX
+XXXr........................XXXXXXXX..XXXXXXXXXX
+XXXr........................XXXXXXXX..XXXXXXXXXX
+XXXr.......XXXX.............XXXXXXXX..XXXXXXXXXX
+XXXr.......XXXX.............XXXXXXXX..XXXXXXXXXX
+XXXr.......XXXXXXXXXXXXXXX......LXXX..XXXLXXXXXX
+XXXr.......XXXXXXXXXXXXXXX.................XXXXX
 XXXXXX..XXXXXXXXXXXXXXXXXXXXXXX..k......b..XXXXX
 XXXXXX..XXXXXXXXXXXXXXXXXXXXXXX............XXXXX
 XXXXXX..XXXXXXXLXXXXXXXLXXXXXXX...............XX
 XXXLXX..XLXXXX...........XXXXXX...............XX
 XX.........XXX..b........XXXXXX............XXXXX
-XX...............................b.........XXXXX
+XX............Wrrrrrrrrrr........b.........XXXXX
 XX.........................................XXXXX
 XX.c.......XXX.........b.XXXXXXXXXXXXXXXXXXXXXXX
-XX.........XXX...........XXXXXXXXXXXXXXXXXXXXXXX
+XX..WrrrRrrXXX...........XXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXX..XXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX

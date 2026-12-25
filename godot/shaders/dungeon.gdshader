@@ -3,8 +3,12 @@ shader_type canvas_item;
 // floor and walls (and the Medieval Age's floor laid over them), from a mask
 // a texel a cell (`cells`: red what the cell is, rock, a wall's top, its
 // face or open ground; green how deep the sea lies there; blue how near a
-// wall, full in one). Every floor wears in slow patches and cracks between
-// its slabs here and there, a lit lip under each crack. Then each look:
+// wall, full in one; alpha how near a room, less the deeper in the rock).
+// Past the walls is the rock the rooms were cut in, stone by stone into the
+// dark, broken into a cave's walls where nobody built them. Every floor is
+// trodden pale and smooth in the middle, grimed toward its walls, in shade
+// at their foot, and cracked between its slabs here and there, a lit lip
+// under each crack. Then each look:
 // 1 the sea cave: rock in place of cut brick, wet and greened at its foot,
 //   drops running down it; damp flags by the walls; shallow pools of the
 //   sea seeped in, their shore bent off the grid, stone under the shallows,
@@ -35,6 +39,8 @@ uniform int look = 0;
 // (Tide.mask), and how high the sea stands, 0 to 1.
 uniform sampler2D tideway : filter_linear, repeat_disable, hint_default_black;
 uniform float tide = 0.0;
+// The dark round the map (DungeonLayer): only the rock past its edge shows.
+uniform bool beyond = false;
 
 varying vec2 world_pos;
 
@@ -44,6 +50,30 @@ const float BAYER[16] = float[16](
 	12.0, 4.0, 14.0, 6.0,
 	3.0, 11.0, 1.0, 9.0,
 	15.0, 7.0, 13.0, 5.0
+);
+// By look (0 plain stone). The rock past the walls: how much lighter than the
+// void's tile it stands beside a room, and how big its stones are, in pixels.
+const vec3 ROCK[6] = vec3[6](
+	vec3(2.8, 2.8, 2.9), vec3(1.2, 1.8, 2.2), vec3(2.3, 2.1, 2.4),
+	vec3(2.5, 2.4, 2.9), vec3(1.9, 2.7, 3.7), vec3(3.3, 2.6, 1.8)
+);
+const vec2 ROCK_STONE[6] = vec2[6](
+	vec2(11.0, 9.0), vec2(12.0, 10.0), vec2(17.0, 8.0),
+	vec2(10.0, 8.0), vec2(11.0, 15.0), vec2(16.0, 10.0)
+);
+// The void's tile (PunyDungeon.VOID).
+const float VOID = 0.09;
+// How many cells into the rock its stones show (DungeonLook.ROCK_REACH).
+const float ROCK_REACH = 4.0;
+// What the shade at a wall's foot leaves of the floor; and the dust trodden
+// into its joints where people walk, its stone's own colour, paler.
+const vec3 SHADE[6] = vec3[6](
+	vec3(0.56), vec3(0.42, 0.58, 0.64), vec3(0.6, 0.48, 0.42),
+	vec3(0.52, 0.5, 0.62), vec3(0.5, 0.62, 0.8), vec3(0.6, 0.5, 0.44)
+);
+const vec3 TRODDEN[6] = vec3[6](
+	vec3(0.45), vec3(0.27, 0.34, 0.31), vec3(0.44, 0.33, 0.2),
+	vec3(0.71, 0.7, 0.62), vec3(0.45, 0.6, 0.68), vec3(0.72, 0.7, 0.58)
 );
 // The sea's shallows and its deeper water, its foam; ripples' light.
 const vec3 SHALLOW = vec3(0.34, 0.62, 0.64);
@@ -161,6 +191,47 @@ vec3 rock(vec3 c, vec2 px, float size) {
 	return c;
 }
 
+// The rock the rooms are cut in: lumps of stone, each in one tone, darker the
+// further from a room, until the dark has them. `c` is the void's tile.
+vec3 bedrock(vec3 c, vec2 px) {
+	vec2 size = ROCK_STONE[look];
+	vec2 inland = clamp(px, vec2(0.5 * CELL), map_pixels - 0.5 * CELL);
+	if (texture(cells_soft, inland / map_pixels).a < length(px - inland) / (ROCK_REACH * CELL) - 0.2) {
+		return c;
+	}
+	vec3 stone = voronoi(px / size);
+	vec2 middle = (stone.xy + hash2(stone.xy) * 0.8 + 0.1) * size;
+	inland = clamp(middle, vec2(0.5 * CELL), map_pixels - 0.5 * CELL);
+	float near = texture(cells_soft, inland / map_pixels).a - length(middle - inland) / (ROCK_REACH * CELL);
+	float tone = floor((near + (hash(stone.xy + 3.3) - 0.5) * 0.3) * 5.0) / 5.0;
+	if (tone <= 0.0) {
+		return c;
+	}
+	// Lit on its upper left, its edge there brightest; in shade on its lower
+	// right, down into the crack before the next.
+	float slope = dot((px - middle) / size, vec2(-0.5, -0.85));
+	float lump = slope > 0.2 ? 1.2 : (slope < -0.2 ? 0.74 : 1.0);
+	if (stone.z * min(size.x, size.y) < 1.1) {
+		lump = slope > 0.05 ? 1.5 : 0.36;
+	}
+	// The mine's ore runs on through it.
+	if (look == 2 && value_noise(px / 9.0 + 40.0) > 0.78 && hash(floor(px)) > 0.62) {
+		return mix(c, value_noise(px / 30.0) > 0.5 ? COPPER : IRON, tone * 0.6);
+	}
+	return c * mix(vec3(1.0), ROCK[look] * lump, tone);
+}
+
+// Whether the rock has broken into the outer edge of a cave's wall at `px`
+// (never where the ice cave's icicles hang).
+bool broken(vec2 px, bool face) {
+	if (look == 3 || look == 5 || (look == 4 && face)) {
+		return false;
+	}
+	vec2 bend = vec2(value_noise(px / 7.0), value_noise(px / 7.0 + 17.3)) - 0.5;
+	ivec2 cell = clamp(ivec2(floor((px + bend * 10.0) / CELL)), ivec2(0), textureSize(cells, 0) - 1);
+	return texelFetch(cells, cell, 0).r < 0.2;
+}
+
 // The sea seeped into a cave: `w` how deep it lies (the mask, read smoothly
 // and bent off the grid). The colour of `c` (the stone) under it.
 vec3 sea(vec3 c, vec2 px, float w, float th) {
@@ -249,12 +320,12 @@ float nearness(vec2 px) {
 }
 
 vec3 floor_of(vec3 c, vec2 px, float th, vec4 m) {
-	// Wear: slow patches trodden darker, others lighter.
-	float wear = value_noise(px / 34.0 + 11.0);
-	if (inside(wear, 0.7, th)) {
-		c *= 0.9;
-	} else if (inside(1.0 - wear, 0.76, th)) {
-		c *= 1.05;
+	// Trodden in the middle, paler, its joints filled; grimed by the walls.
+	float rim = nearness(px) + (value_noise(px / 23.0 + 11.0) - 0.5) * 0.45;
+	if (inside(1.0 - rim, 0.76, th)) {
+		c = mix(c, TRODDEN[look], 0.35);
+	} else if (inside(rim, 0.52, th)) {
+		c *= mix(SHADE[look], vec3(1.0), 0.65);
 	}
 	// A crack, and the lit lip under it.
 	if (cracked(px)) {
@@ -276,9 +347,9 @@ vec3 floor_of(vec3 c, vec2 px, float th, vec4 m) {
 			way.g += way.r;
 		}
 		if (max(way.r, way.g) > 0.5) {
-			c = sea_way(c, px, way, th);
+			return sea_way(c, px, way, th);
 		} else if (w > SHORE) {
-			c = sea(c, px, w, th);
+			return sea(c, px, w, th);
 		}
 	} else if (look == 2) {
 		// Soot, and grit.
@@ -315,13 +386,20 @@ vec3 floor_of(vec3 c, vec2 px, float th, vec4 m) {
 			c = sin(world_time * 2.0 + hash(floor(px / 3.0)) * 30.0) > 0.85 ? GOLD_LIGHT : GOLD;
 		}
 	}
+	// The walls stand on it: in shade at their foot, deepest under a face.
+	float foot = texture(cells_soft, (px - vec2(0.0, 3.0)) / map_pixels).b;
+	if (inside(foot, 0.71, th)) {
+		c *= SHADE[look];
+	} else if (inside(foot, 0.56, th)) {
+		c *= mix(SHADE[look], vec3(1.0), 0.5);
+	}
 	return c;
 }
 
 vec3 wall_of(vec3 c, vec2 px, vec2 in_cell, bool face, float th) {
 	if (look == 1) {
 		c = rock(c, px, 5.0);
-		c = mix(c, c * vec3(0.84, 0.98, 1.02), 0.6);
+		c *= vec3(0.78, 0.98, 1.0);
 		if (face) {
 			// Greened and wet at its foot.
 			if (in_cell.y > 10.0 && inside(value_noise(px / 6.0), 0.5, th)) {
@@ -394,21 +472,32 @@ void fragment() {
 	vec3 c = to_display(base.rgb);
 	vec2 px = floor(world_pos) + 0.5;
 	ivec2 cell = ivec2(floor(px / CELL));
-	vec4 m = texelFetch(cells, cell, 0);
+	bool off_map = any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, textureSize(cells, 0)));
+	if (beyond && !off_map) {
+		discard;  // the map's own tiles lie over it
+	}
+	vec4 m = off_map ? vec4(0.0) : texelFetch(cells, cell, 0);
 	vec2 in_cell = px - vec2(cell) * CELL - 0.5;
 	ivec2 block = ivec2(floor(world_pos / 2.0)) & ivec2(3);
 	float th = (BAYER[block.y * 4 + block.x] + 0.5) / 16.0;
-	if (look > 0) {
+	bool rock_here = m.r < 0.2;
+	if (rock_here) {
+		c = bedrock(c, px);
+	} else if (look > 0) {
 		if (m.r > 0.9) {
 			c = floor_of(c, px, th, m);
-		} else if (m.r > 0.2) {
+		} else if (broken(px, m.r > 0.5)) {
+			// The void's tile in the map's tint, which the grey wall wears.
+			c = bedrock(VOID * c / max(dot(c, vec3(0.299, 0.587, 0.114)), 0.01), px);
+			rock_here = true;
+		} else {
 			c = wall_of(c, px, in_cell, m.r > 0.5, th);
 		}
 	}
 	// Light relief (PIX-528, PIX-529): the torches shape the stone, carved
 	// from its joints, never the sea's pools (a cell the sea reaches stays
 	// flat), nor the Medieval Age's floor blocks (no stone in Relief.joints()).
-	if (relief > 0.0 && m.g == 0.0 && texelFetch(tideway, cell, 0).rg == vec2(0.0)) {
+	if (relief > 0.0 && !rock_here && m.g == 0.0 && texelFetch(tideway, cell, 0).rg == vec2(0.0)) {
 		NORMAL_MAP = RELIEF_SHAPE(RELIEF_CARVED, true);
 	} else {
 		NORMAL_MAP = RELIEF_FLAT;

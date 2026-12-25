@@ -192,6 +192,7 @@ const HEADS := {
 	"blackiron_helm": "characters/Warrior-Blackiron.png",
 	"warden_helm": "characters/Guard-Warden.png",
 	"frost_hood": "characters/Mage-Frost.png",
+	"brakemans_cap": "characters/Archer-Brakeman.png",
 }
 const BODIES := {
 	"leather_armor": "characters/Archer-Leather.png",

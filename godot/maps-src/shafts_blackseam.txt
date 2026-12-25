@@ -6,6 +6,7 @@
 # winch (w), runs up to the pithead by the shafts' mouth once the Warden is
 # down, and the stair up (c) leads back to the gallery
 # (assets/data/depths.json).
+# h: the heart of black ore on its bed of embers (BossRooms).
 id shafts_blackseam
 style cave
 spawn 4 18
@@ -18,16 +19,17 @@ key c cave -
 key r rock -
 key w winch -
 key D sealed -
+key h wreck -
 map
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXLXXXLXXXXXXXXXXXXLXXXXXLXXDXXXLXXXX
-XXXk.....bXXXXXXXXXXX.........w.....XXXX
-XXX.......XXXXXXXXXX..r...............XX
-XXX.......XXXXXXXXX..............r....XX
-XXX.......XXXXXXXXX...................XX
+XXXk.....bXXXXXXXXXXX...hhhh..w.....XXXX
+XXX.......XXXXXXXXXX..r.hhhh..........XX
+XXX.......XXXXXXXXX.....hhhh.....r....XX
+XXX.......XXXXXXXXX.....hhhh..........XX
 XXXb......XXXXXXXX..r.................XX
 XXX.....k.XXXXXXXX....................XX
 XXXXX..XXXXXXXXXX.............r.......XX

@@ -293,6 +293,18 @@
       "said": "A chest frozen in where nobody could stop to open it. A ring for quick feet, and a note: \"If you are reading this, well slid.\""
     },
     {
+      "id": "shafts_brakeman",
+      "mapId": "shafts",
+      "x": 1,
+      "y": 10,
+      "look": "chest",
+      "loot": {
+        "kind": "gear",
+        "itemId": "brakemans_cap"
+      },
+      "said": "The brakeman's locker, behind a rock nobody could shift by hand. His cap is inside, and his notice. That explains the carts."
+    },
+    {
       "id": "shafts_cheese",
       "mapId": "shafts",
       "x": 19,
@@ -360,6 +372,63 @@
         "qty": 1
       },
       "said": "In Hale's chest, under the duty rosters: the last watchword, underlined twice. It reads \"Mabel's pies\"."
+    },
+    {
+      "id": "slope_tin",
+      "quest": "brann_goblin",
+      "mapId": "blackiron",
+      "x": 7,
+      "y": 8,
+      "look": "glint",
+      "loot": {
+        "kind": "item",
+        "itemId": "biscuit_tin",
+        "qty": 1
+      },
+      "said": "Brann's tin, empty, washed and set out to dry. There's a note in it, in very careful letters: THANK YOU. VERY GOOD. MORE?"
+    },
+    {
+      "id": "creek_lens",
+      "quest": "brin_lens",
+      "mapId": "seacave",
+      "x": 37,
+      "y": 23,
+      "look": "glint",
+      "loot": {
+        "kind": "item",
+        "itemId": "lighthouse_lens",
+        "qty": 1
+      },
+      "said": "The lens, and behind it the monster: claws like oars, an eye like a lantern. You lift the glass. The crab is the size of a button."
+    },
+    {
+      "id": "stones_basket",
+      "quest": "tomas_golems",
+      "mapId": "deepwood",
+      "x": 53,
+      "y": 44,
+      "look": "glint",
+      "clearing": true,
+      "loot": {
+        "kind": "item",
+        "itemId": "tomas_basket",
+        "qty": 1
+      },
+      "said": "Tomas's basket, set down with great care. It's full of mushrooms. The thumbprints on the handle are enormous."
+    },
+    {
+      "id": "lake_lily",
+      "quest": "linnea_lilies",
+      "mapId": "icecave_lake",
+      "x": 27,
+      "y": 15,
+      "look": "glint",
+      "loot": {
+        "kind": "item",
+        "itemId": "black_ice_lily",
+        "qty": 1
+      },
+      "said": "You snatch the lily and keep going. You keep going for some time."
     },
     {
       "id": "reeds_wisp",

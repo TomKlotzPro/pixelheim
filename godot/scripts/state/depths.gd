@@ -184,8 +184,9 @@ static func forged(map_id: String) -> int:
 
 
 ## What `map_id`'s dungeon gives the player to play with (depths.json's
-## `idea`: its `kind`, "ice" or "tide", and its numbers), {} where there is
-## none. Where it lies is the map's own: its `glaze`, `ford` and `raft` cells.
+## `idea`: its `kind`, "ice", "tide" or "carts", and its numbers), {} where
+## there is none. Where it lies is the map's own: its `glaze`, `ford`, `raft`
+## and `track` cells.
 static func idea(map_id: String) -> Dictionary:
 	return dungeon(String(floor_of(map_id).get("dungeon", ""))).get("idea", {})
 

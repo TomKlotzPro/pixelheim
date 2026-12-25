@@ -30,9 +30,7 @@ func test_a_quest_under_way_then_ready_then_done() -> void:
 	assert_eq(_mark(VEX), "ready", "brewed: hand it in")
 	state.questing.resolve_quests(VEX)
 	assert_true(state.progression.quests[QUEST]["done"])
-	# Her next quest, if the story has reached it.
-	var next: Dictionary = Quests.by_id("vex_glass")
-	assert_eq(_mark(VEX), "offer" if state.questing.quest_open(next) else "", "her next quest, or nothing yet")
+	assert_eq(_mark(VEX), "", "her one quest done: nothing more over her head")
 
 
 func test_nobody_with_nothing_has_a_mark() -> void:
