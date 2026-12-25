@@ -330,7 +330,7 @@ func test_every_floating_word_is_the_bold_face_outlined_in_the_dark() -> void:
 	assert_eq(labels.size(), 4, "the gold, its XP, a number and a word")
 	for label: Label in labels:
 		var look := label.label_settings
-		assert_eq(look.font, UiStyle.bold_font(), "%s: Nunito Bold" % label.text)
+		assert_eq(look.font, UiStyle.bold_font(), "%s: the bold cut" % label.text)
 		assert_eq(look.font_size, 24, "%s: 24 px on the canvas" % label.text)
 		assert_eq(label.scale, Vector2.ONE * CameraRig.LABEL_SCALE, "%s: at the label scale" % label.text)
 		assert_eq(look.outline_size, 8, "%s: outlined, two pixels each side" % label.text)
@@ -360,7 +360,7 @@ func test_a_word_bursting_in_stays_on_its_spot() -> void:
 
 
 ## PIX-549: the French words that ran widest over the world take no more
-## room in Nunito than the pixel face gave them.
+## room in the bold cut than the pixel face gave them.
 func test_the_long_french_words_are_no_wider_than_they_were() -> void:
 	for words: String in ["NIVEAU SUPÉRIEUR", "Superbe casque de cuir", "Interrompu\u202f!"]:
 		var before := Ink.of_text(words, UiStyle.pixel_font(), UiStyle.BODY_PX).size.x

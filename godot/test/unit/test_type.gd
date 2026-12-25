@@ -1,9 +1,10 @@
 extends GutTest
-## The game's type (PIX-533): Nunito for every word read, its line box cut to
+## The game's type (PIX-533): Alegreya for every word read, its line box cut to
 ## the pixel face's so pages keep their room; every character the catalogues
-## hold drawn by Nunito or the pixel face behind it, never a box or a system
-## font; French's narrow space and no-break hyphen as Nunito draws them; the
-## pixel face at its own 9 px for the floats and the keycaps.
+## hold drawn by Alegreya or the pixel face behind it, never a box or a system
+## font; French's narrow space and no-break hyphen as Alegreya draws them; its
+## figures in columns and its quotes a printer's (tools/type_cut.py); the
+## pixel face at its own 9 px for the keycaps.
 
 
 func _glyphs(text: String, font: Font, size := UiStyle.TEXT) -> Array[Dictionary]:
@@ -44,13 +45,19 @@ func test_every_character_of_the_catalogues_has_a_glyph() -> void:
 	assert_gt(chars.size(), 100, "the catalogues were read")
 	for font: Font in [UiStyle.body_font(), UiStyle.bold_font()]:
 		var own := font.get_rids()
-		assert_eq(own.size(), 2, "Nunito and the pixel face behind it")
+		assert_eq(own.size(), 2, "Alegreya and the pixel face behind it")
 		var missing: Array[String] = []
 		for c: String in chars:
 			for glyph in _glyphs(c, font):
 				if glyph["font_rid"] not in own:
 					missing.append("U+%04X" % c.unicode_at(0))
 		assert_eq(missing, [] as Array[String], "drawn by the game's own faces")
+
+
+func test_a_heros_name_keeps_the_face_in_any_script() -> void:
+	for font: Font in [UiStyle.body_font(), UiStyle.bold_font()]:
+		for glyph in _glyphs("Łukasz Nguyễn Дмитрий Ελένη", font):
+			assert_eq(glyph["font_rid"], font.get_rids()[0])
 
 
 func test_the_narrow_space_is_narrow() -> void:
@@ -60,13 +67,35 @@ func test_the_narrow_space_is_narrow() -> void:
 	assert_lt(width.call("a\u202fb"), width.call("a b"), "narrower than a space")
 
 
-func test_the_no_break_hyphen_is_nunitos_hyphen() -> void:
+func test_the_no_break_hyphen_is_the_faces_own_hyphen() -> void:
 	var font := UiStyle.body_font()
 	assert_eq(font.get_string_size("êtes\u2011vous", HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT),
 		font.get_string_size("êtes-vous", HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT))
 	assert_eq(_glyphs("\u2011", font).size(), 1, "shaped")
 	for glyph in _glyphs("\u2011", font):
-		assert_eq(glyph["font_rid"], font.get_rids()[0], "Nunito's own")
+		assert_eq(glyph["font_rid"], font.get_rids()[0], "Alegreya's own")
+
+
+func test_figures_stand_in_columns() -> void:
+	for font: Font in [UiStyle.body_font(), UiStyle.bold_font()]:
+		for figure in "0123456789":
+			assert_eq(font.get_string_size(figure.repeat(3), HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x, 33.0, "%s is 11 px wide" % figure)
+
+
+func test_letters_close_up_by_pairs() -> void:
+	var wide := func(text: String) -> float: return UiStyle.title_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TITLE).x
+	assert_lt(wide.call("AV"), wide.call("A") + wide.call("V"), "the cut kept its kerning")
+	assert_almost_eq(wide.call("L’A"), wide.call("L") + wide.call("’") + wide.call("A"), 1.0, "but an apostrophe stands clear")
+
+
+## The strings are typed with ' and " alone: the face curls them, by what
+## stands beside them.
+func test_typed_quotes_print_as_a_printers() -> void:
+	var drawn := func(text: String) -> Array:
+		return _glyphs(text, UiStyle.body_font()).map(func(glyph: Dictionary) -> int: return glyph["index"])
+	assert_eq(drawn.call("L'âme n'a rien, d'or."), drawn.call("L’âme n’a rien, d’or."), "an apostrophe")
+	assert_eq(drawn.call("Write 'whole'. ('one')"), drawn.call("Write ‘whole’. (‘one’)"), "a word quoted")
+	assert_eq(drawn.call("\"Let her. 'It's kinder.'\""), drawn.call("“Let her. ‘It’s kinder.’”"), "a quote in a quote")
 
 
 func test_an_arrow_comes_from_the_pixel_face() -> void:

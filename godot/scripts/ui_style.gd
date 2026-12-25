@@ -10,16 +10,17 @@ class_name UiStyle
 ## The pieces are assets/ui/desk/, drawn by tools/desk_art.py; the small ones
 ## of the HUD are drawn here from the palette at 1x and shown at UI_SCALE, so
 ## the chrome sits on a pixel grid like the world does.
-## Type (PIX-533): what is read is Nunito (and Bold), a rounded sans, at
-## whole pixels, 20 on the canvas or 30 for screen titles and what is read
-## across the room: grey antialiased, light hinting (its x-height and
-## baseline on the pixel grid), its line box cut to the pixel face's (22,
-## 33), so every row keeps the room it was laid out for; the story's title
-## cards are Nunito Bold too, at TITLE or TITLE_SMALL (`titled`, PIX-534).
+## Type (PIX-533): what is read is Alegreya (and Bold), a book's serif cut
+## for the screen by tools/type_cut.py, at whole pixels, 20 on the canvas or
+## 30 for screen titles and what is read across the room: grey antialiased,
+## light hinting (its x-height and baseline on the pixel grid), its line box
+## cut to the pixel face's (22, 33), so every row keeps the room it was laid
+## out for; the story's title cards are Alegreya Bold too, at TITLE or
+## TITLE_SMALL (`titled`, PIX-534).
 ## Pixel type stays where a smooth face can't go: the PIXELHEIM logo (Press
 ## Start 2P, `logo_font`), and Pixeloid Sans Bold (`pixel_font`) for the
-## keycaps' letters (pixel art like their caps; Nunito has no arrows). The
-## words floating over the world are Nunito Bold too (PIX-549, WorldFx), at
+## keycaps' letters (pixel art like their caps, the arrows too). The
+## words floating over the world are Alegreya Bold too (PIX-549, WorldFx), at
 ## the label scale. All OFL.
 
 ## Canvas pixels per pixel of UI art.
@@ -30,14 +31,14 @@ const LOGO_PX := 8
 ## Text on the canvas: what's read, and what's read at a glance.
 const TEXT := 20
 const BIG := 30
-## Nunito's line box cut (top, bottom) to Pixeloid's (PIX-533): its ascent
+## Alegreya's line box cut (top, bottom) to Pixeloid's (PIX-533): its ascent
 ## and descent are 21 and 8 at TEXT, 31 and 11 at BIG; cut, 18 and 4 (22) and
 ## 27 and 6 (33), the boxes every page was laid out for, baseline and all.
 ## The spacing is in pixels whatever the size, so each size has its own.
 const TRIM := Vector2i(-3, -4)
 const TRIM_BIG := Vector2i(-4, -5)
 ## A title card's words (PIX-534: a chapter's title, the dawn's, a
-## cutscene's name), read once across the room: Nunito Bold in its own line
+## cutscene's name), read once across the room: Alegreya Bold in its own line
 ## box, the smaller for a line too long for the larger.
 const TITLE := 60
 const TITLE_SMALL := 44
@@ -86,9 +87,9 @@ const PLANK := 44
 static var _frames := {}
 static var _logo_font: FontFile
 static var _pixel: FontFile
-## Nunito's cuts by weight and size ("bold big"), each with its trim.
+## Alegreya's cuts by weight and size ("bold big"), each with its trim.
 static var _type: Dictionary[String, Font] = {}
-## Nunito's two weights as set to draw (_smooth_font), bold or not.
+## Alegreya's two weights as set to draw (_smooth_font), bold or not.
 static var _faces: Dictionary[bool, FontFile] = {}
 
 ## The desk's pieces (tools/desk_art.py), by the names desk.json gives them.
@@ -271,7 +272,7 @@ static func strong(text: String, font_size: int, color: Color, at := Vector2.ZER
 	return node
 
 
-## Nunito at TEXT, or `big` at BIG: each size's face carries its own trim,
+## Alegreya at TEXT, or `big` at BIG: each size's face carries its own trim,
 ## so draw it at that size (`sized` keeps the two together).
 static func body_font(big := false) -> Font:
 	return _cut(false, big)
@@ -281,7 +282,7 @@ static func bold_font(big := false) -> Font:
 	return _cut(true, big)
 
 
-## Nunito Bold for a title card, at TITLE or TITLE_SMALL only (`titled`):
+## Alegreya Bold for a title card, at TITLE or TITLE_SMALL only (`titled`):
 ## the bare face, its own line box, since a card stands alone on the screen.
 static func title_font() -> Font:
 	return _smooth_font(true)
@@ -306,7 +307,7 @@ static func _cut(bold: bool, big: bool) -> Font:
 	return _type[key]
 
 
-## A Nunito file set to draw smooth on the pixel grid: grey, light hinting,
+## An Alegreya file set to draw smooth on the pixel grid: grey, light hinting,
 ## whole pixels; the arrows it lacks drawn by the pixel face of its weight.
 ## Set once a weight (PIX-603): its fallbacks given again, each cut's first
 ## use (the big bold of a place's card, at a line between two maps) had every
@@ -314,7 +315,7 @@ static func _cut(bold: bool, big: bool) -> Font:
 ## web's hand-over and most of the frame after.
 static func _smooth_font(bold: bool) -> FontFile:
 	if not _faces.has(bold):
-		var font: FontFile = load("res://assets/fonts/Nunito-Bold.ttf" if bold else "res://assets/fonts/Nunito-Regular.ttf")
+		var font: FontFile = load("res://assets/fonts/Alegreya-Bold.ttf" if bold else "res://assets/fonts/Alegreya-Regular.ttf")
 		font.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
 		font.hinting = TextServer.HINTING_LIGHT
 		font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
@@ -326,7 +327,7 @@ static func _smooth_font(bold: bool) -> FontFile:
 
 ## Pixeloid Sans Bold at its own 9 px, scaled whole (PIX-533): the
 ## keycaps' letters and the interaction marks, pixel art like their caps
-## (Nunito has no arrows), and the bold face's fallback.
+## (the arrows too), and the bold face's fallback.
 static func pixel_font() -> FontFile:
 	if _pixel == null:
 		_pixel = _pixel_font(load("res://assets/fonts/PixeloidSans-Bold.ttf"), BODY_PX)
@@ -495,7 +496,7 @@ static func plank_ink(lit: bool) -> Color:
 ## A tab (PIX-385: the journal's, the codex's, the dialogue's name): a ribbon
 ## sewn to the head of the page, the `chosen` one red, taller, its end cut. Its
 ## words stand 2 px further in on the left and 3 on the right (PIX-533):
-## Nunito's last letter has no trailing pixel. No more: the pack's eight
+## a smooth face's last letter has no trailing pixel. No more: the pack's eight
 ## French tabs must still end INSET clear of the page's corner.
 static func tab(chosen: bool, padding := 6) -> StyleBoxTexture:
 	var style := _piece("tab_selected" if chosen else "tab", padding)
@@ -619,7 +620,7 @@ static func button_keyed(node: Button, key: String, text: String) -> void:
 		row.add_child(cap)
 		var words := label("", TEXT, plank_ink(false))
 		words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		# Nunito's last letter has no trailing pixel (PIX-533): the words
+		# A smooth face's last letter has no trailing pixel (PIX-533): the words
 		# keep 3 px off the frame, as the cap's own edge keeps off it.
 		var tail := StyleBoxEmpty.new()
 		tail.content_margin_right = 3
@@ -682,7 +683,7 @@ static func lay_table(behind: Control, at: Vector2) -> void:
 
 ## The logo's arcade capitals, crisp, never smoothed: PIXELHEIM itself and
 ## nothing else (the title's name and the opening's; since PIX-534 the menu
-## and the story's title cards are Nunito).
+## and the story's title cards are Alegreya).
 static func logo_font() -> FontFile:
 	if _logo_font == null:
 		_logo_font = _pixel_font(load("res://assets/fonts/press-start-2p.woff2"), LOGO_PX)

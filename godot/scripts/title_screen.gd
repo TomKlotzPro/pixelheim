@@ -439,7 +439,7 @@ func _card() -> void:
 
 
 ## The menu on wooden planks hung one under another (PIX-392), the words
-## in Nunito Bold (PIX-534): GegX's planks (ink on the page, the chosen one
+## in Alegreya Bold (PIX-534): GegX's planks (ink on the page, the chosen one
 ## red). Every plank as wide as
 ## the widest, so a long first line ("Continue  name, Lv N") widens them all
 ## about the middle. The mouse chooses by pointing.

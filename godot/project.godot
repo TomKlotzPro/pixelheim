@@ -51,7 +51,7 @@ window/stretch/aspect="keep"
 
 [gui]
 
-theme/custom_font="res://assets/fonts/Nunito-Regular.ttf"
+theme/custom_font="res://assets/fonts/Alegreya-Regular.ttf"
 
 [internationalization]
 
