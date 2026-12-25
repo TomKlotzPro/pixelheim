@@ -184,14 +184,14 @@ vec3 moonlit(vec3 foam) {
 // The marsh gives the night's blue this much of what other land does, its
 // murk still green (moonlit.gdshaderinc).
 const float MOONLIT_FEN = 0.5;
-// The moon on the water, in a few patches of the sea and the rivers (one
-// about every MOON_PATH art pixels, across and down): level dashes of silver,
-// close and long at a patch's heart, few at its edge, each lit a while by
-// turns. As it is before the night's tone. None under cloud (the sun's w),
-// nor before the night is half fallen.
-const vec2 MOON_PATH = vec2(76.0, 40.0);
-const float MOON_DASH = 7.0;
-const vec3 MOON_SILVER = vec3(2.0, 2.0, 1.55);
+// The moon come apart on the water, in a few places of the sea and the rivers
+// (one in most squares of MOON_PATH art pixels): a path of level strokes of
+// silver, two at the most to a row, long at its middle and few at its ends,
+// each lying a while and then another. As the night shows them. None under
+// cloud (the sun's w), nor before the night is half fallen.
+const vec2 MOON_PATH = vec2(150.0, 84.0);
+const vec3 MOON_PALE = vec3(0.77, 0.86, 0.93);
+const vec3 MOON_BLUE = vec3(0.44, 0.59, 0.78);
 // Shade's river between his planks.
 const vec3 PLANK_GAP = vec3(0.039, 0.565, 0.627);
 
@@ -460,6 +460,32 @@ vec4 pier_posts(vec2 px, vec2 local_px) {
 	return vec4(0.0);
 }
 
+// The moon's stroke over the water's pixel `px` (plane pixels): its colour,
+// alpha 1; alpha 0 for none.
+vec4 moon_stroke(vec2 px) {
+	vec2 path = floor(px / MOON_PATH);
+	if (hash(path + 2.3) < 0.3) {
+		return vec4(0.0);
+	}
+	vec2 into = px - path * MOON_PATH;
+	float middle = 40.0 + floor(hash(path + 5.1) * 70.0);
+	float bulge = sin(PI * into.y / MOON_PATH.y);
+	float wide = 2.0 + 12.0 * bulge * bulge;
+	for (int i = 0; i < 2; i++) {
+		float turn = floor(world_time * 0.8 + hash(vec2(px.y, 3.1 + float(i))) * 7.0);
+		vec2 dice = vec2(px.y + turn * 17.0, float(i) * 5.7 + path.x);
+		if (hash(dice) > 0.28 + 0.3 * bulge) {
+			continue;
+		}
+		float long = 2.0 + floor(hash(dice + 1.9) * (2.0 + wide * 0.7));
+		float from = floor(middle - long * 0.5 + (hash(dice + 4.3) - 0.5) * wide * 1.4);
+		if (into.x >= from && into.x < from + long) {
+			return vec4(hash(dice + 8.1) < 0.3 ? MOON_PALE : MOON_BLUE, 1.0);
+		}
+	}
+	return vec4(0.0);
+}
+
 void fragment() {
 	vec4 base = COLOR;  // already the texel times the modulate
 	base.rgb = to_display(base.rgb);
@@ -473,25 +499,29 @@ void fragment() {
 	// bank is toned as the land is, the water keeps its own.
 	int inland = water_life ? inland_water(world_pos, base.rgb, TEXTURE_PIXEL_SIZE) : INLAND_NONE;
 	bool drawn_back = inland == INLAND_LAND;
+	// A bank's own turf, earth and stones: toned as the land is, never drawn
+	// over as its grass or its dirt.
+	bool turf = inland == INLAND_BANK;
 	if (drawn_back) {
 		base.rgb = to_display(texture(TEXTURE, base.xy * TEXTURE_PIXEL_SIZE).rgb);
 		inland = INLAND_BANK;
 	}
 	if (planks && distance(base.rgb, PLANK_GAP) < 0.03) {
 		vec3 under = base.rgb;
-		if (inland_water(world_pos, under, TEXTURE_PIXEL_SIZE) == INLAND_WATER) {
+		int below = inland_water(world_pos, under, TEXTURE_PIXEL_SIZE);
+		if (below == INLAND_WATER || below == INLAND_THING) {
 			base.rgb = under;
 		}
 	}
-	bool water = inland == INLAND_WATER || (inland == INLAND_NONE && base.b > base.g);
+	bool water = inland == INLAND_WATER || inland == INLAND_THING || (inland == INLAND_NONE && base.b > base.g);
 	// A country road's ends and turns drawn to its shape (PIX-404), before
 	// the grass's patches read the ground.
-	if (road_ground && !water) {
+	if (road_ground && !water && !turf) {
 		base.rgb = road_ground_at(base.rgb, floor(world_pos) + 0.5 - map_origin);
 	}
 	// Saltmere's sand drawn to its own wandering edge (PIX-551), after the
 	// road's, whose dirt it leaves.
-	if (sand_ground && !water) {
+	if (sand_ground && !water && !turf) {
 		base.rgb = sand_ground_at(base.rgb, floor(world_pos) + 0.5 - map_origin);
 	}
 	// A marsh patch's own shore (PIX-571), not its cells' stair.
@@ -509,12 +539,12 @@ void fragment() {
 	int kind = tone_kind(tint.a);
 	// The Ash's ground and burnt rock's grassy top, scorched once toned
 	// (PIX-308).
-	bool ashen = (ground_life || scorch_life) && !water && kind == KIND_TONE && (is_grass(base.rgb) || is_dirt(base.rgb))
+	bool ashen = (ground_life || scorch_life) && !water && !turf && kind == KIND_TONE && (is_grass(base.rgb) || is_dirt(base.rgb))
 		&& (tinted(tint.rgb, ASH_TINT) || (tinted(tint.rgb, BURNT_ROCK) && is_grass(base.rgb)));
 	// Open ground (PIX-305): the grass's patches, before the tone takes it.
-	bool grass = ground_life && !water && !ashen && is_grass(base.rgb);
+	bool grass = ground_life && !water && !turf && !ashen && is_grass(base.rgb);
 	// The open country's own green, where no region tones it (meadow.gdshaderinc).
-	bool meadow = meadow_life && !water && is_grass(base.rgb) && kind != KIND_TONE && kind != KIND_MIRE;
+	bool meadow = meadow_life && !water && !turf && is_grass(base.rgb) && kind != KIND_TONE && kind != KIND_MIRE;
 	int level = grass && !meadow ? patch_level(floor(world_pos)) : 0;
 	bool puddle = grass && kind == KIND_MIRE && puddled(floor(world_pos));
 	if (meadow) {
@@ -629,19 +659,15 @@ void fragment() {
 	}
 	// (Never over its foam, its lip or its reeds.)
 	float moon = smoothstep(0.5, 1.0, sun.w);
-	if (water && !iced && moon > 0.0 && is_water(own)) {
-		vec2 px = floor(world_pos);
-		float path = smoothstep(0.52, 0.85, value_noise(px / MOON_PATH + vec2(world_time * 0.012, 0.0)));
-		if (path > 0.0 && mod(px.y, 2.0) < 1.0) {
-			float along = px.x + floor(hash(vec2(px.y, 4.3)) * MOON_DASH);
-			vec2 dash = vec2(floor(along / MOON_DASH), px.y);
-			float turn = floor(world_time * 0.9 + hash(dash) * 7.0);
-			float lit = path * (0.4 + 0.75 * hash(vec2(px.y, 8.7))) - hash(dash + turn * 5.3);
-			if (lit > 0.0 && mod(along, MOON_DASH) < 2.0 + lit * MOON_DASH) {
-				base.rgb = mix(base.rgb, MOON_SILVER, (0.3 + 0.5 * lit) * moon);
-			}
-		}
+	bool open_water = !iced && (inland == INLAND_WATER || (water && inland == INLAND_NONE && is_water(own)));
+	if (open_water && moon > 0.0) {
+		vec4 silver = moon_stroke(floor(world_pos));
+		base.rgb = mix(base.rgb, silver.rgb / max(world_tone.rgb, vec3(0.05)), silver.a * moon);
 	}
 	POOL_FRAGMENT(own, base.rgb * world_tone.rgb);
+	if (open_water) {
+		// A lamp comes apart on it in level strokes (light_pool.gdshaderinc).
+		flat_here = 2.0;
+	}
 	COLOR = vec4(to_canvas(base.rgb), base.a);
 }
