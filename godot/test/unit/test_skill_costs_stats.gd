@@ -165,7 +165,9 @@ func test_a_rank_beyond_the_tree_says_what_it_buys_before_it_is_bought() -> void
 ## longest name a hero can have, every role and stat, and still fits.
 func test_large_text_keeps_the_heros_line_and_fits() -> void:
 	var before: bool = GameState.settings.large_text
+	var still: bool = GameState.settings.reduce_motion
 	GameState.settings.large_text = true
+	GameState.settings.reduce_motion = true  # the book rising stands under its place
 	var out: Array[String] = []
 	var view := SubViewport.new()
 	view.size = Vector2i(1280, 720)
@@ -189,6 +191,7 @@ func test_large_text_keeps_the_heros_line_and_fits() -> void:
 			await get_tree().process_frame
 	Text.apply("en")
 	GameState.settings.large_text = before
+	GameState.settings.reduce_motion = still
 	assert_eq(out.size(), 0, "\n".join(out))
 
 

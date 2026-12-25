@@ -95,11 +95,7 @@ func _portrait() -> void:
 	book.add_child(doll)
 	doll.breathe()
 	book.add_child(Book.piece("ribbon"))
-	var name := _word(hero.hero_name, marks["ribbon"], "center", UiStyle.INK, UiStyle.BIG, true)
-	name.name = "name"
-	# The longest name a hero can have is wider than its ribbon in the big type.
-	if Layout.words_width(name) > Book.box(marks["ribbon"]).size.x:
-		UiStyle.sized(name, UiStyle.TEXT, true)
+	_word(hero.hero_name, marks["ribbon"], "center", UiStyle.INK, UiStyle.BIG, true).name = "name"
 	var path := HeroRules.walked(hero)
 	var identity: String = HeroRules.path_node(path[-1])["name"] if not path.is_empty() else Catalog.role(hero.role_id)["name"]
 	_word("%s, %s" % [identity, Text.t("Lv %d %s") % [hero.level, Ranks.title(hero.role_id, hero.level)]], marks["rank"], "center")
@@ -153,7 +149,7 @@ const SETS := Rect2(492, 36, 120, 154)
 
 
 func _margin(text: String, color: Color) -> Label:
-	var label := UiStyle.strong(text, UiStyle.TEXT, color) if color == UiStyle.INK else UiStyle.label(text, UiStyle.TEXT, color)
+	var label := Book.ink(text, READ, color, color == UiStyle.INK)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	return Layout.wrapped(label, SETS.size.x)
 
@@ -218,14 +214,14 @@ func _card() -> void:
 	named = _word("", mark["name"], "left", UiStyle.INK, UiStyle.BIG, true)
 	# Large reading text runs past two lines: its window is the card's lower
 	# half then, under the numbers, and pages (Layout.paging).
-	info = UiStyle.label("", UiStyle.reading(UiStyle.TEXT), UiStyle.INK)
+	info = Book.ink("", UiStyle.BIG if GameState.settings.large_text else READ, UiStyle.INK)
 	info_scroll = Layout.reader(info, Book.box(mark["words"]).size.x)
 	info_scroll.position = LARGE_AT if GameState.settings.large_text else Book.box(mark["words"]).position
 	book.add_child(info_scroll)
 	numbers = Control.new()
 	numbers.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	book.add_child(numbers)
-	intro = _word("", mark["undo"], "left", UiStyle.FADED)
+	intro = _word("", mark["undo"], "left", UiStyle.FADED, READ)
 	intro.visible = not GameState.settings.large_text
 	raise = _press(Book.box(mark["button"]).grow_individual(0, 6, 6, 6), _act)
 	book.add_child(raise)
@@ -237,18 +233,32 @@ const LARGE_AT := Vector2(711, 550)
 const LARGE_NUMBERS := 494.0
 
 
-## Words in the box `mark`, on one line, `align` "left", "center" or
-## "right" (longer than the box, they run on away from that side).
-func _word(text: String, mark: Array, align: String, color := UiStyle.INK, size := UiStyle.TEXT, bold := false) -> Label:
-	var label := UiStyle.strong(text, size, color) if bold else UiStyle.label(text, size, color)
-	var room := Book.box(mark)
-	label.position = room.position
-	label.size = room.size
+## The page's types, the biggest first: words take the first that keeps them
+## to their box.
+const TYPES: Array[int] = [30, 26, 23, 20, 18, 17, 16]
+
+
+## Words in the box `mark`, on one line, `align` "left", "center" or "right".
+func _word(text: String, mark: Array, align: String, color := UiStyle.INK, px := UiStyle.TEXT, bold := false) -> Label:
+	var label := Book.ink(text, px, color, bold)
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.horizontal_alignment = {"left": HORIZONTAL_ALIGNMENT_LEFT, "center": HORIZONTAL_ALIGNMENT_CENTER, "right": HORIZONTAL_ALIGNMENT_RIGHT}[align]
-	label.grow_horizontal = {"left": Control.GROW_DIRECTION_END, "center": Control.GROW_DIRECTION_BOTH, "right": Control.GROW_DIRECTION_BEGIN}[align]
 	book.add_child(label)
+	_say(label, text, mark, px, bold)
 	return label
+
+
+## `text` on `label` in its box `mark`, in type of `px` at the most.
+func _say(label: Label, text: String, mark: Array, px := UiStyle.TEXT, bold := false) -> void:
+	var room := Book.box(mark)
+	label.text = text
+	_sized(label, room.size.x, px, bold)
+	label.position = room.position
+	label.size = room.size
+
+
+func _sized(label: Label, room: float, px: int, bold := false) -> Label:
+	return Book.sized(label, Book.fitting(label.text, room, TYPES.slice(TYPES.find(px)), bold), bold)
 
 
 func _icon(art: Texture2D, mark: Array) -> TextureRect:
@@ -295,6 +305,10 @@ func _press(rect: Rect2, does: Callable) -> Button:
 	return button
 
 
+## What is read, not glanced at, and the small words under it.
+const READ := 18
+
+
 ## The pen's line from a margin's number to the art pixel `to`, a dot at its
 ## end, on the art's own grid.
 func _pen(number: Label, align: String, to: Array) -> TextureRect:
@@ -321,13 +335,13 @@ func _values() -> void:
 	var pack := GameState.pack
 	var carried := pack.carried_weight()
 	var most := Skills.carry_capacity(hero, pack)
-	figures["attack"].text = str(HeroRules.attack(hero, pack))
-	figures["armor"].text = str(HeroRules.total_defense(hero, pack))
-	figures["load"].text = "%d/%d" % [carried, most]
+	_say(figures["attack"], str(HeroRules.attack(hero, pack)), marks["attack"]["number"], UiStyle.BIG, true)
+	_say(figures["armor"], str(HeroRules.total_defense(hero, pack)), marks["armor"]["number"], UiStyle.BIG, true)
+	_say(figures["load"], "%d/%d" % [carried, most], marks["load"]["number"], UiStyle.TEXT, true)
 	figures["load"].add_theme_color_override("font_color", UiStyle.LAMP if carried > most else UiStyle.INK)
 	for bar: Array in [["health", hero.hp, "maxHp"], ["energy", hero.mp, "maxMp"]]:
 		if fills.has(bar[0]):
-			figures[bar[0]].text = "%d/%d" % [bar[1], hero.stats[bar[2]]]
+			_say(figures[bar[0]], "%d/%d" % [bar[1], hero.stats[bar[2]]], marks[bar[0]]["number"], UiStyle.TEXT, true)
 			var fill := fills[bar[0]] as TextureRect
 			var cut := fill.texture as AtlasTexture
 			cut.region = Rect2(0, 0, ceilf(cut.atlas.get_width() * clampf(float(bar[1]) / maxi(1, hero.stats[bar[2]]), 0.0, 1.0)), cut.atlas.get_height())
@@ -380,6 +394,10 @@ func _refresh() -> void:
 	_set_keys()
 
 
+## Between a seat and its name, in the canvas's pixels.
+const GAP := 5.0
+
+
 ## The five stats' names and numbers, the gear's share in green after each
 ## (under it, where the page's edge is near), the weapon's own said in a word.
 func _labels() -> void:
@@ -394,20 +412,20 @@ func _labels() -> void:
 		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		line.add_theme_constant_override("separation", 6)
 		column.add_child(line)
-		line.add_child(UiStyle.strong(rows[index]["label"], UiStyle.TEXT, UiStyle.LAMP if index == selected else UiStyle.INK))
+		line.add_child(Book.ink(rows[index]["label"], UiStyle.TEXT, UiStyle.LAMP if index == selected else UiStyle.INK, true))
 		if int(rows[index]["bonus"]) > 0:
-			var share := UiStyle.strong("+%d" % rows[index]["bonus"], UiStyle.TEXT, UiStyle.GAIN)
+			var share := Book.ink("+%d" % rows[index]["bonus"], UiStyle.TEXT, UiStyle.GAIN, true)
 			if room.size.x < 100.0:
 				column.add_child(share)
 			else:
 				line.add_child(share)
 		if rows[index]["tag"] != "":
-			column.add_child(UiStyle.label(rows[index]["tag"], UiStyle.TEXT, UiStyle.FADED))
+			column.add_child(Book.ink(rows[index]["tag"], READ, UiStyle.FADED))
 		for piece: Control in column.get_children():
 			piece.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if left else Control.SIZE_SHRINK_END
 		var tall := column.get_combined_minimum_size()
 		column.size = Vector2(room.size.x, tall.y)
-		column.position = Vector2(room.position.x if left else room.end.x - maxf(room.size.x, tall.x), maxf(room.position.y, roundf(room.get_center().y - tall.y / 2.0)))
+		column.position = Vector2(room.position.x + GAP if left else room.end.x - GAP - maxf(room.size.x, tall.x), maxf(room.position.y, roundf(room.get_center().y - tall.y / 2.0)))
 	for index in range(Skills.STATS.size(), rows.size()):
 		var track: Dictionary = rows[index]["track"]
 		var rank := words[track["id"]] as Label
@@ -425,10 +443,10 @@ func _purse() -> void:
 	var left := _left()
 	var beyond := selected >= Skills.STATS.size()
 	var next := 0 if beyond else Bestiary.stat_points_per_level()
+	var says := Text.t("No points to spend")
 	if left > 0:
-		count.text = (Text.t("%d skill point%s to spend") if beyond else Text.t("%d stat point%s to spend")) % [left, Text.s(left)]
-	else:
-		count.text = Text.t("No points to spend")
+		says = (Text.t("%d skill point%s to spend") if beyond else Text.t("%d stat point%s to spend")) % [left, Text.s(left)]
+	_say(count, says, mark["words"], UiStyle.TEXT, true)
 	count.add_theme_color_override("font_color", UiStyle.INK if left > 0 else UiStyle.FADED)
 	for i in mini(left if left > 0 else next, int(mark["most"])):
 		acorns.add_child(Book.stamp("acorn" if left > 0 else "acorn_empty", _acorn(i)))
@@ -454,7 +472,7 @@ func _written() -> void:
 	if selected < Skills.STATS.size():
 		var stat: String = Skills.STATS[selected]
 		var told := Skills.info(stat, hero, GameState.pack)
-		named.text = Text.t(NAMES[stat])
+		_say(named, Text.t(NAMES[stat]), marks["card"]["name"], UiStyle.BIG, true)
 		says = told["blurb"]
 		before.assign(told["before"])
 		after.assign(told["after"])
@@ -468,13 +486,13 @@ func _written() -> void:
 		# (PIX-631: Blood price said nothing until it was bought).
 		var track: Dictionary = row["track"]
 		var rank := int(hero.beyond.get(track["id"], 0))
-		named.text = Text.t(track["name"])
+		_say(named, Text.t(track["name"]), marks["card"]["name"], UiStyle.BIG, true)
 		says = "%s. %d/%d." % [Text.t(track["line"]), rank, int(track["cap"])]
 		before = [{"name": Text.t("Rank"), "value": str(rank)}]
 		after = [{"name": Text.t("Rank"), "value": str(mini(rank + 1, int(track["cap"])))}]
 	var large := GameState.settings.large_text
 	Layout.read(info_scroll, says if not large else says + "\n" + foot, 2, 2)
-	intro.text = foot
+	_say(intro, foot, marks["card"]["undo"], READ)
 	intro.add_theme_color_override("font_color", UiStyle.INK if status != "" else UiStyle.FADED)
 	_columns(before, after)
 	if row.has("track"):
@@ -494,24 +512,24 @@ func _columns(before: Array[Dictionary], after: Array[Dictionary]) -> void:
 		var room := Book.box(boxes[i])
 		if GameState.settings.large_text:
 			room.position.y = LARGE_NUMBERS
-		var caption := UiStyle.label(before[i]["name"], UiStyle.TEXT, UiStyle.FADED, room.position)
+		var caption := _sized(Book.ink(before[i]["name"], READ, UiStyle.FADED), room.size.x if before[i].has("value") else info_scroll.custom_minimum_size.x, READ)
+		caption.position = room.position
 		numbers.add_child(caption)
 		if not before[i].has("value"):
-			Layout.wrapped(caption, info_scroll.custom_minimum_size.x)
 			return
 		var line := HBoxContainer.new()
 		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		line.add_theme_constant_override("separation", 8)
-		line.position = room.position + Vector2(0, 22)
+		line.position = room.position + Vector2(0, 20)
 		numbers.add_child(line)
-		figures["now %d" % i] = UiStyle.strong(before[i]["value"], UiStyle.TEXT, UiStyle.INK)
+		figures["now %d" % i] = Book.ink(before[i]["value"], UiStyle.TEXT, UiStyle.INK, true)
 		line.add_child(figures["now %d" % i])
 		if after[i]["value"] != before[i]["value"]:
 			var arrow := Book.drawn(Book.texture("arrow"), Vector2.ZERO)
 			arrow.custom_minimum_size = arrow.size
 			arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			line.add_child(arrow)
-			figures["then %d" % i] = UiStyle.strong(after[i]["value"], UiStyle.TEXT, UiStyle.GAIN)
+			figures["then %d" % i] = Book.ink(after[i]["value"], UiStyle.TEXT, UiStyle.GAIN, true)
 			line.add_child(figures["then %d" % i])
 
 
@@ -528,7 +546,7 @@ func _button(row: Dictionary) -> void:
 		var cap := UiStyle.keycap(Controls.shown("{key:interact}"), true)
 		cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		line.add_child(cap)
-	var said := UiStyle.strong(row["does"] if row["enabled"] else row["rests"], UiStyle.TEXT, UiStyle.LAMP if row["enabled"] else UiStyle.FADED)
+	var said := Book.ink(row["does"] if row["enabled"] else row["rests"], UiStyle.TEXT, UiStyle.LAMP if row["enabled"] else UiStyle.FADED, true)
 	said.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(said)
 	line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -672,6 +690,8 @@ func _act() -> void:
 	var said := _said()
 	var paid := mini(_left(), int(marks["points"]["most"])) - 1
 	status = row["action"].call()
+	if row.has("track"):
+		status = ""  # the card's own words count its ranks
 	_refresh()
 	if GameState.settings.reduce_motion:
 		return

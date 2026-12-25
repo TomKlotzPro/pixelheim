@@ -1914,7 +1914,7 @@ def stats_marks() -> dict:
         "weapon": {stat: list(at) for stat, at in TAGS.items()},
         "star": {"steps": STEPS, "shortest": SHORTEST, "longest": LONGEST},
         "card": {"box": [x0, y0, x1 - x0 + 1, y1 - y0 + 1], "name": [x0 + 13, y0 + 4, 84, 12], "button": [x0 + 98, y0 + 4, 74, 12], "words": [x0 + 13, y0 + 18, 160, 14],
-                 "numbers": [[x0 + 13, y0 + 36, 50, 14], [x0 + 65, y0 + 36, 58, 14], [x0 + 125, y0 + 36, 50, 14]], "undo": [x0 + 13, y0 + 52, 160, 7]},
+                 "numbers": [[x0 + 13, y0 + 36, 50, 14], [x0 + 65, y0 + 36, 58, 14], [x0 + 125, y0 + 36, 50, 14]], "undo": [x0 + 13, y0 + 51, 160, 7]},
         "beyond": {"seals": {name: [SEALS[0], SEALS[1] + 16 * i] for i, name in enumerate(("power", "steal", "vigor"))}, "words": [380, 76, 32, 7]},
         "keys": [0, 224, 427, 11],
     }
