@@ -12,7 +12,7 @@ trace-smoke | remembers --map frostgate --at 27,8 --seen maren_tin,hale_order_bo
 trace-cough | remembers --map mountain_road --at 24,17 --seen maren_tin,maren_confession --ready letter_morvax --wait 2 --lang en | map=mountain_road open=dialogue_box said="Morvax\?" A long breath.*Morvax coughs\." remembers=trace:cough | story travel
 trace-cough-fr | remembers --map mountain_road --at 24,17 --seen maren_tin,maren_confession --ready letter_morvax --wait 2 large overflow --lang fr | map=mountain_road open=dialogue_box said=.*Morvax tousse.* overflow=0 | story travel lang
 # Bram on what he saw under the beam, once, then his own lines again.
-bram-wheel | --map town --at 36,29 --seen maren_tin --delivered slime_trouble,herbs_for_vex,maren_relics --built the_inn --keys w,e --lang en | open=dialogue_box said=Keep this to yourself\..* | town story
+bram-wheel | --map town --at 36,29 --seen maren_tin --delivered slime_trouble,cheese_run,herbs_for_vex,maren_relics --built the_inn --keys w,e --lang en | open=dialogue_box said=Keep this to yourself\..* | town story
 bram-wheel-early | --map town --at 36,29 --seen maren_tin --keys w,e --lang en | open=dialogue_box said=(?!Keep this).+ | town story
 # After the collar Fafnyr answers for the roofs, once, by day, at Maren's
 # end of town; the wood he brings stands by her wall from then on, and E

@@ -30,7 +30,7 @@ var _breath: Tween
 
 
 func _init() -> void:
-	size = ROOM.size * Book.PX
+	custom_minimum_size = ROOM.size * Book.PX
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 

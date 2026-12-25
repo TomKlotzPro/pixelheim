@@ -103,12 +103,32 @@ var _glow_texture: ImageTexture
 ## `fighter`'s drawing at the size it stands (Enemy.drawn_size): one for the
 ## session.
 static func of(fighter: Dictionary) -> GrownArt:
-	var look := String(fighter.get("named", "fafnyr" if fighter.has("bells") else ""))
-	var art := PunyArt.monster(fighter["id"])
-	var size := Enemy.drawn_size(fighter)
+	return drawn(String(fighter.get("named", "fafnyr" if fighter.has("bells") else "")), fighter["id"], Enemy.drawn_size(fighter))
+
+
+## `look` over the frames of the monster `kind`, `size` times as big: a
+## scene's Fafnyr (Cutscene), smaller than the fight's in some.
+static func drawn(look: String, kind: String, size: int) -> GrownArt:
+	var art := PunyArt.monster(kind)
 	var key := "%s|%s|%d" % [look, art["sheet"], size]
 	if not _built.has(key):
-		_built[key] = GrownArt.new(PunyArt.frames(art), size, GrownLooks.of(look))
+		_built[key] = GrownArt.new(PunyArt.frames(art), size, GrownLooks.of(look, size))
+	return _built[key]
+
+
+## A named foe asleep facing `way`, its eyes shut (EnemyDrawing.sleeper):
+## that rest alone, drawn at once in a few milliseconds.
+static func asleep(fighter: Dictionary, way: String) -> GrownArt:
+	var key := "%s|asleep|%s" % [fighter["named"], way]
+	if not _built.has(key):
+		var kin: SpriteFrames = PunyArt.frames(PunyArt.monster(fighter["id"])).duplicate()
+		var rest := PunyArt.pick(kin, "idle", way)
+		for anim in kin.get_animation_names():
+			if anim != rest:
+				kin.remove_animation(anim)
+		var sleeping := GrownArt.new(kin, Enemy.drawn_size(fighter), GrownLooks.asleep(fighter["named"]))
+		sleeping.finish()
+		_built[key] = sleeping
 	return _built[key]
 
 

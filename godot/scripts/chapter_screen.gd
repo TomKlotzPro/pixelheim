@@ -1,120 +1,144 @@
 class_name ChapterScreen
-extends Screen
+extends BookPage
 ## areas: story
-## A chapter card (PIX-253 step 2, v2 §5: "Main quests stand out"): when a
-## chapter of the main story opens, its number and title over the world in
-## the style of the dawn's "Day one" - "Chapter 3" in gold, "The Letter to
-## Blackiron" under it in a title card's type - a breath held, and the world
-## again. Shown once each (MainQuest.card_due; Stage waits for the world to
-## be free). The world holds still meanwhile; E or Esc lets it go sooner.
-## With Reduce motion the words fade in where they stand, nothing slides.
+## A chapter of the main story opens (PIX-253 step 2) on a double page of the
+## courier's book: on the left the plate painted for it (assets/ui/book/
+## plates/<number>.png, by tools/plates/), its washes first and its ink after;
+## on the right its number, its title, and what its road asks in the
+## courier's own hand; last the postmark of the place it happens at. Held a
+## breath, then the book goes down and the world, still meanwhile, comes
+## back. Shown once each (MainQuest.card_due; Stage waits for the world to be
+## free). E, Esc, a click or a tap lets it go from its first frame. With
+## Reduce motion everything stands there at once.
 
-## How long the card stays in full view, and fades in and out.
-const HOLD_SECONDS := 2.4
-const FADE_SECONDS := 0.6
-## How far the title rises as it comes in (none with Reduce motion).
-const RISE_PX := 12.0
-## How dark the world goes behind the card, and the night's line round its
-## words (as the town's tour has round its captions).
-const DIM := 0.7
-const OUTLINE := 8
-## Between the number and the title.
-const GAP := 14.0
-## How wide the title may run: past it at UiStyle.TITLE, it is set at
-## TITLE_SMALL (the dawn's "Pixelheim" stands at TITLE).
-const TITLE_ROOM := 1160.0
+## How long the plate takes to paint in, the courier's line to be written and
+## the postmark to come down; how long the page then stays, and goes down.
+const PAINT_S := 0.9
+const WRITE_S := 0.6
+const STRIKE_S := 0.1
+const HOLD_S := 3.5
+const DOWN_S := 0.4
+## The page whole, from its first frame: what a picture of it waits for.
+const WHOLE_S := RISE_S + PAINT_S + WRITE_S / 2.0 + STRIKE_S
+## Between the lines of the title, closer than its face leaves them.
+const LEAD := -18
+## The courier's hand: the words' face, leaning.
+const LEAN := 0.18
 
 ## The chapter, from 1.
 var number := 1
-## The honest card where the story runs out (PIX-253 step 8): "To be
-## continued" over the chapter's title, not its number (MainQuest.continued).
+## The honest page where the story runs out (PIX-253 step 8): "To be
+## continued" over the title still to come, and the last chapter's plate.
 var continued := false
-var _black: ColorRect
+## How far the book rose coming in: RISES, or 0 with Reduce motion.
+var rose := 0.0
+var _plate: TextureRect
 var _number: Label
 var _title: Label
-var _flow: Tween
-## Where the title stands once it has come in.
-var _title_y := 0.0
-## Reduce motion, as the card opened.
-var _still := false
-## How far the title rose coming in: RISE_PX, or 0 with Reduce motion.
-var rose := 0.0
+var _line: Label
+var _mark: TextureRect
 
 
 func _open() -> void:
-	layer = 6
-	_still = GameState.settings.reduce_motion
-	_black = dim(0.0)
-	# The world holds still under its own dark: no float hangs there (PIX-562).
-	_show_floats(false)
-	_number = _line(UiStyle.heading(MainQuest.continued_word() if continued else Text.t("Chapter %d") % number, 27, UiStyle.GOLD))
-	var title := MainQuest.title_of(number)
-	_title = _line(UiStyle.heading(title, 54, UiStyle.CREAM))
-	UiStyle.titled(_title, title_small(title))
+	var marks := Book.marks("chapter")
+	lay_book()
+	rose = book.position.y
+	ground.gui_input.connect(func(event: InputEvent) -> void:
+		var click := event as InputEventMouseButton
+		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+			close()
+	)
 	Sound.play("chapter")
-	_come_in.call_deferred()
+	_plate = Book.drawn(plate_of(number - 1 if continued else number), Vector2(marks["plate"][0], marks["plate"][1]))
+	book.add_child(_plate)
+	_write(Book.box(marks["words"]))
+	if not continued:
+		_mark = Book.stamp("postmark_" + MainQuest.place_of(number), marks["postmark"])
+		book.add_child(_mark)
+	_play()
 
 
-## A line of the card, centred across the screen, outlined in the night so it
-## reads on any ground (the dim is light in the desktop's linear light),
-## unseen until it comes in; placed once it has its own face's size
-## (_come_in).
-func _line(label: Label) -> Label:
-	label.add_theme_color_override("font_outline_color", UiStyle.NIGHT)
-	label.add_theme_constant_override("outline_size", OUTLINE)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.modulate.a = 0.0
-	add_child(label)
-	return label
+## A chapter's plate, null while it is still to be painted.
+static func plate_of(chapter: int) -> Texture2D:
+	var path := Book.DIR + "plates/%d.png" % chapter
+	return load(path) if ResourceLoader.exists(path) else null
 
 
-## Whether `title` takes the smaller title type to fit across the screen,
-## in the player's language.
-static func title_small(title: String) -> bool:
-	return title_width(Text.t(title), UiStyle.TITLE) > TITLE_ROOM
+## The right page's words, one block about the middle of `room`.
+func _write(room: Rect2) -> void:
+	var words := VBoxContainer.new()
+	words.position = room.position
+	words.size = room.size
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	book.add_child(words)
+	_number = Book.ink(MainQuest.continued_word() if continued else Text.t("Chapter %d") % number, 22, UiStyle.LAMP, true)
+	words.add_child(_number)
+	var lines := in_rows(MainQuest.title_of(number), [2, 3], room.size.x, UiStyle.TITLE, true)
+	_title = Book.ink("\n".join(lines), UiStyle.TITLE, UiStyle.INK)
+	UiStyle.titled(_title, Book.widest(lines, UiStyle.TITLE, true) > room.size.x)
+	_title.add_theme_constant_override("line_spacing", LEAD)
+	words.add_child(_title)
+	var px := UiStyle.reading(24)
+	_line = Book.ink("" if continued else "\n".join(in_rows(MainQuest.line_of(number), [1, 2, 3], room.size.x, px)), px, UiStyle.FINE)
+	var hand := FontVariation.new()
+	hand.base_font = UiStyle.body_font(true)
+	hand.variation_transform = Transform2D(Vector2(1.0, LEAN), Vector2.DOWN, Vector2.ZERO)
+	_line.add_theme_font_override("font", hand)
+	_line.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+	words.add_child(_line)
 
 
-static func title_width(title: String, font_size: int) -> float:
-	return UiStyle.title_font().get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+## `text` broken into the first of `rows` that keeps to `room`, or the last.
+static func in_rows(text: String, rows: Array, room: float, px: int, bold := false) -> PackedStringArray:
+	var lines: PackedStringArray = [text]
+	for count: int in rows:
+		lines = Book.broken(text, count, px, bold)
+		if Book.widest(lines, px, bold) <= room:
+			break
+	return lines
 
 
-## The card comes in, once the box has placed its lines: the world dims, the
-## number shows, the title rises into place under it (or, with Reduce
-## motion, simply shows); held; then it all goes, and the world runs again.
-func _come_in() -> void:
-	if not is_inside_tree():
+## The page comes in, is held and goes; E or a click stops it anywhere.
+func _play() -> void:
+	var flow := create_tween().set_parallel()
+	if GameState.settings.reduce_motion:
+		flow.tween_interval(HOLD_S)
+		flow.chain().tween_callback(close)
 		return
-	# The two lines stacked about the screen's middle, a little above it as
-	# the day card stands.
-	var high := _number.get_combined_minimum_size().y
-	var tall := _title.get_combined_minimum_size().y
-	var top := roundf(330.0 - (high + GAP + tall) / 2.0)
-	for label: Label in [_number, _title]:
-		label.size = Vector2(1280, 0)
-	_number.position = Vector2(0, top)
-	_title_y = top + high + GAP
-	_title.position = Vector2(0, _title_y)
-	var still := _still
-	if not still:
-		rose = RISE_PX
-		_title.position.y = _title_y + RISE_PX
-	_flow = create_tween()
-	_flow.tween_property(_black, "color:a", DIM, FADE_SECONDS)
-	_flow.parallel().tween_property(_number, "modulate:a", 1.0, FADE_SECONDS)
-	_flow.parallel().tween_property(_title, "modulate:a", 1.0, FADE_SECONDS).set_delay(0.0 if still else 0.25)
-	if not still:
-		_flow.parallel().tween_property(_title, "position:y", _title_y, FADE_SECONDS).set_delay(0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	_flow.tween_interval(HOLD_SECONDS)
-	_flow.tween_property(_black, "color:a", 0.0, FADE_SECONDS)
-	_flow.parallel().tween_property(_number, "modulate:a", 0.0, FADE_SECONDS)
-	_flow.parallel().tween_property(_title, "modulate:a", 0.0, FADE_SECONDS)
-	_flow.tween_callback(close)
+	for piece: CanvasItem in [ground, desk, _number, _title]:
+		piece.modulate.a = 0.0
+		flow.tween_property(piece, "modulate:a", 1.0, RISE_S).set_delay(0.0 if piece in [ground, desk] else RISE_S)
+	var brush := ShaderMaterial.new()
+	brush.shader = preload("res://shaders/book_plate.gdshader")
+	_plate.material = brush
+	brush.set_shader_parameter("painted", 0.0)
+	flow.tween_method(func(far: float) -> void: brush.set_shader_parameter("painted", far), 0.0, 1.0, PAINT_S).set_delay(RISE_S)
+	_line.visible_ratio = 0.0
+	flow.tween_property(_line, "visible_ratio", 1.0, WRITE_S).set_delay(RISE_S + PAINT_S - WRITE_S / 2.0)
+	if _mark != null:
+		_mark.modulate.a = 0.0
+		_mark.pivot_offset = _mark.size / 2.0
+		_mark.scale = Vector2.ONE * 1.5
+		flow.chain().tween_property(_mark, "modulate:a", 1.0, STRIKE_S)
+		flow.tween_property(_mark, "scale", Vector2.ONE, STRIKE_S).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		flow.chain().tween_callback(Sound.play.bind("postmark"))
+		# The page feels it: a pixel down, and back.
+		flow.tween_property(book, "position:y", 0.0, STRIKE_S).from(float(Book.PX))
+	flow.chain().tween_interval(HOLD_S)
+	flow.chain().tween_callback(_go_down)
 
 
-## Its own entrance: no easing in over it.
-func _eases_in() -> bool:
-	return false
+## The book goes down out of sight, desk and all, before the world and its
+## HUD.
+func _go_down() -> void:
+	_bring_hud_back()
+	_show_floats(true)
+	var flow := create_tween().set_parallel()
+	flow.tween_property(ground, "modulate:a", 0.0, DOWN_S)
+	for piece: Control in [desk, book]:
+		flow.tween_property(piece, "position:y", Touch.view_size(self).y, DOWN_S).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	flow.chain().tween_callback(close)
 
 
 ## A card is read, not worked: a phone's tap moves it on like E.
@@ -126,15 +150,3 @@ func _command(event: InputEvent) -> Callable:
 	if event.is_action_pressed("interact") or event.is_action_pressed("attack"):
 		return close
 	return Callable()
-
-
-## How far the title has risen into place, in pixels still to go: 0 once it
-## stands (and always, with Reduce motion).
-func rise_left() -> float:
-	return _title.position.y - _title_y if _title != null else 0.0
-
-
-func close() -> void:
-	if _flow != null:
-		_flow.kill()
-	super.close()

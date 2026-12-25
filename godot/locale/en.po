@@ -970,6 +970,10 @@ msgid "%s calls - the tide pools answer!"
 msgstr "%s calls - the tide pools answer!"
 
 #: assets/data/combat.json
+msgid "%s calls his watch - and two of them are still up!"
+msgstr "%s calls his watch - and two of them are still up!"
+
+#: assets/data/combat.json
 msgid "%s howls - the forest answers!"
 msgstr "%s howls - the forest answers!"
 

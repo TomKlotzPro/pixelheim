@@ -81,6 +81,66 @@ func test_spending_what_a_delivery_needs_asks_first() -> void:
 	assert_true(state.questing.delivery_dip({"marsh_reed": 2}).is_empty(), "with reeds to spare, no question")
 
 
+## A newcomer paid the inn's reeds and the first brew's waited on a lucky
+## drop. Whatever the first day's marsh and forest are spent on, in whatever
+## order, the inn and the brew are both still there to do by night: a spend
+## that would leave them short asks first, and the newcomer heeds it.
+func test_the_first_days_harvest_meets_the_story_in_every_order() -> void:
+	var daily: Dictionary = Bestiary.gathering_rules()["daily"]
+	var spends := ["project:the_inn", "craft:brew_potion_hp", "project:odos_store", "project:vexs_brewery", "craft:craft_reed_buckler", "craft:brew_potion_mp"]
+	for spend: String in spends:
+		assert_false(_needs(spend).is_empty(), spend)
+	var missed: Array = []
+	var walked := 0
+	for order: Array in _orders(spends):
+		state.pack.items = {"marsh_reed": int(daily["marsh_reed"]), "forest_herb": int(daily["forest_herb"])}
+		state.settlement.town_tier = 0
+		state.settlement.projects.assign([])
+		state.progression.crafted = {}
+		state.progression.quests = {"slime_trouble": {"progress": 3, "done": true}, "herbs_for_vex": {"progress": 0, "done": false}}
+		# Back at the end to what was asked to wait.
+		for spend: String in order + spends:
+			var needs := _needs(spend)
+			state.questing._dip_asked = ""
+			if spend in state.settlement.projects.map(func(id: String) -> String: return "project:" + id) or not needs.keys().all(func(id: String) -> bool: return state.pack.items.get(id, 0) >= needs[id]) or state.questing.ask_before_dip(spend, needs) != "":
+				continue
+			for item_id: String in needs:
+				state.pack.remove_item(item_id, needs[item_id])
+			if spend.begins_with("project:"):
+				state.settlement.projects.append(spend.get_slice(":", 1))
+			elif spend == "craft:brew_potion_hp":
+				state.progression.crafted["potion_hp"] = 1
+		walked += 1
+		if "the_inn" not in state.settlement.projects or not state.progression.crafted.has("potion_hp"):
+			missed.append(order)
+	assert_eq(walked, 720)
+	assert_eq(missed.size(), 0, "the story left short: %s" % [missed.slice(0, 2)])
+
+
+## And every day's marsh grows that many (two never side by side).
+func test_every_day_grows_the_storys_reeds() -> void:
+	var decks := Gathering.decks(MapData.load_by_id("overworld"))
+	var asked := int(_needs("project:the_inn")["marsh_reed"]) + int(_needs("craft:brew_potion_hp")["marsh_reed"])
+	for day in 60:
+		var reeds := Gathering.patches_on(decks, day, "overworld").values().filter(func(patch: Dictionary) -> bool: return String(patch["id"]).begins_with("marsh"))
+		assert_gte(reeds.size(), asked, "day %d" % day)
+
+
+func _needs(spend: String) -> Dictionary:
+	var id := spend.get_slice(":", 1)
+	return Town.project(id)["cost"]["items"] if spend.begins_with("project:") else Economy.recipe(id).get("needs", {})
+
+
+func _orders(of: Array) -> Array:
+	if of.size() < 2:
+		return [of]
+	var out: Array = []
+	for first: String in of:
+		for rest: Array in _orders(of.filter(func(other: String) -> bool: return other != first)):
+			out.append([first] + rest)
+	return out
+
+
 func test_each_hamlet_project_brings_a_perk() -> void:
 	for entry: Dictionary in Town.age(1)["projects"]:
 		assert_true(entry.has("perk"), "%s says what it brings" % entry["id"])

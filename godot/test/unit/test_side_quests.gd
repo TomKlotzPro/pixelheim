@@ -72,10 +72,24 @@ func test_every_promise_says_where_to_go() -> void:
 func test_the_map_marks_who_is_waiting() -> void:
 	var sela: Dictionary = Npcs.by_id("innkeeper", [])
 	var bram: Dictionary = Npcs.by_id("villager_bram", [])
-	var waiting: Array = state.questing.givers_waiting([sela, bram])
-	assert_eq(waiting.map(func(npc: Dictionary) -> String: return npc["id"]), ["innkeeper", "villager_bram"], "both have a first ask")
+	var hilda: Dictionary = Npcs.by_id("smith", [])
+	var waiting := func() -> Array: return state.questing.givers_waiting([sela, bram, hilda]).map(func(npc: Dictionary) -> String: return npc["id"])
+	assert_eq(waiting.call(), ["innkeeper"], "Sela's slimes before anyone else's errand")
 	state.questing.resolve_quests("innkeeper")
-	assert_eq(state.questing.givers_waiting([sela]), [] as Array[Dictionary], "a quest taken and not ready: nothing to say")
+	assert_eq(waiting.call(), [], "a quest taken and not ready: nothing to say")
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
+	assert_eq(waiting.call(), ["villager_bram"])
+	state.progression.quests["herbs_for_vex"] = {"progress": 1, "done": true}
+	assert_eq(waiting.call(), ["villager_bram", "smith"], "Hilda's reeds after the brew's")
+	state.progression.quests.erase("herbs_for_vex")
+	state.progression.quests["letter_wenna"] = {"progress": 1, "done": true}
+	assert_has(waiting.call(), "smith", "or once the story went on without it")
+
+
+## A first errand is asked in two pages, whole (a newcomer had four from Sela).
+func test_the_first_errands_ask_in_two_pages() -> void:
+	for id: String in ["slime_trouble", "herbs_for_vex", "hildas_buckler", "cheese_run"]:
+		assert_eq(Array(Quests.by_id(id).get("ask", [])).size(), 2, id)
 
 
 ## PIX-202: a giver asks their quest themselves before it's taken.

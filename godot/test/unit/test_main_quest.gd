@@ -80,10 +80,8 @@ func _names_something_real(step: Dictionary) -> void:
 			fail_test("%s: unknown kind %s" % [step["id"], when["kind"]])
 
 
-func test_the_story_starts_with_marens_tin_and_follows_the_real_rules() -> void:
-	# PIX-253: Maren's tin first, then Sela's work.
-	assert_eq(_next(), "tin")
-	state.questing.finish_dialogue("elder")
+func test_the_story_starts_with_selas_slimes_and_follows_the_real_rules() -> void:
+	# Something to do before the second conversation, then Maren's tin.
 	assert_eq(_next(), "ask_sela")
 	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Ask Sela the innkeeper for work")
 	state.questing.resolve_quests("innkeeper")
@@ -92,11 +90,21 @@ func test_the_story_starts_with_marens_tin_and_follows_the_real_rules() -> void:
 	for i in 3:
 		state.spoils.defeat_monster(Bestiary.spawn("slime"), "forest", "", 1)
 	state.questing.resolve_quests("innkeeper")
+	assert_eq(_next(), "tin")
+	state.questing.finish_dialogue("elder")
 	assert_eq(_next(), "rebuild", "a new hero's town is ashes: a roof on the inn")
 	state.settlement.town_tier = 1
 	assert_eq(_next(), "first_brew")
 	state.progression.quests["herbs_for_vex"] = {"progress": 1, "done": true}
 	assert_eq(_next(), "letter_wenna", "Maren asked for the relics with the tin: the first letter")
+
+
+## Maren's tin dug up first doesn't lose a hero Sela's slimes and their pay.
+func test_the_tin_first_still_leads_to_sela() -> void:
+	state.questing.finish_dialogue("elder")
+	assert_eq(_next(), "ask_sela")
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
+	assert_eq(_next(), "rebuild", "never back to the tin")
 
 
 ## A hero with the four keepsakes home is asked for Maren's confession next
@@ -112,7 +120,7 @@ func test_running_ahead_never_sends_the_hero_back() -> void:
 
 func test_a_grown_town_never_skips_the_mountain() -> void:
 	state.settlement.town_tier = 4
-	assert_eq(_next(), "tin", "the projects are done, the story isn't")
+	assert_eq(_next(), "ask_sela", "the projects are done, the story isn't")
 	state.progression.quests[Relics.quest_id()] = {"progress": 4, "done": true}
 	assert_eq(_next(), "confession")
 

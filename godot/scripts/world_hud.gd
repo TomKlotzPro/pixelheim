@@ -434,7 +434,8 @@ func update_card() -> void:
 ## shows, how far what rises over the world may yet go (WorldFx.reach), the
 ## hero, the foes' level tags and names (PIX-602: « The Whispering
 ## Forest » stood on Old Greymaw's name, idle in his lair, for its three
-## seconds, and on a pack's tags by its camp), and a villager with a mark.
+## seconds, and on a pack's tags by its camp), a boss as it falls (the
+## Victory card hid half of the Tidecaller's), and a villager with a mark.
 func _card_clear_of() -> Array[Rect2]:
 	var taken: Array[Rect2] = []
 	if boss_bar.following():
@@ -446,6 +447,10 @@ func _card_clear_of() -> Array[Rect2]:
 		taken.append(hero_on_screen())
 	taken.append_array(_foe_labels())
 	taken.append_array(_folk_marked())
+	# What lies down under it: a boss's fall says so while its body dissolves.
+	for foe: Enemy in get_tree().get_nodes_in_group("mobs"):
+		if (foe.dying or foe.stood_down) and Bestiary.fights_like_boss(foe.fighter):
+			taken.append(to_screen(foe.drawing.figure()))
 	# A door's plate (PIX-689: « The Old Kings' Hoard » stood on the way
 	# out's « Up to the mountain road »).
 	if _door_plate().has_area():

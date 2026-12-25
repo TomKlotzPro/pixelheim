@@ -27,12 +27,7 @@ func test_a_settler_to_bring_home_has_a_place() -> void:
 	assert_eq(Bearing.of_step(step, state.progression, state.settlement, state.pack.items)["quest_id"], "wren_leather")
 
 
-func test_a_new_hero_is_sent_to_maren_then_sela() -> void:
-	# Maren's tin first (PIX-253), in the ashes of her house.
-	var dig := _lead()
-	assert_eq(dig["step"], "Help Maren dig through what's left of her house")
-	assert_eq([dig["map_id"], dig["cell"], dig["who"]], ["town", Letters.dig_spot([]), "elder"])
-	state.questing.finish_dialogue("elder")
+func test_a_new_hero_is_sent_to_sela_then_maren() -> void:
 	var lead := _lead()
 	assert_true(lead["main"], "the main story leads")
 	assert_eq(lead["step"], "Ask Sela the innkeeper for work")
@@ -41,6 +36,11 @@ func test_a_new_hero_is_sent_to_maren_then_sela() -> void:
 	assert_eq(lead["map_id"], "town", "to where Sela is")
 	assert_eq(lead["cell"], Vector2i(int(sela["x"]), int(sela["y"])))
 	assert_ne(lead["place"], "", "and the place is named")
+	# Her slimes flat, Maren's tin (PIX-253), in the ashes of her house.
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
+	var dig := _lead()
+	assert_eq(dig["step"], "Help Maren dig through what's left of her house")
+	assert_eq([dig["map_id"], dig["cell"], dig["who"]], ["town", Letters.dig_spot([]), "elder"])
 
 
 ## A dungeon's floor is named as the plate on arriving names it, once

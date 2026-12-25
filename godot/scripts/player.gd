@@ -289,6 +289,7 @@ func _physics_process(delta: float) -> void:
 		pace *= float(Bestiary.drink_rules()["pace"])
 	if carrying != null:
 		pace *= carry_pace
+	pace *= float(world.map.drag.get(Packs.cell_of(global_position), 1.0))
 	if (burden < 1.0) != overloaded:
 		overloaded = burden < 1.0
 		if overloaded:
@@ -1019,9 +1020,10 @@ func cast(index: int) -> void:
 			_refuse(Text.t("No foe in reach for %s.") % skill["name"], index)
 			return
 		face(targets[0].global_position - global_position)
-	# It went: the last refusal no longer holds.
+	# It went: the last refusal no longer holds, nor does the hint of its key.
 	world.messages.withdraw(refused)
 	refused = ""
+	world.hud.hint_learnt("skill:" + String(skill.get("key", "")))
 	# A strike has its foe; a mend counts at the embers only in their fight (PIX-506).
 	if skill["kind"] != "heal" or world.foes.in_fight():
 		world.stage.prologue_did("skill")

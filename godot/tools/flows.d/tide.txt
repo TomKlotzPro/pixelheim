@@ -16,3 +16,11 @@ tide-raft-loose | still --map seacave --at 30,11 --tide 14.6 | map=seacave tide=
 tide-foe | --map seacave fight --foe skeleton --at 8,24 --foe-at 9,24 --foe-left 1 --tide 7.6 --wait 2 | tide=high 39 6 moored washed 0 1 | dungeon combat
 # The channels cut across the galleries, a planned floor.
 tide-galleries | --map seacave_galleries --at 19,8 --tide 1 --walk r,r,r,r | map=seacave_galleries cell=\(2[23], 8\) tide=low 34 0 away washed 0 0 | dungeon
+# The Tidecaller's sea, in the second half of its fight (Flood): told on the
+# rim of its hall, then in over it; Reduce motion changes nothing of it. Out
+# there as it goes, the Tidecaller sits stranded; by the font it doesn't.
+sea-told | --map seacave_grotto --at 23,13 --level 6 fight --foe tidecaller --foe-left 0.45 --wait 1 | act=tidecaller:rain flood=told stranded 0 | dungeon combat
+sea-in | still --map seacave_grotto --at 20,14 --level 6 fight --foe tidecaller --foe-left 0.45 --wait 5 | flood=high stranded 0 | dungeon combat
+sea-strands | --map seacave_grotto --at 20,14 --level 6 fight --foe tidecaller --foe-left 0.45 --wait 9.8 | flood=[fl][a-z]+ stranded 1 | dungeon combat
+sea-island | --map seacave_grotto --at 26,8 --level 6 fight --foe tidecaller --foe-left 0.45 --wait 9.8 | flood=[fl][a-z]+ stranded 0 | dungeon combat
+sea-gone | --map seacave_grotto --at 23,12 --level 6 fight kill --foe tidecaller --foe-left 0.45 --wait 2 | flood=dry stranded \d+ | dungeon combat

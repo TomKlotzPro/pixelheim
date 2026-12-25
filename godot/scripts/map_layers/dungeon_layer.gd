@@ -25,6 +25,16 @@ const ICE_LIGHT_EVERY := Vector2i(6, 5)
 ## over its cell its plate stands.
 const WAY_OUT_GLOW := 80.0
 const WAY_OUT_PLATE := 4.0
+## A light on every stair, in its dungeon's own hue, reaching this far in
+## pixels: a way on was the darkest thing in the room.
+const STAIR_HUE := {
+	"sea": Color(0.45, 0.95, 0.85), "mine": Color(1.0, 0.72, 0.36), "crypt": Color(0.72, 0.9, 0.5),
+	"ice": Color(0.55, 0.82, 1.0), "vault": Color(1.0, 0.84, 0.42),
+}
+const STAIR_REACH := 56.0
+const STAIR_ENERGY := 0.8
+## How much of its own light a step gives back over itself.
+const STAIR_SHINE := 1.8
 static var _motes_texture: ImageTexture
 static var _glow_textures := {}
 
@@ -230,6 +240,27 @@ static func _torch_glow(cell: Vector2i) -> Sprite2D:
 	glow.material = Lights.glow()
 	glow.position = MapView.center(cell) + TORCH_FLAME
 	return glow
+
+
+## Every stair of a dungeon's floor lit, up and down (STAIR_HUE): its steps
+## shine, drawn again over themselves, and light the floor round them. A boss's
+## way out has its daylight already.
+static func light_stairs(view: MapView) -> void:
+	var map := view.data
+	var look := DungeonLook.of(map.id)
+	if look == "":
+		return
+	for cell: Vector2i in map.portals:
+		var tile := map.tile_at(cell)
+		if tile not in ["cave", "stairwell"] or Depths.exits(map).has(cell):
+			continue
+		view.props.add_child(Lights.make(MapView.center(cell), STAIR_REACH, STAIR_HUE[look], STAIR_ENERGY))
+		var steps := Sprite2D.new()
+		steps.texture = PunyDungeon.sheet().tile_texture(int(map.pieces.get(cell, PunyDungeon.STAIRS if tile == "cave" else PunyDungeon.STAIRS_DOWN)))
+		steps.material = Lights.glow()
+		steps.modulate = Color(STAIR_HUE[look] * STAIR_SHINE, 1.0)
+		steps.position = MapView.center(cell)
+		view.props.add_child(steps)
 
 
 ## Ice over a dungeon's stone (PIX-255: the ice cave's frozen lake, and its

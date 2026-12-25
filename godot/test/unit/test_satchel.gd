@@ -5,7 +5,7 @@ extends GutTest
 ## its recipient (PIX-289); the arrow at the view's edge is gold only while
 ## it leads the main story; the map keeps the main story's next place as a
 ## hollow gold diamond while something else leads; and each chapter opens on
-## a card, shown once, kept in the story ledger.
+## a page of the courier's book, shown once, kept in the story ledger.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const RECIPIENTS := {
@@ -129,6 +129,7 @@ func test_a_recipient_wears_the_gold_mark_only_while_their_letter_is_carried() -
 func test_the_main_storys_mark_is_gold() -> void:
 	assert_eq(_mark("elder"), "offer", "a new hero: Maren has her relics to ask for")
 	assert_true(_story_mark("elder"), "the main story")
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
 	assert_eq(_mark("villager_bram"), "offer")
 	assert_false(_story_mark("villager_bram"), "Bram's cheese is a side quest")
 	state.questing.finish_dialogue("elder")
@@ -265,10 +266,10 @@ func test_a_hero_who_ran_ahead_sees_only_the_chapter_they_are_in() -> void:
 	assert_eq(MainQuest.card_due(state.progression, state.settlement), 0, "a story told has no card left")
 
 
-func _card(number: int, still: bool) -> Node:
+func _card(number: int, still: bool) -> ChapterScreen:
 	var kept: bool = GameState.settings.reduce_motion
 	GameState.settings.reduce_motion = still
-	var card: Node = ChapterScreen.new()
+	var card := ChapterScreen.new()
 	card.number = number
 	add_child(card)
 	await wait_process_frames(1)
@@ -276,19 +277,19 @@ func _card(number: int, still: bool) -> Node:
 	return card
 
 
-func _close(card: Node) -> void:
+func _close(card: ChapterScreen) -> void:
 	if is_instance_valid(card) and not card.is_queued_for_deletion():
 		card.close()
 	await wait_process_frames(1)
 	get_tree().paused = false
 
 
-func test_a_chapter_card_says_its_number_and_title_and_its_title_rises() -> void:
-	var card: Node = await _card(3, false)
+func test_a_chapter_card_says_its_number_and_title_and_its_book_rises() -> void:
+	var card := await _card(3, false)
 	assert_eq(card._number.text, "Chapter 3")
-	assert_eq(card._title.text, "The Letter to Blackiron")
+	assert_eq(card._title.text, "The Letter\nto Blackiron")
 	assert_eq(card._title.get_theme_font("font"), UiStyle.title_font(), "in a title card's type, as the dawn's card (PIX-534)")
-	assert_gt(card.rise_left(), 0.0, "coming in, the title rises into place")
+	assert_eq(card.rose, BookPage.RISES, "coming in, the book rises onto the desk")
 	assert_true(get_tree().paused, "the world holds still meanwhile")
 	var press := InputEventKey.new()
 	press.physical_keycode = KEY_E
@@ -299,22 +300,77 @@ func test_a_chapter_card_says_its_number_and_title_and_its_title_rises() -> void
 	await _close(card)
 
 
-func test_with_reduce_motion_a_chapter_card_only_fades() -> void:
-	var card: Node = await _card(5, true)
-	assert_eq(card.rise_left(), 0.0, "nothing slides")
-	assert_lt(card._title.modulate.a, 1.0, "it fades in")
+func test_a_click_anywhere_lets_a_chapter_card_go() -> void:
+	var card := await _card(3, false)
+	for piece: Control in card.find_children("*", "Control", true, false):
+		assert_true(piece == card.ground or piece.mouse_filter == Control.MOUSE_FILTER_IGNORE, "%s lets it through" % card.get_path_to(piece))
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	card.ground.gui_input.emit(click)
+	assert_true(card.is_queued_for_deletion())
 	await _close(card)
 
 
-func test_every_chapter_title_fits_the_card() -> void:
-	var locale := TranslationServer.get_locale()
+func test_with_reduce_motion_a_chapter_card_stands_there_at_once() -> void:
+	var card := await _card(5, true)
+	assert_eq(card.rose, 0.0, "nothing slides")
+	for piece: CanvasItem in [card.book, card._plate, card._title, card._mark]:
+		assert_eq(piece.modulate.a, 1.0)
+	assert_null(card._plate.material, "nor paints in")
+	assert_eq(card._line.visible_ratio, 1.0, "nor is written")
+	await _close(card)
+
+
+## The honest page (PIX-253 step 8) keeps its own words: no line of a road
+## not written yet, nor its postmark, over the plate of the last one told.
+func test_to_be_continued_stands_over_the_last_chapters_plate() -> void:
+	var card := ChapterScreen.new()
+	card.number = 8
+	card.continued = true
+	add_child(card)
+	assert_eq(card._number.text, "To be continued")
+	assert_eq(card._title.text, "Coming\nHome")
+	assert_eq(card._line.text, "")
+	assert_null(card._mark)
+	assert_eq(card._plate.texture, ChapterScreen.plate_of(7))
+	await _close(card)
+
+
+## Every chapter of the main story has its plate, and its line (under sixty
+## letters) in both languages, all of it on the page and clear of the
+## postmark, at both sizes of reading text.
+func test_every_chapter_has_its_plate_and_its_line_in_both_languages() -> void:
+	var large: bool = GameState.settings.large_text
+	var english: Array[String] = []
 	for lang: String in ["en", "fr"]:
-		TranslationServer.set_locale(lang)
+		Text.apply(lang)
 		for number in range(1, MainQuest.chapters().size() + 1):
-			var title := MainQuest.title_of(number)
-			var font_size := UiStyle.TITLE_SMALL if ChapterScreen.title_small(title) else UiStyle.TITLE
-			assert_lte(ChapterScreen.title_width(Text.t(title), font_size), ChapterScreen.TITLE_ROOM, "%s (%s)" % [title, lang])
-	TranslationServer.set_locale(locale)
+			var name := "%d, %s" % [number, lang]
+			var line := MainQuest.line_of(number)
+			assert_between(line.length(), 10, 59, name)
+			if lang == "en":
+				english.append(line)
+			else:
+				assert_ne(line, english[number - 1], "%s: said in French" % name)
+			assert_not_null(ChapterScreen.plate_of(number), "%s: its plate" % name)
+			for big: bool in [false, true]:
+				GameState.settings.large_text = big
+				var card := await _card(number, true)
+				var room := Book.box(Book.marks("chapter")["words"])
+				var words := card._number.get_parent() as Control
+				assert_true(room.encloses(words.get_rect()), "%s: the words keep to their room" % name)
+				assert_eq(words.size, room.size, name)
+				assert_eq(card._title.get_theme_font_size("font_size"), UiStyle.TITLE, "%s: at the title's own size" % name)
+				var mark := card._mark.get_rect()
+				for label: Label in [card._number, card._title]:
+					var px := label.get_theme_font_size("font_size")
+					var ends := label.global_position.x + Book.widest(label.text.split("\n"), px, true)
+					# The waves' end: the ring is the right two thirds.
+					assert_true(ends < mark.position.x or label.global_position.y > mark.end.y or ends < mark.end.x - 31 * Book.PX, "%s: clear of the postmark" % name)
+				await _close(card)
+	GameState.settings.large_text = large
+	Text.apply("en")
 
 
 # ---- The save -----------------------------------------------------------------------
