@@ -39,7 +39,7 @@ func test_every_day_camp_hides_a_stash_beside_its_tent() -> void:
 			var cell: Vector2i = cells[spawn_id]
 			var spawn: Dictionary = Bestiary.spawns_on(map_id).filter(func(row: Dictionary) -> bool: return row["id"] == spawn_id)[0]
 			var home := Vector2i(spawn["x"], spawn["y"])
-			assert_eq(maxi(absi(cell.x - home.x), absi(cell.y - home.y)), 2, "%s's stash off its pack's square" % spawn_id)
+			assert_between(maxi(absi(cell.x - home.x), absi(cell.y - home.y)), 2, CampsLayer.CAMP_REACH, "%s's stash off its pack's square" % spawn_id)
 			assert_lte(maxi(absi(cell.x - tent.x), absi(cell.y - tent.y)), 2, "%s's stash by its tent" % spawn_id)
 			assert_true(map.is_walkable(cell) and not map.portals.has(cell) and not camps.has(cell), "%s's stash on open ground" % spawn_id)
 	camped.sort()

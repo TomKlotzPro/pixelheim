@@ -189,7 +189,7 @@ func test_a_drawn_town_leaves_no_plain_piece_flat() -> void:
 		assert_string_contains(hung, "%s.use_parent_material = true" % cloth)
 	# A line's wash moves in the wind (PIX-521): its own shader, as flat.
 	assert_string_contains(hung, "sway(line, SWAY_WASH)")
-	assert_string_contains(FileAccess.get_file_as_string("res://shaders/sway.gdshader"), "NORMAL_MAP = RELIEF_FLAT;")
+	assert_string_contains(FileAccess.get_file_as_string("res://shaders/sway.gdshaderinc"), "NORMAL_MAP = RELIEF_FLAT;")
 	KeptGround.forget()
 
 

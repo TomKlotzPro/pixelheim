@@ -64,7 +64,7 @@ static func _add_chimney_smoke(view: MapView, door: Vector2i) -> void:
 			return
 	var chimney := chimney_of(door, view.buildings["decor"])
 	if chimney.x >= 0:
-		_add_smoke_thread(view, Vector2(chimney * TILE) + CHIMNEY_MOUTH)
+		add_smoke_thread(view, Vector2(chimney * TILE) + CHIMNEY_MOUTH)
 
 
 ## The chimney on the house whose door is `door`, among a drawing's `decor`
@@ -86,7 +86,7 @@ static func chimney_of(door: Vector2i, decor: Dictionary) -> Vector2i:
 ## the village is small here.
 static func _add_village_life(view: MapView) -> void:
 	for at: Vector2 in view.skyline["smoke"]:
-		_add_smoke_thread(view, at, "far")
+		add_smoke_thread(view, at, "far")
 	for ruin: Rect2i in view.skyline["ruins"]:
 		CampsLayer._add_smoke(view, ruin, VILLAGE_RUIN_SMOKE)
 	# Every lamp glows, but the town's lamps stand close here, small: one
@@ -108,7 +108,7 @@ static func _add_village_life(view: MapView) -> void:
 ## were a few pale specks, PIX-313), narrower, leaning with the wind, gold
 ## with the sun low and pale blue under the moon. Held still with the clock
 ## under Reduce motion.
-static func _add_smoke_thread(view: MapView, at: Vector2, look := "cottage") -> void:
+static func add_smoke_thread(view: MapView, at: Vector2, look := "cottage") -> void:
 	var own: Dictionary = SMOKE[look]
 	var climb := float(own["climb"]) + SMOKE_HEAD
 	var rect := Rect2(at - Vector2(SMOKE_LEFT, climb), Vector2(SMOKE_LEFT + SMOKE_RIGHT, climb + 2))
@@ -193,6 +193,12 @@ static func _decor_hamlet(view: MapView) -> void:
 					PropsLayer.add_puny_prop(view, PunyProps.plan({cell: "lamp"})["props"][0])
 					continue
 				var art: String = piece.get("art", "")
+				if not TentArt.about(art).is_empty():
+					# Mabel's at Greyhold (TentArt), hung and lit as the camps' are.
+					TentArt.pitch(view, stand_on(view, Node2D.new(), cell, Vector2.ZERO), cell, art)
+					for taken: Vector2i in piece["cells"]:
+						block(view, taken)
+					continue
 				var still := Sprite2D.new()
 				still.centered = false
 				# One of the pack's own stands a tile high (PIX-382, the town's
@@ -203,8 +209,7 @@ static func _decor_hamlet(view: MapView) -> void:
 				var tall := TILE if piece.has("tile") else HamletArt.size(art).y
 				var root := stand_on(view, still, cell, Vector2(0, TILE - tall))
 				# What hangs moves in the wind (PIX-521, PIX-581): a net on a
-				# wall or a rack, the sutler's tent's flap, and a banner's two
-				# tiles as one cloth.
+				# wall or a rack, and a banner's two tiles as one cloth.
 				if SWAY_ART.has(art):
 					sway(still, SWAY_ART[art])
 				elif piece.has("banner"):
@@ -251,7 +256,7 @@ static func _decor_hamlet(view: MapView) -> void:
 						_add_shine(view, root, cell, art)
 					if piece.has("smoke"):
 						# Its chimney's mouth, in its pixels (Gunnar's lodge, PIX-324).
-						_add_smoke_thread(view, Vector2(cell * TILE) + Vector2(piece["smoke"][0], TILE - HamletArt.size(art).y + int(piece["smoke"][1])))
+						add_smoke_thread(view, Vector2(cell * TILE) + Vector2(piece["smoke"][0], TILE - HamletArt.size(art).y + int(piece["smoke"][1])))
 				elif art == "lantern":
 					_add_lantern_light(view, root, cell, not piece.get("dim", false))
 				elif art == "forge_stack":
@@ -263,7 +268,7 @@ static func _decor_hamlet(view: MapView) -> void:
 					fire.position = still.position
 					root.add_child(fire)
 					var mouth := Vector2(cell * TILE) + HamletArt.STACK_MOUTH
-					_add_smoke_thread(view, mouth, "forge")
+					add_smoke_thread(view, mouth, "forge")
 					if not GameState.settings.reduce_motion:
 						var embers := MapView._still(Motes.make_embers(3))
 						embers.position = mouth

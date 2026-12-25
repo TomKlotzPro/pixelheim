@@ -2243,7 +2243,7 @@
         "who": "settler_iva",
         "job": "heal",
         "at": [31, 25],
-        "tent": [30, 24],
+        "tent": [29, 24],
         "every": 12,
         "said": "Iva's hands glow warm at her tent. Whole again.",
         "lines": [

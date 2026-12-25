@@ -161,7 +161,7 @@ func test_no_tree_grows_over_the_cart() -> void:
 	var drawn: Array = view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("art", "") == "handcart" and piece.get("set", "") == "market")
 	assert_eq(drawn.size(), 1, "the cart drawn in the City")
 	for cell: Vector2i in drawn[0]["cells"] if drawn.size() == 1 else []:
-		for side: Vector2i in CampsLayer.FIRE_CLEARING:
+		for side: Vector2i in CampsLayer.CLEARING:
 			assert_false(view.field.has(cell + side), "no tree over the cart at %s" % (cell + side))
 
 
