@@ -101,6 +101,8 @@ func test_it_sails_past_once_then_minds_its_step() -> void:
 	assert_almost_eq(foe.velocity.x, 60.0 * Enemy.MINDS_PACE, 0.01, "slower than on firm ground")
 	GameClock.origin -= int(Enemy.MINDS_SECONDS * Engine.physics_ticks_per_second) + 1
 	assert_eq(_way_on(foe), Vector2i.RIGHT, "and slides again in the end")
+	foe.begin_cast()
+	assert_eq(_way_on(foe), Vector2i.ZERO, "a move told in the middle of a slide stops it on its mark")
 
 
 ## Which way the ice carries `foe` as it walks right for a tick, whoever it
