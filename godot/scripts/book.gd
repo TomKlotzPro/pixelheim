@@ -183,6 +183,15 @@ static func sized(label: Label, px: int, bold := false) -> Label:
 	return label
 
 
+## The courier's own hand: the words' face, leaning (from 24 px).
+static func hand() -> Font:
+	const LEAN := 0.18
+	var font := FontVariation.new()
+	font.base_font = UiStyle.body_font(true)
+	font.variation_transform = Transform2D(Vector2(1.0, LEAN), Vector2.DOWN, Vector2.ZERO)
+	return font
+
+
 static func _face(px: int, bold: bool) -> Font:
 	return UiStyle.bold_font(px >= 24) if bold else UiStyle.body_font(px >= 24)
 

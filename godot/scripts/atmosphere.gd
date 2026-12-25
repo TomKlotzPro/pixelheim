@@ -74,8 +74,8 @@ func _ready() -> void:
 	particles = {
 		"drops": _drops(),
 		"splashes": _splashes(),
-		"snow": _snow(),
-		"embers": _embers(),
+		"snow": snow(),
+		"embers": embers(),
 		"spray": _spray(),
 		"fireflies": Motes.make_fireflies(),
 		"leaves": Motes.make_leaves(),
@@ -460,7 +460,7 @@ static func _splashes() -> CPUParticles2D:
 
 ## Snow: big and small flakes drifting down on the wind, each white over a
 ## cold blue pixel, so it shows against the snow on the ground too.
-static func _snow() -> CPUParticles2D:
+static func snow() -> CPUParticles2D:
 	var node := Motes.over_view(340, 6.0, Vector2(0.3, 1.0), 25.0, Vector2(10, 22), Vector2(3, 4))
 	var flake := Image.create(1, 2, false, Image.FORMAT_RGBA8)
 	flake.set_pixel(0, 0, Color.WHITE)
@@ -473,7 +473,7 @@ static func _snow() -> CPUParticles2D:
 
 ## The Ash's embers: sparks rising, orange to red to nothing, bright by
 ## day and night alike.
-static func _embers() -> CPUParticles2D:
+static func embers() -> CPUParticles2D:
 	var node := Motes.over_view(80, 4.0, Vector2.UP, 40.0, Vector2(6, 16), Vector2(4, -6))
 	var ramp := Gradient.new()
 	ramp.set_color(0, Color(1.0, 0.78, 0.3, 1.0))

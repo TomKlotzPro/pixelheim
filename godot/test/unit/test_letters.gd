@@ -58,22 +58,9 @@ func test_the_opening_says_v2s_captions_in_order_and_holds_each_to_be_read() -> 
 
 func test_the_opening_no_longer_burns_the_village_nor_whispers_from_below() -> void:
 	var opening: Array = Cutscene.scenes()["opening"]
-	assert_false(opening.any(func(step: Dictionary) -> bool: return step["kind"] == "eyes"), "no purple eyes")
 	for step: Dictionary in opening:
 		var text := String(step.get("text", ""))
 		assert_false("burned" in text or "below" in text, "the fire is played, not told: %s" % text)
-	# Shot after shot (PIX-575): the same five, by their sheets.
-	var climbing := {}
-	var fallen := {}
-	for step: Dictionary in opening:
-		if step["kind"] == "actor" and step.get("anim") == "walk" and String(step["sheet"]).begins_with("characters/"):
-			climbing[step["sheet"]] = true
-		if step["kind"] == "actor" and step.get("anim") == "death":
-			fallen[step["sheet"]] = true
-			assert_true(step.get("last", false), "left lying, never seen to fall")
-	assert_eq(climbing.size(), 5, "five climb")
-	assert_eq(fallen.size(), 3, "three are left behind")
-	assert_true(climbing.has_all(fallen.keys()), "three of the five")
 
 
 func test_maren_asked_the_crown_for_soldiers_fifty_years_ago_too() -> void:

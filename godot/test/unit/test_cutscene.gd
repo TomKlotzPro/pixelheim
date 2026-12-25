@@ -33,6 +33,8 @@ func test_every_step_is_a_kind_the_player_knows_with_what_it_needs() -> void:
 			if step["kind"] == "stage":
 				assert_true(String(step["stage"]) in Cutscene.STAGES, "%s is a stage" % step["stage"])
 				on_world = step["stage"] == "world"
+				assert_eq(step.has("picture"), step["stage"] == "picture", "%s: a painting has its name" % scene_id)
+				assert_true(StoryPicture.doc().has(step.get("picture", "1")), "%s: %s is painted" % [scene_id, step.get("picture")])
 				cast.clear()
 			# A step naming an actor on stage moves it on or changes what it does
 			# (PIX-253 step 9: Fafnyr takes off).

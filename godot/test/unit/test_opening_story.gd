@@ -68,8 +68,9 @@ func test_the_dawn_opens_on_the_telling_of_what_is_then_seen() -> void:
 	assert_false(first.get("tagline", false))
 
 
-func _scene(steps: Array) -> Cutscene:
+func _scene(steps: Array, scene_id := "opening") -> Cutscene:
 	var scene := Cutscene.new()
+	scene.scene_id = scene_id
 	get_tree().root.add_child(scene)
 	# Before its first step is played (deferred).
 	scene.steps = steps
@@ -117,7 +118,7 @@ func test_the_lower_bar_rises_with_a_two_line_large_caption() -> void:
 	var scene := _scene([
 		{"kind": "wait", "seconds": 0.3},
 		{"kind": "caption", "text": "A village under a mountain, and glad of it, most days of the week, though nobody up the street would say so to a stranger come asking after the road.", "hold": 30.0},
-	])
+	], "first_lamp")
 	for i in 600:
 		if scene.caption.text != "":
 			break
@@ -139,7 +140,7 @@ func test_the_lower_bar_rises_with_a_two_line_large_caption() -> void:
 ## everything, and nothing else of the scene takes the mouse from it.
 func test_a_click_is_heard_on_every_stage() -> void:
 	for stage: String in Cutscene.STAGES:
-		var scene := _scene([{"kind": "stage", "stage": stage}, {"kind": "wait", "seconds": 30.0}])
+		var scene := _scene([{"kind": "stage", "stage": stage, "picture": "1"}, {"kind": "wait", "seconds": 30.0}])
 		for i in 2:
 			await get_tree().process_frame
 		var catcher := scene.catcher

@@ -25,6 +25,8 @@ godot/tools/title/work/
 
 # Python's bytecode: release.py imports i18n.py, and its tests import both
 __pycache__/
+# The opening's paintings as their scripts lay them out, before pack.py
+godot/tools/opening/*/
 # Written by Claude Code when it loads a mod
 .claude/mods/*/.claude-plugin/types/
 .claude/mods/*/tsconfig.json
