@@ -22964,6 +22964,10 @@ msgstr ""
 msgid "%s (%s)"
 msgstr ""
 
+#: scripts/goods_page.gd
+msgid "Armour"
+msgstr ""
+
 #: scripts/home_screen.gd
 msgid "%s into %s"
 msgstr ""
@@ -23125,15 +23129,7 @@ msgid " You are %s."
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "%d wt"
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "%s %d, at %s."
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "%s - click to take off"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23149,14 +23145,6 @@ msgid "A trophy for the shelf at home."
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "ARMOUR %d%s"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "AS GOOD"
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "All"
 msgstr ""
 
@@ -23165,11 +23153,11 @@ msgid "Apparel"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "At %s"
+msgid "Armour %d"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "BETTER"
+msgid "At %s"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23181,7 +23169,7 @@ msgid "Craft"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "DMG %d%s %s"
+msgid "Damage %d"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23190,10 +23178,6 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "E crafts any recipe below you have the makings for."
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "EQUIPPED"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23217,7 +23201,7 @@ msgid "Hilda forges behind the FORGE door, Vex brews behind BREWS; a bought hous
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "MIXED"
+msgid "Load"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23273,11 +23257,15 @@ msgid "The stations are in town"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "Vex's cauldron"
+msgid "Too heavy: slower"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "WORSE"
+msgid "Too heavy: you walk slower, and a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "Vex's cauldron"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23286,6 +23274,22 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "Weapons"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "Weight"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "What the pack weighs, and what you can carry: each point of strength carries 3 more."
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "Worn: %s"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "Worn: nothing there"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23317,7 +23321,15 @@ msgid "You'd better hold on to that."
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "craft"
+msgid "You: %s"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "attack"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "craft it"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23333,14 +23345,6 @@ msgid "drop all"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "equip"
-msgstr ""
-
-#: scripts/inventory_screen.gd
-msgid "equip / use"
-msgstr ""
-
-#: scripts/inventory_screen.gd
 msgid "kind"
 msgstr ""
 
@@ -23349,7 +23353,7 @@ msgid "name"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "sort"
+msgid "put it on"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23357,7 +23361,7 @@ msgid "tabs"
 msgstr ""
 
 #: scripts/inventory_screen.gd
-msgid "take off"
+msgid "take it off"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -23997,10 +24001,6 @@ msgid "No skill on that key yet. Learn more, or set the keys, in Skills."
 msgstr ""
 
 #: scripts/player.gd
-msgid "Too heavy: slower"
-msgstr ""
-
-#: scripts/player.gd
 msgid "You're already at full health."
 msgstr ""
 
@@ -24345,10 +24345,6 @@ msgid "A lucky brew: %s! %s"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Armour %d"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Bought %s."
 msgstr ""
 
@@ -24374,10 +24370,6 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "Choose something to see what it is."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Damage %d"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24413,10 +24405,6 @@ msgid "House: %s or bigger"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "In stock"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "In the house: %s"
 msgstr ""
 
@@ -24438,10 +24426,6 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "Junk: worse than what you wear."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Keep"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24493,10 +24477,6 @@ msgid "Pixelheim's own"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Price"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Quench"
 msgstr ""
 
@@ -24526,10 +24506,6 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "Sell %d"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Sell all %d"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24581,19 +24557,7 @@ msgid "Weight %d"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Worn: %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Worn: nothing there"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Yes"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "You: %s"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24606,6 +24570,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "buy"
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "craft"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24650,6 +24618,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "sell a stack"
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "sell all %d"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24846,18 +24818,6 @@ msgstr ""
 
 #: scripts/sound.gd
 msgid "Music"
-msgstr ""
-
-#: scripts/stat_block.gd
-msgid "Armour"
-msgstr ""
-
-#: scripts/stat_block.gd
-msgid "Too heavy: you walk slower, and a chest with something in it won't open until the pack is lighter. Each point of strength carries 3 more."
-msgstr ""
-
-#: scripts/stat_block.gd
-msgid "What the pack weighs, and what you can carry: each point of strength carries 3 more."
 msgstr ""
 
 #: scripts/state/ailments.gd
@@ -25525,10 +25485,6 @@ msgid "Your heals"
 msgstr ""
 
 #: scripts/state/skills.gd
-msgid "attack"
-msgstr ""
-
-#: scripts/state/skills.gd
 msgid "carry %d"
 msgstr ""
 
@@ -25834,10 +25790,6 @@ msgstr ""
 
 #: scripts/stats_screen.gd
 msgid "Every level brings %d stat points to spend."
-msgstr ""
-
-#: scripts/stats_screen.gd
-msgid "Load"
 msgstr ""
 
 #: scripts/stats_screen.gd

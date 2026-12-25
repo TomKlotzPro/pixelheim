@@ -22968,10 +22968,6 @@ msgstr "%s (%s)"
 msgid "Armour"
 msgstr "Armure"
 
-#: scripts/goods_page.gd
-msgid "Damage"
-msgstr "Dégâts"
-
 #: scripts/home_screen.gd
 msgid "%s into %s"
 msgstr "%s en %s"
@@ -23365,8 +23361,6 @@ msgid "tabs"
 msgstr "onglets"
 
 #: scripts/inventory_screen.gd
-msgid "take off"
-
 msgid "take it off"
 msgstr "retirer"
 
