@@ -22761,13 +22761,6 @@ msgid "Begin the adventure"
 msgstr "Commencer l'aventure"
 
 #: scripts/create_screen.gd
-msgid "Create your hero"
-msgstr "Créez votre héros"
-
-msgid "Defence"
-msgstr "Défense"
-
-#: scripts/create_screen.gd
 msgid "Dexterity"
 msgstr "Dextérité"
 

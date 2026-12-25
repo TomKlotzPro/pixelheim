@@ -22745,6 +22745,10 @@ msgid "skill %d"
 msgstr ""
 
 #: scripts/create_screen.gd
+msgid "%s:"
+msgstr ""
+
+#: scripts/create_screen.gd
 msgid "A guided first night in the burning village.\nSkip it to start in town by day."
 msgstr ""
 
@@ -22754,10 +22758,6 @@ msgstr ""
 
 #: scripts/create_screen.gd
 msgid "Begin the adventure"
-msgstr ""
-
-#: scripts/create_screen.gd
-msgid "Create your hero"
 msgstr ""
 
 #: scripts/create_screen.gd
@@ -22785,18 +22785,6 @@ msgid "Mana"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "Name"
-msgstr ""
-
-#: scripts/create_screen.gd
-msgid "Play"
-msgstr ""
-
-#: scripts/create_screen.gd
-msgid "Skip"
-msgstr ""
-
-#: scripts/create_screen.gd
 msgid "Strength"
 msgstr ""
 
@@ -22805,31 +22793,43 @@ msgid "Tab"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "The first night (tutorial):"
+msgid "This book belongs to"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "The mountain is waiting"
+msgid "back"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "begin"
+msgid "circle one"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "first night"
+msgid "class"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "read skills"
+msgid "courier, and a…"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "role"
+msgid "notches: the others"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "read its skills"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "skip to the morning"
 msgstr ""
 
 #: scripts/create_screen.gd
 msgid "start"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "the first night (tutorial)"
 msgstr ""
 
 #: scripts/cutscene.gd
@@ -24153,11 +24153,11 @@ msgid "A newer Pixelheim wrote it: update the game to play this hero. It's kept 
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "An older Pixelheim wrote it, before saves changed, and this version can't play it. It's kept as it is. X clears it, if you mean to."
+msgid "An empty page"
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "Bring back"
+msgid "An older Pixelheim wrote it, before saves changed, and this version can't play it. It's kept as it is. X clears it, if you mean to."
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -24177,31 +24177,11 @@ msgid "Continue"
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "Copy"
-msgstr ""
-
-#: scripts/saves_screen.gd
 msgid "Damaged save"
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "Delete"
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Duplicate"
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Empty slot"
-msgstr ""
-
-#: scripts/saves_screen.gd
 msgid "Its last save couldn't be read: this is the one before it."
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Last played"
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -24210,14 +24190,6 @@ msgstr ""
 
 #: scripts/saves_screen.gd
 msgid "Once cleared, it's gone for good: nothing brings it back. Press X once more to clear slot %d."
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Paste"
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Playing"
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -24238,10 +24210,6 @@ msgstr ""
 
 #: scripts/saves_screen.gd
 msgid "Saved by an older version"
-msgstr ""
-
-#: scripts/saves_screen.gd
-msgid "Slot %d"
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -24317,11 +24285,19 @@ msgid "You'll go back to the title."
 msgstr ""
 
 #: scripts/saves_screen.gd
+msgid "bookmark: last played"
+msgstr ""
+
+#: scripts/saves_screen.gd
+msgid "bookmark: playing"
+msgstr ""
+
+#: scripts/saves_screen.gd
 msgid "bring back"
 msgstr ""
 
 #: scripts/saves_screen.gd
-msgid "continue"
+msgid "clear"
 msgstr ""
 
 #: scripts/saves_screen.gd
@@ -25618,10 +25594,6 @@ msgstr ""
 
 #: scripts/state/slot_card.gd
 msgid "just now"
-msgstr ""
-
-#: scripts/state/slot_card.gd
-msgid "saved %s"
 msgstr ""
 
 #: scripts/state/slot_card.gd
