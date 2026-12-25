@@ -23241,6 +23241,22 @@ msgid "Buffs&Debuffs"
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "%d XP"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "%d gold"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "%d more"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "%d of %d stamped"
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "%s - %s"
 msgstr ""
 
@@ -23257,10 +23273,6 @@ msgid "A courier never reads the post."
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "A page per place, stamped the day its first piece of post arrives. Stamped: %d of %d."
-msgstr ""
-
-#: scripts/journal_screen.gd
 msgid "As it was handed over:"
 msgstr ""
 
@@ -23269,11 +23281,23 @@ msgid "Biggest catch, %s: %s, %d cm."
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "Biscuits"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Blackiron"
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "Bounty you follow"
 msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "Brings home: %s"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Captain Hale"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23421,15 +23445,11 @@ msgid "Still to do"
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "The Pixelheim Post"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "The courier's book"
-msgstr ""
-
-#: scripts/journal_screen.gd
 msgid "The courier's satchel"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "The mountain"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23457,7 +23477,15 @@ msgid "and %d more"
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "and what's done"
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "follow"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "follow it"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -24794,14 +24822,6 @@ msgstr ""
 
 #: scripts/state/catalog.gd
 msgid "+%d armour"
-msgstr ""
-
-#: scripts/state/choices.gd
-msgid "%d XP"
-msgstr ""
-
-#: scripts/state/choices.gd
-msgid "%d gold"
 msgstr ""
 
 #: scripts/state/choices.gd

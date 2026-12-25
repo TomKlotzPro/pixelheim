@@ -23241,6 +23241,22 @@ msgid "Buffs&Debuffs"
 msgstr "Buffs&Debuffs"
 
 #: scripts/journal_screen.gd
+msgid "%d XP"
+msgstr "%d XP"
+
+#: scripts/journal_screen.gd
+msgid "%d gold"
+msgstr "%d or"
+
+#: scripts/journal_screen.gd
+msgid "%d more"
+msgstr "%d autres"
+
+#: scripts/journal_screen.gd
+msgid "%d of %d stamped"
+msgstr "%d tamponnés sur %d"
+
+#: scripts/journal_screen.gd
 msgid "%s - %s"
 msgstr "%s - %s"
 
@@ -23257,10 +23273,6 @@ msgid "A courier never reads the post."
 msgstr "Un messager ne lit jamais le courrier."
 
 #: scripts/journal_screen.gd
-msgid "A page per place, stamped the day its first piece of post arrives. Stamped: %d of %d."
-msgstr "Une page par lieu, tamponnée le jour où y arrive son premier pli. Tamponnées : %d sur %d."
-
-#: scripts/journal_screen.gd
 msgid "As it was handed over:"
 msgstr "À la remise :"
 
@@ -23269,12 +23281,24 @@ msgid "Biggest catch, %s: %s, %d cm."
 msgstr "Plus grosse prise, %s : %s, %d cm."
 
 #: scripts/journal_screen.gd
+msgid "Biscuits"
+msgstr "Biscuits"
+
+#: scripts/journal_screen.gd
+msgid "Blackiron"
+msgstr "Fernoir"
+
+#: scripts/journal_screen.gd
 msgid "Bounty you follow"
 msgstr "Prime suivie"
 
 #: scripts/journal_screen.gd
 msgid "Brings home: %s"
 msgstr "Rapporte : %s"
+
+#: scripts/journal_screen.gd
+msgid "Captain Hale"
+msgstr "Capitaine Hale"
 
 #: scripts/journal_screen.gd
 msgid "Delivered here: %d"
@@ -23421,16 +23445,12 @@ msgid "Still to do"
 msgstr "Reste à faire"
 
 #: scripts/journal_screen.gd
-msgid "The Pixelheim Post"
-msgstr "La Poste de Pixelheim"
-
-#: scripts/journal_screen.gd
-msgid "The courier's book"
-msgstr "Le carnet du messager"
-
-#: scripts/journal_screen.gd
 msgid "The courier's satchel"
 msgstr "La sacoche du messager"
+
+#: scripts/journal_screen.gd
+msgid "The mountain"
+msgstr "La montagne"
 
 #: scripts/journal_screen.gd
 msgid "The post box on the square holds %d pieces this morning."
@@ -23457,8 +23477,16 @@ msgid "and %d more"
 msgstr "et %d de plus"
 
 #: scripts/journal_screen.gd
+msgid "and what's done"
+msgstr "et ce qui est fait"
+
+#: scripts/journal_screen.gd
 msgid "follow"
 msgstr "suivre"
+
+#: scripts/journal_screen.gd
+msgid "follow it"
+msgstr "la suivre"
 
 #: scripts/journal_screen.gd
 msgid "turn"
@@ -24795,14 +24823,6 @@ msgstr "%s pièces : %s"
 #: scripts/state/catalog.gd
 msgid "+%d armour"
 msgstr "+%d armure"
-
-#: scripts/state/choices.gd
-msgid "%d XP"
-msgstr "%d XP"
-
-#: scripts/state/choices.gd
-msgid "%d gold"
-msgstr "%d or"
 
 #: scripts/state/choices.gd
 msgid "a postmark"

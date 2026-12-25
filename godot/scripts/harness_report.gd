@@ -867,8 +867,7 @@ func field_letteropen() -> String:
 	var journal := _letters_page()
 	if journal == null:
 		return ""
-	var open := range(journal.pages.size()).filter(func(at: int) -> bool: return (journal.pages[at].get_meta("letter") as Control).visible)
-	return "%s/%d" % [",".join(open.map(func(at: int) -> String: return str(at + 1))), journal.pages.size()]
+	return "%s/%d" % ["" if journal.pages.is_empty() else str(journal.selected + 1), journal.pages.size()]
 
 
 func field_letters() -> String:
