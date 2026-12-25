@@ -136,19 +136,19 @@ class Layer:
         for x, y in m:
             if x0 <= x < x0 + s.w and y0 <= y < y0 + s.h: s.px[x, y] = cols[max(0, min(n, math.floor(f(x, y) + ((noise(x / k[0], y / k[1], seed) - .5) * j if j else 0))))]
         return m
-    def runs(s, m, n=3):
-        """No crumbs: along a row, a run shorter than `n` takes the colour before it."""
-        rows = {}
+    def runs(s, m, n=3, down=False):
+        """No crumbs: along a row (or down a column), a run shorter than `n` takes the colour before it."""
+        lines = {}; at = (lambda a, b: (a, b)) if down else (lambda a, b: (b, a))
         for x, y in m:
-            if (x, y) in s.px: rows.setdefault(y, []).append(x)
-        for y, xs in rows.items():
-            xs.sort(); i = 0; prev = None
-            while i < len(xs):
+            if (x, y) in s.px: a, b = (x, y) if down else (y, x); lines.setdefault(a, []).append(b)
+        for a, bs in lines.items():
+            bs.sort(); i = 0; prev = None
+            while i < len(bs):
                 j = i
-                while j + 1 < len(xs) and xs[j + 1] == xs[j] + 1 and s.px[xs[j + 1], y] == s.px[xs[i], y]: j += 1
-                if j - i + 1 < n and prev is not None and xs[i] - 1 == prev[0]:
-                    for x in xs[i:j + 1]: s.px[x, y] = prev[1]
-                prev = (xs[j], s.px[xs[j], y]); i = j + 1
+                while j + 1 < len(bs) and bs[j + 1] == bs[j] + 1 and s.px[at(a, bs[j + 1])] == s.px[at(a, bs[i])]: j += 1
+                if j - i + 1 < n and prev is not None and bs[i] - 1 == prev[0]:
+                    for b in bs[i:j + 1]: s.px[at(a, b)] = prev[1]
+                prev = (bs[j], s.px[at(a, bs[j])]); i = j + 1
     def tidy(s, m):
         """No lone pixel: it takes the colour most of its neighbours have."""
         for x, y in sorted(m):

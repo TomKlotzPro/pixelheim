@@ -1,6 +1,5 @@
 """Picture 6, first half: the chain, and the link that gives. `python3 chain.py` paints it into 6a/."""
 from summit import *
-FE = 'eef4fb b4c2de 8693b8 5f6a92 454d74 32365a 232444 171631'.split()   # iron under the moon
 HOT = 'ffd9a0 f2965a b85a44 7a3a44'.split()                              # the same where the fire in him reaches it
 TILT, MID_ = -12, (236, 128); T = 25                                     # the chain's slope, the middle of the link that gives, how thick the iron is
 MOONL, FIRE = (-.42, -.74, .52), (.70, .58, .42)
@@ -32,7 +31,7 @@ def ends(l, k):
     """The chain on one side of the link that gives (k -1 the rock's, 1 his): a link seen from its edge, and the ring past it."""
     iron(l, tube(place(loop(), 268 * k), *[T] * 17), 5 + k); iron(l, tube(place(side(134 * k)), *[T + 2] * 3), 8 + k)
 
-def crack(l, m, w, seed=1):
+def crack(l, m, w):
     """A line of night through the upper bar; `w` how wide."""
     pts = place([(3, -46), (-2, -40), (3, -34), (-3, -28), (1, -22), (-2, -17)]); s = stroke(pts)
     for i in range(1, w): s |= shift(s, 1, 0)

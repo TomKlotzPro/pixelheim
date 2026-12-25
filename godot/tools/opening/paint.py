@@ -117,6 +117,10 @@ class Pic:
             if (x, y) not in s.px: continue
             q = [s.px[r] for r in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if r in m and r in s.px]
             if q and s.px[x, y] not in q: s.px[x, y] = max(sorted(set(q)), key=q.count)
+    def calm(s, on, n=2):
+        """No tone one pixel wide between two that are the same."""
+        on = {q for q in on if q in s.px}
+        for _ in range(n): s.px.update({(x, y): s.px[a] for x, y in on for a, b in (((x - 1, y), (x + 1, y)), ((x, y - 1), (x, y + 1))) if a in on and b in on and s.px[a] == s.px[b] != s.px[x, y]})
     def stamp(s, x, y, text, pal):
         """Typed pixels, a letter each; '.' is nothing."""
         for j, r in enumerate(text.strip('\n').split('\n')):
@@ -133,6 +137,12 @@ class Pic:
             if c not in seen: seen[c] = rgb(c) + (255,)
             if 0 <= q[0] < s.w and 0 <= q[1] < s.h: d[q] = seen[c]
         return im
+def level(m, n=2):
+    """An edge without teeth: no bump and no notch of one pixel."""
+    m = set(m)
+    for _ in range(n):
+        m -= {(x, y) for x, y in m if (x - 1, y) not in m and (x + 1, y) not in m and ((x, y - 1) in m) != ((x, y + 1) in m)}; m |= {(x, y + d) for x, y in m for d in (-1, 1) if (x, y + d) not in m and (x - 1, y + d) in m and (x + 1, y + d) in m}
+    return m
 def sheet(frames):
     """Frames side by side."""
     w, h = frames[0].w, frames[0].h; s = Pic(w * len(frames), h)

@@ -202,7 +202,7 @@ godot --path godot -- --screenshot die                # fall, then wake at the i
 godot --path godot -- --screenshot title options     # options over the title, before any hero
 godot --path godot -- --screenshot title --wait 8      # hold the shot (the dragon crosses the moon about 8 s in)
 godot --path godot -- --screenshot title still        # with Reduce motion on (no sway, drift, dragon or shine)
-godot --path godot -- --screenshot title --keys enter --wait 6.5   # the opening, mid-way (Fafnyr wakes); `--keys enter,esc` skips it
+godot --path godot -- --screenshot title --keys enter --wait 6.5   # the opening (Pixelheim at nightfall); `--keys enter,esc` skips it
 godot --path godot -- --screenshot --map vault_3 clear   # a floor of the Kings' Vault, every foe on it felled (its guardian too)
 godot --path godot -- --screenshot --story ending_home --wait 20  # any story scene over the world (vault_door, ending_home: the credits roll)
 godot --path godot -- --screenshot title --keys s,s,s # walk the title's menu with real keys (w, s, e, enter, esc, space)

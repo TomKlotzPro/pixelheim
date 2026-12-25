@@ -25,6 +25,7 @@ def leg(p, hx, hy, t, w, cloth, boot, stride=.8, size=1.0):
     t %= 1; L = -hy - 4 * size; s = L * stride / 2; hy -= 0
     if t < .5: ax, ay, tip = hx + s - 4 * s * t, 0, -14 * max(0, 1 - t * 14)
     else: u = (t - .5) * 2; ax, ay, tip = hx - s + 2 * s * (u * u * (3 - 2 * u)), -math.sin(u * math.pi) * L * .2, 40 * (1 - u) ** 2 - 14 * u * u
+    r = math.radians(tip); ay = -max(-ay, (max(8.6 * math.sin(r), -4.4 * math.sin(r)) + 4.4 * (math.cos(r) - 1)) * size)  # neither toe nor heel goes into the ground
     a = (60 + ax, FOOT + ay - 4 * size); h = (60 + hx, FOOT + hy - p.up); l = L * .53; d = min(math.hypot(a[0] - h[0], a[1] - h[1]), 2 * l * .999)
     ang = math.atan2(a[1] - h[1], a[0] - h[0]) - math.acos(d / 2 / l); k = (h[0] + l * math.cos(ang), h[1] + l * math.sin(ang))
     p.cel(brush([h, k, a], w, w * .92, w * .7), cloth, (1, -.4), 2)
@@ -43,6 +44,20 @@ bacbacbd
 bccbccbd
 .cccccdd
 ..cdddd.
+'''
+GRIP = '''
+...bbbaa.....
+..bbbbbaaaaa.
+.cbbbbbbaaaab
+.cbbbbbdcdddd
+cbbbbbbdaaaab
+cbbbbbbbbbbbb
+ccbbbbbdcdddd
+ccbbbbbbaaab.
+.ccbbbbbbbbc.
+.cccbbbddddd.
+..ccccbbaab..
+...ccccbbbc..
 '''
 def fist(p, x, y, skin, flip=False):
     a = FIST.strip('\n').split('\n'); a = [r[::-1] for r in a] if flip else a; m = {(x + i, y + j) for j, r in enumerate(a) for i, ch in enumerate(r) if ch != '.'}
@@ -116,7 +131,7 @@ def tam(t=0, step=0):
     leg(p, -1, -28, t, 9, C['navy'], C['boot'], step or .8, 1.05)
     b = p.cel(fill(P((-10, -55), (0, -58), (9, -55), (15, -44), (17, -33), (12, -24), (0, -21), (-11, -24), (-14, -36))), C['wool'], (1, -.6), 4)
     for k in range(6): p.put({q for q in brush(P((-16, -52 + k * 6), (2, -50 + k * 6), (19, -53 + k * 6)), 2, 2, 2) & b}, C['navy'][1]); p.put({q for q in brush(P((-16, -52 + k * 6), (2, -50 + k * 6), (19, -53 + k * 6)), 2, 2, 2) & b if p.px[q] and q[0] < P((-3, 0))[0][0]}, C['navy'][2])
-    ap = p.cel(fill(P((2, -40, 1), (15, -42), (18, -33), (14, -22), (10, -15, 1), (-2, -15, 1), (-4, -26))), C['canvas'], (1, -.6), 2, C['navy'][3]); p.put(brush(P((-13, -37), (2, -39.6), (16, -42)), 2.4, 2.4, 2.4), C['hide'][2], b | ap); p.put({(math.floor(q[0]) + i, math.floor(q[1]) + j) for q in P((7, -28), (10, -23)) for i in (0, 1) for j in (0, 1)}, C['strap'][2], ap)
+    ap = p.cel(fill(P((2, -40, 1), (15, -42), (18, -33), (14, -22), (10, -15, 1), (-2, -15, 1), (-4, -26))), C['canvas'], (1, -.6), 3, C['navy'][3]); p.put(brush(P((3, -38), (1, -27), (2, -16)), .6, 2, 2.4), C['canvas'][2], ap); p.put(brush(P((10, -40), (10.6, -28), (7, -16)), .4, 1.7, 1.6), C['canvas'][2], ap); p.put(brush(P((14, -40), (15.6, -31), (12, -20)), .5, 1.8, 1), C['canvas'][0], ap); p.put({q for q in ap if (q[0], q[1] + 2) not in ap and (q[0], q[1] + 1) in ap}, C['canvas'][2]); pk = p.part(box(*map(math.floor, P((3, -34))[0]), 8, 7), C['canvas'][1], C['canvas'][3]); p.put(edge(pk, 0, -1), C['canvas'][0]); p.stamp(math.floor(P((5, 0))[0][0]), math.floor(P((0, -38))[0][1]), 'g.g\n.go\noo.\n.o.', {'g': '7f9a54', 'o': 'f08c3c'}); p.put(brush(P((-13, -37), (2, -39.6), (16, -42)), 2.4, 2.4, 2.4), C['hide'][2], b | ap); p.put({(math.floor(q[0]) + i, math.floor(q[1]) + j) for q in P((7, -28), (10, -23)) for i in (0, 1) for j in (0, 1)}, C['strap'][2], ap)
     # the pot
     at = P((-20, -42))[0]; pot = p.swell(oval(at[0], at[1], 16, 16.5) - box(0, 0, PW, int(at[1] - 12)), C['iron'], (.62, -.5, .6), (.93, .5, .05), INK)
     p.cel(brush(P((-37, -55), (-20, -53.6), (-4, -56)), 4, 4, 4), C['iron'], (0, -1), 1); lid = p.cel(fill(P((-34, -56), (-29, -61 - w * .6), (-20, -63 - w * .6), (-11, -61.4 - w * .6), (-6, -57))), C['iron'], (1, -1), 2); p.cel(brush(P((-20, -65 - w * .6), (-20, -63 - w * .6)), 4, 4, 4), C['brass'], (1, -1), 1)
@@ -158,16 +173,17 @@ def oskar(t=0, step=0):
     p.cel(fill(F((0, -17), (-4, -25), (-14, -27 + w), (-22, -21 + w * 2, 1), (-14, -20), (-6, -16))), C['red'], (1, -1), 2)
     # the bow, held like a flower
     sl = p.cel(brush(P((-15, -80), (-15, -63), (10, -62)), 16, 15, 11), C['red'], (1, -1), 4); p.put(brush(P((-9, -84), (-11, -70), (-14, -60)), 0, 2.4, 0), C['red'][3], sl); p.cel(brush(P((-19, -87), (-13, -92), (-6, -88)), 9, 10, 8), C['steel'], (1, -1), 3); p.cel(brush(P((9, -64), (13, -62)), 11, 11, 11), C['hide'], (1, -1), 2)
-    st = stroke(P((25, -84), (21, -64), (25, -42))); p.put(near(st), INK, set(p.px)); p.put(st, 'fff6de'); p.cel(brush(P((25, -85), (33, -77), (32, -63), (33, -49), (25, -41)), 2.2, 3.6, 2.2), C['wood'], (1, -1), 1); m = brush(P((19, -63), (31, -63)), 9, 9, 9); p.cel(m, [S[0], S[1], S[2], S[3]], (1, -1), 2)
-    for k in (-2.4, .2, 2.8): p.put(stroke(P((25, -63 + k), (35, -63 + k))), S[3], m)
+    st = stroke(P((25, -84), (21, -64), (25, -42))); p.put(near(st), INK, set(p.px)); p.put(st, 'fff6de'); p.cel(brush(P((25, -85), (33, -77), (32, -63), (33, -49), (25, -41)), 2.2, 3.6, 2.2), C['wood'], (1, -1), 1); X, Y = map(math.floor, P((20, -69))[0]); f_ = GRIP.strip('\n').split('\n'); m = {(X + i, Y + j) for j, r in enumerate(f_) for i, ch in enumerate(r) if ch != '.'}; p.put(near(m), S[4], set(p.px)); p.stamp(X, Y, '\n'.join(f_), dict(zip('abcd', S)))
     return p
 
 # ---------------------------------------------------------------- Liane: reads the stars, carries the lantern, is already on time
 def liane(t=0, step=0):
     p = Body(bob(t)); P = p.P; S = SKIN['pale']; w = sway(t); B = C['blue']
     p.cel(brush(P((6, -76), (15, -68), (22, -62)), 7, 6, 5), down(B), (1, -1), 1)
+    was = set(p.px)
     leg(p, 2, -44, t + .5, 7, down(C['coat']), down(C['boot']), step or .7); leg(p, -1, -44, t, 7, C['coat'], C['boot'], step or .7)
     ct = p.cel(fill(P((-8, -80), (6, -80), (9, -68), (7, -56), (11, -36), (14 + w, -17, 1), (4 + w, -15), (-4, -16, 1), (-12 - w, -13), (-22 - w * 2, -17, 1), (-13, -38), (-8, -56), (-11, -70))), B, (1, -.5), 3)
+    for q in set(p.px) - was - ct - near(ct): q[1] < FOOT - 16 and p.px.pop(q)  # her knee stays in her skirt
     for a in ([(-6, -54), (-11, -34), (-15 - w * 2, -16)], [(1, -54), (1, -34), (2 + w, -16)]): p.put(brush(P(*a), 0, 2.4, 2.6), B[3], ct)
     p.put(stroke(P((4, -78), (5, -56), (8 + w, -17))), B[0], ct)
     for a, b in ((-12, -24), (-5, -21), (4, -23), (-8, -30), (9, -28)): x, y = map(math.floor, P((a - w * (b > -26), b))[0]); p.put({(x, y), (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)}, C['brass'][1], ct); p.put({(x, y)}, C['brass'][0], ct)

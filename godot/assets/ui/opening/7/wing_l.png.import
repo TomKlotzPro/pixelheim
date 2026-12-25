@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6fnd80fukkkb"
-path="res://.godot/imported/dragon.png-9f194e339449fc4dd54bd1a67460a9f8.ctex"
+uid="uid://cnqrs2r3iu0kw"
+path="res://.godot/imported/wing_l.png-b0cd4591d6387774bbedbcb52331ce71.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/opening/7/dragon.png"
-dest_files=["res://.godot/imported/dragon.png-9f194e339449fc4dd54bd1a67460a9f8.ctex"]
+source_file="res://assets/ui/opening/7/wing_l.png"
+dest_files=["res://.godot/imported/wing_l.png-b0cd4591d6387774bbedbcb52331ce71.ctex"]
 
 [params]
 

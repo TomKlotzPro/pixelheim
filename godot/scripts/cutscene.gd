@@ -60,7 +60,8 @@ const STAGES := ["dark", "picture", "world"]
 const NIGHT := Color("050308")
 ## The strip: how many of the art's pixels of it show, the least, and how far
 ## under its torn edge the words may begin; the widest a line of them is
-## (past it stand the keys), the keys' ink, and how long it takes to come up.
+## (past it stand the keys), the keys' ink, and how long it takes to come up
+## (half of that to go: it is down before the game's name lands).
 const STRIP_ROWS := 38
 const STRIP_HEAD := 6
 const LINE_ROOM := 900.0
@@ -291,7 +292,7 @@ func _raise_strip(rows: int) -> void:
 		strip.position.y = to
 		return
 	_rising = create_tween()
-	_rising.tween_method(func(at: float) -> void: strip.position.y = VIEW.y - roundf((VIEW.y - at) / Book.PX) * Book.PX, from, to, STRIP_S).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	_rising.tween_method(func(at: float) -> void: strip.position.y = VIEW.y - roundf((VIEW.y - at) / Book.PX) * Book.PX, from, to, STRIP_S if rows > 0 else STRIP_S / 2.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 
 
 func _command(event: InputEvent) -> Callable:

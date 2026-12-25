@@ -105,7 +105,7 @@ def shelf(c, m):
     """Where he sleeps: a step of snow on its shoulder, and he is no bigger than that."""
     for x in range(166, 216):
         y0 = 104 + max(0, 176 - x); low = next(y for y in range(H) if (x, y) in m)
-        for y in range(y0, low + 2): c.px[x, y] = SNOW[0] if y == y0 else SNOW[2 if x < 196 else 3]
+        for y in range(y0, low + 2): c.px[x, y] = SNOW[0] if y == y0 else SNOW[min(4, (2 if x < 196 else 3) + (y - y0) // 5)]
     c.stamp(175, 91, HE, {'s': '8f2a38', 'm': 'a9c0dd', 'w': '5c2040', 'r': '8f2a38', 'd': '3e1a38', 'h': 'e4cfae', 'k': '24102a'})
 def tiny(c, m):
     """Pines at its foot, no taller than a grain of rice."""
@@ -114,14 +114,14 @@ def tiny(c, m):
         if (x, y) in m and (x, y - h - 2) in m: c.put({(x, y - j) for j in range(h)} | {(x - 1, y), (x + 1, y), (x + 1, y - 1), (x - 1, y - 1)}, SNOW[8]); c.put({(x, y - h), (x - 1, y - 2)}, SNOW[1]); c.put({(x + 2, y + 1), (x + 3, y + 1)}, SNOW[6])
 
 def paint():
-    p = Picture('5', [[27, 22, 0], [27, 8, 10.4]])
+    p = Picture('5', [[27, 14, 0], [27, 2, 10.4]])
     a = Layer(); sky = box(0, 0, W, 230); a.tone(sky, NIGHT[::-1], lambda x, y: 6.4 - y / 34 + x / 400, .8, (60, 3), 5)
     for i in range(170): x, y = rnd(i, 1, 9) * W, rnd(i, 2, 9) ** 1.2 * 170; a.put({(int(x), int(y))}, ('364c7e', '5d7bb0', 'a9c3e2')[int(rnd(i, 3, 9) ** 2 * 3)])
     for x, y in ((62, 40), (150, 22), (228, 62), (428, 30), (120, 92)): a.put(near({(x, y)}), '4d6799'); a.put({(x, y)}, 'eef5fb')
     p.layer(a, 0)
     b = Layer(); peaks(b, [(8, 128, .9, .1), (118, 134, 1.1, .1), (44, 112, .85, .15), (76, 126, .9, .2), (468, 98, .8, .1), (452, 120, .9, .15), (22, 136, 1, .1)], 220, FAR, 3); p.layer(b, .2)
     c = Layer(); M = Mount(); seen = M.seen; m = {q for q in seen if q[1] < H}; fire = mouth(M, m)
-    c.tone(m, SNOW, lambda x, y: 1.4 + (1 - M.lum[x, y]) * 5.0 + max(0, 60 - seen[x, y][1]) / 40 + 2.3 * min(1, max(0, (y + (x - 240) * .12 - 82) / 46)), .5, (8, 3), 7); c.runs(m, 3); c.tidy(m)
+    c.tone(m, SNOW, lambda x, y: 1.4 + (1 - M.lum[x, y]) * 5.0 + max(0, 60 - seen[x, y][1]) / 40 + 2.3 * min(1, max(0, (y + (x - 240) * .12 - 82) / 46)), .5, (8, 3), 7); c.runs(m, 3); c.tidy(m); c.runs(m, 3, True); c.tidy(m)
     e = edge(m, 0, -1) | edge(m, -1, 0); c.put({q for q in e if q[0] < 330 and q[1] < 150}, SNOW[0])
     road = M.road(ROAD); snow = dict(c.px)
     for x, y, v in road:

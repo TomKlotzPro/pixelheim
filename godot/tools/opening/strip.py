@@ -15,8 +15,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
 from desk_art import hx, noise, ramp  # noqa: E402
 
-# As wide as a painting; taller than it stands, for a line in the large type.
-W, H = 480, 66
+# As wide as a painting; taller than it stands, for a line in the large type
+# and a tablet's taller screen.
+W, H = 480, 90
 INK = hx("2e2036")
 PAPER = ramp("e9d5a5 dfc692 cfb079 b8965e 97743f")
 FIBRE, FLECK = ramp("fbf0d0 c4a56a")
@@ -44,8 +45,11 @@ def main():
         if x and top[x - 1] > top[x]:
             for y in range(top[x], top[x - 1] - 1):
                 px[x - 1, y] = INK
-    for _ in range(90):
+    for _ in range(130):
         x, y = rnd.randrange(W - 3), rnd.randrange(9, H)
+        # None by the words or the keys: one after « Il » read as a full stop.
+        if -155 < x - W / 2 < 205 and y < 46:
+            continue
         for i in range(rnd.choice((1, 1, 2, 3))):
             px[x + i, y] = FLECK
     img.save(os.path.join(HERE, "..", "..", "assets", "ui", "opening", "strip.png"), optimize=True)

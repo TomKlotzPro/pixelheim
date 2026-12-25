@@ -62,10 +62,10 @@ def rock(p, x, y, rx, ry, R, seed=0):
 def path():
     """The road up: trodden earth, stones put along it by people who came after others."""
     p = Pic(); P = C['path']; ys = heights(GROUND); a = under(GROUND)
-    for x, y in a: d = y - ys.get(x, 208); p.px[x, y] = P[max(0, min(7, math.floor((.2 if d < 1 else 1 + d * .13) + (noise(x / 12, y / 1.8, 9) - .5) * 1.7)))]
+    for x, y in a: d = y - ys.get(x, 208); p.px[x, y] = P[max(0, min(7, math.floor((.2 if d < 1 else 1.1 + d * .13 - .9 * (abs(d - 8 - 2 * noise(x / 40, 1, 5)) < 2.6 + 1.6 * noise(x / 17, 2, 6))) + (noise(x / 15, y / 2.2, 9) - .5) * 1.25)))]
     p.runs(a, 4)
-    for i in range(46):
-        x = rnd(i, 1, 2) * 480; y = ys.get(int(x), 206) + 3 + rnd(i, 2, 2) ** 1.4 * 34; w = 2 + rnd(i, 3, 2) * 4 * (.6 + (y - 206) * .03); s = oval(x, y, w, w * .55); p.put(shift(s, -2, 1), P[6 if y > 222 else 5], a); p.put(s, P[3]); p.put(edge(s, 0, -1) | edge(s, 1, 0), P[1 if y < 228 else 2])
+    for i in range(34):
+        x = rnd(i, 1, 2) * 480; y = ys.get(int(x), 206) + (4 if i % 3 else 15) + rnd(i, 2, 2) ** 1.4 * 30; w = 2 + rnd(i, 3, 2) * 4 * (.6 + (y - 206) * .03); s = oval(x, y, w, w * .55); p.put(shift(s, -2, 1), P[6 if y > 222 else 5], a); p.put(s, P[3]); p.put(edge(s, 0, -1) | edge(s, 1, 0), P[1 if y < 228 else 2])
     for i in range(30):  # dry grass, where nobody treads
         x = rnd(i, 5, 2) * 480; y = ys.get(int(x), 206) + 1 + (rnd(i, 6, 2) > .6) * 12
         for k in range(-2, 3): p.put(stroke([(x + k, y), (x + k * 1.6 - 1, y - 3 - rnd(i, k, 3) * 4)]), C['grass'][1 if k > 0 else 3])

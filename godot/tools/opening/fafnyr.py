@@ -8,9 +8,6 @@ MOON, MOON2 = 'cfe2f2', '8ea6d0'                                         # what 
 SKY = (-.25, -.78, .57)                                                  # where the night's light comes from
 
 def skin(l, m, f, j=.5, seed=0, k=(9, 3), cols=RED): l.tone(m, cols, f, j, k, seed); l.tidy(m)
-def ticks(l, m, at, c, on=None):
-    """The plates' own mark for scales: a small v here and there."""
-    for x, y in at: l.put({(x, y), (x + 1, y + 1), (x + 2, y)}, c, m if on is None else on)
 def round_(cx, cy, rx, ry, a, b):
     """Rows and places on a round thing, `a` by `b` pixels a scale at its middle."""
     def f(x, y):
@@ -19,6 +16,13 @@ def round_(cx, cy, rx, ry, a, b):
 def along(t, length, girth, a=6.5, b=8):
     """The same on a tube: rows go round it."""
     return lambda x, y: (t[x, y][0] * length / a, math.asin(max(-1, min(1, t[x, y][1]))) * girth / 2 / b + 20)
+def plates(l, t, length, step, c, hi, light=SKY, least=.42):
+    """The back of a limb: plates every `step` pixels, a dark line that curls round it and the next one's lit lip; they die where the light does."""
+    for q, (s, side, n) in t.items():
+        if q in l.px and .02 < s < .98 and lit(t[q], light) > least + .16 * noise(q[0] / 5, q[1] / 5, 8):
+            v = (s * length + 5 * side * side) % step
+            if v < 1.15: l.px[q] = c
+            elif v < 2.3: l.px[q] = hi
 def scales(l, m, coord, c, hi=None, seed=3, much=None):
     """Rows of rounded scales, drawn only as their lower rims; `coord` gives a pixel's (row, place along it), `much` how many are drawn there."""
     for x, y in m:

@@ -13,7 +13,6 @@ import json
 import math
 import os
 import random
-import shutil
 import sys
 
 from PIL import Image
@@ -96,16 +95,18 @@ def picture(folder, name):
 def main():
     folders = sys.argv[1:] or [HERE]
     found = {n: os.path.join(f, n) for f in folders for n in sorted(os.listdir(f)) if os.path.exists(os.path.join(f, n, n + ".json"))}
-    for name in os.listdir(OUT):
-        if os.path.isdir(os.path.join(OUT, name)):
-            shutil.rmtree(os.path.join(OUT, name))
     pictures = {name: picture(folder, name) for name, folder in sorted(found.items())}
+    kept = {"strip.png"} | {"glow_%d.png" % light[2] for spec in pictures.values() for light in spec["lights"]}
+    kept |= {layer[0] for spec in pictures.values() for layer in spec["layers"]} | {sheet["file"] for spec in pictures.values() for sheet in spec["sheets"]}
     with open(os.path.join(OUT, "opening.json"), "w", encoding="utf-8") as out:
         out.write("{\n" + ",\n".join('"%s": %s' % (n, json.dumps(spec, separators=(", ", ": "))) for n, spec in pictures.items()) + "\n}\n")
     weight = {n: 0 for n in list(pictures) + ["."]}
     for folder, _, files in os.walk(OUT):
         for file in files:
-            if file.endswith(".png"):
+            # What no picture is made of any more goes, with Godot's note of it.
+            if file.endswith((".png", ".png.import")) and os.path.relpath(os.path.join(folder, file), OUT).removesuffix(".import") not in kept:
+                os.remove(os.path.join(folder, file))
+            elif file.endswith(".png"):
                 weight[os.path.relpath(folder, OUT)] += os.path.getsize(os.path.join(folder, file))
     print("%d paintings, %.0f KB: %s" % (len(pictures), sum(weight.values()) / 1024, ", ".join("%s %.0f" % (n, w / 1024) for n, w in weight.items())))
     if sum(weight.values()) > MOST:

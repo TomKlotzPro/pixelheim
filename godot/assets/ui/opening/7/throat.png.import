@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ro0dq815nu7q"
-path="res://.godot/imported/glow_34.png-3b730da358392be5f1072e4f737d84de.ctex"
+uid="uid://cisnqhmbmtb2m"
+path="res://.godot/imported/throat.png-7fa6e357723362b0fc0e89096abfde3d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/opening/glow_34.png"
-dest_files=["res://.godot/imported/glow_34.png-3b730da358392be5f1072e4f737d84de.ctex"]
+source_file="res://assets/ui/opening/7/throat.png"
+dest_files=["res://.godot/imported/throat.png-7fa6e357723362b0fc0e89096abfde3d.ctex"]
 
 [params]
 
