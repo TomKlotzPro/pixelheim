@@ -84,7 +84,7 @@ func test_begin_is_the_one_lit_plank_and_waits_for_a_name() -> void:
 	var words := screen.begin.get_node("keyed").get_child(1) as Label
 	assert_eq(words.text, "Begin the adventure")
 	assert_eq(words.get_theme_color("font_color"), UiStyle.plank_ink(true), "its words lit")
-	# Lit as focus() lights a plank: drawn here, or GegX's chosen one (PIX-385).
+	# Lit as focus() lights a plank.
 	var lit: Button = autofree(Button.new())
 	UiStyle.focus(lit)
 	assert_eq((screen.begin.get_theme_stylebox("normal") as StyleBoxTexture).texture, (lit.get_theme_stylebox("normal") as StyleBoxTexture).texture, "its plank lit")

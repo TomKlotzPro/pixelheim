@@ -33,7 +33,7 @@ func _open() -> void:
 	card.resized.connect(func() -> void: card.position = ((Vector2(1280, 720) - card.size) / 2.0).round())
 	# A little more under the last line (PIX-543: it read as standing on the
 	# frame's foot, whose page edge is drawn inside the padding).
-	var page := UiStyle.window(UiStyle.INSET).duplicate() as StyleBoxTexture
+	var page := UiStyle.window(UiStyle.INSET)
 	page.content_margin_bottom += FOOT
 	card.add_theme_stylebox_override("panel", page)
 	add_child(card)

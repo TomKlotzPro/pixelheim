@@ -1,22 +1,27 @@
 extends GutTest
-## GegX's UI kit in UiStyle (PIX-385): each piece ui_kit.json names keeps its
-## nine slices inside its art, and the builders wear the kit's pieces, at
-## scale 1.
+## The courier's desk in UiStyle (tools/desk_art.py): each piece desk.json
+## names keeps its nine slices inside its art, the builders wear them, and
+## words read on them.
 
 func _pieces() -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string(UiStyle.KIT))["pieces"]
+	return JSON.parse_string(FileAccess.get_file_as_string(UiStyle.DESK + "desk.json"))["pieces"]
 
 
-## The art of `piece`, as the kit installs it.
 func _art(piece: String) -> Texture2D:
-	return load(UiStyle.KIT_ART + String(_pieces()[piece]["file"]))
+	return load(UiStyle.DESK + String(_pieces()[piece]["file"]))
 
 
-## Every builder that may wear the kit, by the piece it wears then.
+## Every builder, by the piece it wears.
 func _built() -> Dictionary:
 	var shown := {
-		"window": UiStyle.window(16),
-		"panel": UiStyle.window(8),
+		"card": UiStyle.box(UiStyle.CARD, UiStyle.RIM),
+		"card_read": UiStyle.box(UiStyle.CARD, UiStyle.WOOD_DARK),
+		"card_chosen": UiStyle.box(UiStyle.CARD, UiStyle.LAMP),
+		"card_empty": UiStyle.box(Color(UiStyle.CARD, 0.4), UiStyle.RIM),
+		"row": UiStyle.box(Color(UiStyle.CARD, 0.5), UiStyle.RIM),
+		"ring": UiStyle.box(Color(UiStyle.CARD, 0), UiStyle.LAMP),
+		"tooltip": UiStyle.tooltip(),
+		"bar_frame": UiStyle.bar_frame(),
 		"button": UiStyle.plank(false),
 		"button_hover": UiStyle.plank(true),
 		"button_disabled": UiStyle.plank(false, 6, true),
@@ -26,10 +31,6 @@ func _built() -> Dictionary:
 	}
 	for colourway: String in ["ready", "spent", "focus", "fine", "epic"]:
 		shown["slot_" + colourway] = UiStyle.slot(colourway)
-	# A roomy card is a window; a page is too.
-	shown["box"] = UiStyle.box(UiStyle.CARD, UiStyle.RIM, 16)
-	var page: Panel = autofree(UiStyle.page(Rect2(0, 0, 100, 100)))
-	shown["page"] = page.get_theme_stylebox("panel")
 	return shown
 
 
@@ -37,9 +38,8 @@ func test_every_piece_keeps_its_slices_inside_its_art() -> void:
 	var pieces := _pieces()
 	for name: String in pieces:
 		var piece: Dictionary = pieces[name]
-		for key: String in ["margins", "content"]:
+		for key: String in ["margins", "content", "expand"]:
 			assert_eq((piece[key] as Array).size(), 4, "%s: %s left, top, right, bottom" % [name, key])
-		assert_true(piece["axis"] in ["tile", "stretch"], "%s: tile or stretch" % name)
 	for name: String in pieces:
 		var m: Array = pieces[name]["margins"]
 		var size := _art(name).get_size()
@@ -47,30 +47,65 @@ func test_every_piece_keeps_its_slices_inside_its_art() -> void:
 		assert_lt(m[1] + m[3], size.y, "%s: its top and bottom slices leave a middle" % name)
 
 
-func test_the_builders_wear_the_kit() -> void:
+func test_the_builders_wear_the_desk() -> void:
 	var built := _built()
 	for name: String in built:
-		var piece := "window" if name in ["box", "page"] else name
-		assert_eq((built[name] as StyleBoxTexture).texture, _art(piece), "%s wears the kit's %s" % [name, piece])
-	assert_eq(UiStyle.bar_frame().texture, _art("bar_frame"))
+		assert_eq((built[name] as StyleBoxTexture).texture, _art(name), name)
 	# At scale 1: the manifest's margins as they are, not doubled.
-	var window := UiStyle.window(16)
-	assert_eq(window.texture_margin_left, float(_pieces()["window"]["margins"][0]))
-	assert_eq(window.content_margin_left, float(_pieces()["window"]["content"][0]), "the words keep off the frame")
-	assert_eq(UiStyle.window(30).content_margin_left, 30.0, "a roomier padding wins")
+	assert_eq(UiStyle.slot().texture_margin_left, float(_pieces()["slot"]["margins"][0]))
 	var button: Button = autofree(UiStyle.button("Go", func() -> void: pass))
 	for pair: Array in [["normal", "button"], ["hover", "button_hover"], ["pressed", "button_pressed"], ["disabled", "button_disabled"]]:
 		assert_eq((button.get_theme_stylebox(pair[0]) as StyleBoxTexture).texture, _art(pair[1]), pair[0])
-	assert_eq(button.get_theme_color("font_color"), UiStyle.INK, "ink on the kit's page-faced plank")
+	assert_eq(button.get_theme_color("font_color"), UiStyle.INK, "ink on the label")
 	UiStyle.focus(button)
 	assert_eq((button.get_theme_stylebox("normal") as StyleBoxTexture).texture, _art("button_chosen"), "the chosen one")
-	assert_eq(button.get_theme_color("font_color"), UiStyle.LAMP)
+	assert_eq((button.get_theme_stylebox("pressed") as StyleBoxTexture).texture, _art("button_chosen_pressed"), "a ribbon pressed too")
+	for state: String in ["font_color", "font_hover_color", "font_pressed_color"]:
+		assert_eq(button.get_theme_color(state), UiStyle.plank_ink(true), "white on the ribbon: %s" % state)
 	UiStyle.tab_button(button, false)
 	assert_eq((button.get_theme_stylebox("normal") as StyleBoxTexture).texture, _art("tab"), "a tab")
 	assert_eq((button.get_theme_stylebox("hover") as StyleBoxTexture).texture, _art("tab_selected"), "lit under the mouse")
 
 
-## The boss bar's strips stand inside the kit's frame, not over it.
+## A window is a sheet of paper cut to size, as are a page and a card with a
+## window's room; its words keep off its edge.
+func test_a_window_is_paper_cut_to_size() -> void:
+	var page: Panel = autofree(UiStyle.page(Rect2(0, 0, 100, 100)))
+	for sheet: StyleBox in [UiStyle.window(16), UiStyle.box(UiStyle.CARD, UiStyle.RIM, 16), page.get_theme_stylebox("panel")]:
+		assert_true(sheet is UiStyle.Sheet)
+		assert_eq(sheet.content_margin_left, 22.0)
+	assert_eq(UiStyle.window(8).content_margin_left, 20.0, "a small box's note")
+	assert_eq(UiStyle.window(30).content_margin_left, 30.0, "a roomier padding wins")
+	var paper := UiStyle._art("paper.png").get_size()
+	assert_true(paper.x >= 1280 and paper.y >= 720, "a sheet as large as the layout is cut, not stretched")
+
+
+func _light(tone: Color) -> float:
+	var linear := tone.srgb_to_linear()
+	return 0.2126 * linear.r + 0.7152 * linear.g + 0.0722 * linear.b + 0.05
+
+
+## Words keep 4.5 to 1 on every tone the paper is made of (a fleck isn't one),
+## and on the ribbon.
+func test_the_words_read_on_the_paper_and_the_ribbon() -> void:
+	var art := UiStyle._art("paper.png").get_image()
+	var tones := {}
+	for y in range(0, art.get_height(), 8):
+		for x in range(0, art.get_width(), 8):
+			var tone := art.get_pixel(x, y).to_html(false)
+			tones[tone] = tones.get(tone, 0) + 1
+	var counted := 0
+	for tone: String in tones:
+		if tones[tone] * 50 < art.get_width() * art.get_height() / 64:
+			continue
+		counted += 1
+		for ink: Color in [UiStyle.INK, UiStyle.FADED, UiStyle.LAMP, UiStyle.FINE, UiStyle.EPIC, UiStyle.GAIN]:
+			assert_gte(_light(Color(tone)) / _light(ink), 4.5, "%s on %s" % [ink.to_html(false), tone])
+	assert_gt(counted, 1, "the paper is stained")
+	assert_gte(_light(UiStyle.plank_ink(true)) / _light(UiStyle.LAMP), 4.5, "on the ribbon")
+
+
+## The boss bar's strips stand inside its frame, not over it.
 func test_the_boss_bar_fills_inside_its_frame() -> void:
 	var bar: Control = add_child_autofree(preload("res://scripts/boss_bar.gd").new())
 	var frame: Panel = bar.fill.get_parent()

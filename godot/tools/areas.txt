@@ -51,4 +51,5 @@ save: test/fixtures/*
 title: assets/data/changelog.json assets/*.png
 title: web/*
 screen lang: assets/fonts/*
+screen: assets/ui/*
 lang: locale/*

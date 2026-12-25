@@ -7,8 +7,8 @@ extends CanvasLayer
 ##   it is open. Holds are counted, so the world runs again only when the
 ##   last screen lets go: options over the pause menu or the title, a rank-up
 ##   over a conversation, a shop opening as a conversation closes;
-## - may dim the world behind it (`dim`), and then has the whole canvas: the
-##   HUD steps aside while it's open (PIX-346);
+## - may stand on the courier's table or dim the world behind it (`dim`), and
+##   then has the whole canvas: the HUD steps aside while it's open (PIX-346);
 ## - takes its keys one way: `_command` turns an event into what to do, the
 ##   event is marked handled, then it runs. Handled first, because an action
 ##   that reloads the scene frees the screen, and a key must never reach a
@@ -178,13 +178,16 @@ func reload_world() -> void:
 	get_tree().reload_current_scene()
 
 
-## The world behind, dimmed (fully hidden at 1.0), edge to edge whatever
-## the screen's shape.
-func dim(alpha := UiStyle.BACKDROP.a) -> ColorRect:
+## What lies behind the screen, edge to edge whatever its shape: the
+## courier's table under a page, or the world dimmed by `alpha` round a small
+## box (the pause menu).
+func dim(alpha := 1.0) -> ColorRect:
 	var backdrop := ColorRect.new()
 	backdrop.color = Color(UiStyle.BACKDROP, alpha)
 	backdrop.position = -offset
 	backdrop.size = Touch.view_size(self)
+	if alpha == 1.0:
+		UiStyle.lay_table(backdrop, offset)
 	add_child(backdrop)
 	# A card fading its own dark in from nothing (the chapter's) keeps the
 	# HUD until the world comes back.
