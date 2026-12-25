@@ -581,12 +581,17 @@ func test_whoever_he_called_stands_down_with_him() -> void:
 	guard.set_physics_process(false)
 	guard.enter(EnemyState.CHASE)
 	_brain(foe).called.append(guard)
+	_brain(foe).keeps_guard = true
+	_brain(foe)._set_guard(true)
+	await wait_seconds(0.2)
 	foe.dying = true
 	_brain(foe)._physics_process(0.0)
 	assert_false(guard.dying, "he fell: they fight on")
 	foe.stood_down = true
 	_brain(foe)._physics_process(0.0)
 	assert_eq([guard.dying, guard.stood_down, guard.hunting], [true, true, false], "he stood down: so do they")
+	await wait_seconds(0.2)
+	assert_eq([foe.guarding, foe.sprite.modulate], [false, Color.WHITE], "and he speaks in his own colours, the shield lowered")
 
 
 ## A fan's bolts land after the foe is spent: one that hurts ends the opening.

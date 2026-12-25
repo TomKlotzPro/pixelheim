@@ -97,10 +97,10 @@ func _physics_process(delta: float) -> void:
 				wolf.set_called(false)
 				if enemy.stood_down:
 					wolf.dismiss()
-	# Felled behind its guard, it doesn't fall still rimmed in it (PIX-693).
+	# Felled behind its guard, it doesn't fall still rimmed in it (PIX-693),
+	# nor stands down in its sheen.
 	if enemy.dying and keeps_guard and enemy.guarding:
-		enemy.set_guarding(false)
-		(enemy.sprite.material as ShaderMaterial).set_shader_parameter("outline", Color.TRANSPARENT)
+		_set_guard(false)
 	# Stunned, it tries no trick (PIX-186).
 	if enemy.dying or enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned():
 		return
