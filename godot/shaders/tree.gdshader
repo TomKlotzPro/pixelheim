@@ -19,9 +19,10 @@ shader_type canvas_item;
 
 // A picture this many rows high or more is a tree: the lowest TRUNK of it
 // stands still. Its top moves a pixel for every REACH rows, at a lean of 1.
-// Many pieces drawn by one node, flat on the ground (Woods.strewn): each
-// leans by where its own picture lies.
+// Many pieces drawn by one node, flat on the ground (`strewn`): each leans
+// by where its own picture lies. A rock, a log, a mushroom is `still`.
 uniform bool strewn = false;
+uniform bool still = false;
 const float TREE = 30.0;
 const float TRUNK = 0.33;
 const float REACH = 34.0;
@@ -45,7 +46,7 @@ void fragment() {
 	vec2 corner = round(REGION_RECT.xy / TEXTURE_PIXEL_SIZE);
 	vec2 size = round(REGION_RECT.zw / TEXTURE_PIXEL_SIZE);
 	vec2 at = floor(UV / TEXTURE_PIXEL_SIZE) - corner;
-	float leans = lean;
+	float leans = still ? 0.0 : lean;
 	if (strewn) {
 		vec2 lies = round(canvas_pos - at - 0.5);
 		leans = wind_lean(lies, lies.x * 0.37 + lies.y * 0.11);

@@ -37,7 +37,7 @@ func test_every_rim_tree_stands_in_its_row_in_the_order_stood() -> void:
 		assert_not_null(view.rim_rows, "%s: its rims' woods" % id)
 		var stood := view.stood()
 		var rims := stood.filter(func(node: Node) -> bool: return node.has_meta("rim"))
-		assert_gt(rims.size(), 400, "%s: its rims' trees (%d)" % [id, rims.size()])
+		assert_gt(rims.size(), 150, "%s: its rims' trees (%d)" % [id, rims.size()])
 		assert_true(view.actors.get_children().all(func(node: Node) -> bool: return not node.has_meta("rim")), "%s: none among the actors on its own" % id)
 		assert_true(rims.all(func(node: Node) -> bool: return node.get_parent().get_parent() == view.rim_rows), "%s: each in a row" % id)
 		var keys: Array = view.rim_rows._rows.keys()
@@ -52,12 +52,10 @@ func test_every_rim_tree_stands_in_its_row_in_the_order_stood() -> void:
 	# What NightShadowsLayer._foot lays a rim's tree no foot for, whatever
 	# the lights: on rock, past the map; on open ground it may.
 	var view := _draw("frostgate")
-	var tree := Vector2(16, 32)
 	var foot := func(cell: Vector2i) -> Vector2: return Vector2(cell * MapView.TILE) + Woods.FOOT
-	assert_true(NightShadowsLayer.footless(view, foot.call(Vector2i(0, 47)), tree, true), "on the rim's rock")
-	assert_true(NightShadowsLayer.footless(view, foot.call(Vector2i(-3, 20)), tree, true), "past the map's edge")
-	assert_false(NightShadowsLayer.footless(view, foot.call(view.data.spawn), tree, true), "on open ground")
-	assert_true(NightShadowsLayer.footless(view, foot.call(view.data.spawn), Vector2(16, 16), false), "too low to cast")
+	assert_true(NightShadowsLayer.footless(view, foot.call(Vector2i(0, 47))), "on the rim's rock")
+	assert_true(NightShadowsLayer.footless(view, foot.call(Vector2i(-3, 20))), "past the map's edge")
+	assert_false(NightShadowsLayer.footless(view, foot.call(view.data.spawn)), "on open ground")
 
 
 ## A row is shown where its trees' pictures (and the wind's lean) reach the

@@ -379,7 +379,7 @@ static func tileset() -> TileSet:
 
 
 ## Every tile a house may be built of, in each roof colour, the flowers
-## (PunyProps.FLOWERS), Pixelheim's rampart and gatehouse (Rampart) and the
+## Pixelheim's rampart and gatehouse (Rampart) and the
 ## streets' paving (Streets), the open ground's patches of green and snow
 ## (OpenGround, PIX-305), the settlements' own walls (Hamlet, PIX-313) and
 ## the ivy up the town's (Yards, PIX-525).
@@ -396,7 +396,7 @@ static func pieces() -> Array[int]:
 			var tinted := _tint(tile, rows * COLUMNS)
 			if tinted not in out:
 				out.append(tinted)
-	var more: Array = PunyProps.FLOWERS + Rampart.WALL.values() + [Rampart.GATE, Rampart.ROOF_BURNT] + Rampart.TOWER + Rampart.ROOF \
+	var more: Array = Rampart.WALL.values() + [Rampart.GATE, Rampart.ROOF_BURNT] + Rampart.TOWER + Rampart.ROOF \
 		+ Streets.pieces() + OpenGround.pieces() + Hamlet.pieces() + Yards.IVY_RAGGED.values() + Yards.IVY_FULL.values()
 	for tile: int in more:
 		if tile not in out:

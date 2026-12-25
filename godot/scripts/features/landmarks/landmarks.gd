@@ -308,7 +308,7 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("decor_landmark_beds", func() -> void:
 		var beds := Blooms.new()
 		beds.laid = laid["blooms"]
-		beds.material = Woods.strewn()
+		beds.material = Woods.material("strewn")
 		beds.add_to_group("decor")
 		view.under.add_child(beds)
 		for cell: Vector2i in laid["blocks"]:

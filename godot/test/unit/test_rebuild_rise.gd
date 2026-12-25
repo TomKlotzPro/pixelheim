@@ -86,7 +86,7 @@ func _props(plan: Dictionary) -> Dictionary:
 	for prop: Dictionary in plan["props"]:
 		out[prop["cell"]] = "%s %s" % [prop["kind"], prop["tiles"]]
 	for cell: Vector2i in plan["flat"]:
-		out[cell] = "flowers %d" % plan["flat"][cell]
+		out[cell] = plan["flat"][cell]
 	return out
 
 

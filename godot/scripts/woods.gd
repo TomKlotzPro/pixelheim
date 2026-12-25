@@ -135,26 +135,21 @@ const SHAFT_APART := 10
 const SHAFT_ENERGY := 0.38
 const SHAFT_REACH := 60.0
 
-static var _material: ShaderMaterial
-static var _strewn: ShaderMaterial
+static var _materials := {}
 
 
 ## What every piece of the family is drawn with: the wind, the hero seen
-## through it, the night's rim (shaders/tree.gdshader).
-static func material() -> ShaderMaterial:
-	if _material == null:
-		_material = ShaderMaterial.new()
-		_material.shader = preload("res://shaders/tree.gdshader")
-	return _material
-
-
-## The same for many pieces drawn by one node (a tile layer, a bed of
-## flowers), each still on its own beat.
-static func strewn() -> ShaderMaterial:
-	if _strewn == null:
-		_strewn = material().duplicate()
-		_strewn.set_shader_parameter("strewn", true)
-	return _strewn
+## through it, the night's rim (shaders/tree.gdshader). `kind`: "still" for
+## what the wind leaves alone, "strewn" for many pieces drawn by one node (a
+## tile layer, a bed of flowers), each on its own beat.
+static func material(kind := "") -> ShaderMaterial:
+	if not _materials.has(kind):
+		var out := ShaderMaterial.new()
+		out.shader = preload("res://shaders/tree.gdshader")
+		if kind != "":
+			out.set_shader_parameter(kind, true)
+		_materials[kind] = out
+	return _materials[kind]
 
 
 ## The woods of `region`'s forests, and of a ridge's rock, `snowy` or not.
@@ -178,10 +173,10 @@ static func burnt(piece: String) -> String:
 	return "rock_burnt_%d" % (1 + piece.length() % 2)
 
 
-## `piece` standing with its foot at its origin, in the wind.
+## `piece` standing with its foot at its origin, in the wind if it bends.
 static func sprite(piece: String) -> Sprite2D:
 	var out := WorldArt.sprite(FAMILY, piece)
-	out.material = material()
+	out.material = material("" if WorldArt.about(FAMILY, piece).has("sway") else "still")
 	return out
 
 

@@ -78,6 +78,20 @@ const CASK := 2123
 const ANVIL := 2124
 const GRINDSTONE := 2127
 const TREES := [16, 1338, 1342]
+## What each of them that grows stands as, in our own hand's pictures
+## (Woods): in the ground, and in a planter, where nothing wide would hold.
+const GROWN := {
+	TREES[0]: ["apple_fruit", "sapling_1"],
+	TREES[1]: ["apple_fruit", "sapling_1"],
+	TREES[2]: ["apple_fruit", "sapling_1"],
+	ROSES: ["bush_berry", "flower_red_1"],
+	LAVENDER: ["bush_1", "flower_lilac_1"],
+	MARIGOLDS: ["bush_3", "flower_yellow_1"],
+	BERRIES: ["bush_berry", "flower_red_2"],
+	BUSH: ["bush_3", "flower_white_1"],
+	BLUEBELLS: ["bush_1", "flower_blue_1"],
+	BOX_BUSH: ["bush_2", "flower_white_2"],
+}
 
 ## The houses' doors: a piece by one stands once its house does.
 const MAREN := Vector2i(21, 10)
@@ -313,11 +327,11 @@ const WISHES := [
 const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 
 
-## Whether the pack's `tile` is a young tree or a bush in flower, here, in
-## the farmland's orchard or on the Ash's healed ground: what casts a
-## shadow as a tree does (PIX-449).
+## Whether the pack's `tile` is a young tree or a bush in flower, here or in
+## the farmland's orchard (GROWN): what casts a shadow as a tree does
+## (PIX-449).
 static func grows(tile: int) -> bool:
-	return tile in TREES or tile in [ROSES, LAVENDER, MARIGOLDS, BERRIES, BUSH, BLUEBELLS, BOX_BUSH]
+	return GROWN.has(tile)
 
 
 ## The town's dressing at `age` (GameState.town_tier) on `map`, its houses

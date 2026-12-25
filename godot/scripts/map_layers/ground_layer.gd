@@ -7,13 +7,6 @@ extends MapLayer
 ## pieces standing on it; MapView's `ground_*` units on a map that is
 ## neither a dungeon nor a room (PIX-359).
 
-## How far the wind leans what grows, in pixels at its top (PIX-223): a
-## tree or a sheaf, a flower, a forest's crowns (all of a piece, so less).
-const TREE_SWAY := 1.3
-const FLOWER_SWAY := 0.7
-const CANOPY_SWAY := 0.4
-
-
 ## The open air's ground in the ground's slot: neither a dungeon's nor a
 ## room's.
 func build(view: MapView, slices: Slicer) -> void:
@@ -232,7 +225,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.detail_layer.light_mask |= Lights.FLOOR
 	root.add_child(view.detail_layer)
 	view.growing_layer = MapView.tile_layer_of(GroundDetail.growing())
-	view.growing_layer.material = Woods.strewn()
+	view.growing_layer.material = Woods.material("strewn")
 	view.growing_layer.light_mask |= Lights.FLOOR
 	# The Ash's cinders on a layer of their own, glowing (PIX-308).
 	view.ember_layer = MapView.tile_layer_of(GroundDetail.tileset())
@@ -256,16 +249,11 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.rim_layer.material = rims
 	view.rim_layer.light_mask |= Lights.FLOOR
 	root.add_child(view.rim_layer)
-	view.decor_sway = _swaying(view, TREE_SWAY, true)
 	view.decor_still = _toning(view)
 	view.decor_still.set_shader_parameter("relief_form", Relief.DOMED)
 	view.decor_still.set_shader_parameter("relief_tiles", false)
-	view.woods_sway = _swaying(view, TREE_SWAY, true)
-	view.woods_sway.set_shader_parameter("strength", 0.0)
-	view.flowers_sway = _swaying(view, FLOWER_SWAY, false)
-	view.flowers_sway.set_shader_parameter("strength", 0.0)
 	view.canopy = _toning(view)
-	view.canopy.set_shader_parameter("canopy", CANOPY_SWAY)
+	view.canopy.set_shader_parameter("canopy", true)
 	view.canopy.set_shader_parameter("relief_form", Relief.DOMED)
 	view.crown_layer = MapView.tile_layer_of(PunyTerrain.tileset())
 	view.crown_layer.position = view.ground_layer.position
@@ -299,12 +287,6 @@ static func _ground_layers(view: MapView) -> Node2D:
 				stone.modulate = Rampart.SCORCHED
 			root.add_child(stone)
 			view._rampart_layers.append(stone)
-	# Shade's flowers, flat on the ground (the hero walks through them).
-	if not view.outdoor_props["flat"].is_empty():
-		var flowers := MapView.tile_layer_of(PunyTown.tileset())
-		flowers.material = view.flowers_sway
-		root.add_child(flowers)
-		view.layers["flowers"] = flowers
 	# The houses, their roofs taking the sun and the moon (PIX-523,
 	# shaders/roof_light.gdshader) or under the snow where a settlement's lie
 	# under it (PIX-313: the Frostgate's, shaders/snowed_roof.gdshader), then
@@ -457,9 +439,9 @@ static func _ground_pieces(view: MapView) -> void:
 		if way["rock"] and not view.gate_hides.has(way["at"]):
 			var barred: bool = Ways.barred(way["to"], GameState.progression, GameState.settlement)
 			PunyTerrain.place(view._objects_layer, way["at"], Ways.ROCK_GATE_BARRED if barred else Ways.ROCK_GATE)
-	if view.layers.has("flowers"):
-		for cell: Vector2i in view.outdoor_props["flat"]:
-			PunyTown.place(view.layers["flowers"], cell, view.outdoor_props["flat"][cell])
+	# The town's beds of flowers, flat on the ground.
+	for cell: Vector2i in view.outdoor_props["flat"]:
+		GroundDetail.place(view.growing_layer, cell, GroundDetail.coords(view.outdoor_props["flat"][cell], (cell.x + cell.y * 2) % GroundDetail.VARIANTS.size()))
 	var hall := CampsLayer.hall(view) if view.layers.has("ashen") else Rect2i()
 	for part: String in ["pieces", "decor"]:
 		if view.layers.has(part):
@@ -475,19 +457,6 @@ static func _ground_pieces(view: MapView) -> void:
 		for layer: Node in view.ground.get_children():
 			if layer is TileMapLayer and layer not in [view.ground_layer, view.rim_layer, view.crown_layer]:
 				(layer as TileMapLayer).update_internals()
-
-
-## The ground's toning, leaning in the wind `sway` pixels at the top: each
-## sprite on its own beat (`alone`: a tree, domed in Light relief, PIX-529),
-## or a layer's tiles together.
-static func _swaying(view: MapView, sway: float, alone: bool) -> ShaderMaterial:
-	var material := _toning(view)
-	material.set_shader_parameter("sway", sway)
-	material.set_shader_parameter("sway_alone", alone)
-	if alone:
-		material.set_shader_parameter("relief_form", Relief.DOMED)
-		material.set_shader_parameter("relief_tiles", false)
-	return material
 
 
 ## A material toned as the ground is, kept in step with its masks.

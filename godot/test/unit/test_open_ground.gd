@@ -95,7 +95,7 @@ func test_small_things_grow_by_region_where_no_decor_does() -> void:
 		var open := 0
 		for cell: Vector2i in grid:
 			var kind := Scatter.detail(grid, cell)
-			if Scatter.choice(grid, cell) >= 0:
+			if Scatter.choice(grid, cell) != "":
 				assert_eq(kind, "", "nothing small under %s's decor at %s" % [tile, cell])
 				continue
 			open += 1
@@ -133,7 +133,7 @@ func test_marram_grows_where_the_sand_meets_the_grass() -> void:
 	assert_between(edge, 22, 38, "most of the edge's cells, not every one")
 	var grassy := 0
 	for y in 40:
-		if Scatter.choice(grid, Vector2i(19, y)) < 0 and Scatter.detail(grid, Vector2i(19, y)) != "":
+		if Scatter.choice(grid, Vector2i(19, y)) == "" and Scatter.detail(grid, Vector2i(19, y)) != "":
 			grassy += 1
 			assert_gte(GroundDetail.spot(Scatter.detail_variant(grid, Vector2i(19, y))).x, 8, "the grass's own out over the sand east of it")
 	assert_gt(grassy, 20, "and on the grass's side of the line")
@@ -163,7 +163,7 @@ func test_the_mires_grass_grows_the_mires_small_things() -> void:
 func test_every_small_thing_is_drawn_whole_in_its_cell() -> void:
 	for tile: String in Scatter.DETAIL:
 		for kind: String in Scatter.DETAIL[tile][1]:
-			assert_has(GroundDetail.DRAWINGS, kind, "%s's %s is drawn" % [tile, kind])
+			assert_has(GroundDetail.kinds(), kind, "%s's %s is drawn" % [tile, kind])
 	var seen := {}
 	for kind: String in GroundDetail.DRAWINGS:
 		var drawing: Array = GroundDetail.DRAWINGS[kind]
@@ -301,11 +301,15 @@ func test_a_drawn_map_lays_its_small_things_where_nothing_stands() -> void:
 		var view := MapView.new(data, standing)
 		view.plan(data.spawn)
 		view.build(root)
-		var laid := view.detail_layer.get_used_cells()
-		assert_gt(laid.size(), 40, "%s grows small things" % map_id)
-		for cell: Vector2i in laid:
-			assert_false(view.bare.has(cell), "%s: nothing small where something stands at %s" % [map_id, cell])
-			assert_eq(view.detail_layer.get_cell_atlas_coords(cell), view.kept.details[cell], "%s: as Scatter picked" % map_id)
+		var grown := 0
+		for layer: TileMapLayer in [view.detail_layer, view.growing_layer]:
+			for cell: Vector2i in layer.get_used_cells():
+				if view.outdoor_props["flat"].has(cell):
+					continue
+				grown += 1
+				assert_false(view.bare.has(cell), "%s: nothing small where something stands at %s" % [map_id, cell])
+				assert_eq(layer.get_cell_atlas_coords(cell), view.kept.details[cell], "%s: as Scatter picked" % map_id)
+		assert_gt(grown, 40, "%s grows small things" % map_id)
 		assert_eq(view.patch_layer != null, not view.kept.patches.is_empty(), "%s: the Medieval Age's patches" % map_id)
 		if map_id == "town":
 			assert_null(view.patch_layer, "none in Pixelheim's yards and gardens")

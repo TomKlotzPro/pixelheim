@@ -16,6 +16,7 @@ const GROWS := {
 	"flowers_yellow": ["flower_yellow_1", "flower_yellow_2"],
 	"flowers_red": ["flower_red_1", "flower_red_2"],
 	"flowers_blue": ["flower_blue_1", "flower_blue_2"],
+	"flowers_lilac": ["flower_lilac_1", "flower_lilac_2"],
 	"reeds": ["reed_1", "reed_2", "reed_4", "reed_3"],
 	"sedge": ["grass_tall_1", "grass_tall_2", "grass_tall_3"],
 	"sapling": ["sapling_1", "sapling_2"],
@@ -24,8 +25,8 @@ const GROWS := {
 ## lies in it from CELL_IN on); and where a picture's foot stands from its
 ## variant's spot.
 const SPREAD := Vector2i(32, 56)
-const CELL_IN := Vector2i(8, 20)
-const STANDS := Vector2i(3, 8)
+const CELL_IN := Vector2i(8, 34)
+const STANDS := Vector2i(3, 5)
 
 ## Each kind's drawing, a pixel a letter ("." clear). A tile holds one, at
 ## one of VARIANTS' spots, mirrored for the odd ones, so no two neighbours
@@ -203,6 +204,7 @@ static func growing() -> TileSet:
 		for kind: String in GROWS:
 			for variant in spots():
 				source.create_tile(coords(kind, variant))
+				source.get_tile_data(coords(kind, variant), 0).texture_origin = CELL_IN + Vector2i.ONE * TILE / 2 - SPREAD / 2
 	return _growing
 
 

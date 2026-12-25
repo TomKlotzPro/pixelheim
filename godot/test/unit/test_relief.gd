@@ -171,9 +171,9 @@ func test_a_drawn_town_leaves_no_plain_piece_flat() -> void:
 				flat.append(item.get_path())
 	assert_eq(flat, [], "every plain piece dressed")
 	assert_gt(Relief.worn(view.under) + Relief.worn(view.stand), 0)
-	for plain: Material in [view.ground_layer.material, view.ground_tint, view.flowers_sway]:
+	for plain: Material in [view.ground_layer.material, view.ground_tint]:
 		assert_true((plain as ShaderMaterial).get_shader_parameter("relief_form") in [null, Relief.PLAIN], "the ground plain")
-	for stands: ShaderMaterial in [view.decor_sway, view.woods_sway, view.decor_still]:
+	for stands: ShaderMaterial in [view.decor_still]:
 		assert_eq(stands.get_shader_parameter("relief_form"), Relief.DOMED, "the decor and trees domed")
 		assert_eq(stands.get_shader_parameter("relief_tiles"), false, "as sprites")
 	assert_eq(view.canopy.get_shader_parameter("relief_form"), Relief.DOMED, "the forest's crowns domed")

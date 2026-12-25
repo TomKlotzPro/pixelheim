@@ -430,7 +430,7 @@ func test_water_is_drawn_between_its_banks() -> void:
 func test_a_banks_reeds_stand_in_the_water() -> void:
 	var shader := _shader()
 	var clear := int(_shader_number(shader, "BANK_IN") + 2.0 * _shader_number(shader, "BANK_WANDER")) - 1
-	var sheet := (GroundDetail.tileset().get_source(0) as TileSetAtlasSource).texture.get_image()
+	var sheet := (GroundDetail.growing().get_source(0) as TileSetAtlasSource).texture.get_image()
 	var last := GroundDetail.TILE - 1
 	var seen := {}
 	for sides in range(1, 16):
@@ -445,26 +445,19 @@ func test_a_banks_reeds_stand_in_the_water() -> void:
 			var variant := GroundDetail.bank_variant(west, east, north, south, pick)
 			assert_gte(variant, GroundDetail.VARIANTS.size(), "a bank's own spot")
 			seen[variant] = true
-			var tile := GroundDetail.coords("reeds", variant) * GroundDetail.TILE
-			# The inked pixels' first and last, across and down.
-			var low := Vector2i(GroundDetail.TILE, GroundDetail.TILE)
-			var high := Vector2i(-1, -1)
-			for y in GroundDetail.TILE:
-				for x in GroundDetail.TILE:
-					if sheet.get_pixel(tile.x + x, tile.y + y).a > 0.0:
-						low = low.min(Vector2i(x, y))
-						high = high.max(Vector2i(x, y))
+			var drawn := sheet.get_region(Rect2i(GroundDetail.coords("reeds", variant) * GroundDetail.SPREAD, GroundDetail.SPREAD)).get_used_rect()
 			var where := "%s for land %s" % [GroundDetail.spot(variant), sides]
-			assert_eq(high - low, Vector2i(5, 5), "the reeds are drawn whole at %s" % where)
-			if west:
-				assert_gte(low.x, clear, "off the west bank: %s" % where)
-			if east:
-				assert_gte(last - high.x, clear, "off the east bank: %s" % where)
+			assert_true(Rect2i(Vector2i.ONE, GroundDetail.SPREAD - Vector2i.ONE * 2).encloses(drawn), "the reeds are drawn whole at %s (%s)" % [where, drawn])
 			# A reed rises over the bank behind it: its foot stands clear.
+			var foot := GroundDetail.spot(variant) + GroundDetail.STANDS
+			if west:
+				assert_gte(foot.x, clear, "off the west bank: %s" % where)
+			if east:
+				assert_gte(last - foot.x, clear, "off the east bank: %s" % where)
 			if north:
-				assert_gte(high.y, clear, "its foot off the north bank: %s" % where)
+				assert_gte(foot.y, clear, "off the north bank: %s" % where)
 			if south:
-				assert_gte(last - high.y, clear, "its foot off the south bank: %s" % where)
+				assert_gte(last - foot.y, clear, "off the south bank: %s" % where)
 	assert_gt(seen.size(), 8, "and not one spot for all")
 	# Scatter asks for them by the land round the cell, the same every time.
 	var grid := _river(40, 2)

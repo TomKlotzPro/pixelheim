@@ -74,7 +74,7 @@ func test_patches_grow_only_on_their_regions_open_ground() -> void:
 				assert_false(raw.tile_at(cell) in ROADS, "%s is off the road" % where)
 				# Open once everything stands: no prop, camp or bush on it.
 				assert_true(map.is_walkable(cell) or cell in stands, "%s is open ground" % where)
-				assert_eq(Scatter.choice(map.grid, cell), -1, "%s is bare, so the patch shows" % where)
+				assert_eq(Scatter.choice(map.grid, cell), "", "%s is bare, so the patch shows" % where)
 				assert_false(map.portals.has(cell), where)
 				assert_false(view.camps.has(cell), where)
 				assert_false(_in_a_village(raw, cell, villagers), "%s is out of the villages" % where)

@@ -142,7 +142,7 @@ static func _foot(node: Node, lights: PackedVector2Array, flames: Array, solid :
 		# What grows, its foot its origin (MapView.add_wood).
 		var trunk: Vector2 = node.get_meta("trunk")
 		box = Rect2(Vector2(-trunk.x / 2.0, -trunk.y), trunk)
-	elif node is Sprite2D and (node as Sprite2D).material == Woods.material():
+	elif node is Sprite2D and (node as Sprite2D).material in [Woods.material(), Woods.material("still")]:
 		return false
 	elif node is Sprite2D and (node as Sprite2D).texture != null:
 		box = _picture_foot((node as Sprite2D).get_rect(), node.get_meta("tall", false))

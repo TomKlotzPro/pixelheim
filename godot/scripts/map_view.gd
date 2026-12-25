@@ -122,14 +122,8 @@ var beside_casters := {}
 var rim_rows: RimWoods
 var ground: Node2D
 var ground_tint: ShaderMaterial
-## The same toning for what the wind moves (PIX-223): each tree and wheat
-## sheaf leaning on its own beat (decor_sway), the forest's crowns as one
-## sheet (canopy), the town's flowers (flowers_sway).
-var decor_sway: ShaderMaterial
-## The same, but in their own colours: the Medieval Age's trees (PIX-309).
-var woods_sway: ShaderMaterial
+## The same for the dark under the ridges' woods (crown_layer).
 var canopy: ShaderMaterial
-var flowers_sway: ShaderMaterial
 ## The same for the field decor that stands still (a rock, a stump), domed
 ## in Light relief (PIX-529) where the ground stays plain.
 var decor_still: ShaderMaterial
@@ -972,7 +966,7 @@ func _add_field_decor(cell: Vector2i) -> void:
 	if bare.has(cell) or worked.has(cell) or clearing.has(cell):
 		return
 	if data.grid[cell] == Woods.FOREST:
-		var piece := _grown(cell, Woods.of_region(data.regions.get(cell, "")))
+		var piece := _grown(cell, Woods.SNOWY if _snowy(cell) else Woods.of_region(data.regions.get(cell, "")))
 		if piece != "":
 			woods[cell] = piece
 			add_wood(piece, Vector2(cell * TILE) + Woods.foot(_plane(cell)))
