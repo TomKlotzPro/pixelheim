@@ -85,6 +85,9 @@ func _ready() -> void:
 	size = _sheet.size * PX
 	# Its foot is the layout's, where the words stand; the rest shows above.
 	position = Vector2(floorf((Touch.DESIGN.x - size.x + 1.0) / 2.0), Touch.DESIGN.y - size.y)
+	# A viewport turns it on again for what is in it, whatever its parents say: a
+	# piece stands where `pose` puts it from its first frame, on whole pixels.
+	_sheet.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_sheet.disable_3d = true
 	_sheet.gui_disable_input = true
 	_sheet.render_target_update_mode = SubViewport.UPDATE_WHEN_PARENT_VISIBLE

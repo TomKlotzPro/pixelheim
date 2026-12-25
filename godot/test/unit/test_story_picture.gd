@@ -58,6 +58,14 @@ func test_no_screen_sees_past_a_layers_edge() -> void:
 	assert_eq(StoryPicture.corner(Vector2(40, 3), 1.0, StoryPicture.SEEN), Vector2(40, 3), "the nearest layer goes with it")
 
 
+func test_no_piece_is_seen_on_its_way_to_its_place() -> void:
+	var painting := StoryPicture.new()
+	painting.number = "6b"
+	add_child_autofree(painting)
+	for slide: Array in painting._slides:
+		assert_false((slide[0] as Node).is_physics_interpolated(), "the eye's lids stood ajar on its first frame")
+
+
 func test_with_reduce_motion_a_painting_stands_still_and_what_happens_is_a_cut() -> void:
 	for name: String in StoryPicture.doc():
 		var painting := StoryPicture.new()
