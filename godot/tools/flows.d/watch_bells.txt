@@ -1,0 +1,25 @@
+# The Greyhold cellars' watch bells (features/watch_bells): their flows, as in
+# tools/flows.txt.
+# By the stair landing, alone and safe: the guard posted in the way out leaves
+# it for the bell, facing it, and the hero walks past; let be, it goes back.
+bell-calls | --map cellars --at 7,24 --walk r --keys e --wait 3 | map=cellars watch=5 rung 1 fell in 1 now 1 roll 0/3 barred | dungeon
+bell-past | --map cellars --at 8,25 --walk u --keys e --then-walk l,l,l,l,l,d,d,r,r,r,r,r,r,r,r | map=cellars cell=\(1[2-5], 2[67]\) watch=5 rung 1 fell in 1 now 1 .* | dungeon
+bell-back | --map cellars --at 7,24 --walk r --keys e --wait 13 | map=cellars watch=5 rung 1 fell in 1 now 0 .* | dungeon
+bell-humming | --map cellars --at 7,24 --walk r --keys e,e --wait 1 | map=cellars watch=5 rung 1 fell in 1 .* | dungeon
+# A blow rings it as E does, and so does an arrow from across the room.
+bell-struck | --map cellars --at 7,24 --walk r --keys j --wait 1 | map=cellars watch=5 rung 1 fell in 1 .* | dungeon combat
+bell-shot | --role ranger --map cellars --at 5,24 --walk r --keys j --wait 1 | map=cellars watch=5 rung 1 fell in 1 .* | dungeon combat
+# In a fight: a guard the bell reaches freezes, then fights on; a ghost was
+# never on the rolls.
+bell-freezes | --map cellars fight --foe hollow_guard --at 6,24 --foe-at 4,24 --foe-left 1 ringing --wait 1 | watch=5 rung 1 fell in 2 now 2 .* | dungeon combat
+bell-fights-on | --map cellars fight --foe hollow_guard --at 6,24 --foe-at 4,24 --foe-left 1 ringing --wait 4 | watch=5 rung 1 fell in 2 now 1 .* | dungeon combat
+bell-ghost | --map cellars fight --foe ghost --at 7,24 --walk r --foe-at 9,25 --keys e --wait 1 | watch=5 rung 1 fell in 1 now 1 .* | dungeon combat
+# The roll call in the roster's order: the bars go up, and the hero walks in to
+# the chest; out of turn, they stay down, and stop them.
+bell-roll | --map cellars --at 6,9 --ring 2,13,11,13,3,4 --walk u,u,u | map=cellars cell=\(6, [5-7]\) watch=5 rung 3 .* roll 3/3 open | dungeon
+bell-roll-wrong | --map cellars --at 6,9 --ring 2,13,3,4 --walk u,u,u | map=cellars cell=\(6, 9\) watch=5 rung 2 .* roll 0/3 barred | dungeon
+bell-roll-again | --map cellars --at 6,9 --ring 3,4,2,13,11,13,3,4 --walk u,u,u | map=cellars cell=\(6, [5-7]\) watch=5 rung 4 .* roll 3/3 open | dungeon
+# One in the crypt too, in the hollow guards' room.
+bell-crypt | --map cellars_crypt --at 46,15 --walk u --keys e --wait 1 | map=cellars_crypt watch=1 rung 1 fell in [12] .* | dungeon
+# A spell that reaches it rings it as well.
+bell-spell | --map cellars --role mage --at 7,24 cast --wait 0.6 | map=cellars watch=5 rung 1 fell in 1 .* | dungeon combat

@@ -49,6 +49,8 @@ const INKS := {
 	# The sea breaking (PIX-532): his white water (overworld tiles 598-601,
 	# his falls) and his sea foam (his sand shore's ring, 282-286).
 	"A": Color("9dfffe"), "J": Color("9feadd"),
+	# Rolf's nightcap: the purples of the hood it is worn as.
+	"P": Color("8c4a86"), "O": Color("b671ab"), "V": Color("65325f"),
 }
 ## A glint's beats over the Vault's gold once its door stands open: most
 ## beats dark, then a star that opens and closes.
@@ -797,6 +799,26 @@ const PIECES := {
 		"..oooooooooooo..",
 		"................",
 		"................",
+	],
+	## Rolf's nightcap in the pack, its bobble hanging (no icon of Shade's is
+	## one). ItemIcons' "drawn@nightcap". 16x16.
+	"nightcap": [
+		"................",
+		".....ooooo......",
+		"...ooPPPPPoo....",
+		"..oPOOPPPPPPo...",
+		"..oPOPPPPPPVPo..",
+		".oPOOPPPPPVooPo.",
+		".oPOPPPPPPVo.oPo",
+		".oPPPPPPPVVo.oPo",
+		"oPPPPPPPPVVo.oVo",
+		"oPPPPPPPVVVo.oVo",
+		"ooooooooooooooo.",
+		"oyyBBBBBBBbooyBo",
+		"oyBBBBBBBBboyBBo",
+		"oBBBBBBBBBboBBbo",
+		".oooooooooo.obbo",
+		".............oo.",
 	],
 	## Pixelheim's post box on the square (PIX-320): a slate-roofed box on a
 	## post, its slot under the eave and an envelope's back on its front.

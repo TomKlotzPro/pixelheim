@@ -14,10 +14,10 @@ Then the looks: every helm and body the hero can wear gets a colourway of
 its own, none the same as another piece's and none the same as a hero's own
 sheet, so whatever goes on shows. Each is the colour of its item's icon
 (PIX-335: test_worn_colours holds the hues together).
-- Archer-Leather: the green archer in leather browns (Leather Cap, Leather Armor).
+- Archer-Leather: the green archer in leather browns (Leather Cap, Leather Armour).
 - Archer-Oilskin: Saltmere's navy oilcloth (the Oilskin hood and coat).
 - Archer-Greymaw: a wolf-grey hood (Greymaw's Hood).
-- Archer-Traveler: a road-dust amber travelling cloak (Traveler's Cloak).
+- Archer-Traveler: a road-dust amber travelling cloak (Traveller's Cloak).
 - Archer-Shadow: charcoal and violet (Shadow Cloak).
 - Warrior-Wyrm: the horned warrior's helm in green dragon scale, horns gilded (Wyrm Visor).
 - Warrior-Blackiron: soot-black iron, ember-hot trim (the Blackiron helm and plate).
@@ -25,9 +25,9 @@ sheet, so whatever goes on shows. Each is the colour of its item's icon
 - Warrior-Scaled: green dragon scale, copper trim (Scaled Mail).
 - Mage-Frost: ice white and pale blue (the Frostweave hood and robe).
 - Mage-Midnight: a midnight-blue robe (Mage Robe).
-- Soldier-Iron: plain steel (Iron Armor).
+- Soldier-Iron: plain steel (Iron Armour).
 - Guard-Iron: the soldier's helm with a leather plume (Iron Helm).
-- Guard-Runic: violet runes on steel (Runic Armor).
+- Guard-Runic: violet runes on steel (Runic Armour).
 - Guard-Warden: Greyhold slate (the Warden's helm and hauberk).
 - Guard-Knight: bright steel and crimson (Knight's Mail, PIX-294).
 - Archer-Ranger: wet-wood greens and browns (Ranger's Jerkin, PIX-294).

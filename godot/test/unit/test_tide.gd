@@ -31,7 +31,7 @@ func test_the_sea_rises_stands_falls_and_comes_round() -> void:
 
 func test_the_boss_floor_and_other_dungeons_have_none() -> void:
 	assert_eq(Tide.mask(MapData.load_by_id("seacave_grotto")), null)
-	assert_eq(Depths.idea("cellars"), {})
+	assert_eq(Depths.idea("vault"), {})
 	assert_eq(Depths.idea("town"), {})
 
 
