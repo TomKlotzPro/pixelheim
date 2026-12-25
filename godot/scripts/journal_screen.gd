@@ -91,6 +91,9 @@ var reader: ScrollContainer
 ## opened out or first in view.
 var from := 0
 var pages: Array[Control] = []
+## Maren, who wrote all five letters, looking over the page's edge on theirs:
+## beside the words she cost the longest French one a row, and the page a bar.
+var writer: TextureRect
 ## The courier's book (PIX-321): its pages shown (places, Post.pages), the
 ## one open, and the index's rows.
 var places: Array[String] = []
@@ -112,6 +115,9 @@ func _open() -> void:
 	tabs_row.custom_minimum_size.y = 36
 	tabs_row.add_theme_constant_override("separation", 4)
 	add_child(tabs_row)
+	writer = Faces.shown("maren")
+	writer.position = Vector2(AT.x + SIZE.x - UiStyle.INSET - writer.custom_minimum_size.x, 4)
+	add_child(writer)
 	content = VBoxContainer.new()
 	content.position = AT
 	content.custom_minimum_size = SIZE
@@ -182,6 +188,7 @@ func _show() -> void:
 		chip.gui_input.connect(_on_tab_input.bind(id))
 		tabs_row.add_child(chip)
 	Layout.clear(content)
+	writer.hide()
 	rows.clear()
 	cards.clear()
 	pages.clear()
@@ -623,6 +630,7 @@ func _letters() -> void:
 		var empty := Text.t("Only the Chancellor's letter so far, and it isn't yours to read.") if GameState.pack.items.has("chancellors_letter") else Text.t("Nothing in your satchel yet but the dust of the road.")
 		list.add_child(Layout.wrapped(UiStyle.label(empty, 16, UiStyle.FADED), TEXT_WIDTH - BAR))
 	else:
+		writer.show()
 		var delivered := satchel.filter(func(carried: Dictionary) -> bool: return carried["delivered"]).size()
 		# The fifth Maren keeps is listed, so it's counted (PIX-614: "2 of 4"
 		# over five cards, and the feat asks for all five).

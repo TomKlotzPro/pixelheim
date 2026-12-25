@@ -7,6 +7,9 @@ extends GutTest
 ## Morvax, Rook, Teo and Aske in 32 px beside the rest.
 
 const DialogueBoxScript := preload("res://scripts/dialogue_box.gd")
+## Who talks from the slot, their face (Faces, assets/ui/faces) not drawn
+## yet. A test asks for their name off it once it is.
+const NOT_DRAWN: Array[String] = []
 
 
 func test_everyone_who_talks_resolves_to_a_look() -> void:
@@ -111,6 +114,40 @@ func test_the_portrait_holds_the_face() -> void:
 		assert_gt(bust.end.y, head.end.y + 2, "%s: and their shoulders" % person["id"])
 
 
+## Everyone the talk box can show, sprite -> name: the folk, the settlers,
+## the barker and the builders (Npcs.people), market day's keepers, the
+## roadside's people, whoever comes along, and the foes who stand down with
+## something to say, by their id.
+func _speakers() -> Dictionary:
+	var out := {}
+	for person: Dictionary in Npcs.people() + Array(Town.market("keepers")):
+		out[person["sprite"]] = person["name"]
+	for moment: Dictionary in WaysideMoments.moments():
+		if moment.has("look"):
+			out[moment["look"]] = moment["name"]
+	var along := Npcs.by_id(String(Company.data()["npc"]), [])
+	out[along["sprite"]] = along["name"]
+	for foe: Dictionary in Hunts.all():
+		if not Array(Hunts.standing_down(foe["id"]).get("lines", [])).is_empty():
+			out[foe["id"]] = foe["name"]
+	return out
+
+
+func test_everyone_who_talks_has_a_face_or_is_waited_for() -> void:
+	var speakers := _speakers()
+	assert_gt(speakers.size(), 50)
+	for sprite: String in speakers:
+		var face := Faces.of(sprite)
+		if sprite in NOT_DRAWN:
+			assert_null(face, "%s (%s) has a face now: off NOT_DRAWN" % [speakers[sprite], sprite])
+		elif face == null:
+			fail_test("%s has no face: assets/ui/faces/%s.png, or NOT_DRAWN" % [speakers[sprite], sprite])
+		else:
+			assert_eq(face.get_size(), Vector2(64, 64), "%s's face" % speakers[sprite])
+	for sprite in NOT_DRAWN:
+		assert_true(speakers.has(sprite), "%s talks to nobody" % sprite)
+
+
 func test_a_line_that_laughs_or_shouts_has_its_own_face() -> void:
 	assert_eq(Faces.of("bram", "I lean.").resource_path.get_file(), "bram.png")
 	assert_eq(Faces.of("bram", "You brought cheese!").resource_path.get_file(), "bram-2.png")
@@ -200,3 +237,49 @@ func test_a_face_moves_once_and_no_word_with_it() -> void:
 		box.close()
 		await get_tree().process_frame
 	GameState.settings.reduce_motion = before
+
+
+## Whoever keeps a counter stands behind it, left of their name: what they say
+## there moved right by a face, and the longest (Vex's, in French) ran off the
+## screen. It takes a second row, clear of the purse and the tabs.
+func test_a_keeper_behind_the_counter_leaves_their_words_room() -> void:
+	var kept_stall: String = GameState.trade.stall_shop
+	var shops: Dictionary = Economy._data()["shops"]
+	var longest := 0
+	for language: String in ["en", "fr"]:
+		Text.apply(language)
+		for shop_id: String in shops:
+			var counter := ShopScreen.new()
+			counter.greeting = _longest_word(shops[shop_id])
+			GameState.trade.stall_shop = shop_id
+			add_child_autofree(counter)
+			await wait_process_frames(2)
+			var said: Label = counter.get_children().filter(func(child: Node) -> bool: return child is Label)[1]
+			var spot := said.get_global_rect()
+			var at := "%s in %s: %s" % [shop_id, language, spot]
+			var face: Array = counter.get_children().filter(func(child: Node) -> bool: return child is TextureRect)
+			assert_eq(face.size(), 1, at + " has a face")
+			assert_false(face.is_empty() or face[0].get_global_rect().intersects(spot), at + ", clear of the face")
+			assert_lte(spot.end.x, ShopScreen.PACK.end.x, at + ", inside the pages")
+			assert_lte(spot.end.y, counter.tab_buttons[0].get_global_rect().position.y, at + ", over the tabs")
+			assert_false(spot.intersects(counter.purse.get_global_rect()), at + ", clear of the purse")
+			longest = maxi(longest, said.get_line_count())
+			counter.close()
+	assert_eq(longest, 2, "one of them takes the second row")
+	Text.apply("en")
+	GameState.trade.stall_shop = kept_stall
+
+
+## The longest thing the keeper of `shop` can say over the counter, as it's
+## said in the language now (Interaction._counter_word).
+func _longest_word(shop: Dictionary) -> String:
+	var said: Array = [shop["greeting"]]
+	for person: Dictionary in Npcs.people():
+		if person["sprite"] != shop["sprite"]:
+			continue
+		var npc := Npcs.by_id(person["id"], [])
+		said.append_array(npc.get("once", []).map(func(once: Dictionary) -> String: return once["line"]))
+		for lines: String in ["deedLines", "skyLines", "knows"]:
+			said.append_array(npc.get(lines, {}).values())
+	said.sort_custom(func(a: String, b: String) -> bool: return Text.t(a).length() > Text.t(b).length())
+	return said[0]

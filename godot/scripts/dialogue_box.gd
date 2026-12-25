@@ -161,11 +161,8 @@ func _face() -> Control:
 	# An art pixel more than the face over its head, for the hop.
 	stage.size = Vector2(FACE, FACE + FACE_PX)
 	stage.position = Vector2(panel.get_theme_stylebox("panel").content_margin_left, SIZE.y - FRAME - stage.size.y)
-	face = TextureRect.new()
-	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	face.size = Vector2(FACE, FACE)
+	face = Faces.shown(_speaker(), "", FACE_PX)
 	face.position.y = FACE_PX
-	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(face)
 	return stage
 

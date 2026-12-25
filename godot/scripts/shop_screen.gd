@@ -126,12 +126,28 @@ func _open() -> void:
 	tree_exiting.connect(func() -> void: GameState.trade.sold_here.clear())
 
 	dim()
-	add_child(UiStyle.title(shop["keeper"]))
 	if greeting == "":
 		greeting = shop["greeting"]
-	add_child(UiStyle.label(greeting, 14, UiStyle.DUSK, Vector2(80, 66)))
+	var title := UiStyle.title(shop["keeper"])
+	var said := UiStyle.label(greeting, 14, UiStyle.DUSK, Vector2(80, 66))
+	# The keeper stands behind their counter: the tabs and the page's edge,
+	# drawn after, are before them.
+	var face := Faces.shown(String(shop["sprite"]), greeting)
+	if face != null:
+		face.position = Vector2(GOODS.position.x, GOODS.position.y + 2 - face.custom_minimum_size.y)
+		add_child(face)
+		title.position.x += face.custom_minimum_size.x + 12
+		said.position.x = title.position.x
 	purse = UiStyle.purse(0, 18)
 	purse.position = Vector2(1060, 20)
+	# What runs past the pages (Vex's longest, in French) takes a second row,
+	# short of the purse, the name and the words a row up for it.
+	if said.position.x + Layout.words_width(said) > PACK.end.x:
+		Layout.hugging(Layout.wrapped(said, purse.position.x - UiStyle.GAP - said.position.x))
+		title.position.y -= 22
+		said.position.y -= 25
+	add_child(title)
+	add_child(said)
 	add_child(purse)
 
 	# One strip from the first page's corner (PIX-565), where `_place` stands

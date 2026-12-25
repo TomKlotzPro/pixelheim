@@ -18,3 +18,17 @@ static func of(sprite: String, line := "") -> Texture2D:
 	var second := ART % (sprite + "-2")
 	var path := second if "!" in line and ResourceLoader.exists(second) else ART % sprite
 	return load(path) as Texture2D if ResourceLoader.exists(path) else null
+
+
+## The same face to put on a screen, `px` canvas pixels to an art pixel: a
+## menu's two, a talk's three. Null while nobody has drawn them.
+static func shown(sprite: String, line := "", px := UiStyle.UI_SCALE) -> TextureRect:
+	var face := of(sprite, line)
+	if face == null:
+		return null
+	var node := TextureRect.new()
+	node.texture = face
+	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.custom_minimum_size = face.get_size() * px
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return node
