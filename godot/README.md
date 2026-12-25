@@ -647,6 +647,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/harness_steps/story.gd` — The harness's story steps (PIX-357): story scenes, the Night of Bells, quests, the Post, conversations, the town's tours, the ending.
 - `scripts/harness_steps/travel.gd` — The harness's steps that move the hero or the camera (PIX-357)
 - `scripts/harness_steps/world.gd` — The harness's steps in the world itself (PIX-357): the hour, the festival, the cast's lineup, a chest, a station or a bed used, and the shot held.
+- `scripts/hero_doll.gd` — The hero big, in the gear they wear: drawn layers (assets/ui/book/doll/, by tools/doll_art.py) laid from back to front on the book's grid, chosen as the small hero of the world is dressed (PunyArt.dressed)
 - `scripts/home_screen.gd` — The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook and the pack's Craft in the web game)
 - `scripts/hub_art.gd` — What the hubs grow as their post roads fill (PIX-324, Hubs)
 - `scripts/hud_dock.gd` — The hero's own HUD, in small dark pieces in the screen's bottom corners, so the world is what is seen first.
@@ -728,7 +729,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/shop_screen.gd` — A keeper's counter (talk to anyone in a shop): Buy, Sell, the Forge at the smithy, and Craft at the forge and the cauldron.
 - `scripts/shop_sign.gd` — The town's shop signs (PIX-134, PIX-553): a wooden board for each trade, painted with its icon, hanging from an iron bracket at the eave over the door.
 - `scripts/skill_fx.gd` — Each skill's own look and the weapons' (PIX-396), from Shade's Puny Skills strips as icons.json's skill_fx maps them
-- `scripts/skills_screen.gd` — The skill tree (SkillTree.tsx): once the hero has ranked, the Path Graph on top (six identities, walked edges lit, a pending step to claim), then the role's three branches of six tiers (PIX-190 added the last two, open at 11 and 14 since PIX-233), one line a node, the selected one in full below.
+- `scripts/skills_screen.gd` — The hero's skills, a page of the courier's book
 - `scripts/skyline.gd` — The village seen from outside (PIX-248).
 - `scripts/slicer.gd` — Work cut into slices a frame (One Reach, PIX-269, step 5)
 - `scripts/sound.gd` — The game's ears (PIX-128).
@@ -796,7 +797,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/vault.gd` — The Kings' Vault (PIX-257, the main story's step 11): what comes after the story.
 - `scripts/state/weapon_craft.gd` — What a hero's own way with their weapon asks of the player (PIX-693)
 - `scripts/state/world_state.gd` — Where the hero stands and what they have explored (web WorldState plus the top-level worldSteps).
-- `scripts/stats_screen.gd` — The stat sheet (WorldHud's sheet + statInfo): who the hero is, the pools and defenses, and the five stats with what each point would buy, spent here with E.
+- `scripts/stats_screen.gd` — The hero's own page of the courier's book
 - `scripts/stone_walls.gd` — The walls standing in the open that are neither a ruin nor Pixelheim's rampart (PIX-386, Tom on PIX-381's ruins: the other walls built from the same pale pieces)
 - `scripts/storm.gd` — A thunderstorm over the hero, frame by frame (PIX-491)
 - `scripts/streets.gd` — Paving in the Medieval Age's stone (PIX-307).

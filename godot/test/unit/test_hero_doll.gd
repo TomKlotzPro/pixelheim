@@ -65,4 +65,9 @@ func test_a_breath_ends_where_it_began() -> void:
 		for pieces: Array[Control] in [doll._sinks, doll._head, doll._wind]:
 			doll._shift(pieces, way)
 	assert_eq(doll.get_children().map(func(piece: Control) -> Vector2: return piece.position), places)
+	doll.breathe()
+	var first := doll._breath
+	doll.wear({"weapon": "iron_sword"})
+	assert_false(first.is_valid(), "new gear, a new breath: none of it is left a pixel up")
+	assert_true(doll._breath.is_valid())
 	GameState.settings.reduce_motion = still

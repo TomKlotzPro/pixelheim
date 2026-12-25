@@ -37,6 +37,8 @@ var doll: HeroDoll
 ## card's own ("now 0", "then 0"...).
 var figures: Dictionary[String, Label] = {}
 var fills: Dictionary[String, TextureRect] = {}
+## Under the load, once it is more than the hero can carry.
+var heavy: Label
 ## The star: each stat's point, where one more would take it, its words.
 var points: Dictionary[String, TextureRect] = {}
 var ghost: TextureRect
@@ -111,6 +113,8 @@ func _portrait() -> void:
 		var mark: Dictionary = marks[figure]
 		_word(captions[figure], mark["words"], mark["align"], UiStyle.FADED)
 		figures[figure] = _word("", mark["number"], mark["align"], UiStyle.INK, UiStyle.TEXT if figure == "load" else UiStyle.BIG, true)
+	heavy = Book.write(Book.ink(Text.t("Too heavy: slower"), READ, UiStyle.LAMP, true), marks["load"]["heavy"])
+	book.add_child(heavy)
 	_values()
 	for figure: String in ends:
 		book.add_child(_pen(figures[figure], marks[figure]["align"], ends[figure]))
@@ -342,6 +346,7 @@ func _values() -> void:
 	_say(figures["armor"], str(HeroRules.total_defense(hero, pack)), marks["armor"]["number"], UiStyle.BIG, true)
 	_say(figures["load"], "%d/%d" % [carried, most], marks["load"]["number"], UiStyle.TEXT, true)
 	figures["load"].add_theme_color_override("font_color", UiStyle.LAMP if carried > most else UiStyle.INK)
+	heavy.visible = carried > most
 	for bar: Array in [["health", hero.hp, "maxHp"], ["energy", hero.mp, "maxMp"]]:
 		if fills.has(bar[0]):
 			_say(figures[bar[0]], "%d/%d" % [bar[1], hero.stats[bar[2]]], marks[bar[0]]["number"], UiStyle.TEXT, true)

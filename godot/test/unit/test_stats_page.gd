@@ -116,6 +116,22 @@ func test_a_seal_takes_a_rank() -> void:
 	assert_eq(page.intro.text, "No skill points to spend.", "and says why not")
 
 
+## A pack past what the hero can carry says so and what it costs, until a
+## point of strength carries it.
+func test_too_heavy_a_pack_is_said_until_strength_carries_it() -> void:
+	GameState.settings.reduce_motion = true
+	var page := _page("warrior")
+	assert_false(page.heavy.visible)
+	GameState.pack.add_item("wolf_pelt", ceili(float(Skills.carry_capacity(GameState.hero, GameState.pack) - GameState.pack.carried_weight() + 1) / int(Catalog.item("wolf_pelt")["weight"])))
+	page._refresh()
+	assert_true(page.heavy.visible)
+	while GameState.pack.carried_weight() > Skills.carry_capacity(GameState.hero, GameState.pack):
+		GameState.hero.stat_points = 1
+		page._select(Skills.STATS.find("strength"))
+		page._act()
+	assert_false(page.heavy.visible)
+
+
 ## What a point moves ticks over and ends on what the rules say.
 func test_a_points_numbers_end_where_the_rules_say() -> void:
 	GameState.settings.reduce_motion = false

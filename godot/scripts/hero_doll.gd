@@ -26,6 +26,7 @@ var _head: Array[Control] = []
 ## The cloak, or the scarf's end: what the wind moves, a pixel over and back.
 var _wind: Array[Control] = []
 var _lids: TextureRect
+var _breath: Tween
 
 
 func _init() -> void:
@@ -39,7 +40,8 @@ static func doc() -> Dictionary:
 	return _doc
 
 
-## Dressed in `worn` (slot -> item id, InventoryState.worn_items).
+## Dressed in `worn` (slot -> item id, InventoryState.worn_items; a class
+## alone in its first weapon, GameState.starter_weapon).
 func wear(worn: Dictionary) -> void:
 	Layout.clear(self)
 	_sinks.clear()
@@ -58,6 +60,9 @@ func wear(worn: Dictionary) -> void:
 	_lids = _piece("blink")
 	_lids.visible = false
 	_head.append(_lids)
+	# Dressed while it breathes, the new pieces breathe from where they stand.
+	if _breath != null:
+		breathe()
 
 
 func _piece(layer: String) -> TextureRect:
@@ -97,9 +102,12 @@ static func layers(worn: Dictionary) -> Array[Dictionary]:
 ## Alive on the page: a slow breath and a blink now and then, for as long
 ## as it is shown; still with Reduce motion.
 func breathe() -> void:
+	if _breath != null:
+		_breath.kill()
 	if GameState.settings.reduce_motion:
 		return
 	var tween := create_tween().set_loops()
+	_breath = tween
 	for breath in BLINK_EVERY:
 		for way: Vector2 in [Vector2.DOWN, Vector2.UP]:
 			tween.tween_interval(BREATH_S / 2.0 - 2.0 * NOD_S)
