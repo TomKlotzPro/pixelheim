@@ -659,6 +659,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/harness_steps/world.gd` — The harness's steps in the world itself (PIX-357): the hour, the festival, the cast's lineup, a chest, a station or a bed used, and the shot held.
 - `scripts/hero_doll.gd` — The hero big, in the gear they wear: drawn layers (assets/ui/book/doll/, by tools/doll_art.py) laid from back to front on the book's grid, chosen as the small hero of the world is dressed (PunyArt.dressed)
 - `scripts/home_screen.gd` — The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook and the pack's Craft in the web game)
+- `scripts/house_art.gd` — The houses of the world, each one picture of our own standing on its foot: which picture stands at which door, and how it stands there.
 - `scripts/hub_art.gd` — What the hubs grow as their post roads fill (PIX-324, Hubs)
 - `scripts/hud_art.gd` — What stands over the world as it is played, drawn by the hand that drew the courier's book (assets/ui/hud/, by tools/hud_art.py)
 - `scripts/hud_dock.gd` — The hero's own HUD, the courier's small things (HudArt) in the screen's bottom corners, so the world is what is seen first.
@@ -738,7 +739,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/seam.gd` — The lines between the Reach's maps (One Reach, PIX-269, steps 5 and 6).
 - `scripts/shader_warm.gd` — Every shader compiled before it is first seen
 - `scripts/shop_screen.gd` — A keeper's counter, a page of the courier's book (GoodsPage), for anyone who sells
-- `scripts/shop_sign.gd` — The town's shop signs (PIX-134, PIX-553): a wooden board for each trade, painted with its icon, hanging from an iron bracket at the eave over the door.
+- `scripts/shop_sign.gd` — The town's shop signs (PIX-134, PIX-553)
 - `scripts/skill_fx.gd` — Each skill's own look and the weapons' (PIX-396), from Shade's Puny Skills strips as icons.json's skill_fx maps them
 - `scripts/skills_screen.gd` — The hero's skills, a page of the courier's book
 - `scripts/skyline.gd` — The village seen from outside (PIX-248).

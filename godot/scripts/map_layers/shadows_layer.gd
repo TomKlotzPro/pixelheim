@@ -117,9 +117,10 @@ func set_night(view: MapView, night: bool) -> void:
 ## The map's shadows: what stands (laid in `standing`), then the houses, in
 ## one group on the ground.
 static func _lay(view: MapView, standing: _Mesh, beside: Dictionary) -> void:
-	var houses: Array[Rect2i] = []
+	var houses := view.house_shadows.duplicate()
 	if view.layers.has("pieces"):
-		houses = houses_of(view.buildings["pieces"])
+		for far in houses_of(view.buildings["pieces"]):
+			houses.append(Rect2(far.position * TILE, far.size * TILE))
 	if standing.points.is_empty() and houses.is_empty() and view.beside_casters.is_empty():
 		return
 	var group := CanvasGroup.new()
@@ -150,12 +151,12 @@ static func _stand(mesh: _Mesh, caster: Vector4) -> void:
 	mesh.add(Vector2(caster.x, caster.y), Vector2i(wide, maxi(2, roundi(wide * FOOT_DEPTH))), roundi(caster.w))
 
 
-## Each house's shadow: its footprint (HOUSE_GROUND of its drawing, at its
-## foot) carried off by the sun as far as HOUSE_RISE of it stands.
-static func _houses(houses: Array[Rect2i]) -> MeshInstance2D:
+## Each house's shadow, by what is drawn of it on the map: its footprint
+## (HOUSE_GROUND of its drawing, at its foot) carried off by the sun as far as
+## HOUSE_RISE of it stands.
+static func _houses(houses: Array[Rect2]) -> MeshInstance2D:
 	var mesh := _Mesh.new()
-	for house: Rect2i in houses:
-		var drawn := Rect2(house.position * TILE, house.size * TILE)
+	for drawn in houses:
 		var ground := roundi(drawn.size.y * HOUSE_GROUND)
 		mesh.add(Vector2(drawn.get_center().x, drawn.end.y - ground / 2.0), Vector2i(roundi(drawn.size.x), ground), roundi(drawn.size.y * HOUSE_RISE))
 	return mesh.piece(true)

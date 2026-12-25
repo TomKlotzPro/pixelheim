@@ -6,14 +6,12 @@ extends MapLayer
 ## PIX-322): MapView's `decor_hamlet` and `decor_routes` units, and the
 ## smoke and village life its lit windows add (PIX-359).
 
-## Chimney smoke (PIX-313, PIX-523): out of the mouth of Shade's chimney,
-## from its cell's top left; how far it may lean either side of the mouth
-## (a gale leans it furthest), in pixels. A cottage's, a forge's and the
+## Chimney smoke (PIX-313, PIX-523): how far it may lean either side of its
+## chimney's mouth (a gale leans it furthest), in pixels. A cottage's, a forge's and the
 ## village's seen far off (small, as the village is there) and a camp's
 ## fire's (thin, PIX-554), beside a burning house's
 ## (shaders/fire_smoke.gdshader): how big its puffs and its lean, how dark,
 ## how dense, and how high it climbs (pixels).
-const CHIMNEY_MOUTH := Vector2(8, 2)
 const SMOKE_LEFT := 12
 const SMOKE_RIGHT := 72
 ## Room above a chimney plume's top for its round puffs (about 8 px at most).
@@ -52,35 +50,6 @@ const BUNTING_HALO_PEAK := 0.45
 func build(view: MapView, slices: Slicer) -> void:
 	slices.add("decor_hamlet", func() -> void: _decor_hamlet(view))
 	slices.add("decor_routes", func() -> void: _decor_routes(view))
-
-
-## A thread of smoke from a house's chimney (PIX-313: out of the chimney's
-## own mouth); a house without one doesn't smoke (smoke out of a bare roof
-## read wrong, Tom 2026-11-17). A house whose settlement raised a
-## stack of its own (Morvax's forge) smokes from that (_decor_hamlet); a
-## shed (Hamlet.SHEDS) not at all.
-static func _add_chimney_smoke(view: MapView, door: Vector2i) -> void:
-	if door in Hamlet.SHEDS.get(view.data.id, []):
-		return
-	for piece: Dictionary in view.hamlet["pieces"]:
-		if piece["kind"] == "roof" and absi(piece["cell"].x - door.x) <= 4 and piece["cell"].y < door.y:
-			return
-	var chimney := chimney_of(door, view.buildings["decor"])
-	if chimney.x >= 0:
-		add_smoke_thread(view, Vector2(chimney * TILE) + CHIMNEY_MOUTH)
-
-
-## The chimney on the house whose door is `door`, among a drawing's `decor`
-## (PunyTown's chimneys): the nearest above the door within a house's
-## reach of it, or (-1, -1).
-static func chimney_of(door: Vector2i, decor: Dictionary) -> Vector2i:
-	var best := Vector2i(-1, -1)
-	for cell: Vector2i in decor:
-		if decor[cell] != PunyTown.CHIMNEY[1] or cell.y >= door.y or door.y - cell.y > 8 or absi(cell.x - door.x) > 6:
-			continue
-		if best.x < 0 or absi(cell.x - door.x) + door.y - cell.y < absi(best.x - door.x) + door.y - best.y:
-			best = cell
-	return best
 
 
 ## The village far off (PIX-248): smoke from every roof (the houses are the
@@ -419,7 +388,6 @@ static func _add_lantern_light(view: MapView, root: Node2D, cell: Vector2i, own_
 	view.night_glows.append(lit)
 	var at := Vector2(cell * TILE) + HamletArt.LANTERN_GLASS
 	var halo := view._add_halo(at, MapView.LAMP_HALO - 3, MapView.LAMP_HALO_PEAK)
-	ShopSign.light(view.door_signs, cell, halo)
 	if not own_light:
 		return
 	var light := Lights.make(at + Vector2(0, TILE * 0.75), LANTERN_REACH, Lights.LAMP, LANTERN_ENERGY, true)

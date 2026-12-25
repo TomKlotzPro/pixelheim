@@ -170,7 +170,7 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 	for glass: Vector2 in drawn["halos"]:
 		var spot := at + (Vector2(size.x - glass.x, glass.y) if flip else glass)
 		var one := view._add_halo(spot, MapView.LAMP_HALO - (3 if look == "bracket" else 0), MapView.LAMP_HALO_PEAK)
-		if not view.house_style.get("snow", false):
+		if Hamlet.look_of(view.data.id) != "frost":
 			one.material = Lights.lamp_halo()
 		if halo == null:
 			halo = one

@@ -160,10 +160,14 @@ var gate_hides := {}
 ## EntranceArt.plan): its look, pieces and the open cells they block; their
 ## cells' own objects (the plain mouth, the castle gate) go in gate_hides.
 var entrances: Array[Dictionary] = []
-## A settlement's own grammar (Hamlet, PIX-313): its houses' style
-## (PunyTown.plan) and its set dressing as planned (Hamlet.plan); empty
-## elsewhere.
-var house_style := {}
+## The houses that stand on the map, each with the picture it wears
+## (HouseArt.plan), and the town's ruins and frames going up (HouseArt.frames);
+## then, drawn, each one's root by its cells and what its shadow falls from.
+var homes: Array[Dictionary] = []
+var frames: Array[Dictionary] = []
+var houses := {}
+var house_shadows: Array[Rect2] = []
+## A settlement's set dressing as planned (Hamlet.plan); empty elsewhere.
 var hamlet := {"look": "", "pieces": [], "blocks": []}
 ## What the Post's routes put up on the Ashenreach (PIX-322, Routes.plan):
 ## the signposts at their forks and the waystations built, and the cells
@@ -430,20 +434,17 @@ func _plan_houses() -> void:
 	patch_decks = KeptGround.decks(data)
 	# Far off (the overworld) the town's block of roofs is the village, small.
 	var near := data.id not in PunyTerrain.SKYLINE_MAPS
-	# Beyond Pixelheim each settlement builds in its own grammar (PIX-313).
-	house_style = Hamlet.house_style(data.id) if near else {}
-	buildings = PunyTown.plan(data.grid, house_style) if near else {"pieces": {}, "decor": {}, "freed": []}
-	# Ivy up the town's older walls, more each age (PIX-525): over the walls,
-	# under no light of their own.
-	if data.id == "town":
-		buildings["decor"].merge(Yards.ivy(buildings["pieces"], GameState.town_tier()))
-	# What a house covers is house: its corners stop the hero and villagers
-	# too; the roof cells it leaves open are ground.
-	for cell: Vector2i in buildings["pieces"]:
-		if not String(data.grid.get(cell, "")).begins_with("door"):
-			data.grid[cell] = "roof"
-	for cell: Vector2i in buildings["freed"]:
-		data.grid[cell] = "grass"
+	buildings = {"pieces": {}, "decor": {}, "freed": []}
+	homes = HouseArt.plan(data.id, data.grid) if near else ([] as Array[Dictionary])
+	frames = HouseArt.frames(data.grid) if data.id == "town" else ([] as Array[Dictionary])
+	# What a house covers is house, but for its door: its corners stop the
+	# hero and villagers too.
+	for house in homes:
+		var rect: Rect2i = house["rect"]
+		for y in range(rect.position.y, rect.end.y):
+			for x in range(rect.position.x, rect.end.x):
+				if not String(data.grid.get(Vector2i(x, y), "")).begins_with("door"):
+					data.grid[Vector2i(x, y)] = "roof"
 	# The village as it stands now (PIX-248): its ruins, its rebuilt houses,
 	# what each age added. Only drawn: the block's cells stay as they are.
 	# Kept while the town doesn't change (KeptGround.skyline).
@@ -495,6 +496,8 @@ func room_drawn() -> Dictionary:
 func _plan_props() -> void:
 	var outdoor := PunyTerrain.is_outdoor(data.grid)
 	outdoor_props = KeptGround.props(data) if outdoor else {"props": [], "flat": {}, "drawn": {}}
+	if not frames.is_empty():
+		outdoor_props = HouseArt.unfenced(outdoor_props, frames)
 	data.covered = {}
 	for prop: Dictionary in outdoor_props["props"]:
 		if (prop["foot"] as Rect2).has_area():
@@ -830,10 +833,12 @@ func sign_way_out(cell: Vector2i) -> void:
 
 
 ## Chests and terrain decor live in the y-sorted actors layer: units of the
-## drawing, in order - the camps, the town's ruins, the patches, the lit
+## drawing, in order - the houses, the camps, the town's fires, the patches, the lit
 ## windows and hearths, the chests, the props a handful at a time, the
 ## gates, then the field's decor a few rows at a time.
 func _decor_units(slices: Slicer) -> void:
+	slices.add_each("decor_houses", homes.size(), func(i: int) -> void: HouseArt.raise(self, homes[i]))
+	slices.add_each("decor_frames", frames.size(), func(i: int) -> void: HouseArt.lay(self, frames[i]))
 	_layers["camps"].build(self, slices)
 	_layers["patches"].build(self, slices)
 	slices.add("decor_lights", _decor_lights)
@@ -859,8 +864,8 @@ func _field_rows(i: int) -> void:
 			_add_field_decor(Vector2i(x, y))
 
 
-## Lit windows at night, smoke from every finished house (PIX-149). A
-## room's windows are in its walls. The village far off has its own.
+## A room's windows, in its walls, and its fires. The village far off has its
+## own; a house lights its own (HouseArt.stand).
 func _decor_lights() -> void:
 	var built: Dictionary = buildings.get("walls", {}).merged(buildings["pieces"], true)
 	var room := buildings.has("floor")
@@ -873,8 +878,8 @@ func _decor_lights() -> void:
 			var beam := Lights.daylight(Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), SUN_REACH, Lights.SUN, Lights.SUN_ENERGY, Lights.shaft())
 			props.add_child(beam)
 			beams.append(beam)
-		elif tile == PunyTown.WINDOW:
-			_add_lit_window(cell, not skyline.is_empty())
+		elif tile == PunyTown.WINDOW and not skyline.is_empty():
+			_add_far_window(cell)
 		elif PunyInterior.FIRE_TILES.has(tile):
 			# A hearth or a forge warms the room it's in, and embers rise off
 			# it (PIX-225).
@@ -889,8 +894,6 @@ func _decor_lights() -> void:
 				cold.position = Vector2(cell * TILE)
 				props.add_child(cold)
 				cold_mouths.append(cold)
-		elif tile == PunyTown.DOOR and skyline.is_empty():
-			SettlementsLayer._add_chimney_smoke(self, cell)
 	# A room's candles and sconces burn at night, each warming the floor
 	# round it, the corners left dark (PIX-311).
 	for part: String in ["objects", "tops", "lifted"]:
@@ -946,29 +949,18 @@ func _add_candle(at: Vector2) -> void:
 	flames.append(halo)
 
 
-## A window lit at night (PIX-311: it was a round orb on the wall): its own
-## glass lit amber (LampArt.panes), the dark untouched; and near, its light
-## thrown on the ground below it in the window's shape (Lights.spill). Far
-## off (the village from the Reach) the lit glass alone: its lamps light its
-## streets, and a light for every window crowded the ground's blocks.
-func _add_lit_window(cell: Vector2i, far: bool) -> void:
-	var glass := LampArt.panes()
-	if glass == null:
-		return
+## A window of the village far off, lit at night: its glass alone (its lamps
+## light its streets, and a light for every window crowded the ground's
+## blocks).
+func _add_far_window(cell: Vector2i) -> void:
 	var pane := Sprite2D.new()
-	pane.texture = glass
+	pane.texture = LampArt.panes()
 	pane.centered = false
 	pane.position = Vector2(cell * TILE)
 	pane.material = Lights.unshaded()
 	pane.add_to_group("decor")
 	props.add_child(pane)
-	night_glows.append(pane)
 	panes.append(pane)
-	if far:
-		return
-	var light := Lights.make(Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), WINDOW_SPILL, Lights.WINDOW, Lights.WINDOW_ENERGY, false, Lights.spill())
-	props.add_child(light)
-	pane.set_meta("light", light)
 
 
 ## The chests and the treasure on the ground, as they stand; and the old
@@ -1780,9 +1772,8 @@ static func _cut(texture_path: String, region: Rect2) -> AtlasTexture:
 	return _cuts[key]
 
 
-## Door signs float above the world, outside the y-sort: Shade's hanging
-## boards (ShopSign), the place's name rising as the hero walks up. They are
-## the paid pack's; without it the doors stand bare.
+## What each signed door says as the hero walks up: the place's name and who
+## keeps it. Its board hangs on its house once that stands (HouseArt.raise).
 func _build_props(data: MapData) -> Node2D:
 	var root := Node2D.new()
 	door_signs = []
@@ -1792,10 +1783,8 @@ func _build_props(data: MapData) -> Node2D:
 	for sign_def: Dictionary in ShopSign.standing(Interactables.signs_on(data.id, GameState.household.owns_house()), ruins):
 		var door := Vector2i(int(sign_def["x"]), int(sign_def["y"]))
 		var target: Dictionary = data.portals.get(door, {})
-		var board := ShopSign.build(sign_def["label"], door)
-		root.add_child(board)
 		var told := ShopSign.about(sign_def["label"], String(target.get("mapId", "")), GameState.household.owns_house())
-		door_signs.append({"door": door, "name": told["name"], "about": told["about"], "node": board})
+		door_signs.append({"door": door, "name": told["name"], "about": told["about"], "label": sign_def["label"], "node": null})
 	return root
 
 

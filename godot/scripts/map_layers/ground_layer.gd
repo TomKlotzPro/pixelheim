@@ -165,7 +165,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	water.set_shader_parameter("road_ground", view.kept.road_map != null)
 	# A paved road under the snow keeps a bank of it along its stones, tufted
 	# at its edge (PIX-521: the Frostgate's read as a checker).
-	water.set_shader_parameter("snow_road", view.kept.road_map != null and view.house_style.get("snow", false) and not Streets.areas(view.data.id).is_empty())
+	water.set_shader_parameter("snow_road", view.kept.road_map != null and Hamlet.look_of(view.data.id) == "frost" and not Streets.areas(view.data.id).is_empty())
 	# Saltmere's sand meets its grass on a wandering edge (PIX-551).
 	if view.kept.sand_map != null:
 		water.set_shader_parameter("sand_ground", true)
@@ -308,34 +308,12 @@ static func _ground_layers(view: MapView) -> Node2D:
 		flowers.material = view.flowers_sway
 		root.add_child(flowers)
 		view.layers["flowers"] = flowers
-	# The houses, their roofs taking the sun and the moon (PIX-523,
-	# shaders/roof_light.gdshader) or under the snow where a settlement's lie
-	# under it (PIX-313: the Frostgate's, shaders/snowed_roof.gdshader), then
-	# what stands on their roofs (chimneys).
-	for part: String in ["pieces", "snowed", "decor"]:
-		if part == "snowed":
-			if not view.house_style.get("snow", false) or view.buildings["pieces"].is_empty():
-				continue
-		elif view.buildings[part].is_empty():
-			continue
-		var houses := MapView.tile_layer_of(PunyTown.tileset())
-		if part == "pieces":
-			houses.material = PunyTown.roof_light()
-		elif part == "snowed":
-			var snowed := ShaderMaterial.new()
-			snowed.shader = preload("res://shaders/snowed_roof.gdshader")
-			houses.material = snowed
-		root.add_child(houses)
-		view.layers[part] = houses
-		# The hall on the Night of Ash, scorched (PIX-516, CampsLayer): its
-		# pieces on a layer of their own, darkened as the gatehouse's are;
-		# the town is drawn anew after the dawn, without it.
-		if part == "pieces" and GameState.progression.prologue != Prologue.DONE and CampsLayer.hall(view).size != Vector2i.ZERO:
-			var ashen := MapView.tile_layer_of(PunyTown.tileset())
-			ashen.material = PunyTown.roof_light()
-			ashen.modulate = Rampart.SCORCHED
-			root.add_child(ashen)
-			view.layers["ashen"] = ashen
+	# The village far off, and what stands on its roofs (Skyline).
+	for part: String in ["pieces", "decor"]:
+		if not view.buildings[part].is_empty():
+			var houses := MapView.tile_layer_of(PunyTown.tileset())
+			root.add_child(houses)
+			view.layers[part] = houses
 	return root
 
 
@@ -465,17 +443,10 @@ static func _ground_pieces(view: MapView) -> void:
 	if view.layers.has("flowers"):
 		for cell: Vector2i in view.outdoor_props["flat"]:
 			PunyTown.place(view.layers["flowers"], cell, view.outdoor_props["flat"][cell])
-	var hall := CampsLayer.hall(view) if view.layers.has("ashen") else Rect2i()
 	for part: String in ["pieces", "decor"]:
 		if view.layers.has(part):
 			for cell: Vector2i in view.buildings[part]:
-				var tile: int = view.buildings[part][cell]
-				var layer: TileMapLayer = view.layers[part]
-				if part == "pieces" and view.layers.has("snowed") and not PunyTown.is_wall(tile):
-					layer = view.layers["snowed"]
-				elif part == "pieces" and hall.has_point(cell):
-					layer = view.layers["ashen"]
-				PunyTown.place(layer, cell, tile)
+				PunyTown.place(view.layers[part], cell, view.buildings[part][cell])
 	if view.sliced:
 		for layer: Node in view.ground.get_children():
 			if layer is TileMapLayer and layer not in [view.ground_layer, view.rim_layer, view.crown_layer]:

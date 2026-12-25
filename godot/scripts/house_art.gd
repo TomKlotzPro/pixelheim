@@ -1,0 +1,296 @@
+class_name HouseArt
+## areas: town field travel night +town-age* +saltmere* +blackiron* +greyhold* +frostgate* +mountain_road*
+## The houses of the world, each one picture of our own standing on its foot:
+## which picture stands at which door, and how it stands there. They were rows
+## of a pack's tiles, the same cottage under another roof from one end of the
+## Reach to the other; now a house is somebody's, and a place is known by one
+## of its roofs. Drawn by tools/hand (WorldArt): the town's trades, its homes
+## with the fire's ruins and the frames of what is being built, and the
+## settlements beyond.
+##
+## A house is still its map's cluster of roof cells (PunyTown.houses): that is
+## what blocks, whole but for its door, and its picture stands on the middle of
+## it, as wide, its door on its door. What is said of each: how many "cells" it
+## stands on, its "door", its "chimneys" (where smoke leaves), the flame of the
+## lantern by its door ("lamp"), where its board hangs ("sign"), what the wind
+## moves ("sway").
+
+const TILE := MapView.TILE
+const FAMILIES := ["houses_town", "houses_homes", "houses_hubs"]
+## Which picture stands at each door, by map.
+const STANDS := {
+	"town": {
+		Yards.INN: "inn", Yards.HALL: "hall", Yards.FORGE: "smith", Yards.ODO: "shop", Yards.VEX: "alchemist",
+		Yards.MAREN: "home_moss", Yards.UPPER: "home_tile", Yards.LANE_WEST: "home_tile_west", Yards.HOME: "home_wide",
+		Yards.LANE_EAST: "cottage_moss", Yards.FARM: "farmhouse", Yards.THATCH: "cottage_thatch", Yards.MOSS: "cottage_east",
+		Yards.SLATE: "barn", Yards.LAWN: "lawn_house", Yards.WEST: "blue_house", Yards.STEAD: "crimson_house",
+	},
+	"saltmere": {Vector2i(37, 14): "salt_big", Vector2i(22, 14): "salt_long", Vector2i(44, 14): "salt_small"},
+	"blackiron": {Vector2i(7, 15): "iron_small", Vector2i(19, 15): "iron_long", Vector2i(32, 23): "iron_thatch"},
+	"greyhold": {
+		Vector2i(37, 12): "keep", Vector2i(30, 7): "guard_a", Vector2i(45, 7): "guard_b",
+		Vector2i(40, 22): "grey_house", Vector2i(12, 23): "grey_house_b",
+	},
+	"frostgate": {Vector2i(27, 6): "observatory", Vector2i(10, 38): "frost_house", Vector2i(17, 38): "frost_hut"},
+	"mountain_road": {Vector2i(17, 5): "morvax_forge"},
+}
+## The burnt houses that kept something of their own, by their door; the
+## others are a frame of their size.
+const BURNT := {Yards.INN: "inn_burnt", Yards.FORGE: "smith_burnt", Yards.ODO: "shop_burnt", Yards.VEX: "alchemist_burnt"}
+## Those that smoke black, a forge's fire under them.
+const FORGES := ["smith", "iron_small", "morvax_forge"]
+## A window this near the ground throws its light on it; one higher, under the
+## roof, only shines.
+const GROUND_FLOOR := 34.0
+## What the wind moves of a house, as a tent's flaps (MapLayer.sway).
+const FLAG := {"hung": true, "see": true, "reach": 1.5, "span": 0.0}
+const PANE := {"see": true, "lit": true, "reach": 0.0, "span": 0.0}
+
+static var _family := {}
+static var _panes := {}
+static var _nights := {}
+
+
+## The family `piece` is drawn in ("" for no house of ours).
+static func family_of(piece: String) -> String:
+	if not _family.has(piece):
+		_family[piece] = ""
+		for name: String in FAMILIES:
+			if not WorldArt.about(name, piece).is_empty():
+				_family[piece] = name
+	return _family[piece]
+
+
+static func about(piece: String) -> Dictionary:
+	return WorldArt.about(family_of(piece), piece) if family_of(piece) != "" else {}
+
+
+## Every house on `grid`, map `map_id`'s, with the picture it wears:
+## [{"rect", "door", "kind" (its roof cells'), "piece"}].
+static func plan(map_id: String, grid: Dictionary) -> Array[Dictionary]:
+	var out := PunyTown.houses(grid)
+	for house in out:
+		house["piece"] = STANDS.get(map_id, {}).get(house["door"], "")
+	return out
+
+
+## The burnt houses and the frames going up on the plots that `grid`, the
+## town's, holds: [{"rect", "door", "piece"}].
+static func frames(grid: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for ruin: Dictionary in Town.ruins([]):
+		var piece: String = BURNT.get(ruin["door"], "")
+		if about(piece).is_empty():
+			piece = sized("burnt", ruin["rect"], out.size())
+		out.append({"rect": ruin["rect"], "door": ruin["door"], "piece": piece})
+	for tier in range(1, Town.MAX_TIER + 1):
+		for project: Dictionary in Town.age(tier).get("projects", []):
+			if project.has("site"):
+				var rect := Town._rect(project["site"])
+				out.append({"rect": rect, "door": Vector2i(-1, -1), "piece": sized("raised", rect, 0)})
+	return out.filter(func(frame: Dictionary) -> bool: return frame["piece"] != "" and grid.get((frame["rect"] as Rect2i).position, "") == "fence")
+
+
+## The props planned on the town (PunyProps.plan) without the log fence round
+## `frames`: their own pictures stand there, and what the fence blocked the
+## map's own cells do.
+static func unfenced(planned: Dictionary, frames: Array[Dictionary]) -> Dictionary:
+	var out := planned.duplicate()
+	var drawn: Dictionary = (planned["drawn"] as Dictionary).duplicate()
+	out["props"] = (planned["props"] as Array).filter(func(prop: Dictionary) -> bool:
+		if prop["kind"] != "fence" or not frames.any(func(frame: Dictionary) -> bool: return (frame["rect"] as Rect2i).has_point(prop["cell"])):
+			return true
+		drawn.erase(prop["cell"])
+		return false)
+	out["drawn"] = drawn
+	return out
+
+
+## The `state` ("burnt", "raised") picture of a house of `rect`'s size, the
+## `turn`th of them where there are several, or "" for none.
+static func sized(state: String, rect: Rect2i, turn: int) -> String:
+	var all := WorldArt.named(FAMILIES[1], "%s_%dx%d" % [state, rect.size.x, rect.size.y])
+	return all[turn % all.size()] if not all.is_empty() else ""
+
+
+## Where the foot of a picture on `rect` (cells) stands, in map pixels.
+static func foot_of(rect: Rect2i) -> Vector2:
+	return Vector2((rect.position.x + rect.size.x / 2.0) * TILE, rect.end.y * TILE)
+
+
+## A point of `piece`'s picture in map pixels, its foot at `at`.
+static func point(piece: String, at: Vector2, of: Array) -> Vector2:
+	return at + Vector2(float(of[0]), float(of[1])) - WorldArt.foot(family_of(piece), piece)
+
+
+## The opening of `house`'s door in map pixels, empty for none.
+static func door_of(house: Dictionary) -> Rect2:
+	var facts := about(house["piece"])
+	if facts.get("door") == null:
+		return Rect2()
+	var door: Array = facts["door"]
+	var from := point(house["piece"], foot_of(house["rect"]), [door[0], door[1]])
+	return Rect2(from, Vector2(float(door[2]) - float(door[0]) + 1.0, float(door[3]) - float(door[1]) + 1.0))
+
+
+## One of the map's houses standing (`plan`): its picture, its board over the
+## street, its smoke. On the Night of Ash the hall alone still stands, nobody
+## in it (PIX-516): dark, and scorched as the gatehouse is.
+static func raise(view: MapView, house: Dictionary) -> void:
+	if house["piece"] == "":
+		return
+	var empty: bool = GameState.progression.prologue != Prologue.DONE and view.data.id == "town"
+	var at := foot_of(house["rect"])
+	var root := stand(view, house["piece"], at, empty)
+	view.houses[house["rect"]] = root
+	if empty:
+		(root.get_child(0) as CanvasItem).self_modulate = Rampart.SCORCHED
+	var door := door_of(house)
+	for entry: Dictionary in view.door_signs:
+		if entry["door"] != house["door"]:
+			continue
+		var top := door.position.y
+		if ShopSign.BOARDS.has(entry["label"]):
+			var hook: Variant = about(house["piece"])["sign"]
+			var hinge := point(house["piece"], at, hook) if hook != null else door.position + Vector2(-ShopSign.WIDE / 2.0, 1)
+			entry["node"] = ShopSign.build(entry["label"], hook == null)
+			entry["node"].position = hinge - at
+			root.add_child(entry["node"])
+			top = minf(top, hinge.y)
+			if root.has_meta("halo"):
+				ShopSign.light(root.get_meta("halo"))
+		# The nameplate rises over its door and its board.
+		entry["over"] = house["door"].y * TILE - top + 2.0
+
+
+## `piece` standing among the actors with its foot at `at` (map pixels),
+## see-through round a hero behind it: its shadow on the ground, its flags in
+## the wind, its chimneys' smoke, and at night its windows lit each at its own
+## minute of the evening, the lantern by its door, their light on the ground.
+## `empty`: nobody is home, nothing burns.
+static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> Node2D:
+	var family := family_of(piece)
+	var facts := WorldArt.about(family, piece)
+	var root := Node2D.new()
+	root.position = at
+	root.add_to_group("decor")
+	var house := WorldArt.sprite(family, piece)
+	MapLayer.see_through(house)
+	root.add_child(house)
+	for box: Array in facts["sway"]:
+		root.add_child(_part(family, piece, Rect2i(int(box[0]), int(box[1]), int(box[2]), int(box[3])), false, FLAG))
+	view.actors.add_child(root)
+	view.house_shadows.append(shadow_of(piece, at))
+	if empty:
+		return root
+	for chimney: Array in facts["chimneys"]:
+		SettlementsLayer.add_smoke_thread(view, point(piece, at, chimney), "forge" if piece in FORGES else "cottage")
+	var flame := Vector2i(int(facts["lamp"][0]), int(facts["lamp"][1])) if facts["lamp"] != null else Vector2i(-1, -1)
+	if flame.x >= 0:
+		root.set_meta("halo", _lantern(view, point(piece, at, facts["lamp"])))
+	for box: Rect2i in panes(piece):
+		var pane := _part(family, piece, box, true, PANE)
+		pane.visible = false
+		pane.set_meta("cell", Vector2i((at + pane.offset) / TILE))
+		root.add_child(pane)
+		view.panes.append(pane)
+		if not box.grow(1).has_point(flame) and WorldArt.foot(family, piece).y - box.end.y <= GROUND_FLOOR:
+			var light := Lights.make(Vector2(at.x + pane.offset.x + box.size.x / 2.0, at.y), MapView.WINDOW_SPILL, Lights.WINDOW, Lights.WINDOW_ENERGY, false, Lights.spill())
+			view.props.add_child(light)
+			pane.set_meta("light", light)
+	return root
+
+
+## A burnt house or a frame going up (`frames`), walked round and into: what
+## lies inside its posts flat on the ground, its back row and its front one
+## standing among the actors, each on its own foot.
+static func lay(view: MapView, frame: Dictionary) -> void:
+	for part: Sprite2D in slabs(frame):
+		if part.has_meta("flat"):
+			view.ground.add_child(part)
+		else:
+			part.add_to_group("decor")
+			view.actors.add_child(part)
+
+
+## The three parts of `frame`'s picture, the ground's (`flat`), the back's and
+## the front's, each at its place on the map with its foot at its origin.
+static func slabs(frame: Dictionary) -> Array[Sprite2D]:
+	var piece: String = frame["piece"]
+	var family := family_of(piece)
+	var whole := WorldArt.texture(family, piece)
+	var foot := WorldArt.foot(family, piece)
+	var rect: Rect2i = frame["rect"]
+	var back := foot.y - (rect.size.y - 1) * TILE
+	var out: Array[Sprite2D] = []
+	for span: Vector2 in [Vector2(back, foot.y - TILE), Vector2(0, back), Vector2(foot.y - TILE, whole.region.size.y)]:
+		var cut := AtlasTexture.new()
+		cut.atlas = whole.atlas
+		cut.region = Rect2(whole.region.position + Vector2(0, span.x), Vector2(whole.region.size.x, span.y - span.x))
+		var part := Sprite2D.new()
+		part.texture = cut
+		part.centered = false
+		var line := minf(span.y, foot.y)
+		part.position = foot_of(rect) + Vector2(0, line - foot.y)
+		part.offset = Vector2(-foot.x, span.x - line)
+		if out.is_empty():
+			part.set_meta("flat", true)
+		out.append(part)
+	return out
+
+
+## What shines of `piece` at night, each window, door and lantern apart, in
+## its own pixels: the blots of its night's picture, found once a session.
+static func panes(piece: String) -> Array[Rect2i]:
+	if not _panes.has(piece):
+		var out: Array[Rect2i] = []
+		var night := WorldArt.texture(family_of(piece), piece, 0, true)
+		if night != null:
+			if not _nights.has(night.atlas):
+				_nights[night.atlas] = night.atlas.get_image()
+			var shown: Image = (_nights[night.atlas] as Image).get_region(Rect2i(night.region))
+			var whole := Rect2i(Vector2i.ZERO, shown.get_size())
+			var lit := BitMap.new()
+			lit.create_from_image_alpha(shown)
+			# The bars of a window are dark: its panes joined over them.
+			lit.grow_mask(2, whole)
+			for blot: PackedVector2Array in lit.opaque_to_polygons(whole, 1.0):
+				var box := Rect2(blot[0], Vector2.ZERO)
+				for corner in blot:
+					box = box.expand(corner)
+				out.append(Rect2i(box).intersection(whole))
+		_panes[piece] = out
+	return _panes[piece]
+
+
+## What `piece` covers with its foot at `at` (map pixels), its walls and its roof
+## but not its chimneys: what the sun carries off as its shadow (ShadowsLayer).
+static func shadow_of(piece: String, at: Vector2) -> Rect2:
+	var facts := about(piece)
+	var size := Vector2(float(facts["cells"][0]), float(facts["cells"][1])) * TILE
+	return Rect2(at - Vector2(size.x / 2.0, size.y), size)
+
+
+## The `box` of `piece`'s picture (of its night's, `lit`) as a sprite of its
+## own over the whole, held by the same foot, moving as `look` says.
+static func _part(family: String, piece: String, box: Rect2i, lit: bool, look: Dictionary) -> Sprite2D:
+	var whole := WorldArt.texture(family, piece, 0, lit)
+	var cut := AtlasTexture.new()
+	cut.atlas = whole.atlas
+	cut.region = Rect2(whole.region.position + Vector2(box.position), box.size)
+	var sprite := Sprite2D.new()
+	sprite.texture = cut
+	sprite.centered = false
+	sprite.offset = Vector2(box.position) - WorldArt.foot(family, piece)
+	MapLayer.sway(sprite, look)
+	return sprite
+
+
+## The lantern by a door, its flame at `at`: a soft halo round it and its light
+## on the ground below; its glass is one of the house's panes.
+static func _lantern(view: MapView, at: Vector2) -> Node2D:
+	var halo := view._add_halo(at, MapView.LAMP_HALO - 3, MapView.LAMP_HALO_PEAK)
+	var light := Lights.make(at + Vector2(0, TILE * 0.75), SettlementsLayer.LANTERN_REACH, Lights.LAMP, SettlementsLayer.LANTERN_ENERGY, true)
+	view.props.add_child(light)
+	halo.set_meta("light", light)
+	return halo
