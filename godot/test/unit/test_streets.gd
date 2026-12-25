@@ -43,7 +43,7 @@ func test_each_age_paves_its_own_streets() -> void:
 	assert_eq(ages[4].get(GATE_ROAD), "sandstone", "and its avenue to the gate")
 	assert_eq(ages[4].get(BY_THE_FOUNTAIN), "basket", "basket weave round the fountain")
 	for tier in range(2, Town.MAX_TIER + 1):
-		assert_ne(Streets.tiles(ages[tier]), Streets.tiles(ages[tier - 1]), "age %d draws its own paving" % tier)
+		assert_ne(ages[tier], ages[tier - 1], "age %d draws its own paving" % tier)
 		for cell: Vector2i in [OUTSIDE, FARM_TRACK]:
 			assert_false(ages[tier].has(cell), "%s stays a dirt road at age %d" % [cell, tier])
 
@@ -122,40 +122,6 @@ func test_the_square_has_a_border_and_an_inlay() -> void:
 		assert_eq(city.get(cell), "sandstone", "sandstone beside the inlay at %s" % cell)
 	for cell: Vector2i in [Vector2i(44, 24), Vector2i(47, 24), Vector2i(33, 26), Vector2i(37, 26)]:
 		assert_eq(city.get(cell), "sandstone", "no line east or west: one line, from the hall's door, at %s" % cell)
-	# Soft edges: the setts join the cobbled streets and round off against
-	# the square's flags; the flags run whole up to them.
-	var mouth := Vector2i(32, 26)
-	assert_eq(Streets.mask(city, mouth) & 64, 64, "the setts run on into the west street's cobbles")
-	assert_eq(Streets.mask(city, mouth) & 4, 0, "and round off against the line in from it")
-	assert_eq(Streets.mask(city, Vector2i(33, 22)), Streets.FULL, "the sandstone whole up to the border")
-	assert_eq(Streets.mask(city, step), 16, "the line from the hall's door starts at its step, rounded off under the door and against the setts")
-	assert_eq(Streets.mask(city, Vector2i(40, 21)), 1 | 16, "and runs on into the rosette below")
-	# Laid over the setts (Tom, 2026-12-16): they run straight up to the
-	# basket's own edge, so the line's outline is one from the door down.
-	assert_eq(Streets.mask(city, step + Vector2i.LEFT) & 4, 4, "the setts run up to the line on its west")
-	assert_eq(Streets.mask(city, step + Vector2i.RIGHT) & 64, 64, "and on its east")
-	assert_eq(Streets.mask(city, Vector2i(40, 27)) & 16, 0, "the rosette rounds off on the border course at its foot")
-	assert_eq(Streets.mask(city, Vector2i(40, 28)) & 1, 1, "which runs straight up to it")
-
-
-## One edge between any two stones (Tom, 2026-12-16: « un peu moche la
-## superposition de brique »): where two looks meet on a cell's side, at
-## least one of them runs straight to it, so no two soft edges stack their
-## rims and notched corners there (the City's line through the setts and
-## its rosette's foot on them did). Every map with streets, at every age.
-func test_one_edge_between_two_stones() -> void:
-	var sides := {1: 16, 4: 64, 16: 1, 64: 4}
-	for map_id: String in ["town", "greyhold", "frostgate"]:
-		var grid := MapData.load_by_id(map_id).grid
-		for tier in range(Town.MAX_TIER + 1):
-			var paved := Streets.plan(map_id, grid, tier)
-			for cell: Vector2i in paved:
-				for side: int in sides:
-					var next: Vector2i = cell + Streets.NEIGHBOURS[side]
-					if paved.get(next, paved[cell]) == paved[cell]:
-						continue
-					var joined: bool = Streets.mask(paved, cell) & side or Streets.mask(paved, next) & sides[side]
-					assert_true(joined, "%s age %d: %s's %s and %s's %s both round off on their side" % [map_id, tier, cell, paved[cell], next, paved[next]])
 
 
 ## The fountain stands on its paving, centred (PIX-364). The grid marks one
@@ -217,51 +183,37 @@ func test_greyhold_and_the_frostgate_are_paved_at_any_age() -> void:
 	assert_true(Streets.plan("saltmere", MapData.load_by_id("saltmere").grid, Town.MAX_TIER).is_empty(), "a map with no areas paves nothing")
 
 
-## The pack's edge pieces by which neighbours are paved: alone, along a
-## street, at its end, in a corner; a cell paved all round takes a fill.
-func test_each_cell_takes_the_piece_for_its_neighbours() -> void:
-	var look: Dictionary = Streets.LOOKS["cobbles"]
-	var edges: Vector2i = look["edges"]
-	var piece := func(at: Vector2i) -> int: return at.y * Streets.COLUMNS + at.x
-	var alone := {Vector2i(5, 5): "cobbles"}
-	assert_eq(Streets.tile(alone, Vector2i(5, 5)), piece.call(edges + Vector2i(0, 3)), "a cell alone")
-	var block := {}
-	for y in 3:
-		for x in 3:
-			block[Vector2i(x, y)] = "cobbles"
-	assert_eq(Streets.mask(block, Vector2i(0, 1)), 1 | 2 | 4 | 8 | 16, "the left side's middle")
-	assert_eq(Streets.tile(block, Vector2i(0, 1)), piece.call(edges + Vector2i(8, 1)))
-	assert_eq(Streets.mask(block, Vector2i(1, 1)), Streets.FULL)
-	var fills: Array = look["fill"].map(func(at: Array) -> int: return int(at[1]) * Streets.COLUMNS + int(at[0]))
-	assert_has(fills, Streets.tile(block, Vector2i(1, 1)), "the middle paved all round takes a fill")
-	# Two looks meet in a straight join: each sees the other as paving.
-	block[Vector2i(1, 1)] = "sandstone"
-	assert_eq(Streets.mask(block, Vector2i(0, 1)), 1 | 2 | 4 | 8 | 16)
+## The ground's shader lays the paving (meadow.gdshaderinc) from a map of its
+## looks and a sheet of our own stones (tools/hand/ground.py): every look has
+## its square of the sheet, its stones no wider than the shader looks for
+## them, and each cell says its look, its wear and what lies in its joints.
+func test_the_stones_are_drawn_and_the_map_says_where_they_lie() -> void:
+	var sheet := (load(Meadow.SHEETS["land_stones"]) as Texture2D).get_image()
+	assert_eq(sheet.get_size(), Vector2i(4, 2) * 128)
+	for look in Streets.LOOKS.size():
+		var stones := 0
+		for y in 128:
+			for x in 128:
+				var texel := sheet.get_pixel(look % 4 * 128 + x, look / 4 * 128 + y)
+				assert(texel.r8 / 16 <= 7)
+				if texel.r8 >= 16:
+					stones += 1
+					if maxi(absi(texel.g8 / 8 - 16), absi(texel.b8 / 8 - 16)) >= 16:
+						fail_test("%s: a stone's middle out of reach at %d, %d" % [Streets.LOOKS[look], x, y])
+		assert_gt(stones, 1000, "%s has stones" % Streets.LOOKS[look])
+	var yard := {Vector2i(0, 0): "mossy", Vector2i(1, 0): "mossy", Vector2i(2, 0): "cobbles"}
+	var walked := {Vector2i(1, 0): true}
+	var map := Streets.laid(yard, Vector2i(4, 1), {Vector2i(2, 0): false}, walked, false).get_image()
+	var look_of := func(look: String) -> int: return Streets.LOOKS.find(look) + 1
+	assert_eq([map.get_pixel(0, 0).r8, map.get_pixel(0, 0).g8, map.get_pixel(0, 0).b8], [look_of.call("mossy"), 0, 1], "grass in the flags' joints")
+	assert_eq(map.get_pixel(1, 0).b8, 0, "but where folk walk")
+	assert_eq([map.get_pixel(2, 0).r8, map.get_pixel(2, 0).g8, map.get_pixel(2, 0).b8], [look_of.call("cobbles"), 1, 0], "the street worn")
+	assert_eq(map.get_pixel(3, 0).r8, 0, "nothing laid past them")
+	assert_eq(Streets.laid(yard, Vector2i(4, 1), {}, walked, true).get_image().get_pixel(1, 0).b8, 2, "snow in every joint under the snow")
 
 
-## Every one of the 256 neighbourhoods reduces to a piece the block holds.
-func test_every_neighbourhood_has_its_piece() -> void:
-	var made := {}
-	for tile: int in Streets.pieces():
-		made[tile] = true
-	for bits in 256:
-		var paved := {Vector2i.ZERO: "gravel"}
-		for bit: int in Streets.NEIGHBOURS:
-			if bits & bit:
-				paved[Streets.NEIGHBOURS[bit]] = "gravel"
-		var tile := Streets.tile(paved, Vector2i.ZERO)
-		assert_true(made.has(tile), "neighbours %d: tile %d is one of the pieces" % [bits, tile])
-
-
-## Drawn on the town's tileset, so made with it up front (One Reach,
-## PIX-269), and the data names only looks there are, on maps there are.
-func test_the_pieces_are_made_ahead_and_the_data_is_whole() -> void:
-	var town := {}
-	for tile: int in PunyTown.pieces():
-		town[tile] = true
-	for tile: int in Streets.pieces():
-		assert_true(town.has(tile), "paving tile %d made with the town's tileset" % tile)
-		assert_lt(tile / Streets.COLUMNS, 132, "on the sheet")
+## The data names only looks there are, on maps there are.
+func test_the_data_is_whole() -> void:
 	var doc := SaveCodec.parse_json(FileAccess.get_file_as_string(Streets.DATA)) as Dictionary
 	for map_id: String in doc:
 		var data := MapData.load_by_id(map_id)
@@ -283,8 +235,6 @@ func test_the_pieces_are_made_ahead_and_the_data_is_whole() -> void:
 				var inlay: Dictionary = area.get("inlay", {})
 				for i: Array in inlay.get("rects", []):
 					assert_true(rect.encloses(Rect2i(int(i[0]), int(i[1]), int(i[2]), int(i[3]))), "%s's %s: its inlay inside it" % [map_id, area["name"]])
-	for look: String in Streets.KERBED:
-		assert_true(Streets.LOOKS.has(look))
 
 
 ## No street runs into the water (PIX-390): Tom found the south street's

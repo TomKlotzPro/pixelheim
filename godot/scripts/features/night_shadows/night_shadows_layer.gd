@@ -209,14 +209,14 @@ static func occluder_of(size: Vector2, bits: int) -> LightOccluder2D:
 
 
 ## What lies flat on the ground and wasn't yet floor to the lights
-## (Lights.FLOOR) is now: the paving, the roads' wear and verges, the flat
-## flowers, and what lies beside the tile layers (field decor, crops,
+## (Lights.FLOOR) is now: the flat flowers, and what lies beside the tile
+## layers (field decor, crops,
 ## floors), so a shadow falls on a square as on the grass round it. The
 ## layers that stand (houses, crowns, ramparts) are left: lit, unshadowed.
 static func _flatten(view: MapView) -> void:
 	if view.ground == null or not is_instance_valid(view.ground):
 		return
-	var flat: Array = [view.paving_layer, view.wear_layer, view.verge_layer, view.layers.get("flowers")]
+	var flat: Array = [view.layers.get("flowers")]
 	for child: Node in view.ground.get_children():
 		if child is CanvasItem and not child is TileMapLayer:
 			flat.append(child)

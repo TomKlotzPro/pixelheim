@@ -18,6 +18,15 @@ extends RefCounted
 ## changes: the grid, and so where the hero walks, doesn't. Worked out a few
 ## rows a slice (KeptGround), or at once (`image`); pure.
 
+## What a road is on a map.
+const ROAD := "path"
+## A road up to this many cells across, between ground that isn't road, is a
+## lane, carts' ruts down its middle; anything wider (a square, a crossing)
+## is worn but not rutted.
+const MAX_WIDTH := 3
+## Which way a lane runs.
+const ACROSS := 0
+const DOWN := 1
 ## How many cells past the map's edges the mask reaches: the ground drawn
 ## past them (MapView.EDGE_PAD), and the two more its field reads.
 const RING := 6
@@ -104,9 +113,9 @@ func read_rows(from: int, to: int) -> void:
 		var y := row - RING - 1
 		for x in range(-RING - 1, _size.x + RING + 1):
 			var cell := Vector2i(x, y)
-			var tile := RoadWear.ground_at(_look, _beyond, cell)
-			if tile == RoadWear.ROAD:
-				var lane := RoadWear.lane_of(_look, _beyond, cell)
+			var tile := ground_at(_look, _beyond, cell)
+			if tile == ROAD:
+				var lane := lane_of(_look, _beyond, cell)
 				_weights[cell] = weight(_look, _beyond, cell, lane)
 				for dy in range(-1, 2):
 					for dx in range(-1, 2):
@@ -159,7 +168,7 @@ func _turns(vy: int) -> void:
 
 ## Road cell `cell`'s weight: 1, or less over its lane's last cells before
 ## an end in the open (TAPER). A crossing, a bend or a square weighs whole.
-static func weight(look: Dictionary, beyond: Callable, cell: Vector2i, lane := RoadWear.lane_of(look, beyond, cell)) -> float:
+static func weight(look: Dictionary, beyond: Callable, cell: Vector2i, lane := lane_of(look, beyond, cell)) -> float:
 	if lane.is_empty():
 		return 1.0
 	var from_end := ends_in(look, beyond, cell, lane[0])
@@ -167,19 +176,19 @@ static func weight(look: Dictionary, beyond: Callable, cell: Vector2i, lane := R
 
 
 ## How many cells road cell `cell` lies from its lane's end in OPEN ground,
-## either way along `axis` (RoadWear.ACROSS or DOWN): 0 the last, 1 the one
+## either way along `axis` (ACROSS or DOWN): 0 the last, 1 the one
 ## before; -1 further, or where the lane runs on into anything else (a door,
 ## a bridge, stone, the map beside). A lane that ends beside another running
 ## on narrows the road into it; the other runs on whole.
 static func ends_in(look: Dictionary, beyond: Callable, cell: Vector2i, axis: int) -> int:
-	var along := Vector2i.RIGHT if axis == RoadWear.ACROSS else Vector2i.DOWN
+	var along := Vector2i.RIGHT if axis == ACROSS else Vector2i.DOWN
 	var nearest := -1
 	for way: int in [1, -1]:
 		for from_end in 2:
 			var at: Vector2i = cell + along * way * from_end
-			if RoadWear.ground_at(look, beyond, at) != RoadWear.ROAD:
+			if ground_at(look, beyond, at) != ROAD:
 				break
-			if RoadWear.ground_at(look, beyond, at + along * way) in OPEN:
+			if ground_at(look, beyond, at + along * way) in OPEN:
 				if nearest < 0 or from_end < nearest:
 					nearest = from_end
 				break
@@ -209,3 +218,31 @@ func _alpha(cell: Vector2i, edge: bool) -> float:
 		return 1.0 if edge else 0.0
 	var calm := clampf((_cornered.get(cell, CALM_FAR) - CALM_NEAR) / (CALM_FAR - CALM_NEAR), 0.0, 1.0)
 	return ((128 if edge else 0) + roundi(calm * 127.0)) / 255.0
+
+
+## Where in a road `cell` lies: [which way it runs, its width in cells, the
+## cell's place counted from the left or top], or [] for a crossing, a bend
+## or a square (wider than MAX_WIDTH both ways).
+static func lane_of(grid: Dictionary, beyond: Callable, cell: Vector2i) -> Array:
+	var left := _run(grid, beyond, cell, Vector2i.LEFT)
+	var up := _run(grid, beyond, cell, Vector2i.UP)
+	var along_x := left + _run(grid, beyond, cell, Vector2i.RIGHT) + 1
+	var along_y := up + _run(grid, beyond, cell, Vector2i.DOWN) + 1
+	if along_y <= MAX_WIDTH and along_x > along_y:
+		return [ACROSS, along_y, up]
+	if along_x <= MAX_WIDTH and along_y > along_x:
+		return [DOWN, along_x, left]
+	return []
+
+
+## Road cells from `cell` toward `step`, up to MAX_WIDTH + 1.
+static func _run(grid: Dictionary, beyond: Callable, cell: Vector2i, step: Vector2i) -> int:
+	var count := 0
+	while count <= MAX_WIDTH and ground_at(grid, beyond, cell + step * (count + 1)) == ROAD:
+		count += 1
+	return count
+
+
+## The ground at `cell`: the map's, or past its edges what lies there.
+static func ground_at(grid: Dictionary, beyond: Callable, cell: Vector2i) -> String:
+	return grid[cell] if grid.has(cell) else beyond.call(cell)

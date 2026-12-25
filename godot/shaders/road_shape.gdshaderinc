@@ -30,11 +30,12 @@ const float ROAD_STILL = 3.0;
 // Where the field's edge falls: Shade's dirt meets his grass some 5.5 art
 // pixels past a straight road's cells (the field's value there).
 const float ROAD_GROUND_EDGE = 0.2557;
-// How far the edge swings and frays, in art pixels from end to end, never
+// How far the edge swings, is bitten and frays, in art pixels from end to end, never
 // past ROAD_OUT with its wander (the next cell's middle row, where the mask
 // ends); and what road_edge says where no road's edge is near.
 const float ROAD_OUT = 9.5;
 const float ROAD_SWING = 7.0;
+const float ROAD_BITTEN = 5.0;
 const float ROAD_FRAY = 3.4;
 const float ROAD_FAR = 64.0;
 // Shade's grass, the greens and yellows of his dirt's edge from the grass
@@ -139,9 +140,11 @@ vec3 road_edge(vec2 px, float swing, vec4 fine, out vec2 level) {
 	float out_px = (ROAD_GROUND_EDGE - field.x) / slope;
 	// The field falls off ever slower: brought back to pixels past its edge.
 	out_px /= 1.0 + 0.06 * max(out_px, 0.0);
-	out_px -= min(road_worn(p, swing) + (swing - 0.5) * ROAD_SWING + (fine.b - 0.5) * ROAD_FRAY, ROAD_OUT);
+	float bitten = land_broad(px * 2.7 + 90.0).b - 0.5;
+	out_px -= min(road_worn(p, swing) + (swing - 0.5) * ROAD_SWING + bitten * ROAD_BITTEN + (fine.b - 0.5) * ROAD_FRAY, ROAD_OUT);
 	level = here.b > 0.5 ? vec2(field.x, slope) : vec2(0.0);
-	return vec3(out_px + fine.a * max(-way.y, 0.0), way);
+	// Blades stand over it from the near side, and lean over it from the sides.
+	return vec3(out_px + fine.a * max(-way.y, 0.0) + max(land_fine(px.yx).a - 1.0, 0.0) * abs(way.x) * 0.8, way);
 }
 
 // The cell whose tone the tint mask's texel `texel` (read at map pixel `p`)

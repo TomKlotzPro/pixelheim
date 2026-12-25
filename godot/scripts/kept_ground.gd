@@ -72,10 +72,8 @@ var shade_image: Image
 var shade_map: ImageTexture
 var _shaded := 0
 ## The open ground's small things (Scatter.detail: cell -> GroundDetail's
-## tile) and, with the paid pack, the Medieval Age's patches of green and
-## snow (OpenGround.plan: cell -> its tile), PIX-305.
+## tile), PIX-305.
 var details := {}
-var patches := {}
 ## The rock by the ash that burns (AshLand.burnt, PIX-308): cell -> true.
 ## No pines crown it; dead trees stand on it (MapView).
 var burnt := {}
@@ -273,15 +271,6 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 			sanding.read_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
 		slices.add_each("kept_sand_shape", ceili(sanding.draw_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
 			sanding.draw_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
-	# The Medieval Age's patches in the open land only: in Pixelheim's yards
-	# and gardens, a few cells across, one read as a rug laid on the lawn.
-	if kept._plane:
-		var origin := ReachPlane.origin(data.id)
-		var lattice := {}
-		var kind := {}
-		slices.add_each("kept_patch", cell_slices, func(i: int) -> void:
-			OpenGround.rows(look, data.size, data.regions, origin, i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE, lattice, kind))
-		slices.add("kept_patch_shape", func() -> void: kept.patches = OpenGround.shape(kind))
 	# The ground under the forest, darker (PIX-309).
 	slices.add_each("kept_shade", cell_slices, func(i: int) -> void:
 		if kept.shade_image == null:

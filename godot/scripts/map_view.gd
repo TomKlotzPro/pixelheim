@@ -55,8 +55,7 @@ var rim_layer: TileMapLayer
 var crown_layer: TileMapLayer
 var _objects_layer: TileMapLayer
 var _growth_layer: TileMapLayer
-## The open ground's patches and small things (PIX-305).
-var patch_layer: TileMapLayer
+## The open ground's small things (PIX-305).
 var detail_layer: TileMapLayer
 ## The Ash's cinders, lit by nothing but themselves (PIX-308).
 var ember_layer: TileMapLayer
@@ -69,20 +68,10 @@ var snags := {}
 var snags_past := {}
 var workings := {}
 var worked := {}
-## The streets' paving in the Medieval Age's stone, by the town's age, and
-## the roads' wear and verges (PIX-307): the look each street takes
-## (Streets.plan), what of it is paved (with the paid pack: all of it) and
-## each paved cell's tile, and the layers they lie on, over the ground and
-## under the cliffs standing in it.
+## The look each street takes by the town's age (Streets.plan, PIX-307), and
+## the paved cells its traffic has worn (Streets.worn, PIX-382 step 4).
 var streets := {}
-var street_tiles := {}
-var _paved := {}
-## The paved cells the town's traffic has worn (Streets.worn, PIX-382 step 4).
 var worn_paving := {}
-var _street_bands: Array[Dictionary] = []
-var paving_layer: TileMapLayer
-var wear_layer: TileMapLayer
-var verge_layer: TileMapLayer
 ## Pixelheim's rampart in the Medieval Age's stone: whole, and scorched.
 var _rampart_layers: Array[TileMapLayer] = []
 ## Every material that reads the region's masks (region_tint.gdshader), to

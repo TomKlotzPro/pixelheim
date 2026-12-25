@@ -280,10 +280,8 @@ func test_a_flame_against_what_stands_lights_softly() -> void:
 
 func test_shadows_fall_on_the_ground_and_never_on_what_stands() -> void:
 	var view := _draw("town")
-	for flat: TileMapLayer in [view.ground_layer, view.wear_layer, view.verge_layer, view.detail_layer]:
+	for flat: TileMapLayer in [view.ground_layer, view.detail_layer]:
 		assert_ne(flat.light_mask & NightShadows.SCENERY, 0, "the ground takes them")
-	if view.paving_layer != null:
-		assert_ne(view.paving_layer.light_mask & NightShadows.SCENERY, 0, "the square's paving too")
 	assert_eq(view.crown_layer.light_mask & NightShadows.SCENERY, 0, "the forest's crowns don't")
 	if view.layers.has("pieces"):
 		assert_eq((view.layers["pieces"] as CanvasItem).light_mask & NightShadows.SCENERY, 0, "nor the houses")

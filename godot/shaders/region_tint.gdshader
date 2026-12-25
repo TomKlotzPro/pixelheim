@@ -338,6 +338,20 @@ vec2 snow_frayed(vec2 read, vec2 at) {
 	return snow_tone(here) != snow_tone(there) && !road_tone(here) && !road_tone(there) ? read + fray : read;
 }
 
+// Whether ash lies beside the road's art pixel `px`, two cells and a half off
+// it either way: a road of no region's own is grey with it there.
+bool ash_beside(vec2 px, vec3 broad, vec4 fine) {
+	vec2 read = px + 0.5 - map_origin - mask_origin + vec2(broad.b - 0.5, fine.r - 0.5) * 2.0 * CELL;
+	for (int i = 0; i < 4; i++) {
+		vec2 off = (i < 2 ? vec2(float(i) * 2.0 - 1.0, 0.0) : vec2(0.0, float(i) * 2.0 - 5.0)) * 2.5 * CELL;
+		vec4 mask = texture(tint_map, (floor((read + off) / CELL) + 0.5) * CELL / map_pixels);
+		if (tone_kind(mask.a) == KIND_TONE && tinted(mask.rgb, ASH_TINT)) {
+			return true;
+		}
+	}
+	return false;
+}
+
 // The tone over the art pixel `px`: the mask's texel (hue, and the kind in
 // its alpha) of the one cell it's read from (tone_bent), the snow's edge
 // frayed (snow_frayed). Where a country road meets open ground, the road's
@@ -359,7 +373,10 @@ int land_of(vec3 hue, int kind, bool on_road, bool dirt) {
 	if (kind == KIND_NONE || (kind == KIND_FRINGE && (on_road || !dirt))) {
 		return on_road || dirt ? LAND_EARTH : 0;
 	}
-	if (tinted(hue, SNOW_TINT) || tinted(hue, STONE_TINT)) {
+	if (tinted(hue, STONE_TINT)) {
+		return LAND_RIME;
+	}
+	if (tinted(hue, SNOW_TINT)) {
 		return on_road ? LAND_RIME : LAND_SNOW;
 	}
 	if (tinted(hue, HEALED_TINT)) {
@@ -507,9 +524,16 @@ void fragment() {
 		// The land, by our own hand (meadow.gdshaderinc).
 		dirt = on_road || (road.x >= ROAD_FAR && !is_grass(base.rgb));
 		int land = land_of(tint.rgb, kind, on_road, dirt);
+		if (on_road && land == LAND_EARTH && ash_beside(art, broad, fine)) {
+			land = LAND_CINDER;
+		}
 		puddle = ground_life && land == LAND_MIRE && puddled(art);
+		vec3 laid;
 		if (puddle) {
 			base.rgb = puddle_color(art);
+		} else if (paved_ink(art, broad, fine, laid)) {
+			base.rgb = laid;
+			dirt = true;
 		} else if (on_road || land >= LAND_EARTH) {
 			base.rgb = road_at(art, land, broad, fine, on_road ? -road.x : ROAD_FAR, road.yz, level);
 			dirt = true;

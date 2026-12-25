@@ -8,15 +8,28 @@ python -B ground.py   writes godot/assets/world/land_*.png:
                road's clods, blue an edge's fray (its top five bits) and how tall the blade there stands (its low three);
   land_marks   what lies on it, a tone or a colour of the marks' row a pixel (CODE apart): red tufts, 32 px blocks from
                bare (top row) to thick, green the ash's cracks and embers, 128 px blocks, blue the snow's combing, 64 px;
-               its right half what lies on a road, red, 32 px blocks.
+               its right half what lies on a road, red, 32 px blocks;
+  land_stones  the pavings (LOOKS, streets.gd's order) and the hoed soil, 128 px each, seamless: red what a pixel is of
+               its stone (0 what lies under, 1 the joint, 2 its shaded side, 3..5 its face, 6 its lit side, 7 a gleam),
+               green and blue how far its stone's middle is (16 more, by 8): a stone is laid whole where its middle is.
 Nothing in a block touches its border, so the shader deals them by a hash, mirrored or not, and no field repeats.
 """
 from kit import *
 
-LANDS = ['dry', 'dryish', 'grass', 'deepish', 'deep', 'mire', 'snow', 'ash', 'earth', 'rime', 'cinder', 'soil']
+LANDS = ['dry', 'dryish', 'grass', 'deepish', 'deep', 'peat', 'snow', 'ash', 'earth', 'rime', 'cinder', 'soil']
 MARKS = [C('plaster', 5), C('thatch', 5), C('thatch', 3), C('red', 2), C('lilac', 2), C('lilac', 1), C('flame', 0), C('flame', 2)]
 WHITE, GOLD, OCHRE, RED, LILAC, VIOLET, EMBER, FLARE = range(8, 16)
 STONES = [C('stone', t) for t in (1, 2, 3, 4, 5)] + [C('grass', 2), C('grass', 3), C('grass', 4)]
+LOOKS = {  # joint, shaded side, three of its face, lit side, gleam
+    'gravel':    [('earth', 3), ('earth', 3), ('rime', 3), ('plaster', 2), ('stone', 4), ('plaster', 3), ('stone', 5)],
+    'cobbles':   [('stone', 2), ('rime', 2), ('rime', 3), ('stone', 3), ('stone', 3), ('stone', 4), ('stone', 5)],
+    'flags':     [('stone', 2), ('rime', 2), ('rime', 3), ('stone', 3), ('stone', 3), ('stone', 4), ('stone', 5)],
+    'sandstone': [('earth', 3), ('earth', 4), ('earth', 5), ('plaster', 3), ('plaster', 3), ('plaster', 4), ('plaster', 5)],
+    'mossy':     [('stone', 2), ('stone', 3), ('stone', 3), ('stone', 4), ('stone', 4), ('stone', 5), ('stone', 5)],
+    'setts':     [('rime', 1), ('stone', 2), ('stone', 2), ('rime', 2), ('rime', 2), ('rime', 3), ('stone', 4)],
+    'basket':    [('earth', 3), ('earth', 3), ('earth', 4), ('earth', 4), ('timber', 4), ('earth', 5), ('plaster', 4)],
+    'soil':      [('soil', 1), ('soil', 1), ('soil', 2), ('soil', 2), ('soil', 3), ('soil', 4), ('soil', 5)],
+}
 CODE = 16  # between two codes in a channel: 0 nothing, 1..7 a tone of the land's (tone + 1), 8..15 a mark
 N = 256
 
@@ -52,8 +65,8 @@ def shapes():
 
 
 def grain():
-    streak = wrapped(1.7, 14, 6)
-    mid = .72 * wrapped(21, 9, 12, 2) + .28 * streak
+    streak = wrapped(1.7, 9, 6)
+    mid = .79 * wrapped(21, 9, 12, 2) + .21 * streak
     clod = .55 * wrapped(14, 18, 5) + .45 * wrapped(4.2, 15, 2)
     fray = .6 * wrapped(13, 3) + .4 * wrapped(5, 4)
     g = rng(6)
@@ -215,19 +228,162 @@ def pebbles():
     return whole
 
 
+P = 128
+
+
+class Paving:
+    """One look's square, that comes round both ways."""
+
+    def __init__(self, seed):
+        self.g = rng(seed)
+        self.code = np.zeros((P, P), int)
+        self.off = np.zeros((P, P, 2), int)
+
+    def dot(self, x, y, code, mx, my):
+        self.code[y % P, x % P] = code
+        self.off[y % P, x % P] = (mx - x, my - y)
+
+    def stone(self, x, y, w, h, round_by=1, rough=0.0):
+        """A stone w by h with its joint right of it and under it."""
+        g, mx, my = self.g, x + w // 2, y + h // 2
+        round_by = min(round_by, w // 4)
+        face = int(g.choice([3, 4, 4, 4, 5]))
+        # How far along each side its light and its shade run, unbroken.
+        lit = [int(n * (1 - rough * g.random())) for n in (w, h * .8)]
+        dark = [int(n * rough * 1.6 * g.random()) for n in (w, h)]
+        for j in range(h + 1):
+            for i in range(w + 1):
+                corner = min(i, w - 1 - i) + min(j, h - 1 - j) < round_by
+                if i >= w or j >= h or corner:
+                    code = 1
+                elif (j == 0 and i < lit[0]) or (i == 0 and j < lit[1]):
+                    code = 6
+                elif (j == h - 1 and i > dark[0]) or (i == w - 1 and j > dark[1]):
+                    code = 2
+                else:
+                    code = face
+                self.dot(x + i, y + j, code, mx, my)
+        return mx, my
+
+    def cut(self, low, high):
+        """Lengths from `low` to `high` that add up to P."""
+        out = []
+        while sum(out) < P:
+            out.append(int(self.g.integers(low, high + 1)))
+        over = sum(out) - P
+        while over:
+            i = int(self.g.integers(len(out)))
+            if out[i] > low - 1:
+                out[i] -= 1
+                over -= 1
+        return out
+
+    def courses(self, tall, wide, round_by, rough, split=0.0):
+        y = 0
+        for h in self.cut(*tall):
+            x = int(self.g.integers(P))
+            for w in self.cut(*wide):
+                if self.g.random() < split and h > 8:
+                    k = h // 2
+                    self.stone(x, y, w - 1, k - 1, round_by, rough)
+                    self.stone(x, y + k, w - 1, h - k - 1, round_by, rough)
+                else:
+                    mx, my = self.stone(x, y, w - 1, h - 1, round_by, rough)
+                    if split and self.g.random() < .22:  # a crack, or a corner gone
+                        cx = x + int(self.g.integers(4, max(5, w - 4)))
+                        for j in range(int(self.g.integers(3, h))):
+                            self.dot(cx + j // 2, y + j, 2, mx, my)
+                x += w
+            y += h
+
+    def sheet(self):
+        return np.dstack([self.code * CODE, (self.off[..., 0] + 16) * 8, (self.off[..., 1] + 16) * 8]).astype(np.uint8)
+
+
+def gravel():
+    p, g = Paving(810), rng(811)
+    lie = wrapped(26, 812, 13)[:P, :P]
+    lie = np.minimum(lie, 1) * .6 + .4 * np.roll(lie, (64, 64), (0, 1))
+    sway = [(wrapped(16, k)[:P, :P] - .5) * 18 for k in (813, 814)]
+    for _ in range(1100):
+        x, y = int(g.integers(P)), int(g.integers(P))
+        if g.random() > (lie[y, x] - .42) * 2.4:
+            continue
+        w, h = [(1, 1), (2, 1), (2, 2), (3, 2)][g.integers(4)]
+        mx, my = x + int(sway[0][y, x]), y + int(sway[1][y, x])
+        face = int(g.choice([3, 4, 5, 6]))
+        for j in range(h):
+            for i in range(w):
+                p.dot(x + i, y + j, min(face + 1, 6) if j == 0 and i < 2 and h > 1 else face, mx, my)
+        if h > 1:
+            for i in range(w):
+                p.dot(x + i, y + h, 2, mx, my)
+    return p
+
+
+def soil():
+    """Ridges eight pixels apart, thrown up by the hoe in clods, the furrow between them dark."""
+    p, g = Paving(820), rng(821)
+    p.code[:] = 1
+    profile = [6, 5, 5, 4, 4, 3, 1, 1]
+    for ridge in range(P // 8):
+        x = 0
+        for w in p.cut(5, 11):
+            up, face = int(g.integers(-1, 1)), int(g.integers(0, 3))
+            for i in range(w):
+                for j in range(8):
+                    code = profile[j]
+                    if j == 0 and (i == 0 or i == w - 1):
+                        code = 1
+                    if j in (1, 2) and i == w - 1:
+                        code = 3
+                    if face == 0 and code in (4, 5):
+                        code -= 1
+                    if j == 1 and face == 2 and 1 < i < 4:
+                        code = 7
+                    p.dot(x + i, ridge * 8 + (j + up) % 8, code, x + w // 2, ridge * 8 + 3)
+            x += w
+    return p
+
+
+def basket():
+    p = Paving(830)
+    for by in range(0, P, 8):
+        for bx in range(0, P, 8):
+            for k in (0, 4):
+                if (bx + by) // 8 % 2:
+                    p.stone(bx, by + k, 7, 3, 0, .3)
+                else:
+                    p.stone(bx + k, by, 3, 7, 0, .3)
+    return p
+
+
+def stones():
+    cobbles, flags, sand, mossy, setts = (Paving(k) for k in (801, 802, 803, 804, 805))
+    cobbles.courses((6, 8), (7, 12), 2, .7)
+    flags.courses((10, 13), (14, 24), 1, .5, .2)
+    sand.courses((11, 15), (15, 25), 1, .7, .16)
+    mossy.courses((10, 14), (13, 23), 1, .6, .2)
+    setts.courses((5, 6), (6, 8), 1, .5)
+    looks = [gravel(), cobbles, flags, sand, mossy, setts, basket(), soil()]
+    return np.vstack([np.hstack([p.sheet() for p in looks[k:k + 4]]) for k in (0, 4)])
+
+
 def inks():
-    out = np.zeros((len(LANDS) + 2, 8, 3), np.uint8)
+    out = np.zeros((len(LANDS) + 2 + len(LOOKS), 8, 3), np.uint8)
     for j, name in enumerate(LANDS):
         for tone in range(8):
             out[j, tone] = DAY[C(name, tone)]
-    out[-2:] = [[DAY[c] for c in row] for row in (MARKS, STONES)]
+    out[len(LANDS):len(LANDS) + 2] = [[DAY[c] for c in row] for row in (MARKS, STONES)]
+    out[len(LANDS) + 2:, 1:] = [[DAY[C(*c)] for c in row] for row in LOOKS.values()]
+    out[-1, 0] = DAY[C('soil', 0)]  # a field's far lip
     return out
 
 
 def make(folder=WORLD):
     os.makedirs(folder, exist_ok=True)
     marks = np.hstack([np.dstack([tufts(), cracks(), combed()]), np.dstack([pebbles(), np.zeros((N, N, 2), int)])]) * CODE
-    for name, a in (('inks', inks()), ('shapes', shapes()), ('grain', grain()), ('marks', marks.astype(np.uint8))):
+    for name, a in (('inks', inks()), ('shapes', shapes()), ('grain', grain()), ('marks', marks.astype(np.uint8)), ('stones', stones())):
         Image.fromarray(a).save(os.path.join(folder, 'land_%s.png' % name))
 
 

@@ -178,7 +178,6 @@ func test_a_drawn_town_leaves_no_plain_piece_flat() -> void:
 		assert_eq(stands.get_shader_parameter("relief_tiles"), false, "as sprites")
 	assert_eq(view.canopy.get_shader_parameter("relief_form"), Relief.DOMED, "the forest's crowns domed")
 	assert_true(view.canopy.get_shader_parameter("relief_tiles") in [null, true], "as tiles")
-	assert_eq(view.paving_layer.material, Relief.material(Relief.CARVED, true), "the paving carved")
 	for piece: Node in view.stand.find_children("*", "Sprite2D", true, false):
 		var sprite := piece as Sprite2D
 		if sprite.region_enabled and sprite.region_rect.size.y == HamletArt.AWNING:
@@ -194,24 +193,11 @@ func test_a_drawn_town_leaves_no_plain_piece_flat() -> void:
 
 
 ## The Medieval Age's stone, from ids alone (no pack needed): only great
-## stones, the flags', the sandstone's and the mossy flags' fills, the
-## keep's and Morvax's stone walls, the rampart; never the gravel, the
-## cobbles, the setts, any set's edge stones (lumped, hatch strokes round a
-## paving's rim), the basket's bricks, a room's floor or planks (3-px rows
-## pillowed, a corrugation), the town's plaster nor a roof (PIX-529's
-## pictures: a set that reads noisy goes flat).
+## stones, the keep's and Morvax's stone walls, the rampart; never a room's
+## floor or planks (3-px rows pillowed, a corrugation), the town's plaster
+## nor a roof (PIX-529's pictures: a set that reads noisy goes flat).
 func test_the_carved_stones() -> void:
 	var stone := Relief.carved()
-	var at := func(cell: Variant) -> int:
-		return int(cell[1]) * PunyTown.COLUMNS + int(cell[0])
-	for look: String in Streets.LOOKS:
-		var paving: Dictionary = Streets.LOOKS[look]
-		for fill: Array in paving["fill"]:
-			assert_eq(stone.get(at.call(fill)), Relief.JOINT if look in Relief.FLAGS and paving["fill"] != Streets.COBBLES else null, "%s's fill" % look)
-		for row: int in Streets.BLOCK.size():
-			for column: int in (Streets.BLOCK[row] as Array).size():
-				if int(Streets.BLOCK[row][column]) >= 0:
-					assert_false(stone.has(at.call(Vector2i(paving["edges"]) + Vector2i(column, row))), "%s's edge stones lie flat" % look)
 	for tile: int in Rampart.WALL.values() + Rampart.TOWER:
 		assert_eq(stone.get(tile), Relief.JOINT, "tile %d carved" % tile)
 	for tile: int in PunyInterior.STONE + PunyInterior.PLANKS:
@@ -223,9 +209,8 @@ func test_the_carved_stones() -> void:
 	assert_false(stone.has(PunyTown.GABLE_TOP[0]), "a roof stays flat")
 	var map := Relief.joints().get_image()
 	assert_eq(map.get_size(), Vector2i(PunyTown.COLUMNS, PunyTown.ROWS), "a texel a tile")
-	assert_almost_eq(map.get_pixel(24, 32).r, Relief.JOINT, 0.01, "a sandstone flag")
-	for flat: Vector2i in [Vector2i(27, 109), Vector2i(30, 40), Vector2i(34, 48)]:
-		assert_eq(map.get_pixel(flat.x, flat.y).r, 0.0, "a basket brick, a cobble, an edge stone")
+	var tower: int = Rampart.TOWER[0]
+	assert_almost_eq(map.get_pixel(tower % PunyTown.COLUMNS, tower / PunyTown.COLUMNS).r, Relief.JOINT, 0.01, "a tower's stone")
 	var plaster: int = PunyInterior.WALLS[0]
 	assert_eq(map.get_pixel(plaster % PunyTown.COLUMNS, plaster / PunyTown.COLUMNS).r, 0.0, "plaster")
 
@@ -233,7 +218,7 @@ func test_the_carved_stones() -> void:
 ## The relief's taps keep to a tile at RELIEF_PITCH 18 on a tile layer's
 ## sheet: a TileSet pads each 16 px tile with a copy of its edge.
 func test_the_tile_sheets_are_padded_as_the_relief_reads_them() -> void:
-	var sets: Array[TileSet] = [PunyTerrain.tileset(), RoadWear.tileset(), GroundDetail.tileset(), PunyDungeon.sheet().tileset, RuinArt.tileset(), DungeonArt.tileset()]
+	var sets: Array[TileSet] = [PunyTerrain.tileset(), GroundDetail.tileset(), PunyDungeon.sheet().tileset, RuinArt.tileset(), DungeonArt.tileset()]
 	sets.append(PunyTown.tileset())
 	for tileset: TileSet in sets:
 		for i: int in tileset.get_source_count():

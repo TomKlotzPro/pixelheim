@@ -41,6 +41,7 @@ const int LAND_RIME = 9;
 const int LAND_CINDER = 10;
 const int LAND_SOIL = 11;
 const int LAND_MARKS = 12;
+const int LAND_PAVED = 14;
 // Under this the drifts' noise is the darker tone, over that the lighter;
 // what the grass's height moves it by; and worn this far down, bare earth.
 const float DRIFT_DARK = 0.37;
@@ -171,8 +172,8 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, o
 	if (out_px < 1.0 && way.x > 0.3) {
 		return land_ink(land, 2);
 	}
-	if (out_px < 1.0 && (way.y < -0.3 || way.x < -0.3)) {
-		return land_ink(land, fine.a > 1.5 ? 5 : 4);
+	if (out_px < 1.0 && (way.y < -0.3 || (way.x < -0.3 && fine.g > 0.45))) {
+		return land_ink(land, fine.a > 1.5 && way.y < -0.3 ? 5 : 4);
 	}
 	vec4 block = land_block(px, 32.0);
 	float pick = ground_hash(block.xy + 0.5);
@@ -212,4 +213,89 @@ vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec
 	float pick = ground_hash(block.xy + 7.5);
 	int code = land_mark(block, 32.0, vec2(8.0 + floor(pick * 8.0), floor(fract(pick * 13.7) * 8.0)), pick, 0);
 	return land_marked(code, land, tone, LAND_MARKS + 1);
+}
+
+// What is laid over the land (streets.gd): `paved_map`, a cell a texel, red
+// which paving (its row of inks from LAND_PAVED, counted from 1; 0 none),
+// green whether traffic has worn it, blue what lies in its joints (1 grass,
+// 2 snow). A stone is laid whole where its own middle lies on its paving, so
+// a street ends on its stones, and two pavings meet stone by stone.
+uniform bool paved_life = false;
+uniform sampler2D paved_map : filter_nearest, repeat_disable;
+uniform sampler2D land_stones : filter_nearest, repeat_disable;
+const int STONES = 128;
+// The gravel and Farmland's soil among them (Streets.LOOKS).
+const int GRAVEL_LOOK = 1;
+const int SOIL_LOOK = 8;
+
+ivec3 paved_at(ivec2 cell) {
+	if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, textureSize(paved_map, 0)))) {
+		return ivec3(0);
+	}
+	return ivec3(texelFetch(paved_map, cell, 0).rgb * 255.0 + 0.5);
+}
+
+// Whether paving lies over the art pixel `px`, in `ink`.
+bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
+	ink = vec3(0.0);
+	if (!paved_life) {
+		return false;
+	}
+	ivec2 p = ivec2(px - map_origin);
+	ivec2 cell = ivec2(floor(vec2(p) / CELL));
+	ivec2 into = p - cell * int(CELL);
+	ivec2 near = ivec2(into.x < 8 ? -1 : 1, into.y < 8 ? -1 : 1);
+	bool aside = abs(into.x * 2 - 15) > abs(into.y * 2 - 15);
+	ivec3 own = paved_at(cell);
+	ivec3 laid = own;
+	ivec3 stone = ivec3(0);
+	bool whole = false;
+	// Its own cell's stones, then those that hang over from the nearest; where
+	// neither reaches, its own cut to fit (i 4), as a mason cuts them.
+	for (int i = 0; i < 5 && !whole; i++) {
+		ivec2 step = i == 3 ? near : ((i == 1) == aside ? ivec2(near.x, 0) : ivec2(0, near.y));
+		int look = i == 0 || i == 4 ? own.r : paved_at(cell + step).r;
+		if (look == 0) {
+			continue;
+		}
+		stone = ivec3(texelFetch(land_stones, (p & ivec2(STONES - 1)) + ivec2((look - 1) & 3, (look - 1) >> 2) * STONES, 0).rgb * 255.0 + 0.5);
+		laid = i == 4 ? own : paved_at(ivec2(floor(vec2(p + stone.gb / 8 - 16) / CELL)));
+		whole = laid.r == look && stone.r >= LAND_CODE;
+	}
+	if (!whole) {
+		return false;
+	}
+	if (laid.r == GRAVEL_LOOK && 0.74 * broad.g + 0.26 * fine.g > WORN_PALE) {
+		return false;  // trodden into the dirt
+	}
+	int row = LAND_PAVED + laid.r - 1;
+	int code = stone.r / LAND_CODE;
+	// What has blown or grown in: thickest where the land's drifts lie.
+	float grown = 0.55 * broad.r + 0.45 * fine.r;
+	bool edge = code == 1 || ((code == 2 || code == 6) && grown > 0.62);
+	if (laid.r == SOIL_LOOK) {
+		// Dug a little lower than its turf, whose blades stand over its near side.
+		if (into.y + int(fine.a) + 1 >= int(CELL) && paved_at(cell + ivec2(0, 1)).r != SOIL_LOOK) {
+			return false;
+		}
+		if (into.y < 2 && own.r == SOIL_LOOK && paved_at(cell - ivec2(0, 1)).r != SOIL_LOOK) {
+			ink = land_ink(row, into.y);
+			return true;
+		}
+	}
+	if (code > 2 && code < 6) {
+		// No two of a kind side by side, and the walked ones polished.
+		float pick = ground_hash(vec2(p + stone.gb / 8) + 0.5);
+		code = clamp(code + int(pick > 0.75) - int(pick < 0.2) + int(laid.g > 0 && fract(pick * 7.7) < 0.35), 3, 6);
+	}
+	ink = land_ink(row, code);
+	if (laid.b == 1 && edge && grown > 0.46) {
+		ink = land_ink(2, code == 1 ? 1 : 2);
+	} else if (laid.b == 2 && (edge || grown > 0.68)) {
+		ink = land_ink(LAND_SNOW, code == 1 ? 3 : 4);
+	} else if (laid.g > 0 && code == 1 && fine.g > 0.5) {
+		// Dust trodden into the joints.
+		ink = land_ink(row, 2);
+	}
+	return true;
 }

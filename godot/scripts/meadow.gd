@@ -52,10 +52,11 @@ const WANDER := 2.6
 
 ## The land's sheets, made by tools/hand/ground.py: the uniform each is.
 const SHEETS := {
-	"land_inks": preload("res://assets/world/land_inks.png"),
-	"land_shapes": preload("res://assets/world/land_shapes.png"),
-	"land_grain": preload("res://assets/world/land_grain.png"),
-	"land_marks": preload("res://assets/world/land_marks.png"),
+	"land_inks": "res://assets/world/land_inks.png",
+	"land_shapes": "res://assets/world/land_shapes.png",
+	"land_grain": "res://assets/world/land_grain.png",
+	"land_marks": "res://assets/world/land_marks.png",
+	"land_stones": "res://assets/world/land_stones.png",
 }
 
 
