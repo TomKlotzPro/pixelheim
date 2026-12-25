@@ -121,8 +121,8 @@ def prose(text):
         return False
     if any(mark in text for mark in ("res://", "user://", ".png", ".json", ".gd", ".wav", ".tscn")):
         return False
-    if re.fullmatch(r"[a-z0-9_:/.#-]+", text):
-        return False  # an id, an action, a group, a colour
+    if re.fullmatch(r"[a-z0-9_:/.#-]+|[0-9a-f]{6}(?: [0-9a-f]{6})+", text):
+        return False  # an id, an action, a group, a colour or a run of them
     return " " in text.strip() or bool(re.match(r"[A-Z][a-z]", text))
 
 
