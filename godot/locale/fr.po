@@ -12697,16 +12697,16 @@ msgid "The hoard: a hundred years of the old kings' gold, pressed flat in the sh
 msgstr "Le trésor : cent ans d'or des anciens rois, aplati en forme de très grand dragon. Il avait raison. Ce ne sont que des coins."
 
 #: assets/data/depths.json
-msgid "The ice plugging the chute in the north wall cracks and slides away: a run of black ice, worn glass-smooth, all the way down to the foot of Liane's stair. Hold on to your hat."
-msgstr "La glace qui bouche le boyau du mur nord se fend et glisse : une coulée de glace noire, polie comme du verre, qui descend jusqu'au pied de l'escalier de Liane. Tenez bien votre chapeau."
-
-#: assets/data/depths.json
 msgid "The iron bars on the north stair swing open behind him: a straight way up, to the foot of the keep's stair."
 msgstr "La grille de l'escalier nord s'ouvre derrière lui : un chemin tout droit vers le haut, jusqu'au pied de l'escalier du donjon."
 
 #: assets/data/depths.json
 msgid "The kings' armoury: racks of rust, a hundred years of it. The fire imps like it down here. It's warm."
 msgstr "L'arsenal des rois : des râteliers de rouille, cent ans de rouille. Les diablotins de feu s'y plaisent. Il fait chaud."
+
+#: assets/data/depths.json
+msgid "The north wall's ice cracks: a slide UP to Liane's stair. Don't ask."
+msgstr "Le mur nord cède : un toboggan qui MONTE chez Liane. Ne demandez pas."
 
 #: assets/data/depths.json
 msgid "The old kings' strongboxes, every one dented in the shape of a sleeping dragon and rusted shut. Most of them are empty. Most."
@@ -17413,8 +17413,8 @@ msgid "Yetis, wolves, avalanches and Bergit. I dare."
 msgstr "Les yétis, les loups, les avalanches et Bergit. J'ose."
 
 #: assets/data/progression.json
-msgid "\"A thing chained a hundred years will burn anything. Don't seal him. Free him. The collar answers to our five marks.\""
-msgstr "« Une bête enchaînée depuis cent ans brûlera n'importe quoi. Ne le scellez pas. Libérez-le. Le collier obéit à nos cinq marques. »"
+msgid "\"A thing chained a hundred years will burn anything. Don't seal the dragon. Free him. The collar answers to our five marks.\""
+msgstr "« Une bête enchaînée depuis cent ans brûlera n'importe quoi. Ne scellez pas le dragon. Libérez-le. Le collier obéit à nos cinq marques. »"
 
 #: assets/data/progression.json
 msgid "\"Day 12. We went up and found Morvax alive at the old forge. He begged us to bar the gate and tell Maren nothing. 'Let her think I'm dead. It's kinder.' I agreed. I was wrong.\""
@@ -18781,8 +18781,8 @@ msgid "Liane's sums"
 msgstr "Les calculs de Liane"
 
 #: assets/data/progression.json
-msgid "Liane's sums, in her small neat hand: \"Don't seal him. Free him.\""
-msgstr "Les calculs de Liane, de sa petite écriture soignée : « Ne le scellez pas. Libérez-le. »"
+msgid "Liane's sums, in her small neat hand: \"Don't seal the dragon. Free him.\""
+msgstr "Les calculs de Liane, de sa petite écriture soignée : « Ne scellez pas le dragon. Libérez-le. »"
 
 #: assets/data/progression.json
 msgid "Lichlord"
@@ -22121,8 +22121,8 @@ msgid "The one strongbox the dragon didn't sit on, and in it the Obsidian Blade,
 msgstr "Le seul coffre sur lequel le dragon ne s'est pas assis, et dedans la Lame d'obsidienne, noire comme l'intérieur d'une montagne."
 
 #: assets/maps/interactables.json
-msgid "The smugglers' own hoard, one creek and one raft from anybody with wet feet. Inside, a pair of boots, bone dry. They knew their tides."
-msgstr "Le trésor des contrebandiers, de l'autre côté du chenal, là où l'on n'arrive qu'en radeau ou les pieds mouillés. Dedans, une paire de bottes, parfaitement sèches. Ils connaissaient leurs marées."
+msgid "The smugglers' hoard. Nobody gets here with dry feet. Inside, a pair of boots, bone dry. They knew their tides."
+msgstr "Le trésor des contrebandiers. Personne n'arrive ici les pieds au sec. Dedans, une paire de bottes, parfaitement sèches. Ils connaissaient leurs marées."
 
 #: assets/maps/interactables.json
 msgid "Tomas's basket, set down with great care. It's full of mushrooms. The thumbprints on the handle are enormous."
@@ -25845,12 +25845,20 @@ msgid "Arrows"
 msgstr "Flèches"
 
 #: scripts/ways.gd
+msgid "%s. Nothing left behind?"
+msgstr "%s. Rien oublié ?"
+
+#: scripts/ways.gd
 msgid "Go down"
 msgstr "Descendre"
 
 #: scripts/ways.gd
 msgid "Go down into %s?"
 msgstr "Descendre dans %s ?"
+
+#: scripts/ways.gd
+msgid "Leave"
+msgstr "Partir"
 
 #: scripts/ways.gd
 msgid "Liane's stair goes down through the floor, and the cold comes up it like a draught."

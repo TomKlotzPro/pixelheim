@@ -12697,15 +12697,15 @@ msgid "The hoard: a hundred years of the old kings' gold, pressed flat in the sh
 msgstr ""
 
 #: assets/data/depths.json
-msgid "The ice plugging the chute in the north wall cracks and slides away: a run of black ice, worn glass-smooth, all the way down to the foot of Liane's stair. Hold on to your hat."
-msgstr ""
-
-#: assets/data/depths.json
 msgid "The iron bars on the north stair swing open behind him: a straight way up, to the foot of the keep's stair."
 msgstr ""
 
 #: assets/data/depths.json
 msgid "The kings' armoury: racks of rust, a hundred years of it. The fire imps like it down here. It's warm."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The north wall's ice cracks: a slide UP to Liane's stair. Don't ask."
 msgstr ""
 
 #: assets/data/depths.json
@@ -17413,7 +17413,7 @@ msgid "Yetis, wolves, avalanches and Bergit. I dare."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "\"A thing chained a hundred years will burn anything. Don't seal him. Free him. The collar answers to our five marks.\""
+msgid "\"A thing chained a hundred years will burn anything. Don't seal the dragon. Free him. The collar answers to our five marks.\""
 msgstr ""
 
 #: assets/data/progression.json
@@ -18781,7 +18781,7 @@ msgid "Liane's sums"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Liane's sums, in her small neat hand: \"Don't seal him. Free him.\""
+msgid "Liane's sums, in her small neat hand: \"Don't seal the dragon. Free him.\""
 msgstr ""
 
 #: assets/data/progression.json
@@ -22121,7 +22121,7 @@ msgid "The one strongbox the dragon didn't sit on, and in it the Obsidian Blade,
 msgstr ""
 
 #: assets/maps/interactables.json
-msgid "The smugglers' own hoard, one creek and one raft from anybody with wet feet. Inside, a pair of boots, bone dry. They knew their tides."
+msgid "The smugglers' hoard. Nobody gets here with dry feet. Inside, a pair of boots, bone dry. They knew their tides."
 msgstr ""
 
 #: assets/maps/interactables.json
@@ -25845,11 +25845,19 @@ msgid "Arrows"
 msgstr ""
 
 #: scripts/ways.gd
+msgid "%s. Nothing left behind?"
+msgstr ""
+
+#: scripts/ways.gd
 msgid "Go down"
 msgstr ""
 
 #: scripts/ways.gd
 msgid "Go down into %s?"
+msgstr ""
+
+#: scripts/ways.gd
+msgid "Leave"
 msgstr ""
 
 #: scripts/ways.gd
