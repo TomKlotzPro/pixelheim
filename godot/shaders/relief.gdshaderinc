@@ -52,9 +52,7 @@
 
 // 0 with Light relief off, Lights.RELIEF on (LightRig).
 global uniform float relief;
-// The night's tone over the world, and how far it is night under the open sky
-// (w: 0 in a room or underground; LightRig).
-global uniform vec4 world_tone;
+#include "res://shaders/moonlit.gdshaderinc"
 // Each Medieval Age tile's joint step, a texel a tile (Relief.joints()): set
 // on the materials that carve its sheet, read only on that sheet.
 uniform sampler2D relief_joints : filter_nearest;
@@ -282,6 +280,14 @@ const float RIM_HEART = 0.85;
 const float RIM_INNER = 0.6;
 const float RIM_INNER_FAR = 0.35;
 const float RIM_INNER_NEAR = 0.55;
+// Out in the night: how much deeper than the flame's own colour the line is;
+// the falloff it is whole over and gone under, further out than the light on the
+// rest of a figure; how much of the moon's silver a lit figure's other sides
+// keep.
+const float RIM_LINE = 1.3;
+const float RIM_LINE_FAR = 0.08;
+const float RIM_LINE_NEAR = 0.3;
+const float RIM_SILVER = 0.7;
 // The moon's tone (the roofs', roof_light) and how much of it the edge
 // takes before the night's own light dims it; it falls from the upper left,
 // as the roofs' moon does.
@@ -330,56 +336,27 @@ vec3 rim_moon(vec4 open, vec3 c) {
 
 // In fragment(), once rim_open is set and COLOR is final.
 #define RIM_SKY rim_sky = rim_moon(rim_open, COLOR.rgb); COLOR.rgb += rim_sky
+// As RIM_SKY, of a thing the night turns blue, so a lamp brings its own
+// colours back.
+#define MOONLIT_SKY vec3 by_day = COLOR.rgb; COLOR.rgb = moonlit_thing(by_day); RIM_SKY; rim_sky = COLOR.rgb - by_day
 #endif
 
 // A lamp's energy (Lights.LAMP_ENERGY) to how far it brings the day back.
 const float LAMP_STRENGTH = 2.4;
-// How near the day a lamp comes (brighter, the ground under it bloomed), and
-// how much redder a flame's light is where it is almost spent.
+// How near the day it comes, and the brightest it shows any ground: over
+// either the ground under it bloomed, dirt gold and snow white.
 const float LAMP_DAY = 0.9;
-const vec3 LAMP_EMBER = vec3(1.25, 0.92, 0.75);
-#ifdef LIGHT_POOL
-// A lamp's pool on the ground, seen from above and aslant: an oval round its
-// foot, POOL_FLAT wider than tall, whole at its heart and then sinking in
-// three tones (POOL_TONES, each ending at its share of the reach,
-// POOL_ENDS). Its edges waver slowly, POOL_WAVER of the reach over
-// POOL_WAVES art pixels, and break in tufts, POOL_FRAY over POOL_TUFTS.
-const float POOL_FLAT = 1.3;
-const vec4 POOL_ENDS = vec4(0.4, 0.62, 0.82, 1.0);
-const vec4 POOL_TONES = vec4(1.0, 0.6, 0.3, 0.1);
-const float POOL_WAVER = 0.14;
-const float POOL_WAVES = 15.0;
-const float POOL_FRAY = 0.12;
-const float POOL_TUFTS = 2.3;
-// A lit window's light thrown on the ground before it: the glass's half
-// width in art pixels, how much wider by its end (a share of its length),
-// where its tones end, and its panes' bars.
-const float SPILL_GLASS = 6.5;
-const float SPILL_OPENS = 0.24;
-const vec3 SPILL_ENDS = vec3(0.26, 0.52, 0.8);
-const vec3 SPILL_TONES = vec3(0.8, 0.45, 0.16);
+const float LAMP_MOST = 0.76;
+// How much redder a flame's light is where it is almost spent.
+const vec3 LAMP_EMBER = vec3(1.3, 0.88, 0.86);
+// Of the night's blue it takes this much away, not the whole: where a
+// window's light and a lantern's meet each took it all, and the grass went
+// acid.
+const float LAMP_TAKES = 0.6;
 
-// How much of a light lies on the ground at the art pixel `px` (plane
-// pixels), `off` from it in art pixels: a lamp's pool, or (`reach` under 0)
-// a window's.
-float light_pool(vec2 off, float reach, vec2 px) {
-	float far = reach > 0.0 ? length(off * vec2(1.0, POOL_FLAT)) / reach : off.y / -reach;
-	if (far > 1.1 || (reach < 0.0 && (far < 0.0 || abs(off.x) > SPILL_GLASS + 3.0 - far * reach * SPILL_OPENS))) {
-		return 0.0;
-	}
-	float tuft = value_noise(px / POOL_TUFTS) - 0.5;
-	if (reach < 0.0) {
-		float inside = SPILL_GLASS - far * reach * SPILL_OPENS - abs(off.x) + tuft * 3.0;
-		far += tuft * POOL_FRAY + (inside < 2.0 ? 0.26 : 0.0);
-		if (inside < 0.0 || far > SPILL_ENDS.z) {
-			return 0.0;
-		}
-		return far < SPILL_ENDS.x ? SPILL_TONES.x : (far < SPILL_ENDS.y ? SPILL_TONES.y : SPILL_TONES.z);
-	}
-	far += (value_noise(px / POOL_WAVES + vec2(0.25, -0.15) * world_time) - 0.5) * POOL_WAVER + tuft * POOL_FRAY;
-	return far < POOL_ENDS.x ? POOL_TONES.x : (far < POOL_ENDS.y ? POOL_TONES.y : (far < POOL_ENDS.z ? POOL_TONES.z : (far < POOL_ENDS.w ? POOL_TONES.w : 0.0)));
+vec3 lamp_added(vec3 light) {
+	return max(light, light * LAMP_TAKES);
 }
-#endif
 
 // Off, or the lightning's flat sky: the light as Godot gives it with no
 // normal map (a directional light's alpha is its energy again, as in
@@ -410,23 +387,30 @@ void light() {
 	// turned green to olive and never lit a wall or a face beside it.
 	if (!LIGHT_IS_DIRECTIONAL) {
 		vec3 glass = to_display(lamp);
-		vec3 flame = LAMP_DAY * sqrt(glass / max(max(glass.r, glass.g), max(glass.b, 0.01)));
+		glass /= max(max(glass.r, glass.g), max(glass.b, 0.01));
+		// A night red with fires (the Night of Ash) gives the ground no day
+		// back: its light stays the fire's.
+		vec3 flame = LAMP_DAY * mix(sqrt(glass), glass, smoothstep(1.4, 1.6, world_tone.r / max(world_tone.g, 0.01)));
 		float burn = min(LIGHT_ENERGY * LAMP_STRENGTH, 1.0);
+		bool flat_ground = false;
 #ifdef LIGHT_POOL
-		// The open land's (region_tint.gdshader): it lies in a pool.
+		flat_ground = flat_here > 0.5;
 		float reach = (LIGHT_POSITION.z / view_of.x - LIGHT_HEIGHT) * LIGHT_PACK;
-		if (abs(reach) > 0.5) {
-			float share = light_pool((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy, reach, floor(world_pos)) * burn;
+		if (flat_ground && abs(reach) > 0.5) {
+			// It breathes with its flame, as wide as that burns.
+			reach *= 0.9 + 0.1 * min(LIGHT_ENERGY * LAMP_STRENGTH, 1.6);
+			float share = light_pool((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy, reach, floor(pool_at)) * burn;
 			vec3 ember = glass.r > glass.b * 1.25 ? mix(LAMP_EMBER, vec3(1.0), share) : vec3(1.0);
-			vec3 shown = mix(night_land, own_land * flame * ember * min(shade, 1.3), share);
-			LIGHT = share > 0.0 ? vec4((to_canvas(shown) - to_canvas(night_land)) / share, share) : vec4(0.0);
-		}
-#else
-		if (world_tone.w > 0.0) {
-			LIGHT.rgb = mix(LIGHT.rgb, (art * to_canvas(flame) * shade - COLOR.rgb * to_canvas(world_tone.rgb)) * burn, world_tone.w);
-			LIGHT.a *= 2.0 - LIGHT.a;
+			vec3 lit = own_land * flame * ember * min(shade, 1.3);
+			lit *= min(1.0, LAMP_MOST / max(max(lit.r, max(lit.g, lit.b)), 0.01));
+			vec3 shown = mix(night_land, lit, share);
+			LIGHT = share > 0.0 ? vec4(lamp_added(to_canvas(shown) - to_canvas(night_land)) / share, share) : vec4(0.0);
 		}
 #endif
+		if (!flat_ground && world_tone.w > 0.0) {
+			LIGHT.rgb = mix(LIGHT.rgb, lamp_added(art * to_canvas(flame) * shade - COLOR.rgb * to_canvas(world_tone.rgb)) * burn, world_tone.w);
+			LIGHT.a *= 2.0 - LIGHT.a;
+		}
 	}
 #ifdef RELIEF_RIM
 	vec4 edge = step(vec4(0.75), rim_open);
@@ -439,20 +423,33 @@ void light() {
 	// A dark edge (the outline Shade draws round a figure) takes it whole, a
 	// light one less: added whole, a forge's furnaces turned near white
 	// where they faced each other's fire, and the glow bloomed it.
-	if (light_rim > 0.0 && !LIGHT_IS_DIRECTIONAL) {
+	if (light_rim > 0.0 && !LIGHT_IS_DIRECTIONAL && any(greaterThan(rim_open, vec4(0.0)))) {
 		vec2 way = to_light.xy / max(length(to_light.xy), 0.0001);
 		float facing = max(max(-way.x * edge.x, way.x * edge.y), -way.y * edge.z);
 		vec4 inner = step(vec4(0.25), rim_open) - edge;
 		float within = max(max(-way.x * inner.x, way.x * inner.y), -way.y * inner.z);
-		float turned = smoothstep(RIM_TURN, 1.0, facing) + RIM_INNER * smoothstep(RIM_INNER_FAR, RIM_INNER_NEAR, LIGHT_COLOR.a) * smoothstep(RIM_TURN, 1.0, within);
+		float close = RIM_INNER * smoothstep(RIM_INNER_FAR, RIM_INNER_NEAR, LIGHT_COLOR.a) * smoothstep(RIM_TURN, 1.0, within);
+		float turned = smoothstep(RIM_TURN, 1.0, facing) + close;
 		float reach = smoothstep(RIM_FAR, RIM_NEAR, LIGHT_COLOR.a) * (1.0 - smoothstep(RIM_HEART - 0.1, RIM_HEART, LIGHT_COLOR.a));
-		float dark_edge = rim_dark(art);
-		// What it adds on the screen, where Godot multiplies it by LIGHT.a:
-		// a tone of the light's shown colour, turned into the canvas's light
-		// (exact over the dark outline; added raw on the desktop's linear
-		// canvas, RIM_MOST showed about 0.7 of the light, not 0.45).
-		float shown = min(LIGHT_ENERGY * RIM_GLOW * light_rim * turned * reach * LIGHT_COLOR.a, RIM_MOST);
-		LIGHT.rgb += to_canvas(to_display(LIGHT_COLOR.rgb) * shown * dark_edge * COLOR.a) / max(LIGHT_COLOR.a, 0.001);
+		if (world_tone.w > 0.0) {
+			// Out in the night the line is the flame's own colour, whatever
+			// lies under it, in place of the moon's; the sides turned away
+			// keep the moon's silver, so a figure by a lamp is drawn in two.
+			vec3 glass = to_display(LIGHT_COLOR.rgb);
+			vec3 line = to_canvas(pow(glass / max(max(glass.r, glass.g), max(glass.b, 0.01)), vec3(RIM_LINE)));
+			vec3 night = COLOR.rgb * to_canvas(world_tone.rgb);
+			float lit = min(turned, 1.0) * smoothstep(RIM_LINE_FAR, RIM_LINE_NEAR, LIGHT_COLOR.a) * (1.0 - smoothstep(RIM_HEART - 0.1, RIM_HEART, LIGHT_COLOR.a)) * min(LIGHT_ENERGY * LAMP_STRENGTH, 1.0) * light_rim;
+			float silver = max(edge.x, edge.z) * clamp(sun.w, 0.0, 1.0) * RIM_SILVER;
+			LIGHT = vec4(mix(LIGHT.rgb * LIGHT.a * (1.0 - silver), line - night, lit * world_tone.w), 1.0);
+		} else {
+			float dark_edge = rim_dark(art);
+			// What it adds on the screen, where Godot multiplies it by LIGHT.a:
+			// a tone of the light's shown colour, turned into the canvas's light
+			// (exact over the dark outline; added raw on the desktop's linear
+			// canvas, RIM_MOST showed about 0.7 of the light, not 0.45).
+			float shown = min(LIGHT_ENERGY * RIM_GLOW * light_rim * turned * reach * LIGHT_COLOR.a, RIM_MOST);
+			LIGHT.rgb += to_canvas(to_display(LIGHT_COLOR.rgb) * shown * dark_edge * COLOR.a) / max(LIGHT_COLOR.a, 0.001);
+		}
 	}
 	// The lightning (PIX-545): its sky lights every top edge, the sides far
 	// less, as bright as the flash is now.

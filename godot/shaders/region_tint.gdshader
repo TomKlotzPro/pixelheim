@@ -47,23 +47,6 @@ shader_type canvas_item;
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
 #include "res://shaders/see_through.gdshaderinc"
-// A lamp's, a fire's or a window's light over the open land (relief
-// .gdshaderinc's light()): the land's own colours come back in it, as warm as
-// the flame, and sink into the night in a few broad tones (LIGHT_POOL).
-// LIGHT_HEIGHT and LIGHT_PACK are Lights.RELIEF_HEIGHT and REACH_PACK, which
-// its reach is read by.
-#define LIGHT_POOL
-const float LIGHT_HEIGHT = 40.0;
-const float LIGHT_PACK = 1024.0;
-// The land as it lies by itself and as the night shows it, in the screen's
-// colours, for the light to bring the one back out of the other.
-varying vec3 own_land;
-varying vec3 night_land;
-// The view's place and scale, for the light at an art pixel's middle: the
-// same number over the whole of it (worked out from the pixel's own place,
-// a tone's edge came out combed).
-varying flat vec4 view_of;
-
 uniform sampler2D tint_map : filter_linear, repeat_disable;
 uniform vec2 map_pixels;
 uniform vec2 map_origin = vec2(0.0);
@@ -198,17 +181,17 @@ const float FOAM_MOON = 0.3;
 vec3 moonlit(vec3 foam) {
 	return foam * (1.0 + MOON_FOAM * FOAM_MOON * clamp(sun.w, 0.0, 1.0));
 }
-// The night's blue over the land: under the open sky (`world_tone`'s w,
-// LightRig.night) it gives up this much of its own colour for the moon's, the
-// short grass and the trails paler and the deep darker (MOON_DEPTH). A green
-// darkened by any tone of night stayed a grey green, and the land's shapes
-// went flat. A road's dirt gives up less: a pale ribbon, not a stream; and
-// the marsh this much of either's, its murk still green (the ash gives none).
-const vec3 MOONLIT = vec3(0.66, 1.03, 1.22);
-const float MOONLIT_SHARE = 0.55;
-const float MOONLIT_DIRT = 0.38;
+// The marsh gives the night's blue this much of what other land does, its
+// murk still green (moonlit.gdshaderinc).
 const float MOONLIT_FEN = 0.5;
-const float MOON_DEPTH = 1.1;
+// The moon on the water, in a few patches of the sea and the rivers (one
+// about every MOON_PATH art pixels, across and down): level dashes of silver,
+// close and long at a patch's heart, few at its edge, each lit a while by
+// turns. As it is before the night's tone. None under cloud (the sun's w),
+// nor before the night is half fallen.
+const vec2 MOON_PATH = vec2(76.0, 40.0);
+const float MOON_DASH = 7.0;
+const vec3 MOON_SILVER = vec3(2.0, 2.0, 1.55);
 // Shade's river between his planks.
 const vec3 PLANK_GAP = vec3(0.039, 0.565, 0.627);
 
@@ -223,6 +206,7 @@ const float EDGE_SEAM = 1.5;
 // hash and value_noise (the slow bends of a region's edge), and where an
 // inland water's bank lies, as the reflections read it too.
 #include "res://shaders/water_bank.gdshaderinc"
+#include "res://shaders/light_pool.gdshaderinc"
 #include "res://shaders/relief.gdshaderinc"
 
 // Shade's water, river and sea: blue-green with little red.
@@ -233,7 +217,7 @@ bool is_water(vec3 c) {
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy + plane_origin;
 	sorted_on = MODEL_MATRIX[3].y;
-	view_of = vec4(CANVAS_MATRIX[0].x, CANVAS_MATRIX[1].y, CANVAS_MATRIX[3].xy);
+	POOL_VERTEX;
 	float lean = canopy * wind_lean(world_pos - plane_origin, 0.0);
 	if (sway > 0.0 && top_corner(VERTEX_ID)) {
 		if (sway_alone) {
@@ -639,14 +623,25 @@ void fragment() {
 	} else {
 		NORMAL_MAP = RELIEF_FLAT;
 	}
-	// Lit an art pixel at a time, by the light at its middle.
-	LIGHT_VERTEX.xy = (floor(world_pos) + 0.5 - plane_origin) * view_of.xy + view_of.zw;
-	own_land = base.rgb;
+	vec3 own = base.rgb;
 	if (world_tone.w > 0.0 && kind != KIND_TONE) {
-		float pale = dot(base.rgb, vec3(0.299, 0.587, 0.114));
-		vec3 moonlit = pale * (1.0 + MOON_DEPTH * (pale - 0.5)) * MOONLIT;
-		base.rgb = mix(base.rgb, moonlit, (is_dirt(base.rgb) ? MOONLIT_DIRT : MOONLIT_SHARE) * (kind == KIND_MIRE ? MOONLIT_FEN : 1.0) * world_tone.w);
+		base.rgb = moonlit_land(base.rgb, (is_dirt(base.rgb) ? MOONLIT_DIRT : MOONLIT_SHARE) * (kind == KIND_MIRE ? MOONLIT_FEN : 1.0) * world_tone.w);
 	}
-	night_land = base.rgb * world_tone.rgb;
+	// (Never over its foam, its lip or its reeds.)
+	float moon = smoothstep(0.5, 1.0, sun.w);
+	if (water && !iced && moon > 0.0 && is_water(own)) {
+		vec2 px = floor(world_pos);
+		float path = smoothstep(0.52, 0.85, value_noise(px / MOON_PATH + vec2(world_time * 0.012, 0.0)));
+		if (path > 0.0 && mod(px.y, 2.0) < 1.0) {
+			float along = px.x + floor(hash(vec2(px.y, 4.3)) * MOON_DASH);
+			vec2 dash = vec2(floor(along / MOON_DASH), px.y);
+			float turn = floor(world_time * 0.9 + hash(dash) * 7.0);
+			float lit = path * (0.4 + 0.75 * hash(vec2(px.y, 8.7))) - hash(dash + turn * 5.3);
+			if (lit > 0.0 && mod(along, MOON_DASH) < 2.0 + lit * MOON_DASH) {
+				base.rgb = mix(base.rgb, MOON_SILVER, (0.3 + 0.5 * lit) * moon);
+			}
+		}
+	}
+	POOL_FRAGMENT(own, base.rgb * world_tone.rgb);
 	COLOR = vec4(to_canvas(base.rgb), base.a);
 }

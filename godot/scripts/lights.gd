@@ -314,6 +314,7 @@ static func cast(lean: float, width: float, spread: float, halo: float, fade := 
 
 static var _unshaded: CanvasItemMaterial
 static var _glow: CanvasItemMaterial
+static var _lamp_halo: ShaderMaterial
 
 
 ## What the dark doesn't touch: flames, and the world's words and bars.
@@ -331,6 +332,14 @@ static func glow() -> CanvasItemMaterial:
 		_glow.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		_glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	return _glow
+
+
+## A lamp's halo in the open: a glow, and the moths that come to its glass.
+static func lamp_halo() -> ShaderMaterial:
+	if _lamp_halo == null:
+		_lamp_halo = ShaderMaterial.new()
+		_lamp_halo.shader = preload("res://shaders/lamp_halo.gdshader")
+	return _lamp_halo
 
 
 ## Added onto what's under it, but darkened as the world is (a spark, a

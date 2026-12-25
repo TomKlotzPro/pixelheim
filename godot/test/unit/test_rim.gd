@@ -67,9 +67,10 @@ func test_the_rig_hands_the_shaders_the_rim() -> void:
 	assert_string_contains(rig.substr(rig.find("func _process(")), "global_shader_parameter_set(\"light_rim\", rim_strength(dark))", "set every frame")
 
 
-## Only what stands takes the rim, through the relief's one light().
+## Only what stands takes the rim, through the relief's one light(); a house
+## its roof's outline (roof_light), never its walls.
 func test_only_what_stands_is_rimmed() -> void:
-	var rimmed := ["fighter.gdshader", "relief.gdshader", "see_through.gdshader", "sign.gdshader"]
+	var rimmed := ["fighter.gdshader", "relief.gdshader", "roof_light.gdshader", "see_through.gdshader", "sign.gdshader"]
 	for file in DirAccess.get_files_at("res://shaders"):
 		if not file.ends_with(".gdshader"):
 			continue
@@ -79,9 +80,9 @@ func test_only_what_stands_is_rimmed() -> void:
 			assert_gt(define, -1, "%s rims" % file)
 			assert_lt(define, code.find("#include \"res://shaders/relief.gdshaderinc\""), "%s defines it before the include" % file)
 			assert_string_contains(code, "rim_open = ", "%s finds its open sides" % file)
-			assert_lt(code.find("rim_open = "), code.find("\tRIM_SKY;\n"), "%s takes the moon's tone once its sides are found (PIX-545)" % file)
+			assert_lt(code.find("rim_open = "), code.find("\tRIM_SKY;\n" if file == "fighter.gdshader" else "\tMOONLIT_SKY;\n"), "%s takes the moon's tone once its sides are found (PIX-545)" % file)
 		else:
-			assert_false(code.contains("RELIEF_RIM"), "%s never rims (the ground, houses, dungeon floors)" % file)
+			assert_false(code.contains("RELIEF_RIM"), "%s never rims (the ground, dungeon floors)" % file)
 	var include := FileAccess.get_file_as_string("res://shaders/relief.gdshaderinc")
 	var block := include.substr(include.find("#ifdef RELIEF_RIM\n\tvec4 edge"))
 	block = block.substr(0, block.find("#endif"))

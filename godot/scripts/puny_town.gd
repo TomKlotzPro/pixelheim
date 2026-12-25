@@ -65,7 +65,9 @@ const DOOR := 4095
 ## shaders/roof_light.gdshader): a gable's west and east, a wing's north
 ## (above its ridge) and south; a ridge piece is the two halves of the
 ## slopes either side of the ridge in its middle, down a gable, across a
-## wing. EDGE_TOP marks a piece whose first row is the roof's top outline.
+## wing. EDGE_TOP marks a piece whose first row is the roof's top outline,
+## EDGE_WEST and EDGE_EAST one whose first or last column is its side: a
+## tile's own cut, which the rim light can't see for itself.
 const SLOPE_WEST := 1
 const SLOPE_EAST := 2
 const SLOPE_NORTH := 3
@@ -73,6 +75,8 @@ const SLOPE_SOUTH := 4
 const RIDGE_DOWN := 5
 const RIDGE_ACROSS := 6
 const EDGE_TOP := 8
+const EDGE_WEST := 16
+const EDGE_EAST := 32
 
 static var _tileset: TileSet
 static var _roof_light: ShaderMaterial
@@ -401,7 +405,7 @@ static func pieces() -> Array[int]:
 
 
 ## Each roof piece (in the terracotta, before its colour's shift) -> the
-## slope it lies on (SLOPE_*, RIDGE_*, + EDGE_TOP).
+## slope it lies on (SLOPE_*, RIDGE_*) and the roof's edges on it (EDGE_*).
 static func roof_slopes() -> Dictionary:
 	var out := {}
 	var gable: Array = [GABLE_TOP] + GABLE_BODY + [GABLE_FOOT, GABLE_EAVE]
@@ -409,7 +413,7 @@ static func roof_slopes() -> Dictionary:
 		var row: Array = gable[r]
 		for c in row.size():
 			var slope := SLOPE_WEST if c < 4 else (RIDGE_DOWN if c == 4 else SLOPE_EAST)
-			out[row[c]] = slope + (EDGE_TOP if r == 0 else 0)
+			out[row[c]] = slope + (EDGE_TOP if r == 0 else 0) + (EDGE_WEST if c == 0 else (EDGE_EAST if c == row.size() - 1 else 0))
 	var wing := {
 		SLOPE_NORTH + EDGE_TOP: WING_TOP, SLOPE_NORTH: WING_UPPER + UPPER_FILL, RIDGE_ACROSS: WING_RIDGE,
 		SLOPE_SOUTH: WING_LOWER + LOWER_FILL + WING_EAVE,
@@ -418,6 +422,9 @@ static func roof_slopes() -> Dictionary:
 		for tile: int in (wing[slope] as Array):
 			if tile >= 0:
 				out[tile] = slope
+	for ends: Array in [WING_TOP, WING_UPPER, WING_RIDGE, WING_LOWER, WING_EAVE]:
+		out[ends[0]] += EDGE_WEST
+		out[ends[2]] += EDGE_EAST
 	return out
 
 

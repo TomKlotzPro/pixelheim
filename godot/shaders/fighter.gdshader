@@ -62,6 +62,7 @@ uniform vec4 outline : source_color = vec4(0.0);
 // lamp brightens it again (rim_sky): it lights the figure as it would by day.
 const vec3 NIGHT_LIFT = vec3(1.4, 1.05, 0.5);
 const float LIFT_PALE = 0.7;
+const float LIFT_MOST = 0.9;
 varying float sprite_y;
 varying float shown_alpha;
 varying vec2 canvas_pos;
@@ -93,7 +94,9 @@ void fragment() {
 	if (relief_rimmed && world_tone.w > 0.0) {
 		vec3 shown = to_display(c.rgb);
 		float dark = 1.0 - LIFT_PALE * smoothstep(0.6, 0.95, dot(shown, vec3(0.299, 0.587, 0.114)));
-		lifted = to_canvas(shown * (1.0 + NIGHT_LIFT * dark * world_tone.w)) - c.rgb;
+		// Never past its day's colours: at dusk, half lifted under a light
+		// half gone, a fair head glowed.
+		lifted = to_canvas(shown * min(1.0 + NIGHT_LIFT * dark * world_tone.w, max(LIFT_MOST / world_tone.rgb, vec3(1.0)))) - c.rgb;
 		c.rgb += lifted;
 	}
 	// Unflashed, untouched: on the linear canvas the round trip isn't exact.

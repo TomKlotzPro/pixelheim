@@ -316,14 +316,15 @@ func _lay_mist(amount: float, view: Array[Vector2], arrived: bool) -> void:
 		layer.queue_redraw()
 
 
-## How opaque the mist's three tones are (shaders/mist.gdshader): on the
-## ground, and fainter before the trees and the folk, who show through it.
-const MIST_TONES := Vector3(0.2, 0.36, 0.52)
-const MIST_TONES_OVER := Vector3(0.14, 0.24, 0.32)
+## How opaque the mist's three tones are, then its crown's lit edge
+## (shaders/mist.gdshader): on the ground, and fainter before the trees and
+## the folk, who show through it.
+const MIST_TONES := Vector4(0.22, 0.4, 0.54, 0.6)
+const MIST_TONES_OVER := Vector4(0.15, 0.26, 0.35, 0.4)
 
 
 ## A layer of the mist, drawing every other bank from the `first`.
-func _mist_layer(first: int, tones: Vector3) -> Node2D:
+func _mist_layer(first: int, tones: Vector4) -> Node2D:
 	var layer := Node2D.new()
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://shaders/mist.gdshader")

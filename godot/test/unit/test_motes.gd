@@ -41,19 +41,12 @@ func test_mist_lies_at_dawn_over_the_river_and_the_grass() -> void:
 	assert_eq(Motes.mist(town, _hour(5, 30), 0.0), 0.0, "nor the night it holds")
 
 
-func test_a_wisp_is_symmetric_in_shades_whites_and_fades_in_and_out() -> void:
-	for rows: Array in Motes.WISPS:
-		assert_eq(rows.size(), int(Motes.WISP_SIZE.y))
-		for row: String in rows:
-			assert_eq(row.length(), int(Motes.WISP_SIZE.x))
-			assert_eq(row, row.reverse(), "the same either way")
-			for ink in row:
-				assert_true(ink in [".", "y", "s"], "Shade's white and snow white only")
-	assert_gt(Motes.WISP_SIZE.x, Motes.WISP_SIZE.y, "longer than tall")
-	assert_eq(Motes.mist_strip().get_size(), Vector2(Motes.WISP_SIZE.x * Motes.WISPS.size(), Motes.WISP_SIZE.y))
-	assert_eq(Motes.mist_alpha(0.0), 0.0, "rising out of nothing")
-	assert_almost_eq(Motes.mist_alpha(0.5), Motes.MIST_PEAK, 0.001, "lying a while")
-	assert_eq(Motes.mist_alpha(1.0), 0.0, "sinking back")
+func test_a_bank_is_long_and_low_and_rises_and_sinks_back() -> void:
+	for bank: Vector2 in Motes.BANKS:
+		assert_gt(bank.x, bank.y * 4.0, "long and low")
+	assert_eq(Motes.mist_risen(0.0), 0.0, "rising out of nothing")
+	assert_eq(Motes.mist_risen(0.5), 1.0, "lying a while")
+	assert_eq(Motes.mist_risen(1.0), 0.0, "sinking back")
 
 
 ## A grid from rows: "." grass, "~" water, ":" path, "#" a roof.
@@ -98,7 +91,7 @@ func test_mist_rises_from_misty_runs_only() -> void:
 	var part := Motes.mist_points(grid, size, Vector2i.ZERO, Rect2i(1, 1, 6, 3))
 	for point in part:
 		assert_ne(Vector2i((point / tile).floor()), Vector2i(1, 1), "the path west of the view stops it")
-	# A map drawn beside: the same wisps, moved by its offset.
+	# A map drawn beside: the same banks, moved by its offset.
 	var origin := Vector2i(20, -3)
 	var moved := Motes.mist_points(grid, size, origin, Rect2i(origin, size))
 	assert_eq(moved.size(), points.size())

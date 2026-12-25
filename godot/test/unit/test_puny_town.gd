@@ -101,6 +101,8 @@ func test_every_roof_piece_lies_on_one_slope() -> void:
 		for c in row.size():
 			var want := PunyTown.SLOPE_WEST if c < 4 else (PunyTown.RIDGE_DOWN if c == 4 else PunyTown.SLOPE_EAST)
 			assert_eq(int(slopes[row[c]]) % PunyTown.EDGE_TOP, want, "gable piece %d in column %d" % [row[c], c])
+			var side := PunyTown.EDGE_WEST if c == 0 else (PunyTown.EDGE_EAST if c == row.size() - 1 else 0)
+			assert_eq(int(slopes[row[c]]) & (PunyTown.EDGE_WEST | PunyTown.EDGE_EAST), side, "and its open side, for the rim")
 	var wing := {
 		PunyTown.SLOPE_NORTH: PunyTown.WING_TOP + PunyTown.WING_UPPER + PunyTown.UPPER_FILL, PunyTown.RIDGE_ACROSS: PunyTown.WING_RIDGE,
 		PunyTown.SLOPE_SOUTH: PunyTown.WING_LOWER + PunyTown.LOWER_FILL + PunyTown.WING_EAVE,

@@ -258,13 +258,16 @@ func test_the_forms_match_the_shader() -> void:
 
 
 ## A round light's height keeps its reach in what lies past the point, too
-## little to turn its light, and the open land's shader rings it by that
-## (Lights.reach, region_tint's LIGHT_RINGS).
+## little to turn its light, and flat ground pools it by that (Lights.reach,
+## light_pool.gdshaderinc); a window's spill keeps its own under the point.
 func test_the_lights_stand_over_the_art() -> void:
 	var light := Lights.make(Vector2.ZERO, 64.0, Lights.LAMP, 1.0)
 	assert_almost_eq(light.height, Lights.RELIEF_HEIGHT, 0.2)
 	assert_almost_eq((light.height - Lights.RELIEF_HEIGHT) * Lights.REACH_PACK, 64.0, 0.01, "its reach")
+	light.texture = Lights.spill()
+	Lights.reach(light, 48.0)
+	assert_almost_eq((light.height - Lights.RELIEF_HEIGHT) * Lights.REACH_PACK, -48.0, 0.01, "a window's, told from a lamp's")
 	light.free()
-	var ground := FileAccess.get_file_as_string("res://shaders/region_tint.gdshader")
-	assert_string_contains(ground, "LIGHT_HEIGHT = %.1f;" % Lights.RELIEF_HEIGHT)
-	assert_string_contains(ground, "LIGHT_PACK = %.1f;" % Lights.REACH_PACK)
+	var pool := FileAccess.get_file_as_string("res://shaders/light_pool.gdshaderinc")
+	assert_string_contains(pool, "LIGHT_HEIGHT = %.1f;" % Lights.RELIEF_HEIGHT)
+	assert_string_contains(pool, "LIGHT_PACK = %.1f;" % Lights.REACH_PACK)
