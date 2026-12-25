@@ -419,17 +419,7 @@ func _line(text: String, mid: float, at: float, px: int, color: Color, bold := f
 
 ## Bare paper under words, `room` in the book's pixels.
 func _paper(on: Control, room: Rect2) -> void:
-	var gap := NinePatchRect.new()
-	gap.texture = Book.texture("name_gap")
-	for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
-		gap.set_patch_margin(side, 4)
-	gap.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE
-	gap.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	gap.position = room.position.round() * Book.PX
-	gap.size = room.size.round()
-	gap.scale = Vector2.ONE * Book.PX
-	on.add_child(gap)
+	on.add_child(Book.paper(room))
 
 
 func _write_name(cell: Vector2i, state: String) -> void:

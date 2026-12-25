@@ -23,7 +23,8 @@ func _eases_in() -> bool:
 	return false
 
 
-## The desk and the book open on it, its `title` in the box `mark`.
+## The desk and the book open on it, its `title` in the box `mark` (none on
+## the first page, which says whose book it is).
 func open_book(title: String, mark: Array) -> void:
 	layer = 5
 	dim(1.0)
@@ -39,6 +40,8 @@ func open_book(title: String, mark: Array) -> void:
 	tree_exiting.connect(Sound.play.bind("ui_close"), CONNECT_ONE_SHOT)
 	if not GameState.settings.reduce_motion:
 		_rise(desk)
+	if title == "":
+		return
 	var room := Book.box(mark)
 	var heading := UiStyle.heading(title, 20, UiStyle.INK, room.position)
 	heading.name = "title"

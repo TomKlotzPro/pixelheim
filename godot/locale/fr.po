@@ -22597,6 +22597,10 @@ msgid "skill %d"
 msgstr "compétence %d"
 
 #: scripts/create_screen.gd
+msgid "%s:"
+msgstr "%s :"
+
+#: scripts/create_screen.gd
 msgid "A guided first night in the burning village.\nSkip it to start in town by day."
 msgstr "Une première nuit guidée dans le village en flammes.\nPassez-la pour commencer en ville, de jour."
 
@@ -22607,10 +22611,6 @@ msgstr "Un héros a besoin d'un nom."
 #: scripts/create_screen.gd
 msgid "Begin the adventure"
 msgstr "Commencer l'aventure"
-
-#: scripts/create_screen.gd
-msgid "Create your hero"
-msgstr "Créez votre héros"
 
 #: scripts/create_screen.gd
 msgid "Defence"
@@ -22645,18 +22645,6 @@ msgid "Mana"
 msgstr "Mana"
 
 #: scripts/create_screen.gd
-msgid "Name"
-msgstr "Nom"
-
-#: scripts/create_screen.gd
-msgid "Play"
-msgstr "Jouer"
-
-#: scripts/create_screen.gd
-msgid "Skip"
-msgstr "Passer"
-
-#: scripts/create_screen.gd
 msgid "Strength"
 msgstr "Force"
 
@@ -22665,32 +22653,44 @@ msgid "Tab"
 msgstr "Tab"
 
 #: scripts/create_screen.gd
-msgid "The first night (tutorial):"
-msgstr "La première nuit (tutoriel) :"
+msgid "This book belongs to"
+msgstr "Ce carnet appartient à"
 
 #: scripts/create_screen.gd
-msgid "The mountain is waiting"
-msgstr "La montagne attend"
+msgid "back"
+msgstr "retour"
 
 #: scripts/create_screen.gd
-msgid "begin"
-msgstr "commencer"
+msgid "circle one"
+msgstr "entourez"
 
 #: scripts/create_screen.gd
-msgid "first night"
-msgstr "première nuit"
-
-#: scripts/create_screen.gd
-msgid "read skills"
-msgstr "lire les compétences"
-
-#: scripts/create_screen.gd
-msgid "role"
+msgid "class"
 msgstr "classe"
+
+#: scripts/create_screen.gd
+msgid "courier, and a…"
+msgstr "messager, et…"
+
+#: scripts/create_screen.gd
+msgid "notches: the others"
+msgstr "encoches : les autres"
+
+#: scripts/create_screen.gd
+msgid "read its skills"
+msgstr "lire ses compétences"
+
+#: scripts/create_screen.gd
+msgid "skip to the morning"
+msgstr "passer au matin"
 
 #: scripts/create_screen.gd
 msgid "start"
 msgstr "départ"
+
+#: scripts/create_screen.gd
+msgid "the first night (tutorial)"
+msgstr "la première nuit (tutoriel)"
 
 #: scripts/cutscene.gd
 msgid "next"

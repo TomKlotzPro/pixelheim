@@ -1,471 +1,516 @@
 class_name CreateScreen
-extends Screen
+extends FirstPage
 ## areas: title
-## Hero creation (CharacterCreation.tsx): seven roles with their pitch, the
-## hero as they will start (every role in the same plain clothes, their
-## first weapon in hand: PIX-391), their stats against the whole roster,
-## the skills they start with, a name, and how the game opens: with the
-## first night (the tutorial) or the morning after it. Up/Down pick a role,
-## Page Up/Down a skill to read, Tab plays or skips the first night, Enter
-## begins, Esc goes back to the title. On a pad (PIX-215) the D-pad or the
-## stick picks the role (up/down) and the skill (left/right), Y the first
-## night, A begins and B goes back. The mouse clicks any of them.
+## Hero creation, where the courier's book begins: « This book belongs to… »
+## (FirstPage). The quill writes the name as it is typed, its nib the caret.
+## One of seven classes is circled, as on a form, and its animal leaves the
+## list for the hero's feet. The hero stands as they will start (every class
+## in the same plain clothes, its first weapon in hand: PIX-391) by the
+## class's first-year tree, which bears the three skills it begins with; the
+## card says what the class is, its six numbers coloured pencils worn to
+## their share of the roster's best. Behind them burns the first night (the
+## tutorial), or it is the morning after it.
+## Up/Down pick a class, Page Up/Down a skill to read, Tab plays or skips the
+## first night, Enter begins, Esc goes back to the title. On a pad (PIX-215)
+## the D-pad or the stick picks the class (up/down) and the skill
+## (left/right), Y the first night, A begins and B goes back. The mouse and a
+## finger take any of them: a class, a medallion, the sky or its words, the
+## ribbon.
 
 const ROLES := ["warrior", "mage", "rogue", "cleric", "ranger", "paladin", "necromancer"]
-## The stats on the sheet, each with its icon (icons.json's "stats"), its
-## name spelled out in its tooltip, and its short name beside it, as the
-## Stats sheet says it (PIX-571). The second is the role's pool: mana or energy.
+## The numbers on the card, each its name spelled out in its tooltip and its
+## short name beside it, as the Stats sheet says it (PIX-571). The second is
+## the role's pool: mana or energy.
 const STATS := ["maxHp", "maxMp", "strength", "intelligence", "dexterity", "defense"]
 const STAT_NAMES := {
 	"maxHp": "Health", "mana": "Mana", "energy": "Energy", "strength": "Strength",
 	"intelligence": "Intelligence", "dexterity": "Dexterity", "defense": "Defence",
 }
 const STAT_TAGS := {"maxHp": "HP", "strength": "STR", "intelligence": "INT", "dexterity": "DEX", "defense": "DEF"}
-## A short name's room beside its icon: « FOR », « DÉF », "STR".
-const TAG_ROOM := 42.0
-## Pips a stat fills against the roster's best.
-const PIPS := 10
-## Slim (PIX-571), so a bar has room for its name beside its icon.
-const PIP := Vector2(8, 10)
-## The hero's figure at six times Shade's art, in a slot that holds the
-## figure rather than its whole 32 px cell.
-const HERO_ZOOM := 6.0
-const FIGURE := Vector2(24, 26)
-## The stats' and the role's words beside the figure.
-const SHEET_WIDTH := 440.0
-## The keys the name field would take for itself (PIX-207).
+## The keys the name field would take for itself (PIX-207), and those of
+## them that run on while held.
 const FIELD_KEYS := [KEY_UP, KEY_DOWN, KEY_TAB, KEY_PAGEUP, KEY_PAGEDOWN, KEY_ESCAPE]
-## The right column, the hero's card above the first night's: as wide as
-## the card's columns and its padding, as tall as the roles' page.
-const RIGHT := Rect2(522, 82, 694, 520)
+const RUNS := [KEY_UP, KEY_DOWN, KEY_PAGEUP, KEY_PAGEDOWN]
+## The name's ink, still wet.
+const WET := Color("2a1a3c")
+## The animal's run from the list to the hero, in this many hops.
+const RUN_S := 0.25
+const HOPS := 3.0
+## A medallion's room for a finger round its middle, in the art's pixels.
+const REACH := 12.0
 
 var world: World
 ## Begin with the Night of Ash, the first night and the tutorial (PIX-197).
 var play_night := true
-## The first night's two states, Play and Skip (PIX-228): side by side on
-## their own card, the one in force marked.
-var night_play: PanelContainer
-var night_skip: PanelContainer
+## The first night's two beginnings (PIX-228), the one in force circled.
+var night_play: Control
+var night_skip: Control
 var role_index := 0
-## The starting skill whose words show under the skills (PIX-391).
+## The starting skill whose words show on the card (PIX-391).
 var skill_index := 0
 var name_field: LineEdit
-var begin: Button
-var roles_box: VBoxContainer
-var details: PanelContainer
-## The skills' chips, the one read marked.
-var skill_chips: Array[PanelContainer] = []
-var status: Label
+## « This book belongs to », or what it lacks to be anyone's.
+var sentence: Label
+## The seven, a place each, the chosen one marked.
+var rows: Array[Control] = []
+## The card: the class, its numbers (`cells`), the skill read.
+var details: Control
+var cells: Array[Control] = []
+## The skills' medallions on the tree, a place each.
+var skill_chips: Array[Control] = []
+var quill: TextureRect
+## The class's animal, at the hero's feet.
+var pet: TextureRect
+var _skies := {}
+var _turning: Tween
+var _writing: Tween
+var _running: Tween
+var _list: Control
+var _stage: Control
+var _seats: Control
+var _names: Control
+var _night: Control
 
 
 func _open() -> void:
+	open_first("create")
 	layer = 8
-	dim(1.0)
-	# The roles are written on a page beside the hero's card.
-	add_child(UiStyle.page(Rect2(64, 82, 446, 520)))
-	add_child(UiStyle.title("Create your hero"))
-	# Top right, clear of the title (it once sat under it, PIX-228).
-	var motto := UiStyle.label("The mountain is waiting", 14, UiStyle.DUSK, Vector2(RIGHT.end.x - 500, 34))
-	motto.custom_minimum_size.x = 500
-	motto.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	add_child(motto)
-	roles_box = VBoxContainer.new()
-	roles_box.position = Vector2(80, 98)
-	# The seven down the whole page, now their cards hold no look to pick.
-	roles_box.add_theme_constant_override("separation", 6)
-	add_child(roles_box)
-	var right := VBoxContainer.new()
-	right.position = RIGHT.position
-	right.custom_minimum_size = RIGHT.size
-	right.add_theme_constant_override("separation", 12)
-	add_child(right)
-	details = PanelContainer.new()
-	details.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.CARD, UiStyle.RIM, 18))
-	details.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right.add_child(details)
-	right.add_child(_night_card())
-
-	# The name on the left and the start on the right, the screen's one
-	# lit plank (PIX-228): it reads as the way in, not as one more choice.
-	var bottom := HBoxContainer.new()
-	bottom.position = Vector2(80, 614)
-	bottom.custom_minimum_size = Vector2(RIGHT.end.x - 80, 46)
-	bottom.add_theme_constant_override("separation", 14)
-	add_child(bottom)
-	var name_label := UiStyle.label("Name", 16, UiStyle.CREAM)
-	name_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	bottom.add_child(name_label)
-	name_field = LineEdit.new()
-	name_field.max_length = 16
-	# A refused Enter (no name yet) keeps the caret: Godot let go of the field
-	# and it took no more letters, with nothing said.
-	name_field.keep_editing_on_text_submit = true
-	name_field.placeholder_text = "Dragonsbane..."
-	name_field.custom_minimum_size = Vector2(320, 38)
-	name_field.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	name_field.add_theme_font_size_override("font_size", UiStyle.TEXT)
-	name_field.add_theme_stylebox_override("normal", UiStyle.box(UiStyle.CARD, UiStyle.RIM, 8))
-	name_field.add_theme_stylebox_override("focus", UiStyle.box(UiStyle.CARD, UiStyle.LAMP, 8))
-	name_field.add_theme_color_override("font_color", UiStyle.INK)
-	name_field.add_theme_color_override("font_placeholder_color", UiStyle.FADED)
-	name_field.add_theme_color_override("caret_color", UiStyle.INK)
-	# The first letter answers "A hero needs a name." (PIX-515: it stayed up
-	# over a name typed).
-	name_field.text_changed.connect(func(_text: String) -> void:
-		status.text = ""
-		refresh())
-	name_field.text_submitted.connect(func(_text: String) -> void: _begin())
-	bottom.add_child(name_field)
-	# Between the two, wrapping rather than running off (all the slots full
-	# is a long line in French).
-	status = Layout.wrapped(UiStyle.label("", 14, UiStyle.GOLD), 200)
-	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	status.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	bottom.add_child(status)
-	begin = UiStyle.button("Begin the adventure", _begin, "Enter")
-	# Unnamed, the plank is disabled and takes no press: a click on it still
-	# gets Enter's answer (PIX-515: it said nothing).
-	begin.gui_input.connect(func(event: InputEvent) -> void:
-		if begin.disabled and _clicked(event):
-			_begin())
-	UiStyle.focus(begin)
-	# Its own height: stretched, the keycap inside would stretch with it.
-	begin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	bottom.add_child(begin)
-	# The pad's buttons once it's in hand (PIX-215): no PgUp or Tab there.
-	if Controls.pad:
-		add_child(UiStyle.screen_footer("{key:move_up}/{key:move_down}  role    {key:move_left}/{key:move_right}  read skills    {key:inventory}  first night    Enter  begin    Esc  close"))
-	else:
-		add_child(UiStyle.screen_footer("Up/Down  role    PgUp/PgDn  read skills    Tab  first night    Enter  begin    Esc  close"))
+	# The bottle stands open on the desk, its quill gone to the page.
+	var desk := Book.piece("first/desk")
+	add_child(desk)
+	move_child(desk, book.get_index())
+	for night: bool in [false, true]:
+		_skies[night] = sky(night)
+		_skies[night].visible = night == play_night
+		book.add_child(_skies[night])
+	book.add_child(touched(_room(marks["sky"]), _toggle_night))
+	_stage = sheet("stage")
+	book.add_child(Book.piece("fold"))
+	book.add_child(Book.piece("first/rule"))
+	_names = sheet("names")
+	_list = sheet("list")
+	book.add_child(Book.piece("first/card"))
+	details = sheet("details")
+	_heads()
+	_write_field()
+	_night = sheet("night")
+	night_play = touched(Rect2(), _set_night.bind(true))
+	night_skip = touched(Rect2(), _set_night.bind(false))
+	# What each means, for a mouse that asks.
+	night_play.tooltip_text = "A guided first night in the burning village.\nSkip it to start in town by day."
+	night_skip.tooltip_text = night_play.tooltip_text
+	book.add_child(night_play)
+	book.add_child(night_skip)
+	pet = animal(_role(), Vector2(marks["animal"][0], marks["animal"][1]))
+	book.add_child(pet)
+	quill = Book.cut("first/quill", Book.frame("first/quill", 0), Vector2.ZERO)
+	book.add_child(quill)
+	lay_slip()
+	_hands_changed()
+	_show_role()
 	refresh()
 	name_field.grab_focus.call_deferred()
 
 
-## The first night as a setting (PIX-228), not a button beside Begin: what
-## it is, its two states with the one in force marked, the key that flips
-## it, and a line on what playing or skipping it means.
-func _night_card() -> PanelContainer:
-	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.CARD, UiStyle.RIM, 12))
-	var lines := VBoxContainer.new()
-	lines.add_theme_constant_override("separation", 6)
-	card.add_child(lines)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	lines.add_child(row)
-	var label := UiStyle.strong("The first night (tutorial):", 16, UiStyle.INK)
-	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(label)
-	night_play = _night_choice("Play", true)
-	night_skip = _night_choice("Skip", false)
-	row.add_child(night_play)
-	row.add_child(night_skip)
-	_show_night()
-	var cap := UiStyle.keys("{key:inventory}" if Controls.pad else "Tab")
-	cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(cap)
-	# What it is, then what skipping it means: a line each, as wide as the
-	# column less the card's frame (14 a side: 24 ran the card 4 px past
-	# the column, PIX-298).
-	lines.add_child(Layout.wrapped(UiStyle.label(
-		"A guided first night in the burning village.\nSkip it to start in town by day.", 14, UiStyle.FADED
-	), RIGHT.size.x - card.get_theme_stylebox("panel").get_minimum_size().x))
-	return card
-
-
-## One of the first night's states, a card the mouse can pick.
-func _night_choice(text: String, value: bool) -> PanelContainer:
-	var choice := PanelContainer.new()
-	choice.custom_minimum_size = Vector2(96, 0)
-	choice.gui_input.connect(func(event: InputEvent) -> void:
-		if _clicked(event):
-			_set_night(value)
-	)
-	var word := UiStyle.strong(text, 16, UiStyle.INK)
-	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	choice.add_child(word)
-	return choice
-
-
-static func _clicked(event: InputEvent) -> bool:
-	var click := event as InputEventMouseButton
-	return click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT
+static func _room(mark: Array) -> Rect2:
+	return Rect2(mark[0], mark[1], mark[2], mark[3])
 
 
 func _role() -> String:
 	return ROLES[role_index]
 
 
+# ---- the name --------------------------------------------------------------------------
+
+func _write_field() -> void:
+	sentence = Label.new()
+	book.add_child(sentence)
+	name_field = LineEdit.new()
+	name_field.max_length = 16
+	# A refused Enter (no name yet) keeps the caret: Godot let go of the field
+	# and it took no more letters, with nothing said.
+	name_field.keep_editing_on_text_submit = true
+	name_field.placeholder_text = "Dragonsbane..."
+	for state: String in ["normal", "focus", "read_only"]:
+		name_field.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	name_field.add_theme_color_override("font_color", WET)
+	name_field.add_theme_color_override("font_placeholder_color", PENCIL)
+	name_field.draw.connect(_dip)
+	# The first letter answers "A hero needs a name." (PIX-515: it stayed up
+	# over a name typed).
+	name_field.text_changed.connect(func(_text: String) -> void:
+		_say_whose("")
+		refresh()
+		_scratch())
+	name_field.text_submitted.connect(func(_text: String) -> void: _begin())
+	book.add_child(name_field)
+	_say_whose("")
+
+
+## The page's sentence, or in red what it lacks (`lack`).
+func _say_whose(lack: String) -> void:
+	var at: Array = marks["sentence"]
+	var line := Book.line(Text.t(lack if lack != "" else "This book belongs to"), Vector2(at[0], at[1] + (3.5 if GameState.settings.large_text else 4.5)),
+		px("sentence"), UiStyle.LAMP if lack != "" else UiStyle.INK)
+	sentence.replace_by(line)
+	sentence.queue_free()
+	sentence = line
+
+
+## The name as typed: the largest type it keeps to its room in (sixteen W
+## too: PIX-481), in pencil while it is only what one could be; and the way
+## in, pale until there is one.
 func refresh() -> void:
-	Layout.clear(roles_box)
-	Layout.clear(details)
-	for index in ROLES.size():
-		roles_box.add_child(_role_card(index))
-	_fill_details()
-	# Unnamed, the plank darkens and its words fade (button_keyed).
+	var blank := name_field.text == ""
+	var shown := name_field.tr(name_field.placeholder_text) if blank else name_field.text
+	var sizes: Array = marks["name_sizes"].map(func(size: float) -> int: return int(size))
+	var size := Book.fitting(shown, marks["name_room"] * Book.PX, sizes, not blank)
+	var face: Font = UiStyle.body_font(true) if blank else UiStyle.bold_font(true)
+	name_field.add_theme_font_override("font", face)
+	name_field.add_theme_font_size_override("font_size", size)
+	# The field writes in the middle of its height: so placed, the name stands
+	# on its line whatever its type.
+	var tall := maxf(marks["name"][3] * Book.PX, face.get_height(size))
+	var line: float = (marks["name"][1] + 10.0) * Book.PX + size * 0.25
+	name_field.position = Vector2(marks["name"][0] * Book.PX, line - (tall - face.get_height(size)) / 2.0 - Book.ascent(size, not blank)).round()
+	name_field.size = Vector2(marks["name"][2] * Book.PX, tall)
 	begin.disabled = name_field.text.strip_edges() == ""
+	begin.queue_redraw()
+	_dip()
 
 
-## A role's card: its first skill's icon (no figure: every hero starts in
-## the same clothes, PIX-391), its name and its pitch.
-func _role_card(index: int) -> Control:
-	var role_id: String = ROLES[index]
+## The quill's nib where the next letter goes: it is the caret at the end of
+## the name; further back, among the letters, the field shows its own.
+func _dip() -> void:
+	if quill == null:
+		return
+	var blank := name_field.text == ""
+	var caret := Color.TRANSPARENT if name_field.caret_column >= name_field.text.length() else UiStyle.LAMP
+	if name_field.get_theme_color("caret_color") != caret:
+		name_field.add_theme_color_override("caret_color", caret)
+	var written := name_field.tr(name_field.placeholder_text) if blank else name_field.text
+	var along := Book.wide(written, name_field.get_theme_font_size("font_size"), not blank) / Book.PX
+	var stands: Array = Book.doc()["stamps"]["first/quill.png"]
+	quill.position = Vector2(roundf(marks["name"][0] + along + marks["nib"][0]) - stands[0], marks["nib"][1] - stands[1]) * Book.PX
+
+
+## A letter written: the quill's two strokes, then still.
+func _scratch() -> void:
+	if still():
+		return
+	if _writing != null:
+		_writing.kill()
+	_writing = create_tween()
+	for step: int in [1, 2, 0]:
+		_writing.tween_callback(turn.bind(quill, "first/quill", step))
+		_writing.tween_interval(0.06)
+
+
+# ---- the seven classes ------------------------------------------------------------------
+
+## The list's two words over it: what is asked, and how it's answered.
+func _heads() -> void:
+	var lead: Array = marks["lead"]
+	book.add_child(Book.line(Text.t("courier, and a…"), Vector2(lead[0], lead[1] + 3.6), px("lead"), UiStyle.INK))
+	var circle: Array = marks["circle"]
+	book.add_child(Book.line(Text.t("circle one"), Vector2(circle[0] + circle[2], circle[1] + 3.6), px("legend"), UiStyle.FADED, false, "right"))
+
+
+## All that a class changes: the list's mark, the hero, their tree and the
+## card.
+func _show_role() -> void:
+	_write_list()
+	Layout.clear(_stage)
+	_stage.add_child(Book.piece("first/turf_" + _role()))
+	_stage.add_child(Book.piece("first/young_" + _role()))
+	_seats = Control.new()
+	_seats.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage.add_child(_seats)
+	stand(_stage, starts_in(_role()))
+	_show_skill()
+
+
+## What a new hero of the class wears: their first weapon, plain clothes.
+static func starts_in(role_id: String) -> Dictionary:
+	return {"weapon": GameState.starter_weapon(role_id)}
+
+
+func _write_list() -> void:
+	Layout.clear(_list)
+	rows.clear()
+	var mark: Dictionary = marks["rows"]
+	var large: bool = GameState.settings.large_text
+	var size := px("row")
+	var line_at: float = roundf(mark["name"] + ROLES.map(func(id: String) -> float: return Book.wide(Catalog.role(id)["name"], size, true)).max() / Book.PX + mark["gap"])
+	# In Large reading text the pitch has the pencils' room too.
+	var room: float = ((409.0 if large else mark["crayons"][0] - 2.0) - line_at) * Book.PX
+	var line_size: int = ROLES.map(func(id: String) -> int: return Book.fitting(Catalog.role(id)["pitch"], room, down(px("line")))).min()
+	for index in ROLES.size():
+		var id: String = ROLES[index]
+		var chosen := index == role_index
+		var y: float = mark["first"] + index * mark["step"]
+		var box: Array = mark["box"]
+		var row := touched(Rect2(box[0], y + box[1], box[2], mark["step"]), _pick_role.bind(index))
+		_list.add_child(row)
+		rows.append(row)
+		row.set_meta("chosen", chosen)  # What play.py's `focus` reads.
+		var foot := _row_foot(index)
+		if chosen:
+			# Gone over to the hero: its place in the list, in pencil.
+			put(row, Book.stamp("first/gone_" + id, [foot.x, roundf(y)]))
+		else:
+			put(row, animal(id, foot))
+		var name: String = Catalog.role(id)["name"]
+		put(row, Book.line(name, Vector2(mark["name"], y), size, UiStyle.LAMP if chosen else UiStyle.INK, true))
+		put(row, Book.line(Catalog.role(id)["pitch"], Vector2(line_at, y), line_size, UiStyle.INK if chosen else UiStyle.FADED))
+		if chosen:
+			_circle(_list, mark["name"] - mark["loop"], mark["name"] + Book.wide(name, size, true) / Book.PX + mark["loop"] + 1.0, y)
+		if not large:
+			_crayons(row, id, chosen, roundf(y) + mark["crayons"][1])
+
+
+## Where a class's animal stands in the list.
+func _row_foot(index: int) -> Vector2:
+	var mark: Dictionary = marks["rows"]
+	var stands: Array = mark["animal"][index % 2]
+	return Vector2(stands[0], roundf(mark["first"] + index * mark["step"]) + stands[1])
+
+
+## A class's six numbers as pencils standing on their shelf at `foot`.
+func _crayons(row: Control, id: String, chosen: bool, foot: float) -> void:
+	var mark: Dictionary = marks["rows"]
+	var pale := "" if chosen else "_pale"
+	for j in STATS.size():
+		var tall := maxf(2.0, roundf(mark["crayon_tall"] * share(STATS[j], id)))
+		var crayon := Rect2(Book.frame("first/crayons", _pencil(STATS[j], id)).position, Vector2(3, tall))
+		put(row, Book.cut("first/crayons" + pale, crayon, Vector2(mark["crayons"][0] + j * mark["crayon_step"], foot - tall + 1.0)))
+	put(row, Book.drawn(Book.texture("first/shelf" + pale), Vector2(mark["crayons"][0] - 1.0, foot + 1.0)))
+
+
+## A class's share of the roster's best in a number; its pool against its
+## own kind's: energy against energy, not the mage's mana.
+static func share(stat: String, role_id: String) -> float:
 	var role := Catalog.role(role_id)
-	var chosen := index == role_index
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(404, 64)
-	panel.add_theme_stylebox_override("panel", UiStyle.box(
-		UiStyle.CARD if chosen else Color(UiStyle.CARD, 0.5), UiStyle.LAMP if chosen else UiStyle.RIM, 6
-	))
-	panel.gui_input.connect(func(event: InputEvent) -> void:
-		if _clicked(event):
-			_pick_role(index)
-	)
-	var line := HBoxContainer.new()
-	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	line.add_theme_constant_override("separation", 12)
-	panel.add_child(line)
-	line.add_child(_icon(ItemIcons.skill(role["skills"][0]["name"])))
-	var text := VBoxContainer.new()
-	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	text.add_theme_constant_override("separation", 0)
-	text.add_child(UiStyle.label(role["name"], 17, UiStyle.LAMP if chosen else UiStyle.INK))
-	text.add_child(UiStyle.label(role["pitch"], 13, UiStyle.FADED))
-	line.add_child(text)
-	return panel
-
-
-## One of Shade's 16 px icons at twice its size (an empty square of the same
-## room for none).
-static func _icon(texture: Texture2D) -> TextureRect:
-	var art := TextureRect.new()
-	art.texture = texture
-	art.custom_minimum_size = Vector2(32, 32)
-	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return art
-
-
-## The hero as they will start (PIX-391): what `GameState.upkeep.hero_art()`
-## draws for a new hero of the role, plain clothes and first weapon.
-static func starting_look(role_id: String) -> Dictionary:
-	return PunyArt.dressed(role_id, {"weapon": GameState.starter_weapon(role_id)})
-
-
-## The new hero walking toward us, in a slot of their own.
-func _portrait(role_id: String) -> PanelContainer:
-	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", UiStyle.slot())
-	frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var holder := Control.new()
-	holder.custom_minimum_size = FIGURE * HERO_ZOOM
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var art := starting_look(role_id)
-	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = PunyArt.frames(art)
-	sprite.self_modulate = art["tint"]
-	sprite.scale = Vector2(HERO_ZOOM, HERO_ZOOM)
-	# Shade's figures stand low in their cells: the cell's middle a pixel up.
-	sprite.position = (FIGURE / 2.0 - Vector2(0, 1)) * HERO_ZOOM
-	sprite.play(PunyArt.pick(sprite.sprite_frames, "walk", "down"))
-	holder.add_child(sprite)
-	frame.add_child(holder)
-	return frame
-
-
-func _fill_details() -> void:
-	var role_id := _role()
-	var role := Catalog.role(role_id)
-	var card := VBoxContainer.new()
-	card.add_theme_constant_override("separation", 8)
-	details.add_child(card)
-	var top := HBoxContainer.new()
-	top.add_theme_constant_override("separation", 16)
-	card.add_child(top)
-	var portrait := VBoxContainer.new()
-	portrait.add_theme_constant_override("separation", 4)
-	top.add_child(portrait)
-	portrait.add_child(_portrait(role_id))
-	# The name once there is one: no stand-in (PIX-391: a red "..." stood
-	# over the role while the field was empty).
-	var named := UiStyle.label(name_field.text.strip_edges(), 18, UiStyle.LAMP)
-	named.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	# As wide as the portrait, a longer name ending in an ellipsis (PIX-481:
-	# sixteen W widened the column and pushed the cards off the canvas).
-	portrait.add_child(Layout.ellipsis(named))
-
-	var sheet := VBoxContainer.new()
-	sheet.add_theme_constant_override("separation", 7)
-	top.add_child(sheet)
-	sheet.add_child(UiStyle.strong(role["name"], 18, UiStyle.INK))
-	sheet.add_child(Layout.wrapped(UiStyle.label(role["description"], 14, UiStyle.INK), SHEET_WIDTH))
-	var stats := GridContainer.new()
-	stats.columns = 2
-	stats.add_theme_constant_override("h_separation", 18)
-	stats.add_theme_constant_override("v_separation", 4)
-	for stat: String in STATS:
-		stats.add_child(_stat(role_id, stat))
-	sheet.add_child(stats)
-
-	# The role's first skills, the one read marked and its words under them.
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	card.add_child(spacer)
-	var skills: Array = role["skills"]
-	var chips := HBoxContainer.new()
-	chips.add_theme_constant_override("separation", 8)
-	card.add_child(chips)
-	skill_chips.clear()
-	for index in skills.size():
-		var chip := _skill_chip(skills[index], index)
-		chips.add_child(chip)
-		skill_chips.append(chip)
-	var words := Layout.wrapped(UiStyle.label(skills[skill_index]["description"], 14, UiStyle.FADED), SHEET_WIDTH)
-	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_child(words)
-
-
-## A stat's icon, its pips against the best of the roster and its number;
-## its name in the tooltip (PIX-391).
-func _stat(role_id: String, stat: String) -> Control:
-	var role := Catalog.role(role_id)
-	var value := int(role["baseStats"][stat])
-	var most := 0
+	var most := 1
 	for other: String in ROLES:
-		# A pool against its own kind's best: energy against energy, not the mage's mana.
 		if stat != "maxMp" or Catalog.role(other)["resource"] == role["resource"]:
 			most = maxi(most, int(Catalog.role(other)["baseStats"][stat]))
-	var key := stat
-	if stat == "maxMp":
-		key = "mana" if role["resource"] == "mana" else "energy"
-	var cell := HBoxContainer.new()
-	cell.add_theme_constant_override("separation", 6)
-	cell.mouse_filter = Control.MOUSE_FILTER_STOP
+	return float(role["baseStats"][stat]) / most
+
+
+## What a number is for the class: its pool is mana or energy.
+static func _kind(stat: String, role_id: String) -> String:
+	if stat != "maxMp":
+		return stat
+	return "mana" if Catalog.role(role_id)["resource"] == "mana" else "energy"
+
+
+## Which of the coloured pencils is a number's.
+static func _pencil(stat: String, role_id: String) -> int:
+	return (Book.doc()["numbers"] as Array).find(_kind(stat, role_id))
+
+
+## The red pen round a word that runs `from` one art pixel `to` another.
+func _circle(on: Control, from: float, to: float, y: float) -> void:
+	var wide := maxf(40.0, roundf(to - from) + 2.0)
+	var loop := Book.stretched("first/loop", wide, Vector2(roundf((from + to - wide) / 2.0), roundf(y) - Book.doc()["stamps"]["first/loop.png"][1]), 3)
+	on.add_child(loop)
+	if not still():
+		loop.create_tween().tween_method(func(step: int) -> void: loop.region_rect = Book.frame("first/loop", step), 0, 3, PEN_S)
+
+
+# ---- the skills it begins with -----------------------------------------------------------
+
+## The three medallions, the one read circled, their names, and the card.
+func _show_skill() -> void:
+	Layout.clear(_seats)
+	Layout.clear(_names)
+	skill_chips.clear()
+	var skills: Array = Catalog.role(_role())["skills"]
+	for index in skills.size():
+		var seat: Array = marks["seats"][index]
+		var read := index == skill_index
+		if read:
+			_seats.add_child(Book.stamp("first/glow", seat))
+		_seats.add_child(Book.stamp("medallion_known_%d" % index, seat))
+		_seats.add_child(Book.drawn(ItemIcons.skill(skills[index]["name"]), Vector2(seat[0] + marks["icon"][0], seat[1] + marks["icon"][1])))
+		if read:
+			_ring(seat)
+		if read or not GameState.settings.large_text:
+			_name_skill(skills[index]["name"], seat, read)
+		if index == 0:
+			# The one they begin with, whichever is read (PIX-473).
+			_on_paper(Text.t("start"), Vector2(seat[0], seat[1] - marks["seat_names"]["under"]), px("legend"), UiStyle.INK)
+		var chip := touched(Rect2(seat[0] - REACH, seat[1] - REACH, REACH * 2.0, REACH * 2.0), _pick_skill.bind(index))
+		_names.add_child(chip)
+		skill_chips.append(chip)
+	_write_card()
+
+
+## The pen's ring round the medallion on `seat`, in four strokes.
+func _ring(seat: Array) -> void:
+	var strokes: Array[TextureRect] = []
+	for step in range(1, 5):
+		strokes.append(Book.stamp("chosen_%d" % step, seat))
+		_seats.add_child(strokes[-1])
+	var draw := func(at: int) -> void:
+		for step in strokes.size():
+			strokes[step].visible = step == at
+	draw.call(3)
+	if not still():
+		strokes[0].create_tween().tween_method(draw, 0, 3, PEN_S)
+
+
+## A skill's name under its medallion, on bare paper, in two lines if it's
+## long.
+func _name_skill(name: String, seat: Array, read: bool) -> void:
+	var mark: Dictionary = marks["seat_names"]
+	var large: bool = GameState.settings.large_text
+	var size := px("seat")
+	var room: float = mark["wide"] + (12.0 if large else 0.0)
+	var lines := Book.broken(name, 1 if Book.wide(name, size, read) <= room * Book.PX else 2, size, read)
+	for row in lines.size():
+		var wide := Book.wide(lines[row], size, read) / Book.PX
+		_on_paper(lines[row], Vector2(minf(seat[0], mark["right"] - wide / 2.0 - 3.0), seat[1] + mark["under"] + row * mark["lead"] * (1.3 if large else 1.0)),
+			size, UiStyle.LAMP if read else UiStyle.INK, read)
+
+
+## A line on bare paper of its own, round `middle`.
+func _on_paper(text: String, middle: Vector2, size: int, color: Color, bold := false) -> void:
+	var paper := Vector2(maxf(9.0, roundf(Book.wide(text, size, bold) / Book.PX) + 5.0), Book.texture("name_gap").get_height())
+	_names.add_child(Book.paper(Rect2(middle - paper / 2.0, paper)))
+	_names.add_child(Book.line(text, middle + Vector2(0, 0.3), size, color, bold, "center"))
+
+
+# ---- the card ------------------------------------------------------------------------------
+
+func _write_card() -> void:
+	Layout.clear(details)
+	var role := Catalog.role(_role())
+	var mark: Dictionary = marks["card"]
+	var large: bool = GameState.settings.large_text
+	for rule: Array in mark["rules"]:
+		var ink := ColorRect.new()
+		ink.color = Color(String(mark["rule_tone"]))
+		ink.position = Vector2(rule[0], rule[1]) * Book.PX
+		ink.size = Vector2(rule[2], 1) * Book.PX
+		ink.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		details.add_child(ink)
+	details.add_child(Book.line(role["name"], Vector2(mark["name"][0], mark["name"][1] + 6.4), px("class"), UiStyle.INK, true))
+	var legend: Array = mark["notches"]
+	details.add_child(Book.line(Text.t("notches: the others"), Vector2(legend[0] + legend[2], legend[1] + 3.4), px("legend"), UiStyle.FADED, false, "right"))
+	var words: Array = mark["words"]
+	var size := px("words")
+	var lead: float = mark["leads"][1 if large else 0]
+	var says: String = role["description"]
+	var lines := Book.broken(says, 1 if Book.wide(says, size) <= words[2] * Book.PX else 2, size)
+	for row in lines.size():
+		var y: float = words[1] + (1.6 if large else 3.2) + (row + (0.5 if lines.size() == 1 else 0.0)) * lead
+		details.add_child(Book.line(lines[row], Vector2(words[0], y), size, UiStyle.INK))
+	cells.clear()
+	for index in STATS.size():
+		_number(index)
+	_say_skill(Catalog.role(_role())["skills"][skill_index], mark["skill"], lead)
+
+
+## A number: its short name, itself, and its pencil in the box, as long as
+## its share of the best, a notch for where each of the others stands.
+func _number(index: int) -> void:
+	var stat: String = STATS[index]
+	var id := _role()
+	var mark: Dictionary = marks["card"]["numbers"]
+	var at := Vector2(roundf(mark["at"][0] + index * mark["step"]), mark["at"][1])
+	var cell := Control.new()
+	cell.position = at * Book.PX
+	cell.size = Vector2(mark["step"] - 1.0, mark["notch"][1] + 3.0) * Book.PX
 	# Its tooltip is a window that samples as its owner does: crisp (PIX-384).
 	cell.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	var tip := Text.t(STAT_NAMES[key])
+	var tip := Text.t(STAT_NAMES[_kind(stat, id)])
 	if Skills.BLURBS.has(stat):
 		tip += "\n" + Text.t(Skills.BLURBS[stat])
 	cell.tooltip_text = tip
-	var icon := ItemIcons.stat(key)
-	if icon != null:
-		cell.add_child(_icon(icon))
-	# The name the Stats sheet uses, beside the icon (PIX-571: six bars
-	# with a picture each and no word; a tooltip needs a mouse).
-	var tag := UiStyle.strong(Skills.resource_label(role_id) if stat == "maxMp" else Text.t(STAT_TAGS[stat]), 12, UiStyle.FADED)
-	tag.custom_minimum_size = Vector2(TAG_ROOM, 0)
-	tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cell.add_child(tag)
-	var pips := HBoxContainer.new()
-	pips.add_theme_constant_override("separation", 2)
-	pips.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	pips.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var lit := lit_pips(value, most)
-	for index in PIPS:
-		pips.add_child(_pip(index < lit))
-	cell.add_child(pips)
-	var number := UiStyle.strong(str(value), 16, UiStyle.INK)
-	number.custom_minimum_size = Vector2(26, 0)
-	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	number.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	cell.add_child(number)
-	return cell
+	details.add_child(cell)
+	cells.append(cell)
+	var tag := Skills.resource_label(id) if stat == "maxMp" else Text.t(STAT_TAGS[stat])
+	put(cell, Book.line(tag, at + Vector2(mark["tag"][0], mark["tag"][1]), px("tag"), UiStyle.FADED))
+	put(cell, Book.line(str(int(Catalog.role(id)["baseStats"][stat])), at + Vector2(mark["tag"][0] + Book.wide(tag, px("tag")) / Book.PX + mark["gap"], mark["value"]), px("value"), UiStyle.INK, true))
+	put(cell, Book.drawn(Book.texture("first/pencil_box"), at + Vector2(mark["box"][0], mark["box"][1])))
+	var long: float = mark["long"]
+	var left := maxf(4.0, roundf(long * share(stat, id)))
+	var whole := Book.frame("first/pencils", _pencil(stat, id))
+	put(cell, Book.cut("first/pencils", Rect2(whole.end.x - left, 0, left, whole.size.y), at + Vector2(mark["pencil"][0], mark["pencil"][1])))
+	for other: String in ROLES:
+		if other != id and _kind(stat, other) == _kind(stat, id):
+			put(cell, Book.drawn(Book.texture("first/notch"), at + Vector2(roundf(long * share(stat, other)), mark["notch"][1])))
 
 
-## How many of a stat's pips light: its share of the roster's best, one at
-## least for anything above nothing.
-static func lit_pips(value: int, most: int) -> int:
-	if value <= 0:
-		return 0
-	return clampi(roundi(float(PIPS) * value / maxi(1, most)), 1, PIPS)
+## The skill read: its name, then what it does running on after it, in the
+## largest type that holds it all in two lines.
+func _say_skill(skill: Dictionary, box: Array, lead: float) -> void:
+	var name := Text.t("%s:") % skill["name"]
+	var up := 1.2 if GameState.settings.large_text else 0.0
+	for size: int in down(px("words")):
+		var first := Book.wide(name, size, true) / Book.PX + 2.0
+		var lines := _wrap_after(skill["description"], (box[2] - first) * Book.PX, box[2] * Book.PX, size)
+		if lines.size() > 2 and size > 16:
+			continue
+		details.add_child(Book.line(name, Vector2(box[0], box[1] + 3.6 - up), size, UiStyle.LAMP, true))
+		for row in lines.size():
+			details.add_child(Book.line(lines[row], Vector2(box[0] + (first if row == 0 else 0.0), box[1] + 3.6 - up + row * lead), size, UiStyle.INK))
+		return
 
 
-## A pip in whole art pixels: brass with a lit top in a dark rim when lit,
-## a faint inked hollow when not, so the lit ones read at a glance.
-static func _pip(lit: bool) -> ColorRect:
-	var pip := ColorRect.new()
-	pip.custom_minimum_size = PIP
-	pip.color = UiStyle.WOOD_DARK if lit else Color(UiStyle.RIM, 0.55)
-	pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var face := ColorRect.new()
-	face.position = Vector2(2, 2)
-	face.size = PIP - Vector2(4, 4)
-	face.color = UiStyle.BRASS if lit else UiStyle.CARD
-	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pip.add_child(face)
-	if lit:
-		var shine := ColorRect.new()
-		shine.size = Vector2(face.size.x, 2)
-		shine.color = UiStyle.BRASS_LIGHT
-		shine.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		face.add_child(shine)
-	return pip
+## `text` broken at its spaces, its first line `first` wide, the others `room`.
+static func _wrap_after(text: String, first: float, room: float, size: int) -> PackedStringArray:
+	var out: PackedStringArray = [""]
+	for word in text.split(" "):
+		var longer := word if out[-1] == "" else out[-1] + " " + word
+		if out[-1] != "" and Book.wide(longer, size) > (first if out.size() == 1 else room):
+			out.append(word)
+		else:
+			out[-1] = longer
+	return out
 
 
-## One of the role's skills as a chip: its icon (Shade's Puny Skills, as
-## the dock shows it) and its name; a click reads it. The skills are read
-## here, not chosen (PIX-473: the one read wore the chosen role's red frame,
-## and the hero began with the first all the same): the one read stands out
-## in a brown rim, and the first says it's the one the hero starts with.
-func _skill_chip(skill: Dictionary, index: int) -> PanelContainer:
-	var read := index == skill_index
-	var chip := PanelContainer.new()
-	chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	chip.add_theme_stylebox_override("panel", UiStyle.box(
-		UiStyle.CARD if read else Color(UiStyle.CARD, 0.5), UiStyle.WOOD_DARK if read else UiStyle.RIM, 6
-	))
-	chip.gui_input.connect(func(event: InputEvent) -> void:
-		if _clicked(event):
-			_pick_skill(index)
-	)
-	var line := HBoxContainer.new()
-	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	line.add_theme_constant_override("separation", 6)
-	chip.add_child(line)
-	line.add_child(_icon(ItemIcons.skill(skill["name"])))
-	# Two lines at most ("Frappe puissante", "Imposition des mains").
-	var label := Layout.wrapped(UiStyle.label(skill["name"], 14, UiStyle.INK), 150)
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	line.add_child(label)
-	if index == 0:
-		chip.add_child(_start_tag())
-	return chip
-
-
-## "start" on a dark tag at the right end of the first chip's top edge, as
-## the pack's tabs wear their counts: out of the chip's layout, since under
-## the name it made a two-line French name three and the card 20 px taller,
-## down onto Begin (PIX-473). Its foot rests on the chip's padding, clear
-## of the name.
-func _start_tag() -> Control:
-	# The chip lays the pin out over its words; the tag hangs from it, unplaced.
-	var pin := Control.new()
-	pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var tag := UiStyle.tag(Text.t("start"))
-	# A word, where a tag fits a count or a key: its last letter ran off.
-	tag.custom_minimum_size.x += 6
-	tag.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	tag.offset_left = -tag.custom_minimum_size.x
-	tag.offset_top = -tag.custom_minimum_size.y
-	tag.offset_bottom = 0
-	pin.add_child(tag)
-	return pin
-
+# ---- what is chosen ------------------------------------------------------------------------
 
 func _pick_role(index: int) -> void:
+	var was := role_index
 	role_index = wrapi(index, 0, ROLES.size())
 	skill_index = 0
-	refresh()
+	if role_index != was:
+		Sound.play("ui_tick")
+	_show_role()
+	_fetch(was != role_index)
+
+
+## The class's animal at the hero's feet, run there from its place in the
+## list when it was just called (`runs`).
+func _fetch(runs: bool) -> void:
+	var home := Vector2(marks["animal"][0], marks["animal"][1])
+	var called := animal(_role(), home)
+	pet.replace_by(called)
+	pet.queue_free()
+	pet = called
+	if _running != null:
+		_running.kill()
+	if still() or not runs:
+		return
+	var from := _row_foot(role_index) - home
+	_running = pet.create_tween()
+	var rests := pet.position
+	var step := func(t: float) -> void:
+		pet.position = rests + (from * (1.0 - t) - Vector2(0, absf(sin(t * PI * HOPS)) * 5.0)).round() * Book.PX
+	step.call(0.0)
+	_running.tween_method(step, 0.0, 1.0, RUN_S)
 
 
 func _pick_skill(index: int) -> void:
+	var was := skill_index
 	skill_index = wrapi(index, 0, skill_chips.size())
-	refresh()
+	if skill_index != was:
+		Sound.play("ui_tick")
+	_show_skill()
 
 
 ## The first night on or off: on for a first hero, a choice after that.
@@ -474,19 +519,86 @@ func _toggle_night() -> void:
 
 
 func _set_night(on: bool) -> void:
+	if on == play_night:
+		return
 	play_night = on
+	Sound.play("ui_tick")
 	_show_night()
+	_turn_sky()
 
 
-## The state in force in rubric red inside a rubric rim, the other faded,
-## as the roles mark theirs.
+## The two beginnings beside their key, the one in force circled in red.
 func _show_night() -> void:
-	for choice: PanelContainer in [night_play, night_skip]:
-		var chosen := (choice == night_play) == play_night
-		choice.add_theme_stylebox_override("panel", UiStyle.box(
-			UiStyle.CARD if chosen else Color(UiStyle.CARD, 0.5), UiStyle.LAMP if chosen else UiStyle.RIM, 6
-		))
-		(choice.get_child(0) as Label).add_theme_color_override("font_color", UiStyle.LAMP if chosen else UiStyle.FADED)
+	Layout.clear(_night)
+	var mark: Dictionary = marks["night"]
+	var cap := UiStyle.keycap(Controls.shown("{key:inventory}" if Controls.pad else "Tab"), true)
+	cap.position = Vector2(mark["key"][0], mark["key"][1]) * Book.PX
+	_night.add_child(cap)
+	var said := [Text.t("the first night (tutorial)"), Text.t("skip to the morning")]
+	var size := px("choice")
+	while size > 16 and (Book.wide(said[0], size, true) + Book.wide(said[1], size, true)) / Book.PX + mark["gap"] > mark["words"][2] - 4.0:
+		size -= 1
+	# Clear of a cap wider than the drawn one.
+	var at := Vector2(maxf(mark["words"][0], mark["key"][0] + cap.get_combined_minimum_size().x / Book.PX + 3.0 + mark["loop"]), mark["words"][1] + 4.0)
+	for index in 2:
+		var on := (index == 0) == play_night
+		var wide := Book.wide(said[index], size, on) / Book.PX
+		var choice: Control = [night_play, night_skip][index]
+		Layout.clear(choice)
+		choice.position = Vector2(at.x - mark["loop"], at.y - mark["finger"] / 2.0) * Book.PX
+		choice.size = Vector2(wide + mark["loop"] * 2.0, mark["finger"]) * Book.PX
+		choice.set_meta("chosen", on)
+		put(choice, Book.line(said[index], at, size, UiStyle.LAMP if on else UiStyle.FADED, on))
+		if on:
+			_circle(_night, at.x - mark["loop"], at.x + wide + mark["loop"], at.y)
+		at.x += wide + mark["gap"]
+
+
+## Night turns to morning, or back: one sky through the other, its light
+## rising.
+func _turn_sky() -> void:
+	if _turning != null:
+		_turning.kill()
+	var comes: Control = _skies[play_night]
+	var goes: Control = _skies[not play_night]
+	var light: Control = comes.get_node("light")
+	var place: Array = Book.doc()["places"]["first/moon.png" if play_night else "first/sun.png"]
+	var up := Vector2(place[0], place[1]) * Book.PX
+	light.position = up
+	for each: Control in [comes, goes]:
+		each.modulate.a = 1.0
+		each.visible = each == comes
+	if still():
+		return
+	goes.visible = true
+	comes.modulate.a = 0.0
+	light.position.y += LOW * Book.PX
+	_turning = create_tween().set_parallel()
+	_turning.tween_property(comes, "modulate:a", 1.0, TURN_S)
+	_turning.tween_property(goes, "modulate:a", 0.0, TURN_S)
+	_turning.tween_property(light, "position:y", up.y, TURN_S).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	_turning.chain().tween_callback(goes.hide)
+
+
+# ---- the keys ---------------------------------------------------------------------------------
+
+## What names a key, in the caps of the hands on the game: the first
+## night's, the ribbon's, the desk's.
+func _hands_changed() -> void:
+	_show_night()
+	if begin != null:
+		begin.queue_free()
+	begin = ribbon(Text.t("Begin the adventure"), "Enter", _begin)
+	begin.set_meta("chosen", true)
+	# Unnamed, the ribbon is pale and takes no press: a click on it still
+	# gets Enter's answer (PIX-515: it said nothing).
+	begin.gui_input.connect(func(event: InputEvent) -> void:
+		if begin.disabled and clicked(event):
+			_begin())
+	begin.disabled = name_field.text.strip_edges() == ""
+	# No PgUp on a pad (PIX-215): its left and right read the skills.
+	say_keys("{key:move_up}/{key:move_down}  class      {key:move_left}/{key:move_right}  read its skills      Esc  back" if Controls.pad
+		else "Up/Down  class      PgUp/PgDn  read its skills      Esc  back")
 
 
 ## The name field would swallow these (PIX-207): role, skill and the first
@@ -495,7 +607,7 @@ func _input(event: InputEvent) -> void:
 	if not on_top():
 		return
 	var key := event as InputEventKey
-	var field_key := key != null and key.pressed and not key.echo and key.keycode in FIELD_KEYS
+	var field_key := key != null and key.pressed and (not key.echo or key.keycode in RUNS) and key.keycode in FIELD_KEYS
 	if field_key or event is InputEventJoypadButton or event is InputEventJoypadMotion:
 		var command := _command(event)
 		if command.is_valid():
@@ -512,7 +624,7 @@ func _command(event: InputEvent) -> Callable:
 ## The keyboard's keys: the letters are the name's, so moves are the arrows
 ## and pages. Enter reaches here only when the name field has let go of it.
 func _key_command(event: InputEventKey) -> Callable:
-	if not event.pressed or event.echo:
+	if not event.pressed or (event.echo and event.keycode not in RUNS):
 		return Callable()
 	match event.keycode:
 		KEY_UP:
@@ -558,12 +670,12 @@ func _pad_command(event: InputEvent) -> Callable:
 func _begin() -> void:
 	var name := name_field.text.strip_edges()
 	if name == "":
-		status.text = "A hero needs a name."
+		_say_whose("A hero needs a name.")
 		Sound.play("ui_deny")
 		return
 	var target := GameState.free_slot()
 	if target == 0:
-		status.text = "Every slot holds a hero. Delete one in Saves first."
+		tell(Text.t("Every slot holds a hero. Delete one in Saves first."))
 		Sound.play("ui_deny")
 		return
 	Sound.play("ui_confirm")

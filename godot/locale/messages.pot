@@ -22597,6 +22597,10 @@ msgid "skill %d"
 msgstr ""
 
 #: scripts/create_screen.gd
+msgid "%s:"
+msgstr ""
+
+#: scripts/create_screen.gd
 msgid "A guided first night in the burning village.\nSkip it to start in town by day."
 msgstr ""
 
@@ -22606,10 +22610,6 @@ msgstr ""
 
 #: scripts/create_screen.gd
 msgid "Begin the adventure"
-msgstr ""
-
-#: scripts/create_screen.gd
-msgid "Create your hero"
 msgstr ""
 
 #: scripts/create_screen.gd
@@ -22645,18 +22645,6 @@ msgid "Mana"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "Name"
-msgstr ""
-
-#: scripts/create_screen.gd
-msgid "Play"
-msgstr ""
-
-#: scripts/create_screen.gd
-msgid "Skip"
-msgstr ""
-
-#: scripts/create_screen.gd
 msgid "Strength"
 msgstr ""
 
@@ -22665,31 +22653,43 @@ msgid "Tab"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "The first night (tutorial):"
+msgid "This book belongs to"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "The mountain is waiting"
+msgid "back"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "begin"
+msgid "circle one"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "first night"
+msgid "class"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "read skills"
+msgid "courier, and a…"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "role"
+msgid "notches: the others"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "read its skills"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "skip to the morning"
 msgstr ""
 
 #: scripts/create_screen.gd
 msgid "start"
+msgstr ""
+
+#: scripts/create_screen.gd
+msgid "the first night (tutorial)"
 msgstr ""
 
 #: scripts/cutscene.gd
