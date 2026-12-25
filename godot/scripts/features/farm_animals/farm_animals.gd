@@ -178,7 +178,12 @@ func build(view: MapView, slices: Slicer) -> void:
 	if not HERDS.has(view.data.id):
 		return
 	slices.add("decor_animals", func() -> void:
-		var herd := plan_herd(view.data, GameState.town_tier(), kept_on(view.data, view.patch_decks, view.hamlet["pieces"]))
+		var kept := kept_on(view.data, view.patch_decks, view.hamlet["pieces"])
+		if GameState.town_tier() >= Sparrows.AGE:
+			var flocks := Sparrows.new(view.data, kept, view.actors)
+			view.actors.add_child(flocks)
+			view.set_meta("sparrows", flocks)
+		var herd := plan_herd(view.data, GameState.town_tier(), kept)
 		if herd.is_empty():
 			return
 		var node := Herd.new(herd, view.actors)
@@ -186,9 +191,11 @@ func build(view: MapView, slices: Slicer) -> void:
 		view.set_meta("herd", node))
 
 
-## Asleep where they stand from dusk's end to dawn.
+## Asleep where they stand from dusk's end to dawn, the sparrows gone to
+## roost.
 func set_night(view: MapView, night: bool) -> void:
-	# get_meta's default can't be null: a missing key with it is an error.
-	var herd: Variant = view.get_meta("herd") if view.has_meta("herd") else null
-	if is_instance_valid(herd):
-		herd.sleep(night)
+	for who: String in ["herd", "sparrows"]:
+		# get_meta's default can't be null: a missing key with it is an error.
+		var them: Variant = view.get_meta(who) if view.has_meta(who) else null
+		if is_instance_valid(them):
+			them.sleep(night)

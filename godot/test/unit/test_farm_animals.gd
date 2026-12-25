@@ -242,3 +242,37 @@ func test_the_long_ones_keep_elbow_room() -> void:
 		for mate in plan:
 			if mate != animal:
 				assert_false(FarmAnimals.elbowed(animal["kind"], animal["cell"], {mate["cell"]: true}), "%s at %s clear of %s" % [animal["kind"], animal["cell"], mate["cell"]])
+
+
+## A flock pecks, is off as the hero comes at it, stays away while they stand
+## there, and is back on the ground once they have gone.
+func test_sparrows_fly_off_and_come_back() -> void:
+	var screen := _screen()
+	screen.size = Vector2i(2000, 2000)
+	var actors: Node2D = screen.get_child(0)
+	var city := _herd(1)
+	var flocks := Sparrows.new(city["map"], city["kept"], actors)
+	flocks.set_process(false)
+	actors.add_child(flocks)
+	var flock: Dictionary = flocks.flocks[0]
+	assert_gt(flock["birds"].size(), 1, "a flock, not one bird")
+	flocks.hero = Node2D.new()
+	actors.add_child(flocks.hero)
+	flocks.hero.position = flock["spot"] + Vector2(200, 0)
+	for i in 60:
+		flocks._process(0.1)
+	var bird: AnimatedSprite2D = flock["birds"][0]["sprite"]
+	assert_lt(bird.position.distance_to(flock["spot"]), 40.0, "they keep about their spot")
+	flocks.hero.position = flock["spot"] + Vector2(20, 0)
+	flocks._process(0.1)
+	assert_true(bird.animation.begins_with("fly_"), "off as they come")
+	for i in 200:
+		flocks._process(0.1)
+	assert_false(bird.visible, "and never back under their feet")
+	flocks.hero.position = flock["spot"] + Vector2(200, 0)
+	for i in 120:
+		flocks._process(0.1)
+	assert_true(bird.visible and not bird.animation.begins_with("fly_"), "down again once they have gone")
+	assert_lt(bird.position.distance_to(flock["spot"]), 40.0)
+	flocks.sleep(true)
+	assert_false(bird.visible, "to roost at night")
