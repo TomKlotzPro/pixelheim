@@ -450,6 +450,7 @@ func play_reveals() -> void:
 					stops.append({
 						"at": MapView.center(Vector2i(int(home["x"]), int(home["y"]))) + BUILDING_FRAMING,
 						"line": String(home["line"]), "detail": String(home.get("detail", "")),
+						"folk": home.get("folk", []),
 					})
 			"opens":
 				# The next age stands open (PIX-253 step 5: the Village, as

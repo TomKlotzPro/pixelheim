@@ -15,6 +15,7 @@
         "gold": 60,
         "xp": 20
       },
+      "ask": ["Slimes got into what's left of my stores. They ate the carrots, the candles and most of a ladder.", "Flatten three of them in the fields east of town and there's coin in it for you. Stew too. Mostly stew."],
       "accepted": "Three fewer slimes in the world and there's coin in it for you.",
       "completed": "The stores thank you. So does my nose. Here - you've earned it."
     },
@@ -52,6 +53,8 @@
         "gold": 25,
         "xp": 10
       },
+      "opensAfter": "slimes",
+      "ask": ["I saw a wolf take a whole cheese wheel off a traveller once. Rolled it away and everything. I think of that wheel often.", "Bring me one. Uncut. I'll know if you nibbled."],
       "accepted": "One wheel. Uncut. I'll know if you nibbled.",
       "completed": "Magnificent. Roll on, friend. Roll on."
     },
@@ -271,6 +274,7 @@
         "xp": 25,
         "itemId": "greater_potion"
       },
+      "ask": ["The wilds are a garden, child, if you survive them. Herbs grow in the forest, reeds in the marsh.", "Bring me one of each and brew a health potion in my cauldron, with your own hands. If it doesn't hiss, we'll talk."],
       "accepted": "One health potion, brewed by your own hand: a forest herb, a marsh reed, my cauldron. Then we talk.",
       "completed": "Not bad for a first brew. Here - the good stuff, brewed proper."
     },
@@ -289,6 +293,8 @@
         "gold": 110,
         "xp": 35
       },
+      "opensAfter": "first_brew",
+      "ask": ["Vex says you can follow a recipe and keep both eyebrows. Good. A forge is a cauldron that hits back.", "Three marsh reeds, woven tight, at my forge. Make me a buckler and keep it - it's yours."],
       "accepted": "Three marsh reeds, woven tight, at my forge. Make me a buckler and keep it - it's yours.",
       "completed": "Tight weave. You'll do. Take this for the reeds."
     },
@@ -698,7 +704,7 @@
         "gold": 40,
         "xp": 10
       },
-      "accepted": "Smugglers went over Tam's things on our beach. Drive off three of them and the rest will talk. They always do.",
+      "accepted": "Drive off three smugglers and the rest will talk. They always do.",
       "completed": "They say a thing called the Tidecaller nests in the sea cave under the headland, and keeps what the sea brings in. Tam's things too, maybe."
     },
     {
@@ -1597,16 +1603,6 @@
         "title": "Out of the Ashes",
         "steps": [
           {
-            "id": "tin",
-            "when": {
-              "kind": "seen",
-              "sceneId": "maren_tin"
-            },
-            "text": "Help Maren dig through what's left of her house",
-            "hint": "Maren wants a hand with what's left of her house, along Upper Street from the shrine. She won't ask. Go anyway.",
-            "elderHint": "My house is along Upper Street, or what's left of it. Bring your back, courier. There's a hearthstone to lift."
-          },
-          {
             "id": "ask_sela",
             "when": {
               "kind": "questTaken",
@@ -1625,12 +1621,23 @@
             "hint": "Slimes nest in the fields east of the town gate. Three of them, and Sela pays."
           },
           {
+            "id": "tin",
+            "when": {
+              "kind": "seen",
+              "sceneId": "maren_tin"
+            },
+            "text": "Help Maren dig through what's left of her house",
+            "hint": "Maren wants a hand with what's left of her house, along Upper Street from the shrine. She won't ask. Go anyway.",
+            "elderHint": "My house is along Upper Street, or what's left of it. Bring your back, courier. There's a hearthstone to lift.",
+            "optional": true
+          },
+          {
             "id": "rebuild",
             "when": {
               "kind": "project",
               "projectId": "the_inn"
             },
-            "text": "Put a roof back on Sela's inn",
+            "text": "Rebuild Sela's inn at the projects board",
             "hint": "The board on the square lists what Pixelheim needs to rise again. Sela's inn first: a roof, real beds, and the homes around it.",
             "optional": true
           },

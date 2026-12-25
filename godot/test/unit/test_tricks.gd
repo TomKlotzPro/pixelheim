@@ -325,6 +325,21 @@ func test_a_wolfs_circle_never_takes_it_past_its_leash() -> void:
 	assert_almost_eq(wolf.trick.stand(HERO_AT + Vector2(-28, 0), HERO_AT - wolf.global_position), HERO_AT + Vector2(-32, 0), Vector2(0.01, 0.01), "at bay it has no leash")
 
 
+## A newcomer's mage stood back from the marsh's camp and shot: a wolf's place
+## on its circle was cut short at its leash, out of its dart, and it stood
+## there up to eleven seconds. It comes on instead, or goes home.
+func test_a_wolf_never_waits_at_its_leashs_end() -> void:
+	var leash := Packs.tiles("giveUpTiles")
+	for cells: float in [7.0, 8.5, 10.0, 11.0]:
+		var wolf := _foe("wolf", false, HERO_AT + Vector2(cells * 16 - leash + 16, 0))
+		wolf.home = HERO_AT + Vector2(cells * 16, 0)
+		for ring: Vector2 in [Vector2.INF, HERO_AT + Vector2(28, 0)]:
+			var spot: Vector2 = wolf.trick.stand(ring, HERO_AT - wolf.global_position)
+			var to := HERO_AT if spot == Vector2.INF else spot
+			assert_true(Tricks.in_dart(to, HERO_AT, wolf.trick.trick), "hero %s cells from its home: a place it darts from" % cells)
+		wolf.free()
+
+
 func test_a_crouching_wolfs_eyes_shine() -> void:
 	var wolf := _foe("wolf")
 	_run(wolf, 0.5)

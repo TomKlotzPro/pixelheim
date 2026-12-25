@@ -544,19 +544,62 @@ func delivery_dip(costs: Dictionary) -> Dictionary:
 		var objective: Dictionary = quest["objective"]
 		if objective["kind"] != "deliver" or entry.is_empty() or entry["done"] or not costs.has(objective["itemId"]):
 			continue
-		var have := Catalog.held(owner.pack.items, objective["itemId"])
-		var count := int(objective["count"])
-		if mini(count, have - int(costs[objective["itemId"]])) < mini(count, have):
+		if _dips(objective["itemId"], int(objective["count"]), costs):
 			return {"quest": quest["name"], "item": Catalog.item_name(objective["itemId"])}
 	return {}
 
 
+## The step of the story's chapter that spending `costs` on `what` would
+## leave short, {step, item}, or {}: what its roofs and brews still ask is
+## added up. The first day's marsh holds the inn's reeds and the brew's, no
+## more: Odo's roof mended first, the story waited for a lucky drop.
+func story_dip(what: String, costs: Dictionary) -> Dictionary:
+	var chapter: int = MainQuest.next_step(owner.progression, owner.settlement).get("chapter_number", 0)
+	var asked := {}
+	for step: Dictionary in MainQuest.steps():
+		if int(step["chapter_number"]) != chapter or MainQuest.is_met(step, owner.progression, owner.settlement):
+			continue
+		var bill := _bill(step["when"])
+		# The story's own spend is what they are for.
+		if bill.is_empty() or bill["what"] == what:
+			continue
+		for item_id: String in bill["needs"]:
+			asked[item_id] = int(asked.get(item_id, 0)) + int(bill["needs"][item_id])
+			if costs.has(item_id) and _dips(item_id, asked[item_id], costs):
+				return {"step": step["text"], "item": Catalog.item_name(item_id)}
+	return {}
+
+
+## What a story step takes, {what, needs}: its project's cost, or what its
+## quest's piece is made of until it is made; {} for any other.
+func _bill(when: Dictionary) -> Dictionary:
+	if when["kind"] == "project":
+		return {"what": "project:" + String(when["projectId"]), "needs": Town.project(when["projectId"])["cost"]["items"]}
+	if when["kind"] != "questDone":
+		return {}
+	var objective: Dictionary = Quests.by_id(when["questId"])["objective"]
+	if objective["kind"] != "craft" or int(owner.progression.crafted.get(objective["itemId"], 0)) >= int(objective["count"]):
+		return {}
+	for recipe: Dictionary in Economy.recipes():
+		if recipe["itemId"] == objective["itemId"]:
+			return {"what": "craft:" + String(recipe["id"]), "needs": recipe["needs"]}
+	return {}
+
+
+## Whether spending `costs` leaves fewer of `count` asked than there are now.
+func _dips(item_id: String, count: int, costs: Dictionary) -> bool:
+	var have := Catalog.held(owner.pack.items, item_id)
+	return mini(count, have - int(costs[item_id])) < mini(count, have)
+
+
 ## Before the board or a workbench takes what an accepted delivery needs
-## (PIX-206), it asks: the first try returns the question, the same again
-## within a few seconds goes ahead (""). `what` names the spend.
+## (PIX-206), or a step of the story, it asks: the first try returns the
+## question, the same again within a few seconds goes ahead (""). `what`
+## names the spend.
 func ask_before_dip(what: String, costs: Dictionary) -> String:
 	var dip := delivery_dip(costs)
-	if dip.is_empty():
+	var story := story_dip(what, costs) if dip.is_empty() else {}
+	if dip.is_empty() and story.is_empty():
 		return ""
 	var now := GameClock.seconds()
 	if _dip_asked == what and now - _dip_asked_at <= DIP_CONFIRM_SECONDS:
@@ -564,6 +607,8 @@ func ask_before_dip(what: String, costs: Dictionary) -> String:
 		return ""
 	_dip_asked = what
 	_dip_asked_at = now
+	if dip.is_empty():
+		return Text.t("You still need %s: %s. Do it again to go ahead.") % [story["item"], story["step"]]
 	return Text.t("That uses what %s needs (%s). Do it again to go ahead.") % [dip["quest"], dip["item"]]
 
 

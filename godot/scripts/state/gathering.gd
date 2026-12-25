@@ -15,10 +15,11 @@ class_name Gathering
 ## so nothing new is saved), today's are never yesterday's, and the deck
 ## comes round again only after hundreds of days. How many a day is each
 ## material's daily supply ("daily", shared between the regions it grows
-## in), set by its worth in the catalogue: forest herb and marsh reed (6g)
-## three a day; deep root, ember shard, grave moss and sea glass (9-12g)
-## two; frost lily, blackiron ore and old steel (16-20g) one, their two
-## homes taking turns day by day. A patch picked stays picked until the
+## in), set by its worth in the catalogue: forest herb (6g) three a day,
+## marsh reed four, what the inn and the first brew ask on day one; deep
+## root, ember shard, grave moss and sea glass (9-12g) two; frost lily,
+## blackiron ore and old steel (16-20g) one, their two homes taking turns
+## day by day. A patch picked stays picked until the
 ## next morning. There is no tool or level to pick one, as before: the
 ## foraging job only makes a second one likelier.
 

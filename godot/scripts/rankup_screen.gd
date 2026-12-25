@@ -21,7 +21,8 @@ extends Screen
 ## the motes and sparks are its pixels, and the glow pass (bloom) makes the
 ## light glow. At a fork the cards hold the scene until a walk is chosen (or
 ## put off to the skill tree); otherwise it passes a few seconds after it
-## settles. E before the cards skips to them. The world holds still
+## settles. E before the cards skips to them, and takes a walk only once it
+## has stood chosen a BREATH: pressed to hurry the show, it took one unread. The world holds still
 ## meanwhile. With Reduce motion the moment holds still: the light stands at
 ## once and brightens, nothing flies, rises or flashes, and the words simply
 ## appear.
@@ -34,6 +35,9 @@ const STILL_BEATS := [["hush", 0.0], ["lift", 0.0], ["flare", 0.45], ["named", 1
 const HOLD_AFTER := 2.8
 ## After a walk is taken at the fork with nothing further to choose.
 const HOLD_WALKED := 2.0
+## How long a walk stands on the screen, chosen and still, before E takes it;
+## an E before that starts the wait again.
+const BREATH := 0.6
 const BAR := 92.0
 ## How much higher the chosen walk's card stands than the other (PIX-388).
 const LIFT := 12
@@ -78,6 +82,9 @@ const LIGHTS := {
 var title := ""
 var choices: Array = []
 var selected := 0
+## The walk taken here, by name, and how long the chosen one has stood.
+var walked := ""
+var stood := 0.0
 var closing := false
 ## Where the moment is (a name from BEATS; "" before it starts): the
 ## harness reports it and holds the scene on one.
@@ -188,8 +195,7 @@ func _open() -> void:
 	unlocks.add_theme_constant_override("separation", 2)
 	unlocks.visible = false
 	add_child(unlocks)
-	for entry: Array in brings(hero):
-		unlocks.add_child(_line(entry[0], entry[1]))
+	_say_brings()
 
 	cards = HBoxContainer.new()
 	cards.position = Vector2(0, 436)
@@ -212,7 +218,7 @@ func _open() -> void:
 
 ## What the new rank brings, as [line, colour] rows: the bonus skill point
 ## (what it's truly for, PIX-217), the level's stats, and a step on the path
-## when one is on offer.
+## when one is on offer; taken, its name.
 func brings(hero: HeroState) -> Array:
 	var rows: Array = []
 	var bonus := Text.t("+1 bonus skill point")
@@ -226,9 +232,16 @@ func brings(hero: HeroState) -> Array:
 		hero.level, Bestiary.stat_points_per_level(), int(growth["maxHp"]), int(growth["maxMp"]),
 		Skills.resource_label(hero.role_id),
 	], UiStyle.CREAM])
+	if walked != "":
+		rows.append([Text.t("Your path: %s") % walked, UiStyle.GOLD])
 	if not choices.is_empty():
 		rows.append([Text.t("A new step on your path: choose it below"), UiStyle.CREAM])
 	return rows
+
+func _say_brings() -> void:
+	Layout.clear(unlocks)
+	for entry: Array in brings(GameState.hero):
+		unlocks.add_child(_line(entry[0], entry[1]))
 
 
 ## A line of the card, centred and outlined against the dark.
@@ -538,12 +551,14 @@ func hold_still() -> void:
 
 ## The rotating rays, unless motion is reduced.
 func _process(delta: float) -> void:
+	stood += delta
 	if not still:
 		rays.rotation += delta * 0.25
 
 
 ## The fork's cards, once the moment has reached them.
 func _offer() -> void:
+	stood = 0.0
 	choices = Ranks.path_choices(GameState.hero)
 	selected = clampi(selected, 0, maxi(0, choices.size() - 1))
 	if not _offered:
@@ -602,7 +617,7 @@ func _command(event: InputEvent) -> Callable:
 	elif event.is_action_pressed("move_right") or event.is_action_pressed("move_down"):
 		command = _pick.bind(selected + 1)
 	elif event.is_action_pressed("interact"):
-		command = _walk
+		command = _take
 	return command
 
 
@@ -619,13 +634,22 @@ func _pick(index: int) -> void:
 	_offer()
 
 
+## E on a card: the walk it stands on, once it has stood a BREATH.
+func _take() -> void:
+	if stood >= BREATH:
+		_walk()
+	stood = 0.0
+
 ## The walk is taken; a further tier the rank already allows opens at once.
 ## With nothing further to choose, the moment passes a little after.
 func _walk() -> void:
-	if GameState.training.choose_path(choices[selected]["id"]):
+	var taken: Dictionary = choices[selected]
+	if GameState.training.choose_path(taken["id"]):
 		Sound.play("path_chosen")
+		walked = taken["name"]
 	selected = 0
 	_offer()
+	_say_brings()
 	if choices.is_empty() and phase == "settled":
 		_pass_after(HOLD_WALKED)
 
