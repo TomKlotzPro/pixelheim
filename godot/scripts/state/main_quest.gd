@@ -128,14 +128,26 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 ## The step to do next, or {} when the story is done.
 static func next_step(progression: ProgressionState, settlement: SettlementState) -> Dictionary:
 	var all := steps()
+	for index in range(_furthest(all, progression, settlement) + 1, all.size()):
+		if not is_met(all[index], progression, settlement):
+			return all[index]
+	return {}
+
+
+## The last step met that is no errand (`optional`), -1 before any.
+static func _furthest(all: Array[Dictionary], progression: ProgressionState, settlement: SettlementState) -> int:
 	var furthest := -1
 	for index in all.size():
 		if not all[index].get("optional", false) and is_met(all[index], progression, settlement):
 			furthest = index
-	for index in range(furthest + 1, all.size()):
-		if not is_met(all[index], progression, settlement):
-			return all[index]
-	return {}
+	return furthest
+
+
+## Whether the story has gone on past a step, met or not: an errand left
+## behind (the first brew) holds back nobody else's.
+static func passed(step_id: String, progression: ProgressionState, settlement: SettlementState) -> bool:
+	var all := steps()
+	return all.find_custom(func(entry: Dictionary) -> bool: return entry["id"] == step_id) < _furthest(all, progression, settlement)
 
 
 ## The honest card's chapter (PIX-253 step 8: "To be continued: the Night

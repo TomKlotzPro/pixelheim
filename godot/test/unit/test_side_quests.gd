@@ -81,6 +81,9 @@ func test_the_map_marks_who_is_waiting() -> void:
 	assert_eq(waiting.call(), ["villager_bram"])
 	state.progression.quests["herbs_for_vex"] = {"progress": 1, "done": true}
 	assert_eq(waiting.call(), ["villager_bram", "smith"], "Hilda's reeds after the brew's")
+	state.progression.quests.erase("herbs_for_vex")
+	state.progression.quests["letter_wenna"] = {"progress": 1, "done": true}
+	assert_has(waiting.call(), "smith", "or once the story went on without it")
 
 
 ## A first errand is asked in two pages, whole (a newcomer had four from Sela).

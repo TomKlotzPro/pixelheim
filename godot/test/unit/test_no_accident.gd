@@ -678,6 +678,7 @@ func test_marens_thanks_for_the_relics_are_said_after_her_story() -> void:
 func test_thanks_read_in_the_talk_are_not_repeated_on_the_plate() -> void:
 	var state: Node = autofree(GameStateScript.new())
 	state.new_game("Robin", "warrior")
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}  # Bram asks after the slimes
 	state.pack.items.erase("cheese_wheel")
 	state.questing.resolve_quests("villager_bram")
 	state.pack.add_item("cheese_wheel")

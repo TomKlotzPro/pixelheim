@@ -420,6 +420,10 @@ tent-asks | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,e --lang e
 tent-sleeps | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,wait,s,e --lang en | open=none gold=20 quill=[0-9]/[0-9]+ slept | town trade quest
 tent-not-tonight | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,wait,s,s,e --lang en | open=none gold=30 | town trade quest
 tin-left | --map town --town-tier 0 --delivered slime_trouble talk --keys e,esc | open=none next=tin | town story
+# A newcomer had six people to hear before a first thing to do: Sela's is the first ask, two
+# pages long, and at Bram's and Hilda's nobody asks yet (their « ! » and their talk).
+first-ask | --map town --town-tier 0 --at 46,28 --keys w,e --lang en | open=dialogue_box said=Slimes got into what's left of my stores\..* | town story quest
+first-ask-fr | --map town --town-tier 0 --at 46,28 --keys w,e,e large overflow --lang fr | open=dialogue_box said=Écrasez-en trois.* overflow=0 | town story quest lang
 # PIX-610: pressed against Sela's tent from the south, the hero walks east
 # along its hem and on under her: its step left their body two pixels over
 # her body's foot, and they stopped dead in the corner the two make.
@@ -1365,8 +1369,8 @@ look-vault | --map vault_3 | map=vault_3 dressed=vault:armour\d+,banners\d+,rugs
 # Blackiron's line, PIX-571; the forest's by Odile and the oak's letter,
 # PIX-584; and the marsh's and the forest's by the stumps that went from the
 # open fields and the landmarks that came, one dealt under them grown beside.)
-patches | --map overworld --day 2 | day=2 patches=23,58;30,53;31,45;45,26;58,19;66,59;70,45;75,57 | gathering field
-regrown | --map overworld --day 3 | day=3 patches=4,16;21,56;23,22;32,54;33,45;66,39;66,51;92,52 | gathering field
+patches | --map overworld --day 2 | day=2 patches=27,58;30,53;33,38;33,45;45,26;58,19;66,59;70,45;75,57 | gathering field
+regrown | --map overworld --day 3 | day=3 patches=4,16;23,22;24,56;31,49;31,59;32,43;66,39;66,51;92,52 | gathering field
 forage | --map overworld --day 2 --at 70,46 --walk u | cell=\(70, 45\) day=2 patches=27,58;30,53;33,38;33,45;45,26;58,19;66,59;75,57 | gathering field
 # The inn asks four Marsh Reeds (PIX-560): past the gate the Next line
 # names the marsh and the mark stands on a patch of reed ready today;
