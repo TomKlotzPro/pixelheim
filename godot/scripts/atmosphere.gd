@@ -23,28 +23,32 @@ var _map_of: MapData
 ## "spray", "fireflies", "leaves", "room_dust".
 var particles := {}
 ## Dawn's mist (PIX-526): how thick it lies, how many misty cells round the
-## view its wisps rise from (Motes.mist_points) and whether they lie still
-## (Reduce motion); drawn wisp by wisp under the actors by `mist_node`, made
-## the first dawn it's needed, from dice of its own (Motes.MIST_SEED). Each
-## wisp where it lies, its drift (px a second), its age (seconds) and its
-## look (Motes.WISPS).
+## view its banks rise from (Motes.mist_points) and whether they lie still
+## (Reduce motion); drawn bank by bank, every other one on the ground under
+## the actors by `mist_node` and the rest before them by `_mist_over_node`,
+## both made the first dawn they're needed, from dice of their own
+## (Motes.MIST_SEED). Each bank where it lies, its drift (px a second), its
+## age (seconds) and its size (Motes.BANKS).
 var mist := 0.0
 var mist_cells := 0
 var mist_still := false
 var mist_node: Node2D
+var _mist_over_node: Node2D
 var _mist_points := PackedVector2Array()
+## Those of the points that lie over water.
+var _mist_low := PackedVector2Array()
 var _mist_at := Rect2i()
 var _mist_map: MapData
 var _mist_dice: RandomNumberGenerator
-var _wisp_at := PackedVector2Array()
-var _wisp_way := PackedVector2Array()
-var _wisp_age := PackedFloat32Array()
-var _wisp_look := PackedInt32Array()
+var _bank_at := PackedVector2Array()
+var _bank_way := PackedVector2Array()
+var _bank_age := PackedFloat32Array()
+var _bank_size := PackedVector2Array()
 ## Each drawn map's ground as drawn and what its cells were found to be
 ## (Motes.mist_points' `seen`), by its view's instance id, while the hero's
 ## map stays the same.
 var _mist_seen := {}
-## How many cells the view may move in a frame and its wisps drift on with
+## How many cells the view may move in a frame and its banks drift on with
 ## it; further (a door's cut, the harness's --at), they all rise anew.
 const MIST_JUMP := 4
 ## The bursts, a few of each kind taken in turn, so a quick second one
@@ -129,7 +133,7 @@ func carry_on() -> void:
 
 
 ## Dawn's mist over a line: World._shift_world moved its node with the
-## world, so its wisps and points move into the new map's cells and it
+## world, so its banks and points move into the new map's cells and it
 ## stands at the origin again. None rises anew (the whole mist would jump at
 ## the line), and what each drawn map's cells were found to be stays: it is
 ## in their own cells.
@@ -138,10 +142,12 @@ func _carry_mist() -> void:
 		return
 	var by := mist_node.position
 	mist_node.position = Vector2.ZERO
-	for i in _wisp_at.size():
-		_wisp_at[i] += by
+	for i in _bank_at.size():
+		_bank_at[i] += by
 	for i in _mist_points.size():
 		_mist_points[i] += by
+	for i in _mist_low.size():
+		_mist_low[i] += by
 	_mist_at.position += Vector2i((by / MapView.TILE).round())
 	if _mist_map != null:
 		_mist_map = world.map
@@ -234,11 +240,11 @@ func _fall(arrived: bool) -> void:
 	_lay_mist(amounts["mist"], view, new_map)
 
 
-## Dawn's mist over the view (PIX-526), `amount` thick: its wisps rising
-## from the misty cells of every map drawn round it (the view and two cells
+## Dawn's mist over the view (PIX-526), `amount` thick: its banks rising
+## from the misty cells of every map drawn round it (the view and four cells
 ## more each side, so none pops in at its edge), laid again as the view
-## moves a cell, a wisp left behind rising again in it; on a new map, or
-## the view gone far at once, every wisp rises anew, as if it had lain a
+## moves a cell, a bank left behind rising again in it; on a new map, or
+## the view gone far at once, every bank rises anew, as if it had lain a
 ## while. Still with reduced motion, there all the same.
 func _lay_mist(amount: float, view: Array[Vector2], arrived: bool) -> void:
 	mist = amount
@@ -247,105 +253,134 @@ func _lay_mist(amount: float, view: Array[Vector2], arrived: bool) -> void:
 		_mist_seen.clear()
 	if amount <= 0.05 or world.view == null:
 		mist_cells = 0
-		# Shown again, every wisp rises anew.
+		# Shown again, every bank rises anew.
 		_mist_map = null
 		if mist_node != null:
 			mist_node.visible = false
 		return
 	if mist_node == null:
-		# It lies on the ground: over every map's ground and houses, under
-		# everyone standing (just before world.actors), not over them as the
-		# rest.
-		mist_node = Node2D.new()
-		mist_node.draw.connect(_draw_mist)
+		# On the ground: over every map's ground and houses, under everyone
+		# standing (just before world.actors).
+		mist_node = _mist_layer(0, MIST_TONES)
 		world.add_child(mist_node)
 		world.move_child(mist_node, world.actors.get_index())
+		_mist_over_node = _mist_layer(1, MIST_TONES_OVER)
+		_mist_over_node.z_index = Z
+		mist_node.add_child(_mist_over_node)
 		_mist_dice = RandomNumberGenerator.new()
 		_mist_dice.seed = Motes.MIST_SEED
-		_wisp_at.resize(Motes.MIST_WISPS)
-		_wisp_way.resize(Motes.MIST_WISPS)
-		_wisp_age.resize(Motes.MIST_WISPS)
-		_wisp_look.resize(Motes.MIST_WISPS)
+		_bank_at.resize(Motes.MIST_BANKS)
+		_bank_way.resize(Motes.MIST_BANKS)
+		_bank_age.resize(Motes.MIST_BANKS)
+		_bank_size.resize(Motes.MIST_BANKS)
 	var top := Vector2i((view[0] / MapView.TILE).floor())
-	var cells := Rect2i(top, Vector2i((view[1] / MapView.TILE).ceil()) + Vector2i.ONE).grow(2)
+	var cells := Rect2i(top, Vector2i((view[1] / MapView.TILE).ceil()) + Vector2i.ONE).grow(4)
 	var moved := arrived or world.map != _mist_map or (cells.position - _mist_at.position).length_squared() > MIST_JUMP * MIST_JUMP
 	if moved or cells != _mist_at:
 		_mist_at = cells
 		_mist_map = world.map
-		_mist_points = _mist_over(world.view, Vector2i.ZERO, cells)
+		_mist_points.clear()
+		_mist_low.clear()
+		_mist_over(world.view, Vector2i.ZERO, cells)
 		if world.neighbours != null:
 			for id: String in world.neighbours.drawn:
 				var beside: Dictionary = world.neighbours.drawn[id]
 				if beside["state"] == "ready":
 					var drawn: MapView = beside["view"]
-					_mist_points.append_array(_mist_over(drawn, Vector2i(drawn.offset / MapView.TILE), cells))
+					_mist_over(drawn, Vector2i(drawn.offset / MapView.TILE), cells)
 		mist_cells = _mist_points.size()
 	mist_node.visible = mist_cells > 0
 	if not mist_node.visible:
 		return
 	if moved:
-		for i in Motes.MIST_WISPS:
-			_rise(i, Motes.MIST_LIFE * i / Motes.MIST_WISPS)
+		for i in Motes.MIST_BANKS:
+			_rise(i, Motes.MIST_LIFE * fposmod(i * 0.618, 1.0))
 	else:
 		var delta := get_process_delta_time()
 		var room := Rect2(Vector2(cells.position * MapView.TILE), Vector2(cells.size * MapView.TILE))
-		for i in Motes.MIST_WISPS:
-			_wisp_age[i] += delta
-			if _wisp_age[i] >= Motes.MIST_LIFE and mist_still:
+		for i in Motes.MIST_BANKS:
+			_bank_age[i] += delta
+			if _bank_age[i] >= Motes.MIST_LIFE and mist_still:
 				# Still, it only breathes: fading out and in again where it lies.
-				_wisp_age[i] -= Motes.MIST_LIFE
-			elif _wisp_age[i] >= Motes.MIST_LIFE:
-				_rise(i, _wisp_age[i] - Motes.MIST_LIFE)
-			elif not room.has_point(_wisp_at[i]):
+				_bank_age[i] -= Motes.MIST_LIFE
+			elif _bank_age[i] >= Motes.MIST_LIFE:
+				_rise(i, _bank_age[i] - Motes.MIST_LIFE)
+			elif not room.has_point(_bank_at[i]):
 				_rise(i, 0.0)
 			elif not mist_still:
-				_wisp_at[i] += _wisp_way[i] * delta
-	# A view with fewer misty cells than wisps doesn't crowd them all there.
-	mist_node.modulate.a = amount * minf(1.0, float(mist_cells) / Motes.MIST_WISPS)
-	mist_node.queue_redraw()
+				_bank_at[i] += _bank_way[i] * delta
+	# The sun burns it off; a view with few misty cells isn't crowded with it.
+	var thick := amount * minf(1.0, float(mist_cells) / Motes.MIST_CELLS)
+	for layer: Node2D in [mist_node, _mist_over_node]:
+		(layer.material as ShaderMaterial).set_shader_parameter("thick", thick)
+		layer.queue_redraw()
 
 
-## How many wisps are drawn more than MIST_JUMP cells off the cells round
+## How opaque the mist's three tones are (shaders/mist.gdshader): on the
+## ground, and fainter before the trees and the folk, who show through it.
+const MIST_TONES := Vector3(0.2, 0.36, 0.52)
+const MIST_TONES_OVER := Vector3(0.14, 0.24, 0.32)
+
+
+## A layer of the mist, drawing every other bank from the `first`.
+func _mist_layer(first: int, tones: Vector3) -> Node2D:
+	var layer := Node2D.new()
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://shaders/mist.gdshader")
+	material.set_shader_parameter("noise", (world.lights.clouds.material as ShaderMaterial).get_shader_parameter("clouds"))
+	material.set_shader_parameter("tones", tones)
+	layer.material = material
+	layer.light_mask = 0
+	layer.draw.connect(_draw_mist.bind(layer, first))
+	return layer
+
+
+## How many banks are drawn more than MIST_JUMP cells off the cells round
 ## the view: none, unless the world moved them away (the report's mist=).
-func wisps_astray() -> int:
+func banks_astray() -> int:
 	var near := Rect2(Vector2(_mist_at.position * MapView.TILE), Vector2(_mist_at.size * MapView.TILE)).grow(MIST_JUMP * MapView.TILE)
 	var astray := 0
-	for at: Vector2 in _wisp_at:
+	for at: Vector2 in _bank_at:
 		if not near.has_point(mist_node.position + at):
 			astray += 1
 	return astray
 
 
-## Where wisps rise among `cells` on the map `drawn` shows, laid at `origin`
+## Where banks rise among `cells` on the map `drawn` shows, laid at `origin`
 ## (Motes.mist_points), its ground and what its cells were found to be kept
-## from the last time.
-func _mist_over(drawn: MapView, origin: Vector2i, cells: Rect2i) -> PackedVector2Array:
+## from the last time; those over its water besides.
+func _mist_over(drawn: MapView, origin: Vector2i, cells: Rect2i) -> void:
 	var id := drawn.get_instance_id()
 	if not _mist_seen.has(id):
 		_mist_seen[id] = [drawn.look(), {}]
 	var kept: Array = _mist_seen[id]
-	return Motes.mist_points(kept[0] as Dictionary, drawn.data.size, origin, cells, drawn.data.regions, kept[1] as Dictionary)
+	var grid: Dictionary = kept[0]
+	var points := Motes.mist_points(grid, drawn.data.size, origin, cells, drawn.data.regions, kept[1] as Dictionary)
+	_mist_points.append_array(points)
+	for point in points:
+		if grid.get(Vector2i((point / MapView.TILE).floor()) - origin, "") == "water":
+			_mist_low.append(point)
 
 
-## Wisp `i` rises from a misty cell, `age` seconds into its life, drifted
-## that far already (unless still).
+## Bank `i` rises from a misty cell, over water more often than not, `age`
+## seconds into its life, drifted that far already (unless still).
 func _rise(i: int, age: float) -> void:
 	var way := Vector2.from_angle(deg_to_rad(_mist_dice.randf_range(-Motes.MIST_SPREAD, Motes.MIST_SPREAD)))
-	_wisp_way[i] = way * _mist_dice.randf_range(Motes.MIST_SPEED.x, Motes.MIST_SPEED.y)
-	_wisp_at[i] = _mist_points[_mist_dice.randi() % _mist_points.size()] + (Vector2.ZERO if mist_still else _wisp_way[i] * age)
-	_wisp_age[i] = age
-	_wisp_look[i] = _mist_dice.randi() % Motes.WISPS.size()
+	var speed := Motes.MIST_SPEED if i % 2 == 0 else Motes.MIST_SPEED_OVER
+	_bank_way[i] = way * _mist_dice.randf_range(speed.x, speed.y)
+	var from := _mist_low if _mist_dice.randf() < Motes.MIST_LOW and not _mist_low.is_empty() else _mist_points
+	_bank_at[i] = from[_mist_dice.randi() % from.size()] + (Vector2.ZERO if mist_still else _bank_way[i] * age)
+	_bank_age[i] = age
+	_bank_size[i] = Motes.BANKS[_mist_dice.randi() % Motes.BANKS.size()]
 
 
-## Each wisp at whole pixels, as faint as its life has it, in the scene's
-## light (gold at dawn).
-func _draw_mist() -> void:
-	var strip := Motes.mist_strip()
-	var size := Motes.WISP_SIZE
-	for i in Motes.MIST_WISPS:
-		var alpha := Motes.mist_alpha(_wisp_age[i] / Motes.MIST_LIFE)
-		if alpha > 0.0:
-			mist_node.draw_texture_rect_region(strip, Rect2((_wisp_at[i] - size / 2.0).floor(), size), Rect2(Vector2(_wisp_look[i] * size.x, 0), size), Color(1, 1, 1, alpha))
+## Every other bank from the `first`, at whole pixels, as far risen as its
+## life has it, in the scene's light (gold at dawn).
+func _draw_mist(layer: Node2D, first: int) -> void:
+	for i in range(first, Motes.MIST_BANKS, 2):
+		var risen := Motes.mist_risen(_bank_age[i] / Motes.MIST_LIFE)
+		if risen > 0.0:
+			layer.draw_rect(Rect2((_bank_at[i] - _bank_size[i] / 2.0).floor(), _bank_size[i]), Color(1, 1, 1, risen))
 
 
 ## A footfall on `tile` at `at`: a little dust off dry ground, a splash in
