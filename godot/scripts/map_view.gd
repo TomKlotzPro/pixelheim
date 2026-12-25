@@ -313,11 +313,15 @@ const DARK := Color("0b0a0e")
 const BLOCK := 16
 ## The field's decor a row a unit (PIX-304).
 const DECOR_ROWS := 1
+## What a crown may rise over past its wood: nobody walks there.
+const OVERGROWN := ["water", "mountain", "wall"]
 ## How near water a grove of oaks turns to birches.
 const WET: Array[Vector2i] = [Vector2i(-2, 0), Vector2i(2, 0), Vector2i(0, -2), Vector2i(0, 2), Vector2i(0, 3), Vector2i(-3, 1), Vector2i(3, 1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]
 ## How many cells the crowns cover a unit stands the rims' woods on
 ## (_decor_rims): most grow nothing (Woods.grows).
 const RIM_SPAN := 24
+## Where in its cell a field's sheaf stands.
+const IN_ROWS := Vector2(8, 15)
 ## The shadow under what the woods grow (PIX-449), shares of its picture:
 ## a little within its crown's width, cast from about its crown's height.
 const CROWN_SHADOW := Vector2(0.8, 0.5)
@@ -988,11 +992,14 @@ func _add_field_decor(cell: Vector2i) -> void:
 		return
 	if data.grid[cell] == "mountain" and _snowy(cell):
 		choice = Woods.under_snow(choice)
+	elif burns:
+		choice = Woods.burnt(choice)
 	field[cell] = choice
 	if solid_scatter.has(cell):
 		_add_solid_decor(choice, cell)
 	else:
-		add_wood(choice, Vector2(cell * TILE) + Woods.foot(_plane(cell)))
+		# A field's sheaves stand in rows, nothing else does.
+		add_wood(choice, Vector2(cell * TILE) + (IN_ROWS if data.grid[cell] == "crops" else Woods.foot(_plane(cell))))
 
 
 ## The woods over the rock the forest crowns (KeptGround.crowned), on the
@@ -1007,7 +1014,7 @@ func _add_field_decor(cell: Vector2i) -> void:
 func _decor_rims(cells: Array[Vector2i]) -> void:
 	var plane := ReachPlane.holds(data.id)
 	for cell: Vector2i in cells:
-		var piece := _grown(cell, Woods.of_rock(_snowy(cell)))
+		var piece := _grown(cell, Woods.of_rock(_snowy(cell), data.regions.get(cell, "")))
 		if piece == "":
 			continue
 		var map_id := data.id
@@ -1033,9 +1040,10 @@ func _decor_rims(cells: Array[Vector2i]) -> void:
 func _grown(cell: Vector2i, kinds: Dictionary) -> String:
 	var runs_on := (func(step: Vector2i) -> bool: return kept.burnt_read.has(cell + step)) if kinds == Woods.BURNT \
 		else (func(step: Vector2i) -> bool: return _wooded(cell + step))
-	var in_sight := func(step: Vector2i) -> bool: return bare.has(cell + step) or clearing.has(cell + step) or worked.has(cell + step)
+	var over := func(step: Vector2i) -> bool: return _wooded(cell + step) or (data.grid.has(cell + step) and data.grid[cell + step] in OVERGROWN)
+	var in_sight := func(step: Vector2i) -> bool: return bare.has(cell + step) or clearing.has(cell + step) or worked.has(cell + step) or patches.has(cell + step)
 	var wet := func() -> bool: return WET.any(func(step: Vector2i) -> bool: return data.grid.get(cell + step, "") == "water")
-	return Woods.grows(_plane(cell), kinds, runs_on, in_sight, wet)
+	return Woods.grows(_plane(cell), kinds, runs_on, over, in_sight, wet)
 
 
 ## Whether a wood covers `cell`, the map's or past its edges.

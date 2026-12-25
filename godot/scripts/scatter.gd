@@ -9,15 +9,15 @@ class_name Scatter
 ## it comes in]]. The ridges' rims carry boulders and a small pine (RIM),
 ## fields the odd stone or stump, and crops stand in rows of wheat.
 const SCATTER := {
-	"mountain": [0, [["rock_1", "rock_3"], ["rock_2", "rock_4"], ["boulder"], ["bush_2"], ["fern_1", "fern_2"], ["pine_small_2"]]],
-	"grass": [3, [["rock_1", "rock_2", "rock_3"], ["log_1", "log_2"], ["bush_2", "bush_1"], ["stump_1", "stump_2"]]],
-	"ash": [6, [["rock_burnt_1", "rock_burnt_2"], ["bush_burnt"], ["dead_small_1"], ["dead_small_2"], ["rock_burnt_2"]]],
-	"marsh": [10, [["log_1", "log_2"], ["mire_1", "mire_2"], ["grass_tall_1", "grass_tall_2", "grass_tall_3"]]],
-	"crops": [100, [["wheat_1", "wheat_2"], ["wheat_3", "wheat_4"]]],
+	"mountain": [0, [["rock_1", "rock_3"], ["rock_2", "rock_4"], ["rock_4", "rock_1", "boulder"], ["bush_2"], ["fern_1", "fern_2"], ["pine_small_2"]]],
+	"grass": [3, [["rock_1", "rock_2", "rock_3"], ["fern_1", "log_1", "fern_2", "bush_3"], ["bush_2", "bush_1"], ["bush_1", "stump_1", "bush_2", "stump_2"]]],
+	"ash": [6, [["rock_burnt_1", "rock_burnt_2"], ["bush_burnt"], ["dead_small_1"], ["dead_small_2"], ["bush_burnt"]]],
+	"marsh": [10, [["grass_tall_2", "log_1", "grass_tall_1"], ["mire_1", "mire_2"], ["grass_tall_1", "grass_tall_2", "grass_tall_3"]]],
+	"crops": [100, [["wheat_4"], ["wheat_3"], ["wheat_4"]]],
 }
 ## Which of a tile's kinds stand in the way (a stone, a bush, stumps, dead
-## trees, a marsh tree), by their place in its list. The others (a log, a
-## tuft) are stepped over; forests and crops stay walk-through, as the web's
+## trees, a marsh tree), by their place in its list. The others (a fern, a
+## log) are stepped over; forests and crops stay walk-through, as the web's
 ## are.
 const SOLID := {"grass": [0, 2, 3], "ash": [0, 2, 3], "marsh": [1]}
 const FIELDS := ["grass", "ash", "marsh"]
@@ -100,8 +100,8 @@ const DUNES := ["grass", "flowers", "forest", "path"]
 ## rock's cells facing open ground, and of those a row behind them, grow a
 ## pine or a boulder stepping out of the forest's crown; deeper in, the crown
 ## covers the rock and nothing stands over it.
-const RIM := 45
-const BEHIND_RIM := 18
+const RIM := 32
+const BEHIND_RIM := 14
 
 
 ## The foot of the solid decor `piece`: a stump's own base, else FOOT.
@@ -129,7 +129,8 @@ static func _kind(grid: Dictionary, cell: Vector2i) -> int:
 	var tile: String = grid.get(cell, "")
 	if not SCATTER.has(tile):
 		return -1
-	var h := absi(hash(cell))
+	# A field is sown a strip at a time: some stand ripe, some still green.
+	var h := absi(hash(cell if tile != "crops" else Vector2i(0, floori(cell.y / 4.0))))
 	var share: int = _rim_share(grid, cell) if tile == "mountain" else SCATTER[tile][0]
 	if h % 100 >= share or (tile == "grass" and not _by_woods(grid, cell)):
 		return -1

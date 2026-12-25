@@ -74,8 +74,8 @@ const WEATHERED := Color(0.86, 0.8, 0.74)
 const LOG := 703
 ## What stands dead by a ruin, and the young tree in its place once the
 ## ground has healed (Woods.sprite).
-const DEAD := ["dead_1", "dead_small_1", "dead_3"]
-const YOUNG := ["sapling_1", "oak_small_1", "sapling_2"]
+const DEAD := ["dead_small_1", "dead_small_2", "dead_2"]
+const YOUNG := ["sapling_2", "sapling_1", "apple"]
 ## What lay on the floor: a keg or a crate (HamletArt's, at the Puny folk's
 ## scale).
 const RUBBLE := ["keg", "box"]

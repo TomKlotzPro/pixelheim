@@ -56,6 +56,7 @@ uniform float sway = 0.0;
 uniform bool sway_alone = false;
 uniform float canopy = 0.0;
 const vec3 CANOPY_DARK = vec3(0.122, 0.227, 0.173);
+const vec3 CANOPY_SNOW = vec3(0.294, 0.416, 0.525);
 uniform bool water_life = false;
 uniform bool ground_life = false;
 // The cliffs standing in the ash (the rim layer) scorched on their tops as
@@ -463,12 +464,12 @@ vec4 pier_posts(vec2 px, vec2 local_px) {
 
 void fragment() {
 	vec4 base = COLOR;  // already the texel times the modulate
+	base.rgb = to_display(base.rgb);
 	if (canopy > 0.0) {
 		// Nothing but the dark between the trunks: the trees over it are the
 		// woods' (Woods.DEPTHS).
 		base.rgb = CANOPY_DARK;
 	}
-	base.rgb = to_display(base.rgb);
 	vec4 tint = region_tone(world_pos);
 	ivec2 block = ivec2(floor(world_pos / 2.0)) & ivec2(3);
 	float threshold = (BAYER[block.y * 4 + block.x] + 0.5) / 16.0;
@@ -628,6 +629,9 @@ void fragment() {
 		NORMAL_MAP = RELIEF_SHAPE(relief_form, relief_tiles);
 	} else {
 		NORMAL_MAP = RELIEF_FLAT;
+	}
+	if (canopy > 0.0 && toned && tinted(tint.rgb, SNOW_TINT)) {
+		base.rgb = CANOPY_SNOW;
 	}
 	vec3 own = base.rgb;
 	if (world_tone.w > 0.0 && kind != KIND_TONE) {
