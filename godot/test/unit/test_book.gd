@@ -10,9 +10,10 @@ class Blank extends BookPage:
 
 
 func test_every_layer_the_marks_name_is_there() -> void:
-	for kind: String in ["places", "stamps"]:
-		for layer: String in Book.doc()[kind]:
-			assert_true(ResourceLoader.exists(Book.DIR + layer), "%s: %s" % [kind, layer])
+	for of: String in ["book", "pack", "shop"]:
+		for kind: String in ["places", "stamps"]:
+			for layer: String in Book.doc(of)[kind]:
+				assert_true(ResourceLoader.exists(Book.DIR + layer), "%s, %s: %s" % [of, kind, layer])
 
 
 func test_the_book_rises_and_settles_in_its_place() -> void:

@@ -1729,9 +1729,9 @@ fit-shop | --map town_shop shop overflow --lang fr | open=shop_screen overflow=0
 # The City's showpieces at their counters in French, the last ware of
 # each Buy list (the deed under it since PIX-444), their rules said on the
 # card (PIX-376).
-fit-signet | --map town_shop --town-tier 4 shop --keys s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,w overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
-fit-aegis | --map town_smith --town-tier 4 shop --keys s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,w overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
-fit-everflask | --map town_alchemist --town-tier 4 shop --keys s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,w overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
+fit-signet | --map town_shop --town-tier 4 shop --keys s,s,s overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
+fit-aegis | --map town_smith --town-tier 4 shop --keys s,w overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
+fit-everflask | --map town_alchemist --town-tier 4 shop --keys s,s,s,d overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
 fit-craft | --map town_alchemist shop --tab 2 overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
 fit-refusal | --map town_alchemist station --keys e overflow --lang fr | open=shop_screen tab=Craft overflow=0 | screen lang trade
 # The smithy's Craft tab (PIX-484): « E Fabriquer » on the button, a need as the pack counts it
@@ -1800,8 +1800,8 @@ fit-hall-large-en | --map town_hall large talk --keys e,e,e,pgdn overflow --lang
 # paged it 72 px in French, 36 in English).
 fit-stats-large | --map town large stats --role mage --level 20 --keys pgdn overflow --lang fr | open=stats_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang
 fit-stats-large-en | --map town large stats --role mage --level 20 --keys pgdn overflow --lang en | open=stats_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang
-fit-craft-large | --map town_alchemist large shop --tab 2 --keys pgdn overflow --lang fr | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
-fit-craft-large-en | --map town_alchemist large shop --tab 2 --keys pgdn overflow --lang en | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
+fit-craft-large | --map town_alchemist large shop --tab 2 --keys s,pgdn overflow --lang fr | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
+fit-craft-large-en | --map town_alchemist large shop --tab 2 --keys s,pgdn overflow --lang en | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
 fit-smith-large | --map town_smith large shop --tab 4 --keys pgdn overflow --lang fr | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
 fit-shop-large | --map town_shop large shop overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
 # A pad pages a card too (PIX-487): its right stick pushed down moves the

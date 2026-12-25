@@ -213,7 +213,7 @@ func test_the_counter_opens_with_no_row_chosen() -> void:
 	var counter: Screen = ShopScreen.new()
 	add_child_autofree(counter)
 	assert_true(counter.resting)
-	assert_ne(counter.detail.text, "", "its card says to choose, not a blank page")
+	assert_ne(counter.about.text, "", "its card says to choose, not a blank page")
 	# Every press past the moment: a reader's pace, one E a second.
 	counter._unhandled_input(_press(&"interact"))
 	assert_false(counter.resting, "the first E chooses the first row")
@@ -235,7 +235,7 @@ func test_up_or_down_first_chooses_the_first_row() -> void:
 	assert_false(counter.resting)
 	assert_eq(counter.selected, 0, "chosen, not passed over")
 	counter._unhandled_input(_press(&"move_down"))
-	assert_eq(counter.selected, 1)
+	assert_eq(counter.selected, 4, "the good under it, a board down")
 	GameState.trade.stall_shop = kept_stall
 
 

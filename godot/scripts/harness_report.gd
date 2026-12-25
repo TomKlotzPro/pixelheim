@@ -302,10 +302,10 @@ func field_cards() -> String:
 
 
 func field_carry() -> String:
-	# What the doll's weight bar says, as drawn (PIX-626).
+	# What the page's beam says, as drawn (PIX-626).
 	for node in world.get_children():
 		if node is InventoryScreen:
-			var bar := (node as InventoryScreen).doll.find_child("carry", true, false)
+			var bar := (node as InventoryScreen).book.find_child("carry", true, false)
 			return String(bar.get_meta("said")) if bar != null else ""
 	return ""
 
@@ -1488,10 +1488,11 @@ func field_verdict() -> String:
 			pack = node
 	if pack == null:
 		return ""
-	var marks := pack.list.find_children("*", "HBoxContainer", true, false).filter(func(mark: Node) -> bool: return mark.has_meta("verdict"))
+	# Every row's, not only those the page has room for.
+	var marks := pack.rows.filter(func(row: Dictionary) -> bool: return row.has("piece")).map(func(row: Dictionary) -> String: return pack.verdict_mark(row))
 	var said: PackedStringArray = []
 	for verdict: String in ["better", "mixed", "same", "worse"]:
-		var count := marks.filter(func(mark: Node) -> bool: return mark.get_meta("verdict") == verdict).size()
+		var count := marks.count(verdict)
 		if count > 0:
 			said.append("%s %d" % [verdict, count])
 	return " ".join(said)

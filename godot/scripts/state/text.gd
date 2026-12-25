@@ -57,6 +57,16 @@ static func coins(amount: int) -> String:
 	return t("%dg") % amount
 
 
+## A number with its thousands apart, as each language writes one: "1,240",
+## « 1 240 » with French's no-break space.
+static func thousands(amount: int) -> String:
+	var digits := str(absi(amount))
+	var comma := "\u00a0" if TranslationServer.get_locale().begins_with("fr") else ","
+	for at in range(digits.length() - 3, 0, -3):
+		digits = digits.insert(at, comma)
+	return ("-" if amount < 0 else "") + digits
+
+
 ## A share out of a hundred (PIX-484): "70%", « 70 % » with French's narrow
 ## no-break space.
 static func percent(amount: int) -> String:

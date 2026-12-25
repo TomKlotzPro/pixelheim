@@ -12,13 +12,15 @@ class_name Book
 const DIR := "res://assets/ui/book/"
 const PX := 3
 
-static var _doc := {}
+static var _docs := {}
 
 
-static func doc() -> Dictionary:
-	if _doc.is_empty():
-		_doc = JSON.parse_string(FileAccess.get_file_as_string(DIR + "book.json"))
-	return _doc
+## Where everything lies, from book.json, or for a page with one of its own
+## (`of`: "pack", "shop") from that.
+static func doc(of := "book") -> Dictionary:
+	if not _docs.has(of):
+		_docs[of] = JSON.parse_string(FileAccess.get_file_as_string(DIR + of + ".json"))
+	return _docs[of]
 
 
 ## The marks of the page called `name`: in book.json, or in a file of the

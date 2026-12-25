@@ -1,0 +1,1246 @@
+{
+ "about": "The Pack (tools/pack_art.py). A word's mark: the `box` Book.write fills (its top in thirds, a pixel of the canvas), its `size` on the canvas (a list: the first that fits), its `align`; with `lines`, as many at the most, `pitch` apart on the canvas (less the font's own height, the Label's line_spacing), and past them the card pages; without, one line. An `icon` is 16 by 16 round its mark. What stands in a tab or a row is counted from its corner (`at`). tabs.`icon`, `count`: by the count's digits, none, one or two; `on`: how much higher the chosen tab's words and icon stand. list.`name`: beside a mark or a note, `name_free` without; `many` 2 past its end; `alone`: how far down the name stands in a row without its line or note; `can`: the tick of what can be made. card.`long`: how far a name on two lines (`name_long`) pushes the line and the words down, for a line less of them; `to`: from a number's end to the arrow, and its height; `then`: from the same end to what the number becomes; `gap`: to the next number; `key`: E's, so far left of the button's words; `touch`: a finger's box round both (round the other keys, 3 on each side). A `strip` is label or label_on, so much `wider` than its words, `tall` with one line or two, its middle on theirs. shared/thread is shown from the chosen row's middle down. `large`: what changes with Large reading text (the card has no stamp then, nor card_line). `purse.bag` and `card.coin`: so far left of their number's left end. `stats`' plus: 1.5 past its number. load.`run`: where the runner hangs with nothing and with a full load; `fullness`: up to which share satchel_1 to 4 hang, `satchel` under the runner; over it, beam_over, satchel_5 and the runner at `over`; under half a load the words go to the right (`_light`), clear of the satchel. list.`needs`: what a recipe takes, in the Craft tab.",
+ "scale": 3,
+ "page": [
+  427,
+  240
+ ],
+ "places": {
+  "shared/thread.png": [
+   216,
+   42
+  ],
+  "shared/card.png": [
+   221,
+   145
+  ],
+  "shared/card_line.png": [
+   285,
+   190
+  ],
+  "shared/scroll.png": [
+   412,
+   44
+  ],
+  "shared/nothing.png": [
+   272,
+   64
+  ],
+  "shared/moth.png": [
+   327,
+   60
+  ],
+  "pack/country.png": [
+   46,
+   25
+  ],
+  "pack/beam.png": [
+   114,
+   161
+  ],
+  "pack/beam_full.png": [
+   116,
+   174
+  ],
+  "pack/beam_over.png": [
+   114,
+   161
+  ]
+ },
+ "stamps": {
+  "shared/tab_all.png": [
+   1,
+   1
+  ],
+  "shared/tab_weapons.png": [
+   1,
+   1
+  ],
+  "shared/tab_apparel.png": [
+   1,
+   1
+  ],
+  "shared/tab_potions.png": [
+   1,
+   1
+  ],
+  "shared/tab_food.png": [
+   1,
+   1
+  ],
+  "shared/tab_misc.png": [
+   1,
+   1
+  ],
+  "shared/tab_craft.png": [
+   1,
+   1
+  ],
+  "shared/tab_on.png": [
+   1,
+   3
+  ],
+  "shared/tab_none.png": [
+   0,
+   0
+  ],
+  "shared/stamp_common.png": [
+   21,
+   24
+  ],
+  "shared/stamp_fine.png": [
+   21,
+   24
+  ],
+  "shared/stamp_epic.png": [
+   21,
+   24
+  ],
+  "shared/picture_all.png": [
+   17,
+   20
+  ],
+  "shared/picture_weapons.png": [
+   17,
+   20
+  ],
+  "shared/picture_apparel.png": [
+   17,
+   20
+  ],
+  "shared/picture_potions.png": [
+   17,
+   20
+  ],
+  "shared/picture_food.png": [
+   17,
+   20
+  ],
+  "shared/picture_misc.png": [
+   17,
+   20
+  ],
+  "shared/picture_craft.png": [
+   17,
+   20
+  ],
+  "shared/postmark.png": [
+   9,
+   6
+  ],
+  "shared/postmark_great.png": [
+   9,
+   9
+  ],
+  "shared/better.png": [
+   3,
+   3
+  ],
+  "shared/worse.png": [
+   3,
+   3
+  ],
+  "shared/mixed.png": [
+   7,
+   5
+  ],
+  "shared/same.png": [
+   3,
+   2
+  ],
+  "shared/to_better.png": [
+   0,
+   2
+  ],
+  "shared/to_worse.png": [
+   0,
+   2
+  ],
+  "shared/can.png": [
+   3,
+   3
+  ],
+  "shared/cannot.png": [
+   3,
+   3
+  ],
+  "shared/row_light.png": [
+   0,
+   1
+  ],
+  "shared/row_loop.png": [
+   1,
+   2
+  ],
+  "shared/row_light_large.png": [
+   0,
+   1
+  ],
+  "shared/row_loop_large.png": [
+   1,
+   2
+  ],
+  "shared/row_line.png": [
+   0,
+   0
+  ],
+  "shared/pin.png": [
+   2,
+   2
+  ],
+  "shared/more.png": [
+   3,
+   2
+  ],
+  "shared/scroll_thumb.png": [
+   1,
+   1
+  ],
+  "shared/purse.png": [
+   9,
+   10
+  ],
+  "shared/satchel.png": [
+   7,
+   7
+  ],
+  "shared/coin.png": [
+   4,
+   4
+  ],
+  "shared/coin_small.png": [
+   2,
+   2
+  ],
+  "shared/weight.png": [
+   3,
+   3
+  ],
+  "shared/bread.png": [
+   7,
+   4
+  ],
+  "shared/cheese.png": [
+   7,
+   7
+  ],
+  "shared/label.png": [
+   0,
+   0
+  ],
+  "shared/label_on.png": [
+   0,
+   0
+  ],
+  "pack/place_weapons.png": [
+   12,
+   12
+  ],
+  "pack/place_apparel.png": [
+   12,
+   12
+  ],
+  "pack/bare_head.png": [
+   11,
+   11
+  ],
+  "pack/bare_neck.png": [
+   11,
+   11
+  ],
+  "pack/bare_body.png": [
+   11,
+   11
+  ],
+  "pack/bare_hands.png": [
+   11,
+   11
+  ],
+  "pack/bare_feet.png": [
+   11,
+   11
+  ],
+  "pack/bare_weapon.png": [
+   11,
+   11
+  ],
+  "pack/bare_offhand.png": [
+   11,
+   11
+  ],
+  "pack/bare_ring.png": [
+   11,
+   11
+  ],
+  "pack/runner.png": [
+   2,
+   2
+  ],
+  "pack/satchel_1.png": [
+   12,
+   0
+  ],
+  "pack/satchel_2.png": [
+   14,
+   0
+  ],
+  "pack/satchel_3.png": [
+   15,
+   0
+  ],
+  "pack/satchel_4.png": [
+   17,
+   0
+  ],
+  "pack/satchel_5.png": [
+   18,
+   2
+  ]
+ },
+ "strips": {
+  "shared/row_loop.png": [
+   193,
+   19,
+   4
+  ],
+  "shared/row_loop_large.png": [
+   193,
+   22,
+   4
+  ],
+  "shared/moth.png": [
+   34,
+   27,
+   4
+  ]
+ },
+ "slices": {
+  "shared/label.png": [
+   3,
+   3,
+   4,
+   4
+  ],
+  "shared/label_on.png": [
+   3,
+   3,
+   4,
+   4
+  ]
+ },
+ "marks": {
+  "tabs": {
+   "at": [
+    [
+     219,
+     3
+    ],
+    [
+     246,
+     3
+    ],
+    [
+     274,
+     3
+    ],
+    [
+     301,
+     3
+    ],
+    [
+     329,
+     3
+    ],
+    [
+     356,
+     3
+    ],
+    [
+     383,
+     3
+    ]
+   ],
+   "box": [
+    0,
+    0,
+    27,
+    24
+   ],
+   "icon": [
+    [
+     13,
+     11
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     9,
+     11
+    ]
+   ],
+   "count": [
+    null,
+    {
+     "box": [
+      19,
+      7.333,
+      8,
+      6
+     ],
+     "size": 17,
+     "align": "left"
+    },
+    {
+     "box": [
+      18,
+      7.333,
+      8,
+      6
+     ],
+     "size": 17,
+     "align": "left"
+    }
+   ],
+   "word": {
+    "box": [
+     0,
+     18,
+     27,
+     6
+    ],
+    "size": 16,
+    "align": "center"
+   },
+   "on": -2
+  },
+  "scroll": {
+   "from": [
+    411,
+    45
+   ],
+   "to": [
+    411,
+    127
+   ]
+  },
+  "pin": [
+   228,
+   152
+  ],
+  "nothing": {
+   "box": [
+    234,
+    124.667,
+    160,
+    16
+   ],
+   "size": 20,
+   "align": "center",
+   "lines": 2,
+   "pitch": 24
+  },
+  "card": {
+   "box": [
+    224,
+    148,
+    186,
+    62
+   ],
+   "stamp": [
+    256,
+    176
+   ],
+   "icon": [
+    256,
+    172
+   ],
+   "worth": {
+    "box": [
+     245,
+     187,
+     30,
+     8
+    ],
+    "size": 20,
+    "align": "center"
+   },
+   "coin": [
+    -5,
+    191
+   ],
+   "postmark": [
+    241,
+    161
+   ],
+   "name": {
+    "box": [
+     285,
+     151,
+     114,
+     11
+    ],
+    "size": [
+     30,
+     26,
+     22
+    ],
+    "align": "left"
+   },
+   "name_long": {
+    "box": [
+     285,
+     151.667,
+     114,
+     15
+    ],
+    "size": 21,
+    "align": "left",
+    "lines": 2,
+    "pitch": 22
+   },
+   "long": 5,
+   "line": {
+    "box": [
+     285,
+     162.333,
+     116,
+     6
+    ],
+    "size": [
+     17,
+     16
+    ],
+    "align": "left"
+   },
+   "words": {
+    "box": [
+     285,
+     169.667,
+     116,
+     19
+    ],
+    "size": 18,
+    "align": "left",
+    "lines": 3,
+    "pitch": 19
+   },
+   "more": [
+    404,
+    190
+   ],
+   "label": {
+    "box": [
+     285,
+     190.667,
+     60,
+     6
+    ],
+    "size": 17,
+    "align": "left"
+   },
+   "number": {
+    "box": [
+     285,
+     197.333,
+     60,
+     8
+    ],
+    "size": 21,
+    "align": "left"
+   },
+   "to": [
+    3,
+    201
+   ],
+   "then": 11.5,
+   "gap": 9,
+   "button": {
+    "box": [
+     339,
+     194.667,
+     62,
+     8
+    ],
+    "size": 20,
+    "align": "right"
+   },
+   "key": [
+    -13,
+    193
+   ],
+   "touch": [
+    345,
+    189,
+    60,
+    20
+   ]
+  },
+  "keys": [
+   101,
+   224,
+   320,
+   11
+  ],
+  "title": {
+   "box": [
+    19,
+    12.667,
+    90,
+    11
+   ],
+   "size": 30,
+   "align": "left"
+  },
+  "purse": {
+   "number": {
+    "box": [
+     140,
+     14,
+     66,
+     9
+    ],
+    "size": 24,
+    "align": "right"
+   },
+   "bag": [
+    -11,
+    19
+   ]
+  },
+  "level": {
+   "box": [
+    54,
+    31.667,
+    30,
+    9
+   ],
+   "size": 24,
+   "align": "left"
+  },
+  "places": {
+   "head": [
+    28,
+    42
+   ],
+   "neck": [
+    28,
+    67
+   ],
+   "body": [
+    28,
+    92
+   ],
+   "hands": [
+    28,
+    117
+   ],
+   "feet": [
+    28,
+    142
+   ],
+   "weapon": [
+    197,
+    42
+   ],
+   "offhand": [
+    197,
+    67
+   ],
+   "ring1": [
+    197,
+    92
+   ],
+   "ring2": [
+    197,
+    117
+   ]
+  },
+  "attack": {
+   "icon": [
+    26,
+    171
+   ],
+   "words": {
+    "box": [
+     37,
+     161.667,
+     24,
+     7
+    ],
+    "size": 18,
+    "align": "left"
+   },
+   "number": {
+    "box": [
+     37,
+     167.333,
+     24,
+     11
+    ],
+    "size": 30,
+    "align": "left"
+   }
+  },
+  "armor": {
+   "icon": [
+    70,
+    171
+   ],
+   "words": {
+    "box": [
+     81,
+     161.667,
+     32,
+     7
+    ],
+    "size": 18,
+    "align": "left"
+   },
+   "number": {
+    "box": [
+     81,
+     167.333,
+     24,
+     11
+    ],
+    "size": 30,
+    "align": "left"
+   }
+  },
+  "stats": {
+   "strength": {
+    "words": {
+     "box": [
+      19,
+      185.333,
+      28,
+      6
+     ],
+     "size": 17,
+     "align": "left"
+    },
+    "number": {
+     "box": [
+      19,
+      192,
+      28,
+      8
+     ],
+     "size": 22,
+     "align": "left"
+    },
+    "plus": {
+     "box": [
+      19,
+      193.333,
+      14,
+      7
+     ],
+     "size": 18,
+     "align": "left"
+    }
+   },
+   "intelligence": {
+    "words": {
+     "box": [
+      50,
+      185.333,
+      28,
+      6
+     ],
+     "size": 17,
+     "align": "left"
+    },
+    "number": {
+     "box": [
+      50,
+      192,
+      28,
+      8
+     ],
+     "size": 22,
+     "align": "left"
+    },
+    "plus": {
+     "box": [
+      50,
+      193.333,
+      14,
+      7
+     ],
+     "size": 18,
+     "align": "left"
+    }
+   },
+   "dexterity": {
+    "words": {
+     "box": [
+      79,
+      185.333,
+      28,
+      6
+     ],
+     "size": 17,
+     "align": "left"
+    },
+    "number": {
+     "box": [
+      79,
+      192,
+      28,
+      8
+     ],
+     "size": 22,
+     "align": "left"
+    },
+    "plus": {
+     "box": [
+      79,
+      193.333,
+      14,
+      7
+     ],
+     "size": 18,
+     "align": "left"
+    }
+   }
+  },
+  "load": {
+   "beam": [
+    116,
+    174
+   ],
+   "run": [
+    116,
+    194
+   ],
+   "fullness": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "over": [
+    197,
+    180
+   ],
+   "satchel": 5,
+   "words": {
+    "box": [
+     116,
+     193.333,
+     40,
+     7
+    ],
+    "size": 18,
+    "align": "left"
+   },
+   "number": {
+    "box": [
+     116,
+     200,
+     40,
+     8
+    ],
+    "size": 22,
+    "align": "left"
+   },
+   "words_light": {
+    "box": [
+     166,
+     193.333,
+     40,
+     7
+    ],
+    "size": 18,
+    "align": "right"
+   },
+   "number_light": {
+    "box": [
+     166,
+     200,
+     40,
+     8
+    ],
+    "size": 22,
+    "align": "right"
+   }
+  },
+  "news": {
+   "words": {
+    "box": [
+     52,
+     144,
+     120,
+     13
+    ],
+    "size": [
+     18,
+     16
+    ],
+    "align": "center",
+    "lines": 2,
+    "pitch": 19
+   },
+   "strip": {
+    "top": 143,
+    "tall": [
+     11,
+     18
+    ],
+    "wider": 8
+   }
+  },
+  "order": {
+   "key": [
+    249,
+    31
+   ],
+   "words": {
+    "box": [
+     262,
+     32.667,
+     106,
+     6
+    ],
+    "size": 16,
+    "align": "left"
+   },
+   "touch": [
+    246,
+    28,
+    122,
+    15
+   ]
+  },
+  "heads": {
+   "weight": [
+    373,
+    37
+   ],
+   "worth": [
+    401,
+    37
+   ]
+  },
+  "list": {
+   "at": [
+    219,
+    43
+   ],
+   "step": 17,
+   "rows": 6,
+   "wide": 190,
+   "icon": [
+    11,
+    8
+   ],
+   "name": {
+    "box": [
+     22,
+     0.667,
+     94,
+     7
+    ],
+    "size": 19,
+    "align": "left"
+   },
+   "name_free": {
+    "box": [
+     22,
+     0.667,
+     104,
+     7
+    ],
+    "size": 19,
+    "align": "left"
+   },
+   "many": {
+    "box": [
+     24,
+     0.667,
+     14,
+     7
+    ],
+    "size": 18,
+    "align": "left"
+   },
+   "line": {
+    "box": [
+     22,
+     8,
+     100,
+     6
+    ],
+    "size": [
+     17,
+     16
+    ],
+    "align": "left"
+   },
+   "needs": {
+    "box": [
+     22,
+     8,
+     140,
+     6
+    ],
+    "size": [
+     17,
+     16
+    ],
+    "align": "left"
+   },
+   "alone": 3.667,
+   "mark": [
+    128,
+    8
+   ],
+   "can": [
+    180,
+    8
+   ],
+   "weight": {
+    "box": [
+     140,
+     4.667,
+     18,
+     7
+    ],
+    "size": 18,
+    "align": "right"
+   },
+   "worth": {
+    "box": [
+     158,
+     4.333,
+     28,
+     7
+    ],
+    "size": 19,
+    "align": "right"
+   },
+   "rule": [
+    3,
+    16
+   ]
+  },
+  "large": {
+   "list": {
+    "at": [
+     219,
+     43
+    ],
+    "step": 20,
+    "rows": 5,
+    "wide": 190,
+    "icon": [
+     11,
+     10
+    ],
+    "name": {
+     "box": [
+      22,
+      0,
+      94,
+      10
+     ],
+     "size": [
+      26,
+      23,
+      20
+     ],
+     "align": "left"
+    },
+    "name_free": {
+     "box": [
+      22,
+      0,
+      104,
+      10
+     ],
+     "size": [
+      26,
+      23,
+      20
+     ],
+     "align": "left"
+    },
+    "many": {
+     "box": [
+      24,
+      0.667,
+      14,
+      9
+     ],
+     "size": 24,
+     "align": "left"
+    },
+    "line": {
+     "box": [
+      22,
+      9,
+      100,
+      9
+     ],
+     "size": [
+      23,
+      20,
+      17
+     ],
+     "align": "left"
+    },
+    "needs": {
+     "box": [
+      22,
+      9,
+      140,
+      9
+     ],
+     "size": [
+      23,
+      20,
+      17
+     ],
+     "align": "left"
+    },
+    "alone": 4.333,
+    "mark": [
+     128,
+     10
+    ],
+    "can": [
+     180,
+     10
+    ],
+    "weight": {
+     "box": [
+      140,
+      5,
+      18,
+      9
+     ],
+     "size": 24,
+     "align": "right"
+    },
+    "worth": {
+     "box": [
+      158,
+      4.667,
+      28,
+      10
+     ],
+     "size": [
+      26,
+      22
+     ],
+     "align": "right"
+    },
+    "rule": [
+     3,
+     19
+    ]
+   },
+   "card": {
+    "name": {
+     "box": [
+      238,
+      151,
+      160,
+      11
+     ],
+     "size": [
+      30,
+      26,
+      22
+     ],
+     "align": "left"
+    },
+    "name_long": {
+     "box": [
+      238,
+      151.667,
+      160,
+      16
+     ],
+     "size": 22,
+     "align": "left",
+     "lines": 2,
+     "pitch": 22
+    },
+    "long": 5,
+    "line": {
+     "box": [
+      238,
+      161.667,
+      160,
+      9
+     ],
+     "size": [
+      23,
+      20
+     ],
+     "align": "left"
+    },
+    "words": {
+     "box": [
+      238,
+      170.667,
+      160,
+      17
+     ],
+     "size": 24,
+     "align": "left",
+     "lines": 2,
+     "pitch": 25
+    },
+    "more": [
+     403,
+     186
+    ],
+    "label": {
+     "box": [
+      238,
+      188.333,
+      60,
+      9
+     ],
+     "size": 23,
+     "align": "left"
+    },
+    "number": {
+     "box": [
+      238,
+      197,
+      60,
+      10
+     ],
+     "size": 28,
+     "align": "left"
+    },
+    "to": [
+     3,
+     201
+    ],
+    "then": 11.5,
+    "gap": 9,
+    "button": {
+     "box": [
+      331,
+      194.333,
+      70,
+      10
+     ],
+     "size": [
+      27,
+      24,
+      20
+     ],
+     "align": "right"
+    }
+   }
+  }
+ }
+}
