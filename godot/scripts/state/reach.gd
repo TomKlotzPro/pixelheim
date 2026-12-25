@@ -39,6 +39,13 @@ static func shot(monster_id: String) -> Dictionary:
 	return {} if kind == "" else rules()["shots"][kind].merged({"look": kind})
 
 
+## How wide a foe of `kind` stands for the fight, either side of its feet, and
+## how high over them, in pixels: the rules', whatever it is drawn as.
+static func stands(kind: String) -> Vector2:
+	var said: Array = rules()["stands"][kind]
+	return Vector2(float(said[0]), float(said[1]))
+
+
 ## A reach's cells in pixels.
 static func px(reach: Dictionary, key := "cells") -> float:
 	return float(reach[key]) * TILE
