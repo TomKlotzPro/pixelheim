@@ -50,6 +50,9 @@ var tracked := ""
 ## Whether Bram walks with the hero (Company: "with", or "alone" once they
 ## have told him they'd go without); saved once he has asked.
 var companion := ""
+## The courier's post, GameState's own: a step of the story may wait on a
+## piece of it (MainQuest's `posted`). Saved in its own section, not here.
+var post := PostState.new()
 
 
 static func from_dict(data: Dictionary) -> ProgressionState:
@@ -66,6 +69,7 @@ static func from_dict(data: Dictionary) -> ProgressionState:
 	progress.crafted = data.get("crafted", {}).duplicate()
 	progress.tracked = String(data.get("tracked", ""))
 	progress.companion = String(data.get("companion", ""))
+	progress.post = PostState.from_dict(data.get("post", {}))
 	var night: Dictionary = data["bells"] if data.get("bells") is Dictionary else {}
 	if not night.is_empty() and not Bells.over(progress):
 		progress.bells = clampi(int(night.get("beat", Bells.NONE)), Bells.NONE, Bells.HOLD)

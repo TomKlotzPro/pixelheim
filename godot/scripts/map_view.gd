@@ -1572,6 +1572,21 @@ func lamps_out() -> void:
 			glow.remove_meta("light")
 
 
+## The street lamps as a story's scene has them (Cutscene's "lamps"): the
+## `lit` nearest `from` burn, the rest are held dark, each pool with its
+## glass (unlike lamps_out, they come back).
+func light_lamps(lit: int, from := Vector2i.ZERO) -> void:
+	var turn := func(lamp: Dictionary) -> Vector3i:
+		var cell: Vector2i = lamp["cell"]
+		return Vector3i(from.distance_squared_to(cell), cell.x, cell.y)
+	var near := lamps.filter(func(lamp: Dictionary) -> bool: return is_instance_valid(lamp["flame"]) and is_instance_valid(lamp["glow"]))
+	near.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return turn.call(a) < turn.call(b))
+	for i in near.size():
+		near[i]["out"] = i >= lit
+		near[i]["flame"].visible = i < lit
+		_show(near[i]["glow"], i < lit)
+
+
 ## The fire on ruin `ruin`, if it still burns, put out (CampsLayer).
 func douse_ruin(ruin: int, seconds := 1.2) -> void:
 	CampsLayer.douse_ruin(self, ruin, seconds)
