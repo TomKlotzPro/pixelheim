@@ -123,6 +123,27 @@ func test_no_line_crosses_the_fold_nor_stands_on_another() -> void:
 	assert_eq(wrong.size(), 0, "\n".join(wrong.slice(0, 40)))
 
 
+## Every quest there is on its card: its words clear of E's line and of what
+## it pays, and 18 px and up beside its giver's face.
+func test_every_quests_card_holds_its_words() -> void:
+	for quest: Dictionary in Quests.all():
+		GameState.progression.quests[quest["id"]] = {"progress": 0, "done": false}
+	var wrong: Array[String] = []
+	for language: String in ["en", "fr"]:
+		Text.apply(language)
+		for large: bool in [false, true]:
+			GameState.settings.large_text = large
+			var screen := _open("quests")
+			for at in screen.rows.size():
+				screen.selected = at
+				screen._card()
+				wrong.append_array(_faults(screen, "%s%s %s" % [language, " large" if large else "", screen.rows[at]["id"]]))
+				if screen.reader.position.x > 800.0:
+					assert_gte(screen.detail.get_theme_font_size("font_size"), 18, screen.rows[at]["id"])
+			screen.close()
+	assert_eq(wrong.size(), 0, "\n".join(wrong.slice(0, 30)))
+
+
 ## Maren's five letters and what came back, whole, whoever reads them.
 func test_every_letter_is_read_whole() -> void:
 	_midway(["saltmere_wenna", "mines_pell", "greyhold_ulla", "frost_aske"])

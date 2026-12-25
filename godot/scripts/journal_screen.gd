@@ -693,13 +693,14 @@ func _write_slip(word: String, kind: String, step: String, place: String, count:
 	var fit := sizes.find_custom(func(size: int) -> bool: return BookSheet.wrapped(step, (LEFT_ENDS - mark["step"][0]) * Book.PX, size, true).size() <= 2)
 	var size: int = sizes[fit] if fit >= 0 else sizes[2]
 	var words := BookSheet.wrapped(step, (LEFT_ENDS - mark["step"][0]) * Book.PX, size, true)
-	var top: float = box[1] + 7.0 * line / 8.0
-	var from := top + line
+	var first_line: float = mark.get("kind_line", line)
+	var top: float = box[1] + 3.0 + first_line / 2.0
+	var from: float = box[1] + 3.0 + first_line + line / 2.0
 	var told := now_told(word)
 	var beside: float = LEFT_ENDS - mark["place"][0] - (Book.wide(count, px, true) / Book.PX + 4.0 if count != "" else 0.0)
 	var spots := _sizes([18, 17, 16])
 	var whereabouts := BookSheet.wrapped(place, beside * Book.PX, Book.fitting(place, beside * Book.PX, spots))
-	var tall: float = from + line * (words.size() + (0 if place == "" and count == "" else whereabouts.size())) - box[1]
+	var tall: float = first_line + line * (words.size() + (0 if place == "" and count == "" else whereabouts.size())) + 4.0
 	# The paper first, then what it says.
 	_art.stretch(slip, "shared/slip", Vector2(box[0], box[1]), box[2] + 3, tall + 3)
 	BookSheet.say(slip, word, Vector2(mark["kind"][0], top), px, UiStyle.LAMP, true)
@@ -886,10 +887,9 @@ func _card() -> void:
 		face = Faces.of(String(Npcs.by_id(row["who"], GameState.settlement.settlers).get("sprite", "")))
 	var foot: float = mark["key"][1] - 0.5
 	var bare: Dictionary = mark["without_face"]
-	# Beside the face, else over the whole card, else in a window that pages.
-	var tries: Array = []
-	if face != null:
-		tries = [[true, 18], [true, 17], [true, 16]]
+	# Beside the face while its words keep to 18 px, else over the whole card,
+	# else in a window that pages.
+	var tries: Array = [[true, 18]] if face != null else []
 	for px: int in ([UiStyle.BIG, 27, 24] if _large else [20, 18, 17, 16]):
 		tries.append([false, px])
 	var layer := Control.new()
@@ -911,9 +911,11 @@ func _card() -> void:
 			y = BookSheet.write(layer, step, [x, y, wide, 0], [mini(px, 24)], UiStyle.INK, true, "left", 1)
 		var said := BookSheet.wrapped(asked, wide * Book.PX, px)
 		var after := y + BookSheet.leading(px) * said.size()
-		# What it pays under the words, or on E's line where that is free.
+		# What it pays under the words, or on E's line where that has room.
 		var under := pay != "" and after + BookSheet.leading(small) <= foot + 0.5
-		if after > foot + 0.5 or (faced and pay != "" and not under):
+		var free := _act_line(layer, x, mark) + 4.0
+		var beside: float = bare["pays_right"][0] - free
+		if after > foot + 0.5 or (pay != "" and not under and Book.wide(pay, small - 2) > beside * Book.PX):
 			if not last:
 				continue
 		# Words that fit stand broken as counted, so no line more stands on the
@@ -938,27 +940,24 @@ func _card() -> void:
 			if under:
 				BookSheet.write(layer, pay, [x, paid, wide, 0], [small, small - 1, small - 2], UiStyle.FADED)
 			else:
-				var from := x + (75.0 if _large else 60.0)
-				BookSheet.write(layer, pay, [from, paid, bare["pays_right"][0] - from, 0], [small, small - 1, small - 2], UiStyle.FADED, false, "right")
+				BookSheet.write(layer, pay, [free, paid, beside, 0], [small, small - 1, small - 2], UiStyle.FADED, false, "right")
 		if faced:
 			_art.stamp(layer, "shared/frame", mark["face"])
 			layer.add_child(Book.drawn(face, Vector2(mark["face"][0], mark["face"][1])))
 		break
-	_act_line(layer, x if not _large else float(mark["key"][0]), mark)
 
 
 ## What E does with the thread chosen, its key beside it; on the one
-## followed, that it is.
-func _act_line(layer: Control, x: float, mark: Dictionary) -> void:
+## followed, that it is. Returns where the line ends.
+func _act_line(layer: Control, x: float, mark: Dictionary) -> float:
 	var row := rows[selected]
 	if not row["follows"]:
-		return
+		return x
 	var px: int = _sizes([20])[0]
 	var y: float = mark["key"][1] + mark["key"][3] / 2.0
 	if not _can_follow():
 		_art.stamp(layer, "shared/bow", [x + 6, y])
-		BookSheet.say(layer, Text.t("FOLLOWING").to_lower(), Vector2(x + 15, y), px, UiStyle.LAMP, true)
-		return
+		return x + 15.0 + BookSheet.say(layer, Text.t("FOLLOWING").to_lower(), Vector2(x + 15, y), px, UiStyle.LAMP, true).size.x / Book.PX
 	var from := x
 	if not Touch.enabled():
 		var cap := UiStyle.keys("{key:interact}")
@@ -967,6 +966,7 @@ func _act_line(layer: Control, x: float, mark: Dictionary) -> void:
 		from += cap.get_combined_minimum_size().x / Book.PX + 3.0
 	var said := BookSheet.say(layer, Text.t("follow it"), Vector2(from, y), px, UiStyle.LAMP, true)
 	_press_on(layer, [x, y - 8, said.size.x / Book.PX + from - x + 4, 16], _follow_chosen)
+	return from + said.size.x / Book.PX
 
 
 func _follow_chosen() -> void:
