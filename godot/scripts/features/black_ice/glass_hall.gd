@@ -34,6 +34,8 @@ func _init(of_view: MapView) -> void:
 	super(of_view)
 	name = "glass_hall"
 	cells = bands_of(view.data)
+	# Its sleep is drawn under the map's black, not as it lies down.
+	GrownArt.asleep(Hunts.fighter(boss()), "left")
 	if boss() in GameState.progression.hunted:
 		_sleep(false)
 

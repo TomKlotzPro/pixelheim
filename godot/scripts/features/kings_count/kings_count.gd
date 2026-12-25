@@ -78,6 +78,8 @@ func _init(of_view: MapView) -> void:
 	_pile_glint.position.y -= 8.0
 	_pile_glint.visible = false
 	_gold.add_child(_pile_glint)
+	# His sleep is drawn under the map's black, not as he slides off the stair.
+	GrownArt.asleep(Hunts.fighter(_boss()), "down")
 	if Hunts.settled(_boss(), GameState.progression.story_seen):
 		_sleep(false)
 
