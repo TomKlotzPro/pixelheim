@@ -84,73 +84,6 @@ func test_a_buttons_key_stands_on_a_keycap() -> void:
 		assert_false(sources[file].contains("UiStyle.button(UiStyle.keyed("), "%s puts the key on a cap" % file)
 
 
-func test_the_codex_bestiary_fits_its_page() -> void:
-	var script := preload("res://scripts/codex_screen.gd")
-	var kinds: int = Bestiary._data()["monsters"].size()
-	assert_gte(script.pages() * script.PAGE_ROWS, kinds, "every kind on some page")
-	# A row is 28 px and 6 apart; the page line on top; the card's inside is
-	# its inset in (PIX-388).
-	assert_lte(float(script.PAGE_ROWS * 34 + 24), script.CARD.size.y - 2 * UiStyle.INSET, "a page fits the card")
-
-
-## PIX-456: before the first tier the note says what the bonus is, and an
-## unmet foe's row says where it lives instead of one sentence down the page.
-func test_the_codex_names_the_bonus_and_where_the_unmet_live() -> void:
-	var kept := [GameState.hero, GameState.progression]
-	var lent: Node = autofree(preload("res://scripts/state/game_state.gd").new())
-	lent.new_game("Aldegonde", "ranger")
-	GameState.hero = lent.hero
-	GameState.progression = lent.progression
-	var codex: Node = preload("res://scripts/codex_screen.gd").new()
-	add_child_autofree(codex)
-	var words := func() -> Array: return codex.body.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
-	assert_has(words.call(), "10 more for +5% damage against them.")
-	codex.tab = 1
-	codex._show()
-	var first: String = Bestiary.monster_ids()[0]
-	assert_has(words.call(), "Roams %s." % ", ".join(Bestiary.where_found(first).slice(0, 2)), "the unmet %s's row" % first)
-	codex.close()
-	GameState.hero = kept[0]
-	GameState.progression = kept[1]
-	await wait_process_frames(1)  # the first tab's rows, let go of, freed
-
-
-## PIX-468: a met foe's row leads with its name, in the player's language;
-## an unmet one with no pack to point at (a boss) says "???" and no more
-## (PIX-456), in either.
-func test_a_bestiary_row_names_the_met_and_keeps_a_boss_unknown() -> void:
-	var kept := [GameState.hero, GameState.progression]
-	var lent: Node = autofree(preload("res://scripts/state/game_state.gd").new())
-	lent.new_game("Aldegonde", "ranger")
-	GameState.hero = lent.hero
-	GameState.progression = lent.progression
-	var ids := Bestiary.monster_ids()
-	var met: String = ids[0]
-	var secret: String = ids.filter(func(id: String) -> bool: return Bestiary.where_found(id).is_empty())[0]
-	lent.progression.met = {met: 1}
-	var english: String = Bestiary.monster(met)["name"]
-	for lang: String in ["en", "fr"]:
-		Text.apply(lang)
-		var codex: Node = preload("res://scripts/codex_screen.gd").new()
-		add_child_autofree(codex)
-		codex.tab = 1
-		var rows := {}
-		for id: String in [met, secret]:
-			codex.page = ids.find(id) / codex.PAGE_ROWS
-			codex._show()
-			var lines: Array = codex.body.get_children().filter(func(line: Node) -> bool: return line is HBoxContainer and not line.is_queued_for_deletion())
-			rows[id] = lines[ids.find(id) % codex.PAGE_ROWS].find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.atr(label.text))
-		assert_eq(rows[met][0], codex.tr(english), "%s: the met %s's name" % [lang, met])
-		assert_eq(rows[secret], ["???"], "%s: the unmet %s" % [lang, secret])
-		if lang == "fr":
-			assert_ne(rows[met][0], english, "its name in French")
-		codex.close()
-		await wait_process_frames(1)
-	Text.apply("en")
-	GameState.hero = kept[0]
-	GameState.progression = kept[1]
-
-
 ## PIX-690: the Skills card's French read « 1,1x FOR en dégâts », a formula
 ## in English dress. A multiplier reads « ×1,1 » in French, kept to its stat
 ## by a narrow no-break space, as a number keeps to its unit.
@@ -162,42 +95,6 @@ func test_a_skills_multiplier_reads_in_french() -> void:
 	var said := skills._numbers(entry)
 	Text.apply("en")
 	assert_string_starts_with(said, "×1,1 FOR en dégâts · 6 ")
-
-
-## PIX-690: the Goblin Digger's French tip ran the second page's card to the
-## screen's edge, 5 px of margin against 80. Every kind met and its trick
-## seen, every page keeps the card's size, in either language, met at its
-## own level or far down the Kings' Deep (PIX-692: met at 99, the longer
-## numbers ran the orc's French row 49 px past the card, and with its trick
-## wrapping round them twelve rows ran the page 49 px tall).
-func test_every_bestiary_page_keeps_its_card() -> void:
-	var kept := [GameState.hero, GameState.progression]
-	var lent: Node = autofree(preload("res://scripts/state/game_state.gd").new())
-	lent.new_game("Aldegonde", "ranger")
-	GameState.hero = lent.hero
-	GameState.progression = lent.progression
-	for id: String in Bestiary.monster_ids():
-		if Tricks.says(id) != "":
-			lent.progression.tricks.append(id)
-	for met_at: int in [1, 99]:
-		for id: String in Bestiary.monster_ids():
-			lent.progression.met[id] = met_at
-		for lang: String in ["en", "fr"]:
-			Text.apply(lang)
-			var codex: CodexScreen = preload("res://scripts/codex_screen.gd").new()
-			add_child_autofree(codex)
-			codex.tab = 1
-			var card: Control = codex.body.get_parent()
-			for page in CodexScreen.pages():
-				codex.page = page
-				codex._show()
-				await wait_process_frames(2)
-				assert_eq(card.size.round(), CodexScreen.CARD.size, "%s, met at %d: page %d keeps its card (%.2f x %.2f)" % [lang, met_at, page + 1, card.size.x, card.size.y])
-			codex.close()
-			await wait_process_frames(1)
-	Text.apply("en")
-	GameState.hero = kept[0]
-	GameState.progression = kept[1]
 
 
 ## PIX-672: the Bestiary and the journal wrote « the Frostgate pass, the ice

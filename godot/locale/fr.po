@@ -22549,6 +22549,10 @@ msgid "Chapter %d"
 msgstr "Chapitre %d"
 
 #: scripts/codex_screen.gd
+msgid "\"Freed, not slain. Do write that down.\""
+msgstr "« Libre, et non tué. Notez-le bien. »"
+
+#: scripts/codex_screen.gd
 msgid "%d more for +%d%% damage against them."
 msgstr "Encore %d pour +%d %% de dégâts contre cette famille."
 
@@ -22565,40 +22569,52 @@ msgid "+%d%% damage against them. "
 msgstr "+%d %% de dégâts contre cette famille. "
 
 #: scripts/codex_screen.gd
-msgid "Bestiary"
-msgstr "Bestiaire"
-
-#: scripts/codex_screen.gd
 msgid "Codex"
 msgstr "Codex"
+
+#: scripts/codex_screen.gd
+msgid "Damage"
+msgstr "Dégâts"
+
+#: scripts/codex_screen.gd
+msgid "Defence"
+msgstr "Défense"
 
 #: scripts/codex_screen.gd
 msgid "Every kill teaches. Families over faces."
 msgstr "Chaque victoire instruit. Les familles, pas les visages."
 
 #: scripts/codex_screen.gd
-msgid "Lv %d  HP %d  ATK %d  DEF %d  %d XP"
-msgstr "Niv. %d  PV %d  ATQ %d  DEF %d  %d XP"
+msgid "Health"
+msgstr "Points de vie"
 
 #: scripts/codex_screen.gd
-msgid "Masteries"
-msgstr "Maîtrises"
+msgid "It has a trick.\nFind out the hard way."
+msgstr "Il a une ruse.\nÀ découvrir à vos dépens."
+
+#: scripts/codex_screen.gd
+msgid "Lv %d"
+msgstr "Niv. %d"
+
+#: scripts/codex_screen.gd
+msgid "Not met yet.\nBring a pencil."
+msgstr "Pas encore croisé.\nPrenez un crayon."
 
 #: scripts/codex_screen.gd
 msgid "Nothing left to teach you."
 msgstr "Plus rien à vous apprendre."
 
 #: scripts/codex_screen.gd
-msgid "Page %d of %d"
-msgstr "Page %d sur %d"
-
-#: scripts/codex_screen.gd
 msgid "Roams %s."
 msgstr "Où les trouver : %s."
 
 #: scripts/codex_screen.gd
-msgid "tabs"
-msgstr "onglets"
+msgid "XP"
+msgstr "XP"
+
+#: scripts/codex_screen.gd
+msgid "choose"
+msgstr "choisir"
 
 #: scripts/companion.gd
 msgid "Together!"
@@ -22745,10 +22761,6 @@ msgid "Create your hero"
 msgstr "Créez votre héros"
 
 #: scripts/create_screen.gd
-msgid "Defence"
-msgstr "Défense"
-
-#: scripts/create_screen.gd
 msgid "Dexterity"
 msgstr "Dextérité"
 
@@ -22763,10 +22775,6 @@ msgstr "Énergie"
 #: scripts/create_screen.gd
 msgid "Every slot holds a hero. Delete one in Saves first."
 msgstr "Chaque emplacement a déjà son héros. Supprimez-en un dans Sauvegardes d'abord."
-
-#: scripts/create_screen.gd
-msgid "Health"
-msgstr "Points de vie"
 
 #: scripts/create_screen.gd
 msgid "Intelligence"
@@ -22841,10 +22849,6 @@ msgid "answer"
 msgstr "répondre"
 
 #: scripts/dialogue_box.gd
-msgid "choose"
-msgstr "choisir"
-
-#: scripts/dialogue_box.gd
 msgid "leave"
 msgstr "quitter"
 
@@ -22863,10 +22867,6 @@ msgstr "Interrompu !"
 #: scripts/enemy.gd
 msgid "blocked"
 msgstr "paré"
-
-#: scripts/enemy_drawing.gd
-msgid "Lv %d"
-msgstr "Niv. %d"
 
 #: scripts/features/ash_fields/feature.gd
 msgid "In the ash: %s. Carry it home to %s."
@@ -23351,6 +23351,10 @@ msgstr "nom"
 #: scripts/inventory_screen.gd
 msgid "sort"
 msgstr "trier"
+
+#: scripts/inventory_screen.gd
+msgid "tabs"
+msgstr "onglets"
 
 #: scripts/inventory_screen.gd
 msgid "take off"
@@ -25421,10 +25425,6 @@ msgid "Crit chance"
 msgstr "Coups critiques"
 
 #: scripts/state/skills.gd
-msgid "Damage"
-msgstr "Dégâts"
-
-#: scripts/state/skills.gd
 msgid "Damage a second"
 msgstr "Dégâts par seconde"
 
@@ -26255,10 +26255,6 @@ msgstr "Objets"
 #: tools/i18n.py
 msgid "STR"
 msgstr "FOR"
-
-#: tools/i18n.py
-msgid "XP"
-msgstr "XP"
 
 #: tools/i18n.py
 msgid "damage"

@@ -91,7 +91,7 @@ inventory |  | the pack, worth reading: a fine sword, armour and a ring worn, po
 heavy |  | with inventory: wolf pelts piled in until the pack weighs a good third over what the hero can carry (PIX-626: the doll's weight bar red, overloaded)
 --tab | <n|name> | the tab the opened screen shows: shop by number; inventory by name (all, weapons, apparel, potions, food, misc, craft) and journal by name (quests, letters, post, book, feats)
 codex |  | the codex, a record to read | codex | 370
-bestiary |  | with codex: its bestiary
+bestiary |  | with codex: every kind met, its trick seen
 quest |  | the elder's conversation closes: Maren's tin opened, its letters and her quest taken (PIX-253) | quest | 380
 brew |  | a potion brewed at Vex's cauldron (her stall's counter while her house is rubble) before her quest, then the quest taken and handed in, a word with her each where she stands (PIX-231, PIX-283) | brew | 390
 newcomer |  | chapter 1 played as a new hero plays it, nothing given and every foe free to bite (PIX-592): Maren's tin, Sela's slimes taken, felled in the fields and handed in, Vex's brew taken, the reed the arrow leads to and a herb walked up to and picked with E, the potion brewed and handed in; the report adds newcomer= | newcomer | 395
@@ -133,7 +133,7 @@ die |  | a blow no hero survives: the fall, then waking at the inn (with fight, 
 cast |  | a foe where the skill reaches (two steps off, a step for a blow: PIX-410), then the first skill: the strike, the flash, the log | cast | 660
 --skill | <n> | with cast: the dock's nth skill (1 to 6) rather than the first (PIX-396)
 fight |  | a foe where the swing reaches (a step off for a blade, two for a bow or a staff: PIX-410) and one swing, caught mid-swing (with play none: the fight handed over before it, PIX-435) | fight | 670
---foe | <species> | with fight: the foe (default orc; a named monster's id brings it out of its lair)
+--foe | <species> | with fight: the foe (default orc; a named monster's id brings it out of its lair); with codex: the kind chosen
 --foe-distance | <n> | with fight: the foe n cells off (an elite's opener from range), not where the swing reaches
 --foe-at | <x,y> | with fight: the foe on that cell, its home there (PIX-288: a boss across water from the hero)
 --foe-left | <share> | with fight: the foe already hunting the hero, its bar up, then struck down to that share of its health before the swings (PIX-288)

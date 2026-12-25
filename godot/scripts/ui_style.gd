@@ -492,7 +492,7 @@ static func plank_ink(lit: bool) -> Color:
 	return KEY_LIGHT if lit else INK
 
 
-## A tab (PIX-385: the journal's, the codex's, the dialogue's name): a ribbon
+## A tab (PIX-385: the journal's, the dialogue's name): a ribbon
 ## sewn to the head of the page, the `chosen` one red, taller, its end cut. Its
 ## words stand 2 px further in on the left and 3 on the right (PIX-533):
 ## Nunito's last letter has no trailing pixel. No more: the pack's eight

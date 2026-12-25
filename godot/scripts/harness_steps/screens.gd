@@ -138,15 +138,29 @@ func step_inventory() -> void:
 
 
 func step_codex() -> void:
-	# A record to read: twelve beasts (Slayer I), a few undead, a goblin, an
-	# imp and an outlaw (PIX-489, PIX-617: their tricks' lines are among the
-	# longest).
-	GameState.hero.mastery = {"beasts": 12, "undead": 3, "greenskins": 1, "fireborn": 1, "outlaws": 1}
-	# Their tricks seen (PIX-489, PIX-617): the bestiary's longest rows.
-	GameState.progression.tricks.assign(["slime", "wolf", "goblin", "skeleton", "ghost", "crab", "frost_wolf", "goblin_digger", "cutthroat", "hollow_guard", "boneknight", "wendigo", "shade", "yeti", "frost_mammoth", "wyvern", "imp", "troll"])
-	var codex := preload("res://scripts/codex_screen.gd").new()
-	codex.tab = 1 if flags.has("bestiary") else 0
+	# A record to read: a hero halfway, three kinds in five met, two of them
+	# with a trick still to see, every family's seal at a point of its own;
+	# with `bestiary`, all of them met and seen through, most named foes down.
+	# `--foe <species>` chooses one, met or not.
+	var progression := GameState.progression
+	progression.felled = {"slime": 7, "wolf": 21, "crab": 8, "king_slime": 1, "goblin": 13, "goblin_digger": 2, "goblin_spear": 1, "orc": 2, "troll": 1, "skeleton": 5, "ghost": 2, "hollow_guard": 1, "golem": 3, "wyvern": 1, "pirate": 6, "pirate_gunner": 3, "cutthroat": 2, "turncoat": 1}
+	progression.hunted.assign(["tidecaller"])
+	if flags.has("bestiary"):
+		progression.hunted.assign(["greymaw", "tidecaller", "seam_warden", "bone_abbot"])
+		for index in Bestiary.monster_ids().size():
+			var kind: String = Bestiary.monster_ids()[index]
+			progression.felled[kind] = 1 if Bestiary.is_boss(kind) else 3 + index * 7 % 23
+	GameState.hero.mastery = {}
+	for kind: String in progression.felled:
+		var family := Bestiary.family_of(kind)
+		GameState.hero.mastery[family] = int(GameState.hero.mastery.get(family, 0)) + int(progression.felled[kind])
+		progression.met[kind] = int(Bestiary.monster(kind)["level"])
+		if flags.has("bestiary") or kind not in ["goblin_spear", "wyvern"]:
+			progression.tricks.append(kind)
+	var codex := CodexScreen.new()
 	world.add_child(codex)
+	if flags.has("--foe"):
+		codex.choose(flags.value("--foe"))
 	await h.get_tree().create_timer(0.3).timeout
 
 

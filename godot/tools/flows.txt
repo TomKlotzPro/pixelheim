@@ -1717,7 +1717,14 @@ fit-stats-pseudo | --map town stats --role mage --level 20 overflow --pseudo | o
 fit-stats-cleric | --map town stats --role cleric --level 20 overflow --lang fr | open=stats_screen overflow=0 reading= | screen lang
 fit-stats-paladin | --map town stats --role paladin --level 20 overflow --lang fr | open=stats_screen overflow=0 reading= | screen lang
 fit-skills-pseudo | --map town skills --level 20 overflow --pseudo | open=skills_screen overflow=0 | screen lang rank
+# The bestiary's spread: a hero who has met nobody, then one halfway, the
+# longest names, tricks and hints chosen, in each size of type.
 fit-codex | --map town --keys b overflow --lang fr | open=codex_screen overflow=0 | screen lang
+fit-codex-half | --map town codex --foe goblin_digger overflow --lang fr | open=codex_screen overflow=0 | screen lang
+fit-codex-pseudo | --map town codex bestiary --foe goblin_digger overflow --pseudo | open=codex_screen overflow=0 | screen lang
+fit-codex-large | --map town large codex bestiary --foe boneknight overflow --lang fr | open=codex_screen overflow=0 | screen lang
+fit-codex-large-en | --map town large codex --foe goblin_spear overflow --lang en | open=codex_screen overflow=0 | screen lang
+fit-codex-large-pseudo | --map town large codex bestiary --foe goblin_digger overflow --pseudo | open=codex_screen overflow=0 | screen lang
 fit-shop | --map town_shop shop overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
 # The City's showpieces at their counters in French, the last ware of
 # each Buy list (the deed under it since PIX-444), their rules said on the
@@ -1859,8 +1866,8 @@ fit-stats-en | --map town --keys c overflow --lang en | open=stats_screen overfl
 fit-stats-seals | --map town stats --role warrior --level 40 --keys d,s,e overflow --lang fr | open=stats_screen overflow=0 reading= | screen lang
 fit-stats-seals-en | --map town stats --role warrior --level 40 --keys d,s,e overflow --lang en | open=stats_screen overflow=0 reading= | screen lang
 fit-bestiary | --map town codex bestiary overflow --lang fr | open=codex_screen overflow=0 | screen lang
-# Its second page too (PIX-489): the crab's line, the longest row there.
-fit-bestiary-crab | --map town codex bestiary --keys s overflow --lang fr | open=codex_screen overflow=0 | screen lang
+# Along the album by the arrows, to Fafnyr (freed, not slain).
+fit-bestiary-walk | --map town codex bestiary --keys d,d,d,s,s,d,d,d,d overflow --lang fr | open=codex_screen overflow=0 | screen lang
 fit-bestiary-en | --map town codex bestiary overflow --lang en | open=codex_screen overflow=0 | screen lang
 fit-shop-en | --map town_shop shop overflow --lang en | open=shop_screen overflow=0 | screen lang trade
 fit-hall-en | --map town_hall hall overflow --lang en | open=town_hall_screen overflow=0 reading= | screen lang town

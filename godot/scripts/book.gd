@@ -21,8 +21,15 @@ static func doc() -> Dictionary:
 	return _doc
 
 
-## The marks of the page called `name`.
+## The marks of the page called `name`: in book.json, or in a file of the
+## page's own (<name>.json, by its own script), whose places, stamps and
+## strips join the book's.
 static func marks(name: String) -> Dictionary:
+	if not doc().has(name):
+		var page: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR + name + ".json"))
+		for part: String in ["places", "stamps", "strips"]:
+			(doc()[part] as Dictionary).merge(page[part])
+		doc()[name] = page["marks"]
 	return doc()[name]
 
 
@@ -100,6 +107,14 @@ static func _face(px: int, bold: bool) -> Font:
 ## How wide a line is, on the canvas.
 static func wide(text: String, px: int, bold := false) -> float:
 	return _face(px, bold).get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+
+
+## How many lines `text` wraps to in `room`.
+static func rows(text: String, room: float, px: int, bold := false) -> int:
+	var lines := TextParagraph.new()
+	lines.width = room
+	lines.add_string(text, _face(px, bold), px)
+	return lines.get_line_count()
 
 
 static func widest(lines: PackedStringArray, px: int, bold := false) -> float:

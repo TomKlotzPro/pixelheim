@@ -182,7 +182,7 @@ func test_stats_and_skills_fit_in_large_text() -> void:
 	GameState.settings.large_text = true
 	# And every card that reads in it (PIX-477, PIX-483): it keeps its size.
 	# And the descriptions that grow with it (PIX-484): the pack's, the journal's.
-	var kinds: Array[String] = ["stats", "skills", "shop", "bank", "town_hall", "bounty", "home", "inventory", "journal", "ring_toss"]
+	var kinds: Array[String] = ["stats", "skills", "codex", "shop", "bank", "town_hall", "bounty", "home", "inventory", "journal", "ring_toss"]
 	var out := await _fits(kinds)
 	GameState.settings.large_text = before
 	assert_eq(out.size(), 0, "\n".join(out))
@@ -381,7 +381,6 @@ func test_tabs_stand_apart_on_their_pages_edge() -> void:
 			counter.start_tab = "Forge"
 			return counter],
 		["journal", Rect2(JournalScreen.AT, JournalScreen.SIZE), func() -> Screen: return JournalScreen.new()],
-		["codex", CodexScreen.CARD, func() -> Screen: return CodexScreen.new()],
 		["options", OptionsScreen.PAGE, func() -> Screen: return OptionsScreen.new()],
 	]
 	for language in LANGUAGES:
