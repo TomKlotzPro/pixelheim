@@ -29,6 +29,29 @@ def scales(l, m, coord, c, hi=None, seed=3, much=None):
         if -.24 < d <= .0: l.px[x, y] = c
         elif hi and .0 < d <= .22: l.px[x, y] = hi
 
+LANTERN = (.52, .66, .54)                                                # a light in front of him, from below, on our right
+def shell(x, y, row, place):
+    """Overlapped scales: which one a pixel is on, and how high it stands there. Their round tips point the way `row` grows."""
+    i = math.floor(row); u = place + (.5 if i % 2 else 0); v = row - i; k = 2 * (u - math.floor(u)) - 1
+    if v > 1 - .42 * k * k: i += 1; u = place + (.5 if i % 2 else 0); v -= 1; k = 2 * (u - math.floor(u)) - 1   # past its tip: the next one, that goes under it
+    return (i, math.floor(u)), .55 * (1 - k * k) + .75 * (v + .42 * k * k)
+def carve(l, m, coord, base, cols, size, light=lambda x, y: LANTERN, cold=None):
+    """Scales in the round: each lit as the small shield it is, a dark seam where the next begins, a bright lip towards the light."""
+    at = {}
+    def get(x, y):
+        if (x, y) not in at: at[x, y] = shell(x, y, *coord(x, y))
+        return at[x, y]
+    n = len(cols) - 1
+    for x, y in m:
+        me, h = get(x, y); (ra, ha), (rb, hb), (da, va), (db, vb) = get(x + 1, y), get(x - 1, y), get(x, y + 1), get(x, y - 1); s = size(x, y); lx, ly, lz = light(x, y)
+        dx = ((ha if ra == me else h) - (hb if rb == me else h)) * s; dy = ((va if da == me else h) - (vb if db == me else h)) * s
+        q = math.sqrt(dx * dx + dy * dy + 1); lum = (-dx * lx - dy * ly + lz) / q; t = base(x, y) - (lum - .5) * 4.4 + (.5 - h) * 1.1; c = None
+        if ra != me and ha > h or da != me and va > h or rb != me and hb > h or db != me and vb > h: t = max(t, base(x, y) + 1.6, 5.2) + .8
+        elif ((ra if lx > 0 else rb) != me or (da if ly > 0 else db) != me) and lum > .35: t -= 1.3
+        elif cold and db != me and cold(x, y) > noise(x / 9, y / 5, 2): c = cold.c
+        l.px[x, y] = c or cols[max(0, min(n, math.floor(t)))]
+    l.tidy(m)
+
 def horn(l, pts, w, cols, rings, lightdir=SKY, line=INK):
     t = tube(pts, *w); m = set(t); l.put(near(m), line)
     for q, v in t.items(): l.put({q}, cols[max(0, min(len(cols) - 1, int((1 - lit(v, lightdir)) * 3.6)))])

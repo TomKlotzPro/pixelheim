@@ -17,10 +17,11 @@ extends TextureRect
 ## {file, frames, at (or `path`, [x, y, second], at an even pace), depth, over
 ## (the layer it lies just above)} and when it plays: `fps`, or `beat`, the
 ## seconds of each frame, goes round; from `on` once (or round, with `loop`)
-## and its last frame stays, or with `gone` nothing does; `until`, from when
-## it isn't there; `from`, how far into its round it starts; "lights" [x, y,
-## radius, colour, the second it comes on], over all; "snow" and "embers"
-## {flakes, wind, color, over}.
+## and its last frame stays, or with `gone` nothing does; `hold`, its first is
+## there before; `until`, from when it isn't there; `from`, how far into its
+## round it starts; "lights" [x, y, radius, colour, the second it comes on],
+## over all; "snow" and "embers" {flakes, wind and rise (pixels a second),
+## color, over}.
 
 const DIR := "res://assets/ui/opening/"
 const PX := Book.PX
@@ -30,6 +31,8 @@ const SEEN := Vector2i(427, 240)
 ## A light breathes in steps, this many a second, each at one of these shares.
 const FLICKER := 7.0
 const BREATHS: Array[float] = [1.0, 0.82, 0.92, 0.74]
+## How fast snow falls, in the painting's pixels a second.
+const FALL := 23.0
 
 static var _doc := {}
 
@@ -169,8 +172,10 @@ static func corner(eye: Vector2, depth: float, seen: Vector2i) -> Vector2:
 static func frame_at(sheet: Dictionary, at: float, at_once := false) -> int:
 	var last := int(sheet["frames"]) - 1
 	var begins := float(sheet.get("on", 0.0))
-	if at < begins or at >= float(sheet.get("until", INF)):
+	if at >= float(sheet.get("until", INF)):
 		return -1
+	if at < begins:
+		return 0 if sheet.get("hold", false) else -1
 	var once: bool = sheet.has("on") and not sheet.get("loop", false)
 	var ends := -1 if sheet.get("gone", false) else last
 	if at_once:
@@ -189,14 +194,20 @@ static func frame_at(sheet: Dictionary, at: float, at_once := false) -> int:
 	return (ends if frame > last else frame) if once else frame % (last + 1)
 
 
-## The game's own snow or embers (Atmosphere) over all that is seen.
+## The game's own snow or embers (Atmosphere) over all that is seen, each at
+## between half and half again the pace of the painting's wind.
 func _fall(kind: String, how: Dictionary) -> void:
 	var flakes := Atmosphere.snow() if kind == "snow" else Atmosphere.embers()
 	flakes.amount = int(how.get("flakes", 60))
+	var pace := Vector2(how.get("wind", 0.0), -float(how.get("rise", -FALL)))
+	flakes.direction = pace
+	flakes.initial_velocity_min = pace.length() / 2.0
+	flakes.initial_velocity_max = pace.length() * 1.5
+	flakes.gravity = Vector2.ZERO
+	if kind == "snow":
+		flakes.modulate = Color(String(how.get("color", "ffffff")))
 	var seen := Vector2(_sheet.size)
 	flakes.emission_rect_extents = seen / 2.0
 	flakes.position = seen / 2.0
 	flakes.speed_scale = 0.0 if still else 1.0
-	flakes.gravity.x = float(how.get("wind", flakes.gravity.x))
-	flakes.modulate = Color(String(how.get("color", "ffffff")))
 	_sheet.add_child(flakes)

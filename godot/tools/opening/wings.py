@@ -32,11 +32,11 @@ def wing(p, S, E, Wr, tips, root, seed=0):
         m = fill(shape); p.put(near(m), INK); A, B = math.atan2(a[1] - o[1], a[0] - o[0]), math.atan2(b[1] - o[1], b[0] - o[0])
         for x, y in m:
             r = math.hypot(x - o[0], y - o[1]); t = math.atan2(y - o[1], x - o[0]); da, db = abs((t - A + math.pi) % (2 * math.pi) - math.pi), abs((t - B + math.pi) % (2 * math.pi) - math.pi); u = da / max(.001, da + db)
-            e = math.hypot(mid[0] - o[0], mid[1] - o[1]) * (1 + .3 * (2 * u - 1) ** 2); v = r / e; w = 6.6 - 5.2 * max(0, v) ** 2.1 - .9 * math.sin(u * math.pi) + 1.3 * (abs(u - .33) < .035 and v > .3) + (noise(x / 9, y / 6, seed + i) - .5) * 1.7
+            e = math.hypot(mid[0] - o[0], mid[1] - o[1]) * (1 + .3 * (2 * u - 1) ** 2); v = r / e; w = 7.3 - 5.6 * max(0, v) ** 2.7 - .8 * math.sin(u * math.pi) + 1.3 * (abs(u - .33) < .035 and v > .3) + (noise(x / 9, y / 6, seed + i) - .5) * 1.7
             p.put({(x, y)}, SKINW[max(0, min(7, math.floor(w)))])
         p.tidy(m)
     for i, a in enumerate(tips):  # the fingers
-        c = ((Wr[0] + a[0]) / 2 - sg * 2, (Wr[1] + a[1]) / 2 - 5); b = brush([Wr, c, a], 5, 3.4, 1.4); p.put(b, RED[6]); p.put(edge(b, 0, 1), RED[3]); p.put(edge(b, 0, -1), RED[7])
+        c = ((Wr[0] + a[0]) / 2 - sg * 2, (Wr[1] + a[1]) / 2 - 5); b = brush([Wr, c, a], 5.4, 3.6, 2.2 if i else 3); p.put(b, RED[6]); i and p.put(stroke([(q[0], q[1] + 2) for q in (Wr, c, a)]), SKINW[2], set(p.px)); i and p.put(stroke([(q[0], q[1] + .8) for q in (Wr, c, a)]), RED[3], b)
     round_(p, tube([S, ((S[0] + E[0]) / 2, (S[1] + E[1]) / 2 - 3), E], 17, 15, 11), RED[1:], BELOW, 3.6, .8); round_(p, tube([E, ((E[0] + Wr[0]) / 2, (E[1] + Wr[1]) / 2 - 4), Wr], 11, 9, 7), RED[1:], BELOW, 3.6, .8)
     c = tube([(Wr[0], Wr[1] - 1), (Wr[0] - sg * 6, Wr[1] - 8), (Wr[0] - sg * 3, Wr[1] - 15)], 5, 4, 1); round_(p, c, HORN, BELOW, 3, .6, INK, 0)
 
@@ -72,20 +72,57 @@ def head(p, at, tilt=-6, K=1.2, jaw=-20):
         if v[0] < .84 and (v[0] * 10 + .3 * (v[1] ** 2 + v[2] ** 2)) % 1 < .15: p.px[q] = HORN[min(5, HORN.index(p.px[q]) + 1)] if p.px[q] in HORN else p.px[q]
     p.put(edge(m, 0, 1), HORN[0]); return u | j | m
 
+def claw(p, x, y, k=1.0, lean=0):
+    for d in (-7, -1, 5): c = tube([(x + d * .6 * k, y), (x + d * k + lean * .4, y + 7 * k), (x + (d * .7 - 1) * k + lean, y + 15 * k)], 6 * k, 5 * k, 1); round_(p, c, HORN, BELOW, 3, .4, INK, 0)
+def chain(p, x, y, n, swing):
+    """What is left of it, the last link still hot from giving."""
+    for i in range(n):
+        t = i / (n - 1); cx, cy = x + swing * t * t * 12, y + i * 6.4; hot = i > n - 3; c = ('fff0a0', 'ffb040', 'c8482c') if hot else ('f0b070', '8c6878', '4c3a58')
+        m = oval(cx, cy, 4.4, 4.6) - oval(cx, cy, 2, 2.4) if i % 2 == 0 else box(round(cx) - 1, round(cy) - 4, 3, 8)
+        if i == n - 1: m -= box(round(cx), round(cy), 8, 3)
+        p.part(m, c[1]); p.put(edge(m, 0, 1), c[0]); p.put(edge(m, 0, -1), c[2])
 def dragon(t=0.0, w=W, h=200):
     """All of him, at the moment `t` (0 to 1) of a beat of his wings."""
-    p = Pic(w, h); a = math.sin(2 * math.pi * t); up = 5 * a; B = lambda *q: [(x, y - up * .5, *r) for x, y, *r in q]
-    def beat(S, pts, k=1): return [turn([(x - S[0], y - S[1])], (7 * a + 2.4 * math.sin(2 * math.pi * t - .9) * min(1, abs(x - S[0]) / 200)) * k, S)[0] for x, y in pts]
-    S = (266, 54); E, Wr, *tips = beat(S, [(206, 34), (130, 20), (-34, 38), (0, 92), (52, 110), (108, 104), (168, 108)], 1); wing(p, S, E, Wr, tips, (258, 92), 1)
-    S = (322, 54); E, Wr, *tips = beat(S, [(380, 32), (446, 18), (560, 40), (508, 94), (462, 112), (408, 106), (356, 106)], -1); wing(p, S, E, Wr, tips, (334, 92), 7)
-    tail = tube(B((322, 84), (352, 112), (392, 112), (418, 86), (446, 84)), 26, 17, 10, 6, 3); round_(p, tail, RED[1:], BELOW, 3.8, .8); f = fill(B((442, 84), (452, 72), (468, 70, 1), (464, 84), (470, 96, 1), (452, 95))); p.part(f, RED[4]); p.put(edge(f, 0, 1), RED[1])
-    body = tube(B((296, 40), (298, 64), (304, 92), (310, 106)), 50, 66, 52, 30); m = round_(p, body, RED[1:], BELOW, 4.2, .9)
-    b = {q for q in fill(B((276, 50), (272, 72), (280, 98), (304, 110), (320, 98), (318, 70), (306, 50))) if q in m}
-    for x, y in b: r = (y + up * .5 - 50 + abs(x - 297) * -.18) % 9; p.px[x, y] = FIRE[max(1, min(6, math.floor(6.2 - (y + up * .5 - 46) * .07 + (1.6 if r < 1.2 else 0) + abs(x - 297) * .04)))]
-    for S_, pts in ((1, [(326, 66), (348, 82), (342, 104), (336, 112)]), (-1, [(268, 74), (256, 96), (268, 114), (276, 120)])):
-        l = tube(B(*pts), 20, 15, 10, 9); round_(p, l, RED[1:], BELOW, 3.8, .7); x, y = B(pts[-1])[0]
-        for d in (-7, -1, 5): c = tube([(x + d * .5, y), (x + d, y + 6), (x + d * .8 - 1, y + 13)], 5, 4, 1); round_(p, c, HORN, BELOW, 3, .4, INK, 0)
-    neck = tube(B((300, 44), (290, 40), (276, 54), (264, 70)), 46, 42, 34, 28); round_(p, neck, RED[1:], BELOW, 4.4, .8)
-    x, y = B((250, 74))[0]; head(p, (x, y), -8, 1.2, -21); return p
+    p = Pic(w, h); a = math.sin(2 * math.pi * t); late = math.sin(2 * math.pi * t - .9); up = 5 * a; B = lambda *q: [(x, y - up * .5, *r) for x, y, *r in q]
+    def beat(S, pts, k=1): return [turn([(x - S[0], y - S[1])], (7 * a + 2.6 * late * min(1, abs(x - S[0]) / 200)) * k, S)[0] for x, y in pts]
+    S = B((296, 56))[0]; E, Wr, *tips = beat(S, [(222, 34), (136, 21), (-40, 34), (-6, 92), (50, 112), (108, 108), (172, 116)], 1); wing(p, S, E, Wr, tips, B((286, 92))[0], 1)
+    S = B((346, 56))[0]; E, Wr, *tips = beat(S, [(392, 34), (450, 20), (560, 40), (514, 94), (470, 112), (420, 108), (376, 112)], -1); wing(p, S, E, Wr, tips, B((358, 94))[0], 7)
+    tail = tube(B((352, 88), (384, 116), (420, 112), (440, 84), (466, 78)), 28, 18, 11, 7, 3); round_(p, tail, RED[1:], BELOW, 3.8, .8); f = fill(B((460, 80), (470, 66), (488, 64, 1), (482, 78), (488, 92, 1), (470, 90))); p.part(f, RED[4]); p.put(edge(f, 0, 1), RED[1])
+    # hips, a leg, and the chain he slept on
+    leg = tube(B((352, 86), (366, 104), (352, 118), (348, 126)), 34, 24, 14, 11); chain(p, *B((347, 134))[0], 8, late); round_(p, leg, RED[1:], BELOW, 3.8, .8); x, y = B((348, 128))[0]; claw(p, x + 1, y, .9); k = p.part(brush(B((341, 126), (355, 126)), 6, 6, 6), '8c6878'); p.put(edge(k, 0, 1), 'f0b070'); p.put(edge(k, 0, -1), '4c3a58')
+    body = tube(B((330, 44), (324, 66), (322, 90), (328, 108)), 44, 70, 62, 36); m = round_(p, body, RED[1:], BELOW, 4.2, .9)
+    neck = tube(B((330, 78), (322, 50), (300, 36), (274, 48), (256, 66)), 62, 48, 38, 32, 30)
+    for i in range(9):  # spikes down the back of his neck
+        q = max((v for v in neck.items() if abs(v[1][0] - i / 9 - .06) < .02 and v[1][2] < -.3), key=lambda v: -v[1][2] + v[1][1] * .5, default=None)
+        if q: (x, y), v = q; s_ = p.part(poly((x - 5, y + 5), (x + v[1] * 9 + 5, y - 10 - 2 * (i % 2)), (x + 6, y + 5)), RED[5]); p.put(edge(s_, 1, 0), RED[2])
+    m |= round_(p, neck, RED[1:], BELOW, 4.4, .8)
+    # plates, from his throat to his belly, and the fire that is coming up behind them
+    for q, v in {**{q: (v[0] * .5 + .5, v[1], v[2]) for q, v in body.items()}, **{q: ((1 - v[0]) * .55, v[1], v[2]) for q, v in neck.items() if v[0] < .3}}.items():
+        n_ = v[1] * -.62 + v[2] * .5
+        if q in m and n_ > (.3 if v[0] < .55 else .22): r = (v[0] * 23 + abs(n_ - .7) * 1.4) % 1; p.px[q] = FIRE[max(1, min(6, math.floor(1.6 + 4.2 * abs(v[0] - .16) + (1.3 if r < .2 else 0) + (.55 - n_) * 2.4)))]
+    for pts, k, d in ([(304, 74), (290, 96), (300, 112), (304, 120)], 1.0, 0), ([(346, 70), (374, 82), (372, 100), (366, 112)], .95, 2):
+        l = tube(B(*pts), 26, 19, 13, 11); round_(p, l, RED[1:], BELOW, 3.8, .7); x, y = B(pts[-1])[0]; claw(p, x, y, k, d)
+    x, y = B((246, 74))[0]; head(p, (x, y), -8, 1.3, -20); return p
+NEST = ((1, FIRE[5]), (.84, FIRE[4]), (.66, FIRE[3]), (.46, FIRE[2]), (.26, FIRE[1]))
+def nest(p, discs, dy=.35, tones=NEST):
+    """Fire: the same round tongues, one inside the other, hotter each time."""
+    for s, c in tones: p.put(set().union(*(oval(x, y + r * (1 - s) * dy, r * s, r * s * 1.12) for x, y, r in discs if r * s > .5)), c)
+def breath(f, k, on=1.0, gone=0.0, w=210, h=130):
+    """What comes out of him: `on` how far it has got, `gone` how much of it has left his mouth. Its corner is his teeth; it goes down and to the left."""
+    p = Pic(w, h); path = curve([(w - 5, 8), (w - 50, 22), (w - 110, 54), (w - 170, 92), (w - 215, 124)], False, 24); d = []; n = 17
+    for i in range(n):
+        u = (i + f / k) / n
+        if gone <= u <= on: x, y = path[min(len(path) - 1, int(u * len(path)))]; r = 3 + 27 * u ** .8 * (.8 + .4 * rnd(i, 4)); d += [(x + (rnd(i, 1) - .5) * r * .9, y + (rnd(i, 2) - .5) * r * .9, r), (x + 4, y + (rnd(i, 7) - .5) * r * 1.6, r * .62)]
+    nest(p, d, 0, ((1, FIRE[5]), (.86, FIRE[4]), (.7, FIRE[3]), (.52, FIRE[2]), (.36, FIRE[1]), (.2, FIRE[0]))); return p
+def blaze(w, h, k, seed=0, wide=4):
+    """A roof alight: `wide` tongues that never stand still, and come round without a seam."""
+    out = []
+    for f in range(k):
+        p = Pic(w, h); d = []
+        for c in range(wide):
+            x0 = w * (c + .7) / (wide + .4); tall = h * (.55 + .42 * rnd(c, seed)) * (.86 + .14 * math.sin(2 * math.pi * (f / k + rnd(c, 1, seed)))); r0 = w / wide * .62
+            for i in range(9): u = (i + (f / k) * 2 % 1) / 9; d.append((x0 + math.sin(u * 6 + 2 * math.pi * (f / k + c * .37)) * 3.4 * u, h - 2 - u * tall, r0 * (1 - u) ** .8 * (.86 + .28 * rnd(i, c, seed))))
+        nest(p, d, 1.2); p.px = {q: c for q, c in p.px.items() if 0 <= q[1] < h}; out.append(p)
+    return sheet(out)
 if __name__ == '__main__':
     p = dragon(float(sys.argv[2]) if len(sys.argv) > 2 else 0); im = Image.new('RGBA', (p.w, p.h), (205, 84, 44, 255)); im.alpha_composite(p.image()); im.resize((p.w * 3, p.h * 3), 0).save(sys.argv[1])

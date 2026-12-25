@@ -195,7 +195,7 @@
       },
       {
         "kind": "shake",
-        "strength": 8,
+        "strength": 3,
         "seconds": 1.5
       },
       {

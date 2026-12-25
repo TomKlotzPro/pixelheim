@@ -32,6 +32,7 @@ func test_a_sheet_plays_as_opening_json_says() -> void:
 	assert_eq(at.call({"frames": 3, "fps": 2.0, "on": 1.0}, [0.9, 1.0, 1.6, 9.0]), [-1, 0, 1, 2], "once, and its last frame stays")
 	assert_eq(at.call({"frames": 3, "fps": 2.0, "on": 1.0, "gone": true}, [2.1, 9.0]), [2, -1], "or goes")
 	assert_eq(at.call({"frames": 3, "fps": 2.0, "on": 1.0, "loop": true}, [0.9, 2.6]), [-1, 0], "or goes round from then on")
+	assert_eq(at.call({"frames": 2, "fps": 1.0, "on": 1.0, "hold": true}, [0.5, 1.5, 2.5]), [0, 0, 1], "or waits on its first")
 	assert_eq(at.call({"frames": 2, "fps": 1.0, "until": 3.0}, [2.9, 3.0]), [0, -1])
 	assert_eq(at.call({"frames": 3, "beat": [1.0, 0.5, 2.0], "on": 0.0}, [0.9, 1.2, 1.6, 9.0]), [0, 1, 2, 2], "each frame its own time")
 	assert_eq(at.call({"frames": 2, "beat": [1.0, 0.5]}, [0.9, 1.2, 1.6]), [0, 1, 0])

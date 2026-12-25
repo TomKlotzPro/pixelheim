@@ -105,12 +105,12 @@ func test_it_is_told_in_paintings_under_a_camera_that_moves() -> void:
 	assert_eq(shown.map(func(one: Array) -> String: return one[0]).reduce(func(names: Array, name: String) -> Array: return names if name in names else names + [name], []).size(), StoryPicture.doc().size(), "every one painted is shown")
 	for one: Array in shown:
 		var spec: Dictionary = StoryPicture.doc()[one[0]]
-		# A slow glide, over while the painting is up.
+		# A slow glide, or a blow's jolt: a few pixels in the fifth of a second.
 		var camera: Array = spec["camera"]
 		for index in range(1, camera.size()):
 			var seconds := float(camera[index][2]) - float(camera[index - 1][2])
 			var far := Vector2(camera[index][0], camera[index][1]).distance_to(Vector2(camera[index - 1][0], camera[index - 1][1]))
-			assert_true(far == 0.0 or far / seconds < 20.0, "%s: a glide at %.1f art pixels a second" % [one[0], far / maxf(seconds, 0.001)])
+			assert_true(far < 20.0 * seconds or far < 8.0 and seconds < 0.2, "%s: %.1f art pixels in %.2f s" % [one[0], far, seconds])
 		# Nothing is painted that is never seen.
 		for sheet: Dictionary in spec["sheets"]:
 			assert_lt(float(sheet.get("on", 0.0)), float(one[2]), "%s of %s comes while it is up" % [sheet["file"], one[0]])

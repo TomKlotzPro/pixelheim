@@ -88,8 +88,7 @@ def paint():
     for i in range(170): x, y = rnd(i, 1, 9) * W, rnd(i, 2, 9) ** 1.2 * 170; a.put({(int(x), int(y))}, ('364c7e', '5d7bb0', 'a9c3e2')[int(rnd(i, 3, 9) ** 2 * 3)])
     for x, y in ((62, 40), (150, 22), (228, 62), (428, 30), (120, 92)): a.put(near({(x, y)}), '4d6799'); a.put({(x, y)}, 'eef5fb')
     p.layer(a, 0)
-    b = Layer(); top = [(-5, 146, 1), (14, 133, 1), (24, 138, 1), (44, 120, 1), (58, 134, 1), (70, 129, 1), (92, 143, 1), (108, 137, 1), (128, 150, 1), (440, 150, 1), (456, 116, 1), (468, 126, 1), (485, 108, 1)]; m = under(top, foot=220); hs = heights(top)
-    b.tone(m, FAR, lambda x, y: 2.2 + (1.4 if hs.get(x + 2, 140) > hs.get(x - 2, 140) else -1) + (noise(x / 5 + y / 12, y / 9, 4) - .5) * 2 + (y - 130) / 30); b.runs(m, 2); b.tidy(m); p.layer(b, .2)
+    b = Layer(); peaks(b, [(8, 128, .9, .1), (118, 134, 1.1, .1), (44, 112, .85, .15), (76, 126, .9, .2), (468, 98, .8, .1), (452, 120, .9, .15), (22, 136, 1, .1)], 220, FAR, 3); p.layer(b, .2)
     c = Layer(); M = Mount(); seen = M.seen; m = {q for q in seen if q[1] < H}
     c.tone(m, SNOW, lambda x, y: 1.5 + (1 - M.lum[x, y]) * 5.2 + max(0, 60 - seen[x, y][1]) / 40, .5, (8, 3), 7); c.runs(m, 3); c.tidy(m)
     e = edge(m, 0, -1) | edge(m, -1, 0); c.put({q for q in e if q[0] < 330 and q[1] < 150}, SNOW[0])

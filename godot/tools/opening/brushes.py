@@ -90,6 +90,32 @@ def ball(cx, cy, rx, ry, light):
         return a * light[0] + b * light[1] + math.sqrt(1 - q) * light[2]
     return f
 
+def peaks(l, tops, foot, cols, seed=0):
+    """A far range: `tops` are (x, y, how wide it falls, which way its ridge leans); the later ones stand in front. The moon is on their left. Its silhouette comes back."""
+    out = set()
+    for n, (px, py, k, lean) in enumerate(tops):
+        m = {(x, y) for y in range(py, foot) for x in range(math.floor(px - (y - py) * k - 1 - 3 * noise(y / 5, n, seed + 1)), math.ceil(px + (y - py) * k * 1.1 + 1 + 3 * noise(y / 6, n + 40, seed + 1)))}
+        def f(x, y):
+            d = y - py; r = px + d * lean + (noise(y / 6, n, seed) - .5) * min(14, d * .5); s = (x - r) / (d * k + 4)
+            if s < 0: gully = noise(x / 5 + d / 9, y / 15, seed + 2) > .62 and s > -.8; return .9 + d / 30 + (1.6 if gully else 0) - (.8 if s > -.14 else 0)
+            return 3.0 + d / 40 - (1.1 if noise(x / 5 - d / 9, y / 13, seed + 3) > .70 else 0)
+        l.put(near(m) - out, cols[-1], out); l.tone(m, cols, f); l.runs(m, 2); l.tidy(m); out |= m
+    return out
+
+def bank(l, y0, foot, cols, seed=0, size=11, x0=0, x1=W):
+    """A bank of cloud seen from above, the moon on its heads: rounds of every size on one line."""
+    puffs = []; x = x0 - size
+    while x < x1 + size: r = size * (.45 + 1.0 * rnd(int(x), seed, 3)); puffs.append((x, y0 + r * .35 - size * .5 * rnd(int(x), seed, 4), r)); x += r * (.7 + .5 * rnd(int(x), seed, 5))
+    top = {}
+    for x in range(x0, x1):
+        for cx, cy, r in puffs:
+            if abs(x + .5 - cx) < r: y = cy - math.sqrt(r * r - (x + .5 - cx) ** 2) * .8; top[x] = min(top.get(x, foot), y)
+    m = {(x, y) for x, t in top.items() for y in range(math.floor(t), foot)}
+    def f(x, y):
+        q = min(((math.hypot(x + .5 - cx, (y + .5 - cy) / .8) / r, cx, cy, r) for cx, cy, r in puffs if abs(x - cx) < r * 1.2), default=(2, x, y0, size)); d, cx, cy, r = q
+        return (y - top[x]) / size * 1.7 + (1.3 if y - top[x] > 1 else 0) + max(0, (x - cx) / r) * .9 + (.7 if d > .9 and y > cy - r * .3 else 0)
+    l.tone(m, cols, f, .5, (9, 3), seed); l.runs(m, 3); l.tidy(m); return m
+
 # ---------------------------------------------------------------- a sheet of paper
 class Layer:
     def __init__(s, w=W, h=H, at=(0, 0)): s.w, s.h, s.at, s.px = w, h, at, {}

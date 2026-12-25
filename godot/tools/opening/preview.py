@@ -9,6 +9,12 @@ def camera(keys, t):
     for (x0, y0, a), (x1, y1, b) in zip(keys, keys[1:]):
         if t <= b: u = (t - a) / (b - a); u = u * u * (3 - 2 * u); return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
     return keys[-1][:2]
+def along(keys, t):
+    """A sheet's corner on its path: straight from point to point."""
+    if t <= keys[0][2]: return keys[0][:2]
+    for (x0, y0, a), (x1, y1, b) in zip(keys, keys[1:]):
+        if t <= b: u = (t - a) / (b - a); return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+    return keys[-1][:2]
 def frame(s, t):
     """Which frame of a sheet shows at `t`, or None. fps alone: it goes round. "on": it starts there, once, and its last frame stays ("gone": then nothing). "hold": its first frame is there before that. "until": it is not there from then on. "beat": seconds a frame, one by one (without "on" it goes round)."""
     if t >= s.get('until', 1e9): return None
@@ -33,7 +39,7 @@ def picture(n, t, canvas=False):
             if s.get('over', len(j['layers']) - 1) != i: continue
             f = frame(s, t)
             if f is None: continue
-            sh = Image.open(d + s['file']).convert('RGBA'); w = sh.width // s['frames']; ox, oy = off(s['depth']); lay(sh.crop((w * f, 0, w * f + w, sh.height)), s['at'][0] + ox, s['at'][1] + oy)
+            sh = Image.open(d + s['file']).convert('RGBA'); w = sh.width // s['frames']; ox, oy = off(s['depth']); x, y = along(s['path'], t) if 'path' in s else s['at']; lay(sh.crop((w * f, 0, w * f + w, sh.height)), round(x) + ox, round(y) + oy)
         if j.get('snow') and i == j['snow'].get('over', len(j['layers']) - 1): snow(im, j['snow'], t)
     return im.convert('RGB')
 def snow(im, s, t):

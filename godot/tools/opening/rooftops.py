@@ -25,15 +25,18 @@ def at(line, y):
     for (a, b), (c, d) in zip(line, line[1:]):
         if b <= y <= d: return a + (c - a) * (y - b) / max(1, d - b)
     return line[-1][0] if y > line[-1][1] else None
+def jag(y, i, step):
+    """Noise with corners: rock breaks, it does not melt."""
+    a = y / step; j = math.floor(a); u = a - j; return rnd(j, i, 21) * (1 - u) + rnd(j + 1, i, 21) * u - .5
 def mount(p, cx, cy, k, C, line=128, light=-1, foot=200, last=62, deep=1.0):
     """Its crater at (cx, cy), `k` times the title's. Snow above `line`; every spur has a side to the light (`light` -1: left) and a side away from it, a gully between two; below `last` the day has gone from it."""
     T = lambda q: (cx + (q[0] - 424) * k, cy + (q[1] - 66) * k); top = [T(q) for q in TOP]; m = {q for q in poly(*top, (top[-1][0], foot), (top[0][0], foot)) if 0 <= q[0] < W and 0 <= q[1] < H}
     m |= {(x, y - 1) for x, y in m if (x, y - 1) not in m and noise(x / 3, 0, 31) > .6}; spurs = [[T(q) for q in l] for l in SPURS]; rows = {}
     for x, y in m: rows.setdefault(y, []).append(x)
     for y, xs in rows.items():
-        s = sorted((v + ((noise(i * 9, y / 13, 5) - .5) * 9 + (noise(i * 5, y / 4, 7) - .5) * 3.4) * min(1, (y - cy + 6) / 30), 1.0) for i, v in enumerate(at(l, y) for l in spurs) if v is not None); more = []
+        s = sorted((v + (jag(y + i * 5, i, 15) * 10 + jag(y, i + 40, 5) * 3) * min(1, (y - cy + 6) / 30), 1.0) for i, v in enumerate(at(l, y) for l in spurs) if v is not None); more = []
         for (a, _), (b, _) in zip(s, s[1:]):  # a wide gap has a smaller spur of its own
-            if b - a > 20: more.append((a + (b - a) * (.42 + .2 * noise(a / 40, 1, 2)) + (noise(a / 30, y / 7, 6) - .5) * 5, min(1, (b - a - 20) / 16)))
+            if b - a > 20: more.append((a + (b - a) * (.42 + .2 * noise(a / 40, 1, 2)) + jag(y, int(len(more)) + 80, 9) * 6, min(1, (b - a - 20) / 16)))
         s = sorted(s + more); up = (y - cy) / k  # how far down from the crater, in the title's pixels
         for x in xs:
             a = max((v for v in s if v[0] <= x), default=None); b = min((v for v in s if v[0] > x), default=None); wob = noise(x / 2.6, y / 7, 8) - .5; big = noise(x / 14, y / 9, 18) - .5
@@ -43,7 +46,7 @@ def mount(p, cx, cy, k, C, line=128, light=-1, foot=200, last=62, deep=1.0):
                 u = (x - a[0]) / max(1, b[0] - a[0]) + wob * .16; h = .5 + (x - cx) * .0012 * -light
                 if u < h: lit, t, r = light > 0, u / h, a[1]  # the right side of the spur on the left: from its crest down into the gully
                 else: lit, t, r = light < 0, (1 - u) / (1 - h), b[1]
-            day = max(0, 1 - max(0, up) / last); crest = t < .26 and r > .5; f = (1.7 - 1.7 * day - (.7 if crest else 0) + t * .8 if lit else 4.5 - .5 * t + .5 * day) + big * 1.1 + wob * .5
+            day = max(0, 1 - max(0, up) / last); crest = t < .26 and r > .5; f = (1.7 - 1.7 * day - (.7 if crest else 0) + t * .8 if lit else 4.5 - .5 * t + .5 * day) + big * .7 + wob * .3
             if r < 1: f = f * r + 3 * (1 - r) if r < .5 else f
             haze = min(.86, max(0, up - 40) / 62); f = f * (1 - haze * deep) + 2.6 * haze * deep
             sl = (line - 66) + (noise(x / 9, 3, 12) - .5) * 14 + (t - .5) * 20 + (4 if lit else -6) + wob * 6
@@ -63,7 +66,7 @@ def tiles(p, m, o, u, v, cw, ch, ramp, base, seed=0, vary=1.3, grade=lambda s, t
         p.put({(x, y)}, ramp[max(1, min(len(ramp) - 1, math.floor(f)))])
 def gable(p, C, ax, ay, hw, rh, foot, dx, dy, roof='roof', base=2.2, wall=2.4, cw=6, ch=4, seed=0, over=3, timber=True, line=INK, lit=-1):
     """A house: its gable to us, the point of it at (ax, ay); its roof goes back by (dx, dy)."""
-    s = 1 if dx > 0 else -1; k = rh / hw; ex = hw + over; ey = rh + over * k
+    s = 1 if dx > 0 else -1; k = rh / hw; ex = hw + over; ey = rh + over * k; wall, base = (wall + 1, base + .6) if C is FIRE else (wall, base)
     side = p.part(poly((ax + s * hw, ay + rh), (ax + s * hw + dx, ay + rh + dy), (ax + s * hw + dx, foot), (ax + s * hw, foot)), C['wall'][min(6, int(wall) + 2)], line)
     r = poly((ax, ay), (ax + dx, ay + dy), (ax + s * ex + dx, ay + ey + dy), (ax + s * ex, ay + ey)); p.part(r, C[roof][3], line); n = math.hypot(dx, dy); l = math.hypot(ex, ey)
     tiles(p, r, (ax, ay), (dx / n, dy / n), (s * ex / l, ey / l), cw, ch, C[roof], base, seed, grade=lambda a, b: b / l * 1.1 + a / n * .5)
@@ -199,7 +202,7 @@ def houses(C, fire=False):
 def ridge(C, fire=False):
     """The roof next to ours: the cat's."""
     p = Pic(); m = poly((116, 158), (330, 158), (358, 270), (84, 270)); p.part(m, C['roof'][3])
-    dark = (lambda s, t: t * .02 + max(0, s - 90) * .004) if not fire else (lambda s, t: t * .024 + abs(s - 110) * .003); tiles(p, m, (116, 158), (1, 0), (0, 1), 11, 8, C['roof'], 2.5, 12, 1.5, dark)
+    dark = (lambda s, t: t * .02 + max(0, s - 90) * .004) if not fire else (lambda s, t: 1 + t * .024 - 2.1 * math.exp(-((s - 100) / 70) ** 2 - (t / 26) ** 2)); tiles(p, m, (116, 158), (1, 0), (0, 1), 11, 8, C['roof'], 2.5, 12, 1.5, dark)
     for x, y in ((300, 214), (172, 238), (246, 206)):  # a tile gone, and what grows there
         q = p.part(box(x, y, 9, 6), C['roof'][6]); p.put({(a, b) for a in range(x - 3, x + 12) for b in range(y + 3, y + 8) if rnd(a, b, 3) > .5 + abs(a - x - 4) * .05}, C['leaf'][3]); p.put({(a, y + 3) for a in range(x, x + 9) if rnd(a, 1, 3) > .5}, C['leaf'][1])
     for i in range(20): b = p.part(fill([(114 + i * 10.8, 160.4), (115 + i * 10.8, 155), (120 + i * 10.8, 153.4), (124.4 + i * 10.8, 155), (125.4 + i * 10.8, 160.4)]), C['roof'][2]); p.put(edge(b, 0, -1), C['roof'][0]); p.put({q for q in b if q[1] > 158}, C['roof'][4])
@@ -287,9 +290,37 @@ def one():
     add('cat', sheet([cat(i / 8) for i in range(8)] + [cat(0, -1)]), 9, (212, 124), 4, beat=[.5, .16, .2, .16, .3, .16, .2, .16, .9])
     leave(1, list(zip(L, DEPTH)), {'camera': [[14, 30, 0], [16, 28, 1.2], [30, 0, 6.9]], 'sheets': S, 'lights': []})
 DEPTH = (.04, .12, .36, .62, 1)
+def burst(base, C):
+    """The same shutters, from the inside, all at once; and she is the only one who does not look surprised."""
+    from cast import old
+    x, y, w, h = MAIN; out = []; X, Y, A, B = x - 34, y - 26, w + 68, h + 52
+    for k in (-1, -.3, .5, 1, .8, 1):
+        p = copy(base); pn = box(x, y, w, h); open_ = k > 0
+        if open_: spill(p, x + w / 2, y + h / 2, 30, 'ff9c50', pn)
+        for a, b in pn: d = math.hypot((a - x - 19) / 24, (b - y - 5) / 26); p.px[a, b] = GLOW[min(5, 1 + math.floor(d * 4.4))]
+        o = Pic(); old(o, x + 3, y + 9 + (0 if k == 1 else 1), True); p.put({q for q in near(set(o.px)) if q in pn}, '5a2030'); p.px.update({q: c for q, c in o.px.items() if q in pn})
+        p.put(box(x - 1, y - 1, w + 2, 1) | box(x - 1, y, 1, h) | box(x + w, y, 1, h), GLOW[4]); shutters(p, C, k); out.append(only(base, p, X, Y, A, B))
+    return sheet(out), (X, Y)
+def ring(C, k=8, x=150, y=60):
+    """The belfry, and the bell going from side to side."""
+    out = []
+    for f in range(k): p = Pic(24, 20); ar = shift(oval(x, y + 47, 9, 5) | box(x - 9, y + 47, 18, 9), 12 - x, -y - 40); p.put(ar, C['pane'][3]); p.put({q for q in ar if q[0] > 17}, C['iron'][3]); bell(p, C, 12, 3, 40 * math.sin(2 * math.pi * f / k), ar); out.append(p)
+    return sheet(out)
 def seven():
-    from wings import dragon
-    C = FIRE; k = 8; save(sheet([dragon(i / k) for i in range(k)]), HERE + '/7/dragon.png')
-    leave(7, [(sky(C, True), .04), (far_mount(C, True), .12), (town(C, True), .36), (houses(C, True), .62), (ridge(C, True), 1)], {'camera': [[24, 6, 0], [22, 14, 6.65]], 'sheets': [{'file': 'dragon.png', 'frames': k, 'fps': 4, 'at': [0, 10], 'depth': .2, 'over': 1}], 'lights': []})
+    from wings import dragon, breath, blaze
+    from cast import fury
+    C = FIRE; L = [sky(C, True), far_mount(C, True), town(C, True), houses(C, True), ridge(C, True)]; out = HERE + '/7/'; S = []
+    for w in SMALL + [(446, 160, 12, 16)]: spill(L[3], w[0] + w[2] / 2, w[1] + w[3] / 2, 15, 'ff9c50', box(*w)); pane(L[3], *w, 1)
+    spill(L[4], DORMER[0] + 7, DORMER[1] + 7, 24, 'ff9c50', box(*DORMER)); pane(L[4], *DORMER, 1)
+    def add(name, sh, frames, at, over, **k): save(sh, out + name + '.png'); S.append({'file': name + '.png', 'frames': frames, 'at': list(at), 'depth': k.pop('depth', DEPTH[over]), 'over': over, **k})
+    soot = 'e0562c a8382e 6c2430 451a30 30142c 24102a 1d0f24'.split()
+    add('smoke_a', smoke(90, 150, 8, soot, 3, 40, 17, 9), 8, (20, 6), 1, fps=5); add('smoke_b', smoke(80, 130, 8, soot, 6, 30, 14, 9), 8, (404, 6), 1, fps=5)
+    k = 8; add('dragon', sheet([dragon(i / k) for i in range(k)]), k, (0, 10), 1, depth=.2, fps=4)
+    fr = [breath(i, 4, .12 + i * .16) for i in range(5)] + [breath(i % 4, 4) for i in range(5, 13)] + [breath(i % 4, 4, 1, (i - 12) * .24) for i in range(13, 17)]
+    add('breath', sheet(fr), len(fr), (2, 114), 1, depth=.2, on=2.2, fps=9, gone=True, shine=True)
+    add('fire_a', blaze(56, 60, 8, 1, 4), 8, (196, 108), 1, depth=.3, fps=9, shine=True); add('fire_b', blaze(48, 50, 8, 5, 4), 8, (298, 116), 1, depth=.3, fps=9, shine=True); add('fire_c', blaze(62, 74, 8, 8, 4), 8, (92, 84), 2, on=3.2, loop=True, fps=9, shine=True)
+    add('bell', ring(C), 8, (138, 100), 2, fps=9); sh, a = burst(L[3], C); add('burst', sh, 6, a, 3, on=1.0, beat=[.1, .07, .07, .1, .1, 9])
+    add('cat', sheet([fury(i / 4) for i in range(4)]), 4, (212, 119), 4, fps=9)
+    leave(7, list(zip(L, DEPTH)), {'camera': [[24, 4, 0], [23, 8, .95], [25, 9, 1.05], [21, 8, 1.15], [23, 9, 1.3], [23, 11, 2.2], [26, 12, 2.3], [20, 10, 2.42], [25, 12, 2.54], [22, 11, 2.7], [22, 14, 6.65]], 'sheets': S, 'lights': [], 'embers': {'over': 4, 'flakes': 80, 'wind': -18, 'rise': 30, 'color': 'ffb850'}})
 if __name__ == '__main__':
     for n in sys.argv[1:] or ('1', '7'): {'1': one, '7': seven}[n]()

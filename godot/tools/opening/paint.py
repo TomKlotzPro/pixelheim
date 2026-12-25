@@ -131,7 +131,7 @@ class Pic:
         im = Image.new('RGBA', (s.w, s.h)); d = im.load(); seen = {}
         for q, c in s.px.items():
             if c not in seen: seen[c] = rgb(c) + (255,)
-            d[q] = seen[c]
+            if 0 <= q[0] < s.w and 0 <= q[1] < s.h: d[q] = seen[c]
         return im
 def sheet(frames):
     """Frames side by side."""
