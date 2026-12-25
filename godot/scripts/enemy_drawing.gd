@@ -130,7 +130,7 @@ func lay_shadow(size: int) -> float:
 func measure_head(size: int) -> float:
 	var frames: SpriteFrames = foe.sprite.sprite_frames
 	if foe.grown != null and foe.grown.shining != null:
-		_shine(foe.grown.shining)
+		shine = shine_on(foe.sprite, foe.grown.shining)
 	var worn := _wear_crown()
 	crown = crown_of(frames, foe.rest_at, size, worn)
 	bar_at = over_head(frames, foe.rest_at, size, worn)
@@ -143,21 +143,20 @@ func measure_head(size: int) -> float:
 
 
 ## What shines of a grown one (GrownArt.shining): its eyes, its hot seams at
-## their own brightness over its body, whatever the hour, frame by frame with
-## it.
-func _shine(frames: SpriteFrames) -> void:
-	shine = AnimatedSprite2D.new()
-	shine.sprite_frames = frames
-	Lights.unshade(shine)
-	foe.sprite.add_child(shine)
-	foe.sprite.frame_changed.connect(_shine_along)
-	foe.sprite.animation_changed.connect(_shine_along)
-	_shine_along()
-
-
-func _shine_along() -> void:
-	shine.animation = foe.sprite.animation
-	shine.frame = foe.sprite.frame
+## their own brightness over its body `sprite`, whatever the hour, frame by
+## frame with it.
+static func shine_on(sprite: AnimatedSprite2D, frames: SpriteFrames) -> AnimatedSprite2D:
+	var shining := AnimatedSprite2D.new()
+	shining.sprite_frames = frames
+	Lights.unshade(shining)
+	sprite.add_child(shining)
+	var along := func() -> void:
+		shining.animation = sprite.animation
+		shining.frame = sprite.frame
+	sprite.frame_changed.connect(along)
+	sprite.animation_changed.connect(along)
+	along.call()
+	return shining
 
 
 ## Its health bar, a named one's name and its level tag, over its head.
@@ -815,17 +814,13 @@ func sleep(on: bool) -> void:
 
 
 ## A named foe asleep for good in its room (the Hollow King on his gold,
-## Rimefang round its candle), drawn as enemy.gd draws it, at a sleeper's
-## breath, its feet where it is put.
+## Rimefang round its candle), drawn as enemy.gd draws it but for its eyes,
+## shut (GrownArt.asleep), at a sleeper's breath, its feet where it is put.
 static func sleeper(named_id: String, faces: String) -> AnimatedSprite2D:
 	var fighter := Hunts.fighter(named_id)
-	var art := PunyArt.monster(fighter["id"])
-	var own: Array = Hunts.named(named_id)["tint"]
 	var asleep := AnimatedSprite2D.new()
-	asleep.sprite_frames = PunyArt.frames(art)
-	asleep.self_modulate = (art.get("tint", Color.WHITE) as Color) * Color(own[0], own[1], own[2])
-	asleep.scale = Vector2.ONE * Enemy.drawn_size(fighter)
-	asleep.offset = Vector2(0, PunyArt.lift(art))
+	asleep.sprite_frames = GrownArt.asleep(fighter, faces).frames
+	asleep.offset = Vector2(0, PunyArt.lift(PunyArt.monster(fighter["id"])) * Enemy.drawn_size(fighter))
 	asleep.speed_scale = Enemy.SLEEP_BREATH
 	asleep.play(PunyArt.pick(asleep.sprite_frames, "idle", faces))
 	return asleep

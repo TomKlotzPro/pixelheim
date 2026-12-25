@@ -93,3 +93,69 @@ func test_a_foe_wears_its_drawing_at_the_worlds_size() -> void:
 	assert_eq(foe.sprite.self_modulate, Color.WHITE, "in its own colours, untinted")
 	foe.play("walk")
 	assert_eq(foe.drawing.shine.animation, foe.sprite.animation, "what shines of it moves with it")
+
+
+## The story's scenes stand Fafnyr at the fight's size and at a smaller one
+## (Cutscene): the same drawing, never his kind's sheet scaled up.
+func test_the_storys_dragon_wears_the_fights_drawing() -> void:
+	var sheet := String(PunyArt.monster("dragon")["sheet"])
+	var sizes := {}
+	for scene_id: String in Cutscene.scenes():
+		for step: Dictionary in Cutscene.scenes()[scene_id]:
+			if step.get("sheet", "") != sheet or int(step.get("scale", 1)) < 2:
+				continue
+			sizes[int(step["scale"])] = true
+			assert_eq(Cutscene._drawn_anew(step).frames.get_meta(&"grown"), int(step["scale"]), "%s: at the size it stands him" % scene_id)
+	assert_true(sizes.has(2) and sizes.has(3), "both sizes are in the story")
+	assert_same(Cutscene._drawn_anew({"sheet": sheet, "scale": 3}), GrownArt.of(Bells.fafnyr()), "the Night of Bells' own")
+	assert_null(Cutscene._drawn_anew({"sheet": sheet, "scale": 1}), "small over the stars: his kind's")
+
+
+## Drawn while the scene is dark, a frame's worth at a time, and slower over
+## one already seen: no frame of it waits for the whole dragon.
+func test_a_scene_draws_its_dragon_in_the_dark() -> void:
+	var scene: Cutscene = autofree(Cutscene.new())
+	scene.black = autofree(ColorRect.new())
+	var drawing := GrownArt.new(PunyArt.frames(PunyArt.monster("dragon")), 2, GrownLooks.of("fafnyr", 2))
+	scene._drawings.append(drawing)
+	var steps := drawing.left()
+	scene.black.color = Color.TRANSPARENT
+	scene._draw_on()
+	assert_eq(drawing.left(), steps - 1, "seen: half a frame of him")
+	scene.black.color = Color.BLACK
+	scene._draw_on()
+	assert_lt(drawing.left(), steps - 1, "dark: as many as fit")
+	for frame in steps:
+		scene._draw_on()
+	assert_true(drawing.whole(), "and he is whole")
+
+
+func test_a_sleeper_wears_it_with_its_eyes_shut() -> void:
+	for who: Array in [["rimefang", "left"], ["hollow_king", "down"]]:
+		var fighter := Hunts.fighter(who[0])
+		var asleep := EnemyDrawing.sleeper(who[0], who[1])
+		add_child_autofree(asleep)
+		var grown := GrownArt.asleep(fighter, who[1])
+		assert_same(asleep.sprite_frames, grown.frames, "%s: drawn anew" % who[0])
+		assert_eq(asleep.scale, Vector2.ONE, "%s: at the world's size" % who[0])
+		assert_true(grown.whole() and grown.shining == null, "%s: whole, and nothing of it shines" % who[0])
+		# What glows of it awake: its shining ramps' tones no other has.
+		var look := GrownLooks.of(who[0])
+		var glow := {}
+		for shines: bool in [true, false]:
+			for letter: String in look["ramps"]:
+				if String(look["shines"]).contains(letter) != shines:
+					continue
+				for tone in String(look["ramps"][letter]).split(" "):
+					if shines:
+						glow[Color(tone).to_html()] = true
+					else:
+						glow.erase(Color(tone).to_html())
+		assert_gt(glow.size(), 0, "%s: its eyes have a colour of their own" % who[0])
+		var lit := 0
+		for frame in grown.frames.get_frame_count("idle_" + String(who[1])):
+			var image := _drawn(grown, "idle_" + String(who[1]), frame)
+			for y in image.get_height():
+				for x in image.get_width():
+					lit += int(image.get_pixel(x, y).a > 0.0 and glow.has(image.get_pixel(x, y).to_html()))
+		assert_eq(lit, 0, "%s: its eyes are shut in every breath" % who[0])
