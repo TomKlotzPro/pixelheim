@@ -397,9 +397,11 @@ func test_a_hemmed_in_step_strikes_from_where_the_hero_stands() -> void:
 	hero.cast(0)
 	assert_eq(hero.refused, "No foe in reach for Shadowstep.", "three cells off, out of a blade's reach")
 	assert_eq(GameState.hero.mp, mp, "and it costs nothing")
+	assert_eq(hero.world.hud.learnt, [] as Array[String], "nor teaches its key")
 	var at := MapView.center(Vector2i(5, 5))
 	hero.global_position = at
 	hero.cast(0)
+	assert_eq(hero.world.hud.learnt, ["skill:rogue_shadowstep"] as Array[String], "used: « press 1 to use it » is learnt")
 	assert_false(hero.stepping, "no step")
 	assert_eq(hero.global_position, at, "the hero stays put")
 	assert_eq(foe.hits, 1, "the foe beside them is struck")

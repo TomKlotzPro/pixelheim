@@ -1442,7 +1442,7 @@
     "jobXp": 5,
     "daily": {
       "forest_herb": 3,
-      "marsh_reed": 3,
+      "marsh_reed": 4,
       "deep_root": 2,
       "ember_shard": 2,
       "grave_moss": 2,
@@ -5899,6 +5899,10 @@
       },
       "act": {
         "roar": "The Seam Warden strikes the pillars - the roof is coming down!",
+        "cart": {
+          "crush": 0.1,
+          "open": 2.8
+        },
         "move": {
           "move": "rain",
           "every": 6.5,
@@ -5991,21 +5995,23 @@
       },
       "act": {
         "roar": "The Hollow Captain raises Oskar's shield - \"Hold the line!\"",
+        "keepsGuard": 0.5,
         "move": {
-          "move": "lunge",
-          "every": 6.0,
-          "spent": 1.0,
+          "move": "howl",
+          "every": 9.0,
           "tell": 0.6,
           "range": [
-            1.5,
-            4.5
+            0,
+            8.0
           ],
-          "length": 6.0,
-          "width": 1.6,
-          "power": 1.18,
+          "monsterId": "skeleton",
+          "says": "%s calls his watch - and two of them are still up!",
+          "count": 2,
+          "max": 2,
           "sound": "knight_attack"
         }
       },
+      "salutes": 3.0,
       "where": "the Captain's Hall, three floors down the Greyhold Cellars",
       "notice": "",
       "seen": "The Hollow Captain rises from his chair. \"None pass. Not till Oskar comes home.\"",
@@ -6032,7 +6038,7 @@
       "postedAfter": 0,
       "board": false,
       "level": 13,
-      "maxHp": 620,
+      "maxHp": 690,
       "attack": 38,
       "defense": 11,
       "xp": 220,
@@ -6090,23 +6096,34 @@
       "act": {
         "roar": "Rimefang rears up - the glass hall frosts over!",
         "move": {
-          "move": "cleave",
-          "every": 7.5,
+          "move": "charge",
+          "every": 6.5,
           "spent": 1.0,
-          "tell": 0.9,
+          "tell": 1.0,
           "range": [
             0,
-            6.0
+            8.0
           ],
-          "length": 7.0,
-          "width": 2.2,
+          "length": 14.0,
+          "width": 2.0,
+          "speed": 380,
           "power": 1.11,
           "sound": "cast_ice"
         }
       },
       "where": "the Glass Hall, three floors down the Ice Cave",
       "notice": "",
-      "seen": "Rimefang uncoils from a brass lantern, the only warm thing down here, and the air turns to needles. It was never guarding it. It was only ever cold."
+      "seen": "Rimefang uncoils from a brass lantern, the only warm thing down here, and the air turns to needles. It was never guarding it. It was only ever cold.",
+      "yieldsAt": 0.1,
+      "yields": {
+        "lines": [
+          "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)",
+          "(The lantern has to go home. So you light your sealing candle from it, all two inches of it, and set that down instead.)"
+        ],
+        "card": "Warm at last",
+        "line": "Rimefang sleeps round your candle, breathing very carefully.",
+        "sleeps": true
+      }
     },
     "grimshade": {
       "name": "Grimshade",

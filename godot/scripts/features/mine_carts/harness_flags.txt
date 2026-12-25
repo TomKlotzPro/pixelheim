@@ -1,3 +1,4 @@
 # The mine's carts' harness flag: `flag | takes | does`, as the core's
 # (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
 --carts | <n> | every cart on the mine's rails sent on its way that many times, each run seen out, before the walk | carts | 132
+carting |  | with fight and --roll: the hero uses the cart of a boss's hall as one who understood the mine does, to it, off its rail, and sent once the foe stands on its way

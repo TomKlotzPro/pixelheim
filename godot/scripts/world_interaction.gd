@@ -260,8 +260,9 @@ func takes(cell: Vector2i) -> StringName:
 		return &"inn_bed"
 	if _station_at(cell) != "":
 		return &"station"
-	# The stairs down to the cellar (PIX-256) ask whether to go.
-	if Ways.goes_down(map, cell):
+	# The stairs down to the cellar (PIX-256) ask whether to go, as a boss's
+	# way out does.
+	if Ways.asks(map, cell):
 		return &"down"
 	if map.id == "town" and cell == Town.project_board():
 		return &"project_board"
@@ -712,7 +713,14 @@ func talk(npc: Dictionary) -> void:
 		_once_heard(func() -> void: world.add_child(preload("res://scripts/town_hall_screen.gd").new()))
 	# The giver asks it themselves before it's taken (PIX-202).
 	var offer := GameState.questing.quest_on_offer(npc["id"])
-	if not offer.is_empty() and String(offer.get("accepted", "")) != "":
+	if offer.has("ask"):
+		# One of the first errands, written as a whole word of two pages:
+		# after their small talk it came fourth, and a newcomer had six such
+		# talks before a first thing to do. The rest waits for the next word.
+		npc = npc.duplicate()
+		npc["lines"] = offer["ask"]
+		word = {}
+	elif not offer.is_empty() and String(offer.get("accepted", "")) != "":
 		npc = npc.duplicate()
 		npc["lines"] = npc["lines"] + [offer["accepted"]]
 	# One handed their quest says their thanks, and only that (PIX-571: Sela

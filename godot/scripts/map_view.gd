@@ -615,6 +615,7 @@ func building(root: Node, slices: Slicer) -> void:
 	slices.add("signs", func() -> void:
 		props = _build_props(data)
 		under.add_child(props)
+		DungeonLayer.light_stairs(self)
 		# A dungeon's ways straight out, once its boss is down: lit (PIX-292).
 		for cell: Vector2i in Depths.exits(data):
 			light_way_out(cell))

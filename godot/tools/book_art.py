@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""The courier's field book: every layer the Skills and Stats pages are made
-of, drawn in code. Our own art, CC0 like the rest of the repo's code: ink and
+"""The courier's field book: every layer the Skills and Stats pages and a
+chapter's opening are made of (but its plates: tools/plates/), drawn in code. Our own art, CC0 like the rest of the repo's code: ink and
 wash on parchment, by the hand that drew the map.
 
 One pixel here is three on the canvas (SCALE), on a page of 427 by 240. Each
 layer is a PNG cropped to what is drawn on it; book.json says where it lies:
 "places" the top left corner of what has one place, "stamps" the pixel of what
 is stamped on a mark that stands on the mark, "strips" the size and number of
-the frames that lie side by side in one picture, "skills" and "stats" the
-pages' marks and the boxes their words are written in.
+the frames that lie side by side in one picture, "skills", "stats" and
+"chapter" the pages' marks and the boxes their words are written in.
 
 A class's tree is three pictures of one size: pencil.png the whole of it
 sketched, painted.png the whole of it finished, and owner.png, which says of
@@ -23,6 +23,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 
 from PIL import Image, ImageChops, ImageDraw
@@ -1507,23 +1508,45 @@ def ribbon() -> None:
     lay(img, "ribbon.png")
 
 
-def postmark() -> None:
-    """The post's mark, struck a little dry: a letter in a ring, and the
-    waves that cancel."""
-    x, y, m = 184, 32, blank()
+def struck(x: int, y: int, what: Image.Image, ink: Color, k: float = 0.66) -> Image.Image:
+    """A postmark, struck a little dry: `what` in a ring, and the waves that
+    cancel."""
+    m = blank()
     for r in (13.8, 14.6, 11.2):
         dots(m, ring(x, y, r), 255)
     for i in range(12):
         dots(m, [(round(x + 12.6 * math.cos(i * math.pi / 6)), round(y + 12.6 * math.sin(i * math.pi / 6)))], 255)
-    letter = blank()
-    stroke(letter, [(x - 7, y - 5), (x + 7, y - 5), (x + 7, y + 5), (x - 7, y + 5), (x - 7, y - 5), (x, y + 1), (x + 7, y - 5)], 255)
-    dots(letter, [(x - 6, y + 4), (x - 5, y + 3), (x - 4, y + 2), (x + 6, y + 4), (x + 5, y + 3), (x + 4, y + 2)], 255)
     for row in range(4):
         dots(m, [(px, round(y - 7 + row * 4.6 + 1.3 * math.sin(px / 2.6))) for px in range(x - 31, x - 15)], 255)
     img = sheet()
-    wash(img, AND(m, over(noise(2.2, 9), 58)), LAMP, 0.66)
-    wash(img, letter, LAMP, 0.66)
-    lay(img, "postmark.png")
+    wash(img, AND(m, over(noise(2.2, 9), 58)), ink, k)
+    wash(img, what, ink, k)
+    return img
+
+
+def postmark() -> None:
+    """The post's own mark: a letter."""
+    x, y, letter = 184, 32, blank()
+    stroke(letter, [(x - 7, y - 5), (x + 7, y - 5), (x + 7, y + 5), (x - 7, y + 5), (x - 7, y - 5), (x, y + 1), (x + 7, y - 5)], 255)
+    dots(letter, [(x - 6, y + 4), (x - 5, y + 3), (x - 4, y + 2), (x + 6, y + 4), (x + 5, y + 3), (x + 4, y + 2)], 255)
+    lay(struck(x, y, letter, LAMP), "postmark.png")
+
+
+def place_marks() -> None:
+    """The postmark of each place a chapter opens at: the emblem and the ink
+    the journal knows it by (scripts/postmark.gd, data/post.json's book)."""
+    def read(path: str) -> str:
+        with open(path, encoding="utf-8") as file:
+            return file.read()
+    emblems = {name: re.findall('"([.#]{11})"', rows) for name, rows in re.findall(r'"(\w+)": \[([^\]]+)\]', read("scripts/postmark.gd"))}
+    inks = {"lamp": LAMP, "fine": hx("1f5a9a"), "ink": INK, "faded": FADED}
+    pages = {page["place"]: page for page in json.loads(read("assets/data/post.json"))["book"]}
+    x, y = 184, 32
+    for place in sorted({chapter["place"] for chapter in json.loads(read("assets/data/progression.json"))["mainQuest"]["chapters"]}):
+        emblem = blank()
+        for row, line in enumerate(emblems[pages[place]["emblem"]]):
+            dots(emblem, [(x - 5 + column, y - 5 + row) for column, c in enumerate(line) if c == "#"], 255)
+        mark(struck(x, y, emblem, inks[pages[place]["ink"]], 0.88), "postmark_%s.png" % place, x, y)
 
 
 def dial() -> None:
@@ -1765,11 +1788,14 @@ def marks() -> dict:
             "points": {"acorns": [24, 189], "step": [10, 0], "most": 5, "words": [19, 197, 50, 8]},
             "card": {"box": [x0, y0, x1 - x0 + 1, y1 - y0 + 1], "picture": [x0 + 28, y0 + 29], "name": [x0 + 56, y0 + 6, 86, 12],
                      "kind": [x0 + 56, y0 + 17, 86, 7], "words": [x0 + 56, y0 + 25, 86, 31], "numbers": [x0 + 56, y0 + 48, 86, 8],
-                     "button": [x0 + 14, y0 + 60, 117, 16]},
+                     "button": [x0 + 14, y0 + 59, 117, 15]},
             "camp_card": {"picture": [x0 + 28, y0 + 26], "words": [x0 + 56, y0 + 19, 86, 25], "signature": [x0 + 12, y0 + 48, 130, 10]},
             "pin": [270, 135], "keys": [0, 224, 427, 11],
         },
         "stats": stats_marks(),
+        # The title and the courier's line under it are as tall as their
+        # words, the block of them about the plate's middle.
+        "chapter": {"plate": [20, 40], "words": [234, 46, 172, 124], "postmark": [388, 65]},
     }
 
 
@@ -1799,6 +1825,7 @@ def main() -> None:
     climb()
     beside()
     stats_page()
+    place_marks()
     book = {"scale": SCALE, "page": [WIDE, TALL], "places": PLACES, "stamps": STAMPS, "strips": STRIPS}
     book.update(marks())
     with open(os.path.join(OUT, "book.json"), "w", encoding="utf-8") as out:

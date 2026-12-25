@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "0.481.0",
+      "date": "2026-12-25",
+      "codename": "The Courier's Book",
+      "notes": [
+        "Skills and Stats are now pages of the courier's own book: a tree for each class that takes its colours as you learn, a picture for every skill, a mountain to climb, and your hero drawn large in whatever you wear",
+        "Each chapter of the story opens on a painted page: ten of them, from Maren's cold hearth to the lamp over the gate",
+        "Whoever talks to you has a face: seventy of them, drawn one by one",
+        "The great foes are drawn anew at their full size, and at half their health their own cave joins in: the tide comes up, the ice splits, an ore cart breaks loose, an old watch answers its bell. One of them only ever wanted a light",
+        "The first hour and the two sea and ice caves were played from end to end, and what got in the way is gone: Sela's slimes come first, no errand waits on a reed you have sold, a way out asks before it takes you, and every puddle holds a piece of sky",
+        "The game asks a third less work of your computer for every picture it draws"
+      ]
+    },
+    {
       "version": "0.480.0",
       "date": "2026-12-25",
       "codename": "The First Lamp",

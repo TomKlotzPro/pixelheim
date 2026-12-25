@@ -95,7 +95,8 @@ func test_the_tin_waits_once_the_night_is_over() -> void:
 	state.progression.prologue = Prologue.MAREN
 	assert_false(Letters.tin_waits(state.progression), "not on the Night of Ash")
 	state.progression.prologue = Prologue.DONE
-	assert_eq(_next(), "tin", "a new hero's first step")
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
+	assert_eq(_next(), "tin", "Sela's slimes flat")
 	assert_eq(MainQuest.objective(state.progression, state.settlement), "Next: Help Maren dig through what's left of her house")
 
 
@@ -112,6 +113,7 @@ func test_maren_digs_in_front_of_her_house_while_it_is_ash() -> void:
 	assert_eq(Vector2i(elder.call(false, [])["x"], elder.call(false, [])["y"]), Vector2i(12, 6), "at the shrine once it's found")
 	assert_eq(Letters.dig_spot(["the_inn"]), Vector2i(-1, -1), "rebuilt with the inn")
 	assert_eq(Vector2i(elder.call(true, ["the_inn"])["x"], elder.call(true, ["the_inn"])["y"]), Vector2i(12, 6))
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
 	var lead := Bearing.active(state.progression, state.settlement, state.pack.items)
 	assert_eq([lead["map_id"], lead["cell"], lead["who"]], ["town", dig, "elder"], "the story points at her")
 
@@ -252,10 +254,10 @@ func test_the_main_quest_is_v2s_eight_chapters_and_the_last() -> void:
 	assert_eq(MainQuest.chapters()[7]["steps"].map(func(step: Dictionary) -> String: return step["text"]), [
 		"Morvax's choice: does Pixelheim want him back?",
 	])
-	var first: Array = MainQuest.chapters()[0]["steps"].filter(func(step: Dictionary) -> bool: return not step.get("optional", false) or step["id"] == "rebuild")
+	var first: Array = MainQuest.chapters()[0]["steps"].slice(0, 4)
 	assert_eq(first.map(func(step: Dictionary) -> String: return step["text"]), [
-		"Help Maren dig through what's left of her house", "Ask Sela the innkeeper for work",
-		"Flatten three slimes in the fields east of town", "Put a roof back on Sela's inn",
+		"Ask Sela the innkeeper for work", "Flatten three slimes in the fields east of town",
+		"Help Maren dig through what's left of her house", "Rebuild Sela's inn at the projects board",
 	])
 
 
@@ -337,9 +339,9 @@ func test_a_hero_who_comes_to_maren_late_gets_the_letters_from_her() -> void:
 	assert_eq(Letters.dig_spot(Town.done_projects(state.settlement)), Vector2i(-1, -1), "her house stands again")
 	assert_eq(Letters.tin_lines(Town.done_projects(state.settlement)), Quests._data()["letters"]["late"], "a short word, no dig")
 	assert_true(Quests._data()["letters"]["late"].size() <= 2)
-	assert_eq(_next(), "letter_wenna", "the tin is behind them: the story asks for the first letter")
+	assert_eq(_next(), "tin")
 	var lead := Bearing.active(state.progression, state.settlement, state.pack.items)
-	assert_eq([lead["who"], lead["map_id"]], ["elder", "town"], "which Maren has")
+	assert_eq([lead["who"], lead["map_id"]], ["elder", "town"], "Maren has the letters")
 	state.questing.finish_dialogue("elder")
 	assert_eq(_letters_carried().size(), 4, "the first word with Maren gives them")
 	assert_eq(Bearing.active(state.progression, state.settlement, state.pack.items)["who"], "saltmere_wenna")

@@ -22,6 +22,11 @@ const HOT := "3a0b08 6e180c a82a0e dc4a16 ff7e26 ffb040 ffdc7a fff6cf"
 const IVORY := "2b211f 4c3d35 71604f 96836a b9a583 d8c6a0 efe2c0 fffaea"
 const GOLD := "2e1a0c 553110 83521a b27a26 d9a43a f2cc5c ffea96 fffbd6"
 const COLD := "0a1a2a 123a52 1c6480 2e9cc0 5ad0ee 9af0ff d4fcff ffffff"
+## Where a dragon's head is in its kind's cell, each way it faces.
+const DRAGON_HEADS := {"down": [10, 16, 12, 10], "right": [18, 7, 13, 12], "left": [1, 7, 13, 12], "up": [8, 2, 16, 10]}
+## Fafnyr's colours, in the fight and in the scenes.
+const FAFNYR := {"c": "1e0610 3c0a16 66121c 941f22 c23a2c e2623a f69a5c ffd69c", "m": IVORY, "h": HOT}
+const FAFNYR_MAP := "211317=# 37282c=c1 6d695c=m2 c8bbc8=m4 eee9da=m6 c5454c=c2 c45050=c3 c84c54=c3 d76860=c3 e98262=c4 eb8668=c4 f8ac85=c5 f7be9e=c6 f8001f=c3"
 ## One of Ironheart's two smokestacks, its fire showing at the top.
 const STACK := ["#fhHhf#", "IhHYHhj", "iIIiijj", ".#iij#.", ".#Iij#.", ".#Cdd#.", ".#Iij#.", ".#iij#.", ".#ijj#.", ".#ijj#.", ".#ijj#."]
 
@@ -66,6 +71,12 @@ const LOOKS := {
 			"S": "w6", "s": "w5", "m": "w4", "d": "w3", "D": "w2", "K": "w1", "R": "i5", "r": "i4", "q": "i3", "Q": "i2",
 			"e": "g6", "E": "g4", "F": "g2", "a": "k6", "b": "k5", "c": "k3",
 		},
+		"behind": {
+			"right": [[0, 6, [
+				"......bc", "....abcc", "...abccc", "..abcccc", "..bccbcc", ".abcabcc", ".bccbccc", ".bc.bccc", "abc.abcc", "bcc.bccc", "bc..bccc",
+				"bc.abccc", "bcc.bccc", ".bc.bccc", ".bc.abcc", "abc..bcc", "bc...bcc", "bc..abcc", ".c..bccc", "....bc.c", "....c...",
+			]]],
+		},
 		"over": {
 			"down": [
 				[8, 20, ["KdqdqdQQdqdqdDK", "DqdqdqQQqdqdqDK", "KdqdqdQQdqdqdDK", "DqdqdqQQqdqdqDK", ".DqdqdQQdqdqDK.", ".KDqdqQQqdqDKK."]],
@@ -83,12 +94,13 @@ const LOOKS := {
 			"right": [
 				[8, 18, [".DqdqdqdqdDK", ".KdqdqdqdqDK", ".DqdqdqdqdDK", ".KdqdqdqdqDK", "DqdqdqdqdqDK", "KdqdqdqdqdDK", "DqdqdqdqdqDK", ".KDdqdqdqDK."]],
 				[8, 3, [
-					"....dmmmmmRr....", "...dmsssmmRrd...", "..dmsSSsmmmRrD..", ".dmsSSssmmmRrdD.", ".dmsSsmRmmmRrdD.",
-					"ddmssmRrRmmRrdDK", "RRRRRrrrrrrrrrrQ", "QQQQQQQQQQQQQQQQ", "dmmsmmmm######DK", "dmmmmmm###eE##DK",
-					"ddmmmmmm##EF#dDK", "ddmmRmmmm####dDK", "ddmRrRmmmmmmmdDK", ".ddmRmmmm#m#m#K.", ".ddmmmmmm#m#m#K.", "..ddmmmmmmmmdK..",
-					"...KDDdddddDK...",
+					"....dmmmmmRr..........", "...dmsssmmRrd.........", "..dmsSSsmmmRrD........", ".dmsSSssmmmRrdD.......", ".dmsSsmRmmmRrdDK......",
+					"ddmssmRrRmmRrddDK.....", "RRRRRrrrrrrrrrrrQQ....", "QQQQQQQKKsssssssmmD...", "dmmsmmKRrK##########D.", "dmmmmmKrqK##eEEe####mD",
+					"ddmmmmmKKssssssssssmmd", "ddmmRmmmmDsmmmmm#m#mdK", "ddmRrRmmmDsmmmm#m#mdK.", ".ddmRmmmmDmmmmmm#mdDK.", ".ddmmmmmmmDmmmmmmdDK..",
+					"..ddmmmmmmDDmmmddDK...", "...KDDdddddDDDDDKK....",
 				]],
-				[8, 1, ["...bba..", "..bccba.", ".cb..cba", ".cb....b", "cb.....b", "cb......", ".cb.....", ".cb.....", "cb......", ".cb.....", "..c....."]],
+				[6, 18, ["..dmmd..", ".dmssmd.", "dmsSsmdD", "dmssmmdD", "dmmmmddK", "RRRRRRRQ", ".QQQQQQ."]],
+				[6, 2, ["....bbb...", "..bbccab..", ".bccb.cb..", "bcb...c...", "bc........", "cb........", ".c........"]],
 			],
 			"up": [
 				[8, 20, ["DqdqdqdqdqdqdqDK", "KdqdqdqdqdqdqdDK", "DqdqdqdqdqdqdqDK", "KdqdqdqdqdqdqdDK", ".DqdqdqdqdqdqDK.", ".KDqdqdqdqdqDKK."]],
@@ -109,7 +121,7 @@ const LOOKS := {
 		},
 		"map": "211317=# 37282c=m1 6d695c=m2 c8bbc8=m4 eee9da=m5 cd7a3d=c2 ce8946=c3 d07f44=c3 dd9c5a=c3 edb35e=c4 efb664=c4 fcd881=c5 f9e99c=c6 f8001f=c3",
 		"stuff": {"c": "scale"}, "shines": "h",
-		"heads": {"down": [10, 16, 12, 10], "right": [18, 7, 13, 12], "left": [1, 7, 13, 12], "up": [8, 2, 16, 10]},
+		"heads": DRAGON_HEADS,
 		"within": true, "key": {"e": "h6", "E": "h5", "F": "h3", "T": "m7"},
 		"over": {
 			"down": [
@@ -292,7 +304,19 @@ const LOOKS := {
 		},
 		"map": "171717=# 2c2c2c=i1 3f3f3f=i2 545454=i3 818181=i4 b1b1b1=i5 790f09=r2 b53927=r3 e9624f=r4 ffb75b=h4 fff1c5=o5 f4f4f4=h7",
 		"stuff": {"r": "stone", "i": "iron"}, "shines": "h", "sweep": ["h7", "h7", 3],
-		"key": {"a": "h5", "b": "h3", "c": "h7", "A": "h6", "r": "r4", "R": "r3", "q": "r2"},
+		"key": {
+			"a": "h5", "b": "h3", "c": "h7", "A": "h6", "S": "r6", "s": "r5", "r": "r4", "R": "r3", "q": "r2",
+			"I": "i6", "i": "i4", "k": "i3", "j": "i2", "W": "o7", "O": "o6", "o": "o5", "w": "o3",
+		},
+		"behind": {
+			"right": [
+				[2, 10, [
+					"......###", "....##Ssr", "...#SsrrR", "..#SsrrRR", "..#srrRRq", "...bbaabb", ".##bbaa##", "#SssrrRRq", "#ssrrRRqq",
+					"#srrRRqqq", ".#RRRqqqq", "..bbaabbb", "..#ssrrRR", ".#ssrrRRq", ".#srrRRqq", "..#RRqq##", "...###...",
+				]],
+				[9, 22, [".#rrRR#", "#srrRRq", "#srrRRq", "#######"]], [17, 22, ["#ssrRR#.", "#ssrrRq#", "#srrRRq#", "########"]],
+			],
+		},
 		"grow": [["", "seams", "r", [
 			"..........b.....", "b........ba.....", "ab......ba......", ".ab....ba.......",
 			"..aabbba........", "....aab.........", ".....a..........", "....ab........b.",
@@ -309,11 +333,16 @@ const LOOKS := {
 				[12, 22, ["a.a.a.a.a", "b.b.b.b.b"]],
 			],
 			"right": [
-				[17, 4, [".b..", "ab..", ".ab.", "..ab", ".ba.", "ba..", "ab.."]],
-				[14, 12, [
-					"...qqqqqq.", "..q#####q.", "..##bAb##.", "..##Aca#q.", "..q##ab#q.", "..Rqqqqqq.", "..R#b#b#b.", "..R#a#a#a.", "...qbqbqb.",
+				[12, 3, ["..b..", ".ab..", "..ab.", ".ba..", "ab..."]],
+				[14, 11, [
+					"..RRRRRRR#..", ".RrrrrrrRR#.", ".r######qR#.", ".R##bAAb##R#", ".R##Acca##s#", ".Rq##ab##rrR#", ".RrRRRRRrrsr#", ".Rrrrrrrrrrr#",
+					".q##########.", ".Rb#a#a#a#b#.", ".RrrRrrRrrrR#", ".qRrrrrrrrRq#", "..qqRRRRRqq#.",
 				]],
-				[14, 22, ["a.a.a.a", "b.b.b.b"]],
+				[9, 0, [
+					"................##..", "...............#WO#.", "..............#WOo#.", ".............#WOOo#.", "...........##WOOow#.",
+					".........##WWOOow#..", ".......##WWOOOow#...", ".....##WWOOOoow#....", "..###WWOOOooww#.....", ".#Iik#OOooww##......",
+					"#Iiiik#ow###........", "#iiikj#w#...........", ".#kjj##.............", "..####..............",
+				]],
 			],
 			"up": [
 				[12, 3, ["....b...", "...ba...", "...ab...", "....ab..", "....bab.", "...ba.b.", "..ba....", "..ab....", "...b...."]],
@@ -375,7 +404,7 @@ const LOOKS := {
 		},
 		"map": "211317=# 37282c=m1 6d695c=m2 c8bbc8=m4 eee9da=m6 a98974=c2 ac9581=c3 ab8e7b=c3 baa796=c3 d1bba0=c4 d2bea6=c4 e6dcc7=c5 ebe9e2=c6",
 		"stuff": {"c": "scale", "m": "hair"}, "shines": "e",
-		"heads": {"down": [10, 16, 12, 10], "right": [18, 7, 13, 12], "left": [1, 7, 13, 12], "up": [8, 2, 16, 10]},
+		"heads": DRAGON_HEADS,
 		"key": {"e": "e6", "E": "e4", "F": "e2", "C": "c7", "c": "c5", "d": "c2", "D": "c1", "M": "m7", "m": "m5", "n": "m3"},
 		"grow": [["", "spikes", "m", 3, 5, true]],
 		"over": {
@@ -392,6 +421,7 @@ const LOOKS := {
 			],
 			"up": [[28, 27, ["...DC..", "..DC..C", ".DC..DC", ".DC.DC.", "DC..DC.", "...DC.."]]],
 		},
+		"shut": {"right": [[47, 29, [".cccc.", "#cccc#", ".#ccc#", "..###."]]]},
 	},
 	"grimshade": {
 		"ramps": {
@@ -583,15 +613,13 @@ const LOOKS := {
 				[7, 16, ["....WW#WWWW#WW....", "..WWWWWW#WWWWW#W..", ".WW#WWWWWWW#WWWWc.", ".cWWWW#WWWWWWW#cd."]],
 			],
 		},
+		"shut": {"down": [[10, 13, ["DcbcD.DcbcD", "#bbb#.#bbb#", "D###D.D###D"]]]},
 	},
 	"fafnyr": {
-		"ramps": {
-			"c": "1e0610 3c0a16 66121c 941f22 c23a2c e2623a f69a5c ffd69c",
-			"m": IVORY, "h": HOT,
-		},
-		"map": "211317=# 37282c=c1 6d695c=m2 c8bbc8=m4 eee9da=m6 c5454c=c2 c45050=c3 c84c54=c3 d76860=c3 e98262=c4 eb8668=c4 f8ac85=c5 f7be9e=c6 f8001f=c3",
+		"ramps": FAFNYR,
+		"map": FAFNYR_MAP,
 		"stuff": {"c": "scale", "m": "hair"}, "shines": "h",
-		"heads": {"down": [10, 16, 12, 10], "right": [18, 7, 13, 12], "left": [1, 7, 13, 12], "up": [8, 2, 16, 10]},
+		"heads": DRAGON_HEADS,
 		"within": true, "key": {"e": "h7", "E": "h6", "f": "h5", "F": "h3", "g": "h2", "C": "c6", "d": "c2", "D": "c1", "M": "m7", "m": "m5"},
 		"over": {
 			"down": [
@@ -606,13 +634,43 @@ const LOOKS := {
 			],
 		},
 	},
+	# In the story's scenes, twice his kind's size.
+	"fafnyr_2": {
+		"ramps": FAFNYR,
+		"map": FAFNYR_MAP,
+		"stuff": {"c": "scale", "m": "hair"}, "shines": "h", "heads": DRAGON_HEADS,
+		"within": true, "key": {"e": "h7", "E": "h6", "f": "h5", "F": "h3", "M": "m7", "m": "m5"},
+		"over": {
+			"down": [
+				[24, 42, ["##...", "#eE#.", ".#eE#", "..##."]], [35, 42, ["...##", ".#Ee#", "#Ee#.", ".##.."]],
+				[28, 48, ["#F", "#f"]], [34, 48, ["F#", "f#"]],
+				[28, 52, ["M.M..M.M", "m.M..M.m"]],
+			],
+			"right": [
+				[48, 30, ["##....", "#eeE#.", ".##E##"]],
+				[59, 33, ["#F", "#f"]],
+				[52, 38, ["M.M.M.M", "m.M...m"]],
+			],
+		},
+	},
 }
 
 
-## `id`'s look, or none (a grown foe with no drawing of its own keeps its
-## kind's colours).
-static func of(id: String) -> Dictionary:
-	return LOOKS.get(id, {})
+## `id`'s look, the one drawn for `size` times its kind if there is; or none
+## (a grown foe with no drawing of its own keeps its kind's colours).
+static func of(id: String, size := 0) -> Dictionary:
+	return LOOKS.get("%s_%d" % [id, size], LOOKS.get(id, {}))
+
+
+## `id`'s look asleep: nothing of it shines, and its eyes are shut (`shut`,
+## over the rest of it).
+static func asleep(id: String) -> Dictionary:
+	var look := of(id).duplicate()
+	look["shines"] = ""
+	look["over"] = (look["over"] as Dictionary).duplicate()
+	for way: String in look.get("shut", {}):
+		look["over"][way] += look["shut"][way]
+	return look
 
 
 ## The marks a look makes on a frame facing `way`.

@@ -73,7 +73,7 @@ func test_each_is_its_kind_grown_with_a_move_and_a_drop_of_its_own() -> void:
 
 ## PIX-609: every caller said Greymaw's line, so the Tidecaller's slimes in
 ## the sea cave came as « the forest answers! ». A call in a second act
-## (PIX-624: the Bone Abbot's) counts too.
+## (PIX-624: the Bone Abbot's, the Hollow Captain's) counts too.
 func test_each_caller_calls_in_words_of_its_own() -> void:
 	var said := {}
 	for entry in Hunts.all():
@@ -85,7 +85,7 @@ func test_each_caller_calls_in_words_of_its_own() -> void:
 			assert_false(said.has(line), "%s's call is its own" % entry["id"])
 			said[line] = entry["id"]
 			assert_eq(line.contains("forest"), move["monsterId"] == "wolf", "%s: only wolves are the forest's" % entry["id"])
-	assert_eq(said.size(), 3, "Greymaw, the Tidecaller and the Bone Abbot")
+	assert_eq(said.size(), 4, "Greymaw, the Tidecaller, the Bone Abbot and the Hollow Captain")
 
 
 func test_the_board_posts_them_as_floors_are_cleared() -> void:

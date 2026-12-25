@@ -3901,6 +3901,10 @@ msgid "Each boss of the story has a room of its own: the Tidecaller's font with 
 msgstr "Chaque boss de l'histoire a sa propre salle : la vasque où tourne la mer de l'Appelle-Marée, le cœur de minerai du Gardien du Filon sur ses braises, une table mise pour une garnison jamais rentrée, le nid de Crocgivre entre ses flèches de glace, un trône entre deux tas d'or"
 
 #: assets/data/changelog.json
+msgid "Each chapter of the story opens on a painted page: ten of them, from Maren's cold hearth to the lamp over the gate"
+msgstr "Chaque chapitre de l'histoire s'ouvre sur une page peinte : dix en tout, de l'âtre froid de Maren à la lampe de la porte"
+
+#: assets/data/changelog.json
 msgid "Each chapter opens with a card, \"Chapter 3: The Letter to Blackiron\", shown once"
 msgstr "Chaque chapitre s'ouvre sur un carton, « Chapitre 3 : La lettre pour Fernoir », montré une seule fois"
 
@@ -7149,6 +7153,10 @@ msgid "Skill trees! One skill point per level, three branches per role"
 msgstr "Des arbres de compétences ! Un point de compétence par niveau, trois branches par rôle"
 
 #: assets/data/changelog.json
+msgid "Skills and Stats are now pages of the courier's own book: a tree for each class that takes its colours as you learn, a picture for every skill, a mountain to climb, and your hero drawn large in whatever you wear"
+msgstr "Compétences et Stats sont maintenant des pages du carnet du messager : un arbre par classe qui prend ses couleurs à mesure que vous apprenez, une image pour chaque compétence, une montagne à gravir, et votre héros en grand dans ce que vous portez"
+
+#: assets/data/changelog.json
 msgid "Skills names the path you walk in one line that fits"
 msgstr "Les compétences nomment la voie que vous suivez en une ligne qui tient"
 
@@ -7873,6 +7881,10 @@ msgid "The Controls tab names the keys that always work beside yours: the arrows
 msgstr "L'onglet Commandes nomme les touches qui marchent toujours en plus des vôtres : les flèches, Entrée, Espace, Tab et L"
 
 #: assets/data/changelog.json
+msgid "The Courier's Book"
+msgstr "Le carnet du messager"
+
+#: assets/data/changelog.json
 msgid "The Deep Hunt"
 msgstr "La Traque des Profondeurs"
 
@@ -8465,6 +8477,10 @@ msgid "The first errand outside the village fits a new hero: the marsh's near ed
 msgstr "La première course hors du village convient à un nouveau héros : le bord du marais est tenu par des squelettes le jour, les fantômes repartis plus loin à l'ouest"
 
 #: assets/data/changelog.json
+msgid "The first hour and the two sea and ice caves were played from end to end, and what got in the way is gone: Sela's slimes come first, no errand waits on a reed you have sold, a way out asks before it takes you, and every puddle holds a piece of sky"
+msgstr "La première heure et les deux grottes, celle de la mer et celle de la glace, ont été jouées de bout en bout, et ce qui gênait a disparu : les gelées de Sela viennent d'abord, aucune mission n'attend un roseau que vous avez vendu, une sortie demande avant de vous emmener, et chaque flaque garde un morceau de ciel"
+
+#: assets/data/changelog.json
 msgid "The first night under the sky without one, a hint says where to buy it"
 msgstr "La première nuit à la belle étoile sans lanterne, un conseil vous dit où en acheter une"
 
@@ -8505,6 +8521,10 @@ msgid "The fully charted world map names every door, the Blackiron Shafts includ
 msgstr "La carte du monde entièrement relevée nomme chaque porte, les puits de Fernoir compris, et aucun nom ne déborde plus sur le sol d'une autre région : le nom d'une carte s'efface d'abord, et un nom long peut s'écrire sur deux ou trois lignes"
 
 #: assets/data/changelog.json
+msgid "The game asks a third less work of your computer for every picture it draws"
+msgstr "Le jeu demande un tiers de travail en moins à votre ordinateur pour chaque image"
+
+#: assets/data/changelog.json
 msgid "The game has sound: hits, heals, coins, level-ups, loot drops"
 msgstr "Le jeu a du son : coups, soins, pièces, montées de niveau, butin qui tombe"
 
@@ -8531,6 +8551,10 @@ msgstr "La flèche d'objectif ne se pose plus sur votre héros à la première m
 #: assets/data/changelog.json
 msgid "The gold float counts up as the coins land, and XP sparks rise to you as the XP float fills"
 msgstr "Le gain d'or se cumule à mesure que les pièces arrivent, et des étincelles d'XP montent vers vous"
+
+#: assets/data/changelog.json
+msgid "The great foes are drawn anew at their full size, and at half their health their own cave joins in: the tide comes up, the ice splits, an ore cart breaks loose, an old watch answers its bell. One of them only ever wanted a light"
+msgstr "Les grands ennemis sont redessinés à leur vraie taille, et à la moitié de leur vie leur propre caverne s'en mêle : la marée monte, la glace se fend, un wagonnet se détache, une vieille garde répond à sa cloche. L'un d'eux ne voulait qu'un peu de lumière"
 
 #: assets/data/changelog.json
 msgid "The ground healed around a lamp now frays where it meets the ash instead of ending in a clean disc"
@@ -9781,6 +9805,10 @@ msgid "Who Has Work"
 msgstr "Qui a du travail"
 
 #: assets/data/changelog.json
+msgid "Whoever talks to you has a face: seventy of them, drawn one by one"
+msgstr "Tous ceux qui vous parlent ont un visage : soixante-dix, dessinés un par un"
+
+#: assets/data/changelog.json
 msgid "Whole Lines"
 msgstr "Lignes entières"
 
@@ -10045,6 +10073,10 @@ msgid "%s calls - the tide pools answer!"
 msgstr "%s lance son appel - les flaques de marée répondent !"
 
 #: assets/data/combat.json
+msgid "%s calls his watch - and two of them are still up!"
+msgstr "%s appelle sa garde - et il lui en reste deux debout !"
+
+#: assets/data/combat.json
 msgid "%s howls - the forest answers!"
 msgstr "%s hurle - la forêt répond !"
 
@@ -10069,12 +10101,20 @@ msgid "(He takes off his crown and holds it out.) For the carriage. I always pai
 msgstr "(Il retire sa couronne et vous la tend.) Pour le port. J'ai toujours payé le port."
 
 #: assets/data/combat.json
+msgid "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)"
+msgstr "(Crocgivre s'affaisse autour de la lanterne. Ce n'est pas un grondement. Ce sont ses dents qui claquent.)"
+
+#: assets/data/combat.json
 msgid "(The Hollow Captain staggers and lowers his sword. Now he'll listen.)"
 msgstr "(Le Capitaine Creux chancelle et abaisse son épée. Maintenant, il écoutera.)"
 
 #: assets/data/combat.json
 msgid "(The Hollow King looks at the five of them in a row, and counts them once more to be sure.)"
 msgstr "(Le Roi Creux les regarde, tous les cinq bien alignés, et les recompte une dernière fois, pour être sûr.)"
+
+#: assets/data/combat.json
+msgid "(The lantern has to go home. So you light your sealing candle from it, all two inches of it, and set that down instead.)"
+msgstr "(La lanterne doit rentrer à la maison. Alors vous y allumez votre bougie à cacheter, deux doigts de cire en tout, et vous la laissez à sa place.)"
 
 #: assets/data/combat.json
 msgid "(You give him Maren's line.) \"Oskar isn't coming home. Stand down, Captain.\""
@@ -11509,6 +11549,10 @@ msgid "Rimefang rears up - the glass hall frosts over!"
 msgstr "Crocgivre se cabre - la salle de verre se couvre de givre !"
 
 #: assets/data/combat.json
+msgid "Rimefang sleeps round your candle, breathing very carefully."
+msgstr "Crocgivre dort autour de votre bougie, en respirant tout doucement."
+
+#: assets/data/combat.json
 msgid "Rimefang uncoils from a brass lantern, the only warm thing down here, and the air turns to needles. It was never guarding it. It was only ever cold."
 msgstr "Crocgivre se déroule et quitte une lanterne de laiton, la seule chose chaude ici-bas, et l'air se change en aiguilles. Il ne la gardait pas. Il avait froid, c'est tout."
 
@@ -12185,6 +12229,10 @@ msgid "Warlord"
 msgstr "Seigneur de guerre"
 
 #: assets/data/combat.json
+msgid "Warm at last"
+msgstr "Enfin au chaud"
+
+#: assets/data/combat.json
 msgid "Warpath"
 msgstr "Sentier de la guerre"
 
@@ -12577,6 +12625,10 @@ msgid "Behind the Hollow King's throne the bars on the old kings' own stair swin
 msgstr "Derrière le trône du Roi Creux, la grille de l'escalier des anciens rois s'ouvre : un chemin tout droit vers le haut, par la porte sous le sommet, jusqu'à l'air de la montagne."
 
 #: assets/data/depths.json
+msgid "Beside Rimefang's bed the ice splits over an old stair: straight back to the foot of Liane's stair."
+msgstr "À côté du lit de Crocgivre, la glace se fend sur un vieil escalier : tout droit jusqu'au pied de l'escalier de Liane."
+
+#: assets/data/depths.json
 msgid "Duty roster. First watch: Ida. Second: Oswin. Dawn: Rolf, if somebody wakes him."
 msgstr "Tour de garde. D'abord Ida. Ensuite Oswin. À l'aube, Rolf, si on le réveille."
 
@@ -12697,10 +12749,6 @@ msgid "The hoard: a hundred years of the old kings' gold, pressed flat in the sh
 msgstr "Le trésor : cent ans d'or des anciens rois, aplati en forme de très grand dragon. Il avait raison. Ce ne sont que des coins."
 
 #: assets/data/depths.json
-msgid "The ice plugging the chute in the north wall cracks and slides away: a run of black ice, worn glass-smooth, all the way down to the foot of Liane's stair. Hold on to your hat."
-msgstr "La glace qui bouche le boyau du mur nord se fend et glisse : une coulée de glace noire, polie comme du verre, qui descend jusqu'au pied de l'escalier de Liane. Tenez bien votre chapeau."
-
-#: assets/data/depths.json
 msgid "The iron bars on the north stair swing open behind him: a straight way up, to the foot of the keep's stair."
 msgstr "La grille de l'escalier nord s'ouvre derrière lui : un chemin tout droit vers le haut, jusqu'au pied de l'escalier du donjon."
 
@@ -12709,16 +12757,20 @@ msgid "The kings' armoury: racks of rust, a hundred years of it. The fire imps l
 msgstr "L'arsenal des rois : des râteliers de rouille, cent ans de rouille. Les diablotins de feu s'y plaisent. Il fait chaud."
 
 #: assets/data/depths.json
+msgid "The north wall's ice cracks: a slide UP to Liane's stair. Don't ask."
+msgstr "Le mur nord cède : un toboggan qui MONTE chez Liane. Ne demandez pas."
+
+#: assets/data/depths.json
 msgid "The old kings' strongboxes, every one dented in the shape of a sleeping dragon and rusted shut. Most of them are empty. Most."
 msgstr "Les coffres des anciens rois, tous cabossés en forme de dragon endormi et rouillés, fermés pour de bon. Presque tous sont vides. Presque."
 
 #: assets/data/depths.json
-msgid "The ore cage comes rattling down its shaft and its gate swings open: a ride up to the pithead, and daylight."
-msgstr "La cage à minerai descend son puits dans un fracas de chaînes, et sa grille s'ouvre : une montée jusqu'au carreau de la mine, et le jour."
+msgid "The ore cage comes rattling down its shaft and its gate swings open: a ride up to the pithead, and fresh air."
+msgstr "La cage à minerai descend son puits dans un fracas de chaînes, et sa grille s'ouvre : une montée jusqu'au carreau de la mine, et le grand air."
 
 #: assets/data/depths.json
-msgid "The tide door groans open on its old hinges: daylight, salt wind, and the beach under the headland."
-msgstr "La porte des marées s'ouvre en grinçant sur ses vieux gonds : la lumière du jour, le vent salé, et la plage sous le cap."
+msgid "The tide door groans open on its old hinges: salt wind, loud surf, and the beach under the headland."
+msgstr "La porte des marées s'ouvre en grinçant sur ses vieux gonds : le vent salé, le fracas des vagues, et la plage sous le cap."
 
 #: assets/data/depths.json
 msgid "Three!"
@@ -12771,10 +12823,6 @@ msgstr "Ce qui reste d'un bateau de pêche, coincé dans la roche : celui qui 
 #: assets/data/depths.json
 msgid "Where Captain Hale lay down, a flagstone lifts on a stair: straight up to the foot of the keep's stair."
 msgstr "Là où le capitaine Hale s'est couché, une dalle se soulève sur un escalier : tout droit vers le haut, jusqu'au pied de l'escalier du donjon."
-
-#: assets/data/depths.json
-msgid "Where Rimefang fell, the ice splits over an old stair: straight back to the foot of Liane's stair."
-msgstr "Là où Crocgivre est tombé, la glace se fend sur un vieil escalier : tout droit jusqu'au pied de l'escalier de Liane."
 
 #: assets/data/depths.json
 msgid "Where the Hollow King stood, the gold slides off an old stair: straight up to the door under the summit."
@@ -13393,6 +13441,10 @@ msgid "A dragon on her chimney and Hilda's smiled twice this year. Twice! I've s
 msgstr "Un dragon sur sa cheminée, et Hilda a souri deux fois cette année. Deux fois ! J'ai envoyé du minerai pour fêter ça."
 
 #: assets/data/npcs.json
+msgid "A dragon, asleep round a candle! I slept with a candle till I was nine. ...Eleven."
+msgstr "Un dragon qui dort autour d'une bougie ! Moi, j'ai dormi avec une bougie jusqu'à neuf ans. ...Onze."
+
+#: assets/data/npcs.json
 msgid "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning."
 msgstr "Une clôture ! Une vraie, en bas sur la berge ! Hauteur d'accoudoir, j'ai mesuré. Des années que j'attends. J'y passe la matinée."
 
@@ -13547,6 +13599,10 @@ msgstr "Aske a ouvert la porte de Liane pour votre lettre. Cinquante ans fermée
 #: assets/data/npcs.json
 msgid "Aske the Hermit"
 msgstr "Aske l'ermite"
+
+#: assets/data/npcs.json
+msgid "Asleep! And warm! Good. If you'd told me the other thing I'd have cried. I wasn't going to say so."
+msgstr "Endormi ! Et au chaud ! Tant mieux. Si vous m'aviez dit l'autre chose, j'aurais pleuré. Je ne comptais pas vous l'avouer."
 
 #: assets/data/npcs.json
 msgid "Back from the marsh and smelling of it. I did say stay on the roads. I say it to everyone."
@@ -14389,12 +14445,12 @@ msgid "Rested on Tam's stew: more XP for %d fights."
 msgstr "Le ragoût de Tam : plus d'XP pour %d combats."
 
 #: assets/data/npcs.json
-msgid "Rimefang's gone and nobody's bitten. I've nothing to rub snow on but Gunnar's nose. He isn't grateful."
-msgstr "Plus de Crocgivre, et plus personne de mordu. Il ne me reste que le nez de Gunnar à frotter de neige. Il n'est pas reconnaissant."
+msgid "Rimefang had blown its candle out in its sleep, and was looking very guilty about it. I left it a longer one."
+msgstr "Crocgivre avait soufflé sa bougie en dormant, et prenait un air très coupable. J'en ai laissé une plus longue."
 
 #: assets/data/npcs.json
-msgid "Rimefang's gone and the down wagon's still stuck. I'd really hoped that was Rimefang."
-msgstr "Crocgivre n'est plus là et le chariot qui descend est toujours coincé. J'espérais vraiment que c'était lui."
+msgid "Rimefang's sound asleep and the down wagon's still stuck. I'd really hoped that was Rimefang."
+msgstr "Crocgivre dort à poings fermés et le chariot qui descend est toujours coincé. J'espérais vraiment que c'était lui."
 
 #: assets/data/npcs.json
 msgid "Roll up, roll up! Three rings, one peg - land two and the prize is yours!"
@@ -14499,6 +14555,10 @@ msgstr "Snikt m'a emprunté ma bonne pioche et me l'a rendue plus affûtée. Je 
 #: assets/data/npcs.json
 msgid "Snikt writes letters now. To the inn lady. About biscuits. Spelling is important."
 msgstr "Snikt écrit des lettres, maintenant. À la dame de l'auberge. Pour les biscuits. L'orthographe, c'est important."
+
+#: assets/data/npcs.json
+msgid "So nobody killed {beast}. It was COLD! My mother wants to knit it something. She's measuring the barn."
+msgstr "Alors personne n'a tué {beast}. Il avait FROID ! Ma mère veut lui tricoter quelque chose. Elle mesure la grange."
 
 #: assets/data/npcs.json
 msgid "So that's {wish}, up overnight. I'd like a wish too. I'm still thinking. It'll be a big one."
@@ -15087,6 +15147,14 @@ msgstr "T'as eu {name} ! {name}, aussi énorme que sur l'avis ? PLUS ÉNORME
 #: assets/data/npcs.json
 msgid "You knocked on every door in the Reach. Now they all write to me! To complain! From THREE towns!"
 msgstr "Vous avez frappé à toutes les portes, et on m'écrit de partout ! Des réclamations ! De TROIS villes !"
+
+#: assets/data/npcs.json
+msgid "You left Rimefang your candle? Then I'll take it a fresh one on Thursdays. Don't tell Gunnar. He counts the candles."
+msgstr "Vous avez laissé votre bougie à Crocgivre ? Alors je lui en porterai une neuve le jeudi. Pas un mot à Gunnar. Il compte les bougies."
+
+#: assets/data/npcs.json
+msgid "You left a dragon your candle? And you'll write your letters in the dark now, I suppose. That's very like you."
+msgstr "Vous avez laissé votre bougie à un dragon ? Et maintenant vous écrirez vos lettres dans le noir, j'imagine. C'est bien vous, ça."
 
 #: assets/data/npcs.json
 msgid "You match! All of it matches! Pip's socks don't even match each other."
@@ -17413,8 +17481,8 @@ msgid "Yetis, wolves, avalanches and Bergit. I dare."
 msgstr "Les yétis, les loups, les avalanches et Bergit. J'ose."
 
 #: assets/data/progression.json
-msgid "\"A thing chained a hundred years will burn anything. Don't seal him. Free him. The collar answers to our five marks.\""
-msgstr "« Une bête enchaînée depuis cent ans brûlera n'importe quoi. Ne le scellez pas. Libérez-le. Le collier obéit à nos cinq marques. »"
+msgid "\"A thing chained a hundred years will burn anything. Don't seal the dragon. Free him. The collar answers to our five marks.\""
+msgstr "« Une bête enchaînée depuis cent ans brûlera n'importe quoi. Ne scellez pas le dragon. Libérez-le. Le collier obéit à nos cinq marques. »"
 
 #: assets/data/progression.json
 msgid "\"Day 12. We went up and found Morvax alive at the old forge. He begged us to bar the gate and tell Maren nothing. 'Let her think I'm dead. It's kinder.' I agreed. I was wrong.\""
@@ -17725,6 +17793,10 @@ msgid "Bertil's stump. Someone has planted an acorn beside it, with a stick to m
 msgstr "La souche de Bertil. Quelqu'un a planté un gland à côté, avec un bâton pour marquer l'endroit. Sur le bâton, on a peint une toute petite porte."
 
 #: assets/data/progression.json
+msgid "Best manners, even with the armour."
+msgstr "De bonnes manières, même avec les armures."
+
+#: assets/data/progression.json
 msgid "Big grey brutes, far corner of the Deepwood. I ran. My best basket didn't."
 msgstr "De grosses brutes grises, tout au bout des Bois-Profonds. J'ai couru. Mon meilleur panier, non."
 
@@ -17789,12 +17861,28 @@ msgid "Bring Tam's ladle up from the wreck"
 msgstr "Remonter la louche de Tam de l'épave"
 
 #: assets/data/progression.json
+msgid "Bring a bucket. Everybody else has."
+msgstr "Prendre un seau. Tout le monde a déjà le sien."
+
+#: assets/data/progression.json
 msgid "Bring a settler home to Pixelheim"
 msgstr "Ramener un nouvel habitant à Pixelheim"
 
 #: assets/data/progression.json
 msgid "Bring every settler home to Pixelheim."
 msgstr "Ramener chaque nouvel habitant à Pixelheim."
+
+#: assets/data/progression.json
+msgid "Bring gloves. Everything here is still warm."
+msgstr "Prendre des gants. Ici, tout est encore chaud."
+
+#: assets/data/progression.json
+msgid "Bring me one of each and brew a health potion in my cauldron, with your own hands. If it doesn't hiss, we'll talk."
+msgstr "Apportez-m'en un brin de chaque, et préparez une potion de soin dans mon chaudron, de vos propres mains. Si elle ne siffle pas, on parlera."
+
+#: assets/data/progression.json
+msgid "Bring me one. Uncut. I'll know if you nibbled."
+msgstr "Apportez-m'en une. Entière. Je saurai si vous l'avez grignotée."
 
 #: assets/data/progression.json
 msgid "Bring the four keepsakes home to Maren"
@@ -18041,8 +18129,8 @@ msgid "Drive off the embers"
 msgstr "Chasser les braises"
 
 #: assets/data/progression.json
-msgid "Drive off three of them and the rest will talk. They always do."
-msgstr "Chassez-en trois et les autres parleront. Ils parlent toujours."
+msgid "Drive off three smugglers and the rest will talk. They always do."
+msgstr "Chassez trois contrebandiers et les autres parleront. Ils parlent toujours."
 
 #: assets/data/progression.json
 msgid "Drive off what's feeding at the road ({key:attack} to strike)"
@@ -18245,8 +18333,16 @@ msgid "Five of the red cloaks, and the yard's ours again. The gate's round the s
 msgstr "Cinq capes rouges, et la cour est de nouveau à nous. La porte est du côté sud - ou grimpez par une brèche, si vous êtes agile."
 
 #: assets/data/progression.json
+msgid "Flatten three of them in the fields east of town and there's coin in it for you. I'd like to keep the rest of the ladder."
+msgstr "Écrasez-en trois dans les champs à l'est de la ville, et il y aura quelques pièces pour vous. J'aimerais garder le reste de l'échelle."
+
+#: assets/data/progression.json
 msgid "Flatten three slimes in the fields east of town"
 msgstr "Écraser trois gelées dans les champs à l'est de la ville"
+
+#: assets/data/progression.json
+msgid "Follow the rails. If the canary leaves, so do I."
+msgstr "Suivre les rails. Si le canari sort, moi aussi."
 
 #: assets/data/progression.json
 msgid "Footman"
@@ -18597,6 +18693,10 @@ msgid "I left a jar in the north-west reeds last night. There's a wisp in it now
 msgstr "J'ai laissé un bocal dans les roseaux du nord-ouest hier soir. Il y a un feu follet dedans, maintenant. Rapportez-le vite, avant qu'il ne pâlisse."
 
 #: assets/data/progression.json
+msgid "I saw a wolf take a whole cheese wheel off a traveller once. Rolled it away and everything. I think of that wheel often."
+msgstr "J'ai vu un loup prendre une meule entière à un voyageur, un jour. Il l'a emportée en la faisant rouler. Je pense souvent à cette meule."
+
+#: assets/data/progression.json
 msgid "I sent his things home on a fishing boat. I couldn't write the rest. I'm sorry. - Maren"
 msgstr "J'ai renvoyé ses affaires chez vous sur un bateau de pêche. Je n'ai pas pu écrire le reste. Je suis désolée. - Maren"
 
@@ -18709,6 +18809,10 @@ msgid "Keep his secret"
 msgstr "Garder son secret"
 
 #: assets/data/progression.json
+msgid "Keep the letter dry. Keep lunch from the gulls."
+msgstr "La lettre au sec, le goûter loin des mouettes."
+
+#: assets/data/progression.json
 msgid "Kill me a wyvern and tell me how it went. In detail. Wings, fire, your face at the time."
 msgstr "Tuez-moi une wyverne et racontez-moi comment ça s'est passé. En détail. Les ailes, le feu, la tête que vous faisiez."
 
@@ -18781,8 +18885,8 @@ msgid "Liane's sums"
 msgstr "Les calculs de Liane"
 
 #: assets/data/progression.json
-msgid "Liane's sums, in her small neat hand: \"Don't seal him. Free him.\""
-msgstr "Les calculs de Liane, de sa petite écriture soignée : « Ne le scellez pas. Libérez-le. »"
+msgid "Liane's sums, in her small neat hand: \"Don't seal the dragon. Free him.\""
+msgstr "Les calculs de Liane, de sa petite écriture soignée : « Ne scellez pas le dragon. Libérez-le. »"
 
 #: assets/data/progression.json
 msgid "Lichlord"
@@ -18993,6 +19097,10 @@ msgid "No knife? Doesn't matter. The principle of the thing. Here - and a wedge 
 msgstr "Pas de couteau ? Peu importe. C'est pour le principe. Tenez - et un bout du bon fromage, plus tard."
 
 #: assets/data/progression.json
+msgid "No letter this time. Just a door to leave open."
+msgstr "Pas de lettre. Juste une porte à laisser ouverte."
+
+#: assets/data/progression.json
 msgid "Nobody spoke for a while."
 msgstr "Personne n'a parlé pendant un moment."
 
@@ -19085,6 +19193,10 @@ msgid "One health potion, brewed by your own hand: a forest herb, a marsh reed, 
 msgstr "Une potion de soin, préparée de vos propres mains : une herbe des bois, un roseau des marais, mon chaudron. Ensuite, on parlera."
 
 #: assets/data/progression.json
+msgid "One more round, after dark. Bring a match."
+msgstr "Encore une tournée, de nuit. Prévoir du feu."
+
+#: assets/data/progression.json
 msgid "One wheel. Uncut. I'll know if you nibbled."
 msgstr "Une meule. Entière. Je saurai si vous l'avez grignotée."
 
@@ -19165,10 +19277,6 @@ msgid "Proof found"
 msgstr "Preuve trouvée"
 
 #: assets/data/progression.json
-msgid "Put a roof back on Sela's inn"
-msgstr "Remettre un toit sur l'auberge de Sela"
-
-#: assets/data/progression.json
 msgid "Raiders driven off"
 msgstr "Pillards chassés"
 
@@ -19191,6 +19299,10 @@ msgstr "Lire la lettre de Maren au Capitaine Creux"
 #: assets/data/progression.json
 msgid "Real, and terrible, and the regulars will love it. Your drinks are on the house. Well - the first one."
 msgstr "Authentique, et infect, et les habitués vont adorer. Vos verres sont offerts par la maison. Enfin - le premier."
+
+#: assets/data/progression.json
+msgid "Rebuild Sela's inn at the projects board"
+msgstr "Rebâtir l'auberge de Sela au tableau d'avis"
 
 #: assets/data/progression.json
 msgid "Reeds enough to start with. Find me by the shrine - and come to me before you climb."
@@ -19359,6 +19471,10 @@ msgstr "Ennuis gluants"
 #: assets/data/progression.json
 msgid "Slimes flattened"
 msgstr "Gelées écrasées"
+
+#: assets/data/progression.json
+msgid "Slimes got into what's left of my stores. They ate the carrots, the candles and most of a ladder."
+msgstr "Des gelées se sont glissées dans ce qui reste de mes réserves. Elles ont mangé les carottes, les bougies et presque toute une échelle."
 
 #: assets/data/progression.json
 msgid "Slimes have crept into what's left of Sela's stores. Thin their numbers in the fields east of the town gate."
@@ -19789,6 +19905,10 @@ msgid "The goose is guarding me, actually. We have an arrangement."
 msgstr "En fait, c'est l'oie qui me garde. On a un arrangement."
 
 #: assets/data/progression.json
+msgid "The heaviest of the five, and all of it uphill."
+msgstr "La plus lourde des cinq, et tout en montée."
+
+#: assets/data/progression.json
 msgid "The hounds crumble into cinders. Someone is calling from Upper Street."
 msgstr "Les chiens de cendre retombent en cendres. Quelqu'un appelle depuis la Grand-Rue."
 
@@ -19919,6 +20039,10 @@ msgstr "La pancarte des trolls ! Avec une faute. Je l'encadre. Votre épargne 
 #: assets/data/progression.json
 msgid "The west gallery, one floor down, last I heard her. Small cage. Mind your fingers."
 msgstr "La galerie ouest, un étage plus bas, la dernière fois que je l'ai entendu. Petite cage. Gare à vos doigts."
+
+#: assets/data/progression.json
+msgid "The wilds are a garden, child, if you survive them. Herbs grow in the forest, reeds in the marsh."
+msgstr "Les terres sauvages sont un jardin, mon enfant, si l'on y survit. Les herbes poussent dans la forêt, les roseaux dans le marais."
 
 #: assets/data/progression.json
 msgid "The wisp blinks crossly in its jar, already fading. Get it to Pike in %d seconds."
@@ -20149,6 +20273,10 @@ msgid "Verse forty: the courier holds the square. It rhymes with nothing. I'll m
 msgstr "Couplet quarante : le messager tient la place. Ça ne rime avec rien. Je me débrouillerai."
 
 #: assets/data/progression.json
+msgid "Vex says you can follow a recipe and keep both eyebrows. Good. A forge is a cauldron that hits back."
+msgstr "Vex dit que vous savez suivre une recette sans y laisser vos sourcils. Bien. Une forge, c'est un chaudron qui rend les coups."
+
+#: assets/data/progression.json
 msgid "Vex wants proof you can work a cauldron before she trusts you with the good stuff."
 msgstr "Vex veut la preuve que vous savez manier un chaudron avant de vous confier ce qu'elle a de mieux."
 
@@ -20175,6 +20303,10 @@ msgstr "Mot de passe trouvé"
 #: assets/data/progression.json
 msgid "Wear a whole armour set at once."
 msgstr "Porter un ensemble d'armure complet."
+
+#: assets/data/progression.json
+msgid "Wear every sock I own, and walk softly."
+msgstr "Toutes mes chaussettes, et pas un bruit."
 
 #: assets/data/progression.json
 msgid "Wear the cap Sela gave you (press {key:inventory} to open your pack)"
@@ -22121,8 +22253,8 @@ msgid "The one strongbox the dragon didn't sit on, and in it the Obsidian Blade,
 msgstr "Le seul coffre sur lequel le dragon ne s'est pas assis, et dedans la Lame d'obsidienne, noire comme l'intérieur d'une montagne."
 
 #: assets/maps/interactables.json
-msgid "The smugglers' own hoard, one creek and one raft from anybody with wet feet. Inside, a pair of boots, bone dry. They knew their tides."
-msgstr "Le trésor des contrebandiers, de l'autre côté du chenal, là où l'on n'arrive qu'en radeau ou les pieds mouillés. Dedans, une paire de bottes, parfaitement sèches. Ils connaissaient leurs marées."
+msgid "The smugglers' hoard. Nobody gets here with dry feet. Inside, a pair of boots, bone dry. They knew their tides."
+msgstr "Le trésor des contrebandiers. Personne n'arrive ici les pieds au sec. Dedans, une paire de bottes, parfaitement sèches. Ils connaissaient leurs marées."
 
 #: assets/maps/interactables.json
 msgid "Tomas's basket, set down with great care. It's full of mushrooms. The thumbprints on the handle are enormous."
@@ -22800,6 +22932,14 @@ msgstr "Faites le tour des étals sur la place"
 msgid "Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day."
 msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce qu'on ne trouve nulle part ailleurs. Ils remballent à l'aube et reviennent tous les sept jours."
 
+#: scripts/features/mine_carts/feature.gd
+msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
+msgstr "Un wagonnet, coincé sous les rochers. Il faudrait que tout le toit s'écroule pour le dégager."
+
+#: scripts/features/tide/flood.gd
+msgid "High and dry"
+msgstr "À sec"
+
 #: scripts/features/tide/tide.gd
 msgid "Washed ashore"
 msgstr "La mer vous rejette"
@@ -22815,6 +22955,10 @@ msgstr "Elle vibre encore"
 #: scripts/features/watch_bells/watch_bells.gd
 msgid "Never enlisted"
 msgstr "Jamais enrôlé"
+
+#: scripts/features/watch_bells/watch_bells.gd
+msgid "Present!"
+msgstr "Présent !"
 
 #: scripts/features/wayside_moments/feature.gd
 msgid "%s (%s)"
@@ -23900,6 +24044,10 @@ msgstr "Signature : %s"
 msgid "The path forks      {key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  choose later, in Skills"
 msgstr "La voie bifurque      {key:move_left}/{key:move_right}  choisir      {key:interact}  suivre cette voie      Esc  choisir plus tard, dans Compétences"
 
+#: scripts/rankup_screen.gd
+msgid "Your path: %s"
+msgstr "Votre voie : %s"
+
 #: scripts/ring_toss_screen.gd
 msgid " Press {key:interact} to throw again."
 msgstr " Appuyez sur {key:interact} pour relancer."
@@ -24745,8 +24893,8 @@ msgid "stun"
 msgstr "étourdissement"
 
 #: scripts/state/bearing.gd
-msgid "%s, on the projects board: %s and %s"
-msgstr "%s, au tableau d'avis : %s et %s"
+msgid "%s: %s and %s"
+msgstr "%s : %s et %s"
 
 #: scripts/state/bearing.gd
 msgid "Go as deep as you dare under the Hollow King's throne"
@@ -25171,6 +25319,10 @@ msgstr "Quête terminée : %s. %s. « %s »"
 #: scripts/state/questing.gd
 msgid "That uses what %s needs (%s). Do it again to go ahead."
 msgstr "Cela entame ce que demande « %s » (%s). Recommencez pour confirmer."
+
+#: scripts/state/questing.gd
+msgid "You still need %s: %s. Do it again to go ahead."
+msgstr "Il vous faut encore : %s (%s). Recommencez pour confirmer."
 
 #: scripts/state/quests.gd
 msgid "%s, from %s."
@@ -25670,7 +25822,7 @@ msgstr "%s %d : %s"
 
 #: scripts/stats_screen.gd
 msgid "%s can undo it: free once, then for gold."
-msgstr "%s peut tout défaire : gratuit, puis payant."
+msgstr "%s peut tout défaire : gratuit, puis payant."
 
 #: scripts/stats_screen.gd
 msgid "%s: %s. %d/%d."
@@ -25714,7 +25866,7 @@ msgstr "Un point ne change rien à votre arme ni à vos compétences"
 
 #: scripts/stats_screen.gd
 msgid "Your tree is whole: %d skill point%s for its seals."
-msgstr "Votre arbre est complet : %d point%s de compétence pour ses sceaux."
+msgstr "Votre arbre est complet : %d point%s de compétence pour ses sceaux."
 
 #: scripts/stats_screen.gd
 msgid "raise it to %d"
@@ -25845,12 +25997,20 @@ msgid "Arrows"
 msgstr "Flèches"
 
 #: scripts/ways.gd
+msgid "%s. Nothing left behind?"
+msgstr "%s. Rien oublié ?"
+
+#: scripts/ways.gd
 msgid "Go down"
 msgstr "Descendre"
 
 #: scripts/ways.gd
 msgid "Go down into %s?"
 msgstr "Descendre dans %s ?"
+
+#: scripts/ways.gd
+msgid "Leave"
+msgstr "Partir"
 
 #: scripts/ways.gd
 msgid "Liane's stair goes down through the floor, and the cold comes up it like a draught."

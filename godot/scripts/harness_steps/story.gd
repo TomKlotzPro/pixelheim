@@ -325,15 +325,15 @@ func step_choice() -> void:
 
 ## `chapter` (PIX-253 step 2): chapter cards turned on now that the story
 ## stands where the run set it, and the one it's at waited for as the
-## world shows it - once it has been free a moment - with its entrance;
-## the report shows chapter= and rose=.
+## world shows it - once it has been free a moment - until its page is
+## whole; the report shows chapter= and rose=.
 func step_chapter() -> void:
 	world.stage.cards = true
 	var waited := 0.0
 	while waited < 8.0 and not world.get_children().any(func(node: Node) -> bool: return node is ChapterScreen):
 		await h.get_tree().create_timer(0.1).timeout
 		waited += 0.1
-	await h.get_tree().create_timer(1.0).timeout
+	await h.get_tree().create_timer(ChapterScreen.WHOLE_S + 0.2).timeout
 
 
 ## `--dawn-beat N`: the Night of Ash's dawn (PIX-197) jumped to beat N.

@@ -73,6 +73,13 @@ const HOME_STUCK_SECONDS := 2.5
 ## between two rests it is never still (from anywhere in the ice cave's long
 ## gallery, a walk that does come home takes 9 at most).
 const HOME_SLIDES := 12
+## Black ice carries a foe that runs onto it as it does the hero; once it has
+## slid it minds its step this long, and always this near whom it hunts: on
+## foot, at this share of its pace. Sliding again from every rest, a pack
+## sailed past a hero who stood still, back and past again, and never struck.
+const MINDS_SECONDS := 8.0
+const MINDS_NEAR := 2.0 * MapView.TILE
+const MINDS_PACE := 0.7
 ## A foe at peace this far past the screen's edge rests (PIX-360): its tick
 ## skipped, as each cost about 0.02 ms of the frame (the night's overworld
 ## has 45). The hero (95 px/s) brings the edge a second nearer before it must
@@ -93,6 +100,9 @@ const HERO_HALF := 7.0
 ## two pixels lower): a foe below them, drawn in front, may hide their feet
 ## and no more (stop_at, PIX-459).
 const HERO_FEET := 2.0
+## A foe whose head stands higher than this over its feet hides the hero
+## whole: its body opens round them (fighter.gdshader's `stands`).
+const HERO_TALL := 24.0
 ## How much nearer than it stops a foe must stand for _hold_off to count the
 ## hero as having walked up to it (PIX-463): past a float's error, short of
 ## the hero's step a tick.
@@ -172,6 +182,9 @@ var alert_left := 0.0
 var tell_left := -1.0
 ## An undead elite's raised guard (PIX-155): blows mostly glance off.
 var guarding := false
+## What of a blow gets past its raised guard: the undead's `block`, or as much
+## as an act that keeps it up says (EliteBrain).
+var lets_past := float(Bestiary.elite_moves("undead")["block"])
 ## Busy where it stands (the Night of Ash's scavenger at its meal): it
 ## doesn't wander, and only notices a hero at arm's length or a blow.
 var feeding := false
@@ -231,8 +244,12 @@ var grown: GrownArt
 ## or hunting fast.
 var gait: Gait
 var ice := BlackIce.new()
+## The walls it has run into on it (crash), for the report.
+var crashes := 0
 ## Its slides when it set off home.
 var _slides_before := 0
+## Until when it minds its step on the ice (_on_ice).
+var _minds_until := -100.0
 ## Its hunt: how long it has had no way to the hero and stood stuck
 ## (chasing or walking home), every foe's (PIX-475); how long a boss has
 ## lost the hero, and until when a blow binds a boss to the fight (PIX-288).
@@ -340,7 +357,10 @@ func _ready() -> void:
 	farthest = body_of(fighter).x / 2.0 + near
 	add_child(sprite)
 	# Its words over its head as drawn, and over what it wears on it.
-	depth = HERO_FEET - drawing.measure_head(roundi(rest_scale.x))
+	var head := drawing.measure_head(roundi(rest_scale.x))
+	depth = HERO_FEET - head
+	if -head > HERO_TALL:
+		(sprite.material as ShaderMaterial).set_shader_parameter("stands", -rest_at.y)
 	# Fafnyr and Morvax fight with their own attacks too (PIX-150); an elite
 	# has its family's one trick (PIX-155), a named monster one of its own
 	# besides (PIX-156).
@@ -433,7 +453,7 @@ func _physics_process(delta: float) -> void:
 				to_target = aim
 			# At bay, the fight is where it stands, not a leash from home.
 			var leash := global_position if at_bay else home
-			if player.dead or (not _hunts_wagon() and gives_up(fighter, leash, global_position, player.global_position)):
+			if player.dead or (not _hunts_wagon() and not _slid_off() and gives_up(fighter, leash, global_position, player.global_position)):
 				enter(EnemyState.HOMEWARD)
 			elif _lets_go(delta):
 				enter(EnemyState.HOMEWARD)
@@ -467,17 +487,13 @@ func _physics_process(delta: float) -> void:
 			else:
 				_mend(delta)
 				_wander(delta)
+	velocity *= float(world.map.drag.get(Packs.cell_of(global_position), 1.0))
 	var walk := velocity
 	var shove := _shove(delta)
 	velocity += shove
-	# Black ice carries it as it does the hero (BlackIce), thrown the way of
-	# the blow alone: its own steps don't turn a slide.
-	if ice.carries(world.map, global_position, velocity if shove == Vector2.ZERO else shove, delta, shove != Vector2.ZERO, false, 0.0, true):
-		velocity = ice.velocity
-	elif ice.hits():
-		chip(BlackIce.slam(world.map, int(fighter["maxHp"])), Color(0.75, 0.9, 1.0))
-		if dying:
-			return
+	_on_ice(shove, to_target, delta)
+	if dying:
+		return
 	var from := global_position
 	_move()
 	_hold_off(from)
@@ -753,6 +769,38 @@ func _chase(to_player: Vector2, delta: float) -> void:
 			_bite(to_player)
 	elif to_player.length() < bite_tell(to_player) and can_bite and named.get("bites", true) and (trick == null or trick.may_bite()):
 		_tell_bite(to_player)
+
+
+## Its `velocity` for the tick on black ice: carried as the hero is (BlackIce),
+## thrown the way of a blow alone: its own steps don't turn a slide. Telling a
+## blow it digs its claws in, so its mark stays under it, and in the chase it
+## walks back to the fight once it has slid (MINDS_SECONDS); on its way home it
+## slides on, its slides counted (HOME_SLIDES).
+func _on_ice(shove: Vector2, to_target: Vector2, delta: float) -> void:
+	var casting := state == EnemyState.CAST
+	var thrown := shove != Vector2.ZERO and not casting
+	var sliding := ice.way != Vector2i.ZERO
+	var tells := casting or (not ice.thrown and (tell_left >= 0.0 or aim_left >= 0.0))
+	var minds := state == EnemyState.CHASE and (_slid_off() or to_target.length() < MINDS_NEAR)
+	if not thrown and (tells or (minds and not sliding)):
+		ice.rest()
+		if BlackIce.on(world.map, global_position):
+			velocity *= MINDS_PACE
+	elif ice.carries(world.map, global_position, shove if thrown else velocity, delta, thrown, false, 0.0, true):
+		velocity = ice.velocity
+		# Thrown off its feet, and off the bite it was telling.
+		if thrown:
+			drop_tell()
+	elif ice.hits():
+		crash()
+	if sliding and ice.way == Vector2i.ZERO:
+		_minds_until = GameClock.played() + MINDS_SECONDS
+
+
+## Whether black ice carried it off lately: it minds its step, and its leash
+## lets it walk back to the fight.
+func _slid_off() -> bool:
+	return ice.way != Vector2i.ZERO or GameClock.played() < _minds_until
 
 
 ## At its edge it comes no nearer (PIX-451), deeper below them (stop): the
@@ -1497,7 +1545,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 ## trick that turns it (PIX-489: a crab's shell, from the front).
 func _turned(damage: int, from: Vector2) -> int:
 	if guarding:
-		return maxi(1, roundi(damage * float(Bestiary.elite_moves("undead")["block"])))
+		return maxi(1, roundi(damage * lets_past))
 	return trick.takes(damage, from) if trick != null else damage
 
 
@@ -1629,6 +1677,11 @@ func set_guarding(on: bool) -> void:
 	guarding = on
 
 
+## Whether most of a blow struck now would glance off its raised guard.
+func turns_blows() -> bool:
+	return guarding and lets_past < 0.5
+
+
 func set_called(on: bool) -> void:
 	called = on
 
@@ -1654,6 +1707,30 @@ func chip(damage: int, color: Color, blow := "hit_blunt") -> void:
 		return
 	Sound.play(blow)
 	_lose(damage, color)
+
+
+## Run into a wall down black ice, thrown there or by its own charge
+## (EliteBrain): what the ice says it costs, one of a name half of it, as a
+## blow shoves it half as hard; and that one lies there dazed.
+func crash() -> void:
+	crashes += 1
+	var cost := BlackIce.slam(world.map, int(fighter["maxHp"]))
+	chip(ceili(cost / 2.0) if boss_like else cost, Color(0.75, 0.9, 1.0))
+	if dying or not boss_like:
+		return
+	daze(int(Depths.idea(world.map.id)["daze"]))
+	Sound.play("strike")
+	world.fx.dust(global_position)
+	world.camera_rig.shake(4.0, 0.3)
+
+
+## Laid out by the ground itself for `seconds`, what it was telling let go.
+func daze(seconds: int) -> void:
+	drop_tell()
+	if brain != null:
+		brain.interrupt()
+	end_cast()
+	ailments.stun_for(seconds)
 
 
 func _lose(damage: int, color: Color, crit := false) -> void:
@@ -1689,6 +1766,20 @@ func stand_down() -> void:
 	drawing.hide_marks()
 	play("idle")
 	world.foes.stood_down(self)
+
+
+## Whoever called it has stood down, and so does it: nothing to say, nothing
+## to pay.
+func dismiss() -> void:
+	if dying:
+		return
+	drop_tell()
+	dying = true
+	stood_down = true
+	hunting = false
+	velocity = Vector2.ZERO
+	drawing.hide_marks()
+	lie_down()
 
 
 func _die() -> void:

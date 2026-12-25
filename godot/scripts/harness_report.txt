@@ -124,7 +124,7 @@ ring | while foes stand in the ring round the hero (Foes.ring_spot, PIX-377): ho
 rise | with --rise: how far the building on the tour has risen: ruin, rising, built (PIX-264)
 rising | with fight kill pack: the wins rising over the world once the first of the pack fell, the rest still standing (PIX-343: at each kill, not held to the fight's end)
 rooms | with rooms: what the rooms are drawn from (paid or none), how many of them have walls and a floor, and those with a stair down: paid walled 9/9 stairs keep,observatory (PIX-318)
-rose | a chapter card's title, how far it rose coming in (PIX-253)
+rose | a chapter's page, how far its book rose coming in (PIX-253)
 routes | once the Post has carried anything along a road: each route by place, the pieces it has carried, and signs once its signposts stand, offered while its waystation is on the board, built once it stands: saltmere:6:signs:offered,blackiron:2 (PIX-322)
 said | what a villager is saying: the open conversation's page, or the greeting over a counter (PIX-443)
 saves | with seamless: the saves crossing lines made (once for crossing back and forth, PIX-269)

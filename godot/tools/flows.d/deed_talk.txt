@@ -47,7 +47,7 @@ keeper-deed | --map town_smith --delivered hildas_buckler,hildas_ore --at 8,3 --
 keeper-deed-once | --map town_smith --delivered hildas_buckler,hildas_ore --at 8,3 --deed fall --keys w,e,esc,wait,e --lang en | open=shop_screen said=Steel sold, steel sharpened.* | town trade story
 keeper-deed-stall | --map town --town-tier 0 --at 35,25 --deed house --keys a,e --lang en | open=shop_screen said=A homeowner!.* | town trade story
 keeper-deed-fr | --map town_shop --at 8,3 --deed house --keys w,e overflow --lang fr | open=shop_screen said=Propriétaire.* overflow=0 | town trade story lang
-keeper-deed-sela | --map town_inn --at 8,3 --deed festival --keys w,e --lang en | open=dialogue_box said=You won the ring toss! Jory came by.* | town rooms story
+keeper-deed-sela | --map town_inn --delivered slime_trouble,sela_rum --at 8,3 --deed festival --keys w,e --lang en | open=dialogue_box said=You won the ring toss! Jory came by.* | town rooms story
 keeper-deed-tent-fr | --map town --town-tier 0 --delivered slime_trouble,sela_rum --at 46,28 --deed fall --keys w,e overflow --lang fr | open=dialogue_box said=Vous nous avez fait peur.* overflow=0 | town trade story lang
 # An open-air chest's own piece, found nowhere else; whose it was, said once
 # by the one who knows: Bertil his boots, Vex a staff over her counter.

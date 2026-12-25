@@ -1,8 +1,9 @@
 extends Feature
 ## areas: dungeon combat +seacave*
 ## The sea cave's tide in the harness: its map layer (TideLayer), `--tide`
-## and the report's tide=, their rows beside this script and their flows in
-## tools/flows.d/tide.txt. The rule is Tide's (tide.gd).
+## and the report's tide= and flood=, their rows beside this script and their
+## flows in tools/flows.d/tide.txt. The rule is Tide's (tide.gd), and the
+## Tidecaller's sea is Flood's (flood.gd), which its room holds (BossRooms).
 
 
 func layers() -> Dictionary[String, MapLayer]:
@@ -19,6 +20,12 @@ func step_tide(h: Harness) -> void:
 ## The tide on `view`'s floor, null where there is none.
 static func of(view: MapView) -> Tide:
 	return view.dungeon_objects.get_node_or_null("tide") as Tide if view != null and is_instance_valid(view.dungeon_objects) else null
+
+
+func field_flood(report: HarnessReport) -> String:
+	var view := report.world.view
+	var flood := view.dungeon_objects.get_parent().get_node_or_null("boss_room/flood") as Flood if view != null and is_instance_valid(view.dungeon_objects) else null
+	return flood.describe() if flood != null else ""
 
 
 func field_tide(report: HarnessReport) -> String:

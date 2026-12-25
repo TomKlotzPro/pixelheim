@@ -416,7 +416,7 @@ func test_every_fixture_has_a_page_beside_its_list() -> void:
 ## from the lower row to the upper, and the next E crafted the other recipe.
 func test_the_workbenchs_choice_stays_on_the_second_row_of_a_label() -> void:
 	GameState.hero.jobs["alchemy"]["level"] = 5
-	GameState.pack.items["forest_herb"] = 4
+	GameState.pack.items["forest_herb"] = 5  # the first brew's herb to spare: no question
 	GameState.pack.items["ember_shard"] = 4
 	GameState.trade.stall_shop = Economy.station_shop("alchemy")
 	var bench := HomeScreen.new()
@@ -428,9 +428,9 @@ func test_the_workbenchs_choice_stays_on_the_second_row_of_a_label() -> void:
 	bench._select(at)
 	bench._command(_action("interact")).call()
 	assert_eq(bench.selected, at, "the brewing row still chosen")
-	assert_eq(GameState.pack.items.get("forest_herb", 0), 2, "one brewed")
+	assert_eq(GameState.pack.items.get("forest_herb", 0), 3, "one brewed")
 	bench._command(_action("interact")).call()
-	assert_eq(GameState.pack.items.get("forest_herb", 0), 0, "and the next E brews again")
+	assert_eq(GameState.pack.items.get("forest_herb", 0), 1, "and the next E brews again")
 
 
 ## PIX-630: the workbench's card said « Smithing 1, Alchemy 1 » whatever the

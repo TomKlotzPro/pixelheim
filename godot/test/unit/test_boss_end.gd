@@ -162,11 +162,15 @@ func test_a_boss_felled_far_from_its_door_opens_a_way_out_where_it_fell() -> voi
 		var fell := Vector2i(int(lair["x"]), int(lair["y"]))
 		assert_gt(Vector2(fell).distance_to(Vector2(door["cell"])), Depths.WAY_OUT_NEAR, map_id + ": its lair is far from its door")
 		var cell := Depths.way_out_cell(map, fell)
-		assert_eq(cell, fell, map_id + ": right where it fell")
+		# Rimefang sleeps there from then on: beside its bed.
+		assert_eq(cell, Vector2i(28, 10) if map_id == "icecave_glass" else fell, map_id + ": right where it fell")
 		Depths.open_way_out(map, cell)
 		assert_eq(map.portals[cell], door["to"], map_id + ": out to the dungeon's way in, as the door")
 		assert_true(map.is_walkable(cell), map_id + ": stepped onto")
 		assert_eq(map.pieces[cell], PunyDungeon.STAIRS, map_id + ": a stair up")
+		assert_true(Ways.asks(map, cell), map_id + ": it asks before it takes the hero")
+		assert_eq(Ways.going_down(map, cell)["id"], "way_out", map_id)
+		assert_false(Ways.asks(map, door["cell"]), map_id + ": its door, walked up to, just opens")
 		assert_eq(Depths.exits(map), [door["cell"], cell] as Array[Vector2i], map_id + ": the door, then the way out")
 
 
