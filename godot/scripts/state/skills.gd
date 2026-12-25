@@ -253,7 +253,7 @@ static func change(hero: HeroState, pack: InventoryState, entry: Dictionary) -> 
 		row.call(Text.t("Costs"), "%d %s" % [was.get("hpCost", 0), Text.t("HP")], "%d %s" % [now.get("hpCost", 0), Text.t("HP")])
 	var had := HeroRules.passives(before, pack)
 	var has := HeroRules.passives(after, pack)
-	row.call(Text.t("Armor"), str(HeroRules.total_defense(before, pack)), str(HeroRules.total_defense(after, pack)))
+	row.call(Text.t("Armour"), str(HeroRules.total_defense(before, pack)), str(HeroRules.total_defense(after, pack)))
 	row.call(Text.t("Max %s") % Text.t("HP"), str(int(before.stats["maxHp"])), str(int(after.stats["maxHp"])))
 	row.call(Text.t("Max %s") % resource_label(hero.role_id), str(int(before.stats["maxMp"])), str(int(after.stats["maxMp"])))
 	for passive: String in SHARES:
