@@ -147,6 +147,11 @@ bool is_dirt(vec3 c) {
 	return c.r > 0.58 && c.r > c.g - 0.05 && c.b < 0.36 && c.r - c.b > 0.3;
 }
 
+// The land: his grass, his dirt and the yellows between them.
+bool is_land(vec3 c) {
+	return is_grass(c) || (c.r > 0.58 && c.g > 0.6 && c.b < 0.36);
+}
+
 // The patches' noise at an art pixel (on the plane, so patches run on
 // across a line between maps).
 float patch_noise(vec2 px) {

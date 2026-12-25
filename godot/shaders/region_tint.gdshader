@@ -57,9 +57,6 @@ uniform bool sway_alone = false;
 uniform float canopy = 0.0;
 uniform bool water_life = false;
 uniform bool ground_life = false;
-// The cliffs standing in the ash (the rim layer) scorched on their tops as
-// the ground's are, and nothing else of the ground's life (PIX-308).
-uniform bool scorch_life = false;
 uniform sampler2D water_map : filter_linear, repeat_disable;
 // Bridges' planks (PIX-306): Shade drew his river showing between them,
 // which takes the water's own look under them.
@@ -198,10 +195,10 @@ const vec3 PLANK_GAP = vec3(0.039, 0.565, 0.627);
 // A cell of the ground, in pixels.
 const float CELL = 16.0;
 // How far a region's edge wanders off the grid and how wide its bends are,
-// in cells; and how many art pixels either side of it the dither reaches.
+// in cells; and how far it frays, in art pixels from end to end.
 const float EDGE_WANDER = 0.4;
 const float EDGE_BENDS = 2.6;
-const float EDGE_SEAM = 1.5;
+const float EDGE_SEAM = 3.0;
 
 // hash and value_noise (the slow bends of a region's edge), and where an
 // inland water's bank lies, as the reflections read it too.
@@ -288,16 +285,19 @@ float fen_depth(vec2 at) {
 #include "res://shaders/road_shape.gdshaderinc"
 #include "res://shaders/sand_shape.gdshaderinc"
 
-// Where in the masks (their pixels) the tone over the art pixel at `at` is
-// read: where a slow noise bends the grid and the pixel's Bayer step jitters
-// it by up to EDGE_SEAM pixels. The bank's land follows it (bank_land).
+// Where in the masks (their pixels) the tone over the art pixel `px` is read:
+// where the land's broad swing bends the grid and its fine one frays it, each
+// column of blades of the ground below standing up over the one above
+// (meadow.gdshaderinc's sheets). The bank's land follows it (bank_land).
+vec2 tone_bent(vec2 px, vec3 broad, vec4 fine) {
+	vec2 bend = (vec2(broad.b, broad.r) - 0.5) * 2.0 * EDGE_WANDER * CELL;
+	// The masks are the map's own, from its corner in the plane.
+	return px + 0.5 + bend + vec2((fine.b - 0.5) * EDGE_SEAM, fine.a) - map_origin - mask_origin;
+}
+
 vec2 tone_read(vec2 at) {
 	vec2 px = floor(at);
-	vec2 cells = px / CELL;
-	vec2 bend = vec2(value_noise(cells / EDGE_BENDS), value_noise(cells / EDGE_BENDS + 17.3)) - 0.5;
-	vec2 jitter = vec2(art_dither(px), art_dither(px.yx + vec2(1.0, 2.0))) - 0.5;
-	// The masks are the map's own, from its corner in the plane.
-	return px + 0.5 + bend * 2.0 * EDGE_WANDER * CELL + jitter * 2.0 * EDGE_SEAM - map_origin - mask_origin;
+	return tone_bent(px, land_broad(px), land_fine(px));
 }
 
 // The snow frays into the ground beside it (PIX-664): where the cell read and
@@ -338,40 +338,34 @@ vec2 snow_frayed(vec2 read, vec2 at) {
 	return snow_tone(here) != snow_tone(there) && !road_tone(here) && !road_tone(there) ? read + fray : read;
 }
 
-// The tone over the art pixel at `at`: the mask's texel (hue, and the kind
-// in its alpha) of the one cell it's read from, where a slow noise bends the
-// grid and the pixel's Bayer step jitters it by up to EDGE_SEAM pixels, the
-// snow's edge frayed (snow_frayed). Where a country road meets open ground,
-// the road's own shape decides which (PIX-404, road_toned).
-vec4 region_tone(vec2 at) {
-	vec2 read = snow_frayed(tone_read(at), at);
-	vec2 texel = road_toned(floor(read / CELL) + 0.5, read + mask_origin);
+// The tone over the art pixel `px`: the mask's texel (hue, and the kind in
+// its alpha) of the one cell it's read from (tone_bent), the snow's edge
+// frayed (snow_frayed). Where a country road meets open ground, the road's
+// own edge decides which (PIX-404, road_toned).
+vec4 region_tone(vec2 px, vec3 broad, vec4 fine, bool on_road) {
+	vec2 read = on_road ? px + 0.5 - map_origin - mask_origin : snow_frayed(tone_bent(px, broad, fine), px);
+	vec2 texel = road_toned(floor(read / CELL) + 0.5, read + mask_origin, on_road);
 	return texture(tint_map, texel * CELL / map_pixels);
 }
 
-// A paved road under the snow (PIX-521, `snow_road`: the Frostgate's
-// cobbles): Shade's dirt shows past the stones' cells and whitens to a bank
-// of snow along them, but two dithers crossed it, a checker of noise along
-// both sides of the path: his dirt's own into his grass at its far edge,
-// and by the stones the tone's seam, the road's tone and the snow's read
-// through the Bayer jitter (tone_read). The bank is drawn again to the
-// road's own field (road_shape.gdshaderinc): snow up to the dirt's edge, in
-// its own cell's tone whole, and along the edge small tufts,
-// SNOW_TUFT_WIDE pixels each and up to SNOW_TUFT_DEEP out, as the Medieval
-// Age's snow patches end; past them the open snow.
-uniform bool snow_road = false;
-const float SNOW_TUFT_WIDE = 3.0;
-const float SNOW_TUFT_DEEP = 2.0;
+// The land's inks (meadow.gdshaderinc's rows) under a tone of the mask: open
+// country, or the road through it; `dirt` where his tile is dirt off a road.
+const vec3 HEALED_TINT = vec3(0.50, 0.40, 0.31);
 
-// How far past the bank's edge the art pixel at map pixel `p` lies, in
-// pixels (under 0: on the bank), the edge tufted.
-float snow_bank(vec2 p) {
-	vec3 field = road_field(p);
-	float out_px = (ROAD_GROUND_EDGE - field.x) / max(length(field.yz), 0.002);
-	// A tuft runs along the edge: across the field's slope.
-	float along = abs(field.y) > abs(field.z) ? p.y : p.x;
-	float tuft = floor(hash(vec2(floor((along + dot(map_origin, vec2(1.0))) / SNOW_TUFT_WIDE), 5.21)) * (SNOW_TUFT_DEEP + 1.0));
-	return out_px - tuft + 0.5;
+int land_of(vec3 hue, int kind, bool on_road, bool dirt) {
+	if (kind == KIND_MIRE) {
+		return on_road ? LAND_SOIL : LAND_MIRE;
+	}
+	if (kind == KIND_NONE || (kind == KIND_FRINGE && (on_road || !dirt))) {
+		return on_road || dirt ? LAND_EARTH : 0;
+	}
+	if (tinted(hue, SNOW_TINT) || tinted(hue, STONE_TINT)) {
+		return on_road ? LAND_RIME : LAND_SNOW;
+	}
+	if (tinted(hue, HEALED_TINT)) {
+		return LAND_SOIL;
+	}
+	return on_road ? LAND_CINDER : LAND_ASH;
 }
 
 #include "res://shaders/inland_water.gdshaderinc"
@@ -463,7 +457,13 @@ vec4 pier_posts(vec2 px, vec2 local_px) {
 void fragment() {
 	vec4 base = COLOR;  // already the texel times the modulate
 	base.rgb = to_display(base.rgb);
-	vec4 tint = region_tone(world_pos);
+	vec2 art = floor(world_pos);
+	vec3 broad = land_broad(art);
+	vec4 fine = land_fine(art);
+	vec2 level;
+	vec3 road = road_edge(art, broad.b, fine, level);
+	bool on_road = road.x < 0.0;
+	vec4 tint = region_tone(art, broad, fine, on_road);
 	ivec2 block = ivec2(floor(world_pos / 2.0)) & ivec2(3);
 	float threshold = (BAYER[block.y * 4 + block.x] + 0.5) / 16.0;
 	if (threshold < dissolve) {
@@ -484,20 +484,14 @@ void fragment() {
 		}
 	}
 	bool water = inland == INLAND_WATER || (inland == INLAND_NONE && base.b > base.g);
-	// A country road's ends and turns drawn to its shape (PIX-404), before
-	// the grass's patches read the ground.
-	if (road_ground && !water) {
-		base.rgb = road_ground_at(base.rgb, floor(world_pos) + 0.5 - map_origin);
-	}
-	// Saltmere's sand drawn to its own wandering edge (PIX-551), after the
-	// road's, whose dirt it leaves.
+	// Saltmere's sand drawn to its own wandering edge (PIX-551).
 	if (sand_ground && !water) {
 		base.rgb = sand_ground_at(base.rgb, floor(world_pos) + 0.5 - map_origin);
 	}
 	// A marsh patch's own shore (PIX-571), not its cells' stair.
 	float fen = mire_patches ? fen_depth(world_pos) : -1.0;
 	if (fen >= 0.0) {
-		float rim = (art_dither(floor(world_pos)) - 0.5) * 0.08;
+		float rim = (fine.b - 0.5) * 0.12;
 		if (fen > FEN_EDGE + rim) {
 			tint = vec4(MIRE_TINT, MIRE_ALPHA);
 		} else if (tone_kind(tint.a) == KIND_MIRE) {
@@ -507,50 +501,26 @@ void fragment() {
 		fen = fen > FEN_DEEP + rim * 2.0 ? 1.0 : 0.55;
 	}
 	int kind = tone_kind(tint.a);
-	// The Ash's ground and burnt rock's grassy top, scorched once toned
-	// (PIX-308).
-	bool ashen = (ground_life || scorch_life) && !water && kind == KIND_TONE && (is_grass(base.rgb) || is_dirt(base.rgb))
-		&& (tinted(tint.rgb, ASH_TINT) || (tinted(tint.rgb, BURNT_ROCK) && is_grass(base.rgb)));
-	// Open ground (PIX-305): the grass's patches, before the tone takes it.
-	bool grass = ground_life && !water && !ashen && is_grass(base.rgb);
-	// The open country's own green, where no region tones it (meadow.gdshaderinc).
-	bool meadow = meadow_life && !water && is_grass(base.rgb) && kind != KIND_TONE && kind != KIND_MIRE;
-	int level = grass && !meadow ? patch_level(floor(world_pos)) : 0;
-	bool puddle = grass && kind == KIND_MIRE && puddled(floor(world_pos));
-	if (meadow) {
-		// Shade's nine tiles of plain grass lead his sheet, padded a pixel.
-		base.rgb = meadow_at(base.rgb, floor(world_pos), all(lessThan(UV / TEXTURE_PIXEL_SIZE, vec2(54.0))));
-	} else if (grass) {
-		base.rgb = ground_patches(base.rgb, level);
-	}
-	bool toned = kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && is_dirt(base.rgb));
-	// A paved road's bank of snow (PIX-521): his dirt on it, his grass past
-	// it, whichever his dither drew there.
-	if (snow_road && toned && !water && (grass || is_dirt(base.rgb))) {
-		vec2 p = floor(world_pos) + 0.5 - map_origin;
-		bool banked = snow_bank(p) < 0.0;
-		if (banked == grass) {
-			grass = !banked;
-			level = grass ? patch_level(floor(world_pos)) : 0;
-			base.rgb = grass ? ground_patches(ROAD_INKS[0], level) : ROAD_INKS[5];
+	bool dirt = is_dirt(base.rgb);
+	bool puddle = false;
+	if (meadow_life && !water && is_land(base.rgb)) {
+		// The land, by our own hand (meadow.gdshaderinc).
+		dirt = on_road || (road.x >= ROAD_FAR && !is_grass(base.rgb));
+		int land = land_of(tint.rgb, kind, on_road, dirt);
+		puddle = ground_life && land == LAND_MIRE && puddled(art);
+		if (puddle) {
+			base.rgb = puddle_color(art);
+		} else if (on_road || land >= LAND_EARTH) {
+			base.rgb = road_at(art, land, broad, fine, on_road ? -road.x : ROAD_FAR, road.yz, level);
+			dirt = true;
+		} else {
+			// Damp grass along a marsh patch's shore, the mire further in.
+			bool damp = land == LAND_MIRE && fen >= 0.0 && fen < 1.0;
+			base.rgb = land_at(art, damp ? 0 : land, broad - vec3(damp ? 0.25 : 0.0, 0.0, 0.0), fine, road.x, road.yz, dirt);
 		}
-		if (banked) {
-			// One dirt, in the tone of the cell it lies on, at its middle.
-			base.rgb = ROAD_INKS[5];
-			tint.rgb = texture(tint_map, (floor((p - mask_origin) / CELL) + 0.5) * CELL / map_pixels).rgb;
-		}
-	}
-	if (toned && !water && !puddle) {
+	} else if (!water && (kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && dirt))) {
 		float luma = dot(base.rgb, vec3(0.299, 0.587, 0.114));
-		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, kind == KIND_MIRE && fen >= 0.0 ? strength * fen : strength);
-	}
-	if (puddle) {
-		base.rgb = puddle_color(floor(world_pos));
-	} else if (grass && !meadow) {
-		bool snow = toned && tinted(tint.rgb, SNOW_TINT);
-		base.rgb = ground_after(base.rgb, floor(world_pos), level, snow, kind == KIND_MIRE);
-	} else if (ashen) {
-		base.rgb = scorched_ground(base.rgb, floor(world_pos));
+		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, strength);
 	}
 	// The ice over the ground; the water in a hole in it left as it is.
 	bool iced = false;
@@ -625,7 +595,7 @@ void fragment() {
 	}
 	vec3 own = base.rgb;
 	if (world_tone.w > 0.0 && kind != KIND_TONE) {
-		base.rgb = moonlit_land(base.rgb, (is_dirt(base.rgb) ? MOONLIT_DIRT : MOONLIT_SHARE) * (kind == KIND_MIRE ? MOONLIT_FEN : 1.0) * world_tone.w);
+		base.rgb = moonlit_land(base.rgb, (dirt ? MOONLIT_DIRT : MOONLIT_SHARE) * (kind == KIND_MIRE ? MOONLIT_FEN : 1.0) * world_tone.w);
 	}
 	// (Never over its foam, its lip or its reeds.)
 	float moon = smoothstep(0.5, 1.0, sun.w);

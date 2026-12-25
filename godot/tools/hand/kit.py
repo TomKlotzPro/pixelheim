@@ -33,6 +33,17 @@ PAINTBOX = {
     'lilac':   ['4a3a78', '7563aa', 'a695d0', 'd2c6ea', 'f4effa'],
     'hair':    ['7a2c38', 'b84a2e', 'e67a34', 'fbb050', 'ffdd8a'],
     'flame':   ['a8402e', 'ea7a2e', 'fbb440', 'ffe07a', 'fffbd8'],
+    # the land's other countries (ground.py)
+    'dry':     ['4a6a4a', '6a8847', '8c9f49', 'afb552', 'cdc964', 'eee69a'],
+    'dryish':  ['3c6c4d', '57894a', '77a14a', '99b74e', 'bbcc5c', 'e6e792'],
+    'deep':    ['1f4a52', '2a6358', '3c7f5e', '579a66', '7db572', 'b5d693'],
+    'deepish': ['265c51', '377752', '4f9154', '6eaa58', '93c263', 'cadf8e'],
+    'mire':    ['2b3540', '434a45', '5d604a', '7a7753', '9a9264', 'c2b98a'],
+    'snow':    ['5f6ea3', '8296c4', 'a9bfdf', 'cbdcee', 'e6eff5', 'fbfcf8'],
+    'rime':    ['4b4a6b', '6c6c8a', '8b8ca6', 'a9abbf', 'c3c6d3', 'd9dbe2', 'ecedee'],
+    'ash':     ['2e2434', '493e4a', '665a62', '857a7c', 'a39a97', 'c4bcb4'],
+    'cinder':  ['3a2a40', '5a4450', '78605f', '977d73', 'b39a88', 'ccb59c', 'e2d0b5'],
+    'soil':    ['3f2a40', '5a3c47', '78524f', '976d5c', 'b48a6e', 'd0aa86'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

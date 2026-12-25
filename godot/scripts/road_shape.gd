@@ -23,21 +23,15 @@ extends RefCounted
 const RING := 6
 ## The ground a country road meets in the open, its shape drawn there.
 const OPEN := ["grass", "forest", "flowers", "crops", "ash", "marsh", "snow", "sand", "earth"]
-## The open ground Shade draws as grass (or sand, which settles to grass
-## beside his dirt): where a road's dirt meets it is his corner tiles' edge,
-## drawn again. The ash and the healed earth are his dirt as the road is:
-## there the tone alone draws the road's edge.
-const GRASSY := ["grass", "sand"]
 ## A lane's cells by how far they lie from its end in the open (0: the
 ## last), by the road's width: a track narrows over its last two cells to a
 ## worn tip. A one-cell path's end, already round, barely gives.
 const TAPER := {1: [0.8, 1.0], 2: [0.45, 0.8], 3: [0.4, 0.75]}
 ## The mask's channels: red the cell's weight in the road (0 off it), green
-## whether it's OPEN ground, blue where the ground is drawn again (ZONE; a
-## cell inside a turn that the road may fill, FILLS), alpha where the road
-## meets open ground within a cell (the tone follows the field there).
-const ZONE := 0.5
-const FILLS := 1.0
+## whether it's OPEN ground, blue where carts run and leave their ruts (a
+## lane's cells and those beside them: round its bends, a little way into a
+## square), alpha where the road meets open ground within a cell (the ground
+## is drawn to the field there).
 ## The maps whose long straight roads wander (PIX-397, the Reach's: seen
 ## whole a ruler-drawn grid), as the shader reads the field (road_worn):
 ## each edge bends out off its cells by up to this many pixels and a little
@@ -60,41 +54,34 @@ var image: Image
 var _look: Dictionary
 var _beyond: Callable
 var _size: Vector2i
-## The road's cells paved (Streets: the Frostgate's cobbles), whose stone
-## keeps its cells' shape, and the ground round it with it.
-var _paved: Dictionary
 ## Whether the map's roads wander (WANDERS).
 var _wanders: bool
-## What the first pass read: open ground, the grass among it, the road's
-## cells and their weights, and the cells beside an unpaved road.
+## What the first pass read: open ground, the road's cells and their weights, the cells beside it and those by a lane.
 var _open := {}
-var _grassy := {}
 var _weights := {}
 var _near := {}
-## The second pass's: the vertex rows looked at, and the cells near a turn
-## or a narrowing on Shade's grass.
+var _rutted := {}
+## The second pass's: the vertex rows looked at.
 var _vertex_rows := {}
-var _zone := {}
 ## Where roads wander, each cell's distance in cells to the nearest vertex
 ## where the road's outline corners (within CALM_FAR).
 var _cornered := {}
 
 
-## The mask of `look`'s country roads (a map's ground as drawn, `size`
-## cells, the `paved` among them), where `beyond(cell)` says what lies past
-## its edges, at once; `wanders` if its roads wander (WANDERS).
-static func image_of(look: Dictionary, beyond: Callable, size: Vector2i, paved := {}, wanders := false) -> Image:
-	var shaping := RoadShape.new(look, beyond, size, paved, wanders)
+## The mask of `look`'s roads (a map's ground as drawn, `size` cells), where
+## `beyond(cell)` says what lies past its edges, at once; `wanders` if its
+## roads wander (WANDERS).
+static func image_of(look: Dictionary, beyond: Callable, size: Vector2i, wanders := false) -> Image:
+	var shaping := RoadShape.new(look, beyond, size, wanders)
 	shaping.read_rows(0, shaping.read_count())
 	shaping.draw_rows(0, shaping.draw_count())
 	return shaping.image
 
 
-func _init(look: Dictionary, beyond: Callable, size: Vector2i, paved := {}, wanders := false) -> void:
+func _init(look: Dictionary, beyond: Callable, size: Vector2i, wanders := false) -> void:
 	_look = look
 	_beyond = beyond
 	_size = size
-	_paved = paved
 	_wanders = wanders
 	image = Image.create(size.x + 2 * RING, size.y + 2 * RING, false, Image.FORMAT_RGBA8)
 	image.fill(Color(0, 0, 0, 0))
@@ -118,17 +105,16 @@ func read_rows(from: int, to: int) -> void:
 		for x in range(-RING - 1, _size.x + RING + 1):
 			var cell := Vector2i(x, y)
 			var tile := RoadWear.ground_at(_look, _beyond, cell)
-			if tile == RoadWear.ROAD and _paved.has(cell):
-				_weights[cell] = 1.0
-			elif tile == RoadWear.ROAD:
-				_weights[cell] = weight(_look, _beyond, cell)
+			if tile == RoadWear.ROAD:
+				var lane := RoadWear.lane_of(_look, _beyond, cell)
+				_weights[cell] = weight(_look, _beyond, cell, lane)
 				for dy in range(-1, 2):
 					for dx in range(-1, 2):
 						_near[cell + Vector2i(dx, dy)] = true
+						if not lane.is_empty():
+							_rutted[cell + Vector2i(dx, dy)] = true
 			elif tile in OPEN:
 				_open[cell] = true
-				if PunyTerrain.ground_of(tile) in GRASSY:
-					_grassy[cell] = true
 
 
 ## The second pass, once the first is done, its rows [from, to) (from 0,
@@ -136,42 +122,33 @@ func read_rows(from: int, to: int) -> void:
 func draw_rows(from: int, to: int) -> void:
 	for row in range(from, mini(to, draw_count())):
 		var y := row - RING
-		# A cell lies near a turn when one of the sixteen corners round it
-		# does: the vertex rows y - 1 to y + 2; and calm within CALM_FAR of
-		# a corner, so four rows either way.
-		for vy in range(y - 4, y + 5):
-			_turns(vy)
+		# Calm within CALM_FAR of a corner, so four rows either way.
+		if _wanders:
+			for vy in range(y - 4, y + 5):
+				_turns(vy)
 		for x in range(-RING, _size.x + RING):
 			var cell := Vector2i(x, y)
 			var road := _weights.has(cell)
 			var open := _open.has(cell)
 			if not open and not road:
 				continue
-			var drawn := 0.0
-			if _zone.has(cell) and (road or _grassy.has(cell)) and not _paved.has(cell):
-				drawn = FILLS if _grassy.has(cell) and _inside_turn(cell) else ZONE
 			var edge := open and _near.has(cell)
-			if road and not _paved.has(cell):
+			if road:
 				for dy in range(-1, 2):
 					for dx in range(-1, 2):
 						edge = edge or _open.has(cell + Vector2i(dx, dy))
-			image.set_pixel(x + RING, y + RING, Color(_weights.get(cell, 0.0), 1.0 if open else 0.0, drawn, _alpha(cell, edge)))
+			image.set_pixel(x + RING, y + RING, Color(_weights.get(cell, 0.0), 1.0 if open else 0.0, 1.0 if _rutted.has(cell) else 0.0, _alpha(cell, edge)))
 
 
-## The vertices of row `vy` where the road turns or narrows on Shade's
-## grass: the cells round each, and a ring more, are near it; and where
-## roads wander, each cell's distance to the corners on any ground.
+## The vertices of row `vy` where the road's outline corners: each cell's
+## distance to the nearest.
 func _turns(vy: int) -> void:
 	if _vertex_rows.has(vy):
 		return
 	_vertex_rows[vy] = true
 	for vx in range(-RING, _size.x + RING + 1):
 		var vertex := Vector2i(vx, vy)
-		if _shaped(vertex):
-			for dy in range(-2, 2):
-				for dx in range(-2, 2):
-					_zone[vertex + Vector2i(dx, dy)] = true
-		if _wanders and _corners(vertex):
+		if _corners(vertex):
 			for dy in range(-4, 4):
 				for dx in range(-4, 4):
 					var cell := vertex + Vector2i(dx, dy)
@@ -182,8 +159,7 @@ func _turns(vy: int) -> void:
 
 ## Road cell `cell`'s weight: 1, or less over its lane's last cells before
 ## an end in the open (TAPER). A crossing, a bend or a square weighs whole.
-static func weight(look: Dictionary, beyond: Callable, cell: Vector2i) -> float:
-	var lane := RoadWear.lane_of(look, beyond, cell)
+static func weight(look: Dictionary, beyond: Callable, cell: Vector2i, lane := RoadWear.lane_of(look, beyond, cell)) -> float:
 	if lane.is_empty():
 		return 1.0
 	var from_end := ends_in(look, beyond, cell, lane[0])
@@ -210,36 +186,6 @@ static func ends_in(look: Dictionary, beyond: Callable, cell: Vector2i, axis: in
 	return nearest
 
 
-## Whether the road's outline turns or narrows at `vertex` (the corner its
-## cells (x - 1, y - 1) to (x, y) share) on Shade's grass: one or three of
-## them road, two across a diagonal, or two along a narrowing edge; and the
-## others grass. Inside a road (four of them) it's the edges that turn.
-func _shaped(vertex: Vector2i) -> bool:
-	var cells := [vertex + Vector2i(-1, -1), vertex + Vector2i(0, -1), vertex, vertex + Vector2i(-1, 0)]
-	var roads := 0
-	var narrows := false
-	for cell: Vector2i in cells:
-		if _paved.has(cell):
-			return false
-		if _weights.has(cell):
-			roads += 1
-			narrows = narrows or _weights[cell] < 1.0
-		elif not _grassy.has(cell):
-			return false
-	if roads == 2:
-		return narrows or _weights.has(cells[0]) == _weights.has(cells[2])
-	return roads == 1 or roads == 3
-
-
-## Whether road lies on two sides of `cell` at a right angle (inside a turn):
-## the road may fill its corner. Not a strip of ground between two roads.
-func _inside_turn(cell: Vector2i) -> bool:
-	var across := _weights.has(cell + Vector2i.LEFT) or _weights.has(cell + Vector2i.RIGHT)
-	var down := _weights.has(cell + Vector2i.UP) or _weights.has(cell + Vector2i.DOWN)
-	return across and down
-
-
-
 ## Whether the road's outline corners at `vertex` on any ground: a turn, a
 ## junction or an end (one or three of the cells round it road, or two
 ## across a diagonal), or a lane narrowing to its end.
@@ -256,14 +202,10 @@ func _corners(vertex: Vector2i) -> bool:
 
 ## The mask's alpha for `cell`: whether the road meets open ground there
 ## (`edge`, its top bit), and where roads wander how far they may (its low
-## seven bits, road_shape.gdshaderinc's road_calm): none on Shade's grass or
-## a road cell beside it, nor near a corner, easing in past it.
+## seven bits, road_shape.gdshaderinc's road_calm): not at all near a corner,
+## easing in past it.
 func _alpha(cell: Vector2i, edge: bool) -> float:
 	if not _wanders:
 		return 1.0 if edge else 0.0
 	var calm := clampf((_cornered.get(cell, CALM_FAR) - CALM_NEAR) / (CALM_FAR - CALM_NEAR), 0.0, 1.0)
-	for dy in range(-1, 2):
-		for dx in range(-1, 2):
-			if _grassy.has(cell + Vector2i(dx, dy)) and (_weights.has(cell) or (dx == 0 and dy == 0)):
-				calm = 0.0
 	return ((128 if edge else 0) + roundi(calm * 127.0)) / 255.0

@@ -8,9 +8,6 @@ class_name Meadow
 ## short by a road, trodden round a camp. Pure: KeptGround lays the push a
 ## few rows a frame and keeps it.
 
-## The noise's sheet, a side in texels (NOISE_TEXEL art pixels each in the
-## shader, so it comes round every 64 cells).
-const SHEET := 256
 ## The push's texels a side of a cell.
 const FINE := 4
 ## What a cell's tile does to the grass round it: [how much taller (under 0,
@@ -53,36 +50,33 @@ const TRAIL := -0.62
 const TRAIL_WIDE := 1.7
 const WANDER := 2.6
 
-static var _noise: ImageTexture
+## The land's sheets, made by tools/hand/ground.py: the uniform each is.
+const SHEETS := {
+	"land_inks": preload("res://assets/world/land_inks.png"),
+	"land_shapes": preload("res://assets/world/land_shapes.png"),
+	"land_grain": preload("res://assets/world/land_grain.png"),
+	"land_marks": preload("res://assets/world/land_marks.png"),
+}
 
 
-## The noise the grass's shapes are read from, made once a session.
-static func noise() -> ImageTexture:
-	if _noise == null:
-		var land := FastNoiseLite.new()
-		land.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-		land.frequency = 0.028
-		land.fractal_octaves = 3
-		land.fractal_gain = 0.45
-		land.seed = 5
-		# Bent by another, so a shape is a field's and not a bubble's.
-		land.domain_warp_enabled = true
-		land.domain_warp_amplitude = 18.0
-		land.domain_warp_frequency = 0.03
-		land.domain_warp_fractal_octaves = 2
-		_noise = ImageTexture.create_from_image(land.get_seamless_image(SHEET, SHEET))
-	return _noise
+## The grass's climate at `cell` of the Reach's plane: a half spring's, by
+## the town; to 0 as it dries down the south to Saltmere, to 1 as it deepens
+## east to the Deepwood (Greyhold's moor half as much).
+static func climate(cell: Vector2i) -> float:
+	var deep := smoothstep(82.0, 104.0, cell.x) * lerpf(0.45, 1.0, smoothstep(8.0, 28.0, cell.y))
+	return 0.5 + 0.5 * deep - 0.42 * smoothstep(40.0, 62.0, cell.y) * (1.0 - deep)
 
 
-## A push's colour: red how much taller than a half, green how thick.
-static func ink(push: Array) -> Color:
-	return Color(0.5 + float(push[0]) * 0.5, float(push[1]) * 0.5, 0.0)
+## A push's colour: red how much taller than a half, green how thick; blue
+## the climate there.
+static func ink(push: Array, climate_there := 0.5) -> Color:
+	return Color(0.5 + float(push[0]) * 0.5, float(push[1]) * 0.5, climate_there)
 
 
 ## The push of a map of `size` cells with `ring` more round it, a texel a
 ## cell, for its tiles to be laid on (KeptGround._meadow_rows).
 static func blank(size: Vector2i) -> Image:
-	var image := Image.create(size.x, size.y, false, Image.FORMAT_RG8)
+	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGB8)
 	image.fill(ink([0.0, 1.0]))
 	return image
 
@@ -98,7 +92,7 @@ static func tread_camps(image: Image, map_id: String, ring: int) -> void:
 			for x in range(-3, 4):
 				var at := home + Vector2i(x, y) + Vector2i.ONE * ring
 				if Vector2(x, y).length() <= CAMP_REACH and Rect2i(Vector2i.ZERO, image.get_size()).has_point(at):
-					image.set_pixelv(at, ink(CAMP))
+					image.set_pixelv(at, ink(CAMP, image.get_pixelv(at).b))
 
 
 ## `image` eased over the cells beside each, FINE texels a cell.
@@ -127,4 +121,4 @@ static func wear(image: Image, map_id: String, i: int, ring: int) -> void:
 					var worn := 1.0 - smoothstep(0.5, 1.0, Vector2(x, y).distance_to(at) / TRAIL_WIDE)
 					if worn > 0.0:
 						var was := image.get_pixel(x, y)
-						image.set_pixel(x, y, Color(minf(was.r, 0.5 + TRAIL * 0.5 * worn), minf(was.g, 1.0 - worn), 0.0))
+						image.set_pixel(x, y, Color(minf(was.r, 0.5 + TRAIL * 0.5 * worn), minf(was.g, 1.0 - worn), was.b))

@@ -259,18 +259,13 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 		kept.meadow_map = ImageTexture.create_from_image(kept.meadow_image)
 		kept.meadow_image = null)
 	slices.add_each("kept_detail", cell_slices, func(i: int) -> void: kept._detail_rows(i * ROWS_A_SLICE))
-	# The country roads' ends and turns (PIX-404): the village's streets, and
-	# a road the pack's stone paves (GroundLayer._plan_streets), keep their
-	# cells' shape. shortcut: the paving read at the first age, as every
-	# country street's is; one paved later needs the age in the fingerprint.
-	if data.id not in Rampart.MAPS:
-		var paved := Streets.plan(data.id, data.grid, 0)
-		var shaping := RoadShape.new(look, kept._beyond, data.size, paved, RoadShape.WANDERS.has(data.id))
-		slices.add_each("kept_roads", ceili(shaping.read_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
-			shaping.read_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
-		slices.add_each("kept_road_shape", ceili(shaping.draw_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
-			shaping.draw_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE)
-			kept.road_image = shaping.image)
+	# The edges of its roads and streets (PIX-404).
+	var shaping := RoadShape.new(look, kept._beyond, data.size, RoadShape.WANDERS.has(data.id))
+	slices.add_each("kept_roads", ceili(shaping.read_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
+		shaping.read_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE))
+	slices.add_each("kept_road_shape", ceili(shaping.draw_count() / float(ROWS_A_SLICE)), func(i: int) -> void:
+		shaping.draw_rows(i * ROWS_A_SLICE, (i + 1) * ROWS_A_SLICE)
+		kept.road_image = shaping.image)
 	# Saltmere's sand against its grass (PIX-551), a few rows a slice too.
 	var sanding: SandShape = SandShape.new(look, kept._beyond_read, data.size) if data.id in SandShape.MAPS else null
 	if sanding != null:
@@ -381,9 +376,8 @@ func _detail_rows(from: int) -> void:
 func _meadow_rows(from: int) -> void:
 	for y in range(from, mini(from + ROWS_A_SLICE, _data.size.y + _ring)):
 		for x in range(-_ring, _data.size.x + _ring):
-			var push: Array = Meadow.PUSH.get(_tiles[_index(Vector2i(x, y))], [])
-			if not push.is_empty():
-				meadow_image.set_pixel(x + _ring, y + _ring, Meadow.ink(push))
+			var push: Array = Meadow.PUSH.get(_tiles[_index(Vector2i(x, y))], [0.0, 1.0])
+			meadow_image.set_pixel(x + _ring, y + _ring, Meadow.ink(push, Meadow.climate(_origin + Vector2i(x, y)) if _plane else 0.5))
 
 
 ## Each cell's tile and ground terrain (PunyTerrain.ground_at), rows
@@ -739,10 +733,8 @@ func lay_block(ground_layer: TileMapLayer, rim_layer: TileMapLayer, crown_layer:
 
 ## Has `material` (region_tint) draw the meadow's grass (Meadow), or with
 ## `ground` off give what grows in it its green.
-func grow_meadow(material: ShaderMaterial, ground := true) -> void:
+func grow_meadow(material: ShaderMaterial) -> void:
 	material.set_shader_parameter("meadow_life", true)
-	material.set_shader_parameter("meadow_ground", ground)
-	material.set_shader_parameter("meadow_noise", Meadow.noise())
 	material.set_shader_parameter("meadow_map", meadow_map)
 	material.set_shader_parameter("meadow_origin", -Vector2.ONE * _ring * MapView.TILE)
 	material.set_shader_parameter("meadow_pixels", Vector2(meadow_map.get_size()) / Meadow.FINE * MapView.TILE)
@@ -808,7 +800,7 @@ static func bytes() -> int:
 		total += 2 * (kept.tint_image.get_width() * kept.tint_image.get_height() * 4 + kept.water_image.get_width() * kept.water_image.get_height() * 4)
 		if kept.road_image != null:
 			total += 2 * kept.road_image.get_width() * kept.road_image.get_height() * 4
-		total += kept.meadow_map.get_width() * kept.meadow_map.get_height() * 2
+		total += kept.meadow_map.get_width() * kept.meadow_map.get_height() * 3
 	for drawing: String in _decks:
 		for deck: Array in (_decks[drawing]["decks"] as Dictionary).values():
 			total += deck.size() * 24
