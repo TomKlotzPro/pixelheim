@@ -122,7 +122,7 @@ choice-post-stair | --map saltmere --post stair_reply --chose fenwick_locket:spa
 # stones, Linnea's lily grabbed while sliding past it on the black ice.
 errand-lens | --map seacave --taken brin_lens --level 12 --tide 1 --at 35,23 clear --walk r,r --wait 0.3 --lang en | cell=\(3[78], 23\) tide=low .* plate=The lens, and behind it the monster: .*the size of a button\. | quest dungeon
 errand-lens-high | --map seacave --taken brin_lens --level 12 --tide 9 --at 35,23 clear --walk r,r --wait 0.3 --lang en | cell=\(35, 23\) tide=high .* plate= | quest dungeon
-errand-lens-thanks | --map saltmere --seen maren_tin --delivered letter_wenna,brin_crabs --ready brin_lens --talk-to saltmere_brin --lang en | open=dialogue_box said=A BUTTON\?.*Not a word to Ola\. | quest field
+errand-lens-thanks | --map saltmere --seen maren_tin --delivered letter_wenna,brin_crabs --ready brin_lens --talk-to saltmere_brin --lang en | open=dialogue_box said=A button\?.*Not a word to Ola\. | quest field
 errand-basket | --map deepwood --taken tomas_golems --level 20 --at 52,44 clear --walk r --wait 0.3 --lang en | cell=\(53, 44\) plate=Tomas's basket, set down with great care\..* | quest field
 errand-lily | --map icecave_lake --taken linnea_lilies --level 20 --at 18,15 clear --walk r --wait 3 --lang en | cell=\(41, 15\) slid=1 still .* plate=You snatch the lily and keep going\..* | quest dungeon
 #
