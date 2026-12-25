@@ -11,8 +11,6 @@ class_name Book
 
 const DIR := "res://assets/ui/book/"
 const PX := 3
-## How far the courier's hand leans.
-const LEAN := 0.18
 
 static var _doc := {}
 
@@ -97,6 +95,7 @@ static func sized(label: Label, px: int, bold := false) -> Label:
 
 ## The courier's own hand: the words' face, leaning (from 24 px).
 static func hand() -> Font:
+	const LEAN := 0.18
 	var font := FontVariation.new()
 	font.base_font = UiStyle.body_font(true)
 	font.variation_transform = Transform2D(Vector2(1.0, LEAN), Vector2.DOWN, Vector2.ZERO)

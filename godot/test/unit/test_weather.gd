@@ -77,7 +77,7 @@ func test_what_falls_over_the_view() -> void:
 	var drop := Atmosphere.picture(["x", "."]).get_image()
 	assert_eq(drop.get_pixel(0, 0).a, 1.0)
 	assert_eq(drop.get_pixel(0, 1).a, 0.0)
-	for node: CPUParticles2D in [Atmosphere._drops(), Atmosphere._splashes(), Atmosphere._snow(), Atmosphere._embers(), Atmosphere._spray()]:
+	for node: CPUParticles2D in [Atmosphere._drops(), Atmosphere._splashes(), Atmosphere.snow(), Atmosphere.embers(), Atmosphere._spray()]:
 		autofree(node)
 		assert_eq(node.emission_shape, CPUParticles2D.EMISSION_SHAPE_RECTANGLE, "it covers the view")
 		assert_eq(node.preprocess, node.lifetime, "it's already falling on arrival")

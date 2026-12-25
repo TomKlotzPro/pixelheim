@@ -4,8 +4,8 @@ extends Screen
 ## A story moment (PIX-31): a scene from assets/data/story.json played as
 ## ordered steps over a letterboxed stage, so writing one is editing data.
 ## Steps that hold the scene (a caption, a fade, the logo, a wait) play in
-## turn; the rest (a tint, falling ash, a shake, an actor crossing, a story
-## theme starting) start and run alongside. E, Space or Enter moves on to the next line; Esc skips to
+## turn; the rest (a tint, a shake, an actor crossing, a story theme starting)
+## start and run alongside. E, Space or Enter moves on to the next line; Esc skips to
 ## the end. With Reduce motion nothing moves or shakes and fades are cuts,
 ## but every line still holds long enough to read.
 ##
@@ -37,7 +37,7 @@ const TYPE_S := 0.035
 ## The least a line stands whole once it has typed itself out (s).
 const WHOLE_S := 1.2
 ## What a step can be.
-const KINDS := ["stage", "fade", "caption", "card", "tint", "ash", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "sky", "glow", "sound", "dream", "show", "lamps"]
+const KINDS := ["stage", "fade", "caption", "card", "tint", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "glow", "sound", "dream", "show", "lamps"]
 ## The longest a scene holds its frame for its theme's pack (the web's,
 ## PIX-518), in seconds: past them it plays to the game's own tune.
 const THEME_WAIT_S := 6.0
@@ -87,7 +87,6 @@ var shaker: Control
 var stage: Control
 var actors: Node2D
 var tint: ColorRect
-var ash: CPUParticles2D
 var caption: Label
 ## The letterbox's lower bar, which a tall caption raises.
 var lower: ColorRect
@@ -189,8 +188,6 @@ func _open() -> void:
 	shaker.add_child(actors)
 	tint = _sheet(Color(0, 0, 0, 0))
 	add_child(tint)
-	ash = _ash()
-	add_child(ash)
 	for step: Dictionary in steps:
 		if step.has("picture"):
 			_to_load.append_array(StoryPicture.files(step["picture"]))
@@ -475,8 +472,6 @@ func _run(step: Dictionary) -> void:
 			_glide(step)
 		"clock":
 			_turn(step)
-		"sky":
-			_redden(step)
 		"glow":
 			_glow(step)
 		"sound":
@@ -513,9 +508,6 @@ func _run(step: Dictionary) -> void:
 				tint.color = color
 			else:
 				create_tween().tween_property(tint, "color", color, float(step.get("seconds", 1.0))).from(Color(color, 0.0))
-		"ash":
-			ash.emitting = true
-			ash.visible = true
 		"shake":
 			# The story's ground is heard even where reduced motion keeps the
 			# picture still; the logo's slam shakes in silence (PIX-413).
@@ -607,7 +599,7 @@ func _line(text: String, hold: float) -> void:
 		_typing.tween_property(caption, "visible_ratio", 1.0, text.length() * TYPE_S)
 
 
-## A new backdrop: what was on stage goes, with its actors, tint and ash.
+## A new backdrop: what was on stage goes, with its actors and tint.
 func _stage(step: Dictionary) -> void:
 	var name := String(step["stage"])
 	for node: Node in stage.get_children() + actors.get_children() + get_tree().get_nodes_in_group(STAGED):
@@ -618,8 +610,6 @@ func _stage(step: Dictionary) -> void:
 	_quake = Vector3.ZERO
 	cast.clear()
 	tint.color = Color(0, 0, 0, 0)
-	ash.emitting = false
-	ash.visible = false
 	if _line_until <= 0.0:
 		caption.text = ""
 	_rest_world(name != "world")
@@ -755,7 +745,6 @@ func _give_back() -> void:
 	if _took.has("lamps"):
 		world.view.light_lamps(world.view.lamps.size())
 	var camera := world.camera_rig.camera
-	world.lights.story = 0.0
 	camera.offset = Vector2.ZERO
 	camera.zoom = _took["zoom"]
 	var modes: Dictionary = _took["modes"]
@@ -853,17 +842,6 @@ func _turn(step: Dictionary) -> void:
 			world.folk.keep_hours(), world.lights)
 
 
-## The sky goes `color` over the place (LightRig.story), over `seconds`; at
-## once with Reduce motion, a fade being a cut there.
-func _redden(step: Dictionary) -> void:
-	if not _placed:
-		return
-	world.lights.story_light = Color(String(step.get("color", Lights.ASH_NIGHT.to_html())))
-	var from := world.lights.story
-	var to := float(step.get("share", 1.0))
-	_track(float(step.get("seconds", 1.0)), func(share: float) -> void: world.lights.story = lerpf(from, to, share), world.lights, false, still)
-
-
 ## A great light in the place at `cell`, reaching `radius` pixels (the
 ## summit's glow behind the ridge): `energy` at full dark, breathing unless
 ## `steady`. Named, a later step turns it up or down (`energy`, over
@@ -920,20 +898,14 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 		pixel = 1.0
 	sprite.scale = Vector2.ONE * pixel
 	sprite.position = Vector2(0, PunyArt.lift(spec) * size)
-	if step.get("silhouette", false):
-		# Its shadow on the roofs, with `alpha`.
-		sprite.modulate = Color(0.04, 0.02, 0.06, float(step.get("alpha", 1.0)))
-		# Over the roofs: it flies.
-		body.z_index = 50
-	else:
-		sprite.material = Npc.rim_material()
-		body.add_child(preload("res://scripts/enemy.gd").ground_shadow(sprite, pixel, sprite.position.y))
-		if anew != null:
-			EnemyDrawing.shine_on(sprite, anew.shining)
-		# Its feet on that shadow, which its front frame measures: Shade's
-		# dragon is drawn higher in its frame from the side.
-		if not step.get("fly", false):
-			sprite.position.y += (_feet(sprite.sprite_frames, "down") - _feet(sprite.sprite_frames, String(step.get("dir", "down")))) * pixel
+	sprite.material = Npc.rim_material()
+	body.add_child(preload("res://scripts/enemy.gd").ground_shadow(sprite, pixel, sprite.position.y))
+	if anew != null:
+		EnemyDrawing.shine_on(sprite, anew.shining)
+	# Its feet on that shadow, which its front frame measures: Shade's
+	# dragon is drawn higher in its frame from the side.
+	if not step.get("fly", false):
+		sprite.position.y += (_feet(sprite.sprite_frames, "down") - _feet(sprite.sprite_frames, String(step.get("dir", "down")))) * pixel
 	if step.has("tint"):
 		sprite.self_modulate = Color(String(step["tint"]))
 	# Over the roofs (`fly`): Fafnyr going home.
@@ -958,11 +930,10 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 	var lengths: Array[float] = [0.0]
 	for i in range(1, points.size()):
 		lengths.append(lengths[-1] + points[i - 1].distance_to(points[i]))
-	var back := float(step.get("back", 0.0)) * World.TILE
 	var anim := String(step.get("anim", "walk"))
 	var ground := sprite.position.y
 	_track(float(step.get("seconds", 6.0)), func(share: float) -> void:
-		var along := minf(lengths[-1] * (0.0 if apart else share) - back, lengths[-1])
+		var along := lengths[-1] * (0.0 if apart else share)
 		var leg := 1
 		while leg < points.size() - 1 and along > lengths[leg]:
 			leg += 1
@@ -1195,8 +1166,6 @@ func _actor(step: Dictionary) -> void:
 	sprite.set_meta("art_scale", float(step.get("scale", 1.0 if on_cell else 3.0)))
 	sprite.scale = Vector2.ONE * float(sprite.get_meta("art_scale")) * (world_zoom() if on_cell else 1.0)
 	_animate(sprite, step)
-	if step.get("silhouette", false):
-		sprite.modulate = Color(0.04, 0.02, 0.06)
 	if step.has("tint"):
 		sprite.self_modulate = Color(step["tint"])
 	if on_cell:
@@ -1275,30 +1244,6 @@ func _shake(strength: float, seconds: float) -> void:
 		var fade := 1.0 - float(i) / steps_count
 		shake.tween_property(shaker, "position", Vector2(randf_range(-1, 1), randf_range(-1, 1)) * strength * fade, 0.05)
 	shake.tween_property(shaker, "position", Vector2.ZERO, 0.05)
-
-
-## Ash falling over everything once the mountain wakes.
-func _ash() -> CPUParticles2D:
-	var flakes := CPUParticles2D.new()
-	flakes.position = Vector2(VIEW.x / 2, -10)
-	flakes.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	flakes.emission_rect_extents = Vector2(VIEW.x / 2, 4)
-	flakes.amount = 70
-	flakes.lifetime = 7.0
-	flakes.preprocess = 7.0
-	flakes.direction = Vector2(-0.3, 1)
-	flakes.spread = 20.0
-	flakes.gravity = Vector2(-6, 18)
-	flakes.initial_velocity_min = 20.0
-	flakes.initial_velocity_max = 50.0
-	flakes.scale_amount_min = 2.0
-	flakes.scale_amount_max = 4.0
-	flakes.color = Color(0.72, 0.68, 0.7, 0.75)
-	flakes.emitting = false
-	flakes.visible = false
-	if GameState.settings.reduce_motion:
-		flakes.speed_scale = 0.0
-	return flakes
 
 
 ## PIXELHEIM slammed onto the dark with a flash: the game's logo, so in

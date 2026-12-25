@@ -139,7 +139,7 @@ func test_a_timed_step_waits_for_the_clock_and_e_passes_to_the_next_line() -> vo
 	get_tree().root.add_child(scene)
 	scene.steps = [
 		{"kind": "caption", "text": "One.", "hold": 3.0, "t": 1.0},
-		{"kind": "ash", "t": 5.0},
+		{"kind": "tint", "color": "ff0000", "t": 5.0},
 		{"kind": "caption", "text": "Two.", "hold": 3.0, "t": 9.0},
 		{"kind": "wait", "seconds": 60.0},
 	]
@@ -150,13 +150,13 @@ func test_a_timed_step_waits_for_the_clock_and_e_passes_to_the_next_line() -> vo
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert_eq(scene.caption.text, "One.")
-	assert_false(scene.ash.emitting, "the scene goes on under a line, each step at its own second")
+	assert_eq(scene.tint.color.r, 0.0, "the scene goes on under a line, each step at its own second")
 	# E on a line still typing shows it whole and passes nothing (PIX-513).
 	scene.advance = true
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert_eq([scene.caption.text, scene.caption.visible_ratio], ["One.", 1.0])
-	assert_false(scene.ash.emitting)
+	assert_eq(scene.tint.color.r, 0.0)
 	scene.clock = 4.2
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -167,7 +167,7 @@ func test_a_timed_step_waits_for_the_clock_and_e_passes_to_the_next_line() -> vo
 		await get_tree().process_frame
 	assert_eq(scene.caption.text, "Two.")
 	assert_almost_eq(scene.clock, 9.0, 0.2, "the clock is the next line's")
-	assert_true(scene.ash.emitting, "what lay between was played, not waited for")
+	assert_eq(scene.tint.color.r, 1.0, "what lay between was played, not waited for")
 	assert_false(scene.finished)
 	scene.finish()
 	await get_tree().process_frame
