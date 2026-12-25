@@ -158,10 +158,14 @@ vec2 bank_land(vec2 local_px, vec2 map_px, vec2 sheet_pixel, int fallback, vec2 
 // out from its bank, `deep` 0 to 1. Its streaks are a pixel tall: where two
 // tones meet they meet in level strokes, never in a dither.
 int water_tone(vec2 w, float d, float deep) {
-	float drift = 0.5 * value_noise(w / vec2(46.0, 9.0) + 51.3) + 0.3 * value_noise(w / vec2(17.0, 3.0) + 7.7)
-		+ 0.2 * value_noise(w / vec2(7.0, 1.0) + 3.1);
-	if (d < BANK_FACE * 1.5 + 5.0 * value_noise(w / vec2(9.0, 2.0) + 5.6) && drift > 0.36) {
-		return 3;
+	// The quickest of the three is a noise along its own row alone.
+	vec2 dash = vec2(floor(w.x / 7.0), w.y + 3.1);
+	float ragged = mix(hash(dash), hash(dash + vec2(1.0, 0.0)), smoothstep(0.0, 1.0, fract(w.x / 7.0)));
+	float drift = 0.5 * value_noise(w / vec2(46.0, 9.0) + 51.3) + 0.3 * value_noise(w / vec2(17.0, 3.0) + 7.7) + 0.2 * ragged;
+	if (d < BANK_FACE * 1.5 + 5.0 && drift > 0.36) {
+		if (d < BANK_FACE * 1.5 + 5.0 * value_noise(w / vec2(9.0, 2.0) + 5.6)) {
+			return 3;
+		}
 	}
 	return drift > 0.53 + 0.12 * deep ? 3 : (drift < 0.28 + 0.15 * deep ? 1 : 2);
 }
@@ -438,7 +442,7 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 	// The water's own place, carried along by the current.
 	vec2 w = floor(px) - floor(flow * world_time * DRIFT_SPEED);
 	int ink = water_tone(w, under ? out_px - BANK_SHADE : out_px, deep);
-	if (still && tone != TONE_ICE) {
+	if (still && tone != TONE_ICE && deep > 0.55) {
 		// Dark at its heart: a pool one can't see the bottom of.
 		ink = deep > 0.55 + 0.5 * value_noise(w / vec2(31.0, 6.0) + 17.2) ? max(ink - 1, 0) : ink;
 	}
@@ -464,9 +468,9 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 		} else if (tone != TONE_MIRE) {
 			vec2 spark = floor(s / vec2(37.0, 23.0));
 			float turn = floor(world_time * 1.1 + hash(spark) * 9.0);
-			vec2 off = abs(s - spark * vec2(37.0, 23.0) - floor(vec2(3.0) + vec2(hash(spark + turn), hash(spark + turn + 4.0)) * vec2(31.0, 17.0)));
-			if (off.x + off.y < 1.5 && hash(spark + turn * 3.7) > 0.72) {
-				water = off.x + off.y < 0.5 ? INK_PLASTER[5] : water_ink(tone, 5);
+			if (hash(spark + turn * 3.7) > 0.72) {
+				vec2 off = abs(s - spark * vec2(37.0, 23.0) - floor(vec2(3.0) + vec2(hash(spark + turn), hash(spark + turn + 4.0)) * vec2(31.0, 17.0)));
+				water = off.x + off.y < 0.5 ? INK_PLASTER[5] : (off.x + off.y < 1.5 ? water_ink(tone, 5) : water);
 			}
 		} else {
 			int bubble = mire_bubble(floor(px));
@@ -480,7 +484,6 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 	vec2 into = local_px - vec2(cell) * CELL;
 	ivec2 size = textureSize(water_map, 0);
 	bool spanned = span_at(cell);
-	float churn = sin(world_time * 3.1 + (px.x + px.y) * 0.9) + sin(world_time * 1.7 - (px.x - px.y) * 0.5);
 	for (int side = 0; side < 4; side++) {
 		ivec2 toward = side == 0 ? ivec2(-1, 0) : (side == 1 ? ivec2(1, 0) : (side == 2 ? ivec2(0, -1) : ivec2(0, 1)));
 		ivec2 next = cell + toward;
@@ -517,6 +520,7 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 			// and now and then a pile quiet a while, its heap drawn in to
 			// nothing first.
 			float up = foam_up(sin(world_time * 0.7 + pace * TAU + 1.3), -0.2, QUIET_EASE);
+			float churn = sin(world_time * 3.1 + (px.x + px.y) * 0.9) + sin(world_time * 1.7 - (px.x - px.y) * 0.5);
 			float heap = up * (PILE_R * (0.6 + 0.6 * pace) * (0.2 + 0.8 * sin(world_time * (1.6 + 1.4 * pace) + beat * TAU)) + 0.25 * churn + 1.0) - 1.0;
 			float ring = length(vec2(off * 1.3, edge));
 			if (ring < heap + 1.0) {
@@ -563,10 +567,12 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 	} else if (tone == TONE_DEEP && in_water > 6.0) {
 		vec2 drifting = floor(px + vec2(world_time * 0.6, sin(world_time * 0.3) * 1.5));
 		vec2 leaf = floor(drifting / 19.0);
-		vec2 spot = leaf * 19.0 + floor(vec2(hash(leaf + 2.2), hash(leaf + 4.9)) * 15.0) + 2.0;
-		if (hash(leaf + 0.9) > 0.86 && (drifting == spot || drifting == spot + vec2(1.0, 0.0))) {
-			water = hash(leaf + 6.6) > 0.5 ? INK_EARTH[4] : INK_GRASS[4];
-			made = INLAND_THING;
+		if (hash(leaf + 0.9) > 0.86) {
+			vec2 spot = leaf * 19.0 + floor(vec2(hash(leaf + 2.2), hash(leaf + 4.9)) * 15.0) + 2.0;
+			if (drifting == spot || drifting == spot + vec2(1.0, 0.0)) {
+				water = hash(leaf + 6.6) > 0.5 ? INK_EARTH[4] : INK_GRASS[4];
+				made = INLAND_THING;
+			}
 		}
 	}
 	base = water;
