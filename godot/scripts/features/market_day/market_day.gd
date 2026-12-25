@@ -41,10 +41,10 @@ const GOODS := [
 ## The barker's cry: one every so many seconds, heard within so many cells.
 const CRY_EVERY := 9
 const CRY_REACH := 9.0
-## Its words stand this far off his figure (cry_spot), rise at most as far
-## as a big word does (WorldFx.float_text), and keep this much air either
-## side (WorldFx.SIDE_AIR) and a pixel above and below of what they keep
-## clear.
+## Its words stand this far off his figure (cry_spot), but a pixel over his
+## head (the City's fountain leaves 11 px there), rise at most as far as a
+## big word does (WorldFx.float_text), and keep this much air either side
+## (WorldFx.SIDE_AIR) and a pixel above and below of what they keep clear.
 const CRY_CLEAR := 2.0
 const CRY_RISE := 16.0
 const CRY_AIR := Vector2(3.0, 1.0)
@@ -127,7 +127,7 @@ static func cry(second: int) -> String:
 static func cry_spot(ink: Rect2, figure: Rect2, keep: Array[Rect2]) -> Vector3:
 	var mid := figure.get_center().x - ink.size.x / 2.0
 	var waist := figure.end.y - CRY_CLEAR - ink.size.y
-	var over := Vector2(mid, figure.position.y - CRY_CLEAR - ink.size.y)
+	var over := Vector2(mid, figure.position.y - CRY_AIR.y - ink.size.y)
 	var spots: Array[Vector2] = [over]
 	# Beside him, then out by the hero's air: past the hero at his feet.
 	for off: float in [CRY_CLEAR, CRY_CLEAR + HERO_AIR.x]:
