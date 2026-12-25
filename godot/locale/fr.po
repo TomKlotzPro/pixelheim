@@ -26000,10 +26000,6 @@ msgstr "%s vous barre la route : pas de fuite avant la fin du combat."
 msgid "New at home: %s."
 msgstr "Nouveau à la maison : %s."
 
-#: scripts/world.gd
-msgid "no map "
-msgstr ""
-
 #: scripts/world_bells.gd
 msgid "Dong!"
 msgstr "Dong !"

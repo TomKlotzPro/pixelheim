@@ -82,7 +82,7 @@ func _ready() -> void:
 		if flags.has("--screenshot") or DisplayServer.get_name() == "headless":
 			get_tree().quit(1)
 		return
-	if flags.has("--screenshot") and "no map " + flags.value("--map") in flags.problems:
+	if flags.has("--screenshot") and not flags.has_place():
 		# No world to hold still: the run would idle for ever.
 		push_error("no map " + flags.value("--map"))
 		process_mode = Node.PROCESS_MODE_DISABLED
