@@ -10053,11 +10053,23 @@ msgid "(He takes off his crown and holds it out.) For the carriage. I always pai
 msgstr ""
 
 #: assets/data/combat.json
+msgid "(Rimefang curls up round the little flame. It holds its breath, so as not to blow it out.)"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "(The Hollow Captain staggers and lowers his sword. Now he'll listen.)"
 msgstr ""
 
 #: assets/data/combat.json
 msgid "(The Hollow King looks at the five of them in a row, and counts them once more to be sure.)"
+msgstr ""
+
+#: assets/data/combat.json
+msgid "(The lantern has to go home. So you light your sealing candle from it, all two inches of it, and set that down instead.)"
 msgstr ""
 
 #: assets/data/combat.json
@@ -11489,6 +11501,10 @@ msgid "Rimefang"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Rimefang is asleep. Mind the candle."
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Rimefang rears up - the glass hall frosts over!"
 msgstr ""
 
@@ -12169,6 +12185,10 @@ msgid "Warlord"
 msgstr ""
 
 #: assets/data/combat.json
+msgid "Warm at last"
+msgstr ""
+
+#: assets/data/combat.json
 msgid "Warpath"
 msgstr ""
 
@@ -12561,6 +12581,10 @@ msgid "Behind the Hollow King's throne the bars on the old kings' own stair swin
 msgstr ""
 
 #: assets/data/depths.json
+msgid "Beside Rimefang's bed the ice splits over an old stair: straight back to the foot of Liane's stair."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Duty roster. First watch: Ida. Second: Oswin. Dawn: Rolf, if somebody wakes him."
 msgstr ""
 
@@ -12754,10 +12778,6 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "Where Captain Hale lay down, a flagstone lifts on a stair: straight up to the foot of the keep's stair."
-msgstr ""
-
-#: assets/data/depths.json
-msgid "Where Rimefang fell, the ice splits over an old stair: straight back to the foot of Liane's stair."
 msgstr ""
 
 #: assets/data/depths.json
@@ -13374,6 +13394,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "A dragon on her chimney and Hilda's smiled twice this year. Twice! I've sent ore to celebrate."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "A dragon, asleep round a candle! I slept with a candle till I was nine. ...Eleven."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -14373,11 +14397,11 @@ msgid "Rested on Tam's stew: more XP for %d fights."
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Rimefang's gone and nobody's bitten. I've nothing to rub snow on but Gunnar's nose. He isn't grateful."
+msgid "Rimefang had blown its candle out in its sleep, and was looking very guilty about it. I left it a longer one."
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Rimefang's gone and the down wagon's still stuck. I'd really hoped that was Rimefang."
+msgid "Rimefang's sound asleep and the down wagon's still stuck. I'd really hoped that was Rimefang."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -14482,6 +14506,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Snikt writes letters now. To the inn lady. About biscuits. Spelling is important."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "So nobody killed {beast}. It was COLD! My mother wants to knit it something. She's measuring the barn."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -15070,6 +15098,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "You knocked on every door in the Reach. Now they all write to me! To complain! From THREE towns!"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "You left Rimefang your candle? Then I'll take it a fresh one on Thursdays. Don't tell Gunnar. He counts the candles."
 msgstr ""
 
 #: assets/data/npcs.json

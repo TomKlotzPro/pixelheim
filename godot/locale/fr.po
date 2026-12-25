@@ -10053,12 +10053,24 @@ msgid "(He takes off his crown and holds it out.) For the carriage. I always pai
 msgstr "(Il retire sa couronne et vous la tend.) Pour le port. J'ai toujours payé le port."
 
 #: assets/data/combat.json
+msgid "(Rimefang curls up round the little flame. It holds its breath, so as not to blow it out.)"
+msgstr "(Crocgivre s'enroule autour de la petite flamme. Et retient son souffle, pour ne pas l'éteindre.)"
+
+#: assets/data/combat.json
+msgid "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)"
+msgstr "(Crocgivre s'affaisse autour de la lanterne. Ce n'est pas un grondement. Ce sont ses dents qui claquent.)"
+
+#: assets/data/combat.json
 msgid "(The Hollow Captain staggers and lowers his sword. Now he'll listen.)"
 msgstr "(Le Capitaine creux chancelle et abaisse son épée. Maintenant, il écoutera.)"
 
 #: assets/data/combat.json
 msgid "(The Hollow King looks at the five of them in a row, and counts them once more to be sure.)"
 msgstr "(Le Roi Creux les regarde, tous les cinq bien alignés, et les recompte une dernière fois, pour être sûr.)"
+
+#: assets/data/combat.json
+msgid "(The lantern has to go home. So you light your sealing candle from it, all two inches of it, and set that down instead.)"
+msgstr "(La lanterne doit rentrer à la maison. Alors vous y allumez votre bougie à cacheter, deux doigts de cire en tout, et vous la laissez à sa place.)"
 
 #: assets/data/combat.json
 msgid "(You give him Maren's line.) \"Oskar isn't coming home. Stand down, Captain.\""
@@ -11489,6 +11501,10 @@ msgid "Rimefang"
 msgstr "Crocgivre"
 
 #: assets/data/combat.json
+msgid "Rimefang is asleep. Mind the candle."
+msgstr "Crocgivre dort. Attention à la bougie."
+
+#: assets/data/combat.json
 msgid "Rimefang rears up - the glass hall frosts over!"
 msgstr "Crocgivre se cabre - la salle de verre se couvre de givre !"
 
@@ -12169,6 +12185,10 @@ msgid "Warlord"
 msgstr "Seigneur de guerre"
 
 #: assets/data/combat.json
+msgid "Warm at last"
+msgstr "Enfin au chaud"
+
+#: assets/data/combat.json
 msgid "Warpath"
 msgstr "Sentier de la guerre"
 
@@ -12561,6 +12581,10 @@ msgid "Behind the Hollow King's throne the bars on the old kings' own stair swin
 msgstr "Derrière le trône du Roi Creux, la grille de l'escalier des anciens rois s'ouvre : un chemin tout droit vers le haut, par la porte sous le sommet, jusqu'à l'air de la montagne."
 
 #: assets/data/depths.json
+msgid "Beside Rimefang's bed the ice splits over an old stair: straight back to the foot of Liane's stair."
+msgstr "À côté du lit de Crocgivre, la glace se fend sur un vieil escalier : tout droit jusqu'au pied de l'escalier de Liane."
+
+#: assets/data/depths.json
 msgid "Duty roster. First watch: Ida. Second: Oswin. Dawn: Rolf, if somebody wakes him."
 msgstr "Tour de garde. D'abord Ida. Ensuite Oswin. À l'aube, Rolf, si on le réveille."
 
@@ -12755,10 +12779,6 @@ msgstr "Ce qui reste d'un bateau de pêche, coincé dans la roche : celui qui 
 #: assets/data/depths.json
 msgid "Where Captain Hale lay down, a flagstone lifts on a stair: straight up to the foot of the keep's stair."
 msgstr "Là où le capitaine Hale s'est couché, une dalle se soulève sur un escalier : tout droit vers le haut, jusqu'au pied de l'escalier du donjon."
-
-#: assets/data/depths.json
-msgid "Where Rimefang fell, the ice splits over an old stair: straight back to the foot of Liane's stair."
-msgstr "Là où Crocgivre est tombé, la glace se fend sur un vieil escalier : tout droit jusqu'au pied de l'escalier de Liane."
 
 #: assets/data/depths.json
 msgid "Where the Hollow King stood, the gold slides off an old stair: straight up to the door under the summit."
@@ -13375,6 +13395,10 @@ msgstr "Un dragon qui allume les lampes ! De mon temps, c'était un gamin avec
 #: assets/data/npcs.json
 msgid "A dragon on her chimney and Hilda's smiled twice this year. Twice! I've sent ore to celebrate."
 msgstr "Un dragon sur sa cheminée, et Hilda a souri deux fois cette année. Deux fois ! J'ai envoyé du minerai pour fêter ça."
+
+#: assets/data/npcs.json
+msgid "A dragon, asleep round a candle! I slept with a candle till I was nine. ...Eleven."
+msgstr "Un dragon qui dort autour d'une bougie ! Moi, j'ai dormi avec une bougie jusqu'à neuf ans. ...Onze."
 
 #: assets/data/npcs.json
 msgid "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning."
@@ -14373,12 +14397,12 @@ msgid "Rested on Tam's stew: more XP for %d fights."
 msgstr "Le ragoût de Tam : plus d'XP pour %d combats."
 
 #: assets/data/npcs.json
-msgid "Rimefang's gone and nobody's bitten. I've nothing to rub snow on but Gunnar's nose. He isn't grateful."
-msgstr "Plus de Crocgivre, et plus personne de mordu. Il ne me reste que le nez de Gunnar à frotter de neige. Il n'est pas reconnaissant."
+msgid "Rimefang had blown its candle out in its sleep, and was looking very guilty about it. I left it a longer one."
+msgstr "Crocgivre avait soufflé sa bougie en dormant, et prenait un air très coupable. J'en ai laissé une plus longue."
 
 #: assets/data/npcs.json
-msgid "Rimefang's gone and the down wagon's still stuck. I'd really hoped that was Rimefang."
-msgstr "Crocgivre n'est plus là et le chariot qui descend est toujours coincé. J'espérais vraiment que c'était lui."
+msgid "Rimefang's sound asleep and the down wagon's still stuck. I'd really hoped that was Rimefang."
+msgstr "Crocgivre dort à poings fermés et le chariot qui descend est toujours coincé. J'espérais vraiment que c'était lui."
 
 #: assets/data/npcs.json
 msgid "Roll up, roll up! Three rings, one peg - land two and the prize is yours!"
@@ -14483,6 +14507,10 @@ msgstr "Snikt m'a emprunté ma bonne pioche et me l'a rendue plus affûtée. Je 
 #: assets/data/npcs.json
 msgid "Snikt writes letters now. To the inn lady. About biscuits. Spelling is important."
 msgstr "Snikt écrit des lettres, maintenant. À la dame de l'auberge. Pour les biscuits. L'orthographe, c'est important."
+
+#: assets/data/npcs.json
+msgid "So nobody killed {beast}. It was COLD! My mother wants to knit it something. She's measuring the barn."
+msgstr "Alors personne n'a tué {beast}. Il avait FROID ! Ma mère veut lui tricoter quelque chose. Elle mesure la grange."
 
 #: assets/data/npcs.json
 msgid "So that's {wish}, up overnight. I'd like a wish too. I'm still thinking. It'll be a big one."
@@ -15071,6 +15099,10 @@ msgstr "T'as eu {name} ! {name}, aussi énorme que sur l'avis ? PLUS ÉNORME
 #: assets/data/npcs.json
 msgid "You knocked on every door in the Reach. Now they all write to me! To complain! From THREE towns!"
 msgstr "Vous avez frappé à toutes les portes, et on m'écrit de partout ! Des réclamations ! De TROIS villes !"
+
+#: assets/data/npcs.json
+msgid "You left Rimefang your candle? Then I'll take it a fresh one on Thursdays. Don't tell Gunnar. He counts the candles."
+msgstr "Vous avez laissé votre bougie à Crocgivre ? Alors je lui en porterai une neuve le jeudi. Pas un mot à Gunnar. Il compte les bougies."
 
 #: assets/data/npcs.json
 msgid "You match! All of it matches! Pip's socks don't even match each other."

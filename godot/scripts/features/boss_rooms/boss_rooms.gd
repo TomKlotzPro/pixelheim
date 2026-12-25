@@ -7,8 +7,9 @@ extends MapLayer
 ## - the Seam Warden's: a heart of black ore kept warm on a bed of embers;
 ## - the Hollow Captain's: the garrison's long table, laid and never sat at,
 ##   his chair at its head under their standards;
-## - Rimefang's: a mammoth it dragged in, Liane's lantern in its ribs, and a
-##   ring of ice (the hall's six columns);
+## - Rimefang's: a mammoth it dragged in, Liane's lantern in its ribs, a ring
+##   of ice (the hall's six columns), and what its fight makes of the floor
+##   (GlassHall);
 ## - the Hollow King's: his throne between two heaps of gold.
 ## What stands here has its foot on cells the map itself blocks (`wreck` in
 ## three of the maps, the ice hall's columns, the hoard's set piece in the
@@ -158,6 +159,7 @@ static func _nest(view: MapView, room: Node2D) -> void:
 		glow.texture = Lights.glow_texture(34, Lights.FIRE, 0.4, 6, true)
 		glow.material = Lights.glow()
 		lantern.add_child(glow)
+	room.add_child(GlassHall.new(view))
 
 
 ## The King's throne in the hoard's set piece, its urns and strongboxes

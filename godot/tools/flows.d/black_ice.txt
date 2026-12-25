@@ -13,3 +13,10 @@ ice-foe | --map icecave fight --foe skeleton --at 18,8 --foe-at 19,8 --wait 1 | 
 # Thrown two cells into a pillar, hero and foe each lose a tenth: the grace
 # the blow gives the hero doesn't spare them the wall.
 ice-slam | --map icecave --at 17,6 --throw 19,9 | cell=\(19, 6\) thrown=hero (\d+)/\1 foe (\d+)/\2 | dungeon combat
+# Rimefang's hall in its second half: the bands told on the ground, then
+# black; Reduce motion changes nothing of it. A later visit finds it asleep
+# round its candle, and Linnea with a longer one.
+glass-told | --map icecave_glass --at 25,13 --level 13 fight --foe rimefang --foe-left 0.45 --wait 1 | act=rimefang:charge glasshall=told 44 .* | dungeon combat
+glass-black | still --map icecave_glass --at 25,13 --level 13 fight --foe rimefang --foe-left 0.45 --wait 2.6 | act=rimefang:charge glasshall=black 44 .* | dungeon combat
+glass-asleep | --map icecave_glass --hunted rimefang --at 26,14 --walk r,r --wait 0.4 | cell=\(2[89], 14\) bossbar=none glasshall=asleep | dungeon
+glass-linnea | --map frostgate --hunted rimefang --talk-to frost_linnea --lang en | said=Rimefang had blown its candle out.* | village story

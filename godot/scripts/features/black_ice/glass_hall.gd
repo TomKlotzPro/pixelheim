@@ -15,7 +15,7 @@ extends Node2D
 ## hero lit from it, on this visit and every later one.
 
 ## Its nest, and the candle by its nose, in pixels.
-const NEST := Vector2(28.5, 12.6) * 16.0
+const NEST := Vector2(28.5, 13.4) * 16.0
 const CANDLE := Vector2(-24, 9)
 const SNORE := Vector2(-20, -26)
 const CRAWL_S := 1.4
@@ -136,16 +136,16 @@ func _sleep(crawls: bool) -> void:
 	glow.position = Vector2(0, -3)
 	candle.add_child(glow)
 	candle.add_child(Lights.make(Vector2(0, -3), 110.0, Lights.FIRE, 0.8, true))
-	var sleeper := EnemyDrawing.sleeper(boss(), "left")
-	sleeper.position = NEST
-	add_child(sleeper)
-	sleeper.add_child(EnemyDrawing.sleep_cue(SNORE))
+	var bed := Node2D.new()
+	bed.position = _lay if crawls else NEST
+	bed.add_child(EnemyDrawing.sleeper(boss(), "left"))
+	bed.add_child(EnemyDrawing.sleep_cue(SNORE))
+	add_child(bed)
 	if crawls:
-		sleeper.position = _lay
-		sleeper.create_tween().tween_property(sleeper, "position", NEST, CRAWL_S).set_trans(Tween.TRANS_SINE)
+		bed.create_tween().tween_property(bed, "position", NEST, CRAWL_S).set_trans(Tween.TRANS_SINE)
 
 
-## The report's hall=.
+## The report's glasshall=.
 func describe() -> String:
 	if asleep:
 		return "asleep"

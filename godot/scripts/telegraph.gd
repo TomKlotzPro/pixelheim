@@ -17,7 +17,7 @@ const PULSE_LOW := 0.4
 const TOLD := "told"
 const EDGE := Color(1.0, 0.62, 0.2, 0.95)
 ## The ground about to turn, where nobody is struck (mark's `turns`).
-const TURN := Color(0.2, 0.62, 1.0, 0.36)
+const TURN := Color(0.2, 0.62, 1.0, 0.26)
 const TURN_EDGE := Color(0.7, 0.94, 1.0, 0.95)
 
 
