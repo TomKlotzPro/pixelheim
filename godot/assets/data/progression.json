@@ -15,7 +15,7 @@
         "gold": 60,
         "xp": 20
       },
-      "ask": ["Slimes got into what's left of my stores. They ate the carrots, the candles and most of a ladder.", "Flatten three of them in the fields east of town and there's coin in it for you. Stew too. Mostly stew."],
+      "ask": ["Slimes got into what's left of my stores. They ate the carrots, the candles and most of a ladder.", "Flatten three of them in the fields east of town and there's coin in it for you. I'd like to keep the rest of the ladder."],
       "accepted": "Three fewer slimes in the world and there's coin in it for you.",
       "completed": "The stores thank you. So does my nose. Here - you've earned it."
     },

@@ -12713,11 +12713,11 @@ msgid "The old kings' strongboxes, every one dented in the shape of a sleeping d
 msgstr ""
 
 #: assets/data/depths.json
-msgid "The ore cage comes rattling down its shaft and its gate swings open: a ride up to the pithead, and daylight."
+msgid "The ore cage comes rattling down its shaft and its gate swings open: a ride up to the pithead, and fresh air."
 msgstr ""
 
 #: assets/data/depths.json
-msgid "The tide door groans open on its old hinges: daylight, salt wind, and the beach under the headland."
+msgid "The tide door groans open on its old hinges: salt wind, loud surf, and the beach under the headland."
 msgstr ""
 
 #: assets/data/depths.json
@@ -17797,6 +17797,14 @@ msgid "Bring every settler home to Pixelheim."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Bring me one of each and brew a health potion in my cauldron, with your own hands. If it doesn't hiss, we'll talk."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Bring me one. Uncut. I'll know if you nibbled."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Bring the four keepsakes home to Maren"
 msgstr ""
 
@@ -18041,7 +18049,7 @@ msgid "Drive off the embers"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Drive off three of them and the rest will talk. They always do."
+msgid "Drive off three smugglers and the rest will talk. They always do."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18242,6 +18250,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Five of the red cloaks, and the yard's ours again. The gate's round the south side - or climb a breach, if you're nimble."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Flatten three of them in the fields east of town and there's coin in it for you. I'd like to keep the rest of the ladder."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18594,6 +18606,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "I left a jar in the north-west reeds last night. There's a wisp in it now. Bring it quick, before it fades."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "I saw a wolf take a whole cheese wheel off a traveller once. Rolled it away and everything. I think of that wheel often."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19165,10 +19181,6 @@ msgid "Proof found"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Put a roof back on Sela's inn"
-msgstr ""
-
-#: assets/data/progression.json
 msgid "Raiders driven off"
 msgstr ""
 
@@ -19190,6 +19202,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Real, and terrible, and the regulars will love it. Your drinks are on the house. Well - the first one."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Rebuild Sela's inn at the projects board"
 msgstr ""
 
 #: assets/data/progression.json
@@ -19358,6 +19374,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Slimes flattened"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Slimes got into what's left of my stores. They ate the carrots, the candles and most of a ladder."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19921,6 +19941,10 @@ msgid "The west gallery, one floor down, last I heard her. Small cage. Mind your
 msgstr ""
 
 #: assets/data/progression.json
+msgid "The wilds are a garden, child, if you survive them. Herbs grow in the forest, reeds in the marsh."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "The wisp blinks crossly in its jar, already fading. Get it to Pike in %d seconds."
 msgstr ""
 
@@ -20146,6 +20170,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Verse forty: the courier holds the square. It rhymes with nothing. I'll manage."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Vex says you can follow a recipe and keep both eyebrows. Good. A forge is a cauldron that hits back."
 msgstr ""
 
 #: assets/data/progression.json
@@ -23896,6 +23924,10 @@ msgstr ""
 msgid "The path forks      {key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  choose later, in Skills"
 msgstr ""
 
+#: scripts/rankup_screen.gd
+msgid "Your path: %s"
+msgstr ""
+
 #: scripts/ring_toss_screen.gd
 msgid " Press {key:interact} to throw again."
 msgstr ""
@@ -24749,7 +24781,7 @@ msgid "stun"
 msgstr ""
 
 #: scripts/state/bearing.gd
-msgid "%s, on the projects board: %s and %s"
+msgid "%s: %s and %s"
 msgstr ""
 
 #: scripts/state/bearing.gd
@@ -25174,6 +25206,10 @@ msgstr ""
 
 #: scripts/state/questing.gd
 msgid "That uses what %s needs (%s). Do it again to go ahead."
+msgstr ""
+
+#: scripts/state/questing.gd
+msgid "You still need %s: %s. Do it again to go ahead."
 msgstr ""
 
 #: scripts/state/quests.gd
