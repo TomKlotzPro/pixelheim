@@ -1,5 +1,5 @@
 # Black ice: `field | says`, as the core's (scripts/harness_report.txt), which
 # it joins after its head, by name; their functions are in feature.gd.
 slid | once anyone has slid on black ice: the hero's slides, whether one is still going, and the slides of every foe on the map (3 still foes 2)
-stood | with --stand-still: how many of the spots the hero was struck on within ten seconds, and the slowest blow (20/20 slowest 6.3)
+struck | with --stand-still: how many of the spots the hero was hit on within ten seconds, and the slowest blow (20/20 slowest 6.3)
 thrown | with --throw: the health each lost beyond the blow itself, of what a slam costs them (hero 4/4 foe 6/6)

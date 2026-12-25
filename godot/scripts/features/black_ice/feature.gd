@@ -1,7 +1,7 @@
 extends Feature
 ## areas: dungeon combat +icecave*
 ## Black ice in the harness: `--throw`, `--stand-still` and the report's
-## slid=, thrown= and stood=, their rows beside this script and their flows in
+## slid=, thrown= and struck=, their rows beside this script and their flows in
 ## tools/flows.d/black_ice.txt. The rule is BlackIce's
 ## (black_ice.gd), which the hero and the foes each hold; its look is the
 ## ice's own (shaders/frozen.gdshader).
@@ -88,8 +88,8 @@ func step_stand_still(h: Harness) -> void:
 		times.append(took)
 		print("STOOD %s before %s from %s: %s" % [spot, kind, home, "%.1f s" % took if took < INF else "unhurt, the pack at %s" % [pack.map(func(foe: Enemy) -> String: return "%s %s" % [Packs.cell_of(foe.global_position), foe.mode])]])
 	var hits := times.filter(func(took: float) -> bool: return took < INF)
-	h.report.note("stood", "%d/%d slowest %.1f" % [hits.size(), asked, hits.max() if not hits.is_empty() else 0.0])
+	h.report.note("struck", "%d/%d slowest %.1f" % [hits.size(), asked, hits.max() if not hits.is_empty() else 0.0])
 
 
-func field_stood(report: HarnessReport) -> String:
-	return report.noted("stood")
+func field_struck(report: HarnessReport) -> String:
+	return report.noted("struck")
