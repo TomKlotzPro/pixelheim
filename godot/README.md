@@ -672,7 +672,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/ledger_screen.gd` — Shared frame for the town's ledgers (town hall, bank)
 - `scripts/light_rig.gd` — The world's light, frame by frame (PIX-221)
 - `scripts/lights.gd` — Light and darkness (PIX-221).
-- `scripts/loading.gd` — The loading touch (PIX-616): the Tin Lantern swinging at the foot of the screen while a map is drawn ahead and takes longer than a door's fade (the Reach's first visit: `touch`), and the courier's table a world started over is built under, the lantern hung over it (a hero begun, a slot played, a language chosen: `cover`)
+- `scripts/loading.gd` — The loading touch (PIX-616): the Tin Lantern swinging at the foot of the screen while a map is drawn ahead and takes longer than a door's fade (the Reach's first visit: `touch`), and the courier's table a world started over is built under (a hero begun, a slot played, a language chosen: `cover`)
 - `scripts/lookbook.gd` — The look book (PIX-220): the same scenes, staged the same way every time
 - `scripts/loot_pop.gd` — A kill's win on its way to the hero (PIX-492)
 - `scripts/map_ahead.gd` — The next map drawn ahead of a door (PIX-616)

@@ -134,6 +134,15 @@ static func next_step(progression: ProgressionState, settlement: SettlementState
 	return {}
 
 
+## The chapter a hero is in: 0 on the Night of Ash, one past the last once the
+## story is told.
+static func chapter_at(progression: ProgressionState, settlement: SettlementState) -> int:
+	if progression.prologue != Prologue.DONE:
+		return 0
+	var next := next_step(progression, settlement)
+	return int(next["chapter_number"]) if not next.is_empty() else chapters().size() + 1
+
+
 ## The last step met that is no errand (`optional`), -1 before any.
 static func _furthest(all: Array[Dictionary], progression: ProgressionState, settlement: SettlementState) -> int:
 	var furthest := -1

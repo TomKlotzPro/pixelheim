@@ -252,6 +252,12 @@ func step_saves() -> void:
 	await h.get_tree().create_timer(0.3).timeout
 
 
+func step_loading() -> void:
+	GameState.title_seen = true
+	Loading.cover(h.get_tree(), 0.0)
+	await h.get_tree().create_timer(0.3).timeout
+
+
 ## `--keys` at whatever screen the run opened (talk, --talk-to and title
 ## press theirs earlier; --talk-to's were pressed twice until PIX-253):
 ## `inventory --keys esc` checks it closes and lets the world go.

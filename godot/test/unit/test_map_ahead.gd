@@ -93,3 +93,22 @@ func test_a_world_started_over_finds_the_dark_it_is_built_under() -> void:
 	var id := layer.get_instance_id()
 	await wait_until(func() -> bool: return not is_instance_id_valid(id), 2.0)
 	assert_false(is_instance_id_valid(id), "and gone once it has faded")
+
+
+## The painting of the chapter the hero is in lies on that table with its
+## name, for a hero who is somewhere in the story; on the way back to the title
+## the table is bare.
+func test_the_dark_shows_the_heros_chapter() -> void:
+	var seen := GameState.title_seen
+	var night := GameState.progression.prologue
+	for case: Array in [[true, 1, 0], [true, Prologue.DONE, 1], [false, Prologue.DONE, -1]]:
+		GameState.title_seen = case[0]
+		GameState.progression.prologue = case[1]
+		var cover := Loading.cover(get_tree(), 0.0)
+		var words := cover.find_children("*", "Label", true, false)
+		assert_eq(words.map(func(label: Label) -> String: return label.text), [] if case[2] < 0 else [SlotCard.chapter(case[2])], "%s" % [case])
+		var plates := cover.find_children("*", "TextureRect", true, false)
+		assert_eq(plates.map(func(plate: TextureRect) -> Texture2D: return plate.texture), [] if case[2] < 0 else [ChapterScreen.plate_of(case[2])], "%s: its painting" % [case])
+		cover.get_parent().free()
+	GameState.title_seen = seen
+	GameState.progression.prologue = night
