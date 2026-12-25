@@ -34,6 +34,9 @@ const EMBER_REACH := 80.0
 ## How far a miner's lantern and the fire under Morvax's door light the
 ## ground at night.
 const LANTERN_REACH := 44.0
+## How strongly it burns: less than a street lamp, as the windows either side
+## throw their own light on the same ground.
+const LANTERN_ENERGY := 0.24
 const FORGE_REACH := 52.0
 ## A burnt house seen small from afar smokes with this share of a ruin's
 ## motes in town (PIX-248).
@@ -374,6 +377,8 @@ static func _add_ember_lamp(view: MapView, root: Node2D, cell: Vector2i, place: 
 	view.ember_lamps[place] = lit
 	var top := Vector2(cell * TILE) + Vector2(0, TILE - RouteArt.size("ember_lamp").y)
 	var halo := view._add_halo(top + RouteArt.HALO_AT, EMBER_HALO, EMBER_HALO_PEAK, RouteArt.light_of(kind) if RouteArt.KIND_LOOKS.has(kind) else MapView.HALO_TINT)
+	if kind != "frost_lily":
+		halo.material = Lights.lamp_halo()
 	# Lit or held dark with its ember (LanternLayer, PIX-362).
 	lit.set_meta("halo", halo)
 	if not own_light:
@@ -417,7 +422,7 @@ static func _add_lantern_light(view: MapView, root: Node2D, cell: Vector2i, own_
 	ShopSign.light(view.door_signs, cell, halo)
 	if not own_light:
 		return
-	var light := Lights.make(at + Vector2(0, TILE * 0.75), LANTERN_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
+	var light := Lights.make(at + Vector2(0, TILE * 0.75), LANTERN_REACH, Lights.LAMP, LANTERN_ENERGY, true)
 	view.props.add_child(light)
 	halo.set_meta("light", light)
 

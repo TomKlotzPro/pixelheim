@@ -4,8 +4,11 @@
 // slopes), and the slope facing the sun (global `sun`, DayNight.sun) is
 // lifted and warmed as the sun goes low while the other falls into a cool
 // shade; under the moon (`sun.w`, LightRig) the slope facing it takes a
-// cool light. No line is drawn along a ridge or an edge: a ruled stripe
-// read as paint, not light (Tom, 2026-11-17). Walls,
+// cool light. No line is drawn along a ridge or an edge by day: a ruled
+// stripe read as paint, not light (Tom, 2026-11-17); by night the roof's
+// outline takes the rim light the figures have (relief.gdshaderinc), the
+// moon's cool on its top and west, a lamp's warm on the side it stands on,
+// broken here and there as light on shingles is. Walls,
 // windows and doors are no roof pieces and stay as drawn, and so does what
 // a roof's colour copies share (a gable's plaster and beam under its eave).
 // Nothing is darkened by the night here: the night's dark is the
@@ -13,9 +16,12 @@
 shader_type canvas_item;
 
 #include "res://shaders/linear.gdshaderinc"
+#include "res://shaders/noise.gdshaderinc"
+#define RELIEF_RIM
+// Cooler and far dimmer than a figure's silver, which must stand off it.
+#define RIM_MOON_GLOW vec3(0.9, 1.05, 0.95)
 #include "res://shaders/relief.gdshaderinc"
 
-global uniform vec4 sun;
 // Per atlas tile: r its slope (PunyTown.SLOPE_*, + EDGE_TOP), g how many
 // rows down its copy in another roof colour lies (+128).
 uniform sampler2D slopes : filter_nearest;
@@ -32,7 +38,19 @@ const float SLOPE_HIGH = 0.1;
 const float SLOPE_LOW = 0.24;
 const vec3 GOLD = vec3(1.0, 0.82, 0.55);
 const vec3 MOON = vec3(0.7, 0.82, 1.0);
-const float SLOPE_MOON = 0.12;
+// What the moon's slope gains, its pale shingles more than its dark ones.
+const float SLOPE_MOON = 0.7;
+// The roof's outline takes no light on about this much of its top and of its
+// long straight sides, in runs of about this many art pixels.
+const float RIM_GAP = 0.36;
+const float RIM_GAP_SIDE = 0.6;
+const float RIM_RUN = 4.5;
+
+varying vec2 roof_at;
+
+void vertex() {
+	roof_at = VERTEX;
+}
 
 void fragment() {
 	vec2 sheet = 1.0 / TEXTURE_PIXEL_SIZE;
@@ -43,6 +61,15 @@ void fragment() {
 	vec2 at = texel - tile * pitch - (pitch - TILE) * 0.5;
 	vec2 code = floor(texelFetch(slopes, ivec2(tile), 0).rg * 255.0 + 0.5);
 	int kind = int(code.x);
+	rim_open = vec4(0.0);
+	int ends = kind / 8;
+	if (ends > 0 && light_rim > 0.0) {
+		float run = value_noise(floor(roof_at) / RIM_RUN);
+		rim_open = RIM_OPEN(1);
+		rim_open.z = max(rim_open.z, float((ends & 1) > 0 && at.y < 1.0));
+		rim_open *= step(RIM_GAP, run);
+		rim_open.xy = max(rim_open.xy, step(RIM_GAP_SIDE, run) * vec2(ivec2(int((ends & 2) > 0 && at.x < 1.0), int((ends & 4) > 0 && at.x >= TILE - 1.0))));
+	}
 	if (kind > 0 && COLOR.a > 0.0) {
 		vec4 copy = texelFetch(TEXTURE, ivec2(texel + vec2(0.0, (code.y - 128.0) * pitch)), 0);
 		if (any(notEqual(texelFetch(TEXTURE, ivec2(texel), 0), copy))) {
@@ -65,7 +92,7 @@ void fragment() {
 			// The shaded slope loses less blue than red and green: a cool shade.
 			rgb *= 1.0 + slope * (slope > 0.0 ? warm : vec3(1.0, 1.0, 0.85));
 			float moon = clamp(sun.w, 0.0, 1.0);
-			rgb *= 1.0 + MOON * max(facing, 0.0) * SLOPE_MOON * moon;
+			rgb *= 1.0 + MOON * max(facing, 0.0) * SLOPE_MOON * moon * dot(rgb, vec3(0.299, 0.587, 0.114));
 			COLOR.rgb = to_canvas(rgb);
 		}
 	}
@@ -73,4 +100,5 @@ void fragment() {
 	// relief leaves plaster (its roofs take the sun and the moon above); its
 	// light() still carries the art's colour into a night shadow.
 	NORMAL_MAP = RELIEF_FLAT;
+	MOONLIT_SKY;
 }

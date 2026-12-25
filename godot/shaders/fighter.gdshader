@@ -55,7 +55,6 @@ uniform vec3 wade_lip : source_color = vec3(0.66, 0.7, 0.5);
 // unshaded. A foe's sprite is centred and never flipped (its sheets are
 // mirrored instead), so a corner grows away from the middle.
 uniform vec4 outline : source_color = vec4(0.0);
-global uniform vec4 world_tone;
 // How much lighter a figure stands than the land at night, under the open
 // sky (`world_tone`'s w, LightRig), its own colours warmer than the blue
 // ground: the hero and a wolf melted into it. White fur takes this much less
@@ -63,6 +62,7 @@ global uniform vec4 world_tone;
 // lamp brightens it again (rim_sky): it lights the figure as it would by day.
 const vec3 NIGHT_LIFT = vec3(1.4, 1.05, 0.5);
 const float LIFT_PALE = 0.7;
+const float LIFT_MOST = 0.9;
 varying float sprite_y;
 varying float shown_alpha;
 varying vec2 canvas_pos;
@@ -94,7 +94,9 @@ void fragment() {
 	if (relief_rimmed && world_tone.w > 0.0) {
 		vec3 shown = to_display(c.rgb);
 		float dark = 1.0 - LIFT_PALE * smoothstep(0.6, 0.95, dot(shown, vec3(0.299, 0.587, 0.114)));
-		lifted = to_canvas(shown * (1.0 + NIGHT_LIFT * dark * world_tone.w)) - c.rgb;
+		// Never past its day's colours: at dusk, half lifted under a light
+		// half gone, a fair head glowed.
+		lifted = to_canvas(shown * min(1.0 + NIGHT_LIFT * dark * world_tone.w, max(LIFT_MOST / world_tone.rgb, vec3(1.0)))) - c.rgb;
 		c.rgb += lifted;
 	}
 	// Unflashed, untouched: on the linear canvas the round trip isn't exact.

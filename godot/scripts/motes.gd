@@ -57,33 +57,17 @@ const MIST_GONE := 460
 const NO_MIST := ["ash", "frost", "coast"]
 ## What it lies over: a map's own tiles.
 const MISTY := {"grass": true, "flowers": true, "crops": true, "water": true}
-## How fast a wisp drifts east, px a second, slowest and fastest.
-const MIST_SPEED := Vector2(1.5, 3.5)
-## A wisp, three ways, in Shade's whites (HamletArt.INKS: "y" its core, "s"
-## his snow white its rim): long, short and full, two lobes. Each WISP_SIZE,
-## the same either way, longer than tall.
-const WISP_SIZE := Vector2(24, 5)
-const WISPS := [
-	[
-		"........ssssssss........",
-		"...sssssyyyyyyyysssss...",
-		"sssyyyyyyyyyyyyyyyyyysss",
-		"...sssssyyyyyyyysssss...",
-		"........ssssssss........",
-	], [
-		"......ssssssssssss......",
-		"....ssyyyyyyyyyyyyss....",
-		"...syyyyyyyyyyyyyyyys...",
-		"....ssyyyyyyyyyyyyss....",
-		"......ssssssssssss......",
-	], [
-		"....ssss........ssss....",
-		"..ssyyyyssssssssyyyyss..",
-		"ssyyyyyyyyyyyyyyyyyyyyss",
-		"..ssyyyyyyyyyyyyyyyyss..",
-		"....ssssssssssssssss....",
-	],
-]
+## How long and how tall a bank of it is at most (shaders/mist.gdshader tears
+## its edges), in pixels, three ways.
+const BANKS := [Vector2(176, 34), Vector2(136, 26), Vector2(104, 22)]
+## How fast a bank drifts east, px a second, slowest and fastest: those that
+## lie on the ground, and those that pass before the trees and the folk.
+const MIST_SPEED := Vector2(1.5, 3.0)
+const MIST_SPEED_OVER := Vector2(3.5, 6.0)
+## What a bank never lies on nor against (a tile's name up to its "_"), at
+## these cells along it, there and a row up.
+const MIST_WALLS := {"roof": true, "wall": true, "door": true, "mountain": true}
+const MIST_CLEAR := [-3, -1, 1, 3, 5]
 
 
 ## How thick dawn's mist lies, 0..1: under the sky at first light, but not
@@ -100,12 +84,11 @@ static func mist(map: MapData, steps: float, rain: float) -> float:
 	return clampf(minf(inverse_lerp(MIST_FROM, MIST_FULL, minute), inverse_lerp(MIST_GONE, MIST_THINS, minute)), 0.0, 1.0) * (1.0 - rain)
 
 
-## Where the mist's wisps rise on a map drawn at `origin` (its cell (0, 0)
+## Where the mist's banks rise on a map drawn at `origin` (its cell (0, 0)
 ## in the hero's map's cells), among `cells` (the hero's map's): from each
 ## cell of `grid` (the ground as drawn) with a misty cell west of it, two
-## east and one north, so none rises at a path's edge or against a house's
-## foot (drawn a little over the cell below it); at a jitter of its own, so
-## they never line up. A cell off the map counts as misty: the map beside
+## east and one north, and no house or rock along the bank (MIST_CLEAR); at
+## a jitter of its own, so they never line up. A cell off the map counts as misty: the map beside
 ## carries the mist on and nothing stops at a line. A cell whose region's
 ## air is in NO_MIST (`regions`) is not misty. `seen` keeps what each of the
 ## map's cells was found to be from one call to the next (its point, or
@@ -127,12 +110,16 @@ static func mist_points(grid: Dictionary, size: Vector2i, origin: Vector2i, cell
 	return points
 
 
-## Where on `cell` a wisp rises, in the map's pixels, or Vector2.INF when it
-## doesn't: misty there, one cell west, two east and one north.
+## Where on `cell` a bank rises, in the map's pixels, or Vector2.INF when it
+## doesn't: misty there, one cell west, two east and one north, no wall near.
 static func _rises(grid: Dictionary, regions: Dictionary, cell: Vector2i) -> Vector2:
 	for near: Vector2i in [Vector2i.LEFT, Vector2i.ZERO, Vector2i.RIGHT, Vector2i(2, 0), Vector2i.UP]:
 		if not _misty(grid, regions, cell + near):
 			return Vector2.INF
+	for x: int in MIST_CLEAR:
+		for y in range(-1, 1):
+			if MIST_WALLS.has(String(grid.get(cell + Vector2i(x, y), "grass")).get_slice("_", 0)):
+				return Vector2.INF
 	var h := absi(hash(cell))
 	return Vector2(cell * MapView.TILE) + Vector2(2 + h % 12, 2 + (h >> 8) % 12)
 
@@ -143,46 +130,29 @@ static func _misty(grid: Dictionary, regions: Dictionary, cell: Vector2i) -> boo
 	return MISTY.has(grid.get(cell, "grass")) and not (Weather.AIRS.get(regions.get(cell, ""), "") in NO_MIST)
 
 
-## Dawn's mist is drawn wisp by wisp by the Atmosphere, from dice of its
-## own (MIST_SEED), not as particles: Godot's CPUParticles2D draws from the
+## Dawn's mist is drawn bank by bank by the Atmosphere, from dice of its own
+## (MIST_SEED), not as particles: Godot's CPUParticles2D draws from the
 ## game's dice as it is made, and emitting from points it draws one for
 ## every particle, a fixed seed or not (PIX-526's probe), which shifted
-## every seeded flow at six. How many wisps lie over the view at once, how
-## long each lies (seconds), how far either side of east it drifts
-## (degrees), and how thick it is at its thickest, from MIST_RISE to
-## MIST_SINK of its life.
-const MIST_WISPS := 96
-const MIST_LIFE := 9.0
-const MIST_SPREAD := 12.0
-const MIST_PEAK := 0.3
-const MIST_RISE := 0.3
-const MIST_SINK := 0.7
+## every seeded flow at six. How many banks lie over the view at once (every
+## other one before the trees and the folk), how many misty cells round the
+## view they all rise from, how long each lies (seconds) and how far either
+## side of east it drifts (degrees); from MIST_RISE to MIST_SINK of its life
+## it lies whole. Over water, more often than not (MIST_LOW).
+const MIST_BANKS := 14
+const MIST_CELLS := 70
+const MIST_LIFE := 26.0
+const MIST_SPREAD := 6.0
+const MIST_RISE := 0.2
+const MIST_SINK := 0.75
+const MIST_LOW := 0.6
 const MIST_SEED := 526
 
-static var _mist_strip: ImageTexture
 
-
-## The wisps side by side, both inks opaque: how faint a wisp lies is its
-## life's (mist_alpha).
-static func mist_strip() -> ImageTexture:
-	if _mist_strip == null:
-		var frame := String(WISPS[0][0]).length()
-		var image := Image.create(frame * WISPS.size(), WISPS[0].size(), false, Image.FORMAT_RGBA8)
-		for i in WISPS.size():
-			var rows: Array = WISPS[i]
-			for y in rows.size():
-				for x in frame:
-					var ink := String(rows[y])[x]
-					if ink != ".":
-						image.set_pixel(i * frame + x, y, HamletArt.INKS[ink] as Color)
-		_mist_strip = ImageTexture.create_from_image(image)
-	return _mist_strip
-
-
-## How thick a wisp lies `share` of the way through its life: rising out of
+## How far a bank has risen `share` of the way through its life: out of
 ## nothing, lying a while, sinking back.
-static func mist_alpha(share: float) -> float:
-	return MIST_PEAK * clampf(minf(share / MIST_RISE, (1.0 - share) / (1.0 - MIST_SINK)), 0.0, 1.0)
+static func mist_risen(share: float) -> float:
+	return clampf(minf(share / MIST_RISE, (1.0 - share) / (1.0 - MIST_SINK)), 0.0, 1.0)
 
 
 ## Whether steel throws sparks off a foe.
