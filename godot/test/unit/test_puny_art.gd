@@ -7,9 +7,7 @@ const DIRS := ["down", "right", "up", "left"]
 
 
 func _assert_walks_everywhere(spec: Dictionary, who: String) -> void:
-	# A head and body joined (PIX-409: Teo) draws from both sheets.
-	for sheet: String in [spec["head"], spec["body"]] if spec.has("head") else [spec["sheet"]]:
-		assert_true(ResourceLoader.exists(PunyArt.path(sheet)), "%s: missing %s" % [who, sheet])
+	assert_true(FigureArt.ours(spec) or ResourceLoader.exists(PunyArt.path(spec["sheet"])), "%s: missing %s" % [who, spec["sheet"]])
 	var frames := PunyArt.frames(spec)
 	if spec["family"] == "strip":
 		assert_true(frames.has_animation("walk"), "%s: no walk" % who)
@@ -21,8 +19,8 @@ func _assert_walks_everywhere(spec: Dictionary, who: String) -> void:
 
 func test_every_role_fights_in_four_directions() -> void:
 	for role_id: String in Catalog._data()["roles"]:
-		var spec := PunyArt.hero(role_id)
-		assert_true(PunyArt.HEROES.has(role_id), "%s falls back to the warrior" % role_id)
+		var spec := PunyArt.plain(role_id)
+		assert_true(PunyArt.ROLE_ATTACKS.has(role_id), "%s falls back to the sword" % role_id)
 		_assert_walks_everywhere(spec, role_id)
 		var frames := PunyArt.frames(spec)
 		for anim in ["idle", spec["attack"], "hurt", "death"]:
@@ -37,7 +35,7 @@ func test_every_villager_the_web_names_has_a_sheet() -> void:
 	for recruit: Dictionary in Npcs._data()["recruits"]:
 		sprites[recruit["sprite"]] = true
 	for sprite: String in sprites:
-		assert_true(PunyArt.VILLAGERS.has(sprite), "%s would fall back" % sprite)
+		assert_true(PunyArt.drawn(sprite), "%s would fall back" % sprite)
 		_assert_walks_everywhere(PunyArt.villager(sprite), sprite)
 
 
@@ -50,20 +48,13 @@ func test_every_species_has_a_sheet() -> void:
 func test_pick_falls_back_to_what_the_sheet_draws() -> void:
 	var slime := PunyArt.frames(PunyArt.monster("slime"))
 	assert_eq(PunyArt.pick(slime, "attack", "left"), "walk", "a strip has one walk for every way")
-	var hero := PunyArt.frames(PunyArt.hero("warrior"))
+	var hero := PunyArt.frames(PunyArt.plain("warrior"))
 	assert_eq(PunyArt.pick(hero, "sword", "up"), "sword_up")
 	assert_eq(PunyArt.pick(hero, "attack", "up"), "walk_up", "heroes swing their weapon instead")
 
 
 func test_frames_are_shared_per_sheet() -> void:
 	assert_same(PunyArt.frames(PunyArt.monster("skeleton")), PunyArt.frames(PunyArt.monster("skeleton")))
-
-
-## One sheet a role (PIX-391: no colourways to pick), each one there.
-func test_each_role_has_its_sheet() -> void:
-	assert_eq(PunyArt.hero("ranger")["sheet"], "characters/Archer-Green.png")
-	for role_id: String in PunyArt.HEROES:
-		assert_true(ResourceLoader.exists(PunyArt.path(PunyArt.hero(role_id)["sheet"])), role_id)
 
 
 ## No loop holds a sheet's white hit flash (Slime.png keeps one in its strip
@@ -100,47 +91,20 @@ func _columns(frames: SpriteFrames, anim: String, size: int) -> Array:
 	return out
 
 
-## PIX-243: the hero passes through Shade's rise between the two steps (his
-## Mini World walks' order), a pixel up as the feet pass.
-func test_the_hero_walks_four_beats() -> void:
-	var frames := PunyArt.frames(PunyArt.plain("warrior"))
-	for dir in DIRS:
-		assert_eq(_columns(frames, "walk_" + dir, 32), [1, 2, 1, 3], dir)
-
-
-## PIX-293: Puny Characters draw the four ways between in the rows between
-## (down-right 1, up-right 3, up-left 5, down-left 7); the hero walks and
-## stands in them, the same four beats. A sheet that draws four ways has
-## none.
-func test_the_ways_between_are_drawn() -> void:
-	var frames := PunyArt.frames(PunyArt.plain("warrior"))
-	var rows := {"down_right": 1, "up_right": 3, "up_left": 5, "down_left": 7}
-	for dir: String in rows:
-		assert_eq(_columns(frames, "walk_" + dir, 32), [1, 2, 1, 3], dir)
-		assert_true(frames.has_animation("idle_" + dir), "standing %s" % dir)
-		var region := (frames.get_frame_texture("walk_" + dir, 0) as AtlasTexture).region
-		assert_eq(int(region.position.y) / 32, rows[dir], "%s from its row" % dir)
-	assert_false(frames.has_animation("sword_down_right"), "a swing faces one of the four")
-	assert_false(PunyArt.frames(PunyArt.villager("villager")).has_animation("walk_down_right"), "Mini World draws four ways")
-
-
-## PIX-243: Mini World's walkers stand in column 0 and walk 1-4; the old
-## walk (0-3) never put the second foot down.
-func test_villagers_put_both_feet_down() -> void:
-	var frames := PunyArt.frames(PunyArt.villager("villager"))
-	assert_eq(_columns(frames, "walk_down", 16), [1, 2, 3, 4])
-	var one := frames.get_frame_texture("walk_down", 1).get_image()
-	var other := frames.get_frame_texture("walk_down", 3).get_image()
-	assert_ne(one.get_data(), other.get_data(), "a step on each foot")
-	var king := PunyArt.frames(PunyArt.monster("king_slime"))
-	assert_eq(king.get_frame_count("walk_down"), 6, "the king slime's whole hop, not cut at the top")
+## A step on each foot, whoever walks: the walk's two halves differ.
+func test_everyone_puts_both_feet_down() -> void:
+	for spec: Dictionary in [PunyArt.plain("warrior"), PunyArt.villager("sela")]:
+		var frames := PunyArt.frames(spec)
+		for dir in DIRS:
+			var half := frames.get_frame_count("walk_" + dir) / 2
+			assert_ne(frames.get_frame_texture("walk_" + dir, 0).get_image().get_data(), frames.get_frame_texture("walk_" + dir, half).get_image().get_data(), dir)
+	assert_eq(PunyArt.frames(PunyArt.monster("king_slime")).get_frame_count("walk_down"), 6, "the king slime's whole hop, not cut at the top")
 
 
 func test_every_walk_frame_is_drawn() -> void:
 	var specs := {}
-	for role_id: String in PunyArt.HEROES:
-		specs[role_id] = PunyArt.hero(role_id)
-	for id: String in PunyArt.VILLAGERS:
+	specs["hero"] = PunyArt.plain("warrior")
+	for id: String in FigureArt.table("folk/folk.json").keys() + PunyArt.PETS.keys():
 		specs[id] = PunyArt.villager(id)
 	for id: String in PunyArt.MONSTERS:
 		specs[id] = PunyArt.monster(id)

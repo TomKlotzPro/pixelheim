@@ -1033,8 +1033,7 @@ func _actor(step: Dictionary) -> void:
 	var moving := step.has("to") or step.has("to_cell")
 	if moving and still and not on_cell:
 		return
-	# A villager by sprite id wears their own look (PIX-405: Maren's).
-	var spec: Dictionary = PunyArt.villager(step["villager"]) if step.has("villager") else {"sheet": step["sheet"], "family": step["family"]}
+	var spec := look_of(step)
 	if step.has("frame"):
 		spec["frame"] = int(step["frame"])
 	if _placed:
@@ -1062,6 +1061,16 @@ func _actor(step: Dictionary) -> void:
 		cast[named] = sprite
 	if moving:
 		_move(sprite, step)
+
+
+## Who an actor is: a villager by sprite id, one of the five who went up the
+## mountain by what they `worn`, or a beast by its sheet.
+static func look_of(step: Dictionary) -> Dictionary:
+	if step.has("villager"):
+		return PunyArt.villager(step["villager"])
+	if step.has("worn"):
+		return PunyArt.dressed("warrior", _story()["five"][step["worn"]])
+	return {"sheet": step["sheet"], "family": step["family"]}
 
 
 ## A named actor's next step: what it does now, and where it goes.

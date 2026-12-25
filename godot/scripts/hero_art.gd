@@ -17,9 +17,10 @@ const STEEL := ["ebe6d8", "cbc8c4", "a6a5b2", "7f7d98", "5a5678", "3b3656"]
 const WOOD := ["e9bd80", "c98f5c", "a26a4a", "7b4a42", "55303e", "35203a"]
 const GEM := ["d4f0f4", "8fc6e6", "558dcc", "3a57a0", "27306a"]
 const FLAME := ["fffbd8", "ffe07a", "fbb440", "ea7a2e", "a8402e"]
-## The tin lantern: its cell's width, its flame's frames.
-const LANTERN_WIDE := 10
+## The tin lantern: its cell's side, its flame's frames, and its ring in it.
+const LANTERN_CELL := 10
 const LANTERN_FRAMES := 3
+const LANTERN_RING := Vector2(5, 2)
 
 static var _sheets := {}
 static var _layers := {}
@@ -28,7 +29,10 @@ static var _layers := {}
 ## What `worn` (slot -> item id) is drawn with: layer -> [its sheet, its
 ## tint]. A piece nobody drew leaves the plain clothes or the bare head.
 static func layers(worn: Dictionary) -> Dictionary:
-	var out := {"body": [_drawn("body_", worn.get("body", ""), "plain"), Color.WHITE], "head": [_drawn("head_", worn.get("head", ""), "bare"), Color.WHITE]}
+	var out := {
+		"body": [_drawn("body_", worn.get("body", ""), "plain"), Color.WHITE], "head": [_drawn("head_", worn.get("head", ""), "bare"), Color.WHITE],
+		"hand": ["hand", Color.WHITE],
+	}
 	var weapon := Catalog.item(worn.get("weapon", ""))
 	if ResourceLoader.exists("%sweapon_%s.png" % [FOLDER, weapon.get("sprite", "")]):
 		out["weapon"] = ["weapon_" + String(weapon["sprite"]), PunyArt.tint_of(weapon, Color.WHITE)]
@@ -63,8 +67,8 @@ static func _dress(worn: Dictionary) -> Image:
 	for layer: String in wanted:
 		pieces[layer] = _dyed(wanted[layer][0], wanted[layer][1])
 	var gear := _gear_dyes(worn)
-	if not gear.is_empty():
-		pieces["body"] = PunyArt.dyed(pieces["body"], CELL, gear)
+	for layer: String in ["body", "hand"] if not gear.is_empty() else []:
+		pieces[layer] = PunyArt.dyed(pieces[layer], CELL, gear)
 	var size: Vector2i = pieces["body"].get_size()
 	var out := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
 	var said := FigureArt.table("hero/hero.json")
@@ -73,9 +77,8 @@ static func _dress(worn: Dictionary) -> Image:
 		var facing: String = said["facings"][row]
 		for column in size.x / CELL:
 			var order: Array = said["order"][facing]
-			# Their weapon on their back, their head under the flask's hand.
-			for layer: String in ["head"] if float(column) in said["head_first"] else (["weapon"] if float(column) in behind.get(facing, []) else []):
-				order = [layer] + order.filter(func(other: String) -> bool: return other != layer)
+			if float(column) in behind.get(facing, []):
+				order = ["weapon"] + order.filter(func(layer: String) -> bool: return layer != "weapon")
 			var cell := Rect2i(column * CELL, row * CELL, CELL, CELL)
 			for layer: String in order:
 				if pieces.has(layer):
@@ -112,21 +115,27 @@ static func _gear_dyes(worn: Dictionary) -> Dictionary:
 	return out
 
 
-## Where the main hand is in that frame of `anim` as the sprite shows it, from
-## its middle: what they carry hangs from it (the rig's table).
-static func hand(anim: String, frame: int) -> Vector2:
-	var rig := FigureArt.table(FigureArt.RIG)
+## Where the ring of the Tin Lantern hangs in that frame of `anim` as the
+## sprite shows it, from its middle; null while they lie on the ground.
+static func ring(anim: String, frame: int) -> Variant:
 	var way := anim.get_slice("_", 1)
-	var fist: Array = rig["builds"]["medium"]["hand"][FACINGS[way]][int(rig[anim.get_slice("_", 0)]["at"]) + frame]
-	# A fist is two pixels by two, told by its upper left one.
-	var at := Vector2(float(fist[0]) + 1.0, float(fist[1]) + 1.0) - Vector2.ONE * CELL / 2.0
-	return Vector2(-at.x, at.y) if way == "left" else at
+	var said := FigureArt.table("hero/hero.json")
+	var at: Variant = said["lantern"][FACINGS[way]][int(said["table"][anim.get_slice("_", 0)]["at"]) + frame]
+	if at == null:
+		return null
+	var from := Vector2(at[0], at[1]) - Vector2.ONE * CELL / 2.0
+	return Vector2(-from.x, from.y) if way == "left" else from
 
 
-## The Tin Lantern in hand, its flame's frames side by side: put out, and the
+## Whether the lantern hangs behind them that way.
+static func ring_behind(anim: String) -> bool:
+	return FACINGS[anim.get_slice("_", 1)] in FigureArt.table("hero/hero.json")["lantern_first"]
+
+
+## The Tin Lantern at the belt, its flame's frames side by side: put out, and the
 ## glass alone, lit, laid over it at night.
 static func lantern() -> Texture2D:
-	return ImageTexture.create_from_image(PunyArt.dyed(_image("lantern"), LANTERN_WIDE, PunyArt.swap_of(FLAME, Color(STEEL[4]))))
+	return ImageTexture.create_from_image(PunyArt.dyed(_image("lantern"), LANTERN_CELL, PunyArt.swap_of(FLAME, Color(STEEL[4]))))
 
 
 static func lantern_glass() -> Texture2D:

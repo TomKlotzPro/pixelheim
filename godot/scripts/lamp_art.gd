@@ -176,8 +176,6 @@ static func picture(rows: Array) -> Image:
 static var _looks := {}
 static var _panes: ImageTexture
 static var _day_panes: ImageTexture
-static var _hand: ImageTexture
-static var _hand_glass: ImageTexture
 static var _icon: ImageTexture
 
 
@@ -186,13 +184,6 @@ static func post() -> ImageTexture:
 	return look("post")["cold"]
 
 
-## The Tin Lantern in the hero's hand (PIX-530), 3x5, gripped by its ring
-## on the top row: an iron cap, its glass cold (the street lamp's by day) and
-## its foot. Small as a hand is on Shade's figures: the hands hang two rows
-## over the feet, so it reaches no lower than they do (PunyArt.held_at).
-const HAND := [".o.", "oio", "oGo", "ogo", "ooo"]
-## Its glass lit, in LIT's colours: drawn over HAND, unshaded, in the dark.
-const HAND_LIT := ["...", "...", ".Y.", ".a.", "..."]
 ## The Tin Lantern on Odo's shelf and in the pack (PIX-535), HAND at an
 ## icon's size: its ring, its iron cap, the candle seen through its glass
 ## and its foot, as wide and tall as Shade's icons beside it in a list (his
@@ -249,25 +240,11 @@ static func look(name: String) -> Dictionary:
 	return _looks[name]
 
 
-## The Tin Lantern in the hero's hand (HAND), cold.
-static func hand() -> ImageTexture:
-	if _hand == null:
-		_hand = ImageTexture.create_from_image(picture(HAND))
-	return _hand
-
-
 ## The Tin Lantern's icon (ICON), 16x16.
 static func icon() -> ImageTexture:
 	if _icon == null:
 		_icon = ImageTexture.create_from_image(picture(ICON))
 	return _icon
-
-
-## Its glass lit (HAND_LIT), clear but for the glass: over hand() at night.
-static func hand_glass() -> ImageTexture:
-	if _hand_glass == null:
-		_hand_glass = ImageTexture.create_from_image(picture(HAND_LIT))
-	return _hand_glass
 
 
 ## The window tile's glass lit (the frame stays in the night): drawn over a

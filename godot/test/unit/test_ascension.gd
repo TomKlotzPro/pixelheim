@@ -75,7 +75,7 @@ func test_the_hero_looks_the_same_at_every_rank() -> void:
 
 func test_every_class_has_a_light_of_its_own() -> void:
 	var lights := {}
-	for role_id: String in PunyArt.HEROES:
+	for role_id: String in PunyArt.ROLE_ATTACKS:
 		assert_true(RankupScreen.LIGHTS.has(role_id), "%s has its light" % role_id)
 		var light := RankupScreen.light_of(role_id)
 		assert_gt(light.get_luminance(), 0.58, "%s's light is bright enough to bloom (bloom.gdshader's threshold)" % role_id)

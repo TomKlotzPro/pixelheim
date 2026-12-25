@@ -47,7 +47,7 @@ func test_the_fort_has_its_own_creatures() -> void:
 		assert_ne(Bestiary.family_of(monster_id), "", "%s has a family" % monster_id)
 		assert_true(PunyArt.MONSTERS.has(monster_id), "%s is drawn" % monster_id)
 	for sprite: String in ["guard", "monk"]:
-		assert_true(PunyArt.VILLAGERS.has(sprite), "%s is drawn" % sprite)
+		assert_true(PunyArt.drawn(sprite), "%s is drawn" % sprite)
 
 
 func test_ullas_chain_ends_in_oskars_shield() -> void:

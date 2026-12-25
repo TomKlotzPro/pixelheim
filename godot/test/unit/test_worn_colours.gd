@@ -1,8 +1,8 @@
 extends GutTest
 ## PIX-335: what the hero wears is the colour of its icon. Tom picked a green
 ## Wyrm Visor in the pack and wore a blue-grey one: every worn piece (a helm's
-## or armour's colourway from tools/outfits.py, the tint gloves, boots and
-## shields are drawn in) keeps its icon's main hue.
+## or armour's own layer, the tint gloves, boots and shields are drawn in)
+## keeps its icon's main hue.
 
 ## How far the worn hue may stray from the icon's, in degrees.
 const TOLERANCE := 45.0
@@ -36,29 +36,20 @@ func test_worn_gear_wears_its_icons_colour() -> void:
 	assert_gt(checked, 3, "the free icons at least")
 
 
-## The colours a piece puts on the hero: a helm's or armour's colourway where
-## it isn't Shade's bare template (above the neck for a helm, below for
-## armour, in the idle and walk frames), or the tint of the rest.
+## The colours a piece puts on the hero: a helm's or armour's layer where it
+## isn't the plain clothes' or the bare head, or the tint of the rest.
 func _worn(item_id: String, slot: String) -> Array[Color]:
 	if slot not in ["head", "body"]:
 		return [PunyArt.tint_of(Catalog.item(item_id), Color.WHITE)]
-	var table: Dictionary = PunyArt.HEADS if slot == "head" else PunyArt.BODIES
-	var sheet: Image = (load(PunyArt.path(table[item_id])) as Texture2D).get_image()
-	var base: Image = (load(PunyArt.path(PunyArt.BASE)) as Texture2D).get_image()
-	var necks := PunyArt._neck_rows()
-	var columns := base.get_width() / 32
+	var sheet := HeroArt._image("%s_%s" % [slot, item_id])
+	var plain := HeroArt._image("body_plain" if slot == "body" else "head_bare")
 	var out: Array[Color] = []
-	for row in base.get_height() / 32:
-		for column in 4:
-			var neck := necks[row * columns + column]
-			for y in 32:
-				if (y < neck) != (slot == "head"):
-					continue
-				for x in 32:
-					var at := Vector2i(column * 32 + x, row * 32 + y)
-					var here := sheet.get_pixelv(at)
-					if here.a > 0.0 and here != base.get_pixelv(at):
-						out.append(here)
+	for y in sheet.get_height():
+		# Standing and walking: what is seen of it.
+		for x in 10 * HeroArt.CELL:
+			var here := sheet.get_pixel(x, y)
+			if here.a > 0.0 and here != plain.get_pixel(x, y):
+				out.append(here)
 	return out
 
 

@@ -102,7 +102,8 @@ static func walk_of(spec: Dictionary) -> Dictionary:
 	var walk: Dictionary = said["columns"]["walk"]
 	return {
 		"cycle": range(int(walk["at"]), int(walk["at"]) + int(walk["frames"])), "fps": float(walk["fps"]),
-		"stride": float(said.get("stride", cell(spec).x / 8.0)), "level": texture(spec).get_height() / cell(spec).y == 3,
+		# Nothing to level with motion reduced: the feet keep to the ground.
+		"stride": float(said.get("stride", cell(spec).x / 8.0)), "level": false,
 	}
 
 

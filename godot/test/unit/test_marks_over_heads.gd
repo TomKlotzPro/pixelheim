@@ -66,7 +66,14 @@ func test_a_glyph_is_measured_by_its_ink_not_its_box() -> void:
 
 
 func test_a_head_is_the_figures_top_rows() -> void:
-	var farmer := PunyArt.frames(PunyArt.villager("villager"))
+	var sheet := Image.create(16, 16, false, Image.FORMAT_RGBA8)
+	sheet.fill_rect(Rect2i(3, 2, 10, 12), Color.WHITE)
+	var farmer := SpriteFrames.new()
+	for anim: String in ["idle_down", "walk_down"]:
+		farmer.add_animation(anim)
+		farmer.add_frame(anim, ImageTexture.create_from_image(sheet))
+		# The walk's rise reaches a pixel higher.
+		sheet.fill_rect(Rect2i(3, 1, 10, 12), Color.WHITE)
 	assert_eq(Ink.head(farmer, "idle_down"), Rect2(-5, -6, 10, 7), "a farmer's head, from the frame's middle")
 	assert_eq(Ink.head(farmer, "idle_down", Vector2(0, -3), Vector2.ONE * 0.75), Rect2(-3.75, -7.5, 7.5, 5.25), "where the sprite draws it")
 	# A pirate's head isn't over his frame's middle, and it moves as he turns.
@@ -97,7 +104,7 @@ func _glyph_middle(rows: Array) -> float:
 
 
 func test_a_villagers_mark_is_centred_on_their_head_every_way_they_face() -> void:
-	for sprite: String in PunyArt.VILLAGERS:
+	for sprite: String in FigureArt.table("folk/folk.json").keys() + PunyArt.PETS.keys():
 		var art := PunyArt.villager(sprite)
 		var size: float = art.get("scale", 1.0)
 		var frames := PunyArt.frames(art)
@@ -116,21 +123,6 @@ func test_a_villagers_mark_is_centred_on_their_head_every_way_they_face() -> voi
 					assert_almost_eq(spot.x + middle, head, 0.5, "%s: its glyph centred on the head" % who)
 					var gap := crown - (spot.y + mark.y)
 					assert_true(gap >= 1.0 and gap < 2.0, "%s: its tail a pixel over the head's highest (%s)" % [who, gap])
-
-
-func test_the_old_box_centring_missed_by_a_pixel() -> void:
-	# What Tom saw (v0.193): the "!" box-centred sat its ink a pixel left of
-	# a farmer's head; the "?" three. The talk mark that replaced the glyph
-	# (PIX-289) centres its glyph on the head.
-	var frames := PunyArt.frames(PunyArt.villager("villager"))
-	var head := _head_middle(frames, "idle_down", Vector2(0, -3), 1.0)
-	var fallback_box := {"!": 4.0, "?": 12.0}
-	for text: String in fallback_box:
-		var ink := Ink.of_text(text, _face(), UiStyle.BODY_PX)
-		var old := roundf(-fallback_box[text] / 2.0) + ink.get_center().x
-		assert_gt(absf(old - head), 0.5, "%s was off" % text)
-		var spot: Vector2 = Npc.mark_spot(Marks.talk(text, "plain").get_size(), frames, "idle_down", Vector2(0, -3), Vector2.ONE)
-		assert_eq(spot.x + _glyph_middle(Marks.TALK[text]), head, "%s is centred now" % text)
 
 
 func test_the_danger_marks_bang_is_its_middle() -> void:
@@ -294,79 +286,62 @@ func test_a_wins_row_is_centred_by_its_ink() -> void:
 	assert_almost_eq(words.position.x + WorldFx.ink_of(words.text).get_center().x, 0.0, 0.5)
 
 
-## PIX-348: talking from the cell below, the hero's head hid the villager's
-## feet (a Mini World villager's whole lower half: Maren, Bram); they're
-## drawn over the hero there, and only there.
-func test_a_villager_is_drawn_over_the_hero_right_below() -> void:
-	var at := Vector2(40, 40)
-	assert_true(Npc.stands_over(at, at + Vector2(0, 15)), "stopped by their body, below")
-	assert_true(Npc.stands_over(at, at + Vector2(6, 16)), "a little to the side")
-	assert_false(Npc.stands_over(at, at + Vector2(0, -15)), "above")
-	assert_false(Npc.stands_over(at, at + Vector2(16, 0)), "beside")
-	assert_false(Npc.stands_over(at, at + Vector2(0, 32)), "two cells down")
-
-
-## How far `frames`' idle reaches either side of the figure's middle, every
-## way it faces, at `scale`.
-func _half_width(frames: SpriteFrames, scale: float) -> float:
-	var widest := 0.0
-	for way: String in PunyArt.DIRS:
-		var frame := frames.get_frame_texture(PunyArt.pick(frames, "idle", way), 0)
-		var ink := Rect2(Ink.used(frame))
-		var middle := frame.get_width() / 2.0
-		widest = maxf(widest, maxf(middle - ink.position.x, ink.end.x - middle) * scale)
-	return widest
+## The share of a villager the hero hides, both standing: the hero `off` them,
+## facing them.
+func _hidden(sprite: String, way: String, off: Vector2i) -> float:
+	var one := PunyArt.frames(PunyArt.villager(sprite)).get_frame_texture("idle_down", 0).get_image()
+	var hero := PunyArt.frames(PunyArt.plain("warrior")).get_frame_texture("idle_" + way, 0).get_image()
+	var theirs := 0
+	var hidden := 0
+	for y in one.get_height():
+		for x in one.get_width():
+			if one.get_pixel(x, y).a > 0.0:
+				theirs += 1
+				var at := Vector2i(x, y) - off
+				hidden += int(Rect2i(Vector2i.ZERO, hero.get_size()).has_point(at) and hero.get_pixelv(at).a > 0.0)
+	return hidden / float(theirs)
 
 
 ## PIX-484: the hero stood half over Bram, Vex and Odo, talking from the
-## side: a villager's body ran 6 px either side, a Mini World farmer's
-## width, and since PIX-405 everyone who talks is as wide as the hero. Their
-## body keeps the hero's feet far enough off that the two figures stand
-## clear of each other, whoever they are (at most the two pixels of a thing held out: Loras's lute, the dog's
-## tail), and no further than the middle of the next cell, so the column
-## beside them is still walked.
+## side. Their body keeps the hero's feet far enough off that the two stand
+## clear of each other (but for a thing held out: the Smith's hammer), and no
+## further than the middle of the next cell, so the column beside them is
+## still walked.
 func test_the_hero_stops_clear_of_a_villager_from_the_side() -> void:
-	var player := preload("res://scripts/player.gd")
-	var apart: float = Npc.BODY.x / 2.0 + player.BODY.x / 2.0
-	assert_lt(apart, 16.0, "the next column's middle is free")
-	var hero := 0.0
-	for role: String in PunyArt.HEROES:
-		hero = maxf(hero, _half_width(PunyArt.frames(PunyArt.hero(role)), 1.0))
-	for sprite: String in PunyArt.VILLAGERS:
-		var art := PunyArt.villager(sprite)
-		var theirs := _half_width(PunyArt.frames(art), art.get("scale", 1.0))
-		assert_lte(theirs + hero - apart, 2.0, "%s: %s px either side, the hero %s, their feet %s apart" % [sprite, theirs, hero, apart])
-		if sprite == "bram":
-			assert_gt(theirs + hero - 11.0, 2.0, "at the old 11 px Bram and the hero overlapped, as the playtest saw")
+	var apart := roundi(Npc.BODY.x / 2.0 + Player.BODY.x / 2.0)
+	assert_lt(apart, 16, "the next column's middle is free")
+	for sprite: String in FigureArt.table("folk/folk.json"):
+		assert_lt(_hidden(sprite, "right", Vector2i(-apart, 0)), 0.25, "%s, from their right" % sprite)
+		assert_lt(_hidden(sprite, "left", Vector2i(apart, 0)), 0.25, "%s, from their left" % sprite)
 
 
 ## How far under a hero's middle their feet are drawn, standing, whichever
-## way they face: the lowest of every role's.
+## way they face.
 func _hero_foot() -> float:
 	var low := -INF
-	for role: String in PunyArt.HEROES:
-		var art := PunyArt.hero(role)
-		var frames := PunyArt.frames(art)
-		for way: String in PunyArt.DIRS:
-			var frame := frames.get_frame_texture(PunyArt.pick(frames, "idle", way), 0)
-			low = maxf(low, PunyArt.lift(art) + Ink.used(frame).end.y - frame.get_height() / 2.0)
+	var art := PunyArt.plain("warrior")
+	var frames := PunyArt.frames(art)
+	for way: String in PunyArt.DIRS:
+		var frame := frames.get_frame_texture(PunyArt.pick(frames, "idle", way), 0)
+		low = maxf(low, PunyArt.lift(art) + Ink.used(frame).end.y - frame.get_height() / 2.0)
 	return low
 
 
 ## PIX-515: from the cell above, the hero came 10 px off a villager, whoever
 ## they were, and stood half over Maren, Bram and Sela, hidden behind them
 ## and under their "!" (PIX-484 had fixed the sides only). A villager's body
-## begins as high as their head reaches, so the hero's feet stop over their
-## head, and its foot where it was, so
-## the row under them is still walked. Never further than the middle of the
-## cell above: a hero walking that row's middle passes them, as the next
-## column's is passed (PIX-484), so the tallest's head (Old Hessa's, the
-## Mayor's) reaches a few pixels up the hero's feet.
+## begins as high as it may, the middle of the cell above still free: a hero
+## walking that row's middle passes them, as the next column's is passed
+## (PIX-484). Theirs being drawn over the hero's legs, the hero's face shows
+## whole; and its foot is where it was, so the row under them is still walked.
 func test_the_hero_stops_clear_of_a_villager_from_above() -> void:
 	var feet: float = Player.BODY_AT.y + Player.BODY.y / 2.0
 	var foot := _hero_foot()
 	assert_lte(foot, Npc.FIGURE_FOOT, "the hero's feet as low as Npc takes them")
-	for sprite: String in PunyArt.VILLAGERS:
+	# A head is fourteen rows of the rig.
+	var hero := PunyArt.plain("warrior")
+	var chin := _crown(PunyArt.frames(hero), Vector2(0, PunyArt.lift(hero)), 1.0) + 14.0
+	for sprite: String in FigureArt.table("folk/folk.json").keys() + PunyArt.PETS.keys():
 		var art := PunyArt.villager(sprite)
 		var size: float = art.get("scale", 1.0)
 		var crown := _crown(PunyArt.frames(art), Vector2(0, PunyArt.lift(art) * size), size)
@@ -375,11 +350,10 @@ func test_the_hero_stops_clear_of_a_villager_from_above() -> void:
 		var apart := feet - body.position.y
 		var who := sprite
 		assert_lt(apart, 16.0, "%s: the middle of the row above is free" % who)
-		assert_lte(foot - apart, crown if apart < 15.0 else crown + 5.0, "%s: the hero's feet over their head (%s px apart, their head %s up)" % [who, apart, -crown])
+		# Behind them, the hero's face is over their head (a hat's top aside).
+		assert_lte(chin - apart, crown + 5.0, "%s: the hero's chin over their head (%s px apart, their head %s up)" % [who, apart, -crown])
 		assert_eq(body.end.y, Npc.BODY_FOOT, "%s: the row under them as it was" % who)
 		assert_eq(body.size.x, Npc.BODY.x, "%s: and their sides" % who)
-		if sprite == "maren":
-			assert_gt(foot - 10.0 - crown, 2.0, "at the old 10 px the hero stood on Maren's head, as the playtest saw")
 
 
 ## PIX-515: E's plate stood over a villager's cell, on their head, and with

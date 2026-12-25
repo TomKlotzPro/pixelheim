@@ -4,7 +4,7 @@ extends RefCounted
 ## Wading through shallow water (PIX-548: the Mirefen's strips beside its
 ## boardwalks looked like water that should stop the hero, who walked
 ## through them dry): on a cell of MapData.shallows a figure's feet sink
-## SINK pixels of its art, cut by a waterline in the water's lip
+## a SINK of its height, cut by a waterline in the water's lip
 ## (fighter.gdshader's `wade`: the sprite drawn lower and its rows under the
 ## line gone, so nothing that moves the sprite is touched), and as it moves
 ## a ring spreads from under it every STRIDE pixels, in whole pixels that
@@ -14,10 +14,9 @@ extends RefCounted
 ## The sea cave's pools are waded too (PIX-614: heroes, bosses and slimes
 ## stood in them as on the floor), their line and rings in its foam.
 
-## How far a wader's feet sink, in pixels of its art: the hero stands 14
-## tall on legs of 3, so two rows of leg still show over the waterline,
-## ankle-deep (at 2 the hero read hip-deep).
-const SINK := 1
+## How far a wader's feet sink, for so many pixels of its height: the hero,
+## 25 tall in boots of 4, two rows of them, ankle-deep.
+const SINK := 1.0 / 12.0
 ## A ring every so many pixels waded, spreading over RIPPLE_SECONDS through
 ## RINGS' frames.
 const STRIDE := 10.0
@@ -60,8 +59,7 @@ static func sink(sprite: AnimatedSprite2D, deep: bool, lip := LIP) -> void:
 	var material := sprite.material as ShaderMaterial
 	if material == null:
 		return
-	# A grown foe's pixels are the world's (GrownArt): as deep as its kind's.
-	material.set_shader_parameter("wade", float(SINK * int(sprite.sprite_frames.get_meta(&"grown", 1))) if deep else 0.0)
+	material.set_shader_parameter("wade", maxf(1.0, roundf(_standing(sprite).size.y * SINK)) if deep else 0.0)
 	material.set_shader_parameter("wade_lip", lip)
 	material.set_shader_parameter("wade_foot", foot(sprite))
 
@@ -77,9 +75,15 @@ static func sunk(sprite: AnimatedSprite2D) -> int:
 ## The row under `sprite`'s soles in its own pixels, from its middle, on the
 ## frame it stands in facing the player (as its shadow is measured).
 static func foot(sprite: AnimatedSprite2D) -> float:
+	return _standing(sprite).end.y
+
+
+## What `sprite` draws standing towards the player, from its middle.
+static func _standing(sprite: AnimatedSprite2D) -> Rect2:
 	var frames := sprite.sprite_frames
 	var frame := frames.get_frame_texture(PunyArt.pick(frames, "idle", "down"), 0)
-	return Ink.used(frame).end.y - frame.get_height() / 2.0
+	var used := Rect2(Ink.used(frame))
+	return Rect2(used.position - frame.get_size() / 2.0, used.size)
 
 
 ## A ring on the water under `figure`, at its waterline: beside it in its

@@ -79,7 +79,7 @@ func test_the_visitors_look_like_no_one_in_town() -> void:
 		if "town" in person["maps"]:
 			seen[PunyArt.look_of(PunyArt.villager(person["sprite"]))] = person["id"]
 	for keeper: Dictionary in MarketDay.keepers(Town.MAX_TIER):
-		assert_true(PunyArt.VILLAGERS.has(keeper["sprite"]), String(keeper["id"]))
+		assert_true(PunyArt.drawn(keeper["sprite"]), String(keeper["id"]))
 		var look := PunyArt.look_of(PunyArt.villager(keeper["sprite"]))
 		assert_false(seen.has(look), "%s and %s look alike" % [keeper["id"], seen.get(look, "")])
 		seen[look] = keeper["id"]

@@ -29,7 +29,7 @@ func test_ten_moments_each_a_someone_two_answers_that_pay_a_little_and_an_after(
 		var figure := WaysideMoments.figure(moment.merged({"map": Routes.MAP, "cell": Vector2i.ZERO}))
 		assert_ne(String(figure["name"]), "", "%s: someone with a name" % id)
 		var art := PunyArt.villager(String(figure["sprite"]))
-		assert_true(PunyArt.VILLAGERS.has(figure["sprite"]), "%s: %s is drawn" % [id, figure["sprite"]])
+		assert_true(PunyArt.drawn(figure["sprite"]), "%s: %s is drawn" % [id, figure["sprite"]])
 		assert_eq(PunyArt.frame_size(art), 32, "%s in 32 px, as everyone who talks" % id)
 		var stood := PunyArt.frames(art).get_frame_texture("idle_down", 0)
 		assert_true(stood != null and stood.get_image().get_used_rect().has_area(), "%s is drawn standing" % id)
