@@ -402,7 +402,8 @@ func _fill_list() -> void:
 		y += line["tall"]
 		next += 1
 	if first > 0:
-		_art.stamp(listed, "shared/more_above", _list.get("more_up", [window[0] + window[2] / 2, window[1]]))
+		# In Large the rows' words come up to the window's head: beside them.
+		_art.stamp(listed, "shared/more_above", [window[0] + window[2] - 6, window[1] + 3] if _large else _list.get("more_up", [window[0] + window[2] / 2, window[1]]))
 	if next < lines.size():
 		var left := lines.slice(next).filter(func(line: Dictionary) -> bool: return line["index"] >= 0).size()
 		var said := Text.t("%d more") % left if left > 0 else Text.t("and what's done")
@@ -913,14 +914,17 @@ func _card() -> void:
 		if after > foot + 0.5 or (faced and pay != "" and not under):
 			if not last:
 				continue
-		detail = BookSheet.say(layer, asked, Vector2(x, y + BookSheet.leading(px) / 2.0), px, UiStyle.INK, false, "left", BookSheet.leading(px))
+		# Broken as counted, so no line more stands on the pay; words that page
+		# break beside their bar.
+		var words := asked if after > foot + 0.5 else "\n".join(said)
+		detail = BookSheet.say(layer, words, Vector2(x, y + BookSheet.leading(px) / 2.0), px, UiStyle.INK, false, "left", BookSheet.leading(px))
 		var top := detail.position.y
 		layer.remove_child(detail)
 		reader = Layout.reader(detail, wide * Book.PX)
 		layer.add_child(reader)
 		reader.position = Vector2(x * Book.PX, top)
 		var room := maxi(1, Book.lines_in(detail, foot * Book.PX - top + 3.0))
-		Layout.read(reader, asked, room, 1)
+		Layout.read(reader, words, room, 1)
 		if not reader.get_v_scroll_bar().changed.is_connected(_set_footer):
 			reader.get_v_scroll_bar().changed.connect(_set_footer)
 		if pay != "":
@@ -928,8 +932,8 @@ func _card() -> void:
 			if under:
 				BookSheet.write(layer, pay, [x, paid, wide, 0], [small, small - 1, small - 2], UiStyle.FADED)
 			else:
-				var from: float = mark["key"][0] + 60
-				BookSheet.write(layer, pay, [from, paid, bare["pays_right"][0] + 8 - from, 0], [small, small - 1, small - 2], UiStyle.FADED, false, "right")
+				var from := x + (75.0 if _large else 60.0)
+				BookSheet.write(layer, pay, [from, paid, bare["pays_right"][0] - from, 0], [small, small - 1, small - 2], UiStyle.FADED, false, "right")
 		if faced:
 			_art.stamp(layer, "shared/frame", mark["face"])
 			layer.add_child(Book.drawn(face, Vector2(mark["face"][0], mark["face"][1])))
@@ -1123,7 +1127,7 @@ func _letter() -> void:
 	var hers := "\n".join(quest["letter"])
 	# How she signs: « - Maren », or a hurried « - M. ».
 	var signed := "M." if hers.ends_with("M.") else "Maren"
-	hers = hers.trim_suffix(signed).strip_edges().trim_suffix("-").strip_edges()
+	hers = hers.trim_suffix(signed).strip_edges().trim_suffix("-").trim_suffix("\u00a0").strip_edges()
 	if leaf == 0:
 		var sheet: Array = big["sheet"] if _large else marks["sheet"]
 		var room: Array = big["sheet_words"] if _large else marks["sheet_words"]
@@ -1155,16 +1159,20 @@ func _letter() -> void:
 
 ## What came back, from `y` down: who answered, then their words beside or
 ## round their face, in the first of `sizes` ([px, lead]) that holds them.
+## Words too long for that take the whole page, and the face gives way.
 func _answer(quest: Dictionary, y: float, heading: Array, face: Array, sizes: Array, room: Callable) -> void:
 	var from := BookSheet.write(about, Homecoming.answered(quest, GameState.progression), [heading[0], y, heading[2], 0], _sizes([18]), UiStyle.LAMP, true, "left", 6) + 1.0
-	for size: Array in sizes:
-		var runs := _flowed(Letters.answer(quest), from, 209.0, room, size[0], size[1])
-		if runs.is_empty() and size != sizes[-1]:
-			continue
-		for run: Dictionary in runs:
-			BookSheet.say(about, run["text"], Vector2(run["x"], run["y"]), size[0], UiStyle.INK, false, "left", size[1])
-		break
-	_portrait(String(Npcs.by_id(quest["objective"]["to"], []).get("sprite", "")), face)
+	var whole := func(_top: float, _foot: float) -> Array: return [RIGHT_BEGINS, RIGHT_ENDS - RIGHT_BEGINS]
+	for around: Callable in [room, whole]:
+		for size: Array in sizes:
+			var runs := _flowed(Letters.answer(quest), from, 209.0, around, size[0], size[1])
+			if runs.is_empty():
+				continue
+			for run: Dictionary in runs:
+				BookSheet.say(about, run["text"], Vector2(run["x"], run["y"]), size[0], UiStyle.INK, false, "left", size[1])
+			if around == room:
+				_portrait(String(Npcs.by_id(quest["objective"]["to"], []).get("sprite", "")), face)
+			return
 
 
 ## `texts` down the page from `y`, each line where `room` puts it (from its

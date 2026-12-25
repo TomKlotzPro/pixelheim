@@ -23893,7 +23893,19 @@ msgid "warded"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "+1 bonus skill point"
+msgid "+%d max %s"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "+%d max health"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "+%d stat points"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "+%d stats"
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -23901,11 +23913,15 @@ msgid "+1 bonus skill point, to spend beyond the tree (Stats)"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "A new step on your path: choose it below"
+msgid "+1 skill"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "Ascension: rank %d of %d"
+msgid "+1 skill point"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "By order of the Pixelheim Post, for letters carried through goblins, weather and worse:"
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -23913,7 +23929,7 @@ msgid "Every skill mastered: the bonus point rests"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "Level %d: +%d stat points, +%d max HP, +%d max %s"
+msgid "Level %d, rank %d of %d"
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -23921,7 +23937,19 @@ msgid "Signature: %s"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "The path forks      {key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  choose later, in Skills"
+msgid "Your path: %s"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "later, in Skills"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "onward"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "walk this path"
 msgstr ""
 
 #: scripts/ring_toss_screen.gd
@@ -24702,10 +24730,6 @@ msgstr ""
 
 #: scripts/skills_screen.gd
 msgid "walk it now"
-msgstr ""
-
-#: scripts/skills_screen.gd
-msgid "walk this path"
 msgstr ""
 
 #: scripts/sound.gd

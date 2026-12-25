@@ -23893,36 +23893,64 @@ msgid "warded"
 msgstr "paré"
 
 #: scripts/rankup_screen.gd
-msgid "+1 bonus skill point"
-msgstr "+1 point de compétence bonus"
+msgid "+%d max %s"
+msgstr "+%d %s max"
+
+#: scripts/rankup_screen.gd
+msgid "+%d max health"
+msgstr "+%d PV max"
+
+#: scripts/rankup_screen.gd
+msgid "+%d stat points"
+msgstr "+%d points de carac."
+
+#: scripts/rankup_screen.gd
+msgid "+%d stats"
+msgstr "+%d carac."
 
 #: scripts/rankup_screen.gd
 msgid "+1 bonus skill point, to spend beyond the tree (Stats)"
 msgstr "+1 point de compétence bonus, à dépenser au-delà de l'arbre (Stats)"
 
 #: scripts/rankup_screen.gd
-msgid "A new step on your path: choose it below"
-msgstr "Un nouveau pas sur votre voie : choisissez-le ci-dessous"
+msgid "+1 skill"
+msgstr "+1 comp."
 
 #: scripts/rankup_screen.gd
-msgid "Ascension: rank %d of %d"
-msgstr "Ascension : rang %d sur %d"
+msgid "+1 skill point"
+msgstr "+1 point de compétence"
+
+#: scripts/rankup_screen.gd
+msgid "By order of the Pixelheim Post, for letters carried through goblins, weather and worse:"
+msgstr "Par ordre de la Poste de Pixelheim, pour des lettres portées malgré gobelins et tempêtes :"
 
 #: scripts/rankup_screen.gd
 msgid "Every skill mastered: the bonus point rests"
 msgstr "Toutes les compétences maîtrisées : le point bonus attend"
 
 #: scripts/rankup_screen.gd
-msgid "Level %d: +%d stat points, +%d max HP, +%d max %s"
-msgstr "Niveau %d : +%d points de caractéristique, +%d PV max, +%d %s max"
+msgid "Level %d, rank %d of %d"
+msgstr "Niveau %d, rang %d sur %d"
 
 #: scripts/rankup_screen.gd
 msgid "Signature: %s"
 msgstr "Signature : %s"
 
 #: scripts/rankup_screen.gd
-msgid "The path forks      {key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  choose later, in Skills"
-msgstr "La voie bifurque      {key:move_left}/{key:move_right}  choisir      {key:interact}  suivre cette voie      Esc  choisir plus tard, dans Compétences"
+msgid "Your path: %s"
+msgstr "Votre voie : %s"
+
+#: scripts/rankup_screen.gd
+msgid "later, in Skills"
+msgstr "plus tard, dans Compétences"
+
+#: scripts/rankup_screen.gd
+msgid "onward"
+msgstr "en route"
+
+#: scripts/rankup_screen.gd
+msgid "walk this path"
+msgstr "suivre cette voie"
 
 #: scripts/ring_toss_screen.gd
 msgid " Press {key:interact} to throw again."
@@ -24703,10 +24731,6 @@ msgstr "suivre"
 #: scripts/skills_screen.gd
 msgid "walk it now"
 msgstr "à prendre"
-
-#: scripts/skills_screen.gd
-msgid "walk this path"
-msgstr "suivre cette voie"
 
 #: scripts/sound.gd
 msgid "Ambience"

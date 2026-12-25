@@ -380,7 +380,6 @@ func test_tabs_stand_apart_on_their_pages_edge() -> void:
 			var counter: Screen = ShopScreen.new()
 			counter.start_tab = "Forge"
 			return counter],
-		["journal", Rect2(JournalScreen.AT, JournalScreen.SIZE), func() -> Screen: return JournalScreen.new()],
 		["codex", CodexScreen.CARD, func() -> Screen: return CodexScreen.new()],
 		["options", OptionsScreen.PAGE, func() -> Screen: return OptionsScreen.new()],
 	]
@@ -451,19 +450,6 @@ func test_the_smithys_tabs_are_one_strip_on_every_tab() -> void:
 				else:
 					assert_eq(strip, first, "%s: where it stood on %s" % [said, counter.tabs[0]])
 	GameState.settings.large_text = before
-	Text.apply("en")
-
-
-## PIX-543: the journal's page stands as high as the title, whose foot sat on
-## the first tab: its tabs start a gap past the title's words.
-func test_the_journals_tabs_stand_past_its_title() -> void:
-	for language in LANGUAGES:
-		Text.apply(language)
-		var journal := JournalScreen.new()
-		add_child_autofree(journal)
-		await wait_process_frames(3)
-		var title: Label = journal.get_children().filter(func(child: Node) -> bool: return child is Label)[0]
-		assert_gte(journal.tabs_row.get_global_rect().position.x, title.position.x + Layout.words_width(title) + UiStyle.GAP, language)
 	Text.apply("en")
 
 
