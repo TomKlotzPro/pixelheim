@@ -348,7 +348,7 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 	// by as much (the land itself, on the face), over the south one more.
 	float foot = shallows ? 0.0 : bank_face(tone);
 	float above = in_water;
-	bool by_bank = !shallows && in_water > -2.0 && in_water < foot * 2.0 + BANK_SHADE;
+	bool by_bank = !shallows && in_water > -1.0 && in_water < foot + BANK_SHADE;
 	if (by_bank) {
 		int up_code;
 		vec2 up_bend;
@@ -427,7 +427,7 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 					return INLAND_BANK;
 				}
 			}
-			out_px -= 3.0;
+			out_px -= min(foot + BANK_SHADE - in_water, BANK_SIDE);
 		}
 	}
 	ivec2 cell = ivec2(floor(local_px / CELL));
