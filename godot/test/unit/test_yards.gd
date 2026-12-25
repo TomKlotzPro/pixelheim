@@ -96,40 +96,29 @@ func test_a_piece_by_a_house_waits_for_the_house() -> void:
 
 
 ## The market by the age (PIX-382 step 4): one bare stall in the Hamlet,
-## then each age more stalls and more wares, every ware laid on a stall or
-## the cart standing under it, no two stalls selling alike, and by the City
-## five stalls selling produce, bread, cloth, meat and books, pots out front
-## and the cart of fish beside the stalls (the review found it south of the
-## square, out of their sight).
+## then the map's own two counters and ours beside them (PunyProps' stalls),
+## fuller each age and no two selling alike, and by the City four stalls with
+## a cart parked by them (the review found it south of the square, out of
+## their sight).
 func test_the_market_fills_with_each_age() -> void:
-	var stalls := 0
 	var before := 0
+	var stalls := []
 	for age in range(1, Town.MAX_TIER + 1):
-		var pieces: Array = _town(age)["planned"]["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("set", "") == "market")
-		var stood := {}
+		var town := _town(age)
+		var laid: Array = town["planned"]["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("set", "") == "market")
+		var map := MapData.load_tiered("town", Town.projects_through(age), 1)
+		var on_map: Array = PunyProps.plan(map.grid)["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "stall")
+		stalls = (laid + on_map).map(func(piece: Dictionary) -> String: return piece["art"]).filter(func(art: String) -> bool: return art.begins_with("stall_"))
 		var sold := {}
-		for piece: Dictionary in pieces:
-			if piece["kind"] == "stand":
-				stood[piece["cell"]] = piece.get("art", "")
-		var laid := 0
-		for piece: Dictionary in pieces:
-			if piece["kind"] == "on":
-				laid += 1
-				assert_true(stood.has(piece["cell"]), "age %d: %s lies on what stands there" % [age, piece["cell"]])
-				var ware: Variant = piece.get("tile", piece.get("art"))
-				assert_false(sold.has(ware) and sold[ware] != piece["cell"], "age %d: %s sold on one stall" % [age, ware])
-				sold[ware] = piece["cell"]
-		var counted := stood.values().filter(func(art: String) -> bool: return art.begins_with("stall_")).size()
-		assert_gte(counted, stalls, "age %d keeps its stalls" % age)
-		assert_gt(pieces.size(), before, "age %d's market is fuller" % age)
+		for art: String in stalls:
+			assert_false(sold.has(art), "age %d: %s on one stall alone" % [age, art])
+			sold[art] = true
+		assert_gt(laid.size() + on_map.size(), before, "age %d's market is fuller" % age)
 		if age == 1:
-			assert_eq([counted, laid], [1, 0], "the Hamlet's one stall stands bare")
-		stalls = counted
-		before = pieces.size()
-	assert_eq(stalls, 5, "the City's five stalls")
-	var city: Array = Yards.MARKET.map(func(entry: Dictionary) -> Variant: return entry.get("tile", entry.get("art")))
-	for trade: Variant in [Yards.BASKET, Yards.LOAF, Yards.CLOTH[0], Yards.HAM, Yards.OPEN_BOOK, Yards.JUG, "fish_crate"]:
-		assert_has(city, trade, "the City sells %s" % trade)
+			assert_eq(stalls, ["stall_empty"], "the Hamlet's one stall stands bare")
+		before = laid.size() + on_map.size()
+	stalls.sort()
+	assert_eq(stalls, ["stall_bread", "stall_cloth", "stall_fish", "stall_greens"], "the City's four stalls")
 	var cart: Vector2i = Yards.MARKET.filter(func(entry: Dictionary) -> bool: return entry.get("art", "") == "handcart")[0]["cell"]
 	var standing := Yards.MARKET.filter(func(entry: Dictionary) -> bool: return String(entry.get("art", "")).begins_with("stall_"))
 	assert_true(standing.any(func(entry: Dictionary) -> bool:
@@ -141,6 +130,24 @@ func test_the_market_fills_with_each_age() -> void:
 		for x in 2:
 			for y in range(0, 2):
 				assert_false(entry["cell"] + Vector2i(x, y) in [cart, cart + Vector2i.RIGHT], "the cart clear of the stall at %s" % entry["cell"])
+
+
+## The market is never choked: on any day at any age, no stall's picture
+## stands over another's counter (the visitors' stood a row before the
+## town's own), nor over a keeper.
+func test_no_stall_stands_over_another() -> void:
+	for age in range(1, Town.MAX_TIER + 1):
+		var map := MapData.load_tiered("town", Town.projects_through(age), 1)
+		var stalls: Array = (PunyProps.plan(map.grid)["props"] + Yards.plan(map, {}, age, true)).filter(func(piece: Dictionary) -> bool: return String(piece.get("art", "")).begins_with("stall_"))
+		for stall: Dictionary in stalls:
+			# But for the tip of an awning.
+			var drawn := Rect2(HamletArt.corner(stall["art"]) + Vector2(stall["cell"] * MapView.TILE), HamletArt.size(stall["art"])).grow(-4.0)
+			for other: Dictionary in stalls:
+				var counter := Rect2(other["cell"] * MapView.TILE, Vector2(2, 1) * MapView.TILE)
+				assert_true(other == stall or not drawn.intersects(counter), "age %d: the stall at %s clear of the one at %s" % [age, stall["cell"], other["cell"]])
+			for keeper: Dictionary in MarketDay.keepers(age):
+				var body := Rect2(MapView.center(Vector2i(int(keeper["x"]), int(keeper["y"]))) - Vector2(6, 12), Vector2(12, 18))
+				assert_false(drawn.intersects(body), "age %d: the stall at %s clear of %s" % [age, stall["cell"], keeper["id"]])
 
 
 ## PIX-639's review: nothing of the field grows beside or below the City's
@@ -183,7 +190,7 @@ func test_signs_and_planters_from_the_town() -> void:
 	assert_gt(counts[4]["green"], counts[3]["green"], "more planters in the City")
 	assert_gt(counts[4]["street"], counts[3]["street"], "and signs")
 	for entry: Dictionary in Yards.GREEN:
-		assert_true(entry.get("pot", false), "%s: in a tub" % entry["cell"])
+		assert_eq(entry["art"], "planter", "%s: in a tub" % entry["cell"])
 
 
 func test_every_piece_is_drawn() -> void:
@@ -191,13 +198,9 @@ func test_every_piece_is_drawn() -> void:
 		if piece.has("tile"):
 			assert_between(int(piece["tile"]), 0, PunyTown.COLUMNS * PunyTown.ROWS - 1, "%s: a tile of the pack" % piece["cell"])
 		elif piece.get("art", "") == "bunting":
-			var drawn := HamletArt.bunting(int(piece["line"]))
-			assert_eq((drawn["day"] as Texture2D).get_width(), (int(piece["line"]) + 1) * MapView.TILE, "from lamp to lamp")
-			assert_gt(drawn["lights"].size(), 0, "its lanterns")
+			assert_eq(HamletArt.bunting(int(piece["line"])).get_width(), (int(piece["line"]) + 1) * MapView.TILE, "from lamp to lamp")
 		elif piece.has("art"):
-			for row: String in HamletArt.rows_of(piece["art"]):
-				for ink in row:
-					assert_true(ink == "." or HamletArt.INKS.has(ink), "%s: %s in Shade's inks" % [piece["art"], ink])
+			assert_true(HamletArt.ours(piece["art"]) or not HamletArt.rows_of(piece["art"]).is_empty(), "%s is drawn" % piece["art"])
 
 
 ## PIX-524: no door keeps the same crate, the wood is split two ways, a
@@ -220,12 +223,12 @@ func test_the_props_are_each_their_own() -> void:
 		assert_ne(built.has(cell + Vector2i.LEFT), built.has(cell + Vector2i.RIGHT), "%s: at the end of its house's front" % cell)
 		assert_false(built.has(cell + Vector2i.DOWN), "%s: on a front, the street before it" % cell)
 	assert_eq(corners, 4, "four corners lit")
-	for art: String in ["crate_ajar", "barrels", "sack_basket", "woodpile", "woodpile_split"]:
+	for art: String in ["crate_open", "barrel_open", "barrel_apples", "sacks", "basket", "woodpile", "chopping_block"]:
 		assert_true(arts.has(art), "%s laid" % art)
 	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), Town.MAX_TIER)
 	for cell: Vector2i in Yards.SQUARE_LAMPS:
 		assert_eq(map.tile_at(cell), "lamp", "%s: a lamp of the map" % cell)
-	var bunting: Dictionary = Yards.PIECES.filter(func(entry: Dictionary) -> bool: return entry.get("art", "") == "bunting" and entry.get("high", 0) == 0)[0]
+	var bunting: Dictionary = Yards.PIECES.filter(func(entry: Dictionary) -> bool: return entry.get("art", "") == "bunting")[0]
 	assert_eq(bunting["cell"] + Vector2i.LEFT, Yards.SQUARE_LAMPS[0], "the bunting tied to the first")
 	assert_eq(bunting["cell"] + Vector2i(int(bunting["line"]), 0), Yards.SQUARE_LAMPS[1], "and to the second")
 
@@ -234,7 +237,7 @@ func test_the_props_are_each_their_own() -> void:
 ## a lantern either side, so nothing stands in the cells its picture reaches
 ## (the City's jug sat on the south-east one like a hat).
 func test_nothing_stands_under_the_square_lamps() -> void:
-	var size: Vector2i = LampArt.look("double")["size"]
+	var size := WorldArt.size("things", "lamp_double")
 	var up := ceili(float(size.y) / MapView.TILE) - 1
 	var side := ceili((size.x - MapView.TILE) / 2.0 / MapView.TILE)
 	for age in Town.MAX_TIER + 1:

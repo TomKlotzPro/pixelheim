@@ -106,7 +106,7 @@ const DRESSING := {
 		{"art": "fish_rack", "cell": Vector2i(37, 21)},
 		{"art": "creels", "cell": Vector2i(44, 18)},
 		{"art": "stall_fish", "cell": Vector2i(42, 17)},
-		{"art": "washing_1", "cell": Vector2i(29, 14)},
+		{"art": "washing_1", "line": 3, "cell": Vector2i(29, 14)},
 		{"art": "wall_net", "cell": Vector2i(24, 14), "wall": true},
 		{"art": "wall_net", "cell": Vector2i(39, 14), "wall": true},
 		{"art": "wall_net", "cell": Vector2i(42, 14), "wall": true},
@@ -162,7 +162,6 @@ const DRESSING := {
 		{"art": "woodpile_snow", "cell": Vector2i(19, 38)},
 		{"art": "sledge_wood", "cell": Vector2i(20, 39)},
 		{"art": "sledge", "cell": Vector2i(31, 38)},
-		{"art": "woodpile_snow", "cell": Vector2i(33, 37)},
 	],
 	"blackiron": [
 		{"art": "lamp_wall", "cell": Vector2i(20, 15), "wall": true},

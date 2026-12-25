@@ -168,8 +168,8 @@ func test_the_fountain_sits_on_its_base() -> void:
 	var fountain: Dictionary = PunyProps.plan(grid)["props"].filter(func(p: Dictionary) -> bool: return p["kind"] == "fountain")[0]
 	var cell: Vector2i = fountain["cell"]
 	var basin := Rect2(Vector2(cell * 16), Vector2.ZERO)
-	for piece: Array in fountain["tiles"]:
-		basin = basin.merge(Rect2(Vector2((cell + piece[0]) * 16), Vector2(16, 16)))
+	for covered: Vector2i in fountain["covers"]:
+		basin = basin.merge(Rect2(Vector2(covered * 16), Vector2(16, 16)))
 	var bases := 0
 	for tier in range(Town.MAX_TIER + 1):
 		var paved := Streets.plan("town", grid, tier)

@@ -7,7 +7,8 @@ class_name MarketDay
 ## small thing to look forward to between them. It counts days as Lantern
 ## Night does (Gathering.day_of) and saves nothing: the day says whether the
 ## stalls are out. Each stall is one of our own things (WorldArt)
-## laid as Yards lays the market's, on the square's paving (`paved`), its
+## laid as Yards lays the market's, on the square's paving (`paved`) in a row
+## south of the town's own or at its west gate, clear of them all, its
 ## keeper beside it opening a counter of economy.json's with a thing or two
 ## sold nowhere else; a stall more with each age. Barker Jory calls it, the
 ## mayor says it is coming the day before, and the journal names it both
@@ -19,10 +20,10 @@ class_name MarketDay
 ## stands beside it, and who (town.json's `market.keepers`).
 const STALLS := [
 	{"art": "stall_fish", "cell": Vector2i(35, 26), "keeper": Vector2i(37, 26), "who": "market_brenna", "age": 1},
-	{"art": "stall_cloth", "cell": Vector2i(44, 24), "keeper": Vector2i(46, 24), "who": "market_tove", "age": 1},
-	{"art": "stall_bread", "cell": Vector2i(45, 26), "keeper": Vector2i(44, 26), "who": "market_odette", "age": 2},
-	{"art": "stall_empty", "cell": Vector2i(33, 22), "keeper": Vector2i(35, 22), "who": "market_ferrol", "age": 3},
-	{"art": "stall_greens", "cell": Vector2i(42, 28), "keeper": Vector2i(44, 28), "who": "market_sabra", "age": 4},
+	{"art": "stall_cloth", "cell": Vector2i(43, 26), "keeper": Vector2i(45, 26), "who": "market_tove", "age": 1},
+	{"art": "stall_bread", "cell": Vector2i(46, 26), "keeper": Vector2i(48, 26), "who": "market_odette", "age": 2},
+	{"art": "stall_empty", "cell": Vector2i(29, 25), "keeper": Vector2i(28, 25), "who": "market_ferrol", "age": 3},
+	{"art": "stall_greens", "cell": Vector2i(27, 28), "keeper": Vector2i(29, 28), "who": "market_sabra", "age": 4},
 ]
 ## What the visitors set down beside their stalls: the handcart they came
 ## with and their sacks, off the ways the square's folk walk and its spots
@@ -30,7 +31,6 @@ const STALLS := [
 ## side, the sacks at 38,26 on the way to the fountain).
 const GOODS := [
 	{"art": "handcart", "cell": Vector2i(37, 24), "age": 1},
-	{"art": "sacks", "cell": Vector2i(47, 25), "age": 1},
 	{"art": "sack", "cell": Vector2i(38, 25), "age": 3},
 ]
 ## The barker's cry: one every so many seconds, heard within so many cells.

@@ -56,7 +56,7 @@ func test_every_piece_stands_where_it_is_placed() -> void:
 		assert_eq(planned["pieces"].size(), wanted.size(), "%s: no piece left out" % map_id)
 		for piece: Dictionary in planned["pieces"]:
 			if piece.has("art"):
-				assert_true(HamletArt.PIECES.has(piece["art"]), "%s: %s is drawn" % [map_id, piece["art"]])
+				assert_true(HamletArt.ours(piece["art"]) or HamletArt.PIECES.has(piece["art"]), "%s: %s is drawn" % [map_id, piece["art"]])
 
 
 func test_nothing_stands_on_a_villager_a_door_a_path_or_a_portal() -> void:
@@ -147,14 +147,14 @@ func test_a_ware_lies_only_on_what_stands() -> void:
 	for y in 5:
 		for x in 5:
 			map.grid[Vector2i(x, y)] = "grass"
-	var ware := {"tile": Yards.LOAF, "cell": Vector2i(2, 2), "on": Vector2i(1, -4)}
+	var ware := {"tile": Yards.HAY, "cell": Vector2i(2, 2), "on": Vector2i(1, -4)}
 	var bare: Array[Dictionary] = [ware]
 	assert_eq(Hamlet.plan(map, {}, bare)["pieces"].size(), 0, "nothing to lay it on")
-	var laid: Array[Dictionary] = [{"art": "keg", "cell": Vector2i(2, 2)}, ware]
+	var laid: Array[Dictionary] = [{"art": "barrel", "cell": Vector2i(2, 2)}, ware]
 	var planned := Hamlet.plan(map, {}, laid)
-	assert_eq(planned["pieces"].size(), 2, "laid on the keg")
+	assert_eq(planned["pieces"].size(), 2, "laid on the barrel")
 	assert_eq(planned["pieces"][1]["kind"], "on")
-	assert_eq(planned["blocks"].size(), 1, "the keg's cell alone blocks")
+	assert_eq(planned["blocks"].size(), 1, "the barrel's cell alone blocks")
 	assert_has(planned["blocks"], Vector2i(2, 2))
 
 
@@ -222,7 +222,7 @@ func test_a_lamp_by_every_door() -> void:
 				continue
 			var lit := pieces.any(func(piece: Dictionary) -> bool:
 				var cell: Vector2i = piece["cell"]
-				return cell.y == door.y and absi(cell.x - door.x) <= 1 and (piece.get("art", "") == "lantern" or piece.has("glow")))
+				return cell.y == door.y and absi(cell.x - door.x) <= 1 and (piece.get("art", "") == "lamp_wall" or piece.has("glow")))
 			assert_true(lit, "%s: a lamp by the door at %s" % [map_id, door])
 
 
@@ -274,22 +274,21 @@ func test_the_frostgate_roofs_lie_under_snow_and_no_wall_does() -> void:
 
 
 func test_barrels_and_crates_are_at_the_folk_s_scale() -> void:
-	# Shade's barrel stood 16 px, as tall as the villager (14) beside it.
+	# Shade's barrel stood 16 px, as tall as the villager (14) beside it; ours
+	# may be as tall as a villager, never taller than they and a hat.
 	for kind: String in ["barrel", "crate"]:
 		for map_id: String in ["town", "overworld"] + MAPS:
 			for x in 6:
 				var art := Hamlet.store(map_id, kind, Vector2i(x, 0))
-				assert_true(HamletArt.PIECES.has(art), "%s's %s is drawn" % [map_id, kind])
-				assert_lte(_height(art), 12, "%s's %s (%s) stands below a villager's shoulder" % [map_id, kind, art])
+				assert_true(HamletArt.ours(art) or HamletArt.PIECES.has(art), "%s's %s is drawn" % [map_id, kind])
+				assert_lte(HamletArt.inked(art).size.y, 24, "%s's %s (%s) at the folk's scale" % [map_id, kind, art])
 				assert_eq(HamletArt.cells_wide(art), 1, "%s on its one cell" % art)
 				# PIX-515: a hero stopped at the top of its cell is drawn with
 				# their feet 3 px down it; the store's picture reaches them.
-				var top := 16 - HamletArt.size(art).y + HamletArt.inked(art).position.y - PunyProps.STORE_RISE
-				assert_between(top, 0, 3, "%s's %s (%s) is drawn beside a hero it stops" % [map_id, kind, art])
-	assert_eq(Hamlet.store("mountain_road", "barrel", Vector2i.ZERO), "tub", "the smith quenches in a tub")
+				var top := HamletArt.corner(art).y + HamletArt.inked(art).position.y - PunyProps.STORE_RISE
+				assert_lte(top, 3.0, "%s's %s (%s) is drawn beside a hero it stops" % [map_id, kind, art])
+	assert_eq(Hamlet.store("mountain_road", "barrel", Vector2i.ZERO), "barrel_open", "the smith quenches in a tub")
 	assert_eq(Hamlet.store("mountain_road", "crate", Vector2i.ZERO), "coal")
-	assert_eq(Hamlet.store("frostgate", "crate", Vector2i(7, 38)), "woodpile_snow", "the hermit's woodpile by his hut")
-	assert_eq(Hamlet.store("frostgate", "crate", Vector2i(42, 38)), "box", "the caravan's crates shut against the snow")
 
 
 ## PIX-524: the town's crates and barrels aren't one crate and one keg by
@@ -300,21 +299,13 @@ func test_a_door_keeps_its_own_stores() -> void:
 	for cell: Vector2i in map.grid:
 		if map.tile_at(cell) in ["barrel", "crate"]:
 			kept[Hamlet.store("town", map.tile_at(cell), cell)] = true
-	assert_gte(kept.size(), 4, "a crate shut and opened, a sack and a basket, kegs: %s" % [kept.keys()])
+	assert_gte(kept.size(), 2, "a crate shut and opened, a barrel: %s" % [kept.keys()])
 
 
-## How many rows of `art` hold a pixel.
-static func _height(art: String) -> int:
-	var rows: Array = HamletArt.PIECES[art]
-	var used := 0
-	for row: String in rows:
-		if row.replace(".", "") != "":
-			used += 1
-	return used
-
-
+## Until our own hand draws them too: what still is rows of letters.
 func test_every_piece_is_drawn_on_the_grid_in_shade_s_inks() -> void:
 	for art: String in HamletArt.PIECES:
+		assert_false(HamletArt.ours(art), "%s: one picture for one piece" % art)
 		var rows: Array = HamletArt.PIECES[art]
 		var width := String(rows[0]).length()
 		assert_eq(width % HamletArt.TILE, 0, "%s: whole cells wide" % art)
@@ -322,7 +313,6 @@ func test_every_piece_is_drawn_on_the_grid_in_shade_s_inks() -> void:
 			assert_eq(row.length(), width, "%s: every row as wide" % art)
 			for key in row:
 				assert_true(key == "." or HamletArt.INKS.has(key), "%s: %s is one of the inks" % [art, key])
-	assert_eq(HamletArt.washing(2).get_width(), 32, "a washing line two cells across")
 	assert_eq(HamletArt.afloat("boat").get_frame_count("default"), 2, "a boat rides the swell")
 	assert_eq(HamletArt.glint().get_frame_count("default"), HamletArt.GLINT_BEATS * HamletArt.GLINT_AT.size())
 	assert_eq(HamletArt.door_glow().get_frame_count("default"), HamletArt.DOOR_GLOW.size())

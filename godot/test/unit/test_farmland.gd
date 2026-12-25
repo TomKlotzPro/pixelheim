@@ -156,4 +156,4 @@ func test_every_tile_is_the_pack_s() -> void:
 		if piece.has("tile"):
 			assert_between(int(piece["tile"]), 0, PunyTown.COLUMNS * PunyTown.ROWS - 1, "%s: a tile of the pack" % piece["cell"])
 		elif piece.has("art"):
-			assert_gt(HamletArt.rows_of(piece["art"]).size(), 0, "%s: one of ours" % piece["art"])
+			assert_true(HamletArt.ours(piece["art"]) or not HamletArt.rows_of(piece["art"]).is_empty(), "%s: one of ours" % piece["art"])

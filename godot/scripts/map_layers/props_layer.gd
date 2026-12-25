@@ -74,7 +74,15 @@ static func add_puny_prop(view: MapView, prop: Dictionary) -> Node2D:
 ## `art`, one of our own things, on `root` with its foot at `at`: its frames
 ## played (the fountain's jet, the flag), its cloth in the wind (`sway`), and
 ## seen through round the hero it stands over when it is taller than they are.
+## What has no picture there yet (a mine's coal) is HamletArt's rows, on theirs.
 static func stand_thing(root: Node2D, art: String, at: Vector2) -> Node2D:
+	if not HamletArt.ours(art):
+		var rows := Sprite2D.new()
+		rows.texture = HamletArt.texture(art)
+		rows.centered = false
+		rows.position = at - Vector2(HamletArt.size(art).x / 2.0, HamletArt.size(art).y)
+		root.add_child(rows)
+		return rows
 	var said := WorldArt.about("things", art)
 	var still: Node2D
 	if int(said["frames"]) > 1:

@@ -137,7 +137,7 @@ static func _decor_hamlet(view: MapView) -> void:
 		match String(piece["kind"]):
 			"line":
 				if art == "bunting":
-					_add_bunting(view, cell, int(piece["line"]), int(piece.get("high", 0)))
+					_add_bunting(view, cell, int(piece["line"]))
 				else:
 					_stand_thing(view, art, cell)
 			"glow":
@@ -241,16 +241,16 @@ static func _stand_piece(view: MapView, piece: Dictionary) -> Node2D:
 
 
 ## The bunting over the City's square (PIX-382, Yards): from the lamp half
-## a cell before `cell` to the one half a cell past its last, hung `high` rows
-## up from its row at the lamps' crooks and sorted on it.
-static func _add_bunting(view: MapView, cell: Vector2i, cells: int, high: int) -> void:
+## a cell before `cell` to the one half a cell past its last, hung at the
+## lamps' crooks and sorted on its row.
+static func _add_bunting(view: MapView, cell: Vector2i, cells: int) -> void:
 	var day := Sprite2D.new()
 	day.texture = HamletArt.bunting(cells)
 	day.centered = false
 	# Cloth hangs flat in the relief (PIX-529).
 	day.use_parent_material = true
 	# Behind the lamps it is tied to, their heads and lanterns over it.
-	stand_on(view, day, cell, Vector2(-TILE / 2.0, BUNTING_AT - high * TILE)).position.y -= TILE / 2.0
+	stand_on(view, day, cell, Vector2(-TILE / 2.0, BUNTING_AT)).position.y -= TILE / 2.0
 	day.position.y += TILE / 2.0
 
 

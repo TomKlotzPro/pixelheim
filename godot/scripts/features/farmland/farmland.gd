@@ -9,7 +9,7 @@ class_name Farmland
 ## - the Village: a second plot and a wheat field, a fenced pasture by the
 ##   north road, and lamps along the road out of the gate;
 ## - the Town: the crops grown, a second wheat field, an orchard and a
-##   farmstead below the south wall (hay, a cart, a well, firewood, sacks);
+##   farmstead below the south wall (hay, a cart, a well, firewood);
 ## - the City: the full farmland, ripe: a vegetable field, a wheat field and
 ##   a second pasture by the orchard, the orchard's third row, more lamps.
 ## Its soil, crops, wheat, small trees and hay are the Medieval Age's, what
@@ -79,11 +79,9 @@ const PIECES := [
 	{"tile": TREES[1], "cell": Vector2i(45, 59), "set": "orchard", "age": 3},
 	{"tile": TREES[2], "cell": Vector2i(47, 59), "set": "orchard", "age": 3},
 	{"tile": HAY, "cell": Vector2i(53, 57), "set": "farmstead", "age": 3},
-	{"tile": HAY, "cell": Vector2i(54, 57), "set": "farmstead", "age": 3},
-	{"art": "cart", "cell": Vector2i(56, 57), "set": "farmstead", "age": 3},
+	{"art": "cart", "cell": Vector2i(55, 57), "set": "farmstead", "age": 3},
 	{"art": "well_small", "cell": Vector2i(59, 57), "set": "farmstead", "age": 3},
-	{"art": "woodpile", "cell": Vector2i(61, 57), "set": "farmstead", "age": 3},
-	{"art": "sacks", "cell": Vector2i(58, 57), "set": "farmstead", "age": 3},
+	{"art": "woodpile", "cell": Vector2i(60, 57), "set": "farmstead", "age": 3},
 	# The City: the full farmland.
 	{"tile": TREES[2], "cell": Vector2i(42, 61), "set": "orchard", "age": 4},
 	{"tile": TREES[0], "cell": Vector2i(44, 61), "set": "orchard", "age": 4},
