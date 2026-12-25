@@ -47,6 +47,7 @@ func test_each_dungeon_has_a_look_of_its_own() -> void:
 		assert_false(looks.has(look), "%s's look is its own" % dungeon_id)
 		looks[look] = true
 		assert_true(DungeonLook.SHADER.has(look), "the stone's shader knows %s" % look)
+		assert_true(DungeonLayer.STAIR_HUE.has(look), "its stairs shine in a hue of their own: %s" % look)
 		for entry: Dictionary in Depths.floors(dungeon_id):
 			assert_eq(DungeonLook.of(entry["mapId"]), look, "%s is dressed as its dungeon" % entry["mapId"])
 	for map_id: String in ["town", "overworld", "saltmere", "town_inn", "mountain_road"]:

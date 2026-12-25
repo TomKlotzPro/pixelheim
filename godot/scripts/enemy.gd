@@ -746,14 +746,15 @@ func _chase(to_player: Vector2, delta: float) -> void:
 
 ## Its `velocity` for the tick on black ice: carried as the hero is (BlackIce),
 ## thrown the way of a blow alone: its own steps don't turn a slide. Telling a
-## blow it digs its claws in, so its mark stays under it, and once it has slid
-## it walks back to the fight (MINDS_SECONDS).
+## blow it digs its claws in, so its mark stays under it, and in the chase it
+## walks back to the fight once it has slid (MINDS_SECONDS); on its way home it
+## slides on, its slides counted (HOME_SLIDES).
 func _on_ice(shove: Vector2, to_target: Vector2, delta: float) -> void:
 	var casting := state == EnemyState.CAST
 	var thrown := shove != Vector2.ZERO and not casting
 	var sliding := ice.way != Vector2i.ZERO
 	var tells := casting or (not ice.thrown and (tell_left >= 0.0 or aim_left >= 0.0))
-	var minds := _slid_off() or (state == EnemyState.CHASE and to_target.length() < MINDS_NEAR)
+	var minds := state == EnemyState.CHASE and (_slid_off() or to_target.length() < MINDS_NEAR)
 	if not thrown and (tells or (minds and not sliding)):
 		ice.rest()
 		if BlackIce.on(world.map, global_position):

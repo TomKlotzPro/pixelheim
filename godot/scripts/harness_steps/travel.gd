@@ -128,18 +128,16 @@ func step_then_walk() -> void:
 	await _walk(flags.list("--then-walk"))
 
 
-## Scripted steps, a fifth of a second each (l, r, u, d), or E pressed (e: a
-## way out's question answered).
+## Scripted steps, a fifth of a second each (l, r, u, d), or a question's
+## first answer given (1: a way out asks before it takes the hero).
 func _walk(moves: PackedStringArray) -> void:
 	var dirs := {
 		"l": Vector2i.LEFT, "r": Vector2i.RIGHT, "u": Vector2i.UP, "d": Vector2i.DOWN,
 	}
 	for move in moves:
-		if move == "e":
-			# A hand's pause, as `--keys`' wait: past the moment E does nothing.
+		if move == "1":
 			world.player.scripted_dir = Vector2.ZERO
-			await h.get_tree().create_timer(Screen.SETTLE + 0.1).timeout
-			await h.tap(KEY_E)
+			await h.tap(KEY_1)
 			continue
 		world.player.scripted_dir = Vector2(dirs[move])
 		await h.get_tree().create_timer(0.2).timeout

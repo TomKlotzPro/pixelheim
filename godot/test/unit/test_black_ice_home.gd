@@ -33,16 +33,22 @@ func after_each() -> void:
 	GameClock.origin = _origin
 
 
-## A foe led to `at` from its `home`, walking back: the seconds it takes,
-## and whether it is home.
-func _walk_home(at: Vector2i, home: Vector2i) -> Array:
+## A foe standing at its `home`, stepped by hand.
+func _foe(fighter: Dictionary, home: Vector2i) -> Enemy:
 	var foe := Enemy.new()
 	foe.world = _world
-	foe.fighter = Bestiary.spawn("wendigo")
+	foe.fighter = fighter
 	foe.position = MapView.center(home)
 	_world.add_child(foe)
 	foe.set_physics_process(false)
 	foe.home = foe.position
+	return foe
+
+
+## A foe led to `at` from its `home`, walking back: the seconds it takes,
+## and whether it is home.
+func _walk_home(at: Vector2i, home: Vector2i) -> Array:
+	var foe := _foe(Bestiary.spawn("wendigo"), home)
 	foe.global_position = MapView.center(at)
 	foe.enter(EnemyState.CHASE)
 	foe.enter(EnemyState.HOMEWARD)
@@ -74,3 +80,41 @@ func test_in_sight_it_settles_where_it_stands() -> void:
 	await wait_physics_frames(2)
 	_world.player.global_position = MapView.center(HOME)
 	assert_lt(_walk_home(Vector2i(28, 11), HOME)[0], 25.0)
+
+
+## Sailing past the hero and back for good, a pack never struck one who stood
+## still: it slides onto the ice, telling a blow it digs in (its mark stays
+## under it), and once it has slid it walks for a while.
+func test_it_sails_past_once_then_minds_its_step() -> void:
+	await wait_physics_frames(2)
+	var foe := _foe(Bestiary.spawn("wendigo"), HOME)
+	var ice := Vector2i(20, 7)
+	for ahead in 3:
+		assert_eq(_world.map.tile_at(ice + Vector2i(ahead, 0)), BlackIce.TILE_ID)
+	foe.global_position = MapView.center(ice)
+	foe.enter(EnemyState.CHASE)
+	assert_eq(_way_on(foe), Vector2i.RIGHT, "onto the ice it slides, as the hero does")
+	foe.tell_left = 0.4
+	assert_eq(_way_on(foe), Vector2i.ZERO, "telling a blow it digs in")
+	foe.tell_left = -1.0
+	assert_eq(_way_on(foe), Vector2i.ZERO, "then walks back to the fight")
+	assert_almost_eq(foe.velocity.x, 60.0 * Enemy.MINDS_PACE, 0.01, "slower than on firm ground")
+	GameClock.origin -= int(Enemy.MINDS_SECONDS * Engine.physics_ticks_per_second) + 1
+	assert_eq(_way_on(foe), Vector2i.RIGHT, "and slides again in the end")
+
+
+## Which way the ice carries `foe` as it walks right for a tick, whoever it
+## hunts far off.
+func _way_on(foe: Enemy) -> Vector2i:
+	foe.velocity = Vector2(60, 0)
+	foe._on_ice(Vector2.ZERO, Vector2(400, 0), TICK)
+	return foe.ice.way
+
+
+## Rimefang drawn over the hero hid them whole: its body opens round them, a
+## foe of the hero's own height never does.
+func test_a_foe_big_enough_to_hide_the_hero_opens_round_them() -> void:
+	await wait_physics_frames(2)
+	for fighter: Dictionary in [Hunts.fighter("rimefang"), Bestiary.spawn("skeleton")]:
+		var stands: Variant = (_foe(fighter, HOME).sprite.material as ShaderMaterial).get_shader_parameter("stands")
+		assert_eq(stands != null and float(stands) > 0.0, fighter["id"] != "skeleton", fighter["name"])

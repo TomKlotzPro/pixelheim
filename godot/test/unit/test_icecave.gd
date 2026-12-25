@@ -148,7 +148,7 @@ func test_the_lake_is_frozen_hard_enough_to_walk_on() -> void:
 	assert_eq(Hunts.living_on("icecave_lake", [], []), [], "nothing named on the lake")
 
 
-func test_the_ice_slide_runs_down_to_lianes_stair_once_rimefang_is_down() -> void:
+func test_the_ice_slide_runs_up_to_lianes_stair_once_rimefang_is_down() -> void:
 	var glass := MapData.load_by_id("icecave_glass")
 	var door: Dictionary = Depths.shortcut_on("icecave_glass")
 	var cell: Vector2i = door["cell"]
@@ -160,9 +160,9 @@ func test_the_ice_slide_runs_down_to_lianes_stair_once_rimefang_is_down() -> voi
 	assert_true(Depths.open_shortcut(glass, ["rimefang"]))
 	assert_true(glass.is_walkable(cell), "open once it's down")
 	assert_eq(glass.portals[cell], door["to"])
-	assert_eq(glass.pieces[cell], PunyDungeon.STAIRS_DOWN, "a run of ice down into the dark")
+	assert_eq(glass.pieces[cell], PunyDungeon.STAIRS, "a way up: the hall is the dungeon's last floor")
 	assert_true(Ways.open_ground(glass, cell + Vector2i.DOWN), "walked into from the hall")
-	# Down to the foot of Liane's stair: the dungeon's way in.
+	# Up to the foot of Liane's stair: the dungeon's way in.
 	var to: Dictionary = door["to"]
 	assert_eq(to["mapId"], "icecave")
 	var cave := MapData.load_by_id("icecave")
