@@ -25256,24 +25256,9 @@ msgstr "Sous 30 % de PV"
 msgid "Burn chance"
 msgstr "Brûle"
 
-msgid "Burn a second"
-msgstr "Brûlure par seconde"
-
 #: scripts/state/skills.gd
 msgid "Carry"
 msgstr "Charge max."
-
-#: scripts/state/skills.gd
-msgid "Chance to burn"
-msgstr "Chance de brûler"
-
-#: scripts/state/skills.gd
-msgid "Chance to poison"
-msgstr "Chance d'empoisonner"
-
-#: scripts/state/skills.gd
-msgid "Chance to stun"
-msgstr "Chance d'étourdir"
 
 #: scripts/state/skills.gd
 msgid "Costs"
