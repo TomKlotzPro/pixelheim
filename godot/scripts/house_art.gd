@@ -37,6 +37,10 @@ const STANDS := {
 ## The burnt houses that kept something of their own, by their door; the
 ## others are a frame of their size.
 const BURNT := {Yards.INN: "inn_burnt", Yards.FORGE: "smith_burnt", Yards.ODO: "shop_burnt", Yards.VEX: "alchemist_burnt"}
+## What the hubs raise as their roads fill (Hubs, Hamlet's dressing), and how
+## many cells wide the ground each blocks is: Saltmere's lighthouse, Gunnar's
+## lodge.
+const HUBS := {"lighthouse_dark": 2, "lighthouse_mended": 2, "lighthouse_lit": 2, "lodge_down": 3, "lodge_half": 3, "lodge_up": 3}
 ## Those that smoke black, a forge's fire under them.
 const FORGES := ["smith", "iron_small", "morvax_forge"]
 ## A window this near the ground throws its light on it; one higher, under the
@@ -198,7 +202,21 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 			var light := Lights.make(Vector2(at.x + pane.offset.x + box.size.x / 2.0, at.y), MapView.WINDOW_SPILL, Lights.WINDOW, Lights.WINDOW_ENERGY, false, Lights.spill())
 			view.props.add_child(light)
 			pane.set_meta("light", light)
+	if facts.has("beam"):
+		_shine(view, point(piece, at, facts["beam"]))
 	return root
+
+
+## `piece` standing on a row of `wide` cells from `cell` (what a hub, a road, the
+## fen or the Post raises).
+static func stand_on_row(view: MapView, piece: String, cell: Vector2i, wide: int) -> Node2D:
+	return stand(view, piece, foot_of(Rect2i(cell, Vector2i(wide, 1))))
+
+
+## How high `piece` stands over the top of the row its foot is on: where a name
+## over it goes.
+static func rise(piece: String) -> float:
+	return WorldArt.foot(family_of(piece), piece).y - TILE + 2.0
 
 
 ## A burnt house or a frame going up (`frames`), walked round and into: what
@@ -284,6 +302,19 @@ static func _part(family: String, piece: String, box: Rect2i, lit: bool, look: D
 	sprite.offset = Vector2(box.position) - WorldArt.foot(family, piece)
 	MapLayer.sway(sprite, look)
 	return sprite
+
+
+## The lighthouse's lantern, at `at`: a halo round it, its light about its foot,
+## and the beam it throws (Beacon, PIX-521).
+static func _shine(view: MapView, at: Vector2) -> void:
+	var halo := view._add_halo(at, MapView.LAMP_HALO, MapView.LAMP_HALO_PEAK)
+	var light := Lights.make(at + Vector2(0, TILE * 0.5), MapView.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
+	view.props.add_child(light)
+	halo.set_meta("light", light)
+	var beacon := Beacon.make(at)
+	view.props.add_child(beacon)
+	view.night_glows.append(beacon)
+	view.set_meta("beacon", beacon)
 
 
 ## The lantern by a door, its flame at `at`: a soft halo round it and its light

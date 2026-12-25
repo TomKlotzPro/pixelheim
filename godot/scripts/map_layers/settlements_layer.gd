@@ -99,10 +99,9 @@ static func mooring(grid: Dictionary, cell: Vector2i, wide: int) -> int:
 
 ## A settlement's set dressing (Hamlet, PIX-313): what stands sorted among
 ## the actors on its foot with a box on each cell it blocks, what lies flat
-## on the ground, boats afloat on the swell, lanterns on the walls lit at
-## night, a washing line between two walls, Morvax's forge stack smoking and
-## his fire's light under the door; and Pixelheim's planters, and the wares
-## on its stalls and its cart (PIX-382 step 4).
+## on the ground, boats afloat on the swell, a washing line between two walls,
+## the fire's light under a forge's door; and Pixelheim's planters, and the
+## wares on its stalls and its cart (PIX-382 step 4).
 static func _decor_hamlet(view: MapView) -> void:
 	# What stands on each cell, so a ware laid on it is drawn over it, and a
 	# stall's awning drawn again over its wares, so they sit under it.
@@ -171,6 +170,11 @@ static func _decor_hamlet(view: MapView) -> void:
 					for taken: Vector2i in piece["cells"]:
 						block(view, taken)
 					continue
+				if HouseArt.HUBS.has(art):
+					HouseArt.stand_on_row(view, art, cell, HouseArt.HUBS[art])
+					for taken: Vector2i in piece["cells"]:
+						block(view, taken)
+					continue
 				var still := Sprite2D.new()
 				still.centered = false
 				# One of the pack's own stands a tile high (PIX-382, the town's
@@ -226,26 +230,6 @@ static func _decor_hamlet(view: MapView) -> void:
 						block(view, taken)
 					if piece.get("lit", false):
 						_add_shine(view, root, cell, art)
-					if piece.has("smoke"):
-						# Its chimney's mouth, in its pixels (Gunnar's lodge, PIX-324).
-						add_smoke_thread(view, Vector2(cell * TILE) + Vector2(piece["smoke"][0], TILE - HamletArt.size(art).y + int(piece["smoke"][1])))
-				elif art == "lantern":
-					_add_lantern_light(view, root, cell, not piece.get("dim", false))
-				elif art == "forge_stack":
-					# The fire's glow in its mouth, untouched by the dark.
-					var fire := Sprite2D.new()
-					fire.texture = HamletArt.texture("forge_mouth")
-					fire.centered = false
-					fire.material = Lights.unshaded()
-					fire.position = still.position
-					root.add_child(fire)
-					var mouth := Vector2(cell * TILE) + HamletArt.STACK_MOUTH
-					add_smoke_thread(view, mouth, "forge")
-					if not GameState.settings.reduce_motion:
-						var embers := MapView._still(Motes.make_embers(3))
-						embers.position = mouth
-						embers.z_index = 6
-						view.props.add_child(embers)
 
 
 ## The bunting over the City's square (PIX-382, Yards): from the lamp half
@@ -293,7 +277,17 @@ static func _decor_routes(view: MapView) -> void:
 	for piece: Dictionary in view.routes["pieces"]:
 		var cell: Vector2i = piece["cell"]
 		var kind := String(piece["kind"])
-		var art: String = {"signpost": "signpost", "hut": "hut", "bench": "bench", "lamp": "ember_lamp"}.get(kind, "")
+		for taken: Vector2i in piece["cells"]:
+			block(view, taken)
+		if kind == "hut":
+			HouseArt.stand_on_row(view, "waystation", cell, Routes.HUT.x)
+			view.waystations.append(String(piece["place"]))
+			view.door_signs.append({
+				"door": cell, "name": String(Routes.station(piece["place"])["name"]),
+				"about": Text.t("Halfway to %s") % Text.mid(Catalog.place_name(piece["place"])), "node": null, "over": HouseArt.rise("waystation"),
+			})
+			continue
+		var art: String = {"signpost": "signpost", "bench": "bench", "lamp": "ember_lamp"}.get(kind, "")
 		var sprite := Sprite2D.new()
 		sprite.centered = false
 		if kind == "box":
@@ -307,20 +301,10 @@ static func _decor_routes(view: MapView) -> void:
 			if kind == "lamp":
 				_add_ember_lamp(view, root, cell, String(piece["place"]), cell in own_light, String(piece.get("lamp", "ember")))
 				PropsLayer.lamp_shadow(view, cell, RouteArt.size(art), 0)
-			elif kind == "hut":
-				_add_hut_window(view, root, cell)
-				view.waystations.append(String(piece["place"]))
-		for taken: Vector2i in piece["cells"]:
-			block(view, taken)
 		if kind == "signpost":
 			view.door_signs.append({
 				"door": cell, "name": Routes.fork_name(piece["fork"], GameState.post),
 				"about": Routes.fork_about(piece["fork"], GameState.post), "node": null, "over": RouteArt.size("signpost").y - TILE + 4,
-			})
-		elif kind == "hut":
-			view.door_signs.append({
-				"door": cell, "name": String(Routes.station(piece["place"])["name"]),
-				"about": Text.t("Halfway to %s") % Text.mid(Catalog.place_name(piece["place"])), "node": null, "over": RouteArt.size("hut").y - TILE + 4,
 			})
 	view.show_post_box()
 
@@ -358,45 +342,7 @@ static func _add_ember_lamp(view: MapView, root: Node2D, cell: Vector2i, place: 
 	halo.set_meta("light", light)
 
 
-## A waystation's window lit at night (PIX-322): its glass alone, the dark
-## not touching it; no light of its own, so the lamp keeps the budget. Lit
-## at its own minute of the evening, as the town's (PIX-535, hut_glows).
-static func _add_hut_window(view: MapView, root: Node2D, cell: Vector2i) -> void:
-	var pane := Sprite2D.new()
-	pane.texture = RouteArt.lit_window()
-	pane.centered = false
-	pane.material = Lights.unshaded()
-	pane.position = Vector2(0, -RouteArt.size("hut").y)
-	pane.visible = false
-	root.add_child(pane)
-	pane.set_meta("cell", cell)
-	view.hut_glows.append(pane)
-
-
-## A miner's lantern by a door lit at night (PIX-313): its glass (the dark
-## doesn't touch it), a soft halo and its light on the ground below; one
-## among the City's lamps (PIX-382) keeps its halo alone, within the
-## lights' budget (test_night_light).
-static func _add_lantern_light(view: MapView, root: Node2D, cell: Vector2i, own_light := true) -> void:
-	var lit := Sprite2D.new()
-	lit.texture = HamletArt.texture("lantern_lit")
-	lit.centered = false
-	lit.material = Lights.unshaded()
-	lit.position = Vector2(0, -TILE)
-	lit.visible = false
-	root.add_child(lit)
-	view.night_glows.append(lit)
-	var at := Vector2(cell * TILE) + HamletArt.LANTERN_GLASS
-	var halo := view._add_halo(at, MapView.LAMP_HALO - 3, MapView.LAMP_HALO_PEAK)
-	if not own_light:
-		return
-	var light := Lights.make(at + Vector2(0, TILE * 0.75), LANTERN_REACH, Lights.LAMP, LANTERN_ENERGY, true)
-	view.props.add_child(light)
-	halo.set_meta("light", light)
-
-
-## A hub's lit piece at night (PIX-324: the lighthouse's lantern, the
-## lodge's windows, the stall's lantern): what burns in it (the dark doesn't
+## A hub's lit piece at night (PIX-324: the stall's lantern): what burns in it (the dark doesn't
 ## touch it), a halo and its light on the ground about it. A lamp post's
 ## whole glass burns, flickering as the town's lamps' do (LampArt.glass,
 ## PIX-400's review: its candle alone left the glass dark under its halo).
@@ -424,12 +370,6 @@ static func _add_shine(view: MapView, root: Node2D, cell: Vector2i, art: String)
 	var light := Lights.make(at + Vector2(0, TILE * 0.5), MapView.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
 	view.props.add_child(light)
 	halo.set_meta("light", light)
-	# The lighthouse throws its beam from its lantern (PIX-521).
-	if art == "lighthouse":
-		var beacon := Beacon.make(at)
-		view.props.add_child(beacon)
-		view.night_glows.append(beacon)
-		view.set_meta("beacon", beacon)
 
 
 ## The fire's light under Morvax's door (PIX-312): the gap under it, its

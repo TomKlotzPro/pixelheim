@@ -104,35 +104,6 @@ const DOUBLE := [
 	"............oooooooo............",
 	"................................",
 ]
-## A lamp on a bracket for a house's corner (PIX-524): its plate on the
-## wall, a scrolled iron arm out of it and the street lamp's lantern hung
-## from the arm's end, to the east (flipped where the wall runs on east).
-## The clear rows under it lift it up its wall, the arm under the eave: on
-## the wall's foot, its lantern stood on the street.
-const BRACKET := [
-	"ooo.............",
-	"olioooooooooo...",
-	"ohkiiiiiiiiiko..",
-	"olooookooookko..",
-	"oho..oko..ooo...",
-	"olo...ooooiko...",
-	"ooo.....oliiko..",
-	".......oiiiiiko.",
-	".......okkkkkko.",
-	".......okGgggko.",
-	".......okGgggko.",
-	".......okggogko.",
-	".......okggngko.",
-	".......okggngko.",
-	".......okgiigko.",
-	".......oiiiiiio.",
-	"........okkkko..",
-	"................",
-	"................",
-	"................",
-	"................",
-	"................",
-]
 ## The lantern's glass lit, in three beats of the flame: where it stands in
 ## the post (its top-left), and each beat's rows.
 const GLASS_AT := Vector2i(6, 7)
@@ -145,7 +116,6 @@ const LIT_FPS := 5.0
 ## Each look (`look`): its rows and where each of its lanterns' glass stands.
 const LOOKS := {
 	"post": [POST, [GLASS_AT]],
-	"bracket": [BRACKET, [Vector2i(9, 9)]],
 	"double": [DOUBLE, [Vector2i(5, 9), Vector2i(25, 9)]],
 }
 ## The middle of the glass, in the post's pixels: where its halo stands.

@@ -7,19 +7,15 @@ class_name Hamlet
 ## villagers beside them), and Morvax's smithy at the top of the mountain
 ## road (PIX-312: the stock cottage, no chimney, no fire). A settlement's
 ## look gives:
-## - its houses' grammar (PunyTown.plan's style): their walls in the Medieval
-##   Age's stone, plaster or planks, a chimney on every roof, the
-##   Frostgate's roofs under snow;
 ## - its stores: the map's barrels and crates drawn at the Puny folk's
 ##   scale (HamletArt), as its trade keeps them (a quenching tub and coal
 ##   at the forge, a woodpile by the hermit's hut);
 ## - its set dressing, placed by hand (DRESSING): Saltmere's boats, drying
 ##   nets, creels, fish rack and stall and a washing line between two
 ##   houses; Greyhold's vegetable beds, and its fort's hay, racks, armour,
-##   anvil, dummy, cart, lanterns and the colours of whoever holds it
-##   (PIX-399, HELD); Blackiron's ore, coal, a cart and a
-##   lantern by each miner's door; Morvax's forge stack and the fire's light
-##   under his door.
+##   anvil, dummy, cart and the colours of whoever holds it (PIX-399, HELD);
+##   Blackiron's ore, coal and a cart; the fire's light under Morvax's door.
+## Its houses are HouseArt's pictures, their lanterns and stacks in them.
 ## Nothing moves a house, a door, a path or a villager: what stands blocks
 ## only open ground off the paths, never a villager's place or a door's
 ## step, and never so as to close a way (`fits`: the ground round it stays
@@ -30,49 +26,6 @@ class_name Hamlet
 const LOOKS := {
 	"saltmere": "fishing", "greyhold": "fort", "frostgate": "frost", "blackiron": "mine", "mountain_road": "smithy",
 }
-## Each look's houses (PunyTown.plan's style): their wall rows in the
-## Medieval Age, a set of [left end, middle, right end] per house in turn
-## ([]: Shade's timber frame), and snow on the roofs. Every look puts a
-## chimney on each roof but one carrying a stack of its own (DRESSING's
-## `roof`: Morvax's forge, Blackiron's) or over a shed (SHEDS). Greyhold's and Morvax's of the fort's stone; at
-## Saltmere a whitewashed cottage, a timbered one and one of planks, their
-## roofs slate, thatch and moss (the map's roof kinds, PIX-400: they were
-## one thatched cottage three times); Blackiron's forge of stone and its
-## huts of planks and stone; at the Frostgate the observatory of stone, the
-## hermit keeping his timber under the snow and his woodshed of planks.
-const PLANKS := [5558, 5559, 5561]
-const WHITEWASH := [723, 724, 725]
-const FORT := [3799, 3800, 3801]
-## PIX-525's: Shade's timber with cross braces (row 6) and with a lattice
-## of diamonds (row 8), reddish planks (row 29) and Morvax's bigger stone
-## blocks (row 17). Each tile of the braces stands whole on its own, so a
-## window cutting them leaves them even.
-const CROSS := [1390, 1391, 1392]
-const DIAMOND := [1830, 1831, 1832]
-const DARK_PLANKS := [6438, 6439, 6441]
-const SMITHY := [3802, 3803, 3805]
-const HOUSES := {
-	"fishing": {"walls": [WHITEWASH, [], PLANKS]},
-	"fort": {"walls": [FORT]},
-	"frost": {"walls": [FORT, [], PLANKS], "snow": true},
-	"mine": {"walls": [FORT, PLANKS]},
-	"smithy": {"walls": [SMITHY]},
-}
-## Pixelheim's house fronts by door (PIX-525: every one was Shade's cream
-## timber, only the roofs told them apart): no two houses three cells apart
-## or less wear the same, the hall and the forge in stone. By door, not in
-## turn, so a house keeps its front as the ages raise more ([]: Shade's
-## timber). The town keeps no look (look_of), so no chimney is added.
-const FRONTS := {
-	Yards.INN: CROSS, Yards.ODO: [], Yards.FARM: DARK_PLANKS, Yards.MAREN: CROSS, Yards.UPPER: PLANKS,
-	Yards.SLATE: [], Yards.FORGE: SMITHY, Yards.VEX: PLANKS, Yards.HALL: FORT, Yards.WEST: DIAMOND,
-	Yards.LANE_WEST: CROSS, Yards.HOME: [], Yards.LANE_EAST: DIAMOND, Yards.LAWN: CROSS,
-	Yards.THATCH: PLANKS, Yards.MOSS: DARK_PLANKS, Yards.STEAD: DARK_PLANKS,
-}
-## Sheds, not homes, by their door: no chimney on the roof, no smoke from
-## the door (PIX-400's review: the Frostgate's woodshed under a chimney
-## stack read as a tiny cottage).
-const SHEDS := {"frostgate": [Vector2i(17, 38)]}
 ## A barrel and a crate outdoors, at the Puny folk's scale (HamletArt): Shade's
 ## stood as tall as the villager beside them, a barrel on a crate a tower.
 ## By look, what a settlement keeps in them, one of each list by its cell
@@ -91,8 +44,7 @@ const STORES := {
 ## - (default) on open ground, blocking it (`fits`);
 ## - `flat`: lying on the ground, the hero walks over it;
 ## - `moored`: afloat (or drawn up in the shallows), on cells no one walks;
-## - `wall`: hung on a house's wall (a net drying, a lantern lit at night);
-## - `roof`: standing on a roof (Morvax's forge stack, smoking);
+## - `wall`: hung on a house's wall (a net drying, a banner);
 ## - `line`: a washing line strung that many cells across, between walls;
 ## - `glow`: the fire's light under a door;
 ## - `on`: laid on what already stands on its cell (a stall's counter, a
@@ -114,9 +66,6 @@ const DRESSING := {
 		# over a window: test_wall_pieces_hang_on_bare_wall); the jetty's head a quay (a keg,
 		# a handcart with the catch on it); fish racks down the beach
 		# and a boat drawn up on the point's shore.
-		{"art": "lantern", "cell": Vector2i(21, 14), "wall": true},
-		{"art": "lantern", "cell": Vector2i(36, 14), "wall": true},
-		{"art": "lantern", "cell": Vector2i(45, 14), "wall": true},
 		{"art": "handcart", "cell": Vector2i(34, 23)},
 		{"art": "fish_crate", "cell": Vector2i(34, 23), "on": Vector2i(11, -5)},
 		{"art": "keg", "cell": Vector2i(34, 27)},
@@ -135,10 +84,8 @@ const DRESSING := {
 		{"tile": Yards.HAY, "cell": Vector2i(25, 5)},
 		{"tile": Yards.HAY, "cell": Vector2i(26, 5)},
 		{"art": "tub", "cell": Vector2i(33, 6)},
-		{"art": "lantern", "cell": Vector2i(31, 7), "wall": true},
 		{"art": "keg", "cell": Vector2i(47, 5)},
 		{"art": "box", "cell": Vector2i(47, 6)},
-		{"art": "lantern", "cell": Vector2i(46, 7), "wall": true},
 		{"tile": ARMOUR, "cell": Vector2i(42, 10)},
 		{"tile": POLEARMS, "cell": Vector2i(49, 14)},
 		{"tile": SPEARS, "cell": Vector2i(49, 16)},
@@ -147,7 +94,6 @@ const DRESSING := {
 		{"tile": SWORDS, "cell": Vector2i(25, 21)},
 		{"tile": Yards.ANVIL, "cell": Vector2i(38, 23)},
 		{"tile": Yards.GRINDSTONE, "cell": Vector2i(42, 23)},
-		{"art": "lantern", "cell": Vector2i(41, 22), "wall": true},
 		{"tile": DUMMY, "cell": Vector2i(33, 21)},
 		{"art": "handcart", "cell": Vector2i(26, 13)},
 		{"tile": Yards.FLOUR, "cell": Vector2i(26, 13), "on": Vector2i(2, -6)},
@@ -157,9 +103,6 @@ const DRESSING := {
 		# PIX-400: lanterns by the hermit's and the observatory's doors,
 		# firewood stacked by his hut and his woodshed, a sledge loaded with
 		# it by the road and another at Gunnar's camp.
-		{"art": "lantern", "cell": Vector2i(11, 38), "wall": true},
-		{"art": "lantern", "cell": Vector2i(26, 6), "wall": true},
-		{"art": "lantern", "cell": Vector2i(16, 38), "wall": true},
 		{"art": "woodpile_snow", "cell": Vector2i(13, 38)},
 		{"art": "woodpile_snow", "cell": Vector2i(19, 38)},
 		{"art": "sledge_wood", "cell": Vector2i(20, 39)},
@@ -167,8 +110,6 @@ const DRESSING := {
 		{"art": "woodpile_snow", "cell": Vector2i(34, 37)},
 	],
 	"blackiron": [
-		{"art": "lantern", "cell": Vector2i(20, 15), "wall": true},
-		{"art": "lantern", "cell": Vector2i(33, 23), "wall": true},
 		{"art": "ore", "cell": Vector2i(16, 14)},
 		{"art": "cart", "cell": Vector2i(22, 14)},
 		{"art": "coal", "cell": Vector2i(35, 22)},
@@ -176,14 +117,12 @@ const DRESSING := {
 		# PIX-400: the forge west of the old face, its stack smoking and its
 		# fire under the door, a quenching tub and coal by it; an ore cart up
 		# at the shaft's path.
-		{"art": "forge_stack", "cell": Vector2i(6, 14), "roof": true},
 		{"glow": true, "cell": Vector2i(7, 15)},
 		{"art": "tub", "cell": Vector2i(5, 15)},
 		{"art": "coal", "cell": Vector2i(10, 15)},
 		{"art": "cart", "cell": Vector2i(28, 15)},
 	],
 	"mountain_road": [
-		{"art": "forge_stack", "cell": Vector2i(19, 3), "roof": true},
 		{"glow": true, "cell": Vector2i(17, 5)},
 	],
 }
@@ -247,20 +186,6 @@ static func is_way(map_id: String, tile: String) -> bool:
 	return tile in WAYS and tile not in YARDS.get(look_of(map_id), [])
 
 
-## The houses' style on map `map_id` (PunyTown.plan): {} where none is set;
-## the town's its FRONTS alone (PIX-525).
-static func house_style(map_id: String) -> Dictionary:
-	if map_id == "town":
-		return {"fronts": FRONTS}
-	var look := look_of(map_id)
-	if look == "":
-		return {}
-	var style: Dictionary = HOUSES[look].duplicate()
-	style["chimney"] = true
-	style["stacks"] = DRESSING.get(map_id, []).filter(func(piece: Dictionary) -> bool: return piece.has("roof")).map(func(piece: Dictionary) -> Vector2i: return piece["cell"]) + SHEDS.get(map_id, [])
-	return style
-
-
 ## What a barrel's or a crate's cell (`kind`) on map `map_id` is drawn as,
 ## at `cell`: a HamletArt piece.
 static func store(map_id: String, kind: String, cell: Vector2i) -> String:
@@ -317,7 +242,7 @@ static func plan(map: MapData, kept: Dictionary, grown: Array[Dictionary] = []) 
 		# Gunnar's lodge with its walls up blocks the open ground under its
 		# roof too, as a waystation's hut (PIX-557's review: a hero behind it
 		# was lost, a barrel hidden).
-		if entry.get("art", "") in HubArt.BUILT:
+		if entry.get("art", "") in ["lodge_half", "lodge_up"]:
 			piece["cells"] = Routes.hut_cells(map, entry["cell"])
 		if TOPS.has(entry.get("tile", -1)):
 			piece["top"] = TOPS[entry["tile"]]
@@ -345,7 +270,9 @@ static func cells_of(entry: Dictionary) -> Array[Vector2i]:
 	if entry.has("line"):
 		wide = int(entry["line"])
 	elif entry.has("art"):
-		wide = HamletArt.cells_wide(entry["art"])
+		wide = int(HouseArt.HUBS.get(entry["art"], 0))
+		if wide == 0:
+			wide = HamletArt.cells_wide(entry["art"])
 	var out: Array[Vector2i] = []
 	for i in wide:
 		out.append(entry["cell"] + Vector2i(i, 0))
@@ -448,31 +375,4 @@ static func kept_on(map: MapData, decks: Variant = null) -> Dictionary:
 				out[Vector2i(int(spawn["x"]) + dx, int(spawn["y"]) + dy)] = true
 	for chest: Dictionary in Interactables.chests_on(map.id):
 		out[Vector2i(int(chest["x"]), int(chest["y"]))] = true
-	return out
-
-
-## Every Medieval Age tile a look's houses and Pixelheim's fronts add
-## (their walls): made up front with the town's (PunyTown.pieces).
-static func pieces() -> Array[int]:
-	var out: Array[int] = []
-	var sets: Array = FRONTS.values()
-	for look: String in HOUSES:
-		sets.append_array(HOUSES[look]["walls"])
-	for walls: Array in sets:
-		for tile: int in walls:
-			if tile not in out:
-				out.append(tile)
-	return out
-
-
-## Each house on `map` as it's built: its roof kind and its walls' middle
-## tile (Shade's timber where its set is none), in PunyTown's order; what
-## the report's `homes=` and the tests tell houses apart by (PIX-400).
-static func homes(map: MapData) -> Array[String]:
-	var out: Array[String] = []
-	var style := house_style(map.id)
-	var houses := PunyTown.houses(map.grid)
-	for i in houses.size():
-		var own := PunyTown.walls_of(style, i, houses[i]["door"])
-		out.append("%s/%d" % [houses[i]["kind"], own[1] if not own.is_empty() else PunyTown.WALL])
 	return out

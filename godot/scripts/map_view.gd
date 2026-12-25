@@ -220,7 +220,7 @@ var _night := -1
 ## elsewhere.
 var post_box: Sprite2D
 ## The post house behind it once built (PIX-325); null elsewhere.
-var post_house: Sprite2D
+var post_house: Node2D
 ## The patches over an untended room's fires (PIX-543, PunyInterior.cold).
 var cold_mouths: Array[Sprite2D] = []
 ## Morvax's tally marks on his forge's wall (PIX-253 step 8; PIX-325 adds
@@ -523,7 +523,7 @@ func _plan_hamlet() -> void:
 	# Pixelheim's yards and square by its age (PIX-382), laid as a
 	# settlement's dressing is, with the townsfolk's wishes built (PIX-642).
 	var day := Gathering.day_of(GameState.world.steps)
-	var yards := Yards.plan(data, buildings["pieces"], GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day)) if data.id == "town" else ([] as Array[Dictionary])
+	var yards := Yards.plan(data, GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day)) if data.id == "town" else ([] as Array[Dictionary])
 	# And the wood Fafnyr brings Maren.
 	if data.id == "town":
 		yards.append_array(Remembers.wood(GameState.progression))

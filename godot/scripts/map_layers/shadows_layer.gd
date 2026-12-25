@@ -72,15 +72,15 @@ func build(view: MapView, slices: Slicer) -> void:
 ## lamps and houses casting, a stall or a cart afloat beside an anchored
 ## tree), read off their plans as the houses are: every standing piece of
 ## Hamlet's (a town's yards, a hub's, the farmland's: stalls, carts, racks,
-## kegs, crates, woodpiles, sledges, huts), every map, and the roads'
-## signposts, huts, benches and post boxes. What already casts where it is
+## kegs, crates, woodpiles, sledges), every map, and the roads'
+## signposts, benches and post boxes. What already casts where it is
 ## drawn (the young trees and bushes, the potted ones, the lamps, Mabel's
-## tent) is passed over; what lies flat, hangs on a wall, floats or sits on a stall casts
+## tent, the houses of ours) is passed over; what lies flat, hangs on a wall, floats or sits on a stall casts
 ## nothing, nor a pasture's log fence (a run of its posts would lay a dark
 ## band along it). A pack tile's shadow is a cell's (TILE_INK wide).
 static func _cast_dressing(view: MapView) -> void:
 	for piece: Dictionary in view.hamlet["pieces"]:
-		if piece["kind"] != "stand" or piece.get("lamp", false) or piece.get("art", "") == "lamp_post" or not TentArt.about(piece.get("art", "")).is_empty():
+		if piece["kind"] != "stand" or piece.get("lamp", false) or piece.get("art", "") == "lamp_post" or HouseArt.HUBS.has(piece.get("art", "")) or not TentArt.about(piece.get("art", "")).is_empty():
 			continue
 		if piece.has("tile") and (Yards.grows(piece["tile"]) or piece["tile"] in PunyProps.FENCE.values()):
 			continue
@@ -90,7 +90,7 @@ static func _cast_dressing(view: MapView) -> void:
 		else:
 			cast_art(view, piece["art"], bottom)
 	for piece: Dictionary in view.routes["pieces"]:
-		if piece["kind"] != "lamp":
+		if piece["kind"] not in ["lamp", "hut"]:
 			cast_art(view, "post_box" if piece["kind"] == "box" else String(piece["kind"]), Vector2(piece["cell"] * TILE) + Vector2(0, TILE))
 
 

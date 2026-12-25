@@ -83,7 +83,7 @@ const FIRE_CLEAR := 2
 const FIRE_ASIDE := 3
 const FIRE_BEFORE := 4
 ## The pieces HamletArt draws, by kind.
-const DRAWN := {"post": "post_box", "post_house": "post_house", "fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
+const DRAWN := {"post": "post_box", "fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
 ## A burning house lights the ground as a few soft pools (PIX-285): one for
 ## each part of it at most FIRE_POOL cells a side, from the part's middle
 ## to FIRE_REACH pixels past its corners. A light on every flame put three
@@ -706,14 +706,14 @@ static func _add_fire(view: MapView, rect: Rect2i) -> Array[Node2D]:
 
 ## What burns over `rect` (cells), for FireArt.plan: the grid's tiles (a
 ## ruin's frame, rubble and ash; a standing house's roof), and a house's
-## windows where its front has them.
+## windows where its picture has them (HouseArt).
 static func _burning(view: MapView, rect: Rect2i) -> Dictionary:
 	var tiles := {}
-	var pieces: Dictionary = view.buildings.get("pieces", {})
+	var glass := view.panes.map(func(pane: Node2D) -> Vector2i: return pane.get_meta("cell") if is_instance_valid(pane) else Vector2i(-1, -1))
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
 			var cell := Vector2i(x, y)
-			tiles[cell] = "window" if pieces.get(cell, -1) == PunyTown.WINDOW else String(view.data.grid.get(cell, ""))
+			tiles[cell] = "window" if cell in glass else String(view.data.grid.get(cell, ""))
 	return tiles
 
 
@@ -901,6 +901,8 @@ static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) ->
 	root.add_to_group("decor")
 	if piece["kind"] == "camp":
 		TentArt.pitch(view, root, cell, piece["art"], piece.get("spawn", ""))
+	elif piece["kind"] == "post_house":
+		view.post_house = HouseArt.stand_on_row(view, "post_house", cell, 2)
 	else:
 		_draw_piece(view, root, cell, piece, foot)
 	var body := StaticBody2D.new()
@@ -929,8 +931,6 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 		view.show_post_box()
 	elif art != "":
 		sprite.texture = HamletArt.texture(art)
-		if piece["kind"] == "post_house":
-			view.post_house = sprite
 	else:
 		sprite.texture = RoomArt.texture(piece["art"]) if piece.has("art") else PunyTerrain.sheet().tile_texture(piece["tile"])
 		# Her ledger read by its candle at night.
@@ -946,8 +946,7 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 		root.add_child(sprite)
 	if piece["kind"] == "fire":
 		_add_camp_fire(view, root, cell)
-	# A board, the post box and its house cast as the trees do (PIX-524), as
-	# a tent does; what lies low in a camp doesn't.
+	# A board and the post box cast as the trees do (PIX-524), as a tent does; what lies low in a camp doesn't.
 	if sprite.texture != null and piece["kind"] not in LOW:
 		var drawn := sprite.texture.get_size()
 		cast(view, root.position + sprite.position + Vector2(drawn.x / 2.0, drawn.y), drawn.x - 2.0, drawn.y)

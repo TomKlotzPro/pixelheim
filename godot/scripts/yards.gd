@@ -6,21 +6,17 @@ class_name Yards
 ## the lamps to tell the Village from the City. Each age adds to the last:
 ## - the Hamlet: firewood by the homes (but Maren's: her wall waits for
 ##   Fafnyr's, Remembers.WOOD), a keg, a crate or coal by each
-##   keeper's door, a scarecrow over the field across the river, a window
-##   box here and there, the market's first stall, bare, on the square's
-##   east rim;
+##   keeper's door, a scarecrow over the field across the river, the
+##   market's first stall, bare, on the square's east rim;
 ## - the Village: a second stall under its awning beside it, produce and
 ##   bread on their counters, a flowering hedge along the wall by the gate,
 ##   washing strung between the houses, kitchen gardens (Maren's, the
-##   cottage's, the east lawn's), sacks by Odo's, the inn's crates, half the
-##   windows in flower;
+##   cottage's, the east lawn's), sacks by Odo's, the inn's crates;
 ## - the Town: benches on the square's west rim, the hedge longer, the east
 ##   lawn's garden grown with its scarecrow, hay by the slate hall and the
-##   east field, a cart by the forge, lanterns by the keepers' doors, lamps
-##   on brackets at four houses' corners, most windows in flower;
-## - the City: every window in flower, roses and box round the hall and
-##   lanterns either side of its door, and bunting strung across the square
-##   between its lamps, its lanterns lit at night.
+##   east field, a cart by the forge;
+## - the City: roses and box round the hall, and bunting strung across the
+##   square between its lamps, its lanterns lit at night.
 ## The houses the ages raise (Town.age_houses, PIX-382 step 3) keep theirs
 ## from the age they stand: firewood, hay and kegs.
 ## The market, the streets and their green by the age (PIX-382 step 4, the
@@ -39,8 +35,8 @@ class_name Yards
 ## clear of every villager's place and pacing, the square's boards, stalls
 ## and lanterns, the post and wherever the story stands someone (`kept`).
 ## A piece by a house (`by`, its door) stands only once the house does.
-## Ivy climbs the older houses' corners from the Village, more each age
-## (PIX-525, `ivy`): tiles on the houses' decor layer, no piece of dressing.
+## What hangs on a house (its lantern, its window boxes, its climbing rose) is
+## in its own picture (HouseArt).
 ## The townsfolk's wishes built (PIX-642, `WISHES`) stand among them, each
 ## where it was placed, never where the player chose.
 ## Pure: MapView draws it.
@@ -102,11 +98,8 @@ const WEST := Vector2i(6, 18)
 const STEAD := Vector2i(76, 36)
 
 ## Each piece placed by hand, as Hamlet.DRESSING's (`art` ours or `tile`
-## the pack's), with the age it comes at; a lantern `dim` keeps its halo
-## without a light of its own, where the City's lamps already reach. Each
-## door keeps its own stores and every other house splits its wood on a
-## stump (PIX-524); a `lamp` on a wall is a lamp on a bracket at a house's
-## corner by a street or the square (PropsLayer.look_of), its halo alone.
+## the pack's), with the age it comes at. Each door keeps its own stores and
+## every other house splits its wood on a stump (PIX-524).
 const PIECES := [
 	# The Hamlet: what a house rebuilt needs first.
 	{"art": "crate_ajar", "cell": Vector2i(35, 9), "by": ODO, "age": 1},
@@ -158,19 +151,9 @@ const PIECES := [
 	{"art": "garden", "cell": Vector2i(59, 31), "flat": true, "age": 3},
 	{"art": "garden", "cell": Vector2i(60, 31), "flat": true, "age": 3},
 	{"tile": SCARECROW, "cell": Vector2i(61, 30), "age": 3},
-	{"art": "lantern", "cell": Vector2i(31, 10), "wall": true, "by": ODO, "age": 3, "dim": true},
-	{"art": "lantern", "cell": Vector2i(51, 10), "wall": true, "by": INN, "age": 3},
-	{"art": "lantern", "cell": Vector2i(24, 19), "wall": true, "by": VEX, "age": 3},
-	{"art": "lantern", "cell": Vector2i(56, 18), "wall": true, "by": FORGE, "age": 3},
-	{"lamp": true, "cell": Vector2i(34, 10), "wall": true, "by": ODO, "age": 3},
-	{"lamp": true, "cell": Vector2i(44, 10), "wall": true, "by": INN, "age": 3},
-	{"lamp": true, "cell": Vector2i(27, 25), "wall": true, "by": LANE_EAST, "age": 3},
-	{"lamp": true, "cell": Vector2i(51, 18), "wall": true, "by": FORGE, "age": 3},
 	{"tile": HAY, "cell": Vector2i(73, 10), "by": FARM, "age": 3},
 	{"art": "woodpile_split", "cell": Vector2i(62, 22), "by": LAWN, "age": 3},
 	# The City: dressed for the whole Reach to see.
-	{"art": "lantern", "cell": Vector2i(39, 19), "wall": true, "by": HALL, "age": 4},
-	{"art": "lantern", "cell": Vector2i(41, 19), "wall": true, "by": HALL, "age": 4},
 	{"art": "garden", "cell": Vector2i(17, 28), "flat": true, "by": MOSS, "age": 4},
 	{"tile": LAVENDER, "cell": Vector2i(18, 6), "by": MAREN, "age": 4},
 	{"tile": MARIGOLDS, "cell": Vector2i(2, 21), "by": LANE_WEST, "age": 4},
@@ -190,7 +173,7 @@ const PIECES := [
 ]
 ## The square's lamps at its two south corners, a lantern either side of
 ## the post (PIX-524, PropsLayer.look_of): the City's bunting is strung
-## between them. From the Town age, as the lamps on brackets: the burnt
+## between them. From the Town age: the burnt
 ## square of the Ashes keeps its plain posts.
 const SQUARE_LAMPS: Array[Vector2i] = [Vector2i(31, 29), Vector2i(49, 29)]
 const SQUARE_LAMPS_AGE := 3
@@ -198,34 +181,6 @@ const SQUARE_LAMPS_AGE := 3
 const HEDGES := [[Vector2i(26, 3), Vector2i(36, 3), 2], [Vector2i(18, 3), Vector2i(25, 3), 3], [Vector2i(58, 3), Vector2i(63, 3), 3]]
 ## A hedge's bushes, picked by cell: mostly green, in flower here and there.
 const HEDGE := [BUSH, ROSES, BOX_BUSH, BUSH, LAVENDER, BOX_BUSH, BLUEBELLS, BUSH, BERRIES]
-## A house's window boxes, all one colour, picked by its door.
-const WINDOW_BOXES := ["window_box", "window_box_gold", "window_box_white", "window_box_blue"]
-## Ivy up a house's front from its corner (PIX-525), `wide` cells along the
-## wall, with the age it comes at; a later, wider patch at the same corner
-## grows over the last, so they stay in age order. Only on a house that
-## stood the age before, on bare wall, never at a lamp's or a lantern's
-## corner; the hall's on both its corners, so its front stays even.
-const IVY := [
-	{"cell": Vector2i(19, 10), "wide": 1, "age": 2},
-	{"cell": Vector2i(27, 19), "wide": 1, "age": 2},
-	{"cell": Vector2i(4, 25), "wide": 1, "age": 2},
-	{"cell": Vector2i(26, 10), "wide": 1, "age": 3},
-	{"cell": Vector2i(63, 10), "wide": 1, "age": 3},
-	{"cell": Vector2i(19, 25), "wide": 1, "age": 3},
-	{"cell": Vector2i(26, 10), "wide": 2, "age": 4},
-	{"cell": Vector2i(27, 19), "wide": 2, "age": 4},
-	{"cell": Vector2i(56, 10), "wide": 2, "age": 4},
-	{"cell": Vector2i(35, 19), "wide": 2, "age": 4},
-	{"cell": Vector2i(45, 19), "wide": 2, "age": 4},
-	{"cell": Vector2i(5, 32), "wide": 1, "age": 4},
-	{"cell": Vector2i(58, 10), "wide": 1, "age": 4},
-]
-## The pack's ivy (the mid-green band; the yellow-green above reads as
-## moss), rooted along its foot and ragged at its top, by the corner it
-## grows from: a patch's corner cell full, its inner end ragged towards the
-## wall (or its only cell).
-const IVY_RAGGED := {"left": 3177, "right": 2957}
-const IVY_FULL := {"left": 3178, "right": 2958}
 ## The market (PIX-382 step 4): Mabel's stalls with their counters bare
 ## (HamletArt.STALLS), each trade's wares laid on its counter (`on`: where
 ## the ware's top left lies from the cell's: its foot on the counter, 6 px
@@ -290,8 +245,7 @@ const GREEN := [
 ## three long so it reads as a fence, not a log; the City's stalls stand
 ## either side of the avenue between), the dog's kennel on the green
 ## by his spot, Pip's swing west of the well, Nell's bell by her spot,
-## the cat's window box under the window over its spot by the inn (its
-## flowered box makes way), Mira's dye tubs by her corner, Old Tomas's
+## the cat's window box under the window over its spot by the inn, Mira's dye tubs by her corner, Old Tomas's
 ## sundial by Upper Street, a column off his beat (the "!" over his head
 ## stood on its foot), Old Hessa's bird table at the shrine's gate
 ## and the mayor's flagpole in the hall's west corner, its flag over the
@@ -320,20 +274,17 @@ static func grows(tile: int) -> bool:
 	return tile in TREES or tile in [ROSES, LAVENDER, MARIGOLDS, BERRIES, BUSH, BLUEBELLS, BOX_BUSH]
 
 
-## The town's dressing at `age` (GameState.town_tier) on `map`, its houses
-## `pieces` as PunyTown drew them (window boxes go under their windows):
-## Hamlet.plan's `grown` entries. On market day (`market`, PIX-619) the
+## The town's dressing at `age` (GameState.town_tier) on `map`: Hamlet.plan's
+## `grown` entries. On market day (`market`, PIX-619) the
 ## visitors' stalls stand on the square too (MarketDay.pieces), and the
 ## `wishes` standing (PIX-642) are laid last, so they never take a yard's
 ## place.
-static func plan(map: MapData, pieces: Dictionary, age: int, market := false, wishes: Array[String] = []) -> Array[Dictionary]:
+static func plan(map: MapData, age: int, market := false, wishes: Array[String] = []) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for entry: Dictionary in PIECES + hedges() + sets() + (MarketDay.pieces(age) if market else ([] as Array[Dictionary])):
 		if int(entry["age"]) <= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)
-	var wished := WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes)
-	out.append_array(window_boxes(pieces, age).filter(func(box: Dictionary) -> bool: return not wished.any(func(entry: Dictionary) -> bool: return entry["cell"] == box["cell"])))
-	out.append_array(wished)
+	out.append_array(WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes))
 	return out
 
 
@@ -357,43 +308,6 @@ static func hedges() -> Array[Dictionary]:
 			var cell := Vector2i(x, first.y)
 			out.append({"tile": HEDGE[(cell.x * 7 + cell.y * 13) % HEDGE.size()], "cell": cell, "age": hedge[2]})
 	return out
-
-
-## A window box under some of the houses' windows: a share of them, more
-## with each age (a quarter in the Hamlet, every one in the City), which
-## windows by their cells; a house's all of one colour, by its door.
-static func window_boxes(pieces: Dictionary, age: int) -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	for cell: Vector2i in pieces:
-		if pieces[cell] != PunyTown.WINDOW or (cell.x * 5 + cell.y * 3) % Town.MAX_TIER >= age:
-			continue
-		out.append({"art": WINDOW_BOXES[_door_of(pieces, cell).x % WINDOW_BOXES.size()], "cell": cell, "wall": true, "age": age})
-	return out
-
-
-## The ivy on the houses (`pieces`, as PunyTown drew them) at `age`: cell ->
-## the pack's tile, for the houses' decor layer. None where no house stands.
-static func ivy(pieces: Dictionary, age: int) -> Dictionary:
-	var out := {}
-	for entry: Dictionary in IVY:
-		var corner: Vector2i = entry["cell"]
-		if int(entry["age"]) > age or not pieces.has(corner):
-			continue
-		var side := "left" if not pieces.has(corner + Vector2i.LEFT) else "right"
-		var wide: int = entry["wide"]
-		for i in wide:
-			out[corner + Vector2i(i if side == "left" else -i, 0)] = (IVY_RAGGED if i == wide - 1 else IVY_FULL)[side]
-	return out
-
-
-## The door in the wall a window is in: the nearest along its row.
-static func _door_of(pieces: Dictionary, window: Vector2i) -> Vector2i:
-	for step in range(1, 16):
-		for side: int in [-1, 1]:
-			var cell := window + Vector2i(step * side, 0)
-			if pieces.get(cell, -1) == PunyTown.DOOR:
-				return cell
-	return window
 
 
 ## The cells the town's dressing leaves open, beyond what a settlement's

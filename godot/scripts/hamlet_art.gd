@@ -5,10 +5,9 @@ class_name HamletArt
 ## crates at the Puny folk's scale (Shade's barrel stood as tall as the
 ## villager beside it), woodpiles, coal and ore, a quenching tub, Saltmere's
 ## boats, drying nets, creels and fish rack, a washing line, a vegetable
-## bed, a miner's lantern by a door, Morvax's forge stack and the light
-## under his door, and the Kings' Vault's black iron door in its carved
+## bed, the light under a forge's door, and the Kings' Vault's black iron door in its carved
 ## surround, shut and open; and Pixelheim's post box (PIX-320), empty or
-## with the day's post in it, and the post house behind it (PIX-325). Pixelheim's
+## with the day's post in it. Pixelheim's
 ## yards take its window boxes and the City's bunting (PIX-382, Yards), and
 ## its market Mabel's stalls cleared for the pack's wares, a handcart and a
 ## crate of fish (PIX-382 step 4); the Frostgate's sledges, bare and loaded
@@ -76,10 +75,6 @@ const AFLOAT_FPS := 1.2
 const AFLOAT_PAD := 2
 const WATERLINE := 4
 const AFLOAT_SINK := 2
-## Where the smoke leaves Morvax's forge stack and where a miner's
-## lantern's glass hangs, from its cell's top left.
-const STACK_MOUTH := Vector2(8, 2)
-const LANTERN_GLASS := Vector2(8, 9)
 
 const PIECES := {
 	## A keg at the Puny folk's scale (PIX-313: Shade's barrel stood as tall as a
@@ -480,44 +475,6 @@ const PIECES := {
 		".......ooooooooooooooooooo......",
 		"................................",
 	],
-	## A lantern on an iron bracket by a door, its glass cold by day.
-	"lantern": [
-		"................",
-		"................",
-		"..oooooo........",
-		"..okiiikoo......",
-		"..oooookiko.....",
-		"........oko.....",
-		".......o4o......",
-		"......o464o.....",
-		".....okkkkko....",
-		".....okhgGko....",
-		".....okgggko....",
-		".....okggako....",
-		".....okkkkko....",
-		"......o464o.....",
-		".......ooo......",
-		"................",
-	],
-	## Its glass lit at night (the only part the dark doesn't touch).
-	"lantern_lit": [
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		".......Yqa......",
-		".......aYa......",
-		".......aaa......",
-		"................",
-		"................",
-		"................",
-		"................",
-	],
 	## A window box (PIX-382, Pixelheim's yards): a planter of planks hung
 	## under a window's sill, its flowers over the glass's foot and spilling
 	## over its edges; red here, the others by TINTS. On the wall, so
@@ -695,26 +652,6 @@ const PIECES := {
 		"olhhllllllllhhlo",
 		"olhlhhhhhhhhlhlo",
 	],
-	## Morvax's forge stack (PIX-312): a broad chimney of soot-black stone, its
-	## mouth glowing, taller than a cottage's.
-	"forge_stack": [
-		"................",
-		"...oooooooooo...",
-		"..ozzzzzzzzzzo..",
-		"..oZnnnnnnnnZo..",
-		"..olhhhhhhhhlo..",
-		"...oZlZlZlZlo...",
-		"...olZlZlZlZo...",
-		"...oZliZlZilo...",
-		"...olZlZiZlZo...",
-		"...oZlZlZlZlo...",
-		"...olZiZlZlZo...",
-		"...oZlZlZiZlo...",
-		"..oolZlZlZlZoo..",
-		".olhlhlhlhlhlhlo",
-		".oiiiiiiiiiiiiio",
-		"..oooooooooooo..",
-	],
 	## Saltmere's fish stall by the jetty road: a striped awning on two poles
 	## over a plank counter on trestles, the morning's catch laid out on it and
 	## a basket of it beside.
@@ -739,26 +676,6 @@ const PIECES := {
 		"...o2o.....................o2o..",
 		"...o2o.....................o2o..",
 		"...ooo.....................ooo..",
-	],
-	## The fire's glow in the forge stack's mouth, over it: untouched by the
-	## dark, so it shows red at night.
-	"forge_mouth": [
-		"................",
-		"................",
-		"................",
-		"...CaaYaaYaaC...",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
-		"................",
 	],
 	## A net hung to dry on a fisher's wall, its corks along the top.
 	"wall_net": [
@@ -880,57 +797,6 @@ const PIECES := {
 		".....oo32oo.....",
 		"....o233332o....",
 		"....oooooooo....",
-	],
-	## The post house behind the box (PIX-325): a slate-roofed timber house
-	## two cells wide, Pip's loft on its ridge (two holes, a dove at one,
-	## another on the perch and one on the ridge: the rest are off seeing
-	## the Reach), a window, the door under Wren's horseshoe, an envelope
-	## sign on its bracket. 32x44, foot on the bottom row.
-	"post_house": [
-		"................................",
-		"...............oo...............",
-		"..............oGGo..............",
-		".............oGGGgo.............",
-		"............oGGGGggo............",
-		"...........oGGGGGgggo...........",
-		"..........oooooooooooo..........",
-		"........oo.o54444443o...........",
-		".......oyyoo4nn44yn3o...........",
-		"......oyyyoo4nn44nn3o..oo.......",
-		".....a22222o44444443o.oyyo......",
-		"...........oooooooooo.oyyyo.....",
-		"...oooooooooooooooooooooooooo...",
-		"..oGGGGGGGGGGGGGGGGGGGGGGGGGGo..",
-		"..oGGGGGGGGGGGGGGGGGGGGGGGGGGo..",
-		".oggggggggggggggggggggggggggggo.",
-		".oGGGGGGGGGGGGGGGGGGGGGGGGGGGGo.",
-		".oGGGGGGGGGGGGGGGGGGGGGGGGGGGGo.",
-		"oggggggggggggggggggggggggggggggo",
-		"oGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGo",
-		"oGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGo",
-		"oggggggggggggggggggggggggggggggo",
-		"oooooooooooooooooooooooooooooooo",
-		".o2222222222222222222222222222o.",
-		".o4bbbbbbbbbbbbbbbbbbbbbbbbbb3o.",
-		".o4BBBBBBBBBBBBBBBBBBBBkkkkkk3o.",
-		".o4BBoooooBBBBBBBBBBBBBBkBBkB3o.",
-		".o4BBouUuoBBBBBBBhBBhBBoooooo3o.",
-		".o4BBoUuuoBBBBBBBhBBhBBobBBbo3o.",
-		".o4BBouUuoBBBBBBBBhhBBBoBbbBo3o.",
-		".o4BBoooooBBBBBBooooooBoBRBBo3o.",
-		".o4BB33333BBBBBBo3443oBoooooo3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".o42222222222222o3443o22222223o.",
-		".o4BBBBBBBBBBBBBo344QoBBBBBBB3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".o4BBBBBBBBBBBBBo3443oBBBBBBB3o.",
-		".ollllllllllllllo3443ollllllllo.",
-		".oiiiiiiiiiiiiiio3443oiiiiiiiio.",
-		".oooooooooooooooooooooooooooooo.",
 	],
 	## A wild pack's fire's ring (PIX-554): stones round a bed of ash and coals, two
 	## charred logs across it, the flame (FireArt's) standing over its middle
@@ -1332,9 +1198,8 @@ static func inked(name: String) -> Rect2i:
 	return _inked[name]
 
 
-## What burns in a lit piece at night (PIX-324: the lighthouse's lantern,
-## the lodge's windows, the stall's lantern): its flame's and its sea
-## glass's pixels alone, a step brighter, drawn over it unshaded.
+## What burns in a lit piece at night (PIX-324: the stall's lantern): its flame's
+## pixels alone, a step brighter, drawn over it unshaded.
 const SHINE := {"a": "Y", "Y": "q", "q": "q", "m": "a", "M": "Y"}
 
 

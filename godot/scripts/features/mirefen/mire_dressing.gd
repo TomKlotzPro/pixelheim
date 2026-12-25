@@ -44,8 +44,6 @@ const WALKS: Array[Rect2i] = [
 const HUTS: Array[Vector2i] = [Vector2i(5, 23), Vector2i(28, 33)]
 const HUT_WIDE := 3
 const HUT_DEEP := 4
-## Its window's light on the ground before it at night (one a hut, small).
-const HUT_REACH := 48.0
 ## The share (per mille) of the fen's open cells growing a dead tree, and a
 ## reed bed: by the water (within REEDS_NEAR cells of it) and out in the fen.
 const TREES := 60
@@ -263,38 +261,12 @@ func build(view: MapView, slices: Slicer) -> void:
 		view.set_meta("mire_wisps", wisps))
 
 
-## A stilt hut on its cells over its pool, its ladder reaching down onto
-## the walk before it;
-## its window lit from its evening minute, its light on the ground before
-## it (PIX-557: lit, it threw none).
+## A stilt hut (HouseArt) on its cells over its pool, its steps down to the walk
+## before it, blocking the rows it stands over.
 func _raise_hut(view: MapView, hut: Vector2i) -> void:
-	var at := Vector2(0, TILE + MireArt.HUT_BELOW - MireArt.HUT_SIZE.y)
-	var root := stand_on(view, _sprite(MireArt.texture("hut")), hut, at)
-	var lit := _sprite(MireArt.texture("hut_lit"))
-	lit.position = at - Vector2(0, TILE)
-	var glass := lit.position + Vector2(MireArt.HUT_WINDOW.get_center())
-	var drawn := MireArt.HUT_SIZE - Vector2i(0, MireArt.HUT_BELOW)
-	lit.material = Lights.unshaded()
-	lit.visible = false
-	root.add_child(lit)
-	var halo := _sprite(MireArt.halo(MapView.HALO_TINT, MapView.LAMP_HALO - 3, MapView.LAMP_HALO_PEAK))
-	halo.centered = true
-	halo.material = Lights.glow()
-	halo.position = glass
-	halo.visible = false
-	root.add_child(halo)
-	var light := Lights.make(Vector2(hut * TILE) + Vector2(glass.x, TILE), HUT_REACH, Lights.WINDOW, Lights.WINDOW_ENERGY)
-	view.props.add_child(light)
-	halo.set_meta("light", light)
-	# Lit at its own minute of the evening, as the town's windows (PIX-535).
-	for glow: Node2D in [lit, halo]:
-		glow.set_meta("cell", hut)
-		view.hut_glows.append(glow)
+	HouseArt.stand_on_row(view, "stilt_hut", hut, HUT_WIDE)
 	for cell in hut_cells(hut):
 		block(view, cell)
-	# It casts as the trees do (PIX-524), from its stilts' foot on its cells,
-	# not from its ladder's.
-	cast(view, Vector2(hut * TILE) + Vector2(drawn.x / 2.0, TILE), drawn.x - 4, drawn.y)
 
 
 ## A will-o'-wisp over `cell`: its heart, its halo and a soft light, shown

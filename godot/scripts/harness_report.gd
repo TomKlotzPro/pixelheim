@@ -595,22 +595,6 @@ func field_free() -> String:
 	return str(GameState.free_slot()) if flags.has("launch") else ""
 
 
-func field_fronts() -> String:
-	if world.map == null or world.map.id != "town" or world.view == null or world.view.buildings["pieces"].is_empty():
-		return ""
-	var middles := [PunyTown.WALL]
-	for own: Array in Hamlet.FRONTS.values():
-		if not own.is_empty():
-			middles.append(own[1])
-	var worn := {}
-	for tile: int in world.view.buildings["pieces"].values():
-		if tile in middles:
-			worn[tile] = true
-	var ivy: Array = Yards.IVY_RAGGED.values() + Yards.IVY_FULL.values()
-	var climbing: int = world.view.buildings["decor"].values().filter(func(tile: int) -> bool: return tile in ivy).size()
-	return "%d:fronts%d,ivy%d" % [GameState.town_tier(), worn.size(), climbing]
-
-
 func field_frozen() -> String:
 	var view: MapView = world.view
 	if view == null or view.frozen == null:
@@ -730,14 +714,12 @@ func field_home() -> String:
 func field_homes() -> String:
 	if world.map == null or world.view == null or Hamlet.look_of(world.map.id) == "":
 		return ""
-	# The map as its file has it: by the report, the world's copy holds every roof as plain `roof`.
-	var homes := Hamlet.homes(MapData.load_by_id(world.map.id))
 	var looks := {}
-	for home: String in homes:
-		looks[home] = true
-	var lamps: Array = world.view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool:
-		return piece.get("art", "") in ["lantern", "lamp_post"] or piece.has("glow"))
-	return "%d:looks%d:lamps%d" % [homes.size(), looks.size(), lamps.size()]
+	for home in world.view.homes:
+		looks[home["piece"]] = true
+	var lamps: int = world.view.hamlet["pieces"].filter(func(piece: Dictionary) -> bool: return piece.get("art", "") == "lamp_post" or piece.has("glow")).size()
+	lamps += world.view.houses.values().filter(func(house: Node2D) -> bool: return house.has_meta("halo")).size()
+	return "%d:looks%d:lamps%d" % [world.view.homes.size(), looks.size(), lamps]
 
 
 func field_hour() -> String:
