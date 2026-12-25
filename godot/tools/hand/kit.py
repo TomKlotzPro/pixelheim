@@ -5,6 +5,7 @@ imports it. A pixel is an int `code = ramp*8 + tone` (-1: air): shade, snow and 
 drawn once. The look to hold is .claude/skills/pixelheim-godot/target/day.png and night.png.
 """
 import json
+import os
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -192,6 +193,48 @@ def save(cel, path):
         lit.image().save(path + '_lit.png')
 
 
+WORLD = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/world'))
+
+
+def grid(path, rows):
+    """A figure's sheet: `rows` of cels all one size (a row a facing, a column a frame) in `path`.png and `path`_lit.png."""
+    w, h = rows[0][0].w, rows[0][0].h
+    whole = Cel(w * max(len(r) for r in rows), h * len(rows))
+    for j, row in enumerate(rows):
+        for i, cel in enumerate(row):
+            assert (cel.w, cel.h) == (w, h), '%s: row %d, frame %d has its own size' % (path, j, i)
+            whole.put(cel, i * w, j * h)
+    save(whole, path)
+
+
+def pack(family, pieces, folder=WORLD, wide=1024):
+    """A family's sheet: assets/world/`family`.png, _lit.png and .json. `pieces`: {name: (cel or [cel, one a frame], facts)}.
+    `facts` are in the piece's own pixels, at least "foot": [x, y], the middle of its base on the ground line."""
+    os.makedirs(folder, exist_ok=True)
+    x = y = row = 0
+    placed, about = [], {}
+    order = sorted(pieces.items(), key=lambda p: (-(p[1][0][0] if isinstance(p[1][0], list) else p[1][0]).h, p[0]))
+    for name, (cels, facts) in order:
+        cels = cels if isinstance(cels, list) else [cels]
+        w, h = cels[0].w, cels[0].h
+        assert 'foot' in facts, name + ' stands nowhere'
+        for c in cels:
+            assert (c.w, c.h) == (w, h), name + ': a frame of another size'
+            assert not (c.a[0].any() or c.a[-1].any() or c.a[:, 0].any() or c.a[:, -1].any()), name + ' touches its border: one empty pixel all round'
+        if x and x + w * len(cels) > wide:
+            x, y, row = 0, y + row, 0
+        for i, c in enumerate(cels):
+            placed.append((c, x + i * w, y))
+        about[name] = dict({'at': [x, y, w, h], 'frames': len(cels)}, **facts)
+        x, row = x + w * len(cels), max(row, h)
+    whole = Cel(max(px + c.w for c, px, _ in placed), y + row)
+    for c, px, py in placed:
+        whole.put(c, px, py)
+    save(whole, os.path.join(folder, family))
+    with open(os.path.join(folder, family + '.json'), 'w', encoding='utf-8') as out:
+        out.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(n), json.dumps(about[n])) for n in sorted(about)) + '\n}\n')
+
+
 def save_paintbox(folder):
     json.dump({n: ['#' + h for h in v] for n, v in PAINTBOX.items()}, open(folder + '/paintbox.json', 'w'), indent=1)
     im = Image.new('RGB', (8 * 22 + 64, len(NAMES) * 16 + 6), (58, 48, 62))
@@ -201,3 +244,24 @@ def save_paintbox(folder):
         for i, h in enumerate(PAINTBOX[n]):
             d.rectangle((60 + i * 22, 4 + j * 16, 80 + i * 22, 16 + j * 16), fill='#' + h)
     big(im, 2).save(folder + '/paintbox.png')
+
+
+if __name__ == '__main__':  # its own check: a piece packed comes back whole, where its json says it is
+    import tempfile
+    lamp, stone = Cel(10, 20), Cel(12, 8)
+    lamp.rect(4, 2, 5, 17, C('timber', 3)); lamp.dot(4, 2, C('flame', 2)); lamp.glow[2, 4] = C('flame', 3); lamp.outline()
+    stone.rect(2, 2, 9, 5, C('stone', 3)); stone.outline()
+    with tempfile.TemporaryDirectory() as tmp:
+        pack('check', {'lamp': ([lamp, lamp], {'foot': [5, 19]}), 'stone': (stone, {'foot': [6, 7]})}, tmp)
+        told = json.load(open(tmp + '/check.json'))
+        sheet, lit = Image.open(tmp + '/check.png'), Image.open(tmp + '/check_lit.png')
+        for name, cel in (('lamp', lamp), ('stone', stone)):
+            x, y, w, h = told[name]['at']
+            assert sheet.crop((x, y, x + w, y + h)).tobytes() == cel.image().tobytes(), name
+        assert told['lamp']['frames'] == 2 and lit.size == sheet.size and np.array(lit)[..., 3].sum() == 2 * 255
+        try:
+            pack('bad', {'x': (Cel(4, 4), {})}, tmp)
+        except AssertionError:
+            print('kit: right')
+        else:
+            raise SystemExit('a piece without a foot was taken')
