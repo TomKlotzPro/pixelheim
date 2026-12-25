@@ -24,6 +24,8 @@ var world: World
 var on_done := Callable()
 var caption: Label
 var detail: Label
+## The note both are written on.
+var note: Panel
 var _index := -1
 var _tour: Tween
 var _detail_in: Tween
@@ -36,9 +38,11 @@ func _open() -> void:
 	# The tour has the whole canvas, as a cutscene does: its "E next" stood
 	# on the HUD's clock and quill (PIX-370).
 	_put_hud_aside()
-	caption = _line(UiStyle.strong("", 24, UiStyle.CREAM), 8)
-	# Cream like the name (gold was lost on the town's sandy roads).
-	detail = _line(UiStyle.label("", 18, UiStyle.CREAM), 8)
+	note = UiStyle.page(Rect2())
+	note.hide()
+	add_child(note)
+	caption = _line(UiStyle.strong("", 24, UiStyle.INK))
+	detail = _line(UiStyle.label("", 18, UiStyle.INK))
 	add_child(UiStyle.plated_footer("{key:interact}  next      Esc  skip", Vector2(1256, 34)))
 	world.camera_rig.follows = false
 	# The camera answers to the tour while the world is held.
@@ -57,10 +61,8 @@ func _open() -> void:
 	_next()
 
 
-## A centred line over the world, outlined in the night.
-func _line(label: Label, outline: int) -> Label:
-	label.add_theme_color_override("font_outline_color", UiStyle.NIGHT)
-	label.add_theme_constant_override("outline_size", outline)
+## A centred line of the note's.
+func _line(label: Label) -> Label:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.position = Vector2(140, 520)
 	label.size = Vector2(1000, 0)
@@ -90,6 +92,7 @@ func _next() -> void:
 	var stop: Dictionary = stops[_index]
 	caption.text = ""
 	detail.text = ""
+	note.hide()
 	_tour = world.camera_rig.camera.create_tween()
 	_tour.tween_property(world.camera_rig.camera, "global_position", stop["at"], 0.0 if GameState.settings.reduce_motion else 0.9).set_trans(Tween.TRANS_SINE)
 	var rise: RebuildRise = _rises.get(_index)
@@ -130,6 +133,11 @@ func _lay_out() -> void:
 		detail.position.y = foot - detail.get_minimum_size().y
 		foot = detail.position.y - 4
 	caption.position.y = foot - caption.get_minimum_size().y
+	# The note as wide as the longer line, the lines' own width.
+	var wide := minf(maxf(Layout.words_width(caption), Layout.words_width(detail)), caption.size.x)
+	note.position = Vector2(roundf(640 - wide / 2.0) - UiStyle.INSET, caption.position.y - 18)
+	note.size = Vector2(ceilf(wide) + UiStyle.INSET * 2, CAPTION_FOOT + 20 - note.position.y)
+	note.visible = caption.text != ""
 
 
 ## The building raised at stop `index`, standing now if it isn't yet.

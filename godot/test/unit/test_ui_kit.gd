@@ -7,10 +7,6 @@ func _pieces() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(UiStyle.DESK + "desk.json"))["pieces"]
 
 
-func _art(piece: String) -> Texture2D:
-	return load(UiStyle.DESK + String(_pieces()[piece]["file"]))
-
-
 ## Every builder, by the piece it wears.
 func _built() -> Dictionary:
 	var shown := {
@@ -42,7 +38,7 @@ func test_every_piece_keeps_its_slices_inside_its_art() -> void:
 			assert_eq((piece[key] as Array).size(), 4, "%s: %s left, top, right, bottom" % [name, key])
 	for name: String in pieces:
 		var m: Array = pieces[name]["margins"]
-		var size := _art(name).get_size()
+		var size := UiStyle.desk(name).get_size()
 		assert_lt(m[0] + m[2], size.x, "%s: its left and right slices leave a middle" % name)
 		assert_lt(m[1] + m[3], size.y, "%s: its top and bottom slices leave a middle" % name)
 
@@ -50,21 +46,21 @@ func test_every_piece_keeps_its_slices_inside_its_art() -> void:
 func test_the_builders_wear_the_desk() -> void:
 	var built := _built()
 	for name: String in built:
-		assert_eq((built[name] as StyleBoxTexture).texture, _art(name), name)
+		assert_eq((built[name] as StyleBoxTexture).texture, UiStyle.desk(name), name)
 	# At scale 1: the manifest's margins as they are, not doubled.
 	assert_eq(UiStyle.slot().texture_margin_left, float(_pieces()["slot"]["margins"][0]))
 	var button: Button = autofree(UiStyle.button("Go", func() -> void: pass))
 	for pair: Array in [["normal", "button"], ["hover", "button_hover"], ["pressed", "button_pressed"], ["disabled", "button_disabled"]]:
-		assert_eq((button.get_theme_stylebox(pair[0]) as StyleBoxTexture).texture, _art(pair[1]), pair[0])
+		assert_eq((button.get_theme_stylebox(pair[0]) as StyleBoxTexture).texture, UiStyle.desk(pair[1]), pair[0])
 	assert_eq(button.get_theme_color("font_color"), UiStyle.INK, "ink on the label")
 	UiStyle.focus(button)
-	assert_eq((button.get_theme_stylebox("normal") as StyleBoxTexture).texture, _art("button_chosen"), "the chosen one")
-	assert_eq((button.get_theme_stylebox("pressed") as StyleBoxTexture).texture, _art("button_chosen_pressed"), "a ribbon pressed too")
+	assert_eq((button.get_theme_stylebox("normal") as StyleBoxTexture).texture, UiStyle.desk("button_chosen"), "the chosen one")
+	assert_eq((button.get_theme_stylebox("pressed") as StyleBoxTexture).texture, UiStyle.desk("button_chosen_pressed"), "a ribbon pressed too")
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color"]:
 		assert_eq(button.get_theme_color(state), UiStyle.plank_ink(true), "white on the ribbon: %s" % state)
 	UiStyle.tab_button(button, false)
-	assert_eq((button.get_theme_stylebox("normal") as StyleBoxTexture).texture, _art("tab"), "a tab")
-	assert_eq((button.get_theme_stylebox("hover") as StyleBoxTexture).texture, _art("tab_selected"), "lit under the mouse")
+	assert_eq((button.get_theme_stylebox("normal") as StyleBoxTexture).texture, UiStyle.desk("tab"), "a tab")
+	assert_eq((button.get_theme_stylebox("hover") as StyleBoxTexture).texture, UiStyle.desk("tab_selected"), "lit under the mouse")
 
 
 ## A window is a sheet of paper cut to size, as are a page and a card with a
@@ -76,7 +72,7 @@ func test_a_window_is_paper_cut_to_size() -> void:
 		assert_eq(sheet.content_margin_left, 22.0)
 	assert_eq(UiStyle.window(8).content_margin_left, 20.0, "a small box's note")
 	assert_eq(UiStyle.window(30).content_margin_left, 30.0, "a roomier padding wins")
-	var paper := UiStyle._art("paper.png").get_size()
+	var paper := UiStyle.desk("paper").get_size()
 	assert_true(paper.x >= 1280 and paper.y >= 720, "a sheet as large as the layout is cut, not stretched")
 
 
@@ -88,7 +84,7 @@ func _light(tone: Color) -> float:
 ## Words keep 4.5 to 1 on every tone the paper is made of (a fleck isn't one),
 ## and on the ribbon.
 func test_the_words_read_on_the_paper_and_the_ribbon() -> void:
-	var art := UiStyle._art("paper.png").get_image()
+	var art := UiStyle.desk("paper").get_image()
 	var tones := {}
 	for y in range(0, art.get_height(), 8):
 		for x in range(0, art.get_width(), 8):
@@ -110,7 +106,7 @@ func test_the_boss_bar_fills_inside_its_frame() -> void:
 	var bar: Control = add_child_autofree(preload("res://scripts/boss_bar.gd").new())
 	var frame: Panel = bar.fill.get_parent()
 	var style := frame.get_theme_stylebox("panel") as StyleBoxTexture
-	assert_eq(style.texture, _art("bar_frame"))
+	assert_eq(style.texture, UiStyle.desk("bar_frame"))
 	var inside := Rect2(Vector2(style.content_margin_left, style.content_margin_top), frame.custom_minimum_size - style.get_minimum_size())
 	for strip: Control in [bar.fill, bar.ghost]:
 		assert_true(inside.encloses(Rect2(strip.position, strip.size)), "%s inside %s" % [Rect2(strip.position, strip.size), inside])

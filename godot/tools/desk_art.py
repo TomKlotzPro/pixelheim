@@ -169,7 +169,7 @@ def piece(img: Image.Image, name: str, margins: tuple, content: tuple, expand: t
     """A nine-slice: `margins` and `expand` in art pixels, `content` on the
     canvas, where the pages count."""
     save(img, name)
-    PIECES[name] = {"file": name + ".png", "margins": [v * SCALE for v in margins], "content": list(content), "expand": [v * SCALE for v in expand]}
+    PIECES[name] = {"margins": [v * SCALE for v in margins], "content": list(content), "expand": [v * SCALE for v in expand]}
 
 
 # The big sheet.
@@ -177,8 +177,8 @@ PAPER = (640, 368)
 
 
 def paper() -> None:
-    """What every sheet is cut from: mottled, flecked, a cup stood on it
-    twice."""
+    """What every sheet is cut from, mottled and flecked, and the ring a cup
+    left, laid by UiStyle.Sheet in a corner, where no words stand."""
     w, h = PAPER
     img = Image.new("RGBA", PAPER)
     broad, mid, fine = (noise(w, h, scale, seed).load() for scale, seed in ((66, 3), (25, 4), (6, 5)))
@@ -187,18 +187,20 @@ def paper() -> None:
         for x in range(w):
             dark = (broad[x, y] - 128) * 0.75 + (mid[x, y] - 128) * 0.45 + (fine[x, y] - 128) * 0.22
             px[x, y] = PAGE[0 if dark < -6 else 1 if dark < 26 else 2]
-    for cx, cy, r, start in ((452, 262, 27, 0.4), (133, 121, 24, 2.6)):
-        for step in range(720):
-            a = start + step * math.pi / 360
-            faint = math.sin(a * 1.5 - start) + rnd.uniform(-0.35, 0.35)
-            for k in (0, 1):
-                if faint > (0.05 if k == 0 else 0.7):
-                    px[round(cx + (r + k) * math.cos(a)), round(cy + (r + k) * math.sin(a) * 0.97)] = hx("e9d6a6")
     for _ in range(300):
         x, y = rnd.randrange(w - 2), rnd.randrange(h - 2)
         for i in range(rnd.choice((1, 1, 2, 3))):
             px[min(w - 1, x + i), y] = hx("e6d2a0")
     save(img, "paper")
+    cup = sheet(62, 60)
+    for step in range(720):
+        a = step * math.pi / 360
+        # Wettest at its top left: the rest is off the page.
+        wet = math.cos(a - 3.9) + rnd.uniform(-0.3, 0.3)
+        for k in (0, 1):
+            if wet > (-0.3 if k == 0 else 0.35):
+                cup.putpixel((round(30 + (28 + k) * math.cos(a)), round(29 + (28 + k) * math.sin(a) * 0.97)), hx("d6bc84", 210 if wet > 0.2 else 120))
+    save(cup, "cup")
 
 
 def worn(img: Image.Image, seed: int, reach: int) -> None:
@@ -216,7 +218,8 @@ def worn(img: Image.Image, seed: int, reach: int) -> None:
 
 def big_sheet() -> None:
     """Round the paper: a second leaf stepped out under it and its shadow on
-    the table; over it its edge, browned and ruled in thin ink."""
+    the table; over it its edge, chipped, browned and ruled in thin ink. The
+    outermost pixel is drawn here, not cut from the paper."""
     w, h = 60, 60
     img = sheet(w, h)
     body = (3, 2, 50, 49)
@@ -229,15 +232,15 @@ def big_sheet() -> None:
     img = sheet(360, 220)
     whole = block(img.size, 0, 0, 359, 219)
     worn(img, 21, 6)
-    rnd = random.Random(5)
-    # Two or three nicks a side.
-    for x in (74, 151, 263, 300):
-        dots(img, line(x, 1, x + rnd.choice((-1, 1)), rnd.randrange(2, 4)), WOOD)
-        dots(img, line(x - 31, 218, x - 31 + rnd.choice((-1, 1)), 218 - rnd.randrange(1, 3)), WOOD)
-    for y in (58, 141):
-        dots(img, line(1, y, rnd.randrange(2, 4), y + 1), WOOD)
-        dots(img, line(358, y + 27, 358 - rnd.randrange(1, 3), y + 26), WOOD)
+    d = ImageDraw.Draw(whole)
+    for x, n in ((58, 7), (139, 3), (236, 12), (302, 4)):
+        d.line([(x, 0), (x + n, 0)], fill=0)
+        d.line([(x - 27, 219), (x - 27 + n, 219)], fill=0)
+    for y, n in ((61, 5), (133, 11)):
+        d.line([(0, y), (0, y + n)], fill=0)
+        d.line([(359, y + 22), (359, y + 22 + n)], fill=0)
     dots(img, line(1, 1, 358, 1) + line(1, 2, 1, 218), hx("fffaea", 150))
+    put(img, SUB(none(360, 220).point(lambda _: 255), whole), (0, 0, 0, 0))
     put(img, ring(whole), WOOD)
     # The rule, where the pen skipped here and there.
     rule = round_of(360, 220, 5)
@@ -466,6 +469,33 @@ def slots() -> None:
     piece(img, "slot_spent", (8, 8, 8, 8), (12, 12, 12, 12))
 
 
+def toss() -> None:
+    """The ring toss: its hoop, and a throw to come (pencilled), on the peg (a
+    hoop) and off it (crossed out)."""
+    img = sheet(18, 18)
+    m = SUB(disc(img.size, 8.5, 8.5, 7.6), disc(img.size, 8.5, 8.5, 4.4))
+    cel(img, m, [BRASS[0], BRASS[1], hx("b47c2c"), BRASS[2]], 2)
+    for step in range(12):
+        a = step * math.pi / 6 + 0.2
+        dots(img, [(round(8.5 + 6 * math.cos(a)), round(8.5 + 6 * math.sin(a)))], BRASS[2])
+    save(img, "hoop")
+    img = sheet(11, 11)
+    m = disc(img.size, 5, 5, 5)
+    rim = SUB(m, shrink(m)).load()
+    for y in range(11):
+        for x in range(11):
+            if rim[x, y] and (x * 2 + y) % 5 < 3:
+                img.putpixel((x, y), PENCIL)
+    save(img, "throw")
+    img = sheet(11, 11)
+    cel(img, SUB(disc(img.size, 5, 5, 4.2), disc(img.size, 5, 5, 1.8)), [BRASS[0], BRASS[1], hx("b47c2c"), BRASS[2]], 1)
+    save(img, "throw_hit")
+    img = sheet(11, 11)
+    for k in (0, 1):
+        dots(img, line(1 + k, 1, 9, 9 - k) + line(9 - k, 1, 1, 9 - k), LAMP)
+    save(img, "throw_miss")
+
+
 def tube() -> None:
     """A bar's glass, held in brass."""
     img = sheet(28, 11)
@@ -584,7 +614,7 @@ def main() -> None:
     global OUT
     if len(sys.argv) > 1:
         OUT = sys.argv[1]
-    for part in (paper, big_sheet, corners, note, cards, chosen, buttons, tabs, slots, tube, rail, slip, table):
+    for part in (paper, big_sheet, corners, note, cards, chosen, buttons, tabs, slots, toss, tube, rail, slip, table):
         part()
     with open(os.path.join(OUT, "desk.json"), "w", encoding="utf-8") as file:
         file.write("{\n\t\"pieces\": {\n%s\n\t}\n}\n" % ",\n".join("\t\t%s: %s" % (json.dumps(name), json.dumps(PIECES[name])) for name in sorted(PIECES)))

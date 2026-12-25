@@ -366,29 +366,35 @@ static func window(padding := 16) -> StyleBox:
 
 ## Paper cut to the size it is asked for, out of one big stained piece, so no
 ## stain is stretched, cut short or met by its twin; then its edge laid over
-## it. A sheet has a leaf under it and leather at its corners; one narrower
-## than PAGE is a note, its foot torn, under a pin.
+## it. A sheet has a leaf under it and leather at its corners; one smaller
+## than PAGE either way is a note, its foot torn, under a pin.
 class Sheet extends StyleBox:
-	const PAGE := 480.0
+	const PAGE := Vector2(480, 140)
 
 	func _draw(item: RID, rect: Rect2) -> void:
-		var note := rect.size.x < PAGE
+		var note := rect.size.x < PAGE.x or rect.size.y < PAGE.y
 		UiStyle._piece("note_under" if note else "sheet_under").draw(item, rect)
-		var paper := UiStyle._art("paper.png")
-		# The torn foot is drawn with the edge: the paper stops short of it.
-		var cut := Rect2(rect.position, rect.size - Vector2(0, 6 if note else 0))
+		var paper := UiStyle.desk("paper")
+		# The torn foot and the chipped edge are drawn with the edge: the paper
+		# stops short of them.
+		var cut := rect.grow_individual(0, 0, 0, -6) if note else rect.grow(-UI_SCALE)
 		# From another part of the paper by its size, so two pages side by side
 		# aren't stained alike. shortcut: a sheet is no larger than paper.png
 		# (1280 by 736), a larger screen's needs a larger paper.
 		var spare := (paper.get_size() - cut.size).max(Vector2.ZERO)
 		var from := Vector2(fmod(rect.size.x * 37.0 + rect.size.y * 11.0, spare.x + 1.0), fmod(rect.size.x * 13.0 + rect.size.y * 29.0, spare.y + 1.0))
 		paper.draw_rect_region(item, cut, Rect2((from / UI_SCALE).floor() * UI_SCALE, cut.size))
+		# A cup stood half off it (not off a page beside another's edge).
+		if rect.size.x > 540 and rect.size.y > 300:
+			var cup := UiStyle.desk("cup")
+			var seen := Rect2(rect.end - Vector2(116, 92), cup.get_size()).intersection(rect.grow(-UI_SCALE))
+			cup.draw_rect_region(item, seen, Rect2(Vector2.ZERO, seen.size))
 		UiStyle._piece("note_edge" if note else "sheet_edge").draw(item, rect)
 		if note:
-			var pin := UiStyle._art("pin.png")
+			var pin := UiStyle.desk("pin")
 			pin.draw(item, Vector2(roundf(rect.get_center().x - pin.get_width() / 2.0), rect.position.y - 8.0))
 			return
-		var leather := UiStyle._art("corners.png")
+		var leather := UiStyle.desk("corners")
 		var side := Vector2.ONE * leather.get_height()
 		for i in 4:
 			var at := rect.position + (rect.size - side) * Vector2(i % 2, i / 2) + Vector2(4 * (i % 2) * 2 - 4, 4 * (i / 2) * 2 - 4)
@@ -413,11 +419,8 @@ static func _card(fill: Color, rim: Color) -> ImageTexture:
 		var art := Image.create(8, 8, false, Image.FORMAT_RGBA8)
 		art.fill(fill)
 		if rim.a > 0.0:
-			# Inked onto the page: the rim is the line, no outline beyond it
-			# (focus doubles it, a rubric box).
+			# Inked onto the page: the rim is the line, no outline beyond it.
 			_ring(art, 0, rim, true)
-			if rim == LAMP:
-				_ring(art, 1, rim, false)
 		_frames[key] = _texture(art)
 	return _frames[key]
 
@@ -456,12 +459,12 @@ static func _style(texture: Texture2D, border: int, padding: int) -> StyleBoxTex
 	return style
 
 
-## A picture of the desk's, kept: one a `_draw` loads and lets go is freed
+## A picture of the desk's by its name, kept: one a `_draw` loads and lets go is freed
 ## before it is on the screen.
-static func _art(file: String) -> Texture2D:
-	if not _frames.has(file):
-		_frames[file] = load(DESK + file)
-	return _frames[file]
+static func desk(name: String) -> Texture2D:
+	if not _frames.has(name):
+		_frames[name] = load(DESK + name + ".png")
+	return _frames[name]
 
 
 ## A piece of the desk as a nine-slice, its middle repeated, never stretched.
@@ -472,7 +475,7 @@ static func _piece(name: String, padding := 0) -> StyleBoxTexture:
 		_pieces = JSON.parse_string(FileAccess.get_file_as_string(DESK + "desk.json"))["pieces"]
 	var entry: Dictionary = _pieces[name]
 	var style := StyleBoxTexture.new()
-	style.texture = _art(entry["file"])
+	style.texture = desk(name)
 	for side in 4:
 		style.set_texture_margin(side, entry["margins"][side])
 		style.set_content_margin(side, maxf(entry["content"][side], padding))
@@ -662,20 +665,15 @@ static func plank(lit: bool, padding := 6, dim := false) -> StyleBoxTexture:
 	return _piece("button_disabled" if dim else "button_hover" if lit else "button", padding)
 
 
-## The courier's table by lamplight, laid over `behind` for a screen's sheets
+## The courier's table by lamplight, drawn on `behind` for a screen's sheets
 ## to lie on: the lit part under the layout, whose corner is `at`; past it, on
 ## a screen of another shape, its bare boards, their lines carried on.
 static func lay_table(behind: Control, at: Vector2) -> void:
-	var boards := _art("boards.png")
+	var boards := desk("boards")
 	var start := at - (at / boards.get_size()).ceil() * boards.get_size()
-	for part: Array in [[boards, start, behind.size - start], [_art("table.png"), at, Vector2(1280, 720)]]:
-		var art := TextureRect.new()
-		art.texture = part[0]
-		art.stretch_mode = TextureRect.STRETCH_TILE
-		art.position = part[1]
-		art.size = part[2]
-		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		behind.add_child(art)
+	behind.draw.connect(func() -> void:
+		behind.draw_texture_rect(boards, Rect2(start, behind.size - start), true)
+		behind.draw_texture(desk("table"), at))
 
 
 ## The logo's arcade capitals, crisp, never smoothed: PIXELHEIM itself and
