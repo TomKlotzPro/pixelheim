@@ -129,6 +129,7 @@ func test_a_recipient_wears_the_gold_mark_only_while_their_letter_is_carried() -
 func test_the_main_storys_mark_is_gold() -> void:
 	assert_eq(_mark("elder"), "offer", "a new hero: Maren has her relics to ask for")
 	assert_true(_story_mark("elder"), "the main story")
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
 	assert_eq(_mark("villager_bram"), "offer")
 	assert_false(_story_mark("villager_bram"), "Bram's cheese is a side quest")
 	state.questing.finish_dialogue("elder")

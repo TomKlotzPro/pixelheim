@@ -275,7 +275,7 @@ func test_a_files_old_legacy_section_is_read_no_more() -> void:
 	assert_eq(Story.ending_of(game.progression.story_seen), "", "no ending seen")
 	assert_false(Relics.gate_open(game.progression), "the mountain's gate shut")
 	assert_false(Vault.door_open(game.progression, game.settlement), "the Vault's door shut")
-	assert_eq(MainQuest.next_step(game.progression, game.settlement)["id"], "tin", "the story from its start")
+	assert_eq(MainQuest.next_step(game.progression, game.settlement)["id"], "ask_sela", "the story from its start")
 	assert_false(SaveCodec.to_file(game.to_dict()).has("legacy"), "and gone from the next save")
 
 
