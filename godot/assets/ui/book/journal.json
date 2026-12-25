@@ -1,0 +1,425 @@
+{
+ "scale": 3,
+ "page": [427, 240],
+ "places": {
+  "journal/glow_pixelheim.png": [12, 167],
+  "journal/pixelheim.png": [20, 174],
+  "journal/mark_pixelheim.png": [14, 175],
+  "journal/thread_pixelheim.png": [13, 13],
+  "journal/glow_saltmere.png": [162, 138],
+  "journal/saltmere.png": [112, 147],
+  "journal/saltmere_pencil.png": [112, 147],
+  "journal/mark_saltmere.png": [183, 182],
+  "journal/thread_saltmere.png": [197, 13],
+  "journal/glow_blackiron.png": [12, 88],
+  "journal/blackiron.png": [12, 96],
+  "journal/blackiron_pencil.png": [12, 96],
+  "journal/mark_blackiron.png": [99, 99],
+  "journal/thread_blackiron.png": [12, 13],
+  "journal/glow_greyhold.png": [142, 76],
+  "journal/greyhold.png": [149, 88],
+  "journal/greyhold_pencil.png": [149, 88],
+  "journal/mark_greyhold.png": [169, 122],
+  "journal/thread_greyhold.png": [198, 13],
+  "journal/glow_frostgate.png": [12, 56],
+  "journal/frostgate.png": [17, 67],
+  "journal/frostgate_pencil.png": [17, 67],
+  "journal/mark_frostgate.png": [58, 64],
+  "journal/thread_frostgate.png": [17, 13],
+  "journal/glow_mountain.png": [130, 45],
+  "journal/mountain.png": [146, 58],
+  "journal/mountain_pencil.png": [146, 58],
+  "journal/mark_mountain.png": [116, 65],
+  "journal/thread_mountain.png": [191, 13],
+  "journal/blackiron_home.png": [12, 96],
+  "journal/road_1.png": [81, 197],
+  "journal/road_2.png": [81, 152],
+  "journal/road_1_pencil.png": [81, 197],
+  "journal/road_2_pencil.png": [81, 152],
+  "journal/road_3_pencil.png": [101, 115],
+  "journal/road_3.png": [101, 115],
+  "journal/road_4_pencil.png": [41, 88],
+  "journal/road_4.png": [41, 88],
+  "journal/road_5_pencil.png": [37, 45],
+  "journal/road_5.png": [37, 45],
+  "journal/thread_rows.png": [206, 13],
+  "journal/pixelheim_night.png": [12, 169],
+  "journal/lanterns.png": [26, 191],
+  "journal/fountain.png": [27, 197],
+  "journal/first_lamp.png": [79, 180],
+  "journal/first_lamp_pencil.png": [82, 185],
+  "journal/vault_door.png": [163, 74],
+  "journal/card.png": [219, 140],
+  "journal/card_large.png": [219, 120]
+ },
+ "stamps": {
+  "shared/ribbon_tab.png": [1, 1],
+  "shared/ribbon_tab_open.png": [1, 1],
+  "shared/slip.png": [0, 0],
+  "shared/lit_row.png": [0, 7],
+  "shared/pen_ring.png": [2, 7],
+  "shared/heading_rule.png": [0, 0],
+  "shared/tick.png": [0, 4],
+  "shared/more_below.png": [2, 1],
+  "shared/more_above.png": [2, 1],
+  "shared/bow.png": [5, 4],
+  "shared/frame.png": [2, 2],
+  "shared/postage.png": [0, 0],
+  "journal/thread_fall.png": [0, 0],
+  "journal/dragon.png": [15, 12],
+  "journal/dragon_flying.png": [15, 9],
+  "journal/zzz.png": [28, 16],
+  "journal/satchel.png": [3, 10],
+  "journal/envelope.png": [1, 1],
+  "journal/tally_ink.png": [0, 4],
+  "journal/tally_pencil.png": [0, 4],
+  "journal/bounty.png": [5, 6],
+  "journal/place.png": [3, 3],
+  "journal/post_box.png": [15, 49],
+  "journal/post_letter.png": [7, 6],
+  "journal/post_note.png": [6, 6],
+  "journal/post_parcel.png": [7, 6],
+  "journal/album_town.png": [18, 18],
+  "journal/album_saltmere.png": [18, 18],
+  "journal/album_overworld.png": [18, 18],
+  "journal/album_mirefen.png": [18, 18],
+  "journal/album_deepwood.png": [18, 18],
+  "journal/album_blackiron.png": [18, 18],
+  "journal/album_greyhold.png": [18, 18],
+  "journal/album_frostgate.png": [18, 18],
+  "journal/album_morvax_forge.png": [18, 18],
+  "journal/album_empty.png": [17, 17],
+  "journal/album_chosen.png": [22, 21],
+  "journal/medal.png": [13, 18],
+  "journal/medal_pencil.png": [12, 17]
+ },
+ "strips": {
+  "journal/zzz.png": [11, 12, 3],
+  "journal/satchel.png": [41, 47, 5],
+  "journal/tally_ink.png": [4, 8, 5],
+  "journal/tally_pencil.png": [3, 8, 5],
+  "journal/post_box.png": [44, 54, 2]
+ },
+ "slices": {
+  "shared/ribbon_tab.png": [10, 0, 12, 0],
+  "shared/ribbon_tab_open.png": [10, 0, 12, 0],
+  "shared/slip.png": [6, 6, 8, 8],
+  "shared/pen_ring.png": [27, 0, 27, 0],
+  "shared/heading_rule.png": [1, 0, 1, 0],
+  "journal/thread_fall.png": [0, 1, 0, 1],
+  "journal/envelope.png": [4, 4, 6, 6]
+ },
+ "marks": {
+  "title": [19, 11, 40, 14],
+  "tabs": {
+   "right": 410,
+   "top": 4,
+   "gap": 2,
+   "pad": 5,
+   "size": 18,
+   "middle": 11,
+   "middle_open": 12,
+   "touch": 17
+  },
+  "slip": {
+   "box": [60, 11, 148, 28],
+   "step_lines": 1,
+   "line": 8,
+   "kind": [68, 14, 80, 8],
+   "following": [148, 14, 56, 8],
+   "step": [68, 22, 136, 8],
+   "place": [77, 30, 127, 8],
+   "diamond": [70, 34],
+   "pin_left": [62, 13],
+   "pin_right": [206, 13]
+  },
+  "label": [16, 161, 116, 8],
+  "satchel": [108, 176],
+  "stops": {
+   "pixelheim": {
+    "courier": [88, 206],
+    "bow": [36, 187]
+   },
+   "saltmere": {
+    "courier": [178, 182],
+    "bow": [196, 159]
+   },
+   "blackiron": {
+    "courier": [88, 160],
+    "bow": [37, 119]
+   },
+   "greyhold": {
+    "courier": [178, 118],
+    "bow": [197, 100]
+   },
+   "frostgate": {
+    "courier": [46, 95],
+    "bow": [28, 76]
+   },
+   "mountain": {
+    "courier": [160, 90],
+    "bow": [190, 78]
+   }
+  },
+  "letters": {
+   "envelope": [70, 23],
+   "name": [4, 4, 46, 8],
+   "place": [4, 12, 46, 8],
+   "postage": [50, 3],
+   "price": [59, 15],
+   "at": {
+    "letter_wenna": [116, 143],
+    "letter_pell": [32, 90],
+    "letter_hale": [134, 119],
+    "letter_aske": [58, 62],
+    "letter_morvax": [85, 60]
+   }
+  },
+  "chapters": {
+   "1": {
+    "layers": ["journal/glow_pixelheim.png", "journal/mountain_pencil.png", "journal/pixelheim.png", "journal/saltmere_pencil.png", "journal/road_1_pencil.png", "journal/road_2_pencil.png", "journal/road_3_pencil.png", "journal/road_4_pencil.png", "journal/road_5_pencil.png", "journal/greyhold_pencil.png", "journal/frostgate_pencil.png", "journal/blackiron_pencil.png"],
+    "marks": [],
+    "stop": "pixelheim",
+    "letters": [],
+    "dragon": [
+     "journal/dragon.png",
+     [172, 58]
+    ],
+    "zzz": [172, 58]
+   },
+   "2": {
+    "layers": ["journal/glow_saltmere.png", "journal/mountain_pencil.png", "journal/pixelheim.png", "journal/saltmere.png", "journal/road_1.png", "journal/road_2_pencil.png", "journal/road_3_pencil.png", "journal/road_4_pencil.png", "journal/road_5_pencil.png", "journal/greyhold_pencil.png", "journal/frostgate_pencil.png", "journal/blackiron_pencil.png"],
+    "marks": ["journal/mark_pixelheim.png"],
+    "stop": "saltmere",
+    "letters": ["letter_wenna", "letter_pell", "letter_hale", "letter_aske"],
+    "dragon": [
+     "journal/dragon.png",
+     [172, 58]
+    ],
+    "zzz": [172, 58]
+   },
+   "3": {
+    "layers": ["journal/glow_blackiron.png", "journal/mountain_pencil.png", "journal/pixelheim.png", "journal/saltmere.png", "journal/road_2.png", "journal/road_3_pencil.png", "journal/road_4_pencil.png", "journal/road_5_pencil.png", "journal/greyhold_pencil.png", "journal/frostgate_pencil.png", "journal/blackiron_home.png"],
+    "marks": ["journal/mark_pixelheim.png", "journal/mark_saltmere.png"],
+    "stop": "blackiron",
+    "letters": ["letter_pell", "letter_hale", "letter_aske"],
+    "dragon": [
+     "journal/dragon.png",
+     [172, 58]
+    ],
+    "zzz": [172, 58]
+   },
+   "4": {
+    "layers": ["journal/glow_greyhold.png", "journal/mountain_pencil.png", "journal/pixelheim.png", "journal/saltmere.png", "journal/road_2.png", "journal/road_3.png", "journal/road_4_pencil.png", "journal/road_5_pencil.png", "journal/greyhold.png", "journal/frostgate_pencil.png", "journal/blackiron.png"],
+    "marks": ["journal/mark_pixelheim.png", "journal/mark_saltmere.png", "journal/mark_blackiron.png"],
+    "stop": "greyhold",
+    "letters": ["letter_hale", "letter_aske"],
+    "dragon": [
+     "journal/dragon.png",
+     [172, 58]
+    ],
+    "zzz": [172, 58]
+   },
+   "5": {
+    "layers": ["journal/glow_frostgate.png", "journal/mountain_pencil.png", "journal/pixelheim.png", "journal/saltmere.png", "journal/road_2.png", "journal/road_3.png", "journal/road_4.png", "journal/road_5_pencil.png", "journal/greyhold.png", "journal/frostgate.png", "journal/blackiron.png"],
+    "marks": ["journal/mark_pixelheim.png", "journal/mark_saltmere.png", "journal/mark_blackiron.png", "journal/mark_greyhold.png"],
+    "stop": "frostgate",
+    "letters": ["letter_aske"],
+    "dragon": [
+     "journal/dragon.png",
+     [172, 58]
+    ],
+    "zzz": [172, 58]
+   },
+   "6": {
+    "layers": ["journal/glow_mountain.png", "journal/mountain.png", "journal/pixelheim.png", "journal/saltmere.png", "journal/road_2.png", "journal/road_3.png", "journal/road_4.png", "journal/road_5.png", "journal/greyhold.png", "journal/frostgate.png", "journal/blackiron.png"],
+    "marks": ["journal/mark_pixelheim.png", "journal/mark_saltmere.png", "journal/mark_blackiron.png", "journal/mark_greyhold.png", "journal/mark_frostgate.png"],
+    "stop": "mountain",
+    "letters": ["letter_morvax"],
+    "dragon": [
+     "journal/dragon.png",
+     [172, 58]
+    ],
+    "zzz": [172, 58]
+   },
+   "7": {
+    "layers": ["journal/mountain.png", "journal/pixelheim_night.png", "journal/saltmere.png", "journal/road_2.png", "journal/road_3.png", "journal/road_4.png", "journal/road_5.png", "journal/greyhold.png", "journal/frostgate.png", "journal/blackiron.png", "journal/lanterns.png"],
+    "marks": ["journal/mark_pixelheim.png", "journal/mark_saltmere.png", "journal/mark_blackiron.png", "journal/mark_greyhold.png", "journal/mark_frostgate.png", "journal/mark_mountain.png"],
+    "stop": "pixelheim",
+    "letters": [],
+    "dragon": [
+     "journal/dragon_flying.png",
+     [62, 176]
+    ],
+    "zzz": null
+   },
+   "8": {
+    "layers": ["journal/glow_pixelheim.png", "journal/mountain.png", "journal/pixelheim.png", "journal/saltmere.png", "journal/road_2.png", "journal/road_3.png", "journal/road_4.png", "journal/road_5.png", "journal/greyhold.png", "journal/frostgate.png", "journal/blackiron.png", "journal/fountain.png"],
+    "marks": ["journal/mark_pixelheim.png", "journal/mark_saltmere.png", "journal/mark_blackiron.png", "journal/mark_greyhold.png", "journal/mark_frostgate.png", "journal/mark_mountain.png"],
+    "stop": "pixelheim",
+    "letters": [],
+    "dragon": [
+     "journal/dragon.png",
+     [66, 182]
+    ],
+    "zzz": [66, 182]
+   },
+   "9": {
+    "layers": ["journal/glow_mountain.png", "journal/mountain.png", "journal/pixelheim.png", "journal/saltmere.png", "journal/road_2.png", "journal/road_3.png", "journal/road_4.png", "journal/road_5.png", "journal/greyhold.png", "journal/frostgate.png", "journal/blackiron.png", "journal/vault_door.png", "journal/first_lamp_pencil.png"],
+    "marks": ["journal/mark_pixelheim.png", "journal/mark_saltmere.png", "journal/mark_blackiron.png", "journal/mark_greyhold.png", "journal/mark_frostgate.png", "journal/mark_mountain.png"],
+    "stop": "mountain",
+    "letters": [],
+    "dragon": [
+     "journal/dragon.png",
+     [66, 182]
+    ],
+    "zzz": [66, 182]
+   }
+  },
+  "chapter_9_done": {
+   "swap": {
+    "journal/first_lamp_pencil.png": "journal/first_lamp.png",
+    "journal/glow_mountain.png": "journal/glow_pixelheim.png"
+   },
+   "stop": "pixelheim",
+   "courier": [78, 209]
+  },
+  "list": {
+   "window": [219, 23, 192, 114],
+   "row": 15,
+   "heading": 12,
+   "rows": 7,
+   "name": [7, 3, 100, 9],
+   "name_sizes": [20, 19, 18, 17, 16],
+   "name_lines_at_16": 2,
+   "count": [111, 3],
+   "tally": [112, 7],
+   "tally_step": 4,
+   "tally_most": 5,
+   "number": [136, 3, 24, 9],
+   "pay": [140, 3, 49, 9],
+   "bow": [0, 7],
+   "ring": [3, 7],
+   "more": [318, 139],
+   "more_up": [318, 23],
+   "thread_x": 218,
+   "empty": [226, 40, 176, 40]
+  },
+  "card": {
+   "box": [219, 143, 192, 67],
+   "face": [223, 144],
+   "title": [296, 147, 98, 10],
+   "from": [296, 156, 108, 8],
+   "words": [296, 165, 108, 28],
+   "words_sizes": [18, 17, 16],
+   "without_face": {
+    "x": 226,
+    "w": 176,
+    "pays_right": [394, 200]
+   },
+   "pays": "after the words",
+   "key": [296, 195, 11, 11],
+   "act": [309, 196, 90, 9]
+  },
+  "large": {
+   "scale": 1.35,
+   "tabs": {
+    "size": 22,
+    "pad": 4
+   },
+   "slip": {
+    "line": 11,
+    "kind_line": 10
+   },
+   "label": null,
+   "letters": {
+    "name": [4, 7, 46, 10],
+    "place": null
+   },
+   "list": {
+    "window": [219, 23, 192, 94],
+    "more": [318, 119],
+    "row": 20,
+    "heading": 16,
+    "rows": 4,
+    "pay": null,
+    "name": [7, 5, 116, 10],
+    "count": [126, 5],
+    "tally": [128, 10],
+    "number": [150, 5, 40, 10]
+   },
+   "dragon": [180, 82],
+   "card": {
+    "picture": "journal/card_large.png",
+    "box": [219, 123, 192, 87],
+    "face": null,
+    "title": [226, 126, 166, 11.5],
+    "from": [226, 137.5, 176, 8.9],
+    "words": [226, 146.4, 176, 48],
+    "words_sizes": [18, 17, 16],
+    "line": 8.9,
+    "pays": "after the words",
+    "key": [226, 196, 11, 11],
+    "act": [239, 196, 90, 11]
+   }
+  },
+  "post": {
+   "box": [38, 82],
+   "said": [67, 40, 137, 40],
+   "list": {
+    "window": [19, 88, 187, 120],
+    "row": 15,
+    "heading": 12,
+    "rows": 8,
+    "piece": [8, 7],
+    "name": [22, 3, 144, 9],
+    "ring": [18, 7],
+    "state": [186, 7]
+   },
+   "face": [223, 27],
+   "sheet": [286, 25, 124, 70],
+   "sheet_words": [296, 32, 106, 56],
+   "addressed": [222, 101, 186, 10],
+   "thread": [222, 111, 186, 8],
+   "said_heading": [222, 122, 186, 8],
+   "said_words": [222, 131, 186, 74]
+  },
+  "postmarks": {
+   "count": [80, 14, 126, 8],
+   "grid": [19, 28],
+   "cell": [62, 60],
+   "columns": 3,
+   "rows": 3,
+   "mark": [27, 22],
+   "ring": [27, 22],
+   "name": [0, 43, 60, 16],
+   "mark_at": [246, 52],
+   "place": [290, 36, 118, 12],
+   "dated": [290, 50, 118, 16],
+   "post_for": [222, 82, 186, 16],
+   "kept": [222, 102, 186, 34],
+   "delivered": [222, 140, 186, 66]
+  },
+  "feats": {
+   "columns": [
+    [19, 30],
+    [219, 28]
+   ],
+   "size": [187, 36],
+   "rows": 5,
+   "medal": [14, 17],
+   "icon": [-8, -8],
+   "name": [32, 3, 118, 9],
+   "count": [154, 3, 32, 9],
+   "line": [32, 12, 154, 14],
+   "brings": [32, 26, 154, 8],
+   "large": {
+    "rows": 4,
+    "size": [187, 45],
+    "name": [32, 1, 114, 10],
+    "count": [146, 1, 40, 10],
+    "line": [32, 12, 154, 18]
+   }
+  }
+ }
+}

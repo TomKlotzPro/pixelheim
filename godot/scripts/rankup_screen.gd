@@ -1,34 +1,29 @@
 class_name RankupScreen
-extends Screen
+extends BookPage
 ## areas: rank
-## The ascension (RankUpOverlay.tsx, useRankUp; PIX-244 made it a moment).
+## The rise in rank (RankUpOverlay.tsx, useRankUp; PIX-244 made it a moment:
 ## Tom asked for « une meilleure animation quand on passe d'une classe
-## au-dessus ». The hero looks the same at every rank (Tom found the rank's
-## aura ugly: gear is what shows), so the moment is the light, the rank's
-## name and what it unlocks. Beat by beat (BEATS):
-## - hush: the world falls dark behind letterbox bars; the hero stands in
-##   the dark on a faint pool of light;
-## - lift: a shaft of the class's light falls on them, a halo opens behind
-##   them, motes of light rise, and they are lifted off the ground;
-## - flare: the light peaks - the hero flashes white in it and comes back
-##   out of the white, sparks fly, the halo swells and the pool under them
-##   takes the class's light;
-## - named: the new rank's name;
-## - unlocks: what it brings - the bonus skill point, the level's stats, a
-##   step on the path (its cards, at a fork in the Path Graph);
-## - settled: the hero comes back down to the ground and the light softens.
-## The stage is drawn at 6x in the art's whole pixels: the light's bands,
-## the motes and sparks are its pixels, and the glow pass (bloom) makes the
-## light glow. At a fork the cards hold the scene until a walk is chosen (or
-## put off to the skill tree); otherwise it passes a few seconds after it
-## settles. E before the cards skips to them, and takes a walk only once it
-## has stood chosen a BREATH: pressed to hurry the show, it took one unread.
-## The world holds still meanwhile. With Reduce motion the moment holds
-## still: the light stands at once and brightens, nothing flies, rises or
-## flashes, and the words simply appear.
+## au-dessus »), a page of the courier's book that lights up: the hero cut
+## out of card before a paper sun, the rank on a ribbon, the Post's stamp
+## struck beside them, and what the rank brings along the foot. Beat by beat
+## (BEATS):
+## - hush: the world falls dark;
+## - lift: the page fades up in the light, the sun opens behind the hero and
+##   the hero pops up out of the fold;
+## - flare: sparks of the class's light and a round of post fly out;
+## - named: the ribbon unrolls with the new rank's name, the stamp falls;
+## - unlocks: what it brings, one after another, and at a fork in the Path
+##   Graph the two ways slide out from behind the hero;
+## - settled: the light stops moving.
+## At a fork the ways hold the scene until one is walked (or put off to the
+## skill tree); otherwise it passes a few seconds after it settles. E before
+## the ways skips to them, and takes one only once it has stood chosen a
+## BREATH: pressed to hurry the show, it took one unread. The world holds
+## still meanwhile. With Reduce motion everything stands in its place as its
+## beat comes, and nothing flies.
 
 ## The beats, [name, seconds from the open], in order; with Reduce motion,
-## STILL_BEATS (the light already standing, the flare a brightening).
+## STILL_BEATS.
 const BEATS := [["hush", 0.0], ["lift", 0.35], ["flare", 1.35], ["named", 2.15], ["unlocks", 2.6], ["settled", 3.4]]
 const STILL_BEATS := [["hush", 0.0], ["lift", 0.0], ["flare", 0.45], ["named", 1.1], ["unlocks", 1.4], ["settled", 1.7]]
 ## The moment passes this long after it settles, unless a fork holds it.
@@ -38,37 +33,32 @@ const HOLD_WALKED := 2.0
 ## How long a walk stands on the screen, chosen and still, before E takes it;
 ## an E before that starts the wait again.
 const BREATH := 0.6
-const BAR := 92.0
-## How much higher the chosen walk's card stands than the other (PIX-388).
-const LIFT := 12
-## The stage: where the hero's feet stand on the screen and its size (one
-## unit of the stage is one of the art's pixels).
-const STAGE_AT := Vector2(640, 236)
-const SCALE := 6.0
-## The lift: how high (art px) and how long it takes.
-const LIFT_PX := 4.0
-const LIFT_SECONDS := 0.9
-## The flare: the hero's white fading back to them, and Reduce motion's
-## brightening.
-const FLARE_SECONDS := 0.65
-const FADE_SECONDS := 0.6
-## The landing, as the moment settles.
-const LAND_SECONDS := 0.4
-## How strongly the glow pass blooms the stage's light.
-const BLOOM := 0.85
 ## How dark the world falls behind the moment.
 const HUSH := 0.86
-## How bright the light stands at its height, and once the moment settles.
-const BEAM_ALPHA := 0.8
-const BEAM_SETTLED := 0.4
-## The halo at its height, and once the moment settles.
-const HALO_ALPHA := 0.6
-const HALO_SETTLED := 0.4
-## The pool under the feet: faint in the dark, then in the class's light.
-const POOL_DARK := Color(1, 1, 1, 0.12)
-const POOL_LIT := 0.5
-## Each class's light - the shaft, the halo, the motes and the sparks of its
-## moment: one a class, bright enough to bloom (bloom.gdshader's threshold).
+## How long each part takes: the page's light, a ring of the sun, the hero's
+## pop and how far under they start, the post flying out, a width of the
+## ribbon, the stamp's fall and how high it falls from, a way sliding out
+## and how far, a gain after the last.
+const LIGHT_S := 0.35
+const SUN_S := 0.12
+const POP_S := 0.4
+const POP_FROM := 40
+const FLY_S := 0.6
+const UNROLL_S := 0.06
+const FALL_S := 0.15
+const FALL_FROM := 40
+const SLIDE_S := 0.2
+const SLIDE_FROM := 60
+const GAIN_S := 0.15
+## The middle of the page, where the hero stands and everything comes from.
+const HEART := Vector2(213, 92)
+const CREAM := Color("fff6df")
+const PALE_INK := Color("5e4630")
+const SIDES := ["left", "right"]
+## The rim of card round the hero is cut on a sheet this much wider than
+## them: what touches a sheet's edge can't be cut out.
+const SHEET := 16
+## Each class's light, the sparks of its moment: one a class, bright.
 const LIGHTS := {
 	"warrior": "ff8a5c",
 	"paladin": "ffe07a",
@@ -95,37 +85,27 @@ var light := Color.WHITE
 ## Reduce motion, as the moment opened.
 var still := false
 
-var rays: Node2D
 var shade: ColorRect
-## The hero's ground, at SCALE: the pool, the shaft of light, the motes.
-var stage: Node2D
-## What's lifted: the halo, the hero and the sparks.
-var figure: Node2D
-var hero_sprite: AnimatedSprite2D
-var pool: Sprite2D
-var beam: Sprite2D
-var halo: Sprite2D
-## The motes rising in the light and the sparks of the flare (none with
+## Back to front: the post flying, the ways, the sun, the hero, the ribbon,
+## the Post's order and stamp, the tag under the ribbon, the gains.
+var post: Control
+var ways: Control
+var suns: Array[TextureRect] = []
+var figure: Control
+var ribbon: Control
+var stamp: Control
+var tag: Control
+var gains: Control
+## The sparks rising in the light, and those the flare throws (none with
 ## Reduce motion).
 var motes: CPUParticles2D
 var sparks: CPUParticles2D
-var name_card: VBoxContainer
-var unlocks: VBoxContainer
-var cards: HBoxContainer
-var note: Control
-var _bars: Array[ColorRect] = []
+var _art: BookSheet
+var _large := false
 var _timeline: Tween
 var _offered := false
 ## The beat the moment stops at (`hold_at`), "" to play through.
 var _hold_beat := ""
-
-static var _beam: Texture2D
-static var _halo: Texture2D
-
-
-## Its own entrance, not the screens' ease (PIX-212).
-func _eases_in() -> bool:
-	return false
 
 
 ## The beats for the moment, with or without motion.
@@ -149,11 +129,12 @@ static func light_of(role_id: String) -> Color:
 func _open() -> void:
 	layer = 6
 	still = GameState.settings.reduce_motion
+	_art = BookSheet.of("rankup")
+	_large = GameState.settings.large_text
 	var hero := GameState.hero
 	rank = HeroRules.rank_index(hero.level)
 	light = light_of(hero.role_id)
 	choices = Ranks.path_choices(hero)
-	var view := Vector2(1280, 720)
 	shade = ColorRect.new()
 	shade.color = Color(0.02, 0.02, 0.04, _hush_alpha() if still else 0.0)
 	shade.position = -offset
@@ -162,247 +143,318 @@ func _open() -> void:
 	# Its own dark, not dim()'s: what floats over the world goes as it comes
 	# up (PIX-562: the killing blow's number and its coins hung under it).
 	_show_floats(false)
-
-	rays = Node2D.new()
-	rays.position = STAGE_AT + Vector2(0, -12 * SCALE)
-	for i in 12:
-		var ray := Polygon2D.new()
-		ray.polygon = PackedVector2Array([Vector2(-14, 0), Vector2(14, 0), Vector2(0, -620)])
-		ray.color = Color(light, 0.05)
-		ray.rotation = TAU * i / 12.0
-		rays.add_child(ray)
-	add_child(rays)
-	_build_stage()
+	book = Control.new()
+	book.name = "book"
+	book.size = Touch.DESIGN
+	book.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	book.visible = still
+	add_child(book)
+	_art.lay(book, "rankup/light")
+	post = _sheet("post")
+	ways = _sheet("ways")
+	for size in 3:
+		var sun := _art.lay(book, "rankup/sun_%d" % (size + 1))
+		sun.visible = still and size == 2
+		suns.append(sun)
 	if not still:
-		# Out of the dark with the hush.
-		stage.modulate.a = 0.0
-		rays.modulate.a = 0.0
-	if GameState.settings.glow:
-		_bloom()
-
-	name_card = VBoxContainer.new()
-	name_card.position = Vector2(0, 274)
-	name_card.custom_minimum_size = Vector2(view.x, 0)
-	name_card.add_theme_constant_override("separation", 2)
-	name_card.visible = false
-	add_child(name_card)
-	name_card.add_child(_line(Text.t("Ascension: rank %d of %d") % [rank + 1, Ranks.COUNT], UiStyle.CREAM))
-	name_card.add_child(_line(title, UiStyle.GOLD, true))
-
-	unlocks = VBoxContainer.new()
-	unlocks.position = Vector2(0, 342)
-	unlocks.custom_minimum_size = Vector2(view.x, 0)
-	unlocks.add_theme_constant_override("separation", 2)
-	unlocks.visible = false
-	add_child(unlocks)
+		_sparks()
+	figure = _sheet("figure")
+	_cut_out()
+	ribbon = _sheet("ribbon")
+	stamp = _sheet("stamp")
+	tag = _sheet("tag")
+	gains = _sheet("gains")
+	_flying()
+	_order()
 	_say_brings()
-
-	cards = HBoxContainer.new()
-	cards.position = Vector2(0, 436)
-	cards.custom_minimum_size = Vector2(view.x, 0)
-	cards.alignment = BoxContainer.ALIGNMENT_CENTER
-	cards.add_theme_constant_override("separation", 18)
-	add_child(cards)
-	# Letterbox bars over everything, sliding in (standing at once with
-	# Reduce motion).
-	for top: bool in [true, false]:
-		var bar := ColorRect.new()
-		bar.color = Color.BLACK
-		bar.size = Vector2(view.x, BAR if still else 0.0)
-		bar.position = Vector2(0, 0.0 if top else (view.y - BAR if still else view.y))
-		add_child(bar)
-		_bars.append(bar)
-	# The fork's keys ride in the lower bar.
+	for part: Control in [post, ribbon, stamp, tag, gains, ways]:
+		part.visible = false
 	_play()
 
 
-## What the new rank brings, as [line, colour] rows: the bonus skill point
-## (what it's truly for, PIX-217), the level's stats, and a step on the path
-## when one is on offer; taken, its name.
-func brings(hero: HeroState) -> Array:
-	var rows: Array = []
-	var bonus := Text.t("+1 bonus skill point")
-	if Skills.all_learned(hero):
-		bonus = Text.t("Every skill mastered: the bonus point rests")
-	elif Skills.tree_whole(hero):
-		bonus = Text.t("+1 bonus skill point, to spend beyond the tree (Stats)")
-	rows.append([bonus, UiStyle.GOLD])
+func _sheet(called: String) -> Control:
+	var sheet := Control.new()
+	sheet.name = called
+	sheet.size = Touch.DESIGN
+	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	book.add_child(sheet)
+	return sheet
+
+
+func _sizes(sizes: Array) -> Array:
+	return sizes.map(func(px: int) -> int: return roundi(px * 1.35)) if _large else sizes
+
+
+# ---- what the page holds --------------------------------------------------------------
+
+## The hero in their gear, cut out of card: a white rim with its line and its
+## shadows round the big hero of the Stats page.
+func _cut_out() -> void:
+	var worn := GameState.pack.worn_items()
+	var mark: Dictionary = _art.marks["hero"]
+	var at := HeroDoll.ROOM.position + Vector2(mark["doll_offset"][0], mark["doll_offset"][1])
+	var card := Book.drawn(ImageTexture.create_from_image(_rim(worn, mark["rim"])), at - Vector2.ONE * SHEET)
+	# Its sheet is wider than the page: only the card in it shows.
+	card.set_meta(Layout.DECOR, true)
+	figure.add_child(card)
+	var doll := HeroDoll.new()
+	doll.position = at * Book.PX
+	doll.wear(worn)
+	figure.add_child(doll)
+
+
+## The card round `worn`'s outline: grown and drawn back so no gap is too thin
+## to cut, its holes filled, shaded along its lower right edge.
+static func _rim(worn: Dictionary, mark: Dictionary) -> Image:
+	var wide := int(HeroDoll.ROOM.size.x) + 2 * SHEET
+	var tall := int(HeroDoll.ROOM.size.y) + 2 * SHEET
+	var whole := Image.create_empty(wide, tall, false, Image.FORMAT_RGBA8)
+	var places: Dictionary = HeroDoll.doc()["at"]
+	for layer in HeroDoll.layers(worn):
+		var art := Book.texture(HeroDoll.DIR + String(layer["name"])).get_image()
+		if art.is_compressed():
+			art.decompress()
+		art.convert(Image.FORMAT_RGBA8)
+		var at: Array = places[layer["name"]]
+		whole.blend_rect(art, Rect2i(Vector2i.ZERO, art.get_size()), Vector2i(int(at[0]) - int(HeroDoll.ROOM.position.x) + SHEET, int(at[1]) - int(HeroDoll.ROOM.position.y) + SHEET))
+	var room := Rect2i(0, 0, wide, tall)
+	var cut := BitMap.new()
+	cut.create_from_image_alpha(whole, 0.35)
+	cut.grow_mask(int(mark["grow"]), room)
+	cut.grow_mask(-int(mark["shrink"]), room)
+	var card := cut.convert_to_image().get_data()
+	_fill_holes(card, wide)
+	for i in card.size():
+		if card[i]:
+			cut.set_bit(i % wide, i / wide, true)
+	cut.grow_mask(1, room)
+	var line := cut.convert_to_image().get_data()
+	var inks := {}
+	for tone: String in ["card", "shade", "line"]:
+		inks[tone] = Color(String(mark[tone])).to_abgr32()
+	var out: PackedInt32Array = []
+	out.resize(wide * tall)
+	for shadow: Array in mark["shadows"]:
+		var tone := Color(String(shadow[0])).to_abgr32()
+		var by := int(shadow[1][0]) + int(shadow[1][1]) * wide
+		for i in line.size() - by:
+			if line[i]:
+				out[i + by] = tone
+	for i in line.size():
+		if line[i]:
+			out[i] = inks["line"]
+		if card[i]:
+			out[i] = inks["card"] if i + wide + 1 < card.size() and card[i + wide + 1] else inks["shade"]
+	return Image.create_from_data(wide, tall, false, Image.FORMAT_RGBA8, out.to_byte_array())
+
+
+## Every hole in `mask` filled: what the outside, run in from the corner,
+## never reaches.
+static func _fill_holes(mask: PackedByteArray, wide: int) -> void:
+	var outside: PackedByteArray = []
+	outside.resize(mask.size())
+	outside[0] = 1
+	var edge: PackedInt32Array = [0]
+	while not edge.is_empty():
+		var at := edge[-1]
+		edge.remove_at(edge.size() - 1)
+		for step: int in [1, -1, wide, -wide]:
+			var next := at + step
+			if next >= 0 and next < mask.size() and not mask[next] and not outside[next]:
+				outside[next] = 1
+				edge.append(next)
+	for i in mask.size():
+		if not outside[i]:
+			mask[i] = 255
+
+
+## The round of post and leaves the flare throws, each where it will hang.
+func _flying() -> void:
+	var twinkle := _art.lay(post, "rankup/sparks")
+	twinkle.texture = _art.picture("rankup/sparks", 0)
+	twinkle.size = twinkle.texture.get_size() * Book.PX
+	for kind: String in ["post", "leaf"]:
+		for at: Array in _art.marks["flying"][kind]:
+			if _large and not choices.is_empty() and at[1] > _art.marks["large"]["with_ways"]["flying_above"]:
+				continue
+			_art.stamp(post, "rankup/%s_flying" % kind, [at[0], at[1]], int(at[2]))
+
+
+## The Post's order pinned up in the corner, and its stamp: the rank's mark,
+## the squirrel's prints, and the hand stamp that struck it. Large reading
+## text has no room for the order, nor beside two ways for the stamp.
+func _order() -> void:
+	if not _large:
+		var mark: Dictionary = _art.marks["order"]
+		var said := BookSheet.wrapped(Text.t("By order of the Pixelheim Post, for letters carried through goblins, weather and worse:"), (mark["words"][2] - 3.0) * Book.PX, 18)
+		var order := _sheet("order")
+		_art.stretch(order, "shared/slip", Vector2(mark["box"][0], mark["box"][1]), mark["box"][2] + 3, 15 + said.size() * mark["line"])
+		BookSheet.say(order, "\n".join(said), Vector2(mark["words"][0], mark["words"][1] + 4), 18, UiStyle.INK, false, "left", mark["line"])
+		order.add_child(Book.stamp("pin", mark["pin"]))
+	var struck := _art.lay(stamp, "rankup/mark_%d" % clampi(rank + 1, 2, 5))
+	struck.name = "mark"
+	if _large and not choices.is_empty():
+		struck.position.y -= _art.marks["large"]["with_ways"]["mark_up"] * Book.PX
+		return
+	_art.stamp(stamp, "rankup/prints", _art.marks["prints"]).name = "prints"
+	_art.stamp(stamp, _hand(), _art.marks["stamp"]).name = "hand"
+
+
+func _hand() -> String:
+	return "rankup/hand_stamp_last" if rank + 1 >= Ranks.COUNT else "rankup/hand_stamp"
+
+
+## What the new rank brings, by its picture: the bonus skill point, and the
+## level's own stats. "note": what the bonus point is truly for (PIX-217),
+## when it isn't the tree's; "tag": the level and the rank, or the walk taken.
+func brings(hero: HeroState) -> Dictionary:
 	var growth: Dictionary = Catalog.role(hero.role_id)["growth"]
-	rows.append([Text.t("Level %d: +%d stat points, +%d max HP, +%d max %s") % [
-		hero.level, Bestiary.stat_points_per_level(), int(growth["maxHp"]), int(growth["maxMp"]),
-		Skills.resource_label(hero.role_id),
-	], UiStyle.CREAM])
-	if walked != "":
-		rows.append([Text.t("Your path: %s") % walked, UiStyle.GOLD])
-	if not choices.is_empty():
-		rows.append([Text.t("A new step on your path: choose it below"), UiStyle.CREAM])
-	return rows
+	var note := ""
+	if Skills.all_learned(hero):
+		note = Text.t("Every skill mastered: the bonus point rests")
+	elif Skills.tree_whole(hero):
+		note = Text.t("+1 bonus skill point, to spend beyond the tree (Stats)")
+	# Large reading text says them shorter: their pictures say the rest.
+	return {
+		"acorn": Text.t("+1 skill") if _large else Text.t("+1 skill point"),
+		"heart": ("+%d" if _large else Text.t("+%d max health")) % int(growth["maxHp"]),
+		"bolt": "+%d" % int(growth["maxMp"]) if _large else Text.t("+%d max %s") % [int(growth["maxMp"]), Text.t("Mana" if Catalog.role(hero.role_id)["resource"] == "mana" else "Energy").to_lower()],
+		"star": (Text.t("+%d stats") if _large else Text.t("+%d stat points")) % Bestiary.stat_points_per_level(),
+		"note": note,
+		"tag": Text.t("Your path: %s") % walked if walked != "" else Text.t("Level %d, rank %d of %d") % [hero.level, rank + 1, Ranks.COUNT],
+	}
 
 
 func _say_brings() -> void:
-	Layout.clear(unlocks)
-	for entry: Array in brings(GameState.hero):
-		unlocks.add_child(_line(entry[0], entry[1]))
+	Layout.clear(gains)
+	Layout.clear(tag)
+	var said := brings(GameState.hero)
+	var mark: Dictionary = _art.marks["gains"]
+	var small: int = _sizes([18])[0]
+	var room: float = roundf(Book.wide(said["tag"], small) / Book.PX) + 2.0 * _art.marks["tag"]["pad"]
+	_art.stretch(tag, "rankup/tag", Vector2(213.0 - floorf(room / 2.0), _art.marks["tag"]["box"][1]), room + 3.0)
+	BookSheet.say(tag, said["tag"], Vector2(213, _art.marks["tag"]["middle"]), small, UiStyle.INK, false, "center")
+	# Two on each page: those on the left end at the fold, those on the right
+	# start after it, in the biggest type that keeps them on the paper.
+	var y: float = mark["middle"] - (3.0 if said["note"] != "" else 0.0)
+	var px: int = 24 if _large else 20
+	var wide := func(pair: Array, size: int) -> float: return pair.reduce(func(sum: float, name: String) -> float: return sum + mark["word"] + Book.wide(said[name], size, name == "acorn") / Book.PX, float(mark["gap"]))
+	while px > 16 and (wide.call(["acorn", "heart"], px) > mark["left_ends"] - 17.0 or wide.call(["bolt", "star"], px) > 409.0 - mark["right_starts"]):
+		px -= 1
+	for pair: Array in [["acorn", "heart"], ["bolt", "star"]]:
+		var x: float = mark["left_ends"] - wide.call(pair, px) if pair[0] == "acorn" else float(mark["right_starts"])
+		for name: String in pair:
+			var gain := Control.new()
+			gain.name = name
+			gain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			gains.add_child(gain)
+			if name == "acorn":
+				gain.add_child(Book.stamp("acorn", [roundf(x + mark["icon"]), y]))
+			else:
+				_art.stamp(gain, "rankup/" + name, [roundf(x + mark["icon"]), y])
+			var label := BookSheet.say(gain, said[name], Vector2(x + mark["word"], y), px, UiStyle.LAMP if name == "acorn" else UiStyle.INK, name == "acorn")
+			x += mark["word"] + label.size.x / Book.PX + mark["gap"]
+	if said["note"] != "":
+		var note := BookSheet.say(gains, said["note"], Vector2(213, mark["middle"] + (8.0 if _large else 7.5)), Book.fitting(said["note"], 1130.0, [22] if _large else [18, 17, 16]), UiStyle.INK, false, "center")
+		note.name = "note"
 
 
-## A line of the card, centred and outlined against the dark.
-func _line(text: String, color: Color, big := false) -> Label:
-	var label := UiStyle.heading(text, 30, color) if big else UiStyle.label(text, 15, color)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.custom_minimum_size = Vector2(1280, 0)
-	label.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.06))
-	label.add_theme_constant_override("outline_size", 6)
-	return label
+## The two ways of a fork, either side of the hero: each its name, what it
+## does and its signature, the chosen one lit and out in front, its flag up.
+func _fork() -> void:
+	Layout.clear(ways)
+	var mark: Dictionary = _art.marks["ways"]
+	var k := 1.35 if _large else 1.0
+	var said: Array[Dictionary] = []
+	var tall := 0.0
+	var px := 18
+	# The biggest words both ways' boards hold.
+	for size: int in [18, 17, 16]:
+		px = roundi(size * k)
+		var lead: float = mark["line"] * k * size / 18.0
+		said.clear()
+		tall = 0.0
+		for i in mini(choices.size(), 2):
+			var room: float = mark["words"][SIDES[i]][2] * Book.PX
+			var blurb := BookSheet.wrapped(String(choices[i]["blurb"]), room, px)
+			var sign := BookSheet.wrapped(Text.t("Signature: %s") % choices[i]["signature"]["name"], room - 9.0, px)
+			said.append({"blurb": blurb, "sign": sign, "lead": lead})
+			tall = maxf(tall, 21.0 + (blurb.size() + sign.size()) * lead)
+		if tall <= mark["heights"][-1]:
+			break
+	var fits: int = mark["heights"].find_custom(func(high: float) -> bool: return high >= tall)
+	tall = mark["heights"][fits]
+	# The chosen one last: it lies over the hero's sun.
+	for i: int in ([1, 0] if selected == 0 else [0, 1]):
+		if i >= said.size():
+			continue
+		var side: String = SIDES[i]
+		var lit := i == selected
+		var way := Control.new()
+		way.name = side
+		way.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		way.set_meta("chosen", lit)  # what play.py's `focus` reads (PlayBridge.chosen)
+		ways.add_child(way)
+		var at: Array = mark[side]["lit" if lit else "dim"]
+		var y: float = at[1] - floorf((tall - 52.0) / 2.0) - (_art.marks["large"]["ways_up"] if _large else 0.0)
+		_art.stamp(way, "rankup/way_%s_%d%s" % [side, int(tall), "_lit" if lit else ""], [at[0], y])
+		var flag: Array = mark["flag"][side]
+		_art.stamp(way, "rankup/flag" if lit else "rankup/flag_pale", [flag[0], y + flag[1]])
+		var name: Array = mark["name"][side]
+		BookSheet.write(way, String(choices[i]["name"]), [name[0], y + name[1] + 1, name[2], name[3]], [24, 22, 20, 18, 16] if _large else [26, 24, 22, 20, 18, 16], UiStyle.LAMP if lit else UiStyle.INK, true, "left", 1, 10.0)
+		var words: Array = mark["words"][side]
+		var lead: float = said[i]["lead"]
+		BookSheet.say(way, "\n".join(said[i]["blurb"]), Vector2(words[0], y + words[1] + 3.6 * k - 1), px, UiStyle.INK if lit else PALE_INK, false, "left", lead)
+		BookSheet.say(way, "\n".join(said[i]["sign"]), Vector2(words[0], y + tall - 7 - (said[i]["sign"].size() - 1) * lead), px, UiStyle.FADED, false, "left", lead)
+		var press := Control.new()
+		press.position = Vector2(mark["touch"][side][0], y) * Book.PX
+		press.size = Vector2(mark["touch"][side][2], tall) * Book.PX
+		press.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		press.gui_input.connect(_on_way.bind(i))
+		way.add_child(press)
 
 
-## The hero's ground at SCALE, in the art's pixels: the pool of light under
-## the feet, the shaft falling on them, the motes rising in it; over it the
-## figure that is lifted: the halo behind, the hero, and the sparks the
-## flare throws.
-func _build_stage() -> void:
-	stage = Node2D.new()
-	stage.position = STAGE_AT
-	stage.scale = Vector2.ONE * SCALE
-	stage.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	add_child(stage)
-	pool = Sprite2D.new()
-	pool.texture = preload("res://scripts/player.gd")._glow()
-	pool.position = Vector2(0, 5)
-	# Short of its full size, so the name below reads clear of it.
-	pool.scale = Vector2.ONE * 0.7
-	pool.modulate = POOL_DARK
-	stage.add_child(pool)
-	beam = Sprite2D.new()
-	beam.texture = beam_texture()
-	beam.material = Lights.glow()
-	# Its foot on the ground the hero stands on.
-	beam.position = Vector2(0, 3 - beam_texture().get_height() / 2.0)
-	beam.modulate = Color(light, BEAM_SETTLED if still else 0.0)
-	stage.add_child(beam)
-	if not still:
-		motes = CPUParticles2D.new()
-		motes.amount = 22
-		motes.lifetime = 1.8
-		motes.emitting = false
-		motes.local_coords = true
-		motes.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-		motes.emission_rect_extents = Vector2(10, 2)
-		motes.position = Vector2(0, 2)
-		motes.direction = Vector2.UP
-		motes.spread = 12.0
-		motes.initial_velocity_min = 6.0
-		motes.initial_velocity_max = 14.0
-		motes.gravity = Vector2(0, -3)
-		motes.color_ramp = Motes.fading(Color(light, 0.95))
-		motes.material = Lights.glow()
-		stage.add_child(motes)
-	figure = Node2D.new()
-	# The figure's origin at its feet, so the landing squashes onto them.
-	figure.position = Vector2(0, 3)
-	stage.add_child(figure)
-	halo = Sprite2D.new()
-	halo.texture = halo_texture()
-	halo.material = Lights.glow()
-	halo.position = Vector2(0, -8)
-	halo.modulate = Color(light, HALO_SETTLED if still else 0.0)
-	figure.add_child(halo)
-	hero_sprite = _hero()
-	if not still:
-		sparks = Motes.burst(28, 0.8, 180.0, Vector2(26, 52), Vector2(0, 24))
-		sparks.emission_sphere_radius = 4.0
-		sparks.damping_min = 30.0
-		sparks.damping_max = 60.0
-		sparks.local_coords = true
-		var ramp := Gradient.new()
-		ramp.set_color(0, Color.WHITE)
-		ramp.set_color(1, Color(light, 0.0))
-		ramp.add_point(0.3, Color(light, 1.0))
-		sparks.color_ramp = ramp
-		sparks.material = Lights.glow()
-		sparks.position = Vector2(0, -8)
-		figure.add_child(sparks)
+## A press on a way chooses it; on the one chosen, it does what E does.
+func _on_way(event: InputEvent, index: int) -> void:
+	var click := event as InputEventMouseButton
+	if click == null or not click.pressed or click.button_index != MOUSE_BUTTON_LEFT:
+		return
+	get_viewport().set_input_as_handled()
+	if index == selected:
+		_take()
+	else:
+		_pick(index)
 
 
-## The hero as the world draws them (plain clothes and gear), facing down;
-## held on one frame with Reduce motion.
-func _hero() -> AnimatedSprite2D:
-	var art := GameState.upkeep.hero_art()
-	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = PunyArt.frames(art)
-	sprite.self_modulate = art["tint"]
-	sprite.position = Vector2(0, PunyArt.lift(art) - 3)
-	# For the flare's white (Juice.flash).
-	sprite.material = Juice.fighter_material()
-	# No night reaches this layer: the moon's rim, which needs no light, would
-	# edge the hero in slate under the class's warm shaft (PIX-545).
-	sprite.material.set_shader_parameter("relief_rimmed", false)
-	figure.add_child(sprite)
-	sprite.animation = PunyArt.pick(sprite.sprite_frames, "idle", "down")
-	if not still:
-		sprite.play()
-	return sprite
+## Sparks of the class's light, whole pixels of the art: some rising behind
+## the hero while the light plays, and the burst of the flare.
+func _sparks() -> void:
+	motes = CPUParticles2D.new()
+	motes.amount = 26
+	motes.lifetime = 1.6
+	motes.emitting = false
+	motes.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	motes.emission_rect_extents = Vector2(230, 20)
+	motes.position = Vector2(HEART.x, 140) * Book.PX
+	motes.direction = Vector2.UP
+	motes.spread = 14.0
+	motes.initial_velocity_min = 60.0
+	motes.initial_velocity_max = 190.0
+	motes.gravity = Vector2.ZERO
+	motes.scale_amount_min = Book.PX
+	motes.scale_amount_max = Book.PX * 2
+	motes.color_ramp = Motes.fading(Color(light.darkened(0.15), 0.95))
+	book.add_child(motes)
+	sparks = Motes.burst(40, 0.8, 180.0, Vector2(280, 620), Vector2(0, 260))
+	sparks.emitting = false
+	sparks.position = HEART * Book.PX
+	sparks.scale_amount_min = Book.PX
+	sparks.scale_amount_max = Book.PX * 2
+	sparks.color_ramp = Motes.fading(light.darkened(0.1))
+	book.add_child(sparks)
 
 
-## A shaft of light falling on the hero: brightest in its middle columns and
-## nearest the ground, in steps, not a smooth ramp, so at the stage's size it
-## stands in the art's whole pixels.
-static func beam_texture() -> Texture2D:
-	if _beam == null:
-		var size := Vector2i(15, 64)
-		var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
-		var middle := size.x / 2
-		for y in size.y:
-			# Six steps from faint at the top to full at the feet.
-			var down := floorf(float(y) / size.y * 6.0) / 5.0
-			for x in size.x:
-				var across := absi(x - middle)
-				var band := 1.0 if across <= 1 else (0.6 if across <= 3 else (0.32 if across <= 5 else 0.14))
-				image.set_pixel(x, y, Color(1, 1, 1, band * lerpf(0.15, 1.0, down)))
-		_beam = ImageTexture.create_from_image(image)
-	return _beam
-
-
-## The halo behind the lifted hero: rings of light in steps, a Bayer
-## dither between them (the ground's own 2px blocks, PIX-264, at one pixel).
-static func halo_texture() -> Texture2D:
-	if _halo == null:
-		var size := 41
-		var image := Image.create(size, size, false, Image.FORMAT_RGBA8)
-		var middle := Vector2(size / 2.0, size / 2.0)
-		var bayer := [[0.0, 0.5], [0.75, 0.25]]
-		var rings := [[7.0, 0.8], [12.0, 0.5], [16.5, 0.28], [20.5, 0.12]]
-		for y in size:
-			for x in size:
-				var reach := (Vector2(x + 0.5, y + 0.5) - middle).length()
-				var alpha := 0.0
-				for ring: Array in rings:
-					# Within a pixel and a half of the ring's edge, alternate
-					# pixels take the next ring's light.
-					var edge: float = ring[0]
-					if reach < edge - 1.5 or (reach < edge and float(bayer[y % 2][x % 2]) < (edge - reach) / 1.5):
-						alpha = ring[1]
-						break
-				image.set_pixel(x, y, Color(1, 1, 1, alpha))
-		_halo = ImageTexture.create_from_image(image)
-	return _halo
-
-
-## The glow pass (PIX-222) on the moment's own layer: over the stage, under
-## the words, so the light blooms and the names stay crisp.
-func _bloom() -> void:
-	var copy := BackBufferCopy.new()
-	copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
-	add_child(copy)
-	var glow := ColorRect.new()
-	glow.position = -offset
-	glow.size = Touch.view_size(self)
-	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var material := ShaderMaterial.new()
-	material.shader = preload("res://shaders/bloom.gdshader")
-	material.set_shader_parameter("strength", BLOOM)
-	glow.material = material
-	add_child(glow)
-
+# ---- the moment -----------------------------------------------------------------------
 
 ## The moment's timeline: each beat on its time.
 func _play() -> void:
@@ -433,29 +485,21 @@ func _beat(beat: String) -> void:
 		"unlocks":
 			_unlocks()
 		"settled":
-			_settle()
+			if motes != null:
+				motes.emitting = false
 			# Without a fork to choose at, the moment passes.
 			if choices.is_empty():
 				_pass_after(HOLD_AFTER)
 
 
-## The world falls dark and the bars close in; the hero on their pool, and
-## the rays, come up out of the dark (the world's own hero goes under it).
+## The world falls dark; the HUD steps aside (PIX-346) once it has.
 func _hush() -> void:
-	# The moment has the whole canvas: behind the bars the HUD steps aside
-	# (PIX-346), once they stand.
 	if still:
 		_put_hud_aside()
 		return
-	var dark := create_tween().set_parallel()
-	dark.tween_property(shade, "color:a", _hush_alpha(), 0.35)
-	dark.tween_property(stage, "modulate:a", 1.0, 0.35)
-	dark.tween_property(rays, "modulate:a", 1.0, 0.6)
-	var slide := create_tween().set_parallel()
-	for bar in _bars:
-		slide.tween_property(bar, "size:y", BAR, 0.5)
-	slide.tween_property(_bars[1], "position:y", 720 - BAR, 0.5)
-	slide.chain().tween_callback(_put_hud_aside)
+	var dark := create_tween()
+	dark.tween_property(shade, "color:a", _hush_alpha(), 0.3)
+	dark.tween_callback(_put_hud_aside)
 
 
 ## The world's dark behind the moment, as dark on the desktop app's linear
@@ -464,79 +508,102 @@ static func _hush_alpha() -> float:
 	return DesktopLook.veil(HUSH, DesktopLook.linear)
 
 
-## The shaft of light falls, the halo opens, motes rise and the hero is
-## lifted off the ground.
+## The page comes up in the light, the sun opens ring by ring and the hero
+## pops up out of the fold.
 func _lift() -> void:
 	if still:
 		return
-	var rise := create_tween().set_parallel()
-	rise.tween_property(beam, "modulate:a", BEAM_ALPHA, 0.5)
-	rise.tween_property(halo, "modulate:a", HALO_ALPHA, 0.7)
-	halo.scale = Vector2.ONE * 0.5
-	rise.tween_property(halo, "scale", Vector2.ONE, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	rise.tween_property(figure, "position:y", 3.0 - LIFT_PX, LIFT_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	book.visible = true
+	book.modulate.a = 0.0
+	create_tween().tween_property(book, "modulate:a", 1.0, LIGHT_S)
+	var opens := create_tween()
+	for size in 3:
+		opens.tween_callback(_sun.bind(size))
+		opens.tween_interval(SUN_S)
+	figure.position.y = POP_FROM * Book.PX
+	figure.create_tween().tween_property(figure, "position:y", 0.0, POP_S).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	motes.emitting = true
 
 
-## The light peaks: the hero flashes white in it and comes back out of the
-## white, sparks fly, the halo swells and the pool takes the class's light.
-## With Reduce motion the light only brightens.
+func _sun(size: int) -> void:
+	for at in 3:
+		suns[at].visible = at == size
+
+
+## Sparks and post fly out from the hero to where they hang.
 func _flare() -> void:
 	Sound.play("ascend_flare")
-	var lit := Color(light, POOL_LIT)
+	_sun(2)
+	post.visible = true
 	if still:
-		var brighten := create_tween().set_parallel()
-		brighten.tween_property(pool, "modulate", lit, FADE_SECONDS)
-		brighten.tween_property(beam, "modulate:a", BEAM_ALPHA, FADE_SECONDS)
-		brighten.tween_property(halo, "modulate:a", HALO_ALPHA, FADE_SECONDS)
 		return
-	pool.create_tween().tween_property(pool, "modulate", lit, FLARE_SECONDS)
-	Juice.flash(hero_sprite, FLARE_SECONDS)
 	sparks.restart()
-	var swell := halo.create_tween()
-	swell.tween_property(halo, "scale", Vector2.ONE * 1.35, 0.18).set_ease(Tween.EASE_OUT)
-	swell.tween_property(halo, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_SINE)
+	for flying: Control in post.get_children().slice(1):
+		var to := flying.position
+		flying.position = HEART * Book.PX - flying.size / 2.0
+		flying.create_tween().tween_property(flying, "position", to, FLY_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
-## The new rank's name, popping in (appearing, with Reduce motion).
+## The ribbon unrolls through its widths, then its word; the stamp falls on
+## the page, leaves the rank's mark, and its squirrel flicks its tail.
 func _named() -> void:
-	name_card.visible = true
+	var mark: Dictionary = _art.marks["ribbon"]
+	var most: float = mark["halves"][-1] - 12.0
+	var px: int = mark["size"]
+	while px > 20 and Book.wide(title, px, true) / Book.PX / 2.0 > most:
+		px -= 2
+	var needs := Book.wide(title, px, true) / Book.PX / 2.0 + 12.0
+	var widths: Array = mark["halves"].filter(func(half: float) -> bool: return half < needs or half == mark["halves"][0])
+	widths.append(mark["halves"].slice(1).filter(func(half: float) -> bool: return half >= needs)[0])
+	ribbon.visible = true
+	tag.visible = true
+	stamp.visible = true
+	var last := func(half: float) -> void:
+		Layout.clear(ribbon)
+		_art.stamp(ribbon, "rankup/ribbon_%d" % int(half), mark["at"])
+		if half == widths[-1]:
+			BookSheet.say(ribbon, title, Vector2(213, mark["middle"]), px, CREAM, true, "center")
 	if still:
+		last.call(widths[-1])
 		return
-	name_card.modulate.a = 0.0
-	var title_label := name_card.get_child(1) as Label
-	title_label.pivot_offset = Vector2(640, 18)
-	title_label.scale = Vector2.ONE * 1.6
-	var pop := create_tween().set_parallel()
-	pop.tween_property(name_card, "modulate:a", 1.0, 0.2)
-	pop.tween_property(title_label, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	last.call(widths[0])
+	var unrolls := ribbon.create_tween()
+	for half: float in widths.slice(1):
+		unrolls.tween_interval(UNROLL_S)
+		unrolls.tween_callback(last.bind(half))
+	var hand := stamp.get_node_or_null("hand") as TextureRect
+	if hand == null:
+		return
+	var struck: Array = [stamp.get_node("mark"), stamp.get_node("prints")]
+	for print_: Control in struck:
+		print_.visible = false
+	var rests := hand.position
+	hand.position += Vector2(-60, -FALL_FROM * Book.PX)
+	var falls := hand.create_tween()
+	falls.tween_property(hand, "position", rests + Vector2(-60, 0), FALL_S).set_ease(Tween.EASE_IN)
+	falls.tween_callback(func() -> void:
+		for print_: Control in struck:
+			print_.visible = true
+		hand.texture = _art.picture(_hand(), 1))
+	falls.tween_property(hand, "position", rests, FALL_S)
+	falls.tween_callback(func() -> void: hand.texture = _art.picture(_hand(), 0))
 
 
-## What it brings, a line after another; then the fork's cards.
+## What it brings, one after another; then the fork's ways.
 func _unlocks() -> void:
-	unlocks.visible = true
-	if not still:
-		for index in unlocks.get_child_count():
-			var line := unlocks.get_child(index) as Control
-			line.modulate.a = 0.0
-			create_tween().tween_property(line, "modulate:a", 1.0, 0.25).set_delay(index * 0.15)
+	gains.visible = true
+	ways.visible = true
 	_offered = true
 	_offer()
-
-
-## Down to the ground, landing on the feet, and the light softens (with
-## Reduce motion it only softens).
-func _settle() -> void:
-	var soften := create_tween().set_parallel()
-	soften.tween_property(beam, "modulate:a", BEAM_SETTLED, 0.8)
-	soften.tween_property(halo, "modulate:a", HALO_SETTLED, 0.8)
 	if still:
 		return
-	motes.emitting = false
-	var down := create_tween()
-	down.tween_property(figure, "position:y", 3.0, LAND_SECONDS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	down.tween_callback(func() -> void: figure.scale = Juice.LAND)
-	down.tween_property(figure, "scale", Vector2.ONE, Juice.SPRING_SECONDS * 2.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	for index in gains.get_child_count():
+		var gain := gains.get_child(index) as Control
+		gain.modulate.a = 0.0
+		gain.create_tween().tween_property(gain, "modulate:a", 1.0, GAIN_S).set_delay(index * GAIN_S)
+	for way: Control in ways.get_children():
+		way.position.x = SLIDE_FROM * Book.PX * (1.0 if way.name == "left" else -1.0)
+		way.create_tween().tween_property(way, "position:x", 0.0, SLIDE_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
 ## Stops the moment at `beat` when it comes, its own motion playing on (the
@@ -545,61 +612,42 @@ func hold_at(beat: String) -> void:
 	_hold_beat = beat
 
 
-## Holds the scene where it stands: tweens, motes and sprites stop.
+## Holds the scene where it stands: tweens and sparks stop.
 func hold_still() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
 
 
-## The rotating rays, unless motion is reduced.
 func _process(delta: float) -> void:
 	stood += delta
-	if not still:
-		rays.rotation += delta * 0.25
 
 
-## The fork's cards, once the moment has reached them.
+## The fork's ways and the keys, once the moment has reached them.
 func _offer() -> void:
 	stood = 0.0
 	choices = Ranks.path_choices(GameState.hero)
 	selected = clampi(selected, 0, maxi(0, choices.size() - 1))
 	if not _offered:
 		return
-	Layout.clear(cards)
-	if note != null:
-		note.queue_free()
-		note = null
-	if choices.is_empty():
-		return
-	for index in choices.size():
-		cards.add_child(_card(choices[index], index == selected))
-	# The fork's keys on caps, the player's own, as every screen's (PIX-388).
-	note = UiStyle.footer(Text.t("The path forks      {key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  choose later, in Skills"), Vector2(0, 720 - BAR / 2 - 16), true)
-	add_child(note)
+	_fork()
+	_name_keys()
 
 
-## A walk on offer (PIX-388): both on the page, the chosen one standing a
-## little higher and lit, its name in rubric, the other dimmed, so which is
-## chosen reads at a glance (a rubric rim on a plain card beside the kit's
-## window read the other way round).
-func _card(node: Dictionary, chosen: bool) -> Control:
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(330, 150)
-	panel.add_theme_stylebox_override("panel", UiStyle.window(14))
-	panel.modulate = Color.WHITE if chosen else Color(0.6, 0.56, 0.52)
-	var lift := MarginContainer.new()
-	lift.add_theme_constant_override("margin_top", 0 if chosen else LIFT)
-	lift.add_theme_constant_override("margin_bottom", LIFT if chosen else 0)
-	lift.add_child(panel)
-	var lines := VBoxContainer.new()
-	lines.add_theme_constant_override("separation", 6)
-	panel.add_child(lines)
-	lines.add_child(UiStyle.label(node["name"], 20, UiStyle.LAMP if chosen else UiStyle.INK))
-	var blurb := UiStyle.label(node["blurb"], 14, UiStyle.INK)
-	blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	blurb.custom_minimum_size = Vector2(300, 0)
-	lines.add_child(blurb)
-	lines.add_child(UiStyle.label(Text.t("Signature: %s") % node["signature"]["name"], 13, UiStyle.FADED))
-	return lift
+## The keys that act now, on the lit desk: BookPage's `say_keys` lays the bare
+## planks of its own.
+func _name_keys() -> void:
+	match choices.size():
+		0:
+			footer = UiStyle.refooted(self, footer, "{key:interact}  onward")
+		1:
+			# The third step has one way on: nothing to choose.
+			footer = UiStyle.refooted(self, footer, "{key:interact}  walk this path      Esc  later, in Skills")
+		_:
+			footer = UiStyle.refooted(self, footer, "{key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  later, in Skills")
+
+
+func _hands_changed() -> void:
+	if _offered:
+		_name_keys()
 
 
 func _command(event: InputEvent) -> Callable:
@@ -607,7 +655,7 @@ func _command(event: InputEvent) -> Callable:
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu"):
 		command = _close
 	elif not _offered:
-		# Before the cards: E skips the show to them.
+		# Before the ways: E skips the show to them.
 		if event.is_action_pressed("interact"):
 			command = skip
 	elif choices.is_empty():
@@ -635,7 +683,7 @@ func _pick(index: int) -> void:
 	_offer()
 
 
-## E on a card: the walk it stands on, once it has stood a BREATH.
+## E on a way: the walk it stands on, once it has stood a BREATH.
 func _take() -> void:
 	if stood >= BREATH:
 		_walk()

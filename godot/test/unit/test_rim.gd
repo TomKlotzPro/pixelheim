@@ -110,12 +110,6 @@ func test_a_rising_stair_is_never_rimmed() -> void:
 	assert_string_contains(FileAccess.get_file_as_string("res://shaders/fighter.gdshader"), "rim_open = relief_rimmed && !past ? RIM_OPEN(0) : vec4(0.0);")
 
 
-## The rank-up's hero stands on a layer no night dims, in its class's light:
-## the moon's rim needs no lamp and would edge them there (PIX-545).
-func test_the_rank_ups_hero_is_never_rimmed() -> void:
-	assert_string_contains(FileAccess.get_file_as_string("res://scripts/rankup_screen.gd"), "sprite.material.set_shader_parameter(\"relief_rimmed\", false)")
-
-
 ## The villagers share one material of the fighters' shader (never flashed
 ## nor dissolved, so they still draw together); the hero and each foe keep
 ## their own.

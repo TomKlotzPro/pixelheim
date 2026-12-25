@@ -37,7 +37,8 @@ static func is_main_line(quest: Dictionary) -> bool:
 ## (the longer word: the elder's hint, what the giver asked, the lair),
 ## pay (what a quest pays, Quests.pay; "" for the story's chapter and a
 ## bounty: PIX-446), letter (one of Maren's, in the satchel), follows
-## (whether E can follow it)}. The main story is its chapter, then the
+## (whether E can follow it), who and from (whose errand it is: their id,
+## and their name and place)}. The main story is its chapter, then the
 ## courier's satchel (PIX-253 step 2: Maren's letters still to deliver),
 ## then the other quests that carry it. A thread whose place lies past a
 ## gate still shut leads to what opens it (PIX-254, Gates.detour;
@@ -84,6 +85,7 @@ static func rows(progression: ProgressionState, settlement: SettlementState, ite
 		var row := _own(_row(group, quest["id"], quest["name"], past_gates.call(own), _asked(quest, progression, settlement, ready)), own)
 		row["ready"] = ready
 		row["pay"] = Quests.pay(quest)
+		_from(row, quest, settlement)
 		by_group[group].append(row)
 	for notice: Dictionary in Hunts.notices(Bearing.board_floors(progression, settlement), progression.hunted):
 		if notice["id"] in progression.hunted:
@@ -141,7 +143,24 @@ static func _row(group: String, id: String, title: String, lead: Dictionary, det
 	return {
 		"group": group, "id": id, "title": title, "line": Bearing.line(bare), "progress": String(lead["progress"]),
 		"ready": false, "bounty": 0, "pay": "", "lead": lead, "detail": detail, "letter": false, "follows": true,
+		"who": String(lead.get("who", "")), "from": "",
 	}
+
+
+## Whose errand a row is (or who gets what it carries), for the face on its
+## card, and that person as `_asked` names them.
+static func _from(row: Dictionary, quest: Dictionary, settlement: SettlementState) -> void:
+	row["who"] = _whose(quest)
+	row["from"] = _named(_whose(quest), settlement)
+
+
+static func _whose(quest: Dictionary) -> String:
+	return quest["objective"]["to"] if quest["objective"]["kind"] == "deliverTo" else quest["giver"]
+
+
+static func _named(who: String, settlement: SettlementState) -> String:
+	var npc: Dictionary = Npcs.by_id(who, settlement.settlers)
+	return "%s, %s" % [npc.get("name", ""), Catalog.place_name(npc.get("mapId", ""))]
 
 
 ## A thread's row whose lead was sent round a shut gate (Gates.detour) keeps
@@ -173,6 +192,7 @@ static func _letter(quest: Dictionary, progression: ProgressionState, settlement
 	# region's name had it after a dash, and lost their full stop).
 	row["line"] = String(own["step"])
 	row["pay"] = Quests.pay(quest)
+	_from(row, quest, settlement)
 	return row
 
 
@@ -181,9 +201,7 @@ static func _letter(quest: Dictionary, progression: ProgressionState, settlement
 ## said where the oak was); for a letter, who it goes to (PIX-253).
 static func _asked(quest: Dictionary, progression: ProgressionState, settlement: SettlementState, ready := false) -> String:
 	var objective: Dictionary = quest["objective"]
-	var who: String = objective["to"] if objective["kind"] == "deliverTo" else quest["giver"]
-	var npc: Dictionary = Npcs.by_id(who, settlement.settlers)
-	var asked := "%s (%s, %s)" % [quest["brief"], npc.get("name", ""), Catalog.place_name(npc.get("mapId", ""))]
+	var asked := "%s (%s)" % [quest["brief"], _named(_whose(quest), settlement)]
 	if objective["kind"] == "deliverTo" or ready:
 		return asked
 	var where := Quests.where(quest, Town.done_projects(settlement))

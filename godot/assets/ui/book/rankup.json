@@ -1,0 +1,167 @@
+{
+ "scale": 3,
+ "page": [427, 240],
+ "places": {
+  "rankup/light.png": [0, 0],
+  "rankup/sun_1.png": [176, 29],
+  "rankup/sun_2.png": [153, 5],
+  "rankup/sun_3.png": [140, 0],
+  "rankup/mark_2.png": [295, 24],
+  "rankup/mark_3.png": [295, 24],
+  "rankup/mark_4.png": [295, 24],
+  "rankup/mark_5.png": [295, 24],
+  "rankup/sparks.png": [32, 11]
+ },
+ "stamps": {
+  "shared/slip.png": [0, 0],
+  "rankup/way_left_52.png": [1, 1],
+  "rankup/way_left_52_lit.png": [4, 4],
+  "rankup/way_left_60.png": [1, 1],
+  "rankup/way_left_60_lit.png": [4, 4],
+  "rankup/way_left_88.png": [1, 1],
+  "rankup/way_left_88_lit.png": [4, 4],
+  "rankup/way_right_52.png": [1, 1],
+  "rankup/way_right_52_lit.png": [4, 4],
+  "rankup/way_right_60.png": [1, 1],
+  "rankup/way_right_60_lit.png": [4, 4],
+  "rankup/way_right_88.png": [1, 1],
+  "rankup/way_right_88_lit.png": [4, 4],
+  "rankup/flag.png": [-1, 0],
+  "rankup/flag_pale.png": [-1, 0],
+  "rankup/ribbon_54.png": [80, 4],
+  "rankup/ribbon_66.png": [92, 4],
+  "rankup/ribbon_84.png": [110, 4],
+  "rankup/ribbon_102.png": [128, 4],
+  "rankup/ribbon_122.png": [148, 4],
+  "rankup/tag.png": [1, 1],
+  "rankup/hand_stamp.png": [21, 45],
+  "rankup/hand_stamp_last.png": [21, 47],
+  "rankup/prints.png": [0, 0],
+  "rankup/post_flying.png": [6, 6],
+  "rankup/leaf_flying.png": [5, 7],
+  "rankup/heart.png": [5, 5],
+  "rankup/bolt.png": [5, 5],
+  "rankup/star.png": [8, 8]
+ },
+ "strips": {
+  "rankup/hand_stamp.png": [48, 53, 2],
+  "rankup/hand_stamp_last.png": [48, 55, 2],
+  "rankup/post_flying.png": [15, 16, 4],
+  "rankup/leaf_flying.png": [13, 17, 4],
+  "rankup/sparks.png": [351, 166, 2]
+ },
+ "slices": {
+  "shared/slip.png": [6, 6, 8, 8],
+  "rankup/tag.png": [7, 0, 9, 0]
+ },
+ "marks": {
+  "hero": {
+   "doll_offset": [101, -2],
+   "rim": {
+    "card": "fffaea",
+    "grow": 5,
+    "shrink": 3,
+    "fill_holes": true,
+    "shade": "dcc391",
+    "line": "6a4a22",
+    "shadows": [
+     [
+      "c8a160",
+      [5, 4]
+     ],
+     [
+      "a87c40",
+      [2, 2]
+     ]
+    ]
+   }
+  },
+  "ribbon": {
+   "at": [213, 150],
+   "halves": [54, 66, 84, 102, 122],
+   "middle": 159,
+   "size": 46,
+   "smallest": 34
+  },
+  "tag": {
+   "box": [213, 176, 0, 13],
+   "middle": 183,
+   "pad": 6
+  },
+  "order": {
+   "box": [20, 13, 102, 34],
+   "words": [26, 19, 94, 24],
+   "line": 7.2,
+   "pin": [71, 13]
+  },
+  "stamp": [377, 77],
+  "prints": [309, 79],
+  "ways": {
+   "left": {
+    "dim": [19, 98],
+    "lit": [19, 93]
+   },
+   "right": {
+    "dim": [268, 98],
+    "lit": [268, 93]
+   },
+   "heights": [52, 60, 88],
+   "touch": {
+    "left": [19, 93, 104, 60],
+    "right": [303, 93, 106, 60]
+   },
+   "flag": {
+    "left": [31, 3],
+    "right": [302, 3]
+   },
+   "name": {
+    "left": [45, 4, 90, 12],
+    "right": [316, 4, 79, 12]
+   },
+   "words": {
+    "left": [32, 18, 103, 21],
+    "right": [303, 18, 97, 21]
+   },
+   "line": 6.8,
+   "sign_from_foot": 10
+  },
+  "gains": {
+   "middle": 200,
+   "left_ends": 199,
+   "right_starts": 227,
+   "icon": 7,
+   "word": 17,
+   "gap": 12,
+   "size": 20
+  },
+  "flying": {
+   "post": [
+    [146, 24, 0],
+    [128, 62, 1],
+    [62, 78, 2],
+    [286, 22, 1],
+    [404, 84, 0],
+    [100, 70, 3]
+   ],
+   "leaf": [
+    [136, 42, 0],
+    [292, 60, 1],
+    [24, 82, 2],
+    [276, 12, 3]
+   ]
+  },
+  "large": {
+   "scale": 1.35,
+   "way_words": [18, 17, 16],
+   "ways_up": 12,
+   "with_ways": {
+    "mark_up": 10,
+    "hand_stamp": null,
+    "prints": null,
+    "flying_above": 60
+   },
+   "gains_size": 24,
+   "order": null
+  }
+ }
+}

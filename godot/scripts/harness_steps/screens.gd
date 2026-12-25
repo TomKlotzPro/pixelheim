@@ -20,6 +20,9 @@ var report: HarnessReport
 func step_rankup() -> void:
 	# Enough XP to cross into the next rank: the ascension plays.
 	var hero := GameState.hero
+	# With `--path` the steps already walked are, so no fork holds the moment.
+	if flags.has("--path"):
+		hero.path = Array(flags.list("--path"))
 	hero.level = (HeroRules.rank_index(hero.level) + 1) * 5 - 1
 	hero.xp_to_next = HeroState.xp_to_next_for(hero.level)
 	hero.xp = hero.xp_to_next

@@ -525,6 +525,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/bank_screen.gd` — Mirelle's bank (Bank.tsx), open once she has settled in town
 - `scripts/book.gd` — The courier's field book, which the hero's own screens are pages of (BookPage)
 - `scripts/book_page.gd` — A screen that is a page of the courier's field book (Book): the desk, the open book on it, the page's title in ink and its keys along the desk.
+- `scripts/book_sheet.gd` — The layers of the book's pages drawn after its first ones (Book)
 - `scripts/boss_bar.gd` — The boss bar (PIX-210): across the top of the screen while a boss - or a named monster - hunts the hero.
 - `scripts/boss_brain.gd` — A boss that fights back (PIX-150): between bites, Fafnyr casts his own attacks, each told first by a red mark on the ground so a hero who reads it can step out
 - `scripts/boss_entrance.gd` — A named foe's entrance, the first time a hero meets it
@@ -664,7 +665,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/interactables.gd` — Treasure chests, door signs and waypoints (assets/maps/interactables.json, edited by hand).
 - `scripts/inventory_screen.gd` — The pack, a page of the courier's book (GoodsPage)
 - `scripts/item_icons.gd` — Every item's icon, the ailment marks and the stats', all Shade's (PIX-138), as mapped in assets/puny/icons.json
-- `scripts/journal_screen.gd` — The journal (Journal.tsx; PIX-171, redone for PIX-239 after Tom's playtest: « le journal c'est pas clair »).
+- `scripts/journal_screen.gd` — The journal (PIX-239, after Tom's playtest: « le journal c'est pas clair »), five pages of the courier's book, a ribbon each
 - `scripts/juice.gd` — How a fight feels (PIX-226): a pure-white flash when a blow lands, a death that dissolves pixel by pixel into embers, a squash and stretch on the hero, and a slash's arc trailing every swing in the weapon's colour.
 - `scripts/kept_ground.gd` — A map's ground as its first visit this session worked it out (One Reach, PIX-269, step 4)
 - `scripts/keycap.gd` — A key the player can press, drawn as one (PIX-193)
@@ -715,7 +716,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/puny_terrain.gd` — Shade's Puny World overworld (assets/puny/world, CC0, PIX-130) drawn over the web game's maps.
 - `scripts/puny_town.gd` — The town's buildings from Shade's Puny World Medieval Age (PIX-133)
 - `scripts/rampart.gd` — Pixelheim's rampart and its gate (PIX-248, Tom: "double rempart ça fait bizarre à l'intérieur du village et l'entrée est pas claire ni la sortie").
-- `scripts/rankup_screen.gd` — The ascension (RankUpOverlay.tsx, useRankUp; PIX-244 made it a moment).
+- `scripts/rankup_screen.gd` — The rise in rank (RankUpOverlay.tsx, useRankUp; PIX-244 made it a moment: Tom asked for « une meilleure animation quand on passe d'une classe au-dessus »), a page of the courier's book that lights up
 - `scripts/reach_plane.gd` — The Reach as one plane (One Reach, PIX-269, step 3).
 - `scripts/rebuild_rise.gd` — A building rising on the town's tour (PIX-264).
 - `scripts/relief.gd` — Light relief's materials and the stone it carves (PIX-528, PIX-529)

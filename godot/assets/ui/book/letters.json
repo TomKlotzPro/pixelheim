@@ -1,0 +1,156 @@
+{
+ "scale": 3,
+ "page": [427, 240],
+ "places": {
+  "letters/letter_1.png": [27, 32],
+  "letters/letter_1_lit.png": [25, 30],
+  "letters/thread_1.png": [184, 32],
+  "letters/letter_2.png": [41, 58],
+  "letters/letter_2_lit.png": [39, 56],
+  "letters/thread_2.png": [198, 32],
+  "letters/letter_3.png": [22, 84],
+  "letters/letter_3_lit.png": [20, 82],
+  "letters/thread_3.png": [179, 32],
+  "letters/letter_4.png": [31, 111],
+  "letters/letter_4_lit.png": [29, 109],
+  "letters/thread_4.png": [188, 32],
+  "letters/letter_5.png": [25, 136],
+  "letters/letter_5_lit.png": [23, 134],
+  "letters/thread_5.png": [182, 32],
+  "letters/tin.png": [15, 162],
+  "letters/sealed.png": [245, 39]
+ },
+ "stamps": {
+  "shared/ribbon_tab.png": [1, 1],
+  "shared/ribbon_tab_open.png": [1, 1],
+  "shared/slip.png": [0, 0],
+  "shared/lit_row.png": [0, 7],
+  "shared/pen_ring.png": [2, 7],
+  "shared/heading_rule.png": [0, 0],
+  "shared/tick.png": [0, 4],
+  "shared/more_below.png": [2, 1],
+  "shared/more_above.png": [2, 1],
+  "shared/bow.png": [5, 4],
+  "shared/frame.png": [2, 2],
+  "shared/postage.png": [0, 0],
+  "letters/cancel_1.png": [24, -1],
+  "letters/cancel_2.png": [24, -1],
+  "letters/cancel_3.png": [24, -1],
+  "letters/cancel_4.png": [24, -1],
+  "letters/cancel_5.png": [24, -1],
+  "letters/wax.png": [7, 6],
+  "letters/sheet.png": [0, 0],
+  "letters/frame_lilac.png": [2, 2],
+  "letters/flourish.png": [28, -3]
+ },
+ "strips": {},
+ "slices": {
+  "shared/ribbon_tab.png": [10, 0, 12, 0],
+  "shared/ribbon_tab_open.png": [10, 0, 12, 0],
+  "shared/slip.png": [6, 6, 8, 8],
+  "shared/pen_ring.png": [27, 0, 27, 0],
+  "shared/heading_rule.png": [1, 0, 1, 0],
+  "letters/sheet.png": [8, 36, 8, 20]
+ },
+ "marks": {
+  "title": [19, 11, 40, 14],
+  "count": [80, 14, 126, 8],
+  "tabs": {
+   "right": 410,
+   "top": 4,
+   "gap": 2,
+   "pad": 5,
+   "size": 18,
+   "middle": 11,
+   "middle_open": 12,
+   "touch": 17
+  },
+  "letters": [
+   {
+    "touch": [28, 34, 158, 26],
+    "name": [37, 38, 96, 9],
+    "state": [37, 47, 96, 8],
+    "tick": [37, 51],
+    "postage": [164, 37],
+    "price": [173, 49],
+    "seal": [152, 46],
+    "pin": [184, 37]
+   },
+   {
+    "touch": [42, 60, 158, 26],
+    "name": [51, 64, 96, 9],
+    "state": [51, 73, 96, 8],
+    "tick": [51, 77],
+    "postage": [178, 63],
+    "price": [187, 75],
+    "seal": [166, 72],
+    "pin": [198, 63]
+   },
+   {
+    "touch": [23, 86, 158, 26],
+    "name": [32, 90, 96, 9],
+    "state": [32, 99, 96, 8],
+    "tick": [32, 103],
+    "postage": [159, 89],
+    "price": [168, 101],
+    "seal": [147, 98],
+    "pin": [179, 89]
+   },
+   {
+    "touch": [32, 112, 158, 26],
+    "name": [41, 116, 96, 9],
+    "state": [41, 125, 96, 8],
+    "tick": [41, 129],
+    "postage": [168, 115],
+    "price": [177, 127],
+    "seal": [156, 124],
+    "pin": [188, 115]
+   },
+   {
+    "touch": [26, 138, 158, 26],
+    "name": [35, 142, 96, 9],
+    "state": [35, 151, 96, 8],
+    "tick": [35, 155],
+    "postage": [162, 141],
+    "price": [171, 153],
+    "seal": [150, 150],
+    "pin": [182, 141]
+   }
+  ],
+  "pulls": 2,
+  "tin_plate": [84, 181, 52, 14],
+  "maren": [223, 27],
+  "sheet": [286, 25, 124, 70],
+  "sheet_words": [296, 30, 107, 40],
+  "line": 8,
+  "signature": [392, 6],
+  "sheet_foot": 14,
+  "answered": [222, 104, 186, 8],
+  "answer": [222, 113, 186, 94],
+  "answerer": [345, 145],
+  "answer_beside": 118,
+  "answer_line": 7,
+  "sealed": {
+   "heading": [222, 132, 186, 10],
+   "words": [222, 144, 186, 40],
+   "note": [222, 186, 186, 16]
+  },
+  "empty": {
+   "satchel": [96, 90],
+   "words": [30, 136, 164, 30]
+  },
+  "large": {
+   "scale": 1.35,
+   "name_only": true,
+   "pages": ["letter", "answer"],
+   "sheet": [286, 25, 124, 180],
+   "sheet_words": [294, 33, 110, 150],
+   "line": 10,
+   "answerer": [223, 27],
+   "answered": [296, 30, 112, 30],
+   "answer_beside": [296, 112],
+   "answer": [222, 95, 186, 114],
+   "answer_line": 9.2
+  }
+ }
+}

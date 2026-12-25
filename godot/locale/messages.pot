@@ -23393,6 +23393,22 @@ msgid "Buffs&Debuffs"
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "%d XP"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "%d gold"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "%d more"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "%d of %d stamped"
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "%s - %s"
 msgstr ""
 
@@ -23409,10 +23425,6 @@ msgid "A courier never reads the post."
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "A page per place, stamped the day its first piece of post arrives. Stamped: %d of %d."
-msgstr ""
-
-#: scripts/journal_screen.gd
 msgid "As it was handed over:"
 msgstr ""
 
@@ -23421,11 +23433,23 @@ msgid "Biggest catch, %s: %s, %d cm."
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "Biscuits"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Blackiron"
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "Bounty you follow"
 msgstr ""
 
 #: scripts/journal_screen.gd
 msgid "Brings home: %s"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "Captain Hale"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23573,15 +23597,11 @@ msgid "Still to do"
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "The Pixelheim Post"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "The courier's book"
-msgstr ""
-
-#: scripts/journal_screen.gd
 msgid "The courier's satchel"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "The mountain"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23609,7 +23629,15 @@ msgid "and %d more"
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "and what's done"
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "follow"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "follow it"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -24013,7 +24041,19 @@ msgid "warded"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "+1 bonus skill point"
+msgid "+%d max %s"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "+%d max health"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "+%d stat points"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "+%d stats"
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -24021,11 +24061,15 @@ msgid "+1 bonus skill point, to spend beyond the tree (Stats)"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "A new step on your path: choose it below"
+msgid "+1 skill"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "Ascension: rank %d of %d"
+msgid "+1 skill point"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "By order of the Pixelheim Post, for letters carried through goblins, weather and worse:"
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -24033,7 +24077,7 @@ msgid "Every skill mastered: the bonus point rests"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "Level %d: +%d stat points, +%d max HP, +%d max %s"
+msgid "Level %d, rank %d of %d"
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -24041,7 +24085,19 @@ msgid "Signature: %s"
 msgstr ""
 
 #: scripts/rankup_screen.gd
-msgid "The path forks      {key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  choose later, in Skills"
+msgid "Your path: %s"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "later, in Skills"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "onward"
+msgstr ""
+
+#: scripts/rankup_screen.gd
+msgid "walk this path"
 msgstr ""
 
 #: scripts/rankup_screen.gd
@@ -24800,10 +24856,6 @@ msgstr ""
 msgid "walk it now"
 msgstr ""
 
-#: scripts/skills_screen.gd
-msgid "walk this path"
-msgstr ""
-
 #: scripts/sound.gd
 msgid "Ambience"
 msgstr ""
@@ -24906,14 +24958,6 @@ msgstr ""
 
 #: scripts/state/catalog.gd
 msgid "+%d armour"
-msgstr ""
-
-#: scripts/state/choices.gd
-msgid "%d XP"
-msgstr ""
-
-#: scripts/state/choices.gd
-msgid "%d gold"
 msgstr ""
 
 #: scripts/state/choices.gd
