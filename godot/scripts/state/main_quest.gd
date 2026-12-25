@@ -187,6 +187,16 @@ static func title_of(number: int) -> String:
 	return String(chapters()[number - 1]["title"])
 
 
+## What its road asks, in the courier's own hand, under the title.
+static func line_of(number: int) -> String:
+	return String(chapters()[number - 1]["line"])
+
+
+## The place whose postmark its page is struck with.
+static func place_of(number: int) -> String:
+	return String(chapters()[number - 1]["place"])
+
+
 ## What comes next, said: "Next: ...", or "" once the story is done.
 static func objective(progression: ProgressionState, settlement: SettlementState) -> String:
 	var step := next_step(progression, settlement)

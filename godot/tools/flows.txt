@@ -469,9 +469,9 @@ journal-mid | --map town --level 8 --seen maren_tin --delivered letter_wenna,let
 # After the credits the Next line was blank: it names what's still open.
 next-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home,first_lamp --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax --lang en | nextsays=Slay Old Greymaw in its lair.*Ashenreach | quest story town
 fit-next-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home,first_lamp --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax large overflow --lang fr | nextsays=Abattre Vieille-Gueule-Grise.* overflow=0 | quest story town lang
-chapter | --map town chapter | open=chapter_screen chapter=1 rose=12 | story screen
+chapter | --map town chapter | open=chapter_screen chapter=1 rose=42 | story screen
 chapter-still | --map town chapter still | open=chapter_screen chapter=1 rose=0 | story screen
-chapter-two | --map saltmere --ready letter_wenna --talk-to saltmere_wenna --keys e,e,e chapter | open=chapter_screen chapter=2 rose=12 | story quest screen
+chapter-two | --map saltmere --ready letter_wenna --talk-to saltmere_wenna --keys e,e,e chapter | open=chapter_screen chapter=2 rose=42 | story quest screen
 storymap | --map town journal charted --keys s,s,s,s,s,e,esc,m,a | open=map_screen page=overworld story=[0-9]+,[0-9]+ tracked=slime_trouble | travel quest screen
 # The Pixelheim Post (PIX-320): once Maren's first letter reaches Saltmere
 # its box stands on the square past the bounty board, and E there takes the

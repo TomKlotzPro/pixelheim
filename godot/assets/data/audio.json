@@ -235,6 +235,7 @@
     "stood_down": {"family": "jingle", "takes": ["sfx/victory"]},
     "defeat": {"family": "jingle", "takes": ["sfx/defeat"]},
     "chapter": {"family": "jingle", "takes": ["sfx/learn"]},
+    "postmark": {"family": "ui", "takes": ["blip/stamp"]},
     "feat": {"family": "jingle", "takes": ["sfx/learn"]},
     "skill_learned": {"family": "jingle", "takes": ["sfx/learn"]},
     "path_chosen": {"family": "jingle", "takes": ["sfx/learn"]},

@@ -17725,6 +17725,10 @@ msgid "Bertil's stump. Someone has planted an acorn beside it, with a stick to m
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Best manners, even with the armour."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Big grey brutes, far corner of the Deepwood. I ran. My best basket didn't."
 msgstr ""
 
@@ -17789,11 +17793,19 @@ msgid "Bring Tam's ladle up from the wreck"
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Bring a bucket. Everybody else has."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Bring a settler home to Pixelheim"
 msgstr ""
 
 #: assets/data/progression.json
 msgid "Bring every settler home to Pixelheim."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Bring gloves. Everything here is still warm."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18246,6 +18258,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Flatten three slimes in the fields east of town"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Follow the rails. If the canary leaves, so do I."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18709,6 +18725,10 @@ msgid "Keep his secret"
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Keep the letter dry. Keep lunch from the gulls."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Kill me a wyvern and tell me how it went. In detail. Wings, fire, your face at the time."
 msgstr ""
 
@@ -18993,6 +19013,10 @@ msgid "No knife? Doesn't matter. The principle of the thing. Here - and a wedge 
 msgstr ""
 
 #: assets/data/progression.json
+msgid "No letter this time. Just a door to leave open."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Nobody spoke for a while."
 msgstr ""
 
@@ -19082,6 +19106,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "One health potion, brewed by your own hand: a forest herb, a marsh reed, my cauldron. Then we talk."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "One more round, after dark. Bring a match."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19789,6 +19817,10 @@ msgid "The goose is guarding me, actually. We have an arrangement."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "The heaviest of the five, and all of it uphill."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "The hounds crumble into cinders. Someone is calling from Upper Street."
 msgstr ""
 
@@ -20174,6 +20206,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Wear a whole armour set at once."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Wear every sock I own, and walk softly."
 msgstr ""
 
 #: assets/data/progression.json
@@ -25238,6 +25274,10 @@ msgstr ""
 
 #: scripts/state/skills.gd
 msgid "ATK %d"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Armor"
 msgstr ""
 
 #: scripts/state/skills.gd

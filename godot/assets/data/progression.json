@@ -1595,6 +1595,8 @@
     "chapters": [
       {
         "title": "Out of the Ashes",
+        "line": "Bring gloves. Everything here is still warm.",
+        "place": "town",
         "steps": [
           {
             "id": "tin",
@@ -1659,6 +1661,8 @@
       },
       {
         "title": "The Letter to Saltmere",
+        "line": "Keep the letter dry. Keep lunch from the gulls.",
+        "place": "saltmere",
         "steps": [
           {
             "id": "letter_wenna",
@@ -1684,6 +1688,8 @@
       },
       {
         "title": "The Letter to Blackiron",
+        "line": "Follow the rails. If the canary leaves, so do I.",
+        "place": "blackiron",
         "steps": [
           {
             "id": "letter_pell",
@@ -1729,6 +1735,8 @@
       },
       {
         "title": "The Letter to Greyhold",
+        "line": "Best manners, even with the armour.",
+        "place": "greyhold",
         "steps": [
           {
             "id": "letter_hale",
@@ -1762,6 +1770,8 @@
       },
       {
         "title": "The Letter to the Frostgate",
+        "line": "Wear every sock I own, and walk softly.",
+        "place": "frostgate",
         "steps": [
           {
             "id": "letter_aske",
@@ -1807,6 +1817,8 @@
       },
       {
         "title": "The Fifth Letter",
+        "line": "The heaviest of the five, and all of it uphill.",
+        "place": "morvax_forge",
         "about": "PIX-253 step 8: Maren tells it all at the shrine once the four keepsakes are home (story.json's maren_confession) and gives the courier her fifth letter and her promise, which opens the mountain's gate; the road climbs past it to Morvax's forge.",
         "steps": [
           {
@@ -1833,6 +1845,8 @@
       },
       {
         "title": "The Night of Bells",
+        "line": "Bring a bucket. Everybody else has.",
+        "place": "town",
         "about": "PIX-253 step 9: the dragon comes back to the square and the village holds (progression.json's `bells`, played by the world's Night). Its steps are the night's beats (`bells`): met while the night runs past them (ProgressionState.bells, saved with the night's progress: PIX-302 step 4) or once it's over (the collar's scene in the story ledger).",
         "steps": [
           {
@@ -1884,6 +1898,8 @@
       },
       {
         "title": "Coming Home",
+        "line": "No letter this time. Just a door to leave open.",
+        "place": "town",
         "about": "PIX-253 step 10: Morvax's choice and the endings (progression.json's `home`, rules in Homecoming). After the collar Morvax waits by the fountain with one question, and the courier's answer is the story's last word (`chosen`: an ending in the story ledger). \"Come home.\" plays the festival ending and he takes the bench by the fountain; \"Stay with them.\" plays the lanterns ending and he goes back up to the three, coming down on festival days.",
         "steps": [
           {
@@ -1899,6 +1915,8 @@
       },
       {
         "title": "The First Lamp",
+        "line": "One more round, after dark. Bring a match.",
+        "place": "town",
         "about": "After the credits: why go down the Kings' Vault (FirstLamp, features/first_lamp/). It `opens` with Morvax's answer: until then none of its steps counts as met, so a hero already down the Vault still owes him one. Fafnyr remembers the first lamp off Pixelheim's gate (story.json's `lamp`), the courier carries it home (`posted`: pieces of the Post delivered), and Aske hangs it back at night (story.json's scene `first_lamp`). What was already done down there counts, and nobody is sent back for it. A step's `at` is its cell on `mapId`.",
         "opens": {"kind": "chosen"},
         "steps": [

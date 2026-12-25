@@ -17725,6 +17725,10 @@ msgid "Bertil's stump. Someone has planted an acorn beside it, with a stick to m
 msgstr "La souche de Bertil. Quelqu'un a planté un gland à côté, avec un bâton pour marquer l'endroit. Sur le bâton, on a peint une toute petite porte."
 
 #: assets/data/progression.json
+msgid "Best manners, even with the armour."
+msgstr "De bonnes manières, même avec les armures."
+
+#: assets/data/progression.json
 msgid "Big grey brutes, far corner of the Deepwood. I ran. My best basket didn't."
 msgstr "De grosses brutes grises, tout au bout des Bois-Profonds. J'ai couru. Mon meilleur panier, non."
 
@@ -17789,12 +17793,20 @@ msgid "Bring Tam's ladle up from the wreck"
 msgstr "Remonter la louche de Tam de l'épave"
 
 #: assets/data/progression.json
+msgid "Bring a bucket. Everybody else has."
+msgstr "Prendre un seau. Tout le monde a déjà le sien."
+
+#: assets/data/progression.json
 msgid "Bring a settler home to Pixelheim"
 msgstr "Ramener un nouvel habitant à Pixelheim"
 
 #: assets/data/progression.json
 msgid "Bring every settler home to Pixelheim."
 msgstr "Ramener chaque nouvel habitant à Pixelheim."
+
+#: assets/data/progression.json
+msgid "Bring gloves. Everything here is still warm."
+msgstr "Prendre des gants. Ici, tout est encore chaud."
 
 #: assets/data/progression.json
 msgid "Bring the four keepsakes home to Maren"
@@ -18247,6 +18259,10 @@ msgstr "Cinq capes rouges, et la cour est de nouveau à nous. La porte est du c�
 #: assets/data/progression.json
 msgid "Flatten three slimes in the fields east of town"
 msgstr "Écraser trois gelées dans les champs à l'est de la ville"
+
+#: assets/data/progression.json
+msgid "Follow the rails. If the canary leaves, so do I."
+msgstr "Suivre les rails. Si le canari sort, moi aussi."
 
 #: assets/data/progression.json
 msgid "Footman"
@@ -18709,6 +18725,10 @@ msgid "Keep his secret"
 msgstr "Garder son secret"
 
 #: assets/data/progression.json
+msgid "Keep the letter dry. Keep lunch from the gulls."
+msgstr "La lettre au sec, le goûter loin des mouettes."
+
+#: assets/data/progression.json
 msgid "Kill me a wyvern and tell me how it went. In detail. Wings, fire, your face at the time."
 msgstr "Tuez-moi une wyverne et racontez-moi comment ça s'est passé. En détail. Les ailes, le feu, la tête que vous faisiez."
 
@@ -18993,6 +19013,10 @@ msgid "No knife? Doesn't matter. The principle of the thing. Here - and a wedge 
 msgstr "Pas de couteau ? Peu importe. C'est pour le principe. Tenez - et un bout du bon fromage, plus tard."
 
 #: assets/data/progression.json
+msgid "No letter this time. Just a door to leave open."
+msgstr "Pas de lettre. Juste une porte à laisser ouverte."
+
+#: assets/data/progression.json
 msgid "Nobody spoke for a while."
 msgstr "Personne n'a parlé pendant un moment."
 
@@ -19083,6 +19107,10 @@ msgstr "Sur le sable mouillé du dernier chenal de la Grotte marine, à marée b
 #: assets/data/progression.json
 msgid "One health potion, brewed by your own hand: a forest herb, a marsh reed, my cauldron. Then we talk."
 msgstr "Une potion de soin, préparée de vos propres mains : une herbe des bois, un roseau des marais, mon chaudron. Ensuite, on parlera."
+
+#: assets/data/progression.json
+msgid "One more round, after dark. Bring a match."
+msgstr "Encore une tournée, de nuit. Prévoir du feu."
 
 #: assets/data/progression.json
 msgid "One wheel. Uncut. I'll know if you nibbled."
@@ -19789,6 +19817,10 @@ msgid "The goose is guarding me, actually. We have an arrangement."
 msgstr "En fait, c'est l'oie qui me garde. On a un arrangement."
 
 #: assets/data/progression.json
+msgid "The heaviest of the five, and all of it uphill."
+msgstr "La plus lourde des cinq, et tout en montée."
+
+#: assets/data/progression.json
 msgid "The hounds crumble into cinders. Someone is calling from Upper Street."
 msgstr "Les chiens de cendre retombent en cendres. Quelqu'un appelle depuis la Grand-Rue."
 
@@ -20175,6 +20207,10 @@ msgstr "Mot de passe trouvé"
 #: assets/data/progression.json
 msgid "Wear a whole armour set at once."
 msgstr "Porter un ensemble d'armure complet."
+
+#: assets/data/progression.json
+msgid "Wear every sock I own, and walk softly."
+msgstr "Toutes mes chaussettes, et pas un bruit."
 
 #: assets/data/progression.json
 msgid "Wear the cap Sela gave you (press {key:inventory} to open your pack)"
@@ -25239,6 +25275,10 @@ msgstr "%s s"
 #: scripts/state/skills.gd
 msgid "ATK %d"
 msgstr "ATQ %d"
+
+#: scripts/state/skills.gd
+msgid "Armor"
+msgstr ""
 
 #: scripts/state/skills.gd
 msgid "Attack with bows, daggers and DEX skills (Aimed Shot, Backstab)."
