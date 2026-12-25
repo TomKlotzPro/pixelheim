@@ -51,6 +51,15 @@ func test_the_model_reads_every_line() -> void:
 	assert_gt(_objectives().size(), 20)
 
 
+## The English is British (armour, honour, a traveller's cloak); ids and keys
+## keep the spelling they were born with.
+func test_the_english_is_spelt_the_british_way() -> void:
+	var american := RegEx.create_from_string("(?i)\\b(armor|honor|colors?\\b|colored|favorite|rumor|neighbor|travel(er|ing|ed)\\b|defense|offense|jewelry|cozy|smolder|centered|\\w+ization)")
+	for line: String in FileAccess.get_file_as_string("res://locale/messages.pot").split("\n"):
+		if line.begins_with("msgid"):
+			assert_null(american.search(line), line)
+
+
 func test_no_line_names_a_key_the_player_may_have_moved() -> void:
 	var hard := RegEx.create_from_string(HARD_KEY)
 	for line in _guidance():

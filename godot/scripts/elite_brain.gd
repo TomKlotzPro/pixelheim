@@ -379,6 +379,22 @@ func _end_move(move: Dictionary) -> void:
 	_rest.tween_callback(_rise)
 
 
+## Lets go of whatever it was at and stands `seconds`, its kept guard up: the
+## Hollow King counting what is put back (features/kings_count).
+func stand_still(seconds: float) -> void:
+	interrupt()
+	enemy.drop_tell()
+	if enemy.state == EnemyState.ALERT:
+		enemy.enter(EnemyState.CHASE)
+	enemy.begin_cast()
+	telling = "counting"
+	if keeps_guard:
+		_set_guard(true)
+	_rest = enemy.create_tween()
+	_rest.tween_interval(seconds)
+	_rest.tween_callback(enemy.end_cast)
+
+
 ## Its blow landed: its next moves come sooner.
 func _press() -> void:
 	for slot in moves:

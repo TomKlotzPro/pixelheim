@@ -1,0 +1,3 @@
+# The First Lamp's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt).
+--firstlamp | <far|carried|home> | the last chapter's beats come in this run as in play (Fafnyr's words, the lamp found, the night at the gate); without it a run is never stopped by them. The lamp still in the hoard, in the satchel, or handed to Aske

@@ -150,8 +150,8 @@ msgid "CRAFT AT HOME: fit a workbench and a small cauldron to your house shelf f
 msgstr "CRAFT AT HOME: fit a workbench and a small cauldron to your house shelf for 800g - smithing and alchemy, both trades, in your own four walls. The ultimate homeowner perk"
 
 #: assets/data/changelog.json
-msgid "Character customization! Pick your hero's look at creation: four palette styles per class - skin tones and outfit colors, the retro way"
-msgstr "Character customization! Pick your hero's look at creation: four palette styles per class - skin tones and outfit colors, the retro way"
+msgid "Character customisation! Pick your hero's look at creation: four palette styles per class - skin tones and outfit colours, the retro way"
+msgstr "Character customisation! Pick your hero's look at creation: four palette styles per class - skin tones and outfit colours, the retro way"
 
 #: assets/data/changelog.json
 msgid "Chests are furniture: face one, press E, and it opens once per save - the corner finds hold gear a tier ahead of their region"
@@ -234,8 +234,8 @@ msgid "Every piece of furniture answers to E now: the hearth crackles, the count
 msgstr "Every piece of furniture answers to E now: the hearth crackles, the counter dreams of dinner - silence never reads as a bug again"
 
 #: assets/data/changelog.json
-msgid "Every place has its own music now: a warm folk tune in town, old minor wanderings in the Deepwood, drowned bells over the Mirefen, a cozy lull indoors, a pulse before the dungeon plunge - and bosses get their own menace"
-msgstr "Every place has its own music now: a warm folk tune in town, old minor wanderings in the Deepwood, drowned bells over the Mirefen, a cozy lull indoors, a pulse before the dungeon plunge - and bosses get their own menace"
+msgid "Every place has its own music now: a warm folk tune in town, old minor wanderings in the Deepwood, drowned bells over the Mirefen, a cosy lull indoors, a pulse before the dungeon plunge - and bosses get their own menace"
+msgstr "Every place has its own music now: a warm folk tune in town, old minor wanderings in the Deepwood, drowned bells over the Mirefen, a cosy lull indoors, a pulse before the dungeon plunge - and bosses get their own menace"
 
 #: assets/data/changelog.json
 msgid "Every spawn belongs to its terrain: ash beasts in the ash, bog things in the Mirefen - the beast you see is the beast you fight"
@@ -346,8 +346,8 @@ msgid "Iva the Healer sits in the Mirefen, three marsh reeds from home - settled
 msgstr "Iva the Healer sits in the Mirefen, three marsh reeds from home - settled by the shrine, her hands heal her patron for FREE, forever"
 
 #: assets/data/changelog.json
-msgid "Jewelry grants stats while worn: +STR charms, +INT pendants, +DEX rings - and a strength charm literally helps you carry more"
-msgstr "Jewelry grants stats while worn: +STR charms, +INT pendants, +DEX rings - and a strength charm literally helps you carry more"
+msgid "Jewellery grants stats while worn: +STR charms, +INT pendants, +DEX rings - and a strength charm literally helps you carry more"
+msgstr "Jewellery grants stats while worn: +STR charms, +INT pendants, +DEX rings - and a strength charm literally helps you carry more"
 
 #: assets/data/changelog.json
 msgid "KEYS THAT LOOK LIKE KEYS: every key the game shows you - in a screen's footer, under a conversation, in the menu - is drawn as a raised key with a lit edge and a lip, and it dips when you press it. Pairs sit side by side (W S), choices take a slash (I / Esc), and the arrow keys show their arrows"
@@ -482,8 +482,8 @@ msgid "PROPERTY THAT PAYS: a business you own now fills its till with rent every
 msgstr "PROPERTY THAT PAYS: a business you own now fills its till with rent every day - about a twenty-fifth of what its deed cost, a tenth more once Pixelheim is a village and a quarter more expanded - and its keeper hands you the till when you walk up to the counter. No more rent line after every kill"
 
 #: assets/data/changelog.json
-msgid "Paths claim the wardrobe: every path dyes your garb in its colors, deepening with each rank - a Warlord finally LOOKS like a Warlord"
-msgstr "Paths claim the wardrobe: every path dyes your garb in its colors, deepening with each rank - a Warlord finally LOOKS like a Warlord"
+msgid "Paths claim the wardrobe: every path dyes your garb in its colours, deepening with each rank - a Warlord finally LOOKS like a Warlord"
+msgstr "Paths claim the wardrobe: every path dyes your garb in its colours, deepening with each rank - a Warlord finally LOOKS like a Warlord"
 
 #: assets/data/changelog.json
 msgid "Paths, bridges and town stay safe - stray off the road at your own risk"
@@ -602,12 +602,12 @@ msgid "Shop signs are part of the building now - a proper facade with the placar
 msgstr "Shop signs are part of the building now - a proper facade with the placard hung high, no more floating planks"
 
 #: assets/data/changelog.json
-msgid "Specializations! At your first ascension, every class faces a choice of two paths - Juggernaut or Warlord, Pyromancer or Stormcaller, Plaguelord or Bonelord... fourteen identities across the roster"
-msgstr "Specializations! At your first ascension, every class faces a choice of two paths - Juggernaut or Warlord, Pyromancer or Stormcaller, Plaguelord or Bonelord... fourteen identities across the roster"
+msgid "Specialisations! At your first ascension, every class faces a choice of two paths - Juggernaut or Warlord, Pyromancer or Stormcaller, Plaguelord or Bonelord... fourteen identities across the roster"
+msgstr "Specialisations! At your first ascension, every class faces a choice of two paths - Juggernaut or Warlord, Pyromancer or Stormcaller, Plaguelord or Bonelord... fourteen identities across the roster"
 
 #: assets/data/changelog.json
-msgid "Still not a single audio file - every note is synthesized live, like the sprites"
-msgstr "Still not a single audio file - every note is synthesized live, like the sprites"
+msgid "Still not a single audio file - every note is synthesised live, like the sprites"
+msgstr "Still not a single audio file - every note is synthesised live, like the sprites"
 
 #: assets/data/changelog.json
 msgid "Swap the rusty sword for Dragonbane and WATCH the swap - appearance is derived live from what you wear"
@@ -654,8 +654,8 @@ msgid "THE DIORAMA IS THE GAME: voxel is the default renderer now - Pixelheim op
 msgstr "THE DIORAMA IS THE GAME: voxel is the default renderer now - Pixelheim opens in 3D. The classic WebGL canvas and DOM tiles stay one click away in Options"
 
 #: assets/data/changelog.json
-msgid "THE DIORAMA SHINES: filmic color grading and a soft viewer-side fill light - your hero and every facade step out of the murk while the sun keeps doing the sculpting"
-msgstr "THE DIORAMA SHINES: filmic color grading and a soft viewer-side fill light - your hero and every facade step out of the murk while the sun keeps doing the sculpting"
+msgid "THE DIORAMA SHINES: filmic colour grading and a soft viewer-side fill light - your hero and every facade step out of the murk while the sun keeps doing the sculpting"
+msgstr "THE DIORAMA SHINES: filmic colour grading and a soft viewer-side fill light - your hero and every facade step out of the murk while the sun keeps doing the sculpting"
 
 #: assets/data/changelog.json
 msgid "THE DOCK: your portrait, health and energy, six skill slots and your gold now sit in one wooden dock along the bottom, with experience as a gold line across its top - the rest of the screen is the world; its Menu lists every screen with its key and lights up when points are waiting"
@@ -766,8 +766,8 @@ msgid "THE SHAFTS: torchlit galleries of goblin diggers and spearmen, stone gole
 msgstr "THE SHAFTS: torchlit galleries of goblin diggers and spearmen, stone golems in the cart hall, ore veins in the dead ends - and the Seam Warden, an iron demon guarding the deep seam. It leaves the Black Ingot, the second of the five relics"
 
 #: assets/data/changelog.json
-msgid "THE SHELF OF HONOR (Cottage): display the Dragon Scale (+2 DEF), the Crown of the Deathless (+2 to every stat) or the Flawless Emerald (+10% shop sell price) - sell your trophies for gold, or shelve them for power"
-msgstr "THE SHELF OF HONOR (Cottage): display the Dragon Scale (+2 DEF), the Crown of the Deathless (+2 to every stat) or the Flawless Emerald (+10% shop sell price) - sell your trophies for gold, or shelve them for power"
+msgid "THE SHELF OF HONOUR (Cottage): display the Dragon Scale (+2 DEF), the Crown of the Deathless (+2 to every stat) or the Flawless Emerald (+10% shop sell price) - sell your trophies for gold, or shelve them for power"
+msgstr "THE SHELF OF HONOUR (Cottage): display the Dragon Scale (+2 DEF), the Crown of the Deathless (+2 to every stat) or the Flawless Emerald (+10% shop sell price) - sell your trophies for gold, or shelve them for power"
 
 #: assets/data/changelog.json
 msgid "THE SQUARE'S FOUNTAIN: a stone basin of clear water with a jet at its heart, where a plain old sprite used to stand - and the village well wears a little roof"
@@ -878,8 +878,8 @@ msgid "The three renderers now share one camera, one day/night clock and one int
 msgstr "The three renderers now share one camera, one day/night clock and one interaction-prompt rule - the classic renderer's prompt had quietly drifted; it agrees with the others again"
 
 #: assets/data/changelog.json
-msgid "The title screen is a living diorama: three mountain ridges deep, a smoldering summit, drifting fog, and the game's own monsters parading past - watch for the dragon"
-msgstr "The title screen is a living diorama: three mountain ridges deep, a smoldering summit, drifting fog, and the game's own monsters parading past - watch for the dragon"
+msgid "The title screen is a living diorama: three mountain ridges deep, a smouldering summit, drifting fog, and the game's own monsters parading past - watch for the dragon"
+msgstr "The title screen is a living diorama: three mountain ridges deep, a smouldering summit, drifting fog, and the game's own monsters parading past - watch for the dragon"
 
 #: assets/data/changelog.json
 msgid "The town signs its doors: GOODS, FORGE, BREWS, INN - no more hunting for the craft stations"
@@ -906,8 +906,8 @@ msgid "Thirty wearables got hand-fitted overlays cut to the hero's anatomy - eve
 msgstr "Thirty wearables got hand-fitted overlays cut to the hero's anatomy - every sword, axe, bow, staff, robe, helm and shield, tiered by palette"
 
 #: assets/data/changelog.json
-msgid "Three new classes! The RANGER (death at a distance, poison arrows, unmatched escapes), the PALADIN (armor outside, faith inside - hits, heals and never flinches), and the NECROMANCER (everything they touch keeps dying)"
-msgstr "Three new classes! The RANGER (death at a distance, poison arrows, unmatched escapes), the PALADIN (armor outside, faith inside - hits, heals and never flinches), and the NECROMANCER (everything they touch keeps dying)"
+msgid "Three new classes! The RANGER (death at a distance, poison arrows, unmatched escapes), the PALADIN (armour outside, faith inside - hits, heals and never flinches), and the NECROMANCER (everything they touch keeps dying)"
+msgstr "Three new classes! The RANGER (death at a distance, poison arrows, unmatched escapes), the PALADIN (armour outside, faith inside - hits, heals and never flinches), and the NECROMANCER (everything they touch keeps dying)"
 
 #: assets/data/changelog.json
 msgid "Turning down your old web hero takes you to the title to make a new one - no more playing a stand-in that's never saved"
@@ -1690,16 +1690,16 @@ msgid "The cave mouth is under the western headland, past the lagoon. Mind the s
 msgstr "The cave mouth is under the western headland, past the lagoon. Mind the steps - and come back."
 
 #: assets/data/progression.json
-msgid "The gate's been barred since the fire. Sit a moment, courier - I'll tell you why, and what opens it."
-msgstr "The gate's been barred since the fire. Sit a moment, courier - I'll tell you why, and what opens it."
+msgid "The gate's been barred for fifty years. Sit a moment, courier - I'll tell you why, and what opens it."
+msgstr "The gate's been barred for fifty years. Sit a moment, courier - I'll tell you why, and what opens it."
 
 #: assets/data/progression.json
 msgid "The last of the fires you can reach is out. The square is glowing - embers, blown off the roofs."
 msgstr "The last of the fires you can reach is out. The square is glowing - embers, blown off the roofs."
 
 #: assets/data/progression.json
-msgid "The mountain's gate has been barred since the fire. Maren knows why, and what opens it - ask her."
-msgstr "The mountain's gate has been barred since the fire. Maren knows why, and what opens it - ask her."
+msgid "The mountain's gate has been barred for fifty years. Maren knows why, and what opens it - ask her."
+msgstr "The mountain's gate has been barred for fifty years. Maren knows why, and what opens it - ask her."
 
 #: assets/data/progression.json
 msgid "The stores thank you. So does my nose. Here - you've earned it."
@@ -1788,6 +1788,10 @@ msgstr "%s: built - and Pixelheim is a %s now."
 #: scripts/state/skills.gd
 msgid "The power of your skills and heals - and for casters, the size of the mana pool."
 msgstr "The power of your skills and heals - and for casters, the size of the mana pool."
+
+#: scripts/state/spoils.gd
+msgid "The chest bares its teeth - a mimic!"
+msgstr "The chest bares its teeth - a mimic!"
 
 #: scripts/world_stage.gd
 msgid "Five lanterns on the square, one for each of the five who climbed. Tonight the %s remembers them - and %s."
