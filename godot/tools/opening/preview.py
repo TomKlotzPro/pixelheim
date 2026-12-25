@@ -1,6 +1,7 @@
 """`preview.py N SECOND OUT.png [scale=3] [grey] [canvas]`: picture N laid together as the game shows it at that second. `canvas`: all 480 x 270 of it."""
 import json, math, os, sys
-from PIL import Image
+from PIL import Image, ImageChops, ImageDraw
+from pack import RINGS
 HERE = os.path.dirname(os.path.abspath(__file__)); SCREEN = (427, 240); MID = (26.5, 15)
 
 def camera(keys, t):
@@ -41,7 +42,21 @@ def picture(n, t, canvas=False):
             if f is None: continue
             sh = Image.open(d + s['file']).convert('RGBA'); w = sh.width // s['frames']; ox, oy = off(s['depth']); x, y = along(s['path'], t) if 'path' in s else s['at']; lay(sh.crop((w * f, 0, w * f + w, sh.height)), round(x) + ox, round(y) + oy)
         if j.get('snow') and i == j['snow'].get('over', len(j['layers']) - 1): snow(im, j['snow'], t)
-    return im.convert('RGB')
+        if j.get('embers') and i == j['embers'].get('over', len(j['layers']) - 1): embers(im, j['embers'], t)
+    im = im.convert('RGB')
+    for x, y, r, c, *on in j['lights']:
+        if on and t < on[0]: continue
+        ring = Image.new('L', im.size); d, (ox, oy) = ImageDraw.Draw(ring), off(1)
+        for out, light in RINGS: d.ellipse([x + ox - r * out, y + oy - r * out, x + ox + r * out, y + oy + r * out], fill=light)
+        im = ImageChops.add(im, ImageChops.multiply(Image.new('RGB', im.size, rgb(c)), Image.merge('RGB', (ring,) * 3)))
+    return im
+def embers(im, s, t):
+    """A stand-in for the game's sparks: they rise."""
+    import random; r = random.Random(3); px = im.load()
+    for i in range(s.get('flakes', 60)):
+        z = r.random(); x, y = r.uniform(0, 460), r.uniform(0, 260); a = (x + s.get('wind', -14) * t * (.5 + z) + 4 * math.sin(t * (1 + z) + i)) % im.width; b = (y - s.get('rise', 26) * t * (.5 + z)) % im.height
+        for q in ((0, 0), (1, 0), (0, 1)) if z > .8 else ((0, 0),):
+            if int(a) + q[0] < im.width and int(b) + q[1] < im.height: px[int(a) + q[0], int(b) + q[1]] = tuple(int(c * (.6 + .4 * z)) for c in rgb(s.get('color', 'ffb850'))) + (255,)
 def snow(im, s, t):
     """A stand-in for the game's flakes."""
     import random; r = random.Random(7); px = im.load()

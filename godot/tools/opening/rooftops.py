@@ -354,4 +354,4 @@ def seven():
     add('cat', sheet([fury(i / 4) for i in range(4)]), 4, (227, 119), 4, fps=9)
     leave(7, list(zip(L, DEPTH)), {'camera': [[24, 4, 0], [23, 8, .95], [25, 9, 1.05], [21, 8, 1.15], [23, 9, 1.3], [23, 11, 2.2], [26, 12, 2.3], [20, 10, 2.42], [25, 12, 2.54], [22, 11, 2.7], [22, 14, 6.65]], 'sheets': S, 'lights': [[78, 112, 96, '#ff8a3c', 3.0]], 'embers': {'over': 4, 'flakes': 80, 'wind': -18, 'rise': 30, 'color': 'ffb850'}})
 if __name__ == '__main__':
-    for n in sys.argv[1:] or ('1', '7'): {'1': one, '7': seven}[n]()
+    for n in sys.argv[1:] or ('1', '7'): os.makedirs(os.path.join(HERE, n), exist_ok=True); {'1': one, '7': seven}[n]()
