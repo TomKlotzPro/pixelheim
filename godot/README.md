@@ -817,7 +817,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/touch_controls.gd` — On-screen controls for a phone (PIX-162)
 - `scripts/town_hall_screen.gd` — The village's projects (PIX-145), across the mayor's counter or at the board on the square
 - `scripts/trick_brain.gd` — A common foe's own trick as it plays (PIX-489), riding on the enemy (its parent) as an elite's brain does
-- `scripts/ui_style.gd` — The game's one look (PIX-138): pages of a village ledger.
+- `scripts/ui_style.gd` — The game's one look (PIX-138): the courier's papers, by the hand that drew the field book.
 - `scripts/wading.gd` — Wading through shallow water (PIX-548: the Mirefen's strips beside its boardwalks looked like water that should stop the hero, who walked through them dry)
 - `scripts/waypoints.gd` — Fast travel's choice on the map screen (PIX-241: "on a waypoint, show where it takes you")
 - `scripts/ways.gd` — The ways between maps (PIX-269: "it isn't clear where to walk to go on").
