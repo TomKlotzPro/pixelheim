@@ -505,6 +505,7 @@ fr.po, and no msgstr has a plain or no-break space where U+202F belongs.
 - `assets/fonts/` — Nunito (OFL) for every word read, the words floating over the world too, Pixeloid (OFL) for the keycaps, Press Start 2P (OFL) for the logo (`FONTS.txt`)
 - `assets/puny/` — art by Shade, CC0 (`LICENSE.txt`): characters (hero, villagers, bestiary) from [Puny Characters + PunyMonsters](https://merchant-shade.itch.io/16x16-puny-characters) and [Mini World Sprites](https://merchant-shade.itch.io/16x16-mini-world-sprites), the overworld from [Puny World](https://merchant-shade.itch.io/16x16-puny-world) and stone from [Puny Dungeon](https://merchant-shade.itch.io/16x16-puny-dungeon). `scripts/puny_art.gd` assigns who wears which sheet; `scripts/puny_terrain.gd` lays Puny World over the maps (wang corners on the dual grid, read from Shade's Tiled `.tsx`), raises ramparts and bridges, `scripts/skyline.gd` draws the village small in its block on the overworld, as the town stands (PIX-248), `scripts/rampart.gd` raises Pixelheim's own rampart, one wall in the Medieval Age's stone with its gatehouse where the road runs through (three wide between two towers, scorched until the Hamlet is built), in town and on the village far off alike, and `shaders/region_tint.gdshader` tones ash and mire
 - `assets/map/ink.png` — the map screen's stamps (mountains, trees, landmarks, marks), drawn by `tools/map_ink.py`
+- `assets/ui/book/` — the courier's book, the hero's pages: the open book, each class's tree, the climb, the medallions and marks, drawn by `tools/book_art.py`; `book.json` says where each lies
 - `assets/maps/*.json` — all world maps (grid one row per line, spawn, portals), and `interactables.json` (chests, signs, waypoints); edit them directly
 - `assets/data/catalog.json` — items, roles and skill data
 - `assets/data/npcs.json` — villagers and recruits with their lines
@@ -720,7 +721,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/shop_screen.gd` — A keeper's counter (talk to anyone in a shop): Buy, Sell, the Forge at the smithy, and Craft at the forge and the cauldron.
 - `scripts/shop_sign.gd` — The town's shop signs (PIX-134, PIX-553): a wooden board for each trade, painted with its icon, hanging from an iron bracket at the eave over the door.
 - `scripts/skill_fx.gd` — Each skill's own look and the weapons' (PIX-396), from Shade's Puny Skills strips as icons.json's skill_fx maps them
-- `scripts/skills_screen.gd` — The skill tree (SkillTree.tsx): once the hero has ranked, the Path Graph on top (six identities, walked edges lit, a pending step to claim), then the role's three branches of six tiers (PIX-190 added the last two, open at 11 and 14 since PIX-233), one line a node, the selected one in full below.
+- `scripts/skills_screen.gd` — The hero's skills, a page of the courier's book
 - `scripts/skyline.gd` — The village seen from outside (PIX-248).
 - `scripts/slicer.gd` — Work cut into slices a frame (One Reach, PIX-269, step 5)
 - `scripts/sound.gd` — The game's ears (PIX-128).

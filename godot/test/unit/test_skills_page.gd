@@ -122,6 +122,10 @@ func test_a_press_chooses_and_does_no_more() -> void:
 	assert_eq(page.selected, slam)
 	assert_does_not_have(GameState.hero.skill_nodes, page.cells[slam]["entry"]["id"])
 	assert_eq(page._grown[page._number(slam)], 0.0, "still in pencil")
+	var focus := []
+	PlayBridge.chosen(page, focus)
+	assert_eq(focus.size(), 1, "one thing chosen, for play.py")
+	assert_has(focus[0], page.cells[slam]["entry"]["name"], "the skill on the card")
 	page._grow_in(slam)
 	assert_eq(page._grown[page._number(slam)], 1.0, "painted at once with Reduce motion")
 

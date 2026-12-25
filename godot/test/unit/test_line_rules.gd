@@ -64,7 +64,7 @@ func test_a_percent_and_a_plural_follow_the_language() -> void:
 	Text.apply("fr")
 	assert_eq(Text.percent(70), "70" + narrow + "%")
 	assert_eq([Text.s(0), Text.s(1), Text.s(2)], ["", "", "s"], "0 point, 1 point, 2 points")
-	assert_eq(Text.t("%d skill point%s") % [0, Text.s(0)], "0 point de compétence")
+	assert_eq(Text.t("%d point%s") % [0, Text.s(0)], "0 point")
 
 
 ## PIX-474, PIX-479, PIX-484: one place for Sela's slimes, one name for her

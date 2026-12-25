@@ -50,6 +50,8 @@ var selected := Vector2i(0, 2)
 var names := {}
 ## What changes as the hero learns: the names, the medallions, the camps.
 var view: Control
+## Each skill's medallion on `view`, by its cell.
+var medallions := {}
 ## The pen's ring round the chosen one, and its thread to the card's pin:
 ## under the names and the medallions, then over the card.
 var ring: Control
@@ -122,6 +124,7 @@ func _open() -> void:
 	book.add_child(Book.piece("card"))
 	_draw_thread(true)
 	card = _layer("card")
+	card.set_meta("chosen", true)  # What play.py's `focus` reads.
 	details = UiStyle.label("", UiStyle.reading(13), UiStyle.INK)
 	reader = Layout.reader(details, 0)
 	reader.get_v_scroll_bar().changed.connect(_set_footer)
@@ -239,7 +242,7 @@ func _grow_in(cell: Vector2i) -> void:
 	tween.tween_property(acorn, "position:y", top, FALL_S * 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tween.tween_property(acorn, "position:y", lands.y, FALL_S * 0.55).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD).set_delay(FALL_S * 0.45)
 	tween.tween_callback(acorn.queue_free).set_delay(FALL_S)
-	var seat := view.get_node("seat %d %d" % [cell.x, cell.y]) as Control
+	var seat: Control = medallions[cell]
 	tween.tween_property(seat, "scale", Vector2.ONE * 1.22, 0.07).set_delay(FALL_S)
 	tween.tween_property(seat, "scale", Vector2.ONE, 0.2).set_delay(FALL_S + 0.07).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 
@@ -375,7 +378,8 @@ func _layout() -> void:
 			_write_name(cell, state_of(hero, cells[cell]["entry"]))
 	for cell: Vector2i in cells:
 		if cells[cell]["kind"] == "node":
-			view.add_child(_seat(cell, state_of(hero, cells[cell]["entry"])))
+			medallions[cell] = _seat(cell, state_of(hero, cells[cell]["entry"]))
+			view.add_child(medallions[cell])
 	_climb(hero)
 	_ring()
 	_describe()
@@ -444,7 +448,6 @@ func _seat(cell: Vector2i, state: String) -> Control:
 	var entry: Dictionary = cells[cell]["entry"]
 	var mark := _mark(cell)
 	var seat := Control.new()
-	seat.name = "seat %d %d" % [cell.x, cell.y]
 	seat.position = Book.at(mark)
 	seat.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var medallion: String = {"known": "medallion_%s_%d" % ["known" if entry["kind"] == "active" else "passive", cell.x], "ready": "medallion_ready_%d" % cell.x}.get(state, "medallion_" + state)
@@ -754,7 +757,7 @@ func _figures(entry: Dictionary, path: bool, room: float) -> HBoxContainer:
 		if changes.size() > 1:
 			row.add_theme_constant_override("separation", 6)
 		for change: Array in changes:
-			var said: Array[Control] = [Book.ink(change[0], px - 1, UiStyle.FADED), Book.ink(change[2], px, UiStyle.GAIN, true)]
+			var said: Array[Control] = [Book.ink(("· " if row.get_child_count() > 0 else "") + change[0], px - 1, UiStyle.FADED), Book.ink(change[2], px, UiStyle.GAIN, true)]
 			# Before and after while it's to be learned; what it gives once it is.
 			if entry["id"] not in GameState.hero.skill_nodes:
 				var arrow := Book.drawn(Book.texture("arrow"), Vector2.ZERO)
