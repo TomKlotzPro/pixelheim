@@ -1,251 +1,780 @@
 class_name SkillsScreen
-extends Screen
+extends BookPage
 ## areas: rank screen
-## The skill tree (SkillTree.tsx): once the hero has ranked, the Path Graph on
-## top (six identities, walked edges lit, a pending step to claim), then the
-## role's three branches of six tiers (PIX-190 added the last two, open at
-## 11 and 14 since PIX-233), one line a node, the selected one in full below.
-## Arrows move across the grid, E learns a node or walks a path, 1-6 puts a
-## known skill on that key of the dock, K or Esc closes. The world holds
-## still meanwhile.
+## The hero's skills, a page of the courier's book: their class's tree, in
+## pencil until a skill is learned and its leaves come in, painted; the climb
+## to two summits, its six camps the identities a rank asks the hero to walk
+## as; and the card of the one chosen, with what it does, what it changes in
+## this hero's numbers and what E does to it now.
+## The tree has three boughs of six skills (PIX-190; the last two open at 11
+## and 14, PIX-233). The arrows go to whatever lies that way on the page, E
+## learns a skill or walks a path, 1-6 puts a known skill on that key of the
+## dock, K or Esc closes. The world holds still meanwhile.
 
-const TIER_BADGES := ["I", "II", "III", "IV", "V", "VI"]
-## The page, between the title's margins and clear of the lines over it
-## (PIX-388: its edges ran tight on the kit's frame); the tree stands its
-## inset in, three columns a gap apart.
-const PAGE := Rect2(80, 92, 1120, 556)
-const TOP := PAGE.position.y + UiStyle.INSET
-const COLUMN_X := [104, 467, 830]
-const PATH_CARD := Vector2(346, 56)
-const NODE_CARD := Vector2(346, 40)
-## An icon's art across, in a node's row.
-const ICON := 32.0
+## How long a skill's leaves take to come in, and its acorn to fall to it.
+const LEARN_S := 0.6
+const FALL_S := 0.34
+## How long the pen takes round the chosen one, and its thread to the card.
+const RING_S := 0.16
+## A place's room for a finger, in the book's pixels, round its middle.
+const TOUCH_ROOM := 23
+## A medallion's reach from its middle, and the boxes of its key (keycap.png)
+## and of the level it opens at (level_tag.png).
+const REACH := 12.6
+const KEY_BOX := Rect2(6, -14, 9, 11)
+const LEVEL_BOX := Rect2(3, -14, 14, 13)
+## The bud over a skill a point can learn (bud.png), which lies under the
+## names.
+const BUD_BOX := Rect2(-5, -18, 11, 7)
+## The pages' edges and the fold, which no name crosses.
+const EDGES := Vector2(15, 262)
+const FOLD := Rect2(212.5, 0, 2, 240)
+## A name's lines: the way between them, half a line's height, how wide one
+## is before two do better, how far it may lean from under its medallion.
+const LEAD := 6.6
+const HALF := 2.8
+const WIDE := 47.0
+const LEAN := 9.0
+## An icon redrawn in pencil, by how near its skill is.
+const PENCIL := {"locked": Color("84683f"), "far": Color("a98f68")}
+const PENCIL_PALE := Color("c9b288")
 
-## Grid cell -> {kind: "path"|"node", entry}; cells (col, row): the path
-## graph on rows 0-1 (branch a, b), the tree's tiers on rows 2-7.
+static var _pencilled := {}
+
+## Grid cell -> {kind: "path"|"node", entry}; cells (col, row): the climb on
+## rows 0-1 (branch a, b; a column a rank), the tree's tiers on rows 2-7 (a
+## column a bough).
 var cells := {}
 var selected := Vector2i(0, 2)
+## Where each name of the tree is written (`_spots`).
+var names := {}
+## What changes as the hero learns: the names, the medallions, the camps.
 var view: Control
+## Each skill's medallion on `view`, by its cell.
+var medallions := {}
+## The pen's ring round the chosen one, and its thread to the card's pin:
+## under the names and the medallions, then over the card.
+var ring: Control
+## The keys and levels at the medallions' corners, over the ring.
+var caps: Control
+var threads: Array[RedThread] = []
+## The card's words and picture.
+var card: Control
 var details: Label
-## Its window at the page's foot: two lines, paged past that (PIX-484: the
-## description stayed small with Large reading text; the tree's rows then
-## close up to leave two lines of the big type their room).
+## Its window on the card: it pages past it (PIX-484), as Large reading
+## text's do.
 var reader: ScrollContainer
-var footer: HBoxContainer
+## What E did, or why it couldn't, in the place of what it does; the next
+## choice clears it.
 var status: Label
+var _marks := {}
+var _pin: Control
+## The ring, the thread and the card on their way to a new choice.
+var _moving: Tween
+var _painted: ShaderMaterial
+var _grown := PackedFloat32Array()
+
+
+## The red thread from the chosen one to its card's pin, on the book's grid.
+class RedThread extends Control:
+	var from := Vector2.ZERO
+	var to := Vector2.ZERO
+	## The card: this one draws on it alone, or everywhere but on it.
+	var card := Rect2()
+	var on_card := false
+	## How much of it is drawn, 0 to 1.
+	var out := 1.0:
+		set(value):
+			out = value
+			queue_redraw()
+
+	func _draw() -> void:
+		var way := to - from
+		var sag := from + way * 0.5 + Vector2(0, 8.0 + way.length() * 0.12)
+		var last := Vector2.INF
+		var steps := ceili(way.length() * 1.6)
+		for i in roundi(steps * out) + 1:
+			var t := float(i) / steps
+			var at := from.lerp(sag, t).lerp(sag.lerp(to, t), t).round()
+			if at != last and card.has_point(at) == on_card:
+				last = at
+				draw_rect(Rect2((at + Vector2.ONE) * Book.PX, Vector2.ONE * Book.PX), Color(UiStyle.INK, 0.28))
+				draw_rect(Rect2(at * Book.PX, Vector2.ONE * Book.PX), UiStyle.LAMP)
 
 
 func _open() -> void:
 	closing_actions = [&"skills"]
-	layer = 5
-	dim()
-	# The paths are written on one page; the details read below it.
-	add_child(UiStyle.page(PAGE))
-	# The tree is drawn on the 1280x720 canvas the screen is laid out on
-	# (PIX-230): anchored to the whole view instead, it ran past a phone's
-	# view by the offset that centres the screen in it.
-	view = Control.new()
-	view.size = Touch.DESIGN
-	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(view)
-	# The selected card in full, on the page under the tree (one line a node
-	# leaves the room).
+	_marks = Book.marks("skills")
+	open_book("Skills", _marks["title"])
+	var hero := GameState.hero
+	for entry: Dictionary in Skills.tree(hero.role_id):
+		cells[Vector2i(int(entry["branch"]), 2 + int(entry["tier"]))] = {"kind": "node", "entry": entry}
+	for node: Dictionary in Bestiary.path_nodes():
+		if node["roleId"] == hero.role_id:
+			cells[Vector2i(int(node["tier"]) - 1, 0 if node["branch"] == "a" else 1)] = {"kind": "path", "entry": node}
+	names = _spots()
+	_draw_tree(hero)
+	_draw_thread(false)
+	view = _layer("view")
+	var title := book.get_node("title") as Label
+	_paper(book, Rect2(title.position / Book.PX, Vector2(Book.wide(Text.t("Skills"), 30, true), title.size.y) / Book.PX).grow_individual(3, 0, 3, 0))
+	book.move_child(title, -1)
+	ring = _layer("ring")
+	caps = _layer("caps")
+	book.add_child(Book.piece("card"))
+	_draw_thread(true)
+	card = _layer("card")
+	card.set_meta("chosen", true)  # What play.py's `focus` reads.
 	details = UiStyle.label("", UiStyle.reading(13), UiStyle.INK)
-	reader = Layout.reader(details, PAGE.size.x - 2 * UiStyle.INSET)
+	reader = Layout.reader(details, 0)
 	reader.get_v_scroll_bar().changed.connect(_set_footer)
-	add_child(reader)
-	# Clear of the title's end in French (« Compétences »).
-	status = UiStyle.label("", 14, UiStyle.GOLD, Vector2(330, 30))
-	status.custom_minimum_size = Vector2(650, 0)
-	add_child(status)
-	_set_footer()
-	var rule := UiStyle.label("A point each level, one more each rank.", 13, UiStyle.DUSK, Vector2(PAGE.end.x - 416, 6))
-	rule.custom_minimum_size = Vector2(416, 0)
-	rule.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	add_child(rule)
-	# Start on the first pending path step, else the first learnable node.
-	_layout()
+	book.add_child(reader)
+	status = Book.write(UiStyle.label("", 14, UiStyle.INK), _marks["card"]["button"], "center")
+	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	book.add_child(status)
+	_pin = _layer("pin")
+	# The whole foot of the card for a finger, from its rule down.
+	_press_room(_foot_room().grow_individual(0, 3, 0, 12), _act)
 	for cell: Vector2i in cells:
-		if _claimable(cells[cell]):
-			selected = cell
-			break
-	if not _claimable(cells.get(selected, {})):
-		for cell: Vector2i in cells:
-			if cells[cell]["kind"] == "node" and Skills.can_buy(GameState.hero, cells[cell]["entry"]):
-				selected = cell
-				break
+		var room := Rect2(_place(cell) * Book.PX, Vector2.ZERO).grow(TOUCH_ROOM / 2.0 * Book.PX)
+		_press_room(room, _press.bind(cell))
+	# Start on the first pending path step, else the first learnable node.
+	var first := cells.keys().filter(func(cell: Vector2i) -> bool: return _claimable(cells[cell]))
+	if first.is_empty():
+		first = cells.keys().filter(func(cell: Vector2i) -> bool: return cells[cell]["kind"] == "node" and Skills.can_buy(hero, cells[cell]["entry"]))
+	if not first.is_empty():
+		selected = first[0]
 	_layout()
 
 
+## A layer of the page, everything of it in the page's own pixels.
+func _layer(called: String) -> Control:
+	var sheet := Control.new()
+	sheet.name = called
+	sheet.size = Touch.DESIGN
+	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	book.add_child(sheet)
+	return sheet
+
+
+func _draw_thread(on_card: bool) -> void:
+	var thread := RedThread.new()
+	var box: Array = _marks["card"]["box"]
+	thread.card = Rect2(box[0], box[1], box[2], box[3])
+	thread.on_card = on_card
+	thread.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	threads.append(thread)
+	book.add_child(thread)
+
+
+func _press_room(room: Rect2, does: Callable) -> void:
+	var press := Control.new()
+	press.position = room.position
+	press.size = room.size
+	press.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	press.gui_input.connect(func(event: InputEvent) -> void:
+		var click := event as InputEventMouseButton
+		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+			get_viewport().set_input_as_handled()
+			does.call()
+	)
+	book.add_child(press)
+
+
+## A press on a place chooses it; on the one chosen, it does what E does.
+func _press(cell: Vector2i) -> void:
+	if cell == selected:
+		_act()
+	else:
+		_choose(cell)
+
+
+# ---- the tree -------------------------------------------------------------------------
+
+## The class's tree: sketched whole, and the finished picture over it, let
+## through where the skills are learned; then what lies on the page beside.
+func _draw_tree(hero: HeroState) -> void:
+	var art := "tree/%s/" % hero.role_id
+	book.add_child(Book.piece(art + "pencil"))
+	var painted := Book.piece(art + "painted")
+	_painted = ShaderMaterial.new()
+	_painted.shader = preload("res://shaders/book_tree.gdshader")
+	_painted.set_shader_parameter("owner", Book.texture(art + "owner"))
+	painted.material = _painted
+	book.add_child(painted)
+	_grown.resize(19)
+	_grown[0] = 1.0
+	for cell: Vector2i in cells:
+		if cells[cell]["kind"] == "node" and cells[cell]["entry"]["id"] in hero.skill_nodes:
+			_grown[_number(cell)] = 1.0
+	_painted.set_shader_parameter("grown", _grown)
+	for layer: String in [art + "animal", "pressed", "mountain", "dragon", "fold"]:
+		book.add_child(Book.piece(layer))
+
+
+## A skill's number in the tree's `owner` picture.
+func _number(cell: Vector2i) -> int:
+	return cell.x * 6 + cell.y - 1
+
+
+func _grow(to: float, cell: Vector2i) -> void:
+	_grown[_number(cell)] = to
+	_painted.set_shader_parameter("grown", _grown)
+
+
+## Learned: an acorn leaves the row and falls to the skill, whose wood and
+## leaves come in round it; at once with Reduce motion.
+func _grow_in(cell: Vector2i) -> void:
+	if GameState.settings.reduce_motion:
+		_grow(1.0, cell)
+		return
+	_grow(0.0, cell)
+	var tween := create_tween().set_parallel()
+	tween.tween_method(_grow.bind(cell), 0.0, 1.0, LEARN_S)
+	var acorn := Book.stamp("acorn", _mark(cell))
+	var lands := acorn.position
+	var row: Dictionary = _marks["points"]
+	var last := mini(GameState.hero.skill_points, int(row["most"]) - 1)
+	acorn.position += (Vector2(row["acorns"][0] + row["step"][0] * last, row["acorns"][1]) - _place(cell)) * Book.PX
+	book.add_child(acorn)
+	var top := minf(acorn.position.y, lands.y) - 60.0
+	tween.tween_property(acorn, "position:x", lands.x, FALL_S)
+	tween.tween_property(acorn, "position:y", top, FALL_S * 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(acorn, "position:y", lands.y, FALL_S * 0.55).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD).set_delay(FALL_S * 0.45)
+	tween.tween_callback(acorn.queue_free).set_delay(FALL_S)
+	var seat: Control = medallions[cell]
+	tween.tween_property(seat, "scale", Vector2.ONE * 1.22, 0.07).set_delay(FALL_S)
+	tween.tween_property(seat, "scale", Vector2.ONE, 0.2).set_delay(FALL_S + 0.07).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+
+
+## How near a skill is: known, ready (a point learns it now), locked (too
+## early, or no point) or far (the one before it isn't known).
+static func state_of(hero: HeroState, entry: Dictionary) -> String:
+	if entry["id"] in hero.skill_nodes:
+		return "known"
+	if entry.has("requires") and entry["requires"] not in hero.skill_nodes:
+		return "far"
+	return "ready" if Skills.can_buy(hero, entry) else "locked"
+
+
+# ---- places ---------------------------------------------------------------------------
+
+## The mark a cell stands on, in the book's pixels.
+func _mark(cell: Vector2i) -> Array:
+	if cells[cell]["kind"] == "path":
+		return _marks["camps"]["%d,%s" % [cell.x + 1, "ab"[cell.y]]]
+	return _marks["medallions"]["%d,%d" % [cell.x, cell.y - 2]]
+
+
+func _place(cell: Vector2i) -> Vector2:
+	var mark := _mark(cell)
+	return Vector2(mark[0], mark[1])
+
+
+## Where each skill's name is written (`_spot`): clear of every medallion and
+## its key, of the page's edges and the fold, of the names already written,
+## and of the buds where it can.
+func _spots() -> Dictionary:
+	var out := {}
+	var taken: Array[Rect2] = [FOLD]
+	var buds: Array[Rect2] = []
+	var seats: Array[Vector2] = []
+	var nodes := cells.keys().filter(func(cell: Vector2i) -> bool: return cells[cell]["kind"] == "node")
+	for cell: Vector2i in nodes:
+		seats.append(_place(cell))
+		taken.append(_corner(cell))
+		if cells[cell]["entry"]["id"] not in GameState.hero.skill_nodes and not _early(cells[cell]["entry"]):
+			buds.append(Rect2(_place(cell) + BUD_BOX.position, BUD_BOX.size))
+	for cell: Vector2i in nodes:
+		var spot := _spot(cell, seats, taken + buds)
+		if spot["cost"] == INF:
+			spot = _spot(cell, seats, taken)
+		out[cell] = spot
+		taken.append_array(_line_boxes(spot))
+	return out
+
+
+## A name's place: {lines, px, mid, top, cost} in the book's pixels (px the
+## type's), the largest and the least aside that is clear of `seats` and
+## `taken`; `cost` INF where nothing is.
+func _spot(cell: Vector2i, seats: Array[Vector2], taken: Array[Rect2]) -> Dictionary:
+	var name: String = cells[cell]["entry"]["name"]
+	var top: float = _marks["names"]["%d,%d" % [cell.x, cell.y - 2]]["box"][1] + 3.6
+	var spot := {"lines": Book.broken(name, 2, 16), "px": 16, "mid": _place(cell).x, "top": top, "cost": INF}
+	for px: int in [18, 17, 16]:
+		for rows: int in [1, 2]:
+			var lines := Book.broken(name, rows, px)
+			var leans := _lean(_place(cell).x, top, lines, px, seats, taken)
+			var cost := absf(leans) + (rows - 1) * 5.0 + (18 - px) * 4.0 + maxf(0.0, Book.widest(lines, px) / Book.PX - WIDE)
+			if lines.size() == rows and cost < spot["cost"]:
+				spot = {"lines": lines, "px": px, "mid": _place(cell).x + leans, "top": top, "cost": cost}
+	return spot
+
+
+## The box at a medallion's corner: the level that opens a skill still too
+## early, the key of one that's cast (empty for the others).
+func _corner(cell: Vector2i) -> Rect2:
+	var entry: Dictionary = cells[cell]["entry"]
+	if _early(entry):
+		return Rect2(_place(cell) + LEVEL_BOX.position, LEVEL_BOX.size)
+	return Rect2(_place(cell) + KEY_BOX.position, KEY_BOX.size) if entry["kind"] == "active" else Rect2()
+
+
+static func _early(entry: Dictionary) -> bool:
+	return entry["id"] not in GameState.hero.skill_nodes and GameState.hero.level < Skills.tier_level(entry)
+
+
+## The boxes a name's lines fill, in the book's pixels.
+static func _line_boxes(spot: Dictionary) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for i: int in (spot["lines"] as PackedStringArray).size():
+		var wide := Book.wide(spot["lines"][i], spot["px"]) / Book.PX
+		out.append(Rect2(spot["mid"] - wide / 2.0, spot["top"] + i * LEAD - HALF, wide, HALF * 2))
+	return out
+
+
+## How far aside of `mid` the `lines` must stand to be clear of everything,
+## INF where they can't be.
+func _lean(mid: float, top: float, lines: PackedStringArray, px: int, seats: Array[Vector2], taken: Array[Rect2]) -> float:
+	var least := -LEAN
+	var most := LEAN
+	for i in lines.size():
+		var half := Book.wide(lines[i], px) / Book.PX / 2.0
+		var row := Rect2(mid - half, top + i * LEAD - HALF, half * 2.0, HALF * 2.0)
+		least = maxf(least, EDGES.x - row.position.x)
+		most = minf(most, EDGES.y - row.end.x)
+		for seat in seats:
+			var down := maxf(0.0, maxf(row.position.y - seat.y, seat.y - row.end.y))
+			if down < REACH:
+				var across := sqrt(REACH * REACH - down * down) + 1.0
+				if seat.x < mid:
+					least = maxf(least, seat.x + across - row.position.x)
+				else:
+					most = minf(most, seat.x - across - row.end.x)
+		for box in taken:
+			if box.position.y < row.end.y and box.end.y > row.position.y:
+				if box.get_center().x < mid:
+					least = maxf(least, box.end.x + 1.0 - row.position.x)
+				else:
+					most = minf(most, box.position.x - 1.0 - row.end.x)
+	return INF if least > most else clampf(0.0, least, most)
+
+
+# ---- what is drawn --------------------------------------------------------------------
+
+## The page as the hero stands: the names, the medallions and the camps,
+## then the chosen one's ring and card.
 func _layout() -> void:
 	Layout.clear(view)
-	cells = {}
+	Layout.clear(caps)
 	var hero := GameState.hero
-	view.add_child(UiStyle.title("Skills"))
-	var points := hero.skill_points
-	var count := UiStyle.label(
-		Text.t("%d skill point%s") % [points, Text.s(points)], 18, UiStyle.GOLD if points > 0 else UiStyle.DUSK,
-		Vector2(PAGE.end.x - 400, 30)
-	)
-	count.custom_minimum_size = Vector2(400, 0)
-	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	view.add_child(count)
-	# A whole tree's points go beyond it, in Stats (PIX-217); a point with
-	# nothing to buy yet says when the next skills open (PIX-233). Right
-	# under the count, over the page.
-	var waiting := Skills.next_skills_note(hero)
-	if Skills.beyond_open(hero):
-		waiting = Text.t("The tree is whole: spend them beyond it, in Stats.")
-	if waiting != "":
-		var note := UiStyle.label(waiting, 14, UiStyle.DUSK, Vector2(PAGE.end.x - 640, 56))
-		note.custom_minimum_size = Vector2(640, 0)
-		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		view.add_child(note)
-	var top := TOP
-	if HeroRules.rank_index(hero.level) >= 1:
-		_path_graph(hero)
-		top = TOP + 160
-	var tree := Skills.tree(hero.role_id)
-	for branch in 3:
-		var nodes := tree.filter(func(entry: Dictionary) -> bool: return int(entry["branch"]) == branch)
-		nodes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["tier"] < b["tier"])
-		var root: Dictionary = nodes[0]
-		var head: String = root["skill"]["name"] if root.has("skill") else root["name"]
-		view.add_child(UiStyle.label(Text.t("Path of %s") % head, 16, UiStyle.LAMP, Vector2(COLUMN_X[branch], top)))
-		for entry: Dictionary in nodes:
-			var cell := Vector2i(branch, 2 + int(entry["tier"]))
-			cells[cell] = {"kind": "node", "entry": entry}
-			var card := _node_card(entry, cell == selected)
-			card.position = Vector2(COLUMN_X[branch], top + 24 + int(entry["tier"]) * (NODE_CARD.y + (1 if GameState.settings.large_text else 5)))
-			view.add_child(card)
+	_write_points(hero)
+	for cell: Vector2i in cells:
+		if cells[cell]["kind"] == "node" and state_of(hero, cells[cell]["entry"]) == "ready":
+			view.add_child(Book.stamp("glow_ready", _mark(cell)))
+			view.add_child(Book.stamp("bud", _mark(cell)))
+	for cell: Vector2i in cells:
+		if cells[cell]["kind"] == "node":
+			_write_name(cell, state_of(hero, cells[cell]["entry"]))
+	for cell: Vector2i in cells:
+		if cells[cell]["kind"] == "node":
+			medallions[cell] = _seat(cell, state_of(hero, cells[cell]["entry"]))
+			view.add_child(medallions[cell])
+	_climb(hero)
+	_ring()
 	_describe()
 
 
-## The six identities: columns are ranks, edges are the ascensions allowed.
-func _path_graph(hero: HeroState) -> void:
-	var pending := Ranks.pending_tier(hero)
+## The points waiting as acorns, their number, and what they wait for: a
+## whole tree's go beyond it, in Stats (PIX-217); one with nothing to buy
+## yet says when the next skills open (PIX-233).
+func _write_points(hero: HeroState) -> void:
+	var points: Dictionary = _marks["points"]
+	for i in clampi(hero.skill_points, 1, int(points["most"])):
+		view.add_child(Book.stamp("acorn" if hero.skill_points > 0 else "acorn_empty", [points["acorns"][0] + points["step"][0] * i, points["acorns"][1]]))
+	var count := Text.t("%d point%s") % [hero.skill_points, Text.s(hero.skill_points)]
+	var px := Book.fitting(count, points["words"][2] * Book.PX, [20, 18, 17, 16], true)
+	view.add_child(Book.write(Book.ink(count, px, UiStyle.INK if hero.skill_points > 0 else UiStyle.FADED, true), points["words"]))
+	var waiting := Skills.next_skills_note(hero)
+	if Skills.beyond_open(hero):
+		waiting = Text.t("The tree is whole: spend them beyond it, in Stats.")
+	if waiting == "":
+		return
+	var note := Book.ink("\n".join(Book.broken(waiting, 1 if Book.wide(waiting, 18) < 200.0 else 3, 18)), 18, UiStyle.FADED)
+	note.position = Book.box(_marks["title"]).position + Vector2(0, 42)
+	view.add_child(note)  # In the tree, or it measures in another type.
+	_paper(view, Rect2(note.position / Book.PX, note.get_combined_minimum_size() / Book.PX).grow_individual(2, 0, 2, 1))
+	view.move_child(note, -1)
+
+
+## A line of ink written round `mid`, `at` the middle of its small letters,
+## on the paper the wash was kept off.
+func _line(text: String, mid: float, at: float, px: int, color: Color, bold := false) -> void:
+	var size := Vector2(maxf(9.0, roundf(Book.wide(text, px, bold) / Book.PX) + 5.0), Book.texture("name_gap").get_height())
+	_paper(view, Rect2(Vector2(mid, at) - size / 2.0, size))
+	var words := Book.ink(text, px, color, bold)
+	words.position = (Vector2(mid * Book.PX - Book.wide(text, px, bold) / 2.0, at * Book.PX - px * 0.6)).round()
+	view.add_child(words)
+
+
+## Bare paper under words, `room` in the book's pixels.
+func _paper(on: Control, room: Rect2) -> void:
+	var gap := NinePatchRect.new()
+	gap.texture = Book.texture("name_gap")
+	for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		gap.set_patch_margin(side, 4)
+	gap.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE
+	gap.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	gap.position = room.position.round() * Book.PX
+	gap.size = room.size.round()
+	gap.scale = Vector2.ONE * Book.PX
+	on.add_child(gap)
+
+
+func _write_name(cell: Vector2i, state: String) -> void:
+	var spot: Dictionary = names[cell]
+	var ready := state == "ready"
+	var tone := UiStyle.INK if state == "known" else (UiStyle.LAMP if ready else UiStyle.FADED)
+	var lines: PackedStringArray = spot["lines"]
+	for i in lines.size():
+		_line(lines[i], spot["mid"], spot["top"] + i * LEAD, spot["px"], tone, ready)
+
+
+## A skill's medallion as near as it is, its icon on it (in pencil until it
+## can be learned), and at its corner the dock's key it's on, or the level
+## that opens it.
+func _seat(cell: Vector2i, state: String) -> Control:
+	var entry: Dictionary = cells[cell]["entry"]
+	var mark := _mark(cell)
+	var seat := Control.new()
+	seat.position = Book.at(mark)
+	seat.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var medallion: String = {"known": "medallion_%s_%d" % ["known" if entry["kind"] == "active" else "passive", cell.x], "ready": "medallion_ready_%d" % cell.x}.get(state, "medallion_" + state)
+	var pieces: Array[TextureRect] = [Book.stamp(medallion, mark)]
+	var icon := ItemIcons.skill(entry["name"])
+	if icon != null:
+		var corner := Vector2(_marks["icon"][0], _marks["icon"][1]) + _place(cell)
+		pieces.append(Book.drawn(icon if state in ["known", "ready"] else pencilled(icon, state), corner))
+	var key := _key_of(entry["id"])
+	if state == "known" and key > 0:
+		_keycap(mark, key)
+	elif _early(entry):
+		caps.add_child(Book.stamp("level_tag", mark))
+		var level := str(Skills.tier_level(entry))
+		for i in level.length():
+			caps.add_child(_digit(int(level[i]), _place(cell) + Vector2(roundi(LEVEL_BOX.get_center().x - level.length() * 2.0 + 0.5) + i * 4, -11)))
+	for piece in pieces:
+		piece.position -= seat.position
+		seat.add_child(piece)
+	return seat
+
+
+## The dock's key `number` on what stands on `mark`.
+func _keycap(mark: Array, number: int) -> void:
+	caps.add_child(Book.stamp("keycap", mark))
+	caps.add_child(_digit(number, Vector2(mark[0] + _marks["digit"][0], mark[1] + _marks["digit"][1])))
+
+
+## A digit of the book's (digits.png: 1 to 9, then 0), its corner at `corner`.
+func _digit(number: int, corner: Vector2) -> TextureRect:
+	var digit := AtlasTexture.new()
+	digit.atlas = Book.texture("digits")
+	digit.region = Rect2(posmod(number - 1, 10) * 4, 0, 3, 5)
+	return Book.drawn(digit, corner)
+
+
+## An icon as it is before the ink: its outline and its darks, in pencil.
+static func pencilled(icon: Texture2D, state: String) -> Texture2D:
+	var key := "%s %s" % [icon.get_rid(), state]
+	if _pencilled.has(key):
+		return _pencilled[key]
+	var from := icon.get_image()
+	var art := Image.create(from.get_width(), from.get_height(), false, Image.FORMAT_RGBA8)
+	var whole := Rect2i(Vector2i.ZERO, from.get_size())
+	for y in from.get_height():
+		for x in from.get_width():
+			var color := from.get_pixel(x, y)
+			if color.a < 0.5:
+				continue
+			var at := Vector2i(x, y)
+			var rim := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].any(func(step: Vector2i) -> bool:
+				return not whole.has_point(at + step) or from.get_pixelv(at + step).a < 0.5)
+			var light := (color.r + color.g + color.b) / 3.0
+			if rim:
+				art.set_pixelv(at, PENCIL[state])
+			elif light < 0.43:
+				art.set_pixelv(at, PENCIL[state] if (x + y) % 2 == 1 else PENCIL_PALE)
+			elif light < 0.67 and (x + y) % 3 == 0:
+				art.set_pixelv(at, PENCIL_PALE)
+	_pencilled[key] = ImageTexture.create_from_image(art)
+	return _pencilled[key]
+
+
+# ---- the climb ------------------------------------------------------------------------
+
+## The climb: the ways between the camps, inked where the hero has walked or
+## may walk now, the camps, and the courier where they stand.
+func _climb(hero: HeroState) -> void:
 	var walked := HeroRules.walked(hero)
-	var nodes: Array = Bestiary.path_nodes().filter(
-		func(node: Dictionary) -> bool: return node["roleId"] == hero.role_id
-	)
-	view.add_child(UiStyle.label(
-		"Your ascension demands a path" if pending > 0 else "The Path Graph", 16, UiStyle.LAMP, Vector2(COLUMN_X[0], TOP)
-	))
-	if not walked.is_empty():
-		var identity := HeroRules.path_node(walked[-1])
-		# Who they walk as, short enough for its one line in any language
-		# (PIX-482: the path's whole blurb stood here, cut at the page's edge;
-		# French's longest needs three lines of a row that has one). The
-		# blurb is the card's, read under the tree when it's chosen. Wrapped,
-		# so words that did run long would never be cut.
-		var walking := UiStyle.label(Text.t("You walk the path of the %s.") % identity["name"], 13, UiStyle.FADED, Vector2(COLUMN_X[1], TOP + 2))
-		view.add_child(Layout.wrapped(walking, COLUMN_X[2] + PATH_CARD.x - COLUMN_X[1]))
-	var at := func(node: Dictionary) -> Vector2:
-		return Vector2(COLUMN_X[int(node["tier"]) - 1], TOP + 24 + (0 if node["branch"] == "a" else PATH_CARD.y + 12))
-	for node: Dictionary in nodes:
-		for from_id: String in node["from"]:
-			var from := HeroRules.path_node(from_id)
-			var line := Line2D.new()
-			line.width = 2
-			var lit: bool = from_id in walked and node["id"] in walked and walked.find(node["id"]) == walked.find(from_id) + 1
-			line.default_color = UiStyle.LAMP if lit else Color(UiStyle.RIM, 0.9)
-			line.add_point(at.call(from) + Vector2(PATH_CARD.x, PATH_CARD.y / 2))
-			line.add_point(at.call(node) + Vector2(0, PATH_CARD.y / 2))
-			view.add_child(line)
-	for node: Dictionary in nodes:
-		var cell := Vector2i(int(node["tier"]) - 1, 0 if node["branch"] == "a" else 1)
-		cells[cell] = {"kind": "path", "entry": node}
-		var card := _path_card(node, walked, cell == selected)
-		card.position = at.call(node)
-		view.add_child(card)
+	var pending := Ranks.pending_tier(hero)
+	var says := Text.t("Your ascension demands a path")
+	if pending == 0:
+		says = Text.t("The climb goes on at level %d." if walked.size() > 0 else "The climb starts at level %d.") % (5 * (walked.size() + 1)) if walked.size() < 3 else Text.t("You walk the path of the %s.") % HeroRules.path_node(walked[-1])["name"]
+	view.add_child(Book.write(Book.ink(says, 18, UiStyle.LAMP if pending > 0 else UiStyle.FADED), _marks["ascension"], "center"))
+	var here := "0"
+	var camps := cells.keys().filter(func(cell: Vector2i) -> bool: return cells[cell]["kind"] == "path")
+	var said := {}
+	for cell: Vector2i in camps:
+		said[cells[cell]["entry"]["id"]] = "%d%s" % [cell.x + 1, "ab"[cell.y]]
+	var inked: Array[String] = []
+	for id: String in walked:
+		inked.append("%s_%s" % [here, said[id]])
+		here = said[id]
+	for cell: Vector2i in camps:
+		if _claimable(cells[cell]):
+			inked.append("%s_%s" % [here, said[cells[cell]["entry"]["id"]]])
+	for cell: Vector2i in camps:
+		var entry: Dictionary = cells[cell]["entry"]
+		for from: String in ["0"] if (entry["from"] as Array).is_empty() else (entry["from"] as Array).map(func(id: String) -> String: return said[id]):
+			var way := "%s_%s" % [from, said[entry["id"]]]
+			view.add_child(Book.piece("way_%s_%s" % [way, "ink" if way in inked else "pencil"]))
+	var stands: Array = _marks["start"]
+	for cell: Vector2i in camps:
+		var entry: Dictionary = cells[cell]["entry"]
+		var flag := "here" if not walked.is_empty() and walked[-1] == entry["id"] else ("walked" if entry["id"] in walked else ("ready" if _claimable(cells[cell]) else "far"))
+		view.add_child(Book.stamp("flag_" + flag, _mark(cell)))
+		_name_camp(cell, flag)
+		if flag == "here":
+			# On the mountain's side of the flag, away from the camp's name.
+			stands = [_mark(cell)[0] + (13 if cell.y == 0 else -13), _mark(cell)[1] + 9]
+			if _key_of("path") > 0:
+				_keycap(_mark(cell), _key_of("path"))
+	view.add_child(Book.stamp("courier", stands))
 
 
-func _path_card(node: Dictionary, walked: Array, chosen: bool) -> Control:
-	var current: bool = not walked.is_empty() and walked[-1] == node["id"]
-	# Whether this step waits to be walked now: decided apart from the words
-	# shown, which are in the player's language.
-	var claim: bool = not current and node["id"] not in walked and _claimable({"kind": "path", "entry": node})
-	var state := Text.t("Current") if current else (Text.t("Walked") if node["id"] in walked else (Text.t("Walk this path") if claim else Text.t("Rank %d") % node["tier"]))
-	if current and _key_of("path") > 0:
-		state = Text.t("Current · key %d") % _key_of("path")
-	var lit: bool = current or node["id"] in walked or claim
-	var panel := _panel(PATH_CARD, chosen, lit)
-	var lines := VBoxContainer.new()
-	lines.add_theme_constant_override("separation", 2)
-	panel.add_child(lines)
-	var head := HBoxContainer.new()
-	var name := UiStyle.label(node["name"], 15, UiStyle.LAMP if current else (UiStyle.INK if lit else UiStyle.FADED))
-	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(name)
-	head.add_child(UiStyle.label(TIER_BADGES[int(node["tier"]) - 1], 13, UiStyle.FADED))
-	lines.add_child(head)
-	lines.add_child(UiStyle.label(state, 12, UiStyle.LAMP if claim else UiStyle.FADED))
-	return panel
+## A camp's name beside it, and under it what stands between it and the hero.
+func _name_camp(cell: Vector2i, flag: String) -> void:
+	var written: Dictionary = _marks["camp_names"]["%d,%s" % [cell.x + 1, "ab"[cell.y]]]
+	var room := Book.box(written["box"])
+	# Clear of the ring drawn round the chosen camp.
+	if written["align"] == "right":
+		room.end.x = minf(room.end.x, (_place(cell).x - 17.0) * Book.PX)
+	else:
+		var from := maxf(room.position.x, (_place(cell).x + 18.0) * Book.PX)
+		room.size.x += room.position.x - from
+		room.position.x = from
+	var bold := flag in ["here", "ready"]
+	var name: String = cells[cell]["entry"]["name"]
+	var px := 18
+	var lines := Book.broken(name, 1, px, bold)
+	while Book.widest(lines, px, bold) > room.size.x and px > 16:
+		lines = Book.broken(name, 2, px, bold)
+		if Book.widest(lines, px, bold) > room.size.x:
+			px -= 1
+	var under: String = {"here": Text.t("Current"), "walked": Text.t("Walked"), "ready": Text.t("walk it now"), "far": Text.t("Rank %d") % (cell.x + 1)}[flag]
+	lines.append(under)
+	var lead := 19.0
+	for i in lines.size():
+		var last := i == lines.size() - 1
+		var tone := UiStyle.LAMP if last and flag == "ready" else (UiStyle.INK if flag != "far" and not last else UiStyle.FADED)
+		var words := Book.ink(lines[i], px, tone, bold and not last)
+		words.position = Vector2(room.position.x, room.get_center().y + (i - lines.size() / 2.0) * lead).round()
+		words.size.x = room.size.x
+		words.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if written["align"] == "right" else HORIZONTAL_ALIGNMENT_LEFT
+		view.add_child(words)
 
 
-## One line a node: its tier and name, and on the right what it is or what
-## it waits for - its key once it's on the dock.
-func _node_card(entry: Dictionary, chosen: bool) -> Control:
-	var hero := GameState.hero
-	var owned: bool = entry["id"] in hero.skill_nodes
-	var buyable := Skills.can_buy(hero, entry)
-	var panel := _panel(NODE_CARD, chosen, owned or buyable)
-	# Two pixels of the right margin, for French's longest names (the left's
-	# holds the icon's overhang).
-	panel.get_theme_stylebox("panel").content_margin_right = 6
-	var head := HBoxContainer.new()
-	# A clear gap: a longer language's name clips before it meets the tag.
-	head.add_theme_constant_override("separation", 6)
-	panel.add_child(head)
-	# The icon of a skill one can cast (PIX-442); upgrades and passives keep
-	# the room empty, so every name stands on one edge.
-	var icon := UiStyle.row_icon(ItemIcons.skill(entry["skill"]["name"]) if entry.has("skill") else null)
-	# Out of reach, faded as its name is and as the dock fades a slot.
-	icon.modulate.a = 1.0 if owned or buyable else 0.55
-	# The art's whole width (PIX-543): overhanging its room, it met the row's
-	# frame on one side and the numeral on the other.
-	icon.custom_minimum_size.x = ICON
-	(icon.get_child(0) as Control).position.x = 0
-	head.add_child(icon)
-	# One numeral a name (PIX-543): the row's says the tier, so an upgrade's
-	# own ("Power Strike II" on row II) isn't said twice.
-	var badge: String = TIER_BADGES[int(entry["tier"])]
-	var name := UiStyle.label(
-		"%s %s" % [badge, String(entry["name"]).trim_suffix(" " + badge)], 15,
-		UiStyle.LAMP if owned else (UiStyle.INK if buyable else UiStyle.FADED)
-	)
-	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(Layout.ellipsis(name))
-	if owned and _key_of(entry["id"]) > 0:
-		# The key as the dock shows it, a digit on a tag: the word cut French names.
-		var key := UiStyle.tag(str(_key_of(entry["id"])))
-		key.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		head.add_child(key)
-		return panel
-	# In lower case like the card's other tags, and narrower for it.
-	var tag := _kind_label(entry["kind"]).to_lower()
-	if not owned:
-		tag = Text.t("1 pt") if buyable else (Text.t("Lv %d") % Skills.tier_level(entry) if hero.level < Skills.tier_level(entry) else Text.t("locked"))
-	head.add_child(UiStyle.label(tag, 12, UiStyle.LAMP if owned or buyable else UiStyle.FADED))
-	return panel
+# ---- the chosen one -------------------------------------------------------------------
+
+func _choose(cell: Vector2i) -> void:
+	selected = cell
+	status.text = ""
+	Sound.play("ui_tick")
+	if _moving != null:
+		_moving.kill()
+	_ring()
+	_describe()
+	if GameState.settings.reduce_motion:
+		return
+	# The pen goes round it in four strokes, then the thread runs to the
+	# card, which slides under its corners.
+	_moving = create_tween().set_parallel()
+	_stroke(0)
+	_moving.tween_method(_stroke, 0, 3, RING_S)
+	_pull(0.0)
+	_moving.tween_method(_pull, 0.0, 1.0, RING_S).set_delay(RING_S)
+	for part: Control in [card, reader]:
+		var rests := part.position
+		part.position.x += 12.0
+		part.modulate.a = 0.0
+		_moving.tween_property(part, "position", rests, 0.16).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		_moving.tween_property(part, "modulate:a", 1.0, 0.12)
 
 
-## What a node is, as its tag says it.
+## How far round the pen is: the last stroke is the whole ring.
+func _stroke(step: int) -> void:
+	for stroke in ring.get_children():
+		(stroke as Control).visible = stroke.get_index() == step
+
+
+## How much of the thread is out, 0 to 1.
+func _pull(out: float) -> void:
+	for thread in threads:
+		thread.out = out
+
+
+## The pen's ring round the chosen one, and the thread from it to the card's
+## pin.
+func _ring() -> void:
+	Layout.clear(ring)
+	for step in range(1, 5):
+		ring.add_child(Book.stamp("%schosen_%d" % ["camp_" if cells[selected]["kind"] == "path" else "", step], _mark(selected)))
+	_stroke(3)
+	# A camp's thread drops down the mountain to the middle of the card's top,
+	# clear of the names beside the climb.
+	var mark: Array = _marks["pin"]
+	if cells[selected]["kind"] == "path":
+		mark = [_marks["start"][0], _marks["card"]["box"][1] + 2]
+	Layout.clear(_pin)
+	_pin.add_child(Book.stamp("pin", mark))
+	var pin := Vector2(mark[0], mark[1])
+	for thread in threads:
+		thread.from = (_place(selected) + (pin - _place(selected)).normalized() * 17.0).round()
+		thread.to = pin
+	_pull(1.0)
+
+
+## The chosen one on its card.
+func _describe() -> void:
+	Layout.clear(card)
+	card.position = Vector2.ZERO
+	card.modulate.a = 1.0
+	reader.modulate.a = 1.0
+	var cell: Dictionary = cells.get(selected, {})
+	if cell.is_empty():
+		return
+	var entry: Dictionary = cell["entry"]
+	var path: bool = cell["kind"] == "path"
+	var marks: Dictionary = _marks["card"]
+	var large: bool = GameState.settings.large_text
+	var says: String = entry["blurb"] if path else entry["description"]
+	# With Large reading text the picture gives its room to the words.
+	var left := 0.0
+	if large:
+		left = marks["name"][0] - marks["picture"][0] + 20.0
+	else:
+		_picture(entry, path)
+	var name: Array = [marks["name"][0] - left, marks["name"][1], marks["name"][2] + left, marks["name"][3]]
+	var px := Book.fitting(entry["name"], name[2] * Book.PX, [30, 26, 23, 20, 18], true)
+	card.add_child(Book.write(Book.ink(entry["name"], px, UiStyle.INK, true), name))
+	var foot: Array = _marks["camp_card"]["signature"] if path else [name[0], marks["numbers"][1], name[2], marks["numbers"][3]]
+	var numbers := _figures(entry, path, foot[2] * Book.PX)
+	var from: float = _marks["camp_card"]["words"][1]
+	if not path:
+		from = marks["words"][1]
+		var kind := _kind_line(entry)
+		var line: Array = [name[0], marks["kind"][1], name[2], marks["kind"][3]]
+		card.add_child(Book.write(Book.ink(kind, Book.fitting(kind, line[2] * Book.PX, [18, 17, 16]), UiStyle.FADED), line))
+	var room := Book.box([name[0], from, name[2], foot[1] + (0 if numbers != null else foot[3]) - from])
+	reader.position = room.position
+	reader.custom_minimum_size.x = room.size.x
+	reader.size.x = room.size.x
+	if not large and not Book.fitted(details, says, room.size, [20, 18, 17, 16]) and numbers != null:
+		# No room for both: what it does comes before its numbers.
+		numbers.free()
+		numbers = null
+		room.size.y += foot[3] * Book.PX
+		Book.fitted(details, says, room.size, [20, 18, 17, 16])
+	var lines := maxi(1, Book.lines_in(details, room.size.y))
+	Layout.read(reader, says, lines, lines)
+	if numbers != null:
+		numbers.position = Book.box(foot).position
+		numbers.size = Book.box(foot).size
+		if path:
+			numbers.alignment = BoxContainer.ALIGNMENT_CENTER
+	if status.text == "":
+		_foot(cell)
+	_set_footer()
+
+
+## The chosen one's own picture, as it is once learned: its medallion in a
+## wreath of the class's leaves, on a wash of its bough's colour (a path's,
+## its signature's).
+func _picture(entry: Dictionary, path: bool) -> void:
+	var at: Array = _marks["camp_card" if path else "card"]["picture"]
+	var bough := int(entry["tier"]) - 1 if path else int(entry["branch"])
+	card.add_child(Book.stamp("stain_%d" % bough, at))
+	card.add_child(Book.stamp("tree/%s/wreath" % GameState.hero.role_id, at))
+	card.add_child(Book.stamp("medallion_%s_%d" % ["known" if path or entry["kind"] == "active" else "passive", bough], at))
+	var icon := ItemIcons.skill(entry["signature"]["name"] if path else entry["name"])
+	if icon != null:
+		card.add_child(Book.drawn(icon, Vector2(at[0] + _marks["icon"][0], at[1] + _marks["icon"][1])))
+
+
+## What a skill is and which bough it's on, by the skill that starts it.
+func _kind_line(entry: Dictionary) -> String:
+	var kind := _kind_label(entry["kind"])
+	if not entry.has("requires"):
+		return kind
+	return Text.t("%s, path of %s") % [kind, cells[Vector2i(int(entry["branch"]), 2)]["entry"]["name"]]
+
+
+## What a skill is, in a word.
 static func _kind_label(kind: String) -> String:
 	match kind:
 		"active":
-			return Text.t("SKILL")
+			return Text.t("Skill")
 		"upgrade":
-			return Text.t("UPGRADE")
-		"passive":
-			return Text.t("PASSIVE")
-	return kind.to_upper()
+			return Text.t("Upgrade")
+	return Text.t("Passive")
 
 
-## The dock key (1-6) a skill sits on, 0 if none.
-func _key_of(key: String) -> int:
-	var index := Skills.dock_keys(GameState.hero).find(key)
-	return index + 1 if index >= 0 and not Skills.docked(GameState.hero)[index].is_empty() else 0
+## The card's line of numbers: an active skill's own, or what the skill
+## changes in the hero's, before and after; null where it changes none.
+func _figures(entry: Dictionary, path: bool, room: float) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 8)
+	card.add_child(row)  # In the tree, or it measures in another type.
+	var own := _numbers({"skill": entry["signature"]} if path else entry)
+	if path:
+		row.add_child(Book.ink(entry["signature"]["name"], 17, UiStyle.INK, true))
+	if own != "":
+		var figures := Book.ink(own, 17, UiStyle.FADED)
+		row.add_child(figures)
+		if row.get_combined_minimum_size().x > room:
+			Book.sized(figures, 16)
+			if path:
+				# A longer language's: the name gives way, never the numbers.
+				var called := row.get_child(0) as Label
+				called.custom_minimum_size.x = minf(Layout.words_width(called), room - figures.get_combined_minimum_size().x - 8.0)
+				Layout.ellipsis(called)
+	if not path and entry["kind"] != "active":
+		var changes := Skills.change(GameState.hero, GameState.pack, entry)
+		# Two of them a size smaller, so that both have room.
+		var px := 17 if changes.size() > 1 else 18
+		if changes.size() > 1:
+			row.add_theme_constant_override("separation", 6)
+		for change: Array in changes:
+			var said: Array[Control] = [Book.ink(("· " if row.get_child_count() > 0 else "") + change[0], px - 1, UiStyle.FADED), Book.ink(change[2], px, UiStyle.GAIN, true)]
+			# Before and after while it's to be learned; what it gives once it is.
+			if entry["id"] not in GameState.hero.skill_nodes:
+				var arrow := Book.drawn(Book.texture("arrow"), Vector2.ZERO)
+				arrow.custom_minimum_size = arrow.size
+				arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				said.insert(1, Book.ink(change[1], px, UiStyle.FADED, true))
+				said.insert(2, arrow)
+			for piece in said:
+				row.add_child(piece)
+			if row.get_combined_minimum_size().x > room:
+				for piece in said:
+					row.remove_child(piece)
+					piece.free()
+	if row.get_child_count() == 0:
+		row.free()
+		return null
+	return row
 
 
 ## A skill's cost and punch, as the web prints it; a heal's, what it restores
@@ -256,28 +785,70 @@ func _numbers(entry: Dictionary) -> String:
 	var skill := Skills.priced(GameState.hero, (entry["skill"] as Dictionary).duplicate())
 	if skill["kind"] == "heal":
 		for known: Dictionary in Skills.hero_skills(GameState.hero):
-			if known["key"] == entry["id"]:
+			if known["key"] == entry.get("id", ""):
 				skill = known
 		return "%s · %s %s" % [Text.t("heals %d") % Skills.heal_power(GameState.hero, GameState.pack, skill), skill["mpCost"], Skills.resource_label(GameState.hero.role_id)]
-	var verb := "damage" if skill["kind"] == "damage" else ""
-	if verb == "":
+	if skill["kind"] != "damage":
 		return ""
-	if skill.get("area", false):
-		verb = "damage to every foe in reach"
+	var verb := "damage to all" if skill.get("area", false) else "damage"
 	var cost := "%s %s" % [skill["mpCost"], Skills.resource_label(GameState.hero.role_id)]
 	if skill.get("hpCost", 0) > 0:
 		cost += Text.t(" + %d HP") % skill["hpCost"]
 	return Text.t("%sx %s %s · %s") % [Text.decimal(float(skill["multiplier"])), Text.t(Skills.ABBR.get(skill["stat"], skill["stat"])), Text.t(verb), cost]
 
 
-func _panel(size: Vector2, chosen: bool, lit: bool) -> PanelContainer:
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = size
-	panel.size = size
-	var fill := UiStyle.CARD if lit else Color(UiStyle.CARD, 0.55)
-	panel.add_theme_stylebox_override("panel", UiStyle.box(fill, UiStyle.LAMP if chosen else UiStyle.RIM, 8))
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return panel
+## The line at the card's foot, between its two lower corners.
+func _foot_room() -> Rect2:
+	return Book.box(_marks["card"]["button"]).grow_individual(24, 0, 24, 0)
+
+
+## The card's foot: E and what it does to the chosen one, or why not yet.
+func _foot(cell: Dictionary) -> void:
+	var entry: Dictionary = cell["entry"]
+	var does := ""
+	if _claimable(cell):
+		does = Text.t("walk this path")
+	elif cell["kind"] == "node" and Skills.can_buy(GameState.hero, entry):
+		does = Text.t("learn it for 1 point")
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 10)
+	var room := _foot_room()
+	row.position = room.position
+	row.custom_minimum_size = room.size
+	card.add_child(row)
+	if does != "":
+		if not Touch.enabled():
+			var cap := UiStyle.keys("{key:interact}")
+			cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			row.add_child(cap)
+		row.add_child(UiStyle.strong(does, 18, UiStyle.LAMP))
+		return
+	var why := _stands(cell)
+	row.add_child(Book.ink(why, Book.fitting(why, room.size.x, [18, 17, 16]), UiStyle.FADED))
+
+
+## Where a skill or a path stands that E does nothing to: its key on the
+## dock, or why it can't be learned or walked yet.
+func _stands(cell: Dictionary) -> String:
+	var entry: Dictionary = cell["entry"]
+	if _docked_as(cell) != "":
+		var key := _key_of(_docked_as(cell))
+		return Text.t("On key %d - press 1-6 to move it.") % key if key > 0 else Text.t("Not on the dock - press 1-6 to put it on that key.")
+	if cell["kind"] == "node":
+		return Text.t("Already learned.") if entry["id"] in GameState.hero.skill_nodes else _why_not(entry)
+	if entry["id"] in HeroRules.walked(GameState.hero):
+		return Text.t("Walked")
+	if GameState.hero.level < 5 * int(entry["tier"]):
+		return Text.t("Needs level %d") % (5 * int(entry["tier"]))
+	return Text.t("That path isn't yours to walk now.")
+
+
+## The dock key (1-6) a skill sits on, 0 if none.
+func _key_of(key: String) -> int:
+	var index := Skills.dock_keys(GameState.hero).find(key)
+	return index + 1 if index >= 0 and not Skills.docked(GameState.hero)[index].is_empty() else 0
 
 
 func _claimable(cell: Dictionary) -> bool:
@@ -286,11 +857,12 @@ func _claimable(cell: Dictionary) -> bool:
 	return Ranks.path_choices(GameState.hero).any(func(node: Dictionary) -> bool: return node["id"] == cell["entry"]["id"])
 
 
-## The keys along the bottom, the description's page keys first while it
-## runs long, in the caps of the hands on the game (PIX-487), and only
-## those that act on the chosen card (PIX-484): E where it learns a skill
-## or walks a path, 1-6 where a key can take it. Every card's keys and the
-## page's ran a path's footer off the canvas in a long tongue, the big type.
+# ---- the keys -------------------------------------------------------------------------
+
+## The keys along the desk, the card's page keys first while it runs long,
+## in the caps of the hands on the game (PIX-487), and only those that act
+## on the chosen one (PIX-484): E where it learns a skill or walks a path,
+## 1-6 where a key can take it.
 func _set_footer() -> void:
 	var cell: Dictionary = cells.get(selected, {})
 	var acts := ""
@@ -300,43 +872,12 @@ func _set_footer() -> void:
 		acts = "{key:interact}  learn      "
 	if _docked_as(cell) != "":
 		acts += "1-6  set key      "
-	footer = UiStyle.refooted(self, footer, Layout.footer_for(reader,
+	say_keys(Layout.footer_for(reader,
 		"Arrows  choose      " + acts + "{key:forget}  forget      {key:skills} / Esc  close"))
 
 
 func _hands_changed() -> void:
-	_set_footer()
-
-
-## The selected card in full at the foot of the page, its second line on
-## the page's inset. A third of the small type still stands on the page, as
-## it did (a path's card in a long tongue: paged, its keys ran the footer
-## off the canvas); the big type pages past two.
-func _describe() -> void:
-	Layout.read(reader, _described(), 2 if GameState.settings.large_text else 3, 2)
-	reader.position = Vector2(COLUMN_X[0], PAGE.end.y - UiStyle.INSET - 2 * Layout.line_of(reader))
-	_set_footer()
-
-
-func _described() -> String:
-	var cell: Dictionary = cells.get(selected, {})
-	if cell.is_empty():
-		return ""
-	var entry: Dictionary = cell["entry"]
-	if cell["kind"] == "path":
-		return Text.t("%s: %s  Signature: %s - %s") % [entry["name"], entry["blurb"], entry["signature"]["name"], entry["signature"]["description"]]
-	var hero := GameState.hero
-	var owned: bool = entry["id"] in hero.skill_nodes
-	var parts: Array[String] = [Text.t("%s: %s") % [entry["name"], entry["description"]]]
-	var numbers := _numbers(entry)
-	if numbers != "":
-		parts.append(numbers)
-	if owned and entry["kind"] == "active":
-		var key := _key_of(entry["id"])
-		parts.append(Text.t("On key %d - press 1-6 to move it.") % key if key > 0 else Text.t("Not on the dock - press 1-6 to put it on that key."))
-	elif not owned:
-		parts.append(Text.t("Learn it for 1 point.") if Skills.can_buy(hero, entry) else _why_not(entry) + ".")
-	return "  ".join(parts)
+	_describe()
 
 
 func _command(event: InputEvent) -> Callable:
@@ -362,10 +903,16 @@ func _command(event: InputEvent) -> Callable:
 	return command
 
 
+## Says `text` at the card's foot, in the place of what E does.
+func _tell(text: String) -> void:
+	status.text = text
+	_describe()
+
+
 ## F: forgetting (PIX-86) is the shrine's keeper's to do since PIX-331, one
 ## way to do it: F says who and where.
 func _forget() -> void:
-	status.text = Text.t("To forget, see %s at Pixelheim's shrine.") % Text.mid(Npcs.by_id(Skills.FORGETTER, [])["name"])
+	_tell(Text.t("To forget, see %s at Pixelheim's shrine.") % Text.mid(Npcs.by_id(Skills.FORGETTER, [])["name"]))
 
 
 ## On a phone, the tap bar's own buttons (PIX-214): the next key for the
@@ -401,7 +948,7 @@ func _bind(index: int) -> void:
 	var key := _docked_as(cell)
 	var name: String = "" if key == "" else (cell["entry"]["signature"]["name"] if key == "path" else cell["entry"]["name"])
 	if key == "":
-		status.text = "Only a skill you know can go on a key."
+		_tell("Only a skill you know can go on a key.")
 		return
 	if GameState.training.dock_skill(key, index):
 		Sound.play("skill_docked")
@@ -409,26 +956,31 @@ func _bind(index: int) -> void:
 	_layout()
 
 
-## To the next card that way: same column first, else the nearest one.
+## To the place that lies that way on the page.
 func _move(step: Vector2i) -> void:
-	var probe := selected + step
-	for i in 6:
-		if cells.has(probe):
-			selected = probe
-			break
-		if step.y != 0:
-			probe += step
+	var to := _toward(selected, step)
+	if to != selected:
+		_choose(to)
+
+
+## The place `step`'s way from `from`: the nearest ahead, one aside counted
+## further, one on the same bough (or both on the climb) nearer; `from`
+## itself where nothing lies that way.
+func _toward(from: Vector2i, step: Vector2i) -> Vector2i:
+	var best := from
+	var least := INF
+	for cell: Vector2i in cells:
+		var way := _place(cell) - _place(from)
+		var ahead := way.dot(Vector2(step))
+		var aside := absf(way.dot(Vector2(step).orthogonal()))
+		if ahead < 6.0 or aside > ahead * 2.2:
 			continue
-		# Sideways onto a shorter column: the nearest row there.
-		var best := Vector2i(-1, -1)
-		for cell: Vector2i in cells:
-			if cell.x == probe.x and (best.x < 0 or absi(cell.y - selected.y) < absi(best.y - selected.y)):
-				best = cell
-		if best.x >= 0:
-			selected = best
-		break
-	status.text = ""
-	_layout()
+		var kin: bool = cells[cell]["kind"] == cells[from]["kind"] and (cell.x == from.x or cells[cell]["kind"] == "path")
+		var far := (ahead + aside * 1.8) * (0.7 if kin else 1.0)
+		if far < least:
+			least = far
+			best = cell
+	return best
 
 
 func _act() -> void:
@@ -436,11 +988,10 @@ func _act() -> void:
 	if cell.is_empty():
 		return
 	var entry: Dictionary = cell["entry"]
+	status.text = ""
 	if cell["kind"] == "path":
 		if GameState.training.choose_path(entry["id"]):
 			Sound.play("path_chosen")
-			# The line over the tree now says who they walk as: once is enough.
-			status.text = ""
 		else:
 			status.text = "That path isn't yours to walk now."
 	elif GameState.training.buy_skill_node(entry["id"]):
@@ -450,10 +1001,13 @@ func _act() -> void:
 		var scene := get_tree().current_scene as World
 		if scene != null and scene.hud != null:
 			scene.hud.hint("forget")
+		_layout()
+		_grow_in(selected)
+		return
 	elif entry["id"] in GameState.hero.skill_nodes:
 		status.text = "Already learned."
 	else:
-		status.text = _why_not(entry) + "."
+		status.text = _why_not(entry)
 	_layout()
 
 
@@ -461,7 +1015,7 @@ func _act() -> void:
 func _why_not(entry: Dictionary) -> String:
 	var hero := GameState.hero
 	if entry.has("requires") and entry["requires"] not in hero.skill_nodes:
-		return Text.t("Requires the skill above")
+		return Text.t("Learn %s first") % Skills.node(hero.role_id, entry["requires"])["name"]
 	if hero.level < Skills.tier_level(entry):
 		return Text.t("Needs level %d") % Skills.tier_level(entry)
 	return Text.t("No skill points to spend")

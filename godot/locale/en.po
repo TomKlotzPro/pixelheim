@@ -1774,10 +1774,6 @@ msgid "Maren's letters - %d of %d delivered"
 msgstr "Maren's letters - %d of %d delivered"
 
 #: scripts/skills_screen.gd
-msgid "%s: %s  Signature: %s - %s"
-msgstr "%s: %s  Signature: %s - %s"
-
-#: scripts/skills_screen.gd
 msgid "Not on the dock - press 1-6 to put it on that key."
 msgstr "Not on the dock - press 1-6 to put it on that key."
 

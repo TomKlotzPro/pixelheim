@@ -56,7 +56,7 @@ func test_leaving_comes_last_and_is_called_close() -> void:
 func test_full_screens_set_their_title_in_one_place() -> void:
 	var sources := _scripts()
 	for file: String in FULL_SCREENS:
-		assert_true(sources[file].contains("UiStyle.title("), "%s titles with UiStyle.title" % file)
+		assert_true(sources[file].contains("UiStyle.title(") or sources[file].contains("open_book("), "%s titles with UiStyle.title, or as a page of the book does" % file)
 
 
 func test_gold_is_shown_one_way() -> void:
@@ -161,7 +161,7 @@ func test_a_skills_multiplier_reads_in_french() -> void:
 	Text.apply("fr")
 	var said := skills._numbers(entry)
 	Text.apply("en")
-	assert_string_starts_with(said, "×1,1 FOR en dégâts · 6 ")
+	assert_string_starts_with(said, "×1,1 FOR en dégâts · 6 ")
 
 
 ## PIX-690: the Goblin Digger's French tip ran the second page's card to the
