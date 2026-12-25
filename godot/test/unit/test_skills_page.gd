@@ -42,7 +42,7 @@ func test_no_name_stands_on_another_or_on_a_medallion() -> void:
 	for language: String in ["en", "fr"]:
 		Text.apply(language)
 		for role: String in CreateScreen.ROLES:
-			for level: int in [1, 20]:
+			for level: int in [1, 6, 9, 20]:
 				var page := _page(role, level)
 				var written := {}
 				for cell: Vector2i in page.names:
@@ -81,22 +81,26 @@ func test_the_arrows_go_from_every_place_to_every_other() -> void:
 
 
 func test_the_card_has_room_for_every_skills_numbers() -> void:
-	var card: Dictionary = Book.marks("skills")
+	var marks: Dictionary = Book.marks("skills")
 	for language: String in ["en", "fr"]:
 		Text.apply(language)
 		for role: String in CreateScreen.ROLES:
 			var page := _page(role, 14)
-			for cell: Vector2i in page.cells:
-				var entry: Dictionary = page.cells[cell]["entry"]
-				var path: bool = page.cells[cell]["kind"] == "path"
-				var room: float = (card["camp_card"]["signature"] if path else card["card"]["numbers"])[2] * Book.PX
-				var row := page._figures(entry, path, room)
-				if row == null:
-					# A word on its own: a rally's, or "You cannot be stunned."
-					assert_true(entry["kind"] == "active" or (entry["passive"] as Dictionary).values() == [true], "%s %s: %s changes nothing" % [role, language, entry["name"]])
-					continue
-				assert_lte(row.get_combined_minimum_size().x, room, "%s %s: %s's numbers" % [role, language, entry["name"]])
-				row.free()
+			for known: bool in [false, true]:
+				for cell: Vector2i in page.cells:
+					var entry: Dictionary = page.cells[cell]["entry"]
+					var path: bool = page.cells[cell]["kind"] == "path"
+					var name := "%s %s, known %s: %s" % [role, language, known, entry["name"]]
+					var room: float = (marks["camp_card"]["signature"] if path else marks["card"]["numbers"])[2] * Book.PX
+					var row := page._figures(entry, path, room)
+					if row == null:
+						# A rally, "You cannot be stunned.", or a bite a deeper skill betters.
+						assert_true(entry["kind"] == "active" or Skills.change(GameState.hero, GameState.pack, entry).is_empty(), "%s has no room" % name)
+						continue
+					assert_gt(row.get_child_count(), 0, name)
+					assert_lte(row.get_combined_minimum_size().x, room, name)
+					row.free()
+				GameState.hero.skill_nodes.assign(Skills.tree(role).map(func(entry: Dictionary) -> String: return entry["id"]))
 			page.free()
 
 
@@ -130,3 +134,58 @@ func test_a_skill_is_told_by_how_near_it_is() -> void:
 	assert_eq(SkillsScreen.state_of(hero, page.cells[Vector2i(1, 3)]["entry"]), "far", "needs the one before")
 	hero.skill_points = 0
 	assert_eq(SkillsScreen.state_of(hero, page.cells[Vector2i(1, 2)]["entry"]), "locked", "no point")
+
+
+## However fast the choice moves on, the card comes to rest in its corners
+## and the ring whole round the last one.
+func test_the_card_comes_to_rest_however_fast_the_choice_moves() -> void:
+	GameState.settings.reduce_motion = false
+	var page := _page("warrior", 12)
+	for i in 6:
+		page._choose(Vector2i(i % 3, 2 + i % 2))
+		await wait_process_frames(2)
+	page._choose(Vector2i(0, 2))
+	await get_tree().create_timer(0.5).timeout
+	assert_eq(page.card.position, Vector2.ZERO)
+	assert_eq(page.card.modulate.a, 1.0)
+	assert_eq(page.reader.position.x, Book.marks("skills")["card"]["name"][0] * 3.0)
+	assert_eq(page.ring.get_children().map(func(stroke: Control) -> bool: return stroke.visible), [false, false, false, true])
+	assert_eq(page.threads.map(func(thread: SkillsScreen.RedThread) -> float: return thread.out), [1.0, 1.0])
+
+
+## Every place takes a finger (44 px at least) and no other's.
+func test_a_finger_chooses_every_place() -> void:
+	GameState.settings.reduce_motion = true
+	var page := _page("mage", 12)
+	var rooms: Array[Control] = []
+	for node in page.book.get_children():
+		if (node as Control).mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND:
+			rooms.append(node)
+	assert_eq(rooms.size(), 25, "24 places and the card's foot")
+	for room in rooms:
+		assert_gte(minf(room.size.x, room.size.y), 44.0)
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	for cell: Vector2i in page.cells:
+		if cell == page.selected:
+			continue
+		var under := rooms.filter(func(room: Control) -> bool: return room.get_rect().has_point(Book.at(page._mark(cell))))
+		assert_eq(under.size(), 1, "one room under %s" % cell)
+		(under[0] as Control).gui_input.emit(press)
+		assert_eq(page.selected, cell)
+
+
+## What a path or a skill does is read whole at the normal size: only Large
+## reading text pages.
+func test_every_card_is_read_whole_at_the_normal_size() -> void:
+	for language: String in ["en", "fr"]:
+		Text.apply(language)
+		for role: String in CreateScreen.ROLES:
+			var page := _page(role, 20)
+			for cell: Vector2i in page.cells:
+				page.selected = cell
+				page._layout()
+				await wait_process_frames(2)
+				assert_false(Layout.runs_long(page.reader), "%s %s: %s pages" % [role, language, page.cells[cell]["entry"]["name"]])
+			page.free()

@@ -247,8 +247,8 @@ static func change(hero: HeroState, pack: InventoryState, entry: Dictionary) -> 
 		var mark: Dictionary = now.get("inflicts", {})
 		if not mark.is_empty():
 			var had: Dictionary = was["inflicts"]
-			row.call(Text.t(INFLICTS[mark["kind"]][0]), _share(had["chance"]), _share(mark["chance"]))
-			row.call(Text.t(INFLICTS[mark["kind"]][1]), str(int(had["power"])), str(int(mark["power"])))
+			row.call(Text.t(INFLICTS[mark["kind"]]), _share(had["chance"]), _share(mark["chance"]))
+			row.call(Text.t("Damage a second"), str(int(had["power"])), str(int(mark["power"])))
 		row.call(Text.t("Costs"), "%d %s" % [was["mpCost"], resource_label(hero.role_id)], "%d %s" % [now["mpCost"], resource_label(hero.role_id)])
 		row.call(Text.t("Costs"), "%d %s" % [was.get("hpCost", 0), Text.t("HP")], "%d %s" % [now.get("hpCost", 0), Text.t("HP")])
 	var had := HeroRules.passives(before, pack)
@@ -261,11 +261,11 @@ static func change(hero: HeroState, pack: InventoryState, entry: Dictionary) -> 
 	row.call(Text.t("%s a kill") % resource_label(hero.role_id), str(int(had["killRefundMp"])), str(int(has["killRefundMp"])))
 	row.call(Text.t("You carry"), str(carry_capacity(before, pack)), str(carry_capacity(after, pack)))
 	var roll := float(Bestiary.dodge_rules()["cooldown"])
-	row.call(Text.t("Dodge again in"), _seconds(roll * (1.0 - float(had["dodgeCooldown"]))), _seconds(roll * (1.0 - float(has["dodgeCooldown"]))))
+	row.call(Text.t("Dodge every"), _seconds(roll * (1.0 - float(had["dodgeCooldown"]))), _seconds(roll * (1.0 - float(has["dodgeCooldown"]))))
 	if has["attackInflict"] != null:
 		var bite: Dictionary = has["attackInflict"]
 		var bit: Dictionary = had["attackInflict"] if had["attackInflict"] != null else {"chance": 0.0, "power": 0}
-		row.call(Text.t("Your blows burn" if bite["kind"] == "burn" else "Your blows poison"), _share(bit["chance"]), _share(bite["chance"]))
+		row.call(Text.t(INFLICTS[bite["kind"]]), _share(bit["chance"]), _share(bite["chance"]))
 	return rows
 
 
@@ -274,10 +274,8 @@ const SHARES := {
 	"critChance": "Crit chance", "lowHpBonus": "Below 30% HP", "lifeSteal": "Your blows heal",
 	"skillPower": "Skill power", "healBonus": "Your heals", "goldBonus": "Gold from kills", "moveSpeed": "Pace",
 }
-## An ailment's chance and its bite, as `change` calls them.
-const INFLICTS := {
-	"stun": ["Chance to stun", "Stun"], "poison": ["Chance to poison", "Poison a second"], "burn": ["Chance to burn", "Burn a second"],
-}
+## An ailment's chance, as `change` calls it.
+const INFLICTS := {"stun": "Stun chance", "poison": "Poison chance", "burn": "Burn chance"}
 
 
 static func _share(value: float) -> String:

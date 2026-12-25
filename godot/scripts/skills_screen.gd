@@ -23,6 +23,9 @@ const TOUCH_ROOM := 23
 const REACH := 12.6
 const KEY_BOX := Rect2(6, -14, 9, 11)
 const LEVEL_BOX := Rect2(3, -14, 14, 13)
+## The bud over a skill a point can learn (bud.png), which lies under the
+## names.
+const BUD_BOX := Rect2(-5, -18, 11, 7)
 ## The pages' edges and the fold, which no name crosses.
 const EDGES := Vector2(15, 262)
 const FOLD := Rect2(212.5, 0, 2, 240)
@@ -64,6 +67,8 @@ var reader: ScrollContainer
 var status: Label
 var _marks := {}
 var _pin: Control
+## The ring, the thread and the card on their way to a new choice.
+var _moving: Tween
 var _painted: ShaderMaterial
 var _grown := PackedFloat32Array()
 
@@ -125,7 +130,8 @@ func _open() -> void:
 	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	book.add_child(status)
 	_pin = _layer("pin")
-	_press_room(Book.box(_marks["card"]["button"]), _act)
+	# The whole foot of the card for a finger, from its rule down.
+	_press_room(_foot_room().grow_individual(0, 3, 0, 12), _act)
 	for cell: Vector2i in cells:
 		var room := Rect2(_place(cell) * Book.PX, Vector2.ZERO).grow(TOUCH_ROOM / 2.0 * Book.PX)
 		_press_room(room, _press.bind(cell))
@@ -200,8 +206,7 @@ func _draw_tree(hero: HeroState) -> void:
 			_grown[_number(cell)] = 1.0
 	_painted.set_shader_parameter("grown", _grown)
 	for layer: String in [art + "animal", "pressed", "mountain", "dragon", "fold"]:
-		if Book.doc()["places"].has(layer + ".png"):
-			book.add_child(Book.piece(layer))
+		book.add_child(Book.piece(layer))
 
 
 ## A skill's number in the tree's `owner` picture.
@@ -223,13 +228,11 @@ func _grow_in(cell: Vector2i) -> void:
 	_grow(0.0, cell)
 	var tween := create_tween().set_parallel()
 	tween.tween_method(_grow.bind(cell), 0.0, 1.0, LEARN_S)
-	var place: Array = _mark(cell)
-	var acorn := Book.stamp("acorn", place)
+	var acorn := Book.stamp("acorn", _mark(cell))
 	var lands := acorn.position
 	var row: Dictionary = _marks["points"]
-	var leaves := Book.stamp("acorn", [row["acorns"][0] + row["step"][0] * mini(GameState.hero.skill_points, int(row["most"]) - 1), row["acorns"][1]])
-	acorn.position = leaves.position
-	leaves.free()
+	var last := mini(GameState.hero.skill_points, int(row["most"]) - 1)
+	acorn.position += (Vector2(row["acorns"][0] + row["step"][0] * last, row["acorns"][1]) - _place(cell)) * Book.PX
 	book.add_child(acorn)
 	var top := minf(acorn.position.y, lands.y) - 60.0
 	tween.tween_property(acorn, "position:x", lands.x, FALL_S)
@@ -265,37 +268,44 @@ func _place(cell: Vector2i) -> Vector2:
 	return Vector2(mark[0], mark[1])
 
 
-## Where each skill's name is written: {lines, px, mid, top} in the book's
-## pixels (px the type's), the largest and the least aside that stands clear
-## of every medallion and its key, of the page's edges and the fold, and of
-## the names already written.
+## Where each skill's name is written (`_spot`): clear of every medallion and
+## its key, of the page's edges and the fold, of the names already written,
+## and of the buds where it can.
 func _spots() -> Dictionary:
 	var out := {}
 	var taken: Array[Rect2] = [FOLD]
+	var buds: Array[Rect2] = []
 	var seats: Array[Vector2] = []
-	for cell: Vector2i in cells:
-		if cells[cell]["kind"] == "node":
-			seats.append(_place(cell))
-			taken.append(_corner(cell))
-	for cell: Vector2i in cells:
-		if cells[cell]["kind"] == "path":
-			continue
-		var name: String = cells[cell]["entry"]["name"]
-		var least := INF
-		var top: float = _marks["names"]["%d,%d" % [cell.x, cell.y - 2]]["box"][1] + 3.6
-		var spot := {"lines": Book.broken(name, 2, 16), "px": 16, "mid": _place(cell).x, "top": top}
-		for px: int in [18, 17, 16]:
-			for rows: int in [1, 2]:
-				var lines := Book.broken(name, rows, px)
-				var leans := _lean(_place(cell).x, top, lines, px, seats, taken)
-				var cost := absf(leans) + (rows - 1) * 5.0 + (18 - px) * 4.0 + maxf(0.0, Book.widest(lines, px) / Book.PX - WIDE)
-				if lines.size() == rows and cost < least:
-					least = cost
-					spot = {"lines": lines, "px": px, "mid": _place(cell).x + leans, "top": top}
+	var nodes := cells.keys().filter(func(cell: Vector2i) -> bool: return cells[cell]["kind"] == "node")
+	for cell: Vector2i in nodes:
+		seats.append(_place(cell))
+		taken.append(_corner(cell))
+		if cells[cell]["entry"]["id"] not in GameState.hero.skill_nodes and not _early(cells[cell]["entry"]):
+			buds.append(Rect2(_place(cell) + BUD_BOX.position, BUD_BOX.size))
+	for cell: Vector2i in nodes:
+		var spot := _spot(cell, seats, taken + buds)
+		if spot["cost"] == INF:
+			spot = _spot(cell, seats, taken)
 		out[cell] = spot
-		for line: Rect2 in _line_boxes(spot):
-			taken.append(line)
+		taken.append_array(_line_boxes(spot))
 	return out
+
+
+## A name's place: {lines, px, mid, top, cost} in the book's pixels (px the
+## type's), the largest and the least aside that is clear of `seats` and
+## `taken`; `cost` INF where nothing is.
+func _spot(cell: Vector2i, seats: Array[Vector2], taken: Array[Rect2]) -> Dictionary:
+	var name: String = cells[cell]["entry"]["name"]
+	var top: float = _marks["names"]["%d,%d" % [cell.x, cell.y - 2]]["box"][1] + 3.6
+	var spot := {"lines": Book.broken(name, 2, 16), "px": 16, "mid": _place(cell).x, "top": top, "cost": INF}
+	for px: int in [18, 17, 16]:
+		for rows: int in [1, 2]:
+			var lines := Book.broken(name, rows, px)
+			var leans := _lean(_place(cell).x, top, lines, px, seats, taken)
+			var cost := absf(leans) + (rows - 1) * 5.0 + (18 - px) * 4.0 + maxf(0.0, Book.widest(lines, px) / Book.PX - WIDE)
+			if lines.size() == rows and cost < spot["cost"]:
+				spot = {"lines": lines, "px": px, "mid": _place(cell).x + leans, "top": top, "cost": cost}
+	return spot
 
 
 ## The box at a medallion's corner: the level that opens a skill still too
@@ -359,6 +369,7 @@ func _layout() -> void:
 	for cell: Vector2i in cells:
 		if cells[cell]["kind"] == "node" and state_of(hero, cells[cell]["entry"]) == "ready":
 			view.add_child(Book.stamp("glow_ready", _mark(cell)))
+			view.add_child(Book.stamp("bud", _mark(cell)))
 	for cell: Vector2i in cells:
 		if cells[cell]["kind"] == "node":
 			_write_name(cell, state_of(hero, cells[cell]["entry"]))
@@ -366,7 +377,7 @@ func _layout() -> void:
 		if cells[cell]["kind"] == "node":
 			view.add_child(_seat(cell, state_of(hero, cells[cell]["entry"])))
 	_climb(hero)
-	_ring(false)
+	_ring()
 	_describe()
 
 
@@ -387,8 +398,9 @@ func _write_points(hero: HeroState) -> void:
 		return
 	var note := Book.ink("\n".join(Book.broken(waiting, 1 if Book.wide(waiting, 18) < 200.0 else 3, 18)), 18, UiStyle.FADED)
 	note.position = Book.box(_marks["title"]).position + Vector2(0, 42)
+	view.add_child(note)  # In the tree, or it measures in another type.
 	_paper(view, Rect2(note.position / Book.PX, note.get_combined_minimum_size() / Book.PX).grow_individual(2, 0, 2, 1))
-	view.add_child(note)
+	view.move_child(note, -1)
 
 
 ## A line of ink written round `mid`, `at` the middle of its small letters,
@@ -449,8 +461,6 @@ func _seat(cell: Vector2i, state: String) -> Control:
 		var level := str(Skills.tier_level(entry))
 		for i in level.length():
 			caps.add_child(_digit(int(level[i]), _place(cell) + Vector2(roundi(LEVEL_BOX.get_center().x - level.length() * 2.0 + 0.5) + i * 4, -11)))
-	if state == "ready":
-		pieces.append(Book.stamp("bud", mark))
 	for piece in pieces:
 		piece.position -= seat.position
 		seat.add_child(piece)
@@ -546,9 +556,9 @@ func _name_camp(cell: Vector2i, flag: String) -> void:
 	var room := Book.box(written["box"])
 	# Clear of the ring drawn round the chosen camp.
 	if written["align"] == "right":
-		room.end.x = minf(room.end.x, (_place(cell).x - 16.0) * Book.PX)
+		room.end.x = minf(room.end.x, (_place(cell).x - 17.0) * Book.PX)
 	else:
-		var from := maxf(room.position.x, (_place(cell).x + 17.0) * Book.PX)
+		var from := maxf(room.position.x, (_place(cell).x + 18.0) * Book.PX)
 		room.size.x += room.position.x - from
 		room.position.x = from
 	var bold := flag in ["here", "ready"]
@@ -578,27 +588,46 @@ func _choose(cell: Vector2i) -> void:
 	selected = cell
 	status.text = ""
 	Sound.play("ui_tick")
-	_ring(not GameState.settings.reduce_motion)
+	if _moving != null:
+		_moving.kill()
+	_ring()
 	_describe()
-	if not GameState.settings.reduce_motion:
-		# The card slides under its corners.
-		var tween := create_tween().set_parallel()
-		for part: Control in [card, reader]:
-			var rests := part.position
-			part.position.x += 12.0
-			part.modulate.a = 0.0
-			tween.tween_property(part, "position", rests, 0.16).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-			tween.tween_property(part, "modulate:a", 1.0, 0.12)
+	if GameState.settings.reduce_motion:
+		return
+	# The pen goes round it in four strokes, then the thread runs to the
+	# card, which slides under its corners.
+	_moving = create_tween().set_parallel()
+	_stroke(0)
+	_moving.tween_method(_stroke, 0, 3, RING_S)
+	_pull(0.0)
+	_moving.tween_method(_pull, 0.0, 1.0, RING_S).set_delay(RING_S)
+	for part: Control in [card, reader]:
+		var rests := part.position
+		part.position.x += 12.0
+		part.modulate.a = 0.0
+		_moving.tween_property(part, "position", rests, 0.16).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		_moving.tween_property(part, "modulate:a", 1.0, 0.12)
 
 
-## The pen's ring round the chosen one, drawn in four strokes when it
-## `moves`, and the thread from it to the card's pin.
-func _ring(moves: bool) -> void:
+## How far round the pen is: the last stroke is the whole ring.
+func _stroke(step: int) -> void:
+	for stroke in ring.get_children():
+		(stroke as Control).visible = stroke.get_index() == step
+
+
+## How much of the thread is out, 0 to 1.
+func _pull(out: float) -> void:
+	for thread in threads:
+		thread.out = out
+
+
+## The pen's ring round the chosen one, and the thread from it to the card's
+## pin.
+func _ring() -> void:
 	Layout.clear(ring)
 	for step in range(1, 5):
-		var stroke := Book.stamp("%schosen_%d" % ["camp_" if cells[selected]["kind"] == "path" else "", step], _mark(selected))
-		stroke.visible = step == 4
-		ring.add_child(stroke)
+		ring.add_child(Book.stamp("%schosen_%d" % ["camp_" if cells[selected]["kind"] == "path" else "", step], _mark(selected)))
+	_stroke(3)
 	# A camp's thread drops down the mountain to the middle of the card's top,
 	# clear of the names beside the climb.
 	var mark: Array = _marks["pin"]
@@ -610,22 +639,15 @@ func _ring(moves: bool) -> void:
 	for thread in threads:
 		thread.from = (_place(selected) + (pin - _place(selected)).normalized() * 17.0).round()
 		thread.to = pin
-		thread.out = 0.0 if moves else 1.0
-	if moves:
-		var tween := create_tween()
-		tween.tween_method(func(step: int) -> void:
-			for stroke in ring.get_children():
-				(stroke as Control).visible = stroke.get_index() == step
-		, 0, 3, RING_S)
-		tween.tween_method(func(out: float) -> void:
-			for thread in threads:
-				thread.out = out
-		, 0.0, 1.0, RING_S)
+	_pull(1.0)
 
 
 ## The chosen one on its card.
 func _describe() -> void:
 	Layout.clear(card)
+	card.position = Vector2.ZERO
+	card.modulate.a = 1.0
+	reader.modulate.a = 1.0
 	var cell: Dictionary = cells.get(selected, {})
 	if cell.is_empty():
 		return
@@ -655,15 +677,19 @@ func _describe() -> void:
 	reader.position = room.position
 	reader.custom_minimum_size.x = room.size.x
 	reader.size.x = room.size.x
-	if not large:
+	if not large and not Book.fitted(details, says, room.size, [20, 18, 17, 16]) and numbers != null:
+		# No room for both: what it does comes before its numbers.
+		numbers.free()
+		numbers = null
+		room.size.y += foot[3] * Book.PX
 		Book.fitted(details, says, room.size, [20, 18, 17, 16])
-	Layout.read(reader, says, maxi(1, Book.lines_in(details, room.size.y)))
+	var lines := maxi(1, Book.lines_in(details, room.size.y))
+	Layout.read(reader, says, lines, lines)
 	if numbers != null:
 		numbers.position = Book.box(foot).position
 		numbers.size = Book.box(foot).size
 		if path:
 			numbers.alignment = BoxContainer.ALIGNMENT_CENTER
-		card.add_child(numbers)
 	if status.text == "":
 		_foot(cell)
 	_set_footer()
@@ -707,6 +733,7 @@ func _figures(entry: Dictionary, path: bool, room: float) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 8)
+	card.add_child(row)  # In the tree, or it measures in another type.
 	var own := _numbers({"skill": entry["signature"]} if path else entry)
 	if path:
 		row.add_child(Book.ink(entry["signature"]["name"], 17, UiStyle.INK, true))
@@ -721,14 +748,19 @@ func _figures(entry: Dictionary, path: bool, room: float) -> HBoxContainer:
 				called.custom_minimum_size.x = minf(Layout.words_width(called), room - figures.get_combined_minimum_size().x - 8.0)
 				Layout.ellipsis(called)
 	if not path and entry["kind"] != "active":
-		for change: Array in Skills.change(GameState.hero, GameState.pack, entry):
-			var said: Array[Control] = [Book.ink(change[0], 17, UiStyle.FADED), Book.ink(change[2], 18, UiStyle.GAIN, true)]
+		var changes := Skills.change(GameState.hero, GameState.pack, entry)
+		# Two of them a size smaller, so that both have room.
+		var px := 17 if changes.size() > 1 else 18
+		if changes.size() > 1:
+			row.add_theme_constant_override("separation", 6)
+		for change: Array in changes:
+			var said: Array[Control] = [Book.ink(change[0], px - 1, UiStyle.FADED), Book.ink(change[2], px, UiStyle.GAIN, true)]
 			# Before and after while it's to be learned; what it gives once it is.
 			if entry["id"] not in GameState.hero.skill_nodes:
 				var arrow := Book.drawn(Book.texture("arrow"), Vector2.ZERO)
 				arrow.custom_minimum_size = arrow.size
 				arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-				said.insert(1, Book.ink(change[1], 18, UiStyle.FADED, true))
+				said.insert(1, Book.ink(change[1], px, UiStyle.FADED, true))
 				said.insert(2, arrow)
 			for piece in said:
 				row.add_child(piece)
@@ -785,7 +817,7 @@ func _foot(cell: Dictionary) -> void:
 	card.add_child(row)
 	if does != "":
 		if not Touch.enabled():
-			var cap := UiStyle.keys(Controls.say("{key:interact}"))
+			var cap := UiStyle.keys("{key:interact}")
 			cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			row.add_child(cap)
 		row.add_child(UiStyle.strong(does, 18, UiStyle.LAMP))
