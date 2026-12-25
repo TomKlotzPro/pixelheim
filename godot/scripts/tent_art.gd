@@ -87,7 +87,7 @@ static func pitch(view: MapView, root: Node2D, cell: Vector2i, name: String, spa
 		glow.set_meta("spawn", spawn)
 		view.hut_glows.append(glow)
 	if facts["smoke"] != null:
-		SettlementsLayer._add_smoke_thread(view, Vector2(cell * TILE) + AT + Vector2(float(facts["smoke"][0]), float(facts["smoke"][1])), "camp")
+		SettlementsLayer.add_smoke_thread(view, Vector2(cell * TILE) + AT + Vector2(float(facts["smoke"][0]), float(facts["smoke"][1])), "camp")
 	MapLayer.cast(view, Vector2(cell * TILE) + Vector2(TILE, TILE), float(facts["wide"]), float(facts["tall"]))
 
 

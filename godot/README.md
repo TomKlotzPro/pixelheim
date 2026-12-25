@@ -810,6 +810,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/storm.gd` — A thunderstorm over the hero, frame by frame (PIX-491)
 - `scripts/streets.gd` — Paving in the Medieval Age's stone (PIX-307).
 - `scripts/telegraph.gd` — A danger marked on the ground before it lands (PIX-150, shared by the bosses and, PIX-155, the elites)
+- `scripts/tent_art.gd` — The tents people and packs sleep in, one to each folk, pitched in the world.
 - `scripts/throne_screen.gd` — Morvax's choice (PIX-253 step 10; the old throne's choice, PIX-157, re-aimed): the courier's last word.
 - `scripts/title_entrance.gd` — The title's entrance on a launch (PIX-392, PIX-574): the loading picture comes alive.
 - `scripts/title_screen.gd` — The title (PIX-139): PIXELHEIM cut in gold over the game itself (PIX-574), and the menu: Continue, New Game (hero creation), the saves, options, or What's new.

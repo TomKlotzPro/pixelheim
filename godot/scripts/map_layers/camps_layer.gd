@@ -42,6 +42,9 @@ const STASH_AT := [
 	Vector2i(2, -1), Vector2i(-1, -1), Vector2i(2, 1), Vector2i(-1, 1), Vector2i(2, 2), Vector2i(-1, 2),
 	Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(1, 1),
 ]
+## The cells a tent stands up into, from its left cell: what lies low there
+## is lost behind it.
+const RISE := [Vector2i.UP, Vector2i(1, -1), Vector2i(0, -2), Vector2i(1, -2)]
 const LOG_AT := [
 	Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.UP,
 	Vector2i(-1, 1), Vector2i(1, 1), Vector2i(-1, -1), Vector2i(1, -1),
@@ -117,10 +120,10 @@ static func plan_in(view: MapView, camps: Dictionary) -> void:
 		# Its neighbour wears a wanted poster: the bounties (PIX-156).
 		view.camps[Town.bounty_board()] = {"kind": "board", "tile": PROJECT_BOARD, "wanted": true}
 		# A festival day's tents (PIX-159), wherever the ground is open, each
-		# whole across two cells (TentArt). Shade's
-		# one-tile ones were his houses' gables, open where the wall goes on
-		# below, and on the square's border its flags' edge ran right under
-		# them: Tom saw their lower half cut off (test_square).
+		# whole across two cells (TentArt). Shade's one-tile ones were his
+		# houses' gables, open where the wall goes on below, and on the
+		# square's border its flags' edge ran right under them: Tom saw their
+		# lower half cut off (test_square).
 		if GameState.holdings.festival_on():
 			for stall: Dictionary in Town.festival("stalls"):
 				var at := Vector2i(int(stall["x"]), int(stall["y"]))
@@ -228,9 +231,14 @@ static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
 	var rails: Dictionary = plan["rails"]
 	var home := Vector2i(spawn["x"], spawn["y"])
 	var region := map.region_at(home)
+	# A pack in a pocket (the Ash's first: three cells open round its home)
+	# keeps them all, its bedroll before its tent's door: beside it, it lay
+	# in the pocket's mouth, and no hero walked in (flow pack-pocket-straight).
+	var pocket := LOG_AT.filter(func(step: Vector2i) -> bool: return map.is_walkable(home + step)).size() < 5
 	var fits := func(cell: Vector2i) -> bool:
 		var off := cell - home
-		return not stood.has(cell) and maxi(absi(off.x), absi(off.y)) <= CAMP_REACH and map.is_walkable(cell) \
+		var far := maxi(absi(off.x), absi(off.y))
+		return not stood.has(cell) and far <= CAMP_REACH and not (pocket and far < 2) and map.is_walkable(cell) \
 				and not Hamlet.is_way(map.id, map.tile_at(cell)) and map.region_at(cell) == region and not map.portals.has(cell) and not rails.has(cell) and not shut.has(cell) and not dressing.has(cell)
 	# Nothing of another camp's within a cell of `cell`, but `mine`, nor
 	# a chest, nor (`low`: a fire, log or stash) the dressing or a house
@@ -257,6 +265,9 @@ static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
 				if lows.has(left + Vector2i(x, y)):
 					return false
 		return true
+	# No house nor way in where a tent at `left` stands up to.
+	var open_above := func(left: Vector2i) -> bool:
+		return not RISE.any(func(step: Vector2i) -> bool: return map.portals.has(left + step) or NightShadows.is_house(map.tile_at(left + step)))
 	# The first of the stash's cells (`by`, stash_ring) open and closing
 	# no way on, with `also` covered too.
 	var stash_at := func(by: Array[Vector2i], also: Dictionary) -> Vector2i:
@@ -291,8 +302,9 @@ static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
 						spots.append(cell)
 	# The bedroll at `bed`, and the fire and log ("bed", "fire", "log") that
 	# find a place round it and a tent at `tent`, and how well its fire lies
-	# ("rank", FIRE_*); {} where the bedroll finds none. `shut` left as it was.
-	var lay := func(tent: Vector2i, bed: Vector2i) -> Dictionary:
+	# ("rank", FIRE_*); {} where the bedroll finds none, no fire where none
+	# lies better than `over`. `shut` left as it was.
+	var lay := func(tent: Vector2i, bed: Vector2i, over: int) -> Dictionary:
 		var laid := {"bed": bed}
 		var mine: Array[Vector2i] = [tent, tent + Vector2i.RIGHT]
 		shut[tent] = true
@@ -311,17 +323,18 @@ static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
 		# wider than its cell, and its claws lay over the fire's ring), nor
 		# by the water, whose edge and foam spill over a cell's side
 		# (PIX-601: the crabs' log lay half over the sea, their fire on the
-		# foam line), nor right behind the tent, where it would be lost.
+		# foam line), nor right behind the tent.
 		var spare := func(cell: Vector2i) -> bool:
 			for step: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
 				if stood.has(cell + step):
 					return false
 			return not by_water(map, cell) and cell - tent not in [Vector2i.UP, Vector2i(1, -1)] and clear.call(cell)
-		# And a fire off a ridge's rim (by_rim).
+		# And a fire off a ridge's rim (by_rim), and nowhere behind the tent.
 		var hearth := func(cell: Vector2i) -> bool:
-			return not by_rim(map, cell) and spare.call(cell)
+			return not by_rim(map, cell) and cell - tent not in RISE and spare.call(cell)
 		# The log by a fire at `fire`, alone and nowhere a foe stands by; a
-		# cell clear of the bedroll first (side by side they read as one).
+		# cell clear of the bedroll first (side by side they read as one),
+		# and in sight (the mountain road's third has no place but behind).
 		var log_by := func(fire: Vector2i) -> Vector2i:
 			var held := shut.has(fire)
 			shut[fire] = true
@@ -329,7 +342,7 @@ static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
 			var near: Array[Vector2i] = []
 			for clear_of_it: bool in [true, false]:
 				for offset: Vector2i in LOG_AT:
-					if _far(fire + offset, bed) == clear_of_it:
+					if (_far(fire + offset, bed) and fire + offset - tent not in RISE) == clear_of_it:
 						near.append(fire + offset)
 			var cell := _first(near, func(at: Vector2i) -> bool: return alone.call(at, mine, true) and spare.call(at))
 			mine.pop_back()
@@ -343,14 +356,14 @@ static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
 					and alone.call(cell, mine, true) and hearth.call(cell) and (log_by.call(cell) as Vector2i).x >= 0
 		var fire := _first(spots, func(cell: Vector2i) -> bool: return cell.y > tent.y and aside.call(cell))
 		laid["rank"] = FIRE_BEFORE
-		if fire.x < 0:
+		if fire.x < 0 and over < FIRE_ASIDE:
 			# Those before the tent were just asked (each asks Ways.kept_open).
 			fire = _first(spots, func(cell: Vector2i) -> bool: return cell.y <= tent.y and aside.call(cell))
 			laid["rank"] = FIRE_ASIDE
-		if fire.x < 0:
+		if fire.x < 0 and over < FIRE_CLEAR:
 			fire = _first(ring, func(cell: Vector2i) -> bool: return _apart(cell, tent) == 2 and hearth.call(cell))
 			laid["rank"] = FIRE_CLEAR
-		if fire.x < 0:
+		if fire.x < 0 and over < FIRE_BY:
 			fire = _first(ring, func(cell: Vector2i) -> bool: return _apart(cell, tent) <= 2 and hearth.call(cell))
 			laid["rank"] = FIRE_BY
 		if fire.x >= 0:
@@ -372,39 +385,45 @@ static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
 	var tent := Vector2i(-1, -1)
 	var laid := {}
 	var best := -1
-	for left: Vector2i in lefts:
-		# Asked here, a tent at a time: the first that fits is nearly
-		# always the one kept, and asking all of them first made
-		# entering a map four times slower (Ways.kept_open, #606).
-		var both: Array[Vector2i] = [left, left + Vector2i.RIGHT]
-		if not (fits.call(left) and fits.call(left + Vector2i.RIGHT) and takes.call(both, stash_ring(home, left))):
-			continue
-		# A tent by another camp's pieces, or standing up into its fire,
-		# only when no other tent is whole.
-		var apart: bool = alone.call(left, [], false) and alone.call(left + Vector2i.RIGHT, [], false) and peak_clear.call(left)
-		if best >= FIRE_BY and not apart:
-			continue
-		# The bedroll moves round its tent before the tent does.
-		for offset: Vector2i in BEDROLL_AT:
-			var round: Dictionary = lay.call(left, left + offset)
-			if round.is_empty():
+	# Round each tent the first bedroll with the whole camp by it, then, where
+	# no fire lies best so, the others too (asked of every camp, they took
+	# Blackiron's over twice as long).
+	for others: bool in [false, true]:
+		for left: Vector2i in lefts:
+			# Asked here, a tent at a time: the first that fits is nearly
+			# always the one kept, and asking all of them first made
+			# entering a map four times slower (Ways.kept_open, #606).
+			var both: Array[Vector2i] = [left, left + Vector2i.RIGHT]
+			if not (fits.call(left) and fits.call(left + Vector2i.RIGHT) and open_above.call(left) and takes.call(both, stash_ring(home, left))):
 				continue
-			var whole: int = round["rank"] if round.has("fire") and round.has("log") else 0
-			whole = whole if apart else mini(whole, FIRE_BY)
-			if offset in [Vector2i.DOWN, Vector2i(1, 1)]:
-				whole = mini(whole, FIRE_CLEAR)
-			# Nor one that leaves its stash only a poor place.
-			if whole > maxi(best, FIRE_BY):
-				var also := {left: true, left + Vector2i.RIGHT: true, round["bed"]: true, round["fire"]: true, round["log"]: true}
-				if crammed(stash_at.call(stash_ring(home, left, round["bed"]), also), left, round["bed"]):
-					whole = FIRE_BY
-			if whole > best:
-				best = whole
-				tent = left
-				laid = round
-			# The first bedroll with the whole camp round it: asking the rest
-			# too took Blackiron's camps over twice as long.
-			if whole > FIRE_BY or best == FIRE_BEFORE:
+			# A tent by another camp's pieces, or standing up into its fire,
+			# only when no other tent is whole.
+			var apart: bool = alone.call(left, [], false) and alone.call(left + Vector2i.RIGHT, [], false) and peak_clear.call(left)
+			if best >= FIRE_BY and not apart:
+				continue
+			for offset: Vector2i in BEDROLL_AT:
+				var before := not pocket and offset in [Vector2i.DOWN, Vector2i(1, 1)]
+				if before and best >= FIRE_CLEAR:
+					continue
+				var round: Dictionary = lay.call(left, left + offset, best)
+				if round.is_empty():
+					continue
+				var whole: int = round["rank"] if round.has("fire") and round.has("log") else 0
+				whole = whole if apart else mini(whole, FIRE_BY)
+				if before:
+					whole = mini(whole, FIRE_CLEAR)
+				# Nor one that leaves its stash only a poor place.
+				if whole > maxi(best, FIRE_BY):
+					var also := {left: true, left + Vector2i.RIGHT: true, round["bed"]: true, round["fire"]: true, round["log"]: true}
+					if crammed(stash_at.call(stash_ring(home, left, round["bed"]), also), left, round["bed"]):
+						whole = FIRE_BY
+				if whole > best:
+					best = whole
+					tent = left
+					laid = round
+				if best == FIRE_BEFORE or (best > FIRE_BY and not others):
+					break
+			if best == FIRE_BEFORE:
 				break
 		if best == FIRE_BEFORE:
 			break
@@ -969,7 +988,7 @@ static func _add_camp_fire(view: MapView, root: Node2D, cell: Vector2i) -> void:
 	embers.position = at - Vector2(0, size.y)
 	embers.z_index = 6
 	root.add_child(embers)
-	SettlementsLayer._add_smoke_thread(view, Vector2(cell * TILE) + CAMP_FLAME - Vector2(0, size.y - 4), "camp")
+	SettlementsLayer.add_smoke_thread(view, Vector2(cell * TILE) + CAMP_FLAME - Vector2(0, size.y - 4), "camp")
 
 
 static var _poster: ImageTexture

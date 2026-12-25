@@ -157,7 +157,7 @@ func test_packs_camp_beside_their_homes() -> void:
 			# hid half the Deepwood trolls').
 			assert_false(CampsLayer.by_rim(map, fire), "%s's fire at %s: off the rim" % [who, fire])
 			var clearing := CampsLayer.clearing({tent: camp, fire: view.camps[fire], bed: view.camps[bed]})
-			assert_eq(clearing.keys().filter(view.field.has), [], "%s: no tree over its tent, its stash, its fire nor its bedroll" % who)
+			assert_eq(clearing.keys().filter(func(cell: Vector2i) -> bool: return view.field.has(cell)), [], "%s: no tree over its tent, its stash, its fire nor its bedroll" % who)
 			# Nor by a house (PIX-589's review: Saltmere's captain's fire stood
 			# on the row over one, on its roof, the log across its chimney).
 			for house: Dictionary in houses:
@@ -202,7 +202,8 @@ func test_packs_camp_beside_their_homes() -> void:
 					var over := tent + Vector2i(x, -up)
 					assert_false(view.chest_sprites.values().any(func(chest: Node2D) -> bool: return Vector2i(chest.position / MapView.TILE) == over) or stash == over, "%s: a chest at %s behind its tent" % [who, over])
 					assert_false(map.portals.has(over) or houses.any(func(house: Dictionary) -> bool: return (house["rect"] as Rect2i).has_point(over)), "%s: a house or a way in at %s behind its tent" % [who, over])
-					assert_true(up == 2 or view.camps.get(over, {}).get("kind", "") not in ["fire", "bedroll", "log"], "%s: a camp's piece at %s behind its tent" % [who, over])
+					# But the mountain road's third's log: its pocket has no other place.
+					assert_true(not view.camps.has(over) or (spawn["id"] == "road_3" and over == seat), "%s: a camp's piece at %s behind its tent" % [who, over])
 			assert_eq(_apart(seat, fire), 1, "%s: its log by its fire" % who)
 			# PIX-563: off the road, its stash too.
 			for cell: Vector2i in [tent, tent + Vector2i.RIGHT, fire, bed, seat, camp.get("stash", tent)]:

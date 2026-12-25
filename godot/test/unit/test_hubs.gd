@@ -234,7 +234,7 @@ func test_hub_art_is_drawn_on_the_grid_in_shade_s_inks() -> void:
 	for place: String in Hubs.places():
 		for grown: Dictionary in Hubs.steps(place):
 			for piece: Dictionary in grown["pieces"]:
-				assert_true(HamletArt.PIECES.has(piece["art"]) or HubArt.PIECES.has(piece["art"]), "%s: %s is drawn" % [place, piece["art"]])
+				assert_true(HamletArt.PIECES.has(piece["art"]) or HubArt.PIECES.has(piece["art"]) or not TentArt.about(piece["art"]).is_empty(), "%s: %s is drawn" % [place, piece["art"]])
 				if piece.get("lit", false):
 					var burns := (HamletArt.shine(piece["art"]) as ImageTexture).get_image().get_used_rect()
 					assert_gt(burns.get_area(), 0, "%s: something burns in %s at night" % [place, piece["art"]])
