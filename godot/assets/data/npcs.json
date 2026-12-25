@@ -185,7 +185,7 @@
       },
       "wander": true,
       "lines": [
-        "I saw a wolf take a whole cheese wheel off a traveler once. Rolled it away and everything.",
+        "I saw a wolf take a whole cheese wheel off a traveller once. Rolled it away and everything.",
         "Me? Climb the mountain? Somebody has to lean on things round here."
       ],
       "skyLines": {
@@ -552,7 +552,7 @@
       "minTownTier": 4,
       "lines": [
         "A city under the Ashen Mountain. My mother would not believe the streetlights.",
-        "They say the one who paid for all this walks around in plain armor. Imagine that."
+        "They say the one who paid for all this walks around in plain armour. Imagine that."
       ]
     },
     {
@@ -733,7 +733,7 @@
       "name": "Ola the Fisher",
       "wander": true,
       "lines": [
-        "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while.",
+        "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while.",
         "The lagoon's good, and the rocks out east. Every so often the sea gives you a pearl. Or a boot."
       ],
       "deedLines": {
@@ -741,9 +741,9 @@
         "choice:rook_captain:split": "Rook's buying rounds. Rook never buys rounds. Whatever you two did, I don't want to know. ...Was it fun?"
       },
       "linesWhen": [
-        {"when": {"kind": "chosen"}, "lines": ["A dragon flew over with somebody's letter in his teeth. The gulls have never been so polite.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]},
-        {"when": {"kind": "hunted", "named": "tidecaller"}, "lines": ["The sea's in a better mood since you went down that cave. Three fish this morning, and only the one boot.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]},
-        {"when": {"kind": "questDone", "questId": "ola_mermaid"}, "lines": ["I still sit up nights. Not for the mermaid. For the singing. Not a word to him.", "Fishing? Stand at the end of the jetty, face the water, press E. The fish come back every little while."]}
+        {"when": {"kind": "chosen"}, "lines": ["A dragon flew over with somebody's letter in his teeth. The gulls have never been so polite.", "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."]},
+        {"when": {"kind": "hunted", "named": "tidecaller"}, "lines": ["The sea's in a better mood since you went down that cave. Three fish this morning, and only the one boot.", "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."]},
+        {"when": {"kind": "questDone", "questId": "ola_mermaid"}, "lines": ["I still sit up nights. Not for the mermaid. For the singing. Not a word to him.", "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."]}
       ]
     },
     {
@@ -1202,7 +1202,7 @@
         "count": 2
       },
       "meetLines": [
-        "Lost my stable to the fire. Been walking travelers' horses by the gate ever since.",
+        "Lost my stable to the fire. Been walking travellers' horses by the gate ever since.",
         "Two wolf pelts for saddle leather and I will run a proper post in town - straight to the square, no gate queue."
       ],
       "askLine": "Two wolf pelts for the saddles, and the stable is Pixelheim's.",

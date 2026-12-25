@@ -276,6 +276,46 @@ func test_a_quests_count_reads_in_french() -> void:
 	Text.apply("en")
 
 
+## « allez voir Le vieux Tomas », « en vente (L'étal de la caravane) »: a name
+## said inside a sentence loses its article's capital, in the battle log, the
+## Next line and a material's leads, whoever gives the quest or keeps the shop.
+func test_a_name_inside_a_french_sentence_loses_its_capital() -> void:
+	Text.apply("fr")
+	var state: Node = autofree(preload("res://scripts/state/game_state.gd").new())
+	state.new_game("Robin", "warrior")
+	var said: Array[String] = []
+	for quest: Dictionary in Quests.all():
+		var objective: Dictionary = quest["objective"]
+		if not objective.has("count"):
+			continue
+		var count := int(objective["count"])
+		state.progression.quests[quest["id"]] = {"progress": count, "done": false}
+		if objective.has("itemId"):
+			state.pack.items[objective["itemId"]] = count
+		said.append(state.questing.progress_line(quest, count))
+		said.append(String(Bearing.of_quest(quest, state.progression, state.settlement, state.pack.items)["step"]))
+	for item_id: String in Catalog._data()["items"]:
+		for lead: Dictionary in Economy.material_sources(item_id):
+			if lead["kind"] in ["shop", "quest"]:
+				said.append(Text.t("%s: %s") % [Catalog.item_name(item_id), lead["text"]])
+	var capital := RegEx.create_from_string("(?:voir |: |\\()(?:Le |La |Les |L')")
+	assert_eq(said.filter(func(line: String) -> bool: return capital.search(line) != null), [] as Array[String])
+	for line: String in ["Les Pierres qui marchent\u202f: c'est prêt, allez voir le vieux Tomas.", "C'est prêt\u202f: allez voir le vieux Tomas."]:
+		assert_has(said, line)
+	Text.apply("en")
+
+
+## An ellipsis that opens a sentence holds to its first word, « …Quarante ans »:
+## a line could end on it alone.
+func test_a_french_opening_ellipsis_holds_to_its_word() -> void:
+	var loose := RegEx.create_from_string("^msgstr \".*(?<=\"|[.!?»)] |«\u202f)…[ \u00a0\u202f]")
+	var found: Array[String] = []
+	for line: String in FileAccess.get_file_as_string("res://locale/fr.po").split("\n"):
+		if loose.search(line) != null:
+			found.append(line.left(90))
+	assert_eq(found, [] as Array[String])
+
+
 func _lines_in(value: Variant, out: Array[String]) -> void:
 	if value is String:
 		out.append(value)
