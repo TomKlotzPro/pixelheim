@@ -17333,10 +17333,6 @@ msgid "...Not like this. I left to bring her a city. I can't come back with a co
 msgstr ""
 
 #: assets/data/progression.json
-msgid "A BUTTON? Nine years I've rowed the long way round it. ...Not a word to Ola."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "A Coat for the Harbour"
 msgstr ""
 
@@ -17370,6 +17366,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "A War-Horn"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "A button? Nine years I've rowed the long way round a button? ...Not a word to Ola."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18113,7 +18113,7 @@ msgid "Frost wolves driven off"
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Full? I left it EMPTY. ...Forty years I've shaken my stick at them. Do you suppose they'd like a scarf?"
+msgid "Full? I left it empty! ...Forty years I've shaken my stick at them. Do you suppose they'd like a scarf?"
 msgstr ""
 
 #: assets/data/progression.json
@@ -19737,19 +19737,19 @@ msgid "These will do nicely. One more thing, and I can do more for you than patc
 msgstr ""
 
 #: assets/data/progression.json
-msgid "They WASHED it? ...And one of them's followed you home. He's sat on my crates, holding a sign."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "They WASHED it? ...Thank you."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "They clap loudest at the bit where you trip. I've put it in twice."
 msgstr ""
 
 #: assets/data/progression.json
 msgid "They say a thing called the Tidecaller nests in the sea cave under the headland, and keeps what the sea brings in. Tam's things too, maybe."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "They washed it? ...And one of them's followed you home. He's sat on my crates, holding a sign."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "They washed it? ...Washed it? ...Thank you."
 msgstr ""
 
 #: assets/data/progression.json
