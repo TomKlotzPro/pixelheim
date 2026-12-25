@@ -41,7 +41,7 @@ func test_worn_gear_wears_its_icons_colour() -> void:
 ## armour, in the idle and walk frames), or the tint of the rest.
 func _worn(item_id: String, slot: String) -> Array[Color]:
 	if slot not in ["head", "body"]:
-		return [PunyArt._tint_of(Catalog.item(item_id), Color.WHITE)]
+		return [PunyArt.tint_of(Catalog.item(item_id), Color.WHITE)]
 	var table: Dictionary = PunyArt.HEADS if slot == "head" else PunyArt.BODIES
 	var sheet: Image = (load(PunyArt.path(table[item_id])) as Texture2D).get_image()
 	var base: Image = (load(PunyArt.path(PunyArt.BASE)) as Texture2D).get_image()

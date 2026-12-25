@@ -291,10 +291,12 @@ func test_morvaxs_question_waits_for_an_arrow() -> void:
 
 
 func test_the_stats_and_the_board_open_on_a_row() -> void:
-	for script: Script in [StatsScreen, BountyScreen]:
-		var sheet: Screen = script.new()
-		add_child_autofree(sheet)
-		assert_false(sheet.resting, "no talk's E opens it, and its card speaks of its row")
+	var board := BountyScreen.new()
+	add_child_autofree(board)
+	assert_false(board.resting, "no talk's E opens it, and its card speaks of its row")
+	var stats := StatsScreen.new()
+	add_child_autofree(stats)
+	assert_eq(stats.named.text, "Strength", "no talk's E opens it, and its card speaks of the weapon's stat")
 
 
 func test_esc_and_the_arrows_are_never_held_back() -> void:

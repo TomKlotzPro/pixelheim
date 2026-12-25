@@ -156,11 +156,11 @@ func test_a_long_card_pages_by_the_stick_and_the_footer_wears_the_hands_caps() -
 	stats.info.text = "\n".join(range(40).map(func(line: int) -> String: return "Line %d" % line))
 	await wait_process_frames(3)
 	assert_true(Layout.runs_long(stats.info_scroll))
-	assert_has(_says(stats.keys), "PgDn", "the keyboard's caps first")
+	assert_has(_says(stats.footer), "PgDn", "the keyboard's caps first")
 	Controls.note_device(_stick(1.0))
 	stats._unhandled_input(_stick(1.0))
 	assert_gt(stats.info_scroll.scroll_vertical, 0, "the stick pushed down pages the card")
-	var caps := _says(stats.keys)
+	var caps := _says(stats.footer)
 	assert_has(caps, "R↓", "and the footer names the pad's")
 	assert_does_not_have(caps, "PgDn", "with no keyboard cap for paging")
 	assert_does_not_have(caps, "PgUp")
@@ -170,7 +170,7 @@ func test_a_long_card_pages_by_the_stick_and_the_footer_wears_the_hands_caps() -
 	Controls.note_device(key)
 	stats._unhandled_input(key)
 	assert_eq(stats.info_scroll.scroll_vertical, 0, "Page Up brings it back")
-	assert_has(_says(stats.keys), "PgUp", "and the keyboard's caps with it")
+	assert_has(_says(stats.footer), "PgUp", "and the keyboard's caps with it")
 
 
 # ---- PIX-484: Large reading text grows every reading text ---------------------------
@@ -546,17 +546,18 @@ func test_the_skills_footer_names_the_keys_the_card_takes() -> void:
 func test_the_stats_footer_counts_the_points_and_drops_e_with_none() -> void:
 	GameState.hero.stat_points = 3
 	var stats := _open(StatsScreen.new()) as StatsScreen
-	assert_has(_says(stats.keys), "spend a stat point (3 left)")
-	assert_does_not_have(_says(stats.keys), "do it")
-	assert_string_contains(stats.intro.text, "3 stat points to spend")
+	assert_has(_says(stats.footer), "spend a stat point (3 left)")
+	assert_does_not_have(_says(stats.footer), "do it")
+	assert_string_contains(stats.count.text, "3 stat points to spend")
 	stats._act()
-	assert_has(_says(stats.keys), "spend a stat point (2 left)", "counted down as they go")
-	# PIX-542: the header under the title counts down with them.
-	assert_string_contains(stats.intro.text, "2 stat points to spend")
+	assert_has(_says(stats.footer), "spend a stat point (2 left)", "counted down as they go")
+	# PIX-542: the count over the acorns goes down with them.
+	assert_string_contains(stats.count.text, "2 stat points to spend")
+	assert_eq(stats.acorns.get_child_count(), 2, "an acorn each")
 	GameState.hero.stat_points = 0
 	stats._refresh()
-	assert_string_contains(stats.intro.text, "Every level brings")
-	var none := _says(stats.keys)
+	assert_eq(stats.count.text, "No points to spend")
+	var none := _says(stats.footer)
 	assert_does_not_have(none, Controls.say("{key:interact}"), "no E with nothing to spend")
 	assert_has(none, "close")
 
@@ -564,7 +565,7 @@ func test_the_stats_footer_counts_the_points_and_drops_e_with_none() -> void:
 func test_the_weapon_tag_is_ink_on_the_page_and_whole() -> void:
 	var stats := _open(StatsScreen.new()) as StatsScreen
 	await wait_process_frames(3)
-	var tags: Array = stats.list.find_children("*", "Label", true, false).filter(func(label: Label) -> bool: return label.text == "Weapon")
+	var tags: Array = stats.book.find_children("*", "Label", true, false).filter(func(label: Label) -> bool: return label.text == "Weapon")
 	assert_eq(tags.size(), 1, "the stat the weapon in hand asks for")
 	var tag: Label = tags[0]
 	assert_eq(tag.get_theme_color("font_color"), UiStyle.FADED, "the page's own ink, no dark chip")
@@ -1008,6 +1009,7 @@ func test_the_packs_list_ends_on_a_whole_row() -> void:
 ## (PIX-631: « Deeper power: … 1/10. » stood under Blood price's card).
 func test_stats_says_nothing_of_the_row_left() -> void:
 	var stats := _open(StatsScreen.new()) as StatsScreen
-	stats.status.text = "Deeper power: +3% skill power a rank. 1/10."
+	stats.status = "Deeper power: +3% skill power a rank. 1/10."
 	stats._select(stats.selected + 1)
-	assert_eq(stats.status.text, "", "the line goes with the row")
+	assert_eq(stats.status, "", "the line goes with the row")
+	assert_eq(stats.intro.text, stats._intro(), "and the card's foot is its own again")

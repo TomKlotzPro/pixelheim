@@ -25225,6 +25225,10 @@ msgid "The post roads to %s and %s"
 msgstr "Les routes du courrier vers %s et %s"
 
 #: scripts/state/skills.gd
+msgid "%d/s"
+msgstr "%d/s"
+
+#: scripts/state/skills.gd
 msgid "%s a kill"
 msgstr "%s par ennemi vaincu"
 
@@ -25251,6 +25255,25 @@ msgstr "Sous 30 % de PV"
 #: scripts/state/skills.gd
 msgid "Burn chance"
 msgstr "Brûle"
+
+msgid "Burn a second"
+msgstr "Brûlure par seconde"
+
+#: scripts/state/skills.gd
+msgid "Carry"
+msgstr "Charge max."
+
+#: scripts/state/skills.gd
+msgid "Chance to burn"
+msgstr "Chance de brûler"
+
+#: scripts/state/skills.gd
+msgid "Chance to poison"
+msgstr "Chance d'empoisonner"
+
+#: scripts/state/skills.gd
+msgid "Chance to stun"
+msgstr "Chance d'étourdir"
 
 #: scripts/state/skills.gd
 msgid "Costs"
@@ -25317,12 +25340,20 @@ msgid "Not enough %s for %s."
 msgstr "Il manque des %s pour %s."
 
 #: scripts/state/skills.gd
+msgid "Of a level-%d hit"
+msgstr "D'un coup de niv. %d"
+
+#: scripts/state/skills.gd
 msgid "Pace"
 msgstr "Allure"
 
 #: scripts/state/skills.gd
 msgid "Poison chance"
 msgstr "Empoisonne"
+
+#: scripts/state/skills.gd
+msgid "Refill"
+msgstr "Recharge"
 
 #: scripts/state/skills.gd
 msgid "Skill power"
@@ -25355,6 +25386,10 @@ msgstr "Vos coups soignent"
 #: scripts/state/skills.gd
 msgid "Your heals"
 msgstr "Vos soins"
+
+#: scripts/state/skills.gd
+msgid "attack"
+msgstr "attaque"
 
 #: scripts/state/skills.gd
 msgid "carry %d"
@@ -25637,36 +25672,44 @@ msgid "Your %s is already full."
 msgstr "Vos %s sont déjà au maximum."
 
 #: scripts/stats_screen.gd
-msgid "%d stat point%s to spend. %s at the shrine can undo it: free once, then for gold."
-msgstr "%d point%s de caractéristique à dépenser. %s, au sanctuaire, peut tout défaire : gratuit une fois, puis contre de l'or."
+msgid "%d skill point%s to spend"
+msgstr "%d point%s de compétence"
+
+#: scripts/stats_screen.gd
+msgid "%d stat point%s to spend"
+msgstr "%d point%s à dépenser"
 
 #: scripts/stats_screen.gd
 msgid "%s %d: %s"
 msgstr "%s %d : %s"
 
 #: scripts/stats_screen.gd
+msgid "%s can undo it: free once, then for gold."
+msgstr "%s peut tout défaire : gratuit, puis payant."
+
+#: scripts/stats_screen.gd
 msgid "%s: %s. %d/%d."
 msgstr "%s : %s. %d/%d."
 
 #: scripts/stats_screen.gd
-msgid "Beyond the tree: %s"
-msgstr "Au-delà de l'arbre : %s"
+msgid "Endurance"
+msgstr "Endurance"
 
 #: scripts/stats_screen.gd
 msgid "Every level brings %d stat points to spend."
 msgstr "Chaque niveau apporte %d points de caractéristique à dépenser."
 
 #: scripts/stats_screen.gd
-msgid "HP %d/%d    %s %d/%d"
-msgstr "PV %d/%d    %s %d/%d"
-
-#: scripts/stats_screen.gd
-msgid "Lv %d %s"
-msgstr "Niv. %d %s"
+msgid "Load"
+msgstr "Charge"
 
 #: scripts/stats_screen.gd
 msgid "Mastered."
 msgstr "Au maximum."
+
+#: scripts/stats_screen.gd
+msgid "No points to spend"
+msgstr "Aucun point à dépenser"
 
 #: scripts/stats_screen.gd
 msgid "No skill points to spend."
@@ -25677,24 +25720,20 @@ msgid "No stat points to spend. Level up to earn more."
 msgstr "Aucun point de caractéristique à dépenser. Montez de niveau pour en gagner."
 
 #: scripts/stats_screen.gd
-msgid "Now: %s"
-msgstr "Maintenant : %s"
-
-#: scripts/stats_screen.gd
-msgid "Raise"
-msgstr "Augmenter"
-
-#: scripts/stats_screen.gd
-msgid "With a point: %s"
-msgstr "Avec un point : %s"
+msgid "Rank"
+msgstr "Rang"
 
 #: scripts/stats_screen.gd
 msgid "With a point: nothing for your weapon or skills yet"
-msgstr "Avec un point : rien pour votre arme ni vos compétences, pour l'instant"
+msgstr "Un point ne change rien à votre arme ni à vos compétences"
 
 #: scripts/stats_screen.gd
-msgid "Your tree is whole: %d skill point%s to spend beyond it, below."
-msgstr "Votre arbre est complet : %d point%s de compétence à dépenser au-delà, ci-dessous."
+msgid "Your tree is whole: %d skill point%s for its seals."
+msgstr "Votre arbre est complet : %d point%s de compétence pour ses sceaux."
+
+#: scripts/stats_screen.gd
+msgid "raise it to %d"
+msgstr "augmenter à %d"
 
 #: scripts/stats_screen.gd
 msgid "spend a skill point (%d left)"
@@ -25702,7 +25741,11 @@ msgstr "dépenser un point de compétence (reste %d)"
 
 #: scripts/stats_screen.gd
 msgid "spend a stat point (%d left)"
-msgstr "augmenter une caractéristique (reste %d)"
+msgstr "dépenser un point (reste %d)"
+
+#: scripts/stats_screen.gd
+msgid "take rank %d"
+msgstr "prendre le rang %d"
 
 #: scripts/title_screen.gd
 msgid "Continue  %s, Lv %d"
