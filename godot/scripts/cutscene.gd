@@ -875,6 +875,8 @@ static func _drawn_anew(step: Dictionary) -> GrownArt:
 ## The scene's dragons drawn ahead of their steps: half a frame of him each
 ## frame, more while the scene is dark.
 func _draw_on() -> void:
+	if _drawings.is_empty():
+		return
 	var halves := DARK_HALVES if black.color.a == 1.0 else 1
 	for drawing in _drawings:
 		while not drawing.whole():
