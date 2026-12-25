@@ -28,8 +28,8 @@ def at(line, y):
 def jag(y, i, step):
     """Noise with corners: rock breaks, it does not melt."""
     a = y / step; j = math.floor(a); u = a - j; return rnd(j, i, 21) * (1 - u) + rnd(j + 1, i, 21) * u - .5
-def mount(p, cx, cy, k, C, line=128, light=-1, foot=200, last=62, deep=1.0):
-    """Its crater at (cx, cy), `k` times the title's. Snow above `line`; every spur has a side to the light (`light` -1: left) and a side away from it, a gully between two; below `last` the day has gone from it."""
+def mount(p, cx, cy, k, C, line=128, light=-1, foot=200, last=62, deep=1.0, air=None):
+    """Its crater at (cx, cy), `k` times the title's. Snow above `line`; every spur has a side to the light (`light` -1: left) and a side away from it, a gully between two; below `last` the day has gone from it. `air` (a colour, how much of it): what lies between it and us."""
     T = lambda q: (cx + (q[0] - 424) * k, cy + (q[1] - 66) * k); top = [T(q) for q in TOP]; m = {q for q in poly(*top, (top[-1][0], foot), (top[0][0], foot)) if 0 <= q[0] < W and 0 <= q[1] < H}
     m |= {(x, y - 1) for x, y in m if (x, y - 1) not in m and noise(x / 3, 0, 31) > .6}; spurs = [[T(q) for q in l] for l in SPURS if not (l[0][1] > 100 and 395 < l[0][0] < 480)]; rows = {}
     for x, y in m: rows.setdefault(y, []).append(x)
@@ -57,6 +57,7 @@ def mount(p, cx, cy, k, C, line=128, light=-1, foot=200, last=62, deep=1.0):
             p.px[x, y] = C['snow'][max(0, min(6, math.floor(f + .5)))] if up < sl else C['rock'][max(0, min(7, math.floor(f + 1.5)))]
     p.tidy(m); p.runs(m, 2)
     for _ in range(2): p.px.update({(x, y): p.px[x, y - 1] for x, y in m if (x, y - 1) in m and (x, y + 1) in m and p.px[x, y - 1] == p.px[x, y + 1] != p.px[x, y]})  # no rung of one pixel
+    if air: seen = {c: mix(c, *air) for c in {p.px[q] for q in m}}; p.px.update({q: seen[p.px[q]] for q in m})
     rim = {q for q in m if (q[0] + light, q[1]) not in m or (q[0], q[1] - 1) not in m and noise(q[0] / 5, 2, 3) > .3}; p.put({q for q in rim if (q[1] - cy) / k < last}, C['snow'][0])
     cr = fill([T(q) for q in ((411, 66), (415, 67, 1), (420, 71), (428, 72), (433, 68, 1), (437, 63), (436, 68), (430, 74.6), (421, 75), (413, 71))]) & m
     p.put(cr, C['rock'][5]); p.put({q for q in cr if (q[0], q[1] - 1) not in cr}, C['rock'][7]); g = oval(*T((424.5, 73.6)), 7.4 * k, 1.9 * k) & cr; p.put(g, C['fire'][3]); p.put(oval(*T((425, 74)), 4.6 * k, 1.1 * k) & g, C['fire'][2]); p.put(oval(*T((425.6, 74.2)), 2.2 * k, .6 * k) & g, C['fire'][1]); return m, T
@@ -90,6 +91,9 @@ def gable(p, C, ax, ay, hw, rh, foot, dx, dy, roof='roof', base=2.2, wall=2.4, c
     for e in (-1, 1):  # the barge boards
         bb = poly((ax, ay - 3), (ax + e * ex, ay + ey - 2), (ax + e * ex, ay + ey + 2.4), (ax, ay + 1.6)); p.part(bb, C['beam'][2], line); p.put(edge(bb, 0, -1), C[roof][0 if e == lit else 1])
     p.put(stroke([(ax, ay - 4), (ax + dx, ay + dy - 1)]), C[roof][0]); return g, r
+def flowers(p, C, x, y, w, h):
+    """A trough under the sill: they stay in front, whoever leans out over them."""
+    p.part(box(x - 2, y + h - 1, w + 4, 4), C['beam'][1]); p.put(box(x - 2, y + h - 1, w + 4, 1), C['beam'][0]); p.put({(a, c) for a in range(x - 3, x + w + 3) for c in range(y + h - 5, y + h - 1) if rnd(a, c, 5) > .35}, C['leaf'][2]); p.put({(a, c) for a in range(x - 2, x + w + 2) for c in range(y + h - 5, y + h - 2) if rnd(a, c, 8) > .8}, C['roof'][1])
 def window(p, C, x, y, w, h, shutters=None, cross=True, box_=False, heart=True):
     """A window not lit yet: the lamps come on in sheets. (x, y) is the pane's corner."""
     if shutters: 
@@ -98,17 +102,7 @@ def window(p, C, x, y, w, h, shutters=None, cross=True, box_=False, heart=True):
     f = p.part(box(x - 1, y - 1, w + 2, h + 2), C['beam'][1]); m = box(x, y, w, h); p.put(m, C['pane'][2]); p.put({q for q in m if q[0] - x + q[1] - y < (w + h) * .3}, C['pane'][1]); p.put({q for q in m if (q[0] - x) + (q[1] - y) == round((w + h) * .3) + 1}, C['pane'][0])
     if cross: p.put(box(x + w // 2, y, 1, h) | box(x, y + h // 2 - 1, w, 1), C['beam'][2])
     s = p.part(box(x - 3, y + h + 1, w + 6, 2), C['stone'][1]); p.put(edge(s, 0, -1), C['stone'][0])
-    if box_: b = p.part(box(x - 2, y + h - 1, w + 4, 4), C['beam'][1]); p.put({(a, c) for a in range(x - 3, x + w + 3) for c in range(y + h - 5, y + h - 1) if rnd(a, c, 5) > .35}, C['leaf'][2]); p.put({(a, c) for a in range(x - 2, x + w + 2) for c in range(y + h - 5, y + h - 2) if rnd(a, c, 8) > .8}, C['roof'][1])
-def lit(w, h, cross=True, frames=3, k=1.0):
-    """The same window with somebody home: dark, a first flicker, then warm."""
-    out = []
-    for n in range(frames):
-        p = Pic(w + 6, h + 5); m = box(3, 1, w, h); G = GLOW[2:] if n == 0 else GLOW[1:] if n == 1 else GLOW
-        for x, y in m: d = math.hypot((x + .5 - 3 - w / 2) / w, (y + .5 - 1 - h * .62) / h); p.px[x, y] = G[min(3, math.floor(d * 5.2 * k))]
-        if cross: p.put(box(3 + w // 2, 1, 1, h) | box(3, h // 2, w, 1), 'c4683c' if n else '8a4a44')
-        if n: p.put(box(1, h + 2, w + 4, 1), GLOW[2] if n > 1 else GLOW[3]); p.put(box(2, 1, 1, h) | box(3 + w, 1, 1, h), GLOW[4])
-        out.append(p)
-    return sheet(out)
+    if box_: flowers(p, C, x, y, w, h)
 def chimney(p, C, x, y, w, h, pots=1):
     c = p.part(box(x, y, w, h), C['stone'][3])
     for a, b in c: r = (b - y) // 4; i = (a - x + (r % 2) * 3) // 6; p.px[a, b] = C['stone'][max(1, min(5, 2 + round(rnd(i, r, x) * 1.6) + (1 if a > x + w * .6 else 0) + (2 if (b - y) % 4 == 3 or (a - x + (r % 2) * 3) % 6 == 5 else 0)))]
@@ -150,7 +144,7 @@ kddddddddrRrrrrrrrddddddrrrrrrrrrrkRRrk.
 """
 SLEEP = dict(k='4e2444', R='f08a72', r='b8465a', d='7e2e50', w='662a50', v='82385c', h='f0ccb0', e='ffb050')
 def far_mount(C, fire=False):
-    p = Pic(); m, T = mount(p, 292, 40, 1.56, C, 118 if not fire else 96, -1, 215, 46 if not fire else 62)
+    p = Pic(); m, T = mount(p, 292, 40, 1.56, C, 118 if not fire else 96, -1, 215, 46 if not fire else 62, 1.0, None if fire else ('a07aa6', .3))
     if not fire:  # somebody large and red, asleep on its shoulder: you could take him for a rock
         p.stamp(184, 98, SLEEPER, SLEEP)
     b = under([(0, 152), (50, 146), (110, 150), (170, 143), (240, 150), (310, 145), (380, 151), (430, 144), (480, 148)]); q = {(x, y) for x, y in b if y > 160 or noise(x / 30, y / 2.2, 6) * 1.5 > 1.5 - (y - 142) / 16}; p.tone(q, C['mist'], lambda x, y: .4 + (y - 146) * .07, 1.5, (26, 2), 6); p.runs(b, 9); return p
@@ -284,18 +278,18 @@ def shutters(p, C, k):
 def evening(base, C):
     """She looks at the mountain, and shuts it out."""
     from cast import old
-    x, y, w, h = MAIN; out = []; X, Y, A, B = x - 34, y - 26, w + 68, h + 52
+    x, y, w, h = MAIN; X, Y, A, B = x - 34, y - 26, w + 68, h + 52; p = copy(base); shutters(p, C, 1); flowers(p, C, x, y, w, h); out = [only(base, p, X, Y, A, B)]  # nobody yet
     for i, k in enumerate((1, 1, 1, .7, .12, -.35, -.72, -1)):
         p = copy(base); open_ = 1 if k > 0 else 1 + k; sp = 34 * (.35 + .65 * open_) if k > -1 else 9; spill(p, x + w / 2, y + h / 2, sp, 'ff9c50', box(x, y, w, h)); pn = box(x, y, w, h)
         for a, b in pn: d = math.hypot((a - x - 19) / 24, (b - y - 5) / 26); p.px[a, b] = GLOW[min(4, math.floor(d * 4.4))]
         p.put(box(x, y + 9, 5, 1), GLOW[4]); p.put(box(x + 1, y + 5, 2, 4) | box(x + 4, y + 7, 1, 2), GLOW[4]); o = Pic(); old(o, x + 4 - (i == 1), y + 9 + (i > 2)); p.put({q for q in near(set(o.px)) if q in pn}, '7c3c4c'); 
         for q, c in o.px.items():
             if q in pn: p.px[q] = c
-        p.put(box(x - 1, y - 1, w + 2, 1) | box(x - 1, y, 1, h) | box(x + w, y, 1, h), GLOW[4]); shutters(p, C, k)
+        p.put(box(x - 1, y - 1, w + 2, 1) | box(x - 1, y, 1, h) | box(x + w, y, 1, h), GLOW[4]); shutters(p, C, k); flowers(p, C, x, y, w, h)
         if 2 <= i <= 5:  # her arms, out to them
             for s in (-1, 1):
                 r = {2: 20, 3: 18, 4: 12, 5: 8}[i]; q = brush([(x + 12 + s * 5, y + 22), (x + 12 + s * (r + 5) / 2, y + 21), (x + 12 + s * r, y + 17)], 5, 4.4, 4); p.ink(q, 'b493dc'); p.put(edge(q, 0, 1), '8468b4'); p.ink(oval(x + 12 + s * (r + 1), y + 16, 2, 2), 'fbd3a4')
-        p.put(box(x - 3, y + h + 1, w + 6, 1), GLOW[2] if k > -.5 else base.px[x, y + h + 1]); out.append(only(base, p, X, Y, A, B))
+        p.put(box(x - 2, y + h - 1, w + 4, 1), GLOW[3] if k > -.5 else C['beam'][0]); out.append(only(base, p, X, Y, A, B))
     return sheet(out), (X, Y)
 def hang(base):
     """The lamp over the lane."""
@@ -317,7 +311,7 @@ def one():
     add('town_lamps', town_lamps(L[2], 6), 6, (0, 124), 2, on=.4, beat=[1.2, 1.2, 1.1, 1.1, 1.1, 9])
     grey = 'e8b0ac b888ac 8c70a2 6c5c98 544c88 443f7a'.split()
     add('smoke_far', smoke(30, 46, 8, grey, 2, 9, 3.6), 8, (78, 50), 3, fps=5); add('smoke_right', smoke(34, 56, 8, grey, 5, 12, 4.4), 8, (424, 6), 3, fps=5)
-    sh, a = evening(L[3], C); add('evening', sh, 8, a, 3, on=1.2, beat=[1.1, .5, .35, .3, .22, .25, .3, 9])
+    sh, a = evening(L[3], C); add('evening', sh, 9, a, 3, on=0, beat=[1.2, 1.1, .5, .35, .3, .22, .25, .3, 9])
     for i, (w, on, r) in enumerate(((SMALL[0], .7, 17), (SMALL[2], 2.6, 17), (SMALL[1], 5.2, 17))): sh, a = lamp(L[3], w, r); add(f'lamp{i}', sh, 2, a, 3, on=on, fps=7)
     sh, a = hang(L[3]); add('hang', sh, 2, a, 3, on=1.9, fps=6); add('snore', snore(), 8, (180, 80), 1, fps=4)
     sh, a = lamp(L[4], DORMER, 26); add('dormer', sh, 2, a, 4, on=4.0, fps=7)
@@ -334,7 +328,7 @@ def burst(base, C):
         if open_: spill(p, x + w / 2, y + h / 2, 30, 'ff9c50', pn)
         for a, b in pn: d = math.hypot((a - x - 19) / 24, (b - y - 5) / 26); p.px[a, b] = GLOW[min(5, 1 + math.floor(d * 4.4))]
         o = Pic(); old(o, x + 3, y + 9 + (0 if k == 1 else 1), True); p.put({q for q in near(set(o.px)) if q in pn}, '5a2030'); p.px.update({q: c for q, c in o.px.items() if q in pn})
-        p.put(box(x - 1, y - 1, w + 2, 1) | box(x - 1, y, 1, h) | box(x + w, y, 1, h), GLOW[4]); shutters(p, C, k); out.append(only(base, p, X, Y, A, B))
+        p.put(box(x - 1, y - 1, w + 2, 1) | box(x - 1, y, 1, h) | box(x + w, y, 1, h), GLOW[4]); shutters(p, C, k); flowers(p, C, x, y, w, h); out.append(only(base, p, X, Y, A, B))
     return sheet(out), (X, Y)
 def ring(C, k=8, x=150, y=60):
     """The belfry, and the bell going from side to side."""
@@ -355,9 +349,9 @@ def seven():
     sh, a = faces([(-7, 0), (-20, 0), (-32, 0), (-20, 0), (-9, 0), (-5, 0), (-24, 0), (-33, 0), (-22, 0), (-10, 0), (-7, 0), (-7, 1), (-7, 0)]); add('head', sh, 13, go(*a)[0][:2], 1, depth=.2, on=0, beat=[.8, .07, .55, .1, .3, .28, .06, 1.95, .1, .12, .75, .13, 9], path=go(*a))
     fr = [breath(i, 4, .12 + i * .16) for i in range(5)] + [breath(i % 4, 4) for i in range(5, 14)] + [breath(i % 4, 4, 1, (i - 13) * .24) for i in range(14, 18)]
     add('breath', sheet(fr), len(fr), (0, 45), 1, depth=.2, on=2.18, fps=9, gone=True, shine=True)
-    add('fire_a', blaze(52, 58, 8, 1, 4), 8, (238, 106), 1, depth=.3, fps=9, shine=True); add('fire_b', blaze(52, 50, 8, 5, 4), 8, (292, 114), 1, depth=.3, fps=9, shine=True); add('fire_c', blaze(114, 78, 8, 8, 7), 8, (15, 54), 2, on=3.0, loop=True, fps=9, shine=True); add('fire_d', blaze(34, 40, 8, 3, 3), 8, (116, 118), 2, on=3.2, loop=True, fps=9, shine=True)
+    add('fire_a', blaze(52, 58, 8, 1, 4), 8, (238, 106), 1, depth=.3, fps=9, shine=True); add('fire_b', blaze(40, 44, 8, 5, 3), 8, (322, 120), 1, depth=.3, fps=9, shine=True); add('fire_c', blaze(114, 78, 8, 8, 7), 8, (15, 54), 2, on=3.0, loop=True, fps=9, shine=True); add('fire_d', blaze(34, 40, 8, 3, 3), 8, (116, 118), 2, on=3.2, loop=True, fps=9, shine=True)
     add('bell', ring(C), 8, (138, 100), 2, fps=9); sh, a = burst(L[3], C); add('burst', sh, 6, a, 3, on=0, beat=[1.05, .07, .07, .1, .1, 9])
     add('cat', sheet([fury(i / 4) for i in range(4)]), 4, (227, 119), 4, fps=9)
-    leave(7, list(zip(L, DEPTH)), {'camera': [[24, 4, 0], [23, 8, .95], [25, 9, 1.05], [21, 8, 1.15], [23, 9, 1.3], [23, 11, 2.2], [26, 12, 2.3], [20, 10, 2.42], [25, 12, 2.54], [22, 11, 2.7], [22, 14, 6.65]], 'sheets': S, 'lights': [], 'embers': {'over': 4, 'flakes': 80, 'wind': -18, 'rise': 30, 'color': 'ffb850'}})
+    leave(7, list(zip(L, DEPTH)), {'camera': [[24, 4, 0], [23, 8, .95], [25, 9, 1.05], [21, 8, 1.15], [23, 9, 1.3], [23, 11, 2.2], [26, 12, 2.3], [20, 10, 2.42], [25, 12, 2.54], [22, 11, 2.7], [22, 14, 6.65]], 'sheets': S, 'lights': [[78, 112, 96, '#ff8a3c', 3.0]], 'embers': {'over': 4, 'flakes': 80, 'wind': -18, 'rise': 30, 'color': 'ffb850'}})
 if __name__ == '__main__':
     for n in sys.argv[1:] or ('1', '7'): {'1': one, '7': seven}[n]()

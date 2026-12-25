@@ -58,7 +58,7 @@ func test_no_screen_sees_past_a_layers_edge() -> void:
 	assert_eq(StoryPicture.corner(Vector2(40, 3), 1.0, StoryPicture.SEEN), Vector2(40, 3), "the nearest layer goes with it")
 
 
-func test_with_reduce_motion_a_painting_stands_still_and_what_happens_is_there_at_once() -> void:
+func test_with_reduce_motion_a_painting_stands_still_and_what_happens_is_a_cut() -> void:
 	for name: String in StoryPicture.doc():
 		var painting := StoryPicture.new()
 		painting.number = name
@@ -67,9 +67,10 @@ func test_with_reduce_motion_a_painting_stands_still_and_what_happens_is_there_a
 		var lies := painting._slides.map(func(slide: Array) -> Vector2: return (slide[0] as Node2D).position)
 		painting.pose(5.0)
 		assert_eq(painting._slides.map(func(slide: Array) -> Vector2: return (slide[0] as Node2D).position), lies, name)
-	assert_eq(StoryPicture.frame_at({"frames": 6, "on": 1.0}, 0.9, true), -1)
-	assert_eq(StoryPicture.frame_at({"frames": 6, "on": 1.0}, 1.0, true), 5, "the eye is open")
+	var eye := {"frames": 3, "on": 1.0, "beat": [0.5, 0.5, 9.0]}
+	assert_eq([0.9, 1.4, 1.6].map(func(at: float) -> int: return StoryPicture.frame_at(eye, at, true)), [-1, 0, 2], "the eye is shut, and open")
 	assert_eq(StoryPicture.frame_at({"frames": 6, "fps": 9.0}, 3.3, true), 0, "a flame stands")
+	assert_eq(StoryPicture.frame_at({"frames": 6, "on": 1.0, "gone": true}, 1.1, true), -1, "no sparks fly")
 
 
 func test_the_words_fit_the_paper_and_keep_off_the_keys() -> void:

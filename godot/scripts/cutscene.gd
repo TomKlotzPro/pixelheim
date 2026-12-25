@@ -249,12 +249,13 @@ func _letterbox() -> void:
 	skip.position = Vector2(VIEW.x - 85 - skip.get_combined_minimum_size().x, 22)
 
 
-## A colour over the whole screen, a phone's sides too.
+## A colour over the whole screen, a phone's sides too, and a little past it
+## for a shake.
 func _sheet(color: Color) -> ColorRect:
 	var sheet := ColorRect.new()
 	sheet.color = color
-	sheet.position = -offset
-	sheet.size = Touch.view_size(self)
+	sheet.position = -offset - Vector2(16, 16)
+	sheet.size = Touch.view_size(self) + Vector2(32, 32)
 	sheet.set_meta(Layout.DECOR, true)
 	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return sheet
@@ -621,7 +622,7 @@ func _stage(step: Dictionary) -> void:
 	ash.visible = false
 	if _line_until <= 0.0:
 		caption.text = ""
-	_rest_world(name == "picture")
+	_rest_world(name != "world")
 	if strip != null and (name != "picture" or step.get("bare", false)):
 		_raise_strip(0)
 	match name:
@@ -641,8 +642,9 @@ func _stage(step: Dictionary) -> void:
 			stage.add_child(_sheet(Color("07060c")))
 
 
-## The world is not drawn while a painting covers it whole, nor what the
-## light lays over it.
+## The world is not drawn while a painting or the dark covers it whole, nor
+## what the light lays over it: a shaken screen would show its grass at the
+## edges.
 func _rest_world(resting: bool) -> void:
 	var behind := get_tree().current_scene as World if is_inside_tree() else null
 	if behind != null and behind.lights != null and behind.visible == resting:

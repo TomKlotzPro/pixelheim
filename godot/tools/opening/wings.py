@@ -32,7 +32,7 @@ def wing(p, S, E, Wr, tips, root, seed=0):
         m = fill(shape); p.put(near(m), INK); A, B = math.atan2(a[1] - o[1], a[0] - o[0]), math.atan2(b[1] - o[1], b[0] - o[0])
         for x, y in m:
             r = math.hypot(x - o[0], y - o[1]); t = math.atan2(y - o[1], x - o[0]); da, db = abs((t - A + math.pi) % (2 * math.pi) - math.pi), abs((t - B + math.pi) % (2 * math.pi) - math.pi); u = da / max(.001, da + db)
-            e = math.hypot(mid[0] - o[0], mid[1] - o[1]) * (1 + .3 * (2 * u - 1) ** 2); v = r / e; w = 7.3 - 5.6 * max(0, v) ** 2.7 - .8 * math.sin(u * math.pi) + 1.3 * (abs(u - .33) < .035 and v > .3) + (noise(x / 9, y / 6, seed + i) - .5) * 1.7
+            e = math.hypot(mid[0] - o[0], mid[1] - o[1]) * (1 + .3 * (2 * u - 1) ** 2); v = r / e; w = 7.3 - 5.6 * max(0, v) ** 2.7 - .8 * math.sin(u * math.pi) + 1.3 * (abs(u - .33) < .035 and v > .3) + (noise(r / 17, u * 5, seed + i) - .5) * 1.7
             p.put({(x, y)}, SKINW[max(0, min(7, math.floor(w)))])
         p.tidy(m); p.calm(m, 1)
     for i, a in enumerate(tips):  # the fingers
@@ -105,8 +105,8 @@ def body(w=W, h=200):
         q = max((v for v in neck.items() if abs(v[1][0] - i / 9 - .06) < .02 and v[1][2] < -.3), key=lambda v: -v[1][2] + v[1][1] * .5, default=None)
         if q: (x, y), v = q; s_ = poly((x - 6, y + 6), (x + v[1] * 13 + 5, y - 12 - 3 * (i % 2)), (x + 7, y + 6)); p.put(near(s_), INK, near(s_) - set(neck)); p.put(s_, RED[5]); p.put({q for q in s_ if q not in shift(s_, -2, 0)}, RED[3]); p.put(edge(s_, 1, 0), RED[1])
     m |= round_(p, neck, RED[1:], BELOW, 4.4, .8); plates(p, bod, neck, m, 0)
-    for i, (pts, k, d) in enumerate((([(304, 74), (290, 96), (303, 110), (307, 118)], 1.0, 0), ([(346, 70), (374, 82), (372, 100), (366, 112)], .95, 2))):
-        if not i: chain(p, 311, 124, 7, .3)
+    for i, (pts, k, d) in enumerate((([(304, 74), (291, 93), (306, 104), (317, 109)], 1.0, 0), ([(346, 70), (374, 82), (372, 100), (366, 112)], .95, 2))):
+        if not i: chain(p, 312, 115, 6, -.3)
         round_(p, tube(pts, 26, 19, 13, 11), RED[1:], BELOW, 3.8, .7); x, y = pts[-1]; claw(p, x, y, k, d)
         if not i: c = p.part(brush([(x - 7, y - 3), (x, y - 1.4), (x + 7, y - 3)], 6, 6, 6), '8c6878'); p.put(edge(c, 0, 1), 'f0b070'); p.put(edge(c, 0, -1), '4c3a58'); p.put(box(round(x) - 1, round(y) - 4, 3, 5), 'c89080', c)
     scales(p, set(p.px)); p.parts = (bod, neck, m); return p

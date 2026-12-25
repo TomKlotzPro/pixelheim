@@ -1,6 +1,6 @@
 """Picture 3: five of the village on the mountain path, in the last of the sun. `python road.py` paints it into 3/."""
 from paint import *
-from people import FIVE, C as WEAR, lantern
+from people import FIVE
 from rooftops import mount, leave
 C = {'sky': '2c2862 3f3176 593a85 7a448c 9c5090 c0608a dc7680 ef9176 fbb070 ffca78 ffe092 fff0b6'.split(), 'rock': 'ffc890 f09a7c c8707c 9c5478 77447a 583a74 42326a 33295c'.split(), 'snow': 'fff0c8 ffd2a0 f8a894 d083a0 a070a8 7c61a2 5f5296'.split(), 'fire': 'ffe89a ff9a50 d8505a 8a3a66'.split(),
      'hill': 'ffc88c e89a86 bc7a8c 906490 6c528a 4f437a 3a3566 2b2952'.split(), 'path': 'ffdc9a f0ac74 c47e68 945a62 6a425a 4a3050 342443 241a34'.split(), 'grass': 'ffe08a d8a85c 98805a 645c58 443f52 2f2c44 211d34'.split()}
@@ -36,7 +36,7 @@ def far():
     p = Pic(); H_ = C['hill']
     for line, k, s in (([(0, 118), (34, 108), (58, 114), (92, 100), (118, 110), (150, 98), (182, 112), (214, 106), (250, 118), (300, 122), (480, 122)], 1.2, 4), ([(0, 130), (44, 124), (80, 129), (130, 120), (176, 130), (230, 124), (290, 132), (480, 134)], 2.2, 14)):
         a = under(line, 0, W, 200); p.tone(a, H_, lambda x, y: k + (y - 104) * .012 - (x > 200) * .5, 1.3, (18, 3), s); p.runs(a, 6); p.put({q for q in edge(a, 0, -1) if noise(q[0] / 9, 1, s) > .42}, H_[0])
-    mount(p, 424, 30, 1.72, C, 122, -1, 230, 120, .8)
+    mount(p, 424, 30, 1.72, C, 122, -1, 230, 120, .8, ('d88c94', .32))
     b = under([(0, 146), (60, 142), (130, 147), (210, 141), (300, 146), (390, 140), (480, 144)]); q = {(x, y) for x, y in b if y > 156 or noise(x / 34, y / 2.2, 6) * 1.6 > 1.5 - (y - 140) / 14}; p.tone(q, ['f6b48c', 'dc9088', 'b87890', '946494'], lambda x, y: .2 + (y - 142) * .05, 1.4, (28, 2), 6); p.runs(b, 9); return p
 def village(p, x, y):
     """Pixelheim, down there, small enough to put in a pocket, and its lamps coming on."""
@@ -73,7 +73,7 @@ def path():
     # a cairn: a stone each, for luck; and what the weather has left of a flag
     x, y = 398, 206
     for k, (r, h) in enumerate(((13, 8), (10.6, 7), (8.4, 6), (6, 5), (4, 4))): rock(p, x + (-1) ** k, y - k * 5.4, r, h, P, k + 40)
-    p.put(box(x, y - 50, 2, 24), P[5]); p.put(box(x + 1, y - 50, 1, 24), P[0]); return p
+    p.put(box(x, y - 50, 2, 24), P[5]); p.put(box(x + 1, y - 50, 1, 24), P[0]); f = p.part(poly((x, y - 50), (x - 7, y - 48), (x - 13, y - 49), (x - 10, y - 45), (x - 14, y - 41), (x - 6, y - 41), (x, y - 42)), 'b8485a'); p.put({q for q in f if q[1] > y - 45}, '8a3450'); p.put(edge(f, 0, -1), 'ffb070'); return p
 def blades(p, line, n, tall, D):
     ys = heights(line)
     for i in range(n):
@@ -82,7 +82,7 @@ def fore():
     """What is nearest is nearly night already."""
     p = Pic(); D = ('ffb070', 'a85a60', '3a2646', '241a36'); line = [(0, 222), (30, 230), (70, 246), (130, 254), (230, 258), (330, 254), (400, 244), (446, 230), (480, 218)]; a = under(line); p.put(a, D[3]); p.put({q for q in a if noise(q[0] / 9, q[1] / 3, 5) > .62}, D[2]); blades(p, line, 170, 17, D); return p
 SPEED = 23  # pixels a second, uphill, with a stew
-WHO = {'maren': (66, 26, .5), 'morvax': (126, 31.4, .48), 'tam': (186, 23.8, .5), 'oskar': (250, 40.4, .42), 'liane': (318, 40, .42)}  # where, how long their legs, how long a step
+WHO = {'maren': (81, 26, .5), 'morvax': (141, 31.4, .48), 'tam': (201, 23.8, .5), 'oskar': (265, 40.4, .42), 'liane': (332, 40, .42)}  # where, how long their legs, how long a step
 def three():
     sheets = []; os.makedirs(HERE + '/3', exist_ok=True); T = 4.35
     for n, (x, l, step) in WHO.items():

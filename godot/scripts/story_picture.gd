@@ -9,8 +9,8 @@ extends TextureRect
 ## frame of it costs a ninth of the screen's, and the desktop app's linear
 ## canvas is handed the finished picture. All but what falls is a function of
 ## the second asked for (`pose`), so a long frame or a line passed costs it
-## nothing. With Reduce motion it stands still, and what happens in it is
-## there at once.
+## nothing. With Reduce motion it stands still, and what happens in it is a
+## cut.
 ##
 ## opening.json says how each lies: "layers" back to front, [file, depth, x,
 ## y]; "camera" the screen's corner in the picture, [x, y, second]; "sheets"
@@ -168,8 +168,10 @@ static func corner(eye: Vector2, depth: float, seen: Vector2i) -> Vector2:
 	return (room / 2.0 + room * gone * depth).round()
 
 
-## Which frame of `sheet` shows at second `at`, -1 for none.
-static func frame_at(sheet: Dictionary, at: float, at_once := false) -> int:
+## Which frame of `sheet` shows at second `at`, -1 for none. As a `cut`, one
+## that goes round stands on its first, and one that plays once goes from its
+## first to its last half way through.
+static func frame_at(sheet: Dictionary, at: float, cut := false) -> int:
 	var last := int(sheet["frames"]) - 1
 	var begins := float(sheet.get("on", 0.0))
 	if at >= float(sheet.get("until", INF)):
@@ -178,11 +180,13 @@ static func frame_at(sheet: Dictionary, at: float, at_once := false) -> int:
 		return 0 if sheet.get("hold", false) else -1
 	var once: bool = sheet.has("on") and not sheet.get("loop", false)
 	var ends := -1 if sheet.get("gone", false) else last
-	if at_once:
-		return ends if once else 0
+	var fps := float(sheet.get("fps", 6.0))
+	var beat: Array = sheet.get("beat", [])
+	if cut:
+		var plays: float = last / fps if beat.is_empty() else beat.slice(0, last).reduce(func(sum: float, one: float) -> float: return sum + one, 0.0)
+		return 0 if not once or ends >= 0 and at < begins + plays / 2.0 else ends
 	at += float(sheet.get("from", 0.0)) - begins
-	if sheet.has("beat"):
-		var beat: Array = sheet["beat"]
+	if not beat.is_empty():
 		if not once:
 			at = fmod(at, beat.reduce(func(sum: float, one: float) -> float: return sum + one, 0.0))
 		for index in beat.size():
@@ -190,7 +194,7 @@ static func frame_at(sheet: Dictionary, at: float, at_once := false) -> int:
 			if at < 0.0:
 				return index
 		return ends
-	var frame := int(at * float(sheet.get("fps", 6.0)))
+	var frame := int(at * fps)
 	return (ends if frame > last else frame) if once else frame % (last + 1)
 
 
