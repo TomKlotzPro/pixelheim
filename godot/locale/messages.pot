@@ -23093,10 +23093,6 @@ msgid "%d HP"
 msgstr ""
 
 #: scripts/hud_dock.gd
-msgid "HP"
-msgstr ""
-
-#: scripts/hud_dock.gd
 msgid "Map"
 msgstr ""
 
@@ -25421,6 +25417,10 @@ msgid "Grit: a little health for everyone, and for fighters the stamina pool and
 msgstr ""
 
 #: scripts/state/skills.gd
+msgid "HP"
+msgstr ""
+
+#: scripts/state/skills.gd
 msgid "HP %d"
 msgstr ""
 
@@ -26034,6 +26034,14 @@ msgstr ""
 
 #: scripts/world_hud.gd
 msgid "%s: all picked today, more grows tomorrow"
+msgstr ""
+
+#: scripts/world_hud.gd
+msgid "5c7cae a08cae e8a088 f8c890"
+msgstr ""
+
+#: scripts/world_hud.gd
+msgid "6cb4d4 8accdc a8dce0 c8ece4"
 msgstr ""
 
 #: scripts/world_hud.gd

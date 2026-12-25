@@ -23093,10 +23093,6 @@ msgid "%d HP"
 msgstr "%d PV"
 
 #: scripts/hud_dock.gd
-msgid "HP"
-msgstr "PV"
-
-#: scripts/hud_dock.gd
 msgid "Map"
 msgstr "Carte"
 
@@ -25421,6 +25417,10 @@ msgid "Grit: a little health for everyone, and for fighters the stamina pool and
 msgstr "Ténacité : un peu de santé pour tous et, pour les combattants, la réserve d'EN et sa vitesse de recharge."
 
 #: scripts/state/skills.gd
+msgid "HP"
+msgstr "PV"
+
+#: scripts/state/skills.gd
 msgid "HP %d"
 msgstr "PV %d"
 
@@ -26035,6 +26035,14 @@ msgstr "NIVEAU SUPÉRIEUR"
 #: scripts/world_hud.gd
 msgid "%s: all picked today, more grows tomorrow"
 msgstr "%s : tout est cueilli, il en repousse demain"
+
+#: scripts/world_hud.gd
+msgid "5c7cae a08cae e8a088 f8c890"
+msgstr ""
+
+#: scripts/world_hud.gd
+msgid "6cb4d4 8accdc a8dce0 c8ece4"
+msgstr ""
 
 #: scripts/world_hud.gd
 msgid "Boss slayer +%d%%  %d:%02d"

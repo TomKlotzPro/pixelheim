@@ -534,7 +534,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/chapter_screen.gd` — A chapter of the main story opens (PIX-253 step 2) on a double page of the courier's book
 - `scripts/codex_screen.gd` — The bestiary, a spread of the courier's book
 - `scripts/companion.gd` — Bram beside the hero, for his one chapter (Company says when).
-- `scripts/companion_plate.gd` — The companion's line over the hero's bars (HudDock.company): his name and a small bar, red as the hero's own is; grey and filling while he sits a knock out.
+- `scripts/companion_plate.gd` — The companion's line over the hero's tubes (HudDock.company): his name and a small tube, red as the hero's own is; grey and filling while he sits a knock out.
 - `scripts/controls.gd` — The keys (src/app/settings.ts bindings, grown for real-time play)
 - `scripts/create_screen.gd` — Hero creation, where the courier's book begins: « This book belongs to… » (FirstPage).
 - `scripts/cutscene.gd` — A story moment (PIX-31): a scene from assets/data/story.json played as ordered steps over a letterboxed stage, so writing one is editing data.
@@ -660,7 +660,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/hero_doll.gd` — The hero big, in the gear they wear: drawn layers (assets/ui/book/doll/, by tools/doll_art.py) laid from back to front on the book's grid, chosen as the small hero of the world is dressed (PunyArt.dressed)
 - `scripts/home_screen.gd` — The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook and the pack's Craft in the web game)
 - `scripts/hub_art.gd` — What the hubs grow as their post roads fill (PIX-324, Hubs)
-- `scripts/hud_dock.gd` — The hero's own HUD, in small dark pieces in the screen's bottom corners, so the world is what is seen first.
+- `scripts/hud_art.gd` — What stands over the world as it is played, drawn by the hand that drew the courier's book (assets/ui/hud/, by tools/hud_art.py)
+- `scripts/hud_dock.gd` — The hero's own HUD, the courier's small things (HudArt) in the screen's bottom corners, so the world is what is seen first.
 - `scripts/hurt_edge.gd` — The faint red at the screen's edges when the hero is hurt (PIX-447)
 - `scripts/ink.gd` — Where the pixels are (PIX-268): the ink a word draws in a pixel font and the head a figure's frame draws, measured on the pixels themselves, so a mark over a head is centred on the one by the other.
 - `scripts/interactables.gd` — Treasure chests, door signs and waypoints (assets/maps/interactables.json, edited by hand).
