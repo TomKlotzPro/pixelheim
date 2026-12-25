@@ -166,6 +166,32 @@ func test_what_takes_a_finger_has_room_and_stands_apart() -> void:
 		await get_tree().process_frame
 
 
+## Each with a real click through the window: nothing drawn over it takes it.
+func test_the_mouse_reaches_every_control() -> void:
+	var motion: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	_open()
+	screen.layer = 1000  # Over the runner's own panel, which takes the mouse.
+	await wait_process_frames(2)
+	for index in screen.rows.size():
+		Words.click(screen.rows[index])
+		assert_eq(screen.role_index, index, "class %d" % index)
+		await wait_process_frames(1)
+	for index in [2, 1, 0]:
+		Words.click(screen.skill_chips[index])
+		assert_eq(screen.skill_index, index, "skill %d" % index)
+		await wait_process_frames(1)
+	Words.click(screen.night_skip)
+	assert_false(screen.play_night)
+	await wait_process_frames(1)
+	Words.click(screen.night_play)
+	assert_true(screen.play_night)
+	Words.click(screen.begin)
+	assert_eq(screen.sentence.text, "A hero needs a name.", "the pale ribbon says why")
+	assert_true(screen.name_field.has_focus(), "and the name still takes the letters")
+	GameState.settings.reduce_motion = motion
+
+
 func test_the_pad_reaches_every_control() -> void:
 	_open()
 	screen._command(_pad(JOY_BUTTON_DPAD_DOWN)).call()

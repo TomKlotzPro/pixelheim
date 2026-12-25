@@ -1,5 +1,6 @@
 extends RefCounted
-## What the tests of the book's pages read: whether their words have room.
+## What the tests of the book's pages read, whether their words have room, and
+## the mouse they are clicked with.
 
 ## Where the left page ends.
 const FOLD_X := 640.0
@@ -26,3 +27,22 @@ static func crowded(page: Control) -> Array[String]:
 				out.append("%s ^ %s" % [label.text, other])
 		boxes[label.text] = box
 	return out
+
+
+## A real click in the middle of `place`, through the window as the mouse's
+## or a finger's: what lies over it takes it.
+static func click(place: Control, twice := false) -> void:
+	var window := place.get_viewport()
+	var at := place.get_global_transform_with_canvas() * (place.size / 2.0)
+	var move := InputEventMouseMotion.new()
+	move.position = at
+	move.global_position = at
+	window.push_input(move, true)
+	for pressed: bool in [true, false]:
+		var button := InputEventMouseButton.new()
+		button.button_index = MOUSE_BUTTON_LEFT
+		button.position = at
+		button.global_position = at
+		button.pressed = pressed
+		button.double_click = twice and pressed
+		window.push_input(button, true)

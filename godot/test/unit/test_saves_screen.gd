@@ -462,6 +462,41 @@ func test_what_a_key_does_a_finger_does() -> void:
 	assert_eq(slots.read(1)["hero"]["name"], "Hrafna")
 
 
+## The same with a real mouse, through the window: a page chosen by a click,
+## a hero deleted by two on the same key and brought back, one kept by Esc's.
+func test_the_mouse_reaches_all_of_it() -> void:
+	for slot: int in [1, 2]:
+		slots.write(slot, _hero("Hero %d" % slot))
+	var motion: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	var screen := await _open(0)
+	screen.layer = 1000  # Over the runner's own panel, which takes the mouse.
+	await wait_process_frames(1)
+	Words.click(screen.cards[1])
+	assert_eq(screen.selected, 1, "a click chooses the page")
+	await wait_process_frames(1)
+	Words.click(screen.planks["delete"])
+	assert_eq(screen.pending, "delete", "asked")
+	await wait_process_frames(1)
+	Words.click(screen.planks["keep"])
+	assert_eq(screen.pending, "", "kept")
+	await wait_process_frames(1)
+	Words.click(screen.planks["delete"])
+	await wait_process_frames(1)
+	Words.click(screen.planks["delete"])
+	assert_eq(slots.deleted(2)["name"], "Hero 2", "deleted by the second")
+	await wait_process_frames(1)
+	Words.click(screen.planks["restore"])
+	assert_eq(slots.read(2)["hero"]["name"], "Hero 2", "and back")
+	await wait_process_frames(1)
+	Words.click(screen.planks["duplicate"])
+	assert_eq(slots.read(3)["hero"]["name"], "Hero 2", "copied")
+	await wait_process_frames(1)
+	Words.click(screen.planks["copy"])
+	assert_eq(screen.said, "code")
+	GameState.settings.reduce_motion = motion
+
+
 ## The bookmark is in the page of the hero last played, and only there.
 func test_the_bookmark_is_in_the_last_heros_page() -> void:
 	slots.write(1, _hero("Hrafna"))
