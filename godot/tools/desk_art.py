@@ -539,7 +539,7 @@ def over_the_world() -> None:
     """What the game says over the world as it is played: on a strip torn off
     the book, both its ends rough; its first word on a red ribbon; a key on
     the letter's own cap; a level or a sum on a small tag."""
-    w, h, rnd = 60, 19, random.Random(12)
+    w, h, rnd = 60, 17, random.Random(12)
     img = sheet(w, h)
     body = block(img.size, 0, 0, w - 1, h - 1)
     for side in (0, 1):
@@ -560,8 +560,8 @@ def over_the_world() -> None:
     under.paste(body, (1, 1))
     put(out, under, DUSKY)
     out.alpha_composite(img)
-    piece(out, "strip", (6, 4, 7, 6), (12, 4, 12, 8), (0, 0, 1, 1))
-    w, h = 40, 19
+    piece(out, "strip", (6, 8, 7, 8), (12, 6, 12, 10))
+    w, h = 40, 17
     img = sheet(w + 1, h + 1)
     body = poly((w + 1, h + 1), [(0, 0), (w - 1, 0), (w - 6, h // 2), (w - 1, h - 1), (0, h - 1)])
     put(img, shift(body, 1, 1), DUSKY)
@@ -571,7 +571,7 @@ def over_the_world() -> None:
     for y in (3, h - 5):
         dots(img, line(3, y, w - 9, y), hx("f0a184"), 2, 2)
     put(img, ring(body), RED[3])
-    piece(img, "ribbon", (7, 5, 12, 6), (14, 4, 24, 8), (2, 0, 1, 1))
+    piece(img, "ribbon", (7, 8, 12, 8), (12, 6, 26, 10), (2, 0, 0, 0))
     img = sheet(12, 12)
     body = block(img.size, 0, 0, 10, 10, "step")
     put(img, shift(body, 1, 1), DUSKY)
@@ -579,7 +579,25 @@ def over_the_world() -> None:
     put(img, AND(ring(body, 1), block(img.size, 1, 1, 9, 1)), CARD[0])
     put(img, AND(body, block(img.size, 1, 8, 9, 9)), hx("cdb283"))
     put(img, ring(body), INK)
-    piece(img, "cap", (3, 3, 4, 5), (4, 2, 4, 6), (0, 0, 1, 1))
+    piece(img, "cap", (3, 3, 4, 5), (4, 2, 4, 6))
+    # A title, pinned on silk (hud_art.py's tails): two rules round it, brass
+    # at its corners.
+    w, h = 40, 32
+    img = sheet(w + 1, h + 2)
+    body = block(img.size, 0, 0, w - 1, h - 1, "step")
+    put(img, shift(body, 1, 2), DUSKY)
+    put(img, body, CARD[1])
+    put(img, AND(body, block(img.size, 0, h - 5, w, h - 1)), CARD[2])
+    put(img, AND(ring(body, 1), block(img.size, 0, 1, w, 1)), CARD[0])
+    inner = block(img.size, 3, 3, w - 4, h - 4)
+    put(img, ring(inner), hx("b03a1e"))
+    dots(img, line(5, 5, w - 6, 5) + line(5, h - 6, w - 6, h - 6), hx("d9b98a"))
+    put(img, ring(body), INK)
+    for x, y, sx, sy in ((1, 1, 1, 1), (w - 2, 1, -1, 1), (1, h - 2, 1, -1), (w - 2, h - 2, -1, -1)):
+        for i in range(5):
+            for j in range(5 - i):
+                img.putpixel((x + sx * i, y + sy * j), BRASS[0] if i + j == 1 else BRASS[1] if i + j < 4 else BRASS[2])
+    piece(img, "title", (9, 9, 10, 10), (30, 10, 30, 16))
     w, h = 22, 14
     img = sheet(w + 1, h + 1)
     body = poly((w + 1, h + 1), [(3, 0), (w - 1, 0), (w - 1, h - 1), (3, h - 1), (0, h - 4), (0, 3)])
@@ -587,7 +605,7 @@ def over_the_world() -> None:
     put(img, body, CARD[1])
     put(img, AND(body, block(img.size, 0, h - 3, w, h - 1)), CARD[2])
     put(img, ring(body), WOOD)
-    piece(img, "tag", (5, 4, 4, 5), (8, 1, 6, 3), (0, 0, 1, 1))
+    piece(img, "tag", (5, 4, 4, 5), (10, 2, 10, 6))
 
 
 def slip() -> None:

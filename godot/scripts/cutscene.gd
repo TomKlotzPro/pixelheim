@@ -910,38 +910,17 @@ func _dream() -> void:
 	stage.add_child(veil)
 
 
-## A name to remember, in a title card's capitals, a line beneath: on a
-## plate in the middle of the picture and over the black, so it reads
-## whatever the scene shows behind it and through the fade after it, for
-## as long as its words take (PIX-607: the Vault's stood bare across
+## A name to remember, on a title card, a line beneath: in the middle of the
+## picture and over the black, so it reads whatever the scene shows behind it
+## and through the fade after it, for as long as its words take (PIX-607: the Vault's stood bare across
 ## Fafnyr, its line lost on his red, for half a second before the dark).
 func _card(text: String, sub: String) -> void:
 	Sound.play("cutscene_card")
 	_card_until = maxf(_due, clock) + line_seconds(text + sub, 0.0)
-	var plate := PanelContainer.new()
-	var style := UiStyle.plate(28)
-	# A title's room, more than a line of the HUD's.
-	style.content_margin_top = 10
-	style.content_margin_bottom = 12
-	plate.add_theme_stylebox_override("panel", style)
-	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# The HUD's title card, its title a size up.
+	var plate := Hud.card_plate(text, sub)
+	UiStyle.titled(plate.get_child(-1).get_child(0), true)
 	plate.resized.connect(func() -> void: plate.position = ((VIEW - plate.size) / 2.0).round())
-	var card := VBoxContainer.new()
-	card.add_theme_constant_override("separation", 6)
-	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	plate.add_child(card)
-	var name := Label.new()
-	name.text = text.to_upper()
-	UiStyle.titled(name, true)
-	name.add_theme_color_override("font_color", UiStyle.GOLD)
-	name.add_theme_color_override("font_outline_color", Color("140a03"))
-	name.add_theme_constant_override("outline_size", 10)
-	name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	card.add_child(name)
-	if sub != "":
-		var line := UiStyle.label(sub, 18, UiStyle.CREAM)
-		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		card.add_child(line)
 	# Gone with its stage, as the actors are.
 	plate.add_to_group(STAGED)
 	add_child(plate)

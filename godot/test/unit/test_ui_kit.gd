@@ -85,15 +85,10 @@ func _light(tone: Color) -> float:
 ## Words keep 4.5 to 1 on every tone the paper is made of (a fleck isn't one),
 ## and on the ribbon.
 func test_the_words_read_on_the_paper_and_the_ribbon() -> void:
-	var art := UiStyle.desk("paper").get_image()
-	var tones := {}
-	for y in range(0, art.get_height(), 8):
-		for x in range(0, art.get_width(), 8):
-			var tone := art.get_pixel(x, y).to_html(false)
-			tones[tone] = tones.get(tone, 0) + 1
+	var tones := _tones(UiStyle.desk("paper").get_image(), Rect2i(Vector2i.ZERO, UiStyle.desk("paper").get_size()), 8)
 	var counted := 0
 	for tone: String in tones:
-		if tones[tone] * 50 < art.get_width() * art.get_height() / 64:
+		if tones[tone] < 0.02:
 			continue
 		counted += 1
 		for ink: Color in [UiStyle.INK, UiStyle.FADED, UiStyle.LAMP, UiStyle.FINE, UiStyle.EPIC, UiStyle.GAIN]:
@@ -102,17 +97,50 @@ func test_the_words_read_on_the_paper_and_the_ribbon() -> void:
 	assert_gte(_light(UiStyle.plank_ink(true)) / _light(UiStyle.LAMP), 4.5, "on the ribbon")
 
 
-## The boss bar's strips stand inside its frame, not over it.
+## What part of `room` in `art` each tone covers, every `step` pixels.
+func _tones(art: Image, room: Rect2i, step := 1) -> Dictionary:
+	var tones := {}
+	for y in range(room.position.y, room.end.y, step):
+		for x in range(room.position.x, room.end.x, step):
+			var tone := art.get_pixel(x, y)
+			assert_eq(tone.a, 1.0, "solid under its words")
+			tones[tone.to_html(false)] = tones.get(tone.to_html(false), 0.0) + float(step * step) / room.get_area()
+	return tones
+
+
+## What stands over the world is solid paper or silk, so its words read
+## whatever is under it, snow in the sun or a cave.
+func test_the_words_read_on_what_stands_over_the_world() -> void:
+	for made: Array in [
+			[UiStyle.plate(), [UiStyle.INK, UiStyle.LAMP, UiStyle.FADED]], [(autofree(UiStyle.tag("1")) as Panel).get_theme_stylebox("panel"), [UiStyle.INK]],
+			[UiStyle.paper_tag(), [HudDock.PRINT]], [UiStyle.title_plate(), [UiStyle.INK, UiStyle.LAMP]],
+			[(autofree(UiStyle.plate_tag("Next")) as Label).get_theme_stylebox("normal"), [UiStyle.KEY_LIGHT]]]:
+		var style: StyleBoxTexture = made[0]
+		var art := style.texture.get_image()
+		# Where its words stand, whatever length it is drawn out to.
+		var across := Vector2i(ceili(style.texture_margin_left), art.get_width() - ceili(style.texture_margin_right))
+		var down := Vector2i(ceili(maxf(style.content_margin_top, style.texture_margin_top)), art.get_height() - ceili(maxf(style.content_margin_bottom, style.texture_margin_bottom)))
+		var tones := _tones(art, Rect2i(across.x, down.x, across.y - across.x, down.y - down.x))
+		assert_false(tones.is_empty())
+		for tone: String in tones:
+			for ink: Color in made[1]:
+				var pair := [_light(Color(tone)), _light(ink)]
+				assert_gte(pair.max() / pair.min(), 4.5 if tones[tone] >= 0.02 else 1.0, "%s on %s" % [ink.to_html(false), tone])
+
+
+## The boss bar's strips stand inside its glass, not over its brass.
 func test_the_boss_bar_fills_inside_its_frame() -> void:
-	var bar: Control = add_child_autofree(preload("res://scripts/boss_bar.gd").new())
-	var frame: Panel = bar.fill.get_parent()
-	var style := frame.get_theme_stylebox("panel") as StyleBoxTexture
-	assert_eq(style.texture, UiStyle.desk("bar_frame"))
-	var inside := Rect2(Vector2(style.content_margin_left, style.content_margin_top), frame.custom_minimum_size - style.get_minimum_size())
-	for strip: Control in [bar.fill, bar.ghost]:
-		assert_true(inside.encloses(Rect2(strip.position, strip.size)), "%s inside %s" % [Rect2(strip.position, strip.size), inside])
-	for notch: Control in bar.notches:
-		assert_true(inside.encloses(Rect2(notch.position, notch.size)), "a notch inside")
+	var bar: BossBar = add_child_autofree(preload("res://scripts/boss_bar.gd").new())
+	for strip: Control in [bar.tube.fill, bar.ghost] + bar.notches:
+		assert_true(bar.tube.room.encloses(Rect2(strip.position, strip.size)), "%s inside %s" % [Rect2(strip.position, strip.size), bar.tube.room])
+	assert_true(Rect2(Vector2.ZERO, bar.tube.size).encloses(bar.tube.room))
+
+
+## A tube is cut where its level is, in whole art pixels, never empty while
+## something is left in it, never past its glass.
+func test_a_tubes_level() -> void:
+	for told: Array in [[0.0, 0.0], [0.001, 2.0], [0.5, 90.0], [0.999, 178.0], [1.0, 180.0], [1.4, 180.0], [-1.0, 0.0]]:
+		assert_eq(HudArt.Tube.level(told[0], 180.0), told[1], "at %s" % told[0])
 
 
 ## PIX-395: a keyed plank's cap stands inside the kit's face (22 px between

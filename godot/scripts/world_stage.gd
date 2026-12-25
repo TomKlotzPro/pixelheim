@@ -521,12 +521,12 @@ func run_clocks(delta: float) -> void:
 		run_clock = PanelContainer.new()
 		run_clock.add_theme_stylebox_override("panel", UiStyle.plate(12))
 		run_clock.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		run_clock.add_child(UiStyle.strong("", 16, UiStyle.CREAM))
+		run_clock.add_child(UiStyle.strong("", 16, UiStyle.INK))
 		world.hud.root.add_child(run_clock)
 	var left := ceili(float(running["left"]))
 	var shown: Label = run_clock.get_child(0)
 	shown.text = Text.t("%s  %d:%02d") % [running["quest"]["timed"]["clock"], left / 60, left % 60]
-	shown.add_theme_color_override("font_color", Color("ff5a4a") if left <= 30 else UiStyle.CREAM)
+	shown.add_theme_color_override("font_color", UiStyle.LAMP if left <= 30 else UiStyle.INK)
 	run_clock.reset_size()
 	# Under the clock of the day (PIX-246).
-	run_clock.position = Vector2(1280 - 24 - run_clock.size.x, 56)
+	run_clock.position = Vector2(1280 - 24 - run_clock.size.x, Hud.UNDER_CLOCK)

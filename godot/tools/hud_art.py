@@ -4,10 +4,9 @@ courier's book (book_art.py) and its desk (desk_art.py): the hero's medallion
 and the tubes at its side, the stamps the skills are on, the potion's pocket,
 the book that opens the menus, the sky's window and the boss's tube. Our own art, CC0 like the rest of the repo's code.
 
-One pixel here is two on the canvas, as on the desk. hud.json says where each
-piece's parts lie, in this art's pixels: "xp" the ring's groove, pixel by
-pixel from its foot round the way a clock's hand goes; "at" the glass of each
-tube; "hero" where each layer of the hero lies on the medallion.
+One pixel here is two on the canvas, as on the desk: the pieces are saved at
+twice their size. hud.json says where their parts lie, on the canvas: "at" the
+glass of each tube, "hero" each layer of the hero on the medallion.
 
 The hero in the medallion is the book's (doll_art.py) at half its size: the
 layers of assets/ui/book/doll halved here, the body cut to the window, the
@@ -29,6 +28,7 @@ from desk_art import (AND, BRASS, CARD, DUSKY, LEATHER, LINE, LINEN, OR, RED, SU
 
 OUT = "assets/ui/hud"
 DOLL = "assets/ui/book/doll"
+BEASTS = "assets/ui/book/beasts"
 SCALE = 2
 
 INK = hx("2b1a10")
@@ -49,7 +49,12 @@ DOC: dict = {"at": {}}
 def save(img: Image.Image, name: str) -> None:
     path = os.path.join(OUT, name + ".png")
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    img.save(path, optimize=True)
+    img.resize((img.width * SCALE, img.height * SCALE), Image.NEAREST).save(path, optimize=True)
+
+
+def spot(*at: int) -> list:
+    """Where a part lies, on the canvas."""
+    return [v * SCALE for v in at]
 
 
 def way(x: float, y: float) -> float:
@@ -116,11 +121,6 @@ def medallion() -> None:
             groove.remove((x, y))
     save(thrown(img, 1, 2), "medallion")
 
-    def turn(at: tuple) -> float:
-        # From the foot, clockwise on the screen: down, left, up, right.
-        return math.atan2(-(at[0] - MID), at[1] - MID) % math.tau
-
-    DOC["xp"] = [list(at) for at in sorted(groove, key=lambda at: (round(turn(at), 3), at))]
     lit = sheet(ROUND, ROUND)
     for x, y in groove:
         d = math.hypot(x - MID, y - MID)
@@ -201,7 +201,7 @@ def hero() -> None:
         if box is None:
             continue
         save(whole.crop(box), "hero/" + name)
-        DOC["hero"][name] = [box[0] - 10, box[1] - 10]
+        DOC["hero"][name] = spot(box[0] - 10, box[1] - 10)
 
 
 def seal() -> None:
@@ -232,6 +232,44 @@ def seal() -> None:
     save(thrown(img), "seal")
 
 
+def ranks() -> None:
+    """A foe's level, on a small seal over its bar: red for one far above the
+    hero, orange a step above, paper a match, pewter far below."""
+    n = 14
+    mid = (n - 1) / 2
+    for name, tones in {"far": RED, "above": ramp("f0a050 a84f18 7a3410 45190a"), "match": CARD[:2] + ramp("cdb283 5e3b1d"),
+                        "below": ramp("a69c8c 6b6256 4d463d 2b2621")}.items():
+        img = sheet(n, n)
+        for y in range(n):
+            for x in range(n):
+                d, lit = math.hypot(x - mid, y - mid), way(x - mid, y - mid)
+                if d <= 6.9:
+                    img.putpixel((x, y), INK if d > 5.9 else tones[0] if d > 4.9 and lit > 0.2 else tones[2] if d > 4.9 and lit < -0.2 else tones[1])
+        save(thrown(img), "rank_" + name)
+
+
+# --- a foe with a name -------------------------------------------------------
+# The middle of each beast's face in its picture for the bestiary
+# (tools/beasts/): what looks out of the medallion by the boss's tube.
+FACES = {
+    "boneknight": (57, 24), "crab": (56, 42), "cutthroat": (35, 36), "dragon": (36, 66), "frost_drake": (74, 26), "frost_mammoth": (32, 46),
+    "frost_wolf": (69, 28), "ghost": (24, 30), "goblin": (52, 24), "goblin_digger": (60, 40), "goblin_spear": (46, 42), "golem": (60, 38),
+    "hollow_guard": (48, 32), "imp": (46, 31), "iron_demon": (53, 28), "king_slime": (69, 43), "mimic": (53, 36), "orc": (54, 44), "pirate": (33, 26),
+    "pirate_captain": (54, 32), "pirate_gunner": (54, 30), "shade": (52, 52), "skeleton": (50, 24), "slime": (36, 28), "troll": (56, 32),
+    "turncoat": (42, 24), "turncoat_bowman": (56, 25), "wendigo": (37, 27), "wolf": (28, 44), "wyvern": (74, 58), "yeti": (64, 30),
+}
+
+
+def foes() -> None:
+    """Each beast's head, cut to the medallion's window."""
+    window = disc((ROUND, ROUND), MID, MID, WINDOW)
+    for name, (x, y) in FACES.items():
+        img = sheet(ROUND, ROUND)
+        img.paste(Image.open(os.path.join(BEASTS, name + ".png")).convert("RGBA"), (ROUND // 2 - x, ROUND // 2 - y))
+        img.putalpha(AND(img.getchannel("A"), window))
+        save(img, "foe/" + name)
+
+
 # --- tubes ------------------------------------------------------------------
 def tube(name: str, long: int, tall: int, fills: dict) -> None:
     """Glass held in brass: its dark inside, and over what fills it the light
@@ -253,7 +291,7 @@ def tube(name: str, long: int, tall: int, fills: dict) -> None:
         dots(img, line(x + 1, 2, x + 1, tall - 3), GOLD[1])
     save(thrown(img, 1, 1), name)
     room = [5, 2, long - 9, tall - 4]
-    DOC["at"][name] = room
+    DOC["at"][name] = spot(*room)
     for key, tones in fills.items():
         wet = sheet(room[2], room[3])
         for y in range(room[3]):
@@ -261,7 +299,7 @@ def tube(name: str, long: int, tall: int, fills: dict) -> None:
             dots(wet, line(0, y, room[2] - 1, y), color)
         # The light breaks on the glass.
         dots(wet, line(0, 1, room[2] - 1, 1), tones[1], 2, 13)
-        save(wet, "fill_" + key + ("" if name != "tube_boss" else "_boss"))
+        save(wet, "fill_" + key)
 
 
 def emblems() -> None:
@@ -459,15 +497,21 @@ def sky() -> None:
     save(moon, "moon")
 
 
-def coin() -> None:
-    rows = ["..kkkk..", ".kaabbk.", "kabbbbck", "kabccbck", "kabcabck", "kbbbbcck", ".kbccck.", "..kkkk.."]
-    inks = {"k": INK, "a": GOLD[0], "b": GOLD[1], "c": GOLD[2]}
-    img = sheet(8, 8)
-    for y, row in enumerate(rows):
-        for x, key in enumerate(row):
-            if key in inks:
-                img.putpixel((x, y), inks[key])
-    save(img, "coin")
+def title() -> None:
+    """The tail of the silk a title is pinned on: out from under the paper at
+    its left, and turned over at its right (desk_art.py's "title")."""
+    w, h = 26, 17
+    img = sheet(w, h)
+    body = poly((w, h), [(0, 0), (w - 1, 0), (w - 1, h - 1), (0, h - 1), (6, h // 2)])
+    put(img, body, RED[1])
+    put(img, AND(body, block(img.size, 0, h - 4, w, h - 1)), hx("96301a"))
+    put(img, AND(ring(body, 1), block(img.size, 0, 1, w, 1)), RED[0])
+    for y in (3, h - 4):
+        dots(img, [at for at in line(5, y, w - 1, y)], GOLD[1], 2, 1)
+    # In the shade of the paper it goes under.
+    put(img, AND(body, block(img.size, w - 7, 0, w, h)), RED[2])
+    put(img, ring(body), RED[3])
+    save(img, "title_tail")
 
 
 def main() -> None:
@@ -475,15 +519,18 @@ def main() -> None:
     medallion()
     hero()
     seal()
+    ranks()
+    foes()
     tube("tube_health", 104, 14, {"hp": HEALTH, **AILING})
     tube("tube_energy", 88, 12, {"en": ENERGY, "mp": MANA})
-    tube("tube_boss", 220, 14, {"hp": HEALTH, "ghost": ramp("fff6d8 ffe9b0 f2d58a d8b468")})
+    tube("tube_boss", 220, 14, {"hp_boss": HEALTH, "ghost_boss": ramp("fff6d8 ffe9b0 f2d58a d8b468")})
+    tube("tube_friend", 48, 9, {"hp_friend": HEALTH, "rest_friend": ramp("e4dccb b3a894 8c816e 5f574a")})
     emblems()
     stamps()
     pocket()
     book()
     sky()
-    coin()
+    title()
     with open(os.path.join(OUT, "hud.json"), "w", encoding="utf-8") as f:
         json.dump(DOC, f, separators=(",", ":"))
         f.write("\n")

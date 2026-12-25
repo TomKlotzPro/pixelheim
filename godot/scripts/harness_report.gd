@@ -207,7 +207,7 @@ func field_ailing() -> String:
 	var shows: PackedStringArray = []
 	if world.player.sprite.modulate != Color(1, 1, 1, world.player.sprite.modulate.a):
 		shows.append("tint")
-	if world.hud.dock.bars["hp"]["fill"].color == world.hud.dock.AILING[kind][0]:
+	if world.hud.dock.health_holds() == kind:
 		shows.append("bar")
 	return "%s:%s" % [kind, ",".join(shows)]
 
@@ -443,7 +443,7 @@ func field_dockmenu() -> String:
 			lines.append("[%s]" % row["id"] if at == dock.menu_focus else String(row["id"]))
 	var menu: Rect2 = dock.menu.get_global_rect()
 	# Clear of the pieces it opens over.
-	var fits: bool = Rect2(0, 0, 1280, 720).encloses(menu) and menu.end.y <= dock.top()
+	var fits: bool = Rect2(0, 0, 1280, 720).encloses(menu) and menu.end.y <= dock.menu_button.global_position.y
 	return "%s %s" % [",".join(lines), "fits" if fits else "off"]
 
 
@@ -464,7 +464,7 @@ func field_drunk() -> String:
 	if world.player == null or world.hud.dock == null or (world.player.drunk == 0 and not flags.has("--potions")):
 		return ""
 	var slot: Dictionary = world.hud.dock.potion
-	return "%d dock %s %s" % [world.player.drunk, (slot["key"].get_node("words") as Label).text, (slot["cost"].get_node("words") as Label).text]
+	return "%d dock %s %s" % [world.player.drunk, (slot["key"].get_node("words") as Label).text, (slot["cost"] as Label).text.trim_prefix("x")]
 
 
 func field_ending() -> String:
@@ -744,7 +744,7 @@ func field_hour() -> String:
 	var hud: Hud = world.hud
 	if hud.clock_plate == null or not world.get_children().any(func(node: Node) -> bool: return node.get_script() == preload("res://scripts/dawn_screen.gd")):
 		return ""
-	return "%s %s" % [hud._clock_text.text, "moon" if hud._clock_dial.night else "sun"]
+	return "%s %s" % [hud.clock_plate.text, "moon" if hud.clock_plate.night else "sun"]
 
 
 func field_houses() -> String:
@@ -797,7 +797,7 @@ func field_hudclash() -> String:
 		shown.append(["sign", hud.nameplate.get_global_rect()])
 	# The corners' own pieces, against one another and the HUD's words.
 	for piece in hud.dock.pieces():
-		shown.append(["dock", piece.get_global_rect()])
+		shown.append(["dock", piece])
 	if hud.clock_plate != null and hud.clock_plate.is_visible_in_tree():
 		shown.append(["clock", hud.clock_plate.get_global_rect()])
 	shown.append(["hero", hud.hero_on_screen()])
@@ -1407,7 +1407,7 @@ func field_toast() -> String:
 			wrong.append("off")
 		if hud.objective_box.modulate.a > 0.0 and rect.intersects(hud.objective_box.get_global_rect()):
 			wrong.append("tracker")
-		if rect.end.y > hud.dock.top():
+		if rect.end.y > hud.dock.corner_top():
 			wrong.append("dock")
 	if messages.message_box.modulate.a > 0.0:
 		wrong.append("plate")

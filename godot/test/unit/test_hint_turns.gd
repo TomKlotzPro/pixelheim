@@ -955,7 +955,6 @@ func test_a_fight_fades_the_line_unless_the_hud_is_kept() -> void:
 	(world.foes as FakeFoes).fighting = true
 	assert_false(stands.call(), "a fight")
 	hud.boss_bar.modulate.a = 1.0
-	hud.boss_bar.plate.reset_size()
 	assert_false(stands.call(), "a boss's bar")
 	assert_eq(hud.objective_box.position, HudDock.EDGE, "fading where it stood")
 	GameState.settings.hud_always = true

@@ -495,14 +495,14 @@ func _show_clock(on: bool) -> void:
 		_plate = PanelContainer.new()
 		_plate.add_theme_stylebox_override("panel", UiStyle.plate(12))
 		_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_plate.add_child(UiStyle.strong("", 16, UiStyle.GOLD))
+		_plate.add_child(UiStyle.strong("", 16, UiStyle.LAMP))
 		world.hud.root.add_child(_plate)
 	var left := ceili(maxf(0.0, hold_left))
 	var shown: Label = _plate.get_child(0)
 	shown.text = "%s  %d:%02d" % [Bells.fafnyr_spec()["clock"], left / 60, left % 60]
-	shown.add_theme_color_override("font_color", UiStyle.GOLD if Bells.holding(world.player_cell) else UiStyle.DUSK)
+	shown.add_theme_color_override("font_color", UiStyle.LAMP if Bells.holding(world.player_cell) else UiStyle.FADED)
 	_plate.reset_size()
-	_plate.position = Vector2(1280 - 24 - _plate.size.x, 56)
+	_plate.position = Vector2(1280 - 24 - _plate.size.x, Hud.UNDER_CLOCK)
 
 
 ## The dawn comes now (the harness): the clock run out.

@@ -249,16 +249,11 @@ static func level_of(fighter: Dictionary) -> int:
 	return int(fighter.get("level", monster(fighter["id"]).get("level", 1)))
 
 
-## How a level reads beside the hero's (PIX-188): a colour for the gap.
-static func gap_color(level: int, hero_level: int) -> Color:
-	var gap := level - hero_level
-	if gap >= 3:
-		return Color("ff5a4a")
-	if gap >= 1:
-		return Color("ffb347")
-	if gap >= -1:
-		return Color("f3e6c4")
-	return Color("a8a294")
+## How a level reads beside the hero's (PIX-188), by the gap: the seal it is
+## written on (EnemyDrawing.show_level).
+static func gap(level: int, hero_level: int) -> String:
+	var over := level - hero_level
+	return "far" if over >= 3 else "above" if over >= 1 else "match" if over >= -1 else "below"
 
 
 ## A monster `lift` levels above its kind (PIX-170; a dungeon floor's foes,

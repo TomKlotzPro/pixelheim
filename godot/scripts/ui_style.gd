@@ -518,20 +518,23 @@ static func tab_button(button: Button, chosen: bool) -> void:
 	button.add_theme_stylebox_override("disabled", dimmed)
 
 
-## A small dark tag on a frame's edge (PIX-388): a tab's count, a skill
-## slot's key. 18 tall whatever it says, so it sits on the edge; its words,
-## whose line is taller than their letters, overhang it evenly.
+## A key's small cap on a frame's edge (PIX-388): a skill's key over its
+## stamp, a tab's count. 20 tall whatever it says, its words, whose line is
+## taller than their letters, on the face.
 static func tag(text: String) -> Panel:
 	var node := Panel.new()
-	node.add_theme_stylebox_override("panel", box(NIGHT, NIGHT, 2))
+	node.add_theme_stylebox_override("panel", _piece("cap"))
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var words := strong("", 12, CREAM)
+	var words := label("", 12, INK)
+	words.add_theme_font_override("font", title_font())
+	words.add_theme_font_size_override("font_size", 14)
 	words.name = "words"
 	# Already the player's: a key, a number, a word put through Text.t.
 	words.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	words.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	words.offset_bottom = -3
 	words.grow_vertical = Control.GROW_DIRECTION_BOTH
 	node.add_child(words)
 	tag_text(node, text)
@@ -542,7 +545,7 @@ static func tag(text: String) -> Panel:
 static func tag_text(node: Panel, text: String) -> void:
 	var words := node.get_node("words") as Label
 	words.text = text
-	node.custom_minimum_size = Vector2(maxf(20.0, words.get_minimum_size().x + 8.0), 18.0)
+	node.custom_minimum_size = Vector2(ceilf(maxf(22.0, words.get_minimum_size().x + 10.0) / 2.0) * 2.0, 22.0)
 
 
 ## One of Shade's 16 px icons at 2x in a row too low for it (PIX-442): a
@@ -760,54 +763,65 @@ static func heading(text: String, font_size: int, color: Color, at := Vector2.ZE
 
 
 ## What the HUD says over the world (PIX-194) - the next step, a message, a
-## line of the log - sits on one plate: the night's dark, a shade lighter at
-## its rim, stepped corners, on the UI's pixel grid. Words on it are cream,
-## a tag before them gold.
+## line of the log - is written on a strip torn off the book: ink on its paper,
+## a word before it on a red ribbon (plate_tag).
 static func plate(padding_x := 12) -> StyleBoxTexture:
-	var key := "plate" + dark().to_html()
-	if not _frames.has(key):
-		var art := Image.create(6, 6, false, Image.FORMAT_RGBA8)
-		art.fill(dark())
-		_ring(art, 0, Color(WOOD_DARK, 0.95), true)
-		_frames[key] = _texture(art)
-	var style := _style(_frames[key], 2, 0)
+	var style := _piece("strip")
 	style.content_margin_left = padding_x
 	style.content_margin_right = padding_x
-	style.content_margin_top = 3
-	style.content_margin_bottom = 5
 	return style
 
 
-## The dark the HUD's plates and slots lay over the world, its words legible
-## on them over anything, snow in the sun included; as dark on the desktop
-## app's linear canvas as in the browser (DesktopLook.veil).
-static func dark() -> Color:
-	return Color(NIGHT, DesktopLook.veil(0.82, DesktopLook.linear))
+## A sum's or a name's small paper tag over the world.
+static func paper_tag() -> StyleBoxTexture:
+	return _piece("tag")
 
 
-## A slot or a button of the HUD's, over the world: the plate's dark in a
-## one-pixel rim, brass when it is ready or under the mouse, and a dark line
-## round it (on the town's yellow ground brass alone went unseen).
-static func dark_slot(lit: bool, padding := 6) -> StyleBoxTexture:
-	var key := ("slot_lit" if lit else "slot") + dark().to_html()
-	if not _frames.has(key):
-		var art := Image.create(8, 8, false, Image.FORMAT_RGBA8)
-		art.fill(dark())
-		_ring(art, 0, NIGHT, true)
-		_ring(art, 1, BRASS if lit else WOOD_DARK, false)
-		_frames[key] = _texture(art)
-	return _style(_frames[key], 2, padding)
+## A title over the world: a card pinned on silk (Hud.card_plate).
+static func title_plate() -> StyleBoxTexture:
+	return _piece("title")
 
 
-## A plate's words: cream, the reading size.
+## A plate's words: ink, the reading size.
 static func plate_text(text: String) -> Label:
-	return label(text, reading(16), CREAM)
+	return label(text, reading(16), INK)
 
 
-## A plate's tag ("Next", "Quest accepted"): gold, bold, its words' size
-## (PIX-471: small beside large reading text).
+## A plate's tag ("Next", "Quest accepted"): white on a red ribbon sewn to the
+## strip's end, its words' size (PIX-471: small beside large reading text).
 static func plate_tag(text: String) -> Label:
-	return strong(text, reading(16), GOLD)
+	var tag := strong(text, reading(16), KEY_LIGHT)
+	tag.add_theme_stylebox_override("normal", _piece("ribbon"))
+	return tag
+
+
+## A strip with `tag`'s ribbon at its head and `words` after it, wrapping beside
+## it: the ribbon stays by their first line (PIX-683). Hidden, the words begin
+## where it did.
+static func told(tag: Label, words: Label) -> PanelContainer:
+	var strip := PanelContainer.new()
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := plate()
+	style.content_margin_top = 0
+	style.content_margin_bottom = 0
+	style.content_margin_left = 0
+	strip.add_theme_stylebox_override("panel", style)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 0)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strip.add_child(row)
+	tag.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(tag)
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# As far from the strip's edges as the ribbon's own words.
+	var room := StyleBoxEmpty.new()
+	var ribbon := tag.get_theme_stylebox("normal")
+	room.content_margin_top = ribbon.content_margin_top
+	room.content_margin_bottom = ribbon.content_margin_bottom
+	words.add_theme_stylebox_override("normal", room)
+	row.add_child(words)
+	tag.visibility_changed.connect(func() -> void: style.content_margin_left = 0.0 if tag.visible else 14.0)
+	return strip
 
 
 ## The key a command answers to, as a keycap (PIX-193): "E", "Esc", "↑".
@@ -1036,13 +1050,13 @@ static func trend(up: bool) -> TextureRect:
 ## A screen's key footer from its hint line, "Esc  close      W/S  choose":
 ## commands apart by four spaces or more, each a key, two spaces, what it does.
 ## `centered` spreads it across the screen's middle (at.x is ignored). It
-## sits on the dark under the windows.
-static func footer(line: String, at: Vector2, centered := false) -> HBoxContainer:
+## sits on the dark under the windows, or on paper (plated_footer).
+static func footer(line: String, at: Vector2, centered := false, on_dark := true) -> HBoxContainer:
 	var pairs := []
 	for command in RegEx.create_from_string(" {4,}").sub(line.strip_edges(), "\t", true).split("\t"):
 		var cut := command.find("  ")
 		pairs.append_array([command.substr(0, cut).strip_edges(), command.substr(cut).strip_edges()] if cut > 0 else ["", command])
-	var row := hints(pairs, true)
+	var row := hints(pairs, on_dark)
 	row.position = at
 	# A longer language (PIX-195) mustn't run off the screen: once laid
 	# out, a footer too wide closes up its gaps, then slides left.
@@ -1084,7 +1098,7 @@ static func plated_footer(line: String, corner: Vector2) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", plate(10))
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(footer(line, Vector2.ZERO))
+	panel.add_child(footer(line, Vector2.ZERO, false, false))
 	panel.position = corner
 	panel.resized.connect(func() -> void: panel.position.x = corner.x - panel.size.x)
 	return panel

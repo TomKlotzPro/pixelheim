@@ -50,7 +50,7 @@ func test_the_boss_bar_follows_a_boss_and_lets_go_when_it_falls() -> void:
 	bar._process(0.1)
 	assert_eq(bar.share, 0.5)
 	assert_eq(bar.ghost_share, 1.0, "the blow's ghost stays a moment")
-	assert_gt(bar.ghost.size.x, bar.fill.size.x)
+	assert_gt(bar.ghost.size.x, bar.tube.fill.size.x)
 	foe.dying = true
 	for i in 60:
 		bar._process(0.1)
