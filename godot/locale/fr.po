@@ -13557,6 +13557,10 @@ msgid "Aske the Hermit"
 msgstr "Aske l'ermite"
 
 #: assets/data/npcs.json
+msgid "Asleep! And warm! Good. If you'd told me the other thing I'd have cried. I wasn't going to say so."
+msgstr "Endormi ! Et au chaud ! Tant mieux. Si vous m'aviez dit l'autre chose, j'aurais pleuré. Je ne comptais pas vous l'avouer."
+
+#: assets/data/npcs.json
 msgid "Back from the marsh and smelling of it. I did say stay on the roads. I say it to everyone."
 msgstr "De retour du marais, et ça se sent. Je l'avais dit, restez sur les routes. Je le dis à tout le monde."
 
@@ -15103,6 +15107,10 @@ msgstr "Vous avez frappé à toutes les portes, et on m'écrit de partout ! De
 #: assets/data/npcs.json
 msgid "You left Rimefang your candle? Then I'll take it a fresh one on Thursdays. Don't tell Gunnar. He counts the candles."
 msgstr "Vous avez laissé votre bougie à Crocgivre ? Alors je lui en porterai une neuve le jeudi. Pas un mot à Gunnar. Il compte les bougies."
+
+#: assets/data/npcs.json
+msgid "You left a dragon your candle? And you'll write your letters in the dark now, I suppose. That's very like you."
+msgstr "Vous avez laissé votre bougie à un dragon ? Et maintenant vous écrirez vos lettres dans le noir, j'imagine. C'est bien vous, ça."
 
 #: assets/data/npcs.json
 msgid "You match! All of it matches! Pip's socks don't even match each other."
@@ -22815,6 +22823,10 @@ msgstr "Faites le tour des étals sur la place"
 #: scripts/features/market_day/market_day.gd
 msgid "Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day."
 msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce qu'on ne trouve nulle part ailleurs. Ils remballent à l'aube et reviennent tous les sept jours."
+
+#: scripts/features/tide/flood.gd
+msgid "High and dry"
+msgstr "À sec"
 
 #: scripts/features/tide/tide.gd
 msgid "Washed ashore"

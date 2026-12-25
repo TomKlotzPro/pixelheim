@@ -1,5 +1,5 @@
 class_name GlassHall
-extends Node2D
+extends SecondHalf
 ## areas: dungeon combat +icecave*
 ## Rimefang's hall in the second half of its fight, and its bed ever after.
 ## « The glass hall frosts over! »: from its roar on, black ice runs across
@@ -20,13 +20,10 @@ const CANDLE := Vector2(-24, 9)
 const SNORE := Vector2(-20, -26)
 const CRAWL_S := 1.4
 
-var view: MapView
-var world: World
 ## The cells the bands lie on, and how they stand: "" firm, "told", "black".
 var cells: Array[Vector2i] = []
 var stands := ""
 var asleep := false
-var _drake: Enemy
 ## Where it was last seen: it crawls to its nest from there.
 var _lay := NEST
 var _marks: Array[Polygon2D] = []
@@ -34,15 +31,11 @@ var _turning: Tween
 
 
 func _init(of_view: MapView) -> void:
-	view = of_view
+	super(of_view)
 	name = "glass_hall"
 	cells = bands_of(view.data)
 	if boss() in GameState.progression.hunted:
 		_sleep(false)
-
-
-func boss() -> String:
-	return Depths.floor_of(view.data.id)["boss"]
 
 
 ## The cells of `map` its bands turn: ice that holds, never a column.
@@ -63,31 +56,18 @@ static func turn(map: MapData, of: Array[Vector2i], black: bool) -> void:
 		map.grid[cell] = BlackIce.TILE_ID if black else "ice"
 
 
-func _physics_process(_delta: float) -> void:
-	if world == null:
-		world = get_tree().current_scene as World
-	# Drawn ahead, or already left.
-	if world == null or world.view != view or asleep:
+func _physics_process(delta: float) -> void:
+	if asleep:
 		return
-	if boss() in GameState.progression.hunted:
-		_firm()
+	super(delta)
+	if is_instance_valid(foe):
+		_lay = foe.global_position
+	if world != null and world.view == view and boss() in GameState.progression.hunted:
 		_sleep(not GameState.settings.reduce_motion)
-		return
-	if not is_instance_valid(_drake):
-		for mob: Enemy in get_tree().get_nodes_in_group("mobs"):
-			if mob.fighter.get("named", "") == boss():
-				_drake = mob
-		return
-	_lay = _drake.global_position
-	var raging: bool = _drake.hunting and not _drake.dying and (_drake.brain as EliteBrain).acted
-	if raging and stands == "":
-		_tell()
-	elif not raging and stands != "":
-		_firm()
 
 
 ## Where the black ice will run, told as a blow is.
-func _tell() -> void:
+func _begin() -> void:
 	stands = "told"
 	var seconds := float(Depths.floor_of(view.data.id)["bandsTell"])
 	for band: Dictionary in Depths.floor_of(view.data.id)["bands"]:
@@ -108,10 +88,7 @@ func _freeze() -> void:
 	world.camera_rig.shake(3.0, 0.3)
 
 
-## The hall as it was: the fight is over, or given up.
-func _firm() -> void:
-	if stands == "":
-		return
+func _end() -> void:
 	stands = ""
 	_turning.kill()
 	for mark: Variant in _marks:
@@ -150,4 +127,4 @@ func describe() -> String:
 	if asleep:
 		return "asleep"
 	var said := "firm" if stands == "" else "%s %d" % [stands, cells.size()]
-	return said + (" crashed %d" % _drake.crashes if is_instance_valid(_drake) else "")
+	return said + (" crashed %d" % foe.crashes if is_instance_valid(foe) else "")

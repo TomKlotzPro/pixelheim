@@ -25,6 +25,9 @@ var shut := {}
 ## its waterline in their foam (`shallows_lip`).
 var shallows := {}
 var shallows_lip := Wading.LIP
+## Water that slows whoever wades it (Flood): cell -> the share of their pace
+## it leaves them.
+var drag := {}
 ## Which drawing of the map this is: "@2", "@3" for the bigger houses.
 var variant := ""
 ## How a map is drawn when it isn't the open air: "cave" draws it in dungeon

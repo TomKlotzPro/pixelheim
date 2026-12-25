@@ -13557,6 +13557,10 @@ msgid "Aske the Hermit"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Asleep! And warm! Good. If you'd told me the other thing I'd have cried. I wasn't going to say so."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Back from the marsh and smelling of it. I did say stay on the roads. I say it to everyone."
 msgstr ""
 
@@ -15102,6 +15106,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "You left Rimefang your candle? Then I'll take it a fresh one on Thursdays. Don't tell Gunnar. He counts the candles."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "You left a dragon your candle? And you'll write your letters in the dark now, I suppose. That's very like you."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -22814,6 +22822,10 @@ msgstr ""
 
 #: scripts/features/market_day/market_day.gd
 msgid "Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day."
+msgstr ""
+
+#: scripts/features/tide/flood.gd
+msgid "High and dry"
 msgstr ""
 
 #: scripts/features/tide/tide.gd

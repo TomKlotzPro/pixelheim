@@ -3,7 +3,8 @@ extends MapLayer
 ## areas: dungeon combat +seacave* +shafts* +cellars* +icecave* +vault*
 ## Each story boss's room says whose it is: one centrepiece from Shade's
 ## packs (BossRoomArt, what he has no piece for) and a light of its own.
-## - the Tidecaller's: a stone font on its steps, the sea turning in it;
+## - the Tidecaller's: a stone font on its steps, the sea turning in it, and
+##   coming in over the hall's rim in its second half (Flood);
 ## - the Seam Warden's: a heart of black ore kept warm on a bed of embers;
 ## - the Hollow Captain's: the garrison's long table, laid and never sat at,
 ##   his chair at its head under their standards;
@@ -103,6 +104,7 @@ static func _font(view: MapView, room: Node2D) -> void:
 	if not GameState.settings.reduce_motion:
 		whirl.play()
 	_light(room, Vector2(32, 10.5), 120.0, SEA, 0.9)
+	room.add_child(Flood.new(view))
 
 
 ## The heart of black ore on its bed of embers, behind the Warden's lair.

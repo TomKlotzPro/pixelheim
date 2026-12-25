@@ -52,7 +52,7 @@ func _meet() -> void:
 	_drake.hunting = true
 	_hall = GlassHall.new(_world.view)
 	_hall.world = _world
-	_hall._drake = _drake
+	_hall.foe = _drake
 	_world.add_child(_hall)
 	_hall.set_physics_process(false)
 
@@ -108,9 +108,10 @@ func test_the_way_out_keeps_off_its_bed() -> void:
 			assert_false(slept_on.has_point(out), "from %s" % cell)
 
 
-## The town never says it was killed.
+## The town never says it was killed, though whoever has words of their own
+## for any other hunt says them.
 func test_the_town_talks_of_the_candle() -> void:
-	var deed := {"kind": "hunt", "of": "rimefang", "beast": "Rimefang"}
-	for id: String in ["villager_ana", "settler_mira"]:
-		assert_false("killed Rimefang. I'll" in Npcs.reaction({"id": id, "mapId": "town"}, deed))
-	assert_string_contains(Npcs.reaction({"id": "villager_ana", "mapId": "town"}, deed), "candle" if Npcs.id_hash("villager_ana") % 2 == 0 else "knit")
+	var said: Array = Npcs._data()["reactions"]["hunt:rimefang"].map(func(line: String) -> String: return line.replace("{beast}", "Rimefang"))
+	var bram: Dictionary = Npcs.by_id("villager_bram", [])
+	assert_has(said, Npcs.reaction(bram, {"kind": "hunt", "of": "rimefang", "beast": "Rimefang"}))
+	assert_string_contains(Npcs.reaction(bram, {"kind": "hunt", "of": "tidecaller", "beast": "The Tidecaller"}), "They say you felled The Tidecaller")
