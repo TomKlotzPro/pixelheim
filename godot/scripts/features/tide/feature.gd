@@ -22,12 +22,12 @@ static func of(view: MapView) -> Tide:
 	return view.dungeon_objects.get_node_or_null("tide") as Tide if view != null and is_instance_valid(view.dungeon_objects) else null
 
 
-func field_tide(report: HarnessReport) -> String:
-	var tide := of(report.world.view)
-	return tide.describe() if tide != null else ""
-
-
 func field_flood(report: HarnessReport) -> String:
 	var view := report.world.view
 	var flood := view.dungeon_objects.get_parent().get_node_or_null("boss_room/flood") as Flood if view != null and is_instance_valid(view.dungeon_objects) else null
 	return flood.describe() if flood != null else ""
+
+
+func field_tide(report: HarnessReport) -> String:
+	var tide := of(report.world.view)
+	return tide.describe() if tide != null else ""

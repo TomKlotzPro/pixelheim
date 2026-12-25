@@ -34,7 +34,7 @@ const DEEP := "_deep_"
 const WAY_OUT_NEAR := 4.0
 ## How far round where a boss fell its way out may open, in cells, when
 ## that cell itself won't take it.
-const WAY_OUT_REACH := 2
+const WAY_OUT_REACH := 3
 
 static var _doc := {}
 ## Map id -> its floor: the data's entry with its "dungeon" and its

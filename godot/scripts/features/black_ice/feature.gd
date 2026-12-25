@@ -8,6 +8,12 @@ extends Feature
 ## which its room holds (BossRooms).
 
 
+func field_glasshall(report: HarnessReport) -> String:
+	var view := report.world.view
+	var hall := view.dungeon_objects.get_parent().get_node_or_null("boss_room/glass_hall") as GlassHall if view != null and is_instance_valid(view.dungeon_objects) else null
+	return hall.describe() if hall != null else ""
+
+
 func field_slid(report: HarnessReport) -> String:
 	var ice: BlackIce = report.world.player.ice
 	var foes := 0
@@ -38,9 +44,3 @@ func step_throw(h: Harness) -> void:
 
 func field_thrown(report: HarnessReport) -> String:
 	return report.noted("thrown")
-
-
-func field_glasshall(report: HarnessReport) -> String:
-	var view := report.world.view
-	var hall := view.dungeon_objects.get_parent().get_node_or_null("boss_room/glass_hall") as GlassHall if view != null and is_instance_valid(view.dungeon_objects) else null
-	return hall.describe() if hall != null else ""

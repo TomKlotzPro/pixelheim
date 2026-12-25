@@ -10053,10 +10053,6 @@ msgid "(He takes off his crown and holds it out.) For the carriage. I always pai
 msgstr "(Il retire sa couronne et vous la tend.) Pour le port. J'ai toujours payé le port."
 
 #: assets/data/combat.json
-msgid "(Rimefang curls up round the little flame. It holds its breath, so as not to blow it out.)"
-msgstr "(Crocgivre s'enroule autour de la petite flamme. Et retient son souffle, pour ne pas l'éteindre.)"
-
-#: assets/data/combat.json
 msgid "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)"
 msgstr "(Crocgivre s'affaisse autour de la lanterne. Ce n'est pas un grondement. Ce sont ses dents qui claquent.)"
 
@@ -11501,12 +11497,12 @@ msgid "Rimefang"
 msgstr "Crocgivre"
 
 #: assets/data/combat.json
-msgid "Rimefang is asleep. Mind the candle."
-msgstr "Crocgivre dort. Attention à la bougie."
-
-#: assets/data/combat.json
 msgid "Rimefang rears up - the glass hall frosts over!"
 msgstr "Crocgivre se cabre - la salle de verre se couvre de givre !"
+
+#: assets/data/combat.json
+msgid "Rimefang sleeps round your candle, breathing very carefully."
+msgstr "Crocgivre dort autour de votre bougie, en respirant tout doucement."
 
 #: assets/data/combat.json
 msgid "Rimefang uncoils from a brass lantern, the only warm thing down here, and the air turns to needles. It was never guarding it. It was only ever cold."

@@ -90,8 +90,7 @@ func test_the_sea_is_told_then_comes_in_over_the_rim_alone() -> void:
 	assert_lt(float(_world.map.drag[RIM]), 1.0, "and it slows")
 	assert_false(_world.map.drag.has(DRY))
 	assert_eq(_world.map.shut, {}, "waded, never shut")
-	var hall := _flood.rim.keys().filter(func(cell: Vector2i) -> bool: return _world.map.is_walkable(cell))
-	assert_gt(hall.size(), 80)
+	assert_gt(_flood.rim.size(), 80)
 	assert_false(_flood.rim.has(Depths.top(FLOOR)), "nor the landing")
 
 

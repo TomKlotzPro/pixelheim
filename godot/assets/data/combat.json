@@ -6112,11 +6112,10 @@
       "yields": {
         "lines": [
           "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)",
-          "(The lantern has to go home. So you light your sealing candle from it, all two inches of it, and set that down instead.)",
-          "(Rimefang curls up round the little flame. It holds its breath, so as not to blow it out.)"
+          "(The lantern has to go home. So you light your sealing candle from it, all two inches of it, and set that down instead.)"
         ],
         "card": "Warm at last",
-        "line": "Rimefang is asleep. Mind the candle.",
+        "line": "Rimefang sleeps round your candle, breathing very carefully.",
         "sleeps": true
       }
     },

@@ -10053,10 +10053,6 @@ msgid "(He takes off his crown and holds it out.) For the carriage. I always pai
 msgstr ""
 
 #: assets/data/combat.json
-msgid "(Rimefang curls up round the little flame. It holds its breath, so as not to blow it out.)"
-msgstr ""
-
-#: assets/data/combat.json
 msgid "(Rimefang slumps round the lantern. It isn't growling. Its teeth are chattering.)"
 msgstr ""
 
@@ -11501,11 +11497,11 @@ msgid "Rimefang"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Rimefang is asleep. Mind the candle."
+msgid "Rimefang rears up - the glass hall frosts over!"
 msgstr ""
 
 #: assets/data/combat.json
-msgid "Rimefang rears up - the glass hall frosts over!"
+msgid "Rimefang sleeps round your candle, breathing very carefully."
 msgstr ""
 
 #: assets/data/combat.json

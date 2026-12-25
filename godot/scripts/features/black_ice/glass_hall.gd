@@ -11,11 +11,11 @@ extends SecondHalf
 ## Nothing of it is saved.
 ##
 ## Beaten, it stands down (combat.json's `yields`): the lantern it slept
-## round goes home, and it sleeps in its nest round the stub of candle the
-## hero lit from it, on this visit and every later one.
+## round goes home, and it sleeps round the stub of candle the hero lit from
+## it, on this visit and every later one.
 
-## Its nest, and the candle by its nose, in pixels.
-const NEST := Vector2(28.5, 13.4) * 16.0
+## Its bed before the ribs, and the candle by its nose, in pixels.
+const NEST := Vector2(28.0, 14.9) * 16.0
 const CANDLE := Vector2(-24, 9)
 const SNORE := Vector2(-20, -26)
 const CRAWL_S := 1.4
@@ -24,7 +24,7 @@ const CRAWL_S := 1.4
 var cells: Array[Vector2i] = []
 var stands := ""
 var asleep := false
-## Where it was last seen: it crawls to its nest from there.
+## Where it was last seen: it crawls to its bed from there.
 var _lay := NEST
 var _marks: Array[Polygon2D] = []
 var _turning: Tween
@@ -98,7 +98,7 @@ func _end() -> void:
 	view.frozen.set_shader_parameter("glaze_map", null)
 
 
-## Asleep in its nest, `crawls` there from where it stood down, the candle
+## Asleep in its bed, `crawls` there from where it stood down, the candle
 ## burning by its nose.
 func _sleep(crawls: bool) -> void:
 	asleep = true

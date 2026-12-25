@@ -21,7 +21,8 @@ const SHORE := 0.6
 const SLOPE := 0.15
 const EBB_S := 1.2
 
-## The rim: each cell's red, how readily the sea takes it.
+var numbers: Dictionary
+## The rim's floor: each cell's red, how readily the sea takes it.
 var rim := {}
 var clock := 0.0
 var phase := ""
@@ -36,23 +37,14 @@ var _ebb: Tween
 func _init(of_view: MapView) -> void:
 	super(of_view)
 	name = "flood"
+	numbers = Depths.floor_of(view.data.id)["flood"]
 
 
-func _numbers() -> Dictionary:
-	return Depths.floor_of(view.data.id)["flood"]
-
-
-## Each cell's red round the island of `map`: none on it, nor further from
-## its middle than the hall goes.
-static func rim_of(map: MapData) -> Dictionary:
-	var numbers: Dictionary = Depths.floor_of(map.id)["flood"]
-	var middle := Vector2(float(numbers["x"]), float(numbers["y"]))
-	var out := {}
-	for cell: Vector2i in map.grid:
-		var away := (Vector2(cell) + Vector2(0.5, 0.5)).distance_to(middle)
-		if away > float(numbers["island"]) and away <= float(numbers["far"]):
-			out[cell] = minf(1.0, SHORE + SLOPE * (away - float(numbers["island"])))
-	return out
+## A cell's red: none on the island, nor further from its middle than the
+## hall goes.
+func red_of(cell: Vector2i) -> float:
+	var out := (Vector2(cell) + Vector2(0.5, 0.5)).distance_to(Vector2(float(numbers["x"]), float(numbers["y"]))) - float(numbers["island"])
+	return minf(1.0, SHORE + SLOPE * out) if out > 0.0 and out <= float(numbers["reach"]) else 0.0
 
 
 ## Whether a cell of `red` lies under a sea standing at `at_level`.
@@ -65,12 +57,15 @@ func _begin() -> void:
 		_ebb.kill()
 	else:
 		_pools = view.data.shallows.duplicate()
-	rim = rim_of(view.data)
+	# The walls take it in the picture alone: up to their foot, no dry strip.
 	var image := Image.create(view.data.size.x, view.data.size.y, false, Image.FORMAT_RGB8)
-	for cell: Vector2i in rim:
-		image.set_pixelv(cell, Color(rim[cell], 0, 0))
+	for cell: Vector2i in view.data.grid:
+		var red := red_of(cell)
+		image.set_pixelv(cell, Color(red, 0, 0))
+		if red > 0.0 and view.data.is_walkable(cell):
+			rim[cell] = red
 	view.stone.set_shader_parameter("tideway", ImageTexture.create_from_image(image))
-	clock = float(_numbers()["low"]) - float(_numbers()["tell"])
+	clock = float(numbers["low"]) - float(numbers["tell"])
 	phase = "told"
 	Sound.play("mark")
 	queue_redraw()
@@ -78,7 +73,7 @@ func _begin() -> void:
 
 func _go_on(delta: float) -> void:
 	clock += delta
-	var now := Tide.at(_numbers(), clock)
+	var now := Tide.at(numbers, clock)
 	if now["phase"] != phase and not (phase == "told" and now["phase"] == "low"):
 		if phase == "told":
 			queue_redraw()
@@ -103,7 +98,7 @@ func _stand(at_level: float) -> void:
 	for cell: Vector2i in rim:
 		if under(rim[cell], level):
 			view.data.shallows[cell] = true
-			view.data.drag[cell] = float(_numbers()["pace"])
+			view.data.drag[cell] = float(numbers["pace"])
 		else:
 			view.data.drag.erase(cell)
 			if not _pools.has(cell):
@@ -112,7 +107,7 @@ func _stand(at_level: float) -> void:
 
 func _strand() -> void:
 	stranded += 1
-	foe.daze(int(_numbers()["daze"]))
+	foe.daze(int(numbers["daze"]))
 	world.fx.float_text(Text.t("High and dry"), foe.global_position + Vector2(0, -34), Color(0.75, 0.9, 1.0))
 
 
@@ -132,8 +127,7 @@ func _end() -> void:
 func _draw() -> void:
 	if phase == "told":
 		for cell: Vector2i in rim:
-			if view.data.is_walkable(cell):
-				draw_rect(Rect2(cell * MapView.TILE, Vector2.ONE * MapView.TILE), Telegraph.TURN)
+			draw_rect(Rect2(cell * MapView.TILE, Vector2.ONE * MapView.TILE), Telegraph.TURN)
 
 
 ## The report's flood=.
