@@ -146,7 +146,8 @@ def sheet(w: int, h: int) -> Image.Image:
 
 # What a thing drawn by hand is written in, a letter a pixel.
 LETTERS = {"K": INK, "W": hx("fffaea"), "T": hx("b47c44"), "t": hx("8c5a2e"), "B": hx("6d93a8"), "b": hx("3f5f7c"), "c": hx("b4d0d6"),
-           "N": hx("1f2638"), "n": hx("4a5878"), "r": RED[0], "R": RED[1], "q": RED[2]}
+           "N": hx("1f2638"), "n": hx("4a5878"), "r": RED[0], "R": RED[1], "q": RED[2],
+           "Y": BRASS[0], "y": BRASS[1], "z": BRASS[2]}
 
 
 def drawn(img: Image.Image, rows: str, x: int = 0, y: int = 0) -> Image.Image:
@@ -473,27 +474,38 @@ def slots() -> None:
     piece(img, "slot_spent", (8, 8, 8, 8), (12, 12, 12, 12))
 
 
+HOOP = """
+...KKKKK...
+..KYYYyyK..
+.KYyyyyyzK.
+KYyyKKKyyzK
+KYyK...KyzK
+KyyK...KyzK
+KyyK...KyzK
+KyyyKKKyzzK
+.KyyyyyzzK.
+..KzzzzzK..
+...KKKKK...
+"""
+
+
 def toss() -> None:
     """The ring toss: its hoop, and a throw to come (pencilled), on the peg (a
     hoop) and off it (crossed out)."""
     img = sheet(18, 18)
-    m = SUB(disc(img.size, 8.5, 8.5, 7.6), disc(img.size, 8.5, 8.5, 4.4))
-    cel(img, m, [BRASS[0], BRASS[1], hx("b47c2c"), BRASS[2]], 2)
+    cel(img, SUB(disc(img.size, 8.5, 8.5, 7.8), disc(img.size, 8.5, 8.5, 4.2)), [BRASS[0], BRASS[1], hx("b47c2c"), BRASS[2]])
     for step in range(12):
         a = step * math.pi / 6 + 0.2
         dots(img, [(round(8.5 + 6 * math.cos(a)), round(8.5 + 6 * math.sin(a)))], BRASS[2])
     save(img, "hoop")
     img = sheet(11, 11)
-    m = disc(img.size, 5, 5, 5)
-    rim = SUB(m, shrink(m)).load()
-    for y in range(11):
-        for x in range(11):
-            if rim[x, y] and (x * 2 + y) % 5 < 3:
-                img.putpixel((x, y), PENCIL)
-    save(img, "throw")
-    img = sheet(11, 11)
-    cel(img, SUB(disc(img.size, 5, 5, 4.2), disc(img.size, 5, 5, 1.8)), [BRASS[0], BRASS[1], hx("b47c2c"), BRASS[2]], 1)
+    whole = OR(drawn(img, HOOP), block(img.size, 3, 3, 7, 7))
     save(img, "throw_hit")
+    img = sheet(11, 11)
+    put(img, ring(whole), PENCIL)
+    for x, y in ((2, 1), (8, 1), (10, 5), (8, 9), (2, 9), (0, 5)):
+        img.putpixel((x, y), (0, 0, 0, 0))
+    save(img, "throw")
     img = sheet(11, 11)
     for k in (0, 1):
         dots(img, line(1 + k, 1, 9, 9 - k) + line(9 - k, 1, 1, 9 - k), LAMP)
