@@ -52,7 +52,9 @@ var names: Dictionary[String, Label] = {}
 var seals: Dictionary[String, TextureRect] = {}
 ## The chosen one's family, on the card.
 var lesson: Control
+## The met kinds' stamps, and the pencilled places of the others.
 var stamps: Dictionary[String, Control] = {}
+var sketches: Dictionary[String, Control] = {}
 var ring: TextureRect
 var _moving: Tween
 
@@ -254,10 +256,11 @@ func _album() -> void:
 		_say(book, str(kills) if tier == tiers.size() else "%d/%d" % [kills, tiers[tier]["kills"]], _in_family(spot["count"], "count"), UiStyle.FADED)
 	for kind in places:
 		if not is_met(kind) or kind not in _last["met"]:
-			_pencilled_place(kind)
+			sketches[kind] = _spot(kind, ["stamp_unmet", "query"])
 	for kind in places:
 		if is_met(kind):
-			stamps[kind] = _stamp(kind)
+			stamps[kind] = _spot(kind, ["stamp_" + Bestiary.family_of(kind)])
+	_sprites()
 	ring = _frame("codex/chosen", 3, [0, 0])
 	book.add_child(ring)
 	for family: String in marks["families"]:
@@ -291,32 +294,40 @@ static func _turn(piece: TextureRect, index: int) -> void:
 	cut.region.position.x = cut.region.size.x * index
 
 
-## The paper of a met kind's stamp with its sprite on it.
-func _stamp(kind: String) -> Control:
-	var at := places[kind]
-	var stamp := Control.new()
-	stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	stamp.position = at * Book.PX
-	for piece: TextureRect in [Book.stamp("codex/stamp_" + Bestiary.family_of(kind), [at.x, at.y]), _little(kind)]:
-		piece.position -= stamp.position
-		stamp.add_child(piece)
-	(stamp.get_child(1) as TextureRect).modulate = PunyArt.monster(kind).get("tint", Color.WHITE)
-	book.add_child(stamp)
-	return stamp
+## A kind's place in the album, by its middle, `layers` stamped on it.
+func _spot(kind: String, layers: Array) -> Control:
+	var spot := Control.new()
+	spot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	spot.position = places[kind] * Book.PX
+	for layer: String in layers:
+		spot.add_child(Book.stamp("codex/" + layer, [0, 0]))
+	book.add_child(spot)
+	return spot
 
 
-## Where a kind's stamp will go: its outline in pencil, and « ? ».
-func _pencilled_place(kind: String) -> void:
-	var at := [places[kind].x, places[kind].y]
-	book.add_child(Book.stamp("codex/stamp_unmet", at))
-	var sketch := _little(kind)
-	sketch.material = _pencil(PENCIL_PALE, Color(PAPER, 0.0), Color(PAPER, 0.0))
-	book.add_child(sketch)
-	book.add_child(Book.stamp("codex/query", at))
+## Each kind's sprite on its stamp, or its outline in pencil under the « ? »,
+## a few a frame while the book rises: thirty kinds' sheets cut at once held
+## its first opening for 40 ms.
+func _sprites() -> void:
+	var since := Time.get_ticks_usec()
+	for kind in places:
+		if Time.get_ticks_usec() - since > 4000 and not GameState.settings.reduce_motion:
+			await get_tree().process_frame
+			since = Time.get_ticks_usec()
+		if stamps.has(kind):
+			var sprite := _little(kind)
+			sprite.modulate = PunyArt.monster(kind).get("tint", Color.WHITE)
+			stamps[kind].add_child(sprite)
+		if sketches.has(kind):
+			var outline := _little(kind)
+			outline.material = _pencil(PENCIL_PALE, Color(PAPER, 0.0), Color(PAPER, 0.0))
+			sketches[kind].add_child(outline)
+			sketches[kind].move_child(outline, 1)
 
 
-## The game's own sprite as it stands on its stamp, a pixel of it one of the
-## art's: what is taller than the pane is cut by it, from the head down.
+## The game's own sprite as it stands on its stamp, from the stamp's middle,
+## a pixel of it one of the art's: what is taller than the pane is cut by it,
+## from the head down.
 func _little(kind: String) -> TextureRect:
 	var frames := PunyArt.frames(PunyArt.monster(kind))
 	var frame := frames.get_frame_texture(PunyArt.pick(frames, "idle", "down"), 0) as AtlasTexture
@@ -326,7 +337,7 @@ func _little(kind: String) -> TextureRect:
 	var art := AtlasTexture.new()
 	art.atlas = frame.atlas
 	art.region = Rect2(frame.region.position + Vector2(drawn.position + Vector2i((drawn.size.x - size.x) / 2, drawn.size.y - size.y)), size)
-	return Book.drawn(art, places[kind] + Vector2((pane.x - size.x) / 2 - pane.x / 2, int(marks["stamps"]["foot"]) - size.y))
+	return Book.drawn(art, Vector2((pane.x - size.x) / 2 - pane.x / 2, int(marks["stamps"]["foot"]) - size.y))
 
 
 static func _pencil(line: Color, stroke: Color, paper: Color) -> ShaderMaterial:
@@ -372,7 +383,6 @@ func _show() -> void:
 func _part(called: String) -> Control:
 	var part := Control.new()
 	part.name = called
-	part.size = Touch.DESIGN
 	part.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	beast.add_child(part)
 	return part
@@ -491,7 +501,7 @@ func _note() -> float:
 	var paper := Book.piece("codex/slip")
 	var cut := AtlasTexture.new()
 	cut.atlas = paper.texture
-	cut.region = Rect2(0, 0, slip[2], tall)
+	cut.region = Rect2(0, 0, paper.texture.get_width(), tall)
 	paper.texture = cut
 	paper.size.y = tall * Book.PX
 	note.add_child(paper)

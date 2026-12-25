@@ -26,6 +26,7 @@ func after_each() -> void:
 	GameState.settings.large_text = _kept[3]
 	Text.apply("en")
 	get_tree().paused = false
+	await wait_process_frames(1)  # The pages turned, let go of.
 
 
 func _page() -> CodexScreen:
@@ -84,6 +85,20 @@ func test_the_arrows_go_from_every_stamp_to_every_other() -> void:
 				if to not in seen:
 					seen.append(to)
 		assert_eq(seen.size(), page.places.size(), "all the album from %s" % from)
+
+
+## The keys themselves, held ones too: the way flows.txt's fit-bestiary-walk
+## goes, from the slime to Fafnyr.
+func test_a_held_arrow_runs_on_over_the_stamps() -> void:
+	_meet_all(1)
+	var page := _page()
+	for way: String in ["right", "right", "right", "down", "down", "right", "right", "right", "right"]:
+		var key := InputEventAction.new()
+		key.action = "move_" + way
+		key.pressed = true
+		page._unhandled_input(key)
+	assert_eq(page.selected, "dragon", "where the walk ends")
+	assert_true(page.beast.get_meta("chosen"), "what play.py's focus reads")
 
 
 ## Whoever is chosen, at the numbers of the start or far down the Kings'
@@ -147,7 +162,7 @@ func test_one_met_is_named_in_the_players_language_with_its_numbers() -> void:
 		var page := _page()
 		assert_eq(page.selected, "wolf", "the one met")
 		var said := _said(page.beast)
-		assert_string_contains(said, page.tr(String(Bestiary.monster("wolf")["name"])))
+		assert_string_contains(said, {"en": "Wolf", "fr": "Loup"}[language])
 		assert_string_contains(said, Text.t("Lv %d") % 9)
 		assert_string_contains(said, str(CodexScreen.numbers_of("wolf")["health"]))
 		assert_string_contains(said, Text.t("%d slain") % 13)
