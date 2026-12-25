@@ -77,7 +77,7 @@ const LOG := 703
 const YOUNG := 16
 ## What lay on the floor: a keg or a crate (HamletArt's, at the Puny folk's
 ## scale).
-const RUBBLE := ["keg", "box"]
+const RUBBLE := ["barrel", "crate"]
 ## Where a fallen beam lies in its cell (AshArt's "beam", 20 px: on over the
 ## next cell), and which of the cinders' spots its ember glows at
 ## (GroundDetail.VARIANTS: just under the beam's lower edge).
@@ -345,8 +345,9 @@ static func _draw(view: MapView, piece: Dictionary) -> void:
 			view.ground.add_child(sprite)
 			return
 		"post":
-			sprite.texture = PunyProps.texture(PunyProps.FENCE[piece["mask"]])
-			var root := stand_on(view, sprite, cell, Vector2.ZERO)
+			var fence := "fence_%d" % piece["mask"]
+			sprite.texture = HamletArt.texture(fence)
+			var root := stand_on(view, sprite, cell, HamletArt.corner(fence))
 			if piece.get("tall", false):
 				# A corner post over the wall's logs, charred in its own art.
 				var post := Sprite2D.new()
@@ -359,11 +360,11 @@ static func _draw(view: MapView, piece: Dictionary) -> void:
 				cast(view, Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), 6.0, post.texture.get_height())
 		"rubble":
 			sprite.texture = HamletArt.texture(piece["art"])
-			stand_on(view, sprite, cell, Vector2(0, TILE - HamletArt.size(piece["art"]).y))
+			stand_on(view, sprite, cell, HamletArt.corner(piece["art"]))
 		"cart":
 			sprite.texture = HamletArt.texture("handcart")
 			sprite.flip_h = h % 2 == 1
-			stand_on(view, sprite, cell, Vector2(0, TILE - HamletArt.size("handcart").y))
+			stand_on(view, sprite, cell, HamletArt.corner("handcart"))
 		"tree":
 			if mended:
 				sprite.texture = PunyProps.texture(YOUNG)

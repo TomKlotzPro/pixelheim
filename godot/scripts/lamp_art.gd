@@ -1,19 +1,16 @@
 class_name LampArt
 ## areas: town rooms field night title +town-age*
-## Lamps and lit windows (PIX-311). By day a street lamp was Shade's wall
-## torch, cold: a dark speck on the road that read as a bug, and at night
-## every lit window a round orb on the wall. Now a lamp is a post with a
-## lantern on it, drawn here in a few pixels of Shade's palette: its glass cold by day, lit at night
-## (`glass`, the only part the dark doesn't touch). A lit window is its own
+## Lamps and lit windows (PIX-311). A street lamp is one of our own things
+## (WorldArt): a crook with a small dragon that holds the lantern, its glass
+## cold by day, lit at night in the beats of its flame (the only part the
+## dark doesn't touch), with a lantern either side at the square's corners
+## and on a bracket by a house's (`look`, PIX-524). A lit window is its own
 ## glass lit amber (`panes`), the frame left in the night, and a room's
-## windows by day are its glass full of the sky (`day_panes`). Pixelheim's
-## lamps come in two more looks (PIX-524: every lamp was the one post): a
-## lamp on a bracket for a house's corner and the square's post with a
-## lantern either side (`look`).
+## windows by day are its glass full of the sky (`day_panes`).
 ## The hero's own Tin Lantern hangs in their hand (PIX-530, `hand`), its
 ## glass lit over it in the dark (`hand_glass`).
-## Pictures are rows of characters, one a pixel, keyed in PALETTE: art made
-## in code, not cut from a sheet.
+## The hero's lantern and a room's pieces are rows of characters, one a
+## pixel, keyed in PALETTE: art made in code, not cut from a sheet.
 
 ## Shade's palette, by the character the rows draw it with.
 const PALETTE := {
@@ -27,129 +24,9 @@ const PALETTE := {
 	# Shade's red bedding and its fold, for the canopy over the house's bed (PIX-628).
 	"f": "8d2c39", "F": "602929",
 }
-## The street lamp, foot on the bottom row: a stone foot, a wooden post, an
-## iron collar, and the lantern under its little roof, its glass cold (a
-## glint of the sky, the candle inside unlit).
-const POST := [
-	"................",
-	"................",
-	".......oo.......",
-	"......oiko......",
-	".....oliiko.....",
-	"....oiiiiiko....",
-	"....okkkkkko....",
-	"....okGgggko....",
-	"....okGgggko....",
-	"....okggogko....",
-	"....okggngko....",
-	"....okggngko....",
-	"....okgiigko....",
-	"....oiiiiiio....",
-	".....okkkko.....",
-	"......ocmo......",
-	"......ocmo......",
-	"......ocmo......",
-	"......ocwo......",
-	"......ocmo......",
-	"......ocmo......",
-	"......ocmo......",
-	"......ocmo......",
-	"......ocwo......",
-	"......ocmo......",
-	"......ocmo......",
-	".....oiiiio.....",
-	".....ocmmwo.....",
-	"....ohlllllo....",
-	"....oiiiiiio....",
-	"....oooooooo....",
-	"................",
-]
-## The square's lamp (PIX-524): the post a cell taller, an iron crossbar on
-## it under a finial, scrolls under the bar, and the street lamp's lantern
-## hung from each end. 32 wide: its post on the middle of its cell.
-const DOUBLE := [
-	"..............oooo..............",
-	".............ohiiko.............",
-	"..............okko..............",
-	"..oooooooooooooiioooooooooooooo.",
-	"..okiiooiiiiiiiiiiiiiiiiiiooiko.",
-	"..ooooikoooooooooooooookooikooo.",
-	"....oliikoko..ocmo..okoooliiko..",
-	"...oiiiiikooo.ocmo.ooo.oiiiiiko.",
-	"...okkkkkko...ocmo.....okkkkkko.",
-	"...okGgggko...ocmo.....okGgggko.",
-	"...okGgggko...ocmo.....okGgggko.",
-	"...okggogko...ocmo.....okggogko.",
-	"...okggngko...ocmo.....okggngko.",
-	"...okggngko...ocmo.....okggngko.",
-	"...okgiigko...ocmo.....okgiigko.",
-	"...oiiiiiio...ocmo.....oiiiiiio.",
-	"....okkkko....ocmo......okkkko..",
-	"..............ocmo..............",
-	"..............ocmo..............",
-	"..............ocmo..............",
-	"..............ocmo..............",
-	"..............ocmo..............",
-	"..............ocmo..............",
-	"..............ocmo..............",
-	"..............ocmo..............",
-	"..............ocmo..............",
-	"..............ocmo..............",
-	"..............ocmo..............",
-	"..............ocmo..............",
-	".............oiiiio.............",
-	".............ocmmwo.............",
-	"............ohlllllo............",
-	"............oiiiiiio............",
-	"............oooooooo............",
-	"................................",
-]
-## A lamp on a bracket for a house's corner (PIX-524): its plate on the
-## wall, a scrolled iron arm out of it and the street lamp's lantern hung
-## from the arm's end, to the east (flipped where the wall runs on east).
-## The clear rows under it lift it up its wall, the arm under the eave: on
-## the wall's foot, its lantern stood on the street.
-const BRACKET := [
-	"ooo.............",
-	"olioooooooooo...",
-	"ohkiiiiiiiiiko..",
-	"olooookooookko..",
-	"oho..oko..ooo...",
-	"olo...ooooiko...",
-	"ooo.....oliiko..",
-	".......oiiiiiko.",
-	".......okkkkkko.",
-	".......okGgggko.",
-	".......okGgggko.",
-	".......okggogko.",
-	".......okggngko.",
-	".......okggngko.",
-	".......okgiigko.",
-	".......oiiiiiio.",
-	"........okkkko..",
-	"................",
-	"................",
-	"................",
-	"................",
-	"................",
-]
-## The lantern's glass lit, in three beats of the flame: where it stands in
-## the post (its top-left), and each beat's rows.
-const GLASS_AT := Vector2i(6, 7)
-const LIT := [
-	["raar", "aYYa", "aYya", "aYYa", "raar", "rrrr"],
-	["raar", "aYya", "aYYa", "aYYa", "raar", "rrrr"],
-	["rrar", "aYYa", "aYya", "aYYa", "arar", "rrrr"],
-]
+## Each look (`look`): its picture in `things`.
+const LOOKS := {"post": "lamp_post", "bracket": "lamp_wall", "double": "lamp_double"}
 const LIT_FPS := 5.0
-## Each look (`look`): its rows and where each of its lanterns' glass stands.
-const LOOKS := {
-	"post": [POST, [GLASS_AT]],
-	"bracket": [BRACKET, [Vector2i(9, 9)]],
-	"double": [DOUBLE, [Vector2i(5, 9), Vector2i(25, 9)]],
-}
-## The middle of the glass, in the post's pixels: where its halo stands.
-const HALO_AT := Vector2(8.0, 10.0)
 ## A lit window's glass (the title's too): lamplight above, warmer below,
 ## the glazing bars' shadows amber.
 const PANE_TOP := Color("ffd27a")
@@ -173,17 +50,11 @@ static func picture(rows: Array) -> Image:
 	return image
 
 
-static var _looks := {}
 static var _panes: ImageTexture
 static var _day_panes: ImageTexture
 static var _hand: ImageTexture
 static var _hand_glass: ImageTexture
 static var _icon: ImageTexture
-
-
-## The street lamp, cold (its post and lantern, by day and night alike).
-static func post() -> ImageTexture:
-	return look("post")["cold"]
 
 
 ## The Tin Lantern in the hero's hand (PIX-530), 3x5, gripped by its ring
@@ -217,36 +88,17 @@ const ICON := [
 ]
 
 
-## How big the lamp is, in pixels: its foot on the bottom row.
-static func size() -> Vector2i:
-	return look("post")["size"]
-
-
-## The lantern's glass lit, over the post at night: clear but for the glass,
-## LIT's beats played in a loop.
-static func glass() -> SpriteFrames:
-	return look("post")["lit"]
-
-
-## Lamp `name` of LOOKS, drawn once: cold ("cold"), its glass lit over it in
-## LIT's beats ("lit", clear but for the glass), how big ("size") and the
-## middle of each lantern's glass, where a halo stands ("halos").
+## Lamp `name` of LOOKS: cold ("cold"), what shines of it over that in the
+## beats of its flame ("lit"), its "foot" and the heart of each flame, where
+## a halo stands ("halos").
 static func look(name: String) -> Dictionary:
-	if not _looks.has(name):
-		var rows: Array = LOOKS[name][0]
-		var size := Vector2i(String(rows[0]).length(), rows.size())
-		var lit := SpriteFrames.new()
-		lit.set_animation_speed("default", LIT_FPS)
-		var halos: Array[Vector2] = []
-		for at: Vector2i in LOOKS[name][1]:
-			halos.append(Vector2(at) + HALO_AT - Vector2(GLASS_AT))
-		for beat: Array in LIT:
-			var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
-			for at: Vector2i in LOOKS[name][1]:
-				image.blit_rect(picture(beat), Rect2i(0, 0, 4, beat.size()), at)
-			lit.add_frame("default", ImageTexture.create_from_image(image))
-		_looks[name] = {"cold": ImageTexture.create_from_image(picture(rows)), "lit": lit, "size": size, "halos": halos}
-	return _looks[name]
+	var piece: String = LOOKS[name]
+	var said := WorldArt.about("things", piece)
+	return {
+		"cold": WorldArt.texture("things", piece + "_off"), "lit": WorldArt.frames("things", piece, LIT_FPS, true),
+		"foot": WorldArt.foot("things", piece),
+		"halos": ["flame", "flame2"].filter(func(key: String) -> bool: return said.has(key)).map(func(key: String) -> Vector2: return Vector2(said[key][0], said[key][1])),
+	}
 
 
 ## The Tin Lantern in the hero's hand (HAND), cold.

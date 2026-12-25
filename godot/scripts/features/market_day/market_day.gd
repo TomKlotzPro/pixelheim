@@ -6,7 +6,7 @@ class_name MarketDay
 ## six minutes of walking, so the market comes round every forty and is the
 ## small thing to look forward to between them. It counts days as Lantern
 ## Night does (Gathering.day_of) and saves nothing: the day says whether the
-## stalls are out. Each stall is one of the town's own (HamletArt.STALLS)
+## stalls are out. Each stall is one of our own things (WorldArt)
 ## laid as Yards lays the market's, on the square's paving (`paved`), its
 ## keeper beside it opening a counter of economy.json's with a thing or two
 ## sold nowhere else; a stall more with each age. Barker Jory calls it, the
@@ -14,20 +14,15 @@ class_name MarketDay
 ## days. The words and the keepers are town.json's `market`. Pure: Yards
 ## lays the stalls, Folk stands the keepers, the feature plays the rest.
 
-## The stalls, each with the age it first comes at: its awning, its left
-## cell (two cells wide), where its keeper stands beside it, who (town.json's
-## `market.keepers`), and what lies on its counter (Yards' `on`).
+## The stalls, each with the age it first comes at: its picture (what it
+## sells lies on its counter), its left cell (two cells wide), where its keeper
+## stands beside it, and who (town.json's `market.keepers`).
 const STALLS := [
-	{"art": "stall_teal", "cell": Vector2i(35, 26), "keeper": Vector2i(37, 26), "who": "market_brenna", "age": 1, "wares": [
-		{"art": "fish_crate", "on": Vector2i(2, -6)}, {"art": "fish_crate", "on": Vector2i(13, -5)}]},
-	{"art": "stall_gold", "cell": Vector2i(44, 24), "keeper": Vector2i(46, 24), "who": "market_tove", "age": 1, "wares": [
-		{"tile": Yards.JUG, "on": Vector2i(1, -9)}, {"tile": Yards.CLOTH[1], "on": Vector2i(10, -7)}, {"tile": Yards.CLOTH[2], "on": Vector2i(17, -9)}]},
-	{"art": "stall_green", "cell": Vector2i(45, 26), "keeper": Vector2i(44, 26), "who": "market_odette", "age": 2, "wares": [
-		{"tile": Yards.CHEESE, "on": Vector2i(8, -7)}, {"tile": Yards.LOAF, "on": Vector2i(1, -4)}, {"tile": Yards.SMALL_LOAF, "on": Vector2i(16, -3)}]},
-	{"art": "stall_blue", "cell": Vector2i(33, 22), "keeper": Vector2i(35, 22), "who": "market_ferrol", "age": 3, "wares": [
-		{"tile": Yards.BOOKS[1], "on": Vector2i(4, -8)}, {"tile": Yards.BOOKS[0], "on": Vector2i(0, -6)}, {"tile": Yards.OPEN_BOOK, "on": Vector2i(16, -3)}]},
-	{"art": "stall_red", "cell": Vector2i(42, 28), "keeper": Vector2i(44, 28), "who": "market_sabra", "age": 4, "wares": [
-		{"tile": Yards.HAM, "on": Vector2i(0, -4)}, {"tile": Yards.ROAST, "on": Vector2i(16, -5)}]},
+	{"art": "stall_fish", "cell": Vector2i(35, 26), "keeper": Vector2i(37, 26), "who": "market_brenna", "age": 1},
+	{"art": "stall_cloth", "cell": Vector2i(44, 24), "keeper": Vector2i(46, 24), "who": "market_tove", "age": 1},
+	{"art": "stall_bread", "cell": Vector2i(45, 26), "keeper": Vector2i(44, 26), "who": "market_odette", "age": 2},
+	{"art": "stall_empty", "cell": Vector2i(33, 22), "keeper": Vector2i(35, 22), "who": "market_ferrol", "age": 3},
+	{"art": "stall_greens", "cell": Vector2i(42, 28), "keeper": Vector2i(44, 28), "who": "market_sabra", "age": 4},
 ]
 ## What the visitors set down beside their stalls: the handcart they came
 ## with and their sacks, off the ways the square's folk walk and its spots
@@ -35,8 +30,8 @@ const STALLS := [
 ## side, the sacks at 38,26 on the way to the fountain).
 const GOODS := [
 	{"art": "handcart", "cell": Vector2i(37, 24), "age": 1},
-	{"tile": Yards.SACKS, "cell": Vector2i(47, 25), "age": 1},
-	{"tile": Yards.SACKS, "cell": Vector2i(38, 25), "age": 3},
+	{"art": "sacks", "cell": Vector2i(47, 25), "age": 1},
+	{"art": "sack", "cell": Vector2i(38, 25), "age": 3},
 ]
 ## The barker's cry: one every so many seconds, heard within so many cells.
 const CRY_EVERY := 9
@@ -72,14 +67,12 @@ static func stalls(age: int) -> Array:
 
 
 ## The market's dressing at `age`, as Yards' pieces (Hamlet.plan's `grown`):
-## each stall, then its wares, then what stands about; all on the paving,
-## and marked `market`.
+## the stalls, then what stands about; all on the paving, the stalls marked
+## `market`.
 static func pieces(age: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for stall: Dictionary in stalls(age):
 		out.append({"art": stall["art"], "cell": stall["cell"], "age": stall["age"], "paved": true, "market": true})
-		for ware: Dictionary in stall["wares"]:
-			out.append(ware.merged({"cell": stall["cell"], "age": stall["age"]}))
 	for entry: Dictionary in GOODS:
 		if int(entry["age"]) <= age:
 			out.append(entry.merged({"paved": true}))

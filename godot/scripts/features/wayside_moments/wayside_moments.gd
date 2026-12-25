@@ -221,8 +221,7 @@ func build(view: MapView, slices: Slicer) -> void:
 			still.centered = false
 			var size := still.texture.get_size()
 			# A piece stands on its cells' foot; the frog sits in the middle of its cell.
-			var left := floorf((TILE - size.x) / 2.0) if prop["art"] == "frog" else 0.0
-			stand_on(view, still, cell, Vector2(left, TILE - size.y - (3.0 if prop["art"] == "frog" else 0.0)))
+			stand_on(view, still, cell, Vector2(floorf((TILE - size.x) / 2.0), TILE - size.y - 3.0) if prop["art"] == "frog" else HamletArt.corner(String(prop["art"])))
 		if blocks(moment):
 			for each: Vector2i in prop_cells(moment):
 				block(view, each))

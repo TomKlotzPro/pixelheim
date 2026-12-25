@@ -14,6 +14,7 @@ const FACTS := "res://assets/world/%s.json"
 
 static var _facts := {}
 static var _cuts := {}
+static var _loops := {}
 
 
 ## Every piece of `family` with what is said of it.
@@ -21,6 +22,11 @@ static func family(name: String) -> Dictionary:
 	if not _facts.has(name):
 		_facts[name] = JSON.parse_string(FileAccess.get_file_as_string(FACTS % name))
 	return _facts[name]
+
+
+## Whether `piece` is one of `family`'s.
+static func has(name: String, piece: String) -> bool:
+	return family(name).has(piece)
 
 
 ## What is said of `piece`, {} for none of the family's.
@@ -50,6 +56,25 @@ static func texture(name: String, piece: String, frame := 0, lit := false) -> At
 			cut.region = Rect2(float(at[0]) + frame * float(at[2]), float(at[1]), float(at[2]), float(at[3]))
 		_cuts[key] = cut
 	return _cuts[key]
+
+
+## `piece`'s frames in a loop, or what shines of each at night (`lit`), one
+## for every sprite that plays them.
+static func frames(name: String, piece: String, fps: float, lit := false) -> SpriteFrames:
+	var key := "%s/%s/%s" % [name, piece, lit]
+	if not _loops.has(key):
+		var made := SpriteFrames.new()
+		made.set_animation_speed("default", fps)
+		for i in int(about(name, piece)["frames"]):
+			made.add_frame("default", texture(name, piece, i, lit))
+		_loops[key] = made
+	return _loops[key]
+
+
+## How big one of `piece`'s frames is.
+static func size(name: String, piece: String) -> Vector2i:
+	var at: Array = about(name, piece)["at"]
+	return Vector2i(int(at[2]), int(at[3]))
 
 
 static func foot(name: String, piece: String) -> Vector2:

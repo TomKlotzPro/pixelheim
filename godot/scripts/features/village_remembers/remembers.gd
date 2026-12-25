@@ -16,8 +16,8 @@ const SCENE := "roofs"
 const ROOFS_REACH := 16.0
 ## The round logs he brings, against the west wall of Maren's house.
 const WOOD: Array[Dictionary] = [
-	{"art": "woodpile", "cell": Vector2i(18, 9), "given": true},
-	{"art": "woodpile", "cell": Vector2i(18, 10), "given": true},
+	{"art": "woodpile", "cell": Vector2i(17, 9), "given": true},
+	{"art": "chopping_block", "cell": Vector2i(18, 10), "given": true},
 ]
 ## Fafnyr's mornings on the chimney end at noon, in steps since six.
 const MORNING := 360.0

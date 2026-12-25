@@ -72,23 +72,21 @@ func build(view: MapView, slices: Slicer) -> void:
 ## lamps and houses casting, a stall or a cart afloat beside an anchored
 ## tree), read off their plans as the houses are: every standing piece of
 ## Hamlet's (a town's yards, a hub's, the farmland's: stalls, carts, racks,
-## kegs, crates, woodpiles, sledges, huts), every map, and the roads'
+## barrels, crates, woodpiles, sledges, huts), every map, and the roads'
 ## signposts, huts, benches and post boxes. What already casts where it is
-## drawn (the young trees and bushes, the potted ones, the lamps, Mabel's
-## tent) is passed over; what lies flat, hangs on a wall, floats or sits on a stall casts
-## nothing, nor a pasture's log fence (a run of its posts would lay a dark
-## band along it). A pack tile's shadow is a cell's (TILE_INK wide).
+## drawn (the lamps, Mabel's tent) is passed over; what lies flat, hangs on a
+## wall or floats casts nothing, nor a fence (a run of its posts would lay a
+## dark band along it). A pack tile's shadow is a cell's (TILE_INK wide).
 static func _cast_dressing(view: MapView) -> void:
 	for piece: Dictionary in view.hamlet["pieces"]:
-		if piece["kind"] != "stand" or piece.get("lamp", false) or piece.get("art", "") == "lamp_post" or not TentArt.about(piece.get("art", "")).is_empty():
-			continue
-		if piece.has("tile") and (Yards.grows(piece["tile"]) or piece["tile"] in PunyProps.FENCE.values()):
+		var art: String = piece.get("art", "")
+		if piece["kind"] != "stand" or piece.get("lamp", false) or art == "lamp_post" or art.begins_with("fence_") or not TentArt.about(art).is_empty():
 			continue
 		var bottom := Vector2(piece["cell"] * TILE) + Vector2(0, TILE)
 		if piece.has("tile"):
 			cast(view, bottom + Vector2(TILE / 2.0, 0), TILE_INK, TILE * (2 if piece.has("top") else 1))
 		else:
-			cast_art(view, piece["art"], bottom)
+			cast_art(view, art, bottom)
 	for piece: Dictionary in view.routes["pieces"]:
 		if piece["kind"] != "lamp":
 			cast_art(view, "post_box" if piece["kind"] == "box" else String(piece["kind"]), Vector2(piece["cell"] * TILE) + Vector2(0, TILE))
@@ -96,13 +94,20 @@ static func _cast_dressing(view: MapView) -> void:
 
 ## How wide a pack tile's piece is drawn, about: its shadow's width.
 const TILE_INK := 12.0
+## How wide our own things that stand on a post are at their foot.
+const POSTS := {"signpost": 8.0, "flagpole": 6.0, "dovecote": 10.0, "scarecrow": 8.0, "washing_1": 0.0, "washing_2": 0.0, "washing_3": 0.0}
 
 
-## HamletArt's (or a hub's or a road's) piece `art` standing with the
-## bottom-left of its picture at `bottom_left` casts from its inked pixels
-## (PIX-524).
+## HamletArt's (or a hub's or a road's) piece `art` standing on the cells
+## whose bottom left is `bottom_left` casts from its inked pixels (PIX-524),
+## one of ours from its foot: as wide as it stands, as tall as it is.
 static func cast_art(view: MapView, art: String, bottom_left: Vector2) -> void:
 	var inked := HamletArt.inked(art)
+	if HamletArt.ours(art):
+		var wide: float = POSTS.get(art, minf(inked.size.x, HamletArt.cells_wide(art) * TILE))
+		if wide > 0.0:
+			cast(view, bottom_left + Vector2(HamletArt.cells_wide(art) * TILE / 2.0, -1), wide, inked.size.y)
+		return
 	cast(view, bottom_left + Vector2(inked.get_center().x, inked.end.y - HamletArt.size(art).y), inked.size.x, inked.size.y)
 
 

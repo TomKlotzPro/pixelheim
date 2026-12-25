@@ -90,21 +90,16 @@ func _stand(view: MapView, mark: Dictionary) -> void:
 		_:
 			var sprite := Sprite2D.new()
 			sprite.centered = false
-			sprite.texture = _texture(String(mark["look"]))
-			var size := sprite.texture.get_size()
-			stand_on(view, sprite, cell, Vector2((TILE - size.x) / 2.0, TILE - size.y))
+			var art: String = THINGS[mark["look"]]
+			sprite.texture = HamletArt.texture(art)
+			# In the middle of its one cell, however wide it is drawn.
+			stand_on(view, sprite, cell, HamletArt.corner(art) - Vector2((HamletArt.cells_wide(art) - 1) * TILE / 2.0, 0))
 			block(view, cell)
 
 
-static func _texture(look: String) -> Texture2D:
-	match look:
-		"stump":
-			return HamletArt.texture("woodpile_split")
-		"notice":
-			# A board with its papers pinned up, the square's (PIX-639: a
-			# fingerpost showed no notice).
-			return PunyTerrain.sheet().tile_texture(CampsLayer.PROJECT_BOARD)
-	return PunyProps.texture(PunyProps.CHEST_OPEN if look == "chest_open" else PunyProps.CHEST)
+## The marks' pictures by look; a notice is a board with its papers pinned up,
+## the square's (PIX-639: a fingerpost showed no notice).
+const THINGS := {"stump": "chopping_block", "notice": "notice_board", "chest": "chest", "chest_open": "chest_open"}
 
 
 ## The woods' big round tree, cut once a session (every drawing shares it).

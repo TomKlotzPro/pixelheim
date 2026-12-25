@@ -183,6 +183,8 @@ static func _add_gate_piece(view: MapView, piece: Dictionary) -> void:
 	# tall as drawn.
 	var size := sprite.texture.get_size() if piece["sheet"] in ["gate", "hamlet"] else Vector2(TILE, TILE)
 	sprite.position = Vector2(at.x, -size.y)
+	if piece["sheet"] == "hamlet":
+		sprite.position = Vector2(at.x, -TILE) + HamletArt.corner(piece["sprite"])
 	if piece.get("turn", false):
 		# Laid on its side, its top to the west (the avalanche's pine).
 		sprite.rotation = -PI / 2.0

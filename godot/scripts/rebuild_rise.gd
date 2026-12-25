@@ -214,22 +214,12 @@ func _still_prop(past: MapView, prop: Dictionary) -> Node2D:
 	var sort_y := foot.end.y if foot.has_area() else float(TILE)
 	var root := Node2D.new()
 	root.position = Vector2(prop["cell"] * TILE) + Vector2(0, sort_y)
+	var art: String = prop["art"]
 	if prop["kind"] == "lamp":
-		var drawn := LampArt.look(PropsLayer.look_of(past, prop["cell"]))
-		var size: Vector2i = drawn["size"]
-		var post := Sprite2D.new()
-		post.texture = drawn["cold"]
-		post.centered = false
-		post.position = Vector2((TILE - size.x) / 2.0, TILE - size.y - sort_y)
-		root.add_child(post)
-		return root
-	for piece: Array in prop["tiles"]:
-		var tile: int = piece[1]
-		var sprite := Sprite2D.new()
-		sprite.texture = PunyDungeon.sheet().tile_texture(tile) if prop["sheet"] == "dungeon" else PunyProps.texture(tile)
-		sprite.centered = false
-		sprite.position = Vector2(piece[0] * TILE) - Vector2(0, sort_y)
-		root.add_child(sprite)
+		art = String(LampArt.LOOKS[PropsLayer.look_of(past, prop["cell"])]) + "_off"
+	var sprite := WorldArt.sprite("things", art)
+	sprite.position = Vector2(HamletArt.cells_wide(prop["art"]) * TILE / 2.0, 0)
+	root.add_child(sprite)
 	return root
 
 

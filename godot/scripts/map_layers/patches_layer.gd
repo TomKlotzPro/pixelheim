@@ -146,15 +146,30 @@ static func refresh_patches(view: MapView) -> void:
 		view.patch_sprites[spot_id].visible = Gathering.is_ready(GameState.world, spot_id)
 
 
-## The post box drawn as it stands (PIX-320): full, its pennant up and a
-## letter in its slot, while it holds the day's post; empty once it's taken
-## (or while the threads wait). Looked at again each second and as E takes
-## the post. The waystations' boxes too (PIX-322), the same day's post in
-## each. Nothing on a map without a box.
+## How much of a post box's letter stands out over the box.
+const LETTER_OUT := 6
+
+
+## The day's post standing out of the box drawn on `root` with its foot at
+## `foot`: hidden till show_post_box finds some.
+static func add_post(root: Node2D, foot := Vector2(TILE / 2.0, 0)) -> Sprite2D:
+	var letter := WorldArt.sprite("things", "letter")
+	letter.position = foot + Vector2(0, HamletArt.size("letter").y - LETTER_OUT - HamletArt.size("post_box").y)
+	letter.visible = false
+	root.add_child(letter)
+	# Behind the box: only its top is out of the slot.
+	root.move_child(letter, 0)
+	return letter
+
+
+## The post box as it stands (PIX-320): a letter out of its slot while it holds
+## the day's post, none once it's taken (or while the threads wait). Looked at
+## again each second and as E takes the post. The waystations' boxes too
+## (PIX-322), the same day's post in each. Nothing on a map without a box.
 static func show_post_box(view: MapView) -> void:
 	var boxes: Array[Sprite2D] = view.post_boxes.duplicate()
 	boxes.append(view.post_box)
 	var full := not GameState.posting.in_box().is_empty()
 	for box: Sprite2D in boxes:
 		if box != null and is_instance_valid(box):
-			box.texture = HamletArt.texture("post_box_full" if full else "post_box")
+			box.visible = full

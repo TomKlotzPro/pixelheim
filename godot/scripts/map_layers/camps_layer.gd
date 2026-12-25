@@ -6,8 +6,7 @@ extends MapLayer
 ## `decor_camps` and `decor_ruins` units, the camps' share of `plan_props`,
 ## the fires burnt and doused and the smoke over the ruins (PIX-359).
 
-## The projects board on the square (PIX-145): a Puny World notice board.
-const PROJECT_BOARD := 846
+## The foot of a notice board on the square (PIX-145).
 const BOARD_FOOT := Rect2(1, 8, 14, 8)
 ## Mirelle's counting table (PIX-338): both its cells, its foot the length
 ## of it, and where its candle burns (RoomArt's bank_desk).
@@ -82,8 +81,12 @@ const FIRE_BY := 1
 const FIRE_CLEAR := 2
 const FIRE_ASIDE := 3
 const FIRE_BEFORE := 4
+## The pieces that are our own things, by kind, and where the board's wanted
+## poster is pinned, from the board's foot.
+const THINGS := {"board": "notice_board", "post": "post_box"}
+const POSTER_AT := Vector2(5, -18)
 ## The pieces HamletArt draws, by kind.
-const DRAWN := {"post": "post_box", "post_house": "post_house", "fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
+const DRAWN := {"post_house": "post_house", "fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
 ## A burning house lights the ground as a few soft pools (PIX-285): one for
 ## each part of it at most FIRE_POOL cells a side, from the part's middle
 ## to FIRE_REACH pixels past its corners. A light on every flame put three
@@ -116,9 +119,9 @@ static func plan_in(view: MapView, camps: Dictionary) -> void:
 	# A copy: the town's pieces and the Post's are added to it below.
 	view.camps = camps.duplicate(true)
 	if view.data.id == "town":
-		view.camps[Town.project_board()] = {"kind": "board", "tile": PROJECT_BOARD}
+		view.camps[Town.project_board()] = {"kind": "board"}
 		# Its neighbour wears a wanted poster: the bounties (PIX-156).
-		view.camps[Town.bounty_board()] = {"kind": "board", "tile": PROJECT_BOARD, "wanted": true}
+		view.camps[Town.bounty_board()] = {"kind": "board", "wanted": true}
 		# A festival day's tents (PIX-159), wherever the ground is open, each
 		# whole across two cells (TentArt). Shade's one-tile ones were his
 		# houses' gables, open where the wall goes on below, and on the
@@ -918,21 +921,30 @@ static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) ->
 
 ## What `piece` looks like (_add_camp_piece), on its `root`, but a tent.
 static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dictionary, foot: Rect2) -> void:
+	if THINGS.has(piece["kind"]):
+		var thing: String = THINGS[piece["kind"]]
+		var at := Vector2(TILE / 2.0, TILE - foot.end.y)
+		var stood := PropsLayer.stand_thing(root, thing, at)
+		ShadowsLayer.cast_art(view, thing, Vector2(cell * TILE) + Vector2(TILE * (1 - HamletArt.cells_wide(thing)) / 2.0, TILE))
+		if piece["kind"] == "post":
+			view.post_box = PatchesLayer.add_post(root, at)
+			view.show_post_box()
+		elif piece.get("wanted", false):
+			var poster := Sprite2D.new()
+			poster.texture = _wanted_poster()
+			poster.position = POSTER_AT
+			stood.add_child(poster)
+		return
 	var art: String = DRAWN.get(piece["kind"], "")
 	var sprite := Sprite2D.new()
 	sprite.centered = false
 	sprite.position = Vector2(0, -foot.end.y)
-	if piece["kind"] == "post":
-		# The post box (PIX-320), its pennant up while it holds the day's
-		# post (show_post_box).
-		view.post_box = sprite
-		view.show_post_box()
-	elif art != "":
+	if art != "":
 		sprite.texture = HamletArt.texture(art)
 		if piece["kind"] == "post_house":
 			view.post_house = sprite
 	else:
-		sprite.texture = RoomArt.texture(piece["art"]) if piece.has("art") else PunyTerrain.sheet().tile_texture(piece["tile"])
+		sprite.texture = RoomArt.texture(piece["art"])
 		# Her ledger read by its candle at night.
 		if piece["kind"] == "desk":
 			view._add_candle(Vector2(cell * TILE) + DESK_FLAME)
@@ -946,17 +958,11 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 		root.add_child(sprite)
 	if piece["kind"] == "fire":
 		_add_camp_fire(view, root, cell)
-	# A board, the post box and its house cast as the trees do (PIX-524), as
-	# a tent does; what lies low in a camp doesn't.
+	# The post's house and a desk cast as the trees do (PIX-524), as a tent
+	# does; what lies low in a camp doesn't.
 	if sprite.texture != null and piece["kind"] not in LOW:
 		var drawn := sprite.texture.get_size()
 		cast(view, root.position + sprite.position + Vector2(drawn.x / 2.0, drawn.y), drawn.x - 2.0, drawn.y)
-	if piece.get("wanted", false):
-		var poster := Sprite2D.new()
-		poster.texture = _wanted_poster()
-		poster.centered = false
-		poster.position = Vector2(4, 3)
-		sprite.add_child(poster)
 
 
 ## A camp's fire in its ring (PIX-554: it was a street torch on a stake):

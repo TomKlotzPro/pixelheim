@@ -92,7 +92,7 @@
         "hub": [30, 14],
         "station": {"work": "waystation_saltmere", "name": "The Saltmere Waystation", "hut": [19, 48], "lamp": [17, 48], "box": [17, 50], "bench": [21, 49], "arrival": [19, 49], "kind": "sea_glass", "find": [18, 49], "visit": [22, 49]},
         "grows": [
-          {"news": "Saltmere's lighthouse is mended, new stones on the point.", "line": "Brin says it's only a tower until it's lit. He says it every morning.", "pieces": [{"art": "keg", "cell": [36, 23]}, {"art": "box", "cell": [37, 23]}, {"art": "lighthouse_dark", "cell": [35, 29]}]},
+          {"news": "Saltmere's lighthouse is mended, new stones on the point.", "line": "Brin says it's only a tower until it's lit. He says it every morning.", "pieces": [{"art": "barrel", "cell": [36, 23]}, {"art": "crate", "cell": [37, 23]}, {"art": "lighthouse_dark", "cell": [35, 29]}]},
           {"news": "Sea glass in the lantern of Saltmere's lighthouse.", "line": "Every pane picked off the beach by Pip, who wants it known.", "pieces": [{"art": "fish_rack", "cell": [43, 22]}, {"art": "fish_rack", "cell": [45, 22]}, {"art": "lighthouse_glass", "cell": [35, 29]}]},
           {"news": "Saltmere's lighthouse is lit again.", "line": "Every boat in the bay saw it. So did Bram, from Pixelheim, he says.", "pieces": [{"art": "lamp_post", "cell": [30, 22], "lit": true}, {"art": "lamp_post", "cell": [42, 21], "lit": true}, {"art": "lighthouse", "cell": [35, 29], "lit": true}]}
         ]
@@ -104,7 +104,7 @@
         "hub": [35, 20],
         "station": {"work": "waystation_blackiron", "name": "The Blackiron Waystation", "hut": [24, 18], "lamp": [23, 19], "box": [28, 19], "bench": [26, 19], "arrival": [24, 19], "find": [22, 19], "visit": [27, 19]},
         "grows": [
-          {"news": "Crates come down the road to the miners' camp at Blackiron.", "line": "Garrick counts them twice. The post brought more than letters.", "pieces": [{"art": "cart", "cell": [43, 23]}, {"art": "keg", "cell": [37, 22]}, {"art": "box", "cell": [41, 22]}]},
+          {"news": "Crates come down the road to the miners' camp at Blackiron.", "line": "Garrick counts them twice. The post brought more than letters.", "pieces": [{"art": "ore_cart", "cell": [43, 23]}, {"art": "barrel", "cell": [37, 22]}, {"art": "crate", "cell": [41, 22]}]},
           {"news": "A trestle at the miners' camp, ore laid out on it.", "line": "Brann calls it a shop. Dagny calls it a table.", "pieces": [{"art": "ore", "cell": [45, 23]}, {"art": "ore_trestle", "cell": [38, 22]}]},
           {"news": "A stall at the miners' camp, under an awning of its own.", "line": "Ore, ingots and coal for whoever walks in, lit till the last shift comes up.", "pieces": [{"art": "lamp_post", "cell": [40, 19], "lit": true}, {"art": "ore_stall", "cell": [38, 22], "lit": true}]}
         ]
@@ -117,8 +117,8 @@
         "station": {"work": "waystation_greyhold", "name": "The Greyhold Waystation", "hut": [65, 13], "lamp": [64, 14], "box": [69, 14], "bench": [67, 14], "arrival": [65, 14], "find": [63, 14], "visit": [68, 14]},
         "grows": [
           {"news": "Mabel's tent is pitched at Greyhold.", "line": "\"An army marches on its stomach. Mine marches on my tent.\"", "pieces": [{"art": "mabel", "cell": [15, 27]}]},
-          {"news": "A stall beside Mabel's tent at Greyhold.", "line": "Fenwick has put himself in charge of the awning.", "pieces": [{"art": "market_stall", "cell": [18, 27]}]},
-          {"news": "Mabel's tent is a market now.", "line": "A tent, two stalls and Mabel calling the prices. Greyhold calls it the Sutler's Row.", "pieces": [{"art": "market_stall_blue", "cell": [21, 27]}]}
+          {"news": "A stall beside Mabel's tent at Greyhold.", "line": "Fenwick has put himself in charge of the awning.", "pieces": [{"art": "stall_bread", "cell": [18, 27]}]},
+          {"news": "Mabel's tent is a market now.", "line": "A tent, two stalls and Mabel calling the prices. Greyhold calls it the Sutler's Row.", "pieces": [{"art": "stall_greens", "cell": [21, 27]}]}
         ]
       },
       {
