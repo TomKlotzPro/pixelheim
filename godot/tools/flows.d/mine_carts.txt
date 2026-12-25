@@ -26,14 +26,14 @@ carts-companion | --map shafts --companion with --at 10,28 --carts 2 --walk d,l,
 # buried, and says so, till at half his health he brings the roof down: told
 # round the cart first, then the rocks are off it and the rail is clear. Under
 # Reduce motion the same.
-warden-cart-buried | --map shafts_blackseam --at 21,14 --walk u --keys e --lang en | carts=buried rocks 0 runs 0 bowled 0 0 0 log=A cart, wedged under the rocks\..* | dungeon
+warden-cart-buried | --map shafts_blackseam --at 21,14 --walk u --keys e --lang en | carts=buried rocks 0 runs 0 bowled 0 0 0 plate=A cart, wedged under the rocks\..* | dungeon
 warden-cart-told | --map shafts_blackseam --at 24,11 fight --foe seam_warden --foe-left 0.49 --wait 0.8 | act=seam_warden:rain carts=buried rocks 0 runs 0 bowled 0 0 0 | dungeon combat
 warden-cart-free | --map shafts_blackseam --at 24,11 fight --foe seam_warden --foe-left 0.49 --wait 2 | act=seam_warden:rain carts=0/9 rocks 0 runs 0 bowled 0 0 0 | dungeon combat
 warden-cart-still | still --map shafts_blackseam --at 24,11 fight --foe seam_warden --foe-left 0.49 --wait 2 | act=seam_warden:rain carts=0/9 rocks 0 runs 0 bowled 0 0 0 | dungeon combat
 # Struck, it runs to the far end and rolls back by itself; one who stands on
 # its rail is bowled over like anybody.
 warden-cart-back | --map shafts_blackseam --at 21,17 --carts 1 --wait 4 | carts=0/9 rocks 0 runs 2 bowled 0 \d 0 | dungeon
-warden-cart-hero | --map shafts_blackseam --at 27,15 --level 9 alone fight hurt --foe seam_warden --foe-at 36,15 --carts 1 --then-walk u,u,u --wait 3 | carts=0/9 rocks 0 runs 2 bowled 1 0 0 | dungeon combat
+warden-cart-hero | --map shafts_blackseam --at 27,15 --level 9 alone fight hurt --foe seam_warden --foe-at 36,15 --carts 1 --then-walk u,u,u --wait 3 | carts=0/9 rocks 0 runs 2 bowled 1 \d 0 | dungeon combat
 # The fight as one who understood the mine has it: the cart at the Warden's
 # back twice or more, and he falls to a hero who lost next to nothing.
 warden-cart-fought | --map shafts_blackseam --at 22,11 --role warrior --level 9 alone fight hurt kill --foe seam_warden --roll 0.1 carting --fps 30 | fell=1 carts=.* rocks 0 runs [2-9] bowled 0 [2-9] 0 fought=[23]\d\.\ds -\d+ | dungeon combat

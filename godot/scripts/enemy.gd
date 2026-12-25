@@ -172,6 +172,9 @@ var alert_left := 0.0
 var tell_left := -1.0
 ## An undead elite's raised guard (PIX-155): blows mostly glance off.
 var guarding := false
+## What of a blow gets past its raised guard: the undead's `block`, or as much
+## as an act that keeps it up says (EliteBrain).
+var lets_past := float(Bestiary.elite_moves("undead")["block"])
 ## Busy where it stands (the Night of Ash's scavenger at its meal): it
 ## doesn't wander, and only notices a hero at arm's length or a blow.
 var feeding := false
@@ -1476,7 +1479,7 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 ## trick that turns it (PIX-489: a crab's shell, from the front).
 func _turned(damage: int, from: Vector2) -> int:
 	if guarding:
-		return maxi(1, roundi(damage * float(Bestiary.elite_moves("undead")["block"])))
+		return maxi(1, roundi(damage * lets_past))
 	return trick.takes(damage, from) if trick != null else damage
 
 
@@ -1608,6 +1611,11 @@ func set_guarding(on: bool) -> void:
 	guarding = on
 
 
+## Whether most of a blow struck now would glance off its raised guard.
+func turns_blows() -> bool:
+	return guarding and lets_past < 0.5
+
+
 func set_called(on: bool) -> void:
 	called = on
 
@@ -1668,6 +1676,20 @@ func stand_down() -> void:
 	drawing.hide_marks()
 	play("idle")
 	world.foes.stood_down(self)
+
+
+## Whoever called it has stood down, and so does it: nothing to say, nothing
+## to pay.
+func dismiss() -> void:
+	if dying:
+		return
+	drop_tell()
+	dying = true
+	stood_down = true
+	hunting = false
+	velocity = Vector2.ZERO
+	drawing.hide_marks()
+	lie_down()
 
 
 func _die() -> void:

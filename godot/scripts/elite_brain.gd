@@ -49,7 +49,8 @@ var _glow: Tween
 var telling := ""
 var _shine: Tween
 ## It fights behind a guard always up (`keepsGuard`, PIX-693: the Hollow
-## King), but while it tells a move, strikes it and stands spent after.
+## King; the Hollow Captain from half his health on), but while it tells a
+## move, strikes it and stands spent after.
 var keeps_guard := false
 var _rest: Tween
 ## Marks of the move told now still to strike; at none the foe moves again.
@@ -88,11 +89,14 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	# Fallen, stood down or gone home, it calls no one: what it called fights
-	# on as any wild foe, its bites giving the hero grace again (PIX-421).
+	# on as any wild foe, its bites giving the hero grace again (PIX-421); one
+	# that stood down has whoever it called stand down with it.
 	if enemy.dying or enemy.state == EnemyState.HOMEWARD:
 		for wolf: Variant in called:
 			if is_instance_valid(wolf):
 				wolf.set_called(false)
+				if enemy.stood_down:
+					wolf.dismiss()
 	# Felled behind its guard, it doesn't fall still rimmed in it (PIX-693).
 	if enemy.dying and keeps_guard and enemy.guarding:
 		enemy.set_guarding(false)
@@ -130,6 +134,10 @@ func _check_act() -> void:
 	Sound.play("boss_phase")
 	world.camera_rig.shake(6.0, 0.5)
 	moves.append({"move": act["move"], "cooldown": BREATHER})
+	if act.has("keepsGuard"):
+		keeps_guard = true
+		enemy.lets_past = float(act["keepsGuard"])
+		_set_guard(true)
 	for feature in Features.all():
 		feature.act_began(world, enemy)
 
@@ -148,6 +156,9 @@ func _try(move: Dictionary) -> bool:
 	if not in_reach(move, at, hero, enemy.past(hero - at)):
 		return false
 	if String(move["move"]) == "howl" and _calling() >= int(move["max"]):
+		return false
+	# One it keeps up needs no raising.
+	if String(move["move"]) == "guard" and keeps_guard:
 		return false
 	if world.harness:
 		print("[elite] %s %s at %.1f tiles" % [enemy.fighter["id"], move["move"], tiles])

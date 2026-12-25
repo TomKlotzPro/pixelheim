@@ -5995,21 +5995,23 @@
       },
       "act": {
         "roar": "The Hollow Captain raises Oskar's shield - \"Hold the line!\"",
+        "keepsGuard": 0.5,
         "move": {
-          "move": "lunge",
-          "every": 6.0,
-          "spent": 1.0,
+          "move": "howl",
+          "every": 9.0,
           "tell": 0.6,
           "range": [
-            1.5,
-            4.5
+            0,
+            8.0
           ],
-          "length": 6.0,
-          "width": 1.6,
-          "power": 1.18,
+          "monsterId": "skeleton",
+          "says": "%s calls his watch - and two of them are still up!",
+          "count": 2,
+          "max": 2,
           "sound": "knight_attack"
         }
       },
+      "salutes": 3.0,
       "where": "the Captain's Hall, three floors down the Greyhold Cellars",
       "notice": "",
       "seen": "The Hollow Captain rises from his chair. \"None pass. Not till Oskar comes home.\"",

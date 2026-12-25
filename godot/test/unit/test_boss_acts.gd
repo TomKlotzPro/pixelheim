@@ -547,6 +547,48 @@ func test_a_cart_stops_a_boss_and_leaves_it_open() -> void:
 		foe.free()
 
 
+## The Hollow Captain keeps Oskar's shield up from half his health on, and a
+## watch bell (features/watch_bells) has it down, and what he told with it, for
+## as long as he stands to it - once, not whenever it is rung.
+func test_the_captains_shield_comes_down_for_a_bell() -> void:
+	var foe := _named("hollow_captain")
+	var brain := _brain(foe)
+	var entry := Hunts.named("hollow_captain")
+	assert_false(brain.keeps_guard, "raised now and then in his first half")
+	_share(foe, EliteBrain.ACT_AT)
+	brain._check_act()
+	assert_true(brain.keeps_guard and foe.guarding, "and kept up as he roars")
+	assert_false(brain._try((entry["also"] as Array).filter(func(move: Dictionary) -> bool: return move["move"] == "guard")[0]), "nothing left to raise")
+	assert_true(_tell(foe, _quick(entry["also"][0])))
+	brain._set_guard(true)
+	assert_true(foe.hears_bells(Depths.idea("cellars")))
+	foe.fall_in(HERO, foe.position, float(Depths.idea("cellars")["holds"]), float(Depths.idea("cellars")["rests"]))
+	assert_eq([foe.state, foe.guarding, brain.pending], [EnemyState.ATTENTION, false, 0], "to attention, shield down")
+	await wait_seconds(STRUCK_BY)
+	assert_eq((_world.player as StubHero).hits, 0, "the blow he told never came")
+	assert_false(foe.hears_bells(Depths.idea("cellars")), "not fooled twice running")
+
+
+## Whoever a foe called fights on once it falls, but stands down when it does:
+## the Captain's scene is his alone.
+func test_whoever_he_called_stands_down_with_him() -> void:
+	var foe := _named("hollow_captain")
+	var guard := Enemy.new()
+	guard.world = _world
+	guard.fighter = Bestiary.spawn("hollow_guard", false)
+	guard.position = HERO + Vector2(4, 0) * TILE
+	_world.add_child(guard)
+	guard.set_physics_process(false)
+	guard.enter(EnemyState.CHASE)
+	_brain(foe).called.append(guard)
+	foe.dying = true
+	_brain(foe)._physics_process(0.0)
+	assert_false(guard.dying, "he fell: they fight on")
+	foe.stood_down = true
+	_brain(foe)._physics_process(0.0)
+	assert_eq([guard.dying, guard.stood_down, guard.hunting], [true, true, false], "he stood down: so do they")
+
+
 ## A fan's bolts land after the foe is spent: one that hurts ends the opening.
 func test_a_bolt_that_lands_cuts_the_opening_short() -> void:
 	for lands: bool in [false, true]:

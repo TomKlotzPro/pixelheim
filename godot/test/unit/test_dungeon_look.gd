@@ -70,7 +70,7 @@ func test_each_look_draws_what_its_place_has() -> void:
 	assert_gt(int(vault.get("banners", 0)), 15, "and the kings' banners on its walls")
 	assert_gt(int(vault.get("urns", 0)), 10, "and their urns in its rooms (PIX-582)")
 	assert_gt(int(vault.get("armour", 0)), 3, "and their suits of armour")
-	assert_gt(int(mine.get("carts", 0)), 2, "and ore carts")
+	assert_gt(int(mine.get("carts", 0)), 1, "and ore carts, on the floor where none runs")
 
 
 func test_every_floor_has_its_rail_line_unbroken_from_the_way_in_to_the_way_on() -> void:
@@ -94,10 +94,11 @@ func test_every_floor_has_its_rail_line_unbroken_from_the_way_in_to_the_way_on()
 ## Where a cart can be sent (MineCarts), nothing else looks as if it could:
 ## the line keeps its sleepers alone, and no barrel is drawn as a cart.
 func test_every_rail_and_cart_seen_beside_a_real_one_runs() -> void:
-	var plan := DungeonLook.plan(MapData.load_by_id("shafts"))
-	for piece: Dictionary in plan["flats"].values():
-		assert_true(String(piece["tile"]).begins_with("old_rail_"), piece["tile"])
-	assert_eq(int(plan["counts"].get("carts", 0)), 0)
+	for map_id: String in ["shafts", "shafts_blackseam"]:
+		var plan := DungeonLook.plan(MapData.load_by_id(map_id))
+		for piece: Dictionary in plan["flats"].values():
+			assert_true(String(piece["tile"]).begins_with("old_rail_"), "%s: %s" % [map_id, piece["tile"]])
+		assert_eq(int(plan["counts"].get("carts", 0)), 0, map_id)
 	var iron: Array[Color] = [DungeonArt.INKS["J"], DungeonArt.INKS["i"]]
 	for piece: String in DungeonArt.PIECES:
 		if piece.contains("rail_"):

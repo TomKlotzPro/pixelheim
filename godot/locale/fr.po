@@ -10029,6 +10029,10 @@ msgid "%s calls - the tide pools answer!"
 msgstr "%s lance son appel - les flaques de marée répondent !"
 
 #: assets/data/combat.json
+msgid "%s calls his watch - and two of them are still up!"
+msgstr "%s appelle sa garde - et il lui en reste deux debout !"
+
+#: assets/data/combat.json
 msgid "%s howls - the forest answers!"
 msgstr "%s hurle - la forêt répond !"
 
@@ -22803,6 +22807,10 @@ msgstr "Elle vibre encore"
 #: scripts/features/watch_bells/watch_bells.gd
 msgid "Never enlisted"
 msgstr "Jamais enrôlé"
+
+#: scripts/features/watch_bells/watch_bells.gd
+msgid "Present!"
+msgstr "Présent !"
 
 #: scripts/features/wayside_moments/feature.gd
 msgid "%s (%s)"

@@ -407,7 +407,7 @@ func _cast_skill() -> bool:
 		return false
 	var missing := int(GameState.hero.stats["maxHp"]) - GameState.hero.hp
 	var hurt := missing * 2 > int(GameState.hero.stats["maxHp"])
-	var foes: Array = hero.living_foes().filter(func(foe: Enemy) -> bool: return foe.hunting and not foe.guarding)
+	var foes: Array = hero.living_foes().filter(func(foe: Enemy) -> bool: return foe.hunting and not foe.turns_blows())
 	var best := -1
 	var worth := 0.0
 	var docked := Skills.docked(GameState.hero)
@@ -496,7 +496,7 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 		# A bow is drawn behind a guard and held till it is at its best and the
 		# guard down; a roll lets the string go.
 		var draws: bool = hero.craft.rules.has("draw")
-		if hero.drawing and not foe.guarding and due > lead + 0.28 and GameClock.played() - hero.craft._drawn_at >= float(hero.craft.rules["draw"]["full"]):
+		if hero.drawing and not foe.turns_blows() and due > lead + 0.28 and GameClock.played() - hero.craft._drawn_at >= float(hero.craft.rules["draw"]["full"]):
 			hero.holding = false
 		if due == INF and _wants_potion():
 			await _drink()
@@ -512,7 +512,7 @@ func _fight_rolling(pack: Array[Node], lead: float) -> void:
 				pass
 			elif hero.struck().is_empty():
 				hero.scripted_dir = to_foe.normalized()
-			elif hero.can_attack() and (draws or not foe.guarding):
+			elif hero.can_attack() and (draws or not foe.turns_blows()):
 				hero.holding = draws
 				hero.attack()
 		await h.get_tree().physics_frame
