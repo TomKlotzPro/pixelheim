@@ -38,7 +38,7 @@ func every_second(world: World) -> void:
 	elif due != "":
 		GameState.mark_seen(FirstLamp.WORDS)
 		var box := DialogueBox.new()
-		box.npc = {"id": FirstLamp.WORDS, "name": Story.lamp()["name"], "lines": Story.lamp()[due]}
+		box.npc = {"id": FirstLamp.WORDS, "name": Story.lamp()["name"], "sprite": "fafnyr", "lines": Story.lamp()[due]}
 		box.must_hear = true
 		world.add_child(box)
 

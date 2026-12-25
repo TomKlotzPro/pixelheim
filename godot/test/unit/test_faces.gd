@@ -7,9 +7,6 @@ extends GutTest
 ## Morvax, Rook, Teo and Aske in 32 px beside the rest.
 
 const DialogueBoxScript := preload("res://scripts/dialogue_box.gd")
-## Who talks from the slot, their face (Faces, assets/ui/faces) not drawn
-## yet. A test asks for their name off it once it is.
-const NOT_DRAWN: Array[String] = []
 
 
 func test_everyone_who_talks_resolves_to_a_look() -> void:
@@ -116,8 +113,8 @@ func test_the_portrait_holds_the_face() -> void:
 
 ## Everyone the talk box can show, sprite -> name: the folk, the settlers,
 ## the barker and the builders (Npcs.people), market day's keepers, the
-## roadside's people, whoever comes along, and the foes who stand down with
-## something to say, by their id.
+## roadside's people, whoever comes along, the foes who stand down with
+## something to say, by their id, and Fafnyr overhead (FirstLamp).
 func _speakers() -> Dictionary:
 	var out := {}
 	for person: Dictionary in Npcs.people() + Array(Town.market("keepers")):
@@ -130,22 +127,20 @@ func _speakers() -> Dictionary:
 	for foe: Dictionary in Hunts.all():
 		if not Array(Hunts.standing_down(foe["id"]).get("lines", [])).is_empty():
 			out[foe["id"]] = foe["name"]
+	out["fafnyr"] = Story.lamp()["name"]
 	return out
 
 
-func test_everyone_who_talks_has_a_face_or_is_waited_for() -> void:
+## A picture per speaker (assets/ui/faces, tools/portraits): a new one goes on
+## talking from the slot, with nobody the wiser, without this.
+func test_everyone_who_talks_has_a_face() -> void:
 	var speakers := _speakers()
 	assert_gt(speakers.size(), 50)
 	for sprite: String in speakers:
 		var face := Faces.of(sprite)
-		if sprite in NOT_DRAWN:
-			assert_null(face, "%s (%s) has a face now: off NOT_DRAWN" % [speakers[sprite], sprite])
-		elif face == null:
-			fail_test("%s has no face: assets/ui/faces/%s.png, or NOT_DRAWN" % [speakers[sprite], sprite])
-		else:
+		assert_not_null(face, "%s has no face: assets/ui/faces/%s.png" % [speakers[sprite], sprite])
+		if face != null:
 			assert_eq(face.get_size(), Vector2(64, 64), "%s's face" % speakers[sprite])
-	for sprite in NOT_DRAWN:
-		assert_true(speakers.has(sprite), "%s talks to nobody" % sprite)
 
 
 func test_a_line_that_laughs_or_shouts_has_its_own_face() -> void:
@@ -155,14 +150,41 @@ func test_a_line_that_laughs_or_shouts_has_its_own_face() -> void:
 	assert_null(Faces.of("nobody", "Boo!"))
 
 
+## Only one of Maren's lines has a « ! »: the teasing ones are picked by hand
+## (npcs.json `smiles`), each still a line of hers, and in French too.
+func test_maren_smiles_on_the_lines_picked_for_it() -> void:
+	for language: String in ["en", "fr"]:
+		Text.apply(language)
+		var maren := Npcs.by_id("elder", [])
+		var hers: Array = maren["skyLines"].values() + maren["deedLines"].values() + Homecoming.data()["argument"].map(func(pair: Array) -> String: return pair[1])
+		assert_between(maren["smiles"].size(), 4, 6)
+		for line: String in maren["smiles"]:
+			assert_has(hers, line, "%s: she never says it" % language)
+		var box := DialogueBoxScript.new()
+		box.npc = maren.merged({"lines": maren["smiles"] + maren["lines"]}, true)
+		add_child_autofree(box)
+		var shown: Array[String] = []
+		for page in box.npc["lines"].size():
+			box.page = page
+			box._show()
+			shown.append(box.face.texture.resource_path.get_file())
+		assert_eq(shown.count("maren-2.png"), maren["smiles"].size(), "%s: %s" % [language, shown])
+		assert_eq(shown[-1], "maren.png", "and not on the rest")
+		box.queue_free()
+	Text.apply("en")
+	get_tree().paused = false
+
+
 ## He tells the hero his canary is down the shafts with her in his hair.
-func test_old_pells_canary_is_home_once_he_is() -> void:
-	var settlers := GameState.settlement.settlers.duplicate()
-	GameState.settlement.settlers.assign([])
+func test_old_pells_canary_is_there_once_she_is_found() -> void:
+	var quests := GameState.progression.quests.duplicate(true)
+	GameState.progression.quests.erase("pell_canary")
 	assert_eq(Faces.of("pell").resource_path.get_file(), "pell-alone.png")
-	GameState.settlement.settlers.assign(["mines_pell"])
+	GameState.progression.quests["pell_canary"] = {"progress": 0, "done": false}
+	assert_eq(Faces.of("pell").resource_path.get_file(), "pell-alone.png", "still looking")
+	GameState.progression.quests["pell_canary"] = {"progress": 1, "done": true}
 	assert_eq(Faces.of("pell").resource_path.get_file(), "pell.png")
-	GameState.settlement.settlers.assign(settlers)
+	GameState.progression.quests = quests
 
 
 ## A talk with `sprite` ("" for a narrator) at its last page, a question.

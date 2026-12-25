@@ -9,14 +9,15 @@ const ART := "res://assets/ui/faces/%s.png"
 
 
 ## `sprite`'s face as they say `line`, null while nobody has drawn them.
-## `<sprite>-2` is a second mood, for a line that laughs or shouts (« ! »).
-static func of(sprite: String, line := "") -> Texture2D:
-	# Old Pell's canary nests in his hair, and he speaks first while she is
-	# lost: she is there once he has come home to Pixelheim.
-	if sprite == "pell" and "mines_pell" not in GameState.settlement.settlers:
+## `<sprite>-2` is a second mood, for a line that laughs or shouts (« ! ») or
+## that their record picks by hand (npcs.json `smiles`: Maren teases without
+## raising her voice).
+static func of(sprite: String, line := "", smiles := []) -> Texture2D:
+	# Old Pell's canary nests in his hair: not while she is lost.
+	if sprite == "pell" and not GameState.progression.quests.get("pell_canary", {}).get("done", false):
 		sprite = "pell-alone"
 	var second := ART % (sprite + "-2")
-	var path := second if "!" in line and ResourceLoader.exists(second) else ART % sprite
+	var path := second if ("!" in line or line in smiles) and ResourceLoader.exists(second) else ART % sprite
 	return load(path) as Texture2D if ResourceLoader.exists(path) else null
 
 
