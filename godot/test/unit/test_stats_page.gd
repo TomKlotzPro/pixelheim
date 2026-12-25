@@ -125,6 +125,7 @@ func test_too_heavy_a_pack_is_said_until_strength_carries_it() -> void:
 	GameState.pack.add_item("wolf_pelt", ceili(float(Skills.carry_capacity(GameState.hero, GameState.pack) - GameState.pack.carried_weight() + 1) / int(Catalog.item("wolf_pelt")["weight"])))
 	page._refresh()
 	assert_true(page.heavy.visible)
+	assert_lte(page.heavy.size.x, Book.box(page.marks["load"]["heavy"]).size.x, "beside the satchel, not over it")
 	while GameState.pack.carried_weight() > Skills.carry_capacity(GameState.hero, GameState.pack):
 		GameState.hero.stat_points = 1
 		page._select(Skills.STATS.find("strength"))
@@ -132,15 +133,22 @@ func test_too_heavy_a_pack_is_said_until_strength_carries_it() -> void:
 	assert_false(page.heavy.visible)
 
 
-## What a point moves ticks over and ends on what the rules say.
+## What a point moves ticks over and ends on what the rules say, and the
+## star's point springs past its new length before it settles on it.
 func test_a_points_numbers_end_where_the_rules_say() -> void:
 	GameState.settings.reduce_motion = false
 	var page := _page("warrior")
+	page._select(Skills.STATS.find("defense"))
 	page._act()
 	page._act()
-	await get_tree().create_timer(StatsScreen.TICK_S + StatsScreen.FALL_S + StatsScreen.GROW_S + 0.2).timeout
-	var attack := str(HeroRules.attack(GameState.hero, GameState.pack))
-	assert_eq(page.figures["attack"].text, attack)
-	assert_eq(page.figures["now 0"].text, attack)
-	var point := page.points["strength"].texture as AtlasTexture
-	assert_eq(point.region.position.x, point.region.size.x * roundi(page.lengths["strength"]), "the star's point settled on its length")
+	var point := page.points["defense"].texture as AtlasTexture
+	var longest := 0
+	var until := Time.get_ticks_msec() + int(1000 * (StatsScreen.TICK_S + StatsScreen.FALL_S + StatsScreen.GROW_S + 0.2))
+	while Time.get_ticks_msec() < until:
+		await get_tree().process_frame
+		longest = maxi(longest, roundi(point.region.position.x / point.region.size.x))
+	var armour := str(HeroRules.total_defense(GameState.hero, GameState.pack))
+	assert_eq(page.figures["armor"].text, armour)
+	assert_eq(page.figures["now 0"].text, armour)
+	assert_gt(longest, roundi(page.lengths["defense"]), "seen to grow")
+	assert_eq(roundi(point.region.position.x / point.region.size.x), roundi(page.lengths["defense"]), "and settled on its length")

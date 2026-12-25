@@ -113,8 +113,9 @@ func _portrait() -> void:
 		var mark: Dictionary = marks[figure]
 		_word(captions[figure], mark["words"], mark["align"], UiStyle.FADED)
 		figures[figure] = _word("", mark["number"], mark["align"], UiStyle.INK, UiStyle.TEXT if figure == "load" else UiStyle.BIG, true)
-	heavy = Book.write(Book.ink(Text.t("Too heavy: slower"), READ, UiStyle.LAMP, true), marks["load"]["heavy"])
+	heavy = Book.write(Book.ink(Text.t("Too heavy: slower"), TYPES[-1], UiStyle.LAMP, true), marks["load"]["heavy"])
 	book.add_child(heavy)
+	heavy.reset_size()  # as wide as its box, not as its one line was
 	_values()
 	for figure: String in ends:
 		book.add_child(_pen(figures[figure], marks[figure]["align"], ends[figure]))
