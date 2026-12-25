@@ -1761,10 +1761,6 @@ msgstr "The dragon comes back - hold the square till dawn and set him free"
 msgid "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"
 msgstr "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"
 
-#: scripts/inventory_screen.gd
-msgid "%s - click to take off"
-msgstr "%s - click to take off"
-
 #: scripts/journal_screen.gd
 msgid "%s - %s"
 msgstr "%s - %s"
