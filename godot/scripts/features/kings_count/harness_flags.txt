@@ -1,0 +1,3 @@
+# The Hollow King's count's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--putback | <seconds> | with fight and hurt on the Hollow King: the hero puts his gold back thing by thing, rolling that many seconds before a told blow lands on them (--reads 0: never), till he stands down, the hero falls or two minutes are up; the report adds fought= | putback | 672

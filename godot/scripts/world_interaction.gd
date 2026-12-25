@@ -1010,7 +1010,9 @@ func update_prompt() -> void:
 		_fresh_key()
 		_show_at(folk_spot(target, prompt_label.size, false, _hero_drawn()))
 	elif target.has_area():
-		_show_prompt(target, faced)
+		# A feature's within reach beside the faced cell (the King's things):
+		# the cap over it, not over the cell.
+		_show_prompt(target, faced if kind != &"" or target.intersects(_pixels(Rect2i(faced, Vector2i.ONE))) else Packs.cell_of(target.get_center()))
 	else:
 		prompt_label.visible = false
 
