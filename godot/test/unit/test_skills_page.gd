@@ -193,3 +193,24 @@ func test_every_card_is_read_whole_at_the_normal_size() -> void:
 				await wait_process_frames(2)
 				assert_false(Layout.runs_long(page.reader), "%s %s: %s pages" % [role, language, page.cells[cell]["entry"]["name"]])
 			page.free()
+
+
+## What F, E or a key's number says keeps to the card's foot, however long the
+## name in it.
+func test_the_foot_holds_whatever_it_says() -> void:
+	var foot := Book.box(Book.marks("skills")["card"]["button"])
+	for language: String in ["en", "fr"]:
+		Text.apply(language)
+		for role: String in CreateScreen.ROLES:
+			var page := _page(role, 20)
+			page._forget()
+			var says := [page.status.text, "Only a skill you know can go on a key.", "That path isn't yours to walk now."]
+			for cell: Vector2i in page.cells:
+				var entry: Dictionary = page.cells[cell]["entry"]
+				if page.cells[cell]["kind"] == "node":
+					says.append(Text.t("Learned: %s.") % entry["name"])
+				says.append(Text.t("%s is on key %d.") % [entry["signature"]["name"] if entry.has("signature") else entry["name"], 6])
+			for text: String in says:
+				page._tell(text)
+				assert_lte(page.status.get_line_count(), Book.lines_in(page.status, foot.size.y), "%s %s: %s" % [role, language, text])
+			page.free()
