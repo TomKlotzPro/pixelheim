@@ -12733,12 +12733,12 @@ msgid "The old kings' strongboxes, every one dented in the shape of a sleeping d
 msgstr "Les coffres des anciens rois, tous cabossés en forme de dragon endormi et rouillés, fermés pour de bon. Presque tous sont vides. Presque."
 
 #: assets/data/depths.json
-msgid "The ore cage comes rattling down its shaft and its gate swings open: a ride up to the pithead, and daylight."
-msgstr "La cage à minerai descend son puits dans un fracas de chaînes, et sa grille s'ouvre : une montée jusqu'au carreau de la mine, et le jour."
+msgid "The ore cage comes rattling down its shaft and its gate swings open: a ride up to the pithead, and fresh air."
+msgstr "La cage à minerai descend son puits dans un fracas de chaînes, et sa grille s'ouvre : une montée jusqu'au carreau de la mine, et le grand air."
 
 #: assets/data/depths.json
-msgid "The tide door groans open on its old hinges: daylight, salt wind, and the beach under the headland."
-msgstr "La porte des marées s'ouvre en grinçant sur ses vieux gonds : la lumière du jour, le vent salé, et la plage sous le cap."
+msgid "The tide door groans open on its old hinges: salt wind, loud surf, and the beach under the headland."
+msgstr "La porte des marées s'ouvre en grinçant sur ses vieux gonds : le vent salé, le fracas des vagues, et la plage sous le cap."
 
 #: assets/data/depths.json
 msgid "Three!"
@@ -17833,6 +17833,14 @@ msgid "Bring every settler home to Pixelheim."
 msgstr "Ramener chaque nouvel habitant à Pixelheim."
 
 #: assets/data/progression.json
+msgid "Bring me one of each and brew a health potion in my cauldron, with your own hands. If it doesn't hiss, we'll talk."
+msgstr "Apportez-m'en un brin de chaque, et préparez une potion de soin dans mon chaudron, de vos propres mains. Si elle ne siffle pas, on parlera."
+
+#: assets/data/progression.json
+msgid "Bring me one. Uncut. I'll know if you nibbled."
+msgstr "Apportez-m'en une. Entière. Je saurai si vous l'avez grignotée."
+
+#: assets/data/progression.json
 msgid "Bring the four keepsakes home to Maren"
 msgstr "Rapporter les quatre souvenirs à Maren"
 
@@ -18077,8 +18085,8 @@ msgid "Drive off the embers"
 msgstr "Chasser les braises"
 
 #: assets/data/progression.json
-msgid "Drive off three of them and the rest will talk. They always do."
-msgstr "Chassez-en trois et les autres parleront. Ils parlent toujours."
+msgid "Drive off three smugglers and the rest will talk. They always do."
+msgstr "Chassez trois contrebandiers et les autres parleront. Ils parlent toujours."
 
 #: assets/data/progression.json
 msgid "Drive off what's feeding at the road ({key:attack} to strike)"
@@ -18279,6 +18287,10 @@ msgstr "Cinq lanternes, messager, une pour chacun de nous qui sommes montés. Al
 #: assets/data/progression.json
 msgid "Five of the red cloaks, and the yard's ours again. The gate's round the south side - or climb a breach, if you're nimble."
 msgstr "Cinq capes rouges, et la cour est de nouveau à nous. La porte est du côté sud - ou grimpez par une brèche, si vous êtes agile."
+
+#: assets/data/progression.json
+msgid "Flatten three of them in the fields east of town and there's coin in it for you. I'd like to keep the rest of the ladder."
+msgstr "Écrasez-en trois dans les champs à l'est de la ville, et il y aura quelques pièces pour vous. J'aimerais garder le reste de l'échelle."
 
 #: assets/data/progression.json
 msgid "Flatten three slimes in the fields east of town"
@@ -18631,6 +18643,10 @@ msgstr "Je frappe à la petite porte de temps en temps. Aujourd'hui, elle a rép
 #: assets/data/progression.json
 msgid "I left a jar in the north-west reeds last night. There's a wisp in it now. Bring it quick, before it fades."
 msgstr "J'ai laissé un bocal dans les roseaux du nord-ouest hier soir. Il y a un feu follet dedans, maintenant. Rapportez-le vite, avant qu'il ne pâlisse."
+
+#: assets/data/progression.json
+msgid "I saw a wolf take a whole cheese wheel off a traveller once. Rolled it away and everything. I think of that wheel often."
+msgstr "J'ai vu un loup prendre une meule entière à un voyageur, un jour. Il l'a emportée en la faisant rouler. Je pense souvent à cette meule."
 
 #: assets/data/progression.json
 msgid "I sent his things home on a fishing boat. I couldn't write the rest. I'm sorry. - Maren"
@@ -19201,10 +19217,6 @@ msgid "Proof found"
 msgstr "Preuve trouvée"
 
 #: assets/data/progression.json
-msgid "Put a roof back on Sela's inn"
-msgstr "Remettre un toit sur l'auberge de Sela"
-
-#: assets/data/progression.json
 msgid "Raiders driven off"
 msgstr "Pillards chassés"
 
@@ -19227,6 +19239,10 @@ msgstr "Lire la lettre de Maren au Capitaine Creux"
 #: assets/data/progression.json
 msgid "Real, and terrible, and the regulars will love it. Your drinks are on the house. Well - the first one."
 msgstr "Authentique, et infect, et les habitués vont adorer. Vos verres sont offerts par la maison. Enfin - le premier."
+
+#: assets/data/progression.json
+msgid "Rebuild Sela's inn at the projects board"
+msgstr "Rebâtir l'auberge de Sela au tableau d'avis"
 
 #: assets/data/progression.json
 msgid "Reeds enough to start with. Find me by the shrine - and come to me before you climb."
@@ -19395,6 +19411,10 @@ msgstr "Ennuis gluants"
 #: assets/data/progression.json
 msgid "Slimes flattened"
 msgstr "Gelées écrasées"
+
+#: assets/data/progression.json
+msgid "Slimes got into what's left of my stores. They ate the carrots, the candles and most of a ladder."
+msgstr "Des gelées se sont glissées dans ce qui reste de mes réserves. Elles ont mangé les carottes, les bougies et presque toute une échelle."
 
 #: assets/data/progression.json
 msgid "Slimes have crept into what's left of Sela's stores. Thin their numbers in the fields east of the town gate."
@@ -19957,6 +19977,10 @@ msgid "The west gallery, one floor down, last I heard her. Small cage. Mind your
 msgstr "La galerie ouest, un étage plus bas, la dernière fois que je l'ai entendu. Petite cage. Gare à vos doigts."
 
 #: assets/data/progression.json
+msgid "The wilds are a garden, child, if you survive them. Herbs grow in the forest, reeds in the marsh."
+msgstr "Les terres sauvages sont un jardin, mon enfant, si l'on y survit. Les herbes poussent dans la forêt, les roseaux dans le marais."
+
+#: assets/data/progression.json
 msgid "The wisp blinks crossly in its jar, already fading. Get it to Pike in %d seconds."
 msgstr "Le feu follet clignote, furieux, dans son bocal, et pâlit déjà. Apportez-le à Pike en %d secondes."
 
@@ -20183,6 +20207,10 @@ msgstr "Par la route, passé la porte. Il sera à sa forge ; il y a toujours �
 #: assets/data/progression.json
 msgid "Verse forty: the courier holds the square. It rhymes with nothing. I'll manage."
 msgstr "Couplet quarante : le messager tient la place. Ça ne rime avec rien. Je me débrouillerai."
+
+#: assets/data/progression.json
+msgid "Vex says you can follow a recipe and keep both eyebrows. Good. A forge is a cauldron that hits back."
+msgstr "Vex dit que vous savez suivre une recette sans y laisser vos sourcils. Bien. Une forge, c'est un chaudron qui rend les coups."
 
 #: assets/data/progression.json
 msgid "Vex wants proof you can work a cauldron before she trusts you with the good stuff."
@@ -23936,6 +23964,10 @@ msgstr "Signature : %s"
 msgid "The path forks      {key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  choose later, in Skills"
 msgstr "La voie bifurque      {key:move_left}/{key:move_right}  choisir      {key:interact}  suivre cette voie      Esc  choisir plus tard, dans Compétences"
 
+#: scripts/rankup_screen.gd
+msgid "Your path: %s"
+msgstr "Votre voie : %s"
+
 #: scripts/ring_toss_screen.gd
 msgid " Press {key:interact} to throw again."
 msgstr " Appuyez sur {key:interact} pour relancer."
@@ -24781,8 +24813,8 @@ msgid "stun"
 msgstr "étourdissement"
 
 #: scripts/state/bearing.gd
-msgid "%s, on the projects board: %s and %s"
-msgstr "%s, au tableau d'avis : %s et %s"
+msgid "%s: %s and %s"
+msgstr "%s : %s et %s"
 
 #: scripts/state/bearing.gd
 msgid "Go as deep as you dare under the Hollow King's throne"
@@ -25207,6 +25239,10 @@ msgstr "Quête terminée : %s. %s. « %s »"
 #: scripts/state/questing.gd
 msgid "That uses what %s needs (%s). Do it again to go ahead."
 msgstr "Cela entame ce que demande « %s » (%s). Recommencez pour confirmer."
+
+#: scripts/state/questing.gd
+msgid "You still need %s: %s. Do it again to go ahead."
+msgstr "Il vous faut encore : %s (%s). Recommencez pour confirmer."
 
 #: scripts/state/quests.gd
 msgid "%s, from %s."

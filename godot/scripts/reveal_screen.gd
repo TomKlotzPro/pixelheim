@@ -13,7 +13,8 @@ extends Screen
 ## under it. An age's stop names who moved in.
 
 ## [{at: Vector2 (map pixels), line: String, detail: String (smaller, under
-## the line), project: id (raised at its stop)}]
+## the line), project: id (raised at its stop), folk: who its words are about,
+## stood there for the tour ({id, sprite, x, y, face})}]
 var stops: Array[Dictionary] = []
 ## Where the caption's last line ends: just above the dock.
 const CAPTION_FOOT := 594.0
@@ -29,6 +30,7 @@ var _tour: Tween
 var _detail_in: Tween
 ## Stop index -> the building rising there.
 var _rises := {}
+var _folk: Array[Npc] = []
 
 
 func _open() -> void:
@@ -54,7 +56,23 @@ func _open() -> void:
 				rise.project_id = stops[i]["project"]
 				view.ground.add_child(rise)
 				_rises[i] = rise
+			for who: Dictionary in stops[i].get("folk", []):
+				_folk.append(_stand_in(who))
 	_next()
+
+
+## One of a stop's folk, stood there (Wenna and Maren at the inn's door:
+## the words told of them over an empty street).
+func _stand_in(who: Dictionary) -> Npc:
+	var figure: Npc = preload("res://scripts/npc.gd").new()
+	figure.world = world
+	figure.data = who.merged({"mapId": world.map.id, "wander": false, "lines": []})
+	# The world's physics is held: placed by hand, as the dawn's are.
+	figure.sync_to_physics = false
+	figure.process_mode = Node.PROCESS_MODE_ALWAYS
+	figure.add_to_group("decor")
+	world.actors.add_child(figure)
+	return figure
 
 
 ## A centred line over the world, outlined in the night.
@@ -145,6 +163,8 @@ func close() -> void:
 	# Skipped, every building on the tour stands.
 	for index: int in _rises:
 		_stand(index)
+	for figure in _folk:
+		figure.queue_free()
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_INHERIT
 	world.camera_rig.follows = true
 	world.camera_rig.cut()

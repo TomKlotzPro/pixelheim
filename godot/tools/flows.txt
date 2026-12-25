@@ -416,10 +416,14 @@ counter-buy | --map town_shop --at 8,3 --keys w,e,wait,e,wait,e | open=shop_scre
 # her price as an inn bed asks it (PIX-690: a second E bought the night
 # here, Sleep there): Sleep or Not tonight, E waiting till one is chosen.
 # And Maren's tin left with Esc stays shut: no letters taken.
-tent-asks | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,e,wait,e,e --lang en | open=dialogue_box gold=30 next=slimes said=A night here costs 10 gold\. answers=Sleep / Not tonight | town trade quest
-tent-sleeps | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,e,wait,e,wait,s,e --lang en | open=none gold=20 quill=[0-9]/[0-9]+ slept | town trade quest
-tent-not-tonight | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,e,e,wait,e,wait,s,s,e --lang en | open=none gold=30 | town trade quest
-tin-left | --map town --town-tier 0 talk --keys e,esc | open=none next=tin | town story
+tent-asks | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,e --lang en | open=dialogue_box gold=30 next=slimes said=A night here costs 10 gold\. answers=Sleep / Not tonight | town trade quest
+tent-sleeps | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,wait,s,e --lang en | open=none gold=20 quill=[0-9]/[0-9]+ slept | town trade quest
+tent-not-tonight | --map town --town-tier 0 --at 46,28 --keys w,e,e,e,wait,e,wait,s,s,e --lang en | open=none gold=30 | town trade quest
+tin-left | --map town --town-tier 0 --delivered slime_trouble talk --keys e,esc | open=none next=tin | town story
+# A newcomer had six people to hear before a first thing to do: Sela's is the first ask, two
+# pages long, and at Bram's and Hilda's nobody asks yet (their « ! » and their talk).
+first-ask | --map town --town-tier 0 --at 46,28 --keys w,e --lang en | open=dialogue_box said=Slimes got into what's left of my stores\..* | town story quest
+first-ask-fr | --map town --town-tier 0 --at 46,28 --keys w,e,e large overflow --lang fr | open=dialogue_box said=Écrasez-en trois.* overflow=0 | town story quest lang
 # PIX-610: pressed against Sela's tent from the south, the hero walks east
 # along its hem and on under her: its step left their body two pixels over
 # her body's foot, and they stopped dead in the corner the two make.
@@ -464,7 +468,7 @@ letters-back | --map town journal --tab letters --keys w,w | open=journal_screen
 letters-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax --keys q,d | open=journal_screen read=5 letteropen=5/5 | quest story screen
 # The journal opens on what to do now, for a new hero, midway and after the
 # credits; E there leaves it followed.
-journal-new | --map town --town-tier 0 --keys q,e,esc --lang en | open=none nextsays=Help Maren dig.* | quest story screen
+journal-new | --map town --town-tier 0 --keys q,e,esc --lang en | open=none nextsays=Ask Sela.* | quest story screen
 journal-mid | --map town --level 8 --seen maren_tin --delivered letter_wenna,letter_pell --hunted tidecaller --keys q,e,esc --lang en | open=none nextsays=Fetch the last ingot from the Black Seam.* | quest story screen
 # After the credits the Next line was blank: it names what's still open.
 next-told | --map town --level 18 --seen maren_tin,maren_confession,bells_collar,ending_home,first_lamp --delivered letter_wenna,letter_pell,letter_hale,letter_aske,maren_relics,letter_morvax --lang en | nextsays=Slay Old Greymaw in its lair.*Ashenreach | quest story town
@@ -1371,16 +1375,16 @@ look-vault | --map vault_3 | map=vault_3 dressed=vault:armour\d+,banners\d+,rugs
 # Blackiron's line, PIX-571; the forest's by Odile and the oak's letter,
 # PIX-584; and the marsh's and the forest's by the stumps that went from the
 # open fields and the landmarks that came, one dealt under them grown beside.)
-patches | --map overworld --day 2 | day=2 patches=23,58;30,53;31,45;45,26;58,19;66,59;70,45;75,57 | gathering field
-regrown | --map overworld --day 3 | day=3 patches=4,16;21,56;23,22;32,54;33,45;66,39;66,51;92,52 | gathering field
-forage | --map overworld --day 2 --at 70,46 --walk u | cell=\(70, 45\) day=2 patches=23,58;30,53;31,45;45,26;58,19;66,59;75,57 | gathering field
+patches | --map overworld --day 2 | day=2 patches=27,58;30,53;33,38;33,45;45,26;58,19;66,59;70,45;75,57 | gathering field
+regrown | --map overworld --day 3 | day=3 patches=4,16;23,22;24,56;31,49;31,59;32,43;66,39;66,51;92,52 | gathering field
+forage | --map overworld --day 2 --at 70,46 --walk u | cell=\(70, 45\) day=2 patches=27,58;30,53;33,38;33,45;45,26;58,19;66,59;75,57 | gathering field
 # The inn asks four Marsh Reeds (PIX-560): past the gate the Next line
 # names the marsh and the mark stands on a patch of reed ready today;
 # the map's page writes the marsh's name though it was never walked; and
 # with the day's patches picked the line says so, and that more grows
 # tomorrow, and no mark leads to an empty spot.
-reed-lead | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --lang en | next=rebuild gather=The inn and the homes, on the projects board: 150g and Marsh Reed.- The Sunken Marsh \(0/3\) @patch | gathering quest hud field
-reed-map | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 worldmap --lang en | next=rebuild gather=The inn and the homes, on the projects board: 150g and Marsh Reed.- The Sunken Marsh \(0/3\) @patch named | gathering quest screen field
+reed-lead | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --lang en | next=rebuild gather=Rebuild Sela's inn at the projects board: 150g and Marsh Reed.- The Sunken Marsh \(0/3\) @patch | gathering quest hud field
+reed-map | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 worldmap --lang en | next=rebuild gather=Rebuild Sela's inn at the projects board: 150g and Marsh Reed.- The Sunken Marsh \(0/3\) @patch named | gathering quest screen field
 reed-none | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 picked --lang en | next=rebuild patches=none gather=Marsh Reed: all picked today, more grows tomorrow.- The Sunken Marsh \(0/3\) @none | gathering quest hud field
 # A fair first chapter (PIX-592). A wild patch answers E: beside the reed
 # the arrow leads to and facing it, the E cap stands over it, and E picks
@@ -1391,9 +1395,9 @@ reed-none | --map overworld --town-tier 0 --seen maren_tin --delivered slime_tro
 # the day's first reed (on day 3 by the gate's road, out of sight of every
 # camp since PIX-690: no foe in sight of the hero picking it) and a herb
 # picked with E, the potion brewed and handed in.
-reed-cap | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 31,46 --keys w --lang en | cell=\(31, 46\) prompt=shown gather=The inn and the homes, on the projects board: 150g and Marsh Reed.- The Sunken Marsh \(0/3\) @patch | gathering quest hud field
-reed-e | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 31,46 --keys w,e --lang en | cell=\(31, 46\) prompt= floats=Marsh Reed patches=23,58;30,53;45,26;[0-9,;]+ gather=The inn and the homes, on the projects board: 150g and Marsh Reed.- The Sunken Marsh \(1/3\) @patch( arrowed)? | gathering quest hud field
-newcomer | --map town --town-tier 0 --day 3 newcomer --lang en | map=town newcomer=slimes hp[1-9]\d*/42 reed 33,45 lv[1-3] hp[1-9]\d*/\d+ foes lv0 herb slime_trouble herbs_for_vex | gathering quest story combat field town
+reed-cap | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 33,46 --keys w --lang en | cell=\(33, 46\) prompt=shown gather=Rebuild Sela's inn at the projects board: 150g and Marsh Reed.- The Sunken Marsh \(0/3\) @patch | gathering quest hud field
+reed-e | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 33,46 --keys w,e --lang en | cell=\(33, 46\) prompt= floats=Marsh Reed patches=27,58;30,53;33,38;45,26;[0-9,;]+ gather=Rebuild Sela's inn at the projects board: 150g and Marsh Reed.- The Sunken Marsh \(1/3\) @patch( arrowed)? | gathering quest hud field
+newcomer | --map town --town-tier 0 --day 3 newcomer --lang en | map=town newcomer=slimes hp[1-9]\d*/42 reed 32,43 lv[1-3] hp[1-9]\d*/\d+ foes lv0 herb slime_trouble herbs_for_vex | gathering quest story combat field town
 # The treasure on the ground is picked as the hero steps on it (PIX-380).
 herb-patch | --map overworld --at 56,59 --walk u --wait 0.5 | cell=\(56, 58\) floats=.+ x3 logged=0 | gathering field
 road-glint | --map overworld --at 40,59 --walk u --wait 0.5 | cell=\(40, 58\) gold=75 floats=\+45 [a-z]+ | gathering field
@@ -1893,7 +1897,7 @@ fit-workbench-recipe-en | --map town_house home --mode workbench --keys s,s,s,s,
 # Hoard » stands clear of the way out's plate; on the screen the quest arrow stands over the
 # reed patch to gather till the hero is beside it; facing the trophy shelf, the E cap.
 hoard-card-plate | --map vault_deep_40_1 --day 40 --hunted hollow_king --walk l --wait 0.6 --zoom play --lang en | map=vault_5 card=The Old Kings' Hoard hudclash=none | dungeon travel
-reed-arrow | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 31,48 --wait 0.5 --zoom play --lang en | gather=.*@patch arrowed | gathering quest hud field
+reed-arrow | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 33,48 --wait 0.5 --zoom play --lang en | gather=.*@patch arrowed | gathering quest hud field
 trophy-cap | --map town_house --house-tier 2 --at 11,3 --keys w | cell=\(11, 3\) prompt=shown | rooms
 # Fenwick paces round a hero standing on his home cell: the pace he skips makes his next a
 # diagonal round their feet, and he waits rather than shove them a cell up (PIX-689 review).
@@ -1920,6 +1924,6 @@ door-cap-night | --map town --prologue 3 --at 15,26 --keys w --lang en | cell=\(
 signpost-cap | --map overworld --routes saltmere:3 --folk-at reach_odile@47,35 --at 46,35 --keys w --wait 0.3 --zoom play --lang en | cell=\(46, 35\) prompt=shown hudclash=none | travel field hud
 lantern-cap | --map town --bells 1 --at 39,20 --keys s --wait 0.3 --zoom play --lang en | cell=\(39, 20\) prompt=shown hudclash=none | story town night hud
 # The reed errand clear of the wolves (PIX-690): on a new hero's first day the marsh grows
-# its three reeds out of sight of every camp, in its east by the gate's road (day 1's
+# its four reeds out of sight of every camp, in its east by the gate's road (day 1's
 # second grew at 15,58, six cells from the wolves' camp), and the line leads to one.
-reed-day-one | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 1 --lang en | day=1 patches=29,58;30,53;31,35;45,22;81,50;87,17;88,46;92,57 gather=.*@patch | gathering quest hud field
+reed-day-one | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 1 --lang en | day=1 patches=23,58;30,53;31,35;31,45;45,22;81,50;87,17;88,46;92,57 gather=.*@patch | gathering quest hud field

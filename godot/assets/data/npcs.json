@@ -1328,7 +1328,11 @@
         "x": 50,
         "y": 11,
         "line": "Old Wenna has come to live at Sela's inn. Maren, in the doorway: \"Wenna.\"",
-        "detail": "\"You owe me fifty years of letters. Start with a bowl of stew.\""
+        "detail": "\"You owe me fifty years of letters. Start with a bowl of stew.\"",
+        "folk": [
+          {"id": "elder", "sprite": "maren", "x": 50, "y": 11, "face": "right"},
+          {"id": "saltmere_wenna", "sprite": "wenna", "x": 52, "y": 11, "face": "left"}
+        ]
       }
     },
     {
