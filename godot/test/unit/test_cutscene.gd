@@ -46,7 +46,9 @@ func test_every_step_is_a_kind_the_player_knows_with_what_it_needs() -> void:
 			for field: String in [] if dressed else needs.get(step["kind"], []):
 				assert_true(step.has(field), "%s: a %s step needs %s" % [scene_id, step["kind"], field])
 			if step["kind"] == "actor":
-				var sheet: String = PunyArt.villager(step["villager"])["sheet"] if dressed else step["sheet"]
+				# Brother Teo's is drawn from two sheets: his habit's.
+				var look: Dictionary = PunyArt.villager(step["villager"]) if dressed else step
+				var sheet: String = look.get("body", look["sheet"])
 				assert_true(ResourceLoader.exists(PunyArt.path(sheet)), "%s is one of Shade's sheets" % sheet)
 				assert_true(step.has("at") or step.has("cell") or step.has("path") or (step.has("from") and step.has("to")), "an actor stands, crosses or walks a path")
 				# On the world's stage an actor stands on a cell of it, or walks its cells.

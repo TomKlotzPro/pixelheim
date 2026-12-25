@@ -22,11 +22,14 @@ enum {
 	HOMEWARD,
 	## Running from the hero (PIX-251; a goblin with their gold, PIX-489).
 	FLEE,
+	## Called by a watch bell (WatchBells): on its way to it, or standing to
+	## attention, facing it.
+	ATTENTION,
 }
 
 ## Each state's name, as the harness's report and tools/play.py's
 ## `foes[].mode` say it (PIX-485): never change one.
-const NAMES: Array[String] = ["idle", "alert", "chase", "cast", "pile", "homeward", "flee"]
+const NAMES: Array[String] = ["idle", "alert", "chase", "cast", "pile", "homeward", "flee", "attention"]
 
 ## From each state, the states that may follow it and what brings each on.
 const NEXT := {
@@ -35,12 +38,14 @@ const NEXT := {
 		FLEE,  # seen, and far too strong
 		CHASE,  # struck
 		PILE,  # felled where it stood
+		ATTENTION,  # a watch bell rung
 	],
 	ALERT: [
 		ALERT,  # seen again: the wind-up starts over
 		CHASE,  # the wind-up done, or struck
 		PILE,
 		IDLE,  # it stands down
+		ATTENTION,
 	],
 	CHASE: [
 		CAST,  # a move told, a trick begun
@@ -48,6 +53,7 @@ const NEXT := {
 		HOMEWARD,  # the chase given up
 		PILE,
 		IDLE,  # it stands down
+		ATTENTION,
 	],
 	CAST: [
 		CHASE,  # the move done, or a stun broke it
@@ -62,11 +68,19 @@ const NEXT := {
 		ALERT,  # called to a fight on its way
 		CHASE,  # struck
 		PILE,
+		ATTENTION,
 	],
 	FLEE: [
 		ALERT,  # cornered, it turns
 		CHASE,  # struck, or a goblin turning back
 		HOMEWARD,  # far enough: it calms down
+		PILE,
+		IDLE,  # it stands down
+		ATTENTION,
+	],
+	ATTENTION: [
+		CHASE,  # struck, or back to the fight it stood in
+		HOMEWARD,  # dismissed: back to its post
 		PILE,
 		IDLE,  # it stands down
 	],

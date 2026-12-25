@@ -31,7 +31,7 @@
       "blurb": "A fountain sings in the plaza. Builders raise new roofs. Word spreads.",
       "perks": [
         "a fountain plaza and new houses",
-        "the inn honors its patron: rest costs half"
+        "the inn honours its patron: rest costs half"
       ]
     },
     {
@@ -986,7 +986,7 @@
   "houseTiers": [
     {
       "tier": 1,
-      "name": "Cozy Hut",
+      "name": "Cosy Hut",
       "cost": 0
     },
     {

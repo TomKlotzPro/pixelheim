@@ -469,6 +469,30 @@ def head_brakeman(img, tones):
     part(img, disc(0, -15, 1.6), BRASS, 1)
 
 
+def head_nightcap(img, tones):
+    """Rolf's nightcap, its tip fallen on one side with a bobble on it."""
+    face(img, brows=False)
+    sideburns(img)
+    cap = blob([(-24, -8), (-24, -20), (-16, -31), (-2, -37), (13, -36), (25, -28), (32, -15), (34, 0), (31, 9), (27, 9), (26, -1), (22, -10), (0, -5)])
+    part(img, cap, tones, 5, True)
+    inside = shrink(cap)
+    wool = ramp("f4e9ff c9aee6 9c7cc4 6f5398")
+    # Knitted in rings, which turn with the tip.
+    for a in ([(-23, -18), (-8, -23), (8, -22), (20, -14)], [(-14, -31), (0, -29), (14, -25), (25, -14)], [(4, -37), (17, -29), (28, -14)], [(17, -34), (27, -22), (32, -12)], [(25, -3), (34, -6)], [(26, 4), (34, 2)]):
+        put(img, AND(line(a, 2), inside), wool[1])
+        put(img, AND(shift(line(a), 0, 2), inside), tones[3])
+    hatch(img, AND(SUB(cap, shift(cap, -6, -2)), shrink(cap, 2)), tones[3])
+    # Where the wool folds over.
+    draw(img, [(21, -11), (25, -17), (24, -23)], tones[3])
+    cuff = blob([(-27, -6), (-25, -13), (-12, -16), (0, -17), (12, -16), (25, -13), (27, -6), (13, -3), (0, -2), (-13, -3)])
+    part(img, cuff, wool, 3, True)
+    for x in range(-22, 25, 4):
+        put(img, AND(line([(x, -15), (x * 1.04, -4)]), shrink(cuff)), wool[2])
+    part(img, disc(29, 13, 7), ramp("ffffff f2ead8 cbbfa6 94866e"), 3, True)
+    for x, y in ((26, 11), (30, 9), (32, 14), (28, 16)):
+        dot(img, x, y, ramp("cbbfa6")[0])
+
+
 def head_wizard(img, tones, band):
     """A wizard's hat, its tip bent by the cold, an icicle on it."""
     face(img)
@@ -1219,6 +1243,7 @@ HEADS = {
     "Guard-Warden": (head_guard, ramp("dbe6f2 95a8c0 667a96 445470"), ramp("7fd0d4 3a929c 22656f 12424b"), ramp("c9fff6 4fc4c4 2a868e 175660")),
     "Mage-Frost": (head_wizard, ramp("ffffff d5e8f7 a3c2de 7496ba"), ramp("8fb8e6 5a87c4 3d629c 27436f")),
     "Archer-Brakeman": (head_brakeman, ramp("f8786a d63a30 9c1f22 681216")),
+    "Archer-Purple": (head_nightcap, ramp("b26fd0 7d3ba0 56256f 35144a")),
 }
 TEAL, CRIMSON, VIOLET = ramp("74c6ce 2c8590 1b5b66 113c45"), ramp("e0566a ae2438 781626 4c0d18"), ramp("a98af0 6a45c0 472c88 2c1a58")
 BODIES = {

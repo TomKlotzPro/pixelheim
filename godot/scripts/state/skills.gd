@@ -253,7 +253,7 @@ static func change(hero: HeroState, pack: InventoryState, entry: Dictionary) -> 
 		row.call(Text.t("Costs"), "%d %s" % [was.get("hpCost", 0), Text.t("HP")], "%d %s" % [now.get("hpCost", 0), Text.t("HP")])
 	var had := HeroRules.passives(before, pack)
 	var has := HeroRules.passives(after, pack)
-	row.call(Text.t("Armor"), str(HeroRules.total_defense(before, pack)), str(HeroRules.total_defense(after, pack)))
+	row.call(Text.t("Armour"), str(HeroRules.total_defense(before, pack)), str(HeroRules.total_defense(after, pack)))
 	row.call(Text.t("Max %s") % Text.t("HP"), str(int(before.stats["maxHp"])), str(int(after.stats["maxHp"])))
 	row.call(Text.t("Max %s") % resource_label(hero.role_id), str(int(before.stats["maxMp"])), str(int(after.stats["maxMp"])))
 	for passive: String in SHARES:
@@ -466,7 +466,7 @@ static func measures(stat: String, hero: HeroState, pack: InventoryState) -> Arr
 			# Under armour's name, as the doll shows it (PIX-629: « DEF 11 »
 			# beside the stat's own « DEF 5 » read as one number).
 			var defense := HeroRules.total_defense(hero, pack)
-			out.append({"says": Text.t("Armor %d") % defense, "name": Text.t("Armor"), "value": str(defense)})
+			out.append({"says": Text.t("Armour %d") % defense, "name": Text.t("Armour"), "value": str(defense)})
 			var aside := roundi(Bestiary.turned_aside(Bestiary.matched_attack(hero.level), defense) * 100)
 			out.append({"says": Text.t("turns aside %d%% of a level-%d hit") % [aside, hero.level], "name": Text.t("Of a level-%d hit") % hero.level, "value": Text.percent(aside)})
 		"endurance":

@@ -7,7 +7,7 @@ class_name ItemIcons
 ## - "drawn@lantern": the Tin Lantern, drawn in code in his palette
 ##   (LampArt.ICON, PIX-535: no icon of his reads as the lantern in hand);
 ##   "drawn@letter", a sealed letter (HamletArt's sealed_letter, PIX-639:
-##   his papers read as a sack);
+##   his papers read as a sack); "drawn@nightcap", Rolf's;
 ## - anything else: a file of his paid icon packs, which scripts/
 ##   fetch-private-art.sh copies from the private pixelheim-assets repo into
 ##   assets/puny/shade/ (git-ignored), "@c,r" picking a cell of a sheet.
@@ -65,6 +65,11 @@ static func ailment(kind: String) -> Texture2D:
 ## null (none mapped).
 static func screen(screen_id: String) -> Texture2D:
 	return _texture(_data().get("screens", {}).get(screen_id, ""))
+
+
+## One of the Hollow King's things (features/kings_count), or null.
+static func hoard(thing: String) -> Texture2D:
+	return _texture(_data()["hoard"].get(thing, ""))
 
 
 ## A stat's icon on hero creation (PIX-391: maxHp, mana, energy, strength,
@@ -144,8 +149,8 @@ static func _texture(src: String) -> Texture2D:
 	if src == "drawn@lantern":
 		_cache[src] = LampArt.icon()
 		return _cache[src]
-	if src == "drawn@letter":
-		_cache[src] = HamletArt.texture("sealed_letter")
+	if src == "drawn@letter" or src == "drawn@nightcap":
+		_cache[src] = HamletArt.texture("sealed_letter" if src == "drawn@letter" else "nightcap")
 		return _cache[src]
 	var where := resolve(src)
 	var art: Texture2D = load(where["path"])

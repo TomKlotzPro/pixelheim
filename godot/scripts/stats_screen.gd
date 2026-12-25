@@ -98,12 +98,13 @@ func _portrait() -> void:
 	_word(hero.hero_name, marks["ribbon"], "center", UiStyle.INK, UiStyle.BIG, true).name = "name"
 	var path := HeroRules.walked(hero)
 	var identity: String = HeroRules.path_node(path[-1])["name"] if not path.is_empty() else Catalog.role(hero.role_id)["name"]
-	_word("%s, %s" % [identity, Text.t("Lv %d %s") % [hero.level, Ranks.title(hero.role_id, hero.level)]], marks["rank"], "center")
+	_word(Ranks.title(hero.role_id, hero.level), marks["rank"], "center", UiStyle.INK, UiStyle.TEXT, true)
+	_word(Text.t("%s, level %d") % [identity, hero.level], marks["class"], "center", UiStyle.FADED, READ)
 	# The margins' numbers, a pen's line from each to what it speaks of.
 	var leads: Dictionary = HeroDoll.doc()["leads"]
 	var worn := HeroDoll.shapes(pack.worn_items())
 	var ends := {"attack": leads["attack"][worn["weapon"]], "armor": leads["armour"][worn["shield"]], "load": leads["load"]}
-	var captions := {"attack": Text.t("attack").capitalize(), "armor": Text.t("Armor"), "load": Text.t("Load")}
+	var captions := {"attack": Text.t("attack").capitalize(), "armor": Text.t("Armour"), "load": Text.t("Load")}
 	for figure: String in captions:
 		var mark: Dictionary = marks[figure]
 		_word(captions[figure], mark["words"], mark["align"], UiStyle.FADED)
@@ -395,7 +396,7 @@ func _refresh() -> void:
 
 
 ## Between a seat and its name, in the canvas's pixels.
-const GAP := 5.0
+const GAP := 7.0
 
 
 ## The five stats' names and numbers, the gear's share in green after each
@@ -560,7 +561,7 @@ const PICTURE := [388, 190]
 ## The stats' names in full.
 const NAMES := {
 	"strength": "Strength", "intelligence": "Intelligence", "dexterity": "Dexterity",
-	"defense": "Defense", "endurance": "Endurance",
+	"defense": "Defence", "endurance": "Endurance",
 }
 
 

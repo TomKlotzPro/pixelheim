@@ -260,6 +260,8 @@ func test_a_hero_who_ran_ahead_sees_only_the_chapter_they_are_in() -> void:
 		state.progression.hunted.append(named)
 	assert_eq(MainQuest.card_due(state.progression, state.settlement), 5, "the Frostgate's, not the three before it")
 	state.mark_seen(Story.ending_scene(Homecoming.HOME))
+	assert_eq(MainQuest.card_due(state.progression, state.settlement), 9, "the first lamp's, after the credits")
+	state.mark_seen(FirstLamp.SCENE)
 	assert_eq(MainQuest.card_due(state.progression, state.settlement), 0, "a story told has no card left")
 
 

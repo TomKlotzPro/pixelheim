@@ -1903,12 +1903,12 @@ def stats_marks() -> dict:
         labels[stat] = {"box": [220, y - 8, x - 13 - 220, 16] if left else [x + 13, y - 8, 412 - x - 13, 16], "align": "right" if left else "left"}
     labels["strength"]["box"] = [seats_["strength"][0] + 18, 10, 46, 16]
     return {
-        "title": [19, 11, 70, 14], "hero": list(HERO), "ribbon": [HERO[0] - 56, 157, 112, 13], "rank": [HERO[0] - 84, 176, 168, 8],
+        "title": [19, 11, 70, 14], "hero": list(HERO), "ribbon": [HERO[0] - 56, 157, 112, 13], "rank": [HERO[0] - 84, 174, 168, 8], "class": [HERO[0] - 84, 181, 168, 7],
         "attack": {"words": [20, 34, 44, 7], "number": [20, 41, 24, 11], "align": "left"},
         "armor": {"words": [160, 66, 44, 7], "number": [180, 73, 24, 11], "align": "right"},
         "load": {"words": [20, 114, 44, 7], "number": [20, 121, 28, 10], "align": "left"},
-        "health": {"icon": [27, 196], "words": [38, 188, 34, 7], "number": [72, 188, 32, 7], "bar": [38, 198]},
-        "energy": {"icon": [120, 196], "words": [131, 188, 34, 7], "number": [165, 188, 32, 7], "bar": [131, 198]},
+        "health": {"icon": [27, 199], "words": [38, 191, 34, 7], "number": [72, 191, 32, 7], "bar": [38, 200]},
+        "energy": {"icon": [120, 199], "words": [131, 191, 34, 7], "number": [165, 191, 32, 7], "bar": [131, 200]},
         "points": {"words": [224, 12, 74, 8], "acorns": [229, 28], "step": [10, 0], "most": 5},
         "dial": list(DIAL), "seats": seats_, "labels": labels, "icon": [-8, -8],
         "weapon": {stat: list(at) for stat, at in TAGS.items()},

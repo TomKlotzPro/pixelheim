@@ -193,6 +193,8 @@ const HEADS := {
 	"warden_helm": "characters/Guard-Warden.png",
 	"frost_hood": "characters/Mage-Frost.png",
 	"brakemans_cap": "characters/Archer-Brakeman.png",
+	# The cellars' own piece, a hood of Shade's no gear wore.
+	"rolfs_nightcap": "characters/Archer-Purple.png",
 }
 const BODIES := {
 	"leather_armor": "characters/Archer-Leather.png",
