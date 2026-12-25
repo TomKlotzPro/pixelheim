@@ -24405,10 +24405,6 @@ msgid "House: %s or bigger"
 msgstr "Maison : %s ou plus grande"
 
 #: scripts/shop_screen.gd
-msgid "In stock"
-msgstr "En rayon"
-
-#: scripts/shop_screen.gd
 msgid "In the house: %s"
 msgstr "Dans la maison : %s"
 
@@ -24431,10 +24427,6 @@ msgstr "Camelote : rien ne s'en sert."
 #: scripts/shop_screen.gd
 msgid "Junk: worse than what you wear."
 msgstr "Camelote : moins bien que ce que vous portez."
-
-#: scripts/shop_screen.gd
-msgid "Keep"
-msgstr "Garder"
 
 #: scripts/shop_screen.gd
 msgid "Made %s. %s"
@@ -24485,10 +24477,6 @@ msgid "Pixelheim's own"
 msgstr "Fait à Pixelheim"
 
 #: scripts/shop_screen.gd
-msgid "Price"
-msgstr "Prix"
-
-#: scripts/shop_screen.gd
 msgid "Quench"
 msgstr "Tremper"
 
@@ -24519,10 +24507,6 @@ msgstr "Vendre"
 #: scripts/shop_screen.gd
 msgid "Sell %d"
 msgstr "Vendre %d"
-
-#: scripts/shop_screen.gd
-msgid "Sell all %d"
-msgstr "Tout vendre (%d)"
 
 #: scripts/shop_screen.gd
 msgid "Sell all junk"
@@ -24635,6 +24619,10 @@ msgstr "vendre"
 #: scripts/shop_screen.gd
 msgid "sell a stack"
 msgstr "vendre le lot"
+
+#: scripts/shop_screen.gd
+msgid "sell all %d"
+msgstr "vendre les %d"
 
 #: scripts/shop_screen.gd
 msgid "sold"

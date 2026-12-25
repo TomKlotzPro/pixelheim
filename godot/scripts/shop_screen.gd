@@ -1115,15 +1115,15 @@ func _foot(row: Dictionary) -> void:
 		return
 	var on := sheet("card")
 	var m: Dictionary = marks["card"]["sell"]
+	var apart := float(m["apart"])
 	var after: Dictionary = m["after"]
 	var said := word(on, after, Text.t("Gold after"), UiStyle.FADED)
-	word(on, after, Text.thousands(GameState.pack.gold + int(row["cost"]) * maxi(1, amount)), UiStyle.INK, true, Vector2(span(said).y + float(m["apart"]) - float(after["box"][0]), 0))
+	word(on, _from(after, span(said).y + apart), Text.thousands(GameState.pack.gold + int(row["cost"]) * maxi(1, amount)), UiStyle.INK, true)
 	var picker: Dictionary = m["picker"]
 	var x := float(picker["box"][0])
-	var apart := float(m["apart"])
 	if amount > 0:
 		x = _key(on, "Left", "fewer", x) + apart
-		x = span(word(on, picker, "%d / %d" % [amount, _stack_count()], UiStyle.INK, true, Vector2(x - float(picker["box"][0]), 0))).y + apart
+		x = span(word(on, _from(picker, x), "%d / %d" % [amount, _stack_count()], UiStyle.INK, true)).y + apart
 		x = _key(on, "Right", "more_of_it", x) + apart
 	var all := Text.t("all") if amount > 0 else Text.t("sell all %d") % _stack_count()
 	var ends := span(on.get_node("verb") as Label).x + float(marks["card"]["key"][0])
@@ -1135,6 +1135,14 @@ func _foot(row: Dictionary) -> void:
 		x = span(word(on, {"box": [0, mark["box"][1], 60, mark["box"][3]], "size": px, "align": "left"}, all, UiStyle.FADED, false, Vector2(x, 0))).y
 		var place := book.get_node("all_of_it") as Control
 		place.size.x = (x - at + 3.0) * Book.PX
+
+
+## `mark` begun at `x` instead, a sum's width across.
+static func _from(mark: Dictionary, x: float) -> Dictionary:
+	var out := mark.duplicate(true)
+	out["box"][0] = x
+	out["box"][2] = 50
+	return out
 
 
 ## A key's cap on the card's foot from `x`, and its place `called` for a

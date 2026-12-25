@@ -24405,10 +24405,6 @@ msgid "House: %s or bigger"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "In stock"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "In the house: %s"
 msgstr ""
 
@@ -24430,10 +24426,6 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "Junk: worse than what you wear."
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Keep"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24485,10 +24477,6 @@ msgid "Pixelheim's own"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "Price"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Quench"
 msgstr ""
 
@@ -24518,10 +24506,6 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "Sell %d"
-msgstr ""
-
-#: scripts/shop_screen.gd
-msgid "Sell all %d"
 msgstr ""
 
 #: scripts/shop_screen.gd
@@ -24634,6 +24618,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "sell a stack"
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "sell all %d"
 msgstr ""
 
 #: scripts/shop_screen.gd
