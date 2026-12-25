@@ -195,10 +195,10 @@ static func soft() -> Texture2D:
 ## it, in pixels: lower lights graze, and shape it further from them.
 const RELIEF := 1.0
 const RELIEF_HEIGHT := 40.0
-## A round light's reach rides in its height, this many pixels of it to one
-## of height (nothing the relief can show): the open land's shader draws its
-## rings by it (region_tint.gdshader, whose LIGHT_HEIGHT and LIGHT_PACK these
-## are).
+## A light's reach rides in its height, this many pixels of it to one of
+## height (nothing the relief can show), a window's spill under it, not over:
+## the open land's shader draws its pool by it (region_tint.gdshader, whose
+## LIGHT_HEIGHT and LIGHT_PACK these are).
 const REACH_PACK := 1024.0
 ## How strongly the lights rim what stands on its side facing them in the
 ## dark (PIX-531, the shaders' `light_rim`), and how dark it must be before
@@ -237,7 +237,8 @@ static func make(at: Vector2, radius: float, color: Color, energy: float, flicke
 ## Has `light` reach `radius` pixels, standing over the art for the relief.
 static func reach(light: PointLight2D, radius: float) -> void:
 	light.texture_scale = radius * 2.0 / TEXTURE_PX
-	light.height = RELIEF_HEIGHT + (radius / REACH_PACK if light.texture == soft() else 0.0)
+	var pool := radius if light.texture == soft() else (-radius if light.texture == spill() else 0.0)
+	light.height = RELIEF_HEIGHT + pool / REACH_PACK
 
 
 ## A burning house's light (PIX-327): a pool of fire light that flickers as

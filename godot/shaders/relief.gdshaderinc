@@ -52,6 +52,9 @@
 
 // 0 with Light relief off, Lights.RELIEF on (LightRig).
 global uniform float relief;
+// The night's tone over the world, and how far it is night under the open sky
+// (w: 0 in a room or underground; LightRig).
+global uniform vec4 world_tone;
 // Each Medieval Age tile's joint step, a texel a tile (Relief.joints()): set
 // on the materials that carve its sheet, read only on that sheet.
 uniform sampler2D relief_joints : filter_nearest;
@@ -329,6 +332,55 @@ vec3 rim_moon(vec4 open, vec3 c) {
 #define RIM_SKY rim_sky = rim_moon(rim_open, COLOR.rgb); COLOR.rgb += rim_sky
 #endif
 
+// A lamp's energy (Lights.LAMP_ENERGY) to how far it brings the day back.
+const float LAMP_STRENGTH = 2.4;
+// How near the day a lamp comes (brighter, the ground under it bloomed), and
+// how much redder a flame's light is where it is almost spent.
+const float LAMP_DAY = 0.9;
+const vec3 LAMP_EMBER = vec3(1.25, 0.92, 0.75);
+#ifdef LIGHT_POOL
+// A lamp's pool on the ground, seen from above and aslant: an oval round its
+// foot, POOL_FLAT wider than tall, whole at its heart and then sinking in
+// three tones (POOL_TONES, each ending at its share of the reach,
+// POOL_ENDS). Its edges waver slowly, POOL_WAVER of the reach over
+// POOL_WAVES art pixels, and break in tufts, POOL_FRAY over POOL_TUFTS.
+const float POOL_FLAT = 1.3;
+const vec4 POOL_ENDS = vec4(0.4, 0.62, 0.82, 1.0);
+const vec4 POOL_TONES = vec4(1.0, 0.6, 0.3, 0.1);
+const float POOL_WAVER = 0.14;
+const float POOL_WAVES = 15.0;
+const float POOL_FRAY = 0.12;
+const float POOL_TUFTS = 2.3;
+// A lit window's light thrown on the ground before it: the glass's half
+// width in art pixels, how much wider by its end (a share of its length),
+// where its tones end, and its panes' bars.
+const float SPILL_GLASS = 6.5;
+const float SPILL_OPENS = 0.24;
+const vec3 SPILL_ENDS = vec3(0.26, 0.52, 0.8);
+const vec3 SPILL_TONES = vec3(0.8, 0.45, 0.16);
+
+// How much of a light lies on the ground at the art pixel `px` (plane
+// pixels), `off` from it in art pixels: a lamp's pool, or (`reach` under 0)
+// a window's.
+float light_pool(vec2 off, float reach, vec2 px) {
+	float far = reach > 0.0 ? length(off * vec2(1.0, POOL_FLAT)) / reach : off.y / -reach;
+	if (far > 1.1 || (reach < 0.0 && (far < 0.0 || abs(off.x) > SPILL_GLASS + 3.0 - far * reach * SPILL_OPENS))) {
+		return 0.0;
+	}
+	float tuft = value_noise(px / POOL_TUFTS) - 0.5;
+	if (reach < 0.0) {
+		float inside = SPILL_GLASS - far * reach * SPILL_OPENS - abs(off.x) + tuft * 3.0;
+		far += tuft * POOL_FRAY + (inside < 2.0 ? 0.26 : 0.0);
+		if (inside < 0.0 || far > SPILL_ENDS.z) {
+			return 0.0;
+		}
+		return far < SPILL_ENDS.x ? SPILL_TONES.x : (far < SPILL_ENDS.y ? SPILL_TONES.y : SPILL_TONES.z);
+	}
+	far += (value_noise(px / POOL_WAVES + vec2(0.25, -0.15) * world_time) - 0.5) * POOL_WAVER + tuft * POOL_FRAY;
+	return far < POOL_ENDS.x ? POOL_TONES.x : (far < POOL_ENDS.y ? POOL_TONES.y : (far < POOL_ENDS.z ? POOL_TONES.z : (far < POOL_ENDS.w ? POOL_TONES.w : 0.0)));
+}
+#endif
+
 // Off, or the lightning's flat sky: the light as Godot gives it with no
 // normal map (a directional light's alpha is its energy again, as in
 // puddles.gdshader). On, a lamp lights each pixel by its slope towards the
@@ -352,33 +404,30 @@ void light() {
 	vec3 art = COLOR.rgb;
 #endif
 	vec3 lamp = LIGHT_COLOR.rgb;
-	float falls = LIGHT_COLOR.a;
-#ifdef LIGHT_RINGS
-	// The open land's (region_tint.gdshader): lit in its own colours, the
-	// moon's blue driven off it (`moonlight`); and a round light's pool falls
-	// off ring by ring in whole tones, their edges uneven (light_fray), as
-	// Lights.glow_texture draws a glow, never a smooth ball of light over the
-	// art, a flame's hottest at its heart and redder at its edge. How far off
-	// the light an art pixel lies is worked out from its middle and the
-	// light's reach (Lights.reach, in its height), so a ring ends on whole
-	// art pixels. A window's spill or a sunbeam keeps its own fall: ringed,
-	// a row of windows lay scalloped on the grass.
-	art -= moonlight;
-	float reach = LIGHT_IS_DIRECTIONAL ? 0.0 : (LIGHT_POSITION.z / view_of.x - LIGHT_HEIGHT) * LIGHT_PACK * view_of.x;
-	if (reach > 0.5) {
-		float heat = 1.0 - distance(LIGHT_VERTEX.xy, LIGHT_POSITION.xy) / reach;
-		heat = heat > 0.0 ? clamp(ceil((heat + light_fray) * LIGHT_RINGS) / LIGHT_RINGS, 0.0, 1.0) : 0.0;
-		falls = heat * heat;
-		vec3 shown = to_display(lamp);
-		if (shown.r > shown.b * 1.25) {
-			lamp *= to_canvas(mix(LIGHT_EDGE, LIGHT_HEART, heat));
+	LIGHT = vec4(lamp * art * LIGHT_ENERGY * shade, LIGHT_IS_DIRECTIONAL ? 1.0 : LIGHT_COLOR.a);
+	// Under the night's sky a light gives things back their own colours, as
+	// warm as its flame, out of the night's blue: added onto the blue, a lamp
+	// turned green to olive and never lit a wall or a face beside it.
+	if (!LIGHT_IS_DIRECTIONAL) {
+		vec3 glass = to_display(lamp);
+		vec3 flame = LAMP_DAY * sqrt(glass / max(max(glass.r, glass.g), max(glass.b, 0.01)));
+		float burn = min(LIGHT_ENERGY * LAMP_STRENGTH, 1.0);
+#ifdef LIGHT_POOL
+		// The open land's (region_tint.gdshader): it lies in a pool.
+		float reach = (LIGHT_POSITION.z / view_of.x - LIGHT_HEIGHT) * LIGHT_PACK;
+		if (abs(reach) > 0.5) {
+			float share = light_pool((LIGHT_VERTEX.xy - LIGHT_POSITION.xy) / view_of.xy, reach, floor(world_pos)) * burn;
+			vec3 ember = glass.r > glass.b * 1.25 ? mix(LAMP_EMBER, vec3(1.0), share) : vec3(1.0);
+			vec3 shown = mix(night_land, own_land * flame * ember * min(shade, 1.3), share);
+			LIGHT = share > 0.0 ? vec4((to_canvas(shown) - to_canvas(night_land)) / share, share) : vec4(0.0);
 		}
+#else
+		if (world_tone.w > 0.0) {
+			LIGHT.rgb = mix(LIGHT.rgb, (art * to_canvas(flame) * shade - COLOR.rgb * to_canvas(world_tone.rgb)) * burn, world_tone.w);
+			LIGHT.a *= 2.0 - LIGHT.a;
+		}
+#endif
 	}
-#endif
-	LIGHT = vec4(lamp * art * LIGHT_ENERGY * shade, LIGHT_IS_DIRECTIONAL ? 1.0 : falls);
-#ifdef LIGHT_RINGS
-	LIGHT.rgb -= moonlight * to_canvas(world_tone.rgb) * min(LIGHT_ENERGY * 2.0, 1.0);
-#endif
 #ifdef RELIEF_RIM
 	vec4 edge = step(vec4(0.75), rim_open);
 	// The rim (PIX-531): an open side facing this light takes its colour,

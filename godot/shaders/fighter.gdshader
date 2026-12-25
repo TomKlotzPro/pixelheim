@@ -55,7 +55,6 @@ uniform vec3 wade_lip : source_color = vec3(0.66, 0.7, 0.5);
 // unshaded. A foe's sprite is centred and never flipped (its sheets are
 // mirrored instead), so a corner grows away from the middle.
 uniform vec4 outline : source_color = vec4(0.0);
-global uniform vec4 world_tone;
 // How much lighter a figure stands than the land at night, under the open
 // sky (`world_tone`'s w, LightRig), its own colours warmer than the blue
 // ground: the hero and a wolf melted into it. White fur takes this much less

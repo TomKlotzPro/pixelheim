@@ -47,27 +47,22 @@ shader_type canvas_item;
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
 #include "res://shaders/see_through.gdshaderinc"
-// A lamp's or a fire's light over the open land (relief.gdshaderinc's
-// light()): so many rings of it, from the flame's own colour at its heart to
-// a dull red at its edge; Lights.RELIEF_HEIGHT and REACH_PACK, which its
-// reach is read by; how far the rings' edges waver, licking as the flame
-// does (a share of the reach, its waves in art pixels), and what the moon's
-// blue adds to the land's own colours, which a lamp takes off again.
-#define LIGHT_RINGS 6.0
+// A lamp's, a fire's or a window's light over the open land (relief
+// .gdshaderinc's light()): the land's own colours come back in it, as warm as
+// the flame, and sink into the night in a few broad tones (LIGHT_POOL).
+// LIGHT_HEIGHT and LIGHT_PACK are Lights.RELIEF_HEIGHT and REACH_PACK, which
+// its reach is read by.
+#define LIGHT_POOL
 const float LIGHT_HEIGHT = 40.0;
 const float LIGHT_PACK = 1024.0;
-const vec3 LIGHT_HEART = vec3(1.3, 1.12, 0.85);
-const vec3 LIGHT_EDGE = vec3(1.2, 0.72, 0.45);
-const float LIGHT_FRAY = 0.07;
-const float LIGHT_WAVES = 9.0;
-varying float light_fray;
-varying vec3 moonlight;
+// The land as it lies by itself and as the night shows it, in the screen's
+// colours, for the light to bring the one back out of the other.
+varying vec3 own_land;
+varying vec3 night_land;
 // The view's place and scale, for the light at an art pixel's middle: the
 // same number over the whole of it (worked out from the pixel's own place,
 // a tone's edge came out combed).
 varying flat vec4 view_of;
-global uniform vec4 world_tone;
-#include "res://shaders/relief.gdshaderinc"
 
 uniform sampler2D tint_map : filter_linear, repeat_disable;
 uniform vec2 map_pixels;
@@ -228,6 +223,7 @@ const float EDGE_SEAM = 1.5;
 // hash and value_noise (the slow bends of a region's edge), and where an
 // inland water's bank lies, as the reflections read it too.
 #include "res://shaders/water_bank.gdshaderinc"
+#include "res://shaders/relief.gdshaderinc"
 
 // Shade's water, river and sea: blue-green with little red.
 bool is_water(vec3 c) {
@@ -645,14 +641,12 @@ void fragment() {
 	}
 	// Lit an art pixel at a time, by the light at its middle.
 	LIGHT_VERTEX.xy = (floor(world_pos) + 0.5 - plane_origin) * view_of.xy + view_of.zw;
-	light_fray = world_tone.g < 0.9 ? (value_noise(floor(world_pos) / LIGHT_WAVES + vec2(0.45, -0.3) * world_time) - 0.5) * LIGHT_FRAY : 0.0;
-	moonlight = vec3(0.0);
+	own_land = base.rgb;
 	if (world_tone.w > 0.0 && kind != KIND_TONE) {
 		float pale = dot(base.rgb, vec3(0.299, 0.587, 0.114));
 		vec3 moonlit = pale * (1.0 + MOON_DEPTH * (pale - 0.5)) * MOONLIT;
-		moonlight = to_canvas(base.rgb);
 		base.rgb = mix(base.rgb, moonlit, (is_dirt(base.rgb) ? MOONLIT_DIRT : MOONLIT_SHARE) * (kind == KIND_MIRE ? MOONLIT_FEN : 1.0) * world_tone.w);
-		moonlight = to_canvas(base.rgb) - moonlight;
 	}
+	night_land = base.rgb * world_tone.rgb;
 	COLOR = vec4(to_canvas(base.rgb), base.a);
 }
