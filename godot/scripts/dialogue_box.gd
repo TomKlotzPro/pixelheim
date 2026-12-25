@@ -1,10 +1,10 @@
 class_name DialogueBox
 extends Screen
 ## areas: town story
-## A conversation: the speaker in a portrait slot and a gold name tab on the
-## window's edge, one line at a time in the body type, and the keys that
-## move it on (ADVANCE_DIALOGUE). The world holds still while it is open, like
-## the web game's modal dialogue; closing tells GameState so settlers and
+## A conversation: the speaker's face (Faces) in the window's left and a gold
+## name tab on its edge, one line at a time in the body type, and the keys
+## that move it on (ADVANCE_DIALOGUE). The world holds still while it is open,
+## like the web game's modal dialogue; closing tells GameState so settlers and
 ## quests can answer (PIX-124/125 hook dialogue_closed).
 
 ## Where the window stands and its size, against the kit's frame (PIX-388):
@@ -14,6 +14,17 @@ extends Screen
 const AT := Vector2(150, 512)
 const SIZE := Vector2(980, 192)
 const PORTRAIT := 112
+## Between whoever speaks and their words.
+const APART := 18
+## A face's art pixel in canvas pixels, and the face's side: at three times
+## its drawing it reads across the room.
+const FACE_PX := 3
+const FACE := 64 * FACE_PX
+## The foot of the window's parchment, up from the window's own: the line of
+## its frame that a face's cut foot stands behind.
+const FRAME := 11
+## How far down a face starts as the talk opens, before it rises.
+const RISE := 48.0
 
 var npc: Dictionary
 ## A question at the end (PIX-192): the answers' labels, and what picks one.
@@ -41,6 +52,9 @@ var answers: VBoxContainer
 var more: TextureRect
 var panel: PanelContainer
 var tab: PanelContainer
+## The speaker's face, null for a narrator or someone not drawn yet.
+var face: TextureRect
+var _move: Tween
 ## The dock stands under the window and is put aside while a talk is open
 ## (PIX-669: a French rank's long line made it wider than the window, its
 ## ends out either side of the Kings' Deep stair's question): see-through,
@@ -54,16 +68,25 @@ func _open() -> void:
 	layer = 4
 	_put_dock_aside()
 
+	# Beside the words stands the speaker's face, the slot while they have
+	# none, or nothing for a narrator (the victory). The window is as much
+	# wider as the face takes: the words keep their width, so no line takes a
+	# row more for it.
+	var drawn := Faces.of(_speaker()) != null
+	var slot := PORTRAIT + APART if npc.has("sprite") else 0
+	var beside := FACE + APART if drawn else slot
+	var wider := Vector2(beside - slot, 0)
+
 	# The window hangs by its foot in a frame that keeps AT and SIZE: the
 	# screen's entrance moves the frame (UiStyle.enter settles what it finds
 	# where it stood at opening, which put a window that had grown back
 	# down, its foot off the canvas), the window grows upward inside it.
 	var frame := Control.new()
-	frame.position = AT
-	frame.size = SIZE
+	frame.position = AT - wider / 2.0
+	frame.size = SIZE + wider
 	add_child(frame)
 	panel = PanelContainer.new()
-	panel.custom_minimum_size = SIZE
+	panel.custom_minimum_size = frame.size
 	panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	panel.add_theme_stylebox_override("panel", UiStyle.window(18))
@@ -72,10 +95,14 @@ func _open() -> void:
 	# on its own, and a wrapped speech measures itself tall for a frame.
 	panel.minimum_size_changed.connect(func() -> void: panel.offset_top = -SIZE.y)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 18)
+	row.add_theme_constant_override("separation", APART)
 	panel.add_child(row)
-	# A narrator (the victory) has no face; everyone else speaks from a slot.
-	if npc.has("sprite"):
+	if drawn:
+		var room := Control.new()
+		room.custom_minimum_size = Vector2(FACE, 0)
+		row.add_child(room)
+		frame.add_child(_face())
+	elif npc.has("sprite"):
 		row.add_child(_portrait(npc["sprite"]))
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -110,11 +137,45 @@ func _open() -> void:
 	# The name tab sits on the window's top edge, over the frame.
 	tab = PanelContainer.new()
 	tab.add_theme_stylebox_override("panel", UiStyle.tab(true, 8))
-	tab.position = Vector2(PORTRAIT + 36 if npc.has("sprite") else 24, -22)
+	tab.position = Vector2(beside + 18 if beside > 0 else 24, -22)
 	tab.add_child(UiStyle.strong(npc["name"], 16, UiStyle.plank_ink(true)))
 	frame.add_child(tab)
 	panel.resized.connect(func() -> void: tab.position.y = panel.position.y - 22)
 	_show()
+	_stir(RISE, Tween.EASE_OUT)
+
+
+## Whose face this is: a villager's sprite, or the id of someone who speaks
+## without one (the Hollow Captain standing down).
+func _speaker() -> String:
+	return String(npc.get("sprite", npc["id"]))
+
+
+## The face on the window, not in its layout: its foot behind the frame and
+## its head over the upper edge, there however tall the words make the
+## window, and nothing it does moves them.
+func _face() -> Control:
+	var stage := Control.new()
+	stage.clip_contents = true
+	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# An art pixel more than the face over its head, for the hop.
+	stage.size = Vector2(FACE, FACE + FACE_PX)
+	stage.position = Vector2(panel.get_theme_stylebox("panel").content_margin_left, SIZE.y - FRAME - stage.size.y)
+	face = Faces.shown(_speaker(), "", FACE_PX)
+	face.position.y = FACE_PX
+	stage.add_child(face)
+	return stage
+
+
+## The face comes to its place from `off` canvas pixels away, once: up from
+## behind the frame as a talk opens, down from a hop as a page turns.
+func _stir(off: float, ease_type: Tween.EaseType) -> void:
+	if face == null or GameState.settings.reduce_motion:
+		return
+	if _move != null:
+		_move.kill()
+	_move = create_tween()
+	_move.tween_property(face, "position:y", float(FACE_PX), 0.15).from(FACE_PX + off).set_ease(ease_type).set_trans(Tween.TRANS_QUAD)
 
 
 ## The speaker's head and shoulders (PIX-405: the whole figure stood small
@@ -276,6 +337,9 @@ func _pick(index: int) -> void:
 
 func _show() -> void:
 	text.text = npc["lines"][page]
+	if face != null:
+		face.texture = Faces.of(_speaker(), text.text, npc.get("smiles", []))
+		_stir(-FACE_PX, Tween.EASE_IN)
 	var last: bool = page >= npc["lines"].size() - 1
 	counter.text = "" if npc["lines"].size() == 1 else "%d / %d" % [page + 1, npc["lines"].size()]
 	for child in hints.get_children():

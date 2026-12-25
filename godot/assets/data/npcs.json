@@ -31,6 +31,14 @@
         "project": "I go and look at {project} at dusk, when nobody's watching. Fifty years of ash. I've earned a look.",
         "lantern": "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it."
       },
+      "smiles": [
+        "Rain. It's late, and it knows it. ...I've nearly forgiven it.",
+        "A courier came over the hills for the mayor. Aldric hid in the hall. Some things the ash never changed.",
+        "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it.",
+        "The fountain is too loud, and Morvax sits right beside it so he can complain about it. Explain that to me.",
+        "He salts the stew before he tastes it. Fifty years on a mountain, and the first thing he does is insult Sela.",
+        "I don't cheat at cards. He just never learned to watch my sleeves."
+      ],
       "minTownTier": 0,
       "ashesLines": [
         "Fafnyr came down off the mountain and the village burned in one night. We are what's left.",

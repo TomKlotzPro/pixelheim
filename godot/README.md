@@ -538,7 +538,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/dawn_screen.gd` — The dawn after the Night of Ash (PIX-197), played on the town itself rather than told over it.
 - `scripts/day_night.gd` — The day/night wheel: one deterministic clock turned by steps walked, its hours, when night falls and where the sun stands.
 - `scripts/desktop_look.gd` — The desktop app's extras (PIX-227).
-- `scripts/dialogue_box.gd` — A conversation: the speaker in a portrait slot and a gold name tab on the window's edge, one line at a time in the body type, and the keys that move it on (ADVANCE_DIALOGUE).
+- `scripts/dialogue_box.gd` — A conversation: the speaker's face (Faces) in the window's left and a gold name tab on its edge, one line at a time in the body type, and the keys that move it on (ADVANCE_DIALOGUE).
 - `scripts/discovery.gd` — Fog-of-war bookkeeping, ported from src/world/discover.ts: the hero sees SIGHT_RADIUS tiles around themselves (Chebyshev), and what was seen stays seen.
 - `scripts/dissolve.gd` — A door's dissolve (One Reach, PIX-269; Tom: "crossing is a cut").
 - `scripts/dungeon_art.gd` — The small things a dungeon is dressed in that Shade's sheets don't draw (PIX-310)
@@ -549,6 +549,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/enemy_drawing.gd` — What is drawn of a foe besides its body (PIX-501, out of enemy.gd)
 - `scripts/entrance_art.gd` — What a dungeon's way in looks like (PIX-290, Tom: « Pas super beau les entrées de donjon, porte du Fernoir et le premier »).
 - `scripts/escort.gd` — An escort (PIX-192): a wagon walked down a road, Gunnar's last one down the Frostgate or Mirelle's through the Deepwood - an old mammoth hauling its crates.
+- `scripts/faces.gd` — The cast's faces, drawn by hand for the talk box
 - `scripts/features/ash_fields/ash_ruins.gd` — The Ash Fields' burnt farmsteads (PIX-397, step 2; the v0.307 world audit: « a flat grey plain with blobs, in a rectangle »).
 - `scripts/features/ash_fields/feature.gd` — The Ash Fields' burnt farmsteads in the harness (PIX-397, step 2)
 - `scripts/features/beacon/beacon.gd` — The lighthouse's beam (PIX-521: Saltmere's lighthouse, lit once the post road has carried its seven pieces, threw none).

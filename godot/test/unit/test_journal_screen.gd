@@ -254,6 +254,21 @@ func test_a_finished_hero_opens_on_the_last_letter() -> void:
 	assert_eq(_opened(), [screen.pages.size() - 1])
 
 
+## Maren wrote them: she looks over the page's edge on her letters, and on no
+## other page.
+func test_maren_looks_over_her_letters() -> void:
+	_open("letters")
+	assert_false(screen.writer.visible, "an empty satchel")
+	GameState.questing.open_tin()
+	_open("letters")
+	assert_true(screen.writer.visible)
+	assert_eq(screen.writer.texture, Faces.of("maren"))
+	assert_lt(screen.writer.position.y, JournalScreen.AT.y, "over the page's edge")
+	assert_lt(screen.writer.get_index(), screen.content.get_index(), "and behind the page")
+	screen._switch(1)
+	assert_false(screen.writer.visible, "gone from the next page")
+
+
 func _opened() -> Array:
 	return range(screen.pages.size()).filter(func(at: int) -> bool: return screen.pages[at].get_meta("letter").visible)
 

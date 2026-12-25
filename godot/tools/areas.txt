@@ -13,6 +13,7 @@ all: scripts/harness_flags.txt scripts/harness_report.txt scripts/features/*/*.t
 none: scripts/lookbook_shots.jsonl scripts/features/*/*.jsonl
 town field: assets/audio/* assets/data/audio.json assets/data/hints.json
 town story: assets/data/npcs.json
+town story: assets/ui/faces/*
 story combat: assets/data/companion.json
 town rooms travel +town-age*: assets/maps/interactables.json
 town travel +town-age* +greyhold* +frostgate* +overworld*: assets/data/streets.json
