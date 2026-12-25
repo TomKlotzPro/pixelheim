@@ -633,6 +633,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/wayside_moments/wayside_moments.gd` — Someone by the road (PIX-625, After an hour's proposal 11): at most one small scene a day, so a road walked ten times can still say "what's this?".
 - `scripts/features/waysides/feature.gd` — The Reach's wayside lanterns in the harness (PIX-397, step 4)
 - `scripts/features/waysides/waysides.gd` — Wayside lanterns on the Reach's main roads (PIX-397, step 4; the v0.307 world audit: « at night the Reach is unlit beyond the town »)
+- `scripts/figure_art.gd` — People and beasts drawn by our own hand (tools/hand/)
 - `scripts/fire_art.gd` — The fires of a burning house (PIX-327): the Night of Ash's ruins and the Night of Bells' roofs.
 - `scripts/firebolt.gd` — A foe's shot in flight: a fireborn elite's firebolt (PIX-155), or a shooter's arrow, ball or flame (PIX-410, Reach.shot).
 - `scripts/first_page.gd` — The first page of the courier's book, « This book belongs to… », which hero creation and the saves both are

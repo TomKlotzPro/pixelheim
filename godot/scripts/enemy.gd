@@ -340,7 +340,7 @@ func _ready() -> void:
 		sprite.self_modulate = tint * Color(float(own[0]), float(own[1]), float(own[2]))
 	sprite.scale = Vector2.ONE * size
 	sprite.position = Vector2(0, PunyArt.lift(art) * size)
-	feet = Juice.FEET * size
+	feet = PunyArt.feet(art) * size
 	if growth(fighter) > 1:
 		_grow()
 	rest_scale = sprite.scale
@@ -1853,6 +1853,6 @@ func _dissolve() -> void:
 ## Anything but the walk (the gait's, PIX-243) takes it out of its stride.
 func play(anim: String) -> void:
 	gait.halt()
-	var name := PunyArt.pick(sprite.sprite_frames, anim, facing)
+	var name := PunyArt.pick(sprite.sprite_frames, anim, FigureArt.side(sprite, facing))
 	if sprite.animation != name or not sprite.is_playing():
 		sprite.play(name)

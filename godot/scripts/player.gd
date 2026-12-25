@@ -1433,7 +1433,7 @@ func _shape() -> void:
 	if sprite == null:
 		return
 	sprite.scale = squash
-	sprite.position.y = PunyArt.lift(art) + Juice.FEET * (1.0 - squash.y)
+	sprite.position.y = PunyArt.lift(art) + PunyArt.feet(art) * (1.0 - squash.y)
 
 
 ## The press waiting for the hero (PIX-439): whether it can happen yet, what
