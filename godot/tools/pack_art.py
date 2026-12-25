@@ -1003,7 +1003,7 @@ def third(y: float):
 def words(x: float, middle: float, wide: int, size, align: str = "left", lines: int = 1, pitch: int = 0) -> dict:
     """The box Book.write fills, `size` tall (or the first of a list that
     fits), so that its small letters' middle stands at `middle`. Counts on
-    Nunito's line as the game trims it (UiStyle.TRIM)."""
+    Alegreya's line as the game trims it (UiStyle.TRIM)."""
     px = size[0] if isinstance(size, list) else size
     trim = (4, 5) if px >= 24 else (3, 4)
     rise = math.ceil(px * 1.011) - trim[0] - px / 4

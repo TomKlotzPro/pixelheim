@@ -55,7 +55,7 @@ class SplashTest(unittest.TestCase):
                 self.assertTrue(line.strip() == line and line != "")
 
     def test_the_pages_type_has_every_letter(self):
-        # The shell's own cut of Nunito: Latin-1, and these.
+        # The shell's own cut of Alegreya: Latin-1, and these.
         for words in self.scene["words"].values():
             for line in lines(words):
                 for letter in line:

@@ -351,7 +351,7 @@ the first visit downloads the whole game; a failed load leaves a notice with
 a "Try again" ribbon, and a second tab says the game is already open in
 another, starting by itself once that one closes. The words are English or
 French by the browser's language, from `splash.py`'s `WORDS`, in the page's
-own cut of Nunito Bold (the page loads nothing but itself and the picture);
+own cut of Alegreya Bold (the page loads nothing but itself and the picture);
 nothing is in the markup, so nothing shows in the wrong language before the
 title (PIX-295), and the tab and the window are titled just "Pixelheim".
 Reduced motion keeps only the progress. The game tells the page when its
@@ -496,7 +496,7 @@ fr.po, and no msgstr has a plain or no-break space where U+202F belongs.
 ## Layout
 
 - `scenes/main.tscn` — entry scene; all other nodes are built in code
-- `assets/fonts/` — Nunito (OFL) for every word read, the words floating over the world too, Pixeloid (OFL) for the keycaps, Press Start 2P (OFL) for the logo (`FONTS.txt`)
+- `assets/fonts/` — Alegreya (OFL, cut for the screen by `tools/type_cut.py`) for every word read, the words floating over the world too, Pixeloid (OFL) for the keycaps, Press Start 2P (OFL) for the logo (`FONTS.txt`)
 - `assets/puny/` — art by Shade, CC0 (`LICENSE.txt`): characters (hero, villagers, bestiary) from [Puny Characters + PunyMonsters](https://merchant-shade.itch.io/16x16-puny-characters) and [Mini World Sprites](https://merchant-shade.itch.io/16x16-mini-world-sprites), the overworld from [Puny World](https://merchant-shade.itch.io/16x16-puny-world) and stone from [Puny Dungeon](https://merchant-shade.itch.io/16x16-puny-dungeon). `scripts/puny_art.gd` assigns who wears which sheet; `scripts/puny_terrain.gd` lays Puny World over the maps (wang corners on the dual grid, read from Shade's Tiled `.tsx`), raises ramparts and bridges, `scripts/skyline.gd` draws the village small in its block on the overworld, as the town stands (PIX-248), `scripts/rampart.gd` raises Pixelheim's own rampart, one wall in the Medieval Age's stone with its gatehouse where the road runs through (three wide between two towers, scorched until the Hamlet is built), in town and on the village far off alike, and `shaders/region_tint.gdshader` tones ash and mire
 - `assets/map/ink.png` — the map screen's stamps (mountains, trees, landmarks, marks), drawn by `tools/map_ink.py`
 - `assets/ui/book/` — the courier's book, the hero's pages: the open book, each class's tree, the climb, the medallions and marks, drawn by `tools/book_art.py`; `book.json` says where each lies. The bestiary's layers (`codex/`, `codex.json`) are `tools/codex_art.py`'s, the big beasts (`beasts/`) `tools/beasts/draw.py`'s

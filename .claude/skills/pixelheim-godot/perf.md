@@ -123,7 +123,7 @@ That is main; the branch read the same within the noise in every row (the Reach 
 
 `CROSSING busy frame` lines now say how much of a frame's work its physics ticks took (the hand-over is one's) and the maps beside; `CROSSING unit` lines name each kind of unit that has taken over 3 ms. What the hand-over's frame held, and where it went:
 
-- **A font set up again** (7.5 ms, and most of the frame after): `UiStyle._smooth_font` gave Nunito its fallbacks anew at each cut's first use, the big bold's being the place's card at the line; every label in the face was shaped and laid out again. Set once a weight now (`_faces`).
+- **A font set up again** (7.5 ms, and most of the frame after): `UiStyle._smooth_font` gave the face its fallbacks anew at each cut's first use, the big bold's being the place's card at the line; every label in the face was shaped and laid out again. Set once a weight now (`_faces`).
 - **The first pack** (5.7 ms): made in the crossing's own frame. Now from `Foes.COME_AFTER` (3) frames on, a pack a frame as before.
 - **The folk all at once** (the frame after: Saltmere's 12 ms, each new face dyed as it is made): `Folk.COME_A_FRAME` (3) a frame, each lot put where the hour has it before it is drawn.
 - What is left of the hand-over's frame, some 9 ms: the world moved under the hero, the track changed (3 ms), the place named (1.7).

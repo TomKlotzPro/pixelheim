@@ -116,13 +116,14 @@ const NUMBER_RISE := 12.0
 const REACH := 16.0 + BIG_LIFT
 
 
-## The words over the world are Nunito Bold (PIX-549: Tom chose it over
-## Pixeloid), this size on the canvas, drawn at CameraRig.LABEL_SCALE as
-## the foes' level tags are: a font pixel a screen pixel at play zoom, crisp
-## at any window size. Its dark outline is two pixels wide each side, which
-## the engine asks 8 for (4 drew one pixel, lost on the sand path). The
-## face is UiStyle.bold_font(), TEXT's cut: its trimmed line box is only
-## what the rows are laid out by, the same whatever the words.
+## The words over the world are Alegreya Bold (PIX-549: Tom chose a smooth
+## face over Pixeloid), this size on the canvas, drawn at
+## CameraRig.LABEL_SCALE as the foes' level tags are: a font pixel a screen
+## pixel at play zoom, crisp at any window size. Its dark outline is two
+## pixels wide each side, which the engine asks 8 for (4 drew one pixel, lost
+## on the sand path). The face is UiStyle.bold_font(), TEXT's cut: its
+## trimmed line box is only what the rows are laid out by, the same whatever
+## the words.
 const FLOAT_PX := 24
 const FLOAT_OUTLINE := 8
 

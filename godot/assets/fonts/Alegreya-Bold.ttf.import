@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://24rmiibleai7"
-path="res://.godot/imported/Nunito-Regular.ttf-921cd080345d5f87dc345f06607f3a25.fontdata"
+uid="uid://3w2wkfhpvujv"
+path="res://.godot/imported/Alegreya-Bold.ttf-2b97401c5c4034796f008f701162cbe2.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Nunito-Regular.ttf"
-dest_files=["res://.godot/imported/Nunito-Regular.ttf-921cd080345d5f87dc345f06607f3a25.fontdata"]
+source_file="res://assets/fonts/Alegreya-Bold.ttf"
+dest_files=["res://.godot/imported/Alegreya-Bold.ttf-2b97401c5c4034796f008f701162cbe2.fontdata"]
 
 [params]
 

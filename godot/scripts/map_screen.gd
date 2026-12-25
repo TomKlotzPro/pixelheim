@@ -1008,7 +1008,7 @@ class Painting extends Control:
 	func label_boxes() -> Array[Rect2]:
 		var boxes: Array[Rect2] = []
 		for label: Dictionary in _labels:
-			boxes.append(Rect2(label["at"], label["size"]).grow_individual(PLATE.x, PLATE.y, PLATE.x, PLATE.y))
+			boxes.append(Rect2(label["at"], label["size"]).grow_individual(label["air"].x, label["air"].y, label["air"].x, label["air"].y))
 		return boxes
 
 	## The names the page writes, as placed (the harness's gather= reads them).
@@ -1143,9 +1143,13 @@ class Painting extends Control:
 			var tries: Array = []
 			for mostly: bool in [false, true]:
 				for lines: PackedStringArray in stacks:
-					tries.append([lines, mostly])
+					tries.append([lines, mostly, PLATE])
 			if label["way"] and words not in stacks:
-				tries.append_array([[words, false], [words, true]])
+				tries.append_array([[words, false, PLATE], [words, true, PLATE]])
+			# A wild region's last of all, a pixel off its neighbours' ground
+			# (« murmurante » is 116 px of the forest's 119).
+			if label.has("within"):
+				tries.append([stacks[0], true, Vector2.ONE])
 			# Off the houses and the landmarks where there's room, over them
 			# where there's none.
 			for each: Array in tries:
@@ -1153,7 +1157,7 @@ class Painting extends Control:
 				var size := Vector2(0, font.get_height(UiStyle.TEXT) * lines.size())
 				for line: String in lines:
 					size.x = maxf(size.x, font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x)
-				var plate := size + PLATE * 2.0
+				var plate: Vector2 = size + each[2] * 2.0
 				var at := Atlas.label_at(spot, plate, bounds, label["way"], _mark(), clear, within, each[1], marks, others, nearest)
 				if at != Atlas.NOWHERE:
 					if _chart.sights.any(func(sight: Rect2) -> bool: return sight.intersects(Rect2(at, plate))):
@@ -1162,7 +1166,7 @@ class Painting extends Control:
 					taken.append(Rect2(at, plate))
 					if label["way"]:
 						doors[door].z = Atlas.edge(spot, Rect2(at, plate))
-					out.append({"text": label["text"], "lines": lines, "at": at + PLATE, "size": size, "way": label["way"]})
+					out.append({"text": label["text"], "lines": lines, "at": at + each[2], "size": size, "way": label["way"], "air": each[2]})
 					break
 		return out
 

@@ -49,7 +49,7 @@ SUN = ("fff6cf", "ffd98a")
 RIM = {"P": "21 31 41 42 25 35 45", "I": "21 51 22 23 24", "X": "40 02 34 45 46", "E": "21 31 41 51 24 34 44",
        "L": "", "H": "40 41 24 34 44 45 46", "M": "23 43 24 44 45 46"}
 # The page's words (PIX-517), in the game's voice; French in the house style
-# (U+202F before : ; ! ?). The page's own cut of Nunito has Latin-1, the
+# (U+202F before : ; ! ?). The page's own cut of Alegreya has Latin-1, the
 # dashes and the ellipsis.
 WORDS = {
     "en": {

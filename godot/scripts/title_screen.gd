@@ -292,7 +292,7 @@ static func continues(hero_name: String, level: int) -> String:
 
 
 ## The menu, a plank under another, all as wide as each other, the words in
-## Nunito Bold (PIX-534). The mouse chooses by pointing.
+## Alegreya Bold (PIX-534). The mouse chooses by pointing.
 func _draw_menu() -> void:
 	Layout.clear(menu)
 	planks.clear()
