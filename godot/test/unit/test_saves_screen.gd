@@ -369,12 +369,38 @@ func test_every_word_has_its_room_whatever_the_slots_hold() -> void:
 						await wait_process_frames(1)
 						for line in Words.crowded(screen.book) + Layout.overflows(screen, Vector2(1280, 720)):
 							out.append("%s %s %s, slot %d, X %d: %s" % [folder, language, "large" if big else "plain", index + 1, press, line])
+						for card: Control in screen.cards + [screen._slip]:
+							for label: Label in card.find_children("*", "Label", true, false):
+								if label.get_line_count() * label.get_line_height() > ceilf(label.size.y) + 3.0:
+									out.append("%s %s %s, slot %d, X %d: %d lines run under: %s" % [folder, language, "large" if big else "plain", index + 1, press, label.get_line_count(), label.text])
 						screen._delete()
 				screen.close()
 				await get_tree().process_frame
 	GameState.settings.large_text = large
 	GameState.settings.reduce_motion = motion
 	assert_eq(out.size(), 0, "\n".join(out.slice(0, 14)))
+
+
+## A name brought in by a code may be longer than creation allows: it ends in
+## three dots on its page, the whole of it in the save.
+func test_a_long_name_keeps_to_its_page() -> void:
+	var state := _hero("Brann")
+	state["hero"]["name"] = "Wolfram Ironhand of the Blackiron Shafts, last of nine brothers"
+	var motion: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	slots.write(1, state)
+	var screen := await _open(0)
+	for asked: bool in [false, true]:
+		if asked:
+			screen._delete()
+		await wait_process_frames(1)
+		assert_eq("\n".join(Layout.overflows(screen, Vector2(1280, 720))), "")
+		for label: Label in screen._owner.find_children("*", "Label", true, false):
+			assert_lte(label.position.x + label.size.x, 620.0, "on the left page")
+		for label: Label in screen.cards[0].find_children("*", "Label", true, false):
+			assert_lte(label.position.x + label.size.x, screen.cards[0].size.x, "on its card")
+	assert_eq(slots.read(1)["hero"]["name"], state["hero"]["name"])
+	GameState.settings.reduce_motion = motion
 
 
 ## A mouse or a finger can do all a key does: every key drawn is a plank of

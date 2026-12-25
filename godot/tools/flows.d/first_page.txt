@@ -1,0 +1,15 @@
+# The first page of the courier's book (scripts/first_page.gd): hero creation
+# and the saves, a line each as in flows.txt, which has their older ones.
+# In Large reading text, and in the pseudo-language's longer words: the
+# longest class with its last skill read, the question before a delete, and
+# the saves the game can't read.
+fit-create-large | create --role necromancer large --keys pgdn,pgdn,tab overflow --lang fr | open=create_screen overflow=0 creation=necromancer skill 3/3 firstnight=skip | screen lang title
+fit-create-pseudo | create --role paladin overflow --pseudo | open=create_screen overflow=0 | screen lang title
+fit-saves-large | --map town large saves --slots res://test/fixtures/slots --keys s,x overflow --lang fr | open=saves_screen overflow=0 cards=hero,hero,hero | screen lang save
+fit-saves-deleted-large | --map town large saves --slots res://test/fixtures/slots --keys s,x,x overflow --lang fr | open=saves_screen overflow=0 cards=hero,empty,hero | screen lang save
+fit-saves-unread-large | --map town large saves --slots res://test/fixtures/slots_unread --keys x overflow --lang fr | open=saves_screen overflow=0 cards=damaged,newer,empty | screen lang save
+fit-saves-backup-large | --map town large saves --slots res://test/fixtures/slots_backup overflow --lang fr | open=saves_screen overflow=0 cards=backup,hero,empty | screen lang save
+fit-saves-pseudo | --map town saves --slots res://test/fixtures/slots --keys x overflow --pseudo | open=saves_screen overflow=0 cards=hero,hero,hero | screen lang save
+fit-saves-unread-pseudo | --map town saves --slots res://test/fixtures/slots_unread overflow --pseudo | open=saves_screen overflow=0 cards=damaged,newer,empty | screen lang save
+# The pad's own way through hero creation: down to the third class.
+create-pad | create --role warrior --keys pad_down,pad_down | open=create_screen creation=rogue skill 1/3 | screen title

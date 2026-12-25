@@ -548,8 +548,7 @@ func _draw_own() -> void:
 	var owner_name: String = slot["name"] if alive else kept.get("name", "")
 	var room: float = marks["name"][2] if done == 0 else post["last"][0] - (done - 1) * step - post["half"] - marks["name"][0] - 3.0
 	var sizes: Array = marks["name_sizes"].map(func(size: float) -> int: return int(size))
-	_owner.add_child(Book.line(owner_name, Vector2(marks["name"][0], marks["name"][1] + 10.0), Book.fitting(owner_name, room * Book.PX, sizes + down(23), true),
-		UiStyle.INK if alive else PENCIL, true))
+	_owner.add_child(_kept(owner_name, Vector2(marks["name"][0], marks["name"][1] + 10.0), room * Book.PX, sizes + down(23), UiStyle.INK if alive else PENCIL, true))
 
 
 ## A place on `on` where a hero no longer there is drawn, as one picture.
@@ -585,8 +584,8 @@ func _fill_card(card: Control, index: int) -> void:
 	var left: float = mark["bare"] if bare else mark["name"][0]
 	var card_name := _card_name(slot)
 	var name_room: float = (BARE_WIDE if bare else mark["name"][2]) * Book.PX
-	put(card, Book.line(card_name, corner + Vector2(left, mark["name"][1] + (4.6 if alive and large else 6.0)),
-		Book.fitting(card_name, name_room, down(px("hero" if alive else "empty")), true), UiStyle.INK if alive else UiStyle.FADED, true))
+	put(card, _kept(card_name, corner + Vector2(left, mark["name"][1] + (4.6 if alive and large else 6.0)),
+		name_room, down(px("hero" if alive else "empty")), UiStyle.INK if alive else UiStyle.FADED, true))
 	if alive:
 		_say_hero(card, slot, corner + Vector2(left, mark["words"][1]), bare)
 	else:
@@ -598,7 +597,12 @@ func _fill_card(card: Control, index: int) -> void:
 		var label := Book.write(Book.ink("", px("line"), UiStyle.FADED if kept.is_empty() else UiStyle.LAMP), words)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		label.text = text
-		Book.fitted(label, text, label.size, down(px("line")))
+		var room := Book.box(words).size
+		Book.fitted(label, text, room, down(px("line")))
+		if label.get_line_count() == 2:
+			# No word left alone on the second.
+			label.text = "\n".join(Book.broken(text, 2, label.get_theme_font_size("font_size")))
+		label.size = room
 		put(card, label)
 	# The hero in hand has the bookmark; a stand-in (no hero yet, or the slot
 	# a launch couldn't read) plays no one's slot.
@@ -622,21 +626,36 @@ func _go_round(card: Control, corner: Vector2, drawn: bool) -> void:
 ## long; and, said, never silent (PIX-303), that this is the save before.
 func _say_hero(card: Control, slot: Dictionary, at: Vector2, bare: bool) -> void:
 	var large: bool = GameState.settings.large_text
-	var chapter: int = slot["chapter"]
+	var room: float = (BARE_WIDE + 10.0 if bare else marks["pages"]["words"][2] - 2.0) * Book.PX
+	var number: int = slot["chapter"]
+	var chapter := SlotCard.chapter(number)
+	# Its number alone where the word before it would make it small.
+	if number in range(1, MainQuest.chapters().size() + 1) and Book.wide(chapter, 20 if large else 16) > room:
+		chapter = "%d. %s" % [number, MainQuest.title_of(number)]
 	var lines := [
 		[SlotCard.who(slot), UiStyle.INK],
-		# In Large reading text its number alone, to keep its size.
-		["%d. %s" % [chapter, MainQuest.title_of(chapter)] if large and not bare and chapter in range(1, MainQuest.chapters().size() + 1) else SlotCard.chapter(chapter), UiStyle.INK],
+		[chapter, UiStyle.INK],
 		[Catalog.place_name(slot["mapId"]), UiStyle.FADED],
 		[SlotCard.when(slot, int(Time.get_unix_time_from_system())), UiStyle.FADED],
 	]
 	if slot["backup"]:
 		lines.append([Text.t("Its last save couldn't be read: this is the one before it."), UiStyle.LAMP])
-	var room: float = (BARE_WIDE + 10.0 if bare else marks["pages"]["words"][2] - 2.0) * Book.PX
 	var lead: float = 34.0 / lines.size() if bare else 9.2 if large else marks["pages"]["lead"]
 	var top: int = mini(px("line"), 20) if bare else px("line")
 	for row in lines.size():
-		put(card, Book.line(lines[row][0], at + Vector2(0, (3.0 if large or bare else 4.4) + row * lead), Book.fitting(lines[row][0], room, down(top)), lines[row][1]))
+		put(card, _kept(lines[row][0], at + Vector2(0, (3.0 if large or bare else 4.4) + row * lead), room, down(top), lines[row][1]))
+
+
+## A line in the first of `sizes` that keeps it to `room`; past the last it
+## ends in three dots (a name brought in by a code may run on).
+static func _kept(text: String, at: Vector2, room: float, sizes: Array, color: Color, bold := false) -> Label:
+	var size := Book.fitting(text, room, sizes, bold)
+	if Book.wide(text, size, bold) <= room:
+		return Book.line(text, at, size, color, bold)
+	var label := Book.line(text, at, size, color, bold)
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	label.custom_minimum_size.x = room
+	return label
 
 
 ## The slot's own hero as they left, dressed (PIX-175), before their class's

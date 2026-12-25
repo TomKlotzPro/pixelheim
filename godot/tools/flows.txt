@@ -1546,8 +1546,8 @@ title-keyart | title keyart --wait 2 | open=title_screen titlescene=17:45 over 4
 title-night | title --title-clock 60 --wait 2 | open=title_screen titlescene=20:2\d over 5\d\.\d,\d+\.\d folk \d+ lamplight=posts 20/20 panes [1-9]\d* flames 0 beams 0 | title town night
 title-still | title still --title-clock 30 --wait 2 | open=title_screen titlescene=19:\d\d over 40.5,21\.[23] folk 10 lamplight=posts \d+/20 panes [1-9]\d* flames 0 beams 0 | title town
 fit-create | create overflow --lang fr | open=create_screen overflow=0 | screen lang title
-# Its English twin (PIX-228): the setting's card and Begin's row laid out
-# in the other words.
+# Its English twin (PIX-228): the first night's two words and the ribbon
+# laid out in the other words.
 fit-create-en | create overflow --lang en | open=create_screen overflow=0 | screen lang title
 # Hero creation without the looks (PIX-391): the paladin's longest skill
 # name in French keeps to the canvas; PgDn, past the name field, reads the
@@ -1567,9 +1567,9 @@ fit-ledger-road | --map town --routes saltmere:6 hall --keys e overflow --lang f
 fit-ledger-road-en | --map town --routes saltmere:6 hall --keys e overflow --lang en | open=town_hall_screen overflow=0 | town screen lang
 fit-ledger-city | --map town --town-tier 4 --routes all --built odos_store,hildas_forge,vexs_brewery,the_inn,street_lamps,market_stalls,thatch_cottage,fountain,slate_hall,moss_cottage,grand_avenue,flower_beds hall --keys s,s,s,e overflow --lang fr | open=town_hall_screen overflow=0 | town screen lang
 fit-ledger-city-en | --map town --town-tier 4 --routes all --built odos_store,hildas_forge,vexs_brewery,the_inn,street_lamps,market_stalls,thatch_cottage,fountain,slate_hall,moss_cottage,grand_avenue,flower_beds hall --keys s,s,s,e overflow --lang en | open=town_hall_screen overflow=0 | town screen lang
-# The Saves screen (PIX-302 step 3), reached by Esc and Saves: one column,
-# each hero's card with the place, the chapter and the hours played; two
-# heroes and room for one more, in both languages.
+# The Saves screen (PIX-302 step 3), reached by Esc and Saves: the first page
+# of each courier's book, each hero's card with the place, the chapter and
+# the hours played; two heroes and room for one more, in both languages.
 fit-saves | --map town --slots res://test/fixtures/slots_room --keys esc,s,e overflow --lang fr | open=pause_screen top=saves_screen overflow=0 cards=hero,hero,empty | screen lang save
 fit-saves-en | --map town --slots res://test/fixtures/slots_room --keys esc,s,e overflow --lang en | open=pause_screen top=saves_screen overflow=0 cards=hero,hero,empty | screen lang save
 # Duplicate (D) copies the chosen hero into the first empty slot: Wolfram

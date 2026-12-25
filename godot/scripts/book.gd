@@ -149,6 +149,9 @@ static func line(text: String, at: Vector2, px: int, color: Color, bold := false
 	var label := ink(text, px, color, bold)
 	var back: float = {"left": 0.0, "center": 0.5, "right": 1.0}[align] * wide(text, px, bold)
 	label.position = Vector2(at.x * PX - back, at.y * PX + px * 0.25 - ascent(px, bold)).round()
+	# As wide as its words: once shown it only grows, and would keep the width
+	# it had before its type was set.
+	label.ready.connect(label.reset_size)
 	return label
 
 
