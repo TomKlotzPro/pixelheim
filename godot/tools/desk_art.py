@@ -348,21 +348,17 @@ def cards() -> None:
 
 
 def penned(w: int, h: int, color: tuple) -> Image.Image:
-    """A box drawn round a thing by hand: the line drifts a pixel along the
-    head and the foot, thicker where the pen bore down, and starts again at
-    the corner it came from."""
+    """A box drawn round a thing by hand: the pen bears down along the head
+    and the foot, two pixels thick, and thins where it lifts, to the outer row
+    or the inner."""
     img = sheet(w, h)
-    for y, drift in ((0, ((0, 1), (0.17, 0), (0.62, 1), (0.8, 0), (0.93, 1))), (h - 1, ((0, 1), (0.3, 0), (0.55, 1), (0.71, 0), (0.94, 1)))):
-        inward = 1 if y == 0 else -1
-        for (start, off), (stop, _) in zip(drift, drift[1:] + ((1, 0),)):
-            for x in range(round(start * w), round(stop * w)):
-                if 1 < x < w - 2:
-                    img.putpixel((x, y + off * inward), color)
-                    # Past each drift the pen has both rows for a while.
-                    if x - round(start * w) < w // 11 and start > 0:
-                        img.putpixel((x, y + (1 - off) * inward), color)
-    dots(img, line(0, 2, 0, h - 4) + line(w - 1, 3, w - 1, h - 3), color)
-    dots(img, [(1, 1), (0, 1), (2, 0), (w - 2, 1), (w - 1, 2), (1, h - 2), (0, h - 3), (w - 2, h - 2)], color)
+    for y, inward, lifts in ((0, 1, ((0.06, 0.15, 1), (0.45, 0.6, 0), (0.86, 0.97, 1))), (h - 1, -1, ((0.03, 0.12, 0), (0.28, 0.42, 1), (0.74, 0.83, 0)))):
+        for x in range(2, w - 2):
+            kept = [row for start, stop, row in lifts if start * w <= x < stop * w]
+            for row in kept or (0, 1):
+                img.putpixel((x, y + row * inward), color)
+    dots(img, line(0, 2, 0, h - 3) + line(w - 1, 2, w - 1, h - 3), color)
+    dots(img, [(1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2)], color)
     return img
 
 
@@ -371,7 +367,7 @@ def chosen() -> None:
     red itself, the ring is chalked on the dark in gold."""
     w, h = 260, 40
     img = sheet(w, h)
-    put(img, block(img.size, 0, 0, w - 1, h - 1, "round"), hx("fff6d6"))
+    put(img, block(img.size, 0, 0, w - 1, h - 1, "round"), hx("ffefb8"))
     img.alpha_composite(penned(w, h, LAMP))
     # Lit inside the line only.
     for x in range(w):
