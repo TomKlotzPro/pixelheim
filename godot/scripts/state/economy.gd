@@ -411,7 +411,7 @@ static func material_sources(item_id: String, town_tier := 4, stock_stage := 99,
 			shop_maps[npc["shop"]] = npc["mapId"]
 	for shop_id: String in _data()["shops"]:
 		if item_id in shop_stock(shop_id, stock_stage, town_tier):
-			out.append(_lead("shop", Text.t("sold by %s") % Text.mid(String(shop(shop_id)["keeper"])), place_stage(shop_maps.get(shop_id, ""))))
+			out.append(_lead("shop", Text.t("sold by %s") % shop(shop_id)["keeper"], place_stage(shop_maps.get(shop_id, ""))))
 	# A region's own material grows in its patches and turns up after its fights.
 	var materials := Bestiary.region_materials()
 	var home: Array = materials.keys().filter(func(region_id: String) -> bool: return materials[region_id] == item_id)
@@ -444,7 +444,7 @@ static func material_sources(item_id: String, town_tier := 4, stock_stage := 99,
 	for quest: Dictionary in Quests.all() if with_quests else []:
 		if quest["reward"].get("itemId", "") == item_id:
 			var giver := Npcs.by_id(quest["giver"], [])
-			out.append(_lead("quest", Text.t("%s's reward for %s") % [Text.mid(String(giver.get("name", quest["giver"]))), quest["name"]], _quest_stage(quest)))
+			out.append(_lead("quest", Text.t("%s's reward for %s") % [giver.get("name", quest["giver"]), quest["name"]], _quest_stage(quest)))
 	for monster_id: String in Bestiary.monster_ids():
 		for carried: Dictionary in Bestiary.drops_of(monster_id):
 			if carried["itemId"] != item_id:

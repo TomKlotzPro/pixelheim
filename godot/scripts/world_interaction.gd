@@ -238,8 +238,9 @@ func takes(cell: Vector2i) -> StringName:
 		return &"inn_bed"
 	if _station_at(cell) != "":
 		return &"station"
-	# The stairs down to the cellar (PIX-256) ask whether to go.
-	if Ways.goes_down(map, cell):
+	# The stairs down to the cellar (PIX-256) ask whether to go, as a boss's
+	# way out does.
+	if Ways.asks(map, cell):
 		return &"down"
 	if map.id == "town" and cell == Town.project_board():
 		return &"project_board"

@@ -143,7 +143,7 @@ func _bestiary() -> void:
 			var level := maxi(int(monster["level"]), met_at)
 			var seen: Dictionary = Bestiary.lifted(monster, level - int(monster["level"])) if level > int(monster["level"]) else monster
 			var numbers := UiStyle.label(
-				Text.t("Lv %d  HP %d  ATK %d  DEF %d  %d XP") % [level, roundi(float(seen["maxHp"]) * Bestiary.health_scale(level)), seen["attack"], seen["defense"], Bestiary.xp_shown(monster_id, seen, GameState.hero.level)],
+				Text.t("Lv %d  HP %d  ATK %d  DEF %d  %d xp") % [level, roundi(float(seen["maxHp"]) * Bestiary.health_scale(level)), seen["attack"], seen["defense"], Bestiary.xp_shown(monster_id, seen, GameState.hero.level)],
 				14, UiStyle.INK
 			)
 			numbers.custom_minimum_size = Vector2(NUMBERS_WIDTH, 0)

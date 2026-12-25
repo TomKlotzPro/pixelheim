@@ -229,7 +229,7 @@ func test_lianes_sums_lie_on_her_desk() -> void:
 	assert_true(Letters.reading_at("observatory", Depths.stairs("icecave").get("up", {}).get("cell", Vector2i(13, 5))).is_empty(), "not at the stairwell")
 	assert_eq(sums["lines"].slice(1), [
 		"\"The seal only buys time. Fifty years, at most.\"",
-		"\"A thing chained a hundred years will burn anything. Don't seal him. Free him. The collar answers to our five marks.\"",
+		"\"A thing chained a hundred years will burn anything. Don't seal the dragon. Free him. The collar answers to our five marks.\"",
 	], "the plan's words")
 
 

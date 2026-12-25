@@ -31,14 +31,14 @@ func test_the_stat_sheet_reads_like_the_webs() -> void:
 			["strength", "ATK 13 · skill power 17 · carry 87", "ATK 14 · skill power 19 · carry 90"],
 			["intelligence", "powers INT skills", "powers INT skills"],
 			["dexterity", "powers bows, daggers and DEX skills", "powers bows, daggers and DEX skills"],
-			["defense", "Armour 8 · turns aside 71% of a level-1 hit", "Armour 9 · turns aside 74% of a level-1 hit"],
+			["defense", "Armor 8 · turns aside 71% of a level-1 hit", "Armor 9 · turns aside 74% of a level-1 hit"],
 			["endurance", "HP 42 · EN 8 · regen 2/s", "HP 43 · EN 10 · regen 2/s"],
 		],
 		"mage": [
 			["strength", "carry 69", "carry 72"],
 			["intelligence", "ATK 17 · skill power 22 · MP 24", "ATK 18 · skill power 24 · MP 26"],
 			["dexterity", "powers bows, daggers and DEX skills", "powers bows, daggers and DEX skills"],
-			["defense", "Armour 5 · turns aside 61% of a level-1 hit", "Armour 6 · turns aside 65% of a level-1 hit"],
+			["defense", "Armor 5 · turns aside 61% of a level-1 hit", "Armor 6 · turns aside 65% of a level-1 hit"],
 			["endurance", "HP 28", "HP 29"],
 		],
 	}

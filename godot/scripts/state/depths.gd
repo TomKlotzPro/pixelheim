@@ -508,6 +508,12 @@ static func open_way_out(map: MapData, cell: Vector2i) -> void:
 	map.portals[cell] = (door["to"] as Dictionary).duplicate()
 
 
+## Whether `cell` is the way out risen where the boss of `map` fell
+## (open_way_out), not its door in the rock.
+static func risen_at(map: MapData, cell: Vector2i) -> bool:
+	return exits(map).has(cell) and cell != shortcut_on(map.id)["cell"]
+
+
 ## The ways straight out of `map` to its dungeon's way in (PIX-292): the
 ## shortcut's door once open, and a way out opened where its boss fell, in
 ## the order they opened; [] for any other map.

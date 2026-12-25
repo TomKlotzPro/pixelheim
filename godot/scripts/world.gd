@@ -333,9 +333,9 @@ func _process(delta: float) -> void:
 		enter_house()
 		return
 	interaction.step_on(cell)
-	if Ways.goes_down(map, cell):
-		# The stairs down from a room ask first (PIX-256): the hero waits at
-		# the top, like at a dungeon's gate.
+	if Ways.asks(map, cell):
+		# The stairs down from a room ask first (PIX-256), as a boss's way out
+		# does: the hero waits beside it, like at a dungeon's gate.
 		_step_back()
 		interaction.ask_down(cell)
 	elif map.portals.has(cell) and not neighbours.seamless(cell):

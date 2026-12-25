@@ -273,7 +273,7 @@ func open_chest(chest: Dictionary) -> Dictionary:
 	if chest.get("mimic", false):
 		owner.world.opened_chests.append(chest["id"])
 		owner.save_now()
-		return {"opened": true, "message": Text.t("The chest bares its teeth - a mimic!"), "mimic": true, "gains": gains}
+		return {"opened": true, "message": Text.t("The chest bares its teeth — a mimic!"), "mimic": true, "gains": gains}
 	var loot: Dictionary = chest["loot"]
 	if loot["kind"] == "gold":
 		gains["gold"] = owner.pack.earn(int(loot["amount"]))

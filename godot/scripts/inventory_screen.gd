@@ -570,7 +570,7 @@ static func stat_line(item: Dictionary, bonus: int, value: int, affixes := {}) -
 		var scaling: String = item.get("scaling", "strength")
 		parts.append(Text.t("DMG %d%s %s") % [int(item["damage"]) + bonus, " (%d%s)" % [item["damage"], plus] if plus != "" else "", Text.t(scaling.substr(0, 3).to_upper())])
 	if item.has("armor"):
-		parts.append(Text.t("ARMOUR %d%s") % [int(item["armor"]) + bonus, " (%d%s)" % [item["armor"], plus] if plus != "" else ""])
+		parts.append(Text.t("ARMOR %d%s") % [int(item["armor"]) + bonus, " (%d%s)" % [item["armor"], plus] if plus != "" else ""])
 	for stat: String in item.get("grants", {}):
 		parts.append("+%d %s" % [item["grants"][stat], Text.t(stat.substr(0, 3).to_upper())])
 	for stat: String in affixes:

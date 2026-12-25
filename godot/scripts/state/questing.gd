@@ -512,7 +512,7 @@ func forget_deliveries() -> void:
 func progress_line(quest: Dictionary, have: int) -> String:
 	var count := int(quest["objective"]["count"])
 	if have >= count:
-		return Text.t("%s: ready to hand in to %s.") % [quest["name"], Text.mid(String(Npcs.by_id(quest["giver"], owner.settlement.settlers).get("name", quest["giver"])))]
+		return Text.t("%s: ready to hand in to %s.") % [quest["name"], String(Npcs.by_id(quest["giver"], owner.settlement.settlers).get("name", quest["giver"]))]
 	return Text.t("%s: %d/%d.") % [quest["name"], have, count]
 
 

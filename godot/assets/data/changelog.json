@@ -1,17 +1,6 @@
 {
   "releases": [
     {
-      "version": "0.480.0",
-      "date": "2026-12-25",
-      "codename": "The First Lamp",
-      "notes": [
-        "A last chapter after the credits: the first lamp Pixelheim ever hung on its gate is still at the bottom of the old kings' vault. Bring it home, then be at the gate after dark",
-        "The Hollow King can be settled without a blow: he is five things short. Draw him off his gold, carry them back one at a time, and he will count every one aloud",
-        "Watch bells in the Greyhold Cellars: the garrison is fifty years dead and still falls in. Ring one and a guard leaves the door it kept; ring three in the right order and a cell opens",
-        "Every line of the game read again in both languages, and over three hundred put right"
-      ]
-    },
-    {
       "version": "0.479.0",
       "date": "2026-12-24",
       "codename": "Mind the Cart",
@@ -426,7 +415,7 @@
       "codename": "In Their Moment",
       "notes": [
         "A boss's roar shows the moment its second act begins, and a fight's lines never follow you after a fall or onto another map",
-        "Total defence is called Armour, so it can't be mistaken for the DEF stat, and the attack shown is the same everywhere, rings included",
+        "Total defence is called Armor, so it can't be mistaken for the DEF stat, and the attack shown is the same everywhere, rings included",
         "A Beyond the tree rank says what it does before you spend a point, and a row's answer goes when you choose another",
         "A skill's hint names the key it sits on now, even after you move it",
         "The workbench shows what each recipe needs and what is missing, sorted by trade, and says why when it can't craft"
@@ -2143,7 +2132,7 @@
       "date": "2026-10-20",
       "codename": "True Colours",
       "notes": [
-        "What you wear now looks like its icon: the Wyrm Visor is dragon-scale green on the hero too, horns still gold (Tom's playtest), and so are the Scaled Mail and Greaves; the Fountain Guard is the town's teal, the Wool Gloves violet, the Traveller's Cloak amber and the oilskins navy"
+        "What you wear now looks like its icon: the Wyrm Visor is dragon-scale green on the hero too, horns still gold (Tom's playtest), and so are the Scaled Mail and Greaves; the Fountain Guard is the town's teal, the Wool Gloves violet, the Traveler's Cloak amber and the oilskins navy"
       ]
     },
     {
@@ -2463,7 +2452,7 @@
       "codename": "The Kings' Vault",
       "notes": [
         "After the Night of Bells, a door of black iron opens under the summit: the Kings' Vault, five floors of the hoard Fafnyr hated",
-        "The Hollow King waits at the bottom with the Old King's Crown, and the Obsidian Blade, Runic Armour and Starfall Staff are down there too",
+        "The Hollow King waits at the bottom with the Old King's Crown, and the Obsidian Blade, Runic Armor and Starfall Staff are down there too",
         "Levels come more slowly, and from Greyhold on the bosses want bought gear: every class finds a new weapon, armour and trinket to buy at each chapter",
         "Each region's last floor hides a hoard chest with its best piece",
         "Two new feats, Every Letter Delivered and A Full House, and Grandmother Gulp is posted once Pixelheim is a town",
@@ -3513,7 +3502,7 @@
       "codename": "Turned Aside",
       "notes": [
         "ARMOUR TURNS ASIDE A SHARE: armour no longer subtracts a flat amount from each hit, it turns aside a share of it. More armour always helps, each point a little less than the last, and no hero is ever immune - a warrior in Blackiron at the gate takes about a third of a hit, not 1. The stat sheet shows how much of a hit of your level your DEF turns aside",
-        "STURDIER CASTERS AND ROGUES: mages, necromancers and rogues grow 6 health a level, and cloth wards better (the Mage Robe, the Traveller's Cloak and the whole Frostweave set). Heroes who levelled before catch up when their save loads. Every hero now takes about 6 to 15 hits from a foe of their own level, at every stage"
+        "STURDIER CASTERS AND ROGUES: mages, necromancers and rogues grow 6 health a level, and cloth wards better (the Mage Robe, the Traveler's Cloak and the whole Frostweave set). Heroes who levelled before catch up when their save loads. Every hero now takes about 6 to 15 hits from a foe of their own level, at every stage"
       ]
     },
     {
@@ -4205,7 +4194,7 @@
       "codename": "Home & Hearth",
       "notes": [
         "THE HOUSE GROWS: Odo sells the bigger deeds - the COTTAGE (5,000g) opens a second room, the MANOR (12,000g) opens a wing - each with its own interior, served the moment you walk in",
-        "THE SHELF OF HONOUR (Cottage): display the Dragon Scale (+2 DEF), the Crown of the Deathless (+2 to every stat) or the Flawless Emerald (+10% shop sell price) - sell your trophies for gold, or shelve them for power",
+        "THE SHELF OF HONOR (Cottage): display the Dragon Scale (+2 DEF), the Crown of the Deathless (+2 to every stat) or the Flawless Emerald (+10% shop sell price) - sell your trophies for gold, or shelve them for power",
         "THE GARDEN (Manor): drinks your victories and pours breakfast - every 6th win ripens into bread or cheese, turn and turn about",
         "THE ALCHEMY NOOK (Manor): two of a brew distill into a better one - health potions into greater, greater into elixirs",
         "FURNITURE: Odo stocks rugs, ferns, bookshelves, banners, candelabras and benches - place them on any free floor tile you face (a Place button in the pack's new Home tab), E takes them back; your layout saves with the house"
@@ -4314,7 +4303,7 @@
         "THE PATH GRAPH: your identity is a walk, not a checkbox - every class branches at each rank: pick a path at rank I, its advanced form (or CROSS OVER to the rival's) at rank II, and a capstone identity at rank III",
         "28 new identities to earn: Bastion, Warfather, Sun Incarnate, The Unseen, Voice of Fate, Wild Sovereign, King in Bone and more - each with its own passive creed and signature skill that supersedes the last",
         "The choice happens INSIDE the ascension: the letterboxed scene holds, the fork appears as cards, and your hero changes clothes the moment you pick",
-        "Paths claim the wardrobe: every path dyes your garb in its colours, deepening with each rank - a Warlord finally LOOKS like a Warlord",
+        "Paths claim the wardrobe: every path dyes your garb in its colors, deepening with each rank - a Warlord finally LOOKS like a Warlord",
         "The Skills panel grew the full graph: nodes, ascension edges, your walked path aglow - and any missed choice can be claimed right there",
         "The balance sim now walks every legal path chain through the whole game, so no identity is a trap"
       ]
@@ -4337,7 +4326,7 @@
       "date": "2026-07-20",
       "codename": "Polished Voxels",
       "notes": [
-        "THE DIORAMA SHINES: filmic colour grading and a soft viewer-side fill light - your hero and every facade step out of the murk while the sun keeps doing the sculpting",
+        "THE DIORAMA SHINES: filmic color grading and a soft viewer-side fill light - your hero and every facade step out of the murk while the sun keeps doing the sculpting",
         "Figures shed their 2D outline in 3D: brighter, chunkier heroes, villagers and monsters, grounded by a soft contact shadow",
         "Buildings grew wooden door plates - INN, SHOP and the rest hang over their doorways, readable from across the square",
         "Doors, cave mouths and shop signs now press flush against the walls behind them, like they were built there",
@@ -4376,7 +4365,7 @@
         "TRUE EQUIPMENT LAYERS: gear is drawn into your sprite now, pixel by pixel - plate on the torso, helm on the crown, shield on the arm, blade in the hand",
         "Thirty wearables got hand-fitted overlays cut to the hero's anatomy - every sword, axe, bow, staff, robe, helm and shield, tiered by palette",
         "One source of truth for what you look like: the world, the battle, the inventory doll, the HUD portrait and the stat sheet all wear the same outfit",
-        "Walk in armour: the overlays ride the walk-cycle bob, so your gear moves with you instead of floating over you"
+        "Walk in armor: the overlays ride the walk-cycle bob, so your gear moves with you instead of floating over you"
       ]
     },
     {
@@ -4384,7 +4373,7 @@
       "date": "2026-07-18",
       "codename": "Tailored",
       "notes": [
-        "Worn gear got a fitting: the helm sits on the crown instead of floating, and equipped BODY ARMOUR finally shows on the torso",
+        "Worn gear got a fitting: the helm sits on the crown instead of floating, and equipped BODY ARMOR finally shows on the torso",
         "The inventory doll wears your gear live - equip a piece and watch your character change right there in the preview",
         "The sound and settings buttons got proper glyphs, and loading is a big honest LOADING with marching dots"
       ]
@@ -4392,9 +4381,9 @@
     {
       "version": "0.45.0",
       "date": "2026-07-18",
-      "codename": "Centred",
+      "codename": "Centered",
       "notes": [
-        "The world sits centred on the screen, where a world belongs",
+        "The world sits centered on the screen, where a world belongs",
         "The corner buttons speak pixel now: a proper gold speaker and gear instead of emoji",
         "The controls moved into a legend at the side - every key at a glance, rebindable in Options",
         "Entering the world shows 'Entering the Ashenreach...' instead of a silent black box while it loads"
@@ -4471,7 +4460,7 @@
         "Rank changes how you LOOK: garb brightens with every ascension and your outline turns from shadow to gold to radiant - across every class and every look",
         "Fixed: the ascension card could get stuck on screen until the next fight - it leaves politely now",
         "Fixed: a flaky load could leave the world pitch black until a reload - the renderer retries on its own",
-        "Renamed for clarity: the warrior now peaks as WARBRINGER and the paladin as Knight, so titles never collide with specialisation names"
+        "Renamed for clarity: the warrior now peaks as WARBRINGER and the paladin as Knight, so titles never collide with specialization names"
       ]
     },
     {
@@ -4479,7 +4468,7 @@
       "date": "2026-07-18",
       "codename": "The Fork in the Path",
       "notes": [
-        "Specialisations! At your first ascension, every class faces a choice of two paths - Juggernaut or Warlord, Pyromancer or Stormcaller, Plaguelord or Bonelord... fourteen identities across the roster",
+        "Specializations! At your first ascension, every class faces a choice of two paths - Juggernaut or Warlord, Pyromancer or Stormcaller, Plaguelord or Bonelord... fourteen identities across the roster",
         "A path is a permanent identity: an always-on passive theme and a SIGNATURE SKILL no tree can teach",
         "Choose in the Skills menu; your title on the stat sheet carries the path. A path is for life - choose like it matters",
         "Old saves lose nothing: the fork simply waits in Skills for any hero past level 5"
@@ -4502,11 +4491,11 @@
       "date": "2026-07-18",
       "codename": "The Bard Arrives",
       "notes": [
-        "Every place has its own music now: a warm folk tune in town, old minor wanderings in the Deepwood, drowned bells over the Mirefen, a cosy lull indoors, a pulse before the dungeon plunge - and bosses get their own menace",
+        "Every place has its own music now: a warm folk tune in town, old minor wanderings in the Deepwood, drowned bells over the Mirefen, a cozy lull indoors, a pulse before the dungeon plunge - and bosses get their own menace",
         "Tracks crossfade instead of cutting, and the whole score plays through a touch of echo",
         "The world hums underneath: birdsong in the greenwood, drips and frogs in the bog, wind in the old trees, a crackling hearth indoors",
         "Six new sounds: the clink of equipping steel, a chest's creak and shine, the fast-travel rush, a skill settling into the mind, the anvil's answer, and the growl of something noticing you",
-        "Still not a single audio file - every note is synthesised live, like the sprites"
+        "Still not a single audio file - every note is synthesized live, like the sprites"
       ]
     },
     {
@@ -4516,7 +4505,7 @@
       "notes": [
         "The skill tree looks like a tree: three named paths, tier badges from I to CAP, connector lines, and the numbers on every skill - multiplier, stat, cost - before you commit",
         "Nodes you can afford glow. Learning them still feels as permanent as it is.",
-        "The stat sheet got an identity: your portrait, name and rank up top, jewellery bonuses shown as '+n worn' beside each stat",
+        "The stat sheet got an identity: your portrait, name and rank up top, jewelry bonuses shown as '+n worn' beside each stat",
         "Points to spend live in a gold chip in the header of both menus"
       ]
     },
@@ -4537,7 +4526,7 @@
       "date": "2026-07-17",
       "codename": "New Blood",
       "notes": [
-        "Three new classes! The RANGER (death at a distance, poison arrows, unmatched escapes), the PALADIN (armour outside, faith inside - hits, heals and never flinches), and the NECROMANCER (everything they touch keeps dying)",
+        "Three new classes! The RANGER (death at a distance, poison arrows, unmatched escapes), the PALADIN (armor outside, faith inside - hits, heals and never flinches), and the NECROMANCER (everything they touch keeps dying)",
         "Each comes with a full 12-node skill tree, its own look palette, and a proven path to the final boss - the balance sim clears the game with all seven classes",
         "Old saves are untouched; new heroes just have more doors"
       ]
@@ -4547,7 +4536,7 @@
       "date": "2026-07-17",
       "codename": "Mirror Mirror",
       "notes": [
-        "Character customisation! Pick your hero's look at creation: four palette styles per class - skin tones and outfit colours, the retro way",
+        "Character customization! Pick your hero's look at creation: four palette styles per class - skin tones and outfit colors, the retro way",
         "Your look follows you everywhere: the world, battles, the inventory doll",
         "Old heroes keep their classic look; new ones choose"
       ]
@@ -4571,7 +4560,7 @@
       "notes": [
         "The inventory grew a mirror: a paper doll of your hero with every worn piece laid on the body - click a piece to take it off",
         "Six new places to wear something: helmet, gloves, boots, collar, and TWO rings",
-        "Jewellery grants stats while worn: +STR charms, +INT pendants, +DEX rings - and a strength charm literally helps you carry more",
+        "Jewelry grants stats while worn: +STR charms, +INT pendants, +DEX rings - and a strength charm literally helps you carry more",
         "Sixteen new pieces across the tiers: shops stock the basics, the best drop deep or come off the bench (Scaled Greaves, Wolfstooth Collar)",
         "A live stats panel beside the doll: ATK, DEF and every granted bonus, updating as you dress"
       ]
@@ -4581,7 +4570,7 @@
       "date": "2026-07-17",
       "codename": "First Impressions",
       "notes": [
-        "The title screen is a living diorama: three mountain ridges deep, a smouldering summit, drifting fog, and the game's own monsters parading past - watch for the dragon",
+        "The title screen is a living diorama: three mountain ridges deep, a smoldering summit, drifting fog, and the game's own monsters parading past - watch for the dragon",
         "Character creation got the mirror-and-ledger treatment: your hero marches in place while stat bars compare every class at a glance",
         "The town signs its doors: GOODS, FORGE, BREWS, INN - no more hunting for the craft stations",
         "Talking is easy now: E finds whoever stands beside you and turns you toward them",
@@ -4701,7 +4690,7 @@
       "codename": "Main Street",
       "notes": [
         "Two new shops: Smith Hilda sells steel, Alchemist Vex sells brews",
-        "The Forge: pay Hilda to sharpen any weapon or armour, up to +7",
+        "The Forge: pay Hilda to sharpen any weapon or armor, up to +7",
         "Vex pays FULL price for reagents and trophies; Hilda pays 60% for steel",
         "Odo goes general goods: food, sundries, and he still buys anything"
       ]
@@ -4720,7 +4709,7 @@
     {
       "version": "0.16.0",
       "date": "2026-07-16",
-      "codename": "Neighbours",
+      "codename": "Neighbors",
       "notes": [
         "Pixelheim village grew into a real town: bigger, more houses, a shrine square",
         "People live here now - talk to them with E, Enter or Space",
@@ -4781,7 +4770,7 @@
         "New heroes wake in the village; walk to the shop, the inn, the mountain",
         "Your hero rides along as a compact HUD; I opens the inventory",
         "Old saves from any version wake up standing in town, progress intact",
-        "The hub screen retires with honour. It served well."
+        "The hub screen retires with honor. It served well."
       ]
     },
     {
@@ -4824,7 +4813,7 @@
       "notes": [
         "The game has sound: hits, heals, coins, level-ups, loot drops",
         "Three chiptune tracks: the title theme, the overworld, and battle",
-        "Everything is synthesised live in your browser, no audio files",
+        "Everything is synthesized live in your browser, no audio files",
         "Mute button top right; your choice is remembered"
       ]
     },
@@ -4858,7 +4847,7 @@
       "notes": [
         "Five new floors beneath the mountain, for those who beat the dragon",
         "New monsters: Bone Knight, Shade, Mimic, Fire Imp, and Morvax the Deathless",
-        "New gear: Obsidian Blade, Runic Armour, Greater Health Potions",
+        "New gear: Obsidian Blade, Runic Armor, Greater Health Potions",
         "Beat the dragon before this update? Floor 11 is already open for you"
       ]
     },

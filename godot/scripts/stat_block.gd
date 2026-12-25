@@ -35,7 +35,7 @@ static func headline(hero: HeroState, pack: InventoryState) -> HBoxContainer:
 	# Armour's own icon and word: the defence stat's shield and DEF are one
 	# share of it (the Stats sheet showed the two numbers under one shield,
 	# then under one name, PIX-629).
-	line.add_child(_headline("armor", "Armour", HeroRules.total_defense(hero, pack)))
+	line.add_child(_headline("armor", "Armor", HeroRules.total_defense(hero, pack)))
 	return line
 
 

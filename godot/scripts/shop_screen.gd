@@ -948,7 +948,7 @@ static func number_line(key: String, value: int, step: int) -> HBoxContainer:
 	var art := StatBlock.icon({"damage": "attack"}.get(key, key))
 	art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(art)
-	var said := Text.t("Damage %d") % value if key == "damage" else (Text.t("Armour %d") % value if key == "armor" else "+%d %s" % [value, Text.t(Skills.ABBR.get(key, key))])
+	var said := Text.t("Damage %d") % value if key == "damage" else (Text.t("Armor %d") % value if key == "armor" else "+%d %s" % [value, Text.t(Skills.ABBR.get(key, key))])
 	line.add_child(UiStyle.label(said, UiStyle.reading(14), UiStyle.INK))
 	if step != 0:
 		line.add_child(UiStyle.trend(step > 0))
@@ -1130,7 +1130,7 @@ static func _tempered(instance: Dictionary) -> String:
 	if item.has("damage"):
 		parts.append(Text.t("Damage %d") % (int(item["damage"]) + after))
 	if item.has("armor"):
-		parts.append(Text.t("Armour %d") % (int(item["armor"]) + after))
+		parts.append(Text.t("Armor %d") % (int(item["armor"]) + after))
 	return "" if parts.is_empty() else "\n\n" + Text.t("Tempered: %s") % ", ".join(parts)
 
 
@@ -1145,7 +1145,7 @@ static func _lines(item_id: String, instance := {}) -> Array[String]:
 		# What it hits with (PIX-183): the stat a swing of it adds.
 		lines.append(Text.t("Scales with %s") % Text.t(Skills.ABBR.get(String(item.get("scaling", "strength")), "STR")))
 	if item.has("armor"):
-		lines.append(Text.t("Armour %d") % (int(item["armor"]) + bonus))
+		lines.append(Text.t("Armor %d") % (int(item["armor"]) + bonus))
 	for stat: String in item.get("grants", {}):
 		lines.append("+%d %s" % [item["grants"][stat], Text.t(Skills.ABBR.get(stat, stat))])
 	if not InventoryState.shown_affixes(instance).is_empty():

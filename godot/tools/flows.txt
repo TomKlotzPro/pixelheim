@@ -916,7 +916,7 @@ homecoming | --map town --hunted tidecaller reveal | open=reveal_screen home=wen
 tidecaller-bar | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.007 --wait 4 | map=seacave_grotto fell=1 bossbar=none shortcut=open wayout=\(30, 4\);\(24, 12\) | dungeon combat
 tidecaller-tick | --map seacave_grotto --at 23,12 fight --foe tidecaller --foe-left 0.2 --foe-ail poison --wait 3 | map=seacave_grotto fell=1 bossbar=none | dungeon combat
 tidecaller-felled | --map seacave_grotto --at 23,12 fight hurt --foe tidecaller --foe-left 0.5 die --wait 0.5 | map=town_inn bossbar=none | dungeon combat
-tidecaller-out | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.007 --then-walk r,r --wait 0.4 | map=saltmere cell=\(10, 2[45]\) bossbar=none | dungeon travel combat
+tidecaller-out | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.007 --then-walk r,r,e --wait 0.6 | map=saltmere cell=\(10, 2[45]\) bossbar=none | dungeon travel combat
 # The way out where the Tidecaller fell rises out of the floor (PIX-339,
 # Tom: « ça fait bizarre de tuer un boss et qu'un escalier pop »): it waits
 # out his fall and his spoils, then the floor cracks and the stair forms
@@ -950,7 +950,7 @@ jetty-head-east | --map saltmere --at 32,30 --walk d --fish land | map=saltmere 
 # window has it.
 boss-fall-words | --map seacave_grotto --at 23,12 fight kill --foe tidecaller --foe-left 0.05 --wait 0.6 --zoom play --lang en | map=seacave_grotto fell=1 bossbar=none hudclash=none | dungeon combat
 warden-fall-words | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.05 --wait 0.6 --zoom play | map=shafts_blackseam fell=1 bossbar=none hudclash=none | dungeon combat
-place-holds-hint | --map seacave_grotto --at 23,12 hints fight kill --foe tidecaller --foe-left 0.007 --then-walk r,r --wait 0.6 --zoom play | map=saltmere card=Saltmere hint=dodge toast= hudclash=none | dungeon travel combat
+place-holds-hint | --map seacave_grotto --at 23,12 hints fight kill --foe tidecaller --foe-left 0.007 --then-walk r,r,e --wait 0.8 --zoom play | map=saltmere card=Saltmere hint=dodge toast= hudclash=none | dungeon travel combat
 # A fight begun under a place's card takes it down (PIX-601: « The Whispering
 # Forest » opened a step before Old Greymaw rose, and his name showed
 # through it): the step into the forest names it, the fireball wakes him,
@@ -1063,7 +1063,7 @@ pell-home | --map town --hunted seam_warden reveal | open=reveal_screen home=pel
 # where it fell far from the ore cage, and straight up by it to the
 # pithead (PIX-292).
 seamwarden-bar | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.008 --wait 4 | map=shafts_blackseam fell=1 bossbar=none shortcut=open wayout=\(31, 4\);\(25, 11\) | dungeon combat
-seamwarden-out | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.008 --then-walk r --wait 0.4 | map=blackiron cell=\(2[78], [56]\) bossbar=none | dungeon travel combat
+seamwarden-out | --map shafts_blackseam --at 24,11 fight kill --foe seam_warden --foe-left 0.008 --then-walk r,e --wait 0.6 | map=blackiron cell=\(2[78], [56]\) bossbar=none | dungeon travel combat
 # Each region's road back out, moved along its edge so the Reach and its
 # regions lie in one plane without overlapping (PIX-269).
 mines-out | --map blackiron --at 53,30 --walk r,r,r --wait 0.4 | map=overworld | travel
@@ -1187,7 +1187,7 @@ gatehome | --map town --hunted hollow_captain reveal | open=reveal_screen home=u
 # stair a way out opens where he lay down, by it the stair alone, and
 # straight up by either (PIX-292).
 captain-bar | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --wait 5 | map=cellars_hall open=none stood=1 bossbar=none shortcut=open wayout=\(30, 3\);\(29, 8\) | dungeon combat story
-captain-out | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --then-walk r --wait 0.4 | map=cellars cell=\([45], 2[67]\) bossbar=none | dungeon travel combat
+captain-out | --map cellars_hall --at 28,8 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --then-walk r,e --wait 0.6 | map=cellars cell=\([45], 2[67]\) bossbar=none | dungeon travel combat
 captain-near | --map cellars_hall --at 30,6 fight kill --foe hollow_captain --foe-left 0.35 --keys e,e,e,e --wait 0.5 | map=cellars_hall stood=1 wayout=\(30, 3\) | dungeon combat
 captain-door | --map cellars_hall --at 30,6 fight kill --foe hollow_captain --foe-left 0.31 --keys e,e,e,e --then-walk u,u,u --wait 0.4 | map=cellars cell=\(4, 2[67]\) | dungeon travel combat
 # The Frostgate pass (PIX-169).
@@ -1219,7 +1219,7 @@ aske-home | --map town --hunted rimefang reveal | open=reveal_screen home=aske |
 # fell far from the ice slide, and straight back by it to the foot of
 # Liane's stair (PIX-292).
 rimefang-bar | --map icecave_glass --at 26,12 fight kill --foe rimefang --foe-left 0.0103 --wait 4 | map=icecave_glass fell=1 bossbar=none shortcut=open wayout=\(30, 3\);\(28, 12\) | dungeon combat
-rimefang-out | --map icecave_glass --at 26,12 fight kill --foe rimefang --foe-left 0.0103 --then-walk r,r --wait 0.4 | map=icecave cell=\([4-6], 2[45]\) bossbar=none | dungeon travel combat
+rimefang-out | --map icecave_glass --at 26,12 fight kill --foe rimefang --foe-left 0.0103 --then-walk r,r,e --wait 0.6 | map=icecave cell=\([4-6], 2[45]\) bossbar=none | dungeon travel combat
 # The mountain's gate barred to a new hero (PIX-170).
 gate | --map overworld --at 48,8 --walk u,u --wait 0.3 | map=overworld cell=\(48, 7\) open=none | travel dungeon
 # The fifth letter (PIX-253 step 8, PIX-257): with the four keepsakes home

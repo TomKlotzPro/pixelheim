@@ -209,7 +209,7 @@
         "y": 3,
         "look": "slide",
         "to": {"kind": "map", "mapId": "icecave", "x": 5, "y": 25},
-        "opened": "The ice plugging the chute in the north wall cracks and slides away: a run of black ice, worn glass-smooth, all the way down to the foot of Liane's stair. Hold on to your hat.",
+        "opened": "The north wall's ice cracks: a slide UP to Liane's stair. Don't ask.",
         "fell": "Where Rimefang fell, the ice splits over an old stair: straight back to the foot of Liane's stair.",
         "sign": "To the foot of Liane's stair"
       }

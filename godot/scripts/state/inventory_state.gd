@@ -134,12 +134,8 @@ static func gear_name(instance: Dictionary) -> String:
 	var name := Catalog.item_name(instance["itemId"])
 	# Named, not positional: French puts a deep tier after the item (PIX-196)
 	# and a fine piece's adjective before it, taking its capital ({lower}):
-	# « de qualité » before an affix's « de » stacked two (PIX-543). {s} is
-	# that adjective's plural, « Superbes gants », « Bottes épiques »: the
-	# name's first word says it, but for « Pavois », one shield.
-	var lower := name.left(1).to_lower() + name.substr(1)
-	var first := lower.get_slice(" ", 0)
-	var slots := {"item": name, "lower": lower, "s": "s" if first.ends_with("s") and first != "pavois" else ""}
+	# « de qualité » before an affix's « de » stacked two (PIX-543).
+	var slots := {"item": name, "lower": name.left(1).to_lower() + name.substr(1)}
 	var titled := name
 	if int(instance.get("deep", 0)) > 0:
 		titled = Text.t("{rarity} {item}").format(slots.merged({"rarity": deep_name(int(instance["deep"]))}))

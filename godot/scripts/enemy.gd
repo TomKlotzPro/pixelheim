@@ -100,6 +100,9 @@ const HERO_HALF := 7.0
 ## two pixels lower): a foe below them, drawn in front, may hide their feet
 ## and no more (stop_at, PIX-459).
 const HERO_FEET := 2.0
+## A foe whose head stands higher than this over its feet hides the hero
+## whole: its body opens round them (fighter.gdshader's `stands`).
+const HERO_TALL := 24.0
 ## How much nearer than it stops a foe must stand for _hold_off to count the
 ## hero as having walked up to it (PIX-463): past a float's error, short of
 ## the hero's step a tick.
@@ -342,7 +345,10 @@ func _ready() -> void:
 	farthest = body_of(fighter).x / 2.0 + near
 	add_child(sprite)
 	# Its words over its head as drawn, and over what it wears on it.
-	depth = HERO_FEET - drawing.measure_head(size)
+	var head := drawing.measure_head(size)
+	depth = HERO_FEET - head
+	if -head > HERO_TALL:
+		(sprite.material as ShaderMaterial).set_shader_parameter("stands", -rest_at.y)
 	# Fafnyr and Morvax fight with their own attacks too (PIX-150); an elite
 	# has its family's one trick (PIX-155), a named monster one of its own
 	# besides (PIX-156).

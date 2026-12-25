@@ -152,7 +152,7 @@ func test_a_chest_floats_its_loot_and_a_mimic_still_speaks() -> void:
 	var chests: Array = Interactables._data()["chests"]
 	var mimic: Dictionary = chests.filter(func(chest: Dictionary) -> bool: return chest.get("mimic", false))[0]
 	var bite: Dictionary = state.spoils.open_chest(mimic)
-	assert_eq(bite["message"], "The chest bares its teeth\u00a0- a mimic!", "not loot: words")
+	assert_eq(bite["message"], "The chest bares its teeth — a mimic!", "not loot: words")
 	assert_true(Gains.is_empty(bite["gains"]))
 	var nook: Dictionary = chests.filter(func(chest: Dictionary) -> bool: return chest["id"] == "town_nook")[0]
 	var opened: Dictionary = state.spoils.open_chest(nook)

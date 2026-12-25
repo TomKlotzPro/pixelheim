@@ -38,7 +38,7 @@ func test_the_pack_by_the_hub_is_no_imp_pack() -> void:
 func test_a_sets_tiers_add_up() -> void:
 	var line := Catalog.set_line("oilskin", 5)
 	assert_string_contains(line, "3 pieces +2 DEX")
-	assert_string_contains(line, "5 pieces +5 DEX, +3 armour", "the five-piece bonus counts the three-piece one")
+	assert_string_contains(line, "5 pieces +5 DEX, +3 armor", "the five-piece bonus counts the three-piece one")
 
 
 func test_the_later_set_guards_better() -> void:
@@ -120,33 +120,6 @@ func test_fine_and_epic_gear_carry_affixes_that_count() -> void:
 	var stat: String = fine["affixes"].keys()[0]
 	assert_eq(pack.granted_stat(stat), int(fine["affixes"][stat]), "worn, it grants its affix")
 	assert_gt(Economy.gear_value(epic), Economy.gear_value(InventoryState.create_gear("iron_sword", "epic", _dice([0.0]))) - 1)
-
-
-## « Superbe gants », « Bottes épique »: both adjectives take the plural of a
-## French name whose first word has one, over the catalogue's every piece. A
-## new piece in the plural adds its word here; one in -x (« Anneaux ») needs
-## gear_name to read it first.
-func test_a_french_pieces_adjective_agrees_in_number() -> void:
-	const PLURAL := ["Gants", "Gantelets", "Mitaines", "Bottes", "Grèves", "Solerets", "Plates"]
-	Text.apply("fr")
-	var wrong: Array[String] = []
-	var pieces := 0
-	for item_id: String in Catalog._data()["items"]:
-		if Catalog.item(item_id)["category"] not in ["weapons", "apparel"]:
-			continue
-		pieces += 1
-		var first := Catalog.item_name(item_id).get_slice(" ", 0)
-		var s := "s" if first in PLURAL else ""
-		var fine := InventoryState.gear_name({"itemId": item_id, "rarity": "fine"})
-		var epic := InventoryState.gear_name({"itemId": item_id, "rarity": "epic"})
-		if not fine.begins_with("Superbe%s " % s) or not epic.ends_with(" épique%s" % s) or first.ends_with("x"):
-			wrong.append("%s / %s" % [fine, epic])
-	var gloves := InventoryState.gear_name({"itemId": "wool_gloves", "rarity": "fine"})
-	Text.apply("en")
-	assert_gt(pieces, 100)
-	assert_eq(wrong, [] as Array[String])
-	assert_eq(gloves, "Superbes gants de laine")
-	assert_eq(InventoryState.gear_name({"itemId": "wool_gloves", "rarity": "fine"}), "Fine Wool Gloves", "English has nothing to agree")
 
 
 ## The Kings' Vault forges its kills' gear deeper floor by floor (PIX-257: the

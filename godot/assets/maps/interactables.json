@@ -207,7 +207,7 @@
         "itemId": "fenwicks_locket",
         "qty": 1
       },
-      "said": "Under the straw of the end cell: a brass locket on a broken chain. A girl smiles out of it. Fenwick's sister."
+      "said": "Under the straw of the end cell: a silver locket on a broken chain. A girl smiles out of it. Fenwick's sister."
     },
     {
       "id": "cellars_armoury",
@@ -290,7 +290,7 @@
         "kind": "gear",
         "itemId": "bone_dry_boots"
       },
-      "said": "The smugglers' own hoard, one creek and one raft from anybody with wet feet. Inside, a pair of boots, bone dry. They knew their tides."
+      "said": "The smugglers' hoard. Nobody gets here with dry feet. Inside, a pair of boots, bone dry. They knew their tides."
     },
     {
       "id": "icecave_frozen",

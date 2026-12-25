@@ -18,7 +18,7 @@ const ROLES := ["warrior", "mage", "rogue", "cleric", "ranger", "paladin", "necr
 const STATS := ["maxHp", "maxMp", "strength", "intelligence", "dexterity", "defense"]
 const STAT_NAMES := {
 	"maxHp": "Health", "mana": "Mana", "energy": "Energy", "strength": "Strength",
-	"intelligence": "Intelligence", "dexterity": "Dexterity", "defense": "Defence",
+	"intelligence": "Intelligence", "dexterity": "Dexterity", "defense": "Defense",
 }
 const STAT_TAGS := {"maxHp": "HP", "strength": "STR", "intelligence": "INT", "dexterity": "DEX", "defense": "DEF"}
 ## A short name's room beside its icon: « FOR », « DÉF », "STR".
