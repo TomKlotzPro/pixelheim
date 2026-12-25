@@ -1,0 +1,415 @@
+{
+ "golem": {
+  "cell": [
+   80,
+   80
+  ],
+  "foot": [
+   40,
+   68
+  ],
+  "rows": [
+   "towards",
+   "away"
+  ],
+  "columns": {
+   "idle": {
+    "at": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "at": 4,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "windup": {
+    "at": 10,
+    "frames": 3,
+    "fps": 6,
+    "loop": false
+   },
+   "attack": {
+    "at": 13,
+    "frames": 3,
+    "fps": 12,
+    "loop": false
+   },
+   "hurt": {
+    "at": 16,
+    "frames": 1,
+    "fps": 8,
+    "loop": false
+   },
+   "death": {
+    "at": 17,
+    "frames": 5,
+    "fps": 8,
+    "loop": false
+   }
+  },
+  "body": [
+   18,
+   24,
+   44,
+   44
+  ],
+  "lift": 0
+ },
+ "yeti": {
+  "cell": [
+   80,
+   80
+  ],
+  "foot": [
+   40,
+   68
+  ],
+  "rows": [
+   "towards",
+   "away"
+  ],
+  "columns": {
+   "idle": {
+    "at": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "at": 4,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "windup": {
+    "at": 10,
+    "frames": 3,
+    "fps": 6,
+    "loop": false
+   },
+   "attack": {
+    "at": 13,
+    "frames": 3,
+    "fps": 12,
+    "loop": false
+   },
+   "hurt": {
+    "at": 16,
+    "frames": 1,
+    "fps": 8,
+    "loop": false
+   },
+   "death": {
+    "at": 17,
+    "frames": 5,
+    "fps": 8,
+    "loop": false
+   }
+  },
+  "body": [
+   22,
+   28,
+   36,
+   40
+  ],
+  "lift": 0
+ },
+ "frost_mammoth": {
+  "cell": [
+   80,
+   80
+  ],
+  "foot": [
+   40,
+   68
+  ],
+  "rows": [
+   "towards",
+   "away"
+  ],
+  "columns": {
+   "idle": {
+    "at": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "at": 4,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "windup": {
+    "at": 10,
+    "frames": 3,
+    "fps": 6,
+    "loop": false
+   },
+   "attack": {
+    "at": 13,
+    "frames": 3,
+    "fps": 12,
+    "loop": false
+   },
+   "hurt": {
+    "at": 16,
+    "frames": 1,
+    "fps": 8,
+    "loop": false
+   },
+   "death": {
+    "at": 17,
+    "frames": 5,
+    "fps": 8,
+    "loop": false
+   }
+  },
+  "body": [
+   10,
+   24,
+   58,
+   44
+  ],
+  "lift": 0
+ },
+ "wendigo": {
+  "cell": [
+   80,
+   80
+  ],
+  "foot": [
+   40,
+   68
+  ],
+  "rows": [
+   "towards",
+   "away"
+  ],
+  "columns": {
+   "idle": {
+    "at": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "at": 4,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "windup": {
+    "at": 10,
+    "frames": 3,
+    "fps": 6,
+    "loop": false
+   },
+   "attack": {
+    "at": 13,
+    "frames": 3,
+    "fps": 12,
+    "loop": false
+   },
+   "hurt": {
+    "at": 16,
+    "frames": 1,
+    "fps": 8,
+    "loop": false
+   },
+   "death": {
+    "at": 17,
+    "frames": 5,
+    "fps": 8,
+    "loop": false
+   }
+  },
+  "body": [
+   28,
+   26,
+   24,
+   42
+  ],
+  "lift": 0
+ },
+ "wyvern": {
+  "cell": [
+   80,
+   80
+  ],
+  "foot": [
+   40,
+   68
+  ],
+  "rows": [
+   "towards",
+   "away"
+  ],
+  "columns": {
+   "idle": {
+    "at": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "at": 4,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "windup": {
+    "at": 10,
+    "frames": 3,
+    "fps": 6,
+    "loop": false
+   },
+   "attack": {
+    "at": 13,
+    "frames": 3,
+    "fps": 12,
+    "loop": false
+   },
+   "hurt": {
+    "at": 16,
+    "frames": 1,
+    "fps": 8,
+    "loop": false
+   },
+   "death": {
+    "at": 17,
+    "frames": 5,
+    "fps": 8,
+    "loop": false
+   }
+  },
+  "body": [
+   22,
+   22,
+   36,
+   26
+  ],
+  "lift": 22
+ },
+ "frost_drake": {
+  "cell": [
+   80,
+   80
+  ],
+  "foot": [
+   40,
+   68
+  ],
+  "rows": [
+   "towards",
+   "away"
+  ],
+  "columns": {
+   "idle": {
+    "at": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "at": 4,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "windup": {
+    "at": 10,
+    "frames": 3,
+    "fps": 6,
+    "loop": false
+   },
+   "attack": {
+    "at": 13,
+    "frames": 3,
+    "fps": 12,
+    "loop": false
+   },
+   "hurt": {
+    "at": 16,
+    "frames": 1,
+    "fps": 8,
+    "loop": false
+   },
+   "death": {
+    "at": 17,
+    "frames": 5,
+    "fps": 8,
+    "loop": false
+   }
+  },
+  "body": [
+   14,
+   28,
+   52,
+   40
+  ],
+  "lift": 0
+ },
+ "dragon": {
+  "cell": [
+   112,
+   96
+  ],
+  "foot": [
+   56,
+   84
+  ],
+  "rows": [
+   "towards",
+   "away"
+  ],
+  "columns": {
+   "idle": {
+    "at": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "at": 4,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "windup": {
+    "at": 10,
+    "frames": 3,
+    "fps": 6,
+    "loop": false
+   },
+   "attack": {
+    "at": 13,
+    "frames": 3,
+    "fps": 12,
+    "loop": false
+   },
+   "hurt": {
+    "at": 16,
+    "frames": 1,
+    "fps": 8,
+    "loop": false
+   },
+   "death": {
+    "at": 17,
+    "frames": 5,
+    "fps": 8,
+    "loop": false
+   }
+  },
+  "body": [
+   20,
+   32,
+   72,
+   52
+  ],
+  "lift": 0
+ }
+}

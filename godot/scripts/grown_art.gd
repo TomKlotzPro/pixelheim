@@ -64,6 +64,27 @@ const PATTERNS := {
 	"bone": ["..........", "...-......", "...-......", "........+.", "..........", "-.........", ".-....+..."],
 }
 
+## The packs' sheets they are made from, by kind: what the common foes wore
+## before our own hand drew them (PunyArt.MONSTERS), kept for these alone.
+## `size`: how many times its sheet's size a kind's named ones are drawn,
+## where their fight's own (Enemy.growth, the size their look was drawn at)
+## would stand them no taller than a common foe of ours.
+const KINS := {
+	"wolf": {"sheet": "beasts/Gray-Wolf-32x32.png", "family": "beast"},
+	"skeleton": {"sheet": "mini/Skeleton-Soldier.png", "family": "mini", "size": 3},
+	"boneknight": {"sheet": "mini/Skeleton-Soldier.png", "family": "mini", "size": 3},
+	"wyvern": {"sheet": "mini/YellowDragon.png", "family": "mini", "frame": 32, "size": 3},
+	"dragon": {"sheet": "mini/RedDragon.png", "family": "mini", "frame": 32},
+	"troll": {"sheet": "mini/Minotaur.png", "family": "mini", "size": 3},
+	"mimic": {"sheet": "beasts/Purple-Spider-32x32.png", "family": "beast"},
+	"king_slime": {"sheet": "mini/KingSlimeBlue.png", "family": "mini"},
+	"iron_demon": {"sheet": "mini/ArmouredRedDemon.png", "family": "mini", "size": 3},
+	"hollow_guard": {"sheet": "mini/SwordsmanCyan.png", "family": "mini", "size": 3, "tint": Color(1, 1, 1, 0.78)},
+	"shade": {"sheet": "mini/Wendigo.png", "family": "mini", "size": 3},
+	"wendigo": {"sheet": "mini/Wendigo.png", "family": "mini", "size": 3},
+	"frost_drake": {"sheet": "mini/WhiteDragon.png", "family": "mini", "frame": 32, "size": 3},
+}
+
 static var _built := {}
 ## The tick a frame was last drawn in, whoever's.
 static var _ticked := -1
@@ -74,6 +95,8 @@ var frames := SpriteFrames.new()
 var shining: SpriteFrames
 
 var _size: int
+## The size its look's own drawings were made at (GrownPen.stamp).
+var _made: int
 var _look: Dictionary
 ## Each ramp's first ink by its letter, each ink's colour (as the pictures'
 ## bytes hold it), the stuff of each ramp, and which inks shine.
@@ -100,19 +123,24 @@ var _glow_image: Image
 var _glow_texture: ImageTexture
 
 
+## How many times its kind's sheet `fighter` is drawn.
+static func size_of(fighter: Dictionary) -> int:
+	return maxi(Enemy.growth(fighter), int(KINS[fighter["id"]].get("size", 1)))
+
+
 ## `fighter`'s drawing at the size it stands (Enemy.drawn_size): one for the
 ## session.
 static func of(fighter: Dictionary) -> GrownArt:
-	return drawn(String(fighter.get("named", "fafnyr" if fighter.has("bells") else "")), fighter["id"], Enemy.drawn_size(fighter))
+	return drawn(String(fighter.get("named", "fafnyr" if fighter.has("bells") else "")), fighter["id"], size_of(fighter), Enemy.growth(fighter))
 
 
-## `look` over the frames of the monster `kind`, `size` times as big: a
-## scene's Fafnyr (Cutscene), smaller than the fight's in some.
-static func drawn(look: String, kind: String, size: int) -> GrownArt:
-	var art := PunyArt.monster(kind)
-	var key := "%s|%s|%d" % [look, art["sheet"], size]
+## `look` over the frames of the monster `kind`, `size` times as big, its own
+## drawings made at `made` times: a scene's Fafnyr (Cutscene), smaller than
+## the fight's in some.
+static func drawn(look: String, kind: String, size: int, made: int) -> GrownArt:
+	var key := "%s|%s|%d" % [look, KINS[kind]["sheet"], size]
 	if not _built.has(key):
-		_built[key] = GrownArt.new(PunyArt.frames(art), size, GrownLooks.of(look, size))
+		_built[key] = GrownArt.new(PunyArt.frames(KINS[kind]), size, GrownLooks.of(look, made), made)
 	return _built[key]
 
 
@@ -121,19 +149,20 @@ static func drawn(look: String, kind: String, size: int) -> GrownArt:
 static func asleep(fighter: Dictionary, way: String) -> GrownArt:
 	var key := "%s|asleep|%s" % [fighter["named"], way]
 	if not _built.has(key):
-		var kin: SpriteFrames = PunyArt.frames(PunyArt.monster(fighter["id"])).duplicate()
+		var kin: SpriteFrames = PunyArt.frames(KINS[fighter["id"]]).duplicate()
 		var rest := PunyArt.pick(kin, "idle", way)
 		for anim in kin.get_animation_names():
 			if anim != rest:
 				kin.remove_animation(anim)
-		var sleeping := GrownArt.new(kin, Enemy.drawn_size(fighter), GrownLooks.asleep(fighter["named"]))
+		var sleeping := GrownArt.new(kin, size_of(fighter), GrownLooks.asleep(fighter["named"]), Enemy.growth(fighter))
 		sleeping.finish()
 		_built[key] = sleeping
 	return _built[key]
 
 
-func _init(kin: SpriteFrames, size: int, look: Dictionary) -> void:
+func _init(kin: SpriteFrames, size: int, look: Dictionary, made: int) -> void:
 	_size = size
+	_made = made
 	_look = look
 	_colours.resize(256)
 	_shines.resize(256)
@@ -377,7 +406,7 @@ func _begin(cell: Dictionary) -> void:
 func _marked(wide: int, tall: int) -> PackedByteArray:
 	_break_up(_inks, wide, tall, _by)
 	var blade := _ink(_look["sweep"][0]) if _look.has("blade") else CLEAR
-	var pen := GrownPen.new(_inks, wide, tall, _size, _by + Vector2i(PAD, PAD), _first, blade)
+	var pen := GrownPen.new(_inks, wide, tall, float(_size) / _made, _by + Vector2i(PAD, PAD), _first, blade)
 	GrownLooks.grow(_look, pen, _way)
 	_stamp(pen, _way, "behind", true)
 	_stamp(pen, _way, "over", false)

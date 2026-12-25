@@ -867,9 +867,9 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 ## the Night of Bells' is (GrownArt); null for anybody else.
 static func _drawn_anew(step: Dictionary) -> GrownArt:
 	var size := int(step.get("scale", 1))
-	if size < 2 or step.get("sheet", "") != PunyArt.monster("dragon")["sheet"]:
+	if size < 2 or step.get("sheet", "") != GrownArt.KINS["dragon"]["sheet"]:
 		return null
-	return GrownArt.drawn("fafnyr", "dragon", size)
+	return GrownArt.drawn("fafnyr", "dragon", size, size)
 
 
 ## The scene's dragons drawn ahead of their steps: half a frame of him each

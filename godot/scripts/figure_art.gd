@@ -31,6 +31,7 @@ const BEAST := {
 const SECONDS := {"attack": 0.3, "sword": 4 / 14.0, "bow": 4 / 12.0, "staff": 0.3, "drink": 0.4, "hurt": 0.25}
 
 static var _tables := {}
+static var _lit := {}
 
 
 static func ours(spec: Dictionary) -> bool:
@@ -49,6 +50,15 @@ static func texture(spec: Dictionary) -> Texture2D:
 	return load(FOLDER + String(spec["sheet"]) + ".png")
 
 
+## What shines of a figure in the dark (the "_lit" sheet beside its own), cut
+## as it is; null for one with none.
+static func lit(spec: Dictionary) -> SpriteFrames:
+	var path := FOLDER + String(spec["sheet"]) + "_lit.png"
+	if not _lit.has(path):
+		_lit[path] = cut(load(path), PunyArt._mirrored(load(path)), about(spec["sheet"])) if ours(spec) and ResourceLoader.exists(path) else null
+	return _lit[path]
+
+
 static func cell(spec: Dictionary) -> Vector2i:
 	return _pair(about(spec["sheet"])["cell"])
 
@@ -62,6 +72,12 @@ static func feet(spec: Dictionary) -> float:
 ## Where a sprite centred on its cell goes for the figure to stand on its node.
 static func lift(spec: Dictionary) -> float:
 	return GROUND - feet(spec)
+
+
+## The middle of its body from its node: where a blow lands on it.
+static func chest(spec: Dictionary) -> Vector2:
+	var said := about(spec["sheet"])
+	return Vector2(0, float(said["body"][1]) + float(said["body"][3]) / 2.0 - _pair(said["foot"]).y + GROUND).round()
 
 
 static func walk_of(spec: Dictionary) -> Dictionary:
@@ -81,6 +97,10 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 	var ways := PERSON if image.get_height() / size.y == 3 else BEAST
 	var out := SpriteFrames.new()
 	out.remove_animation("default")
+	# What it stands on, for its shadow: its body's width along its ground
+	# line, whatever of it flies above (EnemyDrawing.ground_shadow).
+	if said.has("body"):
+		out.set_meta(&"stands", Rect2i(int(said["body"][0]), int(said["foot"][1]), int(said["body"][2]), 0))
 	for action: String in said["columns"]:
 		var column: Dictionary = said["columns"][action]
 		var count := int(column["frames"])

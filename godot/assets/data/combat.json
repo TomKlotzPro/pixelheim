@@ -1696,7 +1696,7 @@
       }
     },
     "stands": {
-      "about": "How wide a foe stands for the fight, either side of its feet, and how high, in pixels (a boss's times its `scale`): how near the hero it stops, beside them or below them, and so how far its bite reaches from there (Enemy.edge_of, stop_at). The numbers its figure had when the fights were tuned, never measured off the picture it wears: ours are bigger, and a wider wolf bit from further off.",
+      "about": "How wide a foe stands for the fight, either side of its feet, and how high, in pixels (a boss's times its `scale`): how near the hero it stops, beside them or below them, and so how far its bite reaches from there (Enemy.edge_of, stop_at). They are what its figure measured when the fights were tuned, never read off the picture it wears: ours are twice as big, and a wider wolf would bite from further off. The third, for the few drawn so wide that they would stand on the hero (their half-width past half of itself): how many pixels further out its flank is, its body for blows, its stop and its bite all moved out by as many, so a blade reaches as far past where it stands, and its bite is as easily stepped out of, as ever (Reach.wider).",
       "slime": [
         6,
         15
@@ -1715,7 +1715,8 @@
       ],
       "wolf": [
         7,
-        14
+        14,
+        1
       ],
       "orc": [
         7,
@@ -1727,11 +1728,13 @@
       ],
       "golem": [
         7,
-        11
+        11,
+        4
       ],
       "troll": [
         7,
-        10
+        10,
+        1
       ],
       "wyvern": [
         12,
@@ -1739,7 +1742,8 @@
       ],
       "dragon": [
         12,
-        19
+        19,
+        6
       ],
       "boneknight": [
         7,
@@ -1775,7 +1779,8 @@
       ],
       "king_slime": [
         6,
-        11
+        11,
+        6
       ],
       "goblin_digger": [
         6,
@@ -1807,11 +1812,13 @@
       ],
       "frost_wolf": [
         7,
-        14
+        14,
+        1
       ],
       "yeti": [
         7,
-        11
+        11,
+        2
       ],
       "wendigo": [
         8,
@@ -1819,11 +1826,13 @@
       ],
       "frost_mammoth": [
         7,
-        11
+        11,
+        8
       ],
       "frost_drake": [
         12,
-        19
+        19,
+        1
       ]
     },
     "bite": {

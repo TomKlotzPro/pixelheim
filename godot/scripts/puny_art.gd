@@ -395,8 +395,6 @@ const DYED := {
 		"skin": ["f7d099", "f6a954", "c16e38", "743a1d"],
 	},
 	"medieval/characters/Archer.png": {"cloth": ["8b9e0f", "616f05", "455000", "1f2c00"]},
-	# The wolf's coat, its outline left dark (the frost wolf, PIX-669).
-	"beasts/Gray-Wolf-32x32.png": {"coat": ["8c8c8c", "808080", "626262", "454545", "252525"]},
 }
 ## The colours a dye names, each the middle of its ramp (`_ramp`).
 const SHADES := {
@@ -406,7 +404,7 @@ const SHADES := {
 	"teal": "2f8a83", "orange": "d0742c", "soot": "3d3a40", "sage": "8fa475", "lilac": "a28ccf",
 	"navy": "2f3f73", "rust": "9c4a28", "yellow": "d9b23a", "lime": "93b83e", "slate": "5d6b80",
 	"pink": "cf7898", "sky": "6fa8d8", "forest": "2f5a34", "gold": "c09030", "maroon": "6e2030",
-	"cream": "e3d2a2", "mustard": "a8902a", "plum": "6e2e5e", "frost": "9fb8d4",
+	"cream": "e3d2a2", "mustard": "a8902a", "plum": "6e2e5e",
 }
 ## A child (PIX-409): a Puny figure made smaller on the world's grid at 1x,
 ## never drawn at a fraction (the farmers at 0.75 drew uneven pixels). Out
@@ -431,51 +429,41 @@ const RESTYLED := {
 ## The farm animals' outline, sampled once from ninth-jedi's frames.
 const OUTLINE := Color.BLACK
 
-## The bestiary by monster id: the closest creature Shade drew, tinted where
-## one sheet stands in for a kin (bone knights, ghosts, shades). Every kind
-## is drawn at its sheet's 1x on the art's grid (PIX-314: a troll, a king
-## slime or a dragon grown by a fraction drew its pixels uneven, fatter than
-## everything round it); a kind drawn bigger would say so as a whole
-## `scale`, and a boss is grown a whole size more (Enemy.drawn_size).
+## The bestiary by monster id, drawn by our own hand (FigureArt): one sheet a
+## kind, at the world's 1x. A named one of a kind is another drawing, still
+## made from the packs' (GrownArt.KINS).
 const MONSTERS := {
-	"slime": {"sheet": "characters/Slime.png", "family": "strip"},
-	"goblin": {"sheet": "characters/aligned/Orc-Peon-Red.png", "family": "puny", "attack": "sword"},
-	"orc": {"sheet": "characters/aligned/Orc-Grunt.png", "family": "puny", "attack": "sword"},
-	"troll": {"sheet": "mini/Minotaur.png", "family": "mini"},
-	"wolf": {"sheet": "beasts/Gray-Wolf-32x32.png", "family": "beast"},
-	"skeleton": {"sheet": "mini/Skeleton-Soldier.png", "family": "mini"},
-	"boneknight": {"sheet": "mini/Skeleton-Soldier.png", "family": "mini", "tint": Color(0.7, 0.72, 0.85)},
-	"ghost": {"sheet": "mini/Yeti.png", "family": "mini", "tint": Color(0.75, 0.9, 1.0, 0.72)},
-	"shade": {"sheet": "mini/Wendigo.png", "family": "mini", "tint": Color(0.45, 0.38, 0.6)},
-	"golem": {"sheet": "mini/Mammoth.png", "family": "mini", "tint": Color(0.75, 0.75, 0.72)},
-	"imp": {"sheet": "mini/RedDemon.png", "family": "mini"},
-	"wyvern": {"sheet": "mini/YellowDragon.png", "family": "mini", "frame": 32},
-	"dragon": {"sheet": "mini/RedDragon.png", "family": "mini", "frame": 32},
-	"mimic": {"sheet": "beasts/Purple-Spider-32x32.png", "family": "beast"},
-	# Saltmere's coast (PIX-165): Mini World's crabs, smugglers and a slime king.
-	"crab": {"sheet": "mini/GiantCrab.png", "family": "mini"},
-	"pirate": {"sheet": "mini/PirateGrunt.png", "family": "mini"},
-	"pirate_gunner": {"sheet": "mini/PirateGunner.png", "family": "mini"},
-	"pirate_captain": {"sheet": "mini/PirateCaptain.png", "family": "mini"},
-	"king_slime": {"sheet": "mini/KingSlimeBlue.png", "family": "mini"},
-	# The Blackiron shafts (PIX-167).
-	"goblin_digger": {"sheet": "mini/ClubGoblin.png", "family": "mini"},
-	"goblin_spear": {"sheet": "mini/SpearGoblin.png", "family": "mini"},
-	"iron_demon": {"sheet": "mini/ArmouredRedDemon.png", "family": "mini"},
-	# Greyhold (PIX-168): turncoats in the red cloaks, and the fort's dead
-	# garrison, the same cyan as the living guard, gone pale.
-	"turncoat": {"sheet": "mini/SwordsmanRed.png", "family": "mini"},
-	"turncoat_bowman": {"sheet": "mini/BowmanRed.png", "family": "mini"},
-	"cutthroat": {"sheet": "mini/AssasinRed.png", "family": "mini"},
-	"hollow_guard": {"sheet": "mini/SwordsmanCyan.png", "family": "mini", "tint": Color(0.72, 0.88, 1.0, 0.78)},
-	# The Frostgate pass (PIX-169): Mini World's frostborn as themselves, a
-	# wolf gone white (its coat dyed, PIX-669: a tint over the grey sheet
-	# left it near black), and the white dragon as a frost drake.
-	"frost_wolf": {"sheet": "beasts/Gray-Wolf-32x32.png", "family": "beast", "dye": {"coat": "frost"}},
-	"yeti": {"sheet": "mini/Yeti.png", "family": "mini"},
-	"wendigo": {"sheet": "mini/Wendigo.png", "family": "mini"},
-	"frost_mammoth": {"sheet": "mini/Mammoth.png", "family": "mini"},
-	"frost_drake": {"sheet": "mini/WhiteDragon.png", "family": "mini", "frame": 32},
+	"slime": {"sheet": "beasts/slime", "family": "ours"},
+	"wolf": {"sheet": "beasts/wolf", "family": "ours"},
+	"frost_wolf": {"sheet": "beasts/frost_wolf", "family": "ours"},
+	"crab": {"sheet": "beasts/crab", "family": "ours"},
+	"ghost": {"sheet": "beasts/ghost", "family": "ours"},
+	"shade": {"sheet": "beasts/shade", "family": "ours"},
+	"mimic": {"sheet": "beasts/mimic", "family": "ours"},
+	"king_slime": {"sheet": "beasts/king_slime", "family": "ours"},
+	"golem": {"sheet": "great/golem", "family": "ours"},
+	"yeti": {"sheet": "great/yeti", "family": "ours"},
+	"frost_mammoth": {"sheet": "great/frost_mammoth", "family": "ours"},
+	"wendigo": {"sheet": "great/wendigo", "family": "ours"},
+	"wyvern": {"sheet": "great/wyvern", "family": "ours"},
+	"frost_drake": {"sheet": "great/frost_drake", "family": "ours"},
+	"dragon": {"sheet": "great/dragon", "family": "ours"},
+	"goblin": {"sheet": "foes/goblin", "family": "ours"},
+	"skeleton": {"sheet": "foes/skeleton", "family": "ours"},
+	"orc": {"sheet": "foes/orc", "family": "ours"},
+	"goblin_digger": {"sheet": "foes/goblin_digger", "family": "ours"},
+	"goblin_spear": {"sheet": "foes/goblin_spear", "family": "ours"},
+	"pirate": {"sheet": "foes/pirate", "family": "ours"},
+	"pirate_gunner": {"sheet": "foes/pirate_gunner", "family": "ours"},
+	"pirate_captain": {"sheet": "foes/pirate_captain", "family": "ours"},
+	"boneknight": {"sheet": "foes/boneknight", "family": "ours"},
+	"turncoat": {"sheet": "foes/turncoat", "family": "ours"},
+	"turncoat_bowman": {"sheet": "foes/turncoat_bowman", "family": "ours"},
+	"cutthroat": {"sheet": "foes/cutthroat", "family": "ours"},
+	"hollow_guard": {"sheet": "foes/hollow_guard", "family": "ours"},
+	"imp": {"sheet": "foes/imp", "family": "ours"},
+	"iron_demon": {"sheet": "foes/iron_demon", "family": "ours"},
+	"troll": {"sheet": "foes/troll", "family": "ours"},
 }
 
 static var _frames_cache := {}
@@ -799,8 +787,6 @@ static func look_of(spec: Dictionary) -> String:
 	var worn := dye.keys().filter(func(part: String) -> bool: return parts.has(part))
 	worn.sort()
 	var look := "%s|%s" % [spec["sheet"], ",".join(worn.map(func(part: String) -> String: return "%s=%s" % [part, dye[part]]))]
-	if spec.get("small", false):
-		look += "|small"
 	return look + "|child" if spec.get("child", false) else look
 
 
@@ -877,11 +863,10 @@ static func monster(id: String) -> Dictionary:
 	return MONSTERS.get(id, MONSTERS["slime"])
 
 
-## `spec` at half its size (PIX-489: the two a slain slime bursts into): its
-## sheet with every other pixel kept, so the small one's pixels are the
-## world's own, whole and square, as a sprite scaled by half never is.
+## `spec` half its size (PIX-489: the two a slain slime bursts into): a sheet
+## of its own, drawn small.
 static func small(spec: Dictionary) -> Dictionary:
-	return spec.merged({"small": true, "frame": frame_size(spec) / 2}, true)
+	return spec.merged({"sheet": String(spec["sheet"]) + "_small"}, true)
 
 
 static func frame_size(spec: Dictionary) -> int:
@@ -898,11 +883,6 @@ static func sheet_texture(spec: Dictionary) -> Texture2D:
 	if spec.has("head"):
 		return outfit_texture(spec["head"], spec["body"], spec.get("weapon_tint", Color.WHITE), spec.get("gear", {}))
 	var drawn: Texture2D = load(path(spec["sheet"]))
-	if spec.get("small", false):
-		var half := drawn.get_image().duplicate() as Image
-		half.decompress()
-		half.resize(half.get_width() / 2, half.get_height() / 2, Image.INTERPOLATE_NEAREST)
-		return ImageTexture.create_from_image(half)
 	if RESTYLED.has(spec["sheet"]):
 		return ImageTexture.create_from_image(restyle(drawn.get_image(), frame_size(spec), RESTYLED[spec["sheet"]]))
 	var image: Image = null
