@@ -599,9 +599,11 @@ func _fill_card(card: Control, index: int) -> void:
 		label.text = text
 		var room := Book.box(words).size
 		Book.fitted(label, text, room, down(px("line")))
-		if label.get_line_count() == 2:
-			# No word left alone on the second.
-			label.text = "\n".join(Book.broken(text, 2, label.get_theme_font_size("font_size")))
+		# Two lines share their words evenly: none left alone on the second.
+		var size := label.get_theme_font_size("font_size")
+		var halves := Book.broken(text, 2, size)
+		if Book.wide(text, size) > room.x and Book.widest(halves, size) <= room.x:
+			label.text = "\n".join(halves)
 		label.size = room
 		put(card, label)
 	# The hero in hand has the bookmark; a stand-in (no hero yet, or the slot
