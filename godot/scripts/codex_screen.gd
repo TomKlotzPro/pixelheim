@@ -114,7 +114,7 @@ func _press_room(kind: String) -> void:
 		var click := event as InputEventMouseButton
 		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
 			get_viewport().set_input_as_handled()
-			_choose(kind)
+			choose(kind)
 	)
 	book.add_child(press)
 
@@ -206,19 +206,12 @@ func _set_in(label: Label, text: String, mark: Dictionary, bold := false) -> Lab
 	label.position = Vector2(
 		float(mark["at"][0]) * Book.PX - room * {"left": 0.0, "center": 0.5, "right": 1.0}[mark["align"]],
 		float(mark["at"][1]) * Book.PX + px * 0.25 - line.get_line_ascent()).round()
-	label.size = Vector2(room, rows_of(text, room, px, bold) * step)
+	label.size = Vector2(room, Book.rows(text, room, px, bold) * step)
 	return label
 
 
 static func step_of(mark: Dictionary, px: int) -> float:
 	return maxf(float(mark["step"]) * Book.PX, px * LEAD)
-
-
-static func rows_of(text: String, room: float, px: int, bold := false) -> int:
-	var lines := TextParagraph.new()
-	lines.width = room
-	lines.add_string(text, Book._face(px, bold), px)
-	return lines.get_line_count()
 
 
 ## The first type of a box that keeps `text` to its rows, no word wider than it.
@@ -227,7 +220,7 @@ static func type_for(text: String, mark: Dictionary, bold := false) -> int:
 	var room := float(mark["wide"]) * Book.PX
 	var words := text.replace("\n", " ").replace("-", "- ").split(" ", false)
 	for px: int in sizes:
-		if (words.is_empty() or Book.widest(words, px, bold) <= room) and rows_of(text, room, px, bold) <= int(mark["rows"]):
+		if (words.is_empty() or Book.widest(words, px, bold) <= room) and Book.rows(text, room, px, bold) <= int(mark["rows"]):
 			return px
 	return int(sizes[-1])
 
@@ -351,7 +344,7 @@ static func _pencil(line: Color, stroke: Color, paper: Color) -> ShaderMaterial:
 
 # ---- the chosen one -------------------------------------------------------------------
 
-func _choose(kind: String) -> void:
+func choose(kind: String) -> void:
 	if kind == selected:
 		return
 	selected = kind
@@ -406,13 +399,13 @@ func _country() -> void:
 	var sizes: Array = mark["size"]
 	var px: int = sizes[0]
 	for size: int in sizes:
-		if rows_of(said, room, size) < rows_of(said, room, px):
+		if Book.rows(said, room, size) < Book.rows(said, room, px):
 			px = size
 	var halves := said.split(", ")
-	if halves.size() == 2 and rows_of(said, room, px) > 1 and maxf(Book.wide(halves[0] + ",", px), Book.wide(halves[1], px)) <= room:
+	if halves.size() == 2 and Book.rows(said, room, px) > 1 and maxf(Book.wide(halves[0] + ",", px), Book.wide(halves[1], px)) <= room:
 		said = ",\n".join(halves)
 	mark["size"] = px
-	mark["at"] = [mark["at"][0], mark["at"][1] - (rows_of(said, room, px) - 1) * step_of(mark, px) / Book.PX / 2.0]
+	mark["at"] = [mark["at"][0], mark["at"][1] - (Book.rows(said, room, px) - 1) * step_of(mark, px) / Book.PX / 2.0]
 	_say(beast, said, mark, UiStyle.FADED)
 
 
@@ -495,7 +488,7 @@ func _note() -> float:
 	var note := _part("note")
 	var mark := _in_large("note", marks["note"]["words"]).duplicate()
 	mark["size"] = type_for(says, mark)
-	var rows := rows_of(says, float(mark["wide"]) * Book.PX, mark["size"])
+	var rows := Book.rows(says, float(mark["wide"]) * Book.PX, mark["size"])
 	var slip: Array = marks["note"]["slip"]
 	var tall := minf(roundi(mark["at"][1] - slip[1] + (rows - 1) * step_of(mark, mark["size"]) / Book.PX + 5.5), slip[3])
 	var paper := Book.piece("codex/slip")
@@ -524,7 +517,7 @@ func _wanted(foot: float) -> void:
 		beast.add_child(Book.stamp("codex/wanted" if stands == "wanted" else "codex/wanted_down", [at.x, at.y]))
 		var mark := words.duplicate()
 		mark["size"] = type_for(named["name"], mark, true)
-		var rows := rows_of(named["name"], float(mark["wide"]) * Book.PX, mark["size"], true)
+		var rows := Book.rows(named["name"], float(mark["wide"]) * Book.PX, mark["size"], true)
 		mark["at"] = [mark["at"][0], at.y + 8.4 - (rows - 1) * step_of(mark, mark["size"]) / Book.PX / 2.0]
 		_say(beast, named["name"], mark, UiStyle.INK if stands == "wanted" else UiStyle.FADED, true)
 		at.y += float(marks["wanted"]["step"])
@@ -583,13 +576,13 @@ func _teach(family: String) -> void:
 	for i in lines.size():
 		var own := mark.merged({"size": mark["size"][mini(i, 1)], "at": [mark["at"][0], y / Book.PX]}, true)
 		_say(lesson, lines[i][0], own, lines[i][1], lines[i][2])
-		y += rows_of(lines[i][0], float(mark["wide"]) * Book.PX, own["size"], lines[i][2]) * step + air
+		y += Book.rows(lines[i][0], float(mark["wide"]) * Book.PX, own["size"], lines[i][2]) * step + air
 
 
 static func _card_rows(lines: Array[Array], mark: Dictionary) -> int:
 	var rows := 0
 	for i in lines.size():
-		rows += rows_of(lines[i][0], float(mark["wide"]) * Book.PX, mark["size"][mini(i, 1)], lines[i][2])
+		rows += Book.rows(lines[i][0], float(mark["wide"]) * Book.PX, mark["size"][mini(i, 1)], lines[i][2])
 	return rows
 
 
@@ -704,7 +697,7 @@ func _hands_changed() -> void:
 func _command(event: InputEvent) -> Callable:
 	for way: Array in [["move_up", Vector2.UP], ["move_down", Vector2.DOWN], ["move_left", Vector2.LEFT], ["move_right", Vector2.RIGHT]]:
 		if event.is_action_pressed(way[0], true):
-			return _choose.bind(toward(selected, way[1]))
+			return choose.bind(toward(selected, way[1]))
 	return Callable()
 
 

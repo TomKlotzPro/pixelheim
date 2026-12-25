@@ -160,7 +160,7 @@ func step_codex() -> void:
 	var codex := CodexScreen.new()
 	world.add_child(codex)
 	if flags.has("--foe"):
-		codex._choose(flags.value("--foe"))
+		codex.choose(flags.value("--foe"))
 	await h.get_tree().create_timer(0.3).timeout
 
 

@@ -89,7 +89,7 @@ func test_the_arrows_go_from_every_stamp_to_every_other() -> void:
 
 ## The keys themselves, held ones too: the way flows.txt's fit-bestiary-walk
 ## goes, from the slime to Fafnyr.
-func test_a_held_arrow_runs_on_over_the_stamps() -> void:
+func test_a_held_arrow_runs_on_over_the_stamps_and_a_click_chooses() -> void:
 	_meet_all(1)
 	var page := _page()
 	for way: String in ["right", "right", "right", "down", "down", "right", "right", "right", "right"]:
@@ -98,6 +98,15 @@ func test_a_held_arrow_runs_on_over_the_stamps() -> void:
 		key.pressed = true
 		page._unhandled_input(key)
 	assert_eq(page.selected, "dragon", "where the walk ends")
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	var on_the_wolf := page.book.get_children().filter(func(room: Control) -> bool:
+		return room.mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND and room.get_rect().has_point(page.places["wolf"] * Book.PX))
+	assert_eq(on_the_wolf.size(), 1, "one stamp under the finger")
+	assert_gte(minf(on_the_wolf[0].size.x, on_the_wolf[0].size.y), 44.0, "wide enough for it")
+	on_the_wolf[0].gui_input.emit(click)
+	assert_eq(page.selected, "wolf", "a click chooses")
 	assert_true(page.beast.get_meta("chosen"), "what play.py's focus reads")
 
 
@@ -118,7 +127,7 @@ func test_no_words_stand_on_others() -> void:
 					if not page.beast.is_ancestor_of(label) and not page.lesson.is_ancestor_of(label):
 						still[label] = _ink(label)
 				for kind in page.places:
-					page._choose(kind)
+					page.choose(kind)
 					var boxes := still.duplicate()
 					for part: Control in [page.beast, page.lesson]:
 						for label: Label in part.find_children("*", "Label", true, false):
@@ -150,7 +159,7 @@ func test_one_not_met_says_where_it_roams_and_no_more() -> void:
 	assert_string_contains(_said(page.beast).replace("\n", " "), "Roams %s." % ", ".join(Bestiary.where_found(first).slice(0, 2)))
 	assert_false(_said(page.beast).contains(Bestiary.monster(first)["name"]), "no name yet")
 	var secret: String = Bestiary.monster_ids().filter(func(id: String) -> bool: return Bestiary.where_found(id).is_empty())[0]
-	page._choose(secret)
+	page.choose(secret)
 	assert_string_starts_with(_said(page.beast), "???")
 
 
@@ -180,11 +189,11 @@ func test_fafnyr_is_freed_never_slain() -> void:
 	for language: String in ["en", "fr"]:
 		Text.apply(language)
 		var page := _page()
-		page._choose("dragon")
+		page.choose("dragon")
 		var said := _said(page.beast)
 		assert_false(said.contains(Text.t("%d slain") % 1234), "%s: no count" % language)
 		assert_string_contains(said, Text.t("\"Freed, not slain. Do write that down.\""))
-		page._choose("wolf")
+		page.choose("wolf")
 		assert_string_contains(_said(page.beast), Text.t("%d slain") % 1234, "a wolf's is counted")
 		page.free()
 

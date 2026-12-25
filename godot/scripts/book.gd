@@ -109,6 +109,14 @@ static func wide(text: String, px: int, bold := false) -> float:
 	return _face(px, bold).get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 
 
+## How many lines `text` wraps to in `room`.
+static func rows(text: String, room: float, px: int, bold := false) -> int:
+	var lines := TextParagraph.new()
+	lines.width = room
+	lines.add_string(text, _face(px, bold), px)
+	return lines.get_line_count()
+
+
 static func widest(lines: PackedStringArray, px: int, bold := false) -> float:
 	return Array(lines).map(func(line: String) -> float: return wide(line, px, bold)).max()
 
