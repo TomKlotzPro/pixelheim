@@ -502,6 +502,11 @@
       "name": "Old Tomas",
       "once": [
         {
+          "id": "lamp_tomas",
+          "when": [{"kind": "seen", "sceneId": "first_lamp"}],
+          "line": "There was always a hook over that gate. In my day we thought it was for hats."
+        },
+        {
           "id": "after_tomas",
           "when": [{"kind": "chosen"}],
           "line": "In my day nobody freed a dragon. You complained about him, and then you died. ...I prefer your way."
@@ -613,6 +618,11 @@
       "sprite": "child",
       "name": "Pip",
       "once": [
+        {
+          "id": "lamp_pip",
+          "when": [{"kind": "seen", "sceneId": "first_lamp"}],
+          "line": "The dragon lit it with a tiny, tiny breath! I've been practising on my soup. It's cold now. The soup."
+        },
         {
           "id": "after_pip",
           "when": [{"kind": "chosen"}],
@@ -1377,6 +1387,11 @@
       "name": "Sergeant Ulla",
       "once": [
         {
+          "id": "lamp_ulla",
+          "when": [{"kind": "seen", "sceneId": "first_lamp"}],
+          "line": "Thirty years on a barricade, keeping folk out. Now it's a gate with a lamp on, and I say good evening to people. It's exhausting."
+        },
+        {
           "id": "after_ulla",
           "when": [{"kind": "chosen"}],
           "line": "My wardens asked what rank you hold. I said courier. They saluted anyway. I let them."
@@ -1475,6 +1490,11 @@
       "about": "PIX-255 (story chapter 5): Liane paid him to keep her lamp oil dry and her door shut, and he has, for fifty years, standing by the observatory's door at the head of the Frostgate pass. Once Maren's letter is delivered (`comesHome.letter`) and Liane's lantern is up from the glass hall (`comesHome.named`), he comes down to be Pixelheim's lamplighter (`home`, by the square), and keeps the courier's lantern trimmed: it lights the dark a third further (`perkValues.lantern`, LightRig), and the Reach's ember lamps too (PIX-324: each lamp's ring a third wider, Lamps.now). The town's tour stops on the square for his homecoming (`homecoming`).",
       "name": "Aske the Hermit",
       "once": [
+        {
+          "id": "lamp_aske",
+          "when": [{"kind": "seen", "sceneId": "first_lamp"}],
+          "line": "Forty-one to light at dusk, and one that's always lit. I still go up and look at it. Professional interest."
+        },
         {
           "id": "after_aske",
           "when": [{"kind": "chosen"}],

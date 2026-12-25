@@ -13777,6 +13777,10 @@ msgid "Forty lamps, and I've lit thirty-nine. ...I like to keep one for later."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Forty-one to light at dusk, and one that's always lit. I still go up and look at it. Professional interest."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Free to play on a festival day. The mayor's paying, so throw as often as you like."
 msgstr ""
 
@@ -14701,6 +14705,10 @@ msgid "The dragon let me sit on his foot! You're the one who got him out, so you
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The dragon lit it with a tiny, tiny breath! I've been practising on my soup. It's cold now. The soup."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The dragon went over at breakfast, and I finished my toast. Under the table, but I finished it. I blame you."
 msgstr ""
 
@@ -14869,6 +14877,10 @@ msgid "Their captain counts what isn't his all day. Someone ought to send him on
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "There was always a hook over that gate. In my day we thought it was for hats."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "There was an answer in the oak. Whoever he is, she says, he's hopeless, and she likes him. ...Him. Whoever he is."
 msgstr ""
 
@@ -14910,6 +14922,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "They say you killed {beast}. I'll believe it when I see the head. ...Oh. That's the head."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Thirty years on a barricade, keeping folk out. Now it's a gate with a lamp on, and I say good evening to people. It's exhausting."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -17177,6 +17193,10 @@ msgid "The dragon tells my letters to the three? Who are the three?"
 msgstr ""
 
 #: assets/data/post.json
+msgid "The first lamp"
+msgstr ""
+
+#: assets/data/post.json
 msgid "The garrison's reply for Bram"
 msgstr ""
 
@@ -17645,6 +17665,10 @@ msgid "Aske has opened Liane's door at the head of the Frostgate pass. Her sums 
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Aske is hanging the first lamp back on the gate tonight, at the top of the road out of town."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Aske last. He's kept Liane's door shut fifty years because she asked him to. North, up the Frostgate road. Tell him he can stop."
 msgstr ""
 
@@ -17666,6 +17690,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Basket fetched"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Be at the town's gate after dark"
 msgstr ""
 
 #: assets/data/progression.json
@@ -17841,6 +17869,14 @@ msgid "Carry home the five things the fire missed in the Ash's steads."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Carry home what the kings took from the four other places"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Carry the first lamp home to Aske"
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Carry water from the well to the burning homes ({fires})"
 msgstr ""
 
@@ -18002,6 +18038,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Dye for the Looms"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Each of the Vault's guardians sits on something taken from somebody. Once one is down, a parcel from Fafnyr turns up in the morning's post. No hurry: the lamp is at the bottom either way."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18421,6 +18461,10 @@ msgid "He's awake. He goes for the lights. He always goes for the lights."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "He's sat on other people's things for a hundred years. Go and tell him that's long enough."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Health potions brewed"
 msgstr ""
 
@@ -18610,6 +18654,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Ironlord"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Is that it, in your satchel? No, don't show me. Show Aske. I'll see it when it's lit."
 msgstr ""
 
 #: assets/data/progression.json
@@ -18941,6 +18989,10 @@ msgid "Not bad for a first brew. Here - the good stuff, brewed proper."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Not everything in the kings' hoard has corners: Fafnyr remembers a small brass lamp, the first off Pixelheim's own gate. The door is under the summit, at the top of the mountain road."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Not one petal bent! You, on the other hand... Hold still. (She rubs snow on your knees.)"
 msgstr ""
 
@@ -19201,6 +19253,10 @@ msgid "Seam Warden laid low"
 msgstr ""
 
 #: assets/data/progression.json
+msgid "See the door under the summit"
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Seen Them All"
 msgstr ""
 
@@ -19226,6 +19282,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Send him packing"
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Settle with the Hollow King, at the bottom of the Vault"
 msgstr ""
 
 #: assets/data/progression.json
@@ -19521,6 +19581,10 @@ msgid "The First Deposit"
 msgstr ""
 
 #: assets/data/progression.json
+msgid "The First Lamp"
+msgstr ""
+
+#: assets/data/progression.json
 msgid "The Frostgate road climbs north out of the Ash Fields to Liane's observatory, at the head of the pass. Aske has kept her door for fifty years, because she asked him to."
 msgstr ""
 
@@ -19681,6 +19745,14 @@ msgid "The fire hisses out. Half a house is still a house."
 msgstr ""
 
 #: assets/data/progression.json
+msgid "The first lamp is in the satchel. Aske lights Pixelheim's lamps: he'll know which hook it goes on."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "The first lamp? My gran said it hung on the gate till the kings came for it. I thought she'd made it up. Up the road, courier, under the summit."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "The fountain is too loud, and Morvax sits right beside it so he can complain about it. Explain that to me."
 msgstr ""
 
@@ -19730,6 +19802,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "The last of the fires you can reach is out. The square is glowing - embers, blown off the roofs."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "The last of the old kings sits on the hoard, five floors down, and the lamp stands by his throne. One way or another, he has to let go of it."
 msgstr ""
 
 #: assets/data/progression.json
@@ -19889,6 +19965,10 @@ msgid "They say a thing called the Tidecaller nests in the sea cave under the he
 msgstr ""
 
 #: assets/data/progression.json
+msgid "They took from everybody, the kings. A cup here, a bell there. If it turns up in the post, take it home. It's waited long enough."
+msgstr ""
+
+#: assets/data/progression.json
 msgid "They washed it? ...And one of them's followed you home. He's sat on my crates, holding a sign."
 msgstr ""
 
@@ -19966,6 +20046,10 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Today it's the lamps. I say forty-one. She says forty. One of them is the moon, apparently."
+msgstr ""
+
+#: assets/data/progression.json
+msgid "Tonight, at the gate. Everything else you've brought us was fifty years late, courier. Be on time for this one."
 msgstr ""
 
 #: assets/data/progression.json
@@ -20313,6 +20397,14 @@ msgid "Art by Shade (merchant-shade.itch.io)"
 msgstr ""
 
 #: assets/data/story.json
+msgid "Aske: \"Dusk I light them. Dawn I put them out.\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Aske: \"I've put the others out. ...A hundred-year-old wick. Nobody sneeze.\""
+msgstr ""
+
+#: assets/data/story.json
 msgid "Beside it an old man sits up, as if he'd heard you coming."
 msgstr ""
 
@@ -20325,11 +20417,35 @@ msgid "By noon the wood is back against the wall, and there isn't a corner in it
 msgstr ""
 
 #: assets/data/story.json
+msgid "By the throne stands one small brass lamp, a house stamped on its shade. It goes in the satchel."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Courier. It was not all corners down there. By the throne there is a lamp. Small. It has a house on it."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Courier. You went all the way down, and you left the lamp. By the throne. Small. It has a house on it."
+msgstr ""
+
+#: assets/data/story.json
 msgid "Down the mountain road, for the first time in fifty years, comes Morvax."
 msgstr ""
 
 #: assets/data/story.json
+msgid "Everyone is here. Nobody rang a bell."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Everyone takes a step back. Maren doesn't."
+msgstr ""
+
+#: assets/data/story.json
 msgid "Fafnyr lies along the summit in the sun, free, and opens one eye at you."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Fafnyr, overhead"
 msgstr ""
 
 #: assets/data/story.json
@@ -20345,11 +20461,27 @@ msgid "Fafnyr: \"Good. I would not have believed you.\""
 msgstr ""
 
 #: assets/data/story.json
+msgid "Fafnyr: \"I will do it. Stand back. ...Further.\""
+msgstr ""
+
+#: assets/data/story.json
 msgid "Fafnyr: \"That is a reason. It is not an excuse. I looked for one all the way down.\""
 msgstr ""
 
 #: assets/data/story.json
+msgid "Fafnyr: \"The king said no. You must have asked twice.\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Fafnyr: \"The king said yes. You must have asked nicely.\""
+msgstr ""
+
+#: assets/data/story.json
 msgid "Fafnyr: \"There was a light in this window. With the collar on, a light is a hook.\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Fafnyr: \"There. Small.\""
 msgstr ""
 
 #: assets/data/story.json
@@ -20393,7 +20525,15 @@ msgid "Her lantern. Liane lit it the night before we climbed and said she'd blow
 msgstr ""
 
 #: assets/data/story.json
+msgid "I am no good with small fires. ...Bring it home."
+msgstr ""
+
+#: assets/data/story.json
 msgid "I was so proud of that mark. Look at it. Still there."
+msgstr ""
+
+#: assets/data/story.json
+msgid "It is for the lamp man. I am no good with small fires."
 msgstr ""
 
 #: assets/data/story.json
@@ -20413,6 +20553,14 @@ msgid "Maren: \"I'm not going to tell you it's all right.\""
 msgstr ""
 
 #: assets/data/story.json
+msgid "Maren: \"Not this one.\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Maren: \"That's with the moon.\""
+msgstr ""
+
+#: assets/data/story.json
 msgid "Maren: \"There was a winter's wood stacked against that wall. You could start there.\""
 msgstr ""
 
@@ -20422,6 +20570,18 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "Morvax takes a room at the inn and a bench by the fountain, and argues with Maren every day."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Morvax: \"Forty-two. And there's no moon tonight, Maren.\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Morvax: \"Forty-two.\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Morvax: \"There's no moon tonight.\""
 msgstr ""
 
 #: assets/data/story.json
@@ -20446,6 +20606,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "PIXELHEIM"
+msgstr ""
+
+#: assets/data/story.json
+msgid "Pell: \"My canary thinks it's morning. First time she's been wrong.\""
 msgstr ""
 
 #: assets/data/story.json
@@ -20501,6 +20665,14 @@ msgid "The cat looks at the dragon, then at you, then away. The verdict is in."
 msgstr ""
 
 #: assets/data/story.json
+msgid "The kings took it off your gate. A hundred years it was the only light I had. Then it went out."
+msgstr ""
+
+#: assets/data/story.json
+msgid "The kings took it off your gate. It was the only light I had. So I brought it up. In my teeth. Gently."
+msgstr ""
+
+#: assets/data/story.json
 msgid "The mountain is quiet, the tavern isn't, and the cheese has never tasted better."
 msgstr ""
 
@@ -20525,6 +20697,10 @@ msgid "Tonight, the dragon woke up."
 msgstr ""
 
 #: assets/data/story.json
+msgid "Ulla: \"Gate's lit, Captain. Nothing to report.\""
+msgstr ""
+
+#: assets/data/story.json
 msgid "Under the Rock"
 msgstr ""
 
@@ -20534,6 +20710,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "Wenna's brother. I should have gone down to Saltmere years ago and told her. I'll go. When this is done, I'll go."
+msgstr ""
+
+#: assets/data/story.json
+msgid "Wenna: \"Tam would have burnt his fingers on it. Twice.\""
 msgstr ""
 
 #: assets/data/story.json

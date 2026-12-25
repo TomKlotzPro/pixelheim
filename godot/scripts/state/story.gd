@@ -71,6 +71,12 @@ static func _moment(key: String) -> String:
 	return String(_data()["moments"].get(key, ""))
 
 
+## What Fafnyr says of the first lamp, and the word as it is found
+## (FirstLamp): {name, asks, brings, found}.
+static func lamp() -> Dictionary:
+	return _data()["lamp"]
+
+
 ## What the hero notices of Fafnyr before the collar comes off (Remembers).
 static func traces() -> Array:
 	return _data()["traces"]["list"]

@@ -571,6 +571,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/farmland/feature.gd` — The farmland round the town on the Reach in the harness (PIX-397)
 - `scripts/features/feature.gd` — A feature that plugs itself in from a folder of its own (PIX-361): its harness flags, presets, report fields, look book shots and map layers, beside the core's.
 - `scripts/features/features.gd` — Every feature under scripts/features/ (PIX-361), found once: each folder there is one, its feature.gd a Feature, in the folders' name order.
+- `scripts/features/first_lamp/feature.gd` — The First Lamp, in the world: Fafnyr's words and the lamp found, then the night it is hung back on the gate (the rules and the lamp are FirstLamp's)
+- `scripts/features/first_lamp/first_lamp.gd` — The First Lamp, the main story's last chapter, once Morvax has his answer
 - `scripts/features/fishing/feature.gd` — A bite on the line (PIX-620): E on a fishing spot casts a FishingLine and E again pulls it, on the float's dip or not
 - `scripts/features/fishing/fishing_line.gd` — A line out on the water (PIX-620): the float sits, then dips, and E on the dip lands the catch.
 - `scripts/features/grudge/feature.gd` — The one that got away in the harness (PIX-622)

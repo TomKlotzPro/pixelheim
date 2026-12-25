@@ -85,13 +85,15 @@ func _home_of(entry: Dictionary) -> String:
 # ---- The data ---------------------------------------------------------------------
 
 func test_the_threads_run_four_to_six_pieces_each_name_who_writes_and_who_reads() -> void:
-	assert_eq(Post.threads().size(), 20, "twenty threads: the three of step 1 and nine more, Pip's loft once the post house stands (PIX-325), five after the story (PIX-326), and two a side story's answer starts (PIX-623)")
+	assert_eq(Post.threads().size(), 21, "twenty-one threads: the three of step 1 and nine more, Pip's loft once the post house stands (PIX-325), five after the story (PIX-326), two a side story's answer starts (PIX-623), and the first lamp")
 	var ids := {}
 	for thread: Dictionary in Post.threads():
 		var pieces: Array = thread["pieces"]
 		# One an answer starts is short (PIX-623): its first piece waits on a `choice`.
 		var answered: bool = (pieces[0].get("when", []) as Array).any(func(when: Dictionary) -> bool: return when["kind"] == "choice")
-		if answered:
+		if thread["id"] == FirstLamp.SCENE:
+			assert_eq(pieces.map(func(entry: Dictionary) -> bool: return entry.get("found", false)), [true], "the last chapter's one delivery, found on the way")
+		elif answered:
 			assert_between(pieces.size(), 2, 3, "%s, an answer's thread, runs two or three pieces" % thread["id"])
 		else:
 			assert_between(pieces.size(), 4, 6, "%s runs four to six pieces" % thread["id"])
@@ -643,7 +645,7 @@ func test_heirlooms_go_home_to_the_families_whose_marks_they_carry() -> void:
 		guardians.append(named)
 		var home := Post.place_for(Post.addressee(entry), state.progression, state.settlement)
 		assert_eq(Post.page(home).get("emblem", ""), entry["mark"], "%s carries %s's mark home" % [entry["id"], home])
-	assert_eq(guardians.size(), floors.size(), "a piece from every floor")
+	assert_eq(guardians.size(), floors.size() - 1, "a piece from every floor but the King's: his is the first lamp")
 	assert_does_not_have(_offered(), "heir_cup", "the hoard keeps it while its floor is held")
 	state.progression.hunted.append(guardians[0])
 	assert_has(_offered(), "heir_cup", "the stair's guardian down: Ola's cup goes home")
@@ -651,6 +653,8 @@ func test_heirlooms_go_home_to_the_families_whose_marks_they_carry() -> void:
 	assert_does_not_have(_offered(), "heir_pick", "the strongroom's still held")
 	state.progression.hunted.append(guardians[1])
 	assert_has(_offered(), "heir_pick")
+	state.progression.hunted.append(Depths.boss(Vault.DUNGEON))
+	assert_does_not_have(_offered(), FirstLamp.PIECE, "the lamp never comes by the box")
 
 
 # ---- What is kept ------------------------------------------------------------------

@@ -616,8 +616,9 @@ func _tick_unless_heard(asked_then: int) -> void:
 ## little different each time unless `vary` is false, a family with "feet"
 ## left foot then right; one played at its own pitch instead is `tuned`
 ## (PIX-492: a run of coins, each tick a little higher), off the game's dice
-## with `vary` false. An event with no take here is silent.
-func play(event: String, vary := true, tuned := 1.0) -> void:
+## with `vary` false; one heard from further off is `db` softer. An event
+## with no take here is silent.
+func play(event: String, vary := true, tuned := 1.0, db := 0.0) -> void:
 	var entry: Dictionary = _doc["events"].get(event, {})
 	if entry.is_empty():
 		return
@@ -647,7 +648,7 @@ func play(event: String, vary := true, tuned := 1.0) -> void:
 	var index := pick(takes.size(), int(_last.get(event, -1)), _dice)
 	_last[event] = index
 	var stream := _take(takes[index])
-	_voice_for(stream, pitch, level + level_of(takes[index]), entry["family"])
+	_voice_for(stream, pitch, level + level_of(takes[index]) + db, entry["family"])
 	if family.get("duck", false):
 		duck(stream.get_length() / pitch)
 
