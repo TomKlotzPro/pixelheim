@@ -22417,6 +22417,10 @@ msgid "Chapter %d"
 msgstr ""
 
 #: scripts/codex_screen.gd
+msgid "\"Freed, not slain. Do write that down.\""
+msgstr ""
+
+#: scripts/codex_screen.gd
 msgid "%d more for +%d%% damage against them."
 msgstr ""
 
@@ -22433,11 +22437,15 @@ msgid "+%d%% damage against them. "
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "Bestiary"
+msgid "Codex"
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "Codex"
+msgid "Damage"
+msgstr ""
+
+#: scripts/codex_screen.gd
+msgid "Defence"
 msgstr ""
 
 #: scripts/codex_screen.gd
@@ -22445,11 +22453,19 @@ msgid "Every kill teaches. Families over faces."
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "Lv %d  HP %d  ATK %d  DEF %d  %d XP"
+msgid "Health"
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "Masteries"
+msgid "It has a trick.\nFind out the hard way."
+msgstr ""
+
+#: scripts/codex_screen.gd
+msgid "Lv %d"
+msgstr ""
+
+#: scripts/codex_screen.gd
+msgid "Not met yet.\nBring a pencil."
 msgstr ""
 
 #: scripts/codex_screen.gd
@@ -22457,15 +22473,15 @@ msgid "Nothing left to teach you."
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "Page %d of %d"
-msgstr ""
-
-#: scripts/codex_screen.gd
 msgid "Roams %s."
 msgstr ""
 
 #: scripts/codex_screen.gd
-msgid "tabs"
+msgid "XP"
+msgstr ""
+
+#: scripts/codex_screen.gd
+msgid "choose"
 msgstr ""
 
 #: scripts/companion.gd
@@ -22613,10 +22629,6 @@ msgid "Create your hero"
 msgstr ""
 
 #: scripts/create_screen.gd
-msgid "Defence"
-msgstr ""
-
-#: scripts/create_screen.gd
 msgid "Dexterity"
 msgstr ""
 
@@ -22630,10 +22642,6 @@ msgstr ""
 
 #: scripts/create_screen.gd
 msgid "Every slot holds a hero. Delete one in Saves first."
-msgstr ""
-
-#: scripts/create_screen.gd
-msgid "Health"
 msgstr ""
 
 #: scripts/create_screen.gd
@@ -22709,10 +22717,6 @@ msgid "answer"
 msgstr ""
 
 #: scripts/dialogue_box.gd
-msgid "choose"
-msgstr ""
-
-#: scripts/dialogue_box.gd
 msgid "leave"
 msgstr ""
 
@@ -22730,10 +22734,6 @@ msgstr ""
 
 #: scripts/enemy.gd
 msgid "blocked"
-msgstr ""
-
-#: scripts/enemy_drawing.gd
-msgid "Lv %d"
 msgstr ""
 
 #: scripts/features/ash_fields/feature.gd
@@ -23206,6 +23206,10 @@ msgstr ""
 
 #: scripts/inventory_screen.gd
 msgid "sort"
+msgstr ""
+
+#: scripts/inventory_screen.gd
+msgid "tabs"
 msgstr ""
 
 #: scripts/inventory_screen.gd
@@ -25269,10 +25273,6 @@ msgid "Crit chance"
 msgstr ""
 
 #: scripts/state/skills.gd
-msgid "Damage"
-msgstr ""
-
-#: scripts/state/skills.gd
 msgid "Damage a second"
 msgstr ""
 
@@ -26094,10 +26094,6 @@ msgstr ""
 
 #: tools/i18n.py
 msgid "STR"
-msgstr ""
-
-#: tools/i18n.py
-msgid "XP"
 msgstr ""
 
 #: tools/i18n.py

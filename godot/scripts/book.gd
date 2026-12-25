@@ -21,8 +21,15 @@ static func doc() -> Dictionary:
 	return _doc
 
 
-## The marks of the page called `name`.
+## The marks of the page called `name`: in book.json, or in a file of the
+## page's own (<name>.json, by its own script), whose places, stamps and
+## strips join the book's.
 static func marks(name: String) -> Dictionary:
+	if not doc().has(name):
+		var page: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR + name + ".json"))
+		for part: String in ["places", "stamps", "strips"]:
+			(doc()[part] as Dictionary).merge(page[part])
+		doc()[name] = page["marks"]
 	return doc()[name]
 
 

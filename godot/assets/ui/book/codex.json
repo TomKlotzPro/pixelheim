@@ -1,0 +1,1365 @@
+{
+ "scale": 3,
+ "page": [
+  427,
+  240
+ ],
+ "places": {
+  "codex/habitat_forest.png": [
+   13,
+   38
+  ],
+  "codex/habitat_marsh.png": [
+   16,
+   38
+  ],
+  "codex/habitat_ash.png": [
+   16,
+   38
+  ],
+  "codex/habitat_coast.png": [
+   13,
+   38
+  ],
+  "codex/habitat_mines.png": [
+   17,
+   38
+  ],
+  "codex/habitat_castle.png": [
+   14,
+   38
+  ],
+  "codex/habitat_snow.png": [
+   17,
+   38
+  ],
+  "codex/habitat_vault.png": [
+   17,
+   38
+  ],
+  "codex/habitat_summit.png": [
+   17,
+   38
+  ],
+  "codex/habitat_unknown.png": [
+   17,
+   39
+  ],
+  "codex/tracks_beasts.png": [
+   123,
+   90
+  ],
+  "codex/tracks_undead.png": [
+   123,
+   90
+  ],
+  "codex/tracks_greenskins.png": [
+   123,
+   90
+  ],
+  "codex/tracks_fireborn.png": [
+   123,
+   89
+  ],
+  "codex/tracks_constructs.png": [
+   123,
+   93
+  ],
+  "codex/tracks_outlaws.png": [
+   123,
+   91
+  ],
+  "codex/slip.png": [
+   138,
+   40
+  ],
+  "codex/tag.png": [
+   18,
+   128
+  ],
+  "codex/told_slime.png": [
+   91,
+   51
+  ],
+  "codex/told_goblin.png": [
+   68,
+   51
+  ],
+  "codex/told_skeleton.png": [
+   90,
+   50
+  ],
+  "codex/told_wolf.png": [
+   34,
+   50
+  ],
+  "codex/told_orc.png": [
+   67,
+   51
+  ],
+  "codex/told_ghost.png": [
+   74,
+   51
+  ],
+  "codex/told_golem.png": [
+   111,
+   50
+  ],
+  "codex/told_troll.png": [
+   102,
+   45
+  ],
+  "codex/told_wyvern.png": [
+   91,
+   50
+  ],
+  "codex/told_boneknight.png": [
+   76,
+   51
+  ],
+  "codex/told_shade.png": [
+   81,
+   51
+  ],
+  "codex/told_mimic.png": [
+   103,
+   51
+  ],
+  "codex/told_imp.png": [
+   93,
+   50
+  ],
+  "codex/told_crab.png": [
+   102,
+   51
+  ],
+  "codex/told_pirate.png": [
+   100,
+   51
+  ],
+  "codex/told_pirate_gunner.png": [
+   118,
+   51
+  ],
+  "codex/told_goblin_digger.png": [
+   116,
+   51
+  ],
+  "codex/told_goblin_spear.png": [
+   24,
+   38
+  ],
+  "codex/told_turncoat.png": [
+   58,
+   51
+  ],
+  "codex/told_turncoat_bowman.png": [
+   58,
+   51
+  ],
+  "codex/told_cutthroat.png": [
+   82,
+   51
+  ],
+  "codex/told_hollow_guard.png": [
+   73,
+   51
+  ],
+  "codex/told_frost_wolf.png": [
+   110,
+   51
+  ],
+  "codex/told_yeti.png": [
+   39,
+   51
+  ],
+  "codex/told_wendigo.png": [
+   80,
+   50
+  ],
+  "codex/told_frost_mammoth.png": [
+   111,
+   50
+  ],
+  "codex/nameless.png": [
+   62,
+   149
+  ],
+  "codex/mug.png": [
+   121,
+   165
+  ],
+  "codex/ruled.png": [
+   19,
+   168
+  ],
+  "codex/card.png": [
+   299,
+   142
+  ]
+ },
+ "stamps": {
+  "codex/postmark_forest.png": [
+   13,
+   13
+  ],
+  "codex/postmark_marsh.png": [
+   13,
+   13
+  ],
+  "codex/postmark_ash.png": [
+   13,
+   13
+  ],
+  "codex/postmark_coast.png": [
+   13,
+   13
+  ],
+  "codex/postmark_mines.png": [
+   13,
+   13
+  ],
+  "codex/postmark_castle.png": [
+   13,
+   13
+  ],
+  "codex/postmark_snow.png": [
+   13,
+   13
+  ],
+  "codex/postmark_vault.png": [
+   13,
+   13
+  ],
+  "codex/postmark_summit.png": [
+   13,
+   13
+  ],
+  "codex/postmark_unknown.png": [
+   13,
+   13
+  ],
+  "codex/stamp_beasts.png": [
+   12,
+   11
+  ],
+  "codex/seal_beasts.png": [
+   10,
+   9
+  ],
+  "codex/crest_beasts.png": [
+   15,
+   14
+  ],
+  "codex/stamp_undead.png": [
+   12,
+   11
+  ],
+  "codex/seal_undead.png": [
+   10,
+   9
+  ],
+  "codex/crest_undead.png": [
+   15,
+   14
+  ],
+  "codex/stamp_greenskins.png": [
+   12,
+   11
+  ],
+  "codex/seal_greenskins.png": [
+   10,
+   9
+  ],
+  "codex/crest_greenskins.png": [
+   15,
+   14
+  ],
+  "codex/stamp_fireborn.png": [
+   12,
+   11
+  ],
+  "codex/seal_fireborn.png": [
+   10,
+   9
+  ],
+  "codex/crest_fireborn.png": [
+   15,
+   14
+  ],
+  "codex/stamp_constructs.png": [
+   12,
+   11
+  ],
+  "codex/seal_constructs.png": [
+   10,
+   9
+  ],
+  "codex/crest_constructs.png": [
+   15,
+   14
+  ],
+  "codex/stamp_outlaws.png": [
+   12,
+   11
+  ],
+  "codex/seal_outlaws.png": [
+   10,
+   9
+  ],
+  "codex/crest_outlaws.png": [
+   15,
+   14
+  ],
+  "codex/stamp_unmet.png": [
+   12,
+   11
+  ],
+  "codex/query.png": [
+   4,
+   5
+  ],
+  "codex/great_query.png": [
+   14,
+   27
+  ],
+  "codex/chosen.png": [
+   15,
+   15
+  ],
+  "codex/slip_foot.png": [
+   0,
+   0
+  ],
+  "codex/pin.png": [
+   2,
+   2
+  ],
+  "codex/tally.png": [
+   3,
+   0
+  ],
+  "codex/number_signs.png": [
+   4,
+   4
+  ],
+  "codex/runner.png": [
+   18,
+   7
+  ],
+  "codex/wanted.png": [
+   0,
+   0
+  ],
+  "codex/wanted_down.png": [
+   0,
+   0
+  ]
+ },
+ "strips": {
+  "codex/seal_beasts.png": [
+   21,
+   21,
+   10
+  ],
+  "codex/crest_beasts.png": [
+   32,
+   31,
+   10
+  ],
+  "codex/seal_undead.png": [
+   21,
+   21,
+   10
+  ],
+  "codex/crest_undead.png": [
+   32,
+   31,
+   10
+  ],
+  "codex/seal_greenskins.png": [
+   21,
+   21,
+   10
+  ],
+  "codex/crest_greenskins.png": [
+   32,
+   31,
+   10
+  ],
+  "codex/seal_fireborn.png": [
+   21,
+   21,
+   10
+  ],
+  "codex/crest_fireborn.png": [
+   32,
+   31,
+   10
+  ],
+  "codex/seal_constructs.png": [
+   21,
+   21,
+   10
+  ],
+  "codex/crest_constructs.png": [
+   32,
+   31,
+   10
+  ],
+  "codex/seal_outlaws.png": [
+   21,
+   21,
+   10
+  ],
+  "codex/crest_outlaws.png": [
+   32,
+   31,
+   10
+  ],
+  "codex/chosen.png": [
+   30,
+   29,
+   4
+  ],
+  "codex/tally.png": [
+   16,
+   11,
+   5
+  ],
+  "codex/number_signs.png": [
+   9,
+   9,
+   4
+  ],
+  "codex/runner.png": [
+   23,
+   13,
+   4
+  ]
+ },
+ "marks": {
+  "title": {
+   "at": [
+    19,
+    19
+   ],
+   "wide": 60,
+   "size": 30,
+   "align": "left",
+   "rows": 1,
+   "step": 0
+  },
+  "seen": {
+   "at": [
+    55,
+    19.6
+   ],
+   "wide": 40,
+   "size": 20,
+   "align": "left",
+   "rows": 1,
+   "step": 0
+  },
+  "roams": {
+   "at": [
+    172,
+    25
+   ],
+   "wide": 95,
+   "size": [
+    18,
+    17
+   ],
+   "align": "right",
+   "rows": 3,
+   "step": 6.6
+  },
+  "postmark": [
+   191,
+   25
+  ],
+  "beast": {
+   "foot": [
+    78,
+    131
+   ],
+   "alone": [
+    108,
+    131
+   ],
+   "most": [
+    112,
+    88
+   ]
+  },
+  "note": {
+   "slip": [
+    138,
+    40,
+    69,
+    71
+   ],
+   "words": {
+    "at": [
+     143,
+     48.6
+    ],
+    "wide": 60,
+    "size": [
+     19,
+     18
+    ],
+    "align": "left",
+    "rows": 5,
+    "step": 7
+   },
+   "pin": [
+    172,
+    41
+   ]
+  },
+  "told": {
+   "slime": {
+    "drawing": [
+     107,
+     56
+    ],
+    "part": [
+     73,
+     49
+    ],
+    "ring": 6
+   },
+   "goblin": {
+    "drawing": [
+     108,
+     82
+    ],
+    "part": [
+     52,
+     28
+    ],
+    "ring": 7
+   },
+   "skeleton": {
+    "drawing": [
+     101,
+     88
+    ],
+    "part": [
+     70,
+     82
+    ],
+    "ring": 7
+   },
+   "wolf": {
+    "drawing": [
+     110,
+     86
+    ],
+    "part": [
+     19,
+     62
+    ],
+    "ring": 7
+   },
+   "orc": {
+    "drawing": [
+     107,
+     88
+    ],
+    "part": [
+     51,
+     58
+    ],
+    "ring": 8
+   },
+   "ghost": {
+    "drawing": [
+     75,
+     88
+    ],
+    "part": [
+     41,
+     69
+    ],
+    "ring": 7
+   },
+   "golem": {
+    "drawing": [
+     109,
+     86
+    ],
+    "part": [
+     97,
+     77
+    ],
+    "ring": 9
+   },
+   "troll": {
+    "drawing": [
+     108,
+     88
+    ],
+    "part": [
+     86,
+     9
+    ],
+    "ring": 7
+   },
+   "wyvern": {
+    "drawing": [
+     111,
+     88
+    ],
+    "part": [
+     76,
+     78
+    ],
+    "ring": 7
+   },
+   "boneknight": {
+    "drawing": [
+     95,
+     87
+    ],
+    "part": [
+     54,
+     29
+    ],
+    "ring": 8
+   },
+   "shade": {
+    "drawing": [
+     102,
+     88
+    ],
+    "part": [
+     64,
+     55
+    ],
+    "ring": 9
+   },
+   "mimic": {
+    "drawing": [
+     108,
+     87
+    ],
+    "part": [
+     88,
+     31
+    ],
+    "ring": 8
+   },
+   "imp": {
+    "drawing": [
+     100,
+     87
+    ],
+    "part": [
+     73,
+     83
+    ],
+    "ring": 7
+   },
+   "crab": {
+    "drawing": [
+     112,
+     88
+    ],
+    "part": [
+     88,
+     60
+    ],
+    "ring": 7
+   },
+   "pirate": {
+    "drawing": [
+     108,
+     87
+    ],
+    "part": [
+     86,
+     58
+    ],
+    "ring": 9
+   },
+   "pirate_gunner": {
+    "drawing": [
+     112,
+     86
+    ],
+    "part": [
+     106,
+     58
+    ],
+    "ring": 9
+   },
+   "goblin_digger": {
+    "drawing": [
+     112,
+     88
+    ],
+    "part": [
+     103,
+     32
+    ],
+    "ring": 8
+   },
+   "goblin_spear": {
+    "drawing": [
+     112,
+     88
+    ],
+    "part": [
+     11,
+     50
+    ],
+    "ring": 8
+   },
+   "turncoat": {
+    "drawing": [
+     91,
+     87
+    ],
+    "part": [
+     33,
+     30
+    ],
+    "ring": 7
+   },
+   "turncoat_bowman": {
+    "drawing": [
+     109,
+     88
+    ],
+    "part": [
+     43,
+     36
+    ],
+    "ring": 8
+   },
+   "cutthroat": {
+    "drawing": [
+     107,
+     88
+    ],
+    "part": [
+     68,
+     69
+    ],
+    "ring": 10
+   },
+   "hollow_guard": {
+    "drawing": [
+     78,
+     88
+    ],
+    "part": [
+     43,
+     42
+    ],
+    "ring": 8
+   },
+   "frost_wolf": {
+    "drawing": [
+     112,
+     88
+    ],
+    "part": [
+     97,
+     40
+    ],
+    "ring": 8
+   },
+   "yeti": {
+    "drawing": [
+     112,
+     88
+    ],
+    "part": [
+     27,
+     62
+    ],
+    "ring": 9
+   },
+   "wendigo": {
+    "drawing": [
+     68,
+     86
+    ],
+    "part": [
+     44,
+     78
+    ],
+    "ring": 7
+   },
+   "frost_mammoth": {
+    "drawing": [
+     112,
+     88
+    ],
+    "part": [
+     97,
+     82
+    ],
+    "ring": 7
+   }
+  },
+  "countries": {
+   "forest": "forest",
+   "deepwood": "forest",
+   "marsh": "marsh",
+   "mire": "marsh",
+   "ash": "ash",
+   "coast": "coast",
+   "seacave": "coast",
+   "mines": "mines",
+   "shafts": "mines",
+   "castle": "castle",
+   "cellars": "castle",
+   "frost": "snow",
+   "icecave": "snow",
+   "vault": "vault",
+   "road": "summit"
+  },
+  "lairs": {
+   "dragon": "summit",
+   "king_slime": "coast",
+   "pirate_captain": "coast",
+   "iron_demon": "mines",
+   "frost_drake": "snow"
+  },
+  "wanted": {
+   "at": [
+    140,
+    92
+   ],
+   "step": 19,
+   "words": {
+    "at": [
+     156,
+     0
+    ],
+    "wide": 48,
+    "size": [
+     17,
+     16
+    ],
+    "align": "left",
+    "rows": 2,
+    "step": 6
+   }
+  },
+  "runner": {
+   "at": [
+    186,
+    123
+   ],
+   "alone": [
+    196,
+    126
+   ]
+  },
+  "name": {
+   "at": [
+    114,
+    146.6
+   ],
+   "wide": 138,
+   "size": [
+    32,
+    28,
+    24
+   ],
+   "align": "center",
+   "rows": 1,
+   "step": 0
+  },
+  "kind": {
+   "at": [
+    108,
+    163.4
+   ],
+   "wide": 180,
+   "size": 18,
+   "align": "center",
+   "rows": 1,
+   "step": 0
+  },
+  "numbers": {
+   "signs": [
+    [
+     23,
+     176
+    ],
+    [
+     70,
+     176
+    ],
+    [
+     117,
+     176
+    ],
+    [
+     164,
+     176
+    ]
+   ],
+   "columns": [
+    30,
+    77,
+    124,
+    171
+   ],
+   "wide": 33,
+   "label": 172,
+   "value": 180.6,
+   "sizes": [
+    [
+     17
+    ],
+    24
+   ]
+  },
+  "felled": {
+   "words": {
+    "at": [
+     19,
+     197
+    ],
+    "wide": 62,
+    "size": [
+     20
+    ],
+    "align": "left",
+    "rows": 1,
+    "step": 0
+   },
+   "tally": [
+    82,
+    192
+   ],
+   "step": 15,
+   "end": 205
+  },
+  "stamps": {
+   "step": [
+    23,
+    21
+   ],
+   "size": [
+    22,
+    20
+   ],
+   "foot": 7,
+   "pane": [
+    18,
+    17
+   ]
+  },
+  "families": {
+   "beasts": {
+    "at": [
+     233,
+     40
+    ],
+    "columns": 4,
+    "rows": 2,
+    "room": 113,
+    "seal": [
+     230,
+     19
+    ],
+    "name": {
+     "at": [
+      243,
+      16
+     ],
+     "wide": 72,
+     "size": [
+      18,
+      17,
+      16
+     ],
+     "align": "left",
+     "rows": 1,
+     "step": 0
+    },
+    "count": {
+     "at": [
+      243,
+      23
+     ],
+     "wide": 33,
+     "size": 17,
+     "align": "left",
+     "rows": 1,
+     "step": 0
+    }
+   },
+   "undead": {
+    "at": [
+     350,
+     40
+    ],
+    "columns": 3,
+    "rows": 2,
+    "room": 75,
+    "seal": [
+     347,
+     19
+    ],
+    "name": {
+     "at": [
+      360,
+      16
+     ],
+     "wide": 49,
+     "size": [
+      18,
+      17,
+      16
+     ],
+     "align": "left",
+     "rows": 1,
+     "step": 0
+    },
+    "count": {
+     "at": [
+      360,
+      23
+     ],
+     "wide": 33,
+     "size": 17,
+     "align": "left",
+     "rows": 1,
+     "step": 0
+    }
+   },
+   "greenskins": {
+    "at": [
+     233,
+     104
+    ],
+    "columns": 3,
+    "rows": 2,
+    "room": 74,
+    "seal": [
+     230,
+     83
+    ],
+    "name": {
+     "at": [
+      243,
+      80
+     ],
+     "wide": 49,
+     "size": [
+      18,
+      17,
+      16
+     ],
+     "align": "left",
+     "rows": 1,
+     "step": 0
+    },
+    "count": {
+     "at": [
+      243,
+      87
+     ],
+     "wide": 33,
+     "size": 17,
+     "align": "left",
+     "rows": 1,
+     "step": 0
+    }
+   },
+   "constructs": {
+    "at": [
+     311,
+     104
+    ],
+    "columns": 2,
+    "rows": 2,
+    "room": 55,
+    "seal": [
+     308,
+     83
+    ],
+    "name": {
+     "at": [
+      321,
+      80
+     ],
+     "wide": 33,
+     "size": [
+      18,
+      17,
+      16
+     ],
+     "align": "left",
+     "rows": 1,
+     "step": 0
+    },
+    "count": {
+     "at": [
+      321,
+      87
+     ],
+     "wide": 33,
+     "size": 17,
+     "align": "left",
+     "rows": 1,
+     "step": 0
+    }
+   },
+   "fireborn": {
+    "at": [
+     368,
+     104
+    ],
+    "columns": 2,
+    "rows": 2,
+    "room": 57,
+    "seal": [
+     365,
+     83
+    ],
+    "name": {
+     "at": [
+      378,
+      80
+     ],
+     "wide": 33,
+     "size": [
+      18,
+      17,
+      16
+     ],
+     "align": "left",
+     "rows": 1,
+     "step": 0
+    },
+    "count": {
+     "at": [
+      378,
+      87
+     ],
+     "wide": 33,
+     "size": 17,
+     "align": "left",
+     "rows": 1,
+     "step": 0
+    }
+   },
+   "outlaws": {
+    "at": [
+     233,
+     168
+    ],
+    "columns": 3,
+    "rows": 2,
+    "room": 76,
+    "seal": [
+     230,
+     147
+    ],
+    "name": {
+     "at": [
+      243,
+      144
+     ],
+     "wide": 49,
+     "size": [
+      18,
+      17,
+      16
+     ],
+     "align": "left",
+     "rows": 1,
+     "step": 0
+    },
+    "count": {
+     "at": [
+      243,
+      151
+     ],
+     "wide": 33,
+     "size": 17,
+     "align": "left",
+     "rows": 1,
+     "step": 0
+    }
+   }
+  },
+  "card": {
+   "box": [
+    302,
+    145,
+    407,
+    205
+   ],
+   "seal": [
+    322,
+    171
+   ],
+   "words": {
+    "at": [
+     341,
+     175
+    ],
+    "wide": 62,
+    "size": [
+     19,
+     17
+    ],
+    "align": "left",
+    "rows": 7,
+    "step": 6.5
+   }
+  },
+  "large": {
+   "title": {
+    "at": [
+     19,
+     19
+    ],
+    "wide": 60,
+    "size": 34,
+    "align": "left",
+    "rows": 1,
+    "step": 0
+   },
+   "seen": {
+    "at": [
+     19,
+     30
+    ],
+    "wide": 40,
+    "size": 24,
+    "align": "left",
+    "rows": 1,
+    "step": 0
+   },
+   "roams": {
+    "at": [
+     172,
+     25
+    ],
+    "wide": 112,
+    "size": [
+     23,
+     21
+    ],
+    "align": "right",
+    "rows": 3,
+    "step": 8
+   },
+   "note": {
+    "at": [
+     143,
+     49.5
+    ],
+    "wide": 60,
+    "size": [
+     24,
+     22
+    ],
+    "align": "left",
+    "rows": 5,
+    "step": 8.4
+   },
+   "wanted": {
+    "at": [
+     156,
+     0
+    ],
+    "wide": 48,
+    "size": [
+     20,
+     18,
+     16
+    ],
+    "align": "left",
+    "rows": 2,
+    "step": 6
+   },
+   "name": {
+    "at": [
+     114,
+     146.6
+    ],
+    "wide": 138,
+    "size": [
+     40,
+     36,
+     32,
+     28
+    ],
+    "align": "center",
+    "rows": 1,
+    "step": 0
+   },
+   "kind": {
+    "at": [
+     108,
+     164
+    ],
+    "wide": 180,
+    "size": 23,
+    "align": "center",
+    "rows": 1,
+    "step": 0
+   },
+   "numbers": {
+    "label": 172,
+    "value": 181.4,
+    "sizes": [
+     [
+      21,
+      19,
+      17
+     ],
+     28
+    ]
+   },
+   "felled": {
+    "at": [
+     19,
+     197
+    ],
+    "wide": 70,
+    "size": [
+     26,
+     24
+    ],
+    "align": "left",
+    "rows": 1,
+    "step": 0
+   },
+   "family": [
+    23,
+    21,
+    19
+   ],
+   "count": 21,
+   "card": {
+    "at": [
+     308,
+     175
+    ],
+    "wide": 94,
+    "size": [
+     24,
+     22
+    ],
+    "align": "left",
+    "rows": 7,
+    "step": 7.6
+   }
+  }
+ }
+}

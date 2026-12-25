@@ -40,6 +40,10 @@ var met := {}
 ## The kinds whose trick the hero has seen (PIX-489: the Bestiary says it);
 ## saved once there is one.
 var tricks: Array[String] = []
+## Kind -> how many of it the hero has felled: the codex's tally, beside the
+## families' counts (hero.mastery). Saved once there is one; an older save
+## starts at none.
+var felled := {}
 ## item id -> how many the hero has made at a station (PIX-231), so a
 ## crafting quest taken after the work counts it; saved once there is one.
 var crafted := {}
@@ -66,6 +70,7 @@ static func from_dict(data: Dictionary) -> ProgressionState:
 	progress.firsts.assign(data.get("firsts", []))
 	progress.met = data.get("met", {}).duplicate()
 	progress.tricks.assign(data.get("tricks", []))
+	progress.felled = data.get("felled", {}).duplicate()
 	progress.crafted = data.get("crafted", {}).duplicate()
 	progress.tracked = String(data.get("tracked", ""))
 	progress.companion = String(data.get("companion", ""))
@@ -95,6 +100,8 @@ func write_into(state: Dictionary) -> void:
 		state["met"] = met.duplicate()
 	if not tricks.is_empty():
 		state["tricks"] = tricks.duplicate()
+	if not felled.is_empty():
+		state["felled"] = felled.duplicate()
 	if not crafted.is_empty():
 		state["crafted"] = crafted.duplicate()
 	if tracked != "":
