@@ -189,6 +189,32 @@ func test_fafnyr_is_freed_never_slain() -> void:
 		page.free()
 
 
+## What moves ends where Reduce motion has it at once: the drawing on its
+## feet, the note down, the thread all out, the courier at his mark, the
+## ring closed, the wax up, a stamp newly met flat over its place.
+func test_what_moves_comes_to_rest_where_it_would_stand() -> void:
+	lent.progression.met = {"wolf": 4}
+	lent.progression.tricks.assign(["wolf", "crab"])
+	lent.hero.mastery = {"beasts": 37}
+	_page().close()
+	lent.progression.met["crab"] = 3
+	CodexScreen._last["poured"] = {}
+	GameState.settings.reduce_motion = false
+	var moving := _page()
+	assert_eq(moving.selected, "crab", "opens on the one newly met")
+	assert_false(moving.stamps["crab"].visible, "its stamp still to be stuck")
+	var at_rest := func(page: CodexScreen) -> Array:
+		var out := ["note", "drawing", "thread", "runner"].map(func(part: String) -> Rect2: return (page.beast.get_node(part) as Control).get_rect())
+		out.append_array([page.beast.get_node("note").modulate.a, page.stamps["crab"].visible, page.stamps["crab"].scale])
+		for strip: TextureRect in [page.beast.get_node("runner"), page.ring, page.seals["beasts"]]:
+			out.append((strip.texture as AtlasTexture).region)
+		return out
+	await get_tree().create_timer(1.4).timeout
+	var moved: Array = at_rest.call(moving)
+	GameState.settings.reduce_motion = true
+	assert_eq(moved, at_rest.call(_page()))
+
+
 func test_a_seal_fills_by_thirds_of_a_tier_and_turns_gold() -> void:
 	var frames := [0, 3, 4, 9, 10, 15, 24, 25, 49, 50, 900].map(CodexScreen.poured)
 	assert_eq(frames, [0, 0, 1, 2, 3, 4, 5, 6, 8, 9, 9])

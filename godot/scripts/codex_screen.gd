@@ -619,9 +619,10 @@ func _arrive(after: float) -> void:
 	_breathe(drawing.get_child(2), after + LAND_S)
 	var thread := beast.get_node_or_null("thread") as Control
 	if thread != null:
-		var end := thread.position.x + thread.size.x
+		var wide := thread.size.x
+		var end := thread.position.x + wide
 		_uncover(0.0, thread, end)
-		_moving.tween_method(_uncover.bind(thread, end), 0.0, thread.size.x, TOLD_S).set_delay(after + LAND_S + 0.1)
+		_moving.tween_method(_uncover.bind(thread, end), 0.0, wide, TOLD_S).set_delay(after + LAND_S + 0.1)
 	var runner := beast.get_node("runner") as TextureRect
 	var lands := runner.position.x
 	var strides := RUN / 6
@@ -674,7 +675,8 @@ func _stick(fresh: Array) -> void:
 		tween.tween_callback(func() -> void:
 			stamp.visible = true
 			stamp.scale = Vector2.ONE * 1.5
-			Sound.play("ui_page")
+			if i == 0:
+				Sound.play("ui_page")
 		)
 		tween.tween_property(stamp, "scale", Vector2.ONE, 0.14).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 
