@@ -559,7 +559,8 @@ PLANK = 48
 
 
 def boards(w: int, h: int, light: bool) -> Image.Image:
-    """The table's dark boards, lit from over the page or not at all."""
+    """The table's dark boards, lit from over the page or not at all: the light
+    is gone by the picture's edge, where the bare boards carry on."""
     img = Image.new("RGBA", (w, h))
     tones = ramp("3a2616 33210f 2b1b0d 22150a 1a1008 140c06")
     fine = noise(w, h, 6, 72).load()
@@ -567,7 +568,7 @@ def boards(w: int, h: int, light: bool) -> Image.Image:
     px = img.load()
     for y in range(h):
         for x in range(w):
-            far = math.hypot((x - 214) / 250.0, (y - 150) / 105.0) * 3.0 if light else 5.0
+            far = max(math.hypot((x - 214) / 250.0, (y - 150) / 105.0) * 3.0, 5.4 - min(x, y, w - 1 - x, h - 1 - y) * 0.11) if light else 6.0
             px[x, y] = tones[max(0, min(5, int(far + (fine[x, y] - 128) / 400.0 + (0.8 if grain[x, y] > 172 else 0))))]
     for y in range(12, h, PLANK):
         for x in range(w):
@@ -608,11 +609,11 @@ def table() -> None:
     put(img, shift(disc(size, 15, 235, 11, 3), 1, 1), hx("0d0703"))
     glass = drawn(img, BOTTLE, 8, 222)
     put(img, SUB(grow(glass), glass), hx("4a3220"))
-    letter = poly(size, [(389, 223), (422, 218), (425, 238), (392, 243)])
+    letter = poly(size, [(393, 221), (420, 217), (422, 233), (395, 237)])
     put(img, shift(grow(letter), 1, 3), hx("0d0703"))
     cel(img, letter, ramp("fffaea ecdab0 c9b07c 9a7c4c"))
-    dots(img, line(389, 224, 408, 233) + line(408, 233, 422, 219), hx("9a7c4c"))
-    cel(img, disc(size, 407, 232, 3.4), ramp("e2734f b03a1e 7c2414 561911"), 1)
+    dots(img, line(393, 222, 409, 229) + line(409, 229, 420, 218), hx("9a7c4c"))
+    cel(img, disc(size, 408, 228, 3), ramp("e2734f b03a1e 7c2414 561911"), 1)
     save(img, "table", TABLE_SCALE)
     # Past its edges on a screen of another shape: the boards alone, unlit.
     save(boards(120, PLANK, False), "boards", TABLE_SCALE)
