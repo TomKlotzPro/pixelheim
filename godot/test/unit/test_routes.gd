@@ -226,6 +226,8 @@ func test_in_french_the_signposts_are_named_too() -> void:
 	Routes.tally(state.post, "saltmere", "bram", Routes.signs_at("saltmere"))
 	Routes.raise_signs(state.post)
 	assert_eq(Routes.fork_name("gate", state.post), "Le Coin de Bram")
+	state.post.signs["gate"] = "odo"
+	assert_eq(Routes.fork_name("gate", state.post), "Le Coin d'Odo", "elided before a vowel")
 	assert_string_contains(Routes.fork_about("gate", state.post), "Saltmere")
 
 
