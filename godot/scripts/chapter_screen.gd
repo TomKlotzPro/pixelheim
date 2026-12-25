@@ -83,7 +83,7 @@ func _write(room: Rect2) -> void:
 	_line = Book.ink("" if continued else "\n".join(in_rows(MainQuest.line_of(number), [1, 2, 3], room.size.x, px)), px, UiStyle.FINE)
 	var hand := FontVariation.new()
 	hand.base_font = UiStyle.body_font(true)
-	hand.variation_transform = Transform2D(Vector2.RIGHT, Vector2(LEAN, 1.0), Vector2.ZERO)
+	hand.variation_transform = Transform2D(Vector2(1.0, LEAN), Vector2.DOWN, Vector2.ZERO)
 	_line.add_theme_font_override("font", hand)
 	_line.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	words.add_child(_line)
