@@ -24185,28 +24185,20 @@ msgid " + %d HP"
 msgstr " + %d PV"
 
 #: scripts/skills_screen.gd
-msgid "%d skill point%s"
-msgstr "%d point%s de compétence"
+msgid "%d point%s"
+msgstr "%d point%s"
 
 #: scripts/skills_screen.gd
 msgid "%s is on key %d."
 msgstr "%s est sur la touche %d."
 
 #: scripts/skills_screen.gd
-msgid "%s: %s  Signature: %s - %s"
-msgstr "%s : %s  Signature : %s - %s"
+msgid "%s, path of %s"
+msgstr "%s, voie : %s"
 
 #: scripts/skills_screen.gd
 msgid "%sx %s %s · %s"
-msgstr "×%s %s en %s · %s"
-
-#: scripts/skills_screen.gd
-msgid "1 pt"
-msgstr "1 pt"
-
-#: scripts/skills_screen.gd
-msgid "A point each level, one more each rank."
-msgstr "Un point par niveau, un de plus par rang."
+msgstr "×%s %s en %s · %s"
 
 #: scripts/skills_screen.gd
 msgid "Already learned."
@@ -24217,16 +24209,12 @@ msgid "Current"
 msgstr "Actuelle"
 
 #: scripts/skills_screen.gd
-msgid "Current · key %d"
-msgstr "Actuelle · touche %d"
-
-#: scripts/skills_screen.gd
 msgid "Forget"
 msgstr "Oublier"
 
 #: scripts/skills_screen.gd
-msgid "Learn it for 1 point."
-msgstr "L'apprendre pour 1 point."
+msgid "Learn %s first"
+msgstr "Apprenez d'abord %s"
 
 #: scripts/skills_screen.gd
 msgid "Learned: %s."
@@ -24253,32 +24241,32 @@ msgid "Only a skill you know can go on a key."
 msgstr "Seule une compétence apprise peut aller sur une touche."
 
 #: scripts/skills_screen.gd
-msgid "PASSIVE"
-msgstr "PASSIF"
-
-#: scripts/skills_screen.gd
-msgid "Path of %s"
-msgstr "Voie : %s"
+msgid "Passive"
+msgstr "Passif"
 
 #: scripts/skills_screen.gd
 msgid "Rank %d"
 msgstr "Rang %d"
 
 #: scripts/skills_screen.gd
-msgid "Requires the skill above"
-msgstr "Exige la compétence du dessus"
-
-#: scripts/skills_screen.gd
-msgid "SKILL"
-msgstr "ACTIF"
-
-#: scripts/skills_screen.gd
 msgid "Set key"
 msgstr "Touche"
 
 #: scripts/skills_screen.gd
+msgid "Skill"
+msgstr "Actif"
+
+#: scripts/skills_screen.gd
 msgid "That path isn't yours to walk now."
 msgstr "Cette voie n'est pas la vôtre pour l'instant."
+
+#: scripts/skills_screen.gd
+msgid "The climb goes on at level %d."
+msgstr "L'ascension reprend au niveau %d."
+
+#: scripts/skills_screen.gd
+msgid "The climb starts at level %d."
+msgstr "L'ascension commence au niveau %d."
 
 #: scripts/skills_screen.gd
 msgid "The tree is whole: spend them beyond it, in Stats."
@@ -24289,12 +24277,8 @@ msgid "To forget, see %s at Pixelheim's shrine."
 msgstr "Pour oublier : %s, au sanctuaire de Pixelheim."
 
 #: scripts/skills_screen.gd
-msgid "UPGRADE"
-msgstr "RENFORT"
-
-#: scripts/skills_screen.gd
-msgid "Walk this path"
-msgstr "Suivre cette voie"
+msgid "Upgrade"
+msgstr "Renfort"
 
 #: scripts/skills_screen.gd
 msgid "Walked"
@@ -24309,8 +24293,8 @@ msgid "Your ascension demands a path"
 msgstr "Votre ascension exige une voie"
 
 #: scripts/skills_screen.gd
-msgid "damage to every foe in reach"
-msgstr "dégâts à tous les ennemis à portée"
+msgid "damage to all"
+msgstr "dégâts à tous"
 
 #: scripts/skills_screen.gd
 msgid "forget"
@@ -24325,8 +24309,8 @@ msgid "learn"
 msgstr "apprendre"
 
 #: scripts/skills_screen.gd
-msgid "locked"
-msgstr "bloqué"
+msgid "learn it for 1 point"
+msgstr "apprendre pour 1 point"
 
 #: scripts/skills_screen.gd
 msgid "set key"
@@ -24335,6 +24319,14 @@ msgstr "assigner"
 #: scripts/skills_screen.gd
 msgid "walk"
 msgstr "suivre"
+
+#: scripts/skills_screen.gd
+msgid "walk it now"
+msgstr "à prendre"
+
+#: scripts/skills_screen.gd
+msgid "walk this path"
+msgstr "suivre cette voie"
 
 #: scripts/sound.gd
 msgid "Ambience"
@@ -24882,11 +24874,19 @@ msgstr "Les routes du courrier vers %s et %s"
 
 #: scripts/state/skills.gd
 msgid "%d/s"
-msgstr ""
+msgstr "%d/s"
+
+#: scripts/state/skills.gd
+msgid "%s a kill"
+msgstr "%s par ennemi vaincu"
 
 #: scripts/state/skills.gd
 msgid "%s needs level %d."
 msgstr "%s requiert le niveau %d."
+
+#: scripts/state/skills.gd
+msgid "%s s"
+msgstr "%s s"
 
 #: scripts/state/skills.gd
 msgid "ATK %d"
@@ -24897,12 +24897,52 @@ msgid "Attack with bows, daggers and DEX skills (Aimed Shot, Backstab)."
 msgstr "Attaque avec les arcs, les dagues et les compétences de DEX (Tir ajusté, Coup dans le dos)."
 
 #: scripts/state/skills.gd
+msgid "Below 30% HP"
+msgstr "Sous 30 % de PV"
+
+#: scripts/state/skills.gd
+msgid "Burn a second"
+msgstr "Brûlure par seconde"
+
+#: scripts/state/skills.gd
 msgid "Carry"
-msgstr ""
+msgstr "Charge max."
+
+#: scripts/state/skills.gd
+msgid "Chance to burn"
+msgstr "Chance de brûler"
+
+#: scripts/state/skills.gd
+msgid "Chance to poison"
+msgstr "Chance d'empoisonner"
+
+#: scripts/state/skills.gd
+msgid "Chance to stun"
+msgstr "Chance d'étourdir"
+
+#: scripts/state/skills.gd
+msgid "Costs"
+msgstr "Coûte"
+
+#: scripts/state/skills.gd
+msgid "Crit chance"
+msgstr "Coups critiques"
+
+#: scripts/state/skills.gd
+msgid "Damage"
+msgstr "Dégâts"
+
+#: scripts/state/skills.gd
+msgid "Dodge again in"
+msgstr "Esquive prête en"
 
 #: scripts/state/skills.gd
 msgid "EN"
 msgstr "EN"
+
+#: scripts/state/skills.gd
+msgid "Gold from kills"
+msgstr "Or des ennemis"
 
 #: scripts/state/skills.gd
 msgid "Grit: a little health for everyone, and for fighters the stamina pool and how fast it refills."
@@ -24914,7 +24954,7 @@ msgstr "PV %d"
 
 #: scripts/state/skills.gd
 msgid "Heals"
-msgstr ""
+msgstr "Soigne"
 
 #: scripts/state/skills.gd
 msgid "MP"
@@ -24923,6 +24963,10 @@ msgstr "PM"
 #: scripts/state/skills.gd
 msgid "MP %d"
 msgstr "PM %d"
+
+#: scripts/state/skills.gd
+msgid "Max %s"
+msgstr "%s max"
 
 #: scripts/state/skills.gd
 msgid "Melee attack with STR weapons and skills, and how much you can carry."
@@ -24938,15 +24982,27 @@ msgstr "Pas assez de %s pour %s."
 
 #: scripts/state/skills.gd
 msgid "Of a level-%d hit"
-msgstr ""
+msgstr "D'un coup de niv. %d"
+
+#: scripts/state/skills.gd
+msgid "Pace"
+msgstr "Allure"
+
+#: scripts/state/skills.gd
+msgid "Poison a second"
+msgstr "Poison par seconde"
 
 #: scripts/state/skills.gd
 msgid "Refill"
-msgstr ""
+msgstr "Recharge"
 
 #: scripts/state/skills.gd
 msgid "Skill power"
-msgstr ""
+msgstr "Force des compétences"
+
+#: scripts/state/skills.gd
+msgid "Stun"
+msgstr "Étourdit"
 
 #: scripts/state/skills.gd
 msgid "The power of your skills and heals - and for casters, the size of the mana pool."
@@ -24961,8 +25017,28 @@ msgid "Too hurt to pay %s's price."
 msgstr "%s : vos PV ne suffisent pas à en payer le prix."
 
 #: scripts/state/skills.gd
+msgid "You carry"
+msgstr "Vous portez"
+
+#: scripts/state/skills.gd
+msgid "Your blows burn"
+msgstr "Vos coups brûlent"
+
+#: scripts/state/skills.gd
+msgid "Your blows heal"
+msgstr "Vos coups soignent"
+
+#: scripts/state/skills.gd
+msgid "Your blows poison"
+msgstr "Chance de poison"
+
+#: scripts/state/skills.gd
+msgid "Your heals"
+msgstr "Vos soins"
+
+#: scripts/state/skills.gd
 msgid "attack"
-msgstr ""
+msgstr "attaque"
 
 #: scripts/state/skills.gd
 msgid "carry %d"
@@ -25246,11 +25322,11 @@ msgstr "Vos %s sont déjà au maximum."
 
 #: scripts/stats_screen.gd
 msgid "%d skill point%s to spend"
-msgstr ""
+msgstr "%d point%s de compétence"
 
 #: scripts/stats_screen.gd
 msgid "%d stat point%s to spend"
-msgstr ""
+msgstr "%d point%s à dépenser"
 
 #: scripts/stats_screen.gd
 msgid "%s %d: %s"
@@ -25258,7 +25334,7 @@ msgstr "%s %d : %s"
 
 #: scripts/stats_screen.gd
 msgid "%s can undo it: free once, then for gold."
-msgstr ""
+msgstr "%s peut tout défaire : gratuit, puis payant."
 
 #: scripts/stats_screen.gd
 msgid "%s: %s. %d/%d."
@@ -25266,7 +25342,7 @@ msgstr "%s : %s. %d/%d."
 
 #: scripts/stats_screen.gd
 msgid "Endurance"
-msgstr ""
+msgstr "Endurance"
 
 #: scripts/stats_screen.gd
 msgid "Every level brings %d stat points to spend."
@@ -25274,7 +25350,7 @@ msgstr "Chaque niveau apporte %d points de caractéristique à dépenser."
 
 #: scripts/stats_screen.gd
 msgid "Load"
-msgstr ""
+msgstr "Charge"
 
 #: scripts/stats_screen.gd
 msgid "Lv %d %s"
@@ -25286,7 +25362,7 @@ msgstr "Maîtrisé."
 
 #: scripts/stats_screen.gd
 msgid "No points to spend"
-msgstr ""
+msgstr "Aucun point à dépenser"
 
 #: scripts/stats_screen.gd
 msgid "No skill points to spend."
@@ -25298,7 +25374,7 @@ msgstr "Aucun point de caractéristique à dépenser. Montez de niveau pour en g
 
 #: scripts/stats_screen.gd
 msgid "Rank"
-msgstr ""
+msgstr "Rang"
 
 #: scripts/stats_screen.gd
 msgid "With a point: nothing for your weapon or skills yet"
@@ -25306,11 +25382,11 @@ msgstr "Avec un point : rien pour votre arme ni vos compétences, pour l'insta
 
 #: scripts/stats_screen.gd
 msgid "Your tree is whole: %d skill point%s for its seals."
-msgstr ""
+msgstr "Votre arbre est complet : %d point%s de compétence pour ses sceaux."
 
 #: scripts/stats_screen.gd
 msgid "raise it to %d"
-msgstr ""
+msgstr "augmenter à %d"
 
 #: scripts/stats_screen.gd
 msgid "spend a skill point (%d left)"
@@ -25322,7 +25398,7 @@ msgstr "augmenter une caractéristique (reste %d)"
 
 #: scripts/stats_screen.gd
 msgid "take rank %d"
-msgstr ""
+msgstr "prendre le rang %d"
 
 #: scripts/title_screen.gd
 msgid "Continue  %s, Lv %d"

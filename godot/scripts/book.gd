@@ -74,3 +74,75 @@ static func write(label: Label, mark: Array, align := "left") -> Label:
 	label.size = room.size
 	label.horizontal_alignment = {"left": HORIZONTAL_ALIGNMENT_LEFT, "center": HORIZONTAL_ALIGNMENT_CENTER, "right": HORIZONTAL_ALIGNMENT_RIGHT}[align]
 	return Layout.wrapped(label, room.size.x)
+
+
+# ---- words ----------------------------------------------------------------------------
+
+## Words on a page, in ink: UiStyle's faces, at the size the drawn page
+## leaves them (16 px at the least, 18 for what is read), already the
+## player's.
+static func ink(text: String, px: int, color: Color, bold := false) -> Label:
+	var label := UiStyle.label(text, px, color)
+	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	return sized(label, px, bold)
+
+
+static func sized(label: Label, px: int, bold := false) -> Label:
+	label.add_theme_font_override("font", _face(px, bold))
+	label.add_theme_font_size_override("font_size", px)
+	return label
+
+
+static func _face(px: int, bold: bool) -> Font:
+	return UiStyle.bold_font(px >= 24) if bold else UiStyle.body_font(px >= 24)
+
+
+## How wide a line is, on the canvas.
+static func wide(text: String, px: int, bold := false) -> float:
+	return _face(px, bold).get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+
+
+static func widest(lines: PackedStringArray, px: int, bold := false) -> float:
+	return Array(lines).map(func(line: String) -> float: return wide(line, px, bold)).max()
+
+
+## The first of `sizes` whose one line of `text` keeps to `room`, or the last.
+static func fitting(text: String, room: float, sizes: Array, bold := false) -> int:
+	for px: int in sizes:
+		if wide(text, px, bold) <= room:
+			return px
+	return sizes[-1]
+
+
+## `label` in the first of `sizes` at which `text`, wrapped, keeps to `room`,
+## or in the last. Measured beside a scrollbar, so words that fit never need
+## one.
+static func fitted(label: Label, text: String, room: Vector2, sizes: Array) -> void:
+	for px: int in sizes:
+		sized(label, px)
+		# Shapes it: until then a label's lines keep the height they had.
+		label.get_line_count()
+		var face := _face(px, false)
+		if roundi(face.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, room.x - 14.0, px).y / face.get_height(px)) <= lines_in(label, room.y):
+			return
+
+
+## How many of `label`'s lines a box `tall` high holds.
+static func lines_in(label: Label, tall: float) -> int:
+	var gap := label.get_theme_constant("line_spacing")
+	return floori((tall + gap) / (label.get_line_height() + gap))
+
+
+## `text` broken at its spaces (a lone word after its hyphen) into `rows` lines at the
+## most, the widest of them as narrow as can be.
+static func broken(text: String, rows: int, px: int, bold := false) -> PackedStringArray:
+	var bits := (text if text.contains(" ") else text.replace("-", "-\u200b")).replace(" ", " \u200b").split("\u200b", false)
+	if rows == 1 or bits.size() == 1:
+		return [text]
+	var best: PackedStringArray = [text]
+	for cut in range(1, bits.size()):
+		var rest := broken("".join(bits.slice(cut)), rows - 1, px, bold)
+		rest.insert(0, "".join(bits.slice(0, cut)).strip_edges())
+		if widest(rest, px, bold) < widest(best, px, bold):
+			best = rest
+	return best

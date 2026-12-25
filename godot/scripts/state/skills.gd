@@ -215,6 +215,86 @@ static func hero_skills(hero: HeroState) -> Array:
 	return skills
 
 
+## What learning `entry` changes in this hero's own numbers, for the Skills
+## page's card: [what, before, after] each, the hero as they are on the side
+## they stand on. An active skill changes none: it brings numbers of its own.
+static func change(hero: HeroState, pack: InventoryState, entry: Dictionary) -> Array:
+	var known: bool = entry["id"] in hero.skill_nodes
+	var before := HeroState.from_dict(hero.to_dict())
+	var after := HeroState.from_dict(hero.to_dict())
+	before.skill_nodes.erase(entry["id"])
+	for side: HeroState in [before, after]:
+		# An upgrade out of reach still betters its skill.
+		if entry.has("requires") and entry["requires"] not in side.skill_nodes:
+			side.skill_nodes.append(entry["requires"])
+	if not known:
+		after.skill_nodes.append(entry["id"])
+	var grants: Dictionary = entry.get("grantStats", {})
+	for stat: String in grants:
+		var other := before if known else after
+		other.stats[stat] = int(other.stats[stat]) + int(grants[stat]) * (-1 if known else 1)
+	var rows := []
+	var row := func(what: String, was: String, now: String) -> void:
+		if was != now:
+			rows.append([what, was, now])
+	if entry["kind"] == "upgrade":
+		var was := _known(before, entry["requires"])
+		var now := _known(after, entry["requires"])
+		if now["kind"] == "heal":
+			row.call(Text.t("Heals"), str(heal_power(before, pack, was)), str(heal_power(after, pack, now)))
+		else:
+			row.call(Text.t("Damage"), str(shown_power(before, pack, was)), str(shown_power(after, pack, now)))
+		var mark: Dictionary = now.get("inflicts", {})
+		if not mark.is_empty():
+			var had: Dictionary = was["inflicts"]
+			row.call(Text.t(INFLICTS[mark["kind"]][0]), _share(had["chance"]), _share(mark["chance"]))
+			row.call(Text.t(INFLICTS[mark["kind"]][1]), str(int(had["power"])), str(int(mark["power"])))
+		row.call(Text.t("Costs"), "%d %s" % [was["mpCost"], resource_label(hero.role_id)], "%d %s" % [now["mpCost"], resource_label(hero.role_id)])
+		row.call(Text.t("Costs"), "%d %s" % [was.get("hpCost", 0), Text.t("HP")], "%d %s" % [now.get("hpCost", 0), Text.t("HP")])
+	var had := HeroRules.passives(before, pack)
+	var has := HeroRules.passives(after, pack)
+	row.call(Text.t("Armor"), str(HeroRules.total_defense(before, pack)), str(HeroRules.total_defense(after, pack)))
+	row.call(Text.t("Max %s") % Text.t("HP"), str(int(before.stats["maxHp"])), str(int(after.stats["maxHp"])))
+	row.call(Text.t("Max %s") % resource_label(hero.role_id), str(int(before.stats["maxMp"])), str(int(after.stats["maxMp"])))
+	for passive: String in SHARES:
+		row.call(Text.t(SHARES[passive]), _share(had[passive]), _share(has[passive]))
+	row.call(Text.t("%s a kill") % resource_label(hero.role_id), str(int(had["killRefundMp"])), str(int(has["killRefundMp"])))
+	row.call(Text.t("You carry"), str(carry_capacity(before, pack)), str(carry_capacity(after, pack)))
+	var roll := float(Bestiary.dodge_rules()["cooldown"])
+	row.call(Text.t("Dodge again in"), _seconds(roll * (1.0 - float(had["dodgeCooldown"]))), _seconds(roll * (1.0 - float(has["dodgeCooldown"]))))
+	if has["attackInflict"] != null:
+		var bite: Dictionary = has["attackInflict"]
+		var bit: Dictionary = had["attackInflict"] if had["attackInflict"] != null else {"chance": 0.0, "power": 0}
+		row.call(Text.t("Your blows burn" if bite["kind"] == "burn" else "Your blows poison"), _share(bit["chance"]), _share(bite["chance"]))
+	return rows
+
+
+## The passives said as a share, by what `change` calls them.
+const SHARES := {
+	"critChance": "Crit chance", "lowHpBonus": "Below 30% HP", "lifeSteal": "Your blows heal",
+	"skillPower": "Skill power", "healBonus": "Your heals", "goldBonus": "Gold from kills", "moveSpeed": "Pace",
+}
+## An ailment's chance and its bite, as `change` calls them.
+const INFLICTS := {
+	"stun": ["Chance to stun", "Stun"], "poison": ["Chance to poison", "Poison a second"], "burn": ["Chance to burn", "Burn a second"],
+}
+
+
+static func _share(value: float) -> String:
+	return "0" if is_zero_approx(value) else Text.percent(roundi(value * 100))
+
+
+static func _seconds(value: float) -> String:
+	return Text.t("%s s") % Text.decimal(value)
+
+
+static func _known(hero: HeroState, key: String) -> Dictionary:
+	for skill: Dictionary in hero_skills(hero):
+		if skill["key"] == key:
+			return skill
+	return {}
+
+
 ## `skill` at the price this hero pays: a heal asks for a share of the whole
 ## mana pool (`mpShare`) once that is more than its own `mpCost`, or a deep
 ## pool would mend every blow as it landed.
