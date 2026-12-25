@@ -169,6 +169,8 @@ func test_the_cards_chapter_runs_from_the_night_of_ash_to_after_the_story() -> v
 	assert_eq(SaveCodec.card(game.to_dict())["chapter"], 0, "the Night of Ash")
 	var told := _game()
 	told.mark_seen(Story.ending_scene(Homecoming.HOME))
+	assert_eq(SaveCodec.card(told.to_dict())["chapter"], 9, "the credits seen, the first lamp still to carry home")
+	told.mark_seen(FirstLamp.SCENE)
 	assert_eq(SaveCodec.card(told.to_dict())["chapter"], MainQuest.chapters().size() + 1, "the story told")
 
 
