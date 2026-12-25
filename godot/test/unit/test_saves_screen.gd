@@ -381,6 +381,32 @@ func test_every_word_has_its_room_whatever_the_slots_hold() -> void:
 	assert_eq(out.size(), 0, "\n".join(out.slice(0, 14)))
 
 
+## A held arrow runs the list; a held X or V asks and no more: a finger left
+## on the key loses no hero.
+func test_a_held_key_runs_the_list_and_loses_no_one() -> void:
+	slots.write(1, _hero("Hrafna"))
+	Controls.apply({})
+	var screen := await _open(0)
+	var press := func(key: Key, echo: bool) -> void:
+		var event := InputEventKey.new()
+		event.keycode = key
+		event.physical_keycode = key
+		event.pressed = true
+		event.echo = echo
+		var does: Callable = screen._command(event)
+		if does.is_valid():
+			does.call()
+	for step in 4:
+		press.call(KEY_DOWN, step > 0)
+	assert_eq(screen.selected, 1, "round the three")
+	press.call(KEY_UP, true)
+	assert_eq(screen.selected, 0)
+	for step in 6:
+		press.call(KEY_X, step > 0)
+	assert_eq(screen.pending, "delete", "asked once")
+	assert_eq(slots.summary(1)["kind"], SaveSlots.HERO, "and deleted no one")
+
+
 ## A name brought in by a code may be longer than creation allows: it ends in
 ## three dots on its page, the whole of it in the save.
 func test_a_long_name_keeps_to_its_page() -> void:

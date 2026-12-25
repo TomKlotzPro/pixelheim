@@ -24073,10 +24073,6 @@ msgid "There's no save code to paste. On the other machine, choose the hero in S
 msgstr "Il n'y a pas de code de sauvegarde à coller. Sur l'autre machine, choisissez le héros dans Sauvegardes et appuyez sur %s, puis appuyez sur %s ici."
 
 #: scripts/saves_screen.gd
-msgid "Up/Down"
-msgstr ""
-
-#: scripts/saves_screen.gd
 msgid "You deleted %s. Press %s to bring them back, until another hero takes this slot."
 msgstr "Vous avez supprimé %s. Appuyez sur %s pour annuler la suppression, tant qu'aucun autre héros ne prend cet emplacement."
 

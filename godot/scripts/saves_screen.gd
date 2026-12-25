@@ -169,7 +169,7 @@ func _set_keys() -> void:
 	begin.visible = _kind() == SaveSlots.HERO
 	begin.disabled = not begin.visible
 	planks["continue"] = begin
-	say_keys(("{key:move_up}/{key:move_down}" if Controls.pad else "Up/Down") + "  choose      " + ("Esc  keep" if pending != "" else "Esc  close"))
+	say_keys("Up/Down  choose      Esc  keep" if pending != "" else "Up/Down  choose      Esc  close")
 
 
 func _hands_changed() -> void:
