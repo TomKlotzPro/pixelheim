@@ -641,7 +641,9 @@ func _tick(hero: CharacterBody2D, foes: Array, heading: Vector2) -> void:
 func test_a_crowd_in_a_corner_never_holds_the_hero() -> void:
 	var hero := _cornered()
 	var at := hero.global_position
-	var foes := [_yeti(hero, at + Vector2(0, 16.5)), _yeti(hero, at + Vector2(0, 28)), _yeti(hero, at + Vector2(17, 1)), _yeti(hero, at + Vector2(29, 1))]
+	# Each a hair past its edge, whatever its kind's stance (Reach.stands).
+	var by := Enemy.edge_of(Bestiary.spawn("yeti"))
+	var foes := [_yeti(hero, at + Vector2(0, by + 0.5)), _yeti(hero, at + Vector2(0, by + 12)), _yeti(hero, at + Vector2(by + 1, 1)), _yeti(hero, at + Vector2(by + 13, 1))]
 	await wait_physics_frames(2)
 	for i in 90:
 		await _tick(hero, foes, Vector2.UP)
