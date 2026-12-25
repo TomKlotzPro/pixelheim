@@ -26000,6 +26000,10 @@ msgstr ""
 msgid "New at home: %s."
 msgstr ""
 
+#: scripts/world.gd
+msgid "no map "
+msgstr ""
+
 #: scripts/world_bells.gd
 msgid "Dong!"
 msgstr ""

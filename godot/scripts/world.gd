@@ -82,6 +82,12 @@ func _ready() -> void:
 		if flags.has("--screenshot") or DisplayServer.get_name() == "headless":
 			get_tree().quit(1)
 		return
+	if flags.has("--screenshot") and "no map " + flags.value("--map") in flags.problems:
+		# No world to hold still: the run would idle for ever.
+		push_error("no map " + flags.value("--map"))
+		process_mode = Node.PROCESS_MODE_DISABLED
+		get_tree().quit(1)
+		return
 	# Only what physics moves is interpolated between ticks (the actors and
 	# the camera riding the hero); the ground and the UI hold still.
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF

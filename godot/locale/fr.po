@@ -22746,7 +22746,7 @@ msgstr "compétence %d"
 
 #: scripts/create_screen.gd
 msgid "%s:"
-msgstr "%s :"
+msgstr "%s :"
 
 #: scripts/create_screen.gd
 msgid "A guided first night in the burning village.\nSkip it to start in town by day."
@@ -22814,7 +22814,7 @@ msgstr "messager, et…"
 
 #: scripts/create_screen.gd
 msgid "notches: the others"
-msgstr "encoches : les autres"
+msgstr "encoches : les autres"
 
 #: scripts/create_screen.gd
 msgid "read its skills"
@@ -24066,7 +24066,7 @@ msgstr "+1 point de compétence"
 
 #: scripts/rankup_screen.gd
 msgid "By order of the Pixelheim Post, for letters carried through goblins, weather and worse:"
-msgstr "Par ordre de la Poste de Pixelheim, pour des lettres portées malgré gobelins et tempêtes :"
+msgstr "Par ordre de la Poste de Pixelheim, pour des lettres portées malgré gobelins et tempêtes :"
 
 #: scripts/rankup_screen.gd
 msgid "Every skill mastered: the bonus point rests"
@@ -24282,11 +24282,11 @@ msgstr "Vous reviendrez à l'écran titre."
 
 #: scripts/saves_screen.gd
 msgid "bookmark: last played"
-msgstr "signet : dernière partie"
+msgstr "signet : dernière partie"
 
 #: scripts/saves_screen.gd
 msgid "bookmark: playing"
-msgstr "signet : partie en cours"
+msgstr "signet : partie en cours"
 
 #: scripts/saves_screen.gd
 msgid "bring back"
@@ -25999,6 +25999,10 @@ msgstr "%s vous barre la route : pas de fuite avant la fin du combat."
 #: scripts/world.gd
 msgid "New at home: %s."
 msgstr "Nouveau à la maison : %s."
+
+#: scripts/world.gd
+msgid "no map "
+msgstr ""
 
 #: scripts/world_bells.gd
 msgid "Dong!"

@@ -201,3 +201,9 @@ func test_a_slim_cap_holds_a_named_keys_french() -> void:
 			assert_gte(top + ink.position.y, inside.x, "%s pressed %s: its top under the cap's outline" % [cap.label.text, pressed])
 			assert_lte(top + ink.end.y, inside.y, "%s pressed %s: its foot over the cap's outline" % [cap.label.text, pressed])
 	Text.apply("en")
+
+
+## The boss's bar wears a head for every kind of foe (tools/hud_art.py).
+func test_every_kind_of_foe_has_its_head_on_the_bar() -> void:
+	for kind: String in PunyArt.MONSTERS:
+		assert_true(ResourceLoader.exists(HudArt.DIR + "foe/%s.png" % kind), kind)
