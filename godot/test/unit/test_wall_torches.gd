@@ -82,4 +82,9 @@ func test_a_dungeon_floor_draws_every_torch_on_the_wall() -> void:
 		view.build(root)
 		assert_eq(view.wall_torches.size(), _torches(map).size(), "%s: a torch drawn for each" % map_id)
 		var glows := root.find_children("*", "Sprite2D", true, false).filter(func(node: Node) -> bool: return node.material == Lights.glow())
-		assert_eq(glows.size(), view.wall_torches.size(), "%s: each torch glowing softly on its wall" % map_id)
+		# The stairs' steps shine too, each on its own cell (DungeonLayer.light_stairs).
+		var stairs := map.portals.keys().filter(func(cell: Vector2i) -> bool: return map.tile_at(cell) in ["cave", "stairwell"])
+		var shining := glows.filter(func(node: Node) -> bool: return Packs.cell_of((node as Sprite2D).position) in stairs)
+		assert_eq(stairs.size(), 2, "%s: a stair up and a stair down" % map_id)
+		assert_eq(shining.size(), stairs.size(), "%s: each stair shining" % map_id)
+		assert_eq(glows.size() - shining.size(), view.wall_torches.size(), "%s: each torch glowing softly on its wall" % map_id)

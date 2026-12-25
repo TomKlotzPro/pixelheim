@@ -31,6 +31,11 @@ const GUARD_RIM := Color(0.55, 0.8, 1.0)
 ## Spent (_end_move): greyed, and leaning on its blade.
 const SPENT := Color(0.62, 0.6, 0.72)
 const SPENT_LEAN := 0.14
+## The least run a charge sets off for, in cells; the pixels its way is
+## looked over by; and how far short of what stops it its feet come to rest.
+const CHARGE_ROOM := 2.0
+const CHARGE_STEP := 4.0
+const CHARGE_SHORT := 8.0
 ## A drained hero's health rising over the foe that took it: a heal's green.
 const DRAINED := Color(0.5, 1, 0.6)
 
@@ -49,7 +54,8 @@ var _glow: Tween
 var telling := ""
 var _shine: Tween
 ## It fights behind a guard always up (`keepsGuard`, PIX-693: the Hollow
-## King), but while it tells a move, strikes it and stands spent after.
+## King; the Hollow Captain from half his health on), but while it tells a
+## move, strikes it and stands spent after.
 var keeps_guard := false
 var _rest: Tween
 ## Marks of the move told now still to strike; at none the foe moves again.
@@ -67,6 +73,9 @@ var _struck_at := -1.0
 var missed := false
 ## Marks of the cast told now still to be laid (a floor's second colour).
 var _later: Array[Tween] = []
+## The charge it tells now: how it runs (run_of) and where it is aimed.
+var _run := {}
+var _aimed := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -88,15 +97,18 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	# Fallen, stood down or gone home, it calls no one: what it called fights
-	# on as any wild foe, its bites giving the hero grace again (PIX-421).
+	# on as any wild foe, its bites giving the hero grace again (PIX-421); one
+	# that stood down has whoever it called stand down with it.
 	if enemy.dying or enemy.state == EnemyState.HOMEWARD:
 		for wolf: Variant in called:
 			if is_instance_valid(wolf):
 				wolf.set_called(false)
-	# Felled behind its guard, it doesn't fall still rimmed in it (PIX-693).
+				if enemy.stood_down:
+					wolf.dismiss()
+	# Felled behind its guard, it doesn't fall still rimmed in it (PIX-693),
+	# nor stands down in its sheen.
 	if enemy.dying and keeps_guard and enemy.guarding:
-		enemy.set_guarding(false)
-		(enemy.sprite.material as ShaderMaterial).set_shader_parameter("outline", Color.TRANSPARENT)
+		_set_guard(false)
 	# Stunned, it tries no trick (PIX-186).
 	if enemy.dying or enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned():
 		return
@@ -106,7 +118,8 @@ func _physics_process(delta: float) -> void:
 	for slot in moves:
 		slot["cooldown"] -= delta
 	for slot in moves:
-		if slot["cooldown"] <= 0 and _try(slot["move"]):
+		# Sliding on black ice it has no feet to plant.
+		if slot["cooldown"] <= 0 and enemy.ice.way == Vector2i.ZERO and _try(slot["move"]):
 			if keeps_guard:
 				_set_guard(false)
 			slot["cooldown"] = float(slot["move"]["every"])
@@ -130,6 +143,12 @@ func _check_act() -> void:
 	Sound.play("boss_phase")
 	world.camera_rig.shake(6.0, 0.5)
 	moves.append({"move": act["move"], "cooldown": BREATHER})
+	if act.has("keepsGuard"):
+		keeps_guard = true
+		enemy.lets_past = float(act["keepsGuard"])
+		_set_guard(true)
+	for feature in Features.all():
+		feature.act_began(world, enemy)
 
 
 ## Whether a named monster (`named`, Hunts.named) at `share` of its health
@@ -147,6 +166,14 @@ func _try(move: Dictionary) -> bool:
 		return false
 	if String(move["move"]) == "howl" and _calling() >= int(move["max"]):
 		return false
+	if String(move["move"]) == "charge":
+		_run = run_of(move, at, hero, world.map)
+		_aimed = hero
+		if float(_run["far"]) < CHARGE_ROOM * TILE:
+			return false
+	# One it keeps up needs no raising.
+	if String(move["move"]) == "guard" and keeps_guard:
+		return false
 	if world.harness:
 		print("[elite] %s %s at %.1f tiles" % [enemy.fighter["id"], move["move"], tiles])
 	# An act's or a Vault guardian's move is heard as it is told (PIX-624).
@@ -156,6 +183,8 @@ func _try(move: Dictionary) -> bool:
 		"lunge":
 			var length := minf(float(move["length"]), tiles + 1.0) * TILE
 			_tell(move, Telegraph.band(at, hero, length, float(move["width"]) * TILE), "lunge")
+		"charge":
+			_tell(move, Telegraph.band(at, hero, float(_run["far"]), float(move["width"]) * TILE), "charge")
 		"cleave":
 			_tell(move, cleave_band(move, at, hero, enemy.past(hero - at)), "")
 		"stamp":
@@ -205,6 +234,28 @@ static func in_reach(move: Dictionary, at: Vector2, hero: Vector2, beyond := 0.0
 ## struck) and no further (one who steps back is not).
 static func cleave_band(move: Dictionary, at: Vector2, hero: Vector2, beyond := 0.0) -> PackedVector2Array:
 	return Telegraph.band(at, hero, float(move["length"]) * TILE + beyond, float(move["width"]) * TILE)
+
+
+## How a charge at `hero` runs from `at` over `map`: {`far`, how many pixels;
+## `column`, whether something standing in its way ends it}. Once on the ice
+## it can't stop itself: on past the hero till a column does, or the firm
+## stone round the ice; where there is no ice, its `length`.
+static func run_of(move: Dictionary, at: Vector2, hero: Vector2, map: MapData) -> Dictionary:
+	var way := at.direction_to(hero)
+	var side := way.orthogonal() * (float(move["width"]) * TILE / 2.0 - 3.0)
+	var far := 0.0
+	var iced := false
+	while far < float(move["length"]) * TILE:
+		var next := at + way * (far + CHARGE_STEP)
+		for off: Vector2 in [Vector2.ZERO, side, -side]:
+			if not map.is_walkable(Packs.cell_of(next + off)):
+				return {"far": maxf(0.0, far - CHARGE_SHORT), "column": iced}
+		var on_ice := map.tile_at(Packs.cell_of(next)) in DungeonLayer.ICE
+		if iced and not on_ice:
+			break
+		iced = iced or on_ice
+		far += CHARGE_STEP
+	return {"far": far, "column": false}
 
 
 ## The marks of a move told by several (PIX-624) for a foe at `at` and a
@@ -354,7 +405,29 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 			enemy.fighter["hp"] = mini(int(enemy.fighter["maxHp"]), int(enemy.fighter["hp"]) + took)
 			world.fx.float_number(took, enemy.global_position + Vector2(0, -18), DRAINED, false, enemy)
 	if pending <= 0:
-		_end_move(move)
+		if jump == "charge":
+			_ride(move)
+		else:
+			_end_move(move)
+
+
+## Down its charge's way: as far as the hero it struck, or to its end, where
+## a column in its way lays it out (Enemy.crash).
+func _ride(move: Dictionary) -> void:
+	var from := enemy.global_position
+	var way := from.direction_to(_aimed)
+	var far := float(_run["far"])
+	var crashes: bool = _run["column"] and _hurt != _told
+	if _hurt == _told:
+		far = clampf((world.player.global_position - from).dot(way) - enemy.stop(way), 0.0, far)
+	_rest = enemy.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_rest.tween_property(enemy, "global_position", from + way * far, far / float(move["speed"])).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_rest.tween_callback(func() -> void:
+		if crashes:
+			enemy.crash()
+		else:
+			_end_move(move)
+	)
 
 
 ## A move over: on with the chase, or, one that spends it (`spent` seconds,
@@ -369,14 +442,31 @@ func _end_move(move: Dictionary) -> void:
 		_press()
 		enemy.end_cast()
 		return
-	telling = "spent"
 	# Its bolts are still flying: whether they missed is known as it rises.
 	missed = missed or not move.has("speed")
+	_stand_open(float(move["spent"]))
+
+
+## Bowed and greyed `seconds`, the hero's turn.
+func _stand_open(seconds: float) -> void:
+	telling = "spent"
 	_rest = enemy.create_tween()
 	_rest.tween_property(enemy.sprite, "modulate", SPENT, 0.1)
 	_rest.parallel().tween_property(enemy.sprite, "skew", SPENT_LEAN, 0.1)
-	_rest.tween_interval(float(move["spent"]))
+	_rest.tween_interval(seconds)
 	_rest.tween_callback(_rise)
+
+
+## Bowled over (a mine cart, features/mine_carts): whatever it was at let go,
+## its guard with it, it stands open `seconds`, as after a blow that missed.
+func stagger(seconds: float) -> void:
+	interrupt()
+	if enemy.dying:
+		return
+	enemy.drop_tell()
+	enemy.begin_cast()
+	missed = true
+	_stand_open(seconds)
 
 
 ## Lets go of whatever it was at and stands `seconds`, its kept guard up: the

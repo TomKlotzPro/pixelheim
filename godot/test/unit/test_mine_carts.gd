@@ -7,9 +7,9 @@ extends GutTest
 const FLOOR := "shafts"
 
 
-func _floor() -> MapData:
-	var map := MapData.load_by_id(FLOOR)
-	for chest: Dictionary in Interactables.chests_on(FLOOR):
+func _floor(id := FLOOR) -> MapData:
+	var map := MapData.load_by_id(id)
+	for chest: Dictionary in Interactables.chests_on(id):
 		map.covered[Vector2i(int(chest["x"]), int(chest["y"]))] = true
 	return map
 
@@ -196,5 +196,43 @@ func test_it_outruns_a_walk_and_costs_hero_and_foe_the_same_share() -> void:
 	assert_gt(float(numbers["speed"]), Player.SPEED * 1.5, "faster than a walk")
 	assert_gte(float(numbers["rumble"]), 0.5, "a beat to step off")
 	assert_between(float(numbers["crush"]), 0.15, 0.35, "it hurts, and never fells one unhurt")
-	for other: String in ["shafts_gallery", "shafts_blackseam", "seacave", "town"]:
+	for other: String in ["shafts_gallery", "seacave", "town"]:
 		assert_false(MineCarts.on(MapData.load_by_id(other)), "%s has none" % other)
+
+
+## The Seam Warden's hall: one rail, its cart under the rocks while he lives
+## and never again once he is no more. Wherever it stands, all of the hall and
+## its ways out are walked to, and none of them, nor his lair, lies on it.
+func test_the_wardens_hall_is_open_wherever_its_cart_stands() -> void:
+	const HALL := "shafts_blackseam"
+	var map := _floor(HALL)
+	var rails := MineCarts.rails_of(map)
+	assert_eq(rails.size(), 1, "one rail")
+	var rail: Array[Vector2i] = rails[0]
+	assert_eq(_starts(map, rails), [0] as Array[int], "its cart at an end")
+	var kept: Array[Vector2i] = [Depths.top(HALL), Hunts.lair(Hunts.named("seam_warden")), Vector2i(Depths.shortcut_on(HALL)["cell"]) + Vector2i.DOWN]
+	kept.append_array(map.portals.keys())
+	var whole := _walked(map, Depths.top(HALL))
+	for cell in kept:
+		assert_false(rail.has(cell), "%s is off the rail" % cell)
+	for at: int in [0, rail.size() - 1]:
+		map.shut = {rail[at]: true}
+		var left := _walked(map, Depths.top(HALL))
+		assert_eq(whole.keys().filter(func(cell: Vector2i) -> bool: return not left.has(cell)), [rail[at]], "the cart at %s shuts its own cell alone" % rail[at])
+		assert_true(BlackIce.WAYS.any(func(step: Vector2i) -> bool: return left.has(rail[at] + step) and not rail.has(rail[at] + step)), "pushed from beside the rail")
+	var hunted := GameState.progression.hunted.duplicate()
+	GameState.progression.hunted.erase("seam_warden")
+	assert_true(MineCarts.under_rocks(HALL), "under the rocks while he lives")
+	assert_false(MineCarts.under_rocks(FLOOR), "the floors above have theirs free")
+	GameState.progression.hunted.append("seam_warden")
+	assert_false(MineCarts.under_rocks(HALL), "and free once he is no more")
+	GameState.progression.hunted.assign(hunted)
+
+
+## The roof is told as long as any change of the ground is, and a cart costs
+## the Warden a breath, not the fight.
+func test_what_the_wardens_cart_costs_him() -> void:
+	var costs: Dictionary = Hunts.named("seam_warden")["act"]["cart"]
+	assert_between(float(costs["crush"]), 0.05, 0.12, "three or four in a fight, not one")
+	assert_gte(float(costs["open"]), 2.0, "time to come over and strike")
+	assert_gte(MineCarts.TOLD_S, 1.2, "the roof, and the cart rolling back, told on the ground first")

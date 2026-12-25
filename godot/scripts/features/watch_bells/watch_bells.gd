@@ -8,14 +8,17 @@ extends Node2D
 ## Guard and Skeleton it reaches stands to attention (Enemy.fall_in): one at
 ## peace marches to the bell and stays there a while, away from what it kept;
 ## one in a fight freezes where it is for a moment. Ghosts were never on the
-## rolls, and one with a name of its own takes no orders. The bell then
-## swings until it may be rung again, and whoever answered it is deaf to
-## every other as long, so no fight is won by ringing alone. A floor's `roll`
-## is its named bells, to be rung in the order of their watches: each answers
-## in its keeper's own words, and the last raises the bars of a cell. The
-## numbers are depths.json's (the dungeon's `idea`, a floor's `roll`).
-## Nothing is saved: the bars stand open once what they kept is taken, and no
-## way needs a bell (test_watch_bells walks them all).
+## rolls, and one with a name of its own takes no orders - but the Captain
+## himself, an old soldier, who has a bell in his own hall and stands to it
+## where he is, his shield down, longer than his men do (the seconds his
+## `salutes` says). The bell then swings until it may be rung again, and
+## whoever answered it is deaf to every other as long, so no fight is won by
+## ringing alone. A floor's `roll` is its named bells, to be rung in the order
+## of their watches: each answers in its keeper's own words, and the last
+## raises the bars of a cell. The numbers are depths.json's (the dungeon's
+## `idea`, a floor's `roll`). Nothing is saved: the bars stand open once what
+## they kept is taken, and no way needs a bell (test_watch_bells walks them
+## all).
 
 const BELL := "bell"
 ## How fast a ring goes out, px a second, and how long it is seen once out.
@@ -84,9 +87,11 @@ static var _art: Array[Texture2D] = []
 # --- The rule ------------------------------------------------------------------
 
 ## Whether `fighter` is of the watch `numbers` lists, and has no name of its
-## own: a named foe, the week's legend and one with a grudge take no orders.
+## own: a named foe, the week's legend and one with a grudge take no orders,
+## but one that `salutes`.
 static func of_the_watch(numbers: Dictionary, fighter: Dictionary) -> bool:
-	return fighter["id"] in numbers["watch"] and not ["named", "legend", "grudge"].any(func(own: String) -> bool: return fighter.has(own))
+	return fighter["id"] in numbers["watch"] and (Hunts.named(String(fighter.get("named", ""))).has("salutes") \
+		or not ["named", "legend", "grudge"].any(func(own: String) -> bool: return fighter.has(own)))
 
 
 ## The roll call with `cell`'s bell rung after `so_far` answered in `order`:
@@ -295,11 +300,15 @@ func _call_out(world: World, bell: Bell) -> void:
 		bell.reached.append(foe.get_instance_id())
 		if foe.hears_bells(_numbers()):
 			var place := foe.global_position
-			if not foe.hunting and not bell.places.is_empty():
+			# In a fight, or the Captain at his post: where it is, for a breath.
+			var stays := not foe.hunting and foe.named.is_empty()
+			if stays and not bell.places.is_empty():
 				place = Packs.middle(bell.places[0])
 				bell.places.remove_at(0)
-			foe.fall_in(bell.at, place, float(_numbers()["holds" if foe.hunting else "stays"]), float(_numbers()["rests"]))
+			foe.fall_in(bell.at, place, float(foe.named.get("salutes", _numbers()["stays" if stays else "holds"])), float(_numbers()["rests"]))
 			fell_in += 1
+			if not foe.named.is_empty():
+				world.fx.float_text(Text.t("Present!"), foe.global_position + Vector2(0, -40), BRASS, true, foe)
 		elif foe.fighter["id"] == "ghost":
 			world.fx.float_text(Text.t("Never enlisted"), foe.global_position + Vector2(0, -26), Color(0.75, 0.9, 1.0), false, foe)
 

@@ -203,23 +203,30 @@ func stand(spot: Vector2, to_player: Vector2) -> Vector2:
 		"crouch":
 			return enemy.global_position
 	var hero := enemy.global_position + to_player
-	var out := _on_leash(Tricks.circle_spot(hero, enemy.global_position, spot, _turn, trick))
+	var out := _on_leash(Tricks.circle_spot(hero, enemy.global_position, spot, _turn, trick), hero)
 	if Packs.walks_straight(world.map, hero, out):
 		return out
 	# A wall where its circle runs: its place in the ring as it is, or alone
-	# round the other way, or where it stands.
+	# round the other way, or where it stands while it can dart from there,
+	# else at the hero by the way round, as any foe.
 	if spot != Vector2.INF:
-		return _on_leash(spot)
+		return _on_leash(spot, hero)
 	_turn = -_turn
-	out = _on_leash(Tricks.circle_spot(hero, enemy.global_position, spot, _turn, trick))
-	return out if Packs.walks_straight(world.map, hero, out) else enemy.global_position
+	out = _on_leash(Tricks.circle_spot(hero, enemy.global_position, spot, _turn, trick), hero)
+	if Packs.walks_straight(world.map, hero, out):
+		return out
+	return enemy.global_position if Tricks.in_dart(enemy.global_position, hero, trick) else Vector2.INF
 
 
 ## A wolf's place out on its circle never takes it past its leash
 ## (PIX-493: its run back out past a hero who had rolled away carried it
-## too far from home, and it gave the fight up); at bay it has none.
-func _on_leash(spot: Vector2) -> Vector2:
-	return spot if enemy.at_bay else Tricks.leashed(spot, enemy.home)
+## too far from home, and it gave the fight up); at bay it has none. Nor
+## while the hero is out of its dart from there: it follows them as any foe
+## does and, over its leash, goes home (held at its end, a wolf stood and
+## took a mage's bolts for as long as they threw them).
+func _on_leash(spot: Vector2, hero: Vector2) -> Vector2:
+	var held := Tricks.leashed(spot, enemy.home)
+	return spot if enemy.at_bay or not Tricks.in_dart(held, hero, trick) else held
 
 
 ## Whether it may tell a bite now: a wolf only on its dart; a ghost come
@@ -431,7 +438,7 @@ func _hit_and_run(delta: float) -> void:
 	match state:
 		"":
 			ready_in -= delta
-			if ready_in <= 0.0 and apart <= circle + 1.5 * TILE and world.foes.take_turn(enemy):
+			if ready_in <= 0.0 and Tricks.in_dart(enemy.global_position, hero, trick) and world.foes.take_turn(enemy):
 				state = "crouch"
 				left = float(trick["crouch"])
 				world.foes.showed(enemy, "dart")

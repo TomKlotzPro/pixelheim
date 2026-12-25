@@ -34,7 +34,7 @@ var selected := 0
 var marks: Dictionary
 var doll: HeroDoll
 ## The page's numbers, by name: attack, armor, load, health, energy, and the
-## card's own ("now 0", "then 0"...).
+## card's own ("now0", "then0"...).
 var figures: Dictionary[String, Label] = {}
 var fills: Dictionary[String, TextureRect] = {}
 ## Under the load, once it is more than the hero can carry.
@@ -113,8 +113,9 @@ func _portrait() -> void:
 		var mark: Dictionary = marks[figure]
 		_word(captions[figure], mark["words"], mark["align"], UiStyle.FADED)
 		figures[figure] = _word("", mark["number"], mark["align"], UiStyle.INK, UiStyle.TEXT if figure == "load" else UiStyle.BIG, true)
-	heavy = Book.write(Book.ink(Text.t("Too heavy: slower"), READ, UiStyle.LAMP, true), marks["load"]["heavy"])
+	heavy = Book.write(Book.ink(Text.t("Too heavy: slower"), TYPES[-1], UiStyle.LAMP, true), marks["load"]["heavy"])
 	book.add_child(heavy)
+	heavy.reset_size()  # as wide as its box, not as its one line was
 	_values()
 	for figure: String in ends:
 		book.add_child(_pen(figures[figure], marks[figure]["align"], ends[figure]))
@@ -513,7 +514,7 @@ func _written() -> void:
 func _columns(before: Array[Dictionary], after: Array[Dictionary]) -> void:
 	Layout.clear(numbers)
 	for figure: String in figures.keys():
-		if figure.begins_with("now ") or figure.begins_with("then "):
+		if figure.begins_with("now") or figure.begins_with("then"):
 			figures.erase(figure)
 	var boxes: Array = marks["card"]["numbers"]
 	for i in before.size():
@@ -530,15 +531,15 @@ func _columns(before: Array[Dictionary], after: Array[Dictionary]) -> void:
 		line.add_theme_constant_override("separation", 8)
 		line.position = room.position + Vector2(0, 20)
 		numbers.add_child(line)
-		figures["now %d" % i] = Book.ink(before[i]["value"], UiStyle.TEXT, UiStyle.INK, true)
-		line.add_child(figures["now %d" % i])
+		figures["now%d" % i] = Book.ink(before[i]["value"], UiStyle.TEXT, UiStyle.INK, true)
+		line.add_child(figures["now%d" % i])
 		if after[i]["value"] != before[i]["value"]:
 			var arrow := Book.drawn(Book.texture("arrow"), Vector2.ZERO)
 			arrow.custom_minimum_size = arrow.size
 			arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			line.add_child(arrow)
-			figures["then %d" % i] = Book.ink(after[i]["value"], UiStyle.TEXT, UiStyle.GAIN, true)
-			line.add_child(figures["then %d" % i])
+			figures["then%d" % i] = Book.ink(after[i]["value"], UiStyle.TEXT, UiStyle.GAIN, true)
+			line.add_child(figures["then%d" % i])
 
 
 ## The card's button: the key and what it does, or why it does nothing.

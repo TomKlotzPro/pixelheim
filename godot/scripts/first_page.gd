@@ -35,7 +35,7 @@ var _slip: Control
 
 func open_first(called: String) -> void:
 	marks = Book.marks(called)
-	open_book("", marks["sentence"])
+	lay_book()
 
 
 ## The size of the page's words called `what`: Large reading text's its own.
@@ -133,11 +133,11 @@ func stand(on: Control, worn: Dictionary) -> HeroDoll:
 	shadow.self_modulate = SHADOW
 	on.add_child(shadow)
 	var doll: HeroDoll
-	for ground: Node in [shadow, on]:
+	for under: Node in [shadow, on]:
 		doll = HeroDoll.new()
-		doll.position = at + (FALLS * Book.PX if ground == shadow else Vector2.ZERO)
+		doll.position = at + (FALLS * Book.PX if under == shadow else Vector2.ZERO)
 		doll.wear(worn)
-		ground.add_child(doll)
+		under.add_child(doll)
 		doll.breathe()
 	return doll
 

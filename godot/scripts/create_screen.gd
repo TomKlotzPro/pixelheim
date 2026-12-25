@@ -76,9 +76,9 @@ func _open() -> void:
 	open_first("create")
 	layer = 8
 	# The bottle stands open on the desk, its quill gone to the page.
-	var desk := Book.piece("first/desk")
-	add_child(desk)
-	move_child(desk, book.get_index())
+	var bottle := Book.piece("first/desk")
+	add_child(bottle)
+	move_child(bottle, book.get_index())
 	for night: bool in [false, true]:
 		_skies[night] = sky(night)
 		_skies[night].visible = night == play_night

@@ -673,22 +673,22 @@ func _portrait(slot: Dictionary, corner: Vector2) -> Control:
 	out.size = Vector2(mark["window"][2], mark["window"][3]) * Book.PX
 	out.clip_contents = true
 	out.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var grounds: Array[Node] = []
+	var under: Array[Node] = []
 	if alive:
 		out.add_child(Book.drawn(Book.texture("first/leaves_" + slot["roleId"]), Vector2.ZERO))
 		var shadow := CanvasGroup.new()
 		shadow.self_modulate = SHADOW
 		shadow.position = Vector2.ONE * Book.PX
 		out.add_child(shadow)
-		grounds = [shadow, out]
+		under = [shadow, out]
 	else:
-		grounds = [_faintly(out)]
-	for ground in grounds:
+		under = [_faintly(out)]
+	for on in under:
 		for layer in HeroDoll.layers((slot if alive else kept).get("worn", {})):
 			var at: Array = Book.doc()["small_hero"][layer["name"]]
 			var piece := Book.drawn(Book.texture("first/hero/" + layer["name"]), Vector2(at[0] + mark["hero"][0], at[1] + mark["hero"][1]))
 			piece.modulate = layer["tint"]
-			ground.add_child(piece)
+			on.add_child(piece)
 	return out
 
 

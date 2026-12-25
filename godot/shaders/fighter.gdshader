@@ -16,6 +16,16 @@ shader_type canvas_item;
 // silver where the night turns that to blue.
 #define RIM_MOON_GLOW vec3(2.5, 2.1, 1.3)
 #include "res://shaders/relief.gdshaderinc"
+#include "res://shaders/see_through.gdshaderinc"
+
+// One drawn big enough to hide the hero (Rimefang: they vanished behind it,
+// level with it or north) opens round them as a tree does, this share of its
+// body gone there: enough to read them by, too little for a ghost. `stands`:
+// how far over its feet its sprite's middle is, in pixels; 0: it never opens.
+uniform float stands = 0.0;
+const float OPENS = 0.7;
+// Level with it the hero is under it too: it opens this many pixels early.
+const float LEVEL = 4.0;
 
 // Whether the lights rim it and the night lifts it: not a floor tile wearing
 // it (StairRise), nor a hero on a screen no night reaches (RankupScreen).
@@ -55,6 +65,8 @@ const vec3 NIGHT_LIFT = vec3(1.4, 1.05, 0.5);
 const float LIFT_PALE = 0.7;
 varying float sprite_y;
 varying float shown_alpha;
+varying vec2 canvas_pos;
+varying float foot;
 // A texel's alpha on its frame, none past it; TEXTURE read inline, in
 // fragment() (relief.gdshaderinc's rule).
 #define FRAME_A(at) (all(equal(at, clamp(at, lo, hi))) ? texelFetch(TEXTURE, ivec2(at), 0).a : 0.0)
@@ -72,6 +84,8 @@ void vertex() {
 	VERTEX.y += wade;
 	// The modulate's alpha: an outline texel has no texel's alpha to carry it.
 	shown_alpha = COLOR.a;
+	canvas_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+	foot = MODEL_MATRIX[3].y + stands + LEVEL;
 }
 
 void fragment() {
@@ -120,6 +134,9 @@ void fragment() {
 		} else if (under >= 0.0 && c.a > 0.5) {
 			c.rgb = wade_lip;
 		}
+	}
+	if (stands > 0.0) {
+		c.a *= 1.0 - OPENS * see_through_round(canvas_pos, foot, hero_at);
 	}
 	COLOR = c;
 	NORMAL_MAP = RELIEF_FLAT;

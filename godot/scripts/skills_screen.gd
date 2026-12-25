@@ -134,7 +134,7 @@ func _open() -> void:
 	book.add_child(status)
 	_pin = _layer("pin")
 	# The whole foot of the card for a finger, from its rule down.
-	_press_room(_foot_room().grow_individual(0, 3, 0, 12), _act)
+	_press_room(_foot_room().grow_individual(0, 3, 0, 15), _act)
 	for cell: Vector2i in cells:
 		var room := Rect2(_place(cell) * Book.PX, Vector2.ZERO).grow(TOUCH_ROOM / 2.0 * Book.PX)
 		_press_room(room, _press.bind(cell))
@@ -685,6 +685,9 @@ func _describe() -> void:
 			numbers.alignment = BoxContainer.ALIGNMENT_CENTER
 	if status.text == "":
 		_foot(cell)
+	else:
+		# Two lines where one won't do, clear of the card's frame.
+		Book.fitted(status, Text.t(status.text), Book.box(marks["button"]).size, [20, 18, 17, 16])
 	_set_footer()
 
 

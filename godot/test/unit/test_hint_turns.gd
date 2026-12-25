@@ -718,6 +718,20 @@ func test_a_title_card_stands_clear_of_what_rises() -> void:
 	assert_gt(card.position.y, win.end.y, "under them")
 
 
+## A newcomer saw the Victory card over half of the Tidecaller as it dissolved.
+func test_a_title_card_stands_clear_of_a_boss_as_it_falls() -> void:
+	var boss: Enemy = autofree(Enemy.new())
+	boss.world = world
+	boss.fighter = Hunts.fighter("tidecaller")
+	world.add_child(boss)
+	boss.add_to_group("mobs")
+	boss.global_position = hud.get_viewport().get_canvas_transform().affine_inverse() * Vector2(640, Hud.CARD_TOP + 60)
+	var body := hud.to_screen(boss.drawing.figure())
+	boss.dying = true
+	var card := hud.title_card("Victory", "The Tidecaller is no more.")
+	assert_false(card.get_rect().intersects(body), "the card %s, the body %s" % [card.get_rect(), body])
+
+
 ## PIX-378: « Rect2 size is negative » at the start of fights. A message's
 ## plate not laid out yet (Messages.fit sets it to no size, and its wrapping
 ## words measure at no width, a letter a line) stood far over the top of the

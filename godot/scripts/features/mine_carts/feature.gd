@@ -10,11 +10,13 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"mine_carts": MineCartsLayer.new()}
 
 
-## `--carts 2`: every cart sent twice, each run seen out, before anyone walks.
+## `--carts 2`: every cart sent twice, each run seen out, before anyone walks
+## (one under the rocks dug out first).
 func step_carts(h: Harness) -> void:
 	var carts := of(h.world.view)
 	for i in int(h.flags.value("--carts")) if carts != null else 0:
 		for cart in carts.carts:
+			carts.clear(cart)
 			carts.send(cart)
 		while carts.carts.any(func(cart: MineCarts.Cart) -> bool: return cart.way != 0):
 			await h.get_tree().physics_frame
@@ -28,18 +30,28 @@ static func of(view: MapView) -> MineCarts:
 ## The prompt over a cart, as it's drawn.
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var carts := of(world.view)
-	if carts == null or carts.standing(cell) == null:
+	if carts == null or (carts.standing(cell) == null and not carts.buried(cell)):
 		return null
 	return Rect2(Vector2(cell * MapView.TILE) + MineCarts.DRAWN.position, MineCarts.DRAWN.size)
 
 
 func interact(world: World, cell: Vector2i) -> bool:
 	var carts := of(world.view)
+	if carts != null and carts.buried(cell):
+		world.messages.flash(Text.t("A cart, wedged under the rocks. The whole roof would have to come down to shift it."))
+		return true
 	var cart: MineCarts.Cart = carts.standing(cell) if carts != null else null
 	if cart == null:
 		return false
 	carts.send(cart)
 	return true
+
+
+## The Seam Warden brings the roof down: his hall's cart comes free.
+func act_began(world: World, foe: Enemy) -> void:
+	var carts := of(world.view)
+	if carts != null:
+		carts.roof_falls(world, foe)
 
 
 func field_carts(report: HarnessReport) -> String:

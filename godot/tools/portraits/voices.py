@@ -64,6 +64,53 @@ def fafnyr():
     for x in (45, 54): p.rows(x, 40, ['www', 'wws', '.w.', '.w.'], {'w': HRN[0], 's': HRN[2]})
     return p
 
+# ---------------------------------------------------------------- Rimefang: a hundred years of ice on its chin, and a light that has begun to melt it
+def rimefang():
+    p = Pic(); T = lambda pts: turn(pts, 14, (28, 27))
+    I = ['f0f8ff', 'cce0f0', 'a3bfde', '7689bd', '363d70']; H = ['f3ead6', 'd3c5ae', 'a39488', '736470', '42344c']
+    C = ['ffffff', 'dcf6ff', 'a2def5', '5fa9d8', '2f629e']; W = ['fff2b8', 'ffc766', 'f09a58', 'edcdb8']
+    # the far horn, broken off long ago
+    h = p.part(brush([(37, 18), (33, 10), (28.6, 5)], 11, 9, 7), H[2], H[4]); p.put(brush([(40, 17), (36, 9.6), (31, 4.6)], 5, 4, 2), H[3], h); p.put(stroke([(29, 13), (33, 11), (37, 8.4)]), H[4], h)
+    p.rows(24, 1, ['....ww..', '..wwwww.', '.wwddwww', 'wwdddww.', 'wwddww..', '.wwww...', '..w.....'], {'w': H[0], 'd': H[3]})
+    # the far brow, over the bridge of its nose
+    p.part(fill(T([(6, -10, 1), (8, -17, 1), (11, -14.4), (14.6, -17, 1), (15, -14), (19, -14.6, 1), (17, -9, 1)])), C[2], C[4])
+    # the neck, bowed, and the ice along its back
+    n = p.part(fill([(18, 14), (11, 24), (8, 38), (5, 68, 1), (42, 68, 1), (37, 57), (33, 48), (30, 34)]), I[2], I[4]); p.put(fill([(22, 40, 1), (24, 52), (24, 68, 1), (44, 68, 1), (38, 56), (33, 46), (32, 38, 1)]), I[3], n); p.put(brush([(11, 36), (9, 50), (8, 66)], 2, 4, 5), I[1], n)
+    for x, y in ((15, 44), (19, 50), (14, 56), (20, 61), (27, 56), (31, 62)): p.put(stroke([(x - 2, y), (x, y + 1.6), (x + 2, y)]), I[4] if x > 23 else I[3], n)
+    for x, y in ((2.6, 36), (1.4, 46), (2.6, 56.6)): c = p.part(fill([(11, y - 1, 1), (6, y - .8), (x, y - 3, 1), (4.4, y + 2), (9.4, y + 6, 1)]), C[1], C[4]); p.put(fill([(11, y + 1.4, 1), (5, y + .8), (x, y - 3, 1), (4.4, y + 2), (9.4, y + 6, 1)]), C[2], c)
+    # the lower jaw
+    j = p.part(fill(T([(-10, 9), (4, 9), (16, 9), (27, 10), (29.6, 15), (27, 19.6), (18, 20), (8, 21), (-2, 24), (-11, 21)])), I[2], I[4]); p.put(fill(T([(-12, 18), (0, 19.6), (14, 17), (30, 16), (30, 24), (-12, 27)])), I[3], j)
+    # the ice on its chin, begun to thaw
+    c = brush([(25, 52.6), (36, 51.6), (52, 51)], 2, 3, 3)
+    for x, w, L in ((30, 5, 56.4), (36, 5.4, 61), (42.4, 5, 57), (49, 7, 57.6)): c |= fill([(x - w / 2, 51, 1), (x + w / 2, 51, 1), (x + .8, L, 1), (x - .6, L, 1)])
+    p.part(c, C[1], C[4]); p.put({q for q in c if (q[0] - 1, q[1]) not in c}, C[0], c); p.put({q for q in c if (q[0] + 1, q[1]) not in c}, C[3], c); p.put({q for q in c if (q[0] + 1, q[1]) in c and (q[0] + 2, q[1]) not in c and q[1] > 53}, C[2], c)
+    g = {q for q in c if (q[0] + 1, q[1]) not in c and q[0] > 43}; p.put(g, W[2], c); p.put({q for q in g if q[1] > 53}, W[1], c)
+    # the skull, and a snout like the bow of a ship
+    f = p.part(fill(T([(-17, 0), (-15, -9), (-8, -14), (0, -14.6), (6, -12), (11, -12.6), (18, -12), (25, -8.6), (30, -6), (32.4, 0), (31.6, 8), (28, 12.4), (20, 12), (12, 12.6), (4, 11, 1), (1, 16), (-5, 19.6), (-12, 18), (-16.6, 10)])), I[1], I[4])
+    p.put(fill(T([(34, 2, 1), (34, 14, 1), (0, 22, 1), (-14, 20, 1), (-10, 14), (-2, 9), (10, 5), (22, 5), (31, 2)])), I[2], f); p.put(brush(T([(3, 13), (12, 11), (22, 10.6), (31, 9)]), 1, 3, 3), I[3], f)
+    p.put(brush(T([(9, -10), (17, -10), (25, -6)]), 1, 2.4, 1), I[0], f); p.put(brush(T([(-13, 4), (-10, 11), (-4, 15)]), 1, 4, 1), I[0], f)
+    p.put(fill(T([(34, 1, 1), (30, 2.6), (27.6, 7), (18, 10), (12, 14, 1), (34, 15, 1)])), W[3], f); p.put({q for q in f if ((q[0] + 1, q[1]) not in f or (q[0], q[1] + 1) not in f) and q[0] > 46 and q[1] > 37}, W[1], f)
+    p.rows(55, 30, ['.kk', 'kkk', 'kk.'], {'k': I[4]}); p.put(brush(T([(23, -3), (26, -6.4), (30, -4.6)]), 0, 1.8, 0), I[0], f)
+    # the spears it remembers
+    for a, w in (([(9, -13), (14, -6), (21, 5)], 1.9), ([(18.4, -13), (21, -8.4), (22.4, -4)], 1.5)): p.put(brush(T([(x + 1.3, y - .3) for x, y in a]), .8, w, 0), I[0], f); p.put(brush(T(a), .8, w, .6), I[3], f)
+    p.put(stroke(T([(.6, 7.6), (2.4, 9.6), (1.4, 12)])), I[3], f)
+    for x, y in ((33, 36), (39, 37), (22, 39), (53, 34)): p.put(stroke([(x - 1, y), (x, y + 1), (x + 1, y)]), I[2] if x > 50 else I[3], f)
+    # the near horn, right round
+    h = p.part(brush([(24, 16), (15, 6.6), (6.4, 13), (6.6, 25), (13.6, 31), (18.6, 27)], 11, 8, 2), H[1], H[4]); p.put(brush([(23, 13), (14, 4), (4.6, 13), (4.6, 24)], 1, 3, 1), H[0], h); p.put(brush([(22, 20), (14, 11), (10, 15), (10, 24), (14, 28)], 3, 3, 1), H[2], h)
+    for a, b in (((23, 8), (17, 14.4)), ((7.6, 8.6), (11.6, 12.4)), ((1, 16), (10, 17)), ((2, 23.6), (10, 22)), ((5.6, 31), (11.4, 25.6))): p.put(stroke([a, ((a[0] + b[0]) / 2 + .6, (a[1] + b[1]) / 2), b]), H[3], h)
+    s = fill([(1, 11.4, 1), (4, 2, 1), (14, -2), (24, 1, 1), (26, 8.6, 1), (21, 6.4), (18, 8.6), (15, 5.4), (12, 6), (10, 9.6), (7.6, 8.6)]) & h; p.put({(x, y + 1) for x, y in s} - s, H[3], h); p.put(s, C[1]); p.put(brush([(8, 6), (14, 2.6), (20, 4)], 1, 2, 1), C[0], s)
+    # the eye on the light, under a lid it can hardly hold up
+    p.rows(23, 20, ['...........mmm..', '......mmmmmdddm.', '..mmmmddddddddd.', '.mdddddddddddkk.', '.ddddddddkkkkkk.', '.dddkkkkkciikkkm', '..kkkccciiikkkgm', '..msscccciikkwg.', '...msssccciikg..', '..m..msssssmmm..', '...mm.......mm..', '.....mmmmmmm....'],
+           {'m': I[3], 'd': I[2], 'k': DRK, 'i': C[3], 'c': C[2], 's': I[0], 'g': W[1], 'w': W[0]})
+    # an old man's eyebrow, all rime
+    b = p.part(brush([(41, 15.4), (31, 16), (20, 23)], 3.4, 5, 1.4) | fill([(37, 16, 1), (34, 22, 1), (31, 17, 1)]) | fill([(30, 18, 1), (26, 24, 1), (24, 20, 1)]) | fill([(25, 19, 1), (17.6, 27, 1), (19, 22, 1)]), C[1], C[4]); p.put(brush([(40, 14.6), (31, 15), (22, 20)], 1, 2.4, 1), C[0], b)
+    # one fang left to be called after
+    t = p.part(fill([(40, 42, 1), (44.6, 43, 1), (44, 47), (41.6, 52.4, 1), (41, 47)]), H[0], H[4]); p.put({q for q in t if (q[0] + 1, q[1]) not in t}, H[2], t)
+    # the light it can't look away from
+    m = j - f - near(f) - t - near(t); p.put(fill(T([(24, 12, 1), (32, 12, 1), (32, 24, 1), (20, 24, 1)])) & m, W[3]); p.put({q for q in m if (q[0] + 1, q[1]) not in j and q[0] > 48}, W[1])
+    p.rows(48, 59, ['.c', 'wc', 'cy', 'cy'], {'w': C[0], 'c': C[2], 'y': W[1]})
+    return p
+
 # ---------------------------------------------------------------- the Hollow King: a hundred years under a crown he has to hold up
 BON = ['f2ead2', 'd6caac', 'aa9a86', '7b6a6c', '463850']
 ICE = ['ffffff', 'dff2fa', 'b2d8ec', '7fa8d0', '4c6a9e']
@@ -474,4 +521,4 @@ def guard():
     p.rows(46, 50, ['...eeeeeee...', '..eaabbbbce..', '.eaabbbbbcce.', '.eeeeeeeeece.', '.eaaabbbbcce.', 'eaabbbbbbccde', '.eeeeeeeeecde', '.eaaabbbbccde', 'eaabbbbbbccde', '.eeeeeeeeecde', '..eaabbbcccde', '..ebbbbbccde.', '...eeeeeeee..', '....ebbbcde..'], dict(zip('abcde', ['d39a68', 'ad7450', '8a5640', '6a3f38', '432830'])))
     return p
 
-CAST = {'fafnyr': fafnyr, 'hollow_king': hollow_king, 'hollow_captain': hollow_captain, 'hollow_guard': hollow_guard, 'dunstan': dunstan, 'goblin_pedlar': goblin_pedlar, 'fenna': fenna, 'rowan': rowan, 'guard': guard}
+CAST = {'fafnyr': fafnyr, 'rimefang': rimefang, 'hollow_king': hollow_king, 'hollow_captain': hollow_captain, 'hollow_guard': hollow_guard, 'dunstan': dunstan, 'goblin_pedlar': goblin_pedlar, 'fenna': fenna, 'rowan': rowan, 'guard': guard}

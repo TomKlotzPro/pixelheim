@@ -13,7 +13,7 @@ loot-flying | fight kill | loot=coins [2-8] flying [1-9]\d* sparks [1-5] drops \
 # and nothing is left in the air.
 loot-pack | fight kill pack --foe goblin --wait 2 | mobs=0 loot=coins [1-9]\d* flying 0 sparks [1-9]\d* drops \S+ counted ([1-9]\d*)/\1 | combat
 # A boss's win is a bigger burst: more coins than a common foe may have.
-loot-boss | --map icecave_glass fight slay --foe rimefang --wait 2.5 | fell=1 loot=coins (?![1-8] )\d+ flying 0 sparks (?![1-5] )\d+ drops \S+ counted ([1-9]\d*)/\1 big | combat dungeon
+loot-boss | --map shafts_blackseam fight slay --foe seam_warden --wait 2.5 | fell=1 loot=coins (?![1-8] )\d+ flying 0 sparks (?![1-5] )\d+ drops \S+ counted ([1-9]\d*)/\1 big | combat dungeon
 # With Reduce motion nothing flies: the float as it always was, at once.
 loot-still | still fight kill | loot= floats=\+[0-9]+ [a-z]+ . \+[0-9]+ XP.* | combat
 # A drop lies in its rarity's light (a staged win: no run is sure of a fine

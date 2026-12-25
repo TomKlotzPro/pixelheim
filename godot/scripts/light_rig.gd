@@ -435,9 +435,13 @@ func _process(delta: float) -> void:
 	var flames: Array[PointLight2D] = []
 	for node in get_tree().get_nodes_in_group("lights"):
 		var lamp := node as PointLight2D
+		var share: float = day if lamp.get_meta("by_day", false) else dark
+		# Out, and staying so: a village's lamps all day long.
+		if share == 0.0 and not lamp.visible:
+			continue
 		if lamp.has_meta("tint"):
 			lamp.color = DesktopLook.canvas_color(lamp.get_meta("tint"), DesktopLook.linear)
-		var energy := float(lamp.get_meta("energy", 1.0)) * (day if lamp.get_meta("by_day", false) else dark)
+		var energy := float(lamp.get_meta("energy", 1.0)) * share
 		# The hero's lantern burns only in the real dark, fading in and out
 		# (lantern_lit, PIX-559), and goes out at once as the fallen hero puts
 		# it away (PIX-530): the glass in their hand is lit by this
