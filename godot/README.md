@@ -505,6 +505,7 @@ fr.po, and no msgstr has a plain or no-break space where U+202F belongs.
 - `assets/fonts/` — Nunito (OFL) for every word read, the words floating over the world too, Pixeloid (OFL) for the keycaps, Press Start 2P (OFL) for the logo (`FONTS.txt`)
 - `assets/puny/` — art by Shade, CC0 (`LICENSE.txt`): characters (hero, villagers, bestiary) from [Puny Characters + PunyMonsters](https://merchant-shade.itch.io/16x16-puny-characters) and [Mini World Sprites](https://merchant-shade.itch.io/16x16-mini-world-sprites), the overworld from [Puny World](https://merchant-shade.itch.io/16x16-puny-world) and stone from [Puny Dungeon](https://merchant-shade.itch.io/16x16-puny-dungeon). `scripts/puny_art.gd` assigns who wears which sheet; `scripts/puny_terrain.gd` lays Puny World over the maps (wang corners on the dual grid, read from Shade's Tiled `.tsx`), raises ramparts and bridges, `scripts/skyline.gd` draws the village small in its block on the overworld, as the town stands (PIX-248), `scripts/rampart.gd` raises Pixelheim's own rampart, one wall in the Medieval Age's stone with its gatehouse where the road runs through (three wide between two towers, scorched until the Hamlet is built), in town and on the village far off alike, and `shaders/region_tint.gdshader` tones ash and mire
 - `assets/map/ink.png` — the map screen's stamps (mountains, trees, landmarks, marks), drawn by `tools/map_ink.py`
+- `assets/ui/book/` — the courier's book, the hero's pages: the open book, each class's tree, the climb, the medallions and marks, drawn by `tools/book_art.py`; `book.json` says where each lies
 - `assets/maps/*.json` — all world maps (grid one row per line, spawn, portals), and `interactables.json` (chests, signs, waypoints); edit them directly
 - `assets/data/catalog.json` — items, roles and skill data
 - `assets/data/npcs.json` — villagers and recruits with their lines
@@ -523,12 +524,14 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/atlas.gd` — The map screen's pages (PIX-266: "the map grew a lot").
 - `scripts/atmosphere.gd` — Each region's air and the weather, frame by frame (PIX-224)
 - `scripts/bank_screen.gd` — Mirelle's bank (Bank.tsx), open once she has settled in town
+- `scripts/book.gd` — The courier's field book, which the hero's own screens are pages of (BookPage)
+- `scripts/book_page.gd` — A screen that is a page of the courier's field book (Book): the desk, the open book on it, the page's title in ink and its keys along the desk.
 - `scripts/boss_bar.gd` — The boss bar (PIX-210): across the top of the screen while a boss - or a named monster - hunts the hero.
 - `scripts/boss_brain.gd` — A boss that fights back (PIX-150): between bites, Fafnyr casts his own attacks, each told first by a red mark on the ground so a hero who reads it can step out
 - `scripts/boss_entrance.gd` — A named foe's entrance, the first time a hero meets it
 - `scripts/bounty_screen.gd` — The bounty board on the square (PIX-156): the named monsters posted so far, the wanted first, then the slain.
 - `scripts/changelog_screen.gd` — What's new (the web's Changelog page): every release, newest first, its version, codename and date over its notes, in one scrolling window.
-- `scripts/chapter_screen.gd` — A chapter card (PIX-253 step 2, v2 §5: "Main quests stand out")
+- `scripts/chapter_screen.gd` — A chapter of the main story opens (PIX-253 step 2) on a double page of the courier's book
 - `scripts/codex_screen.gd` — The codex (Codex.tsx): the trophy case.
 - `scripts/companion.gd` — Bram beside the hero, for his one chapter (Company says when).
 - `scripts/companion_plate.gd` — The companion's line over the hero's bars (HudDock.company): his name and a small bar, red as the hero's own is; grey and filling while he sits a knock out.
@@ -538,7 +541,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/dawn_screen.gd` — The dawn after the Night of Ash (PIX-197), played on the town itself rather than told over it.
 - `scripts/day_night.gd` — The day/night wheel: one deterministic clock turned by steps walked, its hours, when night falls and where the sun stands.
 - `scripts/desktop_look.gd` — The desktop app's extras (PIX-227).
-- `scripts/dialogue_box.gd` — A conversation: the speaker in a portrait slot and a gold name tab on the window's edge, one line at a time in the body type, and the keys that move it on (ADVANCE_DIALOGUE).
+- `scripts/dialogue_box.gd` — A conversation: the speaker's face (Faces) in the window's left and a gold name tab on its edge, one line at a time in the body type, and the keys that move it on (ADVANCE_DIALOGUE).
 - `scripts/discovery.gd` — Fog-of-war bookkeeping, ported from src/world/discover.ts: the hero sees SIGHT_RADIUS tiles around themselves (Chebyshev), and what was seen stays seen.
 - `scripts/dissolve.gd` — A door's dissolve (One Reach, PIX-269; Tom: "crossing is a cut").
 - `scripts/dungeon_art.gd` — The small things a dungeon is dressed in that Shade's sheets don't draw (PIX-310)
@@ -549,15 +552,18 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/enemy_drawing.gd` — What is drawn of a foe besides its body (PIX-501, out of enemy.gd)
 - `scripts/entrance_art.gd` — What a dungeon's way in looks like (PIX-290, Tom: « Pas super beau les entrées de donjon, porte du Fernoir et le premier »).
 - `scripts/escort.gd` — An escort (PIX-192): a wagon walked down a road, Gunnar's last one down the Frostgate or Mirelle's through the Deepwood - an old mammoth hauling its crates.
+- `scripts/faces.gd` — The cast's faces, drawn by hand for the talk box
 - `scripts/features/ash_fields/ash_ruins.gd` — The Ash Fields' burnt farmsteads (PIX-397, step 2; the v0.307 world audit: « a flat grey plain with blobs, in a rectangle »).
 - `scripts/features/ash_fields/feature.gd` — The Ash Fields' burnt farmsteads in the harness (PIX-397, step 2)
 - `scripts/features/beacon/beacon.gd` — The lighthouse's beam (PIX-521: Saltmere's lighthouse, lit once the post road has carried its seven pieces, threw none).
 - `scripts/features/beacon/feature.gd` — The lighthouse's beam in the harness (PIX-521, Beacon): the report's beacon=, its row beside this script and its flows in tools/flows.d/beacon.txt.
 - `scripts/features/black_ice/black_ice.gd` — Black ice (the ice cave's idea to play with): on a `glaze` cell nobody walks.
-- `scripts/features/black_ice/feature.gd` — Black ice in the harness: `--throw` and the report's slid= and thrown=, their rows beside this script and their flows in tools/flows.d/black_ice.txt.
-- `scripts/features/boss_rooms/boss_room_art.gd` — What the bosses' rooms (BossRooms) hold that Shade's packs have no piece for: a spire of ice, a mammoth's bones, a heart of black ore, a heap of gold.
+- `scripts/features/black_ice/feature.gd` — Black ice in the harness: `--throw`, `--stand-still` and the report's slid=, thrown=, struck= and glasshall=, their rows beside this script and their flows in tools/flows.d/black_ice.txt.
+- `scripts/features/black_ice/glass_hall.gd` — Rimefang's hall in the second half of its fight, and its bed ever after.
+- `scripts/features/boss_rooms/boss_room_art.gd` — What the bosses' rooms (BossRooms) hold that Shade's packs have no piece for
 - `scripts/features/boss_rooms/boss_rooms.gd` — Each story boss's room says whose it is: one centrepiece from Shade's packs (BossRoomArt, what he has no piece for) and a light of its own.
 - `scripts/features/boss_rooms/feature.gd` — The story bosses' own rooms (BossRooms): their layer, and the lantern Rimefang sleeps round, gone from its nest once the hero has it.
+- `scripts/features/boss_rooms/second_half.gd` — What a story boss's roar does to its room (GlassHall, Flood)
 - `scripts/features/camp_stashes/camp_stashes.gd` — A stash by a camp's tent once its pack is cleared (PIX-453).
 - `scripts/features/camp_stashes/feature.gd` — The camps' stashes in the harness (PIX-453)
 - `scripts/features/companion/companion_rail.gd` — The rail Bram leaves by the road at Blackiron as he goes home.
@@ -612,7 +618,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/storm/feature.gd` — Thunderstorms in the harness (PIX-491): `storm`, `drying` and `--strike`, the puddles' layer (PuddlesLayer) and the report's storm=, their rows beside this script and their flows in tools/flows.d/storm.txt.
 - `scripts/features/storm/puddles_layer.gd` — What the rain leaves on a map under the sky (PIX-491)
 - `scripts/features/sway/feature.gd` — The wind in cloth and reeds in the harness (PIX-521, MapLayer.sway, shaders/sway.gdshader)
-- `scripts/features/tide/feature.gd` — The sea cave's tide in the harness: its map layer (TideLayer), `--tide` and the report's tide=, their rows beside this script and their flows in tools/flows.d/tide.txt.
+- `scripts/features/tide/feature.gd` — The sea cave's tide in the harness: its map layer (TideLayer), `--tide` and the report's tide= and flood=, their rows beside this script and their flows in tools/flows.d/tide.txt.
+- `scripts/features/tide/flood.gd` — The Tidecaller's sea in the second half of its fight.
 - `scripts/features/tide/tide.gd` — The tide in the sea cave (its idea to play with): the sea breathes in and out on a clock of its own.
 - `scripts/features/tide/tide_layer.gd` — The tide laid on a floor that has its channels or its rafts (Tide), under everyone who walks there.
 - `scripts/features/town_wishes/feature.gd` — The townsfolk's small wishes in the world (PIX-642)
@@ -633,6 +640,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/game_clock.gd` — The game's own clock (PIX-276): the time the world has lived, counted in its physics ticks, sixty a second.
 - `scripts/gate_art.gd` — What a shut gate looks like (PIX-254, Gates): the road still there and the land past it in sight, something drawn across it that blocks like any prop.
 - `scripts/ground_detail.gd` — The small things in the grass (PIX-305): tufts, clover, flowers, pebbles, twigs, and the mire's reeds and sedge, which Scatter.detail picks a cell at a time.
+- `scripts/grown_art.gd` — The foes drawn bigger than their kind (Enemy.growth: the fourteen named ones, Fafnyr on the Night of Bells), drawn anew at that size on the world's own pixels.
+- `scripts/grown_looks.gd` — How each grown foe is drawn (GrownArt): its own stuff in place of its kind's colours, and what the story puts on it.
+- `scripts/grown_pen.gd` — What draws on one frame of a grown foe (GrownArt)
 - `scripts/hamlet.gd` — Each settlement beyond Pixelheim its own (PIX-313, the audit's « bare and all alike »: Saltmere's long thatch slabs on an empty lawn, the same slate cottage at Greyhold, the Frostgate, Blackiron and the mountain, no fence, garden, net or boat, no smoke by day, and barrels as tall as the villagers beside them), and Morvax's smithy at the top of the mountain road (PIX-312: the stock cottage, no chimney, no fire).
 - `scripts/hamlet_art.gd` — What the settlements beyond Pixelheim are dressed in that Shade's sheets don't draw (PIX-313), and the story's last set pieces (PIX-312)
 - `scripts/harness.gd` — The agent verification harness, loaded only for `--screenshot` runs (world.gd adds it; it never ships in play)
@@ -645,6 +655,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/harness_steps/story.gd` — The harness's story steps (PIX-357): story scenes, the Night of Bells, quests, the Post, conversations, the town's tours, the ending.
 - `scripts/harness_steps/travel.gd` — The harness's steps that move the hero or the camera (PIX-357)
 - `scripts/harness_steps/world.gd` — The harness's steps in the world itself (PIX-357): the hour, the festival, the cast's lineup, a chest, a station or a bed used, and the shot held.
+- `scripts/hero_doll.gd` — The hero big, in the gear they wear: drawn layers (assets/ui/book/doll/, by tools/doll_art.py) laid from back to front on the book's grid, chosen as the small hero of the world is dressed (PunyArt.dressed)
 - `scripts/home_screen.gd` — The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook and the pack's Craft in the web game)
 - `scripts/hub_art.gd` — What the hubs grow as their post roads fill (PIX-324, Hubs)
 - `scripts/hud_dock.gd` — The hero's own HUD, in small dark pieces in the screen's bottom corners, so the world is what is seen first.
@@ -726,7 +737,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/shop_screen.gd` — A keeper's counter (talk to anyone in a shop): Buy, Sell, the Forge at the smithy, and Craft at the forge and the cauldron.
 - `scripts/shop_sign.gd` — The town's shop signs (PIX-134, PIX-553): a wooden board for each trade, painted with its icon, hanging from an iron bracket at the eave over the door.
 - `scripts/skill_fx.gd` — Each skill's own look and the weapons' (PIX-396), from Shade's Puny Skills strips as icons.json's skill_fx maps them
-- `scripts/skills_screen.gd` — The skill tree (SkillTree.tsx): once the hero has ranked, the Path Graph on top (six identities, walked edges lit, a pending step to claim), then the role's three branches of six tiers (PIX-190 added the last two, open at 11 and 14 since PIX-233), one line a node, the selected one in full below.
+- `scripts/skills_screen.gd` — The hero's skills, a page of the courier's book
 - `scripts/skyline.gd` — The village seen from outside (PIX-248).
 - `scripts/slicer.gd` — Work cut into slices a frame (One Reach, PIX-269, step 5)
 - `scripts/sound.gd` — The game's ears (PIX-128).
@@ -794,7 +805,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/vault.gd` — The Kings' Vault (PIX-257, the main story's step 11): what comes after the story.
 - `scripts/state/weapon_craft.gd` — What a hero's own way with their weapon asks of the player (PIX-693)
 - `scripts/state/world_state.gd` — Where the hero stands and what they have explored (web WorldState plus the top-level worldSteps).
-- `scripts/stats_screen.gd` — The stat sheet (WorldHud's sheet + statInfo): who the hero is, the pools and defenses, and the five stats with what each point would buy, spent here with E.
+- `scripts/stats_screen.gd` — The hero's own page of the courier's book
 - `scripts/stone_walls.gd` — The walls standing in the open that are neither a ruin nor Pixelheim's rampart (PIX-386, Tom on PIX-381's ruins: the other walls built from the same pale pieces)
 - `scripts/storm.gd` — A thunderstorm over the hero, frame by frame (PIX-491)
 - `scripts/streets.gd` — Paving in the Medieval Age's stone (PIX-307).

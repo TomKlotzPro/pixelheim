@@ -1,0 +1,36 @@
+class_name Faces
+## areas: town story
+## The cast's faces, drawn by hand for the talk box: 64 art pixels square, by
+## the speaker's `sprite` (assets/ui/faces), looking right to where the words
+## are, the foot cut straight for the window's frame to hide. They are ours,
+## so they live in git, unlike the packs the small figures come from.
+
+const ART := "res://assets/ui/faces/%s.png"
+
+
+## `sprite`'s face as they say `line`, null while nobody has drawn them.
+## `<sprite>-2` is a second mood, for a line that laughs or shouts (« ! ») or
+## that their record picks by hand (npcs.json `smiles`: Maren teases without
+## raising her voice).
+static func of(sprite: String, line := "", smiles := []) -> Texture2D:
+	# Old Pell's canary nests in his hair: not while she is lost. His thanks
+	# for her are said with her back, before the quest closes with the talk.
+	if sprite == "pell" and GameState.questing.thanked != "pell_canary" and not GameState.progression.quests.get("pell_canary", {}).get("done", false):
+		sprite = "pell-alone"
+	var second := ART % (sprite + "-2")
+	var path := second if ("!" in line or line in smiles) and ResourceLoader.exists(second) else ART % sprite
+	return load(path) as Texture2D if ResourceLoader.exists(path) else null
+
+
+## The same face to put on a screen, `px` canvas pixels to an art pixel: a
+## menu's two, a talk's three. Null while nobody has drawn them.
+static func shown(sprite: String, line := "", px := UiStyle.UI_SCALE) -> TextureRect:
+	var face := of(sprite, line)
+	if face == null:
+		return null
+	var node := TextureRect.new()
+	node.texture = face
+	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	node.custom_minimum_size = face.get_size() * px
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return node

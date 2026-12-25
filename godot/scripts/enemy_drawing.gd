@@ -99,6 +99,8 @@ var bar_at := BAR_Y
 var crown := 0.0
 ## How high its bars and tag are raised with a swooping foe's sprite (lift).
 var lifted := 0.0
+## What shines of a grown one over its body (_shine), or null.
+var shine: AnimatedSprite2D
 ## Its shadow on the ground (ground_shadow, PIX-441) and a boss's glow.
 var shadow: Sprite2D
 var aura: PointLight2D
@@ -127,6 +129,8 @@ func lay_shadow(size: int) -> float:
 ## highest its head reaches, from its feet.
 func measure_head(size: int) -> float:
 	var frames: SpriteFrames = foe.sprite.sprite_frames
+	if foe.grown != null and foe.grown.shining != null:
+		shine = shine_on(foe.sprite, foe.grown.shining)
 	var worn := _wear_crown()
 	crown = crown_of(frames, foe.rest_at, size, worn)
 	bar_at = over_head(frames, foe.rest_at, size, worn)
@@ -136,6 +140,23 @@ func measure_head(size: int) -> float:
 		bar_at = floorf(crown) - SMALL_CLEAR
 	foe.sprite.animation_changed.connect(turned)
 	return crown
+
+
+## What shines of a grown one (GrownArt.shining): its eyes, its hot seams at
+## their own brightness over its body `sprite`, whatever the hour, frame by
+## frame with it.
+static func shine_on(sprite: AnimatedSprite2D, frames: SpriteFrames) -> AnimatedSprite2D:
+	var shining := AnimatedSprite2D.new()
+	shining.sprite_frames = frames
+	Lights.unshade(shining)
+	sprite.add_child(shining)
+	var along := func() -> void:
+		shining.animation = sprite.animation
+		shining.frame = sprite.frame
+	sprite.frame_changed.connect(along)
+	sprite.animation_changed.connect(along)
+	along.call()
+	return shining
 
 
 ## Its health bar, a named one's name and its level tag, over its head.
@@ -216,6 +237,9 @@ func _place_tag() -> void:
 ## pile of bones or a digger under the ground (its body hidden); the
 ## ailments beside it.
 func tick() -> void:
+	if shine != null:
+		# Sunk with it as it wades, held level with it (Gait).
+		shine.position.y = foe.sprite.offset.y + Wading.sunk(foe.sprite)
 	if level_tag == null:
 		return
 	level_tag.visible = not foe.dying and foe.sprite.visible and not _marked() and (foe.hunting or health_bar.visible or Packs.within_notice(foe.global_position, foe.world.player.global_position))
@@ -487,7 +511,7 @@ func _weigh(size: int) -> void:
 	# armour was a smear beside a hero who showed plainly; standing in its
 	# own glow it reads from every side). Steady, its whole body in its
 	# middle: the breath is the floor's.
-	limelight = Lights.make(foe.rest_at, foe.sprite.sprite_frames.get_frame_texture(foe.sprite.animation, 0).get_width() * size * 2.0, aura_color(foe.fighter), LIMELIGHT_ENERGY)
+	limelight = Lights.make(foe.rest_at, PunyArt.frame_size(foe.art) * Enemy.drawn_size(foe.fighter) * 2.0, aura_color(foe.fighter), LIMELIGHT_ENERGY)
 	limelight.range_item_cull_mask = Lights.OWN
 	foe.sprite.light_mask |= Lights.OWN
 	foe.add_child(limelight)
@@ -543,7 +567,10 @@ static func ground_shadow(sprite: AnimatedSprite2D, size: float, rest_y: float) 
 	var ink := Ink.used(frame)
 	var half := Vector2i(frame.get_size()) / 2
 	var shadow := Sprite2D.new()
-	shadow.texture = shadow_texture(ink.size.x + ink.size.x % 2)
+	# A grown foe's is its kind's grown, on the world's pixels (GrownArt).
+	var grown: int = frames.get_meta(&"grown", 1)
+	var wide := ink.size.x / grown
+	shadow.texture = shadow_texture((wide + wide % 2) * grown)
 	shadow.scale = Vector2.ONE * size
 	shadow.z_as_relative = false
 	var tall := shadow.texture.get_height()
@@ -786,6 +813,19 @@ func sleep(on: bool) -> void:
 		_sleep_mark = null
 
 
+## A named foe asleep for good in its room (the Hollow King on his gold,
+## Rimefang round its candle), drawn as enemy.gd draws it but for its eyes,
+## shut (GrownArt.asleep), at a sleeper's breath, its feet where it is put.
+static func sleeper(named_id: String, faces: String) -> AnimatedSprite2D:
+	var fighter := Hunts.fighter(named_id)
+	var asleep := AnimatedSprite2D.new()
+	asleep.sprite_frames = GrownArt.asleep(fighter, faces).frames
+	asleep.offset = Vector2(0, PunyArt.lift(PunyArt.monster(fighter["id"])) * Enemy.drawn_size(fighter))
+	asleep.speed_scale = Enemy.SLEEP_BREATH
+	asleep.play(PunyArt.pick(asleep.sprite_frames, "idle", faces))
+	return asleep
+
+
 ## A sleeper's "Z" (a capital: the small one read as a 2): the UI's type at
 ## CameraRig.LABEL_SCALE, as the level tag, beside its head (`rest`), drifting up and
 ## fading a whole art pixel at a time, then again - each sleeper on its own
@@ -824,6 +864,8 @@ func lie_down() -> void:
 ## The last of it: a boss's shadow and glow go with its body (PIX-314).
 func dissolve() -> void:
 	shadow.create_tween().tween_property(shadow, "modulate:a", 0.0, Juice.DISSOLVE_SECONDS)
+	if shine != null:
+		shine.create_tween().tween_property(shine, "modulate:a", 0.0, Juice.DISSOLVE_SECONDS)
 	if aura != null:
 		var light := aura
 		light.create_tween().tween_method(func(energy: float) -> void: light.set_meta("energy", energy), AURA_ENERGY, 0.0, Juice.DISSOLVE_SECONDS)

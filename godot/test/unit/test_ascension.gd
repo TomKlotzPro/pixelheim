@@ -201,3 +201,29 @@ func test_e_skips_to_the_unlocks() -> void:
 	screen._command(press).call()
 	assert_eq(screen.phase, "unlocks")
 	assert_true(screen.unlocks.visible)
+
+
+## A newcomer pressed E to hurry the moment and took a walk unread; and with
+## the walk taken, « choose it below » stayed over nothing.
+func test_a_walk_is_taken_once_it_stood_a_breath_and_is_named() -> void:
+	GameState.settings.reduce_motion = false
+	_open(5)
+	var press := InputEventAction.new()
+	press.action = &"interact"
+	press.pressed = true
+	screen._command(press).call()
+	assert_false(screen.choices.is_empty(), "a fork")
+	var walk: String = screen.choices[0]["name"]
+	screen._command(press).call()
+	assert_true(not GameState.hero.path, "pressed on: nothing taken")
+	screen._process(RankupScreen.BREATH / 2.0)
+	screen._command(press).call()
+	screen._process(RankupScreen.BREATH / 2.0)
+	screen._command(press).call()
+	assert_true(not GameState.hero.path, "nor mashed: each press waits again")
+	screen._process(RankupScreen.BREATH)
+	screen._command(press).call()
+	assert_eq(GameState.hero.path.size(), 1, "stood a breath: taken")
+	var said: Array = screen.unlocks.get_children().map(func(line: Label) -> String: return line.text)
+	assert_has(said, Text.t("Your path: %s") % walk)
+	assert_does_not_have(said, Text.t("A new step on your path: choose it below"))

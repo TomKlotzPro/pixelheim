@@ -61,6 +61,7 @@ func test_the_gate_is_barred_until_the_relics_are_home() -> void:
 func test_the_relic_steps_follow_the_letters_in_order() -> void:
 	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
 	state.progression.quests["innkeeper"] = {"progress": 0, "done": true}
+	state.mark_seen("maren_tin")
 	state.questing.resolve_quests("elder")
 	state.settlement.town_tier = 1
 	state.progression.quests["herbs_for_vex"] = {"progress": 1, "done": true}

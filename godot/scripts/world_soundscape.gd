@@ -97,13 +97,13 @@ func refresh() -> void:
 	# A fallen boss's silence holds a moment before the place's music.
 	if now >= hushed_until and (Sound.track != "victory" or fight != ""):
 		Sound.play_track(Sound.track_for(world.map.id, fight, GameState.progression.prologue != Prologue.DONE))
-	# By the ground underfoot, the Reach's ash or its marsh (PIX-413); a
-	# shower heard, running water near (PIX-414).
-	Sound.set_ambience(place_at(world.map, world.player_cell))
 	# The soundscape changes slowly: twice a second is plenty.
 	soundscape_left -= get_process_delta_time()
 	if soundscape_left <= 0.0:
 		soundscape_left = 0.5
+		# By the ground underfoot, the Reach's ash or its marsh (PIX-413); a
+		# shower heard, running water near (PIX-414).
+		Sound.set_ambience(place_at(world.map, world.player_cell))
 		Sound.set_extras(_soundscape())
 		var windy: bool = world.map.style == "cave" or world.map.id in WINDY_MAPS
 		# The Kings' Vault breathes the deeper wind (PIX-257): a dungeon's own.

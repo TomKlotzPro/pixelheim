@@ -34,7 +34,7 @@ func build(view: MapView, slices: Slicer) -> void:
 		sheet.centered = false
 		sheet.scale = Vector2(TILE, TILE)
 		sheet.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		sheet.material = _material()
+		sheet.material = _material(sheet.texture)
 		# The floor's bit, so the lamps' and the lightning's shadows fall on
 		# the puddles as on the ground round them (art.md, PIX-490).
 		sheet.light_mask |= Lights.FLOOR
@@ -78,10 +78,9 @@ static func wets(map: MapData, cell: Vector2i) -> bool:
 	return tile not in DRY and not tile.begins_with("roof") and (region == Scatter.FEN_REGION or Weather.AIRS.get(region, "") not in Weather.DRY_AIRS)
 
 
-static var _shared: ShaderMaterial
-
-static func _material() -> ShaderMaterial:
-	if _shared == null:
-		_shared = ShaderMaterial.new()
-		_shared.shader = preload("res://shaders/puddles.gdshader")
-	return _shared
+## A map's own (its mask is the shader's to read): one sheet a map.
+static func _material(over: Texture2D) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://shaders/puddles.gdshader")
+	material.set_shader_parameter("mask", over)
+	return material

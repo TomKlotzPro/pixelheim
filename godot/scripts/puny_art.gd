@@ -515,13 +515,13 @@ static func dressed(role_id: String, worn: Dictionary) -> Dictionary:
 	var weapon: Dictionary = Catalog.item(worn.get("weapon", "")) if worn.get("weapon", "") != "" else {}
 	if not weapon.is_empty():
 		spec["attack"] = WEAPON_ATTACKS.get(weapon.get("sprite", ""), spec["attack"])
-		tint = _tint_of(weapon, Color.WHITE)
+		tint = tint_of(weapon, Color.WHITE)
 	# Gloves, boots and the off hand show too (PIX-174).
 	var gear := {
-		"hands": _tint_of(Catalog.item(worn.get("hands", "")), Color.TRANSPARENT),
-		"feet": _tint_of(Catalog.item(worn.get("feet", "")), Color.TRANSPARENT),
+		"hands": tint_of(Catalog.item(worn.get("hands", "")), Color.TRANSPARENT),
+		"feet": tint_of(Catalog.item(worn.get("feet", "")), Color.TRANSPARENT),
 		"shield": String(Catalog.item(worn.get("offhand", "")).get("shape", "")),
-		"shield_tint": _tint_of(Catalog.item(worn.get("offhand", "")), Color.WHITE),
+		"shield_tint": tint_of(Catalog.item(worn.get("offhand", "")), Color.WHITE),
 	}
 	var plain_gear: bool = gear["hands"].a == 0.0 and gear["feet"].a == 0.0 and gear["shield"] == ""
 	if head == spec["sheet"] and body == spec["sheet"] and tint == Color.WHITE and plain_gear:
@@ -538,7 +538,7 @@ static func dressed(role_id: String, worn: Dictionary) -> Dictionary:
 
 
 ## An item's colour from the catalogue ("tint"), or `fallback` without one.
-static func _tint_of(item: Dictionary, fallback: Color) -> Color:
+static func tint_of(item: Dictionary, fallback: Color) -> Color:
 	if not item.has("tint"):
 		return fallback
 	var shade: Array = item["tint"]

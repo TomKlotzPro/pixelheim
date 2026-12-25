@@ -11,11 +11,23 @@ static var _doc := {}
 static func _data() -> Dictionary:
 	if _doc.is_empty():
 		_doc = Text.localize(SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/progression.json")))
+		_doc["timed"] = _doc["quests"].filter(func(quest: Dictionary) -> bool: return quest.has("timed"))
+		_doc["escorts"] = _doc["quests"].filter(func(quest: Dictionary) -> bool: return quest["objective"]["kind"] == "escort")
 	return _doc
 
 
 static func all() -> Array:
 	return _data()["quests"]
+
+
+## The few quests every frame asks after, so it never goes through them all:
+## those against a clock, and those that walk a wagon.
+static func timed() -> Array:
+	return _data()["timed"]
+
+
+static func escorts() -> Array:
+	return _data()["escorts"]
 
 
 static func by_id(quest_id: String) -> Dictionary:
@@ -175,9 +187,10 @@ static func after_choice(giver: String, entries: Dictionary, today := -1) -> Str
 
 
 ## Whether a quest may be offered yet (PIX-171): side quests open as the
-## story moves on - "opensAfter" names a main quest step, or another quest
-## that must be done first. None on the Night of Ash (PIX-426): a word that
-## night is only ever the night's, so no "!" or map mark may promise one.
+## story moves on - "opensAfter" names a main quest step (met, or left
+## behind), or another quest that must be done first. None on the Night of
+## Ash (PIX-426): a word that night is only ever the night's, so no "!" or
+## map mark may promise one.
 static func is_open(quest: Dictionary, progression: ProgressionState, settlement: SettlementState) -> bool:
 	if progression.prologue != Prologue.DONE:
 		return false
@@ -186,7 +199,7 @@ static func is_open(quest: Dictionary, progression: ProgressionState, settlement
 		return true
 	var step := MainQuest.step(after)
 	if not step.is_empty():
-		return MainQuest.is_met(step, progression, settlement)
+		return MainQuest.is_met(step, progression, settlement) or MainQuest.passed(after, progression, settlement)
 	return progression.quests.get(after, {}).get("done", false)
 
 

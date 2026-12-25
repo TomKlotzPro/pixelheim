@@ -153,8 +153,8 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 			if lacking != "":
 				# Which board, which project and its price (PIX-614: the bounty
 				# board beside it was tried first, and the 150 gold never said).
-				lead["step"] = Text.t("%s, on the projects board: %s and %s") % [
-					project["name"], Text.coins(int(project["cost"]["gold"])), Catalog.item_name(lacking)]
+				lead["step"] = Text.t("%s: %s and %s") % [
+					step["text"], Text.coins(int(project["cost"]["gold"])), Catalog.item_name(lacking)]
 		"hunted":
 			_at_lair(lead, Hunts.named(when["named"]))
 		"seen":

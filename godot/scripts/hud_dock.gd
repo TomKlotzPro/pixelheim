@@ -100,6 +100,9 @@ var menu_focus := -1
 ## keys the way a pad's focus does.
 var menu_hover := -1
 var _shown: Array = []
+## The skills on the keys, and the hash of what they were worked out from.
+var _docked: Array = []
+var _known := 0
 var _beat_left := 0.0
 var _low := false
 var _xp_share := 0.0
@@ -549,8 +552,13 @@ func _process(delta: float) -> void:
 	# The skills change state on their own (a cast spent, energy back), so the
 	# slots follow every frame, redrawn only when something changed.
 	var hero := GameState.hero
-	# What the hero put on each key (PIX-190), an empty key where there's none.
-	var skills := Skills.docked(hero).slice(0, slots.size())
+	# What the hero put on each key (PIX-190), an empty key where there's none;
+	# worked out again only as what it comes from changes.
+	var known := [hero.role_id, hero.skill_nodes, hero.skill_dock, HeroRules.walked(hero), hero.stats.get("maxMp")].hash()
+	if known != _known:
+		_known = known
+		_docked = Skills.docked(hero).slice(0, slots.size())
+	var skills := _docked
 	_sweep(skills)
 	_show_potion()
 	var states := skills.map(func(skill: Dictionary) -> bool:

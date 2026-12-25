@@ -76,7 +76,7 @@ func test_no_float_is_drawn_under_a_screen_that_dims_the_world() -> void:
 	await wait_process_frames(2)
 
 
-## The rank-up and the chapter's card bring their own dark, not dim()'s: a
+## The rank-up brings its own dark, not dim()'s, and the chapter's page a desk: a
 ## kill that crossed a rank left its number and its coins hung under the hush.
 func test_no_float_is_drawn_under_a_screen_with_a_dark_of_its_own() -> void:
 	var world := _world()

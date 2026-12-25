@@ -198,6 +198,13 @@ static func goes_down(map: MapData, cell: Vector2i) -> bool:
 	return map.portals.has(cell) and kind_of(map, cell) == "down"
 
 
+## Whether the way at `cell` asks before it takes the hero (going_down): a way
+## down, or the way out risen where a boss fell - right beside the hero, it
+## took them out of the dungeon at a touch, past the chest they had yet to open.
+static func asks(map: MapData, cell: Vector2i) -> bool:
+	return goes_down(map, cell) or Depths.risen_at(map, cell)
+
+
 static var _below := {}
 
 
@@ -220,6 +227,13 @@ static func below(map_id: String) -> String:
 ## question on it with its answers: the stairs under a place the story knows
 ## say what's below before they ask.
 static func going_down(map: MapData, cell: Vector2i) -> Dictionary:
+	if Depths.risen_at(map, cell):
+		return {
+			"id": "way_out",
+			"name": Text.t("Way out"),
+			"lines": [Text.t("%s. Nothing left behind?") % Depths.shortcut_on(map.id)["sign"]],
+			"choices": [Text.t("Leave"), Text.t("Stay")],
+		}
 	var target: Dictionary = map.portals.get(cell, {})
 	var to := String(target.get("mapId", ""))
 	# A deep floor (PIX-643) says which, and what it forges: the lower stair

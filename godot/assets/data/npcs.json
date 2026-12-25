@@ -31,6 +31,14 @@
         "project": "I go and look at {project} at dusk, when nobody's watching. Fifty years of ash. I've earned a look.",
         "lantern": "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it."
       },
+      "smiles": [
+        "Rain. It's late, and it knows it. ...I've nearly forgiven it.",
+        "A courier came over the hills for the mayor. Aldric hid in the hall. Some things the ash never changed.",
+        "Every lamp on the Reach, lit in one pass. I stood on the square and cried. I'll deny it.",
+        "The fountain is too loud, and Morvax sits right beside it so he can complain about it. Explain that to me.",
+        "He salts the stew before he tastes it. Fifty years on a mountain, and the first thing he does is insult Sela.",
+        "I don't cheat at cards. He just never learned to watch my sleeves."
+      ],
       "minTownTier": 0,
       "ashesLines": [
         "Fafnyr came down off the mountain and the village burned in one night. We are what's left.",
@@ -854,7 +862,7 @@
       "linesWhen": [
         {"when": {"kind": "hub", "place": "frostgate", "step": 3}, "lines": ["A lodge with a fire in it, on the Frostgate! The horses chose well, and I'll hear no more about it."]},
         {"when": {"kind": "questDone", "questId": "gunnar_wail"}, "lines": ["Bergit still sings at the moon. The drivers sleep through it now. One of them hums along.", "The yetis took the strongbox and left the furs. Even they know what's worth stealing."]},
-        {"when": {"kind": "hunted", "named": "rimefang"}, "lines": ["Rimefang's gone and the down wagon's still stuck. I'd really hoped that was Rimefang."]}
+        {"when": {"kind": "hunted", "named": "rimefang"}, "lines": ["Rimefang's sound asleep and the down wagon's still stuck. I'd really hoped that was Rimefang."]}
       ],
       "shop": "caravan"
     },
@@ -872,9 +880,10 @@
       ],
       "deedLines": {
         "outfit:frostweave": "All five pieces of Frostweave! I knitted for a whole winter once and got one mitten.",
-        "hunt:rimefang": "Rimefang's gone and nobody's bitten. I've nothing to rub snow on but Gunnar's nose. He isn't grateful."
+        "hunt:rimefang": "You left Rimefang your candle? Then I'll take it a fresh one on Thursdays. Don't tell Gunnar. He counts the candles."
       },
       "linesWhen": [
+        {"when": {"kind": "hunted", "named": "rimefang"}, "lines": ["Rimefang had blown its candle out in its sleep, and was looking very guilty about it. I left it a longer one.", "Frost lilies only open in the snow. Vex in Pixelheim swears by them."]},
         {"when": {"kind": "project", "projectId": "waystation_frostgate"}, "lines": ["My frost lilies, in the road's lamp, and the ash heals twice as fast. Vex says it was her idea."]},
         {"when": {"kind": "delivered", "questId": "letter_aske"}, "lines": ["Aske opened Liane's door for your letter. Fifty years shut, and he's complaining about the draught."]}
       ]
@@ -1319,7 +1328,11 @@
         "x": 50,
         "y": 11,
         "line": "Old Wenna has come to live at Sela's inn. Maren, in the doorway: \"Wenna.\"",
-        "detail": "\"You owe me fifty years of letters. Start with a bowl of stew.\""
+        "detail": "\"You owe me fifty years of letters. Start with a bowl of stew.\"",
+        "folk": [
+          {"id": "elder", "sprite": "maren", "x": 50, "y": 11, "face": "right"},
+          {"id": "saltmere_wenna", "sprite": "wenna", "x": 52, "y": 11, "face": "left"}
+        ]
       }
     },
     {
@@ -1563,6 +1576,12 @@
     "hunt": [
       "They say you killed {beast}. I'll believe it when I see the head. ...Oh. That's the head.",
       "So {beast} is gone! My mother won't believe it. I barely believe it."
+    ],
+    "hunt:rimefang": [
+      "A dragon, asleep round a candle! I slept with a candle till I was nine. ...Eleven.",
+      "So nobody killed {beast}. It was COLD! My mother wants to knit it something. She's measuring the barn.",
+      "You left a dragon your candle? And you'll write your letters in the dark now, I suppose. That's very like you.",
+      "Asleep! And warm! Good. If you'd told me the other thing I'd have cried. I wasn't going to say so."
     ],
     "settled": [
       "They say you gave {beast} his gold back. BACK! Is that allowed?",

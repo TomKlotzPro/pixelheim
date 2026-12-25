@@ -333,9 +333,9 @@ func _process(delta: float) -> void:
 		enter_house()
 		return
 	interaction.step_on(cell)
-	if Ways.goes_down(map, cell):
-		# The stairs down from a room ask first (PIX-256): the hero waits at
-		# the top, like at a dungeon's gate.
+	if Ways.asks(map, cell):
+		# The stairs down from a room ask first (PIX-256), as a boss's way out
+		# does: the hero waits beside it, like at a dungeon's gate.
 		_step_back()
 		interaction.ask_down(cell)
 	elif map.portals.has(cell) and not neighbours.seamless(cell):
@@ -570,8 +570,17 @@ func _draw_ahead(place: MapData, arrival: Vector2i) -> void:
 	for spawn: Dictionary in Bestiary.spawns_on(place.id):
 		var kind := Bestiary.species_of(spawn, place.region_at(Vector2i(spawn["x"], spawn["y"])))
 		_ahead.also("art_foes", func() -> void: PunyArt.frames(PunyArt.monster(kind)))
+	# A dungeon's named one is drawn anew at its size, a step a unit
+	# (GrownArt); the open country's, far from its gates, as the hero walks.
+	if not ReachPlane.holds(place.id):
+		var ahead := _ahead
+		for entry in Hunts.living_on(place.id, GameState.questing.board_floors(), GameState.progression.hunted):
+			ahead.also("art_grown_sheet", func() -> void:
+				var grown := GrownArt.of(Hunts.fighter(entry["id"]))
+				for i in grown.left():
+					ahead.also("art_grown", grown.work))
 	add_child(_ahead)
-	if not _sliced():
+	if not sliced():
 		_ahead.finish()
 	elif harness and HarnessFlags.given().has("ahead"):
 		_ahead.counted = MapAhead.UNITS_A_FRAME
@@ -581,7 +590,7 @@ func _draw_ahead(place: MapData, arrival: Vector2i) -> void:
 ## arrival under cover): for a player, for tools/play.py's session and for
 ## a harness run that asks (`ahead`); any other harness run does it all in
 ## the frame it is asked, as it always did.
-func _sliced() -> bool:
+func sliced() -> bool:
 	var flags := HarnessFlags.given()
 	return not harness or flags.has("play") or flags.has("ahead")
 
@@ -625,7 +634,7 @@ var _covered := false
 ## under way till it is done.
 func _under_cover(then: Callable) -> void:
 	_passing = true
-	_covered = _sliced()
+	_covered = sliced()
 	await then.call()
 	_covered = false
 	_passing = false

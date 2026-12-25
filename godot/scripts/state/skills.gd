@@ -215,6 +215,84 @@ static func hero_skills(hero: HeroState) -> Array:
 	return skills
 
 
+## What learning `entry` changes in this hero's own numbers, for the Skills
+## page's card: [what, before, after] each, the hero as they are on the side
+## they stand on. An active skill changes none: it brings numbers of its own.
+static func change(hero: HeroState, pack: InventoryState, entry: Dictionary) -> Array:
+	var known: bool = entry["id"] in hero.skill_nodes
+	var before := HeroState.from_dict(hero.to_dict())
+	var after := HeroState.from_dict(hero.to_dict())
+	before.skill_nodes.erase(entry["id"])
+	for side: HeroState in [before, after]:
+		# An upgrade out of reach still betters its skill.
+		if entry.has("requires") and entry["requires"] not in side.skill_nodes:
+			side.skill_nodes.append(entry["requires"])
+	if not known:
+		after.skill_nodes.append(entry["id"])
+	var grants: Dictionary = entry.get("grantStats", {})
+	for stat: String in grants:
+		var other := before if known else after
+		other.stats[stat] = int(other.stats[stat]) + int(grants[stat]) * (-1 if known else 1)
+	var rows := []
+	var row := func(what: String, was: String, now: String) -> void:
+		if was != now:
+			rows.append([what, was, now])
+	if entry["kind"] == "upgrade":
+		var was := _known(before, entry["requires"])
+		var now := _known(after, entry["requires"])
+		if now["kind"] == "heal":
+			row.call(Text.t("Heals"), str(heal_power(before, pack, was)), str(heal_power(after, pack, now)))
+		else:
+			row.call(Text.t("Damage"), str(shown_power(before, pack, was)), str(shown_power(after, pack, now)))
+		var mark: Dictionary = now.get("inflicts", {})
+		if not mark.is_empty():
+			var had: Dictionary = was["inflicts"]
+			row.call(Text.t(INFLICTS[mark["kind"]]), _share(had["chance"]), _share(mark["chance"]))
+			row.call(Text.t("Damage a second"), str(int(had["power"])), str(int(mark["power"])))
+		row.call(Text.t("Costs"), "%d %s" % [was["mpCost"], resource_label(hero.role_id)], "%d %s" % [now["mpCost"], resource_label(hero.role_id)])
+		row.call(Text.t("Costs"), "%d %s" % [was.get("hpCost", 0), Text.t("HP")], "%d %s" % [now.get("hpCost", 0), Text.t("HP")])
+	var had := HeroRules.passives(before, pack)
+	var has := HeroRules.passives(after, pack)
+	row.call(Text.t("Armour"), str(HeroRules.total_defense(before, pack)), str(HeroRules.total_defense(after, pack)))
+	row.call(Text.t("Max %s") % Text.t("HP"), str(int(before.stats["maxHp"])), str(int(after.stats["maxHp"])))
+	row.call(Text.t("Max %s") % resource_label(hero.role_id), str(int(before.stats["maxMp"])), str(int(after.stats["maxMp"])))
+	for passive: String in SHARES:
+		row.call(Text.t(SHARES[passive]), _share(had[passive]), _share(has[passive]))
+	row.call(Text.t("%s a kill") % resource_label(hero.role_id), str(int(had["killRefundMp"])), str(int(has["killRefundMp"])))
+	row.call(Text.t("You carry"), str(carry_capacity(before, pack)), str(carry_capacity(after, pack)))
+	var roll := float(Bestiary.dodge_rules()["cooldown"])
+	row.call(Text.t("Dodge every"), _seconds(roll * (1.0 - float(had["dodgeCooldown"]))), _seconds(roll * (1.0 - float(has["dodgeCooldown"]))))
+	if has["attackInflict"] != null:
+		var bite: Dictionary = has["attackInflict"]
+		var bit: Dictionary = had["attackInflict"] if had["attackInflict"] != null else {"chance": 0.0, "power": 0}
+		row.call(Text.t(INFLICTS[bite["kind"]]), _share(bit["chance"]), _share(bite["chance"]))
+	return rows
+
+
+## The passives said as a share, by what `change` calls them.
+const SHARES := {
+	"critChance": "Crit chance", "lowHpBonus": "Below 30% HP", "lifeSteal": "Your blows heal",
+	"skillPower": "Skill power", "healBonus": "Your heals", "goldBonus": "Gold from kills", "moveSpeed": "Pace",
+}
+## An ailment's chance, as `change` calls it.
+const INFLICTS := {"stun": "Stun chance", "poison": "Poison chance", "burn": "Burn chance"}
+
+
+static func _share(value: float) -> String:
+	return "0" if is_zero_approx(value) else Text.percent(roundi(value * 100))
+
+
+static func _seconds(value: float) -> String:
+	return Text.t("%s s") % Text.decimal(value)
+
+
+static func _known(hero: HeroState, key: String) -> Dictionary:
+	for skill: Dictionary in hero_skills(hero):
+		if skill["key"] == key:
+			return skill
+	return {}
+
+
 ## `skill` at the price this hero pays: a heal asks for a share of the whole
 ## mana pool (`mpShare`) once that is more than its own `mpCost`, or a deep
 ## pool would mend every blow as it landed.
@@ -338,11 +416,19 @@ static func load_pace(hero: HeroState, pack: InventoryState) -> float:
 
 ## The numbers a stat drives right now (statInfo's readout).
 static func readout(stat: String, hero: HeroState, pack: InventoryState) -> String:
-	var parts: Array[String] = []
+	return " · ".join(measures(stat, hero, pack).map(func(measure: Dictionary) -> String: return measure["says"]))
+
+
+## The same, one number each: how the readout says it ("says") and, for the
+## Stats card that lines a point's change up, its name and its value apart
+## (a line without a number has neither).
+static func measures(stat: String, hero: HeroState, pack: InventoryState) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
 	# The swing of the weapon this stat drives, as the doll counts it, worn
 	# grants in (PIX-632: the bare stat said one under its ATK).
 	if stat == HeroRules.weapon_stat(pack):
-		parts.append(Text.t("ATK %d") % HeroRules.attack(hero, pack))
+		var attack := HeroRules.attack(hero, pack)
+		out.append({"says": Text.t("ATK %d") % attack, "name": Text.t("attack").capitalize(), "value": str(attack)})
 	# The strongest strike of the skills it drives, as it goes off (PIX-651's
 	# review: a whole-tree cleric's card read Divine Word's heal, which
 	# « Deeper power » never moves, and a paladin's and a warrior's STR
@@ -358,37 +444,42 @@ static func readout(stat: String, hero: HeroState, pack: InventoryState) -> Stri
 			else:
 				strike = maxi(strike, shown_power(hero, pack, skill))
 	if strike >= 0:
-		parts.append(Text.t("skill power %d") % strike)
+		out.append({"says": Text.t("skill power %d") % strike, "name": Text.t("Skill power"), "value": str(strike)})
 	elif heal >= 0:
-		parts.append(Text.t("heals %d") % heal)
+		out.append({"says": Text.t("heals %d") % heal, "name": Text.t("Heals"), "value": str(heal)})
 	match stat:
 		"strength":
-			parts.append(Text.t("carry %d") % carry_capacity(hero, pack))
+			var most := carry_capacity(hero, pack)
+			out.append({"says": Text.t("carry %d") % most, "name": Text.t("Carry"), "value": str(most)})
 		"intelligence":
 			if Catalog.role(hero.role_id)["resource"] == "mana":
-				parts.append(Text.t("MP %d") % hero.stats["maxMp"])
-			if parts.is_empty():
-				parts.append(Text.t("powers INT skills"))
+				out.append({"says": Text.t("MP %d") % hero.stats["maxMp"], "name": Text.t("Mana"), "value": str(hero.stats["maxMp"])})
+			if out.is_empty():
+				out.append({"says": Text.t("powers INT skills")})
 		"dexterity":
-			if parts.is_empty():
-				parts.append(Text.t("powers bows, daggers and DEX skills"))
+			if out.is_empty():
+				out.append({"says": Text.t("powers bows, daggers and DEX skills")})
 		"defense":
 			# Measured against a foe of the hero's own level (PIX-185).
 			# Under armour's name, as the doll shows it (PIX-629: « DEF 11 »
 			# beside the stat's own « DEF 5 » read as one number).
 			var defense := HeroRules.total_defense(hero, pack)
-			parts.append(Text.t("Armour %d") % defense)
-			parts.append(Text.t("turns aside %d%% of a level-%d hit") % [roundi(Bestiary.turned_aside(Bestiary.matched_attack(hero.level), defense) * 100), hero.level])
+			out.append({"says": Text.t("Armour %d") % defense, "name": Text.t("Armour"), "value": str(defense)})
+			var aside := roundi(Bestiary.turned_aside(Bestiary.matched_attack(hero.level), defense) * 100)
+			out.append({"says": Text.t("turns aside %d%% of a level-%d hit") % [aside, hero.level], "name": Text.t("Of a level-%d hit") % hero.level, "value": Text.percent(aside)})
 		"endurance":
-			parts.append(Text.t("HP %d") % hero.stats["maxHp"])
+			out.append({"says": Text.t("HP %d") % hero.stats["maxHp"], "name": Text.t("Health"), "value": str(hero.stats["maxHp"])})
 			if Catalog.role(hero.role_id)["resource"] == "endurance":
-				parts.append("%s %d" % [resource_label(hero.role_id), hero.stats["maxMp"]])
-				parts.append(Text.t("regen %d/s") % stamina_regen(hero))
-	return " · ".join(parts)
+				out.append({"says": "%s %d" % [resource_label(hero.role_id), hero.stats["maxMp"]], "name": Text.t("Energy"), "value": str(hero.stats["maxMp"])})
+				out.append({"says": Text.t("regen %d/s") % stamina_regen(hero), "name": Text.t("Refill"), "value": Text.t("%d/s") % stamina_regen(hero)})
+	return out
 
 
 ## What a stat does, its numbers now, and after one more point (statInfo).
 static func info(stat: String, hero: HeroState, pack: InventoryState) -> Dictionary:
 	var after := HeroState.from_dict(hero.to_dict())
 	apply_stat_point(after, stat)
-	return {"blurb": Text.t(BLURBS[stat]), "now": readout(stat, hero, pack), "next": readout(stat, after, pack)}
+	return {
+		"blurb": Text.t(BLURBS[stat]), "now": readout(stat, hero, pack), "next": readout(stat, after, pack),
+		"before": measures(stat, hero, pack), "after": measures(stat, after, pack),
+	}

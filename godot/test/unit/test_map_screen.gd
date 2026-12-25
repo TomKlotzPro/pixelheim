@@ -742,10 +742,10 @@ func test_the_legend_stands_where_the_page_leaves_it_room() -> void:
 			world.map = MapData.load_by_id(from)
 			add_child(world)
 			_worlds.append(world)
-			var bram := Giver.new()
-			bram.data = {"id": "villager_bram"}
-			bram.position = Vector2(20, 30) * 16.0
-			world.add_child(bram)
+			var sela := Giver.new()
+			sela.data = {"id": "innkeeper"}
+			sela.position = Vector2(20, 30) * 16.0
+			world.add_child(sela)
 			var screen := _open_on(world)
 			for turn in 2:
 				await wait_process_frames(3)
@@ -972,10 +972,10 @@ func test_quest_marks_off_leave_the_givers_off_the_map() -> void:
 	var opened := _open("town")
 	var world: Node = opened[1]
 	(opened[0] as MapScreen).close()
-	var bram := Giver.new()
-	bram.data = {"id": "villager_bram"}
-	bram.position = Vector2(20, 30) * 16.0
-	world.add_child(bram)
+	var sela := Giver.new()
+	sela.data = {"id": "innkeeper"}
+	sela.position = Vector2(20, 30) * 16.0
+	world.add_child(sela)
 	for on: bool in [true, false]:
 		GameState.settings.quest_marks = on
 		var screen: MapScreen = MapScreen.new()
@@ -983,7 +983,7 @@ func test_quest_marks_off_leave_the_givers_off_the_map() -> void:
 		world.add_child(screen)
 		await wait_process_frames(2)
 		var words: Array = screen.legend.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
-		assert_eq(MapScreen.Painting.givers(world).is_empty(), not on, "Bram's ask marked: %s" % on)
+		assert_eq(MapScreen.Painting.givers(world).is_empty(), not on, "Sela's ask marked: %s" % on)
 		assert_eq("Quest" in words, on, "the legend's Quest: %s" % on)
 		screen.close()
 		await wait_process_frames(1)

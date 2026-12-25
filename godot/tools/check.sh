@@ -84,7 +84,9 @@ mkdir -p "$out"
 GODOT=(godot --headless --audio-driver Dummy --path .)
 cores=$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)
 # Flows at once: flows.sh's cores less two, and one more for GUT beside them.
-jobs=$((cores > 4 ? cores - 3 : 1))
+# Fewer beside other worktrees' runs, as flows.sh counts them.
+free=$((cores - 3 - $(pgrep -xi godot | wc -l)))
+jobs=$((free > 3 ? free : cores > 4 ? 3 : 1))
 
 # The paid packs, which the game requires (PIX-558): never staged or tracked,
 # and linked from the main checkout into a worktree without them (imported

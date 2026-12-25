@@ -15,6 +15,7 @@
         "gold": 60,
         "xp": 20
       },
+      "ask": ["Slimes got into what's left of my stores. They ate the carrots, the candles and most of a ladder.", "Flatten three of them in the fields east of town and there's coin in it for you. I'd like to keep the rest of the ladder."],
       "accepted": "Three fewer slimes in the world and there's coin in it for you.",
       "completed": "The stores thank you. So does my nose. Here - you've earned it."
     },
@@ -52,6 +53,8 @@
         "gold": 25,
         "xp": 10
       },
+      "opensAfter": "slimes",
+      "ask": ["I saw a wolf take a whole cheese wheel off a traveller once. Rolled it away and everything. I think of that wheel often.", "Bring me one. Uncut. I'll know if you nibbled."],
       "accepted": "One wheel. Uncut. I'll know if you nibbled.",
       "completed": "Magnificent. Roll on, friend. Roll on."
     },
@@ -185,9 +188,9 @@
         "lines": [
           "(Pages of sums in a small, neat hand, weighed down with a brass star. Under the last of them she wrote it out in words.)",
           "\"The seal only buys time. Fifty years, at most.\"",
-          "\"A thing chained a hundred years will burn anything. Don't seal him. Free him. The collar answers to our five marks.\""
+          "\"A thing chained a hundred years will burn anything. Don't seal the dragon. Free him. The collar answers to our five marks.\""
         ],
-        "again": "Liane's sums, in her small neat hand: \"Don't seal him. Free him.\"",
+        "again": "Liane's sums, in her small neat hand: \"Don't seal the dragon. Free him.\"",
         "shut": "Pages of sums under a brass star. Aske keeps this room. Ask him first."
       },
       "addressed": "Letter to Aske, the Frostgate",
@@ -271,6 +274,7 @@
         "xp": 25,
         "itemId": "greater_potion"
       },
+      "ask": ["The wilds are a garden, child, if you survive them. Herbs grow in the forest, reeds in the marsh.", "Bring me one of each and brew a health potion in my cauldron, with your own hands. If it doesn't hiss, we'll talk."],
       "accepted": "One health potion, brewed by your own hand: a forest herb, a marsh reed, my cauldron. Then we talk.",
       "completed": "Not bad for a first brew. Here - the good stuff, brewed proper."
     },
@@ -289,6 +293,8 @@
         "gold": 110,
         "xp": 35
       },
+      "opensAfter": "first_brew",
+      "ask": ["Vex says you can follow a recipe and keep both eyebrows. Good. A forge is a cauldron that hits back.", "Three marsh reeds, woven tight, at my forge. Make me a buckler and keep it - it's yours."],
       "accepted": "Three marsh reeds, woven tight, at my forge. Make me a buckler and keep it - it's yours.",
       "completed": "Tight weave. You'll do. Take this for the reeds."
     },
@@ -698,7 +704,7 @@
         "gold": 40,
         "xp": 10
       },
-      "accepted": "Drive off three of them and the rest will talk. They always do.",
+      "accepted": "Drive off three smugglers and the rest will talk. They always do.",
       "completed": "They say a thing called the Tidecaller nests in the sea cave under the headland, and keeps what the sea brings in. Tam's things too, maybe."
     },
     {
@@ -1595,17 +1601,9 @@
     "chapters": [
       {
         "title": "Out of the Ashes",
+        "line": "Bring gloves. Everything here is still warm.",
+        "place": "town",
         "steps": [
-          {
-            "id": "tin",
-            "when": {
-              "kind": "seen",
-              "sceneId": "maren_tin"
-            },
-            "text": "Help Maren dig through what's left of her house",
-            "hint": "Maren wants a hand with what's left of her house, along Upper Street from the shrine. She won't ask. Go anyway.",
-            "elderHint": "My house is along Upper Street, or what's left of it. Bring your back, courier. There's a hearthstone to lift."
-          },
           {
             "id": "ask_sela",
             "when": {
@@ -1625,12 +1623,23 @@
             "hint": "Slimes nest in the fields east of the town gate. Three of them, and Sela pays."
           },
           {
+            "id": "tin",
+            "when": {
+              "kind": "seen",
+              "sceneId": "maren_tin"
+            },
+            "text": "Help Maren dig through what's left of her house",
+            "hint": "Maren wants a hand with what's left of her house, along Upper Street from the shrine. She won't ask. Go anyway.",
+            "elderHint": "My house is along Upper Street, or what's left of it. Bring your back, courier. There's a hearthstone to lift.",
+            "optional": true
+          },
+          {
             "id": "rebuild",
             "when": {
               "kind": "project",
               "projectId": "the_inn"
             },
-            "text": "Put a roof back on Sela's inn",
+            "text": "Rebuild Sela's inn at the projects board",
             "hint": "The board on the square lists what Pixelheim needs to rise again. Sela's inn first: a roof, real beds, and the homes around it.",
             "optional": true
           },
@@ -1659,6 +1668,8 @@
       },
       {
         "title": "The Letter to Saltmere",
+        "line": "Keep the letter dry. Keep lunch from the gulls.",
+        "place": "saltmere",
         "steps": [
           {
             "id": "letter_wenna",
@@ -1684,6 +1695,8 @@
       },
       {
         "title": "The Letter to Blackiron",
+        "line": "Follow the rails. If the canary leaves, so do I.",
+        "place": "blackiron",
         "steps": [
           {
             "id": "letter_pell",
@@ -1729,6 +1742,8 @@
       },
       {
         "title": "The Letter to Greyhold",
+        "line": "Best manners, even with the armour.",
+        "place": "greyhold",
         "steps": [
           {
             "id": "letter_hale",
@@ -1762,6 +1777,8 @@
       },
       {
         "title": "The Letter to the Frostgate",
+        "line": "Wear every sock I own, and walk softly.",
+        "place": "frostgate",
         "steps": [
           {
             "id": "letter_aske",
@@ -1807,6 +1824,8 @@
       },
       {
         "title": "The Fifth Letter",
+        "line": "The heaviest of the five, and all of it uphill.",
+        "place": "morvax_forge",
         "about": "PIX-253 step 8: Maren tells it all at the shrine once the four keepsakes are home (story.json's maren_confession) and gives the courier her fifth letter and her promise, which opens the mountain's gate; the road climbs past it to Morvax's forge.",
         "steps": [
           {
@@ -1833,6 +1852,8 @@
       },
       {
         "title": "The Night of Bells",
+        "line": "Bring a bucket. Everybody else has.",
+        "place": "town",
         "about": "PIX-253 step 9: the dragon comes back to the square and the village holds (progression.json's `bells`, played by the world's Night). Its steps are the night's beats (`bells`): met while the night runs past them (ProgressionState.bells, saved with the night's progress: PIX-302 step 4) or once it's over (the collar's scene in the story ledger).",
         "steps": [
           {
@@ -1884,6 +1905,8 @@
       },
       {
         "title": "Coming Home",
+        "line": "No letter this time. Just a door to leave open.",
+        "place": "town",
         "about": "PIX-253 step 10: Morvax's choice and the endings (progression.json's `home`, rules in Homecoming). After the collar Morvax waits by the fountain with one question, and the courier's answer is the story's last word (`chosen`: an ending in the story ledger). \"Come home.\" plays the festival ending and he takes the bench by the fountain; \"Stay with them.\" plays the lanterns ending and he goes back up to the three, coming down on festival days.",
         "steps": [
           {
@@ -1899,6 +1922,8 @@
       },
       {
         "title": "The First Lamp",
+        "line": "One more round, after dark. Bring a match.",
+        "place": "town",
         "about": "After the credits: why go down the Kings' Vault (FirstLamp, features/first_lamp/). It `opens` with Morvax's answer: until then none of its steps counts as met, so a hero already down the Vault still owes him one. Fafnyr remembers the first lamp off Pixelheim's gate (story.json's `lamp`), the courier carries it home (`posted`: pieces of the Post delivered), and Aske hangs it back at night (story.json's scene `first_lamp`). What was already done down there counts, and nobody is sent back for it. A step's `at` is its cell on `mapId`.",
         "opens": {"kind": "chosen"},
         "steps": [

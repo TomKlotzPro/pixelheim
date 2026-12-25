@@ -907,7 +907,11 @@ func stood_down(enemy: Node) -> void:
 		world.hud.title_card(String(said.get("card", Text.t("Stood down"))), String(said.get("line", "")))
 		world.messages.make_way()
 		Sound.play("stood_down")
-		foe.lie_down()
+		# One that sleeps there from now on is its room's to draw (GlassHall).
+		if said.get("sleeps", false):
+			foe.queue_free()
+		else:
+			foe.lie_down()
 	var lines: Array = said.get("lines", [])
 	if lines.is_empty():
 		heard.call("")

@@ -111,7 +111,10 @@ shard_k=${BASH_REMATCH[1]}
 shard_n=${BASH_REMATCH[2]}
 if [[ -z $jobs ]]; then
 	cores=$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 3)
-	jobs=$((cores > 3 ? cores - 2 : 1))
+	# The cores other worktrees' runs leave free, three at the least: eight
+	# agents each taking twelve had the laptop at load 130.
+	free=$((cores - 2 - $(pgrep -xi godot | wc -l)))
+	jobs=$((free > 3 ? free : cores > 3 ? 3 : 1))
 fi
 case $jobs in
 	"" | *[!0-9]* | 0)

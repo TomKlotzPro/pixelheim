@@ -158,7 +158,7 @@ func test_the_reeds_lead_to_the_marsh_until_the_pack_has_them() -> void:
 	var inn := MainQuest.step("rebuild")
 	var lead := Bearing.of_step(inn, state.progression, state.settlement, {"marsh_reed": 1})
 	# The board, the project and its price (PIX-614).
-	assert_eq(Bearing.line(lead), "The inn and the homes, on the projects board: 150g and Marsh Reed - The Sunken Marsh (1/3)")
+	assert_eq(Bearing.line(lead), "Rebuild Sela's inn at the projects board: 150g and Marsh Reed - The Sunken Marsh (1/3)")
 	assert_eq(lead["map_id"], "overworld", "the marsh west of the gate")
 	lead = Bearing.of_step(inn, state.progression, state.settlement, {"marsh_reed": 3})
 	assert_eq([lead["map_id"], lead["cell"], lead["gather"]], ["town", Town.project_board(), ""], "with the reeds, to the board")

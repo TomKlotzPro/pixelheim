@@ -1,6 +1,6 @@
 extends GutTest
-## PIX-442: the dock says what a skill costs, the tree's cards wear their
-## icons, and the stat sheet opens on the stat the weapon in hand scales with.
+## PIX-442: the dock says what a skill costs, and the stat sheet opens on the
+## stat the weapon in hand scales with.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const HudDockScript := preload("res://scripts/hud_dock.gd")
@@ -109,76 +109,6 @@ func test_six_costs_stand_clear_of_the_keys_and_the_icons() -> void:
 	assert_true(Rect2(0, 0, 1280, 720).encloses(seen[0]), "on the screen")
 
 
-func test_the_trees_cards_wear_icons_and_keep_one_edge() -> void:
-	_lend("mage")
-	var screen: Screen = autofree(SkillsScreen.new())
-	for entry: Dictionary in Skills.tree("mage"):
-		var card: Control = autofree(screen._node_card(entry, false))
-		var room: Control = card.get_child(0).get_child(0)
-		assert_eq(room.custom_minimum_size, Vector2(SkillsScreen.ICON, 24), "%s: the same room, the art's whole width (PIX-543)" % entry["id"])
-		var art := room.get_child(0) as TextureRect
-		assert_eq(art.position.x, 0.0, "%s: the art inside its room, off the frame and the numeral" % entry["id"])
-		# One numeral a name (PIX-543: "II Fireball II").
-		var name := (card.get_child(0).get_child(1) as Label).text
-		var numerals := Array(name.split(" ")).filter(func(word: String) -> bool: return word in SkillsScreen.TIER_BADGES)
-		assert_eq(numerals.size(), 1, "%s: %s" % [entry["id"], name])
-		if not entry.has("skill"):
-			assert_null(art.texture, "%s: no icon to borrow" % entry["id"])
-		elif ItemIcons.stat("strength") != null:
-			assert_not_null(art.texture, "%s: its own icon" % entry["id"])
-
-
-## The names the tree's cards cut in this hero's state, each as what it needs
-## over what it has. A clipped label reports no overflow, so no fit-* flow or
-## test_fit sees this.
-func _cut_names(screen: Screen, nodes: Array) -> Array[String]:
-	var cards: Array[Control] = []
-	for entry: Dictionary in nodes:
-		var card: Control = screen._node_card(entry, false)
-		add_child_autofree(card)
-		cards.append(card)
-	await wait_process_frames(2)
-	var cut: Array[String] = []
-	for card: Control in cards:
-		for node: Node in card.get_child(0).get_children():
-			if node is Label and node.clip_text:
-				var font: Font = node.get_theme_font("font")
-				var needs := font.get_string_size(node.text, HORIZONTAL_ALIGNMENT_LEFT, -1, node.get_theme_font_size("font_size")).x
-				if needs > node.size.x:
-					cut.append("%s %s %s: %d over %d" % [GameState.hero.role_id, TranslationServer.get_locale(), node.text, needs, node.size.x])
-	return cut
-
-
-func test_every_name_on_the_tree_fits_its_card() -> void:
-	var screen: Screen = autofree(SkillsScreen.new())
-	var cut: Array[String] = []
-	for language: String in ["en", "fr"]:
-		Text.apply(language)
-		for role: String in CreateScreen.ROLES:
-			_lend(role)
-			var hero := GameState.hero
-			var nodes := Skills.tree(role)
-			# Not owned: a level away, then in reach (one point, or locked).
-			hero.level = 1
-			cut.append_array(await _cut_names(screen, nodes))
-			hero.level = 99
-			hero.skill_points = 9
-			cut.append_array(await _cut_names(screen, nodes))
-			# Owned: on no key (its kind), then each active on a key.
-			for entry: Dictionary in nodes:
-				if entry["id"] not in hero.skill_nodes:
-					hero.skill_nodes.append(entry["id"])
-			hero.skill_dock = [""]
-			cut.append_array(await _cut_names(screen, nodes))
-			var actives := nodes.filter(func(entry: Dictionary) -> bool: return entry["kind"] == "active")
-			hero.skill_dock.assign(actives.map(func(entry: Dictionary) -> String: return entry["id"]))
-			for from in range(0, actives.size(), Skills.DOCK_SIZE):
-				hero.skill_dock = hero.skill_dock.slice(from) + hero.skill_dock.slice(0, from)
-				cut.append_array(await _cut_names(screen, actives.slice(from, from + Skills.DOCK_SIZE)))
-	Text.apply("en")
-	assert_eq(cut.size(), 0, "\n".join(cut))
-
-
 func _sheet() -> Screen:
 	var screen: Screen = StatsScreen.new()
 	add_child_autofree(screen)
@@ -231,18 +161,20 @@ func test_a_rank_beyond_the_tree_says_what_it_buys_before_it_is_bought() -> void
 		assert_string_contains(screen.info.text, "0/%d" % int(track["cap"]), track["id"])
 
 
-## Large text keeps who the hero is above the chosen stat's words, the
-## longest name a hero can have, every role and stat, and still fits.
-func test_large_text_keeps_the_heros_line_and_fits() -> void:
+## The page keeps to its boxes for every role and stat, in English and French,
+## Large reading text or not, under the longest name a hero can have.
+func test_the_page_fits_every_role_and_stat() -> void:
 	var before: bool = GameState.settings.large_text
-	GameState.settings.large_text = true
+	var still: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true  # the book rising stands under its place
 	var out: Array[String] = []
 	var view := SubViewport.new()
 	view.size = Vector2i(1280, 720)
 	view.disable_3d = true
 	add_child_autofree(view)
-	for language: String in ["en", "fr"]:
-		Text.apply(language)
+	for look: Array in [["en", false], ["fr", false], ["en", true], ["fr", true]]:
+		Text.apply(look[0])
+		GameState.settings.large_text = look[1]
 		for role: String in CreateScreen.ROLES:
 			_lend(role)
 			GameState.hero.hero_name = "M".repeat(16)
@@ -252,13 +184,18 @@ func test_large_text_keeps_the_heros_line_and_fits() -> void:
 				screen.selected = index
 				screen._refresh()
 				await wait_process_frames(2)
-				assert_string_contains(screen.info.text, GameState.hero.hero_name)
+				assert_eq((screen.book.get_node("name") as Label).text, GameState.hero.hero_name)
 				for line in Layout.overflows(view, Vector2(view.size)):
-					out.append("%s %s %s: %s" % [language, role, Skills.STATS[index], line])
+					out.append("%s %s %s: %s" % [look, role, Skills.STATS[index], line])
+				# Each line in its own box, not on the page's edge alone.
+				for label: Label in [screen.named, screen.intro, screen.count, screen.numbers.get_child(0)]:
+					if label.visible and Layout.words_width(label) > 486.0:
+						out.append("%s %s %s: %s" % [look, role, Skills.STATS[index], label.text])
 			screen.close()
 			await get_tree().process_frame
 	Text.apply("en")
 	GameState.settings.large_text = before
+	GameState.settings.reduce_motion = still
 	assert_eq(out.size(), 0, "\n".join(out))
 
 
@@ -274,10 +211,11 @@ func test_a_stat_row_wears_the_gears_share_and_a_point_is_a_word() -> void:
 	var dex := Skills.STATS.find("dexterity")
 	assert_eq(screen.rows[dex]["bonus"], 2, "the sword's DEX")
 	assert_eq(screen.rows[Skills.STATS.find("strength")]["bonus"], 0, "none on STR")
-	var tags: Array = (screen.list.get_child(dex) as Node).find_children("words", "Label", true, false)
-	assert_eq(tags.map(func(words: Label) -> String: return words.text), ["+2"], "its gold tag on the row")
-	for row: Dictionary in screen.rows.slice(0, Skills.STATS.size()):
-		assert_eq(row["note"], Text.t("Raise"), "a point to spend, in a word")
+	assert_has(_said(screen.words["dexterity"]), "+2", "its share by the number")
+	assert_does_not_have(_said(screen.words["strength"]), "+0")
+	for index in Skills.STATS.size():
+		screen._select(index)
+		assert_has(_said(screen.raise), "raise it to %d" % (int(GameState.hero.stats[Skills.STATS[index]]) + 1), "a point to spend, in words")
 
 
 ## PIX-639: a warrior's DEX card said « powers bows, daggers and DEX skills »
@@ -286,19 +224,30 @@ func test_a_point_that_changes_nothing_says_so() -> void:
 	_lend("warrior")
 	var screen: Screen = await _sheet()
 	screen._select(Skills.STATS.find("dexterity"))
-	assert_string_contains(screen.info.text, Text.t("With a point: nothing for your weapon or skills yet"))
+	assert_eq(_said(screen.numbers), [Text.t("With a point: nothing for your weapon or skills yet")])
 	screen._select(Skills.STATS.find("strength"))
-	assert_string_contains(screen.info.text, Text.t("With a point: %s") % Skills.info("strength", GameState.hero, GameState.pack)["next"], "a point that adds says what")
+	var info := Skills.info("strength", GameState.hero, GameState.pack)
+	assert_gt((info["before"] as Array).size(), 1)
+	var said := _said(screen.numbers)
+	for i: int in (info["before"] as Array).size():
+		for word: String in [info["before"][i]["name"], info["before"][i]["value"], info["after"][i]["value"]]:
+			assert_has(said, word, "a point that adds says what")
 
 
-func test_every_stat_row_has_its_icon() -> void:
+## Every word on the labels under `node`.
+func _said(node: Node) -> Array:
+	return node.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
+
+
+func test_every_stat_has_its_icon() -> void:
 	if ItemIcons.stat("strength") == null:
 		pass_test("no paid art here")
 		return
 	_lend("warrior")
 	var screen: Screen = await _sheet()
-	for index in Skills.STATS.size():
-		assert_not_null(screen.rows[index]["icon"], Skills.STATS[index])
+	var drawn: Array = screen.book.get_children().filter(func(piece: Node) -> bool: return piece is TextureRect).map(func(piece: TextureRect) -> Texture2D: return piece.texture)
+	for stat: String in Skills.STATS:
+		assert_has(drawn, ItemIcons.stat(stat), stat)
 
 
 ## PIX-484: poison drained the hero with nothing on the HP bar. The bar

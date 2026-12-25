@@ -291,10 +291,12 @@ func test_morvaxs_question_waits_for_an_arrow() -> void:
 
 
 func test_the_stats_and_the_board_open_on_a_row() -> void:
-	for script: Script in [StatsScreen, BountyScreen]:
-		var sheet: Screen = script.new()
-		add_child_autofree(sheet)
-		assert_false(sheet.resting, "no talk's E opens it, and its card speaks of its row")
+	var board := BountyScreen.new()
+	add_child_autofree(board)
+	assert_false(board.resting, "no talk's E opens it, and its card speaks of its row")
+	var stats := StatsScreen.new()
+	add_child_autofree(stats)
+	assert_eq(stats.named.text, "Strength", "no talk's E opens it, and its card speaks of the weapon's stat")
 
 
 func test_esc_and_the_arrows_are_never_held_back() -> void:
@@ -678,6 +680,7 @@ func test_marens_thanks_for_the_relics_are_said_after_her_story() -> void:
 func test_thanks_read_in_the_talk_are_not_repeated_on_the_plate() -> void:
 	var state: Node = autofree(GameStateScript.new())
 	state.new_game("Robin", "warrior")
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}  # Bram asks after the slimes
 	state.pack.items.erase("cheese_wheel")
 	state.questing.resolve_quests("villager_bram")
 	state.pack.add_item("cheese_wheel")

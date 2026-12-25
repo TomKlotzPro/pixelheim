@@ -6,8 +6,8 @@ class_name StatBlock
 ## intelligence and dexterity a row under them, the gear's share a gold tag
 ## after each value; the weight a framed bar, calm under what the hero can
 ## carry, red and marked overloaded past it with what that costs. The pack's
-## paper doll wears it whole, the Stats sheet its headline and weight on one
-## line (`sheet`), and the counter's card the same icons on its numbers.
+## paper doll wears it whole, and the counter's card the same icons on its
+## numbers.
 
 ## The stats in the row under the headline, as the doll always showed them.
 const ROW := ["strength", "intelligence", "dexterity"]
@@ -108,24 +108,6 @@ static func bonus(amount: int) -> Panel:
 	(tag.get_node("words") as Label).add_theme_color_override("font_color", UiStyle.GOLD)
 	tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return tag
-
-
-## The Stats card's numbers: attack, defence and the weight on one line
-## (PIX-626's review: on two, a mage's words in Large reading text paged),
-## the overloaded words under it.
-static func sheet(hero: HeroState, pack: InventoryState) -> VBoxContainer:
-	var block := weight(hero, pack)
-	block.add_theme_constant_override("separation", GAP)
-	var line := headline(hero, pack)
-	var carried := block.get_child(0) as Control
-	# The headline's halves keep what they need; the bar takes the rest.
-	carried.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	carried.size_flags_stretch_ratio = 4
-	block.remove_child(carried)
-	line.add_child(carried)
-	block.add_child(line)
-	block.move_child(line, 0)
-	return block
 
 
 ## What the pack weighs against what the hero can carry: the pack's icon, the

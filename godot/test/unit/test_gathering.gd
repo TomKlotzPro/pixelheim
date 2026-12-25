@@ -176,10 +176,10 @@ func test_a_day_grows_no_more_than_its_cap() -> void:
 			total += today.size()
 		# Over the days, the supply exactly (a card more or less per region).
 		assert_almost_eq(float(total), expected * 200, float(decks.size()), "%s: %d grown in 200 days" % [map_id, total])
-	# The whole overworld: three herbs, three reeds and two ember shards a
+	# The whole overworld: three herbs, four reeds and two ember shards a
 	# day, where twelve fixed patches grew back every 300 steps.
 	var overworld := Gathering.decks(MapData.load_by_id("overworld"))
-	assert_eq(Gathering.patches_on(overworld, 10, "overworld").size(), 8)
+	assert_eq(Gathering.patches_on(overworld, 10, "overworld").size(), 9)
 
 
 func test_a_patch_picked_stays_picked_till_the_morning() -> void:

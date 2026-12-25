@@ -63,11 +63,11 @@ const GRILLE := CAGE
 ## the floor's find is the plain chest).
 const STRONGBOX := 458
 ## A shortcut's door by its look (depths.json `look`): [shut, open]; the
-## cellars' north stair opens on a stair up, and the ice cave's slide is a
-## chute plugged with a boulder of ice, then a run down into the dark.
+## cellars' north stair opens on a stair up, and so does the ice cave's
+## slide, plugged with a boulder of ice.
 const DOORS := {
 	"gate": [GATE_SHUT, DOORWAY], "cage": [CAGE, DOORWAY], "stair": [GRILLE, STAIRS],
-	"slide": [BOULDERS[2], STAIRS_DOWN],
+	"slide": [BOULDERS[2], STAIRS],
 }
 
 static var _sheet: PunySheet

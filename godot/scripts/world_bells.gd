@@ -65,6 +65,7 @@ var _lanterns: Array[Node2D] = []
 var _plate: PanelContainer
 var _away_at := -100.0
 var _dawning := false
+var _drawing: GrownArt
 var _said := {}
 ## Seconds until the next look for a hero in town with the run home next.
 var _watch_left := 0.0
@@ -363,6 +364,8 @@ func _physics_process(delta: float) -> void:
 		_watch(delta)
 		return
 	_tend_tent()
+	if beat() < Bells.HOLD:
+		_draw_dragon()
 	if beat() != Bells.HOLD or not is_instance_valid(dragon) or dragon.dying:
 		return
 	if Bells.holding(world.player_cell):
@@ -392,6 +395,16 @@ func _physics_process(delta: float) -> void:
 				_bowl(entry)
 	if hold_left <= 0.0:
 		dragon.stand_down()
+
+
+## Fafnyr drawn at his size while the town lights its lanterns (GrownArt), a
+## step every few ticks: he is whole well before he lands.
+func _draw_dragon() -> void:
+	if Engine.get_physics_frames() % 4 != 0:
+		return
+	if _drawing == null:
+		_drawing = GrownArt.of(Bells.fafnyr())
+	_drawing.tick()
 
 
 func _process(_delta: float) -> void:

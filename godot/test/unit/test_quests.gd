@@ -98,6 +98,7 @@ func test_turning_in_pays_and_closes_the_quest() -> void:
 
 func test_deliveries_count_the_pack_and_leave_it_on_turn_in() -> void:
 	state.pack.items.erase("cheese_wheel")  # the starting kit packs one
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}  # Bram asks after Sela's slimes
 	state.questing.resolve_quests("villager_bram")
 	assert_eq(state.questing.resolve_quests("villager_bram"), "The Cheese Run: Cheese wheels delivered, 0/1.")
 	state.pack.add_item("cheese_wheel", 2)
@@ -111,6 +112,7 @@ func test_deliveries_count_the_pack_and_leave_it_on_turn_in() -> void:
 ## The done plate's pay has Quests.pay's no-break space; the floats keep theirs.
 func test_a_quest_done_keeps_a_french_number_with_its_unit() -> void:
 	Text.apply("fr")
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
 	state.questing.resolve_quests("villager_bram")
 	var said: String = state.questing.resolve_quests("villager_bram")
 	Text.apply("en")

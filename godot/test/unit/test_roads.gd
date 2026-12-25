@@ -64,6 +64,22 @@ func test_the_deepwood_and_the_mirefen_greet_a_traveller_safely() -> void:
 	assert_lt(int(chest[0]["x"]), 12, "the mimic waits in the west, by Gulp")
 
 
+## A mage stood 35 seconds to refill between two fights: twelve now, whatever
+## the class or the level.
+func test_an_empty_hero_is_full_in_twelve_seconds_of_rest() -> void:
+	for role_id: String in Catalog._data()["roles"]:
+		for level: int in [1, 5, 20]:
+			var state: Node = autofree(GameStateScript.new())
+			state.new_game("Robin", role_id)
+			state.hero.stats["maxMp"] = int(state.hero.stats["maxMp"]) + int(Catalog.role(role_id)["growth"]["maxMp"]) * (level - 1)
+			state.hero.mp = 0
+			var ticks := 0
+			while state.hero.mp < int(state.hero.stats["maxMp"]) and ticks < 99:
+				state.upkeep.regen_resting()
+				ticks += 1
+			assert_between(ticks * Player.REST_TICK, 8.0, 12.0, "%s, level %d" % [role_id, level])
+
+
 func test_energy_comes_back_out_of_a_fight() -> void:
 	var state: Node = autofree(GameStateScript.new())
 	state.new_game("Robin", "mage")

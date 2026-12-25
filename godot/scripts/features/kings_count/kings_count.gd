@@ -78,6 +78,8 @@ func _init(of_view: MapView) -> void:
 	_pile_glint.position.y -= 8.0
 	_pile_glint.visible = false
 	_gold.add_child(_pile_glint)
+	# His sleep is drawn under the map's black, not as he slides off the stair.
+	GrownArt.asleep(Hunts.fighter(_boss()), "down")
 	if Hunts.settled(_boss(), GameState.progression.story_seen):
 		_sleep(false)
 
@@ -336,26 +338,15 @@ func _slide_off() -> void:
 	fade.tween_callback(queue_free)
 
 
-## All five on the pile and he asleep on it, drawn as enemy.gd draws him and
-## as every sleeper is (its slow breath, its "Z"), beside the stair (`bed`):
-## slid there, or found there.
+## All five on the pile and he asleep on it, beside the stair (`bed`): slid
+## there, or found there.
 func _sleep(slides: bool) -> void:
 	_over = true
 	for index in things.size():
 		(things[index]["node"] as Node2D).visible = false
 		_heap[index].visible = true
 	_pile_glint.visible = false
-	var fighter := Hunts.fighter(_boss())
-	var art := PunyArt.monster(fighter["id"])
-	var own: Array = Hunts.named(_boss())["tint"]
-	var sleeper := AnimatedSprite2D.new()
-	sleeper.sprite_frames = PunyArt.frames(art)
-	sleeper.self_modulate = (art.get("tint", Color.WHITE) as Color) * Color(own[0], own[1], own[2])
-	sleeper.scale = Vector2.ONE * Enemy.drawn_size(fighter)
-	sleeper.position = Vector2(0, PunyArt.lift(art) * sleeper.scale.y)
-	sleeper.speed_scale = Enemy.SLEEP_BREATH
-	sleeper.play(PunyArt.pick(sleeper.sprite_frames, "idle", "down"))
-	_gold.add_child(sleeper)
+	_gold.add_child(EnemyDrawing.sleeper(_boss(), "down"))
 	_gold.add_child(EnemyDrawing.sleep_cue(SNORE))
 	var bed := MapView.center(_cell(_numbers()["bed"]))
 	if slides:

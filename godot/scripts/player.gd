@@ -64,6 +64,11 @@ var facing := Vector2.DOWN
 ## Walking slower under a pack past what they can carry (PIX-679), as the
 ## walk last found it (Skills.load_pace).
 var overloaded := false
+## The walk's pace and its share left under the pack, and the tick they are
+## looked at again.
+var _pace := SPEED
+var _burden := 1.0
+var _pace_until := 0
 ## What they carry over their head in both hands (features/kings_count): no
 ## swing, no skill and no drink till it is down, and a walk at `carry_pace`.
 var carrying: Node2D
@@ -270,16 +275,21 @@ func _physics_process(delta: float) -> void:
 				_land(body, blow, hit_this_swing.size() == 1)
 		return
 	var input := _heading()
-	# Wren's riders taught the hero to travel light (PIX-157).
-	var pace := SPEED * (1.0 + GameState.holdings.walk_bonus())
-	pace *= 1.0 + float(HeroRules.passives(GameState.hero, GameState.pack)["moveSpeed"])
+	# What they know, wear and carry, looked at ten times a second: every
+	# passive and every thing in the pack is counted for it.
+	if Engine.get_physics_frames() >= _pace_until:
+		_pace_until = Engine.get_physics_frames() + 6
+		# Wren's riders taught the hero to travel light (PIX-157).
+		_pace = SPEED * (1.0 + GameState.holdings.walk_bonus()) * (1.0 + float(HeroRules.passives(GameState.hero, GameState.pack)["moveSpeed"]))
+		_burden = Skills.load_pace(GameState.hero, GameState.pack)
 	# A pack past what they can carry (PIX-679), told as it takes hold.
-	var burden := Skills.load_pace(GameState.hero, GameState.pack)
-	pace *= burden
+	var burden := _burden
+	var pace := _pace * burden
 	if drinking != "":
 		pace *= float(Bestiary.drink_rules()["pace"])
 	if carrying != null:
 		pace *= carry_pace
+	pace *= float(world.map.drag.get(Packs.cell_of(global_position), 1.0))
 	if (burden < 1.0) != overloaded:
 		overloaded = burden < 1.0
 		if overloaded:
@@ -1010,9 +1020,10 @@ func cast(index: int) -> void:
 			_refuse(Text.t("No foe in reach for %s.") % skill["name"], index)
 			return
 		face(targets[0].global_position - global_position)
-	# It went: the last refusal no longer holds.
+	# It went: the last refusal no longer holds, nor does the hint of its key.
 	world.messages.withdraw(refused)
 	refused = ""
+	world.hud.hint_learnt("skill:" + String(skill.get("key", "")))
 	# A strike has its foe; a mend counts at the embers only in their fight (PIX-506).
 	if skill["kind"] != "heal" or world.foes.in_fight():
 		world.stage.prologue_did("skill")

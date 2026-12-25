@@ -1,0 +1,73 @@
+extends GutTest
+## The hero of the book's Stats page (HeroDoll): whatever is worn has its
+## layers, chosen as the small hero of the world is dressed.
+
+
+func _names(worn: Dictionary) -> Array:
+	return HeroDoll.layers(worn).map(func(layer: Dictionary) -> String: return layer["name"])
+
+
+func test_every_layer_that_is_named_is_drawn() -> void:
+	for name: String in HeroDoll.doc()["at"]:
+		assert_true(ResourceLoader.exists(Book.DIR + HeroDoll.DIR + name + ".png"), name)
+
+
+## Every sheet a helmet or an armour is drawn with on the small hero, and
+## the plain clothes, has its big one.
+func test_every_head_and_body_the_small_hero_wears_has_its_big_one() -> void:
+	for kind: String in ["head", "body"]:
+		var sheets: Dictionary = PunyArt.HEADS if kind == "head" else PunyArt.BODIES
+		for item: String in sheets.keys() + [""]:
+			var sheet := String(sheets.get(item, PunyArt.PLAIN)).get_file().get_basename()
+			assert_has(_names({kind: item}), "%s/%s" % [kind, sheet], "%s in %s" % [item, sheet])
+
+
+## Every weapon and off hand of the catalogue is held, and the page's notes
+## know where to point at it.
+func test_every_weapon_and_shield_of_the_catalogue_is_held() -> void:
+	var held := 0
+	for id: String in Catalog._data()["items"]:
+		var item := Catalog.item(id)
+		if item["category"] == "weapons":
+			held += 1
+			var names := _names({"weapon": id})
+			assert_true(names.has("weapon/%s_metal" % item["sprite"]) or names.has("weapon/%s_rest" % item["sprite"]), "%s: a %s in hand" % [id, item["sprite"]])
+			assert_has(HeroDoll.doc()["leads"]["attack"], item["sprite"], id)
+		elif item.has("shape"):
+			held += 1
+			var names := _names({"offhand": id})
+			assert_true(names.any(func(name: String) -> bool: return name.begins_with("shield/%s" % item["shape"])), "%s: a %s on the arm" % [id, item["shape"]])
+			assert_has(HeroDoll.doc()["leads"]["armour"], item["shape"], id)
+	assert_gt(held, 40, "the whole catalogue looked through")
+
+
+func test_bare_hands_hold_nothing_and_gloves_take_their_colour() -> void:
+	var bare := _names({})
+	assert_has(bare, "hands/bare")
+	assert_has(bare, "feet/plain")
+	assert_false(bare.any(func(name: String) -> bool: return name.begins_with("weapon/")))
+	for layer in HeroDoll.layers({"hands": "blackiron_gauntlets"}):
+		if layer["name"] == "hands/glove":
+			assert_ne(layer["tint"], Color.WHITE, "dyed by the item")
+			return
+	fail_test("no glove drawn")
+
+
+## A breath leaves every piece where it was: nothing drifts off the page.
+func test_a_breath_ends_where_it_began() -> void:
+	var still: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = false
+	var doll := HeroDoll.new()
+	add_child_autofree(doll)
+	doll.wear({"weapon": "iron_sword"})
+	var places := doll.get_children().map(func(piece: Control) -> Vector2: return piece.position)
+	for way: Vector2 in [Vector2.DOWN, Vector2.UP]:
+		for pieces: Array[Control] in [doll._sinks, doll._head, doll._wind]:
+			doll._shift(pieces, way)
+	assert_eq(doll.get_children().map(func(piece: Control) -> Vector2: return piece.position), places)
+	doll.breathe()
+	var first := doll._breath
+	doll.wear({"weapon": "iron_sword"})
+	assert_false(first.is_valid(), "new gear, a new breath: none of it is left a pixel up")
+	assert_true(doll._breath.is_valid())
+	GameState.settings.reduce_motion = still

@@ -201,3 +201,21 @@ func test_a_foe_does_not_slide_back_and_forth() -> void:
 	assert_eq(BlackIce.way_of(map, Vector2i(9, 2), Vector2(-5, -2), Vector2i.RIGHT), Vector2i.UP)
 	assert_eq(BlackIce.way_of(map, Vector2i(9, 2), Vector2(-5, -2)), Vector2i.LEFT)
 	assert_eq(BlackIce.way_of(map, Vector2i(9, 2), Vector2(-5, 0), Vector2i.RIGHT), Vector2i.LEFT, "with nowhere else to lean")
+
+
+## Rimefang's hall in the second half of its fight (GlassHall): its bands
+## hold nobody away from a way out, and most of the ice between them is firm.
+func test_the_glass_hall_frosted_over_holds_nobody() -> void:
+	var map := _floor("icecave_glass")
+	var bands := GlassHall.bands_of(map)
+	assert_gt(bands.size(), 40)
+	assert_lt(bands.size() * 3, Tide.cells_of(map, "ice").size(), "plain floor to stand on")
+	GlassHall.turn(map, bands, true)
+	assert_eq(_glazed(map).size(), bands.size())
+	for way: Vector2i in map.portals.keys() + [Depths.top("icecave_glass"), Vector2i(Depths.shortcut_on("icecave_glass")["cell"]) + Vector2i.DOWN]:
+		var good := _lead_to(map, way)
+		for cell: Vector2i in map.grid:
+			if map.is_walkable(cell):
+				assert_true(good.has(cell), "held at %s, never to come to %s" % [cell, way])
+	GlassHall.turn(map, bands, false)
+	assert_eq(_glazed(map).size(), 0, "and as it was after")

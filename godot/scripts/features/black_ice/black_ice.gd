@@ -7,7 +7,8 @@ extends RefCounted
 ## push off another way. A roll is the one thing that turns a slide. A blow
 ## throws whoever stands on it, and one thrown into a wall pays for it. One
 ## rule for the hero and for every foe (the hero's and each foe's own `ice`),
-## its numbers in depths.json (the dungeon's `idea`).
+## its numbers in depths.json (the dungeon's `idea`). A foe has claws besides:
+## it sails past once, then minds its step back to the fight (Enemy._on_ice).
 ##
 ## A slide keeps to the middle of its row or column, so where it ends is a
 ## matter of cells alone (`rest_of`), which is what lets test_black_ice walk
@@ -52,7 +53,7 @@ static func on(map: MapData, at: Vector2) -> bool:
 func carries(map: MapData, at: Vector2, want: Vector2, delta: float, throws := false, rolls := false, pace := 0.0, wary := false) -> bool:
 	var cell := Packs.cell_of(at)
 	if map.tile_at(cell) != TILE_ID:
-		_rest()
+		rest()
 		return false
 	var numbers := Depths.idea(map.id)
 	var speed := maxf(float(numbers["speed"]), pace if rolls else 0.0)
@@ -60,7 +61,7 @@ func carries(map: MapData, at: Vector2, want: Vector2, delta: float, throws := f
 	if way != Vector2i.ZERO and _was.is_finite():
 		_held = _held + delta if (at - _was).dot(Vector2(way)) < speed * delta * 0.2 else 0.0
 		if _held > HELD_S:
-			_rest()
+			rest()
 	if way == Vector2i.ZERO or throws or rolls:
 		var next := way_of(map, cell, want, _last_way if wary and not throws else Vector2i.ZERO)
 		if next != Vector2i.ZERO and next != way:
@@ -85,7 +86,7 @@ func carries(map: MapData, at: Vector2, want: Vector2, delta: float, throws := f
 	if not map.is_walkable(cell + way):
 		if ahead < 0.5:
 			_hit = thrown and _ran >= int(numbers["slamCells"])
-			_rest()
+			rest()
 			return false
 		forward = minf(speed, ahead / delta)
 	velocity = along * forward + (off - along * ahead).limit_length(CENTRING * delta) / delta
@@ -104,7 +105,9 @@ static func slam(map: MapData, most: int) -> int:
 	return maxi(1, roundi(most * float(Depths.idea(map.id)["slam"])))
 
 
-func _rest() -> void:
+## Its slide over, where it stands: a wall or a body met, firm ground, or a
+## foe digging its claws in (Enemy._on_ice).
+func rest() -> void:
 	way = Vector2i.ZERO
 	thrown = false
 	_was = Vector2.INF

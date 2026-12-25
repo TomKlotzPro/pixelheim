@@ -11,6 +11,12 @@ extends Node2D
 ## standing nose to them it has none, and goes the other way. Its numbers are
 ## depths.json's (the dungeon's `idea`).
 ##
+## In its boss's hall (the Seam Warden's) the rail lies half buried, its cart
+## under the rocks, till the roof he brings down at half his health throws
+## them off it (his `act`). Sent from there it rolls back by itself, so it is
+## there to be sent again; met, it costs him his `cart`: the share `crush` of
+## his health, whatever he was at, and `open` seconds before he is up again.
+##
 ## A cart only ever comes to rest at an end of its rail and can be sent from
 ## there again, so where everything may stand is a matter of cells alone,
 ## which is what lets test_mine_carts walk every state of a floor to every
@@ -30,6 +36,15 @@ const RADIUS := 7.0
 const THROW_S := 0.22
 ## How often a second a cart about to go rattles from side to side.
 const RATTLE := 18.0
+## In a boss's hall: how long the roof coming down on a cart is told, and the
+## cart rolling back, and how many cells round it the roof falls.
+const TOLD_S := 1.4
+const FALLS := 1.5
+## How long that hall's cart rests at the far end before it rolls back.
+const RESTS_S := 0.8
+## The rocks on a cart (PunyDungeon.BOULDERS), each by its place on it: its ore
+## shows between them, so the hall promises it.
+const HEAP := {Vector2(-8, -9): 0, Vector2(7, -8): 3}
 ## The arrows on the rail before a cart: their half, their colours.
 const ARROW := [Vector2(-2, -4), Vector2(2, 0), Vector2(-2, 4)]
 
@@ -48,6 +63,12 @@ class Cart extends RefCounted:
 	var met: Array[int] = []
 	var body: StaticBody2D
 	var sprite: Node2D
+	## The rocks it lies under, null for one free to go.
+	var heap: Node2D
+	## Where a boss's hall has it roll back to, -1 for one that stays where it
+	## is sent, and the seconds before it does.
+	var home := -1
+	var rests := 0.0
 
 
 var view: MapView
@@ -59,6 +80,7 @@ var rocks := {}
 var runs := 0
 var bowled := [0, 0, 0]
 var _rocks_drawn: TileMapLayer
+var _rails: TileMapLayer
 var _arrows := Node2D.new()
 
 
@@ -67,6 +89,13 @@ var _arrows := Node2D.new()
 ## Whether `map` has a cart to send.
 static func on(map: MapData) -> bool:
 	return map.grid.values().has(CART)
+
+
+## Whether the carts of `map_id` lie under the rocks: its boss's hall, till he
+## is no more.
+static func under_rocks(map_id: String) -> bool:
+	var boss := String(Depths.floor_of(map_id).get("boss", ""))
+	return boss != "" and boss not in GameState.progression.hunted
 
 
 ## The rails on `map`, each its cells from one end to the other.
@@ -137,19 +166,14 @@ static func aside(map: MapData, cell: Vector2i) -> Vector2i:
 func _init(of_view: MapView) -> void:
 	view = of_view
 	name = "mine_carts"
-	var laid := MapView.tile_layer_of(DungeonArt.tileset())
-	add_child(laid)
+	_rails = MapView.tile_layer_of(DungeonArt.tileset())
+	add_child(_rails)
 	_rocks_drawn = MapView.tile_layer_of(PunyDungeon.sheet().tileset)
 	add_child(_rocks_drawn)
 	for rail: Array[Vector2i] in rails_of(view.data):
 		var cart := Cart.new()
 		cart.cells = rail
 		for i in rail.size():
-			var ways := 0
-			for other: int in [i - 1, i + 1]:
-				if other >= 0 and other < rail.size():
-					ways |= DungeonLook.way_bit(rail[other] - rail[i])
-			DungeonArt.place(laid, rail[i], DungeonArt.rail(ways))
 			match view.data.tile_at(rail[i]):
 				CART:
 					cart.at = i
@@ -161,12 +185,34 @@ func _init(of_view: MapView) -> void:
 		drawn.texture = DungeonArt.texture("cart")
 		drawn.centered = false
 		cart.sprite = MapLayer.stand_on(view, drawn, rail[cart.at], Vector2.UP)
+		if under_rocks(view.data.id):
+			cart.home = cart.at
+			cart.heap = Node2D.new()
+			for at: Vector2 in HEAP:
+				var rock := Sprite2D.new()
+				rock.texture = PunyDungeon.sheet().tile_texture(PunyDungeon.BOULDERS[HEAP[at]])
+				rock.centered = false
+				rock.position = at
+				cart.heap.add_child(rock)
+			cart.sprite.add_child(cart.heap)
+		_lay(cart)
 		carts.append(cart)
 	_arrows.draw.connect(_draw_arrows)
 	# A warning reads in the dark as by day.
 	Lights.unshade(_arrows)
 	add_child(_arrows)
 	_shut()
+
+
+## A cart's rail as it shows: its iron, or under a fallen roof the sleepers
+## alone, a stretch of iron here and there.
+func _lay(cart: Cart) -> void:
+	for i in cart.cells.size():
+		var ways := 0
+		for other: int in [i - 1, i + 1]:
+			if other >= 0 and other < cart.cells.size():
+				ways |= DungeonLook.way_bit(cart.cells[other] - cart.cells[i])
+		DungeonArt.place(_rails, cart.cells[i], DungeonArt.rail(ways, cart.heap != null and i % 4 > 0))
 
 
 func _numbers() -> Dictionary:
@@ -198,15 +244,51 @@ func _shut() -> void:
 ## The cart standing on `cell`, or null: none that is already on its way.
 func standing(cell: Vector2i) -> Cart:
 	for cart in carts:
-		if cart.way == 0 and cart.cells[cart.at] == cell:
+		if cart.way == 0 and cart.heap == null and cart.cells[cart.at] == cell:
 			return cart
 	return null
 
 
-## A cart sent on its way: it rumbles first.
-func send(cart: Cart) -> void:
+## Whether a cart lies on `cell` under the rocks.
+func buried(cell: Vector2i) -> bool:
+	return carts.any(func(cart: Cart) -> bool: return cart.heap != null and cart.cells[cart.at] == cell)
+
+
+## The roof brought down by `foe` (its act): told round each cart under the
+## rocks, as his blows are, and it strikes whoever still stands there.
+func roof_falls(world: World, foe: Enemy) -> void:
+	for cart in carts:
+		if cart.heap != null:
+			Telegraph.mark(world, Telegraph.circle(Packs.middle(cart.cells[cart.at]), FALLS * MapView.TILE), TOLD_S, _uncover.bind(cart, foe.get_instance_id()))
+
+
+func _uncover(shape: PackedVector2Array, cart: Cart, foe_id: int) -> void:
+	var world := get_tree().current_scene as World
+	if world == null or world.view != view:
+		return
+	var foe := instance_from_id(foe_id) as Enemy
+	if foe != null and not foe.dying:
+		for who in Fought.caught(world, Fought.inside(shape), [get_instance_id()]):
+			Fought.hurt(world, who, foe.fighter, float(foe.named["act"]["move"]["power"]), Packs.middle(cart.cells[cart.at]))
+	clear(cart)
+	Sound.play("ruin_falls")
+	world.camera_rig.shake(5.0, 0.4)
+	for cell in cart.cells:
+		world.fx.dust(Packs.middle(cell))
+
+
+## The rocks off `cart`: it stands on a clear rail, free to be sent.
+func clear(cart: Cart) -> void:
+	if cart.heap != null:
+		cart.heap.queue_free()
+		cart.heap = null
+		_lay(cart)
+
+
+## A cart sent on its way: it rumbles first, `rumble` seconds.
+func send(cart: Cart, rumble := float(_numbers()["rumble"])) -> void:
 	cart.way = way_of(cart.cells, cart.at, rocks)
-	cart.rumble = float(_numbers()["rumble"])
+	cart.rumble = rumble
 	cart.gone = 0.0
 	cart.met.clear()
 	runs += 1
@@ -221,9 +303,14 @@ func _physics_process(delta: float) -> void:
 	if world == null or world.view != view:
 		return
 	for cart in carts:
+		if cart.heap != null:
+			continue
 		if cart.way == 0:
+			cart.rests -= delta
 			if _struck(world.player, cart):
 				send(cart)
+			elif cart.home >= 0 and cart.at != cart.home and cart.rests <= 0.0:
+				send(cart, TOLD_S)
 		elif cart.rumble > 0.0:
 			cart.rumble -= delta
 			if cart.rumble <= 0.0:
@@ -288,15 +375,20 @@ func _standing_in(world: World, room: Rect2) -> Array[Node2D]:
 		out.append(friend)
 	for node: Node in get_tree().get_nodes_in_group("mobs"):
 		var foe := node as Enemy
-		if foe != null and not foe.dying and not foe.faded and foe.is_physics_processing() \
-			and room.intersects(Rect2(foe.global_position - Enemy.FEET / 2.0, Enemy.FEET)):
+		if foe == null or foe.dying or foe.faded or not foe.is_physics_processing():
+			continue
+		# One grown past its kind (a boss) is met by its body's width: a cart
+		# would pass right through one standing beside the rail.
+		var wide := Enemy.FEET if Enemy.growth(foe.fighter) == 1 else Vector2.ONE * Enemy.body_of(foe.fighter).x
+		if room.intersects(Rect2(foe.global_position - wide / 2.0, wide)):
 			out.append(foe)
 	return out
 
 
 ## One blow a run for whoever stands in the way, hero, companion or foe: the
 ## same share of their health and as long on the floor. A roll or a ward that
-## takes the blow keeps them on their feet.
+## takes the blow keeps them on their feet. A boss it costs what his act says
+## (`cart`), and it stops whatever he was at.
 func _meet(cart: Cart, who: Node2D, here: Vector2) -> void:
 	if who.get_instance_id() in cart.met:
 		return
@@ -315,7 +407,14 @@ func _meet(cart: Cart, who: Node2D, here: Vector2) -> void:
 	else:
 		var foe := who as Enemy
 		var had := int(foe.fighter["hp"])
-		foe.take_hit(ceili(int(foe.fighter["maxHp"]) * crush), here, dazed, false, "hit_blunt", true)
+		var costs: Dictionary = foe.named.get("act", {}).get("cart", {})
+		if costs.is_empty():
+			foe.take_hit(ceili(int(foe.fighter["maxHp"]) * crush), here, dazed, false, "hit_blunt", true)
+		else:
+			var brain := foe.brain as EliteBrain
+			brain.interrupt()
+			foe.take_hit(ceili(int(foe.fighter["maxHp"]) * float(costs["crush"])), here, null, false, "hit_blunt", true)
+			brain.stagger(float(costs["open"]))
 		took = had - int(foe.fighter["hp"])
 		bowled[1] += int(took > 0)
 	if took > 0 and not (who is Player and (who as Player).dead or who is Enemy and (who as Enemy).dying):
@@ -354,6 +453,7 @@ func _arrive(world: World, cart: Cart) -> void:
 	cart.at = end_of(cart.cells, cart.way)
 	cart.way = 0
 	cart.gone = 0.0
+	cart.rests = RESTS_S
 	_stand(cart)
 	_arrows.queue_redraw()
 	Sound.play("hit_blunt")
@@ -378,6 +478,23 @@ func _ground_changed(world: World) -> void:
 			(node as Enemy).ground_changed()
 
 
+## Seconds until a cart on its way reaches one standing at `spot`, INF when
+## none will: what the harness's hero reads off the arrows.
+func due(spot: Vector2) -> float:
+	var soonest := INF
+	var room := Rect2(spot + Player.BODY_AT - (Player.BODY + WIDE) / 2.0, Player.BODY + WIDE)
+	for cart in carts:
+		if cart.way == 0:
+			continue
+		var most := absi(end_of(cart.cells, cart.way) - cart.at) * MapView.TILE
+		var ahead := cart.gone
+		while ahead <= most and not room.has_point(place_of(cart.cells, cart.at, cart.way, ahead)):
+			ahead += 2.0
+		if ahead <= most:
+			soonest = minf(soonest, cart.rumble + (ahead - cart.gone) / float(_numbers()["speed"]))
+	return soonest
+
+
 ## The way a cart is about to come, and still has to: an arrow a cell on the
 ## rail before it, dark-rimmed, so it is told by its shape.
 func _draw_arrows() -> void:
@@ -394,10 +511,13 @@ func _draw_arrows() -> void:
 			i += cart.way
 
 
-## The report's carts=: where each stands on its rail (or that it is going),
-## the rocks left, the runs begun and whom they bowled over.
+## The report's carts=: where each stands on its rail (or that it is going, or
+## buried still), the rocks left, the runs begun and whom they bowled over.
 func describe() -> String:
 	var each := PackedStringArray()
 	for cart in carts:
+		if cart.heap != null:
+			each.append("buried")
+			continue
 		each.append("%d/%d" % [cart.at, cart.cells.size() - 1] if cart.way == 0 else ("rumbling" if cart.rumble > 0.0 else "going"))
 	return "%s rocks %d runs %d bowled %d %d %d" % ([" ".join(each), rocks.size(), runs] + bowled)
