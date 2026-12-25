@@ -828,6 +828,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/weather.gd` — Each region's air and the sky's weather (PIX-224).
 - `scripts/woods.gd` — The woods as they stand (PIX-309).
 - `scripts/world.gd` — World orchestration: loads the maps (assets/maps), builds their TileMapLayer, moves the hero through portals and doors, and runs the frame.
+- `scripts/world_art.gd` — What stands in the world, drawn by our own hand in one paintbox (tools/hand/kit.py)
 - `scripts/world_bells.gd` — The Night of Bells on the town map (PIX-253 step 9): Bells holds its rules, this plays them.
 - `scripts/world_camera.gd` — The world's camera (Solid Ground, PIX-260: moved out of world.gd as it was).
 - `scripts/world_delve.gd` — The dungeons' floors as the hero walks them (Solid Ground, PIX-260: moved out of world.gd as they were)
