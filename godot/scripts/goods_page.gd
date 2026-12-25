@@ -13,8 +13,8 @@ const STROKE_S := 0.16
 ## A thing crossing the page: to the hero, to the satchel.
 const FLY_S := 0.25
 const MOTH_S := 0.15
-## The desk between the quill and the letter, where the keys go.
-const KEYS_WIDE := 800.0
+## The middle of the card, across.
+const CARD_MIDDLE := 317.0
 ## Words on a stamp's dark foot, and on the tab that is open.
 const LIT := Color("fff6df")
 ## The icons the book draws itself: two of the game's are a smudge this big.
@@ -463,8 +463,10 @@ func show_card(says: Dictionary) -> void:
 		return
 	var m: Dictionary = marks["card"]
 	on.add_child(piece("shared/card"))
+	about.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if says.has("name") else HORIZONTAL_ALIGNMENT_CENTER
 	if not says.has("name"):
 		_read(String(says["words"]), int(m["words"]["lines"]))
+		reader.position.x = CARD_MIDDLE * Book.PX - reader.size.x / 2.0
 		return
 	var rarity := String(says.get("rarity", "common"))
 	if _large == "":
@@ -484,13 +486,15 @@ func show_card(says: Dictionary) -> void:
 	var two := Book.wide(name, smallest, true) > float(m["name"]["box"][2]) * Book.PX
 	word(on, m["name_long" if two else "name"], name, tone(rarity), true)
 	var down := Vector2(0, m["long"] if two else 0)
-	# A stack's foot takes a line more: under a name on two lines the words
-	# take the line's own place.
-	var tight: bool = two and says.has("lines")
-	if tight:
-		down = Vector2(0, float(m["line"]["box"][1]) + float(m["long"]) - float(m["words"]["box"][1]))
+	# With nothing to say there the words take the line's place, as they do
+	# under a name on two lines over a stack's foot, which takes a line more.
+	var line := String(says.get("line", ""))
+	var lines := int(says.get("lines", int(m["words"]["lines"]) - (1 if two else 0)))
+	if line == "" or (two and says.has("lines")):
+		down.y += float(m["line"]["box"][1]) - float(m["words"]["box"][1])
+		lines += 1 if line == "" else 0
 	else:
-		word(on, m["line"], String(says.get("line", "")), UiStyle.FADED, false, down)
+		word(on, m["line"], line, UiStyle.FADED, false, down)
 	var verb := String(says.get("verb", ""))
 	var ends := float(m["button"]["box"][0]) + float(m["button"]["box"][2])
 	if verb != "":
@@ -503,7 +507,7 @@ func show_card(says: Dictionary) -> void:
 	var words := String(says.get("words", ""))
 	if not left.is_empty():
 		words = ("%s. %s" % [", ".join(left), words]).strip_edges()
-	_read(words, int(says.get("lines", int(m["words"]["lines"]) - (1 if two else 0))), down)
+	_read(words, lines, down)
 
 
 ## A key's cap with its corner on the art pixel `at`.
@@ -533,7 +537,7 @@ func _numbers(on: Control, numbers: Array, ends: float) -> PackedStringArray:
 			room += float(m["then"]) + Book.wide(then, px, true) / Book.PX
 		room = maxf(room, x + Book.wide(String(one["label"]), int(m["label"]["size"])) / Book.PX)
 		if room > ends:
-			out.append("%s %s" % [one["label"], now if then == "" else now + " \u2192 " + then])
+			out.append("%s %s" % [one["label"], now if then == "" else now + " \u203a " + then])
 			continue
 		word(on, m["label"], String(one["label"]), UiStyle.FADED, false, Vector2(x - from, 0))
 		var far := span(word(on, m["number"], now, UiStyle.INK, true, Vector2(x - from, 0))).y
@@ -584,6 +588,9 @@ func _read(words: String, lines: int, down := Vector2.ZERO) -> void:
 	reader.custom_minimum_size.x = room.size.x
 	reader.size.x = room.size.x
 	Layout.read(reader, words, lines, lines)
+	# Lines set closer than the type asks: the last one's tails hang lower.
+	reader.custom_minimum_size.y += maxi(0, roundi(_height(px, false)) - int(mark["pitch"]))
+	reader.size.y = reader.custom_minimum_size.y
 	_paged()
 
 
@@ -596,26 +603,6 @@ func _paged() -> void:
 
 func _set_footer() -> void:
 	pass
-
-
-## The keys between the quill and the letter that lie on the desk, closer
-## together when they run long, and over the quill before the letter.
-func say_keys(line: String) -> void:
-	var was := footer
-	super(line)
-	if footer == was:
-		return
-	var from := float(marks["keys"][0]) * Book.PX
-	footer.custom_minimum_size.x = 0
-	footer.alignment = BoxContainer.ALIGNMENT_BEGIN
-	if footer.get_combined_minimum_size().x > KEYS_WIDE:
-		footer.add_theme_constant_override("separation", 3)
-		for gap in footer.get_children():
-			if gap.get_class() == "Control":
-				(gap as Control).custom_minimum_size.x = 6
-	var wide := footer.get_combined_minimum_size().x
-	footer.position.x = from + minf(0.0, KEYS_WIDE - wide)
-	footer.reset_size()
 
 
 # ---- the choice ------------------------------------------------------------------------

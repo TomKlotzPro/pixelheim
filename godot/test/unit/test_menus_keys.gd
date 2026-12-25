@@ -495,9 +495,9 @@ func test_the_packs_craft_tab_offers_what_a_recipe_takes() -> void:
 	assert_has(_says(pack.sheet("order")), "R", "and the sort's over the list")
 
 
-## The page keys come before the pack's others, and the line still keeps
-## between the quill and the letter on the desk, in either language.
-func test_the_packs_keys_keep_clear_of_the_letter() -> void:
+## The page keys come before the pack's others, and the line still keeps on
+## the desk, in either language.
+func test_the_packs_keys_keep_on_the_desk() -> void:
 	GameState.settings.large_text = true
 	GameState.pack.items["potion_hp"] = 3
 	for language: String in ["en", "fr"]:
@@ -512,7 +512,7 @@ func test_the_packs_keys_keep_clear_of_the_letter() -> void:
 		assert_has(paged, "drop all", "every key of the row still")
 		var room := pack.footer.get_global_rect()
 		assert_gte(room.position.x, 16.0, language)
-		assert_lte(room.end.x, float(pack.marks["keys"][0]) * Book.PX + GoodsPage.KEYS_WIDE + 1.0, "%s: clear of the letter" % language)
+		assert_lte(room.end.x, Touch.DESIGN.x - 16.0, "%s: on the desk" % language)
 		assert_eq(Layout.footer_for(pack.reader, "A  one      B  two"), Layout.paged_footer("A  one      B  two"), "a screen with no shorter line keeps its own")
 		pack.close()
 

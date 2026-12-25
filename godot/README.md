@@ -639,6 +639,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/gait.gd` — How the cast walks (PIX-243): the hero, the villagers, the monsters and the wagon all step through their sheet's walk (PunyArt.WALKS) by the ground they cover, not by the clock, so their feet keep pace with the ground at any speed
 - `scripts/game_clock.gd` — The game's own clock (PIX-276): the time the world has lived, counted in its physics ticks, sixty a second.
 - `scripts/gate_art.gd` — What a shut gate looks like (PIX-254, Gates): the road still there and the land past it in sight, something drawn across it that blocks like any prop.
+- `scripts/goods_page.gd` — What the pack and a counter are both made of, as tools/pack_art.py draws them
 - `scripts/ground_detail.gd` — The small things in the grass (PIX-305): tufts, clover, flowers, pebbles, twigs, and the mire's reeds and sedge, which Scatter.detail picks a cell at a time.
 - `scripts/grown_art.gd` — The foes drawn bigger than their kind (Enemy.growth: the fourteen named ones, Fafnyr on the Night of Bells), drawn anew at that size on the world's own pixels.
 - `scripts/grown_looks.gd` — How each grown foe is drawn (GrownArt): its own stuff in place of its kind's colours, and what the story puts on it.
@@ -662,7 +663,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/hurt_edge.gd` — The faint red at the screen's edges when the hero is hurt (PIX-447)
 - `scripts/ink.gd` — Where the pixels are (PIX-268): the ink a word draws in a pixel font and the head a figure's frame draws, measured on the pixels themselves, so a mark over a head is centred on the one by the other.
 - `scripts/interactables.gd` — Treasure chests, door signs and waypoints (assets/maps/interactables.json, edited by hand).
-- `scripts/inventory_screen.gd` — The pack and the paperdoll (Inventory.tsx)
+- `scripts/inventory_screen.gd` — The pack, a page of the courier's book (GoodsPage)
 - `scripts/item_icons.gd` — Every item's icon, the ailment marks and the stats', all Shade's (PIX-138), as mapped in assets/puny/icons.json
 - `scripts/journal_screen.gd` — The journal (Journal.tsx; PIX-171, redone for PIX-239 after Tom's playtest: « le journal c'est pas clair »).
 - `scripts/juice.gd` — How a fight feels (PIX-226): a pure-white flash when a blow lands, a death that dissolves pixel by pixel into embers, a squash and stretch on the hero, and a slash's arc trailing every swing in the weapon's colour.
@@ -734,7 +735,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/screen.gd` — What every screen shares (PIX-136): the menus, pages and conversations that open over the world.
 - `scripts/seam.gd` — The lines between the Reach's maps (One Reach, PIX-269, steps 5 and 6).
 - `scripts/shader_warm.gd` — Every shader compiled before it is first seen
-- `scripts/shop_screen.gd` — A keeper's counter (talk to anyone in a shop): Buy, Sell, the Forge at the smithy, and Craft at the forge and the cauldron.
+- `scripts/shop_screen.gd` — A keeper's counter, a page of the courier's book (GoodsPage), for anyone who sells
 - `scripts/shop_sign.gd` — The town's shop signs (PIX-134, PIX-553): a wooden board for each trade, painted with its icon, hanging from an iron bracket at the eave over the door.
 - `scripts/skill_fx.gd` — Each skill's own look and the weapons' (PIX-396), from Shade's Puny Skills strips as icons.json's skill_fx maps them
 - `scripts/skills_screen.gd` — The hero's skills, a page of the courier's book

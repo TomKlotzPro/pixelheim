@@ -25,7 +25,7 @@ const PAIRED := ["Buy", "Sell"]
 const TAB_LOOKS := {
 	"Buy": ["food", "gold_pile"], "Sell": ["misc", ""], "Forge": ["weapons", "war_hammer"],
 	"Salvage": ["craft", "old_steel"], "Reforge": ["apparel", "iron_armor"], "Quench": ["potions", "potion_mp"],
-	"Craft": ["all", "keepsake_hammer"], "Home": ["craft", "home_bed"],
+	"Craft": ["all", "keepsake_hammer"], "Home": ["craft", "home_hearth"],
 }
 ## What hangs beside each keeper, and their awning; the others' by what they sell.
 const FRONTS := {
@@ -40,6 +40,10 @@ const PILED := ["bread", "cheese_wheel", "dried_meat"]
 const TRIES := 134.0
 const TRIES_LARGE := 146.0
 const HERO_FEET := 8.0
+## Where a bought thing flies: the satchel over the list, or with more tabs
+## than leave it room, the Sell tab's.
+const SATCHEL := Vector2(339, 10)
+const SELL_TAB := Vector2(251, 6)
 const CAT_S := 0.45
 const BREW_S := 0.18
 
@@ -974,10 +978,10 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 	var mark: Dictionary = m["name" if note != "" else "name_free"]
 	if note != "":
 		var starts := span(word(row, m["tag"], note, UiStyle.FADED)).x
-		# On one line a long note takes of the name's room (Salvage's yields).
+		# On one line the name goes as far as the note lets it.
 		if float(m["tag"]["box"][1]) - float(mark["box"][1]) < 4.0:
 			mark = mark.duplicate(true)
-			mark["box"][2] = minf(mark["box"][2], starts - float(mark["box"][0]) - 2.0)
+			mark["box"][2] = starts - float(mark["box"][0]) - (17.0 if int(one.get("count", 1)) > 1 else 2.0)
 	var name := word(row, mark, String(one["label"]), tone(String(one.get("piece", {}).get("rarity", "")), UiStyle.LAMP if chosen else UiStyle.INK) if able else UiStyle.LAMP if chosen else UiStyle.FADED, chosen or one.has("lot"), down)
 	if int(one.get("count", 1)) > 1:
 		word(row, m["many"], "\u00d7%d" % one["count"], UiStyle.FADED, true, down + Vector2(span(name).y + 2.0 - float(m["many"]["box"][0]), 0))
@@ -1015,12 +1019,12 @@ func _card(row: Dictionary) -> Dictionary:
 			line = _and(line, Text.t("Worn: %s") % InventoryState.gear_name(worn) if not worn.is_empty() else Text.t("Worn: nothing there"))
 			numbers.append_array(changes(piece, worn, true))
 		elif int(row.get("count", 1)) > 1 and tabs[tab] == "Sell":
-			line = "%s %s" % [Text.t("Pays each"), out["worth"]]
+			line = "%s %s   %s" % [Text.t("Pays each"), out["worth"], Text.t("Weight %d") % int(item["weight"])]
 			words.append(InventoryScreen.stat_line(item, 0))
 		else:
 			line = _and(line, InventoryScreen.stat_line(item, 0))
 		words.append(String(row.get("junk", "")))
-		words.append(String(row.get("detail", row.get("words", ""))))
+		words.append(String(row.get("detail", row.get("words", item.get("description", "")))))
 		if row.has("lot"):
 			words.append(_lot_line(row["lot"]) + ".")
 	else:
@@ -1181,9 +1185,31 @@ static func _lot_line(lot: Dictionary) -> String:
 	return ", ".join(parts)
 
 
+## The deal, and the thing on its way over the fold: into the pack, or onto
+## the shelves, where this visit's sales wait first.
 func _act() -> void:
 	if rows.is_empty():
 		return
+	var gold := GameState.pack.gold
+	var picture := icon_of(String(rows[selected].get("icon", "")))
+	var buying := tabs[tab] == "Buy"
+	var m: Dictionary = marks["shelves"]
+	var place := selected % int(m["goods"])
+	var columns: Array = m["columns"]
+	var good := Vector2(columns[place % columns.size()], m["boards"][place / columns.size()]) if buying else Vector2(columns[0], m["boards"][0])
+	var list: Dictionary = marks["list"]
+	var row_at := Vector2(list["at"][0], float(list["at"][1]) + maxi(0, selected - first) * float(list["step"]))
+	_deal()
+	if not _paired() or GameState.pack.gold == gold or picture == null:
+		return
+	good -= Vector2(24, 16)
+	if buying:
+		fly(picture, good, SATCHEL if tabs.size() <= int(marks["yours"]["most_tabs"]) else SELL_TAB)
+	else:
+		fly(picture, row_at, good)
+
+
+func _deal() -> void:
 	var row := rows[selected]
 	# The question answered: as many as asked, or all the junk (PIX-336).
 	if amount > 0:
