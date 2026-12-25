@@ -61,7 +61,7 @@ static func armour_set(set_id: String) -> Dictionary:
 
 ## One line saying what a set gives and how much of it is worn, each tier
 ## with all it adds up to by then (PIX-183: the tiers stack): "Saltmere
-## Oilskin (3/5): 3 pieces +2 DEX; 5 pieces +5 DEX, +3 armor".
+## Oilskin (3/5): 3 pieces +2 DEX; 5 pieces +5 DEX, +3 armour".
 static func set_line(set_id: String, worn: int) -> String:
 	var entry := armour_set(set_id)
 	var parts: Array[String] = []
@@ -78,6 +78,6 @@ static func set_line(set_id: String, worn: int) -> String:
 		for stat: String in grants:
 			gives.append("+%d %s" % [int(grants[stat]), Text.t(stat.substr(0, 3).to_upper())])
 		if armor > 0:
-			gives.append(Text.t("+%d armor") % armor)
+			gives.append(Text.t("+%d armour") % armor)
 		parts.append(Text.t("%s pieces %s") % [at, ", ".join(gives)])
 	return Text.t("%s (%d/%d): %s") % [entry.get("name", set_id), worn, entry.get("pieces", []).size(), Text.listed(parts)]

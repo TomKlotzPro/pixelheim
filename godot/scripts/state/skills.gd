@@ -377,7 +377,7 @@ static func readout(stat: String, hero: HeroState, pack: InventoryState) -> Stri
 			# Under armour's name, as the doll shows it (PIX-629: « DEF 11 »
 			# beside the stat's own « DEF 5 » read as one number).
 			var defense := HeroRules.total_defense(hero, pack)
-			parts.append(Text.t("Armor %d") % defense)
+			parts.append(Text.t("Armour %d") % defense)
 			parts.append(Text.t("turns aside %d%% of a level-%d hit") % [roundi(Bestiary.turned_aside(Bestiary.matched_attack(hero.level), defense) * 100), hero.level])
 		"endurance":
 			parts.append(Text.t("HP %d") % hero.stats["maxHp"])

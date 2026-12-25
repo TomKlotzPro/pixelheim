@@ -188,9 +188,11 @@ static func signposts(post: PostState) -> Array[String]:
 
 
 ## A signpost's name: its fork's, with whom it's named after ("Bram's
-## Corner", « Le Coin de Bram »).
+## Corner", « Le Coin de Bram », « Le Coin d'Odo »).
 static func fork_name(fork_id: String, post: PostState) -> String:
-	return String(fork(fork_id)["name"]) % Post.name_of(String(post.signs.get(fork_id, "")))
+	var who := Post.name_of(String(post.signs.get(fork_id, "")))
+	var said := String(fork(fork_id)["name"]) % who
+	return said.replace("de " + who, "d'" + who) if who.left(1) in ["A", "E", "I", "O", "U"] else said
 
 
 ## Where a signpost points: the places of the routes through its fork
