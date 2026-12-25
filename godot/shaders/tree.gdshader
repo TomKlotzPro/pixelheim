@@ -19,6 +19,9 @@ shader_type canvas_item;
 
 // A picture this many rows high or more is a tree: the lowest TRUNK of it
 // stands still. Its top moves a pixel for every REACH rows, at a lean of 1.
+// Many pieces drawn by one node, flat on the ground (Woods.strewn): each
+// leans by where its own picture lies.
+uniform bool strewn = false;
 const float TREE = 30.0;
 const float TRUNK = 0.33;
 const float REACH = 34.0;
@@ -42,8 +45,13 @@ void fragment() {
 	vec2 corner = round(REGION_RECT.xy / TEXTURE_PIXEL_SIZE);
 	vec2 size = round(REGION_RECT.zw / TEXTURE_PIXEL_SIZE);
 	vec2 at = floor(UV / TEXTURE_PIXEL_SIZE) - corner;
+	float leans = lean;
+	if (strewn) {
+		vec2 lies = round(canvas_pos - at - 0.5);
+		leans = wind_lean(lies, lies.x * 0.37 + lies.y * 0.11);
+	}
 	float moves = size.y * (size.y < TREE ? 1.0 : 1.0 - TRUNK);
-	at.x -= floor(lean * clamp(1.0 - at.y / moves, 0.0, 1.0) * max(size.y / REACH, 0.7) + 0.5);
+	at.x -= floor(leans * clamp(1.0 - at.y / moves, 0.0, 1.0) * max(size.y / REACH, 0.7) + 0.5);
 	vec2 last = size - 1.0;
 	COLOR = at.x < 0.0 || at.x > last.x ? vec4(0.0) : tint * texelFetch(TEXTURE, ivec2(corner + at), 0);
 	COLOR.a *= see_through(canvas_pos, foot);

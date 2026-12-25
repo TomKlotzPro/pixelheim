@@ -57,6 +57,8 @@ var _objects_layer: TileMapLayer
 ## The open ground's patches and small things (PIX-305).
 var patch_layer: TileMapLayer
 var detail_layer: TileMapLayer
+## What grows of those, in the wind (GroundDetail.growing).
+var growing_layer: TileMapLayer
 ## The Ash's cinders, lit by nothing but themselves (PIX-308).
 var ember_layer: TileMapLayer
 ## The dead trees on the burnt rock (Woods.BURNT), cell -> which; and the

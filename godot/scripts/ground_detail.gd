@@ -1,70 +1,36 @@
 class_name GroundDetail
 ## areas: town travel field
-## The small things in the grass (PIX-305): tufts, clover, flowers, pebbles,
-## twigs, and the mire's reeds and sedge, which Scatter.detail picks a cell
-## at a time. Drawn here a pixel per letter in Shade's own Puny World and
-## Medieval Age colours, in his manner (blades lit at the tip, shade at the
-## foot, light from the top left); laid flat on the ground on a tile layer (MapView), toned with
-## the region like the rest of the field's decor, and never in the way.
+## The small things in the grass (PIX-305), which Scatter.detail picks a cell
+## at a time: what grows (tufts, clover, flowers, reeds, saplings: GROWS, in
+## our own hand's pictures, WorldArt's "nature", in the wind), and what lies
+## (pebbles, twigs, the Ash's char and cinders: DRAWINGS, a pixel a letter,
+## toned with the region). Flat on the ground on two tile layers (MapView),
+## and never in the way.
+
+## What grows, each kind the pictures it comes in, by turns.
+const GROWS := {
+	"tuft": ["tuft_4", "tuft_5", "tuft_6", "grass_tall_3"],
+	"tuft_small": ["tuft_1", "tuft_2", "tuft_3"],
+	"clover": ["clover"],
+	"flowers_white": ["flower_white_1", "flower_white_2"],
+	"flowers_yellow": ["flower_yellow_1", "flower_yellow_2"],
+	"flowers_red": ["flower_red_1", "flower_red_2"],
+	"flowers_blue": ["flower_blue_1", "flower_blue_2"],
+	"reeds": ["reed_1", "reed_2", "reed_4", "reed_3"],
+	"sedge": ["grass_tall_1", "grass_tall_2", "grass_tall_3"],
+	"sapling": ["sapling_1", "sapling_2"],
+}
+## A tile of what grows, in pixels, wider and taller than its cell (which
+## lies in it from CELL_IN on); and where a picture's foot stands from its
+## variant's spot.
+const SPREAD := Vector2i(32, 56)
+const CELL_IN := Vector2i(8, 20)
+const STANDS := Vector2i(3, 8)
 
 ## Each kind's drawing, a pixel a letter ("." clear). A tile holds one, at
 ## one of VARIANTS' spots, mirrored for the odd ones, so no two neighbours
 ## look stamped.
 const DRAWINGS := {
-	"tuft": [
-		"..L..L..",
-		"L.BL.BL.",
-		"LBLMLBLL",
-		"DMLDMLDM",
-		".DMDDMD.",
-	],
-	"tuft_small": [
-		".L.L.",
-		"LBLBL",
-		"DMLMD",
-		".DDD.",
-	],
-	"clover": [
-		".GG.GG.",
-		"GMLGMLG",
-		".GGgGG.",
-		"..GMLG.",
-		"...Gg..",
-	],
-	"flowers_white": [
-		".w.....",
-		"wyw..w.",
-		".w..wyw",
-		".D...w.",
-		".D.w.D.",
-		"..wyw..",
-		"...D...",
-	],
-	"flowers_yellow": [
-		"..y....",
-		".yoy.y.",
-		"..y.yoy",
-		"..D..y.",
-		".y...D.",
-		"yoy..D.",
-		".y.....",
-	],
-	"flowers_red": [
-		".r...r.",
-		"rRr.rRr",
-		".r...r.",
-		".D.r.D.",
-		"..rRr..",
-		"...r...",
-		"...D...",
-	],
-	"flowers_blue": [
-		"..v..",
-		".vVv.",
-		"..v.v",
-		"..DvV",
-		"...Dv",
-	],
 	"pebbles": [
 		"..ss...",
 		".sSSz..",
@@ -78,32 +44,6 @@ const DRAWINGS := {
 		"..tTtT.",
 		"....Tt.",
 		".....T.",
-	],
-	"reeds": [
-		".c...c.",
-		".c.c.c.",
-		".L.c.D.",
-		".D.D.L.",
-		"LD.DLD.",
-		"DGLGDG.",
-	],
-	"sedge": [
-		"L.....L",
-		".L.L.L.",
-		".DLDLD.",
-		"..DGD..",
-	],
-	# A sapling where the ash healed round a lamp (PIX-323): a young crown lit
-	# from the top left on a thin stem, grass at its foot.
-	"sapling": [
-		"..BL...",
-		".LBLM..",
-		"LMLGLM.",
-		".GMGMg.",
-		"..gTg..",
-		"...T...",
-		"..DTL..",
-		".D.D.D.",
 	],
 	# The Ash's (PIX-308): grass burnt to black stubble, its tips gone to
 	# ash; charcoal; pale stones of ash; and cinders, a dark crust round a
@@ -167,13 +107,14 @@ const BANK_DOWN: Array[int] = [6, 8, 0, 4]
 const TILE := 16
 
 static var _tileset: TileSet
+static var _growing: TileSet
 static var _kinds: Array = []
 
 
 ## The kinds in the sheet's order.
 static func kinds() -> Array:
 	if _kinds.is_empty():
-		_kinds = DRAWINGS.keys()
+		_kinds = DRAWINGS.keys() + GROWS.keys()
 		_kinds.sort()
 	return _kinds
 
@@ -222,7 +163,7 @@ static func tileset() -> TileSet:
 		var image := Image.create(TILE * spots(), TILE * kinds().size(), false, Image.FORMAT_RGBA8)
 		image.fill(Color(0, 0, 0, 0))
 		for row in kinds().size():
-			var drawing: Array = DRAWINGS[kinds()[row]]
+			var drawing: Array = DRAWINGS.get(kinds()[row], [""])
 			for variant in spots():
 				# A bank's spots are the reeds': a wider drawing keeps in its tile.
 				var at := spot(variant).min(Vector2i(TILE - (drawing[0] as String).length(), TILE - drawing.size()))
@@ -237,6 +178,37 @@ static func tileset() -> TileSet:
 			for variant in spots():
 				source.create_tile(Vector2i(variant, row))
 	return _tileset
+
+
+## What grows, at every spot, its foot there: a sheet of its own for a layer
+## of its own (Woods.material), drawn once.
+static func growing() -> TileSet:
+	if _growing == null:
+		var image := Image.create(SPREAD.x * spots(), SPREAD.y * kinds().size(), false, Image.FORMAT_RGBA8)
+		var family := WorldArt.texture(Woods.FAMILY, Woods.GIANT).atlas.get_image()
+		family.convert(Image.FORMAT_RGBA8)
+		_growing = TileSet.new()
+		_growing.tile_size = Vector2i(TILE, TILE)
+		var source := TileSetAtlasSource.new()
+		source.texture_region_size = SPREAD
+		for kind: String in GROWS:
+			var row := kinds().find(kind)
+			for variant in spots():
+				var comes: Array = GROWS[kind]
+				var piece: String = comes[(variant + variant / 4) % comes.size()]
+				var from := Rect2i(WorldArt.texture(Woods.FAMILY, piece).region)
+				image.blit_rect(family, from, Vector2i(variant, row) * SPREAD + CELL_IN + spot(variant) + STANDS - Vector2i(WorldArt.foot(Woods.FAMILY, piece)))
+		source.texture = ImageTexture.create_from_image(image)
+		_growing.add_source(source, 0)
+		for kind: String in GROWS:
+			for variant in spots():
+				source.create_tile(coords(kind, variant))
+	return _growing
+
+
+## Whether a detail's tile grows (GROWS), on `growing`'s layer.
+static func grows(tile: Vector2i) -> bool:
+	return GROWS.has(kinds()[tile.y])
 
 
 static func _draw(image: Image, drawing: Array, at: Vector2i, mirrored: bool) -> void:

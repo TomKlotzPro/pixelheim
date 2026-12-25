@@ -231,6 +231,9 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.detail_layer.material = growing
 	view.detail_layer.light_mask |= Lights.FLOOR
 	root.add_child(view.detail_layer)
+	view.growing_layer = MapView.tile_layer_of(GroundDetail.growing())
+	view.growing_layer.material = Woods.strewn()
+	view.growing_layer.light_mask |= Lights.FLOOR
 	# The Ash's cinders on a layer of their own, glowing (PIX-308).
 	view.ember_layer = MapView.tile_layer_of(GroundDetail.tileset())
 	var glowing := ShaderMaterial.new()
@@ -240,6 +243,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# The ground darker under the forest (PIX-309).
 	if view.kept.shade_map != null:
 		root.add_child(_canopy_shade(view))
+	root.add_child(view.growing_layer)
 	# Shade's cliffs standing in the water, the sand and the roads
 	# (PunyTerrain.rimmed), toned as the ground is, but still: the water
 	# under them swells.
@@ -369,9 +373,10 @@ static func _detail_rows(view: MapView, i: int) -> void:
 				PunyTown.place(view.patch_layer, cell, view.kept.patches[cell])
 			if view.kept.details.has(cell) and not view.bare.has(cell) and not view.worked.has(cell):
 				var tile: Vector2i = view.kept.details[cell]
-				GroundDetail.place(view.ember_layer if GroundDetail.glows(tile) else view.detail_layer, cell, tile)
+				GroundDetail.place(view.ember_layer if GroundDetail.glows(tile) else (view.growing_layer if GroundDetail.grows(tile) else view.detail_layer), cell, tile)
 	if view.sliced:
 		view.detail_layer.update_internals()
+		view.growing_layer.update_internals()
 		view.ember_layer.update_internals()
 		if view.patch_layer != null:
 			view.patch_layer.update_internals()

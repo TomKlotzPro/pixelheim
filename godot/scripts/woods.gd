@@ -113,6 +113,7 @@ const SHAFT_ENERGY := 0.38
 const SHAFT_REACH := 60.0
 
 static var _material: ShaderMaterial
+static var _strewn: ShaderMaterial
 
 
 ## What every piece of the family is drawn with: the wind, the hero seen
@@ -122,6 +123,15 @@ static func material() -> ShaderMaterial:
 		_material = ShaderMaterial.new()
 		_material.shader = preload("res://shaders/tree.gdshader")
 	return _material
+
+
+## The same for many pieces drawn by one node (a tile layer, a bed of
+## flowers), each still on its own beat.
+static func strewn() -> ShaderMaterial:
+	if _strewn == null:
+		_strewn = material().duplicate()
+		_strewn.set_shader_parameter("strewn", true)
+	return _strewn
 
 
 ## The woods of `region`'s forests, and of a ridge's rock, `snowy` or not.
