@@ -22,8 +22,10 @@ const SLOPE := 0.15
 const EBB_S := 1.2
 
 var numbers: Dictionary
-## The rim's floor: each cell's red, how readily the sea takes it.
+## The rim's floor: each cell's red, how readily the sea takes it; and the
+## picture of it (dungeon.gdshader's `tideway`).
 var rim := {}
+var _mask: ImageTexture
 var clock := 0.0
 var phase := ""
 var level := 0.0
@@ -38,6 +40,14 @@ func _init(of_view: MapView) -> void:
 	super(of_view)
 	name = "flood"
 	numbers = Depths.floor_of(view.data.id)["flood"]
+	# The walls take it in the picture alone: up to their foot, no dry strip.
+	var image := Image.create(view.data.size.x, view.data.size.y, false, Image.FORMAT_RGB8)
+	for cell: Vector2i in view.data.grid:
+		var red := red_of(cell)
+		image.set_pixelv(cell, Color(red, 0, 0))
+		if red > 0.0 and view.data.is_walkable(cell):
+			rim[cell] = red
+	_mask = ImageTexture.create_from_image(image)
 
 
 ## A cell's red: none on the island, nor further from its middle than the
@@ -57,14 +67,7 @@ func _begin() -> void:
 		_ebb.kill()
 	else:
 		_pools = view.data.shallows.duplicate()
-	# The walls take it in the picture alone: up to their foot, no dry strip.
-	var image := Image.create(view.data.size.x, view.data.size.y, false, Image.FORMAT_RGB8)
-	for cell: Vector2i in view.data.grid:
-		var red := red_of(cell)
-		image.set_pixelv(cell, Color(red, 0, 0))
-		if red > 0.0 and view.data.is_walkable(cell):
-			rim[cell] = red
-	view.stone.set_shader_parameter("tideway", ImageTexture.create_from_image(image))
+	view.stone.set_shader_parameter("tideway", _mask)
 	clock = float(numbers["low"]) - float(numbers["tell"])
 	phase = "told"
 	Sound.play("mark")
