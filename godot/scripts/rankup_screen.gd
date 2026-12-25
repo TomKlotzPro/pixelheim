@@ -632,15 +632,17 @@ func _offer() -> void:
 	_name_keys()
 
 
+## The keys that act now, on the lit desk: BookPage's `say_keys` lays the bare
+## planks of its own.
 func _name_keys() -> void:
 	match choices.size():
 		0:
-			say_keys("{key:interact}  onward")
+			footer = UiStyle.refooted(self, footer, "{key:interact}  onward")
 		1:
 			# The third step has one way on: nothing to choose.
-			say_keys("{key:interact}  walk this path      Esc  later, in Skills")
+			footer = UiStyle.refooted(self, footer, "{key:interact}  walk this path      Esc  later, in Skills")
 		_:
-			say_keys("{key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  later, in Skills")
+			footer = UiStyle.refooted(self, footer, "{key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  later, in Skills")
 
 
 func _hands_changed() -> void:
