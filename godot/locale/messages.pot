@@ -25253,23 +25253,11 @@ msgid "Below 30% HP"
 msgstr ""
 
 #: scripts/state/skills.gd
-msgid "Burn a second"
+msgid "Burn chance"
 msgstr ""
 
 #: scripts/state/skills.gd
 msgid "Carry"
-msgstr ""
-
-#: scripts/state/skills.gd
-msgid "Chance to burn"
-msgstr ""
-
-#: scripts/state/skills.gd
-msgid "Chance to poison"
-msgstr ""
-
-#: scripts/state/skills.gd
-msgid "Chance to stun"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -25285,7 +25273,11 @@ msgid "Damage"
 msgstr ""
 
 #: scripts/state/skills.gd
-msgid "Dodge again in"
+msgid "Damage a second"
+msgstr ""
+
+#: scripts/state/skills.gd
+msgid "Dodge every"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -25341,7 +25333,7 @@ msgid "Pace"
 msgstr ""
 
 #: scripts/state/skills.gd
-msgid "Poison a second"
+msgid "Poison chance"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -25353,7 +25345,7 @@ msgid "Skill power"
 msgstr ""
 
 #: scripts/state/skills.gd
-msgid "Stun"
+msgid "Stun chance"
 msgstr ""
 
 #: scripts/state/skills.gd
@@ -25373,15 +25365,7 @@ msgid "You carry"
 msgstr ""
 
 #: scripts/state/skills.gd
-msgid "Your blows burn"
-msgstr ""
-
-#: scripts/state/skills.gd
 msgid "Your blows heal"
-msgstr ""
-
-#: scripts/state/skills.gd
-msgid "Your blows poison"
 msgstr ""
 
 #: scripts/state/skills.gd

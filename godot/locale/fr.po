@@ -24546,7 +24546,7 @@ msgstr "%s est sur la touche %d."
 
 #: scripts/skills_screen.gd
 msgid "%s, path of %s"
-msgstr "%s, voie : %s"
+msgstr "%s, voie : %s"
 
 #: scripts/skills_screen.gd
 msgid "%sx %s %s · %s"
@@ -25250,27 +25250,15 @@ msgstr "Attaque avec les arcs, les dagues et les compétences de DEX (Tir ajust�
 
 #: scripts/state/skills.gd
 msgid "Below 30% HP"
-msgstr "Sous 30 % de PV"
+msgstr "Sous 30 % de PV"
 
 #: scripts/state/skills.gd
-msgid "Burn a second"
-msgstr "Brûlure par seconde"
+msgid "Burn chance"
+msgstr "Brûle"
 
 #: scripts/state/skills.gd
 msgid "Carry"
 msgstr "Charge max."
-
-#: scripts/state/skills.gd
-msgid "Chance to burn"
-msgstr "Chance de brûler"
-
-#: scripts/state/skills.gd
-msgid "Chance to poison"
-msgstr "Chance d'empoisonner"
-
-#: scripts/state/skills.gd
-msgid "Chance to stun"
-msgstr "Chance d'étourdir"
 
 #: scripts/state/skills.gd
 msgid "Costs"
@@ -25285,8 +25273,12 @@ msgid "Damage"
 msgstr "Dégâts"
 
 #: scripts/state/skills.gd
-msgid "Dodge again in"
-msgstr "Esquive prête en"
+msgid "Damage a second"
+msgstr "Dégâts par seconde"
+
+#: scripts/state/skills.gd
+msgid "Dodge every"
+msgstr "Roulade"
 
 #: scripts/state/skills.gd
 msgid "EN"
@@ -25341,8 +25333,8 @@ msgid "Pace"
 msgstr "Allure"
 
 #: scripts/state/skills.gd
-msgid "Poison a second"
-msgstr "Poison par seconde"
+msgid "Poison chance"
+msgstr "Empoisonne"
 
 #: scripts/state/skills.gd
 msgid "Refill"
@@ -25350,10 +25342,10 @@ msgstr "Recharge"
 
 #: scripts/state/skills.gd
 msgid "Skill power"
-msgstr "Force des compétences"
+msgstr "Puissance"
 
 #: scripts/state/skills.gd
-msgid "Stun"
+msgid "Stun chance"
 msgstr "Étourdit"
 
 #: scripts/state/skills.gd
@@ -25373,16 +25365,8 @@ msgid "You carry"
 msgstr "Vous portez"
 
 #: scripts/state/skills.gd
-msgid "Your blows burn"
-msgstr "Vos coups brûlent"
-
-#: scripts/state/skills.gd
 msgid "Your blows heal"
 msgstr "Vos coups soignent"
-
-#: scripts/state/skills.gd
-msgid "Your blows poison"
-msgstr "Chance de poison"
 
 #: scripts/state/skills.gd
 msgid "Your heals"

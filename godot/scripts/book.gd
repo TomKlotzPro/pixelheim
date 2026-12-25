@@ -115,16 +115,17 @@ static func fitting(text: String, room: float, sizes: Array, bold := false) -> i
 
 
 ## `label` in the first of `sizes` at which `text`, wrapped, keeps to `room`,
-## or in the last. Measured beside a scrollbar, so words that fit never need
-## one.
-static func fitted(label: Label, text: String, room: Vector2, sizes: Array) -> void:
+## or in the last; whether it does. Measured beside a scrollbar, so words that
+## fit never need one.
+static func fitted(label: Label, text: String, room: Vector2, sizes: Array) -> bool:
 	for px: int in sizes:
 		sized(label, px)
 		# Shapes it: until then a label's lines keep the height they had.
 		label.get_line_count()
 		var face := _face(px, false)
 		if roundi(face.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, room.x - 14.0, px).y / face.get_height(px)) <= lines_in(label, room.y):
-			return
+			return true
+	return false
 
 
 ## How many of `label`'s lines a box `tall` high holds.
