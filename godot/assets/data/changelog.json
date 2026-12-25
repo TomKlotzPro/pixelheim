@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.480.0",
+      "date": "2026-12-25",
+      "codename": "The First Lamp",
+      "notes": [
+        "A last chapter after the credits: the first lamp Pixelheim ever hung on its gate is still at the bottom of the old kings' vault. Bring it home, then be at the gate after dark",
+        "The Hollow King can be settled without a blow: he is five things short. Draw him off his gold, carry them back one at a time, and he will count every one aloud",
+        "Watch bells in the Greyhold Cellars: the garrison is fifty years dead and still falls in. Ring one and a guard leaves the door it kept; ring three in the right order and a cell opens",
+        "Every line of the game read again in both languages, and over three hundred put right"
+      ]
+    },
+    {
       "version": "0.479.0",
       "date": "2026-12-24",
       "codename": "Mind the Cart",

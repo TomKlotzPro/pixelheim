@@ -2641,6 +2641,10 @@ msgid "A lake behind the square swells and glints, the trees and the hill's pine
 msgstr "Un lac derrière la place ondule et scintille, les arbres et les pins de la colline penchent sous le vent, la brume roule dans la vallée et des braises montent des torches"
 
 #: assets/data/changelog.json
+msgid "A last chapter after the credits: the first lamp Pixelheim ever hung on its gate is still at the bottom of the old kings' vault. Bring it home, then be at the gate after dark"
+msgstr "Un dernier chapitre après le générique : la toute première lampe de Pixelheim est encore au fond du Caveau des rois. Rapportez-la, puis soyez à la porte à la nuit tombée"
+
+#: assets/data/changelog.json
 msgid "A leaping beast now lands beside you instead of on you"
 msgstr "Une bête qui bondit atterrit désormais à côté de vous plutôt que sur vous"
 
@@ -4139,6 +4143,10 @@ msgstr "Chaque héros commence en rescapé de la Nuit des Cendres : des habits
 #: assets/data/changelog.json
 msgid "Every interior doubled: your house is a real home now, and the shops have proper floors to browse"
 msgstr "Chaque intérieur a doublé : votre maison est un vrai foyer désormais, et les boutiques ont de vrais espaces où flâner"
+
+#: assets/data/changelog.json
+msgid "Every line of the game read again in both languages, and over three hundred put right"
+msgstr "Chaque phrase du jeu relue dans les deux langues, et plus de trois cents corrigées"
 
 #: assets/data/changelog.json
 msgid "Every living thing wears a 1px outline now - heroes, villagers and monsters pop off the terrain instead of melting into it"
@@ -8005,6 +8013,10 @@ msgid "The Hollow Captain no longer fights to the end: wear him down and read hi
 msgstr "Le Capitaine Creux ne se bat plus jusqu'au bout : épuisez-le et lisez-lui les mots de Maren, il quitte son poste, vous remet le bouclier d'Oskar et s'allonge pour se reposer"
 
 #: assets/data/changelog.json
+msgid "The Hollow King can be settled without a blow: he is five things short. Draw him off his gold, carry them back one at a time, and he will count every one aloud"
+msgstr "Le Roi Creux peut être apaisé sans un seul coup : il lui manque cinq choses. Éloignez-le de son or, rapportez-les une à une, et il les comptera toutes à voix haute"
+
+#: assets/data/changelog.json
 msgid "The Hollow King no longer falls to someone standing still: he guards himself, marks where he will strike and leaves an opening after"
 msgstr "Le Roi Creux ne tombe plus devant quelqu'un d'immobile : il se protège, marque l'endroit où il va frapper et laisse une ouverture ensuite"
 
@@ -9639,6 +9651,10 @@ msgstr "Ligne vagabonde"
 #: assets/data/changelog.json
 msgid "Wanted"
 msgstr "Avis de recherche"
+
+#: assets/data/changelog.json
+msgid "Watch bells in the Greyhold Cellars: the garrison is fifty years dead and still falls in. Ring one and a guard leaves the door it kept; ring three in the right order and a cell opens"
+msgstr "Des cloches de garde dans les caves de Greyhold : la garnison est morte depuis cinquante ans et se rassemble encore. Sonnez-en une, et un garde quitte sa porte ; sonnez les trois dans l'ordre, et une cellule s'ouvre"
 
 #: assets/data/changelog.json
 msgid "Water comes alive: it swells with light, glints here and there, foam laps along every shore, and what stands on a bank is mirrored in it"

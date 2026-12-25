@@ -2641,6 +2641,10 @@ msgid "A lake behind the square swells and glints, the trees and the hill's pine
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A last chapter after the credits: the first lamp Pixelheim ever hung on its gate is still at the bottom of the old kings' vault. Bring it home, then be at the gate after dark"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A leaping beast now lands beside you instead of on you"
 msgstr ""
 
@@ -4138,6 +4142,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Every interior doubled: your house is a real home now, and the shops have proper floors to browse"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Every line of the game read again in both languages, and over three hundred put right"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8005,6 +8013,10 @@ msgid "The Hollow Captain no longer fights to the end: wear him down and read hi
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Hollow King can be settled without a blow: he is five things short. Draw him off his gold, carry them back one at a time, and he will count every one aloud"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Hollow King no longer falls to someone standing still: he guards himself, marks where he will strike and leaves an opening after"
 msgstr ""
 
@@ -9638,6 +9650,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Wanted"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Watch bells in the Greyhold Cellars: the garrison is fifty years dead and still falls in. Ring one and a guard leaves the door it kept; ring three in the right order and a cell opens"
 msgstr ""
 
 #: assets/data/changelog.json
