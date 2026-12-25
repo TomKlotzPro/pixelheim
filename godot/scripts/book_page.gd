@@ -13,6 +13,10 @@ const SHADE := Color("140c06")
 ## How far under its place the book starts, and how long it takes to settle.
 const RISES := 42.0
 const RISE_S := 0.26
+## Where the desk is clear past the quill, on the canvas, and what the letter
+## covers of it, in the art's pixels (spread.png).
+const KEYS := 302.0
+const LETTER := Rect2(370, 216, 40, 24)
 
 ## The open book: everything on the page is its child, in canvas pixels.
 var book: Control
@@ -45,9 +49,27 @@ func open_book(title: String, mark: Array) -> void:
 	book.add_child(heading)
 
 
-## The keys along the desk, those that act now (UiStyle.refooted).
+## The keys along the desk, those that act now (UiStyle.refooted), in its
+## middle, or as near it as the quill and the letter lying there leave them;
+## a line too long for that and the letter is put away.
 func say_keys(line: String) -> void:
 	footer = UiStyle.refooted(self, footer, line)
+	footer.custom_minimum_size.x = 0.0
+	if footer.get_combined_minimum_size().x > Touch.DESIGN.x - 18.0 - KEYS:
+		footer.add_theme_constant_override("separation", 3)
+	footer.reset_size()
+	var ends := LETTER.position.x * Book.PX - 3.0
+	var long := footer.size.x > ends - KEYS
+	if long and not has_node(^"desk/bare"):
+		var plank := AtlasTexture.new()
+		plank.atlas = Book.texture("spread")
+		plank.region = Rect2(LETTER.position - Vector2(70, 0), LETTER.size)
+		var bare := Book.drawn(plank, LETTER.position)
+		bare.name = "bare"
+		get_node(^"desk").add_child(bare)
+	if has_node(^"desk/bare"):
+		(get_node(^"desk/bare") as Control).visible = long
+	footer.position.x = clampf((Touch.DESIGN.x - footer.size.x) / 2.0, KEYS, maxf(KEYS, (Touch.DESIGN.x - 18.0 if long else ends) - footer.size.x))
 
 
 ## The book comes up onto the desk and settles: its own picture cut from the
