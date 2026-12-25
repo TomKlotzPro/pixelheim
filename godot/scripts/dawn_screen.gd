@@ -319,7 +319,7 @@ func _fafnyr() -> void:
 	_shadow.sprite_frames = frames
 	_shadow.play(PunyArt.pick(frames, "walk", "left"))
 	_shadow.modulate = Color(0, 0, 0, 0.42)
-	_shadow.scale = Vector2.ONE * 9.0
+	_shadow.scale = Vector2.ONE * 4.0
 	_shadow.position = Vector2(1500, 160)
 	add_child(_shadow)
 	move_child(_shadow, 1)

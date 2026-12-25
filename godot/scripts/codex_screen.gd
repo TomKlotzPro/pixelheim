@@ -316,7 +316,6 @@ func _sprites() -> void:
 				await get_tree().process_frame
 		if stamps.has(kind):
 			var sprite := _little(kind)
-			sprite.modulate = PunyArt.monster(kind).get("tint", Color.WHITE)
 			stamps[kind].add_child(sprite)
 		if sketches.has(kind):
 			var outline := _little(kind)
@@ -326,17 +325,22 @@ func _sprites() -> void:
 
 
 ## The game's own sprite as it stands on its stamp, from the stamp's middle,
-## a pixel of it one of the art's: what is taller than the pane is cut by it,
-## from the head down.
+## a pixel of it one of the art's: of one bigger than the pane, its face
+## (round its eyes where they shine: a mammoth's back stands over its head).
 func _little(kind: String) -> TextureRect:
-	var frames := PunyArt.frames(PunyArt.monster(kind))
-	var frame := frames.get_frame_texture(PunyArt.pick(frames, "idle", "down"), 0) as AtlasTexture
+	var spec := PunyArt.monster(kind)
+	var frames := PunyArt.frames(spec)
+	var idle := PunyArt.pick(frames, "idle", "down")
+	var frame := frames.get_frame_texture(idle, 0) as AtlasTexture
 	var drawn := Ink.used(frame)
 	var pane := Vector2i(marks["stamps"]["pane"][0], marks["stamps"]["pane"][1])
 	var size := drawn.size.min(pane)
 	var art := AtlasTexture.new()
 	art.atlas = frame.atlas
-	art.region = Rect2(frame.region.position + Vector2(drawn.position + Vector2i((drawn.size.x - size.x) / 2, drawn.size.y - size.y)), size)
+	var shining := FigureArt.lit(spec)
+	var has_eyes := shining != null and shining.has_animation(idle)
+	var face := Vector2i(Ink.head(shining if has_eyes else frames, idle).get_center() + frame.get_size() / 2.0)
+	art.region = Rect2(frame.region.position + Vector2((face - size / 2).clamp(drawn.position, drawn.end - size)), size)
 	return Book.drawn(art, Vector2((pane.x - size.x) / 2 - pane.x / 2, int(marks["stamps"]["foot"]) - size.y))
 
 

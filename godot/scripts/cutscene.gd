@@ -979,13 +979,14 @@ func _cast_member(monster_id: String) -> Control:
 	row.add_theme_constant_override("separation", 24)
 	var spec := PunyArt.monster(monster_id)
 	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(64, 64)
+	holder.custom_minimum_size = Vector2(96, 64)
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = PunyArt.frames(spec)
 	sprite.play(PunyArt.pick(sprite.sprite_frames, "walk", "down"))
-	sprite.scale = Vector2.ONE * 2.0 * float(spec.get("scale", 1.0)) * (32.0 / PunyArt.frame_size(spec) if PunyArt.frame_size(spec) < 32 else 1.0)
-	sprite.self_modulate = spec.get("tint", Color.WHITE)
-	sprite.position = Vector2(32, 36)
+	# Twice its size, but the great ones: those fill their place at once.
+	var zoom := 2.0 if Ink.used(sprite.sprite_frames.get_frame_texture(sprite.animation, 0)).size.y <= 32 else 1.0
+	sprite.scale = Vector2.ONE * zoom
+	sprite.position = Vector2(48, 62 - FigureArt.feet(spec) * zoom)
 	holder.add_child(sprite)
 	row.add_child(holder)
 	var name := UiStyle.label(String(Bestiary.monster(monster_id)["name"]), 18, UiStyle.CREAM)

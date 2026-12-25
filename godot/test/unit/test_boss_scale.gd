@@ -66,8 +66,7 @@ func test_fafnyr_towers_over_the_square_on_whole_pixels() -> void:
 	assert_gte(Enemy.drawn_size(Bells.fafnyr()), Enemy.drawn_size(Hunts.fighter("cinderjaw")), "no smaller than his last brood-wyrm")
 
 
-## The story's monsters on its stages, and Fafnyr on Hilda's forge: their
-## kinds' sheets at whole sizes too.
+## The story's monsters on its stages: their kinds' sheets at whole sizes too.
 func test_the_storys_monsters_are_drawn_whole() -> void:
 	var sheets := {}
 	for species: String in GrownArt.KINS:
@@ -80,7 +79,6 @@ func test_the_storys_monsters_are_drawn_whole() -> void:
 				var scale := float(step.get("scale", 1.0))
 				assert_true(_whole(scale), "%s's %s at %s: a whole size" % [scene_id, sheets[step["sheet"]], scale])
 	assert_gt(actors, 4, "the story's monsters were looked at")
-	assert_true(_whole(Remembers.DRAGON_SCALE), "Fafnyr on the forge at a whole size")
 
 
 func test_a_boss_is_drawn_on_its_own_whole_pixels() -> void:

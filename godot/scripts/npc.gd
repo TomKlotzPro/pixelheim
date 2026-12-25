@@ -541,7 +541,7 @@ func _work() -> void:
 	var busy := _facing == "down" and sprite.sprite_frames.has_animation("task_down") and not prompted and gather_at == NOWHERE \
 			and not GameState.settings.reduce_motion and GameState.progression.prologue == Prologue.DONE and GameState.progression.bells == Bells.NONE \
 			and fmod(GameClock.seconds() + Npcs.id_hash(data["id"]) % 70 / 10.0, BOUT_S + REST_S) < BOUT_S
-	var wanted := "task_down" if busy else PunyArt.pick(sprite.sprite_frames, "idle", _facing)
+	var wanted := "task_down" if busy else _resting(_facing)
 	if sprite.animation != wanted:
 		sprite.play(wanted)
 
@@ -557,7 +557,13 @@ func hold_out(side: Vector2i) -> void:
 
 func _idle(dir: String) -> void:
 	_facing = dir
-	sprite.play(PunyArt.pick(sprite.sprite_frames, "idle", dir))
+	sprite.play(_resting(dir))
+
+
+## How they stand still: the cat and the dog sleep at night.
+func _resting(dir: String) -> String:
+	var asleep := sprite.sprite_frames.has_animation("sleep_down") and DayNight.is_night(GameState.world.steps)
+	return PunyArt.pick(sprite.sprite_frames, "sleep" if asleep else "idle", dir)
 
 
 func _beat() -> int:

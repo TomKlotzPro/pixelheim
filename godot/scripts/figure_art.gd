@@ -147,7 +147,8 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 			var anim := "%s_%s" % [action, way]
 			out.add_animation(anim)
 			out.set_animation_speed(anim, shares / float(SECONDS[action]) if SECONDS.has(action) else float(column["fps"]))
-			out.set_animation_loop(anim, column["loop"])
+			# A blow drawn back is held on its last frame until it falls.
+			out.set_animation_loop(anim, column["loop"] and action != "windup")
 			for beat: Array in played:
 				var frame := AtlasTexture.new()
 				frame.atlas = mirrored if ways[way][1] else sheet
