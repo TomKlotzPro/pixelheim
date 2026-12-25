@@ -885,12 +885,16 @@ static func small(spec: Dictionary) -> Dictionary:
 
 
 static func frame_size(spec: Dictionary) -> int:
+	if FigureArt.ours(spec):
+		return FigureArt.cell(spec).x
 	return int(spec.get("frame", FAMILIES[spec["family"]]["frame"]))
 
 
 ## A spec's whole sheet: the dressed outfit's, the drawn one's, or that
 ## retouched (RESTYLED), dyed (DYED) or cut to a child's size (CHILD).
 static func sheet_texture(spec: Dictionary) -> Texture2D:
+	if FigureArt.ours(spec):
+		return FigureArt.texture(spec)
 	if spec.has("head"):
 		return outfit_texture(spec["head"], spec["body"], spec.get("weapon_tint", Color.WHITE), spec.get("gear", {}))
 	var drawn: Texture2D = load(path(spec["sheet"]))
@@ -947,6 +951,10 @@ static func frames(spec: Dictionary) -> SpriteFrames:
 	var key: String = "%s|%s|%d" % [look_of(spec), spec["family"], frame_size(spec)]
 	if _frames_cache.has(key):
 		return _frames_cache[key]
+	if FigureArt.ours(spec):
+		var drawn := sheet_texture(spec)
+		_frames_cache[key] = FigureArt.cut(drawn, _mirrored(drawn), FigureArt.about(spec["sheet"]))
+		return _frames_cache[key]
 	var family: Dictionary = FAMILIES[spec["family"]]
 	var layout: Dictionary = LAYOUTS.get(spec["sheet"], {})
 	var size := frame_size(spec)
@@ -998,6 +1006,8 @@ static func frames(spec: Dictionary) -> SpriteFrames:
 ## How `spec`'s sheet walks (WALKS, its LAYOUTS entry over its family's):
 ## cycle, fps, stride (at the sheet's 1x, its frame size counted) and level.
 static func walk_of(spec: Dictionary) -> Dictionary:
+	if FigureArt.ours(spec):
+		return FigureArt.walk_of(spec)
 	var walk: Dictionary = WALKS[spec["family"]].duplicate()
 	var layout: Dictionary = LAYOUTS.get(spec["sheet"], {})
 	if layout.has("walk"):
@@ -1091,4 +1101,12 @@ static func pick(sheet: SpriteFrames, anim: String, dir: String) -> String:
 ## How far to lift a sprite so its feet stand on the node: Shade's figures sit
 ## low in their cells (about 3/4 down in 32px cells, at the bottom of 16px ones).
 static func lift(spec: Dictionary) -> float:
+	if FigureArt.ours(spec):
+		return FigureArt.lift(spec)
 	return FAMILIES[spec["family"]].get("lift", -4.0 if frame_size(spec) == 32 else -3.0)
+
+
+## From a sprite's middle down to its feet, which a squash keeps where they
+## stand.
+static func feet(spec: Dictionary) -> float:
+	return FigureArt.feet(spec) if FigureArt.ours(spec) else Juice.FEET
