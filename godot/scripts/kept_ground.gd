@@ -158,8 +158,6 @@ static var _props := {}
 static var _skylines := {}
 static var _solids := {}
 static var _camps := {}
-## The same drawing -> its woods: {"fingerprint", "value"} (woods).
-static var _woods := {}
 
 
 ## `data`'s ground as drawn (`look`: the village far off drawn in on the
@@ -688,16 +686,6 @@ static func solid(data: MapData, kept: Dictionary, drawn: Dictionary) -> Diction
 		func() -> Dictionary: return Scatter.solid(data, kept, drawn))
 
 
-## What the woods stand on `data` (Woods.pieces in the look Woods.look_at
-## gives it): cell -> its pieces, empty at first, MapView filling it a cell
-## at a time as it draws them and reading it back on every drawing after.
-## A cell's pieces follow from the map's ground and its regions alone (hashes, no dice), so it's kept while those don't change: a
-## village that grows, its ground another, starts its own.
-static func woods(data: MapData) -> Dictionary:
-	return _keep(_woods, data.id + data.variant, hash([data.grid.hash(), data.regions.hash()]),
-		func() -> Dictionary: return {})
-
-
 static func _keep(store: Dictionary, drawing: String, fingerprint: int, work: Callable) -> Dictionary:
 	var kept: Dictionary = store.get(drawing, {})
 	if not kept.is_empty() and int(kept["fingerprint"]) == fingerprint:
@@ -758,9 +746,15 @@ func ground_at(cell: Vector2i) -> int:
 	return _at(ground, cell)
 
 
+## Whether `cell` lies past all this drawing reads (its ring): the ridge
+## runs on there.
+func past(cell: Vector2i) -> bool:
+	var at := cell + Vector2i(_ring, _ring)
+	return at.x < 0 or at.y < 0 or at.x >= _across or at.y * _across >= _crowned.size()
+
+
 ## Whether the forest crowns `cell` (the map's, or past its edges as far as
-## its corners read): the woods' last row over it stands two small trees in
-## front (MapView._edge, PIX-663).
+## its corners read): the woods run on over it (MapView._wooded).
 func crowned_at(cell: Vector2i) -> bool:
 	var at := cell + Vector2i(_ring, _ring)
 	return at.x >= 0 and at.y >= 0 and at.x < _across and at.y * _across < _crowned.size() and _crowned[_index(cell)] == 1
@@ -828,4 +822,3 @@ static func forget() -> void:
 	_skylines.clear()
 	_solids.clear()
 	_camps.clear()
-	_woods.clear()

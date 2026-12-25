@@ -90,6 +90,8 @@ static func chimney_of(door: Vector2i, decor: Dictionary) -> Vector2i:
 static func _add_village_life(view: MapView) -> void:
 	for at: Vector2 in view.skyline["smoke"]:
 		add_smoke_thread(view, at, "far")
+	for cell: Vector2i in view.skyline["growth"]:
+		view.add_wood(view.skyline["growth"][cell], Vector2(cell * TILE) + Woods.foot(cell))
 	for ruin: Rect2i in view.skyline["ruins"]:
 		CampsLayer._add_smoke(view, ruin, VILLAGE_RUIN_SMOKE)
 	# Every lamp glows, but the town's lamps stand close here, small: one

@@ -40,6 +40,8 @@ const READS := {
 	"path": "path", "lamp": "path", "well": "path", "counter": "path",
 	"ash": "ash", "forest": "forest", "crops": "crops", "mountain": "forest",
 }
+## Its woods, seen small.
+const SMALL_WOOD := ["oak_small_1", "sapling_1", "bush_1", "oak_small_2", "bush_2", "sapling_2", "bush_3", "oak_small_3"]
 ## Planks over the water: a bridge, the dock.
 const SPANS := ["bridge", "dock"]
 ## The town's well, and the square's fountain once it's built: Shade's
@@ -103,12 +105,7 @@ static func plan(grid: Dictionary, town: MapData, ruins: Array = []) -> Dictiona
 			if "well" in tiles and ground[cell] == "path":
 				out["objects"][cell] = WELL
 			elif ground[cell] in ["forest", "crops"]:
-				var growth := Scatter.choice(ground, cell)
-				if growth >= 0:
-					out["growth"][cell] = growth
-				elif ground[cell] == "forest":
-					# A glade of its woods: grass, no canopy's shade on it.
-					ground[cell] = "grass"
+				out["growth"][cell] = Scatter.choice(ground, cell) if ground[cell] == "crops" else SMALL_WOOD[absi(hash(cell)) % SMALL_WOOD.size()]
 	# What still lies burnt: ash, charred logs and stumps where it stood.
 	for ruin: Rect2i in ruins:
 		var shrunk := _shrink(ruin, room, cols, rows)

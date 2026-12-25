@@ -72,9 +72,10 @@ const WEATHERED := Color(0.86, 0.8, 0.74)
 ## fallen log is drawn in his rock's olive greys, and any tint left it a
 ## mossy blob); once mended, his log (Skyline's debris, CC0) weathered.
 const LOG := 703
-## A young tree where a dead one stood, once the ground has healed: the
-## Medieval Age's small tree (Farmland's orchard's).
-const YOUNG := 16
+## What stands dead by a ruin, and the young tree in its place once the
+## ground has healed (Woods.sprite).
+const DEAD := ["dead_1", "dead_small_1", "dead_3"]
+const YOUNG := ["sapling_1", "oak_small_1", "sapling_2"]
 ## What lay on the floor: a keg or a crate (HamletArt's, at the Puny folk's
 ## scale).
 const RUBBLE := ["keg", "box"]
@@ -365,16 +366,10 @@ static func _draw(view: MapView, piece: Dictionary) -> void:
 			sprite.flip_h = h % 2 == 1
 			stand_on(view, sprite, cell, Vector2(0, TILE - HamletArt.size("handcart").y))
 		"tree":
-			if mended:
-				sprite.texture = PunyProps.texture(YOUNG)
-				stand_on(view, sprite, cell, Vector2.ZERO)
-				cast(view, Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), TILE * MapView.CROWN_SHADOW.x, TILE * MapView.CROWN_SHADOW.y)
-			else:
-				# Standing as it died, a pixel or two off its row.
-				sprite.texture = AshArt.texture("snag_%d" % piece["variant"])
-				sprite.flip_h = h % 2 == 1
-				stand_on(view, sprite, cell, Vector2(h % 3 - 1, TILE - AshArt.SNAG_HEIGHT))
-				cast(view, Vector2(cell * TILE) + Vector2(h % 3 - 1 + TILE / 2.0, TILE), MapView.SNAG_SHADOW.x, MapView.SNAG_SHADOW.y)
+			# Standing as it died, or its young one, a pixel or two off its row.
+			var comes := YOUNG if mended else DEAD
+			view.add_wood(comes[int(piece["variant"]) % comes.size()], Vector2(cell * TILE) + Vector2(h % 3 - 1 + TILE / 2.0, TILE - 1))
+			sprite.free()
 	if piece["kind"] != "tree":
 		sprite.modulate = WEATHERED if mended else CHARRED
 	for taken: Vector2i in piece["cells"]:

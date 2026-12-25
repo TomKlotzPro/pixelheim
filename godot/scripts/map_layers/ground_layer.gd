@@ -295,13 +295,6 @@ static func _ground_layers(view: MapView) -> Node2D:
 				stone.modulate = Rampart.SCORCHED
 			root.add_child(stone)
 			view._rampart_layers.append(stone)
-	view._growth_layer = null
-	if not view.skyline.get("growth", {}).is_empty():
-		# Its woods and fields lean in the wind together.
-		view._growth_layer = MapView.tile_layer_of(PunyTerrain.tileset())
-		view._growth_layer.material = _swaying(view, TREE_SWAY, false)
-		(view._growth_layer.material as ShaderMaterial).set_shader_parameter("relief_form", Relief.DOMED)
-		root.add_child(view._growth_layer)
 	# Shade's flowers, flat on the ground (the hero walks through them).
 	if not view.outdoor_props["flat"].is_empty():
 		var flowers := MapView.tile_layer_of(PunyTown.tileset())
@@ -459,9 +452,6 @@ static func _ground_pieces(view: MapView) -> void:
 		if way["rock"] and not view.gate_hides.has(way["at"]):
 			var barred: bool = Ways.barred(way["to"], GameState.progression, GameState.settlement)
 			PunyTerrain.place(view._objects_layer, way["at"], Ways.ROCK_GATE_BARRED if barred else Ways.ROCK_GATE)
-	if view._growth_layer != null:
-		for cell: Vector2i in view.skyline["growth"]:
-			PunyTerrain.place(view._growth_layer, cell, view.skyline["growth"][cell])
 	if view.layers.has("flowers"):
 		for cell: Vector2i in view.outdoor_props["flat"]:
 			PunyTown.place(view.layers["flowers"], cell, view.outdoor_props["flat"][cell])

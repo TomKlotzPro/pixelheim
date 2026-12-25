@@ -1,131 +1,107 @@
 class_name Woods
 ## areas: travel field
-## The woods as they stand (PIX-309). Tom's audit found the Deepwood an
-## orchard - a single tree in each forest cell, evenly spaced, all of a size
-## - and every ridge a straight planter, its rim lined with identical pines.
-## A forest grows in clumps now: a slow noise over its cells (`thickness`)
-## thins it to glades and thickens it to thickets, where two trees share a
-## cell, their crowns overlapping those around them; trees are of mixed
-## sizes and kinds by region (the Medieval Age's round, pine, autumn and
-## snowy trees; with Shade's free pack alone his pines and round trees);
-## undergrowth (bushes, saplings, stumps) grows between them; and the
-## ground under the canopy lies darker (`shade_rows`, drawn by
-## shaders/canopy_shade.gdshader). On the ridges a pine or a rock steps out
-## onto the cliff's rim. In the Deepwood the sun comes down through the
-## canopy's edge in shafts by day (`shafts`). Nothing here blocks: forests
-## stay walk-through, and a ridge's rock blocked already. Pure: MapView
-## draws what these pick.
+## The woods as they stand, in the trees our own hand drew (WorldArt's
+## "nature"): composed, not multiplied. An oak is four cells tall and three
+## wide, so a wood is a few trees, each one seen: great ones where it is deep
+## and wide enough to hold a crown, set out like the tiles of a roof, their
+## crowns overlapping (GREAT); small ones where it is thin; saplings and
+## bushes along its far edge, so no crown hides the way behind it; ferns, a
+## stump, a log along its near one, before the trunks. A slow noise thins it
+## to glades (`thickness`) and gathers its kinds in groves. A ridge's rock
+## under the forest is a wood too. A crown stands over nothing that has to
+## stay in sight (a chest, a camp, a villager). Nothing here blocks: forests
+## stay walk-through. In the Deepwood the sun comes down through the canopy's
+## edge in shafts by day (`shafts`), and the ground under it lies darker
+## (`shade_rows`). Pure: MapView draws what these pick.
 
-## Shade's Medieval Age (paid): where its foliage lies, a cell of the atlas
-## each (column, row), and each tree's size in cells.
-const SHEET := PunyTown.SHEET
-const PUNY := PunyTerrain.SHEET
-## Trees by look, two cells tall (their foot on the lower one), one cell, or
-## two cells square.
-const TALL := {
-	"round": [Vector2i(16, 1), Vector2i(18, 7), Vector2i(20, 7), Vector2i(23, 7)],
-	"pine": [Vector2i(20, 1), Vector2i(22, 1), Vector2i(20, 4)],
-	"autumn": [Vector2i(18, 1), Vector2i(16, 7), Vector2i(22, 4), Vector2i(22, 7)],
-	"snowy": [Vector2i(16, 10), Vector2i(18, 10), Vector2i(20, 10)],
-}
-const SMALL := {
-	"round": [Vector2i(16, 0), Vector2i(18, 6), Vector2i(20, 6), Vector2i(23, 6)],
-	"pine": [Vector2i(20, 0), Vector2i(22, 0), Vector2i(20, 3)],
-	"autumn": [Vector2i(18, 0), Vector2i(16, 6), Vector2i(22, 3), Vector2i(22, 6)],
-	"snowy": [Vector2i(16, 9), Vector2i(18, 9), Vector2i(20, 9)],
-}
-const BIG := [Vector2i(16, 13), Vector2i(18, 13)]
-## What grows under them: bushes, saplings and tall grass, stumps.
-const UNDERGROWTH := [
-	Vector2i(20, 12), Vector2i(21, 12), Vector2i(23, 12), Vector2i(22, 12),
-	Vector2i(19, 3), Vector2i(19, 5), Vector2i(17, 2), Vector2i(21, 2), Vector2i(17, 0),
-]
-## Shade drew no big tree under snow and no bush in it (PIX-398: green
-## bushes and big round trees stood bare among the Frostgate's snowy
-## pines): the snowy woods grow a snowy tree for a big one, and small snowy
-## pines and stumps for undergrowth.
-const SNOWY := "snowy"
-const SNOWY_UNDERGROWTH := [Vector2i(16, 9), Vector2i(18, 9), Vector2i(20, 9), Vector2i(17, 9), Vector2i(19, 9)]
-## And with the free pack alone, Shade's Puny World: a log, a twig, a stump.
-const UNDERGROWTH_FREE := [703, 838, 730]
-## Each region's woods: its trees' looks, weighted by repeats, and the share
-## (%) that turn autumn. A region not here (the Ash, the mines, the mire, the
-## mountain road) keeps Shade's free trees as Scatter picks them on its
-## rims' lips; over its crowns the woods are the green (over_crowns).
+const TILE := MapView.TILE
+const FAMILY := "nature"
+const FOREST := "forest"
+## The looks of a wood: what stands great in it, what small, what grows low
+## (along its far edge and in its glades), and what lies before its trunks.
+## A piece named twice comes twice as often.
 const LOOKS := {
-	"deep": [["pine", "pine", "round", "round", "round"], 8],
-	"green": [["round", "round", "pine"], 6],
-	"snowy": [["snowy"], 0],
-	"pines": [["pine", "pine", "pine", "pine", "round"], 0],
+	"green": {
+		"great": ["oak_1", "oak_2", "oak_3", "oak_4"],
+		"small": ["oak_small_1", "oak_small_2", "oak_small_3"],
+		"low": ["bush_1", "bush_2", "bush_3", "bush_berry", "sapling_1", "sapling_2"],
+		"front": ["fern_1", "fern_1", "fern_2", "bush_2", "bush_3", "stump_1", "log_2", "grass_tall_1", "grass_tall_2", "mushroom_1"],
+	},
+	"pines": {
+		"great": ["pine_1", "pine_2", "pine_3", "pine_4"],
+		"small": ["pine_small_1", "pine_small_2"],
+		"low": ["bush_2", "fern_1", "fern_2", "pine_small_2", "sapling_2"],
+		"front": ["fern_1", "fern_2", "fern_2", "bush_2", "stump_2", "log_1", "rock_2", "mushroom_2", "mushroom_3"],
+	},
+	"snowy": {
+		"great": ["snow_1", "snow_2", "snow_3", "snow_4"],
+		"small": ["snow_small_1", "snow_small_2"],
+		"low": ["bush_snow", "snow_small_2"],
+		"front": ["bush_snow", "bush_snow", "snow_small_2", "rock_snow_1", "rock_snow_2"],
+	},
+	"mire": {
+		"great": ["mire_1", "mire_2"],
+		"small": ["dead_small_1", "dead_small_2"],
+		"low": ["grass_tall_1", "grass_tall_3"],
+		"front": ["grass_tall_1", "grass_tall_2", "grass_tall_3", "log_1", "fern_2"],
+	},
+	"burnt": {
+		"great": ["dead_1", "dead_2", "dead_3", "dead_4"],
+		"small": ["dead_small_1", "dead_small_2"],
+		"low": ["bush_burnt"],
+		"front": ["bush_burnt", "rock_burnt_1", "rock_burnt_2"],
+	},
 }
-## The woods over the crowns where a region tones its pines (over_crowns:
-## the mountain road's ash): a pine wood, his three pines tall and small
-## with a round tree in five, no big round one, and its foot broken by a
-## tall one as the snowy woods' is (PIX-691: the green's round trees toned
-## ash read as a beige mass where his pines had stood).
-const PINES := "pines"
-const REGION_LOOKS := {"deepwood": "deep", "forest": "green", "castle": "green", "coast": "green", "frost": "snowy", "": "green"}
-## The open ground a ridge's rim faces that keeps Shade's free trees on it:
-## the Ash's and the mire's (theirs are their own looks).
-const BARE_FACING := ["ash", "marsh", "stone"]
+## Each region's woods: the kinds its groves are of, by turns, and the share
+## of them that turns autumn, a grove at a time. A region not here is green.
+const REGIONS := {
+	"deepwood": {"groves": ["green", "green", "pines"], "autumn": 0.16},
+	"frost": {"groves": ["snowy"], "autumn": 0.0},
+	"ash": {"groves": ["burnt"], "autumn": 0.0},
+	"marsh": {"groves": ["mire"], "autumn": 0.0},
+	"": {"groves": ["green"], "autumn": 0.12},
+}
+## A ridge's: pines with a grove of oaks here and there, snowy where the snow
+## lies, burnt where the rock is.
+const RIDGE := {"groves": ["pines", "pines", "pines", "green"], "autumn": 0.05}
+const SNOWY := {"groves": ["snowy"], "autumn": 0.0}
+const BURNT := {"groves": ["burnt"], "autumn": 0.0}
+## What a grove of oaks turns to in autumn, and what stands in it by the water.
+const AUTUMN := ["autumn_1", "autumn_2", "autumn_3", "autumn_4"]
+const BIRCHES := ["birch_1", "birch_2"]
+## The Deepwood's old giants, one in GIANTS of its great trees where the wood
+## runs on far enough round it.
+const GIANT := "oak_old"
+const GIANTS := 9
 
-## How the forest clumps: its noise's two scales (cells) and their weights;
-## below GLADE the wood thins to a glade, above THICKET two trees share a
-## cell and one in BIG_ONES of those is a big one.
+## The dark between the trunks where the crowns close, over the ridges' rock
+## and past the maps (Seam): [green, under the snow].
+const DEPTHS := {false: Color("1f3a2c"), true: Color("4b6a86")}
+
+## How the trees are set out: a great one every GREAT cells across and rows
+## down, a small one every SMALL, each row half a step off the last.
+const GREAT := Vector2i(3, 2)
+const SMALL := Vector2i(2, 2)
+## A great tree wants this many rows of the wood behind it and cells of it
+## each side: its crown rises over them, never over the ground past them.
+const BEHIND := 3
+## What of a tree shuts out a lamp's light: its trunk, over its foot.
+const TRUNK := Vector2(8, 4)
+## How far a tree's foot strays from its cell's middle, in pixels, and where
+## that is from the cell's top-left.
+const STRAY := Vector2i(5, 3)
+const FOOT := Vector2(8, 12)
+## The share (%) of a wood's last cells before the open that grow something
+## low, and of a glade's (where a tree would have stood).
+const FRONT := 42
+const GLADE_GROWS := 55
+
+## How the forest thins: its noise's two scales (cells) and their weights;
+## below GLADE it opens to a glade. A grove is about GROVE cells across.
 const CLUMP_CELLS := Vector2(4.5, 1.8)
 const CLUMP_WEIGHTS := Vector2(0.7, 0.3)
-const GLADE := 0.36
-const THICKET := 0.6
-const BIG_ONES := 6
-## In a glade, the share (%) of cells that keep a small tree, and that grow
-## undergrowth; under the trees, the share that grow undergrowth too.
-const GLADE_TREES := 30
-const GLADE_UNDERGROWTH := 40
-const UNDER_TREES := 28
-## How far a tree's foot strays from its cell's middle, in pixels, and where
-## the second tree of a thicket stands from the first.
-const STRAY := Vector2i(5, 3)
-const PARTNER := Vector2i(7, -5)
-## The foot of a tree in its cell, from the cell's top-left, before it strays.
-const FOOT := Vector2(8, 13)
-
-## The ground under the canopy (shaders/canopy_shade.gdshader): how much of
-## the forest each cell holds, a cell a texel, as the forest's tiles say.
-const FOREST := "forest"
-## What `pieces` takes for the woods over the ridge between two maps
-## (MapView._decor_ridge): a thicket on every cell, two trees sharing it. One
-## tree a cell left the crowns' one pine under them showing between, in rows
-## at the Reach's east rim and in a straight column where a column's trees
-## all strayed west and the next one's east (PIX-660).
-const RIDGE := "ridge"
-
-## Where a wood the crowns cover ends at a cell (`pieces`' `edges`): its last
-## row, its last column west, its last column east.
-const SOUTH := 1
-const WEST := 2
-const EAST := 4
-## How far below its trees two small ones stand on the last row of a wood
-## the crowns cover, over the crowns' last pines (Shade's edge tile holds
-## two a cell, to 5 px into the row below): their row showed ruled under the
-## trunks at every rim's foot (PIX-663; one small tree a cell left every
-## other pine showing).
-const EDGE_DROP := 9
-## How far toward its side a small tree stands on a wood's last column west
-## or east, over the crowns' half cell of pines there (PIX-663's review: a
-## column of them the wood's height at the Frostgate's south rim and the
-## Reach's avalanche).
-const SIDE_PUSH := 5
-## What stands low and wide over the crowns where no tree taller than its
-## cell may (by a dead tree: `pieces`' `short`) or none stands (a gate's
-## flanks: `cover`): the Medieval Age's plain round bushes (his berried
-## ones speckled a gate's flanks); in the snow, where Shade drew no bush
-## (PIX-398), his small snowy pines.
-const COVER := [Vector2i(21, 12), Vector2i(23, 12)]
-## Where a piece of the woods whose foot stands a cell off the white is a
-## green pine (whiten): beside it, and up to its crown's top.
-const BY_THE_SNOW: Array[Vector2i] = [Vector2i(-1, -2), Vector2i(0, -2), Vector2i(1, -2), Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1), Vector2i.LEFT, Vector2i.RIGHT]
-## The undergrowth's stumps, which stand by the white as they are (whiten).
-const STUMPS := [Vector2i(17, 0), Vector2i(17, 2), Vector2i(21, 2)]
+const GLADE := 0.34
+const GROVE := 6.5
 
 ## Sun shafts (Lights.daylight, Lights.shaft) through the canopy's edge into
 ## the Deepwood's glades: at most this many, this far apart (cells), this
@@ -136,271 +112,150 @@ const SHAFT_APART := 10
 const SHAFT_ENERGY := 0.38
 const SHAFT_REACH := 60.0
 
+static var _material: ShaderMaterial
+
+
+## What every piece of the family is drawn with: the wind, the hero seen
+## through it, the night's rim (shaders/tree.gdshader).
+static func material() -> ShaderMaterial:
+	if _material == null:
+		_material = ShaderMaterial.new()
+		_material.shader = preload("res://shaders/tree.gdshader")
+	return _material
+
+
+## The woods of `region`'s forests, and of a ridge's rock, `snowy` or not.
+static func of_region(region: String) -> Dictionary:
+	return REGIONS.get(region, REGIONS[""])
+
+
+static func of_rock(snowy: bool) -> Dictionary:
+	return SNOWY if snowy else RIDGE
+
+
+## What stands under the snow where `piece` would.
+static func under_snow(piece: String) -> String:
+	if piece == "boulder" or piece.begins_with("rock"):
+		return "rock_snow_1" if hash(piece) % 2 == 0 else "rock_snow_2"
+	return "snow_small_2" if piece.begins_with("pine") else "bush_snow"
+
+
+## `piece` standing with its foot at its origin, in the wind.
+static func sprite(piece: String) -> Sprite2D:
+	var out := WorldArt.sprite(FAMILY, piece)
+	out.material = material()
+	return out
+
+
+static func size(piece: String) -> Vector2:
+	var at: Array = WorldArt.about(FAMILY, piece)["at"]
+	return Vector2(at[2], at[3])
+
+
+## Whether `piece` is a tree: taller than who walks behind it.
+static func is_tree(piece: String) -> bool:
+	return size(piece).y >= 30.0
+
 
 ## How thick the wood stands at `cell`, 0..1: a slow noise over the cells.
 static func thickness(cell: Vector2i) -> float:
 	return CLUMP_WEIGHTS.x * _noise(Vector2(cell) / CLUMP_CELLS.x, 309) + CLUMP_WEIGHTS.y * _noise(Vector2(cell) / CLUMP_CELLS.y, 311)
 
 
-## The Puny World tree (or, in a glade, the undergrowth) a forest cell grows,
-## -1 for none: Scatter.choice's pick for a forest.
-static func forest_choice(cell: Vector2i, trees: Array) -> int:
-	var h := _hash(cell, 1)
-	if thickness(cell) < GLADE:
-		if h % 100 < GLADE_TREES:
-			return trees[(h >> 7) % trees.size()]
-		if (h >> 3) % 100 < GLADE_UNDERGROWTH:
-			return UNDERGROWTH_FREE[(h >> 9) % UNDERGROWTH_FREE.size()]
-		return -1
-	return trees[(h >> 7) % trees.size()]
-
-
-## The tree a cell of the woods over the ridge between two maps grows
-## (MapView._decor_ridge): the forest's pick, never a glade's none or its
-## undergrowth, which left the crowns' one pine bare under it in rows
-## (PIX-659's review: a ruled column of it six cells tall east of the Ash).
-static func ridge_choice(cell: Vector2i) -> int:
-	var trees: Array = Scatter.SCATTER[FOREST][1]
-	return trees[(_hash(cell, 1) >> 7) % trees.size()]
-
-
-## The look of the woods at `cell` of `map` ("deep", "green", "snowy"), or ""
-## where Shade's free trees stand as Scatter picks them: by the cell's region,
-## the pines a few cells off a snowfield snowy (PunyTerrain.snows_on), and on
-## a ridge by the open ground its rim faces (the Ash's and the mire's keep
-## their own).
-static func look_at(map: MapData, cell: Vector2i) -> String:
-	return _look(map.id, cell, map.regions.get(cell, ""), map.grid)
-
-
-## The same at `cell` of map `map_id` as its file has it (MapData
-## .tile_by_id): a map's pad standing the woods over the map beside it
-## (MapView._decor_ridge, PIX-659's review).
-static func look_by_id(map_id: String, cell: Vector2i) -> String:
-	var grid := {}
-	for step: Vector2i in [Vector2i.ZERO, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-		var tile := MapData.tile_by_id(map_id, cell + step)
-		if tile != "":
-			grid[cell + step] = tile
-	return _look(map_id, cell, MapData.region_by_id(map_id, cell), grid)
-
-
-## The look of the woods two a cell over the crowns (RIDGE: a rim's, the
-## ridge's, their cover and front trees) where the woods' look is `look`:
-## where that is Shade's free trees (""), the ridge's own green, or where a
-## region tones them (`toned`: the mountain road's ash) a pine wood (PINES).
-## Two of his a cell (8 of his 11 one small pine) stood a block of one pine
-## in rows on the Reach's green rock in the Ash and on every rim of the
-## mountain road (PIX-686); his free trees still step out singly onto a
-## rim's lip.
-static func over_crowns(look: String, toned := false) -> String:
-	return look if look != "" else (PINES if toned else REGION_LOOKS[""])
-
-
-static func _look(map_id: String, cell: Vector2i, region: String, grid: Dictionary) -> String:
-	if PunyTerrain.snows_on(map_id, cell):
-		return "snowy"
-	if not REGION_LOOKS.has(region):
+## What grows on a cell of a wood, `at` its place in the plane (every pick is
+## its hash's, so two maps drawn together stand the same trees): "" for
+## nothing, or one of the family. `woods`: its region's (REGIONS, RIDGE).
+## `runs_on(step)`: whether the wood goes on that many cells from here;
+## `in_sight(step)`: whether something there may not be hidden; `wet`:
+## whether water lies near.
+static func grows(at: Vector2i, woods: Dictionary, runs_on: Callable, in_sight := Callable(), wet := Callable()) -> String:
+	var great := _set_out(at, GREAT)
+	var front: bool = not runs_on.call(Vector2i.DOWN)
+	if not great and not front and not _set_out(at, SMALL) and runs_on.call(Vector2i(0, 3)):
 		return ""
-	if grid.get(cell, "") == "mountain":
-		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-			if grid.get(cell + step, "mountain") in BARE_FACING:
-				return ""
-	return REGION_LOOKS[region]
+	var h := _hash(at, 2)
+	var behind := _run(runs_on, Vector2i.UP, BEHIND)
+	var sides := mini(_run(runs_on, Vector2i.LEFT, 2), _run(runs_on, Vector2i.RIGHT, 2))
+	var before := _run(runs_on, Vector2i.DOWN, 4)
+	var look := _look(at, woods)
+	var pick := ""
+	if behind >= BEHIND and sides >= 1 and before >= 1:
+		if not great:
+			return ""
+		if thickness(at) < GLADE:
+			return _of(look, "low" if h % 3 == 0 else "front", h >> 4) if h % 100 < GLADE_GROWS else ""
+		pick = _great(at, h, look, woods, runs_on, wet)
+		if in_sight.is_valid() and _hides(pick, in_sight):
+			pick = _of(look, "small", h >> 6)
+	else:
+		# Where it is thin its rows are told from its near edge, so a strip two
+		# rows deep has its trees on the nearer one.
+		var row := before if before < 4 else posmod(at.y, SMALL.y)
+		var alone: bool = behind == 0 and before == 0
+		if posmod(row, SMALL.y) == 0 and (posmod(at.x + row / 2, SMALL.x) == 0 or (alone and sides == 0)):
+			pick = _of(look, "small" if behind >= 1 or alone else "low", h >> 6)
+		elif front and h % 100 < FRONT:
+			pick = _of(look, "front", h >> 7)
+	if pick != "" and in_sight.is_valid() and _hides(pick, in_sight):
+		pick = _of(look, "front", h >> 7)
+		if _hides(pick, in_sight):
+			return ""
+	return pick
 
 
-## Each of the woods' `pieces` (on plane cell `plane`) whose foot lies on
-## ground under a snowfield's snow (_under_snow, a map's or the ridge's) as
-## Shade's snowy tree of its height, or his snowy undergrowth, whatever its
-## cell's look; its picture's middle over the white or a cell off it, a round
-## or autumn tree, a bush or a sapling as a green pine of its height
-## (PIX-680: under the snow's edge a big round tree by the pass, leafy bushes
-## and an autumn tree at the Frostgate's foot; its second review: whitened
-## for its middle alone, an autumn tree on green lawn under the Frostgate's
-## south-east stood a lone snowy pine). Piece by piece, as each foot strays:
-## its review found that whitening a whole cell wherever its trees could
-## reach the snow, half a cell either side, took the deepest of three and
-## ruled the ragged edge PIX-598 and PIX-663 tuned, and that whitening a
-## leafy one between two snowy ones flattened it too. The pines leave the
-## edge where it is.
-static func whiten(pieces: Array[Dictionary], plane: Vector2i) -> void:
-	if not PunyTerrain.SNOWFIELDS.any(func(field: String) -> bool: return ReachPlane.rect_of(field).grow(PunyTerrain.SNOW_MARGIN + 2).has_point(plane)):
-		return
-	for i in pieces.size():
-		var piece := pieces[i]
-		var rect: Rect2 = piece["rect"]
-		var was := Vector2i(rect.position / 16)
-		if piece["sheet"] != SHEET or was in TALL[SNOWY] or was in SNOWY_UNDERGROWTH:
-			continue
-		var foot: Vector2 = piece["foot"]
-		var stands := plane + Vector2i(((foot - Vector2(0, 1)) / 16).floor())
-		var h := _hash(plane, 30 + i)
-		if _under_snow(stands):
-			_turn(piece, SNOWY, h)
-		elif was not in TALL["pine"] and was not in SMALL["pine"] and was not in STUMPS \
-				and (_under_snow(plane + Vector2i(((foot - Vector2(0, rect.size.y / 2.0)) / 16).floor()))
-					or BY_THE_SNOW.any(func(step: Vector2i) -> bool: return _under_snow(stands + step))):
-			_turn(piece, "pine", h)
+## Where in its cell (from its top-left) what grows at `at` stands.
+static func foot(at: Vector2i) -> Vector2:
+	var h := _hash(at, 4)
+	return FOOT + Vector2(h % (2 * STRAY.x + 1) - STRAY.x, (h >> 5) % (2 * STRAY.y + 1) - STRAY.y)
 
 
-## `piece` (whiten) as Shade's tree of its height in `kind`; undergrowth
-## under snow his snowy undergrowth.
-static func _turn(piece: Dictionary, kind: String, h: int) -> void:
-	if (piece["rect"] as Rect2).size.y > 16:
-		piece["rect"] = Rect2(TALL[kind][h % TALL[kind].size()] * 16, Vector2(16, 32))
-		return
-	var growth: Array = SNOWY_UNDERGROWTH if kind == SNOWY and not piece.get("tall", false) else SMALL[kind]
-	piece["rect"] = Rect2(growth[h % growth.size()] * 16, Vector2(16, 16))
+static func _great(at: Vector2i, h: int, look: String, woods: Dictionary, runs_on: Callable, wet: Callable) -> String:
+	if look == "green":
+		if woods == REGIONS["deepwood"] and h % GIANTS == 0 and _run(runs_on, Vector2i.UP, 6) >= 6 and _run(runs_on, Vector2i.LEFT, 3) >= 3 and _run(runs_on, Vector2i.RIGHT, 3) >= 3:
+			return GIANT
+		if _noise(Vector2(at) / GROVE, 318) < float(woods["autumn"]) * 1.6:
+			return AUTUMN[(h >> 6) % AUTUMN.size()]
+		if wet.is_valid() and wet.call():
+			return BIRCHES[(h >> 6) % BIRCHES.size()]
+	return _of(look, "great", h >> 6)
 
 
-## Whether the ground on plane cell `plane` lies white: a snowfield's own, or
-## a map's or the ridge's off one (PunyTerrain.snows_at, as tone and
-## KeptGround.ridge_image lay it, PIX-664).
-static func _under_snow(plane: Vector2i) -> bool:
-	var at := ReachPlane.at(plane)
-	return (not at.is_empty() and at["map"] in PunyTerrain.SNOWFIELDS) or PunyTerrain.snows_at(plane)
+static func _look(at: Vector2i, woods: Dictionary) -> String:
+	var groves: Array = woods["groves"]
+	return groves[mini(int(clampf(_noise(Vector2(at) / GROVE, 317) * 1.6 - 0.3, 0.0, 0.999) * groves.size()), groves.size() - 1)]
 
 
-## What stands on a forest or ridge cell `cell` (`tile`, or RIDGE) that grows
-## `choice` (Scatter.choice), in the woods' `look` (look_at; "" for Shade's
-## free tree as picked): [{"sheet", "rect" (on the sheet), "foot"
-## (from the cell's top-left, in pixels), "own" (drawn in its own colours, not
-## the region's tone), "tall" (a tree or a rock, not undergrowth)}], back to
-## front. `short`: no tree taller than its cell, whose crown would hide the
-## foot of a dead tree standing north of it (PIX-659's review); `lone`: one
-## tree, not two (a thicket's second stands 5 px north, a short one's crown
-## in the row above; PIX-661's review: a dead tree two rows north leaves a
-## thicket of two short ones); on RIDGE, where no tree is taller than its
-## cell, a bush in front (`cover`); `edges`: where the wood the crowns cover
-## ends (SOUTH, WEST, EAST), small trees in front (`edge_trees`; where it's
-## short one on its last row, square in the cell).
-static func pieces(tile: String, cell: Vector2i, choice: int, look: String, short := false, lone := short, edges := 0) -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	if choice < 0:
-		return out
-	var h := _hash(cell, 2)
-	var foot := FOOT + Vector2((h % (2 * STRAY.x + 1)) - STRAY.x, ((h >> 5) % (2 * STRAY.y + 1)) - STRAY.y)
-	var medieval := look != ""
-	if choice in UNDERGROWTH_FREE:
-		out.append(_undergrowth(cell, foot, medieval, look))
-		return out
-	if choice == 702:
-		# A rock stays a rock.
-		out.append(_tall(_free(choice, foot)))
-		return out
-	var stand := thickness(cell) if tile == FOREST else (THICKET if tile == RIDGE else 0.5)
-	var thick := stand >= THICKET and not lone
-	if thick:
-		# Two trees share the cell, the second behind the first.
-		var partner := foot + Vector2(PARTNER.x if (h >> 9) % 2 == 0 else -PARTNER.x, PARTNER.y)
-		out.append(_tree(cell, 3, partner, look, medieval, choice, false, short))
-	var glade := stand < GLADE
-	out.append(_tree(cell, 4, foot, look, medieval, choice, thick and not short and (h >> 11) % BIG_ONES == 0, glade or short))
-	if tile == FOREST and not glade and (h >> 13) % 100 < UNDER_TREES:
-		var front := foot + Vector2(-4 if (h >> 9) % 2 == 0 else 4, 3)
-		out.append(_undergrowth(cell, front, medieval, look))
-	if tile == RIDGE and out.all(func(piece: Dictionary) -> bool: return (piece["rect"] as Rect2).size.y <= 16):
-		# By a dead tree, or where both came out small, a bush over the crowns
-		# they leave (PIX-663's review: a small tree more left them in rows).
-		out.append_array(cover(cell, look))
-	if short and edges & SOUTH:
-		# On a last row one small one as low as the edge's, square in the
-		# cell: a cell wide it reaches no dead tree's foot beside, nor below,
-		# its own a trunk.
-		out.append(_tree(cell, 8, FOOT + Vector2(0, _drop(h)), look, medieval, choice, false, true))
-		edges &= ~SOUTH
-	out.append_array(edge_trees(cell, look, choice, edges))
-	return out
+static func _of(look: String, part: String, pick: int) -> String:
+	var pieces: Array = LOOKS[look][part]
+	return pieces[pick % pieces.size()]
 
 
-## The small trees in front where a wood the crowns cover ends at `cell`
-## (`pieces`' `edges`), one of whose trees is `choice` in `look`: two on its
-## last row, EDGE_DROP lower, each a pixel or two astray; one on its last
-## column west or east, toward its side, its foot on the cell's foot so it
-## reaches no dead tree's foot in the row above (MapView._edges keeps it off
-## a side one stands on).
-static func edge_trees(cell: Vector2i, look: String, choice: int, edges: int) -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	var h := _hash(cell, 2)
-	if edges & SOUTH:
-		# Under snow Shade drew his small pines alike, all of a height: one
-		# of the two grows tall, west or east, in two cells of three, never
-		# more than two cells on end without (PIX-680: the Frostgate's rims
-		# ended on a straight band of one tree). So in a pine wood (PINES).
-		var tall: int = [-1, 1, 0][posmod(cell.x + (h >> 24) % 2, 3)] if look in [SNOWY, PINES] else 0
-		for side: int in [-1, 1]:
-			out.append(_tree(cell, 8 + side, FOOT + Vector2(side * 4 + (h >> (16 + side)) % 5 - 2, _drop(h)), look, look != "", choice, false, side != tall, side == tall))
-	for side: int in [WEST, EAST]:
-		if edges & side:
-			out.append(_tree(cell, 10 + side, Vector2(FOOT.x + (SIDE_PUSH if side == EAST else -SIDE_PUSH) + (h >> (22 + side)) % 3 - 1, 16), look, look != "", choice, false, true))
-	return out
+## Whether `piece` standing on a cell would hide something `in_sight`: what
+## lies in the rows its picture rises over, as wide as it is.
+static func _hides(piece: String, in_sight: Callable) -> bool:
+	var drawn := size(piece)
+	var wide := ceili((drawn.x / 2.0 - TILE) / TILE + 0.25)
+	for up in range(0, floori((drawn.y - FOOT.y - 4.0) / TILE) + 1):
+		for x in range(-wide, wide + 1):
+			if (x != 0 or up != 0) and in_sight.call(Vector2i(x, -up)):
+				return true
+	return false
 
 
-static func _drop(h: int) -> int:
-	return EDGE_DROP + (h >> 20) % 3 - 1
+## How far the wood runs on that way, as far as `most`.
+static func _run(runs_on: Callable, way: Vector2i, most: int) -> int:
+	for i in most:
+		if not runs_on.call(way * (i + 1)):
+			return i
+	return most
 
 
-## What stands low and wide over the crowns at `cell` in `look` (COVER), [] in
-## Shade's free look (his crowns' own pines): square in the cell, its foot on
-## the cell's foot, so it reaches no dead tree's foot beside, above or below
-## (`lift` pixels higher, to stand behind what stands on the cell, it reaches
-## as far into the row above); never tall, so it casts nothing at night.
-static func cover(cell: Vector2i, look: String, lift := 0) -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	if look == "":
-		return out
-	var growth: Array = SMALL[SNOWY] if look == SNOWY else COVER
-	var at: Vector2i = growth[_hash(cell, 7) % growth.size()]
-	out.append({"sheet": SHEET, "rect": Rect2(at * 16, Vector2(16, 16)), "foot": Vector2(8, 16 - lift), "own": true})
-	return out
-
-
-## A tree at `foot`: the Medieval Age's in `look` (a big one when `big`, a
-## small one in a glade, a tall one when `tall`), or Shade's free one
-## picked.
-static func _tree(cell: Vector2i, salt: int, foot: Vector2, look: String, medieval: bool, choice: int, big: bool, small := false, tall := false) -> Dictionary:
-	if not medieval:
-		return _tall(_free(choice, foot) if salt == 4 else _free(_free_partner(cell, choice), foot))
-	var h := _hash(cell, salt)
-	var kinds: Array = LOOKS[look][0]
-	var kind: String = kinds[h % kinds.size()]
-	if (h >> 4) % 100 < int(LOOKS[look][1]):
-		kind = "autumn"
-	if big and look not in [SNOWY, PINES]:
-		var at: Vector2i = BIG[(h >> 8) % BIG.size()]
-		return {"sheet": SHEET, "rect": Rect2(at * 16, Vector2(32, 32)), "foot": foot, "own": true, "tall": true}
-	var short := small or (not tall and (h >> 12) % 100 < 22)
-	var from: Dictionary = SMALL if short else TALL
-	var trees: Array = from[kind]
-	var at: Vector2i = trees[(h >> 8) % trees.size()]
-	return {"sheet": SHEET, "rect": Rect2(at * 16, Vector2(16, 16 if short else 32)), "foot": foot, "own": true, "tall": true}
-
-
-## `piece` as a tree or a rock: tall enough to block a lantern's light
-## (PIX-490, NightShadows), as the undergrowth isn't.
-static func _tall(piece: Dictionary) -> Dictionary:
-	piece["tall"] = true
-	return piece
-
-
-## A second free tree for a thicket: another of Scatter's forest picks.
-static func _free_partner(cell: Vector2i, choice: int) -> int:
-	var trees: Array = Scatter.SCATTER["forest"][1]
-	var other: int = trees[_hash(cell, 5) % trees.size()]
-	return other if other != choice else trees[(trees.find(choice) + 1) % trees.size()]
-
-
-static func _free(tile_id: int, foot: Vector2) -> Dictionary:
-	return {"sheet": PUNY, "rect": PunyTerrain.region(tile_id), "foot": foot + Vector2(0, 2), "own": false}
-
-
-static func _undergrowth(cell: Vector2i, foot: Vector2, medieval: bool, look: String) -> Dictionary:
-	var h := _hash(cell, 6)
-	if not medieval:
-		return _free(UNDERGROWTH_FREE[h % UNDERGROWTH_FREE.size()], foot)
-	var growth: Array = SNOWY_UNDERGROWTH if look == SNOWY else UNDERGROWTH
-	var at: Vector2i = growth[h % growth.size()]
-	return {"sheet": SHEET, "rect": Rect2(at * 16, Vector2(16, 16)), "foot": foot + Vector2(0, 2), "own": true}
+## Whether a tree stands on `at` where they are set out every `apart`, each
+## row half a step off the last.
+static func _set_out(at: Vector2i, apart: Vector2i) -> bool:
+	if posmod(at.y, apart.y) != 0:
+		return false
+	return posmod(at.x + posmod(floori(at.y / float(apart.y)), 2) * ((apart.x + 1) / 2), apart.x) == 0
 
 
 ## Rows [from, to) of the canopy's mask into `image` (a cell a texel): 1 in

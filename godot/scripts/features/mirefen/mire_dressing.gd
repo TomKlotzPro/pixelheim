@@ -49,6 +49,8 @@ const HUT_REACH := 48.0
 ## The share (per mille) of the fen's open cells growing a dead tree, and a
 ## reed bed: by the water (within REEDS_NEAR cells of it) and out in the fen.
 const TREES := 60
+const TREES_IN := ["mire_1", "dead_small_1", "mire_2", "dead_small_2"]
+const REEDS_IN := ["reed_1", "reed_2", "reed_3", "reed_4"]
 const REEDS_BY_WATER := 300
 const REEDS_OUT := 40
 const REEDS_NEAR := 2
@@ -128,15 +130,15 @@ static func lay(map: MapData, kept: Dictionary, opened := {}, today := {}) -> Di
 			var roll := (h >> 4) % 1000
 			if not tree and roll >= maxi(REEDS_BY_WATER, REEDS_OUT):
 				continue
-			if clear.has(cell) or Scatter.choice(map.grid, cell) >= 0 or not map.is_walkable(cell):
+			if clear.has(cell) or Scatter.choice(map.grid, cell) != "" or not map.is_walkable(cell):
 				continue
 			if tree:
 				var one: Array[Vector2i] = [cell]
 				if Hamlet.fits(map, one, held, blocks):
-					out["trees"][cell] = (h >> 10) % AshArt.SNAGS.size()
+					out["trees"][cell] = (h >> 10) % TREES_IN.size()
 					blocks.append(cell)
 			elif roll < REEDS_OUT or (roll < REEDS_BY_WATER and _by_water(map, cell)):
-				out["reeds"][cell] = (h >> 14) % MireArt.REED_BEDS
+				out["reeds"][cell] = (h >> 14) % REEDS_IN.size()
 	return out
 
 
@@ -238,24 +240,12 @@ func build(view: MapView, slices: Slicer) -> void:
 			_raise_hut(view, hut))
 	slices.add("decor_mire_trees", func() -> void:
 		for cell: Vector2i in laid["trees"]:
-			var tree := _sprite(MireArt.texture("snag_%d" % laid["trees"][cell]))
-			# Turned and set off its cell's middle a little, as the burnt
-			# land's are (MapView._add_field_decor).
-			var h := absi(hash(cell))
-			tree.flip_h = (h >> 20) % 2 == 1
-			stand_on(view, tree, cell, Vector2((h >> 12) % 5 - 2, -AshArt.SNAG_HEIGHT + TILE))
-			cast(view, Vector2(cell * TILE) + Vector2((h >> 12) % 5 - 2 + TILE / 2.0, TILE), MapView.SNAG_SHADOW.x, MapView.SNAG_SHADOW.y)
+			view.add_wood(TREES_IN[laid["trees"][cell]], Vector2(cell * TILE) + Vector2(TILE / 2.0 + absi(hash(cell)) / 4096 % 5 - 2, TILE - 1))
 			block(view, cell))
 	slices.add("decor_mire_reeds", func() -> void:
 		for cell: Vector2i in laid["reeds"]:
-			var bed := _sprite(MireArt.texture("reeds_%d" % laid["reeds"][cell]))
-			var h := absi(hash(cell))
-			bed.flip_h = (h >> 18) % 2 == 1
-			stand_on(view, bed, cell, Vector2((h >> 9) % 7 - 3, TILE - MireArt.REED_SIZE.y))
-			# Walked through, as tall as the hero (PIX-429), and leaning in
-			# the wind from its foot (PIX-521).
-			see_through(bed)
-			sway(bed, SWAY_REEDS))
+			# Walked through, as tall as the hero (PIX-429).
+			view.add_wood(REEDS_IN[laid["reeds"][cell]], Vector2(cell * TILE) + Vector2(TILE / 2.0 + (absi(hash(cell)) >> 9) % 7 - 3, TILE - 1)))
 	slices.add("decor_mire_wisps", func() -> void:
 		var wisps: Array[Node2D] = []
 		for at: Vector2i in WISPS:

@@ -28,7 +28,6 @@ const DOOR := [
 const SOLID := ["oak", "stump", "chest", "chest_open", "notice"]
 
 static var _door: Texture2D
-static var _oak: AtlasTexture
 
 
 ## Each mark's cell kept clear of the field's decor, and taken when what
@@ -59,20 +58,13 @@ func _stand(view: MapView, mark: Dictionary) -> void:
 	var cell := _cell(mark)
 	match String(mark["look"]):
 		"oak":
-			var tree := Sprite2D.new()
-			tree.texture = oak_texture()
-			tree.position = Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE - 2)
-			tree.offset = Vector2(0, -TILE)
-			tree.material = view.woods_sway
-			tree.set_meta("tall", true)
-			tree.add_to_group("decor")
-			view.actors.add_child(tree)
-			cast(view, tree.position, 2 * TILE * MapView.CROWN_SHADOW.x, 2 * TILE * MapView.CROWN_SHADOW.y)
+			var foot := Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE - 2)
+			view.add_wood(Woods.GIANT, foot)
 			# The door at the foot of the trunk, sorted just before it.
 			var door := Sprite2D.new()
 			door.texture = door_texture()
 			door.centered = false
-			door.position = tree.position + Vector2(-DOOR[0].length() / 2.0, 1)
+			door.position = foot + Vector2(-DOOR[0].length() / 2.0, 1)
 			door.offset = Vector2(0, -DOOR.size())
 			door.add_to_group("decor")
 			view.actors.add_child(door)
@@ -105,15 +97,6 @@ static func _texture(look: String) -> Texture2D:
 			# fingerpost showed no notice).
 			return PunyTerrain.sheet().tile_texture(CampsLayer.PROJECT_BOARD)
 	return PunyProps.texture(PunyProps.CHEST_OPEN if look == "chest_open" else PunyProps.CHEST)
-
-
-## The woods' big round tree, cut once a session (every drawing shares it).
-static func oak_texture() -> Texture2D:
-	if _oak == null:
-		_oak = AtlasTexture.new()
-		_oak.atlas = load(Woods.SHEET)
-		_oak.region = Rect2(Woods.BIG[0] * TILE, Vector2(2 * TILE, 2 * TILE))
-	return _oak
 
 
 ## The little door in HamletArt's inks, drawn once a session.

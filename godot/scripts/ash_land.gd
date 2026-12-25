@@ -446,17 +446,6 @@ static func _lattice(at: Vector2i) -> float:
 	return float(absi(hash(Vector3i(at.x, at.y, 636))) % 1000) / 1000.0
 
 
-## The dead tree a burnt rock cell grows (one of AshArt.SNAGS), or -1: on
-## its own hash, never where the field grew a boulder.
-static func snag(grid: Dictionary, cell: Vector2i) -> int:
-	if Scatter.choice(grid, cell) == BOULDER:
-		return -1
-	var h := absi(hash(Vector3i(cell.x, cell.y, 308)))
-	if h % 100 >= SNAGS:
-		return -1
-	return (h >> 8) % AshArt.SNAGS.size()
-
-
 ## The workings dressing `map`: {pieces: [piece], rails: n, spoil: n,
 ## standing: n}, every piece on a cell not in `bare`; flat ones on open
 ## ground off the roads, standing ones on the rock.
