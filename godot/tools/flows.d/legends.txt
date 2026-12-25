@@ -42,8 +42,8 @@ fit-legend-slain | --map town --at 43,22 --hunted greymaw --legend 0:old_biscuit
 # the tags of its pack, kept off its words, with them). Not under its feet:
 # its goblin stands there (72,53), and its wolf on its right (its review:
 # dropped, they lay across the goblin), so on its left.
-legend-words-aside | --map overworld --at 72,50 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --lang en | nameplates=Duchess:Lv \d+:left | combat field
-legend-words-over | --map overworld --at 72,50 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --walk r,r,r --lang en | nameplates=Duchess:Lv \d+:over | combat field
+legend-words-aside | --map overworld --at 72,50 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --lang en | nameplates=Duchess:\d+:left | combat field
+legend-words-over | --map overworld --at 72,50 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --walk r,r,r --lang en | nameplates=Duchess:\d+:over | combat field
 # Slain, Duchess pays an epic piece of the hero's level with a quirk.
 legend-piece | --map overworld --at 72,50 --hunted greymaw --legend 0:old_biscuit:duchess --day 7 --level 6 topple --lang en | legend=wanted:none week:1 fell:1:duchess:old_biscuit got:\w+:epic:\w+ deed:Duchess | combat quest
 # A legend that fells the hero keeps nothing, as a named monster doesn't.

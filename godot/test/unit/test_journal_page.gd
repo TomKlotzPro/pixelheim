@@ -20,7 +20,7 @@ var _kept := {}
 func before_each() -> void:
 	for key: String in ["hero", "pack", "settlement", "progression", "post", "dirty"]:
 		_kept[key] = GameState.get(key)
-	_kept["discovered"] = GameState.world.discovered
+	_kept["discovered"] = GameState.world.discovered.duplicate(true)
 	_lent = GameStateScript.new()
 	_lent.new_game("Aldegonde", "warrior")
 	for key: String in ["hero", "pack", "settlement", "progression", "post"]:
