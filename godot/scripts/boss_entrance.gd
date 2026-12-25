@@ -89,7 +89,7 @@ func _perform(still: bool) -> void:
 				# Up from the ground, its feet where they stand.
 				var low := enemy.rest_scale * Vector2(1.0, 0.4)
 				body.scale = low
-				body.position.y = enemy.rest_at.y + Juice.FEET * enemy.rest_scale.y * 0.6
+				body.position.y = enemy.rest_at.y + enemy.feet * 0.6
 				_act.tween_property(body, "scale", enemy.rest_scale, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 				_act.parallel().tween_property(body, "position", enemy.rest_at, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			"turn":

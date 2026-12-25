@@ -60,7 +60,8 @@ static func sink(sprite: AnimatedSprite2D, deep: bool, lip := LIP) -> void:
 	var material := sprite.material as ShaderMaterial
 	if material == null:
 		return
-	material.set_shader_parameter("wade", float(SINK) if deep else 0.0)
+	# A grown foe's pixels are the world's (GrownArt): as deep as its kind's.
+	material.set_shader_parameter("wade", float(SINK * int(sprite.sprite_frames.get_meta(&"grown", 1))) if deep else 0.0)
 	material.set_shader_parameter("wade_lip", lip)
 	material.set_shader_parameter("wade_foot", foot(sprite))
 
