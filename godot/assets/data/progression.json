@@ -681,7 +681,7 @@
       },
       "where": "Among the walking stones, in the Deepwood's south-east corner.",
       "accepted": "Big grey brutes, far corner of the Deepwood. I ran. My best basket didn't.",
-      "completed": "Full? I left it EMPTY. ...Forty years I've shaken my stick at them. Do you suppose they'd like a scarf?"
+      "completed": "Full? I left it empty! ...Forty years I've shaken my stick at them. Do you suppose they'd like a scarf?"
     },
     {
       "id": "wenna_smugglers",
@@ -755,7 +755,7 @@
       },
       "where": "On the wet sand of the Sea Cave's far channel, at low tide.",
       "accepted": "The light's old lens is in the Sea Cave's far channel. Low tide only. Mind the crab: claws big as a boat.",
-      "completed": "A BUTTON? Nine years I've rowed the long way round it. ...Not a word to Ola."
+      "completed": "A button? Nine years I've rowed the long way round a button? ...Not a word to Ola."
     },
     {
       "id": "rook_captain",
@@ -1285,10 +1285,10 @@
       },
       "where": "In the goblin diggers' camp, on the valley's north-west slope.",
       "accepted": "Goblin diggers up on the north-west slope took my biscuit tin. Nobody takes the biscuits.",
-      "completed": "They WASHED it? ...Thank you.",
+      "completed": "They washed it? ...Washed it? ...Thank you.",
       "choice": {
         "prompt": [
-          "They WASHED it? ...And one of them's followed you home. He's sat on my crates, holding a sign.",
+          "They washed it? ...And one of them's followed you home. He's sat on my crates, holding a sign.",
           "It says WANT JOB. DIG GOOD. He's spelled both right. Do I hire him?"
         ],
         "options": [
@@ -1894,6 +1894,53 @@
             "text": "Morvax's choice: does Pixelheim want him back?",
             "hint": "Morvax has a question for Pixelheim, fifty years in the asking: does it want him back? He'd rather hear it from the courier.",
             "elderHint": "He has something to ask, and he's never once asked anyone for anything. Don't make him wait, courier. Not another fifty years."
+          }
+        ]
+      },
+      {
+        "title": "The First Lamp",
+        "about": "After the credits: why go down the Kings' Vault (FirstLamp, features/first_lamp/). It `opens` with Morvax's answer: until then none of its steps counts as met, so a hero already down the Vault still owes him one. Fafnyr remembers the first lamp off Pixelheim's gate (story.json's `lamp`), the courier carries it home (`posted`: pieces of the Post delivered), and Aske hangs it back at night (story.json's scene `first_lamp`). What was already done down there counts, and nobody is sent back for it. A step's `at` is its cell on `mapId`.",
+        "opens": {"kind": "chosen"},
+        "steps": [
+          {
+            "id": "vault_door",
+            "when": {"kind": "seen", "sceneId": "vault_door"},
+            "mapId": "mountain_road",
+            "at": [12, 3],
+            "text": "See the door under the summit",
+            "hint": "Not everything in the kings' hoard has corners: Fafnyr remembers a small brass lamp, the first off Pixelheim's own gate. The door is under the summit, at the top of the mountain road.",
+            "elderHint": "The first lamp? My gran said it hung on the gate till the kings came for it. I thought she'd made it up. Up the road, courier, under the summit."
+          },
+          {
+            "id": "heirlooms",
+            "when": {"kind": "posted", "pieces": ["heir_cup", "heir_pick", "heir_banner", "heir_bell"]},
+            "optional": true,
+            "text": "Carry home what the kings took from the four other places",
+            "hint": "Each of the Vault's guardians sits on something taken from somebody. Once one is down, a parcel from Fafnyr turns up in the morning's post. No hurry: the lamp is at the bottom either way.",
+            "elderHint": "They took from everybody, the kings. A cup here, a bell there. If it turns up in the post, take it home. It's waited long enough."
+          },
+          {
+            "id": "hollow_king",
+            "when": {"kind": "hunted", "named": "hollow_king"},
+            "text": "Settle with the Hollow King, at the bottom of the Vault",
+            "hint": "The last of the old kings sits on the hoard, five floors down, and the lamp stands by his throne. One way or another, he has to let go of it.",
+            "elderHint": "He's sat on other people's things for a hundred years. Go and tell him that's long enough."
+          },
+          {
+            "id": "lamp_home",
+            "when": {"kind": "posted", "pieces": ["heir_gate"]},
+            "text": "Carry the first lamp home to Aske",
+            "hint": "The first lamp is in the satchel. Aske lights Pixelheim's lamps: he'll know which hook it goes on.",
+            "elderHint": "Is that it, in your satchel? No, don't show me. Show Aske. I'll see it when it's lit."
+          },
+          {
+            "id": "lamp_lit",
+            "when": {"kind": "seen", "sceneId": "first_lamp"},
+            "mapId": "town",
+            "at": [40, 4],
+            "text": "Be at the town's gate after dark",
+            "hint": "Aske is hanging the first lamp back on the gate tonight, at the top of the road out of town.",
+            "elderHint": "Tonight, at the gate. Everything else you've brought us was fifty years late, courier. Be on time for this one."
           }
         ]
       }

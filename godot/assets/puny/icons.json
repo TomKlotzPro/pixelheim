@@ -217,7 +217,8 @@
     "thursday_billhook": "free/iron-weapons.png@10,13",
     "bone_dry_boots": "survival-rpg-icons/Armour/Leather-Boots-03.png",
     "skaters_ring": "jewelry-rpg-icons/Rings/Ring-42.png",
-    "brakemans_cap": "armour-rpg-icons/headgear.png@29,22"
+    "brakemans_cap": "armour-rpg-icons/headgear.png@29,22",
+    "rolfs_nightcap": "drawn@nightcap"
   },
   "ailments": {
     "poison": "puny-skills/Indicators/Symbol Indicator/Poisoned-Indicator.png",
@@ -592,6 +593,13 @@
       "vitality_heal",
       "light_barrier"
     ]
+  },
+  "hoard": {
+    "goblet": "survival-rpg-icons/Metal/Metal-Large-Cup-01.png",
+    "sceptre": "free/gold-weapons.png@5,10",
+    "plate": "survival-rpg-icons/Armour/Metal-Shield-04.png",
+    "chain": "jewelry-rpg-icons/Necklaces/Necklace-55.png",
+    "hat": "armour-rpg-icons/headgear.png@12,28"
   },
   "screens": {
     "inventory": "survival-rpg-icons/Tools/Backpack-05.png",

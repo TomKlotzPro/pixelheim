@@ -502,6 +502,11 @@
       "name": "Old Tomas",
       "once": [
         {
+          "id": "lamp_tomas",
+          "when": [{"kind": "seen", "sceneId": "first_lamp"}],
+          "line": "There was always a hook over that gate. In my day we thought it was for hats."
+        },
+        {
           "id": "after_tomas",
           "when": [{"kind": "chosen"}],
           "line": "In my day nobody freed a dragon. You complained about him, and then you died. ...I prefer your way."
@@ -613,6 +618,11 @@
       "sprite": "child",
       "name": "Pip",
       "once": [
+        {
+          "id": "lamp_pip",
+          "when": [{"kind": "seen", "sceneId": "first_lamp"}],
+          "line": "The dragon lit it with a tiny, tiny breath! I've been practising on my soup. It's cold now. The soup."
+        },
         {
           "id": "after_pip",
           "when": [{"kind": "chosen"}],
@@ -1377,6 +1387,11 @@
       "name": "Sergeant Ulla",
       "once": [
         {
+          "id": "lamp_ulla",
+          "when": [{"kind": "seen", "sceneId": "first_lamp"}],
+          "line": "Thirty years on a barricade, keeping folk out. Now it's a gate with a lamp on, and I say good evening to people. It's exhausting."
+        },
+        {
           "id": "after_ulla",
           "when": [{"kind": "chosen"}],
           "line": "My wardens asked what rank you hold. I said courier. They saluted anyway. I let them."
@@ -1476,6 +1491,11 @@
       "name": "Aske the Hermit",
       "once": [
         {
+          "id": "lamp_aske",
+          "when": [{"kind": "seen", "sceneId": "first_lamp"}],
+          "line": "Forty-one to light at dusk, and one that's always lit. I still go up and look at it. Professional interest."
+        },
+        {
           "id": "after_aske",
           "when": [{"kind": "chosen"}],
           "line": "Liane said she'd blow her lantern out when they all came home. You brought it down to the others, so I blew it out for her. Then I lit it again. It's a good lamp."
@@ -1543,6 +1563,10 @@
     "hunt": [
       "They say you killed {beast}. I'll believe it when I see the head. ...Oh. That's the head.",
       "So {beast} is gone! My mother won't believe it. I barely believe it."
+    ],
+    "settled": [
+      "They say you gave {beast} his gold back. BACK! Is that allowed?",
+      "So {beast} is asleep at last, and nobody had to hit him. My mother won't believe it."
     ],
     "wish": [
       "Have you seen {wish}? Up overnight. I heard hammering and thought it was the goose.",

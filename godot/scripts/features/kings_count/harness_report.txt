@@ -1,0 +1,4 @@
+# The Hollow King's count: `field | says`, as the core's
+# (scripts/harness_report.txt), which it joins after its head, by name; its
+# function is `field_count(report)` in feature.gd.
+count | while the Hollow King keeps his hall: his things on the pile of them all, the one the hero carries, and how many this visit were put back and lost to a blow on him (2/5 carries plate put 3 lost 1)

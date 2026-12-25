@@ -572,6 +572,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/farmland/feature.gd` — The farmland round the town on the Reach in the harness (PIX-397)
 - `scripts/features/feature.gd` — A feature that plugs itself in from a folder of its own (PIX-361): its harness flags, presets, report fields, look book shots and map layers, beside the core's.
 - `scripts/features/features.gd` — Every feature under scripts/features/ (PIX-361), found once: each folder there is one, its feature.gd a Feature, in the folders' name order.
+- `scripts/features/first_lamp/feature.gd` — The First Lamp, in the world: Fafnyr's words and the lamp found, then the night it is hung back on the gate (the rules and the lamp are FirstLamp's)
+- `scripts/features/first_lamp/first_lamp.gd` — The First Lamp, the main story's last chapter, once Morvax has his answer
 - `scripts/features/fishing/feature.gd` — A bite on the line (PIX-620): E on a fishing spot casts a FishingLine and E again pulls it, on the float's dip or not
 - `scripts/features/fishing/fishing_line.gd` — A line out on the water (PIX-620): the float sits, then dips, and E on the dip lands the catch.
 - `scripts/features/grudge/feature.gd` — The one that got away in the harness (PIX-622)
@@ -579,6 +581,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/home_improvements/feature.gd` — The house's improvements in the harness (PIX-628)
 - `scripts/features/jetty/feature.gd` — A pier standing in the sea in the harness (PIX-521)
 - `scripts/features/jetty/jetty.gd` — A pier standing in the sea (PIX-521, the audit of the world's small art: Saltmere's jetty was Shade's bridge planks laid flat on open sea, « no piles, no shadow on the water, no head at the end and no mooring posts, and the moored boats tied to nothing »).
+- `scripts/features/kings_count/feature.gd` — The Hollow King's count in the game: its map layer (KingsCountLayer), E and its cap
+- `scripts/features/kings_count/kings_count.gd` — The Hollow King's count (the Kings' Vault's idea to play with)
+- `scripts/features/kings_count/kings_count_layer.gd` — The Hollow King's things and his pile (KingsCount) laid in his hall, under everyone who walks there, while he keeps it, and once he has it all back.
 - `scripts/features/lamps/feature.gd` — The lamps in the harness (PIX-323, PIX-324; PIX-361's first feature)
 - `scripts/features/landmarks/feature.gd` — The open country's landmarks in the harness
 - `scripts/features/landmarks/landmarks.gd` — The open country's landmarks: something worth stopping for on every screen of it.
@@ -615,6 +620,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/village_remembers/evenings.gd` — Where a few villagers spend their evenings (npcs.json `evening`: a map, a cell, the way they face and what they say there), each for a reason that says who they are
 - `scripts/features/village_remembers/feature.gd` — The village remembers, in the world: Fafnyr's traces as the hero comes on them, his answer to Maren for the roofs and the wood by her wall, his mornings on Hilda's chimney
 - `scripts/features/village_remembers/remembers.gd` — What the valley keeps of Fafnyr, before the collar comes off and after.
+- `scripts/features/watch_bells/bells_layer.gd` — The watch bells hung on a floor that has any (WatchBells).
+- `scripts/features/watch_bells/feature.gd` — The Greyhold cellars' watch bells in the harness and at the hero's hand
+- `scripts/features/watch_bells/watch_bells.gd` — The watch bells of the Greyhold cellars (their idea to play with)
 - `scripts/features/wayside_moments/feature.gd` — Wayside moments in the world and the harness (PIX-625).
 - `scripts/features/wayside_moments/wayside_moments.gd` — Someone by the road (PIX-625, After an hour's proposal 11): at most one small scene a day, so a road walked ten times can still say "what's this?".
 - `scripts/features/waysides/feature.gd` — The Reach's wayside lanterns in the harness (PIX-397, step 4)

@@ -1,0 +1,3 @@
+# The First Lamp's report field: `field | says`, as the core's
+# (scripts/harness_report.txt), which it joins after its head, by name.
+gatelamp | the first lamp on the town's gate: cold (hung, the scene not come to its lighting) or lit

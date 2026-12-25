@@ -15,7 +15,7 @@
 #
 # quick looks at the branch's diff against origin/main: its commits since the
 # two parted, what isn't committed yet and new files. It runs
-# - the release, catalogue and README layout checks (python, a second; the
+# - the release, catalogue, changed lines (said.py) and README layout checks (python, seconds; the
 #   tools' own tests too when godot/tools/*.py, the export presets or a
 #   workflow in .claude/workflows/ changed);
 # - the import, only when the diff touches art, sound, fonts, scripts,
@@ -475,6 +475,7 @@ if [[ $python_tests == 1 ]]; then
 fi
 step release "release check" python3 tools/release.py --check
 step i18n "current" python3 tools/i18n.py --check
+step said "still expected" python3 tools/said.py "$base"
 step layout "current" python3 tools/layout.py --check
 if [[ -n $import ]]; then
 	import_now

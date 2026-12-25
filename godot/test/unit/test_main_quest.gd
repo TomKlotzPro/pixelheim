@@ -47,9 +47,9 @@ func _names_something_real(step: Dictionary) -> void:
 			assert_string_contains(String(chapter.get("about", "")), "builds it", "%s: its chapter says what builds it" % step["id"])
 			assert_true(step.has("mapId"), "%s leads somewhere meanwhile" % step["id"])
 		"chosen":
-			# Morvax's choice (PIX-253 step 10): the story's last step, its
-			# answers each an ending with its scene.
-			assert_eq(step["id"], MainQuest.steps()[-1]["id"], "%s: the story's last word" % step["id"])
+			# Morvax's choice (PIX-253 step 10): the last step before the
+			# credits, its answers each an ending with its scene.
+			assert_eq(step["id"], MainQuest.chapters()[7]["steps"][-1]["id"], "%s: the story's last word" % step["id"])
 			for choice: Dictionary in Homecoming.choices():
 				assert_true(Cutscene.scenes().has(Story.ending_scene(choice["id"])), "%s: %s has its ending" % [step["id"], choice["id"]])
 		"project":
@@ -61,8 +61,15 @@ func _names_something_real(step: Dictionary) -> void:
 			stories.append(Letters.scene_id())
 			# A letter's answer read where it waits (PIX-255: Hale's order book).
 			stories.append_array(Letters.readings().map(func(entry: Dictionary) -> String: return entry["sceneId"]))
+			# Or a scene of the last chapter: the Vault's door, the gate at night.
+			stories.append_array([Vault.FIRST_WORD, FirstLamp.SCENE])
 			assert_has(stories, when["sceneId"], "%s: one of Maren's stories, her tin, or a letter's answer" % step["id"])
+		"posted":
+			for piece_id: String in when["pieces"]:
+				assert_false(Post.piece(piece_id).is_empty(), "%s: %s is a piece of the Post" % [step["id"], piece_id])
 		"hunted":
+			if when["named"] == Depths.boss(Vault.DUNGEON):
+				return
 			var relic: Array = Relics.all().filter(func(entry: Dictionary) -> bool: return entry["named"] == when["named"])
 			assert_eq(relic.size(), 1, "%s: a relic's chapter boss" % step["id"])
 			# Since the letters (PIX-253) the relics come in the story's order.
@@ -132,13 +139,16 @@ func test_the_night_of_bells_follows_the_night() -> void:
 	assert_eq(_next(), "morvax_choice", "once the collar is off, for good")
 	assert_eq(MainQuest.continued(state.progression, state.settlement), "", "no card: home is written")
 	state.mark_seen(Story.ending_scene(Homecoming.STAY))
-	assert_eq(_next(), "", "his choice made, the story is told")
+	assert_eq(_next(), "vault_door", "his choice made, the last chapter's reason to go down the Vault")
+	state.mark_seen(FirstLamp.SCENE)
+	assert_eq(_next(), "", "the first lamp lit, the story is told")
 	assert_eq(MainQuest.objective(state.progression, state.settlement), "")
 	assert_eq(MainQuest.hint(state.progression, state.settlement), "Pixelheim is safe. The mountain is quiet, and the tavern isn't.")
 
 
 func test_the_end_is_quiet() -> void:
 	state.mark_seen(Story.ending_scene(Homecoming.HOME))
+	state.mark_seen(FirstLamp.SCENE)
 	assert_eq(_next(), "")
 	assert_eq(MainQuest.objective(state.progression, state.settlement), "", "no line once it's done")
 	assert_string_contains(MainQuest.hint(state.progression, state.settlement), "Pixelheim is safe")
