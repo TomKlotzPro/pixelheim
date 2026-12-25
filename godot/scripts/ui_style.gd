@@ -493,7 +493,7 @@ static func plank_ink(lit: bool) -> Color:
 	return LAMP if lit else INK
 
 
-## A tab (PIX-385: the journal's, the codex's, the dialogue's name): the
+## A tab (PIX-385: the journal's, the dialogue's name): the
 ## kit's, lit brass when `chosen`. Its
 ## words stand 2 px further in on the left and 3 on the right (PIX-533):
 ## Nunito's last letter has no trailing pixel, and the kit's face has a
