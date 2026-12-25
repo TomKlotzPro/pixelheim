@@ -10,8 +10,7 @@ class_name LampArt
 ## lamps come in two more looks (PIX-524: every lamp was the one post): a
 ## lamp on a bracket for a house's corner and the square's post with a
 ## lantern either side (`look`).
-## The hero's own Tin Lantern hangs in their hand (PIX-530, `hand`), its
-## glass lit over it in the dark (`hand_glass`).
+## The hero's own Tin Lantern hangs at their belt (HeroArt.lantern).
 ## Pictures are rows of characters, one a pixel, keyed in PALETTE: art made
 ## in code, not cut from a sheet.
 
@@ -184,7 +183,7 @@ static func post() -> ImageTexture:
 	return look("post")["cold"]
 
 
-## The Tin Lantern on Odo's shelf and in the pack (PIX-535), HAND at an
+## The Tin Lantern on Odo's shelf and in the pack (PIX-535), at an
 ## icon's size: its ring, its iron cap, the candle seen through its glass
 ## and its foot, as wide and tall as Shade's icons beside it in a list (his
 ## tile for it read as a small brazier, half their size).

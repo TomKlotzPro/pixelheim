@@ -13,8 +13,10 @@ const GREY := 0.08
 const MIXED := 0.5
 ## Icons in another colour than the piece's, for Tom to settle (PIX-335):
 ## the free armours sheet's olive cloaks against the violet looks, the frost
-## set's brown leather and white fur against its ice.
-const OTHER_ICON := ["shadow_cloak", "grave_ward", "frost_hood", "frostweave_robe", "frost_mitts", "frost_boots"]
+## set's brown leather and white fur against its ice; and four whose icon is
+## still to be drawn after our own wardrobe.
+const OTHER_ICON := ["shadow_cloak", "grave_ward", "frost_hood", "frostweave_robe", "frost_mitts", "frost_boots",
+	"scaled_mail", "greymaw_hood", "ranger_jerkin", "nobodys_cloak"]
 
 
 func test_worn_gear_wears_its_icons_colour() -> void:

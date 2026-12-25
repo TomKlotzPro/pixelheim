@@ -11,9 +11,9 @@ const FLASH_SECONDS := 0.1
 const KILL_FLASH_SECONDS := 0.18
 const DISSOLVE_SECONDS := 0.45
 ## The hero's flash leaves texels darker than this as they are (PIX-497):
-## Shade's outline, (4, 4, 4) of 255, so the hero keeps their shape under a
-## bite's spark where a foe goes white whole.
-const HERO_KEEP := 0.05
+## our outline, 2e2036, so the hero keeps their shape under a bite's spark
+## where a foe goes white whole.
+const HERO_KEEP := 0.215
 ## The hero's shapes: setting off (taller, with the walk's first frame, the
 ## rise off the back foot: PIX-243), settling when the walk stops (a little
 ## wider, the weight coming down onto both feet), landing a roll (wider), a
@@ -33,10 +33,9 @@ const FELL := 1.5
 ## drawn up tall for the finisher, which comes down wide.
 const CHAIN: Array[Array] = [[SWING, 0.16], [Vector2(1.06, 0.94), -0.2], [Vector2(0.84, 1.18), -0.3]]
 const SPRING_SECONDS := 0.16
-## How far below a sprite's centre its feet stand (Shade's 32px frames: a
-## standing hero's feet end at row 23, 7 below the middle; a step reaches a
-## row lower): a squash keeps them on the ground. It was 16, from older 64px
-## frames, so every squash lifted the feet off the ground or sank them in.
+## How far below a sprite's centre its feet stand in the bought sheets a few
+## foes still come from (FigureArt.feet says it of ours): a squash keeps them
+## on the ground.
 const FEET := 7.0
 ## The slash's arc: how far ahead of the hero, how long it lingers, and its
 ## colour by the weapon in hand (a staff's arcane, a blade's by its rarity).

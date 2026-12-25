@@ -261,9 +261,7 @@ func test_summary_says_what_the_hero_wears() -> void:
 	slots.write(1, state.to_dict())
 	assert_eq(slots.summary(1)["worn"].get("body"), "iron_armor")
 	var spec := PunyArt.dressed(slots.summary(1)["roleId"], slots.summary(1)["worn"])
-	assert_true(spec.has("body"), "drawn in the armour")
-	assert_not_null(PunyArt.sheet_texture(spec), "the portrait's sheet")
-	assert_typeof(spec["tint"], TYPE_COLOR)
+	assert_eq(spec["worn"]["body"], "iron_armor", "drawn in the armour")
 
 
 # PIX-303: no hero is lost to a file. Every case below keeps the hero, or

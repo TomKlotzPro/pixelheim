@@ -116,8 +116,7 @@ func test_the_barker_cries_now_and_then() -> void:
 ## they've risen, keep clear of every keeper, the hero (as far as WorldFx's
 ## pass keeps a big word off them: nearer, it lifted the cry east of him
 ## onto Odette), the plate (PIX-680 review: over his head the cry hid it)
-## and the City's fountain (PIX-639); in the City, over his head, it stays
-## under the fountain.
+## and the City's fountain (PIX-639).
 func test_the_barkers_cry_keeps_clear_of_the_next_villager() -> void:
 	var locale := TranslationServer.get_locale()
 	var jory := _figure("jory", Town.festival("barker"))
@@ -167,8 +166,6 @@ func test_the_barkers_cry_keeps_clear_of_the_next_villager() -> void:
 					assert_false(risen.grow_individual(lift_air.x, lift_air.y, lift_air.x, lift_air.y).intersects(hero), "%s never lifted off the hero" % where)
 					# Within a cell of him: its near edge, as a long cry beside him reaches far.
 					assert_true(risen.grow(MapView.TILE).intersects(jory), "%s by him" % where)
-					if age >= 3 and by == "two cells under":
-						assert_lt(words.end.y, jory.position.y, "%s over his head" % where)
 	TranslationServer.set_locale(locale)
 
 

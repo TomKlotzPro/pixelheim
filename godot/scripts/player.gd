@@ -105,7 +105,6 @@ var striking := false
 var drinking := ""
 var _drink_left := 0.0
 var _drink_ready_at := 0.0
-var _flask: Sprite2D
 ## Drinks taken so far, for the harness's report.
 var drunk := 0
 ## Poison, burn and stun on the hero (web turns run on a 1s clock).
@@ -546,14 +545,6 @@ func _drink(item_id := "") -> void:
 	world.messages.withdraw(refused)
 	refused = ""
 	Sound.play("item_use")
-	_flask = Sprite2D.new()
-	_flask.texture = ItemIcons.texture(drinking)
-	_flask.position = Vector2(0, -22)
-	add_child(_flask)
-	if not GameState.settings.reduce_motion:
-		var tip := _flask.create_tween()
-		tip.tween_property(_flask, "position:y", -26.0, _drink_left * 0.3).set_ease(Tween.EASE_OUT)
-		tip.tween_property(_flask, "rotation", deg_to_rad(-120.0 if facing == Vector2.LEFT else 120.0), _drink_left * 0.4)
 
 
 ## The drink going down, through a hit or a stun: neither wastes it.
@@ -564,7 +555,7 @@ func _tick_drink(delta: float) -> void:
 	if _drink_left > 0.0:
 		return
 	var item_id := drinking
-	_put_flask_away()
+	drinking = ""
 	var was := GameState.hero.hp
 	# Kept if they were made whole meanwhile.
 	if not GameState.upkeep.use_item(item_id)["used"]:
@@ -574,13 +565,6 @@ func _tick_drink(delta: float) -> void:
 		world.hud.hint_learnt("heal")
 	world.fx.skill_flash(global_position, Color(0.5, 1.0, 0.6), true)
 	world.fx.float_number(GameState.hero.hp - was, global_position + OVER, Color(0.5, 1, 0.6), false, self)
-
-
-func _put_flask_away() -> void:
-	drinking = ""
-	if _flask != null:
-		_flask.queue_free()
-		_flask = null
 
 
 ## A press (PIX-439): done now if the hero can, else kept `seconds` in place
@@ -1265,7 +1249,7 @@ func _die() -> void:
 	dead = true
 	_shadow.visible = false
 	_kept_until = -1.0
-	_put_flask_away()
+	drinking = ""
 	Sound.play("defeat")
 	Sound.play("hero_death")
 	_end_swing()

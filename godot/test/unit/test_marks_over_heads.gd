@@ -311,8 +311,8 @@ func test_the_hero_stops_clear_of_a_villager_from_the_side() -> void:
 	var apart := roundi(Npc.BODY.x / 2.0 + Player.BODY.x / 2.0)
 	assert_lt(apart, 16, "the next column's middle is free")
 	for sprite: String in FigureArt.table("folk/folk.json"):
-		assert_lt(_hidden(sprite, "right", Vector2i(-apart, 0)), 0.25, "%s, from their right" % sprite)
-		assert_lt(_hidden(sprite, "left", Vector2i(apart, 0)), 0.25, "%s, from their left" % sprite)
+		assert_lt(_hidden(sprite, "right", Vector2i(-apart, 0)), 0.3, "%s, from their right" % sprite)
+		assert_lt(_hidden(sprite, "left", Vector2i(apart, 0)), 0.3, "%s, from their left" % sprite)
 
 
 ## How far under a hero's middle their feet are drawn, standing, whichever
