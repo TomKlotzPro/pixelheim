@@ -396,8 +396,9 @@ class Sheet extends StyleBox:
 			return
 		var leather := UiStyle.desk("corners")
 		var side := Vector2.ONE * leather.get_height()
+		var out := rect.grow(4)
 		for i in 4:
-			var at := rect.position + (rect.size - side) * Vector2(i % 2, i / 2) + Vector2(4 * (i % 2) * 2 - 4, 4 * (i / 2) * 2 - 4)
+			var at := out.position + (out.size - side) * Vector2(i % 2, int(i > 1))
 			leather.draw_rect_region(item, Rect2(at, side), Rect2(Vector2(side.x * i, 0), side))
 
 
@@ -459,8 +460,8 @@ static func _style(texture: Texture2D, border: int, padding: int) -> StyleBoxTex
 	return style
 
 
-## A picture of the desk's by its name, kept: one a `_draw` loads and lets go is freed
-## before it is on the screen.
+## A picture of the desk's by its name, kept: one a `_draw` loads and lets go
+## is freed before it is on the screen.
 static func desk(name: String) -> Texture2D:
 	if not _frames.has(name):
 		_frames[name] = load(DESK + name + ".png")
@@ -591,7 +592,6 @@ static func button(text: String, action: Callable, key := "") -> Button:
 	node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	sized(node, TEXT)
 	focus(node, false)
-	node.add_theme_stylebox_override("disabled", plank(false, 6, true))
 	node.add_theme_color_override("font_disabled_color", Color(FADED, 0.7))
 	node.pressed.connect(action)
 	if key != "":
@@ -644,12 +644,16 @@ static func button_keyed(node: Button, key: String, text: String) -> void:
 
 
 ## A button with focus (the chosen tab or menu line): a red ribbon, under
-## the mouse and pressed too, so its words are always the ones for its face.
+## the mouse, pressed and (faded) when it can't be, so its words are always
+## the ones for its face.
 static func focus(button: Button, on := true) -> void:
 	button.set_meta("chosen", on)  # what play.py's `focus` reads (PlayBridge.chosen)
 	button.add_theme_stylebox_override("normal", _piece("button_chosen", 6) if on else plank(false, 6))
 	button.add_theme_stylebox_override("hover", _piece("button_chosen", 6) if on else plank(true, 6))
 	button.add_theme_stylebox_override("pressed", _piece("button_chosen_pressed" if on else "button_pressed", 6))
+	var off := _piece("button_chosen", 6) if on else plank(false, 6, true)
+	off.modulate_color = Color(1, 1, 1, 0.6 if on else 1.0)
+	button.add_theme_stylebox_override("disabled", off)
 	button.add_theme_color_override("font_color", plank_ink(on))
 	for state: String in ["font_hover_color", "font_pressed_color"]:
 		button.add_theme_color_override(state, plank_ink(true) if on else LAMP)
