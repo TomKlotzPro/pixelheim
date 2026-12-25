@@ -2,7 +2,10 @@ shader_type canvas_item;
 // A drawing told by its shape alone, on the codex's pages (CodexScreen): the
 // beast not met yet, its outline in pencil and its inside struck through
 // every third pixel, or the shade a drawing throws on its page. One texel is
-// one pixel of the art.
+// one pixel of the art. Its colours, and the modulate, reach it already linear
+// on the app's canvas (linear.gdshaderinc).
+
+#include "res://shaders/linear.gdshaderinc"
 
 uniform vec4 line : source_color;
 // Its inside: the stroke every third pixel, and the paper between.
@@ -27,6 +30,6 @@ void fragment() {
 	}
 	ivec2 at = ivec2(UV / px);
 	vec4 inside = (at.x + at.y) % 3 == 0 ? stroke : paper;
-	COLOR = (round_it < 0.5 ? line : inside) * tint;
-	COLOR.a *= step(0.5, texture(TEXTURE, UV).a);
+	vec4 told = round_it < 0.5 ? line : inside;
+	COLOR = vec4(to_canvas(to_display(told.rgb) * to_display(tint.rgb)), told.a * tint.a * step(0.5, texture(TEXTURE, UV).a));
 }

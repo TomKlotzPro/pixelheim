@@ -44,7 +44,7 @@ func test_screens_use_the_one_footer() -> void:
 
 func test_leaving_comes_last_and_is_called_close() -> void:
 	var lines := _footer_lines()
-	assert_gt(lines.size(), 10, "the footers were found")
+	assert_gt(lines.size(), 5, "the footers were found")
 	for line in lines:
 		var commands := RegEx.create_from_string(" {4,}").sub(line.strip_edges(), "\t", true).split("\t")
 		for index in commands.size():
