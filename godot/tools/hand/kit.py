@@ -44,6 +44,7 @@ PAINTBOX = {
     'ash':     ['2e2434', '493e4a', '665a62', '857a7c', 'a39a97', 'c4bcb4'],
     'cinder':  ['3a2a40', '5a4450', '78605f', '977d73', 'b39a88', 'ccb59c', 'e2d0b5'],
     'soil':    ['3f2a40', '5a3c47', '78524f', '976d5c', 'b48a6e', 'd0aa86'],
+    'fen':     ['182c3a', '213d3c', '31543f', '4c6f49', '7d9457', 'b9c47e'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

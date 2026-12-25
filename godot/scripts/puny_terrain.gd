@@ -50,7 +50,7 @@ const TINTS := {
 	# The mountain road's trodden way through the ash (REGION_PATHS).
 	"trodden": Color(0.62, 0.52, 0.4),
 	# Rock by the ash, burnt (PIX-308, AshLand.burnt): a sooty grey-brown,
-	# its grassy top scorched (open_ground.gdshaderinc).
+	# its grassy top the ash's (meadow.gdshaderinc).
 	"burnt_rock": Color(0.43, 0.4, 0.38),
 	# The ash healed to bare earth round a lamp (PIX-323): dark, fresh soil,
 	# neither the ash nor the road's dirt; never scorched.

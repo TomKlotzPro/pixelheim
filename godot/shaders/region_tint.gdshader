@@ -307,7 +307,7 @@ vec2 tone_read(vec2 at) {
 // the snow's walk (PunyTerrain.snow_mask) a cell long stood as a straight
 // side, snow and ash meeting in squares under the Frostgate. Not along a
 // road (the pass's stone, the mountain road's trodden way: PunyTerrain
-// .REGION_PATHS), whose bank keeps its own clean line (snow_road). Only on a
+// .REGION_PATHS), whose bank keeps its own clean line. Only on a
 // map whose masks hold snow (`snow_edge`, PunyTerrain.holds_snow, PIX-681:
 // its two tint reads and two noises a pixel cost the town and the City too).
 // Snow is the snow's tone itself (PunyTerrain.TINTS), as a road's is: by its

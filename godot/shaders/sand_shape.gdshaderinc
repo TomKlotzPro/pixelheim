@@ -37,7 +37,7 @@ const vec3 SAND_INKS[4] = vec3[4](
 );
 const vec3 SAND_FLECKS[2] = vec3[2](vec3(0.718, 0.635, 0.282), vec3(0.776, 0.678, 0.353));
 // How far the road's dirt edge wanders out over the sand (art pixels; in, at
-// most the road's ROAD_IN, clear of RoadWear's ruts), on bends as the sand's
+// most the road's ROAD_IN, clear of its ruts), on bends as the sand's
 // own: some 5.5 pixels past the road's cells, it stays inside the sand's.
 // Where the mask's alpha is SandShape.WORN_IN (the sea a cell off) only in.
 const float SAND_ROAD_OUT = 6.0;

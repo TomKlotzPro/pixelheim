@@ -4,21 +4,21 @@ class_name Streets
 ## Pixelheim's street and square flat yellow dirt from the Ashes to the City
 ## (its "lamplit avenues" dirt with a tiny fountain), Greyhold's courtyard
 ## flat grey with dithered paths on it, and the Frostgate's road a blur. Now
-## the town's streets show its age: trodden dirt in the Ashes and the Hamlet
-## (RoadWear's ruts), gravel with edge stones from the Village, Upper Street
+## the town's streets show its age: trodden dirt in the Ashes and the
+## Hamlet, gravel from the Village, Upper Street
 ## and the gate road cobbled in the Town, and in the City every street
 ## cobbled, the square and the avenue to the gate in sandstone flags.
 ## The square is laid by a mason (PIX-522: it was the flattest thing on
 ## screen, the Town's gravel bare sand over 17x9 cells, the City's three
 ## stones rectangles with hard seams and a brick mat under the fountain): a
 ## border course of setts round its outer ring from the Town, mossy flags
-## inside it with grass in their joints off the ways its folk walk
-## (RoadWear), and in the City sandstone with a rosette of basket weave
+## inside it with grass in their joints off the ways its folk walk, and in
+## the City sandstone with a rosette of basket weave
 ## round the fountain and a line of it from the hall's door. Greyhold's courtyard is laid as the Town's square is
 ## (PIX-593: it was one grey flag all over, its paths ruts ruled across it
 ## in a cross): the border course of setts inside its walls, mossy flags
 ## with grass in their joints, and its ways, from the gate to the keep and
-## from wall to wall, in the grey flags, scuffed (PIX-337: cobbles on grey
+## from wall to wall, in the grey flags, worn (PIX-337: cobbles on grey
 ## flags didn't show, by night least; PIX-399: no sand cross); the Frostgate's
 ## observatory stands in a flagged yard at the end of a cobbled road.
 ## Which cells take which look is data (assets/data/streets.json: a map's

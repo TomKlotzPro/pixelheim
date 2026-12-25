@@ -11,8 +11,8 @@ extends RefCounted
 ## cells, each by its weight, into one field: a turn rounds out on its outside
 ## and fills in on its inside, and a lane's last cells weigh less, so a road
 ## narrows to a worn tip where it ends in the open. Where the road meets open
-## country ground (OPEN) the ground's tone follows that field; near an end or
-## a turn on Shade's grass his dirt and grass are drawn again to it. Never
+## country ground (OPEN) the land is drawn to that field, and its ruts run
+## along it (meadow.gdshaderinc's road_at). Never
 ## where it meets stone, a wall, water or rock: Greyhold's courtyard
 ## (PIX-399), a cliff's foot and a bank keep their own. Only the drawing
 ## changes: the grid, and so where the hero walks, doesn't. Worked out a few
@@ -41,15 +41,14 @@ const TAPER := {1: [0.8, 1.0], 2: [0.45, 0.8], 3: [0.4, 0.75]}
 ## lane's cells and those beside them: round its bends, a little way into a
 ## square), alpha where the road meets open ground within a cell (the ground
 ## is drawn to the field there).
+
 ## The maps whose long straight roads wander (PIX-397, the Reach's: seen
 ## whole a ruler-drawn grid), as the shader reads the field (road_worn):
 ## each edge bends out off its cells by up to this many pixels and a little
-## in, never so far the ruts (RoadWear, on the cells some 7 pixels in from
-## the edge) meet it; straight by the map's edges and round each `still`
+## in, never so far its ruts meet it; straight by the map's edges and round each `still`
 ## cell, where the road meets what's drawn straight (the bridge's middle,
-## the town's gate). Only where the tone draws the edge (the Ash's, the
-## marsh's): on Shade's grass, and round every turn, junction and end, the
-## road keeps PIX-404's shape (`_calm`).
+## the town's gate). Round every turn, junction and end the road keeps
+## PIX-404's shape (`_alpha`).
 const WANDERS := {"overworld": {"wander": 8.0, "still": [Vector2i(48, 29), Vector2i(48, 42)]}}
 ## Where roads wander, none of it within CALM_NEAR cells of a turn, a
 ## junction or an end (a vertex where the road's outline corners), all of

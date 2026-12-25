@@ -365,8 +365,9 @@ func _detail_rows(from: int) -> void:
 func _meadow_rows(from: int) -> void:
 	for y in range(from, mini(from + ROWS_A_SLICE, _data.size.y + _ring)):
 		for x in range(-_ring, _data.size.x + _ring):
-			var push: Array = Meadow.PUSH.get(_tiles[_index(Vector2i(x, y))], [0.0, 1.0])
-			meadow_image.set_pixel(x + _ring, y + _ring, Meadow.ink(push, Meadow.climate(_origin + Vector2i(x, y)) if _plane else 0.5))
+			var push: Array = Meadow.PUSH.get(_tiles[_index(Vector2i(x, y))], [])
+			if not push.is_empty():
+				meadow_image.set_pixel(x + _ring, y + _ring, Meadow.ink(push))
 
 
 ## Each cell's tile and ground terrain (PunyTerrain.ground_at), rows
@@ -720,8 +721,7 @@ func lay_block(ground_layer: TileMapLayer, rim_layer: TileMapLayer, crown_layer:
 				PunyTerrain.place(crown_layer, Vector2i(x, y), crowns[at])
 
 
-## Has `material` (region_tint) draw the meadow's grass (Meadow), or with
-## `ground` off give what grows in it its green.
+## Has `material` (region_tint) draw the land by our own hand (Meadow).
 func grow_meadow(material: ShaderMaterial) -> void:
 	material.set_shader_parameter("meadow_life", true)
 	material.set_shader_parameter("meadow_map", meadow_map)
@@ -789,7 +789,7 @@ static func bytes() -> int:
 		total += 2 * (kept.tint_image.get_width() * kept.tint_image.get_height() * 4 + kept.water_image.get_width() * kept.water_image.get_height() * 4)
 		if kept.road_image != null:
 			total += 2 * kept.road_image.get_width() * kept.road_image.get_height() * 4
-		total += kept.meadow_map.get_width() * kept.meadow_map.get_height() * 3
+		total += kept.meadow_map.get_width() * kept.meadow_map.get_height() * 2
 	for drawing: String in _decks:
 		for deck: Array in (_decks[drawing]["decks"] as Dictionary).values():
 			total += deck.size() * 24

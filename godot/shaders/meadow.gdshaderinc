@@ -6,7 +6,7 @@
 // break into blades, tufts in families where the land holds them (Meadow,
 // `meadow_map`); a road lies a little lower than its turf, its far lip in
 // shadow, the near one's blades standing over it. The grass is spring's by
-// the town, dry in the south, blue-green by the Deepwood (the map's blue);
+// the town, dry in the south, blue-green by the Deepwood (land_climate);
 // the mire, the snow and the ash are drawn the same way, each in its inks.
 //
 // Included by region_tint.gdshader after open_ground.gdshaderinc.
@@ -24,7 +24,7 @@ uniform sampler2D land_grain : filter_nearest, repeat_enable;
 uniform sampler2D land_marks : filter_nearest, repeat_disable;
 // What the land holds, over the map and a margin past it: red how much
 // taller (over a half) or shorter the grass stands, green how thick its
-// tufts grow, blue its climate, dry to deep.
+// tufts grow.
 uniform sampler2D meadow_map : filter_linear, repeat_disable;
 uniform vec2 meadow_origin = vec2(0.0);
 uniform vec2 meadow_pixels = vec2(1.0);
@@ -40,8 +40,9 @@ const int LAND_EARTH = 8;
 const int LAND_RIME = 9;
 const int LAND_CINDER = 10;
 const int LAND_SOIL = 11;
-const int LAND_MARKS = 12;
-const int LAND_PAVED = 14;
+const int LAND_POOL = 12;
+const int LAND_MARKS = 13;
+const int LAND_PAVED = 15;
 // Under this the drifts' noise is the darker tone, over that the lighter;
 // what the grass's height moves it by; and worn this far down, bare earth.
 const float DRIFT_DARK = 0.37;
@@ -74,8 +75,17 @@ vec3 land_ink(int land, int tone) {
 	return texelFetch(land_inks, ivec2(clamp(tone, 0, 7), land), 0).rgb;
 }
 
-vec3 land_grown(vec2 px) {
-	return texture(meadow_map, (px + 0.5 - map_origin - meadow_origin) / meadow_pixels).rgb;
+vec2 land_grown(vec2 px) {
+	return texture(meadow_map, (px + 0.5 - map_origin - meadow_origin) / meadow_pixels).rg;
+}
+
+// The grass's climate, 0..1: a half is spring's, by the town; to 0 as it
+// dries down the south to Saltmere, to 1 as it deepens east to the Deepwood
+// (Greyhold's moor half as much).
+float land_climate(vec2 px) {
+	vec2 at = px / CELL;
+	float deep = smoothstep(82.0, 104.0, at.x) * mix(0.45, 1.0, smoothstep(8.0, 28.0, at.y));
+	return 0.5 + 0.5 * deep - 0.42 * smoothstep(40.0, 62.0, at.y) * (1.0 - deep);
 }
 
 // How much taller the grass stands (under 0, shorter), -1..1.
@@ -108,11 +118,11 @@ vec3 land_marked(int code, int land, int tone, int marks) {
 }
 
 // Open country at an art pixel: `land` its inks (under LAND_MIRE, grass,
-// whose climate the map says), `out_px` how far out of a road's edge it
+// of its climate), `out_px` how far out of a road's edge it
 // lies and `way` which way that road is. `bare` becomes whether feet have
 // worn it to the earth.
 vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, out bool bare) {
-	vec3 grown = land_grown(px);
+	vec2 grown = land_grown(px);
 	float push = (grown.r - 0.5) * 2.0;
 	bool grass = land < LAND_MIRE;
 	bare = false;
@@ -141,7 +151,7 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, o
 		}
 	}
 	if (grass) {
-		land = clamp(int(floor(grown.b * 4.0 + (broad.b - 0.5) * 1.3 + 0.5)), 0, 4);
+		land = clamp(int(floor(land_climate(px) * 4.0 + (broad.b - 0.5) * 1.3 + 0.5)), 0, 4);
 	}
 	float n = 0.62 * broad.r + 0.38 * fine.r;
 	if (land == LAND_SNOW) {
@@ -182,6 +192,9 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, o
 	float thick = land_grown(middle).g * 2.0 * (0.4 + 1.2 * land_broad(middle + 300.0).g);
 	float row = clamp(floor(thick * 3.2 + fract(pick * 13.7) * 3.0 - 1.0), 0.0, 7.0);
 	int code = land_mark(block, 32.0, vec2(floor(pick * 8.0), row), pick, 0);
+	if (land == LAND_MIRE && code > 7) {
+		code = 0;  // no meadow flower in the mire
+	}
 	if (code == 0 && tone == 2 && rippled(px)) {
 		tone = 3;
 	}
@@ -213,6 +226,27 @@ vec3 road_at(vec2 px, int land, vec3 broad, vec4 fine, float deep, vec2 way, vec
 	float pick = ground_hash(block.xy + 7.5);
 	int code = land_mark(block, 32.0, vec2(8.0 + floor(pick * 8.0), floor(fract(pick * 13.7) * 8.0)), pick, 0);
 	return land_marked(code, land, tone, LAND_MARKS + 1);
+}
+
+// A puddle's pixel: the bank's shadow along its top, the sky along its near
+// edge and in a streak under the bank, and now and then a glint.
+vec3 puddle_color(vec2 px) {
+	if (!puddled(px - vec2(0.0, 2.0))) {
+		return land_ink(LAND_POOL, 0);
+	}
+	if (!puddled(px + vec2(0.0, 1.0))) {
+		return land_ink(LAND_POOL, 4);
+	}
+	vec3 puddle = puddle_of(px);
+	vec2 off = px + 0.5 - puddle.xy;
+	if (abs(off.y) < 0.6 && off.x < 0.0 && off.x > -puddle.z * 0.55) {
+		return land_ink(LAND_POOL, 5);
+	}
+	float slot = floor(world_time * 0.9 + ground_hash(px) * 7.0);
+	if (ground_hash(px + slot * 3.1) > 0.993) {
+		return land_ink(LAND_POOL, 5);
+	}
+	return land_ink(LAND_POOL, off.y > 0.6 ? 3 : 2);
 }
 
 // What is laid over the land (streets.gd): `paved_map`, a cell a texel, red

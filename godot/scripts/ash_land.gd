@@ -4,8 +4,8 @@ class_name AshLand
 ## empty": the whole north of the Reach, all of Blackiron and the mountain
 ## road's flats were Shade's dirt toned one grey-brown, their outcrops green
 ## grass mesas with green pines, and Blackiron a mining country with no
-## mining in it). The ground's shader scorches the ash (patches of char and
-## pale ash, cracks, cinders: shaders/open_ground.gdshaderinc); here, the
+## mining in it). The ground's shader draws the ash (drifts of char and
+## pale ash, cracks, embers: shaders/meadow.gdshaderinc); here, the
 ## rules for what stands on it:
 ## - the rock beside the ash is burnt (`burnt`): each rock cell takes the
 ##   burn of the open ground nearest it, through the rock, so an outcrop in
@@ -51,7 +51,7 @@ const HELD_BACK := 4
 ## burn takes some 10 ms more, in its slices (the Reach's 16 ms for 5).
 const ACROSS := 6
 ## How many cells the line between green and burnt rock runs straight at
-## the most, as a meadow patch's side (OpenGround.STRAIGHT; PIX-636: the
+## the most, so no side of it is ruled (PIX-636: the
 ## pines behind the mountain's gate stood on a block, its west side ruled
 ## down six rows against the ash; the hold-back wanders the line where two
 ## fronts meet, not round the gate's lone door, which cools the rock about
@@ -352,8 +352,7 @@ class Burning:
 				_edge[cell + side] = true
 
 	## Once the spread is done, burns the green rock that keeps its line with
-	## the burnt straight past STRAIGHT cells (PIX-636), as OpenGround frays
-	## a meadow patch: along each such run, two cells in every STRAIGHT + 2,
+	## the burnt straight past STRAIGHT cells (PIX-636): along each such run, two cells in every STRAIGHT + 2,
 	## counted by their place in the plane from the line's own offset, so
 	## the maps either side of a line let the same cells go; walled rock only
 	## (`_walled`), as bend. A staircase of single steps is a straight line

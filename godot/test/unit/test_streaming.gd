@@ -76,7 +76,7 @@ func test_a_map_drawn_in_slices_is_the_map_a_door_draws() -> void:
 		var sliced := _draw(map_id, true)
 		var whole := _draw(map_id, false)
 		assert_gt(sliced["frames"], 2, "%s took a few frames" % map_id)
-		for part: String in ["nodes", "ground", "rims", "crowns", "blockers", "covered", "paving", "wear", "verges", "details", "patches"]:
+		for part: String in ["nodes", "ground", "rims", "crowns", "blockers", "covered", "paving", "worn", "details"]:
 			assert_eq(sliced[part], whole[part], "%s: its %s the same" % [map_id, part])
 		var kept: KeptGround = whole["view"].kept
 		assert_eq(sliced["ground"].size(), kept.ground.size(), "%s: every corner of its kept ground laid, its edges' padding too" % map_id)
