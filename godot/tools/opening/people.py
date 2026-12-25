@@ -4,7 +4,7 @@ import json, sys
 from paint import *
 N = 8; PW, PH, FOOT = 120, 140, 134
 
-SKIN = {'pale': ['ffeccf', 'fbcf9f', 'e39a78', 'b0686a', '74405a'], 'rosy': ['ffe6bc', 'f8bd86', 'd98562', 'a4565a', '6a3450'], 'tan': ['f8c888', 'd8955a', 'a96846', '7a4442', '4c2838']}
+SKIN = {'pale': ['ffeccf', 'fbcf9f', 'e39a78', 'b0686a', '74405a'], 'rosy': ['ffe6bc', 'f8bd86', 'd98562', 'a4565a', '6a3450'], 'tan': ['f8c484', 'd08a52', 'a86842', '783f3a', '4a2632']}
 C = {  # light, own, shade, dark: a low sun in front of them, a violet evening behind
     'red': ['ff9a5e', 'dc402e', 'a02a3c', '641f40'], 'steel': ['fff0cc', 'bcbccb', '8080a4', '4f4c78'], 'blond': ['fff0a4', 'eab04a', 'b4703c', '74423c'], 'blue': ['b8b0d2', '4a63a8', '34437f', '25295a'],
     'copper': ['ffbe70', 'dc6a38', '9c4038', '5e2a3c'], 'brass': ['fff4b4', 'eeb446', 'a8702f', '664034'], 'wool': ['fff6de', 'e8dccf', 'b2a4bc', '776b94'], 'navy': ['8c98cc', '3f5aa0', '2f3f7a', '232a5a'],
@@ -105,18 +105,17 @@ def morvax(t=0, step=0):
     p.put(brush(P((-1, -36), (0, -28), (-1, -20)), 0, 1.6, 1), C['hide'][3], ap); p.put(brush(P((8, -58), (9, -50), (8, -45)), 0, 1.4, 0), C['hide'][0], ap)
     p.cel(brush(P((13, -68), (0, -55), (-13, -40)), 4, 4, 4), C['strap'], (1, -1), 1, C['coat'][3], b | ap)
     p.part(brush(P((2, -72), (3, -67)), 10, 11, 12), S[2], S[4])
-    p.cel(fill(P((-11, -70), (-4, -73), (2, -68), (8, -73), (12, -69), (8, -64), (0, -62), (-9, -64))), C['coat'], (1, -1), 2)
-    # the head: big brows, a bigger nose, the mouth of a man who is right
-    H_ = C['black']; p.cel(brush(P((-7, -92), (-17, -96 + w), (-26 - w, -88 + w * 2), (-27 - w * 2, -78 + w)), 7, 9, 2), H_, (1, -1), 2); p.cel(brush(P((-8, -95), (-10, -89)), 5, 5, 5), C['strap'], (1, -1), 1)
-    c = P((4, -82))[0]; F, f = face(p, c, 1, S, (11.6, 13.4), 1.12); x, y = map(math.floor, c)
-    p.put({q for q in fill(F((-8, 5), (0, 6), (6, 5), (11, 4), (10, 14), (0, 16), (-9, 12))) if q in f}, mix(S[2], H_[1], .45), f); p.put({q for q in fill(F((4, 5), (9, 4), (11, 5), (10, 12), (5, 13))) if q in f}, mix(S[1], H_[1], .4), f)
-    p.stamp(x - 1, y - 2, 'kkkkk....\n.wwbk....\n.wwbk....\n..ss.....', {**K, 's': S[2]}); p.stamp(x - 2, y - 6, '.kkk........\nkkkkkk..kkk.\n.kkkkkkkkkkk\n...kkkkkkkk.', {'k': H_[2]})
-    n = p.part(fill(F((3.6, -3), (6.6, -3.4), (10, 1), (13.4, 4), (12.4, 6.6), (7, 7), (4, 5.4))), S[1], S[3]); p.put(edge(n, 0, -1) | edge(n, 1, -1), S[0]); p.put({(x + 9, y + 6), (x + 5, y + 6)}, S[4])
-    p.stamp(x + 2, y + 9, '...kkkk.\n.kk....k\nk.......', {'k': INK}); p.stamp(x + 4, y + 11, 'sss', {'s': S[1]})
-    h = p.cel(fill(P((4, -98), (12, -95), (15.4, -90, 1), (11, -91), (5, -92.6), (1, -90), (-1.6, -86), (-2, -82, 1), (-5, -80), (-9, -80), (-12, -87), (-7, -96))), H_, (1, -1), 2)
-    for a in ([(12, -94), (4, -96), (-9, -86)], [(9, -92.6), (2, -92), (-9, -84)]): p.put(brush(P(*a), 0, 1.4, 0), H_[0], h)
-    p.put(brush(P((6, -95), (-3, -92), (-9, -85)), 0, 1.2, 0), H_[3], h)
-    p.stamp(x - 7, y - 1, '.bbb\nbccb\nbcdb\n.bcb\n..b.', dict(zip('abcd', S)))
+    p.cel(fill(P((-11, -70), (-5, -72.4), (3, -65), (9, -72), (12, -69), (8, -63), (0, -61), (-9, -64))), C['coat'], (1, -1), 2)
+    # the head: his hair drawn back to its band, a straight nose, a beard he trims himself, the mouth of a man who came all the same
+    H_ = ['8e6c72', '3c2c3a', '2c1f2e', '1d1526']; p.cel(brush(P((-7, -96), (-13, -101 + w), (-19, -99 + w * 2), (-22, -93 + w * 3)), 4, 6, 1), H_, (1, -1), 1); p.cel(brush(P((-6, -99), (-9, -93)), 4, 4, 4), C['strap'], (1, -1), 1)
+    c = P((4, -84))[0]; F, f = face(p, c, 1, S, (11.2, 13.2), 1.04); x, y = map(math.floor, c)
+    p.stamp(x + 1, y - 3, 'kkkk..kkk\nkwnn..wnk\n.wnn..wn.\n.wnn..wn.', K); p.stamp(x + 1, y - 7, '.nnn..nn.\nn.......n', {'n': H_[2]})
+    p.stamp(x + 5, y - 3, 'sa....\nsa....\nsa....\nsaa...\nsaab..\nsaaab.\nsaaaab\nsbaaab\n.dddd.', {'a': S[0], 'b': S[1], 's': S[2], 'd': S[3]}); p.put(oval(x + 1, y + 4, 2.4, 1.5), 'c8744e', f)
+    bd = p.part(fill(F((-8.4, -1), (-6, 5), (-2.4, 9.4), (2, 11), (5, 10.6), (8, 9.8), (10.6, 7.6, 1), (11, 11), (8, 15.4), (1, 15.4), (-6, 11.6), (-9.8, 5))), H_[1], S[2]); p.put({q for q in bd if (q[0] - 1, q[1] + 1) not in bd or (q[0], q[1] + 1) not in bd}, H_[2]); p.put({q for q in edge(bd, 1, 0) if q[0] > x + 4} | brush(F((2, 12.6), (5, 12.8), (8.6, 11.6)), 0, 1.4, 1), H_[0], bd)
+    p.stamp(x + 2, y + 7, 'k......\n.kkkkkk\n..sss..', {'k': S[4], 's': S[0]})
+    h = p.cel(fill(P((4, -99.6), (10, -97), (13, -92.6, 1), (8, -93.6), (3, -92), (0, -87.6), (-2, -80, 1), (-6, -78), (-9.6, -84), (-9, -94), (-3, -99))), H_, (1, -1), 1)
+    for a in ([(10, -95.4), (3, -97), (-7, -95)], [(3, -92.6), (-2, -94), (-8, -93)], [(-1, -87), (-4, -90), (-8, -90.6)]): p.put(brush(P(*a), 0, 1.3, 0), H_[0], h)
+    p.stamp(x - 8, y - 1, '.aab.\nabbcb\nabdcb\n.bbc.\n..b..', dict(zip('abcd', S)))
     # the hammer, on his shoulder
     p.cel(brush(P((17, -50), (-6, -70), (-20, -83)), 3.4, 3.4, 3.4), C['wood'], (0, -1), 1); at = P((-22, -85))[0]
     hd = p.cel(poly(*turn([(-7, -13), (7, -13), (7, 13), (-7, 13)], -50, at)), C['iron'], (1, -1), 3); p.put(poly(*turn([(-7, -13), (7, -13), (7, -10), (-7, -10)], -50, at)) | poly(*turn([(-7, 10), (7, 10), (7, 13), (-7, 13)], -50, at)), C['steel'][2], hd); p.put(edge(hd, 0, -1) | edge(hd, 1, 0), C['steel'][0])

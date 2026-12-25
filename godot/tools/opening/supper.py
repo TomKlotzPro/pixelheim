@@ -7,7 +7,7 @@ BRASS = 'fff0b0 eeb446 b87a34 7a4a38 4c2c38'.split()
 WOOD = 'ffd79a d99a5a a4663f 70443c 452a36'.split()
 STEW = 'ffe08a f7a840 d8702c a0442c'.split()
 FLAME = 'fffdf0 fff0b0 ffd25e ffa63c e8702c'.split()
-SKIN = {'maren': 'ffeccf fbcf9f e39a78 b0686a 74405a'.split(), 'morvax': 'f8c888 d8955a a96846 7a4442 4c2838'.split(), 'tam': 'ffe6bc f8bd86 d98562 a4565a 6a3450'.split()}; SKIN['oskar'] = SKIN['tam']
+SKIN = {'maren': 'ffeccf fbcf9f e39a78 b0686a 74405a'.split(), 'morvax': 'ffd494 e09a5c b87446 80443a 4a2632'.split(), 'tam': 'ffe6bc f8bd86 d98562 a4565a 6a3450'.split()}; SKIN['oskar'] = SKIN['tam']
 CLOTH = {'coat': 'd89a74 7a5c62 4a3f56 342c47 221d36 181428'.split(), 'strap': 'ffc070 d8803a 9c4f32 64323a'.split(), 'jersey': 'fff3d0 ecd6bc c4a4a4 8f7994 5f5480 423a66'.split(), 'stripe': '8c98cc 5a6cb0 3f5aa0 2f3f7a 232a5a 1c2149'.split(),
          'red': 'ff9a5e e8542f c03430 8c2638 5c1c3a 3c1632'.split(), 'steel': 'fff0cc d8c4b8 a09cb4 74739a 504f78 363659'.split(), 'cuff': 'f2b070 a86c44 7a4c3e 523336 38242f'.split(), 'beard': 'fff0a4 eab04a c07c3c 8a503c 5c3638'.split(),
          'shawl': 'ffe6e8 ccaee4 a184cc 7a62ac 54428a 3a2f68'.split(), 'skirt': 'c890b4 8a5a98 6c4a8c 4c346e 33244f 251a3e'.split(), 'braid': 'ffc078 c87844 8e4f38 5f343a 402437'.split(), 'cream': 'fff6de e8d4c0 bfa4b0 8a7a98 5f5880'.split()}
@@ -171,7 +171,7 @@ def morvax(l):
     m = fill([(-8, 250, 1), (-8, 22, 1), (20, 18), (48, 32), (66, 64), (76, 118), (92, 168), (104, 206), (98, 250, 1)]); cloth(l, m, CLOTH['coat'], lambda x, y: 4.1 - (x - 20) / 34 + (.6 if y < 70 else 0) - max(0, 1 - math.hypot((x - 90) / 42, (y - 186) / 56)) * 2.6 + drape(x, y, 15, -.32, 1), 15, j=.5)
     s = brush([(10, 16), (36, 70), (60, 126)], 9, 9, 9) & m; l.put(near(s) & m, INK); l.tone(s, CLOTH['strap'], lambda x, y: 3.0 - (x - 10) / 24, .5); l.put({q for q in edge(m, 1, 0) | edge(m, 1, -1) if 30 < q[1] < 204}, CLOTH['coat'][0])
     limb(l, [(44, 66), (50, 126), (82, 158)], (36, 34, 21), CLOTH['coat'], 16, .7); c = brush([(76, 153), (86, 160)], 21, 20); cloth(l, c, CLOTH['coat'], lambda x, y: 1.6, 24, j=.8); rim(l, c, CLOTH['coat'][0])
-    bowl(l, 112, 155, 21, 15, cols=IRON); grip(l, 112, 155, SKIN['morvax'], 21, 1.12, -1, thumb=True)
+    bowl(l, 112, 155, 21, 15, cols='ffcf98 b48e88 76667e 4c4466 302b4a'.split()); grip(l, 112, 155, SKIN['morvax'], 21, 1.12, -1, thumb=True)
 def hers(l):
     """The fifth place: her blanket, her bowl, her pole. Nobody."""
     b = fill([(398, 178), (412, 164), (440, 160), (462, 168), (464, 180), (436, 186), (408, 186)]); cloth(l, b, 'b8b0d2 6a78bc 4a63a8 34437f 25295a 1c2149'.split(), lambda x, y: 1.5 + (y - 164) / 14 + (x - 400) / 60, 25, fold=(12, 5)); s = {q for q in b if q[1] < 170 + noise(q[0] / 7, 2, 4) * 6 and q[0] > 426}; l.put(s, GLOW[4]); l.put({q for q in s if (q[0], q[1] - 2) not in b}, GLOW[2])
