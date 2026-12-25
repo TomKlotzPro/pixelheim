@@ -62,6 +62,7 @@ func step_create() -> void:
 	world.add_child(creation)
 	await h.get_tree().create_timer(0.1).timeout
 	creation.name_field.text = flags.value("--name", "Robin")
+	creation.name_field.caret_column = creation.name_field.text.length()
 	creation.refresh()
 	await h.get_tree().create_timer(0.4).timeout
 

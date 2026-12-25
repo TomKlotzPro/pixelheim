@@ -22745,6 +22745,10 @@ msgid "skill %d"
 msgstr "compétence %d"
 
 #: scripts/create_screen.gd
+msgid "%s:"
+msgstr "%s :"
+
+#: scripts/create_screen.gd
 msgid "A guided first night in the burning village.\nSkip it to start in town by day."
 msgstr "Une première nuit guidée dans le village en flammes.\nPassez-la pour commencer en ville, de jour."
 
@@ -22759,6 +22763,9 @@ msgstr "Commencer l'aventure"
 #: scripts/create_screen.gd
 msgid "Create your hero"
 msgstr "Créez votre héros"
+
+msgid "Defence"
+msgstr "Défense"
 
 #: scripts/create_screen.gd
 msgid "Dexterity"
@@ -22785,18 +22792,6 @@ msgid "Mana"
 msgstr "Mana"
 
 #: scripts/create_screen.gd
-msgid "Name"
-msgstr "Nom"
-
-#: scripts/create_screen.gd
-msgid "Play"
-msgstr "Jouer"
-
-#: scripts/create_screen.gd
-msgid "Skip"
-msgstr "Passer"
-
-#: scripts/create_screen.gd
 msgid "Strength"
 msgstr "Force"
 
@@ -22805,32 +22800,44 @@ msgid "Tab"
 msgstr "Tab"
 
 #: scripts/create_screen.gd
-msgid "The first night (tutorial):"
-msgstr "La première nuit (tutoriel) :"
+msgid "This book belongs to"
+msgstr "Ce carnet appartient à"
 
 #: scripts/create_screen.gd
-msgid "The mountain is waiting"
-msgstr "La montagne attend"
+msgid "back"
+msgstr "retour"
 
 #: scripts/create_screen.gd
-msgid "begin"
-msgstr "commencer"
+msgid "circle one"
+msgstr "entourez"
 
 #: scripts/create_screen.gd
-msgid "first night"
-msgstr "première nuit"
-
-#: scripts/create_screen.gd
-msgid "read skills"
-msgstr "lire les compétences"
-
-#: scripts/create_screen.gd
-msgid "role"
+msgid "class"
 msgstr "classe"
+
+#: scripts/create_screen.gd
+msgid "courier, and a…"
+msgstr "messager, et…"
+
+#: scripts/create_screen.gd
+msgid "notches: the others"
+msgstr "encoches : les autres"
+
+#: scripts/create_screen.gd
+msgid "read its skills"
+msgstr "lire ses compétences"
+
+#: scripts/create_screen.gd
+msgid "skip to the morning"
+msgstr "passer au matin"
 
 #: scripts/create_screen.gd
 msgid "start"
 msgstr "départ"
+
+#: scripts/create_screen.gd
+msgid "the first night (tutorial)"
+msgstr "la première nuit (tutoriel)"
 
 #: scripts/cutscene.gd
 msgid "next"
@@ -24153,12 +24160,12 @@ msgid "A newer Pixelheim wrote it: update the game to play this hero. It's kept 
 msgstr "Une version plus récente de Pixelheim l'a écrite : mettez le jeu à jour pour jouer ce héros. Elle est gardée telle quelle."
 
 #: scripts/saves_screen.gd
-msgid "An older Pixelheim wrote it, before saves changed, and this version can't play it. It's kept as it is. X clears it, if you mean to."
-msgstr "Une version plus ancienne de Pixelheim l'a écrite, avant que les sauvegardes ne changent, et cette version ne peut pas la jouer. Elle est gardée telle quelle. X l'efface, si vous le voulez vraiment."
+msgid "An empty page"
+msgstr "Une page vide"
 
 #: scripts/saves_screen.gd
-msgid "Bring back"
-msgstr "Restaurer"
+msgid "An older Pixelheim wrote it, before saves changed, and this version can't play it. It's kept as it is. X clears it, if you mean to."
+msgstr "Une version plus ancienne de Pixelheim l'a écrite, avant que les sauvegardes ne changent, et cette version ne peut pas la jouer. Elle est gardée telle quelle. X l'efface, si vous le voulez vraiment."
 
 #: scripts/saves_screen.gd
 msgid "Clear slot %d's damaged save for good?"
@@ -24177,32 +24184,12 @@ msgid "Continue"
 msgstr "Continuer"
 
 #: scripts/saves_screen.gd
-msgid "Copy"
-msgstr "Copier"
-
-#: scripts/saves_screen.gd
 msgid "Damaged save"
 msgstr "Sauvegarde endommagée"
 
 #: scripts/saves_screen.gd
-msgid "Delete"
-msgstr "Supprimer"
-
-#: scripts/saves_screen.gd
-msgid "Duplicate"
-msgstr "Dupliquer"
-
-#: scripts/saves_screen.gd
-msgid "Empty slot"
-msgstr "Emplacement vide"
-
-#: scripts/saves_screen.gd
 msgid "Its last save couldn't be read: this is the one before it."
 msgstr "Sa dernière sauvegarde était illisible : voici la précédente."
-
-#: scripts/saves_screen.gd
-msgid "Last played"
-msgstr "Dernière partie"
 
 #: scripts/saves_screen.gd
 msgid "New Game, on the title screen, starts a hero."
@@ -24211,14 +24198,6 @@ msgstr "Nouvelle partie, sur l'écran titre, crée un héros."
 #: scripts/saves_screen.gd
 msgid "Once cleared, it's gone for good: nothing brings it back. Press X once more to clear slot %d."
 msgstr "Une fois effacée, elle est perdue pour de bon : rien ne la ramène. Appuyez encore une fois sur X pour vider l'emplacement %d."
-
-#: scripts/saves_screen.gd
-msgid "Paste"
-msgstr "Coller"
-
-#: scripts/saves_screen.gd
-msgid "Playing"
-msgstr "En jeu"
 
 #: scripts/saves_screen.gd
 msgid "Press %s again to confirm. Esc: keep."
@@ -24239,10 +24218,6 @@ msgstr "Sauvegarde d'une version plus récente"
 #: scripts/saves_screen.gd
 msgid "Saved by an older version"
 msgstr "Sauvegarde d'une version plus ancienne"
-
-#: scripts/saves_screen.gd
-msgid "Slot %d"
-msgstr "Emplacement %d"
 
 #: scripts/saves_screen.gd
 msgid "Slot %d holds a save this version can't read, so nothing is written there. X clears it, if you mean to."
@@ -24317,12 +24292,20 @@ msgid "You'll go back to the title."
 msgstr "Vous reviendrez à l'écran titre."
 
 #: scripts/saves_screen.gd
+msgid "bookmark: last played"
+msgstr "signet : dernière partie"
+
+#: scripts/saves_screen.gd
+msgid "bookmark: playing"
+msgstr "signet : partie en cours"
+
+#: scripts/saves_screen.gd
 msgid "bring back"
 msgstr "restaurer"
 
 #: scripts/saves_screen.gd
-msgid "continue"
-msgstr "continuer"
+msgid "clear"
+msgstr "effacer"
 
 #: scripts/saves_screen.gd
 msgid "copy"
@@ -25619,10 +25602,6 @@ msgstr "Sauvegardé à l'instant"
 #: scripts/state/slot_card.gd
 msgid "just now"
 msgstr "à l'instant"
-
-#: scripts/state/slot_card.gd
-msgid "saved %s"
-msgstr "sauvegardé %s"
 
 #: scripts/state/slot_card.gd
 msgid "yesterday"

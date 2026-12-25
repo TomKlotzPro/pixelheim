@@ -56,7 +56,7 @@ func test_leaving_comes_last_and_is_called_close() -> void:
 func test_full_screens_set_their_title_in_one_place() -> void:
 	var sources := _scripts()
 	for file: String in FULL_SCREENS:
-		assert_true(sources[file].contains("UiStyle.title(") or sources[file].contains("open_book(") or sources[file].contains("open_goods("), "%s titles with UiStyle.title, or as a page of the book does" % file)
+		assert_true(["UiStyle.title(", "open_book(", "open_first(", "open_goods("].any(func(titled: String) -> bool: return sources[file].contains(titled)), "%s titles with UiStyle.title, or as a page of the book does" % file)
 
 
 func test_gold_is_shown_one_way() -> void:

@@ -582,7 +582,7 @@ func test_the_weapon_tag_is_ink_on_the_page_and_whole() -> void:
 	assert_gte(tag.size.x, Layout.words_width(tag), "every letter of it")
 
 
-func test_a_saves_footer_follows_what_the_slot_holds() -> void:
+func test_a_saves_pages_keys_follow_what_the_slot_holds() -> void:
 	GameState.slots = SaveSlots.new(DIR)
 	GameState.slot = GameState.NO_SLOT
 	var game: Node = autofree(GameStateScript.new())
@@ -591,21 +591,24 @@ func test_a_saves_footer_follows_what_the_slot_holds() -> void:
 	GameState.slots.write(2, game.to_dict())
 	var saves := _open(SavesScreen.new()) as SavesScreen
 	saves._select(0)
-	for word: String in ["continue", "duplicate", "delete", "copy", "paste"]:
-		assert_has(_says(saves.footer), word, "a hero's slot")
+	for word: String in ["duplicate", "delete", "copy", "paste"]:
+		assert_has(_says(saves._acts), word, "a hero's slot")
+	assert_true(saves.begin.visible, "and the ribbon plays them")
 	saves._select(2)
-	var empty := _says(saves.footer)
+	var empty := _says(saves._acts)
 	assert_has(empty, "paste", "an empty slot takes a code")
-	for word: String in ["continue", "duplicate", "delete", "copy", "bring back"]:
+	for word: String in ["duplicate", "delete", "copy", "bring back"]:
 		assert_does_not_have(empty, word, "and nothing else")
+	assert_false(saves.begin.visible, "no one to play")
 	saves._select(1)
 	saves._delete()
 	saves._delete()
-	var deleted := _says(saves.footer)
+	var deleted := _says(saves._acts)
 	assert_has(deleted, "bring back", "R, while the deleted hero waits")
 	assert_has(deleted, "R")
 	saves._restore()
-	assert_has(_says(saves.footer), "continue", "back, a hero's keys again")
+	assert_has(_says(saves._acts), "duplicate", "back, a hero's keys again")
+	assert_true(saves.begin.visible)
 
 
 func test_from_the_title_the_last_hero_is_last_played_and_e_on_another_plays_at_once() -> void:
@@ -620,16 +623,17 @@ func test_from_the_title_the_last_hero_is_last_played_and_e_on_another_plays_at_
 	GameState.title_seen = false
 	var saves := _open(QuietSaves.new()) as QuietSaves
 	var words := _says(saves)
-	assert_has(words, "Last played", "no one plays yet")
-	assert_does_not_have(words, "Playing")
+	assert_has(words, "bookmark: last played", "no one plays yet")
+	assert_does_not_have(words, "bookmark: playing")
 	saves._select(0)
 	saves._delete()
 	assert_eq(saves.said, "ask")
 	assert_false("go back to the title" in saves.status.text, "already there")
 	saves._keep()
+	saves.close()
 	GameState.title_seen = true
-	saves._draw()
-	assert_has(_says(saves), "Playing", "over the world, the hero in hand plays")
+	saves = _open(QuietSaves.new()) as QuietSaves
+	assert_has(_says(saves), "bookmark: playing", "over the world, the hero in hand plays")
 	saves._delete()
 	assert_string_contains(saves.status.text, "You'll go back to the title.")
 	saves._keep()
