@@ -62,14 +62,14 @@ func test_the_opening_no_longer_burns_the_village_nor_whispers_from_below() -> v
 	for step: Dictionary in opening:
 		var text := String(step.get("text", ""))
 		assert_false("burned" in text or "below" in text, "the fire is played, not told: %s" % text)
-	# Shot after shot (PIX-575): the same five, by their sheets.
+	# Shot after shot (PIX-575): the same five, by what they wear.
 	var climbing := {}
 	var fallen := {}
 	for step: Dictionary in opening:
-		if step["kind"] == "actor" and step.get("anim") == "walk" and String(step["sheet"]).begins_with("characters/"):
-			climbing[step["sheet"]] = true
+		if step["kind"] == "actor" and step.get("anim") == "walk" and step.has("worn"):
+			climbing[step["worn"]] = true
 		if step["kind"] == "actor" and step.get("anim") == "death":
-			fallen[step["sheet"]] = true
+			fallen[step["worn"]] = true
 			assert_true(step.get("last", false), "left lying, never seen to fall")
 	assert_eq(climbing.size(), 5, "five climb")
 	assert_eq(fallen.size(), 3, "three are left behind")

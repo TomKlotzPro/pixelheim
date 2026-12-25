@@ -27,12 +27,12 @@ const float SEE_THROUGH_LEFT = 0.0;
 // The oval's half width and height, in art pixels, and how far its middle
 // stands above the feet: the hero's figure (17 px wide and 26 high, its feet
 // 4 px below their place) and a hand round it.
-const vec2 SEE_THROUGH_REACH = vec2(19.0, 27.0);
+const vec2 SEE_THROUGH_REACH = vec2(20.0, 28.0);
 const float SEE_THROUGH_RISE = 9.0;
 // The share of the oval, from its middle, drawn clear: the whole figure
 // stands in it (test_hero_seen), and the piece comes back from there out
 // to the oval's edge.
-const float SEE_THROUGH_WHOLE = 0.6;
+const float SEE_THROUGH_WHOLE = 0.7;
 // Over these few pixels below the feet a foot's piece comes to draw over them.
 const float SEE_THROUGH_EASE = 4.0;
 

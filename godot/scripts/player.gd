@@ -105,7 +105,6 @@ var striking := false
 var drinking := ""
 var _drink_left := 0.0
 var _drink_ready_at := 0.0
-var _flask: Sprite2D
 ## Drinks taken so far, for the harness's report.
 var drunk := 0
 ## Poison, burn and stun on the hero (web turns run on a 1s clock).
@@ -546,14 +545,6 @@ func _drink(item_id := "") -> void:
 	world.messages.withdraw(refused)
 	refused = ""
 	Sound.play("item_use")
-	_flask = Sprite2D.new()
-	_flask.texture = ItemIcons.texture(drinking)
-	_flask.position = Vector2(0, -22)
-	add_child(_flask)
-	if not GameState.settings.reduce_motion:
-		var tip := _flask.create_tween()
-		tip.tween_property(_flask, "position:y", -26.0, _drink_left * 0.3).set_ease(Tween.EASE_OUT)
-		tip.tween_property(_flask, "rotation", deg_to_rad(-120.0 if facing == Vector2.LEFT else 120.0), _drink_left * 0.4)
 
 
 ## The drink going down, through a hit or a stun: neither wastes it.
@@ -564,7 +555,7 @@ func _tick_drink(delta: float) -> void:
 	if _drink_left > 0.0:
 		return
 	var item_id := drinking
-	_put_flask_away()
+	drinking = ""
 	var was := GameState.hero.hp
 	# Kept if they were made whole meanwhile.
 	if not GameState.upkeep.use_item(item_id)["used"]:
@@ -574,13 +565,6 @@ func _tick_drink(delta: float) -> void:
 		world.hud.hint_learnt("heal")
 	world.fx.skill_flash(global_position, Color(0.5, 1.0, 0.6), true)
 	world.fx.float_number(GameState.hero.hp - was, global_position + OVER, Color(0.5, 1, 0.6), false, self)
-
-
-func _put_flask_away() -> void:
-	drinking = ""
-	if _flask != null:
-		_flask.queue_free()
-		_flask = null
 
 
 ## A press (PIX-439): done now if the hero can, else kept `seconds` in place
@@ -1265,7 +1249,7 @@ func _die() -> void:
 	dead = true
 	_shadow.visible = false
 	_kept_until = -1.0
-	_put_flask_away()
+	drinking = ""
 	Sound.play("defeat")
 	Sound.play("hero_death")
 	_end_swing()
@@ -1342,17 +1326,19 @@ func _strikes(reaches: Callable) -> void:
 		feature.struck(world, finds)
 
 
-## The Tin Lantern in hand (PIX-530), hanging from it in every frame
-## (HeroArt.hand), put away while the hand gives, swings or drinks, or the hero
-## falls or carries none; its glass lit while its light burns (the LightRig's:
-## in the real dark, Lights.LANTERN_DARK), cold by day and in a room by day.
+## The Tin Lantern at the hero's belt (PIX-530), where this frame has it
+## (HeroArt.ring), gone while they carry something over their head or lie on
+## the ground; its glass lit while its light burns (the LightRig's: in the
+## real dark, Lights.LANTERN_DARK), cold by day and in a room by day.
 func _hold_lantern() -> void:
 	if held == null:
 		return
-	held.visible = sprite.animation.get_slice("_", 0) in ["idle", "walk", "hurt"] and carrying == null and Lights.carried(GameState.pack.items)
+	var ring: Variant = HeroArt.ring(sprite.animation, sprite.frame)
+	held.visible = ring != null and carrying == null and Lights.carried(GameState.pack.items)
 	if held.visible:
-		# Down with the hand when the shader sinks the hero (Wading, PIX-548).
-		held.position = HeroArt.hand(sprite.animation, sprite.frame) + Vector2(-HeroArt.LANTERN_WIDE / 2.0, Wading.sunk(sprite))
+		held.show_behind_parent = HeroArt.ring_behind(sprite.animation)
+		# Down with them when the shader sinks the hero (Wading, PIX-548).
+		held.position = ring - HeroArt.LANTERN_RING + Vector2(0, Wading.sunk(sprite))
 		held_glass.visible = world != null and world.lights != null and is_instance_valid(world.lights.lantern) and world.lights.lantern.visible
 		# Fading in and out with its light (PIX-559).
 		if held_glass.visible:

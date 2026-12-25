@@ -72,6 +72,9 @@ func test_blows_take_the_time_they_took() -> void:
 func test_every_sheet_is_as_its_json_says() -> void:
 	var seen := 0
 	for folder: String in DirAccess.get_directories_at(FigureArt.FOLDER) if DirAccess.dir_exists_absolute(FigureArt.FOLDER) else PackedStringArray():
+		# The hero's are layers (test_outfit).
+		if folder == "hero":
+			continue
 		var said: Variant = JSON.parse_string(FileAccess.get_file_as_string("%s%s/%s.json" % [FigureArt.FOLDER, folder, folder]))
 		for name: String in said:
 			if not ResourceLoader.exists("%s%s/%s.png" % [FigureArt.FOLDER, folder, name]):

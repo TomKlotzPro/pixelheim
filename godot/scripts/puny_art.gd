@@ -260,7 +260,12 @@ static func _ramp(tint: Color, steps: int) -> Array[Color]:
 static func villager(sprite: String) -> Dictionary:
 	if PETS.has(sprite):
 		return PETS[sprite]
-	return {"sheet": "folk/" + (sprite if FigureArt.table("folk/folk.json").has(sprite) else ANYONE), "family": FigureArt.FAMILY}
+	return {"sheet": "folk/" + (sprite if drawn(sprite) else ANYONE), "family": FigureArt.FAMILY}
+
+
+## Whether `sprite` is a look of its own.
+static func drawn(sprite: String) -> bool:
+	return PETS.has(sprite) or FigureArt.table("folk/folk.json").has(sprite)
 
 
 ## What a spec looks like, as one string: two looks are the same only where

@@ -208,12 +208,12 @@ func _portrait(sprite: String) -> Control:
 
 ## The rows the portrait shows, from the frame's middle in the sheet's
 ## pixels: a square BUST rows deep from a pixel over the head, centred on it.
-const BUST := 14
+const BUST := 22
 
 ## The most rows a bust stops above the feet: a bare head's ends there, and
 ## a taller one (a plumed helmet, a hat) lowers it to here rather than cut
 ## the face off (PIX-639: Hilda's and the mayor's were all helmet).
-const SHOULDERS := 4
+const SHOULDERS := 6
 
 
 ## What of `art`'s idle the portrait shows: a person's head and shoulders

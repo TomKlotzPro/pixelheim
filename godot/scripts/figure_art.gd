@@ -39,8 +39,10 @@ const BLOWS := {
 	"bow": [[1, 1.0], [2, 1.0], [3, 1.0], [0, 1.0]],
 	"staff": [[1, 1.0], [2, 1.0], [3, 1.0]],
 }
-## The one table every person's columns are in.
+## The one table every person's columns are in, and how they stand idle: three
+## breaths, then a blink, the last frame of the four.
 const RIG := "hero/rig.json"
+const BREATHS := [[0, 1.0], [1, 1.0], [2, 1.0], [0, 1.0], [1, 1.0], [2, 1.0], [0, 1.0], [1, 1.0], [2, 1.0], [3, 0.5]]
 
 static var _tables := {}
 static var _lit := {}
@@ -74,6 +76,7 @@ static func _person(line: Dictionary) -> Dictionary:
 	var columns := {}
 	for action: String in ["idle", "walk", "give"] if line.has("task") else ["idle", "walk", "give", "sword", "bow", "staff", "drink", "hurt", "death"]:
 		columns[action] = rig[action]
+	columns["idle"] = (rig["idle"] as Dictionary).merged({"played": BREATHS})
 	if line.has("task"):
 		columns["task"] = {"at": rig["sword"]["at"], "frames": line["task"], "fps": line["fps"], "loop": true}
 	return {"cell": rig["cell"], "foot": [rig["cell"] / 2, rig["ground"]], "columns": columns}
@@ -118,7 +121,8 @@ static func walk_of(spec: Dictionary) -> Dictionary:
 	var walk: Dictionary = said["columns"]["walk"]
 	return {
 		"cycle": range(int(walk["at"]), int(walk["at"]) + int(walk["frames"])), "fps": float(walk["fps"]),
-		"stride": float(said.get("stride", cell(spec).x / 8.0)), "level": texture(spec).get_height() / cell(spec).y == 3,
+		# Nothing to level with motion reduced: the feet keep to the ground.
+		"stride": float(said.get("stride", cell(spec).x / 8.0)), "level": false,
 	}
 
 
@@ -136,7 +140,7 @@ static func cut(sheet: Texture2D, mirrored: Texture2D, said: Dictionary) -> Spri
 		out.set_meta(&"stands", Rect2i(int(said["body"][0]), int(said["foot"][1]), int(said["body"][2]), 0))
 	for action: String in said["columns"]:
 		var column: Dictionary = said["columns"][action]
-		var played: Array = BLOWS.get(action, range(int(column["frames"])).map(func(i: int) -> Array: return [i, 1.0]))
+		var played: Array = column.get("played", BLOWS.get(action, range(int(column["frames"])).map(func(i: int) -> Array: return [i, 1.0])))
 		var shares := 0.0
 		for beat: Array in played:
 			shares += beat[1]

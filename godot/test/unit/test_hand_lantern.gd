@@ -1,8 +1,8 @@
 extends GutTest
 ## The light comes from its sources (PIX-530): no light follows a hero
 ## without one, the Tin Lantern they carry brings it back (Odo sells it, the
-## pack keeps it in the save), Aske keeps it trimmed, and it hangs lit in
-## their hand where the frame holds it.
+## pack keeps it in the save), Aske keeps it trimmed, and it hangs lit at
+## their belt where the frame has it.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 
@@ -163,73 +163,45 @@ func test_the_lantern_is_kept_in_the_save() -> void:
 
 # --- The art ----------------------------------------------------------------
 
-func test_the_lantern_hangs_in_the_hand_inside_the_cell() -> void:
-	var size := Vector2i(String(LampArt.HAND[0]).length(), LampArt.HAND.size())
-	for row in 8:
-		for column in 24:
-			var hand := PunyArt.held_at(row, column)
-			var shown := column < 4 or (column >= 18 and column <= 20)
-			assert_eq(not hand.is_empty(), shown, "row %d column %d: in hand standing, walking or hurt, put away otherwise" % [row, column])
-			if hand.is_empty():
-				continue
-			var at: Vector2i = hand["at"]
-			assert_true(Rect2i(0, 0, 32, 32).encloses(Rect2i(at, size)), "row %d column %d: never cut by the cell" % [row, column])
-			assert_lte(at.y + size.y, PunyArt._figure(row * 24 + column).end.y, "row %d column %d: never below the feet" % [row, column])
-
-
-## Held, never floating a pixel off the hand (the review: mid-step the arm
-## swings but the figure's box stands still): in every frame it shows, an
-## inked pixel of the lantern overlaps or shares an edge with the bare
-## figure's, the template every hero is dressed over.
-func test_the_lantern_touches_the_figure_in_every_frame() -> void:
-	var template: Image = (load(PunyArt.path(PunyArt.BASE)) as Texture2D).get_image()
-	for row in 8:
-		for column in 24:
-			var hand := PunyArt.held_at(row, column)
-			if hand.is_empty():
-				continue
-			var frame := template.get_region(Rect2i(column * 32, row * 32, 32, 32))
-			var gap := 99
-			for y in LampArt.HAND.size():
-				var line := String(LampArt.HAND[y])
-				for x in line.length():
-					if line[x] == ".":
-						continue
-					var p: Vector2i = hand["at"] + Vector2i(x, y)
-					for fy in 32:
-						for fx in 32:
-							if frame.get_pixel(fx, fy).a > 0.0:
-								gap = mini(gap, absi(fx - p.x) + absi(fy - p.y))
-			assert_lte(gap, 1, "row %d column %d: in the hand, not beside it" % [row, column])
-
-
-## Never on the shield's side (the review's down-left, row 7, hung both on
-## the screen-left hand): where both are drawn in front, they hang either
-## side of the figure's middle. A shield's x is its middle, the lantern's
-## its left column.
-func test_the_lantern_never_hangs_on_the_shield_side() -> void:
-	var half := String(LampArt.HAND[0]).length() / 2
-	for row in 8:
-		var shield: Array = PunyArt.SHIELD_AT[row - row % 2]
-		var lantern: Array = PunyArt.LANTERN_AT[row]
-		if shield[2] and lantern[2]:
-			assert_ne(signf(float(shield[0])), signf(float(int(lantern[0]) + half)), "row %d: the lantern in the hand away from the shield" % row)
+## At their belt in every frame they stand in, touching them, never floating
+## a pixel off and never under their feet; gone once they lie on the ground.
+func test_the_lantern_hangs_from_the_hero_in_every_frame() -> void:
+	var rig := FigureArt.table(FigureArt.RIG)
+	var body := HeroArt._image("body_plain")
+	var lantern := HeroArt.lantern().get_image().get_region(Rect2i(0, 0, HeroArt.LANTERN_CELL, HeroArt.LANTERN_CELL))
+	for action: String in ["idle", "walk", "give", "sword", "bow", "staff", "drink", "hurt", "death"]:
+		for way: String in ["down", "right", "up"]:
+			for frame in int(rig[action]["frames"]):
+				var ring: Variant = HeroArt.ring("%s_%s" % [action, way], frame)
+				var said := "%s %s %d" % [action, way, frame]
+				if ring == null:
+					assert_true(action == "death" and frame > 0, said + ": only gone when they are down")
+					continue
+				var corner := Vector2i(ring - HeroArt.LANTERN_RING) + Vector2i.ONE * (HeroArt.CELL / 2)
+				var cell := Vector2i(int(rig[action]["at"]) + frame, ["down", "right", "up"].find(way)) * HeroArt.CELL
+				var touching := false
+				for y in HeroArt.LANTERN_CELL:
+					for x in HeroArt.LANTERN_CELL:
+						var at := corner + Vector2i(x, y)
+						if lantern.get_pixel(x, y).a > 0.0:
+							touching = touching or body.get_pixelv(cell + at).a > 0.0
+							assert_lt(at.y, int(rig["ground"]), said + ": never below the feet")
+				assert_true(touching, said + ": on them, not beside them")
 
 
 func test_the_glass_lights_only_where_the_glass_is() -> void:
-	assert_eq(LampArt.HAND_LIT.size(), LampArt.HAND.size())
+	var cold := HeroArt.lantern().get_image()
+	var glass := HeroArt.lantern_glass().get_image()
+	assert_eq(glass.get_size(), cold.get_size())
+	assert_eq(cold.get_width(), HeroArt.LANTERN_CELL * HeroArt.LANTERN_FRAMES)
 	var lit := 0
-	for y in LampArt.HAND.size():
-		var cold := String(LampArt.HAND[y])
-		var glass := String(LampArt.HAND_LIT[y])
-		assert_eq(glass.length(), cold.length())
-		for x in glass.length():
-			if glass[x] != ".":
+	for y in glass.get_height():
+		for x in glass.get_width():
+			if glass.get_pixel(x, y).a > 0.0:
 				lit += 1
-				assert_true(cold[x] in ["G", "g"], "the light at (%d, %d) lies on the glass" % [x, y])
+				assert_gt(cold.get_pixel(x, y).a, 0.0, "the light at (%d, %d) lies on the glass" % [x, y])
+				assert_does_not_have(HeroArt.FLAME, cold.get_pixel(x, y).to_html(false), "put out, no flame is left")
 	assert_gt(lit, 0)
-	for key: String in "".join(PackedStringArray(LampArt.HAND + LampArt.HAND_LIT)).replace(".", ""):
-		assert_true(LampArt.PALETTE.has(key), "%s is Shade's" % key)
 
 
 ## PIX-535: Shade's tile for it read as a small brazier, half the size of
@@ -245,5 +217,3 @@ func test_the_shop_icon_is_the_lantern_in_hand_at_icon_size() -> void:
 	var keys := "".join(PackedStringArray(LampArt.ICON))
 	for key: String in keys.replace(".", ""):
 		assert_true(LampArt.PALETTE.has(key), "%s is Shade's" % key)
-	for key: String in "".join(PackedStringArray(LampArt.HAND + LampArt.HAND_LIT)).replace(".", ""):
-		assert_true(key in keys, "%s of the lantern in hand is in its icon" % key)

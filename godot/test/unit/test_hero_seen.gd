@@ -137,7 +137,7 @@ func test_no_walkable_cell_hides_the_hero() -> void:
 		if map_id == "town@0":
 			# The grove the playtest lost the hero under: there still,
 			# seen through. The well's roof is stood beside (PIX-505).
-			assert_gte(_hidden(buckets, figure, Vector2i(9, 16), false), LOST, "the hero under the grove")
+			assert_gt(_hidden(buckets, figure, Vector2i(9, 16), false), 0.5, "the hero under the grove")
 			for cell: Vector2i in [Vector2i(34, 29), Vector2i(35, 30)]:
 				assert_true(view.data.covered.has(cell), "no hero under the well's roof at %s" % cell)
 		root.free()

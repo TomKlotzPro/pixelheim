@@ -40,7 +40,7 @@ func test_the_pass_has_its_own_creatures() -> void:
 		assert_false(Bestiary.monster(monster_id).is_empty(), monster_id)
 		assert_ne(Bestiary.family_of(monster_id), "", "%s has a family" % monster_id)
 		assert_true(PunyArt.MONSTERS.has(monster_id), "%s is drawn" % monster_id)
-	assert_true(PunyArt.VILLAGERS.has("hermit"))
+	assert_true(PunyArt.drawn("hermit"))
 	# Rimefang's bolts are frost, not fire.
 	assert_true(Hunts.named("rimefang")["move"].has("tint"))
 

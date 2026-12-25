@@ -1,4 +1,11 @@
 {
+  "five": {
+    "knight": {"body": "knights_mail", "weapon": "knights_broadsword", "offhand": "steel_shield"},
+    "captain": {"body": "city_plate", "head": "iron_helm", "weapon": "steel_axe"},
+    "mage": {"body": "mage_robe", "weapon": "apprentice_staff"},
+    "archer": {"body": "ranger_jerkin", "head": "leather_cap", "weapon": "hunting_bow"},
+    "guard": {"body": "warden_hauberk", "head": "warden_helm", "weapon": "iron_sword", "offhand": "warden_kite"}
+  },
   "scenes": {
     "opening": [
       {
@@ -112,8 +119,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Warrior-Red.png",
-        "family": "puny",
+        "worn": "knight",
         "anim": "walk",
         "path": [
           [
@@ -139,8 +145,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Soldier-Yellow.png",
-        "family": "puny",
+        "worn": "captain",
         "anim": "walk",
         "path": [
           [
@@ -166,8 +171,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Mage-Red.png",
-        "family": "puny",
+        "worn": "mage",
         "anim": "walk",
         "path": [
           [
@@ -193,8 +197,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Archer-Green.png",
-        "family": "puny",
+        "worn": "archer",
         "anim": "walk",
         "path": [
           [
@@ -220,8 +223,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Soldier-Blue.png",
-        "family": "puny",
+        "worn": "guard",
         "anim": "walk",
         "path": [
           [
@@ -295,8 +297,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Warrior-Red.png",
-        "family": "puny",
+        "worn": "knight",
         "anim": "walk",
         "path": [
           [
@@ -318,8 +319,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Soldier-Yellow.png",
-        "family": "puny",
+        "worn": "captain",
         "anim": "walk",
         "path": [
           [
@@ -341,8 +341,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Mage-Red.png",
-        "family": "puny",
+        "worn": "mage",
         "anim": "walk",
         "path": [
           [
@@ -364,8 +363,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Archer-Green.png",
-        "family": "puny",
+        "worn": "archer",
         "anim": "walk",
         "path": [
           [
@@ -387,8 +385,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Soldier-Blue.png",
-        "family": "puny",
+        "worn": "guard",
         "anim": "walk",
         "path": [
           [
@@ -457,8 +454,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Soldier-Blue.png",
-        "family": "puny",
+        "worn": "guard",
         "anim": "death",
         "dir": "right",
         "last": true,
@@ -470,8 +466,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Warrior-Red.png",
-        "family": "puny",
+        "worn": "knight",
         "anim": "walk",
         "path": [
           [
@@ -497,8 +492,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Soldier-Yellow.png",
-        "family": "puny",
+        "worn": "captain",
         "anim": "walk",
         "path": [
           [
@@ -524,8 +518,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Mage-Red.png",
-        "family": "puny",
+        "worn": "mage",
         "anim": "walk",
         "path": [
           [
@@ -551,8 +544,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Archer-Green.png",
-        "family": "puny",
+        "worn": "archer",
         "anim": "walk",
         "path": [
           [
@@ -626,8 +618,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Archer-Green.png",
-        "family": "puny",
+        "worn": "archer",
         "anim": "death",
         "dir": "left",
         "last": true,
@@ -639,8 +630,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Mage-Red.png",
-        "family": "puny",
+        "worn": "mage",
         "anim": "death",
         "dir": "right",
         "last": true,
@@ -652,8 +642,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Warrior-Red.png",
-        "family": "puny",
+        "worn": "knight",
         "anim": "walk",
         "path": [
           [
@@ -679,8 +668,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Soldier-Yellow.png",
-        "family": "puny",
+        "worn": "captain",
         "anim": "walk",
         "path": [
           [
@@ -756,8 +744,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Warrior-Red.png",
-        "family": "puny",
+        "worn": "knight",
         "anim": "idle",
         "dir": "up",
         "cell": [
@@ -768,8 +755,7 @@
       },
       {
         "kind": "actor",
-        "sheet": "characters/Soldier-Yellow.png",
-        "family": "puny",
+        "worn": "captain",
         "anim": "idle",
         "dir": "up",
         "cell": [
