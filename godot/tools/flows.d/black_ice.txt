@@ -18,10 +18,12 @@ ice-slam | --map icecave --at 17,6 --throw 19,9 | cell=\(19, 6\) thrown=hero (\d
 # within ten seconds (9 spots of 20 before: the rest of the pack slid past and jammed).
 ice-stand | --map icecave_lake --role paladin --level 14 --stand-still 10 --foe wendigo | struck=10/10 slowest .* | dungeon combat
 # Rimefang's hall in its second half: the bands told on the ground, then
-# black; Reduce motion changes nothing of it. A later visit finds it asleep
-# round its candle, and Linnea with a longer one.
+# black, and a hero who steps on one slides across; Reduce motion changes
+# nothing of it. A later visit finds it asleep round its candle, and Linnea
+# with a longer one.
 glass-told | --map icecave_glass --at 25,13 --level 13 fight --foe rimefang --foe-left 0.45 --wait 1 | act=rimefang:charge glasshall=told 44 .* | dungeon combat
 glass-black | still --map icecave_glass --at 25,13 --level 13 fight --foe rimefang --foe-left 0.45 --wait 2.6 | act=rimefang:charge glasshall=black 44 .* | dungeon combat
+glass-slide | --map icecave_glass --at 31,9 --level 13 fight --foe rimefang --foe-at 34,17 --foe-left 0.45 --keys wait,wait,wait,wait,wait,wait --then-walk l,l,l,l | cell=\(2[4-7], 9\) glasshall=black 44 .* slid=1 still foes \d+ | dungeon combat
 glass-asleep | --map icecave_glass --hunted rimefang --at 26,14 --walk r,r --wait 0.4 | cell=\(2[89], 14\) bossbar=none glasshall=asleep | dungeon
 glass-linnea | --map frostgate --hunted rimefang --talk-to frost_linnea --lang en | said=Rimefang had blown its candle out.* | village story
 # Heard of as it was: Linnea and Pixelheim on the candle, nobody on a kill.
