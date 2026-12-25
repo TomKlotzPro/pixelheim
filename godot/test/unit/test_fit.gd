@@ -259,37 +259,37 @@ func test_the_ring_toss_reads_large() -> void:
 	GameState.settings.large_text = before
 
 
-## PIX-626: the doll's numbers in the kit's look keep to its page's inset,
-## overloaded (a line more under the bar) and with three-figure stats, in
-## either language: 178 px under the slots is all the page has. The gear's
-## "+1" stands inside its card (the review: on the icon's corner it stood
-## over the card's rim).
-func test_the_dolls_numbers_keep_to_its_page() -> void:
-	for stat: String in StatBlock.ROW:
+## PIX-626: the hero's numbers stand apart and on their page, overloaded and
+## with three-figure stats, in either language and at both reading sizes.
+func test_the_packs_numbers_stand_apart() -> void:
+	for stat: String in ["strength", "intelligence", "dexterity"]:
 		GameState.hero.stats[stat] = 188
 	GameState.pack.add_item("wolf_pelt", 300)
 	var ring := InventoryState.create_gear("band_of_grit")
 	GameState.pack.gear.append(ring)
 	GameState.upkeep.equip(ring["uid"])
-	# In the doll's own frame: the screen may still be coming in.
-	var page := Rect2(Vector2.ZERO, InventoryScreen.DOLL.size).grow(-UiStyle.INSET)
+	var before := GameState.settings.large_text
 	for language in LANGUAGES:
 		Text.apply(language)
-		var pack := InventoryScreen.new()
-		add_child(pack)
-		await wait_process_frames(3)
-		var numbers := pack.doll.find_child("carry", true, false).get_parent() as Control
-		assert_string_ends_with(String(numbers.find_child("carry", true, false).get_meta("said")), " over", language)
-		assert_true(page.encloses(numbers.get_rect()), "%s: %s in %s" % [language, numbers.get_rect(), page])
-		assert_eq(numbers.size.x, numbers.custom_minimum_size.x, "%s: no wider than laid out" % language)
-		var tags := 0
-		for card: Control in numbers.get_child(1).get_children():
-			for tag: Panel in card.find_children("*", "Panel", true, false):
-				tags += 1
-				assert_true(card.get_global_rect().encloses(tag.get_global_rect()), "%s: the tag %s in its card %s" % [language, tag.get_global_rect(), card.get_global_rect()])
-		assert_gt(tags, 0, "%s: the ring's share tagged" % language)
-		pack.close()
-		await get_tree().process_frame
+		for large: bool in [false, true]:
+			GameState.settings.large_text = large
+			var pack := InventoryScreen.new()
+			add_child(pack)
+			await wait_process_frames(3)
+			assert_string_ends_with(String(pack.sheet("beam").get_node("carry").get_meta("said")), " over", language)
+			var words: Array[Label] = []
+			for sheet: String in ["purse", "numbers", "beam"]:
+				words.append_array(pack.sheet(sheet).find_children("*", "Label", true, false))
+			for i in words.size():
+				var one := GoodsPage.span(words[i])
+				assert_lt(one.y, 208.0, "%s: « %s » short of the fold" % [language, words[i].text])
+				for j in range(i + 1, words.size()):
+					var other := GoodsPage.span(words[j])
+					var level := absf(words[i].position.y - words[j].position.y) < 12.0
+					assert_false(level and one.x < other.y and other.x < one.y, "%s: « %s » on « %s »" % [language, words[i].text, words[j].text])
+			pack.close()
+			await get_tree().process_frame
+	GameState.settings.large_text = before
 
 
 ## PIX-298: Tom's level-15 mage in Frostweave, with the longest names a
@@ -371,7 +371,6 @@ func test_the_reachs_page_fits_every_view() -> void:
 ## tabs over its goods, the smithy's over its wide page.
 func test_tabs_stand_apart_on_their_pages_edge() -> void:
 	var screens: Array[Array] = [
-		["pack", InventoryScreen.PAGE, func() -> Screen: return InventoryScreen.new()],
 		["store", ShopScreen.GOODS, func() -> Screen:
 			GameState.trade.stall_shop = Economy.shop_at("town_shop")
 			return ShopScreen.new()],
@@ -395,7 +394,7 @@ func test_tabs_stand_apart_on_their_pages_edge() -> void:
 			view.add_child(screen)
 			await wait_process_frames(3)
 			var page: Rect2 = entry[1]
-			var row: Array = screen.tab_buttons if screen is ShopScreen else (screen.tab_row if screen is InventoryScreen else screen.tabs_row).get_children()
+			var row: Array = screen.tab_buttons if screen is ShopScreen else screen.tabs_row.get_children()
 			var said := "%s %s" % [entry[0], language]
 			assert_gt(row.size(), 1, said)
 			for index in row.size():

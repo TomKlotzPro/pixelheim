@@ -27,7 +27,10 @@ var marks := {}
 var tab := 0
 var selected := 0
 var rows: Array[Dictionary] = []
-## The first row the list shows.
+## What the list shows: the tab's rows, or at a counter's Buy the pack; which
+## of them is chosen (-1: none), and the first it has room for.
+var listed: Array[Dictionary] = []
+var lit := -1
 var first := 0
 ## What just happened, in words.
 var status: Label
@@ -36,8 +39,10 @@ var about: Label
 var reader: ScrollContainer
 var _large := ""
 var _sheets: Dictionary[String, Control] = {}
-var _kept: Dictionary[String, Texture2D] = {}
+var _art_kept: Dictionary[String, Texture2D] = {}
+## The pen's loop round what is chosen, and the strip it's drawn from.
 var _loop: TextureRect
+var _loop_layer := ""
 var _moving: Tween
 var _held_at := 0.0
 var _rolled := false
@@ -45,6 +50,8 @@ var _rolled := false
 
 ## The book open at the page `of`, `title` its keeper's name or its own.
 func open_goods(of: String, title: String) -> void:
+	status = Label.new()
+	tree_exiting.connect(status.free)
 	paper = Book.doc(of)
 	marks = (paper["marks"] as Dictionary).duplicate()
 	if GameState.settings.large_text:
@@ -101,17 +108,17 @@ func sheet(called: String) -> Control:
 ## while the page is open so that a step of the choice never reads a file.
 func art(layer: String, frame := -1) -> Texture2D:
 	var key := "%s %d" % [layer, frame]
-	if not _kept.has(key):
+	if not _art_kept.has(key):
 		var strip: Array = paper["strips"].get(layer + ".png", [])
 		var whole := Book.texture(layer)
 		if strip.is_empty():
-			_kept[key] = whole
+			_art_kept[key] = whole
 		else:
 			var cut := AtlasTexture.new()
 			cut.atlas = whole
 			cut.region = Rect2(int(strip[0]) * posmod(frame, int(strip[2])), 0, strip[0], strip[1])
-			_kept[key] = cut
-	return _kept[key]
+			_art_kept[key] = cut
+	return _art_kept[key]
 
 
 ## `layer` in its one place on the page.
@@ -306,50 +313,64 @@ func show_tabs(tabs: Array[Dictionary]) -> void:
 		holder.add_child(icon(SkillsScreen.pencilled(picture, "far") if count == 0 and not chosen else picture, float(at[0]), float(at[1]) + lift.y))
 		if digits > 0:
 			word(holder, m["count"][digits], str(mini(count, 99)), tone, true)
-		word(holder, m["word"], String(one["word"]), tone, chosen, lift)
+		var room := (float(m["word"]["box"][2]) - 3.0) * Book.PX
+		word(holder, m["word"], String(one["word"]), tone, chosen and Book.wide(String(one["word"]), int(m["word"]["size"]), true) <= room, lift)
 
 
 # ---- the list --------------------------------------------------------------------------
 
-## The rows the page has room for, from `first`, which follows the choice.
-func show_rows() -> void:
+## The rows of `things` the page has room for, from `first`, which follows
+## the chosen one (`on_row`, -1 for none).
+func show_rows(things: Array[Dictionary], on_row: int) -> void:
+	listed = things
+	lit = on_row
 	var on := sheet("list")
 	Layout.clear(on)
 	_loop = null
 	var m: Dictionary = marks["list"]
 	var most := int(m["rows"])
-	first = clampi(clampi(first, selected - most + 1, maxi(selected, 0)), 0, maxi(0, rows.size() - most))
-	var last := mini(first + most, rows.size())
+	if lit >= 0:
+		first = clampi(first, lit - most + 1, lit)
+	first = clampi(first, 0, maxi(0, listed.size() - most))
+	var last := mini(first + most, listed.size())
 	for index in range(first, last):
 		var row := Control.new()
 		row.position = Vector2(m["at"][0], int(m["at"][1]) + (index - first) * int(m["step"])) * Book.PX
 		row.size = Vector2(m["wide"], m["step"]) * Book.PX
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var chosen := index == selected
+		var chosen := index == lit
 		row.set_meta("chosen", chosen)  # What play.py's `focus` reads.
 		row.set_meta("row", index)
 		on.add_child(row)
 		if chosen:
 			row.add_child(stamp("shared/row_light" + _large, 0, 0))
-		_fill_row(row, index, chosen)
+		_fill_row(row, listed[index], chosen)
 		if chosen:
-			_loop = stamp("shared/row_loop" + _large, 0, 0)
-			row.add_child(_loop)
-		elif index + 1 < last and index + 1 != selected:
+			loop(row, "shared/row_loop" + _large, 0, 0)
+		elif index + 1 < last and index + 1 != lit:
 			row.add_child(stamp("shared/row_line", m["rule"][0], m["rule"][1]))
-	if rows.size() > most:
+	if listed.size() > most:
 		on.add_child(piece("shared/scroll"))
 		var s: Dictionary = marks["scroll"]
-		on.add_child(stamp("shared/scroll_thumb", s["from"][0], lerpf(s["from"][1], s["to"][1], float(first) / (rows.size() - most))))
+		on.add_child(stamp("shared/scroll_thumb", s["from"][0], lerpf(s["from"][1], s["to"][1], float(first) / (listed.size() - most))))
 
 
 ## A row's own words and marks on `row`, counted from its corner.
-func _fill_row(_row: Control, _index: int, _chosen: bool) -> void:
+func _fill_row(_row: Control, _one: Dictionary, _chosen: bool) -> void:
 	pass
+
+
+## The pen's loop, whole, stamped on what is chosen.
+func loop(on: Control, layer: String, x: float, y: float) -> void:
+	_loop_layer = layer
+	_loop = stamp(layer, x, y)
+	on.add_child(_loop)
 
 
 ## Nothing to show: an empty drawer, its moth and `says`.
 func show_nothing(says: String) -> void:
+	listed = []
+	lit = -1
 	var on := sheet("list")
 	Layout.clear(on)
 	on.add_child(piece("shared/nothing"))
@@ -382,7 +403,7 @@ func _on_list(event: InputEvent) -> void:
 			_rolled = false
 		elif click.button_index == MOUSE_BUTTON_LEFT and not _rolled:
 			var index := first + floori(click.position.y / step)
-			if index >= 0 and index < rows.size():
+			if index >= 0 and index < listed.size():
 				_touched(index)
 		elif click.pressed and click.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			_roll(-1 if click.button_index == MOUSE_BUTTON_WHEEL_UP else 1)
@@ -402,9 +423,13 @@ func _touched(index: int) -> void:
 
 func _roll(by: int) -> void:
 	var most := int(marks["list"]["rows"])
-	var to := clampi(first + by, 0, maxi(0, rows.size() - most))
-	if to != first:
-		first = to
+	var to := clampi(first + by, 0, maxi(0, listed.size() - most))
+	if to == first:
+		return
+	first = to
+	if lit < 0:
+		show_rows(listed, lit)
+	else:
 		_select(clampi(selected, first, first + most - 1))
 
 
@@ -427,7 +452,8 @@ func _primary() -> void:
 ## "line" under it, its "words", its "numbers" ({"label", "now"}, with "then"
 ## and "better" where wearing it would change one), what E does to it
 ## ("verb", FADED unless "enabled"), its "worth", and "worn". Numbers there
-## is no room for beside the button go before the words, which page.
+## is no room for beside the button go before the words, which page. With
+## its "words" alone, a card before anything is chosen.
 func show_card(says: Dictionary) -> void:
 	var on := sheet("card")
 	Layout.clear(on)
@@ -437,6 +463,9 @@ func show_card(says: Dictionary) -> void:
 		return
 	var m: Dictionary = marks["card"]
 	on.add_child(piece("shared/card"))
+	if not says.has("name"):
+		_read(String(says["words"]), int(m["words"]["lines"]))
+		return
 	var rarity := String(says.get("rarity", "common"))
 	if _large == "":
 		on.add_child(piece("shared/card_line"))
@@ -455,11 +484,18 @@ func show_card(says: Dictionary) -> void:
 	var two := Book.wide(name, smallest, true) > float(m["name"]["box"][2]) * Book.PX
 	word(on, m["name_long" if two else "name"], name, tone(rarity), true)
 	var down := Vector2(0, m["long"] if two else 0)
-	word(on, m["line"], String(says.get("line", "")), UiStyle.FADED, false, down)
+	# A stack's foot takes a line more: under a name on two lines the words
+	# take the line's own place.
+	var tight: bool = two and says.has("lines")
+	if tight:
+		down = Vector2(0, float(m["line"]["box"][1]) + float(m["long"]) - float(m["words"]["box"][1]))
+	else:
+		word(on, m["line"], String(says.get("line", "")), UiStyle.FADED, false, down)
 	var verb := String(says.get("verb", ""))
-	var ends := float(m["card_end"] if m.has("card_end") else m["button"]["box"][0]) + float(m["button"]["box"][2])
+	var ends := float(m["button"]["box"][0]) + float(m["button"]["box"][2])
 	if verb != "":
 		var button := word(on, m["button"], verb, UiStyle.LAMP if says.get("enabled", true) else UiStyle.FADED, true)
+		button.name = "verb"
 		ends = span(button).x + float(m["key"][0])
 		on.add_child(_cap("{key:interact}", Vector2(ends, float(m["key"][1]))))
 		ends -= 2.0
@@ -467,8 +503,7 @@ func show_card(says: Dictionary) -> void:
 	var words := String(says.get("words", ""))
 	if not left.is_empty():
 		words = ("%s. %s" % [", ".join(left), words]).strip_edges()
-	var lines := int(says.get("lines", int(m["words"]["lines"]) - (1 if two else 0)))
-	_read(words, lines, down)
+	_read(words, int(says.get("lines", int(m["words"]["lines"]) - (1 if two else 0))), down)
 
 
 ## A key's cap with its corner on the art pixel `at`.
@@ -511,18 +546,22 @@ func _numbers(on: Control, numbers: Array, ends: float) -> PackedStringArray:
 
 
 ## What wearing `piece` instead of `worn` would change, for the card's
-## numbers: each before, after and whether it's for the better; the same
-## ones left out.
-static func changes(piece: Dictionary, worn: Dictionary) -> Array[Dictionary]:
+## numbers: each before, after and whether it's for the better; those that
+## stay the same after them, or left out.
+static func changes(piece: Dictionary, worn: Dictionary, same_too := false) -> Array[Dictionary]:
 	var mine := Trade.numbers(piece)
 	var steps := Trade.compare(piece, worn)
 	var out: Array[Dictionary] = []
+	var same: Array[Dictionary] = []
 	for key: String in steps:
 		var step := int(steps[key])
+		var plus := "" if key in ["damage", "armor"] else "+"
+		var now := plus + str(int(mine.get(key, 0)))
 		if step != 0:
-			var plus := "" if key in ["damage", "armor"] else "+"
-			out.append({"label": number_name(key), "now": plus + str(int(mine.get(key, 0)) - step), "then": plus + str(int(mine.get(key, 0))), "better": step > 0})
-	return out
+			out.append({"label": number_name(key), "now": plus + str(int(mine.get(key, 0)) - step), "then": now, "better": step > 0})
+		elif same_too:
+			same.append({"label": number_name(key), "now": now})
+	return out + same
 
 
 static func number_name(key: String) -> String:
@@ -586,11 +625,11 @@ func say_keys(line: String) -> void:
 func pull(out := 1.0) -> void:
 	var on := sheet("thread")
 	Layout.clear(on)
-	if rows.is_empty() or selected < first:
+	if lit < 0:
 		return
 	var m: Dictionary = marks["list"]
 	var place: Array = paper["places"]["shared/thread.png"]
-	var from := int(m["at"][1]) + (selected - first) * int(m["step"]) + int(m["step"]) / 2
+	var from := int(m["at"][1]) + (lit - first) * int(m["step"]) + int(m["step"]) / 2
 	_thread(on, "shared/thread", Vector2(0, from - int(place[1])), out, Vector2.DOWN)
 
 
@@ -617,9 +656,9 @@ func draw_choice() -> void:
 		pull()
 		return
 	pull(0.0)
-	var loop := _loop
-	var layer := "shared/row_loop" + _large
-	loop.texture = art(layer, 0)
-	_moving = loop.create_tween()
-	_moving.tween_method(func(frame: int) -> void: loop.texture = art(layer, frame), 0, 3, STROKE_S)
+	var pen := _loop
+	var layer := _loop_layer
+	pen.texture = art(layer, 0)
+	_moving = pen.create_tween()
+	_moving.tween_method(func(frame: int) -> void: pen.texture = art(layer, frame), 0, 3, STROKE_S)
 	_moving.tween_method(pull, 0.0, 1.0, STROKE_S)

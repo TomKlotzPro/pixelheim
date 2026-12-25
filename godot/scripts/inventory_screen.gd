@@ -62,7 +62,6 @@ func _open() -> void:
 	_tips()
 	sheet("beam")
 	sheet("news")
-	status = Label.new()
 	sheet("order")
 	press(Rect2(marks["order"]["touch"][0], marks["order"]["touch"][1], marks["order"]["touch"][2], marks["order"]["touch"][3]), _sort).name = "sort"
 	open_list()
@@ -89,10 +88,6 @@ func _tell(text: String) -> void:
 		slip(on, "shared/label_on", mark["words"], mark["strip"], says, float(mark["words"]["box"][0]) + float(mark["words"]["box"][2]) / 2.0, UiStyle.LAMP)
 
 
-func _exit_tree() -> void:
-	status.free()
-
-
 ## The keys along the bottom, only those that act on the chosen row
 ## (PIX-484: the Craft tab offered to equip, drop and sort its recipes): a
 ## recipe is crafted where its row says E crafts it (at its station, with
@@ -107,7 +102,7 @@ func _set_footer() -> void:
 	var acts := ""
 	var verb := _verb(row)
 	if verb != "" and not (row["kind"] == "guide" and world == null):
-		acts = "{key:interact}  %s      " % verb
+		acts = "{key:interact}  " + verb + "      "
 	if not row["kind"] in ["guide", "recipe"]:
 		acts += "X  drop      "
 		if int(row.get("count", 1)) > 1:
@@ -149,7 +144,7 @@ func _show_choice() -> void:
 		show_nothing(Text.t("Nothing here. Go hit some monsters."))
 		show_card({})
 	else:
-		show_rows()
+		show_rows(rows, selected)
 		show_card(_card(rows[selected]))
 	_dress()
 
@@ -372,9 +367,8 @@ func _guide_lines() -> Array[String]:
 		return [Text.t("The stations are in town"), away + Text.t(" E travels to the gate.")]
 	return [Text.t("The stations are in town"), away]
 
-func _fill_row(row: Control, index: int, chosen: bool) -> void:
+func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 	var m: Dictionary = marks["list"]
-	var one := rows[index]
 	var kind := String(one["kind"])
 	var ink := tone(String(one.get("piece", {}).get("rarity", "")), UiStyle.LAMP if chosen else UiStyle.INK)
 	var picture := icon_of(one["item_id"]) if kind != "guide" else icon_of("keepsake_hammer")
