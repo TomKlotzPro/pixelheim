@@ -190,10 +190,11 @@ func ribbon(text: String, key: String, does: Callable) -> Button:
 ## The slip, over all that is on the left page, away until `tell` has words.
 func lay_slip() -> void:
 	_slip = sheet("slip")
-	_slip.position.y = -PINNED * Book.PX
 	_slip.visible = false
 	var name := _slip_name()
-	_slip.add_child(Book.piece("first/" + name))
+	var note := Book.piece("first/" + name)
+	note.position.y -= PINNED * Book.PX
+	_slip.add_child(note)
 	status = Book.write(Book.ink("", 18, UiStyle.LAMP), Book.marks("saves")[name], "left")
 	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_slip.add_child(status)
@@ -208,6 +209,7 @@ static func _slip_name() -> String:
 ## else wrapped, in the largest type that holds it; "" takes it away.
 func tell(text: String) -> void:
 	var room := Book.box(Book.marks("saves")[_slip_name()])
+	room.position.y -= PINNED * Book.PX
 	var large: bool = GameState.settings.large_text
 	_slip.visible = text != ""
 	var sizes := down(24 if large else 18)

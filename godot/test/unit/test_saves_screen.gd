@@ -346,6 +346,90 @@ func test_the_screen_offers_its_planks_and_keys() -> void:
 	assert_false(screen.planks["paste"].disabled)
 
 
+# ---- the page -----------------------------------------------------------------------
+
+## No word on another, off its page or cut, whatever the three hold and
+## whatever is asked: heroes, empty, deleted, a save before, damaged, newer,
+## older; in both languages, plain and in Large reading text.
+func test_every_word_has_its_room_whatever_the_slots_hold() -> void:
+	var large: bool = GameState.settings.large_text
+	var motion: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true  # The book lies still from the first frame.
+	var out: Array[String] = []
+	for folder: String in ["slots", "slots_room", "slots_unread", "slots_backup", "slots_older"]:
+		for language: String in ["en", "fr"]:
+			Text.apply(language)
+			for big: bool in [false, true]:
+				GameState.settings.large_text = big
+				GameState.slots = SaveSlots.new("res://test/fixtures/" + folder, true)
+				var screen := await _open(0)
+				for index in 3:
+					screen._select(index)
+					for press in 3:
+						await wait_process_frames(1)
+						for line in Words.crowded(screen.book) + Layout.overflows(screen, Vector2(1280, 720)):
+							out.append("%s %s %s, slot %d, X %d: %s" % [folder, language, "large" if big else "plain", index + 1, press, line])
+						screen._delete()
+				screen.close()
+				await get_tree().process_frame
+	GameState.settings.large_text = large
+	GameState.settings.reduce_motion = motion
+	assert_eq(out.size(), 0, "\n".join(out.slice(0, 14)))
+
+
+## A mouse or a finger can do all a key does: every key drawn is a plank of
+## 44 px, none under another or under the slip, and what the slip asks is
+## answered by the two beside it.
+func test_what_a_key_does_a_finger_does() -> void:
+	slots.write(1, _hero("Hrafna"))
+	for language: String in ["en", "fr"]:
+		Text.apply(language)
+		var screen := await _open(0)
+		for asked: bool in [false, true]:
+			if asked:
+				screen.planks["delete"].pressed.emit()
+				assert_eq(screen.said, "ask")
+			var shown: Array = screen.planks.values().filter(func(plank: Button) -> bool: return plank.visible)
+			assert_eq(shown.size(), 3 if asked else 5)
+			for plank: Button in shown:
+				assert_gte(plank.size.x, 44.0)
+				assert_gte(plank.size.y, 44.0)
+				var others := shown.filter(func(other: Button) -> bool: return other != plank)
+				assert_false(others.any(func(other: Button) -> bool: return other.get_global_rect().intersects(plank.get_global_rect())))
+				if asked:
+					assert_false(screen.status.get_global_rect().intersects(plank.get_global_rect()), "clear of the slip")
+		screen.planks["keep"].pressed.emit()
+		assert_eq(screen.pending, "", "kept")
+		assert_eq(slots.summary(1)["kind"], SaveSlots.HERO)
+		screen.close()
+	var last := await _open(0)
+	last.planks["delete"].pressed.emit()
+	last.planks["delete"].pressed.emit()
+	assert_eq(slots.deleted(1)["name"], "Hrafna", "asked, then deleted")
+	last.planks["restore"].pressed.emit()
+	assert_eq(slots.read(1)["hero"]["name"], "Hrafna")
+
+
+## The bookmark is in the page of the hero last played, and only there.
+func test_the_bookmark_is_in_the_last_heros_page() -> void:
+	slots.write(1, _hero("Hrafna"))
+	slots.write(2, _hero("Brann"))
+	var numbers := func(screen: Screen) -> Array: return screen.cards.map(func(card: Control) -> bool:
+		return card.find_children("*", "Label", true, false).any(func(label: Label) -> bool: return label.text in ["1", "2", "3"]))
+	var screen := await _open(0)
+	assert_eq(numbers.call(screen), [true, true, true], "no one in hand: three numbers")
+	screen.close()
+	var stood: bool = GameState.standing_in
+	GameState.slot = 2
+	GameState.standing_in = false
+	screen = SavesScreen.new()
+	add_child(screen)
+	_screen = screen
+	assert_eq(screen.selected, 1, "opened on them")
+	assert_eq(numbers.call(screen), [true, false, true])
+	GameState.standing_in = stood
+
+
 ## `text` as a file's whole contents, the folder made first.
 func _put(path: String, text: String) -> void:
 	DirAccess.make_dir_recursive_absolute(DIR)

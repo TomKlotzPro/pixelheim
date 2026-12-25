@@ -555,7 +555,8 @@ func _draw_own() -> void:
 ## A place on `on` where a hero no longer there is drawn, as one picture.
 func _faintly(on: Control) -> CanvasGroup:
 	var gone := CanvasGroup.new()
-	gone.self_modulate.a = marks["pages"]["faint"]
+	# A little more than drawn: the game blends in linear light, paler.
+	gone.self_modulate.a = marks["pages"]["faint"] * 1.3
 	on.add_child(gone)
 	return gone
 
@@ -593,9 +594,10 @@ func _fill_card(card: Control, index: int) -> void:
 		if not kept.is_empty():
 			text = _deleted_line(kept["name"]) + " " + text
 		var words: Array = [corner.x + left, corner.y + mark["words"][1], mark["words"][2] + mark["words"][0] - left, mark["words"][3]]
-		var label := Book.write(Book.ink(text, px("line"), UiStyle.FADED if kept.is_empty() else UiStyle.LAMP), words)
+		# Its words once it wraps: before, they'd make it as wide as their line.
+		var label := Book.write(Book.ink("", px("line"), UiStyle.FADED if kept.is_empty() else UiStyle.LAMP), words)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		label.add_theme_constant_override("line_spacing", 0)
+		label.text = text
 		Book.fitted(label, text, label.size, down(px("line")))
 		put(card, label)
 	# The hero in hand has the bookmark; a stand-in (no hero yet, or the slot

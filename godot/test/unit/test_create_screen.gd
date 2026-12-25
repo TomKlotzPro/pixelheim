@@ -288,6 +288,8 @@ func test_the_skills_read_as_a_preview_not_a_choice() -> void:
 ## In pencil while it is only what a name could be; as big as its room lets
 ## it be, sixteen W too (PIX-481: they pushed the cards off the canvas).
 func test_the_name_is_written_as_big_as_it_fits() -> void:
+	var motion: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true  # The book lies still from the first frame.
 	_open()
 	assert_eq(screen.name_field.text, "")
 	assert_eq(screen.name_field.max_length, 16)
@@ -301,6 +303,7 @@ func test_the_name_is_written_as_big_as_it_fits() -> void:
 		assert_lt(screen.name_field.position.x + Book.wide(name, size, true), 215.0 * Book.PX, "%s keeps to its page" % name)
 		assert_eq("\n".join(Layout.overflows(get_tree().root, Vector2(1280, 720))), "", "%s: nothing off the canvas" % name)
 	assert_ne(screen.quill.position.x, pencil, "the quill goes where the next letter does")
+	GameState.settings.reduce_motion = motion
 
 
 ## Enter on a blank name, or one Esc, left the name field taking no letters
