@@ -22784,6 +22784,10 @@ msgstr "Faites le tour des étals sur la place"
 msgid "Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day."
 msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce qu'on ne trouve nulle part ailleurs. Ils remballent à l'aube et reviennent tous les sept jours."
 
+#: scripts/features/mine_carts/feature.gd
+msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
+msgstr "Un wagonnet, coincé sous les rochers. Il faudrait que tout le toit s'écroule pour le dégager."
+
 #: scripts/features/tide/tide.gd
 msgid "Washed ashore"
 msgstr "La mer vous rejette"

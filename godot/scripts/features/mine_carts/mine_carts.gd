@@ -13,8 +13,8 @@ extends Node2D
 ##
 ## In its boss's hall (the Seam Warden's) the rail lies half buried, its cart
 ## under the rocks, till the roof he brings down at half his health throws
-## them off it (his `act`). From then on whoever strikes the cart sends it,
-## him as well as the hero, and it costs him his `cart`: the share `crush` of
+## them off it (his `act`). Sent from there it rolls back by itself, so it is
+## there to be sent again; met, it costs him his `cart`: the share `crush` of
 ## his health, whatever he was at, and `open` seconds before he is up again.
 ##
 ## A cart only ever comes to rest at an end of its rail and can be sent from
@@ -36,12 +36,15 @@ const RADIUS := 7.0
 const THROW_S := 0.22
 ## How often a second a cart about to go rattles from side to side.
 const RATTLE := 18.0
-## In a boss's hall: how long the roof coming down on a cart is told, and a
-## cart one of his blows has struck, and how many cells round it it falls.
+## In a boss's hall: how long the roof coming down on a cart is told, and the
+## cart rolling back, and how many cells round it the roof falls.
 const TOLD_S := 1.4
 const FALLS := 1.5
-## The rocks on a cart (PunyDungeon.BOULDERS), each by its place on it.
-const HEAP := {Vector2(-6, -11): 0, Vector2(3, -9): 3, Vector2(-2, -17): 5}
+## How long that hall's cart rests at the far end before it rolls back.
+const RESTS_S := 0.8
+## The rocks on a cart (PunyDungeon.BOULDERS), each by its place on it: its ore
+## shows between them, so the hall promises it.
+const HEAP := {Vector2(-8, -9): 0, Vector2(7, -8): 3}
 ## The arrows on the rail before a cart: their half, their colours.
 const ARROW := [Vector2(-2, -4), Vector2(2, 0), Vector2(-2, 4)]
 
@@ -62,6 +65,10 @@ class Cart extends RefCounted:
 	var sprite: Node2D
 	## The rocks it lies under, null for one free to go.
 	var heap: Node2D
+	## Where a boss's hall has it roll back to, -1 for one that stays where it
+	## is sent, and the seconds before it does.
+	var home := -1
+	var rests := 0.0
 
 
 var view: MapView
@@ -87,7 +94,8 @@ static func on(map: MapData) -> bool:
 ## Whether the carts of `map_id` lie under the rocks: its boss's hall, till he
 ## is no more.
 static func under_rocks(map_id: String) -> bool:
-	return not Hunts.living_on(map_id, [], GameState.progression.hunted).is_empty()
+	var boss := String(Depths.floor_of(map_id).get("boss", ""))
+	return boss != "" and boss not in GameState.progression.hunted
 
 
 ## The rails on `map`, each its cells from one end to the other.
@@ -178,6 +186,7 @@ func _init(of_view: MapView) -> void:
 		drawn.centered = false
 		cart.sprite = MapLayer.stand_on(view, drawn, rail[cart.at], Vector2.UP)
 		if under_rocks(view.data.id):
+			cart.home = cart.at
 			cart.heap = Node2D.new()
 			for at: Vector2 in HEAP:
 				var rock := Sprite2D.new()
@@ -276,14 +285,6 @@ func clear(cart: Cart) -> void:
 		_lay(cart)
 
 
-## A foe's blow has struck the ground `covers` says: a cart standing there is
-## sent by it as by the hero's, with longer to get off its rail.
-func knocked(covers: Callable) -> void:
-	for cart in carts:
-		if cart.way == 0 and cart.heap == null and covers.call(Packs.middle(cart.cells[cart.at])):
-			send(cart, TOLD_S)
-
-
 ## A cart sent on its way: it rumbles first, `rumble` seconds.
 func send(cart: Cart, rumble := float(_numbers()["rumble"])) -> void:
 	cart.way = way_of(cart.cells, cart.at, rocks)
@@ -291,7 +292,6 @@ func send(cart: Cart, rumble := float(_numbers()["rumble"])) -> void:
 	cart.gone = 0.0
 	cart.met.clear()
 	runs += 1
-	print("[half] %.1f sent rumble %.1f" % [GameClock.played(), rumble]) #TRACE
 	Sound.play("forge_strike")
 	Sound.play("rumble")
 	_arrows.queue_redraw()
@@ -306,8 +306,11 @@ func _physics_process(delta: float) -> void:
 		if cart.heap != null:
 			continue
 		if cart.way == 0:
+			cart.rests -= delta
 			if _struck(world.player, cart):
 				send(cart)
+			elif cart.home >= 0 and cart.at != cart.home and cart.rests <= 0.0:
+				send(cart, TOLD_S)
 		elif cart.rumble > 0.0:
 			cart.rumble -= delta
 			if cart.rumble <= 0.0:
@@ -414,7 +417,6 @@ func _meet(cart: Cart, who: Node2D, here: Vector2) -> void:
 			brain.stagger(float(costs["open"]))
 		took = had - int(foe.fighter["hp"])
 		bowled[1] += int(took > 0)
-	print("[half] %.1f met %s took %d" % [GameClock.played(), who.get_class() if not who is Enemy else (who as Enemy).fighter["id"], took]) #TRACE
 	if took > 0 and not (who is Player and (who as Player).dead or who is Enemy and (who as Enemy).dying):
 		_throw(who)
 
@@ -451,6 +453,7 @@ func _arrive(world: World, cart: Cart) -> void:
 	cart.at = end_of(cart.cells, cart.way)
 	cart.way = 0
 	cart.gone = 0.0
+	cart.rests = RESTS_S
 	_stand(cart)
 	_arrows.queue_redraw()
 	Sound.play("hit_blunt")
@@ -508,9 +511,8 @@ func _draw_arrows() -> void:
 			i += cart.way
 
 
-## The report's carts=: where each stands on its rail (or that it is going,
-## or buried still),
-## the rocks left, the runs begun and whom they bowled over.
+## The report's carts=: where each stands on its rail (or that it is going, or
+## buried still), the rocks left, the runs begun and whom they bowled over.
 func describe() -> String:
 	var each := PackedStringArray()
 	for cart in carts:

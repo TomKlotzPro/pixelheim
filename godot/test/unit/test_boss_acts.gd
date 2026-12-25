@@ -530,6 +530,23 @@ func test_a_blow_that_misses_leaves_an_opening_and_one_that_lands_presses_on() -
 		foe.free()
 
 
+## A mine cart (features/mine_carts) stops whatever a boss was at: its marks
+## taken back, its kept guard down, and it stands open as long as it is said.
+func test_a_cart_stops_a_boss_and_leaves_it_open() -> void:
+	for named_id: String in ["seam_warden", "hollow_king"]:
+		var foe := _named(named_id)
+		var brain := _brain(foe)
+		if brain.keeps_guard:
+			brain._set_guard(true)
+		assert_true(_tell(foe, Hunts.named(named_id)["also"][0]), named_id)
+		brain.stagger(TELL)
+		assert_eq([brain.telling, brain.pending, foe.guarding, foe.state], ["spent", 0, false, EnemyState.CAST], "%s: open" % named_id)
+		await wait_seconds(STRUCK_BY)
+		assert_eq((_world.player as StubHero).hits, 0, "%s: the blow it told never came" % named_id)
+		assert_eq(foe.state, EnemyState.CHASE, "%s: up again" % named_id)
+		foe.free()
+
+
 ## A fan's bolts land after the foe is spent: one that hurts ends the opening.
 func test_a_bolt_that_lands_cuts_the_opening_short() -> void:
 	for lands: bool in [false, true]:

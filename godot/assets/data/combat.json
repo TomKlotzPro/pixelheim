@@ -5901,7 +5901,7 @@
         "roar": "The Seam Warden strikes the pillars - the roof is coming down!",
         "cart": {
           "crush": 0.1,
-          "open": 2.5
+          "open": 2.8
         },
         "move": {
           "move": "rain",

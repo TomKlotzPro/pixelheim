@@ -22784,6 +22784,10 @@ msgstr ""
 msgid "Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day."
 msgstr ""
 
+#: scripts/features/mine_carts/feature.gd
+msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
+msgstr ""
+
 #: scripts/features/tide/tide.gd
 msgid "Washed ashore"
 msgstr ""

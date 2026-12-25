@@ -355,8 +355,6 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 		if String(move["move"]) == "drain" and took > 0:
 			enemy.fighter["hp"] = mini(int(enemy.fighter["maxHp"]), int(enemy.fighter["hp"]) + took)
 			world.fx.float_number(took, enemy.global_position + Vector2(0, -18), DRAINED, false, enemy)
-	for feature in Features.all():
-		feature.foe_struck(world, Fought.inside(struck_ground(move, shape)))
 	if pending <= 0:
 		_end_move(move)
 

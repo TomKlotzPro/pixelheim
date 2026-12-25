@@ -54,12 +54,6 @@ func act_began(world: World, foe: Enemy) -> void:
 		carts.roof_falls(world, foe)
 
 
-func foe_struck(world: World, covers: Callable) -> void:
-	var carts := of(world.view)
-	if carts != null:
-		carts.knocked(covers)
-
-
 func field_carts(report: HarnessReport) -> String:
 	var carts := of(report.world.view)
 	return carts.describe() if carts != null else ""
