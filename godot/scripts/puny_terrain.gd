@@ -35,6 +35,8 @@ const GROUND := {
 	# dirt, toned as earth, not ash.
 	"earth": "dirt",
 }
+## Shade's sea, the shallows first (KeptGround._rock_rows).
+const SEAS := ["seawater-light", "seawater-medium", "seawater-deep"]
 ## Shade pairs every terrain with grass only. Where two others meet at one
 ## corner, the first of these keeps its corners and the rest fall back to
 ## grass: cliffs stand over water, water over roads, roads over sand.

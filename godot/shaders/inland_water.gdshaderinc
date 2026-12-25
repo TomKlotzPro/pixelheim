@@ -91,7 +91,7 @@ const float WAKE_EASE = 0.36;
 // the Deepwood's is the clear one a tone down, its lights kept.
 vec3 water_ink(int tone, int ink) {
 	if (tone == TONE_MIRE) {
-		return INK_MIRE[ink];
+		return INK_FEN[ink];
 	} else if (tone == TONE_ICE) {
 		return INK_ICE[ink];
 	}
@@ -245,7 +245,7 @@ vec4 reeds(vec2 px, vec2 local_px, vec2 bend, int tone) {
 				if (stem == 1 && rise > tall - 2.0) {
 					return vec4(INK_EARTH[rise > tall - 1.0 ? 2 : 1], 1.0);
 				}
-				return vec4(stem == 0 ? INK_MIRE[3] : INK_MIRE[4], 1.0);
+				return vec4(stem == 0 ? INK_FEN[3] : INK_FEN[4], 1.0);
 			}
 		}
 	}
@@ -276,7 +276,7 @@ int mire_bubble(vec2 at) {
 
 // The bank's earth, 0 its dark foot to 3 in the sun; the marsh's is peat.
 vec3 bank_earth(int tone, int ink) {
-	return tone == TONE_MIRE ? INK_MIRE[ink] : INK_EARTH[ink];
+	return tone == TONE_MIRE ? INK_FEN[ink] : INK_EARTH[ink];
 }
 
 // The bank's face at the art pixel `px`, `row` pixels down it (0 at its
@@ -439,7 +439,7 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 	if (shallows) {
 		// Ankle-deep: the mud showing through in patches, silt in others.
 		float bed = value_noise(floor(px) / vec2(9.0, 4.0) + 23.7);
-		water = bed > 0.66 ? INK_EARTH[1] : INK_MIRE[bed < 0.36 ? 2 : 3];
+		water = bed > 0.66 ? INK_EARTH[1] : INK_FEN[bed < 0.36 ? 2 : 3];
 	} else if (under && out_px < 1.0) {
 		// The waterline under the bank, broken, lapping along it.
 		water = water_ink(tone, value_noise(vec2(px.x / 7.0 + world_time * 0.35, 5.5)) > 0.42 ? 4 : 2);
@@ -462,7 +462,7 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 			}
 		} else {
 			int bubble = mire_bubble(floor(px));
-			water = bubble > 0 ? INK_MIRE[bubble] : water;
+			water = bubble > 0 ? INK_FEN[bubble] : water;
 		}
 	}
 	// Where it meets a bridge's piles (PIX-532): on a river a heap white at
@@ -542,7 +542,7 @@ int inland_water(vec2 at, inout vec3 base, vec2 sheet_pixel) {
 	}
 	if (tone == TONE_MIRE) {
 		if (!shallows && in_water < 9.0 && value_noise(floor(px) / vec2(5.0, 2.0) + 31.0) > 0.74 && hash(floor(px) + 0.31) > 0.4) {
-			water = INK_MIRE[4];
+			water = INK_FEN[4];
 			made = INLAND_THING;
 		}
 		if (in_water < 7.0 || shallows) {

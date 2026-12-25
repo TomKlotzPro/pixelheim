@@ -4,7 +4,7 @@ import os
 from kit import PAINTBOX
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RAMPS = ['water', 'mire', 'ice', 'earth', 'grass', 'stone', 'plaster', 'petal', 'flame']
+RAMPS = ['water', 'fen', 'ice', 'earth', 'grass', 'stone', 'plaster', 'petal', 'flame', 'sand']
 
 
 def shader():
