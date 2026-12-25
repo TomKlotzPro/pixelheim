@@ -1,9 +1,9 @@
 """The loading screen's live points (PIX-517), as tools/splash.py wrote them
-into web/shell.html: the courier and the lamps on the road, the page's words
-in both languages with a letter cut for every one of theirs, each line
-fitting the picture, the French in the house style; and the page itself
-small. Read off the shell, so they run without Pillow; with it, the shell
-and the picture are checked against splash.py too.
+into web/shell.html: the windows the sun finds as the game arrives, and the
+page's words in both languages, each letter in the page's type, the French in
+the house style; and the page itself small. Read off the shell, so they run
+without Pillow; with it, the shell and the picture are checked against
+splash.py too.
 
     python3 -m unittest discover -s godot/tools -p 'test_*.py'
 """
@@ -18,7 +18,7 @@ import unittest
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 SHELL = os.path.join(TOOLS, "..", "web", "shell.html")
 PICTURE = os.path.join(TOOLS, "..", "assets", "splash.png")
-W, H = 640, 360
+W, H = 1280, 720
 
 
 def scene():
@@ -35,33 +35,14 @@ class SplashTest(unittest.TestCase):
     def setUp(self):
         self.scene = scene()
 
-    def wide(self, line):
-        return sum(self.scene["glyphs"][letter][0] for letter in line)
-
-    def test_the_courier_walks_the_road_past_every_lamp(self):
-        poses = self.scene["courier"]
-        self.assertEqual(sorted(poses), ["pass", "stand", "stride"])
-        sizes = {(len(rows[0]), len(rows)) for rows in poses.values()}
-        self.assertEqual(len(sizes), 1, "every pose the same size: the courier doesn't jump")
-        wide, high = sizes.pop()
-        for rows in poses.values():
-            self.assertEqual({len(row) for row in rows}, {wide})
-            self.assertLessEqual(set("".join(rows)) - {"."}, set(self.scene["ink"]), "every letter has its colour")
-        road, lamps = self.scene["road"], self.scene["lamps"]
-        self.assertGreaterEqual(road["from"], 0)
-        self.assertLessEqual(road["to"] + wide, W, "the courier ends the walk in the picture")
-        self.assertGreater(road["y"] - high, 320, "on the street, under the houses")
-        self.assertLess(lamps["y"], H)
-        self.assertEqual(lamps["xs"], sorted(lamps["xs"]))
-        self.assertGreater(lamps["xs"][0], road["from"] + wide, "no lamp lit before a byte has arrived")
-        self.assertLessEqual(lamps["xs"][-1], road["to"] + wide, "the last lamp lit by the end")
-        self.assertGreaterEqual(len(lamps["xs"]), 10, "a lamp for every step of the way")
-
-    def test_the_water_and_the_torches_are_in_the_picture(self):
-        left, top, right, bottom = self.scene["lake"]
-        self.assertTrue(0 <= left < right <= W and 0 <= top < bottom <= H)
-        for x, y in self.scene["torches"] + self.scene["chimneys"] + [self.scene["summit"]]:
-            self.assertTrue(0 <= x < W and 0 <= y < H)
+    def test_the_windows_catch_the_sun_in_the_picture(self):
+        panes = self.scene["panes"]
+        self.assertGreater(len(panes), 12, "enough of them to tell how far it has got")
+        self.assertEqual(len({(x, y) for x, y, _, _ in panes}), len(panes), "each once")
+        for x, y, *glass in panes:
+            self.assertTrue(0 <= x <= W - 3 and 0 <= y <= H - 6)
+            for ink in glass:
+                self.assertRegex(ink, r"^#[0-9a-f]{6}$")
 
     def test_both_languages_say_the_same_things(self):
         english, french = self.scene["words"]["en"], self.scene["words"]["fr"]
@@ -73,22 +54,14 @@ class SplashTest(unittest.TestCase):
             for line in lines(words):
                 self.assertTrue(line.strip() == line and line != "")
 
-    def test_every_line_has_its_letters_and_fits(self):
-        glyphs = self.scene["glyphs"]
-        for code in range(32, 127):
-            self.assertIn(chr(code), glyphs, "the engine's own error may say anything")
-        self.assertIn("…", glyphs, "a long error ends on an ellipsis")
-        for glyph in glyphs.values():
-            self.assertEqual(len(glyph), 12, "its advance and 11 rows")
+    def test_the_pages_type_has_every_letter(self):
+        # The shell's own cut of Nunito: Latin-1, and these.
         for words in self.scene["words"].values():
-            for line in words["tips"] + [words["stalled"]]:
-                self.assertLessEqual(set(line), set(glyphs), line)
-                self.assertLessEqual(self.wide(line), self.scene["line"], line)
-            for line in (words["failed"], words["again"], words["missing"], words["elsewhere"], words["close"]):
-                self.assertLessEqual(set(line), set(glyphs), line)
-                self.assertLessEqual(self.wide(line), self.scene["notice"], line)
-        self.assertLess(self.scene["line"], W * 2 / 3, "a line fits a window two thirds the picture's size, a letter's pixel a screen's")
-        self.assertLess(self.scene["notice"], 360, "inside the notice's plate")
+            for line in lines(words):
+                for letter in line:
+                    self.assertTrue(0x20 <= ord(letter) <= 0x7e or 0xa0 <= ord(letter) <= 0xff or letter in "\u0152\u0153\u2013\u2014\u2019\u2026\u202f", "%r in: %s" % (letter, line))
+                # A label as wide as the canvas at the most, at 20 px a letter.
+                self.assertLess(len(line), 90, line)
 
     def test_the_french_is_in_the_house_style(self):
         for line in lines(self.scene["words"]["fr"]):

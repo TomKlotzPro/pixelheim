@@ -200,8 +200,8 @@ godot --path godot -- --screenshot saves --slots res://test/fixtures/slots
 godot --path godot -- --screenshot --map town portal  # walk into the nearest doorway
 godot --path godot -- --screenshot die                # fall, then wake at the inn
 godot --path godot -- --screenshot title options     # options over the title, before any hero
-godot --path godot -- --screenshot title --wait 8      # hold the shot (the dragon crosses the moon about 8 s in)
-godot --path godot -- --screenshot title still        # with Reduce motion on (no sway, drift, dragon or shine)
+godot --path godot -- --screenshot title --title-clock 100   # its night (dusk at 40; `told` for the dawn after the story)
+godot --path godot -- --screenshot title still        # with Reduce motion on (the painting still, no shine)
 godot --path godot -- --screenshot title --keys enter --wait 6.5   # the opening, mid-way (Fafnyr wakes); `--keys enter,esc` skips it
 godot --path godot -- --screenshot --map vault_3 clear   # a floor of the Kings' Vault, every foe on it felled (its guardian too)
 godot --path godot -- --screenshot --story ending_home --wait 20  # any story scene over the world (vault_door, ending_home: the credits roll)
@@ -333,43 +333,38 @@ most of a slow frame).
 
 ### Loading
 
-While the game loads it shows the title's own first second (PIX-574): the
-City's square at the golden hour, the town gathered round the fountain, and
-PIXELHEIM where the title draws it. The game draws that picture itself, with
-the paid art (`tools/keyart.sh`), as CI builds the web page and the desktop
-app, and saves it over `assets/splash.png` before the export; it is never
-committed. In the repo `assets/splash.png` is a stand-in drawn pixel by pixel
-by `tools/splash.py` (PIX-296: a night under the Ashen Mountain, no pack
-art), and a title launched over it rises out of the night's colour instead.
-Either is the desktop app's boot splash (`boot_splash/image`, unsmoothed, in
-black bars on a window of another shape like the game's canvas) and the web
-page's picture: the web export uses the game's own shell, `web/shell.html`,
-where the picture shows from the first instant (PIX-517). The progress is
-the courier, drawn by `splash.py`, walking the road along the picture's foot
-with a lantern as far as the bytes have arrived (what the engine's
-`onProgress` counts) and lighting the road's ember lamps on the way, the
-count over their head ("38 / 64 MB"). Under the name a line of the world
-changes every few seconds; a line that hasn't moved for four seconds says
-that the first visit downloads the whole game; a failed load leaves a notice
-with a "Try again" link, and a second tab says the game is already open in
-another, starting by itself once that one closes. The words are English or French by the browser's
-language, from `splash.py`'s `WORDS`, written in the game's body font cut
-into pixels (the page loads nothing but itself and the picture); nothing is
-in the markup, so nothing shows in the wrong language before the title
-(PIX-295), and the tab and the window are titled just "Pixelheim". Over the
-stand-in the page also draws the stand-in's life (stars twinkling, the lake
-shimmering, windows and torches flickering, smoke, the mountain's embers);
-over the key art, only a band of dusk under the courier's road. Reduced
-motion keeps only the progress. The game tells the page when its first
-screen is up (`window.pixelheimShown`, from `world.gd`): the page fades over
-the title, whose own veil is the same picture lifting off the living scene
-(a launch's entrance, PIX-392); titles after it (back from the pause menu)
-rise out of the night's colour.
-`python3 godot/tools/splash.py` redraws the stand-in and writes its live
-points (the twinkling stars, the windows, the chimneys, the road, the
-courier, the words and their letters) into the shell; `--check` says when
-either is stale, and `tools/test_splash.py` holds the points and the words
-(each line fits, the French in the house style).
+While the game loads it shows the title's own first second: the courier on
+the hill at the golden hour, the town below, the dragon asleep, and PIXELHEIM
+where the title draws it. `tools/splash.py` lays that picture together from
+the layers the game draws (`assets/title/`) and saves it as
+`assets/splash.png`: the desktop app's boot splash (`boot_splash/image`,
+unsmoothed, in black bars on a window of another shape like the game's
+canvas) and the web page's picture (on a touch screen, whose shape the
+game's canvas takes, the page draws the painting round it too). The web export
+uses the game's own shell, `web/shell.html`, where the picture shows from the
+first instant (PIX-517). The progress is told in it: the town's windows catch
+the last of the sun, one by one, as the bytes arrive (what the engine's
+`onProgress` counts). On a
+paper label at the foot, a line of the world changes every few seconds over
+the count ("38 / 64 MB"); a line that hasn't moved for four seconds says that
+the first visit downloads the whole game; a failed load leaves a notice with
+a "Try again" ribbon, and a second tab says the game is already open in
+another, starting by itself once that one closes. The words are English or
+French by the browser's language, from `splash.py`'s `WORDS`, in the page's
+own cut of Nunito Bold (the page loads nothing but itself and the picture);
+nothing is in the markup, so nothing shows in the wrong language before the
+title (PIX-295), and the tab and the window are titled just "Pixelheim".
+Reduced motion keeps only the progress. The game tells the page when its
+first screen is up (`window.pixelheimShown`, from `world.gd`), and the page
+fades off the title, which is the same picture come alive; titles after it
+(back from the pause menu) rise out of the night's colour.
+`python3 godot/tools/splash.py` lays the picture again and writes the page's
+windows, words and paper into the shell; `--check` says when either is stale,
+and `tools/test_splash.py` holds them (the French in the house style).
+
+The painting itself is drawn by `tools/title/title.py` (Pillow; the layers and
+their colours at the four hours) and packed for the game by
+`tools/title/pack.py`.
 
 ### Icon
 
@@ -676,7 +671,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/ledger_screen.gd` — Shared frame for the town's ledgers (town hall, bank)
 - `scripts/light_rig.gd` — The world's light, frame by frame (PIX-221)
 - `scripts/lights.gd` — Light and darkness (PIX-221).
-- `scripts/loading.gd` — The loading touch (PIX-616): the Tin Lantern swinging at the foot of the screen while a map is drawn ahead and takes longer than a door's fade (the Reach's first visit: `touch`), and the dark a world started over is built under, the lantern in it (a hero begun, a slot played, a language chosen: `cover`).
+- `scripts/loading.gd` — The loading touch (PIX-616): the Tin Lantern swinging at the foot of the screen while a map is drawn ahead and takes longer than a door's fade (the Reach's first visit: `touch`), and the courier's table a world started over is built under, the lantern hung over it (a hero begun, a slot played, a language chosen: `cover`)
 - `scripts/lookbook.gd` — The look book (PIX-220): the same scenes, staged the same way every time
 - `scripts/loot_pop.gd` — A kill's win on its way to the hero (PIX-492)
 - `scripts/map_ahead.gd` — The next map drawn ahead of a door (PIX-616)
@@ -799,7 +794,6 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/story.gd` — The Ember Seal told through play (PIX-153)
 - `scripts/state/text.gd` — The game in more than one language (PIX-195).
 - `scripts/state/text_budget.gd` — One rule for the words on the screen (PIX-334: Tom, after a fight with a pack, « y'a aussi trop d'infos qui pop d'un coup sur l'écran en texte »).
-- `scripts/state/title_stage.gd` — The title's scene (PIX-574): which Pixelheim stands behind the logo, the clock its evening runs on and the path its camera drifts along.
 - `scripts/state/town.gd` — Pixelheim's growth and money that works, ported from src/game/economy/ {town,bank}.ts and settlers.ts
 - `scripts/state/trade.gd` — The hero at the counter (PIX-261, out of game_state.gd)
 - `scripts/state/training.gd` — The hero's skills and stats (PIX-261, out of game_state.gd)
@@ -815,8 +809,9 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/telegraph.gd` — A danger marked on the ground before it lands (PIX-150, shared by the bosses and, PIX-155, the elites)
 - `scripts/tent_art.gd` — The tents people and packs sleep in, one to each folk, pitched in the world.
 - `scripts/throne_screen.gd` — Morvax's choice (PIX-253 step 10; the old throne's choice, PIX-157, re-aimed): the courier's last word.
-- `scripts/title_entrance.gd` — The title's entrance on a launch (PIX-392, PIX-574): the loading picture comes alive.
-- `scripts/title_screen.gd` — The title (PIX-139): PIXELHEIM cut in gold over the game itself (PIX-574), and the menu: Continue, New Game (hero creation), the saves, options, or What's new.
+- `scripts/title_entrance.gd` — The title's entrance on a launch (PIX-392): the loading picture comes alive.
+- `scripts/title_picture.gd` — The title's painting, alive: the courier on the hill at the end of the day, the town lighting its lamps below, the dragon asleep on his mount.
+- `scripts/title_screen.gd` — The title (PIX-139): PIXELHEIM cut in gold over a painting that lives (TitlePicture), and the menu
 - `scripts/touch.gd` — The phone version (PIX-162): whether to play by touch, and how the game's 1280x720 canvas sits on a screen of another shape.
 - `scripts/touch_controls.gd` — On-screen controls for a phone (PIX-162)
 - `scripts/town_hall_screen.gd` — The village's projects (PIX-145), across the mayor's counter or at the board on the square

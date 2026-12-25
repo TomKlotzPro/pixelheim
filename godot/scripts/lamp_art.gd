@@ -271,7 +271,7 @@ static func hand_glass() -> ImageTexture:
 
 
 ## The window tile's glass lit (the frame stays in the night): drawn over a
-## lit window at night, and over the title's village.
+## lit window at night.
 static func panes() -> ImageTexture:
 	if _panes == null:
 		_panes = _glazed(PANE_TOP, PANE_LOW, PANE_BARS)

@@ -114,14 +114,61 @@ func _ready() -> void:
 	# before the first map is drawn (HarnessBoot, PIX-357).
 	if harness:
 		HarnessBoot.before_first_map(flags)
-	# A launch's title stands over the game's own village (PIX-574): a
-	# stand-in's, in the City at the title's hour, the hero in hand kept
-	# aside (GameState.stage_title) until the world starts over with them.
-	var titled := not GameState.title_seen and (not harness or flags.has("title"))
-	if titled:
-		GameState.stage_title()
+	# The shaders compiled a frame each from the start, not as each is first
+	# seen; not under the harness, whose flows end before a player would meet
+	# the stutter and whose software renderer compiles every shader slowly
+	# (CI's windowed shares ran past their 30 minutes with it). A session
+	# played (tools/play.py) warms as a player's does: its frames are read
+	# as theirs.
+	if not harness or flags.has("play"):
+		add_child(ShaderWarm.new())
+	# The hero in hand back in their place, should the opening's village stand
+	# there still (New Game given up).
+	GameState.unstage()
+	# The title greets a launch (not a slot switch or a reload, and not the
+	# harness): a painting, no world behind it, so none is built until one is
+	# played in (TitleScreen).
+	if not GameState.title_seen and (not harness or flags.has("title")):
+		open_title()
+		# Back from the pause menu, under a world left's dark.
+		var cover := Loading.over(get_tree())
+		if cover != null:
+			cover.lift()
 	else:
-		GameState.unstage()
+		await build()
+		if GameState.slot_note != "":
+			# What the title would have said (PIX-303: this hero is the save
+			# before, its last unreadable), on the plate.
+			messages.flash(GameState.slot_note)
+			GameState.slot_note = ""
+		elif preload("res://scripts/options_screen.gd").back_at >= 0:
+			# Rebuilt in a language chosen in Options (PIX-428): the pause menu
+			# they were over opens again, and they over it.
+			back_to_options()
+	# The web page's loading screen fades as the first screen rises out of
+	# the same picture (PIX-296, web/shell.html); it waits for this word.
+	if OS.has_feature("web"):
+		var page: Variant = JavaScriptBridge.get_interface("window")
+		if page.pixelheimShown:
+			page.pixelheimShown()
+	if harness and not HarnessBoot.failed_to_load(get_tree(), [preload("res://scripts/harness.gd")]):
+		var driver := preload("res://scripts/harness.gd").new()
+		driver.world = self
+		driver.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(driver)
+	# `play` (PIX-423): tools/play.py's session, on the web only; on the
+	# root, once, so a world reloaded mid-command (New Game) keeps it.
+	if flags.has("play") and OS.has_feature("web") and get_tree().root.get_node_or_null("play_bridge") == null:
+		var bridge := preload("res://scripts/play_bridge.gd").new()
+		bridge.name = "play_bridge"
+		bridge.page = JavaScriptBridge.get_interface("pixelheimPlay")
+		get_tree().root.add_child.call_deferred(bridge)
+
+
+## The world itself: its pieces, its HUD and its first map, where the save in
+## hand stands. Under a launch's title it isn't built yet (`view` null).
+func build() -> void:
+	var flags := HarnessFlags.given()
 	# Resume where the save stands; `--map <id>` (harness) boots at that map's spawn.
 	var override := flags.has("--map")
 	# A save on a floor of a region's dungeon wakes at the top of that
@@ -181,36 +228,6 @@ func _ready() -> void:
 	if cover != null:
 		_passing = false
 		cover.lift()
-	# The title greets a launch (not a slot switch or a reload, and not the harness).
-	if titled:
-		open_title()
-	elif GameState.slot_note != "":
-		# What the title would have said (PIX-303: this hero is the save
-		# before, its last unreadable), on the plate.
-		messages.flash(GameState.slot_note)
-		GameState.slot_note = ""
-	elif preload("res://scripts/options_screen.gd").back_at >= 0:
-		# Rebuilt in a language chosen in Options (PIX-428): the pause menu
-		# they were over opens again, and they over it.
-		back_to_options()
-	# The web page's loading screen fades as the first screen rises out of
-	# the same picture (PIX-296, web/shell.html); it waits for this word.
-	if OS.has_feature("web"):
-		var page: Variant = JavaScriptBridge.get_interface("window")
-		if page.pixelheimShown:
-			page.pixelheimShown()
-	if harness and not HarnessBoot.failed_to_load(get_tree(), [preload("res://scripts/harness.gd")]):
-		var driver := preload("res://scripts/harness.gd").new()
-		driver.world = self
-		driver.process_mode = Node.PROCESS_MODE_ALWAYS
-		add_child(driver)
-	# `play` (PIX-423): tools/play.py's session, on the web only; on the
-	# root, once, so a world reloaded mid-command (New Game) keeps it.
-	if flags.has("play") and OS.has_feature("web") and get_tree().root.get_node_or_null("play_bridge") == null:
-		var bridge := preload("res://scripts/play_bridge.gd").new()
-		bridge.name = "play_bridge"
-		bridge.page = JavaScriptBridge.get_interface("pixelheimPlay")
-		get_tree().root.add_child.call_deferred(bridge)
 
 
 ## The hour's light, the air and the storm set at once (PIX-564): they are
@@ -231,7 +248,7 @@ func back_to_options() -> void:
 	light_now()
 
 
-## The title screen over the world (a launch, or back from the saves).
+## The title screen (a launch, or back from the pause menu).
 func open_title() -> void:
 	var title := preload("res://scripts/title_screen.gd").new()
 	title.world = self
@@ -273,6 +290,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			Screen.hush()
 
 func _process(delta: float) -> void:
+	# Under a launch's title, not built yet.
+	if camera_rig == null:
+		return
 	camera_rig.update(delta)
 	# What stands over the hero turns see-through round them (PIX-429,
 	# shaders/see_through.gdshaderinc).
@@ -1207,14 +1227,6 @@ func _spawn_player() -> void:
 	lights.world = self
 	add_child(lights)
 	lights.give_lantern(player)
-	# The shaders compiled a frame each from the start, not as each is first
-	# seen; not under the harness, whose flows end before a player would meet
-	# the stutter and whose software renderer compiles every shader slowly
-	# (CI's windowed shares ran past their 30 minutes with it). A session
-	# played (tools/play.py) warms as a player's does: its frames are read
-	# as theirs.
-	if not harness or HarnessFlags.given().has("play"):
-		add_child(ShaderWarm.new())
 	atmosphere = preload("res://scripts/atmosphere.gd").new()
 	atmosphere.world = self
 	add_child(atmosphere)

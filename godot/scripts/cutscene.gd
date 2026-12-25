@@ -42,6 +42,8 @@ const SCORE_SLACK := 0.05
 ## Further behind than a long frame holds the music up (s), the score was
 ## started over: the scene takes it up where the scene is.
 const SCORE_BEHIND := 1.0
+## The day the scenes' hours are of: a dry one, so no rain falls on them.
+const DRY_DAY := 2
 ## What a place's stage stands in the world is in this group, gone with the
 ## stage (and, as the world's own decor, with its map).
 const STAGED := &"staged"
@@ -538,12 +540,12 @@ func _stage(step: Dictionary) -> void:
 
 
 ## The world set at a place for the scene (PIX-575): the `map` drawn with no
-## hero come to it (World.set_scene), at its `hour` ("21:30") of TitleStage's
-## dry day, the camera at `camera` (a cell), at `zoom` (the game's own unless
+## hero come to it (World.set_scene), at its `hour` ("21:30") of a
+## dry day (DRY_DAY), the camera at `camera` (a cell), at `zoom` (the game's own unless
 ## given). The first one takes the world as it stood, to give back at the
 ## end (`_give_back`): the hero out of sight, the camera the scene's, and
 ## what lives in a place (its folk, fires, light and air) running under the
-## hold, as under the title.
+## hold.
 func _place(step: Dictionary) -> void:
 	world = get_tree().current_scene as World
 	if world == null or world.camera_rig == null or world.camera_rig.camera == null:
@@ -584,8 +586,8 @@ func _place(step: Dictionary) -> void:
 		if not step.get("folk", true) and villager.visible:
 			villager.visible = false
 			(_took["hidden"] as Array).append(villager.get_instance_id())
-		# Moved as drawn under the hold, as under the title (a body synced
-		# to physics stands where the pause found it).
+		# Moved as drawn under the hold (a body synced to physics stands
+		# where the pause found it).
 		villager.sync_to_physics = false
 		if step.get("gather", false):
 			# The town on the square (an ending): each on their spot.
@@ -593,15 +595,15 @@ func _place(step: Dictionary) -> void:
 				villager.place_at(villager.gather_at)
 		elif villager.gather_at != Npc.NOWHERE and DayNight.is_night(GameState.world.steps):
 			# Who the dusk gathered on the square goes home through the
-			# scene's night, as under the title.
+			# scene's night.
 			villager.gather_at = villager.home
 	camera.zoom = Vector2.ONE * float(step.get("zoom", CameraRig.ZOOM))
 	camera.offset = Vector2.ZERO
 	_look(_cell(step.get("camera", [world.map.spawn.x, world.map.spawn.y])))
 
 
-## What lives in a place runs under the scene's hold, as under the title;
-## each as it ran before, again, at the end.
+## What lives in a place runs under the scene's hold; each as it ran before,
+## again, at the end.
 func _alive() -> void:
 	var modes: Dictionary = _took["modes"]
 	for node: Node in [world.actors, world.view.props, world.lights, world.atmosphere, world.camera_rig.camera]:
@@ -628,7 +630,7 @@ func _alive() -> void:
 			(_took["hidden"] as Array).append(node.get_instance_id())
 
 
-## The world as the scene found it: its map (the title's village drawn
+## The world as the scene found it: its map (the opening's village drawn
 ## again as the scene drew its places; a hero's come to as a story's place
 ## is), its hour, its light, its camera and its hero.
 func _give_back() -> void:
@@ -684,10 +686,10 @@ func _give_back() -> void:
 	_took = {}
 
 
-## The world's steps at `hour` ("21:30") of the title's dry day (TitleStage.DAY).
+## The world's steps at `hour` ("21:30") of the scenes' dry day.
 static func steps_at(hour: String) -> float:
 	var parts := hour.split(":")
-	return TitleStage.DAY * DayNight.DAY_CYCLE_STEPS + int(parts[0]) * 60 + int(parts[1]) - DayNight.MORNING_MINUTE
+	return DRY_DAY * DayNight.DAY_CYCLE_STEPS + int(parts[0]) * 60 + int(parts[1]) - DayNight.MORNING_MINUTE
 
 
 ## A cell given in a step, whole or part-way between two ([12.5, 17]).

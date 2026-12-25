@@ -7,7 +7,8 @@ Fonts for the Godot build (scripts/ui_style.gd).
   menus, the HUD, the journal, the shops. Drawn smooth at whole pixels, 20 on
   the canvas and 30 for screen titles, its line box cut to Pixeloid's (22,
   33) so the pages keep their room (PIX-533). Nunito-Regular.ttf is the
-  project's default font (gui/theme/custom_font).
+  project's default font (gui/theme/custom_font). The web page carries its
+  own cut of the Bold (Latin-1, inside web/shell.html).
 - PixeloidSans(-Bold).ttf  Pixeloid by GGBotNet, SIL Open Font License 1.1
   (licence in Pixeloid-LICENSE.txt), via ggbot.itch.io/pixeloid-font. A pixel
   font, drawn at its own 9 px and scaled by whole numbers only: the numbers

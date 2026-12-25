@@ -26,6 +26,8 @@ extends RefCounted
 ## `field | says`, in the order the line shows them. The head (every run's)
 ## first; then the rest by name.
 const TABLE_FILE := "res://scripts/harness_report.txt"
+## The fields a run says while the title is up and no world is built.
+const UNDER_TITLE := ["cpu", "draws", "frames", "free", "gold", "mobs", "open", "overflow", "paced", "paused", "save", "tab", "titlebeat", "titleline", "titlescene", "top"]
 ## How many of the table's first rows are the head every run shows.
 const HEAD := 10
 
@@ -65,6 +67,9 @@ static func table() -> Array[Dictionary]:
 func line() -> String:
 	var texts := {}
 	for row: Dictionary in table():
+		# A launch's title has no world behind it to read.
+		if world.view == null and row["field"] not in UNDER_TITLE:
+			continue
 		var function := "field_" + String(row["field"])
 		texts[row["field"]] = String(row["feature"].call(function, self) if row.has("feature") else call(function))
 	return joined(texts)
@@ -152,12 +157,12 @@ func field_cell() -> String:
 
 
 func field_hp() -> String:
-	# Under the title's village the hero in hand's (GameState.stage_title).
+	# Under the opening's village the hero in hand's (GameState.stage_opening).
 	return str(GameState.hero_in_hand().hp if GameState.staged() else world.player.hp)
 
 
 func field_gold() -> String:
-	# The hero in hand's, under the title's village too (GameState.stage_title).
+	# The hero in hand's, under the opening's village too (GameState.stage_opening).
 	return str(GameState.pack_in_hand().gold)
 
 
@@ -1381,11 +1386,10 @@ func field_titleline() -> String:
 func field_titlescene() -> String:
 	for child in world.get_children():
 		var title := child as TitleScreen
-		if title != null and title.live:
-			var hour := DayNight.clock(GameState.world.steps)
-			var over: Vector2 = world.camera_rig.camera.global_position / World.TILE
-			var folk := world.get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool: return not villager.away and villager.data.get("wander", false)).size()
-			return "%02d:%02d over %.1f,%.1f folk %d%s" % [hour.x, hour.y, over.x, over.y, folk, " held" if title.held else ""]
+		if title != null:
+			var turn := title.picture.between()
+			var hour := lerpf(turn.x, turn.y, turn.z)
+			return "%s %.2f lamps %d/%d" % [TitlePicture.HOURS[roundi(hour)], hour, title.picture.lit(), title.picture.places["lamps"].size()]
 	return ""
 
 

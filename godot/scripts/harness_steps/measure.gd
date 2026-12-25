@@ -159,11 +159,13 @@ func step_perf() -> void:
 func step_overflow() -> void:
 	await h.get_tree().process_frame
 	var overflows := Layout.overflows(h.get_tree().root, Touch.view_size(world))
-	overflows.append_array(Layout.over(h.get_tree().root, world.hud.shown()))
+	# A launch's title has no world behind it, and so no HUD.
+	if world.view != null:
+		overflows.append_array(Layout.over(h.get_tree().root, world.hud.shown()))
 	# And the HUD's own lines, which no screen holds (PIX-683:
 	# the French Next line ran off both edges in Large reading text).
 	var canvas := Rect2(Vector2.ZERO, Touch.view_size(world)).grow(Layout.SLACK)
-	for piece: Array in [["next", world.hud.objective_box], ["plate", world.messages.message_box]]:
+	for piece: Array in [["next", world.hud.objective_box], ["plate", world.messages.message_box]] if world.view != null else []:
 		var box: Control = piece[1]
 		var rect := Rect2(box.get_global_rect().position + world.hud.root.offset, box.size)
 		if box.is_visible_in_tree() and box.modulate.a > 0.0 and not canvas.encloses(rect):
