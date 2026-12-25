@@ -17845,15 +17845,16 @@ msgid "Bring every settler home to Pixelheim."
 msgstr "Ramener chaque nouvel habitant à Pixelheim."
 
 #: assets/data/progression.json
+msgid "Bring gloves. Everything here is still warm."
+msgstr "Prendre des gants. Ici, tout est encore chaud."
+
+#: assets/data/progression.json
 msgid "Bring me one of each and brew a health potion in my cauldron, with your own hands. If it doesn't hiss, we'll talk."
 msgstr "Apportez-m'en un brin de chaque, et préparez une potion de soin dans mon chaudron, de vos propres mains. Si elle ne siffle pas, on parlera."
 
 #: assets/data/progression.json
 msgid "Bring me one. Uncut. I'll know if you nibbled."
 msgstr "Apportez-m'en une. Entière. Je saurai si vous l'avez grignotée."
-
-msgid "Bring gloves. Everything here is still warm."
-msgstr "Prendre des gants. Ici, tout est encore chaud."
 
 #: assets/data/progression.json
 msgid "Bring the four keepsakes home to Maren"
@@ -22903,13 +22904,13 @@ msgstr "Faites le tour des étals sur la place"
 msgid "Visiting keepers have set out their stalls on the square, with things sold nowhere else. They pack up at dawn, and come back every seventh day."
 msgstr "Des marchands de passage ont monté leurs étals sur la place, avec ce qu'on ne trouve nulle part ailleurs. Ils remballent à l'aube et reviennent tous les sept jours."
 
-#: scripts/features/tide/flood.gd
-msgid "High and dry"
-msgstr "À sec"
-
 #: scripts/features/mine_carts/feature.gd
 msgid "A cart, wedged under the rocks. The whole roof would have to come down to shift it."
 msgstr "Un wagonnet, coincé sous les rochers. Il faudrait que tout le toit s'écroule pour le dégager."
+
+#: scripts/features/tide/flood.gd
+msgid "High and dry"
+msgstr "À sec"
 
 #: scripts/features/tide/tide.gd
 msgid "Washed ashore"
@@ -25366,10 +25367,6 @@ msgstr "%s s"
 #: scripts/state/skills.gd
 msgid "ATK %d"
 msgstr "ATQ %d"
-
-#: scripts/state/skills.gd
-msgid "Armor"
-msgstr ""
 
 #: scripts/state/skills.gd
 msgid "Attack with bows, daggers and DEX skills (Aimed Shot, Backstab)."
