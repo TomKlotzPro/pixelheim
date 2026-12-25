@@ -139,4 +139,4 @@ Pixelheim began as a React + TypeScript + PixiJS game in the browser. It moved t
 
 ## License
 
-The code is MIT. The art in `godot/assets/puny/` is Shade's CC0 work (see its `LICENSE.txt`); his paid packs (Medieval Age and the icon packs) are licensed to the author and kept private, as are GegX's Pixel UI Kit and ninth-jedi's Farm Animals (credited in the game's credits), and Leohpaz's sound and music bundles. Fonts: Nunito (OFL), Pixeloid (OFL) and Press Start 2P (OFL).
+The code is MIT. The art in `godot/assets/puny/` is Shade's CC0 work (see its `LICENSE.txt`); his paid packs (Medieval Age and the icon packs) are licensed to the author and kept private, as are ninth-jedi's Farm Animals (credited in the game's credits), and Leohpaz's sound and music bundles. Fonts: Nunito (OFL), Pixeloid (OFL) and Press Start 2P (OFL).

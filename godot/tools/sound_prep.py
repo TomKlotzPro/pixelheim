@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The prep pass that turns Leohpaz's sound packs into the takes the game
-plays (PIX-411), as tools/ui_kit_prep.gd does GegX's UI kit.
+plays (PIX-411).
 
 For each take godot/assets/audio/paid.json names (an event, then the zip it
 is in, its path inside and how to cut it), this reads the file straight out

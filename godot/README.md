@@ -21,9 +21,8 @@ PIX-138). Their licences forbid redistributing the packs, so they are not in
 this repository: they live in the private `TomKlotzPro/pixelheim-assets` repo
 under `retro-rpg/shade/`. `scripts/fetch-private-art.sh`
 installs the atlas into `godot/assets/puny/medieval/` and every icon
-`icons.json` names into `godot/assets/puny/shade/`, and GegX's UI kit, prepared
-by `tools/ui_kit_prep.gd` and named in `assets/puny/ui_kit.json`, into
-`godot/assets/puny/gegx/`, and ninth-jedi's paid Farm Animals (the town's
+`icons.json` names into `godot/assets/puny/shade/`, and
+ninth-jedi's paid Farm Animals (the town's
 hens, sheep, pigs and cattle, `retro-rpg/ninth-jedi/farm-animals/`, PIX-387)
 into `godot/assets/puny/animals/`, and Leohpaz's paid sound packs as the
 game plays them (`retro-rpg/leohpaz/pixelheim/`, PIX-411) and his RPG music

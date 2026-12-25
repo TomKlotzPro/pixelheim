@@ -9,10 +9,10 @@ func test_every_pack_is_installed() -> void:
 
 
 func test_the_error_names_the_pack_and_the_script() -> void:
-	var said := PaidArt.error(["GegX's UI kit"] as Array[String])
-	assert_string_contains(said, "GegX's UI kit")
+	var said := PaidArt.error(["Shade's icon packs"] as Array[String])
+	assert_string_contains(said, "Shade's icon packs")
 	assert_string_contains(said, PaidArt.FETCH)
-	var shown: CanvasLayer = autofree(PaidArt.notice(["GegX's UI kit"] as Array[String]))
+	var shown: CanvasLayer = autofree(PaidArt.notice(["Shade's icon packs"] as Array[String]))
 	var margin := shown.get_child(1) as MarginContainer
 	assert_eq(margin.get_theme_constant("margin_left"), PaidArt.MARGIN, "clear of the screen's edges")
 	assert_eq((margin.get_child(0) as Label).text, said, "on the screen as in the log")

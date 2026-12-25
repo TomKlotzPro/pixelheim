@@ -35,7 +35,7 @@ trade: assets/data/economy.json
 field combat travel +overworld* +deepwood* +mirefen* +saltmere* +blackiron* +greyhold* +frostgate* +mountain_road*: assets/data/camp_stashes.json
 field travel story +overworld* +saltmere* +greyhold* +deepwood* +frostgate*: assets/data/wayside.json
 trade screen: assets/puny/icons.json assets/puny/icons/*
-none: tools/*.gd assets/puny/ui_kit.json
+none: tools/*.gd
 story: assets/data/story.json
 story town night: shaders/fire_* assets/fire/*
 story quest rank: assets/data/progression.json

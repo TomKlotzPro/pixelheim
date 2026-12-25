@@ -11,7 +11,6 @@ class_name PaidArt
 const NEEDS := {
 	"Shade's Medieval Age": "res://assets/puny/medieval/punyworld-atlas.png",
 	"Shade's icon packs": "res://assets/puny/shade/puny-skills",
-	"GegX's UI kit": "res://assets/puny/gegx/window.png",
 	"ninth-jedi's farm animals": "res://assets/puny/animals/cow_walk1.png",
 	"Leohpaz's sounds and music": "res://assets/audio/paid/takes.json",
 }
