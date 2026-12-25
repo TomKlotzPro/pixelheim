@@ -357,10 +357,10 @@ def traveller(snow=False):
     low = 3 if snow else 0; m = poly((38.6, 28 + low), (40.6, 28 + low), (45, 46.6 + low), (43, 46.6 + low)); p.put(near(m), OUT, set(p.px) - p.bare); p.put(m, WOOD[1]); p.put(m - shift(m, 1, 0), WOOD[0]); p.rows(38, 23 + low, ['.aab.', 'abcbb', 'ab..c', 'ab...', 'ab...'], dict(zip('abc', WOOD)))
     p.rows(38, 14, ['..d..', '.d.d.', 'd...d', 'aabbc', 'abbcc', '.bcc.'], dict(zip('abcd', IRON))); p.sky |= {(40, 15), (39, 16), (40, 16), (41, 16)}
     if snow:
-        # drifted up to the knees; the peg wears the mitten
+        # drifted up to the knees, its foot uneven (flat, it looked cut off on a path); the peg wears the mitten
         p.rows(3, 34, ['ab', 'ab', 'ab', 'ab', 'ab', 'ab', 'bb'], dict(a=WOOD[1], b=WOOD[2])); p.rows(1, 27, ['..rrr..', '.rRrrs.', '.rRrrss', '.rrrrsr', '.rrrrrs', '.rrrss.', '.wwwwv.', '.wwwvv.'], dict(r='d2524c', R='f08a72', s='96343f', w='fff3dc', v='d3b8a4'))
         p.rows(38, 24, ['.www.', 'wwwvv'], dict(w=SNOW[0][0], v=SNOW[0][2]))
-        g = fill([(.8, 48, 1), (2, 45), (5, 41), (10, 36), (14, 37), (18, 41.4), (23, 44.4), (30, 44.4), (34.4, 40.4), (38, 36.4), (42, 40), (45, 45), (47, 48, 1)]); w = Cloth(g, DRIFT, 0)
+        g = fill([(1.4, 45), (5, 41), (10, 36), (14, 37), (18, 41.4), (23, 44.4), (30, 44.4), (34.4, 40.4), (38, 36.4), (42, 40), (45.4, 45), (46.6, 47), (44.6, 48.4), (37, 48.4), (32, 46.9), (24, 46.8), (17, 48), (9, 47.8), (3.6, 46.8)]); w = Cloth(g, DRIFT, 0)
         w.add(brush([(2, 46), (10, 41), (18, 46), (28, 47), (36, 42), (46, 46)], 3, 5, 3), 1); w.add(brush([(12, 47.6), (22, 47.4), (34, 47.6)], .6, 1.4, .6), 1); p.lay(w, SNOW[0][3]); p.bare |= g
         for x, y in ((21, 45), (25, 44), (30, 45)): p.rows(x, y, ['aa'], dict(a=SNOW[0][2]), None); p.bare |= g
         p.glow(w, (25, 42), 8)
