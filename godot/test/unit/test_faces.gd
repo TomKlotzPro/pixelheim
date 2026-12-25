@@ -182,6 +182,9 @@ func test_old_pells_canary_is_there_once_she_is_found() -> void:
 	assert_eq(Faces.of("pell").resource_path.get_file(), "pell-alone.png")
 	GameState.progression.quests["pell_canary"] = {"progress": 0, "done": false}
 	assert_eq(Faces.of("pell").resource_path.get_file(), "pell-alone.png", "still looking")
+	GameState.questing.thanked = "pell_canary"
+	assert_eq(Faces.of("pell").resource_path.get_file(), "pell.png", "\"There's my girl!\"")
+	GameState.questing.thanked = ""
 	GameState.progression.quests["pell_canary"] = {"progress": 1, "done": true}
 	assert_eq(Faces.of("pell").resource_path.get_file(), "pell.png")
 	GameState.progression.quests = quests
