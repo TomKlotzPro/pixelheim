@@ -630,7 +630,7 @@ func _envelope(quest: Dictionary) -> void:
 		return
 	_art.stretch(content, "journal/envelope", Vector2(at[0], at[1]), mark["envelope"][0] + 4, mark["envelope"][1] + 4)
 	var gold := int(quest["reward"].get("gold", 0))
-	if gold > 0:
+	if gold > 0 and quest["id"] != ORDER[4]:
 		_art.stamp(content, "shared/postage", [at[0] + mark["postage"][0], at[1] + mark["postage"][1]])
 		BookSheet.say(content, str(gold), Vector2(at[0] + mark["price"][0], at[1] + mark["price"][1]), 18, PRICE, true, "center")
 	var who := whose(quest["id"])
@@ -1089,7 +1089,8 @@ func _tin_out() -> void:
 			var kept := 9 if letter["delivered"] else 0
 			BookSheet.write(layer, (Text.t("DELIVERED") if letter["delivered"] else Text.t("SEALED")).to_lower(), [state[0] + kept, state[1], state[2], state[3]], [18], UiStyle.GAIN if letter["delivered"] else UiStyle.FADED, letter["delivered"])
 		var gold := int(quest["reward"].get("gold", 0))
-		if gold > 0 and not letter.has("note"):
+		# The fifth was never meant for the post: no stamp on it.
+		if gold > 0 and quest["id"] != ORDER[4]:
 			_tin.stamp(layer, "shared/postage", mark["postage"])
 			BookSheet.say(layer, str(gold), Vector2(mark["price"][0], mark["price"][1]), 18, PRICE, true, "center")
 		if letter["delivered"]:

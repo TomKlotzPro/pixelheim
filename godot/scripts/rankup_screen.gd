@@ -355,7 +355,7 @@ func _say_brings() -> void:
 			var label := BookSheet.say(gain, said[name], Vector2(x + mark["word"], y), px, UiStyle.LAMP if name == "acorn" else UiStyle.INK, name == "acorn")
 			x += mark["word"] + label.size.x / Book.PX + mark["gap"]
 	if said["note"] != "":
-		var note := BookSheet.say(gains, said["note"], Vector2(213, mark["middle"] + 7.5), Book.fitting(said["note"], 1130.0, _sizes([18, 17, 16])), UiStyle.INK, false, "center")
+		var note := BookSheet.say(gains, said["note"], Vector2(213, mark["middle"] + (8.0 if _large else 7.5)), Book.fitting(said["note"], 1130.0, [22] if _large else [18, 17, 16]), UiStyle.INK, false, "center")
 		note.name = "note"
 
 
@@ -633,7 +633,14 @@ func _offer() -> void:
 
 
 func _name_keys() -> void:
-	say_keys("{key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  later, in Skills" if not choices.is_empty() else "{key:interact}  onward")
+	match choices.size():
+		0:
+			say_keys("{key:interact}  onward")
+		1:
+			# The third step has one way on: nothing to choose.
+			say_keys("{key:interact}  walk this path      Esc  later, in Skills")
+		_:
+			say_keys("{key:move_left}/{key:move_right}  choose      {key:interact}  walk this path      Esc  later, in Skills")
 
 
 func _hands_changed() -> void:

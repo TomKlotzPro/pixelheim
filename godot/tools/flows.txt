@@ -255,6 +255,7 @@ saltmere-ashes | --map saltmere --town-tier 0 talk | map=saltmere open=dialogue_
 rankup | rankup --rank-beat flare | open=rankup_screen ascension=flare motes=[1-9][0-9]* | rank screen
 rankup-still | rankup still --rank-beat named | open=rankup_screen ascension=named motes=0 | rank screen
 rankup-five | --level 17 rankup --rank-beat settled | open=rankup_screen ascension=settled motes=0 | rank screen
+rankup-plain | --map town --level 19 --path juggernaut,bastion,unbroken large rankup --rank-beat settled overflow --lang fr | open=rankup_screen ascension=settled overflow=0 | rank screen lang
 # A fight swung until the foe falls (PIX-129).
 fight | fight kill | map=town | combat
 # The kill's XP and gold float up over the fallen foe and the battle log
