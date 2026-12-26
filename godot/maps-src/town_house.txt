@@ -1,0 +1,24 @@
+id town_house
+spawn 8 8
+portal 8 10 map town 15 27
+key # wall -
+key b bed -
+key . floor -
+key h hearth -
+key c counter -
+key s shelf -
+key a barrel -
+key D door -
+map
+###############
+###############
+##b.......h..##
+##...........##
+##...........##
+##...........##
+##....cc...ss##
+##...........##
+##a..........##
+##...........##
+########D######
+###############

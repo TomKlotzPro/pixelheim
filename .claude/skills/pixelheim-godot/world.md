@@ -8,7 +8,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 
 - Maps are `assets/maps/*.json`, one row of tiles a line. Tables are `assets/data/*.json`, where an `about` says how its rows read. Both are the source.
 - After changing a table, by hand or by a script, run `python3 godot/tools/data_form.py`: a test refuses any other form.
-- **Eight of the eighteen sketches in `maps-src/` are behind their map**, the town's among them. `tools/mapgen.py` with no name rewrites every map and undoes what was edited since. Edit the JSON, or run one sketch by its id once it matches.
+- **Read and draw a map in its sketch**, `maps-src/<name>.txt`: a character a cell, the whole Reach in 7 KB. `python3 tools/mapgen.py <name>` writes the map from it; `--read <name>` brings the sketch up to a map edited as JSON. A test refuses the two apart.
 - One class reads each table and answers questions about it (`Bestiary.region(id)`, `Economy.shop_at(map_id)`). Ask it, or give it a new question. Never read another class's `_data()`: `test_codegraph.py` keeps such calls under a ceiling.
 - Read a new table with `SaveCodec.parse_json`, then `Text.localize`, and tell the translations which of its keys are words (`story.md`).
 - A rule the data must keep becomes a test. `test_map_files` and `test_interactables` read every row there is, so a new map or chest is held the day it is added.

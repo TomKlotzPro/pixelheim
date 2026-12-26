@@ -2,21 +2,9 @@
   "id": "town_house",
   "width": 15,
   "height": 12,
-  "spawn": {
-    "x": 8,
-    "y": 8
-  },
+  "spawn": {"x": 8, "y": 8},
   "portals": [
-    {
-      "x": 8,
-      "y": 10,
-      "to": {
-        "kind": "map",
-        "mapId": "town",
-        "x": 15,
-        "y": 27
-      }
-    }
+    {"x": 8, "y": 10, "to": {"kind": "map", "mapId": "town", "x": 15, "y": 27}}
   ],
   "tiles": [
     ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"],

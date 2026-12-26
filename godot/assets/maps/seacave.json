@@ -3,21 +3,9 @@
   "width": 44,
   "height": 30,
   "style": "cave",
-  "spawn": {
-    "x": 5,
-    "y": 25
-  },
+  "spawn": {"x": 5, "y": 25},
   "portals": [
-    {
-      "x": 3,
-      "y": 26,
-      "to": {
-        "kind": "map",
-        "mapId": "saltmere",
-        "x": 6,
-        "y": 24
-      }
-    }
+    {"x": 3, "y": 26, "to": {"kind": "map", "mapId": "saltmere", "x": 6, "y": 24}}
   ],
   "tiles": [
     ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"],

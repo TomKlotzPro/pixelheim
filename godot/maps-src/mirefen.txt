@@ -1,0 +1,66 @@
+id mirefen
+spawn 48 24
+portal 59 5 map overworld 2 32
+portal 59 4 map overworld 2 32
+portal 59 6 map overworld 2 32
+key ^ mountain -
+key . grass mire
+key m marsh mire
+key ~ water mire
+key g grass -
+key : path mire
+key p path -
+key # wall mire
+key a marsh -
+key f floor mire
+key s shrine mire
+key H bridge mire
+map
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^..mmmmmmmmmmmmmm~~~~mmmmmmmmmmmmmmmmmmmmmm..mmmmmmmmmmmm^^
+^^..mmmmmmmmmmmmmm~~~~mmmmmmmmmmmmmmmmmmmmmm..mmmmmmmmmmmm^^
+^^mmmm..mmmmmmmm~~~~~~~~mmmmmm....mmmmmmmmmmmm..mmmmmmmmmmgg
+^^mmmm..mmmmmmmm~~~~~~~~mmmmmm....mmmmmmmmmmmm..mm::::::::pp
+^^mmmmmm..mmmmmm~~~~~~~~mmmmmm..mm..mmmmmmmmmm..mm::::::::pp
+^^mmmmmm..mmmmmm~~~~~~~~mmmmmm..mm..mmmmmmmmmm..mm::mmmmmm^^
+^^mmmm..mmmm..mm~~~~~~~~mmmm..mmmmmm..mmmmmmmmmm..::mmmmmm^^
+^^mmmm..mmmm..mm~~~~~~~~mmmm..mmmmmm..mmmmmmmmmm..::mmmmmm^^
+^^mm..mmmmmm..mmmm~~~~mmmm..mmmmmmmmmm..########..::mmmmmma^
+^^mm..mmmmmm..mmmm~~~~mmmm..mmmmmmmmmm..########..::mmmmmma^
+^^mmmm..mmmm..mmmm~~~~mmmm..mmmm..mmmm..##ffs###..::mmmmmm^^
+^^mmmm..mmmm..mmmm~~~~mmmm..mmmm..mmmm..##fff###..::mmmmmm^^
+^^mmmmmm..mm..mmmmHHHH..mm..mm..mmmmmm..##ffff##..::mmmmmma^
+^^mmmmmm..mm..mmmmHHHH..mm..mm..mmmmmm..##ffff##..::mmmmmm^^
+^^mmmm..mmmmmmmm~~~~~~~~~~mm..mmmm..mm..####ff##..::mmmmmm^^
+^^mmmm..mmmmmmmm~~~~~~~~~~mm..mmmm..mm..####ff##..::mmmmmm^^
+^^mm..mmmm..mmmm~~~~~~~~~~mmmm..mmmmmmmm....mm....::mmmmmma^
+^^mm..mmmm..mmmm~~~~~~~~~~mmmm..mmmmmmmm....mm....::mmmmmma^
+^^mmmm..mmmmmmmmmm~~~~~~~~mmmmmm..mmmmmmmm..mmmmmm::mmmmmm^^
+^^mmmm..mmmmmmmmmm~~~~~~~~mmmmmm..mmmmmmmm..mmmmmm::mmmmmm^^
+^^mmmmmm..mmmmmmmmmm~~~~~~mmmmmmmm..mmmmmmmmmmmmmm::mmmmmm^^
+^^mmmmmm..mmmmmmmmmm~~~~~~mmmmmmmm..mmmmmmmmmmmmmm::mmmmmma^
+^^..mmmmmm..::::::HHHHHHHH::::::::::::::::::::..::::mmmmmm^^
+^^..mmmmmm..::::::HHHHHHHH::::::::::::::::::::..m:::mmmmmm^^
+^^mmmm..mmmmmmmmmm~~~~~~mmmmmmmmmm..mmmmmmmmmm..mmmmmmmmmma^
+^^mmmm..mmmmmmmmmm~~~~~~mmmmmmmmmm..mmmmmmmmmm..mmmmmmmmmma^
+^^mm..mmmmmmmm..mm~~~~~~~~mmmm..mmmmmmmm..mmmmmmmmmmmmmmmm^^
+^^mm..mmmmmmmm..mm~~~~~~~~mmmm..mmmmmmmm..mmmmmmmmmmmmmmmm^^
+^^mmmm..mmmm..mmmm~~~~~~~~~~mmmm..mmmmmmmmmm..mmmmmmmmmmmm^^
+^^mmmm..mmmm..mmmm~~~~~~~~~~mmmm..mmmmmmmmmm..mmmmmmmmmmmma^
+^^mmmmmm..mmmmmmmm~~~~~~~~~~mmmmmm..mmmm..mmmmmmmmmmmmmmmm^^
+^^mmmmmm..mmmmmmmm~~~~~~~~~~mmmmmm..mmmm..mmmmmmmmmmmmmmmm^^
+^^mmmm..mmmmmmmmmmHHHHHHHHmmmmmm..mmmmmmmm..mmmmmmmmmmmmmma^
+^^mmmm..mmmmmmmmmmHHHHHHHHmmmmmm..mmmmmmmm..mmmmmmmmmmmmmm^^
+^^mm..mmmm..mmmmmm~~~~~~~~~~mmmm..mmmm..mmmmmmmm..mmmmmmmm^^
+^^mm..mmmm..mmmmmm~~~~~~~~~~mmmm..mmmm..mmmmmmmm..mmmmmmmm^^
+^^mmmm..mmmmmmmm~~~~~~~~~~~~mmmmmm..mmmmmmmm..mmmmmmmmmmmma^
+^^mmmm..mmmmmmmm~~~~~~~~~~~~mmmmmm..mmmmmmmm..mmmmmmmmmmmm^^
+^^mmmmmm..mmmmmm~~~~~~~~~~~~mmmmmm..mmmmmmmmmmmm..mmmmmmmm^^
+^^mmmmmm..mmmmmm~~~~~~~~~~~~mmmmmm..mmmmmmmmmmmm..mmmmmmmma^
+^^mmmm..mmmmmm..~~~~~~~~~~~~mmmmmm..mmmm..mmmmmmmmmmmmmmmm^^
+^^mmmm..mmmmmm..~~~~~~~~~~~~mmmmmm..mmmm..mmmmmmmmmmmmmmmm^^
+^^mmmmmmmm..mmmmmm~~~~~~mmmmmm..mmmmmmmm..mmmmmmmmmmmmmmmm^^
+^^mmmmmmmm..mmmmmm~~~~~~mmmmmm..mmmmmmmm..mmmmmmmmmmmmmmmma^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -1,7 +1,7 @@
 class_name MapData
 ## areas: town rooms travel +town-age*
-## A world map loaded from its JSON (assets/maps/<id>.json, edited by hand or
-## drawn as a sketch in maps-src and run through tools/mapgen.py): tile ids
+## A world map loaded from its JSON (assets/maps/<id>.json, drawn as a sketch
+## in maps-src that tools/mapgen.py writes it from): tile ids
 ## row by row, regions, spawn and portals. test_map_files keeps every file
 ## whole (known tiles, the spawn and every landing on open ground). Pure data,
 ## no scene nodes, unit-testable.

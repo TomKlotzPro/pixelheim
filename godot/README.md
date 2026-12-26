@@ -128,9 +128,10 @@ rather than writing over anyone.
 Maps (`assets/maps/<id>.json`, one row of tiles per line) and the data
 tables (`assets/data/*.json`: items, monsters and their packs, quests,
 villagers, the town, the economy, audio, the story, the dungeons' floors, the
-changelog) are the source: edit them directly, keeping their shape. A region
-map can be drawn as a sketch in `maps-src/` and written by `tools/mapgen.py`.
-Nothing regenerates them, so the unit tests keep them whole:
+changelog) are the source: edit them directly, keeping their shape. Every
+map has a sketch in `maps-src/`, a character a cell, that `tools/mapgen.py`
+writes it from (`--read` the other way), and a test keeps the two together.
+The unit tests keep them whole:
 
 - `test_map_files.gd` reads every file in `assets/maps/`: a rectangle of
   known tiles (`WorldTiles.TILE_INFO`), its id its file's name, its spawn on
@@ -298,7 +299,7 @@ it touches on an `## areas:` line under its `class_name`/`extends`, and
 names runs every flow. `--plan` shows what it would run and why. `check.sh full` runs
 everything CI runs. Neither opens the motion flows' window: `quick` says when
 a change to the hero's sprite, walk, the camera or the hand-over at a line
-between two maps calls for `godot/tools/flows.sh motion line-motion`.
+between two maps calls for the windowed walk, which CI's jobs take on the PR.
 
 What needs a window runs in CI too (PIX-275), beside the checks: a virtual
 display (xvfb) with Mesa's software rendering (the flows on the desktop

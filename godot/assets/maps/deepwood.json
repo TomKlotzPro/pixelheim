@@ -2,41 +2,11 @@
   "id": "deepwood",
   "width": 60,
   "height": 48,
-  "spawn": {
-    "x": 32,
-    "y": 36
-  },
+  "spawn": {"x": 32, "y": 36},
   "portals": [
-    {
-      "x": 0,
-      "y": 5,
-      "to": {
-        "kind": "map",
-        "mapId": "overworld",
-        "x": 92,
-        "y": 32
-      }
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "to": {
-        "kind": "map",
-        "mapId": "overworld",
-        "x": 92,
-        "y": 32
-      }
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "to": {
-        "kind": "map",
-        "mapId": "overworld",
-        "x": 92,
-        "y": 32
-      }
-    }
+    {"x": 0, "y": 5, "to": {"kind": "map", "mapId": "overworld", "x": 92, "y": 32}},
+    {"x": 0, "y": 6, "to": {"kind": "map", "mapId": "overworld", "x": 92, "y": 32}},
+    {"x": 0, "y": 7, "to": {"kind": "map", "mapId": "overworld", "x": 92, "y": 32}}
   ],
   "tiles": [
     ["mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain"],

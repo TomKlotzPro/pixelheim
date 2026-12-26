@@ -184,7 +184,6 @@ class RunnerTest(unittest.TestCase):
         with open(os.path.join(TOOLS, "..", "..", ".gitattributes"), encoding="utf-8") as file:
             attributes = file.read()
         self.assertIn("godot/tools/flows.d/*.txt merge=union", attributes)
-        self.assertIn("godot/tools/flows.d/*.txt merge=union", attributes)
 
 
 if __name__ == "__main__":

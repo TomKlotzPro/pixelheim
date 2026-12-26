@@ -2,41 +2,11 @@
   "id": "mirefen",
   "width": 60,
   "height": 48,
-  "spawn": {
-    "x": 48,
-    "y": 24
-  },
+  "spawn": {"x": 48, "y": 24},
   "portals": [
-    {
-      "x": 59,
-      "y": 5,
-      "to": {
-        "kind": "map",
-        "mapId": "overworld",
-        "x": 2,
-        "y": 32
-      }
-    },
-    {
-      "x": 59,
-      "y": 4,
-      "to": {
-        "kind": "map",
-        "mapId": "overworld",
-        "x": 2,
-        "y": 32
-      }
-    },
-    {
-      "x": 59,
-      "y": 6,
-      "to": {
-        "kind": "map",
-        "mapId": "overworld",
-        "x": 2,
-        "y": 32
-      }
-    }
+    {"x": 59, "y": 5, "to": {"kind": "map", "mapId": "overworld", "x": 2, "y": 32}},
+    {"x": 59, "y": 4, "to": {"kind": "map", "mapId": "overworld", "x": 2, "y": 32}},
+    {"x": 59, "y": 6, "to": {"kind": "map", "mapId": "overworld", "x": 2, "y": 32}}
   ],
   "tiles": [
     ["mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain"],
