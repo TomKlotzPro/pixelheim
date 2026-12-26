@@ -102,20 +102,20 @@ LLLl......llll
 ..c11111000c..
 ...ccccccdd...''', umber='..uU', oldgold='..t.T', ice='.dcbaw', glacier='0123'),
     'rabbit_foot': by_hand('''
-.....gGGg.....
-....G....g....
-....g....G....
-....G....g....
-.....GGgf.....
-.....GGgf.....
-....WWw43.....
-....WWw443....
-...WWWw433....
-...WWWw443....
-..WWWWw4333...
-..WWWWw443....
-..WvWWvw43....
-...0.0.0......''', gilt='..fgG', hide='01n34', ivory='..vwW'),
+.......gGGg...
+......G....g..
+......g....G..
+......G....g..
+.......GGgf...
+.......GGgf...
+......44332...
+.....443332...
+.....4433322..
+....44433322..
+..WW4433322...
+.WWWW44332....
+.WvWWvW3......
+..n.n.n.......''', gilt='..fgG', hide='..234', ivory='..vW', cocoa='.n'),
     'fang_necklace': by_hand('''
 ....uUUUUu....
 ..uU......Uu..
@@ -131,80 +131,80 @@ LLLl......llll
 .......43.....
 .......4......''', umber='..uU', ivory='.1234'),
     'lion_brooch': by_hand('''
-....fGGgff....
-..fGGfGgfggF..
-.fGffGggfFfgF.
-.GfG444444fFgF
-fGf4444444gfFf
-GfFF4444gFFgfF
-gf4kkF4Fkkgffg
-gff4444444gfFF
-fGf44kkkk4gffF
-.gfG44kk44gfF.
-.fGfWkkkkWgfF.
-..fGkkrrkkfF..
-...fgkrrkgF...
-....fGGgfF....''', gilt='.FfgG', crown='....4', ivory='...W', madder='..r'),
+....G.ff.f....
+..G.GfGfff.F..
+..GGf444fffF..
+.GfG444443fFF.
+..fG444443fF..
+GfFF444433FFfF
+.f4kk4433kk3F.
+GfG444443333fF
+.ff44kkkk33fF.
+GfF4kkkkkk3FfF
+.ffWkrrrrkWfF.
+..fF4krrk3FF..
+...fF4433F.F..
+....F.fF.F....''', gilt='.FfG', crown='....4', ivory='...W', madder='..r', amber='....3'),
     'owl_brooch': by_hand('''
-.4..........1.
-.444......322.
-.444443333322.
-.444344343322.
-.44WR4333Wr32.
-.44Rr3dd3rq32.
-.443433d33332.
-..4433dd3322..
-.444333333221.
-.443243232211.
-.443232323211.
-..44323232211.
-...443333221..
-....DD..DD....''', silver='01234', red='.qrR', slate='..dD', plaster='.....W'),
+.4.........2.
+.44.......22.
+.44433333322.
+.44444344332.
+.42RR232RR21.
+.42Rr2b2Rr21.
+.44322b22332.
+..4444b3333..
+.32444443312.
+.32422422312.
+.32444443312.
+..324224312..
+....bb.bb....
+4444444333332''', silver='01234', red='.qrR', slate='..b'),
     'hawk_brooch': by_hand('''
-.........44333
-.......444332.
-.....4444333..
-....44443332..
-...444433322..
-...44443332...
-..444433322...
-..44443332....
-.544443333322.
-5554443333332.
-5k5444333.3322
-Yy544433...33.
-y..5443.......
-....33........''', oldcopper='012345', gilt='...yY'),
+...........554
+.........55443
+.......555441.
+......55441333
+.....554413332
+....55441331..
+....5441333322
+...5544133221.
+..554441321...
+.5555444333322
+55y5444433222.
+5.444444313322
+5..44443..222.
+....33........''', oldcopper='012345', gilt='...y'),
     'lodestone_charm': by_hand('''
 .........uUUu.
 ........U....u
 ........u....U
 ........U....u
-.......u....U.
-....33.Uu.uU..
-...4433uUuu...
-..44433.uU....
-.444333Uu2....
-.44333332221..
-i443333222211.
-.iI33322222...
-..Ii3222221...
-...i.2221.....''', umber='..uU', stone='.123.4', blackiron='...iI'),
+....55.uU..uU.
+..55443uUuU...
+.544433Uu2....
+.44433uU3221..
+44333Uu322211.
+.3332uU222111.
+..I22222111...
+..Ii.I........
+..i...i.......
+..i...........''', umber='..uU', stone='.12345', iron='...iI'),
     'band_of_grit': by_hand('''
-...55444433...
-...54333322...
-...43333221...
-....433221....
-..44.4332.22..
-.4443322222211
-.43311....1221
-4331........21
-4331........21
-4331........21
-.4331......221
-.4433111112221
-..444333222211
-....33322211..''', blackiron='.1234', iron='....5'),
+...55554443...
+...54444332...
+...53443222...
+...53321222...
+...43211112...
+..43211111022.
+.443000000221.
+.430......021.
+443........022
+443........021
+443........021
+.443......0221
+.444300002211.
+...4333222....''', blackiron='01234', iron='....5'),
     'ring_of_clarity': by_hand('''
 ......w.......
 .....wab......
@@ -311,20 +311,20 @@ i443333222211.
 .44330000221..
 ...43333221...''', silver='01234', blue='qrsRST', plaster='.....W'),
     'skaters_ring': by_hand('''
-.....444......
-....43.33.....
-....4.wb.2....
-....4.bd.2....
-....43...2....
-.....433322...
-....4433322...
-...43.....22..
-..43.......21.
-..43.......21.
-..430......21.
-...430....21..
-...443300221..
-.....443221...''', silver='01234', ice='.cdbaw', slate='..sS'),
+....4443......
+..444333aa....
+.4430003aaa...
+.430....3aab..
+44000...3aabb.
+430.....2aabb2
+430.....2abbb2
+430.....2bbbb2
+4300....2bbbc2
+.3300...2bbcc2
+.33000.22bbc2.
+..3321122ccc2.
+...33222cc21..
+.....2211.....''', silver='01234', ice='..cbaw'),
     'fenwicks_locket': by_hand('''
 ......gGGg....
 .....G....g...
@@ -341,39 +341,45 @@ GgggEGhhShhgE.
 .ggE.GgpppgE..
 ......ggEEE...''', oldgold='.eEgGH', cocoa='..h', skin='..sSX', red='.qrR', ivory='...w', woad='..p'),
     'marens_promise': by_hand('''
-............33
-.....4444..33.
-...55444443...
-..5442222433..
-.542442244232.
-.542432243222.
-.42222YY22222.
-.42222Yy22221.
-.422442244221.
-.342432243221.
-..3422222231..
-...33222221...
-.33..2222.....
+............44
+....444443.43.
+..4433333333..
+.443111111332.
+.431411114132.
+.4311xyyx1132.
+4311xYYyyx1132
+4311yYyyyx1122
+.3111xyxx1122.
+.331311112122.
+.333111111222.
+..3322222222..
+.33.222222....
 33............''', tarnish='012345', gilt='..xyY'),
     'mermaid_comb': by_hand('''
-......44......
-...44p44p43...
-...44p44p43...
-44p44p44p43p33
-44p44p44p43p33
-.44p4p44p4p33.
-.334p4444p332.
-.333333333322.
-44.44.44.43.32
-44.44.44.4g.32
-44.44.44.gG.32
-43.43.43gG3.32
-43.43.4gG33.32
-.3..3.gG.3..2.''', ivory='.1234', petal='..pP', moss='...gG'),
+....44444....
+..444P4P433..
+.4P44P4P44P3.
+.4P44P4P43P3.
+44P44P4P43P33
+444P4P4P4P333
+4444444433333
+3333333322222
+4.4.4.4.g.3.3
+4.4.4.4gG.3.3
+4.4.4.4.gG3.3
+4.4.4.4.3gG.3
+4.4.4.4.gG3.3
+3.3.3.3gG.2.2''', ivory='.1234', petal='..pP', moss='...gG'),
 }
 
 
 # ------------------------------------------------------------------ large: what hangs
+
+def both(rows):
+    """The left half of a thing that is the same on both sides, and its right half a tone further from the light."""
+    dim = str.maketrans('12345', '01234')
+    return [r + r[::-1].translate(dim) for r in rows.split()]
+
 
 def cord(c, ramp, x=8, y=1, tones=(3, 2, 1)):
     """The loop a thing hangs by, 12 wide and 10 high, a link light and a link dark."""
@@ -393,30 +399,27 @@ def cord(c, ramp, x=8, y=1, tones=(3, 2, 1)):
 def bone_charm(c):
     """The crack across it has knitted: whatever it was, it walked on."""
     cord(c, 'umber')
-    half = 2.7 + 1.1 * np.abs((XX - 13.5) / 8) ** 2
-    m = (np.abs(YY - 18) <= half) & (np.abs(XX - 13.5) < 9)
-    for x, y, r in ((5, 14.8, 3.9), (4.8, 21.4, 3.8), (22, 14.8, 3.8), (22.2, 21.4, 3.9)):
-        m |= ellipse(28, 28, x, y, r, r)
+    m = (np.abs(YY - 18) <= 2.6 + ((XX - 13.5) / 11) ** 2) & (np.abs(XX - 13.5) < 10)
+    for x, y in ((4.5, 14.9), (4.3, 21.2), (22.5, 14.9), (22.7, 21.2)):
+        m |= ellipse(28, 28, x, y, 3.4, 3.4)
     c.fill(m, 'ivory', 3)
-    c.fill(m & ~move(m, 2, 2) & (XX + YY < 36), 'ivory', 4); c.fill(m & move(m, 0, 1) & (YY < 17) & (XX < 9), 'ivory', 4)
-    c.fill(m & ~move(m, -1, -2), 'ivory', 2); c.fill(m & (XX > 21) & (XX + YY > 41), 'ivory', 2); c.fill(m & ~move(m, -1, -1) & (XX + YY > 38), 'ivory', 1)
-    c.map(1, 17, ['.2.', '122', '.2.'], key(ivory='.123')); c.map(24, 17, ['.2.', '211', '.1.'], key(ivory='.123'))
-    c.map(17, 16, ['1....', '.1...', '.11..', '...1.', '...11'], key(ivory='.1')); c.map(18, 16, ['4....', '.4...', '..44.'], key(ivory='....4'))
-    c.map(10, 11, """
-..uU..Uv
-...Uuuv.
-...UUvv.
-..UUuvv.
-.uUkUuvk
-uUuuUvvk
-UukUuvvk
-ukUUuvkU
-kUUuvvUv
-.Uukuuv.
-...uUv..
-....vUu.
-.....vUv
-.....v.v""".split(), key(umber='.vuU'))
+    c.fill(m & ~move(m, 1, 2) & (XX < 19), 'ivory', 4); c.fill(m & ~move(m, 2, 2) & (XX < 8), 'ivory', 4)
+    c.fill(m & ~move(m, 0, -2), 'ivory', 2); c.fill(m & (XX > 21) & (XX + YY > 42), 'ivory', 2); c.fill(m & ~move(m, -1, -1) & (XX + YY > 34), 'ivory', 1)
+    c.map(3, 17, ['12.', '.12', '12.'], key(ivory='.123')); c.map(22, 17, ['.21', '21.', '.21'], key(ivory='.123'))
+    c.map(17, 15, ['1.', '14', '.1', '.1', '1.', '1.'], key(ivory='.1..4'))
+    c.map(11, 10, """
+.uU.uv
+..Uuv.
+..uU..
+.kUvk.
+.UUukv
+UuukvU
+ukkUUv
+kUUuvk
+UuukvU
+ukkUUv
+kUUuvk
+.ukkv.""".split(), key(umber='.vuU'))
 
 
 def moon_pendant(c):
@@ -435,30 +438,25 @@ def moon_pendant(c):
 
 def wolfstooth_collar(c):
     """The hunger went in at the root and is still on its way down."""
-    top, strap = ellipse(28, 28, 13.5, 6.8, 12.6, 5.7), np.zeros((28, 28), bool)
-    for d in np.arange(0, 5, .5):
-        strap |= ellipse(28, 28, 13.5, 6.8 + d, 12.6, 5.7)
-    far = top & ~ellipse(28, 28, 13.5, 11.4, 12.6, 5.7) & ~ellipse(28, 28, 13.5, 8.2, 11, 4.4)
-    c.fill(strap & ~top, 'oxblood', 3 - lit(XX, YY, 13.5, 10, 4))
-    c.fill((strap & ~top) & ~move(strap & ~top, 0, 1) & (XX < 18), 'oxblood', 4)
-    c.fill((strap & ~top) & ~move(strap & ~top, 0, -1), 'oxblood', 1)
-    c.fill(far, 'oxblood', 1); c.fill(far & (YY < 3), 'oxblood', 2)
-    for x, y in ((3, 10), (8, 13), (18, 13), (23, 10)):
+    turn = lambda d, less=0: ellipse(28, 28, 13.5, 6.4 + d, 12.6 - less, 5.4 - less)
+    near = np.any([turn(d) for d in np.arange(0, 4.6, .5)], axis=0) & ~turn(0)
+    c.fill(turn(0) & ~turn(4) & ~turn(1.2, 1.4), 'oxblood', 1); c.fill(turn(0) & ~turn(1), 'oxblood', 2)
+    c.fill(near, 'oxblood', 3 - lit(XX, YY, 13.5, 10, 4))
+    c.fill(near & ~move(near, 0, 1) & (XX < 18), 'oxblood', 4); c.fill(near & ~move(near, 0, -1), 'oxblood', 1)
+    for x, y in ((3, 9), (8, 12), (18, 12), (23, 9)):
         c.map(x, y, ['Ii', 'io'], key(iron='..oiI'))
-    c.map(11, 12, ['.IIIi.', 'I....o', 'I....o', '.iioo.'], key(iron='..oiI'))
-    c.map(8, 15, """
-....IIio..
-...wIiooq.
-...WwwwQq.
-...Wwwwqq.
-...4Ww3wq.
-...4Ww32q.
-..44W332..
-..443W32..
-.444332...
-.444321...
-.443321...
-.44321....""".split(), key(iron='..oiI', ivory='.1234', wine='.qwW', robe='...Q'))
+    lay(c, tusk, (14.4, 17.5), (15.6, 22), (9.6, 26.4), 3, .5, 'ivory', (4, 3, 2))
+    c.map(11, 14, """
+.kkkkkk..
+kWwwwqqk.
+kWwwwwqq.
+.Wwwwwq..
+.4Ww3wq..
+.4Ww3w...
+..4w3....
+..4w.....""".split(), key(wine='.qwW', ivory='...34'))
+    c.map(11, 10, ['.IIIi.', 'Ik..ko', 'Ik..ko', 'IIiioo', '.iioo.'], key(iron='..oiI'))
+    bare(c)
 
 
 def gulp_tooth(c):
@@ -488,55 +486,73 @@ GGGGGGGgggggggffff
 def inkwell_charm(c):
     """A drop got out, as one always does; the cord has the blue of every thumb that tied it."""
     cord(c, 'umber')
-    glass(11, [(8, 19), (6, 21), (5, 22)] + [(4, 23)] * 10 + [(5, 22), (6, 21)], 15, 'glacier')(c)
-    c.map(9, 8, """
-BTTTTTttQQ
-TBTTTTttQQ
-.QQQQQQQQ.""".split(), key(oldgold='.QtTB'))
-    c.map(17, 11, ['.ii', 'iiI', '.iI', '.iI', '..I'], key(glacier='.Ii'))
-    for x, y, t in ((10, 8, 3), (10, 9, 2), (17, 8, 1), (9, 6, 2), (18, 7, 1)):
+    glass(12, [(8, 19), (6, 21), (4, 23)] + [(3, 24)] * 9 + [(4, 23), (5, 22)], 16, 'glacier', up=-1)(c)
+    c.map(10, 9, """
+.TTTtt.
+TTTTttQ
+TTTttQQ
+.QQQQQ.""".split(), key(oldgold='.QtTB'))
+    c.map(17, 11, ['.i.', '.ii', '.Ii', '..i', '..i'], key(glacier='.i.I'))
+    for x, y, t in ((11, 10, 2), (12, 10, 2), (9, 6, 2), (9, 7, 1), (18, 7, 1), (18, 8, 1)):
         c.dot(x, y, C('glacier', t))
 
 
 def rabbit_foot(c):
     """The rabbit's own opinion is not recorded."""
-    cord(c, 'gilt', x=9, tones=(4, 2, 2))
+    cord(c, 'gilt', x=11, tones=(4, 2, 2))
     c.map(3, 9, """
-.........GGggff....
-........GGGgggff...
-........eGeGefee...
-.......WWWwu433....
-.......WWWwu4433...
-......WWWWwu44332..
-......WWWWwu4433...
-.....WWWWWwu4432...
-....WWWWWwuu44332..
-...WWWWWWwu44433.2.
-..WWWWWWwwu4443322.
-.WWWWWWwwu444433...
-.WWWwWWwuu44433....
-WWWwWWWuu4433......
-WWwWWwWu433........
-.WuWWuWu33.........
-.n.nWn.n...........
-...n..n............""".split(), key(gilt='.efgG', ivory='..uwW', hide='.n234'))
+...........GGggff...
+..........GGGgggff..
+..........eGeGefee..
+..........4444332...
+.........444443322..
+.........4444433322.
+........44444433322.
+.......44444433332..
+......4444444333222.
+.....w4444443333222.
+...wwww44444333322..
+..wwwwww444433332...
+.wwwwwwww44433322...
+.wwwvwwwww443322....
+wwwwvwwwvww4332.....
+wwvwvwwwvwwv22......
+.nw.nwv.nwv.........
+.n..n...n...........""".split()[:18], key(gilt='.efgG', hide='..234', ivory='..vw', cocoa='n'))
 
 
 def fang_necklace(c):
-    """Six from the pack, and in the middle the one that led it. The knots are the cutthroat's own count."""
-    ring = ellipse(28, 28, 13.5, 9.4, 12.6, 8.6) & ~ellipse(28, 28, 13.5, 9.2, 11.4, 7.4)
-    c.fill(ring, 'umber', np.where((XX + YY) % 4 < 2, 3, 2)); c.fill(ring & (XX > 20), 'umber', 2)
-    for a, long, r in ((196, 6, 1.6), (344, 6, 1.6), (216, 7, 1.8), (324, 7, 1.8), (241, 7.6, 2), (299, 7.6, 2), (270, 8.4, 2.3)):
-        x, y = 13.5 + 12 * np.cos(np.radians(a)), 9.4 - 8 * np.sin(np.radians(a))
-        dx = np.cos(np.radians(a)) * long * .1
-        lay(c, tusk, (x, y + 1), (x + dx * 2, y + long * .6), (x - dx, y + long), r, .45, 'ivory', (4, 3, 2))
-        c.rect(int(round(x - r * .8)), int(round(y)), int(round(x + r * .8)), int(round(y)) + 1, C('madder', 2)); c.dot(round(x - r * .8), round(y), C('madder', 3))
+    """Four from the pack, and in the middle the one that led it."""
+    t = np.radians(np.arange(0, 360, 1.5))
+    down = np.sin(t) > 0
+    path = np.stack([13.5 + 11.6 * np.cos(t) * np.where(down, 1 - .25 * np.sin(t), 1), 8 + np.where(down, 9.5, 6.4) * np.sin(t)], 1)
+    for i, (x, y) in enumerate(path):
+        c.dot(round(x), round(y), C('umber', 3 if (i // 7) % 2 and x < 20 else 2))
+    for (x, y), (bx, by), (dx, dy), r in (((3.6, 11), (1.6, 15), (3, 19), 1.7), ((23.6, 11), (25.4, 15), (24, 19), 1.7),
+                                         ((7.8, 14.6), (6.4, 19), (8.6, 23), 2), ((19.4, 14.6), (20.8, 19), (18.6, 23), 2), ((13.5, 17), (12.4, 22), (14.6, 26.6), 2.5)):
+        lay(c, tusk, (x, y), (bx, by), (dx, dy), r, .4, 'ivory', (4, 3, 2) if x < 15 else (3, 3, 2))
+        c.rect(int(round(x - r * .7)), int(y) - 1, int(round(x + r * .7)), int(y), C('cocoa', 2)); c.rect(int(round(x - r * .7)), int(y) - 1, int(x), int(y) - 1, C('cocoa', 4))
+    for x, y in ((5, 13), (10, 16), (16, 16), (21, 13)):
+        c.map(x, y, ['43', '32'], key(blackiron='01234'))
     bare(c)
 
 
 def lodestone_charm(c):
-    """North is that way. The nail it met on the road agrees."""
+    """North is that way. The two nails it met on the road agree."""
     cord(c, 'umber', x=14)
+    face = lambda pts, t: c.fill(poly(28, 28, pts), 'stone', t)
+    face([(1, 15), (5, 10), (12, 8), (19, 10), (23, 15), (20, 20), (12, 22), (4, 20)], 2)
+    face([(1, 15), (5, 10), (12, 8), (12, 13), (6, 16)], 4); face([(12, 8), (19, 10), (17, 15), (12, 13)], 3)
+    face([(19, 10), (23, 15), (20, 20), (17, 15)], 1); face([(6, 16), (12, 13), (17, 15), (14, 19), (8, 20)], 3)
+    c.line(2, 14, 5, 10, C('stone', 5)); c.line(6, 10, 12, 8, C('stone', 5)); c.line(12, 22, 19, 20, C('stone', 1)); c.line(5, 20, 11, 22, C('stone', 1))
+    for x0, y0, x1, y1 in ((17, 9, 10, 21), (20, 10, 15, 21)):
+        for k, t in ((0, 3), (1, 2)):
+            c.line(x0 + k, y0, x1 + k, y1, C('umber', t))
+    c.map(17, 9, ['.UU.', 'UuuU', 'uUUv', '.uv.'], key(umber='.vuU'))
+    nail = key(blackiron='..o', iron='...iIJ')
+    lay(c, lambda n: n.map(3, 18, ['.JIi.', 'JIiio', '.Ii..', '.Ii..', '.Ii..', '.Io..', '.i...', '.i...'], nail))
+    lay(c, lambda n: n.map(8, 20, ['.Ii.', 'Iiio', '.Ii.', '..Ii', '..io', '...i'], nail))
+    bare(c)
 
 # ------------------------------------------------------------------ large: rings
 
@@ -728,4 +744,173 @@ def skaters_ring(c):
         c.rect(7, y, 7, y + n - 1, C('silver', 1))
 
 
-LARGE = {n: globals()[n] for n in SMALL if n in globals()}  # each its own function, by its name
+def lion_brooch(c):
+    """The mouth is open. In the whole valley nobody has heard what it says, but backs straighten."""
+    for ring, (n, r0, r1, wide, off) in enumerate(((15, 6, 12.4, 2.6, 4), (13, 4, 10.4, 2.6, 14))):
+        for i in range(n):
+            a = np.radians(off + i * 360 / n)
+            u, v = np.cos(a), np.sin(a)
+            hi = 4 if u + v < -.5 else 3 if u + v < .7 else 2
+            lay(c, tusk, (13.5 + u * r0, 13.2 + v * r0), (13.5 + u * (r0 + r1) / 2 - v * 2.2, 13.2 + v * (r0 + r1) / 2 + u * 2.2), (13.5 + u * r1, 13.2 + v * r1), wide, .8, 'gilt',
+                (hi - ring * 0, hi - 1, max(1, hi - 2)), line=('gilt', 1))
+    c.map(5, 4, ['.44.', '4114', '410.'], key(gilt='01234')); c.map(19, 4, ['.33.', '3112', '.012'], key(gilt='01234'))
+    c.map(7, 5, """
+....444433....
+..4444443333..
+.444444433332.
+.444444333332.
+41114443331112
+44kk144331kk22
+.444344333322.
+..4443433322..
+..4444433322..
+.444111111332.
+44444kkkk33332
+444444kk333322
+4444kkkkkk3322
+.44WkkkkkkW32.
+..4WkrrrrkW2..
+..44krRRrk22..
+...44krrk22...
+....443322....
+.....4332.....""".split(), key(gilt='01234', ivory='....W', madder='.rR'))
+    bare(c)
+
+
+def owl_brooch(c):
+    """It sits on its own pin, and has known the answer for some time."""
+    c.map(4, 1, both("""
+.4........
+.44.......
+.443......
+.4443..344
+..44433444
+.444444433
+.443222344
+.432rrr234
+.42rRSrr24
+.42rSrrr2b
+.42rrrqq2b
+.432qqq23b
+..4322234b
+.433444444
+4322444444
+4322422442
+4322344444
+4322442244
+4322344444
+4332422442
+.432344444
+.433234422
+..43323444
+...4332233
+....bb.bb.
+4444444444"""), key(silver='01234', red='.qrRS', slate='..b'))
+    for x in (8, 16):
+        c.dot(x, 9, C('plaster', 5))
+
+
+def hawk_brooch(c):
+    """Cast in the instant before."""
+    own = ('oldcopper', 1)
+    for a, b, d, r in (((13, 20), (20, 19), (25.4, 19), 1.8), ((13, 21), (20, 23), (25.6, 23), 1.9), ((12, 21), (18, 25), (22.4, 26), 1.7)):
+        lay(c, tusk, a, b, d, r, 1, 'oldcopper', (3, 3, 2), line=own)
+    for a, b, d in (((11, 18), (15, 17), (18.4, 17.4)), ((11, 16), (17, 15), (21, 13.6)), ((11, 14), (18, 12), (23.4, 9.6)), ((11, 12), (18, 9), (25, 5.6))):
+        lay(c, tusk, a, b, d, 2.5, .9, 'oldcopper', (4, 3, 2), line=own)
+    lay(c, tusk, (8, 17), (8, 7), (25.4, 1.8), 3.2, .8, 'oldcopper', (5, 4, 3), line=own)
+    lay(c, tusk, (5.6, 19.4), (11, 20.6), (18, 21), 3.7, 1.6, 'oldcopper', (4, 4, 3), line=own)
+    ball(c, 5.4, 18.8, 3.6, 3.4, 'oldcopper', (5, 4, 4, 3))
+    c.map(1, 18, """
+...55...
+.5554...
+55444...
+54.3....
+5.......
+4.......""".split(), key(oldcopper='012345'))
+    c.map(4, 17, ['11..', '.kg.'], key(oldcopper='01', gilt='...g'))
+    bare(c)
+
+
+def fenwicks_locket(c):
+    """The paint is gone where the thumb goes: they are the only ones who still see her eyes."""
+    cord(c, 'oldgold', x=12, tones=(4, 2, 2))
+    lid, body = ellipse(28, 28, 6.4, 18, 5.5, 8), ellipse(28, 28, 18, 18, 8.4, 8.5)
+    c.rect(11, 15, 12, 21, C('oldgold', 1)); c.rect(11, 17, 12, 17, C('oldgold', 4)); c.rect(11, 20, 12, 20, C('oldgold', 3))
+    for m, x in ((lid, 6.4), (body, 18)):
+        c.fill(m, 'oldgold', 4 - lit(XX, YY, x, 18, -5, 5)); c.fill(m & ~move(m, 1, 1), 'oldgold', 5); c.fill(m & ~move(m, -1, -1), 'oldgold', 1)
+    ring = ellipse(28, 28, 6.4, 18, 4, 6.4) & ~ellipse(28, 28, 6.4, 18, 3.2, 5.5)
+    c.fill(ring, 'oldgold', 2)
+    c.map(4, 16, ['.RS.', 'RWSr', 'RSrq', '.rq.'], key(red='.qrRS', plaster='.....W'))
+    field = ellipse(28, 28, 18, 18, 6.4, 6.6)
+    c.fill(field, 'ivory', 3); c.fill(field & ~move(field, 1, 1), 'ivory', 2)
+    c.map(13, 12, """
+...hhhH...
+..hhhhHHh.
+.hhhSsssh.
+.hhSsssth.
+.hhsssSth.
+.hhsssSth.
+.hhtssthh.
+.hhhtthhh.
+..hhtthh..
+.pPPttpp..
+pPPPPPppq.
+.PPPPPpq..""".split(), key(cocoa='..hH', skin='..tsS', woad='.qpP'))
+
+
+def marens_promise(c):
+    """Four of its marks have gone dull. The fifth was rubbed every evening for fifty years."""
+    c.map(1, 1, """
+.......................44.
+......................433.
+.....................431..
+....................31....""".split(), key(tarnish='012345'))
+    c.map(1, 23, ['...33', '..332', '.331.', '22...'], key(tarnish='012345'))
+    disc, field = ellipse(28, 28, 13.5, 13.5, 12, 12), ellipse(28, 28, 13.5, 13.5, 9.8, 9.8)
+    c.fill(disc, 'tarnish', 4 - lit(XX, YY, 13.5, 13.5, -4, 8)); c.fill(disc & ~move(disc, 1, 1), 'tarnish', 5); c.fill(disc & ~move(disc, -1, -1), 'tarnish', 1)
+    c.fill(field, 'tarnish', 1); c.fill(field & ~move(field, 1, 1), 'tarnish', 0); c.fill(field & ~move(field, -1, -1), 'tarnish', 2)
+    for x, y in ((6, 6), (17, 6), (6, 17), (17, 17)):
+        c.map(x - (x < 9), y - (y < 9), ['.0000.', '054430', '044330', '043320', '033220', '.0000.'], key(tarnish='012345'))
+    c.map(9, 9, """
+...0000...
+.0xyyyx00.
+.xYYYyyyx0
+0yYWWYyyx0
+0YYWYYyyx0
+0yYYYyyyx0
+0yYYyyyxx0
+.xyyyyxxv0
+.0xyyxxv0.
+...0000...""".split(), key(gilt='.vxyY', plaster='.....W', tarnish='0'))
+
+
+def mermaid_comb(c):
+    """The shell's own ribs run down into its teeth. Seaweed. Probably."""
+    a, r = np.degrees(np.arctan2(XX - 13.5, 20 - YY)), np.hypot((XX - 13.5) / 13, (20 - YY) / 19)
+    lobe = (a + 90) / 20
+    edge = np.abs(lobe % 1 - .5) * 2
+    fan = (r <= 1 - .07 * (edge > .6)) & (YY < 15)
+    c.fill(fan, 'ivory', np.where(lobe < 5, 4, 3)); c.fill(fan & (edge > .72), 'petal', np.where(lobe < 5.5, 3, 2))
+    c.fill(fan & ~move(fan, -1, 0) & (XX > 16), 'ivory', 2)
+    c.rect(2, 14, 25, 16, C('ivory', 3)); c.rect(2, 14, 17, 14, C('ivory', 4)); c.rect(2, 16, 25, 16, C('ivory', 2))
+    for i in range(9):
+        x = 1 + 3 * i
+        c.rect(x, 17, x + 1, 24, C('ivory', 3 if i < 6 else 2)); c.rect(x, 17, x, 25, C('ivory', 4 if i < 5 else 3))
+    c.map(12, 13, """
+.....gG.......
+......gG......
+.......mG.....
+.......mG.....
+......mGg.....
+.....mGg......
+.....mG.......
+......mG......
+.......mGg....
+........mGg...
+.........mG...
+........mGg.G.
+.......mG..gG.
+........mmgm..""".split(), key(moss='..mgG'))
+
+
+LARGE = {n: globals()[n] for n in SMALL}  # each its own function, by its name
