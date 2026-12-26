@@ -222,11 +222,11 @@ def ranks() -> None:
 # The middle of each beast's face in its picture for the bestiary
 # (tools/beasts/): what looks out of the medallion by the boss's tube.
 FACES = {
-    "boneknight": (57, 24), "crab": (56, 42), "cutthroat": (35, 36), "frost_drake": (74, 26), "frost_mammoth": (32, 46),
-    "frost_wolf": (69, 28), "ghost": (24, 30), "goblin": (52, 24), "goblin_digger": (60, 40), "goblin_spear": (46, 42), "golem": (60, 38),
-    "hollow_guard": (48, 32), "imp": (46, 31), "iron_demon": (53, 28), "king_slime": (69, 43), "mimic": (53, 36), "orc": (54, 44), "pirate": (33, 26),
-    "pirate_captain": (54, 32), "pirate_gunner": (54, 30), "shade": (52, 52), "skeleton": (50, 24), "slime": (36, 28), "troll": (56, 32),
-    "turncoat": (42, 24), "turncoat_bowman": (56, 25), "wendigo": (37, 27), "wolf": (28, 44), "wyvern": (74, 58), "yeti": (64, 30),
+    "boneknight": (37, 19), "crab": (54, 42), "cutthroat": (38, 24), "frost_drake": (32, 18), "frost_mammoth": (32, 33),
+    "frost_wolf": (21, 34), "ghost": (29, 24), "goblin": (30, 32), "goblin_digger": (48, 28), "goblin_spear": (42, 22), "golem": (46, 32),
+    "hollow_guard": (33, 24), "imp": (52, 30), "iron_demon": (50, 28), "king_slime": (70, 62), "mimic": (52, 37), "orc": (27, 26), "pirate": (48, 18),
+    "pirate_captain": (46, 24), "pirate_gunner": (62, 23), "shade": (49, 32), "skeleton": (41, 17), "slime": (25, 24), "troll": (36, 42),
+    "turncoat": (43, 17), "turncoat_bowman": (55, 20), "wendigo": (28, 30), "wolf": (20, 24), "wyvern": (18, 52), "yeti": (28, 34),
 }
 # Where a named foe's head is on the first cell of its own sheet in the world,
 # what shines of it over it. Fafnyr is the only dragon.

@@ -107,6 +107,8 @@ PAINTBOX = {
     # paint on a house after ten winters: red lead and woad (masonry.py); tone for tone 'red' and 'blue'
     'madder':  ['451f38', '6f2d3e', '9a4343', 'bd6450', 'dfa27a'],
     'woad':    ['28295a', '39508a', '5580ac', '88b0ca', 'c8e0e2'],
+    # what a tent is made of (tents.py): hemp canvas after a few summers
+    'canvas':  ['47384f', '6c5a62', '97806f', 'bfa585', 'dcc79d', 'f3e6c1'],
     # the bosses (bosses.py, bosses_foundry.py)
     'robe':    ['2a1533', '47203f', '692c46', '8a3f4c', 'a85c58', 'c98a74'],
     'shroud':  ['2a1d38', '3d2a4e', '573f68', '7a5c86', 'a385a8'],
