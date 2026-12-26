@@ -118,6 +118,8 @@ func _ready() -> void:
 	_sheet.gui_disable_input = true
 	_sheet.render_target_update_mode = SubViewport.UPDATE_WHEN_PARENT_VISIBLE
 	_sheet.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+	# Whole from its first frame: between two ticks its layers would slide in from the corner.
+	_sheet.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(_sheet)
 	texture = _sheet.get_texture()
 	for ink: ShaderMaterial in [_ink, _grass]:

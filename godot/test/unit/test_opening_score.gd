@@ -1,6 +1,6 @@
 extends GutTest
-## The opening is cut to its score (PIX-575): New Game's scene is staged in
-## the living world and each of its cuts, its lines, the dragon's wake and
+## The opening is cut to its score (PIX-575): New Game's scene is told in
+## great paintings and each of its cuts, its lines, the dragon's wake and
 ## the name land on a phrase of its theme, the seconds measured off the
 ## track as tools/music_prep.py cuts it (paid_music.json's "phrases"). A
 ## step's `t` is the second into the theme it runs at, `on` the phrase it
@@ -10,6 +10,8 @@ extends GutTest
 const ON_THE_PHRASE := 0.05
 ## Around a minute, never longer.
 const LONGEST := 60.0
+## What the web pays for the paintings, at the most.
+const WEIGHT := 400 * 1024
 
 
 func _opening() -> Array:
@@ -34,10 +36,10 @@ func test_every_cut_lands_on_a_phrase_of_the_score() -> void:
 		assert_almost_eq(float(step["t"]), float(phrases[step["on"]]), ON_THE_PHRASE, "%s: the %s at %.2f s" % [step["on"], step["kind"], float(step["t"])])
 		cut_to[step["on"]] = step["kind"]
 	assert_eq(cut_to.size(), phrases.size(), "every phrase the score was measured for has its cut: %s" % [phrases.keys()])
-	assert_eq(cut_to["theme"], "fade", "the mountain comes up as the theme does")
-	assert_eq(cut_to["loss"], "stage", "the night falls on the road as the score goes quiet")
+	assert_eq(cut_to["theme"], "fade", "the dragon comes up as the theme does")
+	assert_eq(cut_to["loss"], "stage", "the five lanterns in the snow as the score goes quiet")
 	assert_eq(cut_to["breath"], "fade", "the dark on the score's breath")
-	assert_eq(cut_to["rise"], "glow", "the summit's glow on its rise")
+	assert_eq(cut_to["rise"], "stage", "his eye on its rise")
 	assert_eq(cut_to["wake"], "fade", "the village under the red sky on the whole orchestra")
 	assert_eq(cut_to["logo"], "logo", "the name on its last hit")
 
@@ -78,30 +80,57 @@ func test_each_line_is_read_and_gone_before_the_next() -> void:
 			assert_lte(float(lines[i]["t"]) + float(lines[i]["hold"]), float(lines[i + 1]["t"]), "gone before: %s" % lines[i + 1]["text"])
 
 
-func test_it_is_staged_in_the_world_under_a_camera_that_moves() -> void:
-	var steps := _opening()
-	var places := steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "stage" and step["stage"] == "world")
-	assert_true(steps.all(func(step: Dictionary) -> bool: return step["kind"] != "stage" or step["stage"] in ["world", "dark"]), "no painted board: the world, and the dark behind the name")
-	assert_eq(places[0]["map"], "town", "Pixelheim first")
-	assert_eq(places[-1]["map"], "town", "and last, under the red sky")
-	assert_true(places.any(func(step: Dictionary) -> bool: return step["map"] == "mountain_road"), "the real mountain road")
-	for place: Dictionary in places:
-		assert_true(FileAccess.file_exists("res://assets/maps/%s.json" % place["map"]), place["map"])
-		assert_true(DayNight.is_night(Cutscene.steps_at(place["hour"])) or place["map"] == "mountain_road", "%s at %s: the village is only seen by night" % [place["map"], place["hour"]])
-	# Every place has its camera move, slow: a few art pixels a second.
-	var cell := Vector2.ZERO
-	var glides := 0
-	for step: Dictionary in steps:
-		if step["kind"] == "stage" and step.has("camera"):
-			cell = Cutscene._cell(step["camera"])
-		elif step["kind"] == "camera":
-			glides += 1
-			var speed := cell.distance_to(Cutscene._cell(step["to"])) * World.TILE / float(step["seconds"])
-			assert_between(speed, 2.0, 20.0, "a glide at %.1f art pixels a second" % speed)
-	assert_gte(glides, places.size() - 1, "all but the two who stand before the glow")
-	assert_true(steps.any(func(step: Dictionary) -> bool: return step["kind"] == "sky"), "the sky goes red")
-	assert_true(steps.any(func(step: Dictionary) -> bool: return step["kind"] == "ash"), "ash falls on the town")
-	assert_gte(steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "sound" and step["event"] == "alarm_bell").size(), 2, "the bells")
+## Each painting on stage, in order, and for how long: [its name, seconds].
+func _paintings() -> Array[Array]:
+	var out: Array[Array] = []
+	var cuts := _opening().filter(func(step: Dictionary) -> bool: return step["kind"] == "stage")
+	for index in cuts.size():
+		if cuts[index]["stage"] == "picture":
+			out.append([cuts[index]["picture"], float(cuts[index + 1]["t"]) - float(cuts[index].get("t", 0.0))])
+	return out
+
+
+func test_it_is_told_in_paintings_under_a_camera_that_moves() -> void:
+	var stages := _opening().filter(func(step: Dictionary) -> bool: return step["kind"] == "stage")
+	assert_true(stages.all(func(step: Dictionary) -> bool: return step["stage"] in ["picture", "dark"]), "no place of the world: its paintings, and the dark behind the name")
+	assert_eq(stages[-1]["stage"], "dark")
+	var shown := _paintings()
+	assert_eq(shown.map(func(one: Array) -> String: return one[0]), StoryPicture.doc().keys(), "every one painted, in order: Pixelheim first, and last, under the red sky")
+	for one: Array in shown:
+		var spec: Dictionary = StoryPicture.doc()[one[0]]
+		# A slow glide, or a blow's jolt: a few pixels in the fifth of a second.
+		var camera: Array = spec["camera"]
+		for index in range(1, camera.size()):
+			var seconds := float(camera[index][2]) - float(camera[index - 1][2])
+			var far := Vector2(camera[index][0], camera[index][1]).distance_to(Vector2(camera[index - 1][0], camera[index - 1][1]))
+			assert_true(far < 20.0 * seconds or far < 8.0 and seconds < 0.2, "%s: %.1f art pixels in %.2f s" % [one[0], far, seconds])
+		# Nothing is painted that is never seen.
+		for sheet: Dictionary in spec["sheets"]:
+			assert_lt(float(sheet.get("on", 0.0)), float(one[1]), "%s comes while it is up" % sheet["file"])
+	assert_gte(_opening().filter(func(step: Dictionary) -> bool: return step["kind"] == "sound" and step["event"] == "alarm_bell").size(), 2, "the bells")
+
+
+## « One by one the lanterns went out »: five on the mountain as the line is
+## said, one when the dark comes, never two gone at once.
+func test_the_lanterns_go_out_one_by_one() -> void:
+	var up: Array = _paintings().filter(func(one: Array) -> bool: return one[0] == "5")[0]
+	var sparks: Array = StoryPicture.doc()["5"]["sheets"].filter(func(sheet: Dictionary) -> bool: return "spark" in sheet["file"])
+	var burning := func(at: float) -> int:
+		return sparks.filter(func(spark: Dictionary) -> bool: return StoryPicture.frame_at(spark, at) >= 0).size()
+	var seen: Array[int] = []
+	for tick in int(float(up[1]) * 10.0):
+		if seen.is_empty() or burning.call(tick / 10.0) != seen[-1]:
+			seen.append(burning.call(tick / 10.0))
+	assert_eq(seen, [5, 4, 3, 2, 1] as Array[int])
+
+
+func test_the_paintings_are_light_enough_for_the_web() -> void:
+	var weight := 0
+	for name: String in StoryPicture.doc():
+		for file in StoryPicture.files(name):
+			assert_true(ResourceLoader.exists(file), file)
+			weight += FileAccess.get_file_as_bytes(file).size()
+	assert_between(weight, 1, WEIGHT, "%d KB" % (weight / 1024))
 
 
 func test_a_timed_step_waits_for_the_clock_and_e_passes_to_the_next_line() -> void:
@@ -110,7 +139,7 @@ func test_a_timed_step_waits_for_the_clock_and_e_passes_to_the_next_line() -> vo
 	get_tree().root.add_child(scene)
 	scene.steps = [
 		{"kind": "caption", "text": "One.", "hold": 3.0, "t": 1.0},
-		{"kind": "ash", "t": 5.0},
+		{"kind": "tint", "color": "ff0000", "t": 5.0},
 		{"kind": "caption", "text": "Two.", "hold": 3.0, "t": 9.0},
 		{"kind": "wait", "seconds": 60.0},
 	]
@@ -121,13 +150,13 @@ func test_a_timed_step_waits_for_the_clock_and_e_passes_to_the_next_line() -> vo
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert_eq(scene.caption.text, "One.")
-	assert_false(scene.ash.emitting, "the scene goes on under a line, each step at its own second")
+	assert_eq(scene.tint.color.r, 0.0, "the scene goes on under a line, each step at its own second")
 	# E on a line still typing shows it whole and passes nothing (PIX-513).
 	scene.advance = true
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert_eq([scene.caption.text, scene.caption.visible_ratio], ["One.", 1.0])
-	assert_false(scene.ash.emitting)
+	assert_eq(scene.tint.color.r, 0.0)
 	scene.clock = 4.2
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -138,7 +167,7 @@ func test_a_timed_step_waits_for_the_clock_and_e_passes_to_the_next_line() -> vo
 		await get_tree().process_frame
 	assert_eq(scene.caption.text, "Two.")
 	assert_almost_eq(scene.clock, 9.0, 0.2, "the clock is the next line's")
-	assert_true(scene.ash.emitting, "what lay between was played, not waited for")
+	assert_eq(scene.tint.color.r, 1.0, "what lay between was played, not waited for")
 	assert_false(scene.finished)
 	scene.finish()
 	await get_tree().process_frame

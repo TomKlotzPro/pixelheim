@@ -4,8 +4,8 @@ extends Screen
 ## A story moment (PIX-31): a scene from assets/data/story.json played as
 ## ordered steps over a letterboxed stage, so writing one is editing data.
 ## Steps that hold the scene (a caption, a fade, the logo, a wait) play in
-## turn; the rest (a tint, falling ash, a shake, an actor crossing, a story
-## theme starting) start and run alongside. E, Space or Enter moves on to the next line; Esc skips to
+## turn; the rest (a tint, a shake, an actor crossing, a story theme starting)
+## start and run alongside. E, Space or Enter moves on to the next line; Esc skips to
 ## the end. With Reduce motion nothing moves or shakes and fades are cuts,
 ## but every line still holds long enough to read.
 ##
@@ -16,9 +16,14 @@ extends Screen
 ## and a step with `t` runs when the scene's clock, counted from its theme,
 ## reaches that second, so each cut lands on the music's phrase however
 ## long a frame took. Everything such a stage moves is read off that clock.
-## Every scene of the story is staged so (PIX-577): no painted board is
-## left, only the world and the dark. A dream keeps a dream's look over
-## the real place ("dream": the corners fallen in, the colours cooled).
+## Every scene of the story is staged so (PIX-577). A dream keeps a dream's
+## look over the real place ("dream": the corners fallen in, the colours
+## cooled).
+##
+## All but the opening, which is the courier's book opened at its great
+## paintings: a "picture" stage shows one (StoryPicture), alive, read off the same
+## clock, in place of the world, and what is told is written in ink on a
+## strip of the book's paper along its foot, in place of the letterbox.
 ##
 ## A step may ask something of the save: `when` it holds, or `unless` it does
 ## (a main quest step's conditions, MainQuest.holds), so one scene tells what
@@ -32,7 +37,7 @@ const TYPE_S := 0.035
 ## The least a line stands whole once it has typed itself out (s).
 const WHOLE_S := 1.2
 ## What a step can be.
-const KINDS := ["stage", "fade", "caption", "card", "tint", "ash", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "sky", "glow", "sound", "dream", "show", "lamps"]
+const KINDS := ["stage", "fade", "caption", "card", "tint", "shake", "actor", "logo", "credits", "wait", "theme", "camera", "clock", "glow", "sound", "dream", "show", "lamps"]
 ## The longest a scene holds its frame for its theme's pack (the web's,
 ## PIX-518), in seconds: past them it plays to the game's own tune.
 const THEME_WAIT_S := 6.0
@@ -47,12 +52,23 @@ const DRY_DAY := 2
 ## What a place's stage stands in the world is in this group, gone with the
 ## stage (and, as the world's own decor, with its map).
 const STAGED := &"staged"
-## The stages a scene can set: the dark, or the world itself (PIX-253 step
-## 9: the square at dawn after the Night of Bells, held still under the
-## letterbox), where an actor stands on a cell (`cell`) and crosses to one
-## (`to_cell`) at the world's own scale. The painted boards (the village,
-## the path, the lair) went with PIX-577.
-const STAGES := ["dark", "world"]
+## The stages a scene can set: the dark, one of the opening's paintings
+## (`picture`, by its name in opening.json; `bare`, with nothing written
+## under it), or the world itself (PIX-253 step 9: the square at dawn after
+## the Night of Bells, held still under the letterbox), where an actor stands
+## on a cell (`cell`) and crosses to one (`to_cell`) at the world's own scale.
+const STAGES := ["dark", "picture", "world"]
+## What lies round a painting on a screen of another shape.
+const NIGHT := Color("050308")
+## The strip: how many of the art's pixels of it show, the least, and how far
+## under its torn edge the words may begin; the widest a line of them is
+## (past it stand the keys), the keys' ink, and how long it takes to come up
+## (half of that to go: it is down before the game's name lands).
+const STRIP_ROWS := 38
+const STRIP_HEAD := 6
+const LINE_ROOM := 900.0
+const KEY_INK := UiStyle.WOOD_DARK
+const STRIP_S := 0.35
 ## How far a heavy step carries one on foot in its idle frames, in pixels.
 const STRIDE := 12.0
 ## A dream's look: what the corners fall into, and how far.
@@ -73,10 +89,18 @@ var shaker: Control
 var stage: Control
 var actors: Node2D
 var tint: ColorRect
-var ash: CPUParticles2D
 var caption: Label
 ## The letterbox's lower bar, which a tall caption raises.
 var lower: ColorRect
+## The painting on stage, the second it began at, and the strip of paper the
+## words are written on: only in a scene told in paintings.
+var picture: StoryPicture
+var strip: TextureRect
+var _picture_at := 0.0
+var _rising: Tween
+## The paintings' pictures, one loaded each frame ahead of the cut to them.
+var _to_load: Array[String] = []
+var _loaded: Array[Texture2D] = []
 var front: Control
 var black: ColorRect
 ## What takes the mouse, over everything else of the scene.
@@ -166,19 +190,12 @@ func _open() -> void:
 	shaker.add_child(actors)
 	tint = _sheet(Color(0, 0, 0, 0))
 	add_child(tint)
-	ash = _ash()
-	add_child(ash)
-	for top: bool in [true, false]:
-		var bar := _sheet(Color("050308"))
-		bar.size = Vector2(VIEW.x, BAR)
-		bar.position.y = 0 if top else VIEW.y - BAR
-		add_child(bar)
-		if not top:
-			lower = bar
-	var skip := UiStyle.hints(["{key:interact}", "next", "Esc", "skip"], true)
-	add_child(skip)
-	# From the right edge: French's « Échap passer » ran to the screen's.
-	skip.position = Vector2(VIEW.x - 85 - skip.get_combined_minimum_size().x, 22)
+	for step: Dictionary in steps:
+		if step.has("picture"):
+			_to_load.append_array(StoryPicture.files(step["picture"]))
+	var painted := not _to_load.is_empty()
+	if not painted:
+		_letterbox()
 	front = Control.new()
 	front.size = VIEW
 	front.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -188,11 +205,18 @@ func _open() -> void:
 	# Over the black (PIX-594): a line is read through the cuts after it,
 	# and a dream's waking line through the fade that ends it; under it,
 	# « ...et d' » was all the dark left of Hilda's hammer.
-	caption = UiStyle.label("", UiStyle.reading(18), UiStyle.CREAM, Vector2(90, VIEW.y - BAR + 26))
-	caption.custom_minimum_size = Vector2(VIEW.x - 180, 0)
-	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if painted:
+		_lay_strip()
+		caption = Book.ink("", UiStyle.reading(24), UiStyle.INK)
+		caption.add_theme_font_override("font", Book.hand())
+		caption.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
+		strip.add_child(caption)
+	else:
+		caption = UiStyle.label("", UiStyle.reading(18), UiStyle.CREAM, Vector2(90, VIEW.y - BAR + 26))
+		caption.custom_minimum_size = Vector2(VIEW.x - 180, 0)
+		caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		add_child(caption)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(caption)
 	# Every control of the scene lets the mouse through, so a click went to
 	# the title's planks under the opening: a second opening, two hero
 	# creations (crash hunt, 2026-11-16). This one takes it, and moves on as
@@ -209,12 +233,66 @@ func _open() -> void:
 	_play.call_deferred()
 
 
+## Black bars top and bottom, and the keys on the upper one.
+func _letterbox() -> void:
+	for top: bool in [true, false]:
+		var bar := _sheet(NIGHT)
+		bar.position = Vector2(0, 0 if top else VIEW.y - BAR)
+		bar.size = Vector2(VIEW.x, BAR)
+		add_child(bar)
+		if not top:
+			lower = bar
+	var skip := UiStyle.hints(["{key:interact}", "next", "Esc", "skip"], true)
+	add_child(skip)
+	# From the right edge: French's « Échap passer » ran to the screen's.
+	skip.position = Vector2(VIEW.x - 85 - skip.get_combined_minimum_size().x, 22)
+
+
+## A colour over the whole screen, a phone's sides too, and a little past it
+## for a shake.
 func _sheet(color: Color) -> ColorRect:
 	var sheet := ColorRect.new()
 	sheet.color = color
-	sheet.size = VIEW
+	sheet.position = -offset - Vector2(16, 16)
+	sheet.size = Touch.view_size(self) + Vector2(32, 32)
+	sheet.set_meta(Layout.DECOR, true)
 	sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return sheet
+
+
+## The strip of the book's paper, its keys at the end of it, down out of
+## sight until there is something to write.
+func _lay_strip() -> void:
+	var wide := StoryPicture.seen_in(Touch.view_size(self)).x
+	var paper := AtlasTexture.new()
+	paper.atlas = load(StoryPicture.DIR + "strip.png")
+	paper.region = Rect2((paper.atlas.get_width() - wide) / 2, 0, wide, paper.atlas.get_height())
+	strip = Book.drawn(paper, Vector2.ZERO)
+	strip.set_meta(Layout.DECOR, true)
+	strip.position = Vector2(floorf((VIEW.x - strip.size.x + 1.0) / 2.0), VIEW.y)
+	add_child(strip)
+	var keys := VBoxContainer.new()
+	keys.add_theme_constant_override("separation", 4)
+	for pair: Array in [["{key:interact}", "next"], ["Esc", "skip"]]:
+		var row := UiStyle.hints(pair)
+		(row.get_child(-1) as Label).add_theme_color_override("font_color", KEY_INK)
+		keys.add_child(row)
+	strip.add_child(keys)
+	keys.position = Vector2(VIEW.x - 30.0 - keys.get_combined_minimum_size().x - strip.position.x, STRIP_HEAD * Book.PX + 9.0)
+
+
+## The strip brought up as far as its words need, or put down (`rows` 0), on
+## the book's own pixels.
+func _raise_strip(rows: int) -> void:
+	var from := strip.position.y
+	var to := VIEW.y - rows * Book.PX
+	if _rising != null:
+		_rising.kill()
+	if still or from == to:
+		strip.position.y = to
+		return
+	_rising = create_tween()
+	_rising.tween_method(func(at: float) -> void: strip.position.y = VIEW.y - roundf((VIEW.y - at) / Book.PX) * Book.PX, from, to, STRIP_S if rows > 0 else STRIP_S / 2.0).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 
 
 func _command(event: InputEvent) -> Callable:
@@ -336,7 +414,13 @@ func _process(delta: float) -> void:
 	_heard = heard
 	if _line_until > 0.0 and clock >= _line_until:
 		_line_until = 0.0
-		caption.text = ""
+		# Ink stays on its page until the page is turned.
+		if picture == null:
+			caption.text = ""
+	if not _to_load.is_empty():
+		_loaded.append(load(_to_load.pop_front()))
+	if picture != null:
+		picture.pose(clock - _picture_at)
 	for track: Dictionary in _tracks.duplicate():
 		if track.has("node") and not is_instance_valid(track["node"]):
 			_tracks.erase(track)
@@ -345,10 +429,14 @@ func _process(delta: float) -> void:
 		(track["run"] as Callable).call(smoothstep(0.0, 1.0, share) if track.get("eased", false) else share)
 		if share >= 1.0:
 			_tracks.erase(track)
-	if _quake.x > 0.0 and _placed:
+	if _quake.x > 0.0 and (_placed or picture != null):
 		_quake.x -= delta
 		var left := maxf(_quake.x, 0.0) / _quake.y
-		world.camera_rig.camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)).round() * _quake.z * left / CameraRig.ZOOM
+		var thrown := Vector2(randf_range(-1, 1), randf_range(-1, 1)).round() * _quake.z * left
+		if picture != null:
+			picture.jolt = thrown / StoryPicture.PX
+		else:
+			world.camera_rig.camera.offset = thrown / CameraRig.ZOOM
 
 
 ## Something a place's stage moves over `seconds` from the step's second,
@@ -371,6 +459,7 @@ func finish() -> void:
 		return
 	finished = true
 	Sound.end_theme()
+	_rest_world(false)
 	_give_back()
 	close()
 	if on_done.is_valid():
@@ -385,8 +474,6 @@ func _run(step: Dictionary) -> void:
 			_glide(step)
 		"clock":
 			_turn(step)
-		"sky":
-			_redden(step)
 		"glow":
 			_glow(step)
 		"sound":
@@ -423,16 +510,14 @@ func _run(step: Dictionary) -> void:
 				tint.color = color
 			else:
 				create_tween().tween_property(tint, "color", color, float(step.get("seconds", 1.0))).from(Color(color, 0.0))
-		"ash":
-			ash.emitting = true
-			ash.visible = true
 		"shake":
 			# The story's ground is heard even where reduced motion keeps the
 			# picture still; the logo's slam shakes in silence (PIX-413).
 			if not _passing:
 				Sound.play("rumble")
-			_shake(float(step.get("strength", 5)), float(step.get("seconds", 1.0)))
-			if _placed and not still:
+			if picture == null:
+				_shake(float(step.get("strength", 5)), float(step.get("seconds", 1.0)))
+			if (_placed or picture != null) and not still:
 				_quake = Vector3(float(step.get("seconds", 1.0)), float(step.get("seconds", 1.0)), float(step.get("strength", 5)))
 		"actor":
 			_actor(step)
@@ -516,20 +601,30 @@ func _line(text: String, hold: float) -> void:
 		_typing.tween_property(caption, "visible_ratio", 1.0, text.length() * TYPE_S)
 
 
-## A new backdrop: what was on stage goes, with its actors, tint and ash.
+## A new backdrop: what was on stage goes, with its actors and tint.
 func _stage(step: Dictionary) -> void:
 	var name := String(step["stage"])
 	for node: Node in stage.get_children() + actors.get_children() + get_tree().get_nodes_in_group(STAGED):
 		node.queue_free()
 	_tracks.clear()
 	_placed = false
+	picture = null
+	_quake = Vector3.ZERO
 	cast.clear()
 	tint.color = Color(0, 0, 0, 0)
-	ash.emitting = false
-	ash.visible = false
 	if _line_until <= 0.0:
 		caption.text = ""
+	_rest_world(name != "world")
+	if strip != null and (name != "picture" or step.get("bare", false)):
+		_raise_strip(0)
 	match name:
+		"picture":
+			stage.add_child(_sheet(NIGHT))
+			picture = StoryPicture.new()
+			picture.number = step["picture"]
+			picture.still = still
+			_picture_at = _due
+			stage.add_child(picture)
 		"world":
 			# Nothing drawn: the world shows through, held where it stands,
 			# or set at a place of its own (`map`).
@@ -537,6 +632,16 @@ func _stage(step: Dictionary) -> void:
 				_place(step)
 		_:
 			stage.add_child(_sheet(Color("07060c")))
+
+
+## The world is not drawn while a painting or the dark covers it whole, nor
+## what the light lays over it: a shaken screen would show its grass at the
+## edges.
+func _rest_world(resting: bool) -> void:
+	var behind := get_tree().current_scene as World if is_inside_tree() else null
+	if behind != null and behind.lights != null and behind.visible == resting:
+		behind.visible = not resting
+		behind.lights.rest(resting)
 
 
 ## The world set at a place for the scene (PIX-575): the `map` drawn with no
@@ -642,7 +747,6 @@ func _give_back() -> void:
 	if _took.has("lamps"):
 		world.view.light_lamps(world.view.lamps.size())
 	var camera := world.camera_rig.camera
-	world.lights.story = 0.0
 	camera.offset = Vector2.ZERO
 	camera.zoom = _took["zoom"]
 	var modes: Dictionary = _took["modes"]
@@ -740,17 +844,6 @@ func _turn(step: Dictionary) -> void:
 			world.folk.keep_hours(), world.lights)
 
 
-## The sky goes `color` over the place (LightRig.story), over `seconds`; at
-## once with Reduce motion, a fade being a cut there.
-func _redden(step: Dictionary) -> void:
-	if not _placed:
-		return
-	world.lights.story_light = Color(String(step.get("color", Lights.ASH_NIGHT.to_html())))
-	var from := world.lights.story
-	var to := float(step.get("share", 1.0))
-	_track(float(step.get("seconds", 1.0)), func(share: float) -> void: world.lights.story = lerpf(from, to, share), world.lights, false, still)
-
-
 ## A great light in the place at `cell`, reaching `radius` pixels (the
 ## summit's glow behind the ridge): `energy` at full dark, breathing unless
 ## `steady`. Named, a later step turns it up or down (`energy`, over
@@ -807,20 +900,14 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 		pixel = 1.0
 	sprite.scale = Vector2.ONE * pixel
 	sprite.position = Vector2(0, PunyArt.lift(spec) * size)
-	if step.get("silhouette", false):
-		# Its shadow on the roofs, with `alpha`.
-		sprite.modulate = Color(0.04, 0.02, 0.06, float(step.get("alpha", 1.0)))
-		# Over the roofs: it flies.
-		body.z_index = 50
-	else:
-		sprite.material = Npc.rim_material()
-		body.add_child(preload("res://scripts/enemy.gd").ground_shadow(sprite, pixel, sprite.position.y))
-		if anew != null:
-			EnemyDrawing.shine_on(sprite, anew.shining)
-		# Its feet on that shadow, which its front frame measures: Shade's
-		# dragon is drawn higher in its frame from the side.
-		if not step.get("fly", false):
-			sprite.position.y += (_feet(sprite.sprite_frames, "down") - _feet(sprite.sprite_frames, String(step.get("dir", "down")))) * pixel
+	sprite.material = Npc.rim_material()
+	body.add_child(preload("res://scripts/enemy.gd").ground_shadow(sprite, pixel, sprite.position.y))
+	if anew != null:
+		EnemyDrawing.shine_on(sprite, anew.shining)
+	# Its feet on that shadow, which its front frame measures: Shade's
+	# dragon is drawn higher in its frame from the side.
+	if not step.get("fly", false):
+		sprite.position.y += (_feet(sprite.sprite_frames, "down") - _feet(sprite.sprite_frames, String(step.get("dir", "down")))) * pixel
 	if step.has("tint"):
 		sprite.self_modulate = Color(String(step["tint"]))
 	# Over the roofs (`fly`): Fafnyr going home.
@@ -845,11 +932,10 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 	var lengths: Array[float] = [0.0]
 	for i in range(1, points.size()):
 		lengths.append(lengths[-1] + points[i - 1].distance_to(points[i]))
-	var back := float(step.get("back", 0.0)) * World.TILE
 	var anim := String(step.get("anim", "walk"))
 	var ground := sprite.position.y
 	_track(float(step.get("seconds", 6.0)), func(share: float) -> void:
-		var along := minf(lengths[-1] * (0.0 if apart else share) - back, lengths[-1])
+		var along := lengths[-1] * (0.0 if apart else share)
 		var leg := 1
 		while leg < points.size() - 1 and along > lengths[leg]:
 			leg += 1
@@ -999,6 +1085,9 @@ func _cast_member(monster_id: String) -> Control:
 ## The caption's words set in the lower bar, not yet typed (shown whole
 ## with Reduce motion).
 func _set_caption(text: String) -> void:
+	if strip != null:
+		_write(text)
+		return
 	caption.text = text
 	# A long line (the large type above all, PIX-160) wraps and rises from
 	# the bottom edge.
@@ -1009,6 +1098,16 @@ func _set_caption(text: String) -> void:
 	lower.size.y = maxf(BAR, caption.get_minimum_size().y + 2 * 14)
 	lower.position.y = VIEW.y - lower.size.y
 	caption.visible_ratio = 1.0 if still else 0.0
+
+
+## A line on the strip of paper, broken evenly, the strip brought up for it.
+func _write(text: String) -> void:
+	caption.text = "\n".join(ChapterScreen.in_rows(text, [1, 2, 3], LINE_ROOM, UiStyle.reading(24)))
+	caption.visible_ratio = 1.0 if still else 0.0
+	caption.reset_size()
+	var rows := maxi(STRIP_ROWS, ceili(caption.size.y / Book.PX) + 2 * STRIP_HEAD)
+	caption.position = Vector2(roundf((strip.size.x - caption.size.x) / 2.0), roundf(((rows + STRIP_HEAD / 2.0) * Book.PX - caption.size.y) / 2.0))
+	_raise_strip(rows)
 
 
 ## One of Shade's sprites on stage: still at `at` (its last frame with
@@ -1048,8 +1147,6 @@ func _actor(step: Dictionary) -> void:
 	sprite.set_meta("art_scale", float(step.get("scale", 1.0 if on_cell else 3.0)))
 	sprite.scale = Vector2.ONE * float(sprite.get_meta("art_scale")) * (world_zoom() if on_cell else 1.0)
 	_animate(sprite, step)
-	if step.get("silhouette", false):
-		sprite.modulate = Color(0.04, 0.02, 0.06)
 	if step.has("tint"):
 		sprite.self_modulate = Color(step["tint"])
 	if on_cell:
@@ -1128,30 +1225,6 @@ func _shake(strength: float, seconds: float) -> void:
 		var fade := 1.0 - float(i) / steps_count
 		shake.tween_property(shaker, "position", Vector2(randf_range(-1, 1), randf_range(-1, 1)) * strength * fade, 0.05)
 	shake.tween_property(shaker, "position", Vector2.ZERO, 0.05)
-
-
-## Ash falling over everything once the mountain wakes.
-func _ash() -> CPUParticles2D:
-	var flakes := CPUParticles2D.new()
-	flakes.position = Vector2(VIEW.x / 2, -10)
-	flakes.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	flakes.emission_rect_extents = Vector2(VIEW.x / 2, 4)
-	flakes.amount = 70
-	flakes.lifetime = 7.0
-	flakes.preprocess = 7.0
-	flakes.direction = Vector2(-0.3, 1)
-	flakes.spread = 20.0
-	flakes.gravity = Vector2(-6, 18)
-	flakes.initial_velocity_min = 20.0
-	flakes.initial_velocity_max = 50.0
-	flakes.scale_amount_min = 2.0
-	flakes.scale_amount_max = 4.0
-	flakes.color = Color(0.72, 0.68, 0.7, 0.75)
-	flakes.emitting = false
-	flakes.visible = false
-	if GameState.settings.reduce_motion:
-		flakes.speed_scale = 0.0
-	return flakes
 
 
 ## PIXELHEIM slammed onto the dark with a flash: the game's logo, so in

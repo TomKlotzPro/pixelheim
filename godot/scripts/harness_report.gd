@@ -293,7 +293,7 @@ func field_burning() -> String:
 
 func field_card() -> String:
 	var card: Variant = world.hud.place_card
-	return (card as PanelContainer).get_child(0).get_child(0).text if is_instance_valid(card) else ""
+	return ((card as PanelContainer).find_children("*", "Label", true, false)[0] as Label).text if is_instance_valid(card) else ""
 
 
 func field_cards() -> String:

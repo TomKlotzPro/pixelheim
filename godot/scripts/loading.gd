@@ -4,15 +4,16 @@ extends Control
 ## The loading touch (PIX-616): the Tin Lantern swinging at the foot of the
 ## screen while a map is drawn ahead and takes longer than a door's fade
 ## (the Reach's first visit: `touch`), and the courier's table a world
-## started over is built under, the lantern hung over it (a hero begun, a
-## slot played, a language chosen: `cover`): the page they were chosen on is
-## gone, and the table it lay on stays till the world is there. The frames go
-## on meanwhile (a still picture before, a third of a second at the gate and
-## over half a second on Begin), so something has to say the game does too.
-## Nothing shows for a wait shorter than `AFTER_S`: a door's own fade covers
-## it. The lantern is the pack's icon (LampArt.icon, drawn in code), its glow
-## the lamps'. It runs on while the tree is paused, and holds still with
-## Reduce motion.
+## started over is built under (a hero begun, a slot played, a language
+## chosen: `cover`): the page they were chosen on is gone, and the table it
+## lay on stays till the world is there, dark but for a storm lantern swaying
+## over the painting of the chapter the hero is in (ChapterScreen's plate),
+## its name under it. The frames go on meanwhile (a still picture before, a third of a
+## second at the gate and over half a second on Begin), so something has to
+## say the game does too. By a door nothing shows for a wait shorter than
+## `AFTER_S`: its own fade covers it. The Tin Lantern is the pack's icon
+## (LampArt.icon, drawn in code), its glow the lamps'. Both run on while the
+## tree is paused, and hold still with Reduce motion.
 
 ## How long a wait goes unmarked, and how long the lantern takes to show.
 const AFTER_S := 0.3
@@ -20,13 +21,20 @@ const RISE_S := 0.15
 ## The swing: how far each way (radians) and how long there and back.
 const SWING := 0.28
 const SWING_S := 1.5
-## The icon's pixels on the canvas, and how far in from the corner it hangs;
-## over the table, in the middle of it, larger, and its light on the wood
-## that much wider.
+## The icon's pixels on the canvas, and how far in from the corner it hangs.
 const SCALE := 3.0
 const INSET := Vector2(64, 96)
-const TABLE_SCALE := 4.0
-const TABLE_LIGHT := 5.0
+## Over the table: how far above the screen the storm lantern's cord is tied
+## and how long it is, its sway and how long there and back; the middle of
+## its flame under its ring, in its own pixels; how high the painting lies,
+## and its name under it.
+const TIED := 190.0
+const CORD := 214.0
+const SWAY := 0.13
+const SWAY_S := 2.6
+const FLAME := 40.0
+const PLATE_Y := 158.0
+const NAME_Y := 586.0
 ## How long the table takes to lift off the world built under it (the
 ## world's own fade-in, World._fade_in).
 const LIFT_S := 0.35
@@ -37,6 +45,7 @@ const COVER := "loading"
 var seconds := 0.0
 var _hanging: Node2D
 var _table: ColorRect
+var _light := ShaderMaterial.new()
 
 
 ## The lantern alone, over the world and under the HUD's widgets (where a
@@ -55,7 +64,7 @@ static func touch(world: World) -> Loading:
 ## stays one frame.
 static func cover(tree: SceneTree, rise: float) -> Loading:
 	var flags := HarnessFlags.given()
-	if flags.has("--screenshot") and not flags.has("play"):
+	if flags.has("--screenshot") and not flags.has("play") and not flags.has("loading"):
 		return null
 	# One at a time: a second, never found, would never lift.
 	if over(tree) != null:
@@ -91,32 +100,81 @@ static func over(tree: SceneTree) -> Loading:
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	var tabled := _table != null
-	var px := TABLE_SCALE if tabled else SCALE
 	_hanging = Node2D.new()
-	_hanging.position = (size / 2.0 - Vector2(0, 8) * px).round() if tabled else size - INSET
+	if _table != null:
+		_light_table()
+		return
+	_hanging.position = size - INSET
 	_hanging.modulate.a = 0.0
 	add_child(_hanging)
+	_hang(LampArt.icon(), Lights.glow_texture(40, Lights.LAMP, 0.4, 5), Vector2(0, 10) * SCALE)
+
+
+## `lantern` hung by its ring from `_hanging`, its glow about `flame`.
+func _hang(lantern: Texture2D, light: Texture2D, flame: Vector2) -> void:
 	var glow := Sprite2D.new()
-	glow.texture = Lights.glow_texture(40, Lights.LAMP, 0.4, 5)
+	glow.texture = light
 	glow.material = Lights.additive()
-	glow.position = Vector2(0, 10) * px
-	if tabled:
-		glow.scale *= TABLE_LIGHT
+	glow.position = flame
 	_hanging.add_child(glow)
-	var lantern := Sprite2D.new()
-	lantern.texture = LampArt.icon()
-	lantern.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	lantern.scale = Vector2(px, px)
-	# Hung by its ring: the icon's top row.
-	lantern.position = Vector2(0, 8) * px
-	_hanging.add_child(lantern)
+	var icon := Sprite2D.new()
+	icon.texture = lantern
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.scale = Vector2(SCALE, SCALE)
+	# Hung by its ring: the picture's top row.
+	icon.position = Vector2(0, lantern.get_height() / 2.0) * SCALE
+	_hanging.add_child(icon)
+
+
+## The storm lantern over the table: its light on the wood and, for a hero
+## who is somewhere in the story, on the painting of their chapter and its
+## name.
+func _light_table() -> void:
+	_light.shader = preload("res://shaders/lamplight.gdshader")
+	_table.material = _light
+	if GameState.title_seen:
+		var number := MainQuest.chapter_at(GameState.progression, GameState.settlement)
+		var top := roundf((size.y - TitleScreen.VIEW.y) / 2.0)
+		var plate := Book.drawn(ChapterScreen.plate_of(mini(number, MainQuest.chapters().size())), Vector2.ZERO)
+		plate.position = Vector2(roundf((size.x - plate.size.x) / 2.0), top + PLATE_Y)
+		var words := UiStyle.titled(UiStyle.label(SlotCard.chapter(number), UiStyle.TITLE, UiStyle.CREAM), true)
+		words.position.y = top + NAME_Y
+		words.size.x = size.x
+		words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		plate.material = _light
+		_table.add_child(plate)
+		_table.add_child(words)
+	_table.add_child(_hanging)
+	_hanging.draw.connect(_draw_cord)
+	_hang(Book.texture("lantern"), Lights.glow_texture(110, Lights.LAMP, 0.34, 7), Vector2(0, FLAME) * SCALE)
+	_sway(0.0)
+
+
+## The storm lantern `lean` from straight down, in whole pixels, its light
+## with it.
+func _sway(lean: float) -> void:
+	_hanging.position = (Vector2(size.x / 2.0, -TIED) + Vector2(0, CORD).rotated(lean)).snapped(Vector2.ONE * SCALE)
+	_hanging.queue_redraw()
+	_light.set_shader_parameter("lamp", _hanging.position + Vector2(0, FLAME) * SCALE)
+
+
+## Its cord, from over the screen down to the ring, a pixel at a time.
+func _draw_cord() -> void:
+	var tied := Vector2(size.x / 2.0, -TIED) - _hanging.position
+	for step in ceili(-tied.y / SCALE):
+		var at := (tied * (step * SCALE / -tied.y)).snapped(Vector2.ONE * SCALE)
+		_hanging.draw_rect(Rect2(at - Vector2(SCALE, 0), Vector2(SCALE * 2.0, SCALE)), UiStyle.WOOD if step % 3 else UiStyle.WOOD_DARK)
 
 
 func _process(delta: float) -> void:
 	seconds += delta
+	var still := GameState.settings.reduce_motion
+	if _table != null:
+		if not still:
+			_sway(sin(seconds * TAU / SWAY_S) * SWAY)
+		return
 	_hanging.modulate.a = shown(seconds)
-	if not GameState.settings.reduce_motion:
+	if not still:
 		_hanging.rotation = sin(seconds * TAU / SWING_S) * SWING
 
 

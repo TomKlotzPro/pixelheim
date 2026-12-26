@@ -246,10 +246,7 @@ static func card(state: Dictionary) -> Dictionary:
 
 ## The chapter a state is in (the card's).
 static func chapter_of(state: Dictionary) -> int:
-	if int(state.get("prologue", 0)) > 0:
-		return 0
-	var next := MainQuest.next_step(ProgressionState.from_dict(state), SettlementState.from_dict(state))
-	return int(next["chapter_number"]) if not next.is_empty() else MainQuest.chapters().size() + 1
+	return MainQuest.chapter_at(ProgressionState.from_dict(state), SettlementState.from_dict(state))
 
 
 ## The state a file holds, normalized; {} for anything but a v5 file with a
