@@ -569,6 +569,12 @@ func test_a_hand_put_out_is_not_cut_short() -> void:
 	hero.sprite.stop()
 	hero.moves._stride(Vector2.ZERO, hero.global_position, 1.0 / 60.0)
 	assert_true(hero.sprite.animation.begins_with("idle"), "done, they stand")
+	GameState.settings.reduce_motion = true
+	hero.drawing.reach()
+	assert_false(hero.drawing.reaching(), "no bend with Reduce motion")
+	GameState.settings.reduce_motion = false
+	hero.drawing.reach()
+	assert_true(hero.drawing.reaching())
 
 
 ## Before PIX-439 a swing begun in a roll locked the hero for good: the
