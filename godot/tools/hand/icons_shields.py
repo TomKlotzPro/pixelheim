@@ -16,26 +16,21 @@ def lit(xx, yy, cx, cy, *steps):
     return np.digitize((xx - cx) + (yy - cy), steps)
 
 
-def scales(c, mask, rows, w, h, step, ramp='ember'):
-    """Rows of scales, the upper over the lower: (the first one's middle, how many, the row's top) each."""
-    yy, xx = np.mgrid[0:c.h, 0:c.w]
+def scales(c, mask, stamp, rows, step):
+    """Rows of one scale, the upper over the lower: (the first one's left, how many, the row's top) each."""
+    letters = key(ember='012345')
     for x0, n, top in rows[::-1]:
         for i in range(n):
-            cx = x0 + i * step
-            shape = lambda a, b: (np.abs(xx - cx) / a) ** 2.4 + (np.clip(yy - top, 0, None) / b) ** 1.8 <= 1
-            under = shape(w / 2 + .9, h + 1) & (yy >= top) & mask
-            one = shape(w / 2, h) & (yy >= top) & mask
-            c.fill(under, ramp, 1)
-            c.fill(one, ramp, 4)
-            c.fill(one & (xx - cx + (yy - top) * .4 > w * .3), ramp, 3)
-            c.fill(one & (xx - cx - (yy - top - h) * .5 < 0) & (yy > top + h * .3), ramp, 5)
-            c.fill(one & (yy < top + h * .25), ramp, 2)
+            one = Cel(c.w, c.h)
+            one.map(x0 + i * step, top, stamp, letters)
+            one.c[~mask] = -1
+            c.put(one, 0, 0)
 
 
 def small_cinderscale(c):
-    m = np.ones((c.h, c.w), bool)
-    m[:1], m[-1:], m[:, :1], m[:, -1:] = 0, 0, 0, 0
-    scales(c, m, [(3, 3, 1), (1, 4, 4), (3, 3, 7), (5, 2, 9), (7, 1, 11)], 3, 3, 4)
+    m = np.zeros((16, 16), bool)
+    m[1:15, 1:14] = 1
+    scales(c, m, ['12221', '14431', '15431', '.153.', '..1..'], [(1, 3, 0), (-1, 4, 3), (1, 3, 6), (3, 2, 9), (5, 1, 11)], 4)
 
 
 def small_reed(c):
@@ -340,4 +335,298 @@ dcccccbb332222
 ..33222222..
 ....2221....''', oldgold='012345', slate='.k'),
 }
-LARGE = {}
+
+# --- large -------------------------------------------------------------------------------------------------------------
+YY, XX = np.mgrid[0:28, 0:28]
+
+
+def plate(cx, y0, halves):
+    """A shield's face: half its width at each row, from y0 down."""
+    h = np.zeros(28)
+    h[y0:y0 + len(halves)] = halves
+    return np.abs(XX - cx) < h[:, None]
+
+
+def inside(m, n=1):
+    for _ in range(n):
+        m = m & ~grow(~m)
+    return m
+
+
+def rimmed(c, m, ramp, light=4, dark=2, wide=2, thick=2, edge=1):
+    """A plate turned a hair to the light: its thickness on the right, a rim round it. Gives what is left for its face."""
+    for i in range(thick, 0, -1):
+        c.fill(move(m, i, 0), ramp, edge - (i == thick))
+    face = inside(m, wide)
+    c.fill(m, ramp, np.where(move(m, wide, wide), dark, light))
+    c.fill(m & ~move(m, 1, 1), ramp, light + 1)
+    return face
+
+
+def rivet(c, x, y, ramp, light=5, dark=1):
+    c.dot(x, y, C(ramp, light)); c.dot(x + 1, y, C(ramp, light - 1)); c.dot(x, y + 1, C(ramp, light - 1)); c.dot(x + 1, y + 1, C(ramp, dark))
+
+
+HEATER = [11] * 12 + [10] * 3 + [9] * 2 + [8] * 2 + [7, 6, 5, 4, 3, 2, 1]
+
+
+def tower_shield(c):
+    """Plates laid like stones, and something green has already moved in."""
+    m = plate(12.5, 1, [6, 8, 9] + [10] * 20 + [9, 8, 6])
+    face = rimmed(c, m, 'stone')
+    c.fill(face, 'stone', 3)
+    for j, y in enumerate((3, 8, 13, 18, 23)):
+        row = face & (YY >= y) & (YY < y + 5)
+        c.fill(row & (YY == y), 'stone', 4)
+        for x in (((9, 17), (5, 13, 21))[j % 2]):
+            c.fill(row & (XX == x), 'stone', 1); c.fill(row & (XX == x + 1) & (YY < y + 4), 'stone', 4)
+            c.fill(row & (XX == x - 1) & (YY > y), 'stone', 2)
+        c.fill(row & (YY == y + 4), 'stone', 1)
+    c.fill(face & (XX > 18) & (c.c == C('stone', 3)), 'stone', 2)
+    c.fill(face & ~move(face, 0, 1), 'stone', 1)
+    c.fill(ellipse(28, 28, 12.5, 12.5, 5.4, 5.4), 'stone', 1)
+    c.fill(ellipse(28, 28, 12.5, 12.5, 4.6, 4.6), 'stone', 4 - lit(XX, YY, 12.5, 12.5, 0, 3))
+    c.map(10, 10, ['.55.', '555.', '55..'], key(stone='.....5'))
+    c.map(16, 20, ['...g.g', '.g.Gg.', '..GgG.', '.GmGmg'], key(moss='..mGg'))
+
+
+def steel_shield(c):
+    """The sword it shares a wall with is in its spine."""
+    m = plate(12.5, 1, HEATER)
+    face = rimmed(c, m, 'iron', 4, 2)
+    c.fill(face, 'iron', np.where(XX < 12.5, 4, 3))
+    c.fill(face & ~move(face, 0, 1), 'iron', 2)
+    c.fill(face & ~move(face, 1, 0) & (XX < 12), 'iron', 3)
+    c.fill(face & (XX >= 21 - np.clip(YY - 12, 0, 9)), 'iron', 2)
+    c.fill(face & (np.abs(XX - 12.5) < np.where(YY < 21, 2, 1)) & (YY > 8), 'iron', np.array([5, 5, 2, 2])[np.clip(XX - 11, 0, 3)])
+    c.fill(face & (XX == 14) & (YY > 8) & (YY < 22), 'iron', 1)
+    c.map(6, 3, """
+.....GGgg.....
+.....Gggn.....
+......nN......
+......Nb......
+GGGGGGGGgggggg
+Ggggggggnnnnnn
+Gn..........nN""".split(), key(gilt='.NngG', cocoa='b'))
+    for x, y in ((3, 5), (3, 11), (5, 17), (21, 5), (21, 11), (19, 17)):
+        c.dot(x, y, C('iron', 5 if x < 12 else 4)); c.dot(x, y + 1, C('iron', 1))
+    for x, y in ((18, 15), (17, 16), (16, 17)):
+        c.dot(x, y, C('iron', 4)); c.dot(x, y + 1, C('iron', 1))
+    for x, y in ((6, 13), (7, 12), (8, 11)):
+        c.dot(x, y, C('iron', 2))
+
+
+def weave(c, m, cell, ramp, cx, cy, x0=0, y0=0):
+    """Reeds over and under one another, `cell` px to a reed."""
+    a, b = (XX + x0) // cell, (YY + y0) // cell
+    across = (a + b) % 2 == 0
+    along = np.where(across, (YY + y0) % cell, (XX + x0) % cell)
+    ends = np.where(across, (XX + x0) % cell, (YY + y0) % cell)
+    t = np.array([4, 4, 3, 1] if cell == 4 else [4, 3, 1])[along] - ((ends == cell - 1) & (along < cell - 1))
+    c.fill(m, ramp, t + (lit(XX, YY, cx, cy, -7) == 0) - (lit(XX, YY, cx, cy, 9) == 1))
+
+
+def reed_buckler(c):
+    """Marsh reeds on a bound hoop, the last of them not cut yet."""
+    cx = cy = 13
+    m = ellipse(28, 28, cx, cy, 12.4, 12.4)
+    for x0, y0, x1, y1, t in ((20, 20, 26, 24, 4), (19, 22, 24, 26, 3), (18, 23, 20, 26, 2)):
+        c.line(x0, y0, x1, y1, C('khaki', t))
+    c.fill(m, 'umber', 3 - lit(XX, YY, cx, cy, -5, 6))
+    inner = ellipse(28, 28, cx, cy, 9.6, 9.6)
+    c.fill(m & ~inside(m, 1) & (lit(XX, YY, cx, cy, -8) == 0), 'umber', 4)
+    c.fill(ellipse(28, 28, cx, cy, 10.4, 10.4), 'umber', 0)
+    weave(c, inner, 4, 'khaki', cx, cy, 1, 1)
+    for i in range(16):
+        a = np.radians(i * 22.5 + 8)
+        x, y = cx + 11.4 * np.cos(a), cy + 11.4 * np.sin(a)
+        c.line(x - np.cos(a), y - np.sin(a), x + .6 * np.cos(a), y + .6 * np.sin(a), C('khaki', 4 if np.cos(a) + np.sin(a) < .3 else 2))
+
+
+SCALE = """
+1222221
+1344431
+1544431
+1544331
+.15431.
+..151..
+...1...""".split()
+
+
+def cinderscale_shield(c):
+    """One scale has gone; under it the oak, and the warmth."""
+    m = plate(13, 1, [12.5] * 13 + [11.5] * 3 + [10] * 3 + [8] * 2 + [6] * 2 + [4, 3, 2])
+    scales(c, m, SCALE, [(1, 4, 0), (-2, 5, 5), (1, 4, 10), (4, 3, 15), (7, 2, 19), (10, 1, 21)], 6)
+
+
+KEEP = """
+ww..ww..wW
+wwwwwwwwwW
+wwwwwwwwwW
+.wwwwwwwW.
+.wwwkkwwW.
+.wwwkkwwW.
+.wwwkkwwW.
+.wwwwwwwW.
+.wwwwwwwW.
+.wwkkkkwW.
+.wwkkkkwW.
+wwwkkkkwwW
+wwwkkkkwwW""".split()
+
+
+def oskars_shield(c):
+    """Kept fifty years, dented and polished every Sunday of them."""
+    m = plate(12.5, 1, [9, 10] + [11] * 11 + [10] * 3 + [9] * 2 + [8] * 2 + [7, 6, 5, 4, 3, 1])
+    m[9:12, 2] = 0
+    face = rimmed(c, m, 'copper', 3, 2)
+    c.fill(face, 'wine', np.where(XX + YY < 30, 3, 2))
+    c.fill(face & ~move(face, 1, 1), 'wine', 1)
+    c.fill(face & (XX + YY < 30) & (XX + YY > 26) & (YY > 3) & (XX > 4), 'wine', 3)
+    c.map(8, 6, KEEP, key(plaster='..Ww', wine='.k'))
+    c.map(2, 8, ['.4', '.1', '.1', '34'], key(copper='.1234'))
+    for x, y in ((6, 2), (18, 2), (3, 15), (21, 15), (12, 24)):
+        c.dot(x, y, C('copper', 5)); c.dot(x + 1, y, C('copper', 1))
+    for x, y in ((18, 16), (17, 17), (6, 19)):
+        c.dot(x, y, C('wine', 1))
+
+
+def warden_kite(c):
+    """The tower has been rained on for longer than anyone has served under it."""
+    m = plate(12.5, 1, [5, 7, 8] + [9] * 9 + [8] * 3 + [7] * 2 + [6] * 2 + [5] * 2 + [4, 3, 3, 2, 1])
+    face = rimmed(c, m, 'slate', 4, 2)
+    c.fill(face, 'slate', np.where(XX + YY * .4 < 17, 3, 2))
+    c.fill(face & ~move(face, 1, 1), 'slate', 2)
+    t = Cel(28, 28)
+    t.map(8, 6, [r.replace('k', '.') for r in KEEP], key(slate='....w', mist='.W'))
+    worn = (XX * 5 + YY * 3) % 17 < 2
+    c.fill(t.a & face & ~worn, 'slate', np.where(XX + YY * .4 < 17, 4, 3))
+    for x, y in ((6, 2), (3, 8), (21, 8), (5, 17), (19, 17)):
+        rivet(c, x, y, 'slate', 5, 1)
+    c.line(10, 21, 13, 23, C('slate', 1)); c.line(15, 19, 16, 20, C('slate', 1))
+
+
+def fountain_guard(c):
+    """Water, the way a herald draws it, held by the two hinges of the gate that burnt."""
+    m = ellipse(28, 28, 13, 13.5, 12.4, 12.9)
+    c.fill(move(m, 1, 0), 'iron', 0)
+    c.fill(m, 'iron', 3 - lit(XX, YY, 13, 13.5, -6, 8))
+    c.fill(m & ~move(m, 1, 1), 'iron', 4)
+    c.fill(m & ~move(m, -1, -1), 'iron', 1)
+    face = ellipse(28, 28, 13, 13.5, 9.4, 9.9)
+    c.fill(ellipse(28, 28, 13, 13.5, 10.4, 10.9), 'iron', 0)
+    c.fill(face, 'water', 3 - lit(XX, YY, 13, 13.5, 5))
+    wave = np.array([0, 0, 1, 2, 2, 2, 1, 0])[(XX + 1) % 8]
+    for y in (6, 12, 18):
+        c.fill(face & (YY >= y + wave) & (YY < y + wave + 2), 'ice', 4)
+        c.fill(face & (YY == y + wave + 2), 'water', 4)
+    strap = """
+ddddd....
+4333333..
+433r334d.
+2222234d.
+11111dd..""".split()
+    letters = key(iron='d1234r')
+    c.map(2, 11, strap, letters); c.map(17, 11, strap, letters, True)
+
+
+def saltwood_buckler(c):
+    """What the tide brought: five planks of five boats, and a season's glass."""
+    disc = ellipse(28, 28, 13, 13.5, 12.4, 12.6)
+    top, foot = (5, 2, 1, 3, 4), (22, 26, 25, 26, 21)
+    for i in range(5):
+        x0 = 1 + i * 5
+        plank = disc & (XX >= x0) & (XX < x0 + 5) & (YY >= top[i]) & (YY <= foot[i])
+        c.fill(plank, 'drift', 4 - (i > 2)); c.fill(plank & (XX == x0), 'drift', 5 - (i > 2)); c.fill(plank & (XX == x0 + 4), 'drift', 1)
+        c.fill(plank & (XX == x0 + 2) & ((YY + i * 5) % 11 < 6), 'drift', 3 - (i > 2))
+        c.fill(plank & (YY == foot[i]), 'drift', 2)
+    ring = ellipse(28, 28, 13, 13.5, 8.6, 8.6)
+    c.fill(ring, 'drift', 1)
+    for i in range(10):
+        a = np.radians(i * 36)
+        x, y = int(round(12 + 6.6 * np.cos(a))), int(round(12.5 + 6.6 * np.sin(a)))
+        ramp, t = (('water', 4), ('mist', 3), ('gel', 4), ('water', 3), ('ice', 2))[i % 5]
+        c.rect(x, y, x + 2, y + 2, C(ramp, t - 1)); c.rect(x, y, x + 1, y + 1, C(ramp, t)); c.dot(x, y, C(ramp, 5))
+    c.fill(ellipse(28, 28, 13, 13.5, 4.4, 4.4), 'water', 4 - lit(XX, YY, 13, 13.5, -2, 3))
+    c.map(11, 11, ['55', '5.'], key(water='.....5'))
+
+
+def blackiron_bulwark(c):
+    """A door, then. Two goblins tried it with their teeth; it has kept them."""
+    m = plate(12.5, 1, [5, 7, 8, 9] + [10] * 22)
+    face = rimmed(c, m, 'blackiron', 3, 1, edge=0)
+    c.fill(face, 'blackiron', 2)
+    for x in (8, 12, 17):
+        c.fill(face & (XX == x), 'blackiron', 0); c.fill(face & (XX == x + 1), 'blackiron', 3)
+    c.fill(face & ~move(face, 1, 1), 'blackiron', 0)
+    for y in (6, 20):
+        c.rect(3, y, 21, y + 2, C('blackiron', 3)); c.rect(3, y, 21, y, C('blackiron', 4)); c.rect(3, y + 2, 21, y + 2, C('blackiron', 0))
+        for x in (5, 10, 15, 20):
+            c.dot(x, y + 1, C('iron', 4)); c.dot(x + 1, y + 1, C('blackiron', 1))
+    c.map(8, 10, """
+...4333...
+...3221...
+..543332..
+.54.11.31.
+54......31
+43......21
+43......21
+.43....21.
+..433221..
+...2211...""".split(), key(iron='.12345'))
+    c.map(4, 23, ['wW..w', '.w.ww'], key(ivory='..Ww'))
+
+
+def unscratched_shield(c):
+    """The price is still on it."""
+    m = plate(10.5, 2, [10] * 12 + [9] * 3 + [8] * 3 + [7] * 2 + [6, 5, 4, 2])
+    m[2, 5:9] = m[2, 13:17] = 0
+    m[1, 1:4] = m[1, 18:21] = m[1, 10:12] = 1
+    face = rimmed(c, m, 'gilt', 3, 1, thick=1)
+    c.fill(face, 'gilt', np.where(XX < 10.5, 3, 2))
+    c.fill(face & ~move(face, 1, 1), 'gilt', 1)
+    shine = (XX + YY > 12) & (XX + YY < 17) | (XX + YY > 18) & (XX + YY < 21)
+    c.fill(face & shine & (XX < 10.5) & (YY > 5), 'gilt', 4)
+    c.fill(face & (XX == 10) & (YY > 4), 'gilt', 4); c.fill(face & (XX == 11) & (YY > 4), 'gilt', 1)
+    lay(c, lambda n: n.map(18, 13, """
+...ww...
+..wrrw..
+.wwrrww.
+wwwwwwwW
+wwwwwwwW
+wmmmmmwW
+wwwwwwwW
+wmmmwwwW
+wwwwwwwW
+wwwwwRRW
+wwwwwRRW
+WWWWWWWW""".split(), key(ivory='..Ww', rust='..m', red='.rR')), line=('gilt', 0))
+    for x, y in ((21, 5), (22, 6), (22, 7), (23, 8), (23, 9), (23, 10), (22, 11), (22, 12), (22, 13)):
+        c.dot(x, y, C('red', 2))
+
+
+def aegis_of_the_ash(c):
+    """Beams that did not finish burning."""
+    m = poly(28, 28, [(1, 1), (6, 4), (10, 4), (12.5, 2), (15, 4), (19, 4), (24, 1), (23, 9), (23, 15), (20, 20), (12.5, 26), (5, 20), (2, 15), (2, 9)])
+    face = rimmed(c, m, 'copper', 3, 2, thick=1)
+    c.fill(face, 'soot', 1)
+    for x in (4, 8, 13, 18):
+        c.fill(face & (XX == x), 'soot', 2)
+    seam = np.array([0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, -1, -1])[YY % 14]
+    for x, hot in ((7, 1), (12, 2), (17, 1)):
+        c.fill(face & (XX == x + seam), 'flame', np.where(np.abs(YY - 13) < 7, hot, 0))
+    c.map(8, 7, """
+.....y....
+....yy....
+....yfy...
+..y.yfy...
+..yyffy.y.
+.yyfFfyyy.
+.yfFFffyy.
+.yfFFFfyy.
+.yfFFFfy..
+..yfFFfy..
+...yffy...""".split(), key(flame='.yfF'))
+
+
+LARGE = {n: globals()[n] for n in SMALL if n in globals()}
