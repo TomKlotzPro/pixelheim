@@ -117,6 +117,18 @@ def rag(cel, way, wide, dark, body, light):
     cel.fill(rim(m, -1, -1), *light)
 
 
+def wisps(cel, many, s, up, *tones):
+    """What hangs on in the air and goes up in it by `up`, waving, at `s` of its life: each of `many` its middle (x, y), its
+    wave, how long, how thick, how late. `tones`: its body, its light, its dark (this one may be left out)."""
+    for x, y, a, long, wide, late in many:
+        u = max(0, s - late)
+        v = np.linspace(0, 1, 20)
+        way = np.stack([x + (x - cel.w / 2) * .3 * u + 2.4 * np.sin(a + 5 * v + 4 * u) * (.4 + v), y + long / 2 - up * u - long * v], 1)
+        m = ribbon(cel, way, lambda b: wide * (1 - u) ** .7 * sin(pi * (.08 + .92 * b) ** .7) ** .8)
+        for tone, side in zip(tones, (0, -1, 1)):
+            cel.fill(rim(m, side, 0) if side else m, *tone)
+
+
 def dark_ring(cel, i, t):
     """Two arms of darkness that chase each other round a slit of light, their rags behind."""
     x, y = 12, 9.5
@@ -169,6 +181,7 @@ def thorn(cel, x, y, tip_x, tip_y, base, hot):
 
 
 THORNS = ((10, 42, 4, 24, 6), (24, 42, 30.5, 21, 6.5), (17, 43, 19.5, 4, 11), (12.5, 43.5, 9, 34, 4.5), (22, 43.5, 24.5, 32, 4.5))  # foot, tip, base
+SHREDS = ((17.5, 26, 1.2, 19, 5.4, 0), (9, 32, 2.6, 13, 4.4, .06), (26, 30, .4, 14, 4.6, .03), (19, 16, 3.4, 12, 3.6, .1), (13, 39, 5, 11, 3.8, .14), (23, 40, 1.8, 10, 3.6, .1))  # see wisps
 
 
 def dark_spike(cel, i, t):
@@ -178,14 +191,7 @@ def dark_spike(cel, i, t):
     if i < 6:
         cel.fill(disc(cel, 17, 43, (13, 14.6, 12, 10, 8, 5)[i], (3, 3.2, 2.6, 2.2, 1.8, 1.2)[i]), 'umbra', (3, 2, 1, 1, 0, 0)[i])
     if i > 2:
-        s = (i - 2) / 6
-        for x, y, a, long, wide, late in ((17.5, 26, 1.2, 19, 5.4, 0), (9, 32, 2.6, 13, 4.4, .06), (26, 30, .4, 14, 4.6, .03), (19, 16, 3.4, 12, 3.6, .1), (13, 39, 5, 11, 3.8, .14), (23, 40, 1.8, 10, 3.6, .1)):
-            u = max(0, s - late)
-            v = np.linspace(0, 1, 20)
-            way = np.stack([x + (x - 17) * .3 * u + 2.4 * np.sin(a + 5 * v + 4 * u) * (.4 + v), y + long / 2 - 13 * u - long * v], 1)
-            wisp = ribbon(cel, way, lambda b: wide * (1 - u) ** .7 * sin(pi * (.08 + .92 * b) ** .7) ** .8)
-            cel.fill(wisp, 'gloom', 0)
-            cel.fill(rim(wisp, -1, 0), 'umbra', 1)
+        wisps(cel, SHREDS, (i - 2) / 6, 13, ('gloom', 0), ('umbra', 1))
     if high:
         for x, y, tx, ty, base in THORNS:
             k = high if base > 10 else high ** 2 * (.8 if i == 0 else 1)
@@ -198,13 +204,13 @@ def dark_spike(cel, i, t):
 
 SKULL = [
     '.......oooooo.......',
-    '.....oohhhll#oo.....',
-    '...oohhhhlll#lmoo...',
-    '..ohhhhhlll#llllmo..',
-    '..ohhhhllll##lllmdo.',
-    '.ohhhlllllll#llllmdo',
-    '.ohhllllllll##llmmdo',
-    '.ohmmmmlllmmm#mmlmdo',
+    '.....oohhhllcoo.....',
+    '...oohhhhlllclmoo...',
+    '..ohhhhhlllcllllmo..',
+    '..ohhhhllllcclllmdo.',
+    '.ohhhlllllllcllllmdo',
+    '.ohhllllllllccllmmdo',
+    '.ohmmmmlllmmmcmmlmdo',
     '.ohm####ll#####mlmdo',
     '.oh#####ll######lmdo',
     '.oh#####ll######lmdo',
@@ -226,41 +232,40 @@ JAW = [
     '......oooooooo......']
 
 
-TONGUES = ((9, .02), (12.4, .12), (15.6, 0), (18.6, .1), (21.4, .04), (24.6, .14), (27.6, 0))  # across, how late it goes
+TONGUES = ((9, 0), (12.4, .16), (15.6, .02), (18.8, .2), (21.8, .05), (24.8, .13), (27.6, 0))  # across, how late it goes
+VEILS = ((10, 22, .5, 13, 4.6, .04), (15, 18, .9, 21, 5.4, 0), (20.4, 23, .2, 16, 5, .02), (25.4, 17, .8, 15, 4.8, .06))  # see wisps
 
 
 def poison_skull(cel, i, t):
-    """A skull of green vapour: it goes up through them, hangs clear above their head, and the air combs it into smoke."""
-    key = {'o': C('gel', 0), 'h': C('gel', 5), 'l': C('gel', 4), 'm': C('gel', 3), 'd': C('gel', 2), '#': C('bog', 0)}
-    y = (22, 12, 9, 8, 8, 8, 8, 8, 8, 8)[i]
-    s = max(0, i - 3) / 6.4
-    if i < 6:
-        for k, (side, foot, wide) in enumerate(((-5, 47, 4.6), (4.5, 46, 4))):
-            top, u = y + 20, np.linspace(0, 1, 20)
-            sway = np.sin(2 * pi * (u * .8 - t * 1.6) + k * 2.6) * 2.4 * u
-            tail = ribbon(cel, np.stack([18 + side * (1 - .3 * u) + sway, top + (foot - top) * u], 1), lambda a: wide * (1 - 1.5 * t) * (1 - a) ** .7)
-            cel.fill(tail, 'gel', 1)
-            cel.fill(rim(tail, -1, 0), 'gel', 4)
-    cel.map(8, y + 16 + (0, 1, 2, 3, 3, 3, 3, 3, 3, 3)[i], JAW, key)
+    """A skull of green vapour: it goes up through them, hangs clear above their head, tears in strips and is smoke."""
+    if i > 5:
+        return wisps(cel, VEILS, (i - 5) / 5, 8, ('gel', 4), ('gel', 5), ('gel', 2))
+    key = {'o': C('gel', 0), 'h': C('gel', 5), 'l': C('gel', 4), 'm': C('gel', 3), 'd': C('gel', 2), '#': C('bog', 0), 'c': C('bog', 0) if i < 4 else C('gel', 4)}  # c: its crack
+    y = (22, 12, 9, 8, 8, 8)[i]
+    for k, (side, foot, wide) in enumerate(((-5, 47, 4.6), (4.5, 46, 4))):
+        top, u = y + 20, np.linspace(0, 1, 20)
+        sway = np.sin(2 * pi * (u * .8 - t * 1.6) + k * 2.6) * 2.4 * u
+        tail = ribbon(cel, np.stack([18 + side * (1 - .3 * u) + sway, top + (foot - top) * u], 1), lambda a: wide * (1 - 1.5 * t) * (1 - a) ** .7)
+        cel.fill(tail, 'gel', 1)
+        cel.fill(rim(tail, -1, 0), 'gel', 4)
+    cel.map(8, y + 16 + min(i, 3), JAW, key)
     cel.map(8, y, SKULL, key)
-    if s:
-        was, cel.c = cel.c, np.full_like(cel.c, -1)
-        low = y + 25
-        for x, late in TONGUES:
-            u = min(1, max(0, s - late * .6) * 1.12)
-            half = 2.1 * (1 - u) ** .75
-            for j in range(cel.h):
-                src = low - (low - j - 9 * u) / (1 + .25 * u)  # drawn out upward
-                if 0 <= src < cel.h and j < low - 9 * u - 4 * (x % 3) * u:
-                    end = min(1, (j - (y - 9 * u)) / 5 + .4) if j < y + 4 else 1
-                    sway = 2.6 * u ** .7 * sin(j / 3.4 + x + 6 * u)
-                    for px in range(cel.w):
-                        if abs(px + .5 - x - sway) < half * max(0, end):
-                            from_ = int(px - sway)
-                            if 0 <= from_ < cel.w and was[int(src), from_] >= 0:
-                                cel.c[j, px] = was[int(src), from_] if u < .45 else C('gel', 4)
-        if s > .4:
-            cel.fill(rim(cel.a, 1, 0), 'gel', 2)
+    if i < 4:
+        return
+    was, cel.c = cel.c, np.full_like(cel.c, -1)
+    low = y + 25
+    for x, late in TONGUES:
+        u = max(0, (i - 3) / 6.4 - late * .6) * 1.12
+        half = 2.1 * (1 - u) ** 1.05
+        for j in range(cel.h):
+            src = int(low - (low - j - 9 * u) / (1 + .25 * u))  # drawn out upward
+            if 0 <= src < cel.h and j < low - 9 * u - 4 * (x % 3) * u:
+                end = min(1, (j - (y - 9 * u)) / 5 + .4) if j < y + 4 else 1
+                sway = 2.6 * u ** .6 * sin(j / 3.8 + .55 * x + 4 * u)
+                for px in range(cel.w):
+                    from_ = int(px - sway)
+                    if abs(px + .5 - x - sway) < half * max(0, end) and 0 <= from_ < cel.w and was[src, from_] >= 0:
+                        cel.c[j, px] = was[src, from_]
 
 
 def cloud(cel, puffs, tones, eaten=0, heart=None, flat=1.):
