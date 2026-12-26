@@ -25,6 +25,12 @@ extends Screen
 ## clock, in place of the world, and what is told is written in ink on a
 ## strip of the book's paper along its foot, in place of the letterbox.
 ##
+## Who acts in a place is told their next gesture by `name`, and keeps who they
+## are and where their walk ended (stood_anew): an `anim` played, held on a
+## `frame` or on its `last`, run `back` or at a `speed`. The world's own hero
+## only stands: a `hero` actor, dressed as they are, acts for them. A "prop"
+## lays one of our pieces there, a "strip" plays one of the world's effects.
+##
 ## A step may ask something of the save: `when` it holds, or `unless` it does
 ## (a main quest step's conditions, MainQuest.holds), so one scene tells what
 ## this hero did.

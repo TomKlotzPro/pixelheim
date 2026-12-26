@@ -20934,7 +20934,7 @@ msgstr "Cinquante ans de bâtons, un trait pour chaque lampe allumée dans la va
 
 #: assets/data/story.json
 msgid "Five keepsakes, five lanterns: Tam's ladle, Liane's lantern, Oskar's shield, Maren's promise, the last ingot."
-msgstr "Cinq souvenirs, cinq lanternes : la louche de Tam, la lanterne de Liane, le bouclier d'Oskar, la promesse de Maren, le dernier lingot."
+msgstr "Cinq souvenirs : la louche de Tam, la lanterne de Liane, le bouclier d'Oskar, la promesse de Maren, le dernier lingot."
 
 #: assets/data/story.json
 msgid "Forty-two lamps"

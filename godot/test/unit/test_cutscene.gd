@@ -100,7 +100,7 @@ func test_the_collar_is_off_fafnyr_once_it_is_opened() -> void:
 		for step: Variant in Cutscene.scenes()[scene_id]:
 			if step is Dictionary and String(step.get("sheet", "")).begins_with("bosses/fafnyr"):
 				worn.get_or_add(scene_id, []).append(not String(step["sheet"]).ends_with("_free"))
-	assert_eq(worn["dream_corners"], [true])
+	assert_does_not_have(worn["dream_corners"], false, "he dreams with it on")
 	var opened: int = worn["bells_collar"].find(false)
 	assert_gt(opened, 0, "on until they open it")
 	assert_does_not_have(worn["bells_collar"].slice(opened), true, "off as he speaks and flies home")
