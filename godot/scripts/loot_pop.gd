@@ -188,7 +188,7 @@ func _process(delta: float) -> void:
 
 
 ## Everything in the air lands now, its shares counted: too many at once,
-## or the hero stepping over a seamless edge (world.gd: the place changes
+## or the hero stepping over a seamless edge (HandOver: the place changes
 ## with no door, and the kill's float would never have come up).
 func settle() -> void:
 	var flying := _bits.duplicate()

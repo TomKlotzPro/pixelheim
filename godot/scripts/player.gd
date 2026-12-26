@@ -292,7 +292,7 @@ func die() -> void:
 	Sound.play("hero_death")
 	swing.end_swing()
 	drawing.play("death")
-	world.on_player_died()
+	world.departure.on_player_died()
 
 
 func respawn(at: Vector2) -> void:

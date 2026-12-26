@@ -112,13 +112,13 @@ func test_no_line_crosses_the_fold_nor_stands_on_another() -> void:
 				assert_eq(screen.tab, tab)
 				var ribbon := screen.tabs_row.get_child(0) as Control
 				assert_gte(ribbon.global_position.x, FOOT, "%s: the ribbons keep to the right page" % language)
-				for at in maxi(1, mini(screen._count(), 24)):
+				for at in maxi(1, mini(screen.count(), 24)):
 					if tab != "feats":
-						screen._choose(at)
+						screen.choose(at)
 					for leaf in screen._leaves():
 						wrong.append_array(_faults(screen, "%s%s %s %d" % [language, " large" if large else "", tab, at]))
 						if screen._leaves() > 1:
-							screen._turn(1)
+							screen.turn(1)
 				screen.close()
 	assert_eq(wrong.size(), 0, "\n".join(wrong.slice(0, 40)))
 
@@ -134,12 +134,12 @@ func test_every_quests_card_holds_its_words() -> void:
 		for large: bool in [false, true]:
 			GameState.settings.large_text = large
 			var screen := _open("quests")
-			for at in screen.rows.size():
+			for at in screen.quests.rows.size():
 				screen.selected = at
-				screen._card()
-				wrong.append_array(_faults(screen, "%s%s %s" % [language, " large" if large else "", screen.rows[at]["id"]]))
+				screen.quests.show_card()
+				wrong.append_array(_faults(screen, "%s%s %s" % [language, " large" if large else "", screen.quests.rows[at]["id"]]))
 				if screen.reader.position.x > 800.0:
-					assert_gte(screen.detail.get_theme_font_size("font_size"), 18, screen.rows[at]["id"])
+					assert_gte(screen.quests.detail.get_theme_font_size("font_size"), 18, screen.quests.rows[at]["id"])
 			screen.close()
 	assert_eq(wrong.size(), 0, "\n".join(wrong.slice(0, 30)))
 
@@ -154,12 +154,12 @@ func test_every_letter_is_read_whole() -> void:
 			GameState.settings.large_text = large
 			var screen := _open("letters")
 			for at in screen.pages.size():
-				screen._choose(at)
+				screen.choose(at)
 				var read := ""
 				for leaf in screen._leaves():
 					read += " ".join(screen.about.find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text.replace("\n", " "))) + " "
 					if screen._leaves() > 1:
-						screen._turn(1)
+						screen.turn(1)
 				var quest: Dictionary = screen.pages[at]["quest"]
 				for line: String in Letters.answer(quest):
 					assert_true(line.get_slice(" ", line.get_slice_count(" ") - 1) in read, "%s large %s %s: %s" % [language, large, quest["id"], line])
@@ -173,7 +173,7 @@ func test_the_told_story_fits_the_slip() -> void:
 		Text.apply(language)
 		var screen := _open("quests")
 		Layout.clear(screen.slip)
-		screen._write_slip(Text.t("The story is told"), "", MainQuest.hint(GameState.progression, GameState.settlement), "", "", false)
+		screen.map._write_slip(Text.t("The story is told"), "", MainQuest.hint(GameState.progression, GameState.settlement), "", "", false)
 		assert_eq(_faults(screen, language), [] as Array[String])
 		screen.close()
 
@@ -183,7 +183,7 @@ func test_every_postmark_is_a_key_away() -> void:
 	var screen := _open("book")
 	for by: int in [1, -1]:
 		var seen := {}
-		for i in screen.places.size():
-			screen._choose(screen._place_by(by))
+		for i in screen.postmarks.places.size():
+			screen.choose(screen.postmarks.place_by(by))
 			seen[screen.selected] = true
-		assert_eq(seen.size(), screen.places.size())
+		assert_eq(seen.size(), screen.postmarks.places.size())

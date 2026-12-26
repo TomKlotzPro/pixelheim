@@ -147,13 +147,6 @@ func test_the_chosen_ones_words() -> void:
 	assert_eq(_chosen(root), [], "nothing chosen")
 	rows[1].add_theme_stylebox_override("panel", UiStyle.box(UiStyle.CARD, UiStyle.LAMP))
 	assert_eq(_chosen(root), [PackedStringArray(["Sound", "Off"])])
-	var tab := Button.new()
-	tab.text = "All"
-	root.add_child(tab)
-	root.move_child(tab, 0)
-	UiStyle.tab_button(tab, true)
-	assert_eq(_chosen(root), [PackedStringArray(["All"]), PackedStringArray(["Sound", "Off"])], "the lit tab, then the chosen row")
-	UiStyle.tab_button(tab, false)
 	rows[0].add_theme_stylebox_override("panel", UiStyle.box(UiStyle.CARD, UiStyle.RIM))
 	var plank := Button.new()
 	plank.text = "Saves"

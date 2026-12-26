@@ -1,0 +1,273 @@
+class_name Crossing
+extends Node
+## areas: all
+## Going from one place to the next: the one way to change place (`go`), how
+## the change looks (a door's dissolve, the dark, a cut) and what it waits
+## on, the map being drawn ahead (Arrival) and the web's music hushed. What
+## takes the hero elsewhere is Departure's, what coming to a place does
+## Arrival's, and walking on over a line of the Reach HandOver's. One change
+## at a time: a door asked while one is under way is dropped, a story's
+## build waits it out (hushed_build).
+
+## How long the dark takes to fall over the place left.
+const DOOR_FADE := 0.15
+
+var world: World
+## A change of place is under way.
+var passing := false
+## How the last change of scene looked: "dissolve", "dark", "seamless" (over
+## a line), or "cut" (with reduced motion); the harness reports it (`fades`).
+var scene_change := ""
+## Whether something covers the whole screen for the arrival about to come
+## (a dissolve's held picture, a door's dark, Loading's): that arrival takes
+## it and its four frames (Arrival.enter_map).
+var _covered := false
+
+
+## The first map, come to at `arrival` as the world is built. A world started
+## over is built under Loading's dark (Screen.reload_world), its first map a
+## few units a frame, and the dark lifts off it.
+func first(arrival: Vector2i) -> void:
+	var cover := Loading.over(get_tree())
+	if cover != null:
+		await _draw_first(arrival)
+	await go(world.map, arrival, Passage.CUT)
+	if cover != null:
+		passing = false
+		cover.lift()
+
+
+## The first map of a world started over, drawn ahead under Loading's dark
+## with the world held still: it has no map to live on yet. Held and
+## covered still as it returns: the arrival ends both (Arrival.enter_map).
+func _draw_first(arrival: Vector2i) -> void:
+	world.arrival.draw_ahead(world.map, arrival)
+	passing = true
+	_covered = true
+	world.process_mode = Node.PROCESS_MODE_DISABLED
+	while not world.arrival.drawn_ahead():
+		await get_tree().process_frame
+
+
+## One way to change place: the hero comes to `place` at `arrival` the way
+## `how` says (Passage: DOOR, DARK, CUT, SEAMLESS, REDRAW), and that way
+## decides what arriving does (Passage.DOES) - so a map drawn again round
+## the hero is no door. `place` is a map read as the town has grown
+## (World.load_map); a hand-over's is the map drawn beside the hero's
+## (Neighbours), a redraw's the hero's own map read again, `arrival` their
+## cell. `turning` runs as the place changes, before it is drawn (a door
+## turns the hero to face into the new map).
+## A door and the dark hush the web's music themselves; a cut and a redraw
+## are built at once, so off a door their caller awaits `hushed_build`
+## first. True once the hero is there, false when a change of place already
+## under way dropped this one: a cut, a redraw and a hand-over never wait,
+## and never drop.
+func go(place: MapData, arrival: Vector2i, how: int, turning := Callable()) -> bool:
+	if how == Passage.SEAMLESS:
+		var beside: Dictionary = world.neighbours.drawn[place.id]
+		world.hand_over.to(beside, arrival)
+		return true
+	# Only the hero's own map is drawn again: any other is come to. And a
+	# night sets its scene out as the town is come to, its foes with it
+	# (Stage.arrive, Night.arrive), and has no other way to put its fires
+	# and lanterns back: under one, the town drawn again is come to again.
+	if how == Passage.REDRAW and (world.map == null or place.id != world.map.id or GameState.progression.prologue != Prologue.DONE or world.night.running()):
+		how = Passage.CUT
+	var there := [false]
+	var arrive := func() -> void:
+		if turning.is_valid():
+			turning.call()
+		world.map = place
+		# The cover is this arrival's alone, whatever is asked while it waits.
+		var staged := _covered
+		_covered = false
+		await world.arrival.enter_map(place, arrival, how, staged)
+		there[0] = true
+	match how:
+		Passage.DOOR, Passage.DARK:
+			# Drawn ahead while the door's fade runs: the fade waits on it
+			# (Arrival.ahead_whole), and `arrive` shows it.
+			world.arrival.draw_ahead(place, arrival)
+			await _through_door(arrive, how == Passage.DARK)
+		_:
+			# At once, but for a world started over under Loading's dark.
+			await arrive.call()
+	return there[0]
+
+
+## Through a door the old place dissolves into the new one (Tom found
+## crossing a cut): the town's gate, a house's or a shop's door, a cave's
+## mouth and the stairs back up are short changes of scene, the screen as it
+## stood fading out over the new map in a quarter of a second (Dissolve),
+## with no black between. Going under the ground (into a cave, a cellar, a
+## dungeon's floor: Ways.goes_under) keeps a brief dark, the mood down
+## there: the world fades to the dark first, then the new map fades in
+## (fade_in). At once with reduced motion, and in harness runs unless they
+## ask (`fades`).
+func _through_door(then: Callable, down := false) -> void:
+	if down or not _fades():
+		await _through_dark(then)
+		return
+	if not passing:
+		_hero_goes_in()
+	if not await _hushed(true):
+		return
+	scene_change = "dissolve"
+	# The picture held whole until the hero is there, then it eases out.
+	var picture := Dissolve.hold(world)
+	if picture != null:
+		picture.set_process(false)
+	await _under_cover(then)
+	if picture != null:
+		picture.set_process(true)
+	if world.player != null:
+		world.player.modulate.a = 1.0
+
+
+## The hero out of the picture the dissolve holds (or they are seen standing
+## in the door as the place changes): faded over the web's hush, gone in a
+## frame elsewhere. (A test's world may have no hero.)
+func _hero_goes_in() -> void:
+	var player := world.player
+	if player == null:
+		return
+	if Sound.hushes_builds:
+		player.create_tween().tween_property(player, "modulate:a", 0.0, Sound.HUSH_S)
+	else:
+		player.modulate.a = 0.0
+
+
+## Through the dark: the screen fades to it, `then` changes the scene, and
+## whatever comes next fades in from it. Once at a time; at once (a cut)
+## with no fades. It returns once `then` has run, or at once when dropped.
+func _through_dark(then: Callable) -> void:
+	if not _fades():
+		if not await _hushed():
+			return
+		scene_change = "cut"
+		then.call()
+		return
+	if passing:
+		return
+	passing = true
+	scene_change = "dark"
+	# The music hushes as the screen darkens (the web): the fade is the
+	# hush's HUSH_S.
+	Sound.hush()
+	var dark := _fade_rect(Color(UiStyle.NIGHT, 0.0))
+	var fade := dark.create_tween()
+	fade.tween_property(dark, "color:a", 1.0, DOOR_FADE).set_ease(Tween.EASE_OUT)
+	await fade.finished
+	# The dark holds until the map drawn ahead is whole.
+	await world.arrival.ahead_whole()
+	await _under_cover(then)
+	dark.queue_free()
+
+
+## `then` (an arrival) run under what covers the screen, a change of place
+## under way till it is done.
+func _under_cover(then: Callable) -> void:
+	passing = true
+	_covered = world.arrival.sliced()
+	await then.call()
+	_covered = false
+	passing = false
+
+
+## On the web the music hushed before a map is built under a dissolve or a
+## cut (Sound.hush_first); at once elsewhere. False while a change of place
+## already waits on it. `draw_first`: a dissolve's picture wants a frame
+## drawn first, off the web too.
+func _hushed(draw_first := false) -> bool:
+	var drawn := world.arrival.drawn_ahead()
+	if not Sound.hushes_builds and not draw_first and drawn:
+		return true
+	if passing:
+		return false
+	passing = true
+	# The hero waits on the door meanwhile, as on the desktop: walking on,
+	# they were over the town's wall when the place changed. (A test's world
+	# may have no hero.)
+	if world.player != null:
+		world.player.set_physics_process(false)
+	await Sound.hush_first()
+	# With no hush to wait on, a frame drawn as things now stand, for the
+	# dissolve's picture (a quiet run draws none).
+	if draw_first and not Sound.hushes_builds and DisplayServer.get_name() != "headless":
+		await get_tree().process_frame
+		await get_tree().process_frame
+	# And the map drawn ahead whole, the place left alive till then.
+	await world.arrival.ahead_whole()
+	if world.player != null:
+		world.player.set_physics_process(true)
+	passing = false
+	return true
+
+
+## Before a map built where no door is: a scene's place (the dawn, the
+## ending, the morning after the Night of Bells), Lantern Night's stalls, a
+## place grown round the hero. On the web it waits on the music's hush as a
+## door's build does (_hushed), in the dark the new map fades in from
+## (fade_in), so the place left isn't seen again; at once elsewhere. False
+## while a change of place already waits on it, unless `must`: a story's
+## build, asked once the story has moved on, waits for that change to end
+## instead (a dark fade's too, off the web), then builds: never dropped.
+func hushed_build(must := false) -> bool:
+	while must and passing:
+		await get_tree().process_frame
+	var dark: ColorRect = _fade_rect(UiStyle.NIGHT) if Sound.hushes_builds and _fades() else null
+	var clear: bool = await _hushed()
+	if dark != null:
+		# Freed after this frame's build, under the fade-in's own dark.
+		dark.queue_free()
+	return clear
+
+
+## A night's sleep: the screen goes dark, `then` lets the night pass (the
+## clock runs on to the morning), and the world wakes to it - its folk where
+## the morning puts them - fading in. With no fades (reduced motion, a
+## harness run) it simply happens.
+func sleep_through(then: Callable) -> void:
+	# What was said before the night is yesterday's (« Quest accepted », set
+	# back to wait by the tent's question, stood on the plate again on
+	# waking, ahead of the night's own line).
+	world.messages.clear()
+	_through_dark(func() -> void:
+		then.call()
+		world.folk.keep_hours(true)
+		fade_in()
+	)
+
+
+## A new map fades in from the dark instead of cutting.
+func fade_in() -> void:
+	if not _fades():
+		return
+	var dark := _fade_rect(UiStyle.NIGHT)
+	var fade := dark.create_tween()
+	fade.tween_property(dark, "color:a", 0.0, 0.35).set_ease(Tween.EASE_IN)
+	fade.tween_callback(dark.queue_free)
+
+
+## Whether the screen fades through the dark: not with reduced motion, nor in
+## harness runs, whose pictures are taken at once, unless one asks (`fades`).
+func _fades() -> bool:
+	if GameState.settings.reduce_motion or world.hud.root == null:
+		return false
+	return not world.harness or HarnessFlags.given().has("fades")
+
+
+## The dark a fade runs on, over the world and under the HUD's widgets. It
+## runs on while the world is paused: the town's tour pauses the world a
+## frame after it's redrawn, and the fade froze at full black over the whole
+## tour.
+func _fade_rect(color: Color) -> ColorRect:
+	var dark := ColorRect.new()
+	dark.color = color
+	dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dark.position = -world.hud.root.offset
+	dark.size = Touch.view_size(world)
+	dark.process_mode = Node.PROCESS_MODE_ALWAYS
+	dark.set_meta("fade", true)
+	world.hud.root.add_child(dark)
+	return dark

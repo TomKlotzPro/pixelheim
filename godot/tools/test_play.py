@@ -44,6 +44,21 @@ class KeysTest(unittest.TestCase):
                 play.parse_keys(text)
 
 
+class PointTest(unittest.TestCase):
+    def test_a_click_a_drag_and_a_wait(self):
+        self.assertEqual(play.parse_point("click 640,360; drag 10,10 200,10; wait .4;"),
+                         [["click", 640, 360], ["drag", 10, 10, 200, 10], ["wait", 0.4]])
+
+    def test_what_no_hand_does_is_refused(self):
+        for text in ("", " ; ", "click", "click 5", "poke 1,2", "drag 1,2", "click a,b"):
+            with self.assertRaises(ValueError, msg=text):
+                play.parse_point(text)
+
+    def test_a_phone(self):
+        options = play.parser().parse_args(["start", "--view", "844x390", "--scale", "3", "--touch"])
+        self.assertEqual((options.view, options.scale, options.touch), ([844, 390], 3, True))
+
+
 class CapTest(unittest.TestCase):
     def test_short_text_is_left_whole(self):
         state = {"text": ["Options", "Glow"], "hp": 9}

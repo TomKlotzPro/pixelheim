@@ -1765,13 +1765,13 @@ msgstr "The dragon comes back - hold the square till dawn and set him free"
 msgid "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"
 msgstr "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"
 
-#: scripts/journal_screen.gd
-msgid "%s - %s"
-msgstr "%s - %s"
-
-#: scripts/journal_screen.gd
+#: scripts/journal_letters.gd
 msgid "Maren's letters - %d of %d delivered"
 msgstr "Maren's letters - %d of %d delivered"
+
+#: scripts/journal_post.gd
+msgid "%s - %s"
+msgstr "%s - %s"
 
 #: scripts/skills_screen.gd
 msgid "Not on the dock - press 1-6 to put it on that key."

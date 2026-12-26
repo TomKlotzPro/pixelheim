@@ -347,7 +347,10 @@ class FakeWorld extends "res://test/bare_world.gd":
 		map = MapData.new()
 		foes = FakeFight.new()
 		stage = FakeStage.new()
+		departure = FakeDeparture.new()
 
+
+class FakeDeparture extends Departure:
 	func on_player_died() -> void:
 		pass
 

@@ -1,14 +1,48 @@
-# Releases (the main session's)
+# Releases: cutting one, and French that passes
 
-Feature agents never bump the version or run `release.py`: the main session cuts the release on the feature's branch before it merges. Read this to cut one, or to write French that will pass.
+Read to cut a release, which only the main session does, or before writing any French.
 
-- **One release carries several finished pieces (Tom, 2026-12-24)**: three to five branches merged in a worktree of their own, one version, one pull request, one round of checks. Feature branches are pushed without a pull request; one that isn't ready is left out, never waited for. Two that touch the same lists (fr.po, the README's features) conflict there alone: keep both sides, then run `i18n.py` and `layout.py`. On the merged tree run the unit files the branches touch and the release checks; every flow is GitHub's. The pull request's text says what each piece is and what was changed on top.
-- **Cut every release with `python3 godot/tools/release.py <spec.json>` (PIX-274)**, from the worktree being released (its paths are its own checkout's; keep the spec outside the repo). The spec is `{"version": "0.204.0", "codename": [en, fr], "notes": [[en, fr], ...], "extra": {en: fr}}`; the version must be the next patch, minor or major after the newest entry (0.N until 1.0, which has to be earned). It prepends the entry to `godot/assets/data/changelog.json` (newest first, today's date; its version *is* the game's version: the title and What's new read it), bumps the root README's "Currently vX.Y - 1.0 has to be earned." to the new major.minor, regenerates the catalogue (`i18n.py`) and fills the French in `godot/locale/fr.po` (the game shows the changelog through it), then prints what it changed. Commit it as `release: vX.Y.Z Codename - what's in it (PIX-...); EN and FR`.
-- A note on the game's own workings, nothing a player sees, starts "Behind the scenes: ": it stays in the file and the Linear changelog, and What's new leaves it out, with a release that has no other note (PIX-444).
-- **French house style**: « vous »; a villager says one of « tu » or « vous » to the hero, never both: the children, Pip and Nell, « tu », everyone else « vous », Bram too (PIX-655, `test_i18n`'s `test_each_villager_keeps_one_voice_in_french`; words in « » are someone else's); straight apostrophes; a narrow no-break space U+202F before `: ; ! ? %` and inside « » (the script sets these itself, whatever the spec was typed with, except in clocks, links and placeholders); the player gender-neutral (no être + past participle agreeing with « vous »: « vous avez atteint le col », not « vous êtes arrivé »). Quote a glyph the game draws: un « ! » doré. French numbers: « 0,5 % ».
-- **What the readers' pass of 2026-12-24 settled**: the English a player reads is British (armour, honour, a traveller's cloak; ids, keys and file names keep the spelling they have: `test_voice`); a French ellipsis that opens a sentence holds to its first word, « …Quarante ans » (`test_i18n`); « le Roi Creux » and « le Capitaine Creux » take both capitals, « un garde creux » none; Brann is « l'intendant »; a name filled in inside a sentence goes through `Text.mid`.
-- **A note names a place as the French game does**, looked up in fr.po (`grep -A1 'msgid "The Mirefen"'`), never the English left in: Blackiron is « Fernoir » (« les puits de Fernoir »), the Mirefen « les Marais de Fange », the Deepwood « les Bois-Profonds », the Ashenreach « la Marche des Cendres », the Frostgate « la Porte-Givre », the Kings' Deep « les Profondeurs des rois »; Greyhold and Saltmere stay as they are (PIX-668: v0.450's French note said « la cendre de Blackiron »).
-- Put every new string the change added and left untranslated in `extra`: the script refuses to leave a string untranslated in fr.po, and a refused release changes nothing (rerun with the spec fixed). Feature PRs usually fill their own strings' French in `fr.po` already.
-- Then mirror it in the Linear document "Changelog" (project Godot Migration): `release.py --linear` prints its section (`## vX.Y.Z · Codename · date` and the notes).
-- The Godot CI runs `release.py --check` (and `test_release.py`): the README's version is the newest release's, every codename and note has its French, and no msgstr has a plain or no-break space where U+202F belongs, or a percent sign without it. An ellipsis is one glyph, « … », never three dots (PIX-484).
-- Keep the root `README.md` current with what the game does (the feature list is updated by the feature's own PR).
+## Cutting a release
+
+1. **Gather three to five finished branches** in a worktree of their own: one version, one pull request, one round of checks. A branch that isn't ready is left out, never waited for.
+2. **After each merge, look for what git left behind**: `git diff --check origin/main...HEAD` names a conflict marker. Where two branches meet in `fr.po` or the README's features, keep both sides, then run `i18n.py`.
+3. Run `gut.sh` on `test_everything_loads` and on the branches' own test files. A tree CI has already passed needs nothing more here.
+4. Write the spec, outside the repo:
+
+```json
+{"version": "0.204.0",
+ "codename": ["Open Country", "Rase campagne"],
+ "notes": [["The roads run out through the ridge", "Les routes sortent par la crête"]],
+ "extra": {"A string left without its French": "Sa traduction"}}
+```
+
+5. `python3 godot/tools/release.py <spec.json>`, from that worktree. It writes the changelog, the README's version and the French. A refused spec changes nothing: mend it and run again.
+6. Commit as `release: vX.Y.Z Codename - what is in it; EN and FR`. The pull request says what each piece is, and what you changed on top.
+7. **Once merged, watch `deploy.yml`.** The unit tests run once more before the site changes. Red, and players keep the old version.
+8. `release.py --linear` prints the section for the « Changelog » document in Linear.
+
+- The version is the next patch, minor or major. It stays under 1.0, which has to be earned.
+- **A note says what a player sees**, in the game's own voice. One about the workings starts with `Behind the scenes: `, and What's new leaves it out.
+- The newest entry of `changelog.json` is the game's version: the title reads it.
+
+## French that passes
+
+- **« vous » to the player, everywhere.** The children, Pip and Nell, say « tu » to the hero, everyone else « vous ». `test_i18n` refuses a villager who says both.
+- **The player has no gender.** No « être » with a participle that would agree: « vous avez atteint le col », never « vous êtes arrivé ».
+- **A narrow no-break space (U+202F)** goes before `: ; ! ? %` and inside « ». `release.py` sets it in a spec. In `fr.po` you do: `--check` refuses a plain space, but sees a missing one only before a `%`.
+- **Marks**: straight apostrophes, « 0,5 % », and « … » as one glyph. One that opens a sentence holds to its first word: « …Quarante ans ».
+- **People**: « le Roi Creux » and « le Capitaine Creux » take both capitals, « un garde creux » none. Brann is « l'intendant ».
+- **A name filled in inside a sentence goes through `Text.mid`**, or its article keeps its capital: « allez voir Le vieux Tomas ».
+- **Places are called what the French game calls them.** Look one up before you write it: `grep -A1 'msgid "The Mirefen"' godot/locale/fr.po`.
+
+| English | French |
+|---|---|
+| Blackiron | Fernoir |
+| the Mirefen | les Marais de Fange |
+| the Deepwood | les Bois-Profonds |
+| the Ashenreach | la Marche des Cendres |
+| the Frostgate | la Porte-Givre |
+| the Kings' Deep | les Profondeurs des rois |
+| Greyhold, Saltmere | the same |
+
+The English is British: armour, honour, a traveller (`test_voice`). Ids, keys and file names keep the spelling they have.

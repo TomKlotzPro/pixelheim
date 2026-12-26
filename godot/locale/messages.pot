@@ -23620,52 +23620,216 @@ msgstr ""
 msgid "Buffs&Debuffs"
 msgstr ""
 
-#: scripts/journal_screen.gd
-msgid "%d XP"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "%d gold"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "%d of %d stamped"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "%s - %s"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "%s, this week's legend"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "%s, who has your gold"
-msgstr ""
-
-#: scripts/journal_screen.gd
+#: scripts/journal_letters.gd
 msgid "A courier never reads the post."
 msgstr ""
 
-#: scripts/journal_screen.gd
-msgid "As it was handed over:"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Biggest catch, %s: %s, %d cm."
-msgstr ""
-
-#: scripts/journal_screen.gd
+#: scripts/journal_letters.gd
 msgid "Biscuits"
 msgstr ""
 
-#: scripts/journal_screen.gd
+#: scripts/journal_letters.gd
 msgid "Blackiron"
 msgstr ""
 
-#: scripts/journal_screen.gd
+#: scripts/journal_letters.gd
+msgid "Captain Hale"
+msgstr ""
+
+#: scripts/journal_letters.gd
+msgid "Maren's letters - %d of %d delivered"
+msgstr ""
+
+#: scripts/journal_letters.gd
+msgid "Nothing in your satchel yet but the dust of the road."
+msgstr ""
+
+#: scripts/journal_letters.gd
+msgid "Only the Chancellor's letter so far, and it isn't yours to read."
+msgstr ""
+
+#: scripts/journal_letters.gd
+msgid "The mountain"
+msgstr ""
+
+#: scripts/journal_list.gd
+msgid "and what's done"
+msgstr ""
+
+#: scripts/journal_map.gd
 msgid "Bounty you follow"
+msgstr ""
+
+#: scripts/journal_map.gd
+msgid "FOLLOWING"
+msgstr ""
+
+#: scripts/journal_map.gd
+msgid "Main story"
+msgstr ""
+
+#: scripts/journal_map.gd
+msgid "Next"
+msgstr ""
+
+#: scripts/journal_map.gd
+msgid "Quest you follow"
+msgstr ""
+
+#: scripts/journal_map.gd
+msgid "READY"
+msgstr ""
+
+#: scripts/journal_map.gd
+msgid "Still to do"
+msgstr ""
+
+#: scripts/journal_map.gd
+msgid "The story is told"
+msgstr ""
+
+#: scripts/journal_post.gd
+msgid "%s - %s"
+msgstr ""
+
+#: scripts/journal_post.gd
+msgid "As it was handed over:"
+msgstr ""
+
+#: scripts/journal_post.gd
+msgid "Delivered: %d"
+msgstr ""
+
+#: scripts/journal_post.gd
+msgid "In your satchel"
+msgstr ""
+
+#: scripts/journal_post.gd
+msgid "Nothing in the post box today. Fresh post comes in the morning."
+msgstr ""
+
+#: scripts/journal_post.gd
+msgid "Nothing to deliver just now."
+msgstr ""
+
+#: scripts/journal_post.gd
+msgid "The post box on the square holds %d pieces this morning."
+msgstr ""
+
+#: scripts/journal_post.gd
+msgid "The post box on the square holds one piece this morning."
+msgstr ""
+
+#: scripts/journal_post.gd
+msgid "You've taken today's post. The box fills again in the morning."
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "%d of %d stamped"
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "Biggest catch, %s: %s, %d cm."
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "Delivered here: %d"
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "Fafnyr, care of Hilda"
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "First stamped on day %d."
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "Hilda's forge, Smithing %d"
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "Kept from here:"
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "No pages yet. Deliver a piece of post and its place gets a page."
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "Not stamped yet: no post delivered here."
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "Post for: %s"
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "Recipe: %s, from %s (%s)"
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "Vex's cauldron, Alchemy %d"
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "and %s"
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "%d XP"
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "%d gold"
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "%s, this week's legend"
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "%s, who has your gold"
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "Done: %d quests, among them %s."
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "Done: %d quests: %s."
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "Done: 1 quest: %s."
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "Maren's letters delivered: %d. They're kept on the Letters page."
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "No notices on the bounty board now."
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "No notices on the bounty board now. The next goes up when %s."
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "No quests open now. Someone with a ! over their head has one for you."
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "On the bounty board: %s."
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "The courier's satchel"
+msgstr ""
+
+#: scripts/journal_quests.gd
+msgid "follow it"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23673,39 +23837,7 @@ msgid "Brings home: %s"
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "Captain Hale"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Delivered here: %d"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Delivered: %d"
-msgstr ""
-
-#: scripts/journal_screen.gd
 msgid "Done"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Done: %d quests, among them %s."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Done: %d quests: %s."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Done: 1 quest: %s."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "FOLLOWING"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Fafnyr, care of Hilda"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23713,79 +23845,7 @@ msgid "Feats"
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "First stamped on day %d."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Hilda's forge, Smithing %d"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "In your satchel"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Kept from here:"
-msgstr ""
-
-#: scripts/journal_screen.gd
 msgid "Letters"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Main story"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Maren's letters - %d of %d delivered"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Maren's letters delivered: %d. They're kept on the Letters page."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Next"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "No notices on the bounty board now."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "No notices on the bounty board now. The next goes up when %s."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "No pages yet. Deliver a piece of post and its place gets a page."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "No quests open now. Someone with a ! over their head has one for you."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Not stamped yet: no post delivered here."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Nothing in the post box today. Fresh post comes in the morning."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Nothing in your satchel yet but the dust of the road."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Nothing to deliver just now."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "On the bounty board: %s."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Only the Chancellor's letter so far, and it isn't yours to read."
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23793,15 +23853,7 @@ msgid "Post"
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "Post for: %s"
-msgstr ""
-
-#: scripts/journal_screen.gd
 msgid "Postmarks"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Quest you follow"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23809,59 +23861,7 @@ msgid "Quests"
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "READY"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Recipe: %s, from %s (%s)"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Still to do"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "The courier's satchel"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "The mountain"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "The post box on the square holds %d pieces this morning."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "The post box on the square holds one piece this morning."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "The story is told"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Vex's cauldron, Alchemy %d"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "You've taken today's post. The box fills again in the morning."
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "and %s"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "and what's done"
-msgstr ""
-
-#: scripts/journal_screen.gd
 msgid "follow"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "follow it"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -23908,16 +23908,40 @@ msgstr ""
 msgid "Halfway to %s"
 msgstr ""
 
-#: scripts/map_screen.gd
+#: scripts/map_legend.gd
 msgid "Goal"
 msgstr ""
 
-#: scripts/map_screen.gd
+#: scripts/map_legend.gd
 msgid "Hessa's shrine"
 msgstr ""
 
-#: scripts/map_screen.gd
+#: scripts/map_legend.gd
 msgid "Lair"
+msgstr ""
+
+#: scripts/map_legend.gd
+msgid "Not yet open"
+msgstr ""
+
+#: scripts/map_legend.gd
+msgid "Post roads"
+msgstr ""
+
+#: scripts/map_legend.gd
+msgid "Quest"
+msgstr ""
+
+#: scripts/map_legend.gd
+msgid "Story"
+msgstr ""
+
+#: scripts/map_legend.gd
+msgid "Waypoint"
+msgstr ""
+
+#: scripts/map_legend.gd
+msgid "You"
 msgstr ""
 
 #: scripts/map_screen.gd
@@ -23925,39 +23949,7 @@ msgid "Map %d / %d"
 msgstr ""
 
 #: scripts/map_screen.gd
-msgid "Not found yet"
-msgstr ""
-
-#: scripts/map_screen.gd
-msgid "Not yet open"
-msgstr ""
-
-#: scripts/map_screen.gd
-msgid "Post roads"
-msgstr ""
-
-#: scripts/map_screen.gd
-msgid "Quest"
-msgstr ""
-
-#: scripts/map_screen.gd
-msgid "Story"
-msgstr ""
-
-#: scripts/map_screen.gd
-msgid "Unstaffed: no one keeps this post yet"
-msgstr ""
-
-#: scripts/map_screen.gd
-msgid "Waypoint"
-msgstr ""
-
-#: scripts/map_screen.gd
 msgid "Waypoints"
-msgstr ""
-
-#: scripts/map_screen.gd
-msgid "You"
 msgstr ""
 
 #: scripts/map_screen.gd
@@ -25070,14 +25062,6 @@ msgstr ""
 
 #: scripts/sound.gd
 msgid "Music"
-msgstr ""
-
-#: scripts/state/ailments.gd
-msgid "Poison"
-msgstr ""
-
-#: scripts/state/ailments.gd
-msgid "The burn"
 msgstr ""
 
 #: scripts/state/ailments.gd
@@ -26212,6 +26196,14 @@ msgstr ""
 msgid "Arrows"
 msgstr ""
 
+#: scripts/waypoint_list.gd
+msgid "Not found yet"
+msgstr ""
+
+#: scripts/waypoint_list.gd
+msgid "Unstaffed: no one keeps this post yet"
+msgstr ""
+
 #: scripts/ways.gd
 msgid "%s. Nothing left behind?"
 msgstr ""
@@ -26244,16 +26236,16 @@ msgstr ""
 msgid "The stairs"
 msgstr ""
 
-#: scripts/world.gd
+#: scripts/world_bells.gd
+msgid "Dong!"
+msgstr ""
+
+#: scripts/world_departure.gd
 msgid "%s bars your way: no leaving until the fight is over."
 msgstr ""
 
-#: scripts/world.gd
+#: scripts/world_departure.gd
 msgid "New at home: %s."
-msgstr ""
-
-#: scripts/world_bells.gd
-msgid "Dong!"
 msgstr ""
 
 #: scripts/world_foes.gd

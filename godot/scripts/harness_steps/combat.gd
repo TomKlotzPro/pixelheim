@@ -277,7 +277,7 @@ func step_flee() -> void:
 	for mob in h.get_tree().get_nodes_in_group("mobs"):
 		if not mob.hunting and not mob.dying:
 			mob.notice()
-	world.use_portal(world.map.portals.values()[0])
+	world.departure.use_portal(world.map.portals.values()[0])
 	await h.get_tree().create_timer(0.5).timeout
 
 
@@ -445,7 +445,7 @@ func _drink() -> void:
 	if flags.value("--drink") == "key":
 		world.player.health.press_heal()
 		return
-	world.open_inventory()
+	world.screens.open_inventory()
 	var pack := world.get_children().filter(func(node: Node) -> bool: return node is InventoryScreen)[-1] as InventoryScreen
 	await h.get_tree().create_timer(PACK_SECONDS).timeout
 	pack.selected = Prologue.potion_row(pack._rows())

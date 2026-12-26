@@ -10,11 +10,7 @@
       "damage": 4,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [
-        0.9,
-        0.62,
-        0.45
-      ]
+      "tint": [0.9, 0.62, 0.45]
     },
     "worn_dagger": {
       "name": "Worn Dagger",
@@ -25,11 +21,7 @@
       "damage": 4,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [
-        0.9,
-        0.62,
-        0.45
-      ],
+      "tint": [0.9, 0.62, 0.45],
       "description": "A short blade gone dull with use. Quick in quick hands."
     },
     "hunting_bow": {
@@ -53,11 +45,7 @@
       "damage": 14,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [
-        0.92,
-        0.82,
-        0.62
-      ]
+      "tint": [0.92, 0.82, 0.62]
     },
     "war_hammer": {
       "name": "War Hammer",
@@ -69,11 +57,7 @@
       "damage": 17,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [
-        0.72,
-        0.72,
-        0.75
-      ]
+      "tint": [0.72, 0.72, 0.75]
     },
     "moon_wand": {
       "name": "Moon Wand",
@@ -85,11 +69,7 @@
       "damage": 11,
       "scaling": "intelligence",
       "slot": "weapon",
-      "tint": [
-        0.85,
-        0.85,
-        1.0
-      ]
+      "tint": [0.85, 0.85, 1.0]
     },
     "iron_sword": {
       "name": "Iron Sword",
@@ -112,11 +92,7 @@
       "damage": 13,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [
-        0.85,
-        0.92,
-        1.0
-      ]
+      "tint": [0.85, 0.92, 1.0]
     },
     "shadow_dagger": {
       "name": "Shadow Dagger",
@@ -128,11 +104,7 @@
       "damage": 10,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [
-        0.55,
-        0.48,
-        0.75
-      ]
+      "tint": [0.55, 0.48, 0.75]
     },
     "apprentice_staff": {
       "name": "Apprentice Staff",
@@ -155,11 +127,7 @@
       "damage": 14,
       "scaling": "intelligence",
       "slot": "weapon",
-      "tint": [
-        0.82,
-        0.72,
-        1.0
-      ]
+      "tint": [0.82, 0.72, 1.0]
     },
     "obsidian_blade": {
       "name": "Obsidian Blade",
@@ -171,11 +139,7 @@
       "damage": 25,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [
-        0.5,
-        0.42,
-        0.7
-      ]
+      "tint": [0.5, 0.42, 0.7]
     },
     "starfall_staff": {
       "name": "Starfall Staff",
@@ -187,11 +151,7 @@
       "damage": 22,
       "scaling": "intelligence",
       "slot": "weapon",
-      "tint": [
-        0.62,
-        0.55,
-        1.0
-      ]
+      "tint": [0.62, 0.55, 1.0]
     },
     "gale_longbow": {
       "name": "Gale Longbow",
@@ -203,11 +163,7 @@
       "damage": 22,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [
-        0.78,
-        0.86,
-        0.92
-      ]
+      "tint": [0.78, 0.86, 0.92]
     },
     "moonsteel_dagger": {
       "name": "Moonsteel Dagger",
@@ -219,11 +175,7 @@
       "damage": 21,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [
-        0.86,
-        0.9,
-        1.0
-      ]
+      "tint": [0.86, 0.9, 1.0]
     },
     "dragonbane": {
       "name": "Dragonbane",
@@ -235,11 +187,7 @@
       "damage": 23,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [
-        1.0,
-        0.5,
-        0.4
-      ]
+      "tint": [1.0, 0.5, 0.4]
     },
     "leather_armor": {
       "name": "Leather Armour",
@@ -311,11 +259,7 @@
       "description": "Less a shield, more a portable wall.",
       "armor": 5,
       "slot": "offhand",
-      "tint": [
-        0.6,
-        0.6,
-        0.66
-      ],
+      "tint": [0.6, 0.6, 0.66],
       "shape": "tower"
     },
     "steel_shield": {
@@ -327,11 +271,7 @@
       "description": "The best offence's roommate.",
       "armor": 3,
       "slot": "offhand",
-      "tint": [
-        0.72,
-        0.74,
-        0.8
-      ],
+      "tint": [0.72, 0.74, 0.8],
       "shape": "kite"
     },
     "potion_hp": {
@@ -343,15 +283,7 @@
       "description": "Tastes like cherries and regret.",
       "restoreHp": 25
     },
-    "potion_mp": {
-      "name": "Mana Potion",
-      "category": "potions",
-      "sprite": "potion_mp",
-      "weight": 1,
-      "value": 25,
-      "description": "Fizzy.",
-      "restoreMp": 15
-    },
+    "potion_mp": {"name": "Mana Potion", "category": "potions", "sprite": "potion_mp", "weight": 1, "value": 25, "description": "Fizzy.", "restoreMp": 15},
     "greater_potion": {
       "name": "Greater Health Potion",
       "category": "potions",
@@ -420,15 +352,7 @@
       "description": "A cheese sandwich, a pickle and one biscuit, in a cloth. Snikt has had the other biscuit.",
       "restoreHp": 20
     },
-    "apple": {
-      "name": "Apple",
-      "category": "food",
-      "sprite": "apple",
-      "weight": 1,
-      "value": 3,
-      "description": "Keeps the cleric away.",
-      "restoreHp": 6
-    },
+    "apple": {"name": "Apple", "category": "food", "sprite": "apple", "weight": 1, "value": 3, "description": "Keeps the cleric away.", "restoreHp": 6},
     "dried_meat": {
       "name": "Dried Meat",
       "category": "food",
@@ -462,14 +386,7 @@
       "value": 10,
       "description": "A pebble of the mountain's anger. Warm forever. Found in the ash fields."
     },
-    "wolf_pelt": {
-      "name": "Wolf Pelt",
-      "category": "misc",
-      "sprite": "pelt",
-      "weight": 3,
-      "value": 40,
-      "description": "The tanner pays well for these."
-    },
+    "wolf_pelt": {"name": "Wolf Pelt", "category": "misc", "sprite": "pelt", "weight": 3, "value": 40, "description": "The tanner pays well for these."},
     "imp_horn": {
       "name": "Imp Horn",
       "category": "misc",
@@ -478,14 +395,7 @@
       "value": 90,
       "description": "Still faintly warm. Collectors are weird."
     },
-    "gold_pile": {
-      "name": "Gold Coins",
-      "category": "misc",
-      "sprite": "gold",
-      "weight": 0,
-      "value": 1,
-      "description": "The universal language."
-    },
+    "gold_pile": {"name": "Gold Coins", "category": "misc", "sprite": "gold", "weight": 0, "value": 1, "description": "The universal language."},
     "gem": {
       "name": "Flawless Emerald",
       "category": "misc",
@@ -494,14 +404,7 @@
       "value": 200,
       "description": "Worth a fortune to the right collector."
     },
-    "dragon_scale": {
-      "name": "Dragon Scale",
-      "category": "misc",
-      "sprite": "scale",
-      "weight": 2,
-      "value": 350,
-      "description": "Still warm. Proof of the deed."
-    },
+    "dragon_scale": {"name": "Dragon Scale", "category": "misc", "sprite": "scale", "weight": 2, "value": 350, "description": "Still warm. Proof of the deed."},
     "lich_crown": {
       "name": "Old King's Crown",
       "category": "misc",
@@ -519,11 +422,7 @@
       "description": "Marsh reeds woven tight enough to turn a blade. Crafted, never sold.",
       "armor": 2,
       "slot": "offhand",
-      "tint": [
-        0.7,
-        0.64,
-        0.36
-      ],
+      "tint": [0.7, 0.64, 0.36],
       "shape": "buckler"
     },
     "beast_cleaver": {
@@ -536,11 +435,7 @@
       "damage": 12,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [
-        0.85,
-        0.72,
-        0.6
-      ]
+      "tint": [0.85, 0.72, 0.6]
     },
     "emberwood_staff": {
       "name": "Emberwood Staff",
@@ -552,11 +447,7 @@
       "damage": 11,
       "scaling": "intelligence",
       "slot": "weapon",
-      "tint": [
-        1.0,
-        0.6,
-        0.42
-      ]
+      "tint": [1.0, 0.6, 0.42]
     },
     "wyrmfang_dagger": {
       "name": "Wyrmfang Dagger",
@@ -568,11 +459,7 @@
       "damage": 20,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [
-        1.0,
-        0.62,
-        0.42
-      ]
+      "tint": [1.0, 0.62, 0.42]
     },
     "scaled_mail": {
       "name": "Scaled Mail",
@@ -647,11 +534,7 @@
       "damage": 15,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [
-        0.62,
-        0.85,
-        0.5
-      ]
+      "tint": [0.62, 0.85, 0.5]
     },
     "leather_cap": {
       "name": "Leather Cap",
@@ -692,11 +575,7 @@
       "description": "Warm. That is the whole review.",
       "armor": 1,
       "slot": "hands",
-      "tint": [
-        0.36,
-        0.24,
-        0.63
-      ]
+      "tint": [0.36, 0.24, 0.63]
     },
     "smith_gauntlets": {
       "name": "Smith's Gauntlets",
@@ -707,11 +586,7 @@
       "description": "Made to catch sparks; happy to catch blades.",
       "armor": 3,
       "slot": "hands",
-      "tint": [
-        0.55,
-        0.56,
-        0.6
-      ]
+      "tint": [0.55, 0.56, 0.6]
     },
     "runed_grips": {
       "name": "Runed Grips",
@@ -721,15 +596,9 @@
       "value": 150,
       "description": "The stitching spells something. Scholars disagree on what.",
       "armor": 2,
-      "grants": {
-        "intelligence": 1
-      },
+      "grants": {"intelligence": 1},
       "slot": "hands",
-      "tint": [
-        0.48,
-        0.38,
-        0.7
-      ],
+      "tint": [0.48, 0.38, 0.7],
       "quirk": "runed"
     },
     "worn_boots": {
@@ -741,11 +610,7 @@
       "description": "Someone walked far in these. Now it is your turn.",
       "armor": 1,
       "slot": "feet",
-      "tint": [
-        0.5,
-        0.36,
-        0.22
-      ]
+      "tint": [0.5, 0.36, 0.22]
     },
     "marchers_boots": {
       "name": "Marcher's Boots",
@@ -756,11 +621,7 @@
       "description": "Border-guard issue. The soles outlast the guards.",
       "armor": 2,
       "slot": "feet",
-      "tint": [
-        0.34,
-        0.24,
-        0.15
-      ]
+      "tint": [0.34, 0.24, 0.15]
     },
     "scaled_greaves": {
       "name": "Scaled Greaves",
@@ -771,11 +632,7 @@
       "description": "Dragon scale from the knee down. Crafted, never sold.",
       "armor": 5,
       "slot": "feet",
-      "tint": [
-        0.07,
-        0.56,
-        0.27
-      ]
+      "tint": [0.07, 0.56, 0.27]
     },
     "bone_charm": {
       "name": "Bone Charm",
@@ -784,9 +641,7 @@
       "weight": 0,
       "value": 50,
       "description": "A knuckle of something big, on a cord. It remembers being strong.",
-      "grants": {
-        "strength": 1
-      },
+      "grants": {"strength": 1},
       "slot": "neck"
     },
     "moon_pendant": {
@@ -796,9 +651,7 @@
       "weight": 0,
       "value": 170,
       "description": "Cold silver that hums faintly at night. The mind runs clearer.",
-      "grants": {
-        "intelligence": 2
-      },
+      "grants": {"intelligence": 2},
       "slot": "neck",
       "quirk": "moonlit"
     },
@@ -809,9 +662,7 @@
       "weight": 0,
       "value": 180,
       "description": "Steeped in alchemy until the hunger soaked in. Crafted, never sold.",
-      "grants": {
-        "strength": 2
-      },
+      "grants": {"strength": 2},
       "slot": "neck"
     },
     "band_of_grit": {
@@ -821,9 +672,7 @@
       "weight": 0,
       "value": 55,
       "description": "Iron ring, iron will.",
-      "grants": {
-        "strength": 1
-      },
+      "grants": {"strength": 1},
       "slot": "ring"
     },
     "ring_of_clarity": {
@@ -833,9 +682,7 @@
       "weight": 0,
       "value": 55,
       "description": "A drop of glass with a thought caught inside.",
-      "grants": {
-        "intelligence": 1
-      },
+      "grants": {"intelligence": 1},
       "slot": "ring"
     },
     "quickstep_ring": {
@@ -845,9 +692,7 @@
       "weight": 0,
       "value": 55,
       "description": "Light as a promise. Your feet believe it.",
-      "grants": {
-        "dexterity": 1
-      },
+      "grants": {"dexterity": 1},
       "slot": "ring"
     },
     "duelists_ring": {
@@ -857,9 +702,7 @@
       "weight": 0,
       "value": 160,
       "description": "Won in a duel, lost in a duel, won again. It knows the rhythm.",
-      "grants": {
-        "dexterity": 2
-      },
+      "grants": {"dexterity": 2},
       "slot": "ring"
     },
     "grave_ward": {
@@ -871,11 +714,7 @@
       "description": "A mantle of moss and scale that death declines to touch. Crafted, never sold.",
       "armor": 8,
       "slot": "offhand",
-      "tint": [
-        0.38,
-        0.32,
-        0.5
-      ],
+      "tint": [0.38, 0.32, 0.5],
       "shape": "tower",
       "quirk": "grave_tithe"
     },
@@ -941,9 +780,7 @@
       "value": 120,
       "description": "Old Greymaw's grey head, worn as a hood. The forest goes quiet when you walk by. Hunted, never sold.",
       "armor": 3,
-      "grants": {
-        "dexterity": 1
-      },
+      "grants": {"dexterity": 1},
       "slot": "head",
       "quirk": "wolf_kin"
     },
@@ -954,10 +791,7 @@
       "weight": 0,
       "value": 200,
       "description": "A knight's seal ring, a hundred years under the bog. It still remembers its oath. Hunted, never sold.",
-      "grants": {
-        "strength": 2,
-        "dexterity": 1
-      },
+      "grants": {"strength": 2, "dexterity": 1},
       "slot": "ring",
       "quirk": "poison_proof"
     },
@@ -970,11 +804,7 @@
       "description": "Cinderjaw's scales hammered over oak. It is still warm on the inside. Hunted, never sold.",
       "armor": 7,
       "slot": "offhand",
-      "tint": [
-        0.85,
-        0.38,
-        0.22
-      ],
+      "tint": [0.85, 0.38, 0.22],
       "shape": "kite",
       "quirk": "ember"
     },
@@ -988,11 +818,7 @@
       "damage": 21,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [
-        0.62,
-        0.82,
-        0.52
-      ],
+      "tint": [0.62, 0.82, 0.52],
       "quirk": "mossblood"
     },
     "gulp_tooth": {
@@ -1002,10 +828,7 @@
       "weight": 0,
       "value": 500,
       "description": "One of Grandmother Gulp's gold teeth, on a chain. It bites, a little, when it is hungry. Hunted, never sold.",
-      "grants": {
-        "intelligence": 3,
-        "strength": 1
-      },
+      "grants": {"intelligence": 3, "strength": 1},
       "slot": "neck",
       "quirk": "gilded"
     },
@@ -1052,11 +875,7 @@
       "damage": 15,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [
-        1.0,
-        0.88,
-        0.55
-      ]
+      "tint": [1.0, 0.88, 0.55]
     },
     "fountain_guard": {
       "name": "Fountain Guard",
@@ -1068,11 +887,7 @@
       "description": "A round shield in the town's blue, its rim beaten from the old gate's hinges.",
       "armor": 7,
       "slot": "offhand",
-      "tint": [
-        0.0,
-        0.55,
-        0.53
-      ],
+      "tint": [0.0, 0.55, 0.53],
       "shape": "kite"
     },
     "city_plate": {
@@ -1179,9 +994,7 @@
       "armor": 2,
       "slot": "head",
       "set": "oilskin",
-      "grants": {
-        "dexterity": 1
-      }
+      "grants": {"dexterity": 1}
     },
     "oilskin_coat": {
       "name": "Oilskin Coat",
@@ -1193,9 +1006,7 @@
       "armor": 4,
       "slot": "body",
       "set": "oilskin",
-      "grants": {
-        "dexterity": 1
-      }
+      "grants": {"dexterity": 1}
     },
     "oilskin_gloves": {
       "name": "Oilskin Gloves",
@@ -1207,14 +1018,8 @@
       "armor": 1,
       "slot": "hands",
       "set": "oilskin",
-      "grants": {
-        "dexterity": 1
-      },
-      "tint": [
-        0.11,
-        0.22,
-        0.44
-      ]
+      "grants": {"dexterity": 1},
+      "tint": [0.11, 0.22, 0.44]
     },
     "oilskin_boots": {
       "name": "Oilskin Boots",
@@ -1226,11 +1031,7 @@
       "armor": 2,
       "slot": "feet",
       "set": "oilskin",
-      "tint": [
-        0.09,
-        0.18,
-        0.38
-      ]
+      "tint": [0.09, 0.18, 0.38]
     },
     "saltwood_buckler": {
       "name": "Saltwood Buckler",
@@ -1242,11 +1043,7 @@
       "armor": 4,
       "slot": "offhand",
       "set": "oilskin",
-      "tint": [
-        0.58,
-        0.44,
-        0.3
-      ],
+      "tint": [0.58, 0.44, 0.3],
       "shape": "buckler"
     },
     "tidecutter": {
@@ -1259,11 +1056,7 @@
       "damage": 12,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [
-        0.55,
-        0.92,
-        0.88
-      ]
+      "tint": [0.55, 0.92, 0.88]
     },
     "blackiron_ore": {
       "name": "Blackiron Ore",
@@ -1301,9 +1094,7 @@
       "armor": 4,
       "slot": "head",
       "set": "blackiron",
-      "grants": {
-        "strength": 1
-      }
+      "grants": {"strength": 1}
     },
     "blackiron_plate": {
       "name": "Blackiron Plate",
@@ -1326,14 +1117,8 @@
       "armor": 3,
       "slot": "hands",
       "set": "blackiron",
-      "grants": {
-        "strength": 1
-      },
-      "tint": [
-        0.26,
-        0.27,
-        0.32
-      ]
+      "grants": {"strength": 1},
+      "tint": [0.26, 0.27, 0.32]
     },
     "blackiron_sabatons": {
       "name": "Blackiron Sabatons",
@@ -1345,11 +1130,7 @@
       "armor": 3,
       "slot": "feet",
       "set": "blackiron",
-      "tint": [
-        0.22,
-        0.23,
-        0.28
-      ]
+      "tint": [0.22, 0.23, 0.28]
     },
     "blackiron_bulwark": {
       "name": "Blackiron Bulwark",
@@ -1361,11 +1142,7 @@
       "armor": 6,
       "slot": "offhand",
       "set": "blackiron",
-      "tint": [
-        0.26,
-        0.27,
-        0.32
-      ],
+      "tint": [0.26, 0.27, 0.32],
       "shape": "tower"
     },
     "blackiron_axe": {
@@ -1378,11 +1155,7 @@
       "damage": 18,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [
-        0.48,
-        0.48,
-        0.55
-      ]
+      "tint": [0.48, 0.48, 0.55]
     },
     "old_steel": {
       "name": "Old Steel",
@@ -1420,9 +1193,7 @@
       "armor": 4,
       "slot": "head",
       "set": "warden",
-      "grants": {
-        "dexterity": 1
-      }
+      "grants": {"dexterity": 1}
     },
     "warden_hauberk": {
       "name": "Warden's Hauberk",
@@ -1434,9 +1205,7 @@
       "armor": 9,
       "slot": "body",
       "set": "warden",
-      "grants": {
-        "strength": 1
-      }
+      "grants": {"strength": 1}
     },
     "warden_gloves": {
       "name": "Warden's Gauntlets",
@@ -1448,14 +1217,8 @@
       "armor": 3,
       "slot": "hands",
       "set": "warden",
-      "grants": {
-        "dexterity": 1
-      },
-      "tint": [
-        0.46,
-        0.53,
-        0.64
-      ]
+      "grants": {"dexterity": 1},
+      "tint": [0.46, 0.53, 0.64]
     },
     "warden_boots": {
       "name": "Warden's Boots",
@@ -1467,14 +1230,8 @@
       "armor": 3,
       "slot": "feet",
       "set": "warden",
-      "grants": {
-        "strength": 1
-      },
-      "tint": [
-        0.42,
-        0.48,
-        0.58
-      ]
+      "grants": {"strength": 1},
+      "tint": [0.42, 0.48, 0.58]
     },
     "warden_kite": {
       "name": "Warden's Kite Shield",
@@ -1486,11 +1243,7 @@
       "armor": 6,
       "slot": "offhand",
       "set": "warden",
-      "tint": [
-        0.46,
-        0.56,
-        0.7
-      ],
+      "tint": [0.46, 0.56, 0.7],
       "shape": "kite"
     },
     "warden_longsword": {
@@ -1503,11 +1256,7 @@
       "damage": 20,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [
-        0.78,
-        0.88,
-        1.0
-      ]
+      "tint": [0.78, 0.88, 1.0]
     },
     "frost_lily": {
       "name": "Frost Lily",
@@ -1609,9 +1358,7 @@
       "armor": 3,
       "slot": "head",
       "set": "frostweave",
-      "grants": {
-        "intelligence": 1
-      }
+      "grants": {"intelligence": 1}
     },
     "frostweave_robe": {
       "name": "Frostweave Robe",
@@ -1623,9 +1370,7 @@
       "armor": 8,
       "slot": "body",
       "set": "frostweave",
-      "grants": {
-        "intelligence": 1
-      }
+      "grants": {"intelligence": 1}
     },
     "frost_mitts": {
       "name": "Frostweave Mitts",
@@ -1637,14 +1382,8 @@
       "armor": 2,
       "slot": "hands",
       "set": "frostweave",
-      "grants": {
-        "intelligence": 1
-      },
-      "tint": [
-        0.86,
-        0.93,
-        1.0
-      ]
+      "grants": {"intelligence": 1},
+      "tint": [0.86, 0.93, 1.0]
     },
     "frost_boots": {
       "name": "Frostweave Boots",
@@ -1656,11 +1395,7 @@
       "armor": 3,
       "slot": "feet",
       "set": "frostweave",
-      "tint": [
-        0.86,
-        0.92,
-        1.0
-      ]
+      "tint": [0.86, 0.92, 1.0]
     },
     "frost_ward": {
       "name": "Rime Orb",
@@ -1672,14 +1407,8 @@
       "armor": 5,
       "slot": "offhand",
       "set": "frostweave",
-      "grants": {
-        "intelligence": 1
-      },
-      "tint": [
-        0.72,
-        0.92,
-        1.0
-      ],
+      "grants": {"intelligence": 1},
+      "tint": [0.72, 0.92, 1.0],
       "shape": "orb"
     },
     "rime_staff": {
@@ -1692,11 +1421,7 @@
       "damage": 16,
       "scaling": "intelligence",
       "slot": "weapon",
-      "tint": [
-        0.72,
-        0.92,
-        1.0
-      ]
+      "tint": [0.72, 0.92, 1.0]
     },
     "marens_promise": {
       "name": "Maren's Promise",
@@ -1857,13 +1582,7 @@
       "sprite": "ring",
       "weight": 0,
       "value": 4500,
-      "grants": {
-        "strength": 2,
-        "intelligence": 2,
-        "dexterity": 2,
-        "defense": 2,
-        "endurance": 2
-      },
+      "grants": {"strength": 2, "intelligence": 2, "dexterity": 2, "defense": 2, "endurance": 2},
       "slot": "ring",
       "goldBonus": 0.1,
       "perk": "+10% gold: kills, quests, sales, tips",
@@ -1877,11 +1596,7 @@
       "value": 3800,
       "armor": 10,
       "slot": "offhand",
-      "tint": [
-        0.86,
-        0.42,
-        0.36
-      ],
+      "tint": [0.86, 0.42, 0.36],
       "shape": "kite",
       "quirk": "first_block",
       "description": "Forged from the beams that burned on the Night of Ash. The first blow of every fight never reaches you. The second, sadly, does."
@@ -1896,11 +1611,7 @@
       "damage": 16,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [
-        0.78,
-        0.62,
-        0.45
-      ]
+      "tint": [0.78, 0.62, 0.45]
     },
     "briarwood_staff": {
       "name": "Briarwood Staff",
@@ -1912,11 +1623,7 @@
       "damage": 16,
       "scaling": "intelligence",
       "slot": "weapon",
-      "tint": [
-        0.72,
-        0.56,
-        0.42
-      ]
+      "tint": [0.72, 0.56, 0.42]
     },
     "knights_broadsword": {
       "name": "Knight's Broadsword",
@@ -1928,11 +1635,7 @@
       "damage": 19,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [
-        0.86,
-        0.88,
-        0.92
-      ]
+      "tint": [0.86, 0.88, 0.92]
     },
     "stalker_knife": {
       "name": "Stalker's Knife",
@@ -1944,11 +1647,7 @@
       "damage": 18,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [
-        0.8,
-        0.86,
-        0.96
-      ]
+      "tint": [0.8, 0.86, 0.96]
     },
     "stormglass_wand": {
       "name": "Stormglass Wand",
@@ -1960,11 +1659,7 @@
       "damage": 18,
       "scaling": "intelligence",
       "slot": "weapon",
-      "tint": [
-        0.62,
-        0.76,
-        1.0
-      ]
+      "tint": [0.62, 0.76, 1.0]
     },
     "ashsteel_greataxe": {
       "name": "Ashsteel Greataxe",
@@ -1976,11 +1671,7 @@
       "damage": 21,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [
-        0.92,
-        0.76,
-        0.5
-      ]
+      "tint": [0.92, 0.76, 0.5]
     },
     "windrunner_bow": {
       "name": "Windrunner Bow",
@@ -1992,11 +1683,7 @@
       "damage": 20,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [
-        0.92,
-        0.82,
-        0.55
-      ]
+      "tint": [0.92, 0.82, 0.55]
     },
     "emberheart_staff": {
       "name": "Emberheart Staff",
@@ -2008,11 +1695,7 @@
       "damage": 20,
       "scaling": "intelligence",
       "slot": "weapon",
-      "tint": [
-        1.0,
-        0.62,
-        0.5
-      ]
+      "tint": [1.0, 0.62, 0.5]
     },
     "knights_mail": {
       "name": "Knight's Mail",
@@ -2023,9 +1706,7 @@
       "description": "Rings on rings on rings. Heavy, honest, and very loud on stairs.",
       "armor": 9,
       "slot": "body",
-      "grants": {
-        "strength": 1
-      }
+      "grants": {"strength": 1}
     },
     "ranger_jerkin": {
       "name": "Ranger's Jerkin",
@@ -2036,9 +1717,7 @@
       "description": "Oiled leather the colours of a wet wood. Hard to see, easy to move in.",
       "armor": 7,
       "slot": "body",
-      "grants": {
-        "dexterity": 1
-      }
+      "grants": {"dexterity": 1}
     },
     "silkweave_robe": {
       "name": "Silkweave Robe",
@@ -2049,9 +1728,7 @@
       "description": "Woven with a thread of silver that hums when a spell goes through it.",
       "armor": 7,
       "slot": "body",
-      "grants": {
-        "intelligence": 1
-      }
+      "grants": {"intelligence": 1}
     },
     "inkwell_charm": {
       "name": "Inkwell Charm",
@@ -2061,9 +1738,7 @@
       "value": 45,
       "description": "A scribe's charm: a glass inkwell the size of a pea, on a cord. Clever thoughts, blue fingers.",
       "slot": "neck",
-      "grants": {
-        "intelligence": 1
-      }
+      "grants": {"intelligence": 1}
     },
     "rabbit_foot": {
       "name": "Rabbit's Foot",
@@ -2073,9 +1748,7 @@
       "value": 45,
       "description": "Lucky for you. Less so for the rabbit.",
       "slot": "neck",
-      "grants": {
-        "dexterity": 1
-      }
+      "grants": {"dexterity": 1}
     },
     "fang_necklace": {
       "name": "Fang Necklace",
@@ -2085,9 +1758,7 @@
       "value": 180,
       "description": "A cutthroat's string of wolf fangs. It rattles when you're quick, so be quicker.",
       "slot": "neck",
-      "grants": {
-        "dexterity": 2
-      }
+      "grants": {"dexterity": 2}
     },
     "garnet_ring": {
       "name": "Garnet Ring",
@@ -2097,9 +1768,7 @@
       "value": 260,
       "description": "A blood-red stone in plain silver. Gunnar's drivers wear them to arm-wrestle.",
       "slot": "ring",
-      "grants": {
-        "strength": 2
-      }
+      "grants": {"strength": 2}
     },
     "sapphire_ring": {
       "name": "Sapphire Ring",
@@ -2109,9 +1778,7 @@
       "value": 260,
       "description": "Blue as the ice it came over the pass on. Cold to wear, clear to think in.",
       "slot": "ring",
-      "grants": {
-        "intelligence": 2
-      }
+      "grants": {"intelligence": 2}
     },
     "lion_brooch": {
       "name": "Lion Brooch",
@@ -2121,9 +1788,7 @@
       "value": 520,
       "description": "A gold lion, mouth open. Pin it on and you stand up straighter.",
       "slot": "neck",
-      "grants": {
-        "strength": 3
-      }
+      "grants": {"strength": 3}
     },
     "owl_brooch": {
       "name": "Owl Brooch",
@@ -2133,9 +1798,7 @@
       "value": 520,
       "description": "A silver owl with garnet eyes. It looks like it knows the answer.",
       "slot": "neck",
-      "grants": {
-        "intelligence": 3
-      }
+      "grants": {"intelligence": 3}
     },
     "hawk_brooch": {
       "name": "Hawk Brooch",
@@ -2145,9 +1808,7 @@
       "value": 520,
       "description": "A bronze hawk, wings swept back. You'll swear you're quicker. You are.",
       "slot": "neck",
-      "grants": {
-        "dexterity": 3
-      }
+      "grants": {"dexterity": 3}
     },
     "everflask": {
       "name": "Everflask",
@@ -2337,9 +1998,7 @@
       "value": 60,
       "description": "A curio from the far end of the road: a grey stone on a cord that always turns north. Wearing it, so do you. Sold on market day only.",
       "slot": "neck",
-      "grants": {
-        "endurance": 1
-      }
+      "grants": {"endurance": 1}
     },
     "supper_sword": {
       "name": "Supper Sword",
@@ -2351,11 +2010,7 @@
       "damage": 11,
       "scaling": "strength",
       "slot": "weapon",
-      "tint": [
-        1.0,
-        0.9,
-        0.74
-      ],
+      "tint": [1.0, 0.9, 0.74],
       "quirk": "finisher"
     },
     "resignation_mail": {
@@ -2378,11 +2033,7 @@
       "description": "A shepherd's, bought to fight Greymaw and too nice to use. Not a mark on it. No pressure.",
       "armor": 3,
       "slot": "offhand",
-      "tint": [
-        0.86,
-        0.62,
-        0.28
-      ],
+      "tint": [0.86, 0.62, 0.28],
       "shape": "kite",
       "quirk": "packmule"
     },
@@ -2396,11 +2047,7 @@
       "damage": 10,
       "scaling": "intelligence",
       "slot": "weapon",
-      "tint": [
-        0.62,
-        0.86,
-        0.42
-      ],
+      "tint": [0.62, 0.86, 0.42],
       "quirk": "runed"
     },
     "appointment_boots": {
@@ -2412,11 +2059,7 @@
       "description": "A woodcutter's. He heard Mossback sigh, remembered an appointment, and ran clean out of them.",
       "armor": 2,
       "slot": "feet",
-      "tint": [
-        0.4,
-        0.27,
-        0.2
-      ],
+      "tint": [0.4, 0.27, 0.2],
       "quirk": "fleet"
     },
     "nobodys_cloak": {
@@ -2440,11 +2083,7 @@
       "damage": 17,
       "scaling": "dexterity",
       "slot": "weapon",
-      "tint": [
-        0.7,
-        0.78,
-        0.6
-      ],
+      "tint": [0.7, 0.78, 0.6],
       "quirk": "poison_proof"
     },
     "bone_dry_boots": {
@@ -2456,11 +2095,7 @@
       "description": "The smugglers' own. A tide table is inked inside the left one. Inside the right: \"See left.\"",
       "armor": 2,
       "slot": "feet",
-      "tint": [
-        0.42,
-        0.42,
-        0.4
-      ],
+      "tint": [0.42, 0.42, 0.4],
       "quirk": "packmule"
     },
     "skaters_ring": {
@@ -2471,11 +2106,7 @@
       "value": 240,
       "description": "For quick feet. Engraved inside, very small: \"Lean into it.\"",
       "slot": "ring",
-      "grants": {
-        "strength": 1,
-        "intelligence": 1,
-        "dexterity": 1
-      },
+      "grants": {"strength": 1, "intelligence": 1, "dexterity": 1},
       "quirk": "quick_roll"
     },
     "brakemans_cap": {
@@ -2506,291 +2137,102 @@
       "name": "Warrior",
       "description": "Frontline bruiser. High health and defence, hits hard with steel.",
       "pitch": "Steel and stubbornness",
-      "baseStats": {
-        "maxHp": 42,
-        "maxMp": 8,
-        "strength": 9,
-        "intelligence": 3,
-        "dexterity": 5,
-        "defense": 5,
-        "endurance": 8
-      },
-      "growth": {
-        "maxHp": 7,
-        "maxMp": 1
-      },
+      "baseStats": {"maxHp": 42, "maxMp": 8, "strength": 9, "intelligence": 3, "dexterity": 5, "defense": 5, "endurance": 8},
+      "growth": {"maxHp": 7, "maxMp": 1},
       "resource": "endurance",
       "skills": [
-        {
-          "name": "Power Strike",
-          "description": "A crushing blow dealing heavy physical damage.",
-          "unlockLevel": 1
-        },
-        {
-          "name": "Shield Slam",
-          "description": "A staggering bash that can stun the enemy for a second.",
-          "unlockLevel": 3
-        },
-        {
-          "name": "Berserk",
-          "description": "Reckless fury: massive damage, but it costs 8 HP.",
-          "unlockLevel": 6
-        }
+        {"name": "Power Strike", "description": "A crushing blow dealing heavy physical damage.", "unlockLevel": 1},
+        {"name": "Shield Slam", "description": "A staggering bash that can stun the enemy for a second.", "unlockLevel": 3},
+        {"name": "Berserk", "description": "Reckless fury: massive damage, but it costs 8 HP.", "unlockLevel": 6}
       ]
     },
     "mage": {
       "name": "Mage",
       "description": "Glass cannon. Fragile, but Fireball melts anything with a face.",
       "pitch": "Glass cannon, loud spells",
-      "baseStats": {
-        "maxHp": 28,
-        "maxMp": 24,
-        "strength": 3,
-        "intelligence": 10,
-        "dexterity": 4,
-        "defense": 2,
-        "endurance": 3
-      },
-      "growth": {
-        "maxHp": 6,
-        "maxMp": 5
-      },
+      "baseStats": {"maxHp": 28, "maxMp": 24, "strength": 3, "intelligence": 10, "dexterity": 4, "defense": 2, "endurance": 3},
+      "growth": {"maxHp": 6, "maxMp": 5},
       "resource": "mana",
       "skills": [
-        {
-          "name": "Fireball",
-          "description": "Hurls a fireball for heavy magic damage.",
-          "unlockLevel": 1
-        },
-        {
-          "name": "Ignite",
-          "description": "Sets the enemy ablaze, burning it for 3 seconds.",
-          "unlockLevel": 3
-        },
-        {
-          "name": "Frost Nova",
-          "description": "A blast of cold that can freeze the enemy solid.",
-          "unlockLevel": 6
-        }
+        {"name": "Fireball", "description": "Hurls a fireball for heavy magic damage.", "unlockLevel": 1},
+        {"name": "Ignite", "description": "Sets the enemy ablaze, burning it for 3 seconds.", "unlockLevel": 3},
+        {"name": "Frost Nova", "description": "A blast of cold that can freeze the enemy solid.", "unlockLevel": 6}
       ]
     },
     "rogue": {
       "name": "Rogue",
       "description": "Fast and sneaky. Quick on their feet, deadly with a backstab.",
       "pitch": "Fast, sharp, gone",
-      "baseStats": {
-        "maxHp": 34,
-        "maxMp": 12,
-        "strength": 6,
-        "intelligence": 4,
-        "dexterity": 10,
-        "defense": 3,
-        "endurance": 6
-      },
-      "growth": {
-        "maxHp": 6,
-        "maxMp": 2
-      },
+      "baseStats": {"maxHp": 34, "maxMp": 12, "strength": 6, "intelligence": 4, "dexterity": 10, "defense": 3, "endurance": 6},
+      "growth": {"maxHp": 6, "maxMp": 2},
       "resource": "endurance",
       "skills": [
-        {
-          "name": "Backstab",
-          "description": "Strikes a vital spot for heavy dexterity damage.",
-          "unlockLevel": 1
-        },
-        {
-          "name": "Poison Blade",
-          "description": "A coated dagger that leaves the enemy poisoned.",
-          "unlockLevel": 3
-        },
-        {
-          "name": "Shadowstep",
-          "description": "Vanish and reappear behind the enemy for a devastating strike.",
-          "unlockLevel": 6
-        }
+        {"name": "Backstab", "description": "Strikes a vital spot for heavy dexterity damage.", "unlockLevel": 1},
+        {"name": "Poison Blade", "description": "A coated dagger that leaves the enemy poisoned.", "unlockLevel": 3},
+        {"name": "Shadowstep", "description": "Vanish and reappear behind the enemy for a devastating strike.", "unlockLevel": 6}
       ]
     },
     "cleric": {
       "name": "Cleric",
       "description": "Holy support. Sturdy enough, and Mend keeps you in the fight.",
       "pitch": "Holds the line, heals it too",
-      "baseStats": {
-        "maxHp": 42,
-        "maxMp": 18,
-        "strength": 6,
-        "intelligence": 7,
-        "dexterity": 4,
-        "defense": 6,
-        "endurance": 4
-      },
-      "growth": {
-        "maxHp": 6,
-        "maxMp": 4
-      },
+      "baseStats": {"maxHp": 42, "maxMp": 18, "strength": 6, "intelligence": 7, "dexterity": 4, "defense": 6, "endurance": 4},
+      "growth": {"maxHp": 6, "maxMp": 4},
       "resource": "mana",
       "skills": [
-        {
-          "name": "Mend",
-          "description": "Channels light to restore health.",
-          "unlockLevel": 1
-        },
-        {
-          "name": "Smite",
-          "description": "Searing radiance burns the enemy.",
-          "unlockLevel": 3
-        },
-        {
-          "name": "Sanctuary",
-          "description": "A ward of light that heals and purges all ailments.",
-          "unlockLevel": 6
-        }
+        {"name": "Mend", "description": "Channels light to restore health.", "unlockLevel": 1},
+        {"name": "Smite", "description": "Searing radiance burns the enemy.", "unlockLevel": 3},
+        {"name": "Sanctuary", "description": "A ward of light that heals and purges all ailments.", "unlockLevel": 6}
       ]
     },
     "ranger": {
       "name": "Ranger",
       "description": "Wilds-born archer. Fast on their feet, deadly from a distance.",
       "pitch": "Death at a distance",
-      "baseStats": {
-        "maxHp": 36,
-        "maxMp": 10,
-        "strength": 5,
-        "intelligence": 4,
-        "dexterity": 9,
-        "defense": 3,
-        "endurance": 7
-      },
-      "growth": {
-        "maxHp": 6,
-        "maxMp": 1
-      },
+      "baseStats": {"maxHp": 36, "maxMp": 10, "strength": 5, "intelligence": 4, "dexterity": 9, "defense": 3, "endurance": 7},
+      "growth": {"maxHp": 6, "maxMp": 1},
       "resource": "endurance",
       "skills": [
-        {
-          "name": "Aimed Shot",
-          "description": "A measured arrow to a weak point for heavy dexterity damage.",
-          "unlockLevel": 1
-        },
-        {
-          "name": "Barbed Arrow",
-          "description": "A cruel arrowhead that leaves the wound poisoned.",
-          "unlockLevel": 3
-        },
-        {
-          "name": "Rain of Arrows",
-          "description": "The sky darkens. Everything under it regrets something.",
-          "unlockLevel": 6
-        }
+        {"name": "Aimed Shot", "description": "A measured arrow to a weak point for heavy dexterity damage.", "unlockLevel": 1},
+        {"name": "Barbed Arrow", "description": "A cruel arrowhead that leaves the wound poisoned.", "unlockLevel": 3},
+        {"name": "Rain of Arrows", "description": "The sky darkens. Everything under it regrets something.", "unlockLevel": 6}
       ]
     },
     "paladin": {
       "name": "Paladin",
       "description": "Armoured faith. Takes the hits, returns them blessed, mends the rest.",
       "pitch": "Armour outside, faith inside",
-      "baseStats": {
-        "maxHp": 44,
-        "maxMp": 14,
-        "strength": 8,
-        "intelligence": 5,
-        "dexterity": 3,
-        "defense": 6,
-        "endurance": 5
-      },
-      "growth": {
-        "maxHp": 7,
-        "maxMp": 2
-      },
+      "baseStats": {"maxHp": 44, "maxMp": 14, "strength": 8, "intelligence": 5, "dexterity": 3, "defense": 6, "endurance": 5},
+      "growth": {"maxHp": 7, "maxMp": 2},
       "resource": "mana",
       "skills": [
-        {
-          "name": "Judgement",
-          "description": "A blessed blow of righteous strength.",
-          "unlockLevel": 1
-        },
-        {
-          "name": "Lay on Hands",
-          "description": "Healing light through gauntleted palms.",
-          "unlockLevel": 3
-        },
-        {
-          "name": "Consecrate",
-          "description": "Holy fire that clings: damage now, burning after.",
-          "unlockLevel": 6
-        }
+        {"name": "Judgement", "description": "A blessed blow of righteous strength.", "unlockLevel": 1},
+        {"name": "Lay on Hands", "description": "Healing light through gauntleted palms.", "unlockLevel": 3},
+        {"name": "Consecrate", "description": "Holy fire that clings: damage now, burning after.", "unlockLevel": 6}
       ]
     },
     "necromancer": {
       "name": "Necromancer",
       "description": "Rot scholar. Frail, patient, and everything they touch keeps dying.",
       "pitch": "Everything they touch keeps dying",
-      "baseStats": {
-        "maxHp": 30,
-        "maxMp": 22,
-        "strength": 3,
-        "intelligence": 9,
-        "dexterity": 4,
-        "defense": 2,
-        "endurance": 3
-      },
-      "growth": {
-        "maxHp": 6,
-        "maxMp": 5
-      },
+      "baseStats": {"maxHp": 30, "maxMp": 22, "strength": 3, "intelligence": 9, "dexterity": 4, "defense": 2, "endurance": 3},
+      "growth": {"maxHp": 6, "maxMp": 5},
       "resource": "mana",
       "skills": [
-        {
-          "name": "Soul Bolt",
-          "description": "A lash of stolen life for heavy magic damage.",
-          "unlockLevel": 1
-        },
-        {
-          "name": "Blight",
-          "description": "A creeping rot that poisons for 4 seconds.",
-          "unlockLevel": 3
-        },
-        {
-          "name": "Grave Chill",
-          "description": "The cold of the tomb: damage, and the enemy may freeze in fear.",
-          "unlockLevel": 6
-        }
+        {"name": "Soul Bolt", "description": "A lash of stolen life for heavy magic damage.", "unlockLevel": 1},
+        {"name": "Blight", "description": "A creeping rot that poisons for 4 seconds.", "unlockLevel": 3},
+        {"name": "Grave Chill", "description": "The cold of the tomb: damage, and the enemy may freeze in fear.", "unlockLevel": 6}
       ]
     }
   },
   "skillRoots": {
-    "warrior": [
-      "warrior_power_strike",
-      "warrior_shield_slam",
-      "warrior_berserk"
-    ],
-    "mage": [
-      "mage_fireball",
-      "mage_ignite",
-      "mage_frost_nova"
-    ],
-    "rogue": [
-      "rogue_backstab",
-      "rogue_poison_blade",
-      "rogue_shadowstep"
-    ],
-    "cleric": [
-      "cleric_mend",
-      "cleric_smite",
-      "cleric_sanctuary"
-    ],
-    "ranger": [
-      "ranger_aimed_shot",
-      "ranger_barbed_arrow",
-      "ranger_rain"
-    ],
-    "paladin": [
-      "paladin_judgement",
-      "paladin_lay_on_hands",
-      "paladin_consecrate"
-    ],
-    "necromancer": [
-      "necro_soul_bolt",
-      "necro_blight",
-      "necro_grave_chill"
-    ]
+    "warrior": ["warrior_power_strike", "warrior_shield_slam", "warrior_berserk"],
+    "mage": ["mage_fireball", "mage_ignite", "mage_frost_nova"],
+    "rogue": ["rogue_backstab", "rogue_poison_blade", "rogue_shadowstep"],
+    "cleric": ["cleric_mend", "cleric_smite", "cleric_sanctuary"],
+    "ranger": ["ranger_aimed_shot", "ranger_barbed_arrow", "ranger_rain"],
+    "paladin": ["paladin_judgement", "paladin_lay_on_hands", "paladin_consecrate"],
+    "necromancer": ["necro_soul_bolt", "necro_blight", "necro_grave_chill"]
   },
   "places": {
     "overworld": "The Ashenreach",
@@ -2831,120 +2273,32 @@
     "vault_4": "The Kings' Armoury",
     "vault_5": "The Old Kings' Hoard"
   },
-  "townSpawn": {
-    "mapId": "town",
-    "x": 40,
-    "y": 30,
-    "facing": "down"
-  },
-  "innRest": {
-    "mapId": "town_inn",
-    "x": 2,
-    "y": 3,
-    "facing": "down"
-  },
+  "townSpawn": {"mapId": "town", "x": 40, "y": 30, "facing": "down"},
+  "innRest": {"mapId": "town_inn", "x": 2, "y": 3, "facing": "down"},
   "sets": {
     "oilskin": {
       "name": "Saltmere Oilskin",
       "region": "coast",
-      "pieces": [
-        "oilskin_hood",
-        "oilskin_coat",
-        "oilskin_gloves",
-        "oilskin_boots",
-        "saltwood_buckler"
-      ],
-      "bonuses": {
-        "3": {
-          "grants": {
-            "dexterity": 2
-          }
-        },
-        "5": {
-          "grants": {
-            "dexterity": 3
-          },
-          "armor": 3,
-          "quirk": "quick_roll"
-        }
-      }
+      "pieces": ["oilskin_hood", "oilskin_coat", "oilskin_gloves", "oilskin_boots", "saltwood_buckler"],
+      "bonuses": {"3": {"grants": {"dexterity": 2}}, "5": {"grants": {"dexterity": 3}, "armor": 3, "quirk": "quick_roll"}}
     },
     "blackiron": {
       "name": "Blackiron Plate",
       "region": "mines",
-      "pieces": [
-        "blackiron_helm",
-        "blackiron_plate",
-        "blackiron_gauntlets",
-        "blackiron_sabatons",
-        "blackiron_bulwark"
-      ],
-      "bonuses": {
-        "3": {
-          "grants": {
-            "strength": 2
-          }
-        },
-        "5": {
-          "grants": {
-            "strength": 3
-          },
-          "armor": 4,
-          "quirk": "steadfast"
-        }
-      }
+      "pieces": ["blackiron_helm", "blackiron_plate", "blackiron_gauntlets", "blackiron_sabatons", "blackiron_bulwark"],
+      "bonuses": {"3": {"grants": {"strength": 2}}, "5": {"grants": {"strength": 3}, "armor": 4, "quirk": "steadfast"}}
     },
     "warden": {
       "name": "Greyhold Warden",
       "region": "castle",
-      "pieces": [
-        "warden_helm",
-        "warden_hauberk",
-        "warden_gloves",
-        "warden_boots",
-        "warden_kite"
-      ],
-      "bonuses": {
-        "3": {
-          "grants": {
-            "strength": 1,
-            "dexterity": 1
-          }
-        },
-        "5": {
-          "grants": {
-            "strength": 2,
-            "dexterity": 2
-          },
-          "armor": 4,
-          "quirk": "first_block"
-        }
-      }
+      "pieces": ["warden_helm", "warden_hauberk", "warden_gloves", "warden_boots", "warden_kite"],
+      "bonuses": {"3": {"grants": {"strength": 1, "dexterity": 1}}, "5": {"grants": {"strength": 2, "dexterity": 2}, "armor": 4, "quirk": "first_block"}}
     },
     "frostweave": {
       "name": "Frostweave",
       "region": "frost",
-      "pieces": [
-        "frost_hood",
-        "frostweave_robe",
-        "frost_mitts",
-        "frost_boots",
-        "frost_ward"
-      ],
-      "bonuses": {
-        "3": {
-          "grants": {
-            "intelligence": 2
-          }
-        },
-        "5": {
-          "grants": {
-            "intelligence": 3
-          },
-          "armor": 4,
-          "quirk": "chill"
-        }
-      }
+      "pieces": ["frost_hood", "frostweave_robe", "frost_mitts", "frost_boots", "frost_ward"],
+      "bonuses": {"3": {"grants": {"intelligence": 2}}, "5": {"grants": {"intelligence": 3}, "armor": 4, "quirk": "chill"}}
     }
   }
 }

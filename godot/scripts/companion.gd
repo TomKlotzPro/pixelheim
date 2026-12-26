@@ -155,7 +155,7 @@ func go() -> void:
 		queue_free()
 		return
 	var fade := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	fade.tween_property(self, "modulate:a", 0.0, World.LINE_FADE)
+	fade.tween_property(self, "modulate:a", 0.0, HandOver.LINE_FADE)
 	fade.tween_callback(queue_free)
 
 

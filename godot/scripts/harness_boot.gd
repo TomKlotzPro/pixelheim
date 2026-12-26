@@ -1,11 +1,9 @@
 class_name HarnessBoot
 ## areas: all
-## The screenshot harness's boot (PIX-357): a `--screenshot` run's throwaway
-## hero and settings, and the presets its flows ask for before the first map
-## is drawn (`--town-tier`, `--built`, `--bells`...). world.gd and GameState
-## used to read these flags themselves, and 11 of 23 edits to world.gd were
-## presets; now world._ready calls `boot` in GameState.boot's place, then
-## `before_first_map`, and only in a harness run.
+## The screenshot harness's boot: a `--screenshot` run's throwaway hero and
+## settings, and the presets its flows ask for before the first map is drawn
+## (`--town-tier`, `--built`, `--bells`...). WorldBoot.wake calls `boot` in
+## GameState.boot's place, then `before_first_map`, and only in a harness run.
 
 ## The level a harness run's hero comes home to the Night of Bells at
 ## (`--bells`, PIX-253 step 9): the story's, about 13.
@@ -34,8 +32,9 @@ static func failed_to_load(tree: SceneTree, scripts: Array) -> bool:
 
 
 ## A harness run's GameState.boot: `state` (GameState) plays a fresh
-## throwaway hero, seeded, its settings read but never written, unless
-## `--slot N` names a slot; once per session, as GameState.boot.
+## throwaway hero, seeded, with a new player's settings, none written,
+## unless `--slot N` names a slot (then the player's own); once per session,
+## as GameState.boot.
 static func boot(flags: HarnessFlags, state: Node) -> void:
 	if not state.begin_boot():
 		return
@@ -46,9 +45,12 @@ static func boot(flags: HarnessFlags, state: Node) -> void:
 	# stepped frames (tools/flows.sh), a flow is the same run each time.
 	# `--dice N` throws others: a balance pass measures a fight over several.
 	seed(GameState.HARNESS_SEED + int(flags.value("--dice", "0")))
+	var own := flags.has("--slot")
+	if not own:
+		state.settings.path = "user://no-settings.cfg"
 	state.settings.load_file()
 	# `--lang xx` picks the run's language (PIX-195).
-	Text.apply(flags.value("--lang", state.settings.language))
+	Text.apply(flags.value("--lang", state.settings.language if own else "en"))
 	# `--pseudo`: every string stretched a third longer and accented, to see
 	# where a longer language would overflow (PIX-195).
 	if flags.has("--pseudo"):
@@ -57,15 +59,11 @@ static func boot(flags: HarnessFlags, state: Node) -> void:
 		TranslationServer.set_locale("fr")
 		Text.forget()
 	var loaded := {}
-	if flags.has("--slot"):
+	if own:
 		state.slot = clampi(int(flags.value("--slot")), 1, SaveSlots.SLOT_COUNT)
 	else:
 		state.slot = GameState.NO_SLOT
 		state.settings.read_only = true
-		# The default soundtrack, whatever the player's: a flow names its files.
-		state.settings.soundtrack = GameSettings.SOUNDTRACKS[0]
-		# And the HUD's own rules, whatever the player keeps shown.
-		state.settings.hud_always = false
 		# `still`: the run with Reduce motion on, as a player can set it.
 		if flags.has("still"):
 			state.settings.reduce_motion = true
@@ -128,7 +126,7 @@ static func _reboot(tree: SceneTree) -> void:
 	InventoryState._uid_counter = 0
 	Dissolve.held_at = -1.0
 	# The shader warm-up's list, fresh for each flow (a harness world doesn't
-	# warm, World._spawn_player; a test that makes a ShaderWarm does).
+	# warm, WorldBoot.wake; a test that makes a ShaderWarm does).
 	ShaderWarm.done = false
 	preload("res://scripts/title_screen.gd")._risen = false
 	preload("res://scripts/options_screen.gd").back_at = -1

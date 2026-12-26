@@ -71,7 +71,7 @@ func field_grudge(report: HarnessReport) -> String:
 			var map := screen as MapScreen
 			var held := GameState.spoils.grudge()
 			var home := Grudge.home(held)
-			if not home.is_empty() and Vector2i(home["x"], home["y"]) + map.painting.at_of(home["mapId"]) == map.painting.grudge_lair():
+			if not home.is_empty() and Vector2i(home["x"], home["y"]) + map.painting.at_of(home["mapId"]) == map.painting.places.grudge_lair():
 				var called := Grudge.called(held)
 				var keyed := map.legend.get_children().any(func(entry: Node) -> bool: return (entry.get_child(1) as Label).text == called)
 				said.append("marked:%s" % called if keyed else "marked")
