@@ -119,6 +119,10 @@ func test_carts_run_along_a_lane_not_over_a_square() -> void:
 	assert_eq(RoadShape.lane_of(crossing, _past(), Vector2i(5, 6)), [], "where two roads cross")
 	assert_eq(_texel(RoadShape.image_of(down, _past(), Vector2i(12, 12)), Vector2i(5, 6)).b, 1.0, "ruts down the lane")
 	assert_eq(_texel(RoadShape.image_of(square, _past(), Vector2i(12, 12)), Vector2i(5, 5)).b, 0.0, "none over the square")
+	var stub := RoadShape.image_of(_field(_rect(Vector2i(4, 0), Vector2i(6, 8))), _past("grass", [4, 5, 6]), Vector2i(12, 12))
+	assert_eq(_texel(stub, Vector2i(5, 3)).b, 1.0, "down a lane that ends in the grass")
+	for y: int in [6, 7, 8]:
+		assert_eq(_texel(stub, Vector2i(5, y)).b, 0.0, "but none by its end, where they would run in rings (row %d)" % y)
 
 
 ## A road running out over a map's edge into the map beside reads as the

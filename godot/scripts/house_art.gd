@@ -53,7 +53,7 @@ const FIRES := {"morvax_forge": 96.0, "iron_small": 52.0}
 const CANDLE_REACH := 30.0
 ## What burns in the open among the places (WorldArt's `places`), and how far its
 ## fire lights the ground; it burns by day too, as the forge's does.
-const HEARTHS := {"forge_stack": 72.0, "brazier": 80.0, "campfire": 80.0, "tent_mess": 56.0}
+const HEARTHS := {"forge_stack": 72.0, "campfire": 80.0}
 ## The standing stones' sign: a cold light that never flickers, and its reach.
 const SIGNS := {"standing_stone": 34.0}
 ## How fast what moves of a place plays: a fire, the ship on the swell.
@@ -245,7 +245,7 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 	# A house's lantern, a gate's or its two torches. Morvax's lamp is that
 	# fire itself, in the mouth of the rock.
 	var spilt: Array = []
-	for flame: Variant in [facts.get("lamp"), facts.get("flame"), facts.get("flame2")]:
+	for flame: Variant in [facts.get("lamp"), facts.get("flame")]:
 		if flame != null:
 			spilt.append(float(flame[0]))
 			if HEARTHS.has(piece):
@@ -256,6 +256,13 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 				continue
 			if piece != "morvax_forge":
 				root.set_meta("halo", _lantern(view, point(piece, at, flame)))
+	# A gate's other torch: the two throw one light, from between them (a light
+	# each crowded the ground's blocks, test_night_light).
+	if facts.has("flame2"):
+		var other := point(piece, at, facts["flame2"])
+		view._add_halo(other, MapView.LAMP_HALO - 3, MapView.LAMP_HALO_PEAK)
+		var light: Node2D = root.get_meta("halo").get_meta("light")
+		light.position.x = (light.position.x + other.x) / 2.0
 	if int(facts.get("frames", 1)) == 1:
 		glaze(view, root, piece, spilt, family not in [FAR, Rampart.FAMILY])
 	if facts.has("beam"):

@@ -944,6 +944,11 @@ func _add_field_decor(cell: Vector2i) -> void:
 		choice = Woods.under_snow(choice)
 	elif burns:
 		choice = Woods.burnt(choice)
+	# No tree one walks through grows before what must be seen: a dead one
+	# stood over Brann's face in Blackiron. (What blocks keeps clear of it
+	# already, _solid_scatter.)
+	if Woods.is_tree(choice) and not solid_scatter.has(cell) and Woods.hides(choice, in_sight(cell)):
+		return
 	field[cell] = choice
 	if solid_scatter.has(cell):
 		_add_solid_decor(choice, cell)
@@ -1010,9 +1015,14 @@ func _grown(cell: Vector2i, kinds: Dictionary) -> String:
 	var runs_on := (func(step: Vector2i) -> bool: return kept.burnt_read.has(cell + step)) if kinds == Woods.BURNT \
 		else (func(step: Vector2i) -> bool: return _wooded(cell + step, far))
 	var over := func(step: Vector2i) -> bool: return _wooded(cell + step, far) or _lies(cell + step) in OVERGROWN
-	var in_sight := func(step: Vector2i) -> bool: return bare.has(cell + step) or clearing.has(cell + step) or worked.has(cell + step) or patches.has(cell + step)
 	var wet := func() -> bool: return WET.any(func(step: Vector2i) -> bool: return _lies(cell + step) == "water")
-	return Woods.grows(_plane(cell), kinds, runs_on, over, in_sight, wet)
+	return Woods.grows(_plane(cell), kinds, runs_on, over, in_sight(cell), wet)
+
+
+## Whether something lies that many cells from `cell` that no tree may hide
+## (`bare`, a clearing, a field, today's patches).
+func in_sight(cell: Vector2i) -> Callable:
+	return func(step: Vector2i) -> bool: return bare.has(cell + step) or clearing.has(cell + step) or worked.has(cell + step) or patches.has(cell + step)
 
 
 ## Whether a wood covers `cell`, the map's or past its edges: there as the

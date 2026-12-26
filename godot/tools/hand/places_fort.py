@@ -367,7 +367,7 @@ def tent_mess():
         for i, (x, y) in enumerate(slack(x0, 41, x1, g - 3)):
             c.dot(x, y, C(HEMP, 4 if i % 3 else 2))
         c.rect(x1 - 1, g - 4, x1, g - 1, C(GREY, 3)); c.rect(x1, g - 4, x1, g - 1, C(GREY, 1))
-    return stand(c, 46, [3, 2], ('door', 28, 44, 63, g), soil='yard', flame=[46, 66], sway=[[10, 40, 15, 30], [66, 40, 15, 30]])
+    return stand(c, 46, [3, 2], ('door', 28, 44, 63, g), soil='yard', sway=[[10, 40, 15, 30], [66, 40, 15, 30]])
 
 
 def mined():

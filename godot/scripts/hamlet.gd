@@ -75,7 +75,7 @@ const DRESSING := {
 		# and the anchor she lost here once.
 		{"art": "ship", "cell": Vector2i(20, 31), "moored": true},
 		{"art": "buoy", "cell": Vector2i(36, 31), "moored": true},
-		{"art": "anchor", "cell": Vector2i(41, 24)},
+		{"art": "anchor", "cell": Vector2i(43, 24)},
 	],
 	"greyhold": [
 		{"art": "kitchen_garden_1", "cell": Vector2i(17, 22), "flat": true},
@@ -100,12 +100,11 @@ const DRESSING := {
 		{"art": "grindstone", "cell": Vector2i(42, 23)},
 		{"art": "dummy", "cell": Vector2i(33, 21)},
 		{"art": "handcart", "cell": Vector2i(26, 14)},
-		# The camp in the yard: the mess tent and its fire, a ballista that looks
-		# at the pass, a brazier each side of the way in.
+		# The camp in the yard: the mess tent by its fire, a ballista that looks
+		# at the pass.
 		{"art": "tent_mess", "cell": Vector2i(44, 16)},
 		{"art": "campfire", "cell": Vector2i(42, 17)},
 		{"art": "ballista", "cell": Vector2i(29, 24)},
-		{"art": "brazier", "cell": Vector2i(30, 9)},
 	],
 	"frostgate": [
 		# PIX-400: firewood stacked by the hermit's hut and his woodshed, a
@@ -115,7 +114,7 @@ const DRESSING := {
 		{"art": "sledge", "cell": Vector2i(21, 39)},
 		{"art": "ski_rack", "cell": Vector2i(20, 36)},
 		{"art": "snowman", "cell": Vector2i(14, 42)},
-		{"art": "fur_rack", "cell": Vector2i(41, 40)},
+		{"art": "fur_rack", "cell": Vector2i(38, 44)},
 		# Ice cut by the lake for the summer, and the pass's own way marks.
 		{"art": "ice_block", "cell": Vector2i(31, 24)},
 		{"art": "cairn", "cell": Vector2i(28, 12)},

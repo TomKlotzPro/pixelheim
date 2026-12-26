@@ -74,8 +74,8 @@ const PIECES := [
 	{"art": "scarecrow", "cell": Vector2i(40, 36), "set": "farmstead", "age": 1},
 	# The Village: lamps along the road out of the gate, hay between the
 	# plots (by the road, over the gate's west lamp, it sat on its lantern).
-	{"lamp": true, "cell": Vector2i(46, 37), "set": "wayside", "age": 2},
-	{"lamp": true, "cell": Vector2i(50, 37), "set": "wayside", "age": 2},
+	{"lamp": true, "cell": Vector2i(45, 36), "set": "wayside", "age": 2},
+	{"lamp": true, "cell": Vector2i(51, 36), "set": "wayside", "age": 2},
 	{"grows": "hay_bale", "cell": Vector2i(40, 38), "set": "farmstead", "age": 2},
 	# The Town: the orchard's first rows and the farmstead's yard below the
 	# south wall.
@@ -98,10 +98,10 @@ const PIECES := [
 	{"art": "basket", "cell": Vector2i(52, 57), "set": "farmstead", "age": 4},
 	{"grows": "hay_rick", "cell": Vector2i(35, 38), "set": "farmstead", "age": 4},
 	{"art": "scarecrow", "cell": Vector2i(56, 60), "set": "farmstead", "age": 4},
-	# Off column 46 at row 35: a lamp there stands its lantern over the
-	# gate fork's signpost at (46, 34) (test_farmland).
-	{"lamp": true, "cell": Vector2i(45, 35), "set": "wayside", "age": 4},
-	{"lamp": true, "cell": Vector2i(51, 35), "set": "wayside", "age": 4},
+	# Along the great road, either side of the fork: a third pair before the
+	# gate drowned its road in light.
+	{"lamp": true, "cell": Vector2i(42, 34), "set": "wayside", "age": 4},
+	{"lamp": true, "cell": Vector2i(54, 34), "set": "wayside", "age": 4},
 ]
 
 

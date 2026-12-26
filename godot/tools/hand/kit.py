@@ -107,6 +107,8 @@ PAINTBOX = {
     # paint on a house after ten winters: red lead and woad (masonry.py); tone for tone 'red' and 'blue'
     'madder':  ['451f38', '6f2d3e', '9a4343', 'bd6450', 'dfa27a'],
     'woad':    ['28295a', '39508a', '5580ac', '88b0ca', 'c8e0e2'],
+    # what a tent is made of (tents.py): hemp canvas after a few summers
+    'canvas':  ['47384f', '6c5a62', '97806f', 'bfa585', 'dcc79d', 'f3e6c1'],
     # the walls, gates and mouths of the places (places.py): Greyhold's stone, a reef's rock, its silt, the mine's earth, old ice, the kings' stone and their gold
     'keep':    ['28243f', '413f5e', '5d5f7d', '7e839b', 'a3a8b5', 'cbcdc8'],
     'reef':    ['16243f', '1f3f55', '2f6068', '4a857d', '7aac93', 'b9d3ae'],

@@ -465,8 +465,9 @@ void fragment() {
 	} else {
 		NORMAL_MAP = RELIEF_FLAT;
 	}
-	if (canopy && kind == KIND_TONE && tinted(tint.rgb, SNOW_TINT)) {
-		base.rgb = CANOPY_SNOW;
+	if (canopy) {
+		base.rgb = kind == KIND_TONE && tinted(tint.rgb, SNOW_TINT) ? CANOPY_SNOW : CANOPY_DARK;
+		base.rgb = meadow_life ? wood_floor(art, broad, fine, base.rgb) : base.rgb;
 	}
 	vec3 own = base.rgb;
 	if (world_tone.w > 0.0 && kind != KIND_TONE) {

@@ -197,6 +197,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.decor_still.set_shader_parameter("relief_tiles", false)
 	view.canopy = _toning(view)
 	view.canopy.set_shader_parameter("canopy", true)
+	view.kept.grow_meadow(view.canopy)
 	view.canopy.set_shader_parameter("relief_form", Relief.DOMED)
 	view.crown_layer = MapView.tile_layer_of(PunyTerrain.tileset())
 	view.crown_layer.position = view.ground_layer.position

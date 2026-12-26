@@ -1,5 +1,5 @@
 """A small hand-drawing kit: shapes and strokes put on a 64x64 grid of art pixels, no blending.
-README.md says how to use it, portraits.py is it used. `python kit.py out.png` draws a face from the helpers alone, as a check."""
+sitter.py draws the talkers with it, tools/beasts the great beasts, the title and the opening take its curves."""
 import colorsys, math
 from PIL import Image, ImageDraw
 N = 64
@@ -115,68 +115,14 @@ def ramp(mid):
         out.append('%02x%02x%02x' % tuple(round(c * 255) for c in colorsys.hsv_to_rgb((a % 360) / 360, min(1, s * ks), w)))
     return out
 
-# ---------------------------------------------------------------- a face. Its points go round (0, 0): eyes at y 2, nose to 10, mouth 13, chin 18
+# ---------------------------------------------------------------- a head for the beasts. Its points go round (0, 0): eyes at y 2, nose to 10, mouth 13, chin 18
 def head(deg, at, k=1):
     """T, o, dot: points of a tilted head, one point, one pixel."""
     T = lambda pts: turn([(q[0] * k, q[1] * k, *q[2:]) for q in pts], deg, at)
     o = lambda x, y: T([(x, y)])[0][:2]
     return T, o, lambda x, y: tuple(map(math.floor, o(x, y)))
 
-def eye(p, T, f, x, skin, iris, y=1.6, w=3.7, lid=.5, look=1):
-    """An eye at (x, y) of the face `f`: lid 0 is wide awake, 1 nearly shut; look -1 is left, 1 right."""
-    h = 1.2 + 2.6 * (1 - lid); c = T([(x + look, y + h / 2)])[0]; q = (math.floor(c[0]), math.floor(c[1]))
-    p.put(fill(T([(x - w, y - .8), (x, y - 2.4), (x + w, y - 1), (x + w, y + .6), (x - w, y + .6)])), skin[2], f)
-    white = brush(T([(x - w + 1.1, y + h / 2), (x, y + h / 2 + .2), (x + w - 1.1, y + h / 2)]), h * .75, h, h * .75); p.put(white, WHT, f)
-    on = white | {(q[0], q[1]), (q[0] + 1, q[1])}
-    p.put({(q[0] + i, q[1] + j) for i in (0, 1) for j in (-1, 0, 1)}, iris, on); p.put({(q[0] + 1, q[1]), (q[0] + 1, q[1] - 1)}, DRK, on)
-    p.put(stroke(T([(x - w, y + .3), (x, y - .5), (x + w, y)])), DRK, f); p.put(stroke(T([(x - w + 1.3, y + h + .9), (x, y + h + 1.3), (x + w - 1.3, y + h + .7)])), skin[3], f)
-
-def brow(p, T, f, pts, hair, bushy=False):
-    """Through three points: a plain one is a line of the hair's shade, a bushy one a shape with its own light."""
-    if not bushy: return p.put(brush(T(pts), 1, 2, 1.5), hair[3], f)
-    b = p.part(brush(T(pts), 2, 3.4, 2.4), hair[1], DRK); p.put(brush(T([(x, y - .8) for x, y in pts]), 0, 1.4, 0), hair[0], b)
-
 def ear(p, T, side, skin, k=1, y=1.5):
     """side -1 left (lit), 1 right; k its size. Before the face: the face covers its root."""
     s = side; a = lambda pts: T([(s * (11 + (u - 11) * k), y + v * k) for u, v in pts])
     m = p.part(fill(a([(11, -4.5), (16, -6), (18.4, -1.5), (16.4, 3.5), (14, 6.5), (11, 5.5)])), skin[1 if s < 0 else 2], skin[4]); p.put(fill(a([(12, -2.5), (15.8, -3.5), (15.6, .5), (12, 3.5)])), skin[3], m)
-
-def jaw(T): return fill(T([(-14, 9), (-10, 11.6), (-6, 10.8), (0, 12.2), (6, 10.4), (10, 10.6), (14, 8), (12, 14), (7, 18.5), (0, 20), (-7, 19.4), (-12.5, 15)]))
-
-def stubble(p, T, f, lit, shade, skin):
-    """A shaved dark beard: one flat tone in the light, one in the shade. Before the mouth."""
-    m = jaw(T) & f; dark = {q for q in m if p.px[q] in skin[3:]}; p.put(m - dark, lit); p.put(dark, shade)
-
-def bristles(p, T, f, c): p.put({q for q in jaw(T) & f if (q[0] + 2 * q[1]) % 5 == 0}, c)
-
-# A fist, knuckles up, for a cheek or a mug: p.rows(x, y, FIST, dict(zip('abcde', skin)))
-FIST = ['...eeeeeeeee...', '..eabeabeabee..', '.eabbeabeabebe.', '.ebbbebbebbebce', '.ebbcebcebcecce', '.ebccebcebcecde', '..eeeeeeeeecdde',
-        '.eabbbbbbceccde', '.ebbbbbbcceccde', '..eccccccecccde', '...eeeeeecccdde', '.......eccccde.']
-
-def check(pics, out, refs=()):
-    """The sheet to judge by: each at 3x on parchment, alone in black, and on grass; refs are pictures from the game (3x) beside them."""
-    pics = list(pics); s = Image.new('RGBA', (14 + 206 * len(pics) + (400 if refs else 0), 630), rgba('f3e6c4')); ImageDraw.Draw(s).rectangle((0, 420, s.width, 630), fill=rgba('5f7a3a'))
-    for i, p in enumerate(pics):
-        a, b = (p.image(k).resize((N * 3, N * 3), 0) for k in (False, True))
-        for im, y in ((a, 14), (b, 218), (a, 430)): s.alpha_composite(im, (14 + 206 * i, y))
-    y = 14
-    for r in refs: s.paste(r.convert('RGB'), (24 + 206 * len(pics), y)); y += r.height + 10
-    s.save(out)
-
-if __name__ == '__main__':
-    import sys
-    pics = []
-    for n, (skin, lid) in enumerate((('pale', .2), ('plain', .5), ('tan', .5), ('brown', .8))):
-        p, S, C = Pic(), SKIN[skin], ramp(('6fa8d8', '4f8f3a', 'b03a2e', 'd9b23a')[n]); H = ramp(('d8a845', 'c4602a', '84321f', '3a3238')[n]); T, o, dot = head((-6, 4, -3, 8)[n], (31, 27))
-        b = p.part(fill([(22, 46), (8, 52), (2, 68, 1), (62, 68, 1), (56, 52), (42, 46)]), C[2], C[4]); p.put(brush([(19, 48), (8, 54), (5, 66)], 2, 5, 4), C[1], b); p.put(fill([(46, 50), (56, 53), (62, 68, 1), (48, 68, 1)]), C[3], b)
-        p.part(fill([(25, 40), (25, 48), (31, 54), (37, 48), (37, 40)]), S[3], C[4])
-        for s in (-1, 1): ear(p, T, s, S)
-        f = p.part(fill(T([(-12, -8), (-12.6, 2), (-10, 11), (-4, 17.6), (0, 18.4), (4, 17.6), (10, 11), (12.6, 2), (12, -8), (0, -14)])), S[1], S[4]); p.ball(f, o(-1, 1), (15, 21), S, (.965, .55, .02, -.45)); p.tidy(f)
-        if n > 1: stubble(p, T, f, S[3], S[4], S)
-        for x in (-6, 6): eye(p, T, f, x, S, '4a6a8c', lid=lid)
-        brow(p, T, f, [(-10, -2.6), (-6, -4.4), (-2.6, -3)], H, n == 3); brow(p, T, f, [(2.6, -2.2), (6, -3), (10, -1.6)], H, n == 3)
-        p.put(stroke(T([(-1.8, 9.4), (.4, 10), (2.6, 9)])), S[3], f); p.put(stroke(T([(-5, 13), (0, 14), (6, 12)])), DRK, f)
-        h = p.part(fill(T([(-14, 0, 1), (-15, -10), (-6, -19), (7, -19), (15, -10), (14, 0, 1), (11, -6, 1), (2, -8), (-10, -5, 1)])), H[2], S[4]); p.put(brush(T([(-12, -5), (-9, -13), (0, -17)]), 1, 5, 1), H[1], h); p.put(brush(T([(12, -4), (12, -11), (6, -16)]), 2, 3, 0), H[3], h)
-        assert len(set(p.px.values())) <= 40 and p.image().size == (N, N) and set(p.image().getchannel('A').getdata()) == {0, 255}
-        pics.append(p)
-    check(pics, sys.argv[1])

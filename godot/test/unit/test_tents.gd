@@ -18,7 +18,7 @@ const CAMPS := {
 	"traveller_snow": ["frost_1", "frost_2", "road_1", "road_2", "road_3"],
 }
 const FRIENDS := ["sela", "mabel", "iva", "fair_teal", "fair_red"]
-const SIDE := 48
+const TILE := MapView.TILE
 
 var _steps: float
 var _slain: Array[String]
@@ -38,30 +38,73 @@ func test_each_tent_is_drawn_whole_on_its_two_cells() -> void:
 	var names := CAMPS.keys() + FRIENDS
 	for name: String in names:
 		assert_false(TentArt.about(name).is_empty(), "%s in tents.json" % name)
-	assert_eq(TentArt._about.size(), names.size(), "and no tent nobody sleeps in")
-	for name: String in TentArt._about:
-		var day := (load(TentArt.ART % name) as Texture2D).get_image()
-		var lit := (load(TentArt.ART % (name + "_lit")) as Texture2D).get_image()
-		assert_eq([day.get_size(), lit.get_size()], [Vector2i(SIDE, SIDE), Vector2i(SIDE, SIDE)], name)
+	assert_eq(TentArt.names().size(), names.size(), "and no tent nobody sleeps in")
+	for name: String in TentArt.names():
+		var day := WorldArt.texture(TentArt.FAMILY, name).get_image()
+		var lit := WorldArt.texture(TentArt.FAMILY, name, 0, true).get_image()
+		var whole := Rect2i(Vector2i.ZERO, day.get_size())
+		assert_eq(lit.get_size(), whole.size, name)
 		var inked := day.get_used_rect()
-		assert_eq(inked.end.y, SIDE, "%s stands on its ground line" % name)
-		assert_gt(inked.position.y, 0, "%s: its top not cut" % name)
+		assert_eq(inked, whole.grow(-1), "%s: cut on no side" % name)
+		# Its two cells, in its picture.
+		var cells := Rect2i(Vector2i(-TentArt.corner(name)), Vector2i(2 * TILE, TILE))
+		assert_eq(inked.end.y, cells.end.y, "%s stands on its ground line" % name)
+		assert_true(cells.grow_individual(TILE, 4 * TILE, TILE, 0).encloses(inked), "%s: no more than a cell past its own" % name)
 		var astray := 0
 		var shining := 0
-		for y in SIDE:
-			for x in SIDE:
+		for y in whole.size.y:
+			for x in whole.size.x:
 				if lit.get_pixel(x, y).a > 0.0:
 					shining += 1
 					astray += int(day.get_pixel(x, y).a == 0.0)
 		assert_eq(astray, 0, "%s: it shines within its outline" % name)
 		assert_gt(shining, 0, "%s: somebody is home" % name)
 		var facts := TentArt.about(name)
-		assert_lte((facts["flaps"] as Array).size(), 2, name)
+		assert_between((facts["flaps"] as Array).size(), 1, 2, "%s: something of it moves in the wind" % name)
 		for flap: Array in facts["flaps"]:
-			assert_true(Rect2i(0, 0, SIDE, SIDE).encloses(Rect2i(flap[0], flap[1], flap[2], flap[3])), "%s: its flap on its picture" % name)
-		assert_true(8 <= int(facts["door"][0]) and int(facts["door"][0]) < int(facts["door"][1]) and int(facts["door"][1]) < 40, "%s: its door on its cells" % name)
-		assert_between(int(facts["wide"]), 16, 32, "%s: its shadow no wider than its cells" % name)
-		assert_eq(int(facts["tall"]), SIDE - inked.position.y, "%s: as tall as it is drawn" % name)
+			assert_true(whole.encloses(Rect2i(flap[0], flap[1], flap[2], flap[3])), "%s: its flap on its picture" % name)
+		var door := Rect2i(facts["door"][0], facts["door"][1], facts["door"][2], facts["door"][3])
+		assert_true(inked.encloses(door) and door.end.y > cells.position.y, "%s: its door in it, at its foot" % name)
+		assert_between(door.get_center().x, cells.position.x, cells.end.x - 1, "%s: its door on its cells" % name)
+		assert_true(door.size.x >= 14 and door.size.y >= 22, "%s: a door a body stoops through" % name)
+		assert_true(door.has_point(Vector2i(facts["lamp"][0], facts["lamp"][1])), "%s: its lamp seen through it" % name)
+		assert_between(int(facts["wide"]), 2 * TILE, inked.size.x, "%s: its shadow no wider than it is" % name)
+		assert_eq(int(facts["tall"]), inked.size.y, "%s: as tall as it is drawn" % name)
+
+
+## Most camps' stashes stand at their tent's shoulder, on the row behind it
+## (CampsLayer.STASH_AT): more of the chest shows than is behind the cloth.
+func test_a_chest_at_a_tents_shoulder_shows() -> void:
+	var maps := {}
+	for spawn: Dictionary in Bestiary._data()["spawns"]:
+		maps[spawn["mapId"]] = true
+	var seen := 0
+	for id: String in maps:
+		var camps := CampsLayer.plan_camps(MapData.load_by_id(id))
+		for cell: Vector2i in camps:
+			var step: Vector2i = camps[cell].get("stash", cell) - cell
+			if step.y != -1:
+				continue
+			seen += 1
+			var tent: String = camps[cell]["art"]
+			var chest := Rect2i(step * TILE + Vector2i(1, TILE - 12), Vector2i(14, 12))
+			assert_lt(_covered(tent, chest), chest.get_area() / 2, "%s %s: the chest by its %s tent" % [id, cell, tent])
+	assert_gt(seen, 25, "chests at their tents' shoulders")
+
+
+## Nobody to reach is behind Sela's while the inn is rubble: she stands at one
+## side of it, Hilda two steps behind her, and a fall wakes at the other.
+func test_selas_tent_hides_nobody() -> void:
+	var tent := Town.ashes_tent([])
+	var wake := Town.ashes_wake()
+	var near := {"the hero waking": Vector2i(int(wake["x"]), int(wake["y"]))}
+	for npc: Dictionary in Npcs.townsfolk():
+		if npc.has("stall"):
+			near[npc["name"]] = Vector2i(int(npc["stall"]["x"]), int(npc["stall"]["y"]))
+	assert_gt(near.size(), 2)
+	for who: String in near:
+		var body := Rect2i((near[who] - tent) * TILE + Vector2i(1, TILE - 24), Vector2i(14, 24))
+		assert_lt(_covered("sela", body), body.get_area() / 8, "%s, seen past Sela's tent" % who)
 
 
 func test_who_sleeps_there_decides_the_tent() -> void:
@@ -115,7 +158,7 @@ func test_a_tent_opens_round_a_hero_behind_it_not_beside_it() -> void:
 			continue
 		for sprite: Node in view.stand.find_children("*", "Sprite2D", true, false):
 			var cloth := sprite as Sprite2D
-			if cloth.offset == TentArt.AT and Vector2i(cloth.global_position / MapView.TILE) == cell:
+			if cloth.offset == TentArt.corner(view.camps[cell]["art"]) and Vector2i(cloth.global_position / MapView.TILE) == cell:
 				seen += 1
 				assert_true((cloth.material as ShaderMaterial).get_shader_parameter("see"), "%s seen through" % cell)
 				assert_eq(cloth.global_position, Vector2(cell * MapView.TILE), "%s from the top of its cells" % cell)
@@ -138,6 +181,19 @@ func test_ivas_tent_leaves_her_room() -> void:
 			assert_ne(Bells.cell(job["at"]), own, "%s not in it" % job["who"])
 	var round := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].filter(func(step: Vector2i) -> bool: return view.data.is_walkable(iva + step) and not view.data.covered.has(iva + step))
 	assert_eq(round.size(), 4, "a hero reaches her from every side")
+
+
+## How many pixels of `box` (from the top left of its west cell) `tent` is
+## drawn over.
+func _covered(tent: String, box: Rect2i) -> int:
+	var drawn := WorldArt.texture(TentArt.FAMILY, tent).get_image()
+	var whole := Rect2i(Vector2i.ZERO, drawn.get_size())
+	var out := 0
+	for y in range(box.position.y, box.end.y):
+		for x in range(box.position.x, box.end.x):
+			var at := Vector2i(x, y) - Vector2i(TentArt.corner(tent))
+			out += int(whole.has_point(at) and drawn.get_pixelv(at).a > 0.0)
+	return out
 
 
 func _shown(glow: Node2D) -> bool:
