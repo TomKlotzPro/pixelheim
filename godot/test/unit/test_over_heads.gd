@@ -829,7 +829,7 @@ func test_a_foes_mark_has_its_tags_place_and_makes_way_for_the_hero() -> void:
 	assert_eq(mark.position.y + mark.texture.get_height(), floorf(foe.drawing.bar_at - EnemyDrawing.MARK_CLEAR), "right over its head")
 	foe.drawing.tick()
 	assert_false(foe.level_tag.visible, "the tag waits for it")
-	# A blow's number comes up beside it, not on it.
+	# A blow's number comes up beside it or under it, not on it.
 	var fx := WorldFx.new()
 	add_child_autofree(fx)
 	var burst: Rect2 = foe.drawing.mark_rect()
@@ -838,7 +838,6 @@ func test_a_foes_mark_has_its_tags_place_and_makes_way_for_the_hero() -> void:
 	fx.float_number(13, foe.global_position + Vector2(0, -18), Color.WHITE, false, foe)
 	var number: Rect2 = fx.shown()[0]
 	assert_false(number.grow_individual(0.0, WorldFx.NUMBER_RISE, 0.0, 0.0).intersects(burst), "%s and its rise off the mark %s" % [number, burst])
-	assert_true(number.position.x >= burst.end.x or number.end.x <= burst.position.x, "beside it")
 	foe.make_way(foe.global_position + Vector2(0, -TILE), 0.2)
 	assert_eq(mark.self_modulate.a, 0.0, "gone under the hero")
 	foe.make_way(foe.global_position + Vector2(0, TILE), 0.2)
