@@ -396,31 +396,31 @@ def oak_bench():
 
 def long_table():
     """What everybody brought: a pie, bread, a jug, pears, and the candle for later. A plank to sit on before it."""
-    c, yy, xx = canvas(70, 44)
+    c, yy, xx = canvas(62, 44)
     g = 36
-    for x in (10, 34, 56):
+    for x in (9, 29, 48):
         post(c, x, 22, g - 3, (3, 2, 1))
-    top = poly(44, 70, [(8, 14), (60, 14), (63, 21), (5, 21)])
-    c.fill(top, P, 4); c.fill(top & (yy == 14), P, 5); c.fill(top & (xx > 48), P, 3)
-    for x0, x1 in ((20, 18), (43, 44)):                       # it was folded in a chest all year
+    top = poly(44, 62, [(8, 14), (52, 14), (55, 21), (5, 21)])
+    c.fill(top, P, 4); c.fill(top & (yy == 14), P, 5); c.fill(top & (xx > 42), P, 3)
+    for x0, x1 in ((21, 19), (38, 39)):                       # it was folded in a chest all year
         c.line(x0, 14, x1, 21, C(P, 3))
     foot = 25 + np.round(1.4 * np.sin(xx / 5.2 + .8) + .8 * np.sin(xx / 2.3)).astype(int)
-    hang = (yy > 21) & (yy <= foot) & (xx >= 5) & (xx <= 63)
-    c.fill(hang, P, np.where(np.sin(xx / 2.6 + .4) > .1, 3, 2)); c.fill(hang & (xx > 48), P, 2); c.fill(hang & (yy == foot - 1), 'madder', 3); c.fill(hang & (yy == foot), P, 2)
+    hang = (yy > 21) & (yy <= foot) & (xx >= 5) & (xx <= 55)
+    c.fill(hang, P, np.where(np.sin(xx / 2.6 + .4) > .1, 3, 2)); c.fill(hang & (xx > 42), P, 2); c.fill(hang & (yy == foot - 1), 'madder', 3); c.fill(hang & (yy == foot), P, 2)
     lay(c, ball, 16, 14, 5.4, 3.2, 'tan', (4, 3, 2, 1)); c.map(12, 12, ['.1..1..1.', '1..1..1..'], {'1': C('tan', 1)}); c.rect(11, 17, 21, 17, C(S, 4)); c.rect(12, 18, 20, 18, C(S, 2))   # the pie in its dish
-    lay(c, lambda n: n.map(24, 6, ['.ss..', 'sSSr.', '.SSrr', 'sSSr.r', 'sSSRr.', 'sSSR..', 'sSSR..', '.SR...'], {'s': C('tar', 5), 'S': C('tar', 4), 'r': C('tar', 3), 'R': C('tar', 2)}))
-    lay(c, ball, 35, 14.6, 4.6, 2.6, 'tan', (4, 3, 2, 1)); lay(c, ball, 41, 16, 4, 2.4, 'tan', (4, 3, 2, 1))                                          # bread
-    for x in (33, 36, 40, 42):
-        c.line(x, 13 + (x > 38), x + 1, 15 + (x > 38), C('tan', 1))
-    c.rect(48, 10, 49, 15, C(P, 5)); c.rect(49, 11, 49, 15, C(P, 3)); c.map(48, 7, ['f.', 'Ff', 'f.'], {'f': (C('flame', 3), C('flame', 3)), 'F': (C('flame', 4), C('flame', 4))}); c.rect(46, 16, 51, 16, C(S, 3))
-    for x, y, t in ((54, 14, 0), (57, 15, 1), (55, 17, 0)):   # pears
-        lay(c, ball, x, y, 1.9, 2.1, 'khaki', (5, 4, 3, 2)); c.dot(x, y - 3, C(T, 1))
-    c.rect(27, 18, 31, 18, C(S, 4)); c.rect(28, 19, 32, 19, C(S, 2)); c.rect(47, 19, 51, 19, C(S, 4))
-    plank(c, 9, 30, 58, 33, 3); c.rect(9, 31, 58, 31, C(T, 3)); c.rect(26, 30, 26, 33, C(T, 2))      # the plank
-    for x in (14, 50):
+    lay(c, lambda n: n.map(23, 6, ['.ss..', 'sSSr.', '.SSrr', 'sSSr.r', 'sSSRr.', 'sSSR..', 'sSSR..', '.SR...'], {'s': C('tar', 5), 'S': C('tar', 4), 'r': C('tar', 3), 'R': C('tar', 2)}))
+    lay(c, ball, 33, 14.6, 4.4, 2.6, 'tan', (4, 3, 2, 1)); lay(c, ball, 38, 16, 3.8, 2.4, 'tan', (4, 3, 2, 1))                                          # bread
+    for x in (31, 34, 37, 39):
+        c.line(x, 13 + (x > 36), x + 1, 15 + (x > 36), C('tan', 1))
+    c.rect(43, 10, 44, 15, C(P, 5)); c.rect(44, 11, 44, 15, C(P, 3)); c.map(43, 7, ['f.', 'Ff', 'f.'], {'f': (C('flame', 3), C('flame', 3)), 'F': (C('flame', 4), C('flame', 4))}); c.rect(41, 16, 46, 16, C(S, 3))
+    for x, y in ((48, 14), (50, 16), (47, 17)):               # pears
+        lay(c, ball, x, y, 1.8, 2, 'khaki', (5, 4, 3, 2)); c.dot(x, y - 3, C(T, 1))
+    c.rect(26, 18, 30, 18, C(S, 4)); c.rect(27, 19, 31, 19, C(S, 2)); c.rect(40, 19, 43, 19, C(S, 4))
+    plank(c, 9, 30, 51, 33, 3); c.rect(9, 31, 51, 31, C(T, 3)); c.rect(24, 30, 24, 33, C(T, 2))      # the plank
+    for x in (13, 44):
         post(c, x, 34, g, (3, 2, 1))
     ink(c)
-    return done(c, 34, flame=[48, 8])
+    return done(c, 30, flame=[43, 8])
 
 
 def fire_bowl():

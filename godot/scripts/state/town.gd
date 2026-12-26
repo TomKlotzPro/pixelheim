@@ -281,7 +281,7 @@ static func gathering_face(spot: Vector2i) -> String:
 ## stands, in whole pixels: drawn in toward their group, so nobody stands on a
 ## grid (Tom, of the square: a chessboard of people), but for whoever has the
 ## table before them.
-const DRAWN_IN := 4.0
+const DRAWN_IN := Vector2(4, 2)
 
 
 static func gathering_lean(spot: Vector2i, map: MapData) -> Vector2:

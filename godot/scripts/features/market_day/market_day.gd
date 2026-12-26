@@ -23,7 +23,7 @@ const STALLS := [
 	{"art": "stall_cloth_2", "cell": Vector2i(43, 26), "keeper": Vector2i(45, 26), "who": "market_tove", "age": 1},
 	{"art": "stall_bread_2", "cell": Vector2i(46, 26), "keeper": Vector2i(48, 26), "who": "market_odette", "age": 2},
 	{"art": "stall_empty", "cell": Vector2i(20, 28), "keeper": Vector2i(22, 28), "who": "market_ferrol", "age": 3},
-	{"art": "stall_greens_2", "cell": Vector2i(24, 29), "keeper": Vector2i(26, 29), "who": "market_sabra", "age": 4},
+	{"art": "stall_greens_2", "cell": Vector2i(24, 28), "keeper": Vector2i(26, 28), "who": "market_sabra", "age": 4},
 ]
 ## What the visitors set down beside their stalls: the handcart they came
 ## with and their sacks, off the ways the square's folk walk and its spots
@@ -31,7 +31,7 @@ const STALLS := [
 ## side, the sacks at 38,26 on the way to the fountain), on the lawn.
 const GOODS := [
 	{"art": "handcart", "cell": Vector2i(28, 29), "age": 1},
-	{"art": "sack", "cell": Vector2i(27, 30), "age": 3},
+	{"art": "sack", "cell": Vector2i(27, 29), "age": 3},
 ]
 ## The barker's cry: one every so many seconds, heard within so many cells.
 const CRY_EVERY := 9
