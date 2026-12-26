@@ -132,7 +132,7 @@ func carry_on() -> void:
 	_carry_mist()
 
 
-## Dawn's mist over a line: World._shift_world moved its node with the
+## Dawn's mist over a line: HandOver._shift_world moved its node with the
 ## world, so its banks and points move into the new map's cells and it
 ## stands at the origin again. None rises anew (the whole mist would jump at
 ## the line), and what each drawn map's cells were found to be stays: it is

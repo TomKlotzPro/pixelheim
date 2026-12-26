@@ -42,7 +42,7 @@ var objective_box: PanelContainer
 var _line_fade: Tween
 const LINE_GAP := 6.0
 var objective_label: Label
-## Its "Next" tag, kept to size with its words (World.apply_video).
+## Its "Next" tag, kept to size with its words (WorldScreens.apply_video).
 var objective_tag: Label
 ## How wide the Next line's tag and words may run on one line: about half
 ## the screen, clear of the clock (PIX-683: a long French step in Large

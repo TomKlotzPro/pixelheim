@@ -342,7 +342,7 @@ func _stage(shot: Dictionary) -> void:
 	if shot.has("chart"):
 		# The map over a hero who has walked it all, a waypoint chosen.
 		Atlas.walk_all(GameState.world.discovered)
-		world.open_screen("map")
+		world.screens.open_screen("map")
 		for node in world.get_children():
 			if node is MapScreen:
 				(node as MapScreen).show_waypoint(shot["chart"])
@@ -350,7 +350,7 @@ func _stage(shot: Dictionary) -> void:
 		# The saves screen over a folder of fixture slots, for this shot alone.
 		_slots_kept = GameState.slots
 		GameState.slots = SaveSlots.new(shot["slots"], true)
-		world.open_saves()
+		world.screens.open_saves()
 
 
 ## What a shot set up for itself alone taken back, so the shots after it

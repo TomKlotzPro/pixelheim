@@ -528,7 +528,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	var boss: Node = world.foes.boss_hunting()
 	if boss != null:
-		world.bar_the_way(boss)
+		world.departure.bar_the_way(boss)
 		return
 	world.go(beside["data"] as MapData, there["cell"], Passage.SEAMLESS)
 
@@ -536,7 +536,7 @@ func _physics_process(_delta: float) -> void:
 ## The bookkeeping of a hand-over to `beside`: it's the hero's map now (no
 ## longer in `drawn`), and the map left (`left`, `left_view`) is drawn
 ## beside it; every other map drawn beside them now lies `offset` cells
-## nearer. The drawings themselves have already moved (world._hand_over).
+## nearer. The drawings themselves have already moved (HandOver.to).
 func handed_over(beside: Dictionary, left: MapData, left_view: MapView) -> void:
 	var offset: Vector2i = beside["offset"]
 	drawn.erase(beside["id"])

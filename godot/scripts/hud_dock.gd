@@ -538,7 +538,7 @@ func _build_menu() -> void:
 	for screen: Array in SCREENS:
 		var open := func() -> void:
 			_close_menu()
-			world.open_screen(screen[0])
+			world.screens.open_screen(screen[0])
 		var row := _menu_line(lines, open, ItemIcons.screen(screen[0]))
 		row["id"] = screen[0]
 		menu_rows[screen[0]] = {"cap": row["cap"], "word": row["word"], "name": screen[1], "row": row}

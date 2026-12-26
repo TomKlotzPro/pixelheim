@@ -355,7 +355,7 @@ func _turn(delta: int) -> void:
 func _travel() -> void:
 	var destination := usable[selected]
 	close()
-	world.travel_to(destination)
+	world.departure.travel_to(destination)
 
 
 ## The chosen waypoint's id, "" while none is (the harness reports it).

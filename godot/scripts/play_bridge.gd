@@ -143,7 +143,7 @@ func _ticks(count: int) -> void:
 
 
 ## Whether the screen is on its way somewhere: the dark of a door, a sleep
-## or a new map (world.gd's _fade_rect), a change of place waiting on the
+## or a new map (Crossing._fade_rect), a change of place waiting on the
 ## music's hush, a screen that asked for a reload (Screen.reload_world), no
 ## world at all between two, or the title's veil lifting after one.
 func fading() -> bool:
@@ -152,7 +152,7 @@ func fading() -> bool:
 		return _had_world
 	_had_world = true
 	var world := scene as World
-	if world != null and world._passing:
+	if world != null and world.crossing != null and world.crossing.passing:
 		return true
 	var hud: Hud = world.hud if world != null else null
 	if hud != null and hud.root != null and hud.root.get_children().any(func(node: Node) -> bool: return node is ColorRect and node.has_meta("fade")):

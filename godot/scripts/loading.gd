@@ -36,7 +36,7 @@ const FLAME := 40.0
 const PLATE_Y := 158.0
 const NAME_Y := 586.0
 ## How long the table takes to lift off the world built under it (the
-## world's own fade-in, World._fade_in).
+## world's own fade-in, Crossing.fade_in).
 const LIFT_S := 0.35
 ## The cover's canvas layer: over every screen, under the scanlines.
 const LAYER := 19
@@ -49,7 +49,7 @@ var _light := ShaderMaterial.new()
 
 
 ## The lantern alone, over the world and under the HUD's widgets (where a
-## door's dark runs, World._fade_rect); freed by whoever waited.
+## door's dark runs, Crossing._fade_rect); freed by whoever waited.
 static func touch(world: World) -> Loading:
 	var loading := Loading.new()
 	loading.position = -world.hud.root.offset
