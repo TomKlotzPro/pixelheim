@@ -14,7 +14,7 @@ extends MapLayer
 ## under each fork's signpost (it would hide it, as the City's farmland
 ## lamp once did; test_waysides). Each blocks its cell, never a road nor a
 ## way (Hamlet.fits), and stands every day: a day's patch dealt under one
-## is left out, as under the Post's pieces (MapView._plan_routes).
+## is left out, as under the Post's pieces (SettlementsLayer._plan_routes).
 
 const MAP := "overworld"
 ## Each lantern by where it stands: the bridge, or a fork's id (post.json's

@@ -443,7 +443,7 @@ func test_a_banks_reeds_stand_in_the_water() -> void:
 func test_the_bridges_planks_and_the_ground_read_the_water() -> void:
 	# The ground draws the water (water_life) and the planks show it between
 	# them (planks); both read the same masks, so a map beside the hero's
-	# hands them over too (MapView._toned).
+	# hands them over too (MapView.toned).
 	var shader := (load("res://shaders/region_tint.gdshader") as Shader).code
 	assert_string_contains(shader, "inland_water.gdshaderinc")
 	assert_string_contains(shader, "uniform bool planks")
@@ -455,10 +455,10 @@ func test_the_bridges_planks_and_the_ground_read_the_water() -> void:
 	view.plan(view.data.spawn)
 	view.build(root)
 	assert_eq(view.ground_layer.material.get_shader_parameter("water_life"), true)
-	var planks := view._objects_layer.material as ShaderMaterial
+	var planks := view.objects_layer.material as ShaderMaterial
 	assert_eq(planks.get_shader_parameter("planks"), true)
 	assert_eq(planks.get_shader_parameter("strength"), 0.0, "the planks keep their own wood")
-	assert_true(planks in view._toned)
+	assert_true(planks in view.toned)
 
 
 ## A pile's foam `seconds` into its beat: the shader's foam_up on the sine

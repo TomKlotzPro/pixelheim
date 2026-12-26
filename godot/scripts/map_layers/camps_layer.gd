@@ -781,7 +781,7 @@ static func douse(view: MapView, index: int, seconds := 1.2) -> void:
 			out.tween_property(node, "modulate:a", 0.0, seconds)
 		out.chain().tween_callback(node.queue_free)
 	var rect: Rect2i = fire["rect"]
-	var puff := MapView._still(CPUParticles2D.new())
+	var puff := _still(CPUParticles2D.new())
 	puff.position = Vector2(rect.position * TILE) + Vector2(rect.size * TILE) / 2.0
 	puff.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
 	puff.emission_rect_extents = Vector2(rect.size * TILE) / 2.0
@@ -819,7 +819,7 @@ static func _add_smoke(view: MapView, rect: Rect2i, share := 1.0) -> void:
 	var middle := Vector2(rect.position * TILE) + Vector2(rect.size * TILE) / 2.0
 	var extents := (Vector2(rect.size * TILE) / 2.0 - Vector2(10, 10)).max(Vector2(3, 3))
 	for ember: bool in [false, true]:
-		var motes := MapView._still(CPUParticles2D.new())
+		var motes := _still(CPUParticles2D.new())
 		motes.position = middle
 		motes.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
 		motes.emission_rect_extents = extents
@@ -909,7 +909,7 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 		root.add_child(desk)
 		# Her ledger read by its candle at night.
 		var flame: Array = WorldArt.about("furniture", "desk_counting")["flame"]
-		view.add_candle(root.position + desk.position + desk.offset + Vector2(float(flame[0]), float(flame[1])))
+		LightsLayer.add_candle(view, root.position + desk.position + desk.offset + Vector2(float(flame[0]), float(flame[1])))
 		# It casts as the trees do (PIX-524); what lies low in a camp doesn't.
 		var size := WorldArt.size("furniture", "desk_counting")
 		cast(view, root.position + desk.position, size.x - 2.0, size.y)
@@ -967,7 +967,7 @@ static func add_fire(view: MapView, root: Node2D, cell: Vector2i, at: Vector2, b
 	root.add_child(flame)
 	flame.play()
 	root.add_child(Lights.make(at - Vector2(0, 4), CAMP_LIGHT, Lights.FIRE, Lights.FIRE_ENERGY, true))
-	var embers := MapView._still(Motes.make_embers(3))
+	var embers := _still(Motes.make_embers(3))
 	embers.position = at - Vector2(0, size.y)
 	embers.z_index = 6
 	root.add_child(embers)

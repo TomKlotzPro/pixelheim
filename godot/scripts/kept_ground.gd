@@ -31,7 +31,7 @@ var width := 0
 var ground := PackedInt32Array()
 var rims := PackedInt32Array()
 var crowns := PackedInt32Array()
-## The masks the map reads with no map beside it (MapView.own_masks). On
+## The masks the map reads with no map beside it (GroundLayer.own_masks). On
 ## the plane they are laid `mask_margin` cells past its edges, as beside a
 ## map (Seam.masks_alone), so the burnt rock there is toned (PIX-659's
 ## review); off it they are the map's own (`mask_margin` 0).
@@ -107,7 +107,7 @@ var ridge_image: Image
 var ridge_snow_image: Image
 ## The cells the forest crowns, on the map and past it as far as its pad's
 ## crowns are drawn (half a cell past EDGE_PAD on the dual grid), row by row
-## (_crowned_rows): what the rims' woods stand over (MapView._decor_rims,
+## (_crowned_rows): what the rims' woods stand over (WoodsLayer._decor_rims,
 ## PIX-663: the crowns alone are Shade's one pine in a ruled grid).
 var crowned: Array[Vector2i] = []
 ## The layers as the first visit filled them (TileMapLayer.tile_map_data).
@@ -465,7 +465,7 @@ func _crown_kept(cell: Vector2i) -> bool:
 
 
 ## Whether the forest crowns plane cell `plane` by what lies there alone, the
-## burn aside: _crowned_rows' rule past a drawing's ring (MapView._wooded).
+## burn aside: _crowned_rows' rule past a drawing's ring (WoodsLayer._wooded).
 static func crowns_on(plane: Vector2i) -> bool:
 	if not _crowns_on.has(plane):
 		var walled := func(at: Vector2i) -> bool: return SIDES.all(func(step: Vector2i) -> bool: return ReachPlane.tile(at + step) == "mountain")
@@ -487,7 +487,7 @@ static func crowns_on(plane: Vector2i) -> bool:
 ## crowns it (PIX-691: its rim's lip crowned here and stood in for, which it
 ## drawn leaves bare, and by the ridge between two maps crowned with nothing
 ## stood on it). Drawn beside, that map takes it off (Seam.stitch), and its
-## trees, its stand-ins (MapView._decor_rims), hide.
+## trees, its stand-ins (WoodsLayer._decor_rims), hide.
 func _wooded_past(cell: Vector2i) -> bool:
 	var plane := _origin + cell
 	var there := ReachPlane.at(plane)
@@ -776,7 +776,7 @@ func past(cell: Vector2i) -> bool:
 
 
 ## Whether the forest crowns `cell` (the map's, or past its edges as far as
-## its corners read): the woods run on over it (MapView._wooded).
+## its corners read): the woods run on over it (WoodsLayer._wooded).
 func crowned_at(cell: Vector2i) -> bool:
 	var at := cell + Vector2i(_ring, _ring)
 	return at.x >= 0 and at.y >= 0 and at.x < _across and at.y * _across < _crowned.size() and _crowned[_index(cell)] == 1

@@ -98,7 +98,7 @@ static func refresh(view: MapView, hero: Vector2i) -> void:
 		var drawn := view.chest_sprites.has(stash["id"])
 		if shown(GameState.world, spawn_id) and not drawn and cell != hero:
 			var sprite := Sprite2D.new()
-			MapView.show_chest(sprite, stash["id"] in GameState.world.opened_chests)
+			ChestsLayer.show_chest(sprite, stash["id"] in GameState.world.opened_chests)
 			sprite.position = MapView.center(cell)
 			sprite.add_to_group("decor")
 			var body := StaticBody2D.new()

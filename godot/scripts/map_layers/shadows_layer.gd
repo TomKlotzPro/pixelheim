@@ -126,7 +126,7 @@ static func _lay(view: MapView, standing: _Mesh, beside: Dictionary) -> void:
 		group.add_child(standing.piece(false))
 	# The woods the map's pad stands over each map beside it, a mesh a map
 	# (laid in `beside`), hidden with them while that map draws its own
-	# (MapView.show_beside).
+	# (WoodsLayer.show_beside).
 	for id: String in view.beside_casters:
 		var piece := (beside.get(id, _Mesh.new()) as _Mesh).piece(false)
 		group.add_child(piece)

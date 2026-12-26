@@ -344,7 +344,7 @@ func build(view: MapView, slices: Slicer) -> void:
 				HouseArt.stand(view, one["piece"], one["foot"])
 				continue
 			if one["piece"] != WELL:
-				view.add_wood(one["piece"], one["foot"])
+				WoodsLayer.add_wood(view, one["piece"], one["foot"])
 				continue
 			var well := Node2D.new()
 			well.position = one["foot"]

@@ -12,7 +12,7 @@ extends Node2D
 ## Reduce motion the ruin gives way to the building after a beat: a plain cut.
 ##
 ## The town's own drawing is never rebuilt. The town as it stood is drawn
-## over it from the plan (MapView.draw_ground on the map without the
+## over it from the plan (GroundLayer.draw_ground on the map without the
 ## project), a little past the project so the ground's soft tones meet, and
 ## dissolves in the ground's own 2px Bayer blocks, every layer of it the
 ## same pixels at once (a fade let its ground show through its houses); the
@@ -164,7 +164,7 @@ func _draw_past() -> void:
 	var windows: Array[Rect2i] = []
 	for rect in _footprint:
 		windows.append(rect.grow(MARGIN))
-	_past = past.draw_ground(windows)
+	_past = GroundLayer.draw_ground(past, windows)
 	add_child(_past)
 	var burnt: Array[Sprite2D] = []
 	for frame in past.frames:

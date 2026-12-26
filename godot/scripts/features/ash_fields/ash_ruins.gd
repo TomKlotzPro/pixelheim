@@ -366,7 +366,7 @@ static func _draw(view: MapView, piece: Dictionary) -> void:
 		"tree":
 			# Standing as it died, or its young one, a pixel or two off its row.
 			var comes := YOUNG if mended else DEAD
-			view.add_wood(comes[int(piece["variant"]) % comes.size()], Vector2(cell * TILE) + Vector2(h % 3 - 1 + TILE / 2.0, TILE - 1))
+			WoodsLayer.add_wood(view, comes[int(piece["variant"]) % comes.size()], Vector2(cell * TILE) + Vector2(h % 3 - 1 + TILE / 2.0, TILE - 1))
 			sprite.free()
 	if piece["kind"] != "tree":
 		sprite.modulate = WEATHERED if mended else CHARRED

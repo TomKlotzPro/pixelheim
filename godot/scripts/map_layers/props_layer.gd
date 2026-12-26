@@ -2,11 +2,41 @@ class_name PropsLayer
 extends MapLayer
 ## areas: town rooms travel +town-age*
 ## What stands outdoors where the map says so, the street lamps among it
-## (PunyProps, LampArt, PIX-163, PIX-311): MapView's `decor_props` units, and
-## the lamps lit at night (PIX-359).
+## (PunyProps, LampArt, PIX-163, PIX-311): MapView's `plan_props` and
+## `decor_props` units, and the lamps lit at night (PIX-359).
 
 ## The props drawn a unit (Slicer): a handful.
 const PROPS_A_UNIT := 16
+
+
+func plan(view: MapView, slices: Slicer) -> void:
+	slices.add("plan_props", func() -> void: _plan_props(view))
+
+
+## Outdoors, Shade's props stand where the web's did (PunyProps): what they
+## stand on blocks, even ground the web left open (the fountain's basin).
+## The packs' camps and the town's boards, stalls and tent follow
+## (CampsLayer.planning).
+static func _plan_props(view: MapView) -> void:
+	var outdoor := PunyTerrain.is_outdoor(view.data.grid)
+	view.outdoor_props = KeptGround.props(view.data) if outdoor else {"props": [], "flat": {}, "drawn": {}}
+	if not view.frames.is_empty():
+		view.outdoor_props = HouseArt.unfenced(view.outdoor_props, view.frames)
+	view.data.covered = {}
+	for prop: Dictionary in view.outdoor_props["props"]:
+		if (prop["foot"] as Rect2).has_area():
+			for cell: Vector2i in prop["covers"]:
+				view.data.covered[cell] = true
+	# The gatehouse's towers stand a cell above the wall: nothing grows or
+	# walks there.
+	if not view.rampart.get("covers", []).is_empty():
+		# The props' plan may be kept for the session (KeptGround.props):
+		# added to on a copy of its own.
+		view.outdoor_props = view.outdoor_props.duplicate()
+		view.outdoor_props["drawn"] = (view.outdoor_props["drawn"] as Dictionary).duplicate()
+	for cell: Vector2i in view.rampart.get("covers", []):
+		view.data.covered[cell] = true
+		view.outdoor_props["drawn"][cell] = true
 
 
 ## The standing props, a handful a unit.
@@ -18,7 +48,7 @@ func build(view: MapView, slices: Slicer) -> void:
 
 
 ## The street lamps' glass lit from dusk's end to dawn, cold by day; a lamp
-## put out stays out (MapView.lamps_out).
+## put out stays out (LightsLayer.lamps_out).
 func set_night(view: MapView, night: bool) -> void:
 	for lamp: Dictionary in view.lamps:
 		if is_instance_valid(lamp["flame"]) and not lamp.get("out", false):
@@ -160,7 +190,7 @@ static func burn(view: MapView, root: Node2D, still: Node2D, art: String) -> voi
 	if said.has("sway"):
 		sway_thing(lit, art, true)
 	for flame: Array in said.get("flames", [said.get("flame")]):
-		glows.append(view.add_halo(root.position + still.position - WorldArt.foot("things", art) + Vector2(flame[0], flame[1]), CANDLE_HALO, MapView.LAMP_HALO_PEAK))
+		glows.append(LightsLayer.add_halo(view, root.position + still.position - WorldArt.foot("things", art) + Vector2(flame[0], flame[1]), CANDLE_HALO, LightsLayer.LAMP_HALO_PEAK))
 	for glow in glows:
 		glow.set_meta("cell", Vector2i(root.position / TILE))
 		glow.set_meta("candle", true)
@@ -175,6 +205,10 @@ const CANDLE_HALO := 7
 const FOUNTAIN_POOL := Vector2(8, 10)
 const FOUNTAIN_REACH := 72.0
 const FOUNTAIN_ENERGY := 0.34
+
+
+## Where a street lamp's light pools, about its foot, from its cell's top left.
+const LAMP_POOL := Vector2(8, 12)
 
 
 ## A street lamp (PIX-311: a cold torch read as a bug on the road by day):
@@ -209,18 +243,18 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 	root.add_child(flame)
 	var halo: Sprite2D
 	for glass: Vector2 in drawn["halos"]:
-		var one := view.add_halo(root.position + bottom - foot + glass, MapView.LAMP_HALO, MapView.LAMP_HALO_PEAK)
+		var one := LightsLayer.add_halo(view, root.position + bottom - foot + glass, LightsLayer.LAMP_HALO, LightsLayer.LAMP_HALO_PEAK)
 		if Hamlet.look_of(view.data.id) != "frost":
 			one.material = Lights.lamp_halo()
 		if halo == null:
 			halo = one
 		else:
-			# Put out with the first (MapView.lamps_out), at its z, not on
+			# Put out with the first (LightsLayer.lamps_out), at its z, not on
 			# top of the first's (over the smoke and embers).
 			one.reparent(halo)
 			one.z_as_relative = false
 	view.lamps.append({"flame": flame, "unlit": post, "glow": halo, "cell": cell})
-	var light := Lights.make(Vector2(cell * TILE) + MapView.LAMP_POOL, MapView.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
+	var light := Lights.make(Vector2(cell * TILE) + LAMP_POOL, LightsLayer.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
 	view.props.add_child(light)
 	halo.tree_exiting.connect(light.queue_free)
 	halo.set_meta("light", light)

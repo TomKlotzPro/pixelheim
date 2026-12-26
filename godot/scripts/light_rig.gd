@@ -453,7 +453,7 @@ func _process(delta: float) -> void:
 		# (lantern_lit, PIX-559), and goes out at once as the fallen hero puts
 		# it away (PIX-530): the glass in their hand is lit by this
 		# (lantern.visible), so the pool never burns round a cold one.
-		# A lamp's or a window's pool waits for its glass (MapView._show, PIX-526).
+		# A lamp's or a window's pool waits for its glass (LightsLayer._show, PIX-526).
 		if lamp.get_meta("unlit", false) or (lamp == lantern and (lantern.get_parent() as Player).dead):
 			energy = 0.0
 		elif lamp == lantern:

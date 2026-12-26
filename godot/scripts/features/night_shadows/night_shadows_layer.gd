@@ -118,7 +118,7 @@ static func _place(node: Node2D, root: Node) -> Vector2:
 ## more: its light is soft all round, as before it could cast. What lies
 ## low and blocks (a camp's bedroll, log and fire ring: its body "low",
 ## PIX-554) casts nothing, nor keeps a flame by it from casting; nor a
-## rim's wood (meta "rim", MapView._decor_rims) in a `solid` cell, whose
+## rim's wood (meta "rim", WoodsLayer._decor_rims) in a `solid` cell, whose
 ## block casts for lamps already, or past the map's `cells`, where no lamp
 ## burns (PIX-663 stood thousands there, each unit of feet four times
 ## longer). Anything else on rock keeps its foot: the lightning crosses rock
@@ -139,7 +139,7 @@ static func _foot(node: Node, lights: PackedVector2Array, flames: Array, solid :
 		var middle := shape.position + (_place(body, node) if body != node else Vector2.ZERO)
 		box = Rect2(middle - size / 2.0, size)
 	elif node.has_meta("trunk"):
-		# What grows, its foot its origin (MapView.add_wood).
+		# What grows, its foot its origin (WoodsLayer.add_wood).
 		var trunk: Vector2 = node.get_meta("trunk")
 		box = Rect2(Vector2(-trunk.x / 2.0, -trunk.y), trunk)
 	elif node is Sprite2D and (node as Sprite2D).material in [Woods.material(), Woods.material("still")]:

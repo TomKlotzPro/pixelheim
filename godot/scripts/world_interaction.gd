@@ -853,7 +853,7 @@ func open_chest(chest: Dictionary) -> void:
 	if result["mimic"]:
 		world.foes.mimic_wakes(sprite, chest)
 		return
-	MapView.show_chest(sprite, true)
+	ChestsLayer.show_chest(sprite, true)
 	Sound.play("chest_open")
 	# What it held rises out of it (PIX-245).
 	world.fx.show_gains(result["gains"], MapView.center(Vector2i(int(chest["x"]), int(chest["y"]))) + WorldFx.OVER_THING, true, true)

@@ -113,7 +113,7 @@ static func _sprite(texture: Texture2D, at: Vector2) -> Sprite2D:
 	return sprite
 
 
-## The glint a quest's find lies under (MapView._quest_find).
+## The glint a quest's find lies under (ChestsLayer._quest_find).
 static func glint() -> AnimatedSprite2D:
 	var glint := AnimatedSprite2D.new()
 	glint.sprite_frames = AshRuins.glint_frames()

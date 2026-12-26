@@ -43,7 +43,7 @@ func open_shortcut(fell := Depths.NOWHERE, boss: Node = null) -> void:
 		return
 	if not Depths.open_shortcut(map, GameState.progression.hunted):
 		return
-	world.view.reopen(door["cell"])
+	BlockersLayer.reopen(world.view, door["cell"])
 	_opened(door["cell"])
 	Sound.play("shortcut_open")
 	# Under the Hollow King, the lower stair to the day's deep (PIX-643).
@@ -53,7 +53,7 @@ func open_shortcut(fell := Depths.NOWHERE, boss: Node = null) -> void:
 	# line.
 	var lower := world.open_lower(map)
 	if lower != Depths.NOWHERE:
-		world.view.reopen(lower)
+		BlockersLayer.reopen(world.view, lower)
 		_opened(lower)
 		world.messages.log_fight(Depths.lower_line(map.id))
 	# One way up is told, not two: the stair that rises where it fell, else

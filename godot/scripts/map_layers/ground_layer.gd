@@ -5,7 +5,13 @@ extends MapLayer
 ## PIX-307): its tile layers and their toning, the corner tiles a block at a
 ## time, the streets, the objects, the small things on the ground and the
 ## pieces standing on it; MapView's `ground_*` units on a map that is
-## neither a dungeon nor a room (PIX-359).
+## neither a dungeon nor a room (PIX-359). And that ground once drawn: its
+## masks and corners as a map beside it has them, and a past town's laid over
+## the town's.
+
+## How strongly a region tones the ground (region_tint.gdshader's strength).
+const TONE := 0.85
+
 
 ## The open air's ground in the ground's slot: neither a dungeon's nor a
 ## room's.
@@ -24,7 +30,7 @@ static func open_air(view: MapView) -> bool:
 ## cliffs and rippling water on the dual grid, half a tile up-left of the
 ## cells so every terrain edge sits on a cell edge. All of it at once (the
 ## town's tour draws a past town over the town with it, draw_ground).
-static func _build_ground(view: MapView, _data: MapData) -> Node2D:
+static func _build_ground(view: MapView) -> Node2D:
 	if not view.room.is_empty():
 		return RoomsLayer._build_room(view, view.data)
 	var root := _ground_layers(view)
@@ -52,7 +58,7 @@ static func _ground_units(view: MapView, slices: Slicer) -> void:
 		slices.add_each("ground_tiles", blocks.size(), func(i: int) -> void:
 			view.kept.lay_block(view.ground_layer, view.rim_layer, view.crown_layer, blocks[i])
 			if view.sliced:
-				view.draw_now()
+				draw_now(view)
 			if i == blocks.size() - 1 and view.kept.ground_cells.is_empty():
 				# Kept, for the next drawing to lay in one call.
 				view.kept.ground_cells = view.ground_layer.tile_map_data
@@ -98,7 +104,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	if view.kept == null:
 		view.kept = KeptGround.of(view.data, view.look(), MapView.EDGE_PAD)
 	# Ash and mire are toned from Shade's dirt and grass, decor included.
-	view._toned = []
+	view.toned = []
 	view.ground_tint = ShaderMaterial.new()
 	view.ground_tint.shader = preload("res://shaders/region_tint.gdshader")
 	view.ground_tint.set_shader_parameter("tint_map", view.kept.tint_map)
@@ -130,7 +136,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	view.ground_tint.set_shader_parameter("river_swing", PunyTerrain.RIVER_SWING.get(view.data.id, 0.0))
 	# The snow's edge frayed only where its masks hold snow (PIX-681).
 	view.ground_tint.set_shader_parameter("snow_edge", view.kept.snowy)
-	view._toned.append(view.ground_tint)
+	view.toned.append(view.ground_tint)
 	# The water swells, glints and foams at the shore (PIX-223).
 	var water := _toning(view)
 	# Saltmere's sand meets its grass on a wandering edge (PIX-551).
@@ -213,14 +219,14 @@ static func _ground_layers(view: MapView) -> Node2D:
 	root.add_child(view.crown_layer)
 	# Bridges and cave mouths stand on that ground as Puny objects; the
 	# village far off brings its own wells and growth.
-	view._objects_layer = MapView.tile_layer_of(PunyTerrain.tileset())
+	view.objects_layer = MapView.tile_layer_of(PunyTerrain.tileset())
 	# The river Shade drew between a bridge's planks takes the water's own
 	# look (PIX-306): the mire's murk under its bridges, not his cyan.
 	var planks := _toning(view)
 	planks.set_shader_parameter("strength", 0.0)
 	planks.set_shader_parameter("planks", true)
-	view._objects_layer.material = planks
-	root.add_child(view._objects_layer)
+	view.objects_layer.material = planks
+	root.add_child(view.objects_layer)
 	return root
 
 
@@ -235,9 +241,9 @@ static func _object_rows(view: MapView, i: int) -> void:
 				continue
 			var object := PunyTerrain.object_at(drawn, cell)
 			if object >= 0 and not view.gate_hides.has(cell):
-				PunyTerrain.place(view._objects_layer, cell, object)
+				PunyTerrain.place(view.objects_layer, cell, object)
 	if view.sliced:
-		view._objects_layer.update_internals()
+		view.objects_layer.update_internals()
 
 
 ## The open ground's small things on cell rows [i * BLOCK,
@@ -300,7 +306,7 @@ static func _ground_pieces(view: MapView) -> void:
 ## A material toned as the ground is, kept in step with its masks.
 static func _toning(view: MapView) -> ShaderMaterial:
 	var material := view.ground_tint.duplicate() as ShaderMaterial
-	view._toned.append(material)
+	view.toned.append(material)
 	return material
 
 
@@ -317,3 +323,87 @@ static func _canopy_shade(view: MapView) -> Sprite2D:
 	material.shader = preload("res://shaders/canopy_shade.gdshader")
 	shade.material = material
 	return shade
+
+
+# --- The ground once drawn -----------------------------------------------------
+
+## Hands the region's masks to every material that reads them (`toned`): this
+## map's own, or laid out with a map beside it across the line (Neighbours),
+## `origin` the local pixel at the masks' first texel and `pixels` their size.
+## The crowns read `crowns`, the tone of the regions that whiten their pines
+## (null where none does, and they keep their green), laid out the same.
+static func set_masks(view: MapView, tint: Texture2D, water: Texture2D, origin: Vector2, pixels: Vector2, crowns: Texture2D = null) -> void:
+	for material: ShaderMaterial in view.toned:
+		material.set_shader_parameter("tint_map", crowns if material == view.canopy else tint)
+		material.set_shader_parameter("water_map", water)
+		material.set_shader_parameter("mask_origin", origin)
+		material.set_shader_parameter("map_pixels", pixels)
+	if view.canopy != null:
+		view.canopy.set_shader_parameter("strength", TONE if crowns != null else 0.0)
+
+
+## This map's own masks again (laid past its edges on the plane, KeptGround
+## .mask_margin).
+static func own_masks(view: MapView) -> void:
+	if view.kept != null and not view.toned.is_empty():
+		var margin := view.kept.mask_margin
+		set_masks(view, view.kept.tint_map, view.kept.water_map, -Vector2.ONE * margin * TILE, Vector2((view.data.size + Vector2i.ONE * 2 * margin) * TILE), view.kept.crown_map)
+
+
+## Sets dual cell `cell`'s ground, cliff and crown (-1 none) as a map beside
+## this one has them along their line (Neighbours); `tiles` [ground, crown,
+## rim], or [] for the kept ones.
+static func set_corner(view: MapView, cell: Vector2i, tiles: Array) -> void:
+	var kept_tiles := [view.kept.ground_at(cell), view.kept.crown_at(cell), view.kept.rim_at(cell)]
+	for i in 3:
+		var layer: TileMapLayer = [view.ground_layer, view.crown_layer, view.rim_layer][i]
+		var tile: int = tiles[i] if not tiles.is_empty() else kept_tiles[i]
+		if tile >= 0:
+			PunyTerrain.place(layer, cell, tile)
+		else:
+			layer.erase_cell(cell)
+
+
+## Draws the ground's layers now, not at the frame's end (the clock counts it).
+static func draw_now(view: MapView) -> void:
+	if view.ground_layer != null:
+		view.ground_layer.update_internals()
+		view.rim_layer.update_internals()
+		view.crown_layer.update_internals()
+
+
+## This plan's ground drawn on its own over `windows`: Shade's terrain (on the
+## dual grid, so it spills half a cell past each window), crowns, spans,
+## flowers, houses and the flat field decor over all it spills on, without the
+## actors, lights or bodies a visit adds. The town's tour draws the town as it
+## stood a moment ago over the town as it stands while a building rises out of
+## its ruin.
+static func draw_ground(view: MapView, windows: Array[Rect2i]) -> Node2D:
+	var root := _build_ground(view)
+	for layer: Node in root.get_children():
+		if not layer is TileMapLayer:
+			continue
+		# A dual-grid layer sits half a tile up-left: its cell is a corner,
+		# and a window's corners run one past its last cell. A layer on the
+		# cells keeps every cell those corners reach into.
+		var corners: bool = (layer as TileMapLayer).position != Vector2.ZERO
+		for cell: Vector2i in (layer as TileMapLayer).get_used_cells():
+			var kept := windows.any(func(window: Rect2i) -> bool:
+				return (window.grow_individual(0, 0, 1, 1) if corners else window.grow(1)).has_point(cell))
+			if not kept:
+				(layer as TileMapLayer).erase_cell(cell)
+	var seen := {}
+	for window: Rect2i in windows:
+		var reach := window.grow(1)
+		for y in range(reach.position.y, reach.end.y):
+			for x in range(reach.position.x, reach.end.x):
+				var cell := Vector2i(x, y)
+				if seen.has(cell) or not view.data.grid.has(cell):
+					continue
+				seen[cell] = true
+				var choice := Scatter.choice(view.data.grid, cell)
+				if FieldLayer.is_flat_decor(view, cell, choice):
+					var flat := Woods.sprite(choice)
+					flat.position = Vector2(cell * TILE) + Woods.foot(WoodsLayer.on_plane(view, cell))
+					root.add_child(flat)
+	return root

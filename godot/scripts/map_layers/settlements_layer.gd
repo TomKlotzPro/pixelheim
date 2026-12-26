@@ -3,8 +3,10 @@ extends MapLayer
 ## areas: town rooms travel +town-age*
 ## Each settlement's set dressing, what the Post's routes put up, chimney
 ## smoke and the village seen far off (Hamlet, Routes, PIX-248, PIX-313,
-## PIX-322): MapView's `decor_hamlet` and `decor_routes` units, and the
-## smoke and village life its lit windows add (PIX-359).
+## PIX-322), and the houses' own plan: MapView's `plan_houses`,
+## `plan_hamlet`, `plan_routes` and `plan_healed` units, its `decor_hamlet`
+## and `decor_routes` ones, and the smoke and village life its lit windows
+## add (PIX-359).
 
 ## Chimney smoke (PIX-313, PIX-523): how far it may lean either side of its
 ## chimney's mouth (a gale leans it furthest), in pixels. A cottage's, a forge's and the
@@ -41,18 +43,105 @@ const VILLAGE_RUIN_SMOKE := 0.4
 const VILLAGE_LAMPS_APART := 2
 
 
+## The settlement's dressing, the routes' pieces and the ash healed round
+## their lamps; the houses are planned first of all (plan_houses).
+func plan(view: MapView, slices: Slicer) -> void:
+	slices.add("plan_hamlet", func() -> void: _plan_hamlet(view))
+	slices.add("plan_routes", func() -> void: _plan_routes(view))
+	slices.add("plan_healed", func() -> void: view.healed = Lamps.healed(view.data.grid, Lamps.now(view.data.id)))
+
+
 ## The settlement's dressing, then the routes' pieces.
 func build(view: MapView, slices: Slicer) -> void:
 	slices.add("decor_hamlet", func() -> void: _decor_hamlet(view))
 	slices.add("decor_routes", func() -> void: _decor_routes(view))
 
 
+## Where patches may grow, then the houses: the town's own, or the village
+## far off.
+static func plan_houses(view: MapView) -> void:
+	# Where patches may grow is read before anything is drawn over the map;
+	# worked out on the first visit this session and kept (KeptGround).
+	view.patch_decks = KeptGround.decks(view.data)
+	# Far off (the overworld) the town's block of roofs is the village, small.
+	var near := view.data.id not in PunyTerrain.SKYLINE_MAPS
+	view.homes = HouseArt.plan(view.data.id, view.data.grid) if near else ([] as Array[Dictionary])
+	view.frames = HouseArt.frames(view.data.grid, GameState.town_tier()) if view.data.id == "town" else ([] as Array[Dictionary])
+	HouseArt.block(view.data.grid, view.homes)
+	# The village as it stands now: its ruins, its rebuilt houses, what each age
+	# added. Only drawn: the block's cells stay as they are. Kept while the town
+	# doesn't change (KeptGround.skyline).
+	view.skyline = {}
+	if view.data.id in PunyTerrain.SKYLINE_MAPS:
+		var done := Town.done_projects(GameState.settlement)
+		var ruins: Array = Town.ruins(done).map(func(ruin: Dictionary) -> Rect2i: return ruin["rect"])
+		view.skyline = KeptGround.skyline(view.data, done, ruins)
+		view.homes = view.skyline["houses"]
+	# One wall, its gatehouse where the road runs through: the town's, the ring
+	# round it far off, Greyhold's.
+	view.rampart = {}
+	if not view.skyline.is_empty():
+		view.rampart = view.skyline["rampart"]
+	elif Rampart.STONE.has(view.data.id):
+		view.rampart = Rampart.plan(view.data.grid, view.data.id, view.data.id == "town" and Rampart.ashen(Town.done_projects(GameState.settlement)))
+
+
+## A settlement's set dressing (Hamlet): what stands blocks the open ground it
+## takes, never where the hero arrives, a villager stands or any day's patches
+## may grow.
+static func _plan_hamlet(view: MapView) -> void:
+	view.hamlet = {"look": "", "pieces": [], "blocks": []}
+	# Pixelheim's yards and square by its age, laid as a settlement's dressing
+	# is, with the townsfolk's wishes built.
+	var day := Gathering.day_of(GameState.world.steps)
+	var yards := Yards.plan(view.data, GameState.town_tier(), MarketDay.open(GameState.progression, GameState.settlement, day), Town.wishes_standing(GameState.settlement, day), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
+	# And the wood Fafnyr brings Maren.
+	if view.data.id == "town":
+		yards.append_array(Remembers.wood(GameState.progression))
+	# The farmland round its walls on the Reach, laid the same way.
+	yards.append_array(Farmland.plan(view.data, GameState.town_tier()))
+	if Hamlet.look_of(view.data.id) == "" and yards.is_empty():
+		return
+	var kept := Hamlet.kept_on(view.data, view.patch_decks)
+	if view.data.id == "town" and not yards.is_empty():
+		kept.merge(Yards.kept())
+	kept[view.arrival] = true
+	# Clear of the camps' stashes.
+	kept.merge(CampsLayer.stash_cells(view.camps))
+	# What its hub has grown as its post road filled.
+	var grown := Hubs.dressing(view.data.id, GameState.post)
+	grown.append_array(yards)
+	# Whoever holds the place now (Greyhold's colours).
+	grown.append_array(Hamlet.held(view.data.id, GameState.progression.quests))
+	view.hamlet = Hamlet.plan(view.data, kept, grown)
+	for cell: Vector2i in view.hamlet["blocks"]:
+		view.data.covered[cell] = true
+
+
+## What the Post's routes put up on the Ashenreach: the signposts at the forks
+## of the roads that have carried enough, and the waystations built, beside the
+## road on open ground (Routes.plan: never a road, a way in, a gate, a pack's
+## home or where the hero arrives). What they stand on blocks, and grows no
+## patch: a day's patch dealt under one is left out.
+static func _plan_routes(view: MapView) -> void:
+	view.routes = {"pieces": [], "blocks": [], "open": []}
+	if view.data.id != Routes.MAP:
+		return
+	var kept := Hamlet.kept_on(view.data, {})
+	kept[view.arrival] = true
+	kept.merge(CampsLayer.stash_cells(view.camps))
+	view.routes = Routes.plan(view.data, GameState.post, GameState.settlement, kept)
+	for cell: Vector2i in view.routes["blocks"]:
+		view.data.covered[cell] = true
+		view.patches.erase(cell)
+
+
 ## The village far off (PIX-248): smoke over what still lies in ruins, and its
 ## lamps lit at night (its houses are HouseArt's, their smoke and their windows
 ## with them). Small glows with small lights: the village is small here.
-static func _add_village_life(view: MapView) -> void:
+static func add_village_life(view: MapView) -> void:
 	for cell: Vector2i in view.skyline["growth"]:
-		view.add_wood(view.skyline["growth"][cell], Vector2(cell * TILE) + Woods.foot(cell))
+		WoodsLayer.add_wood(view, view.skyline["growth"][cell], Vector2(cell * TILE) + Woods.foot(cell))
 	for ruin: Rect2i in view.skyline["ruins"]:
 		CampsLayer._add_smoke(view, ruin, VILLAGE_RUIN_SMOKE)
 	# Every lamp glows, but the town's lamps stand close here, small: one
@@ -60,7 +149,7 @@ static func _add_village_life(view: MapView) -> void:
 	# what moves at the City age (test_night_light).
 	var lit: Array[Vector2i] = []
 	for cell: Vector2i in view.skyline["lamps"]:
-		var halo := view.add_halo(MapView.center(cell), 5, 0.5)
+		var halo := LightsLayer.add_halo(view, MapView.center(cell), 5, 0.5)
 		if lit.any(func(other: Vector2i) -> bool: return maxi(absi(other.x - cell.x), absi(other.y - cell.y)) <= VILLAGE_LAMPS_APART):
 			continue
 		lit.append(cell)
@@ -114,7 +203,7 @@ static func _decor_hamlet(view: MapView) -> void:
 					if WorldArt.about(Woods.FAMILY, one[0]).has("lies"):
 						_lay(view, WorldArt.texture(Woods.FAMILY, one[0]), Vector2(cell * TILE) + one[1] - WorldArt.foot(Woods.FAMILY, one[0]))
 					else:
-						view.add_wood(one[0], Vector2(cell * TILE) + one[1])
+						WoodsLayer.add_wood(view, one[0], Vector2(cell * TILE) + one[1])
 				# Beds side by side are one bed, its end boards where it ends.
 				if beds.has(cell):
 					art += ("_w" if beds.has(cell + Vector2i.LEFT) else "") + ("_e" if beds.has(cell + Vector2i.RIGHT) else "")
@@ -152,7 +241,7 @@ static func _decor_hamlet(view: MapView) -> void:
 						block(view, taken)
 					continue
 				if piece.has("grows"):
-					view.add_wood(piece["grows"], Vector2(cell * TILE) + Vector2(piece["cells"].size() * TILE / 2.0, TILE - 1))
+					WoodsLayer.add_wood(view, piece["grows"], Vector2(cell * TILE) + Vector2(piece["cells"].size() * TILE / 2.0, TILE - 1))
 					for taken: Vector2i in piece["cells"]:
 						block(view, taken)
 					continue
@@ -287,7 +376,7 @@ static func _add_ember_lamp(view: MapView, cell: Vector2i, place: String, own_li
 	root.add_child(lit)
 	view.night_glows.append(lit)
 	view.ember_lamps[place] = lit
-	var halo := view.add_halo(Vector2(cell * TILE) + corner + HamletArt.shine_at("lamp_ember"), EMBER_HALO, EMBER_HALO_PEAK, RouteArt.light_of(kind) if RouteArt.KINDS.has(kind) else MapView.HALO_TINT)
+	var halo := LightsLayer.add_halo(view, Vector2(cell * TILE) + corner + HamletArt.shine_at("lamp_ember"), EMBER_HALO, EMBER_HALO_PEAK, RouteArt.light_of(kind) if RouteArt.KINDS.has(kind) else LightsLayer.HALO_TINT)
 	if kind != "frost_lily":
 		halo.material = Lights.lamp_halo()
 	# Lit or held dark with its ember (LanternLayer, PIX-362).
@@ -324,7 +413,7 @@ static func _add_shine(view: MapView, root: Node2D, cell: Vector2i, art: String)
 	root.add_child(lit)
 	view.night_glows.append(lit)
 	var at := Vector2(cell * TILE) + HamletArt.corner(art) + HamletArt.shine_at(art)
-	var halo := view.add_halo(at, MapView.LAMP_HALO, MapView.LAMP_HALO_PEAK)
-	var light := Lights.make(at + Vector2(0, TILE * 0.5), MapView.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
+	var halo := LightsLayer.add_halo(view, at, LightsLayer.LAMP_HALO, LightsLayer.LAMP_HALO_PEAK)
+	var light := Lights.make(at + Vector2(0, TILE * 0.5), LightsLayer.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
 	view.props.add_child(light)
 	halo.set_meta("light", light)

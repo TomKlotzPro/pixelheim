@@ -479,10 +479,10 @@ func run_clocks(delta: float) -> void:
 		if world.view.chest_sprites.has(chest_id):
 			for chest: Dictionary in Interactables._data()["chests"]:
 				if chest["id"] == chest_id:
-					MapView.show_chest(world.view.chest_sprites[chest_id], false)
+					ChestsLayer.show_chest(world.view.chest_sprites[chest_id], false)
 	# A find picked off the ground here (Pike's wisp, PIX-584) lies there again.
 	if not ticked["rearmed"].is_empty():
-		world.view.show_finds()
+		ChestsLayer.show_finds(world.view)
 	var running := GameState.questing.timed_run()
 	if running.is_empty() or world.hud.root == null:
 		if run_clock != null:

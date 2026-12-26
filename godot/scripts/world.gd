@@ -1288,7 +1288,7 @@ func _build_hud() -> void:
 	# its next drawing; upgrade when a giver asks for a find over the line.
 	GameState.dialogue_closed.connect(func(_who: String) -> void:
 		if view != null:
-			view.show_finds())
+			ChestsLayer.show_finds(view))
 	# The quill by the clock writes as a moment is saved (PIX-302 step 4).
 	GameState.saved.connect(hud.on_saved)
 

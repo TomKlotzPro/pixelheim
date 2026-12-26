@@ -310,13 +310,13 @@ func _finished(beside: Dictionary) -> void:
 
 
 ## Each map shown stands the woods over the ridge and the rock of a map past
-## its edges (MapView._decor_rims) only while that map isn't shown too,
+## its edges (WoodsLayer._decor_rims) only while that map isn't shown too,
 ## drawing its own there (PIX-659's review): set as a map is shown or let go.
 func _hand_back() -> void:
 	var views := _stitched()
 	var shown := views.map(func(view: MapView) -> String: return view.data.id)
 	for view: MapView in views:
-		view.show_beside(shown)
+		WoodsLayer.show_beside(view, shown)
 
 
 ## Stitches every map drawn (the hero's and those shown beside it) along
@@ -382,14 +382,14 @@ func _lay(view: MapView, views: Array[MapView]) -> void:
 	var laid: Dictionary = _laid.get(view, {})
 	for cell: Vector2i in laid:
 		if not target.has(cell):
-			view.set_corner(cell, [])
+			GroundLayer.set_corner(view, cell, [])
 	for cell: Vector2i in target:
 		if laid.get(cell, []) != target[cell]:
-			view.set_corner(cell, target[cell])
+			GroundLayer.set_corner(view, cell, target[cell])
 	_laid[view] = target
-	view.draw_now()
+	GroundLayer.draw_now(view)
 	if masks.is_empty():
-		view.own_masks()
+		GroundLayer.own_masks(view)
 		return
 	var tint := Seam.masks_beside(view.data.id, view.kept.tint_image, _images(masks, 0), Vector2i.ZERO, burnt, view.kept.beside_image, view.kept.ridge_image)
 	var water := Seam.masks_beside(view.data.id, view.kept.water_image, _images(masks, 1))
@@ -401,7 +401,7 @@ func _lay(view: MapView, views: Array[MapView]) -> void:
 	if view.kept.crown_image != null or not snowy.is_empty():
 		crowns = ImageTexture.create_from_image(Seam.masks_beside(view.data.id, view.kept.crown_image, snowy, view.data.size, {}, null, view.kept.ridge_snow_image))
 	var margin := Vector2.ONE * Seam.MASK_MARGIN * MapView.TILE
-	view.set_masks(ImageTexture.create_from_image(tint), ImageTexture.create_from_image(water), -margin, Vector2(tint.get_size() * MapView.TILE), crowns)
+	GroundLayer.set_masks(view, ImageTexture.create_from_image(tint), ImageTexture.create_from_image(water), -margin, Vector2(tint.get_size() * MapView.TILE), crowns)
 
 
 ## Each map's mask `which` of `masks` (map id -> [tint, water, crowns]),

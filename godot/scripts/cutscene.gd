@@ -484,7 +484,7 @@ func _run(step: Dictionary) -> void:
 			# all without it. The scene over, they all burn (_give_back).
 			if _placed:
 				_took["lamps"] = true
-				world.view.light_lamps(int(step.get("lit", world.view.lamps.size())), Vector2i(_cell(step.get("from", [0, 0]))))
+				LightsLayer.light_lamps(world.view, int(step.get("lit", world.view.lamps.size())), Vector2i(_cell(step.get("from", [0, 0]))))
 		"fade":
 			await _fade(1.0 if step["to"] == "black" else 0.0, float(step.get("seconds", 0.6)))
 		"caption":
@@ -735,7 +735,7 @@ func _give_back() -> void:
 		node.queue_free()
 	_tracks.clear()
 	if _took.has("lamps"):
-		world.view.light_lamps(world.view.lamps.size())
+		LightsLayer.light_lamps(world.view, world.view.lamps.size())
 	var camera := world.camera_rig.camera
 	camera.offset = Vector2.ZERO
 	camera.zoom = _took["zoom"]

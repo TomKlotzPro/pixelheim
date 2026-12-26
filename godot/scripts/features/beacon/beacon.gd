@@ -45,7 +45,7 @@ static func make(at: Vector2) -> Beacon:
 	beacon.light = Lights.make(Vector2.ZERO, REACH, TINT, ENERGY, false, wedge())
 	beacon.add_child(beacon.light)
 	beacon.add_to_group("decor")
-	# Shown with the night's glows, its light with it (MapView._show).
+	# Shown with the night's glows, its light with it (LightsLayer._show).
 	beacon.set_meta("light", beacon.light)
 	beacon.visible = false
 	return beacon

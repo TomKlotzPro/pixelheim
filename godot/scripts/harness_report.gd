@@ -649,7 +649,7 @@ func field_hall() -> String:
 	if view == null:
 		return ""
 	if world.map.id == "town_hall":
-		return "cold" if view.untended() else "kept"
+		return "cold" if RoomsLayer.untended(view) else "kept"
 	for house in view.homes:
 		if house["piece"] not in ["hall", "far_hall"] or not view.houses.has(house["rect"]):
 			continue

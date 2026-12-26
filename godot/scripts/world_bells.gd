@@ -122,7 +122,7 @@ func set_out() -> void:
 	PunyArt.frames(look)
 	FigureArt.lit(look)
 	if beat() >= Bells.EMBERS:
-		world.view.lamps_out()
+		LightsLayer.lamps_out(world.view)
 	_fires.clear()
 	if beat() == Bells.EMBERS:
 		var roofs := Bells.roofs()
@@ -175,7 +175,7 @@ func _lantern(faced: Vector2i) -> bool:
 		world.messages.flash("%s (%d/%d)" % [Bells.data()["lanterns"]["lit"], lit.size(), Bells.lanterns().size()])
 		return true
 	# The fifth: every other lamp goes out, and the embers come.
-	world.view.lamps_out()
+	LightsLayer.lamps_out(world.view)
 	world.messages.flash(Bells.dark_line(GameState.settlement.settlers, GameState.town_tier()))
 	GameState.questing.bells_on()
 	_embers_come()
