@@ -6,11 +6,12 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 
 ## The tables
 
-- Maps are `assets/maps/*.json`, one row of tiles a line. Tables are `assets/data/*.json`. Both are the source: edit them by hand and keep their shape. Most open on an `about` that says how a row reads.
+- Maps are `assets/maps/*.json`, one row of tiles a line. Tables are `assets/data/*.json`. Both are the source: edit them by hand and keep their shape. An `about`, in a table or in one of its parts, says how its rows read.
 - **Eight of the eighteen sketches in `maps-src/` are behind their map**, the town's and Saltmere's among them. `tools/mapgen.py` with no name rewrites every map and undoes what was edited since. Edit the JSON. Run a sketch only by its id, once it matches.
 - One class reads each table and answers questions about it (`Bestiary.region(id)`, `Economy.shop_at(map_id)`). Ask it, or give it a new question. Never read another class's `_data()`: `test_codegraph.py` keeps such calls under a ceiling.
 - Read a new table with `SaveCodec.parse_json`, then `Text.localize`. Name it in `DATA` of `tools/i18n.py`. Put any key that holds ids or files in `Text.NOT_WORDS`, since a value with a capital or a space counts as words to translate.
 - A rule the data must keep becomes a test. `test_map_files` and `test_interactables` read every row there is, so a new map or chest is held the day it is added.
+- Tests named after the web (`test_drops_match_the_web`) hold the rules of today: no other edition is left to match. When a rule changes, change their numbers with it.
 
 ## Changing a map
 
@@ -18,7 +19,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - Three things stop a walker, and `MapData.is_walkable` reads them all: the tile (`WorldTiles.TILE_INFO`), `covered` (something drawn stands there) and `shut` (something that opens and closes in play).
 - After changing `shut`, call `ground_changed()` on every `Enemy` and on the `Companion`. Otherwise they keep walking their old route.
 - Before a prop blocks a cell, ask `Ways.kept_open`. A camp once walled off the forge for good.
-- An edge of rock, marsh or water steps in and out by a cell or two, never three cells or more in a ruled line where the player sees it. `test_map_files` holds the Reach's edges.
+- An edge of rock, marsh or water steps in and out by a cell or two, never more than three cells in a ruled line where the player sees it. `test_map_files` holds the Reach's edges.
 - The outdoor maps lie on one plane, `plane.json`. Move a road out or resize a region, and its origin, its arrivals, the packs and the waypoint near it move too (`test_reach_plane`, `test_waypoints`).
 
 ## Adding a map
@@ -35,7 +36,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 
 - A house on a map is a cluster of roof cells with its door on the bottom row. `HouseArt.STANDS` names the picture that stands at that door (`test_house_art`). The picture is made in `tools/hand/houses_*.py`.
 - What stands about a house is laid by code, not drawn in the map: `Yards` for Pixelheim, by the village's age, and `Hamlet` for every other place.
-- A room is a small map with its id in `RoomArt.ROOMS`, its shell and its furniture in `interiors.json` (`test_interiors`).
+- A room is a small map with its id in `RoomArt.ROOMS`, its shell and its furniture in `interiors.json`. Name it in the list at the top of `test_interiors` too, or no test looks at it.
 - A door opens onto a room, never straight onto a cave. The cave is down a `stairwell` in the room's floor, which asks before it takes the hero (`test_cellar_stairs`).
 - A way the story keeps shut says `barred` in its portal, and `Ways.barred_line` says why.
 
@@ -44,6 +45,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - Only `world.go(place, arrival, how)` changes place. `how` is a way of `Passage`: `DOOR`, `DARK` (going underground, which `Passage.through` picks), `CUT` (a story's place), `SEAMLESS` (over a road's line) or `REDRAW` (the hero's own map drawn again round them).
 - What each way does on arriving (sound, foes made anew, save, name) is a row of `Passage.DOES`. A new thing a door does goes there and in `test_passage`.
 - Await `go` and read its answer: false means another change of place was under way and yours was dropped.
+- Crossing a road's line moves the whole world back under the hero. Remember a spot as a node in the world, or as a cell and its map: a point kept in pixels is wrong after the line.
 - Off a door, await `world.hushed_build()` before a `CUT` or a `REDRAW`, or the web's music stutters while the map builds. A story passes `true`, so its scene is never dropped.
 - The map behind a door is drawn while the old place still lives, and the Reach's neighbours beside the hero's own map. So what draws a map adds small units to the `Slicer`, stays under its `MapView`, and never touches the world or the hero.
 - A tile the open air has never drawn joins those made ahead (`test_streaming`). Made late, it redraws every layer in the hero's frame.
@@ -72,6 +74,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - A charge, a swoop or a dart starts only from the pressing place, and only on `Foes.take_turn`. Without both, a pack strikes twice at once and nobody could read it.
 - **Every blow, mark, shot and trap asks `Fought.caught` who stands in it, and hurts them with `Fought.hurt`.** That is where a last-instant roll is judged and the companion is struck. A foe aims at `enemy.target()`.
 - A stun breaks a move being told. A blow doesn't, unless that is the trick's answer.
+- A leap, a rush or a burst ends where `Enemy.stop` allows: beside the hero, never on them.
 - How far each swing, skill, bite and shot reaches is `reach` in `combat.json`, asked of `Reach`.
 
 ## A trick, or an elite's move
@@ -87,7 +90,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 
 - Its row in `named` holds all of it: `lair`, `level`, its moves (`move`, `also`, `act`), `entrance`, `drop`, and what is said of it. A new kind of move goes in `EliteBrain`.
 - Its bite is off (`bites` false): every blow it has is told, and most leave it open for `spent` seconds when they miss (`test_boss_acts`).
-- At half its health it roars and adds the move of its `act`. Its room may join in through `Feature.act_began` with its dungeon's idea (`features/boss_rooms/`): told first, never shutting a way, and a hero who ignores it can still win.
+- At half its health it roars and adds the move of its `act`. Its room may join in through `Feature.act_began` with its dungeon's idea (`features/boss_rooms/`): told on the ground more than a second ahead, never shutting a way, and a hero who ignores it can still win.
 - What stands in its room has its foot on cells the map itself blocks. All the rest lies flat, under the marks.
 - `BossEntrance` plays once, at the first meeting. A harness run shows it only with `meeting`.
 - The companion joins in only once the foe has missed the hero (`Enemy.lets_in`). Otherwise a hero who reads nothing wins from behind him.
@@ -101,9 +104,19 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - Measure at the foe's own level, with several `--role` and `--dice 0` to `--dice 15`. A single run once hid a foe that lost half its fights.
 - A wild foe of the hero's level falls in 3 to 5 seconds, a pack of three in 8 to 15.
 - A great foe beats a hero who stands still, every time, and falls to one with `--roll 0.1`. An early one falls to `--reads 0.5` as well.
+- With the companion along (`--companion with`), the report's `helped=` stays near a fifth to a quarter, and a hero who stands still loses as they do alone.
 - When a change should leave fights alone, prove it: the same command and dice give the same report before and after.
 - Each class's rhythm with its weapon is `craft` in `combat.json` (`WeaponCraft`). Used without thought it deals what plain swings do.
 - In a fight, whatever mends waits its turn like the heal key (`drink`). The pack must never be quicker.
+
+## A skill of the hero's
+
+1. Write its row in its class's tree, `skillTrees` of `combat.json`: three branches of six, each skill opened by the one it `requires`. A path's own skill is the `signature` of its row in `pathNodes`.
+2. An `upgrade` is a `patch` over the skill it `requires`. A `passive` gives a key of `HeroRules.NO_PASSIVES`: a new one is added there, then read where it acts.
+3. One that hurts names its `reach`, and an area strikes as far as it is drawn (`test_reach`).
+4. Its price fits the smallest pool its class can have (`test_weapon_craft`).
+5. Its picture and what it plays go by its English name in `assets/puny/icons.json`, under `skills` and `skill_fx` (`test_item_icons`, `test_skill_fx`).
+6. Its card must hold its words and numbers (`test_skills_page`).
 
 ## Loot, shops and gathering
 
@@ -143,6 +156,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 - Nothing of an idea is saved: a save wakes at the top of its floor.
 - A table keyed by map id asks `Depths.root` for the dungeon a floor belongs to.
 - A great foe's fall opens a way out beside it, or the dungeon's own `shortcut` when that is near.
+- `test_depths` pins the eight story floors laid from a seed, and a great foe's room stands on one by hand. A change to `DungeonFloor` must lay them as before. A chest there has -1, -1 for its cell: the plan places it.
 - Under the Kings' Vault, `Depths.deep_id` lays new floors each day from the day and the depth. They have no end, so nothing may list them.
 
 ## The village
@@ -165,7 +179,7 @@ How things are drawn is `art.md` and `hand.md`. Scenes, letters and endings are 
 | What | Its table | What to mind |
 |---|---|---|
 | Market day (`features/market_day/`) | `market` in `town.json` | each stall sells one thing found nowhere else |
-| Wishes (`features/town_wishes/`) | `works` with a `wish` in `town.json` | three an age, up the morning after they are paid for |
+| Wishes (`features/town_wishes/`) | `works` with a `wish` in `town.json` | three an age, up the morning after they are paid for, placed by us and never by the player |
 | Someone by the road (`features/wayside_moments/`) | `wayside.json` | one a day at most, and never twice |
 | Camp stashes (`features/camp_stashes/`) | `camp_stashes.json` | one for every camp out by day, a small find |
 | The foe that got away (`Grudge`) | `grudge` in `economy.json` | it keeps the gold of the hero's last fall |
