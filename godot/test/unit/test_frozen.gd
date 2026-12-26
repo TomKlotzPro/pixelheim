@@ -32,7 +32,8 @@ func _view(map: MapData) -> MapView:
 
 ## The cells a frozen material's mask holds as ice.
 static func _frozen_cells(material: ShaderMaterial) -> int:
-	var mask := (material.get_shader_parameter("ice_map") as Texture2D).get_image()
+	var own := material.get_shader_parameter("ice_map") as Texture2D
+	var mask := own.get_image() if own != null else GroundPlans.read(material, "ice")
 	var cells := 0
 	for y in mask.get_height():
 		for x in mask.get_width():

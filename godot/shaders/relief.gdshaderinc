@@ -55,7 +55,9 @@ global uniform float relief;
 #include "res://shaders/moonlit.gdshaderinc"
 // Each Medieval Age tile's joint step, a texel a tile (Relief.joints()): set
 // on the materials that carve its sheet, read only on that sheet.
+#ifndef RELIEF_NO_JOINTS
 uniform sampler2D relief_joints : filter_nearest;
+#endif
 // How steep one tone's step makes the surface.
 const float RELIEF_K = 20.0;
 // Steps of tone under this are the drawing's grain, not its shape: cored out.
@@ -139,9 +141,11 @@ ivec2 relief_texel(vec2 uv, vec2 px, vec4 region, vec2 off, int keep) {
 // wide: the Medieval Age's step for its tile on a tile layer (0: no stone),
 // RELIEF_OTHER_JOINT on any other.
 float relief_joint(ivec2 sheet, vec2 uv, vec2 px, bool tiles) {
+#ifndef RELIEF_NO_JOINTS
 	if (tiles && all(equal(sheet, textureSize(relief_joints, 0) * int(RELIEF_PITCH)))) {
 		return texelFetch(relief_joints, ivec2(floor(floor(uv / px) / RELIEF_PITCH)), 0).r;
 	}
+#endif
 	return RELIEF_OTHER_JOINT;
 }
 
