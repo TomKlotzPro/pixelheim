@@ -12,11 +12,17 @@ class_name Yards
 ##   bread on their counters, a flowering hedge along the wall by the gate,
 ##   washing strung between the houses, kitchen gardens (Maren's, the
 ##   cottage's, the east lawn's), sacks by Odo's, the inn's crates;
-## - the Town: benches on the square's west rim, the hedge longer, the east
+## - the Town: a bench by the avenue, the hedge longer, the east
 ##   lawn's garden grown with its scarecrow, hay by the slate hall and the
 ##   east field, a cart by the forge;
-## - the City: roses and box round the hall, and bunting strung across the
-##   square between its lamps, its lanterns lit at night.
+## - the City: garlands from the hall's balcony, one to the old oak and one
+##   to the lamp across the lane, their paper lanterns lit at night.
+## The square is a place people use, not a pattern (Tom, 2026-12-26: "it's
+## ugly", of boxes in boxes and a mirrored pair of everything): the oak on
+## one side of it with a bench round its trunk, tubs and barrels in twos and
+## threes of different sizes where somebody would leave them, and nothing in
+## a row or across from its twin. A festival day (`FESTIVAL`) sets a long
+## table, a fire in its bowl and a garland over the whole of it.
 ## The houses the ages raise (Town.age_houses, PIX-382 step 3) keep theirs
 ## from the age they stand: firewood, hay and kegs.
 ## The market, the streets and their green by the age (PIX-382 step 4, the
@@ -27,9 +33,8 @@ class_name Yards
 ## bookseller's stalls either side of the avenue south, pots, and a cart of
 ## the coast's catch between the east rim's stalls;
 ## the trades' signs by their doors (the forge's anvil and grindstone, the
-## brewery's cask); potted trees along Upper Street and at the square's
-## corners from the Town, potted flowers between them and on the avenue in
-## the City (`pot`).
+## brewery's cask); flowers in tubs along Upper Street and by the hall from
+## the Town, more of them in the City.
 ## Laid as a settlement's dressing is (Hamlet.plan's `grown`): what stands
 ## blocks only open ground off the paths and never closes a way, and keeps
 ## clear of every villager's place and pacing, the square's boards, stalls
@@ -74,7 +79,11 @@ const PIECES := [
 	{"art": "barrel", "cell": Vector2i(28, 18), "by": VEX, "age": 1},
 	{"art": "barrel_open", "cell": Vector2i(63, 18), "by": FORGE, "age": 1},
 	{"art": "chopping_block", "cell": Vector2i(3, 23), "by": LANE_WEST, "age": 1},
-	{"art": "barrel_apples", "cell": Vector2i(28, 24), "by": LANE_EAST, "age": 1},
+	{"art": "barrel_apples", "cell": Vector2i(21, 25), "by": LANE_EAST, "age": 1},
+	# The square's old oak: Fafnyr had its leaves, and they came back.
+	{"grows": "dead_3", "wide": 2, "cell": Vector2i(29, 25), "age": 0, "until": 0},
+	{"grows": "oak_old", "wide": 2, "cell": Vector2i(29, 25), "age": 1},
+	{"art": "oak_bench", "on": true, "cell": Vector2i(29, 25), "shift": Vector2i(8, 4), "age": 1},
 	{"art": "scarecrow", "cell": Vector2i(81, 14), "age": 1},
 	# The Village: washing out on the lawns, gardens dug, stock laid in.
 	{"art": "washing_1", "line": 3, "cell": Vector2i(13, 20), "by": HOME, "age": 2},
@@ -88,7 +97,7 @@ const PIECES := [
 	{"art": "barrel", "cell": Vector2i(29, 17), "by": VEX, "age": 2},
 	{"art": "woodpile", "cell": Vector2i(63, 14), "by": FORGE, "age": 2},
 	{"art": "barrel", "cell": Vector2i(3, 25), "by": LANE_WEST, "age": 2},
-	{"art": "chopping_block", "cell": Vector2i(29, 22), "by": LANE_EAST, "age": 2},
+	{"art": "chopping_block", "cell": Vector2i(21, 23), "by": LANE_EAST, "age": 2},
 	{"art": "chopping_block", "cell": Vector2i(4, 31), "by": THATCH, "age": 2},
 	{"art": "kitchen_garden_2", "cell": Vector2i(6, 28), "flat": true, "by": THATCH, "age": 2},
 	{"art": "kitchen_garden_4", "cell": Vector2i(7, 28), "flat": true, "by": THATCH, "age": 2},
@@ -107,8 +116,7 @@ const PIECES := [
 	{"grows": "hay_bale", "cell": Vector2i(72, 18), "by": SLATE, "age": 3},
 	{"grows": "hay_rick", "cell": Vector2i(77, 31), "age": 3},
 	{"grows": "hay_bale", "cell": Vector2i(79, 31), "age": 3},
-	{"art": "bench", "cell": Vector2i(37, 30), "age": 3},
-	{"art": "bench", "cell": Vector2i(43, 30), "age": 3},
+	{"art": "bench_wide", "cell": Vector2i(42, 30), "age": 3},
 	{"art": "kitchen_garden_3", "cell": Vector2i(58, 31), "flat": true, "age": 3},
 	{"art": "kitchen_garden_4", "cell": Vector2i(59, 31), "flat": true, "age": 3},
 	{"art": "kitchen_garden_4", "cell": Vector2i(60, 31), "flat": true, "age": 3},
@@ -126,14 +134,26 @@ const PIECES := [
 	{"art": "crate", "cell": Vector2i(10, 17), "by": WEST, "age": 4},
 	{"grows": "hay_rick", "cell": Vector2i(73, 37), "by": STEAD, "age": 4},
 	{"art": "chopping_block", "cell": Vector2i(79, 37), "by": STEAD, "age": 4},
-	# Strung between the square's two south lamps, (31,29)-(49,29).
-	{"art": "bunting", "line": 17, "cell": Vector2i(32, 29), "age": 4},
+	# Tied to the hall's balcony, over the lanes either side of it.
+	{"art": "garland_oak", "hung": Vector2i(508, 326), "cell": Vector2i(29, 25), "age": 4},
+	{"art": "garland_lamp", "hung": Vector2i(676, 277), "cell": Vector2i(51, 21), "age": 4},
 ]
-## The square's lamps at its two south corners, a lantern either side of
-## the post (PIX-524, PropsLayer.look_of): the City's bunting is strung
-## between them. From the Town age: the burnt
-## square of the Ashes keeps its plain posts.
-const SQUARE_LAMPS: Array[Vector2i] = [Vector2i(31, 29), Vector2i(49, 29)]
+## What a festival sets out on the square, but on a market day, when the
+## visitors' stalls have the room: the table everybody brought something to,
+## the fire (`fire`: its flame's foot from the cell's corner), the garlands
+## the City keeps up all year and one from the oak round the dragon's neck.
+const FESTIVAL: Array[Dictionary] = [
+	{"art": "long_table", "cell": Vector2i(35, 27), "paved": true, "candle": true, "age": 1},
+	{"art": "fire_bowl", "cell": Vector2i(44, 28), "paved": true, "fire": Vector2(8, 4), "age": 1},
+	{"art": "garland_oak", "hung": Vector2i(508, 326), "cell": Vector2i(29, 25), "age": 1, "until": 3},
+	{"art": "garland_lamp", "hung": Vector2i(676, 277), "cell": Vector2i(51, 21), "age": 2, "until": 3},
+	{"art": "garland_dragon", "hung": Vector2i(518, 345), "cell": Vector2i(39, 26), "age": 3},
+]
+## The square's great lamp at its south-east corner, a lantern either side of
+## the post (PIX-524, PropsLayer.look_of); the one across from it, by the
+## oak, is a lamp as any other. From the Town age: the burnt square of the
+## Ashes keeps its plain posts.
+const SQUARE_LAMPS: Array[Vector2i] = [Vector2i(49, 29)]
 const SQUARE_LAMPS_AGE := 3
 ## Flower borders along the foot of the wall: [first cell, last, age].
 const HEDGES := [[Vector2i(26, 3), Vector2i(36, 3), 2], [Vector2i(18, 3), Vector2i(25, 3), 3], [Vector2i(58, 3), Vector2i(63, 3), 3]]
@@ -155,18 +175,18 @@ const MARKET := [
 ## The trades' signs by their doors (PIX-382 step 4): the brewery's cauldron,
 ## the forge's anvil and its grindstone.
 const STREET := [
-	{"art": "cauldron", "cell": Vector2i(29, 19), "by": VEX, "age": 3},
+	{"art": "cauldron", "cell": Vector2i(30, 18), "by": VEX, "age": 3},
 	{"art": "anvil", "cell": Vector2i(62, 16), "by": FORGE, "age": 3},
 	{"art": "grindstone", "cell": Vector2i(65, 18), "by": FORGE, "age": 4},
 ]
-## Planters (PIX-382 step 4) along Upper Street's south side and at the
-## square's top corners from the Town, more of them between and either side
-## of the avenue in the City.
+## Flowers in tubs (PIX-382 step 4) along Upper Street's south side, by the
+## hall's wall (on the square's flags, off where its folk walk: `paved`) and
+## at the top of the square from the Town, more of them in the City.
 const GREEN := [
 	{"art": "planter_2", "cell": Vector2i(23, 13), "age": 3},
 	{"art": "planter_2", "cell": Vector2i(41, 13), "age": 3},
 	{"art": "planter", "cell": Vector2i(61, 13), "age": 3},
-	{"art": "planter_2", "cell": Vector2i(31, 21), "age": 3},
+	{"art": "tubs", "cell": Vector2i(35, 20), "paved": true, "age": 3},
 	{"art": "planter_3", "cell": Vector2i(49, 21), "age": 3},
 	{"art": "planter", "cell": Vector2i(20, 13), "age": 4},
 	{"art": "planter_3", "cell": Vector2i(26, 13), "age": 4},
@@ -205,12 +225,13 @@ const SETS := {"market": MARKET, "street": STREET, "green": GREEN}
 
 ## The town's dressing at `age` (GameState.town_tier) on `map`: Hamlet.plan's
 ## `grown` entries. On market day (`market`, PIX-619) the
-## visitors' stalls stand on the square too (MarketDay.pieces), and the
+## visitors' stalls stand on the square too (MarketDay.pieces), on a
+## `festival` on any other day its table and its fire, and the
 ## `wishes` standing (PIX-642) are laid last, so they never take a yard's
 ## place.
-static func plan(map: MapData, age: int, market := false, wishes: Array[String] = []) -> Array[Dictionary]:
+static func plan(map: MapData, age: int, market := false, wishes: Array[String] = [], festival := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for entry: Dictionary in PIECES + hedges() + sets() + (MarketDay.pieces(age) if market else ([] as Array[Dictionary])):
+	for entry: Dictionary in PIECES + hedges() + sets() + (MarketDay.pieces(age) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
 		if int(entry["age"]) <= age and int(entry.get("until", age)) >= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)
 	out.append_array(WISHES.filter(func(entry: Dictionary) -> bool: return entry["wish"] in wishes))

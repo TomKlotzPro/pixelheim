@@ -415,7 +415,7 @@ func _confetti(rect: Rect2i) -> void:
 	var colors := Gradient.new()
 	colors.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
 	colors.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75])
-	colors.colors = PackedColorArray(Stage.CONFETTI)
+	colors.colors = PackedColorArray(Stage.PETALS)
 	var confetti := CPUParticles2D.new()
 	confetti.position = Vector2((rect.position.x + rect.size.x / 2.0) * TILE, rect.position.y * TILE)
 	confetti.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE

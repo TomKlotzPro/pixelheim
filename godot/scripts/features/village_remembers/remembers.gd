@@ -45,8 +45,11 @@ const STONES: Array[Array] = [
 ## who stands about (test_village_remembers).
 const ARC: Array[Vector2i] = [Vector2i(36, 23), Vector2i(38, 21), Vector2i(42, 21), Vector2i(44, 23), Vector2i(44, 25)]
 ## The five lanterns' one light, as bright on the ground as one each: how far
-## it reaches, in pixels, how much further across, and how strong it is.
-const ROW_LIGHT := 70.0
+## it reaches, in pixels, the cell it stands on (short of the hall's front,
+## which has lights enough: test_night_light), how much further it goes
+## across, and how strong it is.
+const ROW_LIGHT := 80.0
+const ROW_MIDDLE := Vector2i(40, 23)
 const ROW_WIDE := 1.25
 const ROW_ENERGY := 0.6
 
@@ -118,7 +121,7 @@ func build(view: MapView, slices: Slicer) -> void:
 		slices.add("remembers", func() -> void:
 			# One light for the five: with one each, too many reach the hall's
 			# front (test_night_light).
-			var light := Lights.make(Vector2(0, -10), ROW_LIGHT, Lights.LANTERN, ROW_ENERGY, true)
+			var light := Lights.make(MapView.center(ROW_MIDDLE), ROW_LIGHT, Lights.LANTERN, ROW_ENERGY, true)
 			light.scale.x = ROW_WIDE
 			light.add_to_group("decor")
 			for i in row().size():
@@ -126,7 +129,6 @@ func build(view: MapView, slices: Slicer) -> void:
 				post.position = MapView.center(row()[i])
 				view.actors.add_child(post)
 				block(view, row()[i])
-				light.position += post.position / row().size()
 			view.actors.add_child(light)
 			show_dragon(view, dragon_up(GameState.progression, GameState.settlement, GameState.world.steps)))
 

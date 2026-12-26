@@ -104,10 +104,9 @@ static func _decor_hamlet(view: MapView) -> void:
 		var art: String = piece.get("art", "")
 		match String(piece["kind"]):
 			"line":
-				if art == "bunting":
-					_add_bunting(view, cell, int(piece["line"]))
-				else:
-					_stand_thing(view, art, cell)
+				_stand_thing(view, art, cell)
+			"hung":
+				_hang(view, art, cell, Vector2(piece["hung"]))
 			"flat":
 				# A field's cell (Farmland): what stands in it, in the wind, and
 				# what lies on its soil.
@@ -151,7 +150,7 @@ static func _decor_hamlet(view: MapView) -> void:
 						block(view, taken)
 					continue
 				if piece.has("grows"):
-					view.add_wood(piece["grows"], Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE - 1))
+					view.add_wood(piece["grows"], Vector2(cell * TILE) + Vector2(piece["cells"].size() * TILE / 2.0, TILE - 1))
 					for taken: Vector2i in piece["cells"]:
 						block(view, taken)
 					continue
@@ -163,6 +162,10 @@ static func _decor_hamlet(view: MapView) -> void:
 						block(view, taken)
 					if piece.get("lit", false):
 						_add_shine(view, root, cell, art)
+					if piece.get("candle", false):
+						PropsLayer.burn(view, root, root.get_child(0), art)
+					if piece.has("fire"):
+						CampsLayer.add_fire(view, root, cell, piece["fire"], Rect2(piece["fire"] - Vector2(4, 2), Vector2(9, 3)))
 
 
 ## A picture lying flat on the ground, its top left at `at`.
@@ -194,22 +197,15 @@ static func _stand_piece(view: MapView, piece: Dictionary) -> Node2D:
 	return stand_on(view, still, piece["cell"], Vector2(piece.get("shift", Vector2i.ZERO)) + HamletArt.corner(piece["art"]))
 
 
-## The bunting over the City's square (PIX-382, Yards): from the lamp half
-## a cell before `cell` to the one half a cell past its last, hung at the
-## lamps' crooks and sorted on its row.
-static func _add_bunting(view: MapView, cell: Vector2i, cells: int) -> void:
-	var day := Sprite2D.new()
-	day.texture = HamletArt.bunting(cells)
-	day.centered = false
-	# Cloth hangs flat in the relief (PIX-529).
-	day.use_parent_material = true
-	# Behind the lamps it is tied to, their heads and lanterns over it.
-	stand_on(view, day, cell, Vector2(-TILE / 2.0, BUNTING_AT)).position.y -= TILE / 2.0
-	day.position.y += TILE / 2.0
-
-
-## Where the bunting's rope is tied, from the top of its lamps' cell.
-const BUNTING_AT := -19
+## A garland, its left end tied at `knot`, over whatever goes by under it and
+## sorted on `cell`, where its nearer end is tied (Yards): its flags in the
+## wind, its paper lanterns burning at night as a candle does.
+static func _hang(view: MapView, art: String, cell: Vector2i, knot: Vector2) -> void:
+	var root := stand_on(view, Node2D.new(), cell, Vector2(0, TILE))
+	root.get_child(0).free()
+	var tied: Array = WorldArt.about("things", art)["tied"][0]
+	var strung := PropsLayer.stand_thing(root, art, knot - Vector2(tied[0], tied[1]) + WorldArt.foot("things", art) - root.position)
+	PropsLayer.burn(view, root, strung, art)
 
 
 ## What the Post's routes put up (PIX-322, Routes.plan), standing among the

@@ -1,4 +1,4 @@
-"""The square's own: its bunting, and the stone wyrm of its fountain. things.py packs them."""
+"""The square's own: its garlands, its tubs, the oak's bench, a festival's table and fire, and the stone wyrm of its fountain. things.py packs them."""
 from functools import cache
 
 from clay import Clay, Joint, Skin
@@ -10,24 +10,158 @@ LEAF = key(leaf='...dcba')
 
 # ------------------------------------------------------------------ on a line
 
-def bunting():
-    """Thirty-two wide, and the next one ties on where this one ends."""
-    c, yy, xx = canvas(48, 20)
-    rope = lambda x: int(round(3 + 3.2 * np.sin(np.pi * ((x - 8) % 32) / 32)))
-    cloth = [('red', 2), (P, 4), ('blue', 2), ('flame', 3), ('leaf', 4)]
-    def flags(n):
-        for k in range(5):
-            x, (ramp, t) = 9 + k * 6 + (k > 2), cloth[k]
-            for i in range(5):
-                for j in range((3, 5, 7, 5, 3)[i]):
-                    n.dot(x + i, rope(x + i) + 1 + j, C(ramp, t + (i < 2 and j > 0) - (i == 4 or j == 0)))
-    lay(c, flags)
-    for x in range(4, 46):
-        c.dot(x, rope(x), C('thatch', 5 if x % 4 else 3))
-        c.dot(x, rope(x) - 1, INK)
-        if c.c[rope(x) + 1, x] < 0:
-            c.dot(x, rope(x) + 1, INK)
-    return done(c, 24, cut=(8, 39), sway=[[8, 4, 32, 12]])
+CLOTHS = [('rust', 3), (P, 3), ('slate', 3), ('straw', 2), ('moss', 4), ('wine', 3), ('tar', 4), ('tan', 3)]   # what the sun leaves of red, blue and yellow
+
+
+def garland(dx, dy, sag, seed, lanterns):
+    """A string of flags from one knot to the next, `dx` further on and `dy` lower. Cut from whatever was left over, and it
+    has hung out a whole summer: no two alike, some torn, some gone. `lanterns`: how far along (0 to 1) a paper one hangs."""
+    c, g = Cel(dx + 24, abs(dy) + sag + 44), rng(seed)
+    x0, y0 = 12, 8 + max(0, -dy)
+    at = lambda t: (x0 + dx * t, y0 + dy * t + sag * 4 * t * (1 - t))
+    way = np.array([at(k / 400) for k in range(401)])
+    far = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(way, axis=0).T))])
+    top = {}
+    for x, y in way:
+        top.setdefault(int(round(x)), int(round(y)))
+    held = [far[int(t * 400)] for t in lanterns]
+    along, last = 7.0, -1
+    while along < far[-1] - 6:
+        x = int(round(np.interp(along, far, way[:, 0])))
+        fate, k = g.random(), int(g.integers(len(CLOTHS)))
+        k = (k + 1) % len(CLOTHS) if k == last else k
+        if fate > .1 and min(abs(along - h) for h in held) > 8:
+            (ramp, t), last = CLOTHS[k], k
+            long = (3, 5, 8, 9, 7, 4, 2) if fate > .4 else (5, 8, 8, 4) if fate > .25 else (4, 6, 7, 4, 5, 2)   # whole, turned by the wind, torn
+            def flag(n):
+                for i, deep in enumerate(long):
+                    for j in range(deep):
+                        n.dot(x - len(long) // 2 + i, top.get(x - len(long) // 2 + i, 0) + 1 + j, C(ramp, t + (i == 0 and j > 0) - (i == len(long) - 1 or j == 0)))
+            lay(c, flag, line=(ramp, 0))
+        along += float(g.uniform(9.5, 13.5))
+    for (x, y), (nx, ny) in zip(way, way[1:]):                # the string over their hems
+        c.line(round(x), round(y), round(nx), round(ny), C('thatch', 1))
+    for x in list(top)[::7]:
+        c.dot(x, top[x], C('thatch', 3))
+    glow = []
+    for k, h in enumerate(held):
+        x = int(round(np.interp(h, far, way[:, 0])))
+        ramp = ('pale', 'rust', 'pale')[k % 3]
+        lay(c, lambda n: n.map(x - 3, top[x] + 1, PAPER_LANTERN, {'k': C(T, 1), 'a': (C(ramp, 4), C('flame', 4)), 'b': (C(ramp, 3), C('flame', 3)), 'c': (C(ramp, 2), C('flame', 2))}), line=(T, 0))
+        glow.append([x, top[x] + 5])
+    return done(c, x0 if dy > 0 else x0 + dx, flames=glow, sway=[[2, 2, dx + 20, abs(dy) + sag + 40]], tied=[[x0, y0], [x0 + dx, y0 + dy]])
+
+
+PAPER_LANTERN = ['...k...', '..kkk..', '.abbbc.', 'aabbbcc', 'abbbbbc', 'aabbbcc', '.abbbc.', '..kkk..', '...k...']
+
+
+# ------------------------------------------------------------------ the oak, the tubs and the feast
+
+def mound(c, cx, foot, rx, ry):
+    ball(c, cx, foot - ry * .4, rx, ry, 'leaf', (5, 4, 3, 2))
+    c.c[foot + 1:], c.c = -1, c.c
+    for k, x in enumerate(range(int(cx - rx) + 1, int(cx + rx) - 1, 3)):
+        c.map(x, foot - 3 - (k * 2) % 4, ['d..', 'dd.', '.d.'] if k % 2 else ['..c', '.cc', '.c.'], LEAF)
+
+
+def clay(c, cx, g, r):
+    """A clay pot: its lip, and the salt on it where it dries."""
+    def one(n):
+        for y in range(g - r * 2 + 1, g + 1):
+            half = r - (y - g + r * 2 - 1) * .2
+            for x in range(int(round(cx - half)), int(round(cx + half)) + 1):
+                n.dot(x, y, C('copper', 4 if x < cx - half * .4 else 3 if x < cx + half * .4 else 2))
+        n.rect(cx - r - 1, g - r * 2 - 1, cx + r + 1, g - r * 2, C('copper', 3)); n.rect(cx - r - 1, g - r * 2 - 1, cx, g - r * 2 - 1, C('copper', 4)); n.rect(cx - r, g - r * 2 + 1, cx + r, g - r * 2 + 1, C('copper', 1))
+    lay(c, one)
+
+
+def tubs():
+    """By the hall's wall, where whoever goes by has left one: a bay in a jar, clipped by eye, and a pot of daisies."""
+    c, yy, xx = canvas(34, 46)
+    g = 38
+    c.rect(13, 14, 14, 25, C(T, 3)); c.rect(14, 14, 14, 25, C(T, 1))
+    lay(c, ball, 13, 11, 6.6, 6.2, 'leaf', (5, 4, 3, 2))
+    for x, y in ((9, 8), (13, 6), (15, 11), (11, 13)):
+        c.map(x, y, ['ab', '.c'], LEAF)
+    def jar(n):
+        for y in range(25, g - 1):
+            half = 3 + 2.6 * np.sin(np.pi * min(1, (y - 24) / 11) ** .8)
+            for x in range(int(round(13.5 - half)), int(round(13.5 + half)) + 1):
+                f = (x - 13.5) / half
+                n.dot(x, y, C('tar', 4 if f < -.45 else 3 if f < .25 else 2))
+        n.rect(9, 24, 18, 25, C('tar', 4)); n.rect(9, 25, 18, 25, C('tar', 2)); n.map(11, 28, ['5', '5', '4'], {'5': C('tar', 5), '4': C('tar', 4)})
+    lay(c, jar)
+    clay(c, 22, g + 2, 3)
+    lay(c, mound, 22, g - 4, 4, 3); c.map(20, g - 8, ['w.w..', '.y.w.', 'w.w.w', '...w.'], {'w': C(P, 5), 'y': C('straw', 2)})
+    ink(c)
+    return done(c, 12)
+
+
+def oak_bench():
+    """Planks let into the oak's own roots, the year they gave up moving it. It stops short on the swing's side."""
+    c, yy, xx = canvas(52, 34)
+    cx, cy, up = 24, 9, 8                                     # the trunk's middle at the seat's height, and that height
+    ring = lambda r: [(cx + r * np.cos(a), cy + r * .74 * np.sin(a)) for a in np.radians((-4, 60, 120, 143))]
+    out, mid, inn = ring(22), ring(18.4), ring(14.6)
+    seat = poly(34, 52, out + inn[::-1])
+    for (x, y), t in zip((out[0], out[1], out[2], out[3]), (2, 3, 3, 3)):
+        x, y = int(round(x)) - (x > cx) * 2, int(round(y))
+        post(c, x, y, y + up, (t, t - 1, t - 2))
+    c.fill(np.any([move(seat, 0, k) for k in (1, 2)], axis=0) & ~seat, T, 1)
+    side = np.arctan2((yy - cy) / .74, xx - cx)
+    c.fill(seat, T, np.where(side < np.radians(60), 3, 4))
+    c.fill(seat & ~move(seat, 0, -1), T, np.where(side < np.radians(60), 2, 3)); c.fill(seat & ~move(seat, 0, 1), T, np.where(side < np.radians(60), 4, 5))
+    for (x0, y0), (x1, y1) in zip(mid, mid[1:]):              # two planks wide, mitred at the turns
+        c.line(round(x0), round(y0), round(x1), round(y1), C(T, 2))
+    for p, q in ((out[1], inn[1]), (out[2], inn[2])):
+        c.line(round(p[0]), round(p[1]), round(q[0]), round(q[1]), C(T, 1))
+    ink(c)
+    return done(c, cx)
+
+
+def long_table():
+    """What everybody brought: a pie, bread, a jug, pears, and the candle for later. A plank to sit on before it."""
+    c, yy, xx = canvas(62, 44)
+    g = 36
+    for x in (9, 29, 48):
+        post(c, x, 22, g - 3, (3, 2, 1))
+    top = poly(44, 62, [(8, 14), (52, 14), (55, 21), (5, 21)])
+    c.fill(top, P, 4); c.fill(top & (yy == 14), P, 5); c.fill(top & (xx > 42), P, 3)
+    for x0, x1 in ((21, 19), (38, 39)):                       # it was folded in a chest all year
+        c.line(x0, 14, x1, 21, C(P, 3))
+    foot = 25 + np.round(1.4 * np.sin(xx / 5.2 + .8) + .8 * np.sin(xx / 2.3)).astype(int)
+    hang = (yy > 21) & (yy <= foot) & (xx >= 5) & (xx <= 55)
+    c.fill(hang, P, np.where(np.sin(xx / 2.6 + .4) > .1, 3, 2)); c.fill(hang & (xx > 42), P, 2); c.fill(hang & (yy == foot - 1), 'madder', 3); c.fill(hang & (yy == foot), P, 2)
+    lay(c, ball, 16, 14, 5.4, 3.2, 'tan', (4, 3, 2, 1)); c.map(12, 12, ['.1..1..1.', '1..1..1..'], {'1': C('tan', 1)}); c.rect(11, 17, 21, 17, C(S, 4)); c.rect(12, 18, 20, 18, C(S, 2))   # the pie in its dish
+    lay(c, lambda n: n.map(23, 6, ['.ss..', 'sSSr.', '.SSrr', 'sSSr.r', 'sSSRr.', 'sSSR..', 'sSSR..', '.SR...'], {'s': C('tar', 5), 'S': C('tar', 4), 'r': C('tar', 3), 'R': C('tar', 2)}))
+    lay(c, ball, 33, 14.6, 4.4, 2.6, 'tan', (4, 3, 2, 1)); lay(c, ball, 38, 16, 3.8, 2.4, 'tan', (4, 3, 2, 1))                                          # bread
+    for x in (31, 34, 37, 39):
+        c.line(x, 13 + (x > 36), x + 1, 15 + (x > 36), C('tan', 1))
+    c.rect(43, 10, 44, 15, C(P, 5)); c.rect(44, 11, 44, 15, C(P, 3)); c.map(43, 7, ['f.', 'Ff', 'f.'], {'f': (C('flame', 3), C('flame', 3)), 'F': (C('flame', 4), C('flame', 4))}); c.rect(41, 16, 46, 16, C(S, 3))
+    for x, y in ((48, 14), (50, 16), (47, 17)):               # pears
+        lay(c, ball, x, y, 1.8, 2, 'khaki', (5, 4, 3, 2)); c.dot(x, y - 3, C(T, 1))
+    c.rect(26, 18, 30, 18, C(S, 4)); c.rect(27, 19, 31, 19, C(S, 2)); c.rect(40, 19, 43, 19, C(S, 4))
+    plank(c, 9, 30, 51, 33, 3); c.rect(9, 31, 51, 31, C(T, 3)); c.rect(24, 30, 24, 33, C(T, 2))      # the plank
+    for x in (13, 44):
+        post(c, x, 34, g, (3, 2, 1))
+    ink(c)
+    return done(c, 30, flame=[43, 8])
+
+
+def fire_bowl():
+    """The forge's own work, three feet and a rim, with half an apple tree in it."""
+    c, yy, xx = canvas(32, 34)
+    g, cx = 28, 15
+    for x, x1 in ((cx - 6, cx - 9), (cx + 6, cx + 9)):
+        c.line(x, 20, x1, g, C(S, 1)); c.line(x + 1, 20, x1 + 1, g, C(S, 0))
+    ball(c, cx, 17, 9.6, 7, S, (3, 2, 1, 0), yy > 15)
+    solid(c, ellipse(34, 32, cx, 15.6, 10, 3), S, 3, 1)
+    c.fill(ellipse(34, 32, cx, 15.6, 8.4, 2), 'cocoa', 0)
+    for x0, y0, x1, y1 in ((8, 16, 17, 12), (22, 16, 13, 12), (11, 17, 20, 15)):
+        c.line(x0, y0, x1, y1, C('cocoa', 2)); c.line(x0, y0 - 1, x1, y1 - 1, C('cocoa', 3))
+    c.rect(cx - 6, 20, cx - 4, 20, C(S, 4))
+    ink(c)
+    return done(c, cx)
 
 
 # ------------------------------------------------------------------ water
@@ -141,5 +275,5 @@ def fountain(frame):
 # ------------------------------------------------------------------ all of them
 
 def pieces():
-    p = dict(bunting=bunting(), fountain=done([fountain(f) for f in range(6)], 35))
-    return p
+    return dict(tubs=tubs(), oak_bench=oak_bench(), long_table=long_table(), fire_bowl=fire_bowl(), fountain=done([fountain(f) for f in range(6)], 35),
+                garland_oak=garland(112, -49, 10, 8, (.3, .76)), garland_lamp=garland(150, 36, 13, 3641, (.385, .62, .84)), garland_dragon=garland(152, 16, 10, 23, (.27, .7)))

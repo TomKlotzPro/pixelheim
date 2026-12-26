@@ -937,17 +937,24 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 
 
 ## A camp's fire in its ring (PIX-554: it was a street torch on a stake):
-## FireArt's flame standing in it, where tents.json says, unshaded, at its own
-## pace (calmer with Reduce motion); the torch's light, so no light was added
-## to a map (PIX-221); sparks rising (PIX-225); a few coals breathing in its
-## bed and a thread of smoke going up (shaders/fire_*.gdshader), as off a
-## house.
+## FireArt's flame standing in it, where tents.json says.
 static func _add_camp_fire(view: MapView, root: Node2D, cell: Vector2i) -> void:
 	var ring := WorldArt.about(TentArt.FAMILY, "camp_fire")
-	var corner := Vector2(cell * TILE) + HamletArt.corner("camp_fire") - root.position
-	var at := corner + Vector2(float(ring["flame"][0]), float(ring["flame"][1]))
-	var bed := Rect2(corner + Vector2(float(ring["bed"][0]), float(ring["bed"][1])), Vector2(float(ring["bed"][2]), float(ring["bed"][3])))
-	var coals := _fire_air(view, "", bed, preload("res://shaders/fire_coals.gdshader"), 0, {
+	var corner := HamletArt.corner("camp_fire")
+	var bed := Rect2(float(ring["bed"][0]), float(ring["bed"][1]), float(ring["bed"][2]), float(ring["bed"][3]))
+	add_fire(view, root, cell, corner + Vector2(float(ring["flame"][0]), float(ring["flame"][1])), Rect2(corner + bed.position, bed.size))
+
+
+## A fire on the ground, a camp's or the square's in its bowl
+## (Yards.FESTIVAL): unshaded, at its own pace (calmer with Reduce motion);
+## the torch's light, so no light was added to a map (PIX-221); sparks rising
+## (PIX-225); a few coals breathing in its bed and a thread of smoke going up
+## (shaders/fire_*.gdshader), as off a house. `foot`: the flame's, `bed`: its
+## coals', both from the cell's corner.
+static func add_fire(view: MapView, root: Node2D, cell: Vector2i, foot: Vector2, bed: Rect2) -> void:
+	var corner := Vector2(cell * TILE) - root.position
+	var at := corner + foot
+	var coals := _fire_air(view, "", Rect2(corner + bed.position, bed.size), preload("res://shaders/fire_coals.gdshader"), 0, {
 		"seed": float(absi(hash(cell)) % 97) / 9.7, "share": CAMP_COALS,
 	})
 	# Laid in the ring, under the flame (`at` is the ring's own).

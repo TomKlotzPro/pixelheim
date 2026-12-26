@@ -10,6 +10,7 @@ extends GutTest
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const TownYards := preload("res://test/unit/test_yards.gd")
+const Hamlets := preload("res://test/unit/test_hamlet.gd")
 const KINDS := ["ordinary", "market", "festival", "both"]
 ## Market day (MarketDay.on_day: every seventh, the seventh) and another.
 const MARKET_DAY := 6
@@ -57,19 +58,22 @@ func test_nobody_stands_on_another_or_on_what_is_set_out() -> void:
 					# crate or a stall, they read as standing in it.
 					if map.covered.has(at + Vector2i.UP):
 						wrong["gathered: %s's head over what is set out at %s" % [npc["id"], at + Vector2i.UP]] = true
+					# Nor behind it: they are what one comes to see.
+					if map.covered.has(at + Vector2i.DOWN):
+						wrong["gathered: %s behind what is set out at %s" % [npc["id"], at + Vector2i.DOWN]] = true
 				gathered.append({"id": npc["id"], "at": at})
 			wrong.merge(_apart(gathered, map, "gathered"))
+			wrong.merge(_closed(gathered, map))
 			assert_eq(wrong.keys(), [], said)
 
 
 func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void:
-	var map := _town(Town.MAX_TIER, false, true)
-	var square := Rect2i(32, 20, 17, 9)
-	var fountain: Array[Vector2i] = []
-	for cell: Vector2i in map.grid:
-		if map.grid[cell] == "well" and square.has_point(cell):
-			fountain.append_array([cell, cell + Vector2i.RIGHT, cell + Vector2i.DOWN, cell + Vector2i.ONE])
-	assert_eq(fountain.size(), 4, "the fountain found")
+	var map := _town(Town.MAX_TIER, false, false)
+	# Its flags, the lane before the oak and the mouth of the one east.
+	var square := Rect2i(26, 19, 25, 10)
+	var fountain: Array = PunyProps.plan(map.grid)["props"].filter(func(prop: Dictionary) -> bool: return prop["kind"] == "fountain" and square.has_point(prop["cell"]))
+	assert_eq(fountain.size(), 1, "the fountain found")
+	fountain = fountain[0]["covers"]
 	var spots := Town.gathering_spots(map)
 	var west := 0
 	for spot in spots:
@@ -77,11 +81,13 @@ func test_the_squares_spots_stand_in_small_groups_over_the_whole_of_it() -> void
 		assert_false(fountain.any(func(cell: Vector2i) -> bool: return _near(spot, cell)), "%s clear of the fountain's rim" % spot)
 		assert_eq(spots.filter(func(other: Vector2i) -> bool: return _near(spot, other)).size(), 1, "%s a cell clear of the others" % spot)
 		west += 1 if spot.x < Town.square().x else 0
-		var face := Town.gathering_face(spot)
-		var group := spots.filter(func(other: Vector2i) -> bool: return other != spot and (other - spot).length() <= 4.5)
-		assert_true(group.any(func(other: Vector2i) -> bool: return _faces(spot, face, other)), "%s faces someone of its group" % spot)
+		assert_true(_faces_someone(spot, spots), "%s faces someone of its group" % spot)
+	# And so all a festival day, the table set out among them.
+	var fete := Town.gathering_spots(_town(Town.MAX_TIER, false, true))
+	for spot in fete:
+		assert_true(_faces_someone(spot, fete), "a festival: %s faces someone of its group" % spot)
 	var groups: Array = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/town.json"))["gathering"]["groups"]
-	assert_eq(spots.size(), groups.reduce(func(count: int, group: Array) -> int: return count + group.size(), 0), "every spot open on a festival day")
+	assert_eq(spots.size(), groups.reduce(func(count: int, group: Array) -> int: return count + group.size(), 0), "every spot open on an ordinary evening")
 	assert_between(float(west) / spots.size(), 1.0 / 3.0, 2.0 / 3.0, "a third of them on either side of the fountain at least")
 	assert_eq(Town.gathering_face(Vector2i.ZERO), "down", "no spot: to the street")
 
@@ -193,7 +199,13 @@ func _town(age: int, market: bool, festival: bool) -> MapData:
 		camps.append_array(_tent(stall))
 	for cell in camps:
 		map.covered[cell] = true
-	var laid: Dictionary = Hamlet.plan(map, town["kept"], Yards.plan(map, age, market, TownYards.wishes_through(age)))
+	var dressing := Yards.plan(map, age, market, TownYards.wishes_through(age), festival)
+	var laid: Dictionary = Hamlet.plan(map, town["kept"], dressing)
+	# None left out for the boards, the post and the tents (the tubs by the hall
+	# were, and nothing said so).
+	assert_eq(laid["pieces"].size(), dressing.size(), "age %d%s%s: every piece laid" % [age, ", market day" if market else "", ", a festival" if festival else ""])
+	if festival and not market:
+		assert_eq(laid["pieces"].filter(func(piece: Dictionary) -> bool: return ["long_table", "fire_bowl"].has(piece.get("art", ""))).size(), 2, "age %d: the festival's table and its fire" % age)
 	# Every visitor's stall stands, a festival's tents up or not: a keeper by
 	# no stall stood about on the square (PIX-627, the festival's tents in
 	# the way of two of the City's).
@@ -217,6 +229,32 @@ func _apart(stood: Array[Dictionary], map: MapData, when: String) -> Dictionary:
 			if _near(at, other["at"]):
 				wrong["%s: %s and %s" % [when, stood[i]["id"], other["id"]]] = true
 	return wrong
+
+
+## The square's ways the `gathered` close, as keys: where its folk walk
+## (streets.json's `trodden`) stays one with the rest of the town, each of
+## them in their cell and in any their body leans into (Town.gathering_lean).
+func _closed(gathered: Array[Dictionary], map: MapData) -> Dictionary:
+	var shut := {}
+	for person: Dictionary in gathered:
+		var middle := MapView.center(person["at"]) + Town.gathering_lean(person["at"], map)
+		for x: float in [-9.0, 0.0, 9.0]:
+			shut[Vector2i(((middle + Vector2(x, 0)) / MapView.TILE).floor())] = true
+	var before: Dictionary = Hamlets._reach(map, map.spawn)
+	var set_out := map.covered.duplicate()
+	map.covered.merge(shut)
+	var after: Dictionary = Hamlets._reach(map, map.spawn)
+	map.covered = set_out
+	var out := {}
+	for cell: Vector2i in Streets.trodden("town"):
+		if before.has(cell) and not after.has(cell) and not shut.has(cell):
+			out["gathered: the way at %s closed" % cell] = true
+	return out
+
+
+## Whether one on `spot` faces another of `spots`, near enough to talk.
+static func _faces_someone(spot: Vector2i, spots: Array[Vector2i]) -> bool:
+	return spots.any(func(other: Vector2i) -> bool: return other != spot and (other - spot).length() <= 4.5 and _faces(spot, Town.gathering_face(spot), other))
 
 
 ## The two cells a festival's tent stands across, from its left.
