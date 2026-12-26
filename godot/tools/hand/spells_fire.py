@@ -244,21 +244,23 @@ def fire_burst():
 
 
 def divine_fire():
-    """A sheet of white-gold fire that stands up out of a line of light on the ground, uneven, and leaves upwards."""
+    """A sheet of white-gold fire that stands up out of a line of light on the ground, all of it in one wind, and leaves upwards."""
     n, frames, foot = 10, [], 44
-    # where it stands, how high, how thick, its lean, its lag, the frame it lets go of the ground, the frame it is gone at
-    tongues = [(6, 15, 3, 1.5, .55, 1, 7), (32, 23, 3.8, 1, .8, 2, 8.4), (13, 31, 4.6, -1, .3, 1.6, 9.2), (22.5, 40, 5.2, 1, .0, 2.4, 10)]
+    # where it stands, how high, how thick, the frame it lets go of the ground, the frame it is gone at; the far ones first
+    tongues = [(17, 42, 5.6, 2.2, 10.4), (28, 31, 4.8, 1.8, 9.4), (8.5, 24, 4.2, 1.4, 8.4), (33, 14, 3.2, 1, 7)]
     for i in range(n):
-        t, cel, limbs = i / (n - 1), Cel(40, 48), []
-        for x, high, wide, lean, lag, when, gone in tongues:
+        cel = Cel(40, 48)
+        for x, high, wide, when, gone in tongues:
             u = np.clip((i - when) / (gone - when), 0, 1)
-            if u < 1:
-                fat = (1.1, 1.15)[i] if i < 2 else .92 - .62 * u
-                limbs.append((lick(x, foot - 7 * u, high * (.55 if i == 0 else 1) - 3 * u, 3, t * 1.4, lag, lean), [wide * (.9 - .7 * u) * fat, wide * fat, wide * .7 * fat, wide * .36 * fat, .7], .62 * u))
+            if u >= 1:
+                continue
+            path = lick(x, foot - high * .62 * u ** 1.2, high * (.5 if i == 0 else 1 - .52 * u), 3.6, i / n * 1.5, x / 90 + .08, 2)
+            fat = (1.1, 1.12)[i] if i < 2 else .9 - .52 * u
+            depth = deep(cel, path, np.maximum(np.array([.8 - .5 * u, 1, .8, .5, .1]) * wide * fat, .6))
+            bands(cel, depth, LIGHT if u < .5 else LIGHT[:4] if u < .8 else LIGHT[:3], (0, .9, 1.7, 2.5, 3.4) if u < .5 else (0, .8, 1.5, 2.2))
         if i < 7:
-            half, band = (15, 18, 18.5, 18.5, 18, 16, 12)[i], (2, 2, 1.7, 1.4, 1.2, 1, .8)[i]
+            half, band = (15, 18, 18.5, 18.5, 18, 16, 12)[i], (2.8, 3, 2.2, 1.6, 1.2, 1, .8)[i]  # the light they stand in, over their feet
             bands(cel, deep(cel, curve((19.5 - half, foot), (19.5, foot + 2), (19.5 + half, foot)), [.6, band, band, .6]), LIGHT[1:4] if i < 4 else LIGHT[1:3], (0, .6, 1.2))
-        burn(cel, limbs, LIGHT if i < 6 else LIGHT[:4] if i < 8 else LIGHT[:3], (1, .8, .62, .46, .26), (1, .93, .85, .74, .6))
         frames.append(clean(cel))
     return {'frames': frames, 'fps': 18, 'glow': False, 'at': [20, 34]}
 
