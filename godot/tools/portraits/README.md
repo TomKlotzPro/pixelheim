@@ -28,7 +28,7 @@ Grep their lines in `npcs.json`, look at their sheet in `assets/world/folk` at 6
 
 ## 4. Check, every round
 `python3 sitter.py sheet.png bram bram-2` (5x, as the talk box shows them, and at 1x). Without a name: the bare heads.
-1. As the box shows it: who is it, what are they holding, what do they feel? The only size a player sees.
+1. As the box shows it: who is it, what are they holding, what do they feel? The only size a player sees. What else could it be? Ilka's nail between her lips was a cigarette, Marta's fish tail a neckerchief.
 2. Beside the others: is it the same skull again?
 3. At 5x: background showing between hair and cheek, a prop that floats, a fist that touches nothing.
 
