@@ -70,6 +70,8 @@ const HOME_STUCK_SECONDS := 2.5
 ## Held up this long by another foe on its way home, it squeezes past it: two
 ## golems met in a neck a cell wide and stood there, each in the other's way.
 const SQUEEZE_SECONDS := 0.6
+## How far to one side a way up or down leans before a beast shows it.
+const LEANS := 0.3
 ## So is one that black ice has carried this many times on its way: sliding
 ## between two rests it is never still (from anywhere in the ice cave's long
 ## gallery, a walk that does come home takes 9 at most).
@@ -493,6 +495,7 @@ func _physics_process(delta: float) -> void:
 	# between two (PIX-243).
 	if velocity.length() > 1:
 		facing = Gait.steer(facing, velocity)
+		_lean(velocity)
 	# A trick's pose holds (PIX-489: the crab's claws up).
 	if trick != null and trick.posed():
 		return
@@ -590,7 +593,7 @@ func take_fright(to_player: Vector2) -> void:
 	alert_left = FLINCH_SECONDS
 	world.foes.on_enemy_frightened(self)
 	# It looks at what frightened it, then turns to run.
-	facing = Gait.dir_of(to_player)
+	face(to_player)
 	play("idle")
 	var still := GameState.settings.reduce_motion
 	drawing.fright(still)
@@ -645,7 +648,7 @@ func _flee(to_player: Vector2) -> void:
 			notice()
 		else:
 			velocity = Vector2.ZERO
-			facing = Gait.dir_of(to_player)
+			face(to_player)
 		return
 	velocity = (Packs.middle(here + _step) - global_position).normalized() * FLEE_SPEED
 
@@ -716,7 +719,7 @@ func _stand_to_attention(delta: float) -> void:
 	var to_place := falls_in_at - global_position
 	velocity = _heading(to_place, delta) * CHASE_SPEED if to_place.length() > 3.0 else Vector2.ZERO
 	if velocity == Vector2.ZERO:
-		facing = Gait.dir_of(bell_at - global_position)
+		face(bell_at - global_position)
 	if attention_left <= 0.0:
 		enter(EnemyState.CHASE if hunting else EnemyState.HOMEWARD)
 
@@ -907,7 +910,7 @@ func _loose(to_player: Vector2) -> void:
 	shot_left = float(shot["every"])
 	# The way the shot goes, not the way it faced as it took aim (PIX-470:
 	# its gun flashed to the left of a ball flying up).
-	facing = Gait.dir_of(to_player)
+	face(to_player)
 	var drawn := sprite.sprite_frames.has_animation("attack_" + facing)
 	play("attack" if drawn else "sword")
 	var bolt := Firebolt.new()
@@ -967,7 +970,7 @@ func drawn_back() -> bool:
 ## A move told on the ground is drawn back towards the one it is aimed at,
 ## and falls with the first of its marks.
 func draw_back_at(anim := "windup") -> void:
-	facing = Gait.dir_of(target().global_position - global_position)
+	face(target().global_position - global_position)
 	draw_back(anim)
 
 
@@ -1721,6 +1724,20 @@ func quicken(times: float) -> void:
 
 func face(to: Vector2) -> void:
 	facing = Gait.dir_of(to)
+	_lean(to)
+
+
+## A beast going up or down shows the side it leans to, not the one it last
+## turned: a mammoth charged up to the left rump first (FigureArt.side).
+func _lean(way: Vector2) -> void:
+	var now := String(sprite.animation)
+	if facing not in ["up", "down"] or absf(way.x) < absf(way.y) * LEANS or (way.x < 0.0) == now.ends_with("_left"):
+		return
+	var shown := "%s_%s%s" % [now.get_slice("_", 0), facing, "_left" if way.x < 0.0 else ""]
+	if sprite.sprite_frames.has_animation("walk_up_left") and not sprite.sprite_frames.has_animation("walk_up_right") and sprite.sprite_frames.has_animation(shown):
+		var frame := sprite.frame
+		sprite.animation = shown
+		sprite.frame = frame
 
 
 func add_gold(amount: int) -> void:

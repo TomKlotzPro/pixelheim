@@ -949,11 +949,12 @@ func _bearing_point() -> Vector2:
 
 ## The nameplate of the sign the hero stands near (two tiles or so): the
 ## place's name and who keeps it, over the board, in the UI's window style.
+## None in a fight: a bell's hid the hero, the inn's the dragon's health.
 func update_nameplate() -> void:
 	const TILE := MapView.TILE
 	var near := {}
 	var best := 2.6 * TILE
-	for entry: Dictionary in world.view.door_signs:
+	for entry: Dictionary in ([] if world.foes.in_fight() else world.view.door_signs):
 		var at := Vector2(entry["door"] * TILE) + Vector2(TILE / 2.0, TILE / 2.0)
 		var distance: float = world.player.position.distance_to(at)
 		if distance < best:

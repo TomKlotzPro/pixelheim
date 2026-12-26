@@ -126,6 +126,8 @@ const REACH := 16.0 + BIG_LIFT
 ## the words.
 const FLOAT_PX := 24
 const FLOAT_OUTLINE := 8
+## How high the dock stands at the view's foot, in the world's pixels.
+const DOCK := 32.0
 
 
 ## A word that rises and fades over where it happened (PIX-155: "dodged",
@@ -438,6 +440,12 @@ func _lift_win(win: Dictionary, reserved: Array[Rect2], over: Array[Rect2]) -> A
 			(win["box"] as Node2D).position.x += shift
 			for i in rects.size():
 				rects[i].position.x += shift
+		# And over the dock at the view's foot, where they were read through it.
+		var lift := floorf(minf(0.0, seen.end.y - DOCK - whole.end.y))
+		if lift < 0.0:
+			(win["box"] as Node2D).position.y += lift
+			for i in rects.size():
+				rects[i].position.y += lift
 	return rects
 
 
