@@ -17,8 +17,8 @@ def across(c):
 # ------------------------------------------------------------------ the apple
 
 APPLE = rows('''
-.......lLLL...
-.....s.lLLl...
+........lLLLL.
+.....s.lLLLl..
 ......sll.....
 ..444.s.332...
 .45542s23332..
@@ -80,6 +80,21 @@ wbB333sStSSsb.
 ..bwwBBsssBb..
 ...BbwwbBw....
 .....Bbw......''', pale='..234', crown='...y', mire='..hGg', woad='.bB', plaster='....w', sand='..s.S', umber='..t')
+
+LAST_BISCUIT = rows('''
+....4444......
+..444433ww....
+.4443333w.....
+.443o333ww....
+44333333www...
+443333333wwwy.
+4433o333333wy2
+243333333o3322
+22333333333222
+.2233o3333222.
+.122233322221.
+..1122222211..
+....111111..w2''', pale='.1234', umber='..o', ivory='...yw')
 
 FESTIVAL_PIE = rows('''
 ......kFF.....
@@ -258,11 +273,12 @@ def bridge_trout(c):
     f = Fish(c, [(1.8, 3.4), (7, 5), (10.8, 10.8)], [(0, .6), (.12, 1.6), (.4, 2.5), (.7, 1.8), (.88, 1.1), (1, 1.1)], [(0, .7), (.12, 1.8), (.3, 3.2), (.5, 4), (.7, 2.8), (.88, 1.1), (1, 1.1)])
     f.fin([(10, 10), (13, 7.4), (13.9, 8.6), (8.6, 13.9), (7.4, 13)], 'khaki', 2, [(10.6, 10.6, 13, 8.4), (10.6, 10.6, 8.4, 13), (10.6, 10.6, 11.4, 11.4)])
     f.fin([(5.6, 3.6), (7.6, 1.4), (9, 2.4), (9.2, 5.6)], 'khaki', 2, [(7.6, 1.6, 7.6, 4), (8.6, 2.2, 8.4, 5)])
-    f.b.bands((-.35, 'khaki', 2), (.1, 'khaki', 3), (.3, 'straw', 3), (.85, 'straw', 4), (2, 'straw', 3))
+    f.b.bands((-.35, 'khaki', 2), (.1, 'khaki', 3), (.85, 'straw', 4), (2, 'straw', 3))
     n = 2 if f.large else 1
     spots = [(.36, -.15), (.5, -.6), (.6, -.05), (.8, -.35)]
     f.b.spots(spots, C('ember', 3), n, n)
-    f.fin([(5.2, 7.4), (7.4, 8.2), (6, 8.6)], 'khaki', 3)
+    if f.large:
+        f.fin([(5.2, 7.4), (7.4, 8.2), (6, 8.6)], 'khaki', 3)
     f.face(.13, -.25, C('khaki', 2), C('straw', 4))
     if f.large:
         c.map(1, 11, ['23', '12'], key(crown='.123'))
@@ -331,11 +347,11 @@ sssSsssSssssSs
 ...........32.''', oxblood='.12345', straw='..Ss')
 
 HUNTERS_STEW = rows('''
-....ww...ww...
-...ww...ww....
-...ww...ww....
-....ww...ww...
-...DDDDDDDD...
+.......ww.....
+......ww......
+......ww......
+.......ww.....
+...DDDDDwwD...
 .DDmMMDDmMMDD.
 3rrMMmrGgrmmr3
 43rrrrrrGgrr32
@@ -597,8 +613,10 @@ def hunters_stew(c):
     """Meat, herbs, and a bone nobody has asked about."""
     yy, xx = across(c)
     bowl = (((xx - 13.5) / 12.4) ** 2 + ((yy - 13) / 11) ** 2 <= 1) & (yy >= 13)
-    c.fill(bowl | ((yy > 22) & (yy < 26) & (abs(xx - 13.5) < 6.4)), 'timber', np.select([xx < 6, xx < 14, xx < 21], [4, 3, 2], 1))
-    c.fill(bowl & (yy > 21), 'timber', np.select([xx < 14], [2], 1))
+    f = (xx - 13.5) / (12.4 * np.sqrt(np.clip(1 - ((yy - 13) / 11) ** 2, .2, 1)))
+    turned = np.select([f < -.6, f < .1, f < .62], [4, 3, 2], 1)
+    c.fill(bowl | ((yy > 22) & (yy < 26) & (abs(xx - 13.5) < 6.4)), 'timber', turned)
+    c.fill(bowl & ((yy == 20) | (yy > 22)), 'timber', np.maximum(turned - 1, 1))  # the lathe's ring, the shade over the foot
     rim, pot = ellipse(28, 28, 13.5, 13.4, 12.6, 4.4), ellipse(28, 28, 13.5, 13.6, 10.8, 3.2)
     c.fill(rim, 'timber', np.where(xx < 9, 5, 4))
     c.fill(rim & (xx > 19), 'timber', 3)
@@ -635,6 +653,8 @@ def lamplighters_supper(c):
         if large:
             c.fill(m & (abs(abs(way) - half * .5) < .3) & (off > -.5), 'rust', 1)
             c.fill(m & (off < -.3) & (off > -.8) & (abs(way + half * .1) < .7), 'rust', 5)
+    if large:
+        c.map(23, 23, ['.gg.', 'g..G', 'g..G', '.GG.'], key(gilt='..Gg'))
 
 
 def fountain_roast(c):
@@ -734,28 +754,18 @@ def festival_pie(c):
 
 def last_biscuit(c):
     """The marks are a goblin's: small, close, and in no hurry."""
-    large = c.w > 16
-    z = 1 if large else 26 / 14
     yy, xx = across(c)
-    x, y = (xx - (c.w - 1) / 2) * z + 13.5, (yy - (c.h - 1) / 2) * z + 13.5
-    q = np.hypot((x - 13) / 11.6, (y - 12.8) / 10.6)
+    q = np.hypot((xx - 13) / 11.6, (yy - 12.8) / 10.6)
     disc = q <= 1
-    whole = disc | move(disc, 0, 1) | (move(disc, 0, 2) & large)
-    bite = np.min([np.hypot(x - a, y - b) - r for a, b, r in ((16.4, -1, 4), (16.6, 4.4, 3.3), (17.6, 9.6, 3.4), (22.6, 11.6, 3.2), (27, 12.4, 3.4), (22.4, 4.6, 5.4))], axis=0)
-    left = whole & (bite > 0)
-    c.fill(left, 'pale', 1)
-    c.fill(left & disc, 'pale', 3)
-    c.fill(left & disc & (q > .82), 'pale', 2)
-    c.fill(left & disc & (q > .8) & (x + y < 22), 'pale', 4)
-    c.fill(left & disc & (bite < 1.5 * z), 'ivory', np.where(x > 19, 3, 4))
-    if large:
-        for a, b in ((9, 6), (6, 11), (12, 12), (8, 17), (14, 18), (19, 17)):
-            c.rect(a, b, a + 1, b, C('pale', 1)); c.rect(a, b + 1, a + 1, b + 1, C('pale', 4))
-        c.map(20, 22, ['..ww', '..wp', '....', 'wp..'], key(pale='..p', ivory='....w'))
-    else:
-        for a, b in ((5, 4), (4, 8), (8, 9), (6, 11), (11, 10)):
-            c.dot(a, b, C('pale', 1))
-        c.map(12, 13, ['wp'], key(pale='..p', ivory='....w'))
+    bite = np.min([np.hypot(xx - x, yy - y) - r for x, y, r in ((16.4, -1, 4), (16.6, 4.4, 3.3), (17.6, 9.6, 3.4), (22.6, 11.6, 3.2), (27, 12.4, 3.4), (22.4, 4.6, 5.4))], axis=0)
+    c.fill((disc | move(disc, 0, 1) | move(disc, 0, 2)) & (bite > 0), 'pale', 1)
+    top = disc & (bite > 0)
+    c.fill(top, 'pale', np.where(q <= .82, 3, 2))
+    c.fill(top & (q > .8) & (xx + yy < 22), 'pale', 4)
+    c.fill(top & (bite < 1.5), 'ivory', np.where(xx > 19, 3, 4))
+    for x, y in ((9, 6), (6, 11), (12, 12), (8, 17), (14, 18), (19, 17)):
+        c.rect(x, y, x + 1, y, C('pale', 1)); c.rect(x, y + 1, x + 1, y + 1, C('pale', 4))
+    c.map(20, 22, ['..ww', '..wp', '....', 'wp..'], key(pale='..p', ivory='....w'))
 
 
 def smugglers_rum(c):
@@ -794,5 +804,5 @@ bbbb.bbbss
 SMALL = {'apple': APPLE, 'bread': BREAD, 'branns_lunch': BRANNS_LUNCH, 'honey_loaf': HONEY_LOAF, 'cheese_wheel': CHEESE_WHEEL,
          'fresh_fish': fresh_fish, 'icefin': icefin, 'bridge_trout': bridge_trout, 'smug_pike': smug_pike, 'moss_eel': moss_eel, 'sunfin': sunfin,
          'dried_meat': DRIED_MEAT, 'hunters_stew': HUNTERS_STEW, 'lamplighters_supper': lamplighters_supper, 'fountain_roast': FOUNTAIN_ROAST, 'city_banquet': CITY_BANQUET,
-         'spiced_sausage': SPICED_SAUSAGE, 'festival_pie': FESTIVAL_PIE, 'last_biscuit': last_biscuit, 'shaft_cheese': SHAFT_CHEESE, 'smugglers_rum': SMUGGLERS_RUM}
+         'spiced_sausage': SPICED_SAUSAGE, 'festival_pie': FESTIVAL_PIE, 'last_biscuit': LAST_BISCUIT, 'shaft_cheese': SHAFT_CHEESE, 'smugglers_rum': SMUGGLERS_RUM}
 LARGE = {name: globals()[name] for name in SMALL}
