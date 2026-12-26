@@ -237,12 +237,14 @@ float crest_at(float line, float along, float apart, float pace, float most, flo
 }
 
 // Once in a while, far out, the shadow of something large and slow goes by
-// under the deep: out past the pier's end, then north along the coast.
+// under the deep: out past the pier's end, then north along the coast. The
+// first comes two minutes into a game (PASSER_FIRST), never as it opens.
 const float PASSER_PACE = 7.0;
 const float PASSER_ROUND = 2900.0;
+const float PASSER_FIRST = 2000.0;
 const float PASSER_SIZE = 1.5;
 bool passes_under(vec2 p) {
-	float gone = mod(world_time * PASSER_PACE, PASSER_ROUND);
+	float gone = mod(world_time * PASSER_PACE + PASSER_FIRST, PASSER_ROUND);
 	float turn = clamp((gone - 520.0) / 100.0, 0.0, PI * 0.5);
 	vec2 ahead = vec2(cos(turn), -sin(turn));
 	vec2 off = p - vec2(790.0, 424.0) - 100.0 * vec2(-ahead.y, ahead.x) - ahead * (gone - 520.0 - turn * 100.0);
