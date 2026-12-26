@@ -100,8 +100,7 @@ static func wisp() -> Image:
 	return image
 
 
-## A soft halo of `tint` (the wisp's green; the hut's window's warmth),
-## smooth to nothing at its rim as MapView's lamps' are, added onto the
+## A soft halo of `tint` (the wisp's green), smooth to nothing at its rim as MapView's lamps' are, added onto the
 ## night.
 static func halo(tint := WISP, radius := WISP_HALO, peak := WISP_PEAK) -> Texture2D:
 	var key := "halo:%s:%d:%f" % [tint.to_html(), radius, peak]
