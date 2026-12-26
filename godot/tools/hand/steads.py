@@ -6,7 +6,6 @@ Run by itself: python steads.py"""
 import sys
 from ruins import *
 from trees import burnt as dead, roots, trim
-from trees import limb
 
 RISE = 50
 
@@ -170,8 +169,6 @@ def lime(c, x0, x1, foot, points, seed, hole=None, ramp='plaster', warm=3):
         c.c[y - 2:y + high, x - 1:x + w + 1] = -1
         for a, b, e, g_, t in ((x - 2, y - 2, x + w + 1, y - 1, 2), (x - 2, y, x - 1, y + high, 3), (x + w, y, x + w + 1, y + high, 0), (x - 3, y + high, x + w + 2, y + high + 1, 4), (x - 3, y + high + 1, x + w + 2, y + high + 1, 1)):
             c.rect(a, b, e, g_, C('char', t))
-        c.rect(x + w // 2, y, x + w // 2, y + 3, C('char', 2)); c.rect(x + w // 2, y + high - 2, x + w // 2, y + high - 1, C('char', 2))
-        c.c[y:y + high, x:x + w] = np.where(c.c[y:y + high, x:x + w] // 8 == RAMP['char'], c.c[y:y + high, x:x + w], -1)
 
 
 def breast(c, x, foot, top, seed, wide, stack, kettle):

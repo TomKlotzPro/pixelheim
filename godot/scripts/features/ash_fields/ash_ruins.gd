@@ -16,7 +16,7 @@ extends MapLayer
 ## the widest ring's reach, so a farm comes back with the lamp its story
 ## names (`found`'s `lamp`), the day that lamp's ground is whole: grass
 ## through the floor, ivy up the chimney, flowers in the hearth, a nest on a
-## stud. Its keepsake home as well, what its line says (`remembers`) is
+## stud, its dead apple trees in blossom. Its keepsake home as well, what its line says (`remembers`) is
 ## there to be seen: a sign, a horseshoe, a pot, herbs, a boot.
 ## What stands blocks open ground only, never a road, a portal, a pack's
 ## home, a chest or a way (Hamlet.fits, piece by piece in order: no way
@@ -34,8 +34,8 @@ const MAP := "overworld"
 ## wall and the two corner `posts` standing tall (cells of its walls that
 ## stand); the floor cell an ember is alive on under its fallen `beam`; its
 ## cart's left cell; its orchard (a dead tree every other cell of the rect,
-## row and column: `trees`, each one's look); its paddock's fence (a rect a cell thick) and the gaps
-## where it fell.
+## row and column: `trees`, each one's look); its paddock's fence (a rect a
+## cell thick) and the gaps where it fell.
 const STEADS: Array[Dictionary] = [
 	# West, its cart left past its orchard.
 	{"farm": "bram", "frame": Rect2i(4, 22, 4, 3), "door": Vector2i(5, 24), "fallen": [Vector2i(4, 22)], "rubble": [Vector2i(6, 23)],
@@ -96,10 +96,11 @@ static var _glint: SpriteFrames
 ## frame's wall, `tall` its corner posts, or a paddock's `fence`), "chimney"
 ## (in a frame's wall), "doorframe" (at its door, blocking nothing), "beam"
 ## (flat), "log" (what fell of a wall or a `fence`, flat), "rubble" (what
-## stands on its floor), "cart", "tree" (its `look` dead and its `variant` young), "stead" (which of
-## STEADS), "cell", "cells" it blocks, "mended" where the ground under it has
-## healed (`healed`, MapView's)}, and "blocks", every cell blocked. `kept`:
-## cells nothing may stand on (Hamlet.kept_on).
+## stands on its floor), "cart", "tree" (its `look` dead and its `variant`
+## young), "stead" (which of STEADS), "cell", "cells" it blocks, "mended"
+## where the ground under it has healed (`healed`, MapView's; and `come_back`)},
+## and "blocks", every cell blocked. `kept`: cells nothing may stand on
+## (Hamlet.kept_on).
 static func lay(map: MapData, kept: Dictionary, healed: Dictionary) -> Dictionary:
 	var pieces: Array[Dictionary] = []
 	var blocks: Array[Vector2i] = []
