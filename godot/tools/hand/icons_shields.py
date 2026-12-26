@@ -2,6 +2,7 @@
 from things_shapes import *
 
 YY, XX = np.mgrid[0:28, 0:28]
+yy, xx = YY[:16, :16], XX[:16, :16]  # the small ones'
 
 
 def by_hand(rows, **ramps):
@@ -31,26 +32,21 @@ def scales(c, mask, stamp, rows, step, ramp='ember', tones='012345'):
 
 def small_cinderscale(c):
     """Each row half a scale along from the one it covers."""
-    row = (YY[:16, :16] - 1) // 3
-    x, y = (XX[:16, :16] - 1 + 2 * (row % 2)) % 4, (YY[:16, :16] - 1) % 3
-    half = np.array([0] + [6.5] * 8 + [5.5, 4.5, 4.5, 3.5, 2.5, .5, 0])[:16]
-    m = np.abs(XX[:16, :16] - 7) < half[:, None]
+    row = (yy - 1) // 3
+    x, y = (xx - 1 + 2 * (row % 2)) % 4, (yy - 1) % 3
+    m = np.abs(xx - 7) < np.array([0] + [6.5] * 8 + [5.5, 4.5, 4.5, 3.5, 2.5, .5, 0])[:, None]
     t = np.array([[1, 4, 4, 3], [1, 5, 4, 3], [3, 1, 4, 1]])[y, x]
-    c.fill(m, 'ember', np.where((XX[:16, :16] > 9) & (t > 2), t - 1, t))
+    c.fill(m, 'ember', np.where((xx > 9) & (t > 2), t - 1, t))
 
 
 def small_reed(c):
-    yy, xx = np.mgrid[0:16, 0:16]
     m, inner = ellipse(16, 16, 7, 7, 6.7, 6.7), ellipse(16, 16, 7, 7, 5.3, 5.3)
     c.fill(m, 'umber', 3 - lit(xx, yy, 7, 7, -3, 4))
-    a, b = (xx + 1) // 3, (yy + 1) // 3
-    over = (a + b) % 2 == 0
-    along = np.where(over, (yy + 1) % 3, (xx + 1) % 3)
+    along = np.where(((xx + 1) // 3 + (yy + 1) // 3) % 2 == 0, (yy + 1) % 3, (xx + 1) % 3)
     c.fill(inner, 'khaki', np.array([4, 3, 1])[along] + (lit(xx, yy, 7, 7, -4) == 0))
 
 
 def small_fountain(c):
-    yy, xx = np.mgrid[0:16, 0:16]
     m, inner = ellipse(16, 16, 7, 7.5, 6.7, 6.9), ellipse(16, 16, 7, 7.5, 5.4, 5.6)
     c.fill(move(m, 1, 0), 'stone', 0)
     c.fill(m, 'stone', 4 - lit(xx, yy, 7, 7.5, -4, 1, 6))
@@ -59,61 +55,6 @@ def small_fountain(c):
     for y in (4, 8):
         c.fill(inner & (yy == y + wave), 'ice', 4)
         c.fill(inner & (yy == y + 1 + wave), 'water', 4)
-
-
-def flat_coins(c, x, y, n, w=7, ramp='crown'):
-    """A pile of `n` coins lying flat, its lowest rim at y."""
-    for i in range(n):
-        dx = (0, 1, 0, -1)[i % 4] if w > 7 else (0, 1, 0)[i % 3]
-        top = y - 2 * i - 1
-        c.rect(x + dx, top, x + dx + w - 1, top, C(ramp, 3)); c.rect(x + dx, top + 1, x + dx + w - 1, top + 1, C(ramp, 1))
-        c.rect(x + dx, top, x + dx + 1, top, C(ramp, 4)); c.dot(x + dx + w - 1, top, C(ramp, 2))
-    c.rect(x + dx, top - 1, x + dx + w - 1, top - 1, C(ramp, 4)); c.rect(x + dx + 1, top - 2, x + dx + w - 2, top - 2, C(ramp, 4)); c.rect(x + dx + 2, top - 1, x + dx + w - 3, top - 1, C(ramp, 3))
-
-
-COIN = '''
-..4444..
-.455443.
-45443332
-44422331
-44322331
-43333321
-.332222.
-..2211..'''.split()
-
-
-def small_gold(c):
-    by_hand("""
-........44444.
-.......4555443
-.......3444332
-.......1222211
-..555440443332
-.5544443022211
-55433333203332
-54311143202211
-44322243203332
-44322243200000
-43334432204443
-.3333222045543
-..222210122221""", crown='012345')(c)
-
-
-def small_saltwood(c):
-    by_hand("""
-.....55.33...
-..5.144144.4.
-.441441441443
-.gHgKgHhGgHG.
-5GGgKGGgKGGKG
-5441441441433
-5441452441432
-5441422441432
-gHgHKgHhgKHgG
-GGKGGgKGGGKGG
-.341441341332
-..3.341331.3.
-....33.32....""", drift='012345', water='.KGgHh')(c)
 
 
 SMALL = {
@@ -150,7 +91,20 @@ SMALL = {
     'reed_buckler': small_reed,
     'cinderscale_shield': small_cinderscale,
     'fountain_guard': small_fountain,
-    'saltwood_buckler': small_saltwood,
+    'saltwood_buckler': by_hand('''
+.....55.33...
+..5.144144.4.
+.441441441443
+.gHgKgHhGgHG.
+5GGgKGGgKGGKG
+5441441441433
+5441452441432
+5441422441432
+gHgHKgHhgKHgG
+GGKGGgKGGGKGG
+.341441341332
+..3.341331.3.
+....33.32....''', drift='012345', water='.KGgHh'),
     'blackiron_bulwark': by_hand('''
 ...444443..
 ..43333332.
@@ -262,11 +216,11 @@ mMm44333324mnn
 ..544332..
 .54443322.
 5444333221
-.4YYyyYo2.
-.4YyFFyo2.
-.4YFFFyo2.
-.4YyFFyo2.
-.4oywwoo2.
+.4oyyyyo2.
+.4yyYyyo2.
+.4yYFYyo2.
+.4yYFFyo2.
+.4oyFYyo2.
 .4oowWoo2.
 5544333221
 .43332221.''', stone='.12345', flame='.oyYF', plaster='...W.w'),
@@ -312,7 +266,20 @@ jjjjjjjjjjjjjj''', oak='.12345w', iron='.j.ib', silver='...I'),
 .33wtTttTW222.
 .33wwtTtwW222.
 .r3WWWWWW222r.''', woad='012345', ivory='..Ww', umber='.T.t', rust='...r'),
-    'gold_pile': small_gold,
+    'gold_pile': by_hand('''
+........44444.
+.......4555443
+.......3444332
+.......1222211
+..555440443332
+.5544443022211
+55433333203332
+54311143202211
+44322243203332
+44322243200000
+43334432204443
+.3333222045543
+..222210122221''', crown='012345'),
     'lich_crown': by_hand('''
 ......54......
 5.....43.....4
@@ -359,6 +326,7 @@ dcccccbb332222
 }
 
 # --- large -------------------------------------------------------------------------------------------------------------
+
 def plate(cx, y0, halves):
     """A shield's face: half its width at each row, from y0 down."""
     h = np.zeros(28)
@@ -380,13 +348,6 @@ def rimmed(c, m, ramp, light=4, dark=2, wide=2, thick=2, edge=1):
     c.fill(m, ramp, np.where(move(m, wide, wide), dark, light))
     c.fill(m & ~move(m, 1, 1), ramp, light + 1)
     return face
-
-
-def rivet(c, x, y, ramp, light=5, dark=1):
-    c.dot(x, y, C(ramp, light)); c.dot(x + 1, y, C(ramp, light - 1)); c.dot(x, y + 1, C(ramp, light - 1)); c.dot(x + 1, y + 1, C(ramp, dark))
-
-
-HEATER = [11] * 12 + [10] * 3 + [9] * 2 + [8] * 2 + [7, 6, 5, 4, 3, 2, 1]
 
 
 def tower_shield(c):
@@ -421,7 +382,7 @@ def tower_shield(c):
 
 def steel_shield(c):
     """The sword it shares a wall with is in its spine."""
-    m = plate(12.5, 1, HEATER)
+    m = plate(12.5, 1, [11] * 12 + [10] * 3 + [9] * 2 + [8] * 2 + [7, 6, 5, 4, 3, 2, 1])
     face = rimmed(c, m, 'iron', 4, 2)
     c.fill(face, 'iron', np.where(XX < 12.5, 4, 3))
     c.fill(face & ~move(face, 0, 1), 'iron', 2)
@@ -445,16 +406,6 @@ Gn..........nN""".split(), key(gilt='.NngG', cocoa='b'))
         c.dot(x, y, C('iron', 2))
 
 
-def weave(c, m, cell, ramp, cx, cy, x0=0, y0=0):
-    """Reeds over and under one another, `cell` px to a reed."""
-    a, b = (XX + x0) // cell, (YY + y0) // cell
-    across = (a + b) % 2 == 0
-    along = np.where(across, (YY + y0) % cell, (XX + x0) % cell)
-    ends = np.where(across, (XX + x0) % cell, (YY + y0) % cell)
-    t = np.array([4, 4, 3, 1] if cell == 4 else [4, 3, 1])[along] - ((ends == cell - 1) & (along < cell - 1))
-    c.fill(m, ramp, t + (lit(XX, YY, cx, cy, -7) == 0) - (lit(XX, YY, cx, cy, 9) == 1))
-
-
 def reed_buckler(c):
     """Marsh reeds on a bound hoop, and the scar of the blade they turned."""
     cx = cy = 13.5
@@ -462,9 +413,12 @@ def reed_buckler(c):
     c.fill(m, 'umber', 3 - lit(XX, YY, cx, cy, -5, 8))
     c.fill(m & ~move(m, 1, 1) & (lit(XX, YY, cx, cy, -9) == 0), 'umber', 4)
     c.fill(hoop, 'umber', 0)
-    weave(c, inner, 4, 'khaki', cx, cy, 1, 1)
-    for x, y, w, h, t in ((13, 1, 2, 2, 4), (1, 13, 2, 2, 4), (13, 25, 2, 2, 2), (25, 13, 2, 2, 2), (4, 4, 2, 2, 5), (22, 4, 2, 2, 3), (4, 22, 2, 2, 3), (22, 22, 2, 2, 1)):
-        c.rect(x, y, x + w - 1, y + h - 1, C('khaki', t)); c.dot(x + 1, y + 1, C('khaki', t - 1))
+    across = ((XX + 1) // 4 + (YY + 1) // 4) % 2 == 0
+    along, end = np.where(across, (YY + 1) % 4, (XX + 1) % 4), np.where(across, (XX + 1) % 4, (YY + 1) % 4) == 3
+    c.fill(inner, 'khaki', np.array([4, 4, 3, 1])[along] - (end & (along < 3)) + 1 - lit(XX, YY, cx, cy, -7, 9))
+    for turn in (XX - YY, XX + YY - 27):                      # lashed to its hoop at four points
+        c.fill(m & ~hoop & (np.abs(turn) < 4), 'umber', 0)
+        c.fill(m & ~hoop & (np.abs(turn) < 3), 'khaki', 4 - lit(XX, YY, cx, cy, -9, 9))
     c.line(15, 8, 21, 14, C('khaki', 5)); c.line(15, 9, 20, 14, C('khaki', 1))
 
 
@@ -482,7 +436,7 @@ def cinderscale_shield(c):
     """One scale has gone; under it the oak, and the warmth."""
     m = plate(13, 1, [12.5] * 13 + [11.5] * 3 + [10] * 3 + [8] * 2 + [6] * 2 + [4, 3, 2])
     scales(c, m, SCALE, [(1, 4, 0), (-2, 5, 5), (1, 4, 10), (4, 3, 15), (7, 2, 19), (10, 1, 21)], 6)
-    c.map(16, 8, ['.yffy.', '1fOOo1', '1OOOo1', '1ooon1', '.1nn1.'], key(ember='.1', oak='..noO', flame='.fy'))
+    c.map(16, 8, ['.fyyf.', '0foOf0', '0noon0', '0nnnn0', '.0nn0.'], key(ember='0', oak='.noO', flame='.fy'))
 
 
 KEEP = """
@@ -524,25 +478,20 @@ def warden_kite(c):
     side = XX + np.clip(YY - 16, 0, 9) * .8 < 18
     c.fill(face, 'slate', np.where(side, 3, 2))
     c.fill(face & ~move(face, 1, 1), 'slate', 1)
-    t = Cel(28, 28)
-    t.map(8, 5, [r.replace('k', 'w') for r in KEEP[:9]] + KEEP[9:], key(slate='..kW', mist='...w'))
-    gone = Cel(28, 28)
-    gone.map(8, 5, """
-........xx
-.........x
+    c.map(8, 5, """
+ww..ww..
+ww..ww..w
+wwwwwwwwww
 ..........
-..........
-..........
-..........
-..........
-..........
-..........
-..........
-..........
-.........x
-xx......xx""".split(), {'x': 1})
-    t.c[gone.a | (t.c == C('slate', 2))] = -1
-    c.fill(t.a, 'slate', np.where(t.c == C('mist', 3), 4, 3)); c.fill(t.a & (t.c == C('slate', 3)) & (YY != 8), 'slate', 4)
+.wwwwwwww.
+.wwwwwwww.
+.wwwwwwww.
+.wwwwwwww.
+.wwwwwwww.
+.wwwkkwww.
+.wwwkkwww.
+wwwwkkwww.
+..wwwwww..""".replace('k', '.').split(), key(slate='....w'))
     c.line(9, 20, 11, 22, C('slate', 1)); c.line(14, 20, 16, 22, C('slate', 1))
 
 
@@ -812,7 +761,7 @@ def lianes_lantern(c):
 ....33222222222111...""".split(), key(oldgold='012345', flame='.oyYF', mist='..v'))
 
 
-def coin(c, cx, cy, r=8.1):
+def coin(c, cx, cy, r):
     """Struck, not cast: a raised rim, a field, and the square every mint in the valley puts there."""
     disc = ellipse(28, 28, cx, cy, r, r)
     field = ellipse(28, 28, cx, cy, r - 2.2, r - 2.2)
@@ -843,7 +792,7 @@ def gold_pile(c):
     """The nearest has been bitten, to be sure: the universal test."""
     own = ('crown', 0)
     lay(c, pile_of, 13, 21, 5, line=own)
-    lay(c, coin, 8.5, 17.5, line=own)
+    lay(c, coin, 8.5, 17.5, 8.1, line=own)
     lay(c, lambda n: n.map(15, 20, """
 ..444444...
 .4555443333
@@ -851,7 +800,7 @@ def gold_pile(c):
 44333333322
 .2222222221
 ..111111111""".split(), key(crown='.12345')), line=own)
-    c.map(12, 20, ['.11', '.4.', '1.1'][:1] + ['1.4', '.4.'], key(crown='.1..4'))
+    c.map(12, 20, ['.11', '1.4', '.4.'], key(crown='.1..4'))
 
 
 def lich_crown(c):
@@ -868,7 +817,6 @@ def lich_crown(c):
     c.fill(band, 'tarnish', 3 - lit(XX, YY, 13.5, 20, 4)); c.fill(band & (XX < 7), 'tarnish', 4)
     c.fill(m & (YY == 16), 'tarnish', 4); c.fill(m & (YY == 17), 'tarnish', 1)
     c.fill(m & (YY == 22), 'tarnish', 4 - lit(XX, YY, 13.5, 22, 5)); c.fill(m & (YY > 22), 'tarnish', 1); c.fill(m & (YY == 25), 'tarnish', 0)
-    gem = ['.111.', '1Rr1.', '1rq1.', '.11..']
     for x in (5, 12, 19):
         c.map(x, 18, ['0RR0', '0Rr0', '0rq0', '.00.'], key(red='.qrR', tarnish='0'))
     c.map(12, 8, ['.RR.', 'RRrr', 'Rrrq', 'rrqq', '.qq.'], key(red='.qrR'))
@@ -985,4 +933,4 @@ tTTTTTTtts
         c.rect(x, y, x + n, y, C('rust', 3)); c.rect(x, min(26, y + 1), x + n - 1, min(26, y + 1), C('rust', 2))
 
 
-LARGE = {n: globals()[n] for n in SMALL if n in globals()}
+LARGE = {n: globals()[n] for n in SMALL}  # each its own function, by its name
