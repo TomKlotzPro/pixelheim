@@ -29,7 +29,7 @@
   "mound": {"cell": [0, 638, 16, 16], "frames": 4, "fps": 10, "loop": true, "glow": false, "at": [8, 10]},
   "muscle_up": {"cell": [416, 368, 32, 40], "frames": 12, "fps": 14, "loop": false, "glow": false, "at": [16, 24], "ground": 11},
   "poison_gas": {"cell": [400, 448, 48, 36], "frames": 9, "fps": 15, "loop": false, "glow": false, "at": [24, 21], "ground": 12},
-  "poison_skull": {"cell": [0, 144, 36, 48], "frames": 10, "fps": 15, "loop": false, "glow": false, "at": [18, 45]},
+  "poison_skull": {"cell": [0, 144, 36, 48], "frames": 10, "fps": 15, "loop": false, "glow": false, "at": [18, 32]},
   "poison_slash": {"cell": [0, 550, 32, 32], "frames": 10, "fps": 18, "loop": false, "glow": false, "at": [16, 16], "way": "side"},
   "punch": {"cell": [320, 550, 32, 32], "frames": 6, "fps": 18, "loop": false, "glow": false, "at": [15, 16], "way": "turn"},
   "quad_slash": {"cell": [512, 550, 32, 32], "frames": 11, "fps": 20, "loop": false, "glow": false, "at": [16, 16], "way": "side"},

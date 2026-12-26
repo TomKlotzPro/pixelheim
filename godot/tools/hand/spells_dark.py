@@ -233,7 +233,7 @@ VEILS = ((10, 22, .5, 13, 4.6, .04), (15, 18, .9, 21, 5.4, 0), (20.4, 23, .2, 16
 
 
 def poison_skull(cel, i, t):
-    """A skull of green vapour: it goes up through them, hangs clear above their head, tears in strips and is smoke."""
+    """A skull of green vapour: it goes up through them, hangs before their face, tears in strips and is smoke."""
     if i > 5:
         return wisps(cel, VEILS, (i - 5) / 5, 8, ('gel', 4), ('gel', 5), ('gel', 2))
     key = {'o': C('gel', 0), 'h': C('gel', 5), 'l': C('gel', 4), 'm': C('gel', 3), 'd': C('gel', 2), '#': C('bog', 0), 'c': C('bog', 0) if i < 4 else C('gel', 4)}  # c: its crack
@@ -578,7 +578,7 @@ SPELLS = {
     'dark_ring': strip(24, 24, 6, dark_ring, fps=18, loop=True, at=[12, 10]),
     'blood_ring': strip(24, 24, 8, blood_ring, 8, C('wine', 0), fps=18, loop=True, at=[12, 10]),
     'dark_spike': strip(34, 48, 9, dark_spike, 5, fps=18, at=[17, 31], ground=12),
-    'poison_skull': strip(36, 48, 10, poison_skull, fps=15, at=[18, 45]),
+    'poison_skull': strip(36, 48, 10, poison_skull, fps=15, at=[18, 32]),  # under the foe's level, which would hide its face
     'poison_gas': strip(48, 36, 10, poison_gas, 8, C('gel', 0), fps=15, at=[24, 21], ground=12),
     'smoke_vanish': strip(48, 48, 9, smoke_vanish, 8, C('shroud', 1), fps=18, at=[24, 28]),
     'vampiric_bite': strip(40, 38, 10, vampiric_bite, fps=16, at=[22, 25], way='side'),
