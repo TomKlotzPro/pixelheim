@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.483.0",
+      "date": "2026-12-26",
+      "codename": "By Our Own Hand",
+      "notes": [
+        "The whole world has been drawn again, by one hand: every house, every villager, every beast, the woods, the fields, the sea and the ground under your boots. People stand twice as tall, doors are their size, and an oak is an oak",
+        "The village square is laid round its fountain in rings of stone, with the market on one side and a bench under the old oak on the other, and Fafnyr pours the water",
+        "Pixelheim stands behind real walls, with a gatehouse on the road. A ship rides at anchor off Saltmere, and the ruins in the woods are ruins you can read",
+        "Step inside: a hearth, a bed someone made this morning, shelves with somebody's things on them. Every room belongs to the person who lives in it",
+        "The five dungeons each have their own stone, their own damp and their own light, from the wreck in the Sea Cave to the red carpet of the Kings' Vault",
+        "Foes have grown up, and the great ones tower over you: you see each blow drawn back before it falls",
+        "Everyone who speaks to you has a new face, painted like the pictures of the story, and so has your own hero in the pack",
+        "The bestiary's creatures are drawn again to match the ones you meet, and the camps' tents to the size of whoever sleeps in them"
+      ]
+    },
+    {
       "version": "0.482.0",
       "date": "2026-12-26",
       "codename": "By Lamplight",

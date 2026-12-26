@@ -3413,6 +3413,10 @@ msgid "By Lamplight"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "By Our Own Hand"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "By the Hearth"
 msgstr ""
 
@@ -4293,6 +4297,10 @@ msgid "Everyone casts a shadow, and a quiet vignette frames the world"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Everyone who speaks to you has a new face, painted like the pictures of the story, and so has your own hero in the pack"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Everything Fits"
 msgstr ""
 
@@ -4578,6 +4586,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Foes chasing you go round the well, the fountain or a villager in the way, instead of standing against it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Foes have grown up, and the great ones tower over you: you see each blow drawn back before it falls"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6537,6 +6549,10 @@ msgid "Pixelheim looks lived in, and more so with each age: woodpiles, kegs and 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Pixelheim stands behind real walls, with a gatehouse on the road. A ship rides at anchor off Saltmere, and the ruins in the woods are ruins you can read"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Pixelheim town doubled too: wide streets, a proper market square, and room to grow for what's coming"
 msgstr ""
 
@@ -7366,6 +7382,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Step Inside"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Step inside: a hearth, a bed someone made this morning, shelves with somebody's things on them. Every room belongs to the person who lives in it"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8357,6 +8377,10 @@ msgid "The barrels and crates by the doors are drawn where they block, so the ga
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The bestiary's creatures are drawn again to match the ones you meet, and the camps' tents to the size of whoever sleeps in them"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The big wooden bar is gone: health, energy, skills and gold are small dark pieces in the corners, and the skills fade away when all is calm (\"HUD always shown\" in Options keeps them)"
 msgstr ""
 
@@ -8518,6 +8542,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The first walk out of the village and the start after making a hero went from half a second frozen to a breath"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The five dungeons each have their own stone, their own damp and their own light, from the wreck in the Sea Cave to the red carpet of the Kings' Vault"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9197,6 +9225,10 @@ msgid "The village seen from outside is the village you walk in: its own houses 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The village square is laid round its fountain in rings of stone, with the market on one side and a bench under the old oak on the other, and Fafnyr pours the water"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The village stopped being rectangles: shingled roof courses, rounded building corners, and chimneys with smoke wisps - form, not squares"
 msgstr ""
 
@@ -9278,6 +9310,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The whole game plays its orchestral soundtrack: every place, fight and festival has its orchestral version"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The whole world has been drawn again, by one hand: every house, every villager, every beast, the woods, the fields, the sea and the ground under your boots. People stand twice as tall, doors are their size, and an oak is an oak"
 msgstr ""
 
 #: assets/data/changelog.json

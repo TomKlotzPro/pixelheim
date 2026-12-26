@@ -3413,6 +3413,10 @@ msgid "By Lamplight"
 msgstr "À la lueur des lampes"
 
 #: assets/data/changelog.json
+msgid "By Our Own Hand"
+msgstr "De notre main"
+
+#: assets/data/changelog.json
 msgid "By the Hearth"
 msgstr "Au coin du feu"
 
@@ -4293,6 +4297,10 @@ msgid "Everyone casts a shadow, and a quiet vignette frames the world"
 msgstr "Chacun projette une ombre, et un vignettage discret encadre le monde"
 
 #: assets/data/changelog.json
+msgid "Everyone who speaks to you has a new face, painted like the pictures of the story, and so has your own hero in the pack"
+msgstr "Tous ceux qui vous parlent ont un nouveau visage, peint comme les tableaux de l'histoire, et votre personnage aussi, dans le sac"
+
+#: assets/data/changelog.json
 msgid "Everything Fits"
 msgstr "Tout tient"
 
@@ -4579,6 +4587,10 @@ msgstr "Les monstres s'éveillent"
 #: assets/data/changelog.json
 msgid "Foes chasing you go round the well, the fountain or a villager in the way, instead of standing against it"
 msgstr "Les ennemis qui vous poursuivent contournent le puits, la fontaine ou le villageois qui les gêne, au lieu de rester plantés devant"
+
+#: assets/data/changelog.json
+msgid "Foes have grown up, and the great ones tower over you: you see each blow drawn back before it falls"
+msgstr "Les ennemis ont mûri, et les plus grands vous dominent : vous voyez chaque coup s'armer avant qu'il ne tombe"
 
 #: assets/data/changelog.json
 msgid "Foes now stop at your side instead of walking onto you, so your hero stays in sight in a fight"
@@ -6537,6 +6549,10 @@ msgid "Pixelheim looks lived in, and more so with each age: woodpiles, kegs and 
 msgstr "Pixelheim a l'air habité, et de plus en plus à chaque époque : bûches, tonneaux et jardinières au Hameau ; étals sous auvent, haie fleurie, cordes à linge et potagers au Village ; bancs, charrettes et lanternes au Bourg ; des fleurs à chaque fenêtre et des guirlandes de petites lanternes au-dessus de la place à la Cité"
 
 #: assets/data/changelog.json
+msgid "Pixelheim stands behind real walls, with a gatehouse on the road. A ship rides at anchor off Saltmere, and the ruins in the woods are ruins you can read"
+msgstr "Pixelheim se dresse derrière de vrais remparts, avec un corps de garde sur la route. Un navire est à l'ancre devant Saltmere, et les ruines des bois racontent enfin quelque chose"
+
+#: assets/data/changelog.json
 msgid "Pixelheim town doubled too: wide streets, a proper market square, and room to grow for what's coming"
 msgstr "La ville de Pixelheim a doublé elle aussi : de larges rues, une vraie place du marché et de l'espace pour ce qui s'annonce"
 
@@ -7367,6 +7383,10 @@ msgstr "Pas assurés"
 #: assets/data/changelog.json
 msgid "Step Inside"
 msgstr "Entrez donc"
+
+#: assets/data/changelog.json
+msgid "Step inside: a hearth, a bed someone made this morning, shelves with somebody's things on them. Every room belongs to the person who lives in it"
+msgstr "Entrez donc : un âtre, un lit fait du matin, des étagères avec les affaires de quelqu'un. Chaque pièce ressemble à qui l'habite"
 
 #: assets/data/changelog.json
 msgid "Stepping onto a herb patch or a glint on the road no longer trips the game when its picture is missing"
@@ -8357,6 +8377,10 @@ msgid "The barrels and crates by the doors are drawn where they block, so the ga
 msgstr "Les tonneaux et les caisses devant les portes sont dessinés là où ils bloquent : le passage à l'ouest de la place se lit comme il se traverse"
 
 #: assets/data/changelog.json
+msgid "The bestiary's creatures are drawn again to match the ones you meet, and the camps' tents to the size of whoever sleeps in them"
+msgstr "Les créatures du bestiaire sont redessinées à l'image de celles que vous croisez, et les tentes des camps à la taille de qui y dort"
+
+#: assets/data/changelog.json
 msgid "The big wooden bar is gone: health, energy, skills and gold are small dark pieces in the corners, and the skills fade away when all is calm (\"HUD always shown\" in Options keeps them)"
 msgstr "La grande barre en bois a disparu : santé, énergie, compétences et or tiennent en petites pièces sombres dans les coins, et les compétences s'effacent quand tout est calme (« Interface toujours affichée », dans les Options, les garde)"
 
@@ -8519,6 +8543,10 @@ msgstr "À votre première rencontre, un monstre nommé soigne son entrée : l
 #: assets/data/changelog.json
 msgid "The first walk out of the village and the start after making a hero went from half a second frozen to a breath"
 msgstr "La première sortie du village et le départ après la création du héros passent d'une demi-seconde figée à un souffle"
+
+#: assets/data/changelog.json
+msgid "The five dungeons each have their own stone, their own damp and their own light, from the wreck in the Sea Cave to the red carpet of the Kings' Vault"
+msgstr "Les cinq donjons ont chacun leur pierre, leur humidité et leur lumière, de l'épave de la Grotte marine au tapis rouge du Caveau des rois"
 
 #: assets/data/changelog.json
 msgid "The foe that fells you keeps your gold, gets a name and a WANTED notice on the board, and pays it back with half again when you settle it"
@@ -9197,6 +9225,10 @@ msgid "The village seen from outside is the village you walk in: its own houses 
 msgstr "Le village vu de l'extérieur est celui où vous marchez : ses propres maisons et toits, la rivière et son pont, ses champs et ses bois, dans un seul anneau de rempart, la route entrant par la porte"
 
 #: assets/data/changelog.json
+msgid "The village square is laid round its fountain in rings of stone, with the market on one side and a bench under the old oak on the other, and Fafnyr pours the water"
+msgstr "La place du village est pavée en cercles autour de sa fontaine, le marché d'un côté, un banc sous le vieux chêne de l'autre, et c'est Fafnyr qui verse l'eau"
+
+#: assets/data/changelog.json
 msgid "The village stopped being rectangles: shingled roof courses, rounded building corners, and chimneys with smoke wisps - form, not squares"
 msgstr "Le village n'est plus fait de rectangles : rangs de bardeaux sur les toits, angles de bâtiments arrondis et cheminées aux volutes de fumée - des formes, pas des carrés"
 
@@ -9279,6 +9311,10 @@ msgstr "Le puits se trouve là où il est dessiné : vous ne marchez plus sur 
 #: assets/data/changelog.json
 msgid "The whole game plays its orchestral soundtrack: every place, fight and festival has its orchestral version"
 msgstr "Tout le jeu joue sa bande-son orchestrale : chaque lieu, combat et fête a sa version pour orchestre"
+
+#: assets/data/changelog.json
+msgid "The whole world has been drawn again, by one hand: every house, every villager, every beast, the woods, the fields, the sea and the ground under your boots. People stand twice as tall, doors are their size, and an oak is an oak"
+msgstr "Le monde entier a été redessiné, d'une seule main : chaque maison, chaque habitant, chaque bête, les bois, les champs, la mer et le sol sous vos bottes. Les gens sont deux fois plus grands, les portes sont à leur taille, et un chêne est un chêne"
 
 #: assets/data/changelog.json
 msgid "The wind moves the reeds, the washing, the nets, the banners and the tents' flaps"
