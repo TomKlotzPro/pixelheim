@@ -111,6 +111,25 @@ func test_both_hands_on_the_bow_put_the_shield_away() -> void:
 		assert_eq(shown.has(at), action not in ["bow", "staff"], "%s: on the arm or away" % action)
 
 
+## Swung with the arm, it went behind their back in half the run's pictures.
+func test_a_shield_seen_from_the_side_stays_before_them() -> void:
+	var said := FigureArt.table(FigureArt.RIG)
+	var bare := _sheet({})
+	var shapes := {}
+	for id: String in _worn_in("offhand"):
+		shapes[Catalog.item(id).get("shape", "")] = id
+	for id: String in shapes.values():
+		var held := _sheet({"offhand": id})
+		for action: String in ["idle", "walk"]:
+			for frame in int(said[action]["frames"]):
+				var from := Vector2i(int(said[action]["at"]) + frame, 1) * HeroArt.CELL
+				var seen := 0
+				for i in HeroArt.CELL * HeroArt.CELL:
+					var at := from + Vector2i(i % HeroArt.CELL, i / HeroArt.CELL)
+					seen += int(held.get_pixelv(at) != bare.get_pixelv(at))
+				assert_gt(seen, 20, "%s, %s %d" % [id, action, frame])
+
+
 func test_the_pack_says_what_is_worn_where() -> void:
 	var pack := InventoryState.new()
 	var helm := InventoryState.create_gear("iron_helm")
