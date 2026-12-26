@@ -982,18 +982,17 @@ yyyyy
 .ykz.
 .ykz.
 yyzzz'''.split()
-TOWER_KEY = {'y': C('flame', 3), 'z': C('flame', 2), 'k': C('red', 0)}
 
 
-def banner(cel, x, y, w, h, late=0):
+def banner(cel, x, y, w, h, late=0, ramp='red'):
     """The garrison's cloth, hung from a rod: folds, a gold hem, the tower. Returns its box, for the wind."""
     for i in range(w):
         t = (3, 3, 2, 2, 3, 2, 2, 1, 2, 1, 1, 1)[i * 12 // w] - late
         tail = round(4 * (1 - abs(i - (w - 1) / 2) / (w / 2)))
-        cel.rect(x + i, y, x + i, y + h - 1 - tail, C('red', t))
+        cel.rect(x + i, y, x + i, y + h - 1 - tail, C(ramp, t))
         cel.rect(x + i, y + h - 3 - tail, x + i, y + h - 2 - tail, C('flame', 2 - (i > w * .6)))
-    cel.rect(x - 1, y - 1, x + w, y - 1, C('timber', 4)); cel.rect(x, y, x + w - 1, y, C('red', 1))
-    cel.map(x + w // 2 - 2, y + h // 3, TOWER, TOWER_KEY)
+    cel.rect(x - 1, y - 1, x + w, y - 1, C('timber', 4)); cel.rect(x, y, x + w - 1, y, C(ramp, 1))
+    cel.map(x + w // 2 - 2, y + h // 3, TOWER, {'y': C('flame', 3), 'z': C('flame', 2), 'k': C(ramp, 0)})
     return [x - 1, y, w + 2, h]
 
 
@@ -1141,7 +1140,6 @@ def keep():
     c.rect(cx - 17, y - 2, cx + 16, y, C('stone', 3)); c.rect(cx - 16, y - 2, cx + 15, y - 2, C('stone', 5)); c.rect(cx - 16, y - 1, cx + 15, y - 1, C('stone', 4))
     stuck(c, cx - 7, y - 56, CREST, {'a': C('flame', 3), 'd': C('hair', 2), 'b': C('red', 2), 'c': C('red', 1), 'y': C('flame', 3), 'z': C('flame', 2)})
     lamp = hang(c, cx + 17, y - 26, TURRET, TURRET_KEY); hang(c, cx - 18, y - 26, TURRET, TURRET_KEY, left=True)
-    sway += [banner(c, 43, 88, 11, 34), banner(c, 117, 88, 11, 34, late=0)]
     for x, r, n in ((13, y, 7), (22, y, 4), (128, y, 6), (148, y, 5), (36, 81, 5), (100, y, 4)):
         moss(c, x, r, n)
     c.line(113, 62, 126, 64, C('timber', 4))
@@ -1265,7 +1263,6 @@ def guard_b():
     window(c, cx - 13, 38, LANCET, key=DRESSED)
     d = guard_door(c, cx, y, 'red')
     lamp = hang(c, cx + 12, y - 24, TURRET, TURRET_KEY)
-    sway.append(banner(c, 17, 45, 11, 34))
     c.rect(33, 27, 33, y - 16, C('timber', 4)); c.rect(34, 27, 34, y - 16, C('timber', 1))
     stuck(c, 30, y - 17, ('.aab...', '.aab...', '.aab...', '.aabb..', '.aabbbb', '.kkkkkk'), {'a': C('timber', 3), 'b': C('timber', 2), 'k': C('timber', 0)})
     return done(c, p, d, [], lamp, sway=sway)
