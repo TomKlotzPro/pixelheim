@@ -169,15 +169,23 @@ func test_a_language_chosen_over_the_title_opens_options_again_there() -> void:
 	assert_eq(OptionsScreen.back_at, -1, "once")
 
 
-## PIX-535: Options' lit row held its value 2 px off the rim on the right,
-## its label 3 px on the left. 2 px more on the right, on every row.
-func test_options_rows_keep_the_value_off_the_rim() -> void:
+## One row of Options is lit, once the keys are down among them, and a press
+## on a volume's line puts its bead there (it raised it a tenth).
+func test_options_light_one_row_and_a_press_moves_a_bead() -> void:
+	var settings := GameState.settings
+	var was := [settings.read_only, settings.music_volume]
+	settings.read_only = true
+	settings.music_volume = 0.7
 	var options: OptionsScreen = add_child_autofree(OptionsScreen.new())
-	options._move(1)
-	var lit := 0
-	for line: PanelContainer in options.find_children("*", "PanelContainer", true, false):
-		var rim := line.get_theme_stylebox("panel")
-		if rim.has_meta("chosen"):
-			lit += 1
-			assert_eq(rim.content_margin_right, rim.content_margin_left + 2.0, "the lit row's value 2 px further in")
-	assert_eq(lit, 1, "one row lit")
+	var lit := func() -> Array: return options.sheet("rows").get_children().filter(func(row: Node) -> bool: return row.get_meta("chosen"))
+	assert_eq(lit.call().size(), 0, "none while the keys stand on the tabs")
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	var track: Array = Book.doc("ledger/ledger")["pieces"]["line"]["track"]
+	press.position.x = (float(options.marks["rows"]["line"][0]) + lerpf(track[0], track[1], 0.3)) * Book.PX
+	options._on_row_click(press, 1)
+	assert_almost_eq(settings.music_volume, 0.3, 0.001, "at three tenths of the line")
+	assert_eq(lit.call().size(), 1, "and its row lit")
+	settings.read_only = was[0]
+	settings.music_volume = was[1]

@@ -1,25 +1,14 @@
 class_name LedgerScreen
-extends Screen
+extends GoodsPage
 ## areas: town
-## Shared frame for the town's ledgers (town hall, bank): a title, a column of
-## info text, and a list of actions to choose with W/S and take with E — every
-## row clickable too. Subclasses fill `_title`, `_intro` and `_rows`. Pauses
-## the world while open.
+## A ledger of the village, a page of the courier's book (GoodsPage): on the
+## left its view (assets/ui/book/ledger/, by tools/ledgers/) with what it
+## tells under it, on the right the choices as a counter's rows, what each
+## takes in coins and materials, and the chosen one's card. W/S choose, E
+## does it, and everything takes the mouse or a finger. Subclasses fill
+## `_title`, `_view`, `_info`, `_rows` and `_card`. Pauses the world while
+## open.
 
-## The info card and the page of choices beside it (PIX-388): level, a gap
-## apart, between the title's margins.
-const CARD := Rect2(80, 104, 520, 456)
-const PAGE := Rect2(616, 104, 584, 456)
-## The list's window on the page, its inset in (PIX-388: it sat flush on
-## the kit's frame): what runs past its foot scrolls (PIX-298: the
-## workbench's every recipe stood 2250 px tall, off the canvas), and a row
-## is never wider than it, its name giving way to an ellipsis.
-const LIST := Rect2(PAGE.position + Vector2.ONE * UiStyle.INSET, PAGE.size - Vector2.ONE * 2 * UiStyle.INSET)
-## The most of a row its note takes before it wraps, so the name keeps room.
-const NOTE_SHARE := 0.45
-
-var rows: Array[Dictionary] = []
-var selected := 0
 ## The chosen row's label (PIX-572, as ShopScreen._kept): a list that changes
 ## under the choice keeps the thing chosen, not its place. The chest's "Take
 ## Bread Loaf" slid a row down as the loaf's "Store" row came in over it, and
@@ -29,94 +18,74 @@ var _kept := ""
 ## chooses one, as a question's answers wait (PIX-215), so the E that read a
 ## talk at any pace funds, banks and answers nothing.
 var resting := true
-var list: VBoxContainer
-var scroll: ScrollContainer
+## What the ledger tells, in a window that pages when it runs long (PIX-477).
 var info: Label
-var info_card: PanelContainer
-## The info card's window (PIX-477): the card keeps its size and words that
-## run longer (large reading text) scroll in it, by the key the footer names.
 var info_scroll: ScrollContainer
-var keys: Control
-var purse: HBoxContainer
-var status: Label
-## The line under the title: it may count what's left (the Stats' points,
-## PIX-542), so _refresh writes it again.
-var intro: Label
-var page: Panel
 
 
 func _open() -> void:
-	layer = 5
-	dim()
-	# The choices are written on a page beside the card.
-	page = UiStyle.page(PAGE)
-	add_child(page)
-	add_child(UiStyle.title(_title()))
-	intro = UiStyle.label(_intro(), 14, UiStyle.DUSK, Vector2(80, 66))
-	add_child(intro)
-	purse = UiStyle.purse(0, 18)
-	purse.position = Vector2(1060, 20)
-	add_child(purse)
-
-	var card := PanelContainer.new()
-	info_card = card
-	card.position = CARD.position
-	card.custom_minimum_size = CARD.size
-	card.size = CARD.size
-	card.add_theme_stylebox_override("panel", UiStyle.window(UiStyle.INSET))
-	add_child(card)
-	info_scroll = ScrollContainer.new()
-	info_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	card.add_child(Layout.lined(info_scroll))
-	# Large text reaches the page's words too (PIX-214). As wide as the
-	# window leaves it: beside its scrollbar when there is one, a gap clear
-	# of it (PIX-543: « 10 % au total. » ran into it).
-	info = UiStyle.label("", UiStyle.reading(14), UiStyle.INK)
-	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info_scroll.add_child(Layout.beside_bar(info))
-	# The footer names the key once there is more to read, and only then.
-	info_scroll.get_v_scroll_bar().changed.connect(_set_keys)
-
-	scroll = ScrollContainer.new()
-	scroll.size = LIST.size
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	# Its window ends on a whole row, as a counter's (PIX-571): the Town's
-	# eleven cut the ninth through its name, and in French a wrapped row
-	# cut the last (PIX-657).
-	var window := Layout.lined(scroll)
-	window.position = LIST.position
-	window.size = LIST.size
-	add_child(window)
-	list = VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 6)
-	scroll.add_child(list)
-
-	# As big as the card's words with Large reading text (PIX-657: PIX-639
-	# grew the counter's line alone, and the boards' stayed small).
-	status = UiStyle.label("", UiStyle.reading(14), UiStyle.GOLD, Vector2(80, CARD.end.y + 20))
-	status.custom_minimum_size = Vector2(1120, 0)
-	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_child(status)
-	# The info card keeps off both (PIX-373: Layout.overflows checks it).
-	status.set_meta(Layout.CLEAR, true)
+	open_goods("ledger", Text.t(_title()))
+	sheet("view")
+	sheet("purse")
+	_tells(marks[_words_at()])
+	_lay()
+	sheet("news")
 	_refresh()
 
 
-## The keys along the bottom, as they act on the chosen row (PIX-484), the
-## info's page keys among them while its words run past its card (PIX-477),
-## in the caps of the hands on the game (PIX-487).
-func _set_keys() -> void:
-	keys = UiStyle.refooted(self, keys, Layout.footer_for(info_scroll, _footer()))
-	keys.set_meta(Layout.CLEAR, true)
+## What is laid over the fold: the line that heads the list, the list and the
+## chosen one's card.
+func _lay() -> void:
+	word(sheet("head"), marks["head"], Text.t(_intro()), UiStyle.FADED).name = "intro"
+	open_list()
+	var touch: Array = marks["card"]["touch"]
+	press(Rect2(touch[0], touch[1], touch[2], touch[3]), _act).name = "act"
+
+
+## The mark the ledger's words stand at.
+func _words_at() -> String:
+	return "tells"
+
+
+## The window the ledger's words stand in, as `mark` has it.
+func _tells(mark: Dictionary) -> void:
+	info = Book.ink("", int(mark["size"]), UiStyle.INK)
+	info.add_theme_constant_override("line_spacing", int(mark["pitch"]) - roundi(_height(int(mark["size"]), false)))
+	info_scroll = Layout.reader(info, float(mark["box"][2]) * Book.PX)
+	info.custom_minimum_size.x = info_scroll.custom_minimum_size.x
+	info_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	info_scroll.position = Vector2(mark["box"][0], mark["box"][1]) * Book.PX
+	info_scroll.size.x = info_scroll.custom_minimum_size.x
+	info_scroll.set_meta("lines", int(mark["lines"]))
+	info_scroll.get_v_scroll_bar().changed.connect(_paged)
+	info_scroll.get_v_scroll_bar().value_changed.connect(func(_at: float) -> void: _paged())
+	book.add_child(info_scroll)
+	sheet("tells_on").add_child(stamp("shared/more", mark["more"][0], mark["more"][1]))
+
+
+## The arrow under each window with more to come.
+func _paged() -> void:
+	sheet("tells_on").visible = goes_on(info_scroll)
+	if reader != null:
+		super()
+	else:
+		_set_footer()
+
+
+## The keys along the desk, as they act on the chosen row (PIX-484), the
+## page keys among them while words run past their window (PIX-477), in the
+## caps of the hands on the game (PIX-487).
+func _set_footer() -> void:
+	say_keys(Layout.footer_for(info_scroll if reader == null or Layout.runs_long(info_scroll) else reader, _footer()))
 
 
 func _hands_changed() -> void:
-	_set_keys()
+	_set_footer()
+	_show_choice()
 
 
-## Override: the screen's name, its one-line intro, the info column, the actions.
+## Override: the screen's name, the line that heads the list, the picture
+## over the left page (ledger/<view>), what stands under it, the actions.
 func _title() -> String:
 	return ""
 
@@ -125,13 +94,23 @@ func _intro() -> String:
 	return ""
 
 
+func _view() -> String:
+	return ""
+
+
 func _info() -> String:
 	return ""
 
 
-## What E does on the chosen row, for the footer; "" when it does nothing.
+## What choosing a row says at once, on the slip over the view.
+func _word_on_choice() -> String:
+	return ""
+
+
+## What E does on the chosen row, for the footer and its card; "" when it does
+## nothing.
 func _verb() -> String:
-	return Text.t("do it")
+	return String(rows[selected].get("verb", Text.t("do it")))
 
 
 ## The keys along the bottom: E only while it does something, and nothing
@@ -144,28 +123,52 @@ func _footer() -> String:
 	return "{key:move_up}/{key:move_down}  choose      " + ("{key:interact}  " + verb + "      " if verb != "" else "") + "Esc  close"
 
 
-## Each row: {label, note, enabled, action: Callable returning a status line},
-## and if it has them an icon (its Texture2D) before the label, a `bonus` (a
-## stat's share from the gear, in gold right after it) and a tag after.
+## Each row: {label, enabled, action: Callable returning a status line}, `why`
+## it isn't enabled, and if it has them a `picture` of the book's (a work's
+## stamp) or an `icon` (a Texture2D) before the label, a `note` under it or
+## what it takes (`cost`: {gold, items}, ticked while the pack has it), the
+## `gold` it takes where its label says so, and what its card says (`name`,
+## its label without one, `line`, `words`, `kind`, and the `verb` E is).
 func _rows() -> Array[Dictionary]:
 	return []
 
 
+## The chosen row's card (GoodsPage.show_card).
+func _card(row: Dictionary) -> Dictionary:
+	var says := {
+		"name": Text.t(String(row.get("name", row["label"]))), "line": String(row.get("line", "")), "words": String(row.get("words", "")),
+		"picture": row.get("picture"), "icon": row.get("icon"), "kind": String(row.get("kind", "misc")),
+		"verb": _verb(), "enabled": row["enabled"],
+	}
+	# What is left in the purse, as a counter says it (PIX-336).
+	var gold := int(row.get("gold", (row.get("cost", {}) as Dictionary).get("gold", 0)))
+	if gold > 0 and row["enabled"]:
+		says["numbers"] = [{"label": Text.t("Gold after"), "now": Text.thousands(GameState.pack.gold - gold)}]
+	return says
+
+
 func _command(event: InputEvent) -> Callable:
-	var command := Layout.paging(info_scroll, event)
-	if command.is_valid():
-		return command
+	# Whichever window runs long turns; the two together when both do.
+	var turns: Array[Callable] = []
+	for words: ScrollContainer in [info_scroll, reader]:
+		var turn := Layout.paging(words, event) if words != null else Callable()
+		if turn.is_valid():
+			turns.append(turn)
+	if not turns.is_empty():
+		return func() -> void:
+			for turn in turns:
+				turn.call()
 	if resting:
 		for action: String in ["move_up", "move_down", "interact"]:
 			if event.is_action_pressed(action):
-				command = _select.bind(selected)
-	elif event.is_action_pressed("move_up"):
-		command = _select.bind(selected - 1)
-	elif event.is_action_pressed("move_down"):
-		command = _select.bind(selected + 1)
+				return _select.bind(selected)
+	elif event.is_action_pressed("move_up", true):
+		return _select.bind(selected - 1)
+	elif event.is_action_pressed("move_down", true):
+		return _select.bind(selected + 1)
 	elif event.is_action_pressed("interact"):
-		command = _act
-	return command
+		return _act
+	return Callable()
 
 
 func _select(index: int) -> void:
@@ -175,12 +178,21 @@ func _select(index: int) -> void:
 	_kept = ""
 	resting = false
 	# The last row's answer goes with it (PIX-631, as the counter's, PIX-571).
-	status.text = ""
+	status.text = _word_on_choice()
+	Sound.play("ui_tick")
 	_refresh()
+	draw_choice()
+
+
+func _touched(index: int) -> void:
+	if index == selected and not resting:
+		_act()
+	else:
+		_select(index)
 
 
 func _act() -> void:
-	if rows.is_empty():
+	if rows.is_empty() or resting:
 		return
 	var row := rows[selected]
 	var asked := Sound.asked
@@ -194,8 +206,6 @@ func _act() -> void:
 
 
 func _refresh() -> void:
-	UiStyle.purse_set(purse, GameState.pack.gold)
-	intro.text = _intro()
 	# The rows first: the info may speak of the chosen one.
 	rows = _rows()
 	# Two rows may wear one label (the workbench's two ways to a Greater
@@ -208,78 +218,90 @@ func _refresh() -> void:
 	selected = kept if kept >= 0 else clampi(selected, 0, maxi(0, rows.size() - 1))
 	if not resting and not rows.is_empty():
 		_kept = rows[selected]["label"]
-	# Other words start at their top.
-	var words := _info()
-	if words != info.text:
-		info_scroll.scroll_vertical = 0
-	info.text = words
-	info_card.visible = info.text != ""
-	for child in list.get_children():
-		list.remove_child(child)
-		child.queue_free()
-	for index in rows.size():
-		list.add_child(_row(index))
-	# The chosen row in the window, by the rows' heights (a wrapped note
-	# makes one taller), the window's top on a row's (PIX-657): from the
-	# first row it shows whole down to the chosen one's foot.
-	if not rows.is_empty():
-		var gap := list.get_theme_constant("separation")
-		var tops: Array[int] = []
-		var foot := 0
-		for child in list.get_children():
-			tops.append(foot)
-			foot += int((child as Control).get_combined_minimum_size().y) + gap
-		foot = (tops[selected + 1] if selected + 1 < tops.size() else foot) - gap
-		var at := mini(scroll.scroll_vertical, tops[selected])
-		for top in tops:
-			if top >= at and foot - top <= LIST.size.y:
-				at = top
-				break
-		scroll.scroll_vertical = at
-	_set_keys()
+	_show_purse()
+	_show_view()
+	var lines := int(info_scroll.get_meta("lines"))
+	Layout.read(info_scroll, _info(), lines, lines)
+	_show_choice()
+	_tell()
+	_paged()
 
 
-func _row(index: int) -> Control:
-	var row: Dictionary = rows[index]
-	var chosen := index == selected and not resting
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiStyle.box(
-		UiStyle.CARD if chosen else Color(UiStyle.CARD, 0.5), UiStyle.LAMP if chosen else UiStyle.RIM, 10
-	))
-	panel.gui_input.connect(func(event: InputEvent) -> void:
-		var click := event as InputEventMouseButton
-		if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
-			if click.double_click and index == selected:
-				_act()
-			else:
-				_select(index)
-	)
-	var line := HBoxContainer.new()
-	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	line.add_theme_constant_override("separation", 10)
-	panel.add_child(line)
-	if row.get("icon") != null:
-		line.add_child(UiStyle.row_icon(row["icon"]))
-	var color := UiStyle.INK if row["enabled"] else UiStyle.FADED
-	var name := UiStyle.label(row["label"], 16, color)
-	if int(row.get("bonus", 0)) > 0:
-		# A stat's short row keeps its words whole, its gear's share in gold
-		# right after them (StatBlock.bonus).
-		var valued := HBoxContainer.new()
-		valued.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		valued.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		valued.add_child(name)
-		valued.add_child(StatBlock.bonus(int(row["bonus"])))
-		line.add_child(valued)
-	else:
-		name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		line.add_child(Layout.ellipsis(name))
-	# A row's tag in the page's own ink, as the counter's rows wear theirs
-	# (PIX-484: a dark chip here read as a selection, its last letter cut).
-	if row.get("tag", "") != "":
-		line.add_child(UiStyle.label(row["tag"], 16, UiStyle.FADED))
-	# Payable in ink, never the red of "Short by" (PIX-614).
-	var note := Layout.narrowed(UiStyle.label(row.get("note", ""), 16, UiStyle.INK if row["enabled"] else UiStyle.FADED), NOTE_SHARE * LIST.size.x)
-	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	line.add_child(note)
-	return panel
+func _show_purse() -> void:
+	var on := sheet("purse")
+	Layout.clear(on)
+	on.add_child(Book.drawn(art("shop/money"), Vector2(marks["money"][0], marks["money"][1])))
+	word(on, marks["gold"], Text.thousands(GameState.pack.gold), UiStyle.INK, true)
+
+
+func _show_view() -> void:
+	var on := sheet("view")
+	Layout.clear(on)
+	if _view() != "":
+		on.add_child(Book.drawn(art("ledger/" + _view()), Vector2(marks["view"][0], marks["view"][1])))
+
+
+func _show_choice() -> void:
+	var row: Dictionary = {} if resting or rows.is_empty() else rows[selected]
+	show_rows(rows, -1 if row.is_empty() else selected)
+	show_card(_card(row) if not row.is_empty() else {"words": Text.t("Choose something to see what it is.")} if not rows.is_empty() else {})
+	pull()
+
+
+## What just happened, on a slip pinned over the view's foot.
+func _tell() -> void:
+	var on := sheet("news")
+	Layout.clear(on)
+	if status.text != "":
+		var mark: Dictionary = marks["news"]
+		slip(on, "shared/label_on", mark["words"], mark["strip"], Text.t(status.text), float(mark["words"]["box"][0]) + float(mark["words"]["box"][2]) / 2.0, UiStyle.LAMP)
+
+
+func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
+	var m: Dictionary = marks["list"]
+	var enabled: bool = one["enabled"]
+	var at := Vector2(m["picture"][0], m["picture"][1])
+	if one.get("picture") != null:
+		# At two for one: a work's stamp is taller than a row.
+		var picture: Texture2D = one["picture"]
+		row.add_child(Book.drawn(picture, at - picture.get_size() / Book.PX, 2))
+	elif one.get("icon") != null:
+		var thing: Texture2D = one["icon"]
+		row.add_child(icon(thing if enabled else SkillsScreen.pencilled(thing, "far"), at.x, at.y))
+	var note := Text.t(String(one.get("note", "")))
+	var ink := UiStyle.LAMP if chosen else UiStyle.INK if enabled else UiStyle.FADED
+	word(row, m["name_alone" if note == "" and (one.get("cost", {}) as Dictionary).is_empty() else "name"], Text.t(String(one["label"])), ink, true)
+	if note != "":
+		word(row, m["note"], note, UiStyle.FADED)
+	elif one.has("cost"):
+		_takes(row, one["cost"])
+	if enabled and one.has("cost"):
+		row.add_child(stamp("shared/can", m["can"][0], m["can"][1]))
+
+
+## What a row asks, under its name: the coins and each material with its
+## icon, in ink those the pack holds (PIX-614: never the red of "Short by").
+func _takes(row: Control, cost: Dictionary) -> void:
+	var m: Dictionary = marks["list"]
+	var at := Vector2(m["coin"][0], m["coin"][1])
+	var parts: Array[Array] = []
+	if int(cost.get("gold", 0)) > 0:
+		parts.append([stamp("shared/coin", at.x, at.y), Text.thousands(int(cost["gold"])), GameState.pack.gold >= int(cost["gold"]), m["part"]])
+	var items: Dictionary = cost.get("items", {})
+	for id: String in items:
+		var picture := icon_of(id)
+		var drawn := Book.drawn(picture, at - picture.get_size() / Book.PX, 2) if picture != null else Book.drawn(null, at)
+		parts.append([drawn, "%d" % int(items[id]), Catalog.held(GameState.pack.items, id) >= int(items[id]), m["thing"]])
+	var by := 0.0
+	for part in parts:
+		var picture := part[0] as Control
+		picture.position.x += by * Book.PX
+		row.add_child(picture)
+		var count := word(row, m["note"], part[1], UiStyle.INK if part[2] else UiStyle.FADED, true, Vector2(by + float(part[3]), 0))
+		count.reset_size()
+		by = span(count).y - float(m["note"]["box"][0]) + float(m["apart"])
+
+
+## The page's picture of `called` (ledger/<called>), null while there is none.
+func picture_of(called: String) -> Texture2D:
+	return art("ledger/" + called) if ResourceLoader.exists(Book.DIR + "ledger/%s.png" % called) else null

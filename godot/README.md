@@ -525,7 +525,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/boss_bar.gd` — The boss bar (PIX-210): across the top of the screen while a boss - or a named monster - hunts the hero.
 - `scripts/boss_brain.gd` — A boss that fights back (PIX-150): between bites, Fafnyr casts his own attacks, each told first by a red mark on the ground so a hero who reads it can step out
 - `scripts/boss_entrance.gd` — A named foe's entrance, the first time a hero meets it
-- `scripts/bounty_screen.gd` — The bounty board on the square (PIX-156): the named monsters posted so far, the wanted first, then the slain.
+- `scripts/bounty_screen.gd` — The bounty board on the square (PIX-156): the named monsters posted so far, the wanted first, then the slain, each a poster pinned on the right-hand page.
 - `scripts/changelog_screen.gd` — What's new (the web's Changelog page): every release, newest first, its version, codename and date over its notes, in one scrolling window.
 - `scripts/chapter_screen.gd` — A chapter of the main story opens (PIX-253 step 2) on a double page of the courier's book
 - `scripts/codex_screen.gd` — The bestiary, a spread of the courier's book
@@ -669,7 +669,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/keycap.gd` — A key the player can press, drawn as one (PIX-193)
 - `scripts/lamp_art.gd` — Lamps and lit windows (PIX-311).
 - `scripts/layout.gd` — Where a screen's pieces may go (Solid Ground, PIX-229/230): inside the canvas the player sees.
-- `scripts/ledger_screen.gd` — Shared frame for the town's ledgers (town hall, bank)
+- `scripts/ledger_screen.gd` — A ledger of the village, a page of the courier's book (GoodsPage)
 - `scripts/light_rig.gd` — The world's light, frame by frame (PIX-221)
 - `scripts/lights.gd` — Light and darkness (PIX-221).
 - `scripts/loading.gd` — The loading touch (PIX-616): the Tin Lantern swinging at the foot of the screen while a map is drawn ahead and takes longer than a door's fade (the Reach's first visit: `touch`), and the courier's table a world started over is built under (a hero begun, a slot played, a language chosen: `cover`)
@@ -697,7 +697,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/npc.gd` — A villager: their Puny sheet (PunyArt, PIX-130), a body the hero bumps into, and — for wanderers — an amble around the pacing loop, walking the way they step.
 - `scripts/npcs.gd` — Villagers (assets/data/npcs.json): the fixed townsfolk, tier-gated settlers included, and the recruits who wait in the wilds until they move to town.
 - `scripts/open_ground.gd` — The Medieval Age's snow laid as patches over the snowfields (PIX-305), so the drifts have edges of their own, tufted the way the pack's sample maps lay them
-- `scripts/options_screen.gd` — Options (Options.tsx), in tabs (PIX-546): Sound (music, effects and ambience, PIX-411), Display, Access and Controls, the journal's tabs on the page's top edge.
+- `scripts/options_screen.gd` — Options (Options.tsx), a page of the courier's book, in tabs (PIX-546)
 - `scripts/paid_art.gd` — The paid packs the game requires, and what it says at boot without them (PIX-558).
 - `scripts/passage.gd` — How the hero comes to a place (PIX-500): the five ways `world.go` takes and what each one does where it arrives.
 - `scripts/pause_screen.gd` — The Escape menu (PauseMenu.tsx): resume, the saves (slots and codes), options, or back to the title.
@@ -810,7 +810,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/streets.gd` — Paving in the Medieval Age's stone (PIX-307).
 - `scripts/telegraph.gd` — A danger marked on the ground before it lands (PIX-150, shared by the bosses and, PIX-155, the elites)
 - `scripts/tent_art.gd` — The tents people and packs sleep in, one to each folk, pitched in the world.
-- `scripts/throne_screen.gd` — Morvax's choice (PIX-253 step 10; the old throne's choice, PIX-157, re-aimed): the courier's last word.
+- `scripts/throne_screen.gd` — Morvax's choice (PIX-253 step 10; the old throne's choice, PIX-157, re-aimed): the courier's last word, on a double page of its own.
 - `scripts/title_entrance.gd` — The title's entrance on a launch (PIX-392): the loading picture comes alive.
 - `scripts/title_picture.gd` — The title's painting, alive: the courier on the hill at the end of the day, the town lighting its lamps below, the dragon asleep on his mount.
 - `scripts/title_screen.gd` — The title (PIX-139): PIXELHEIM cut in gold over a painting that lives (TitlePicture), and the menu

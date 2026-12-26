@@ -22285,6 +22285,10 @@ msgid "%s: not yet"
 msgstr "%s : pas encore"
 
 #: scripts/bank_screen.gd
+msgid "All you put in and all it earned, back in your purse."
+msgstr "Tout votre dépôt et tout ce qu'il a rapporté, de retour dans votre bourse."
+
+#: scripts/bank_screen.gd
 msgid "Already expanded."
 msgstr "Déjà agrandi."
 
@@ -22321,6 +22325,14 @@ msgid "Expansions (+%d%% daily rent each)"
 msgstr "Agrandissements (+%d %% de loyer par jour chacun)"
 
 #: scripts/bank_screen.gd
+msgid "Half a day on the road. Two in three come home heavy; raiders have the third."
+msgstr "Une demi-journée de route. Deux sur trois rentrent chargées ; la troisième est pour les pillards."
+
+#: scripts/bank_screen.gd
+msgid "Her savings pay by the day, whether you call or not. Take them back whenever you like."
+msgstr "Son épargne rapporte chaque jour, que vous passiez ou non. Reprenez-la quand bon vous semble."
+
+#: scripts/bank_screen.gd
 msgid "Idle gold is lazy gold. Savings, a caravan, an expansion: put it to work."
 msgstr "L'or qui dort est un or paresseux. Épargne, caravane, agrandissement : mettez-le au travail."
 
@@ -22331,6 +22343,10 @@ msgstr "Elle est encore en route."
 #: scripts/bank_screen.gd
 msgid "Mirelle's bank"
 msgstr "La banque de Mirelle"
+
+#: scripts/bank_screen.gd
+msgid "More room and more custom: %d%% more rent, every day from now on."
+msgstr "Plus de place, plus de clients : %d %% de loyer en plus, chaque jour désormais."
 
 #: scripts/bank_screen.gd
 msgid "No caravan on the road. Stake %dg: two roads in three come home heavy."
@@ -22401,8 +22417,28 @@ msgid "Withdrawn: %dg. Mirelle stamps the ledger."
 msgstr "Retrait : %d o. Mirelle tamponne le registre."
 
 #: scripts/bank_screen.gd
+msgid "collect"
+msgstr "récupérer"
+
+#: scripts/bank_screen.gd
+msgid "deposit"
+msgstr "déposer"
+
+#: scripts/bank_screen.gd
+msgid "expand"
+msgstr "agrandir"
+
+#: scripts/bank_screen.gd
 msgid "expanded"
 msgstr "agrandi"
+
+#: scripts/bank_screen.gd
+msgid "send"
+msgstr "envoyer"
+
+#: scripts/bank_screen.gd
+msgid "withdraw"
+msgstr "retirer"
 
 #: scripts/bounty_screen.gd
 msgid "%s keeps to %s. Its lair is marked on your map."
@@ -23081,8 +23117,32 @@ msgid "Workbench"
 msgstr "Établi"
 
 #: scripts/home_screen.gd
+msgid "craft it"
+msgstr "fabriquer"
+
+#: scripts/home_screen.gd
+msgid "display"
+msgstr "exposer"
+
+#: scripts/home_screen.gd
+msgid "distil"
+msgstr "distiller"
+
+#: scripts/home_screen.gd
 msgid "have %d"
 msgstr "en sac : %d"
+
+#: scripts/home_screen.gd
+msgid "store"
+msgstr "ranger"
+
+#: scripts/home_screen.gd
+msgid "take down"
+msgstr "décrocher"
+
+#: scripts/home_screen.gd
+msgid "take out"
+msgstr "reprendre"
 
 #: scripts/hud_dock.gd
 msgid " +%d HP"
@@ -23323,10 +23383,6 @@ msgstr "Vous : %s"
 #: scripts/inventory_screen.gd
 msgid "attack"
 msgstr "attaque"
-
-#: scripts/inventory_screen.gd
-msgid "craft it"
-msgstr "fabriquer"
 
 #: scripts/inventory_screen.gd
 msgid "cures %s"
@@ -23659,6 +23715,14 @@ msgstr "Up"
 #: scripts/layout.gd
 msgid "read"
 msgstr "lire"
+
+#: scripts/ledger_screen.gd
+msgid "Choose something to see what it is."
+msgstr "Choisissez quelque chose pour voir ce que c'est."
+
+#: scripts/ledger_screen.gd
+msgid "Gold after"
+msgstr "Bourse après"
 
 #: scripts/ledger_screen.gd
 msgid "do it"
@@ -24393,10 +24457,6 @@ msgid "Buy the deed"
 msgstr "Acheter le titre"
 
 #: scripts/shop_screen.gd
-msgid "Choose something to see what it is."
-msgstr "Choisissez quelque chose pour voir ce que c'est."
-
-#: scripts/shop_screen.gd
 msgid "Deed: %s"
 msgstr "Titre : %s"
 
@@ -24411,10 +24471,6 @@ msgstr "Forge"
 #: scripts/shop_screen.gd
 msgid "Gives: %s"
 msgstr "Apporte : %s"
-
-#: scripts/shop_screen.gd
-msgid "Gold after"
-msgstr "Bourse après"
 
 #: scripts/shop_screen.gd
 msgid "Hilda tempers it: +1."
@@ -25951,6 +26007,10 @@ msgstr "Chantiers du village"
 #: scripts/town_hall_screen.gd
 msgid "When it's done: %s."
 msgstr "Une fois terminé : %s."
+
+#: scripts/town_hall_screen.gd
+msgid "fund it"
+msgstr "financer"
 
 #: scripts/trick_brain.gd
 msgid "-%d gold"

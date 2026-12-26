@@ -87,8 +87,75 @@ func test_no_words_run_into_others() -> void:
 				page.free()
 
 
+## The same of the village's ledgers, the house's fixtures, Morvax's choice
+## and the options, which are pages of the book as the pack is: on each of
+## their rows, and as they open.
+func test_no_words_run_into_others_on_the_ledgers() -> void:
+	for language: String in ["fr", "en"]:
+		for large: bool in [false, true]:
+			for at: String in ["hall", "city", "bank", "bounty", "storage", "workbench", "trophies", "nook", "throne", "options"]:
+				GameState.new_game("Tester", "warrior")
+				GameState.pack.gold = 98765
+				GameState.settlement.town_tier = 4 if at == "city" else 1
+				GameState.settlement.projects.assign(Town.projects_through(GameState.settlement.town_tier))
+				GameState.settlement.house = {"owned": true, "storage": {}}
+				if at == "bounty":
+					GameState.progression.hunted = ["tidecaller", "seam_warden", "greymaw", "cinderjaw"]
+				if at in ["storage", "trophies"]:
+					_sixty()
+				Text.apply(language)
+				GameState.settings.large_text = large
+				var page := _ledger(at)
+				_apart("%s %s%s, as it opens" % [at, language, " large" if large else ""])
+				for tab in OptionsScreen.TABS.size() if at == "options" else 1:
+					for step in 5:
+						if at == "options":
+							page.on_tabs = false
+							page.selected = page.rows.size() * step / 5
+							page._refresh()
+						else:
+							page._select(page.rows.size() * step / 5)
+						_apart("%s %s%s, tab %d, row %d" % [at, language, " large" if large else "", tab, page.selected])
+					if at == "options":
+						page.turn(1)
+				page.free()
+
+
+func _ledger(at: String) -> GoodsPage:
+	var page: GoodsPage = {"hall": TownHallScreen, "city": TownHallScreen, "bank": BankScreen, "bounty": BountyScreen, "throne": ThroneScreen, "options": OptionsScreen}.get(at, HomeScreen).new()
+	if page is HomeScreen:
+		page.mode = at
+	screen = page
+	add_child(page)
+	return page
+
+
+## A list longer than its page shows whole rows, the chosen one among them,
+## and asks what a work takes in its coins and materials.
+func test_a_ledger_shows_whole_rows_and_what_each_takes() -> void:
+	GameState.settlement.town_tier = 3
+	GameState.settlement.projects.assign(Town.projects_through(3))
+	GameState.pack.gold = 20000
+	var hall := _ledger("hall") as TownHallScreen
+	for age in range(1, Town.MAX_TIER + 1):
+		for work: Dictionary in Town.age(age).get("projects", []) + Town.works() + Town.commissions():
+			assert_not_null(hall.picture_of(work["id"]), "%s has its stamp" % work["name"])
+	var most := int(hall.marks["list"]["rows"])
+	assert_gt(hall.rows.size(), most, "more works than the page holds")
+	for step in hall.rows.size():
+		hall._command(_action(&"move_down")).call()
+		assert_eq(_drawn().size(), most)
+		var lit := _drawn().filter(func(row: Control) -> bool: return row.get_meta("chosen"))
+		assert_eq(lit.size(), 1, "the chosen one in sight at %d" % hall.selected)
+		var cost: Dictionary = hall.rows[hall.selected]["cost"]
+		var said: Array = lit[0].find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text)
+		assert_has(said, Text.thousands(int(cost["gold"])), "%s: its coins" % hall.rows[hall.selected]["label"])
+		for item_id: String in cost.get("items", {}):
+			assert_has(said, str(int(cost["items"][item_id])), "%s: its %s" % [hall.rows[hall.selected]["label"], item_id])
+
+
 func _apart(where: String) -> void:
-	for name: String in ["tabs", "list", "card", "head", "gold", "shelves", "order"]:
+	for name: String in ["tabs", "list", "card", "head", "gold", "shelves", "order", "purse", "question", "letters", "view", "board", "rows"]:
 		if not screen._sheets.has(name):
 			continue
 		var words: Array[Rect2] = []
