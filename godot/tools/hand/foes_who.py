@@ -1,5 +1,6 @@
 """Who the foes are: heads, coats, arms and habits, sixteen of them. The body they move is foes.py."""
 from foes import *
+from clay import Clay, Joint, Skin, grit
 
 
 class Goblin(Foe):
@@ -2089,173 +2090,217 @@ class Demon(Foe):
         p.offlevel = p.level if f != SIDE else 0
 
 
+# ---- the troll, in clay --------------------------------------------------------------------------------------------
+OLD = 'oldhide'
+def mix3(a, b, k):
+    return np.asarray(a, float) * (1 - k) + np.asarray(b, float) * k
+
+
+def cracked(clay, cel, m, v):
+    """Bark: long cracks down the hide, broken where a scale of it holds."""
+    crack = np.mod(clay.lx + np.sin(clay.ly * .55 + clay.lx * .2) * 1.3 + 60, 4.2)
+    cel.shade(m & (crack < 1) & (v < .85) & (grit(clay.lx / 4.2 + 30, clay.ly / 5 + 30) > .3), -1)
+
+
+def mossed(low, seed):
+    """Moss where the rain rests: on all that looks up more than `low`, hanging over its edge in tufts."""
+    def over(clay, cel, m, v):
+        cracked(clay, cel, m, v)
+        patch = noise(clay.h, clay.w, 5, seed)
+        wet = m & (clay.n[..., 1] > low + .5 * np.maximum(0, .45 - patch))
+        hang = noise(clay.h, clay.w, 1.7, seed + 1, sy=60)
+        for k in range(4):
+            wet |= m & np.roll(wet, 1, 0) & (hang > .34 + .12 * k)
+        lip = wet & ~np.roll(wet, -1, 0)
+        cel.fill(wet, 'moss', 1 + (v > .1) + (v > .5) + (v > .84) - lip)
+    return over
+
+
+HIDE = Skin(OLD, 1, (-.3, .08, .5, .9), rag=(.7, 5), over=cracked, group='hide')
+FACE = HIDE.like(rag=None, over=None, group='face')
+KNUCKLE = HIDE.like(rag=None, over=None, group=None, base=2)
+ROOTS = Skin('blackstraw', 0, (-.05, .4, .85))
+LOG = Skin('blackstraw', 1, (-.45, .12, .62, .95), rag=(.6, 5), over=cracked, group='log')
+SPLIT = Skin('blackstraw', 3, (.1, .6), group='split')
+FROND = Skin('leaf', 2, (-.1, .35, .8), group=None, line=1)
+TUFT = HIDE.like(rag=(2.6, 3.6), over=mossed(.55, 40))
+
+TROLL_KEY = {'k': INK, '1': C(OLD, 0), '2': C(OLD, 1), '3': C(OLD, 2), '4': C(OLD, 3), '5': C(OLD, 4), '6': C(OLD, 5),
+             'w': C('ivory', 2), 'v': C('ivory', 1), 'e': (C('flame', 2), C('flame', 2))}
+TROLL_FACE = {
+    FRONT: rows('''....2333322....
+                   ..23444444332..
+                   .2345555554432.
+                   245555535555443
+                   344555535554433
+                   211345535543112
+                   321kek151kek123
+                   233211252112332
+                   .3443245423332.
+                   .2442455532332.
+                   .2332456642322.
+                   .w22156654122v.
+                   .w11156654111v.
+                   .v231455431221.
+                   ..23413431321..
+                   ..12331113321..
+                   ....2332221....'''),
+    SIDE: rows('''....2333.......
+                  ..23444443.....
+                  .234445555.....
+                  .2344455555....
+                  .2334445555....
+                  .2334431kk1....
+                  .22333421ek5...
+                  .223333421455..
+                  .2223333324555.
+                  .12223333214556
+                  .12223333w14556
+                  ..11223kkv23455
+                  ..122223kkk1244
+                  ...1233333k.12.
+                  ....1222221....''')}
+TROLL_FACES = {
+    FRONT: {'shut': {6: '321kkk151kkk123'}, 'wide': {11: '.wkk156554kkkv.', 12: '.wkkk14554kkkv.', 13: '.vkkk14543kkk1.', 14: '..2kkk343kkk1..', 15: '..1kkkkkkkkk1..'}},
+    SIDE: {'shut': {6: '.22333421kk5...'}, 'wide': {12: '..1222kkkkk1244', 13: '...12kkkkkk.12.', 14: '....1233321....'}}}
+
+
+def club(clay, at, way, long=22):
+    """A young tree torn up whole: he holds it by its broken top, and strikes with its roots, the earth still in them."""
+    way = np.array(way, float) / np.linalg.norm(way)
+    side = np.cross(way, (0, 1, 0)) if abs(way[1]) < .9 else np.array((0, 0, 1.))
+    side = side / np.linalg.norm(side)
+    over = np.cross(side, way)
+    to = lambda u, a=0, b=0: at + way * u + side * a + over * b
+    clay.limb([to(-5.4), to(-3.5)], (1.3, 1.9), SPLIT)
+    clay.limb([to(-4), to(4, .4, .3), to(long * .6, -.5), to(long - 5)], (2, 2.2, 2.6, 3.6), LOG)
+    clay.limb([to(long * .42, 0, 1.5), to(long * .5, 1, 5.5)], (1.3, .7), LOG.like(group='twig'))
+    for n, (a, b, u, r) in enumerate(((6.4, 1.5, -1, 1.3), (-5.6, 3.4, 0, 1.3), (1.5, -6.4, -2, 1.2), (-1.5, 6.6, .5, 1.2), (3, 3.5, 3, 1.3), (-2.4, -2.6, 3.4, 1.4))):
+        clay.limb([to(long - 6, a * .2, b * .2), to(long - 2.5, a * .62, b * .62), to(long - 1 + u, a, b)], (2, r, .5), LOG.like(group='root%d' % n))
+
+
+def grip(clay, at, down, k, closed):
+    """A hand of three thick fingers, on the ground by its knuckles or round the trunk."""
+    clay.ball(Joint(at), (3.5, 3.2, 3.7), HIDE.like(group='hand%d' % k, over=None, rag=None))
+    for t in (-1, 0, 1):
+        root = at + down * 1.4 + np.array((1.6, 0, t * 2.4))
+        clay.limb([root, root + down * 1.8 + np.array((.8 - closed, 0, 0))], (1.6, 1.3), KNUCKLE)
+
+
+def troll(clay, f, hip=(0, 0, 0), lean=.72, roll=0, twist=0, feet=((0, 0), (0, 0)), hands=((-7, 9, 15.5), (10, 4, -15)), way=(-.8, -.2, .42), nod=0, look=0, face='',
+          fall=0, puff=0, lost=None, chips=()):
+    """`feet`: how far ahead and how high each is, the right one first; `hands`: where they are; `way`: where the trunk points;
+    `fall`: down he goes, on his face; `lost`: the trunk has left him: (at, way)."""
+    hips = Joint((hip[0] - 9, 11.5 + hip[1], hip[2]), Joint().to(0, 0, 0, roll=roll * .5, pitch=-fall).r)
+    spine = hips.to(-1, 1, 0, pitch=-lean, yaw=twist, roll=roll)
+    clay.ball(hips.to(-.5, .5, 0), (6.6, 6, 8), HIDE)
+    clay.ball(hips.to(-3, -.5, 0), (4.6, 6.4, 8), TUFT)
+    clay.ball(hips.to(2.6, -1, 0), (4.4, 5.4, 6.4), TUFT)
+    clay.ball(spine.to(.5, 8, 0), (7.4 + puff * .5, 8.5, 9.6 + puff), HIDE)
+    chest = spine.to(.5, 14.5, 0)
+    clay.ball(chest, (8 + puff, 8, 11.6 + puff), HIDE)
+    clay.ball(chest.to(-5, 4.4 + puff * .5, 0), (7.4, 6.4, 9.4), HIDE.like(over=mossed(.32, 5)))
+    for k in (1, -1):
+        clay.ball(chest.to(-1, 3, 10.4 * k), (6, 5.8, 5.6), HIDE.like(over=mossed(.42, 15 + k)))
+    for a, u, s, big in ((-7, 8, 4.5, .8), (-7.5, 7, -5, .55), (-11, 2.4, -2, .6), (-9.6, -3.4, 3.4, .5)):  # ferns down the spine
+        base = chest(a, u, s)
+        for w in (-1, -.45, .3, 1):  # spread across the picture, whichever way it faces
+            tip = base + (np.array((-2 * (1 - abs(w)), 7.5 - 5 * abs(w), 0)) + clay.view[0] * w * 8) * big
+            clay.limb([base, mix3(base, tip, .5) + np.array((0, 2.6 * big, 0)), tip], (.7, 1.2, .5), FROND)
+    head = chest.to(6, 5, 0, pitch=lean * .85 - nod, yaw=look)  # low, before the chest
+    clay.ball(head, (5.6, 6.2, 5.8), FACE)
+    if f != BACK:
+        art = TROLL_FACE[f]
+        art = [TROLL_FACES[f].get(face, {}).get(j, r) for j, r in enumerate(art)]
+        clay.face(head(5, 0, 0) if f == FRONT else head(1.5, 0, 3), art, TROLL_KEY, near=4, mid=(7, 8) if f == FRONT else (7, 7))
+    for k in (1, -1):
+        clay.limb([head(-1, 1.5, 5 * k), head(-2.4, 2.6, 9.4 * k)], (1.9, .6), FACE.like(group='ear%d' % k, base=2))
+    for n, (a, s, l) in enumerate(((3, 2, 4), (3, -2.4, 4), (2.5, 4.8, 8), (2.5, -5, 9), (.5, 6.2, 12), (.5, -6.4, 11), (-2, 5.6, 14), (-2, -6, 13), (-4, 2, 7), (-4, -2, 7))):
+        sway = np.sin(n * 2.1) * .8
+        if f == SIDE and a > 1:
+            continue
+        clay.limb([head(a - 2, 5.6, s * .4), head(a + .6, 6 - l * .25, s * 1.08), head(a + .2 + sway, 5 - l, s * 1.2 + sway)], (1.7, 1.45, .5), ROOTS.like(group='mane%d' % n))
+    for n, k in ((0, 1), (1, -1)):  # legs like stumps
+        fwd, up = feet[n]
+        ankle = np.array((fwd - 6.5, 4 + up, 6.6 * k), float)
+        knee = mix3(hips(0, -1, 5.6 * k), ankle, .5) + np.array((2.6, 0, .8 * k))
+        clay.limb([hips(0, -1, 5.4 * k), knee, ankle], (5, 4.7, 3.9), HIDE.like(group='leg%d' % n))
+        foot = Joint((fwd - 5, 2.3 + up, 6.8 * k), Joint().to(0, 0, 0, pitch=.07 * up).r)
+        clay.ball(foot, (5.4, 2.5, 4.2), HIDE.like(group='foot%d' % n, over=None, rag=None))
+        for t in (-1, 0, 1):
+            clay.ball(foot.to(4.8 - abs(t) * .5, -.5, t * 2.7), (1.7, 1.6, 1.4), KNUCKLE)
+    for n, k in ((0, 1), (1, -1)):  # arms to the ground
+        shoulder, hand = chest(.5, 2, 11.2 * k), np.array(hands[n], float) + (hip[0], 0, hip[2])
+        elbow = mix3(shoulder, hand, .48) + np.array((-2.4, 0, 2 * k))
+        clay.limb([shoulder, elbow], (4.8, 3.8), HIDE.like(group='arm%d' % n))
+        clay.limb([elbow, mix3(elbow, hand, .55), hand], (4, 4.8, 3.6), HIDE.like(group='fore%d' % n, over=mossed(.62, 30 + n)))
+        down = hand - elbow
+        grip(clay, hand, down / max(1, np.linalg.norm(down)), k, bool(n == 0 and lost is None))
+    if lost:
+        club(clay, np.array(lost[0], float), lost[1])
+    else:
+        club(clay, np.array(hands[0], float) + (hip[0], 0, hip[2]), way)
+    for a, u, s, r in chips:
+        clay.ball(Joint((a, u, s)), (r, r, r), Skin('soil', 1, (0, .5)))
+
+
 class Troll(Foe):
-    """He mends himself, badly, with red thread."""
+    """So old that moss grows on its back. It was asleep; someone woke it."""
     cell, ground = 80, 66
-    skin = 'thatch'
-    leg, chest, neck = 7, 17, 5
-    stance, wide, arm = 6, 10, 8
-    legw, armw = 6, 6
-    trousers, sleeve, fore, fist = ('thatch', 3), ('thatch', 3), ('thatch', 3), ('thatch', 3)
-    gait = dict(stride=5, lift=3, bob=1, sway=2, lean=3, swing=3)
+    wide, armw = 10, 6                    # what a sword hits: he is modelled in clay, not put together from these
     fps = {'walk': 6, 'idle': 3}
-    blow, reach = 'overhead', 24
     sweep = 6
-    tweak = {(FRONT, 1): dict(hand=(-.4, -1.), turn=135), (BACK, 1): dict(hand=(.4, -1.), turn=45), (SIDE, 3): dict(hand=(.85, .4))}
-    carry = {FRONT: (-.95, .8, -62, 2), SIDE: (-.3, .85, 212, 0), BACK: (.95, .8, -62, 2)}
-    rest_off = {FRONT: (.95, .8), SIDE: (.6, .8), BACK: (-.95, .8)}
-    neckx, near = 5, -2
-    heads = {FRONT: rows('''..rR............Rr..
-                            .rRR.bbcccccbb..xRr.
-                            .rRrbccdccccccbbxrr.
-                            .xrrccdcccccbcccrrx.
-                            ..xrcdcccbccccbcrx..
-                            ....cccbcccbccbbb...
-                            4..bccb4bcb4bccbbb.3
-                            454bcb4444444bcb4343
-                            4tt44bwk4554kw4b4tt3
-                            .4tt44ww4554ww43tt3.
-                            ..4445445544543333..
-                            ....45454555433.....
-                            ....44455555533.....
-                            ....43345554333.....
-                            ....4wkkkkkkkw3.....
-                            ....3wwkkkkkww2.....
-                            .....333rrr322......'''),
-             SIDE: rows('''....rR..........
-                           ...rRR.bbccbb...
-                           ...rRrbccdcccb..
-                           ...xrrccdccccbb.
-                           ....xrcdcccbccb.
-                           ...bcccccbcccbb.
-                           ..bcccccbccb44..
-                           .4.bccbcccb4444.
-                           .454ccbccb4wwk4..
-                           .4tt4cb444444k4554
-                           ..4tt4444444445555
-                           ...443444444455554
-                           .....434444444554.
-                           .....3444444443...
-                           .....334wkkkkkk...
-                           ......33wwkkkr....
-                           .......333333.....'''),
-             BACK: rows('''..rR............Rr..
-                           .rRR.bbcccccbb..xRr.
-                           .rRrbccdccccccbbxrr.
-                           .xrrccdcccccbcccrrx.
-                           ..xrcdcccbccccbcrx..
-                           ....cccbcccbccbbb...
-                           4..bcccccbccccbbbb.3
-                           454bccdccbccbccbb343
-                           4334bcdcccbcccbbb333
-                           .443bccdccbccbcbb33.
-                           ..44bbccccbccbbb33..
-                           ....bcbccbccbcb.....
-                           ....b.bccbccb.b.....
-                           .....4b33b33b3......
-                           .....44443333.......
-                           .....44433332.......
-                           ......333322........''')}
-    faces = {FRONT: {'shut': [(6, 8, '44/kk'), (12, 8, '44/kk')], 'ouch': [(6, 7, 'k4/4k/k4'), (12, 7, '4k/k4/4k')],
-                     'roar': [(5, 7, 'kk44444kk'), (4, 13, 'kkkkkkkkkkk/kwkkkkkkkwk/kwxrrRrrxwk/3kxrRRRrxk2/.kwkrrrkwk./..kkkkkkk..')]},
-             SIDE: {'shut': [(11, 8, '44/kk')], 'ouch': [(11, 7, '4k/k4/4k')],
-                    'roar': [(10, 7, 'kkk'), (7, 13, 'kkkkkkkk/kwkkkkwk/kwxrrrk./3kxrRk../.kwkkwk./..kkkk..')]}}
-    torso = {FRONT: '''......333333333.......
-                       ...544444444444333....
-                       ..54444444444444333...
-                       .5444444444444444333..
-                       .5444444444444444333..
-                       544444444444444444333
-                       544444444444444444333.
-                       544444r44r44r444444333
-                       54444rrrrrrrrr44444333
-                       544444r44r44r444444333
-                       544444444444444444333.
-                       .44444444433444444333.
-                       .4444444444444444333..
-                       ..44444444444444333...
-                       ..rrRrrrrrrrrrrrrxx...
-                       ..rrrrrrRrrrrrxxxxX...
-                       ...rrxrrrrxrrxxxXX....
-                       ...rr..rrrx..xxxX.....
-                       .......rxx............''',
-             SIDE: '''.....33333......
-                      ...544444443....
-                      ..54444444443...
-                      ..544444444443..
-                      .54444444444443.
-                      .544444444444443
-                      .5444444444r4r43
-                      .54444444rrrrrr3
-                      .5444444444r4r43
-                      .544444444444443
-                      .444444444444443
-                      .44444444444443.
-                      ..4444444444433.
-                      ..rrRrrrrrrrxx..
-                      ..rrrrrRrrrxxX..
-                      ..rrxrrrrxrxXX..
-                      ...rr.rrrx.xX...
-                      ......rxx.......''',
-             BACK: '''......333333333.......
-                      ...544444444444333....
-                      ..54444444444444333...
-                      .5444444444444444333..
-                      .5444444444344444333..
-                      5444444444434444444333
-                      5444444444434444444333
-                      5444444444434444444333
-                      5444444444444444444333
-                      5444444444444444444333
-                      544444444444444444333.
-                      .44444444444444444333.
-                      .4444444444444444333..
-                      ..44444444444444333...
-                      ..rrRrrrrrrrrrrrrxx...
-                      ..rrrrrrRrrrrrxxxxX...
-                      ...rrxrrrrxrrxxxXX....
-                      ...rrrrrrrxrxxxxX.....
-                      ....rr.rxx..xxX.......'''}
-    drop = 5
-    planted = (28, -16, -80)
-    lies = '''..................4444444...................
-              ................44444444443.................
-              ..............5444444444444rr...............
-              .............54444444444444rrr....444.......
-              ......bbb...544444444444444Rrrr.444443......
-              .R..bbccccb5444444444444444rrrr44444433.....
-              RRrbccdcccc4444444444444444rrrx44444433.444.
-              .rrccdcccbcc444444444444444rrxx4444443344444
-              ..xcccbccccb44r4r4r44444443rrxx3444433.45444
-              .4bccb4bccb44rrrrrrr4444433rxxX.33333..45443
-              44bcb444b4b4444r4r444444433xxX.......3344433
-              4tt4kk44kk4tt444444444443333X..........3333.
-              .4444455444443.4444443.33333................
-              ...445555544....44444443....................
-              ...33w3333w33.....33333.....................'''
 
-    def foot(self, f, x, y, near):
-        if f == SIDE:
-            self.paste('544444...\n444444433\n344w34w3w', x + 2, y, by=-(not near))
-        else:
-            self.paste('5444443\n4444433\n3w3w3w3', x, y)
+    def pose(self, f, anim, i):
+        rest = ((-6, 9, 15.5), (9, 4, -15))
+        drag = (-.93, -.2, .22) if f == SIDE else (-.88, -.14, .34)
+        if anim == 'idle':  # a breath, slow as a tide
+            b = (0, .7, 1, .4)[i]
+            return dict(hip=(0, -.4 * b, (0, .5, .5, 0)[i]), puff=b * .8, lean=.72 - .03 * b, nod=(0, .03, .06, .02)[i], face='shut' if i == 3 else '', hands=rest, way=drag)
+        if anim == 'walk':  # a foot falls, and all of it comes down on that foot; the knuckles take their share
+            go = i / 6 * 2 * np.pi
+            c = np.cos(go)
+            up = lambda a: max(0, np.sin(a)) * 4
+            return dict(hip=(0, (0, -1.6, .8)[i % 3], (1.4 if i < 3 else -1.4) * (.4, 1.2, 1)[i % 3]), roll=(.07 if i < 3 else -.07), twist=-c * .16, lean=(.7, .8, .74)[i % 3],
+                        nod=(0, -.08, 0)[i % 3], feet=((5.5 * c, up(go + np.pi)), (-5.5 * c, up(go))), hands=((-6 - 3 * c, 9, 15.5), (8 + 3 * c, 4 + 3 * max(0, np.sin(go)), -15)), way=drag)
+        away = f == BACK
+        if anim == 'windup':
+            return [dict(hip=(0, -2, 0), lean=.8, hands=((2, 17, 14), (10, 14, -9)), way=(-.6, .75, .3), nod=.05),
+                    dict(hip=(2, 2, 0), lean=.1, hands=((-4, 43, 6), (0, 42, -5)), way=(-.75, .62, .1), nod=-.1, face='wide')][i]
+        if anim == 'attack':
+            if away:
+                return [dict(hip=(2, 0, 0), lean=.5, hands=((9, 36, 5), (8, 33, -5)), way=(.55, .8, 0), feet=((-3, 0), (3, 0))),
+                        dict(hip=(3, -1, 0), lean=.62, hands=((11, 32, 5), (10, 29, -5)), way=(.8, .6, 0), feet=((-3, 0), (3, 0))),
+                        dict(hip=(2, -1, 0), lean=.6, hands=((10, 30, 6), (9, 26, -6)), way=(.8, .6, 0), feet=((-3, 0), (3, 0)))][i]
+            near = f == FRONT
+            return [dict(hip=(2, -1, 0), lean=.9, hands=((11 - 6 * near, 14, 4 + 7 * near), (9 - 3 * near, 12, -5 + 7 * near)), way=(.95, -.3 + .08 * near, .1 * near), feet=((-4, 0), (3, 0)), face='wide'),
+                    dict(hip=(2, -2.5, 0), lean=.98, hands=((11 - 6 * near, 12, 4 + 7 * near), (9 - 3 * near, 10, -5 + 7 * near)), way=(.95, -.28 + .06 * near, .1 * near), feet=((-4, 0), (3, 0)), face='wide',
+                         chips=((26, 6, 8, 1.6), (31, 10, -3, 1.4), (22, 9, -9, 1.5))),
+                    dict(hip=(1, -2, 0), lean=.9, hands=((11 - 6 * near, 11, 4 + 7 * near), (9 - 3 * near, 10, -5 + 7 * near)), way=(.95, -.24, .1 * near), feet=((-4, 0), (3, 0)))][i]
+        if anim == 'hurt':
+            return dict(hip=(0, 0, 0), lean=.2, twist=.2, nod=-.25, look=.2, hands=((0, 17, 18), (8, 21, -17)), way=(-.6, .75, .42), face='shut', feet=((-2, 0), (3, 0)))
+        return [dict(hip=(0, 1, 0), lean=.16, nod=-.3, hands=((0, 17, 18), (8, 21, -17)), way=(-.6, .75, .42), face='shut', feet=((-2, 0), (3, 1))),
+                dict(hip=(2, -5, 0), lean=.8, nod=.1, hands=((7, 4, 15), (10, 4, -14)), way=(-.7, .5, .5), face='shut', feet=((-4, 0), (-2, 0))),
+                dict(hip=(-5, -5, 0), lean=.6, fall=.75, nod=-.3, hands=((14, 6, 15), (16, 4, -13)), lost=((-14, 13, 14), (-.8, .5, .2)), face='shut', feet=((-6, 0), (-4, 0))),
+                dict(hip=(-5, -7, 0), lean=.55, fall=.95, nod=-.45, hands=((15, 3, 15), (17, 3, -13)), lost=((-14, 4, 17), (-.96, -.05, .25)), face='shut', feet=((-6, 0), (-4, 0)))][i]
 
-    def held(self, x, y, turn, p):
-        """A young oak. Two of its leaves have not noticed."""
-        s = 1 if math.sin(math.radians(turn)) + math.cos(math.radians(turn)) > 0 else -1
-        self.tool(x, y, turn, [('line', -4, 6, 0, 3, 'timber', 2), ('line', 5, 12, 0, 4, 'timber', 3), ('line', 11, 20, 0, 6, 'timber', 3),
-                               ('line', 13, 17, -1 * s, 1, 'timber', 1), ('line', 9, 11, 1 * s, 1, 'timber', 1),
-                               ('line', 13, 15, 4 * s, 1, 'timber', 2), ('ball', 16, 5.5 * s, 1.9, 'leaf', (5, 4, 3)), ('ball', 13.5, 6 * s, 1.4, 'leaf', (5, 4, 3)),
-                               ('line', 20.5, 20.5, 0, 4, 'timber', 5)])
+    def frame(self, f, anim, i):
+        f = SIDE if anim == 'death' and i > 1 else f
+        clay = Clay(self.cell, self.cell, (self.cell // 2, self.ground - 1), {FRONT: np.pi / 2 - .2, SIDE: 0, BACK: -np.pi / 2 - .2}[f])
+        troll(clay, f, **self.pose(f, anim, i))
+        cel = clay.paint()
+        if anim == 'attack' and i < 2:
+            self.swoosh(cel, f, i)
+        return cel
 
-    def idle(self, f, p, i):
-        """He scratches where it itches: at the seam."""
-        super().idle(f, p, i)
-        if f == FRONT:
-            p.off = (.42 + [0, .06, 0, -.06][i], .62 + [0, .05, .1, .05][i])
-
-    def head(self, f, p, x, y):
-        super().head(f, p, x + (1 if f == SIDE else 0), y)
+    def swoosh(self, cel, f, i):
+        cx, cy = self.cell / 2 + (3 if f == SIDE else 0), self.ground - 24
+        a0, a1 = {SIDE: ((140, -20), (60, -28)), FRONT: ((120, 262), (200, 266)), BACK: ((15, 80), (40, 85))}[f][i]
+        r = {SIDE: 33.6, FRONT: 25.4, BACK: 35.6}[f]
+        m, t = crescent(self.cell, cx, cy, r, a0, a1, self.sweep)
+        ys, xs = np.mgrid[0:self.cell, 0:self.cell]
+        free = m & ~cel.a & (xs > 0) & (ys > 0) & (xs < self.cell - 1) & (ys < self.cell - 1)
+        cel.c = np.where(free, np.where(t > .55, self.trail[0], self.trail[1]), cel.c)
 
 
 WHO = {'goblin': Goblin, 'skeleton': Skeleton, 'orc': Orc, 'goblin_digger': Digger, 'goblin_spear': Spear, 'pirate': Pirate,
