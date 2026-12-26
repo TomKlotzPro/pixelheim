@@ -73,6 +73,8 @@ uniform int afloat_count = 0;
 const float HULL_STRENGTH = 0.62;
 const float HULL_BREAKS = 0.25;
 const vec3 HULL_TINT = vec3(0.5, 0.72, 0.92);
+// A lit port keeps its gold.
+const vec3 PORT_TINT = vec3(0.95, 0.74, 0.5);
 
 #include "res://shaders/water_bank.gdshaderinc"
 
@@ -84,6 +86,11 @@ bool looks_like_water(vec3 c, int tone) {
 		return c.g >= c.r * 0.95 && c.g > c.b * 0.9 && dot(c, vec3(0.3, 0.6, 0.1)) < 0.4;
 	}
 	return c.b > 0.12 && c.b > c.r * 1.8 && c.b > c.g * 0.75;
+}
+
+// The sea, its palest shallows too.
+bool looks_like_sea(vec3 c) {
+	return looks_like_water(c, 0) || (c.g > c.r * 1.3 && c.b > c.r * 1.25);
 }
 
 // How much of its mirror the water a column over (`side`: -1 west, 1 east)
@@ -135,7 +142,7 @@ void fragment() {
 	if (!piled && tone == 0) {
 		for (int i = 0; i < afloat_count; i++) {
 			float under = px.y - afloat[i].y;
-			if (under <= 0.0 || under > afloat[i].w || px.x < afloat[i].x || px.x > afloat[i].z || !(water.r > 0.5 && looks_like_water(seen, tone))) {
+			if (under <= 0.0 || under > afloat[i].w || px.x < afloat[i].x || px.x > afloat[i].z || water.r <= 0.5 || !looks_like_sea(seen)) {
 				continue;
 			}
 			float far = under / afloat[i].w;
@@ -147,8 +154,9 @@ void fragment() {
 				continue;
 			}
 			vec3 image = to_display(texture(screen, SCREEN_UV + ((vec2(px.x + slips, px.y - 2.0 * under) - view_origin) / view_size - UV) * per_uv).rgb);
-			if (!looks_like_water(image, tone)) {
-				COLOR = vec4(to_canvas(mix(seen, image * HULL_TINT, HULL_STRENGTH * (far < 0.55 ? 1.0 : 0.7))), 1.0);
+			if (!looks_like_sea(image)) {
+				vec3 held = image * (image.r > 0.55 && image.r > image.b * 1.6 ? PORT_TINT : HULL_TINT);
+				COLOR = vec4(to_canvas(mix(seen, held, HULL_STRENGTH * (far < 0.55 ? 1.0 : 0.7))), 1.0);
 			}
 		}
 	} else if (!piled && water.r > 0.5 && looks_like_water(seen, tone)) {

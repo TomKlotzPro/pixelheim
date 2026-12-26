@@ -232,7 +232,7 @@ static func _decor_hamlet(view: MapView) -> void:
 				var off := mooring(view.data.grid, cell, HamletArt.cells_wide(String(piece["art"])))
 				var at := HamletArt.corner(piece["art"]) + Vector2(off - HamletArt.AFLOAT_PAD, HamletArt.AFLOAT_SINK)
 				stand_on(view, boat, cell, at)
-				float_on(view, Rect2(Vector2(cell * TILE) + at, boat.sprite_frames.get_frame_texture("default", 0).get_size()))
+				float_on(view, Rect2(Vector2(cell * TILE) + at, Vector2(HamletArt.size(art).x + HamletArt.AFLOAT_PAD * 2, WorldArt.foot(HamletArt.family(art), art).y)))
 			_:
 				if piece.get("lamp", false):
 					# A wayside lamp (PIX-397): the town's street lamp, its foot,

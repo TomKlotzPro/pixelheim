@@ -182,6 +182,7 @@ vec3 bed_ink(vec2 px, float level, int tone) {
 		return INK_WATER[min(tone + 1, 5)];
 	}
 	bool near = level < 0.8;
+	px.y += floor(hash(vec2(floor(px.x / BED_PLACE.x), 4.7)) * BED_PLACE.y);
 	vec2 place = floor(px / BED_PLACE);
 	float found = hash(place + 61.7);
 	vec2 off = floor(px - (place + vec2(0.35, 0.6) + 0.3 * vec2(hash(place + 1.9), hash(place + 7.3))) * BED_PLACE);
@@ -207,19 +208,23 @@ vec3 bed_ink(vec2 px, float level, int tone) {
 }
 
 // How a crest of the swell stands at `px`: 1 on its shoulder, where the light
-// lies, 2 at its height, -1 in the trough under it, 0 between crests. They
-// come in one behind the other, `apart` pixels, at `pace` crests a second,
-// each long and bent and thinning out at its ends, as many as `most` lets be
-// (0 to 1), its trough ending in level strokes (`stroke`, -0.5 to 0.5).
-float crest_at(float line, float along, float apart, float pace, float most, float stroke) {
+// lies, 2 at its height, 3 where it breaks white (`white` of a storm on it),
+// -1 in the trough under it, 0 between crests. They come in one behind the
+// other, `apart` pixels, at `pace` crests a second, each long and bent and
+// thinning out at its ends, as many as `most` lets be (0 to 1), its trough
+// ending in level strokes (`stroke`, -0.5 to 0.5).
+float crest_at(float line, float along, float apart, float pace, float most, float stroke, float white) {
 	float at = line / apart + world_time * pace;
 	float row = floor(at);
 	float under = floor((at - row) * apart);
-	float holds = value_noise(vec2((along + row * 37.0) / (apart * 1.6), row * 5.3)) - 1.0 + most;
+	float holds = value_noise(vec2((along + row * 37.0) / (apart * 1.6), row * 5.3)) - 1.0 + most + 0.5 * white;
 	if (holds <= 0.0) {
 		return 0.0;
 	}
 	float full = sqrt(holds * 2.0);
+	if (white > 0.0 && under < floor(white * full * apart * 0.36 * value_noise(vec2(along / 6.0 + floor(world_time * 3.0) * 0.3, row * 3.1)))) {
+		return 3.0;
+	}
 	float light = 1.0 + floor(full * apart * 0.05);
 	if (under < light) {
 		return under < 1.0 && full > 0.6 ? 2.0 : 1.0;
@@ -266,17 +271,18 @@ vec3 sea_ink(vec2 p, vec2 px, float shore, float deep, float white, out float li
 	}
 	float line = px.y + px.x * 0.05 + 9.0 * value_noise(px / vec2(120.0, 70.0) + 3.1) + 5.0 * sin(px.x * 0.043 + 1.7);
 	// The long swell where it is deep, a shorter one nearer in.
-	lift = level > 1.7 ? crest_at(line, px.x, ROLL_FAR, ROLL_FAR_PACE, min(0.6, (level - 1.7) * 1.2) + 0.5 * white, stroke) : 0.0;
+	lift = level > 1.7 ? crest_at(line, px.x, ROLL_FAR, ROLL_FAR_PACE, min(0.6, (level - 1.7) * 1.2), stroke, white) : 0.0;
 	if (lift == 0.0) {
-		lift = crest_at(line + 4.0 * sin(px.x * 0.071), px.x, ROLL, ROLL_PACE, (level > 2.0 ? 0.3 : 0.52) + 0.5 * white, stroke);
+		lift = crest_at(line + 4.0 * sin(px.x * 0.071), px.x, ROLL, ROLL_PACE, level > 2.0 ? 0.3 : 0.52, stroke, white);
 	}
-	if (lift > 0.0 && value_noise(vec2(px.x / 5.0 - world_time, px.y / 2.0)) > 1.0 - white) {
-		return moonlit(INK_ICE[4]);
+	if (lift > 2.0) {
+		return moonlit(INK_ICE[5]);
 	}
-	if (level > 2.0 && passes_under(p)) {
-		tone = 0;
+	if (level > 2.0 && lift <= 0.0) {
+		// Its darkest ink is kept for what goes by down there.
+		return passes_under(p) ? INK_WATER[0] : (lift < 0.0 ? mix(INK_WATER[0], INK_WATER[1], 0.4) : INK_WATER[1]);
 	}
-	return INK_WATER[clamp(tone + int(lift), 0, 5)];
+	return INK_WATER[clamp(tone + int(lift), 1, 5)];
 }
 
 // Saltmere's sea and its beach at map pixel `p` (`px` its place in the
