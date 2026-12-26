@@ -94,6 +94,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - The json of a piece says how it stands: `hung`, `flat`, `flame`, `panes`, `cells`. A piece laid over a fixture of the grid (a bed, a counter) is that fixture.
 - What a corner bought at Odo's changes is a variant under `improved`, `"<id>:<step>"`.
+- Past its walls lies its yard (`RoomYard`), never black: `yard` in interiors.json holds the `land` (grass, snow, rock), the `paving` by the town's age, the `court`, and `things` by their feet, clear of the shell and of the door's way (`test_room_yard`). It takes the hour and the weather through a blue dusk that keeps the room the brightest thing. What stands there is lit by `Lights.YARD` alone, so no candle shines through a wall.
 
 ## A dungeon's look
 
@@ -101,8 +102,10 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 2. In `DungeonLook`: its dungeon in `LOOKS`, then `STANDS` (what each blocking cell is drawn as) and `LITTER`.
 3. A colour for its stairs in `DungeonLayer.STAIR_HUE`: a look without one stops the drawing.
 4. Its way in: `EntranceArt.LOOKS`. Then `test_dungeon_look`, which fails for a piece nobody drew and for what blocks unseen.
+5. The rock it was cut in, half seen past its walls: a seamless sheet in `dungeon_deep.py`, and what lies caught in it in `dungeon_caught.py`, the first of each look's `CAUGHT` its one great thing, on `DungeonArt.GREAT_ON`'s floor.
 
 - The plan only reads the map, and never changes it.
+- What is caught in the rock is seen at the second look: low, broken, never like a floor one could walk. Redraw whatever looks back (an eye, a mask, a grin).
 - An `ice` tile is drawn frozen wherever it lies, by `frozen.gdshaderinc`.
 - A new planned floor that opens in the same room as another fails that test: change `DungeonFloor.ENTRANCE_SALT`, which moves the entrances alone.
 
