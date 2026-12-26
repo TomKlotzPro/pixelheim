@@ -5,8 +5,9 @@ extends MapLayer
 ## PIX-310): its ground and its rock as DungeonArt paints them from
 ## DungeonLook's plan, the lamps on its walls, its ice, what stands in it,
 ## its stairs and gates, and its ways straight out lit and signed; MapView's
-## `ground_dungeon` unit (PIX-359). What lies or hangs is painted; only what
-## one can walk behind is a node of its own, among the actors.
+## `ground_dungeon` unit (PIX-359). What lies or hangs is painted, and the
+## lamps' fires are one layer; only what one can walk behind is a node of its
+## own, among the actors.
 
 ## A wall lamp's glow (PIX-291): [radius px, peak], round its flame.
 const TORCH_GLOW := [13, 0.28]
@@ -26,7 +27,7 @@ const MOTES_BELOW := 9.0
 ## name: [its light, how far it reaches, how strongly].
 const SHINES := {
 	"candles": [Lights.CANDLE, 52.0, 0.5], "phosphor": [Color(0.4, 0.78, 0.8), 46.0, 0.5],
-	"crystal": [Color(0.3, 0.74, 0.84), 74.0, 0.6], "crystal_small": [Color(0.3, 0.74, 0.84), 44.0, 0.5],
+	"crystal": [Lights.ICE, 64.0, 0.16], "crystal_small": [Lights.ICE, 40.0, 0.14],
 }
 ## The tiles drawn frozen: the pale ice that holds, and black ice.
 const ICE := ["ice", BlackIce.TILE_ID]
@@ -43,9 +44,9 @@ const STAIR_HUE := {
 	"ice": Color(0.55, 0.82, 1.0), "vault": Color(1.0, 0.84, 0.42),
 }
 const STAIR_REACH := 56.0
-const STAIR_ENERGY := 0.8
+const STAIR_ENERGY := 0.5
 static var _motes_texture: ImageTexture
-static var _glow_textures := {}
+static var _glow_texture: ImageTexture
 
 
 ## A dungeon floor in the ground's slot.
@@ -57,8 +58,7 @@ func build(view: MapView, slices: Slicer) -> void:
 ## A dungeon's floor: under everyone the dark, the ground, what is let into it
 ## (`view.dungeon_ground`: the ice, the stairs down, a boss's paving), the rock
 ## and what is set before it (`view.dungeon_objects`: the gates, the floor's
-## own machines); among the actors what stands, the lamps' flames and the
-## walls one can walk behind.
+## own machines) and the lamps; among the actors what stands.
 static func _build_dungeon(view: MapView, data: MapData) -> Node2D:
 	var root := Node2D.new()
 	var plan := DungeonLook.plan(data)
@@ -85,17 +85,15 @@ static func _build_dungeon(view: MapView, data: MapData) -> Node2D:
 		root.add_child(layer)
 	if _freeze(view, ground.tile_set):
 		light_ice(view, root)
-	for wall: Rect2i in painted["thin"]:
-		_stand_wall(view, wall, rock)
 	view.wall_torches = []
 	for cell: Vector2i in data.grid:
 		if data.grid[cell] == "lamp":
 			view.wall_torches.append(cell)
-			_light_lamp(view, root, cell)
 		elif data.portals.has(cell) or data.pieces.has(cell):
 			set_piece(view, cell)
 		elif plan["stands"].has(cell):
 			view.prop_nodes[cell] = stand(view, plan["stands"][cell], foot_of(cell))
+	_light_lamps(view, root)
 	return root
 
 
@@ -143,24 +141,6 @@ static func _stone(data: MapData, water: Dictionary) -> ShaderMaterial:
 ## The middle of `cell`'s foot, in the map's pixels.
 static func foot_of(cell: Vector2i) -> Vector2:
 	return Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE)
-
-
-## A wall one cell thick, `wall` its cells (two rows: the open ground behind
-## it that its face rises over, and its own): cut from the rock's picture to
-## stand among the actors, so it hides who walks behind it, and is seen
-## through round the hero.
-static func _stand_wall(view: MapView, wall: Rect2i, rock: TileMapLayer) -> void:
-	var out := Sprite2D.new()
-	out.texture = (rock.tile_set.get_source(0) as TileSetAtlasSource).texture
-	out.region_enabled = true
-	out.region_rect = Rect2((wall.position + Vector2i.ONE * DungeonArt.EDGE) * TILE, wall.size * TILE)
-	out.centered = false
-	out.position = Vector2(wall.position.x, wall.end.y) * TILE
-	out.offset = Vector2(0, -wall.size.y * TILE)
-	out.material = see_through_material()
-	out.light_mask = rock.light_mask
-	out.add_to_group("decor")
-	view.actors.add_child(out)
 
 
 ## `piece` standing among the actors, its foot `at`: seen through round a hero
@@ -232,63 +212,72 @@ static func set_piece(view: MapView, cell: Vector2i) -> void:
 	view.prop_nodes[cell] = stood
 
 
-## A lamp on the wall's face at `cell` (PIX-291): its flame flickering among
-## the actors (a wall that stands there would hide it), its light on the floor
-## before it (PIX-221), its glow on the wall round it and dust in that light
-## (PIX-310), but for Reduce motion.
-static func _light_lamp(view: MapView, root: Node2D, cell: Vector2i) -> void:
+## The lamps on the walls' faces (PIX-291): their fires flickering, each one's
+## light on the floor before it (PIX-221), its glow on the wall round it, and
+## dust in that light (PIX-310), but for Reduce motion.
+static func _light_lamps(view: MapView, root: Node2D) -> void:
 	var look := String(view.dressing["look"])
 	var art := DungeonArt.family(look)
-	var at := WorldArt.about(art, "lamp")["flame"] as Array
-	var flame := Vector2(cell * TILE) + Vector2(float(at[0]) - 1.0, float(at[1]) - TILE - 1.0)
-	var fire := AnimatedSprite2D.new()
-	fire.sprite_frames = WorldArt.frames(art, "lamp", TORCH_FPS, true)
-	fire.centered = false
-	fire.material = Lights.unshaded()
-	fire.position = Vector2(cell.x * TILE - 1.0, (cell.y + 1) * TILE)
-	fire.offset = Vector2(0, -2.0 * TILE - 1.0)
-	fire.frame = absi(hash(cell)) % fire.sprite_frames.get_frame_count("default")
-	fire.add_to_group("decor")
-	view.actors.add_child(fire)
+	var flame: Array = WorldArt.about(art, "lamp")["flame"]
 	var still: bool = GameState.settings.reduce_motion
+	var flames := PackedVector2Array()
+	for cell in view.wall_torches:
+		# Its picture lies a pixel out of its cell, from the one above it down.
+		flames.append(Vector2(cell * TILE) + Vector2(float(flame[0]) - 1.0, float(flame[1]) - TILE - 1.0))
+		root.add_child(Lights.make(Vector2(flames[-1].x, cell.y * TILE + TORCH_BEFORE), TORCH_REACH, Lights.FIRE, float(TORCH_ENERGY.get(look, Lights.TORCH_ENERGY)), true))
+	root.add_child(_fires(art, view.wall_torches, still))
+	if _glow_texture == null:
+		_glow_texture = Lights.glow_texture(TORCH_GLOW[0], Color(1.0, 0.72, 0.38), TORCH_GLOW[1], 4)
+	# Added onto the dark, never darkened by it, under the dungeon's own dark
+	# as much as at night.
+	root.add_child(_at_each(flames, _glow_texture, Lights.glow()))
 	if not still:
-		fire.play()
-	root.add_child(Lights.make(Vector2(flame.x, cell.y * TILE + TORCH_BEFORE), TORCH_REACH, Lights.FIRE, float(TORCH_ENERGY.get(look, Lights.TORCH_ENERGY)), true))
-	root.add_child(_torch_glow(flame))
+		if _motes_texture == null:
+			var blank := Image.create(int(TORCH_MOTES.x), int(TORCH_MOTES.y), false, Image.FORMAT_RGBA8)
+			blank.fill(Color.WHITE)
+			_motes_texture = ImageTexture.create_from_image(blank)
+		var motes := ShaderMaterial.new()
+		motes.shader = preload("res://shaders/torch_motes.gdshader")
+		motes.set_shader_parameter("size", TORCH_MOTES)
+		var dust := _at_each(flames, _motes_texture, motes)
+		dust.position.y = MOTES_BELOW
+		root.add_child(dust)
+
+
+## The lamps' flames over their irons (DungeonArt hangs those), one layer for
+## all of `lamps`, each at its own moment.
+static func _fires(art: String, lamps: Array[Vector2i], still: bool) -> TileMapLayer:
+	var about := WorldArt.about(art, "lamp")
+	var at: Array = about["at"]
+	var tiles := TileSet.new()
+	tiles.tile_size = Vector2i(TILE, TILE)
+	var source := TileSetAtlasSource.new()
+	source.texture = load(WorldArt.LIT % art)
+	source.use_texture_padding = false
+	source.margins = Vector2i(int(at[0]), int(at[1]))
+	source.texture_region_size = Vector2i(int(at[2]), int(at[3]))
+	source.create_tile(Vector2i.ZERO)
 	if not still:
-		root.add_child(_torch_motes(cell, flame))
+		source.set_tile_animation_frames_count(Vector2i.ZERO, int(about["frames"]))
+		source.set_tile_animation_speed(Vector2i.ZERO, TORCH_FPS)
+		source.set_tile_animation_mode(Vector2i.ZERO, TileSetAtlasSource.TILE_ANIMATION_MODE_RANDOM_START_TIMES)
+	source.get_tile_data(Vector2i.ZERO, 0).texture_origin = Vector2i(0, TILE / 2)
+	tiles.add_source(source, 0)
+	var layer := MapView.tile_layer_of(tiles)
+	layer.material = Lights.unshaded()
+	for cell in lamps:
+		layer.set_cell(cell, 0, Vector2i.ZERO)
+	return layer
 
 
-## Dust drifting in a lamp's light (PIX-310, shaders/torch_motes.gdshader):
-## a few motes over the pool its fire lights on the floor before it.
-static func _torch_motes(cell: Vector2i, flame: Vector2) -> Sprite2D:
-	if _motes_texture == null:
-		var blank := Image.create(int(TORCH_MOTES.x), int(TORCH_MOTES.y), false, Image.FORMAT_RGBA8)
-		blank.fill(Color.WHITE)
-		_motes_texture = ImageTexture.create_from_image(blank)
-	var motes := Sprite2D.new()
-	motes.texture = _motes_texture
-	var material := ShaderMaterial.new()
-	material.shader = preload("res://shaders/torch_motes.gdshader")
-	material.set_shader_parameter("size", TORCH_MOTES)
-	material.set_shader_parameter("seed", float(absi(hash(cell)) % 997) / 97.0)
-	motes.material = material
-	motes.position = flame + Vector2(0, MOTES_BELOW)
-	return motes
-
-
-## A lamp's soft glow on the wall round its flame (PIX-291): added onto the
-## dark, never darkened by it, under the dungeon's own dark as much as at
-## night.
-static func _torch_glow(flame: Vector2) -> Sprite2D:
-	var key := "%d:%f" % [TORCH_GLOW[0], TORCH_GLOW[1]]
-	if not _glow_textures.has(key):
-		_glow_textures[key] = Lights.glow_texture(TORCH_GLOW[0], Color(1.0, 0.72, 0.38), TORCH_GLOW[1], 4)
-	var glow := Sprite2D.new()
-	glow.texture = _glow_textures[key]
-	glow.material = Lights.glow()
-	glow.position = flame
-	return glow
+## `texture` drawn round each of `spots`, all in one node.
+static func _at_each(spots: PackedVector2Array, texture: Texture2D, material: Material) -> Node2D:
+	var out := Node2D.new()
+	out.material = material
+	out.draw.connect(func() -> void:
+		for spot in spots:
+			out.draw_texture(texture, spot - texture.get_size() / 2.0))
+	return out
 
 
 ## Every stair of a dungeon's floor lit, up and down (STAIR_HUE): the day up a

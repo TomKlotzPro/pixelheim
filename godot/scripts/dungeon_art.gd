@@ -43,8 +43,7 @@ static func find(look: String, piece: String) -> PackedStringArray:
 
 ## `map` painted as `plan` (DungeonLook.plan) dresses it: {ground, rock (its
 ## pictures, their first pixel EDGE cells up and left of the map's), dark (the
-## ink past them), thin: [Rect2i] (the walls one cell thick from north to
-## south, in cells, two rows high: who walks behind one is hidden by it)}.
+## ink past them)}.
 static func paint(map: MapData, plan: Dictionary) -> Dictionary:
 	var look: String = plan["look"]
 	var wide := map.size.x + EDGE * 2
@@ -61,7 +60,6 @@ static func paint(map: MapData, plan: Dictionary) -> Dictionary:
 	var faces: Array[Rect2i] = sheet["face"]
 	var feet: Array[Rect2i] = sheet["foot"]
 	var tops: Array[Rect2i] = sheet["cap"]
-	var thin: Array[Rect2i] = []
 	for i in kinds.size():
 		var kind := kinds[i]
 		var x := i % wide
@@ -93,11 +91,6 @@ static func paint(map: MapData, plan: Dictionary) -> Dictionary:
 		if kinds[i + 1] == OPEN:
 			rock.blend_rect(from, sheet["face_right"], at - Vector2i(0, TILE))
 		rock.blend_rect(from, feet[along % feet.size()], at + Vector2i(0, TILE / 2))
-		if i >= wide and kinds[i - wide] == OPEN:
-			if not thin.is_empty() and thin[-1].end == Vector2i(x - EDGE, y - EDGE + 1):
-				thin[-1].size.x += 1
-			else:
-				thin.append(Rect2i(x - EDGE, y - EDGE - 1, 1, 2))
 	_corners(kinds, wide, high, from, sheet, rock)
 	for cell: Vector2i in plan["worn"]:
 		var mask := 0
@@ -115,7 +108,7 @@ static func paint(map: MapData, plan: Dictionary) -> Dictionary:
 	for cell: Vector2i in map.grid:
 		if map.grid[cell] == "lamp":
 			_hang(rock, look, cell)
-	return {"ground": ground, "rock": rock, "dark": dark, "thin": thin}
+	return {"ground": ground, "rock": rock, "dark": dark}
 
 
 ## `from`'s tile `cut` (its picture inside an empty pixel all round) on `to`.
@@ -165,19 +158,19 @@ static func _corners(kinds: PackedByteArray, wide: int, high: int, from: Image, 
 
 ## What the eye sees at each cell of `map` and of the rock EDGE cells round it,
 ## row by row. The shortcut's door is set in the wall: its cell is the wall's,
-## whether it stands open or shut.
+## whether it stands open or shut. A pillar stands on open ground.
 static func _kinds(map: MapData, wide: int, high: int) -> PackedByteArray:
 	var out := PackedByteArray()
 	out.resize(wide * high)
 	out.fill(TOP)
 	var door: Vector2i = Depths.shortcut_on(map.id).get("cell", DungeonLook.NOWHERE)
 	for cell: Vector2i in map.grid:
-		if cell != door and not DungeonLook.solid(map.grid, cell):
+		if cell != door and (not DungeonLook.solid(map.grid, cell) or DungeonLook.is_pillar(map.grid, cell)):
 			out[(cell.y + EDGE) * wide + cell.x + EDGE] = OPEN
 	for i in out.size() - wide:
 		if out[i] == TOP and out[i + wide] == OPEN:
 			out[i] = FACE
-			if i >= wide and out[i - wide] == TOP:
+			if i >= wide:
 				out[i - wide] = OVER
 	return out
 

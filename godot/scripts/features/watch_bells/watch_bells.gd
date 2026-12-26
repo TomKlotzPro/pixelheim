@@ -170,7 +170,8 @@ func _pin(cell: Vector2i) -> void:
 	cut.atlas = RoomArt.texture("map_dagger")
 	cut.region = Rect2(2, 1, 17, 12)
 	sheet.texture = cut
-	sheet.position = MapView.center(cell)
+	# At eye height on the wall's face, which is two cells high.
+	sheet.position = MapView.center(cell) - Vector2(0, 10)
 	add_child(sheet)
 
 

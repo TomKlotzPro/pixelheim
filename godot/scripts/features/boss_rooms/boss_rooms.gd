@@ -97,9 +97,15 @@ static func _table(view: MapView, room: Node2D) -> void:
 ## Rimefang's nest on the ice, and the six columns round it ice too.
 static func _nest(view: MapView, room: Node2D) -> void:
 	_flat(room, "dungeon_ice", "bones", Vector2(28.5, 14))
+	# The six are the hall's cold light: with the ice's own as well a block of
+	# its ground had more lights on it than it can take.
+	for light in view.ice_lights:
+		light.queue_free()
+	view.ice_lights.clear()
 	for cell: Vector2i in view.data.grid:
-		if String(view.data.grid[cell]) == "wall" and view.data.tile_at(cell + Vector2i.LEFT) == "ice" and view.data.tile_at(cell + Vector2i.RIGHT) == "ice":
-			DungeonLayer.stand(view, "crystal", DungeonLayer.foot_of(cell))
+		if DungeonLook.is_pillar(view.data.grid, cell):
+			_instead(view, cell, "crystal")
+			view.ice_lights.append((view.prop_nodes[cell] as Node).get_child(-1))
 	if _still_there(view.data.id):
 		var lantern := Sprite2D.new()
 		lantern.name = LANTERN
@@ -121,11 +127,16 @@ static func _nest(view: MapView, room: Node2D) -> void:
 static func _hoard(view: MapView, room: Node2D) -> void:
 	var seat := Vector2i(46, 12)
 	_flat(view.dungeon_ground, MORE, "dais", Vector2(46.5, 14))
-	(view.prop_nodes[seat] as Node).queue_free()
-	view.prop_nodes[seat] = DungeonLayer.stand(view, "throne", DungeonLayer.foot_of(seat))
+	_instead(view, seat, "throne")
 	_flat(room, "dungeon_vault", "gold_heap", Vector2(43, 15))
 	_flat(room, "dungeon_vault", "gold_heap", Vector2(50, 15)).flip_h = true
 	_light(room, Vector2(46.5, 12.5), 130.0, GOLD, 0.6)
+
+
+## `piece` standing on `cell` in place of what the floor has there.
+static func _instead(view: MapView, cell: Vector2i, piece: String) -> void:
+	(view.prop_nodes[cell] as Node).queue_free()
+	view.prop_nodes[cell] = DungeonLayer.stand(view, piece, DungeonLayer.foot_of(cell))
 
 
 ## Rimefang's lantern goes with the hero who won it.

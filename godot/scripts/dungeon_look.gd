@@ -29,7 +29,7 @@ const LOOKS := {"seacave": "sea", "shafts": "mine", "cellars": "crypt", "icecave
 ## What a cell that blocks is drawn as, by look: some of what a barrel's and
 ## a pot's place holds there, by the cell's own die.
 const STANDS := {
-	"sea": {"barrel": ["barrel", "crate", "barrel", "boulder"], "crate": ["crate", "barrel", "rib", "anchor"], "rock": ["boulder"]},
+	"sea": {"barrel": ["barrel", "crate", "barrel", "boulder"], "crate": ["crate", "boulder", "barrel"], "rock": ["boulder"]},
 	"mine": {"barrel": ["barrel", "cart_full", "crate", "cart_empty"], "crate": ["ore_heap", "ore_heap", "boulder"], "rock": ["boulder", "ore_heap", "boulder"], "winch": ["winch"]},
 	"crypt": {"barrel": ["barrel", "candles", "crate"], "crate": ["crate", "boulder", "candles"], "rock": ["boulder"], "statue": ["statue"], "grille": ["bars"]},
 	"ice": {"barrel": ["barrel", "crystal_small", "boulder"], "crate": ["crate", "crystal", "boulder"], "rock": ["boulder"]},
@@ -157,56 +157,59 @@ static func _stand(map: MapData, out: Dictionary) -> void:
 	var carts := MineCarts.on(map)
 	for cell: Vector2i in map.grid:
 		var tile := String(map.grid[cell])
-		if map.pieces.has(cell) or not table.has(tile):
+		if tile == "wall" and is_pillar(map.grid, cell):
+			out["stands"][cell] = "pillar"
+			continue
+		if not table.has(tile) or map.pieces.has(cell):
 			continue
 		var pieces: Array = table[tile]
 		var piece: String = pieces[absi(hash(cell)) % pieces.size()]
 		if carts and piece.begins_with("cart"):
 			piece = "barrel"
-		out["stands"][cell] = piece
+		out["stands"][cell] = DungeonArt.dealt(piece, cell) if piece == "boulder" else piece
 		if COUNTED.has(piece):
 			_count(out, COUNTED[piece])
 
 
 ## What lies about on the floor: a little of what fell or was dropped there
-## (LITTER), then what the sheet says its floor is strewn with, each kind well
-## away from its like, never by a wall nor beside anything else.
+## (LITTER), or of what the sheet says its floor is strewn with, away from
+## every wall; each well away from its like, and never beside anything else.
 static func _litter(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 	var art := DungeonArt.family(out["look"])
 	var flats: Dictionary = out["flats"]
-	var wide := func(piece: String) -> bool: return WorldArt.size(art, piece).x > 2 * DungeonArt.TILE
-	var free := func(cell: Vector2i) -> bool:
-		return is_open(map, clear, cell) and not flats.has(cell) and not out["water"].has(cell)
 	var kinds: Array = LITTER[out["look"]]
 	var strewn: Array = WorldArt.named(art).filter(func(piece: String) -> bool: return WorldArt.about(art, piece).get("scatter", false))
 	var laid := {}
 	for cell: Vector2i in map.grid:
-		if not free.call(cell):
+		if String(map.grid[cell]) != "floor":
 			continue
-		var by_wall := WAYS.any(func(step: Vector2i) -> bool: return solid(map.grid, cell + step))
+		# Its dice first: most cells have nothing, and need no looking round.
+		var die := absi(hash(cell))
+		var piece: String = strewn[(die >> 3) / STREWN % strewn.size()] if (die >> 3) % STREWN == 0 else ""
+		var by_wall := false
 		for i in kinds.size():
-			var kind: Array = kinds[i]
-			var pieces: Array = kind[2]
-			var piece: String = pieces[absi(hash(cell)) % pieces.size()]
-			if by_wall != kind[1] or _hash01(cell, 24 + i) >= float(kind[0]) or (wide.call(piece) and not free.call(cell + Vector2i.RIGHT)):
-				continue
-			flats[cell] = piece
-			if wide.call(piece):
-				flats[cell + Vector2i.RIGHT] = ""
-			if COUNTED.has(piece):
-				_count(out, COUNTED[piece])
-			break
-		var die := absi(hash(cell)) >> 3
-		if by_wall or flats.has(cell) or die % STREWN != 0 or not free.call(cell + Vector2i.RIGHT) or flats.has(cell + Vector2i.UP):
+			if _hash01(cell, 24 + i) < float(kinds[i][0]):
+				piece = kinds[i][2][die % kinds[i][2].size()]
+				by_wall = kinds[i][1]
+				break
+		if piece == "" or by_wall != WAYS.any(func(step: Vector2i) -> bool: return solid(map.grid, cell + step)):
 			continue
-		var piece: String = strewn[die / STREWN % strewn.size()]
+		var wide := WorldArt.size(art, piece).x > 2 * DungeonArt.TILE
 		var near := func(other: Vector2i) -> bool: return absi(other.x - cell.x) < APART.x and absi(other.y - cell.y) < APART.y
-		if (laid.get(piece, []) as Array).any(near):
+		if not _bare(map, clear, out, cell) or not _bare(map, clear, out, cell + Vector2i.RIGHT) and (wide or not by_wall) \
+				or flats.has(cell + Vector2i.UP) or (laid.get(piece, []) as Array).any(near):
 			continue
 		laid.get_or_add(piece, []).append(cell)
 		flats[cell] = piece
-		if wide.call(piece):
+		if wide:
 			flats[cell + Vector2i.RIGHT] = ""
+		if COUNTED.has(piece):
+			_count(out, COUNTED[piece])
+
+
+## Open floor with nothing laid on it yet, nor any water.
+static func _bare(map: MapData, clear: Dictionary, out: Dictionary, cell: Vector2i) -> bool:
+	return is_open(map, clear, cell) and not out["flats"].has(cell) and not out["water"].has(cell)
 
 
 ## `piece` hung on the wall's face at `cell`, over what hangs there already.
@@ -246,6 +249,12 @@ static func solid(grid: Dictionary, cell: Vector2i) -> bool:
 	return grid.get(cell, "wall") in ["wall", "lamp"]
 
 
+## Whether the wall at `cell` is one cell deep, open ground behind it as before
+## it: a pillar, one can walk behind.
+static func is_pillar(grid: Dictionary, cell: Vector2i) -> bool:
+	return solid(grid, cell) and not solid(grid, cell + Vector2i.UP) and not solid(grid, cell + Vector2i.DOWN)
+
+
 ## Whether a torch at `cell` hangs on a wall's face: wall over it, ground
 ## before it.
 static func on_face(grid: Dictionary, cell: Vector2i) -> bool:
@@ -264,14 +273,16 @@ static func is_face(map: MapData, cell: Vector2i) -> bool:
 
 
 ## Every face of the map's walls in runs, west to east along each row: a
-## run is broken by a torch, a corner or open ground. [[cells]].
+## run is broken by a torch, a corner or open ground. [[cells]]. Over the
+## shortcut's door the wall shows none: the door is set in it.
 static func face_runs(map: MapData) -> Array:
+	var over: Vector2i = Vector2i(Depths.shortcut_on(map.id).get("cell", NOWHERE)) + Vector2i.UP
 	var runs: Array = []
 	for y in map.size.y:
 		var run: Array[Vector2i] = []
 		for x in map.size.x + 1:
 			var cell := Vector2i(x, y)
-			if x < map.size.x and is_face(map, cell):
+			if x < map.size.x and cell != over and is_face(map, cell):
 				run.append(cell)
 			elif not run.is_empty():
 				runs.append(run)
@@ -303,8 +314,12 @@ static func _hash01(cell: Vector2i, salt: int) -> float:
 ## sliver or a point, a shard more than a pool (PIX-571).
 static func _sea(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 	var wet := {}
+	var kept := {}
+	for cell: Vector2i in clear:
+		for i in 9:
+			kept[cell + Vector2i(i % 3 - 1, i / 3 - 1)] = true
 	for cell: Vector2i in map.grid:
-		if not is_open(map, clear, cell) or _by_kept(clear, cell):
+		if String(map.grid[cell]) != "floor" or kept.has(cell):
 			continue
 		var seep := noise(Vector2(cell) / WATER_SCALE, 31)
 		# pools() walks the room round the cell: asked of the wet cells only.
@@ -352,25 +367,16 @@ static func pools(map: MapData, cell: Vector2i) -> bool:
 	return true
 
 
-## How many cells of open ground run through `cell` along `step`, both ways:
-## none when `cell` is rock.
+## How many cells of open ground run through `cell` along `step`, both ways,
+## ROOM of them and more all being a room: none when `cell` is rock.
 static func _open_run(map: MapData, cell: Vector2i, step: Vector2i) -> int:
 	var run := -1
 	for way: Vector2i in [step, -step]:
 		var at := cell
-		while not solid(map.grid, at):
+		while run < ROOM and not solid(map.grid, at):
 			run += 1
 			at += way
 	return maxi(run, 0)
-
-
-## Whether a kept-clear cell (a way, a chest) stands beside `cell`.
-static func _by_kept(clear: Dictionary, cell: Vector2i) -> bool:
-	for dy in range(-1, 2):
-		for dx in range(-1, 2):
-			if clear.has(cell + Vector2i(dx, dy)):
-				return true
-	return false
 
 
 ## The shafts: the rail line and the timbering, a lost tool or a canary's cage
@@ -535,15 +541,16 @@ static func _crypt(map: MapData, out: Dictionary) -> void:
 ## The ice cave: icicles off its faces, and in the longest wall of a floor
 ## what the ice closed over, three cells wide.
 static func _ice(map: MapData, out: Dictionary) -> void:
+	var runs := face_runs(map)
 	var longest: Array = []
-	for run: Array in face_runs(map):
+	for run: Array in runs:
 		if run.size() > longest.size():
 			longest = run
 	var kept := NOWHERE
 	if longest.size() >= LONG_WALL:
 		kept = longest[(longest.size() - 3) / 2]
 		_hang(out, kept, "frozen")
-	for run: Array in face_runs(map):
+	for run: Array in runs:
 		for cell: Vector2i in run:
 			if _hash01(cell, 31) < ICICLE_SHARE and not (cell.y == kept.y and cell.x - kept.x in [0, 1, 2]):
 				_hang(out, cell, "icicles_%d" % (1 + absi(hash(cell)) % 3), "icicles")

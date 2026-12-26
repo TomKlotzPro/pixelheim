@@ -92,8 +92,8 @@ RAIL_KING = """
 .......a.a.a.......
 .......abbbc.......
 .......bbbcc.......
-......aabbbcd......
-......abkbkcd......
+......akkbkkd......
+......addbddd......
 ......abbbbcd......
 ......bbeebcd......
 .......bebcd.......
@@ -170,39 +170,44 @@ def pier():
     return stand(c)
 
 
-def column_of(ramp, seed, snow=False):
-    """What the drip has built, or the frost: thick at the roof and at the floor, thin where the years have not met yet."""
-    c, yy, xx = canvas(30, 54)
-    n = noise(54, 30, 5, seed, 7) - .5
-    t = np.abs(yy - 27) / 25.
-    half = 5.4 + 5.2 * t ** 2.2 + n * 2.6
-    f = (xx - 14.5 - 1.2 * np.sin(yy / 9. + seed)) / half
-    m = (np.abs(f) < 1) & (yy > 2) & (yy < 50)
-    flute = np.sin(xx * 1.15 + 1.5 * np.sin(yy / 11.) + seed)
-    c.fill(m, ramp, np.clip(np.select([f < -.62, f < -.05, f < .5], [4, 3, 2], 1) - (flute < -.62), 0, 5))
-    c.fill(m & ~move(m, 1, 0) & (n > -.1), ramp, 5 if snow else 4)
-    for y, w in ((12, 6), (20, 4), (31, 5), (39, 7)):  # rings, where it stopped and went on
-        c.fill(m & (np.abs(yy - y - 1.2 * np.cos(f * 1.4)) < .6) & (f > -.8), ramp, 1); c.fill(m & (np.abs(yy - y - 1 - 1.2 * np.cos(f * 1.4)) < .6) & (f < .1), ramp, 4)
-    return c, m
+def spires(ramp, seed, snow=False):
+    """What the drip built from the floor to the roof, or the frost, until it broke: the old one, and a stump beside it."""
+    c, yy, xx = canvas(30, 45)
+    n = noise(45, 30, 6, seed, 7) - .5
+    behind = c.a.copy()
+    for x, top, wide in ((23.5, 25, 3.2), (13, 6, 5.6)):
+        t = np.clip((yy - top) / (41. - top), 0, 1)
+        half = wide + 1.2 * np.sin(yy / 5.5 + seed) * (t < .8) + 4.2 * t ** 5 + n * 1.8
+        f = (xx - x - 1.1 * np.sin(yy / 8. + seed)) / half
+        slant = top + (xx - x) * .35  # where it broke
+        m = (np.abs(f) < 1) & (yy >= slant) & (yy < 41)
+        c.fill(behind & (move(m, -1, 0) | move(m, 1, 0) | move(m, 0, -1)), 'ink', 0); behind |= m
+        c.fill(m, ramp, np.select([f < -.62, f < -.15, f < .4], [4, 3, 2], 1))
+        c.fill(m & (np.abs(np.sin(xx * .9 + yy / 13. + seed)) < .22) & (f > -.7), ramp, np.where(f < .1, 2, 0))  # its flutes
+        for y, k in ((top + 9, 1.), (top + 21, .6), (41 - 5, 1.2)):  # where it stopped, and went on
+            ring = np.abs(yy - y - 1.6 * np.sqrt(np.clip(1 - f * f, 0, 1)) * k) < .55
+            c.fill(m & ring, ramp, np.where(f < .3, 1, 0)); c.fill(m & move(ring, 0, 1) & (f < .5), ramp, np.where(f < -.2, 5, 3))
+        face = m & (yy < slant + 3.4 - 2.2 * np.abs(f))
+        c.fill(face, ramp, 5 if snow else 4); c.fill(face & (f > .3), ramp, 4 if snow else 3)
+    return c
 
 
 def pillar_sea():
-    c, m = column_of('reef', 3)
-    for x, y, n in ((9, 6, 11), (13, 5, 7), (19, 7, 9)):  # weed the tide hung on it
+    c = spires('reef', 3)
+    for x, y, n in ((9, 13, 9), (17, 17, 7), (24, 30, 5)):  # weed the tide hung on it
         for j in range(n):
             c.dot(x + int(round(np.sin(j * .8 + x))), y + j, C('fen', 3 if j < 3 else 2 if j < n - 2 else 1))
     c.outline()
-    barnacles(c, ((8, 43), (12, 46), (18, 44)))
+    barnacles(c, ((10, 36), (15, 38), (20, 36)))
     return stand(c)
 
 
 def pillar_ice():
-    c, m = column_of(I, 8, snow=True)
+    c = spires(I, 8, snow=True)
     yy, xx = np.mgrid[0:c.h, 0:c.w]
-    foot_ = ellipse(54, 30, 14.5, 49, 12, 3)
-    c.fill(foot_, 'cloud' if 'cloud' in RAMP else I, 5)
-    c.fill(foot_ & (yy > 49), I, 4)
-    return stand(c, bed=foot_)
+    drift = ellipse(45, 30, 14.5, 41, 13, 2.6) & (yy > 39 + np.sin(xx / 2.3))
+    c.fill(drift, I, np.where(yy < 42, 5, 4))
+    return stand(c, bed=drift)
 
 
 def pillar_vault():
@@ -287,7 +292,7 @@ def stair_out(ramp, lip=3, trim=None, step=None):
     c.c[:27, 8:26] = -1
     c.glow[:] = -1
     m = c.a & (c.c != INK) & (yy < 33) & (xx > 7) & (xx < 26)
-    c.fill(m, 'mist', np.where(yy < 29, 4, 3)); c.glow = np.where(m, c.c, c.glow)
+    c.fill(m, 'mist', np.where(yy < 27, 4, np.where(yy < 30, 3, 2))); c.glow = np.where(m, c.c, c.glow)
     c.outline()
     out = Cel(c.w, 30)  # all that is left of it stands low
     out.c, out.glow = c.c[-30:], c.glow[-30:]

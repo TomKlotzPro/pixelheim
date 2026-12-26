@@ -12,6 +12,7 @@
       "floors": [
         {
           "mapId": "seacave",
+          "light": [0.3, 0.37, 0.46],
           "lift": 0,
           "find": "seacave_rum",
           "down": {"x": 35, "y": 3, "arrive": {"x": 35, "y": 4}}
@@ -63,6 +64,7 @@
       "floors": [
         {
           "mapId": "shafts",
+          "light": [0.38, 0.33, 0.37],
           "lift": 0,
           "find": "shafts_cheese",
           "down": {"x": 38, "y": 3, "arrive": {"x": 38, "y": 4}}
@@ -113,6 +115,7 @@
       "floors": [
         {
           "mapId": "cellars",
+          "light": [0.3, 0.3, 0.41],
           "lift": 0,
           "find": "cellars_locket",
           "down": {"x": 40, "y": 2, "arrive": {"x": 40, "y": 3}},
@@ -178,6 +181,7 @@
       "floors": [
         {
           "mapId": "icecave",
+          "light": [0.31, 0.36, 0.5],
           "lift": 0,
           "find": "icecave_strongbox",
           "down": {"x": 38, "y": 2, "arrive": {"x": 38, "y": 3}}

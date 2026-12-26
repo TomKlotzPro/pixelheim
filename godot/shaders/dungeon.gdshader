@@ -39,7 +39,7 @@ const float CELL = 16.0;
 // grid, in pixels, and how wide its bends are.
 const float SHORE = 0.42;
 const float WANDER = 12.0;
-const float WAY_WANDER = 6.0;
+const float WAY_WANDER = 9.0;
 const float BENDS = 19.0;
 // How wide the stone lies wet round it, and how far out it still shows
 // through the water, in pixels.
@@ -75,8 +75,11 @@ vec3 sea_over(vec3 c, vec2 px, float far, float above, bool deep) {
 	// A drop from the roof: a ring where it fell, spreading, then gone.
 	vec2 spot = floor(w / 24.0);
 	float beat = fract(world_time / 3.3 + hash(spot + 1.9));
-	vec2 off = (w - spot * 24.0 - 8.0 - floor(vec2(hash(spot + 5.1), hash(spot + 46.8)) * 8.0)) * vec2(1.0, 2.0);
-	if (beat < 0.5 && hash(spot + 9.9) > 0.55 && abs(length(off) - beat * 14.0) < 0.8) {
+	vec2 off = w - spot * 24.0 - 8.0 - floor(vec2(hash(spot + 5.1), hash(spot + 46.8)) * 8.0);
+	float out_to = length(off * vec2(1.0, 2.0));
+	// A pixel thick all the way round, flat as it lies.
+	float thick = 0.5 * length(off * vec2(1.0, 4.0)) / max(out_to, 1.0);
+	if (beat < 0.5 && hash(spot + 9.9) > 0.55 && abs(out_to - beat * 14.0) < thick) {
 		water = INK_WATER[beat < 0.3 ? 5 : 4];
 	}
 	return water;
