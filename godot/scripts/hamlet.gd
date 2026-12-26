@@ -75,7 +75,7 @@ const DRESSING := {
 		# and the anchor she lost here once.
 		{"art": "ship", "cell": Vector2i(20, 31), "moored": true},
 		{"art": "buoy", "cell": Vector2i(36, 31), "moored": true},
-		{"art": "anchor", "cell": Vector2i(43, 24)},
+		{"art": "anchor", "cell": Vector2i(39, 25)},
 	],
 	"greyhold": [
 		{"art": "kitchen_garden_1", "cell": Vector2i(17, 22), "flat": true},

@@ -43,7 +43,7 @@ lamps-night | --map town --at 40,13 night | lamplight=posts ([1-9]\d*)/\1 panes 
 shadows-noon | --map town --at 40,13 noon | map=town shadows=standing [1-9]\d* houses \d+ sun 100 | town
 shadows-dusk | --map town --at 40,13 dusk | map=town shadows=standing [1-9]\d* houses \d+ sun [1-9]\d | town
 shadows-night | --map town --at 40,13 night | map=town shadows=standing [1-9]\d* houses \d+ sun 0 | town night
-shadows-wood | --map deepwood noon | map=deepwood shadows=standing [1-9]\d* houses 0 sun 100 | field
+shadows-wood | --map deepwood noon | map=deepwood shadows=standing [1-9]\d* houses [1-9]\d* sun 100 | field
 # The golden hours (PIX-526): dawn's mist over the town's river and the
 # Reach's grass (still with Reduce motion), none by day nor over the Ash;
 # at 19:30 the windows lighting one by one with every street lamp still
@@ -807,7 +807,7 @@ snow-line-past | --map overworld --at 68,9 | map=overworld cell=\(68, 9\) tone=n
 # the Frostgate's snow, so the Reach burns 90 rock cells fewer (852 to 762).
 ground-scorched | --map overworld --at 18,22 | map=overworld scorch=burnt7[0-9]{2},snags[2-4][0-9]{2},cinders[1-9][0-9]+,rails0,standing0 | field
 ground-road-ash | --map mountain_road --at 17,8 | map=mountain_road scorch=burnt0,snags0,cinders[1-9][0-9]*,rails0,standing0 tone=tone | field
-mines-worked | --map blackiron --at 20,16 | map=blackiron scorch=burnt545,snags[12][0-9]{2},cinders[1-9][0-9]+,rails57,standing21 | field
+mines-worked | --map blackiron --at 20,16 | map=blackiron scorch=burnt545,snags[12][0-9]{2},cinders[1-9][0-9]+,rails57,standing12 | field
 # Night falling while the hero watches the goblins' camp: nothing changes
 # on the screen - the goblins stay up, the wolves whose home is in view
 # wait - and the dead come out off it. From a few steps west of the camp
@@ -992,15 +992,16 @@ mouth-seacave | --map saltmere --at 6,25 | map=saltmere entrance=sea_cave | trav
 mouth-gate | --map overworld --at 48,9 | map=overworld entrance=mountain_gate | travel story
 mouth-road | --map mountain_road --at 13,5 | map=mountain_road entrance=mountain_gate,vault_door | travel story
 # Each settlement beyond Pixelheim dressed as its own (PIX-313) and Morvax's
-# smithy (PIX-312): Saltmere's boats, nets, creels, stall and washing line,
-# Greyhold's beds, Blackiron's ore, coal and cart; their houses' lanterns,
+# smithy (PIX-312): Saltmere's boats, ship, nets, creels, stall and washing
+# line, Greyhold's beds and mess tent, Blackiron's ore, slag and cart, the
+# Frostgate's sledge, cairns and furs; their houses' lanterns,
 # stacks and fires are in their pictures (HouseArt).
-hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moored3,stand9,wall3 | travel field
+hamlet-coast | --map saltmere --at 31,15 | map=saltmere hamlet=fishing:line1,moored5,stand10,wall3 | travel field
 # The fort keeps clear of its camps' stashes (PIX-554), and every one of its
 # pieces finds its room.
-hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,stand15,wall3 | travel field
-hamlet-mines | --map blackiron --at 25,18 | map=blackiron hamlet=mine:stand7 | travel field
-hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand4 | travel field
+hamlet-fort | --map greyhold --at 14,25 | map=greyhold hamlet=fort:flat3,stand20,wall3 | travel field
+hamlet-mines | --map blackiron --at 25,18 | map=blackiron hamlet=mine:stand8 | travel field
+hamlet-frost | --map frostgate --at 14,39 | map=frostgate hamlet=frost:stand9 | travel field
 hamlet-smithy | --map mountain_road --at 17,7 | map=mountain_road hamlet=smithy: | travel field story
 # Saltmere, Blackiron and the Frostgate lived in (PIX-400): three houses
 # each, no two alike, a lamp by the doors (the hermit's hut has none), and
@@ -1042,8 +1043,8 @@ fort-gate | --map greyhold --at 37,28 --walk u,u,u,u,u | map=greyhold cell=\(37,
 # turncoats' red on the keep until Ulla's The Turncoats is handed in and
 # the fort's teal after, the racks and dummies whole (tops), its paths worn
 # into the flags, lamps at its gates and every window lit at night.
-fort-turncoats | --map greyhold --at 37,19 | map=greyhold fort=turncoats:houses5,red3,arms7,worn35 hamlet=fort:flat3,stand15,wall3 street=flags | travel field
-fort-garrison | --map greyhold --delivered ulla_turncoats --at 37,19 | map=greyhold fort=garrison:houses5,teal3,arms10,worn35 hamlet=fort:flat3,stand19,wall3 | travel field story
+fort-turncoats | --map greyhold --at 37,19 | map=greyhold fort=turncoats:houses5,red3,arms7,worn35 hamlet=fort:flat3,stand20,wall3 street=flags | travel field
+fort-garrison | --map greyhold --delivered ulla_turncoats --at 37,19 | map=greyhold fort=garrison:houses5,teal3,arms10,worn35 hamlet=fort:flat3,stand24,wall3 | travel field story
 fort-night | --map greyhold --at 37,14 night | map=greyhold lamplight=posts 10/10 panes [1-9]\d* flames 0 beams 0 | travel field night
 # The Blackiron shafts in three floors (PIX-255, PIX-253 step 5): down the
 # upper shafts' stair (it asks; going down keeps the dark) to the west

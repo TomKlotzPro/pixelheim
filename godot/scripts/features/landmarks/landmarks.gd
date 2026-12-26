@@ -175,7 +175,7 @@ const PLACES := {
 		["scarecrow", Vector2i(82, 55)], ["well", Vector2i(87, 53)],
 		# The old roads' own: a candle at the fork, a seat for who waits for the
 		# coach, a milestone on each, and a cart nobody came back for.
-		["shrine", Vector2i(17, 35)], ["seat", Vector2i(51, 34)], ["mile", Vector2i(50, 38)], ["mile", Vector2i(15, 46)], ["wreck", Vector2i(18, 45)],
+		["shrine", Vector2i(17, 35)], ["seat", Vector2i(51, 34)], ["mile", Vector2i(44, 34)], ["mile", Vector2i(15, 46)], ["wreck", Vector2i(18, 45)],
 	],
 	"saltmere": [
 		["oak", Vector2i(8, 3)], ["pond", Vector2i(29, 3)], ["thicket", Vector2i(9, 8)], ["boulders", Vector2i(9, 20)],

@@ -64,10 +64,11 @@ const SPUR := 0.4
 ## and how far into each map's rim it bends round a ridge between two.
 const EDGE := 2
 
+## A rail joins those beside it: the bit of each way in its picture's number.
+const RAIL_WAYS := {Vector2i.UP: 1, Vector2i.RIGHT: 2, Vector2i.DOWN: 4, Vector2i.LEFT: 8}
 ## Each map's workings: the rock face (an outcrop's bottom row, open ground
 ## below it) and the rails laid from its foot, as the corners of a line;
 ## `side` a winch ("winch") or a heap of ore ("ore") at it.
-const RAIL_WAYS := {Vector2i.UP: 1, Vector2i.RIGHT: 2, Vector2i.DOWN: 4, Vector2i.LEFT: 8}
 const WORKINGS := {
 	"blackiron": [
 		{"face": Vector2i(12, 12), "rails": [Vector2i(12, 13), Vector2i(12, 17), Vector2i(15, 17)], "side": "winch"},

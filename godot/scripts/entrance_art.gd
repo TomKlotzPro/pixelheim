@@ -12,9 +12,8 @@ class_name EntranceArt
 ##   burning at night (PIX-312);
 ## - the Kings' Vault (PIX-312: it was a pale grille tile): a door of black
 ##   iron two cells tall, studded and banded, in an arch cut in the rock
-##   under the old kings' carved crown, a stone king keeping it either
-##   side; open, its leaves swung in on the dark and the hoard's gold
-##   glinting in it;
+##   under the old kings' carved crown; open, its leaves swung in on the dark
+##   and the hoard's gold glinting in it;
 ## - the ice cave's stair down through Liane's floor: frost creeping out
 ##   over the boards and the carpet round it, and the cold's pale light
 ##   coming up it (shaders/stair_frost.gdshader). The Greyhold cellars'
@@ -22,8 +21,8 @@ class_name EntranceArt
 ## No signpost, no name box (PIX-269): the land and what was built in it.
 ## The cliff round each cave mouth runs on unbroken in the map itself
 ## (blackiron, saltmere), so the mouth sits in the rock's face.
-## Pure: MapView draws the pieces (GateArt's: a cell, a sheet, a tile, a
-## pixel offset, a tone, flat on the ground or standing on its cell's foot),
+## Pure: MapView draws the pieces (GateArt's: a cell, a sheet, a name, a
+## pixel offset, flat on the ground or standing on its cell's foot),
 ## and a piece standing on open ground blocks that cell, as the art stands.
 
 ## A way in by where it leads (its portal's map): the look it's drawn in.

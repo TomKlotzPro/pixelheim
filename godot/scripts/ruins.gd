@@ -128,5 +128,6 @@ static func _spans(walls: Dictionary, floors: Dictionary, cell: Vector2i) -> boo
 	return range(1, SPAN + 1).all(func(x: int) -> bool: return floors.has(cell + Vector2i(x, 0)))
 
 
+## How many rows of wall `piece` hides from its foot up.
 static func rows_of(piece: String) -> int:
 	return maxi(1, roundi(WorldArt.foot(FAMILY, piece).y / MapView.TILE - 0.3))

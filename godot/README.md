@@ -560,6 +560,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/boss_rooms/boss_rooms.gd` — Each story boss's room says whose it is: one centrepiece from Shade's packs (BossRoomArt, what he has no piece for) and a light of its own.
 - `scripts/features/boss_rooms/feature.gd` — The story bosses' own rooms (BossRooms): their layer, and the lantern Rimefang sleeps round, gone from its nest once the hero has it.
 - `scripts/features/boss_rooms/second_half.gd` — What a story boss's roar does to its room (GlassHall, Flood)
+- `scripts/features/bridge_ropes/bridge_ropes.gd` — A slack rope to hold down each side of a bridge, from a post at one end to a post at the other (WorldArt's `places`), wherever water lies beside its planks.
+- `scripts/features/bridge_ropes/feature.gd` — The ropes of the bridges in the game: their map layer (BridgeRopes).
 - `scripts/features/camp_stashes/camp_stashes.gd` — A stash by a camp's tent once its pack is cleared (PIX-453).
 - `scripts/features/camp_stashes/feature.gd` — The camps' stashes in the harness (PIX-453)
 - `scripts/features/companion/companion_rail.gd` — The rail Bram leaves by the road at Blackiron as he goes home.
@@ -660,7 +662,6 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/hero_doll.gd` — The hero big, in the gear they wear: drawn layers (assets/ui/book/doll/, by tools/doll_art.py) laid from back to front on the book's grid
 - `scripts/home_screen.gd` — The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook and the pack's Craft in the web game)
 - `scripts/house_art.gd` — The houses of the world, each one picture of our own standing on its foot: which picture stands at which door, and how it stands there.
-- `scripts/hub_art.gd` — What the hubs grow as their post roads fill (PIX-324, Hubs)
 - `scripts/hud_art.gd` — What stands over the world as it is played, drawn by the hand that drew the courier's book (assets/ui/hud/, by tools/hud_art.py)
 - `scripts/hud_dock.gd` — The hero's own HUD, the courier's small things (HudArt) in the screen's bottom corners, so the world is what is seen first.
 - `scripts/hurt_edge.gd` — The faint red at the screen's edges when the hero is hurt (PIX-447)
@@ -691,7 +692,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/map_layers/patches_layer.gd` — What lies on the ground to be picked, and the post boxes as they stand (PIX-143, PIX-250, PIX-286, PIX-320)
 - `scripts/map_layers/props_layer.gd` — What stands outdoors where the map says so, the street lamps among it (PunyProps, LampArt, PIX-163, PIX-311)
 - `scripts/map_layers/rooms_layer.gd` — Inside, Shade's rooms from the Medieval Age pack (PunyInterior, PIX-133, PIX-163)
-- `scripts/map_layers/ruins_layer.gd` — The old stone ruins in the open (Ruins, RuinArt, PIX-381) and the walls still standing there (StoneWalls, PIX-386)
+- `scripts/map_layers/ruins_layer.gd` — The old stone ruins in the open (Ruins, PIX-381)
 - `scripts/map_layers/settlements_layer.gd` — Each settlement's set dressing, what the Post's routes put up, chimney smoke and the village seen far off (Hamlet, Routes, PIX-248, PIX-313, PIX-322)
 - `scripts/map_layers/shadows_layer.gd` — The scenery's shadows on the ground (PIX-449)
 - `scripts/map_screen.gd` — The map screen (M/Tab): a chart of the land drawn by hand on parchment (MapGround), inked in where the hero has been and bare where they haven't, the hero, the waypoints and the lairs the bounty board has posted (PIX-156) marked
@@ -716,8 +717,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/puny_props.gd` — What stands on the outdoor ground where a map says so (PIX-137)
 - `scripts/puny_sheet.gd` — One of Shade's 16px tilesets with its Tiled tileset (.tsx)
 - `scripts/puny_terrain.gd` — Shade's Puny World overworld (assets/puny/world, CC0, PIX-130) drawn over the web game's maps.
-- `scripts/puny_town.gd` — The houses of a map, read off its cells (`houses`: a cluster of roof, its doors and its signs on the bottom row; HouseArt stands a picture on each), and Shade's Puny World Medieval Age as a tile set (PIX-133), which the rampart, the streets' paving, the open ground and the flowers are cut from.
-- `scripts/rampart.gd` — Pixelheim's rampart and its gate (PIX-248, Tom: "double rempart ça fait bizarre à l'intérieur du village et l'entrée est pas claire ni la sortie").
+- `scripts/puny_town.gd` — The houses of a map, read off its cells (`houses`: a cluster of roof, its doors and its signs on the bottom row; HouseArt stands a picture on each), and Shade's Puny World Medieval Age as a tile set (PIX-133), which the rooms and the dungeons are cut from.
+- `scripts/rampart.gd` — The walls people stand behind, and their gates: Pixelheim's rampart, its ring seen from the Reach (Skyline) and Greyhold's fort, in its darker stone.
 - `scripts/rankup_screen.gd` — The rise in rank (RankUpOverlay.tsx, useRankUp; PIX-244 made it a moment: Tom asked for « une meilleure animation quand on passe d'une classe au-dessus »), a page of the courier's book that lights up
 - `scripts/reach_plane.gd` — The Reach as one plane (One Reach, PIX-269, step 3).
 - `scripts/rebuild_rise.gd` — A building rising on the town's tour (PIX-264).
@@ -728,8 +729,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/road_shape.gd` — The shape of a country road's ends and turns (PIX-404), as a mask the ground's shader reads (shaders/road_shape.gdshaderinc).
 - `scripts/room_art.gd` — A keeper's room its own (PIX-315): Liane keeps the stars in her observatory, and nothing in Shade's packs is a telescope, a star chart or a globe of the sky.
 - `scripts/route_art.gd` — What the Post's routes put up beside the road (PIX-322)
-- `scripts/ruin_art.gd` — The ruins' pieces (Ruins, PIX-381), drawn once a session into one atlas
-- `scripts/ruins.gd` — The old stone ruins standing in the open (PIX-381, Tom: « can you revamp this, there are many across the full map, it's super ugly »)
+- `scripts/ruins.gd` — The old stone ruins standing in the open (PIX-381)
 - `scripts/sand_shape.gd` — Where Saltmere's sand meets its grass and its road (PIX-551), as a mask the ground's shader reads (shaders/sand_shape.gdshaderinc).
 - `scripts/saves_screen.gd` — The saves screen (Esc, and Saves on the title): the first page of each courier's book (FirstPage).
 - `scripts/scatter.gd` — What grows and lies scattered on open ground (PIX-130), in our own hand's pictures (WorldArt's "nature"), and which of it stands in the way (PIX-137).
@@ -807,7 +807,6 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/state/weapon_craft.gd` — What a hero's own way with their weapon asks of the player (PIX-693)
 - `scripts/state/world_state.gd` — Where the hero stands and what they have explored (web WorldState plus the top-level worldSteps).
 - `scripts/stats_screen.gd` — The hero's own page of the courier's book
-- `scripts/stone_walls.gd` — The walls standing in the open that are neither a ruin nor Pixelheim's rampart (PIX-386, Tom on PIX-381's ruins: the other walls built from the same pale pieces)
 - `scripts/storm.gd` — A thunderstorm over the hero, frame by frame (PIX-491)
 - `scripts/story_picture.gd` — One of the opening's great paintings, alive (Cutscene's "picture" stage).
 - `scripts/streets.gd` — Paving in the Medieval Age's stone (PIX-307).
