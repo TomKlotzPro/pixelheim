@@ -14,7 +14,7 @@ extends MapLayer
 ## not a darker one; the group darkens the ground under them once
 ## (shaders/scenery_shade.gdshader). Three nodes a map, nothing a frame but
 ## the sun's uniform. It lies on the ground under every actor, so it never
-## darkens a hero under a tree turned see-through (PIX-429), over what lies
+## darkens a hero seen under a tree (PIX-429), over what lies
 ## flat there and under the cliffs, the forest's crowns and the houses.
 ## Shade's Puny World trees and rocks have a shadow in their art (a dark
 ## oval under each) and cast none of ours; his Medieval Age art and the

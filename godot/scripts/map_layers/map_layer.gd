@@ -45,19 +45,19 @@ static func stand_on(view: MapView, sprite: Node2D, cell: Vector2i, at: Vector2)
 
 static var _see_through: ShaderMaterial
 
-## `sprite` (on its root, the root on its foot) turned see-through round the
-## hero while it stands over them (PIX-429, shaders/see_through.gdshader):
-## drawn where it was, its origin moved down onto the foot the root is
-## sorted on, which the shader compares with the hero's. Trees see through
-## in their own material (region_tint).
+## `sprite` (on its root, the root on its foot) showing whoever stands behind
+## it (PIX-429, SeenThrough, shaders/see_through.gdshader): drawn where it
+## was, its origin moved down onto the foot the root is sorted on, which the
+## shader compares with theirs. Trees do it in their own material
+## (shaders/tree.gdshader).
 static func see_through(sprite: Sprite2D) -> void:
 	sprite.offset.y += sprite.position.y
 	sprite.position.y = 0.0
 	sprite.material = see_through_material()
 
 
-## The one material of all that is see-through: for a sprite whose origin is
-## its foot already (WorldArt.sprite).
+## The one material of all that shows who is behind it: for a sprite whose
+## origin is its foot already (WorldArt.sprite).
 static func see_through_material() -> ShaderMaterial:
 	if _see_through == null:
 		_see_through = ShaderMaterial.new()
@@ -66,10 +66,9 @@ static func see_through_material() -> ShaderMaterial:
 
 
 ## One of our own things' cloth in the wind, by its `sway` boxes: hung from the
-## top of each (a third box and more go with the second), and seen through
-## round a hero behind it - but for a garland's: a string and a few flags hide
-## nobody, and cut round the hero they hung from nothing. `lit`: what shines
-## of it at night.
+## top of each (a third box and more go with the second), a hero behind it
+## seen through it - but for a garland's: a string and a few flags hide
+## nobody. `lit`: what shines of it at night.
 static func sway_thing(item: CanvasItem, art: String, lit := false) -> void:
 	var said := WorldArt.about("things", art)
 	var boxes: Array = said["sway"]

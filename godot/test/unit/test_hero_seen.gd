@@ -2,10 +2,9 @@ extends GutTest
 ## A player always sees their hero (PIX-429, PIX-430: the first agent
 ## playtest lost the hero under the village well's roof and in the west
 ## garden's grove). Whatever stands over a cell the hero can stand on - a
-## tree's canopy, the well's roof, the mire's reeds - turns see-through round
-## them (shaders/see_through.gdshaderinc), so on every outdoor map
-## no walkable cell leaves the hero hidden by
-## something that doesn't. The arch over a gate's passage is meant to be
+## tree's canopy, the well's roof, the mire's reeds - shows them through it
+## (SeenThrough, shaders/see_through.gdshaderinc), so on every outdoor map no
+## walkable cell leaves the hero hidden by something that doesn't. The arch over a gate's passage is meant to be
 ## walked under (PIX-425): it covers the hero's middle, never their head.
 
 const MAPS := ["town@0", "town@4", "overworld", "deepwood", "saltmere", "greyhold", "frostgate", "blackiron", "mirefen", "mountain_road", "morvax_forge"]
@@ -46,7 +45,7 @@ func _opaque(item: CanvasItem, local: Vector2) -> bool:
 	return texture.get_image().get_pixelv(Vector2i(at)).a > 0.5
 
 
-## Whether `item` turns see-through round the hero: a prop's own material,
+## Whether `item` shows the hero through it: a prop's own material,
 ## a tent's (swaying cloth told to `see`), or what grows (tree.gdshader).
 func _sees_through(item: CanvasItem) -> bool:
 	var material := item.material as ShaderMaterial
@@ -153,49 +152,59 @@ func test_no_walkable_cell_hides_the_hero() -> void:
 		root.free()
 
 
-## One of see_through.gdshaderinc's numbers, read from its source.
-func _shader_numbers(named: String) -> Array[float]:
-	var found := RegEx.create_from_string("const \\w+ %s = (?:vec2\\()?([0-9.]+)(?:, ([0-9.]+)\\))?;" % named).search(FileAccess.get_file_as_string("res://shaders/see_through.gdshaderinc"))
-	assert_not_null(found, named)
-	var out: Array[float] = []
-	for index in range(1, found.get_group_count() + 1):
-		if found.get_string(index) != "":
-			out.append(float(found.get_string(index)))
-	return out
+## The hero alone at the middle of a bare land, its foes and companion the test's own.
+class StubWorld extends "res://test/bare_world.gd":
+	func _init() -> void:
+		foes = Foes.new()
+		foes.set_process(false)
+		add_child(foes)
+		player = preload("res://test/bare_hero.gd").new()
+		add_child(player)
+		player.sprite = AnimatedSprite2D.new()
+		player.add_child(player.sprite)
 
 
-## PIX-605: a fight under the Deepwood's crowns was two faint shapes in a
-## small hole. Each crown kept a tenth of itself in the oval's middle and
-## more toward its edge, and six and more stand over one figure there. Now
-## every pixel of a figure stands where the oval leaves nothing of a piece,
-## so it shows whole through any number of them (see_through_round's sums,
-## from the shader's own numbers; the foes' ovals are the hero's).
-func test_a_figure_shows_whole_through_any_number_of_crowns() -> void:
-	var reach := _shader_numbers("SEE_THROUGH_REACH")
-	var rise := _shader_numbers("SEE_THROUGH_RISE")[0]
-	var whole := _shader_numbers("SEE_THROUGH_WHOLE")[0]
-	assert_eq(_shader_numbers("SEE_THROUGH_LEFT")[0], 0.0, "nothing of a piece left in the oval's middle")
-	var furthest := 0.0
-	for pixel: Vector2 in _figure():
-		furthest = maxf(furthest, ((pixel.floor() + Vector2(0.5, 0.5 + rise)) / Vector2(reach[0], reach[1])).length())
-	assert_lt(furthest, whole, "the whole figure in the oval's clear middle")
-	# Still an oval about a figure, not a clearing: under a cell and a
-	# quarter either side.
-	assert_lte(reach[0], MapView.TILE * 1.25, "no wider than a figure and a hand")
+func _foe(id: String, at: Vector2) -> Enemy:
+	var foe := Enemy.new()
+	foe.fighter = Bestiary.spawn(id)
+	add_child_autofree(foe)
+	foe.set_physics_process(false)
+	foe.global_position = at
+	return foe
 
 
 ## PIX-601: two trolls at the hero's side in the Deepwood, and only the
-## nearest one's crowns opened: the other was a red bar over the trees, and
-## a golem's level over them with no body. The trees open round four foes,
-## those hunting the hero first, then the nearest showing their level.
-func test_the_trees_open_round_every_foe_in_the_fight() -> void:
-	var hero := Vector2(100, 100)
-	var biting := Vector2(116, 100)
-	var chasing := Vector2(84, 116)
-	var golem := Vector2(132, 212)
-	var far := Vector2(400, 100)
-	assert_eq(Foes.seen_feet([[golem, false], [chasing, true], [biting, true]], hero), [biting, chasing, golem, Foes.NOBODY] as Array[Vector2], "both trolls, then the golem")
-	var many := [[far, false], [golem, false], [chasing, true], [biting, true], [hero + Vector2(0, 40), true]]
-	assert_eq(Foes.seen_feet(many, hero).size(), Foes.SEEN)
-	assert_false(far in Foes.seen_feet(many, hero), "the furthest one idle left out")
-	assert_eq(Foes.seen_feet([], hero), [Foes.NOBODY, Foes.NOBODY, Foes.NOBODY, Foes.NOBODY] as Array[Vector2])
+## nearest one showed through the crowns. Whoever is in the fight does, those
+## in front last; a great foe is never lost and shows the hero through its own
+## body; and nobody while the hero is out of sight (a story over the world).
+func test_the_picture_holds_the_hero_and_every_foe_in_the_fight() -> void:
+	var world := StubWorld.new()
+	add_child_autofree(world)
+	world.player.global_position = Vector2(100, 100)
+	var near := _foe("skeleton", Vector2(116, 90))
+	var far := _foe("skeleton", Vector2(84, 116))
+	var great := _foe("troll", Vector2(90, 140))
+	(great.sprite.material as ShaderMaterial).set_shader_parameter("stands", 20.0)
+	world.foes.in_sight = [far, great, near] as Array[Enemy]
+	var picture := SeenThrough.new(world)
+	picture.set_process(false)
+	world.add_child(picture)
+	assert_eq(picture.figures().map(func(one: Array) -> Node: return one[0]), [near, world.player, far], "the hero and both, from behind to in front")
+	assert_eq(picture.figures().map(func(one: Array) -> float: return one[2]), [SeenThrough.FOE, SeenThrough.HERO, SeenThrough.FOE], "whose each is")
+	world.player.visible = false
+	assert_eq(picture.figures(), [] as Array[Array], "nobody while the hero is out of sight")
+
+
+## The shader tells who is behind a piece by the feet the picture says: read
+## back as the shader reads them, they are right to a hair for a figure
+## anywhere on it, and over its edges.
+func test_the_shader_reads_the_feet_the_picture_says() -> void:
+	var code := FileAccess.get_file_as_string("res://shaders/see_through.gdshaderinc")
+	assert_string_contains(code, "const float SEEN_FEET = %.1f;" % SeenThrough.FEET)
+	assert_string_contains(code, "const float SEEN_FINE = %.1f;" % SeenThrough.FINE)
+	for whose: float in [SeenThrough.HERO, SeenThrough.FOE, SeenThrough.FRIEND]:
+		for foot: float in [-60.0, 0.0, 17.37, 203.5, 480.0]:
+			var said := SeenThrough.said(1000.0 + foot, 1000.0, whose)
+			var read := 1000.0 - SeenThrough.FEET + (roundf(said.g * 255.0) * 256.0 + roundf(said.r * 255.0)) / SeenThrough.FINE
+			assert_almost_eq(read, 1000.0 + foot, 1.0 / SeenThrough.FINE, "%s" % foot)
+			assert_eq(said.a, whose)

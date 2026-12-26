@@ -654,7 +654,6 @@ func _place(step: Dictionary) -> void:
 			"zoom": camera.zoom, "modes": {}, "limits": [camera.limit_left, camera.limit_top, camera.limit_right, camera.limit_bottom],
 			"hidden": [],
 		}
-		RenderingServer.global_shader_parameter_set("hero_at", Foes.NOBODY)
 		world.camera_rig.follows = false
 		camera.limit_left = -10000000
 		camera.limit_top = -10000000

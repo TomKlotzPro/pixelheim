@@ -193,8 +193,8 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 - `Relief.dress` gives every plain standing `Sprite2D` its rounded light and its rim, at the drawing's end and for what comes later. It skips an `AnimatedSprite2D` and whatever has a material.
 - What holds a light wears `Relief.lamp_post()`, so its own flame draws no line on it.
-- The rim is one pixel of the light's colour on the edge facing it: a lamp's, the sun's, the moon's or the lightning's. A side flush with the picture's border gets none: leave the empty pixel.
-- To rim in a new shader: `#define RELIEF_RIM` before including `relief.gdshaderinc`, set `rim_open` from `RIM_OPEN`, then write `MOONLIT_SKY`, as `see_through.gdshader` does.
+- The rim is a crescent on the side that faces a light: the lamp's gold, the moon's silver, the sun thinning the outline to the thing's own tone at noon and gilding it when low. It turns with the outline (`rim_bend`, the air three texels round) and lights a texel or two inside it. A side flush with the picture's border gets none: leave the empty pixel.
+- To rim in a new shader: `#define RELIEF_RIM` before including `relief.gdshaderinc`, say `RIM_FIND(0)`, then `MOONLIT_SKY`, as `see_through.gdshader` does.
 - A shader that writes `NORMAL_MAP` turns normal mapping on for good: include `relief.gdshaderinc` and write `RELIEF_FLAT` when relief is off (`test_relief`).
 
 ## A shader
@@ -214,7 +214,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 ## What stands, hides and moves
 
 - What stands is sorted by its root's y, the foot of its row (`MapLayer.stand_on`). `z_index` is for what floats over everybody: a halo, embers, a mark over a head.
-- Whoever stands behind something tall shows through it: `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, which the shader compares with the hero's feet. `test_hero_seen` stands the hero on every cell.
+- Whoever stands behind something tall is seen in it, in its shade, pixel for pixel (`SeenThrough` lays the hero and the fight on a small picture; the piece's shader says `SEE_THROUGH`): `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, which is compared with their feet. `test_hero_seen` stands the hero on every cell.
 - `MapLayer.sway(sprite, look)` bends cloth and reeds; a thing's `sway` boxes in its json do it by themselves.
 - **Make a tween on the node it moves** (`node.create_tween()`), above all one with `set_loops`. A parent's goes on once its target is freed, and freezes the web's release build; a debug build stops it, so the desktop shows nothing.
 

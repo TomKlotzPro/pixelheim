@@ -29,25 +29,17 @@
 // normal map, and every shader writing NORMAL_MAP has it. Its shadows take
 // the art's colour (below), as on every floor (frozen, puddles, stair_frost).
 //
-// The rim (PIX-531, a shader that defines RELIEF_RIM before its include: the
-// characters, the domed props, the see-through ones): in the dark, each lamp,
-// torch, fire or lantern adds a dim tone of its own colour to the edge
-// texels of what stands, on its sides and top facing it, near it only. An
-// edge texel is an opaque one with a neighbour under half alpha (RIM_OPEN,
-// four taps on its piece, set in fragment() as `rim_open = RIM_OPEN(keep);`),
-// so the rim is one whole art pixel thick and never outside the silhouette;
-// it needs none of the relief's normals and shows with Light relief on or
-// off. No lamp's by day (the `light_rim` global, LightRig), nor at a light's
-// heart: by day the sun takes the moon's place below, in gold (`sun_rim`).
-// Close to a light (PIX-545) the texel just inside the edge lights too,
-// dimmer, so a figure by a fire looks lit by it: two art pixels there, one
-// far off. Under a clear night's moon (the `sun` global's w) the top edge
-// and the moon's side take a faint cool tone, written into COLOR in
-// fragment() (`RIM_SKY;` after rim_open is set) and kept out of every
-// light's share in light(), so a lamp never brightens it: the moon is the
-// base, a lamp's warm rim takes over near the lamp. And a storm's lightning
-// rims the top edge white-blue, the sides a quarter as much, for as long as its flash
-// (the `rim_flash` global, Storm: none for the soft flash of Reduce motion).
+// The rim (a shader that defines RELIEF_RIM before its include: the figures,
+// what grows, the domed props, the see-through ones): each lamp, torch, fire
+// or lantern in the dark, the moon at night, the sun by day and a storm's
+// lightning light the edge of what stands on the side that faces them, as a
+// brush would: a crescent, bright where the outline faces the light, deeper
+// and thinner as it turns away, gone past that, and just inside it the
+// thing's own colours under that light. The way the outline faces is read
+// from the air three texels round (RIM_FIND(keep), in fragment()): one pale
+// line of one width lay on every open side before, stair steps and notches
+// too, and a figure wore it all round like a sticker's edge. It needs none
+// of the relief's normals and shows with Light relief on or off.
 
 // 0 with Light relief off, Lights.RELIEF on (LightRig).
 global uniform float relief;
@@ -235,114 +227,135 @@ vec3 relief_domed(vec4 c, vec4 l, vec4 r, vec4 u, vec4 d, vec3 la, vec3 ra, vec3
 // relief_domed's local of that name then read the global, and the web's
 // shader failed to compile.
 global uniform float light_rim;
-// The sun's by day (LightRig.sun_rim): how much of it the edges on its side
-// take, 0 under cloud, a roof or the night.
+// The sun's by day (LightRig.sun_rim): 0 under cloud, a roof or the night.
 global uniform float sun_rim;
-// Which sides of this texel lie open (1 where the neighbour left, right, up
-// or down on the screen is under half alpha), from fragment() to light();
-// light() lights no foot (below), but a piece flipped upside down needs it.
-// 1 for the edge texel itself, 0.5 for the one just inside it (PIX-545).
-varying vec4 rim_open;
-// The moon (w) and the lightning's flash now (LightRig.flash_rim), and the
-// moon's tone as fragment() added it to COLOR, for light() to leave out.
+// The sun's shadows (xy: longer as it sinks), the moon (w), and the
+// lightning's flash now (LightRig.flash_rim).
 global uniform vec4 sun;
 global uniform float rim_flash;
+// From fragment() to light(): the way out of the figure at this texel, as
+// the screen shows it (x right, y down), and how deep in from its outline it
+// lies (z: 1 on it, 2 and 3 inside, 0: no rim here); and what the sky has
+// added to COLOR, for a lamp to leave out: it brightens the thing, never
+// the moon's light on it.
+varying vec3 rim_out;
+// And on the outline, the thing's own colour just inside it: what the light
+// falls on, or a dark outline under the sun went a muddy grey.
+varying vec3 rim_body;
 varying vec3 rim_sky;
-// How bright the rim is, a share of the light's own colour and energy, and
-// the most of the light's colour it adds on the screen: a dim tone of the
-// light, never its glass (a forge's fires, stronger than a lamp, edged its
-// furnaces in salmon).
-const float RIM_GLOW = 2.0;
-const float RIM_MOST = 0.45;
-// How squarely an open side must face the light before it lights (0: a side
-// lit as soon as the light is anywhere on its half; a sprite sparkled).
-const float RIM_TURN = 0.25;
-// The rim is whole where the light's falloff (its texture's alpha, 1 at its
-// heart, 0 at its edge) is over RIM_NEAR and gone under RIM_FAR: near a
-// light only (by the relief's whole reach, a prop between a window and a
-// lamp across the square took a rim from each, a ruled outline).
-const float RIM_FAR = 0.2;
-const float RIM_NEAR = 0.5;
-// No rim where the light's falloff is over this: at its heart, light from
-// all round (a lamp's own glass, the hero's own lantern at their feet).
+// A notch keeps its dark: less than this share of the ring round it is air.
+const float RIM_AIR = 0.3;
+// The outline takes a light from where it turns to it to where it faces it
+// (the cosine between them), in three tones.
+const float RIM_TURN = 0.22;
+const float RIM_FACES = 0.92;
+// How far in from the outline its own colour is read.
+const float RIM_IN = 1.9;
+// How far in from the outline the light goes: a figure 2, a tree or a prop 3.
+#ifndef RIM_DEEP
+#define RIM_DEEP 3.0
+#endif
+// A lamp's line is whole where its falloff (its texture's alpha, 1 at its
+// heart, 0 at its edge) is over RIM_NEAR and gone under RIM_FAR; none at its
+// heart, light from all round (a lamp's own glass, the hero's own lantern).
+const float RIM_FAR = 0.08;
+const float RIM_NEAR = 0.3;
 const float RIM_HEART = 0.85;
-// The texel just inside the edge lights at RIM_INNER of the edge's, whole
-// where the light's falloff is over RIM_INNER_NEAR and none under
-// RIM_INNER_FAR: close to a lamp or a fire only.
-const float RIM_INNER = 0.6;
-const float RIM_INNER_FAR = 0.35;
-const float RIM_INNER_NEAR = 0.55;
-// Out in the night: how much deeper than the flame's own colour the line is;
-// the falloff it is whole over and gone under, further out than the light on the
-// rest of a figure; how much of the moon's silver a lit figure's other sides
-// keep.
-const float RIM_LINE = 1.3;
-const float RIM_LINE_FAR = 0.08;
-const float RIM_LINE_NEAR = 0.3;
+// Where the sky's lights fall from (the painted light's side), the moon's
+// two tones and the sun's, at noon and low, as the screen shows them, and
+// how much of each an edge takes.
+const vec2 RIM_SKY_WAY = vec2(-0.62, -0.78);
+const vec3 RIM_MOON = vec3(0.72, 0.83, 1.0);
+const vec3 RIM_MOON_DEEP = vec3(0.33, 0.43, 0.78);
+const vec3 RIM_NOON = vec3(1.0, 0.97, 0.84);
+const vec3 RIM_NOON_DEEP = vec3(0.6, 0.55, 0.52);
+const vec3 RIM_LOW = vec3(1.0, 0.78, 0.42);
+const vec3 RIM_LOW_DEEP = vec3(0.86, 0.4, 0.24);
+#ifndef RIM_MOON_SHARE
+#define RIM_MOON_SHARE 0.6
+#endif
+#ifndef RIM_SUN_SHARE
+#define RIM_SUN_SHARE 0.9
+#endif
+// How much of the line is the thing's own colour under the light, the rest
+// the light's; and how bright the light makes it. At noon all of it: the sun
+// thins an outline to the thing's own tone. Low, it gilds it.
+const vec2 RIM_OWN = vec2(0.4, 1.7);
+const vec2 RIM_OWN_NOON = vec2(1.0, 1.0);
+// How much of the moon's edge a lamp near by leaves it.
 const float RIM_SILVER = 0.7;
-// The moon's tone and how much of it the edge takes before the night's own
-// light dims it; it falls from the upper left.
-const vec3 RIM_MOON = vec3(0.7, 0.82, 1.0);
-#ifndef RIM_MOON_GLOW
-#define RIM_MOON_GLOW 0.35
-#endif
-// The lightning's share of its own colour on a top edge at the flash's height.
+// The lightning's share of its own colour on an edge that looks up, at the
+// flash's height.
 const float RIM_FLASH = 0.8;
-// And a side edge's share of that: it falls from above (at a half the
-// stalls' legs, the barrels and the benches were outlined all round).
-const float RIM_FLASH_SIDE = 0.25;
 
-// The open sides as the screen shows them: a flipped piece is mirrored on
-// the screen, never in its UV (its region's size is negative).
-vec4 rim_sides(vec4 a, vec4 a2, vec4 region) {
-	vec4 open = step(a, vec4(0.5));
-	open += 0.5 * (1.0 - open) * step(a2, vec4(0.5));
-	if (region.z < 0.0) {
-		open.xy = open.yx;
-	}
-	if (region.w < 0.0) {
-		open.zw = open.wz;
-	}
-	return open;
-}
+// Which of the texels `r` off are air: left, right, up, down; and at the
+// corners: up left, up right, down left, down right. TEXTURE is read inline,
+// in fragment(), its taps kept on its piece (`keep` as relief_texel's): a
+// frame's or a piece's cut is no edge.
+#define RIM_SIDES(r, keep) (1.0 - step(0.5, vec4(RELIEF_TAP(-(r), 0.0, keep).a, RELIEF_TAP(r, 0.0, keep).a, RELIEF_TAP(0.0, -(r), keep).a, RELIEF_TAP(0.0, r, keep).a)))
+#define RIM_CORNERS(r, keep) (1.0 - step(0.5, vec4(RELIEF_TAP(-(r), -(r), keep).a, RELIEF_TAP(r, -(r), keep).a, RELIEF_TAP(-(r), r, keep).a, RELIEF_TAP(r, r, keep).a)))
 
-// This texel's open sides (none for a texel under half alpha),
-// its taps kept on its piece (`keep` as relief_texel's: a frame's or a
-// piece's cut is no edge). So a side drawn flush with its piece's cut is
-// never rimmed: read past the region as air, a boarded ruin's long straight
-// side took a ruled line. TEXTURE is read inline, in fragment().
-#define RIM_OPEN(keep) (light_rim + sun_rim > 0.0 && RELIEF_TAP(0.0, 0.0, keep).a >= 0.5 ? rim_sides(vec4(RELIEF_TAP(-1.0, 0.0, keep).a, RELIEF_TAP(1.0, 0.0, keep).a, RELIEF_TAP(0.0, -1.0, keep).a, RELIEF_TAP(0.0, 1.0, keep).a), vec4(RELIEF_TAP(-2.0, 0.0, keep).a, RELIEF_TAP(2.0, 0.0, keep).a, RELIEF_TAP(0.0, -2.0, keep).a, 1.0), REGION_RECT) : vec4(0.0))
-
-// How dark a texel is shown: a dark edge (Shade's outline) takes a rim
-// whole, a light one less.
-float rim_dark(vec3 c) {
-	return 1.0 - clamp(dot(to_display(c), vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
-}
-
-// What the sky adds to the texel `c`, on its top and its left: whole on the
-// edge, a share on the texel inside it, so the light has a body on fine art.
-// The moon's silver; the sun's gold, orange while it is low (its shadows long).
-const float RIM_BODY = 0.35;
-const vec3 RIM_NOON = vec3(1.0, 0.8, 0.4);
-const vec3 RIM_LOW = vec3(1.0, 0.66, 0.34);
-#ifndef RIM_SUN_MOST
-#define RIM_SUN_MOST 0.4
-#endif
-vec3 rim_moon(vec4 open, vec3 c) {
-	float side = max(open.x, open.z);
-	float edge = side > 0.75 ? 1.0 : (side > 0.25 ? RIM_BODY : 0.0);
-	float lit = edge * light_rim * clamp(sun.w, 0.0, 1.0);
-	float day = edge * sun_rim * RIM_SUN_MOST;
-	if (lit + day <= 0.0) {
+// The way out and how deep, from the air one, two and three texels off (the
+// corners of the first two are the same texels). A flipped piece is mirrored
+// on the screen, never in its UV: its region's size is negative.
+vec3 rim_bend(vec4 near, vec4 corners, vec4 next, vec4 far, vec4 far_corners, vec4 region) {
+	vec4 s = near + next + far;
+	vec4 d = 2.0 * corners + far_corners;
+	vec2 way = vec2(s.y - s.x, s.w - s.z) + vec2(d.y + d.w - d.x - d.z, d.z + d.w - d.x - d.y) * 0.707;
+	float bends = length(way);
+	if (dot(s + d, vec4(1.0)) < RIM_AIR * 24.0 || bends < 0.5) {
 		return vec3(0.0);
 	}
-	vec3 shown = to_display(c);
-	shown = mix(shown, max(shown, mix(RIM_NOON, RIM_LOW, smoothstep(0.9, 2.2, length(sun.xy)))), day);
-	return to_canvas(shown + RIM_MOON * RIM_MOON_GLOW * lit * rim_dark(c)) - c;
+	float deep = dot(near, vec4(1.0)) > 0.0 ? 1.0 : (dot(corners + next, vec4(1.0)) > 0.0 ? 2.0 : 3.0);
+	return vec3(way / bends * sign(region.zw), deep);
 }
 
-// In fragment(), once rim_open is set and COLOR is final.
-#define RIM_SKY rim_sky = rim_moon(rim_open, COLOR.rgb); COLOR.rgb += rim_sky
+// In fragment(): `rim_out` for this texel; inside, four sides and corners
+// three off say so and no more is read.
+#define RIM_FIND(keep) rim_out = vec3(0.0); rim_body = vec3(0.0); if (light_rim + sun_rim > 0.0 && RELIEF_TAP(0.0, 0.0, keep).a >= 0.5) { vec4 rim_far = RIM_SIDES(3.0, keep); vec4 rim_corners = RIM_CORNERS(2.0, keep); if (dot(rim_far + rim_corners, vec4(1.0)) > 0.0) { rim_out = rim_bend(RIM_SIDES(1.0, keep), RIM_CORNERS(1.0, keep), RIM_SIDES(2.0, keep), rim_far, rim_corners, REGION_RECT); vec2 rim_in = -round(RIM_IN * rim_out.xy * sign(REGION_RECT.zw)); rim_body = to_display(RELIEF_TAP(rim_in.x, rim_in.y, keep).rgb); } }
+
+// How much of a light lying `way` this texel's edge takes: none, a third,
+// two thirds or all, a brush's tones and no smear.
+float rim_takes(vec2 way) {
+	float faces = rim_out.z > 0.0 ? smoothstep(RIM_TURN, RIM_FACES, dot(rim_out.xy, way)) : 0.0;
+	return faces > 0.78 ? 1.0 : (faces > 0.48 ? 0.66 : (faces > 0.2 ? 0.33 : 0.0));
+}
+
+// The texel shown as `c`, `own` its colour by day, with a rim on it: on the
+// outline the light itself, `bright` where it is faced and `deep` where it
+// turns away; inside, the thing's own colour under that light, less and less.
+vec3 rim_paint(vec3 c, vec3 own, vec3 bright, vec3 deep, float takes, float share, vec2 body) {
+	if (rim_out.z < 1.5) {
+		vec3 line = mix(deep, bright, takes);
+		line = mix(line, min(rim_body * line * body.y, vec3(1.0)), body.x);
+		return mix(c, line, (0.45 + 0.5 * takes) * share);
+	}
+	float within = rim_out.z < 2.5 ? (takes > 0.5 ? 0.75 * takes : 0.0) : (takes > 0.9 && RIM_DEEP > 2.5 ? 0.4 : 0.0);
+	return mix(c, min(own * bright * 1.6 + bright * 0.2, vec3(1.0)), within * share);
+}
+
+// What the sky adds to the texel `c`: the sun by day, the moon by night, as
+// the night's own tone will show it (`world_tone`, over all the canvas).
+vec3 rim_by_sky(vec3 c) {
+	float moon = RIM_MOON_SHARE * light_rim * clamp(sun.w, 0.0, 1.0);
+	float day = RIM_SUN_SHARE * sun_rim;
+	float takes = moon + day > 0.0 ? rim_takes(RIM_SKY_WAY) : 0.0;
+	if (takes <= 0.0) {
+		return vec3(0.0);
+	}
+	vec3 tone = max(to_canvas(world_tone.rgb), vec3(0.05));
+	vec3 own = to_display(c);
+	vec3 shown = to_display(c * tone);
+	float low = smoothstep(0.9, 1.4, length(sun.xy));
+	if (rim_out.z < 1.5 || low > 0.0) {
+		shown = rim_paint(shown, own, mix(RIM_NOON, RIM_LOW, low), mix(RIM_NOON_DEEP, RIM_LOW_DEEP, low), takes, day * (rim_out.z < 1.5 ? 1.0 : low), mix(RIM_OWN_NOON, RIM_OWN, low));
+	}
+	shown = rim_paint(shown, own, RIM_MOON, RIM_MOON_DEEP, takes, moon, RIM_OWN);
+	return to_canvas(shown) / tone - c;
+}
+
+// In fragment(), once RIM_FIND is done and COLOR is final.
+#define RIM_SKY rim_sky = rim_by_sky(COLOR.rgb); COLOR.rgb += rim_sky
 // As RIM_SKY, of a thing the night turns blue, so a lamp brings its own
 // colours back.
 #define MOONLIT_SKY vec3 by_day = COLOR.rgb; COLOR.rgb = moonlit_thing(by_day); RIM_SKY; rim_sky = COLOR.rgb - by_day
@@ -430,49 +443,34 @@ void light() {
 		}
 	}
 #ifdef RELIEF_RIM
-	vec4 edge = step(vec4(0.75), rim_open);
-	// The rim (PIX-531): an open side facing this light takes its colour,
-	// by how squarely it faces it and the light's own falloff (LIGHT.a
-	// again, as Godot blends it), none at the light's heart. Only the sides
-	// and the top: a light lower on the screen stands in front, between us
-	// and what it lights, and lights its face, no rim (rimmed, a lamp's own
-	// lanterns took a ruled line along their feet from its pool below them).
-	// A dark edge (the outline Shade draws round a figure) takes it whole, a
-	// light one less: added whole, a forge's furnaces turned near white
-	// where they faced each other's fire, and the glow bloomed it.
-	if (light_rim > 0.0 && !LIGHT_IS_DIRECTIONAL && any(greaterThan(rim_open, vec4(0.0)))) {
+	if (light_rim > 0.0 && !LIGHT_IS_DIRECTIONAL && rim_out.z > 0.0) {
+		// Its crescent. A light lower on the screen stands in front, between
+		// us and what it lights: it lights the face, and little of the edge
+		// (a lamp's own lanterns took a ruled line along their feet from
+		// their pool below them).
 		vec2 way = to_light.xy / max(length(to_light.xy), 0.0001);
-		float facing = max(max(-way.x * edge.x, way.x * edge.y), -way.y * edge.z);
-		vec4 inner = step(vec4(0.25), rim_open) - edge;
-		float within = max(max(-way.x * inner.x, way.x * inner.y), -way.y * inner.z);
-		float close = RIM_INNER * smoothstep(RIM_INNER_FAR, RIM_INNER_NEAR, LIGHT_COLOR.a) * smoothstep(RIM_TURN, 1.0, within);
-		float turned = smoothstep(RIM_TURN, 1.0, facing) + close;
-		float reach = smoothstep(RIM_FAR, RIM_NEAR, LIGHT_COLOR.a) * (1.0 - smoothstep(RIM_HEART - 0.1, RIM_HEART, LIGHT_COLOR.a));
-		if (world_tone.w > 0.0) {
-			// Out in the night the line is the flame's own colour, whatever
-			// lies under it, in place of the moon's; the sides turned away
-			// keep the moon's silver, so a figure by a lamp is drawn in two.
+		float behind = 1.0 - 0.85 * smoothstep(0.35, 0.95, way.y);
+		way = vec2(way.x, min(way.y, 0.15));
+		float takes = rim_takes(way / max(length(way), 0.0001));
+		float share = light_rim * behind * smoothstep(RIM_FAR, RIM_NEAR, LIGHT_COLOR.a) * (1.0 - smoothstep(RIM_HEART - 0.1, RIM_HEART, LIGHT_COLOR.a)) * min(LIGHT_ENERGY * LAMP_STRENGTH, 1.0);
+		// The moon's side by a lamp keeps its silver: a figure there is drawn
+		// in two lights.
+		float silver = rim_out.z < 1.5 ? RIM_SILVER * clamp(sun.w, 0.0, 1.0) * rim_takes(RIM_SKY_WAY) : 0.0;
+		LIGHT.rgb *= 1.0 - silver;
+		if (takes > 0.0 && share > 0.0) {
+			// Its own colour, whatever lies under it: what it takes the texel
+			// to, over what the night and its pool have made of it.
 			vec3 glass = to_display(LIGHT_COLOR.rgb);
-			vec3 line = to_canvas(pow(glass / max(max(glass.r, glass.g), max(glass.b, 0.01)), vec3(RIM_LINE)));
-			vec3 night = COLOR.rgb * to_canvas(world_tone.rgb);
-			float lit = min(turned, 1.0) * smoothstep(RIM_LINE_FAR, RIM_LINE_NEAR, LIGHT_COLOR.a) * (1.0 - smoothstep(RIM_HEART - 0.1, RIM_HEART, LIGHT_COLOR.a)) * min(LIGHT_ENERGY * LAMP_STRENGTH, 1.0) * light_rim;
-			float silver = max(edge.x, edge.z) * clamp(sun.w, 0.0, 1.0) * RIM_SILVER;
-			LIGHT = vec4(mix(LIGHT.rgb * LIGHT.a * (1.0 - silver), line - night, lit * world_tone.w), 1.0);
-		} else {
-			float dark_edge = rim_dark(art);
-			// What it adds on the screen, where Godot multiplies it by LIGHT.a:
-			// a tone of the light's shown colour, turned into the canvas's light
-			// (exact over the dark outline; added raw on the desktop's linear
-			// canvas, RIM_MOST showed about 0.7 of the light, not 0.45).
-			float shown = min(LIGHT_ENERGY * RIM_GLOW * light_rim * turned * reach * LIGHT_COLOR.a, RIM_MOST);
-			LIGHT.rgb += to_canvas(to_display(LIGHT_COLOR.rgb) * shown * dark_edge * COLOR.a) / max(LIGHT_COLOR.a, 0.001);
+			glass /= max(max(glass.r, glass.g), max(glass.b, 0.01));
+			vec3 under = COLOR.rgb * to_canvas(world_tone.rgb);
+			vec3 lit = under + LIGHT.rgb * LIGHT.a;
+			LIGHT = vec4(to_canvas(rim_paint(to_display(lit), to_display(art), pow(glass, vec3(1.6)), pow(glass, vec3(3.4)) * 0.9, takes, share, RIM_OWN)) - under, 1.0);
 		}
 	}
-	// The lightning (PIX-545): its sky lights every top edge, the sides far
-	// less, as bright as the flash is now.
-	if (LIGHT_IS_DIRECTIONAL && rim_flash > 0.0) {
-		float top = max(edge.z, RIM_FLASH_SIDE * max(edge.x, edge.y));
-		LIGHT.rgb += to_canvas(to_display(LIGHT_COLOR.rgb) * RIM_FLASH * rim_flash * top * rim_dark(art) * COLOR.a);
+	// The lightning (PIX-545): its sky lights every edge that looks up, as
+	// bright as the flash is now.
+	if (LIGHT_IS_DIRECTIONAL && rim_flash > 0.0 && rim_out.z == 1.0) {
+		LIGHT.rgb += LIGHT_COLOR.rgb * RIM_FLASH * rim_flash * rim_takes(vec2(0.0, -1.0)) * COLOR.a;
 	}
 #endif
 	// A night shadow (PIX-528): Godot blends a shadowed pixel from this light

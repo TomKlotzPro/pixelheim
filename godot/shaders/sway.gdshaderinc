@@ -8,8 +8,8 @@
 // under its rope, a tent's door flap). Each piece on its own beat, leaning
 // downwind in a gust (wind.gdshaderinc), cloth fluttering down its length.
 // Still with Reduce motion (world_wind is then 0) and while the world's
-// clock is. A reed bed and a tent stay see-through round the hero (`see`,
-// PIX-429).
+// clock is. A hero behind a reed bed or a tent is seen through it
+// (`see`, PIX-429).
 // Cloth and reeds are plain in Light relief: lit flat, as every cloth.
 // sway.gdshader draws it lit as the world is, sway_lit.gdshader what glows in
 // it at night.
@@ -85,7 +85,11 @@ void fragment() {
 	vec4 texel = from.x < 0.0 || from.x > size.x - 1.0 ? vec4(0.0) : texelFetch(TEXTURE, ivec2(corner + from), 0);
 	COLOR = tint * texel;
 	if (see) {
-		COLOR.a *= see_through(canvas_pos, foot);
+#ifdef SWAY_SHINES
+		COLOR.a *= shows_someone(canvas_pos, foot) ? 0.0 : 1.0;
+#else
+		SEE_THROUGH;
+#endif
 	}
 	NORMAL_MAP = RELIEF_FLAT;
 }

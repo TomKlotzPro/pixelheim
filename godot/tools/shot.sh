@@ -9,12 +9,16 @@
 #   godot/tools/shot.sh --res 1280x720 --lang fr --map town night --shot /tmp/town.png
 #
 # A relative --shot is taken from where it's run, as godot's own would be.
+# WEB=1 before it draws with the browser's renderer.
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 pre=()
 if [[ "${1:-}" == "--res" ]]; then
 	pre=(--resolution "$2")
 	shift 2
+fi
+if [[ -n "${WEB:-}" ]]; then
+	pre+=(--rendering-method gl_compatibility)
 fi
 args=()
 while (($#)); do
