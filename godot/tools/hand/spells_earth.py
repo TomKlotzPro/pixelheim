@@ -124,17 +124,21 @@ def before(cel, piece, line):
 
 
 def plate(cel, pts, thick, tone=4):
-    """A piece of dry ground, its corners clockwise: its top in one light tone, a lighter line on the edges toward the
-    light, and under it its broken side in the dark."""
+    """A piece of dry ground, its corners clockwise: its top in the light, bent along a break so that the part turned
+    away is a tone lower, a lighter line on the edges toward the light, and under it its broken side in the dark."""
     piece = Cel(cel.w, cel.h)
+    mx, my = np.mean(pts, axis=0)
     edges = list(zip(pts, pts[1:] + pts[:1]))
     for p, q in edges:
         if q[0] < p[0]:
             facet(piece, [p, q, (q[0], q[1] + thick), (p[0], p[1] + thick)], 'soil', 2 if q[1] < p[1] else 1)
     facet(piece, pts, 'earth', tone)
     top = piece.c == C('earth', tone)
-    lit = top & ~np.roll(top, 1, 1) | top & ~np.roll(top, 1, 0)
-    piece.shade(lit, 1)
+    if top.sum() > 24:
+        for p, q in edges:
+            if (q[1] - p[1]) * .8 - (q[0] - p[0]) * .3 > .45 * math.dist(p, q):  # an edge on the right
+                facet(piece, [p, q, (mx - .8, my + .6)], 'earth', tone - 1)
+    piece.shade(top & (~np.roll(top, 1, 1) | ~np.roll(top, 1, 0)), 1)
     before(cel, piece, INK)
 
 
@@ -147,9 +151,9 @@ def tipped(pts, lift, way):
 
 
 HEAVED = [  # the slabs a stampede tips up, no two alike: corners, the side that rises, when the wave has it, how high
-    ([(13.4, 14), (16.4, 7.4), (21.8, 10.4), (19.6, 14.6)], -1.2, .3, 4),
+    ([(13.6, 14.4), (15.4, 8.4), (20.4, 8.2), (22, 11.4), (19.4, 15)], -1.2, .3, 4),
     ([(2, 17.4), (3.2, 11), (6.4, 16.4)], -1.6, .8, 3),
-    ([(3.8, 15.4), (8.2, 6.4), (14.4, 9.4), (11, 16.4)], -1.3, .05, 4.2),
+    ([(3.6, 15.6), (6.4, 8.8), (9.4, 6.4), (14.6, 9.4), (11, 16.6)], -1.3, .05, 4),
     ([(13.2, 18.6), (17.2, 15.6), (21.8, 17.6), (16, 20)], .4, .55, 2.4),
 ]
 
@@ -169,7 +173,7 @@ def stomp(t):
         p = (t + phase) % 1
         if .15 < p < .9:
             piece = Cel(24, 24)
-            chunk(piece, x + way * 6 * p, 8 - 22 * p * (1 - p), r, phase * 9 + p * 4, 'boulder', (1, 3, 5), int(phase * 4))
+            chunk(piece, x + way * 6 * p, 6.5 - 18 * p * (1 - p), r, phase * 9 + p * 4, 'boulder', (1, 3, 5), int(phase * 4))
             before(cel, piece, INK)
     cel.outline()
     return over(dust, crack, cel)
@@ -279,7 +283,7 @@ def rock_spike(t):
     tooth(cel, 16, foot + 1, up, 1, 0)
     if t > .5:
         p = (t - .5) / .5
-        cel = shatter(cel, ROCK_BREAKS, lambda k: ((ROCK_BREAKS[k][0] - 16) * (.25 + .7 * p) + (k % 3 - 1) * 2 * p, min(foot - 2 - ROCK_BREAKS[k][1], 40 * p * p - 2 * (1 - p) * (k % 2))), 6 - 4.4 * p)
+        cel = shatter(cel, ROCK_BREAKS, lambda k: ((ROCK_BREAKS[k][0] - 16) * (.25 + .7 * p) + (k % 3 - 1) * 2 * p, min(foot - 1 - k % 3 - ROCK_BREAKS[k][1], 40 * p * p - 2 * (1 - p) * (k % 2))), 6 - 5 * p)
     for k, (way, high, r) in enumerate(((-13, 20, 3), (12, 25, 2.2), (8, 13, 2.6), (-8, 30, 1.8))):
         p = t * 1.5 + .16
         if p < 1:
@@ -294,13 +298,14 @@ SLABS = [  # corners of broken ground, clockwise
     [(-1, .2), (-.6, -.85), (.95, -.5), (.55, .8)], [(-.9, -.1), (.3, -1), (1, .6), (-.35, .75)], [(-1, .55), (.05, -.95), (1, .4)], [(-1, .05), (.25, -.6), (1, .1), (-.2, .5)],
 ]
 THROWN = [  # what the ground breaks into: the way it goes, how far, how high, how big, its shape, how it turns; far ones first
-    (-1.3, 7, 28, 3.6, 2, 5), (-2.3, 15, 21, 8.4, 0, -2.4), (-.5, 15, 18, 6.6, 1, 3), (-2.95, 19, 17, 3, 2, 6), (-.05, 19, 23, 2.8, 3, -6),
-    (2.7, 17, 10, 5.6, 1, 3), (.6, 17, 13, 4.4, 2, -4), (1.6, 6, 7, 3.4, 3, 5),
+    (-1.3, 7, 30, 3.6, 2, 5), (-2.45, 21, 19, 7.6, 0, -2.4), (-.5, 19, 17, 6.2, 1, 3), (-2.95, 20, 23, 3, 2, 6), (-.05, 20, 25, 2.8, 3, -6),
+    (2.7, 19, 8, 5, 1, 3), (.5, 19, 10, 4.2, 2, -4), (1.6, 9, 5, 3.2, 3, 5),
 ]
 HINGED = [  # as they stand in the first frame, still held at their outer end: corners, the side that rises, how high
-    ([(9, 32.4), (13, 26), (24.6, 28), (22, 33.6)], -.4, 9), ([(26, 32), (27, 28), (37, 28.6), (38.6, 32.6), (31, 35)], 3.5, 6),
-    ([(5.6, 37), (12, 34), (20.6, 36), (15, 41.6)], 0, 5), ([(28.6, 38), (36, 34.6), (43, 38.6), (33, 41.4)], 3.2, 3.6), ([(18, 43), (24.6, 37.6), (30, 42.6)], -1.6, 4),
+    ([(6.6, 33), (9, 28.4), (17, 29.6), (17.6, 33.6)], 0, 6), ([(30.4, 33), (30, 29), (38, 27.6), (42.4, 32.4)], math.pi, 7),
+    ([(3.6, 38), (10, 34.4), (18, 36.4), (13, 41.6)], -.2, 5), ([(29.6, 37.6), (37, 34.6), (44.4, 38.4), (35, 41.8)], 3.3, 4), ([(18, 43), (22.6, 38.4), (30, 40), (28, 44.4)], -1.6, 3.4),
 ]
+JETS = [(-2.5, 17, 3), (-2.02, 24, 3.4), (-1.5, 28, 3.2), (-1.02, 22, 3.2), (-.6, 18, 3)]  # the earth that is thrown up with them: which way, how high, how thick
 
 
 def rock_shards(t):
@@ -316,23 +321,26 @@ def rock_shards(t):
             facet(ground, [(cx - nx, cy - ny), (cx + x * .45 + nx * 1.1, cy + y * .45 + ny * 1.4), (cx + x, cy + y), (cx + x * .55 - nx * .3, cy + y * .55 - ny * .1), (cx + nx, cy + ny)], 'ink', 0)
     for a, r, late, low in ((-2.7, 3.4, 0, 0), (-.5, 4.6, 0, 0), (-1.8, 3, .1, 0), (.3, 3, .04, 1), (2.3, 4.4, .02, 1), (1.3, 2.4, .1, 1)):
         p = max(0, t - late)
-        puff(front if low else dust, cx + math.cos(a) * (8 + 13 * p ** .55), cy + math.sin(a) * (2 + 5 * p ** .55) - 6 * p, r * (.8 + .7 * p ** .5), 'cinders', (3, 5, 6), max(0, p - .3) * 1.4, a + 2.2)
+        puff(front if low else dust, cx + math.cos(a) * (8 + 13 * p ** .55), cy + math.sin(a) * (2 + 5 * p ** .55) - 6 * p, r * (.8 + .7 * p ** .5), 'cinders', (3, 5, 6), max(0, p - .22) * 1.6, a + 2.2)
+    if t < .3:
+        for a, long, wide in JETS:
+            long *= key(t, (0, .62), (.11, 1), (.22, 1.12))
+            off = max(0, t - .1) * 5.4  # it leaves the ground from below
+            foot, tip = (cx + math.cos(a) * long * off, cy + math.sin(a) * long * off), (cx + math.cos(a) * long, cy + math.sin(a) * long)
+            mid = (foot[0] * .5 + tip[0] * .5, foot[1] * .5 + tip[1] * .5 - 1)
+            nx, ny = -math.sin(a) * wide * (1 - off * .6), math.cos(a) * wide * (1 - off * .6)
+            piece = Cel(48, 48)
+            for k, tone in ((1, 2), (-1, 4)) if math.cos(a) > 0 else ((-1, 4), (1, 2)):
+                facet(piece, [(foot[0] - nx * k * .1, foot[1]), (foot[0] + nx * k * .7, foot[1] + ny * k * .3), (mid[0] + nx * k, mid[1] + ny * k), tip], 'soil', tone if k > 0 else 3)
+            before(cel, piece, C('soil', 0))
     if t < .05:
         for pts, way, high in HINGED:
             plate(cel, tipped(pts, high, way), 3)
         cel.outline()
         return over(ground, cel)
-    if t < .4:  # the earth that follows the slabs up, in a few great jets that leave the ground from below
-        for a, far, high, size, _, _ in THROWN[:5]:
-            x, y = cx + math.cos(a) * far * go ** .55, cy + math.sin(a) * far * .5 * go - 4 * high * go * (1 - go)
-            off = max(0, t - .1) * 2.6
-            foot = (cx + (x - cx) * off, cy + 1 + (y - cy) * off)
-            wide = size * .62 * (1 - off)
-            for k, tone in ((-1, 4), (1, 2)):
-                facet(cel, [foot, (foot[0] + k * wide, foot[1] - 1), (foot[0] * .45 + x * .55 + k * wide * .8, foot[1] * .45 + y * .55), (x, y)], 'soil', tone)
     for k, (a, far, high, size, which, turns) in enumerate(THROWN):
         x, y = cx + math.cos(a) * far * go ** .55, cy + math.sin(a) * far * .5 * go - max(0, 4 * high * go * (1 - go))
-        size *= min(1, max(0, 1.75 - go))
+        size *= min(1, max(0, 2.1 - 1.45 * go))
         spin, flat = k * .7 + turns * (go - .2) * .5, math.cos(turns * (go - .2) + .45)
         c, d = math.cos(spin), math.sin(spin)
         squash = max(.3, abs(flat)) * .85
@@ -365,202 +373,260 @@ def star(cel, x, y, size, bright, dim):
         cel.dot(x, y, bright)
 
 
+def shaft(cel, x, y, tall):
+    """A thread of light that stands: bright in its middle, drawn out to nothing at both ends."""
+    for j in range(round(tall)):
+        u = abs(2 * (j + .5) / tall - 1)
+        cel.dot(x, round(y - tall / 2) + j, C('gold', 5 if u < .35 else 4 if u < .7 else 3))
+
+
 def divine_heal(t):
-    """A ring of gold light rises from the feet with its rays under it, and opens over the head."""
-    cel = Cel(32, 40)
-    y, r = key(t, (0, 35), (.09, 33), (.55, 6), (1, 5)), key(t, (0, 10), (.12, 14), (.4, 12), (.56, 7), (.68, 9), (1, 12))
-    low = key(t, (0, 38), (.2, 37), (.7, 8))
-    for k, (x, late) in enumerate(((3, .07), (5, 0), (7, .03), (9, .1), (23, .04), (25, .1), (27, 0), (29, .06))):
-        top, foot = y + 3 + 26 * late, low - 8 * (k % 3) * t + 22 * late
-        if foot - top > 2 and t < .72:
-            for j in range(int(top), min(39, int(foot))):
-                p = (j - top) / (foot - top)
-                cel.dot(x, j, C('gold', 4 if p < .3 else 3 if p < .6 else 2))
-                if k % 3 == 1 and p < .6:
-                    cel.dot(x + 1, j, C('gold', 2))
-    if t < .62:
-        ring(cel, y, r, r * .3, C('gold', 5), C('gold', 3), thick=2)
-        ring(cel, y + 2, r, r * .3, C('gold', 2), C('gold', 1))
-        ring(cel, y, r, r * .3, C('gold', 5), C('gold', 3), thick=2)
-    else:
-        p = (t - .62) / .38
-        ring(cel, y, r, r * .3, C('gold', 5 if p < .4 else 4 if p < .8 else 2), C('gold', 4 if p < .4 else 2))
-        for k in range(9):  # the rays of what opened over the head
-            a = math.pi * (.06 + .11 * k)
-            long = (4.5 if k % 2 == 0 else 2.5) * math.sin(math.pi * min(1, .3 + p))
-            x0, y0 = 16 - math.cos(a) * (r + 1.5), 5 - math.sin(a) * (r * .32 + 1.5) + 2
-            if long > 1:
-                cel.line(round(x0), round(y0), round(x0 - math.cos(a) * long), round(y0 - math.sin(a) * long), C('gold', 4 if p < .6 else 2))
-    for x, late in ((6, .1), (25.5, .2), (11, .32), (21, .42), (4, .45), (28, .5)):
+    """A hoop of gold light rises round the hero, threads of light standing up with it, and breaks into rays over the head."""
+    back, cel = Cel(32, 40), Cel(32, 40)
+    for x, late, tall in ((2, .1, 9), (6, 0, 15), (10, .14, 7), (22, .05, 9), (25, -.03, 16), (29, .13, 10)):
         p = (t - late) / .5
         if 0 < p < 1:
-            star(cel, x + math.sin(p * 5 + x), 34 - 24 * p, 2 if p < .7 else 1, C('gold', 5), C('gold', 3))
-    return cel
+            shaft(back, x, 32 - 30 * p ** .75, tall * math.sin(math.pi * min(1, .15 + p * .85)))
+    y, r = key(t, (0, 35), (.09, 33), (.55, 7)), key(t, (0, 10), (.12, 14), (.4, 12), (.55, 7))
+    if t < .57:
+        ring(cel, y + 1, r, r * .3, C('gold', 3), C('gold', 3), thick=1)
+        ring(cel, y, r, r * .3, C('gold', 4), C('gold', 3), thick=1)
+        ring(cel, y - 1, r, r * .3, C('gold', 5), C('gold', 4), thick=1)
+        if t < .15:
+            ring(back, 35, r + 1.4, r * .3 + 1.2, C('gold', 3), C('gold', 3))
+    else:
+        p = (t - .57) / .43
+        for k in range(11):
+            a = math.pi * (.02 + .096 * k)
+            near, long = 8.5 + 4.5 * p ** .7, (6 if k % 2 == 0 else 3.5) * max(0, 1 - p) ** .8
+            if long > .7:
+                x0, y0, x1, y1 = 16 - math.cos(a) * near, 12.5 - math.sin(a) * near, 16 - math.cos(a) * (near + long), 12.5 - math.sin(a) * (near + long)
+                cel.line(math.floor(x0), math.floor(y0), math.floor(x1), math.floor(y1), C('gold', 4 if p < .5 else 3))
+                cel.line(math.floor(x0), math.floor(y0), math.floor(x0 * .6 + x1 * .4), math.floor(y0 * .6 + y1 * .4), C('gold', 5 if p < .7 else 4))
+    for x, late in ((7.5, .3), (25, .42), (4.5, .55), (28, .5), (12, .62), (21, .7)):
+        p = (t - late) / .42
+        if 0 < p < 1:
+            star(back, x, 33 - 18 * p, 2 if .1 < p < .7 else 1, C('gold', 5), C('gold', 3))
+    return over(back, cel)
 
 
-LEAF = [['..l..', '.lld.', '.lvd.', '.lvd.', '..v..'], ['...ll', '.llvd', '.lvdd', '.vdd.', 'v....']]
-
-
-def leaf(cel, x, y, way):
-    """A leaf that points `way`, in eighths of a turn from straight up."""
-    rows = np.rot90(np.array([list(r) for r in LEAF[way % 2]]), -(way % 8 // 2))
+def leaf(cel, x, y, way, long, dim=0):
+    """A leaf about (x, y) that points `way` (a turn from straight up), one half in the light, in its own plum line."""
+    along, across = (math.sin(way), -math.cos(way)), (math.cos(way), math.sin(way))
     piece = Cel(cel.w, cel.h)
-    piece.map(round(x) - 2, round(y) - 2, [''.join(r) for r in rows], {'l': C('leaf', 5), 'd': C('leaf', 3), 'v': C('leaf', 6)})
-    before(cel, piece, C('leaf', 0))
+
+    def at(u, v):
+        return x + along[0] * (u - .5) * long + across[0] * v * long * .34, y + along[1] * (u - .5) * long + across[1] * v * long * .34
+    for side in (-1, 1):
+        lit = -(across[0] * .6 + across[1] * .8) * side > 0
+        facet(piece, [at(0, 0), at(.25, side * .85), at(.55, side), at(1, 0)], 'leaf', (5 if lit else 3) - dim)
+    if long > 5:
+        for u in np.arange(.1, .75, .1):
+            bit(piece, *at(u, 0), 1, C('leaf', 6 - dim))
+    piece.outline()
+    cel.put(piece, 0, 0)
 
 
 def vitality_heal(t):
-    """Life that climbs: a green thread winds up round the hero, and the leaves it carries open and drift off."""
-    air, cel = Cel(32, 40), Cel(32, 40)
-    head, tail = key(t, (0, .12), (.6, 1.02)), key(t, (.12, 0), (.85, 1.02))
+    """Life that rises: leaves run up round the hero one after the other, a thread of green light behind each, and scatter over the head."""
+    far_side, air, cel = Cel(32, 40), Cel(32, 40), Cel(32, 40)
+    lead = key(t, (0, .34), (1, 2.15))
 
-    def on(u, turn):
-        a = TURN * (1.35 * u + turn)
-        return 16 + (13 - 3.5 * u) * math.cos(a), 36 - 30 * u + 3 * math.sin(a), math.sin(a)
-    for turn in (.1, .6):
-        for u in np.arange(max(0, tail), min(1, head), .004):
-            x, y, near = on(u, turn)
-            lead = (u - tail) / max(.01, head - tail)
-            if near > -.1:
-                for j in range(2 if lead > .45 else 1):
-                    air.dot(math.floor(x), math.floor(y) - j, C('leaf', 6 if lead > .7 else 5 if lead > .3 else 4))
-            elif abs(x - 16) > 6.5:
-                air.dot(math.floor(x), math.floor(y), C('leaf', 4 if lead > .4 else 3))
-    for k, (u, turn, spin) in enumerate(((.1, .1, 1), (.26, .6, 7), (.42, .1, 1), (.55, .6, 6), (.7, .1, 0), (.84, .6, 7), (.97, .1, 1))):
-        born = .6 * (u - .12) / .9 + .03
-        p = (t - born) / .5
-        if 0 <= p < 1:
-            x, y, near = on(u, turn)
-            out = 1 if x > 16 else -1
-            x, y = x + out * 3.5 * p + 1.2 * math.sin(p * 7 + k), y - 9 * p ** .7 + 3 * p * p
-            if p < .8:
-                leaf(cel, min(29, max(2, x)), max(2.6, y), (spin + int(p * 3) * out) % 8)
-            else:
-                bit(air, x, y, 2, C('leaf', 5))
-    cel.outline()
-    for x, late in ((8, .15), (24, .3), (12, .45), (21, .55)):
-        p = (t - late) / .4
+    def on(u):
+        a = TURN * (1.45 * u + .42)
+        return 16 + (11.6 - 2.6 * u) * math.cos(a), 35 - 29 * u + 3.4 * math.sin(a), math.sin(a)
+    for k in range(6):
+        u = lead - .17 * k
+        if .02 < u < 1:
+            x, y, near = on(u)
+            for back in np.arange(0, min(u, .13), .004):  # the light it leaves
+                bx, by, bn = on(u - back)
+                if bn > -.1 or abs(bx - 16) > 7:
+                    (air if bn > 0 else far_side).dot(math.floor(bx), math.floor(by), C('leaf', 6 if back < .07 else 5) if bn > 0 else C('leaf', 4))
+            if near > -.1 or abs(x - 16) > 6:
+                (nx, ny, _), (px, py, _) = on(u + .03), on(u - .03)
+                leaf(cel if near > 0 else far_side, x, y, math.atan2(nx - px, py - ny), min(7.5, 3 + 30 * u), int(near < -.1))
+        elif 1 <= u < 1.32:  # over the head: each its own way, and out
+            p, a = (u - 1) / .32, TURN * (1.45 + .42) + k * 2.4
+            leaf(cel, 16 + math.cos(a) * (7 + 5 * p), 8 - 4 * p + math.sin(a) * 2.6 + 4 * p * p, a + 3 * p, 7.5 - 4.5 * p)
+    for x, late in ((8, .1), (24, .25), (4.5, .4), (27, .5), (12, .58), (21, .66)):
+        p = (t - late) / .33
         if 0 < p < 1:
-            star(air, x, 33 - 20 * p, 2 if .15 < p < .7 else 1, C('leaf', 6), C('jelly', 4))
-    return over(air, cel)
-
-
-def ward(u):
-    """The edge of the ward, from the foot (0) up one side to its point (1): how far out, how high."""
-    return 13.2 * math.sin(math.pi * u ** .8) ** .72 if 0 < u < 1 else 0, 38 - 36 * u
+            star(air, x, 34 - 20 * p, 2 if .12 < p < .72 else 1, C('leaf', 6), C('jelly', 4))
+    return over(far_side, air, cel)
 
 
 def light_barrier(t):
-    """Two arcs of light close round the hero like the glass of a lantern, meet over the head, hold, and come apart."""
-    cel = Cel(32, 40)
-    shut = key(t, (0, .3), (.22, 1))
-    gone = max(0, t - .68) / .32
-    steps = np.arange(0, shut, .006)
-    for side in (-1, 1):
-        for u in steps:
-            far, y = ward(u)
-            if gone and (math.sin(u * 23 + side) * .5 + .5) < gone * 1.1:
-                continue
-            x = 16 + side * (far + gone * 2)
-            lead = u > shut - .16 and shut < 1
-            glint = abs(u - (t - .22) * 2.4) < .07
-            tone = 5 if lead or glint or .2 < t < .3 else 4 if side < 0 else 3
-            cel.dot(math.floor(x - (side > 0) * .01), math.floor(y), C('gold', tone if gone < .6 else 3))
-            if (tone == 5 or side < 0) and gone < .5:
-                cel.dot(math.floor(x) - side, math.floor(y), C('gold', 3 if tone == 5 else 2))
-            if .2 < t < .8 and far > 6:
-                cel.dot(math.floor(x) - 2 * side, math.floor(y), C('gold', 1))
-    if .15 < t < .75:  # the leads of the glass
-        for u, tone in ((.32, 2), (.66, 2)):
-            far, y = ward(u)
-            ring(cel, y, far - 1, 2.6, C('gold', tone), C('gold', 1))
-    if .18 < t < .42:
-        long = key(t, (.18, 5), (.26, 7), (.42, 1))
-        for dx, dy in ((0, -1), (1, 0), (-1, 0), (0, 1)):
-            cel.line(16, 3, round(16 + dx * long), round(3 + dy * min(long, 3 if dy < 0 else 9)), C('gold', 5))
-    return cel
-
-
-def tongue(cel, x, y, tall, wide, bend, tones, lift=0.):
-    """A lick of heat from (x, y): broad low down, drawn out to a point that leans; `lift` 0..1 takes it off its foot."""
+    """Two arcs of light close round the hero in the shape of a flame, meet over the head and hold, rays all round; then they come apart."""
+    glass, cel = Cel(32, 40), Cel(32, 40)
+    shut, gone = key(t, (0, .34), (.23, 1)), max(0, t - .66) / .34
     X, Y = field(cel)
-    u = (y - Y) / max(1, tall)
-    side = x + bend * u * u * 1.2 - bend * .35 * np.sin(u * 5)
-    half = wide * np.clip(np.sin(np.pi * np.clip(u * .72 + .28, 0, 1)) * (1 - u * .35), 0, 1)
-    if lift > 0:
-        half = half * np.clip((u - lift * .8) * 5, 0, 1)
-    inside = (u > 0) & (u < 1)
-    for k, tone in enumerate(tones):
-        cut = 1 - k / len(tones)
-        cel.fill(inside & (np.abs(X - side - k * .3) < half * cut) & (u < 1 - k * .17), 'red', tone)
+    high, wide, mid = 18.4, 11.4, 21
+    bend = (high ** 2 + wide ** 2) / (2 * wide)
+
+    def edge(u, out=0.):
+        """How far out and how high the edge is, `u` of the way from the foot to the point."""
+        y = high * (1 - 2 * u)
+        return math.sqrt(max(0, (bend + out) ** 2 - y ** 2)) - bend + wide, mid + y * (1 + out / high)
+    for side in (-1, 1):
+        for u in np.arange(0, min(1, shut) + .001, .006):
+            if gone and math.sin(u * 19 + side) * .5 + .5 < gone * 1.15:
+                continue
+            far, y = edge(u, 2.5 * gone)
+            x = 16 + side * far - (side > 0)
+            lead, glint = shut < 1 and u > shut - .2, abs(u - (t - .3) * 2.6) < .08
+            cel.dot(math.floor(x), math.floor(y), C('gold', 5 if lead or glint or .2 < t < .34 else 4 if gone < .5 else 3))
+            thick = (3 if side < 0 else 1.4) * math.sin(math.pi * u) * (1 - gone * 1.6)  # the light in the glass, most of it to the left
+            for j in range(1, round(thick) + 1):
+                glass.dot(math.floor(x) - side * j, math.floor(y), C('gold', 3 if j == 1 else 2))
+    if .2 < t < .92:  # the rays, a light running up them from the foot
+        for side in (-1, 1):
+            for k in range(7):
+                u = (k + .5) / 7
+                far, y = edge(u)
+                slope = high * (1 - 2 * u) / bend
+                wave = math.cos(TURN * (u * .8 - (t - .2) * 1.5))
+                long = (2.4 if k % 2 else 1) * (.8 + .4 * wave) * (1 if gone < .3 else .6)
+                flat = math.sqrt(1 - min(.99, slope * slope))
+                x0, y0 = 16 + side * (far + flat * (2.6 + 2 * gone)) - (side > 0), y + slope * (2.6 + 2 * gone)
+                cel.line(math.floor(x0), math.floor(y0), math.floor(x0 + side * flat * long), math.floor(y0 + slope * long), C('gold', 5 if wave > .5 else 4 if gone < .4 else 3))
+    if .2 < t < .5:
+        long = key(t, (.2, 2), (.27, 6), (.5, 1))
+        for dx, dy in ((1, 0), (-1, 0), (0, 1)):
+            cel.line(16 - (dx < 0), 2, round(16 - (dx < 0) + dx * long), round(2 + dy * long), C('gold', 5))
+    return over(glass, cel)
+
+
+TONGUES = [  # the tongues of the heat round the hero, from the left foot over the head to the right: where, how long, when each beats
+    (-2.35, 5, .1), (-1.85, 8, .5), (-1.3, 6.5, .85), (-.72, 11, .3), (-.12, 8, .65), (.42, 11.5, .05), (1.02, 7, .45), (1.55, 9, .8), (2.1, 5.5, .2),
+]
+
+
+def heat(size, beat, long=1.):
+    """The heat's edge: a flame that has the hero's shape, `size` times as large, its tongues all drawn upward."""
+    def body(a):
+        return 16 + 11.4 * size * math.sin(a), 25.5 - 13 * size * math.cos(a)
+    ways = [w for w, _, _ in TONGUES]
+    dips = [ways[0] - .35] + [(p + q) / 2 for p, q in zip(ways, ways[1:])] + [ways[-1] + .35]
+    edge = []
+    for (way, tall, when), lo, hi in zip(TONGUES, dips, dips[1:]):
+        tall *= long * (1 + .22 * math.sin(TURN * (beat + when)))
+        bx, by = body(way)
+        tip = (bx + math.sin(way) * tall * .42, by - math.cos(way) * tall * .3 - tall * .75)
+        for start, end, pull in ((body(lo), tip, .7), (tip, body(hi), .3)):
+            mid = (start[0] * pull + end[0] * (1 - pull), start[1] * (1 - pull) * .9 + end[1] * (1 - (1 - pull) * .9))
+            if way > 0:
+                mid = (start[0] * (1 - pull) + end[0] * pull, start[1] * pull * .9 + end[1] * (1 - pull * .9)) if pull == .7 else (start[0] * (1 - pull) + end[0] * pull, start[1] * pull + end[1] * (1 - pull))
+            for u in (0, .25, .5, .75):
+                edge.append(tuple((1 - u) ** 2 * p + 2 * u * (1 - u) * m + u * u * q for p, m, q in zip(start, mid, end)))
+    return edge + [(25, 38), (7, 38)]
 
 
 def muscle_up(t):
-    """Red heat drawn in from all round to the heart, then let out at once in tongues that stand round the hero."""
+    """Red heat drawn in from all round to the heart, then let out at once: a flame that has the hero's shape, and leaves them."""
     air, cel = Cel(32, 40), Cel(32, 40)
-    if t < .3:
-        p = t / .3
-        for k in range(9):
-            a = TURN * k / 9 + .3
-            far = 17 - 9 * p + (k % 3)
-            long = 5 + 2 * (k % 2) - 2 * p
-            x0, y0 = 16 + math.cos(a) * far, 24 + math.sin(a) * far * 1.05
-            x1, y1 = 16 + math.cos(a) * (far - long), 24 + math.sin(a) * (far - long) * 1.05
-            air.line(round(x0), round(y0), round(x1), round(y1), C('red', 2 if p < .5 else 3))
-            air.line(round((x0 + x1) / 2), round((y0 + y1) / 2), round(x1), round(y1), C('red', 3 if p < .5 else 4))
-        ring(air, 35, 14 - 5 * p, 4.4 - 1.6 * p, C('red', 2), C('red', 1))
-        return air
-    p = (t - .3) / .7
-    grown = key(p, (0, .72), (.14, 1.06), (.3, 1), (1, 1.1))
-    for k, (x, tall, wide, bend) in enumerate(((3.6, 21, 2.6, -1.5), (28.4, 24, 2.8, 1.6), (7.6, 31, 3.4, -2.2), (24.4, 28, 3.2, 1.4))):
-        gone = max(0, p - .24 - .05 * (k % 2)) * 1.35
-        if gone < 1:
-            piece = Cel(32, 40)
-            tongue(piece, x + math.sin(p * 9 + k) * .7, 36 - 6 * gone, tall * grown, wide * (1 - gone * .75), bend, (1, 2, 3, 4) if gone < .4 else (1, 2, 3), gone)
-            before(cel, piece, C('red', 0))
-    for k, (x, tall) in enumerate(((11, 7), (16, 5), (20.6, 8))):
-        if p < .4:
-            piece = Cel(32, 40)
-            tongue(piece, x, 39, tall * grown * (1 - p), 2.4, .8 * (k - 1), (1, 2, 3))
-            before(cel, piece, C('red', 0))
+    if t < .26:
+        p = t / .26
+        for k in range(8):  # what is drawn in: long at first, short and hot at the end
+            a = TURN * (k + .5 * (k % 2)) / 8 + .7 * p
+            far, long = 16 - 7 * p, (9 if k % 2 else 6) - 3 * p
+            for j in np.arange(0, long, .5):
+                b, r = a - .055 * j, far + j
+                bit(cel, 16 + math.cos(b) * r, 23 + math.sin(b) * r * 1.1, 2 if j < long * .45 else 1, C('red', 4 if j < long * .3 and p > .3 else 3 if j < long * .65 else 2))
+        return cel
+    p = (t - .26) / .74
+    size = key(p, (0, .8), (.12, 1.02), (1, 1.2))
+    long = key(p, (0, .6), (.12, 1.15), (.5, .95), (1, .7))
+    X, Y = field(cel)
+    for k, tone in ((1, 2), (.84, 3), (.7, 4)):
+        facet(cel, heat(size * k, p * 2.2, long * k), 'red', tone)
+    gone = max(0, p - .1) / .9  # it opens from the middle: the hero is seen, then only the ends of the tongues are left
+    hollow = np.hypot((X - 16) / (7.6 + 8 * gone), np.minimum(0, Y - 25 + 4 * gone) / (13 + 10 * gone)) < 1
+    cel.c = np.where(hollow | (Y > 38 - 13 * gone), -1, cel.c)
     cel.outline()
     if p < .5:
-        ring(air, 35, 10 + 11 * p, 3.4 + 3 * p, C('red', 4 if p < .2 else 3), C('red', 2), thick=2 if p < .2 else 1)
-    for k in range(6):
-        q = p * 1.25 - .05 * k
-        if .1 < q < 1:
-            a = -math.pi * (.12 + .152 * k)
-            bit(air, 16 + math.cos(a) * (8 + 9 * q), 20 + math.sin(a) * (10 + 11 * q), 2, C('red', 4 if q < .6 else 2))
+        ring(air, 35, 10 + 11 * p, 3.2 + 2.6 * p, C('red', 4 if p < .2 else 3), C('red', 2), thick=2 if p < .2 else 1)
     return over(air, cel)
 
 
 def haste(t):
-    """A dial of pale light at the feet: its hand runs round faster and faster, and each hour it passes stands up in light."""
-    cel = Cel(32, 40)
-    cy, rx, ry = 34, 14, 4.8
-    turned = 2.6 * key(t, (0, .06), (.3, .22), (.6, .56), (.85, 1), (1, 1.25))
-    out = max(0, t - .82) / .18
-    ring(cel, cy, rx, ry, C('blue', 3 if out < .5 else 2), C('blue', 2))
-    for k in range(12):
-        a = TURN * k / 12 - math.pi / 2
-        since = turned - k / 12
-        ago = since % 1 if since >= 0 else 9
-        x, y = 16 + rx * math.cos(a), cy + ry * math.sin(a)
-        if abs(x - 16) < 6.5 and math.sin(a) < 0:
-            continue
-        tall = max(2, 22 * max(0, 1 - ago * 1.7) ** 1.3 * min(1, .5 + t)) * (1 - out * .6)
-        for j in range(int(tall)):
-            u = j / tall
-            cel.dot(math.floor(x), math.floor(y) - j, C('blue', 4 if u < .45 else 3 if u < .75 else 2))
-            if ago < .12 and u < .7:
-                cel.dot(math.floor(x) + (1 if x < 16 else -1), math.floor(y) - j, C('blue', 3))
-    if out < .6:
-        for back, tone in ((.05, 2), (.025, 3), (0, 4)):  # the hand and what it leaves behind it
-            a = TURN * (turned - back) - math.pi / 2
-            for far in np.arange(3, rx - 1, .5):
-                x, y = 16 + far * math.cos(a), cy + far * ry / rx * math.sin(a)
-                if not (abs(x - 16) < 6.5 and y < cy - .5):
-                    cel.dot(math.floor(x), math.floor(y), C('blue', tone))
+    """The hours of a great dial stand round the hero; its hand runs round them faster and faster, a tail of light behind it."""
+    air, cel = Cel(32, 40), Cel(32, 40)
+    X, Y = field(cel)
+    cx, cy = 16, 22
+    turned = 2.75 * key(t, (0, .04), (.3, .2), (.55, .48), (.8, .86), (1, 1.2))
+    out = max(0, t - .78) / .22
+    far = np.hypot(X - cx, Y - cy) - 2.5 * out
+    behind = (turned - np.arctan2(X - cx, cy - Y) / TURN) % 1  # how much of a turn ago the hand was there
+    tail = min(.72, turned * .9) * (1 - .5 * out)
+    for wide, share, tone in ((2, 1, 2), (1.4, .62, 3), (.8, .3, 4)):  # the light behind the hand, thick by it and drawn to a point
+        cel.fill((behind < tail * share) & (np.abs(far - 12.6) < wide * np.clip(1 - behind / (tail * share), 0, 1) ** .8 * (1 - out * .7)), 'blue', tone)
+    if out < .7:
+        for k in range(12):  # the hours
+            a = TURN * k / 12
+            r = 12.6 + 2.5 * out
+            x, y = math.floor(cx + r * math.sin(a)), math.floor(cy - r * math.cos(a))
+            big = k % 3 == 0
+            cel.rect(x - (x >= cx) * 0, y, x + big, y + big, C('blue', 4 if (turned - k / 12) % 1 < .2 and turned > k / 12 else 3))
+        for a, long, wide, tone in ((TURN * (turned / 12 + .8), 8.5, 1.1, 3), (TURN * turned, 15.6, 1.5, 4)):  # its hands, from the heart out
+            piece, along, across = Cel(32, 40), (math.sin(a), -math.cos(a)), (math.cos(a), math.sin(a))
+            facet(piece, [(cx + along[0] * r + across[0] * w, cy + along[1] * r + across[1] * w) for r, w in ((0, .5), (long * .72, wide), (long, 0), (long * .72, -wide), (0, -.5))], 'blue', tone)
+            for r in np.arange(1, long - .5, .5):
+                bit(piece, cx + r * along[0], cy + r * along[1], 1, C('blue', tone))
+            before(cel, piece, C('blue', 0))
+    cel.outline(C('blue', 0))
+    return over(air, cel)
+
+
+# What hangs over a foe's head, and the mound of one that digs.
+
+HORN = ['......g....', '.....igg...', '.....ihgg..', 'm....ihhgg.', 'hm...iihhgg', 'ih..iihhhd.', '.ihgiihhd..', '.ihggihd...', '..hhggd....', '...ddd.....']
+
+
+def roar_mark(t):
+    """A war horn, and its blast going out in two rings."""
+    air, cel = Cel(16, 16), Cel(16, 16)
+    for r, tones, a0, a1 in ((4, (4, 3, 2, 0, 0, 0), -1.3, -.26), (6.6, (0, 4, 3, 2, 0, 0), -1.12, -.44)):
+        tone = tones[int(t * 6 + .5)]
+        if tone:
+            for a in np.arange(a0, a1, .04):
+                bit(air, 9.2 + r * math.cos(a), 7.6 + r * math.sin(a), 1, C('red', tone))
+    air.outline()
+    cel.map(1, 4 if t < .3 else 5, HORN, {'g': C('gilt', 3), 'm': C('gilt', 3), 'i': C('ivory', 4), 'h': C('ivory', 2), 'd': C('ivory', 1)})
+    cel.outline()
+    return over(air, cel)
+
+
+def clock_mark(t):
+    """A small dial in a brass rim, its hand an eighth further each frame, what it has run through in red."""
+    cel = Cel(16, 16)
+    X, Y = field(cel)
+    far = np.hypot(X - 8, Y - 9)
+    cel.rect(7, 1, 8, 1, C('gilt', 3))
+    cel.rect(7, 2, 8, 2, C('gilt', 1))
+    cel.fill(far < 5.9, 'gilt', np.where(X + Y < 14.5, 4, np.where(X + Y < 20.5, 3, 1)))
+    face = far < 4.6
+    cel.fill(face, 'ivory', 4)
+    cel.fill(face & ((np.arctan2(X - 8, 9 - Y) / TURN) % 1 < t), 'red', 3)
+    a = TURN * t
+    for r in np.arange(0, 3.8, .5):
+        bit(cel, 8 + r * math.sin(a), 9 - r * math.cos(a), 2 if r < 2.6 else 1, INK)
+    cel.outline()
+    return cel
+
+
+def mound(t):
+    """The ground humped up over a digger: slabs that shift against each other on it, a black crack between."""
+    cel = Cel(16, 16)
+    X, Y = field(cel)
+    up = .5 + .5 * math.sin(TURN * t)
+    hump = (np.hypot((X - 8) / 6.7, (Y - 14) / 8) < 1) & (Y < 14)
+    cel.fill(hump, 'soil', np.where(X - Y * .4 < 4, 3, 2))
+    cel.fill(hump & (Y > 13), 'soil', 1)
+    facet(cel, [(4, 11), (8, 5.6), (12, 10), (9, 13)], 'ink', 0)
+    plate(cel, tipped([(9.2, 9.8), (9.4, 6.4), (12.4, 8.4), (12.6, 11.4)], 1.7 * (1 - up), -2.2), 1.2, 3)
+    plate(cel, tipped([(2.6, 11), (4.6, 7), (8.6, 5.2), (7.6, 10)], 1.7 * up, -.7), 1.6)
+    cel.outline()
     return cel
 
 
@@ -576,4 +642,7 @@ SPELLS = {
     'light_barrier': {'frames': [light_barrier(i / 13) for i in range(14)], 'fps': 14, 'glow': True, 'at': [16, 24]},
     'muscle_up': {'frames': [muscle_up(i / 12) for i in range(12)], 'fps': 14, 'glow': False, 'at': [16, 24]},
     'haste': {'frames': [haste(i / 13) for i in range(14)], 'fps': 14, 'glow': False, 'at': [16, 24]},
+    'roar_mark': {'frames': [roar_mark(i / 6) for i in range(6)], 'fps': 10, 'loop': True, 'glow': False, 'at': [8, 8]},
+    'clock_mark': {'frames': [clock_mark(i / 8) for i in range(8)], 'fps': 10, 'loop': True, 'glow': False, 'at': [8, 8]},
+    'mound': {'frames': [mound(i / 4) for i in range(4)], 'fps': 10, 'loop': True, 'glow': False, 'at': [8, 10]},
 }
