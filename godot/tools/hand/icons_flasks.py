@@ -15,14 +15,7 @@ def art(text, **ramps):
     return lambda c, x=1, y=1: c.map(x, y, rows, letters)
 
 
-def both(*parts):
-    def fn(c):
-        for part in parts:
-            part(c)
-    return fn
-
-
-def round_(cx, cy, rx, ry, top, foot):
+def globe(cx, cy, rx, ry, top, foot):
     """The rows of a round belly, from `top` to `foot`."""
     out = []
     for y in range(top, foot + 1):
@@ -31,9 +24,10 @@ def round_(cx, cy, rx, ry, top, foot):
     return out
 
 
-def glass(y0, spans, level, ramp, up=0, dark=(-.6, .42, .98), tilt=0, gleam=True):
+def glass(y0, spans, level, ramp, up=0, tilt=0, gleam=True):
     """A blown bottle and what is in it: `spans` its rows from y0 down (left and right, both in), full from `level` down.
-    `up`: how far up its ramp the liquor starts; `tilt`: how it leans. The light comes in at the upper left, stands as a window on the glass, and gathers again inside the lower right."""
+    `up`: how far up its ramp the liquor starts; `tilt`: how it leans. The light comes in at the upper left, stands as a
+    window on the glass, and gathers again inside the lower right."""
     def fn(c):
         yy, xx = np.mgrid[0:c.h, 0:c.w]
         body, left, mid, half = np.zeros((c.h, c.w), bool), np.zeros(c.h), np.zeros(c.h), np.ones(c.h)
@@ -50,10 +44,10 @@ def glass(y0, spans, level, ramp, up=0, dark=(-.6, .42, .98), tilt=0, gleam=True
         if wet.any():
             v = (yy - (level + last) / 2) / ((last - level) / 2)
             d = u * .8 + v * .5
-            c.fill(wet, ramp, np.select([d < dark[0], d < dark[1], d < dark[2]], [up + 3, up + 2, up + 1], up))
-            c.shade(wet & (u > .46) & (u < .8) & (v > -.05) & (v < .8), 1)                        # the light gathered
+            c.fill(wet, ramp, np.select([d < -.6, d < .42, d < .98], [up + 3, up + 2, up + 1], up))
+            c.shade(wet & (u > .46) & (u < .8) & (v > -.05) & (v < .8), 1)  # the light gathered
             c.fill(wet & (u > .56) & (u < .76) & (v > .2) & (v < .62), ramp, up + 3)
-            c.fill(inner & (far == -1) & (np.abs(u) < .62), ramp, up + 3)                       # its face, a little from above
+            c.fill(inner & (far == -1) & (np.abs(u) < .62), ramp, up + 3)  # its face, a little from above
             c.fill(wet & (far == 0), ramp, np.where(np.abs(u) < .62, up + 3, up + 4))
             c.fill(wet & (far == 1) & (np.abs(u) < .84), ramp, up + 4)
         if gleam:
@@ -62,13 +56,6 @@ def glass(y0, spans, level, ramp, up=0, dark=(-.6, .42, .98), tilt=0, gleam=True
             c.fill(near & (yy > level + 2) & (yy <= level + 2 + tall), 'ice', 5)
             c.fill(near & (yy == level + 4 + tall), 'ice', 4)
     return fn
-
-
-def bare(c):
-    """What was laid with its own line gives back the part of it that runs round the whole: the tool draws that one."""
-    c.c[[0, -1]] = c.c[:, [0, -1]] = -1
-    air = np.pad(~c.a, 1, constant_values=True)
-    c.c[(c.c == INK) & grow(air)[1:-1, 1:-1]] = -1
 
 
 def tusk(c, a, b, d, r0, r1, ramp, tones):
@@ -82,6 +69,20 @@ def tusk(c, a, b, d, r0, r1, ramp, tones):
     c.fill(near.min(0) <= 1, ramp, np.select([light > .3, light > -.35], tones[:2], tones[2]))
 
 
+def petals(c, cx, cy, said, ramp, tones):
+    """Flowers from above: `said` a petal each (angle, its length, its half width, how far out it is widest); one side of it lit, by where it looks."""
+    yy, xx = np.mgrid[0:c.h, 0:c.w]
+    for angle, long, wide, belly in said:
+        a = np.radians(angle)
+        out, side = (xx - cx) * np.cos(a) + (yy - cy) * np.sin(a), -(xx - cx) * np.sin(a) + (yy - cy) * np.cos(a)
+        t = out / long
+        half = wide * np.where(t < belly, np.sqrt(np.clip(t / belly, 0, 1)), np.clip((1 - t) / (1 - belly), 0, 1) ** .8)
+        m = (t > 0) & (t < 1) & (np.abs(side) <= half)
+        lit = (np.sin(a) - np.cos(a)) * np.sign(side) > 0
+        c.fill(m, ramp, np.where(lit, tones[0], tones[1]))
+        c.fill(m & (np.abs(side) < .5) & (t < .8), ramp, tones[2])
+
+
 def wicker(c, m, ramp, tones):
     """Withies in and out, two rows each; the light goes from its left to its right."""
     yy, xx = np.mgrid[0:c.h, 0:c.w]
@@ -92,6 +93,28 @@ def wicker(c, m, ramp, tones):
     c.fill(m, ramp, np.where((yy - up) % 2 == 0, tones[0], tones[1]))
     c.fill(m & under, ramp, tones[2])
     c.shade(m & (xx > l + (r - l) * .72), -1)
+
+
+def kept(c, m, draw, *a):
+    """What `draw` draws, only where `m` is."""
+    n = Cel(c.w, c.h)
+    draw(n, *a)
+    n.c[~m] = -1
+    return n
+
+
+def bare(c):
+    """What was laid with its own line gives back the part of it that runs round the whole: the tool draws that one."""
+    c.c[[0, -1]] = c.c[:, [0, -1]] = -1
+    air = np.pad(~c.a, 1, constant_values=True)
+    c.c[(c.c == INK) & grow(air)[1:-1, 1:-1]] = -1
+
+
+CORK = '''
+    CCKKKKQQ
+    CKKKKKQQ
+    CKKQKKQQ
+    CKKKKQKQ'''
 
 
 # ------------------------------------------------------------------ red: wounds
@@ -112,11 +135,19 @@ HP = art('''
     ...c111131c...
     ....cccccc....''', red='01234')
 
-CORK = '''
-    CCKKKKQQ
-    CKKKKKQQ
-    CKKQKKQQ
-    CKKKKQKQ'''
+
+def hp_large(c):
+    """The cherries are on its neck, so nobody can say they weren't told; the regret is not."""
+    glass(7, [(10, 17)] * 2 + globe(13.5, 17, 11.4, 9.8, 9, 26), 13, 'red')(c)
+    art(CORK)(c, 10, 1)
+    art('waaabbbbcc\naabbbbbccd')(c, 9, 5)
+    art('TTTTTTtt', drift='...tT')(c, 10, 7)
+    for x, y in ((23, 10), (19, 11)):
+        c.line(17, 7, x, y - 2, C('leaf', 2))
+        lay(c, art('.31.\n3321\n2221\n.21.', red='0123'), x - 1, y - 1)
+    lay(c, art('.lL.\nlLLl', leaf='...lL'), 18, 5)
+    bare(c)
+
 
 GREATER = art('''
     ....CCKKQQ....
@@ -134,13 +165,30 @@ GREATER = art('''
     .a2222222111c.
     ..cccccccccc..''', red='01234', iron='.jJI.i')
 
+
+def greater_large(c):
+    """Banded with iron and sealed with wax: it is made to be dropped down a shaft."""
+    glass(7, [(9, 18), (8, 19), (5, 22), (3, 24), (2, 25)] + [(2, 25)] * 12 + [(2, 25), (3, 24), (4, 23)], 11, 'red')(c)
+    art('''
+        .WWWWVVVVX.
+        WWWVVVVVVXX
+        WVVVVVVVXXX
+        WV.VVVX.VXX
+        .V..VX...X.''', oxblood='...XVW')(c, 8, 1)
+    art('iiIIIIIIJJj\nJJJJJJJJjjj', iron='.jJI.i')(c, 8, 6)
+    art('''
+        iiiIIIIIIIIIIIIIIIIIIIJJJJ
+        IIIIiJIIIIIIiJIIIIIIiJJJJj
+        JJJJJjJJJJJJJjJJJJJJJjjjjj''', iron='.jJI.i')(c, 1, 16)
+
+
 PHOENIX = art('''
-    ....CKQ......f
-    ....CKQ.....Ff
-    ...waabc...Fgf
-    ....abc...Fgf.
-    ....abc..Fgff.
-    ...a444c.Fgf..
+    ....CKQ.....rr
+    ....CKQ....rfr
+    ...waabc..offr
+    ....abc..offo.
+    ....abc..oFfr.
+    ...a444c.oFo..
     ..a444433c....
     ..a3w3332c....
     .a3w333321c...
@@ -148,56 +196,7 @@ PHOENIX = art('''
     .a333322211c..
     .a322222111c..
     ..a2211111c...
-    ...cccccc.....''', hair='01234', gold='..f.Fg')
-
-MP = art('''
-    .....CKKQ.....
-    .....CKQQ.....
-    ....waabbc....
-    .....abbc.....
-    .....abbc.....
-    ....a4443c....
-    ....aw221c....
-    ...a3w2221c...
-    ...a3w2421c...
-    ..a32222221c..
-    ..a32224221c..
-    .a3224222221c.
-    .a2222222211c.
-    ..cccccccccc..''', blue='01234')
-
-LANTERN = art('''
-    ....IIIIjj....
-    ...I......j...
-    ..I........j..
-    ..I...GH...j..
-    ..I.gGGGHh.j..
-    ...gGGGGGHh...
-    ..a33222221c..
-    ..a23333221c..
-    ..a23yy3211c..
-    ..a23yW3210c..
-    ..a22333210c..
-    ..a22221110c..
-    .gGGGGGGGGHHh.
-    .GGGGGGGHHHhh.''', soul='01234', oldgold='.hHGg', iron='..jI', flame='...yW')
-
-# ---- the same, large
-
-GREATER_LARGE = both(
-    glass(7, [(9, 18), (8, 19), (5, 22), (3, 24), (2, 25)] + [(2, 25)] * 12 + [(2, 25), (3, 24), (4, 23)], 11, 'red'),
-    lambda c: art('''
-        .WWWWVVVVX.
-        WWWVVVVVVXX
-        WVVVVVVVXXX
-        WV.VVVX.VXX
-        .V..VX...X.''', oxblood='...XVW')(c, 8, 1),
-    lambda c: art('iiIIIIIIJJj\nJJJJJJJJjjj', iron='.jJI.i')(c, 8, 6),
-    lambda c: art('''
-        iiiIIIIIIIIIIIIIIIIIIIJJJJ
-        IIIIiJIIIIIIiJIIIIIIiJJJJj
-        JJJJJjJJJJJJJjJJJJJJJjjjjj''', iron='.jJI.i')(c, 1, 16),
-)
+    ...cccccc.....''', hair='01234', ember='....r', gold='..o.fF')
 
 PLUME = '''
     .........rrr.
@@ -230,9 +229,30 @@ def phoenix_large(c):
         ..344433..""", hair='...34')(c, 6, 18)
     bare(c)
 
-MP_LARGE = both(
-    glass(7, [(10, 17)] * 4 + [(9, 18), (9, 18), (8, 19), (8, 19), (7, 20), (6, 21), (6, 21), (5, 22), (4, 23), (4, 23), (3, 24), (2, 25), (2, 25), (2, 25), (3, 24), (5, 22)], 13, 'blue'),
-    lambda c: art("""
+
+# ------------------------------------------------------------------ blue: breath
+
+MP = art('''
+    .....CKKQ.....
+    .....CKQQ.....
+    ....waabbc....
+    .....abbc.....
+    .....abbc.....
+    ....a4443c....
+    ....aw221c....
+    ...a3w2221c...
+    ...a3w2421c...
+    ..a32222221c..
+    ..a32224221c..
+    .a3224222221c.
+    .a2222222211c.
+    ..cccccccccc..''', blue='01234')
+
+
+def mp_large(c):
+    """Fizzy, so the cork is tied down."""
+    glass(7, [(10, 17)] * 4 + [(9, 18), (9, 18), (8, 19), (8, 19), (7, 20), (6, 21), (6, 21), (5, 22), (4, 23), (4, 23), (3, 24), (2, 25), (2, 25), (2, 25), (3, 24), (5, 22)], 13, 'blue')(c)
+    art("""
         ....4......
         ...........
         .......44..
@@ -243,20 +263,37 @@ MP_LARGE = both(
         ....4.3....
         ....433..4.
         .........3.
-        .43........""", blue='01234')(c, 11, 15),
-    lambda c: art("""
+        .43........""", blue='01234')(c, 11, 15)
+    art("""
         .TCKKKTQ.
         .TCKQKTQ.
         .TKKKKTQ.
-        .tKKQKtQ.""", drift='...tT')(c, 9, 1),
-    lambda c: art("""
+        .tKKQKtQ.""", drift='...tT')(c, 9, 1)
+    art("""
         waaabbbbcc
         TTTTTTtttt
-        .aaabbbcc.""", drift='...tT')(c, 9, 5),
-)
+        .aaabbbcc.""", drift='...tT')(c, 9, 5)
+
+
+LANTERN = art('''
+    ....IIIIjj....
+    ...I......j...
+    ..I........j..
+    ..I...GH...j..
+    ..I.gGGGHh.j..
+    ...gGGGGGHh...
+    ..a33222221c..
+    ..a23333221c..
+    ..a23yy3211c..
+    ..a23yW3210c..
+    ..a22333210c..
+    ..a22221110c..
+    .gGGGGGGGGHHh.
+    .GGGGGGGHHHhh.''', soul='01234', oldgold='.hHGg', iron='..jI', flame='...yW')
 
 
 def lantern_large(c):
+    """Vex insists it is normal; it was put in a lantern's brass all the same."""
     yy, xx = np.mgrid[0:28, 0:28]
     far = np.hypot(xx - 13.5, (yy - 7.8) * 1.05)
     bail = (np.abs(far - 7) < .95) & (yy < 9)
@@ -302,272 +339,6 @@ ELIXIR = art('''
     ....a2210c....
     ...gGGGGHHh...''', petal='01234', gilt='.hHGg')
 
-DRAGON = art('''
-    .....CKKQ.....
-    .....CKQQ.....
-    ....gGGGHh....
-    ....wabbbc....
-    ..aa444443cc..
-    .a3w22222221c.
-    .a3wsSSSS221c.
-    .a32SSSSSt21c.
-    e.a2SSSSSt1c.z
-    eE.22SSSt21.zz
-    .EE.22tt21.zz.
-    .EEE.2ee1.Ezz.
-    ..EEz.EE.EEz..
-    ...Ez.zz.Ez...''', amber='.01234', ember='..tSs', gilt='.hHGg', char='...zEe')
-
-FOUNTAIN = art('''
-    ...CKKQ.......
-    ...CKQQ.......
-    ..waabbc.bb...
-    ...abbcbb.bc..
-    ...abbc....c..
-    ..aabbbc...c..
-    .aa44443c..c..
-    .a3w22221cbc..
-    a3w2222221c...
-    a3w2222221c...
-    a322222221c...
-    a222222211c...
-    .a2222111c....
-    ..cccccccc....''', water='.01234')
-
-EVER = '''
-    .....CKKQ.....
-    .....CKQQ.....
-    ....waabbc....
-    .....abbc.....
-    ...wabbbbcc...
-    ..a44444443c..
-    .a4333332221c.
-    a43w......221c
-    a3w2......221c
-    a322......211c
-    a3222....2211c
-    .a3222222211c.
-    ..ca2211111c..
-    ...gGGGGGHh...'''
-
-EVERFLASK = art(EVER, votive='01234', gilt='.hHGg')
-DRY = art(EVER.translate(str.maketrans('43210', 'aabbc')), gilt='.hHGg')
-
-CARAVAN = art('''
-    .....CKQ......
-    .....CKQ......
-    ....waabc.....
-    .....abc......
-    .....abc..ss..
-    ....a33bc...T.
-    ...a344431c.T.
-    ..a3w22221cTt.
-    ..a3w22221ct..
-    .sSSSSSSSSSTt.
-    .tttttttttttt.
-    .SSStSSStSSTt.
-    ..tSSStSSStT..
-    ...tttttttt...''', wine='.01234', straw='.tTSs')
-
-# ------------------------------------------------------------------ green, and the salves: what mends one thing
-
-ANTIDOTE = art('''
-    ....CKKKQQ....
-    ....CKKQQQ....
-    .....abbc.....
-    ..waabbbbbcc..
-    .a4444444443c.
-    .a3w22222221c.
-    .a3wtttttT21c.
-    .a3tttLttTT1c.
-    .a3ttLLLtTT1c.
-    .a3ttLLltTT1c.
-    .a3tttltTTT1c.
-    .a2222222211c.
-    .a2222222111c.
-    .cccccccccccc.''', deep='.01234', plaster='...Tt', leaf='...lL')
-
-STAMINA = art('''
-    .....CKKQ.....
-    .....CKQQ.....
-    .....abbc.....
-    ....a4443c....
-    ...a3w2221c...
-    ...a3w2221c...
-    ....a2221c....
-    ...rrRRRRss...
-    ...a222221cs..
-    ..a3w222221cs.
-    .a3w22222221c.
-    .a3222222211c.
-    .a2222222111c.
-    ..cccccccccc..''', leaf='..01234', madder='..sRr')
-
-EMBER = art('''
-    ......iiII....
-    ....iiIIIIIJ..
-    ...iIIIfIIIJ..
-    ...iIIffIIIIJ.
-    ...iIIfFFIIIJ.
-    ...IIIFFFIIJJ.
-    ..kkkkkkkkIJJ.
-    .iiiiIIIIIkJJ.
-    iI44333322IkJ.
-    iI43332221Jk..
-    IiI322221JJk..
-    IIIIIIIIIJJJ..
-    IIIIIIIIJJJJ..
-    .JJJJJJJJjj...''', hair='01234', tar='.jJIi', flame='.Ff')
-
-TROLL = art('''
-    ........LLL...
-    ...LL..LLll...
-    ..LLLl.Lll....
-    ...lLl.l......
-    .....ll.......
-    ..uuuuuuUUUv..
-    .uUUUUUUUUVVv.
-    .VVVVVVVVVvvv.
-    .ggGGgGGGGGhh.
-    .UUgGUUGgUVVv.
-    .uUUgUUUGUVVv.
-    .uUUUUUUUUVVv.
-    .UUUUUUUUVVvv.
-    ..vvvvvvvvvv..''', leaf='...l.L', oak='..vVUu', greenskin='..h.Gg')
-
-WISP = art('''
-    ....DDDDDE....
-    ...DDDDDDEE...
-    ...ssssssss...
-    ..DDEDDEDEEe..
-    ...aabbbbcc...
-    ..a000y0000c..
-    ..aw0yy1000c..
-    ..aw1yY2100c..
-    ..a1yYYYy10c..
-    ..a1YkYkY10c..
-    ..a1yYYYy10c..
-    ..a011yy110c..
-    ..a00000000c..
-    ...cccccccc...''', water='012.y', mist='....Y', drift='...eED', madder='..s')
-
-# ------------------------------------------------------------------ what is picked
-
-HERB = art('''
-    ....LL........
-    ...LLl..LL....
-    ...LlM.LLlM...
-    ...LlM.LlMM...
-    .LL.lMLlMM....
-    LLLL.mlMM.....
-    LllllmmM..LL..
-    .MMMMlmmLLlM..
-    ......mmllMM..
-    .....MMtTMM...
-    .......TtT....
-    ........tTm...
-    .........mMm..
-    ..........m.m.''', leaf='..mMlL', drift='...Tt')
-
-MOSS = art('''
-    ....NNMM......
-    ..mNNMMMMSSs..
-    .mNNMMMMMSSSs.
-    .NMMMMmMMsSSs.
-    .MMmMMsmSSSSs.
-    .MmSmSSSSSSSs.
-    .MsScccccSSS..
-    .mSSScScSSS...
-    .mSSSScSSSSSs.
-    ..SSScScSSSMm.
-    ..SScccccSNMMm
-    .NmSSSSSmNMMMm
-    MMMmSSSmNMMMMm
-    .mmmmmmmmmmmm.''', moss='.hmMN', stone='.csS')
-
-LILY = art('''
-    ....5.........
-    ...455..5.....
-    .5.454.455....
-    .454y4455.....
-    ..45yY54......
-    .5544y4455....
-    55433543345...
-    ...45.454.....
-    ...5...5g.....
-    .........g.G..
-    ........GgGG..
-    .........gG...
-    ..........g...
-    ...........g..''', hoar='..2345', amber='...Yy', pine='..gG')
-
-ROOT = art('''
-    ...uuu....u...
-    ..uTTTu..uV...
-    .uTRRTTu.V....
-    uTRTTRTUuV....
-    uTRTTRTUV.....
-    uTTRRTUVUu....
-    .uTTTUUUVUu...
-    ..uuUVUUUVUu..
-    .uV.VUUVUUVU.u
-    .V...VUUVUUVuV
-    ......VUUVUUV.
-    .....uVVUUVUu.
-    .....V..VVUUUu
-    ..........vVVV''', cocoa='.vVU', umber='...u', tan='..R.T')
-
-BASKET = art('''
-    .....hHHh.....
-    ...hH....Hh...
-    ..h..uuUU..h..
-    .h..uuUUUv..h.
-    .h..UUUUvv..h.
-    .rRR.WWi..uUU.
-    rRRRnWWi.uUUUv
-    .nWn.WWi..Wi..
-    BBBBBBBBBBBBBb
-    .bbbbbbbbbbbb.
-    .BBbBBbBBbBBb.
-    ..bBbbBbbBbb..
-    ..BBbBBbBBbb..
-    ...bbbbbbbb...''', hide='..hHB', umber='..vUu', linen='....iW', cocoa='...b', madder='.nRr')
-
-def petals(c, cx, cy, said, ramp, tones):
-    """Flowers from above: `said` a petal each (angle, its length, its half width, how far out it is widest); one side of it lit, by where it looks."""
-    yy, xx = np.mgrid[0:c.h, 0:c.w]
-    for angle, long, wide, belly in said:
-        a = np.radians(angle)
-        out, side = (xx - cx) * np.cos(a) + (yy - cy) * np.sin(a), -(xx - cx) * np.sin(a) + (yy - cy) * np.cos(a)
-        t = out / long
-        half = wide * np.where(t < belly, np.sqrt(np.clip(t / belly, 0, 1)), np.clip((1 - t) / (1 - belly), 0, 1) ** .8)
-        m = (t > 0) & (t < 1) & (np.abs(side) <= half)
-        lit = (np.sin(a) - np.cos(a)) * np.sign(side) > 0
-        c.fill(m, ramp, np.where(lit, tones[0], tones[1]))
-        c.fill(m & (np.abs(side) < .5) & (t < .8), ramp, tones[2])
-
-
-def black_lily(c):
-    petals(c, 7.5, 7.5, [(a, 7.4, 2.2, .55) for a in range(0, 360, 60)], 'glacier', (1, 0, 0))
-    petals(c, 7.5, 7.5, [(a, 7.4, 2.3, .55) for a in range(30, 360, 60)], 'glacier', (3, 1, 2))
-    c.map(6, 6, ['.w..', 'wYy.', '.yyz', '..z.'], key(gilt='..zyY', ice='.....w'))
-
-
-REED = art('''
-    .u......u.....
-    ..u.....uU....
-    ..uUU...uUv...
-    ..UUUv..UUv.M.
-    ...UUUv..Uv.M.
-    ....UUUv.vgmM.
-    M....vUv..gmM.
-    mM....vgg.GMm.
-    .mMm...gG.Gm..
-    ..mMMm..gGG...
-    ....mMMmTTTt..
-    ......mmTTtt..
-    .........GgGg.
-    .........BB.BB''', chestnut='.vUu', khaki='...gG', drift='...tT', soul='..B', leaf='...mM')
 
 def elixir_large(c):
     """Cut in facets, stopped with gilt; the price is on a tag, the promises are the merchant's."""
@@ -600,10 +371,27 @@ def elixir_large(c):
     bare(c)
 
 
+DRAGON = art('''
+    .....CKKQ.....
+    .....CKQQ.....
+    ....gGGGHh....
+    ....wabbbc....
+    ..aa444443cc..
+    .a3w22222221c.
+    .a3wsSSSS221c.
+    .a32SSSSSt21c.
+    e.a2SSSSSt1c.z
+    eE.22SSSt21.zz
+    .EE.22tt21.zz.
+    .EEE.2ee1.Ezz.
+    ..EEz.EE.EEz..
+    ...Ez.zz.Ez...''', amber='.01234', ember='..tSs', gilt='.hHGg', char='...zEe')
+
+
 def dragon_large(c):
     """Held in three talons, and the scale still turns in it."""
     c.fill(ellipse(28, 28, 13.5, 16, 10.6, 9.4) & (np.mgrid[0:28, 0:28][0] > 13), 'ink', 0)
-    glass(7, round_(13.5, 14.2, 8.9, 8, 7, 22), 9, 'amber', up=1, gleam=False)(c)
+    glass(7, globe(13.5, 14.2, 8.9, 8, 7, 22), 9, 'amber', up=1, gleam=False)(c)
     art("""
         ..22222..
         .2444432.
@@ -627,6 +415,23 @@ def dragon_large(c):
     bare(c)
 
 
+FOUNTAIN = art('''
+    ...CKKQ.......
+    ...CKQQ.......
+    ..waabbc.bb...
+    ...abbcbb.bc..
+    ...abbc....c..
+    ..aabbbc...c..
+    .aa44443c..c..
+    .a3w22221cbc..
+    a3w2222221c...
+    a3w2222221c...
+    a322222221c...
+    a222222211c...
+    .a2222111c....
+    ..cccccccc....''', water='.01234')
+
+
 def fountain_large(c):
     """Two drops cut in its side: it was brewed twice."""
     tusk(c, (12, 7.5), (26.5, 3), (18.5, 17), 1.5, 1.5, 'ice', (4, 3, 1))
@@ -635,6 +440,25 @@ def fountain_large(c):
     art('waaabbbbcc\naabbbbbccd')(c, 5, 5)
     for x, y, drop in ((7, 16, '..5.. ..5.. .555. .554. 55444 54444 .444.'), (13, 20, '.5. .5. 554 544 .4.')):
         c.map(x, y, drop.split(), key(water='....45'))
+
+
+EVER = '''
+    .....CKKQ.....
+    .....CKQQ.....
+    ....waabbc....
+    .....abbc.....
+    ...wabbbbcc...
+    ..a44444443c..
+    .a4333332221c.
+    a43w......221c
+    a3w2......221c
+    a322......211c
+    a3222....2211c
+    .a3222222211c.
+    ..ca2211111c..
+    ...gGGGGGHh...'''
+EVERFLASK = art(EVER, votive='01234', gilt='.hHGg')
+DRY = art(EVER.translate(str.maketrans('43210', 'aabbc')), gilt='.hHGg')
 
 
 def ring(ramp=None):
@@ -668,38 +492,93 @@ def ring(ramp=None):
     return fn
 
 
+CARAVAN = art('''
+    .....CKQ......
+    .....CKQ......
+    ....waabc.....
+    .....abc......
+    .....abc..ss..
+    ....a33bc...T.
+    ...a344431c.T.
+    ..a3w22221cTt.
+    ..a3w22221ct..
+    .sSSSSSSSSSTt.
+    .tttttttttttt.
+    .SSStSSStSSTt.
+    ..tSSStSSStT..
+    ...tttttttt...''', wine='.01234', straw='.tTSs')
+
+
 def caravan_large(c):
     """The wagon has stopped; what is in the bottle has not."""
     tusk(c, (20, 13), (28.5, 11), (22, 21), 1.2, 1.2, 'straw', (3, 2, 1))
     glass(5, [(9, 15)] * 5 + [(8, 16), (7, 17), (5, 19), (4, 20), (3, 21)] + [(2, 22)] * 8, 12, 'wine', up=1, tilt=-.3)(c)
     yy, xx = np.mgrid[0:28, 0:28]
+    c.fill((c.c // 8 == RAMP['wine']) & (yy < 12) & (xx > 12), 'ice', 3)
     m = (yy >= 17) & (yy <= 26) & (np.abs(xx - 12) <= 11.4 - np.clip(yy - 22, 0, 9) ** 2 * .2)
     wicker(c, m, 'straw', (3, 2, 1))
     c.fill(m & (yy < 19), 'straw', np.where(xx < 17, 4, 3) - (yy == 18) * 2)
     c.map(8, 1, ['.CKKQ.', '.CKQKQ', '.CKKQQ', 'waabbc', 'aabbcc'], key(**GLASS))
 
 
-ANTIDOTE_LARGE = both(
-    glass(6, [(9, 18), (9, 18), (6, 21), (4, 23), (3, 24)] + [(2, 25)] * 15 + [(3, 24)], 11, 'deep', up=1),
-    lambda c: art("""
+# ------------------------------------------------------------------ what mends one thing: the greens, the salves
+
+ANTIDOTE = art('''
+    ....CKKKQQ....
+    ....CKKQQQ....
+    .....abbc.....
+    ..waabbbbbcc..
+    .a4444444443c.
+    .a3w22222221c.
+    .a3wttttLT21c.
+    .a3tttLLlTT1c.
+    .a3ttLLlLTT1c.
+    .a3ttLlLtTT1c.
+    .a3tlttTTTT1c.
+    .a2222222211c.
+    .a2222222111c.
+    .cccccccccccc.''', deep='.01234', plaster='...Tt', leaf='...lL')
+
+
+def antidote_large(c):
+    """It tastes of swamp, and there is duckweed on it."""
+    glass(6, [(9, 18), (9, 18), (6, 21), (4, 23), (3, 24)] + [(2, 25)] * 15 + [(3, 24)], 11, 'deep', up=1)(c)
+    art("""
         .CCKKKKKQQ.
         CCKKKKKKQQQ
         CKKQKKKQKQQ
-        .KKKKQKQQQ.""")(c, 8, 1),
-    lambda c: art('waaabbbbccc')(c, 8, 5),
-    lambda c: art("""
+        .KKKKQKQQQ.""")(c, 8, 1)
+    art('waaabbbbccc')(c, 8, 5)
+    art("""
         TTTTTTTTTTTtt.
-        TTTTTTlTTTtttt
-        TTTTTlLlTTtttt
-        TTTTlLLllTtttt
-        TTTlLLlLllTttt
-        TTTlLLlLllTttt
-        TTTTllLlldTttt
-        TTTTTTlTTttttt
-        TTTTTTlTTttttd
-        tttttttttttdd.""", plaster='..dtT', leaf='...lL')(c, 7, 14),
-    lambda c: art('.LL.LL.\nLLlLLLl', leaf='....lL')(c, 13, 11),
-)
+        TTTTTTTTLLlttt
+        TTTTTTLLLlLttt
+        TTTTTLLLlLlttt
+        TTTTLLLlLLlttt
+        TTTTLLlLLltttt
+        TTTTLlLLlttttt
+        TTTllTllTttttt
+        TTlTTTTTTttttd
+        tttttttttttdd.""", plaster='..dtT', leaf='...lL')(c, 7, 14)
+    art('.LL.LL.\nLLlLLLl', leaf='....lL')(c, 13, 11)
+
+
+STAMINA = art('''
+    .....CKKQ.....
+    .....CKQQ.....
+    .....abbc.....
+    ....a4443c....
+    ...a3w2221c...
+    ...a3w2221c...
+    ....a2221c....
+    ...rrRRRRss...
+    ...a222221cs..
+    ..a3w222221cs.
+    .a3w22222221c.
+    .a3222222211c.
+    .a2222222111c.
+    ..cccccccccc..''', leaf='..01234', madder='..sRr')
+
 
 def stamina_large(c):
     """A gourd in glass, and the ends of its cord in the wind it gives back."""
@@ -713,6 +592,23 @@ def stamina_large(c):
         .sssssssssss.sRRRs
         ............RRs.ss
         ............sRRs..""", madder='..sRr')(c, 8, 14)
+
+
+EMBER = art('''
+    ......iiII....
+    ....iiIIIIIJ..
+    ...iIIIfIIIJ..
+    ...iIIffIIIIJ.
+    ...iIIfFFIIIJ.
+    ...IIIFFFIIJJ.
+    ..kkkkkkkkIJJ.
+    .iiiiIIIIIkJJ.
+    iI44333322IkJ.
+    iI43332221Jk..
+    IiI322221JJk..
+    IIIIIIIIIJJJ..
+    IIIIIIIIJJJJ..
+    .JJJJJJJJjj...''', hair='01234', tar='.jJIi', flame='.Ff')
 
 
 def ember_large(c):
@@ -750,6 +646,23 @@ def ember_large(c):
     bare(c)
 
 
+TROLL = art('''
+    ........LLL...
+    ...LL..LLll...
+    ..LLLl.Lll....
+    ...lLl.l......
+    .....ll.......
+    ..uuuuuuUUUv..
+    .uUUUUUUUUVVv.
+    .VVVVVVVVVvvv.
+    .ggGGgGGGGGhh.
+    .UUgGUUGgUVVv.
+    .uUUgUUUGUVVv.
+    .uUUUUUUUUVVv.
+    .UUUUUUUUVVvv.
+    ..vvvvvvvvvv..''', leaf='...l.L', oak='..vVUu', gel='..hgG')
+
+
 def troll_large(c):
     """The box was dead wood when Vex filled it."""
     yy, xx = np.mgrid[0:28, 0:28]
@@ -769,6 +682,25 @@ def troll_large(c):
     lay(c, petals, 14, 9, [(-158, 10, 2.7, .5)], 'leaf', (5, 4, 3))
     lay(c, petals, 14.5, 7, [(-32, 11.5, 3, .5)], 'leaf', (5, 4, 3))
     bare(c)
+
+
+# ------------------------------------------------------------------ caught, picked and dug
+
+WISP = art('''
+    ....DDDDDE....
+    ...DDDDDDEE...
+    ...ssssssss...
+    ..DDEDDEDEEe..
+    ...aabbbbcc...
+    ..a000y0000c..
+    ..aw0yy1000c..
+    ..aw1yY2100c..
+    ..a1yYYYy10c..
+    ..a1YkYkY10c..
+    ..a1yYYYy10c..
+    ..a011yy110c..
+    ..a00000000c..
+    ...cccccccc...''', water='012.y', mist='....Y', drift='...eED', madder='..s')
 
 
 def wisp_large(c):
@@ -806,6 +738,23 @@ def wisp_large(c):
         ..e..De..De..Ee..e..""", drift='...eED', madder='.r.s')(c, 4, 1)
 
 
+HERB = art('''
+    ....LL........
+    ...LLl..LL....
+    ...LlM.LLlM...
+    ...LlM.LlMM...
+    .LL.lMLlMM....
+    LLLL.mlMM.....
+    LllllmmM..LL..
+    .MMMMlmmLLlM..
+    ......mmllMM..
+    .....MMtTMM...
+    .......TtT....
+    ........tTm...
+    .........mMm..
+    ..........m.m.''', leaf='..mMlL', drift='...Tt')
+
+
 def herb_large(c):
     """Sage from under the trees, cut with a knife and tied with what was at hand."""
     for x0, y0, x1, y1 in ((16, 16, 24, 26), (15, 17, 20, 26), (17, 15, 26, 22)):
@@ -820,6 +769,23 @@ def herb_large(c):
         .tTTt.
         ..tt..""", drift='...tT'), 14, 13)
     bare(c)
+
+
+MOSS = art('''
+    ....NNMM......
+    ..mNNMMMMSSs..
+    .mNNMMMMMSSSs.
+    .NMMMMmMMsSSs.
+    .MMmMMsmSSSSs.
+    .MmSmSSSSSSSs.
+    .MsScccccSSS..
+    .mSSScScSSS...
+    .mSSSScSSSSSs.
+    ..SSScScSSSMm.
+    ..SScccccSNMMm
+    .NmSSSSSmNMMMm
+    MMMmSSSmNMMMMm
+    .mmmmmmmmmmmm.''', moss='.hmMN', stone='.csS')
 
 
 def moss_large(c):
@@ -849,6 +815,23 @@ def moss_large(c):
     bare(c)
 
 
+LILY = art('''
+    ....5.........
+    ...455..5.....
+    .5.454.455....
+    .454y4455.....
+    ..45yY54......
+    .5544y4455....
+    55433543345...
+    ...45.454.....
+    ...5...5g.....
+    .........g.G..
+    ........GgGG..
+    .........gG...
+    ..........g...
+    ...........g..''', hoar='..2345', amber='...Yy', pine='..gG')
+
+
 def lily_large(c):
     """Open, so it has snowed; there is still ice on its leaf."""
     tusk(c, (11, 11), (20, 15), (24.5, 25.5), 1.1, 1, 'pine', (4, 3, 2))
@@ -866,13 +849,36 @@ def lily_large(c):
     bare(c)
 
 
+def black_lily(c):
+    petals(c, 7.5, 7.5, [(a, 7.4, 2.2, .55) for a in range(0, 360, 60)], 'glacier', (1, 0, 0))
+    petals(c, 7.5, 7.5, [(a, 7.4, 2.3, .55) for a in range(30, 360, 60)], 'glacier', (3, 1, 2))
+    c.map(6, 6, ['.w..', 'wYy.', '.yyz', '..z.'], key(gilt='..zyY', ice='.....w'))
+
+
 def black_lily_large(c):
     """Wide as a plate; one sees the dark of the lake through it."""
-    for far, wide, turn, tones in ((13.4, 3.6, 0, (1, 0, 2)), (13.4, 4, 30, (3, 1, 2))):
+    for far, wide, turn, tones in ((13.4, 3.6, 0, (1, 0, 0)), (13.4, 4, 30, (3, 1, 2))):
         for a in range(turn, 360, 60):
             lay(c, petals, 13.5, 13.5, [(a, far, wide, .55)], 'glacier', tones, line=('glacier', 0))
     c.map(10, 10, ['..ww...', '.w.y.y.', 'w.yYy..', '..YYz.z', '.y.zz..', '...z.z.'], key(gilt='..zYy', ice='....w'))
     bare(c)
+
+
+REED = art('''
+    .u......u.....
+    ..u.....uU....
+    ..uUU...uUv...
+    ..UUUv..UUv.M.
+    ...UUUv..Uv.M.
+    ....UUUv.vgmM.
+    M....vUv..gmM.
+    mM....vgg.GMm.
+    .mMm...gG.Gm..
+    ..mMMm..gGG...
+    ....mMMmTTTt..
+    ......mmTTtt..
+    .........GgGg.
+    .........BB.BB''', chestnut='.vUu', khaki='...gG', drift='...tT', soul='..B', leaf='...mM')
 
 
 def reed_large(c):
@@ -896,6 +902,23 @@ def reed_large(c):
     bare(c)
 
 
+ROOT = art('''
+    ...uuu....u...
+    ..uTTTu..uV...
+    .uTRRTTu.V....
+    uTRTTRTUuV....
+    uTRTTRTUV.....
+    uTTRRTUVUu....
+    .uTTTUUUVUu...
+    ..uuUVUUUVUu..
+    .uV.VUUVUUVU.u
+    .V...VUUVUUVuV
+    ......VUUVUUV.
+    .....uVVUUVUu.
+    .....V..VVUUUu
+    ..........vVVV''', cocoa='.vVU', umber='...u', tan='..R.T')
+
+
 def root_large(c):
     """Dense as stone: it kept a tooth of the axe."""
     for a, b, d, r0, r1 in (((11, 14), (8, 17.4), (8.6, 22), 1.3, .55), ((19, 13), (22.6, 13), (24.4, 8.6), 1.2, .55), ((15.6, 19), (13, 22), (14.4, 25.6), 1.2, .55), ((21, 19), (24, 17.4), (26, 18.6), 1.1, .55), ((14, 9), (17.6, 8), (18.6, 4.4), 1.1, .55)):
@@ -910,6 +933,23 @@ def root_large(c):
     lay(c, lambda n: n.fill(ring <= 1, 'tan', np.select([ring < .3, ring < .56, ring < .84], [2, 4, 3], 4)), line=('cocoa', 0))
     c.map(9, 8, ['..wi', '.wiI', 'wiI.', 'iI..'], key(iron='...Iiw'))
     bare(c)
+
+
+BASKET = art('''
+    .....hHHh.....
+    ...hH....Hh...
+    ..h..uuUU..h..
+    .h..uuUUUv..h.
+    .h..UUUUvv..h.
+    .rRR.WWi..uUU.
+    rRRRnWWi.uUUUv
+    .nWn.WWi..Wi..
+    BBBBBBBBBBBBBb
+    .bbbbbbbbbbbb.
+    .BBbBBbBBbBBb.
+    ..bBbbBbbBbb..
+    ..BBbBBbBBbb..
+    ...bbbbbbbb...''', hide='..hHB', umber='..vUu', linen='....iW', cocoa='...b', madder='.nRr')
 
 
 def cap(c, x, y, rx, ry, ramp, t, stem=0):
@@ -927,34 +967,13 @@ def basket_large(c):
     lay(c, rod, arc(13.5, 14, 11, 180, 0, squash=1.08), 1, 'hide', 3)
     for x in range(3, 25, 3):
         c.shade((xx == x) & (yy < 14) & (c.c // 8 == RAMP['hide']), -1)
-    c.fill((np.abs(xx - 13.5) < 9) & (yy > 12) & (yy < 18), 'ink', 0)
+    c.fill((np.abs(xx - 13.5) < 10) & (yy > 11) & (yy < 18), 'ink', 0)
     lay(c, cap, 20, 12.6, 5, 4.6, 'madder', 3, 5)
     lay(c, cap, 12, 10.4, 6.2, 6, 'umber', 3, 7)
     lay(c, cap, 6.4, 15, 4.4, 3.6, 'chestnut', 3, 2)
     m = (yy >= 17) & (yy <= 26) & (np.abs(xx - 13.5) <= 11.8 - np.clip(yy - 18, 0, 9) * .32)
     lay(c, wicker, m, 'hide', (4, 3, 1))
     c.fill(m & (yy < 19), 'hide', np.where(xx < 17, 5, 4) - (yy == 18) * 2)
-    bare(c)
-
-
-def kept(c, m, draw, *a):
-    """What `draw` draws, only where `m` is."""
-    n = Cel(c.w, c.h)
-    draw(n, *a)
-    n.c[~m] = -1
-    return n
-
-
-def hp_large(c):
-    """The cherries are on its neck, so nobody can say they weren't told; the regret is not."""
-    glass(7, [(10, 17)] * 2 + round_(13.5, 17, 11.4, 9.8, 9, 26), 13, 'red')(c)
-    art(CORK)(c, 10, 1)
-    art('waaabbbbcc\naabbbbbccd')(c, 9, 5)
-    art('TTTTTTtt', drift='...tT')(c, 10, 7)
-    for x, y in ((23, 10), (19, 11)):
-        c.line(17, 7, x, y - 2, C('leaf', 2))
-        lay(c, art('.31.\n3321\n2221\n.21.', red='0123'), x - 1, y - 1)
-    lay(c, art('.lL.\nlLLl', leaf='...lL'), 18, 5)
     bare(c)
 
 
@@ -965,9 +984,9 @@ SMALL = dict(
     marsh_reed=REED, deep_root=ROOT, tomas_basket=BASKET,
 )
 LARGE = dict(
-    potion_hp=hp_large, greater_potion=GREATER_LARGE, phoenix_draught=phoenix_large, potion_mp=MP_LARGE, lantern_draught=lantern_large,
+    potion_hp=hp_large, greater_potion=greater_large, phoenix_draught=phoenix_large, potion_mp=mp_large, lantern_draught=lantern_large,
     elixir=elixir_large, dragon_tonic=dragon_large, fountain_tonic=fountain_large, everflask=ring('votive'), everflask_empty=ring(),
-    caravan_cordial=caravan_large, antidote=ANTIDOTE_LARGE, stamina_draught=stamina_large, ember_salve=ember_large, troll_salve=troll_large,
+    caravan_cordial=caravan_large, antidote=antidote_large, stamina_draught=stamina_large, ember_salve=ember_large, troll_salve=troll_large,
     wisp_jar=wisp_large, forest_herb=herb_large, grave_moss=moss_large, frost_lily=lily_large, black_ice_lily=black_lily_large,
     marsh_reed=reed_large, deep_root=root_large, tomas_basket=basket_large,
 )
