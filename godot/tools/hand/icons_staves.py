@@ -98,18 +98,18 @@ SMALL = {
         '.hd...........',
         '..............'], dmh=('hide', 2), wW=('plaster', 3), r=('red', 2), s=('canvas', 3)),
     'windrunner_bow': small([
-        '............n.',
-        'll.....g...nn.',
-        '.lbb.ggggggn..',
-        '...bbgoooog...',
-        '..l.dRr...s...',
-        '..ldRrR..s....',
-        '.g..rRo.s.....',
-        '.ggoo..s......',
+        '............nn',
+        'll.........nn.',
+        '.lb...ggg.nn..',
+        '..bb.googgn...',
+        '...dbro...s...',
+        '...grRr..s....',
+        '..gorR..s.....',
+        '..goo..s......',
         '..go..s.......',
-        '..go.s........',
-        '..gos.........',
-        '.nng..........',
+        '...g.s........',
+        '..gns.........',
+        '.nn...........',
         'nn............',
         '..............'], og=('gilt', 2), n=('ivory', 2), dbl=('blue', 2), rR=('cocoa', 1), s=('canvas', 3)),
     'apprentice_staff': small([
@@ -188,20 +188,20 @@ SMALL = {
         '...........mhH',
         '............mh'], bB=('oak', 2), t=('oak', 4), op=('petal', 1), P=('petal', 3), mhH=('oak', 2)),
     'emberheart_staff': small([
-        '..kkkk........',
-        '.kyokokk......',
-        'kyKYokook.....',
-        'koYKYyokok....',
-        'kkoYKYyook....',
-        'kooyYKYyok....',
-        '.kkoyYKyok....',
-        '.kookoyKyk....',
-        '..kkooooKkk...',
-        '....kkkkkWw...',
-        '........kwrW..',
-        '.........WwrW.',
-        '..........WqR.',
-        '...........qrR'], kK=('blackiron', 2), oyY=('flame', 1), qrR=('oxblood', 2), wW=('plaster', 3)),
+        '.kkkkk........',
+        'kkYKKokk......',
+        'kYYYKKokk.....',
+        'kKYYYKKook....',
+        'kKKYYYKKok....',
+        'koKKYYYKKk....',
+        'kkoKKYYYKk....',
+        '.kkooKKYkk....',
+        '..kkkkkkKKk...',
+        '........vWW...',
+        '.........rrr..',
+        '..........vWW.',
+        '...........qrR',
+        '............qr'], kK=('blackiron', 2), oY=('flame', 1), qrR=('oxblood', 2), vW=('plaster', 3)),
     'quitters_staff': small([
         '..............',
         '...hHHHh......',
@@ -222,16 +222,16 @@ SMALL = {
         '........ww....',
         '.........ww...',
         '..........wl..',
-        '...PPo....wl..',
-        '..PPPoo...wlm.',
-        '..PPooq.gwwlM.',
-        'w.oooqq.gwllm.',
-        'ww..qq.gwllwM.',
-        '.ww...ggwllm..',
+        '....PP....wl..',
+        '...PPoo...wlm.',
+        '...Pooqg.wwlM.',
+        'w...oqqg.wllm.',
+        'ww...ggggllwM.',
+        '.ww.....wllm..',
         '..wwwwwwllmgG.',
         '...lllllllMgbB',
         '.....mmMmM.abB',
-        '............ab'], Mdml=('silver', 0), w=('silver', 4), qoP=('hoar', 3), gG=('silver', 1), abB=('woad', 0)),
+        '............ab'], Mdml=('silver', 0), w=('silver', 4), qoP=('hoar', 2), gG=('silver', 1), abB=('woad', 0)),
     'emberwood_staff': small([
         '........y.....',
         'yy.....yor....',
@@ -278,20 +278,20 @@ SMALL = {
         '............mh',
         '...........hh.'], akmhl=('blackiron', 0), bc=('blackiron', 2), vwW=('canvas', 2)),
     'lighthouse_lens': small([
-        '...GGGGgg.....',
-        '..GwiiGgbgg...',
-        '.GwiccigGcgg..',
-        '.GiciicigicgG.',
-        'GwicwwiciGcgG.',
-        'GicwwiiciGcggG',
-        'GiciiiiciGcbgG',
-        'GiciiiiciGcbgG',
-        'GiciiiiciGcbgG',
-        'GiiciiciiGcbg.',
-        '.GiiccicigbbG.',
-        '.gGiiiigGcbg..',
-        '..ggiiggcbgg..',
-        '....ggggggg...'], gG=('gilt', 2), b=('ice', 1), ci=('ice', 2), w=('ice', 5)),
+        '...GGGGccbg...',
+        '..GiwwiGGccbg.',
+        '.GiwwcciiGcbg.',
+        '.GwwcjjciGccbg',
+        'GiwcjjjjciGcbg',
+        'GiwcjjjjciGcbg',
+        'GiicjjjjciGcbg',
+        'GiicjjjjciGcbg',
+        'GiicjjjwciGcbg',
+        'GiicjjwwciGcbg',
+        '.GiicjjciGccbg',
+        '.GgiicciiGcbg.',
+        '..GgiiigGccbg.',
+        '...gggggccbg..'], gG=('gilt', 2), bcij=('ice', 1), w=('ice', 5)),
     'keepsake_mortar': small([
         '...........hH.',
         '..........hhH.',
@@ -362,12 +362,13 @@ def longbow(c):
     string(c, 26, 2)
     m = limb(half, 1.8, .8) | limb(flip(half), 1.8, .8)
     form(c, m, 'timber', 3)
-    c.fill(m & ~move(m, 1, 1), 'thatch', 4)
+    front = m & ~move(m, 1, 1)
+    c.fill(front, 'thatch', 4)
     wound(c, m, -5, 5, C('oxblood', 3), C('oxblood', 2))
     for d in (-6, 6):
         wound(c, m, d, d, C('gilt', 3))
-    for d in (-10, -13, -15):
-        wound(c, m, d, d, C('timber', 1))
+    for d in (10, 13, 15):
+        wound(c, front, d, d, C('timber', 1))
     for x, y in ((25, 1), (24, 1), (1, 25), (1, 24)):
         c.dot(x, y, C('cocoa', 2))
 
@@ -435,19 +436,20 @@ def windrunner_bow(c):
         c.fill(m & far, 'ivory', 2)
         c.fill(m & far & ~move(m, 1, 1), 'ivory', 3)
     m = limb(half, 1.8, .8) | limb(flip(half), 1.8, .8)
-    wound(c, m, -3, 3, C('cocoa', 2), C('cocoa', 3))
+    wound(c, m, -4, 4, C('cocoa', 2), C('cocoa', 3))
     for d in (-17, 17):
         wound(c, m, d, d, C('oxblood', 3))
-    c.map(1, 1, """
-        .ll.......
-        .lbbll....
-        ...bblb...
-        .....db...
-        l....lbd..
-        lbl.lbd...
-        .bbbbdl...
-        ..ddd.bb..
-        .......bbl
+    lay(c, Cel.map, 1, 1, """
+        ll........
+        .lbl......
+        .dbbl.....
+        ...dbl....
+        ....dbll..
+        ll...dbbl.
+        .lbll..dbl
+        ..dbbl..db
+        ....dbll.d
+        ......dbbl
         ........db""".split(), key(blue='..dbl'))
 
 
@@ -639,20 +641,20 @@ def lighthouse_lens(c):
         c.fill(face(dx), ramp, t)
     yy, xx = np.mgrid[0:28, 0:28]
     c.fill(face(0) & (xx + yy > 27), 'gilt', 2)
-    glass = face(0, .8)
-    c.fill(glass, 'ice', 3)
-    for k, t in ((.8, 2), (.71, 4), (.6, 3), (.52, 2), (.46, 4)):
+    glass = face(0, .84)
+    for k, t in ((.84, 2), (.76, 4), (.66, 2), (.6, 4)):
         c.fill(face(0, k), 'ice', t)
-    c.map(5, 10, """
-        cc.......cc
-        c.c.....c.c
-        ccc.k.k.ccc
-        .c..c.c..c.
-        ..ccccccc..
-        .cdcdcdcdc.
-        c.ccccccc.c
-        .c.c...c.c.""".split(), key(copper='..cd'))
-    c.fill(glass & (np.abs(xx + yy - 15) < 1.6), 'ice', 5)
+    c.map(4, 9, """
+        .cd.......cd.
+        cd.c.....cd.c
+        cc.c.k.k.cc.c
+        .ccc.c.c.ccc.
+        ..cc.ddd..cc.
+        ...cdddddcc..
+        ..cdddddddc..
+        .c.ccccccc.c.
+        c.c.c...c.c.c""".split(), key(copper='..cd'))
+    c.fill(glass & (np.abs(xx + yy - 14) < 1.6), 'ice', 5)
 
 
 def keepsake_mortar(c):
@@ -704,18 +706,18 @@ def canary(c):
     tail = shape((18, 15), (25, 19), (26, 21), (25, 22), (26, 24), (23, 23), (20, 22), (15, 21))
     form(c, tail, 'gold', 2)
     c.line(20, 18, 25, 22, C('gold', 1))
-    body = ellipse(28, 28, 12.4, 14.8, 8.4, 7.9) | ellipse(28, 28, 11.4, 8.8, 6.2, 5.9) | shape((11, 4), (13, 1), (15, 5)) | shape((14, 4), (18, 3), (16, 7))
-    q = (xx - 11.5) / 9 + (yy - 11.5) / 11
-    c.fill(body, 'gold', np.select([q < -.8, q < .3, q < 1.15], [5, 4, 3], 2))
-    c.map(13, 12, """
+    head, belly = ellipse(28, 28, 10.8, 8.4, 5.7, 5.3), ellipse(28, 28, 12.6, 15.8, 8.6, 7.2)
+    tuft = shape((9, 4), (10, 1), (12, 4)) | shape((11, 4), (14, 1), (14, 5)) | shape((13, 4), (17, 3), (15, 7))
+    c.fill(belly, 'gold', np.select([(xx - 11) / 9 + (yy - 14) / 8 < t for t in (-1.1, .3, 1)], [5, 4, 3], 2))
+    c.fill(head | tuft, 'gold', np.select([(xx - 10.5) / 5.5 + (yy - 8) / 5.5 < t for t in (-.75, .75)], [5, 4], 3))
+    c.map(13, 13, """
         ..333.....
         .355443...
         35444444..
         3544444433
         .324444432
         ..32444322
-        ...3322222
-        .....222..""".split(), key(gold='..2345'))
+        ...3322222""".split(), key(gold='..2345'))
     c.map(2, 5, """
         .......bb.
         .....bbb..
@@ -724,7 +726,7 @@ def canary(c):
         oooo.kkk..
         orrr......
         .rr.......""".split(), {**key(tile='..r.o', gold='.b', ivory='....w'), 'k': INK})
-    for x, y in ((7, 16), (9, 19)):
+    for x, y in ((6, 14), (8, 17)):
         c.map(x, y, ['33.', '.33'], key(gold='...3'))
 
 
