@@ -87,31 +87,31 @@ SMALL = {
         '.h..hm..hmhhh.',
         '.hm..hhhhmmmd.',
         '..mhhhmmmd.s..',
-        'hh.wWmd...s...',
-        '.mhWrw...s....',
-        '..hmw...s.....',
+        'hh.hwWd...s...',
+        '.mhwrw...s....',
+        '..hWw...s.....',
         '..hmd..s......',
         'hhhm..s.......',
         '.mmd.s........',
         '.hm.s.........',
         '.hms..........',
         '.hd...........',
-        '..............'], dmh=('hide', 2), wW=('plaster', 3), r=('red', 2), s=('canvas', 3)),
+        '..............'], dmh=('hide', 2), wW=('canvas', 4), r=('red', 2), s=('canvas', 3)),
     'windrunner_bow': small([
-        '............nn',
-        'll.........nn.',
-        '.lb...ggg.nn..',
-        '..bb.googgn...',
-        '...dbro...s...',
-        '...grRr..s....',
-        '..gorR..s.....',
-        '..goo..s......',
-        '..go..s.......',
-        '...g.s........',
-        '..gns.........',
-        '.nn...........',
-        'nn............',
-        '..............'], og=('gilt', 2), n=('ivory', 2), dbl=('blue', 2), rR=('cocoa', 1), s=('canvas', 3)),
+        '............n.',
+        '.....ggggg..n.',
+        '...ggGGooggnn.',
+        '..gGoo...ogn..',
+        '..grRb....s...',
+        '.gGrb....s....',
+        '.gGb....s.....',
+        '.go....s......',
+        '.go...s.......',
+        '.ggo.s........',
+        '..ggs.........',
+        '..nn..........',
+        'nnn...........',
+        '..............'], oGg=('gilt', 1), n=('ivory', 2), rR=('blue', 1), b=('blue', 0), s=('canvas', 3)),
     'apprentice_staff': small([
         '.3444...h.....',
         '.23433..hH....',
@@ -188,20 +188,20 @@ SMALL = {
         '...........mhH',
         '............mh'], bB=('oak', 2), t=('oak', 4), op=('petal', 1), P=('petal', 3), mhH=('oak', 2)),
     'emberheart_staff': small([
-        '.kkkkk........',
-        'kkYKKokk......',
-        'kYYYKKokk.....',
-        'kKYYYKKook....',
-        'kKKYYYKKok....',
-        'koKKYYYKKk....',
-        'kkoKKYYYKk....',
-        '.kkooKKYkk....',
-        '..kkkkkkKKk...',
-        '........vWW...',
+        '.K............',
+        'KKkk..........',
+        '.kkyykk.......',
+        '.kyKYyokk.....',
+        '.kyYKYyook....',
+        '..kyYKYyok....',
+        '..koyYKYok....',
+        '...kooyoKkk...',
+        '....kkkkkKk...',
+        '.......kkvWW..',
         '.........rrr..',
         '..........vWW.',
         '...........qrR',
-        '............qr'], kK=('blackiron', 2), oY=('flame', 1), qrR=('oxblood', 2), vW=('plaster', 3)),
+        '............qr'], kK=('blackiron', 3), oyY=('flame', 1), qrR=('oxblood', 2), vW=('plaster', 3)),
     'quitters_staff': small([
         '..............',
         '...hHHHh......',
@@ -420,37 +420,36 @@ def thornwood_bow(c):
     c.fill(shape((10, 1), (14, 5), (13, 5)) | shape((17, 1), (20, 4), (19, 4)) | shape((1, 10), (5, 14), (4, 14)) | shape((1, 17), (4, 20), (4, 19)), 'hide', 2)
     form(c, m, 'hide', 3)
     c.fill(m & (tube([(13, 5), (16, 5)], .1) | tube([(5, 13), (5, 16)], .1) | tube([(21, 3), (23, 3)], .1)), 'hide', 1)
-    wound(c, m, -5, 5, C('plaster', 4), C('plaster', 2), C('plaster', 4))
-    dots(c, C('red', 2), (6, 7), (6, 8), (7, 7))
+    wound(c, m, -4, 4, C('canvas', 4), C('canvas', 2), C('canvas', 5), C('canvas', 2), C('canvas', 4))
+    lay(c, bent, [(10, 9), (12, 11), (11, 13)], .9, .6, 'canvas', 4)
+    dots(c, C('red', 2), (8, 8), (9, 8), (8, 9))
+    dots(c, C('red', 1), (9, 9))
 
 
 def windrunner_bow(c):
     """Horn, wood and sinew; the ribbon is already on its way."""
-    string(c, 23, 5)
-    half = [(10.5, 10.5), (10.6, 7.4), (13, 4.8), (17, 4.4), (20.5, 5), (23.4, 4), (25, 1.4)]
+    string(c, 23, 6)
+    half = [(7, 7), (9.6, 4.8), (14, 3.6), (18.6, 4.2), (22, 5.6), (24.6, 4.4), (25.4, 1.4)]
     for way in (half, flip(half)):
-        m = limb(way, 1.8, .8)
-        far = disc(*((25, 1.6) if way is half else (1.6, 25)), 3.2)
+        m = limb(way, 2, .8)
         c.fill(m, 'gilt', 3)
+        c.fill(m & ~move(m, 1, 1), 'gilt', 4)
         c.fill(m & ~move(m, -1, -1), 'umber', 1)
-        c.fill(m & far, 'ivory', 2)
-        c.fill(m & far & ~move(m, 1, 1), 'ivory', 3)
-    m = limb(half, 1.8, .8) | limb(flip(half), 1.8, .8)
-    wound(c, m, -4, 4, C('cocoa', 2), C('cocoa', 3))
-    for d in (-17, 17):
+        horn = m & disc(*((25.4, 2.4) if way is half else (2.4, 25.4)), 3.4)
+        c.fill(horn, 'ivory', 2)
+        c.fill(horn & ~move(m, 1, 1), 'ivory', 3)
+    m = limb(half, 2, .8) | limb(flip(half), 2, .8)
+    wound(c, m, -5, 5, C('cocoa', 2), C('cocoa', 3))
+    for d in (-16, 16):
         wound(c, m, d, d, C('oxblood', 3))
     lay(c, Cel.map, 1, 1, """
-        ll........
-        .lbl......
-        .dbbl.....
-        ...dbl....
-        ....dbll..
-        ll...dbbl.
-        .lbll..dbl
-        ..dbbl..db
-        ....dbll.d
-        ......dbbl
-        ........db""".split(), key(blue='..dbl'))
+        .ll.....
+        ..lbl...
+        l..dbb..
+        lbl.dbb.
+        .dbbldb.
+        ...dbbbl
+        .....dbb""".split(), key(blue='..dbl'))
 
 
 # ------------------------------------------------------------------ the staves and the wands, large
@@ -516,7 +515,7 @@ def starfall_staff(c):
     arm = [(15.5, 15.5), (18.5, 13), (18.5, 9), (16, 5.5)]
     for way in (arm, flip(arm)):
         lay(c, bent, way, 1.9, .6, 'blackiron', 2)
-    bar(c, 30, 34, 4, [C('gilt', t) for t in (4, 3, 2, 3, 1)])
+    bar(c, 30, 34, 4, [C('gilt', t) for t in (4, 3, 3, 2, 1)])
 
 
 def rime_staff(c):
@@ -546,12 +545,12 @@ def emberheart_staff(c):
     """An iron cage for it, and wool for the hands."""
     haft(c, 16, 'oxblood', 2)
     w = lambda s: 10 * np.sqrt(max(0, 1 - ((s - 15.5) / 12.6) ** 2))
-    slant(c, lambda s, d: None if not 3 <= s <= 28 or abs(d) > w(s) else C('flame', 3 if abs(d) + abs(s - 15) < 5 else 2 if abs(d) * 1.2 + abs(s - 15) < 9 else 1))
-    dots(c, C('ember', 2), (12, 5), (13, 6), (13, 7), (12, 6), (5, 12), (6, 13), (6, 12), (7, 13), (14, 11), (13, 11), (11, 14), (11, 13), (6, 5), (5, 6))
+    slant(c, lambda s, d: None if not 3 <= s <= 28 or abs(d) > w(s) else
+          C('flame', 3) if abs(d) + abs(s - 14) < 5 else C('flame', 2) if abs(d) * 1.2 + abs(s - 14) < 9 else C('flame', 1) if s < 21 else C('ember', 3))
     slant(c, lambda s, d: C('blackiron', 4 if d > 0 else 3) if 3 <= s <= 28 and abs(d) <= w(s) and (abs(d) > w(s) - 2 or abs(abs(d) - w(s) * .34) < .8) else None)
     form(c, disc(2.6, 2.6, 1.3), 'blackiron', 3)
     bar(c, 26, 29, 5, [C('blackiron', t) for t in (4, 3, 2, 1)])
-    slant(c, lambda s, d: C('plaster' if s % 5 else 'madder', 3 + (d > 0) + (s % 2) if s % 5 else 2) if 36 <= s <= 45 and abs(d) <= 4 else None)
+    slant(c, lambda s, d: C('madder' if s in (39, 40, 43) else 'plaster', (3 if d > 0 else 2) if s in (39, 40, 43) else 4 if d > -2 else 3) if 36 <= s <= 46 and abs(d) <= 4 else None)
 
 
 def quitters_staff(c):
@@ -572,9 +571,8 @@ def moon_wand(c):
     haft(c, 17, 'woad', 2, 2)
     moon = disc(10.2, 10.2, 9.2) & ~disc(6.6, 6.6, 7.6)
     form(c, moon, 'silver', 3)
-    lay(c, bent, [(13, 9), (12.5, 12.5), (9, 13)], 1, 1, 'silver', 2)
-    lay(c, ball, 9.6, 9.6, 2.7, 2.7, 'hoar', (5, 4, 3, 2))
-    dots(c, C('silver', 4), (12, 7), (7, 12))
+    lay(c, bent, [(13.4, 8.6), (13, 13), (8.6, 13.4)], 1.3, 1.3, 'silver', 2, line=('silver', 0))
+    lay(c, ball, 10, 10, 2.8, 2.8, 'hoar', (5, 4, 3, 2))
     bar(c, 33, 35, 5, [C('silver', t) for t in (4, 2, 1)])
     form(c, disc(24.6, 24.6, 1.8), 'silver', 3)
 
@@ -674,7 +672,8 @@ def keepsake_mortar(c):
         c.dot(x, y, INK)
         c.dot(x + 1, y, C('stone', 4))
     dots(c, C('soot', 1), (19, 19), (20, 18), (20, 17), (19, 18), (18, 20), (17, 20), (18, 19), (19, 24), (20, 24), (18, 24), (19, 23))
-    dots(c, C('stone', 1), (6, 23), (7, 24), (8, 23), (10, 23), (10, 24), (12, 24), (13, 23))
+    for x, y, u, v in ((6, 23, 7, 24), (9, 23, 8, 24), (11, 23, 12, 24)):
+        c.line(x, y, u, v, C('stone', 1))
 
 
 def keepsake_pail(c):
@@ -705,19 +704,21 @@ def canary(c):
         c.map(x - 2, 22, ['..r', '..r', '..r', 'rrr'], key(tile='..r'))
     tail = shape((18, 15), (25, 19), (26, 21), (25, 22), (26, 24), (23, 23), (20, 22), (15, 21))
     form(c, tail, 'gold', 2)
-    c.line(20, 18, 25, 22, C('gold', 1))
+    c.line(21, 20, 25, 22, C('gold', 1))
     head, belly = ellipse(28, 28, 10.8, 8.4, 5.7, 5.3), ellipse(28, 28, 12.6, 15.8, 8.6, 7.2)
     tuft = shape((9, 4), (10, 1), (12, 4)) | shape((11, 4), (14, 1), (14, 5)) | shape((13, 4), (17, 3), (15, 7))
-    c.fill(belly, 'gold', np.select([(xx - 11) / 9 + (yy - 14) / 8 < t for t in (-1.1, .3, 1)], [5, 4, 3], 2))
+    c.fill(belly, 'gold', np.select([(xx - 11) / 9 + (yy - 14) / 8 < t for t in (-1.1, .55, 1.1)], [5, 4, 3], 2))
     c.fill(head | tuft, 'gold', np.select([(xx - 10.5) / 5.5 + (yy - 8) / 5.5 < t for t in (-.75, .75)], [5, 4], 3))
-    c.map(13, 13, """
-        ..333.....
-        .355443...
-        35444444..
-        3544444433
-        .324444432
-        ..32444322
-        ...3322222""".split(), key(gold='..2345'))
+    c.map(12, 12, """
+        ..2222......
+        .23333222...
+        2354443332..
+        23554444333.
+        .2355444433.
+        ..2334544332
+        ...223344332
+        .....2223322
+        ........222.""".split(), key(gold='..2345'))
     c.map(2, 5, """
         .......bb.
         .....bbb..
@@ -726,8 +727,7 @@ def canary(c):
         oooo.kkk..
         orrr......
         .rr.......""".split(), {**key(tile='..r.o', gold='.b', ivory='....w'), 'k': INK})
-    for x, y in ((6, 14), (8, 17)):
-        c.map(x, y, ['33.', '.33'], key(gold='...3'))
+    c.map(7, 15, ['33..', '.33.', '....', '33..', '.33.'], key(gold='...3'))
 
 
 LARGE = {n: lambda c, draw=globals()[n]: (draw(c), bare(c)) for n in SMALL if n in globals()}
