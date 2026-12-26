@@ -15,5 +15,5 @@ plate | the message's plate over the dock while it's up: its tag, or its words w
 prompt | the E prompt while it shows: shown over the faced spot, shown over <id> over a villager (PIX-690: facing the board, it stood over Pip) (PIX-465: it waits while a word rises through it, and comes back)
 quill | the quill by the clock: the times it wrote of the saves made this session (moments write, the quiet autosaves don't), and slept when the last was a night's sleep, Saved under it: 1/3 slept (PIX-302 step 4)
 skillfx | the skills' and weapons' strips asked for on this visit, each once, in order, then how many sprites were drawn (none with motion reduced, the soft glow in their place): fireball,fire_burst drawn 2 (PIX-396)
-skillrow | the HUD's skills and potions by the Menu: shown, resting (faded away in calm play, HudDock.rests) or fading between the two
+skillrow | the HUD's skills and potions by the Menu: shown, resting (faded away in calm play, HudSlots.rests) or fading between the two
 toast | the battle log's line on the screen (PIX-343): its boxes, their lines, and fits, or what's wrong: off (the screen), tracker (on the objective's line), dock, plate (the message plate up too), arrow (the quest arrow drawn over it): 1 box, 1 line, fits; hidden while a conversation or screen holds the world (PIX-484)
