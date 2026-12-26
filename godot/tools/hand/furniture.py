@@ -1375,16 +1375,17 @@ def pegs(w):
 
 
 def shelf_own():
-    """A dresser cleared for what is won: one deep bay, a strip of brass under each of its three places."""
+    """A dresser cleared for what is won: three bays lined with red felt, a strip of brass under each."""
     c, yy, xx, cx, y1 = piece(3, 1, 20)
     x1 = 47
-    c.rect(2, 3, x1, y1, C(OAK, 2)); c.rect(4, 5, x1 - 2, 23, C(OAK, 0))
-    for x in (11, 17, 24, 30, 37, 42):
-        c.rect(x, 5, x, 22, C('ink', 0))
+    c.rect(2, 3, x1, y1, C(OAK, 2)); c.rect(4, 5, x1 - 2, 23, C('wine', 1)); c.fill((xx >= 4) & (xx <= x1 - 2) & (yy >= 5) & (yy <= 22) & (noise(c.h, c.w, 6, 21) > .56), 'wine', 0)
+    c.rect(4, 5, x1 - 2, 7, C('wine', 0)); c.rect(4, 5, x1 - 2, 5, C('ink', 0)); c.rect(4, 5, 4, 22, C('ink', 0)); c.rect(5, 21, x1 - 2, 22, C('wine', 2))
+    for x in (18, 32):
+        c.rect(x, 5, x, 22, C(OAK, 1)); c.rect(x + 1, 6, x + 1, 22, C('ink', 0))
     c.rect(2, 3, 2, y1, C(OAK, 4)); c.rect(3, 3, 3, y1, C(OAK, 2)); c.rect(x1, 3, x1, y1, C(OAK, 0)); c.rect(x1 - 1, 3, x1 - 1, y1, C(OAK, 2))
     c.rect(4, 23, x1 - 2, 23, C(OAK, 4)); worn(c, 4, x1 - 2, 23, 12, 7); c.rect(4, 24, x1 - 2, 25, C(OAK, 2)); c.rect(4, 26, x1 - 2, 26, C(OAK, 0))
     for x, wide in ((10, 3), (25, 4), (40, 3)):
-        c.rect(x - wide, 24, x + wide, 24, C('gilt', 2)); c.rect(x - wide, 25, x + wide, 25, C('gilt', 0)); c.dot(x - wide + 1, 24, C('gilt', 3))
+        c.rect(x - wide, 24, x + wide, 24, C('gilt', 3)); c.rect(x - wide, 25, x + wide, 25, C('gilt', 1)); c.dot(x - wide + 1, 24, C('gilt', 4))
     for a, b in ((4, 17), (19, 31), (33, 45)):
         panel(c, a, 27, b, y1 - 2, OAK, 2); strokes(c, a + 1, 28, b - 1, y1 - 3, a, 20, (4, 8), .2); c.dot((a + b) // 2, 28, C('gilt', 2)); c.dot((a + b) // 2, 29, C('gilt', 0))
     c.rect(2, y1 - 1, x1, y1, C(OAK, 1))
@@ -1472,8 +1473,126 @@ def notice_dagger():
     return out, {'foot': [10, 18], 'cells': [1, 1]}
 
 
+def coal_bed(frame):
+    """Where the long work is heated: a stone trough no higher than a knee, no hood over it, the tongs where he let go of them."""
+    c, yy, xx, cx, y1 = piece(3, 1, 8)
+    rubble(c, 2, 15, 47, y1, 131, 2, 5, (7, 13))
+    c.shade((xx >= 44) & (yy > 14), -1); c.rect(2, y1, 47, y1, C(S, 0))
+    c.rect(2, 2, 47, 15, C(S, 2)); c.rect(2, 2, 47, 2, C(S, 4)); c.rect(2, 3, 47, 3, C(S, 3)); c.rect(2, 2, 3, 15, C(S, 3)); worn(c, 2, 47, 2, 14)
+    trough = (xx >= 5) & (xx <= 44) & (yy >= 4) & (yy <= 12)
+    c.fill(trough, 'ink', 0); c.fill(trough & (yy < 6), 'ember', 0)
+    coals(c, 6, 43, 4, 12, frame, 33, 1.2)
+    fire(c, 16, 9, frame, .42); fire(c, 33, 10, frame + 3, .34)
+    for x, n, ramp, t in ((22, 9, 'flame', 2), (23, 7, 'flame', 3)):                                                                            # a bar coming to heat
+        c.rect(x, 9 + (x > 22), x + n, 9 + (x > 22), C(ramp, t)); c.glow[9 + (x > 22), x:x + n + 1] = C(ramp, t)
+    c.rect(2, 13, 47, 14, C(S, 3)); c.rect(2, 13, 47, 13, C(S, 4)); worn(c, 2, 47, 13, 18); c.rect(2, 15, 47, 15, C(S, 1)); c.rect(2, 16, 47, 16, C(S, 0))
+    for x in (9, 21, 30, 41):
+        c.rect(x, 13, x, 15, C(S, 1))
+    lay(c, lambda n: (n.line(34, 10, 41, 15, C(IRON, 3)), n.line(35, 9, 42, 14, C(IRON, 4)), n.line(41, 15, 45, 20, C(IRON, 3)), n.line(42, 14, 44, 21, C(IRON, 2))), line=(S, 0))
+    c.rect(33, 9, 35, 10, C('flame', 1)); c.glow[9:11, 33:36] = C('flame', 1)
+    return c
+
+
+def cask_end(c, x, y, r, turned, tap=False):
+    """A cask on its side, its head to us: the hoop, the staves' ends, the boards of the head set back in them, a batten across."""
+    yy, xx = np.mgrid[0:c.h, 0:c.w]
+    back = ellipse(c.h, c.w, x, y - 3, r - .4, r - .2)
+    c.fill(back, 'hide', 1); c.fill(back & ~move(back, 1, 1), 'hide', 3); c.fill(back & (yy < y - r) & (yy > y - r - 2), IRON, 2)
+    rim = ellipse(c.h, c.w, x, y, r, r)
+    c.fill(rim, IRON, 1); c.fill(rim & ~move(rim, 1, 1), IRON, 4); c.fill(rim & move(rim, 1, 1) & ~move(rim, 2, 2), IRON, 3)
+    wood = ellipse(c.h, c.w, x, y, r - 1, r - 1)
+    c.fill(wood, 'hide', 3); c.fill(wood & (xx + yy > x + y + r * .7), 'hide', 2)
+    head = ellipse(c.h, c.w, x, y, r - 2, r - 2)
+    across = (xx - x) * np.cos(turned) + (yy - y) * np.sin(turned)
+    c.fill(head, 'hide', 2); c.fill(head & (np.abs((across + 20) % 4) < .75), 'hide', 1); c.fill(head & ~move(head, 1, 1), 'cocoa', 1)
+    along = (yy - y) * np.cos(turned) - (xx - x) * np.sin(turned)
+    c.fill(head & (np.abs(along) < 1.2), 'hide', 3); c.fill(head & (along >= 1.2) & (along < 2.1), 'hide', 0)
+    c.dot(int(x), int(y) + 3, C('cocoa', 0))
+    if tap:
+        c.map(int(x) - 1, int(y) + 2, ['=9', '98', '.7', '.8'], K)
+
+
+def casks():
+    """Three on a cradle: cider, cider, and one of vinegar that was cider."""
+    c, yy, xx, cx, y1 = piece(2, 1, 13)
+    for x in (3, 14, 26):
+        c.rect(x, y1 - 3, x + 3, y1, C(OAK, 1)); c.rect(x, y1 - 3, x + 3, y1 - 3, C(OAK, 3))
+    c.rect(2, y1 - 1, 31, y1, C(OAK, 1)); c.rect(2, y1 - 1, 31, y1 - 1, C(OAK, 2))
+    lay(c, lambda n: cask_end(n, 17, 11, 7.2, .5), line=('cocoa', 0))
+    lay(c, lambda n: cask_end(n, 9, 21, 7.4, -.35, True), line=('cocoa', 0)); lay(c, lambda n: cask_end(n, 24.5, 21, 7.4, .12), line=('cocoa', 0))
+    return stand(c, 2, 1)
+
+
+def counter_candle():
+    """A cell of the counter with the shop's one candle on it, in its own old wax."""
+    under, said = counter('mid')
+    c = Cel(18, 30)
+    c.put(under, 0, 8)
+    c.rect(6, 12, 11, 13, C('gilt', 1)); c.rect(6, 12, 10, 12, C('gilt', 3)); c.rect(6, 14, 11, 14, C(T, 1))
+    lay(c, lambda n: candle(n, 8, 11, 5), line=('ink', 0))
+    return c, {'foot': [9, 29], 'cells': [1, 1], 'cell': [1, 9, 16, 20], 'flame': [8, 4]}
+
+
+BEDS = [  # what grows where in the raised bed: (middle x, middle y, how it grows, ramp, tone, height, its flower or none)
+    (10, 11, 'spire', 'moss', 2, 8, ('gloom', 3)), (24, 10, 'dome', 'khaki', 2, 4, None), (38, 11, 'blade', 'moss', 3, 7, ('ivory', 3)), (54, 10, 'fern', 'moss', 2, 8, None),
+    (7, 21, 'dome', 'moss', 2, 4, ('gilt', 3)), (20, 22, 'blade', 'khaki', 3, 5, None), (33, 21, 'dome', 'moss', 3, 4, None), (45, 21, 'spire', 'khaki', 2, 6, ('wine', 3)), (57, 23, 'dome', 'moss', 1, 4, ('ivory', 4))]
+
+
+def grown(c, x, y, how, ramp, t, high, bloom, g):
+    """One plant with its foot on row `y`, in the way its kind has."""
+    if how == 'dome':
+        c.rect(x - 2, y - 1, x + 2, y, C(ramp, max(0, t - 2))); c.rect(x - 2, y - 2, x + 1, y - 1, C(ramp, t - 1)); c.rect(x - 1, y - 3, x + 1, y - 2, C(ramp, t)); c.dot(x - 1, y - 3, C(ramp, t + 1)); c.dot(x + 2, y - 2, C(ramp, t))
+        if bloom and g.random() < .45:
+            c.dot(x, y - 3, C(*bloom)); c.dot(x + 2, y - 2, C(bloom[0], bloom[1] - 1))
+        return
+    for i, lean in enumerate((-2, 0, 2, 1, -1) if how == 'blade' else (0,)):
+        h = high - abs(lean) - int(g.integers(0, 2))
+        c.line(x + (lean > 0), y, x + lean, y - h, C(ramp, max(0, t - 1 + (lean <= 0)))); c.dot(x + lean, y - h, C(ramp, t + 1))
+    if how == 'blade':
+        if bloom and g.random() < .4:
+            c.rect(x, y - high - 1, x + 1, y - high, C(*bloom)); c.dot(x + 1, y - high, C(bloom[0], bloom[1] - 1))
+        return
+    for k in range(1, high):
+        side = 1 if k % 2 else -1
+        if how == 'fern':
+            w = 1 + (high - k) // 3
+            for i in range(1, w + 1):
+                c.dot(x + side * i, y - k - (i == w), C(ramp, t + (side < 0) - (k < 3)))
+        elif k < high * .55:
+            c.dot(x + side, y - k, C(ramp, t)); c.dot(x + side * 2, y - k - 1, C(ramp, t - (side > 0)))
+        elif bloom:
+            c.dot(x, y - k, C(*bloom)); c.dot(x + side, y - k, C(bloom[0], max(0, bloom[1] - 1 + (side < 0))))
+
+
+def herb_bed():
+    """Oak boards round the best soil of the valley, higher than a hare reaches; the labels are in Vex's hand, so nobody can read them."""
+    c, yy, xx, cx, y1 = piece(4, 2, 9)
+    c.rect(2, 6, 63, 9, C(OAK, 2)); c.rect(2, 6, 63, 6, C(OAK, 4)); worn(c, 2, 63, 6, 4, 9); c.rect(2, 9, 63, 9, C(OAK, 0))
+    soil = (xx >= 4) & (xx <= 61) & (yy >= 9) & (yy <= 31)
+    n = noise(c.h, c.w, 5, 19)
+    c.fill(soil, 'soil', tidy(np.where(n > .62, 2, np.where(n < .3, 0, 1)), soil, 2)); c.fill(soil & (yy < 11), 'soil', 0)
+    c.rect(2, 6, 3, 31, C(OAK, 3)); c.rect(2, 6, 2, 31, C(OAK, 4)); c.rect(62, 6, 63, 31, C(OAK, 2)); c.rect(62, 7, 62, 31, C(OAK, 1))
+    g = rng(23)
+    for y in range(13, 32):
+        for x in sorted(range(6, 60), key=lambda _: g.random())[:11]:
+            far = sorted((((x - bx) * .8) ** 2 + ((y - 4 - by) * 1.25) ** 2 + float(g.integers(0, 14)), i) for i, (bx, by, *_) in enumerate(BEDS))
+            if far[1][0] - far[0][0] > 16 and g.random() < .82:
+                grown(c, x, y, *BEDS[far[0][1]][2:], g)
+    for x, y in ((16, 30), (40, 18), (50, 31)):                               # the labels
+        c.rect(x + 1, y - 3, x + 1, y, C('hide', 2)); c.rect(x, y - 6, x + 3, y - 3, C('ivory', 3)); c.rect(x, y - 6, x + 3, y - 6, C('ivory', 4)); c.rect(x + 1, y - 4, x + 2, y - 4, C('ivory', 0)); c.dot(x + 3, y - 3, C('ivory', 1))
+    lay(c, lambda n: n.map(28, 23, ['.43.', '.43.', '.32.', '..d.', '.dcb', '.dcb', '.dcb', '..b.'], K), line=('soil', 0))
+    slats(c, 2, 34, 63, y1, 81, OAK, 2, (9, 15)); top(c, 2, 31, 63, 32, 83, 1, OAK, 3)
+    c.rect(2, 34, 63, 34, C(OAK, 0)); c.rect(2, y1, 63, y1, C(OAK, 0))
+    for x in (2, 31, 61):
+        c.rect(x, 31, x + 2, y1, C(OAK, 3)); c.rect(x, 31, x, y1, C(OAK, 4)); c.rect(x + 2, 32, x + 2, y1, C(OAK, 1)); c.dot(x + 1, 35, C(IRON, 1))
+    for x, y in ((9, 33), (10, 34), (24, 33), (47, 33), (48, 34), (55, 33)):  # what leans over the edge
+        c.dot(x, y, C('moss', 2 + x % 2))
+    return stand(c, 4, 2)
+
+
 def laid():
-    return {**{'pegs_%d' % w: pegs(w) for w in (2, 3)}, **{'herb_trough_%d' % n: herb_trough(n) for n in range(1, 5)}, 'shelf_own': shelf_own(),
+    return {**{'pegs_%d' % w: pegs(w) for w in (2, 3)}, **{'herb_trough_%d' % n: herb_trough(n) for n in range(1, 5)}, 'shelf_own': shelf_own(), 'casks': casks(), 'counter_candle': counter_candle(), 'herb_bed': herb_bed(),
+            'coal_bed': stand([coal_bed(i) for i in range(4)], 3, 1, flame=[24, 9]),
             'desk_orders': desk_orders(False), 'desk_orders_shut': desk_orders(True), 'desk_counting': desk_counting(), 'notice_dagger': notice_dagger()}
 
 

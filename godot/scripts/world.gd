@@ -825,7 +825,9 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 	folk.keep_hours(true)
 	# Held to the map at once, or eased back to it where nothing cuts (the
 	# maps beside a map drawn again come back in a moment).
-	camera_rig.set_bounds(Rect2(Vector2.ZERO, Vector2(next.size * TILE)), Passage.does(how, Passage.PLACED))
+	# A room is drawn a row over its cells, its back wall's coping.
+	var bounds := Rect2(Vector2.ZERO, Vector2(next.size * TILE)).grow_side(SIDE_TOP, TILE if RoomArt.is_room(next.id) else 0)
+	camera_rig.set_bounds(bounds, Passage.does(how, Passage.PLACED))
 	if staged:
 		await _held_frame()
 	# What the hero's back brings (a frame's end from now: an arrival under

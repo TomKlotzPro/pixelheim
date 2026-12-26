@@ -12,9 +12,11 @@ const FIRE_FPS := 8.0
 ## A glass of brew's or a boiling pot's light round it.
 const BREW := Color(0.62, 1.0, 0.55)
 ## What burns by day too, its fire seen whatever the light: a hearth or a
-## forge warms the whole room, a still's or a pot's fire the floor before it.
-const HEARTHS := ["hearth", "hearth_home", "forge_hearth"]
+## forge warms the whole room, a still's or a pot's fire the floor before it,
+## this far.
+const HEARTHS := ["hearth", "hearth_home", "forge_hearth", "coal_bed"]
 const POTS := {"cauldron": BREW, "cauldron_2": Lights.FIRE, "still": Lights.FIRE}
+const POT_REACH := 40.0
 ## A fire gone out (PIX-543): what glowed of it, dark as the mouth round it.
 const COLD := Color(0.13, 0.1, 0.17)
 ## The short shade a piece throws on the floor, down and to its right, as the
@@ -70,12 +72,20 @@ static func _build_room(view: MapView, data: MapData) -> Node2D:
 			root.add_child(set_down)
 			var still := _draw(set_down, piece)
 			if way == "flat" and frost != null:
-				still.material = frost
+				still.material = frost if piece["name"] != "stairwell" else _iced(frost)
 			_hang(set_down, piece)
 	for piece: Dictionary in view.room["pieces"]:
 		if piece["way"] == "stands":
 			_shade(root, piece)
 	return root
+
+
+## The stair itself in its `frost`: its kerb and its steps gone cold, no rime
+## over them, so the way down reads.
+static func _iced(frost: ShaderMaterial) -> ShaderMaterial:
+	var kerb := frost.duplicate() as ShaderMaterial
+	kerb.set_shader_parameter("stair_half", float(TILE))
+	return kerb
 
 
 ## The room's shell, a row above its cells (the back wall's coping), in blocks
@@ -197,7 +207,7 @@ static func _burn(view: MapView, root: Node2D, piece: Dictionary, still: Node2D)
 	else:
 		for flame: String in ["flame", "flame2"]:
 			if said.has(flame):
-				view._add_candle(root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE))
+				view._add_candle(root.position + corner + _point(said[flame]), POTS.get(piece["name"], Lights.CANDLE), POT_REACH if always else MapView.CANDLE_REACH)
 
 
 static func _point(at: Array) -> Vector2:

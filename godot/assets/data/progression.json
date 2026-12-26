@@ -142,7 +142,7 @@
       "reading": {
         "sceneId": "hale_order_book",
         "mapId": "keep",
-        "rect": [6, 4, 2, 4],
+        "rect": [6, 4, 3, 2],
         "name": "Captain Hale's order book",
         "lines": [
           "(Captain Hale's order book lies open on his table, the ink gone brown. The last page is fifty years old.)",

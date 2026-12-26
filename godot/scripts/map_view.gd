@@ -273,7 +273,7 @@ const HAMLET_FOOT := Rect2(2, 5, 12, 11)
 const WINDOW_SPILL := 48.0
 const SUN_REACH := 64.0
 ## A candle's or a sconce's light in a room at night, and its halo.
-const CANDLE_REACH := 60.0
+const CANDLE_REACH := 80.0
 const CANDLE_HALO := 6
 const CANDLE_HALO_PEAK := 0.45
 ## A room's hearth's or forge's warmth, how far it reaches (PIX-582: a
@@ -805,9 +805,9 @@ func _add_hearth(at: Vector2) -> void:
 ## A candle's or a sconce's flame at `at` (PIX-311), or a small fire's of
 ## another `color`: lit at night, a halo round it and its light on the floor
 ## round it.
-func _add_candle(at: Vector2, color := Lights.CANDLE) -> void:
+func _add_candle(at: Vector2, color := Lights.CANDLE, reach := CANDLE_REACH) -> void:
 	var halo := _add_halo(at, CANDLE_HALO, CANDLE_HALO_PEAK, HALO_TINT if color == Lights.CANDLE else color)
-	var light := Lights.make(at + Vector2(0, TILE / 2.0), CANDLE_REACH, color, Lights.CANDLE_ENERGY, true)
+	var light := Lights.make(at + Vector2(0, TILE / 2.0), reach, color, Lights.CANDLE_ENERGY, true)
 	props.add_child(light)
 	halo.set_meta("light", light)
 	flames.append(halo)
