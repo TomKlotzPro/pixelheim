@@ -298,3 +298,24 @@ func test_a_stead_stands_whole_whatever_the_day() -> void:
 	assert_eq(view.get_meta("ash_ruins")["pieces"].size(), _laid()["laid"]["pieces"].size(), "every piece laid on day %d" % day)
 	for cell: Vector2i in view.patches:
 		assert_false(under.has(cell), "no patch under a stead at %s on day %d" % [cell, day])
+
+
+## A farm that has come back stands in green, not in the ash: only ash turns,
+## by its walls first, and its line is no ruler's.
+func test_the_land_round_a_farm_comes_back_with_it() -> void:
+	var grid := MapData.load_by_id(AshRuins.MAP).grid
+	for stead: Dictionary in AshRuins.STEADS:
+		var green := AshRuins.greened(grid, stead)
+		assert_gt(green.size(), 40, "%s's land" % stead["farm"])
+		for cell: Vector2i in green:
+			assert_eq(grid[cell], "ash", "only ash heals (%s)" % cell)
+		for look: String in ["earth", "grass", "meadow"]:
+			assert_has(green.values(), look)
+		var straight := 0
+		var most := 0
+		for x: int in green.keys().map(func(cell: Vector2i) -> int: return cell.x):
+			for y in range(0, 40):
+				var edge: bool = green.has(Vector2i(x, y)) and not green.has(Vector2i(x - 1, y)) and grid.get(Vector2i(x - 1, y), "") == "ash"
+				straight = straight + 1 if edge else 0
+				most = maxi(most, straight)
+		assert_lte(most, 4, "%s's west side bends" % stead["farm"])

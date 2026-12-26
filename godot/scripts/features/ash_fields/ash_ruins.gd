@@ -16,8 +16,9 @@ extends MapLayer
 ## the widest ring's reach, so a farm comes back with the lamp its story
 ## names (`found`'s `lamp`), the day that lamp's ground is whole: grass
 ## through the floor, ivy up the chimney, flowers in the hearth, a nest on a
-## stud, its dead apple trees in blossom. Its keepsake home as well, what its line says (`remembers`) is
-## there to be seen: a sign, a horseshoe, a pot, herbs, a boot.
+## stud, its dead apple trees in blossom, and the ash round it green again
+## (`greened`). Its keepsake home as well, what its line says (`remembers`)
+## is there to be seen: a sign, a horseshoe, a pot, herbs, a boot.
 ## What stands blocks open ground only, never a road, a portal, a pack's
 ## home, a chest or a way (Hamlet.fits, piece by piece in order: no way
 ## closed), and keeps clear of every waystation's and signpost's cell
@@ -79,6 +80,11 @@ const YOUNG := ["sapling_2", "sapling_1", "apple"]
 ## Which of the cinders' spots the ember under a beam glows at
 ## (GroundDetail.VARIANTS).
 const EMBER := 2
+## How far round a farm come back the land heals with it, in cells; how many
+## of them a bend of its line takes, and how far it swings.
+const GREENED := 3
+const GREENED_BENDS := 2.3
+const GREENED_SWING := 5.0
 ## A find's glint at its door (PIX-457: the Vault's glint, dark most of its
 ## beats and five pixels at most, was lost unless zoomed): a pale star that
 ## stays lit at GLINT_AT in the door's cell, bigger than the Ash's cinders,
@@ -229,23 +235,51 @@ func plan(view: MapView, slices: Slicer) -> void:
 		var laid := lay(view.data, kept, view.healed)
 		for cell: Vector2i in laid["blocks"]:
 			view.data.covered[cell] = true
-		come_back(laid, Lamps.now(MAP), GameState.progression.quests)
+		for i in come_back(laid, Lamps.now(MAP), GameState.progression.quests):
+			view.healed.merge(greened(view.data.grid, STEADS[i]))
 		view.set_meta("ash_ruins", laid))
 
 
 ## The farms of `laid` that have come back: each whose lamp's ground is whole
 ## among `rings`; their dead trees with them, "in_leaf" (a young one stands
 ## only where the ground itself has healed). In `laid`'s "home", those whose
-## keepsake is home too (`entries`).
-static func come_back(laid: Dictionary, rings: Array[Dictionary], entries: Dictionary) -> void:
+## keepsake is home too (`entries`). Which of STEADS came back.
+static func come_back(laid: Dictionary, rings: Array[Dictionary], entries: Dictionary) -> Array[int]:
+	var back: Array[int] = []
 	laid["home"] = [] as Array[int]
 	for piece: Dictionary in laid["pieces"]:
 		var quest := Quests.keepsake_of(MAP, STEADS[piece["stead"]]["door"])
 		if Quests.lamp_whole(quest, rings):
 			piece["in_leaf"] = true
 			piece["mended"] = piece["mended"] or piece["kind"] != "tree"
-			if piece["kind"] == "floor" and Quests.remembered(quest, entries, rings) != "":
-				laid["home"].append(piece["stead"])
+			if piece["kind"] == "floor":
+				back.append(piece["stead"])
+				if Quests.remembered(quest, entries, rings) != "":
+					laid["home"].append(piece["stead"])
+	return back
+
+
+## The ash of `grid` round the farm `stead` once it has come back, healed as
+## round a lamp (Lamps.LOOKS): flowers by its walls, its cart and its fence,
+## then grass, then bare earth some GREENED cells off, on a line that wanders.
+## Drawn only: no ring of a lamp's, so nothing shelters there.
+static func greened(grid: Dictionary, stead: Dictionary) -> Dictionary:
+	var out := {}
+	var yard: Array[Rect2i] = [stead["frame"], stead["paddock"], Rect2i(stead["cart"], Vector2i(2, 1))]
+	var land := yard[0].merge(yard[1]).merge(yard[2]).grow(GREENED + 2)
+	for y in range(land.position.y, land.end.y):
+		for x in range(land.position.x, land.end.x):
+			var cell := Vector2i(x, y)
+			if grid.get(cell, "") != "ash":
+				continue
+			var off := INF
+			for rect in yard:
+				off = minf(off, Vector2(cell - cell.clamp(rect.position, rect.end - Vector2i.ONE)).length())
+			off += (DungeonLook.noise(cell / GREENED_BENDS, 397) - 0.5) * GREENED_SWING
+			var grown := mini(GREENED + 1 - roundi(off), Lamps.FLOWERS)
+			if grown > 0:
+				out[cell] = Lamps.LOOKS[grown]
+	return out
 
 
 func build(view: MapView, slices: Slicer) -> void:
