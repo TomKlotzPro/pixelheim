@@ -1,24 +1,28 @@
 class_name Telegraph
 ## areas: combat dungeon
 ## A danger marked on the ground before it lands (PIX-150, shared by the
-## bosses and, PIX-155, the elites): a red shape with a bright edge (hazard
-## stripes with a dark outline under clear warnings, PIX-160) that pulses
-## for its tell, then calls `strike` with the shape so the caster can hurt
-## whoever still stands in it, then flashes and fades. Shape helpers build
-## the usual lines and circles in map pixels.
+## bosses and, PIX-155, the elites): within a bright edge the ground cracks
+## open from where the blow comes, and the cracks reach the edge as it lands
+## (telegraph.gdshader); hazard stripes with a dark outline that pulse, under
+## clear warnings (PIX-160). It then calls `strike` with the shape so the
+## caster can hurt whoever still stands in it, flares and cools. Shape helpers
+## build the usual lines and circles in map pixels.
 
-const COLOR := Color(1.0, 0.18, 0.08, 0.36)
-## How opaque it pulses, at its height and as it strikes: its red stands off
-## a night's blue ground as far as it stood off a green one.
+const SHADER := preload("res://shaders/telegraph.gdshader")
+## How long the struck ground takes to cool, and how round a band's corners
+## are.
+const COOLS := 0.45
+const CORNER := 3.0
+## How opaque the stripes pulse, at their height and as they strike.
 const PULSE := 0.7
 const PULSE_LOW := 0.4
 ## The group every mark is in, its `strikes_at` when it strikes (GameClock
 ## seconds): what the harness's hero rolls by (`--roll`).
 const TOLD := "told"
-const EDGE := Color(1.0, 0.62, 0.2, 0.95)
 ## The ground about to turn, where nobody is struck (mark's `turns`).
 const TURN := Color(0.2, 0.62, 1.0, 0.26)
-const TURN_EDGE := Color(0.7, 0.94, 1.0, 0.95)
+## How many points a circle is drawn with.
+const POINTS := 20
 
 
 ## Draws `shape` over the ground (under everyone standing on it) and strikes
@@ -30,39 +34,24 @@ const TURN_EDGE := Color(0.7, 0.94, 1.0, 0.95)
 static func mark(world: World, shape: PackedVector2Array, tell: float, strike: Callable, heard := true, turns := false) -> Polygon2D:
 	var shown := Polygon2D.new()
 	shown.polygon = shape
-	shown.color = TURN if turns else COLOR
 	var clear := GameState.settings.clear_warnings
-	# Clear warnings (PIX-160): hazard stripes and a dark outline, read by
-	# their pattern rather than their red.
 	if clear:
-		shown.texture = _stripes()
-		shown.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-		shown.color = Color(1, 1, 1, 0.5)
-		var outline := Line2D.new()
-		outline.points = shape
-		outline.closed = true
-		outline.width = 4.0
-		outline.default_color = UiStyle.NIGHT
-		shown.add_child(outline)
-	# A bright edge so the mark reads on grass, stone and water alike.
-	var edge := Line2D.new()
-	edge.points = shape
-	edge.closed = true
-	edge.width = 2.0 if clear else 1.5
-	edge.default_color = UiStyle.GOLD if clear else TURN_EDGE if turns else EDGE
-	shown.add_child(edge)
-	# A warning reads in the dark as by day (PIX-221).
-	Lights.unshade(shown)
+		_stripe(shown)
+	else:
+		shown.material = _ground(shape, turns)
 	under_actors(world, shown)
 	if not turns:
 		shown.add_to_group(TOLD)
 	shown.set_meta("strikes_at", GameClock.played() + tell)
 	if heard:
 		Sound.play("mark")
-	var pulse := shown.create_tween()
-	pulse.tween_property(shown, "color:a", PULSE, tell * 0.5)
-	pulse.tween_property(shown, "color:a", PULSE_LOW, tell * 0.5)
-	pulse.tween_callback(func() -> void:
+	var telling := shown.create_tween()
+	if clear:
+		telling.tween_property(shown, "color:a", PULSE, tell * 0.5)
+		telling.tween_property(shown, "color:a", PULSE_LOW, tell * 0.5)
+	else:
+		telling.tween_method(_goes(shown, "told"), 0.0, 1.0, tell)
+	telling.tween_callback(func() -> void:
 		# Taken back this very frame (cancel), and not gone yet.
 		if shown.is_queued_for_deletion():
 			return
@@ -72,11 +61,56 @@ static func mark(world: World, shape: PackedVector2Array, tell: float, strike: C
 		if heard:
 			Sound.play("strike")
 		var flash := shown.create_tween()
-		flash.tween_property(shown, "color", Color(1, 1, 1, 0.95) if clear or turns else Color(1.0, 0.75, 0.3, 0.7), 0.06)
-		flash.tween_property(shown, "color:a", 0.0, 0.25)
+		if clear:
+			flash.tween_property(shown, "color", Color(1, 1, 1, 0.95), 0.06)
+			flash.tween_property(shown, "color:a", 0.0, 0.25)
+		else:
+			flash.tween_method(_goes(shown, "spent"), 0.01, 1.0, COOLS)
 		flash.tween_callback(shown.queue_free)
 	)
 	return shown
+
+
+static func _goes(shown: Polygon2D, how: String) -> Callable:
+	return func(far: float) -> void: (shown.material as ShaderMaterial).set_shader_parameter(how, far)
+
+
+## Clear warnings (PIX-160): hazard stripes, a dark outline and a gold edge,
+## read by their pattern rather than their red, in the dark as by day.
+static func _stripe(shown: Polygon2D) -> void:
+	shown.texture = _stripes()
+	shown.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	shown.color = Color(1, 1, 1, 0.5)
+	for one: Array in [[4.0, UiStyle.NIGHT], [2.0, UiStyle.GOLD]]:
+		var line := Line2D.new()
+		line.points = shown.polygon
+		line.closed = true
+		line.width = one[0]
+		line.default_color = one[1]
+		shown.add_child(line)
+	Lights.unshade(shown)
+
+
+## The cracking ground of `shape`, one of `circle`'s or of `band`'s.
+static func _ground(shape: PackedVector2Array, turns: bool) -> ShaderMaterial:
+	var middle := Vector2.ZERO
+	for point in shape:
+		middle += point / shape.size()
+	var material := ShaderMaterial.new()
+	material.shader = SHADER
+	material.set_shader_parameter("middle", middle)
+	material.set_shader_parameter("cold", turns)
+	if shape.size() == 4:
+		var side := shape[1] - shape[0]
+		var size := Vector2(side.length(), shape[0].distance_to(shape[3])) / 2.0
+		var corner := minf(CORNER, minf(size.x, size.y))
+		material.set_shader_parameter("along", side.normalized())
+		material.set_shader_parameter("half_size", size - Vector2.ONE * corner)
+		material.set_shader_parameter("round_by", corner)
+	else:
+		# Within the straight sides it is drawn with.
+		material.set_shader_parameter("round_by", middle.distance_to(shape[0]) * cos(PI / shape.size()))
+	return material
 
 
 ## Takes back a mark that hasn't struck yet (PIX-440: a stun broke the attack
@@ -114,8 +148,8 @@ static func _stripes() -> ImageTexture:
 
 static func circle(center: Vector2, radius: float) -> PackedVector2Array:
 	var points := PackedVector2Array()
-	for i in 20:
-		points.append(center + Vector2.RIGHT.rotated(TAU * i / 20.0) * radius)
+	for i in POINTS:
+		points.append(center + Vector2.RIGHT.rotated(TAU * i / POINTS) * radius)
 	return points
 
 
