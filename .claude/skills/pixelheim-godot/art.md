@@ -56,12 +56,13 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 
 1. Draw it in the `things_*.py` it belongs to and run `things.py`. A twin named the same and `_snow` is worn by itself where snow lies.
 2. Wider than a cell: a line in `HamletArt.WIDE`.
-3. Place it: a settlement's in `Hamlet.DRESSING`, the town's in `Yards` with the age it comes at, a feature's own with `MapLayer.stand_on` and `MapLayer.block`.
+3. Place it: a settlement's in `Hamlet.DRESSING`, the town's in `Yards` with the age it comes at, what the post brings to a road's end in its route's `grows` (`post.json`), a feature's own with `MapLayer.stand_on` and `MapLayer.block`.
 4. Run `test_hamlet` or `test_yards`.
 
-- **A standing piece that doesn't fit is left out without a word** (`Hamlet.fits`): it wants open ground off roads, docks, doors' steps, ways out and kept cells, and never closes a way. The two tests above say which.
+- **A standing piece that doesn't fit is left out without a word** (`Hamlet.fits`): it wants open ground off roads, docks, doors' steps, ways out and kept cells (`Hamlet.kept_on`), and never closes a way. The two tests above say which.
 - An entry says how its piece lies (`flat`, `wall`, `hung`, `moored`, `on` another): the comment over `DRESSING` tells each. `candle`, `fire`, `lit` or `lamp` gives it a flame at night.
-- The rest of the land is dressed by hand too: `Farmland` round the town, `FarmAnimals`, `Landmarks` in the open country, `Waysides` by the roads, `Ruins`, `MireDressing`, `AshRuins`.
+- The rest of the land is dressed by hand too, each with a test of its name: `Farmland` round the town, `FarmAnimals`, `Landmarks` in the open country, `Waysides` by the roads, `Ruins`, `MireDressing`, `AshRuins`, `Jetty`.
+- A fence's picture comes from its neighbours: ask `PunyProps.fence`, never type it.
 - Things that move say their `frames` or their `sway` boxes in the json, and keep a pixel or two of air inside the picture: a swaying row is cut at its edge.
 - What lies to be picked up is its icon at half size (`PatchesLayer.pickup`). A quest's find has a drawing of its own, `find_<item>` (`PatchesLayer.find`).
 
@@ -144,7 +145,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - **A paved street** is an area in `assets/data/streets.json`: `rect`, `ground`, `from` (the look by the town's age). Its looks are `Streets.LOOKS`, in the order of `LOOKS` in `ground.py`: `test_meadow` and `test_streets` hold both.
 - Keep a row of grass between a street and the water: paving fills its whole cell and would lie on it (`test_streets`).
 - The tint mask's alpha is a kind (`KIND_TONE`, `KIND_MIRE`, `KIND_FRINGE`), never a strength: no filter, no blend.
-- A browser's shader reads eight pictures at most, so the ground's plans share one sheet (`GroundPlans`): add to it rather than bring a ninth.
+- A shader reads eight pictures of ours at most, or the browser draws no ground at all (`test_everything_loads`). So the ground's plans share one sheet (`GroundPlans`): add to it rather than bring a ninth.
 - A new flat layer beside the ground's takes `light_mask |= Lights.FLOOR`, or shadows and a boss's glow skip it. Its shader includes `light_pool.gdshaderinc` before the relief, so a lamp pools on it as on the land.
 - What stops the hero is the water's cells, so a bank bends inside them, never out over the land. Burnt land and snow never end on a straight line of more than three cells (`test_ash_land`, `test_woods`).
 - Trails worn in the grass are laid by hand in `Meadow.TRAILS`; how high it grows by a thing is `Meadow.PUSH`. Which rock is burnt is `AshLand.burnt`'s to work out, never painted in the map.
@@ -170,6 +171,7 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - To be lit at dusk, add it to a list of the `MapView`: `night_glows` at nightfall, `hut_glows` at its own minute (give it a `cell` meta). Its light goes with it: `set_meta("light", light)`.
 - A street lamp's look is in `LampArt.LOOKS`, chosen by `PropsLayer.look_of`.
 - The hero has a light only while carrying a lantern (`Lights.LANTERNS`).
+- After a change to the ground, the night or `fighter.gdshader`, compare a foe and its tell before and after, by day and by night: they must read at least as well.
 
 ## Shadows
 
@@ -202,10 +204,12 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - A shader over the screen needs its own `BackBufferCopy` to see the pass before it (`LightRig`).
 - A shader the browser refuses says so nowhere else: after a change, read the `errors` of `play.py` (`playtest.md`).
 
-## Behind and in the wind
+## What stands, hides and moves
 
+- What stands is sorted by its root's y, the foot of its row (`MapLayer.stand_on`). `z_index` is for what floats over everybody: a halo, embers, a mark over a head.
 - Whoever stands behind something tall shows through it: `MapLayer.see_through(sprite)` moves the sprite's origin to its foot, which the shader compares with the hero's feet. `test_hero_seen` stands the hero on every cell.
 - `MapLayer.sway(sprite, look)` bends cloth and reeds; a thing's `sway` boxes in its json do it by themselves.
+- **Make a tween on the node it moves** (`node.create_tween()`), above all one with `set_loops`. A parent's goes on once its target is freed, and freezes the web's release build; a debug build stops it, so the desktop shows nothing.
 
 ## Smoke, fire, particles
 
