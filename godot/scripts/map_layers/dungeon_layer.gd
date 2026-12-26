@@ -52,7 +52,7 @@ static var _glow_texture: ImageTexture
 ## A dungeon floor in the ground's slot.
 func build(view: MapView, slices: Slicer) -> void:
 	if view.data.style == "cave":
-		slices.add("ground_dungeon", func() -> void: view._ground_root(_build_dungeon(view, view.data)))
+		slices.add("ground_dungeon", func() -> void: view.ground_root(_build_dungeon(view, view.data)))
 
 
 ## A dungeon's floor: under everyone the dark, the ground, what is let into it
@@ -75,7 +75,7 @@ static func _build_dungeon(view: MapView, data: MapData) -> Node2D:
 	var ground := _laid(painted["ground"], view.stone)
 	var rock := _laid(painted["rock"], _stone(data, {}))
 	# The rock's dark runs on past the map's edge, lit as the picture's is.
-	var dark := MapView._dark_beyond(data)
+	var dark := MapView.dark_beyond(data)
 	dark.color = painted["dark"]
 	dark.material = rock.material
 	dark.light_mask = rock.light_mask

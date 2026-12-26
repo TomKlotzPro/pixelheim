@@ -160,7 +160,7 @@ static func burn(view: MapView, root: Node2D, still: Node2D, art: String) -> voi
 	if said.has("sway"):
 		sway_thing(lit, art, true)
 	for flame: Array in said.get("flames", [said.get("flame")]):
-		glows.append(view._add_halo(root.position + still.position - WorldArt.foot("things", art) + Vector2(flame[0], flame[1]), CANDLE_HALO, MapView.LAMP_HALO_PEAK))
+		glows.append(view.add_halo(root.position + still.position - WorldArt.foot("things", art) + Vector2(flame[0], flame[1]), CANDLE_HALO, MapView.LAMP_HALO_PEAK))
 	for glow in glows:
 		glow.set_meta("cell", Vector2i(root.position / TILE))
 		glow.set_meta("candle", true)
@@ -209,7 +209,7 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 	root.add_child(flame)
 	var halo: Sprite2D
 	for glass: Vector2 in drawn["halos"]:
-		var one := view._add_halo(root.position + bottom - foot + glass, MapView.LAMP_HALO, MapView.LAMP_HALO_PEAK)
+		var one := view.add_halo(root.position + bottom - foot + glass, MapView.LAMP_HALO, MapView.LAMP_HALO_PEAK)
 		if Hamlet.look_of(view.data.id) != "frost":
 			one.material = Lights.lamp_halo()
 		if halo == null:

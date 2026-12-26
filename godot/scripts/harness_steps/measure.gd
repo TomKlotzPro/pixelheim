@@ -28,8 +28,8 @@ func step_rooms() -> void:
 
 func step_cpu() -> void:
 	# Once the Reach is worked out ahead, early in a session: its bursts
-	# aren't what a frame costs (PIX-355).
-	while not world.neighbours.warmed():
+	# aren't what a frame costs (PIX-355). The painted title has no world.
+	while world.neighbours != null and not world.neighbours.warmed():
 		await h.get_tree().process_frame
 	h.cpu = PerfProbe.clock(h.get_tree())
 

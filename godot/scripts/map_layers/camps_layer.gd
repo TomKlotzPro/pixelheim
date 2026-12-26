@@ -909,7 +909,7 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 		root.add_child(desk)
 		# Her ledger read by its candle at night.
 		var flame: Array = WorldArt.about("furniture", "desk_counting")["flame"]
-		view._add_candle(root.position + desk.position + desk.offset + Vector2(float(flame[0]), float(flame[1])))
+		view.add_candle(root.position + desk.position + desk.offset + Vector2(float(flame[0]), float(flame[1])))
 		# It casts as the trees do (PIX-524); what lies low in a camp doesn't.
 		var size := WorldArt.size("furniture", "desk_counting")
 		cast(view, root.position + desk.position, size.x - 2.0, size.y)

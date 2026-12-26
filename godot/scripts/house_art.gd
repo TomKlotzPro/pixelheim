@@ -264,7 +264,7 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 		var one := point(piece, at, facts["flame"])
 		var other := point(piece, at, facts["flame2"])
 		for torch: Vector2 in [one, other]:
-			view._add_halo(torch, MapView.LAMP_HALO - 3, MapView.LAMP_HALO_PEAK)
+			view.add_halo(torch, MapView.LAMP_HALO - 3, MapView.LAMP_HALO_PEAK)
 		view.props.add_child(Lights.make((one + other) / 2.0 + Vector2(0, TILE), GATE_REACH, Lights.FIRE, Lights.FIRE_ENERGY, true))
 	if int(facts.get("frames", 1)) == 1:
 		glaze(view, root, piece, spilt, family not in [FAR, Rampart.FAMILY])
@@ -448,7 +448,7 @@ static func _part(family: String, piece: String, box: Rect2i, lit: bool, look: D
 ## The lighthouse's lantern, at `at`: a halo round it, its light about its foot,
 ## and the beam it throws (Beacon, PIX-521).
 static func _shine(view: MapView, at: Vector2) -> void:
-	var halo := view._add_halo(at, MapView.LAMP_HALO, MapView.LAMP_HALO_PEAK)
+	var halo := view.add_halo(at, MapView.LAMP_HALO, MapView.LAMP_HALO_PEAK)
 	var light := Lights.make(at + Vector2(0, TILE * 0.5), MapView.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
 	view.props.add_child(light)
 	halo.set_meta("light", light)
@@ -461,7 +461,7 @@ static func _shine(view: MapView, at: Vector2) -> void:
 ## The lantern by a door, its flame at `at`: a soft halo round it and its light
 ## on the ground below; its glass is one of the house's panes.
 static func _lantern(view: MapView, at: Vector2, reach := SettlementsLayer.LANTERN_REACH) -> Node2D:
-	var halo := view._add_halo(at, MapView.LAMP_HALO - 3, MapView.LAMP_HALO_PEAK)
+	var halo := view.add_halo(at, MapView.LAMP_HALO - 3, MapView.LAMP_HALO_PEAK)
 	var light := Lights.make(at + Vector2(0, TILE * 0.75), reach, Lights.LAMP, SettlementsLayer.LANTERN_ENERGY, true)
 	view.props.add_child(light)
 	halo.set_meta("light", light)

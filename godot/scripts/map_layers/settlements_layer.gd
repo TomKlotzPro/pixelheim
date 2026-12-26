@@ -60,7 +60,7 @@ static func _add_village_life(view: MapView) -> void:
 	# what moves at the City age (test_night_light).
 	var lit: Array[Vector2i] = []
 	for cell: Vector2i in view.skyline["lamps"]:
-		var halo := view._add_halo(MapView.center(cell), 5, 0.5)
+		var halo := view.add_halo(MapView.center(cell), 5, 0.5)
 		if lit.any(func(other: Vector2i) -> bool: return maxi(absi(other.x - cell.x), absi(other.y - cell.y)) <= VILLAGE_LAMPS_APART):
 			continue
 		lit.append(cell)
@@ -287,7 +287,7 @@ static func _add_ember_lamp(view: MapView, cell: Vector2i, place: String, own_li
 	root.add_child(lit)
 	view.night_glows.append(lit)
 	view.ember_lamps[place] = lit
-	var halo := view._add_halo(Vector2(cell * TILE) + corner + HamletArt.shine_at("lamp_ember"), EMBER_HALO, EMBER_HALO_PEAK, RouteArt.light_of(kind) if RouteArt.KINDS.has(kind) else MapView.HALO_TINT)
+	var halo := view.add_halo(Vector2(cell * TILE) + corner + HamletArt.shine_at("lamp_ember"), EMBER_HALO, EMBER_HALO_PEAK, RouteArt.light_of(kind) if RouteArt.KINDS.has(kind) else MapView.HALO_TINT)
 	if kind != "frost_lily":
 		halo.material = Lights.lamp_halo()
 	# Lit or held dark with its ember (LanternLayer, PIX-362).
@@ -324,7 +324,7 @@ static func _add_shine(view: MapView, root: Node2D, cell: Vector2i, art: String)
 	root.add_child(lit)
 	view.night_glows.append(lit)
 	var at := Vector2(cell * TILE) + HamletArt.corner(art) + HamletArt.shine_at(art)
-	var halo := view._add_halo(at, MapView.LAMP_HALO, MapView.LAMP_HALO_PEAK)
+	var halo := view.add_halo(at, MapView.LAMP_HALO, MapView.LAMP_HALO_PEAK)
 	var light := Lights.make(at + Vector2(0, TILE * 0.5), MapView.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
 	view.props.add_child(light)
 	halo.set_meta("light", light)

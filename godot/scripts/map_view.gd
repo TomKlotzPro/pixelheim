@@ -581,7 +581,7 @@ func _setup(root: Node) -> void:
 	actors = stand
 
 
-func _ground_root(node: Node2D) -> void:
+func ground_root(node: Node2D) -> void:
 	ground = node
 	under.add_child(ground)
 
@@ -712,7 +712,7 @@ func _is_flat_decor(cell: Vector2i, choice: String) -> bool:
 
 
 ## The dark under a room or a dungeon, on past the map's edges (DARK_PAD).
-static func _dark_beyond(data: MapData) -> ColorRect:
+static func dark_beyond(data: MapData) -> ColorRect:
 	var dark := ColorRect.new()
 	dark.color = DARK
 	dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -792,7 +792,7 @@ func untended() -> bool:
 
 ## A hearth's or a forge's fire (PIX-225): its light on the room from `at`,
 ## and embers rising off it.
-func _add_hearth(at: Vector2) -> void:
+func add_hearth(at: Vector2) -> void:
 	props.add_child(Lights.make(at, HEARTH_REACH, Lights.FIRE, Lights.HEARTH_ENERGY, true))
 	var embers := _still(Motes.make_embers())
 	embers.position = at
@@ -803,8 +803,8 @@ func _add_hearth(at: Vector2) -> void:
 ## A candle's or a sconce's flame at `at` (PIX-311), or a small fire's of
 ## another `color`: lit at night, a halo round it and its light on the floor
 ## round it.
-func _add_candle(at: Vector2, color := Lights.CANDLE, reach := CANDLE_REACH) -> void:
-	var halo := _add_halo(at, CANDLE_HALO, CANDLE_HALO_PEAK, HALO_TINT if color == Lights.CANDLE else color)
+func add_candle(at: Vector2, color := Lights.CANDLE, reach := CANDLE_REACH) -> void:
+	var halo := add_halo(at, CANDLE_HALO, CANDLE_HALO_PEAK, HALO_TINT if color == Lights.CANDLE else color)
 	var light := Lights.make(at + Vector2(0, TILE / 2.0), reach, color, Lights.CANDLE_ENERGY, true)
 	props.add_child(light)
 	halo.set_meta("light", light)
@@ -1240,7 +1240,7 @@ const HALO_TINT := Color(1.0, 0.72, 0.38)
 ## A soft halo round a small flame (PIX-311): smooth to nothing at its rim,
 ## not a disc of steps, added onto the night and shown only then; the glow
 ## pass blooms the flame itself.
-func _add_halo(at: Vector2, radius: int, peak: float, tint := HALO_TINT) -> Sprite2D:
+func add_halo(at: Vector2, radius: int, peak: float, tint := HALO_TINT) -> Sprite2D:
 	var key := "%d:%f:%s" % [radius, peak, tint.to_html()]
 	if not _halo_textures.has(key):
 		var size := radius * 2

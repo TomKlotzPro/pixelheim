@@ -46,7 +46,7 @@ static func _build_ground(view: MapView, _data: MapData) -> Node2D:
 static func _ground_units(view: MapView, slices: Slicer) -> void:
 	if view.kept == null:
 		view.kept = KeptGround.of(view.data, view.look(), MapView.EDGE_PAD)
-	slices.add("ground_layers", func() -> void: view._ground_root(_ground_layers(view)))
+	slices.add("ground_layers", func() -> void: view.ground_root(_ground_layers(view)))
 	if view.sliced or view.kept.ground_cells.is_empty():
 		var blocks := quadrants(view.kept.corners())
 		slices.add_each("ground_tiles", blocks.size(), func(i: int) -> void:
