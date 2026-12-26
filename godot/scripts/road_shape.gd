@@ -117,12 +117,17 @@ func read_rows(from: int, to: int) -> void:
 			if tile == ROAD:
 				var lane := lane_of(_look, _beyond, cell)
 				_weights[cell] = weight(_look, _beyond, cell, lane)
+				# Its end in the open, or against a gate, a door or a bridge.
+				var stops: bool = _weights[cell] < 1.0
+				if not lane.is_empty() and not stops:
+					var along := Vector2i.RIGHT if lane[0] == ACROSS else Vector2i.DOWN
+					stops = ground_at(_look, _beyond, cell + along) != ROAD or ground_at(_look, _beyond, cell - along) != ROAD
 				for dy in range(-1, 2):
 					for dx in range(-1, 2):
 						_near[cell + Vector2i(dx, dy)] = true
 						if not lane.is_empty():
 							_rutted[cell + Vector2i(dx, dy)] = true
-							if _weights[cell] < 1.0:
+							if stops:
 								_ended[cell + Vector2i(dx, dy)] = true
 			elif tile in OPEN:
 				_open[cell] = true

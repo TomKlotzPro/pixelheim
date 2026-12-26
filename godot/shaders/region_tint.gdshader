@@ -251,12 +251,14 @@ vec2 snow_frayed(vec2 read, vec2 at) {
 }
 
 // Whether ash lies beside the road's art pixel `px`, two cells and a half off
-// it either way: a road of no region's own is grey with it there.
+// it either way (and a little up and down that side, or a gate's step
+// between its rocks, a road's end, stayed red earth): a road of no region's
+// own is grey with it there.
 bool ash_beside(vec2 px, vec3 broad, vec4 fine) {
 	vec2 read = px + 0.5 - map_origin - mask_origin + vec2(broad.b - 0.5, fine.r - 0.5) * 2.0 * CELL;
-	for (int i = 0; i < 4; i++) {
-		vec2 off = (i < 2 ? vec2(float(i) * 2.0 - 1.0, 0.0) : vec2(0.0, float(i) * 2.0 - 5.0)) * 2.5 * CELL;
-		vec4 mask = texture(tint_map, (floor((read + off) / CELL) + 0.5) * CELL / map_pixels);
+	for (int i = 0; i < 8; i++) {
+		vec2 side = vec2(float(i & 1) * 2.0 - 1.0, float((i >> 1) & 1) - 0.5) * 2.5 * CELL;
+		vec4 mask = texture(tint_map, (floor((read + (i < 4 ? side : side.yx)) / CELL) + 0.5) * CELL / map_pixels);
 		if (tone_kind(mask.a) == KIND_TONE && tinted(mask.rgb, ASH_TINT)) {
 			return true;
 		}
