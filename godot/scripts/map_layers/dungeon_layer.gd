@@ -123,9 +123,9 @@ static func _laid(picture: Image, material: Material) -> TileMapLayer:
 
 
 ## What the game adds to a dungeon's ground or its rock
-## (shaders/dungeon.gdshader): its stones' relief, the rim on the coping, and
-## on the ground the sea, where a map has any: its pools (`water`: how deep
-## each cell lies) and the tide's ways (Tide).
+## (shaders/dungeon.gdshader): its stones' relief, and on the ground the sea,
+## where a map has any: its pools (`water`: how deep each cell lies) and the
+## tide's ways (Tide).
 static func _stone(data: MapData, water: Dictionary) -> ShaderMaterial:
 	var stone := ShaderMaterial.new()
 	stone.shader = preload("res://shaders/dungeon.gdshader")

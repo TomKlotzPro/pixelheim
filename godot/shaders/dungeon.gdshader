@@ -2,19 +2,18 @@ shader_type canvas_item;
 // A dungeon's ground and its rock (DungeonLayer), each one picture as our own
 // hand drew it (DungeonArt), its wear, its damp and its moss in it: here is
 // only what the game adds. The lamps and the lantern carve the stones from
-// their own joints (Light relief) and rim the coping against the dark; and on
-// the sea cave's ground lies the sea: its pools, and the ways the tide comes
-// in by, in the paintbox's water. They lie lower than the floor, as every
-// water does: the bank north of them is seen from the front, dark, and its
-// shade is on the water; the stone round them is wet; it shows through the
-// shallows, and level strokes of light lie on them.
+// their own joints (Light relief); and on the sea cave's ground lies the sea:
+// its pools, and the ways the tide comes in by, in the paintbox's water. They
+// lie lower than the floor, as every water does: the bank north of them is
+// seen from the front, dark, and its shade is on the water; the stone round
+// them is wet; it shows through the shallows, and level strokes of light lie
+// on them.
 
 #include "res://shaders/linear.gdshaderinc"
 // A joint is a step darker than its stone, wherever one is drawn.
 #define RELIEF_NO_JOINTS
 #define RELIEF_OTHER_JOINT RELIEF_JOINT
 #define RELIEF_WHOLE_SHEET
-#define RELIEF_RIM
 #include "res://shaders/relief.gdshaderinc"
 #include "res://shaders/noise.gdshaderinc"
 #include "res://shaders/paintbox.gdshaderinc"
@@ -135,7 +134,4 @@ void fragment() {
 		COLOR.rgb = to_canvas(c);
 	}
 	NORMAL_MAP = relief > 0.0 && !under ? RELIEF_SHAPE(RELIEF_CARVED, true) : RELIEF_FLAT;
-	rim_open = RIM_OPEN(0);
-	// No sky down here.
-	rim_sky = vec3(0.0);
 }
