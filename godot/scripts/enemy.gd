@@ -298,7 +298,7 @@ func _act(to_player: Vector2, delta: float) -> Vector2:
 				to_target = aim
 			# At bay, the fight is where it stands, not a leash from home.
 			var leash := global_position if at_bay else home
-			if player.dead or (not hunts_wagon() and not slid_off() and EnemyRoute.gives_up(fighter, leash, global_position, player.global_position)):
+			if player.dead or (not hunts_wagon() and not _slid_off() and EnemyRoute.gives_up(fighter, leash, global_position, player.global_position)):
 				enter(EnemyState.HOMEWARD)
 			elif route.lets_go(delta):
 				enter(EnemyState.HOMEWARD)
@@ -477,7 +477,7 @@ func _on_ice(shove: Vector2, to_target: Vector2, delta: float) -> void:
 	var thrown := shove != Vector2.ZERO and not casting
 	var sliding := ice.way != Vector2i.ZERO
 	var tells := casting or (not ice.thrown and (attack.tell_left >= 0.0 or attack.aim_left >= 0.0))
-	var minds := state == EnemyState.CHASE and (slid_off() or to_target.length() < MINDS_NEAR)
+	var minds := state == EnemyState.CHASE and (_slid_off() or to_target.length() < MINDS_NEAR)
 	if not thrown and (tells or (minds and not sliding)):
 		ice.rest()
 		if BlackIce.on(world.map, global_position):
@@ -495,7 +495,7 @@ func _on_ice(shove: Vector2, to_target: Vector2, delta: float) -> void:
 
 ## Whether black ice carried it off lately: it minds its step, and its leash
 ## lets it walk back to the fight.
-func slid_off() -> bool:
+func _slid_off() -> bool:
 	return ice.way != Vector2i.ZERO or GameClock.played() < _minds_until
 
 
@@ -511,6 +511,14 @@ func _move() -> void:
 	move_and_slide()
 	if rolled:
 		remove_collision_exception_with(hero)
+
+
+## At home and whole, in no fight: wandering, asleep or at a meal, nothing
+## ticking on it (an ailment, a shove), its hurts healed. Never a boss or a
+## named monster: few, and where it stands when its hunt starts is its
+## fight's timing.
+func at_peace() -> bool:
+	return state == EnemyState.IDLE and not boss_like and not hunting and not dying and not stood_down and quarry == null and wounds.knock_left <= 0 and ailments.effects.is_empty() and int(fighter["hp"]) >= int(fighter["maxHp"])
 
 
 ## Whether it takes a place in the ring round the hero (Foes.ring_spot):

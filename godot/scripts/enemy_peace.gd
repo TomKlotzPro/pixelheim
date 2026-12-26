@@ -90,15 +90,7 @@ func wake() -> void:
 	foe.world.foes.wake_pack(foe.spawn_id)
 
 
-## At home and whole, in no fight: wandering, asleep or at a meal, nothing
-## ticking on it (an ailment, a shove), its hurts healed. Never a boss or a
-## named monster: few, and where it stands when its hunt starts is its
-## fight's timing.
-func at_peace() -> bool:
-	return foe.state == EnemyState.IDLE and not foe.boss_like and not foe.hunting and not foe.dying and not foe.stood_down and foe.quarry == null and foe.wounds.knock_left <= 0 and foe.ailments.effects.is_empty() and int(foe.fighter["hp"]) >= int(foe.fighter["maxHp"])
-
-
-## Whether a foe at `at` rests: at peace (at_peace) and further than
+## Whether a foe at `at` rests: at peace (Enemy.at_peace) and further than
 ## REST_MARGIN past the edge of `view`, the screen. A view of no size (no
 ## camera yet) rests nobody.
 static func rests(view: Rect2, at: Vector2, peaceful: bool) -> bool:
@@ -111,7 +103,7 @@ static func rests(view: Rect2, at: Vector2, peaceful: bool) -> bool:
 ## hours) run on. Its tick is skipped, not switched off: the look book holds
 ## foes still by switching it off, and waking mustn't undo that.
 func rest(view: Rect2) -> void:
-	resting = rests(view, foe.global_position, at_peace())
+	resting = rests(view, foe.global_position, foe.at_peace())
 
 
 ## At home and out of the fight a pack's foe mends: whole again once the hero
