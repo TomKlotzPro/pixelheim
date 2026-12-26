@@ -50,6 +50,7 @@ const STORES := {
 ## - `on`: laid on what already stands on its cell (a stall's counter, a
 ##   cart: PIX-382 step 4), that many pixels from the cell's top left;
 ## - `store`: what a barrel's or a crate's cell is drawn as here.
+## `grows` instead of `art`: a piece of "nature" (Woods), the hay among them.
 const DRESSING := {
 	"saltmere": [
 		{"art": "boat_sail", "cell": Vector2i(28, 26), "moored": true},
@@ -79,8 +80,8 @@ const DRESSING := {
 		# by the barracks and armour on its stand, racks along the walls, the
 		# smithy's anvil and grindstone, a dummy in the drill yard, a
 		# supply cart in from the west gate.
-		{"tile": Yards.HAY, "cell": Vector2i(25, 5)},
-		{"tile": Yards.HAY, "cell": Vector2i(26, 5)},
+		{"grows": "hay_rick", "cell": Vector2i(25, 5)},
+		{"grows": "hay_bale", "cell": Vector2i(26, 5)},
 		{"art": "trough", "cell": Vector2i(33, 6)},
 		{"art": "barrel", "cell": Vector2i(47, 5)},
 		{"art": "crate", "cell": Vector2i(47, 6)},
@@ -137,7 +138,7 @@ const HELD := {
 			{"art": "dummy", "cell": Vector2i(35, 21)},
 			{"art": "armour_2", "cell": Vector2i(42, 13)},
 			{"art": "rack_spears", "cell": Vector2i(49, 25)},
-			{"tile": Yards.HAY, "cell": Vector2i(25, 6)},
+			{"grows": "hay_bale", "cell": Vector2i(25, 6)},
 		],
 	},
 }

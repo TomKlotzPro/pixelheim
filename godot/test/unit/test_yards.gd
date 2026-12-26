@@ -177,8 +177,9 @@ func test_signs_and_planters_from_the_town() -> void:
 
 func test_every_piece_is_drawn() -> void:
 	for piece: Dictionary in _town(Town.MAX_TIER)["planned"]["pieces"]:
-		if piece.has("tile"):
-			assert_between(int(piece["tile"]), 0, PunyTown.COLUMNS * PunyTown.ROWS - 1, "%s: a tile of the pack" % piece["cell"])
+		assert_false(piece.has("tile"), "%s: no tile of the pack" % piece["cell"])
+		if piece.has("grows"):
+			assert_true(WorldArt.has(Woods.FAMILY, piece["grows"]), "%s is drawn" % piece["grows"])
 		elif piece.get("art", "") == "bunting":
 			assert_eq(HamletArt.bunting(int(piece["line"])).get_width(), (int(piece["line"]) + 1) * MapView.TILE, "from lamp to lamp")
 		elif piece.has("art"):

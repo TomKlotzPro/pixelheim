@@ -74,26 +74,20 @@ func build(view: MapView, slices: Slicer) -> void:
 ## Hamlet's (a town's yards, a hub's, the farmland's: stalls, carts, racks,
 ## barrels, crates, woodpiles, sledges), every map, and the roads'
 ## signposts, benches and post boxes. What already casts where it is
-## drawn (the lamps, Mabel's tent, the houses of ours) is passed over; what lies flat, hangs on a
-## wall or floats casts nothing, nor a fence (a run of its posts would lay a
-## dark band along it). A pack tile's shadow is a cell's (TILE_INK wide).
+## drawn (the lamps, what grows, Mabel's tent, the houses of ours) is passed
+## over; what lies flat, hangs on a wall or floats casts nothing, nor a fence
+## (a run of its posts would lay a dark band along it).
 static func _cast_dressing(view: MapView) -> void:
 	for piece: Dictionary in view.hamlet["pieces"]:
 		var art: String = piece.get("art", "")
-		if piece["kind"] != "stand" or piece.get("lamp", false) or art == "lamp_post" or art.begins_with("fence_") or HouseArt.HUBS.has(art) or not TentArt.about(art).is_empty():
+		if piece["kind"] != "stand" or piece.get("lamp", false) or piece.has("grows") or art == "lamp_post" or art.begins_with("fence_") or HouseArt.HUBS.has(art) or not TentArt.about(art).is_empty():
 			continue
-		var bottom := Vector2(piece["cell"] * TILE) + Vector2(0, TILE)
-		if piece.has("tile"):
-			cast(view, bottom + Vector2(TILE / 2.0, 0), TILE_INK, TILE * (2 if piece.has("top") else 1))
-		else:
-			cast_art(view, art, bottom)
+		cast_art(view, art, Vector2(piece["cell"] * TILE) + Vector2(0, TILE))
 	for piece: Dictionary in view.routes["pieces"]:
 		if piece["kind"] not in ["lamp", "hut"]:
 			cast_art(view, "post_box" if piece["kind"] == "box" else String(piece["kind"]), Vector2(piece["cell"] * TILE) + Vector2(0, TILE))
 
 
-## How wide a pack tile's piece is drawn, about: its shadow's width.
-const TILE_INK := 12.0
 ## How wide our own things that stand on a post are at their foot.
 const POSTS := {"signpost": 8.0, "flagpole": 6.0, "dovecote": 10.0, "scarecrow": 8.0, "washing_1": 0.0, "washing_2": 0.0, "washing_3": 0.0}
 
