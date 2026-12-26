@@ -74,7 +74,7 @@ func test_every_piece_of_every_stead_is_laid() -> void:
 
 ## A stead reads as a house that stood (PIX-521: it read as a log pen): a
 ## chimney in its back wall, two corner posts standing tall, a doorframe
-## over its door that blocks nothing, a beam across its floor.
+## at its door that blocks nothing, a beam across its floor.
 func test_each_stead_keeps_what_says_a_house_stood() -> void:
 	var laid: Dictionary = _laid()["laid"]
 	for stead: Dictionary in AshRuins.STEADS:
@@ -117,10 +117,15 @@ func test_an_ember_glows_under_each_beam() -> void:
 		var tile := view.ember_layer.get_cell_atlas_coords(beam)
 		assert_true(GroundDetail.glows(tile), "a cinder under the beam at %s" % beam)
 		assert_not_null(view.ember_layer.get_cell_tile_data(beam), "and its tile is in the sheet")
-	var floors := view.ground.get_children().filter(func(node: Node) -> bool: return node is Sprite2D and (node as Sprite2D).texture in AshRuins._floors.values())
-	assert_eq(floors.size(), AshRuins.STEADS.size(), "the steads' floors")
-	for floor_sprite: Node in floors:
-		assert_lt(floor_sprite.get_index(), view.ember_layer.get_index(), "the soot lies under the ember layer")
+	for stead: Dictionary in AshRuins.STEADS:
+		var floors := _drawn(view.ground, stead["farm"] + "_floor")
+		assert_eq(floors.size(), 1, "%s's floor" % stead["farm"])
+		assert_lt(floors[0].get_index(), view.ember_layer.get_index(), "the floor lies under the ember layer")
+
+
+## The sprites under `node` that show `art` of the farms' sheet.
+static func _drawn(node: Node, art: String) -> Array[Node]:
+	return node.find_children("*", "Sprite2D", true, false).filter(func(sprite: Sprite2D) -> bool: return sprite.texture == WorldArt.texture(AshRuins.FAMILY, art))
 
 
 func test_all_in_the_ash_off_every_road_spot_and_station() -> void:
@@ -192,12 +197,38 @@ func test_they_mend_on_healed_ground_and_nowhere_else() -> void:
 	assert_eq(laid["pieces"].size(), _laid()["laid"]["pieces"].size(), "the same pieces")
 
 
+## A farm lies past its lamp's ring, so it comes back the day that lamp's
+## ground is whole, not a morning sooner; what its line speaks of is there
+## once its keepsake is home as well. Its orchard follows its own ground.
+func test_a_farm_comes_back_with_its_lamp() -> void:
+	var laid: Dictionary = _laid()["laid"]
+	var ring := {"place": "greyhold", "cell": Vector2i(64, 14), "kind": "ember", "reach": Lamps.REACH, "mornings": Lamps.REACH - 1}
+	var home := {"keepsake_vex": {"progress": 1, "done": true}, "keepsake_hilda": {"progress": 1, "done": true}}
+	var back := func() -> Array: return laid["pieces"].filter(func(piece: Dictionary) -> bool: return piece["mended"]).map(func(piece: Dictionary) -> int: return piece["stead"])
+	AshRuins.come_back(laid, [ring] as Array[Dictionary], home)
+	assert_eq(back.call(), [], "a morning short, all burnt")
+	assert_eq(laid["home"], [] as Array[int])
+	ring["mornings"] = Lamps.REACH
+	AshRuins.come_back(laid, [ring] as Array[Dictionary], home)
+	var vex := 3
+	var ana := 4
+	assert_eq(AshRuins.STEADS[vex]["farm"] + AshRuins.STEADS[ana]["farm"], "vexana")
+	for i in AshRuins.STEADS.size():
+		assert_eq(i in back.call(), i in [vex, ana], "%s's, by Greyhold's lamp or not" % AshRuins.STEADS[i]["farm"])
+	assert_false(laid["pieces"].any(func(piece: Dictionary) -> bool: return piece["kind"] == "tree" and piece["mended"]), "no orchard with them")
+	assert_eq(laid["home"], [vex] as Array[int], "the one whose keepsake is home")
+	for stead: Dictionary in AshRuins.STEADS:
+		for part: String in AshRuins.ROWS + ["floor"]:
+			assert_true(WorldArt.has(AshRuins.FAMILY, "%s_%s%s" % [stead["farm"], part, AshRuins.GREEN]), "%s's %s, green" % [stead["farm"], part])
+		assert_true(WorldArt.about(AshRuins.FAMILY, stead["farm"] + "_home").has("row"), "what stands there after")
+
+
 func test_nothing_off_the_reach() -> void:
 	assert_eq(AshRuins.lay(MapData.load_by_id("blackiron"), {}, {})["pieces"].size(), 0, "nothing off the Reach")
 
 
-## Drawn as MapView draws the Reach: every piece, the burnt ones charred,
-## each standing piece blocking its cells.
+## Drawn as MapView draws the Reach: every farm whole, burnt, each standing
+## piece blocking its cells.
 func test_drawn_on_the_reach() -> void:
 	var map := MapData.load_by_id(AshRuins.MAP)
 	var root := Node2D.new()
@@ -213,13 +244,18 @@ func test_drawn_on_the_reach() -> void:
 	for cell: Vector2i in laid["blocks"]:
 		assert_false(map.is_walkable(cell), "%s blocked" % cell)
 	assert_eq(AshRuins.describe(view), "floors 5 posts %d chimneys 5 doorframes 5 beams 5 trees 40 carts 5 rubble 5 logs 14 mended 0" % _posts())
-	var charred := actors.find_children("*", "Sprite2D", true, false).filter(func(sprite: Sprite2D) -> bool: return sprite.modulate == AshRuins.CHARRED)
-	assert_gt(charred.size(), 20, "the frames and carts charred")
-	# PIX-614: a hero in a doorway stood under its posts and lintel.
-	var doors := actors.find_children("*", "Sprite2D", true, false).filter(func(sprite: Sprite2D) -> bool: return sprite.texture == AshArt.texture("doorframe"))
-	assert_eq(doors.size(), 5)
-	for door: Sprite2D in doors:
-		assert_eq((door.material as ShaderMaterial).shader, preload("res://shaders/see_through.gdshader"), "see-through round the hero")
+	for stead: Dictionary in AshRuins.STEADS:
+		var frame: Rect2i = stead["frame"]
+		for row in AshRuins.ROWS.size():
+			var part := _drawn(actors, "%s_%s" % [stead["farm"], AshRuins.ROWS[row]])
+			assert_eq(part.size(), 1, "%s's %s, burnt" % [stead["farm"], AshRuins.ROWS[row]])
+			# Sorted on its own row, so a hero stands before it or behind it.
+			assert_eq((part[0] as Sprite2D).position.y, float((frame.position.y + row + 1) * MapView.TILE), "on its row's foot")
+			# PIX-614: a hero in a doorway stood under its posts and lintel.
+			assert_eq((part[0].material as ShaderMaterial).shader, preload("res://shaders/see_through.gdshader"), "see-through round the hero")
+		assert_eq(_drawn(actors, "cart_" + stead["farm"]).size(), 1, "its own cart")
+		for look: String in stead["trees"]:
+			assert_true(WorldArt.has(AshRuins.FAMILY, AshRuins.DEAD % look), "%s is drawn" % look)
 
 
 ## How many log walls a stead's frames and paddocks stand: every wall but

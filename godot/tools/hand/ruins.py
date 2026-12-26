@@ -343,8 +343,8 @@ def hearth(c, x, foot, top, seed, wide=30, stack=13, kettle='hair', broken=True)
     return [x + wide // 2, top]
 
 
-def fireplace(c, x, foot, top, seed, wide, stack, kettle, broken):
-    """The chimney itself, on a cel of its own (see `hearth`)."""
+def fireplace(c, x, foot, top, seed, wide, stack, kettle, broken, cold=False):
+    """The chimney itself, on a cel of its own (see `hearth`). `cold`: nothing has burnt in it since."""
     yy, xx = grid_of(c)
     mid = x + wide // 2
     y1 = foot + 4
@@ -361,17 +361,20 @@ def fireplace(c, x, foot, top, seed, wide, stack, kettle, broken):
     # soot out of its mouth, up the breast
     lick = np.abs(xx - mid + 2 * np.sin(yy / 5)) < 9 - (foot - 16 - yy) * .28 + (noise(c.h, c.w, 4, seed + 2, 7) - .5) * 5
     c.shade(m & lick & (yy < foot - 14), -1); c.shade(m & lick & (yy < foot - 14) & (yy > foot - 26), -1)
-    r = 9
+    r = min(9, wide // 2 - 4)
     mouth = (np.abs(xx - mid + .5) <= r) & (yy <= y1 - 1) & (yy >= foot - 13 - np.sqrt(np.clip(r * r - (xx - mid + .5) ** 2, 0, None)) * .35)
     c.fill(grow(mouth) & m & ~mouth, 'stone', np.where(xx < mid, 4, 2))
     c.fill(mouth, 'char', np.where((yy > foot - 5) | (np.abs(xx - mid) > r - 2), 1, 0))
     c.rect(x - 2, foot - 20, x + wide + 1, foot - 17, C('char', 1)); c.rect(x - 2, foot - 20, x + wide - 4, foot - 20, C('char', 3)); c.rect(x - 2, foot - 19, x + wide + 1, foot - 19, C('char', 2)); c.rect(x - 1, foot - 16, x + wide, foot - 16, C('stone', 0))
     if kettle:
         rows, k = (POT, 2) if kettle == 'stone' else (KETTLE, 1)
-        c.map(mid - len(rows[0]) // 2, foot - 2 - len(rows), rows, {'h': C('stone', 3), 'k': C(kettle, k), 'a': C(kettle, k + 1), 's': C(kettle, k + 3), 'b': (C(kettle, k - 1), C('hair', 1))})
-    coals(c, (mid - 7, foot + 3, 1))
-    lit = grow(mouth) & m & ~mouth & (yy > foot - 2)  # at night, what the coals reach
-    c.glow = np.where(lit, C('tile', 2) + (yy > foot - 2), c.glow)
+        c.map(mid - len(rows[0]) // 2, foot - 2 - len(rows), rows, {'h': C('stone', 3), 'k': C(kettle, k), 'a': C(kettle, k + 1), 's': C(kettle, k + 3), 'b': C(kettle, k - 1) if cold else (C(kettle, k - 1), C('hair', 1))})
+    if cold:
+        c.map(mid - 7, foot, ['....aaa.......', '..aabbbaaa....', 'aabbbbbbbbbaa.', 'bbbbbbbbbbbbbb'], {'a': C('ash', 3), 'b': C('ash', 1)})
+    else:
+        coals(c, (mid - 7, foot + 3, 1))
+        lit = grow(mouth) & m & ~mouth & (yy > foot - 2)  # at night, what the coals reach
+        c.glow = np.where(lit, C('tile', 2) + (yy > foot - 2), c.glow)
     c.rect(x + 2, y1, x + wide - 3, y1 + 2, C('stone', 4)); c.rect(x + 2, y1 + 2, x + wide - 3, y1 + 2, C('stone', 2)); c.shade((yy >= y1) & (yy <= y1 + 2) & (np.abs(xx - mid) < 6), -1)
 
 
