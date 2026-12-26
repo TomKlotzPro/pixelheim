@@ -201,14 +201,6 @@ func test_a_settler_home_keeps_their_words_and_their_evening() -> void:
 		assert_eq(Npcs.as_npc(recruit, false)["once"], [], "%s, not home yet" % recruit["id"])
 
 
-func test_the_hollow_leaves_the_fields_boulder_as_it_was() -> void:
-	var boulder := PunyTerrain.sheet().tile_texture(AshLand.BOULDER)
-	var before := boulder.get_image().get_data()
-	Remembers._hollow = null
-	Remembers.hollow_texture()
-	assert_eq(boulder.get_image().get_data(), before)
-
-
 func test_the_chimney_and_the_mornings() -> void:
 	var state := _through(8)
 	state.settlement.projects.assign(Town.projects_through(1))

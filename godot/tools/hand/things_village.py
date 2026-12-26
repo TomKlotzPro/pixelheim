@@ -112,7 +112,7 @@ def barrel(top='lid'):
         n.fill(well, O, 0)
     head(c, cx, y0, 6.4, 2.7, {'lid': shut, 'open': rain, 'apples': store}[top])
     if top == 'open':
-        lay(c, rod, [(cx + 3, y0 - 1), (cx + 8, y0 - 8)], .7, O, 4)
+        lay(c, rod, [(cx + 3, y0 - 1), (cx + 7, y0 - 7)], .7, O, 4)
         c.rect(cx + 2, y0 + 1, cx + 4, y0 + 1, C(O, 2))
     if top == 'apples':
         for x, y, ramp, t in ((9, 10, 'ember', 3), (14.4, 9.8, 'ember', 2), (7, 12.4, 'khaki', 3), (17, 12.4, 'ember', 3), (12, 12, 'ember', 3)):
@@ -181,7 +181,7 @@ def crate_open(goods='bottles'):
     c, yy, xx = canvas(30, 36)
     crate_box(c, 6, 19, seed=4, pale=2, lid=False)
     if goods == 'bottles':
-        for x, up, glass, t, label in ((6, 2, 'moss', 1, False), (11, 1, 'cocoa', 2, True), (15, 3, 'moss', 1, False)):
+        for x, up, glass, t, label in ((6, 1, 'moss', 1, False), (11, 0, 'cocoa', 2, True), (15, 2, 'moss', 1, False)):
             lay(c, bottle, x, 18 - up, glass, t, label)
         straw(c, 6, 19, 18)
     else:
@@ -547,9 +547,9 @@ def fence(n, winter=False):
     c, yy, xx = canvas(48, 48)
     X, Y = 16, 16
     if n & 1:
-        lay(c, lambda q: (q.rect(X + 9, Y - 9, X + 9, Y + 8, C(O, 4)), q.rect(X + 10, Y - 9, X + 10, Y + 8, C(O, 2)), q.rect(X + 9, Y - 4, X + 9, Y - 1, C(O, 3))))
+        lay(c, lambda q: [(q.rect(X + x, Y + y0, X + x, Y + y1, C(O, t)), q.rect(X + x + 1, Y + y0 + up, X + x + 1, Y + y1, C(O, t - 2))) for x, y0, y1, t, up in ((10, -9, -3, 3, 0), (9, -4, 8, 4, 1))])   # split poles, each tied before the last: no ruled line
         if winter:
-            c.rect(X + 9, Y - 9, X + 9, Y + 8, C('snow', 5)); c.rect(X + 10, Y - 9, X + 10, Y + 8, C('snow', 3))
+            c.rect(X + 10, Y - 9, X + 10, Y - 5, C('snow', 4)); c.rect(X + 9, Y - 4, X + 9, Y + 8, C('snow', 5)); c.rect(X + 10, Y - 3, X + 10, Y + 8, C('snow', 3))
     for bit, x0, x1, rails in ((2, 8, 20, (6, 10)), (8, -5, 8, (5, 11))):       # no two rails at one height: they meet behind a pale
         for y in rails if n & bit else ():
             c.rect(X + x0, Y + y, X + x1, Y + y, C(O, 4)); c.rect(X + x0, Y + y + 1, X + x1, Y + y + 1, C(O, 2))

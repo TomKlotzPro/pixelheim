@@ -46,7 +46,7 @@ const STONES: Array[Array] = [
 const ARC: Array[Vector2i] = [Vector2i(36, 23), Vector2i(38, 21), Vector2i(42, 21), Vector2i(44, 23), Vector2i(44, 25)]
 ## The five lanterns' one light, as bright on the ground as one each: how far
 ## it reaches, in pixels, how much further across, and how strong it is.
-const ROW_LIGHT := 80.0
+const ROW_LIGHT := 70.0
 const ROW_WIDE := 1.25
 const ROW_ENERGY := 0.6
 
