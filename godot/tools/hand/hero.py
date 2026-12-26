@@ -65,11 +65,17 @@ def collar(c, p, when):
         c.map(x - (4 if p['facing'] == 'side' else 6), y - (p['facing'] != 'side'), rows, KEY)
 
 
+def dragged(p):
+    """What hangs at the belt of someone running moves a frame after them, (on, down): up and on as they land, then down, then off behind.
+    One who rolls holds it against them."""
+    return ((1, -1), (0, 1), (-1, 1))[p['frame'] % 3] if p['action'] == 'walk' else (4, -3) if p['tuck'] else (0, 0)
+
+
 def satchel(c, p, when):
-    """The bag, on the right hip, a sealed letter in its flap; it falls a frame after its owner."""
+    """The bag, on the right hip, a sealed letter in its flap."""
     f = p['facing']
     lean, top = p['lean'], p['top']
-    late = p['action'] == 'walk' and p['frame'] in (2, 5)
+    swing, late = dragged(p)
     if when == 'chest':
         a, b = {'front': ((27, 0), (19, 5)), 'side': ((25, 0), (20, 4)), 'back': ((20, 0), (28, 5))}[f]
         c.line(a[0] + lean, top + a[1], b[0], top + b[1], C('timber', 4))
@@ -77,7 +83,7 @@ def satchel(c, p, when):
         y = top + 4 + late
         letter = ['4444443', '4wwwwW3', '4wwrWv3', '4wWWvv2', '3333322', '.22221.']
         flap = ['4444443', '4333332', '4333332', '43g3322', '3333322', '.22221.']
-        x = {'front': 14, 'side': 15, 'back': 27}[f]
+        x = {'front': 14, 'side': 15 + swing, 'back': 27}[f]
         m = np.zeros((rig.CELL, rig.CELL), bool)
         m[y:y + 6, x:x + 7] = True
         c.shade(grow(m) & ~m, -2)
@@ -463,19 +469,28 @@ def body(name, clothes, extra):
     grid(os.path.join(HERE, 'body_' + name), arms.layer(lambda f, i: rig.body(f, i, clothes, extra=extra)), WORN)
 
 
+def blown(p, rows):
+    """Their hair in profile as they run: its ends fly back a pixel, all but as a foot lands."""
+    if p['facing'] != 'side' or p['action'] != 'walk' or p['frame'] % 3 == 0:
+        return rows
+    long = lambda r: r.replace('.' + r.lstrip('.')[0], r.lstrip('.')[0] * 2, 1)
+    return [long(r) if j >= len(rows) - 2 - p['frame'] % 3 and r[0] == '.' else r for j, r in enumerate(rows)]
+
+
 def head(name, maps, worn=None):
     def draw(f, i):
         p = rig.pose(f, i)
-        return rig.seat(p, *maps[f], over=worn(p) if worn else None)
+        rows, key, chin = maps[p['facing']]
+        return rig.seat(p, blown(p, rows), key, chin, over=worn(p) if worn else None)
     grid(os.path.join(HERE, 'head_' + name), arms.layer(draw), WORN)
 
 
 def hung(p):
-    """Where the lantern's ring goes: at the belt, on the side of the free hand. None once they are down."""
-    if p['action'] == 'death' and p['frame']:
+    """Where the lantern's ring goes: at the belt, on the side of the free hand. None once they are down, or head over heels."""
+    if (p['action'] == 'death' and p['frame']) or p['action'] == 'roll':
         return None
-    late = p['action'] == 'walk' and p['frame'] in (0, 3)
-    return [{'front': 30, 'side': 31, 'back': 16}[p['facing']] + p['lean'], p['top'] + 4 - late]
+    swing, late = dragged(p)
+    return [{'front': 30, 'side': 31 + swing, 'back': 16}[p['facing']] + p['lean'], p['top'] + 4 + late]
 
 
 def facts():

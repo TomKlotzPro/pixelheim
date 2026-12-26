@@ -90,12 +90,12 @@ static func table(file: String) -> Dictionary:
 static func _person(line: Dictionary) -> Dictionary:
 	var rig := table(RIG)
 	var columns := {}
-	for action: String in ["idle", "walk", "give"] if line.has("task") else ["idle", "walk", "give", "sword", "backhand", "slam", "bow", "staff", "drink", "hurt", "death"]:
+	for action: String in ["idle", "walk", "give"] if line.has("task") else ["idle", "walk", "give", "sword", "backhand", "slam", "bow", "staff", "drink", "hurt", "death", "roll"]:
 		columns[action] = rig[OF.get(action, action)]
 	columns["idle"] = (rig["idle"] as Dictionary).merged({"played": BREATHS})
 	if line.has("task"):
 		columns["task"] = {"at": rig["sword"]["at"], "frames": line["task"], "fps": line["fps"], "loop": true}
-	return {"cell": rig["cell"], "foot": [rig["cell"] / 2, rig["ground"]], "columns": columns}
+	return {"cell": rig["cell"], "foot": [rig["cell"] / 2, rig["ground"]], "columns": columns, "level": true}
 
 
 ## The rig's column a person's `frame` of `action` is drawn in.
@@ -155,8 +155,8 @@ static func walk_of(spec: Dictionary) -> Dictionary:
 	var walk: Dictionary = said["columns"]["walk"]
 	return {
 		"cycle": range(int(walk["at"]), int(walk["at"]) + int(walk["frames"])), "fps": float(walk["fps"]),
-		# Nothing to level with motion reduced: the feet keep to the ground.
-		"stride": float(said.get("stride", cell(spec).x / 8.0)), "level": false,
+		# The hero's run leaves the ground: levelled with motion reduced.
+		"stride": float(said.get("stride", cell(spec).x / 8.0)), "level": said.get("level", false),
 	}
 
 

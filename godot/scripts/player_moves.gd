@@ -96,8 +96,8 @@ func _stride(input: Vector2, from: Vector2, delta: float) -> void:
 	var gait := hero.gait
 	if input != Vector2.ZERO:
 		# Setting off: the stretch lands with the walk's first frame, the
-		# rise off the back foot.
-		if not gait.walking:
+		# rise off the back foot; out of a roll, its landing plays out.
+		if not gait.walking and not hero.drawing.springing():
 			hero.drawing.spring_from(Juice.SET_OFF)
 		# A diagonal holds the way the hero faces (a swing, a word) rather
 		# than flickering; the walk is drawn eight ways, a diagonal facing it
@@ -226,6 +226,10 @@ func dodge(pressed_heading := Vector2.ZERO) -> void:
 	blur.tween_interval(float(rules["seconds"]))
 	blur.tween_property(hero.sprite, "modulate:a", 1.0, 0.08)
 	hero.world.fx.dust(hero.global_position)
+	# Head over heels, on pictures of its own; with Reduce motion they only
+	# run on (roll).
+	if not GameState.settings.reduce_motion:
+		hero.drawing.play("roll")
 	hero.drawing.spring_from(Juice.TUCK)
 	hero.drawing.leave_ghost()
 	hero.after(float(rules["seconds"]), func() -> void:
@@ -246,7 +250,8 @@ func roll(delta: float) -> void:
 	var from := hero.global_position
 	hero.drawing.trail()
 	_slide(hero.get_tree().get_nodes_in_group("mobs"))
-	hero.gait.walk(hero.gait.drawn_way(dodge_dir, hero.dir_name()), (hero.global_position - from).length(), delta)
+	if GameState.settings.reduce_motion:
+		hero.gait.walk(hero.gait.drawn_way(dodge_dir, hero.dir_name()), (hero.global_position - from).length(), delta)
 
 
 func give_iframes(seconds: float) -> void:

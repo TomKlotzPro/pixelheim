@@ -229,16 +229,20 @@ func test_a_walk_rises_as_the_feet_pass() -> void:
 
 
 ## Our people keep a foot on the ground line in every step, whoever walks and
-## whichever way, so there is nothing to level with Reduce motion on.
+## whichever way. The hero runs: each foot lands on it, stands there a second
+## frame, and both are off it on the third, levelled with Reduce motion on.
 func test_our_people_walk_on_their_ground_line() -> void:
-	var specs: Array = [Figures.plain("warrior")] + FigureArt.table("folk/folk.json").keys().map(Figures.villager)
+	var hero := Figures.plain("warrior")
+	var specs: Array = [hero] + FigureArt.table("folk/folk.json").keys().map(Figures.villager)
 	for spec: Dictionary in specs:
 		var frames := Figures.frames(spec)
 		for way: String in Figures.DIRS:
 			var walk := "walk_" + way
 			for i in frames.get_frame_count(walk):
 				var bottom := frames.get_frame_texture(walk, i).get_image().get_used_rect().end.y
-				assert_eq(bottom, int(FigureArt.about(spec["sheet"])["foot"][1]), "%s %s frame %d" % [spec["sheet"], walk, i])
+				var off := 1 if spec == hero and i % 3 == 2 else 0
+				assert_eq(bottom, int(FigureArt.about(spec["sheet"])["foot"][1]) - off, "%s %s frame %d" % [spec["sheet"], walk, i])
+	assert_true(Figures.walk_of(hero)["level"], "the hero's hop is set down with Reduce motion")
 
 
 func test_reduce_motion_walks_level() -> void:
