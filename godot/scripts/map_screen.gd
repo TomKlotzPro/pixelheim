@@ -96,6 +96,8 @@ var room: Control
 ## The top of the row the list's window starts on (`_frame_from`).
 var _top := 0.0
 var _framing := false
+## The pen's marks that the list goes on: up past its window, and down.
+var _more: Array[TextureRect] = []
 ## Every card in the list, in its order: {card, usable, heading (the
 ## place's heading when it's the first under it, else null)}.
 var cards: Array[Dictionary] = []
@@ -142,6 +144,7 @@ func _open() -> void:
 	# over the frame.
 	painting.clip_contents = true
 	painting.lie_on(frame)
+	painting.gui_input.connect(_on_flag_input)
 	frame.add_child(painting)
 
 	# The waypoints, as tall as the frame, over the legend when the title's
@@ -184,6 +187,9 @@ func _open() -> void:
 	# Its window is framed again whenever its rows are laid out: a card's
 	# words wrap a frame after it is built.
 	list.sort_children.connect(_reveal_now)
+	for way: String in ["above", "below"]:
+		_more.append(Book.drawn(Book.texture("shared/more_" + way), Vector2.ZERO))
+		room.add_child(_more[-1])
 	var group := ""
 	for waypoint: Dictionary in Atlas.listed(Routes.every_waypoint(GameState.settlement)):
 		var place_heading: Label = null
@@ -309,6 +315,20 @@ func _on_card_input(event: InputEvent, index: int) -> void:
 		else:
 			clicked_again(index)
 			_choose(index)
+
+
+## An open waypoint's flag on the page answers as its card does.
+func _on_flag_input(event: InputEvent) -> void:
+	var mouse := event as InputEventMouse
+	if mouse == null:
+		return
+	for index in usable.size():
+		if painting.flag_under(usable[index], mouse.position):
+			if event is InputEventMouseButton:
+				_on_card_input(event, index)
+			elif not Touch.enabled():
+				_choose(index)
+			return
 
 
 func _choose(index: int) -> void:
@@ -499,6 +519,10 @@ func _frame_from(top: float) -> void:
 		if list.size.y - row.position.y <= room.size.y:
 			top = minf(top, row.position.y)
 			break
+	# A row's own top in this list: kept from the map before, it cut a card
+	# through its letters.
+	var over := list.get_children().filter(func(row: Control) -> bool: return row.position.y <= top)
+	top = (over[-1] as Control).position.y if not over.is_empty() else 0.0
 	var height := 0.0
 	for entry: Dictionary in cards:
 		var card: Control = entry["card"]
@@ -512,6 +536,10 @@ func _frame_from(top: float) -> void:
 	scroll.scroll_vertical = int(top)
 	_framing = false
 	_top = top
+	_more[0].visible = top > 0.0
+	_more[0].position = Vector2(LIST_WIDTH - _more[0].size.x, -24.0)
+	_more[1].visible = top + height < list.size.y - 1.0
+	_more[1].position = Vector2(floorf((LIST_WIDTH - _more[1].size.x) / 2.0), height + 6.0)
 
 
 ## The wheel, or up and down with nothing to choose: a row a step.
@@ -867,6 +895,11 @@ class Painting extends Control:
 			if holds(waypoint["mapId"]):
 				out.append({"waypoint": waypoint, "cell": Waypoints.cell(waypoint) + at_of(waypoint["mapId"])})
 		return out
+
+	## Whether `at`, on the page, is on `waypoint`'s flag.
+	func flag_under(waypoint: Dictionary, at: Vector2) -> bool:
+		return _waypoints().any(func(entry: Dictionary) -> bool:
+			return entry["waypoint"]["id"] == waypoint["id"] and _center(entry["cell"]).distance_to(at) < 14.0)
 
 	## The lairs of the named monsters the board has posted (PIX-156) on the
 	## page's maps, each on the page.

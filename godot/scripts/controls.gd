@@ -190,6 +190,17 @@ static func learn(event: InputEventKey) -> void:
 		learned[event.physical_keycode] = event.key_label
 
 
+## The board's letters as a browser that knows them tells the page
+## (shell.html: Chrome and Edge), {"KeyW": "z"}: a French board read W A S D
+## until its keys were pressed.
+static func learn_board(letters: Dictionary) -> void:
+	for code: String in letters:
+		var letter := String(letters[code]).to_upper()
+		# A letter key's code alone is four long.
+		if code.length() == 4 and letter.length() == 1:
+			learned.get_or_add(code.unicode_at(3), letter.unicode_at(0))
+
+
 ## Notes which hands are on the game (PIX-215): a key or a click, or a pad's
 ## button or a firm push of its stick.
 static func note_device(event: InputEvent) -> void:

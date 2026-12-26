@@ -155,6 +155,8 @@ func _ready() -> void:
 	# the same picture (PIX-296, web/shell.html); it waits for this word.
 	if OS.has_feature("web"):
 		var page: Variant = JavaScriptBridge.get_interface("window")
+		if page.pixelheimBoard:
+			Controls.learn_board(JSON.parse_string(str(page.pixelheimBoard)))
 		if page.pixelheimShown:
 			page.pixelheimShown()
 	if harness and not HarnessBoot.failed_to_load(get_tree(), [preload("res://scripts/harness.gd")]):

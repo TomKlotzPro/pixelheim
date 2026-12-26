@@ -113,3 +113,12 @@ func test_the_unnamed_hero_is_named_once_in_the_language() -> void:
 	assert_eq(state.hero.hero_name, "Vagabond", "the stand-in, named in French")
 	state.new_game("Wanderer")
 	assert_eq(state.hero.hero_name, "Wanderer", "a chosen name is never translated")
+
+
+func test_a_day_and_a_sum_read_as_each_language_writes_them() -> void:
+	assert_eq(Text.date("2026-12-06"), "6 December 2026")
+	assert_eq(Text.sum("Deposit %dg", 2000), "Deposit 2,000g")
+	Text.apply("fr")
+	assert_eq(Text.date("2026-08-26"), "26 août 2026")
+	assert_eq(Text.sum(Text.t("Deposit %dg"), 2000), "Déposer 2\u00a0000\u00a0or")
+	Text.apply("en")

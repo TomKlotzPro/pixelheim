@@ -24941,7 +24941,7 @@ msgid "The climb starts at level %d."
 msgstr ""
 
 #: scripts/skills_screen.gd
-msgid "The tree is whole: spend them beyond it, in Stats."
+msgid "The tree is whole: spend them on the seals, in Stats."
 msgstr ""
 
 #: scripts/skills_screen.gd
@@ -25834,6 +25834,10 @@ msgstr ""
 
 #: scripts/state/text.gd
 msgid "Français"
+msgstr ""
+
+#: scripts/state/text.gd
+msgid "January February March April May June July August September October November December"
 msgstr ""
 
 #: scripts/state/text.gd

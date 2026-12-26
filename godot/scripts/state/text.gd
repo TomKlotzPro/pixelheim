@@ -54,7 +54,22 @@ static func listed(parts: PackedStringArray) -> String:
 
 ## A compact gold amount, as costs show it: "55g", « 55 o ».
 static func coins(amount: int) -> String:
-	return t("%dg") % amount
+	return sum(t("%dg"), amount)
+
+
+## A day of the calendar ("2026-12-26") as each language says it: "26
+## December 2026", « 26 décembre 2026 ».
+static func date(day: String) -> String:
+	var bits := day.split("-")
+	if bits.size() != 3:
+		return day
+	var months := t("January February March April May June July August September October November December").split(" ")
+	return "%d %s %s" % [int(bits[2]), months[clampi(int(bits[1]), 1, 12) - 1], bits[0]]
+
+
+## `line` with its "%d" the sum `amount`, its thousands apart.
+static func sum(line: String, amount: int) -> String:
+	return line.replace("%d", "%s") % thousands(amount)
 
 
 ## A number with its thousands apart, as each language writes one: "1,240",

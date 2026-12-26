@@ -165,6 +165,27 @@ func test_selling_pays_the_shop_rate_with_city_and_trophy_bonuses() -> void:
 	assert_eq(state.trade.sell_item("forest_herb"), 0)
 
 
+## Odo's lantern, 40 gold, fetched 48 at Vex's in the City: bought and sold,
+## over and over. The cheapest purchase against the best sale there is.
+func test_nothing_a_shop_sells_is_ever_worth_more_than_it_costs() -> void:
+	var gold := 0.0
+	for id: String in Catalog._data()["items"]:
+		gold = maxf(gold, float(Catalog.item(id).get("goldBonus", 0.0)))
+	var vex: Dictionary = Economy.shop("alchemist")
+	var checked := 0
+	for id: String in Catalog._data()["items"]:
+		if not Economy.on_sale(id):
+			continue
+		checked += 1
+		var least := Economy.buy_price(id) * (1.0 - float(Town.rent_terms("ownerDiscount")))
+		if id in vex["stock"] or vex.get("ageStock", {}).has(id):
+			least *= 1.0 - Town.project_perk("vexs_brewery", "buy")
+		for shop_id: String in Economy._data()["shops"]:
+			var best := 1.1 * (1.0 + gold) * (1.0 + Town.project_perk("odos_store", "sell") if shop_id == "odo" else 1.0)
+			assert_lt(Economy.sell_price_at(shop_id, id, 4) * best, maxf(2.0, least), "%s at %s" % [id, shop_id])
+	assert_gt(checked, 20)
+
+
 func test_a_whole_stack_sells_at_the_one_by_one_price() -> void:
 	_stand_in("town_alchemist")
 	state.pack.items = {"forest_herb": 3}

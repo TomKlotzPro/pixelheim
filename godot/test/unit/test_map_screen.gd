@@ -213,6 +213,34 @@ func test_pointing_chooses_and_a_click_travels() -> void:
 	assert_eq(world.went.get("id", ""), "mountain_gate", "a click on the chosen card travels")
 
 
+func test_a_flag_on_the_page_answers_as_its_card_does() -> void:
+	var opened := _open("overworld")
+	var screen: MapScreen = opened[0]
+	var world: StandIn = opened[1]
+	for entry: Dictionary in screen.painting._waypoints():
+		if entry["waypoint"]["id"] == "mirefen_pass":
+			var event := InputEventMouseMotion.new()
+			event.position = screen.painting._center(entry["cell"]) + Vector2(6, -5)
+			screen.painting.gui_input.emit(event)
+			assert_eq(screen.destination_id(), "mirefen_pass", "pointing at it chooses it")
+			for down: bool in [true, false]:
+				var click := InputEventMouseButton.new()
+				click.button_index = MOUSE_BUTTON_LEFT
+				click.pressed = down
+				click.position = event.position
+				screen.painting.gui_input.emit(click)
+	assert_eq(world.went.get("id", ""), "mirefen_pass", "and a click on it travels")
+
+
+func test_a_list_that_goes_on_says_so() -> void:
+	var screen: MapScreen = _open("overworld")[0]
+	await wait_process_frames(3)
+	assert_eq(screen._more.map(func(mark: Control) -> bool: return mark.visible), [false, true], "more under it")
+	for step in 40:
+		screen._on_list_scrolled(screen._top + 1.0)
+	assert_eq(screen._more.map(func(mark: Control) -> bool: return mark.visible), [true, false], "at its end, more above")
+
+
 func test_an_unstaffed_post_is_never_chosen() -> void:
 	var opened := _open("town")
 	var screen: Node = opened[0]

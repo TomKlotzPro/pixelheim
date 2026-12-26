@@ -28,7 +28,7 @@ func test_nameplates_name_the_place_and_its_keeper() -> void:
 func test_the_house_is_for_sale_then_home() -> void:
 	var sale := ShopSign.about("FOR SALE", "", false)
 	assert_eq(sale["name"], "For sale")
-	assert_string_contains(sale["about"], "%dg" % int(Town._data()["houseDeedCost"]))
+	assert_string_contains(sale["about"], Text.coins(int(Town._data()["houseDeedCost"])))
 	assert_eq(ShopSign.about("HOME", "", true), {"name": "Home", "about": "Your house"})
 
 

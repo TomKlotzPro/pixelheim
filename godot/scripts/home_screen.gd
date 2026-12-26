@@ -47,7 +47,7 @@ func _info() -> String:
 	match mode:
 		"storage":
 			var stored: Dictionary = house["storage"]
-			return Text.t("Stored:\n") + ("\n".join(stored.keys().map(func(id: String) -> String: return "%s x%d" % [Catalog.item_name(id), stored[id]])) if not stored.is_empty() else Text.t("Nothing yet."))
+			return Text.t("Stored:\n") + ("\n".join(stored.keys().map(func(id: String) -> String: return Text.count(int(stored[id]), Catalog.item_name(id)))) if not stored.is_empty() else Text.t("Nothing yet."))
 		"trophies":
 			var lines: Array[String] = [Text.t("On the shelf:")]
 			for id: String in GameState.household.trophies():
@@ -81,10 +81,10 @@ func _rows() -> Array[Dictionary]:
 	match mode:
 		"storage":
 			for id: String in pack.items.keys():
-				out.append(_row_for(id, Text.t("store"), Text.t("Store %s") % Catalog.item_name(id), "x%d" % pack.items[id], true,
+				out.append(_row_for(id, Text.t("store"), Text.t("Store %s") % Catalog.item_name(id), "×%d" % pack.items[id], true,
 					func() -> String: return "Stored." if GameState.household.store_item(id) else ""))
 			for id: String in GameState.settlement.house["storage"].keys():
-				out.append(_row_for(id, Text.t("take out"), Text.t("Take %s") % Catalog.item_name(id), "x%d" % GameState.settlement.house["storage"][id], true,
+				out.append(_row_for(id, Text.t("take out"), Text.t("Take %s") % Catalog.item_name(id), "×%d" % GameState.settlement.house["storage"][id], true,
 					func() -> String: return "Taken." if GameState.household.take_item(id) else ""))
 		"workbench":
 			# By trade and level, a twin tagged with what it is made from,

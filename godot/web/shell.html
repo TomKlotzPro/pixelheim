@@ -209,6 +209,8 @@ const WORDS = SCENE.words[FRENCH ? 'fr' : 'en'];
 if (FRENCH) {
 	document.documentElement.lang = 'fr';
 }
+// The board's letters, from the browsers that know them (Controls.learn_board).
+navigator.keyboard?.getLayoutMap?.().then(map => { window.pixelheimBoard = JSON.stringify(Object.fromEntries(map)); }).catch(() => {});
 // As the game asks it (DisplayServer.is_touchscreen_available).
 document.documentElement.classList.toggle('touch', 'ontouchstart' in window);
 

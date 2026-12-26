@@ -399,7 +399,7 @@ func _write_points(hero: HeroState) -> void:
 	view.add_child(Book.write(Book.ink(count, px, UiStyle.INK if hero.skill_points > 0 else UiStyle.FADED, true), points["words"]))
 	var waiting := Skills.next_skills_note(hero)
 	if Skills.beyond_open(hero):
-		waiting = Text.t("The tree is whole: spend them beyond it, in Stats.")
+		waiting = Text.t("The tree is whole: spend them on the seals, in Stats.")
 	if waiting == "":
 		return
 	var note := Book.ink("\n".join(Book.broken(waiting, 1 if Book.wide(waiting, 18) < 200.0 else 3, 18)), 18, UiStyle.FADED)
@@ -564,6 +564,9 @@ func _name_camp(cell: Vector2i, flag: String) -> void:
 		lines = Book.broken(name, 2, px, bold)
 		if Book.widest(lines, px, bold) > room.size.x:
 			px -= 1
+	if written["align"] == "right":
+		# One long word (« Pyromancien ») starts further out, never on the ring.
+		room = room.grow_side(SIDE_LEFT, maxf(0.0, Book.widest(lines, px, bold) - room.size.x))
 	var under: String = {"here": Text.t("Current"), "walked": Text.t("Walked"), "ready": Text.t("walk it now"), "far": Text.t("Rank %d") % (cell.x + 1)}[flag]
 	lines.append(under)
 	var lead := 19.0

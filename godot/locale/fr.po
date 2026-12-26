@@ -24941,8 +24941,8 @@ msgid "The climb starts at level %d."
 msgstr "L'ascension commence au niveau %d."
 
 #: scripts/skills_screen.gd
-msgid "The tree is whole: spend them beyond it, in Stats."
-msgstr "L'arbre est complet : dépensez-les au-delà, dans Stats."
+msgid "The tree is whole: spend them on the seals, in Stats."
+msgstr "L'arbre est complet : dépensez-les pour les sceaux, dans Stats."
 
 #: scripts/skills_screen.gd
 msgid "To forget, see %s at Pixelheim's shrine."
@@ -25835,6 +25835,10 @@ msgstr "English"
 #: scripts/state/text.gd
 msgid "Français"
 msgstr "Français"
+
+#: scripts/state/text.gd
+msgid "January February March April May June July August September October November December"
+msgstr "janvier février mars avril mai juin juillet août septembre octobre novembre décembre"
 
 #: scripts/state/text.gd
 msgid "La "

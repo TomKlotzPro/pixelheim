@@ -37,7 +37,7 @@ static func about(label: String, target: String, house_owned: bool) -> Dictionar
 	if label == "HOME" or (target == "" and house_owned):
 		return {"name": "Home", "about": "Your house"}
 	if label == "FOR SALE":
-		return {"name": "For sale", "about": Text.t("A house: %dg, at the door") % Town.deed_cost()}
+		return {"name": "For sale", "about": Text.sum(Text.t("A house: %dg, at the door"), Town.deed_cost())}
 	return {"name": label.capitalize(), "about": ""}
 
 

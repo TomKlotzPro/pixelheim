@@ -17,6 +17,10 @@ const DIP_SECONDS := 0.12
 ## translate.)
 const SHORT := {"Escape": "Esc", "PageUp": "PgUp", "PageDown": "PgDn", "Return": "Enter", "Kp Enter": "Enter", "Comma": ",", "Period": ".", "Semicolon": ";", "Colon": ":", "Slash": "/", "Backslash": "\\", "Apostrophe": "'", "QuoteLeft": "`", "Minus": "-", "Equal": "=", "BracketLeft": "[", "BracketRight": "]", "Exclam": "!"}
 
+## The two marks the bold pixel face blurs into a full stop, dot by dot: a
+## French Mac's map key is the comma, and its cap read ".".
+const DOTS := {",": ["##", "##", ".#", "#."], ";": ["##", "##", "..", "##", "##", ".#", "#."]}
+
 ## The keys this cap answers to (a cap reads one key).
 var keys: Array[String] = []
 var label: Label
@@ -37,7 +41,21 @@ func _ready() -> void:
 ## in the kit's face, an accent over a capital has.
 func show_key(text: String) -> void:
 	label.text = text.to_upper() if slim else text
+	label.self_modulate.a = 0.0 if DOTS.has(text) else 1.0
+	queue_redraw()
 	keys.assign([text, long_name(text)])
+
+
+func _draw() -> void:
+	var rows: Array = DOTS.get(label.text, [])
+	var dot := Vector2.ONE * (1 if world else UiStyle.UI_SCALE)
+	# On the face, by the frame's own margins: the label isn't laid out yet.
+	var frame := get_theme_stylebox("panel")
+	var from := (frame.get_offset() + (size - frame.get_minimum_size() - Vector2(2, rows.size()) * dot) / 2.0).floor()
+	for y in rows.size():
+		for x in 2:
+			if rows[y][x] == "#":
+				draw_rect(Rect2(from + Vector2(x, y) * dot, dot), UiStyle.INK)
 
 
 ## A pressed key whose name is this cap's dips it.

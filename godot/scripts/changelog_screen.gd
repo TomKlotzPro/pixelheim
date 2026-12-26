@@ -83,7 +83,7 @@ func _release(release: Dictionary) -> Control:
 	var name := UiStyle.strong(release["codename"], 16, UiStyle.INK)
 	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(name)
-	var date := UiStyle.label(release["date"], 12, UiStyle.FADED)
+	var date := UiStyle.label(Text.date(release["date"]), 12, UiStyle.FADED)
 	var room := StyleBoxEmpty.new()
 	room.content_margin_right = DATE_GAP
 	date.add_theme_stylebox_override("normal", room)
