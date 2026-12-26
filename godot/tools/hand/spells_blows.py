@@ -411,7 +411,8 @@ def sword(cel, x, lit):
 
 
 def divine_sword(cel, i):
-    """A great sword of light, planted in the foe: it stands an instant, a gleam runs down it, it flares, parts in three and rises."""
+    """A great sword of light, planted in the foe: it stands an instant, a gleam runs down it, it flares, then thins to a line and
+    goes back up the way it came."""
     x, a, b, c, d, _ = 24, *DAWN
     dx, rows = np.arange(48)[None] - x, np.arange(48)[:, None]
     if i < 8:
@@ -422,10 +423,11 @@ def divine_sword(cel, i):
     spilt(cel, i, 4, ((22, 0, 1.6, 4, 0), (28, 44, 1, 2.8, 1)), 45, DAWN[:3])
     if i > 7:
         k = i - 8
-        sword(cel, x, [[a, a, b, c], [a, b, c, d], [b, b, c, d], [c, c, d, d]][k])
-        part = (rows + dx - 13) % 11  # three slanted bars of the blade, each shorter and thinner
-        cel.c = np.where((part < (8, 6, 4, 3)[k]) & (np.abs(dx) <= (3, 2, 1, 0)[k]) & (rows > 12) & (rows < 46), cel.c, -1)
-        cel.c = move(cel.c, 0, -(1, 3, 6, 10)[k], -1)
+        top, foot, wide = ((2, 40, 4.4), (0, 31, 3.2), (0, 21, 2.2), (1, 11, 1))[k]  # the blade, drawn up into its hilt
+        stroke(cel, line(x, foot, x, top), 0, 1, wide, [DAWN[:4], DAWN[:4], DAWN[1:4], DAWN[2:4]][k], peak=.45, both=True, cool=.5, blunt=.7)
+        if k < 2:  # its guard, parted
+            for near, far in ((-4 - 3 * k, -9 - k), (4 + 2 * k, 8 + k)):
+                stroke(cel, line(x + near, 11, x + far, 11), 0, 1, 2 - k, DAWN[k:k + 3], peak=.3, both=True)
 
 
 SPELLS = {
