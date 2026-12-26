@@ -23,7 +23,7 @@ func after_each() -> void:
 	Engine.time_scale = 1.0
 
 
-## A foe as the log knows one: its line holds while it stands (enemy.gd's
+## A foe as the log knows one: its line holds while it stands (a node's
 ## own lambda, which keeps a bare pointer to the foe).
 class Foe extends Node2D:
 	var dying := false
@@ -179,7 +179,7 @@ func test_a_named_foe_standing_down_holds_the_ways_until_it_is_paid() -> void:
 	foes.set_process(false)
 	foes.set_physics_process(false)
 	var foe := Foe.new()
-	foe.dying = true  # as Enemy.stand_down leaves it
+	foe.dying = true  # as EnemyWounds.stand_down leaves it
 	world.add_child(foe)
 	foes.stood_down(foe)
 	assert_eq(foes.yielding, foe, "a fallen hero's waking waits on it")

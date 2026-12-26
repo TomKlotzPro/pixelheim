@@ -46,7 +46,7 @@ func test_a_villager_at_any_size_stands_on_theirs() -> void:
 		var sprite := AnimatedSprite2D.new()
 		autofree(sprite)
 		sprite.sprite_frames = PunyArt.frames(art)
-		var shadow: Sprite2D = autofree(Enemy.ground_shadow(sprite, size, PunyArt.lift(art) * size))
+		var shadow: Sprite2D = autofree(EnemyDrawing.ground_shadow(sprite, size, PunyArt.lift(art) * size))
 		assert_almost_eq(_past_the_feet(shadow, sprite, PunyArt.lift(art) * size, size), size, 0.01, "%s: a pixel of theirs past their feet" % look)
 		assert_false(shadow.z_as_relative, "%s: not raised over the hero with them (the hero's head would darken)" % look)
 		assert_eq(shadow.z_index, 0, "%s: on the ground's own z" % look)

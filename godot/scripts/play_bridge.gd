@@ -176,9 +176,9 @@ static func mode_of(mob: Node) -> String:
 		return mob.brain.telling if mob.brain != null and mob.brain.telling != "" else mode
 	if mob.guarding:
 		return "guard"
-	if mob.aim_left >= 0.0:
+	if mob.attack.aim_left >= 0.0:
 		return "aim"
-	return "bite" if mob.tell_left >= 0.0 else mode
+	return "bite" if mob.attack.tell_left >= 0.0 else mode
 
 
 ## What the game knows now, for play.py's look: the hero, the hour, and on

@@ -887,7 +887,7 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 	sprite.scale = Vector2.ONE * size
 	sprite.position = Vector2(0, PunyArt.lift(spec) * size)
 	sprite.material = Npc.rim_material()
-	body.add_child(preload("res://scripts/enemy.gd").ground_shadow(sprite, size, sprite.position.y))
+	body.add_child(EnemyDrawing.ground_shadow(sprite, size, sprite.position.y))
 	var shining := FigureArt.lit(spec)
 	if shining != null:
 		EnemyDrawing.shine_on(sprite, shining)

@@ -17,13 +17,13 @@ func test_bosses_and_named_monsters_fight_like_bosses() -> void:
 
 
 func test_only_ordinary_foes_give_up_the_chase() -> void:
-	assert_true(Enemy.gives_up(Bestiary.spawn("wolf"), HOME, FAR, HERO), "a wolf goes home")
-	assert_false(Enemy.gives_up(Hunts.fighter("rimefang"), HOME, FAR, HERO), "Rimefang keeps on")
-	assert_false(Enemy.gives_up(Bestiary.spawn("dragon"), HOME, FAR, HERO), "a boss keeps on")
+	assert_true(EnemyRoute.gives_up(Bestiary.spawn("wolf"), HOME, FAR, HERO), "a wolf goes home")
+	assert_false(EnemyRoute.gives_up(Hunts.fighter("rimefang"), HOME, FAR, HERO), "Rimefang keeps on")
+	assert_false(EnemyRoute.gives_up(Bestiary.spawn("dragon"), HOME, FAR, HERO), "a boss keeps on")
 
 
 func test_a_wolf_close_by_keeps_on_too() -> void:
-	assert_false(Enemy.gives_up(Bestiary.spawn("wolf"), HOME, Vector2(16, 0), Vector2(32, 0)))
+	assert_false(EnemyRoute.gives_up(Bestiary.spawn("wolf"), HOME, Vector2(16, 0), Vector2(32, 0)))
 
 
 func test_the_boss_slayers_edge_lasts_a_while_and_is_one_heros() -> void:

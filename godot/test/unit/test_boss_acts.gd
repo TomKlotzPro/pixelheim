@@ -832,7 +832,7 @@ func test_a_charge_that_meets_a_column_lays_rimefang_out() -> void:
 			world.player.position = MapView.center(Vector2i(28, 14))
 		await wait_seconds(STRUCK_BY + 0.2)
 		assert_eq((world.player as StubHero).hits, 1 if stays else 0)
-		assert_eq(foe.crashes, 0 if stays else 1, "stays: %s" % stays)
+		assert_eq(foe.wounds.crashes, 0 if stays else 1, "stays: %s" % stays)
 		assert_eq(foe.ailments.is_stunned(), not stays, "dazed for a breath")
 		assert_eq(int(foe.fighter["hp"]), whole if stays else whole - ceili(BlackIce.slam(hall, whole) / 2.0))
 		assert_lt(foe.position.x, 32 * TILE, "it never stands in the column")
@@ -868,6 +868,6 @@ func test_a_fallen_foes_marks_leave_the_ground_with_it() -> void:
 	assert_true(_tell(foe, Hunts.named("mossback")["move"]))
 	var marks := _brain(foe).marks.duplicate()
 	assert_false(marks.is_empty(), "told on the ground")
-	foe._die()
+	foe.wounds._die()
 	for mark: Node in marks:
 		assert_true(mark.is_queued_for_deletion(), "gone as it falls")

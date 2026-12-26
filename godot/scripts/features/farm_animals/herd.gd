@@ -5,7 +5,7 @@ extends Node
 ## steps to a cell beside it in its patch that no other stands on or is bound
 ## for (FarmAnimals.step), slowly, playing its walk, turned the way it goes;
 ## from dusk's end to dawn all sleep where they stand. Off the screen they
-## rest as foes do (Enemy.rests, PIX-360): nothing moves or plays until its
+## rest as foes do (EnemyPeace.rests, PIX-360): nothing moves or plays until its
 ## edge comes within REST_MARGIN. Each animal throws dice of its own, seeded by its place in
 ## the plan, so the herd draws none of the world's (a kill's loot is the
 ## same with or without it). Standing among the actors, sorted by their
@@ -23,7 +23,7 @@ const STAND := Vector2(2.0, 7.0)
 ## Where in its cell an animal's feet stand.
 const FOOT := Vector2(8, 13)
 ## How far past the screen's edge an animal still lives, as a foe
-## (Enemy.REST_MARGIN).
+## (EnemyPeace.REST_MARGIN).
 const REST_MARGIN := 6.0 * MapView.TILE
 ## Each kind's body, in pixels: its feet, inside its cell with room
 ## between two side by side.

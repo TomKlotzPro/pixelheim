@@ -106,7 +106,7 @@ func _physics_process(delta: float) -> void:
 			if is_instance_valid(wolf):
 				wolf.set_called(false)
 				if enemy.stood_down:
-					wolf.dismiss()
+					wolf.wounds.dismiss()
 	# Felled behind its guard, it doesn't fall still rimmed in it (PIX-693),
 	# nor stands down in its sheen.
 	if enemy.dying and keeps_guard and enemy.guarding:
@@ -145,7 +145,7 @@ func _check_act() -> void:
 	world.messages.log_fight(String(act["roar"]))
 	Sound.play("boss_phase")
 	world.camera_rig.shake(6.0, 0.5)
-	enemy.draw_back("roar")
+	enemy.attack.draw_back("roar")
 	moves.append({"move": act["move"], "cooldown": BREATHER})
 	if act.has("keepsGuard"):
 		keeps_guard = true
@@ -163,10 +163,10 @@ static func act_due(named: Dictionary, share: float) -> bool:
 
 ## Uses `move` if the hero is in its reach; true when it did.
 func _try(move: Dictionary) -> bool:
-	var hero: Vector2 = enemy.target().global_position
+	var hero: Vector2 = enemy.attack.target().global_position
 	var at: Vector2 = enemy.global_position
 	var tiles := at.distance_to(hero) / TILE
-	if not in_reach(move, at, hero, enemy.past(hero - at)):
+	if not in_reach(move, at, hero, enemy.stance.past(hero - at)):
 		return false
 	if String(move["move"]) == "howl" and _calling() >= int(move["max"]):
 		return false
@@ -190,9 +190,9 @@ func _try(move: Dictionary) -> bool:
 		"charge":
 			_tell(move, Telegraph.band(at, hero, float(_run["far"]), float(move["width"]) * TILE), "charge")
 		"cleave":
-			_tell(move, cleave_band(move, at, hero, enemy.past(hero - at)), "")
+			_tell(move, cleave_band(move, at, hero, enemy.stance.past(hero - at)), "")
 		"stamp":
-			_tell(move, Telegraph.circle(at, float(move["radius"]) * TILE + enemy.past(hero - at)), "")
+			_tell(move, Telegraph.circle(at, float(move["radius"]) * TILE + enemy.stance.past(hero - at)), "")
 		"guard":
 			_guard(move)
 		"firebolt", "firefan":
@@ -224,9 +224,9 @@ func _try(move: Dictionary) -> bool:
 ## range, in cells (PIX-422: the cleave within a cell and a quarter, as a
 ## hero's blade reaches only the cell in front since PIX-410), counted from
 ## `beyond` pixels nearer: a foe that stops that far past the ring's nearest
-## (Enemy.edge_of, PIX-451; deeper below the hero, Enemy.past, PIX-459)
-## reaches as far from where it stops, and its cleave's
-## band and its stamp's ring run as much further.
+## (EnemyStance.edge_of; deeper below the hero, EnemyStance.past) reaches as
+## far from where it stops, and its cleave's band and its stamp's ring run as
+## much further.
 static func in_reach(move: Dictionary, at: Vector2, hero: Vector2, beyond := 0.0) -> bool:
 	var tiles := (at.distance_to(hero) - beyond) / TILE
 	var reach: Array = move["range"]
@@ -345,7 +345,7 @@ func _tell(move: Dictionary, shape: PackedVector2Array, jump: String) -> void:
 ## once the last has.
 func _tell_all(move: Dictionary, told: Array, jump: String) -> void:
 	enemy.begin_cast()
-	enemy.draw_back_at()
+	enemy.attack.draw_back_at()
 	telling = String(move.get("move", ""))
 	pending = told.size()
 	_told += 1
@@ -370,10 +370,10 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 		for point in shape:
 			mid += point
 		mid /= shape.size()
-		# A leap lands where it stops off the mark's middle (Enemy.edge_of,
-		# PIX-457: it landed on a hero who stood; deeper below them, Enemy.stop,
+		# A leap lands where it stops off the mark's middle (EnemyStance.edge_of,
+		# PIX-457: it landed on a hero who stood; deeper below them, EnemyStance.stop,
 		# PIX-463), or stays put when already nearer.
-		var land := (shape[1] + shape[2]) / 2.0 if jump == "lunge" else mid + (enemy.global_position - mid).limit_length(enemy.stop(mid - enemy.global_position))
+		var land := (shape[1] + shape[2]) / 2.0 if jump == "lunge" else mid + (enemy.global_position - mid).limit_length(enemy.stance.stop(mid - enemy.global_position))
 		var cell := Vector2i((land / TILE).floor())
 		var from := Vector2i((enemy.global_position / TILE).floor())
 		if world.map.is_walkable(cell) and Packs.can_see(world.map, from, cell):
@@ -389,7 +389,7 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 	if move.has("swings"):
 		enemy.play("attack")
 	else:
-		enemy.let_fall()
+		enemy.attack.let_fall()
 	# What falls heard as it lands (the King's coins), the tell's own sound
 	# a warning.
 	if move.has("lands"):
@@ -419,19 +419,19 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 
 
 ## Down its charge's way: as far as the hero it struck, or to its end, where
-## a column in its way lays it out (Enemy.crash).
+## a column in its way lays it out (EnemyWounds.crash).
 func _ride(move: Dictionary) -> void:
 	var from := enemy.global_position
 	var way := from.direction_to(_aimed)
 	var far := float(_run["far"])
 	var crashes: bool = _run["column"] and _hurt != _told
 	if _hurt == _told:
-		far = clampf((world.player.global_position - from).dot(way) - enemy.stop(way), 0.0, far)
+		far = clampf((world.player.global_position - from).dot(way) - enemy.stance.stop(way), 0.0, far)
 	_rest = enemy.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_rest.tween_property(enemy, "global_position", from + way * far, far / float(move["speed"])).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_rest.tween_callback(func() -> void:
 		if crashes:
-			enemy.crash()
+			enemy.wounds.crash()
 		else:
 			_end_move(move)
 	)
@@ -457,7 +457,7 @@ func _end_move(move: Dictionary) -> void:
 ## Bowed and greyed `seconds`, the hero's turn.
 func _stand_open(seconds: float) -> void:
 	telling = "spent"
-	if enemy.drawn_back():
+	if enemy.attack.drawn_back():
 		enemy.play("idle")
 	_rest = enemy.create_tween()
 	_rest.tween_property(enemy.sprite, "modulate", SPENT, 0.1)
@@ -472,7 +472,7 @@ func stagger(seconds: float) -> void:
 	interrupt()
 	if enemy.dying:
 		return
-	enemy.drop_tell()
+	enemy.attack.drop_tell()
 	enemy.begin_cast()
 	missed = true
 	_stand_open(seconds)
@@ -482,7 +482,7 @@ func stagger(seconds: float) -> void:
 ## Hollow King counting what is put back (features/kings_count).
 func stand_still(seconds: float) -> void:
 	interrupt()
-	enemy.drop_tell()
+	enemy.attack.drop_tell()
 	if enemy.state == EnemyState.ALERT:
 		enemy.enter(EnemyState.CHASE)
 	enemy.begin_cast()
@@ -522,7 +522,7 @@ func _rise() -> void:
 	enemy.end_cast()
 
 
-## A guard raised for a moment: blows mostly glance off (enemy.take_hit).
+## A guard raised for a moment: blows mostly glance off (EnemyWounds.take_hit).
 func _guard(move: Dictionary) -> void:
 	enemy.set_guarding(true)
 	Sound.play("guard_raise")
@@ -550,7 +550,7 @@ func _set_guard(on: bool) -> void:
 func _flash(move: Dictionary, then: Callable) -> void:
 	var calls := String(move.get("move", "")) == "howl"
 	enemy.begin_cast()
-	enemy.draw_back_at("roar" if calls else "windup")
+	enemy.attack.draw_back_at("roar" if calls else "windup")
 	telling = String(move.get("move", ""))
 	_glow = enemy.sprite.create_tween()
 	_glow.tween_property(enemy.sprite, "modulate", Color(1.8, 1.0, 0.5), float(move["tell"]))
@@ -560,7 +560,7 @@ func _flash(move: Dictionary, then: Callable) -> void:
 			return
 		_told += 1
 		if not calls:
-			enemy.let_fall()
+			enemy.attack.let_fall()
 		then.call()
 		_end_move(move)
 	)

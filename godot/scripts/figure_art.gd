@@ -48,7 +48,7 @@ const LANDS := [[1, 1.0], [2, 1.0], [0, 1.0]]
 const FALLS := [[0, 0.5], [1, 1.5], [2, 1.0], [3, 1.0]]
 const WOLVES := 48
 ## What fell lies there this many times a frame before it dissolves
-## (Enemy.lie_down): its painter's last picture, seen.
+## (EnemyWounds.lie_down): its painter's last picture, seen.
 const LIES := 3.0
 ## The one table every person's columns are in, and the frames of three breaths
 ## idle: the last of the four, a blink, comes once.

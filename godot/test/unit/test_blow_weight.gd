@@ -71,7 +71,7 @@ func test_the_shove_is_the_blows() -> void:
 	assert_gt(Juice.shove(true), 1.0, "a crit throws it further")
 	assert_gt(Juice.FELL, 1.0, "the blow that fells it carries the body further than a blow shoves")
 	# PIX-377: 10 px threw a foe out of its own bite.
-	assert_lt(Enemy.KNOCK_PUSH * Juice.shove(true) * Enemy.KNOCK_TIME / 2.0, 10.0)
+	assert_lt(EnemyWounds.KNOCK_PUSH * Juice.shove(true) * EnemyWounds.KNOCK_TIME / 2.0, 10.0)
 
 
 func test_only_a_heavy_blow_is_heavy() -> void:

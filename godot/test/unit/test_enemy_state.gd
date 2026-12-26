@@ -106,10 +106,10 @@ func test_each_state_does_its_own_entry_and_exit_work() -> void:
 	var foe := _foe()
 	foe.enter(EnemyState.CHASE)
 	foe.hunting = true
-	foe.tell_left = 0.2
-	foe.aim_left = 0.3
+	foe.attack.tell_left = 0.2
+	foe.attack.aim_left = 0.3
 	foe.at_bay = true
-	foe.blocked_for = 1.5
+	foe.route.blocked_for = 1.5
 	foe.velocity = Vector2(30, 0)
 	foe.begin_cast()
 	assert_eq(foe.state, EnemyState.CAST)
@@ -121,15 +121,15 @@ func test_each_state_does_its_own_entry_and_exit_work() -> void:
 	foe.end_cast()
 	assert_eq(foe.state, EnemyState.CHASE, "nothing to end for one already chasing")
 	foe.enter(EnemyState.HOMEWARD)
-	assert_eq([foe.hunting, foe.at_bay, foe.tell_left, foe.aim_left, foe.blocked_for], [false, false, -1.0, -1.0, 0.0], "the chase given up: nothing told, nothing held")
+	assert_eq([foe.hunting, foe.at_bay, foe.attack.tell_left, foe.attack.aim_left, foe.route.blocked_for], [false, false, -1.0, -1.0, 0.0], "the chase given up: nothing told, nothing held")
 	foe.woken = true
-	foe.out_for = 12.0
+	foe.peace.out_for = 12.0
 	foe.enter(EnemyState.IDLE)
-	assert_eq([foe.woken, foe.out_for], [false, 0.0], "home: watching again")
-	foe.stuck_for = 3.0
+	assert_eq([foe.woken, foe.peace.out_for], [false, 0.0], "home: watching again")
+	foe.flight.stuck_for = 3.0
 	foe.run_off()
 	assert_eq(foe.state, EnemyState.FLEE)
-	assert_eq([foe.stuck_for, foe.alert_left], [0.0, 0.0], "a flight just begun")
+	assert_eq([foe.flight.stuck_for, foe.alert_left], [0.0, 0.0], "a flight just begun")
 	foe.turn_back()
 	assert_eq(foe.state, EnemyState.CHASE)
 	assert_true(foe.at_bay, "turned from its flight, it fights where it stands")
@@ -139,11 +139,11 @@ func test_a_pile_takes_the_body_and_the_bars_and_a_rise_gives_them_back() -> voi
 	var foe := _foe()
 	foe.enter(EnemyState.CHASE)
 	foe.ailments.effects.append({"kind": "poison", "turnsLeft": 3, "power": 1})
-	foe.tell_left = 0.2
+	foe.attack.tell_left = 0.2
 	foe.fall_to_pile()
 	assert_eq(foe.state, EnemyState.PILE)
 	assert_false(foe.sprite.visible, "its body gone")
-	assert_eq(foe.tell_left, -1.0, "its bite's tell dropped")
+	assert_eq(foe.attack.tell_left, -1.0, "its bite's tell dropped")
 	assert_true(foe.ailments.effects.is_empty(), "nothing ails a pile of bones")
 	foe.rise(3)
 	assert_eq(foe.state, EnemyState.CHASE)
@@ -156,7 +156,7 @@ func test_standing_down_goes_idle_then_ends_the_states() -> void:
 	foe.world = add_child_autofree(StubWorld.new())
 	foe.enter(EnemyState.CHASE)
 	foe.begin_cast()
-	foe.stand_down()
+	foe.wounds.stand_down()
 	assert_eq(foe.mode, "idle")
 	assert_true(foe.dying and foe.stood_down)
 	assert_false(foe.enter(EnemyState.CHASE), "out of the fight for good")

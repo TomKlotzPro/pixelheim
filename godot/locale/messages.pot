@@ -23064,15 +23064,15 @@ msgstr ""
 msgid "not yet"
 msgstr ""
 
-#: scripts/enemy.gd
+#: scripts/enemy_wounds.gd
 msgid "%s is afflicted by %s!"
 msgstr ""
 
-#: scripts/enemy.gd
+#: scripts/enemy_wounds.gd
 msgid "Interrupted!"
 msgstr ""
 
-#: scripts/enemy.gd
+#: scripts/enemy_wounds.gd
 msgid "blocked"
 msgstr ""
 

@@ -180,8 +180,7 @@ class FakeFighter extends Node2D:
 	var dying := false
 	var state := EnemyState.CHASE
 	var guarding := false
-	var aim_left := -1.0
-	var tell_left := -1.0
+	var attack := {"aim_left": -1.0, "tell_left": -1.0}
 	var trick: FakeBrain
 	var brain: FakeBrain
 
@@ -213,9 +212,9 @@ func _leave(world: FakeWorld) -> void:
 func test_a_foes_mode_names_its_wind_up() -> void:
 	var foe: FakeFighter = autofree(FakeFighter.new())
 	assert_eq(Bridge.mode_of(foe), "chase")
-	foe.tell_left = 0.2
+	foe.attack.tell_left = 0.2
 	assert_eq(Bridge.mode_of(foe), "bite", "a bite told")
-	foe.aim_left = 0.4
+	foe.attack.aim_left = 0.4
 	assert_eq(Bridge.mode_of(foe), "aim", "a shooter's glow")
 	foe.guarding = true
 	assert_eq(Bridge.mode_of(foe), "guard", "an undead elite's guard")
@@ -238,8 +237,8 @@ func test_a_foes_mode_names_its_wind_up() -> void:
 	foe.trick.state = ""
 	foe.brain = null
 	foe.guarding = false
-	foe.aim_left = -1.0
-	foe.tell_left = -1.0
+	foe.attack.aim_left = -1.0
+	foe.attack.tell_left = -1.0
 	for named: String in ["chase", "cast"]:
 		foe.state = EnemyState.named(named)
 		assert_eq(Bridge.mode_of(foe), named, "a plain " + named)

@@ -19,44 +19,44 @@ func _foe(at: Vector2) -> Node:
 
 
 func test_only_a_foe_at_peace_well_off_the_screen_rests() -> void:
-	var past := VIEW.end.x + Enemy.REST_MARGIN
-	assert_true(Enemy.rests(VIEW, Vector2(past + 1, 120), true), "well off the screen")
-	assert_false(Enemy.rests(VIEW, Vector2(past - 1, 120), true), "just off it: it wanders on")
-	assert_false(Enemy.rests(VIEW, VIEW.get_center(), true), "on the screen")
-	assert_false(Enemy.rests(VIEW, Vector2(past + 1, 120), false), "in a fight")
-	assert_false(Enemy.rests(Rect2(), Vector2(past + 1, 120), true), "no camera yet: nobody rests")
+	var past := VIEW.end.x + EnemyPeace.REST_MARGIN
+	assert_true(EnemyPeace.rests(VIEW, Vector2(past + 1, 120), true), "well off the screen")
+	assert_false(EnemyPeace.rests(VIEW, Vector2(past - 1, 120), true), "just off it: it wanders on")
+	assert_false(EnemyPeace.rests(VIEW, VIEW.get_center(), true), "on the screen")
+	assert_false(EnemyPeace.rests(VIEW, Vector2(past + 1, 120), false), "in a fight")
+	assert_false(EnemyPeace.rests(Rect2(), Vector2(past + 1, 120), true), "no camera yet: nobody rests")
 
 
 func test_a_far_foe_rests_and_a_hunting_or_hurt_one_never() -> void:
 	var foe := _foe(Vector2(2000, 120))
-	foe.rest(VIEW)
-	assert_true(foe.resting, "at home, far off")
+	foe.peace.rest(VIEW)
+	assert_true(foe.peace.resting, "at home, far off")
 	foe.enter(EnemyState.CHASE)
 	foe.hunting = true
-	foe.rest(VIEW)
-	assert_false(foe.resting, "chasing")
+	foe.peace.rest(VIEW)
+	assert_false(foe.peace.resting, "chasing")
 	foe.enter(EnemyState.HOMEWARD)
 	foe.enter(EnemyState.IDLE)
 	foe.hunting = false
 	foe.fighter["hp"] = int(foe.fighter["maxHp"]) - 1
-	foe.rest(VIEW)
-	assert_false(foe.resting, "struck")
-	assert_false(_foe(VIEW.get_center()).resting, "a near foe")
+	foe.peace.rest(VIEW)
+	assert_false(foe.peace.resting, "struck")
+	assert_false(_foe(VIEW.get_center()).peace.resting, "a near foe")
 	var boss := _foe(Vector2(2000, 120))
 	boss.boss_like = true
-	boss.rest(VIEW)
-	assert_false(boss.resting, "a boss: where it stands is its fight's timing")
+	boss.peace.rest(VIEW)
+	assert_false(boss.peace.resting, "a boss: where it stands is its fight's timing")
 
 
 func test_a_resting_foe_wakes_before_the_screen_reaches_it() -> void:
 	var foe := _foe(Vector2(VIEW.end.x + 400, 120))
 	var view := VIEW
-	foe.rest(view)
-	assert_true(foe.resting)
+	foe.peace.rest(view)
+	assert_true(foe.peace.resting)
 	# The hero walks at it, the screen with them, a tick at a time.
 	var step := Player.SPEED / 60.0
-	while foe.resting and view.end.x < foe.global_position.x:
+	while foe.peace.resting and view.end.x < foe.global_position.x:
 		view.position.x += step
-		foe.rest(view)
-	assert_false(foe.resting, "awake")
+		foe.peace.rest(view)
+	assert_false(foe.peace.resting, "awake")
 	assert_gt(foe.global_position.x - view.end.x, Player.SPEED / 2.0, "more than half a second's walk off the screen")

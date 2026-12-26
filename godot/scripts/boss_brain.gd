@@ -68,7 +68,7 @@ func _check_phase() -> void:
 	world.messages.log_fight(enemy.fighter.get("roars", pattern["roars"])[phase - 1])
 	# A new phase is roared (PIX-210), not bumped.
 	Sound.play("boss_phase")
-	enemy.draw_back("roar")
+	enemy.attack.draw_back("roar")
 	world.camera_rig.shake(6.0, 0.5)
 
 
@@ -84,9 +84,9 @@ static func phase_at(share: float) -> int:
 func _cast(move: String) -> void:
 	var attack: Dictionary = Bestiary.boss_attack(move)
 	enemy.begin_cast()
-	enemy.draw_back_at()
+	enemy.attack.draw_back_at()
 	telling = move
-	var hero: Vector2 = enemy.target().global_position
+	var hero: Vector2 = enemy.attack.target().global_position
 	var at: Vector2 = enemy.global_position
 	# Its sound warns with the mark (PIX-413): the takes' bodies (some 1.0 to
 	# 1.5 s) span the tell (0.9 to 1.1 s), so the fire roars as it lands.
@@ -113,7 +113,7 @@ func _strike(shape: PackedVector2Array, attack: Dictionary) -> void:
 	pending -= 1
 	if not is_instance_valid(enemy) or enemy.dying:
 		return
-	enemy.let_fall()
+	enemy.attack.let_fall()
 	for who in Fought.caught(world, Fought.inside(shape), [enemy.get_instance_id(), turn]):
 		Fought.hurt(world, who, enemy.fighter, float(attack["power"]), shape[0], enemy.fighter.get("inflicts") if attack.get("inflicts", false) else null)
 		world.camera_rig.shake(5.0, 0.3)

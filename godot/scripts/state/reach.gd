@@ -177,7 +177,7 @@ static func spread(from: Vector2, spots: Array[Vector2], radii: Array[float], fi
 
 
 ## Where a step from `from` to the foe at `to` lands (Shadowstep, PIX-455):
-## `edge` past its feet, where it would stand by the hero (Enemy.edge_of),
+## `edge` past its feet, where it would stand by the hero (EnemyStance.edge_of),
 ## on its far side, else round it to beside it: the first spot `open` takes.
 ## `from` when it takes none, the blow struck from where the hero stands.
 static func landing(from: Vector2, to: Vector2, edge: float, open: Callable) -> Vector2:

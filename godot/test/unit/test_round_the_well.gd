@@ -82,7 +82,7 @@ func _goblin(mode := "chase") -> CharacterBody2D:
 	foe.hunting = true
 	if mode == "homeward":
 		foe.enter(EnemyState.HOMEWARD)
-	foe.can_bite = false
+	foe.attack.can_bite = false
 	return foe
 
 
@@ -108,9 +108,9 @@ func test_a_chasing_foe_walks_round_the_well_to_the_hero() -> void:
 	_stand(WELL)
 	var foe := _goblin()
 	var hero: Vector2 = _world.player.global_position
-	var stood := await _run(foe, 5.0, hero, foe.edge + 2.0)
+	var stood := await _run(foe, 5.0, hero, foe.stance.edge + 2.0)
 	assert_eq(foe.mode, "chase", "still on the hunt")
-	assert_lte(foe.global_position.distance_to(hero), foe.edge + 2.0, "at the hero within a few seconds")
+	assert_lte(foe.global_position.distance_to(hero), foe.stance.edge + 2.0, "at the hero within a few seconds")
 	assert_lt(stood, 0.2, "never standing against the well")
 
 
@@ -147,8 +147,8 @@ func test_a_foe_pushed_into_a_props_foot_from_each_side_walks_out() -> void:
 		_world.player.global_position = hero
 		var foe := _goblin()
 		foe.global_position = sides[side]
-		var stood := await _run(foe, 5.0, hero, foe.edge + 2.0)
-		assert_lte(foe.global_position.distance_to(hero), foe.edge + 2.0, "from %s: at the hero within a few seconds" % side)
+		var stood := await _run(foe, 5.0, hero, foe.stance.edge + 2.0)
+		assert_lte(foe.global_position.distance_to(hero), foe.stance.edge + 2.0, "from %s: at the hero within a few seconds" % side)
 		assert_lt(stood, 0.2, "from %s: never standing against the prop" % side)
 		foe.free()
 
@@ -192,8 +192,8 @@ func test_with_no_way_to_the_hero_a_foe_gives_up_and_takes_up_no_chase() -> void
 		_world.map.covered[HERO + cell] = true
 	var foe := _goblin()
 	var hero: Vector2 = _world.player.global_position
-	assert_false(foe._can_reach(hero - foe.global_position), "it watches, taking up no chase")
-	await _run(foe, Enemy.BLOCKED_SECONDS + 1.0, hero, 0.0)
+	assert_false(foe.route.can_reach(hero - foe.global_position), "it watches, taking up no chase")
+	await _run(foe, EnemyRoute.BLOCKED_SECONDS + 1.0, hero, 0.0)
 	assert_false(foe.hunting, "no way a while: it gives the chase up")
 
 
@@ -205,7 +205,7 @@ func test_a_hurt_foe_with_no_way_goes_home_still_hurt() -> void:
 	var foe := _goblin()
 	foe.global_position = MapView.center(FOE + Vector2i(-2, 0))
 	foe.fighter["hp"] = 1
-	await _run(foe, Enemy.BLOCKED_SECONDS + 6.0, foe.home, 0.0)
+	await _run(foe, EnemyRoute.BLOCKED_SECONDS + 6.0, foe.home, 0.0)
 	assert_eq(foe.mode, "idle", "home and watching")
 	assert_eq(int(foe.fighter["hp"]), 1, "as hurt as it left the fight")
 

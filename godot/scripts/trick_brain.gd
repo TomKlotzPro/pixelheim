@@ -312,7 +312,7 @@ func hurt() -> void:
 		return
 	state = "shimmer"
 	left = float(trick["tell"])
-	enemy.drop_tell()
+	enemy.attack.drop_tell()
 	enemy.begin_cast()
 	_from = enemy.global_position
 	world.foes.showed(enemy, "fade")
@@ -364,7 +364,7 @@ func died() -> void:
 				half.burst_out(BURST_SECONDS)
 				# They come at the hero after the "!" and the hop, as any foe
 				# (one far below them runs on its own).
-				if not enemy.flees_from(half.fighter, GameState.hero.level, half.held_to_fight()):
+				if not EnemyFlight.flees_from(half.fighter, GameState.hero.level, half.flight.held_to_fight()):
 					half.notice()
 		"snatch":
 			if carried > 0:
@@ -429,7 +429,7 @@ func _hit_and_run(delta: float) -> void:
 	if enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned():
 		_end_dart()
 		return
-	var hero: Vector2 = enemy.target().global_position
+	var hero: Vector2 = enemy.attack.target().global_position
 	var apart := enemy.global_position.distance_to(hero)
 	var circle := float(trick["circle"]) * TILE
 	left -= delta
@@ -453,7 +453,7 @@ func _hit_and_run(delta: float) -> void:
 				_dash(true)
 		"in":
 			# A dart that never got its bite (the hero rolled away) is given up.
-			if left <= 0.0 and enemy.tell_left < 0.0:
+			if left <= 0.0 and enemy.attack.tell_left < 0.0:
 				_end_dart()
 		"back":
 			if left <= 0.0:
@@ -589,8 +589,8 @@ func _fade(delta: float) -> void:
 	enemy.modulate.a = FADED
 	if left > 0.0:
 		return
-	var hero: Vector2 = enemy.target().global_position
-	for spot in Tricks.beside(hero, _from, enemy.edge + 3.0):
+	var hero: Vector2 = enemy.attack.target().global_position
+	for spot in Tricks.beside(hero, _from, enemy.stance.edge + 3.0):
 		if world.map.is_walkable(Packs.cell_of(spot)) and Packs.walks_straight(world.map, hero, spot):
 			enemy.global_position = spot
 			enemy.reset_physics_interpolation()
@@ -613,8 +613,8 @@ func _shell(delta: float) -> void:
 		if enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned():
 			return
 		ready_in -= delta
-		var to_hero: Vector2 = enemy.target().global_position - enemy.global_position
-		if ready_in > 0.0 or enemy.tell_left >= 0.0 or to_hero.length() > float(trick["range"]) * TILE:
+		var to_hero: Vector2 = enemy.attack.target().global_position - enemy.global_position
+		if ready_in > 0.0 or enemy.attack.tell_left >= 0.0 or to_hero.length() > float(trick["range"]) * TILE:
 			return
 		state = "raise"
 		left = float(trick["tell"])
@@ -698,14 +698,14 @@ func _may_start(delta: float) -> bool:
 	if enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned():
 		return false
 	ready_in -= delta
-	if ready_in > 0.0 or enemy.tell_left >= 0.0 or enemy.aim_left >= 0.0:
+	if ready_in > 0.0 or enemy.attack.tell_left >= 0.0 or enemy.attack.aim_left >= 0.0:
 		return false
-	var hero: Vector2 = enemy.target().global_position
+	var hero: Vector2 = enemy.attack.target().global_position
 	var place: Vector2 = world.foes.ring_place(enemy)
 	var ring: Dictionary = Packs.rules()["ring"]
 	if place != Vector2.INF and place.distance_to(hero) > (float(ring["near"]) + float(ring["far"])) / 2.0:
 		return false
-	return EliteBrain.in_reach(trick, enemy.global_position, hero, enemy.past(hero - enemy.global_position)) and world.foes.take_turn(enemy)
+	return EliteBrain.in_reach(trick, enemy.global_position, hero, enemy.stance.past(hero - enemy.global_position)) and world.foes.take_turn(enemy)
 
 
 ## Its bite's damage times the trick's `power`, on whoever still
@@ -724,7 +724,7 @@ func _charge(delta: float) -> void:
 		if not _may_start(delta):
 			return
 		var at := enemy.global_position
-		var hero: Vector2 = enemy.target().global_position
+		var hero: Vector2 = enemy.attack.target().global_position
 		state = "stamp"
 		enemy.begin_cast()
 		enemy.face(hero - at)
@@ -790,11 +790,11 @@ func _swoop(delta: float) -> void:
 				return
 			state = "aloft"
 			left = float(trick["tell"])
-			var hero: Vector2 = enemy.target().global_position
+			var hero: Vector2 = enemy.attack.target().global_position
 			_took_off = enemy.global_position
 			# Where it stops off the ring's middle, as a leap lands (EliteBrain);
 			# where it couldn't stand or can't see, where it took off.
-			_land = hero + (_took_off - hero).limit_length(enemy.stop(hero - _took_off))
+			_land = hero + (_took_off - hero).limit_length(enemy.stance.stop(hero - _took_off))
 			if not world.map.is_walkable(Packs.cell_of(_land)) or not Packs.can_see(world.map, Packs.cell_of(_took_off), Packs.cell_of(_land)):
 				_land = _took_off
 			_mark = Telegraph.mark(world, Telegraph.circle(hero, float(trick["radius"]) * TILE), left, _drop_on)
@@ -828,7 +828,7 @@ func _drop_on(shape: PackedVector2Array) -> void:
 func _regrow(delta: float) -> void:
 	if state == "":
 		ready_in -= delta
-		if enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned() or enemy.tell_left >= 0.0:
+		if enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned() or enemy.attack.tell_left >= 0.0:
 			return
 		if not Tricks.mends(int(enemy.fighter["hp"]), int(enemy.fighter["maxHp"]), GameClock.played() - _struck_last, ready_in, enemy.ailments.wearing() != "", trick):
 			return
@@ -874,7 +874,7 @@ func _regrow(delta: float) -> void:
 func _ring() -> void:
 	_aura = Node2D.new()
 	_aura.show_behind_parent = true
-	var reach: float = enemy.edge + 6.0
+	var reach: float = enemy.stance.edge + 6.0
 	var oval := Telegraph.circle(Vector2.ZERO, reach)
 	for i in oval.size():
 		oval[i].y *= 0.5
@@ -922,7 +922,7 @@ func _rally(delta: float) -> void:
 			state = "roar"
 			left = float(trick["tell"])
 			enemy.begin_cast()
-			enemy.face(enemy.target().global_position - enemy.global_position)
+			enemy.face(enemy.attack.target().global_position - enemy.global_position)
 			world.foes.showed(enemy, "rally")
 			Sound.play(Sound.of_family("foe_noticed", String(enemy.fighter["id"])))
 			_flex_mark(flex_frames(), FLEX_HELD)
@@ -934,12 +934,12 @@ func _rally(delta: float) -> void:
 			# hero's moment to reach the loud one before the rally lands, and
 			# the bites the roar costs are what the rally gives back.
 			# A loud bowman's own arrows no harder: it rallies the blades.
-			if enemy.shot.is_empty():
+			if enemy.attack.shot.is_empty():
 				_rallied.append(enemy.get_instance_id())
 			for mate in _pack():
 				_rallied.append(mate.get_instance_id())
 				if mate.state == EnemyState.CHASE:
-					mate.drop_tell()
+					mate.attack.drop_tell()
 					mate.begin_cast()
 					_held.append(mate.get_instance_id())
 		"roar":
@@ -973,7 +973,7 @@ func _may_rally(delta: float) -> bool:
 	if enemy.state != EnemyState.CHASE or enemy.ailments.is_stunned():
 		return false
 	ready_in -= delta
-	if ready_in > 0.0 or enemy.tell_left >= 0.0 or enemy.aim_left >= 0.0:
+	if ready_in > 0.0 or enemy.attack.tell_left >= 0.0 or enemy.attack.aim_left >= 0.0:
 		return false
 	var mates := _pack()
 	if mates.is_empty() or mates.any(func(mate: Enemy) -> bool: return mate.fighter.has("rallied")):
@@ -997,7 +997,7 @@ func _pack(shooters := false) -> Array[Enemy]:
 	for mob in get_tree().get_nodes_in_group("mobs"):
 		var mate := mob as Enemy
 		if mate != null and mate != enemy and mate.hunting and not mate.dying and EnemyState.fighting(mate.state) and not mate.boss_like \
-				and mate.shot.is_empty() != shooters and mate.global_position.distance_to(enemy.global_position) <= float(trick["reach"]) * TILE:
+				and mate.attack.shot.is_empty() != shooters and mate.global_position.distance_to(enemy.global_position) <= float(trick["reach"]) * TILE:
 			mates.append(mate)
 	return mates
 
@@ -1113,7 +1113,7 @@ func _burrow(delta: float) -> void:
 			state = "dig"
 			left = float(trick["dig"])
 			enemy.begin_cast()
-			enemy.face(enemy.target().global_position - enemy.global_position)
+			enemy.face(enemy.attack.target().global_position - enemy.global_position)
 			world.foes.showed(enemy, "burrow")
 			Sound.play("mine")
 			world.fx.dust(enemy.global_position)
@@ -1159,10 +1159,10 @@ func _go_under() -> void:
 	# On the ground, under everyone (PIX-657: the digger's own child, it was
 	# sorted by the digger's feet and drawn over the hero it ran under), and
 	# gone with the digger however it goes.
-	var hero: Vector2 = enemy.target().global_position
+	var hero: Vector2 = enemy.attack.target().global_position
 	_took_off = enemy.global_position
 	_land = _took_off
-	for spot in Tricks.beside(hero, _took_off, enemy.edge + 3.0):
+	for spot in Tricks.beside(hero, _took_off, enemy.stance.edge + 3.0):
 		if world.map.is_walkable(Packs.cell_of(spot)) and Packs.walks_straight(world.map, hero, spot):
 			_land = spot
 			break
@@ -1182,7 +1182,7 @@ func _burst(shape: PackedVector2Array) -> void:
 	left = float(trick["landed"])
 	enemy.global_position = _land
 	_rest_pose()
-	enemy.face(enemy.target().global_position - _land)
+	enemy.face(enemy.attack.target().global_position - _land)
 	world.fx.dust(_land)
 	world.fx.skills.play(MOUND, null, _land)
 	world.camera_rig.shake(2.5, 0.15)
@@ -1206,7 +1206,7 @@ func _volley(delta: float) -> void:
 			if not _may_start(delta):
 				return
 			var at := enemy.global_position
-			var hero: Vector2 = enemy.target().global_position
+			var hero: Vector2 = enemy.attack.target().global_position
 			if not Packs.shot_clear(world.map, Packs.cell_of(at), Packs.cell_of(hero)):
 				world.foes.end_turn(enemy, 0.0)
 				return
@@ -1223,7 +1223,7 @@ func _volley(delta: float) -> void:
 			# volley on its own beat made a pack deadlier.
 			for mate in _pack(true):
 				if mate.state == EnemyState.CHASE:
-					mate.drop_tell()
+					mate.attack.drop_tell()
 					mate.begin_cast()
 					_held.append(mate.get_instance_id())
 			if GameState.settings.reduce_motion:
@@ -1250,7 +1250,7 @@ func _take_aim() -> void:
 	_rest_pose()
 	_drop_mark()
 	var at := enemy.global_position
-	var hero: Vector2 = enemy.target().global_position
+	var hero: Vector2 = enemy.attack.target().global_position
 	var tell := float(trick["tell"])
 	enemy.face(hero - at)
 	var sprite: AnimatedSprite2D = enemy.sprite
@@ -1275,7 +1275,7 @@ func _fire(shape: PackedVector2Array) -> void:
 	world.fx.skills.play("smoke", null, enemy.global_position + along * TILE * 0.5)
 	world.camera_rig.shake(2.0, 0.12, along)
 	Sound.play("volley")
-	enemy.shot_left = float(enemy.shot.get("every", 0.0))
+	enemy.attack.shot_left = float(enemy.attack.shot.get("every", 0.0))
 	_strike(shape)
 
 

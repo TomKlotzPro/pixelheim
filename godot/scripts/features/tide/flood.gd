@@ -110,7 +110,7 @@ func _stand(at_level: float) -> void:
 
 func _strand() -> void:
 	stranded += 1
-	foe.daze(int(numbers["daze"]))
+	foe.wounds.daze(int(numbers["daze"]))
 	world.fx.float_text(Text.t("High and dry"), foe.global_position + Vector2(0, -34), Color(0.75, 0.9, 1.0))
 
 

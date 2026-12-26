@@ -6,7 +6,7 @@ extends SecondHalf
 ## the hall in bands (depths.json, the floor's `bands`), told on the ground
 ## `bandsTell` seconds first. Whoever steps on one slides (BlackIce), Rimefang
 ## too: across a band a hero is out of its charge's way before it lands, down
-## one a blow sends it into the column at the end (Enemy.crash). Between the
+## one a blow sends it into the column at the end (EnemyWounds.crash). Between the
 ## bands lies ice that holds; the fight given up, all of it does again.
 ## Nothing of it is saved.
 ##
@@ -131,4 +131,4 @@ func describe() -> String:
 	if asleep:
 		return "asleep"
 	var said := "firm" if stands == "" else "%s %d" % [stands, cells.size()]
-	return said + (" crashed %d" % foe.crashes if is_instance_valid(foe) else "")
+	return said + (" crashed %d" % foe.wounds.crashes if is_instance_valid(foe) else "")

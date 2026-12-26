@@ -1,7 +1,7 @@
 extends GutTest
 ## A foe always comes home over black ice (features/black_ice): one led
 ## across the long gallery slid back and forth between two rests for good,
-## always moving, so never stood stuck. After Enemy.HOME_SLIDES it is home
+## always moving, so never stood stuck. After EnemyRoute.HOME_SLIDES it is home
 ## at last, as one that stands stuck is (PIX-288).
 
 const TICK := 1.0 / 60.0
@@ -94,9 +94,9 @@ func test_it_sails_past_once_then_minds_its_step() -> void:
 	foe.global_position = MapView.center(ice)
 	foe.enter(EnemyState.CHASE)
 	assert_eq(_way_on(foe), Vector2i.RIGHT, "onto the ice it slides, as the hero does")
-	foe.tell_left = 0.4
+	foe.attack.tell_left = 0.4
 	assert_eq(_way_on(foe), Vector2i.ZERO, "telling a blow it digs in")
-	foe.tell_left = -1.0
+	foe.attack.tell_left = -1.0
 	assert_eq(_way_on(foe), Vector2i.ZERO, "then walks back to the fight")
 	assert_almost_eq(foe.velocity.x, 60.0 * Enemy.MINDS_PACE, 0.01, "slower than on firm ground")
 	GameClock.origin -= int(Enemy.MINDS_SECONDS * Engine.physics_ticks_per_second) + 1

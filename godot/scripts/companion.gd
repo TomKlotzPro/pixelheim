@@ -378,16 +378,16 @@ func _walk_to(to: Vector2, speed: float, delta: float) -> void:
 
 
 ## The ground he walks on has shut or opened as he stood there (MapData.shut):
-## his way is looked for again, as a foe's is (Enemy.ground_changed).
+## his way is looked for again, as a foe's is (EnemyRoute.ground_changed).
 func ground_changed() -> void:
 	_grid = null
 	_route.clear()
 
 
 func _plan(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
-	var area := Packs.route_area(from, to, Enemy.ROUTE_MARGIN)
+	var area := Packs.route_area(from, to, EnemyRoute.ROUTE_MARGIN)
 	if _grid == null or _grid_map != world.map or not _grid.region.encloses(area.intersection(Rect2i(Vector2i.ZERO, world.map.size))):
-		_grid = Packs.route_grid(world.map, area.grow(Enemy.ROUTE_SLACK))
+		_grid = Packs.route_grid(world.map, area.grow(EnemyRoute.ROUTE_SLACK))
 		_grid_map = world.map
 	return Packs.route(_grid, from, to)
 
@@ -600,7 +600,7 @@ func _strike(foe: Enemy) -> void:
 		Sound.play("strike")
 		world.fx.dust(foe.global_position)
 		world.camera_rig.hit_stop(Juice.STOP)
-	foe.take_help(Bestiary.through_armor(raw, int(foe.fighter["defense"])), global_position, _heavy)
+	foe.wounds.take_help(Bestiary.through_armor(raw, int(foe.fighter["defense"])), global_position, _heavy)
 	dealt += maxi(0, had - int(foe.fighter["hp"]))
 
 

@@ -189,7 +189,7 @@ func test_a_night_pack_is_a_little_stronger_and_better_paid() -> void:
 	assert_lt(float(after_dark["maxHp"]), float(by_day["maxHp"]) * 1.34)
 	# Its level stays its kind's: the tag and whether it runs read as by day.
 	assert_eq(Bestiary.level_of(after_dark), Bestiary.level_of(by_day))
-	assert_eq(Enemy.flees_from(after_dark, 10), Enemy.flees_from(by_day, 10))
+	assert_eq(EnemyFlight.flees_from(after_dark, 10), EnemyFlight.flees_from(by_day, 10))
 	# And its drop comes a little more often: 22% by day, 30% by night.
 	assert_almost_eq(Packs.night_luck(after_dark), 0.08, 0.0001)
 	assert_eq(Packs.night_luck(by_day), 0.0)

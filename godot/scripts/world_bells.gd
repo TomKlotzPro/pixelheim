@@ -15,7 +15,7 @@ extends Node
 ##    shoot from the walls, Bram rolls cheese down Upper Street, Loras plays
 ##    the marching song, Iva heals the hero whole at her tent, and Sela and
 ##    Wenna keep the inn as a shelter. At dawn, or worn down to the share he
-##    yields at, he stands down (enemy.stand_down, Foes.stood_down).
+##    yields at, he stands down (EnemyWounds.stand_down, Foes.stood_down).
 ## Then the dawn and the collar play over the square (Cutscene, story.json)
 ## and the day begins with Fafnyr's scale in the fountain. A hero who falls
 ## tonight wakes in the inn's doorway and the beat begins again. Every way
@@ -361,7 +361,7 @@ func _physics_process(delta: float) -> void:
 			"shelter":
 				_bowl(entry)
 	if hold_left <= 0.0:
-		dragon.stand_down()
+		dragon.wounds.stand_down()
 
 
 func _process(_delta: float) -> void:
@@ -669,7 +669,7 @@ class Shot:
 		var aim: Vector2 = target.global_position + Vector2(0, -10)
 		var to := aim - position
 		if to.length() < 8.0:
-			target.chip(damage, Color(0.85, 0.9, 1.0), "hit_arrow")
+			target.wounds.chip(damage, Color(0.85, 0.9, 1.0), "hit_arrow")
 			queue_free()
 			return
 		rotation = to.angle()
@@ -703,7 +703,7 @@ class Wheel:
 			return
 		var to: Vector2 = target.global_position - position
 		if to.length() < 10.0:
-			target.chip(damage, Color(1.0, 0.86, 0.4))
+			target.wounds.chip(damage, Color(1.0, 0.86, 0.4))
 			Sound.play("cheese_thud")
 			queue_free()
 			return

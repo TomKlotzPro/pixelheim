@@ -210,10 +210,10 @@ func test_a_foe_goes_for_whoever_struck_it_last() -> void:
 	add_child_autofree(foe)
 	for called: bool in [false, true]:
 		foe.called = called
-		foe._companion_struck = GameClock.played()
-		foe._keeps_until = 0.0
-		foe._pick()
-		assert_eq(foe.target(), _hero as Node2D if called else him as Node2D, "one called up by another came for the hero")
+		foe.attack.companion_struck = GameClock.played()
+		foe.attack._keeps_until = 0.0
+		foe.attack.pick()
+		assert_eq(foe.attack.target(), _hero as Node2D if called else him as Node2D, "one called up by another came for the hero")
 
 
 func test_a_mark_strikes_everyone_it_is_drawn_over() -> void:

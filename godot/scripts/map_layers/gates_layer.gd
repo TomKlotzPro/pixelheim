@@ -94,7 +94,7 @@ static func _add_piece(view: MapView, piece: Dictionary) -> void:
 			guard.sprite_frames = PunyArt.frames(worn)
 			guard.play(PunyArt.pick(guard.sprite_frames, "idle", "left"))
 			guard.position = Vector2(0, -TILE / 2.0 + PunyArt.lift(worn))
-			root.add_child(preload("res://scripts/enemy.gd").ground_shadow(guard, 1.0, guard.position.y))
+			root.add_child(EnemyDrawing.ground_shadow(guard, 1.0, guard.position.y))
 			root.add_child(guard)
 		"glint":
 			# The hoard's gold glinting through the Vault's open door (PIX-312),

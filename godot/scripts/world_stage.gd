@@ -142,7 +142,7 @@ func arrive(next: MapData) -> void:
 				scavenger.plain()
 				# It keeps to its meal until the hero walks up or strikes:
 				# the night's first fight is the hero's to start.
-				scavenger.feeding = true
+				scavenger.peace.feeding = true
 				# The night's first words, once: not again over waking from a fall (PIX-347).
 				if not world.player.dead:
 					world.messages.flash.call_deferred(String(Prologue.data()["arrival"]))

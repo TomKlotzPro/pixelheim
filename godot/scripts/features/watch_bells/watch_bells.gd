@@ -351,7 +351,7 @@ func _raise(world: World) -> void:
 	_bars.collision_layer = 0
 	for node: Node in get_tree().get_nodes_in_group("mobs"):
 		if node is Enemy:
-			(node as Enemy).ground_changed()
+			(node as Enemy).route.ground_changed()
 	Sound.play("shortcut_open")
 	world.messages.flash(String(roll["opened"]))
 	for grille in _grilles:

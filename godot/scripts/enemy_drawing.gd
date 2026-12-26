@@ -441,7 +441,7 @@ func hide_health() -> void:
 	health_bar_back.visible = false
 
 
-## Whole again (Enemy._mend): its bar full, and hidden as before a scratch.
+## Whole again (EnemyPeace.mend): its bar full, and hidden as before a scratch.
 func mended() -> void:
 	hide_health()
 	health_bar.size.x = bar_width

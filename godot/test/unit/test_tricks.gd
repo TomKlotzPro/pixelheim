@@ -320,7 +320,7 @@ func test_a_wolfs_circle_never_takes_it_past_its_leash() -> void:
 	for ring: Vector2 in [Vector2.INF, HERO_AT + Vector2(-28, 0)]:
 		var spot: Vector2 = wolf.trick.stand(ring, HERO_AT - wolf.global_position)
 		assert_lte(spot.distance_to(wolf.home), leash - 15.9, "its place out there is on its leash")
-		assert_false(Enemy.gives_up(wolf.fighter, wolf.home, spot, HERO_AT), "so it fights on from it")
+		assert_false(EnemyRoute.gives_up(wolf.fighter, wolf.home, spot, HERO_AT), "so it fights on from it")
 	wolf.at_bay = true
 	assert_almost_eq(wolf.trick.stand(HERO_AT + Vector2(-28, 0), HERO_AT - wolf.global_position), HERO_AT + Vector2(-32, 0), Vector2(0.01, 0.01), "at bay it has no leash")
 
@@ -435,7 +435,7 @@ func test_a_goblins_bite_that_lands_takes_gold_once_and_its_fall_gives_it_back()
 	GameState.pack.gold = 100
 	var goblin := _foe("goblin")
 	var worth := int(goblin.fighter["gold"])
-	goblin._bite(HERO_AT - goblin.global_position)
+	goblin.attack.bite(HERO_AT - goblin.global_position)
 	assert_eq(GameState.pack.gold, 96, "four coins gone: 5% of 100, capped at twice its level")
 	assert_eq(_world.fx.words, [Text.t("-%d gold") % 4], "a small float says so")
 	assert_eq(goblin.mode, "flee", "and it runs")
@@ -443,7 +443,7 @@ func test_a_goblins_bite_that_lands_takes_gold_once_and_its_fall_gives_it_back()
 	# It turns back to fight, and bites again: nothing more is taken.
 	_run(goblin, float(Bestiary.trick("goblin")["runs"]) + 0.1)
 	assert_eq(goblin.mode, "chase", "then it turns back")
-	goblin._bite(HERO_AT - goblin.global_position)
+	goblin.attack.bite(HERO_AT - goblin.global_position)
 	assert_eq(GameState.pack.gold, 96, "once a goblin")
 	goblin.take_hit(999, HERO_AT)
 	assert_eq(int(_world.foes.fallen[0]["gold"]), worth + 6, "slain, it pays its own gold and the four with half again")
@@ -453,7 +453,7 @@ func test_a_bite_rolled_through_takes_nothing() -> void:
 	GameState.pack.gold = 100
 	_world.player.rolls = true
 	var goblin := _foe("goblin")
-	goblin._bite(HERO_AT - goblin.global_position)
+	goblin.attack.bite(HERO_AT - goblin.global_position)
 	assert_eq(GameState.pack.gold, 100, "the roll gets out of it")
 	assert_eq(goblin.mode, "chase")
 
@@ -554,7 +554,7 @@ func test_a_faded_ghost_cant_be_struck_and_comes_back_beside_the_hero() -> void:
 	assert_false(ghost.faded, "about a second later it is back")
 	assert_almost_eq(ghost.modulate.a, 1.0, 0.001)
 	assert_eq(ghost.mode, "chase")
-	assert_almost_eq(ghost.global_position, HERO_AT + Vector2(-(ghost.edge + 3.0), 0), Vector2(0.01, 0.01), "beside the hero, on their far side")
+	assert_almost_eq(ghost.global_position, HERO_AT + Vector2(-(ghost.stance.edge + 3.0), 0), Vector2(0.01, 0.01), "beside the hero, on their far side")
 	# Behind them: it holds its bite's tell, the hero's time to turn.
 	assert_false(ghost.trick.may_bite(), "no bite told as it shows")
 	var origin := GameClock.origin
@@ -818,10 +818,10 @@ func test_a_wyvern_lifts_off_out_of_reach_and_drops_onto_a_ring() -> void:
 	assert_eq(wyvern.sprite.position, wyvern.rest_at)
 	assert_eq(wyvern.drawing.health_bar.position.y, bar_y, "its bar back over its head")
 	assert_eq(GameState.hero.hp, hero_hp - 1, "a hero still in the ring is struck")
-	assert_almost_eq(wyvern.global_position.distance_to(HERO_AT), wyvern.stop(HERO_AT - wyvern.global_position), 1.0, "it lands off the ring's middle, as a leap does")
+	assert_almost_eq(wyvern.global_position.distance_to(HERO_AT), wyvern.stance.stop(HERO_AT - wyvern.global_position), 1.0, "it lands off the ring's middle, as a leap does")
 	wyvern.take_hit(5, HERO_AT)
 	assert_eq(int(wyvern.fighter["hp"]), hp - 5, "landed, a blow finds it")
-	assert_eq(wyvern.knock_left, 0.0, "and it stands its ground: no shove out of reach")
+	assert_eq(wyvern.wounds.knock_left, 0.0, "and it stands its ground: no shove out of reach")
 	_run(wyvern, float(trick["landed"]) + TICK)
 	assert_eq(wyvern.mode, "chase")
 	assert_eq(_world.foes.tricks_shown, {"swoop": 1})
@@ -1070,11 +1070,11 @@ func test_the_pack_hears_the_roar_out_and_a_shooter_shoots_on() -> void:
 	var pressing: Node = orcs[0]
 	var loud: Node = orcs[1]
 	var bowman := _foe("turncoat_bowman", false, HERO_AT + Vector2(0, -40))
-	pressing.tell_left = 0.2
+	pressing.attack.tell_left = 0.2
 	_run(loud, 1.2 + TICK)
 	assert_eq(loud.trick.state, "roar")
 	assert_eq(pressing.mode, "cast", "the one pressing in stops to hear it")
-	assert_lt(pressing.tell_left, 0.0, "its bite let go")
+	assert_lt(pressing.attack.tell_left, 0.0, "its bite let go")
 	assert_eq(bowman.mode, "chase", "a bowman shoots on")
 	_run(loud, float(Bestiary.trick("orc")["tell"]) + TICK)
 	assert_eq(pressing.mode, "chase", "and all at it again after")
@@ -1249,7 +1249,7 @@ func test_a_digger_digs_in_and_comes_up_behind_the_hero() -> void:
 	var hp := int(digger.fighter["hp"])
 	digger.take_hit(1, HERO_AT)
 	assert_eq(int(digger.fighter["hp"]), hp - 1, "still within reach as it digs")
-	assert_eq(digger.knock_left, 0.0, "and it stands its ground")
+	assert_eq(digger.wounds.knock_left, 0.0, "and it stands its ground")
 	_run(digger, float(trick["dig"]) + TICK)
 	assert_eq(digger.trick.state, "under")
 	assert_true(digger.faded, "under the ground")
@@ -1286,7 +1286,7 @@ func test_a_digger_digs_in_and_comes_up_behind_the_hero() -> void:
 	assert_true(not is_instance_valid(mound) or mound.is_queued_for_deletion(), "from the ground too")
 	digger.take_hit(1, HERO_AT)
 	assert_eq(int(digger.fighter["hp"]), hp - 2, "up, a blow finds it")
-	assert_eq(digger.knock_left, 0.0, "and it stands its ground: the hero's turn, once they turn")
+	assert_eq(digger.wounds.knock_left, 0.0, "and it stands its ground: the hero's turn, once they turn")
 	_run(digger, float(trick["landed"]) + TICK)
 	assert_eq(digger.mode, "chase")
 	assert_eq(_world.foes.tricks_shown, {"burrow": 1})
@@ -1383,7 +1383,7 @@ func test_a_gunner_reloads_then_fires_a_volley_down_a_marked_lane() -> void:
 	await wait_seconds(float(trick["tell"]) + 0.1)
 	assert_eq(gunner.trick.state, "spent")
 	assert_eq(GameState.hero.hp, hp - 1, "a hero who stayed in it is struck")
-	assert_eq(gunner.shot_left, float(gunner.shot["every"]), "its next shot a whole while off")
+	assert_eq(gunner.attack.shot_left, float(gunner.attack.shot["every"]), "its next shot a whole while off")
 	assert_eq(gunner.sprite.modulate, Color.WHITE)
 	_run(gunner, float(trick["winded"]) - 0.2)
 	assert_eq(gunner.mode, "cast", "its gun spent a moment: the hero's turn")
@@ -1445,7 +1445,7 @@ func test_a_blow_while_it_reloads_spoils_the_volley() -> void:
 	gunner.take_hit(1, HERO_AT)
 	assert_eq(gunner.trick.state, "", "its charge spoilt")
 	assert_eq(mate.mode, "chase", "its mate's fire no longer held")
-	assert_eq(gunner.knock_left, 0.0, "not shoved off: it stood to reload")
+	assert_eq(gunner.wounds.knock_left, 0.0, "not shoved off: it stood to reload")
 	assert_has(_world.fx.words, Text.t("Interrupted!"))
 	assert_eq(gunner.mode, "chase")
 	assert_eq(gunner.sprite.scale, gunner.rest_scale)
