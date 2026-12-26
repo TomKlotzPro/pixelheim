@@ -219,7 +219,6 @@ func _open() -> void:
 			# Pointing at a card chooses it; clicking the chosen one travels.
 			# Passed on to the list, which a finger's drag runs.
 			card.mouse_filter = Control.MOUSE_FILTER_PASS
-			card.mouse_entered.connect(_choose.bind(usable.size()))
 			card.gui_input.connect(_on_card_input.bind(usable.size()))
 			usable.append(waypoint)
 
@@ -300,10 +299,15 @@ func _command(event: InputEvent) -> Callable:
 	return Callable()
 
 
-## A click on the card already chosen (pointing at it chose it) travels. A
+## Pointing at a card chooses it, once the mouse moves: the page opened by a
+## click chose whatever lay under it, and turned away from where the hero is.
+## A click on the card already chosen travels. A
 ## finger points at nothing: its first tap chooses, the next one travels, and
 ## a drag over the cards only runs the list (it travelled, 3 times out of 3).
 func _on_card_input(event: InputEvent, index: int) -> void:
+	var move := event as InputEventMouseMotion
+	if move != null and move.relative != Vector2.ZERO and not Touch.enabled():
+		_choose(index)
 	var click := event as InputEventMouseButton
 	if click == null or click.button_index != MOUSE_BUTTON_LEFT:
 		return
@@ -324,10 +328,7 @@ func _on_flag_input(event: InputEvent) -> void:
 		return
 	for index in usable.size():
 		if painting.flag_under(usable[index], mouse.position):
-			if event is InputEventMouseButton:
-				_on_card_input(event, index)
-			elif not Touch.enabled():
-				_choose(index)
+			_on_card_input(event, index)
 			return
 
 

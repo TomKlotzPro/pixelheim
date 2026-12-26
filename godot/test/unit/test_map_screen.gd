@@ -202,7 +202,11 @@ func test_pointing_chooses_and_a_click_travels() -> void:
 	var screen: Node = opened[0]
 	var world: StandIn = opened[1]
 	var mirefen := _staffed_card(screen, 3)
-	mirefen.mouse_entered.emit()
+	var move := InputEventMouseMotion.new()
+	mirefen.gui_input.emit(move)
+	assert_ne(screen.destination_id(), "mirefen_pass", "a page opened under a still mouse keeps where the hero is")
+	move.relative = Vector2(2, 0)
+	mirefen.gui_input.emit(move)
 	assert_eq(screen.destination_id(), "mirefen_pass", "pointing at a card chooses it")
 	var tag: Control = screen.painting.tag
 	assert_true(Rect2(Vector2.ZERO, screen.painting.custom_minimum_size).encloses(Rect2(tag.position, tag.size)), "its tag kept on the map at the edge")
@@ -221,6 +225,7 @@ func test_a_flag_on_the_page_answers_as_its_card_does() -> void:
 		if entry["waypoint"]["id"] == "mirefen_pass":
 			var event := InputEventMouseMotion.new()
 			event.position = screen.painting._center(entry["cell"]) + Vector2(6, -5)
+			event.relative = Vector2(1, 0)
 			screen.painting.gui_input.emit(event)
 			assert_eq(screen.destination_id(), "mirefen_pass", "pointing at it chooses it")
 			for down: bool in [true, false]:
