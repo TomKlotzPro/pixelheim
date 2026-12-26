@@ -306,6 +306,17 @@ func test_morvaxs_forge_is_cold() -> void:
 	assert_gt(view.flames.size(), 1, "and candles")
 
 
+## What holds a flame stays whole when the hero stands behind it: seen through,
+## it left its candles hanging in the air.
+func test_no_flame_without_its_candle() -> void:
+	for id: String in RoomArt.ROOMS:
+		var burning := _glows(_view(MapData.load_tiered(id, [], 1))).filter(func(glow: Node2D) -> bool: return glow.material == Lights.unshaded())
+		assert_gt(burning.size(), 0, id)
+		for glow: Node2D in burning:
+			var stands: Node2D = glow.get_parent().get_child(0)
+			assert_ne(stands.material, MapLayer.see_through_material(), "%s at %s" % [id, stands.global_position])
+
+
 ## The fires that burn in a room: hearths and pots playing, candles.
 func _burning(view: MapView) -> int:
 	return view.actors.find_children("*", "AnimatedSprite2D", true, false).filter(func(fire: AnimatedSprite2D) -> bool: return fire.is_playing()).size() + view.flames.size()
