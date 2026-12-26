@@ -3,6 +3,8 @@ python dungeons.py [look]   packs dungeon_<look>.png, _lit.png and .json in asse
 import sys
 from kit import *
 from dungeon_rock import *
+from dungeon_deep import deep
+from dungeon_caught import caught
 from dungeon_things import *
 
 LOOKS = ('sea', 'crypt', 'mine', 'ice', 'vault')
@@ -19,7 +21,7 @@ EVERYWHERE = (['face_left', 'face_right', 'deep', 'lamp', 'stair_down', 'stair_u
 
 
 def pieces(look):
-    out = dict(WALLS[look](), **THINGS[look]())
+    out = dict(WALLS[look](), **THINGS[look](), **deep(look), **caught(look))
     assert set(EVERYWHERE) <= set(out), (look, sorted(set(EVERYWHERE) - set(out)))
     for name in SCATTER[look]:
         out[name][1]['scatter'] = True

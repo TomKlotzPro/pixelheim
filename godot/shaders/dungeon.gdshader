@@ -33,6 +33,18 @@ uniform float tide = 0.0;
 // wet sand, brighter along its edge.
 uniform float told : hint_range(0.0, 1.0) = 0.0;
 const vec3 COMING = vec3(0.2, 0.62, 1.0);
+// The rock the rooms were cut in, wherever a wall's picture has `rock_ink`
+// (DungeonArt.deep); and a texel a cell, the picture's EDGE of one round the
+// map with them, how far into it each lies (DungeonArt.paint's `buried`), in
+// fifths of a cell.
+uniform sampler2D rock : filter_nearest, repeat_enable, hint_default_black;
+uniform sampler2D buried : filter_linear, repeat_disable, hint_default_black;
+uniform vec3 rock_ink = vec3(-1.0);
+// It is whole behind the coping, and goes under by steps, their edges
+// wandering, in this many cells.
+const float SEEN_TO = 2.4;
+const float GONE_BY = 7.4;
+const float STEPS = 5.0;
 
 varying vec2 world_pos;
 
@@ -81,7 +93,10 @@ vec3 sea_over(vec3 c, vec2 px, float far, float above, bool deep) {
 	float out_to = length(off * vec2(1.0, 2.0));
 	// A pixel thick all the way round, flat as it lies.
 	float thick = 0.5 * length(off * vec2(1.0, 4.0)) / max(out_to, 1.0);
-	if (beat < 0.5 && hash(spot + 9.9) > 0.55 && abs(out_to - beat * 14.0) < thick) {
+	float wide = beat * 14.0;
+	// Under a few pixels wide a ring is a box: it starts as the splash.
+	bool ring = wide < 3.6 ? abs(off.y) < 0.6 && abs(off.x) < wide * 0.7 : abs(out_to - wide) < thick;
+	if (beat < 0.5 && hash(spot + 9.9) > 0.55 && ring) {
 		water = INK_WATER[beat < 0.3 ? 5 : 4];
 	}
 	return water;
@@ -96,6 +111,15 @@ vec3 sea_bed(vec3 c, vec2 px, float far) {
 	}
 	float ripple = fract((px.y + 3.0 * value_noise(px / vec2(23.0, 9.0)) + 2.0 * value_noise(px / vec2(7.0, 5.0) + 9.1)) / 5.0);
 	return c * WET_STONE * (ripple < 0.2 ? 0.76 : (ripple < 0.4 ? 1.24 : 1.0));
+}
+
+// How much of the rock is lost in the dark at `px`: past the map's edge it
+// goes on under.
+float buried_at(vec2 px) {
+	vec2 past = max(max(-px, px - map_pixels), vec2(0.0));
+	float cells = texture(buried, (px + CELL) / (map_pixels + 2.0 * CELL)).r * 51.0 + max(past.x, past.y) / CELL;
+	cells += 1.8 * (value_noise(floor(px / 2.0) * 2.0 / 21.0) - 0.5);
+	return clamp(ceil((cells - SEEN_TO) / (GONE_BY - SEEN_TO) * STEPS) / STEPS, 0.0, 1.0);
 }
 
 void vertex() {
@@ -135,6 +159,13 @@ void fragment() {
 			}
 		}
 		COLOR.rgb = to_canvas(c);
+	}
+	if (rock_ink.r >= 0.0) {
+		vec3 c = to_display(COLOR.rgb);
+		if (distance(c, rock_ink) < 0.002) {
+			c = texture(rock, px / vec2(textureSize(rock, 0))).rgb;
+		}
+		COLOR.rgb = to_canvas(mix(c, rock_ink, buried_at(px)));
 	}
 	NORMAL_MAP = relief > 0.0 && !under ? RELIEF_SHAPE(RELIEF_CARVED, true) : RELIEF_FLAT;
 }
