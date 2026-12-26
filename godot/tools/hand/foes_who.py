@@ -1916,7 +1916,7 @@ def burning(heat):
     return over
 
 
-def edged(clay, cel, m, v):
+def hemmed(clay, cel, m, v):
     """The rim of a plate, beaten bright where it looks up."""
     cel.shade(m & ~np.roll(m, 1, 0) & (v > .1), 1)
 
@@ -1929,7 +1929,7 @@ def plated(heat, tall=4.2, off=0, leak=.5, seed=0):
         band = np.floor(u / tall)
         seam = m & np.roll(m, -1, 0) & (band != np.roll(band, -1, 0))
         cel.shade(m & np.roll(seam, 1, 0) & (v > -.05), 1)
-        edged(clay, cel, m, v)
+        hemmed(clay, cel, m, v)
         along = np.where(np.abs(n[..., 0]) > np.abs(n[..., 2]), p[..., 2], p[..., 0] + 40) + 60
         cel.c = np.where(seam, C('blackiron', 0), cel.c)
         lit = seam & (np.mod(np.sin(np.floor(along / 4.6) * 12.9 + band * 4.7 + seed) * 43.7, 1) < leak) & (heat >= 0)
@@ -1940,7 +1940,7 @@ def plated(heat, tall=4.2, off=0, leak=.5, seed=0):
 
 def knuckled(clay, cel, m, v):
     """A fist forged as a hammer's head is: one block, a groove round it."""
-    edged(clay, cel, m, v)
+    hemmed(clay, cel, m, v)
     p, _ = clay.own(m)
     groove = m & (np.abs(p[..., 1] - .8) < .55)
     cel.shade(groove, -1)
@@ -1959,7 +1959,7 @@ def struck(hot):
     return over
 
 
-IRON = Skin('blackiron', 0, (-.36, .02, .44, .84), over=edged)
+ARMOUR = Skin('blackiron', 0, (-.36, .02, .44, .84), over=hemmed)
 OLDBONE = Skin('ivory', 0, (-.2, .3, .8), group='horn')
 SLIT = {FRONT: ['.34343432', '3kkkkkkk1', 'kbabkbabk', '3kkkkkkk1', '.3k32k21.', '.3k32k21.', '..33221..'],
         SIDE: ['.3432', '3kkkk', 'kkbab', '3kkkk', '.3k31', '.3k2.', '.332.']}
@@ -2016,18 +2016,18 @@ class Demon(Foe):
         chest, head = fell('chest', stood), fell('helm', stood.to(3.4, 11, 0, pitch=lean * .7 - nod, yaw=look))
         if not heap:
             clay.ball(hips.to(0, 1.8, 0), (5.6, 3, 6.4), fire)
-        clay.ball(fell('waist', hips.to(0, -.6, 0)), (6.4, 3.2, 7), IRON)
-        clay.ball(chest, (7.6, 7.6, 8.6), IRON.like(over=plated(heat, 4.6, 1.2, .45)))
+        clay.ball(fell('waist', hips.to(0, -.6, 0)), (6.4, 3.2, 7), ARMOUR)
+        clay.ball(chest, (7.6, 7.6, 8.6), ARMOUR.like(over=plated(heat, 4.6, 1.2, .45)))
         hoop(chest, (7.6, 7.6, 8.6), 4.5, .5)
         hoop(chest, (7.6, 7.6, 8.6), -4.6, .5)
         clay.ball(chest.to(1, 7.4, 0), (4.4, 2.6, 4.4), fire)
-        clay.rock(head, (4.6, 5.2, 4.7), IRON, 3, .84)
+        clay.rock(head, (4.6, 5.2, 4.7), ARMOUR, 3, .84)
         for k in (1, -1):
             n = 0 if k > 0 else 1
             fwd, up = feet[n]
             clay.limb([head(-.5, 2.4, 3.6 * k), head(0, 3.2, 7 * k), head(.4, 6.4, 9 * k), head(1.4, 10, 8 * k)], (1.9, 1.7, 1.2, .5), OLDBONE)
             foot = fell('foot%d' % n, root.to(fwd - hip[0], 1.8 + up, 4.4 * k - hip[2], yaw=.15 * k))
-            clay.rock(foot, (4.6, 2.2, 3.4), IRON, 31 + n, .84)
+            clay.rock(foot, (4.6, 2.2, 3.4), ARMOUR, 31 + n, .84)
             shoulder = stood.to(-.4, 4.2, 8.4 * k, roll=.2 * k)
             fist = np.array(fists[n], float) + (hip[0], 0, hip[2])
             elbow = np.array(shoulder.at) * .5 + fist * .5 + (-2.4, 0, 1.4 * k)
@@ -2035,12 +2035,12 @@ class Demon(Foe):
             hand = fell('fist%d' % n, Joint(fist, Joint().to(0, 0, 0, yaw=.2 * k, pitch=np.arctan2(aim[0], -aim[1]) * .8).r))
             if not heap:
                 knee = np.array(foot.at) * .5 + hips(2, -1, 4.2 * k) * .5
-                clay.limb([knee, foot(-.8, 1.4, 0)], (3, 3.4), IRON)
+                clay.limb([knee, foot(-.8, 1.4, 0)], (3, 3.4), ARMOUR)
                 clay.limb([shoulder.at, elbow, fist], (2.6, 2.3, 2.2), fire)
-                clay.limb([elbow, elbow * .5 + fist * .5], (2.6, 3.3), IRON)
-            clay.ball(fell('pauldron%d' % n, shoulder), (4.9, 4.4, 4.4), IRON.like(over=plated(heat, 3.2, .5, .25, n)))
+                clay.limb([elbow, elbow * .5 + fist * .5], (2.6, 3.3), ARMOUR)
+            clay.ball(fell('pauldron%d' % n, shoulder), (4.9, 4.4, 4.4), ARMOUR.like(over=plated(heat, 3.2, .5, .25, n)))
             hoop(fell('pauldron%d' % n, shoulder), (4.9, 4.4, 4.4), -1.6, .7)
-            clay.rock(hand, (3.9, 3.9, 3.7), IRON.like(over=struck(hot) if hot else knuckled), 71 + n, .9)
+            clay.rock(hand, (3.9, 3.9, 3.7), ARMOUR.like(over=struck(hot) if hot else knuckled), 71 + n, .9)
         if f != BACK:
             key = lambda low: {'k': INK, '1': C('blackiron', 1), '2': C('blackiron', 2), '3': C('blackiron', 3), '4': C('blackiron', 4), 'b': (C('flame', low), C('flame', low + 1)) if low >= 0 else INK,
                                'a': (C('flame', low + 1), C('flame', low + 2)) if low >= 0 else INK}
