@@ -143,8 +143,10 @@ var stone: ShaderMaterial
 var wall_torches: Array[Vector2i] = []
 ## How it is dressed as its place (DungeonLook.plan); empty on any other map.
 var dressing := {}
-## A room as it is laid out (RoomArt.plan); {} on any other map.
+## A room as it is laid out (RoomArt.plan); {} on any other map; and the
+## ground round it, which takes the hour's light, not the room's (LightRig).
 var room := {}
+var yard: RoomYard
 
 # --- What blocks a step (BlockersLayer) ---------------------------------------
 

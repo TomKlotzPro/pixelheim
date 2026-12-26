@@ -63,6 +63,7 @@ static func _plan_room(view: MapView) -> void:
 static func _build_room(view: MapView, data: MapData) -> Node2D:
 	var root := Node2D.new()
 	root.add_child(MapView.dark_beyond(data))
+	root.add_child(_yard(view, data))
 	var frost := _stair_frost(view, data, root)
 	_lay_shell(root, view.room["shell"], frost)
 	for way: String in ["flat", "hung"]:
@@ -81,6 +82,28 @@ static func _build_room(view: MapView, data: MapData) -> Node2D:
 		if piece["way"] == "stands":
 			_shade(root, piece, sheets)
 	return root
+
+
+## The ground round the room (RoomYard), its things standing there by their feet,
+## each with its shade on it.
+static func _yard(view: MapView, data: MapData) -> RoomYard:
+	var plan: Dictionary = view.room["yard"]
+	view.yard = RoomYard.round_room(data.size, plan)
+	var things := Node2D.new()
+	var sheets := {}
+	var pieces: Array = (plan.get("things", []) as Array).map(func(line: Array) -> Dictionary:
+		return {"name": line[0], "family": RoomYard.family(line[0]), "foot": Vector2(float(line[1]), float(line[2])) * TILE})
+	pieces.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["foot"].y < b["foot"].y)
+	for piece: Dictionary in pieces:
+		_shade(things, piece, sheets)
+	for piece: Dictionary in pieces:
+		var root := Node2D.new()
+		root.position = piece["foot"]
+		things.add_child(root)
+		_draw(root, piece).light_mask = Lights.YARD
+	view.yard.stand(things)
+	view.yard.tended = not untended(view)
+	return view.yard
 
 
 ## The stair itself in its `frost`: its kerb and its steps gone cold, no rime

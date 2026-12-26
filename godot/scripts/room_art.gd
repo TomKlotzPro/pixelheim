@@ -125,7 +125,7 @@ static func piece(laid: Array) -> Dictionary:
 ## [the cells it took]}, "shows": how many arms the weapon rack holds}.
 static func plan(room_key: String, grid: Dictionary, steps := {}, shut: Array[Rect2i] = []) -> Dictionary:
 	var layout: Dictionary = layouts()[room_key]
-	var out := {"shell": layout["shell"], "pieces": [], "blocked": [], "over": {}, "corners": {}, "shows": 0}
+	var out := {"shell": layout["shell"], "yard": layout.get("yard", {}), "pieces": [], "blocked": [], "over": {}, "corners": {}, "shows": 0}
 	var bought := improved(room_key, steps)
 	var laid: Array = []
 	for id: String in bought:

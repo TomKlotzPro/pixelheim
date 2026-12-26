@@ -199,7 +199,49 @@ def vault_deep():
     return b
 
 
+def forge_deep():
+    """The peak Morvax cut his forge in: basalt that cooled in columns, seen on their ends, and in some of the joints it never did cool."""
+    b, (y, x) = Band(W), np.mgrid[0:W, 0:W].astype(float)
+    g = rng(251)
+    # nearly regular, as columns are: a lattice, shaken
+    at = np.array([((i + .5 * (j % 2)) * W / 8 + g.uniform(-4, 4), j * W / 9 + g.uniform(-3.4, 3.4)) for j in range(9) for i in range(8)])
+    round_ = lambda d: (d + W / 2) % W - W / 2
+    d = np.sort(np.stack([np.hypot(round_(x - cx), round_(y - cy) * 1.12) for cx, cy in at]), 0)
+    k = np.argmin(np.stack([np.hypot(round_(x - cx), round_(y - cy) * 1.12) for cx, cy in at]), 0)
+    joint = d[1] - d[0] < 1.5
+    tone = g.choice([1, 1, 2, 2, 2, 3], len(at))[k]
+    b.fill(b.yy >= 0, 'cinder', b.whole(tone))
+    # each end broke off at its own height: lit from the upper left, dark under the lower right
+    b.fill(b.whole(ring(W, 17, 19, 252) + .02 * (round_(x - at[k][..., 0]) + round_(y - at[k][..., 1])) < .3), 'cinder', b.whole(np.minimum(tone + 1, 3)))
+    b.fill(b.whole(ring(W, 13, 15, 253) - .02 * (round_(x - at[k][..., 0]) + round_(y - at[k][..., 1])) < .26), 'cinder', b.whole(np.maximum(tone - 1, 0)))
+    tidy_band(b, 2)
+    gap = b.whole(joint)
+    b.fill(~gap & move(gap, 1, 0) & b.whole(ring(W, 11, 9, 254) > .35), 'cinder', b.whole(np.minimum(tone + 1, 4)))
+    b.fill(~gap & move(gap, 0, 1) & b.whole(ring(W, 11, 9, 254) > .35), 'cinder', b.whole(np.minimum(tone + 1, 4)))
+    b.fill(gap, 'cinder', 0)
+    # where it is still hot: along two ways down through the rock
+    heat = np.zeros((W, W))
+    for px, py, way, long, seed in ((6, 20, .72, 92, 1), (84, 70, .35, 70, 2), (30, 96, -.5, 34, 3)):
+        h, a = rng(260 + seed), way
+        for i in range(long):
+            a = way + .8 * np.sin(i * .09 + seed) + h.normal(0, .1)
+            px, py = px + np.cos(a), py + np.sin(a)
+            heat = np.maximum(heat, np.clip(1 - np.hypot(round_(x - px), round_(y - py)) / 9, 0, 1) * min(1, i / 12 + .3, (long - i) / 16 + .3))
+    hot = joint & (heat > .22)
+    b.fill(grow(b.whole(hot & (heat > .5))) & ~gap, 'ember', 1)
+    b.fill(b.whole(hot), 'ember', b.whole(np.select([heat > .62, heat > .4], [4, 3], 2)))
+    b.fill(b.whole(hot & (heat > .74)), 'flame', b.whole(np.where(heat > .88, 2, 1)))
+    return b
+
+
 DEEP = {'sea': sea_deep, 'crypt': crypt_deep, 'mine': mine_deep, 'ice': ice_deep, 'vault': vault_deep}
+
+
+def forge(folder=WORLD):
+    """Round Morvax's forge (scripts/room_yard.gd), which is a room, not a dungeon: a picture of its own."""
+    one = forge_deep().piece(0, 0, W, W).image().crop((1, 1, W + 1, W + 1)).convert('RGB')
+    one.save(os.path.join(folder, 'forge_rock.png'))
+    return one
 
 
 def deep(look):

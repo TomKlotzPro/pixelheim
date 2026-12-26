@@ -16,6 +16,7 @@ shader_type canvas_item;
 #include "res://shaders/wind.gdshaderinc"
 #include "res://shaders/linear.gdshaderinc"
 #include "res://shaders/cloud_shape.gdshaderinc"
+#include "res://shaders/falling.gdshaderinc"
 
 global uniform vec4 sun;
 uniform sampler2D screen : hint_screen_texture, filter_nearest;
@@ -77,24 +78,6 @@ float stepped(float amount, vec2 px) {
 	return floor(clamp(amount, 0.0, 1.0) * 4.0 + threshold) / 4.0;
 }
 
-float throw(vec2 p) {
-	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-	p3 += dot(p3, p3.yzx + 33.33);
-	return fract((p3.x + p3.y) * p3.z);
-}
-
-// Whether one of a sheet of falling drops passes the world's pixel `px`: one
-// to a column `size.x` wide and `size.y` tall, a streak `tall` pixels long and
-// one wide, `share` of them, all leaning `lean` pixels to each one down.
-float falling(vec2 px, vec2 size, float tall, float speed, float lean, float share) {
-	float across = floor(px.x - px.y * lean);
-	float column = floor(across / size.x);
-	float down = px.y - floor(world_time * speed) + floor(throw(vec2(column, size.x)) * 512.0);
-	vec2 own = vec2(column, floor(down / size.y));
-	return step(throw(own), share) * step(mod(down, size.y), tall)
-		* (1.0 - step(0.5, abs(across - column * size.x - floor(throw(own.yx + 7.3) * size.x))));
-}
-
 void fragment() {
 	// Screen UV per rect UV (the canvas may sit letterboxed in the window),
 	// and per pixel of the world.
@@ -141,12 +124,8 @@ void fragment() {
 		float shown = dot(c, LUMA);
 		c = mix(vec3(shown), c, 1.0 + RAIN_WET * rain);
 		c = max(mix(c, mix(RAIN_DEEP, RAIN_PALE, shown), RAIN_SHARE * rain), vec3(0.0));
-		// It falls in two sheets, the far one finer.
 		if (world_wind > 0.0) {
-			float lean = mix(0.2, 0.55, gale);
-			float drops = 0.5 * falling(px, vec2(7.0, 40.0), 4.0 + 3.0 * gale, 230.0 + 90.0 * gale, lean, 0.5 + 0.4 * gale);
-			drops = max(drops, falling(px, vec2(13.0, 66.0), 7.0 + 6.0 * gale, 320.0 + 120.0 * gale, lean, 0.45 + 0.5 * gale));
-			c += drops * min(rain, 1.0) * (DROP * dot(light, LUMA) + DROP_LIT * c);
+			c += raining(px, gale) * min(rain, 1.0) * (DROP * dot(light, LUMA) + DROP_LIT * c);
 		}
 	}
 	// The colour mood.

@@ -42,6 +42,11 @@ static func fireflies(map: MapData, air: String, dark: float, rain: float) -> fl
 	# Not the night the village burns, nor the night it holds (PIX-253 step 9).
 	if map.id == "town" and (GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE):
 		return 0.0
+	return fireflies_at(dark, rain)
+
+
+## How many are out by the hour's dark and the rain alone.
+static func fireflies_at(dark: float, rain: float) -> float:
 	return clampf((dark - FIREFLY_DUSK) / (FIREFLY_NIGHT - FIREFLY_DUSK), 0.0, 1.0) * (1.0 - rain)
 
 

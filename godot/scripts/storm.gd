@@ -231,6 +231,8 @@ func _shine(now: float) -> void:
 				pane.color = pane.color.lerp(color, minf(1.0, flash * 2.0))
 				pane.energy += flash * WINDOW_FLASH * float(pane.get_meta("energy", 1.0))
 				pane.visible = true
+		if world.view != null and world.view.yard != null:
+			world.view.yard.flash(SKY * energy)
 
 
 ## A Screen holds the world: no flash stays lit behind it, frozen at its
@@ -245,6 +247,8 @@ func _notification(what: int) -> void:
 				lit[0].color = lit[1]
 				lit[0].energy = lit[2]
 		_panes.clear()
+		if world.view != null and world.view.yard != null:
+			world.view.yard.flash(Color.BLACK)
 
 
 ## The thunder whose time has come.

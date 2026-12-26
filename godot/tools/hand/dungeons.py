@@ -1,9 +1,9 @@
 """What five places under the ground are made of: a sea cave, a garrison's crypt, a mine, an ice cave, the kings' vault.
-python dungeons.py [look]   packs dungeon_<look>.png, _lit.png and .json in assets/world."""
+python dungeons.py [look]   packs dungeon_<look>.png, _lit.png and .json in assets/world, and with no look the forge's rock too."""
 import sys
 from kit import *
 from dungeon_rock import *
-from dungeon_deep import deep
+from dungeon_deep import deep, forge
 from dungeon_caught import caught
 from dungeon_things import *
 
@@ -33,3 +33,5 @@ if __name__ == '__main__':
         got = pieces(look)
         pack('dungeon_' + look, got)
         print(look, len(got))
+    if not sys.argv[1:]:
+        forge()
