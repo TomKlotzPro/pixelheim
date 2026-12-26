@@ -53,6 +53,8 @@ func build(view: MapView, slices: Slicer) -> void:
 static func _add_village_life(view: MapView) -> void:
 	for cell: Vector2i in view.skyline["growth"]:
 		view.add_wood(view.skyline["growth"][cell], Vector2(cell * TILE) + Woods.foot(cell))
+	for cell: Vector2i in view.skyline["wells"]:
+		_stand_thing(view, "well_small", cell)
 	for ruin: Rect2i in view.skyline["ruins"]:
 		CampsLayer._add_smoke(view, ruin, VILLAGE_RUIN_SMOKE)
 	# Every lamp glows, but the town's lamps stand close here, small: one
@@ -114,6 +116,8 @@ static func _decor_hamlet(view: MapView) -> void:
 						view.add_wood(one[0], Vector2(cell * TILE) + one[1])
 				if art != "":
 					_lay(view, HamletArt.texture(art), Vector2(cell * TILE) + HamletArt.corner(art))
+			"moored" when HouseArt.family_of(art) != "":
+				HouseArt.stand_on_row(view, art, cell, _wide(piece["cells"]))
 			"moored":
 				var boat := AnimatedSprite2D.new()
 				boat.sprite_frames = HamletArt.afloat(piece["art"])
@@ -138,8 +142,8 @@ static func _decor_hamlet(view: MapView) -> void:
 					for taken: Vector2i in piece["cells"]:
 						block(view, taken)
 					continue
-				if HouseArt.HUBS.has(art):
-					HouseArt.stand_on_row(view, art, cell, HouseArt.HUBS[art])
+				if HouseArt.family_of(art) != "":
+					HouseArt.stand_on_row(view, art, cell, _wide(piece["cells"]))
 					for taken: Vector2i in piece["cells"]:
 						block(view, taken)
 					continue
@@ -156,6 +160,11 @@ static func _decor_hamlet(view: MapView) -> void:
 						block(view, taken)
 					if piece.get("lit", false):
 						_add_shine(view, root, cell, art)
+
+
+## How many cells wide `cells` are.
+static func _wide(cells: Array[Vector2i]) -> int:
+	return cells.map(func(cell: Vector2i) -> int: return cell.x).max() - cells[0].x + 1
 
 
 ## A picture lying flat on the ground, its top left at `at`.

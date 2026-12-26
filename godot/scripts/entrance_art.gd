@@ -105,23 +105,9 @@ static func plan(map: MapData, way: Dictionary, barred: bool) -> Dictionary:
 	return out
 
 
-static func _piece(cell: Vector2i, sheet: String, tile: int, at := Vector2.ZERO, tone := "", flat := false) -> Dictionary:
-	return {"cell": cell, "sheet": sheet, "tile": tile, "sprite": "", "at": at, "tone": tone, "flat": flat}
-
-
 ## One of our own hand's (WorldArt's `places`), by its name.
 static func _ours(cell: Vector2i, name: String, flat := false) -> Dictionary:
-	var piece := _piece(cell, Rampart.FAMILY, -1, Vector2.ZERO, "", flat)
-	piece["sprite"] = name
-	return piece
-
-
-## One of our own pieces drawn in code (HamletArt, PIX-312), by its name:
-## sheet "hamlet"; or a moving one ("glint") MapView animates.
-static func _art(cell: Vector2i, sheet: String, name: String, at := Vector2.ZERO) -> Dictionary:
-	var piece := _piece(cell, sheet, -1, at)
-	piece["sprite"] = name
-	return piece
+	return GateArt.piece(cell, Rampart.FAMILY, name, Vector2.ZERO, flat)
 
 
 ## The shafts' mouth at `at`, come at from below: the mouth in the cliff and
@@ -132,18 +118,12 @@ static func _mine(at: Vector2i, pieces: Array[Dictionary]) -> void:
 		pieces.append(_ours(at + Vector2i.DOWN * (i + 1), "rail_5" if i < RAILS - 1 else "rail_1", true))
 
 
-## The Kings' Vault's door at `at` (PIX-312: it was a pale grille tile): a
-## door of black iron two cells tall (PIX-521), studded and banded, its two
-## leaves in an arch cut in the rock, the old kings' crown carved over it
-## and a stone king keeping it either side; open, its leaves swung in on
-## the dark, and the hoard's gold glinting in it.
+## The Kings' Vault's door at `at` (PIX-312): black iron in an arch cut in the
+## rock, the old kings' crown carved over it; open, the hoard's gold glints in it.
 static func _vault_door(at: Vector2i, barred: bool, pieces: Array[Dictionary]) -> void:
-	pieces.append(_art(at, "hamlet", "vault_door" if barred else "vault_door_open"))
-	pieces.append(_art(at + Vector2i.UP * 2, "hamlet", "vault_lintel"))
+	pieces.append(_ours(at, "vault_door" if barred else "vault_door_open"))
 	if not barred:
-		pieces.append(_art(at, "glint", "glint"))
-	pieces.append(_piece(at + Vector2i.LEFT, "dungeon", PunyDungeon.STATUE, Vector2(3, 0)))
-	pieces.append(_piece(at + Vector2i.RIGHT, "dungeon", PunyDungeon.STATUE, Vector2(-3, 0)))
+		pieces.append(GateArt.piece(at, "glint"))
 
 
 ## How `light` falls on the frost (PIX-317, shaders/stair_frost.gdshader's

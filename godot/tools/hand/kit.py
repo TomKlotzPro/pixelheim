@@ -112,7 +112,6 @@ PAINTBOX = {
     'reef':    ['16243f', '1f3f55', '2f6068', '4a857d', '7aac93', 'b9d3ae'],
     'silt':    ['2f2c4c', '514c68', '78707f', 'a2948f', 'cbbca2', 'eee2bd'],
     'pit':     ['2b1c36', '4b2f41', '71474a', '996755', 'c28f64', 'e6bf8a'],
-    'glacier': ['1b2656', '2e4a90', '5279c0', '8fb0e0', 'bfdaf2', 'f1fafa'],
     'regal':   ['1c1736', '302851', '4a3f6e', '6c5f8e', '9688ad', 'c5bace'],
     'crown':   ['55283a', '914d31', 'cd8833', 'f2be4a', 'fde28a', 'fff8cf'],
 }

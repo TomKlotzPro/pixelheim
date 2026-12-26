@@ -99,10 +99,6 @@ const SPANS := ["bridge", "dock"]
 ## Ground the hero can walk out onto; maps with none are interiors.
 const OUTDOOR := ["grass", "forest", "marsh", "ash", "sand", "snow", "stone"]
 
-## A cave mouth: Shade's own dark hole in the rock, standing on the cliff
-## the ground draws under it (GROUND), with no frame round it (Tom: the
-## framed mouth and its torches looked stuck on, PIX-269).
-const CAVE_MOUTH := 128
 ## A wall and the gates in it (Rampart).
 const RAMPART := ["wall", "door", "door_shut"]
 
@@ -155,10 +151,6 @@ static func made_ahead(puny: PunySheet) -> Dictionary:
 				ids[id] = true
 	for at in DECK_ROWS * PunySheet.OWN_COLUMNS:
 		ids[PunySheet.OWN + at] = true
-	var more: Array = [CAVE_MOUTH, Ways.ROCK_GATE, Ways.ROCK_GATE_BARRED, Skyline.WELL]
-	more.append_array(Skyline.DEBRIS)
-	for id: int in more:
-		ids[id] = true
 	return ids
 
 
@@ -940,14 +932,11 @@ static func _run(grid: Dictionary, cell: Vector2i, step: Vector2i, tiles: Array)
 
 
 ## What stands on our cells, -1 where nothing does: bridges and docks as
-## planks the way they span (`deck`) and cave mouths, every one a way on to somewhere: the
-## dark mouth in the rock, bare (CAVE_MOUTH).
+## planks the way they span (`deck`). A cave's mouth is EntranceArt's.
 static func object_at(grid: Dictionary, cell: Vector2i) -> int:
 	match grid.get(cell, ""):
 		"bridge", "dock":
 			return PunySheet.OWN + deck(grid, cell)
-		"cave":
-			return CAVE_MOUTH
 	return -1
 
 

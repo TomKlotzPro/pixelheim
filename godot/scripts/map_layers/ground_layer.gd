@@ -281,22 +281,8 @@ static func _plan_streets(view: MapView) -> void:
 	GroundPlans.lay(ground, view.ground_plans)
 
 
-## What stands on the ground but the objects: the village far off's wells, a
-## gate in the rock, growth and the flowers.
+## What lies on the ground but the objects: the flowers.
 static func _ground_pieces(view: MapView) -> void:
-	if not view.skyline.is_empty():
-		for cell: Vector2i in view.skyline["objects"]:
-			PunyTerrain.place(view._objects_layer, cell, view.skyline["objects"][cell])
-	# A gate set in the rock (the Ashen Mountain's, PIX-269; its other side
-	# at the foot of the mountain road, PIX-253 step 8; the Kings' Vault's
-	# door under the summit, PIX-257), where nothing stood in the notch:
-	# Shade's castle gate, its portcullis down while the story bars it
-	# (`barred`: until Maren's promise, until the dragon is freed). One drawn
-	# as an entrance in its setting (EntranceArt, PIX-290) has its own.
-	for way: Dictionary in view.ways:
-		if way["rock"] and not view.gate_hides.has(way["at"]):
-			var barred: bool = Ways.barred(way["to"], GameState.progression, GameState.settlement)
-			PunyTerrain.place(view._objects_layer, way["at"], Ways.ROCK_GATE_BARRED if barred else Ways.ROCK_GATE)
 	# The town's beds of flowers, flat on the ground.
 	for cell: Vector2i in view.outdoor_props["flat"]:
 		GroundDetail.place(view.growing_layer, cell, GroundDetail.coords(view.outdoor_props["flat"][cell], (cell.x + cell.y * 2) % GroundDetail.VARIANTS.size()))

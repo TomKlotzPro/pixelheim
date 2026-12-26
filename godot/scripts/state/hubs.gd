@@ -11,7 +11,7 @@ class_name Hubs
 ## the Frostgate gets a lodge's frame, its walls, then its fire.
 ## Each step (a route's `grows`) says what's new as the post carries it
 ## there (`news`), what's said under it (`line`), and the pieces it puts up
-## on the place's own map (HamletArt's or HubArt's, laid as Hamlet lays a
+## on the place's own map (HamletArt's or HouseArt's, laid as Hamlet lays a
 ## settlement's dressing: a later step's piece on a cell stands in for the
 ## one before), and something of it in the street, where the hero walks in
 ## (PIX-400: kegs on Saltmere's quay, fish racks, lamps lit by the jetty;

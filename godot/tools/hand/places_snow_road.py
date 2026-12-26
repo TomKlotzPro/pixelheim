@@ -395,26 +395,3 @@ def wreck_cart():
         c.map(x, y, (['ab.', 'bbc', '.c.'], ['.ab', 'abb', '.cc'], ['pa.', 'abc', '.b.'])[k % 3], {'a': C(LEAF, 4), 'b': C(LEAF, 3), 'c': C(LEAF, 2), 'p': C('ivory', 4)})
     ink(c)
     return stand(c, 32, [3, 1])
-
-
-def stairs_rock():
-    """Steps cut in the rock by people who came back every evening."""
-    c, yy, xx = canvas(48, 54)
-    g = 44
-    c.rect(9, 8, 38, g, C(S, 1))
-    for k, y in enumerate(range(8, g, 6)):
-        n = noise(c.h, c.w, 6, k + 3, 90)[0][None, :]
-        dip = np.round(1.7 * np.sin(np.clip((xx - 10) / 27, 0, 1) * np.pi) + (n - .5) * 1.8)      # feet have worn it down
-        d = yy - y - dip
-        m = (xx >= 9) & (xx <= 38) & (d >= 0) & (d < 8) & (yy <= g)
-        t = np.select([d < 1, d < 4, d < 5], [5, 4, 2], 1) - ((xx > 30) & (d < 4))
-        c.fill(m, S, t); c.fill(m & (d > 0) & (d < 3) & (np.abs(xx - 23 - k % 3) < 7 + n * 3), S, 5)
-        x = (14, 31, 19, 28, 13, 33)[k % 6]
-        c.fill(m & (np.abs(xx - x - (yy - y) // 3) < .6) & (d > 0), S, 2)
-        c.fill(m & (d < 2) & ((xx < 12 + n * 4) | (xx > 37 - n * 5)), 'moss', np.where(d < 1, 4, 3))
-    for q, (pts, heart) in enumerate((([(6, 24), (6, 10), (9, 5), (14, 9), (13, 24)], (9, 13)), ([(35, 22), (34, 8), (39, 4), (42, 10), (42, 22)], (38, 11)),
-                                      ([(5, g), (4, 28), (8, 21), (13, 25), (14, 37), (13, g)], (8, 30)), ([(35, g), (35, 27), (39, 19), (43, 27), (44, g)], (38, 29)))):
-        m = lump(c, pts, heart, seed=1)
-        crust(c, m, min(x for x, _ in pts), max(x for x, _ in pts), 3, q + 2, 'moss', (4, 3, 2, 1))
-    ink(c)
-    return stand(c, 23.5, [2, 2], flat=True)

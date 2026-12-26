@@ -51,6 +51,14 @@ const FORGES := ["smith", "iron_small", "morvax_forge"]
 const FIRES := {"morvax_forge": 96.0, "iron_small": 52.0}
 ## How far the candle on Sela's burnt table lights the ash about it.
 const CANDLE_REACH := 30.0
+## What burns in the open among the places (WorldArt's `places`), and how far its
+## fire lights the ground; it burns by day too, as the forge's does.
+const HEARTHS := {"forge_stack": 72.0, "brazier": 80.0, "campfire": 80.0, "tent_mess": 56.0}
+## The standing stones' sign: a cold light that never flickers, and its reach.
+const SIGNS := {"standing_stone": 34.0}
+## How fast what moves of a place plays: a fire, the ship on the swell.
+const PLACE_FPS := {"ship": 1.2, "buoy": 1.2}
+const FIRE_FPS := 8.0
 ## A window this near the ground throws its light on it; one higher, under the
 ## roof, only shines. So does one this near another's light or the lantern's,
 ## along the wall: a light to every window crowded the ground's blocks
@@ -210,8 +218,18 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 	root.position = at
 	root.add_to_group("decor")
 	var house := WorldArt.sprite(family, piece)
-	MapLayer.see_through(house)
-	root.add_child(house)
+	if int(facts.get("frames", 1)) > 1:
+		house.free()
+		root.add_child(_moving(family, piece, at, false))
+		# What shines of it over the dark, on the same beat.
+		var lit := _moving(family, piece, at, true)
+		lit.material = Lights.unshaded()
+		lit.visible = false
+		root.add_child(lit)
+		view.night_glows.append(lit)
+	else:
+		MapLayer.see_through(house)
+		root.add_child(house)
 	for box: Array in facts.get("sway", []):
 		root.add_child(_part(family, piece, Rect2i(int(box[0]), int(box[1]), int(box[2]), int(box[3])), false, FLAG))
 	view.actors.add_child(root)
@@ -230,12 +248,31 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 	for flame: Variant in [facts.get("lamp"), facts.get("flame"), facts.get("flame2")]:
 		if flame != null:
 			spilt.append(float(flame[0]))
+			if HEARTHS.has(piece):
+				view.props.add_child(Lights.make(point(piece, at, flame), HEARTHS[piece], Lights.FIRE, Lights.FIRE_ENERGY, true))
+				continue
+			if SIGNS.has(piece):
+				view.props.add_child(Lights.make(point(piece, at, flame), SIGNS[piece], Lights.ICE, Lights.WINDOW_ENERGY))
+				continue
 			if piece != "morvax_forge":
 				root.set_meta("halo", _lantern(view, point(piece, at, flame)))
-	glaze(view, root, piece, spilt, family != FAR)
+	if int(facts.get("frames", 1)) == 1:
+		glaze(view, root, piece, spilt, family != FAR and not SIGNS.has(piece) and not HEARTHS.has(piece))
 	if facts.has("beam"):
 		_shine(view, point(piece, at, facts["beam"]))
 	return root
+
+
+## `piece` moving, on its foot, each on its own beat; still with Reduce motion.
+static func _moving(family: String, piece: String, at: Vector2, lit: bool) -> AnimatedSprite2D:
+	var moving := AnimatedSprite2D.new()
+	moving.sprite_frames = WorldArt.frames(family, piece, PLACE_FPS.get(piece, FIRE_FPS), lit)
+	moving.centered = false
+	moving.offset = -WorldArt.foot(family, piece)
+	moving.frame = absi(hash(at)) % moving.sprite_frames.get_frame_count("default")
+	if not GameState.settings.reduce_motion:
+		moving.play()
+	return moving
 
 
 ## The windows of `piece`, on `root` at its foot, lit at night, each at its own
@@ -263,6 +300,16 @@ static func glaze(view: MapView, root: Node2D, piece: String, spilt: Array, spil
 ## fen or the Post raises).
 static func stand_on_row(view: MapView, piece: String, cell: Vector2i, wide: int) -> Node2D:
 	return stand(view, piece, foot_of(Rect2i(cell, Vector2i(wide, 1))))
+
+
+## The cells `piece` stands on, its left one on its foot's row at `cell`.
+static func cells_from(piece: String, cell: Vector2i) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var size: Array = about(piece)["cells"] if family_of(piece) == Rampart.FAMILY else [HUBS[piece], 1]
+	for y in int(size[1]):
+		for x in int(size[0]):
+			out.append(cell + Vector2i(x, -y))
+	return out
 
 
 ## How high `piece` stands over the top of the row its foot is on: where a name

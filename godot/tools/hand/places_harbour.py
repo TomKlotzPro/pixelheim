@@ -200,25 +200,3 @@ def anchor():
             c.dot(x + (j > 2), y + j, C('moss', 3 - j // 2))
     c.c[g + 1:] = -1
     return stand(c, 20, [2, 1], soil='shingle')
-
-
-def bollard():
-    """A gun from the old war, buried muzzle up with its last ball in its mouth. The big ones tie up to it."""
-    c, yy, xx = canvas(40, 42)
-    cx, g = 13, 35
-    half = np.select([yy < 11, yy < 13, yy < 25, yy < 27], [6, 5.4, 4.4 + (yy - 13) * .05, 6.4], 5.8)
-    m = (yy >= 9) & (yy <= g) & (np.abs(xx - cx) <= half)
-    iron(c, m, 11, 2, .6, round_(xx, cx, half))
-    lip = ellipse(c.h, c.w, cx, 9, 6, 2)
-    c.fill(lip, 'blackiron', np.where(xx < cx + 2, 4, 3)); c.fill(ellipse(c.h, c.w, cx, 9, 4, 1.2), 'ink', 0)
-    ball(c, cx, 7.4, 3.2, 3.2, 'blackiron', (4, 3, 2, 1), yy < 10)
-    for y in (12, 24, 27):
-        c.fill(m & (yy == y), 'blackiron', np.clip(round_(xx, cx, half), 0, 1))
-    q = Cel(c.w, c.h)
-    turns(q, cx - 5, cx + 5, 16, 3)
-    rope(q, slack(cx + 6, 20, 24, 32, 2), 2, 4)
-    loop = [(26 + 7 * np.cos(a), 33 + 2 * np.sin(a)) for a in np.linspace(-2.4, 3.6, 40)]  # and lies where it was let fall
-    rope(q, [p for i, p in enumerate([(round(x), round(y)) for x, y in loop]) if not i or p != (round(loop[i - 1][0]), round(loop[i - 1][1]))], 2, 4)
-    ink(q); c.put(q, 0, 0)
-    ink(c)
-    return stand(c, cx + 3, [1, 1], soil='shingle')

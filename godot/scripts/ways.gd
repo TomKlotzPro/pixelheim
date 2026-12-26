@@ -25,11 +25,6 @@ const NOWHERE := Vector2i(-1, -1)
 const STEPS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 ## How far round what is to be covered kept_open looks for a way round it.
 const KEPT_BOX := 3
-## A gate set in the rock (the Ashen Mountain's): Shade's castle gate, its
-## portcullis down while the gate is barred - a story gate the player must
-## read as shut, so it stays built where every other way is bare ground.
-const ROCK_GATE := 802
-const ROCK_GATE_BARRED := 803
 
 
 ## The door a hero at `at`, walking a straight `way` into the wall, has a

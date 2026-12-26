@@ -245,49 +245,6 @@ def gate_barred(opened=False):
 
 # ------------------------------------------------------------------ over the water
 
-def deck(across, first, last, jetty):
-    """One cell of planks, and what hangs under its near edge: the cell is 16 x 16 above `foot`, the next one down hides the rest.
-    `across`: one walks west to east on it, so its planks lie north to south."""
-    c, yy, xx = canvas(18, 30)
-    g = rng(3 + across * 5 + first * 7 + last * 11 + jetty * 23)
-    cell = (xx >= 1) & (xx <= 16) & (yy >= 1) & (yy <= 16)
-    base = 3 if jetty else 4
-    p = 0
-    for k, wide in enumerate((4, 4, 4, 4)):
-        t = base + int(g.choice([0, 0, -1])) - (jetty and k == 2)
-        if across:
-            m = cell & (xx > p) & (xx <= p + wide)
-            c.fill(m, T, t); c.fill(m & (xx == p + 1), T, t + 1); c.fill(m & (xx == p + wide), T, 1)
-            c.dot(p + 2, 2, C(S, 3)); c.dot(p + 2, 14, C(S, 3))
-            if g.random() < .5:
-                k0 = int(g.integers(4, 8)); c.rect(p + 3, k0, p + 3, k0 + 4, C(T, t - 1))
-        else:
-            m = cell & (yy > p) & (yy <= p + wide)
-            c.fill(m, T, t); c.fill(m & (yy == p + 1), T, t + 1); c.fill(m & (yy == p + wide), T, 1)
-            c.dot(2, p + 2, C(S, 3)); c.dot(14, p + 2, C(S, 3))
-            if g.random() < .5:
-                k0 = int(g.integers(4, 9)); c.rect(k0, p + 3, k0 + 4, p + 3, C(T, t - 1))
-        p += wide
-    if jetty and (first, last) == (False, False):             # one plank is newer than the others
-        m = cell & ((xx > 8) & (xx < 12) if across else (yy > 8) & (yy < 12))
-        c.shade(m, 1)
-    if first or last:                                         # where it comes to land: a sill
-        for on, at in ((first, 1), (last, 14)):
-            if on:
-                m = cell & ((xx >= at) & (xx <= at + 2) if across else (yy >= at) & (yy <= at + 2))
-                c.fill(m, S, 4); c.fill(m & (((yy if across else xx) % 6) == 0), S, 2); c.fill(m & ((xx if across else yy) == at + 2), S, 2)
-    if not across:                                            # the beams its planks lie on
-        c.fill(cell & ((xx == 1) | (xx == 16)), T, 1)
-    c.rect(1, 17, 16, 18, C(T, 2)); c.rect(1, 17, 16, 17, C(T, 3)); c.rect(1, 19, 16, 19, INK)
-    if jetty:
-        for x in (2, 12):
-            c.rect(x, 17, x + 2, 25, C(T, 2)); c.rect(x, 17, x, 25, C(T, 4)); c.rect(x + 2, 17, x + 2, 25, C(T, 1)); c.rect(x, 22, x + 2, 25, C('pine', 1)); c.dot(x, 22, C('pine', 3)); c.dot(x, 23, C('pine', 3))
-            c.rect(x - 1, 26, x + 3, 26, C('water', 5)) if x + 3 < 17 else c.rect(x - 1, 26, 16, 26, C('water', 5))
-    c.c[0], c.c[:, 0], c.c[:, -1] = -1, -1, -1
-    n = Cel(18, 28 if jetty else 21)
-    n.c[:] = c.c[:n.h]; n.c[-1] = -1
-    return n, dict(foot=[9, 17], cells=[1, 1], flat=True)
-
 
 def pieces():
     out = {'cave_mouth': cave_mouth(), 'cave_sea': cave_sea(), 'cave_ice': cave_ice(), 'mine_mouth': mine_mouth(), 'cellar_door': cellar_door(), 'cellar_door_open': cellar_door(True),

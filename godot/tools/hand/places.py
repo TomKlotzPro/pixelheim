@@ -3,14 +3,15 @@
 python -B places.py [folder]: draws them all again from nothing, places_walls.py's and places_ways.py's too: places.png, places_lit.png, places.json."""
 import sys
 import places_bridges as bridges
+import places_shut as shut
 import places_walls as walls
 import places_ways as ways
 from places_walls import M, LEAF, lined, stand, stones
 from places_ways import crust, lump, tuft
 from things_shapes import *
 from places_fort import ballista, banner, brazier, campfire, forge_stack, mined, slag, tent_mess
-from places_harbour import afloat, anchor, bollard, buoy, ship
-from places_snow_road import cairn, fur_rack, ice_block, kite_tree, logs_seat, scarecrow_reach, ski_rack, sledge, snowman, stairs_rock, wreck_cart
+from places_harbour import anchor, buoy, ship
+from places_snow_road import cairn, fur_rack, ice_block, kite_tree, logs_seat, scarecrow_reach, ski_rack, sledge, snowman, wreck_cart
 
 R, W = 'rust', 'water'
 BIRD = {'w': C(P, 5), 's': C(S, 3), 'S': C(S, 1), 'o': C('hair', 2), 'k': INK}
@@ -44,48 +45,6 @@ def hull(c, x0, x1, sheer, keel, ramp, t, lift=4, room=5, stripe=None):
     return near
 
 
-def boat_1():
-    """Two people and a picnic; for now a gull."""
-    def paint(c):
-        hull(c, 4, 37, 26, 37, 'red', 2, stripe=P)
-        c.line(12, 27, 31, 14, C(T, 4)); c.line(12, 28, 31, 15, C(T, 2)); c.rect(29, 11, 33, 14, C(T, 5)); c.rect(30, 14, 33, 15, C(T, 3))
-        c.put(lined(GULL, BIRD), 0, 12)
-    return afloat(paint, 44, 42, 34, 20.5, [2, 1])
-
-
-def boat_2():
-    """A sail that has been mended more often than the boat has been out."""
-    def paint(c):
-        yy, xx = M.grid_of(c)
-        hull(c, 6, 39, 48, 59, 'blue', 2, stripe=P)
-        post(c, 21, 6, 45, (5, 3, 1))
-        sail = poly(c.h, c.w, [(24, 9), (27, 9), (37, 36), (36, 41), (24, 42)])
-        c.fill(sail, P, np.where(xx < 27, 5, np.where(xx + yy < 62, 4, 3))); c.fill(sail & ((yy - xx // 4) % 9 == 0), P, 2)
-        c.rect(27, 30, 31, 34, C('red', 3)); c.rect(27, 34, 31, 34, C('red', 2)); c.rect(26, 21, 28, 24, C(W, 3)); c.dot(29, 32, C(P, 5))
-        jib = poly(c.h, c.w, [(19, 14), (19, 40), (9, 41)])
-        c.fill(jib, P, np.where(xx > 16, 5, 4)); c.fill(jib & ((yy + xx) % 11 == 0), P, 3)
-        c.line(22, 43, 38, 42, C(T, 4)); c.line(22, 44, 38, 43, C(T, 2))
-        c.map(23, 4, ['rrrr..', 'RRRrrr', 'rrrr..'], {'r': C('red', 2), 'R': C('red', 3)})
-    return afloat(paint, 48, 64, 56, 22.5, [2, 1], sway=[[9, 9, 30, 34]])
-
-
-def boat_3():
-    """The one that goes out every night, and the one who waits for it every morning."""
-    def paint(c):
-        yy, xx = M.grid_of(c)
-        post(c, 44, 4, 36, (5, 3, 1)); c.line(46, 8, 55, 28, C('thatch', 3))
-        hull(c, 4, 57, 34, 46, W, 2, 5, 6, P)
-        c.rect(30, 15, 42, 33, C(P, 4)); c.rect(30, 15, 32, 33, C(P, 5)); c.rect(40, 15, 42, 33, C(P, 3)); c.rect(30, 29, 42, 33, C(T, 2)); c.rect(30, 29, 42, 29, C(T, 4))   # its house
-        c.rect(33, 19, 39, 25, C(T, 3)); c.rect(34, 20, 38, 24, C('blue', 1)); c.rect(34, 20, 35, 21, C('blue', 3)); c.rect(36, 20, 36, 24, C(T, 3)); c.glow[20:25, 34:39] = C('flame', 3); c.glow[20:25, 36] = -1
-        c.rect(28, 12, 44, 14, C('red', 2)); c.rect(28, 12, 39, 12, C('red', 3)); c.rect(28, 15, 44, 15, C('red', 1)); c.rect(30, 16, 42, 16, C(P, 2))
-        net(c, ellipse(c.h, c.w, 21, 31, 8, 7) & (yy < 34))
-        for x, y in ((14, 28), (22, 24), (27, 29)):
-            ball(c, x, y, 1.7, 1.7, 'hair', (4, 3, 2, 1))
-        c.put(lined(['b..bbb.', 'bbBwwkb', '.bBwwwb', 'bb.bbb.'], {'b': C('blue', 2), 'B': C('blue', 3), 'w': C('blue', 4), 'k': INK}), 15, 23)
-        c.put(lined(CAT, FUR), 3, 18)
-        c.put(lined(['.i..', 'iiij', 'GYYj', 'GYYj', 'iijj'], {'i': C(S, 3), 'j': C(S, 1), 'G': (C(P, 5), C('flame', 4)), 'Y': (C('flame', 3), C('flame', 4))}), 45, 8)
-    return afloat(paint, 64, 52, 42, 30.5, [3, 1], flame=[48, 11])
-
 def net(c, m, folds=0):
     """Hemp in a wide mesh over its own shadow; `folds`: how far apart it falls in pleats."""
     yy, xx = M.grid_of(c)
@@ -94,92 +53,8 @@ def net(c, m, folds=0):
     c.fill(m & (((xx + yy) % 7 == 0) | ((xx - yy) % 7 == 0)), 'thatch', np.where(fall > -.4, 4, 2))
     c.fill(m & ~move(m, 0, 1), 'thatch', 5)
 
-def net_rack():
-    """Nets drying, and what they caught that nobody ordered: a star."""
-    c, yy, xx = canvas(48, 40)
-    g = 34
-    m = (xx > 9) & (xx < 38) & (yy >= 11) & (yy <= 26 + 3 * np.sin(xx / 4.2) - (xx > 30) * 3)
-    net(c, m, 11)
-    for x in (8, 37):
-        post(c, x, 7, g, (5, 3, 1)); c.dot(x + 1, 6, C(T, 5))
-    plank(c, 5, 9, 42, 11, 4)
-    for x in range(11, 38, 5):                                # corks
-        y = int(26 + 3 * np.sin(x / 4.2) - (x > 30) * 3)
-        ball(c, x, y + 1, 1.8, 1.6, ('hair', 'red')[x % 2], (4, 3, 2, 1))
-    c.map(20, 16, ['...o...', '..oOo..', 'oOOwOoo', '.ooOoo.', '.oo.oo.', 'oo...oo'], {'o': C('hair', 2), 'O': C('hair', 3), 'w': C('hair', 4)})
-    ink(c)
-    return stand(c, 23.5, [2, 1], sway=[[10, 12, 28, 18]])
-
-
-def fish_rack():
-    """Stockfish. One tail sticks out of the wrong place."""
-    c, yy, xx = canvas(48, 46)
-    g = 40
-    for x0, x1 in ((7, 11), (13, 9), (35, 38), (41, 37)):
-        c.line(x0, g, x1, 13, C(T, 3)); c.line(x0 + 1, g, x1 + 1, 13, C(T, 1))
-    for y in (15, 27):
-        plank(c, 6, y, 42, y + 1, 4); c.rect(6, y + 1, 42, y + 1, C(T, 2))
-        for k, x in enumerate(range(12, 36, 5)):
-            if (y, k) != (27, 3):
-                c.map(x, y + 2, ['b.b', '.b.', 'bBb', 'BwB', 'Bwb', 'BwB', 'bBb', '.k.'][:8 - (k * y) % 2], {'b': C('blue', 1), 'B': C('blue', 2), 'w': C('blue', 4), 'k': C('blue', 0)})
-    ink(c)
-    c.put(lined(GULL[:2] + ['bowww.....'] + GULL[3:], {**BIRD, 'b': C('blue', 2)}), 24, 5)
-    c.map(20, 7, ['b.b', '.bB', '..b'], {'b': C('blue', 1), 'B': C('blue', 3)})
-    return stand(c, 24, [2, 1])
-
-
-def lobster_pots():
-    """Two pots, one tenant. It has a claw out and opinions."""
-    c = Cel(30, 36)
-    g = 30
-    for y, x0 in ((g, 5), (g - 11, 7)):
-        q = Cel(30, 36)
-        yy, xx = M.grid_of(q)
-        m = (((xx - x0 - 8.5) / 8.6) ** 2 + ((yy - y) / 11.5) ** 2 <= 1) & (yy <= y)
-        q.fill(m, T, 1)
-        q.fill(m & ((yy - y) % 3 == 0), T, 3); q.fill(m & ((xx - x0) % 6 == 2), T, np.where(xx < x0 + 8, 5, 3))
-        q.fill(m & ~move(m, 0, 1), T, 5); q.rect(x0, y - 1, x0 + 17, y, C(T, 4)); q.rect(x0, y, x0 + 17, y, C(T, 2))
-        q.fill(ellipse(36, 30, x0 + 8.5, y - 5, 2.8, 2.8), T, 4); q.fill(ellipse(36, 30, x0 + 8.5, y - 5, 1.8, 1.8), 'ink', 0)
-        ink(q); c.put(q, 0, 0)
-    c.put(lined(['r..r.', 'rR.rr', 'rRrrr', '.rrr.', '..r..', '..rr.'], {'r': C('red', 2), 'R': C('red', 3)}), 18, 6)
-    ink(c)
-    return stand(c, 14, [1, 1])
-
 
 # ------------------------------------------------------------------ the fort
-
-def weapon_rack():
-    """A spear, a sword, an axe, and the weapon they use every day."""
-    c, yy, xx = canvas(52, 50)
-    g = 44
-    for x in (6, 42):
-        post(c, x, 17, g, (5, 3, 1)); c.dot(x + 1, 16, C(T, 5))
-    plank(c, 4, 22, 46, 24, 3)
-
-    def hang(paint):
-        q = Cel(c.w, c.h); paint(q); ink(q); c.put(q, 0, 0)
-
-    def sword(q):
-        q.rect(11, 24, 13, g - 7, C(S, 4)); q.rect(11, 24, 11, g - 6, C(S, 5)); q.rect(13, 24, 13, g - 7, C(S, 1))
-        q.rect(8, 22, 16, 23, C('thatch', 4)); q.rect(8, 23, 16, 23, C('thatch', 2)); post(q, 11, 16, 21, (3, 2, 1)); ball(q, 12, 14, 1.8, 1.8, 'thatch', (5, 4, 3, 2))
-
-    def spear(q):
-        post(q, 20, 12, g - 4, (5, 4, 2)); q.map(18, 3, ['...a...', '..aab..', '.aaabb.', 'aaaabbb', '.aaabb.', '..aab..'], {'a': C(S, 5), 'b': C(S, 2)})
-        q.map(18, 9, ['.rRRr..', '..rRr..', '.rr.rr.', '.r...r.'], {'r': C('red', 2), 'R': C('red', 3)})
-
-    def axe(q):
-        post(q, 28, 10, g - 4, (5, 4, 2)); q.map(27, 12, ['.....ab.', '....aab.', 'aaaaabbb', 'aaaaabbb', 'aaaaabbb', '....aab.', '.....ab.'], {'a': C(S, 4), 'b': C(S, 2)}); q.rect(34, 13, 34, 17, C(S, 5))
-
-    def broom(q):
-        post(q, 38, 8, 30, (5, 4, 2)); solid(q, poly(c.h, c.w, [(37, 29), (41, 29), (44, g - 3), (34, g - 3)]), 'thatch', 4)
-        for x in (36, 39, 42):
-            q.rect(x, 35 + x % 4, x, g - 3, C('thatch', 2))
-        q.rect(36, 29, 42, 31, C('red', 2)); q.rect(36, 29, 40, 29, C('red', 3))
-    for paint in (sword, spear, axe, broom):
-        hang(paint)
-    plank(c, 4, g - 6, 46, g - 3, 3)
-    ink(c)
-    return stand(c, 25.5, [2, 1])
 
 
 # ------------------------------------------------------------------ the old road
@@ -393,15 +268,15 @@ def standing_stone():
 
 def pieces():
     out = {draw.__name__: draw() for draw in (
-        boat_1, boat_2, boat_3, ship, net_rack, fish_rack, lobster_pots, anchor, bollard, buoy, forge_stack, slag, brazier, weapon_rack, ballista, tent_mess,
-        sledge, snowman, ice_block, cairn, ski_rack, fur_rack, milestone, shrine_road, campfire, logs_seat, kite_tree, scarecrow_reach, ruin_arch, standing_stone, stairs_rock, wreck_cart)}
-    out.update(campfire_out=campfire(True), banner_red=banner('wine', 2), banner_grey=banner('slate', 2, True), ruin_pillar_1=ruin_pillar(), ruin_pillar_2=ruin_pillar(True))
+        ship, anchor, buoy, forge_stack, slag, brazier, ballista, tent_mess,
+        sledge, snowman, ice_block, cairn, ski_rack, fur_rack, milestone, shrine_road, campfire, logs_seat, kite_tree, scarecrow_reach, ruin_arch, standing_stone, wreck_cart)}
+    out.update(campfire_out=campfire(True), standard_red=banner('wine', 2), standard_grey=banner('slate', 2, True), ruin_pillar_1=ruin_pillar(), ruin_pillar_2=ruin_pillar(True))
     out.update({'ruin_wall_%d' % k: ruin_wall(k) for k in (1, 2, 3, 4)})
     out.update(mined())
     return out
 
 
 if __name__ == '__main__':
-    out = {**walls.pieces(), **ways.pieces(), **bridges.pieces(), **pieces()}
+    out = {**walls.pieces(), **ways.pieces(), **bridges.pieces(), **shut.pieces(), **pieces()}
     print(len(out), 'pieces')
     pack('places', out, sys.argv[1] if len(sys.argv) > 1 else WORLD)
