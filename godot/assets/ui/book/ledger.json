@@ -6,7 +6,7 @@
   "money": [134, 6],
   "gold": {"box": [170, 12.667, 38, 11], "size": [26, 22, 18], "align": "left"},
   "view": [16, 28],
-  "tells": {"box": [19, 137, 184, 73], "size": 18, "pitch": 21, "lines": 10, "more": [206, 208]},
+  "tells": {"box": [19, 137, 184, 74], "size": 18, "pitch": 20, "lines": 11, "more": [206, 208]},
   "news": {"words": {"box": [32, 119, 156, 13], "size": [18, 17], "align": "center", "lines": 2, "pitch": 19}, "strip": {"top": 118, "tall": [11, 18, 24], "wider": 8}},
   "list": {"at": [219, 43], "step": 20, "rows": 5, "wide": 190, "tall": "_large",
    "picture": [13, 10],

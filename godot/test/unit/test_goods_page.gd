@@ -136,7 +136,10 @@ func test_a_ledger_shows_whole_rows_and_what_each_takes() -> void:
 	GameState.settlement.town_tier = 3
 	GameState.settlement.projects.assign(Town.projects_through(3))
 	GameState.pack.gold = 20000
-	var hall := _ledger("hall")
+	var hall := _ledger("hall") as TownHallScreen
+	for age in range(1, Town.MAX_TIER + 1):
+		for work: Dictionary in Town.age(age).get("projects", []) + Town.works() + Town.commissions():
+			assert_not_null(hall.picture_of(work["id"]), "%s has its stamp" % work["name"])
 	var most := int(hall.marks["list"]["rows"])
 	assert_gt(hall.rows.size(), most, "more works than the page holds")
 	for step in hall.rows.size():
