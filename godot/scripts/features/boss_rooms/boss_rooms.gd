@@ -128,9 +128,11 @@ static func _hoard(view: MapView, room: Node2D) -> void:
 	var seat := Vector2i(46, 12)
 	_flat(view.dungeon_ground, MORE, "dais", Vector2(46.5, 14))
 	_instead(view, seat, "throne")
-	for side: int in [43, 50]:
-		_flat(room, MORE, "gold_spill", Vector2(side, 15.6)).flip_h = side == 50
-		_flat(room, "dungeon_vault", "gold_heap", Vector2(side, 15)).flip_h = side == 50
+	for cell: Vector2i in [Vector2i(43, 13), Vector2i(42, 14), Vector2i(49, 13), Vector2i(50, 14)]:
+		var east := cell.x > seat.x
+		_flat(room, MORE, "gold_spill", Vector2(cell) + Vector2(0.5, 1.4)).flip_h = east
+		_instead(view, cell, "gold_heap")
+		(view.prop_nodes[cell] as Sprite2D).flip_h = east
 	_light(room, Vector2(46.5, 12.5), 130.0, GOLD, 0.6)
 
 
