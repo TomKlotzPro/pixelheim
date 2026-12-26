@@ -114,6 +114,8 @@ PAINTBOX = {
     'glacier': ['1d2559', '35478f', '5f79c4', '9aaee8', 'c6d6f7', 'f3f9fd'],
     'regal':   ['1c1736', '302851', '4a3f6e', '6c5f8e', '9688ad', 'c5bace'],
     'oldgold': ['33233a', '64452f', '98703a', 'c49c50', 'e0c684', 'f5ecc4'],
+    # what a tent is made of (tents.py): hemp canvas after a few summers
+    'canvas':  ['47384f', '6c5a62', '97806f', 'bfa585', 'dcc79d', 'f3e6c1'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

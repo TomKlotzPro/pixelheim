@@ -404,7 +404,7 @@ func test_the_ground_finds_snow_by_its_own_tone() -> void:
 	assert_string_contains(shader, "const vec3 SNOW_TINT = vec3(%.2f, %.2f, %.2f);" % [snow.r, snow.g, snow.b])
 	assert_string_contains(shader, "return tone.a > 0.9 && tinted(tone.rgb, SNOW_TINT);")
 	assert_string_contains(shader, "if (tinted(hue, SNOW_TINT)) {", "the snow's own ground")
-	assert_string_contains(shader, "if (canopy && kind == KIND_TONE && tinted(tint.rgb, SNOW_TINT)) {", "and what it lays on a canopy")
+	assert_string_contains(shader, "base.rgb = kind == KIND_TONE && tinted(tint.rgb, SNOW_TINT) ? CANOPY_SNOW : CANOPY_DARK;", "and what it lays on a canopy")
 	assert_false(shader.contains("0.587, 0.114)) > 0.7"), "nothing is snow by its brightness")
 
 

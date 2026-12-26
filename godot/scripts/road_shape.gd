@@ -39,7 +39,7 @@ const TAPER := {1: [0.8, 1.0], 2: [0.45, 0.8], 3: [0.4, 0.75]}
 ## The mask's channels: red the cell's weight in the road (0 off it), green
 ## whether it's OPEN ground, blue where carts run and leave their ruts (a
 ## lane's cells and those beside them: round its bends, a little way into a
-## square), alpha where the road meets open ground within a cell (the ground
+## square, but not by its end, where the field closes in rings), alpha where the road meets open ground within a cell (the ground
 ## is drawn to the field there).
 
 ## The maps whose long straight roads wander (PIX-397, the Reach's: seen
@@ -64,11 +64,12 @@ var _beyond: Callable
 var _size: Vector2i
 ## Whether the map's roads wander (WANDERS).
 var _wanders: bool
-## What the first pass read: open ground, the road's cells and their weights, the cells beside it and those by a lane.
+## What the first pass read: open ground, the road's cells and their weights, the cells beside it, those by a lane and those by its end.
 var _open := {}
 var _weights := {}
 var _near := {}
 var _rutted := {}
+var _ended := {}
 ## The second pass's: the vertex rows looked at.
 var _vertex_rows := {}
 ## Where roads wander, each cell's distance in cells to the nearest vertex
@@ -121,6 +122,8 @@ func read_rows(from: int, to: int) -> void:
 						_near[cell + Vector2i(dx, dy)] = true
 						if not lane.is_empty():
 							_rutted[cell + Vector2i(dx, dy)] = true
+							if _weights[cell] < 1.0:
+								_ended[cell + Vector2i(dx, dy)] = true
 			elif tile in OPEN:
 				_open[cell] = true
 
@@ -145,7 +148,7 @@ func draw_rows(from: int, to: int) -> void:
 				for dy in range(-1, 2):
 					for dx in range(-1, 2):
 						edge = edge or _open.has(cell + Vector2i(dx, dy))
-			image.set_pixel(x + RING, y + RING, Color(_weights.get(cell, 0.0), 1.0 if open else 0.0, 1.0 if _rutted.has(cell) else 0.0, _alpha(cell, edge)))
+			image.set_pixel(x + RING, y + RING, Color(_weights.get(cell, 0.0), 1.0 if open else 0.0, 1.0 if _rutted.has(cell) and not _ended.has(cell) else 0.0, _alpha(cell, edge)))
 
 
 ## The vertices of row `vy` where the road's outline corners: each cell's

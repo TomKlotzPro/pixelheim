@@ -18,7 +18,7 @@ func test_every_tent_and_the_racks_nets_sway() -> void:
 	assert_true(nets.all(MapLayer.sways), "the rack's nets move in the wind")
 	# Each tent pitched on the beach, its night's light on the same flaps as
 	# its cloth, from the same place: they move as one.
-	for name: String in TentArt._about:
+	for name: String in TentArt.names():
 		var stand := MapLayer.stand_on(view, Node2D.new(), Vector2i(36, 23), Vector2.ZERO)
 		TentArt.pitch(view, stand, Vector2i(36, 23), name)
 		var cloths := stand.get_children().filter(func(node: Node) -> bool: return MapLayer.sways(node))

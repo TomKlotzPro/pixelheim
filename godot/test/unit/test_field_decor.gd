@@ -131,9 +131,10 @@ func test_a_map_in_the_open_air_grows_its_decor_at_once_or_in_slices() -> void:
 	for map_id: String in ReachPlane.maps() + ["town"]:
 		var whole := _draw(MapData.load_by_id(map_id), false)
 		var picked := _picked(whole)
-		# Off what stands there (a camp is five cells since PIX-554).
+		# Off what stands there (a camp is five cells since PIX-554), and no
+		# tree before whoever stands behind it.
 		var taken := _taken(whole)
-		var open := picked.keys().filter(func(cell: Vector2i) -> bool: return not taken.has(cell)).size()
+		var open := picked.keys().filter(func(cell: Vector2i) -> bool: return not taken.has(cell) and not (Woods.is_tree(picked[cell]) and Woods.hides(picked[cell], whole.in_sight(cell)))).size()
 		assert_gt(float(whole.field.size()), open * 0.95, "%s grows its field's decor (%d of %d)" % [map_id, whole.field.size(), open])
 		for cell: Vector2i in whole.field:
 			assert_true(picked.has(cell), "%s: %s grows where Scatter picks" % [map_id, cell])

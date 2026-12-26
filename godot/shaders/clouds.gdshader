@@ -30,6 +30,10 @@ uniform float rim_from = 0.6;
 uniform float full_from = 0.625;
 const float RAGS = 150.0;
 const float RAGGED = 0.07;
+// And its last pixels, broken into strokes as the grass's drifts are: three
+// times as tall as they are wide.
+const vec2 STROKES = vec2(29.0, 87.0);
+const float STROKED = 0.05;
 // How far under its shapes' level the masses they lie in may fall.
 const float ALOFT = 0.02;
 
@@ -39,7 +43,7 @@ void fragment() {
 	vec2 px = floor(view_origin + UV * view_size) - floor(drift * world_time);
 	// The noise's broad shapes, where a mass of them lies, its small ones only
 	// to break their edge: a crumb no cloud throws read as a stain on a road.
-	float rags = (textureLod(clouds, px / RAGS, 0.0).r - 0.5) * RAGGED;
+	float rags = (textureLod(clouds, px / RAGS, 0.0).r - 0.5) * RAGGED + (textureLod(clouds, px / STROKES, 0.0).r - 0.5) * STROKED;
 	float cover = min(textureLod(clouds, px / scale, 3.0).r + rags, textureLod(clouds, px / scale, 4.5).r + ALOFT + rags * 0.4);
 	float shadow = cover > full_from ? 1.0 : (cover > rim_from ? 0.5 : 0.0);
 	COLOR = vec4(to_canvas(mix(vec3(1.0), sky_shade(shade), shadow * depth)), 1.0);
