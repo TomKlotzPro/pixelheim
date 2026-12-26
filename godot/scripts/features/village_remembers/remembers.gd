@@ -40,13 +40,14 @@ const STONES: Array[Array] = [
 	[Vector2i(90, 5), 2, false], [Vector2i(95, 10), 0, false], [Vector2i(97, 18), 1, true], [Vector2i(94, 32), 2, true], [Vector2i(88, 39), 0, false],
 ]
 const LOOSE_STONES := 703
-## Where the third of the five lanterns stands once they are left on the
-## square: on their nights it is on the way to the hall's door, so it goes to
-## that way's end, before the fountain.
-const THIRD := Vector2i(40, 23)
+## Where the five lanterns stand once they are left on the square: on a ring
+## of its floor, from the fountain's west round behind it to the east. Clear
+## of the way down from the hall's door, of where one reads the boards and of
+## who stands about (test_village_remembers).
+const ARC: Array[Vector2i] = [Vector2i(36, 23), Vector2i(38, 21), Vector2i(42, 21), Vector2i(44, 23), Vector2i(44, 25)]
 ## The five lanterns' one light, as bright on the ground as one each: how far
 ## it reaches, in pixels, how much further across, and how strong it is.
-const ROW_LIGHT := 54.0
+const ROW_LIGHT := 80.0
 const ROW_WIDE := 1.25
 const ROW_ENERGY := 0.6
 
@@ -133,9 +134,7 @@ func build(view: MapView, slices: Slicer) -> void:
 
 ## The cells of the five lanterns left on the square.
 static func row() -> Array[Vector2i]:
-	var cells := Town.lanterns()
-	cells[2] = THIRD
-	return cells
+	return ARC
 
 
 ## Whether the five lanterns are left on the square of `view`: Morvax has his

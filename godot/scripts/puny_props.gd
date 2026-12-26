@@ -42,7 +42,7 @@ const SMALL_WELL_FOOT := Rect2(1, 3, 14, 13)
 ## picture threw the whole well's block of shadow over the green).
 const WELL_FOOT := Rect2(2, 0, 28, 16)
 const WELL_ROOF := Rect2(2, -32, 28, 32)
-const BASIN_FOOT := Rect2(-15, -9, 46, 39)
+const BASIN_FOOT := Rect2(-15, -9, 46, 41)
 const STALL_FOOT := Rect2(0, 2, 32, 14)
 const CHEST_FOOT := Rect2(1, 3, 14, 13)
 
