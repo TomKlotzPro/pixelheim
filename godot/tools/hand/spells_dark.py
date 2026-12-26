@@ -281,22 +281,22 @@ def cloud(cel, puffs, tones, eaten=0, heart=None):
     cel.c = np.where(hollow, -1, cel.c)
 
 
-GAS = ((-1, 3, 27.5, 29, 7.4, 5.2), (1, 5, 27, 24, 6.4, -5.5), (1, -4, 30, 32, 6.8, -5), (-1, -4, 30, 25, 6.2, 5.4), (-1, -8, 32, 17, 5.2, 5.4), (1, -7, 32.5, 21, 5.6, -5.2))  # side, from, ground, how far, how thick, its roll
-BANK = ((-13, 30, 7, 2.6), (-4, 31, 9, 3.4), (6, 31, 8, 3), (14, 30.5, 6.5, 2.4))  # what lies between them: across, ground, half its width and height
+GAS = ((-6, 21, 20, 5.8, -1, 0), (7, 20, 18, 5.2, 1, 2), (-9, 25, 20, 6.4, -1, 3.6), (9, 24.5, 22, 6.6, 1, 5), (-3, 28, 26, 6.8, -1, 1.2), (7, 30, 23, 5.4, 1, 4), (-9, 31.5, 17, 4.4, -1, 2.6))  # across, height, how long, how thick, which way it goes, its wave: the back ones first
 
 
 def poison_gas(cel, i, t):
-    """A low bank of gas that rolls out along the ground from under their feet in scrolls, and thins."""
+    """A low bank of gas: long veils that slide apart along the ground from round their feet, wave, and thin."""
     k = out(t)
-    for x, y, rx, ry in BANK:
-        if t < .62:
-            m = disc(cel, 24 + x * (.7 + .5 * k), y, rx * (1 - .8 * t), ry * (1 - 1.3 * t))
-            cel.fill(m, 'bog', 3)
-            cel.fill(rim(m, 0, -1), 'gel', 4)
-    for n, (side, start, ground, long, wide, turn) in enumerate(GAS):
-        way = curl(24 + side * (start + 2.5 * t), ground - wide * .3, 0 if side > 0 else pi, long * (.62 + .38 * k), turn * (.8 + .25 * t), 2)
-        tones = (('bog', 2), ('bog', 3), ('gel', 4)) if n < 2 else (('bog', 3), ('bog', 4), ('gel', 5))
-        rag(cel, way, wide * (.8 + .3 * min(1, 4 * t)) * (1 - t ** 2) ** .9, *tones)
+    for n, (x, y, long, wide, side, wave) in enumerate(GAS):
+        u = np.linspace(-.5, .5, 30)
+        long = long * (.74 + .3 * k - .45 * t ** 3)
+        thick = wide * (.85, 1.12, 1.1)[min(i, 2)] * (1 - t ** 2) ** .8
+        way = np.stack([24 + x * (.7 + .3 * k) + side * 4.6 * k + long * u, y - 1.5 * t + (.8 + 1.2 * k) * np.sin(8 * u * side - 5 * t + wave)], 1)
+        veil = ribbon(cel, way, lambda v: thick * sin(pi * (v if side < 0 else 1 - v) ** .75) ** .8)
+        front = n > 3
+        cel.fill(veil, 'bog', 4 if front else 3)
+        cel.fill(rim(veil, 0, 1), 'gel', 1)
+        cel.fill(rim(veil, 0, -1), 'gel', 5 if front else 4)
 
 
 LOBES = ((2.35, 9, 5), (.7, 9.5, 5), (1.5, 8, 6), (-.1, 11.5, 6.4), (3.2, 11.5, 6.8), (-.85, 10.5, 5.2), (3.95, 10, 5), (-1.7, 8.5, 7.6), (.9, 3, 5.6))  # toward, how far, r: the back ones first
@@ -309,14 +309,10 @@ def smoke_vanish(cel, i, t):
     x, y, k = 24, 26 - 3 * t * t, out(t)
     bright = C('shroud', 3), C('soot', 4), C('soot', 5), C('lilac', 4)
     if i == 0:
-        for a, long, wide in ((-2.7, 21, 8), (-1.15, 20, 7), (.3, 21, 8), (2.3, 18, 6)):
-            tongue = ribbon(cel, [(x + d * cos(a + .025 * d), y + d * sin(a + .025 * d) * .9) for d in np.linspace(4, long, 14)], lambda v: wide * (1 - v) ** .9)
-            cel.fill(tongue, 'soot', 4)
-            cel.fill(rim(tongue, -1, -1), 'soot', 5)
         cloud(cel, [(x + px, y + py, r) for px, py, r in BURST], bright)
     elif i < 6:
         apart, grown = (0, 1.05, 1.18, 1.28, 1.36, 1.42)[i], (0, 1.06, 1.12, 1.02, .92, .8)[i]
-        puffs = [(x + off * apart * cos(a), y + off * apart * sin(a) * .9, r * grown) for a, off, r in LOBES]
+        puffs = [(x + off * apart * cos(a), y + off * apart * sin(a) * .9, r * grown) for a, off, r in (LOBES if i == 1 else LOBES[:-1])]
         cloud(cel, puffs, bright if i == 1 else (C('shroud', 2), C('soot', 3), C('soot', 4), C('soot', 5) if i == 2 else 0), (0, 0, .6, .8, .95, 1.08)[i], (x, y))
         if i == 1:
             cel.c = np.where(cut(cel, [(x + r * cos(a), y + r * sin(a)) for a, r in ((-2.8, 7), (-2, 4), (-1.2, 7), (-.5, 4), (.2, 8), (.9, 4), (1.7, 6), (2.5, 4))]), -1, cel.c)
@@ -459,7 +455,7 @@ def debuff(cel, i, t):
         away = np.array([mid[0] - 20, 0]) / 15.5
         lean = tip * out(u) * 1.1
         turned = (ring - mid) * (1 - .3 * u) @ np.array([[cos(lean), sin(lean)], [-sin(lean), cos(lean)]]) + mid
-        turned += away * (1.4 * (i > 0) + 3 * u) + (0, -1.5 * (i == 1) + (38 - mid[1]) * min(1, u ** 1.7))
+        turned += away * (1.4 * (i > 0) + 1.6 * u) + (0, -1.5 * (i == 1) + (38 - mid[1]) * min(1, u ** 1.7))
         thick = 2.3 + 1.1 * max(0, sin(a.mean()))
         piece = ribbon(cel, turned, lambda v: thick * (1 - .45 * u) * (.7 + .5 * v if tip > 0 else 1.2 - .5 * v))
         if u < 1:
@@ -537,6 +533,6 @@ SPELLS = {
     'vampiric_bite': strip(40, 38, 10, vampiric_bite, fps=16, at=[22, 25]),
     'bite': strip(42, 40, 8, bite, fps=16, at=[21, 20]),
     'fear': strip(48, 48, 9, fear, 3, fps=16, at=[24, 28]),
-    'debuff': strip(40, 40, 9, debuff, 5, C('wine', 0), fps=16, at=[20, 25]),
+    'debuff': strip(40, 40, 9, debuff, 8, C('wine', 0), fps=16, at=[20, 25]),
     'rose_burst': strip(48, 48, 11, rose_burst, 4, fps=18, at=[24, 26]),
 }
