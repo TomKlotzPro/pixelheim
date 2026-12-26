@@ -128,7 +128,8 @@ func on_ice(delta: float) -> bool:
 		_slide(hero.get_tree().get_nodes_in_group("mobs") if hero.dodging else _inside(Vector2(ice.way)))
 		if not hero.attacking:
 			hero.turn(Vector2(ice.way))
-			if hero.gait.rest(delta) or not hero.gait.walking:
+			# A slide is stood through; a roll tumbles on.
+			if (hero.gait.rest(delta) or not hero.gait.walking) and not (hero.dodging and hero.sprite.animation.begins_with("roll")):
 				hero.drawing.play("idle")
 		return true
 	if ice.hits():
@@ -220,16 +221,16 @@ func dodge(pressed_heading := Vector2.ZERO) -> void:
 	# The roll's lesson learnt: its hint gone for good (left unread, it would
 	# come back after the roll, and stay up with no foe near).
 	hero.world.hud.hints.hint_learnt("dodge")
-	# A blur: the hero half-seen, a puff of dust where they left from.
-	var blur := hero.sprite.create_tween()
-	blur.tween_property(hero.sprite, "modulate:a", 0.45, 0.05)
-	blur.tween_interval(float(rules["seconds"]))
-	blur.tween_property(hero.sprite, "modulate:a", 1.0, 0.08)
-	hero.world.fx.dust(hero.global_position)
-	# Head over heels, on pictures of its own; with Reduce motion they only
-	# run on (roll).
-	if not GameState.settings.reduce_motion:
+	# Head over heels, on pictures of its own, a puff of dust where they left
+	# from. With Reduce motion they run on (roll), half-seen: a blur.
+	if GameState.settings.reduce_motion:
+		var blur := hero.sprite.create_tween()
+		blur.tween_property(hero.sprite, "modulate:a", 0.45, 0.05)
+		blur.tween_interval(float(rules["seconds"]))
+		blur.tween_property(hero.sprite, "modulate:a", 1.0, 0.08)
+	else:
 		hero.drawing.play("roll")
+	hero.world.fx.dust(hero.global_position)
 	hero.drawing.spring_from(Juice.TUCK)
 	hero.drawing.leave_ghost()
 	hero.after(float(rules["seconds"]), func() -> void:
