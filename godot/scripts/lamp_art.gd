@@ -25,7 +25,7 @@ const PALETTE := {
 	"f": "8d2c39", "F": "602929",
 }
 ## Each look (`look`): its picture in `things`.
-const LOOKS := {"post": "lamp_post", "bracket": "lamp_wall", "double": "lamp_double"}
+const LOOKS := {"post": "lamp_post", "post_left": "lamp_post_left", "bracket": "lamp_wall", "bracket_left": "lamp_wall_left", "double": "lamp_double"}
 const LIT_FPS := 5.0
 ## A lit window's glass (the title's too): lamplight above, warmer below,
 ## the glazing bars' shadows amber.
@@ -90,12 +90,15 @@ const ICON := [
 
 ## Lamp `name` of LOOKS: cold ("cold"), what shines of it over that in the
 ## beats of its flame ("lit"), its "foot" and the heart of each flame, where
-## a halo stands ("halos").
-static func look(name: String) -> Dictionary:
+## a halo stands ("halos"); `snow` lies on it where our hand drew it so.
+static func look(name: String, snow := false) -> Dictionary:
 	var piece: String = LOOKS[name]
+	var under := "_snow" if snow and WorldArt.has("things", piece + "_snow") else ""
+	var cold := piece + "_off" + under
+	piece += under
 	var said := WorldArt.about("things", piece)
 	return {
-		"cold": WorldArt.texture("things", piece + "_off"), "lit": WorldArt.frames("things", piece, LIT_FPS, true),
+		"cold": WorldArt.texture("things", cold), "lit": WorldArt.frames("things", piece, LIT_FPS, true),
 		"foot": WorldArt.foot("things", piece),
 		"halos": ["flame", "flame2"].filter(func(key: String) -> bool: return said.has(key)).map(func(key: String) -> Vector2: return Vector2(said[key][0], said[key][1])),
 	}

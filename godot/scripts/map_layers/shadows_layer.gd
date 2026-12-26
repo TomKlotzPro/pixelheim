@@ -104,7 +104,7 @@ const POSTS := {"signpost": 8.0, "flagpole": 6.0, "dovecote": 10.0, "scarecrow":
 static func cast_art(view: MapView, art: String, bottom_left: Vector2) -> void:
 	var inked := HamletArt.inked(art)
 	if HamletArt.ours(art):
-		var wide: float = POSTS.get(art, minf(inked.size.x, HamletArt.cells_wide(art) * TILE))
+		var wide: float = POSTS.get(HamletArt.plain(art), minf(inked.size.x, HamletArt.cells_wide(art) * TILE))
 		if wide > 0.0:
 			cast(view, bottom_left + Vector2(HamletArt.cells_wide(art) * TILE / 2.0, -1), wide, inked.size.y)
 		return

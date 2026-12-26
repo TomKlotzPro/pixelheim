@@ -1003,6 +1003,7 @@ func show_finds() -> void:
 			chest_sprites[chest["id"]] = lying
 			continue
 		var sprite := Sprite2D.new()
+		sprite.set_meta("snow", PropsLayer.snowy(self, cell))
 		show_chest(sprite, opened)
 		sprite.position = center(cell)
 		sprite.add_to_group("decor")
@@ -1749,7 +1750,7 @@ func _quest_find(chest: Dictionary, cell: Vector2i) -> Node2D:
 ## `sprite`, in the middle of its cell, drawn as a chest shut or open, its
 ## foot on the cell's: the lid stands up over it, so an open one is taller.
 static func show_chest(sprite: Sprite2D, opened: bool) -> void:
-	var art := "chest_open" if opened else "chest"
+	var art := "chest_open" if opened else ("chest_snow" if sprite.get_meta("snow", false) else "chest")
 	sprite.texture = WorldArt.texture("things", art)
 	sprite.centered = false
 	sprite.offset = Vector2(0, TILE / 2.0) - WorldArt.foot("things", art)

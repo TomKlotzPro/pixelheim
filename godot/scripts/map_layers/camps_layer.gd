@@ -81,10 +81,9 @@ const FIRE_BY := 1
 const FIRE_CLEAR := 2
 const FIRE_ASIDE := 3
 const FIRE_BEFORE := 4
-## The pieces that are our own things, by kind, and where the board's wanted
-## poster is pinned, from the board's foot.
-const THINGS := {"board": "notice_board", "post": "post_box"}
-const POSTER_AT := Vector2(5, -18)
+## The pieces that are our own things, by kind: the works board, the bounty
+## board with its wanted poster, and the post box.
+const THINGS := {"board": "board_projects", "wanted": "board_wanted", "post": "post_box"}
 ## The pieces HamletArt draws, by kind.
 const DRAWN := {"post_house": "post_house", "fire": "camp_fire", "bedroll": "bedroll", "log": "camp_log"}
 ## A burning house lights the ground as a few soft pools (PIX-285): one for
@@ -922,18 +921,13 @@ static func _add_camp_piece(view: MapView, cell: Vector2i, piece: Dictionary) ->
 ## What `piece` looks like (_add_camp_piece), on its `root`, but a tent.
 static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dictionary, foot: Rect2) -> void:
 	if THINGS.has(piece["kind"]):
-		var thing: String = THINGS[piece["kind"]]
+		var thing: String = THINGS["wanted" if piece.get("wanted", false) else piece["kind"]]
 		var at := Vector2(TILE / 2.0, TILE - foot.end.y)
-		var stood := PropsLayer.stand_thing(root, thing, at)
+		PropsLayer.stand_thing(root, thing, at)
 		ShadowsLayer.cast_art(view, thing, Vector2(cell * TILE) + Vector2(TILE * (1 - HamletArt.cells_wide(thing)) / 2.0, TILE))
 		if piece["kind"] == "post":
 			view.post_box = PatchesLayer.add_post(root, at)
 			view.show_post_box()
-		elif piece.get("wanted", false):
-			var poster := Sprite2D.new()
-			poster.texture = _wanted_poster()
-			poster.position = POSTER_AT
-			stood.add_child(poster)
 		return
 	var art: String = DRAWN.get(piece["kind"], "")
 	var sprite := Sprite2D.new()
@@ -995,33 +989,3 @@ static func _add_camp_fire(view: MapView, root: Node2D, cell: Vector2i) -> void:
 	embers.z_index = 6
 	root.add_child(embers)
 	SettlementsLayer.add_smoke_thread(view, Vector2(cell * TILE) + CAMP_FLAME - Vector2(0, size.y - 4), "camp")
-
-
-static var _poster: ImageTexture
-
-
-## The Slayer's Ledger's bounty pinned over the board's notes (PIX-338): a
-## red pin, the beast's claw raked across it, the reward's line under.
-const POSTER := [
-	"....r....",
-	"ffffrffff",
-	"ffkffkffk",
-	"ffkffkffk",
-	"fkffkffkf",
-	"fkffkffkf",
-	"fffffffff",
-	"fsssssssf",
-	"sssssssss",
-]
-const POSTER_INKS := {"f": "f1e3c0", "s": "c9b48a", "r": "b33a2c", "k": "8a2a20"}
-
-
-static func _wanted_poster() -> ImageTexture:
-	if _poster == null:
-		var art := Image.create(POSTER[0].length(), POSTER.size(), false, Image.FORMAT_RGBA8)
-		for y in POSTER.size():
-			for x: int in POSTER[y].length():
-				if POSTER[y][x] != ".":
-					art.set_pixel(x, y, Color(POSTER_INKS[POSTER[y][x]]))
-		_poster = ImageTexture.create_from_image(art)
-	return _poster

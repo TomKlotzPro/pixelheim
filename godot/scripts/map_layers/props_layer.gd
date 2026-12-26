@@ -41,7 +41,7 @@ static func add_puny_prop(view: MapView, prop: Dictionary) -> Node2D:
 		# A barrel's and a crate's as the settlement keeps them (Hamlet.store),
 		# its picture up the cell with the folk's (PunyProps.STORE_RISE).
 		var stored := kind in ["barrel", "crate"]
-		var art: String = Hamlet.store(view.data.id, kind, prop["cell"]) if stored else prop["art"]
+		var art := in_snow(view, prop["cell"], Hamlet.store(view.data.id, kind, prop["cell"]) if stored else prop["art"])
 		var rise := PunyProps.STORE_RISE if stored else 0
 		var still := stand_thing(root, art, Vector2(HamletArt.cells_wide(art) * TILE / 2.0, sort_y - rise) - Vector2(0, sort_y))
 		if kind == "fountain":
@@ -69,6 +69,17 @@ static func add_puny_prop(view: MapView, prop: Dictionary) -> Node2D:
 	view.actors.add_child(root)
 	view.prop_nodes[prop["cell"]] = root
 	return root
+
+
+## `art` as it stands on `cell`: under last night's snow where snow lies and
+## our hand drew it so.
+static func in_snow(view: MapView, cell: Vector2i, art: String) -> String:
+	return art + "_snow" if WorldArt.has("things", art + "_snow") and snowy(view, cell) else art
+
+
+## Whether snow lies on `cell`: a snowfield's, or what blew off one.
+static func snowy(view: MapView, cell: Vector2i) -> bool:
+	return view.data.id in PunyTerrain.SNOWFIELDS or PunyTerrain.snows_on(view.data.id, cell)
 
 
 ## `art`, one of our own things, on `root` with its foot at `at`: its frames
@@ -168,9 +179,10 @@ const FOUNTAIN_ENERGY := 0.34
 ## ground.
 static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: float) -> void:
 	var look := look_of(view, cell)
-	var drawn := LampArt.look(look)
+	var hung := look.begins_with("bracket")
+	var drawn := LampArt.look(look, snowy(view, cell))
 	var foot: Vector2 = drawn["foot"]
-	var bottom := Vector2(TILE / 2.0, TILE - sort_y - (WALL_RISE if look == "bracket" else 0))
+	var bottom := Vector2(TILE / 2.0, TILE - sort_y - (WALL_RISE if hung else 0))
 	var post := Sprite2D.new()
 	post.texture = drawn["cold"]
 	post.centered = false
@@ -191,7 +203,7 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 	root.add_child(flame)
 	var halo: Sprite2D
 	for glass: Vector2 in drawn["halos"]:
-		var one := view._add_halo(root.position + bottom - foot + glass, MapView.LAMP_HALO - (3 if look == "bracket" else 0), MapView.LAMP_HALO_PEAK)
+		var one := view._add_halo(root.position + bottom - foot + glass, MapView.LAMP_HALO - (3 if hung else 0), MapView.LAMP_HALO_PEAK)
 		if not view.house_style.get("snow", false):
 			one.material = Lights.lamp_halo()
 		if halo == null:
@@ -202,7 +214,7 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 			one.reparent(halo)
 			one.z_as_relative = false
 	view.lamps.append({"flame": flame, "unlit": post, "glow": halo, "cell": cell})
-	if look == "bracket":
+	if hung:
 		return
 	var light := Lights.make(Vector2(cell * TILE) + MapView.LAMP_POOL, MapView.LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true)
 	view.props.add_child(light)
@@ -214,12 +226,19 @@ static func _add_lamp_post(view: MapView, root: Node2D, cell: Vector2i, sort_y: 
 ## How the lamp on `cell` looks (LampArt.LOOKS, PIX-524): hung on a house's
 ## wall (Yards' corner lamps), on a bracket; at the town square's corners
 ## (Yards.SQUARE_LAMPS) from the Town age, a lantern either side; elsewhere
-## the street lamp.
+## the street lamp. A lamp on a wall looks away from its house, and those
+## either side of a road at one another.
 static func look_of(view: MapView, cell: Vector2i) -> String:
 	if on_wall(view, cell):
-		return "bracket"
-	var square := view.data.id == "town" and cell in Yards.SQUARE_LAMPS and GameState.town_tier() >= Yards.SQUARE_LAMPS_AGE
-	return "double" if square else "post"
+		return "bracket" if on_wall(view, cell + Vector2i.LEFT) else "bracket_left"
+	if view.data.id == "town" and cell in Yards.SQUARE_LAMPS and GameState.town_tier() >= Yards.SQUARE_LAMPS_AGE:
+		return "double"
+	return "post_left" if _way_by(view, cell, Vector2i.LEFT) and not _way_by(view, cell, Vector2i.RIGHT) else "post"
+
+
+## Whether a road runs by `cell` on its `side`, within two cells.
+static func _way_by(view: MapView, cell: Vector2i, side: Vector2i) -> bool:
+	return Hamlet.is_way(view.data.id, view.data.tile_at(cell + side)) or Hamlet.is_way(view.data.id, view.data.tile_at(cell + side * 2))
 
 
 ## Whether `cell` is a house's: its roof, or its front's walls and door.

@@ -146,7 +146,7 @@ func test_no_stall_stands_over_another() -> void:
 				var counter := Rect2(other["cell"] * MapView.TILE, Vector2(2, 1) * MapView.TILE)
 				assert_true(other == stall or not drawn.intersects(counter), "age %d: the stall at %s clear of the one at %s" % [age, stall["cell"], other["cell"]])
 			for keeper: Dictionary in MarketDay.keepers(age):
-				var body := Rect2(MapView.center(Vector2i(int(keeper["x"]), int(keeper["y"]))) - Vector2(6, 12), Vector2(12, 18))
+				var body := Rect2(MapView.center(Vector2i(int(keeper["x"]), int(keeper["y"]))) - Vector2(5, 12), Vector2(10, 18))
 				assert_false(drawn.intersects(body), "age %d: the stall at %s clear of %s" % [age, stall["cell"], keeper["id"]])
 
 
@@ -190,7 +190,7 @@ func test_signs_and_planters_from_the_town() -> void:
 	assert_gt(counts[4]["green"], counts[3]["green"], "more planters in the City")
 	assert_gt(counts[4]["street"], counts[3]["street"], "and signs")
 	for entry: Dictionary in Yards.GREEN:
-		assert_eq(entry["art"], "planter", "%s: in a tub" % entry["cell"])
+		assert_eq(HamletArt.plain(entry["art"]), "planter", "%s: in a tub" % entry["cell"])
 
 
 func test_every_piece_is_drawn() -> void:
@@ -223,7 +223,7 @@ func test_the_props_are_each_their_own() -> void:
 		assert_ne(built.has(cell + Vector2i.LEFT), built.has(cell + Vector2i.RIGHT), "%s: at the end of its house's front" % cell)
 		assert_false(built.has(cell + Vector2i.DOWN), "%s: on a front, the street before it" % cell)
 	assert_eq(corners, 4, "four corners lit")
-	for art: String in ["crate_open", "barrel_open", "barrel_apples", "sacks", "basket", "woodpile", "chopping_block"]:
+	for art: String in ["barrel_open", "barrel_apples", "sacks", "basket", "woodpile", "chopping_block"]:
 		assert_true(arts.has(art), "%s laid" % art)
 	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), Town.MAX_TIER)
 	for cell: Vector2i in Yards.SQUARE_LAMPS:

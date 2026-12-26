@@ -33,6 +33,7 @@ PAINTBOX = {
     'lilac':   ['4a3a78', '7563aa', 'a695d0', 'd2c6ea', 'f4effa'],
     'hair':    ['7a2c38', 'b84a2e', 'e67a34', 'fbb050', 'ffdd8a'],
     'flame':   ['a8402e', 'ea7a2e', 'fbb440', 'ffe07a', 'fffbd8'],
+    'snow':    ['41508a', '6d86ba', '9fbbdc', 'cde0ee', 'eff5f4', 'fffdf2'],
 }
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}

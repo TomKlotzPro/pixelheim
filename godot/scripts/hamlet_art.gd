@@ -58,7 +58,7 @@ const AFLOAT_SINK := 2
 const STACK_MOUTH := Vector2(8, 2)
 ## Our own things that stand on more than a cell: how many across.
 const WIDE := {
-	"well": 2, "fountain": 2, "trough": 2, "cart": 2, "handcart": 2, "bench_wide": 2, "table": 2, "notice_board": 2,
+	"well": 2, "fountain": 2, "trough": 2, "cart": 2, "handcart": 2, "bench_wide": 2, "table": 2, "notice_board": 2, "board_projects": 2, "board_wanted": 2,
 	"hen_house": 2, "woodpile": 2, "woodpile_snow": 2, "swing": 2, "washing_1": 3, "washing_2": 3, "washing_3": 3,
 	"stall_greens": 2, "stall_fish": 2, "stall_bread": 2, "stall_cloth": 2, "stall_empty": 2,
 }
@@ -760,10 +760,16 @@ static func size(name: String) -> Vector2i:
 	return Vector2i(String(rows[0]).length(), rows.size())
 
 
+## The piece `name` is another picture of: the same under last night's snow
+## (`_snow`), or its neighbour's twin (`_2`, `_3`); its foot is hers.
+static func plain(name: String) -> String:
+	return name.trim_suffix("_snow").trim_suffix("_2").trim_suffix("_3")
+
+
 ## How many cells across piece `name` stands: a tent (TentArt), two.
 static func cells_wide(name: String) -> int:
 	if ours(name):
-		return WIDE.get(name, 1)
+		return WIDE.get(plain(name), 1)
 	return ceili(size(name).x / float(TILE)) if TentArt.about(name).is_empty() else 2
 
 

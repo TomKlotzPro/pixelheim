@@ -215,10 +215,11 @@ func test_a_lit_window_is_its_glass_not_an_orb() -> void:
 		for look: String in LampArt.LOOKS:
 			if (lamp["unlit"] as Sprite2D).texture == LampArt.look(look)["cold"]:
 				looks[look] = int(looks.get(look, 0)) + 1
-	assert_eq(looks.get("bracket", 0), hung.size(), "a lamp on a wall on its bracket")
+	assert_eq(int(looks.get("bracket", 0)) + int(looks.get("bracket_left", 0)), hung.size(), "a lamp on a wall on its bracket")
+	assert_gt(int(looks.get("post_left", 0)), 0, "the avenue's dragons look at one another")
 	var grand := Yards.SQUARE_LAMPS.size() if GameState.town_tier() >= Yards.SQUARE_LAMPS_AGE else 0
 	assert_eq(looks.get("double", 0), grand, "the square's corners a lantern either side, from the Town age")
-	assert_eq(int(looks.get("post", 0)) + int(looks.get("bracket", 0)) + int(looks.get("double", 0)), view.lamps.size(), "every lamp in a look of its own")
+	assert_eq(looks.values().reduce(func(sum: int, count: int) -> int: return sum + count, 0), view.lamps.size(), "every lamp in a look of its own")
 
 
 ## The street lamps a scene holds dark (the first lamp's night) come back,

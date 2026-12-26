@@ -87,7 +87,7 @@ const STEAD := Vector2i(76, 36)
 ## corner by a street or the square (PropsLayer.look_of), its halo alone.
 const PIECES := [
 	# The Hamlet: what a house rebuilt needs first.
-	{"art": "crate_open", "cell": Vector2i(35, 9), "by": ODO, "age": 1},
+	{"art": "crate", "cell": Vector2i(35, 9), "by": ODO, "age": 1},
 	{"art": "chopping_block", "cell": Vector2i(62, 5), "by": UPPER, "age": 1},
 	{"art": "barrel", "cell": Vector2i(28, 18), "by": VEX, "age": 1},
 	{"art": "barrel_open", "cell": Vector2i(63, 18), "by": FORGE, "age": 1},
@@ -111,7 +111,7 @@ const PIECES := [
 	{"art": "kitchen_garden_2", "cell": Vector2i(6, 28), "flat": true, "by": THATCH, "age": 2},
 	{"art": "kitchen_garden_4", "cell": Vector2i(7, 28), "flat": true, "by": THATCH, "age": 2},
 	{"art": "kitchen_garden_1", "cell": Vector2i(58, 30), "flat": true, "age": 2},
-	{"art": "kitchen_garden_1", "cell": Vector2i(59, 30), "flat": true, "age": 2},
+	{"art": "kitchen_garden_1_2", "cell": Vector2i(59, 30), "flat": true, "age": 2},
 	{"art": "kitchen_garden_2", "cell": Vector2i(60, 30), "flat": true, "age": 2},
 	{"art": "chopping_block", "cell": Vector2i(79, 9), "by": FARM, "age": 2},
 	# The Town: the square's rims kept, the lawns worked, the doors lit.
@@ -216,15 +216,15 @@ const STREET := [
 ## square's top corners from the Town, more of them between and either side
 ## of the avenue in the City.
 const GREEN := [
-	{"art": "planter", "cell": Vector2i(23, 13), "age": 3},
-	{"art": "planter", "cell": Vector2i(41, 13), "age": 3},
+	{"art": "planter_2", "cell": Vector2i(23, 13), "age": 3},
+	{"art": "planter_2", "cell": Vector2i(41, 13), "age": 3},
 	{"art": "planter", "cell": Vector2i(61, 13), "age": 3},
-	{"art": "planter", "cell": Vector2i(31, 21), "age": 3},
-	{"art": "planter", "cell": Vector2i(49, 21), "age": 3},
+	{"art": "planter_2", "cell": Vector2i(31, 21), "age": 3},
+	{"art": "planter_3", "cell": Vector2i(49, 21), "age": 3},
 	{"art": "planter", "cell": Vector2i(20, 13), "age": 4},
-	{"art": "planter", "cell": Vector2i(26, 13), "age": 4},
+	{"art": "planter_3", "cell": Vector2i(26, 13), "age": 4},
 	{"art": "planter", "cell": Vector2i(35, 13), "age": 4},
-	{"art": "planter", "cell": Vector2i(46, 13), "age": 4},
+	{"art": "planter_3", "cell": Vector2i(46, 13), "age": 4},
 ]
 ## The townsfolk's wishes (PIX-642, town.json's works with a `wish`), each
 ## laid by hand by its owner's haunt, from the morning after it is funded
@@ -245,7 +245,7 @@ const WISHES := [
 	{"art": "fence_8", "cell": Vector2i(37, 35), "wish": "wish_bram_fence"},
 	{"art": "kennel", "cell": Vector2i(45, 30), "wish": "wish_ana_kennel"},
 	{"art": "window_box_cat", "cell": Vector2i(59, 10), "wall": true, "wish": "wish_cat_box"},
-	{"art": "swing", "cell": Vector2i(32, 31), "wish": "wish_pip_swing"},
+	{"art": "swing", "cell": Vector2i(31, 31), "wish": "wish_pip_swing"},
 	{"art": "tag_bell", "cell": Vector2i(48, 31), "wish": "wish_nell_bell"},
 	{"art": "dye_tubs", "cell": Vector2i(8, 19), "wish": "wish_mira_dye"},
 	{"art": "sundial", "cell": Vector2i(38, 10), "wish": "wish_tomas_sundial"},

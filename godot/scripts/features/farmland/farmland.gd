@@ -161,7 +161,7 @@ static func fence(rect: Rect2i, gate: Vector2i) -> Array[Dictionary]:
 
 
 ## The report's farmland=: the town's age and the pieces laid by set
-## (`pieces`, the view's dressing): 4:farmstead12,field72,orchard10,pasture32,wayside4.
+## (`pieces`, the view's dressing): 4:farmstead10,field72,orchard10,pasture32,wayside4.
 static func describe(pieces: Array) -> String:
 	var sets := {}
 	for piece: Dictionary in pieces:

@@ -334,7 +334,7 @@ func test_each_gate_is_drawn_across_its_cells_in_art_the_game_has() -> void:
 		for piece: Dictionary in art["pieces"]:
 			var near := cells.any(func(cell: Vector2i) -> bool: return maxi(absi(cell.x - piece["cell"].x), absi(cell.y - piece["cell"].y)) <= 1)
 			assert_true(near, "%s's pieces stand on it" % gate["id"])
-			assert_true(String(piece["sheet"]) in ["world", "dungeon", "villager", "gate", "glint", "props"], "%s: art the game has" % gate["id"])
+			assert_true(String(piece["sheet"]) in ["world", "dungeon", "villager", "gate", "glint", "props"] or (piece["sheet"] == "hamlet" and WorldArt.has("things", piece["sprite"])), "%s: art the game has" % gate["id"])
 	assert_eq(GateArt.plan(Gates.by_id("bridge"))["hides"], Gates.cells_of(Gates.by_id("bridge")), "the burnt bridge's planks are gone where it's shut")
 	var guards: Array = GateArt.plan(Gates.by_id("barricade"))["pieces"].filter(func(piece: Dictionary) -> bool: return piece["sheet"] == "villager")
 	assert_eq(guards.size(), 1, "one of Ulla's guard keeps the barricade")

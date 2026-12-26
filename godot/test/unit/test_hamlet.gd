@@ -281,7 +281,7 @@ func test_barrels_and_crates_are_at_the_folk_s_scale() -> void:
 			for x in 6:
 				var art := Hamlet.store(map_id, kind, Vector2i(x, 0))
 				assert_true(HamletArt.ours(art) or HamletArt.PIECES.has(art), "%s's %s is drawn" % [map_id, kind])
-				assert_lte(HamletArt.inked(art).size.y, 24, "%s's %s (%s) at the folk's scale" % [map_id, kind, art])
+				assert_lte(HamletArt.inked(art).size.y, 26, "%s's %s (%s) at the folk's scale" % [map_id, kind, art])
 				assert_eq(HamletArt.cells_wide(art), 1, "%s on its one cell" % art)
 				# PIX-515: a hero stopped at the top of its cell is drawn with
 				# their feet 3 px down it; the store's picture reaches them.

@@ -80,7 +80,7 @@ const SHEDS := {"frostgate": [Vector2i(17, 38)]}
 ## opened or a sack and a basket of apples, a keg or a pair of them; under
 ## the Frostgate's snow, the crates shut (no apples in the snow).
 const STORES := {
-	"": {"barrel": ["barrel"], "crate": ["crate", "crate_open"]},
+	"": {"barrel": ["barrel"], "crate": ["crate", "crate_open", "crate_open_2"]},
 	"frost": {"barrel": ["barrel"], "crate": ["crate"]},
 	"smithy": {"barrel": ["barrel_open"], "crate": ["coal"]},
 	"mine": {"barrel": ["barrel"], "crate": ["coal"]},

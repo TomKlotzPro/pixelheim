@@ -213,7 +213,7 @@ static func _decor_hamlet(view: MapView) -> void:
 static func _stand_thing(view: MapView, art: String, cell: Vector2i) -> Node2D:
 	var root := stand_on(view, Node2D.new(), cell, Vector2(0, TILE))
 	root.get_child(0).free()
-	PropsLayer.stand_thing(root, "lamp_post_off" if art == "lamp_post" else art, Vector2(HamletArt.cells_wide(art) * TILE / 2.0, 0))
+	PropsLayer.stand_thing(root, PropsLayer.in_snow(view, cell, "lamp_post_off" if art == "lamp_post" else art), Vector2(HamletArt.cells_wide(art) * TILE / 2.0, 0))
 	return root
 
 
@@ -361,9 +361,9 @@ static func _add_hut_window(view: MapView, root: Node2D, cell: Vector2i) -> void
 ## A lantern by a door, in a small dragon's teeth (PIX-313), lit at night: its
 ## glass (the dark doesn't touch it), a soft halo and its light on the ground
 ## below; one among the City's lamps (PIX-382) keeps its halo alone, within the
-## lights' budget (test_night_light).
+## lights' budget (test_night_light). It looks away from the door it is by.
 static func _add_lantern(view: MapView, cell: Vector2i, own_light := true) -> void:
-	var drawn := LampArt.look("bracket")
+	var drawn := LampArt.look("bracket_left" if view.data.tile_at(cell + Vector2i.RIGHT).begins_with("door") else "bracket")
 	var hung := Sprite2D.new()
 	hung.texture = drawn["cold"]
 	hung.centered = false
@@ -400,7 +400,8 @@ static func _add_shine(view: MapView, root: Node2D, cell: Vector2i, art: String)
 	var lit: Node2D
 	if art == "lamp_post":
 		var flame := AnimatedSprite2D.new()
-		flame.sprite_frames = LampArt.look("post")["lit"]
+		art = PropsLayer.in_snow(view, cell, art)
+		flame.sprite_frames = LampArt.look("post", art != "lamp_post")["lit"]
 		flame.centered = false
 		flame.frame = absi(hash(cell)) % flame.sprite_frames.get_frame_count("default")
 		flame.play()

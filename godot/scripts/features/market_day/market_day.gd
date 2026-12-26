@@ -19,11 +19,11 @@ class_name MarketDay
 ## sells lies on its counter), its left cell (two cells wide), where its keeper
 ## stands beside it, and who (town.json's `market.keepers`).
 const STALLS := [
-	{"art": "stall_fish", "cell": Vector2i(35, 26), "keeper": Vector2i(37, 26), "who": "market_brenna", "age": 1},
-	{"art": "stall_cloth", "cell": Vector2i(43, 26), "keeper": Vector2i(45, 26), "who": "market_tove", "age": 1},
-	{"art": "stall_bread", "cell": Vector2i(46, 26), "keeper": Vector2i(48, 26), "who": "market_odette", "age": 2},
+	{"art": "stall_fish_2", "cell": Vector2i(35, 26), "keeper": Vector2i(37, 26), "who": "market_brenna", "age": 1},
+	{"art": "stall_cloth_2", "cell": Vector2i(43, 26), "keeper": Vector2i(45, 26), "who": "market_tove", "age": 1},
+	{"art": "stall_bread_2", "cell": Vector2i(46, 26), "keeper": Vector2i(48, 26), "who": "market_odette", "age": 2},
 	{"art": "stall_empty", "cell": Vector2i(29, 25), "keeper": Vector2i(28, 25), "who": "market_ferrol", "age": 3},
-	{"art": "stall_greens", "cell": Vector2i(27, 28), "keeper": Vector2i(29, 28), "who": "market_sabra", "age": 4},
+	{"art": "stall_greens_2", "cell": Vector2i(27, 28), "keeper": Vector2i(29, 28), "who": "market_sabra", "age": 4},
 ]
 ## What the visitors set down beside their stalls: the handcart they came
 ## with and their sacks, off the ways the square's folk walk and its spots
