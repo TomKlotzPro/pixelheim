@@ -55,15 +55,16 @@ def pair(name, text, step, back=None, over=None, **ramps):
 
 # someone walked far in these: low, slack at the ankle, a sole come loose
 pair('worn_boots', '''
-......5kkkk3
-......54kk32
-......554432
-......L54432
-..554L544322
-.5554L443322
-555444433322
-544443333222
-SSSSSSs.SSss''', (2, 5), hide='.12345', plaster='...L', cocoa='.sS')
+....5443..
+...5kkkk3.
+...54kk32.
+...L54432.
+....L4332.
+...L44322.
+.555443322
+5554433322
+4443333222
+SSSSs.SSss''', (4, 1), hide='.12345', plaster='...L', cocoa='.sS')
 
 # the border guard's: a turned cuff, a buckle, a sole to outlast him
 pair('marchers_boots', '''
@@ -166,21 +167,21 @@ FFHFFGHHJJ
 jjjjjjjjjj
 j.j.j..j.j''', (4, 0), ice='.12345', frostfur='..JHGF', tan='.Bb', slate='..j', jet='k')
 
-# the woodcutter's: a sock still in them, the laces undone, and he a mile off
+# the woodcutter's: still tied, his socks still standing in them, and he a mile off
 pair('appointment_boots', '''
-..5........
-..54.4433..
-..54kkkk3..
-..54kWWWk3.
-..L5WWWWwv.
-..54WWWWwv.
-..L5RRRRrx.
-..54RRRRrx.
-..L5wvwvwv.
-..54433v3..
-.5L5443322.
-55L44433322
-44433333222
+....WWWw...
+....RRRr...
+....WWWwv..
+.....WWwv..
+..5kkWwvk3.
+..54444332.
+..5L4L4332.
+..54L44322.
+...544322..
+...544322..
+..5544332..
+.5554443322
+55444433222
 SSSSSs.SSSs''', (3, 0), timber='.12345', madder='.xrR', plaster='.VvwW', ivory='....L', soot='.sS')
 
 # the smugglers': tops turned down, and a tide table where only they look
@@ -322,17 +323,17 @@ thing('home_rack', '''
 ..G....A......
 ..u...AAa..AA.
 ..u...AAa.hAAA
-GGGgg..h..hAAa
+GGGgg.AAa.hAAa
+.Aa....h..hAAa
 .Aa....h..hAa.
-44444444444443
-22222222222221
-0Aa0000h00h000
-0Aa0000h00h000
-0Aa0000h00h000
-44444444444443
-22222222222221
-32a....h..h.32
-332........321''', timber='012345', iron='...aA', cocoa='..u', gilt='..gG', straw='..h')
+55444444444443
+33333333322222
+11aa111H11H111
+11aa111H11H111
+55444444444443
+33333333322222
+332........321
+221........211''', timber='012345', iron='...aA', cocoa='..u', gilt='..gG', straw='.Hh')
 
 # a trough by the wall: lavender, sage, and something in flower
 thing('home_herbs', '''
@@ -370,22 +371,24 @@ IIiiii.i4g332j
 
 # a patch, a lace that has been two laces, and twine round the toe to keep the sole on
 pair('worn_boots', '''
-............554443...
-..........55kkkkkk32.
-..........54kkkkkkk32
-..........554kkkkk432
-.........l55544444332
-........ll55544443322
-......55l5l5444433322
-....55555l44444333222
-..5555544l44433333222
-.555T444444Lqqqp33222
-5555T4444433qqppL2222
-4444T3333333Lpp322221
-3333t3333333222222211
-SSSSTSSSSSSSs.sSSSSss
-sssstssssssn..nssssnn
-.nnntnnnnn.....nnnnn.''', (5, 9), hide='.12345', plaster='..lL', umber='...pq', cocoa='nsS', straw='.tT')
+.........554433....
+.......55kkkkkk33..
+.......5kkkkkkkk32.
+.......554kkkkk332.
+.......l5544444332.
+......ll4544433332.
+.......5l444333322.
+........l54433322..
+.......5544333322..
+......55l4433qqp22.
+....55554443Lqqpp22
+..555554443333qppL2
+.55555T444433333222
+55554T4444333332221
+44444T3333333222211
+33333t3333332222111
+SSSSSTSSSSSs.sSSSSs
+nnnnntnnnnn..nnnnn.''', (7, 1), hide='.12345', plaster='..lL', umber='...pq', cocoa='nsS', straw='.tT')
 
 # the border guard's: scuffed leather, two straps, and nails enough for three wars
 pair('marchers_boots', '''
@@ -558,33 +561,38 @@ FHFFFHGGGGHGHHHJHJJ
 jjjjjjjjjjjjjjjjjjj
 .jj..jj.......jj.jj''', (7, 1), ice='.12345', frostfur='..JHGF', tan='.Bb', slate='..j', jet='k')
 
-# the woodcutter's: his socks still in them, the laces still flying
+# the woodcutter's: he ran clean out of them, so the bow is still tied and his socks still stand
 pair('appointment_boots', '''
-....5..............
-....54..44333......
-....554kkkkkk33....
-....554kkkkkkkk3...
-....554kkWWWWkkk3..
-.....54kWWWWWWwk32.
-.....k44WWWWWWwwk2.
-.....L544WWWWWWwv..
-......k54WWWWWWwwv.
-......L543WWWWWwwv.
-......k543RRRRRrrx.
-......L543RRRRRrrx.
-......k543wvwvwvwv.
-......L543wvwvwvwv.
-.....L55443v3wvwvV.
-....L5554433322....
-...55L54444332221..
-..555L544443332221.
-.5555L4444433332221
-55544L4444333332221
-5444L44433333322221
-4433333333333222211
-SSSSSSSSSSSS.SSSSSs
-SsSSsSSsSSss.sSSsSs
-ssssssssssss.ssssss''', (7, 1), timber='.12345', madder='.xrR', plaster='.VvwW', ivory='....L', soot='.sS')
+......WWWWWww......
+.....WwWwWwWwv.....
+.....WwWwWwWwvv....
+.....RRRRRRRrrx....
+.....rRRRRRrrxx....
+......WWWWWwwvv....
+.......WWWWwwwvv...
+.....5kkWWWwwvkk3..
+.....55kkwwvvkk33..
+.....554444433332..
+.....544444433322..
+.....554444333322..
+......5444433322...
+......5444433322...
+......5444333222...
+......5444333222...
+.....554443333222..
+....5554444333322..
+..555544443333222..
+.55555544444333322.
+5555544444433333222
+4444443333333322221
+SSSSSSSSSSSs.sSSSSs
+sssssssssss...ssss.''', (7, 1), None, (6, 11, '''
+LL..LL.
+L2LL2L.
+.LLLL2.
+.2L2L..
+.L2.2L.
+.2...2.'''), timber='.12345', madder='.xrR', plaster='.VvwW', ivory='...lL', soot='.sS')
 
 # the smugglers': the tide's rise and fall inked in the left one; in the right, an arrow to the left one
 pair('bone_dry_boots', '''
@@ -798,11 +806,11 @@ gGgggggn....ii.....hH.....
 54444444444444444444444443
 43333333333333333333333332
 22222222222222222222222221
-430iAa000000hH00000hH00321
-430iAa000000hH00000hH00321
-430iAa000000hH00000hH00321
-430iAa000000hH00000hH00321
-430iAa000000hH00000hH00321
+431iAa111111hH11111hH11321
+431iAa111111hH11111hH11321
+431iAa111111hH11111hH11321
+431iAa111111hH11111hH11321
+431iAa111111hH11111hH11321
 54444444444444444444444443
 43333333333333333333333332
 22222222222222222222222221
