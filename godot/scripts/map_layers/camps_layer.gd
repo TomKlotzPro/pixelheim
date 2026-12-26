@@ -923,7 +923,7 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 	else:
 		root.add_child(sprite)
 	if piece["kind"] == "fire":
-		_add_camp_fire(view, root, cell)
+		add_fire(view, root, cell)
 	# A desk casts as the trees do (PIX-524), as a tent does; what lies low in
 	# a camp doesn't.
 	if sprite.texture != null and piece["kind"] not in LOW:
@@ -935,9 +935,11 @@ static func _draw_piece(view: MapView, root: Node2D, cell: Vector2i, piece: Dict
 ## FireArt's flame standing in it, unshaded, at its own pace (calmer with
 ## Reduce motion); the torch's light, so no light was added to a map
 ## (PIX-221); sparks rising (PIX-225); a few coals breathing in its bed and
-## a thread of smoke going up (shaders/fire_*.gdshader), as off a house.
-static func _add_camp_fire(view: MapView, root: Node2D, cell: Vector2i) -> void:
-	var at := Vector2(cell * TILE) + CAMP_FLAME - root.position
+## a thread of smoke going up (shaders/fire_*.gdshader), as off a house. The
+## square's burns in its bowl (Yards.FESTIVAL): `foot`, the flame's from the
+## cell's corner.
+static func add_fire(view: MapView, root: Node2D, cell: Vector2i, foot := CAMP_FLAME) -> void:
+	var at := Vector2(cell * TILE) + foot - root.position
 	var coals := _fire_air(view, "", Rect2(at + Vector2(-4, -2), Vector2(9, 3)), preload("res://shaders/fire_coals.gdshader"), 0, {
 		"seed": float(absi(hash(cell)) % 97) / 9.7, "share": CAMP_COALS,
 	})
@@ -960,4 +962,4 @@ static func _add_camp_fire(view: MapView, root: Node2D, cell: Vector2i) -> void:
 	embers.position = at - Vector2(0, size.y)
 	embers.z_index = 6
 	root.add_child(embers)
-	SettlementsLayer.add_smoke_thread(view, Vector2(cell * TILE) + CAMP_FLAME - Vector2(0, size.y - 4), "camp")
+	SettlementsLayer.add_smoke_thread(view, Vector2(cell * TILE) + foot - Vector2(0, size.y - 4), "camp")

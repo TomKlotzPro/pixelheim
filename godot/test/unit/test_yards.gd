@@ -50,16 +50,24 @@ func test_each_age_is_richer_and_keeps_the_last() -> void:
 			assert_true(cells.has(cell), "age %d keeps %s" % [age, cell])
 		before = cells
 		count = cells.size()
-	assert_eq(_town(0)["planned"]["pieces"].size(), 0, "the Ashes are bare")
+	assert_eq(_town(0)["planned"]["pieces"].map(func(piece: Dictionary) -> String: return piece["grows"]), ["dead_3"], "the Ashes are bare, the old oak too")
 
 
 func test_nothing_stands_in_anyone_s_way() -> void:
 	for age in Town.MAX_TIER + 1:
 		var town := _town(age)
 		var map: MapData = town["map"]
+		var paved := {}
+		for piece: Dictionary in town["planned"]["pieces"]:
+			for cell: Vector2i in piece["cells"] if piece.get("paved", false) else []:
+				paved[cell] = true
 		for cell: Vector2i in town["planned"]["blocks"]:
 			assert_false(town["kept"].has(cell), "age %d: %s keeps clear of villagers, boards and the post" % [age, cell])
-			assert_does_not_have(Hamlet.WAYS, map.tile_at(cell), "age %d: %s off the paths and the square" % [age, cell])
+			# The square is flags all over (`paved`): there, off where its folk walk.
+			if paved.has(cell):
+				assert_false(Streets.trodden("town").has(cell), "age %d: %s off the square's ways" % [age, cell])
+			else:
+				assert_does_not_have(Hamlet.WAYS, map.tile_at(cell), "age %d: %s off the paths and the square" % [age, cell])
 			assert_false(map.tile_at(cell + Vector2i.UP).begins_with("door"), "age %d: %s is no door's step" % [age, cell])
 		var reached := Hamlets._reach(map, map.spawn)
 		for cell: Vector2i in town["planned"]["blocks"]:
@@ -172,7 +180,7 @@ func test_signs_and_planters_from_the_town() -> void:
 	assert_gt(counts[4]["green"], counts[3]["green"], "more planters in the City")
 	assert_gt(counts[4]["street"], counts[3]["street"], "and signs")
 	for entry: Dictionary in Yards.GREEN:
-		assert_eq(HamletArt.plain(entry["art"]), "planter", "%s: in a tub" % entry["cell"])
+		assert_has(["planter", "tubs"], HamletArt.plain(entry["art"]), "%s: in a tub" % entry["cell"])
 
 
 func test_every_piece_is_drawn() -> void:
@@ -180,15 +188,12 @@ func test_every_piece_is_drawn() -> void:
 		assert_false(piece.has("tile"), "%s: no tile of the pack" % piece["cell"])
 		if piece.has("grows"):
 			assert_true(WorldArt.has(Woods.FAMILY, piece["grows"]), "%s is drawn" % piece["grows"])
-		elif piece.get("art", "") == "bunting":
-			assert_eq(HamletArt.bunting(int(piece["line"])).get_width(), (int(piece["line"]) + 1) * MapView.TILE, "from lamp to lamp")
 		elif piece.has("art"):
 			assert_true(HamletArt.ours(piece["art"]) or not HamletArt.rows_of(piece["art"]).is_empty(), "%s is drawn" % piece["art"])
 
 
 ## PIX-524: no door keeps the same crate, the wood is split two ways, and the
-## square's corner lamps are lamps of the map that the City's bunting runs
-## between.
+## square's corner lamps are lamps of the map.
 func test_the_props_are_each_their_own() -> void:
 	var arts := {}
 	for piece: Dictionary in _town(Town.MAX_TIER)["planned"]["pieces"]:
@@ -198,9 +203,40 @@ func test_the_props_are_each_their_own() -> void:
 	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), Town.MAX_TIER)
 	for cell: Vector2i in Yards.SQUARE_LAMPS:
 		assert_eq(map.tile_at(cell), "lamp", "%s: a lamp of the map" % cell)
-	var bunting: Dictionary = Yards.PIECES.filter(func(entry: Dictionary) -> bool: return entry.get("art", "") == "bunting")[0]
-	assert_eq(bunting["cell"] + Vector2i.LEFT, Yards.SQUARE_LAMPS[0], "the bunting tied to the first")
-	assert_eq(bunting["cell"] + Vector2i(int(bunting["line"]), 0), Yards.SQUARE_LAMPS[1], "and to the second")
+
+
+## A garland is tied to something at both its ends: the hall's front, the
+## oak's crown or a lamp's post, never to the air.
+func test_every_garland_is_tied_at_both_ends() -> void:
+	var map: MapData = _town(Town.MAX_TIER)["map"]
+	var holds: Array[Rect2] = []
+	var hall := Rect2i(Yards.HALL, Vector2i.ONE)
+	while map.tile_at(hall.position + Vector2i.LEFT).begins_with("roof"):
+		hall = hall.grow_side(SIDE_LEFT, 1)
+	while map.tile_at(hall.end + Vector2i(0, -1)).begins_with("roof"):
+		hall = hall.grow_side(SIDE_RIGHT, 1)
+	while map.tile_at(hall.position + Vector2i.UP).begins_with("roof"):
+		hall = hall.grow_side(SIDE_TOP, 1)
+	holds.append(Rect2(hall.position * MapView.TILE, hall.size * MapView.TILE))
+	for prop: Dictionary in PunyProps.plan(map.grid)["props"]:
+		if prop["kind"] == "lamp":
+			var art := "lamp_double" if prop["cell"] in Yards.SQUARE_LAMPS else "lamp_post"
+			holds.append(Rect2(Vector2(prop["cell"] * MapView.TILE) + Vector2(8, 16) - WorldArt.foot("things", art), WorldArt.size("things", art)))
+	for prop: Dictionary in PunyProps.plan(map.grid)["props"]:
+		if prop["kind"] == "fountain":
+			holds.append(Rect2(prop["covers"][0] * MapView.TILE - Vector2i(0, 4 * MapView.TILE), Vector2i(3, 7) * MapView.TILE).grow(6))
+	var oak: Dictionary = Yards.PIECES.filter(func(entry: Dictionary) -> bool: return entry.get("grows", "") == "oak_old")[0]
+	holds.append(Rect2(Vector2(oak["cell"] * MapView.TILE) + Vector2(int(oak["wide"]) * 8, 15) - WorldArt.foot(Woods.FAMILY, "oak_old"), WorldArt.size(Woods.FAMILY, "oak_old")))
+	var strung := 0
+	for entry: Dictionary in Yards.PIECES + Yards.FESTIVAL:
+		if not entry.has("hung"):
+			continue
+		strung += 1
+		var tied: Array = WorldArt.about("things", entry["art"])["tied"]
+		for knot: Array in tied:
+			var at: Vector2 = Vector2(entry["hung"]) + Vector2(knot[0], knot[1]) - Vector2(tied[0][0], tied[0][1])
+			assert_true(holds.any(func(hold: Rect2) -> bool: return hold.has_point(at)), "%s tied to something at %s" % [entry["art"], at])
+	assert_gt(strung, 2)
 
 
 ## PIX-524's review: the square's lamp stands a cell taller than the post,

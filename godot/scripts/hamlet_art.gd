@@ -54,7 +54,7 @@ const WIDE := {
 	"well": 2, "trough": 2, "cart": 2, "handcart": 2, "bench_wide": 2, "table": 2, "notice_board": 2, "board_projects": 2, "board_wanted": 2,
 	"boat": 3, "boat_sail": 3, "boat_pots": 3, "nets": 3, "fish_rack": 2, "creels": 2,
 	"hen_house": 2, "woodpile": 2, "woodpile_snow": 2, "swing": 2, "washing_1": 3, "washing_2": 3, "washing_3": 3,
-	"stall_greens": 2, "stall_fish": 2, "stall_bread": 2, "stall_cloth": 2, "stall_empty": 2,
+	"stall_greens": 2, "stall_fish": 2, "stall_bread": 2, "stall_cloth": 2, "stall_empty": 2, "long_table": 3,
 }
 
 const PIECES := {
@@ -469,13 +469,8 @@ const PIECES := {
 
 
 static var _textures := {}
-static var _bunting := {}
 static var _afloat := {}
 static var _glint: SpriteFrames
-
-
-## How far the bunting over the City's square (PIX-382) sags at most.
-const BUNTING_SAG := 7
 
 
 ## Whether `name` is one of our own things.
@@ -593,25 +588,6 @@ static func shine_at(name: String) -> Vector2:
 		return Vector2(flame[0], flame[1])
 	var image := (shine(name) as ImageTexture).get_image()
 	return Rect2(image.get_used_rect()).get_center()
-
-
-## The bunting over the City's square (PIX-382), strung between two lamps
-## `cells` + 1 cells apart (from the left lamp's middle, half a cell before
-## its first cell): the painter's length of it laid end to end, each column let
-## down as the rope sags, its knots on the lamps.
-static func bunting(cells: int) -> Texture2D:
-	if not _bunting.has(cells):
-		var length := WorldArt.texture("things", "bunting").get_image()
-		length.convert(Image.FORMAT_RGBA8)
-		var part := length.get_size() - Vector2i(2, 2)
-		var width := (cells + 1) * TILE
-		var sag := mini(BUNTING_SAG, 2 + cells / 3)
-		var image := Image.create(width, part.y + sag, false, Image.FORMAT_RGBA8)
-		for x in width:
-			var t := x / float(width - 1)
-			image.blit_rect(length, Rect2i(1 + x % part.x, 1, 1, part.y), Vector2i(x, roundi(sag * 4.0 * t * (1.0 - t))))
-		_bunting[cells] = ImageTexture.create_from_image(image)
-	return _bunting[cells]
 
 
 ## Boat `name` afloat (Saltmere's at the jetty, PIX-313): two beats, riding

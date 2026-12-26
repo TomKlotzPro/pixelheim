@@ -73,13 +73,15 @@ const SWAY_REEDS := {"see": true, "reach": 2.0, "span": 20.0}
 
 ## One of our own things' cloth in the wind, by its `sway` boxes: hung from the
 ## top of each (a third box and more go with the second), and seen through
-## round a hero behind it.
-static func sway_thing(item: CanvasItem, art: String) -> void:
+## round a hero behind it; `lit`, what shines of it at night.
+static func sway_thing(item: CanvasItem, art: String, lit := false) -> void:
 	var boxes: Array = WorldArt.about("things", art)["sway"]
 	if not boxes[0] is Array:
 		boxes = [boxes]
 	var parts: Array = boxes.map(func(box: Array) -> Rect2: return Rect2(box[0], box[1], box[2], box[3]))
 	var look := {"hung": true, "see": true, "reach": 1.5, "span": (parts[0] as Rect2).size.y, "part": parts[0]}
+	if lit:
+		look["lit"] = true
 	for part: Rect2 in parts.slice(1):
 		look["part_too"] = part.merge(look.get("part_too", part))
 	sway(item, look)

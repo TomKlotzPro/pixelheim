@@ -261,7 +261,7 @@ RIM = '''
 
 
 def barrel(top='lid'):
-    """Shut; or full of rain, and of who swims in it; or of apples."""
+    """Shut; or full of rain; or of apples."""
     w, h = 26, 34
     c, yy, xx = canvas(w, h)
     cx, y0, g = 12, 14, 29
@@ -270,7 +270,7 @@ def barrel(top='lid'):
     c.map(cx - 6, y0 - 2, RIM, {**WOOD, **inside})
     if top == 'open':
         c.rect(cx - 3, y0 + 1, cx, y0 + 1, C('water', 4))
-        c.map(cx - 2, y0 - 6, ['.yyy.', 'yyykyo', 'yyyyoo', '.yyy..', 'yyyyyd', 'dyyyd.'], {'y': C('flame', 3), 'k': INK, 'o': C('flame', 1), 'd': C('flame', 2)})
+        c.map(cx + 1, y0, ['.rr', 'rR.'], {'r': C('rust', 4), 'R': C('rust', 3)})   # a leaf
     if top == 'apples':
         apples(c)
         lay(c, lambda n: (n.rect(6, 15, 18, 16, C(T, 4)), n.rect(16, 15, 18, 16, C(T, 2)), n.rect(6, 15, 8, 15, C(T, 5))), line=(T, 0))
@@ -345,19 +345,17 @@ def chest(opened=False):
 
 
 def crate_open(goods='eggs'):
-    """Eggs in straw: one of them is early. Or oranges: one of them is somebody's ball."""
+    """Eggs in straw, or roots with the morning's earth on them."""
     c, yy, xx = canvas(28, 28)
     crate_front(c, 6, 11)
-    egg = {'w': C(P, 5), 'v': C(P, 4), 'V': C(P, 2)}
     if goods == 'eggs':
-        for x in (5, 15):
-            lay(c, lambda n: n.map(x, 6, ['.ww..', 'wwww.', 'wwwwv', 'wwwvv', 'wwvvV', '.vVV.'], egg))
-        lay(c, lambda n: n.map(9, 3, ['..yyy..', '.yyyyy.', '.ykykk.', '.yyoo..', '.yyyyy.', 'w.ww.ww', 'wwwwwwv', '.wwwwv.'], {'y': C('flame', 3), 'o': C('flame', 1), 'k': INK, **egg}))
+        for x, y, ramp in ((8, 9, P), (13, 8, 'tan'), (18, 9, P), (10.6, 10.4, 'tan'), (15.6, 10.4, P)):
+            lay(c, ball, x, y, 2, 2.4, ramp, (5, 4, 3, 2), line=('umber', 1))
     else:
-        lay(c, ball, 10, 6, 2.6, 2.6, 'hair', (4, 3, 2, 1)); c.map(9, 3, ['ab.', '.c.'], {'a': C('leaf', 5), 'b': C('leaf', 4), 'c': C('leaf', 3)})
-        lay(c, lambda n: n.map(13, 2, TOY_BALL, {'w': C(P, 5), 'v': C(P, 3), 'r': C('red', 2), 'R': C('red', 1)}))
-        for x in (7.6, 13, 18.2):
-            lay(c, ball, x, 10, 2.6, 2.6, 'hair', (4, 3, 2, 1))
+        for x, y, ramp in ((8.4, 8.6, 'copper'), (17.6, 8.4, 'copper'), (13, 7.6, P), (10.8, 10.4, P), (15.6, 10.6, 'copper')):
+            lay(c, ball, x, y, 2.5, 2.3, ramp, (4, 3, 2, 1))
+        for x, y in ((7, 4), (12, 3), (17, 4)):
+            c.map(x, y, ['a.b', 'bac', '.c.'], {'a': C('leaf', 5), 'b': C('leaf', 4), 'c': C('leaf', 3)})
     c.rect(6, 12, 19, 13, C('thatch', 4)); c.rect(6, 14, 19, 14, C('thatch', 2))
     for x, y, t in ((5, 13, 4), (7, 11, 5), (9, 12, 5), (10, 13, 3), (12, 12, 5), (14, 13, 3), (15, 11, 5), (17, 12, 5), (18, 13, 3), (20, 12, 4), (8, 15, 4), (13, 15, 4), (17, 15, 3)):
         c.dot(x, y, C('thatch', t))
@@ -569,7 +567,7 @@ def bench(wide=False):
     plank(c, 4, 14, x1, 17, 4)
     c.rect(4, 15, x1, 15, C(T, 4))
     mid = (4 + x1) // 2
-    c.map(mid - 2, 7, ['.x.x.', 'xxxxx', '.xxx.', '..x..'], {'x': C(T, 0)})
+    c.rect(5, 8, mid - 1, 8, C(T, 2)); c.rect(mid + 2, 9, x1 - 1, 9, C(T, 2)); c.dot(mid + 3, 7, C(T, 1)); c.rect(7, 16, mid + 1, 16, C(T, 3))
     if wide:
         lay(c, lambda n: n.map(24, 11, ['.bbbbb', 'bBBBbn', 'wwwwwn', 'nnnnnn'], {'b': C('blue', 2), 'B': C('blue', 3), 'n': C('blue', 1), 'w': C(P, 5)}))
     ink(c)
@@ -780,12 +778,12 @@ def scarecrow():
 
 
 def apples(c):
-    """One has a lodger."""
-    for x, y, r in ((9, 8, 2.7), (15, 8, 2.7), (6.8, 12, 2.5), (17.2, 12, 2.5), (12, 11.6, 3.1)):
-        lay(c, ball, x, y, r, r - .1, 'red', (4, 3, 2, 1))
-    for x, y in ((9, 5), (15, 5), (12, 8)):
-        c.rect(x, y, x, y + 1, C(T, 0))
-    lay(c, lambda n: n.map(11, 2, ['.ggg.', 'gkgkg', 'ggggG', '.GG..'], {'g': C('leaf', 5), 'G': C('leaf', 4), 'k': INK}))
+    """Red where the sun had them."""
+    for x, y, r, ramp in ((9.4, 9, 2.3, 'madder'), (14.6, 8.8, 2.4, 'madder'), (6.6, 12.4, 2.2, 'khaki'), (17.4, 12.4, 2.2, 'madder'), (12, 12, 2.6, 'madder')):
+        lay(c, ball, x, y, r, r - .1, ramp, (4, 3, 2, 1))
+    for x, y in ((9, 7), (15, 7), (12, 10)):
+        c.dot(x, y, C(T, 0))
+    c.map(15, 6, ['.g', 'gG'], {'g': C('leaf', 5), 'G': C('leaf', 3)})
 
 
 def mailbag(c):
@@ -798,16 +796,6 @@ def mailbag(c):
         n.rect(41, 13, 51, 15, C('water', 4)); n.rect(41, 13, 47, 13, C('water', 5)); n.rect(41, 15, 51, 15, C('water', 2)); n.rect(49, 13, 51, 14, C('water', 3))
         n.map(43, 18, ['wwwwwww', 'wvwwwvw', 'wwvrvww', 'wwwwwww'], envelope)
     lay(c, sacking)
-
-
-TOY_BALL = '''
-..wwr..
-.wwrrR.
-wwrrRww
-wrrrwwv
-rrRwwvv
-.Rwwvv.
-..wvv..'''.split()
 
 
 # ------------------------------------------------------------------ all of them
@@ -829,7 +817,7 @@ def pieces():
         p['fence_%d' % n], p['fence_%d_snow' % n] = fence(n), fence(n, True)
     p.update(gate_shut=gate(True), gate_open=gate(False), gate_shut_snow=gate(True, True), gate_open_snow=gate(False, True), signpost=signpost(), well=well(),
              barrel=barrel(), barrel_open=barrel('open'), barrel_apples=barrel('apples'), crate=crate(),
-             crate_open=crate_open(), crate_open_2=crate_open('oranges'), crates_stack=crates_stack(), sack=sack(), sacks=sacks(), basket=basket(), cart=cart(), handcart=handcart(), wheelbarrow=wheelbarrow(),
+             crate_open=crate_open(), crate_open_2=crate_open('roots'), crates_stack=crates_stack(), sack=sack(), sacks=sacks(), basket=basket(), cart=cart(), handcart=handcart(), wheelbarrow=wheelbarrow(),
              woodpile=woodpile(), woodpile_snow=woodpile(True), chopping_block=chopping_block(), ladder=ladder(), bench=bench(), bench_wide=bench(True), table=table(),
              notice_board=notice_board(), board_projects=board_projects(), board_wanted=board_wanted(), post_box=post_box(), flagpole=done([flagpole(f) for f in range(4)], 9), beehive=beehive(), scarecrow=scarecrow(),
              chest=chest(), chest_open=chest(True))

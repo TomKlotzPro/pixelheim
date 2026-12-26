@@ -15,7 +15,7 @@ class_name PunyProps
 ## The roofed well: two cells wide, blocked as high as its roof hides them.
 const WELL_CELLS: Array[Vector2i] = [Vector2i(0, -2), Vector2i(1, -2), Vector2i(0, -1), Vector2i(1, -1), Vector2i(0, 0), Vector2i(1, 0)]
 ## What the stalls of a map's counters sell, in turn.
-const STALLS := ["stall_greens", "stall_fish", "stall_bread", "stall_cloth"]
+const STALLS := ["stall_fish", "stall_greens", "stall_bread", "stall_cloth"]
 ## A bed's flowers, a kind a cell (GroundDetail.GROWS).
 const FLOWERS := ["flowers_red", "flowers_lilac", "flowers_yellow", "flowers_white"]
 ## Wild herbs in the grass: Shade's tile.

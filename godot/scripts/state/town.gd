@@ -253,7 +253,8 @@ static func market(key: String) -> Variant:
 
 ## Where the town stands about at dusk and all a festival day (PIX-159,
 ## PIX-627): town.json's `gathering`, group by group in the order they fill,
-## each spot on open ground with nothing set out on it and no way out, and
+## each spot on open ground with nothing set out on it nor right behind it (a
+## head over a table reads as somebody standing in it) and no way out, and
 ## a cell clear of everyone `standing` there that day (cell -> anything:
 ## the keepers, the barker, Morvax). Without `standing`, every spot the
 ## ground leaves open: the cells the town's dressing keeps clear (Yards).
@@ -261,7 +262,7 @@ static func gathering_spots(map: MapData, standing := {}) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
 	for group: Array in _gathering():
 		for cell: Vector2i in group:
-			if map.is_walkable(cell) and not map.covered.has(cell) and not map.portals.has(cell) and not Npcs.near(cell, standing):
+			if map.is_walkable(cell) and not map.covered.has(cell) and not map.covered.has(cell + Vector2i.UP) and not map.portals.has(cell) and not Npcs.near(cell, standing):
 				out.append(cell)
 	return out
 
@@ -270,17 +271,31 @@ static func gathering_spots(map: MapData, standing := {}) -> Array[Vector2i]:
 ## group's middle, along the longer way to it, so each group talks among
 ## itself; down, to the street, for a cell that is no spot.
 static func gathering_face(spot: Vector2i) -> String:
+	var to := _to_group(spot)
+	if absf(to.x) >= absf(to.y):
+		return "right" if to.x > 0.0 else "left" if to.x < 0.0 else "down"
+	return "down" if to.y > 0.0 else "up"
+
+
+## How far off the middle of their cell someone on the square's spot `spot`
+## stands, in whole pixels: drawn in toward their group, so nobody stands on a
+## grid (Tom, of the square: a chessboard of people), but for whoever has the
+## table before them.
+const DRAWN_IN := 4.0
+
+
+static func gathering_lean(spot: Vector2i, map: MapData) -> Vector2:
+	var to := _to_group(spot)
+	return Vector2.ZERO if map.covered.has(spot + Vector2i(signi(roundi(to.x)), 0)) else (to * DRAWN_IN).round()
+
+
+## From the square's spot `spot` to its group's middle, in cells; nothing for
+## a cell that is no spot.
+static func _to_group(spot: Vector2i) -> Vector2:
 	for group: Array in _gathering():
-		if spot not in group:
-			continue
-		var middle := Vector2.ZERO
-		for cell: Vector2i in group:
-			middle += Vector2(cell) / group.size()
-		var to := middle - Vector2(spot)
-		if absf(to.x) >= absf(to.y):
-			return "right" if to.x > 0.0 else "left"
-		return "down" if to.y > 0.0 else "up"
-	return "down"
+		if spot in group:
+			return group.reduce(func(sum: Vector2, cell: Vector2i) -> Vector2: return sum + Vector2(cell) / group.size(), Vector2.ZERO) - Vector2(spot)
+	return Vector2.ZERO
 
 
 ## town.json's `gathering` groups, as cells.
