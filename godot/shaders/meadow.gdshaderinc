@@ -261,6 +261,12 @@ const int STONES = 128;
 // The gravel and Farmland's soil among them (Streets.LOOKS).
 const int GRAVEL_LOOK = 1;
 const int SOIL_LOOK = 8;
+// A floor laid as one picture over them all (Streets.floor_of: the town's
+// square, tools/hand/square.py), its corner `floor_origin` pixels from the
+// map's: clear where the ground shows between its stones and past the last.
+uniform bool floor_life = false;
+uniform sampler2D floor_map : filter_nearest, repeat_disable;
+uniform vec2 floor_origin = vec2(0.0);
 
 ivec3 paved_at(ivec2 cell) {
 	if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, textureSize(paved_map, 0)))) {
@@ -272,6 +278,16 @@ ivec3 paved_at(ivec2 cell) {
 // Whether paving lies over the art pixel `px`, in `ink`.
 bool paved_ink(vec2 px, vec3 broad, vec4 fine, out vec3 ink) {
 	ink = vec3(0.0);
+	if (floor_life) {
+		ivec2 at = ivec2(px - map_origin - floor_origin);
+		if (all(greaterThanEqual(at, ivec2(0))) && all(lessThan(at, textureSize(floor_map, 0)))) {
+			vec4 set = texelFetch(floor_map, at, 0);
+			if (set.a > 0.5) {
+				ink = set.rgb;
+				return true;
+			}
+		}
+	}
 	if (!paved_life) {
 		return false;
 	}
