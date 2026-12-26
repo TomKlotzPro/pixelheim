@@ -156,13 +156,25 @@ func _draw() -> void:
 		sunk = SINK if state == DIPPED else roundf(sin(now * 2.6) * 0.6)
 		if state == DIPPED:
 			_rings(clampf((now - dip_at) / RINGS_S, 0.0, 1.0))
-	var tip := Vector2(0, sunk - 4.0)
-	draw_line(_rod(3.0 if state == DIPPED and not still else 0.0), tip, CORD, 1.0)
-	# Under the water line nothing shows: the float's white is what sinks.
+	draw_line(_rod(3.0 if state == DIPPED and not still else 0.0), Vector2(0, sunk - 6.0), CORD, 1.0)
+	_float(sunk)
+
+
+## The float, a pixel a square: a quill, a red cap, a white belly lit from the
+## left; gold all over on the dip. Under the water line nothing shows: the
+## belly is what sinks.
+func _float(sunk: float) -> void:
+	var bitten := state == DIPPED
+	var cap := GOLD if bitten else RED
+	var belly := GOLD.lightened(0.5) if bitten else WHITE
 	var white := 3.0 - sunk
-	draw_rect(Rect2(-3, sunk - 5.0, 6, 3.0 + white), RIM)
-	draw_rect(Rect2(-2, sunk - 4.0, 4, 2), GOLD if state == DIPPED else RED)
-	draw_rect(Rect2(-2, sunk - 2.0, 4, white), GOLD.lightened(0.5) if state == DIPPED else WHITE)
+	draw_rect(Rect2(-1, sunk - 6.0, 2, 1), RIM)
+	draw_rect(Rect2(-2, sunk - 5.0, 4, 3.0 + white), RIM)
+	draw_rect(Rect2(-3, sunk - 4.0, 6, 1.0 + white), RIM)
+	draw_rect(Rect2(-1, sunk - 5.0, 2, 1), cap.lightened(0.35))
+	draw_rect(Rect2(-2, sunk - 4.0, 4, 1), cap)
+	draw_rect(Rect2(-2, sunk - 3.0, 4, white), belly)
+	draw_rect(Rect2(1, sunk - 3.0, 1, white), belly.darkened(0.25))
 
 
 ## The rod in the hero's hand, a pixel at a time, its end `bent` down so far
