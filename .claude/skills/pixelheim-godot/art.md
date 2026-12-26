@@ -160,6 +160,8 @@ The menus' own pictures (`book_art.py` and its like) are in `ui.md`.
 - Trails worn in the grass are laid by hand in `Meadow.TRAILS`; how tall the grass stands beside a tile is in `Meadow.PUSH`.
 - Which rock is burnt is `AshLand.burnt`'s to work out, never painted in the map.
 - A map that lies under snow is in `PunyTerrain.SNOWFIELDS`.
+- The snow's drifts are the alpha of `land_shapes` (`snowdrifts` in `ground.py`), never under 1/8: Godot's import repaints the colours under a fainter alpha. Who crossed it is `crossed`, straw and twigs are `wintered` in `nature.py`.
+- A road in the snow is trodden (`snow_road_at`), its stones come up where the wind has blown (`snowed`), and a low sun is rose, not gold (`Lights.frosted`).
 - Inland water is three cells thick at least, and more than two cells from the sea (`test_inland_water`).
 - What a feature draws a cell as, without changing the map, goes in `MapView.drawn_as` while planning.
 

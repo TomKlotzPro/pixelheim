@@ -52,3 +52,21 @@ func test_the_shader_reads_the_sheets_as_they_are_drawn() -> void:
 	assert_string_contains(shader, "const int LAND_PAVED = %d;" % (rows - 1 - Streets.LOOKS.size()))
 	assert_string_contains(shader, "const int LAND_MOSS = %d;" % (rows - 1))
 	assert_string_contains(shader, "const int SOIL_LOOK = %d;" % (Streets.LOOKS.find("soil") + 1))
+
+
+## The snow's crests lie in the shapes' alpha: never so low that Godot's
+## import bleeds the colours under them (its alpha border, below 20 of 255),
+## and with a lit side and a shaded one.
+func test_the_snow_lies_in_drifts() -> void:
+	var sheet := (load(Meadow.SHEETS["land_shapes"]) as Texture2D).get_image()
+	if sheet.is_compressed():
+		sheet.decompress()
+	var low := 1.0
+	var high := 0.0
+	for y in sheet.get_height():
+		for x in sheet.get_width():
+			var crest := sheet.get_pixel(x, y).a
+			low = minf(low, crest)
+			high = maxf(high, crest)
+	assert_gt(low, 20.0 / 255.0)
+	assert_gt(high - low, 0.7, "crests and hollows")

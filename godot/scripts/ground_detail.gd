@@ -61,13 +61,12 @@ const DRAWINGS := {
 	],
 	# A stone half under the snow.
 	"snow_stone": [
-		"...www....",
-		"..wwwwsw..",
-		".wwwsSSSz.",
-		".wsSSzSzz.",
-		"vuSzSzzzzu",
-		"wvvuzzuuvw",
-		".wwvvvvww.",
+		"..wwww..",
+		".wwsSSz.",
+		".wSSzSzz",
+		"vuSzSzzu",
+		"wvvuzuvw",
+		".wwvvww.",
 	],
 	# The Ash's (PIX-308): grass burnt to black stubble, its tips gone to
 	# ash; charcoal; pale stones of ash; and cinders, a dark crust round a

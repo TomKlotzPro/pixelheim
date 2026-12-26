@@ -66,6 +66,19 @@ func test_each_place_has_its_own_dark() -> void:
 	assert_lt(Lights.darkness(Lights.ASH_DAWN), Lights.RIM_DUSK, "light enough that nothing rims or burns as at night")
 
 
+## A low sun comes rose through the snow country's cold air, never gold (on
+## blue snow it was khaki); noon and night there are everywhere's.
+func test_a_low_sun_is_rose_in_the_snow_country() -> void:
+	var gold := Lights.outdoor(_at(0.02))
+	assert_gt(gold.r, gold.b, "a low sun, gold everywhere else")
+	var rose := Lights.frosted(gold, 1.0)
+	assert_lt(rose.r - rose.b, (gold.r - gold.b) * 0.6, "half its gold gone in the snow")
+	assert_lt(rose.g, gold.g, "for rose")
+	assert_eq(Lights.frosted(gold, 0.0), gold, "and only there")
+	var noon := Color(1.0, 1.0, 1.0)
+	assert_eq(Lights.frosted(noon, 1.0), noon, "noon as it was")
+
+
 ## The moon shone through the Night of Ash's smoke from the first frame of
 ## its dawn's pan: the night was told by its colour, which the dawn greys.
 func test_no_moon_through_the_night_of_ashs_smoke_or_its_dawn() -> void:
