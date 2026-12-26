@@ -257,7 +257,7 @@ func test_a_slain_slime_bursts_into_two_small_ones() -> void:
 		assert_gt(half.drawing.bar_at, EnemyDrawing.BAR_Y, "its tag sits just over it, not at its kind's height")
 		assert_gt(half.drawing.mark_foot(), EnemyDrawing.BAR_Y, "and its \"!\" right over it")
 		assert_eq(half.mode, "alert", "they come after the \"!\"")
-		assert_lt(half.sprite.sprite_frames.get_frame_texture("idle", 0).get_size().x, slime.sprite.sprite_frames.get_frame_texture("idle", 0).get_size().x, "drawn smaller")
+		assert_lt(Ink.used(half.sprite.sprite_frames.get_frame_texture("idle_down", 0)).size.x, Ink.used(slime.sprite.sprite_frames.get_frame_texture("idle_down", 0)).size.x, "drawn smaller")
 	assert_eq(_world.foes.tricks_shown, {"split": 1})
 	assert_has(GameState.progression.tricks, "slime", "the Bestiary knows it now")
 	await wait_seconds(TrickBrainScript.BURST_SECONDS + 0.2)
@@ -359,8 +359,7 @@ func test_a_crouching_wolfs_eyes_shine() -> void:
 	assert_false(eyes.visible, "gone as it darts")
 
 
-## The frost wolf wears the dire wolf's sheet in a cold tint (PIX-617): its
-## eyes are the same pixels, and shine as gold over the tint.
+## The frost wolf's eyes are the dire wolf's gold, on a sheet of its own.
 func test_a_frost_wolfs_eyes_shine_too() -> void:
 	var wolf := _foe("frost_wolf")
 	_run(wolf, 0.5)
@@ -368,7 +367,7 @@ func test_a_frost_wolfs_eyes_shine_too() -> void:
 	var eyes: Sprite2D = wolf.trick._eyes
 	assert_true(eyes.visible)
 	assert_gt(eyes.texture.get_image().get_used_rect().size.x, 0, "its eyes found on its sheet")
-	assert_eq(eyes.modulate, TrickBrainScript.EYE_SHINE, "their own gold, not the tint")
+	assert_eq(eyes.modulate, TrickBrainScript.EYE_SHINE, "their own gold")
 
 
 func test_a_wolf_slain_mid_crouch_falls_with_no_eyes() -> void:
@@ -513,14 +512,15 @@ func test_a_golem_rises_only_as_the_last_of_its_pack() -> void:
 	assert_eq(_world.foes.tricks_shown, {"pile": 1})
 
 
-func test_the_bones_are_made_of_its_own_pixels() -> void:
-	var skeleton := _foe("skeleton")
-	var frame: Image = skeleton.sprite.sprite_frames.get_frame_texture("idle_down", 0).get_image()
-	var pile: Image = TrickBrainScript.pile_image(frame)
-	var used: Rect2i = frame.get_used_rect()
-	assert_lt(pile.get_height(), used.size.y, "lower than it stood")
-	assert_gt(pile.get_width(), used.size.x, "and spread wider")
-	assert_gt(pile.get_used_rect().size.x, used.size.x, "the heap beside the skull")
+func test_its_bones_are_the_heap_its_own_fall_ends_in() -> void:
+	for kind: String in ["skeleton", "golem"]:
+		var foe := _foe(kind)
+		foe.take_hit(9999, HERO_AT)
+		var pile: AnimatedSprite2D = foe.trick._pile
+		assert_false(pile.sprite_frames.get_animation_loop(pile.animation), "%s: it falls once and lies there" % kind)
+		var heap := pile.sprite_frames.get_frame_texture(pile.animation, pile.sprite_frames.get_frame_count(pile.animation) - 1)
+		assert_lt(Ink.used(heap).size.y * 2, Ink.used(foe.sprite.sprite_frames.get_frame_texture("idle_down", 0)).size.y + 12, "%s: a low heap" % kind)
+		foe.free()
 	assert_eq(Tricks.risen(52, Bestiary.trick("skeleton")), 26)
 
 
@@ -598,7 +598,7 @@ func test_a_crabs_claws_come_up_and_go_down_and_its_back_is_open() -> void:
 	assert_true(crab.trick.posed(), "shown on its sprite")
 	assert_eq(crab.mode, "cast", "it stands to guard")
 	await wait_seconds(float(trick["tell"]) / 2.0)
-	assert_gt(crab.sprite.scale.y, crab.rest_scale.y * 1.1, "thrown up in the tell's first half")
+	assert_true(crab.sprite.animation.begins_with("windup_"), "thrown up, as its sheet draws them")
 	assert_eq(crab.get_children().filter(func(child: Node) -> bool: return child is Sprite2D and (child as Sprite2D).texture == TrickBrainScript.star_texture()).size(), 1, "a glint off them as they rise")
 	_run(crab, float(trick["tell"]) + TICK)
 	assert_eq(crab.trick.state, "up")
@@ -1135,9 +1135,8 @@ func _assert_on_its_head(foe: Node, what: String) -> void:
 
 ## PIX-648: the loud one waiting its turn two rows under the hero and a step
 ## aside, as the ring has it, its arm a cell and a half over it stood at
-## the hero's side and read as theirs. It sits on the loud one's head,
-## under the hero's feet, goes with it, and keeps over its bar once that
-## shows.
+## the hero's side and read as theirs. It sits on the loud one's head, off
+## the hero, goes with it, and keeps over its bar once that shows.
 func test_the_rallys_arm_sits_on_the_loud_ones_head() -> void:
 	var pressing := _foe("orc")
 	(_world.foes as StubFoes).spots[pressing] = HERO_AT + Vector2(float(Packs.rules()["ring"]["near"]), 0)
@@ -1147,7 +1146,7 @@ func test_the_rallys_arm_sits_on_the_loud_ones_head() -> void:
 	assert_eq(loud.trick.state, "roar")
 	_assert_on_its_head(loud, "the arm")
 	var arm := _mark_ink(loud)
-	assert_gt(loud.global_position.y + arm.position.y, HERO_AT.y, "%s under the hero's feet, off their side" % arm)
+	assert_false(Foes.hero_under(Rect2(loud.global_position + arm.position, arm.size), HERO_AT), "%s off the hero" % arm)
 	assert_eq(loud.trick._flex.self_modulate.a, 1.0, "shown")
 	loud.position += Vector2(-6, 4)
 	_run(loud, TICK)
@@ -1198,6 +1197,8 @@ func test_a_tell_under_the_hero_reads_beside_its_foes_head() -> void:
 	_run(loud, TICK)
 	_assert_beside_its_head(loud, "the hero over its head and its left: the arm", 1.0)
 	_world.player.position = HERO_AT
+	# The one biting the hero stands level with a tall one's head.
+	pressing.position += Vector2(32, 0)
 	var mate := _foe("orc", false, loud.position + Vector2(-20, 0))
 	_run(loud, TICK)
 	_assert_beside_its_head(loud, "a pack mate on its left: the arm", 1.0)

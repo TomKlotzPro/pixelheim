@@ -1,0 +1,289 @@
+"""What the courier fights with, what they hold before them, and the lantern: a sheet a kind, on the rig's cells.
+
+A weapon's sheet has it in hand in its own blows and on the back the rest of the time. The fist's four pixels are left
+clear in it, so that the hand below shows, gloved or not. `behind` tells the columns where it passes behind everything.
+"""
+import math
+import os
+import rig
+from kit import *
+
+HERE = os.path.join(WORLD, 'hero')
+BLOWS = {'sword': 'sword', 'axe': 'sword', 'hammer': 'sword', 'dagger': 'sword', 'bow': 'bow', 'staff': 'staff', 'wand': 'staff'}
+
+
+def way(angle):
+    a = math.radians(angle)
+    return math.cos(a), -math.sin(a)
+
+
+def at(h, d, along, aside=0):
+    """The point `along` a held thing from the fist `h`, and `aside` to the left of the way it points."""
+    return round(h[0] + d[0] * along + d[1] * aside), round(h[1] + d[1] * along - d[0] * aside)
+
+
+def rod(c, a, b, w, ramp, tone, light=1):
+    """A straight thing: its upper edge catches the light."""
+    m = rig.limb([a, b], w)
+    top = m & ~move(m, 0, 1) if abs(a[0] - b[0]) >= abs(a[1] - b[1]) else m & ~move(m, 1, 0)
+    c.fill(m, ramp, tone + light * top)
+
+
+def blade(c, h, d, start, long, sheathed):
+    """The steel, or, on their back, its scabbard with a metal throat and tip."""
+    if sheathed:
+        rod(c, at(h, d, start), at(h, d, long - 1), 2, 'timber', 1, 2)
+        rod(c, at(h, d, start), at(h, d, start), 2, 'stone', 3)
+        rod(c, at(h, d, long - 1), at(h, d, long - 1), 2, 'stone', 3)
+    else:
+        rod(c, at(h, d, start), at(h, d, long), 2, 'stone', 3, 2)
+        c.dot(*at((h[0] + .5, h[1] + .5), d, long + 1.6), C('stone', 5))
+
+
+def sword(c, h, d, lead, long, sheathed):
+    blade(c, h, d, 3, long - sheathed, sheathed)
+    a, b = at(h, d, 2, -3), at(h, d, 2, 3)
+    c.line(*a, *b, C('gilt', 3))
+    c.dot(*b, C('gilt', 2))
+    rod(c, at(h, d, -1), at(h, d, 1), 2, 'timber', 2)
+    rod(c, at(h, d, -2), at(h, d, -2), 2, 'gilt', 2)
+
+
+def dagger(c, h, d, lead, long, sheathed):
+    blade(c, h, d, 2, long, sheathed)
+    c.line(*at(h, d, 2, -1), *at(h, d, 2, 2), C('gilt', 2))
+    rod(c, at(h, d, -1), at(h, d, 1), 2, 'timber', 2)
+
+
+def axe(c, h, d, lead, long, _):
+    rod(c, at(h, d, -4), at(h, d, long), 2, 'timber', 3)
+    heel, belly, toe = at(h, d, long - 7, 5 * lead), at(h, d, long - 4, 6 * lead), at(h, d, long, 5 * lead)
+    c.fill(poly(rig.CELL, rig.CELL, [at(h, d, long - 5, lead), heel, belly, toe, at(h, d, long - 2, lead)]), 'stone', 3)
+    c.line(*heel, *belly, C('stone', 5))
+    c.line(*belly, *toe, C('stone', 5))
+
+
+def hammer(c, h, d, lead, long, _):
+    rod(c, at(h, d, -4), at(h, d, long - 4), 2, 'timber', 3)
+    m = poly(rig.CELL, rig.CELL, [at(h, d, long - 5, -5), at(h, d, long - 5, 5), at(h, d, long, 5), at(h, d, long, -5)])
+    c.fill(m, 'stone', 3)
+    c.shade(m & ~move(m, 0, 1), 1)
+    c.shade(m & ~move(m, -1, 0), -1)
+    c.line(*at(h, d, long - 5, -1), *at(h, d, long, -1), C('gilt', 2))
+
+
+GEM = {'b': (C('blue', 3), C('blue', 4)), 'B': (C('blue', 4), C('flame', 4)), 'n': (C('blue', 2), C('blue', 3)), 't': C('timber', 2), 'T': C('timber', 4)}
+STAR = {'y': (C('flame', 3), C('flame', 4)), 'Y': (C('flame', 4), C('flame', 4)), 'o': (C('flame', 2), C('flame', 3))}
+
+
+def staff(c, h, d, lead, long, _):
+    rod(c, at(h, d, -10), at(h, d, long), 2, 'timber', 3)
+    x, y = at(h, d, long + 3)
+    c.map(x - 2, y - 2, ['..bb..', 'T.Bbn.', 'TbBbnt', '.Tnnt.', '..Tt..'], GEM)
+
+
+def wand(c, h, d, lead, long, _):
+    rod(c, at(h, d, -1), at(h, d, long), 2, 'timber', 3)
+    x, y = at(h, d, long + 3)
+    c.map(x - 1, y - 2, ['.y..', 'yYYo', '.Yyo', '.o..'], STAR)
+
+
+KINDS = {'sword': (sword, 14), 'axe': (axe, 13), 'hammer': (hammer, 13), 'dagger': (dagger, 7), 'staff': (staff, 11), 'wand': (wand, 6)}
+
+
+def inside(c):
+    return not (c.a[0].any() or c.a[-1].any() or c.a[:, 0].any() or c.a[:, -1].any())
+
+
+def held(kind, h, angle, lead, sheathed=False):
+    """A weapon from the fist `h`, outlined. One that comes at us is seen shorter: none leaves the cell."""
+    draw, long = KINDS[kind]
+    while True:
+        c = Cel(rig.CELL, rig.CELL)
+        draw(c, h, way(angle), lead, long, sheathed)
+        c.outline()
+        if inside(c):
+            return c
+        long -= 1
+        assert long > 2, '%s does not fit in its cell at %s, %d' % (kind, h, angle)
+
+
+def bow(c, p):
+    """Its belly away from the archer, the string drawn to the main hand; level when they shoot towards us or away."""
+    (ox, oy), (mx, my) = p['off_hand'], p['hand']
+    drawn = p['frame'] in (1, 2)
+    if p['facing'] == 'side':
+        arc = [(ox - 3, oy - 9), (ox, oy - 7), (ox + 1, oy - 3), (ox + 1, oy + 3), (ox, oy + 7), (ox - 3, oy + 9)]
+        string = [(ox - 3, oy - 9), (mx + 2, my + 1) if drawn else (ox - 3, oy), (ox - 3, oy + 10)]
+        arrow = ((mx + 2, my), (ox + 8, my))
+    elif p['facing'] == 'front':
+        y = oy + 1
+        arc = [(14, y - 4), (16, y - 2), (21, y), (25, y), (30, y - 2), (32, y - 4)]
+        string = [(14, y - 4), (23, my + 1 if drawn else y - 4), (33, y - 4)]
+        arrow = ((23, my + 2), (23, y + 6))
+    else:  # beyond their head, a limb on each side of it
+        y = p['chin'][1] - 13
+        arc = [(11, y + 7), (13, y + 3), (18, y), (28, y), (33, y + 3), (35, y + 7)]
+        string = [(11, y + 7), (23, y + (12 if drawn else 7)), (36, y + 7)]
+        arrow = ((23, y + 6), (23, y - 7))
+    for a, b in zip(string, string[1:]):
+        c.line(*a, *b, C('plaster', 4))
+    m = rig.limb(arc, 2)
+    c.fill(m, 'timber', 3 + (m & ~move(m, 1, 0) & ~move(m, 0, 1)).astype(int))
+    if p['frame'] < 3:
+        c.line(*arrow[0], *arrow[1], C('timber', 5))
+        (x0, y0), (x, y) = arrow
+        dx, dy = (1, 0) if x > x0 else (0, 1 if y > y0 else -1)
+        for q in ((x, y), (x - dx + dy, y - dy + dx), (x - dx - dy, y - dy - dx)):
+            c.dot(*q, C('stone', 5))
+
+
+def on_back(kind, p):
+    """Where a weapon rides when it isn't in hand: (fist, angle), as if somebody held it there."""
+    f, y = p['facing'], p['top'] - 26
+    x = p['lean']
+    low = {'dagger': ((32, 31), 195), 'wand': ((32, 30), 195)}
+    if kind in low:
+        (hx, hy), a = low[kind]
+        if f == 'side':
+            return (16 + x, hy + y), 10
+        return ((hx + x, hy + y), a) if f == 'front' else ((14 + x, hy + y), 180 - a)
+    up = kind in ('axe', 'hammer', 'staff')  # carried head up; a sword hilt up
+    if f == 'side':
+        return ((18 + x, 28 + y), 108) if up else ((14 + x, 22 + y), 287)
+    if f == 'front':
+        return ((21 + x, 27 + y), 128) if up else ((13 + x, 21 + y), 303)
+    return ((25 + x, 27 + y), 52) if up else ((33 + x, 21 + y), 237)
+
+
+def slung(p):
+    """A bow across the back."""
+    y, x = p['top'] - 26, p['lean']
+    pts = {'front': [(14, 17), (13, 23), (17, 30), (24, 35), (31, 35)], 'side': [(15, 18), (12, 23), (12, 29), (15, 34)],
+           'back': [(33, 17), (34, 23), (30, 30), (23, 35), (16, 35)]}[p['facing']]
+    return [(a + x, b + y) for a, b in pts]
+
+
+def weapon(kind, facing, column):
+    p = rig.pose(facing, column)
+    act, frame = p['action'], p['frame']
+    lead = 1 if facing == 'front' else -1
+    if act == 'death' and frame > 0:  # it has slipped from their hand, and lies before them
+        (x, y), angle = {1: ((33, 38), 195), 2: ((33, 41), 182), 3: ((33, 42), 180)}[frame]
+        if kind != 'bow':
+            return held(kind, (x, y - 3 * (kind == 'hammer')), angle, -1)
+        pts = [(14, y - 2), (18, y), (28, y), (32, y - 2)]
+    elif act == BLOWS[kind]:
+        if kind == 'bow':
+            c = Cel(rig.CELL, rig.CELL)
+            bow(c, p)
+            c.outline()
+        else:
+            c = held(kind, p['hand'], p['angle'], lead)
+        for x, y in (p['hand'], p['off_hand']) if kind == 'bow' else (p['hand'],):
+            c.c[y:y + 2, x:x + 2] = c.glow[y:y + 2, x:x + 2] = -1
+        return c
+    elif kind != 'bow':
+        return held(kind, *on_back(kind, p), lead, True)
+    else:
+        pts = slung(p)
+    c = Cel(rig.CELL, rig.CELL)
+    c.line(*pts[0], *pts[-1], C('plaster', 4))
+    m = rig.limb(pts, 2)
+    c.fill(m, 'timber', 3 + (m & ~move(m, 1, 0)).astype(int))
+    c.outline()
+    return c
+
+
+def behind(kind, facing):
+    """The columns where the weapon is drawn before all the rest."""
+    out = []
+    for i in range(rig.COLUMNS):
+        act, frame = rig.action(i)
+        if act == 'death' and frame > 0:
+            continue
+        if act == BLOWS[kind]:
+            if facing == 'back' or (act == 'sword' and frame == 0 and facing == 'side'):
+                out.append(i)
+        elif facing != 'back':
+            out.append(i)
+    return out
+
+
+# --- shields: the front, the edge seen from the side, the inside -------------------------------------------------------
+S = {'l': C('stone', 5), 's': C('stone', 4), 'm': C('stone', 3), 'd': C('stone', 2), 'D': C('stone', 1),
+     'g': C('gilt', 3), 'G': C('gilt', 4), 'n': C('gilt', 2), '1': C('timber', 1), '2': C('timber', 2), '3': C('timber', 3),
+     'b': (C('blue', 3), C('blue', 4)), 'B': (C('blue', 4), C('plaster', 5)), 'q': (C('blue', 2), C('blue', 3))}
+SHIELDS = {
+    'buckler': {
+        'front': ['..lsss..', '.lsmmmd.', 'lsmmmmmd', 'ssmgnmmd', 'ssmnnmmd', 'smmmmmdd', '.smmmdd.', '..dddD..'],
+        'side': ['.ls.', 'lsmd', 'lsmd', 'sgnd', 'smnd', 'smmd', 'smdd', '.dd.'],
+        'back': ['..1222..', '.123321.', '12333321', '1gggggg1', '12333321', '12333321', '.123321.', '..1111..']},
+    'kite': {
+        'front': ['lssssssd', 'lsmggmmd', 'ssmggmmd', 'sggggggd', 'sggnnnnd', 'ssmgnmmd', 'ssmgnmdd', '.smgnmd.', '.ssmmdd.', '..smmd..', '...dd...'],
+        'side': ['lssd', 'lsmd', 'lgmd', 'gggd', 'gnnd', 'sgmd', 'sgmd', 'sgmd', '.smd', '.sdd', '..d.'],
+        'back': ['12222221', '12333321', '12333321', '1gggggg1', '12333321', '12333321', '12333321', '.123321.', '.123321.', '..1221..', '...11...']},
+    'tower': {
+        'front': ['.lssssss.', 'lssmmmmmd', 'lsmmmmmmd', 'ssmgggmmd', 'ssmgGnmmd', 'ssmgnnmmd', 'ssmmmmmmd', 'smmmmmmmd', 'smmmmmmdd', 'ssssssddd', 'smmmmmddd', 'smmmmdddD', '.ddddddD.'],
+        'side': ['.lss.', 'lsmmd', 'lsmmd', 'lggmd', 'sGgmd', 'sgnmd', 'ssmmd', 'smmmd', 'smmmd', 'sssdd', 'smmdd', 'smddD', '.ddD.'],
+        'back': ['.1222221.', '122333321', '123333321', '123333321', '1ggggggg1', '123333321', '123333321', '123333321', '1ggggggg1', '123333321', '123333321', '122333321', '.1111111.']},
+    'orb': {
+        'front': ['..bb..', '.BBbq.', 'BBbbbq', 'bbbbqq', '.bbqq.', '..qq..'], 'side': ['..bb..', '.BBbq.', 'BBbbbq', 'bbbbqq', '.bbqq.', '..qq..'],
+        'back': ['..bb..', '.BBbq.', 'BBbbbq', 'bbbbqq', '.bbqq.', '..qq..']},
+}
+
+
+def shield(shape, facing, column):
+    """On the off hand; put away while both hands are busy; it lies by them when they fall."""
+    p = rig.pose(facing, column)
+    c = Cel(rig.CELL, rig.CELL)
+    if p['action'] in ('bow', 'staff'):
+        return c
+    fallen = p['action'] == 'death' and p['frame'] > 0
+    rows = SHIELDS[shape]['front' if fallen else facing]
+    w, h = max(map(len, rows)), len(rows)
+    if fallen:
+        x, y = 8, 43 - h + h // 2
+    else:
+        x, y = p['off_hand']
+        x += {'front': 2, 'side': 3, 'back': -1}[facing]
+        if shape == 'orb':
+            x, y = x + {'front': 4, 'side': 5, 'back': -4}[facing], y - 9 + int(round(math.sin(column * math.pi / 2)))
+    c.map(x - w // 2, y + 1 - h // 2, rows, S)
+    c.outline()
+    return c
+
+
+LANTERN = [  # the ring at the top hangs from the belt; the flame leans, stands, leans
+    ['...kk...', '..kttk..', '.kttTTk.', '.kYyokk.', '.kFYyok.', '.kYyyok.', '.kssjjk.', '..kkkk..'],
+    ['...kk...', '..kttk..', '.kttTTk.', '.kyYokk.', '.kyFYok.', '.kYYyok.', '.kssjjk.', '..kkkk..'],
+    ['...kk...', '..kttk..', '.kttTTk.', '.koyYkk.', '.kyYFok.', '.kyYYok.', '.kssjjk.', '..kkkk..'],
+]
+TIN = {'k': INK, 't': C('stone', 5), 'T': C('stone', 3), 's': C('stone', 4), 'j': C('stone', 2),
+       'o': (C('flame', 1), C('flame', 2)), 'y': (C('flame', 2), C('flame', 3)), 'Y': (C('flame', 3), C('flame', 4)), 'F': (C('flame', 4), C('flame', 4))}
+
+
+def lantern():
+    out = []
+    for rows in LANTERN:
+        c = Cel(10, 10)
+        c.map(1, 1, rows, TIN)
+        out.append(c)
+    return [out]
+
+
+def layer(draw):
+    """A sheet's rows: `draw(facing, column)`, none of them cut by its cell."""
+    rows = [[draw(f, i) for i in range(rig.COLUMNS)] for f in rig.FACINGS]
+    for f, row in zip(rig.FACINGS, rows):
+        for i, c in enumerate(row):
+            assert inside(c), '%s, column %d: it touches the edge of its cell' % (f, i)
+    return rows
+
+
+def draw_all(folder=HERE):
+    for kind in BLOWS:
+        grid(os.path.join(folder, 'weapon_' + kind), layer(lambda f, i: weapon(kind, f, i)))
+    for shape in SHIELDS:
+        grid(os.path.join(folder, 'shield_' + shape), layer(lambda f, i: shield(shape, f, i)))
+    grid(os.path.join(folder, 'lantern'), lantern())

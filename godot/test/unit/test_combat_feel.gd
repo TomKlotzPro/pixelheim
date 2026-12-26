@@ -4,6 +4,22 @@ extends GutTest
 ## them, and the dodge has a key of its own.
 
 
+## How near the hero's feet each kind stopped beside them, and how deep its
+## head let it stand below them, before our own hand drew it (2026-12-26).
+const STOOD := {
+	"slime": [13, 17], "goblin": [14, 13], "skeleton": [14, 12], "wolf": [14, 16],
+	"orc": [14, 15], "ghost": [14, 13], "golem": [14, 13], "troll": [14, 12],
+	"wyvern": [19, 21], "dragon": [19, 21], "boneknight": [14, 12], "shade": [15, 13],
+	"mimic": [17, 16], "imp": [14, 13], "crab": [15, 13], "pirate": [14, 11],
+	"pirate_gunner": [14, 13], "pirate_captain": [14, 13], "king_slime": [13, 13], "goblin_digger": [13, 13],
+	"goblin_spear": [14, 13], "iron_demon": [14, 13], "turncoat": [14, 12], "turncoat_bowman": [13, 13],
+	"cutthroat": [14, 12], "hollow_guard": [14, 12], "frost_wolf": [14, 16], "yeti": [14, 13],
+	"wendigo": [15, 13], "frost_mammoth": [14, 13], "frost_drake": [19, 21],
+}
+## How high over their feet the hero's eyes are.
+const HERO_EYES := 17.0
+
+
 func test_the_dodge_protects_for_the_whole_roll_and_waits_after() -> void:
 	var dodge: Dictionary = Bestiary._data()["dodge"]
 	assert_gte(float(dodge["iframes"]), float(dodge["seconds"]), "untouchable for the whole roll")
@@ -140,13 +156,20 @@ func test_a_foe_stops_at_the_heros_edge() -> void:
 	assert_eq(foe.velocity, Vector2(-20, 0), "walked up to, it goes on as it was")
 
 
-## PIX-451: every foe, drawn as it is (the art installed), stops beside the
-## hero rather than on them - a big dragon's wingtip over them at most - in
-## a blade's reach, telling its bite from there; and an elite or a named
-## monster with a cleave starts it there and strikes a hero who stands.
+## A foe as the world spawns it, standing still.
+func _spawned(fighter: Dictionary) -> Enemy:
+	var foe := Enemy.new()
+	foe.fighter = fighter
+	add_child_autofree(foe)
+	foe.set_physics_process(false)
+	return foe
+
+
+## PIX-451: every foe, drawn as it is, stops beside the hero rather than on
+## them - a big one's wingtip over them at most - in a blade's reach, telling
+## its bite from there; and an elite or a named monster with a cleave starts
+## it there and strikes a hero who stands.
 func test_every_foe_stops_beside_the_hero_in_reach_of_both() -> void:
-	var EnemyScript := preload("res://scripts/enemy.gd")
-	var near := float(Packs.rules()["ring"]["near"])
 	var fighters: Array[Dictionary] = [Bells.fafnyr()]
 	for id: String in Bestiary._data()["monsters"]:
 		fighters.append(Bestiary.spawn(id))
@@ -155,46 +178,35 @@ func test_every_foe_stops_beside_the_hero_in_reach_of_both() -> void:
 		fighters.append(Hunts.fighter(entry["id"]))
 	for fighter in fighters:
 		var who := "%s %s" % [fighter["id"], fighter.get("named", "")]
-		var sprite := AnimatedSprite2D.new()
-		sprite.sprite_frames = PunyArt.frames(PunyArt.monster(fighter["id"]))
-		var size := EnemyScript.drawn_size(fighter)
-		var shadow: Sprite2D = EnemyScript.ground_shadow(sprite, size, 0.0)
-		var foot := shadow.texture.get_width() * size / 2.0
-		shadow.free()
-		sprite.free()
-		var body := EnemyScript.body_of(fighter).x / 2.0
-		var edge := EnemyScript.edge_of(foot, body)
-		var beyond := maxf(0.0, edge - near)
+		var foe := _spawned(fighter)
+		var foot := foe.drawing.shadow.texture.get_width() * foe.drawing.shadow.scale.x / 2.0
+		var body := Enemy.body_of(fighter).x / 2.0
+		var edge := foe.edge
 		var at := Vector2(100, 100)
 		var hero := at + Vector2.LEFT * edge
-		assert_lte(EnemyScript.HERO_HALF + foot - edge, foot / 2.0, "%s: beside the hero, not on them" % who)
+		assert_lte(Enemy.HERO_HALF + foot - edge, foot / 2.0, "%s: beside the hero, not on them" % who)
 		assert_true(Reach.lands(hero, Vector2.RIGHT, at, body, Reach.swing("sword")), "%s: a blade reaches it" % who)
 		# PIX-463: its own reach, as Enemy works it out toward the hero.
-		var crown := EnemyDrawing.crown_of(PunyArt.frames(PunyArt.monster(fighter["id"])), Vector2(0, PunyArt.lift(PunyArt.monster(fighter["id"])) * size), size)
-		var foe: CharacterBody2D = autofree(EnemyScript.new())
-		foe.edge = edge
-		foe.beyond = beyond
-		foe.depth = EnemyScript.HERO_FEET - crown
-		foe.farthest = body + near
 		assert_lt(edge, foe.bite_tell(hero - at), "%s: it tells its bite from there" % who)
 		assert_lte(edge, foe.bite_lands(hero - at), "%s: and lands it" % who)
 		var trick := Bestiary.elite_moves(Bestiary.family_of(fighter["id"]))
 		if String(trick.get("move", "")) == "cleave":
-			assert_true(EliteBrain.in_reach(trick, at, hero, beyond), "%s: it cleaves from there" % who)
-			assert_true(Geometry2D.is_point_in_polygon(hero, EliteBrain.cleave_band(trick, at, hero, beyond)), "%s: and strikes a hero who stands" % who)
+			assert_true(EliteBrain.in_reach(trick, at, hero, foe.beyond), "%s: it cleaves from there" % who)
+			assert_true(Geometry2D.is_point_in_polygon(hero, EliteBrain.cleave_band(trick, at, hero, foe.beyond)), "%s: and strikes a hero who stands" % who)
 		# PIX-459: below the hero, drawn in front of them, straight below or
-		# round toward their side, it stops where its head leaves their body
-		# in sight (their feet aside), unless a blade would miss it; its bite
-		# and its trick reach as far from there.
+		# round toward their side, it stops deeper, unless a blade would miss
+		# it; its bite and its trick reach as far from there. Where its head
+		# would hide them to the eyes, its body opens round them.
+		var opens: bool = (foe.sprite.material as ShaderMaterial).get_shader_parameter("stands") != null
 		for turn: float in [0.0, 30.0, 60.0, 85.0]:
 			var away := Vector2.DOWN.rotated(deg_to_rad(turn))
-			var stop := EnemyScript.stop_at(away, edge, foe.depth, foe.farthest)
+			var stop := Enemy.stop_at(away, edge, foe.depth, foe.farthest)
 			var below := hero + away * stop
 			var to := hero - below
 			var where := "%s %d degrees round" % [who, turn]
 			assert_almost_eq(foe.stop(to), stop, 0.001, "%s: it stops there" % where)
 			assert_gte(stop, edge, "%s: no nearer than beside them" % where)
-			assert_true(below.y + crown >= hero.y + EnemyScript.HERO_FEET - 0.01 or absf(below.x - hero.x) >= edge - 0.01 or is_equal_approx(stop, foe.farthest), "%s: the hero's body in sight" % where)
+			assert_true(opens or below.y + foe.drawing.crown >= hero.y - HERO_EYES or absf(below.x - hero.x) >= edge * 0.9, "%s: the hero's head in sight" % where)
 			assert_true(Reach.lands(hero, away, below, body, Reach.swing("sword")), "%s: a blade reaches it" % where)
 			assert_lt(stop, foe.bite_tell(to), "%s: it tells its bite from there" % where)
 			assert_lte(stop, foe.bite_lands(to), "%s: and lands it" % where)
@@ -203,6 +215,30 @@ func test_every_foe_stops_beside_the_hero_in_reach_of_both() -> void:
 			if String(trick.get("move", "")) == "cleave":
 				assert_true(EliteBrain.in_reach(trick, below, hero, foe.past(to)), "%s: it cleaves from there" % where)
 				assert_true(Geometry2D.is_point_in_polygon(hero, EliteBrain.cleave_band(trick, below, hero, foe.past(to))), "%s: and strikes a hero who stands" % where)
+
+
+## Our own hand's foes are twice the size of the ones the fights were tuned
+## with, and the fights are the same: each kind stops as near the hero as it
+## did (STOOD, measured on the old figures, beside them and straight below),
+## or as many pixels further out as its flank is drawn past that
+## (Reach.wider), and then a blade reaches as far past where it stands, and
+## its bite as far, as they did.
+func test_a_bigger_drawing_changes_no_fight() -> void:
+	var blade := Reach.px(Reach.swing("sword"))
+	assert_eq(STOOD.size(), Bestiary._data()["monsters"].size(), "every kind was measured")
+	for id: String in STOOD:
+		for elite: bool in [false, true]:
+			var fighter := Bestiary.spawn(id, elite)
+			var foe := _spawned(fighter)
+			var out := Reach.wider(fighter)
+			var half := Enemy.BODY.x / 2.0 * (Enemy.ELITE_BODY if elite else 1.0)
+			assert_between(out, 0.0, 8.0, "%s: a flank a few pixels out at most" % id)
+			assert_eq(foe.edge, float(STOOD[id][0]) + out, "%s: as near beside the hero" % id)
+			assert_almost_eq(foe.stop(Vector2.UP * 20.0), maxf(foe.edge, minf(float(STOOD[id][1]), half + 11.0 + out)), 0.01, "%s: and below them" % id)
+			assert_almost_eq(blade + Enemy.body_of(fighter).x / 2.0 - foe.edge, blade + half - float(STOOD[id][0]), 0.01, "%s: a blade reaches as far past it" % id)
+			assert_almost_eq(foe.bite_lands(Vector2.LEFT * 20.0) - foe.edge, Reach.bite_lands() - 11.0, 0.01, "%s: its bite is as easily stepped out of" % id)
+	for entry: Dictionary in Hunts.all():
+		assert_eq(Reach.wider(Hunts.fighter(entry["id"])), 0.0, "%s fights from where it did" % entry["id"])
 
 
 ## PIX-377: monsters last a real fight. A wild foe's health grows by a scale
@@ -605,7 +641,11 @@ func _tick(hero: CharacterBody2D, foes: Array, heading: Vector2) -> void:
 func test_a_crowd_in_a_corner_never_holds_the_hero() -> void:
 	var hero := _cornered()
 	var at := hero.global_position
-	var foes := [_yeti(hero, at + Vector2(0, 14.5)), _yeti(hero, at + Vector2(0, 26)), _yeti(hero, at + Vector2(15, 1)), _yeti(hero, at + Vector2(27, 1))]
+	# Each a hair past its edge, whatever its kind's stance (Reach.stands).
+	var below := _yeti(hero, at)
+	var by: float = below.edge
+	below.position = at + Vector2(0, by + 0.5)
+	var foes := [below, _yeti(hero, at + Vector2(0, by + 12)), _yeti(hero, at + Vector2(by + 1, 1)), _yeti(hero, at + Vector2(by + 13, 1))]
 	await wait_physics_frames(2)
 	for i in 90:
 		await _tick(hero, foes, Vector2.UP)

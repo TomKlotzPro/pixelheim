@@ -1,8 +1,7 @@
 extends GutTest
 ## Everyone stands on the ground (PIX-441): the hero, villagers and foes each
 ## have one soft shadow under their feet (a boss's is the same one, PIX-314),
-## planted where the squash and the walk don't move it, and never raised
-## with a villager drawn over the hero (Npc.stands_over).
+## planted where the squash and the walk don't move it.
 
 const PlayerScript := preload("res://scripts/player.gd")
 

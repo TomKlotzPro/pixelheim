@@ -33,7 +33,7 @@ var _card: PanelContainer
 const CARD_TOP := 140.0
 ## The hero's figure about their feet, in the world's pixels: what a title
 ## card never stands on.
-const HERO_BODY := Rect2(-8, -16, 16, 22)
+const HERO_BODY := Rect2(-8, -22, 16, 26)
 ## The main quest's next step, quietly at the top left (PIX-144): "Next" on a
 ## red ribbon and the step on a strip of paper.
 var objective_box: PanelContainer

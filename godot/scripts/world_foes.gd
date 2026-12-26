@@ -549,6 +549,8 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 			elite = true
 			who = {"name": legend["name"], "legend": legend["id"]}
 		var enemy := spawn_enemy(kind, cells[i], region, spawn["id"], elite, true, home, lifted, who)
+		enemy.position = Packs.elbow_room(data, home, cells[i])
+		enemy.reset_physics_interpolation()
 		# What a region calls a kind (the mountain road's wolves are ash hounds).
 		var called := String(Bestiary.region(region).get("called", {}).get(kind, ""))
 		if called != "" and who.is_empty():

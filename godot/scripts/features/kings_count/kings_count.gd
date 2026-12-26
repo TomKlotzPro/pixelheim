@@ -21,7 +21,7 @@ const GILT := {"goblet": Color(1.2, 1.6, 0.65), "plate": Color(1.15, 1.35, 0.8)}
 ## The pile's stacks of coins, and where each thing put back stands on it.
 const COINS: Array[Vector2] = [Vector2(-13, -3), Vector2(13, -3), Vector2(0, -5), Vector2(-7, 3), Vector2(8, 3)]
 const PLACES: Array[Vector2] = [Vector2(-1, -17), Vector2(-14, -13), Vector2(12, -13), Vector2(-23, -5), Vector2(22, -5)]
-const OVERHEAD := Vector2(0, -25)
+const OVERHEAD := Vector2(0, -36)
 const SNORE := Vector2(9, -34)
 const ROLL_S := 0.5
 const STRIDE_S := 0.25

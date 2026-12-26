@@ -42,16 +42,17 @@ func test_every_step_is_a_kind_the_player_knows_with_what_it_needs() -> void:
 				assert_true(step.has("to") or step.has("to_cell") or step.has("anim") or step.has("dir"), "%s: %s does something" % [scene_id, step["name"]])
 				continue
 			# A villager (PIX-405: Maren) comes dressed as they are in the world.
-			var dressed := step.has("villager")
-			if dressed:
-				assert_true(PunyArt.VILLAGERS.has(step["villager"]), "%s: %s is a villager" % [scene_id, step["villager"]])
+			var dressed := step.has("villager") or step.has("worn")
+			if step.has("villager"):
+				assert_true(PunyArt.drawn(step["villager"]), "%s: %s is a villager" % [scene_id, step["villager"]])
 			for field: String in [] if dressed else needs.get(step["kind"], []):
 				assert_true(step.has(field), "%s: a %s step needs %s" % [scene_id, step["kind"], field])
 			if step["kind"] == "actor":
-				# Brother Teo's is drawn from two sheets: his habit's.
-				var look: Dictionary = PunyArt.villager(step["villager"]) if dressed else step
-				var sheet: String = look.get("body", look["sheet"])
-				assert_true(ResourceLoader.exists(PunyArt.path(sheet)), "%s is one of Shade's sheets" % sheet)
+				var look := Cutscene.look_of(step)
+				var sheet: String = look["sheet"]
+				assert_true(FigureArt.ours(look) or ResourceLoader.exists(PunyArt.path(sheet)), "%s is drawn" % sheet)
+				for item: String in Cutscene._story()["five"].get(step.get("worn", ""), {}).values():
+					assert_false(Catalog.item(item).is_empty(), "%s is a thing one wears" % item)
 				assert_true(step.has("at") or step.has("cell") or step.has("path") or (step.has("from") and step.has("to")), "an actor stands, crosses or walks a path")
 				# On the world's stage an actor stands on a cell of it, or walks its cells.
 				assert_eq(step.has("cell") or step.has("path"), on_world, "%s: %s stands where its stage is" % [scene_id, sheet])

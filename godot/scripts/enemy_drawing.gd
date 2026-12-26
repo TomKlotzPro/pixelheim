@@ -129,8 +129,9 @@ func lay_shadow(size: int) -> float:
 ## highest its head reaches, from its feet.
 func measure_head(size: int) -> float:
 	var frames: SpriteFrames = foe.sprite.sprite_frames
-	if foe.grown != null and foe.grown.shining != null:
-		shine = shine_on(foe.sprite, foe.grown.shining)
+	var shining := foe.grown.shining if foe.grown != null else FigureArt.lit(foe.art)
+	if shining != null:
+		shine = shine_on(foe.sprite, shining)
 	var worn := _wear_crown()
 	crown = crown_of(frames, foe.rest_at, size, worn)
 	bar_at = over_head(frames, foe.rest_at, size, worn)
@@ -151,8 +152,10 @@ static func shine_on(sprite: AnimatedSprite2D, frames: SpriteFrames) -> Animated
 	Lights.unshade(shining)
 	sprite.add_child(shining)
 	var along := func() -> void:
-		shining.animation = sprite.animation
-		shining.frame = sprite.frame
+		shining.visible = frames.has_animation(sprite.animation)
+		if shining.visible:
+			shining.animation = sprite.animation
+			shining.frame = sprite.frame
 	sprite.frame_changed.connect(along)
 	sprite.animation_changed.connect(along)
 	along.call()
@@ -565,8 +568,8 @@ static func shadow_texture(wide: int) -> Texture2D:
 ## it is playing, on its own pixels: under the middle of its body, reaching a
 ## pixel past its feet, whole art pixels from the frame's corner. A child of
 ## the figure beside its sprite, so the squash and the walk leave it planted:
-## add it before the sprite. Never raised with its figure: a villager drawn
-## over the hero (Npc.stands_over) would lay it across the hero's head.
+## add it before the sprite. Never raised with its figure: it would lie across
+## whoever stands below them.
 static func ground_shadow(sprite: AnimatedSprite2D, size: float, rest_y: float) -> Sprite2D:
 	var frames := sprite.sprite_frames
 	var frame := frames.get_frame_texture(PunyArt.pick(frames, "idle", "down"), 0)
@@ -575,12 +578,14 @@ static func ground_shadow(sprite: AnimatedSprite2D, size: float, rest_y: float) 
 	var shadow := Sprite2D.new()
 	# A grown foe's is its kind's grown, on the world's pixels (GrownArt).
 	var grown: int = frames.get_meta(&"grown", 1)
-	var wide := ink.size.x / grown
+	# One that flies has it on the ground under it (FigureArt).
+	var stands: Rect2i = frames.get_meta(&"stands", Rect2i(ink.position.x, ink.end.y, ink.size.x, 0))
+	var wide := stands.size.x / grown
 	shadow.texture = shadow_texture((wide + wide % 2) * grown)
 	shadow.scale = Vector2.ONE * size
 	shadow.z_as_relative = false
 	var tall := shadow.texture.get_height()
-	shadow.position = Vector2(ink.position.x + ink.size.x / 2 - half.x, ink.end.y + 1 - tall / 2 - half.y) * size + Vector2(0, rest_y)
+	shadow.position = Vector2(stands.position.x + stands.size.x / 2 - half.x, stands.position.y + 1 - tall / 2 - half.y) * size + Vector2(0, rest_y)
 	return shadow
 
 
@@ -826,7 +831,7 @@ static func sleeper(named_id: String, faces: String) -> AnimatedSprite2D:
 	var fighter := Hunts.fighter(named_id)
 	var asleep := AnimatedSprite2D.new()
 	asleep.sprite_frames = GrownArt.asleep(fighter, faces).frames
-	asleep.offset = Vector2(0, PunyArt.lift(PunyArt.monster(fighter["id"])) * Enemy.drawn_size(fighter))
+	asleep.offset = Vector2(0, PunyArt.lift(GrownArt.KINS[fighter["id"]]) * Enemy.drawn_size(fighter))
 	asleep.speed_scale = Enemy.SLEEP_BREATH
 	asleep.play(PunyArt.pick(asleep.sprite_frames, "idle", faces))
 	return asleep

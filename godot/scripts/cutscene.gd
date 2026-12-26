@@ -955,9 +955,9 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 ## the Night of Bells' is (GrownArt); null for anybody else.
 static func _drawn_anew(step: Dictionary) -> GrownArt:
 	var size := int(step.get("scale", 1))
-	if size < 2 or step.get("sheet", "") != PunyArt.monster("dragon")["sheet"]:
+	if size < 2 or step.get("sheet", "") != GrownArt.KINS["dragon"]["sheet"]:
 		return null
-	return GrownArt.drawn("fafnyr", "dragon", size)
+	return GrownArt.drawn("fafnyr", "dragon", size, size)
 
 
 ## The scene's dragons drawn ahead of their steps: half a frame of him each
@@ -1067,13 +1067,14 @@ func _cast_member(monster_id: String) -> Control:
 	row.add_theme_constant_override("separation", 24)
 	var spec := PunyArt.monster(monster_id)
 	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(64, 64)
+	holder.custom_minimum_size = Vector2(96, 64)
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = PunyArt.frames(spec)
 	sprite.play(PunyArt.pick(sprite.sprite_frames, "walk", "down"))
-	sprite.scale = Vector2.ONE * 2.0 * float(spec.get("scale", 1.0)) * (32.0 / PunyArt.frame_size(spec) if PunyArt.frame_size(spec) < 32 else 1.0)
-	sprite.self_modulate = spec.get("tint", Color.WHITE)
-	sprite.position = Vector2(32, 36)
+	# Twice its size, but the great ones: those fill their place at once.
+	var zoom := 2.0 if Ink.used(sprite.sprite_frames.get_frame_texture(sprite.animation, 0)).size.y <= 32 else 1.0
+	sprite.scale = Vector2.ONE * zoom
+	sprite.position = Vector2(48, 62 - FigureArt.feet(spec) * zoom)
 	holder.add_child(sprite)
 	row.add_child(holder)
 	var name := UiStyle.label(String(Bestiary.monster(monster_id)["name"]), 18, UiStyle.CREAM)
@@ -1134,8 +1135,7 @@ func _actor(step: Dictionary) -> void:
 	var moving := step.has("to") or step.has("to_cell")
 	if moving and still and not on_cell:
 		return
-	# A villager by sprite id wears their own look (PIX-405: Maren's).
-	var spec: Dictionary = PunyArt.villager(step["villager"]) if step.has("villager") else {"sheet": step["sheet"], "family": step["family"]}
+	var spec := look_of(step)
 	if step.has("frame"):
 		spec["frame"] = int(step["frame"])
 	if _placed:
@@ -1161,6 +1161,16 @@ func _actor(step: Dictionary) -> void:
 		cast[named] = sprite
 	if moving:
 		_move(sprite, step)
+
+
+## Who an actor is: a villager by sprite id, one of the five who went up the
+## mountain by what they `worn`, or a beast by its sheet.
+static func look_of(step: Dictionary) -> Dictionary:
+	if step.has("villager"):
+		return PunyArt.villager(step["villager"])
+	if step.has("worn"):
+		return PunyArt.dressed("warrior", _story()["five"][step["worn"]])
+	return {"sheet": step["sheet"], "family": step["family"]}
 
 
 ## A named actor's next step: what it does now, and where it goes.

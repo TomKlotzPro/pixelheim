@@ -12,7 +12,8 @@ extends RefCounted
 var inks: PackedByteArray
 var wide: int
 var tall: int
-var size: int
+## How much bigger than its look's drawings were made it is drawn (stamp).
+var times: float
 ## Where the kind's cell has its corner in this frame, moved as its head is.
 var home: Vector2i
 var _first: Dictionary
@@ -20,11 +21,11 @@ var _first: Dictionary
 var _blade := PackedByteArray()
 
 
-func _init(on: PackedByteArray, w: int, h: int, grown: int, at: Vector2i, ramps: Dictionary, blade := GrownArt.CLEAR) -> void:
+func _init(on: PackedByteArray, w: int, h: int, grown: float, at: Vector2i, ramps: Dictionary, blade := GrownArt.CLEAR) -> void:
 	inks = on
 	wide = w
 	tall = h
-	size = grown
+	times = grown
 	home = at
 	_first = ramps
 	_blade.resize(on.size())
@@ -57,18 +58,20 @@ func _of(at: int, letter: String) -> bool:
 ## ink): "." leaves what is there, "," takes it off. `behind` draws only on
 ## clear pixels, `within` only on the figure; `turned` flips it across the
 ## kind's cell.
+## shortcut: grown past the size it was made at (`times`) its lines come one
+## pixel here and two there, until the bosses are drawn by our own hand too.
 func stamp(rows: Array, at: Vector2i, key: Dictionary, behind := false, turned := false, within := false) -> void:
 	var across := wide - 2 * GrownArt.PAD
-	for v in rows.size():
-		var row: String = rows[v]
-		var y := home.y + at.y + v
+	for v in int(rows.size() * times):
+		var row: String = rows[int(v / times)]
+		var y := home.y + int(at.y * times) + v
 		if y < 1 or y >= tall - 1:
 			continue
-		for u in row.length():
-			var c := row[u]
+		for u in int(row.length() * times):
+			var c := row[int(u / times)]
 			if c == ".":
 				continue
-			var x := home.x + (across - 1 - at.x - u if turned else at.x + u)
+			var x := home.x + (across - 1 - int(at.x * times) - u if turned else int(at.x * times) + u)
 			if x < 1 or x >= wide - 1:
 				continue
 			var i := y * wide + x

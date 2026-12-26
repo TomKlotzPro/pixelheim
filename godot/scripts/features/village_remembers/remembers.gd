@@ -21,10 +21,8 @@ const WOOD: Array[Dictionary] = [
 ]
 ## Fafnyr's mornings on the chimney end at noon, in steps since six.
 const MORNING := 360.0
-## His Mini World sheet at a whole size (PIX-314: a little larger drew its
-## pixels uneven), his belly on the chimney's top, not his feet.
-const DRAGON_SCALE := 1.0
-const DRAGON_LIFT := Vector2(0, -6)
+## His feet under the chimney cell's middle: his belly on its top.
+const DRAGON_FOOT := 10.0
 ## The cells of the Ash the field leaves bare for the hollow, and what he
 ## pressed into them, in pixels from their corner: his flanks, turned over
 ## once in the night, then his chin and his tail curled round.
@@ -153,8 +151,7 @@ static func show_dragon(view: MapView, up: bool) -> void:
 		var spec := PunyArt.monster("dragon")
 		dragon = AnimatedSprite2D.new()
 		dragon.sprite_frames = PunyArt.frames(spec)
-		dragon.position = MapView.center(Homecoming.dragon_cell()) + DRAGON_LIFT
-		dragon.scale = Vector2.ONE * DRAGON_SCALE
+		dragon.position = MapView.center(Homecoming.dragon_cell()) + Vector2(0, DRAGON_FOOT - FigureArt.feet(spec))
 		dragon.play(PunyArt.pick(dragon.sprite_frames, "idle", "left"))
 		dragon.speed_scale = 0.5
 		dragon.add_to_group("decor")

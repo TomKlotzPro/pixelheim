@@ -16,7 +16,7 @@ const FPS := 12.0
 ## taken back.
 const POOL := 24
 ## Where on a fighter a strip is centred: its 16 px frame from the chest to
-## the feet.
+## the feet, or the middle of a foe's own body (_on).
 const ON_BODY := Vector2(0, -4)
 const Z := 6
 ## A skill's blow lands as it's cast (Player.cast deals it at once): its bolt
@@ -96,7 +96,7 @@ func play(strip: String, on: Node2D, at := Vector2.ZERO, alpha := 1.0) -> Animat
 	if is_instance_valid(on):
 		sprite.set_meta("on", on)
 		at = on.global_position
-	sprite.position = (at + ON_BODY).round()
+	sprite.position = (at + _on(on)).round()
 	sprite.modulate.a = alpha
 	sprite.play()
 	return sprite
@@ -106,7 +106,11 @@ func play(strip: String, on: Node2D, at := Vector2.ZERO, alpha := 1.0) -> Animat
 func _process(_delta: float) -> void:
 	for sprite in _pool:
 		if sprite.visible and sprite.has_meta("on") and is_instance_valid(sprite.get_meta("on")):
-			sprite.position = ((sprite.get_meta("on") as Node2D).global_position + ON_BODY).round()
+			sprite.position = ((sprite.get_meta("on") as Node2D).global_position + _on(sprite.get_meta("on"))).round()
+
+
+static func _on(who: Variant) -> Vector2:
+	return (who as Enemy).chest if who is Enemy else ON_BODY
 
 
 ## A looping strip flying from `from` to `target` (where it is as it flies;
@@ -146,7 +150,7 @@ static func _goal(target: Node2D, end: Vector2) -> Callable:
 	var aimed := _id(target)
 	return func() -> Vector2:
 		var there := instance_from_id(aimed) as Node2D
-		return there.global_position if there != null else end
+		return there.global_position + _on(there) - ON_BODY if there != null else end
 
 
 static func _id(target: Node2D) -> int:

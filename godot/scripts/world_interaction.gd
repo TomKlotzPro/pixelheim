@@ -223,8 +223,17 @@ func interact() -> void:
 			world.add_child(preload("res://scripts/bank_screen.gd").new())
 			world.hud.hint("bank")
 		else:
+			if _changes_hands(beside["npc"]["id"]):
+				world.player.hold_out()
+				(beside["who"] as Npc).hold_out(-(beside["side"] as Vector2i))
 			talk(beside["npc"])
 		return
+
+
+## Whether the next word with `id` hands something over: a letter, a piece of
+## the Post's or what a quest asked for.
+static func _changes_hands(id: String) -> bool:
+	return not GameState.questing.letter_for(id).is_empty() or not GameState.posting.carried_for(id).is_empty() or not GameState.questing.quest_to_hand_in(id).is_empty()
 
 
 ## What E takes facing `cell` ahead of the folk beside, in E's order, or &""

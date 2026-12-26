@@ -6,10 +6,9 @@ class_name LampArt
 ## with a lantern either side at the square's corners (`look`, PIX-524). A
 ## room's windows by day are its glass full of the sky (`day_panes`); a
 ## house's own glass is lit in its picture (HouseArt).
-## The hero's own Tin Lantern hangs in their hand (PIX-530, `hand`), its
-## glass lit over it in the dark (`hand_glass`).
-## The hero's lantern and a room's pieces are rows of characters, one a
-## pixel, keyed in PALETTE: art made in code, not cut from a sheet.
+## The hero's own Tin Lantern hangs at their belt (HeroArt.lantern).
+## A room's pieces are rows of characters, one a pixel, keyed in PALETTE: art
+## made in code, not cut from a sheet.
 
 ## Shade's palette, by the character the rows draw it with.
 const PALETTE := {
@@ -47,19 +46,10 @@ static func picture(rows: Array) -> Image:
 
 
 static var _day_panes: ImageTexture
-static var _hand: ImageTexture
-static var _hand_glass: ImageTexture
 static var _icon: ImageTexture
 
 
-## The Tin Lantern in the hero's hand (PIX-530), 3x5, gripped by its ring
-## on the top row: an iron cap, its glass cold (the street lamp's by day) and
-## its foot. Small as a hand is on Shade's figures: the hands hang two rows
-## over the feet, so it reaches no lower than they do (PunyArt.held_at).
-const HAND := [".o.", "oio", "oGo", "ogo", "ooo"]
-## Its glass lit, in LIT's colours: drawn over HAND, unshaded, in the dark.
-const HAND_LIT := ["...", "...", ".Y.", ".a.", "..."]
-## The Tin Lantern on Odo's shelf and in the pack (PIX-535), HAND at an
+## The Tin Lantern on Odo's shelf and in the pack (PIX-535), at an
 ## icon's size: its ring, its iron cap, the candle seen through its glass
 ## and its foot, as wide and tall as Shade's icons beside it in a list (his
 ## tile for it read as a small brazier, half their size).
@@ -99,25 +89,11 @@ static func look(name: String, snow := false) -> Dictionary:
 	}
 
 
-## The Tin Lantern in the hero's hand (HAND), cold.
-static func hand() -> ImageTexture:
-	if _hand == null:
-		_hand = ImageTexture.create_from_image(picture(HAND))
-	return _hand
-
-
 ## The Tin Lantern's icon (ICON), 16x16.
 static func icon() -> ImageTexture:
 	if _icon == null:
 		_icon = ImageTexture.create_from_image(picture(ICON))
 	return _icon
-
-
-## Its glass lit (HAND_LIT), clear but for the glass: over hand() at night.
-static func hand_glass() -> ImageTexture:
-	if _hand_glass == null:
-		_hand_glass = ImageTexture.create_from_image(picture(HAND_LIT))
-	return _hand_glass
 
 
 ## A room's window by day, the sky through its glass.

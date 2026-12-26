@@ -159,8 +159,8 @@ func test_every_swing_drawn_has_a_reach() -> void:
 	var swings: Dictionary = Reach.rules()["swings"]
 	for attack: String in PunyArt.WEAPON_ATTACKS.values():
 		assert_true(swings.has(attack), "a %s's swing" % attack)
-	for role: String in PunyArt.HEROES:
-		assert_true(swings.has(PunyArt.hero(role)["attack"]), "%s bare-handed" % role)
+	for role: String in PunyArt.ROLE_ATTACKS:
+		assert_true(swings.has(PunyArt.plain(role)["attack"]), "%s bare-handed" % role)
 
 
 ## PIX-484: « No foe in reach for Poison Blade. » with the gunner in the cell

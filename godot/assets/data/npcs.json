@@ -1028,7 +1028,6 @@
       "x": 23,
       "y": 19,
       "sprite": "snikt",
-      "hat": true,
       "name": "Snikt",
       "wander": false,
       "lines": [

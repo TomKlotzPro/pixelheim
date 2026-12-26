@@ -83,7 +83,7 @@ func walk(dir: String, moved: float, delta: float) -> void:
 		_turn_left = 0.0
 	_settle_left = SETTLE_SECONDS
 	_steer(dir, delta)
-	var anim := PunyArt.pick(sprite.sprite_frames, "walk", shown)
+	var anim := PunyArt.pick(sprite.sprite_frames, "walk", FigureArt.side(sprite, shown))
 	var count := sprite.sprite_frames.get_frame_count(anim)
 	phase = fposmod(phase + frames_for(moved, stride, delta) * sprite.speed_scale, float(count))
 	if sprite.is_playing():

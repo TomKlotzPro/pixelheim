@@ -1695,6 +1695,146 @@
         "cells": 4.0
       }
     },
+    "stands": {
+      "about": "How wide a foe stands for the fight, either side of its feet, and how high, in pixels (a boss's times its `scale`): how near the hero it stops, beside them or below them, and so how far its bite reaches from there (Enemy.edge_of, stop_at). They are what its figure measured when the fights were tuned, never read off the picture it wears: ours are twice as big, and a wider wolf would bite from further off. The third, for the few drawn so wide that they would stand on the hero (their half-width past half of itself): how many pixels further out its flank is, its body for blows, its stop and its bite all moved out by as many, so a blade reaches as far past where it stands, and its bite is as easily stepped out of, as ever (Reach.wider).",
+      "slime": [
+        6,
+        15
+      ],
+      "slime_small": [
+        3,
+        9
+      ],
+      "goblin": [
+        7,
+        11
+      ],
+      "skeleton": [
+        7,
+        10
+      ],
+      "wolf": [
+        7,
+        14,
+        1
+      ],
+      "orc": [
+        7,
+        13
+      ],
+      "ghost": [
+        7,
+        11
+      ],
+      "golem": [
+        7,
+        11,
+        5
+      ],
+      "troll": [
+        7,
+        10,
+        1
+      ],
+      "wyvern": [
+        12,
+        19
+      ],
+      "dragon": [
+        12,
+        19,
+        6
+      ],
+      "boneknight": [
+        7,
+        10
+      ],
+      "shade": [
+        8,
+        11
+      ],
+      "mimic": [
+        10,
+        14
+      ],
+      "imp": [
+        7,
+        11
+      ],
+      "crab": [
+        8,
+        11
+      ],
+      "pirate": [
+        7,
+        9
+      ],
+      "pirate_gunner": [
+        7,
+        11
+      ],
+      "pirate_captain": [
+        7,
+        11
+      ],
+      "king_slime": [
+        6,
+        11,
+        6
+      ],
+      "goblin_digger": [
+        6,
+        11
+      ],
+      "goblin_spear": [
+        7,
+        11
+      ],
+      "iron_demon": [
+        7,
+        11
+      ],
+      "turncoat": [
+        7,
+        10
+      ],
+      "turncoat_bowman": [
+        6,
+        11
+      ],
+      "cutthroat": [
+        7,
+        10
+      ],
+      "hollow_guard": [
+        7,
+        10
+      ],
+      "frost_wolf": [
+        7,
+        14,
+        1
+      ],
+      "yeti": [
+        7,
+        11,
+        4
+      ],
+      "wendigo": [
+        8,
+        11
+      ],
+      "frost_mammoth": [
+        7,
+        11,
+        8
+      ],
+      "frost_drake": [
+        12,
+        19,
+        1
+      ]
+    },
     "bite": {
       "about": "A foe's bite, from its feet to the hero's: told once the hero is within `tell` cells (PIX-377: the ring's nearest close in to 11 px), landing if they're still within `cells` when the tell is done (a blow's shove, some 7 px, never takes a telling foe out of it: test_combat_feel).",
       "tell": 0.8,

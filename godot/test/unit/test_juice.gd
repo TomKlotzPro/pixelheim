@@ -18,7 +18,7 @@ func test_each_fighter_flashes_on_its_own() -> void:
 	assert_eq(float(one.get_shader_parameter("keep")), 0.0, "a foe flashes whole")
 	var hero := Juice.fighter_material(Juice.HERO_KEEP)
 	assert_eq(float(hero.get_shader_parameter("keep")), Juice.HERO_KEEP, "the hero keeps their outline (PIX-497)")
-	assert_between(Juice.HERO_KEEP, 4.0 / 255.0, 19.0 / 255.0, "Shade's outline and nothing lighter")
+	assert_between(Juice.HERO_KEEP, 54.0 / 255.0, 58.0 / 255.0, "our outline and nothing lighter")
 
 
 func test_the_slash_wears_the_weapons_colour() -> void:
@@ -58,4 +58,4 @@ func test_the_hero_springs_back_with_feet_on_the_ground() -> void:
 	var size := float(PunyArt.frame_size(PunyArt.plain("warrior")))
 	for anim in ["idle_down", "idle_right", "walk_down", "walk_right", "sword_down"]:
 		var used := frames.get_frame_texture(anim, 0).get_image().get_used_rect()
-		assert_eq(float(used.end.y) - size / 2.0, Juice.FEET, anim)
+		assert_eq(float(used.end.y) - size / 2.0, PunyArt.feet(PunyArt.plain("warrior")), anim)

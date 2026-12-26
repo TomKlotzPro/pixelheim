@@ -13,14 +13,11 @@ extends MapLayer
 ## into them and they step aside from him (Herd, PIX-389); they're no
 ## foes. On the Reach (PIX-397) a few graze the farmland round the walls
 ## (Farmland): sheep in the pasture by the north road from the Village,
-## hens in the farmstead's yard, cows and the bull in the City. Drawn from
-## ninth-jedi's Farm Animals, a paid pack
-## (scripts/fetch-private-art.sh), at two thirds of its size (Herd.SCALE).
-## The plan is pure (`plan_herd`).
+## hens in the farmstead's yard, cows and the bull in the City. Drawn by our
+## own hand (assets/world/beasts/). The plan is pure (`plan_herd`).
 
-const FOLDER := "res://assets/puny/animals"
 ## Each sheet's kind, as the report counts them.
-const KINDS := {"chicken1": "hen", "chicken2": "hen", "chick": "chick", "sheep": "sheep", "pig": "pig", "cow": "cow", "bull": "bull"}
+const KINDS := {"hen_white": "hen", "hen_brown": "hen", "chick": "chick", "sheep": "sheep", "pig": "pig", "cow": "cow", "bull": "bull"}
 
 ## Their patches: Maren's back yard; inside the sty fenced between the east
 ## field, the road and the wall (the town map's, its gate on the road); the
@@ -38,14 +35,14 @@ const RIVER_FIELD := Rect2i(63, 21, 3, 9)
 ## Each animal by hand: its sheet, its patch and the age it comes at.
 const HERD := [
 	# The Hamlet: a few hens about Maren's and the sty by the east field.
-	{"sheet": "chicken1", "pen": MARENS_YARD, "age": 1},
-	{"sheet": "chicken2", "pen": MARENS_YARD, "age": 1},
-	{"sheet": "chicken2", "pen": STY, "age": 1},
+	{"sheet": "hen_white", "pen": MARENS_YARD, "age": 1},
+	{"sheet": "hen_brown", "pen": MARENS_YARD, "age": 1},
+	{"sheet": "hen_brown", "pen": STY, "age": 1},
 	# The Village: chicks, the cottages' hens, sheep, pigs and a cow.
 	{"sheet": "chick", "pen": MARENS_YARD, "age": 2},
 	{"sheet": "chick", "pen": MARENS_YARD, "age": 2},
-	{"sheet": "chicken1", "pen": COTTAGES, "age": 2},
-	{"sheet": "chicken2", "pen": COTTAGES, "age": 2},
+	{"sheet": "hen_white", "pen": COTTAGES, "age": 2},
+	{"sheet": "hen_brown", "pen": COTTAGES, "age": 2},
 	{"sheet": "chick", "pen": COTTAGES, "age": 2},
 	{"sheet": "sheep", "pen": MEADOW, "age": 2},
 	{"sheet": "sheep", "pen": MEADOW, "age": 2},
@@ -54,8 +51,8 @@ const HERD := [
 	{"sheet": "pig", "pen": STY, "age": 2},
 	{"sheet": "cow", "pen": RIVER_FIELD, "age": 2},
 	# The Town, and the City after it: the whole farmyard.
-	{"sheet": "chicken1", "pen": UPPER_YARD, "age": 3},
-	{"sheet": "chicken2", "pen": UPPER_YARD, "age": 3},
+	{"sheet": "hen_white", "pen": UPPER_YARD, "age": 3},
+	{"sheet": "hen_brown", "pen": UPPER_YARD, "age": 3},
 	{"sheet": "chick", "pen": UPPER_YARD, "age": 3},
 	{"sheet": "chick", "pen": UPPER_YARD, "age": 3},
 	{"sheet": "chick", "pen": COTTAGES, "age": 3},
@@ -75,18 +72,14 @@ const REACH := [
 	{"sheet": "sheep", "pen": NORTH_PASTURE, "age": 2},
 	{"sheet": "sheep", "pen": NORTH_PASTURE, "age": 2},
 	{"sheet": "sheep", "pen": NORTH_PASTURE, "age": 3},
-	{"sheet": "chicken1", "pen": FARMYARD, "age": 3},
-	{"sheet": "chicken2", "pen": FARMYARD, "age": 3},
+	{"sheet": "hen_white", "pen": FARMYARD, "age": 3},
+	{"sheet": "hen_brown", "pen": FARMYARD, "age": 3},
 	{"sheet": "cow", "pen": SOUTH_PASTURE, "age": 4},
 	{"sheet": "cow", "pen": SOUTH_PASTURE, "age": 4},
 	{"sheet": "bull", "pen": SOUTH_PASTURE, "age": 4},
 ]
 ## Each map's herd.
 const HERDS := {"town": HERD, "overworld": REACH}
-## Their walk's and their sleep's frames a second.
-const FPS := {"walk": 6.0, "sleep": 2.0}
-
-static var _frames := {}
 
 
 ## The town's animals at `age` (GameState.town_tier) on `map`, clear of
@@ -109,14 +102,27 @@ static func plan_herd(map: MapData, age: int, kept: Dictionary) -> Array[Diction
 				if grazes(map, kept, Vector2i(x, y)):
 					area.append(Vector2i(x, y))
 		# Its first cell spread from its pen-mates': the first free one from
-		# a place of its own in the patch.
+		# a place of its own in the patch, with elbow room if there is any.
+		var kind: String = KINDS[entry["sheet"]]
+		var free: Array[Vector2i] = []
 		for step in area.size():
 			var cell := area[(index * 11 + step) % area.size()]
 			if not taken.has(cell):
-				taken[cell] = true
-				out.append({"sheet": entry["sheet"], "kind": KINDS[entry["sheet"]], "cell": cell, "area": area})
-				break
+				free.append(cell)
+		var roomy := free.filter(func(cell: Vector2i) -> bool: return not elbowed(kind, cell, taken))
+		if not free.is_empty():
+			var cell: Vector2i = (free if roomy.is_empty() else roomy)[0]
+			taken[cell] = true
+			out.append({"sheet": entry["sheet"], "kind": kind, "cell": cell, "area": area})
 	return out
+
+
+## Whether one of `kind` on `cell` would lie across a mate in its row
+## (`taken`, but for its `own` cell): all but the hens and chicks are two
+## cells long.
+static func elbowed(kind: String, cell: Vector2i, taken: Dictionary, own := Vector2i.MIN) -> bool:
+	return kind not in ["hen", "chick"] and [cell + Vector2i.LEFT, cell + Vector2i.RIGHT].any(
+		func(beside: Vector2i) -> bool: return beside != own and taken.has(beside))
 
 
 ## Whether an animal may stand on `cell`: open ground, no road or square,
@@ -152,17 +158,19 @@ static func step(area: Array[Vector2i], cell: Vector2i, taken: Dictionary, dice:
 	return cell if open.is_empty() else open[dice.randi() % open.size()]
 
 
-## A sheet's walk and sleep, four frames each, made once a session.
-static func frames(sheet: String) -> SpriteFrames:
-	if not _frames.has(sheet):
-		var out := SpriteFrames.new()
-		for anim: String in FPS:
-			out.add_animation(anim)
-			out.set_animation_speed(anim, FPS[anim])
-			for n in range(1, 5):
-				out.add_frame(anim, load("%s/%s_%s%d.png" % [FOLDER, sheet, anim, n]))
-		_frames[sheet] = out
-	return _frames[sheet]
+## An animal of `sheet` standing on its node, facing `way`: idling, its feet
+## on the node's own spot, which it is sorted by.
+static func stand(sheet: String, way: String) -> AnimatedSprite2D:
+	var spec := {"sheet": "beasts/" + sheet, "family": FigureArt.FAMILY}
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = PunyArt.frames(spec)
+	sprite.offset.y = -FigureArt.feet(spec)
+	sprite.material = Npc.rim_material()
+	sprite.play("idle_" + way)
+	var shadow := EnemyDrawing.ground_shadow(sprite, 1.0, sprite.offset.y)
+	shadow.show_behind_parent = true
+	sprite.add_child(shadow)
+	return sprite
 
 
 ## The herd, wandering among the actors once the yards are laid.
@@ -170,7 +178,12 @@ func build(view: MapView, slices: Slicer) -> void:
 	if not HERDS.has(view.data.id):
 		return
 	slices.add("decor_animals", func() -> void:
-		var herd := plan_herd(view.data, GameState.town_tier(), kept_on(view.data, view.patch_decks, view.hamlet["pieces"]))
+		var kept := kept_on(view.data, view.patch_decks, view.hamlet["pieces"])
+		if GameState.town_tier() >= Sparrows.AGE:
+			var flocks := Sparrows.new(view.data, kept, view.actors)
+			view.actors.add_child(flocks)
+			view.set_meta("sparrows", flocks)
+		var herd := plan_herd(view.data, GameState.town_tier(), kept)
 		if herd.is_empty():
 			return
 		var node := Herd.new(herd, view.actors)
@@ -178,9 +191,11 @@ func build(view: MapView, slices: Slicer) -> void:
 		view.set_meta("herd", node))
 
 
-## Asleep where they stand from dusk's end to dawn.
+## Asleep where they stand from dusk's end to dawn, the sparrows gone to
+## roost.
 func set_night(view: MapView, night: bool) -> void:
-	# get_meta's default can't be null: a missing key with it is an error.
-	var herd: Variant = view.get_meta("herd") if view.has_meta("herd") else null
-	if is_instance_valid(herd):
-		herd.sleep(night)
+	for who: String in ["herd", "sparrows"]:
+		# get_meta's default can't be null: a missing key with it is an error.
+		var them: Variant = view.get_meta(who) if view.has_meta(who) else null
+		if is_instance_valid(them):
+			them.sleep(night)

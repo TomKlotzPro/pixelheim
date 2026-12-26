@@ -12,13 +12,16 @@ func test_every_layer_that_is_named_is_drawn() -> void:
 		assert_true(ResourceLoader.exists(Book.DIR + HeroDoll.DIR + name + ".png"), name)
 
 
-## Every sheet a helmet or an armour is drawn with on the small hero, and
-## the plain clothes, has its big one.
+## Every helmet and armour of the catalogue, and the plain clothes, has its
+## big one.
 func test_every_head_and_body_the_small_hero_wears_has_its_big_one() -> void:
 	for kind: String in ["head", "body"]:
-		var sheets: Dictionary = PunyArt.HEADS if kind == "head" else PunyArt.BODIES
+		var sheets: Dictionary = HeroDoll.HEADS if kind == "head" else HeroDoll.BODIES
+		for item: String in Catalog._data()["items"]:
+			if Catalog.item(item).get("slot", "") == kind:
+				assert_has(sheets, item, "%s is drawn" % item)
 		for item: String in sheets.keys() + [""]:
-			var sheet := String(sheets.get(item, PunyArt.PLAIN)).get_file().get_basename()
+			var sheet := String(sheets.get(item, HeroDoll.PLAIN))
 			assert_has(_names({kind: item}), "%s/%s" % [kind, sheet], "%s in %s" % [item, sheet])
 
 

@@ -43,7 +43,7 @@ func test_a_grown_foe_is_as_big_as_it_was_and_in_no_fat_pixels() -> void:
 	for fighter in _fighters():
 		var who := String(fighter["name"])
 		var size := Enemy.drawn_size(fighter)
-		var kin := PunyArt.frames(PunyArt.monster(fighter["id"]))
+		var kin := PunyArt.frames(GrownArt.KINS[fighter["id"]])
 		var grown := GrownArt.of(fighter)
 		grown.finish()
 		assert_eq(Array(grown.frames.get_animation_names()), Array(kin.get_animation_names()), "%s: every move of its kind" % who)
@@ -63,7 +63,7 @@ func test_its_feet_and_head_stay_where_its_kinds_were() -> void:
 	for fighter in _fighters():
 		var who := String(fighter["name"])
 		var size := Enemy.drawn_size(fighter)
-		var kin := PunyArt.frames(PunyArt.monster(fighter["id"]))
+		var kin := PunyArt.frames(GrownArt.KINS[fighter["id"]])
 		var grown := GrownArt.of(fighter)
 		grown.finish()
 		for way: String in ["down", "right", "up", "left"]:
@@ -75,7 +75,7 @@ func test_its_feet_and_head_stay_where_its_kinds_were() -> void:
 			# As drawn: its lowest pixel on its kind's foot line, give or
 			# take the pixel its outline lost and an icicle or a hem.
 			var ink := _drawn(grown, anim, 0).get_used_rect()
-			assert_almost_eq(ink.end.y, Ink.used(frame).end.y, 2, "%s %s: its feet on the ground" % [who, way])
+			assert_almost_eq(ink.end.y, Ink.used(frame).end.y, ceili(2.0 * size / Enemy.growth(fighter)), "%s %s: its feet on the ground" % [who, way])
 
 
 func test_a_named_foe_has_a_look_of_its_own() -> void:
@@ -98,7 +98,7 @@ func test_a_foe_wears_its_drawing_at_the_worlds_size() -> void:
 ## The story's scenes stand Fafnyr at the fight's size and at a smaller one
 ## (Cutscene): the same drawing, never his kind's sheet scaled up.
 func test_the_storys_dragon_wears_the_fights_drawing() -> void:
-	var sheet := String(PunyArt.monster("dragon")["sheet"])
+	var sheet := String(GrownArt.KINS["dragon"]["sheet"])
 	var sizes := {}
 	for scene_id: String in Cutscene.scenes():
 		for step: Dictionary in Cutscene.scenes()[scene_id]:
@@ -116,7 +116,7 @@ func test_the_storys_dragon_wears_the_fights_drawing() -> void:
 func test_a_scene_draws_its_dragon_in_the_dark() -> void:
 	var scene: Cutscene = autofree(Cutscene.new())
 	scene.black = autofree(ColorRect.new())
-	var drawing := GrownArt.new(PunyArt.frames(PunyArt.monster("dragon")), 2, GrownLooks.of("fafnyr", 2))
+	var drawing := GrownArt.new(PunyArt.frames(GrownArt.KINS["dragon"]), 2, GrownLooks.of("fafnyr", 2), 2)
 	scene._drawings.append(drawing)
 	var steps := drawing.left()
 	scene.black.color = Color.TRANSPARENT

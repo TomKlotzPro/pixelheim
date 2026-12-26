@@ -42,8 +42,6 @@ const KNOCK_TIME := 0.12
 ## The bite's wind-up (PIX-226): how far it leans back and tilts away.
 const LEAN_BACK := 3.0
 const LEAN_SKEW := 0.22
-## Where a blow lands on a foe, from its feet: about its chest (the sparks).
-const SPARK_LIFT := Vector2(0, -12)
 ## Asleep (PIX-252): its idle played this much slower, a sleeper's breath.
 const SLEEP_BREATH := 0.35
 ## A foe on the hunt. Every foe (PIX-475) gives the chase up once it has
@@ -100,9 +98,10 @@ const HERO_HALF := 7.0
 ## two pixels lower): a foe below them, drawn in front, may hide their feet
 ## and no more (stop_at, PIX-459).
 const HERO_FEET := 2.0
-## A foe whose head stands higher than this over its feet hides the hero
-## whole: its body opens round them (fighter.gdshader's `stands`).
-const HERO_TALL := 24.0
+## A foe whose head stands higher than this over its feet hides the hero to
+## the eyes from where it stops below them (stop_at): its body opens round
+## them (fighter.gdshader's `stands`).
+const HERO_TALL := 30.0
 ## How much nearer than it stops a foe must stand for _hold_off to count the
 ## hero as having walked up to it (PIX-463): past a float's error, short of
 ## the hero's step a tick.
@@ -306,6 +305,8 @@ var farthest := 0.0
 var shot := {}
 var shot_left := 0.0
 var aim_left := -1.0
+## The middle of its body as drawn, from its feet: where blows land on it.
+var chest := Vector2.ZERO
 ## The bite's or the shot's tell as it shows (a stun breaks them, PIX-440):
 ## the sprite's tween, and its band on the ground under clear warnings.
 var _tell_tween: Tween
@@ -316,8 +317,8 @@ func _ready() -> void:
 	# Placed before entering the tree: start interpolating from here.
 	reset_physics_interpolation()
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-	art = PunyArt.monster(fighter["id"])
-	# A slime's half (PIX-489): its kind's sheet at half its size.
+	art = PunyArt.monster(fighter["id"]) if growth(fighter) == 1 else GrownArt.KINS[fighter["id"]]
+	# A slime's half (PIX-489): its kind's own small one.
 	if fighter.get("small", false):
 		art = PunyArt.small(art)
 	sprite = AnimatedSprite2D.new()
@@ -340,7 +341,7 @@ func _ready() -> void:
 		sprite.self_modulate = tint * Color(float(own[0]), float(own[1]), float(own[2]))
 	sprite.scale = Vector2.ONE * size
 	sprite.position = Vector2(0, PunyArt.lift(art) * size)
-	feet = Juice.FEET * size
+	feet = PunyArt.feet(art) * size
 	if growth(fighter) > 1:
 		_grow()
 	rest_scale = sprite.scale
@@ -350,15 +351,19 @@ func _ready() -> void:
 	sprite.material = Juice.fighter_material(0.0, UiStyle.GOLD if fighter.has("legend") else Color.TRANSPARENT)
 	gait = Gait.new(sprite, art, size)
 	play("idle")
-	# Its shadow under it, a boss's glow, then its body over them.
+	# How near it comes is the rules' (Reach.stands), whatever it is drawn as.
 	var near := float(Packs.rules()["ring"]["near"])
-	edge = edge_of(drawing.lay_shadow(roundi(rest_scale.x)), body_of(fighter).x / 2.0)
+	var stands := stands_of(fighter)
+	edge = edge_of(stands.x, body_of(fighter).x / 2.0)
 	beyond = maxf(0.0, edge - near)
 	farthest = body_of(fighter).x / 2.0 + near
+	depth = HERO_FEET + stands.y
+	# Its shadow under it, a boss's glow, then its body over them.
+	drawing.lay_shadow(roundi(rest_scale.x))
 	add_child(sprite)
 	# Its words over its head as drawn, and over what it wears on it.
 	var head := drawing.measure_head(roundi(rest_scale.x))
-	depth = HERO_FEET - head
+	chest = FigureArt.chest(art) if FigureArt.ours(art) else SkillFx.ON_BODY * drawn_size(fighter)
 	if -head > HERO_TALL:
 		(sprite.material as ShaderMaterial).set_shader_parameter("stands", -rest_at.y)
 	# Fafnyr and Morvax fight with their own attacks too (PIX-150); an elite
@@ -534,19 +539,25 @@ static func growth(fighter: Dictionary) -> int:
 	return 1
 
 
-## How big it is drawn (PIX-314): its kind's sheet at its whole scale
-## (PunyArt), grown. Whole, so each of the art's pixels is a square of whole
-## world pixels, every one the same: grown by fractions (the Tidecaller at
-## 2.86) a boss's pixels came out uneven and fatter than everything round it.
+## How big it is drawn (PIX-314): its sheet's own size, a boss a whole number
+## of times its kind's (GrownArt), so each of the art's pixels is a square of
+## whole world pixels, every one the same: grown by fractions (the Tidecaller
+## at 2.86) a boss's pixels came out uneven and fatter than everything round it.
 static func drawn_size(fighter: Dictionary) -> int:
-	return roundi(float(PunyArt.monster(fighter["id"]).get("scale", 1))) * growth(fighter)
+	return 1 if growth(fighter) == 1 else GrownArt.size_of(fighter)
 
 
 ## Its body for blows: its kind's grown with its drawing, an elite's a
-## little bigger.
+## little bigger, and as much wider as its kind stands (Reach.wider).
 static func body_of(fighter: Dictionary) -> Vector2:
 	var times := growth(fighter)
-	return BODY * (ELITE_BODY if times == 1 and fighter["elite"] else float(times))
+	return BODY * (ELITE_BODY if times == 1 and fighter["elite"] else float(times)) + Vector2(2.0 * Reach.wider(fighter), 0)
+
+
+## How wide it stands either side of its feet, and how high (Reach.stands),
+## grown with it.
+static func stands_of(fighter: Dictionary) -> Vector2:
+	return Reach.stands(fighter) * growth(fighter) + Vector2(Reach.wider(fighter), 0)
 
 
 ## How near the hero's feet a foe `foot` wide either side of its feet as
@@ -1472,14 +1483,14 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 	damage = _turned(damage, from)
 	var blocked := guarding or damage < whole
 	if blocked:
-		world.fx.float_text(Text.t("blocked"), global_position + Vector2(0, -26), Color(0.7, 0.85, 1.0))
+		world.fx.float_text(Text.t("blocked"), global_position + Vector2(0, minf(-26.0, drawing.bar_at)), Color(0.7, 0.85, 1.0))
 	Sound.play("hit_blocked" if blocked else "hit_crit" if crit else blow)
 	# A crit lands with a thud under its ring (PIX-583), as a kill does.
 	if (crit or heavy) and not blocked:
 		Sound.play("strike")
 	# Steel on armour throws sparks where the blow lands (PIX-225).
 	if Motes.sparks_off(String(fighter["id"])) and world.get("atmosphere") != null:
-		world.atmosphere.sparks(global_position + (from - global_position).normalized() * 6.0 + SPARK_LIFT)
+		world.atmosphere.sparks(global_position + (from - global_position).normalized() * 6.0 + chest)
 	# Shoved by the blow's weight (PIX-583); the one that fells it carries
 	# its body instead (_drop). Not while its trick plants it (PIX-617: a
 	# charge's winded moment, a swoop's landing, a mend).
@@ -1539,6 +1550,15 @@ func take_hit(damage: int, from: Vector2, infliction: Variant = null, crit := fa
 			_interrupt()
 	if not dying and trick != null:
 		trick.hurt()
+	_wince()
+
+
+## Struck on its way it winces (our own sheets draw it), never in a blow, a
+## tell or a trick's pose: those are read off its picture. The picture alone:
+## it closes in as it did.
+func _wince() -> void:
+	if FigureArt.ours(art) and state == EnemyState.CHASE and tell_left < 0.0 and aim_left < 0.0 and (trick == null or not trick.posed()) and sprite.sprite_frames.get_animation_loop(sprite.animation):
+		play("hurt")
 
 
 ## What is left of a blow of `damage` from `from` past a raised guard, or a
@@ -1735,7 +1755,7 @@ func daze(seconds: int) -> void:
 
 func _lose(damage: int, color: Color, crit := false) -> void:
 	fighter["hp"] = maxi(0, int(fighter["hp"]) - damage)
-	world.fx.float_number(damage, global_position + Vector2(0, -18), color, crit, self)
+	world.fx.float_number(damage, global_position + Vector2(0, minf(-18.0, chest.y * 2.0)), color, crit, self)
 	# One that yields at a share of its health (PIX-255: the Hollow Captain)
 	# stands down there, even under a blow that would have felled it.
 	if Hunts.yields(fighter):
@@ -1803,7 +1823,7 @@ func lie_down() -> void:
 	collision_mask = 0
 	drawing.lie_down()
 	gait.halt()
-	var death := "death_" + facing
+	var death := "death_" + FigureArt.side(sprite, facing)
 	if not sprite.sprite_frames.has_animation(death):
 		death = "death"
 	# It falls, then dissolves into embers or dust (PIX-226).
@@ -1845,7 +1865,7 @@ func _dissolve() -> void:
 	var color := Juice.remains_color(Bestiary.family_of(fighter["id"]))
 	if world.get("atmosphere") != null:
 		# Where the body lies: carried from where it fell (_drop).
-		world.atmosphere.remains(global_position + sprite.position - rest_at + Vector2(0, -8), color)
+		world.atmosphere.remains(global_position + sprite.position - rest_at + chest, color)
 	drawing.dissolve()
 	Juice.dissolve(sprite, color).tween_callback(queue_free)
 
@@ -1853,6 +1873,6 @@ func _dissolve() -> void:
 ## Anything but the walk (the gait's, PIX-243) takes it out of its stride.
 func play(anim: String) -> void:
 	gait.halt()
-	var name := PunyArt.pick(sprite.sprite_frames, anim, facing)
+	var name := PunyArt.pick(sprite.sprite_frames, anim, FigureArt.side(sprite, facing))
 	if sprite.animation != name or not sprite.is_playing():
 		sprite.play(name)

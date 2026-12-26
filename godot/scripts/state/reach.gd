@@ -39,6 +39,26 @@ static func shot(monster_id: String) -> Dictionary:
 	return {} if kind == "" else rules()["shots"][kind].merged({"look": kind})
 
 
+## How wide `fighter`'s kind stands for the fight, either side of its feet, and
+## how high over them, in pixels: the rules', whatever it is drawn as.
+static func stands(fighter: Dictionary) -> Vector2:
+	var said := _stance(fighter)
+	return Vector2(float(said[0]), float(said[1]))
+
+
+## How much further out than that its flank is drawn: its body for blows, how
+## near it comes and its bite all move out by as much, so a blade reaches as
+## far past its flank as it did and its bite is as easy to step out of. A
+## boss is still drawn from the sheet its fight was tuned on.
+static func wider(fighter: Dictionary) -> float:
+	var said := _stance(fighter)
+	return 0.0 if said.size() < 3 or fighter.has("named") or fighter.has("size") else float(said[2])
+
+
+static func _stance(fighter: Dictionary) -> Array:
+	return rules()["stands"]["slime_small" if fighter.get("small", false) else String(fighter["id"])]
+
+
 ## A reach's cells in pixels.
 static func px(reach: Dictionary, key := "cells") -> float:
 	return float(reach[key]) * TILE

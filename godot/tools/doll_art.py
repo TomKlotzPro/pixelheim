@@ -1346,12 +1346,12 @@ def leads(art):
 
 
 def undrawn(art):
-    """The sheets PunyArt dresses the hero in that have no drawing here."""
-    source = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../scripts/puny_art.gd")
+    """The helmets and armours HeroDoll names that have no drawing here."""
+    source = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../scripts/hero_doll.gd")
     if not os.path.exists(source):
         return []
     text = open(source, encoding="utf-8").read()
-    table = lambda name: re.findall(r'/([\w-]+)\.png"', text.split("const %s := " % name)[1].split("\n}" if name != "PLAIN" else "\n")[0])
+    table = lambda name: re.findall(r'"([A-Z][\w-]+)"', text.split("const %s := " % name)[1].split("\n}" if name != "PLAIN" else "\n")[0])
     wanted = ["head/" + n for n in table("HEADS") + table("PLAIN")] + ["body/" + n for n in table("BODIES") + table("PLAIN")]
     return [n for n in wanted if n not in art]
 

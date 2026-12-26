@@ -1,4 +1,11 @@
 {
+  "five": {
+    "knight": {"body": "knights_mail", "weapon": "knights_broadsword", "offhand": "steel_shield"},
+    "captain": {"body": "city_plate", "head": "iron_helm", "weapon": "steel_axe"},
+    "mage": {"body": "mage_robe", "weapon": "apprentice_staff"},
+    "archer": {"body": "ranger_jerkin", "head": "leather_cap", "weapon": "hunting_bow"},
+    "guard": {"body": "warden_hauberk", "head": "warden_helm", "weapon": "iron_sword", "offhand": "warden_kite"}
+  },
   "scenes": {
     "opening": [
       {
@@ -1596,11 +1603,9 @@
       {
         "kind": "actor",
         "name": "cat",
-        "sheet": "beasts/Orange-Cat-32x32.png",
-        "family": "beast",
+        "villager": "cat",
         "anim": "idle",
         "dir": "left",
-        "scale": 0.6666666666666666,
         "cell": [36.4, 6.4]
       },
       {"kind": "fade", "to": "clear", "seconds": 1.2},

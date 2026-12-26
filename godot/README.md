@@ -569,6 +569,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/farm_animals/farm_animals.gd` — Pixelheim's farm animals by its age (PIX-387, the village's step 2)
 - `scripts/features/farm_animals/feature.gd` — The town's farm animals in the harness (PIX-387)
 - `scripts/features/farm_animals/herd.gd` — The town's farm animals as they live (PIX-387)
+- `scripts/features/farm_animals/sparrows.gd` — Small flocks of sparrows about the town and the Reach's fields, by day
 - `scripts/features/farmland/farmland.gd` — The farmland round Pixelheim's walls on the Reach, by the town's age (PIX-397, step 1).
 - `scripts/features/farmland/feature.gd` — The farmland round the town on the Reach in the harness (PIX-397)
 - `scripts/features/feature.gd` — A feature that plugs itself in from a folder of its own (PIX-361): its harness flags, presets, report fields, look book shots and map layers, beside the core's.
@@ -629,6 +630,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/features/wayside_moments/wayside_moments.gd` — Someone by the road (PIX-625, After an hour's proposal 11): at most one small scene a day, so a road walked ten times can still say "what's this?".
 - `scripts/features/waysides/feature.gd` — The Reach's wayside lanterns in the harness (PIX-397, step 4)
 - `scripts/features/waysides/waysides.gd` — Wayside lanterns on the Reach's main roads (PIX-397, step 4; the v0.307 world audit: « at night the Reach is unlit beyond the town »)
+- `scripts/figure_art.gd` — People and beasts drawn by our own hand (tools/hand/)
 - `scripts/fire_art.gd` — The fires of a burning house (PIX-327): the Night of Ash's ruins and the Night of Bells' roofs.
 - `scripts/firebolt.gd` — A foe's shot in flight: a fireborn elite's firebolt (PIX-155), or a shooter's arrow, ball or flame (PIX-410, Reach.shot).
 - `scripts/first_page.gd` — The first page of the courier's book, « This book belongs to… », which hero creation and the saves both are
@@ -653,7 +655,8 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/harness_steps/story.gd` — The harness's story steps (PIX-357): story scenes, the Night of Bells, quests, the Post, conversations, the town's tours, the ending.
 - `scripts/harness_steps/travel.gd` — The harness's steps that move the hero or the camera (PIX-357)
 - `scripts/harness_steps/world.gd` — The harness's steps in the world itself (PIX-357): the hour, the festival, the cast's lineup, a chest, a station or a bed used, and the shot held.
-- `scripts/hero_doll.gd` — The hero big, in the gear they wear: drawn layers (assets/ui/book/doll/, by tools/doll_art.py) laid from back to front on the book's grid, chosen as the small hero of the world is dressed (PunyArt.dressed)
+- `scripts/hero_art.gd` — The hero in all they wear, drawn by our own hand (tools/hand/hero.py)
+- `scripts/hero_doll.gd` — The hero big, in the gear they wear: drawn layers (assets/ui/book/doll/, by tools/doll_art.py) laid from back to front on the book's grid
 - `scripts/home_screen.gd` — The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook and the pack's Craft in the web game)
 - `scripts/house_art.gd` — The houses of the world, each one picture of our own standing on its foot: which picture stands at which door, and how it stands there.
 - `scripts/hub_art.gd` — What the hubs grow as their post roads fill (PIX-324, Hubs)
@@ -695,7 +698,7 @@ script's doc there, then run `python3 godot/tools/layout.py`; CI and
 - `scripts/marks.gd` — The marks over the world (PIX-284, PIX-289), one family in the UI's palette
 - `scripts/meadow.gd` — The open country's grass: how tall it stands and where its tufts grow (shaders/meadow.gdshaderinc draws it).
 - `scripts/motes.gd` — The small life of the world (PIX-225): fireflies at dusk and night over the grass and in the woods, dawn's mist over the river and the grass (PIX-526), leaves falling in the forests, dust floating in a room's light, embers off forges, hearths and camp fires, dust and splashes under the hero's feet, sparks where steel meets armour.
-- `scripts/npc.gd` — A villager: their Puny sheet (PunyArt, PIX-130), a body the hero bumps into, and — for wanderers — an amble around the pacing loop, walking the way they step.
+- `scripts/npc.gd` — A villager: their own sheet (PunyArt.villager), a body the hero bumps into, their work while they stand to the street, and — for wanderers — an amble around the pacing loop, walking the way they step.
 - `scripts/npcs.gd` — Villagers (assets/data/npcs.json): the fixed townsfolk, tier-gated settlers included, and the recruits who wait in the wilds until they move to town.
 - `scripts/options_screen.gd` — Options (Options.tsx), a page of the courier's book, in tabs (PIX-546)
 - `scripts/paid_art.gd` — The paid packs the game requires, and what it says at boot without them (PIX-558).

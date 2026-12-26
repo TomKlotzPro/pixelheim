@@ -319,7 +319,7 @@ func _fafnyr() -> void:
 	_shadow.sprite_frames = frames
 	_shadow.play(PunyArt.pick(frames, "walk", "left"))
 	_shadow.modulate = Color(0, 0, 0, 0.42)
-	_shadow.scale = Vector2.ONE * 9.0
+	_shadow.scale = Vector2.ONE * 4.0
 	_shadow.position = Vector2(1500, 160)
 	add_child(_shadow)
 	move_child(_shadow, 1)
@@ -386,7 +386,7 @@ func state() -> String:
 func _process(delta: float) -> void:
 	# The speaker's bubble rides above their head as the camera settles.
 	if _bubble.visible and is_instance_valid(_speaker):
-		var head: Vector2 = world.get_viewport().get_canvas_transform() * (_speaker.global_position + Vector2(0, -26))
+		var head: Vector2 = world.get_viewport().get_canvas_transform() * (_speaker.global_position + Vector2(0, -37))
 		_bubble.position = (head - offset - Vector2(_bubble.size.x / 2.0, _bubble.size.y)).round()
 		_bubble.position.x = clampf(_bubble.position.x, 16, 1264 - _bubble.size.x)
 	if _shake_left > 0.0:

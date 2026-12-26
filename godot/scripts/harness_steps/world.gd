@@ -153,7 +153,7 @@ func _lineup() -> void:
 	(world.hud.dock.get_parent() as CanvasLayer).hide()
 	world.camera_rig.camera.zoom = Vector2(2, 2)
 	var rows := [
-		PunyArt.HEROES.keys().map(func(role: String) -> Array: return [role, PunyArt.hero(role)]),
+		PunyArt.ROLE_ATTACKS.keys().map(func(role: String) -> Array: return [role, PunyArt.plain(role)]),
 		Npcs.people().map(func(person: Dictionary) -> Array: return [_short(person["name"]), PunyArt.villager(person["sprite"])]),
 		PunyArt.MONSTERS.keys().map(func(id: String) -> Array: return [id, PunyArt.monster(id)]),
 	]
