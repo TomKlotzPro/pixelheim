@@ -269,7 +269,7 @@ def wardrobe():
     mage = look('blue', 1, skirt='robe', belt=('gilt', 2))
     scaled = look('pine', 3, skirt='tunic', sleeve=('timber', 2), belt=('hair', 1))
     runic = look('stone', 2, skirt='tunic', sleeve=('lilac', 0), belt=None, legs=('lilac', 0))
-    city = look('gilt', 3, skirt='tunic', sleeve=('blue', 1), belt=None, legs=('blue', 0))
+    city = look('silver', 2, skirt='tunic', sleeve=('blue', 1), belt=None, legs=('blue', 0))
     oil = look('water', 1, skirt='coat', belt=None, legs=('earth', 1))
     black = look('blackiron', 2, skirt='tunic', sleeve=('blackiron', 1), belt=None, legs=('blackiron', 1))
     warden = look('silver', 2, skirt='tunic', sleeve=('thatch', 3), belt=None, legs=('stone', 1))
@@ -305,7 +305,7 @@ def wardrobe():
             part('chest', 2, {'front': (22, ['v.v.v', 'v.v.v', '.vvv.', '..v..', '..v..', '..v..']), 'side': (24, ['v.v', 'v.v', '.v.', '.v.', '.v.']),
                               'back': (24, ['v.v', 'v.v', '.v.', '.v.', '.v.'])}, RUNE),
             part('over', 2, {'front': (17, ['vv..........vv']), 'back': (17, ['vv..........vv']), 'side': (21, ['.vv.'])}, RUNE))),
-        'city_plate': (city, wear(plates('gilt', 3, C('blue', 1)),
+        'city_plate': (city, wear(plates('silver', 2, C('gilt', 3), C('gilt', 2)),
             part('chest', 2, {'front': (22, ['BBBq', 'BwBq', 'wwwq', '.Bq.'])}, {'q': C('blue', 1), 'B': C('blue', 2), 'w': C('plaster', 5)}), *bag)),
         'oilskin_coat': (oil, wear(
             part('chest', 0, {'front': (19, ['+a...c....', '.a.g.cg...', '.....c....', '.a.g.cg...', '.....c....', 'aa.g.cg.cc', '.....c....', '+a...c....', 'aa...c..cc']),
