@@ -149,7 +149,7 @@ func test_the_moment_plays_its_beats() -> void:
 	screen.skip()
 	assert_eq(screen.phase, "unlocks")
 	assert_true(screen.gains.visible)
-	assert_eq(_lines(screen.gains), ["+1 skill point", "+7 max health", "+1 max energy", "+3 stat points"])
+	assert_eq(_lines(screen.gains), ["+1 bonus skill point", "+7 max health", "+1 max energy", "+3 stat points"])
 	assert_eq(screen.ways.get_child_count(), 2, "the fork's two ways")
 	screen._timeline.custom_step(RankupScreen.beat_at("settled", false) - RankupScreen.beat_at("unlocks", false))
 	assert_eq(screen.phase, "settled")
