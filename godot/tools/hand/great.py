@@ -382,10 +382,21 @@ def mammoth_pose(anim, i):
             dict(nod=.16, eye='shut', trunk=limp, feet=((3, 0), (-1, 0), (3, 0), (-3, 0)), over=1.34, fwd=-4)][i]
 
 
-# ---- wendigo: a dead tree with something in it ---------------------------------------------------------------------------------------------
-def barked(clay, cel, m, v):
-    """Cracks along the wood."""
+# ---- wendigo: a famine that found a deer's head --------------------------------------------------------------------------------------------
+DRIFTS = noise(128, 128, 3, 12, 2.2)
+
+
+def rimed(clay, cel, m, v, much=.6):
+    """Frost lies along whatever looks up."""
+    patch = DRIFTS[(clay.ly + 60).astype(int) % 128, (clay.lx + 60).astype(int) % 128]
+    white = m & ((clay.n[..., 1] > .4) | (v > .74)) & (patch < much)
+    cel.fill(white, 'rime', 3 + (v > .35).astype(int) + (v > .75))
+
+
+def withered(clay, cel, m, v):
+    """Skin dried on the sinews."""
     cel.shade(m & (np.mod(clay.lx + np.sin(clay.ly * .7) * .8, 3) < 1) & (v < .75), -1)
+    rimed(clay, cel, m, v)
 
 
 def ribbed(clay, cel, m, v):
@@ -393,23 +404,29 @@ def ribbed(clay, cel, m, v):
     cel.shade(m & (np.mod(p[..., 1] + 20, 3) < 1.1) & (np.abs(p[..., 2]) > 1), -2)
 
 
-BARK = Skin('hide', 1, (-.15, .35, .85), over=barked, group='bark')
+def clawed(clay, cel, m, v):
+    """A finger ends in more nail than finger."""
+    nail = m & (clay.ly > clay.ly[m].max() * .5)
+    cel.fill(nail, 'ivory', 1 + (v > .1).astype(int) + (v > .6))
+
+
 def shining(clay, cel, m, v):
-    """By night it gives a light of its own."""
-    cel.glow = np.where(m, C('water', 3) + (v > .2) + (v > .75), cel.glow)
+    """By night it gives a cold light of its own."""
+    cel.glow = np.where(m, C('ice', 1) + (v > .2) + (v > .75), cel.glow)
 
 
-RIBS = BARK.like(over=ribbed)
-HORN = Skin('water', 2, (0, .5, .9), group='horn', line=1, over=shining)
-MIST = Skin('water', 3, (.1, .7), group='mist', line=2, over=shining)
-RAGS = Skin('water', 1, (-.1, .4, .8), rag=(3.5, 3), group='rags')
-WENDIGO_FACE = ['...llh...', '..lhhhd..', '.lhhhhhd.', '.lhhhhhd.', '.KKhhhKK.', 'KcwKhKwcK', '.KKhhhKK.', '..lhhhd..', '..lhhhd..', '..lhhhd..', '..lhhhd..', '..hhhdd..', '..KhhhK..', '...hhd...']
-WENDIGO_FACES = {'open': {}, 'wide': {4: 'KKKhhhKKK', 5: 'KcwKhKwcK', 6: 'KccKhKccK', 7: '.KKhhhKK.', 12: '..KhhhK..', 13: '..KKKKK..', 14: '..tKrKt..', 15: '...KKK...'},
-                 'shut': {4: '.lhhhhhd.', 5: 'hKKKhKKKd', 6: '.lhhhhhd.'}}
-WENDIGO_KEY = {'K': C('hide', 0), 'l': C('hide', 4), 'h': C('hide', 3), 'd': C('hide', 2), 'c': (C('water', 4), C('water', 4)), 'w': (C('water', 5), C('water', 5)), 't': C('ivory', 4), 'r': C('red', 1)}
-WENDIGO_LAID = ['...lhhh.......', '..lhhhhhh.....', '.lhhhhhhhhhh..', '.hhKhhKhhhhhK.', '.hhhKKhhhhhhh.', '..dhhhhhKKKKK.', '...dddddddd...']
-NEST = ['...bbb.......', '..bpbbb....b.', '.ybbbbbb..bb.', '..cccbbbbbbb.', '..ccccbbbdb..', '.TccccbbddtT.', 'TtTtTttTtTtTt', '.sttsttsttst.', '..SsSssSsSs..', '...SSsSsSS...']
-NEST_KEY = {'b': C('timber', 3), 'd': C('timber', 1), 'c': C('plaster', 4), 'p': INK, 'y': C('flame', 2), 't': C('thatch', 4), 's': C('thatch', 3), 'T': C('thatch', 5), 'S': C('thatch', 1)}
+HUSK = Skin('basalt', 1, (-.15, .35, .85), over=withered, group='husk')
+RIBS = HUSK.like(over=ribbed)
+RUFF = Skin('pelt', 0, (-.2, .2, .62), rag=(3, 4), grain=fur(1.7, 6, .3), group='mane', over=lambda clay, cel, m, v: rimed(clay, cel, m, v, .6))
+HORN = Skin('ash', 1, (-.1, .4, .85), group='horn', line=0, over=lambda clay, cel, m, v: rimed(clay, cel, m, v, .55))
+SKULL = Skin('ivory', 1, (-.1, .3, .75), group='head')
+MIST = Skin('mist', 1, (.0, .5), group='mist', line=0, over=shining)
+RAGS = Skin('pelt', 0, (-.1, .3, .8), group='rags')
+WENDIGO_FACE = ['....fflhh....', '..fflLlhhhd..', '.flllLlhhhhd.', '.KKhhlLhhhKK.', '.KKKKhLlhKKK.', '.KKKKKLhKKKK.', '.KkcKKLhKckK.', '.dKKKhLhhKKd.', '..dddhLlhhd..', '....dhLlhd...', '....dhlLhd...', '.....hlLhdd..', '.....hlKKdd..', '.....dKKKKd..', '.....dKKKKd..', '......dKKd...', '......d..d...']
+WENDIGO_FACES = {'open': {}, 'wide': {15: '.....thKKht..', 16: '.....tKKKKt..', 17: '.....KKKKKK..', 18: '......dKKd...', 19: '......hddd...', 20: '.......dd....'},
+                 'shut': {6: '.KKKKKLhKKKK.'}}
+WENDIGO_KEY = {'K': INK, 'k': (INK, C('ice', 0)), 'c': (C('ice', 0), C('ice', 4)), 'L': C('ivory', 4), 'l': C('ivory', 3), 'h': C('ivory', 2), 'd': C('ivory', 1), 'f': C('rime', 5), 't': C('ivory', 3)}
+WENDIGO_LAID = ['...ffl..........', '..flLLlhh.......', '.flKKLLLlhhh....', '.hKKKKllLLLlhh..', '.hKKKKKhhlLLLlh.', '.dhKKKhhhhhhKKKK', '..dhhhhhhhhKKKKd', '...ddtdtdtdKKd..', '.....d.d.d......']
 
 
 def wendigo(clay, away, hip=(0, 0, 0), lean=.15, roll=0, twist=0, hands=((8, 15, 12), (8, 15, -12)), claws=((.4, -1, 0), (.4, -1, 0)), spread=.5, nod=0, look=0, tilt=0, eyes='open', drift=0, trail=0, sink=0):
@@ -418,35 +435,36 @@ def wendigo(clay, away, hip=(0, 0, 0), lean=.15, roll=0, twist=0, hands=((8, 15,
     hips = root.to(0, 19.5 - 15 * sink, 0, roll=roll)
     back = hips.to(0, 0, 0, pitch=-lean, yaw=twist, roll=roll)
     chest = back.to(1, 12, 0, pitch=-lean * .6)
-    clay.limb([hips.at, back(-1.5, 5, 0), chest(0, 0, 0)], (2.8, 2.6, 3), BARK)
+    clay.limb([hips.at, back(-1.5, 5, 0), chest(0, 0, 0)], (2.6, 2.3, 3), HUSK)
     clay.ball(chest, (4.4, 5.6, 6.2), RIBS)
-    clay.ball(hips.to(0, -.5, 0), (3.6, 3, 4.6), RAGS)
+    clay.ball(chest.to(-2, 5.4, 0), (4.4, 3.4, 6.4), RUFF)
+    clay.ball(hips.to(0, .6, 0), (2.9, 1.7, 3.9), RAGS)
+    for f, s, long in ((2.4, 3, 8), (2.8, -.2, 11), (2.2, -3.4, 7), (-2.4, 3, 6), (-2.8, -.6, 10), (-2.2, -3.2, 7)):  # what is left of a pelt, or of a coat
+        clay.limb([hips(f * .7, 0, s), hips(f, -long * .5, s * 1.1), hips(f * .8 - trail * .2, -long, s * 1.2)], (1.3, 1, .4), RAGS)
     head = chest.to(5, 8.5, 0, pitch=lean * 1.2 - .45 - nod, yaw=look, roll=tilt)
-    clay.limb([chest(1.5, 3, 0), head(-1, -1, 0)], (2.6, 2.2), BARK)
-    clay.limb([head(-1.5, .5, 0), head(3, 0, 0), head(8.5, -1.5, 0)] if away else [head(-1.5, 1, 0), head(1, .5, 0)], (3.6, 3.2, 2) if away else (3.4, 3.2), BARK.like(base=2, group='head', over=None))
+    clay.limb([chest(1.5, 3, 0), head(-1, -1, 0)], (2.8, 2.4), RUFF.like(rag=(1.6, 3)))
+    clay.limb([head(-1.5, .5, 0), head(3, 0, 0), head(8.5, -1.5, 0)] if away else [head(-1.5, 1, 0), head(1, .5, 0)], (3.6, 3.2, 2) if away else (3.4, 3.2), SKULL)
     crown = Joint(head.at, root.r).to(0, 0, 0, pitch=-lean * .35 - nod * .5, yaw=look, roll=tilt)
     if not away:
         if eyes == 'laid':  # on its cheek
             clay.face(head.at, WENDIGO_LAID, WENDIGO_KEY, near=8, mid=(3, 3))
         else:
             rows = {**dict(enumerate(WENDIGO_FACE)), **WENDIGO_FACES[eyes]}
-            clay.face(head(2.5, -2.5, 0), [rows[i] for i in sorted(rows)], WENDIGO_KEY, near=6, mid=(4, 6))
+            clay.face(head(2.5, -2.5, 0), [rows[i] for i in sorted(rows)], WENDIGO_KEY, near=6, mid=(6, 6))
     for n, k in ((0, 1), (1, -1)):
-        clay.limb([head(-2, 2, 2.6 * k), head(-3, 3, 6.5 * k), head(-4, 1, 9 * k)], (1.5, 1.7, .8), BARK.like(group='ear%d' % k, over=None))
         beam = [crown(-1, 3, 1.6 * k), crown(-2, 6, 7 * k), crown(-1.5, 7.5, 13 * k), crown(-1, 12.5, 18 * k)]
-        clay.limb(beam, (1.3, 1.25, 1.1, .6), HORN)
+        clay.limb(beam, (1.5, 1.35, 1.1, .6), HORN)
         for a, b, r in (((-2, 6, 7), (-1, 12, 7.5), .6), ((-1.8, 7.3, 11), (-2, 14, 12.5), .6), ((-1.5, 8.5, 14), (-1, 8, 19.5), .55)):
-            if away or k < 0 or b[2] != 12.5:
-                clay.limb([crown(a[0], a[1], a[2] * k), crown(b[0], b[1], b[2] * k)], (.95, r), HORN)
+            clay.limb([crown(a[0], a[1], a[2] * k), crown(b[0], b[1], b[2] * k)], (.95, r), HORN)
         shoulder = chest(0, 4, 6.2 * k)
         hand = root(*hands[n])
         elbow = np.array(mix(shoulder, hand, .5)) + np.array((-3.5, -.5, 3.5 * k))
-        clay.limb([shoulder, elbow, hand], (2.1, 1.7, 1.5), BARK.like(group='arm%d' % n))
+        clay.limb([shoulder, elbow, hand], (2.1, 1.6, 1.4), HUSK.like(group='arm%d' % n))
         aim = np.array(claws[n], float) / np.linalg.norm(claws[n])
         out = np.cross(aim, clay.view[2])
         for t in (-1, 0, 1):
             way = aim + out * t * .55 * spread * 2
-            clay.limb([hand, hand + way * 3.2 + out * t * .8, hand + way * 6.5 + np.array((1.2, 0, 0))], (1.05, .9, .5), BARK.like(group=None, over=None, base=2))
+            clay.limb([hand, hand + way * 3.2 + out * t * .8, hand + way * 6.5 + np.array((1.2, 0, 0))], (1.05, .9, .5), HUSK.like(group=None, over=clawed, base=2))
         if sink < .9:
             knee = hips(2, -8 + 5 * sink, 3.6 * k)
             for t, (a, b) in enumerate(((0, 0), (1.5, 1), (-1.5, -1))):
@@ -455,14 +473,13 @@ def wendigo(clay, away, hip=(0, 0, 0), lean=.15, roll=0, twist=0, hands=((8, 15,
                 if t:
                     clay.limb([mix(knee, end[0], .35)] + end, (1.1, 1, .4), MIST.like(group=None))
                 else:
-                    clay.limb([hips(0, -1, 2.6 * k), knee] + end, (2, 1.6, 1.2, .5), BARK.like(group='leg%d' % n, over=fading))
-    clay.face(crown(-1.5, 10, 11), NEST, NEST_KEY, near=3, flip=away, mid=(6, 6))
+                    clay.limb([hips(0, -1, 2.6 * k), knee] + end, (2, 1.6, 1.2, .5), HUSK.like(group='leg%d' % n, over=fading))
 
 
 def fading(clay, cel, m, v):
-    """Wood turns to mist below the knee."""
+    """Flesh turns to mist below the knee."""
     end = clay.ly[m].max()
-    cel.fill(m & (clay.ly > end * .5), 'water', 2 + (v > .1) + (clay.ly > end * .75) + (v > .7))
+    cel.fill(m & (clay.ly > end * .5), 'mist', (v > .1).astype(int) + (clay.ly > end * .75) + (v > .7))
 
 
 def wendigo_pose(anim, i):
