@@ -953,8 +953,12 @@ func _add_field_decor(cell: Vector2i) -> void:
 	if solid_scatter.has(cell):
 		_add_solid_decor(choice, cell)
 	else:
-		# A field's sheaves stand in rows, nothing else does.
-		add_wood(choice, Vector2(cell * TILE) + (IN_ROWS if data.grid[cell] == "crops" else Woods.foot(_plane(cell))))
+		# A field's wheat stands in rows, two a cell and half a clump apart as
+		# the farmland's is (Farmland), nothing else does.
+		var sown: bool = data.grid[cell] == "crops"
+		add_wood(choice, Vector2(cell * TILE) + (IN_ROWS if sown else Woods.foot(_plane(cell))))
+		if sown and data.grid.get(cell + Vector2i.LEFT, "") == "crops":
+			add_wood(Scatter.choice(data.grid, cell + Vector2i.LEFT), Vector2(cell * TILE) + IN_ROWS - Vector2.ONE * TILE / 2.0)
 
 
 ## The woods over the rock the forest crowns (KeptGround.crowned), on the

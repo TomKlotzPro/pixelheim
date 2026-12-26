@@ -148,6 +148,26 @@ def trim(c, x=None, line=True):
     return out
 
 
+def drape(c, ramp, x0, x1, deep, seed, tones=(5, 4, 3, 2)):
+    """What lies along a top and hangs a little over it, moss or snow, from `x0` to `x1`; `deep`: how far down it comes."""
+    g = rng(seed)
+    solid = c.a.copy()
+    drop = 0
+    for x in range(x0, x1 + 1):
+        ys = np.nonzero(solid[:, x])[0] if 0 <= x < c.w else []
+        if not len(ys):
+            continue
+        end = min(x - x0, x1 - x)  # thin at both ends
+        if (x - x0) % 2 == 0:
+            drop = int(g.integers(-1, 3))
+        n = max(1, min(deep + drop, 1 + end))
+        for j in range(n):
+            f = j / max(1, n - 1) if n > 1 else 0
+            t = tones[0] if j == 0 else tones[min(len(tones) - 1, 1 + int(f * (len(tones) - 2) + (x - x0) / (x1 - x0) * .8))]
+            if ys[0] + j < c.h and solid[ys[0] + j, x]:
+                c.dot(x, ys[0] + j, C(ramp, t))
+
+
 def broad(w, h, seed, limbs, lumps, ramp='leaf', **look):
     """A broad-leaved tree: its limbs, the trunk last, then its crown."""
     c = Cel(w, h)
