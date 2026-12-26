@@ -237,7 +237,11 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 	for box: Array in facts.get("sway", []):
 		root.add_child(_part(family, piece, Rect2i(int(box[0]), int(box[1]), int(box[2]), int(box[3])), false, FLAG))
 	view.actors.add_child(root)
-	view.house_shadows.append(shadow_of(piece, at))
+	if facts.has("water"):
+		# At anchor: no ground under it to lie in its shade.
+		MapLayer.float_on(view, Rect2(at - WorldArt.foot(family, piece), Vector2(WorldArt.size(family, piece).x, float(facts["water"][1]))))
+	else:
+		view.house_shadows.append(shadow_of(piece, at))
 	if empty:
 		return root
 	var smoke := "far" if family == FAR else ("forge" if piece in FORGES else "cottage")

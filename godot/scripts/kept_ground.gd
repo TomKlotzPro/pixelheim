@@ -58,9 +58,12 @@ var sand_map: ImageTexture
 ## worked out, then its texture alone.
 var meadow_image: Image
 ## The rock that walls the map (red, cliffs.gdshaderinc) and the sea (green,
-## and how deep, blue: sea.gdshaderinc), a cell a texel from cell (-`_ring`,
-## -`_ring`): its image while it's worked out, then its texture alone.
+## sea.gdshaderinc), a cell a texel from cell (-`_ring`, -`_ring`).
 var rock_image: Image
+## How deep that sea lies, 0 to 1, on the same cells, BED_FINE texels each;
+## null on a map with none.
+var bed_image: Image
+const BED_FINE := 2
 var _rocky := false
 var _salty := false
 ## Whether the region tones the pines on its ridges too (PIX-169: under
@@ -249,8 +252,10 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	slices.add_each("kept_ring", ring_slices, func(i: int) -> void: kept._ring_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add_each("kept_crowned", ring_slices, func(i: int) -> void: kept._crowned_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add_each("kept_corners", ceili(corner_rows / float(ROWS_A_SLICE)), func(i: int) -> void: kept._corner_rows(i * ROWS_A_SLICE - pad))
-	kept.rock_image = Image.create(kept._across, ring_rows, false, Image.FORMAT_RGB8)
+	kept.rock_image = Image.create(kept._across, ring_rows, false, Image.FORMAT_RG8)
+	kept.bed_image = Image.create(kept._across, ring_rows, false, Image.FORMAT_R8)
 	slices.add_each("kept_rock", ring_slices, func(i: int) -> void: kept._rock_rows(i * ROWS_A_SLICE - kept._ring))
+	slices.add("kept_sea_bed", kept._sea_bed)
 	slices.add_each("kept_tint", cell_slices, func(i: int) -> void:
 		PunyTerrain.tint_rows(kept.tint_image, look, data.regions, i * ROWS_A_SLICE, mini((i + 1) * ROWS_A_SLICE, data.size.y), kept.burnt, data.id))
 	slices.add_each("kept_tint_fringe", cell_slices, func(i: int) -> void:
@@ -371,8 +376,8 @@ func _detail_rows(from: int) -> void:
 				details[cell] = GroundDetail.coords(kind, Scatter.detail_variant(_look, cell))
 
 
-## The rock and the sea on the ring's cells (rock_image), rows [from,
-## from + ROWS_A_SLICE) (from -_ring).
+## The rock and the sea on the ring's cells (rock_image), and how deep it is
+## (bed_image), rows [from, from + ROWS_A_SLICE) (from -_ring).
 func _rock_rows(from: int) -> void:
 	for y in range(from, mini(from + ROWS_A_SLICE, _data.size.y + _ring)):
 		for x in range(-_ring, _data.size.x + _ring):
@@ -382,8 +387,24 @@ func _rock_rows(from: int) -> void:
 				rock_image.set_pixel(x + _ring, y + _ring, Color.RED)
 				_rocky = true
 			elif deep >= 0:
-				rock_image.set_pixel(x + _ring, y + _ring, Color(0.0, 1.0, deep * 0.5))
+				rock_image.set_pixel(x + _ring, y + _ring, Color.GREEN)
+				# Under a pier, as deep as west of it.
+				var off := x
+				while off > -_ring and _tiles[_index(Vector2i(off, y))] == "dock":
+					off -= 1
+				deep = PunyTerrain.SEAS.find(_terrain[_index(Vector2i(off, y))])
+				bed_image.set_pixel(x + _ring, y + _ring, Color(deep / float(PunyTerrain.SEAS.size() - 1), 0.0, 0.0))
 				_salty = true
+
+
+## The sea's three depths eased into one long slope: shrunk, so each cell
+## takes its neighbours', and grown again on curves.
+func _sea_bed() -> void:
+	if not _salty:
+		bed_image = null
+		return
+	bed_image.resize(ceili(rock_image.get_width() / 2.0), ceili(rock_image.get_height() / 2.0), Image.INTERPOLATE_BILINEAR)
+	bed_image.resize(rock_image.get_width() * BED_FINE, rock_image.get_height() * BED_FINE, Image.INTERPOLATE_CUBIC)
 
 
 ## What each cell of the ring does to the grass round it (Meadow.PUSH), rows
@@ -829,7 +850,9 @@ static func bytes() -> int:
 		if kept.road_image != null:
 			total += 2 * kept.road_image.get_width() * kept.road_image.get_height() * 4
 		total += kept.meadow_image.get_width() * kept.meadow_image.get_height() * 2
-		total += kept.rock_image.get_width() * kept.rock_image.get_height() * 3
+		total += kept.rock_image.get_width() * kept.rock_image.get_height() * 2
+		if kept.bed_image != null:
+			total += kept.bed_image.get_width() * kept.bed_image.get_height()
 	for drawing: String in _decks:
 		for deck: Array in (_decks[drawing]["decks"] as Dictionary).values():
 			total += deck.size() * 24

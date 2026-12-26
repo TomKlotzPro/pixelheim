@@ -72,6 +72,7 @@ uniform vec2 ice_pixels = vec2(1.0);
 uniform sampler2D plans : filter_linear, repeat_disable;
 uniform vec4 meadow_plan;
 uniform vec4 rock_plan;
+uniform vec4 bed_plan;
 uniform vec4 ice_plan;
 uniform vec4 paved_plan;
 uniform vec4 floor_plan;
@@ -338,20 +339,22 @@ int land_of(vec3 hue, int kind, bool on_road, bool dirt) {
 #include "res://shaders/sea.gdshaderinc"
 
 // The moon's stroke over the water's pixel `px` (plane pixels): its colour,
-// alpha 1; alpha 0 for none.
-vec4 moon_stroke(vec2 px) {
+// alpha 1; alpha 0 for none. `share`: how much of it the water takes there (1
+// for level water; the sea's swell takes it on its shoulders and leaves its
+// troughs dark).
+vec4 moon_stroke(vec2 px, float share) {
 	vec2 path = floor(px / MOON_PATH);
-	if (hash(path + 2.3) < 0.3) {
+	if (share <= 0.0 || hash(path + 2.3) < 0.3) {
 		return vec4(0.0);
 	}
 	vec2 into = px - path * MOON_PATH;
 	float middle = 40.0 + floor(hash(path + 5.1) * 70.0);
 	float bulge = sin(PI * into.y / MOON_PATH.y);
-	float wide = 2.0 + 12.0 * bulge * bulge;
+	float wide = (2.0 + 12.0 * bulge * bulge) * max(share, 1.0);
 	for (int i = 0; i < 2; i++) {
 		float turn = floor(world_time * 0.8 + hash(vec2(px.y, 3.1 + float(i))) * 7.0);
 		vec2 dice = vec2(px.y + turn * 17.0, float(i) * 5.7 + path.x);
-		if (hash(dice) > 0.28 + 0.3 * bulge) {
+		if (hash(dice) > (0.28 + 0.3 * bulge) * share) {
 			continue;
 		}
 		float long = 2.0 + floor(hash(dice + 1.9) * (2.0 + wide * 0.7));
@@ -415,7 +418,8 @@ void fragment() {
 		inland = INLAND_NONE;
 	}
 	bool drawn_back = inland == INLAND_LAND;
-	int sea = sea_life && rock == CLIFF_NONE && inland == INLAND_NONE ? sea_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), base.rgb) : SEA_NONE;
+	float lift = 0.0;
+	int sea = sea_life && rock == CLIFF_NONE && inland == INLAND_NONE ? sea_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), base.rgb, lift) : SEA_NONE;
 	// A bank's own turf, earth and stones, the rock's and the beach's: toned
 	// as the land is, never drawn over as its grass or its dirt.
 	bool turf = inland == INLAND_BANK || rock == CLIFF_ROCK || rock == CLIFF_TURF || sea == SEA_BEACH;
@@ -539,13 +543,13 @@ void fragment() {
 	// (Never over its foam, its lip or its reeds.)
 	bool open_water = !iced && (inland == INLAND_WATER || sea == SEA_WATER);
 	if (open_water && moon > 0.0) {
-		vec4 silver = moon_stroke(floor(world_pos));
+		vec4 silver = moon_stroke(floor(world_pos), sea == SEA_WATER ? 0.55 + (lift > 0.0 ? 1.45 : lift) : 1.0);
 		base.rgb = mix(base.rgb, silver.rgb / max(world_tone.rgb, vec3(0.05)), silver.a * moon);
 	}
 	POOL_FRAGMENT(own, base.rgb * world_tone.rgb);
 	if (open_water) {
 		// A lamp comes apart on it in level strokes (light_pool.gdshaderinc).
-		flat_here = 2.0;
+		flat_here = 2.0 + 0.2 * lift;
 	}
 	COLOR = vec4(to_canvas(base.rgb), base.a);
 }

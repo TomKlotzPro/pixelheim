@@ -57,6 +57,7 @@ var _air_copy: BackBufferCopy
 var _glow_copy: BackBufferCopy
 var _water_of: MapData
 var _mirror_version := -1
+var _afloat := PackedVector4Array()
 ## The desktop app's wider glow (PIX-227, DesktopLook): the brights marked
 ## last on the layer (after a fresh copy), then spread by a pass alone on a
 ## canvas layer of its own right after this one (its screen copy is the one
@@ -605,6 +606,14 @@ func _mirror_water(view: Array[Vector2]) -> void:
 		if wet:
 			mirror.set_shader_parameter("river_swing", PunyTerrain.RIVER_SWING.get(map.id, 0.0))
 	if reflections.visible:
+		if world.view != null and world.view.afloat != _afloat:
+			_afloat = world.view.afloat.duplicate()
+			var off := world.plane_px()
+			var hulls := PackedVector4Array()
+			for hull in _afloat:
+				hulls.append(hull + Vector4(off.x, off.y, off.x, 0.0))
+			mirror.set_shader_parameter("afloat", hulls)
+			mirror.set_shader_parameter("afloat_count", hulls.size())
 		mirror.set_shader_parameter("view_origin", view[0] + world.plane_px())
 		mirror.set_shader_parameter("view_size", view[1])
 
