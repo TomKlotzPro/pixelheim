@@ -1,6 +1,18 @@
 {
   "releases": [
     {
+      "version": "0.488.0",
+      "date": "2026-12-26",
+      "codename": "Past the Walls",
+      "notes": [
+        "Dungeons are no longer cut out of the dark: past their walls there is rock now, and old things asleep in it. Look twice in the Sea Cave",
+        "Every house has its yard: Vex keeps bees behind the shop, the inn its cart and its trough. And the rain falls out there, not on your bed",
+        "You run now instead of skating, and a roll is a real roll, head over heels",
+        "Villagers and beasts put their feet down where they walk. You bend to what you pick up, chests spring open, and fishing has a rod at last",
+        "The story's dreams and its great scenes are staged anew: closer, slower, and lit by lanterns where it matters"
+      ]
+    },
+    {
       "version": "0.487.0",
       "date": "2026-12-26",
       "codename": "Blow by Blow",
