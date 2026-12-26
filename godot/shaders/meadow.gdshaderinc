@@ -53,9 +53,9 @@ const float WORN_BARE = -0.4;
 // under WORN_DARK, more so over its last WORN_EDGE pixels; its ruts lie where
 // the road's field reads these, a lane of one cell's and a wider road's (some
 // 6 pixels either side of its middle).
-const float WORN_PALE = 0.63;
-const float WORN_DULL = 0.41;
-const float WORN_DARK = 0.24;
+const float WORN_PALE = 0.66;
+const float WORN_DULL = 0.45;
+const float WORN_DARK = 0.28;
 const float WORN_EDGE = 11.0;
 const float RUT_LANE = 0.553;
 const float RUT_ROAD = 0.888;
