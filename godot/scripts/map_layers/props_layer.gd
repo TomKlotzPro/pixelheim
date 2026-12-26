@@ -113,7 +113,7 @@ static func snowy(view: MapView, cell: Vector2i) -> bool:
 
 ## `art`, one of our own things, on `root` with its foot at `at`: its frames
 ## played (the fountain's jet, the flag), its cloth in the wind (`sway`), and
-## seen through round the hero it stands over when it is taller than they are.
+## the hero it stands over seen through it when it is taller than they are.
 ## What has no picture there yet (a mine's coal) is HamletArt's rows, on theirs.
 static func stand_thing(root: Node2D, art: String, at: Vector2) -> Node2D:
 	if not HamletArt.ours(art):

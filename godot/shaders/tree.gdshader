@@ -30,6 +30,19 @@ const float TREE = 30.0;
 const float TRUNK = 0.33;
 const float REACH = 34.0;
 
+// Where the hero's middle is and how hard they push through (SeenThrough: 0
+// at rest): the leaves within SHAKES pixels of it rustle, a sprig at a time,
+// a pixel aside and back, each on its own beat.
+global uniform vec3 rustle;
+const float SHAKES = 20.0;
+const float SPRIG = 4.0;
+
+// Its air, as relief.gdshaderinc's RIM_SIDES and RIM_CORNERS, where the wind
+// has moved it.
+#define TREE_A(dx, dy) texelFetch(TEXTURE, ivec2(corner + clamp(at + vec2(dx, dy), vec2(0.0), last)), 0).a
+#define TREE_SIDES(r) (1.0 - step(0.5, vec4(TREE_A(-(r), 0.0), TREE_A(r, 0.0), TREE_A(0.0, -(r)), TREE_A(0.0, r))))
+#define TREE_CORNERS(r) (1.0 - step(0.5, vec4(TREE_A(-(r), -(r)), TREE_A(r, -(r)), TREE_A(-(r), r), TREE_A(r, r))))
+
 varying vec2 canvas_pos;
 varying float foot;
 varying float lean;
@@ -56,20 +69,26 @@ void fragment() {
 	}
 	float moves = size.y * (size.y < TREE ? 1.0 : 1.0 - TRUNK);
 	at.x -= floor(leans * clamp(1.0 - at.y / moves, 0.0, 1.0) * max(size.y / REACH, 0.7) + 0.5);
+	float near = still ? 0.0 : rustle.z * (1.0 - distance(canvas_pos, rustle.xy) / SHAKES);
+	if (near > 0.0 && at.y < moves) {
+		float beat = fract(sin(dot(floor(at / SPRIG), vec2(12.9898, 78.233))) * 43758.5453);
+		at.x += near > 0.2 + 0.4 * beat ? sign(sin(world_time * 15.0 + beat * 6.28)) : 0.0;
+	}
 	vec2 last = size - 1.0;
 	COLOR = at.x < 0.0 || at.x > last.x ? vec4(0.0) : tint * texelFetch(TEXTURE, ivec2(corner + at), 0);
-	COLOR.a *= wade ? 1.0 : see_through(canvas_pos, foot);
 	NORMAL_MAP = RELIEF_FLAT;
-	rim_open = vec4(0.0);
-	if (light_rim > 0.0 && COLOR.a >= 0.5) {
-		vec4 near = vec4(texelFetch(TEXTURE, ivec2(corner + clamp(at - vec2(1.0, 0.0), vec2(0.0), last)), 0).a,
-			texelFetch(TEXTURE, ivec2(corner + clamp(at + vec2(1.0, 0.0), vec2(0.0), last)), 0).a,
-			texelFetch(TEXTURE, ivec2(corner + clamp(at - vec2(0.0, 1.0), vec2(0.0), last)), 0).a,
-			texelFetch(TEXTURE, ivec2(corner + clamp(at + vec2(0.0, 1.0), vec2(0.0), last)), 0).a);
-		vec4 next = vec4(texelFetch(TEXTURE, ivec2(corner + clamp(at - vec2(2.0, 0.0), vec2(0.0), last)), 0).a,
-			texelFetch(TEXTURE, ivec2(corner + clamp(at + vec2(2.0, 0.0), vec2(0.0), last)), 0).a,
-			texelFetch(TEXTURE, ivec2(corner + clamp(at - vec2(0.0, 2.0), vec2(0.0), last)), 0).a, 1.0);
-		rim_open = rim_sides(near, next, REGION_RECT);
+	rim_out = vec3(0.0);
+	rim_body = vec3(0.0);
+	if (light_rim + sun_rim > 0.0 && COLOR.a >= 0.5) {
+		vec4 far = TREE_SIDES(3.0);
+		vec4 far_corners = TREE_CORNERS(2.0);
+		if (dot(far + far_corners, vec4(1.0)) > 0.0) {
+			rim_out = rim_bend(TREE_SIDES(1.0), TREE_CORNERS(1.0), TREE_SIDES(2.0), far, far_corners, REGION_RECT);
+			rim_body = to_display(texelFetch(TEXTURE, ivec2(corner + clamp(at - round(RIM_IN * rim_out.xy), vec2(0.0), last)), 0).rgb);
+		}
 	}
 	MOONLIT_SKY;
+	if (!wade) {
+		SEE_THROUGH_RIMMED;
+	}
 }

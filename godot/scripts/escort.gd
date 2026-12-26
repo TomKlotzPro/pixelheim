@@ -48,7 +48,7 @@ func _ready() -> void:
 	sprite.position = Vector2(0, PunyArt.lift(BEAST))
 	sprite.play(PunyArt.pick(sprite.sprite_frames, "idle", "down"))
 	add_child(EnemyDrawing.ground_shadow(sprite, 1.0, sprite.position.y))
-	# It stands taller than the hero who walks behind it: it opens round them.
+	# It stands taller than the hero who walks behind it: they are seen through it.
 	var material := Juice.fighter_material()
 	material.set_shader_parameter("stands", -sprite.position.y)
 	sprite.material = material

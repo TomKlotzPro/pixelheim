@@ -38,7 +38,11 @@ void fragment() {
 	} else {
 		NORMAL_MAP = RELIEF_FLAT;
 	}
-	rim_open = relief_form == RELIEF_DOMED && relief_rimmed ? RIM_OPEN(relief_tiles ? 1 : 0) : vec4(0.0);
+	rim_out = vec3(0.0);
+	rim_body = vec3(0.0);
+	if (relief_form == RELIEF_DOMED && relief_rimmed) {
+		RIM_FIND(relief_tiles ? 1 : 0);
+	}
 	if (flat_here > 0.5) {
 		rim_sky = vec3(0.0);
 	} else {

@@ -44,8 +44,8 @@ const ELITE_BODY := 1.2
 ## The box at its feet that meets walls, the hero and its pack.
 const FEET := Vector2(10, 8)
 ## A foe whose head stands higher than this over its feet hides the hero to
-## the eyes from where it stops below them (EnemyStance.stop_at): its body
-## opens round them (fighter.gdshader's `stands`).
+## the eyes from where it stops below them (EnemyStance.stop_at): they
+## are seen through its body (fighter.gdshader's `stands`).
 const HERO_TALL := 30.0
 ## Nor may one drawn wider than this lie right over them (a hound at its dart,
 ## the wyvern's wings).

@@ -1,3 +1,5 @@
+#ifndef MOONLIT_NIGHT
+#define MOONLIT_NIGHT
 // The night's blue over the world: under the open sky (`world_tone`'s w,
 // LightRig.night: 0 in a room or underground; its rgb the night's tone over
 // all) a thing gives up a share of its own colour for the moon's,
@@ -19,7 +21,23 @@ vec3 moonlit_land(vec3 c, float share) {
 	return mix(c, pale * (1.0 + MOON_DEPTH * (pale - 0.5)) * MOONLIT, share);
 }
 
+// How much lighter a figure stands than the land at night, under the open
+// sky, its own colours warmer than the blue ground: the hero and a wolf
+// melted into it. White fur takes this much less of it than black (it stood
+// out as it was, and burnt out by a fire).
+const vec3 NIGHT_LIFT = vec3(1.4, 1.05, 0.5);
+const float LIFT_PALE = 0.7;
+const float LIFT_MOST = 0.9;
+
+// A figure, in the screen's colours: never past its day's (at dusk, half
+// lifted under a light half gone, a fair head glowed).
+vec3 night_lifts(vec3 c) {
+	float dark = 1.0 - LIFT_PALE * smoothstep(0.6, 0.95, dot(c, vec3(0.299, 0.587, 0.114)));
+	return c * min(1.0 + NIGHT_LIFT * dark * world_tone.w, max(LIFT_MOST / world_tone.rgb, vec3(1.0)));
+}
+
 // What stands, in the canvas's.
 vec3 moonlit_thing(vec3 c) {
 	return world_tone.w > 0.0 ? to_canvas(moonlit_land(to_display(c), MOONLIT_STANDS * world_tone.w)) : c;
 }
+#endif

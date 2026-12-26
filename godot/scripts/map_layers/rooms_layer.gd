@@ -157,9 +157,9 @@ static func _shade(root: Node2D, piece: Dictionary, sheets: Dictionary) -> void:
 
 ## The furniture among the actors, sorted by its foot, and everything that
 ## burns or lets the day in. A bed sorts by its head: whoever stands or wakes
-## on its foot is drawn over it. A tall piece opens round the hero behind it,
-## but one with a flame, which is drawn by itself over the dark (_burn): its
-## candles hung in the air before them.
+## on its foot is drawn over it. The hero behind a tall piece is seen through
+## it, but not through one with a flame, which is drawn by itself over the dark
+## (_burn): its candles hung in the air before them.
 static func furnish(view: MapView) -> void:
 	for piece: Dictionary in view.room["pieces"]:
 		var root := Node2D.new()

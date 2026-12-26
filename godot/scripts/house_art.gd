@@ -211,7 +211,7 @@ static func raise(view: MapView, house: Dictionary) -> void:
 
 
 ## `piece` standing among the actors with its foot at `at` (map pixels),
-## see-through round a hero behind it: its shadow on the ground, its flags in
+## a hero behind it seen through it: its shadow on the ground, its flags in
 ## the wind, its chimneys' smoke, and at night its windows lit each at its own
 ## minute of the evening, the lantern by its door, their light on the ground.
 ## `empty`: nobody is home, nothing burns.
@@ -337,9 +337,9 @@ static func rise(piece: String) -> float:
 ## A burnt house or a frame going up (`frames`). A frame stands whole, nobody
 ## walks in it; a ruin is walked round and into: its floor flat on the ground,
 ## its far wall and its near one, knee high, standing among the actors, each on
-## its own foot, see-through round a hero behind it, its coals alight in the dark. What lies on its floor stops
-## nobody, as the ash there never did. A candle burns on Sela's table once the
-## night of the fire is over.
+## its own foot, a hero behind it seen through it, its coals alight in the
+## dark. What lies on its floor stops nobody, as the ash there never did. A
+## candle burns on Sela's table once the night of the fire is over.
 static func lay(view: MapView, frame: Dictionary) -> void:
 	if frame["door"].x < 0:
 		stand(view, frame["piece"], foot_of(frame["rect"]))

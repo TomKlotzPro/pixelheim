@@ -147,8 +147,8 @@ static func foot_of(cell: Vector2i) -> Vector2:
 	return Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE)
 
 
-## `piece` standing among the actors, its foot `at`: seen through round a hero
-## it is tall enough to hide, and what shines of it shining, its light round it.
+## `piece` standing among the actors, its foot `at`: seen through where it is
+## tall enough to hide a hero, and what shines of it shining, its light round it.
 static func stand(view: MapView, piece: String, at: Vector2) -> Sprite2D:
 	var found := DungeonArt.find(view.dressing["look"], piece)
 	var art := found[0]
@@ -162,7 +162,7 @@ static func stand(view: MapView, piece: String, at: Vector2) -> Sprite2D:
 		var lit := WorldArt.sprite(art, found[1], true)
 		lit.material = Lights.unshaded()
 		if out.material == see_through_material():
-			# What shines of it opens round them too (a stair's daylight hid
+			# What shines of it leaves them be too (a stair's daylight hid
 			# whoever stood behind it), as a tent's lamp does; it never moves.
 			sway(lit, {"lit": true, "see": true, "reach": 0.0})
 		out.add_child(lit)

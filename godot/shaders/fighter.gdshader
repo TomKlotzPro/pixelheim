@@ -12,16 +12,15 @@ shader_type canvas_item;
 
 #include "res://shaders/linear.gdshaderinc"
 #define RELIEF_RIM
-// The moon's edge on a figure: brighter than on what stands still, and
-// silver where the night turns that to blue.
-#define RIM_MOON_GLOW vec3(2.5, 2.1, 1.3)
-#define RIM_SUN_MOST 0.66
+// The moon's edge is brighter on a figure than on what stands still, and a
+// pixel less deep.
+#define RIM_MOON_SHARE 0.85
+#define RIM_DEEP 2.0
 #include "res://shaders/relief.gdshaderinc"
 #include "res://shaders/see_through.gdshaderinc"
 
-// One drawn big enough to hide the hero opens round them (body_left).
-// `stands`: how far over its feet its sprite's middle is, in pixels; 0: it
-// never opens.
+// One drawn big enough to hide the hero shows them through it. `stands`: how
+// far over its feet its sprite's middle is, in pixels; 0: it hides nobody.
 uniform float stands = 0.0;
 
 // Whether the lights rim it and the night lifts it: not a floor tile wearing
@@ -52,14 +51,6 @@ uniform vec3 wade_lip : source_color = vec3(0.66, 0.7, 0.5);
 // unshaded. A foe's sprite is centred and never flipped (its sheets are
 // mirrored instead), so a corner grows away from the middle.
 uniform vec4 outline : source_color = vec4(0.0);
-// How much lighter a figure stands than the land at night, under the open
-// sky (`world_tone`'s w, LightRig), its own colours warmer than the blue
-// ground: the hero and a wolf melted into it. White fur takes this much less
-// of it than black (it stood out as it was, and burnt out by a fire), and no
-// lamp brightens it again (rim_sky): it lights the figure as it would by day.
-const vec3 NIGHT_LIFT = vec3(1.4, 1.05, 0.5);
-const float LIFT_PALE = 0.7;
-const float LIFT_MOST = 0.9;
 varying float sprite_y;
 varying float shown_alpha;
 varying vec2 canvas_pos;
@@ -89,11 +80,9 @@ void fragment() {
 	vec4 c = COLOR;  // already the texel times the modulate
 	vec3 lifted = vec3(0.0);
 	if (relief_rimmed && world_tone.w > 0.0) {
-		vec3 shown = to_display(c.rgb);
-		float dark = 1.0 - LIFT_PALE * smoothstep(0.6, 0.95, dot(shown, vec3(0.299, 0.587, 0.114)));
-		// Never past its day's colours: at dusk, half lifted under a light
-		// half gone, a fair head glowed.
-		lifted = to_canvas(shown * min(1.0 + NIGHT_LIFT * dark * world_tone.w, max(LIFT_MOST / world_tone.rgb, vec3(1.0)))) - c.rgb;
+		// No lamp brightens this again (rim_sky): it lights the figure as it
+		// would by day.
+		lifted = to_canvas(night_lifts(to_display(c.rgb))) - c.rgb;
 		c.rgb += lifted;
 	}
 	// Unflashed, untouched: on the linear canvas the round trip isn't exact.
@@ -134,15 +123,19 @@ void fragment() {
 			c.rgb = wade_lip;
 		}
 	}
-	if (stands > 0.0) {
-		c.a *= body_left(canvas_pos, foot);
-	}
 	COLOR = c;
 	NORMAL_MAP = RELIEF_FLAT;
-	rim_open = relief_rimmed && !past ? RIM_OPEN(0) : vec4(0.0);
+	rim_out = vec3(0.0);
+	rim_body = vec3(0.0);
+	if (relief_rimmed && !past) {
+		RIM_FIND(0);
+	}
 	RIM_SKY;
 	rim_sky += lifted;
 	if (outlined) {
 		rim_sky = COLOR.rgb;
+	}
+	if (stands > 0.0) {
+		SEE_THROUGH_RIMMED;
 	}
 }

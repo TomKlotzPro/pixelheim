@@ -29,6 +29,6 @@ void vertex() {
 
 void fragment() {
 	NORMAL_MAP = RELIEF_FLAT;
-	rim_open = RIM_OPEN(0);
+	RIM_FIND(0);
 	MOONLIT_SKY;
 }
