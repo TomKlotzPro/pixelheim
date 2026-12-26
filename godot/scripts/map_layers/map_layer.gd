@@ -65,11 +65,6 @@ static func see_through_material() -> ShaderMaterial:
 	return _see_through
 
 
-## How each kind of thing moves in the wind (shaders/sway.gdshader's
-## uniforms, PIX-521): a reed bed from its foot, see-through round the hero
-## as before. Our own things' cloth and nets are their pictures' own to say
-## (sway_thing), a tent's flaps too (TentArt.pitch).
-const SWAY_REEDS := {"see": true, "reach": 2.0, "span": 20.0}
 
 ## One of our own things' cloth in the wind, by its `sway` boxes: hung from the
 ## top of each (a third box and more go with the second), and seen through

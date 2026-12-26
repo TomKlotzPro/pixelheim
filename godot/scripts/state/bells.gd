@@ -23,9 +23,6 @@ const HOLD := 3
 const DAWN := 4
 ## Each beat by name (the harness reports it).
 const NAMES := {LANTERNS: "lanterns", EMBERS: "embers", HOLD: "hold", DAWN: "dawn"}
-## Who is out on the night by kind of job: the townsfolk's own words for
-## those who only stand and talk.
-const TALKING := ["watch", "lamps", "goose"]
 
 
 static func data() -> Dictionary:

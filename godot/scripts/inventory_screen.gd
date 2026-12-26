@@ -769,12 +769,3 @@ static func keeps(row: Dictionary, pack: InventoryState, progression: Progressio
 	if Catalog.item(item_id).get("quest", false) or Prologue.keeps(progression.prologue, item_id):
 		return "You'd better hold on to that."
 	return ""
-
-
-## The card's thing flies to its place on the hero, whose postmark strikes.
-func _put_on(piece: Dictionary) -> void:
-	for slot: String in GameState.pack.equipped:
-		if GameState.pack.equipped[slot] == piece["uid"]:
-			var at: Array = marks["places"][slot]
-			var from: Array = marks["card"]["icon"]
-			fly(icon_of(piece["itemId"]), Vector2(from[0], from[1]), Vector2(at[0], at[1]))
