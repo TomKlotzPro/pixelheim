@@ -3,7 +3,7 @@
 """
 import math
 import numpy as np
-from kit import C, INK, Cel, grow, rng
+from kit import C, INK, Cel, grow
 
 TURN = 2 * math.pi
 
@@ -57,13 +57,14 @@ def chunk(cel, x, y, r, turn, ramp, tones, which=0):
 
 def puff(cel, x, y, r, ramp, tones, gone=0., turn=0.):
     """A roll of dust, wider than high, lit from the upper left (dark, mid, light); as it goes (`gone`, 0 to 1) it parts
-    into three that dwindle."""
+    into three that dwindle. It never leaves the cel: dust cut straight by its edge would show."""
     X, Y = field(cel)
     parts = [(0, 0, r)] if gone <= 0 else [(r * k * (1 + gone) * math.cos(turn + a), r * k * .7 * math.sin(turn + a), r * size * (1 - gone)) for k, a, size in ((.4, 0, .82), (.62, 2.3, .62), (.7, 4.2, .5))]
     for shade, across in ((1, 1), (0, 1.05), (2, .6)):
         for dx, dy, size in parts:
             if size > 1:
-                px, py = (X - x - dx) * .85, (Y - y - dy) * 1.15
+                wide = min(cel.w / 2, size / .85 + .5)
+                px, py = (X - min(max(x + dx, wide), cel.w - wide)) * .85, (Y - min(y + dy, cel.h - size / 1.15 - .5)) * 1.15
                 ball = np.hypot(px, py) <= size
                 if shade == 0:
                     ball &= np.hypot(px + size * .3, py + size * .4) > size * across
@@ -174,12 +175,11 @@ def stomp(t):
     for pts, way, phase, high in HEAVED:
         up = .5 + .5 * math.sin(TURN * (t - phase))
         plate(cel, tipped(pts, high * up, way), 1.6 + 1.5 * up)
-    for x, phase, r, way in ((8, 0, 2, -.5), (17.5, .5, 2.4, .4)):
-        p = (t + phase) % 1
-        if .15 < p < .9:
-            piece = Cel(24, 24)
-            chunk(piece, x + way * 6 * p, 6.5 - 18 * p * (1 - p), r, phase * 9 + p * 4, 'boulder', (1, 3, 5), int(phase * 4))
-            before(cel, piece, INK)
+    side, p = (1, 2 * t) if t < .5 else (-1, 2 * t - 1)  # one stone at a time, to one side and then to the other
+    piece = Cel(24, 24)
+    p = .15 + .8 * p
+    chunk(piece, 12 + side * (5 + 4.6 * p ** .6), 6.8 - 17 * p * (1 - p), 2.1, side + p * 4, 'boulder', (1, 3, 5), side + 1)
+    before(cel, piece, INK)
     cel.outline()
     return over(dust, crack, cel)
 
@@ -215,16 +215,20 @@ FROZEN = [  # the ice that seizes: where each stands, its lean, how tall, half i
 ]
 
 
-def shatter(whole, seeds, moved, near):
-    """A picture broken at `seeds`: each part goes where `moved(k)` says, and only what is `near` its middle is left of it."""
+def shatter(whole, seeds, moved, near, floor, line):
+    """A picture broken at `seeds`: each part goes where `moved(k)` says, and only what is `near` its middle is left of it.
+    None falls through its own line of ground (`floor` or a little higher) or leaves the cel; a `line` parts it from the next."""
     X, Y = field(whole)
     far = np.stack([np.hypot(X - x, Y - y) for x, y in seeds])
     out = Cel(whole.w, whole.h)
     for k in range(len(seeds)):
         part = Cel(whole.w, whole.h)
         part.c = np.where((far.argmin(0) == k) & (far[k] <= near), whole.c, -1)
-        dx, dy = moved(k)
-        out.put(part, round(dx), round(dy))
+        if part.a.any():
+            (rows,), (cols,), (dx, dy) = np.where(part.a.any(1)), np.where(part.a.any(0)), moved(k)
+            piece = Cel(whole.w, whole.h)
+            piece.put(part, min(max(round(dx), 1 - cols[0]), whole.w - 2 - cols[-1]), min(round(dy), floor - k * 2 % 3 - rows[-1]))
+            before(out, piece, line)
     return out
 
 
@@ -248,7 +252,7 @@ def ice_crystals(t):
             air.line(16 + far * math.cos(a), 20 + far * math.sin(a), 16 + (far + 4 - 9 * t) * math.cos(a), 20 + (far + 4 - 9 * t) * math.sin(a), C('ice', 5 if t < .2 else 4))
     else:
         p = (t - .6) / .4
-        cel = shatter(standing(1), ICE_BREAKS, lambda k: ((ICE_BREAKS[k][0] - 16) * (.14 + .22 * p), min(29.5 - ICE_BREAKS[k][1], 26 * p * p - 2 * (k % 2))), 5 - 4 * p)
+        cel = shatter(standing(1), ICE_BREAKS, lambda k: ((ICE_BREAKS[k][0] - 16) * (.14 + .22 * p), 26 * p * p - 2 * (k % 2)), 5 - 3.4 * p, 30, C('ice', 0))
     cel.outline()
     return over(air, cel)
 
@@ -286,11 +290,11 @@ def rock_spike(t):
     tooth(cel, 16, foot + 1, up, 1, 0)
     if t > .5:
         p = (t - .5) / .5
-        cel = shatter(cel, ROCK_BREAKS, lambda k: ((ROCK_BREAKS[k][0] - 16) * (.25 + .8 * p) + (k % 3 - 1) * 2 * p, min(foot - 1 - k % 3 - ROCK_BREAKS[k][1], 40 * p * p - 2 * (1 - p) * (k % 2))), 6 - 4.6 * p)
+        cel = shatter(cel, ROCK_BREAKS, lambda k: ((ROCK_BREAKS[k][0] - 16) * (.25 + 1.3 * p) + (k % 3 - 1) * 2 * p, 40 * p * p - 2 * (1 - p) * (k % 2)), 6 - 4 * p, foot + 1, INK)
     if back > .1:
         tooth(cel, 25.5, foot, .5 * up * back, .5, .12)
         tooth(cel, 7, foot, .36 * up * back, .45, -.2)
-    for k, (way, high, r) in enumerate(((-13, 20, 3), (12, 25, 2.2), (8, 13, 2.6), (-8, 30, 1.8))):
+    for k, (way, high, r) in enumerate(((-10.5, 20, 3), (10.5, 25, 2.2), (8, 13, 2.6), (-7, 28, 1.8))):
         p = t * 1.5 + .16
         if p < 1:
             piece = Cel(32, 40)
@@ -400,24 +404,22 @@ def hoop(cel, y, r, belly, tones):
 
 
 def divine_heal(t):
-    """A hoop of gold light rises round the hero, threads of light ahead of it, and opens into rays over the head."""
+    """A hoop of gold light rises round the hero, threads of light ahead of it, and rays leave it over the head."""
     back, cel = Cel(32, 40), Cel(32, 40)
     for x, late, tall in ((2, .1, 9), (6, 0, 15), (10, .14, 7), (22, .05, 9), (25, -.03, 16), (29, .13, 10)):
         p = (t - late) / .5
         if 0 < p < 1:
             shaft(back, x, 32 - 30 * p ** .75, tall * math.sin(math.pi * min(1, .15 + p * .85)))
-    if t < .57:
-        hoop(cel, key(t, (0, 35), (.09, 33), (.55, 7)), key(t, (0, 10), (.12, 14), (.4, 12), (.55, 7)), 4, (5, 4, 3))
-    else:
-        p = (t - .57) / .43
-        for k in range(13):
-            a, great = math.pi * (.08 + .07 * k), k % 2 == 0
-            near, long = 8.5 + 4.5 * p ** .7, (7.5 if great else 3.5) * max(0, 1 - p) ** .8
+    if t < .7:
+        hoop(cel, key(t, (0, 35), (.09, 33), (.54, 8)), key(t, (0, 10), (.12, 14), (.4, 12), (.54, 7), (.7, 8)), 4 if t < .6 else 2, (5, 4, 3))
+    if t > .54:
+        p = (t - .54) / .46
+        for k in range(9):  # five great ones, four lesser between
+            a, great = math.pi * k / 8, k % 2 == 0
+            near, long, wide = (9 if great else 8) + 5 * p ** .7, (5.6 if great else 3) * max(0, 1 - p) ** .7, (1.7 if great else 1) * max(0, 1 - p) ** .5
             ux, uy = -math.cos(a), -math.sin(a)
-            if long > .7:
-                wide = 1.1 * (1 - p) if great else .5
-                facet(cel, [(16 + ux * near - uy * wide, 12.5 + uy * near + ux * wide), (16 + ux * (near + long), 12.5 + uy * (near + long)), (16 + ux * near + uy * wide, 12.5 + uy * near - ux * wide)], 'gold', 3)
-                cel.line(math.floor(16 + ux * near), math.floor(12.5 + uy * near), math.floor(16 + ux * (near + long * .7)), math.floor(12.5 + uy * (near + long * .7)), C('gold', 5 if p < .6 else 4 if p < .85 else 3))
+            for r in np.arange(near, near + long, .5):
+                bit(cel, 16 + ux * r, 16 + uy * r, max(1, round(wide * (1 - .8 * (r - near) / long))), C('gold', 5 if p < .3 and r < near + long * .5 else 4 if p < .6 else 3))
     for x, late in ((7.5, .3), (25, .42), (4.5, .55), (28, .5), (12, .62), (21, .7)):
         p = (t - late) / .42
         if 0 < p < 1:
@@ -482,7 +484,7 @@ def light_barrier(t):
     def edge(u, out=0.):
         """How far out and how high the edge is, `u` of the way from the foot to the point."""
         y = high * (1 - 2 * u)
-        return math.sqrt(max(0, (bend + out) ** 2 - y ** 2)) - bend + wide, mid + y * (1 + out / high)
+        return math.sqrt(max(0, (bend + out) ** 2 - y ** 2)) - bend + wide, mid + y
     for side in (-1, 1):
         for u in np.arange(0, min(1, shut) + .001, .006):
             if gone and math.sin(u * 19 + side) * .5 + .5 < gone * 1.15:
@@ -497,7 +499,7 @@ def light_barrier(t):
     if .2 < t < .92:  # the beads it is set in, a light running up them from the foot
         for side in (-1, 1):
             for k in range(8):
-                u = (k + .6) / 8.2
+                u = (k + 1) / 9
                 far, y = edge(u)
                 slope = high * (1 - 2 * u) / bend
                 away, wave = 3.4 + 2.4 * gone, math.cos(TURN * (u * .9 - (t - .2) * 1.7))
@@ -526,7 +528,7 @@ def heat(size, beat, long=1.):
     for (way, tall, when), lo, hi in zip(TONGUES, dips, dips[1:]):
         tall *= long * (1 + .22 * math.sin(TURN * (beat + when)))
         bx, by = body(way)
-        tip = (bx + math.sin(way) * tall * .42, by - math.cos(way) * tall * .3 - tall * .75)
+        tip = (bx + math.sin(way) * tall * .28, by - math.cos(way) * tall * .3 - tall * .75)
         for start, end, pull in ((body(lo), tip, .7), (tip, body(hi), .3)):
             mid = (start[0] * pull + end[0] * (1 - pull), start[1] * (1 - pull) * .9 + end[1] * (1 - (1 - pull) * .9))
             if way > 0:
@@ -542,35 +544,35 @@ def muscle_up(t):
     if t < .26:
         p = t / .26
         for k in range(8):  # what is drawn in: long at first, short and hot at the end
-            a = TURN * (k + .5 * (k % 2)) / 8 + .7 * p
-            far, long = 16 - 7 * p, (9 if k % 2 else 6) - 3 * p
+            a = TURN * k / 8 + .3 + .7 * p
+            far, long = 10 - 4 * p, (5 if k % 2 else 3.6) + 1.5 * p
             for j in np.arange(0, long, .5):
                 b, r = a - .055 * j, far + j
-                bit(cel, 16 + math.cos(b) * r, 23 + math.sin(b) * r * 1.1, 2 if j < long * .45 else 1, C('red', 4 if j < long * .3 and p > .3 else 3 if j < long * .65 else 2))
+                bit(cel, 16 + math.cos(b) * r, 22 + math.sin(b) * r * 1.1, 2 if j < long * .45 else 1, C('red', 4 if j < long * .3 and p > .3 else 3 if j < long * .65 else 2))
         return cel
     p = (t - .26) / .74
-    size = key(p, (0, .8), (.12, 1.02), (1, 1.2))
+    size = key(p, (0, .8), (.12, 1), (1, 1.12))
     long = key(p, (0, .6), (.12, 1.15), (.5, .95), (1, .7))
     X, Y = field(cel)
     for k, tone in ((1, 2), (.84, 3), (.7, 4)):
         facet(cel, heat(size * k, p * 2.2, long * k), 'red', tone)
     gone = max(0, p - .1) / .9  # it opens from the middle: the hero is seen, then only the ends of the tongues are left
-    hollow = np.hypot((X - 16) / (7.6 + 8 * gone), np.minimum(0, Y - 25 + 4 * gone) / (13 + 10 * gone)) < 1
+    hollow = np.hypot((X - 16) / (7.6 + 6 * gone), np.minimum(0, Y - 25 + 4 * gone) / (13 + 7.6 * gone)) < 1
     cel.c = np.where(hollow | (Y > 38 - 13 * gone), -1, cel.c)
     cel.outline()
     if p < .5:
-        ring(air, 35, 10 + 11 * p, 3.2 + 2.6 * p, C('red', 4 if p < .2 else 3), C('red', 2), thick=2 if p < .2 else 1)
+        ring(air, 35, 10 + 9 * p, 2.6 + 1.6 * p, C('red', 4 if p < .2 else 3), C('red', 2), thick=2 if p < .2 else 1)
     return over(air, cel)
 
 
 def haste(t):
     """The hours of a great dial stand round the hero; its hand runs round them faster and faster, a tail of light behind it."""
-    air, cel = Cel(32, 40), Cel(32, 40)
+    cel = Cel(32, 40)
     X, Y = field(cel)
     cx, cy = 16, 22
     turned = 2.75 * key(t, (0, .04), (.3, .2), (.55, .48), (.8, .86), (1, 1.2))
     out = max(0, t - .78) / .22
-    far = np.hypot(X - cx, Y - cy) - 2.5 * out
+    far = np.hypot(X - cx, Y - cy) - 1.2 * out
     behind = (turned - np.arctan2(X - cx, cy - Y) / TURN) % 1  # how much of a turn ago the hand was there
     tail = min(.72, turned * .9) * (1 - .5 * out)
     for wide, share, tone in ((2, 1, 2), (1.4, .62, 3), (.8, .3, 4)):  # the light behind the hand, thick by it and drawn to a point
@@ -578,18 +580,18 @@ def haste(t):
     if out < .7:
         for k in range(12):  # the hours
             a = TURN * k / 12
-            r = 12.6 + 2.5 * out
+            r = 12.6 + 1.2 * out
             x, y = math.floor(cx + r * math.sin(a)), math.floor(cy - r * math.cos(a))
             big = k % 3 == 0
-            cel.rect(x - (x >= cx) * 0, y, x + big, y + big, C('blue', 4 if (turned - k / 12) % 1 < .2 and turned > k / 12 else 3))
-        for a, long, wide, tone in ((TURN * (turned / 12 + .8), 8.5, 1.1, 3), (TURN * turned, 15.6, 1.5, 4)):  # its hands, from the heart out
+            cel.rect(x, y, x + big, y + big, C('blue', 4 if (turned - k / 12) % 1 < .2 and turned > k / 12 else 3))
+        for a, long, wide, tone in ((TURN * (turned / 12 + .8), 8.5, 1.1, 3), (TURN * turned, 14.6, 1.5, 4)):  # its hands, from the heart out
             piece, along, across = Cel(32, 40), (math.sin(a), -math.cos(a)), (math.cos(a), math.sin(a))
             facet(piece, [(cx + along[0] * r + across[0] * w, cy + along[1] * r + across[1] * w) for r, w in ((0, .5), (long * .72, wide), (long, 0), (long * .72, -wide), (0, -.5))], 'blue', tone)
             for r in np.arange(1, long - .5, .5):
                 bit(piece, cx + r * along[0], cy + r * along[1], 1, C('blue', tone))
             before(cel, piece, C('blue', 0))
     cel.outline(C('blue', 0))
-    return over(air, cel)
+    return cel
 
 
 # What hangs over a foe's head, and the mound of one that digs.
@@ -631,13 +633,13 @@ def clock_mark(t):
 def mound(t):
     """The ground humped up over a digger: slabs of unlike sizes that shift against each other, a black crack between."""
     cel = Cel(16, 16)
-    up = .5 + .5 * math.sin(TURN * t)
+    up, back = .5 + .5 * math.sin(TURN * t), .5 + .5 * math.cos(TURN * t)
     facet(cel, [(1.2, 13), (2.6, 10.4), (5, 8), (11, 8.6), (13.4, 10.8), (14.6, 13), (12.6, 14), (9, 13.2), (6, 14.4), (3, 13.6)], 'soil', 1)
     facet(cel, [(1.2, 13), (2.6, 10.4), (5, 8), (7, 9), (4, 13)], 'soil', 3)
     facet(cel, [(4, 12), (7, 4.6), (10.4, 7), (12, 11), (8, 13)], 'ink', 0)
-    plate(cel, tipped([(9.4, 10.2), (10, 7.4), (13, 8.6), (13.2, 11)], 1.8 * (1 - up), -1.9), 1.4, 3)
+    plate(cel, tipped([(9.4, 10.2), (10, 7.4), (13, 8.6), (13.2, 11)], 1.8 * back, -1.9), 1.4, 3)
     plate(cel, tipped([(2.6, 11), (3.8, 7), (7.4, 5), (8.8, 6.6), (7.6, 10.8)], 1.3 * up, -.9), 1.8)
-    plate(cel, tipped([(6.4, 12.4), (9, 10.8), (11.6, 12), (9, 13.4)], 1.4 * (1 - up), -1.5), 1)
+    plate(cel, tipped([(6.4, 12.4), (9, 10.8), (11.6, 12), (9, 13.4)], 1.4 * (1 - back), -1.5), 1)
     cel.outline()
     return cel
 
@@ -649,9 +651,9 @@ SPELLS = {
     'ice_crystals': {'frames': [ice_crystals(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [16, 18], 'ground': 10},
     'rock_spike': {'frames': [rock_spike(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [16, 26], 'ground': 10},
     'rock_shards': {'frames': [rock_shards(i / 9) for i in range(10)], 'fps': 20, 'glow': False, 'at': [24, 27], 'ground': 9},
-    'divine_heal': {'frames': [divine_heal(i / 11) for i in range(12)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
+    'divine_heal': {'frames': [divine_heal(i / 11) for i in range(11)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
     'vitality_heal': {'frames': [vitality_heal(i / 12) for i in range(13)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
-    'light_barrier': {'frames': [light_barrier(i / 13) for i in range(14)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
+    'light_barrier': {'frames': [light_barrier(i / 13) for i in range(13)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
     'muscle_up': {'frames': [muscle_up(i / 12) for i in range(12)], 'fps': 14, 'glow': False, 'at': [16, 24], 'ground': 11},
     'haste': {'frames': [haste(i / 13) for i in range(14)], 'fps': 14, 'glow': False, 'at': [16, 24]},
     'roar_mark': {'frames': [roar_mark(i / 6) for i in range(6)], 'fps': 10, 'loop': True, 'glow': False, 'at': [8, 8]},
