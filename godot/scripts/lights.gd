@@ -18,10 +18,11 @@ const MORNING := Color(1.04, 0.94, 0.76)
 const GOLD := Color(1.06, 0.97, 0.82)
 ## The evening, two hours of it (PIX-526: dusk was one flat orange wash):
 ## peach at six, rose at seven, violet at eight; then a deep blue night the
-## lights cut through.
+## lights cut through. The rose is an ember's, not a sweet's: on our pale
+## roads the old one (0.96, 0.7, 0.72) came out salmon pink.
 const PEACH := Color(1.0, 0.84, 0.68)
-const ROSE := Color(0.96, 0.7, 0.72)
-const VIOLET := Color(0.62, 0.52, 0.78)
+const ROSE := Color(0.85, 0.665, 0.665)
+const VIOLET := Color(0.55, 0.49, 0.68)
 const NIGHT := Color(0.28, 0.345, 0.6)
 ## Under the mountain and in caves: a cold dark the torches warm.
 const UNDERGROUND := Color(0.36, 0.34, 0.46)

@@ -371,7 +371,7 @@ static func frames(spec: Dictionary) -> SpriteFrames:
 		return _frames_cache[key]
 	if FigureArt.ours(spec):
 		var drawn := sheet_texture(spec)
-		_frames_cache[key] = FigureArt.cut(drawn, _mirrored(drawn), FigureArt.about(spec["sheet"]))
+		_frames_cache[key] = FigureArt.cut(drawn, mirrored(drawn), FigureArt.about(spec["sheet"]))
 		return _frames_cache[key]
 	var family: Dictionary = FAMILIES[spec["family"]]
 	var layout: Dictionary = LAYOUTS.get(spec["sheet"], {})
@@ -409,7 +409,7 @@ static func frames(spec: Dictionary) -> SpriteFrames:
 				row += int(family["attack_row_offset"])
 			if row < 0 or (row + 1) * size > texture.get_height():
 				continue
-			_add(sheet, "%s_%s" % [anim, dir], _mirrored(texture) if flipped else texture, size, row, drawn, def[1], def[2], flipped, layout.get("cells", {}).get(dir, {}) if attacks else {})
+			_add(sheet, "%s_%s" % [anim, dir], mirrored(texture) if flipped else texture, size, row, drawn, def[1], def[2], flipped, layout.get("cells", {}).get(dir, {}) if attacks else {})
 		# The ways between the four, where the family draws them: only the
 		# walk and the stand (a swing, a hurt, a fall face one of the four).
 		if anim in BETWEEN_ANIMS and not layout.has("rows"):
@@ -440,7 +440,7 @@ static var _flipped := {}
 
 
 ## A sheet mirrored left to right, for the directions Shade drew one side of.
-static func _mirrored(texture: Texture2D) -> Texture2D:
+static func mirrored(texture: Texture2D) -> Texture2D:
 	if not _flipped.has(texture):
 		# A copy: headless, get_image hands back the texture's own image,
 		# and flipping that would turn the sheet itself round.
