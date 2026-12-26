@@ -165,7 +165,8 @@ static func _decor_hamlet(view: MapView) -> void:
 					if piece.get("candle", false):
 						PropsLayer.burn(view, root, root.get_child(0), art)
 					if piece.has("fire"):
-						CampsLayer.add_fire(view, root, cell, piece["fire"], Rect2(piece["fire"] - Vector2(4, 2), Vector2(9, 3)))
+						var at: Vector2 = Vector2(cell * TILE) + piece["fire"] - root.position
+						CampsLayer.add_fire(view, root, cell, at, Rect2(at - Vector2(4, 2), Vector2(9, 3)))
 
 
 ## A picture lying flat on the ground, its top left at `at`.
