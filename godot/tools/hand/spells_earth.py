@@ -546,7 +546,7 @@ def heat(size, beat, long=1.):
             start, end = (foot, tip) if rising else (tip, foot)
             for u in (0, .25, .5, .75):
                 edge.append(tuple((1 - u) ** 2 * p + 2 * u * (1 - u) * m + u * u * q for p, m, q in zip(start, mid, end)))
-    return edge + [(25, 38), (7, 38)]
+    return edge + [(23, 36), (9, 36)]
 
 
 def muscle_up(t):
@@ -592,13 +592,12 @@ def haste(t):
         a, r, big = TURN * k / 12, 12.6 + 1.2 * out, k % 3 == 0 and out < .5
         x, y = math.floor(cx + r * math.sin(a)), math.floor(cy - r * math.cos(a))
         cel.rect(x, y, x + big, y + big, C('blue', 4 if (turned - k / 12) % 1 < .2 and turned > k / 12 else 3))
-    if out < 1:
-        for a, long, wide, tone in ((TURN * (turned / 12 + .8), 8.5 * (1 - .5 * out), 1.1, 3), (TURN * turned, 14.6 * (1 - .5 * out), 1.5, 4)):  # its hands, from the heart out
-            piece, along, across = Cel(32, 40), (math.sin(a), -math.cos(a)), (math.cos(a), math.sin(a))
-            facet(piece, [(cx + along[0] * r + across[0] * w, cy + along[1] * r + across[1] * w) for r, w in ((0, .5), (long * .72, wide), (long, 0), (long * .72, -wide), (0, -.5))], 'blue', tone)
-            for r in np.arange(1, long - .5, .5):
-                bit(piece, cx + r * along[0], cy + r * along[1], 1, C('blue', tone))
-            before(cel, piece, C('blue', 0))
+    for a, long, wide, tone in ((TURN * (turned / 12 + .8), 8.5 * (1 - .5 * out), 1.1, 3), (TURN * turned, 14.6 * (1 - .5 * out), 1.5, 4)):  # its hands, from the heart out
+        piece, along, across = Cel(32, 40), (math.sin(a), -math.cos(a)), (math.cos(a), math.sin(a))
+        facet(piece, [(cx + along[0] * r + across[0] * w, cy + along[1] * r + across[1] * w) for r, w in ((0, .5), (long * .72, wide), (long, 0), (long * .72, -wide), (0, -.5))], 'blue', tone)
+        for r in np.arange(1, long - .5, .5):
+            bit(piece, cx + r * along[0], cy + r * along[1], 1, C('blue', tone))
+        before(cel, piece, C('blue', 0))
     cel.outline(C('blue', 0))
     return cel
 
