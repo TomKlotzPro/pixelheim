@@ -397,7 +397,7 @@ func _spread(body: Enemy, spread: Dictionary) -> Array:
 ## them (PIX-503).
 func _leap(from: Enemy, to: Enemy, struck_by: Dictionary) -> void:
 	var start := from.global_position + (Vector2(0, -Reach.TILE) if from == to else Vector2.ZERO)
-	world.fx.skills.swing(art["attack"], start, to, to.global_position, LEAP_SECONDS, Color.WHITE, String(struck_by["fly"]))
+	world.fx.skills.swing(art["attack"], start, to, to.global_position, LEAP_SECONDS, String(struck_by["fly"]))
 	var aimed := to.get_instance_id()
 	get_tree().create_timer(LEAP_SECONDS, false).timeout.connect(func() -> void:
 		var there := instance_from_id(aimed) as Enemy
@@ -1380,12 +1380,11 @@ func _loose() -> void:
 	var foe: Node2D = null if in_reach.is_empty() else in_reach[0]
 	var miss := global_position + facing * Reach.px(Reach.swing(art["attack"]))
 	var own := String(blow.get("fly", ""))
-	var tint := Juice.ARCANE if art["attack"] == "staff" and own == "" else Color.WHITE
 	# A piercing bolt flies on through its foe as far as it reaches.
 	if (blow.get("spread", {}) as Dictionary).get("kind", "") == "pierce":
 		miss = global_position + (facing if foe == null else global_position.direction_to(foe.global_position)) * Reach.px(blow["spread"])
 		foe = null
-	_loosed = world.fx.skills.swing(art["attack"], global_position, foe, miss if foe == null else foe.global_position, frame_seconds, tint, own)
+	_loosed = world.fx.skills.swing(art["attack"], global_position, foe, miss if foe == null else foe.global_position, frame_seconds, own)
 
 
 ## The swing's arc, a breath long, in the weapon's colour.

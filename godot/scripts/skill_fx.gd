@@ -62,17 +62,17 @@ func cast(skill: Dictionary, hero: Player, targets: Array) -> bool:
 
 
 ## The weapon's own (skill_fx's swings: the bow's arrow, the staff's bolt)
-## from the hero to `target` (or `end`, a miss) in `seconds`, tinted
+## from the hero to `target` (or `end`, a miss) in `seconds`
 ## (PIX-410: a blow from afar is seen crossing the gap). False when the
 ## weapon has none, or with motion reduced.
 ## `strip` in place of the weapon's own (a chain's last bolt).
-func swing(weapon: String, from: Vector2, target: Node2D, end: Vector2, seconds: float, tint := Color.WHITE, strip := "") -> bool:
+func swing(weapon: String, from: Vector2, target: Node2D, end: Vector2, seconds: float, strip := "") -> bool:
 	if strip == "":
 		strip = String(ItemIcons.skill_fx().get("swings", {}).get(weapon, ""))
 	_note(strip)
 	if strip == "" or GameState.settings.reduce_motion:
 		return false
-	return fly(strip, from, target, end, seconds, "", tint)
+	return fly(strip, from, target, end, seconds)
 
 
 ## A landed blow's small impact on whoever took it (Enemy.take_hit,
@@ -95,8 +95,9 @@ func play(strip: String, on: Node2D, at := Vector2.ZERO, alpha := 1.0) -> Animat
 	var sprite := _take(strip, frames)
 	if is_instance_valid(on):
 		sprite.set_meta("on", on)
+		sprite.set_meta("strip", strip)
 		at = on.global_position
-	sprite.position = (at + _on(on)).round()
+	sprite.position = (at + _on(on, strip)).round()
 	sprite.modulate.a = alpha
 	sprite.play()
 	return sprite
@@ -106,30 +107,33 @@ func play(strip: String, on: Node2D, at := Vector2.ZERO, alpha := 1.0) -> Animat
 func _process(_delta: float) -> void:
 	for sprite in _pool:
 		if sprite.visible and sprite.has_meta("on") and is_instance_valid(sprite.get_meta("on")):
-			sprite.position = ((sprite.get_meta("on") as Node2D).global_position + _on(sprite.get_meta("on"))).round()
+			sprite.position = ((sprite.get_meta("on") as Node2D).global_position + _on(sprite.get_meta("on"), sprite.get_meta("strip"))).round()
 
 
-static func _on(who: Variant) -> Vector2:
-	return (who as Enemy).chest if who is Enemy else ON_BODY
+## Where on `who` a strip plays, from their feet: on their body, or standing
+## on the ground there, for one that does (its "ground").
+static func _on(who: Variant, strip := "") -> Vector2:
+	var body: Vector2 = (who as Enemy).chest if who is Enemy else ON_BODY
+	var ground: float = ItemIcons.spell(strip).get("ground", 0.0)
+	return body if ground == 0.0 else Vector2(body.x, FigureArt.GROUND - ground)
 
 
 ## A looping strip flying from `from` to `target` (where it is as it flies;
 ## `end` once it's gone, or for a miss) in `seconds`, turned by quarter turns
-## the way it goes (Shade draws them pointing up), then `hit` where it lands.
-func fly(strip: String, from: Vector2, target: Node2D, end: Vector2, seconds: float, hit := "", tint := Color.WHITE) -> bool:
+## the way it goes (they are drawn pointing up), then `hit` where it lands.
+func fly(strip: String, from: Vector2, target: Node2D, end: Vector2, seconds: float, hit := "") -> bool:
 	var frames := _frames(strip, true)
 	if frames == null:
 		return false
-	_flight(_take(strip, frames), from, target, end, seconds, hit, tint)
+	_flight(_take(strip, frames), from, target, end, seconds, hit)
 	return true
 
 
 ## The flight itself (the test flies a sprite of its own).
-func _flight(sprite: AnimatedSprite2D, from: Vector2, target: Node2D, end: Vector2, seconds: float, hit := "", tint := Color.WHITE) -> void:
+func _flight(sprite: AnimatedSprite2D, from: Vector2, target: Node2D, end: Vector2, seconds: float, hit := "") -> void:
 	var goal := _goal(target, end)
 	var aimed := _id(target)
 	sprite.rotation = snappedf((goal.call() - from).angle() + PI / 2.0, PI / 2.0)
-	sprite.modulate = tint
 	var path := func(t: float) -> void: sprite.position = (from.lerp(goal.call(), t) + ON_BODY).round()
 	path.call(0.0)
 	sprite.play()
@@ -195,7 +199,7 @@ func _take(strip: String, frames: SpriteFrames) -> AnimatedSprite2D:
 	sprite.sprite_frames = frames
 	sprite.animation = &"default"
 	sprite.frame = 0
-	# Bright at night: a glow added as light, the rest as Shade drew them.
+	# Bright at night: a glow added as light, the rest as they are drawn.
 	var ours := ItemIcons.spell(strip)
 	var glows: bool = ours["glow"] if not ours.is_empty() else strip in ItemIcons.skill_fx().get("glow", [])
 	sprite.material = Lights.glow() if glows else Lights.unshaded()

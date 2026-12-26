@@ -264,7 +264,7 @@ def divine_fire():
             bands(cel, pool, LIGHT[1:4] if i < 4 else LIGHT[1:3], (0, .6, 1.2))
             cel.fill((pool > 0) & stood, *LIGHT[3])
         frames.append(clean(cel))
-    return {'frames': frames, 'fps': 18, 'glow': False, 'at': [20, 34]}
+    return {'frames': frames, 'fps': 18, 'glow': False, 'at': [20, 34], 'ground': 10}
 
 
 def sun_burst():
@@ -360,7 +360,7 @@ def thunder():
                 px, py = round(19 + dx * u ** .8), round(foot - 1 - 4 * up * u * (1 - u))
                 cel.rect(px, py, px + 1, py + 1, C(*(STORM[1] if u < .45 else LIGHT[1] if u < .75 else LIGHT[0])))
         frames.append(cel)
-    return {'frames': frames, 'fps': 20, 'glow': False, 'at': [20, 34]}
+    return {'frames': frames, 'fps': 20, 'glow': False, 'at': [20, 34], 'ground': 9}
 
 
 SPELLS = {f.__name__: f() for f in (flame, embers, smoke, fireball, fire_arrow, fire_burst, divine_fire, sun_burst, light_ring, spark, thunder)}
