@@ -378,7 +378,7 @@ func shown() -> Array[Rect2]:
 
 
 ## Where what rises over the world may still go (PIX-345: the Victory card
-## stood on a boss's win; Hud.title_card stands clear of it): each of shown
+## stood on a boss's win; HudCards.title_card stands clear of it): each of shown
 ## up as far as it may yet rise and step up.
 func reach() -> Array[Rect2]:
 	var out: Array[Rect2] = []

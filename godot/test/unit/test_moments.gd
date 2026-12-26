@@ -68,7 +68,7 @@ class CalmFoes extends Foes:
 		return false
 
 
-class CardHud extends Hud:
+class FakeCards extends HudCards:
 	var card := true
 
 	func card_up() -> bool:
@@ -80,7 +80,8 @@ class CardHud extends Hud:
 class FellWorld extends "res://test/bare_world.gd":
 	func _init() -> void:
 		foes = CalmFoes.new()
-		hud = CardHud.new()
+		hud = Hud.new()
+		hud.cards = FakeCards.new(hud)
 
 
 ## PIX-378: the Hollow King's fall ended the fight, and the level's plate
@@ -98,17 +99,17 @@ func test_a_level_waits_out_a_victory_card() -> void:
 	var level := "Level up: you are now level 17. +3 stat points and +1 skill point to spend."
 	messages.log_lines([level], true)
 	assert_eq(messages._message_now, "", "not under the Victory card")
-	world.hud.card = false
+	world.hud.cards.card = false
 	messages.update()
 	assert_eq(messages._message_now, level, "said once it has gone")
 	messages.clear()
 	messages.log_lines([level], true)
 	assert_eq(messages._message_now, level, "no card yet: said at once")
-	world.hud.card = true
+	world.hud.cards.card = true
 	messages.make_way()
 	assert_eq(messages._message_now, "", "the card up: it makes way")
 	assert_eq(messages.message_box.modulate.a, 0.0, "its plate gone")
-	world.hud.card = false
+	world.hud.cards.card = false
 	messages.update()
 	assert_eq(messages._message_now, level, "said in full after the card")
 
@@ -118,7 +119,7 @@ func test_a_level_waits_out_a_victory_card() -> void:
 ## they still wait; other words stay.
 func test_a_refusal_proved_wrong_leaves_the_plate() -> void:
 	var world: FellWorld = add_child_autofree(FellWorld.new())
-	world.hud.card = false
+	world.hud.cards.card = false
 	var hud: CanvasLayer = add_child_autofree(CanvasLayer.new())
 	var messages: Messages = add_child_autofree(Messages.new())
 	messages.world = world
@@ -144,7 +145,7 @@ func test_a_refusal_proved_wrong_leaves_the_plate() -> void:
 ## word without one stays.
 func test_a_refusal_goes_once_it_no_longer_holds() -> void:
 	var world: FellWorld = add_child_autofree(FellWorld.new())
-	world.hud.card = false
+	world.hud.cards.card = false
 	var hud: CanvasLayer = add_child_autofree(CanvasLayer.new())
 	var messages: Messages = add_child_autofree(Messages.new())
 	messages.world = world
@@ -180,7 +181,7 @@ func _chips(messages: Messages) -> Array:
 ## A quest done takes what the log says of its count with it, no other's.
 func test_a_quest_done_takes_its_hand_in_line_with_it() -> void:
 	var world: FellWorld = add_child_autofree(FellWorld.new())
-	world.hud.card = false
+	world.hud.cards.card = false
 	var hud: CanvasLayer = add_child_autofree(CanvasLayer.new())
 	var messages: Messages = add_child_autofree(Messages.new())
 	messages.world = world
@@ -210,13 +211,13 @@ func test_a_kills_line_is_not_said_on_another_map() -> void:
 	var mastery := "Mastery: Beast Slayer I. +5% damage against beasts."
 	messages.log_lines([mastery], true, true)
 	assert_eq(_chips(messages), [], "it waits out the card")
-	world.hud.card = false
+	world.hud.cards.card = false
 	messages.update()
 	assert_eq(_chips(messages), [mastery], "and is said where the beast fell")
 	messages.clear()
-	world.hud.card = true
+	world.hud.cards.card = true
 	messages.log_lines([mastery], true, true)
 	world.map.id = "town"
-	world.hud.card = false
+	world.hud.cards.card = false
 	messages.update()
 	assert_eq(_chips(messages), [], "the hero gone from there: never said late")

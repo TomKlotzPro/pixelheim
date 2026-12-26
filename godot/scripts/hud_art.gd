@@ -12,7 +12,7 @@ const FIGURE := 15
 const ON_BRASS := Color("fff0c4")
 
 static var _doc := {}
-## The pieces asked for, kept: one drawn by hand (Hud.SkyClock) is gone before
+## The pieces asked for, kept: one drawn by hand (SkyClock) is gone before
 ## it shows if nothing holds it.
 static var _kept: Dictionary[String, Texture2D] = {}
 

@@ -308,10 +308,10 @@ func _process(delta: float) -> void:
 	if player == null or player.dead:
 		return
 	interaction.update_prompt()
-	hud.update_nameplate()
+	hud.nameplate.update_nameplate()
 	stage.run_clocks(delta)
 	messages.update()
-	hud.next_hint()
+	hud.hints.next_hint()
 	# The boss slayer's edge (PIX-232) wears down while the world runs.
 	GameState.spoils.tick_slayer(delta)
 	hud.update_edge()
@@ -331,12 +331,12 @@ func _process(delta: float) -> void:
 		# The post box's pennant goes up with the morning's post (PIX-320).
 		view.show_post_box()
 		folk.keep_hours()
-		hud.hint_boards()
+		hud.hints.hint_boards()
 		for feature in Features.all():
 			feature.every_second(self)
 	hud.update_objective()
 	hud.update_card()
-	hud.update_arrow()
+	hud.arrow.update_arrow()
 	hud.update_clock()
 	stage.watch_chapters(delta)
 	var cell := Vector2i((player.position / TILE).floor())
@@ -355,7 +355,7 @@ func _process(delta: float) -> void:
 	atmosphere.footfall(player.global_position + Vector2(0, 2), under)
 	GameState.move_to(map, cell, player.facing)
 	# Into a region of the Reach: its name, once (PIX-269).
-	hud.name_place(map, cell)
+	hud.cards.name_place(map, cell)
 	# Walking into the bought house's shut door walks you in.
 	if map.id == "town" and cell + Vector2i(player.facing) == Town.house_door() and GameState.household.owns_house():
 		enter_house()
@@ -490,7 +490,7 @@ func open_screen(screen: String) -> void:
 	if player.dead or get_tree().paused:
 		return
 	if screen == "journal":
-		hud.hint_learnt("journal")
+		hud.hints.hint_learnt("journal")
 	match screen:
 		"inventory":
 			open_inventory()
@@ -760,7 +760,8 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 		# the house's back wall on the way in), and a question asked there
 		# (PIX-689: Sela's « Press E again to sleep » followed into the town
 		# hall).
-		hud.drop_nameplate()
+		if hud.nameplate != null:
+			hud.nameplate.drop_nameplate()
 		if messages != null:
 			messages.drop_question()
 		if interaction != null:
@@ -812,7 +813,7 @@ func _enter_map(next: MapData, arrival: Vector2i, how: int) -> void:
 	# The place's name once the hero is there, not on a post by the way out
 	# (PIX-269); the map the game opens on is only noted, and so is one
 	# drawn again.
-	hud.name_place(next, arrival, not changing or not Passage.does(how, Passage.NAME))
+	hud.cards.name_place(next, arrival, not changing or not Passage.does(how, Passage.NAME))
 	if Passage.does(how, Passage.ARRIVAL):
 		stage.arrive(next)
 		# Home after the run, the Night of Bells (PIX-253 step 9).
@@ -912,7 +913,7 @@ func _hand_over(beside: Dictionary, arrival: Vector2i) -> void:
 	if neighbours.saves_now():
 		# A moment later, not in the very frame the line is crossed in.
 		get_tree().create_timer(SAVE_AFTER_S, true).timeout.connect(GameState.save_now)
-	hud.name_place(map, arrival)
+	hud.cards.name_place(map, arrival)
 	stage.arrive(map)
 	atmosphere.carry_on()
 	soundscape.listen_again()
@@ -1217,12 +1218,12 @@ func show_new_corners() -> void:
 ## The objective line hides while the world is paused (menus,
 ## conversations, cutscenes).
 func _notification(what: int) -> void:
-	if hud == null or hud.objective_box == null:
+	if hud == null or hud.next.objective_box == null:
 		return
 	if what == NOTIFICATION_PAUSED:
-		hud.objective_box.visible = false
+		hud.next.objective_box.visible = false
 	elif what == NOTIFICATION_UNPAUSED:
-		hud.objective_box.visible = true
+		hud.next.objective_box.visible = true
 
 
 func _spawn_player() -> void:
@@ -1274,7 +1275,7 @@ func _build_hud() -> void:
 	GameState.healed.connect(func() -> void: player.heal())
 	GameState.ranked_up.connect(stage.ascend)
 	GameState.prologue_dawn.connect(stage.play_dawn)
-	GameState.skill_learned.connect(hud.skill_learned)
+	GameState.skill_learned.connect(hud.hints.skill_learned)
 	# Thumbs instead of keys on a phone (PIX-162), and a word for whoever
 	# holds it upright: the game reads best sideways.
 	if Touch.enabled():
@@ -1308,9 +1309,9 @@ func apply_video() -> void:
 		# Their tags the size of their words (PIX-471).
 		UiStyle.sized(messages.message_tag, UiStyle.reading(16), true)
 		messages.message_box.reset_size()
-		UiStyle.sized(hud.objective_label, UiStyle.reading(16))
-		UiStyle.sized(hud.objective_tag, UiStyle.reading(16), true)
-		hud.fit_line()
+		UiStyle.sized(hud.next.objective_label, UiStyle.reading(16))
+		UiStyle.sized(hud.next.objective_tag, UiStyle.reading(16), true)
+		hud.next.fit_line()
 	if settings.scanlines and crt == null:
 		crt = CanvasLayer.new()
 		crt.layer = 20

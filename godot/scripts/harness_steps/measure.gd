@@ -149,7 +149,7 @@ func step_overflow() -> void:
 	# And the HUD's own lines, which no screen holds (PIX-683:
 	# the French Next line ran off both edges in Large reading text).
 	var canvas := Rect2(Vector2.ZERO, Touch.view_size(world)).grow(Layout.SLACK)
-	for piece: Array in [["next", world.hud.objective_box], ["plate", world.messages.message_box]] if world.view != null else []:
+	for piece: Array in [["next", world.hud.next.objective_box], ["plate", world.messages.message_box]] if world.view != null else []:
 		var box: Control = piece[1]
 		var rect := Rect2(box.get_global_rect().position + world.hud.root.offset, box.size)
 		if box.is_visible_in_tree() and box.modulate.a > 0.0 and not canvas.encloses(rect):

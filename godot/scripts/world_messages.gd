@@ -216,7 +216,7 @@ func hint_line(id: String, words: Callable) -> void:
 
 
 ## A first-time hint gone from the log for good, showing or waiting
-## (Hud.hint_learnt).
+## (HudHints.hint_learnt).
 func drop_hint(id: String) -> void:
 	for entry: Dictionary in _log.showing + _log.waiting:
 		if entry.get("hint", "") == id:
@@ -339,7 +339,7 @@ func _fighting() -> bool:
 
 
 func _card_up() -> bool:
-	return world != null and world.hud != null and world.hud.card_up()
+	return world != null and world.hud != null and world.hud.cards.card_up()
 
 
 ## The message's plate, shrunk round its words (a container only grows).
@@ -460,7 +460,7 @@ func _answered(tag: String) -> void:
 ## the Night of Ash « Carry water from the well... » stood on the plate right
 ## over the same words after "Next").
 func _says_the_line(text: String) -> bool:
-	return world != null and world.hud != null and text == world.hud.next_line()
+	return world != null and world.hud != null and text == world.hud.next.next_line()
 
 
 ## How long a message holds the plate (PLATE_PACE).
@@ -605,7 +605,7 @@ func withdraw(text: String) -> void:
 ## A line whose moment has gone leaves the log, showing or waiting, never
 ## shown late. A first-time hint (PIX-462: the roll's came up after the
 ## hounds were dead, the board's in the town hall, back after its card): one
-## never shown stays unseen, for the next time (Hud.hint_there); no world (a
+## never shown stays unseen, for the next time (HudHints.hint_there); no world (a
 ## test's): kept. A line about a map (log_here, `here`): once the hero is
 ## elsewhere; a line of the fight (log_fight) once they fall too, as the
 ## Night of Bells wakes them on the square it was fought on. A line of the
@@ -616,7 +616,7 @@ func _drop_past() -> void:
 	for entry: Dictionary in _log.showing + _log.waiting:
 		var past := false
 		if entry.has("hint"):
-			past = world != null and world.hud != null and not world.hud.hint_there(entry["hint"])
+			past = world != null and world.hud != null and not world.hud.hints.hint_there(entry["hint"])
 		elif entry.has("map"):
 			past = world.map.id != entry["map"] or (entry.has("fight") and world.player != null and world.player.dead)
 		elif entry.has("at"):

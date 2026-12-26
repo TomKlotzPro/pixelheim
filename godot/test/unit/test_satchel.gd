@@ -154,7 +154,7 @@ func test_the_main_storys_mark_is_gold() -> void:
 func test_the_arrow_is_gold_only_while_it_leads_the_main_story() -> void:
 	state.questing.finish_dialogue("elder")
 	state.progression.quests["cheese_run"] = {"progress": 0, "done": false}
-	var arrow: Control = autofree(Hud.Arrow.new())
+	var arrow: Control = autofree(HudArrow.new())
 	arrow.main = Bearing.tells_story(_lead())
 	assert_eq(arrow.ink(), UiStyle.GOLD, "the story leads")
 	Journal.follow(state.progression, "cheese_run")
@@ -203,16 +203,16 @@ func test_the_map_keeps_the_main_story_as_a_hollow_diamond() -> void:
 	# The hero in the village: their way off the page starts here.
 	world.map = painting.map
 	var lead := {"who": "", "map_id": "town", "cell": Vector2i(10, 10), "main": false}
-	world.hud.bearing = lead
+	world.hud.next.bearing = lead
 	assert_eq(painting.goal_cell(), Vector2i(10, 10))
 	assert_eq(painting.story_cell(), Bearing.NOWHERE, "the story leads itself, or nothing's behind")
-	world.hud.story = {"who": "", "map_id": "town", "cell": Vector2i(30, 20), "main": true}
+	world.hud.next.story = {"who": "", "map_id": "town", "cell": Vector2i(30, 20), "main": true}
 	assert_eq(painting.story_cell(), Vector2i(30, 20), "the main story's place, kept")
-	world.hud.story = {"who": "", "map_id": "overworld", "cell": Vector2i(16, 61), "main": true}
+	world.hud.next.story = {"who": "", "map_id": "overworld", "cell": Vector2i(16, 61), "main": true}
 	assert_eq(painting.story_cell(), Bearing.way_out("town", "overworld"), "on another map: the door that starts the way")
-	world.hud.story = {"who": "", "map_id": "town", "cell": Vector2i(10, 10), "main": true}
+	world.hud.next.story = {"who": "", "map_id": "town", "cell": Vector2i(10, 10), "main": true}
 	assert_eq(painting.story_cell(), Bearing.NOWHERE, "where the two meet, the goal's diamond says it")
-	world.hud.story = {"who": "", "map_id": "town", "cell": Vector2i(30, 20), "main": true}
+	world.hud.next.story = {"who": "", "map_id": "town", "cell": Vector2i(30, 20), "main": true}
 	var marks := GameState.settings.quest_marks
 	GameState.settings.quest_marks = false
 	assert_eq(painting.story_cell(), Bearing.NOWHERE, "the quest marks turned off")

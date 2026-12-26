@@ -325,16 +325,19 @@ class FakeDock extends HudDock:
 		refused.append(index)
 
 
-class FakeHud extends Hud:
+class FakeHints extends HudHints:
 	## The hints whose lesson was learnt (hint_learnt).
 	var learnt: Array[String] = []
 
-	func _init() -> void:
-		dock = FakeDock.new()
-		add_child(dock)
-
 	func hint_learnt(seen_id: String) -> void:
 		learnt.append(seen_id)
+
+
+class FakeHud extends Hud:
+	func _init() -> void:
+		hints = FakeHints.new(self)
+		dock = FakeDock.new()
+		add_child(dock)
 
 
 ## The pieces stand nowhere in the tree: the bare world frees them with
@@ -444,11 +447,11 @@ func test_a_hemmed_in_step_strikes_from_where_the_hero_stands() -> void:
 	hero.cast(0)
 	assert_eq(hero.refused, "No foe in reach for Shadowstep.", "three cells off, out of a blade's reach")
 	assert_eq(GameState.hero.mp, mp, "and it costs nothing")
-	assert_eq(hero.world.hud.learnt, [] as Array[String], "nor teaches its key")
+	assert_eq(hero.world.hud.hints.learnt, [] as Array[String], "nor teaches its key")
 	var at := MapView.center(Vector2i(5, 5))
 	hero.global_position = at
 	hero.cast(0)
-	assert_eq(hero.world.hud.learnt, ["skill:rogue_shadowstep"] as Array[String], "used: « press 1 to use it » is learnt")
+	assert_eq(hero.world.hud.hints.learnt, ["skill:rogue_shadowstep"] as Array[String], "used: « press 1 to use it » is learnt")
 	assert_false(hero.stepping, "no step")
 	assert_eq(hero.global_position, at, "the hero stays put")
 	assert_eq(foe.hits, 1, "the foe beside them is struck")
@@ -527,7 +530,7 @@ func test_a_roll_past_the_strike_clears_the_swing() -> void:
 	hero.dodge(Vector2.LEFT)
 	assert_true(hero.dodging, "the roll starts")
 	assert_eq((hero.world.stage as FakeStage).did, ["dodge"] as Array[String], "and the night's hounds beat hears of it (PIX-506)")
-	assert_eq((hero.world.hud as FakeHud).learnt, ["dodge"] as Array[String], "and the roll's hint is learnt: gone for good (PIX-657)")
+	assert_eq((hero.world.hud.hints as FakeHints).learnt, ["dodge"] as Array[String], "and the roll's hint is learnt: gone for good (PIX-657)")
 	assert_false(hero.attacking, "the swing is over")
 	assert_false(hero.casting, "a cast too")
 	assert_false(hero.striking, "it can't bite")
@@ -1029,7 +1032,7 @@ func test_a_drink_takes_its_moment_and_no_stun_wastes_it() -> void:
 	hero._tick_drink(seconds * 0.2)
 	assert_eq(hero.drinking, "")
 	assert_eq([GameState.hero.hp, GameState.pack.items["potion_hp"]], [29, 2], "drunk, hit and stunned or not")
-	assert_has((hero.world.hud as FakeHud).learnt, "heal")
+	assert_has((hero.world.hud.hints as FakeHints).learnt, "heal")
 
 
 ## Pressed mid-swing and struck on through, the drink still comes: the next

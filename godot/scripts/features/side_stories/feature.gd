@@ -109,7 +109,7 @@ func field_side(report: HarnessReport) -> String:
 			if row["id"] == quest_id:
 				var lead: Dictionary = row["lead"]
 				state += " \"%s\"%s @%s:%d,%d" % [row["line"], " " + row["progress"] if row["progress"] != "" else "", lead["map_id"], lead["cell"].x, lead["cell"].y]
-		if String(world.hud.bearing.get("quest_id", "")) == quest_id:
+		if String(world.hud.next.bearing.get("quest_id", "")) == quest_id:
 			state += " next"
 		if run.get("quest", {}).get("id", "") == quest_id:
 			state += " %ds" % ceili(float(run["left"]))

@@ -55,7 +55,7 @@ func _open() -> void:
 	rig.camera.process_mode = Node.PROCESS_MODE_ALWAYS
 	_light(Node.PROCESS_MODE_ALWAYS)
 	enemy.sprite.process_mode = Node.PROCESS_MODE_ALWAYS
-	var card := Hud.card_plate(String(enemy.fighter["name"]), Catalog.place_name(world.map.id))
+	var card := HudCards.card_plate(String(enemy.fighter["name"]), Catalog.place_name(world.map.id))
 	add_child(card)
 	card.reset_size()
 	card.position = Vector2(roundf((1280 - card.size.x) / 2.0), CARD_FOOT - card.size.y)

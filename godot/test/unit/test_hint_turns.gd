@@ -107,23 +107,29 @@ func _up() -> String:
 	return world.messages.hint_up()
 
 
+func _give_arrow() -> void:
+	hud.arrow = HudArrow.new()
+	hud.arrow.hud = hud
+	hud.root.add_child(hud.arrow)
+
+
 func test_a_hint_waits_out_a_boss_entrance_and_shows_once_it_falls() -> void:
 	world.foes.boss = autofree(Node.new())
 	world.foes.boss_noticed_at = GameClock.played()
 	hud.hint("dodge")
-	assert_eq([_up(), hud.hint_held()], ["", "dodge"], "held, not over the entrance")
-	hud.next_hint()
-	assert_eq(hud.hint_held(), "dodge", "still held while the entrance plays")
+	assert_eq([_up(), hud.hints.hint_held()], ["", "dodge"], "held, not over the entrance")
+	hud.hints.next_hint()
+	assert_eq(hud.hints.hint_held(), "dodge", "still held while the entrance plays")
 	assert_false("dodge" in GameState.settings.hints_seen, "not seen until it shows")
 	world.foes.boss = null
-	hud.next_hint()
-	assert_eq([_up(), hud.hint_held()], ["dodge", ""], "the boss down: it shows")
+	hud.hints.next_hint()
+	assert_eq([_up(), hud.hints.hint_held()], ["dodge", ""], "the boss down: it shows")
 	assert_true("dodge" in GameState.settings.hints_seen)
 
 
 func test_a_long_boss_fight_lets_the_hint_show() -> void:
 	world.foes.boss = autofree(Node.new())
-	world.foes.boss_noticed_at = GameClock.played() - Hud.BOSS_HINT_S - 0.1
+	world.foes.boss_noticed_at = GameClock.played() - HudHints.BOSS_HINT_S - 0.1
 	hud.hint("dodge")
 	assert_eq(_up(), "dodge", "past the entrance, in a calm moment")
 
@@ -132,18 +138,18 @@ func test_one_hint_at_a_time_the_next_in_its_turn() -> void:
 	hud.hint("dodge")
 	hud.hint("fright")
 	hud.hint("fright")
-	assert_eq([_up(), hud.hint_held()], ["dodge", "fright"], "the second waits, once")
+	assert_eq([_up(), hud.hints.hint_held()], ["dodge", "fright"], "the second waits, once")
 	world.messages.clear()
-	hud.next_hint()
+	hud.hints.next_hint()
 	assert_eq(_up(), "fright", "its turn")
 
 
 func test_a_hint_waits_for_a_title_card() -> void:
-	var card := hud.title_card("La Grotte marine", "")
+	var card := hud.cards.title_card("La Grotte marine", "")
 	hud.hint("dodge")
-	assert_eq(hud.hint_held(), "dodge", "not over the place's name")
+	assert_eq(hud.hints.hint_held(), "dodge", "not over the place's name")
 	card.free()
-	hud.next_hint()
+	hud.hints.next_hint()
 	assert_eq(_up(), "dodge")
 
 
@@ -151,7 +157,7 @@ func test_a_title_card_holds_a_hint_already_up() -> void:
 	var chips := world.messages.log_box
 	hud.hint("dodge")
 	var first: Node = chips.get_child(0)
-	var card := hud.title_card("Saltmere", "")
+	var card := hud.cards.title_card("Saltmere", "")
 	world.messages.update()
 	assert_true(first.is_queued_for_deletion(), "not beside the card")
 	assert_eq(_up(), "dodge", "waiting, not lost")
@@ -173,13 +179,13 @@ func test_a_hint_past_its_moment_is_not_shown_and_stays_unseen() -> void:
 	world.messages.update()
 	world.messages.message_fade.custom_step(30.0)
 	assert_eq([_up(), chips.get_child_count()], ["", 0], "gone with the hounds")
-	var card := hud.title_card("Pixelheim", "")
+	var card := hud.cards.title_card("Pixelheim", "")
 	world.foes.left = true
 	hud.hint("dodge")
 	world.foes.left = false
 	card.free()
-	hud.next_hint()
-	assert_eq([_up(), hud.hint_held()], ["", ""], "held past its moment: gone")
+	hud.hints.next_hint()
+	assert_eq([_up(), hud.hints.hint_held()], ["", ""], "held past its moment: gone")
 	assert_false("dodge" in GameState.settings.hints_seen, "unseen, for the next time")
 	world.foes.left = true
 	hud.hint("dodge")
@@ -193,7 +199,7 @@ func test_the_board_tip_stays_by_the_board() -> void:
 	var chips := world.messages.log_box
 	hud.hint("board")
 	assert_eq([_up(), chips.get_child_count()], ["board", 1], "the board in sight")
-	var card := hud.title_card("Town Hall", "")
+	var card := hud.cards.title_card("Town Hall", "")
 	world.messages.update()
 	world.map.id = "town_hall"
 	world.messages.update()
@@ -203,7 +209,7 @@ func test_the_board_tip_stays_by_the_board() -> void:
 	assert_eq([_up(), back.size()], ["", 0], "not in the hall")
 	world.map.id = "town"
 	world.camera_rig.sees = false
-	assert_false(hud.hint_there("board"), "nor off the screen")
+	assert_false(hud.hints.hint_there("board"), "nor off the screen")
 
 
 ## PIX-433: "Quest accepted" and the journal's hint stood as two boxes at
@@ -540,38 +546,36 @@ func test_the_arrow_points_down_only_over_a_ready_patch() -> void:
 	world.player = autofree(preload("res://test/bare_hero.gd").new())
 	world.player_cell = Vector2i(30, 30)
 	world.player.position = MapView.center(world.player_cell)
-	hud.arrow = Hud.Arrow.new()
-	hud.root.add_child(hud.arrow)
+	_give_arrow()
 	var cell := Vector2i(10, 10)
-	hud.bearing = {"gather": "marsh_reed", "map_id": "overworld", "cell": cell, "who": ""}
+	hud.next.bearing = {"gather": "marsh_reed", "map_id": "overworld", "cell": cell, "who": ""}
 	world.view.patches = {cell: {"id": "marsh_patch_1", "item": "marsh_reed"}}
 	var spots: Array[Vector2] = []
 	for offset in SCREENS:
 		hud.root.offset = offset
-		hud.update_arrow()
-		assert_true(hud.arrow_over and hud.arrow.visible, "over a reed ready to pick")
+		hud.arrow.update_arrow()
+		assert_true(hud.arrow.arrow_over and hud.arrow.visible, "over a reed ready to pick")
 		spots.append(hud.arrow.position + offset)
 	assert_eq([spots[1], spots[2]], [spots[0], spots[0]], "over it on a phone's screen and a tablet's too")
 	hud.root.offset = Vector2.ZERO
 	GameState.world.gathered_at["marsh_patch_1"] = GameState.world.steps
-	hud.update_arrow()
-	assert_false(hud.arrow_over or hud.arrow.visible, "picked: nothing to point at")
+	hud.arrow.update_arrow()
+	assert_false(hud.arrow.arrow_over or hud.arrow.visible, "picked: nothing to point at")
 	GameState.world.gathered_at.erase("marsh_patch_1")
 	world.view.patches = {}
-	hud.update_arrow()
-	assert_false(hud.arrow_over or hud.arrow.visible, "a day that grew none here: bare ground")
+	hud.arrow.update_arrow()
+	assert_false(hud.arrow.arrow_over or hud.arrow.visible, "a day that grew none here: bare ground")
 
 
 ## A goal behind the Next line, at the top left of the view, was neither seen
 ## nor pointed at: the arrow stands right under the line then, pointing up at
 ## it, and goes once the goal is in view, wherever on the screen that is.
 func test_the_arrow_points_at_a_goal_behind_the_next_line() -> void:
-	hud.build_line(hud.root)
-	hud.objective_label.text = "Help Maren search what is left of her house - Pixelheim"
-	hud.fit_line()
-	hud.objective_box.modulate.a = 1.0
-	hud.arrow = Hud.Arrow.new()
-	hud.root.add_child(hud.arrow)
+	hud.next.build_line(hud.root)
+	hud.next.objective_label.text = "Help Maren search what is left of her house - Pixelheim"
+	hud.next.fit_line()
+	hud.next.objective_box.modulate.a = 1.0
+	_give_arrow()
 	world.player = autofree(preload("res://test/bare_hero.gd").new())
 	world.player.position = Vector2(640, 400)
 	for offset in SCREENS:
@@ -579,21 +583,21 @@ func test_the_arrow_points_at_a_goal_behind_the_next_line() -> void:
 		hud._place_top()
 		var line := hud.next_rect()
 		var cell := Vector2i(((Vector2(line.get_center().x, line.end.y - 8.0) + offset) / MapView.TILE).floor())
-		assert_true(hud.arrow_area().has_point(MapView.center(cell) - offset), "on the screen, so no arrow but for the line")
-		hud.bearing = {"map_id": "town", "cell": cell, "who": ""}
-		hud.update_arrow()
+		assert_true(hud.arrow.arrow_area().has_point(MapView.center(cell) - offset), "on the screen, so no arrow but for the line")
+		hud.next.bearing = {"map_id": "town", "cell": cell, "who": ""}
+		hud.arrow.update_arrow()
 		assert_true(hud.arrow.visible, "%s: behind the line" % offset)
 		assert_eq(hud.arrow.position.x + offset.x, MapView.center(cell).x, "right under the goal")
 		assert_between(hud.arrow.rect().position.y, line.end.y, line.end.y + 8.0, "and under the line")
 		assert_eq(hud.arrow.way, Marks.way_of(Vector2.UP), "pointing up at it")
 		for seen: Vector2i in [cell + Vector2i(0, 2), Vector2i(60, 2), Vector2i(40, 41)]:
-			hud.bearing["cell"] = seen
-			hud.update_arrow()
+			hud.next.bearing["cell"] = seen
+			hud.arrow.update_arrow()
 			assert_false(hud.arrow.visible, "%s: %s in view" % [offset, seen])
-	hud.objective_box.modulate.a = 0.0
+	hud.next.objective_box.modulate.a = 0.0
 	hud.root.offset = Vector2.ZERO
-	hud.bearing["cell"] = Vector2i(10, 2)
-	hud.update_arrow()
+	hud.next.bearing["cell"] = Vector2i(10, 2)
+	hud.arrow.update_arrow()
 	assert_false(hud.arrow.visible, "the line gone for a fight: nothing hides it")
 
 
@@ -708,12 +712,12 @@ func test_on_a_phone_a_hint_names_what_is_on_the_screen() -> void:
 ## drops and LEVEL UP rose. A title card stands at its height with nothing
 ## in the way, and clear of what rises otherwise.
 func test_a_title_card_stands_clear_of_what_rises() -> void:
-	var alone := hud.title_card("Victoire", "L'Appelle-Marée n'est plus.")
+	var alone := hud.cards.title_card("Victoire", "L'Appelle-Marée n'est plus.")
 	assert_eq(alone.position.y, Hud.CARD_TOP, "nothing in the way: where it stands")
 	alone.free()
 	var win := Rect2(500, 20, 280, 180)
 	world.fx.rising = [win] as Array[Rect2]
-	var card := hud.title_card("Victoire", "L'Appelle-Marée n'est plus.")
+	var card := hud.cards.title_card("Victoire", "L'Appelle-Marée n'est plus.")
 	assert_false(card.get_rect().intersects(win), "clear of the win and LEVEL UP")
 	assert_gt(card.position.y, win.end.y, "under them")
 
@@ -728,7 +732,7 @@ func test_a_title_card_stands_clear_of_a_boss_as_it_falls() -> void:
 	boss.global_position = hud.get_viewport().get_canvas_transform().affine_inverse() * Vector2(640, Hud.CARD_TOP + 60)
 	var body := hud.to_screen(boss.drawing.figure())
 	boss.dying = true
-	var card := hud.title_card("Victory", "The Tidecaller is no more.")
+	var card := hud.cards.title_card("Victory", "The Tidecaller is no more.")
 	assert_false(card.get_rect().intersects(body), "the card %s, the body %s" % [card.get_rect(), body])
 
 
@@ -741,7 +745,7 @@ func test_a_title_card_stands_clear_of_the_boss_on_the_bar() -> void:
 	boss.global_position = hud.get_viewport().get_canvas_transform().affine_inverse() * Vector2(640, Hud.CARD_TOP + 60)
 	boss.hunting = true
 	hud.boss_bar.follow(boss)
-	var card := hud.title_card("Fafnyr the Ashen", "He came for the lights. He found the village.")
+	var card := hud.cards.title_card("Fafnyr the Ashen", "He came for the lights. He found the village.")
 	var body := hud.to_screen(boss.drawing.figure())
 	assert_false(card.get_rect().intersects(body), "the card %s, the body %s" % [card.get_rect(), body])
 
@@ -752,14 +756,15 @@ func test_a_title_card_stands_clear_of_the_boss_on_the_bar() -> void:
 ## screen, and the arrow's area under it came out of a negative height. Only
 ## a plate on the screen counts, and the area is never negative.
 func test_a_plate_not_laid_out_leaves_the_arrow_room() -> void:
+	_give_arrow()
 	world.messages.message_label.text = "Le Roi Creux se dresse sur son trône et tire son épée de cendre."
 	world.messages.message_label.size = Vector2.ZERO
 	world.messages.message_box.modulate.a = 1.0
 	world.messages.fit()
 	# Where Hud.update_objective stands it: grown upward from the line.
 	world.messages.message_box.position.y = 682.0 - world.messages.message_box.size.y
-	assert_gte(hud._words_top(), 0.0, "on the screen")
-	assert_gte(hud.arrow_area().size.y, 0.0, "never negative")
+	assert_gte(hud.words_top(), 0.0, "on the screen")
+	assert_gte(hud.arrow.arrow_area().size.y, 0.0, "never negative")
 
 
 ## PIX-484: talking to Vex, « Press Q to open your journal. » stayed half
@@ -788,7 +793,7 @@ func test_a_skills_hint_names_the_key_it_is_on_now() -> void:
 	# The Skills page holds the world while the skill is learned and moved.
 	Screen._holds += 1
 	world.child_entered_tree.emit(autofree(Screen.new()))
-	hud.skill_learned({"id": "ignite", "name": "Ignite"}, 2)
+	hud.hints.skill_learned({"id": "ignite", "name": "Ignite"}, 2)
 	assert_eq(_up(), "skill:ignite")
 	hero.skill_dock.assign(["ignite", "fireball", "", "", "", ""])
 	Screen._holds -= 1
@@ -819,9 +824,9 @@ func test_the_plate_is_put_away_while_a_conversation_is_open() -> void:
 ## until the Next line's next look, up to half a second on: a talk closing
 ## looks again at once.
 func test_the_next_line_looks_again_as_a_talk_closes() -> void:
-	hud.bearing = {"step": "Hand it in", "place": "Pixelheim", "progress": "3/3"}
+	hud.next.bearing = {"step": "Hand it in", "place": "Pixelheim", "progress": "3/3"}
 	GameState.dialogue_closed.emit("innkeeper")
-	assert_ne(hud.bearing.get("step", ""), "Hand it in", "looked at again")
+	assert_ne(hud.next.bearing.get("step", ""), "Hand it in", "looked at again")
 
 
 ## PIX-484: the journal's hint came up after the journal had been opened.
@@ -830,16 +835,16 @@ func test_the_next_line_looks_again_as_a_talk_closes() -> void:
 func test_the_journals_hint_stops_once_the_journal_was_opened() -> void:
 	hud.hint("journal")
 	assert_eq(_up(), "journal")
-	hud.hint_learnt("journal")
+	hud.hints.hint_learnt("journal")
 	assert_eq([_up(), _lines()], ["", []], "gone from the log")
 	assert_has(GameState.settings.hints_seen, "journal")
 	hud.hint("journal")
 	assert_eq(_up(), "", "and never said again")
-	hud._held_hints.append(["bank", {}, "bank"])
-	hud.hint_learnt("bank")
-	assert_eq(hud.hint_held(), "", "one held back goes too")
+	hud.hints._held_hints.append(["bank", {}, "bank"])
+	hud.hints.hint_learnt("bank")
+	assert_eq(hud.hints.hint_held(), "", "one held back goes too")
 	GameState.settings.hints = false
-	hud.hint_learnt("board")
+	hud.hints.hint_learnt("board")
 	assert_does_not_have(GameState.settings.hints_seen, "board", "hints off: nothing kept")
 
 
@@ -858,27 +863,27 @@ func test_the_lanterns_hint_keeps_off_story_nights_and_out_of_caves() -> void:
 	world.map.style = "overworld"
 	story.prologue = Prologue.DONE
 	story.bells = Bells.LANTERNS
-	assert_false(hud.hint_there("lantern"), "not on the Night of Bells")
+	assert_false(hud.hints.hint_there("lantern"), "not on the Night of Bells")
 	story.bells = Bells.NONE
 	story.prologue = 6
-	assert_false(hud.hint_there("lantern"), "nor on the Night of Ash")
+	assert_false(hud.hints.hint_there("lantern"), "nor on the Night of Ash")
 	story.prologue = Prologue.DONE
-	assert_true(hud.hint_there("lantern"), "any other night under the sky")
+	assert_true(hud.hints.hint_there("lantern"), "any other night under the sky")
 	# PIX-543: the evening's rose is past LANTERN_DARK half an hour before
 	# the lamps light, and it said "Dark out?" in daylight.
 	world.lights.dark = 0.6
 	GameState.world.steps = 0.57 * DayNight.DAY_CYCLE_STEPS
-	assert_false(hud.hint_there("lantern"), "not in the evening, the lamps still cold")
+	assert_false(hud.hints.hint_there("lantern"), "not in the evening, the lamps still cold")
 	GameState.world.steps = 0.58 * DayNight.DAY_CYCLE_STEPS
-	assert_true(hud.hint_there("lantern"), "from the minute they light")
+	assert_true(hud.hints.hint_there("lantern"), "from the minute they light")
 	world.lights.dark = 1.0
-	var card := hud.title_card("The Sea Cave", "")
+	var card := hud.cards.title_card("The Sea Cave", "")
 	hud.hint("lantern")
-	assert_eq([_up(), hud.hint_held()], ["", "lantern"], "held behind the card")
+	assert_eq([_up(), hud.hints.hint_held()], ["", "lantern"], "held behind the card")
 	world.map.style = "cave"
 	card.free()
-	hud.next_hint()
-	assert_eq([_up(), hud.hint_held()], ["", ""], "under the ground by then: not shown")
+	hud.hints.next_hint()
+	assert_eq([_up(), hud.hints.hint_held()], ["", ""], "under the ground by then: not shown")
 	assert_does_not_have(GameState.settings.hints_seen, "lantern", "unseen, for the next night out")
 	story.prologue = was[0]
 	story.bells = was[1]
@@ -891,9 +896,9 @@ func test_the_lanterns_hint_keeps_off_story_nights_and_out_of_caves() -> void:
 ## fight fades, holds a reader's time and no more, never says the line's own
 ## words, and a level's is answered by opening the page it asks for.
 func test_a_message_stands_over_the_line_and_is_short() -> void:
-	assert_true(Hud.line_shows("Find Sela's tent", false))
-	assert_false(Hud.line_shows("Find Sela's tent", true), "a fight fades it")
-	assert_false(Hud.line_shows("", false), "no words, no line")
+	assert_true(HudNext.line_shows("Find Sela's tent", false))
+	assert_false(HudNext.line_shows("Find Sela's tent", true), "a fight fades it")
+	assert_false(HudNext.line_shows("", false), "no words, no line")
 	var banker := "Mirelle the Banker: A bank needs streets and lamps, not a hamlet of tents. Grow Pixelheim into a village and we will talk."
 	assert_lte(Messages.plate_seconds(banker), Messages.PLATE_MOST_S, "two lines, read in a reader's time")
 	assert_eq(Messages.plate_seconds("No."), Messages.PLATE_LEAST_S)
@@ -904,8 +909,8 @@ func test_a_message_stands_over_the_line_and_is_short() -> void:
 	assert_false(messages.up(), "gone")
 	var was := GameState.progression.prologue
 	GameState.progression.prologue = Prologue.FIRES
-	assert_ne(hud.next_line(), "")
-	messages.flash(hud.next_line())
+	assert_ne(hud.next.next_line(), "")
+	messages.flash(hud.next.next_line())
 	assert_false(messages.up(), "the line's own words are never said twice")
 	GameState.progression.prologue = was
 	messages.flash("Level up: you are now level 2. +3 stat points and +1 skill point to spend.")
@@ -919,11 +924,11 @@ func test_a_message_stands_over_the_line_and_is_short() -> void:
 ## Next line, the clock and its quill stand at the screen's top all the same
 ## (they floated a third of the way down it).
 func test_a_tall_screen_keeps_the_line_and_the_clock_at_its_top() -> void:
-	hud.build_line(hud.root)
-	hud.quill = Hud.Quill.new()
+	hud.next.build_line(hud.root)
+	hud.quill = SkyClock.Quill.new()
 	hud.root.add_child(hud.quill)
 	hud.update_clock(0.0)
-	var pieces: Array[Control] = [hud.objective_box, hud.clock_plate, hud.quill]
+	var pieces: Array[Control] = [hud.next.objective_box, hud.clock_plate, hud.quill]
 	var seen: Array = []
 	for over: float in [0.0, 240.0]:
 		hud.root.offset.y = over
@@ -936,10 +941,8 @@ func test_a_tall_screen_keeps_the_line_and_the_clock_at_its_top() -> void:
 ## A door's plate stands by its door on a phone (the layout stands in from
 ## its sides) and on a tablet (from its top) as it does on a desktop.
 func test_a_doors_plate_stands_by_its_door_on_any_screen() -> void:
-	hud.nameplate = PanelContainer.new()
-	hud.nameplate.add_child(VBoxContainer.new())
-	for _line in 2:
-		hud.nameplate.get_child(0).add_child(Label.new())
+	hud.nameplate = HudNameplate.new()
+	hud.nameplate.hud = hud
 	hud.root.add_child(hud.nameplate)
 	world.view = autofree(MapView.new(world.map, null))
 	world.view.door_signs = [{"door": Vector2i(20, 12), "name": "Vex's Workshop", "about": "Alchemist Vex"}]
@@ -948,7 +951,7 @@ func test_a_doors_plate_stands_by_its_door_on_any_screen() -> void:
 	var seen: Array[Vector2] = []
 	for offset in SCREENS:
 		hud.root.offset = offset
-		hud.update_nameplate()
+		hud.nameplate.update_nameplate()
 		seen.append(hud.nameplate.position + offset)
 	assert_true(hud.nameplate.visible)
 	assert_eq([seen[1], seen[2]], [seen[0], seen[0]], "a phone's, a tablet's")
@@ -959,24 +962,24 @@ func test_a_doors_plate_stands_by_its_door_on_any_screen() -> void:
 func test_a_fight_fades_the_line_unless_the_hud_is_kept() -> void:
 	var was := GameState.progression.prologue
 	GameState.progression.prologue = Prologue.DONE
-	hud.build_line(hud.root)
-	hud.bearing = {"step": "Help Maren search what is left of her house", "place": "Pixelheim", "progress": ""}
-	hud._bearing_left = 100.0
+	hud.next.build_line(hud.root)
+	hud.next.bearing = {"step": "Help Maren search what is left of her house", "place": "Pixelheim", "progress": ""}
+	hud.next._bearing_left = 100.0
 	var stands := func() -> bool:
 		hud.update_objective()
-		return hud.objective_box.get_meta("fading_to") > 0.0
+		return hud.next.objective_box.get_meta("fading_to") > 0.0
 	assert_true(stands.call(), "calm")
 	(world.foes as FakeFoes).fighting = true
 	assert_false(stands.call(), "a fight")
 	hud.boss_bar.modulate.a = 1.0
 	assert_false(stands.call(), "a boss's bar")
-	assert_eq(hud.objective_box.position, HudDock.EDGE, "fading where it stood")
+	assert_eq(hud.next.objective_box.position, HudDock.EDGE, "fading where it stood")
 	GameState.settings.hud_always = true
 	assert_true(stands.call(), "Options: HUD always shown")
-	assert_eq(hud.objective_box.position, Vector2(HudDock.EDGE.x, hud.boss_bar.plate.get_rect().end.y + Hud.LINE_GAP), "under the bar")
+	assert_eq(hud.next.objective_box.position, Vector2(HudDock.EDGE.x, hud.boss_bar.plate.get_rect().end.y + Hud.LINE_GAP), "under the bar")
 	hud.boss_bar.modulate.a = 0.0
 	assert_true(stands.call(), "the boss gone, the fight not over")
-	assert_eq(hud.objective_box.position, HudDock.EDGE, "back in its corner")
+	assert_eq(hud.next.objective_box.position, HudDock.EDGE, "back in its corner")
 	GameState.progression.prologue = was
 
 
@@ -988,7 +991,7 @@ func test_a_places_card_keeps_off_the_hero_a_fight_and_a_room() -> void:
 	world.player = preload("res://test/bare_hero.gd").new()
 	world.add_child(world.player)
 	world.player.global_position = Vector2(640, 600)
-	var card := hud.title_card("Victory", "")
+	var card := hud.cards.title_card("Victory", "")
 	world.player.global_position = hud.to_world(card.get_rect()).get_center() + Vector2(0, 8)
 	assert_true(card.get_rect().intersects(hud.hero_on_screen()), "the hero walked under it")
 	hud.update_card()
@@ -999,15 +1002,15 @@ func test_a_places_card_keeps_off_the_hero_a_fight_and_a_room() -> void:
 	town.id = "town"
 	town.grid = {Vector2i.ZERO: "grass"}
 	world.foes.fighting = true
-	hud.name_place(town, Vector2i.ZERO)
-	assert_null(hud.place_card, "no card opens over a fight")
+	hud.cards.name_place(town, Vector2i.ZERO)
+	assert_null(hud.cards.place_card, "no card opens over a fight")
 	world.foes.fighting = false
-	hud.name_place(town, Vector2i.ZERO)
-	assert_not_null(hud.place_card, "the first step after it names the place")
+	hud.cards.name_place(town, Vector2i.ZERO)
+	assert_not_null(hud.cards.place_card, "the first step after it names the place")
 	var room := MapData.new()
 	room.id = "town_inn"
-	hud.name_place(room, Vector2i.ZERO)
-	assert_true(hud.place_card == null or hud.place_card.is_queued_for_deletion(), "no card stands on over a room")
+	hud.cards.name_place(room, Vector2i.ZERO)
+	assert_true(hud.cards.place_card == null or hud.cards.place_card.is_queued_for_deletion(), "no card stands on over a room")
 
 
 ## PIX-601: the Whispering Forest's card opened a step before Old Greymaw
@@ -1018,24 +1021,24 @@ func test_a_fight_begun_under_a_places_card_takes_it_down_till_after() -> void:
 	var reach := MapData.new()
 	reach.id = "overworld"
 	reach.grid = {Vector2i.ZERO: "grass"}
-	hud._place_regions = false
-	hud._place_map = reach
-	hud.name_place(reach, Vector2i.ZERO, true)
+	hud.cards._place_regions = false
+	hud.cards._place_map = reach
+	hud.cards.name_place(reach, Vector2i.ZERO, true)
 	var town := MapData.new()
 	town.id = "town"
 	town.grid = {Vector2i.ZERO: "grass"}
-	hud.name_place(town, Vector2i.ZERO)
-	var card := hud.place_card
+	hud.cards.name_place(town, Vector2i.ZERO)
+	var card := hud.cards.place_card
 	assert_not_null(card, "the place named")
 	world.foes.fighting = true
 	hud.update_card()
-	assert_true(hud.place_card == null and card.is_queued_for_deletion(), "a fight takes it down")
-	hud.name_place(town, Vector2i.ZERO)
-	assert_null(hud.place_card, "none over the fight")
+	assert_true(hud.cards.place_card == null and card.is_queued_for_deletion(), "a fight takes it down")
+	hud.cards.name_place(town, Vector2i.ZERO)
+	assert_null(hud.cards.place_card, "none over the fight")
 	world.foes.fighting = false
-	hud.name_place(town, Vector2i.ZERO)
-	assert_not_null(hud.place_card, "the first step after it names the place again")
-	assert_eq(hud._place_named, Catalog.place_name("town"))
+	hud.cards.name_place(town, Vector2i.ZERO)
+	assert_not_null(hud.cards.place_card, "the first step after it names the place again")
+	assert_eq(hud.cards._place_named, Catalog.place_name("town"))
 
 
 ## PIX-602: the forest's card stood over Old Greymaw's level and name, idle
@@ -1044,12 +1047,12 @@ func test_a_fight_begun_under_a_places_card_takes_it_down_till_after() -> void:
 ## a foe walks its label under stands clear again; not in a fight, where the
 ## foes run about (a place's card is down then, a title's stays put).
 func test_a_card_stands_clear_of_the_foes_labels() -> void:
-	var first := hud.title_card("The Whispering Forest", "The Ashenreach")
+	var first := hud.cards.title_card("The Whispering Forest", "The Ashenreach")
 	var at := first.get_rect()
 	first.free()
 	var tag := hud.to_world(Rect2(at.position + Vector2(40, 10), Vector2(36, 16)))
 	world.foes.tags = [tag] as Array[Rect2]
-	var card := hud.title_card("The Whispering Forest", "The Ashenreach")
+	var card := hud.cards.title_card("The Whispering Forest", "The Ashenreach")
 	assert_false(card.get_rect().grow(6.0).intersects(hud.to_screen(tag)), "it opens clear of a foe's label")
 	var walked := hud.to_world(Rect2(card.get_rect().position + Vector2(40, 10), Vector2(36, 16)))
 	world.foes.tags = [walked] as Array[Rect2]
@@ -1083,7 +1086,7 @@ func test_a_floors_line_is_its_own_floors() -> void:
 ## PIX-639: « The Ash Fields » stood over Grizzle by the road and half his
 ## « ! ». A card opens clear of a villager wearing a mark.
 func test_a_card_stands_clear_of_a_villager_with_a_mark() -> void:
-	var first := hud.title_card("The Ash Fields", "The Ashenreach")
+	var first := hud.cards.title_card("The Ash Fields", "The Ashenreach")
 	var at := first.get_rect()
 	first.free()
 	var villager: Npc = add_child_autofree(StandingFolk.new())
@@ -1092,7 +1095,7 @@ func test_a_card_stands_clear_of_a_villager_with_a_mark() -> void:
 	villager._mark = Npc.mark_sprite("offer", false)
 	villager.add_child(villager._mark)
 	assert_true(villager.marked().has_area(), "him and his mark")
-	var card := hud.title_card("The Ash Fields", "The Ashenreach")
+	var card := hud.cards.title_card("The Ash Fields", "The Ashenreach")
 	assert_false(card.get_rect().grow(6.0).intersects(hud.to_screen(villager.marked())), "it opens clear of him")
 
 
@@ -1155,7 +1158,7 @@ func test_a_message_is_laid_out_before_it_shows() -> void:
 	var story := GameState.progression
 	var was := story.prologue
 	story.prologue = Prologue.DONE
-	hud.build_line(hud.root)
+	hud.next.build_line(hud.root)
 	var messages := world.messages
 	messages.flash("The hounds fall back to ash. Someone is calling from Upper Street.")
 	# A frame for the words to lay out, the wait held where it is.
@@ -1192,9 +1195,9 @@ func test_the_crafts_hints_come_one_a_fight_and_each_class_has_its_own() -> void
 		for seen: String in ["", "dodge", RHYTHMS[role]]:
 			if seen != "":
 				GameState.settings.hints_seen.append(seen)
-			hud._held_hints.clear()
-			hud.hint_craft()
-			asked.append(hud.hint_held())
+			hud.hints._held_hints.clear()
+			hud.hints.hint_craft()
+			asked.append(hud.hints.hint_held())
 		given[role] = asked
 		GameState.settings.hints_seen.clear()
 	GameState.hero = own[0]
@@ -1202,5 +1205,5 @@ func test_the_crafts_hints_come_one_a_fight_and_each_class_has_its_own() -> void
 	GameState.progression.prologue = own[2]
 	for role: String in RHYTHMS:
 		assert_eq(given[role], ["", RHYTHMS[role], "last_instant"] as Array[String], role)
-		assert_true(hud.hint_there(RHYTHMS[role]) == hud.hint_there("dodge"), "%s: said only by a foe" % role)
-		assert_ne(hud._hint_words(RHYTHMS[role], {}), "", role)
+		assert_true(hud.hints.hint_there(RHYTHMS[role]) == hud.hints.hint_there("dodge"), "%s: said only by a foe" % role)
+		assert_ne(hud.hints._hint_words(RHYTHMS[role], {}), "", role)

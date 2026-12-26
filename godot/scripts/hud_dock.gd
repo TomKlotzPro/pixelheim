@@ -510,7 +510,7 @@ func _show_slip() -> void:
 		_slip_says.text = says[1]
 		_slip_says.visible = says[1] != ""
 		var wide := UiStyle.body_font().get_string_size(says[1], HORIZONTAL_ALIGNMENT_LEFT, -1, UiStyle.TEXT).x
-		# As Hud.fit_line: a wrapping label measures its height at the width it has.
+		# As HudNext.fit_line: a wrapping label measures its height at the width it has.
 		_slip_says.custom_minimum_size.x = minf(ceilf(wide) + 2.0, SLIP_WIDE)
 		_slip_says.size = Vector2(_slip_says.custom_minimum_size.x, 0)
 		_slip_says.update_minimum_size()

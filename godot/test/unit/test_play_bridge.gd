@@ -197,7 +197,7 @@ func _enter() -> FakeWorld:
 	world.hud = autofree(Hud.new())
 	world.hud.root = CanvasLayer.new()
 	world.add_child(world.hud.root)
-	world.hud.objective_label = autofree(Label.new())
+	world.hud.next.objective_label = autofree(Label.new())
 	get_tree().root.add_child(world)
 	get_tree().current_scene = world
 	return world
@@ -374,7 +374,7 @@ func test_the_folk_and_doors_near_are_listed() -> void:
 	var world := FakeWorld.new()
 	world.hud = autofree(Hud.new())
 	world.hud.root = autofree(CanvasLayer.new())
-	world.hud.objective_label = autofree(Label.new())
+	world.hud.next.objective_label = autofree(Label.new())
 	world.map.portals = {Vector2i(12, 10): {"mapId": "inn"}, Vector2i(40, 10): {"mapId": "far"}}
 	for one: Array in [["Maren", Vector2i(9, 10), false], ["Hessa", Vector2i(10, 30), false], ["Ana", Vector2i(11, 11), true]]:
 		var villager := FakeVillager.new()

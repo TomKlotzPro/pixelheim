@@ -362,7 +362,7 @@ func _land(body: Enemy, struck_by: Dictionary, first: bool, share := 1.0) -> voi
 		GameState.upkeep.gain_energy(craft.earned(struck_by))
 		if struck_by.get("heavy", false):
 			finishers += 1
-			world.hud.hint_learnt(String(craft.rules["hint"]))
+			world.hud.hints.hint_learnt(String(craft.rules["hint"]))
 			if world.companion != null:
 				world.companion.call_on(body)
 	# The web's swing: scaling stat + weapon, crits, mastery, through armour (PIX-185).
@@ -409,7 +409,7 @@ func _leap(from: Enemy, to: Enemy, struck_by: Dictionary) -> void:
 func _counter_landed() -> void:
 	counter_until = 0.0
 	counters += 1
-	world.hud.hint_learnt("last_instant")
+	world.hud.hints.hint_learnt("last_instant")
 
 
 ## The step across that takes the hero, stopped walking a straight `way`,
@@ -572,7 +572,7 @@ func _tick_drink(delta: float) -> void:
 		return
 	drunk += 1
 	if Catalog.item(item_id)["category"] == "potions":
-		world.hud.hint_learnt("heal")
+		world.hud.hints.hint_learnt("heal")
 	world.fx.skill_flash(global_position, Color(0.5, 1.0, 0.6), true)
 	world.fx.float_number(GameState.hero.hp - was, global_position + OVER, Color(0.5, 1, 0.6), false, self)
 
@@ -724,7 +724,7 @@ func dodge(pressed_heading := Vector2.ZERO) -> void:
 	world.stage.prologue_did("dodge")
 	# The roll's lesson learnt: its hint gone for good (PIX-657: unread, it
 	# came back after the roll, and stayed up with no foe near).
-	world.hud.hint_learnt("dodge")
+	world.hud.hints.hint_learnt("dodge")
 	# A blur: the hero half-seen, a puff of dust where they left from.
 	var blur := sprite.create_tween()
 	blur.tween_property(sprite, "modulate:a", 0.45, 0.05)
@@ -1025,7 +1025,7 @@ func cast(index: int) -> void:
 	# It went: the last refusal no longer holds, nor does the hint of its key.
 	world.messages.withdraw(refused)
 	refused = ""
-	world.hud.hint_learnt("skill:" + String(skill.get("key", "")))
+	world.hud.hints.hint_learnt("skill:" + String(skill.get("key", "")))
 	# A strike has its foe; a mend counts at the embers only in their fight (PIX-506).
 	if skill["kind"] != "heal" or world.foes.in_fight():
 		world.stage.prologue_did("skill")

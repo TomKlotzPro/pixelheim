@@ -256,7 +256,7 @@ static func ordered() -> PackedStringArray:
 ## shot's words cleared away.
 func _stage(shot: Dictionary) -> void:
 	world.messages.clear()
-	world.hud.forget_places()
+	world.hud.cards.forget_places()
 	if shot.get("open", false):
 		# The story's ways open, for this shot alone (_unstage): Maren
 		# heard out opens the mountain's gate (Relics.gate_open), the
@@ -283,7 +283,7 @@ func _stage(shot: Dictionary) -> void:
 	world.go(place, at, Passage.CUT)
 	# The card naming the place stands over its own shot only.
 	if not shot.get("card", false):
-		world.hud.forget_places()
+		world.hud.cards.forget_places()
 	world.folk.keep_hours(true)
 	world.lights.time = CLOCK
 	if shot.has("foe"):

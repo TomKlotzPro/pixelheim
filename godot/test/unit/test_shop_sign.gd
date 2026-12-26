@@ -48,10 +48,10 @@ func test_a_sign_keeps_its_board_in_another_language() -> void:
 func test_a_doors_plate_keeps_to_the_screen() -> void:
 	var view := Vector2(1280, 720)
 	var plate := Vector2(190, 72)
-	assert_eq(Hud.plate_spot(Vector2(640, 300), plate, view), Vector2(545, 228), "over its door")
-	assert_eq(Hud.plate_spot(Vector2(640, 60), plate, view).y, Hud.PLATE_EDGE, "pushed down under the top edge")
-	assert_eq(Hud.plate_spot(Vector2(20, 300), plate, view).x, Hud.PLATE_EDGE, "and in from the left")
-	assert_eq(Hud.plate_spot(Vector2(1270, 300), plate, view).x, 1280 - 190 - Hud.PLATE_EDGE, "and from the right")
+	assert_eq(HudNameplate.plate_spot(Vector2(640, 300), plate, view), Vector2(545, 228), "over its door")
+	assert_eq(HudNameplate.plate_spot(Vector2(640, 60), plate, view).y, HudNameplate.PLATE_EDGE, "pushed down under the top edge")
+	assert_eq(HudNameplate.plate_spot(Vector2(20, 300), plate, view).x, HudNameplate.PLATE_EDGE, "and in from the left")
+	assert_eq(HudNameplate.plate_spot(Vector2(1270, 300), plate, view).x, 1280 - 190 - HudNameplate.PLATE_EDGE, "and from the right")
 
 
 ## PIX-571: pushed down by the top edge, the Inn's plate lay over its sign's
@@ -63,12 +63,12 @@ func test_a_plate_pushed_down_stands_beside_its_sign() -> void:
 	var board := ShopSign.WIDE / 2.0 * 4.0
 	for piece: String in ShopSign.BOARDS.values():
 		assert_gte(ShopSign.WIDE, WorldArt.texture(ShopSign.FAMILY, piece).get_width() - 2.0, "%s: the board's whole width is kept clear" % piece)
-	assert_eq(Hud.plate_spot(Vector2(640, 300), plate, view, board), Vector2(545, 228), "over its sign with room above")
-	var beside := Hud.plate_spot(Vector2(640, 60), plate, view, board)
-	assert_eq(beside, Vector2(640 + board, Hud.PLATE_EDGE), "east of the sign, under the top edge")
-	var west := Hud.plate_spot(Vector2(1200, 60), plate, view, board)
+	assert_eq(HudNameplate.plate_spot(Vector2(640, 300), plate, view, board), Vector2(545, 228), "over its sign with room above")
+	var beside := HudNameplate.plate_spot(Vector2(640, 60), plate, view, board)
+	assert_eq(beside, Vector2(640 + board, HudNameplate.PLATE_EDGE), "east of the sign, under the top edge")
+	var west := HudNameplate.plate_spot(Vector2(1200, 60), plate, view, board)
 	assert_eq(west.x + plate.x, 1200 - board, "west of it by the screen's east edge")
-	assert_eq(Hud.plate_spot(Vector2(640, 60), plate, view).x, 545.0, "a way out's plate has no sign under it")
+	assert_eq(HudNameplate.plate_spot(Vector2(640, 60), plate, view).x, 545.0, "a way out's plate has no sign under it")
 
 
 ## Built, it hangs whole from its node's origin, its house's hook: the board,

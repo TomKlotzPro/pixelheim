@@ -14,7 +14,7 @@ const FAMILY := "signs"
 ## and its banners say what it is.
 const BOARDS := {"GOODS": "goods", "INN": "inn", "FORGE": "forge", "BREWS": "brews", "FOR SALE": "home", "HOME": "home"}
 ## How wide a board hangs, with a pixel or two of air: the nameplate pushed
-## down beside it keeps this clear (Hud.plate_spot, PIX-571).
+## down beside it keeps this clear (HudNameplate.plate_spot, PIX-571).
 const WIDE := 24.0
 ## How far a door's lantern lights the sign by it, and how bright.
 const LIT_REACH := 56.0

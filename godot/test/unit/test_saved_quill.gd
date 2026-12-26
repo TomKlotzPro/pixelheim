@@ -108,8 +108,8 @@ func test_leaving_a_screen_with_nothing_changed_saves_nothing() -> void:
 
 # ---- The quill ---------------------------------------------------------------------
 
-func _quill() -> Hud.Quill:
-	var quill := Hud.Quill.new()
+func _quill() -> SkyClock.Quill:
+	var quill := SkyClock.Quill.new()
 	add_child_autofree(quill)
 	return quill
 
@@ -123,9 +123,9 @@ func test_the_quill_writes_for_about_a_second_then_goes() -> void:
 	quill._process(0.5)
 	assert_true(quill.writing(), "still writing")
 	assert_eq(quill.modulate.a, 1.0)
-	quill._process(Hud.Quill.WRITES - 0.5 + Hud.Quill.STAYS / 2.0)
+	quill._process(SkyClock.Quill.WRITES - 0.5 + SkyClock.Quill.STAYS / 2.0)
 	assert_between(quill.modulate.a, 0.1, 0.9, "fading once the line is written")
-	quill._process(Hud.Quill.STAYS)
+	quill._process(SkyClock.Quill.STAYS)
 	assert_false(quill.writing())
 	assert_false(quill.visible)
 	assert_eq(quill.writes, 1)
@@ -136,8 +136,8 @@ func test_with_reduce_motion_it_simply_appears_and_goes() -> void:
 	var quill := _quill()
 	quill.write(false)
 	quill._process(0.05)
-	assert_eq(quill._step, Hud.Quill.LINE.size() - 1, "the line written at once")
-	quill._process(Hud.Quill.WRITES + Hud.Quill.STAYS - 0.2)
+	assert_eq(quill._step, SkyClock.Quill.LINE.size() - 1, "the line written at once")
+	quill._process(SkyClock.Quill.WRITES + SkyClock.Quill.STAYS - 0.2)
 	assert_eq(quill.modulate.a, 1.0, "no fading")
 	quill._process(0.3)
 	assert_false(quill.visible)
@@ -149,7 +149,7 @@ func test_a_nights_sleep_says_saved_under_it() -> void:
 	assert_true(quill.slept)
 	assert_true(quill._word.visible)
 	assert_eq((quill._word.get_child(0) as Label).text, "Saved")
-	quill._process(Hud.Quill.WRITES + Hud.Quill.STAYS)
+	quill._process(SkyClock.Quill.WRITES + SkyClock.Quill.STAYS)
 	assert_true(quill.writing(), "the word stays to be read")
 	quill.write(false)
 	assert_false(quill._word.visible, "a moment after it has no word")

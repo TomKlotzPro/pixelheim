@@ -778,7 +778,7 @@ static func paper_tag() -> StyleBoxTexture:
 	return _piece("tag")
 
 
-## A title over the world: a card pinned on silk (Hud.card_plate).
+## A title over the world: a card pinned on silk (HudCards.card_plate).
 static func title_plate() -> StyleBoxTexture:
 	return _piece("title")
 

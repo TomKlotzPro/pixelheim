@@ -70,7 +70,7 @@ func second() -> void:
 ## ground, no title card or message plate to read instead.
 func calm() -> bool:
 	return not who.down() and not world.foes.in_fight(CALM_S) and get_tree().get_nodes_in_group(Telegraph.TOLD).is_empty() \
-			and not world.hud.card_up() and world.messages.message_box.modulate.a < 0.1
+			and not world.hud.cards.card_up() and world.messages.message_box.modulate.a < 0.1
 
 
 ## What is so now, as his lines ask it (companion.json's `when`).

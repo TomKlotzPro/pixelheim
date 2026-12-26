@@ -268,9 +268,9 @@ func test_the_arrow_goes_with_the_wagon() -> void:
 	world.stage.escort.position = MapView.center(Vector2i(9, 25))
 	world.hud = Hud.new()
 	world.hud.world = world
-	world.hud.look_again()
-	assert_eq(world.hud.bearing["cell"], Vector2i(9, 25), "to the wagon on its road")
+	world.hud.next.look_again()
+	assert_eq(world.hud.next.bearing["cell"], Vector2i(9, 25), "to the wagon on its road")
 	world.stage.escort.free()
-	world.hud.look_again()
-	assert_eq(world.hud.bearing["cell"], Vector2i(31, 25), "to where the next one waits")
+	world.hud.next.look_again()
+	assert_eq(world.hud.next.bearing["cell"], Vector2i(31, 25), "to where the next one waits")
 	GameState.progression = kept

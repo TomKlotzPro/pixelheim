@@ -11,7 +11,7 @@ class_name PlaceTitle
 ## a place come to: rooms and dungeon floors name nothing and keep the place
 ## before them, so stepping into the inn and out again names nothing, and up
 ## out of a cave through the room over it names the land outside.
-## Pure: the HUD shows the card (Hud.name_place), this decides.
+## Pure: the HUD shows the card (HudCards.name_place), this decides.
 
 ## How long a name rests after it's shown, in real time.
 const AGAIN_MS := 180000

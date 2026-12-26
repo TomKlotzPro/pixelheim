@@ -13,7 +13,7 @@ class_name Marks
 ## - The arrow at the view's edge toward where the hero is headed (Hud): a
 ##   bevelled arrow, gold for the main story, cream for anything else
 ##   followed, drawn for each of eight ways so its pixels stay square.
-## - The quill by the clock (Hud.Quill, PIX-302 step 4): a cream feather
+## - The quill by the clock (SkyClock.Quill, PIX-302 step 4): a cream feather
 ##   that writes a line as the game saves a moment.
 ## Told apart by their shapes (round bubble, spiky burst, arrow) and colours;
 ## each is ringed in the night, lit from the top left, so it reads on grass,

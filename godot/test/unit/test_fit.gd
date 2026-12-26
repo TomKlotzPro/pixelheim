@@ -194,7 +194,7 @@ func test_the_next_line_keeps_to_the_canvas() -> void:
 	var layer := CanvasLayer.new()
 	add_child_autofree(layer)
 	var hud: Hud = autofree(Hud.new())
-	hud.build_line(layer)
+	hud.next.build_line(layer)
 	var most := 0
 	for language in LANGUAGES:
 		Text.apply(language)
@@ -203,16 +203,16 @@ func test_the_next_line_keeps_to_the_canvas() -> void:
 			place = Text.t(name) if Text.t(name).length() > place.length() else place
 		for large: bool in [false, true]:
 			GameState.settings.large_text = large
-			UiStyle.sized(hud.objective_label, UiStyle.reading(16))
-			UiStyle.sized(hud.objective_tag, UiStyle.reading(16), true)
+			UiStyle.sized(hud.next.objective_label, UiStyle.reading(16))
+			UiStyle.sized(hud.next.objective_tag, UiStyle.reading(16), true)
 			for step in steps:
 				if step == "":
 					continue
 				var line := Bearing.line({"step": Text.t(step), "place": place, "progress": "10/10"})
-				hud.objective_label.text = line
-				hud.fit_line()
-				var box := hud.objective_box.get_rect()
-				var lines := hud.objective_label.get_line_count()
+				hud.next.objective_label.text = line
+				hud.next.fit_line()
+				var box := hud.next.objective_box.get_rect()
+				var lines := hud.next.objective_label.get_line_count()
 				most = maxi(most, lines)
 				assert_true(box.position == HudDock.EDGE and box.end.x <= 830.0 and lines <= (3 if large else 2), "%s, %s: %s (%s, %d lines)" % [language, "large" if large else "normal", line, box, lines])
 	gut.p("the most lines a Next line takes: %d" % most)

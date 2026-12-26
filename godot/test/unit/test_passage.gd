@@ -63,16 +63,22 @@ class SpyBar extends BossBar:
 		let += 1
 
 
-class SpyHud extends Hud:
+class SpyCards extends HudCards:
 	## Each naming: whether it was only noted (quiet).
 	var named: Array = []
-	var hints: Array = []
 
 	func name_place(_map: MapData, _cell: Vector2i, quiet := false) -> void:
 		named.append(quiet)
 
+
+class SpyHud extends Hud:
+	var hinted: Array = []
+
+	func _init() -> void:
+		cards = SpyCards.new(self)
+
 	func hint(id: String, _values := {}, _key := "") -> void:
-		hints.append(id)
+		hinted.append(id)
 
 
 class SpySoundscape extends Soundscape:
@@ -323,7 +329,7 @@ func _did(world: ModeWorld, went: Dictionary) -> Array:
 		Passage.AILMENTS: world.player.ailments.effects.is_empty(),
 		Passage.PLACED: world.camera_rig.cuts > 0,
 		Passage.SAVE: not _saves.is_empty(),
-		Passage.NAME: world.hud.named == [false],
+		Passage.NAME: world.hud.cards.named == [false],
 		Passage.ARRIVAL: world.stage.arrived > 0,
 		Passage.NEWS: world.stage.shown > 0 and world.stage.toured > 0,
 		Passage.FADE: _darks(world) > 0,
@@ -389,13 +395,13 @@ func test_each_way_does_its_own_of_a_doors_work() -> void:
 			assert_eq(world.foes.hunted_at, 5.0 if redraw or not built else -100.0, "%s: the hunt" % name)
 			assert_eq(world.hud.boss_bar.let, 1 if built and not redraw else 0, "%s: a boss's bar" % name)
 			assert_eq(world.night.arrived + world.delve.arrived, 2 if built and not redraw else 0, "%s: the night's and the floor's arrival" % name)
-			assert_eq(world.hud.hints, ["dodge"] if built and not redraw else [], "%s: the dodge taught where packs roam" % name)
+			assert_eq(world.hud.hinted, ["dodge"] if built and not redraw else [], "%s: the dodge taught where packs roam" % name)
 			assert_eq(world.neighbours.forgot, 1 if built else 0, "%s: the maps beside" % name)
 			if built:
 				assert_eq(world.camera_rig.bounds_cut, [not redraw], "%s: the camera's bounds held at once or eased" % name)
 			if redraw:
 				assert_eq(world.player.position, hero_was, "redraw: the hero where they stood")
-				assert_eq(world.hud.named, [true], "redraw: the place only noted")
+				assert_eq(world.hud.cards.named, [true], "redraw: the place only noted")
 			elif built:
 				assert_eq(world.player.position, MapView.center(at), "%s: the hero on the arrival" % name)
 				assert_eq(_saves, [GameState.MOMENT], "%s: a moment kept" % name)
@@ -432,7 +438,7 @@ func test_a_redraw_under_a_night_or_of_another_map_is_a_cut() -> void:
 		if case == "ash":
 			# The dodge and the place's packs wait for the night's end; the
 			# rest of an arrival is told.
-			assert_eq(world.hud.hints, [])
+			assert_eq(world.hud.hinted, [])
 		assert_eq(_did(world, went), row, case)
 		world.free()
 

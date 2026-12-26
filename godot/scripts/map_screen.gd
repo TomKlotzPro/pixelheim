@@ -1419,7 +1419,7 @@ class Painting extends Control:
 		var hud: Hud = world.hud if world != null else null
 		if hud == null or map == null or not GameState.settings.quest_marks:
 			return {}
-		var lead: Variant = hud.get(which)
+		var lead: Variant = hud.next.get(which)
 		return lead if lead is Dictionary else {}
 
 	## Where `lead` points on this page, in its cells: the person it's about

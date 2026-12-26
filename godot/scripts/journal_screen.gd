@@ -997,7 +997,7 @@ func _follow(index: int) -> void:
 func _tell_hud() -> void:
 	var hud := _hud()
 	if hud != null:
-		hud.look_again()
+		hud.next.look_again()
 
 
 ## The world's HUD (the journal stands on the world), or null where there's
