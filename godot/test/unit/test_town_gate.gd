@@ -212,7 +212,7 @@ func test_the_wall_is_one_piece_a_cell() -> void:
 		assert_true(plan["towers"].has(corner[0]), "a tower on it")
 	assert_eq(plan["towers"].size(), 4, "and nowhere else")
 	assert_string_starts_with(pieces[Vector2i(20, 2)], "rampart_10", "a run across, its face to the south")
-	assert_eq(pieces[Vector2i(1, 20)], "rampart_5", "a run down")
+	assert_string_starts_with(pieces[Vector2i(1, 20)], "rampart_5", "a run down")
 	assert_eq(pieces[Vector2i(66, 2)], "rampart_8", "ending at the river")
 	assert_eq(pieces[Vector2i(71, 2)], "rampart_2", "and on past it")
 
@@ -230,6 +230,8 @@ func test_no_two_stretches_of_wall_are_alike() -> void:
 			var piece: String = pieces[cell]
 			assert_true(WorldArt.has(Rampart.FAMILY, piece), "%s is drawn" % piece)
 			cats += int(piece.ends_with("_cat"))
+			if piece.contains("_5"):
+				assert_ne(piece, pieces.get(cell + Vector2i.DOWN, ""), "%s: %s twice one behind the other at %s" % [map_id, piece, cell])
 			if not piece.contains("_10"):
 				continue
 			across += 1
@@ -237,6 +239,20 @@ func test_no_two_stretches_of_wall_are_alike() -> void:
 			assert_ne(piece, pieces.get(cell + Vector2i.RIGHT, ""), "%s: %s twice side by side at %s" % [map_id, piece, cell])
 		assert_between(telling * Rampart.TELLING, 1, across + Rampart.TELLING * 4, "%s: a telling face in eight" % map_id)
 	assert_eq(cats, 1, "one cat, on the town's east wall")
+
+
+## The one flight up to the walk stands where nobody walked before, and comes
+## up where the parapet is open.
+func test_the_steps_up_to_the_wall_take_no_ground() -> void:
+	var town := _town()
+	var plan := Rampart.plan(town.grid, "town")
+	assert_eq(plan["steps"].size(), 1, "one way up")
+	for foot: Vector2i in plan["steps"]:
+		var cells := HouseArt.cells_from(plan["steps"][foot], foot)
+		for cell: Vector2i in cells:
+			assert_false(WorldTiles.is_walkable(town.grid[cell]), "%s was shut before" % cell)
+			assert_has(plan["covers"], cell, "and stays shut")
+		assert_eq(plan["pieces"][cells[-1] + Vector2i.LEFT], "rampart_5_landing", "the walk is open beside its top step")
 
 
 func test_a_save_from_before_wakes_inside_the_walls() -> void:

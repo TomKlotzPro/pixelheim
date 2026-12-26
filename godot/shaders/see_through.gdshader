@@ -11,6 +11,10 @@ shader_type canvas_item;
 #define RELIEF_RIM
 #include "res://shaders/relief.gdshaderinc"
 
+// A length of something that goes on behind it, away from us (a rampart up the
+// screen): its far side is no edge, so it is neither rounded nor rimmed there.
+uniform bool goes_on = false;
+
 varying vec2 canvas_pos;
 varying float foot;
 
@@ -20,12 +24,15 @@ void vertex() {
 }
 
 void fragment() {
-	if (relief > 0.0) {
+	if (relief > 0.0 && !goes_on) {
 		NORMAL_MAP = RELIEF_SHAPE(RELIEF_DOMED, false);
 	} else {
 		NORMAL_MAP = RELIEF_FLAT;
 	}
 	RIM_FIND(0);
+	if (goes_on && rim_out.y < -0.3) {
+		rim_out = vec3(0.0);
+	}
 	MOONLIT_SKY;
 	SEE_THROUGH_RIMMED;
 }

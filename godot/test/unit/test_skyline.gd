@@ -74,7 +74,7 @@ func test_one_ring_of_the_towns_rampart_with_its_gatehouse() -> void:
 	assert_eq(pieces[OUTER.position], "rampart_6", "the stone turns the corners")
 	assert_eq(pieces[OUTER.end - Vector2i.ONE], "rampart_9")
 	assert_string_starts_with(pieces[Vector2i(41, 55)], "rampart_10", "a run across")
-	assert_eq(pieces[Vector2i(36, 48)], "rampart_5", "a run down")
+	assert_string_starts_with(pieces[Vector2i(36, 48)], "rampart_5", "a run down")
 	for cell: Vector2i in pieces:
 		assert_false(OUTER.grow(-1).has_point(cell), "one ring: no wall inside it (%s)" % cell)
 	assert_eq(village["ground"][GATE + Vector2i.DOWN], "path", "the road goes on in through the gate")

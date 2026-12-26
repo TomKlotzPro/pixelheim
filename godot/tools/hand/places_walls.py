@@ -164,8 +164,6 @@ def dress(c, kind, y0=WALK + 4):
         c.map(4, 34, CHALK, {'w': C(S, 5)})
     if kind == 'jackdaw':
         c.put(lined(JACKDAW, {'n': C('lilac', 0), 'N': C('ink', 1), 'k': INK}), 4, 11)
-    if kind == 'cat':                                        # asleep on the walk, on the guard's own spot
-        c.put(lined(CAT, {'o': C('hair', 2), 'O': C('hair', 1), 'k': INK, 'w': C(P, 5)}), 3, 11)
     if kind == 'arrows':
         for x, y in ((5, 33), (10, 30), (12, 38)):
             c.line(x, y, x - 3, y - 4, C(T, 4)); c.dot(x, y, INK); c.dot(x - 3, y - 4, C('red', 2)); c.dot(x - 4, y - 4, C('red', 3)); c.dot(x - 3, y - 5, C('red', 3))
@@ -236,6 +234,132 @@ def rampart(n, seed=0, tiled=True, kind=None):
         c.rect(a, 49, b, 49, C(S, 1)); sink(c, 60 + n + seed * 17 + len(kind or ''), join=True)
     return c
 
+
+RISE, LEAN, DEEP = WALK + 3, 8, 16   # how high the walk is; how far a run down the screen leans out past its cell, on each side; a cell's depth
+
+
+def raised(c, x0, foot, high, top, face, what, end=False):
+    """A thing seen from the front and a little above, out of its heights: `high[d, x]` px over the ground, `d` px from its far side, its near
+    side on the row `foot`. `top[d, x]`: the code of what looks up (-1: nothing there). `face(x, h)`: of what looks at us, `h` px up.
+    `what[d, x]`: a number to know it by. `end`: nothing stands before it, it goes down to the ground. Gives the numbers of what is seen."""
+    seen, (deep, wide) = np.zeros((c.h, c.w), int), high.shape
+    for d in range(deep):                                     # from the far side: what is nearer covers it
+        for x in range(wide):
+            row, below = foot - (deep - 1 - d) - high[d, x], min(high[d + 1, x], high[d, x]) if d + 1 < deep else 0 if end else high[d, x]
+            for h in range(high[d, x], below - 1, -1) if top[d, x] >= 0 else ():
+                c.dot(x0 + x, row, top[d, x] if h == high[d, x] else face(x, h)); seen[row, x0 + x] = what[d, x]
+                row += 1
+    return seen
+
+
+def weeds(c, r, x, foot, wide):
+    """Grass that leans on a wall's side, over the line at its foot: blades of every height, some with air between."""
+    for i in range(wide):
+        k = int(r.choice([0, 1, 2, 3, 5]))
+        for j in range(k + 1):
+            c.dot(x + i + (j > 2) * (1 if i > wide // 2 else -1), foot - j, C('grass', 1 if j == 0 else 2 + i % 2 + (j == k)))
+
+
+# a merlon's little roof from above, its ridge up the screen; and its plain stone
+CAPS = {True: ['44432', '44332', '33321', '44432', '44332', '33321', '44332', '33221'], False: ['44443', '45443', '45443', '45443', '44443', '44433', '44333', '33222']}
+
+
+def rampart_down(n, seed=0, tiled=True, kind=None):
+    """One cell of a rampart that runs up the screen: its walk from above between two rows of merlons, each before the one behind, and what
+    says how tall it is: its two sides lean out as they go down, one in the light, one in the shade, their courses seen from above."""
+    c, yy, xx = canvas(LEAN * 2 + 18, 57)
+    g, wide, r = 55, LEAN * 2 + 16, rng(310 + seed)
+    high, top, what = np.full((DEEP, wide), RISE), np.full((DEEP, wide), -1), np.zeros((DEEP, wide), int)
+    k = lambda col: col + LEAN                                # a column of the cell, in the maps
+    for i, t in enumerate((3, 0, 1, 1, 1, 1)):                # in the shade: the ledge, what it throws, two courses of long stones
+        high[:, k(16 + i)], top[:, k(16 + i)] = round(RISE - (i + .7) * RISE / 7), C(S, t)
+    for i, at in ((2, int(r.integers(0, 6))), (4, int(r.integers(7, 14)))):
+        for d in range(DEEP):
+            t = 1 + (d < 9 + i) * (seed % 2 == (i == 2))
+            top[(at + d) % DEEP, k(16 + i):k(18 + i)] = C(S, 0) if not d else (C(S, t + 1), C(S, t + (d == 1)))
+    for i, t in enumerate((5, 4)):                            # in the light
+        high[:, k(-2 - i)], top[:, k(-2 - i)] = round(RISE - (i + .5) * RISE / 3), C(S, t)
+    top[int(r.integers(0, 7)), k(-3)] = top[int(r.integers(8, 15)), k(-3)] = C(S, 2)
+    for col, h in ((22, 1), (-4, 4)):
+        high[:, k(col)], top[:, k(col)] = h, INK
+    top[:, k(-1):k(16)], what[:, k(-1):k(16)] = C(S, 4), 1    # the walk: flags, some worn pale
+    d, odd = int(r.integers(0, 3)), seed % 2
+    while d < DEEP:
+        long = int(r.integers(4, 6))
+        top[d, k(3):k(12)] = C(S, 3); top[d + 1:d + long, k(6 + odd * 2)] = C(S, 3)
+        if r.random() < .5:
+            top[d + 1:d + long, k(7 + odd * 2)] = top[d + 1:d + 2, k(8 + odd * 2)] = C(S, 5)
+        d, odd = d + long, 1 - odd
+    top[:, k(3)] = C(S, 2); top[1:10, k(4)] = C(S, 3)         # and what the parapet throws on it
+    for a, m, sill in ((-1, 1, (5, 4, 4, 3)), (11, 6, (4, 4, 4, 3, 2))):
+        if kind == 'landing' and a > 0:                       # open where the steps come up
+            top[:, k(12):k(16)] = np.where(top[:, k(11):k(12)] == C(S, 3), C(S, 3), C(S, 4)); top[:, k(15)] = C(S, 5)
+            continue
+        for i, t in enumerate(sill):
+            high[:, k(a + i)], top[:, k(a + i)], what[:, k(a + i)] = RISE + 5, C(S, t), 2
+        for j, row in enumerate(CAPS[tiled]):
+            for i, t in enumerate(row):
+                high[m + j, k(a + i)], top[m + j, k(a + i)], what[m + j, k(a + i)] = RISE + 9, C('tile' if tiled else S, int(t)), 3
+    if kind == 'step':                                        # where the watch stands to look over
+        high[9:15, k(3):k(8)], top[9:15, k(3):k(8)] = RISE + 3, C(S, 5); top[9:15, k(7)] = top[14, k(3):k(8)] = C(S, 4)
+
+    def face(x, h):
+        i = x - k(-1) if x < k(9) else x - k(11)
+        return C(S, 0 if h == RISE + 8 else (3, 2, 2, 1, 1)[min(max(i, 0), 4)] if h > RISE + 3 else 1)
+    end = not n & 4
+    seen = raised(c, 1, g, high, top, face, what, end)
+    merlon = seen == 3
+    c.c[(move(merlon, 1, 0) | move(merlon, -1, 0)) & ~merlon & (xx > k(0)) & (xx < k(14))] = C(S, 1)
+    c.c[move(merlon, 0, -1) & ~merlon] = INK
+    if not n & 1:                                             # its far end: the parapet turns there, seen from inside
+        far = rampart(14, seed, tiled)
+        far.c[11:] = -1
+        c.put(far, LEAN, g - 49)
+        for x in (*range(k(-4), k(-1)), *range(k(16), k(23))):
+            c.dot(1 + x, g - DEEP - high[0, x], INK)
+    if end:                                                   # its near end: its face, as wide at the foot as its sides lean
+        foot = c.a & (yy > g - high[DEEP - 1][np.clip(xx - 1, 0, wide - 1)]) & (xx > k(-3)) & (xx < k(23))
+        stones(c, k(-3), g - 22, k(23), g - 1, 60 + n + seed * 20, (5, 5, 6, 6), within=foot)
+        c.shade(foot & (xx > k(12)), -1)
+        near = rampart(11, seed, tiled)
+        near.c[:14] = near.c[28:] = -1
+        c.put(near, LEAN, g - 49)
+        c.rect(k(-2), g, k(22), g, C(S, 1)); sink(c, 70 + seed)
+    if kind == 'landing':                                     # the end of the parapet of the cell behind
+        for h, t in enumerate((1, 2, 2, 2, 0)):
+            c.rect(1 + k(11), g - 16 - RISE - h, 1 + k(15), g - 16 - RISE - h, C(S, t)); c.dot(1 + k(11), g - 16 - RISE - h, C(S, t + 1))
+    r = rng(500 + seed + len(kind or ''))
+    for x, h, many in ((k(20), 0, (2, 3, 0)[seed % 3]), (k(-4), 2, (0, 1, 2)[seed % 3])) if n == 5 else ():
+        for i in range(many):                                 # weeds at its foot, never a line ruled there
+            weeds(c, r, x + int(r.integers(0, 2)), g - 14 + int(r.integers(0, 4)) + 5 * i - h, int(r.integers(4, 6)))
+    if kind == 'ivy':
+        M.leafy(c, [(1 + k(21), g - 6, 3, 14), (1 + k(20), g - 13, 3, 14), (1 + k(19), g - 20, 2.8, 12), (1 + k(17), g - 27, 2.4, 9), (1 + k(15), g - 34, 2.2, 8), (1 + k(12), g - 37, 1.6, 5)], 11, (2, 3, 4, 5))
+    c.c[[0, -1]] = c.c[:, [0, -1]] = -1
+    if kind == 'cat':                                         # asleep on the walk, on the guard's own spot
+        c.put(lined(CAT, {'o': C('hair', 2), 'O': C('hair', 1), 'k': INK, 'w': C(P, 5)}), LEAN + 3, 17)
+    return c
+
+
+def steps():
+    """Up to the walk from the end of the street, along the wall's own side: the watch's knees know every one."""
+    deep, wide, land = 40, 12, 8
+    c, yy, xx = canvas(wide + 6, 80)
+    high, top, what = np.zeros((deep, wide), int), np.zeros((deep, wide), int), np.zeros((deep, wide), int)
+    r = rng(8)
+    for d in range(deep):
+        i = max(0, (d - land) // 4 + 1)                       # a landing, then eight steps of three
+        high[d], top[d], what[d] = RISE - i * 3, C(S, 4), i + 1
+        if d >= land and (d - land) % 4 == 3 or d == land - 1:
+            top[d] = C(S, 5)                                  # each one's edge, where the light is
+        a = 3 + i * 5 % 4
+        top[d, a:a + 5] = shift(top[d, a:a + 5], 1 if d % 4 else 0)
+        top[d, :2] = shift(top[d, :2], -1); top[d, wide - 1] = C(S, 3)
+    g = 76
+    raised(c, 2, g, high, top, lambda x, h: C(S, 1 if h % 3 == 2 else 2 + (x < 7)), what, True)
+    ink(c)
+    sink(c, 31)
+    weeds(c, r, 9, g, 5)
+    return stand(c, 8, [1, 3], soil=None)
 
 # ------------------------------------------------------------------ towers
 
@@ -657,23 +781,20 @@ def fort_gate(shut):
 
 # other faces for the cells one sees most: two plain ones, then what happened there
 FACES = [('rampart_10_b', 10, 1, True, None), ('rampart_10_c', 10, 2, True, None), ('rampart_10_ivy', 10, 1, True, 'ivy'), ('rampart_10_mended', 10, 2, True, 'mended'),
-         ('rampart_10_chalk', 10, 0, True, 'chalk'), ('rampart_10_jackdaw', 10, 2, True, 'jackdaw'), ('rampart_10_slit', 10, 1, True, 'slit'), ('rampart_5_cat', 5, 1, True, 'cat'),
+         ('rampart_10_chalk', 10, 0, True, 'chalk'), ('rampart_10_jackdaw', 10, 2, True, 'jackdaw'), ('rampart_10_slit', 10, 1, True, 'slit'),
+         ('rampart_5_b', 5, 1, True, None), ('rampart_5_c', 5, 2, True, None), ('rampart_5_step', 5, 4, True, 'step'), ('rampart_5_ivy', 5, 3, True, 'ivy'), ('rampart_5_landing', 5, 1, True, 'landing'), ('rampart_5_cat', 5, 1, True, 'cat'),
+         ('fort_5_b', 5, 6, False, None), ('fort_5_c', 5, 7, False, None), ('fort_5_step', 5, 8, False, 'step'), ('fort_5_ivy', 5, 9, False, 'ivy'),
          ('fort_10_b', 10, 4, False, None), ('fort_10_c', 10, 5, False, None), ('fort_10_arrows', 10, 4, False, 'arrows'), ('fort_10_crack', 10, 5, False, 'crack'), ('fort_10_slit', 10, 3, False, 'slit')]
 
 
 def pieces():
     out = {}
-    for n in range(16):
-        out['rampart_%d' % n] = (rampart(n), dict(foot=[9, 50], cells=[1, 1]))
-        fort = rampart(n, 3, False)
-        recode(fort, S, 'keep')
-        out['fort_%d' % n] = (fort, dict(foot=[9, 50], cells=[1, 1]))
-    for name, n, seed, tiled, kind in FACES:
-        c = rampart(n, seed, tiled, kind)
+    for name, n, seed, tiled, kind in [('rampart_%d' % n, n, 0, True, None) for n in range(16)] + [('fort_%d' % n, n, 3, False, None) for n in range(16)] + FACES:
+        c = (rampart_down if n in (1, 4, 5) else rampart)(n, seed, tiled, kind)
         if not tiled:
             recode(c, S, 'keep')
-        out[name] = (c, dict(foot=[9, 50], cells=[1, 1]))
-    out['tower'], out['tower_storks'], out['fort_tower'] = tower(), tower(True), fort_tower()
+        out[name] = (c, dict(foot=[c.w // 2, c.h - 1], cells=[1, 1]))
+    out['tower'], out['tower_storks'], out['fort_tower'], out['wall_steps'] = tower(), tower(True), fort_tower(), steps()
     for state in ('shut', 'open', 'burnt'):
         out['gate_town_' + state] = gate(state)
     out['fort_gate_shut'], out['fort_gate_open'], out['gate_lamp'] = fort_gate(True), fort_gate(False), gate_lamp()
