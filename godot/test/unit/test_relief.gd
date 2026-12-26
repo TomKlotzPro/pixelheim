@@ -185,25 +185,17 @@ func test_a_drawn_town_leaves_no_plain_piece_flat() -> void:
 
 
 ## The Medieval Age's stone, from ids alone (no pack needed): only great
-## stones, the keep's and Morvax's stone walls, the rampart; never a room's
-## floor or planks (3-px rows pillowed, a corrugation), the town's plaster
-## nor a roof (PIX-529's pictures: a set that reads noisy goes flat).
+## stones, the rampart's; never a roof (PIX-529's pictures: a set that reads
+## noisy goes flat).
 func test_the_carved_stones() -> void:
 	var stone := Relief.carved()
 	for tile: int in Rampart.WALL.values() + Rampart.TOWER:
 		assert_eq(stone.get(tile), Relief.JOINT, "tile %d carved" % tile)
-	for tile: int in PunyInterior.STONE + PunyInterior.PLANKS:
-		assert_false(stone.has(tile), "a room's floor lies flat")
-	for offset: int in PunyInterior.WALL_SETS.values():
-		assert_true(stone.has(int(PunyInterior.WALLS[0]) + offset), "a stone wall")
-	for tile: int in PunyInterior.WALLS.values():
-		assert_false(stone.has(tile), "the town's plaster stays flat")
 	var map := Relief.joints().get_image()
 	assert_eq(map.get_size(), Vector2i(PunyTown.COLUMNS, PunyTown.ROWS), "a texel a tile")
 	var tower: int = Rampart.TOWER[0]
 	assert_almost_eq(map.get_pixel(tower % PunyTown.COLUMNS, tower / PunyTown.COLUMNS).r, Relief.JOINT, 0.01, "a tower's stone")
-	var plaster: int = PunyInterior.WALLS[0]
-	assert_eq(map.get_pixel(plaster % PunyTown.COLUMNS, plaster / PunyTown.COLUMNS).r, 0.0, "plaster")
+	assert_eq(map.get_pixel(0, 0).r, 0.0, "and nothing else")
 
 
 ## The relief's taps keep to a tile at RELIEF_PITCH 18 on a tile layer's

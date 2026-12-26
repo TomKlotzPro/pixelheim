@@ -77,9 +77,8 @@ var _rampart_layers: Array[TileMapLayer] = []
 ## Every material that reads the region's masks (region_tint.gdshader), to
 ## hand them a neighbour's masks beside their own (set_masks).
 var _toned: Array[ShaderMaterial] = []
-## A room (PunyInterior): {"pieces", "floor", "walls", "void", "over"...}; in
-## the open its "pieces" alone, and none.
-var buildings := {"pieces": {}}
+## A room as it is laid out (RoomArt.plan); {} on any other map.
+var room := {}
 ## Outdoor props (PunyProps): {"props", "flat", "drawn"}.
 var outdoor_props := {"props": [], "flat": {}, "drawn": {}}
 ## Field decor that blocks: cell -> Puny World tile.
@@ -201,8 +200,6 @@ var _night := -1
 var post_box: Sprite2D
 ## The post house behind it once built (PIX-325); null elsewhere.
 var post_house: Node2D
-## The patches over an untended room's fires (PIX-543, PunyInterior.cold).
-var cold_mouths: Array[Sprite2D] = []
 ## Morvax's tally marks on his forge's wall (PIX-253 step 8; PIX-325 adds
 ## the courier's lamps); null elsewhere.
 var tally_marks: TallyMarks
@@ -277,7 +274,7 @@ const HAMLET_FOOT := Rect2(2, 5, 12, 11)
 const WINDOW_SPILL := 48.0
 const SUN_REACH := 64.0
 ## A candle's or a sconce's light in a room at night, and its halo.
-const CANDLE_REACH := 60.0
+const CANDLE_REACH := 80.0
 const CANDLE_HALO := 6
 const CANDLE_HALO_PEAK := 0.45
 ## A room's hearth's or forge's warmth, how far it reaches (PIX-582: a
@@ -376,7 +373,6 @@ func _plan_houses() -> void:
 	patch_decks = KeptGround.decks(data)
 	# Far off (the overworld) the town's block of roofs is the village, small.
 	var near := data.id not in PunyTerrain.SKYLINE_MAPS
-	buildings = {"pieces": {}}
 	homes = HouseArt.plan(data.id, data.grid) if near else ([] as Array[Dictionary])
 	frames = HouseArt.frames(data.grid, GameState.town_tier()) if data.id == "town" else ([] as Array[Dictionary])
 	HouseArt.block(data.grid, homes)
@@ -400,28 +396,21 @@ func _plan_houses() -> void:
 		rampart = skyline["rampart"]
 
 
-## The pixels a piece drawn in code (RoomArt) covers among `cells` of this
-## room, with the pack or without (PIX-338: a ledger lying open on its
-## table, what its prompt stands over); an empty rect for none.
+## The pixels of the piece standing on `cells` of this room (PIX-338: what a
+## prompt stands over: a ledger open on its desk, a shelf taller than its
+## cell); an empty rect for none.
 func drawn_in(cells: Rect2i) -> Rect2:
-	var pieces: Dictionary = buildings.get("art", {}).duplicate()
-	var objects: Dictionary = buildings.get("objects", {})
-	for cell: Vector2i in objects:
-		if objects[cell] is String and String(objects[cell]).begins_with("r:"):
-			pieces[cell] = String(objects[cell]).trim_prefix("r:")
-	for cell: Vector2i in pieces:
-		var rect := Rect2i(cell, RoomArt.cells(pieces[cell]))
-		if rect.intersects(cells):
-			return Rect2(Vector2(rect.position * TILE), Vector2(rect.size * TILE))
+	for piece: Dictionary in room.get("pieces", []):
+		if piece["way"] == "stands" and cells.intersects(piece["cells"]):
+			return Rect2(piece["foot"] - WorldArt.foot(piece["family"], piece["name"]), WorldArt.size(piece["family"], piece["name"])).grow(-1)
 	return Rect2()
 
 
-## How a room is drawn, for the harness (PIX-318): from the paid pack, or
-## not at all (none); its walls, floor and stairs down, counted.
+## How a room is drawn, for the harness (PIX-318): its shell and how many
+## pieces stand, hang and lie in it, its stairs down counted.
 func room_drawn() -> Dictionary:
-	var art := "paid" if buildings.has("floor") else "none"
-	var stairs: Array = buildings.get("pieces", {}).values().filter(func(piece: int) -> bool: return piece == PunyInterior.STAIRWELL)
-	return {"art": art, "walls": buildings.get("walls", {}).size(), "floor": buildings.get("floor", {}).size(), "stairs": stairs.size()}
+	var names: Array = room.get("pieces", []).map(func(piece: Dictionary) -> String: return piece["name"])
+	return {"shell": room.get("shell", "none"), "pieces": names.size(), "stairs": names.count("stairwell")}
 
 
 ## Outdoors, Shade's props stand where the web's did (PunyProps): what they
@@ -787,41 +776,11 @@ func _field_rows(i: int) -> void:
 			_add_field_decor(Vector2i(x, y))
 
 
-## A room's windows, in its walls, and its fires; a house lights its own
+## A room's furniture and its lights; a house lights its own
 ## (HouseArt.stand).
 func _decor_lights() -> void:
-	var built: Dictionary = buildings.get("walls", {}).merged(buildings["pieces"], true)
-	var room := buildings.has("floor")
-	for cell: Vector2i in built:
-		var tile: int = built[cell]
-		if room and PunyInterior.is_window(tile):
-			# The day comes in through a room's window and lies on the floor
-			# below it, slanting (PIX-311); its glass is full of the sky
-			# (_build_room).
-			var beam := Lights.daylight(Vector2(cell * TILE) + Vector2(TILE / 2.0, TILE), SUN_REACH, Lights.SUN, Lights.SUN_ENERGY, Lights.shaft())
-			props.add_child(beam)
-			beams.append(beam)
-		elif PunyInterior.FIRE_TILES.has(tile):
-			# A hearth or a forge warms the room it's in, and embers rise off
-			# it (PIX-225).
-			var fire: Vector2 = Vector2(cell * TILE) + PunyInterior.FIRE_TILES[tile]
-			_add_hearth(fire, fire + Vector2(0, 2))
-			# Out, its mouth is cold too (PIX-543: Shade's tile keeps its
-			# embers), under the same patch every visit.
-			if untended():
-				var cold := Sprite2D.new()
-				cold.texture = PunyInterior.cold(tile)
-				cold.centered = false
-				cold.position = Vector2(cell * TILE)
-				props.add_child(cold)
-				cold_mouths.append(cold)
-	# A room's candles and sconces burn at night, each warming the floor
-	# round it, the corners left dark (PIX-311).
-	for part: String in ["objects", "tops", "lifted"]:
-		var pieces: Dictionary = buildings.get(part, {})
-		for cell: Vector2i in pieces:
-			if PunyInterior.FLAMES.has(pieces[cell]):
-				_add_candle(Vector2(cell * TILE) + PunyInterior.FLAMES[pieces[cell]] - Vector2(0, 6 if part == "lifted" else 0))
+	if not room.is_empty():
+		RoomsLayer.furnish(self)
 	if not skyline.is_empty():
 		SettlementsLayer._add_village_life(self)
 
@@ -829,42 +788,27 @@ func _decor_lights() -> void:
 ## Whether nobody tends this room's fires (PIX-535): the hall on the Night
 ## of Ash, empty and its table bare (PIX-516), kept its hearth and candles
 ## burning. Out that night; the morning's hall is drawn anew, and they burn.
-## The one place that says so: RoomsLayer bares its table by it.
+## The one place that says so: RoomsLayer draws them cold by it.
 func untended() -> bool:
 	return data.id == "town_hall" and GameState.progression.prologue != Prologue.DONE
 
 
-## A hearth's or a forge's fire (PIX-225): its warmth on the room, its
-## light from `at`, embers rising off it at `embers_at`, and since PIX-402
-## a fire seen burning there (FireArt's lick, its foot on the embers).
-func _add_hearth(at: Vector2, embers_at: Vector2) -> void:
-	if untended():
-		return
+## A hearth's or a forge's fire (PIX-225): its light on the room from `at`,
+## and embers rising off it.
+func _add_hearth(at: Vector2) -> void:
 	props.add_child(Lights.make(at, HEARTH_REACH, Lights.FIRE, Lights.HEARTH_ENERGY, true))
 	var embers := _still(Motes.make_embers())
-	embers.position = embers_at
+	embers.position = at
 	embers.z_index = 6
 	props.add_child(embers)
-	var size: Vector2i = FireArt.KINDS["lick"]
-	var flame := AnimatedSprite2D.new()
-	flame.sprite_frames = FireArt.frames("lick", 0)
-	flame.centered = false
-	flame.position = embers_at.floor()
-	flame.offset = Vector2(-(size.x / 2), -size.y)
-	flame.speed_scale = FireArt.pace({"cell": Vector2i(embers_at), "frame": 0}, GameState.settings.reduce_motion)
-	flame.material = Lights.unshaded()
-	# props' own order: over the fire's tile, under the actors standing at it.
-	props.add_child(flame)
-	flame.play()
 
 
-## A candle's or a sconce's flame at `at` (PIX-311): lit at night, a halo
-## round it and its light on the floor round it.
-func _add_candle(at: Vector2) -> void:
-	if untended():
-		return
-	var halo := _add_halo(at, CANDLE_HALO, CANDLE_HALO_PEAK)
-	var light := Lights.make(at + Vector2(0, TILE / 2.0), CANDLE_REACH, Lights.CANDLE, Lights.CANDLE_ENERGY, true)
+## A candle's or a sconce's flame at `at` (PIX-311), or a small fire's of
+## another `color`: lit at night, a halo round it and its light on the floor
+## round it.
+func _add_candle(at: Vector2, color := Lights.CANDLE, reach := CANDLE_REACH) -> void:
+	var halo := _add_halo(at, CANDLE_HALO, CANDLE_HALO_PEAK, HALO_TINT if color == Lights.CANDLE else color)
+	var light := Lights.make(at + Vector2(0, TILE / 2.0), reach, color, Lights.CANDLE_ENERGY, true)
 	props.add_child(light)
 	halo.set_meta("light", light)
 	flames.append(halo)
@@ -1547,11 +1491,11 @@ func _add_set_pieces(data: MapData) -> void:
 
 ## Fifty years of tally marks scratched into a wall (PIX-253 step 8): rows of
 ## fives across `rect` (cells), four strokes and the fifth across them, in
-## whole art pixels, dark on the plaster; the newest row runs out part-way
+## whole art pixels, pale where the stone is cut; the newest row runs out part-way
 ## (the counting isn't done), then a red stroke for each of the courier's
 ## lamps (`fresh`, PIX-325), in fives too.
 class TallyMarks extends Node2D:
-	const INK := Color(0.29, 0.2, 0.14, 0.9)
+	const INK := Color(0.8, 0.78, 0.77, 0.9)
 	const FRESH := Color(0.75, 0.27, 0.23, 0.95)
 	var fresh := 0
 	## A stroke's height, and the room a five takes with the gap after it.

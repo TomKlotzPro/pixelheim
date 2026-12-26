@@ -99,7 +99,7 @@ static func on(map: MapData) -> Array[Dictionary]:
 
 ## A room or a hut: four walls round a floor, its door the one way out.
 static func indoors(map: MapData) -> bool:
-	return PunyInterior.is_room(map.id) or (map.style != "cave" and not PunyTerrain.is_outdoor(map.grid))
+	return RoomArt.is_room(map.id) or (map.style != "cave" and not PunyTerrain.is_outdoor(map.grid))
 
 
 ## What a portal cell is, as a way: a cave mouth (the stairs up, in a cave),
@@ -213,7 +213,7 @@ static var _below := {}
 static func below(map_id: String) -> String:
 	if not _below.has(map_id):
 		var under := ""
-		if PunyInterior.is_room(map_id):
+		if RoomArt.is_room(map_id):
 			var room := MapData.load_by_id(map_id)
 			for cell: Vector2i in room.portals:
 				if goes_down(room, cell):

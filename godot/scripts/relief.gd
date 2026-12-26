@@ -88,16 +88,11 @@ static func worn(node: Node) -> int:
 
 
 ## The Medieval Age's stone, tile id -> how much darker its joints are: the
-## keep's and Morvax's stone walls (not the town's plaster), the rampart's
-## walls and towers. All else lies flat, as PIX-529's pictures had it: a
-## room's stone floor and planks (3-px rows: pillowed, a bright row over a
-## dark one, a corrugation), the streets' paving (the ground's own).
+## rampart's walls and towers. All else lies flat, as PIX-529's pictures had
+## it: the streets' paving (the ground's own).
 static func carved() -> Dictionary:
 	var out := {}
-	var walls: Array = []
-	for offset: int in PunyInterior.WALL_SETS.values():
-		walls.append_array(PunyInterior.WALLS.values().map(func(tile: int) -> int: return tile + offset))
-	for tile: int in walls + Rampart.WALL.values() + Rampart.TOWER:
+	for tile: int in Rampart.WALL.values() + Rampart.TOWER:
 		out[tile] = JOINT
 	return out
 

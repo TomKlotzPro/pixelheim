@@ -208,7 +208,7 @@ func keep_hours(arriving := false) -> void:
 	# A room with no window keeps the night's glows at every hour, as its
 	# light does (LightRig, PIX-582: Morvax's candle pools burned by day
 	# with no halo on their flames).
-	world.view.set_night(night or world.map.id in PunyInterior.WINDOWLESS)
+	world.view.set_night(night or world.map.id in RoomArt.WINDOWLESS)
 	var map: MapData = world.map
 	var rig: CameraRig = world.camera_rig
 	var tile: float = world.TILE
