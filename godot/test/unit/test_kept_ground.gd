@@ -225,7 +225,7 @@ func test_a_map_drawn_differently_is_worked_out_again() -> void:
 ## ground's shader draws its cliffs and its shore by.
 func test_the_rock_and_the_sea_have_their_map() -> void:
 	var map := MapData.load_by_id("saltmere")
-	var image := KeptGround.of(map, map.grid, MapView.EDGE_PAD).rock_map.get_image()
+	var image := KeptGround.of(map, map.grid, MapView.EDGE_PAD).rock_image
 	var ring := Vector2i.ONE * ((image.get_width() - map.size.x) / 2)
 	var wrong: Array[Vector2i] = []
 	var deepest := 0.0

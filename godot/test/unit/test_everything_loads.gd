@@ -27,6 +27,19 @@ func test_every_shader_compiles() -> void:
 	assert_eq(broken, [] as Array[String], "every shader compiles")
 
 
+
+## A browser hands a shader sixteen pictures, and Godot binds its own from the
+## ninth on (canvas.glsl: normals, shadows, lights): a ninth of ours reads as
+## one of those there, though every desktop draws it right.
+func test_no_shader_reads_more_pictures_than_a_browser_gives() -> void:
+	var over: Array[String] = []
+	for path in ShaderWarm.files():
+		var pictures := RenderingServer.get_shader_parameter_list((load(path) as Shader).get_rid()).filter(func(each: Dictionary) -> bool: return each["type"] == TYPE_OBJECT)
+		if pictures.size() > 8:
+			over.append("%s: %d" % [path, pictures.size()])
+	assert_eq(over, [] as Array[String], "eight pictures at most")
+
+
 func _files(folder: String, ending: String) -> Array[String]:
 	var out: Array[String] = []
 	for file in DirAccess.get_files_at(folder):
