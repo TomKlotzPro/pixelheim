@@ -30,7 +30,7 @@ const EMBER_HALO_PEAK := 0.36
 const EMBER_POOL := Vector2(8, 12)
 const EMBER_REACH := 80.0
 ## How far the lantern by a house's door lights the ground at night (HouseArt).
-const LANTERN_REACH := 44.0
+const LANTERN_REACH := 40.0
 ## How strongly it burns: less than a street lamp, as the windows either side
 ## throw their own light on the same ground.
 const LANTERN_ENERGY := 0.24

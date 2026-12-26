@@ -53,12 +53,17 @@ func test_every_ruin_and_every_plot_has_its_picture() -> void:
 	var plots := 0
 	for age in Town.MAX_TIER + 1:
 		var done := Town.projects_through(age)
-		var frames := HouseArt.frames(_town(age).grid)
+		var frames := HouseArt.frames(_town(age).grid, age)
 		for ruin: Dictionary in Town.ruins(done):
 			assert_true(frames.any(func(frame: Dictionary) -> bool: return frame["rect"] == ruin["rect"]), "age %d: the ruin at %s" % [age, ruin["rect"]])
+		# The plots this village is building on; those of a later age are only
+		# staked out.
+		var now: Array = Town.age(age + 1).get("projects", []).map(func(project: Dictionary) -> String: return project["id"]) if age < Town.MAX_TIER else []
 		for site: Dictionary in Town.sites(done):
+			if site["project"] == "fountain":
+				continue
 			plots += 1
-			assert_true(frames.any(func(frame: Dictionary) -> bool: return frame["rect"] == site["rect"]) or site["project"] == "fountain", "age %d: %s's plot" % [age, site["project"]])
+			assert_eq(frames.any(func(frame: Dictionary) -> bool: return frame["rect"] == site["rect"]), site["project"] in now, "age %d: %s's plot" % [age, site["project"]])
 		for frame in frames:
 			_stands(frame["piece"], frame["rect"], frame["door"], "age %d" % age)
 	assert_gt(plots, 2, "plots staked out")

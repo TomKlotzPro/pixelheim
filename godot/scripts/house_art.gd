@@ -52,8 +52,11 @@ const FIRES := {"morvax_forge": 96.0, "iron_small": 52.0}
 ## How far the candle on Sela's burnt table lights the ash about it.
 const CANDLE_REACH := 30.0
 ## A window this near the ground throws its light on it; one higher, under the
-## roof, only shines.
+## roof, only shines. So does one this near another's light or the lantern's,
+## along the wall: a light to every window crowded the ground's blocks
+## (test_night_light).
 const GROUND_FLOOR := 34.0
+const SPILLS_APART := 44.0
 ## What the wind moves of a house, as a tent's flaps (MapLayer.sway).
 const FLAG := {"hung": true, "see": true, "reach": 1.5, "span": 0.0}
 const PANE := {"see": true, "lit": true, "reach": 0.0, "span": 0.0}
@@ -97,13 +100,14 @@ static func block(grid: Dictionary, houses: Array[Dictionary]) -> void:
 					grid[Vector2i(x, y)] = "roof"
 
 
-## The burnt houses and the frames going up on the plots that `grid`, the
-## town's, holds: [{"rect", "door", "piece"}].
-static func frames(grid: Dictionary) -> Array[Dictionary]:
+## The burnt houses that `grid`, the town's, holds, and the frames going up on
+## the plots the village at `age` is building on: [{"rect", "door", "piece"}].
+## A plot of a later age is still only staked out.
+static func frames(grid: Dictionary, age: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for ruin: Dictionary in Town.ruins([]):
 		out.append({"rect": ruin["rect"], "door": ruin["door"], "piece": BURNT.get(ruin["door"], sized("burnt", ruin["rect"], out.size()))})
-	for tier in range(1, Town.MAX_TIER + 1):
+	for tier in range(1, mini(age + 1, Town.MAX_TIER) + 1):
 		for project: Dictionary in Town.age(tier).get("projects", []):
 			if project.has("site"):
 				var rect := Town._rect(project["site"])
@@ -223,6 +227,7 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 	# Morvax's lamp is that fire itself, in the mouth of the rock.
 	if flame.x >= 0 and piece != "morvax_forge":
 		root.set_meta("halo", _lantern(view, point(piece, at, facts["lamp"])))
+	var spilt: Array = [float(flame.x)] if flame.x >= 0 else []
 	for box: Rect2i in panes(piece):
 		var pane := _part(family, piece, box, true, PANE)
 		pane.self_modulate = TentArt.LIT
@@ -230,9 +235,10 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 		pane.set_meta("cell", Vector2i((at + pane.offset) / TILE))
 		root.add_child(pane)
 		view.panes.append(pane)
-		# From afar its glass alone: the village's lamps light its streets, and a
-		# light for every window crowded the ground's blocks.
-		if family != FAR and not box.grow(1).has_point(flame) and WorldArt.foot(family, piece).y - box.end.y <= GROUND_FLOOR:
+		# From afar its glass alone: the village's lamps light its streets.
+		var middle := box.position.x + box.size.x / 2.0
+		if family != FAR and WorldArt.foot(family, piece).y - box.end.y <= GROUND_FLOOR and not spilt.any(func(other: float) -> bool: return absf(other - middle) < SPILLS_APART):
+			spilt.append(middle)
 			var light := Lights.make(Vector2(at.x + pane.offset.x + box.size.x / 2.0, at.y), MapView.WINDOW_SPILL, Lights.WINDOW, Lights.WINDOW_ENERGY, false, Lights.spill())
 			view.props.add_child(light)
 			pane.set_meta("light", light)

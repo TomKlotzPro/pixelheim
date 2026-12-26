@@ -436,7 +436,7 @@ func _plan_houses() -> void:
 	var near := data.id not in PunyTerrain.SKYLINE_MAPS
 	buildings = {"pieces": {}}
 	homes = HouseArt.plan(data.id, data.grid) if near else ([] as Array[Dictionary])
-	frames = HouseArt.frames(data.grid) if data.id == "town" else ([] as Array[Dictionary])
+	frames = HouseArt.frames(data.grid, GameState.town_tier()) if data.id == "town" else ([] as Array[Dictionary])
 	HouseArt.block(data.grid, homes)
 	# The village as it stands now (PIX-248): its ruins, its rebuilt houses,
 	# what each age added. Only drawn: the block's cells stay as they are.
