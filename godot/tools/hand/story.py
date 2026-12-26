@@ -1,6 +1,7 @@
-"""What a scene of the story lays down for the time it is told (cutscene.gd's "prop"): Fafnyr's collar, off him, and the scale he leaves."""
+"""What a scene of the story lays down for the time it is told (cutscene.gd's "prop"): Fafnyr's collar, off him, the scale he leaves, and the lamp Morvax counts."""
 import sys
 from things_shapes import *
+from things import cobble_foot, crook
 
 IRONS = key(iron='abcdef')
 SEAL = key(blackiron='.2.35', ember='..e..o')
@@ -53,5 +54,18 @@ RRoyWyoqqp.
     return done(c, 8)
 
 
+def lamp_crooked():
+    """The new one by the bridge: a street lamp put up by somebody who never had before. Its post leans; the lantern hangs straight all the same."""
+    c, yy, xx = canvas(54, 50)
+    x, top, g = 12, 5, 43
+    lean = lambda y: round((g - 1 - y) * .2)
+    for y in range(top + 6, g):
+        post(c, x + lean(y), y, y)
+    flame = crook(c, x + lean(top + 6), top, 0, True)
+    cobble_foot(c, x + 1, g)
+    ink(c)
+    return done(c, x + 1, flame=flame)
+
+
 if __name__ == '__main__':
-    pack('story', {'collar_open': collar_open(), 'scale_warm': scale_warm()}, sys.argv[1] if len(sys.argv) > 1 else WORLD)
+    pack('story', {'collar_open': collar_open(), 'scale_warm': scale_warm(), 'lamp_crooked': lamp_crooked()}, sys.argv[1] if len(sys.argv) > 1 else WORLD)

@@ -955,10 +955,16 @@ func _prop(step: Dictionary) -> void:
 	if step.get("gone", false):
 		(cast[named] as Node).queue_free()
 		return
-	var piece := WorldArt.sprite(String(step.get("family", "things")), step["piece"])
+	var family := String(step.get("family", "things"))
+	var piece := WorldArt.sprite(family, step["piece"])
 	piece.position = _px(step["cell"]) + LampArt.FIVE_FOOT
 	# On something of the place: that many pixels up, still sorted by its foot.
 	piece.offset.y -= float(step.get("lift", 0.0))
+	# What shines of it, the night on it or not.
+	var shines := WorldArt.sprite(family, step["piece"], true)
+	shines.offset = piece.offset
+	shines.material = Lights.unshaded()
+	piece.add_child(shines)
 	piece.add_to_group(STAGED)
 	piece.add_to_group("decor")
 	world.actors.add_child(piece)

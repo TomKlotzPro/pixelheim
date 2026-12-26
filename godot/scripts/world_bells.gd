@@ -501,7 +501,8 @@ func dragon_spent(enemy: Node) -> void:
 	# The fight's last lines go with it (they came up after the credits).
 	world.messages.clear()
 	_slump(enemy)
-	world.messages.flash(String(Bells.data()["won"]))
+	# Until the day only: the scenes show it, and it came up again after them.
+	world.messages.flash(String(Bells.data()["won"]), func() -> bool: return _dawning)
 	var visit: MapView = world.view
 	await get_tree().create_timer(Foes.STAND_DOWN_BEAT * 2.0, false).timeout
 	if not is_instance_valid(enemy) or world.view != visit:
