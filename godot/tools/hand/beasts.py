@@ -132,7 +132,7 @@ def slump(s, cx, w, h, y0, lean=0., under=0., back=1.7, front=3.4, trail=.1):
     return m
 
 
-def gel(s, m, ramp, thick=2):
+def gel(s, m, ramp, thick=2, fire=(3, 2, 1)):
     """Dark where one looks through the most of it; the light that got in gathers low on the far side; a skin that shines where the sun is."""
     c, r, skin, deep = s.c, lit(m), m & ~shrink(m), shrink(m, thick)
     c.fill(m, ramp, 2)
@@ -145,8 +145,8 @@ def gel(s, m, ramp, thick=2):
     c.fill(skin & (r < .3), ramp, 3)
     c.fill(skin & (r > .72), ramp, 1)
     c.c = np.where(m, tidy(c.c, m, 2), c.c)
-    # at night only what gathered in it shines, faint as marsh fire
-    c.glow = np.where(m, np.where(heart, C(ramp, 3), np.where(pool, C(ramp, 2), C(ramp, 1))), c.glow)
+    # at night only what gathered in it shines, like marsh fire
+    c.glow = np.where(m, np.where(heart, C(ramp, fire[0]), np.where(pool, C(ramp, fire[1]), C(ramp, fire[2]))), c.glow)
 
 
 def sunk(s, m, x, y, rows, wet, dry=None):
@@ -686,14 +686,14 @@ COWL = {  # rows, and where the neck enters
 }
 COWL['ow'] = (COWL['wail'][0].replace('o', 'k'), (6, 13))
 COWL['empty'] = (COWL['calm'][0].translate(str.maketrans('fF', 'KK')), (6, 13))
-FINGERS = {'hang': ('.fF.', 'ffFF', 'fFfF', 'f.fF', 'f.F.', '..F.'), 'claw': ('f..f..', 'f.f.f.', 'f.f.fF', '.fffF.', '.FfF..', '..F...'), 'reach': ('..fff.', 'fff..f', 'ffffFF', 'fFF...', '.F.FFF')}
+FINGERS = {'hang': ('.fF.', 'ffFF', 'fFfF', 'f.fF', 'f.F.', '..F.'), 'hook': ('.ffff..', 'ffFfff.', 'fF.f.ff', '...f.f.', '...F.F.', '.....F.'), 'reach': ('..fff.', 'fff..f', 'ffffFF', 'fFF...', '.F.FFF')}
 GHOST = {  # up, lean, head (across), face, near hand, far hand, how the shroud drifts
     'idle': [(5, 1, 0, 'calm', (-7, 13, 'hang'), (9, 14, 'hang'), 0), (6, 1, 0, 'calm', (-7, 14, 'hang'), (9, 15, 'hang'), 1), (7, 1, 0, 'calm', (-7, 15, 'hang'), (9, 15, 'hang'), 2), (6, 1, 0, 'calm', (-7, 14, 'hang'), (9, 14, 'hang'), 3)],
     'walk': [(5, 3, 1, 'calm', (-5, 13, 'hang'), (11, 14, 'hang'), 0), (6, 3, 1, 'calm', (-5, 14, 'hang'), (11, 15, 'hang'), 1), (7, 4, 1, 'calm', (-5, 14, 'hang'), (12, 16, 'hang'), 2),
              (7, 4, 1, 'calm', (-5, 14, 'hang'), (12, 15, 'hang'), 3), (6, 3, 1, 'calm', (-5, 13, 'hang'), (11, 14, 'hang'), 4), (5, 3, 1, 'calm', (-5, 12, 'hang'), (11, 13, 'hang'), 5)],
-    'windup': [(4, -3, 1, 'wail', (-14, 21, 'claw'), (12, 16, 'claw'), 1), (5, -4, 1, 'wail', (-15, 25, 'claw'), (13, 18, 'claw'), 2)],
+    'windup': [(4, -3, 1, 'wail', (-14, 22, 'hook'), (12, 17, 'hook'), 1), (5, -4, 1, 'wail', (-15, 25, 'hook'), (13, 20, 'hook'), 2)],
     'attack': [(3, 6, 2, 'wail', (12, 11, 'reach'), (17, 18, 'reach'), 3), (2, 7, 2, 'wail', (14, 9, 'reach'), (18, 16, 'reach'), 4), (4, 3, 1, 'calm', (-4, 12, 'hang'), (11, 13, 'hang'), 5)],
-    'hurt': [(4, -5, -1, 'ow', (-13, 15, 'claw'), (8, 21, 'claw'), 2)],
+    'hurt': [(4, -5, -1, 'ow', (-12, 15, 'hang'), (9, 20, 'hook'), 2)],
 }
 
 
@@ -712,7 +712,7 @@ def ghost(row, act, i):
         cuff = b + (np.array([x, y]) - b) * .4
         s.form(s.limb((*b, .9), (x, y, .8)), 'linen', (4, 3, 2, 1))
         s.form(s.limb((*a, 2.1), (*b, 1.7), (*cuff, 1.9)) | s.limb((*cuff, 1.3), (cuff[0] - 1.6 - max(0, lean) * .3, cuff[1] + 4, .5)), 'linen', (4, 3, 2, 1), (.15, .5, .8))
-        s.map(x - 2, y - (0 if at[2] == 'hang' else 4), FINGERS[at[2]], DROWNED, 1)
+        s.map(x - 2, y - {'hang': 0, 'hook': 1}.get(at[2], 4), FINGERS[at[2]], DROWNED, 1)
 
     def head():
         rows, (ax, ay) = COWL['back' if row else face]
@@ -725,7 +725,15 @@ def ghost(row, act, i):
         arm(far, 1)
         shroud(s, x0, y0, lean, sway); head()
         arm(near, -1)
+    pale(s, y0)
     return s.done()
+
+
+def pale(s, y0):
+    """By night they have a cold light of their own, that dies down the shroud."""
+    c = s.c
+    tone = c.c % 8 - 3 - (s.y > y0 - 12) - (s.y > y0 - 7)
+    c.glow = np.where((c.c // 8 == RAMP['linen']) & (c.glow < 0) & (tone >= 0), C('wraith', 0) + tone, c.glow)
 
 
 def shroud(s, x0, y0, lean, sway):
@@ -753,7 +761,7 @@ def ghost_end(s, row, i):
         rows, (ax, ay) = COWL['back' if row else ('ow', 'empty')[i]]
         s.map(x0 - ax - 2 * (1 - i), s.floor - 17 - ay + i * 2, rows, DROWNED, 1)
         if i == 0:
-            s.map(x0 - 14, s.floor - 18, FINGERS['claw'], DROWNED); s.map(x0 + 7, s.floor - 21, FINGERS['claw'], DROWNED)
+            s.map(x0 - 10, s.floor - 12, FINGERS['hang'], DROWNED, 1); s.map(x0 + 5, s.floor - 13, FINGERS['hang'], DROWNED, 1)
         return s.done()
     wide, high = ((8, 13), (10, 7), (11, 4))[i - 2]
     heap = s.poly((x0 - wide, s.floor), (x0 - wide + 2, s.floor - high * .5), (x0 - 2, s.floor - high), (x0 + 3, s.floor - high * .85), (x0 + wide - 2, s.floor - high * .3), (x0 + wide + 1, s.floor))
@@ -773,13 +781,13 @@ def ghost_end(s, row, i):
 # ---------------------------------------------------------------- the shade: a tall piece of night
 
 HORN = {
-    'near': ('3............', '32...........', '.2....3......', '.2....2......', '.22...2....3.', '..2...2....2.', '..22..2...22.', '3..222...22..', '.2...22.22...', '..22..222....', '....22222....', '.......222...', '.........22..'),
-    'far': ('...........3.', '...........2.', '.....3....22.', '.....2....2..', '.3...22...2..', '.2....2..22..', '.22...2..2..3', '..22...222..2', '...22.22...2.', '....222..22..', '....22222....', '...222.......', '..22.........'),
+    'near': ('3...........', '2...........', '22...3......', '.2...2......', '.22..2....3.', '..2..2....2.', '3.22.2...22.', '2..222...22.', '22..22.22...', '.22.222.....', '..22222.....', '.....222....', '.......22...'),
+    'far': ('...........3', '...........2', '.....3....22', '.....2....2.', '.3...22..22.', '.2....2..2..', '.22...2.22..', '..22..222..3', '...22.22...2', '....222..22.', '....22222...', '...222......', '..22........'),
 }
 SHED = {'near': ('3...3......', '32..32..3..', '.32.22.32.3', '..22222.322', '....222222.'), 'far': ('..3...3..3.', '3.32.32.32.', '22.222.22..', '.222222....')}  # its antlers, when that is all there is
 DARK = {str(t): C('tar', t) for t in range(6)}
-DARK.update({'e': (C('slate', 3), C('slate', 4)), 'E': (C('ice', 4), C('ice', 4))})
-SLIT = {'calm': ('.....', 'ee.ee'), 'blink': ('.....', '1..1.'), 'glare': ('.....', 'EE.EE'), 'wide': ('ee.ee', 'ee.ee'), 'shut': ('e..e.', '.e..e')}
+DARK.update({'e': (C('slate', 3), C('slate', 4)), 'E': (C('ice', 3), C('ice', 4))})
+SLIT = {'calm': ('.....', 'ee.e.'), 'blink': ('.....', '11.1.'), 'glare': ('e....', '.EE.E'), 'wide': ('ee.e.', 'EE.E.'), 'shut': ('.....', '.1..1')}
 HOOK = {'down': ('.12.', '1122', '1.21', '1.2.', '..2.'), 'up': ('2...2.', '2.2.2.', '.2.2.2', '.1222.', '..11..'), 'reach': ('..222.', '122..2', '112222', '.11...', '...222')}
 STARS = ((-3, 9), (3, 13), (-5, 14), (1, 6), (-1, 17), (5, 8), (-7, 5), (1, 21), (7, 12))  # they keep their places: it passes before them
 SHADE = {  # up, lean, height, eyes, near hand, far hand, how its hem and its smoke drift
@@ -797,7 +805,7 @@ def shade(row, act, i):
     s = Stage()
     up, lean, h, eyes, near, far, sway = SHADE[act][i]
     y0, x0, going = s.floor - up, s.mid, i if act == 'death' else 0
-    middle = lambda k: x0 + lean * k ** 1.2 + np.sin(sway * np.pi / 3 + k * 4) * 1.2 * (1 - k) + (k > .72) * 1.
+    middle = lambda k: x0 + lean * k ** 1.2 + np.sin(sway * np.pi / 3 + k * 4) * 1.2 * (1 - k) + (k > .72) * (lean < 3)
     girth = lambda k: np.interp(k, (0, .1, .35, .6, .68, .74, .8, .92, 1), (7.4, 8.2, 6.6, 5.8, 5.2, 3.4, 3.2, 3, 1.6)) + going * 1.1 * (k < .7)
     k = np.clip((y0 - s.y + .5) / h, 0, 1)
     u = (s.x - middle(k) + 9) / 18 * 4 + sway * .17
@@ -821,8 +829,8 @@ def shade(row, act, i):
             s.map(x0 - 13, s.floor - 4, SHED['near'], DARK); s.map(x0 + 2, s.floor - 3, SHED['far'], DARK)
             return
         y = y0 - h - 8
-        s.map(middle(1) - 13, y, HORN['near'], DARK)
-        s.map(middle(1), y, HORN['far'], DARK)
+        s.map(middle(1) - 12, y, HORN['near'], DARK)
+        s.map(middle(1) - 1, y, HORN['far'], DARK)
 
     def cloak():
         s.form(m, 'tar', (2, 1, 0, 0), (.07, .3, .8))
@@ -833,7 +841,7 @@ def shade(row, act, i):
             if inside[y, x] and (j + sway) % 4:
                 s.map(x, y, ('*',), {'*': (C('tar', 3 + (j % 3 == 0)), C('slate', 3 + (j % 3 == 0)))})
 
-    if row:
+    if row or going > 2:
         smoke(); hand(near); hand(far); cloak(); horns()
         return s.done()
     horns(); smoke(); hand(far); cloak()
@@ -926,7 +934,7 @@ def mimic(row, act, i):
                 s.c.fill(maw & (((s.x - x0 + .5) / 6.5) ** 2 + ((s.y - rim) / (gape * .6)) ** 2 < 1), 'wine', 0)
             if act not in ('hurt', 'death'):  # and something wet that looks out, deep in
                 deep = lid_y + dome + max(0, gape // 2 - 1)
-                for ex, ey, what in (((6, 0, 'E'), (8, 0, 'e'), (13, 0, 'E')) if gape < 5 else ((5, 0, 'Ee'), (9, -2, 'E'), (12, 1, 'Ee'))):
+                for ex, ey, what in (((3, 0, 'E'), (5, 0, 'e'), (15, 0, 'E')) if gape < 5 else ((5, 0, 'Ee'), (9, -2, 'E'), (12, 1, 'Ee'))):
                     s.map(left + ex, deep + ey, (what,), HOLD)
         boards(left, rim, h)
         boards(left + slip, lid_y, dome, True)
@@ -981,40 +989,40 @@ def king_slime(row, act, i):
     w, h, lean, up, under, dx, kx, into = KING[act][i]
     cx, y0 = cx + dx, y0 - up
     m = slump(s, cx, w * .8, h, y0, lean, under, 1.9, 4.4) | slump(s, cx, w, h * .4, y0, lean * .3, under, 2., 2.8)
-    gel(s, m, ramp, 3)
+    gel(s, m, ramp, 3, (4, 3, 1))
     tilted = lambda y: cx + lean * max(0., min(1., y / h)) ** 1.4
-    side = -1 if row else 1  # from behind, all that is in it is the other way round
     for x, wide in ((-3, 2.2), (4, .8)):  # light goes through it aslant
         s.c.fill(shrink(m, 4) & (s.c.c == C(ramp, 1)) & (np.abs(s.x - tilted(h * .5) - x - (s.y - y0 + h * .5) * .55) < wide), ramp, 2)
     silt = shrink(m, 2) & (s.y > y0 - h * .15 + 1.2 * np.sin(s.x * .33)) & (up == 0)  # what the bog lies on, it carries about
     s.c.fill(silt, 'peat', 1)
     s.c.fill(silt & ~move(silt, 0, 1), 'peat', 2)
-    flip = (lambda rows: [r[::-1] for r in rows]) if row else (lambda rows: rows)
-    put = lambda x, y, rows: sunk(s, m, tilted(y) + side * x - len(rows[0]) / 2, y0 - y, flip(rows), MIRE, BARE)
+    wet = dict(MIRE, b=C('weed', 3), B=C('bog', 3)) if row else MIRE  # from behind, its bones lie deeper in it
+    put = lambda x, y, rows: sunk(s, m, tilted(y) + x - len(rows[0]) / 2, y0 - y, rows, wet, BARE)
     put(8, h * .36, SKULL)
     ribs = np.zeros((s.n, s.n), bool)  # and the ribs of whatever drank there
-    rx, ry = tilted(h * .4) - side * 13, y0 - h * .42
+    rx, ry = tilted(h * .4) - 13, y0 - h * .42
     for j, long in enumerate((.2, .27, .25, .16)):  # a spine that sags, and what hangs from it curves under
-        a = rx + side * j * 4
-        ribs |= s.limb((a, ry + j * .7, .5), (a + side * 2.4, ry + h * long * .5 + j * .7, .5), (a + side * 1.6, ry + h * long * .85 + j * .7, .5), (a - side * .4, ry + h * long + j * .7, .4))
-    ribs |= s.limb((rx - side * 3, ry + .6, .6), (rx + side * 4, ry - .4, .7), (rx + side * 14, ry + 2.6, .6))
+        a = rx + j * 4
+        ribs |= s.limb((a, ry + j * .7, .5), (a + 2.4, ry + h * long * .5 + j * .7, .5), (a + 1.6, ry + h * long * .85 + j * .7, .5), (a - .4, ry + h * long + j * .7, .4))
+    ribs |= s.limb((rx - 3, ry + .6, .6), (rx + 4, ry - .4, .7), (rx + 14, ry + 2.6, .6))
     ribs &= shrink(m, 2) & ~s.hand
-    s.c.fill(ribs, 'weed', 3)
-    s.c.fill(ribs & ~move(ribs, 0, 1), 'weed', 4)
+    s.c.fill(ribs, 'weed', 3 - row)
+    s.c.fill(ribs & ~move(ribs, 0, 1), 'weed', 4 - row)
     s.hand |= ribs
+    s.c.glow = np.where(shrink(m) & (s.c.c // 8 == RAMP['weed']), C('bog', 3), s.c.glow)  # one sees its bones by its own light
     if act != 'attack' or i != 1:
         put(-12, h * .98, SIGN)
     top = int(np.where(m.any(1))[0][0])
     peak = np.where(m[top + 1])[0].mean()
     crust = m & ~move(m, 0, 2) & (s.y < y0 - h * .22)  # what grows on still water grows on it
-    grown = crust & (np.sin((s.x - cx + side * 3) * .55) + .6 * np.sin((s.x - cx) * .23 + 1) > .35)
+    grown = crust & (np.sin((s.x - cx + 3 - 6 * row) * .55) + .6 * np.sin((s.x - cx) * .23 + 1) > .35)
     s.c.fill(grown, 'moss', 3)
     s.c.fill(grown & ~move(m, 0, 1), 'moss', 4)
     s.hand |= grown
-    px = round(cx - side * w * .27)
-    s.map(px - 4, np.where(m[:, px])[0][0] - 5, flip(SEDGE), MIRE)
+    px = round(cx - w * .27)
+    s.map(px - 4, np.where(m[:, px])[0][0] - 5, [r[::-1] for r in SEDGE] if row else SEDGE, MIRE)
     for x, long in ((.2, 6), (.27, 9), (.34, 5)):  # and hangs over its brow
-        px = round(tilted(h * .8) + side * w * x)
+        px = round(tilted(h * .8) + w * (x - .3 * row))
         col = np.where(m[:, px])[0]
         if len(col):
             strand = s.limb((px, col[0], .6), (px + .8 * np.sin(px), col[0] + long, .5)) & m
@@ -1026,11 +1034,10 @@ def king_slime(row, act, i):
             s.c.dot(x, j + y, C(ramp, 5)); s.hand[j + y, x] = True
     rising = .12 + .12 * i if act == 'idle' else .2
     for x, y in ((17, .3), (2, rising), (-6, .1)):
-        px, py = round(cx + side * x * w / 44), round(y0 - h * y)
+        px, py = round(cx + x * w / 44), round(y0 - h * y)
         if shrink(m, 3)[py, px] and not s.hand[py, px]:
             s.map(px, py, ('hl', 'l.'), dict(h=C(ramp, 5), l=C(ramp, 4)))
-    crown = flip(CROWN)
-    sunk(s, m, peak - 5 + side * (kx + 1), top - 7 + into, crown, MIRE, BARE)
+    sunk(s, m, peak - 5 + kx + 1 - 2 * row, top - 7 + into, [r[::-1] for r in CROWN] if row else CROWN, MIRE, BARE)
     if act == 'attack' and i == 1:
         drops(s, s.mid, y0, ramp, ((-29, 8, 2), (30, 11, 2.2), (26, 18, 1.6), (-24, 15, 1.4), (31, 4, 1.4)))
     return s.done()
