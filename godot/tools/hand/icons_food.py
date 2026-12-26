@@ -39,15 +39,15 @@ BREAD = rows('''
 ....33333333..
 ..3344ww44w43.
 .33334ww4ww433
-3cccccc4ww4332
-3cwwwcc2333322
-3cwccwc2222221
-.3cwwwc222222.
-.3cwwcc222221.
-.3cccwc222221.
-.3cwwcc222211.
+3wwwwww4ww4332
+3wowwwc2333322
+3wwwowc2222221
+.3wwwwc222222.
+.3wowwc222221.
+.3wwwwc222221.
+.3wwowc222211.
 .3ccccc22211..
-.222222211....''', crown='.12345', ivory='...cw')
+.222222211....''', crown='.12345', ivory='...cw', pale='...o')
 
 
 HONEY_LOAF = rows('''
@@ -237,7 +237,7 @@ class Fish:
         if self.large:
             for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
                 self.c.dot(x + dx, y + dy, ring)
-            self.b.stroke([(.26 + .06 * (1 - k * k), k) for k in np.linspace(-.6, .7, 9)], gill)
+            self.b.stroke([(.26 + .06 * (1 - k * k), k) for k in np.linspace(-.35, .75, 9)], gill)
         self.c.dot(x, y, INK)
 
 
@@ -247,7 +247,7 @@ def fresh_fish(c):
     f.fin([(10, 10.2), (13.8, 6.6), (13.2, 9.4), (11.6, 11.6), (9.4, 13.2), (6.6, 13.8), (9.8, 10.6)], 'woad', 2, [(10.4, 10.4, 13.4, 7.6), (10.4, 10.4, 7.6, 13.4), (10.6, 10.6, 12.2, 9.8), (10.6, 10.6, 9.8, 12.2)])
     f.fin([(5, 2.6), (8.4, 1.4), (9.6, 5.8), (8, 6)], 'woad', 1, [(6.4, 1.8, 7.4, 4.2), (7.8, 1.6, 8.6, 5.2)])
     f.b.bands((-.45, 'woad', 2), (-.1, 'woad', 3), (.3, 'silver', 3), (.8, 'silver', 4), (2, 'silver', 3))
-    f.fin([(4.4, 6.6), (6.4, 6.8), (5.8, 8.6)], 'woad', 3)
+    f.fin([(5, 6.6), (7.4, 7.6), (6, 8.4)], 'woad', 3)
     f.face(.13, -.25, C('silver', 1), C('silver', 4))
 
 
@@ -262,21 +262,25 @@ def icefin(c):
 
 
 def bridge_trout(c):
-    f = Fish(c, [(1.8, 3.2), (7, 5), (10.8, 10.8)], [(0, .6), (.12, 1.6), (.4, 2.6), (.7, 1.9), (.88, 1.1), (1, 1.1)], [(0, .7), (.12, 1.8), (.3, 3.5), (.5, 4.2), (.7, 2.8), (.88, 1.1), (1, 1.1)])
-    f.fin([(10, 10), (13, 7.4), (13.9, 8.6), (8.6, 13.9), (7.4, 13)], 'oldgold', 2, [(10.6, 10.6, 13, 8.4), (10.6, 10.6, 8.4, 13), (10.6, 10.6, 11.4, 11.4)])
-    f.fin([(6, 3.4), (7.4, 1.6), (9.6, 2), (9.6, 5.6)], 'oldgold', 2, [(7.6, 1.8, 7.6, 4), (9, 2, 8.6, 5)])
-    f.b.bands((-.4, 'oldgold', 2), (.1, 'oldgold', 3), (.8, 'pale', 4), (2, 'pale', 3))
+    """Fat, and there is still crust under its nose."""
+    f = Fish(c, [(1.8, 3.4), (7, 5), (10.8, 10.8)], [(0, .6), (.12, 1.6), (.4, 2.5), (.7, 1.8), (.88, 1.1), (1, 1.1)], [(0, .7), (.12, 1.8), (.3, 3.2), (.5, 4), (.7, 2.8), (.88, 1.1), (1, 1.1)])
+    f.fin([(10, 10), (13, 7.4), (13.9, 8.6), (8.6, 13.9), (7.4, 13)], 'khaki', 2, [(10.6, 10.6, 13, 8.4), (10.6, 10.6, 8.4, 13), (10.6, 10.6, 11.4, 11.4)])
+    f.fin([(5.6, 3.6), (7.6, 1.4), (9, 2.4), (9.2, 5.6)], 'khaki', 2, [(7.6, 1.6, 7.6, 4), (8.6, 2.2, 8.4, 5)])
+    f.b.bands((-.35, 'khaki', 2), (.1, 'khaki', 3), (.3, 'straw', 3), (.85, 'straw', 4), (2, 'straw', 3))
     n = 2 if f.large else 1
-    f.b.spots([(.36, -.3), (.52, -.62), (.6, -.12), (.76, -.4)] + [(.44, .02), (.88, -.2)] * f.large, C('ember', 3), n, n)
-    f.fin([(4.6, 7.4), (6.6, 7.4), (6.2, 9.4)], 'oldgold', 3)
-    f.face(.13, -.25, C('oldgold', 2), C('pale', 4))
+    spots = [(.36, -.15), (.5, -.6), (.6, -.05), (.8, -.35)]
+    f.b.spots(spots, C('ember', 3), n, n)
+    f.fin([(4.8, 7), (7.2, 7.6), (6, 9)], 'khaki', 3)
+    f.face(.13, -.25, C('khaki', 2), C('straw', 4))
+    if f.large:
+        c.map(1, 11, ['23', '12'], key(crown='.123'))
 
 
 def smug_pike(c):
     f = Fish(c, [(1.2, 2.2), (7, 5.6), (11.6, 11.6)], [(0, .6), (.17, .8), (.3, 1.6), (.6, 1.8), (.8, 1.3), (.92, .7), (1, .7)], [(0, .7), (.17, 1), (.32, 1.9), (.6, 2.1), (.8, 1.4), (.92, .7), (1, .7)])
-    f.fin([(11, 11), (14, 8.8), (13.6, 11), (12.2, 12.2), (11, 13.6), (8.8, 14)], 'moss', 2, [(11.4, 11.4, 13.6, 9.6), (11.4, 11.4, 9.6, 13.6)])
-    f.fin([(8.4, 5.8), (12.4, 5.2), (11.4, 9.4), (10, 9)], 'moss', 2, [(10.6, 5.6, 10, 7.6), (12, 5.4, 11, 8.8)])
-    f.fin([(7.4, 9), (6.4, 12.4), (9.8, 11.2), (9.6, 10)], 'moss', 2, [(6.8, 11.8, 8.4, 9.8)])
+    f.fin([(11, 11), (14, 8.4), (13.4, 11), (12.2, 12.2), (11, 13.4), (8.4, 14)], 'umber', 2, [(11.4, 11.4, 13.6, 9.2), (11.4, 11.4, 9.2, 13.6)])
+    f.fin([(8.2, 5.8), (11.6, 4.4), (11.2, 8.8), (10, 9)], 'umber', 2, [(10, 5.2, 9.6, 7.4), (11.4, 4.8, 10.6, 8.4)])
+    f.fin([(7, 8.8), (5.4, 11.8), (9.2, 11), (9.4, 10)], 'umber', 2, [(6, 11.4, 7.8, 9.6)])
     f.b.bands((-.1, 'moss', 2), (.4, 'moss', 3), (2, 'khaki', 5))
     f.b.spots([(.4, -.05), (.52, -.05), (.64, -.05), (.76, -.05)], C('moss', 4), 1 + f.large, 1)
     if f.large:
@@ -285,22 +289,22 @@ def smug_pike(c):
 
 
 def moss_eel(c):
-    """An S under its moss, and still dripping."""
+    """A ribbon that never lies straight, under its moss, and still dripping."""
     large = c.w > 16
     z = 26 / 14 if large else 1
-    u = np.linspace(0, 1, 160)
-    wave = 3 * np.sin(u * 8.4 + .3)
-    x, y = 2.8 + 9.6 * u + wave * .62, 4.9 + 6.6 * u - wave * .72
-    b = Body(c, np.stack([(x - 7.5) * z + (c.w - 1) / 2, (y - 7.5) * z + (c.h - 1) / 2], 1), [(0, 1.1 * z), (.08, 1.6 * z), (.6, 1.4 * z), (1, .4 * z)])
+    u = np.linspace(0, 1, 240)
+    wave = 1.2 * np.sin(u * 2 * np.pi * 1.9 + .3)
+    x, y = 2.6 + 9.6 * u + wave, 3.4 + 8.8 * u - wave
+    b = Body(c, np.stack([(x - 7.5) * z + (c.w - 1) / 2, (y - 7.5) * z + (c.h - 1) / 2], 1), [(0, 1.1 * z), (.08, 1.7 * z), (.3, 1.5 * z), (.65, 1.4 * z), (1, .4 * z)])
     b.bands((-.1, 'bog', 1), (.5, 'bog', 2), (2, 'bog', 4))
     if large:
-        for t, q, rows_ in ((.13, -1.1, ['.mM..', 'mmMM.', 'nmmmM', '.n.n.']), (.36, -.9, ['.Mm', 'Mmm', 'mmn', '.n.']), (.56, .2, ['mM..', 'mmMM', '.nmm', '..n.']), (.76, -1, ['.MM.', 'Mmmm', '.nn.'])):
-            c.map(*(k - 1 for k in b.at(t, q)), rows_, key(dry='.nmM'))
-        c.map(9, 23, ['.d.', 'ddD', '.D.'], key(water='...Dd'))
+        for x, y, rows_ in ((11, 8, ['.mM..', 'mmMM.', 'nmmmM', '.n.n.', '.n...']), (8, 13, ['mM.', 'mmM', 'nmm', '.n.', '.n.']), (17, 13, ['.MM.', 'Mmmm', 'nmmn', '.n..', '.n..'])):
+            c.map(x, y, rows_, key(dry='.nmM'))
+        c.map(10, 21, ['.d', 'dd', 'dD'], key(water='...Dd'))
     else:
-        for t, q, rows_ in ((.2, -.8, ['mM', 'nm']), (.46, -.2, ['mM', '.n']), (.72, -.9, ['MM', 'mn'])):
-            c.map(*b.at(t, q), rows_, key(dry='.nmM'))
-    c.dot(*b.at(.045, -.35), INK)
+        for x, y, rows_ in ((6, 4, ['mM.', 'nmM', '.n.']), (4, 7, ['mM', 'nm']), (10, 7, ['mM', 'nm', '.n'])):
+            c.map(x, y, rows_, key(dry='.nmM'))
+    c.dot(*b.at(.05, -.35), INK)
 
 
 def sunfin(c):
@@ -309,6 +313,8 @@ def sunfin(c):
     f.fin([(4.6, 3), (8, 1), (12.6, 1.2), (10.6, 3.6), (10.4, 8), (8, 7)], 'gold', 2, [(8, 1, 7, 3.4), (10, 1.2, 8.2, 4.4), (12, 1.4, 9.4, 5.6)])
     f.fin([(3, 6.4), (1.4, 9.4), (1.6, 13.4), (4, 11.2), (8, 11), (8, 9)], 'gold', 2, [(1.6, 10, 3.6, 8), (1.8, 12.8, 4.6, 9.4), (4.4, 11, 6, 10)])
     f.b.bands((-.35, 'gold', 3), (.3, 'gold', 4), (2, 'gold', 5))
+    if f.large:  # the salt it travelled in
+        f.b.spots([(.42, -.62), (.5, -.1), (.64, -.45), (.74, .1)], C('plaster', 5), 2, 1)
     f.face(.13, -.2, C('gold', 2), C('gold', 5))
 
 
@@ -331,14 +337,14 @@ sssSsssSssssSs
 ...........32.''', oxblood='.12345', straw='..Ss')
 
 HUNTERS_STEW = rows('''
-.......ww.....
-......ww......
-......ww......
-.......ww.....
-...DDDDwwDDD..
-.DDmMMDwwGgDD.
-3rrMMmrrrgGrr3
-43rrrrrMMrrr32
+....ww...ww...
+...ww...ww....
+...ww...ww....
+....ww...ww...
+...DDDDDDDD...
+.DDmMMDDmMMDD.
+3rrMMmrGgrmmr3
+43rrrrrrGgrr32
 44333333322221
 .443333322221.
 .443333222211.
@@ -491,7 +497,7 @@ def cheese_wheel(c):
     """It has rolled: its rind is scuffed, and it brought some of the meadow along."""
     yy, xx = across(c)
     cut_wheel(c, 13.5, 9, 12.4, 6.6, 9.4, 18, 104, 'crown', (('crown', 5), ('crown', 4)), 3, 2)
-    c.fill(c.a & ellipse(28, 28, 9, 6.4, 5, 2.2) & ~ellipse(28, 28, 10.4, 7.4, 4.6, 2), 'crown', 4)
+    c.fill(c.a & ellipse(28, 28, 8.6, 6.8, 3.6, 1.6), 'crown', 4)
     side = c.c == C('crown', 2)
     c.fill(side & (yy + .4 * xx > 23.6), 'crown', 1)
     c.fill(side & ~move(side, 0, 1), 'crown', 4)
@@ -501,7 +507,7 @@ def cheese_wheel(c):
     c.fill(face & (xx > 23) & (xx < 25) & (yy > 10), 'crown', 4)
     for x, y, w, h in ((16, 12, 3, 2), (21, 13, 2, 2), (18, 16, 2, 2), (15, 17, 2, 1), (22, 17, 2, 1), (12, 17, 1, 2)):
         c.rect(x, y, x + w - 1, y + h - 1, C('amber', 3)); c.rect(x, y, x + w - 1, y, C('amber', 2))
-    c.map(3, 15, ['..33...', '.33....', '.....33', '....33.'], key(crown='...3'))
+    c.map(5, 16, ['.33.', '33..'], key(crown='...3'))
     c.map(1, 17, '''
 .g....
 .gG...
@@ -515,7 +521,7 @@ def shaft_cheese(c):
     """Black rind, and through the white of it something of the seams it lay beside."""
     yy, xx = across(c)
     cut_wheel(c, 13.5, 6.6, 11.4, 5, 14, 18, 104, 'blackiron', (('ivory', 4), ('ivory', 3)), 3, 2)
-    c.fill(c.a & ellipse(28, 28, 9, 4.8, 4.6, 1.8) & ~ellipse(28, 28, 10.2, 5.6, 4.4, 1.7), 'blackiron', 4)
+    c.fill(c.a & ellipse(28, 28, 8.8, 5.2, 3.6, 1.4), 'blackiron', 4)
     side = c.c == C('blackiron', 2)
     c.fill(side & (xx > 6), 'blackiron', 1)
     c.fill(side & ~move(side, 0, 1), 'blackiron', 4)
